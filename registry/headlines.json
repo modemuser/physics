@@ -11022,7 +11022,7 @@
  },
  {
   "id": "HL-89",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "stack-as-time",
   "title": "The stack of frames as a time axis: one E8 at every whole number, a day shifts each root by its own number of frames, E8 returns in thirty ticks and E9 does not",
@@ -11106,7 +11106,7 @@
  },
  {
   "id": "HL-90",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "title": "E10: finite-order pieces, a billiard that never escapes, and σ₄",
   "says": "For E_n the Coxeter element's characteristic polynomial is (x^(n-2)(x^3 - x - 1) + x^3 + x^2 - 1)/(x - 1), checked on matrices for n up to 14 and at 18, 25, 38; it has roots of unity of order m only for (m, n mod m) = (2,1), (3,0), (5,4), (8,5), (12,6), (18,7), (30,8) (checked for n < 70), the Coxeter numbers of A1, A2, A4, D5, E6, E7, E8. Finite-order invariant subspaces appear at E9, E13, E18, E25, E38, with n = h(E_m) + m for m = 4..8; the roots of E8 orthogonal to A4, D5, E6, E7 and E8 (the centralisers of the five groups in E8) number 20, 12, 6, 2 and 0. Read together they follow the chain of unification groups SU(5) < SO(10) < E6 < E7 < E8, which is a reading. Of the six finite-order subspaces in E12 to E15, all positive definite, two are four-dimensional (E13's Phi_8 and E14's Phi_5); E13's Phi_8 is the only one with non-zero level and frame (L, f). Every Cartan matrix of E10 to E14 has Lorentzian signature (n-1, 1) and determinant -(n - 9). E10's Weyl chamber has finite volume (nine vertices inside, one cusp, no ultra-ideal vertex; textbook); in samples of 50 rays per diagram, up to 5000 bounces, no billiard escaped on E10 and every one escaped on E11 to E14; that E10's billiard is chaotic is finite-time numerical evidence. On E10's orbits the counts follow Omega(m)/Omega(1) = sigma_4(m), verified to M^2 = 120 (1,015 orbits) using the theorems of Vinberg, Nikulin and Smith-Minkowski-Siegel.",
@@ -11207,7 +11207,7 @@
  },
  {
   "id": "HL-91",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "billiard-and-the-beginning",
   "title": "What the later runs add to E10's billiard: the stretch per bounce is orbit independent, the entropy is known to a band, epochs have a heavy tail; nothing is read as a beginning",
@@ -11286,7 +11286,7 @@
  },
  {
   "id": "HL-92",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "cold-start",
   "title": "A logistic history of the shares: hot and dense through the ruler, but not the measured expansion history",
@@ -11375,7 +11375,7 @@
  },
  {
   "id": "HL-93",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "readings-count-a-window",
   "title": "The count of readings of E8 over a window of k ticks: a squared covolume, a polynomial of degree eight in the number of days, 2^16 at twenty ticks",
@@ -11447,7 +11447,7 @@
  },
  {
   "id": "HL-94",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "what-the-stretch-is-not",
   "title": "What did not work as a source of expansion, dark energy or dark matter, with what the records concede: the stretch is an isometry, an even background is no cosmological constant, other four-link sets do not cross",
@@ -11555,7 +11555,7 @@
  },
  {
   "id": "HL-95",
-  "group": "Cosmology: the world as a whole",
+  "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "cosmology-targets",
   "short": "Cosmology as named targets",

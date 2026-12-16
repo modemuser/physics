@@ -1,23 +1,23 @@
-% The nucleus in units of E8 (rewritten in cadence 15 Dec; the screen, the holon net, the views, the chart's put-ins,
+% The nucleus in units of E8 (rewritten in cadence 15 Dec; the screen, the screen, the views, the chart's put-ins,
 % the established results and the first 2+ energies added; the repeated summaries of the opening and of the ledger cut).
 % Records: CRY-1759 to CRY-2053 and CRY-NEW-1 to CRY-NEW-190 as before; added C CRY-NEW-191, CRY-NEW-196 to CRY-NEW-199,
 % CRY-NEW-203, CRY-NEW-205, CRY-NEW-212, CRY-NEW-213, CRY-NEW-215, CRY-NEW-217, CRY-NEW-218, CRY-NEW-225, CRY-NEW-229,
 % CRY-NEW-240, CRY-NEW-288 to CRY-NEW-300, CRY-NEW-371, CRY-NEW-382, CRY-NEW-386, CRY-NEW-391. Withdrawn: CRY-NEW-165,
 % CRY-NEW-168. Failed: CRY-NEW-177.
-% Tests: cd src/python && python -m physics.tests.nuclei.<test_slots, test_seesaws, test_force, test_few_body,
+% Tests: cd src/python && python -m physics.tests.observer.nuclei.<test_slots, test_seesaws, test_force, test_few_body,
 % test_period_product, test_nucleon_views, test_nucleus_views, test_chart, test_chart_shake, test_established_nuclei,
-% test_rotor, test_deformation>; python -m physics.tests.machine.test_loop; python -m physics.tests.machine.test_world.
-% How close the chart comes (15 Dec): CRY-NEW-442; physics.scoreboard.deviation_summary("IAEA", (CHART_LAW,)),
-% physics.nuclei.weizsaecker.fit(), side_by_side(); tests test_scoreboard, test_chart (the yardstick).
+% test_rotor, test_deformation>; python -m physics.tests.modem.modulation.test_loop; python -m physics.tests.machine.test_chronon.
+% How close the chart comes (15 Dec): CRY-NEW-442; physics.observer.scoreboard.deviation_summary("IAEA", (CHART_LAW,)),
+% physics.observer.nuclei.weizsaecker.fit(), side_by_side(); tests test_scoreboard, test_chart (the yardstick).
 % Expected failures of the group 'The nuclei' (25): test_force 1, test_deformation 5, test_chart 11, test_established_nuclei 2, test_rotor 1,
 % test_end_of_table 5; of the group 'Compact stars' (5): test_star 5.
-% The end of the table and the star (15 Dec): CRY-NEW-506 (run 2712, physics.nuclei.end_of_table, tests/nuclei/test_end_of_table.py)
-% and CRY-NEW-507 (run 2713, physics.nuclei.star, tests/nuclei/test_star.py); numbers from end_of_table.end(), separations(),
+% The end of the table and the star (15 Dec): CRY-NEW-506 (run 2712, physics.observer.nuclei.end_of_table, tests/nuclei/test_end_of_table.py)
+% and CRY-NEW-507 (run 2713, physics.observer.matter.star, tests/nuclei/test_star.py); numbers from end_of_table.end(), separations(),
 % fusion(), touching(), alpha_jump(Z, 184), polonium_jump(); star.white_dwarf_limit(), white_dwarf_radius(1.018), end_star_max(),
 % end_star_radius(M), end_star(1.4), end_star_centre(1.4), end_star_tidal(1.4), end_star_torsion(1.4), end_capture(),
 % equilibrium(mu_e), drip_mu_e().
 \section{The nucleus in units of $E_8$}\label{nucleus-in-units-of-e8}
-The first atom bound a light body to a fixed heavy one through the net's kernel, and in $E_8$ the atom was four holons (section~\ref{first-atom}). This section asks what $E_8$ counts for the nucleus. We put a holon, one grain of $E_8$, at every point of the root lattice of $E_8$ and call two adjacent when they differ by a root; what connects them is $E_8$'s own bracket. The section has eight parts. First, what one $E_8$ counts: how many holons can touch, what they carry, and which series of closed shells they give. Second, the pull between two nucleon roots, with its signs and channels, read off the ten slots of the five seats and the seesaws. Third, the nucleon and the nucleus on the screen, on the holon net and in the views through the modem. Fourth, the light nuclei on the walk, and the deuteron crystal. Fifth, the shells against the measured chart, the chart as a borrowed formula with its put-ins in the package's settings, the established results and the first $2^+$ energies of the even nuclei. Sixth, where the table of nuclei ends, and a star made of its last nucleus. Seventh, the numbers the nucleus reads that are not the machine's own. Eighth, what is put in and what is open.
+The first atom bound a light body to a fixed heavy one through the net's kernel, and in $E_8$ the atom was four holons (section~\ref{first-atom}). This section asks what $E_8$ counts for the nucleus. We put a holon, one grain of $E_8$, at every point of the root lattice of $E_8$ and call two adjacent when they differ by a root; what connects them is $E_8$'s own bracket. The section has eight parts. First, what one $E_8$ counts: how many holons can touch, what they carry, and which series of closed shells they give. Second, the pull between two nucleon roots, with its signs and channels, read off the ten slots of the five seats and the seesaws. Third, the nucleon and the nucleus on the screen, on the screen and in the views through the modem. Fourth, the light nuclei on the walk, and the deuteron crystal. Fifth, the shells against the measured chart, the chart as a borrowed formula with its put-ins in the package's settings, the established results and the first $2^+$ energies of the even nuclei. Sixth, where the table of nuclei ends, and a star made of its last nucleus. Seventh, the numbers the nucleus reads that are not the machine's own. Eighth, what is put in and what is open.
 
 Two things are said at the start. Counts give the form of a term and not its size: no count we tried gives the measured bindings of two, three and four nucleons \mk{C CRY-1898}. And the bindings of the light nuclei from the structure are a target not reached. The swap of the holons alone gives the triton, helium-3 and helium-4 over the deuteron as $1.73$, $1.73$ and $2.83$ against the measured $3.81$, $3.47$ and $12.7$ (test \texttt{test\_the\_swap\_gives\_the\_light\_nuclei\_bindings}, an expected failure); the walk gives helium-3 and helium-4 within $2.2$ and $0.3$ per cent, but only after the deuteron and the triton have set its two settings \mk{D CRY-NEW-175}. The thirty targets of this section not reached, twenty-five of the nuclei and five of the compact star, are listed at the end of the section and in appendix~\ref{app:not-reached}.
 
@@ -247,13 +247,13 @@ The mean of the two channels is $30$ for every slot relation: Wigner's $SU(4)$ h
 
 Two facts of the machine close the list. It is exactly charge symmetric. The reflection in the changer, $r \mapsto r - \langle r, c\rangle\,c$, carries the ten protons onto the ten neutrons slot by slot and back, keeping every inner product, so proton pairs and neutron pairs have the same relations (thirty pairs with product $1$, fifteen with $0$) and the same pull; through the screen a nucleon's own time is $-3Y + T_3$, $-1$ for a proton and $-2$ for a neutron, so the screen tells them apart by $T_3$ alone, the quantity the light reads \mk{C CRY-NEW-184}. And a proton root and an electron root are mirror images, $(1, 2, 2, 3, 3, 3, 2, 1)$ and its negative on the slot $\{0, 1\}$, with the same own day as the neutron's, $\sum_t g_t^2 = 15$: in the machine the proton and the electron weigh the same, and the measured $1836$ is not a ratio of root weights \mk{C CRY-NEW-178}.
 
-\subsection{The nucleon and the nucleus on the screen, on the holon net and in the views}
+\subsection{The nucleon and the nucleus on the screen, on the screen and in the views}
 
 \paragraph{Two views of one $E_8$}
 The screen of the four links has two windows on $E_8$: the light view, one frame, which shows the charges, and the body view, the four frames of the turn of four. Each sees four directions of $E_8$, together seven; both see hypercharge; and the one direction neither sees is zero on every force carrier and $-1$, $0$, $+1$ inside each matter multiplet (test \texttt{test\_the\_light\_view\_and\_the\_body\_view}) \mk{C CRY-NEW-191}. The tick's carriers are the forces, ranks $1 + 1 + 2 + 4$: on all 240 roots the steady part is hypercharge, $|P_1a|^2 = \tfrac65Y^2$, the carrier of two weak isospin, $|P_2a|^2 = 2T_3^2$, and the carrier of three colour, turned a third of a turn a tick \mk{C CRY-NEW-197}.
 
 \paragraph{Confinement as a layer of windows}
-A single quark shows colour in every window of a tick or an hour and in none of a day or a year, while the nucleon's quark triples are colourless at every tick: the hadron layer begins where three divides the window (tests \texttt{test\_a\_quark\_shows\_colour\_by\_the\_hour\_and\_none\_by\_the\_day}, \texttt{test\_a\_nucleon\_is\_colourless\_at\_every\_tick}) \mk{C CRY-NEW-196}. Whether three quarks stay together is a question of motion, and two answers were tried. On the plate, three quark roots summing to the proton root, started on neighbouring pixels, fly apart under every meeting rule, none, reflect, pass and fuse, fifteen link steps a day: meetings on one pixel do not hold a nucleon (test \texttt{test\_meetings\_on\_one\_pixel\_do\_not\_hold\_a\_nucleon}) \mk{C CRY-NEW-198}. On the holon net, with each chronon the edge from its holon $x$ to $x + \alpha$, crossing and turning $\alpha \to w\alpha$ each tick, exactly the 18 triples of three left-handed quarks, $QQQ$ with $Y = \tfrac16$ each, come back together at the end of every day under all three crossing rules; the 72 triples with right-handed quarks part, and no meeting rule on a holon or an edge holds any of them (tests \texttt{test\_on\_the\_holon\_net\_the\_left\_handed\_proton\_moves\_as\_one}, \texttt{test\_meetings\_on\_the\_holon\_net\_do\_not\_hold\_the\_mixed\_triples}) \mk{C CRY-NEW-199, CRY-NEW-203}. A day's move is the steady part, hypercharge. On the same net the ladder runs antimatter first: an electron and a positron annihilate where they meet, a proton and an electron never do, a proton and an antiproton annihilate whole only as exact opposites, 90 of 8100 placements, and the tick keeps every root's name, so no proton decays (tests \texttt{test\_a\_proton\_and\_an\_electron\_never\_annihilate}, \texttt{test\_the\_tick\_never\_turns\_a\_quark\_into\_a\_lepton}) \mk{C CRY-NEW-205}.
+A single quark shows colour in every window of a tick or an hour and in none of a day or a year, while the nucleon's quark triples are colourless at every tick: the hadron layer begins where three divides the window (tests \texttt{test\_a\_quark\_shows\_colour\_by\_the\_hour\_and\_none\_by\_the\_day}, \texttt{test\_a\_nucleon\_is\_colourless\_at\_every\_tick}) \mk{C CRY-NEW-196}. Whether three quarks stay together is a question of motion, and two answers were tried. On the screen, three quark roots summing to the proton root, started on neighbouring pixels, fly apart under every meeting rule, none, reflect, pass and fuse, fifteen link steps a day: meetings on one pixel do not hold a nucleon (test \texttt{test\_meetings\_on\_one\_pixel\_do\_not\_hold\_a\_nucleon}) \mk{C CRY-NEW-198}. On the screen, with each chronon the edge from its holon $x$ to $x + \alpha$, crossing and turning $\alpha \to w\alpha$ each tick, exactly the 18 triples of three left-handed quarks, $QQQ$ with $Y = \tfrac16$ each, come back together at the end of every day under all three crossing rules; the 72 triples with right-handed quarks part, and no meeting rule on a holon or an edge holds any of them (tests \texttt{test\_on\_the\_holon\_net\_the\_left\_handed\_proton\_moves\_as\_one}, \texttt{test\_meetings\_on\_the\_holon\_net\_do\_not\_hold\_the\_mixed\_triples}) \mk{C CRY-NEW-199, CRY-NEW-203}. A day's move is the steady part, hypercharge. On the same net the ladder runs antimatter first: an electron and a positron annihilate where they meet, a proton and an electron never do, a proton and an antiproton annihilate whole only as exact opposites, 90 of 8100 placements, and the tick keeps every root's name, so no proton decays (tests \texttt{test\_a\_proton\_and\_an\_electron\_never\_annihilate}, \texttt{test\_the\_tick\_never\_turns\_a\_quark\_into\_a\_lepton}) \mk{C CRY-NEW-205}.
 
 \paragraph{The universe on $E_{12}$'s tick}
 On $E_{12}$'s tick one bit a tick crosses onto one link, and a meeting of two alone at one place is the only way back; the link order is put in (the setting \texttt{link\_order}). A tick shows only light, a body needs four ticks \mk{C CRY-NEW-213}. The observer's durations stand apart from the machine's: the period of the links and the day is their least common multiple \mk{C CRY-NEW-215}. In the default order, balanced, every lone root moves along time only by its day sum $f$ on every link, and a proton and its electron stay at one point of space \mk{C CRY-NEW-229}; under that order the observer's period is the machine's year, and each link gets every tick of the day exactly once \mk{C CRY-NEW-240}. Places within one block move together when their summed roots add to a root or to zero, the bond of $E_8$: it holds hydrogen on every ring slot, never two positrons, and not the deuteron by the sum (test file \texttt{tests/modem/test\_places.py}) \mk{C CRY-NEW-225}.
@@ -411,36 +411,36 @@ The 357 transitions from a $0^+$ to a $0^+$ carry the label E0 or none, never E1
 Neither reading stands as stated \mk{H CRY-1944}. If only the charge sheds, only proton roots take the step, and for lithium-7 against beryllium-7 the mirror ratio is 0 or infinite on 94 per cent of the transitions between orbits. If the seats' own directions shed, the same on both kinds, the ratio is exactly 1, and the weak E1 between $T = 0$ states cannot come out. The charge direction $Q_{\rm dir} = s_5/6 + c/2$ has a part equal on both kinds and a part opposite; that the two act with different weights is what the table asks for \mk{H CRY-1944}, and nothing gives the weights. A like pair of nucleon roots is the vector of one seat and no scalar of the five; the count of pairs has no pairing gap and does not follow the measured $E(2^+_1)$ \mk{C CRY-1945}.
 
 \subsection{Where the table ends, and a star of its last nucleus}\label{end-of-the-table}
-% number: 146 | physics.nuclei.end_of_table:end()["Z_max"]
-% number: 240 | physics.nuclei.end_of_table:end()["N_max"]
-% number: 386 | physics.nuclei.end_of_table:end()["A_max"]
-% number: 0.83 | physics.nuclei.end_of_table:separations(146, 240)["S_p"]
-% number: 6.86 | physics.nuclei.end_of_table:separations(146, 240)["S_n"]
-% number: 5.08 | physics.nuclei.end_of_table:separations(146, 240)["S_d"]
-% number: -16.16 | physics.nuclei.end_of_table:separations(146, 240)["S_alpha"]
-% number: 2035 | physics.nuclei.end_of_table:-fusion(146, 240)["chart_gain"]
-% number: 1521 | physics.nuclei.end_of_table:touching(146, 240)["push"]
-% number: 127 | physics.nuclei.end_of_table:touching(146, 240)["pull"]
-% number: 0.79 | physics.nuclei.end_of_table:alpha_jump(116, 184)
-% number: 1.4562974 | physics.nuclei.star:white_dwarf_limit(newton=True)["M_max"]
-% number: 1.4166 | physics.nuclei.star:white_dwarf_limit(newton=False)["M_max"]
-% number: 0.007569 | physics.nuclei.star:white_dwarf_radius(1.018)["R_sun_lattice"]
-% number: 8.94 | physics.nuclei.star:end_star_max()["M_max"]
-% number: 23.2 | physics.nuclei.star:end_star_radius(1.4)
-% number: 7175 | physics.nuclei.star:end_star_tidal(1.4)["Lambda"]
-% number: 193 | physics.nuclei.star:end_star_torsion(1.4)["f_inf"]
-% number: 200 | physics.nuclei.star:end_star_centre(1.4)["mu_e"]
-% number: 1.71 | physics.nuclei.star:end_capture()["mu_e"]
-% number: 24.3 | physics.nuclei.star:drip_mu_e()
-% number: -1.8196167 | physics.nuclei.crust:lattice_coefficient_cubic()
-% number: 0.951 | physics.nuclei.crust:sequence("measured")[0]["mu_e_top"]
-% number: 8.57 | physics.nuclei.crust:sequence("measured")[5]["mu_e_top"]
-% number: 25.78 | physics.nuclei.crust:drip("chart")["mu_e"]
-% number: 4.09e11 | physics.nuclei.crust:drip("chart")["rho_g_cm3"]
-% number: 7.67 | physics.nuclei.crust:deuteron_margin()["least"]
-% number: 3.534 | physics.nuclei.crust:deuteron_margin()["below_free_neutron_until_mu_e"]
-% number: 0.0049 | physics.nuclei.crust:npe(0.16)["x_p"]
-% Run 2716 (CRY-NEW-511): physics.nuclei.crust; tests tests/nuclei/test_crust.py (10 pass, 4 expected failures).
+% number: 146 | physics.observer.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.observer.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.observer.nuclei.end_of_table:end()["A_max"]
+% number: 0.83 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_p"]
+% number: 6.86 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_n"]
+% number: 5.08 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_d"]
+% number: -16.16 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_alpha"]
+% number: 2035 | physics.observer.nuclei.end_of_table:-fusion(146, 240)["chart_gain"]
+% number: 1521 | physics.observer.nuclei.end_of_table:touching(146, 240)["push"]
+% number: 127 | physics.observer.nuclei.end_of_table:touching(146, 240)["pull"]
+% number: 0.79 | physics.observer.nuclei.end_of_table:alpha_jump(116, 184)
+% number: 1.4562974 | physics.observer.matter.star:white_dwarf_limit(newton=True)["M_max"]
+% number: 1.4166 | physics.observer.matter.star:white_dwarf_limit(newton=False)["M_max"]
+% number: 0.007569 | physics.observer.matter.star:white_dwarf_radius(1.018)["R_sun_lattice"]
+% number: 8.94 | physics.observer.matter.star:end_star_max()["M_max"]
+% number: 23.2 | physics.observer.matter.star:end_star_radius(1.4)
+% number: 7175 | physics.observer.matter.star:end_star_tidal(1.4)["Lambda"]
+% number: 193 | physics.observer.matter.star:end_star_torsion(1.4)["f_inf"]
+% number: 200 | physics.observer.matter.star:end_star_centre(1.4)["mu_e"]
+% number: 1.71 | physics.observer.matter.star:end_capture()["mu_e"]
+% number: 24.3 | physics.observer.matter.star:drip_mu_e()
+% number: -1.8196167 | physics.observer.matter.crust:lattice_coefficient_cubic()
+% number: 0.951 | physics.observer.matter.crust:sequence("measured")[0]["mu_e_top"]
+% number: 8.57 | physics.observer.matter.crust:sequence("measured")[5]["mu_e_top"]
+% number: 25.78 | physics.observer.matter.crust:drip("chart")["mu_e"]
+% number: 4.09e11 | physics.observer.matter.crust:drip("chart")["rho_g_cm3"]
+% number: 7.67 | physics.observer.matter.crust:deuteron_margin()["least"]
+% number: 3.534 | physics.observer.matter.crust:deuteron_margin()["below_free_neutron_until_mu_e"]
+% number: 0.0049 | physics.observer.matter.crust:npe(0.16)["x_p"]
+% Run 2716 (CRY-NEW-511): physics.observer.matter.crust; tests tests/nuclei/test_crust.py (10 pass, 4 expected failures).
 
 \paragraph{The end of the table}
 Two things end the table, the count and the chart. By the count each kind of nucleon fills at most one $E_8$: the layers named by up to three of the eight places close at $184$, the $56$ central roots that no place names close the root system at $240$, and beyond $240$ of one kind no root is left \mk{C CRY-NEW-506}. By the chart a nuclide holds together as long as no proton, neutron or deuteron falls off it, that is, while its separation energies
@@ -566,7 +566,7 @@ The day's drift does not show the third. Over the 240 roots $\sum f^2 = 1800 = 6
 
 \paragraph{The ledger}
 \begin{itemize}
-\item from the machine, in integers and fractions: the counts of one $E_8$, the two series and the closed fours; the ten slots and their layers $2, 8, 20$; the signs of the force by rank and its repulsive core as a form; the carriers on the tick's clocks; the deuteron bond as the Higgs-type relation; the seesaws and the $SU(4)$ they close into; the day between two nucleons in slots, with the channels $54/6$, $42/18$, $30/30$ and their mean $30$; exact charge symmetry; a proton and an electron of equal weight; colour confined to windows shorter than a day; the left-handed proton moving as one on the holon net; the nucleon and the nucleus through the projection, at the lens and on the screen \mk{C CRY-1868, CRY-1873, CRY-NEW-131, CRY-NEW-113, CRY-NEW-142, CRY-NEW-149, CRY-NEW-184, CRY-NEW-178, CRY-NEW-196, CRY-NEW-295, CRY-NEW-296, CRY-NEW-297};
+\item from the machine, in integers and fractions: the counts of one $E_8$, the two series and the closed fours; the ten slots and their layers $2, 8, 20$; the signs of the force by rank and its repulsive core as a form; the carriers on the tick's clocks; the deuteron bond as the Higgs-type relation; the seesaws and the $SU(4)$ they close into; the day between two nucleons in slots, with the channels $54/6$, $42/18$, $30/30$ and their mean $30$; exact charge symmetry; a proton and an electron of equal weight; colour confined to windows shorter than a day; the left-handed proton moving as one on the screen; the nucleon and the nucleus through the projection, at the lens and on the screen \mk{C CRY-1868, CRY-1873, CRY-NEW-131, CRY-NEW-113, CRY-NEW-142, CRY-NEW-149, CRY-NEW-184, CRY-NEW-178, CRY-NEW-196, CRY-NEW-295, CRY-NEW-296, CRY-NEW-297};
 \item on the walk: the deuteron, the triton, helium-3, helium-4 and $a_t$, the ground spins $1, \tfrac12, \tfrac12, 0$; the first $2^+$ energies from the open-layer share; and, as fits and guides, the shells against the measured chart \mk{D CRY-NEW-175, CRY-NEW-154, CRY-NEW-186, CRY-NEW-391, CRY-1869};
 \item put in, each counted once and each a setting of the package: the walk on the raster of twelve neighbours with no two nucleons on a place, its hop $\kappa_{\rm hop}(1 - \mathrm{Hop}/12)$ and a pull between neighbours only, in Wigner's limit; spin as a two-component spinor of the walk entering through the event of two; the sign of the changer's exchange, by unitarity and by hand; the scale $\kappa_{\rm hop} = mc^2/\daleth$, a choice formed after the numbers, which supersedes the count match $mc^2/24$; the share $s = \tfrac14$ (\texttt{nucleon\_spin\_split}); the link order (\texttt{link\_order}); the raster's unit for the neutron's light step; the strong coupling's machine value $\daleth/3$, a working assumption; and for the chart, the borrowed formula with its settings above;
 \item given: the nucleon's rest energy $mc^2$, the unit of every binding.

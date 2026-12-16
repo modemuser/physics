@@ -1,4 +1,4 @@
-"""Verify the status chart builders match the package (`physics.nuclei`, `physics.atoms`, `registry/`)."""
+"""Verify the status chart builders match the package (`physics.observer.nuclei`, `physics.observer.atoms`, `registry/`)."""
 from __future__ import annotations
 
 import importlib.util
@@ -7,10 +7,10 @@ import statistics
 from typing import Any, cast
 
 from physics.data import codata
-from physics.atoms import valence as AV
+from physics.observer.atoms import valence as AV
 from physics.data import nist as AM
-from physics.atoms.field import hartree_fock as HF
-from physics.nuclei import chart as NC
+from physics.observer.atoms.field import hartree_fock as HF
+from physics.observer.nuclei import chart as NC
 from physics.data import iaea as NM
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
@@ -35,7 +35,7 @@ def test_iaea_status_matches_package() -> None:
     assert abs(float(iaea["coverage"]) - 1.0) < 1e-12
     rels = [abs(float(NC.binding(z, n)) - m) / m for (z, n), m in gs.items()]
     assert abs(float(iaea["median_rel_err"]) - statistics.median(rels)) < 1e-12
-    expected = {name for name, s in config.SETTINGS.items() if any(u.startswith("nuclei.chart.") for u in s.used_by)}
+    expected = {name for name, s in config.SETTINGS.items() if any(u.startswith("observer.nuclei.chart.") for u in s.used_by)}
     by_name = {s["name"]: s for s in iaea["settings"]}
     assert set(by_name) == expected
     for name in expected:
@@ -45,7 +45,7 @@ def test_iaea_status_matches_package() -> None:
 def test_nist_status_matches_package() -> None:
     import math
     from physics import config
-    from physics.modem import lens
+    from physics.modem.projection import lens
     bs: Any = _load_status_builder()
     nist: dict[str, Any] = bs.build_nist_data(str(ROOT), include_hf=False)
     ie = AM.ionization_energies(0)

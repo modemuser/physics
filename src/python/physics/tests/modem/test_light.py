@@ -8,14 +8,15 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import dictionary
-from physics import e8, particles as P
-from physics.e8 import Root
-from physics.machine import reflect as F, tick
-from physics.machine.world import World
-from physics.modem import links as L
+from physics.observer import dictionary
+from physics.math import e8, kind as P
+from physics.math.e8 import Root
+from physics.modem.screen import reflect as F
+from physics.machine import tick
+from physics.machine.chronon import Chronons
+from physics.modem.stack import links as L
 from physics.modem import modulation as Mo
-from physics.modem.places import Places
+from physics.modem.screen.places import Places
 
 ROOTS = [Root(r) for r in e8.ROOTS]
 _W = np.array(tick.tick_matrix(), dtype=np.int64)
@@ -89,7 +90,7 @@ def test_a_body_at_rest_and_a_free_light_carry_the_same_energy() -> None:
 def _orbit_symmetry_holds() -> bool:
     """The tick w keeps every root's name and energy, E(w a) = E(a) (a day is w's period); the sign a -> -a conjugates
     the name and keeps the energy. With both isometries, a pair's elastic reflections and their energies are carried
-    along its orbit (machine.reflect.pair_orbits)."""
+    along its orbit (modem.screen.reflect.pair_orbits)."""
     for a in ROOTS:
         wa = Root((_W @ np.array(a, dtype=np.int64)).tolist())
         if P.particle(wa).name != P.particle(a).name or energy(wa) != energy(a) != energy(-a):
@@ -131,14 +132,14 @@ def test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back() -> Non
     of the two as bodies at rest, while each leg of each light is null. Mass has become light, nothing lost."""
     n = 0
     for a in ROOTS:
-        m = Places(world=World(meeting="reflect"))
+        m = Places(chronons=Chronons(meeting="reflect"))
         pa, pb = m.add([a]), m.add([-a])
         m.step(1)
-        if not m.world.events:
+        if not m.chronons.events:
             continue
         n += 1
         A, B = m.places[pa], m.places[pb]
-        assert m.world.events[0][1] == "radiate" and A.heading is not None and B.heading is not None
+        assert m.chronons.events[0][1] == "radiate" and A.heading is not None and B.heading is not None
         assert [x + y for x, y in zip(A.heading, B.heading)] == [Fraction(1, 2)] * 4
         m.step(119)
         E = energy(a)
@@ -167,11 +168,11 @@ def test_owed_einsteins_box_the_body_does_not_take_the_lights_momentum() -> None
         for b in ROOTS[::3]:
             if b in (a, -a) or len(F.elastic(a, b)) != 1:
                 continue
-            m = Places(world=World(meeting="reflect"))
+            m = Places(chronons=Chronons(meeting="reflect"))
             pl, pb = m.add([a], heading=0), m.add([b])
             m.step(120)
             Ll, B = m.places[pl], m.places[pb]
-            if not any(e[1] == "reflect" for e in m.world.events):
+            if not any(e[1] == "reflect" for e in m.chronons.events):
                 assert sum(Ll.energy) + sum(B.energy) == 4 * (energy(a) + energy(b))
                 continue
             bounced += 1
@@ -185,7 +186,7 @@ def test_owed_einsteins_box_the_body_does_not_take_the_lights_momentum() -> None
 def test_light_runs_back_exactly() -> None:
     """Every step with lights, reflections and radiation is undone exactly: headings, energy moves and places."""
     a = next(a for a in ROOTS if energy(a) == 12)
-    m = Places(world=World(meeting="reflect"))
+    m = Places(chronons=Chronons(meeting="reflect"))
     m.add([a]); m.add([-a]); m.add([ROOTS[3]], heading=2)
     m.step(40)
     after = [(tuple(p.c), p.heading, tuple(p.energy)) for p in m.places]
@@ -203,7 +204,7 @@ def test_CRY_NEW_334_light_on_the_waves() -> None:
     root does it. The most any root gets is |u| = 1/3 and every root has both sides nonempty, so no chronon is a light
     on the waves. A light is a chronon with a heading: along a link j it keeps the waves' energy E (the year's energy
     move is 4 E e_j, time part E) and on the screen its move has |dx| = dt, speed exactly 1, null."""
-    from physics.modem import momentum as Mm
+    from physics.modem.translation import momentum as Mm
     best = Fraction(0)
     for a in ROOTS:
         f, s2 = tick.day_sum(a), tick.alternating_sum(a)

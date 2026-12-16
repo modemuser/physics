@@ -1,6 +1,6 @@
 """The meetings from E9's bracket (run 2727).
 
-The owner, 16 Dec: "The plate's meeting rules are put in, but why are they put in? They should come out of the algebra
+The owner, 16 Dec: "The raster's meeting rules are put in, but why are they put in? They should come out of the algebra
 in E9 ... what we found in the screen is this algebraic raster with 5 rings and 10 rings ... and then we found how to
 connect the holons via their edges. And both of those things should pop out from the algebra." And on the screen: "it
 is a holographic screen, which fits with the holon picture ... there are ways to show that it is literally holographic."
@@ -12,7 +12,7 @@ on the levels with the central K:
                                        = 0                                               otherwise,
     eps(a, b) = (-1)^(a^T B b), B the upper half of E8's Cartan matrix with ones on the diagonal (bimultiplicative,
     eps(a, a) = (-1)^(|a|^2/2), eps(a, b) eps(b, a) = (-1)^<a, b>).
-The package: physics.e8.bracket. The plate's meetings (machine.plate: 'fuse', 'light', 'pass', True) are read here,
+The package: physics.math.e8.bracket. The raster's meetings (modem.screen.raster: 'fuse', 'light', 'pass', True) are read here,
 not edited.
 
 The targets, each with its source (rule 22); misses stay expected failures stating the target:
@@ -20,7 +20,7 @@ The targets, each with its source (rule 22); misses stay expected failures stati
        Frenkel and Kac 1980, Invent. Math. 62, 23, doi 10.1007/BF01391662): antisymmetric, Jacobi on every triple,
        dimension 248, roots e8.ROOTS, Killing form 2 h^v (.|.) with h^v = 30, compact real form negative definite.
        The cocycle's class is forced (unique up to a coboundary); a representative is a gauge.
-    2. The plate's three meetings are the bracket's three cases (the owner's reading), cell by cell.
+    2. The raster's three meetings are the bracket's three cases (the owner's reading), cell by cell.
     3. The meeting as a step: a unitary built from the bracket, keeping the weight, CPT whole (Lueders 1954, Pauli
        1955); every electron pair at rest annihilates (Dirac 1930).
     4. The central term: the 511 keV line, each light one electron's energy (Dirac 1930; the PDG's m_e).
@@ -34,7 +34,7 @@ The targets, each with its source (rule 22); misses stay expected failures stati
        recovery from more than one boundary part (Almheiri, Dong and Harlow 2015, JHEP 04, 163,
        doi 10.1007/JHEP04(2015)163); Ryu-Takayanagi, S(A) = least cut / 4 (Ryu and Takayanagi 2006, PRL 96, 181602,
        doi 10.1103/PhysRevLett.96.181602). Already tested elsewhere and not repeated (one target, one test): S = A/4
-       of a horizon (tests/spacetime/test_horizons.py, test_jacobson.py) and the Bekenstein bound
+       of a horizon (tests/observer/spacetime/test_horizons.py, test_jacobson.py) and the Bekenstein bound
        (tests/laws/test_views_of_the_basics.py).
 
 Run:  PYTHONPATH=src/python python src/python/physics/tests/machine/test_bracket.py
@@ -48,12 +48,15 @@ from fractions import Fraction as F
 
 import numpy as np
 
-from physics import alphabet, e8
-from physics.counts import DAY, RANK, ROOT_COUNT
+from physics.math import alphabet, e8
+from physics.math.counts import DAY, RANK, ROOT_COUNT
 from physics.data import pdg
-from physics.e8 import bracket as B
-from physics.machine import meetings as M, plate as E, tick
+from physics.math.e8 import bracket as B
+from physics.modem.screen import meetings as M
+from physics.modem.screen import raster as E
+from physics.machine import tick
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.screen import raster_meetings as MP
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 ZERO = e8.Root((0,) * RANK)
@@ -99,11 +102,11 @@ def test_the_cocycles_class_is_forced_and_its_representative_is_a_gauge() -> Non
         assert B.rescaled_structure_equals(f, other)
 
 
-@expected_failure("every sign the cocycle gives a single root, a -> eps(a, x), is even (eps(-a, x) = eps(a, x)); the plate's "
+@expected_failure("every sign the cocycle gives a single root, a -> eps(a, x), is even (eps(-a, x) = eps(a, x)); the raster's "
                   "_SIGN is odd (sgn Q, then -sgn ht): it is no shadow of eps, and the cocycle's representative it could "
                   "have been read from is a gauge")
-def test_target_the_plates_sign_table_comes_from_the_cocycle() -> None:
-    """The coordinator's reading: the plate's hidden sign table (machine.plate._SIGN, run 2722) is the cocycle's shadow,
+def test_target_the_rasters_sign_table_comes_from_the_cocycle() -> None:
+    """The coordinator's reading: the raster's hidden sign table (modem.screen.raster._SIGN, run 2722) is the cocycle's shadow,
     a -> eps(a, x) for some lattice vector x (one per class of Q/2Q)."""
     sign = [int(s) for s in E._SIGN]
     assert any(all(B.cocycle(a, x) == sign[i] for i, a in enumerate(ROOTS)) for x in B.classes_mod_two())
@@ -117,17 +120,17 @@ def test_the_brackets_three_cases_on_ordered_root_pairs() -> None:
 
 
 def _turn(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
-    u, v = E.pair_rule(True)(e8.INDEX[a], e8.INDEX[b])
+    u, v = MP.pair_rule(True)(e8.INDEX[a], e8.INDEX[b])
     return ROOTS[u], ROOTS[v]
 
 
 def _pass(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
-    u, v = E.pair_rule('pass')(e8.INDEX[a], e8.INDEX[b])
+    u, v = MP.pair_rule('pass')(e8.INDEX[a], e8.INDEX[b])
     return ROOTS[u], ROOTS[v]
 
 
 def _fuse(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
-    """machine.plate 'fuse': <a, b> = -1 and a + b one wave only: one takes the sum, the other is hidden (no weight)."""
+    """modem.screen.raster 'fuse': <a, b> = -1 and a + b one wave only: one takes the sum, the other is hidden (no weight)."""
     i, j = e8.INDEX[a], e8.INDEX[b]
     if E.PROD[i, j] == -1 and E.PURE[e8.INDEX[a + b]] > 0:
         return a + b, ZERO
@@ -135,7 +138,7 @@ def _fuse(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
 
 
 def _light(a: e8.Root, b: e8.Root) -> tuple[e8.Root, e8.Root]:
-    """machine.plate 'light' on fresh chronons at a tick on which light hops: an opposite pair whose hidden lights are
+    """modem.screen.raster 'light' on fresh chronons at a tick on which light hops: an opposite pair whose hidden lights are
     opposite and |sigma(h)| + |sigma(a)| = 2 shows its hidden lights (h, -h), h = -_SIGN(a) u2."""
     i = e8.INDEX[a]
     if b == -a and E.SIGMA[i] == 0:
@@ -148,12 +151,12 @@ RULES = {'turn (True)': _turn, 'fuse': _fuse, 'light': _light, 'pass': _pass}
 RULE_CASE = {'turn (True)': 'fuse', 'fuse': 'fuse', 'light': 'annihilate', 'pass': 'commute'}
 
 
-@expected_failure("the plate's rules act on other pairs than their bracket case: 'turn' also exchanges on <a, b> = +1 (13440 "
+@expected_failure("the raster's rules act on other pairs than their bracket case: 'turn' also exchanges on <a, b> = +1 (13440 "
                   "pairs the bracket commutes) and passes the 240 opposite pairs; 'fuse' acts on 1568 of the 13440 pairs "
                   "with a + b a root (a + b one wave only); 'light' on 126 of the 240 opposite pairs (sigma 0); 'pass' on "
                   "pairs of all three cases (3136 commuting, 3024 fusing, 112 opposite)")
-def test_target_the_plates_rules_act_exactly_where_their_bracket_case_holds() -> None:
-    """The owner's reading as a target: each plate rule acts exactly on the pairs of its bracket case, with no put-in:
+def test_target_the_rasters_rules_act_exactly_where_their_bracket_case_holds() -> None:
+    """The owner's reading as a target: each raster rule acts exactly on the pairs of its bracket case, with no put-in:
     fuse and turn where a + b is a root, light where b = -a, and passing where the bracket is zero."""
     for name, rule in RULES.items():
         table = B.agreement(rule)
@@ -190,8 +193,8 @@ def test_light_is_reached_in_two_steps_of_the_brackets_meeting() -> None:
 
 @expected_failure("the turning rule (a, b) -> (-b, -a) on <a, b> = -1 sends the weight a + b to -(a + b); every meeting "
                   "built from the bracket keeps the weight, so no amplitude ever reaches the turn's output")
-def test_target_every_plate_rule_is_a_term_of_the_brackets_meeting() -> None:
-    """The plate's rules come out of the bracket: for every pair a rule acts on, its output has amplitude in the
+def test_target_every_raster_rule_is_a_term_of_the_brackets_meeting() -> None:
+    """The raster's rules come out of the bracket: for every pair a rule acts on, its output has amplitude in the
     bracket's two-body meeting exp(i theta Omega) for some theta (Omega = sum K^-1 ad (x) ad, the split Casimir)."""
     for name, rule in RULES.items():
         for a in ROOTS:
@@ -268,7 +271,7 @@ def test_the_central_term_appears_exactly_on_opposite_levels() -> None:
 def test_target_the_central_term_gives_each_light_one_electrons_energy() -> None:
     """Dirac 1930 and the 511 keV line: an electron and a positron at rest on opposite levels annihilate into two lights
     at light's speed, each carrying one electron's rest energy m_e c^2 (the PDG's m_e): E(light)/E(electron) = 1, in the
-    package's energy (machine.meetings.energy, the turns a day) plus the central term."""
+    package's energy (modem.screen.meetings.energy, the turns a day) plus the central term."""
     me = pdg.mass('S003').value
     for e in M.electron_roots():
         for m in (1, 2, 3):
@@ -306,7 +309,7 @@ def test_the_edges_join_holons_on_one_shell_by_the_bracket() -> None:
     """Frenkel and Kac 1980: in E9's level-1 module the holons are the points x of E8's lattice (e^x) and the root
     operator E_r's zero mode moves e^x to eps(r, x) e^(x + r) with no oscillator exactly when <r, x> = -1 (x and x + r
     on one shell, |x + r|^2 = |x|^2); for <r, x> >= 0 it vanishes. On the shell of the roots (grade 1) this is the
-    bracket: [E_r, E_a] = eps(r, a) E_(r + a). So the edges between holons (machine.holons: x to x + r) that the
+    bracket: [E_r, E_a] = eps(r, a) E_(r + a). So the edges between holons (modem.screen.quasicrystal: x to x + r) that the
     algebra moves along cleanly are the triangles of CRY-1888."""
     for r in ROOTS[:40]:
         for x in ROOTS:
@@ -332,7 +335,7 @@ def test_the_tick_lifted_to_the_algebra() -> None:
 
 def test_each_holon_touches_240_others_along_its_chronons() -> None:
     """Conway and Sloane (Sphere Packings, Lattices and Groups, ch. 4.8.1; Viazovska 2017, Ann. Math. 185, 991, for the
-    densest packing): E8's kissing number is 240. On the holon net (machine.holons: a holon at every lattice point, its
+    densest packing): E8's kissing number is 240. On the screen (modem.screen.quasicrystal: a holon at every lattice point, its
     chronons the edges to x + r): no lattice vector is shorter than a root, and the vectors of the least norm 2 are
     exactly the 240 roots, so each holon touches exactly 240 others, every touching along one chronon."""
     pts = B.lattice_vectors_up_to(2)
@@ -343,8 +346,8 @@ def test_each_holon_touches_240_others_along_its_chronons() -> None:
 def _screen_points(radius: float = 4) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """A4 = E8 cap V_5 (modem.screen.a4_basis), every point of norm <= radius^2 + 2 (so every shown point with its
     screen part within radius is listed: the window lies within norm 2): (lattice points, screen parts on V_(5,1),
-    shown) with shown = the hidden part on V_(5,2) inside the window (machine.holons.window)."""
-    from physics.machine import holons
+    shown) with shown = the hidden part on V_(5,2) inside the window (modem.screen.quasicrystal.window)."""
+    from physics.modem.screen import quasicrystal as holons
     from physics.modem import screen
     basis = np.array(screen.a4_basis(), dtype=np.int64)
     gram = basis @ e8.CARTAN @ basis.T
@@ -370,7 +373,7 @@ def test_the_shown_holons_have_five_and_tenfold_symmetry_and_no_period() -> None
     the screen V_(5,1) by a fifth of a turn while keeping the window, so the shown set is carried onto itself (five-fold);
     -1 (E8's central element) keeps it too (ten-fold); and no nonzero A4 vector has a nought hidden part, so no
     translation carries the shown set onto itself (not periodic)."""
-    from physics.machine import holons
+    from physics.modem.screen import quasicrystal as holons
     from physics.modem import screen
     pts, xy, shown = _screen_points()
     w = tick.tick_matrix()
@@ -427,13 +430,13 @@ def test_the_ticks_view_on_the_screen_is_a_turn_no_plane_lattice_has() -> None:
 def test_e8_on_its_golden_half_is_elser_and_sloanes_quasicrystal() -> None:
     """Elser and Sloane 1987 (J. Phys. A 20, 6161, doi 10.1088/0305-4470/20/18/016): E8 projected to four dimensions
     along its golden structure is a quasicrystal with the 600-cell's symmetry; the 240 roots go to two 600-cells whose
-    radii stand in the golden ratio. On the package's icosians (e8.icosian, multiplication by phi built from the tick):
+    radii stand in the golden ratio. On the package's icosians (math.e8.icosian, multiplication by phi built from the tick):
     on each Galois half the roots' norms are 120 of (5 + sqrt5)/5 and 120 of (5 - sqrt5)/5, ratio phi^2; each 120 is a
     600-cell (from a vertex: 12 at cos 36 deg, 20 at 60, 12 at 72, 30 at 90, and their opposites). The screen V_(5,1)
     lies in one half (test_icosian): the shown holons are a plane section of Elser and Sloane's quasicrystal's view."""
     from collections import Counter
-    from physics.e8 import icosian
-    from physics import alphabet
+    from physics.math.e8 import icosian
+    from physics.math import alphabet
     phi = alphabet.phi()
     C = np.array(e8.CARTAN, dtype=float)
     R = np.array(ROOTS, dtype=float)
@@ -479,7 +482,7 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
     determinant 5 of its Gram matrix), with counts over a disc of radius R equal to density x pi R^2 plus a remainder
     that grows slower than R^2; and the same share in every direction (seven sectors, a number the five-fold turn does
     not divide, each holds a seventh)."""
-    from physics.machine import holons
+    from physics.modem.screen import quasicrystal as holons
     rho = holons.area(holons.window()) / np.sqrt(5)
     pts, xy, shown = _screen_points(12)
     p = xy[shown]
@@ -494,7 +497,7 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
 def test_the_depth_blind_screen_is_not_penrose_and_the_layered_one_is() -> None:
     """de Bruijn 1981: Penrose's vertices are a cut-and-project with four pentagon windows on four layers. Read through
     one decagon (the depth-blind window, run 2727) the shown holons have edges at three lengths and stars of 3 or 4
-    edges; read by depth (run 2729, physics.modem.layers: E8 = A4 + A4' glued by 5, the depth k = 6Y mod 5, one
+    edges; read by depth (run 2729, physics.modem.screen.layers: E8 = A4 + A4' glued by 5, the depth k = 6Y mod 5, one
     pentagon window a depth) they are Penrose's vertex set: the target is reached there,
     tests/machine/test_screen_layers.py::test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling."""
     lengths, degrees, stars = B.screen_patterns(*_screen_points(9))
@@ -530,8 +533,8 @@ def test_the_level_one_states_grow_by_cardys_formula() -> None:
 
 def test_target_the_states_of_a_region_are_bounded_by_its_boundary() -> None:
     """'t Hooft 1993, Susskind 1995, Bekenstein 1973 (Bousso 2002's review): the states of a region are bounded by its
-    boundary, S <= A/4, A in Planck units (one link crossing the boundary one unit, as tests/spacetime/test_jacobson.py
-    reads a quarter per link). On the holon net (E8's lattice, links the roots), balls |x|^2 <= 2n, n = 1..3: the region's
+    boundary, S <= A/4, A in Planck units (one link crossing the boundary one unit, as tests/observer/spacetime/test_jacobson.py
+    reads a quarter per link). On the screen (E8's lattice, links the roots), balls |x|^2 <= 2n, n = 1..3: the region's
     states, one of 248 a holon, S = N log 248, against the links that cross its boundary (reached for these balls)."""
     for n in (1, 2, 3):
         inside, crossing = B.ball_counts(n)
@@ -598,17 +601,17 @@ def test_target_ryu_takayanagi_on_the_holon_node() -> None:
 
 
 # ------------------------------------------- 7. what E9 already has, used for the light run's reds (rule 22c)
-# Run 2728 (machine.photon, tests/machine/test_light_lead.py) left two reds: lights of more than one energy (Planck 1900)
+# Run 2728 (modem.screen.photon, tests/machine/test_light_lead.py) left two reds: lights of more than one energy (Planck 1900)
 # and the proton as a body (de Broglie 1924). Their targets are tested there (one target, one test); here each piece of
 # E9 tried is pinned as what it gives, read with E = nu (h = 1, nu in turns a tick; Planck 1900, Einstein 1905).
 
 def test_the_algebras_tick_makes_the_electrons_ring_of_five_a_ring_of_ten() -> None:
     """The tick lifted to the algebra (test_the_tick_lifted_to_the_algebra) signs exactly two of the six rings of five:
-    the electron's and the positron's (physics.particles names). On them w^5 E_e = -E_e, so their modes are the tenths
+    the electron's and the positron's (physics.math.kind names). On them w^5 E_e = -E_e, so their modes are the tenths
     (2k + 1)/10 turns a tick, among them 1/2, light's own frequency; the four neutral rings of five have the fifths k/5,
     never 1/2. The sign is forced: the same with node 0 lifted by theta or -theta, with every n_k inverted, and in other
     orders of the nine reflections."""
-    from physics import particles
+    from physics.math import kind as particles
     W = B.tick_lift(tick.STANDARD_ORDER)
     signed = [r for r in tick.rings() if len(r) == 5 and B.ring_signs(W, [r]) == {(5, -1): 1}]
     assert sorted(particles.particle(e8.Root(r[0])).name for r in signed) == ['e', 'e^c']
@@ -650,11 +653,11 @@ def test_the_levels_give_a_continuum_of_frequencies_to_bodies_and_none_to_light(
 
 
 def test_the_brackets_fusion_holds_no_baryon() -> None:
-    """The bracket's fusion case on the package's hadrons (particles.composites): a hadron's quarks become one root when
+    """The bracket's fusion case on the package's hadrons (observer.particles.composites): a hadron's quarks become one root when
     the nested bracket of its quark roots is not nought, i.e. the quark roots fuse step by step into a root. No baryon
     does (p, n, Delta++, Omega- have no fusing pair at all; Lambda, Sigma+, Xi0 one, but their sum has norm 4); of the
     mesons pi+ fuses into u2 (light's root, the W) and K0 into a root at rest; the others are opposite pairs or commute."""
-    from physics.particles import composites as CP
+    from physics.observer.particles import composites as CP
     fused = {name: B.fuses_to_one_root([e8.Root(p.root) for p in CP.quark_roots(name)]) for name in CP.HADRONS}
     assert {n for n, r in fused.items() if r is not None} == {'pi+', 'K0'}
     assert fused['pi+'] == ROOTS[E.U2POS] and E.SIGMA[e8.INDEX[fused['K0']]] == 0

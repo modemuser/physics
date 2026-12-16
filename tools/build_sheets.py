@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Build site/sheets/ from physics.cheatsheet (read-only) and copy built PDFs / sheets/nist.html / sheets/hypercube.html.
+"""Build site/sheets/ from physics.observer.sheets.cheatsheet (read-only) and copy built PDFs / sheets/nist.html.
 
-Never modifies physics/cheatsheet.py, tools/cheatsheet.py, sheets/nist.html, or sheets/hypercube.html (tools/hypercube.py
-writes it; the site's copy gets the site title and nav).
+Never modifies physics/observer/sheets/cheatsheet.py, tools/cheatsheet.py, or sheets/nist.html.
 """
 from __future__ import annotations
 
@@ -21,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import cheatsheet as C  # noqa: E402
+from physics.observer.sheets import cheatsheet as C  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
     SITE_BASE_URL,
@@ -76,8 +75,9 @@ def tag_html(src: str, claims_prefix: str = "../") -> str:
     return html.escape(tag)
 
 
-def render_page(title: str, body: str, mathjax: bool = True) -> str:
+def render_page(title: str, body: str, mathjax: bool = True, subbar: str = "") -> str:
     mj = MATHJAX_HEAD if mathjax else ""
+    sb = f"{subbar}\n" if subbar else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -90,7 +90,8 @@ def render_page(title: str, body: str, mathjax: bool = True) -> str:
         f"{mj}"
         "</head>\n"
         "<body>\n"
-        f"{site_nav(active='sheets', prefix='../')}\n"
+        f"{site_nav(active='tools', prefix='../')}\n"
+        f"{sb}"
         "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>{sw_html('sh.footer')} · <a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
@@ -163,7 +164,6 @@ def build_cheatsheet_html() -> str:
     parts = [
         f"<div class='title-row'><h1>{sw_html('sh.a3_page_title')}</h1>"
         f"<a class='page-action' href='cheatsheet.pdf'>{sw_html('nav.pdf_action')}</a></div>",
-        section_line("sheets", "cheatsheet", prefix="../"),
         f"<p>{sw_html('sh.a3_page_lead')}</p>",
         f"<h2><span class='num'>1</span> {sw_html('sh.a3_s1')}</h2>",
         render_series_html(),
@@ -174,7 +174,7 @@ def build_cheatsheet_html() -> str:
         f"<h2><span class='num'>4</span> {sw_html('sh.a3_s4')}</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
-    return render_page(f"Cheat sheets — {SITE_TITLE}", "\n".join(parts))
+    return render_page(f"{sw('sh.a3_title')} — {SITE_TITLE}", "\n".join(parts), subbar=section_line("tools", "by-subject", prefix="../"))
 
 
 def _pop_html(col_key: str, consts: str) -> str:
@@ -291,7 +291,7 @@ def render_article_sheets_html(prefix: str = "") -> str:
 
 
 def render_condensed_sheets_html(prefix: str = "") -> str:
-    """Render 'The sheets' body for letter.html from physics.cheatsheet condensed definitions."""
+    """Render 'The sheets' body for letter.html from physics.observer.sheets.cheatsheet condensed definitions."""
     # Sheet 1: Subjects by storeys
     head_cols = "".join(f"<th>{cell_to_html(lab)}</th>" for _, lab, _ in C.CONDENSED_COLUMNS)
     rows1 = [f"<tr><th class='rowhead'>Storey</th>{head_cols}</tr>"]
@@ -391,7 +391,7 @@ def _replace_val_macro(latex: str) -> str:
 
 
 def _render_machine_table_html(storeys: tuple[int, ...], entries_by_key: dict[tuple[int, str], list[tuple[str, tuple[str, ...]]]]) -> str:
-    from physics import machine_sheet as M  # noqa: E402
+    from physics.observer.sheets import machine_sheet as M  # noqa: E402
     hdr = "".join(
         f"<th>{cell_to_html(f'$E_{{{n}}}$')}"
         + (f"<br><span class='meta-line'>{html.escape(M.NAMES[n])}</span>" if n in M.NAMES else "")
@@ -418,7 +418,7 @@ def _render_machine_table_html(storeys: tuple[int, ...], entries_by_key: dict[tu
 
 
 def _render_f4_svg() -> str:
-    from physics import rotation_sheet as R  # noqa: E402
+    from physics.observer.sheets import rotation_sheet as R  # noqa: E402
     pts = R.points()
     w, h = 420, 420
     cx, cy = w / 2.0, h / 2.0
@@ -448,7 +448,7 @@ def _render_f4_svg() -> str:
 
 
 def build_unskewed_html(pdfs: dict[str, bool]) -> str:
-    from physics import machine_sheet as M, rotation_sheet as R, views_sheet as V  # noqa: E402
+    from physics.observer.sheets import machine_sheet as M, rotation_sheet as R, views_sheet as V  # noqa: E402
 
     entries_by_key: dict[tuple[int, str], list[tuple[str, tuple[str, ...]]]] = {}
     for st, concept, txt, ptrs in M.entries():
@@ -494,7 +494,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<tbody>{inb_rows}</tbody></table></div>"
     )
 
-    # Section 3: rotation quantities and world in Planck units
+    # Section 3: rotation quantities and universe in Planck units
     q_rows = "".join(
         f"<tr><td>{html.escape(q.name)}</td><td>{html.escape(q.group)}</td>"
         f"<td><code>{html.escape(str(q.si_exp))}</code></td><td>{html.escape(q.unit or '1')}</td>"
@@ -510,7 +510,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<tr><td>{html.escape(w.name)}</td><td>{cell_to_html(w.formula)}</td>"
         f"<td class='num'><code>{w.value:.4g}</code></td>"
         f"<td>{cell_to_html(w.machine) if w.machine else '—'}</td></tr>"
-        for w in R.world()
+        for w in R.universe()
     )
     w_table = (
         "<div class='table-scroll'><table class='data'>"
@@ -525,14 +525,13 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
     ]
     parts_meta = (
         f"<p class='meta-line'>{sw_html('sh.unskewed_parts')} {' · '.join(part_links)} · "
-        f"<a href='hypercube.html'>{sw_html('sh.cube_title')}</a></p>"
-        if part_links else f"<p class='meta-line'><a href='hypercube.html'>{sw_html('sh.cube_title')}</a></p>"
+        f"<a href='../hypercube/index.html'>{sw_html('sh.cube_title')}</a></p>"
+        if part_links else f"<p class='meta-line'><a href='../hypercube/index.html'>{sw_html('sh.cube_title')}</a></p>"
     )
     pdf_act = f"<a class='page-action' href='cheatsheet-unskewed.pdf'>{sw_html('nav.pdf_action')}</a>" if pdfs.get("cheatsheet-unskewed.pdf") else ""
 
     body = "\n".join([
         f"<div class='title-row'><h1>{sw_html('sh.unskewed_page_title')}</h1>{pdf_act}</div>",
-        section_line("sheets", "cheatsheet-unskewed", prefix="../"),
         f"<p>{sw_html('sh.unskewed_page_lead')}</p>",
         parts_meta,
         f"<h2><span class='num'>1</span> {sw_html('sh.unskewed_s1')}</h2>",
@@ -547,21 +546,20 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<h2><span class='num'>3</span> {sw_html('sh.unskewed_s3')}</h2>",
         _render_f4_svg(),
         q_table,
-        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_world')}</h3>",
+        f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_chronons')}</h3>",
         w_table,
     ])
-    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body)
+    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "machine-view", prefix="../"))
 
 
 def build_big_html() -> str:
     body = (
         f"<div class='title-row'><h1>{sw_html('sh.big_page_title')}</h1>"
         f"<a class='page-action' href='cheatsheet-big.pdf'>{sw_html('nav.pdf_action')}</a></div>"
-        + section_line("sheets", "cheatsheet-big", prefix="../")
         + f"<p>{sw_html('sh.big_legend')}</p>"
         + render_big_sheet_panzoom_html()
     )
-    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body)
+    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "one-page-table", prefix="../"))
 
 
 def collect_sheet_stats() -> dict:
@@ -625,43 +623,16 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     body = (
         "<header class='hero'>"
         f"<h1>{sw_html('sh.pdg_title')}</h1>"
-        f"{breadcrumb([('Sheets', 'index.html')], 'PDG sheet')}"
+        f"{breadcrumb([('Tools', '../holodeck/index.html'), ('Tables', 'index.html')], 'PDG sheet')}"
         f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"
         f"<p>{sw_html('sh.pdg_slot_body')}{data_note} · "
         "<a href='../status/pdg.html'>PDG</a> · <a href='nist.html'>NIST</a> · "
-        "<a href='cheatsheet.html'>A3 sheets</a> · <a href='index.html'>Overview</a>.</p>"
+        f"<a href='cheatsheet.html'>{sw_html('nav.by_subject')}</a> · <a href='index.html'>{sw_html('nav.tables')}</a>.</p>"
         "</section>"
     )
     return render_page(f"PDG sheet — {SITE_TITLE}", body, mathjax=False)
-
-
-HYPERCUBE_BLURB = sw("sh.cube_desc")
-def _follow_site_theme(raw: str) -> str:
-    """A page whose palette follows only the system theme (@media (prefers-color-scheme: dark) { :root { ... } }) made
-    to follow the site's theme button as well: data-theme on <html> wins over the system."""
-    m = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{(.*?)\}\s*\}", raw, re.S)
-    if not m:
-        return raw
-    dark = m.group(1)
-    rule = ("@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {" + dark + "}\n}\n"
-            ":root[data-theme=\"dark\"] {" + dark + "}")
-    return raw[:m.start()] + rule + raw[m.end():]
-
-
-def publish_hypercube_html(raw: str) -> str:
-    """sheets/hypercube.html (written by tools/hypercube.py, self-contained) with the site's title and menu put in, and
-    its palette following the menu's theme button; the page's own content is not touched."""
-    if SITE_TITLE not in raw:
-        raw = re.sub(
-            r"<title>(.*?)</title>",
-            lambda m: f"<title>{m.group(1)} — {html.escape(SITE_TITLE)}</title>",
-            raw,
-            count=1,
-        )
-    raw = raw.replace("</h1>", "</h1>\n" + breadcrumb([("Sheets", "index.html")], "Hypercube"), 1)
-    return insert_site_nav(_follow_site_theme(raw), active="sheets", prefix="../")
 
 
 # The NIST sheet is a light page (its colours are fixed in its SVG): it sits on the site's background under the site's
@@ -704,7 +675,7 @@ def publish_nist_html(raw: str) -> str:
 
 
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
-                has_hypercube: bool = False, has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
+                has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
     t = stats["tables"]
     big = stats["big"]
     unskew_pdfs = []
@@ -721,17 +692,16 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
         data_links.append("<a href='nist.json'>nist.json</a>")
     if has_pdg_json:
         data_links.append("<a href='pdg.json'>pdg.json</a>")
-    related = []
-    if has_hypercube:
-        related.append(f"<a href='hypercube.html'>{sw_html('sh.cube_title')}</a> ({sw_html('sh.cube_desc')})")
-    related.append(f"<a href='pdg.html'>{sw_html('sh.pdg_title')}</a>")
+    related = [
+        f"<a href='../hypercube/index.html'>{sw_html('sh.cube_title')}</a> ({sw_html('sh.cube_desc')})",
+        f"<a href='pdg.html'>{sw_html('sh.pdg_title')}</a>",
+    ]
     if has_nist:
         related.append(f"<a href='nist.html'>{sw_html('sh.nist_title')}</a>")
     related_html = f"<p class='sec-note'>{sw_html('sh.related_lbl')} " + " · ".join(related) + ".</p>"
     body = f"""
 <header class="hero">
   <h1>{sw_html('sh.title')}</h1>
-  {section_line("sheets", "sheets-index", prefix="../")}
   <p class="lead">{sw_html('sh.lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
@@ -757,7 +727,7 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
 </section>
 {related_html}
 """
-    return render_page(f"Sheets — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"{sw('sh.title')} — {SITE_TITLE}", body, mathjax=False, subbar=section_line("tools", "tables", prefix="../"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -783,13 +753,9 @@ def main(argv: list[str] | None = None) -> int:
             if os.path.isfile(ep):
                 shutil.copy2(ep, os.path.join(out_dir, extra))
 
-    hc_html = os.path.join(root, "sheets", "hypercube.html")
-    has_hypercube = os.path.isfile(hc_html)
-    if has_hypercube:
-        with open(hc_html, encoding="utf-8") as f:
-            raw_hc = f.read()
-        with open(os.path.join(out_dir, "hypercube.html"), "w", encoding="utf-8") as f:
-            f.write(publish_hypercube_html(raw_hc))
+    stale_hc = os.path.join(out_dir, "hypercube.html")
+    if os.path.exists(stale_hc):
+        os.remove(stale_hc)
 
     pdg_json = os.path.join(root, "sheets", "pdg.json")
     has_pdg_json = os.path.isfile(pdg_json)
@@ -818,13 +784,12 @@ def main(argv: list[str] | None = None) -> int:
     stats["has_nist_json"] = has_nist_json
     stats["has_pdg"] = has_pdg
     stats["has_pdg_json"] = has_pdg_json
-    stats["has_hypercube"] = has_hypercube
     with open(os.path.join(out_dir, "sheets.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, indent=2, sort_keys=True)
         f.write("\n")
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root), has_hypercube,
+        f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root),
                             has_pdg_json=has_pdg_json, has_nist_json=has_nist_json))
 
     print(

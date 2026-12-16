@@ -12,11 +12,11 @@ plan, 15 Dec). Read-only: no file of the package changes; the output goes to .nu
         subprocess and checks that every test ends the same (mark, message, printed output).
     python tools/numwatch.py names [--json]
         A static graph name -> users over the package, its tests and tools/ (and holodeck/): the module-level UPPERCASE
-        constants, the public names of physics.alphabet and the Settings of physics.config. Lists the names never used,
+        constants, the public names of physics.math.alphabet and the Settings of physics.config. Lists the names never used,
         those used only in their own module and those used only by tests.
     python tools/numwatch.py sheets [--out DIR]
-        Every number shown in a cell of the sheets (physics.cheatsheet's render and render_big, with
-        sheets/cells/*.tsv; physics.machine_sheet, physics.views_sheet and physics.rotation_sheet), by row, each
+        Every number shown in a cell of the sheets (physics.observer.sheets.cheatsheet's render and render_big, with
+        sheets/cells/*.tsv; physics.observer.sheets.machine_sheet, physics.observer.sheets.views_sheet and physics.observer.sheets.rotation_sheet), by row, each
         classified (rule 10: a number appears only as the output of a tested law):
           produced   produced by a package function at build time (an f-string, str() or format() of a computed value);
           formula    typed in a cell as part of a formula (an exponent, a coefficient, a term with a symbol);
@@ -721,7 +721,7 @@ def names_report() -> dict:
             for n in targets:
                 if UPPER.match(n) and not n.startswith("__"):
                     defs.setdefault((f.module, n), {"kind": "constant", "file": rel(f.path), "line": st.lineno})
-            if f.module == "physics.alphabet":
+            if f.module == "physics.math.alphabet":
                 names = targets if isinstance(st, (ast.Assign, ast.AnnAssign)) else \
                     [st.name] if isinstance(st, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) else []
                 for n in names:
@@ -874,11 +874,11 @@ def cmd_names(args: argparse.Namespace) -> int:
 
 # ---- sheets ----------------------------------------------------------------------------------------------------------
 
-SHEETS = (("cheat sheet", "physics.cheatsheet", "render", "physics.tests.test_cheatsheet"),
-          ("big sheet", "physics.cheatsheet", "render_big", "physics.tests.test_cheatsheet"),
-          ("machine sheet", "physics.machine_sheet", "render", "physics.tests.test_machine_sheet"),
-          ("views sheet", "physics.views_sheet", "render", "physics.tests.test_views_sheet"),
-          ("rotation sheet", "physics.rotation_sheet", "render", "physics.tests.test_rotation_sheet"))
+SHEETS = (("cheat sheet", "physics.observer.sheets.cheatsheet", "render", "physics.tests.observer.sheets.test_cheatsheet"),
+          ("big sheet", "physics.observer.sheets.cheatsheet", "render_big", "physics.tests.observer.sheets.test_cheatsheet"),
+          ("machine sheet", "physics.observer.sheets.machine_sheet", "render", "physics.tests.observer.sheets.test_machine_sheet"),
+          ("views sheet", "physics.observer.sheets.views_sheet", "render", "physics.tests.observer.sheets.test_views_sheet"),
+          ("rotation sheet", "physics.observer.sheets.rotation_sheet", "render", "physics.tests.observer.sheets.test_rotation_sheet"))
 CELLS_DIR = ROOT / "sheets" / "cells"
 
 # what the f-strings, str() and format() of the package produce while the sheets are built
@@ -1386,7 +1386,7 @@ def _cells(modules: dict[str, Any]) -> list[tuple[str, tuple[str, ...]]]:
         for name, v in vars(mod).items():
             if not name.startswith("__") and isinstance(v, (dict, tuple, list)):
                 walk(v, 0)
-    ms = modules.get("physics.machine_sheet")
+    ms = modules.get("physics.observer.sheets.machine_sheet")
     if ms is not None and hasattr(ms, "entries"):
         for e in ms.entries():
             out.append((e[2], tuple(e[3])))
@@ -1395,7 +1395,7 @@ def _cells(modules: dict[str, Any]) -> list[tuple[str, tuple[str, ...]]]:
             parts = line.split("\t")
             if len(parts) >= 4 and not line.startswith(("#", "row\t")):
                 out.append((parts[2], (parts[3].strip(),)))
-    cs = modules.get("physics.cheatsheet")
+    cs = modules.get("physics.observer.sheets.cheatsheet")
     if cs is not None and hasattr(cs, "split_cell"):
         extra = []
         for t, p in out:

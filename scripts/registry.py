@@ -10,7 +10,7 @@ def lean_path(ref):
 ROPES = [('BOT', 'bottom', 'The bottom: bits, ticks, the event of two, the net'), ('STA', 'statics', 'Gravity at rest'),
          ('EIN', 'einstein', 'Einstein in time'),
          ('QUA', 'quantum', 'Quantum'), ('WAL', 'wall', 'The wall and the region'), ('MAT', 'matter', 'Matter, charge, the tower'),
-         ('COS', 'cosmology', 'Cosmology: the world as a whole, its beginning and its end (no comparison with measurements yet)'),
+         ('COS', 'cosmology', 'Cosmology: the universe as a whole, its beginning and its end (no comparison with measurements yet)'),
          ('PRJ', 'project', 'Papers, cleanup, tooling'),
          # The bridges from the clean crystal to the old one (27 to 28 Nov), archived on the old map; ids stay CRY-nnn.
          ('REB', 'rebase', 'Bridges from the clean crystal to the old one (archived 28 Nov; ids CRY-nnn)')]
@@ -534,7 +534,7 @@ if __name__ == '__main__':
         g['WHICH'] = 'new'; make_established()   # ESTABLISHED.md: everything green, the named laws and the established results (10 Dec 2026)
         import subprocess
         for w in ('old', 'new'):
-            subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/crystal.html written' if w == 'new' else 'site/crystal-old.html written')
-        subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/one-map.html: old and new maps through time, four zooms, the structure as drawn each day
+            subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/proofs.html written' if w == 'new' else 'site/proofs-old.html written')
+        subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/progress.html: earlier and current records through time, four zooms, the structure as drawn each day
     elif cmd == 'find': find(rest)
     elif cmd == 'next': next_id(rest[0])

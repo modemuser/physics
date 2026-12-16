@@ -1,8 +1,8 @@
 """The three sides (16 Dec): the machine, the modem and the observer, with a strict separation.
 
 The machine is E8: it runs on the algebra alone and names nothing. The modem is E9: it translates. The observer stands
-at E10 to E12 (spacetime at E12) and names what it sees; between them stands the dictionary (physics.dictionary). The table
-(physics.cheatsheet.THREE_SIDES, the sheet "the three sides"; the book's section of the same name) puts the three side
+at E10 to E12 (spacetime at E12) and names what it sees; between them stands the dictionary (physics.observer.dictionary). The table
+(physics.observer.sheets.cheatsheet.THREE_SIDES, the sheet "the three sides"; the book's section of the same name) puts the three side
 by side in five groups: what the storey is, how the tick moves, numbers and counting, how it is arranged, what lives
 there and how it reads. Every cell points at the test that holds it:
     T  a test holds it (most are tests of earlier runs: the cell points at them, they are not repeated here);
@@ -20,7 +20,7 @@ from fractions import Fraction
 
 import sympy as sp
 
-from physics import cheatsheet as C
+from physics.observer.sheets import cheatsheet as C
 from physics.tests.targets import expected_failure, run_module
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -123,8 +123,9 @@ def test_the_letter_and_the_note_carry_each_groups_first_rows() -> None:
 def test_the_three_sides_are_e8_e9_and_e10_to_e12() -> None:
     """The machine is E8 (the holon: positive definite, the machine's side of physics.sides), the modem E9 (the stack:
     degenerate, the modem's side), the observer E10 to E12 (Lorentzian), with spacetime at E12."""
-    from physics import dictionary, sides
-    from physics.e8 import series as S
+    from physics.observer import dictionary
+    from physics import sides
+    from physics.math.e8 import series as S
     assert S.kind_of_form(8) == "positive" and S.kind_of_form(9) == "degenerate"
     assert all(S.kind_of_form(n) == "Lorentzian" for n in (10, 11, 12))
     assert dictionary.STOREYS[8] == "the holon" and "modem" in dictionary.STOREYS[9] and dictionary.STOREYS[12] == "space-time"
@@ -137,8 +138,8 @@ def test_the_form_makes_a_sphere_a_flat_space_and_a_hyperbolic_space() -> None:
     (all of norm 2, finitely many); E9's form has the null root delta in its radical and is positive on the rest, so
     its level sets are flat Euclidean spaces (the affine space E9's group acts on); from E10 the form is (n - 1, 1), and
     the vectors of norm -1 make the hyperboloid model of hyperbolic space (a vector of negative norm exists)."""
-    from physics import e8
-    from physics.e8 import en, series as S
+    from physics.math import e8
+    from physics.math.e8 import en, series as S
     assert {S.norm(8, tuple(r)) for r in e8.ROOTS} == {2}
     C9 = sp.Matrix(en.cartan(9))
     assert C9 * sp.Matrix(S.delta(9)) == sp.zeros(9, 1) and S.inertia(9) == (8, 0, 1)
@@ -160,8 +161,8 @@ def test_the_symmetry_group_is_finite_then_affine() -> None:
     group W(E8) x| Q(E8) (Kac 1990, Prop. 6.5): for every root alpha of E8 the product of the reflections in
     delta - alpha and in alpha is the translation t_alpha, v -> v - <v, alpha> delta, along the null root, and the
     translations add as the roots do, t_alpha t_beta = t_(alpha + beta): E8's lattice of translations."""
-    from physics import e8
-    from physics.e8 import en, series as S
+    from physics.math import e8
+    from physics.math.e8 import en, series as S
     assert S.group_order(8) == 696729600 and S.group_order(9) is None
     Cm = sp.Matrix(en.cartan(9))
     d = sp.Matrix(S.delta(9))
@@ -182,7 +183,7 @@ def test_the_modems_tick_is_a_jordan_block_along_delta() -> None:
     minimal polynomial, a Jordan block of size 2 at the eigenvalue 1. A day of it, C^30, is the identity plus a
     nilpotent shear whose image is the null root: C^(30k) = 1 + k (C^30 - 1), every vector moved along delta, linearly
     in k. The machine's turn closes, the modem's grows by a straight line (polynomially), the observer's by a factor."""
-    from physics.e8 import series as S
+    from physics.math.e8 import series as S
     x = sp.Symbol("x")
     Cx = S.coxeter_exact(9)
     p = sp.Poly((x + 1) * (x ** 2 + x + 1) * (x ** 4 + x ** 3 + x ** 2 + x + 1), x)
@@ -197,7 +198,7 @@ def test_the_modems_tick_is_a_jordan_block_along_delta() -> None:
     pc = at(p)
     assert (Cx - one) * pc != sp.zeros(9, 9)
     assert (Cx - one) ** 2 * pc == sp.zeros(9, 9)
-    from physics.counts import DAY as day                                                # the tick's order on E8
+    from physics.math.counts import DAY as day                                                # the tick's order on E8
     N = Cx ** day - one
     assert N != sp.zeros(9, 9) and N * N == sp.zeros(9, 9)
     d = sp.Matrix(S.delta(9))
@@ -210,7 +211,7 @@ def test_the_modems_counts_lie_dense_on_one_line() -> None:
     of B ticks gives B + 1 points, evenly spaced by 2/B, so the counts are discrete and their line is one; every
     fraction of (-1, 1) is reached by some counts, and the line's angle theta = arcsin u is not a fraction (light's
     pi/2): discrete counts on one continuous line."""
-    from physics import alphabet
+    from physics.math import alphabet
     from physics.modem import projection as P
     for B in (30, 120):
         us = sorted({P.from_counts(E, B - E).u for E in range(B + 1)})
@@ -226,8 +227,8 @@ def test_at_the_modems_flat_place_light_runs_at_one() -> None:
     """Light's two halves, +-u2, are one orbit of the tick of period 2 (the tick sends each to the other): frequency
     1/2 a tick. At the modem's flat place alpha = omega = 1/2 the step is u = 0, the clock N = alpha/omega = 1, the
     ruler psi^2 = (2 omega)^2 = 1, so light's local speed N/psi^2 there is 1."""
-    from physics import alphabet
-    from physics.machine import plate as E
+    from physics.math import alphabet
+    from physics.modem.screen import raster as E
     assert E.TICK_PERM[E.U2POS] == E.U2NEG and E.TICK_PERM[E.U2NEG] == E.U2POS
     half = Fraction(1, 2)
     u = alphabet.u_from_shares(half, half)
@@ -245,13 +246,13 @@ def test_the_machine_reads_no_projection() -> None:
 
 
 # ------------------------------------------------------------------------------ the targets not yet reached
-@expected_failure("the package computes no root multiplicity of a hyperbolic algebra: physics.e8.series has the real "
+@expected_failure("the package computes no root multiplicity of a hyperbolic algebra: physics.math.e8.series has the real "
                   "roots and Kac's fundamental set, not the multiplicities of E10's imaginary roots")
 def test_target_e10s_root_multiplicities_at_level_one_are_the_partitions_in_eight_colours() -> None:
     """Kac, Moody and Wakimoto 1988 (Kac 1990, ch. 13): the imaginary roots of E10 at level one have multiplicity
     p_8(1 - alpha^2/2), the partitions in eight colours (the coefficients of 1/eta^8): 8 for norm 0, 44 for norm -2,
     192 for norm -4."""
-    from physics.e8 import series as S
+    from physics.math.e8 import series as S
     mult = getattr(S, "root_multiplicity")
     d = S.delta(10)
     assert mult(10, d) == 8
@@ -261,12 +262,12 @@ def test_target_e10s_root_multiplicities_at_level_one_are_the_partitions_in_eigh
 
 
 @expected_failure("the package ties no arrow to the stack: the level n of a frame a + n delta is counted (the tick "
-                  "shifts it, CRY-053), but nothing reads its growth as the observer's arrow (physics.stack has no arrow)")
+                  "shifts it, CRY-053), but nothing reads its growth as the observer's arrow (physics.modem.stack has no arrow)")
 def test_target_the_stacks_growth_is_the_observers_arrow() -> None:
     """The modem's arrow (the owner's reading, 16 Dec): the stack only grows along delta, and its growth is the
-    arrow the observer reads: the second law's count, which rises from the start both ways on the plate (CRY-NEW-515),
+    arrow the observer reads: the second law's count, which rises from the start both ways on the raster (CRY-NEW-515),
     is the level the stack has reached."""
-    from physics import stack
+    from physics.modem import stack
     arrow = getattr(stack, "arrow_of_levels")
     assert arrow(30) > arrow(0)
 
@@ -276,7 +277,7 @@ def test_target_the_stacks_growth_is_the_observers_arrow() -> None:
 def test_target_the_observers_measure_is_hyperbolic_volume() -> None:
     """The observer's measure is the volume of hyperbolic space (n - 1 dimensions at E_n): a ball of radius r holds
     a volume growing as exp((n - 2) r), so the count of E10's chambers within r of one grows as exp(8 r)."""
-    from physics.e8 import series as S
+    from physics.math.e8 import series as S
     count = getattr(S, "chambers_within")
     import math
     assert abs(math.log(count(10, 6.0) / count(10, 5.0)) - 8) < 0.5

@@ -307,9 +307,10 @@ def load_registry_counts(root: str) -> dict[str, int]:
     }
 
 
-def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: bool = False, mathjax: bool = False) -> str:
+def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: bool = False, mathjax: bool = False, subbar: str = "") -> str:
     cls = "site-wrap site-narrow" if narrow else "site-wrap"
     mj = MATHJAX_HEAD if mathjax else ""
+    sb = f"{subbar}\n" if subbar else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -323,6 +324,7 @@ def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: b
         "</head>\n"
         "<body>\n"
         f"{site_nav(active=active, prefix=prefix)}\n"
+        f"{sb}"
         f"<div class='{cls}'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>{sw_html('nav.footer_base')} <code>{SITE_BASE_URL}/</code> · "
@@ -728,10 +730,10 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
 
     # 6. Quantities with no route (pdg.json missing)
     misses_missing: list[dict] = []
-    miss_test = tests_by_spec.get("particles/test_pdg_views.py::test_what_stays_missing_says_why")
-    miss_line = miss_test["lineno"] if miss_test else _find_symbol_line(root, "src/python/physics/tests/particles/test_pdg_views.py", r"def\s+test_what_stays_missing_says_why")
-    miss_doc = (miss_test["doc"] if miss_test else "") or _module_docstring_sentence(root, "src/python/physics/particles/pdg_views.py")
-    mr_line = _find_symbol_line(root, "src/python/physics/particles/pdg_views.py", r"MISSING_REASON")
+    miss_test = tests_by_spec.get("observer/particles/test_pdg_views.py::test_what_stays_missing_says_why")
+    miss_line = miss_test["lineno"] if miss_test else _find_symbol_line(root, "src/python/physics/tests/observer/particles/test_pdg_views.py", r"def\s+test_what_stays_missing_says_why")
+    miss_doc = (miss_test["doc"] if miss_test else "") or _module_docstring_sentence(root, "src/python/physics/observer/particles/pdg_views.py")
+    mr_line = _find_symbol_line(root, "src/python/physics/observer/particles/pdg_views.py", r"MISSING_REASON")
     for m in pdg.get("missing") or []:
         misses_missing.append(_make_card(
             cid=m["pdgid"],
@@ -741,12 +743,12 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
             metric_text=m.get("missing_reason") or "",
             badge=sw("home.card_no_route"),
             badge_cls="badge-warn",
-            proof_url=f"{REPO_URL}/blob/main/src/python/physics/tests/particles/test_pdg_views.py#L{miss_line}",
+            proof_url=f"{REPO_URL}/blob/main/src/python/physics/tests/observer/particles/test_pdg_views.py#L{miss_line}",
             proof_label="test_what_stays_missing_says_why",
             words_href="status/pdg.html",
             words_label=sw("home.card_pdg_status"),
-            code_url=f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L{mr_line}",
-            code_label="physics/particles/pdg_views.py",
+            code_url=f"{REPO_URL}/blob/main/src/python/physics/observer/particles/pdg_views.py#L{mr_line}",
+            code_label="physics/observer/particles/pdg_views.py",
             code_doc=miss_doc,
             is_miss=True,
         ))
@@ -1000,21 +1002,20 @@ def build_holodeck_placeholder(root: str, site_dir: str) -> None:
     os.makedirs(hdir, exist_ok=True)
     body = f"""
 <h1>{sw_html('home.holo_title')}</h1>
-{section_line("see", "holodeck", prefix="../")}
 <div class="panel">
   <p><span class="badge">{sw_html('home.holo_badge')}</span> {sw_html('home.holo_note')} (<code>holodeck/</code>)</p>
-  <p>{sw_html('home.holo_browse')} <a href="../note.html">Read</a>{sw_html('home.holo_sheets')} <a href="../sheets/index.html">Sheets</a>{sw_html('home.holo_status')} <a href="../status/index.html">Status</a>, · <a href="../two_stars.html">{sw_html('home.holo_stars')}</a>.</p>
+  <p>{sw_html('home.holo_browse')} <a href="../note.html">Read</a>{sw_html('home.holo_sheets')} <a href="../sheets/index.html">Tools</a>{sw_html('home.holo_status')} <a href="../status/index.html">Status</a>.</p>
 </div>
 """
     with open(os.path.join(hdir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_shell(f"{sw('home.holo_title')} — {SITE_TITLE}", active="see", body=body, prefix="../", narrow=True))
+        f.write(render_shell(f"{sw('home.holo_title')} — {SITE_TITLE}", active="tools", body=body, prefix="../", narrow=True, subbar=section_line("tools", "holodeck", prefix="../")))
 
 
 def build_paper_index_fallback(root: str, site_dir: str) -> None:
     pdir = os.path.join(site_dir, "paper")
     os.makedirs(pdir, exist_ok=True)
     idx = os.path.join(pdir, "index.html")
-    if os.path.isfile(idx) and "class='sitenav'" in open(idx, encoding="utf-8").read():
+    if os.path.isfile(idx) and site_nav(active="read", prefix="../") in open(idx, encoding="utf-8").read():
         return
     # CI's job papers writes a bare listing (no menu) as paper/index.html; it is replaced here by the site's page,
     # which lists the same named PDFs, so every page of the site carries the one menu.
@@ -1045,7 +1046,6 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
 # (address in site/, fixed bar?, the page's own CSS to move its fixed parts below the bar)
 FRAMED_PAGES = (
     ("holodeck/index.html", False, ""),   # made by holodeck/build_index.py, when the holodeck is in the tree
-    ("two_stars.html", True, "#ui{top:calc(var(--sn-h) + 12px)} #ui .subnav{margin:0 0 8px;font-size:12px}"),
 )
 
 
@@ -1058,19 +1058,13 @@ def frame_copied_pages(site_dir: str) -> int:
         raw = open(path, encoding="utf-8").read()
         if "class='sitenav'" in raw:
             continue
-        if rel == "two_stars.html":
-            raw = raw.replace("</h1>", "</h1>" + section_line("see", "two-stars", prefix=""), 1)
-        elif rel == "holodeck/index.html":
-            raw = raw.replace("</h1>", "</h1>\n" + section_line("see", "holodeck", prefix="../"), 1)
-        raw = insert_site_nav(raw, active=nav_section_for(rel), prefix=nav_prefix_for(rel), fixed=fixed, extra_css=css)
+        subbar = ""
+        if rel == "holodeck/index.html":
+            subbar = section_line("tools", "holodeck", prefix="../")
+        raw = insert_site_nav(raw, active=nav_section_for(rel), prefix=nav_prefix_for(rel), fixed=fixed, extra_css=css, subbar=subbar)
         with open(path, "w", encoding="utf-8") as f:
             f.write(raw)
         n += 1
-    # Canonicalize sims/run1893/two_stars.html as a redirect stub to two_stars.html
-    sim_dir = os.path.join(site_dir, "sims", "run1893")
-    os.makedirs(sim_dir, exist_ok=True)
-    with open(os.path.join(sim_dir, "two_stars.html"), "w", encoding="utf-8") as f:
-        f.write(redirect_stub_html("../../two_stars.html", f"{SITE_BASE_URL}/two_stars.html", sw("home.stars_title"), "Two stars"))
     return n
 
 

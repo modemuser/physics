@@ -1,1 +1,1 @@
-"""Tests of the machine: the plate (physics.machine)."""
+"""Tests of the machine: the raster (physics.machine)."""

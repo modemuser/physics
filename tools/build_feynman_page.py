@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write site/feynman.html: Feynman diagrams drawn from the package's own histories (physics.particles.feynman).
+"""Write site/feynman.html: Feynman diagrams drawn from the package's own histories (physics.modem.screen.feynman).
 
 A line is an E8 root that ticks (E_a -> eta(a) E_(wa)); after a tick it may meet a standing root h with <a, h> = -1
 and become a + h, with weight c_h eps(a, h). The page explains this with its formulas, draws real histories of one
@@ -32,17 +32,18 @@ from site_common import REPO_URL, nav_section_for, section_line  # noqa: E402
 from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 from site_words import sw, sw_html  # noqa: E402
 
-from physics import particles as P  # noqa: E402
-from physics.e8 import INDEX, ROOTS, Root, inner  # noqa: E402
+from physics.math import kind as P  # noqa: E402
+from physics.math.e8 import INDEX, ROOTS, Root, inner  # noqa: E402
 from physics.machine.tick import DAY, HOUR  # noqa: E402
-from physics.particles import feynman as F, masses as MS  # noqa: E402
+from physics.modem.screen import feynman as F
+from physics.observer.particles import masses as MS  # noqa: E402
 
-FEYNMAN_REL = "src/python/physics/particles/feynman.py"
-MASSES_REL = "src/python/physics/particles/masses.py"
+FEYNMAN_REL = "src/python/physics/modem/screen/feynman.py"
+MASSES_REL = "src/python/physics/observer/particles/masses.py"
 TESTS = (
-    ("src/python/physics/tests/particles/test_masses.py", "test_the_tick_lifted_to_the_signs"),
-    ("src/python/physics/tests/particles/test_masses.py", "test_electron_masses_are_the_ring_modes"),
-    ("src/python/physics/tests/particles/test_particles.py", "test_every_corner_keeps_charge_and_colour"),
+    ("src/python/physics/tests/observer/particles/test_masses.py", "test_the_tick_lifted_to_the_signs"),
+    ("src/python/physics/tests/observer/particles/test_masses.py", "test_electron_masses_are_the_ring_modes"),
+    ("src/python/physics/tests/math/kind/test_particles.py", "test_every_corner_keeps_charge_and_colour"),
     ("src/python/physics/tests/modem/test_modem.py", None),
 )
 K_DRAW = 3          # orders drawn and walked one by one (over an hour)
@@ -317,7 +318,6 @@ def build(site_dir: str) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('fd.title')}</h1>
-  {section_line('method', 'feynman', prefix='')}
   <p class="lead">{sw_html('fd.lead')}</p>
   <p class="meta-line">{sw_html('fd.meta')} ({_code(FEYNMAN_REL)})</p>
 </header>
@@ -336,7 +336,7 @@ def build(site_dir: str) -> str:
 
 <section id="diagrams">
 <h2>{sw_html('fd.sec_drawn')}</h2>
-<p>{sw_html('fd.drawn_intro', name=p0.name, charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> ({_code('src/python/physics/particles/__init__.py', 'particle')}; {meets} / {len(H)})</p>
+<p>{sw_html('fd.drawn_intro', name=p0.name, charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> ({_code('src/python/physics/math/kind/__init__.py', 'particle')}; {meets} / {len(H)})</p>
 <ul class="fd-key">
   <li>{sw_html('fd.key_line')}</li>
   <li>{sw_html('fd.key_corner')}</li>
@@ -362,7 +362,14 @@ def build(site_dir: str) -> str:
 </ul>
 </section>
 """
-    page = render_shell(sw("fd.title"), active=nav_section_for("feynman.html"), body=body, narrow=False, mathjax=True)
+    page = render_shell(
+        sw("fd.title"),
+        active=nav_section_for("feynman.html"),
+        body=body,
+        narrow=False,
+        mathjax=True,
+        subbar=section_line("tools", "feynman", prefix=""),
+    )
     os.makedirs(site_dir, exist_ok=True)
     path = os.path.join(site_dir, "feynman.html")
     with open(path, "w", encoding="utf-8") as f:

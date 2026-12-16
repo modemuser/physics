@@ -2,7 +2,7 @@
 
 Every equation of notes/core/CORE-PAPER.md is a function, every number the paper quotes is a
 test (src/python/physics/tests/test_paper.py), every blank of notes/core/BLANKS.md is a function that raises
-NotImplementedError (src/python/physics/blanks.py).  Plain Python, numpy for small integer matrices, exact
+NotImplementedError (src/python/physics/observer/blanks.py).  Plain Python, numpy for small integer matrices, exact
 integers and Fractions wherever the result is rational.  No tick runs above E9, no network.
 
 The two lines of the paper:

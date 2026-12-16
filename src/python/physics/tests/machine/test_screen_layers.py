@@ -4,11 +4,11 @@ The owner, 16 Dec: "Penrose tiling, for example, it's a flat thing, isn't it? I 
 totally flat due to the structure in many dimensions. It has some depth to it, and you see different things at
 different depths. And we had this. The screen has like layers to it, but I think our layers were too crude."
 
-What was there (run 2727, machine.holons, CRY-NEW-524): the screen shows the holons of A4 = E8 cap V_5 whose hidden
+What was there (run 2727, modem.screen.quasicrystal, CRY-NEW-524): the screen shows the holons of A4 = E8 cap V_5 whose hidden
 part lies in one decagon, the hidden shadow of A4's Voronoi cell; five-fold and aperiodic, but not Penrose's vertex
 set. Here the structure already in E8 is used (rule 22c): E8 holds A4 + A4' (V_5 and V_4) with index 5, so E8's
 shadow on V_5 is A4*, five classes k = 0..4 (A4*/A4 = Z/5), and a holon's class, its depth, is fixed by where it
-sits in space-time. The package: physics.modem.layers.
+sits in space-time. The package: physics.modem.screen.layers.
 
 The targets, each with its source; misses stay expected failures stating the target:
     1. E8 is A4 x A4 glued by Z/5 (Conway and Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Springer 1999,
@@ -39,8 +39,9 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics import alphabet, e8, dictionary, particles
-from physics.counts import RANK
+from physics.math import alphabet, e8, kind as particles
+from physics.observer import dictionary
+from physics.math.counts import RANK
 from physics.tests.targets import run_module
 
 RADIUS = 13.0            # the patch on the screen, in E8 units (counts below are the patch's)
@@ -48,7 +49,7 @@ FIVE = 5
 
 
 def _L():  # the package under test, imported late so a missing module turns every test red, not the file
-    from physics.modem import layers
+    from physics.modem.screen import layers
     return layers
 
 
@@ -111,9 +112,9 @@ def test_the_windows_by_depth_are_de_bruijns_four_pentagons() -> None:
     orientation), at k = 0 a point. On the screen, no radius put in: the window of depth k is the hidden shadow of the
     Delone cell of the coset A4 + k around the origin (the hull of the class's least vectors: 5, 10, 10, 5 of them,
     norms 4/5, 6/5, 6/5, 4/5), a point for k = 0 (the origin is a lattice point). Their hull is the one decagon
-    already in the package (machine.holons.window): the depth-blind shadow of the same cell."""
+    already in the package (modem.screen.quasicrystal.window): the depth-blind shadow of the same cell."""
     L = _L()
-    from physics.machine import holons
+    from physics.modem.screen import quasicrystal as holons
     G = L.Golden
     assert [len(L.least_vectors(k)) for k in range(1, FIVE)] == [5, 10, 10, 5]
     assert [L.norm_n(L.least_vectors(k)[0]) for k in range(1, FIVE)] == [F(4, 5), F(6, 5), F(6, 5), F(4, 5)]

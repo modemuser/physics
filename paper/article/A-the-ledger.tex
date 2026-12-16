@@ -3,14 +3,14 @@
 % are the package's: regenerate them with
 %   cd src/python && python -m physics.config --ledger      (the counts, the laws, the price list)
 %   cd src/python && python -m physics.config               (every setting: value, meaning, users)
-% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 58, interpretation 21, numerics 7, borrowed 31, found 6, total 127.
+% the short description of each setting is written from its meaning there. Counts when written: given 4, put in 59, interpretation 21, numerics 7, borrowed 31, found 6, total 128.
 \section{The ledger of what is put in}\label{app:ledger}
 
-Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (see \emph{What is put in and what is not reached}). The tables below list all 127 of them by kind: 4 given, 58 put in, 21 interpretations, 7 numerics, 31 borrowed laws, 6 found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
+Every number and choice the code reads that the structure does not give is a setting in one file, with a kind, a value, a meaning and the functions that read it (see \emph{What is put in and what is not reached}). The tables below list all \nSettingsTotal{} of them by kind: \nSettingsGiven{} given, \nSettingsPutIn{} put in, \nSettingsInterpretation{} interpretations, \nSettingsNumerics{} numerics, \nSettingsBorrowed{} borrowed laws, \nSettingsFound{} found laws. The \emph{price} of a number put in or given is the kind of number it is: whole, rational, algebraic, read at the modem, measured, or a switch between readings; a priced interpretation is marked too. \emph{Used by} names the package's modules and, after the colon, their functions.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
 
-\subsection*{Given (4)}
+\subsection*{Given (\nSettingsGiven)}
 Units, the full turn, and the observer's depth on the lens.
 % from: python -m physics.config (section [given]) and config.PRICES
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
@@ -22,7 +22,7 @@ Units, the full turn, and the observer's depth on the lens.
 \texttt{observer\_\allowbreak{}depth} & The observer's depth $y$ on the lens, $\tanh y = u$: a carrier of period $d$ reaches the observer with $\operatorname{sech}^{2d} y$. Set at the thirds, $u = 1/3$, $\operatorname{sech}^2 y = 8/9 = 4\alpha\omega$. To find: what fixes the depth, or whether it is the probe's scale. & $\tfrac12\ln 2$ \newline\emph{modem} & \texttt{modem.\allowbreak{}lens}: \texttt{observer\_\allowbreak{}masses}, \texttt{focus\_\allowbreak{}weight} \\
 \end{longtable}
 
-\subsection*{Put in (58)}
+\subsection*{Put in (\nSettingsPutIn)}
 Numbers and choices the structure does not yet give. Grouped as the text groups them: the walk and the atom, the machine and the modem, gravity, the measured, the couplings, the nuclear chart.
 % from: python -m physics.config (section [put in]) and config.PRICES
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
@@ -51,9 +51,9 @@ Numbers and choices the structure does not yet give. Grouped as the text groups 
 \texttt{reflection\_\allowbreak{}order} & The order of the nine reflections of affine $E_8$ in the tick. & $(4,2,3,5,$ $1,6,7,8,0)$ \newline\emph{whole} & \texttt{modem.\allowbreak{}screen}: \texttt{tick\_\allowbreak{}powers}, \texttt{five\_\allowbreak{}chi}, \texttt{nine\_\allowbreak{}cells}, \texttt{pi5\_\allowbreak{}matrix}, \texttt{cut\_\allowbreak{}and\_\allowbreak{}project} \\
 \texttt{link\_\allowbreak{}order} & Which of the four null links the modem lays tick $t$'s bit on: $0\,1\,2\,3\,1\,0\,3\,2$, the forward order and its mirror. Nothing faster than light and no preferred link allow a family of such orders; which one is put in; over a year they agree. & forward, then mirror \newline\emph{switch} & \texttt{modem.\allowbreak{}places}: \texttt{Places}; \texttt{modem.\allowbreak{}modem}: \texttt{Modem} \\
 \texttt{modem\_\allowbreak{}placement} & How the modem places a body: steps from the origin along the first link, along $\theta$ in the walk in $E_8$. & \texttt{theta} \newline\emph{switch} & \texttt{modem.\allowbreak{}modem}: \texttt{Modem} \\
-\texttt{world\_\allowbreak{}meeting} & What two chronons alone at one place do, the only way back from spacetime into the machine: exact opposites leave together. Alternatives: fuse, reflect, recoil. & \texttt{annihilate} \newline\emph{switch} & \texttt{machine.\allowbreak{}world}: \texttt{World} \\
-\texttt{meeting\_\allowbreak{}rules} & Which meetings the engines run: the ones put in (the plate's rule its caller sets, the world's meeting, the modem's merging of places at one point), or the one found from the holon, in which two bare opposite chronons alone at one place become two lights, the $W$ pair in opposite phase, and two such lights meeting give the pair back, while every other two pass; nothing ends and no places merge. Left at the ones put in: under the found meeting most of the targets that read a meeting fail \mk{C CRY-NEW-527}. & \texttt{put in} \newline\emph{switch} & \texttt{machine.\allowbreak{}plate}: \texttt{Plate}; \texttt{machine.\allowbreak{}world}: \texttt{World}; \texttt{modem.\allowbreak{}places}: \texttt{Places} \\
-\texttt{place\_\allowbreak{}merge} & What the modem does with two places at one point that the world's meeting leaves as they are: they become one place for ever, moving by the summed bit, which runs back to no parting, so $T$ and $CPT$ fail on it \mk{C CRY-NEW-514}; or the merge the reversal forces, in which the merged place keeps both tracks out of sight and splits back into the two when it is alone at its point with both of them, fusion run both ways. To find: why a meeting would end for ever; no structure of $E_8$, the tick or the screen is found that does. & \texttt{for ever} \newline\emph{switch} & \texttt{modem.places}: \texttt{Places} \\
+\texttt{chronons\_\allowbreak{}meeting} & What two chronons alone at one place do, the only way back from spacetime into the machine: exact opposites leave together. Alternatives: fuse, reflect, recoil. & \texttt{annihilate} \newline\emph{switch} & \texttt{machine.\allowbreak{}universe}: \texttt{Universe} \\
+\texttt{meeting\_\allowbreak{}rules} & Which meetings the engines run: the ones put in (the screen's rule its caller sets, the chronons' meeting, the modem's merging of places at one point), or the one found from the holon, in which two bare opposite chronons alone at one place become two lights, the $W$ pair in opposite phase, and two such lights meeting give the pair back, while every other two pass; nothing ends and no places merge. Left at the ones put in: under the found meeting most of the targets that read a meeting fail \mk{C CRY-NEW-527}. & \texttt{put in} \newline\emph{switch} & \texttt{machine.\allowbreak{}screen}: \texttt{Screen}; \texttt{machine.\allowbreak{}universe}: \texttt{Universe}; \texttt{modem.\allowbreak{}places}: \texttt{Places} \\
+\texttt{place\_\allowbreak{}merge} & What the modem does with two places at one point that the chronons' meeting leaves as they are: they become one place for ever, moving by the summed bit, which runs back to no parting, so $T$ and $CPT$ fail on it \mk{C CRY-NEW-514}; or the merge the reversal forces, in which the merged place keeps both tracks out of sight and splits back into the two when it is alone at its point with both of them, fusion run both ways. To find: why a meeting would end for ever; no structure of $E_8$, the tick or the screen is found that does. & \texttt{for ever} \newline\emph{switch} & \texttt{modem.places}: \texttt{Places} \\
 \texttt{ring\_\allowbreak{}place\_\allowbreak{}set\_\allowbreak{}aside} & The place $k_0$ of the ring of five that the families leave out: family $j$ is $Q(j)$, $u^c(j)$, $e^c(j)$, $d^c$ and $L$ on the pair $\{j, k_0\}$, and the $L$ roots on pairs without $k_0$ are the Higgs doublets. Every $k_0$ gives the same counts; which one is a choice. To find: a structure of $E_8$, the tick or the screen that singles out one place of the ring; none is found, since the tick turns the five places into each other. & $0$ \newline\emph{whole} & \texttt{dictionary}; \texttt{particles.\allowbreak{}b\_\allowbreak{}minus\_\allowbreak{}l}; \texttt{particles.\allowbreak{}invariants}: \texttt{lepton} \\
 \texttt{lens\_\allowbreak{}plane} & The plane in which the observer's depth boosts the screen: the projections onto the four null links of $E_{12}$'s Coxeter boost plane. & $E_{12}$'s boost plane \newline\emph{switch} & \texttt{observer}: \texttt{Observer} \\
 \texttt{phase\_\allowbreak{}window\_\allowbreak{}radius\_\allowbreak{}sq} & The squared $E_8$ norm that bounds the window of unknown phase. & $2$ \newline\emph{whole} & \texttt{modem.\allowbreak{}screen}: \texttt{phase\_\allowbreak{}window\_\allowbreak{}bits}; \texttt{thermo.\allowbreak{}information}: \texttt{phase\_\allowbreak{}bits} \\
@@ -69,6 +69,7 @@ Numbers and choices the structure does not yet give. Grouped as the text groups 
 \texttt{mass\_\allowbreak{}ratio\_\allowbreak{}mp\_\allowbreak{}me} & The proton's mass over the electron's, measured; in the machine the two are mirror roots of equal weight, ratio one. & CODATA 2022 \newline\emph{measured} & \texttt{atoms.\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}net}: \texttt{net\_\allowbreak{}atom}, \texttt{net\_\allowbreak{}atom\_\allowbreak{}states}; \texttt{atoms.\allowbreak{}hydrogen}: \texttt{MinimalAtom}, \texttt{scale\_\allowbreak{}ratio\_\allowbreak{}audit} \\
 \texttt{helium4\_\allowbreak{}binding} & Helium-4's binding: the unit of the nuclear chart. & IAEA \newline\emph{measured} & \texttt{nuclei.\allowbreak{}chart}: \texttt{binding}, \texttt{terms} \\
 \texttt{deuteron\_\allowbreak{}binding} & The deuteron's binding: a bit of kind in the chart is $20\ln 2$ of it. & IAEA \newline\emph{measured} & \texttt{nuclei.\allowbreak{}chart}: \texttt{bit} \\
+\texttt{reading\_\allowbreak{}share} & Where on the projection the modem reads the couplings: at the bit share $\omega$ equal to the weak angle at full symmetry, $\sin^2\theta_W = 3/8$, computed on $E_8$'s roots, so that $u = 2\omega - 1 = -1/4$ and $\alpha_{\rm em} = 1/128$, $\sin^2\theta_W = 15/64$, $\alpha_G = 2^{-127}/128$. The angle is derived; that a share of the projection equals it is not \mk{C CRY-NEW-549}. To find: why the share of bits where the modem reads equals that angle. & unified weak angle \newline\emph{switch} & \texttt{modem.reading\_\allowbreak{}point}: \texttt{reading\_\allowbreak{}share}, \texttt{reading\_\allowbreak{}point} \\
 \texttt{weak\_\allowbreak{}per\_\allowbreak{}day} & $\alpha_W = 1/\daleth$, one per tick of the day; a count match. & $1$ \newline\emph{whole} & \texttt{modem.\allowbreak{}tick\_\allowbreak{}laws}: \texttt{weak\_\allowbreak{}coupling}; \texttt{modem.\allowbreak{}projection}: \texttt{weak\_\allowbreak{}coupling} \\
 \texttt{strong\_\allowbreak{}per\_\allowbreak{}day} & $\alpha_s = 3/\daleth$, the hour over the day; a working assumption. & $3$ \newline\emph{whole} & \texttt{modem.\allowbreak{}tick\_\allowbreak{}laws}: \texttt{strong\_\allowbreak{}coupling}; \texttt{modem.\allowbreak{}projection}: \texttt{strong\_\allowbreak{}coupling} \\
 \texttt{gravity\_\allowbreak{}halvings} & $\alpha_G = \alpha(u)\,2^{-\beth}$: the charge's coupling halved once a tick of the year; $2^{-127}$ at the modem. A count match. & $\beth$ \newline\emph{whole} & \texttt{modem.\allowbreak{}tick\_\allowbreak{}laws}: \texttt{gravitational\_\allowbreak{}coupling}; \texttt{modem.\allowbreak{}projection}: \texttt{gravitational\_\allowbreak{}coupling} \\
@@ -88,7 +89,7 @@ Numbers and choices the structure does not yet give. Grouped as the text groups 
 \texttt{white\_\allowbreak{}dwarf\_\allowbreak{}hydrogen\_\allowbreak{}layer} & The share of a hydrogen-atmosphere white dwarf's mass in its hydrogen layer above the helium: the thick layer of the Montreal models, $q_{\rm H} = 10^{-4}$; a helium atmosphere has none. & $1/10000$ \newline\emph{rational} & \texttt{nuclei.white\_\allowbreak{}dwarf}: \texttt{layers} \\
 \end{longtable}
 
-\subsection*{Interpretations (21)}
+\subsection*{Interpretations (\nSettingsInterpretation)}
 Readings of a mathematical object as a thing of physics, each of which could be read otherwise.
 % from: python -m physics.config (section [interpretation]) and config.PRICES
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
@@ -117,7 +118,7 @@ Readings of a mathematical object as a thing of physics, each of which could be 
 \texttt{echo\_\allowbreak{}reflectivity} & A put-in surface's reflectivity: thermal, $e^{-\pi\omega/\kappa}$, the square root of the outside reader's weight~\cite{oshita2020}; or full. & thermal \newline\emph{switch} & \texttt{spacetime.\allowbreak{}echoes}: \texttt{echo\_\allowbreak{}amplitudes} \\
 \end{longtable}
 
-\subsection*{Numerics (7)}
+\subsection*{Numerics (\nSettingsNumerics)}
 Sizes, steps and tolerances of the calculation.
 % from: python -m physics.config (section [numerics]) and config.PRICES
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
@@ -132,7 +133,7 @@ Sizes, steps and tolerances of the calculation.
 \texttt{thread\_\allowbreak{}krylov} & The Krylov dimension for $U(z) = e^{-zH}$. & $30$ & \texttt{quantum.\allowbreak{}thread}: \texttt{step}, \texttt{machine}, \texttt{observer}; \texttt{atoms.\allowbreak{}walkers.\allowbreak{}feynman\_\allowbreak{}kac}: \texttt{fk\_\allowbreak{}propagate\_\allowbreak{}exact}, \texttt{wick\_\allowbreak{}rotation\_\allowbreak{}check}, \texttt{\_\allowbreak{}run\_\allowbreak{}signed\_\allowbreak{}fk\_\allowbreak{}from\_\allowbreak{}seed}, \texttt{\_\allowbreak{}propagate\_\allowbreak{}2e\_\allowbreak{}sector}; \texttt{atoms.\allowbreak{}walkers.\allowbreak{}signed}: \texttt{core\_\allowbreak{}cusp\_\allowbreak{}table} \\
 \end{longtable}
 
-\subsection*{Borrowed laws (31)}
+\subsection*{Borrowed laws (\nSettingsBorrowed)}
 Textbook laws the construction uses that no test yet shows coming out of the structure; each states what is to be found.
 % from: python -m physics.config --ledger (the borrowed laws)
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.31\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
@@ -171,8 +172,16 @@ Textbook laws the construction uses that no test yet shows coming out of the str
 \texttt{renou\_\allowbreak{}real\_\allowbreak{}bound} & $T \le 7.6605$ for every real quantum model of Renou's network~\cite{renou2021} & nothing in the package: the ceiling of the other theory, which the package's $6\sqrt2$ is tested against & \texttt{quantum.\allowbreak{}real\_\allowbreak{}vs\_\allowbreak{}complex}: \texttt{real\_\allowbreak{}bound} \\
 \end{longtable}
 
-\subsection*{Found laws (6)}
+\subsection*{Found laws (\nSettingsFound)}
 Textbook laws a test shows coming out of the structure; each names its test.
+\subsection*{Ans\"atze (1)}
+A step in code that reaches a target but was chosen, not forced: an assumed form that works, to be derived.
+\begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule Setting & What it is & Value \newline\emph{price} & Used by \\ \midrule \endhead
+\bottomrule \endfoot
+\texttt{gravity\_\allowbreak{}full\_\allowbreak{}turn} & Gravity's coupling read through one more pair of unit charge screening over one full turn of the projection, $1/\alpha(0) \to 1/\alpha(0) - 2/3$: it reaches CODATA's $\alpha_G$ within $G$'s uncertainty. To pull: why the proton reads gravity one full turn further than the charge. & one turn \newline\emph{modem} & \texttt{translation.\allowbreak{}screening}: \texttt{gravitational\_\allowbreak{}coupling\_\allowbreak{}read\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}proton} \\
+\end{longtable}
+
 % from: python -m physics.config --ledger (the found laws)
 \begin{longtable}{@{}>{\raggedright}p{0.17\linewidth}>{\raggedright}p{0.31\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
 \toprule Setting & Law & Found by & Used by \\ \midrule \endhead

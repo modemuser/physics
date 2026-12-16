@@ -14,7 +14,7 @@ it is where this started for me.
 
 ## Why
 
-Behind the amazement was a plain wish: I wanted to understand the world I live in, how it works. The picture I started
+Behind the amazement was a plain wish: I wanted to understand the universe I live in, how it works. The picture I started
 from is simple: count in whole numbers, zeros and ones, one tick after another; add the counts up and take their
 ratios; watch small rings of two, three and five click along. You do not need to be Einstein to follow that. Very
 early on I saw physics in it, and then I saw gravity in it. That gave me the question: gravity and whole numbers, the
@@ -35,7 +35,7 @@ notation of mathematics and physics, at the depth where they either hold or brea
 ## What the machines did, and what I did
 
 So I worked with AI agents, Claude and Gemini. They put my thoughts into mathematics, checked whether the mathematics
-holds together, found the logical flaws quickly, and tested whether the result tells the story of the measured world.
+holds together, found the logical flaws quickly, and tested whether the result tells the story of the measured universe.
 Then round again. It is the loop a theoretical physicist works in, and I could not have run it on my own.
 
 The machines know far more than I do, in breadth and in the depth of every single subject. So what did I bring? I came
@@ -74,7 +74,7 @@ simple. I kept seeing tetrahedra, and sometimes two of them, the same tetrahedro
 the other. Only later did I learn that this is a strong sign of a quaternion, and quaternions run through the whole
 framework. I also see what I call the in-between values: not the points of a lattice but the places between them, a
 turn that stops at an eighth instead of a quarter, where a 1/√2 appears. To me they are gradients, the smooth part
-between the whole numbers, and they turned out to be exactly where the observer's side of the world lives.
+between the whole numbers, and they turned out to be exactly where the observer's side of the universe lives.
 
 Other shapes are not geometric at all, and yet they are shapes. When we went looking for the strong force, I could not
 have drawn it, but I could feel its outline: something that holds near and lets go far, while the charge pushes
@@ -110,7 +110,7 @@ physics would rightly ask at once what one more step does to the universe: one m
 mean? As an outsider, I didn't ask. Dimensions did not frighten me; I had always pictured the fields as one large
 object with many dimensions, and in a way that is right, for at every point of our spacetime there is an E8 at right
 angles to it. I climbed without fear of heights, far past E8, until I found where the ladder stops behaving, where our
-own place on it is, and where the building blocks of our world sit. My naivety and my training as an engineer together
+own place on it is, and where the building blocks of our universe sit. My naivety and my training as an engineer together
 made moves that felt natural to me, and that someone trained in physics might well have set aside. Only late did I
 notice that the shape I had climbed into is the shape string theory has too, the one I had read about as a teenager in
 *The Elegant Universe*: a small curled-up space at every point, whose shape decides the particles. Theirs comes in some
@@ -123,7 +123,7 @@ code I never read, and everything worked as if by a miracle, which is exactly wh
 things about it. I looked over the fence, at everyone who had walked near this ground, because if an amateur gets here
 this quickly, others must have been here before. They had. There was the attempt I had heard of, to fit everything
 into E8. Others had climbed the same ladder above E8, starting from gravity and strings and bringing spacetime with
-them. Some had asked whether the quantum world runs on a simple machine underneath; others had found the standard
+them. Some had asked whether the quantum universe runs on a simple machine underneath; others had found the standard
 model hiding in a small piece of algebra. Each of them holds a piece of what I found. None of them, as far as I can
 see, started in E8 with nothing but whole numbers and simply kept climbing.
 
@@ -135,7 +135,7 @@ crystal was dirty. Known laws had been written into it and the rest grown around
 idea has to carry everything. So I grew it again from scratch, careful to let nothing in from outside. The Lean crystal
 behaved like the path in my mind: we grew it, recrystallised it, and what kept being used set firm. It comes
 remarkably far. Under the periodic table, under the atom, under nuclear decay, I now see the same structure, and we are
-not tuning numbers but building it well enough that it gives them. Some of it surprised me. I did not want other worlds
+not tuning numbers but building it well enough that it gives them. Some of it surprised me. I did not want other universes
 in the picture, but the mathematics kept pointing at them, and their overlap gives a share of dark matter close to the
 one we measure.
 
@@ -157,7 +157,7 @@ a large project with many contributors has to be laid out.
 
 One habit from that work mattered more than the rest. For years I built systems where the description of a system is
 the system: you write down what should exist, a machine builds it, and checks run all the time to tell you when the
-running world and its description have drifted apart. Engineers call this infrastructure as code. It changed how I
+running system and its description have drifted apart. Engineers call this infrastructure as code. It changed how I
 work. Nothing counts until it is written in a form that can be checked, and a change is judged by what it breaks.
 
 Here we do the same with physics, in the language I think in: a program whose tests are the laws. Every idea, every reading, becomes a piece of code with a test. A premise is a setting in one table. When we

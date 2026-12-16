@@ -19,7 +19,7 @@ pass when
   5. its name or docstring says a miss in so many words (SAID: miss, missed, misses, n errors off, off by, smaller,
      larger, below or above every measured) and it reads a measured value: a name from a data module (followed through
      the module's bindings and the test's own), a name from a package module that itself imports a data module
-     (particles.mixing's ckm_measured, pmns_pulls ...), or a call whose name says measured; or
+     (observer.particles.mixing's ckm_measured, pmns_pulls ...), or a call whose name says measured; or
   6. its name or docstring says a miss (SAID) and it calls a function of the package that reads a measured value
      itself or through the functions it calls, followed up to DEPTH calls deep across the package's modules
      (hand_pairing.quark_verdict -> compare -> quark_angle.triple, which reads data.pdg; hydrogen's
@@ -363,7 +363,7 @@ PACKAGE = HERE.parent
 
 
 def _module_file(module: str) -> pathlib.Path | None:
-    """the file of a dotted module of the package (physics.particles.mixing), or None"""
+    """the file of a dotted module of the package (physics.observer.particles.mixing), or None"""
     if not module.startswith("physics.") or module.startswith("physics.tests"):
         return None
     base = PACKAGE.joinpath(*module.split(".")[1:])
@@ -617,11 +617,11 @@ def test_rates_and_couplings_through_the_six_layers() -> None:
     assert 0.050 < miss_codata < 0.052      # +5.08% vs CODATA on-shell
     assert (s2w_hinge - s2w_codata) / s2w_sig > 40.0
 ''',
-    "spacetime/test_cosmos": '''
+    "observer/test_cosmos": '''
 from fractions import Fraction
 from physics.data import codata
 from physics.modem import projection as P
-from physics.spacetime import cosmos
+from physics.observer import cosmos
 from physics.data import planck as C
 def test_the_hubble_constant_from_1920() -> None:
     """with the machine's 2^-127 H0 = 66.99, 1.6 sigma low"""
@@ -630,9 +630,9 @@ def test_the_hubble_constant_from_1920() -> None:
     h_machine = cosmos.hubble(P.gravitational_coupling(Fraction(-1, 4)), G, mp, c)
     assert abs(h_machine - 66.99) < 0.01 and 1.5 < (H - h_machine) / s < 1.7
 ''',
-    "particles/test_anomalous_moment": '''
+    "observer/particles/test_anomalous_moment": '''
 from physics.data import codata
-from physics.particles import anomalous_moment as A
+from physics.observer.particles import anomalous_moment as A
 def test_against_schwinger_a_miss_by_ten() -> None:
     """a_e comes out 9.52 to 10.05 times the measured anomaly"""
     alpha = codata.value("fine-structure constant")[0]
@@ -640,19 +640,19 @@ def test_against_schwinger_a_miss_by_ten() -> None:
     ratios = [A.anomaly(alpha, s) / a_e for s in A.series()]
     assert all(9.52 < r < 10.06 for r in ratios)
 ''',
-    "atoms/test_field": '''
+    "observer/atoms/field/test_field": '''
 def test_first_ionization_takes_the_p_electron() -> None:
     """Hartree-Fock below NIST (data.nist) and within 15 per cent of it for each"""
     from physics.data import nist
-    from physics.atoms.field import hartree_fock as X
+    from physics.observer.atoms.field import hartree_fock as X
     ie = nist.ionization_energies(0)
     for z in range(5, 11):
         hf, nist = X.first_ionization(z), ie[z][1].x
         assert 0.85 * nist < hf < nist, (z, hf, nist)
 ''',
-    "nuclei/test_chart": '''
+    "observer/nuclei/test_chart": '''
 import numpy as np
-from physics.nuclei import chart as nu
+from physics.observer.nuclei import chart as nu
 from physics.data.iaea import ground_states
 M = dict(ground_states())
 MISS = {k: nu.binding(*k) - M[k] for k in M}
@@ -667,8 +667,9 @@ def test_whole_table_mean_miss():
 AGREEMENTS = '''
 from physics.data import codata
 from physics.data import nist
-from physics.modem import lens, projection
-from physics.spacetime import cosmos
+from physics.modem.projection import lens
+from physics.modem import projection
+from physics.observer import cosmos
 from physics.data import planck as C
 def test_a_difference_within_the_error() -> None:
     """The package's value meets CODATA's within its error."""
@@ -699,9 +700,9 @@ def test_the_guard_sees_the_five_of_the_audit() -> None:
 # The ones the guard's third reading and the pinned bands found (15 Dec, the second audit), cut down to what held the
 # miss, as they stood before their split; and agreements beside them the guard must leave alone.
 CEILINGS_AND_PINS = {
-    "nuclei/test_chart": '''
+    "observer/nuclei/test_chart": '''
 import numpy as np
-from physics.nuclei import chart as nu
+from physics.observer.nuclei import chart as nu
 from physics.data.iaea import ground_states
 M = dict(ground_states())
 MISS = {k: nu.binding(*k) - M[k] for k in M}
@@ -739,15 +740,15 @@ def test_every_way_out_yes_or_no():
         got = yes_no(way)
         assert got[0] >= share and got[1] <= mev, (way, got)
 ''',
-    "particles/test_pdg_views": '''
-from physics.particles import pdg_views as V
+    "observer/particles/test_pdg_views": '''
+from physics.observer.particles import pdg_views as V
 def test_every_row_holds_its_tolerance_or_is_off_on_purpose() -> None:
     for r in V.rows():
         if r.off:
             assert r.pinned is not False, r
 ''',
-    "modem/test_unification": '''
-from physics.particles import pdg_views
+    "modem/translation/test_unification": '''
+from physics.observer.particles import pdg_views
 def test_owed_the_proton_outlives_the_measured_limit() -> None:
     x12 = pdg_views.row("proton_lifetime_x12")
     assert x12.off and x12.pinned, x12.miss
@@ -764,10 +765,10 @@ MISS_BAND = (6, 8)
 
 LEFT_ALONE = '''
 import numpy as np
-from physics.nuclei import chart as nu
+from physics.observer.nuclei import chart as nu
 from physics.data.iaea import ground_states
 from physics.data import pdg as PM
-from physics.particles import pdg_views as V
+from physics.observer.particles import pdg_views as V
 M = dict(ground_states())
 MISS = {k: nu.binding(*k) - M[k] for k in M}
 def refit(build, sel=lambda Z, N: True):
@@ -810,10 +811,10 @@ def test_the_guard_sees_the_ceilings_and_the_pins() -> None:
     pinned round a miss in the package and asserted by a test. Agreement to the digits, a fit's own numbers, the
     package's numbers, a comparison within the measured error, a share of agreement, and tolerances round agreement in
     the package do not."""
-    assert misses_written_as_passes(CEILINGS_AND_PINS["nuclei/test_chart"]) == [
+    assert misses_written_as_passes(CEILINGS_AND_PINS["observer/nuclei/test_chart"]) == [
         "test_per_nucleon_above_100", "test_some_nuclei_by_name", "test_parity_needs_nothing_more",
         "test_no_nucleon_held_at_a_loss", "test_every_way_out_yes_or_no"]
-    for name in ("particles/test_pdg_views", "modem/test_unification"):
+    for name in ("observer/particles/test_pdg_views", "modem/translation/test_unification"):
         assert misses_written_as_passes(CEILINGS_AND_PINS[name]), name
     assert sorted(x.split(": ")[1] for x in misses_pinned_in_the_package(PINNED_IN_THE_PACKAGE)) == [
         "MISS_BAND=(6, 8)", "miss_tol=(0.012, 0.013)"]
@@ -824,9 +825,9 @@ def test_the_guard_sees_the_ceilings_and_the_pins() -> None:
 # The four the fifth reading was added for (15 Dec), cut down to their imports and what held the miss, as they stood
 # before their split; and tests beside them the guard must leave alone.
 SAID_IN_WORDS = {
-    "particles/test_mixing": '''
+    "observer/particles/test_mixing": '''
 import math
-from physics.particles import mixing as X
+from physics.observer.particles import mixing as X
 def test_the_ckm_is_missed() -> None:
     """Every try against the 2024 fit: 0 of 9 magnitudes within 3 errors; lambda = 0.940 against 0.22501."""
     meas = X.measured_wolfenstein()
@@ -839,9 +840,9 @@ def test_the_pmns_is_missed() -> None:
         p = X.pmns_pulls(X.pmns_result(fam, 0, partners="all")["U"])
         assert all(abs(v) > 3 for v in p.values())
 ''',
-    "particles/test_mixing_broken": '''
-from physics.particles import mixing as X
-from physics.particles import mixing_broken as B
+    "observer/particles/test_mixing_broken": '''
+from physics.observer.particles import mixing as X
+from physics.observer.particles import mixing_broken as B
 def test_the_ckm_is_missed() -> None:
     """Against the 2024 fit: no lambda within 2 errors; the closest |V_us| = 0.2376, 18 errors off."""
     full = [x for x in B.all_results() if x[2]["defined"]]
@@ -849,9 +850,9 @@ def test_the_ckm_is_missed() -> None:
     J = X.measured_wolfenstein()["J"]
     assert all(abs(r["J"]) < J / 10 ** 6 or abs(r["J"]) > 10 ** 2 * J for _, _, r in full)
 ''',
-    "modem/test_families_from_the_side": '''
+    "modem/translation/test_families_from_the_side": '''
 import math
-from physics.modem import families_from_the_side as FS
+from physics.modem.translation import families_from_the_side as FS
 from physics.data import pdg as PM
 TRIPLES = {"charged leptons": ("S003", "S004", "S035")}
 def test_the_modems_family_splits_are_smaller_than_every_measured_step() -> None:
@@ -865,8 +866,8 @@ def test_the_modems_family_splits_are_smaller_than_every_measured_step() -> None
 
 SAID_LEFT_ALONE = '''
 import math
-from physics.particles import mixing as X
-from physics.particles import hand_pairing as H
+from physics.observer.particles import mixing as X
+from physics.observer.particles import hand_pairing as H
 from physics.data import pdg as PM
 def test_the_partners_v_has_an_exact_one() -> None:
     """The partners' V: an exact 1 and a rotation, J = 0 (a fact of the package; that it is the CKM is a target)."""
@@ -887,9 +888,9 @@ def test_the_guard_sees_a_miss_said_in_words() -> None:
     value, through a package module that imports the data (mixing.measured_wolfenstein, pmns_pulls) or from the data
     module itself. A fact of the package that reads no measured value though its words say miss, and a fact of the
     measured table alone, do not."""
-    assert misses_written_as_passes(SAID_IN_WORDS["particles/test_mixing"]) == [
+    assert misses_written_as_passes(SAID_IN_WORDS["observer/particles/test_mixing"]) == [
         "test_the_ckm_is_missed", "test_the_pmns_is_missed"]
-    for name in ("particles/test_mixing_broken", "modem/test_families_from_the_side"):
+    for name in ("observer/particles/test_mixing_broken", "modem/translation/test_families_from_the_side"):
         assert misses_written_as_passes(SAID_IN_WORDS[name]), name
     assert misses_written_as_passes(SAID_LEFT_ALONE) == []
 
@@ -897,16 +898,16 @@ def test_the_guard_sees_a_miss_said_in_words() -> None:
 # The three the sixth reading was added for (15 Dec), cut down to their imports and the asserts that held the miss, as
 # they stood before their split; and facts whose words say miss and whose calls read no measured value.
 FOLLOWED_CALLS = {
-    "particles/test_hand_pairing": '''
-from physics.particles import hand_pairing as H
+    "observer/particles/test_hand_pairing": '''
+from physics.observer.particles import hand_pairing as H
 def test_quark_rule_misses() -> None:
     """Q3, Q4: no hit for delta or r in any branch at either scale, under either amplitude law."""
     for law in H.R_LAWS:
         v = H.quark_verdict(law)
         assert 4.05 < v["up"]["delta_ratio"] < 4.06 and 2.38 < v["down"]["delta_ratio"] < 2.39
 ''',
-    "atoms/test_hydrogen": '''
-from physics.atoms import hydrogen
+    "observer/atoms/test_hydrogen": '''
+from physics.observer.atoms import hydrogen
 def test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling() -> None:
     """Neither alpha^-1 nor m_p/m_e is hit within 1% by single-k Lambda/Sigma spectral ratios."""
     sa = hydrogen.scale_ratio_audit()
@@ -920,9 +921,9 @@ def test_scale_ratio_audit_pins_alpha_and_mass_ratio() -> None:
 
 CALLS_LEFT_ALONE = '''
 import math
-from physics import alphabet
-from physics.modem import walk_spin as WS
-from physics.particles import hand_pairing as H
+from physics.math import alphabet
+from physics.modem.translation import walk_spin as WS
+from physics.observer.particles import hand_pairing as H
 def test_seven_earlier_rules_miss_two_ninths() -> None:
     """Seven earlier rules miss 2/9 on the leptons (the package's own number; no call reads a measured value)."""
     assert len(H.lepton_rules_tried()) == 8
@@ -941,8 +942,8 @@ def test_the_guard_follows_the_calls() -> None:
     (hand_pairing.quark_verdict -> compare -> quark_angle.triple; hydrogen.scale_ratio_audit). Facts whose words say
     miss and whose calls read no measured value within DEPTH calls do not (lepton_rules_tried; walk_spin, whose
     modules reach the data only further down; alphabet.turn, which reads config's turn, a given, not a measured value)."""
-    assert misses_written_as_passes(FOLLOWED_CALLS["particles/test_hand_pairing"]) == ["test_quark_rule_misses"]
-    assert misses_written_as_passes(FOLLOWED_CALLS["atoms/test_hydrogen"]) == [
+    assert misses_written_as_passes(FOLLOWED_CALLS["observer/particles/test_hand_pairing"]) == ["test_quark_rule_misses"]
+    assert misses_written_as_passes(FOLLOWED_CALLS["observer/atoms/test_hydrogen"]) == [
         "test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling", "test_scale_ratio_audit_pins_alpha_and_mass_ratio"]
     assert misses_written_as_passes(CALLS_LEFT_ALONE) == []
 
@@ -1001,8 +1002,10 @@ def test_every_target_is_watched() -> None:
     listed = watch.targets()                                   # [(dotted module, test function)], read without import
     assert len(listed) == len(set(listed)), "a target listed twice"
     assert set(watch.SLOW) <= set(listed), sorted(set(watch.SLOW) - set(listed))       # --fast skips targets only
+    pins = {f.stem[len("test_"):] for f in HERE.rglob("test_*.py") if test_paper._pins_of(ast.parse(f.read_text()))}
     by_module = Counter(m.rsplit(".", 1)[1][len("test_"):] for m, _ in listed)
-    assert by_module == test_paper.expected_failures_by_module(), (by_module, test_paper.expected_failures_by_module())
+    papers = +Counter({k: v for k, v in by_module.items() if k not in pins})    # a pin module is watched, counted with its table
+    assert papers == test_paper.expected_failures_by_module(), (papers, test_paper.expected_failures_by_module())
     appendix_b = set()                                         # the reading of test_the_articles_appendices_cover_the_package
     for f in HERE.rglob("test_*.py"):
         if f.name == "test_targets.py":

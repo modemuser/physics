@@ -15,7 +15,8 @@
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
-#   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.particles.feynman's histories)
+#   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.modem.screen.feynman's histories)
+#   tools/hypercube.py       site/hypercube/index.html (the cube of physics as a 4D tesseract)
 #   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
 #   tools/check_urls.py      verifies every address and #anchor in registry/urls.json
 # This script then copies what the pages link to: the figures, the holodeck if present, the README,
@@ -44,6 +45,15 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   echo "== the generators"
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
+  if command -v tectonic >/dev/null 2>&1; then
+    echo "== the papers (tectonic)"
+    (cd paper/sheets && for f in sheet-*.tex; do tectonic "$f"; done)
+    for lvl in note letter article book questions answers; do
+      (cd paper && tectonic "${lvl}.tex")
+    done
+  else
+    echo "WARNING: tectonic not found: the paper PDFs are not built" >&2
+  fi
   if command -v pandoc >/dev/null 2>&1; then
     "$PYTHON" tools/test_webbook_ids.py   # a heading's id depends only on its own section (cited links never move)
     "$PYTHON" scripts/webbook.py
@@ -55,10 +65,11 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   "$PYTHON" tools/build_sheets.py
   "$PYTHON" tools/build_status.py
   "$PYTHON" tools/build_feynman_page.py
+  "$PYTHON" tools/hypercube.py --site "$SITE"
 fi
 
 echo "== the assets"
-mkdir -p "$SITE/paper/figures" "$SITE/sims/run1893"
+mkdir -p "$SITE/paper/figures"
 if [ -d tools/fonts ]; then
   mkdir -p "$SITE/fonts"
   cp -f tools/fonts/*.woff2 "$SITE/fonts/"
@@ -68,12 +79,11 @@ cp -f paper/figures/*.svg "$SITE/paper/figures/"
 if [ -f holodeck/build.py ]; then
   "$PYTHON" holodeck/build.py --site "$SITE"
 fi
-cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
 # listing (paper/Exceptional-Universe-*.pdf, paper/index.html), which CI's job papers makes.
 shopt -s nullglob
-pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf)
+pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf paper/answers.pdf)
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
 sheet_pdfs=(paper/sheets/sheet-*.pdf)
 if [ "${#sheet_pdfs[@]}" -gt 0 ]; then

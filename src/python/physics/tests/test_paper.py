@@ -10,16 +10,16 @@ from typing import Any
 
 import numpy as np
 
-from physics import alphabet
+from physics.math import alphabet
 from physics.modem import translation
-from physics import e8
-from physics.stack import frame
-from physics.spacetime import gravity
+from physics.math import e8
+from physics.modem.stack import frame
+from physics.observer.spacetime import gravity
 from physics.modem import projection
-from physics import spacetime
+from physics.observer import spacetime
 from physics.machine import tick
-from physics.particles import all_particles, particle
-from physics.blanks import list_blanks
+from physics.math.kind import all_particles, particle
+from physics.observer.blanks import list_blanks
 from physics.tests.targets import expected_failure
 
 ROOTS = e8.ROOTS
@@ -284,7 +284,7 @@ def test_a_ladder_frame_and_frames_added_have_interval_minus_three_quarters_t_sq
 
 
 def _electron_pairs() -> list[tuple]:
-    from physics.particles import chain
+    from physics.modem.screen import chain
     return [(eL, ec) for _, eL, ec in chain.electrons()]
 
 
@@ -294,7 +294,7 @@ def test_meetings_of_the_electrons_left_and_right_over_frames_CRY_NEW_60_61():
     D2, the right on the neighbouring holon across one of the ten ring links: with the link fixed a link carries 0, 6
     or 12 meetings; with the link turning each pair meets across exactly two links, 18 ticks each. D3, frames as the
     levels of E9's stack: the left drifts, and every frame holds m / |f| = 6 meetings, so k frames hold 6 k."""
-    from physics.stack import bodies as B
+    from physics.modem.stack import bodies as B
     pairs = _electron_pairs()
     assert len(pairs) == 50
     assert all(B.m(a, c) == 18 and B.d1_counts(a, c, "both")[0] == 18 for a, c in pairs)
@@ -317,7 +317,7 @@ def test_the_lepton_mass_gaps_come_from_meetings_over_frames_CRY_NEW_60():
     ln lambda_12 (multiplicative) for k = 1, 2, 3 frames: some left-right pair under some definition of a body over
     frames gives both gaps within half a tick."""
     from physics.data import pdg
-    from physics.stack import bodies as B
+    from physics.modem.stack import bodies as B
     m_e, m_mu, m_tau = (pdg.mass(i).value for i in ("S003", "S004", "S035"))
     gaps = (math.log(m_mu / m_e) / math.log(B.LAMBDA12), math.log(m_tau / m_mu) / math.log(B.LAMBDA12))
     rows = []
@@ -408,7 +408,7 @@ def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
 def test_blanks_are_all_functions_that_raise():
     bl = list_blanks()
     assert len(bl) >= 61
-    from physics import blanks
+    from physics.observer import blanks
     for k, _t in bl:
         try:
             getattr(blanks, "blank_" + k.replace(".", "_"))()
@@ -429,7 +429,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                     "particles", "paper"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
-                      "screening_targets"),
+                      "screening_targets", "reading_point"),
     "The gauge fields": ("est_gauge", "condensate", "ring_heavy", "ring_scale"),
     "The magnetic anomalies": ("anomalous_moment",),
     "The strong force and collisions": ("collision_labels", "collision_targets", "est_particles",
@@ -440,8 +440,8 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices"),
-    "The three sides: machine, modem and observer": ("sides", "layout_names"),
-    "Meetings: annihilation, pair creation and binding": ("meetings", "found_meetings", "light_lead", "photon",
+    "The three sides: machine, modem and observer": ("sides",),
+    "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon",
                                                           "bracket"),
     "Thermodynamics": ("est_thermodynamics",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",
@@ -457,7 +457,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                    "est_atomic_nuclear"),
     "Compact stars": ("star", "crust", "white_dwarf", "white_dwarf_cooling"),
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions",
-                  "many_electron", "spin_orbit", "breit"),
+                  "many_electron", "spin_orbit", "breit", "nist_levels"),
     "Solids and superconductivity": ("superconductivity", "ions_and_phonons"),
     "The dictionary": ("dictionary",),
     "The data sets": ("scoreboard", "established_reached"),
@@ -465,6 +465,31 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
 NOT_PHYSICS = ("one_text", "marks")
 LETTER_SECTION = "paper/letter/6-put-in-and-not-reached.tex"
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+
+
+def _pins_of(tree: Any) -> str | None:
+    """A pin module's PINS_OF: the whole table whose targets its pins are (counted there, not again)."""
+    import ast
+    for node in tree.body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == "PINS_OF" and isinstance(node.value, ast.Constant)):
+            return str(node.value.value)
+    return None
+
+
+def test_pins_are_counted_with_their_table():
+    """A pin module (PINS_OF = <the whole table's module>) states a few fixed points of a table whose targets are the
+    whole table's: the papers count them there once, never again as new targets; its table exists."""
+    import ast
+    import pathlib
+    here = pathlib.Path(__file__).resolve().parent
+    stems = {f.stem for f in here.rglob("test_*.py")}
+    pins = {f.stem: _pins_of(ast.parse(f.read_text())) for f in here.rglob("test_*.py")}
+    pins = {k: v for k, v in pins.items() if v}
+    assert "test_nist_pins" in pins, "the NIST pins say whose pins they are"
+    assert all(v in stems for v in pins.values()), pins
+    counted = expected_failures_by_module()
+    assert not any(k[len("test_"):] in counted for k in pins), "a pin module counted as new targets"
 
 
 def expected_failures_by_module() -> Counter:
@@ -478,6 +503,8 @@ def expected_failures_by_module() -> Counter:
     for f in sorted(here.rglob("test_*.py")):
         if f.name == "test_targets.py":
             continue
+        if _pins_of(ast.parse(f.read_text())):
+            continue
         n = sum(1 for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
                 and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list))
         if n:
@@ -488,6 +515,135 @@ def expected_failures_by_module() -> Counter:
     return out
 
 
+def _counts_macros(root: Any = None) -> dict[str, str]:
+    import pathlib
+    import re
+    base = pathlib.Path(__file__).resolve().parents[4] if root is None else pathlib.Path(root)
+    counts_path = base / "paper" / "counts.tex"
+    assert counts_path.is_file(), f"missing {counts_path}"
+    out: dict[str, str] = {}
+    for line in counts_path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("%"):
+            continue
+        m = re.fullmatch(r"\\newcommand\{\\([A-Za-z]+)\}\{([^{}]*)\}", s)
+        assert m, f"unexpected line in paper/counts.tex: {line!r}"
+        name, val = m.group(1), m.group(2)
+        assert name not in out, f"duplicate macro in paper/counts.tex: \\{name}"
+        out[name] = val
+    return out
+
+
+def _expand_counts(text: str, macros: dict[str, str]) -> str:
+    import re
+    return re.sub(
+        r"\\([A-Za-z]+)(?:\{\}|(?![A-Za-z]))",
+        lambda m: macros[m.group(1)] if m.group(1) in macros else m.group(0),
+        text,
+    )
+
+
+def _paper_counts_tool(root: Any = None) -> Any:
+    import importlib.util
+    import pathlib
+    base = pathlib.Path(__file__).resolve().parents[4] if root is None else pathlib.Path(root)
+    tool_path = base / "tools" / "paper_counts.py"
+    assert tool_path.is_file(), f"missing {tool_path}"
+    spec = importlib.util.spec_from_file_location("paper_counts", tool_path)
+    assert spec is not None and spec.loader is not None, f"cannot load {tool_path}"
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_the_letter_and_appendix_b_type_no_count() -> None:
+    """The letter and appendix B type no count: every count is a macro of paper/counts.tex, and paper/counts.tex is
+    what tools/paper_counts.py writes now."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    tool = _paper_counts_tool(root)
+    counts_text = (root / "paper" / "counts.tex").read_text(encoding="utf-8")
+    assert counts_text == tool.render_counts(), "paper/counts.tex is out of date (run python3 tools/paper_counts.py)"
+    macros = _counts_macros(root)
+
+    for tex_rel in ("paper/letter.tex", "paper/article.tex", "paper/book.tex"):
+        pre = (root / tex_rel).read_text(encoding="utf-8").split(r"\begin{document}", 1)[0]
+        assert r"\input{counts}" in pre, f"{tex_rel} preamble must \\input{{counts}}"
+
+    letter_raw = (root / LETTER_SECTION).read_text(encoding="utf-8")
+    letter_norm = " ".join(letter_raw.split())
+    ledger_m = re.search(
+        r"The settings file holds (\\n[A-Za-z]+(?:\{\})?) entries: "
+        r"(\\n[A-Za-z]+(?:\{\})?) put in, "
+        r"(\\n[A-Za-z]+(?:\{\})?) interpretations of mathematical objects as physics, "
+        r"(\\n[A-Za-z]+(?:\{\})?) borrowed laws, "
+        r"(\\n[A-Za-z]+(?:\{\})?) found laws, "
+        r"(\\n[A-Za-z]+(?:\{\})?) numerical parameters, "
+        r"(\\n[A-Za-z]+(?:\{\})?) given and "
+        r"(\\n[A-Za-z]+(?:\{\})?) ansatz(?:e)?\. "
+        r"Of the numbers put in, given or assumed, "
+        r"(\\n[A-Za-z]+(?:\{\})?) are whole, "
+        r"(\\n[A-Za-z]+(?:\{\})?) rational, "
+        r"(\\n[A-Za-z]+(?:\{\})?) algebraic, "
+        r"(\\n[A-Za-z]+(?:\{\})?) read at the modem, "
+        r"(\\n[A-Za-z]+(?:\{\})?) switches, and "
+        r"(\\n[A-Za-z]+(?:\{\})?) are measured reals",
+        letter_norm,
+    )
+    assert ledger_m, "letter ledger sentence must use counts.tex macros, not typed counts"
+    for g in ledger_m.groups():
+        name = g.lstrip("\\").removesuffix("{}")
+        assert name in macros, f"undefined macro in letter ledger: \\{name}"
+
+    totals_m = re.search(
+        r"The package's (\\n[A-Za-z]+(?:\{\})?) targets of physics that are not reached are expected failures: "
+        r"(\\n[A-Za-z]+(?:\{\})?) single targets and "
+        r"(\\n[A-Za-z]+(?:\{\})?) that ask a whole data set",
+        letter_norm,
+    )
+    assert totals_m, "letter What-is-not-reached totals sentence must use counts.tex macros, not typed counts"
+    for g in totals_m.groups():
+        name = g.lstrip("\\").removesuffix("{}")
+        assert name in macros, f"undefined macro in letter totals: \\{name}"
+
+    letter_items = re.findall(r"\\item \\emph\{([^}]*)\} \(([^)]+)\)", letter_raw)
+    assert {g for g, _ in letter_items} == set(LETTER_GROUPS), (
+        sorted(g for g, _ in letter_items),
+        sorted(LETTER_GROUPS),
+    )
+    for group, inner in letter_items:
+        gm = re.fullmatch(r"\\(n[A-Za-z]+)(?:\{\})?(?: tests?)?", inner)
+        assert gm, f"letter group {group!r} must use a counts.tex macro, got ({inner})"
+        assert gm.group(1) in macros, f"undefined macro in letter group {group!r}: \\{gm.group(1)}"
+
+    b_raw = (root / "paper" / "article" / "B-not-reached.tex").read_text(encoding="utf-8")
+    b_norm = " ".join(b_raw.split())
+    b_totals_m = re.search(
+        r"The package has (\\n[A-Za-z]+(?:\{\})?) of them: "
+        r"(\\n[A-Za-z]+(?:\{\})?) single targets and "
+        r"(\\n[A-Za-z]+(?:\{\})?) that ask a whole data set",
+        b_norm,
+    )
+    assert b_totals_m, "appendix B intro totals sentence must use counts.tex macros, not typed counts"
+    for g in b_totals_m.groups():
+        name = g.lstrip("\\").removesuffix("{}")
+        assert name in macros, f"undefined macro in appendix B totals: \\{name}"
+
+    b_subs = re.findall(r"\\subsection\*\{([^}]+?) \(([^)]+)\)\}", b_raw)
+    b_groups = {g: inner for g, inner in b_subs if g != "The text's own targets"}
+    assert set(b_groups) == set(LETTER_GROUPS), (sorted(b_groups), sorted(LETTER_GROUPS))
+    for group, inner in b_groups.items():
+        bm = re.fullmatch(r"\\(n[A-Za-z]+)(?:\{\})?", inner)
+        assert bm, f"appendix B group {group!r} must use a counts.tex macro, got ({inner})"
+        assert bm.group(1) in macros, f"undefined macro in appendix B group {group!r}: \\{bm.group(1)}"
+
+    for rel, txt in ((LETTER_SECTION, letter_raw), ("paper/article/B-not-reached.tex", b_raw)):
+        used = set(re.findall(r"\\(n[A-Z][A-Za-z]*)", txt))
+        missing = sorted(used - set(macros))
+        assert not missing, f"{rel} uses macros not in paper/counts.tex: {missing}"
+
+
 def test_the_letters_count_of_what_is_not_reached_is_the_packages():
     """The letter (section 6) counts the package's expected failures, N in all, M single ones and five that ask a whole
     data set, and gives each group its count in brackets. N is every expected failure but test_one_text's, the five
@@ -496,7 +652,8 @@ def test_the_letters_count_of_what_is_not_reached_is_the_packages():
     import pathlib
     import re
     root = pathlib.Path(__file__).resolve().parents[4]
-    text = (root / LETTER_SECTION).read_text()
+    macros = _counts_macros(root)
+    text = _expand_counts((root / LETTER_SECTION).read_text(), macros)
     by = expected_failures_by_module()
     physics = {k: v for k, v in by.items() if k not in NOT_PHYSICS}
     grouped = [m for ms in LETTER_GROUPS.values() for m in ms]
@@ -522,17 +679,18 @@ def test_the_letters_ledger_is_the_packages():
     import re
     from physics import config
     root = pathlib.Path(__file__).resolve().parents[4]
-    text = " ".join((root / LETTER_SECTION).read_text().split())
+    macros = _counts_macros(root)
+    text = " ".join(_expand_counts((root / LETTER_SECTION).read_text(), macros).split())
     m = re.search(r"The settings file holds (\d+) entries: (\d+) put in, (\d+) interpretations of mathematical objects "
-                  r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters and (\d+) given\. Of the "
-                  r"numbers put in or given, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
+                  r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters, (\d+) given and (\d+) "
+                  r"ansatz(?:e)?\. Of the numbers put in, given or assumed, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
                   r"(\d+) switches, and (\d+) are measured reals", text)
     assert m, "the ledger sentence is not in the letter"
     said = [0 if g == "none" else int(g) for g in m.groups()]
     k = config.counts_by_kind()
     price = {c: sum(1 for p in config.PRICES.values() if p.number == c) for c in config.NUMBER_CLASSES}
     have = [sum(k.values()), k["put in"], k["interpretation"], k["borrowed"], k["found"], k["numerics"], k["given"],
-            price["whole"], price["rational"], price["algebraic"], price["modem"], price["switch"], price["measured"]]
+            k["ansatz"], price["whole"], price["rational"], price["algebraic"], price["modem"], price["switch"], price["measured"]]
     assert said == have, (said, have)
 
 
@@ -553,7 +711,7 @@ def test_the_articles_appendices_cover_the_package():
     here = pathlib.Path(__file__).resolve().parent
     want = set()
     for f in here.rglob("test_*.py"):
-        if f.name in ("test_targets.py", "test_one_text.py"):
+        if f.name in ("test_targets.py", "test_one_text.py") or _pins_of(ast.parse(f.read_text())):
             continue
         want |= {x.name for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
                  and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list)}
@@ -585,7 +743,7 @@ def test_one_e8_and_four_light_and_body():
     and all four alike is the observer's time, -12 (four E8s at the place). Two readings of one complement."""
     from itertools import product
     from fractions import Fraction
-    from .. import spacetime as S
+    from physics.observer import spacetime as S
     E9 = [[Fraction(x) for x in row] for row in S.cartan(9)]
     for m in S.link_stacks(12):
         order = list(range(1, 9)) + [0]

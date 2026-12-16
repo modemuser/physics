@@ -2,13 +2,13 @@
 compute; these tests check that the view and the module say the same."""
 from __future__ import annotations
 
-from physics import e8
-from physics.e8 import Root
+from physics.math import e8
+from physics.math.e8 import Root
 
 
 def test_a_root_adds_as_a_vector_and_reads_itself() -> None:
     """-r is the opposite root, a + b the sum, a @ b the inner product (2 on itself); r.name is the one label set's"""
-    from physics import particles
+    from physics.math import kind as particles
     for r in e8.ROOTS[:40]:
         assert isinstance(r, Root) and r @ r == 2 and -(-r) == r and r + (-r) == Root((0,) * 8)
         assert r.name == particles.particle(r).name and r.charge == particles.particle(r).charge
@@ -26,8 +26,8 @@ def test_a_root_adds_as_a_vector_and_reads_itself() -> None:
 
 
 def test_the_seesaws_are_roots_with_their_opposites() -> None:
-    """electron = -proton, neutrino = -neutron, place = proton + neutron (nuclei.seesaws), as Root arithmetic"""
-    from physics.nuclei import seesaws as S
+    """electron = -proton, neutrino = -neutron, place = proton + neutron (observer.nuclei.seesaws), as Root arithmetic"""
+    from physics.observer.nuclei import seesaws as S
     for k, l in S.deuterons()[:10]:
         assert S.electron(k) == -S.proton(k) and S.neutrino(k) == -S.neutron(k)
         assert S.place(k, l) == S.proton(k) + S.neutron(l) == S.neutron(k) + S.proton(l)
@@ -35,7 +35,7 @@ def test_the_seesaws_are_roots_with_their_opposites() -> None:
 
 
 def test_a_nucleus_is_one_object_for_every_view() -> None:
-    from physics.nuclei import Nucleus, chart, spin_isospin
+    from physics.observer.nuclei import Nucleus, chart, spin_isospin
     from physics.data import iaea
     he4 = Nucleus.named("helium-4")
     assert (he4.Z, he4.N, he4.A, he4.name) == (2, 2, 4, "helium-4")
@@ -52,7 +52,7 @@ def test_a_nucleus_is_one_object_for_every_view() -> None:
 
 
 def test_an_atom_is_one_object_for_every_view() -> None:
-    from physics.atoms import Atom, valence
+    from physics.observer.atoms import Atom, valence
     from physics.data import nist
     li = Atom(3)
     assert li.symbol == "Li" and li.ionization_measured() == nist.ionization_energies(0)[3][1]
@@ -61,7 +61,7 @@ def test_an_atom_is_one_object_for_every_view() -> None:
 
 
 def test_a_molecule_is_one_object_for_every_view() -> None:
-    from physics.molecules import Molecule
+    from physics.observer.molecules import Molecule
     w = Molecule.water((2, 2, 0), (-2, 2, 0))
     assert w.electrons == 10 and abs(w.angle - 90.0) < 1e-12
     assert Molecule.hydrogen((2, 2, 0)).electrons == 2 and Molecule.hydrogen((2, 2, 0)).angle is None
@@ -71,7 +71,7 @@ def test_a_molecules_views_are_its_modules() -> None:
     """Target: Heitler and London's bond, the H2 singlet below the triplet and H2+'s gerade below its ungerade, through
     the object's views (Molecule.h2, Molecule.hartree_fock), which are the modules' own results on a small net; and an
     odd number of electrons has no closed shell."""
-    from physics.molecules import Molecule, hydrogen, water
+    from physics.observer.molecules import Molecule, hydrogen, water
     m = Molecule.hydrogen((2, 2, 0))
     h = m.h2(L=16)
     direct = hydrogen.h2((2, 2, 0), 16, None)

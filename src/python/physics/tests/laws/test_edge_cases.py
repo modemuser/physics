@@ -1,4 +1,4 @@
-"""Edge cases of the world as experiments: each test is an observed fact, asserted on the machine.
+"""Edge cases of the chronons as experiments: each test is an observed fact, asserted on the machine.
 
 Where the observation is in a measured table in `registry/data`, the test reads it there; otherwise the docstring says
 where it was measured. Relabelling a root in the machine breaks exactly the experiments that rest on that label.
@@ -11,11 +11,12 @@ import sys
 
 import numpy as np
 
-from physics import e8, particles as P
-from physics.e8 import Root
-from physics.machine import loop as Lp, tick, world
-from physics.modem.places import Places
-from physics.nuclei import seesaws as S
+from physics.math import e8, kind as P
+from physics.math.e8 import Root
+from physics.modem.modulation import loop as Lp
+from physics.machine import tick, chronon as chronons
+from physics.modem.screen.places import Places
+from physics.observer.nuclei import seesaws as S
 from physics.data import iaea
 
 SLOTS = S.all_slots()
@@ -71,26 +72,26 @@ def test_the_proton_is_stable() -> None:
 
 def test_hydrogen_does_not_annihilate() -> None:
     """Observed: hydrogen is stable; its electron and proton never annihilate. Machine: no quark of any proton triple is
-    the opposite of any electron (machine.world, run 2411)."""
-    from physics.tests.machine.test_world import triples
+    the opposite of any electron (machine.chronon, run 2411)."""
+    from physics.tests.machine.test_chronon import triples
     assert all(q != -Root(S.electron(k)) for t in triples("p") for q in t for k in SLOTS)
 
 
 def test_an_electron_and_a_positron_annihilate() -> None:
     """Observed: e+ e- -> light. Machine: the positron's root is the proton root (Lbar, charge +1), the electron its
-    opposite; sent to one place they annihilate at their first meeting and nothing is left (machine.world, E12's
+    opposite; sent to one place they annihilate at their first meeting and nothing is left (machine.chronon, E12's
     tick): at tick 1 in 4 of the 10 slots (3, 6, 8, 9, where the first bit is empty); in the others they part."""
     pos = Root(S.proton(SLOTS[0]))
     assert P.particle(pos).name == "Lbar" and P.particle(pos).charge == 1
     assert P.particle(-pos).name == "L" and P.particle(-pos).charge == -1
     met = []
     for i, k in enumerate(SLOTS):
-        w = Places(world.World())
+        w = Places(chronons.Chronons())
         w.add([Root(S.proton(k))], tag="e+")
         w.add([-Root(S.proton(k))], tag="e-")
         w.step(Lp.DAY)
-        if w.world.events:
-            assert [e[:2] for e in w.world.events] == [(1, "annihilate")] and w.world.alive == []
+        if w.chronons.events:
+            assert [e[:2] for e in w.chronons.events] == [(1, "annihilate")] and w.chronons.alive == []
             met.append(i)
     assert met == [3, 6, 8, 9]
 

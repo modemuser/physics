@@ -6,8 +6,8 @@ import math
 import sys
 from fractions import Fraction
 
-from physics.e8 import ROOTS, Root
-from physics.machine import reflect as F
+from physics.math.e8 import ROOTS, Root
+from physics.modem.screen import reflect as F
 
 ROOTS = [Root(r) for r in ROOTS]
 
@@ -17,7 +17,7 @@ def test_the_projection_reads_the_sides_as_clock_ruler_and_depth() -> None:
     N = sigma_o/sigma_e = E_odd/E_even = e^(-2 phi), the ruler psi^2 = (2 sigma_e)^2, u_s = tanh phi = sin theta, and
     the observer at those counts stands at depth y = phi (u_s = tanh y, N = e^(-2y)); its stream temperature is
     1/T = ln(sigma_o/sigma_e) = -2 phi. The side shares sigma_e = E_e/B, sigma_o = E_o/B fill the projection's alpha,
-    omega slots here; alpha, omega proper are the tick shares (tests/modem/test_two_pairs.py)."""
+    omega slots here; alpha, omega proper are the tick shares (tests/modem/demodulation/test_two_pairs.py)."""
     from physics import observer
     from physics.modem import translation as D, projection as J
     n = 0
@@ -67,7 +67,7 @@ def test_newton_is_the_slow_limit() -> None:
     """Holds, symbolically: E = m + m v^2/2 + O(v^4), p = m v + O(v^3), velocities add to first order, and the clock of
     the field, N = (2 rho - M)/(2 rho + M), is 1 - M/rho + O(M^2): Newton's potential."""
     import sympy as sp
-    from physics.spacetime import gravity
+    from physics.observer.spacetime import gravity
     m, v, M, r, eps = sp.symbols("m v M rho eps", positive=True)
     v1, v2 = sp.symbols("v1 v2")
     g = 1 / sp.sqrt(1 - v ** 2)

@@ -3,7 +3,7 @@
 
 Checks:
   (a) Every Batch 11 view data file in site/holodeck/data/ equals the physics package's output on this commit.
-  (b) Every view's address resolves, and every cell of physics.cheatsheet that names a test has a view or its formula
+  (b) Every view's address resolves, and every cell of physics.observer.sheets.cheatsheet that names a test has a view or its formula
       and source (and empty cells stay empty).
   (c) No external URL in the holodeck's files apart from the shared site chrome (MATHJAX_HEAD, ANALYTICS_HEAD,
       SITE_BASE_URL, REPO_URL).
@@ -32,26 +32,26 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
-from physics import alphabet, cheatsheet as C, config, e8, particles, quantum, si, spacetime, storeys  # noqa: E402
+from physics.math import alphabet, e8, kind as particles
+from physics.observer.sheets import cheatsheet as C, storeys
+from physics import config
+from physics.observer import quantum, si, spacetime  # noqa: E402
 from physics.data import codata  # noqa: E402
 from physics.data import nist as AM  # noqa: E402
-from physics.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
-from physics.machine import reflect, tick  # noqa: E402
-from physics.modem import (  # noqa: E402
-    lens,
-    links as L,
-    modem as MM,
-    modulation as Mo,
-    projection as P,
-    rolling_triangle as RT,
-    screening as SC,
-)
+from physics.math.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
+from physics.modem.screen import reflect
+from physics.machine import tick  # noqa: E402
+from physics.modem.projection import lens
+from physics.modem.stack import links as L
+from physics.modem import modem as MM, modulation as Mo, projection as P
+from physics.observer.particles import rolling_triangle as RT
+from physics.modem.translation import screening as SC  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
-from physics.particles import koide_table as KT  # noqa: E402
+from physics.observer.particles import koide_table as KT  # noqa: E402
 from physics.data import pdg as PM  # noqa: E402
-from physics.quantum import gravity_entangles as GE  # noqa: E402
-from physics.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
-from physics.thermo import entropy as TE, modem_information as MI  # noqa: E402
+from physics.observer.quantum import gravity_entangles as GE  # noqa: E402
+from physics.observer.spacetime import evaporation as EV, gravity as G, jacobson as JB  # noqa: E402
+from physics.observer.matter.thermo import entropy as TE, modem_information as MI  # noqa: E402
 
 FIVE_VIEWS: tuple[tuple[str, str, str], ...] = (
     ("time", "holon", "time__holon.json"),
@@ -80,7 +80,12 @@ BATCH14_VIEWS: tuple[tuple[str, str, str], ...] = (
     ("gravity", "quantum", "gravity__quantum.json"),
 )
 
-ALL_PRIMARY_VIEWS = FIVE_VIEWS + NEW_TWELVE_VIEWS + BATCH14_VIEWS
+BATCH24_VIEWS: tuple[tuple[str, str, str], ...] = (
+    ("atoms", "quantum", "atoms__walkers.json"),
+    ("gravity", "screen", "gravity__screen.json"),
+)
+
+ALL_PRIMARY_VIEWS = FIVE_VIEWS + NEW_TWELVE_VIEWS + BATCH14_VIEWS + BATCH24_VIEWS
 
 
 def _load_json(site_dir: str, rel: str) -> dict:
@@ -233,7 +238,8 @@ def test_b_addresses_and_cheatsheet_coverage(site_dir: str) -> None:
     import holodeck.build as hb  # noqa: E402
 
     sheet = _load_json(site_dir, "sheet.json")
-    big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
+    big_groups = hb._big_groups() if hasattr(hb, "_big_groups") else C.BIG_GROUPS
+    big_rows = [r for _, rs in big_groups for r in rs]
     assert len(sheet["rows"]) == len(big_rows)
     assert len(sheet["columns"]) == len(C.BIG_COLUMNS)
     assert len(sheet["cells"]) == len(big_rows) * len(C.BIG_COLUMNS)
@@ -241,6 +247,7 @@ def test_b_addresses_and_cheatsheet_coverage(site_dir: str) -> None:
     assert counts.get("rows") == len(big_rows)
     assert counts.get("columns") == len(C.BIG_COLUMNS)
     assert counts.get("filled") == sum(1 for c in sheet["cells"].values() if c["kind"] in ("view", "formula"))
+    assert "atoms" in sheet["rows"], "missing holodeck atoms row in sheet.json"
 
     index_html = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
     for row, col, fname in ALL_PRIMARY_VIEWS:
@@ -253,7 +260,7 @@ def test_b_addresses_and_cheatsheet_coverage(site_dir: str) -> None:
         assert os.path.isfile(os.path.join(site_dir, "holodeck", "data", fname))
         assert f'href="#{addr}"' in index_html or f"href='#{addr}'" in index_html, f"missing link #{addr} in index.html"
 
-    # Every cell in cheatsheet.py that names a test/fn (or NA or None) is faithfully represented
+    # Every cell in cheatsheet.py (and any holodeck-only rows like atoms) is faithfully represented
     for r_name in big_rows:
         r_slug = hb.ROW_SLUG[r_name]
         for col_key, n, _ in C.BIG_COLUMNS:
@@ -299,12 +306,14 @@ def test_d_site_nav_compliance(site_dir: str) -> None:
     from check_site_nav import check_page  # noqa: E402
     from site_common import section_by_key  # noqa: E402
 
-    see = section_by_key("see")
-    assert see is not None
-    assert see[3] == (
-        ("holodeck", "Holodeck", "holodeck/index.html"),
-        ("two-stars", "Two stars", "two_stars.html"),
-    ), f"See section altered: {see[3]}"
+    tools = section_by_key("tools")
+    assert tools is not None
+    assert ("holodeck", "Holodeck", "holodeck/index.html") in tools[3], f"Holodeck missing from tools: {tools[3]}"
+    assert all(href != "two_stars.html" for _, _, href in tools[3]), f"two_stars.html still in tools: {tools[3]}"
+    assert not os.path.exists(os.path.join(site_dir, "two_stars.html")), "site/two_stars.html must not exist"
+    assert not os.path.exists(os.path.join(site_dir, "sims", "run1893", "two_stars.html")), (
+        "site/sims/run1893/two_stars.html redirect must not exist"
+    )
 
     idx_path = os.path.join(site_dir, "holodeck", "index.html")
     assert os.path.isfile(idx_path), "missing site/holodeck/index.html"
@@ -402,9 +411,9 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     assert abs(kw["ratio_rel_devs"]["mu_over_e"] - (r_mu_e / m_mu_e - 1.0)) < 1e-12
     assert abs(kw["ratio_rel_devs"]["tau_over_mu"] - (r_tau_mu / m_tau_mu - 1.0)) < 1e-12
     assert abs(kw["max_ratio_rel_dev"] - KT.lepton_ratio_deviation()) < 1e-12
-    assert kw["test_citation"] == "particles/test_koide_table.py::test_T3_the_lepton_mass_ratios"
+    assert kw["test_citation"] == "observer/particles/test_koide_table.py::test_T3_the_lepton_mass_ratios"
     m_t3 = re.fullmatch(
-        r"(src/python/physics/tests/particles/test_koide_table\.py)#L(\d+)",
+        r"(src/python/physics/tests/observer/particles/test_koide_table\.py)#L(\d+)",
         kw["test_path"],
     )
     assert m_t3, kw["test_path"]
@@ -605,6 +614,56 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
         assert abs(pt["concurrence_each"] - GE.concurrence_of_table(m_tbl)) < 1e-12
         assert pt["concurrence_read"] == 0.0
 
+    # 14. Atom from signed walkers (atoms/quantum -> atoms__walkers.json)
+    from physics.observer.atoms.walkers import cloud  # noqa: E402
+    aw = _load_json(site_dir, "atoms__walkers.json")
+    assert aw["view"] == "atoms/quantum"
+    assert len(aw["levels"]) >= 4
+    keys = [lv["key"] for lv in aw["levels"]]
+    assert "H_1s" in keys and aw["levels"][0]["Z"] == 1 and aw["levels"][0]["state"] == "1s"
+    assert any(lv["state"] == "1s2s_3S" for lv in aw["levels"])
+    assert any(lv["state"] == "1s2p_3P" for lv in aw["levels"])
+    assert isinstance(aw.get("omitted"), list) and len(aw["omitted"]) >= 2
+    for lv in aw["levels"]:
+        cp = lv["cloud_params"]
+        ep = lv["export_params"]
+        c_fresh = cloud.walker_cloud(**cp)
+        pts_fresh = cloud.export_points(c_fresh, n_show=ep["n_show"], seed=ep["seed"])
+        assert abs(lv["energy_ry"] - pts_fresh["energy_ry"]) < 1e-12
+        assert abs(lv["se_ry"] - pts_fresh["se_ry"]) < 1e-12
+        assert lv["n_recorded"] == pts_fresh["n_recorded"]
+        assert abs(lv["ess_pure"] - pts_fresh["ess_pure"]) < 1e-12
+        assert lv["mixed"] == pts_fresh["mixed"]
+        assert lv["pure"] == pts_fresh["pure"]
+        assert lv["radial_pure"] == pts_fresh["radial_pure"]
+        assert lv["radial_mixed"] == pts_fresh["radial_mixed"]
+    assert 'href="#atoms/quantum"' in hd_idx_html or "href='#atoms/quantum'" in hd_idx_html
+
+    # 15. Two stars on the screen (gravity/screen -> gravity__screen.json)
+    gs = _load_json(site_dir, "gravity__screen.json")
+    assert gs["view"] == "gravity/screen"
+    assert len(gs["presets"]) >= 4
+    assert 0.8 in [p["M_over_R"] for p in gs["presets"]]
+    for preset in gs["presets"]:
+        k = preset["M_over_R"]
+        assert abs(preset["own_u"] - 0.75 * k) < 1e-12
+        assert abs(preset["merged_limit_rho"] - k) < 1e-12
+        for fr in preset["frames"]:
+            d = fr["d_over_R"]
+            # Verify exterior star field via gravity.u_of and subcritical clock via projection.clock
+            if d > 2.0:
+                u_mid_expected = 2.0 * float(G.u_of(Fraction(k).limit_denominator(10**4), Fraction(d / 2.0).limit_denominator(10**4)))
+                mid_pt = min(fr["axis_profile"], key=lambda p: abs(p["x"]))
+                if abs(mid_pt["x"]) < 1e-9:
+                    assert abs(mid_pt["u"] - u_mid_expected) < 1e-4
+            if not fr["critical"]:
+                n_exp = float(P.clock(Fraction(fr["max_u"]).limit_denominator(10**6)))
+                assert abs(fr["min_clock_N"] - n_exp) < 1e-5
+            else:
+                assert fr["min_clock_N"] == 0.0
+                assert fr["critical_volume"] > 0.0 and fr["equiv_radius"] > 0.0
+    assert 'href="#gravity/screen"' in hd_idx_html or "href='#gravity/screen'" in hd_idx_html
+
 
 def _parse_storyboard_cell_map() -> dict[str, tuple[str, str]]:
     sb_path = os.path.join(ROOT, "holodeck", "STORYBOARD.md")
@@ -649,6 +708,8 @@ def test_g_storyboard_and_cell_map(site_dir: str) -> None:
         ("const-lepton-ratios/holons", "koide-wheel"),
         ("const-lepton-ratios/waves", "koide-wheel"),
         ("gravity/quantum", "curve-over-time"),
+        ("gravity/screen", "two-stars"),
+        ("atoms/quantum", "walker-cloud"),
     ):
         assert hb.CELL_MAP[addr]["kind"] == want_kind, (addr, hb.CELL_MAP[addr])
 

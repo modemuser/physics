@@ -3,10 +3,10 @@
 Targets (Lueders 1954, Pauli 1955, Jost 1957: CPT is a reversal of every local rule of motion; and no rule of motion
 reads a label of bookkeeping): for a rule `step` and a map X of its state, the reversal is step^n X step^n = X.
 
-1. Radiation's headings (modem.places, world meeting 'reflect'): the two lights of an electron and its positron take
-   their headings from the pair's roots, not from which place was added first. The world, which reads roots, lists
+1. Radiation's headings (modem.screen.places, chronons meeting 'reflect'): the two lights of an electron and its positron take
+   their headings from the pair's roots, not from which place was added first. The chronons, which reads roots, lists
    first the one positive in the positive system the tick fixes (the hop reads theta, the highest root of exactly one
-   of the two systems; machine.signs); the modem gives it e_j and the other P e_j.
+   of the two systems; modem.stack.signs); the modem gives it e_j and the other P e_j.
 2. CP of radiation, by hand and pinned: the charge move of a light is g d (g C-odd, the place P-odd, the heading kept),
    so the CP image of a radiating pair (a at A, -a at B) is (-a at -A, a at -B): the same two roots, bits and arrival
    steps at the mirrored point, the members' roles swapped. A rule local in the pair that gives the two lights
@@ -15,13 +15,13 @@ reads a label of bookkeeping): for a rule `step` and a map X of its state, the r
    the roots (no longer by the order of adding).
 3. The modem's merge (config `place_merge`): 'for ever' (the put-in the package ran with: two places at one point
    become one for ever) breaks T and CPT; 'splits' (forced by the reversal, symmetric in the two): two places alone at
-   a point become one, moving by the summed bit, each keeping its own track out of sight (as the plate's hidden
+   a point become one, moving by the summed bit, each keeping its own track out of sight (as the raster's hidden
    partner, run 2719); the merged place splits back into the two when it is alone at its point and both tracks are
    there with it. The step is an involution at the tick's boundary (merge <-> split), carried to itself by Theta.
-4. Fusion: with places the world's fusion and the modem's merge are one map (machine.meetings: Pi(a, b) = (a + b,
+4. Fusion: with places the chronons' fusion and the modem's merge are one map (machine.meetings: Pi(a, b) = (a + b,
    nothing)); the merge that splits is fusion run both ways on E12's tick.
-5. Annihilation (world meeting 'annihilate') and fusion ('fuse') stay one-way put-ins, priced by config
-   world_meeting, their CPT breaks stated by run 2720's expected failures; their reversible versions are the found
+5. Annihilation (chronons meeting 'annihilate') and fusion ('fuse') stay one-way put-ins, priced by config
+   chronons_meeting, their CPT breaks stated by run 2720's expected failures; their reversible versions are the found
    meeting (run 2731) and the merge that splits.
 
 Run:  PYTHONPATH=src/python python src/python/physics/tests/machine/test_cpt_findings.py
@@ -34,10 +34,13 @@ from typing import Any, Callable, Sequence
 
 import numpy as np
 
-from physics import config, e8
-from physics.e8 import Root
-from physics.machine import plate as E, tick, world as Wd
-from physics.modem import links as Lk, places as Pl
+from physics import config
+from physics.math import e8
+from physics.math.e8 import Root
+from physics.modem.screen import raster as E
+from physics.machine import tick, chronon as Wd
+from physics.modem.stack import links as Lk
+from physics.modem.screen import places as Pl
 from physics.tests.targets import expected_failure, run_module
 
 C0 = E.INVERTER
@@ -48,7 +51,7 @@ N = 16                       # ticks of a run: two periods of the link order 'fo
 MEET = 7                     # the tick the gas's pairs are placed to meet at
 
 
-# ---- the state across world and places, with the tracks inside a merged place ------------------------------------------
+# ---- the state across chronons and places, with the tracks inside a merged place ------------------------------------------
 # A node is a leaf (the roots now of a place's living chronons, its point, its heading) or a merged place
 # ('held', the two nodes it holds, each at its own track, its point, its heading). Sorted, so no id and no order of
 # adding is read.
@@ -57,7 +60,7 @@ def _node(pl: Pl.Places, p: Pl.Place) -> tuple[Any, ...]:
     if p.held:
         kids = tuple(sorted((_node(pl, pl.places[k]) for k in p.held), key=repr))
         return ("held", kids, tuple(p.c), p.heading)
-    roots = tuple(sorted(tuple(int(v) for v in pl.world.chronons[i].root) for i in pl.alive(p)))
+    roots = tuple(sorted(tuple(int(v) for v in pl.chronons.chronons[i].root) for i in pl.alive(p)))
     return (roots, tuple(p.c), p.heading)
 
 
@@ -73,7 +76,7 @@ def _build(pl: Pl.Places, node: tuple[Any, ...]) -> int:
 
 
 def rebuild(snap: tuple[Any, ...], meeting: str = "annihilate") -> Pl.Places:
-    pl = Pl.Places(Wd.World(meeting=meeting))
+    pl = Pl.Places(Wd.Chronons(meeting=meeting))
     for node in snap:
         _build(pl, node)
     return pl
@@ -153,8 +156,8 @@ def mirrors(gas: tuple[Any, ...], meeting: str, n: int = N) -> dict[str, float]:
 
 @lru_cache(maxsize=1)
 def _bits() -> dict[Root, tuple[int, ...]]:
-    """Each root's bits (tick-0 frame) over the first 2 N ticks: one world's tables, read once."""
-    wd = Wd.World()
+    """Each root's bits (tick-0 frame) over the first 2 N ticks: one chronons' tables, read once."""
+    wd = Wd.Chronons()
     out = {}
     for a in ROOTS:
         r, row = a, []
@@ -231,12 +234,12 @@ def test_target_radiation_does_not_depend_on_the_order_of_adding_on_every_pair()
     for a in ROOTS:
         runs = []
         for first, second in ((a, -a), (-a, a)):
-            m = Pl.Places(world=Wd.World(meeting="reflect"))
+            m = Pl.Places(chronons=Wd.Chronons(meeting="reflect"))
             m.add([first])
             m.add([second])
             m.step(24)
-            radiated += any(e[1] == "radiate" for e in m.world.events)
-            runs.append(sorted((tuple(int(v) for v in m.world.chronons[i].root), tuple(p.c), p.heading,
+            radiated += any(e[1] == "radiate" for e in m.chronons.events)
+            runs.append(sorted((tuple(int(v) for v in m.chronons.chronons[i].root), tuple(p.c), p.heading,
                                 tuple(p.energy)) for p in m.live for i in m.alive(p)))
         assert runs[0] == runs[1], a
     assert radiated == 2 * 144
@@ -246,21 +249,21 @@ def test_radiation_gives_the_positive_root_the_tick_s_link() -> None:
     """The heading rule, read from the roots: the light of the root positive now (in the positive system, height > 0)
     takes e_j, its opposite P e_j (j the link of the tick); back to back, e_j + P e_j = (1/2)(1, 1, 1, 1)."""
     for a in ROOTS[::5]:
-        m = Pl.Places(world=Wd.World(meeting="reflect"))
+        m = Pl.Places(chronons=Wd.Chronons(meeting="reflect"))
         pa, pb = m.add([a]), m.add([-a])
         m.step(1)
-        if not m.world.events:
+        if not m.chronons.events:
             continue
         j = Lk.link(0)
-        now = m.world.chronons[0].root
+        now = m.chronons.chronons[0].root
         pos, neg = (pa, pb) if sum(now) > 0 else (pb, pa)
         assert m.places[pos].heading == Lk.heading(j) and m.places[neg].heading == Lk.parity(Lk.heading(j))
 
 
 def test_the_cp_image_of_a_radiating_pair_is_the_pair_with_roles_swapped() -> None:
     """Why no rule local in the pair can radiate two distinct headings and keep CP (by hand, checked): up to the meeting
-    CP carries the run to the run (free places, run 2720), and at every meeting point both worlds hold one opposite
-    pair {a, -a}: CP maps the place of a to the place of -a, so the CP world meets the original's two members with
+    CP carries the run to the run (free places, run 2720), and at every meeting point both chronons hold one opposite
+    pair {a, -a}: CP maps the place of a to the place of -a, so the CP chronons meets the original's two members with
     their roles exchanged, at the mirrored point, with the same roots, bits and arrival steps."""
     from physics.tests.machine.test_cpt_sweep import _gas_meeting
     gas = tuple(((tuple(r[0]),), c, h) for (r, c, h) in _gas_meeting())
@@ -273,7 +276,7 @@ def test_the_cp_image_of_a_radiating_pair_is_the_pair_with_roles_swapped() -> No
     met = [p for p in m.places if len(p.members) == 2]
     assert len(met) == 3
     for p in met:
-        x, y = (m.world.chronons[i].root for i in p.members)
+        x, y = (m.chronons.chronons[i].root for i in p.members)
         assert x == -y
 
 
@@ -306,7 +309,7 @@ def test_target_cpt_of_radiation() -> None:
 def test_place_merge_is_a_priced_setting() -> None:
     """The merge's rule is a put-in with its price: 'for ever' (the package's default, one-way) or 'splits'."""
     s = config.setting("place_merge")
-    assert s.kind == "put in" and s.value == "for ever" and "modem.places.Places" in s.used_by
+    assert s.kind == "put in" and s.value == "for ever" and "modem.screen.places.Places" in s.used_by
     assert config.number_class("place_merge").number == "switch"
 
 
@@ -314,7 +317,7 @@ def test_place_merge_is_a_priced_setting() -> None:
                   "split; run back, the merged place never parts into the two, so CPT (and T) fails on every place "
                   "of the gas (share 1.0: the three merged places); CP holds")
 def test_target_cpt_of_the_merge_for_ever() -> None:
-    """CPT of E12's tick with places that merge (non-opposite pairs, world 'annihilate', which does nothing to them):
+    """CPT of E12's tick with places that merge (non-opposite pairs, chronons 'annihilate', which does nothing to them):
     a reversal."""
     with config.override(place_merge="for ever"):
         assert mirrors(merge_gas(), "annihilate")["CPT"] == 0
@@ -364,7 +367,7 @@ def test_the_merge_that_splits_runs_back_exactly() -> None:
 def test_share_of_merges_that_split() -> None:
     """Measured (no target): of the 443 sampled non-opposite pairs that first meet at MEET, how many merges split
     within N - MEET = 9 ticks (both own moves back to zero at one tick): 175 at once (both bits 0 on the next tick:
-    merged and parted in one tick, as the plate's hydrogen under 'fuse_both'), 4 later (at tick 11), 264 hold."""
+    merged and parted in one tick, as the raster's hydrogen under 'fuse_both'), 4 later (at tick 11), 264 hold."""
     pairs = _good_pairs()
     assert (sum(s == MEET + 1 for *_, s in pairs), sum(s > MEET + 1 for *_, s in pairs), len(pairs)) == (175, 4, 443)
 
@@ -372,20 +375,20 @@ def test_share_of_merges_that_split() -> None:
 def test_the_merge_that_splits_is_fusion_run_both_ways() -> None:
     """Fusion and the merge are one map (machine.meetings): a fusable pair (<a, b> = -1, a + b a root of one wave)
     merged under 'splits' moves tick for tick as one chronon a + b added at the merge point, until it splits."""
-    from physics.machine import plate
+    from physics.modem.screen import raster as raster
     with config.override(place_merge="splits"):
         found = 0
         for a, b, s in _good_pairs():
             if int(np.array(a) @ e8.CARTAN @ np.array(b)) != -1:
                 continue
             i = e8.INDEX.get(Root(np.array(a) + np.array(b)))
-            if i is None or int(plate.PURE[i]) == 0:
+            if i is None or int(raster.PURE[i]) == 0:
                 continue
             found += 1
             m = rebuild(_pair_gas([(a, b)]))
             m.step(MEET)
-            one = Pl.Places(Wd.World())
-            one.world.step(MEET)
+            one = Pl.Places(Wd.Chronons())
+            one.chronons.step(MEET)
             one.add([tuple(np.array(a) + np.array(b))], at=m.live[0].c)
             stop = (s or N) - MEET
             for _ in range(stop - 1):

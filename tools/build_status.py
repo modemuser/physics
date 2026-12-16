@@ -31,11 +31,11 @@ from book_pages import book_href  # noqa: E402  (the book is a page per chapter:
 
 import build_scoreboard  # noqa: E402
 from physics import config  # noqa: E402
-from physics.atoms import valence as AV  # noqa: E402
+from physics.observer.atoms import valence as AV  # noqa: E402
 from physics.data import nist as AM  # noqa: E402
-from physics.atoms.field import hartree_fock as HF  # noqa: E402
-from physics.modem import lens  # noqa: E402
-from physics.nuclei import chart as NC  # noqa: E402
+from physics.observer.atoms.field import hartree_fock as HF  # noqa: E402
+from physics.modem.projection import lens  # noqa: E402
+from physics.observer.nuclei import chart as NC  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
@@ -106,8 +106,9 @@ def status_subnav(current_key: str) -> str:
     return section_line("status", current_key=current_key, prefix="../")
 
 
-def render_page(title: str, body: str, mathjax: bool = False) -> str:
+def render_page(title: str, body: str, mathjax: bool = False, subbar: str = "") -> str:
     mj = MATHJAX_HEAD if mathjax else ""
+    sb = f"{subbar}\n" if subbar else ""
     return (
         "<!DOCTYPE html>\n"
         "<html lang='en'>\n"
@@ -121,6 +122,7 @@ def render_page(title: str, body: str, mathjax: bool = False) -> str:
         "</head>\n"
         "<body>\n"
         f"{site_nav(active='status', prefix='../')}\n"
+        f"{sb}"
         "<div class='site-wrap'>\n"
         f"{body}\n"
         f"<footer class='site-foot'>{sw_html('st.footer_gen')} "
@@ -199,7 +201,7 @@ def build_iaea_data() -> dict:
 
     chart_settings = []
     for name, s in config.SETTINGS.items():
-        if any(u.startswith("nuclei.chart.") for u in s.used_by):
+        if any(u.startswith("observer.nuclei.chart.") for u in s.used_by):
             pr = config.PRICES.get(name)
             chart_settings.append({
                 "name": name,
@@ -361,7 +363,7 @@ def build_pdg_data(root: str) -> dict:
     if os.path.isfile(json_path):
         with open(json_path, encoding="utf-8") as f:
             return json.load(f)
-    from physics.particles import pdg_views
+    from physics.observer.particles import pdg_views
     return pdg_views.to_json()
 
 
@@ -824,8 +826,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.iaea_title')}</h1>
-  {status_subnav("iaea")}
-  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
+  <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.observer.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
@@ -916,7 +917,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
 }})();
 </script>
 """
-    return render_page(f"IAEA status — {SITE_TITLE}", body)
+    return render_page(f"IAEA status — {SITE_TITLE}", body, subbar=status_subnav("iaea"))
 
 
 def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
@@ -972,8 +973,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.nist_title')}</h1>
-  {status_subnav("nist")}
-  <p class="lead">{sw_html('st.nist_lead')} (<code>physics.atoms.valence</code>)</p>
+  <p class="lead">{sw_html('st.nist_lead')} (<code>physics.observer.atoms.valence</code>)</p>
   <p class="meta-line">Data: <a href="nist.json">nist.json</a>{nist_sheet_link}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
@@ -1050,7 +1050,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
 }})();
 </script>
 """
-    return render_page(f"NIST status — {SITE_TITLE}", body)
+    return render_page(f"NIST status — {SITE_TITLE}", body, subbar=status_subnav("nist"))
 
 
 def _fmt_pdg_num(val: float, sig: int = 6) -> str:
@@ -1059,7 +1059,7 @@ def _fmt_pdg_num(val: float, sig: int = 6) -> str:
     return f"{val:.{sig}g}"
 
 
-GENERIC_PDG_TEST = "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+GENERIC_PDG_TEST = "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
 _PDG_LAW_CACHE: dict[str, dict] = {}
 
 
@@ -1090,9 +1090,9 @@ def _module_doc_sentence(rel_path: str, root: str) -> str:
 def _pdg_law_map(root: str) -> dict[str, dict]:
     if _PDG_LAW_CACHE:
         return _PDG_LAW_CACHE
-    from physics.particles import pdg_views as PV
+    from physics.observer.particles import pdg_views as PV
 
-    pv_path = os.path.join(root, "src", "python", "physics", "particles", "pdg_views.py")
+    pv_path = os.path.join(root, "src", "python", "physics", "observer", "particles", "pdg_views.py")
     pv_tree = ast.parse(open(pv_path, encoding="utf-8").read())
     lambda_calls: dict[str, ast.AST] = {}
     comp_lines: dict[str, int] = {}
@@ -1137,11 +1137,11 @@ def _pdg_law_map(root: str) -> dict[str, dict]:
                 lineno = inspect.getsourcelines(target_obj)[1]
                 doc = _clean_first_sentence(inspect.getdoc(target_obj)) or _module_doc_sentence(rel_file, root)
             except (OSError, TypeError):
-                rel_file = "src/python/physics/particles/pdg_views.py"
+                rel_file = "src/python/physics/observer/particles/pdg_views.py"
                 lineno = comp_lines.get(c.key, 1)
                 doc = _module_doc_sentence(rel_file, root)
         else:
-            rel_file = "src/python/physics/particles/pdg_views.py"
+            rel_file = "src/python/physics/observer/particles/pdg_views.py"
             lineno = comp_lines.get(c.key, 1)
             target_label = c.key
             doc = _module_doc_sentence(rel_file, root)
@@ -1161,10 +1161,10 @@ def resolve_pdg_row_proof(root: str, row: dict, line_cache: dict[str, dict[str, 
     if line_cache is None:
         line_cache = {}
     law_info = _pdg_law_map(root).get(row["key"], {
-        "law_file": "src/python/physics/particles/pdg_views.py",
+        "law_file": "src/python/physics/observer/particles/pdg_views.py",
         "law_line": 1,
         "law_label": row["key"],
-        "law_url": f"{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py#L1",
+        "law_url": f"{REPO_URL}/blob/main/src/python/physics/observer/particles/pdg_views.py#L1",
         "law_doc": "",
     })
     specific = [t for t in (row.get("tests") or []) if t != GENERIC_PDG_TEST]
@@ -1353,8 +1353,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     body = f"""
 <header class="hero">
   <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
-  {status_subnav("pdg")}
-  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
+  <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.observer.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}
@@ -1398,7 +1397,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
   <tbody>{''.join(no_val_trs)}</tbody>
 </table></div>
 """
-    return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True)
+    return render_page(f"PDG status — {SITE_TITLE}", body, mathjax=True, subbar=status_subnav("pdg"))
 
 
 def render_codata_html(sb_data: dict) -> str:
@@ -1410,13 +1409,12 @@ def render_codata_html(sb_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.codata_title')}</h1>
-  {status_subnav("codata")}
   <p class="lead">{sw_html('st.codata_lead', edition=ds['edition'])} (<code>physics.data.codata</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "codata")}
 """
-    return render_page(f"CODATA status — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"CODATA status — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("codata"))
 
 
 def render_planck_html(sb_data: dict) -> str:
@@ -1428,13 +1426,12 @@ def render_planck_html(sb_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.planck_title')}</h1>
-  {status_subnav("planck")}
   <p class="lead">{sw_html('st.planck_lead', edition=ds['edition'])} (<code>physics.data.planck</code>)</p>
   <p class="meta-line">Data: <a href="scoreboard.json">scoreboard.json</a> · Entries: {s['total']}</p>
 </header>
 {build_scoreboard.render_dataset_scoreboard_panel(sb_data, "planck")}
 """
-    return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"Planck status — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("planck"))
 
 
 _STATE_FILTER_JS = """\
@@ -1462,6 +1459,44 @@ _STATE_FILTER_JS = """\
     var list = aliases[slug];
     if (list && list.indexOf(rowState) !== -1) return true;
     return rowState === slug;
+  }
+  function clearOpen() {
+    rows.forEach(function (r) {
+      r.classList.remove("is-open");
+      r.removeAttribute("data-open");
+    });
+  }
+  function expandChapter(row) {
+    var sec = row.closest ? row.closest("section.chapter-group") : null;
+    if (!sec) return;
+    sec.hidden = false;
+    var btn = sec.querySelector(".sec-toggle");
+    if (btn && btn.getAttribute("aria-expanded") === "false") {
+      btn.click();
+    }
+  }
+  function openRow(row) {
+    clearOpen();
+    if (!row) return;
+    row.hidden = false;
+    expandChapter(row);
+    row.classList.add("is-open");
+    row.setAttribute("data-open", "true");
+    Array.prototype.slice.call(row.querySelectorAll("details")).forEach(function (d) {
+      d.open = true;
+    });
+    var scrollNow = function () {
+      expandChapter(row);
+      try {
+        row.scrollIntoView({ block: "center", behavior: "instant" });
+      } catch (e) {
+        try { row.scrollIntoView(); } catch (e2) {}
+      }
+    };
+    scrollNow();
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(scrollNow);
+    }
   }
   function apply(slug, syncHash) {
     var target = (slug || "all").toLowerCase();
@@ -1500,17 +1535,46 @@ _STATE_FILTER_JS = """\
         .replace("{label}", lbl);
     }
     if (syncHash) {
+      clearOpen();
       var nextHash = target === "all" ? "" : "#state=" + encodeURIComponent(target);
       if (nextHash) {
         if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
-      } else if (location.hash && /^#state=/i.test(location.hash)) {
+      } else if (location.hash) {
         history.replaceState(null, "", location.pathname + location.search);
       }
     }
   }
-  function readHash() {
+  function readStateHash() {
     var m = /^#state=([A-Za-z0-9_-]+)/i.exec(location.hash || "");
-    return m ? decodeURIComponent(m[1]).toLowerCase() : "all";
+    return m ? decodeURIComponent(m[1]).toLowerCase() : null;
+  }
+  function findAnchorRow(rawHash) {
+    if (!rawHash || /^#state=/i.test(rawHash)) return null;
+    var id = rawHash.charAt(0) === "#" ? rawHash.slice(1) : rawHash;
+    if (!id) return null;
+    var el = document.getElementById(id);
+    if (!el) {
+      try { el = document.getElementById(decodeURIComponent(id)); } catch (e) {}
+    }
+    if (el && el.classList && el.classList.contains("pdg-row") && body.contains(el)) {
+      return el;
+    }
+    return null;
+  }
+  function syncFromHash() {
+    var st = readStateHash();
+    if (st !== null) {
+      clearOpen();
+      apply(st, false);
+      return;
+    }
+    var row = findAnchorRow(location.hash || "");
+    apply("all", false);
+    if (row) {
+      openRow(row);
+    } else {
+      clearOpen();
+    }
   }
   document.addEventListener("click", function (ev) {
     var el = ev.target && ev.target.closest ? ev.target.closest("[data-filter-state]") : null;
@@ -1526,8 +1590,8 @@ _STATE_FILTER_JS = """\
       apply("all", true);
     });
   }
-  window.addEventListener("hashchange", function () { apply(readHash(), false); });
-  apply(readHash(), false);
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
 })();
 </script>"""
 
@@ -1628,7 +1692,6 @@ def render_laws_html(laws_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.laws_title')}</h1>
-  {status_subnav("laws")}
   <p class="lead">{sw_html('st.laws_lead')}</p>
   <p class="meta-line">Data: <a href="laws.json">laws.json</a></p>
 </header>
@@ -1650,7 +1713,7 @@ def render_laws_html(laws_data: dict) -> str:
 </div>
 {_STATE_FILTER_JS}
 """
-    return render_page(f"Laws — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"Laws — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("laws"))
 
 
 def render_observations_html(obs_data: dict) -> str:
@@ -1698,7 +1761,7 @@ def render_observations_html(obs_data: dict) -> str:
             )
             badge_sfx = f" ({sw('st.obs_state_from_test')})" if e.get("test_derived") else ""
             items.append(
-                f"<article class='{row_cls}' id='obs-{eid}' data-state='{state_slug}' data-chapter='{html.escape(chap_slug)}'>"
+                f"<article class='{row_cls}' id='{eid}' data-state='{state_slug}' data-chapter='{html.escape(chap_slug)}'>"
                 f"<div class='pdg-head'><span class='pdg-name'>{html.escape(e['name'])}</span>"
                 f"<span class='badge {badge_cls}'>{html.escape(e['state_label'])}{html.escape(badge_sfx)}</span></div>"
                 f"<div class='pdg-nums'>"
@@ -1742,7 +1805,6 @@ def render_observations_html(obs_data: dict) -> str:
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.obs_title')}</h1>
-  {status_subnav("observations")}
   <p class="lead">{sw_html('st.obs_lead')}</p>
   <p class="meta-line">Data: <a href="observations.json">observations.json</a></p>
 </header>
@@ -1763,7 +1825,7 @@ def render_observations_html(obs_data: dict) -> str:
 </div>
 {_STATE_FILTER_JS}
 """
-    return render_page(f"Observations — {SITE_TITLE}", body, mathjax=False)
+    return render_page(f"Observations — {SITE_TITLE}", body, mathjax=False, subbar=status_subnav("observations"))
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str, sb_data: dict | None = None) -> str:
@@ -1785,7 +1847,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
                 return f"<code>{html.escape(rid)}</code>"
             if new_map:
                 return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"
-            return f"<a href='../one-map.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
+            return f"<a href='../progress.html#{html.escape(rid)}'>{html.escape(rid)}</a>"
 
         rows = []
         for d in s["open_debts"]:
@@ -1824,7 +1886,6 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
-  {status_subnav("status-index")}
   <p class="lead">{sw_html('st.index_lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
@@ -1891,7 +1952,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 <p class="meta-line"><a href="open.json">open.json</a></p>
 {''.join(sec_blocks)}
 """
-    return render_page(f"Status — {SITE_TITLE}", body)
+    return render_page(f"Status — {SITE_TITLE}", body, subbar=status_subnav("status-index"))
 
 
 def main(argv: list[str] | None = None) -> int:

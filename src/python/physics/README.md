@@ -8,7 +8,7 @@ installs it, so `import physics` works from any script. (Until 11 Dec it was cal
 Run the tests (about a second; pytest is not installed, but the names are pytest-compatible):
 
     .venv/bin/python -m physics.tests.test_paper
-    .venv/bin/python -m physics.tests.nuclei.test_chart      # one folder's tests: tests/ mirrors the package
+    .venv/bin/python -m physics.tests.observer.nuclei.test_chart      # one folder's tests: tests/ mirrors the package
 
 Conventions (also in `e8/__init__.py` and `machine/tick.py`): nodes 1..8 Bourbaki, node 0 the affine node (acts on E8 as
 s_theta); words apply the first listed reflection first; default order (4,2,3,5,1,6,7,8,0); bits g_t = <W^t a, theta>,
@@ -21,7 +21,7 @@ climbs: particles, nuclei, atoms, molecules (13 Dec 2026):
                  reflections, Weyl orders; lattice (the 120 lines, frames, theta series); series (E_n's numbers);
                  icosian (E8 as the icosians)
     machine/     the machine and the engines its loop steps: tick (W, bits, counts, the day, the drift); loop (the game
-                 loop: engines step, readers read); plate (E8 pixels stepped exactly); holons (one E8 at every lattice point)
+                 loop: engines step, readers read); screen (E8 pixels stepped exactly); holons (one E8 at every lattice point)
     modem/       modulation (carriers 2, 3, 5); projection (counts to clock, ruler, interval); screen; lens; windows (what a
                  window of ticks shows); screening; numbers; dictionary (counts to measured quantities)
     stack/       frame (a body as four day sums on four links); bodies (a body over several frames)
@@ -58,13 +58,13 @@ Until 13 Dec nuclei, atoms and molecules were one folder, `matter/` (and the nuc
 runs from 2311 to 2410 were moved to the new paths.
 
 Runs before 2311 (`sims/`) imported the flat layout of the package (e.g. `physics.hinge`, `physics.membrane`,
-`physics.dictionary`); they ran on the commit their notes name.
+`physics.observer.dictionary`); they ran on the commit their notes name.
 
     from physics import e8
     from physics.machine import tick
     from physics import particles
     from physics.modem import projection
-    from physics.stack import frame
+    from physics.modem.stack import frame
     r = e8.ROOTS[100]
     p = particles.particle(r)
     print(r, p.name, p.places, p.charge, p.Y, p.T3)    # name, ring places, charge Q = T3 + Y
@@ -74,7 +74,7 @@ Runs before 2311 (`sims/`) imported the flat layout of the package (e.g. `physic
     fr = frame.frame(r); print(fr, frame.own_time(fr), frame.kind_of_frame(fr))
     print(frame.on_links(fr))                    # the vector on the four null links, E12 coordinates
 
-Blanks (functions not yet written): see `src/python/physics/blanks.py`, `list_blanks()` gives (id, text). Ids: 0.1; I.1 to I.13; II.1 to II.10;
+Blanks (functions not yet written): see `src/python/physics/observer/blanks.py`, `list_blanks()` gives (id, text). Ids: 0.1; I.1 to I.13; II.1 to II.10;
 III.1 to III.37; G.1 to G.7 (the chain to Schwarzschild). Each `blank_<id>()` raises `NotImplementedError("<id>: <text>")`.
 
 

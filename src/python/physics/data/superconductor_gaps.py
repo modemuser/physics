@@ -4,7 +4,7 @@
 Read from registry/data/superconductor_gaps.csv (nothing changed in the values; each kept as printed): the gap
 E_g(0) = 2 Delta(0) in 1e-4 eV and the ratio E_g(0)/k_B T_c, fourteen elements. The table gives no uncertainties: a
 value's precision is its printed digits, so ratio(symbol) gives (ratio, half a unit of its last printed digit).
-critical_temperature(symbol) is the T_c the row implies, E_g/(ratio k_B), the eV and k_B through physics.si.
+critical_temperature(symbol) is the T_c the row implies, E_g/(ratio k_B), the eV and k_B through physics.observer.si.
 """
 from __future__ import annotations
 
@@ -50,6 +50,6 @@ def gap(symbol: str) -> tuple[float, float]:
 
 
 def critical_temperature(symbol: str) -> float:
-    """the T_c in kelvin the row implies: E_g(0)/(ratio k_B), the eV and k_B through physics.si (CODATA 2022)"""
-    from physics import si
+    """the T_c in kelvin the row implies: E_g(0)/(ratio k_B), the eV and k_B through physics.observer.si (CODATA 2022)"""
+    from physics.observer import si
     return si.to_si(gap(symbol)[0], "eV") / (ratio(symbol)[0] * si.value("k_B"))

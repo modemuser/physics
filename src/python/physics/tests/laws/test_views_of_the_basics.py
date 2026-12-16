@@ -1,7 +1,7 @@
 """The basics of the big sheet in the four standard views (14 Dec): relativistic, quantum, statistical, Newtonian.
 
 Each test is the textbook form of a row in one view, tied to the machine's form of the same row: the shares of
-physics.alphabet, the clock and ruler of physics.spacetime.gravity, the laws of physics.modem.tick_laws. Every measured
+physics.math.alphabet, the clock and ruler of physics.observer.spacetime.gravity, the laws of physics.modem.modulation.tick_laws. Every measured
 number is read from physics.data.codata, data.pdg or data.planck. The alphabet rows cannot be in a standard
 view: standard physics has no tick, its laws do not change when time is rescaled by any real factor, and a tick is whole.
 
@@ -16,13 +16,15 @@ from fractions import Fraction
 import numpy as np
 
 from physics.data import codata
-from physics.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval, psi, side_shares,
-                              side_shares_from_u, turn, u_from_shares)
-from physics.modem import tick_laws
-from physics.particles import pdg_views as pdg
-from physics.spacetime import gravity
+from physics.tests.targets import run_module
+from physics.math.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval,
+                                   psi, side_shares, side_shares_from_u, turn, u_from_shares)
+from physics.modem.modulation import tick_laws
+from physics.observer.particles import pdg_views as pdg
+from physics.observer.spacetime import gravity
 from physics.data import planck as cosmic
-from physics.thermo import information
+from physics.observer.matter.thermo import information
+from physics.modem.projection.reading_point import reading_point
 
 
 def cv(name: str) -> float:
@@ -42,7 +44,7 @@ HBAR, C, KB, H = cv("reduced Planck constant"), cv("speed of light in vacuum"), 
 E_CH, EPS0, G_N = cv("elementary charge"), cv("vacuum electric permittivity"), cv("Newtonian constant of gravitation")
 M_E, M_P = cv("electron mass"), cv("proton mass")
 ALPHA_EM = cv("fine-structure constant")
-HINGE = Fraction(-1, 4)
+HINGE = reading_point()
 # the whole-count chronons used below: (E_e, E_o) with m^2 = 4 E_e E_o a square
 CHRONONS = [(4, 1), (9, 1), (16, 1), (25, 4), (9, 4)]
 
@@ -476,10 +478,22 @@ def test_alpha_s_in_newton_is_the_coulomb_part_of_the_cornell_potential():
 
 
 def test_alpha_G_in_quantum_is_the_proton_mass_over_the_planck_mass_squared():
-    """alpha_G = G m_p^2/(hbar c) = (m_p/m_Planck)^2, m_Planck from CODATA; the machine's 2^-127 is within 1 per cent."""
+    """alpha_G = G m_p^2/(hbar c) = (m_p/m_Planck)^2, m_Planck from CODATA."""
     mP = cv("Planck mass")
     assert close(alpha_g_measured(), (M_P / mP) ** 2, 1e-4)
-    assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 0.01
+
+
+def test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty():
+    """CODATA 2022: G = 6.67430(15)e-11, relative 2.2e-5, the least known constant in alpha_G = G m_p^2/(hbar c).
+    Target: the machine's gravitational coupling at the reading point, as the proton reads it, equals the measured one
+    within that. Reached (run 2760): the bare 2^-127 is 0.488% low; the proton's own unit charge screening over one full
+    turn of the Mercator (S = 2/3), read from the package's 1/alpha(0) = 137.058, gives 2^-127 x 1.0048879, +0.38 sigma.
+    The full turn and the unit charge are the run's reading (guided by 1 + 2 alpha/3), not yet forced."""
+    from physics.modem.translation import screening
+    from physics.tests.observer.atoms.test_alpha_from_the_hinge import _pairs_and_scales
+    pairs, m = _pairs_and_scales()
+    read = screening.gravitational_coupling_read_by_the_proton(HINGE, m["Z"], pairs, m["W"])
+    assert abs(read / alpha_g_measured() - 1) < 2.2e-5, read / alpha_g_measured()
 
 
 def test_alpha_G_in_einstein_is_half_the_schwarzschild_radius_over_the_compton_wavelength():
@@ -675,12 +689,7 @@ def test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds():
 
 
 def main() -> int:
-    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
-    for n, f in tests:
-        f()
-        print("ok", n)
-    print(len(tests), "passed")
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

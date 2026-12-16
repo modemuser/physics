@@ -1,2 +1,2 @@
 row	column	latex	pointer
-$c$	lens	$\omega=\frac{q^2}{2M}-\frac{q^4}{8M^3c^2}+\dots$, $c=1$ a tick; the 1s on the net: $\delta=\frac54\alpha_{em}^2+C\alpha_{em}^2\tan^2m$	test:atoms/test_coulomb_from_the_net.py::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared
+$c$	lens	$\omega=\frac{q^2}{2M}-\frac{q^4}{8M^3c^2}+\dots$, $c=1$ a tick; the 1s on the net: $\delta=\frac54\alpha_{em}^2+C\alpha_{em}^2\tan^2m$	test:observer/atoms/test_coulomb_from_the_net.py::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared

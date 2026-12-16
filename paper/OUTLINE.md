@@ -660,7 +660,7 @@ paper when it fills a named law, an established result or a constant).
 
 ## The sheets (appendix)
 
-Each level ends, after the references, with "The sheets": condensed cheat sheets generated from `physics.cheatsheet`
+Each level ends, after the references, with "The sheets": condensed cheat sheets generated from `physics.observer.sheets.cheatsheet`
 and the package into `paper/sheets/*.tex` by one script, never typed, with a test that they are current. A cell is
 (LaTeX, source); the sheet holds no physics. Grey is open, white with a dash cannot be (its test says why). The note
 and the letter carry the condensed sheets, the article and the book the full ones; the note keeps its star table in the

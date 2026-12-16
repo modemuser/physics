@@ -152,7 +152,7 @@
    "off": true,
    "off_reason": "15/64 is read at the hinge; the PDG's effective angle at the Z is not (no running from the hinge to the Z in the package yet)",
    "tests": [
-    "test_layers_sheet.py::test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs"
+    "observer/sheets/test_layers_sheet.py::test_target_the_effective_weak_angle_at_the_z_from_the_package_is_the_pdgs"
    ],
    "covers": [
     "S044SEF"
@@ -180,7 +180,7 @@
    "off": false,
    "off_reason": "",
    "tests": [
-    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+    "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
    "covers": [
     "S043MR"
@@ -236,7 +236,7 @@
    "off": false,
    "off_reason": "",
    "tests": [
-    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+    "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
    "covers": [
     "S044M"
@@ -264,7 +264,7 @@
    "off": false,
    "off_reason": "",
    "tests": [
-    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
+    "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
    "covers": [
     "Q007TQ"
@@ -293,7 +293,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
+    "observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q002M"
@@ -322,7 +322,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
+    "observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q001M"
@@ -351,7 +351,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
+    "observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q007TP"
@@ -380,7 +380,7 @@
    "off": true,
    "off_reason": "the bare holon does not split the nucleons; owed",
    "tests": [
-    "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
+    "observer/nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
    ],
    "covers": [
     "S017M"
@@ -409,9 +409,9 @@
    "off": true,
    "off_reason": "one electron mass of down-up step less a third of a like pair's light at one raster step; the step and the light are not seen through the modem here",
    "tests": [
-    "particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose",
-    "particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
-    "particles/test_particles.py::test_the_down_up_step_in_the_machine"
+    "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose",
+    "observer/particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
+    "math/kind/test_particles.py::test_the_down_up_step_in_the_machine"
    ],
    "covers": [
     "S017M"
@@ -440,7 +440,7 @@
    "off": true,
    "off_reason": "in the bare holon every root weighs alike (6 pi^5 is a count match, kept off the list: CRY-NEW-164, CRY-NEW-165)",
    "tests": [
-    "nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
+    "observer/nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
    ],
    "covers": [
     "S016M"
@@ -468,8 +468,8 @@
    "off": true,
    "off_reason": "the meeting of alpha_1 and alpha_2 puts the X roots too light; the X roots are excluded there",
    "tests": [
-    "modem/test_unification.py::test_where_alpha_1_and_alpha_2_meet_the_x_roots_give_the_proton_about_ten_to_the_23_years",
-    "particles/test_pdg_views.py::test_target_every_target_row_is_the_pdgs"
+    "modem/translation/test_unification.py::test_where_alpha_1_and_alpha_2_meet_the_x_roots_give_the_proton_about_ten_to_the_23_years",
+    "observer/particles/test_pdg_views.py::test_target_every_target_row_is_the_pdgs"
    ],
    "covers": []
   },
@@ -495,7 +495,7 @@
    "off": false,
    "off_reason": "",
    "tests": [
-    "modem/test_unification.py::test_the_proton_outlives_the_pdgs_limit_where_alpha_2_and_alpha_3_meet"
+    "modem/translation/test_unification.py::test_the_proton_outlives_the_pdgs_limit_where_alpha_2_and_alpha_3_meet"
    ],
    "covers": []
   }
@@ -716,5 +716,5 @@
    "why": "the PDG summary table (registry/data/pdg_summaries.csv) has no row for it, and the PDG's REST service has no node that carries it (the W and Z nodes S043, S044 checked, run 2568)"
   }
  ],
- "source": "physics.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.data.pdg"
+ "source": "physics.observer.particles.pdg_views; measured: registry/data/pdg_summaries.csv via physics.data.pdg"
 }

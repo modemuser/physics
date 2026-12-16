@@ -18,7 +18,7 @@ SLOW: list[str] = []
 def test_config_ledger_kinds_and_cli() -> None:
     """All 6 ledger kinds validate, found_by resolves to real test functions, and --ledger CLI works."""
     counts = config.counts_by_kind()
-    assert set(counts.keys()) == {"given", "put in", "interpretation", "numerics", "borrowed", "found"}
+    assert set(counts.keys()) == {"given", "put in", "interpretation", "numerics", "borrowed", "found", "ansatz"}
     assert sum(counts.values()) == len(config.SETTINGS)
     assert counts["numerics"] >= 5
     assert counts["borrowed"] + counts["found"] >= 10  # a law moves from borrowed to found; none is dropped
@@ -131,7 +131,7 @@ def test_every_put_in_has_its_price() -> None:
             assert c.record, f"{name}: a measured real must name its record"
             assert c.machine is not None or name in CHART, f"{name}: a measured real must name its machine number"
         if c.number in ("modem", "measured"):
-            assert not any(u.split(".")[0] in config.MACHINE_MODULES for u in s.used_by), f"{name} reaches the machine"
+            assert not any(u == m or u.startswith(m + ".") for u in s.used_by for m in config.MACHINE_MODULES), f"{name} reaches the machine"
     assert config.measured_reals() == ["alpha_em", "helium4_binding", "deuteron_binding", "chart_pair", "chart_count",
                                        "mass_ratio_mp_me"]
 

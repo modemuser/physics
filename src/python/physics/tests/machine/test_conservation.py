@@ -1,4 +1,4 @@
-"""What the world on E12's tick keeps (run 2419): conservation through the tick and through every meeting.
+"""What the chronons on E12's tick keeps (run 2419): conservation through the tick and through every meeting.
 
     the total root      sum_i w^-t alpha_i (the tick-0 frame): the tick turns every root by w; an annihilation takes
                         a and -a away (sum 0); a fusion makes a, b into a + b. Every linear label of it is kept with
@@ -6,7 +6,7 @@
     the total place     summed over every chronon ever added (one that left stays where it left), it moves each tick
                         exactly as one chronon carrying the total root would: by g(sum alpha) n_j.
     the labels          what the screen names: charge and colour of the living, read before and after each meeting.
-    the information     every tick and every meeting undoes exactly (tests/test_universe.py,
+    the information     every tick and every meeting undoes exactly (tests/observer/test_universe.py,
                         test_the_machine_runs_both_ways_through_its_meetings).
     B - L               a Cartan charge (particles.b_minus_l, run 2320), linear in the root: kept with the total root,
                         whatever the meetings.
@@ -22,13 +22,14 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics import e8, particles as P
-from physics.e8 import Root
-from physics.machine import plate as E, tick, world
-from physics.modem import links as L
-from physics.modem.places import Places
-from physics.machine.loop import YEAR
-from physics.particles import invariants as I
+from physics.math import e8, kind as P
+from physics.math.e8 import Root
+from physics.modem.screen import raster as E
+from physics.machine import tick, chronon as chronons
+from physics.modem.stack import links as L
+from physics.modem.screen.places import Places
+from physics.modem.modulation.loop import YEAR
+from physics.math.kind import invariants as I
 
 
 def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
@@ -37,12 +38,12 @@ def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
     both have taken those ticks (or earlier, where their places first coincide); pairs ten thousand steps apart. Since
     run 2428 places merge and a clump of more than two never meets, so a random dense gas hardly meets at all: the
     pairs are aimed."""
-    from physics.machine import plate
+    from physics.modem.screen import raster as raster
     rng = np.random.default_rng(seed)
     w = tick.tick_matrix()
     theta_row = np.array(e8.THETA) @ np.array(e8.CARTAN)
     roots = [Root(r) for r in e8.ROOTS]
-    pl = Places(world.World(meeting=meeting))
+    pl = Places(chronons.Chronons(meeting=meeting))
 
     def steps(r: Root) -> np.ndarray:
         d, x = np.zeros(4, dtype=np.int64), np.array(r, dtype=np.int64)
@@ -52,7 +53,7 @@ def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
 
     for k in range(n):
         a = roots[int(rng.integers(240))]
-        bs = [b for b in roots if a @ b == -1 and plate.PURE[e8.INDEX[a + b]] > 0]
+        bs = [b for b in roots if a @ b == -1 and raster.PURE[e8.INDEX[a + b]] > 0]
         if meeting == "fuse" and k % 2 and bs:
             b = bs[int(rng.integers(len(bs)))]
         else:
@@ -63,11 +64,11 @@ def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
     return pl
 
 
-def _frame0(w: world.World, r: Root) -> np.ndarray:
+def _frame0(w: chronons.Chronons, r: Root) -> np.ndarray:
     return np.linalg.matrix_power(w.w_inv, w.t) @ np.array(r, dtype=np.int64)
 
 
-def _total(w: world.World) -> tuple[int, ...]:
+def _total(w: chronons.Chronons) -> tuple[int, ...]:
     return tuple(int(v) for v in sum((_frame0(w, c.root) for c in w.alive), np.zeros(8, dtype=np.int64)))
 
 
@@ -77,7 +78,7 @@ def test_the_total_root_is_kept_through_ticks_annihilations_and_fusions() -> Non
     u2 = np.array(E.U2) @ np.array(e8.CARTAN)
     for meeting in ("annihilate", "fuse"):
         g = _gas(meeting)
-        w = g.world
+        w = g.chronons
         t0 = _total(w)
         dv = np.array(tick.day_vector(), dtype=np.int64)
         for _ in range(YEAR):
@@ -97,7 +98,7 @@ def test_the_total_place_moves_as_one_chronon_with_the_total_root() -> None:
     theta_row = np.array(e8.THETA) @ np.array(e8.CARTAN)
     for meeting in ("annihilate", "fuse"):
         gas = _gas(meeting)
-        w = gas.world
+        w = gas.chronons
         total = np.array(_total(w))
         place = np.sum([p.c for p in gas.places], axis=0)
         for _ in range(YEAR):
@@ -117,7 +118,7 @@ def test_every_meeting_keeps_charge_and_colour_as_the_screen_names_them() -> Non
     modulo (1, 1, 1)."""
     g = _gas("fuse")
     g.step(YEAR)
-    w = g.world
+    w = g.chronons
     seen = Counter()
     for t, kind, ids, before in w.events:
         a, b = (P.particle(Root(int(v) for v in np.linalg.matrix_power(w.w_inv, t) @ np.array(r))) for r in before)
@@ -136,7 +137,7 @@ def test_the_count_of_chronons_is_kept_in_the_ledger() -> None:
     """Nothing is made or lost unaccounted: the living, plus two for each annihilation, plus one for each fusion (the
     partner gone to the empty place), is the number added, at every tick."""
     g = _gas("fuse")
-    w = g.world
+    w = g.chronons
     for _ in range(YEAR):
         g.step()
         k = Counter(e[1] for e in w.events)
@@ -202,7 +203,7 @@ def test_a_gas_keeps_baryon_and_lepton_number_through_its_meetings() -> None:
     """A gas with 'fuse', read by name at every tick of a year: the baryon number, the lepton number and B - L of the
     living (for each ring place k0) never change, while both kinds of meeting happen."""
     g = _gas("fuse")
-    w = g.world
+    w = g.chronons
     names = lambda: [P.particle(Root(int(v) for v in _frame0(w, c.root))) for c in w.alive]
     count = lambda: (I.baryon(names()), tuple(I.lepton(names(), k0) for k0 in range(5)),
                      tuple(sum(P.b_minus_l(p, k0) for p in names()) for k0 in range(5)))

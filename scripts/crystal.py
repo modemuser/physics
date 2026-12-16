@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/crystal.html (and site/crystal-old.html with the argument old): the 5-library Lean crystal (local only). Run: .venv/bin/python scripts/crystal.py"""
+"""Build site/proofs.html (and site/proofs-old.html with the argument old): the 5-library Lean proofs graph (local only). Run: .venv/bin/python scripts/crystal.py"""
 import html, ast, collections, datetime, glob, json, math, os, re, sys
 
 WHICH = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('new', 'old') else 'new'
@@ -250,39 +250,50 @@ libdepth = {lib: max([D[i] for i in range(N) if nodes[i]['lib'] == lib] or [0]) 
 data = dict(nodes=nodes, folders=folders, date=today, chain=chain, maxdepth=max(D) if D else 0, libdepth=libdepth, prem=prem)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools')); import site_common
+from site_words import sw
 tpl = open('scripts/crystal_template.html', encoding='utf-8').read()
-OUT = os.path.join('site', 'crystal.html' if WHICH == 'new' else 'crystal-old.html')   # the pages, as GitHub Pages serves them
+OUT = os.path.join('site', 'proofs.html' if WHICH == 'new' else 'proofs-old.html')   # the pages, as GitHub Pages serves them
 os.makedirs('site', exist_ok=True)
-TITLE = f'Proofs — {site_common.SITE_TITLE}' if WHICH == 'new' else f'Top-down proofs — {site_common.SITE_TITLE}'
-HEADING = 'Proofs' if WHICH == 'new' else 'Top-down proofs'
-NAV_LINE = (
-    site_common.section_line('method', 'proofs', prefix='')
-    if WHICH == 'new'
-    else site_common.breadcrumb([('Method', 'method.html'), ('Proofs', 'crystal.html')], 'Top-down proofs')
-)
-tpl = (
-    tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
-       .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + HEADING + '</h1>\n' + NAV_LINE)
-)
+HEADING = sw('nav.proofs') if WHICH == 'new' else sw('nav.proofs_old')
+TITLE = f'{HEADING} — {site_common.SITE_TITLE}'
+if WHICH == 'new':
+    tpl = (
+        tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
+           .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + html.escape(HEADING) + '</h1>')
+    )
+    subbar = site_common.section_line('method', 'proofs', prefix='')
+    CRYSTAL_BELOW_MENU = (
+        '#topbar{top:calc(var(--sn-h) + var(--sn2-h))} #showbar{top:calc(var(--sn-h) + var(--sn2-h) + 8px)}'
+        ' .fp{top:calc(var(--sn-h) + var(--sn2-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--sn2-h) - var(--bar) - 20px)}'
+        ' aside{top:calc(var(--sn-h) + var(--sn2-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + var(--sn2-h) + 10px)}'
+        ' #hist{top:calc(var(--sn-h) + var(--sn2-h) + var(--bar))} body.clean #hist{top:calc(var(--sn-h) + var(--sn2-h))}'
+        ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
+    )
+else:
+    crumb = site_common.breadcrumb([('Method', 'method.html'), (sw('nav.proofs'), 'proofs.html')], HEADING)
+    tpl = (
+        tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
+           .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + html.escape(HEADING) + '</h1>\n' + crumb)
+    )
+    subbar = ''
+    CRYSTAL_BELOW_MENU = (
+        '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
+        ' #topbar .breadcrumb{margin:0;font-size:12px;flex:none;white-space:nowrap}'
+        ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
+        ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
+        ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'
+        ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
+    )
 # The crystal's history (since 10 Dec 2026): registry/crystal-history.json, frozen from the private archive's git by
 # tools/migrate/freeze_crystal_history.py: the files and imports of each day, the bottom-up and the top-down
 # crystallisation growing towards each other, and the recrystallisation into the public libraries as one marked step.
-# Inlined (about 0.15 MB) so the page also works when opened from disk; only on crystal.html.
+# Inlined (about 0.15 MB) so the page also works when opened from disk; only on proofs.html.
 HIST_P = 'registry/crystal-history.json'
 hist = 'null'
 if WHICH == 'new' and os.path.isfile(HIST_P):
     hist = open(HIST_P, encoding='utf-8').read().strip().replace('</', '<\\/')
 page = tpl.replace('/*HIST*/', hist)
-# the site's one menu, fixed on top (tools/site_common.py); the crystal's own bar and panels sit below it
-CRYSTAL_BELOW_MENU = (
-    '#topbar{top:var(--sn-h)} #showbar{top:calc(var(--sn-h) + 8px)}'
-    ' #topbar .subnav, #topbar .breadcrumb{margin:0;font-size:12px;flex:none;white-space:nowrap}'
-    ' .fp{top:calc(var(--sn-h) + var(--bar) + 6px);max-height:calc(100dvh - var(--sn-h) - var(--bar) - 20px)}'
-    ' aside{top:calc(var(--sn-h) + var(--bar) + 6px)} body.clean aside{top:calc(var(--sn-h) + 10px)}'
-    ' #hist{top:calc(var(--sn-h) + var(--bar))} body.clean #hist{top:var(--sn-h)}'
-    ' @media (max-width:760px){aside, body.clean aside{top:auto}}'
-)
-page = site_common.insert_site_nav(page, active='method', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU)
+page = site_common.insert_site_nav(page, active='method', prefix='', fixed=True, extra_css=CRYSTAL_BELOW_MENU, subbar=subbar)
 open(OUT, 'w', encoding='utf-8').write(
     page.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 )

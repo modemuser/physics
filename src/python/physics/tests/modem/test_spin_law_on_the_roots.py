@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from physics import dictionary
+from physics.observer import dictionary
 from physics import config
-from physics.modem import screening as SC
+from physics.modem.translation import screening as SC
 
 
 def test_the_w_is_two_roots_of_charge_one_and_the_force_roots_hold_ten_fifths() -> None:

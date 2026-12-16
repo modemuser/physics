@@ -165,7 +165,7 @@ def _run_all_modules() -> set[str]:
     out: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and node.level == 1:
-            pkg = (node.module + "/") if node.module else ""
+            pkg = (node.module.replace(".", "/") + "/") if node.module else ""
             out |= {f"src/python/physics/tests/{pkg}{a.name}.py" for a in node.names}
     return out
 
@@ -346,7 +346,7 @@ def test_the_commit_tool_takes_the_authors_name_from_the_citation() -> None:
 def test_the_commit_tool_watches_the_targets_after_a_package_commit() -> None:
     commit = _load("commit")
     touches = _fn(commit, "touches_package")
-    assert touches(["src/python/physics/atoms/lamb.py"]) and touches(["docs/MAP.md", "src/python/physics/config.py"])
+    assert touches(["src/python/physics/observer/atoms/lamb.py"]) and touches(["docs/MAP.md", "src/python/physics/config.py"])
     assert not touches(["docs/MAP.md", "sims/run2703/lab_notes.md", "src/lean/Physics/E8/Basic.lean"])
     cmd = [str(x) for x in _fn(commit, "watch_command")()]
     assert cmd[-2:] == ["tools/targets_watch.py", "--fast"] or cmd[-2:] == [str(TOOLS / "targets_watch.py"), "--fast"], cmd

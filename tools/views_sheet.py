@@ -2,7 +2,7 @@
 
     python3 tools/views_sheet.py
 
-Writes sheets/views.tex from physics.views_sheet.render() and compiles it with tectonic. Prints every cell (its names, its
+Writes sheets/views.tex from physics.observer.sheets.views_sheet.render() and compiles it with tectonic. Prints every cell (its names, its
 laws, or the literature's theory where no law of cube.LAWS stands) and the in-between laws.
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
-from physics import views_sheet as V                      # noqa: E402
+from physics.observer.sheets import views_sheet as V                      # noqa: E402
 
 
 def main() -> int:

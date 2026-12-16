@@ -18,7 +18,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
-from physics.atoms.atom import Atom          # noqa: E402
+from physics.observer.atoms.atom import Atom          # noqa: E402
 
 OUT = ROOT / "sheets"
 HF_MAX = 18
@@ -139,7 +139,7 @@ ours 100% high &nbsp; <svg width="26" height="12"><rect width="26" height="12" f
 {"".join(cells)}
 </svg>
 <p style="font-size:12px;color:#555">Data: NIST Atomic Spectra Database (<code>registry/data/nist_ionization_energies.csv</code>).
-A value NIST marks as derived is said so in the hover. Computed: <code>physics.atoms.atom.Atom</code>.</p>
+A value NIST marks as derived is said so in the hover. Computed: <code>physics.observer.atoms.atom.Atom</code>.</p>
 """
 
 

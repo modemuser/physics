@@ -72,12 +72,10 @@ def nav(page, out_name):
         label = page[:1].upper() + page[1:]
         plain_pdf = f'paper/{page}.pdf'
         named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
-        if named_pdf and os.path.exists(os.path.join(root, named_pdf)):
+        if named_pdf and (os.path.exists(os.path.join(root, named_pdf)) or os.path.exists(os.path.join(SITE, named_pdf))):
             href = named_pdf
-        elif os.path.exists(os.path.join(root, plain_pdf)):
-            href = plain_pdf
         else:
-            href = f'{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'
+            href = plain_pdf
         pdf_action = f"<a class='page-action' href='{html.escape(href)}'>{sw_html('nav.pdf_action')}</a>"
     cur_key = 'article' if page == 'article-illustrated' else page
     return site_common.site_nav(active=sec, prefix=''), site_common.section_line(sec, current_key=cur_key, prefix=''), pdf_action
@@ -220,11 +218,11 @@ $math$
 $for(header-includes)$$header-includes$$endfor$
 </head><body>
 {menu}
+{sublinks}
 <div class="wbpage$if(wbtoc)$ hastoc$endif$">
 $if(wbtoc)$<details class="wbtoc" id="wbtoc"><summary>Contents</summary>$wbtoc$</details>$endif$
 <article class="wb">
 $if(title)$<div class="title-row"><h1 class="title"{h1_id}>$title$</h1>{pdf_action}</div>$endif$
-{sublinks}
 $if(author)$<p class="author">$for(author)$$author$$endfor$</p>$endif$
 $body$
 <p class="livecap">{sw_html('wb.footer_pre', src=src_label)}{footer_marks}</p>
@@ -326,9 +324,9 @@ METHOD_CHECK_LINKS = (
     ('<code>data.planck</code>', f'{REPO_URL}/blob/main/src/python/physics/data/planck.py'),
     ('<code>data.gwtc</code>', f'{REPO_URL}/blob/main/src/python/physics/data/gwtc.py'),
     ('<code>data.gpb</code>', f'{REPO_URL}/blob/main/src/python/physics/data/gpb.py'),
-    ('<code>particles/pdg_views.py</code>', f'{REPO_URL}/blob/main/src/python/physics/particles/pdg_views.py'),
-    ('the atoms against NIST', f'{REPO_URL}/blob/main/src/python/physics/atoms/valence.py'),
-    ('the nuclear chart against the IAEA', f'{REPO_URL}/blob/main/src/python/physics/nuclei/chart.py'),
+    ('<code>particles/pdg_views.py</code>', f'{REPO_URL}/blob/main/src/python/physics/observer/particles/pdg_views.py'),
+    ('the atoms against NIST', f'{REPO_URL}/blob/main/src/python/physics/observer/atoms/valence.py'),
+    ('the nuclear chart against the IAEA', f'{REPO_URL}/blob/main/src/python/physics/observer/nuclei/chart.py'),
     ('<code>sims/runNNNN/lab_notes.md</code>', f'{REPO_URL}/tree/main/sims'),
     ('<code>/claims/&lt;ID&gt;.html</code>', 'claims/index.html'),
     ('<code>procedure/rules.toml</code>', f'{REPO_URL}/blob/main/procedure/rules.toml'),
@@ -342,22 +340,22 @@ METHOD_CHECK_LINKS = (
 METHOD_CODE_LINKS = (
     ('<code>src/python/physics</code>', f'{REPO_URL}/tree/main/src/python/physics'),
     ('<code>physics/sides.py</code>', f'{REPO_URL}/blob/main/src/python/physics/sides.py'),
-    ('<code>e8</code>', f'{REPO_URL}/tree/main/src/python/physics/e8'),
-    ('<code>alphabet</code>', f'{REPO_URL}/blob/main/src/python/physics/alphabet.py'),
-    ('<code>units</code>', f'{REPO_URL}/blob/main/src/python/physics/units.py'),
+    ('<code>e8</code>', f'{REPO_URL}/tree/main/src/python/physics/math/e8'),
+    ('<code>alphabet</code>', f'{REPO_URL}/blob/main/src/python/physics/math/alphabet.py'),
+    ('<code>units</code>', f'{REPO_URL}/blob/main/src/python/physics/math/units.py'),
     ('<code>machine</code>', f'{REPO_URL}/tree/main/src/python/physics/machine'),
-    ('<code>particles</code>', f'{REPO_URL}/tree/main/src/python/physics/particles'),
+    ('<code>particles</code>', f'{REPO_URL}/tree/main/src/python/physics/math/kind'),
     ('<code>modem</code>', f'{REPO_URL}/tree/main/src/python/physics/modem'),
-    ('<code>stack</code>', f'{REPO_URL}/tree/main/src/python/physics/stack'),
-    ('<code>spacetime</code>', f'{REPO_URL}/tree/main/src/python/physics/spacetime'),
-    ('<code>observer</code>', f'{REPO_URL}/blob/main/src/python/physics/observer.py'),
-    ('<code>universe</code>', f'{REPO_URL}/blob/main/src/python/physics/universe.py'),
-    ('<code>atoms</code>', f'{REPO_URL}/tree/main/src/python/physics/atoms'),
-    ('<code>nuclei</code>', f'{REPO_URL}/tree/main/src/python/physics/nuclei'),
-    ('<code>molecules</code>', f'{REPO_URL}/tree/main/src/python/physics/molecules'),
-    ('<code>light</code>', f'{REPO_URL}/tree/main/src/python/physics/light'),
-    ('<code>quantum</code>', f'{REPO_URL}/tree/main/src/python/physics/quantum'),
-    ('<code>thermo</code>', f'{REPO_URL}/tree/main/src/python/physics/thermo'),
+    ('<code>stack</code>', f'{REPO_URL}/tree/main/src/python/physics/modem/stack'),
+    ('<code>spacetime</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/spacetime'),
+    ('<code>observer</code>', f'{REPO_URL}/blob/main/src/python/physics/observer/__init__.py'),
+    ('<code>universe</code>', f'{REPO_URL}/blob/main/src/python/physics/observer/universe.py'),
+    ('<code>atoms</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/atoms'),
+    ('<code>nuclei</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/nuclei'),
+    ('<code>molecules</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/molecules'),
+    ('<code>light</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/light'),
+    ('<code>quantum</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/quantum'),
+    ('<code>thermo</code>', f'{REPO_URL}/tree/main/src/python/physics/observer/matter/thermo'),
     ('<code>config</code>', f'{REPO_URL}/blob/main/src/python/physics/config.py'),
     ('<code>bus</code>', f'{REPO_URL}/blob/main/src/python/physics/bus.py'),
     ('<code>physics/data/</code>', f'{REPO_URL}/tree/main/src/python/physics/data'),
@@ -377,8 +375,8 @@ METHOD_CODE_LINKS = (
     ('<code>headlines.json</code>', f'{REPO_URL}/blob/main/registry/headlines.json'),
     ('<code>sheets/</code>', f'{REPO_URL}/tree/main/sheets'),
     ('<code>tools/</code>', f'{REPO_URL}/tree/main/tools'),
-    ('<code>physics/machine_sheet.py</code>', f'{REPO_URL}/blob/main/src/python/physics/machine_sheet.py'),
-    ('<code>physics/universe.py</code>', f'{REPO_URL}/blob/main/src/python/physics/universe.py'),
+    ('<code>physics/observer/sheets/machine_sheet.py</code>', f'{REPO_URL}/blob/main/src/python/physics/observer/sheets/machine_sheet.py'),
+    ('<code>physics/observer/universe.py</code>', f'{REPO_URL}/blob/main/src/python/physics/observer/universe.py'),
     ('<code>physics/tests/laws/test_established.py</code>', f'{REPO_URL}/blob/main/src/python/physics/tests/laws/test_established.py'),
 )
 
@@ -396,7 +394,7 @@ def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -
 
 def link_method_checks(html_text: str) -> str:
     """Wrap the code section in <section id='code'> and link checks and code paths to their GitHub sources."""
-    code_id = html_text.find(' id="the-code-a-generator-with-the-world-as-its-test-suite">')
+    code_id = html_text.find(' id="the-code-a-generator-with-the-chronons-as-its-test-suite">')
     c_start = html_text.rfind('<h2', 0, code_id) if code_id >= 0 else -1
     next_hdr = ' id="four-lengths-of-text">'
     if c_start >= 0:
@@ -408,7 +406,7 @@ def link_method_checks(html_text: str) -> str:
             code_sec = html_text[c_start:c_end]
             code_sec = _replace_outside_links(code_sec, METHOD_CODE_LINKS)
             html_text = html_text[:c_start] + '<section id="code" class="code-section">\n' + code_sec + '</section>\n' + html_text[c_end:]
-            html_text = html_text.replace('href="#the-code-a-generator-with-the-world-as-its-test-suite"', 'href="#code"')
+            html_text = html_text.replace('href="#the-code-a-generator-with-the-chronons-as-its-test-suite"', 'href="#code"')
     a = html_text.find('<article class="wb">')
     end = html_text.find('</article>', a) if a >= 0 else -1
     if a < 0 or end < 0:
@@ -712,12 +710,10 @@ def split_book() -> dict:
                 refs_part = ('<h3 class="unnumbered wbrefs" id="' + re.sub(r'\W+', '-', u['id']) + '--references">References</h3>\n'
                           '<div class="references csl-bib-body" role="list">\n' + '\n'.join(entries[c] for c in cited if c in entries) + '\n</div>\n')
             plain = _plain(title)
-            num = re.search(r'<span class="num">(.*?)</span>', title)
-            crumb = (num.group(1) + ' ' if num else '') + plain
         else:
             inner = refs_html
             refs_part = ''
-            plain = crumb = 'References'
+            plain = 'References'
         here = name
         prev = pages[k - 1] if k > 0 else None
         nxt = pages[k + 1] if k + 1 < len(pages) else None
@@ -732,10 +728,9 @@ def split_book() -> dict:
         if u is not None:
             side = side.replace(f'<details class="wbch"><summary><a href="#{u["id"]}"', f'<details class="wbch" open data-kept="1"><summary><a href="#{u["id"]}"', 1)
         page_head = head_up.replace(f'<title>{book_title}</title>', f'<title>{html.escape(plain)} — {book_title}</title>', 1)
-        crumbs = site_common.breadcrumb([('Read', '../note.html'), ('Book', '../book.html')], crumb)
         # the pager follows the text at once, the chapter's references after it (Tom, 16 Dec)
         local = set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner + refs_part))
-        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n' + crumbs + '\n'
+        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n'
                + _relink(inner, here, where, '../', local) + '\n' + pager + '\n'
                + _relink(refs_part, here, where, '../', local) + cap + '</article></div>' + tail_up)
         open(os.path.join(BOOK_DIR, name), 'w', encoding='utf-8').write(out)
@@ -935,11 +930,9 @@ def illustrate(src='article.html', out='article-illustrated.html', strict=True):
     hint = (f'<p class="ihint">{sw_html("wb.illus_hint")} {sw_html("wb.illus_same")} <a href="article.html">{sw_html("wb.illus_article")}</a>.</p>')
     t = t.replace('<article class="wb">', '<article class="wb">' + hint, 1)
     t = t.replace('</article></div>', f'</article>\n<aside class="istage off" id="istage" aria-label="{sw_html("wb.illus_aria")}"><div class="icap" id="icap"></div><div id="ibox"></div></aside></div>', 1)
-    t = t.replace(
-        site_common.section_line('read', current_key='article', prefix=''),
-        site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article'),
-        1,
-    )
+    t = t.replace(site_common.section_line('read', current_key='article', prefix=''), '', 1)
+    crumb = site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article')
+    t = re.sub(r'(<div class="title-row"><h1[^>]*>.*?</h1>.*?</div>)', lambda m: m.group(1) + '\n' + crumb, t, count=1, flags=re.S)
     t = t.replace('</style>', ICSS + '</style>', 1)
     js = {bid: {'n': bid, 's': b.get('scene') if b['status'] in ('EXISTS', 'ADAPT') else None} for bid, b in beats.items()}
     iw = json.dumps({

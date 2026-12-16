@@ -6,9 +6,9 @@ import sys
 from collections import Counter
 from fractions import Fraction
 
-from physics import particles as P
-from physics.e8 import ROOTS, Root
-from physics.machine import reflect as F
+from physics.math import kind as P
+from physics.math.e8 import ROOTS, Root
+from physics.modem.screen import reflect as F
 from physics.modem import modulation as Mo
 
 ROOTS = [Root(r) for r in ROOTS]

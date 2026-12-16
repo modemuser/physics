@@ -1,4 +1,4 @@
-"""The found meetings wired into the plate, the world and the modem, and every target swept both ways (run 2731).
+"""The found meetings wired into the raster, the chronons and the modem, and every target swept both ways (run 2731).
 
 **TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**
@@ -6,23 +6,23 @@
 **3. A target not reached stays an EXPECTED FAILURE (tests/targets.py) stating the target. Never a passing test that asserts the miss. It turns green, and its mark goes, when the target is reached.**
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
-Runs 2725 to 2728 found the meeting instead of putting it in (machine.photon, e8.bracket, machine.meetings): two
+Runs 2725 to 2728 found the meeting instead of putting it in (modem.screen.photon, math.e8.bracket, modem.screen.meetings): two
 opposite chronons (a, -a), the bracket's annihilation case, become two lights, the W pair travelling apart with the
 pair's root carried as the polarisation,
 
-    (a, -a)  ->  (L(a, e), L(-a, -e)),    L(H, e): polarisation H riding on e u2,  e = sign(a) (machine.signs),
+    (a, -a)  ->  (L(a, e), L(-a, -e)),    L(H, e): polarisation H riding on e u2,  e = sign(a) (modem.stack.signs),
 
 and two such lights meeting give the pair back; every other two pass (the one rule: a meeting is only read). The
-plate, the world and the modem still met by the put-in modes (the plate's True, 'light', 'fuse', 'pass', the world's
+raster, the chronons and the modem still met by the put-in modes (the raster's True, 'light', 'fuse', 'pass', the chronons'
 'annihilate', 'fuse', 'reflect', 'recoil', the modem's merge). The switch `meeting_rules` ('put in' or 'found', config)
 makes all three meet by the found rule instead. The targets, each with its source:
 
     1. Dirac 1930: e- e+ alone at one place go to two lights, back to back at light's speed, 511 keV each (PDG m_e).
     2. Breit and Wheeler 1934: two lights meeting make the pair back; and the run is undone exactly (a step back).
     3. Charge is kept at every meeting (Franklin; every textbook), on a gas under the found rule.
-    4. Lueders 1954, Pauli 1955: CPT whole, the plate's reversal carries the run back into a run forward.
-    5. The world and the modem: Dirac's two lights in E12, at light's speed (null for E12's form), nothing ended.
-    6. One set of labels (rule 22b): every module names a root as physics.dictionary does; +-u2 are the W pair.
+    4. Lueders 1954, Pauli 1955: CPT whole, the raster's reversal carries the run back into a run forward.
+    5. The chronons and the modem: Dirac's two lights in E12, at light's speed (null for E12's form), nothing ended.
+    6. One set of labels (rule 22b): every module names a root as physics.observer.dictionary does; +-u2 are the W pair.
     7. Light meets the measured tables (queue L3): Bohr 1913, a light emitted or absorbed between two levels carries
        their difference, h nu = E_2 - E_1, for every CODATA 2022 hydrogen interval (Table XI, physics.data) and NIST's
        Lyman alpha; the Lamb shift (CODATA A29); hydrogen's 21 cm line (Fermi 1930, from CODATA's constants); a light
@@ -44,11 +44,16 @@ from typing import Any
 
 import numpy as np
 
-from physics import config, e8
-from physics.counts import DAY, ROOT_COUNT
+from physics import config
+from physics.math import e8
+from physics.math.counts import DAY, ROOT_COUNT
 from physics.data import codata, codata_transitions as CT, nist, pdg
-from physics.machine import meetings as M, photon as P, plate as E
+from physics.modem.screen import meetings as M
+from physics.modem.screen import meeting_rule as P
+from physics.modem.screen import raster as E
 from physics.tests.targets import expected_failure, run_module
+from physics.modem.screen import raster_meetings as MP
+from physics.modem.screen import photon as P0
 
 SLOW: list[str] = ["test_sweep_both_ways"]
 RULES = ('put in', 'found')
@@ -58,9 +63,9 @@ def _found() -> Any:
     return config.override(meeting_rules='found')
 
 
-def _pair_plate(L: int = 64) -> tuple[E.Plate, int]:
-    """An electron and a positron alone on one pixel, the plate's put-in mode True (the switch replaces it)."""
-    p = E.Plate(L, 'ii')
+def _pair_raster(L: int = 64) -> tuple[MP.Raster, int]:
+    """An electron and a positron alone on one pixel, the raster's put-in mode True (the switch replaces it)."""
+    p = MP.Raster(L, 'ii')
     p.meet = True
     e = int(E.roots_of('e', (0,))[0])
     p.add([(L // 2, L // 2), (L // 2, L // 2)], [e, int(E.NEG[e])])
@@ -70,23 +75,23 @@ def _pair_plate(L: int = 64) -> tuple[E.Plate, int]:
 # ------------------------------------------------------------------------------------------------ the switch
 def test_the_switch_is_one_setting() -> None:
     """`meeting_rules` is one Setting of config: 'put in' (the modes the callers set) or 'found' (the found rule for the
-    plate, the world and the modem), read by the three engines."""
+    raster, the chronons and the modem), read by the three engines."""
     s = config.SETTINGS['meeting_rules']
     assert s.value in RULES and s.kind == 'put in'
-    assert set(s.used_by) == {'machine.plate.Plate', 'machine.world.World', 'modem.places.Places'}
+    assert set(s.used_by) == {'modem.screen.raster.Raster', 'machine.chronon.Chronons', 'modem.screen.places.Places'}
     for rule in RULES:
         with config.override(meeting_rules=rule):
             assert config.get('meeting_rules') == rule
 
 
-def test_the_plates_found_meeting_is_the_photon_meeting() -> None:
-    """A guard: under the switch every opposite pair alone on a pixel, at every phase of the day, leaves the plate's
-    meeting as machine.photon.meet makes it: the shown roots are the lights' moves (w^t of e u2), the hidden ones their
+def test_the_rasters_found_meeting_is_the_photon_meeting() -> None:
+    """A guard: under the switch every opposite pair alone on a pixel, at every phase of the day, leaves the raster's
+    meeting as modem.screen.meeting_rule.meet makes it: the shown roots are the lights' moves (w^t of e u2), the hidden ones their
     polarisations (tick-0 frame); and meeting again gives the pair back."""
     with _found():
         for a in M.mirrors():
             for t in (0, 1, 7):
-                p = E.Plate(16, 'ii')
+                p = MP.Raster(16, 'ii')
                 p.meet = 'fuse'
                 p.t = t
                 at = int(E.TICK_POW[t][a])
@@ -100,14 +105,14 @@ def test_the_plates_found_meeting_is_the_photon_meeting() -> None:
                 assert [int(x) for x in p.root] == [at, int(E.NEG[at])]
 
 
-# ------------------------------------------------------------------------------------------------ targets on the plate
-def test_target_dirac_on_the_plate_two_lights_back_to_back_at_511_kev() -> None:
-    """Dirac 1930 on the plate: an electron and a positron alone on one pixel go to two lights at their first tick; each
+# ------------------------------------------------------------------------------------------------ targets on the raster
+def test_target_dirac_on_the_raster_two_lights_back_to_back_at_511_kev() -> None:
+    """Dirac 1930 on the raster: an electron and a positron alone on one pixel go to two lights at their first tick; each
     shows +-u2 (|sigma| = 2), the two move opposite with proper time nought (T = links forward minus back = 0, null for
     E12's form) and space moved, and each carries in the forced form the energy of one electron, m_e c^2 = 511 keV."""
     m_e_kev = pdg.mass("S003").value * 1000
     with _found():
-        p, e = _pair_plate()
+        p, e = _pair_raster()
         p.step()
         assert sorted(int(abs(s)) for s in E.SIGMA[p.root]) == [2, 2]
         c0 = p.c.copy()
@@ -115,19 +120,19 @@ def test_target_dirac_on_the_plate_two_lights_back_to_back_at_511_kev() -> None:
         d = (p.c - c0).astype(np.int64)
         assert (d[0] == -d[1]).all() and d[0].any()
         for k in range(2):
-            T, x = P.lifted(d[k])
+            T, x = P0.lifted(d[k])
             assert T == 0 and (x != 0).any()
             assert p.hid is not None
             kev = float(P.energy(E.R[int(p.hid[k])]) / P.energy(E.R[e])) * m_e_kev
             assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01
 
 
-def test_target_breit_wheeler_on_the_plate_two_lights_make_the_pair_back() -> None:
-    """Breit and Wheeler 1934 (STAR 2021): two lights make the pair. On a 64 x 64 plate a line of electron-positron
-    pairs goes to lights; the lights come round the plate, meet head on and give the pairs back; and a step back to
+def test_target_breit_wheeler_on_the_raster_two_lights_make_the_pair_back() -> None:
+    """Breit and Wheeler 1934 (STAR 2021): two lights make the pair. On a 64 x 64 raster a line of electron-positron
+    pairs goes to lights; the lights come round the raster, meet head on and give the pairs back; and a step back to
     the start undoes everything exactly."""
     with _found():
-        p = E.Plate(64, 'ii')
+        p = MP.Raster(64, 'ii')
         p.meet = True
         e = int(E.roots_of('e', (0,))[0])
         for root in (e, int(E.NEG[e])):
@@ -146,40 +151,41 @@ def test_target_breit_wheeler_on_the_plate_two_lights_make_the_pair_back() -> No
 
 
 def test_target_charge_is_kept_at_every_meeting_on_a_gas() -> None:
-    """Charge conservation: a gas of 3000 chronons on a 32 x 32 plate under the found rule for sixty ticks keeps the sum
-    of the shown charges at every tick, the found rule acts (some pairs meet), and the run comes back exactly."""
+    """Charge conservation: a gas of 3000 chronons on a 32 x 32 raster under the found rule for sixty ticks keeps the sum
+    of the shown charges at every tick, the found rule acts (some pairs meet), and the run comes back exactly. A chronon
+    held in a fusion (run 2743: the bracket's fusion shows a + b on the other) is not shown."""
     with _found():
-        p = E.Plate(32, 'ii')
+        p = MP.Raster(32, 'ii')
         p.meet = 'light'
         p.add_gas(3000, seed=5)
-        q0 = float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)].sum())
+        q0 = float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)][MP._shown(p)].sum())
         r0, c0 = p.root.copy(), p.c.copy()
         met = 0
         for _ in range(60):
             p.step()
             met += p.met[0]
-            assert abs(float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)].sum()) - q0) < 1e-9
+            assert abs(float(E.CHARGE[E.at_tick_zero_arr(p.root, p.t)][MP._shown(p)].sum()) - q0) < 1e-9
         assert met > 0
         p.unstep(60)
         assert (p.root == r0).all() and (p.c == c0).all()
 
 
-@expected_failure("the conjugated meeting is not the meeting: c0 keeps u2 (a light's move) but not the plate's sign "
+@expected_failure("the conjugated meeting is not the meeting: c0 keeps u2 (a light's move) but not the raster's sign "
                   "(sign(c0 a) != sign(a) on 148 of 240 roots, run 2728); -c0 keeps those signs but negates u2, the "
                   "move; either way the reversed run puts the lights on the opposite moves: the pair alone runs back, a "
                   "gas of 3000 does not (10 chronons, 5 of its 16 meetings in 24 ticks, differ for each sign)")
-def test_target_cpt_the_plates_reversal_runs_the_found_meeting_back() -> None:
-    """Lueders 1954, Pauli 1955: CPT whole. Under the found rule the plate's reversal Theta (plate.reverse, either sign
+def test_target_cpt_the_rasters_reversal_runs_the_found_meeting_back() -> None:
+    """Lueders 1954, Pauli 1955: CPT whole. Under the found rule the raster's reversal Theta (raster.reverse, either sign
     of c0) carries the run back into a run forward, theta(unstep^n S) = step^n theta(S), for an electron and a positron
     on one pixel and for a gas of 3000."""
-    def seen(p: E.Plate) -> tuple[Any, ...]:
+    def seen(p: MP.Raster) -> tuple[Any, ...]:
         return (p.pixels().tolist(), p.root.tolist(), None if p.hid is None else p.hid.tolist())
 
     with _found():
         starts = []
-        q, _ = _pair_plate(32)
+        q, _ = _pair_raster(32)
         starts.append(q)
-        g = E.Plate(32, 'ii')
+        g = MP.Raster(32, 'ii')
         g.meet = 'light'
         g.add_gas(3000, seed=5)
         starts.append(g)
@@ -187,42 +193,42 @@ def test_target_cpt_the_plates_reversal_runs_the_found_meeting_back() -> None:
             s.step(24)
             ok = False
             for sign in (1, -1):
-                back = E.copy_plate(s)
+                back = E.copy_raster(s)
                 back.unstep(24)
-                fwd = E.reverse(s, sign)
+                fwd = MP.reverse(s, sign)
                 fwd.step(24)
-                ok = ok or seen(E.reverse(back, sign)) == seen(fwd)
+                ok = ok or seen(MP.reverse(back, sign)) == seen(fwd)
             assert ok
 
 
-# ------------------------------------------------------------------------------------------------ the world and the modem
-def _world_pair() -> Any:
-    """An electron (the plate's first 'e' root) and its positron placed so that the modem brings them to one point at
-    tick 7, as test_world places every pair (the opposite one 2 sum_(s<7) g_s n_L(s) away)."""
-    from physics.e8 import Root
-    from physics.machine import world
-    from physics.modem import links as Lk
-    from physics.modem.places import Places
+# ------------------------------------------------------------------------------------------------ the chronons and the modem
+def _chronons_pair() -> Any:
+    """An electron (the raster's first 'e' root) and its positron placed so that the modem brings them to one point at
+    tick 7, as test_chronons places every pair (the opposite one 2 sum_(s<7) g_s n_L(s) away)."""
+    from physics.math.e8 import Root
+    from physics.machine import chronon as chronons
+    from physics.modem.stack import links as Lk
+    from physics.modem.screen.places import Places
     a = Root(e8.ROOTS[int(E.roots_of('e', (0,))[0])])
-    wd = world.World()
+    wd = chronons.Chronons()
     d = [0, 0, 0, 0]
     for s in range(7):
         d[Lk.link(s)] += 2 * wd.bit(Root(int(v) for v in np.linalg.matrix_power(wd.w, s) @ np.array(a, dtype=np.int64)))
-    pl = Places(world.World())
+    pl = Places(chronons.Chronons())
     pl.add([a], tag='e')
     pl.add([-a], at=tuple(d), tag='e+')
     return pl
 
 
-def test_target_dirac_in_the_world_two_lights_nothing_ended() -> None:
-    """Dirac 1930 in E12 (machine.world with modem.places): the electron and the positron the modem brings to one point
+def test_target_dirac_in_the_chronons_two_lights_nothing_ended() -> None:
+    """Dirac 1930 in E12 (machine.chronon with modem.screen.places): the electron and the positron the modem brings to one point
     meet once; under the found rule nothing ends, both go on as the two lights (their roots +-u2 in opposite phase,
     the pair's roots carried as polarisations), the charge is kept, and a step back to the start undoes it exactly."""
     with _found():
-        pl = _world_pair()
-        roots0 = [c.root for c in pl.world.chronons]
+        pl = _chronons_pair()
+        roots0 = [c.root for c in pl.chronons.chronons]
         pl.step(10)
-        w = pl.world
+        w = pl.chronons
         assert len(w.events) == 1 and w.events[0][1] == 'light'
         assert len(w.alive) == 2 and not pl.ended
         idx = [e8.INDEX[c.root] for c in w.alive]
@@ -233,48 +239,47 @@ def test_target_dirac_in_the_world_two_lights_nothing_ended() -> None:
         assert [c.root for c in w.chronons] == roots0 and not w.events and all(c.pol is None for c in w.chronons)
 
 
-def test_the_world_under_the_found_rule_runs_back_exactly() -> None:
+def test_the_chronons_under_the_found_rule_runs_back_exactly() -> None:
     """A guard (rule 21): the gas of 200 pairs aimed to meet (test_conservation._gas) under the found rule, a year forward
     and a year back: every root, polarisation, death and place comes back and the observer's log empties. On the modem's
     link order the lights the pairs make stay near and meet again: over the year 52 pairs become lights and 52 pairs of
-    lights become the pairs again."""
+    lights become the pairs again; 4 pairs fuse by the bracket (run 2743: [E_a, E_b] = N E_(a+b) where a + b is a
+    root) and are given back on the way back."""
     from collections import Counter
-    from physics.machine import loop as Lp
+    from physics.modem.modulation import loop as Lp
     from physics.tests.machine.test_conservation import _gas
     with _found():
         w = _gas("fuse")
-        start = [(c.root, c.died, c.pol) for c in w.world.chronons], [(tuple(p.c), p.merged_into) for p in w.places]
+        start = [(c.root, c.died, c.pol) for c in w.chronons.chronons], [(tuple(p.c), p.merged_into) for p in w.places]
         w.step(Lp.YEAR)
-        assert Counter(e[1] for e in w.world.events) == Counter({'light': 52, 'pair': 52})
+        assert Counter(e[1] for e in w.chronons.events) == Counter({'light': 52, 'pair': 52, 'fuse': 4})
         w.unstep(Lp.YEAR)
-        assert ([(c.root, c.died, c.pol) for c in w.world.chronons], [(tuple(p.c), p.merged_into) for p in w.places]) == start
-        assert not w.world.events
+        assert ([(c.root, c.died, c.pol) for c in w.chronons.chronons], [(tuple(p.c), p.merged_into) for p in w.places]) == start
+        assert not w.chronons.events
 
 
 @expected_failure("on the modem's link order (link_order, 0 1 2 3 1 0 3 2) a lone u2 moves (-1, 1, -1, 1) a period, "
-                  "T = 0 but 4 units of space in 60 ticks (60 on the plate's order t mod 4): the two lights stay near, "
+                  "T = 0 but 4 units of space in 60 ticks (60 on the raster's order t mod 4): the two lights stay near, "
                   "meet 8 ticks later and make the pair back, light and pair alternating (events at ticks 3, 11, 12, 20, "
                   "21, ...); over ticks 8 to 16 each light moves (0, 0, 0, +-1), T = +-1. On 't mod 4' they part at once")
-def test_target_the_worlds_lights_move_at_light_speed() -> None:
+def test_target_the_chronons_lights_move_at_light_speed() -> None:
     """The photon is massless (E = |p| c), on the modem's places too: after the meeting the two lights' places move
     apart with proper time nought over eight ticks (T = sum of the link moves = 0, null for E12's form), space moved."""
     with _found():
-        pl = _world_pair()
+        pl = _chronons_pair()
         pl.step(8)
         a, b = (list(p.c) for p in pl.places)
         pl.step(8)
         for p, c0 in zip(pl.places, (a, b)):
             d = np.array([int(x - y) for x, y in zip(p.c, c0)], dtype=np.int64)
-            T, x = P.lifted(d)
+            T, x = P0.lifted(d)
             assert T == 0 and (x != 0).any()
 
 
 # ------------------------------------------------------------------------------------------------ one set of labels
 # Machine modules that still read a root's name (particles.particle(r).name), each with why: the guard fails on a new
-# one and on one paid but still listed. Names are the observer's (physics.dictionary); the machine runs on roots.
+# one and on one paid but still listed. Names are the observer's (physics.observer.dictionary); the machine runs on roots.
 NAMING_DEBTS: dict[str, str] = {
-    'trinification': "groups roots by name to show the trinification's multiplets",
-    'two_ticks': "finds the weak part of a cut by the name W and lists ring rows by name",
 }
 
 
@@ -283,7 +288,7 @@ def _machine_name_readers() -> dict[str, list[str]]:
     import ast
     import pathlib
     out: dict[str, list[str]] = {}
-    for f in sorted(pathlib.Path(E.__file__).parent.glob('*.py')):
+    for f in sorted((pathlib.Path(E.__file__).parents[2] / "machine").glob('*.py')):
         tree = ast.parse(f.read_text())
         found = []
         for node in ast.walk(tree):
@@ -294,7 +299,7 @@ def _machine_name_readers() -> dict[str, list[str]]:
                 found.append(f'KIND, line {node.lineno}')
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 mods = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
-                if 'physics.dictionary' in mods or (isinstance(node, ast.ImportFrom) and node.module == 'physics'
+                if 'physics.observer.dictionary' in mods or (isinstance(node, ast.ImportFrom) and node.module == 'physics.observer'
                                                 and any(a.name == 'dictionary' for a in node.names)):
                     found.append(f'imports dictionary, line {node.lineno}')
         if found:
@@ -304,11 +309,11 @@ def _machine_name_readers() -> dict[str, list[str]]:
 
 def test_no_machine_module_names_a_root_and_every_name_lives_in_the_dictionary() -> None:
     """Rule 22b, one set of labels (the coordinator, 16 Dec: the machine side may not read the labels; names are the
-    observer's): the plate carries no names (no KIND), no machine module reads physics.dictionary or a root's name beyond
-    the listed debts, and the observer names every root through physics.dictionary (root_name, root_label): +-u2 are the W
-    pair, not 'light' (light is the reading of two W in opposite phase, machine.photon); a plate's vertex rows carry
+    observer's): the raster carries no names (no KIND), no machine module reads physics.observer.dictionary or a root's name beyond
+    the listed debts, and the observer names every root through physics.observer.dictionary (root_name, root_label): +-u2 are the W
+    pair, not 'light' (light is the reading of two W in opposite phase, modem.screen.photon); a raster's vertex rows carry
     roots, named by dictionary.vertex_names."""
-    from physics import dictionary
+    from physics.observer import dictionary
     assert not hasattr(E, 'KIND')
     readers = _machine_name_readers()
     assert set(readers) == set(NAMING_DEBTS), (readers, sorted(NAMING_DEBTS))
@@ -395,14 +400,14 @@ def test_target_the_21_cm_line_is_a_found_light() -> None:
 @expected_failure("under the found rule a light meeting a body's chronon passes (photon.meet acts on two roots or on two "
                   "lights only): nothing absorbs a light")
 def test_target_a_light_is_absorbed_by_a_body_it_meets() -> None:
-    """Absorption (Kirchhoff 1859, Bohr 1913): a light that meets a body is taken in. On the plate, a light made by a pair
+    """Absorption (Kirchhoff 1859, Bohr 1913): a light that meets a body is taken in. On the raster, a light made by a pair
     and a proton's chronon brought to one pixel: after their meeting the light is no longer shown."""
     with _found():
-        p, _ = _pair_plate(64)
+        p, _ = _pair_raster(64)
         p.step()                                              # the pair is two lights now
         assert p.hid is not None
         quark = int(E.roots_of('u', (0,))[0])                 # a proton's up quark, in the tick-0 frame
-        q = E.Plate(64, 'ii')
+        q = MP.Raster(64, 'ii')
         q.meet = True
         q.t = p.t
         q.add([(10, 10), (10, 10)], [int(p.root[0]), int(E.TICK_POW[p.t % DAY][quark])])

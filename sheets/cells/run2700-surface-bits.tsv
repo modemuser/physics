@@ -1,1 +1,1 @@
-information	newton	$H=\log_2 W$ bits; slow $H_2(\frac{1+u}{2})=1-\frac{u^2}{2\ln2}+O(u^4)$; $2\pi RE/\hbar c\to\infty$	test:thermo/test_surface_bits.py::test_information_in_newton_classical_shannon_and_slow_limit
+information	newton	$H=\log_2 W$ bits; slow $H_2(\frac{1+u}{2})=1-\frac{u^2}{2\ln2}+O(u^4)$; $2\pi RE/\hbar c\to\infty$	test:observer/matter/thermo/test_surface_bits.py::test_information_in_newton_classical_shannon_and_slow_limit

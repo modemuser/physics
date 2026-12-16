@@ -9,8 +9,8 @@ import sys
 
 import numpy as np
 
-from physics import alphabet, e8, particles as P
-from physics.e8 import Root
+from physics.math import alphabet, e8, kind as P
+from physics.math.e8 import Root
 from physics.machine import tick
 
 _W = np.array(tick.tick_matrix(), dtype=float)

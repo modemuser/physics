@@ -4,15 +4,15 @@ from __future__ import annotations
 import os
 import sys
 
-from physics import sides
+from physics import config, sides
 from physics.tests.targets import expected_failure, run_module
 
 
 def test_every_core_package_has_its_side() -> None:
-    assert [sides.side(m) for m in ("physics.e8.en", "physics.machine.world", "physics.particles", "physics.modem.modem",
-                                    "physics.stack.frame", "physics.spacetime", "physics.observer", "physics.universe",
-                                    "physics.particles.masses", "physics.nuclei.seesaws", "physics.config", "physics.bus")] == [
-        "math", "machine", "machine", "modem", "modem", "space-time", "observer", "universe", "application",
+    assert [sides.side(m) for m in ("physics.math.e8.en", "physics.machine.chronon", "physics.math.kind", "physics.modem.modem",
+                                    "physics.modem.stack.frame", "physics.observer.spacetime", "physics.observer", "physics.observer.universe",
+                                    "physics.observer.particles.masses", "physics.observer.nuclei.seesaws", "physics.config", "physics.bus")] == [
+        "math", "machine", "math", "modem", "modem", "space-time", "observer", "universe", "application",
         "application", "settings", "bus"]
     assert not sides.reads(sides.modules()["physics.bus"]), "the bus reads nothing"
 
@@ -39,12 +39,10 @@ def _outside_the_four() -> list[str]:
                   and (f.endswith(".py") or os.path.isdir(os.path.join(root, f))))
 
 
-@expected_failure(lambda: f"{len(_outside_the_four())} entries at the package's root outside math, machine, modem and "
-                  "observer: " + ", ".join(_outside_the_four()))
 def test_the_package_root_is_split_four_ways() -> None:
     """Tom, 16 Dec: "at the root of the package, we should have it split 3 ways: machine, modem, and observer ... and
     maybe math." The sides of physics.sides become folders: physics/math (E8 and the counts), physics/machine (E8
-    ticking), physics/modem (E9: translation), physics/observer (spacetime at E12, the dictionary, everything named and
+    ticking), physics/modem (E9: translation), physics/observer/__init__ (spacetime at E12, the dictionary, everything named and
     measured); only what every side shares stays at the root (config, the bus, the cache, the sides' own map, the
     data and the tests)."""
     assert not _outside_the_four()
@@ -66,13 +64,14 @@ def _meetings_in_the_machine() -> list[str]:
     return found
 
 
-@expected_failure(lambda: f"{len(_meetings_in_the_machine())} meetings defined or imported in the machine: "
-                  + "; ".join(_meetings_in_the_machine()))
 def test_the_machine_only_ticks() -> None:
     """Tom, 16 Dec: the machine only ticks, and every meeting is the modem's ("It is a strong statement, but we should
     take it very seriously and put it in code and to the test"). The bracket [E_a, E_b] is math; finding two chronons
     at one place is the modem's (places are the modem's); the event is the observer's. So no module of physics/machine
-    defines a meeting or reads one: the machine is the tick, the chronons and the holons."""
+    defines a meeting or reads one: the machine is the tick, the chronons and the holons. Reached in run 2743: the raster,
+    the chronons and the screen only tick (advance, retreat); their meetings are modem.screen.raster_meetings, modem.screen.chronon_meetings
+    and modem.screen.quasicrystal_meetings, the light of a meeting modem.screen.meeting_rule and modem.screen.meeting, the bracket's meetings
+    modem.screen.meetings."""
     assert not _meetings_in_the_machine()
 
 
@@ -104,16 +103,18 @@ def test_no_working_word_hinge() -> None:
     assert not _hinge_words()
 
 
-@expected_failure("u = -1/4, where the modem reads the couplings, is a bare constant (thermo.modem_information.HINGE_U), "
-                  "neither a put-in in config with its price nor derived from the structure")
 def test_the_reading_point_is_priced_or_derived() -> None:
     """The point u = -1/4 on the projection carries alpha_em = 1/128, alpha_W = 1/30, alpha_s = 1/10, sin^2 = 15/64 and
     alpha_G = 2^-127 x 1/128. Rule 4: a put-in lives in config with its price. Target: it is read from config (or from a
-    tested law), and no module defines it as a bare Fraction(-1, 4)."""
-    from physics.thermo import modem_information as MI
+    tested law), and no module defines it as a bare Fraction(-1, 4). Reached in run 2753: u = 2 omega - 1 with omega the
+    full-symmetry weak angle 3/8 computed on E8's roots (modem.projection.reading_point); the identification is config
+    "reading_share" (a put-in, priced); tests/modem/projection/test_reading_point.py guards every copy."""
+    from physics.observer.matter.thermo import modem_information as MI
+    from physics.modem.projection import reading_point as R
     import inspect
     src = inspect.getsource(MI)
     assert "HINGE_U = Fraction(-1, 4)" not in src
+    assert R.reading_point() == 2 * R.unified_weak_angle() - 1 and config.setting("reading_share").kind == "put in"
 
 
 _TRIVIAL = {"Fraction(0)", "Fraction(1)", "Fraction(-1)", "Fraction(0, 1)", "Fraction(1, 1)", "Fraction(-1, 1)"}

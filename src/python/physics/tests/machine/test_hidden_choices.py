@@ -1,8 +1,8 @@
-"""Hidden choices in the plate (run 2722; procedure rules 2 and 21): the guard, and the sign table.
+"""Hidden choices in the raster (run 2722; procedure rules 2 and 21): the guard, and the sign table.
 
 The rule (procedure rule 2, 16 Dec): a choice hidden in code (a table of signs, an ordering, which of a pair comes first) is a
 put-in: the mathematics provides it, or it is a Setting until the mathematics does. The guard (rule 21): every table
-machine.plate builds at import is a function of the mathematics (E8's roots, the tick, theta, the labels), so it does
+modem.screen.raster builds at import is a function of the mathematics (E8's roots, the tick, theta, the labels), so it does
 not change when E8's 240 roots are listed in another order. Each table is recomputed in a fresh interpreter with
 e8.ROOTS relisted (every root in its opposite's place, which keeps each pair's places and reverses its order; and a
 random order) and compared, mapped back by the root vectors, with the table of the usual listing.
@@ -14,7 +14,7 @@ system only if eps_k <a_k, a_l> <= 0 on every edge, so eps is constant. The high
 of the two, so the hop g(alpha) = <w alpha, theta>, which reads theta and not -theta, fixes the positive roots. Their
 height ht(alpha) = <alpha, rho>, the sum of the coefficients on the simple roots, is the positive system as a number.
 
-The sign table, before this run (machine.plate._sign_table): _SIGN(a) = sgn Q(a) on the 194 charged roots (Q from the
+The sign table, before this run (modem.screen.raster._sign_table): _SIGN(a) = sgn Q(a) on the 194 charged roots (Q from the
 labels); on the 46 neutral roots (23 pairs) +1 for whichever of a, -a comes first in e8.ROOTS. It is read once: the
 meeting 'light' starts a matter chronon with the light -_SIGN(a) u2 hidden.
 
@@ -35,14 +35,17 @@ from typing import Any, Callable, Iterator
 
 import numpy as np
 
-from physics import e8, particles as P
-from physics.machine import plate as E, signs, tick
+from physics.math import e8, kind as P
+from physics.modem.screen import raster as E
+from physics.modem.stack import signs
+from physics.machine import tick
+from physics.modem.screen import raster_meetings as MP
 from physics.tests.targets import expected_failure, run_module
 
-PLATE_SOURCE = Path(E.__file__)
+RASTER_SOURCE = Path(E.__file__)
 N = 24                                                     # ticks
 
-# How each table the plate builds at import carries the roots: 'fixed' (no root in it), ('roots', axes, values) with
+# How each table the raster builds at import carries the roots: 'fixed' (no root in it), ('roots', axes, values) with
 # the axes that run over the roots and what the entries are ('value' numbers or names, 'root' indices of roots, 'ring'
 # indices of rings), 'root' (one root's index), 'reverse' (REVERSE_ROOT: a root map for each sign), 'rings' (the list
 # of rings, each a list of roots).
@@ -61,12 +64,12 @@ DECLARED: dict[str, Any] = {
 }
 NUMBERING = ('RINGS', 'RING_OF')                           # rings numbered and started where e8.orbits meets them
 
-# Run in a fresh interpreter: relist e8.ROOTS in place before anything reads it, build the plate, write every declared
+# Run in a fresh interpreter: relist e8.ROOTS in place before anything reads it, build the raster, write every declared
 # table in a form keyed by the root vectors. A table read through a root index maps back through e8.ROOTS.
 _RELIST = r'''
 import json, sys
 import numpy as np
-from physics import e8
+from physics.math import e8
 mode, declared = sys.argv[1], json.loads(sys.argv[2])
 old = list(e8.ROOTS)
 if mode == 'swap':
@@ -79,7 +82,7 @@ e8.ROOTS[:] = new
 e8.INDEX.clear()
 e8.INDEX.update({r: i for i, r in enumerate(new)})
 e8.ROOT_ARRAY[:] = np.array(new, dtype=np.int64)
-from physics.machine import plate as E
+from physics.modem.screen import raster as E
 key = lambda i: ','.join(str(int(v)) for v in e8.ROOTS[int(i)])
 ring_key = lambda k: sorted(','.join(str(int(v)) for v in r) for r in E.RINGS[int(k)])
 def plain(v):
@@ -115,10 +118,10 @@ print(json.dumps({n: strict_and_sets(n, k if isinstance(k, str) else tuple(k)) f
 
 
 def tables_built_at_import() -> list[str]:
-    """The names machine.plate assigns at module level in capitals (the tables it builds at import), read from its
+    """The names modem.screen.raster assigns at module level in capitals (the tables it builds at import), read from its
     source: the brief's grep, done on the syntax tree."""
     names: list[str] = []
-    for node in ast.parse(PLATE_SOURCE.read_text()).body:
+    for node in ast.parse(RASTER_SOURCE.read_text()).body:
         targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
         for t in targets:
             for n in (t.elts if isinstance(t, ast.Tuple) else [t]):
@@ -129,8 +132,8 @@ def tables_built_at_import() -> list[str]:
 
 @lru_cache(maxsize=None)
 def relisted(mode: str) -> dict[str, Any]:
-    """Every declared table of the plate built with e8.ROOTS listed as `mode` says ('usual', 'swap', 'random<seed>')."""
-    env = dict(os.environ, PYTHONPATH=str(Path(e8.__file__).resolve().parents[2]))
+    """Every declared table of the raster built with e8.ROOTS listed as `mode` says ('usual', 'swap', 'random<seed>')."""
+    env = dict(os.environ, PYTHONPATH=str(Path(e8.__file__).resolve().parents[3]))
     out = subprocess.run([sys.executable, '-c', _RELIST, mode, json.dumps(DECLARED)], capture_output=True, text=True,
                          env=env, check=True)
     return json.loads(out.stdout)
@@ -155,15 +158,15 @@ NEUTRAL = [i for i, r in enumerate(e8.ROOTS) if P.particle(r).charge == 0]
 
 # ------------------------------------------------------------------------------------------------ the guard
 
-def test_every_table_the_plate_builds_is_declared() -> None:
-    """Every capital name machine.plate assigns at module level is declared here with how it carries the roots, so a
+def test_every_table_the_raster_builds_is_declared() -> None:
+    """Every capital name modem.screen.raster assigns at module level is declared here with how it carries the roots, so a
     new table is checked against the listing the moment it is written."""
     assert sorted(set(tables_built_at_import())) == sorted(DECLARED), \
         (sorted(set(tables_built_at_import()) - set(DECLARED)), sorted(set(DECLARED) - set(tables_built_at_import())))
 
 
-def test_the_plates_tables_are_functions_of_the_math() -> None:
-    """Relisting E8's roots (each in its opposite's place; a random order) and building the plate again, every table
+def test_the_rasters_tables_are_functions_of_the_math() -> None:
+    """Relisting E8's roots (each in its opposite's place; a random order) and building the raster again, every table
     mapped back by the root vectors is the same: the tables are functions of the roots, the tick, theta and the
     labels, not of the order the code lists the roots in. (The rings as sets; their numbering is the next test.)"""
     for mode in RELISTINGS:
@@ -173,7 +176,7 @@ def test_the_plates_tables_are_functions_of_the_math() -> None:
 
 @expected_failure("the rings are numbered, and each is started, where e8.orbits first meets them walking e8.ROOTS "
                   "(23 rings; under the swap the numbering of RING_OF and the order in RINGS change). The rings as sets "
-                  "are the math's (the test above). A label of the output (Plate.ring_counts), read by no rule of "
+                  "are the math's (the test above). A label of the output (Raster.ring_counts), read by no rule of "
                   "motion; e8.orbits is not this run's file")
 def test_target_the_rings_are_numbered_by_the_math() -> None:
     """The target (rule 2): the numbering of the tick's rings does not change with the listing of the roots."""
@@ -202,8 +205,8 @@ def test_the_reflections_fix_the_positive_roots_up_to_one_sign_and_theta_fixes_t
 
 
 def test_the_sign_table_is_the_charge_then_the_positive_system() -> None:
-    """The plate's sign table, from the math: sgn Q(a) where the labels give a charge, -sgn ht(a) on the 46 neutral
-    roots (the positive system as the listing had it, so nothing the plate does changes). Odd under a -> -a."""
+    """The raster's sign table, from the math: sgn Q(a) where the labels give a charge, -sgn ht(a) on the 46 neutral
+    roots (the positive system as the listing had it, so nothing the raster does changes). Odd under a -> -a."""
     ht, q = signs.heights(), [P.particle(r).charge for r in e8.ROOTS]
     want = [int(np.sign(float(q[i]))) if q[i] != 0 else -int(np.sign(ht[i])) for i in range(len(e8.ROOTS))]
     assert E._SIGN.tolist() == want == signs.sign_table().tolist()
@@ -257,7 +260,7 @@ def test_the_sign_is_read_only_where_sigma_is_naught() -> None:
 
 @contextmanager
 def sign_table(table: np.ndarray) -> Iterator[None]:
-    """The plate run with another sign table (restored after)."""
+    """The raster run with another sign table (restored after)."""
     old = E._SIGN
     E._SIGN = table.astype(np.int8)
     try:
@@ -269,12 +272,12 @@ def sign_table(table: np.ndarray) -> Iterator[None]:
 def _odd_tables() -> dict[str, np.ndarray]:
     flip = E._SIGN.copy()
     flip[NEUTRAL] *= -1
-    return {'the plate\'s': E._SIGN.copy(), 'neutral pairs flipped': flip, 'all flipped': -E._SIGN}
+    return {'the raster\'s': E._SIGN.copy(), 'neutral pairs flipped': flip, 'all flipped': -E._SIGN}
 
 
-def _gas() -> E.Plate:
+def _gas() -> MP.Raster:
     """1500 pairs a, -a each on one pixel, and 3000 chronons at random, meet = 'light'"""
-    p = E.Plate(32, 'ii')
+    p = MP.Raster(32, 'ii')
     p.meet = 'light'
     rng = np.random.default_rng(5)
     pix, r = rng.integers(0, 32, (1500, 2)), rng.integers(0, 240, 1500)
@@ -283,16 +286,16 @@ def _gas() -> E.Plate:
     return p
 
 
-def _neutral_pair() -> E.Plate:
+def _neutral_pair() -> MP.Raster:
     """a neutral gluon root and its opposite on one pixel, meet = 'light' (they annihilate at once)"""
-    p = E.Plate(32, 'ii')
+    p = MP.Raster(32, 'ii')
     p.meet = 'light'
     a = E.roots_of('gluon')[0]
     p.add([(16, 16), (16, 16)], [a, int(E.NEG[a])])
     return p
 
 
-def _history(make: Callable[[], E.Plate], table: np.ndarray, n: int = N) -> list[tuple[Any, ...]]:
+def _history(make: Callable[[], MP.Raster], table: np.ndarray, n: int = N) -> list[tuple[Any, ...]]:
     with sign_table(table):
         p, out = make(), []
         for _ in range(n):
@@ -302,12 +305,12 @@ def _history(make: Callable[[], E.Plate], table: np.ndarray, n: int = N) -> list
     return out
 
 
-def test_the_plates_picture_does_not_see_the_choice() -> None:
-    """For any odd sign table the light plate shows the same: at every tick the same chronons on the same pixels with
+def test_the_rasters_picture_does_not_see_the_choice() -> None:
+    """For any odd sign table the light raster shows the same: at every tick the same chronons on the same pixels with
     the same roots, (pixel, shown root) as a count, and the hidden roots the same up to Psi, which negates the hidden
     root of a chronon whose matter root (shown, or hidden under its light) the two tables sign differently. The
     annihilation (a; h), (-a; -h) -> (h; a), (-h; -a) and its reverse commute with Psi as counts on one pixel."""
-    base = _odd_tables()['the plate\'s']
+    base = _odd_tables()['the raster\'s']
     ref = _history(_gas, base)
     assert sum(int(abs(E.SIGMA[x]) == 2) for x in ref[-1][2]) > sum(int(abs(E.SIGMA[x]) == 2) for x in _gas().root)
     for name, table in _odd_tables().items():
@@ -322,9 +325,9 @@ def test_the_plates_picture_does_not_see_the_choice() -> None:
 
 def test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet() -> None:
     """Which of the two on a pixel takes which light is what the table decides. It shows only where the two came to
-    the pixel by different places on the four links (the plate is the links' image under a layout): for a pair started
+    the pixel by different places on the four links (the raster is the links' image under a layout): for a pair started
     on one pixel the places with their roots are the same as a count; on the gas they are not."""
-    base, flip = _odd_tables()['the plate\'s'], _odd_tables()['neutral pairs flipped']
+    base, flip = _odd_tables()['the raster\'s'], _odd_tables()['neutral pairs flipped']
 
     def places(h: list[tuple[Any, ...]]) -> list[Counter[Any]]:
         return [Counter(zip(map(tuple, c.tolist()), root.tolist())) for _, _, root, _, c in h]
@@ -335,16 +338,16 @@ def test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet() -> No
 
 # ------------------------------------------------------------------------------------------------ CP
 
-def _cp_from_the_start(make: Callable[[], E.Plate], table: np.ndarray) -> bool:
+def _cp_from_the_start(make: Callable[[], MP.Raster], table: np.ndarray) -> bool:
     """CP(step^n S) == step^n CP(S), S taken before its first meeting, so the start's hidden lights come from the
     table on both sides."""
     with sign_table(table):
         p = make()
-        q = E.copy_plate(p)
+        q = E.copy_raster(p)
         q.step(N)
-        x = E.conjugate(E.invert(p))
+        x = MP.conjugate(E.invert(p))
         x.step(N)
-        y = E.conjugate(E.invert(q))
+        y = MP.conjugate(E.invert(q))
         return (x.pixels().tolist(), x.root.tolist(), x.hid.tolist()) == (y.pixels().tolist(), y.root.tolist(), y.hid.tolist())
 
 

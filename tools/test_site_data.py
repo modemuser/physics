@@ -624,6 +624,69 @@ def check_nav(site_dir: str) -> None:
         assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, unguarded), cache))
 
 
+SHEET_ITEM_PAGES = (
+    ("sheets/cheatsheet-big.html", "One-page table"),
+    ("sheets/cheatsheet.html", "By subject"),
+    ("sheets/cheatsheet-unskewed.html", "Machine view"),
+)
+HOLODECK_MAX_TABLE_ROWS = 20
+
+
+def three_sides_from_tex() -> tuple[list[str], list[str]]:
+    """The book's three-sides table (paper/book/three-sides.tex): its column headings and its block headings."""
+    tex = open(os.path.join(ROOT, "paper", "book", "three-sides.tex"), encoding="utf-8").read()
+    body = tex.split("\\begin{longtable}", 1)[1].split("\\end{longtable}", 1)[0]
+    cols = re.findall(r"\\textbf\{(the (?:machine|modem|observer))\}", body)
+    blocks = [b.strip() for b in re.findall(r"\\multicolumn\{4\}\{@\{\}l\}\{\\itshape ([^\\]+?)\s*\\mk", body)]
+    return cols, blocks
+
+
+def check_tools_section(site_dir: str) -> None:
+    """Tom, 16 Dec, clicking Tools: Tools opens Tables; its bar is Tables, Hypercube, Feynman diagrams, Holodeck; the
+    Tables page's meat is the book's three-sides table; the holodeck page keeps only the holodeck."""
+    from site_common import SITE_NAV_ITEMS, SITE_SECTIONS
+    tools_row = dict((s[0], s) for s in SITE_SECTIONS)["tools"]
+    assert [lab for _k, lab, _h in tools_row[3]] == ["Tables", "Hypercube", "Feynman diagrams", "Holodeck"], tools_row[3]
+    assert tools_row[3][0][2] == "sheets/index.html", tools_row[3]
+    assert dict((k, h) for k, _l, h in SITE_NAV_ITEMS)["tools"] == "sheets/index.html"
+    idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    m_bar = re.search(r"<nav class='sitenav'[^>]*>(.*?)</nav>", idx, re.S)
+    assert m_bar and re.search(r"<a href='sheets/index.html'[^>]*>Tools</a>", m_bar.group(1)), "Tools in the top bar must open Tables"
+    nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
+    assert "| `Tools` | `Tables · Hypercube · Feynman diagrams · Holodeck`" in nav_doc
+    # the three sheets: item pages under Tables, a breadcrumb back to Tables, no second bar
+    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    for rel, label in SHEET_ITEM_PAGES:
+        page = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        assert "class='subnav'" not in page, f"{rel}: an item page under Tables carries no second bar"
+        m_crumb = re.search(r"<p class='breadcrumb'[^>]*>(.*?)</p>", page, re.S)
+        assert m_crumb and "href='index.html'>Tables</a>" in m_crumb.group(1) and label in m_crumb.group(1), rel
+        name = rel.removeprefix("sheets/")
+        assert f"href='{name}'" in tables or f'href="{name}"' in tables, rel
+    # the Tables page's meat: the book's three-sides table, its three columns and every block heading
+    cols, blocks = three_sides_from_tex()
+    assert cols == ["the machine", "the modem", "the observer"], cols
+    assert len(blocks) >= 5, blocks
+    # the three sides come as small tables, one a block (16 Dec), between id='three-sides' and the storeys' table
+    m_ts = re.search(r"id=['\"]three-sides['\"](.*?)id=['\"]t-storeys['\"]", tables, re.S)
+    assert m_ts, "sheets/index.html: no id='three-sides' before the storeys (the book's three-sides table)"
+    ts = m_ts.group(1)
+    assert "<table" in ts, "the three-sides section has no table"
+    ts_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", ts)).split())
+    for c in cols:
+        assert c in ts_text, f"three-sides table on Tables lacks column {c!r}"
+    for b in blocks:   # a block's heading is its question, capitalised
+        assert b.lower() in ts_text.lower(), f"three-sides table on Tables lacks block heading {b!r}"
+    assert "../claims/" in ts, "the three-sides table keeps its marks (links to the claims)"
+    assert "../book/" in ts, "the three-sides table links its book section"
+    assert "../hypercube/index.html" in tables
+    # the holodeck page keeps only the holodeck: no big table (its grid repeated the One-page table's rows)
+    hd = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
+    for tbl in re.findall(r"<table\b.*?</table>", hd, re.S):
+        n_rows = len(re.findall(r"<tr\b", tbl))
+        assert n_rows <= HOLODECK_MAX_TABLE_ROWS, f"holodeck/index.html has a table of {n_rows} rows (max {HOLODECK_MAX_TABLE_ROWS})"
+
+
 def check_book_chapters_nav(site_dir: str) -> None:
     """Every book chapter page (site/book/*.html) carries Read's second bar (Book marked aria-current='page') and no breadcrumb."""
     from check_site_nav import check_page
@@ -1848,6 +1911,7 @@ def main() -> int:
     check_book_chapters_nav(site_dir)
     check_nav(site_dir)
     check_section_count_word()
+    check_tools_section(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)
     check_claim_pages_and_marks(site_dir)

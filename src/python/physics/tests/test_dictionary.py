@@ -853,6 +853,33 @@ def test_the_composite_proton_carries_pdgs_numbers() -> None:
         assert invariants.is_colourless(qs)
 
 
+# ================================================================ the solid's layer (Tom, 16 Dec: a gap a report names
+# becomes targets and names: run 2749 found no ions, no phonons, no cutoff of the package's own)
+
+_SOLID = {
+    "ion": "an atom's nucleus with its closed core, the solid's heavy body (Kittel ISSP ch. 1)",
+    "crystal": "ions at the points of a lattice (Kittel ch. 1; Bravais)",
+    "conduction electron": "the electrons the ions do not hold: the metal's electron gas (Kittel ch. 6)",
+    "phonon": "a quantum of the ions' vibration, acoustic and optical branches (Kittel ch. 4-5)",
+    "plasmon": "a quantum of the electron gas's density oscillation (Kittel ch. 14)",
+    "cooper pair": "two conduction electrons bound through the ions, spin singlet, charge 2e (Cooper 1956)",
+    "superconductor": "a metal whose Cooper pairs condense below T_c (Kittel ch. 10)",
+}
+
+
+def _solid_missing() -> list[str]:
+    return [w for w in _SOLID if not _has(w)]
+
+
+@expected_failure(lambda: "the solid's names are not in the dictionary: " + ", ".join(_solid_missing()))
+def test_entry_the_solids_layer() -> None:
+    """The dictionary names the solid's objects on the structure's own (a layer above the atoms): """ + \
+        "; ".join(f"{k}: {v}" for k, v in _SOLID.items()) + """. Each name sits on what the package computes: the ion on
+    the atom's nucleus and closed shells (atoms), the phonon on the ions' vibration, the Cooper pair on
+    thermo.superconductivity's pair of the sixteen's two fermion modes."""
+    assert not _solid_missing()
+
+
 def main() -> int:
     return run_module(globals())
 

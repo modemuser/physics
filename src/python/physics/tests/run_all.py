@@ -37,6 +37,8 @@ from .quantum import test_born, test_exchange, test_fermions, test_gravity_entan
 from .spacetime import test_cosmology, test_evaporation, test_jacobson, test_cosmos, test_modem_links, test_durations, test_gravity, test_higher, test_horizons, test_kinematics, test_stretch, test_ways, test_two_bodies
 from .thermo import test_boltzmann, test_entropy, test_modem_information, test_information, test_kinematics_stat, test_surface_bits, test_temperature
 from .thermo import test_superconductivity
+from .thermo import test_ions_and_phonons
+from .spacetime import test_dark_energy
 
 from .atoms import test_transitions
 from .e8 import test_phase_reach
@@ -95,6 +97,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem/fluid", test_fluid),
     ("modem/meeting fluid", test_meeting_fluid),
     ("spacetime/walkers fluid", test_walkers_fluid),
+    ("thermo/ions and phonons", test_ions_and_phonons), ("spacetime/dark energy", test_dark_energy),
     ("e8/bulk boundary", test_bulk_boundary),
     ("e8/honeycomb in e10", test_honeycomb_in_e10),
     ("atoms/many electron", test_many_electron),

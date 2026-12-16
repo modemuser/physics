@@ -451,13 +451,12 @@ def check_claims_theme(site_dir: str) -> None:
         assert "cite-box" not in stub and len(stub) < 1000, old_id
 
 
-def check_no_github_in_the_bar() -> None:
-    """The top bar names only the site's own sections: no GitHub link there; the repository is linked from About and
-    the footer (rule 11, 16 Dec: "I still see the GitHub link")."""
-    from site_common import SITE_NAV_EXTERNAL, site_nav
-    assert SITE_NAV_EXTERNAL == (), f"the top bar leaves the site: {SITE_NAV_EXTERNAL}"
+def check_the_bar_links_the_source() -> None:
+    """The top bar links the source code on GitHub, visibly external (rule 11)."""
+    from site_common import REPO_URL, SITE_NAV_EXTERNAL, site_nav
+    assert SITE_NAV_EXTERNAL == (("repo", "GitHub", REPO_URL),), f"the top bar's link to the source: {SITE_NAV_EXTERNAL}"
     bar = site_nav("read")
-    assert "github.com" not in bar and "GitHub" not in bar, "the top bar carries a GitHub link"
+    assert REPO_URL in bar and "class='repo external'" in bar, "the top bar does not link the source code"
 
 
 def check_nav(site_dir: str) -> None:
@@ -1489,7 +1488,7 @@ def main() -> int:
     check_book_mobile_overflow(site_dir)
     check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)
-    check_no_github_in_the_bar()
+    check_the_bar_links_the_source()
     check_nav(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)

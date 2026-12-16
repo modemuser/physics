@@ -1,10 +1,14 @@
 """The hypercube page (tools/hypercube.py): the cube of physics drawn over the base units. The page opens on the
-bit frame, (T, L, M, bit), the base units since run 2769, drawn as a cube: Okun's cube of c, hbar, G over (T, L, M),
-with the bit a short line beside it on which no law leaves zero (Tom, 17 Dec: "the time, length, mass and bit
-hypercube is just a normal cube"). One switch of three shows it as the SI draws it, the tesseract over (T, L, M, Theta)
-with its triality, or folded onto the tick, c and hbar counts too (run 2777), every law at tick^a with the tree's
-generation (run 2778). The page is written into a temporary folder and its embedded data checked against the package
-(units, cube, tree, cheatsheet, views_sheet)."""
+bits tesseract over (T, L, M, bit), read as duration, length, mass and the bit, the base units since run 2769 (Tom, 17
+Dec: "I want the tesseract to be length, duration, mass, and bit"), drawn as the SI view's tesseract is: four axes, six
+rotation planes, the same 4-D perspective. The laws all sit at bit = 0 (k_B leaves every law, run 2769), a result shown
+inside it; entropy, information, temperature as an energy per bit sit off it. The yellow figure of the switches c, hbar,
+G, k_B (2^4 corners) is drawn inside it, the origin named as Okun names it. One switch of three shows the SI's tesseract
+over (T, L, M, Theta), unchanged, or the ladder from the tick (Tom: "how we can get from just ticks to bits, and then to
+length, which is a tick as well, and to mass"): tick, bit, length, mass, lit up as points of the same tesseract, each
+with its formula, its generation in the tree of the tick and the bit (run 2778) and its value from the package. The
+page is written into a temporary folder and its embedded data checked against the package (units, cube, tree, si,
+cheatsheet, views_sheet, mass_scale)."""
 from __future__ import annotations
 
 import importlib.util
@@ -56,71 +60,79 @@ def _caption(html: str, view: str) -> str:
     return re.sub(r"<[^>]+>", "", m.group(1))
 
 
-# ---- the bit frame: the base units (T, L, M, bit), the page's first view ----
+# ---- the bits tesseract: the base units (T, L, M, bit), the page's first view ----
 
-def test_the_page_opens_on_the_bit_frame_with_one_switch_of_three_views() -> None:
-    """Target (Tom, 16 Dec: "rewriting our base units into bits ... so I can see the new hypercube"; 17 Dec: the tree
-    "shows it's up to 4-dimensional"): the page opens on the base units (T, L, M, bit); one radio group of three shows
-    it as the SI draws it, over (T, L, M, Theta), or folded onto the tick."""
+AXIS_WORDS = ["duration", "length", "mass", "bit"]               # over si.AXES = (T, L, M, bit)
+SWITCHES = ("c", "hbar", "G", "k_B")
+
+
+def _over_axes(q: str) -> tuple[int, int, int, int]:
+    """a quantity of cube.QUANTITIES, over cube.UNITS (M, L, T, bit), as a vector over si.AXES (T, L, M, bit)"""
+    v = dict(zip(cube.UNITS, cube.QUANTITIES[q]))
+    return tuple(v[a] for a in si.AXES)
+
+
+def _visible_text(html: str) -> str:
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", body)
+
+
+def test_the_page_opens_on_the_bits_tesseract_with_one_switch_of_three_views() -> None:
+    """Target (Tom, 17 Dec: "I want the tesseract to be length, duration, mass, and bit ... and maybe on the same page
+    ... how we can get from just ticks to bits"): the page opens on the tesseract over (T, L, M, bit), its axes read
+    duration, length, mass and bit; one radio group of three shows the SI's tesseract over (T, L, M, Theta) or the
+    ladder from the tick (anchor #tick)."""
     html, d = _page()
-    assert d["open"] == "bits" and set(d["views"]) == {"bits", "SI", "tick"}
-    assert d["views"]["bits"]["axes"] == ["T", "L", "M", "bit"] and d["views"]["SI"]["axes"] == ["T", "L", "M", "Θ"]
-    assert d["views"]["tick"]["axes"] == ["tick"]
-    assert 'let view = "bits"' in html
+    assert d["open"] == "bits" and list(d["views"]) == ["bits", "SI", "tick"]
+    assert d["views"]["bits"]["axes"] == AXIS_WORDS and d["views"]["bits"]["sym"] == list(si.AXES)
+    assert d["views"]["SI"]["axes"] == ["T", "L", "M", "Θ"]
+    assert 'let view = "bits"' in html and 'location.hash === "#tick"' in html
     assert html.count('name="frame"') == 3                       # one switch: three choices, nothing more
     for key in ("hc.view_bits", "hc.view_si", "hc.view_tick"):
         assert _sw(key) in html, key
+    assert _sw("hc.view_bits") == "length, duration, mass and the bit" and _sw("hc.view_tick") == "from the tick"
 
 
-def test_the_bit_view_is_a_cube_with_the_bit_a_line_beside_it() -> None:
-    """Target (Tom, 17 Dec: "the time, length, mass and bit hypercube is just a normal cube. It's a flat hypercube in a
-    way"): over the bit the lattice is D3 + Z (run 2769), so the bit view is drawn in three dimensions, (T, L, M), with
-    the three rotation planes TL, TM, LM and no plane into the bit; the bit is a short axis beside the cube, and every
-    law's bit coordinate is zero. The SI's view stays the tesseract, with all six planes."""
-    _, d = _page()
+def test_the_bits_view_is_a_tesseract_drawn_as_the_sis() -> None:
+    """Target (Tom, 17 Dec: "the tesseract to be length, duration, mass, and bit"): four dimensions, the six rotation
+    planes of the SI's view, the same 4-D perspective slider. The tesseract [-1, 1]^4 over (T, L, M, bit): 16 corners
+    (+-1)^4 in two classes by the number of minus signs, 32 edges, 32 edge midpoints; the bit = 0 slice is the cube
+    [-1, 1]^3 over (T, L, M) whose corners are D3's dual doubled (si.dual_shortest)."""
+    html, d = _page()
     b, s = d["views"]["bits"], d["views"]["SI"]
-    assert b["dims"] == 3 and len(b["planes"]) == 3
-    assert ["".join(b["axes"][i] for i in pl) for pl in b["planes"]] == ["TL", "TM", "LM"]
-    assert s["dims"] == 4 and len(s["planes"]) == 6
-    assert all(p["v"][3] == 0 for p in b["points"] if p["laws"])
-    assert {law for p in b["points"] for law in p["laws"]} == set(cube.LAWS)
-    assert b["bit_axis"] == _sw("hc.bit_axis") == "the bit: no law off zero"
-    assert {tuple(p["v"]) for p in b["points"] if p["v"][3]} == {(0, 0, 0, 1), (0, 0, 0, -1)}   # only k_B and 1/k_B
+    assert b["dims"] == s["dims"] == 4 and b["planes"] == s["planes"] and len(b["planes"]) == 6
+    assert 'id="p4"' in html and "V.dims !== 4" in html
+    even, odd = _at(b, "corner-even"), _at(b, "corner-odd")
+    assert set(even) | set(odd) == set(product((-1, 1), repeat=4)) and len(even) == len(odd) == 8
+    assert all(sum(x < 0 for x in v) % 2 == 0 for v in even)
+    pts = b["points"]
+    assert len(b["edges"]) == 32 and all(sum(x != y for x, y in zip(pts[i]["v"], pts[j]["v"])) == 1 for i, j in b["edges"])
+    mids = {tuple((x + y) // 2 for x, y in zip(pts[i]["v"], pts[j]["v"])) for i, j in b["edges"]}
+    assert set(_at(b, "mid")) == mids and len(mids) == 32
+    dual = {tuple(int(2 * x) for x in v) for v in si.dual_shortest(si.AXES)}
+    assert {v for v in mids if v[3] == 0} == dual                 # the slice bit = 0: the cube of D3's dual, doubled
 
 
-def test_the_bit_frames_points_are_the_packages() -> None:
-    """Over the bit the lattice is D3 + Z (units.lattice_roots: 12 roots). Its dual's shortest vectors are the eight
-    corners (+-1/2)^3 over (T, L, M) (units.dual_shortest), drawn doubled: the cube [-1, 1]^3 with T, L, M, whose twelve
-    edges have the twelve roots at their midpoints. The axes T, L, M are in the dual only and are drawn doubled, as in
-    the SI's frame; the bit's axis is in the lattice (units.in_lattice): k_B at +-e_bit, length one, not doubled."""
+def test_the_bits_views_axes_roots_and_bit_are_the_packages() -> None:
+    """Over (T, L, M, bit) the constants span D3 + Z (si.lattice_roots: twelve roots at the tesseract's square faces,
+    bit = 0). The axes T, L, M are in the dual only and drawn doubled at +-2 e_i, read +-duration, +-length, +-mass;
+    the bit's axis is in the lattice (si.in_lattice): k_B at +-e_bit, the centres of the two cells bit = +-1."""
     _, d = _page()
     b = d["views"]["bits"]
-    corners = {tuple(int(2 * x) for x in v) for v in si.dual_shortest(si.AXES)}
-    even, odd = _at(b, "corner-even"), _at(b, "corner-odd")
-    assert set(even) | set(odd) == corners and len(even) == len(odd) == 4
-    assert all(sum(x < 0 for x in v) % 2 == 0 for v in even)
     unit = lambda i, s: tuple(s * int(i == j) for j in range(4))
     ax = _at(b, "axis")
-    assert set(ax) == {tuple(2 * x for x in unit(i, s)) for i in range(4) for s in (1, -1)
-                       if not si.in_lattice(unit(i, s))}
-    assert {p["label"] for p in ax.values()} == {s + n for s in "+−" for n in "TLM"}
+    assert set(ax) == {tuple(2 * x for x in unit(i, s)) for i in range(3) for s in (1, -1)}
+    assert {p["label"] for p in ax.values()} == {s + n for s in "+−" for n in AXIS_WORDS[:3]}
     bit = _at(b, "bit")
     assert set(bit) == {unit(3, 1), unit(3, -1)} and all(si.in_lattice(v) for v in bit)
     assert bit[unit(3, 1)]["label"] == "k_B" and bit[unit(3, -1)]["label"] == "1/k_B"
     roots = _at(b, "root")
-    assert set(roots) == set(si.lattice_roots(si.AXES)) and len(roots) == 12
+    assert set(roots) == set(si.lattice_roots(si.AXES)) and len(roots) == 12 and all(v[3] == 0 for v in roots)
     pts = b["points"]
-    assert len(b["edges"]) == 12 and all(sum(x != y for x, y in zip(pts[i]["v"], pts[j]["v"])) == 1 for i, j in b["edges"])
-    mids = {tuple((x + y) // 2 for x, y in zip(pts[i]["v"], pts[j]["v"])) for i, j in b["edges"]}
-    assert mids == set(roots)                                     # the roots are the cube's edge midpoints
-    assert not _at(b, "mid") and "mid" not in b["layers"]
-    # the doubled axes over the cube's six faces: with the eight corners the fourteen vertices of a rhombic
-    # dodecahedron (D3's analogue of the 24-cell), 24 cap edges, its twelve faces centred on the roots
-    assert len(b["caps"]) == 24 and all(sum(x * y for x, y in zip(pts[a]["v"], pts[c]["v"])) == 2 for a, c in b["caps"])
-    assert set(b["layers"]) == {"corner-even", "corner-odd", "axis", "root", "laws", "between", "caps", "switch", "edges"}
+    assert len(b["caps"]) == 48 and all(sum(x * y for x, y in zip(pts[a]["v"], pts[c]["v"])) == 2 for a, c in b["caps"])
 
 
-def test_the_bit_frames_constants_sit_on_their_roots_and_the_bit_on_its_axis() -> None:
+def test_the_bits_views_constants_sit_on_their_roots_and_the_bit_on_its_axis() -> None:
     """c = L/T, hbar/c = L M, G/c^2 = L/M on roots (si.root), k_B = bit on the bit's axis, with their inverses; the axes
     turned into the standard view are the Planck units and the bit is k_B with no square root."""
     html, d = _page()
@@ -137,18 +149,17 @@ def test_the_bit_frames_constants_sit_on_their_roots_and_the_bit_on_its_axis() -
     assert b["planck"] == ["T = √(ħ G/c⁵)", "L = √(ħ G/c³)", "M = √(ħ c/G)", "bit = k_B"]
 
 
-def test_in_bits_every_law_sits_where_the_cube_puts_it() -> None:
+def test_in_bits_every_law_sits_at_bit_zero_where_the_cube_puts_it() -> None:
     """Target (run 2769, cube.in_bits): written in bits every law loses k_B and the cube folds onto its hbar-G face.
     Each law sits at (0, cube.over_axes(its group in bits)) with T = 0 and bit = 0, on the kind of place
     cube.place_on_axes(law, bits=True) names: the ideal gas, Boltzmann's factor and equipartition at the origin (pure
     counting); Stefan-Boltzmann, the thermal wavelength, Unruh, Wien, Planck's law and the Bekenstein bound on hbar's
     root; Hawking's temperature and the Bekenstein-Hawking entropy on the doubled mass axis; Jeans on G's root; only
-    Hawking's luminosity and lifetime in between; alpha stays on hbar's root."""
-    _, d = _page()
+    Hawking's luminosity and lifetime in between; alpha stays on hbar's root. The caption says the laws sit at bit = 0."""
+    html, d = _page()
     b = d["views"]["bits"]
     kind = {"root": "root", "doubled axis": "axis", "origin": "origin", "neither": "between"}
-    placed = {law for p in b["points"] for law in p["laws"]}
-    assert placed == set(cube.LAWS)
+    assert {law for p in b["points"] for law in p["laws"]} == set(cube.LAWS)
     for law in cube.LAWS:
         k = kind[cube.place_on_axes(law, "bit", bits=True)]
         for e, _, _ in cube.in_bits(law):
@@ -164,114 +175,150 @@ def test_in_bits_every_law_sits_where_the_cube_puts_it() -> None:
     assert {"Hawking temperature", "Bekenstein-Hawking", "Planck mass"} <= set(_at(b, "axis")[(0, 0, 2, 0)]["laws"])
     assert "Jeans" in _at(b, "root")[si.root("G")]["laws"]
     assert {law for p in _at(b, "between").values() for law in p["laws"]} == {"Hawking luminosity", "Hawking lifetime"}
+    assert "bit zero" in _sw("hc.cap_bits") and _sw("hc.cap_bits").replace("k_B", "kB") in _caption(html, "bits")
+    # the slice bit = 0 is drawn: the twelve edges of the cube over (T, L, M) through the tesseract's edge midpoints
+    sl = b["slice"]
+    assert len(sl) == 12 and all(pts[i]["v"][3] == 0 == pts[j]["v"][3] for i, j in sl for pts in [b["points"]])
+    assert b["slice_label"] == _sw("hc.slice") == "bit zero, where every law sits"
 
 
-def test_the_page_states_every_move_from_the_sis_frame_to_bits() -> None:
-    """For every law whose corner changes when written in bits (cube.corner(law) against cube.corner(law, bits=True)),
-    the page states where it was in the SI's frame and where it is in bits, with its power of ln 2 (k_B^n ->
-    (ln 2)^-n); the laws with no k_B do not move."""
+def test_the_quantities_with_a_bit_sit_off_bit_zero() -> None:
+    """Target (run 2769, cube.QUANTITIES over (M, L, T, bit)): every quantity sits at its exponent vector. Entropy and
+    information sit at k_B's place, +e_bit (Boltzmann's S = k_B ln W, Bekenstein-Hawking's S in bits); temperature, an
+    energy per bit (Landauer's eps = k_B T ln 2), at M L^2 T^-2 bit^-1 = cube.KELVIN. These, and only quantities with a
+    bit exponent, sit off bit = 0, where no law sits; the caption names Landauer and Bekenstein-Hawking."""
     html, d = _page()
-    moved = {n for n in cube.LAWS if cube.corner(n) != cube.corner(n, bits=True)}
-    assert {m["law"] for m in d["moves"]} == moved and len(moved) == 12
-    sym = {"hbar": "ħ", "G": "G", "k_B": "k_B"}
-    name = lambda s: " ".join(sym[a] for a, x in zip(cube.AXES, s) if x) or "1"
-    for m in d["moves"]:
-        n = m["law"]
-        assert m["si"]["corner"] == name(cube.corner(n)) and m["bits"]["corner"] == name(cube.corner(n, bits=True))
-        assert m["si"]["place"] == cube.place_on_axes(n, "SI") and m["bits"]["place"] == cube.place_on_axes(n, "bit", bits=True)
-        assert m["ln2"] == [g for _, _, g in cube.in_bits(n)]
-    by = {m["law"]: m for m in d["moves"]}
-    assert by["Hawking temperature"]["si"]["corner"] == "ħ G k_B" and by["Hawking temperature"]["bits"]["corner"] == "ħ G"
-    assert by["Stefan-Boltzmann"]["si"]["place"] == "neither" and by["Stefan-Boltzmann"]["bits"]["place"] == "root"
-    assert by["ideal gas"]["bits"]["place"] == "origin" and by["Jeans"]["bits"]["corner"] == "G"
-    table = html[html.index('<table id="moves"'):]
-    table = table[:table.index("</table>")]
-    assert table.count("<tr") == len(moved) + 1
-    for n in moved:
-        assert d["law_display"].get(n, n).replace("-", "–") in table, n
+    b = d["views"]["bits"]
+    where = {q: tuple(p["v"]) for p in b["points"] for q in p.get("quantities", [])}
+    assert set(where) == set(cube.QUANTITIES)
+    assert all(where[q] == _over_axes(q) for q in cube.QUANTITIES)
+    off = {q for q, v in where.items() if v[3]}
+    assert off == {q for q in cube.QUANTITIES if cube.QUANTITIES[q][3]}
+    assert {"entropy", "information", "temperature", "energy per bit"} <= off
+    assert where["entropy"] == where["information"] == si.root("k_B") == (0, 0, 0, 1)
+    assert where["temperature"] == where["energy per bit"] == (-2, 2, 1, -1)
+    assert not any(p["laws"] for p in b["points"] if p["v"][3])
+    cap = _caption(html, "bits")
+    assert "Landauer" in cap and "Bekenstein–Hawking" in cap and "information" in cap
 
 
-def test_the_bit_views_cube_of_switches_is_okuns() -> None:
-    """Target (Okun 1991; the views sheet, views_sheet.OKUN): with k_B a count, the cube of switches is Okun's cube of
-    c, hbar, G again. Its eight corners are the images of {0, 1}^3 under the three roots c, hbar/c, G/c^2 of D3 over
-    (T, L, M) (si.root), bit zero, each named as Okun names it; twelve edges, each switching one constant on; the Gram
-    matrix of the three roots is stated on the page."""
+def test_the_yellow_figure_is_drawn_inside_the_bits_tesseract() -> None:
+    """Target (Okun 1991; views_sheet.OKUN; the SI view's figure of switches): the switches c, hbar, G, k_B, each on or
+    off: the 2^4 corners are the images of {0, 1}^4 under the four vectors c, hbar/c, G/c^2, k_B (si.root), the c-free
+    ones at (0, cube.over_axes(switches, "bit")) as the SI view's figure is at (0, cube.over_axes(switches, "SI")); 32
+    edges each switching one constant on. With k_B off, each corner is named as Okun names it; the origin's label is
+    its name, Okun's Newtonian mechanics; with k_B on, the views sheet's names. The Gram matrix is on the page."""
     html, d = _page()
     b = d["views"]["bits"]
     sw = [p for p in b["points"] if p["kind"] == "switch"]
-    names = ("c", "hbar", "G")
-    assert len(sw) == 8 and {tuple(p["s"]) for p in sw} == set(product((0, 1), repeat=3))
+    assert len(sw) == 16 and {tuple(p["s"]) for p in sw} == set(product((0, 1), repeat=4))
+    names = {c.u: c.names for c in views_sheet.corners()}
     for p in sw:
-        v = tuple(sum(x * si.root(n)[i] for x, n in zip(p["s"], names)) for i in range(3))
-        assert tuple(p["v"]) == v + (0,), p
-        assert p["word"] == views_sheet.OKUN[tuple(x - 1 for x in p["s"]) + (-1,)]
-        assert p["key"] == " ".join(n for x, n in zip(p["s"], names) if x)
-    assert len(b["switch_edges"]) == 12
+        s = tuple(p["s"])
+        v = tuple(sum(x * si.root(n)[i] for x, n in zip(s, SWITCHES)) for i in range(4))
+        assert tuple(p["v"]) == v, p
+        c = si.root("c")
+        assert tuple(p["v"]) == tuple(s[0] * c[i] + w for i, w in enumerate((0,) + tuple(cube.over_axes(s[1:], "bit"))))
+        u = tuple(x - 1 for x in s)
+        assert p["word"] == (views_sheet.OKUN[u] if not s[3] else " / ".join(names[u]))
+        assert p["key"] == " ".join(n for x, n in zip(s, SWITCHES) if x)
+    origin = next(p for p in sw if not any(p["s"]))
+    assert origin["label"] == views_sheet.OKUN[(-1, -1, -1, -1)] == "NM, Newtonian mechanics"
+    assert len(b["switch_edges"]) == 32
     pts = b["points"]
     assert all(sum(x != y for x, y in zip(pts[i]["s"], pts[j]["s"])) == 1 for i, j in b["switch_edges"])
-    g = [[sum(x * y for x, y in zip(si.root(m)[:3], si.root(n)[:3])) for n in names] for m in names]
-    assert b["gram"] == g == [[2, 1, 1], [1, 2, 0], [1, 0, 2]]
+    g = [[sum(x * y for x, y in zip(si.root(m), si.root(n))) for n in SWITCHES] for m in SWITCHES]
+    assert b["gram"] == g == [[2, 1, 1, 0], [1, 2, 0, 0], [1, 0, 2, 0], [0, 0, 0, 1]]
     assert "Okun" in _caption(html, "bits")
 
 
+def test_no_label_reads_none() -> None:
+    """Target (Tom, 17 Dec: "The center is now called none"): no corner, point or table cell on the page reads
+    "none"; the origin of the switches carries its physical name."""
+    html, d = _page()
+    for name, v in d["views"].items():
+        assert not [p for p in v["points"] if p.get("label", "").strip().lower() == "none"], name
+    assert not re.search(r"\bnone\b", _visible_text(html), re.I)
+
+
 def test_the_bit_frame_speaks_of_the_bit_and_energy_per_bit() -> None:
-    """Words: the base unit is the bit, and a temperature an energy per bit, eps = k_B T ln 2; the bit frame's title
-    names time, length, mass and the bit, not temperature; the sheets' words for the page name the bit."""
+    """Words: the base unit is the bit, and a temperature an energy per bit, eps = k_B T ln 2; the bits view's title
+    names length, duration, mass and the bit, not temperature; the sheets' words for the page name the bit."""
     html, _ = _page()
     cap = _caption(html, "bits")
     assert "the bit" in cap and "energy per bit" in cap and "D3" in cap.replace("<sub>", "").replace("₃", "3")
     title = re.search(r'<h1 data-view="bits"[^>]*>(.*?)</h1>', html, re.S).group(1)
-    assert "the bit" in title and "temperature" not in title
+    assert "length, duration, mass and the bit" in title and "temperature" not in title and "tesseract" in title
     si_title = re.search(r'<h1 data-view="SI"[^>]*>(.*?)</h1>', html, re.S).group(1)
     assert "as the SI draws it" in si_title and "temperature" in si_title
     for key in ("sh.ts_cube", "sh.cube_desc"):
         assert "bit" in _sw(key), key
-    assert _sw("hc.cap_bits") == ("the cube of physics again: with the bit for temperature, k_B is a count and the "
-                                  "fourth dimension goes")
-    assert _sw("hc.cap_bits").replace("k_B", "kB") in cap
 
 
-# ---- folded onto the tick: c and hbar counts too (run 2777) ----
+# ---- from the tick: the ladder tick, bit, length, mass through the bits tesseract ----
 
-def test_folded_onto_the_tick_every_law_sits_at_its_power_of_the_tick() -> None:
-    """Target (run 2777, cube.law_over_tick_and_bit; run 2778, tree.tick_and_bit_tree): with c and hbar counts as well
-    as k_B, the cube folds onto the tick's line. Each law sits at tick^a for every group of it, read in bits; every a is
-    even, a in {-4, -2, 0, 2, 4}, the tree's generations up to tick^(+-4); each place is marked with the generation
-    of the tree's node tick^a bit^0."""
-    _, d = _page()
-    t = d["views"]["tick"]
-    assert t["dims"] == 1 and t["planes"] == []
-    at = {p["v"][0]: p for p in t["points"]}
-    assert all(len(p["v"]) == 1 and p["kind"] == "tick" for p in t["points"])
-    for law in cube.LAWS:
-        want = {c[0] for c in cube.law_over_tick_and_bit(law, bits=True)}
-        assert {a for a, p in at.items() if law in p["laws"]} == want, law
-    occupied = {a for a, p in at.items() if p["laws"]}
-    assert occupied == {-4, -2, 0, 2, 4}
-    assert set(at) == set(range(min(occupied), max(occupied) + 1))
-    gen = {n.cell: n.generation for n in tree.tick_and_bit_tree(t["depth"])}
-    assert all(c in gen for c in ((a, 0) for a in at))
-    assert all(at[a]["generation"] == gen[(a, 0)] for a in at)
-    assert {"Hawking luminosity"} == set(at[-4]["laws"]) and {"Hawking lifetime"} == set(at[4]["laws"])
+LADDER = ("tick", "bit", "length", "mass")
 
 
-def test_folded_onto_the_tick_gs_power_is_half_the_ticks() -> None:
-    """Target (run 2777, cube.over_the_constants): tick^a is the Planck unit with G to the power a/2, a half-integer
-    for an odd a (the one square root); every law's groups carry G to half their tick's power. The page states G's
-    power at every place and the caption says so."""
+def _gen(q: str) -> int:
+    t = {n.cell: n.generation for n in tree.tick_and_bit_tree(4)}
+    return t[cube.over_tick_and_bit(q)]
+
+
+def test_the_ladder_from_the_tick_has_four_steps_in_order() -> None:
+    """Target (Tom, 17 Dec: "how we can get from just ticks to bits, and then to length, which is a tick as well, and to
+    mass"): the third view is a ladder of four steps, tick, bit, length, mass, drawn on the bits tesseract's own points
+    (the same points lighting up): the tick at +e_T, the bit at +e_bit (k_B), the length c tick at +e_L, the mass at
+    +e_M; the tick's powers are the T axis."""
     html, d = _page()
-    for p in d["views"]["tick"]["points"]:
-        a = p["v"][0]
-        assert Fraction(p["G"]) == cube.over_the_constants((0, 0, a, 0)).get("G", 0) == Fraction(a, 2)
-        for law in p["laws"]:
-            for e in cube.in_bits(law):
-                g = cube.primitive(e[0])
-                if cube.over_the_tick(g) == a:
-                    assert Fraction(g[1]) == Fraction(a, 2), law
-    assert _sw("hc.cap_tick") == ("c and ħ as counts: everything is a whole power of the tick, and G's power is half "
-                                  "the tick's")
+    t, b = d["views"]["tick"], d["views"]["bits"]
+    assert [s["step"] for s in t["ladder"]] == list(LADDER)
+    assert t["points"] == b["points"] and t["dims"] == 4 and t["planes"] == b["planes"] and t["edges"] == b["edges"]
+    at = {s["step"]: tuple(s["v"]) for s in t["ladder"]}
+    assert at == {"tick": (1, 0, 0, 0), "bit": (0, 0, 0, 1), "length": (0, 1, 0, 0), "mass": (0, 0, 1, 0)}
+    assert all(tuple(s["v"]) == _over_axes(q) for s, q in zip(t["ladder"], ("time", "entropy", "length", "mass")))
+    assert [p["a"] for p in t["powers"]] == [-2, -1, 1, 2] and all(p["v"] == [p["a"], 0, 0, 0] for p in t["powers"])
     assert _sw("hc.cap_tick") in _caption(html, "tick")
+    for s in LADDER:
+        assert f'data-step="{s}"' in html, s
 
+
+def test_the_ladders_generations_are_the_trees() -> None:
+    """Target (run 2778, tree.tick_and_bit_tree): the tick is generation 0, the bit generation 1, the length c tick a
+    tick as well (generation 0, the tick's own cell), the mass tick^-1 generation 3; the bit's horizon area (c tick)^2
+    generation 2."""
+    _, d = _page()
+    steps = {s["step"]: s for s in d["views"]["tick"]["ladder"]}
+    for step, q in zip(LADDER, ("time", "entropy", "length", "mass")):
+        assert steps[step]["generation"] == _gen(q), step
+    assert [steps[s]["generation"] for s in LADDER] == [0, 1, 0, 3]
+    assert steps["bit"]["area_generation"] == _gen("area") == 2
+
+
+def test_the_ladders_numbers_are_the_packages() -> None:
+    """Targets (CODATA through physics.observer.si; cube.horizon_area_per_nat; mass_scale, run 2778): the tick
+    t_P = sqrt(hbar G/c^5) = si.tick_seconds(); the bit k_B ln 2 = si.in_si("bit") J/K, one bit of horizon 4 ln 2
+    (c tick)^2; the length c tick = si.in_si("L"); the mass m_P = sqrt(hbar c/G) = si.in_si("M"), and the proton's
+    m_p = m_P sqrt(alpha_G), alpha_G the machine's 2^-127 read by the proton, CODATA's m_p within the mass's share of
+    G's uncertainty."""
+    import math
+    from physics.data import codata
+    from physics.modem.modulation import mass_scale
+    from physics.tests.modem.modulation.test_mass_scale import _alpha_G_bare, _alpha_G_read, _sigma_mass
+    _, d = _page()
+    s = {x["step"]: x for x in d["views"]["tick"]["ladder"]}
+    assert s["tick"]["value"] == si.tick_seconds() and s["tick"]["unit"] == "s"
+    assert s["bit"]["value"] == si.in_si("bit") and s["bit"]["unit"] == "J/K"
+    assert s["bit"]["area_ticks"] == float(cube.horizon_area_per_nat()) * math.log(2)
+    assert s["bit"]["area_m2"] == s["bit"]["area_ticks"] * si.in_si("L") ** 2
+    assert s["length"]["value"] == si.in_si("L") and s["length"]["unit"] == "m"
+    assert abs(s["length"]["value"] / (si.value("c") * si.tick_seconds()) - 1) < 1e-15
+    assert s["mass"]["value"] == si.in_si("M") and s["mass"]["unit"] == "kg"
+    assert s["mass"]["proton"] == si.in_si("M") * mass_scale.body_over_planck(_alpha_G_read())
+    assert s["mass"]["proton_bare"] == si.in_si("M") * mass_scale.body_over_planck(_alpha_G_bare())
+    assert abs(s["mass"]["proton"] / codata.value("proton mass")[0] - 1) < _sigma_mass()
+    assert [x["formula"] for x in d["views"]["tick"]["ladder"]] == [
+        "t_P = √(ħG/c⁵)", "k_B ln 2; one bit of horizon = 4 ln 2 (c·tick)²", "c·tick", "m_P = √(ħc/G); m_p = m_P √α_G"]
 
 # ---- the SI's frame: the tesseract as the SI draws it ----
 

@@ -282,8 +282,8 @@ QUANTITIES: dict[str, tuple[int, int, int, int]] = {
     "area": (0, 2, 0, 0), "time squared": (0, 0, 2, 0),
     "force": (1, 1, -2, 0), "power": (1, 2, -3, 0), "curvature": (0, -2, 0, 0), "mass squared": (2, 0, 0, 0),
     "volume": (0, 3, 0, 0), "energy density": (1, -1, -2, 0),
-    "entropy": (0, 0, 0, 1), "heat capacity": (0, 0, 0, 1),
-    "temperature": KELVIN, "inverse temperature": tuple(-x for x in KELVIN),
+    "entropy": (0, 0, 0, 1), "information": (0, 0, 0, 1), "heat capacity": (0, 0, 0, 1),
+    "temperature": KELVIN, "energy per bit": KELVIN, "inverse temperature": tuple(-x for x in KELVIN),
     "entropy rate": (0, 0, -1, 1), "entropy flux": (0, -2, -1, 1), "entropy per energy": (-1, -2, 2, 1),
     "inverse entropy": (0, 0, 0, -1),
 }

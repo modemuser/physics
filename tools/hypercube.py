@@ -4,24 +4,26 @@
 
 write(path) produces one self-contained page (inline script and style, no network); build_site(site_dir) wraps it
 with the site navigation bar and theme toggle into <site_dir>/hypercube/index.html. The page has three views, one
-radio group between them, and every coordinate comes from the package (physics.math.units through physics.observer.si,
-physics.math.cube, physics.math.tree):
-  * "bits", the page's first view: the base units (T, L, M, bit) (run 2769), drawn as a cube (Tom, 17 Dec: "the time,
-    length, mass and bit hypercube is just a normal cube"). The constants span D3 + Z: twelve roots (si.lattice_roots),
-    the bit's axis in the lattice itself (si.in_lattice: k_B, length one), the dual's shortest vectors the eight
-    corners (+-1/2)^3 over (T, L, M) (si.dual_shortest), drawn doubled as the cube [-1, 1]^3 whose edge midpoints are
-    the roots; laws at cube.in_bits, where k_B has left every law. Three rotation planes, TL, TM, LM; the bit is a
-    short axis beside the cube, k_B at its ends, no law off zero. The cube of switches is Okun's, c, hbar, G, the image
-    of {0, 1}^3 under their roots, named by views_sheet.OKUN;
+radio group between them, and every coordinate and number comes from the package (physics.math.units through
+physics.observer.si, physics.math.cube, physics.math.tree, physics.modem.modulation.mass_scale):
+  * "bits", the page's first view: the tesseract over the base units (T, L, M, bit) (run 2769), read as duration,
+    length, mass and the bit (Tom, 17 Dec: "I want the tesseract to be length, duration, mass, and bit"), drawn as the
+    SI's: four axes, six rotation planes, the 4-D perspective. The tesseract [-1, 1]^4: its bit = 0 slice is the cube
+    whose corners are D3's dual doubled (si.dual_shortest) and whose edge midpoints are D3's twelve roots
+    (si.lattice_roots); the axes T, L, M doubled at +-2 e_i; the bit's axis is in the lattice (si.in_lattice), k_B at
+    +-e_bit, the centres of the cells bit = +-1. Every law sits at bit = 0 (cube.in_bits: k_B leaves every law), a
+    result shown inside it; every quantity of cube.QUANTITIES sits at its exponent vector, those with a bit (entropy,
+    information, temperature as an energy per bit) off bit = 0. The yellow figure is the switches c, hbar, G, k_B, each
+    on or off: 2^4 corners, the images of {0, 1}^4 under their vectors (si.root), the c-free ones at
+    (0, cube.over_axes(switches, "bit")), named by views_sheet.OKUN (k_B off) and views_sheet.corners() (k_B on);
   * "SI", as the SI draws it: (T, L, M, Theta), the kelvin a base unit. The constants span D4; the corners (+-1/2)^4,
     doubled, in two classes of triality, the axes doubled, the 24 roots at the tesseract's square faces; laws at
-    cube.LAWS with k_B. Six rotation planes;
-  * "tick", folded onto the tick: c and hbar counts too (run 2777), every law at tick^a for its groups
-    (cube.law_over_tick_and_bit), G's power a/2 (cube.over_the_constants), each place marked with the generation of the
-    tree's node tick^a bit^0 (tree.tick_and_bit_tree, run 2778).
-In the first two, the axes not in the lattice are drawn doubled at +-2 e_i, the apexes of caps over the cells (in bits a rhombic
-dodecahedron, in the SI's frame a 24-cell); the SI's cube of switches hbar, G, k_B sits at cube.over_axes.
-The page states each law that moves between the two: its corner and place in the SI's frame and in bits.
+    cube.LAWS with k_B. Six rotation planes; its cube of switches hbar, G, k_B at cube.over_axes;
+  * "tick", the ladder from the tick (anchor #tick): tick, bit, length, mass, lit up as points of the bits tesseract,
+    each with its formula, its generation in the tree of the tick and the bit (tree.tick_and_bit_tree, run 2778) and
+    its value in SI (si.tick_seconds, si.in_si; the proton through mass_scale, run 2778); the tick's powers are the T
+    axis.
+The page states each law that moves between the SI's frame and bits: its corner and place in each.
 
 The lift of a law: a group hbar^a G^b k_B^d of the cube (c = 1) is taken with the power of c that makes each constant
 a root or, over the bit, k_B its axis (si.C_POWER, si.SI_C_POWER). The constants' vectors have no T, so the group
@@ -33,6 +35,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import pathlib
 import re
 import sys
@@ -52,10 +55,10 @@ from site_words import sw, sw_html  # noqa: E402
 OUT = ROOT / "site" / "hypercube" / "index.html"
 FRAMES = {"bits": (si.AXES, "bit"), "SI": (si.SI_AXES, "SI")}     # view: (axes over units, frame of cube)
 VIEWS = ("bits", "SI", "tick")
-PLANES = {"bits": [[0, 1], [0, 2], [1, 2]],                         # the cube over (T, L, M): no plane into the bit
-          "SI": [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]}   # the tesseract
-OKUN_SWITCHES = ("c", "hbar", "G")
+PLANES = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]          # both tesseracts: six rotation planes
+SWITCHES = ("c", "hbar", "G", "k_B")                               # the bits view's yellow figure: 2^4 corners
 AXIS_SYMBOL = {"T": "T", "L": "L", "M": "M", "Theta": "Θ", "bit": "bit"}
+AXIS_WORD = {"T": "duration", "L": "length", "M": "mass", "bit": "bit"}
 CONST_SYMBOL = {"hbar": "ħ", "G": "G", "k_B": "k_B", "c": "c"}
 LAW_DISPLAY = {"Schroedinger": "Schrödinger", "Ampere": "Ampère", "alpha_G": "α_G"}
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -63,6 +66,7 @@ CHARGE_LAWS = ("Coulomb", "Ampere", "von Klitzing")
 PLACE_KIND = {"root": "root", "doubled axis": "axis", "origin": "origin", "neither": "between"}
 PLACE_WORD = {"root": "on a root", "doubled axis": "on a doubled axis", "origin": "at the origin",
               "neither": "off the lattice"}
+LADDER = (("tick", "time"), ("bit", "entropy"), ("length", "length"), ("mass", "mass"))   # step: its quantity
 
 
 def _pow(sym: str, k: int) -> str:
@@ -138,37 +142,48 @@ def _shape(v) -> str:
 
 
 def view(name: str) -> dict:
-    """one view of the page: its points, edges, caps, cube of switches, equations and Planck units"""
+    """one view of the page: its points, edges, caps, figure of switches, equations and Planck units"""
     axes, frame = FRAMES[name]
+    bits = name == "bits"
     sym = [AXIS_SYMBOL[a] for a in axes]
+    words = [AXIS_WORD[a] for a in axes] if bits else sym
     points: list[dict] = []
     index: dict[tuple, int] = {}
 
     def add(v, kind, **kw) -> dict:
         v = _ints(v)
         p = {"id": len(points), "kind": kind, "v": list(v), "units": units(v, axes), "product": monomial(v, axes),
-             "label": "", "names": [], "laws": []}
+             "label": "", "names": [], "laws": [], "quantities": []}
         p.update(kw)
         points.append(p)
         index[(kind, v)] = p["id"]
         return p
 
-    dual = "D4's dual" if name == "SI" else "D3's dual"
-    corners = [v for v in si.dual_shortest(axes) if sum(1 for x in v if x) > 1]
-    for cls in ("even", "odd"):
-        for h in sorted((v for v in corners if (sum(1 for x in v if x < 0) % 2 == 0) == (cls == "even")), reverse=True):
-            note = f" ({cls} class of triality)" if name == "SI" else f" ({cls} number of minus signs)"
-            add([2 * x for x in h], "corner-" + cls, names=[f"corner of {dual}'s shortest vectors, doubled{note}"])
+    if bits:                                           # the tesseract [-1, 1]^4 over (T, L, M, bit)
+        corners = [h for h in product((1, -1), repeat=4)]
+        dual = {tuple(int(2 * x) for x in v) for v in si.dual_shortest(axes)}
+        assert {h[:3] + (0,) for h in corners} == dual  # its bit = 0 slice: the cube of D3's dual, doubled
+        for cls in ("even", "odd"):
+            for h in (h for h in corners if (sum(x < 0 for x in h) % 2 == 0) == (cls == "even")):
+                add(h, "corner-" + cls, names=[f"corner of the tesseract [−1, 1]⁴ ({cls} number of minus signs), "
+                                               f"over a corner of D3's dual doubled, at bit {'+' if h[3] > 0 else '−'}1"])
+    else:
+        corners = [v for v in si.dual_shortest(axes) if sum(1 for x in v if x) > 1]
+        for cls in ("even", "odd"):
+            for h in sorted((v for v in corners if (sum(1 for x in v if x < 0) % 2 == 0) == (cls == "even")),
+                            reverse=True):
+                add([2 * x for x in h], "corner-" + cls,
+                    names=[f"corner of D4's dual's shortest vectors, doubled ({cls} class of triality)"])
     for i, s in product(range(4), (1, -1)):
         u = tuple(s * int(i == j) for j in range(4))
         sign = "+" if s > 0 else "−"
         if si.in_lattice(u, axes):                         # the bit: an axis of the lattice itself, not doubled
             add(u, "bit", label=monomial(u, axes), constant=True,
                 names=[f"the axis {sign}{sym[i]} is in the lattice: {sym[i]} = {monomial(u, axes)}, length one, "
-                       "no square root"])
+                       "no square root; the centre of the tesseract's cell bit = " + sign + "1"])
             continue
         planck = monomial(u, axes)
-        add([2 * x for x in u], "axis", label=sign + sym[i],
+        add([2 * x for x in u], "axis", label=sign + words[i],
             names=[f"axis {sign}{sym[i]}, doubled; the axis itself, {sign}{sym[i]} = {planck}, is in the dual only"])
     constants = {}
     for n in si.CONSTANTS:
@@ -215,14 +230,27 @@ def view(name: str) -> dict:
     ph["names"].append("e²/ε₀ sits here too (charge squared, with its power of c): e²/(4π ε₀) = α ħ c")
     assert all(law in ph["laws"] for law in CHARGE_LAWS)
 
-    if name == "bits":                                 # Okun's cube of c, hbar, G: k_B is a count
-        for s in product((0, 1), repeat=3):
-            v = tuple(sum(x * si.root(n, axes)[i] for x, n in zip(s, OKUN_SWITCHES)) for i in range(4))
-            assert v[3] == 0
-            word = views_sheet.OKUN[tuple(x - 1 for x in s) + (-1,)]
-            label = " ".join(CONST_SYMBOL[n] for x, n in zip(s, OKUN_SWITCHES) if x) or "none"
-            add(v, "switch", label=label, key=" ".join(n for x, n in zip(s, OKUN_SWITCHES) if x), word=word,
-                s=list(s), names=[f"corner of Okun's cube: {word}", "the image of the switches c, ħ/c, G/c² (roots)"])
+    if bits:                                           # the quantities at their exponent vectors over (T, L, M, bit)
+        at = {}
+        for p in points:
+            at.setdefault(tuple(p["v"]), p)
+        for q, e in cube.QUANTITIES.items():
+            v = tuple(dict(zip(cube.UNITS, e))[a] for a in axes)
+            p = at.get(v) or add(v, "quantity", names=[])
+            at[v] = p
+            p["quantities"].append(q)
+        # the yellow figure: c, hbar, G, k_B switched on or off, the image of {0, 1}^4 under their vectors
+        named = {c.u: c.names for c in views_sheet.corners()}
+        for s in product((0, 1), repeat=4):
+            v = tuple(sum(x * si.root(n, axes)[i] for x, n in zip(s, SWITCHES)) for i in range(4))
+            c = si.root("c", axes)
+            assert v == tuple(s[0] * c[i] + w for i, w in enumerate((0,) + tuple(cube.over_axes(s[1:], frame))))
+            u = tuple(x - 1 for x in s)
+            word = views_sheet.OKUN[u] if not s[3] else " / ".join(named[u])
+            label = " ".join(CONST_SYMBOL[n] for x, n in zip(s, SWITCHES) if x) or word
+            add(v, "switch", label=label, key=" ".join(n for x, n in zip(s, SWITCHES) if x), word=word, s=list(s),
+                names=[f"corner of the cube of physics: {word}" if word else "corner of the cube of physics",
+                       "the image of the switches c, ħ/c, G/c², k_B"])
     else:
         for key, (word, _tex) in cheatsheet.CUBE_CORNERS.items():
             switched = set(key.split()) - {"c"}
@@ -237,73 +265,81 @@ def view(name: str) -> dict:
 
     equations = [f"{monomial(si.root(n, axes), axes)} = {units(si.root(n, axes), axes)}" for n in si.CONSTANTS]
     planck = [f"{AXIS_SYMBOL[n]} = {monomial([int(n == m) for m in axes], axes)}" for n in axes]
-    cells = "rhombic dodecahedron caps" if name == "bits" else "24-cell caps"
     layers = {"corner-even": "corners, even class", "corner-odd": "corners, odd class", "axis": "axes (doubled)",
               "root": "constants", "laws": "laws", "between": "in-between laws", "mid": "edge midpoints",
-              "caps": cells, "switch": "cube of switches" if name == "SI" else "Okun's cube",
-              "edges": "tesseract edges" if name == "SI" else "cube edges"}
-    if not any(p["kind"] == "mid" for p in points):
-        del layers["mid"]
+              "caps": "caps" if bits else "24-cell caps", "switch": "cube of physics" if bits else "cube of switches",
+              "edges": "tesseract edges"}
+    if bits:
+        layers["quantities"] = "quantities"
     counts = {k: sum(p["kind"] == k for p in points) for k in
-              ("corner-even", "corner-odd", "axis", "bit", "root", "mid", "origin", "between", "switch")}
-    out = {"frame": name, "axes": sym, "dims": len(axes) - (name == "bits"), "planes": PLANES[name],
+              ("corner-even", "corner-odd", "axis", "bit", "root", "mid", "origin", "between", "switch", "quantity")}
+    out = {"frame": name, "axes": words, "sym": sym, "dims": 4, "planes": PLANES,
            "points": points, "edges": edges, "caps": caps, "switch_edges": switch_edges,
            "equations": equations, "planck": planck, "between": between, "layers": layers, "counts": counts,
            "key": _key(name, counts)}
-    if name == "bits":
-        out["bit_axis"] = sw("hc.bit_axis")
-        out["gram"] = [[sum(x * y for x, y in zip(si.root(m, axes), si.root(n, axes))) for n in OKUN_SWITCHES]
-                       for m in OKUN_SWITCHES]
+    if bits:                                           # the slice bit = 0, where every law sits: the cube of D3's dual
+        mids = [p for p in points if p["kind"] == "mid" and p["v"][3] == 0]
+        out["slice"] = [[a["id"], b["id"]] for k, a in enumerate(mids) for b in mids[k + 1:]
+                        if sum(x != y for x, y in zip(a["v"], b["v"])) == 1]
+        out["slice_label"] = sw("hc.slice")
+        out["gram"] = [[sum(x * y for x, y in zip(si.root(m, axes), si.root(n, axes))) for n in SWITCHES]
+                       for m in SWITCHES]
     return out
 
 
-def _constants(e: dict[str, Fraction]) -> str:
-    """a product of powers of hbar, G, c, with a square root where the exponents are halves"""
-    if any(Fraction(x).denominator != 1 for x in e.values()):
-        return "√(" + _constants({n: 2 * x for n, x in e.items()}) + ")"
-    order = ("hbar", "G", "k_B", "c")
-    num = [_pow(CONST_SYMBOL[n], int(e[n])) for n in order if e.get(n, 0) > 0]
-    den = [_pow(CONST_SYMBOL[n], -int(e[n])) for n in order if e.get(n, 0) < 0]
-    return _ratio(num, den)
-
-
-def _sup(base: str, x: Fraction) -> str:
+def _sup(base: str, x) -> str:
     """base^{x} for the canvas and the tooltips, the minus as a minus sign"""
     return f"{base}^{{{str(x).replace('-', '−')}}}"
 
 
-def tick_view() -> dict:
-    """folded onto the tick (run 2777): c, hbar and k_B counts, every law at tick^a for each of its groups read in bits
-    (cube.law_over_tick_and_bit), G's power at tick^a from cube.over_the_constants, each place marked with the
-    generation of the tree's node tick^a bit^0 (tree.tick_and_bit_tree, run 2778), the tree grown until it holds
-    every place"""
-    places: dict[int, list[str]] = {}
-    for law in cube.LAWS:
-        for a in sorted({c[0] for c in cube.law_over_tick_and_bit(law, bits=True)}):
-            places.setdefault(a, []).append(law)
-    span = range(min(places), max(places) + 1)
-    depth = 1
-    while not all((a, 0) in (gen := {n.cell: n.generation for n in tree.tick_and_bit_tree(depth)}) for a in span):
-        depth += 1
-    points = []
-    for a in span:
-        e = cube.over_the_constants((0, 0, a, 0))                       # tick^a = time^a over the constants
-        g = e.get("G", Fraction(0))
-        qs = [q for q in cube.QUANTITIES if cube.over_the_tick(q) == a]
-        points.append({"id": len(points), "kind": "tick", "v": [a], "label": _sup("tick", Fraction(a)),
-                       "G": str(g), "g_label": _sup("G", g), "generation": gen[(a, 0)], "laws": places.get(a, []),
-                       "units": _sup("tick", Fraction(a)), "product": _constants(e) if e else "1",
-                       "names": [f"G's power {str(g).replace('-', '−')}, half the tick's",
-                                 f"generation {gen[(a, 0)]} of the tree of the tick and the bit"]
-                                + ([f"quantities: {', '.join(qs)}"] if qs else [])})
-    occupied = sorted(places)
-    return {"frame": "tick", "axes": ["tick"], "dims": 1, "planes": [], "depth": depth, "points": points,
-            "edges": [], "caps": [], "switch_edges": [], "layers": {}, "occupied": occupied,
-            "counts": {"tick": len(points), "with laws": len(occupied)},
-            "key": [["--root", f"{len(occupied)} powers of the tick that hold laws, every one even"],
-                    ["--between", "odd powers: no law; G to a half power"],
-                    ["--switch", "G's power at each place: half the tick's"],
-                    ["--muted", "the generation of the tree that first makes the place"]]}
+def _alpha_G() -> tuple[float, float]:
+    """the gravitational coupling as the proton reads it, and bare (the machine's 2^-127 at the hinge), as run 2778's
+    targets compute them (physics.tests.modem.modulation.test_mass_scale)"""
+    from physics.tests.modem.modulation.test_mass_scale import _alpha_G_bare, _alpha_G_read
+    return _alpha_G_read(), float(_alpha_G_bare())
+
+
+def ladder() -> list[dict]:
+    """the ladder from the tick (Tom, 17 Dec: "from just ticks to bits, and then to length, which is a tick as well,
+    and to mass"): each step's place in the bits tesseract (its quantity's exponent vector), its formula, its
+    generation in the tree of the tick and the bit (run 2778) and its value in SI from the package"""
+    from physics.data import codata
+    from physics.modem.modulation import mass_scale
+    gen = {n.cell: n.generation for n in tree.tick_and_bit_tree(4)}
+    g = lambda q: gen[cube.over_tick_and_bit(q)]
+    read, bare = _alpha_G()
+    per_bit = float(cube.horizon_area_per_nat()) * math.log(2)
+    values = {
+        "tick": {"formula": "t_P = √(ħG/c⁵)", "value": si.tick_seconds(), "unit": "s",
+                 "says": "one step of time; its powers are the duration axis"},
+        "bit": {"formula": "k_B ln 2; one bit of horizon = 4 ln 2 (c·tick)²", "value": si.in_si("bit"), "unit": "J/K",
+                "says": "a tick carrying a bit; on a horizon a bit is an area",
+                "area_ticks": per_bit, "area_m2": per_bit * si.in_si("L") ** 2, "area_generation": g("area")},
+        "length": {"formula": "c·tick", "value": si.in_si("L"), "unit": "m",
+                   "says": "one link a tick: a length is a tick as well"},
+        "mass": {"formula": "m_P = √(ħc/G); m_p = m_P √α_G", "value": si.in_si("M"), "unit": "kg",
+                 "says": "a tick to the minus one, the Planck mass; the proton through gravity's coupling",
+                 "alpha_G": read, "alpha_G_bare": bare,
+                 "proton": si.in_si("M") * mass_scale.body_over_planck(read),
+                 "proton_bare": si.in_si("M") * mass_scale.body_over_planck(bare),
+                 "proton_codata": codata.value("proton mass")[0]},
+    }
+    out = []
+    for step, q in LADDER:
+        v = [dict(zip(cube.UNITS, cube.QUANTITIES[q]))[a] for a in si.AXES]
+        out.append({"step": step, "quantity": q, "v": v, "generation": g(q), **values[step]})
+    return out
+
+
+def tick_view(bits: dict) -> dict:
+    """the ladder from the tick, drawn on the bits tesseract's own points: the four steps light up in turn, and the
+    tick's powers tick^a are marked along the duration axis"""
+    steps = ladder()
+    powers = [{"a": a, "v": [a, 0, 0, 0], "label": _sup("tick", a)} for a in (-2, -1, 1, 2)]
+    key = [["--ladder", "the ladder: tick, bit, length, mass, lit in turn"],
+           ["--axis", "the duration axis: the tick's powers tick<sup>a</sup>"],
+           ["--muted", "the bits tesseract behind it"]]
+    return {**bits, "frame": "tick", "ladder": steps, "powers": powers, "key": key}
 
 
 def _key(name: str, c: dict) -> list[list[str]]:
@@ -316,15 +352,19 @@ def _key(name: str, c: dict) -> list[list[str]]:
                 ["--between", f"{c['between']} in-between places, off the lattice"],
                 ["--mid", f"{c['mid']} edge midpoints"],
                 ["--switch", f"{c['switch']} corners of the cube of switches (standard view)"]]
-    return [["--even", f"{c['corner-even']} corners (±1,±1,±1) over (T, L, M), even number of minus signs"],
+    return [["--even", f"{c['corner-even']} corners (±1,±1,±1,±1) over (duration, length, mass, bit), even number of "
+                       "minus signs"],
             ["--odd", f"{c['corner-odd']} corners, odd number of minus signs"],
-            ["--axis", f"{c['axis']} axes T, L, M, doubled, at ±2e<sub>i</sub>"],
-            ["--bit", f"{c['bit']} ends of the bit's axis, ±e<sub>bit</sub>: k<sub>B</sub>, drawn beside the cube; no law off zero"],
-            ["--root", f"{c['root']} roots ±e<sub>i</sub>±e<sub>j</sub>: the cube's edge midpoints; the constants labelled"],
-            ["--law", "a ring: laws sit there (names beside); the origin is pure counting"],
+            ["--axis", f"{c['axis']} axes duration, length, mass, doubled, at ±2e<sub>i</sub>"],
+            ["--bit", f"{c['bit']} ends of the bit's axis, ±e<sub>bit</sub>: k<sub>B</sub>, the centres of the cells "
+                      "bit = ±1"],
+            ["--root", f"{c['root']} roots ±e<sub>i</sub>±e<sub>j</sub> at bit = 0: the square faces; the constants "
+                       "labelled"],
+            ["--law", "a ring: laws sit there (names beside), all at bit = 0; the origin is pure counting"],
             ["--alpha", "α: charge on ħ's root"],
             ["--between", f"{c['between']} in-between place, off the lattice"],
-            ["--switch", f"{c['switch']} corners of Okun's cube of c, ħ, G (standard view)"]]
+            ["--bit", "quantities with a bit, off bit = 0 (names beside)"],
+            ["--switch", f"{c['switch']} corners of the cube of physics, c, ħ, G, k<sub>B</sub> on or off"]]
 
 
 def _corner_name(s) -> str:
@@ -349,14 +389,14 @@ def moves() -> list[dict]:
 
 def data() -> dict:
     views = {v: view(v) for v in FRAMES}
-    views["tick"] = tick_view()
+    views["tick"] = tick_view(views["bits"])
     assert tuple(views) == VIEWS
     return {"open": "bits", "views": views, "moves": moves(), "law_display": LAW_DISPLAY}
 
 
 def _moves_table(d: dict) -> str:
     def cell(m: dict) -> str:
-        c = "none: pure counting" if m["corner"] == "1" else m["corner"].replace("k_B", "k<sub>B</sub>")
+        c = "pure counting, no constant" if m["corner"] == "1" else m["corner"].replace("k_B", "k<sub>B</sub>")
         return f"{c}, {PLACE_WORD[m['place']]}"
 
     rows = ["<tr><th>law</th><th>in the SI's frame</th><th>in bits</th><th>k<sub>B</sub> becomes</th></tr>"]
@@ -367,16 +407,33 @@ def _moves_table(d: dict) -> str:
     return '<table id="moves">' + "".join(rows) + "</table>"
 
 
-def _tick_table(d: dict) -> str:
-    t = d["views"]["tick"]
-    sup = lambda s: re.sub(r"\^\{([^}]*)\}", r"<sup>\1</sup>", s)
-    rows = ["<tr><th>place</th><th>G's power</th><th>generation</th><th>laws</th></tr>"]
-    for p in t["points"]:
-        laws = ", ".join(d["law_display"].get(n, n).replace("-", "–").replace("α_G", "α<sub>G</sub>") for n in p["laws"])
-        laws = laws or '<span class="muted">none</span>'
-        rows.append(f"<tr><td>{sup(p['label'])}</td><td>{sup(p['g_label'])}</td><td>{p['generation']}</td>"
-                    f"<td>{laws}</td></tr>")
-    return '<table id="ticks">' + "".join(rows) + "</table>"
+def _sci(x: float, unit: str, digits: int = 4) -> str:
+    """x as a × 10^n with the unit, for the captions"""
+    m, e = f"{x:.{digits - 1}e}".split("e")
+    return f"{m} × 10<sup>{str(int(e)).replace('-', '−')}</sup> {unit}"
+
+
+def _formula(f: str) -> str:
+    return html.escape(f, quote=False).replace("k_B", "k<sub>B</sub>").replace("m_P", "m<sub>P</sub>") \
+        .replace("m_p", "m<sub>p</sub>").replace("t_P", "t<sub>P</sub>").replace("α_G", "α<sub>G</sub>")
+
+
+def _ladder_html(d: dict) -> str:
+    rows = []
+    for k, s in enumerate(d["views"]["tick"]["ladder"], 1):
+        value = _sci(s["value"], s["unit"])
+        more = ""
+        if s["step"] == "bit":
+            more = (f"; one bit of horizon is {s['area_ticks']:.4f} (c·tick)², {_sci(s['area_m2'], 'm²')} "
+                    f"(the area, generation {s['area_generation']})")
+        if s["step"] == "mass":
+            more = (f"; the proton, m<sub>P</sub> √α<sub>G</sub> with α<sub>G</sub> as the proton reads the machine's "
+                    f"2<sup>−127</sup>: {_sci(s['proton'], 'kg', 6)} (CODATA {_sci(s['proton_codata'], 'kg', 6)}; "
+                    f"the bare 2<sup>−127</sup> gives {_sci(s['proton_bare'], 'kg')})")
+        rows.append(f'<li data-step="{s["step"]}"><b>{s["step"]}</b> (generation {s["generation"]}): '
+                    f'<span class="eq">{_formula(s["formula"])}</span> = {value}{more}. '
+                    f'<span class="muted">{html.escape(s["says"], quote=False)}.</span></li>')
+    return '<ol id="ladder">' + "".join(rows) + "</ol>"
 
 
 def _cap(key: str) -> str:
@@ -387,16 +444,16 @@ def render(d: dict) -> str:
     blob = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     sub = lambda xs: ", &nbsp; ".join(e.replace("k_B", "k<sub>B</sub>") for e in xs)
     g = d["views"]["bits"]["gram"]
-    occ = d["views"]["tick"]["occupied"]
-    rep = {"%%DATA%%": blob, "%%EQ_BITS%%": sub(d["views"]["bits"]["equations"]),
-           "%%PLANCK_BITS%%": sub(d["views"]["bits"]["planck"]), "%%EQ_SI%%": sub(d["views"]["SI"]["equations"]),
+    b = d["views"]["bits"]
+    off = sorted({q for p in b["points"] if p["v"][3] for q in p["quantities"]})
+    rep = {"%%DATA%%": blob, "%%EQ_BITS%%": sub(b["equations"]),
+           "%%PLANCK_BITS%%": sub(b["planck"]), "%%EQ_SI%%": sub(d["views"]["SI"]["equations"]),
            "%%PLANCK_SI%%": sub(d["views"]["SI"]["planck"]), "%%MOVES%%": _moves_table(d),
            "%%GRAM_BITS%%": "(" + "; ".join(" ".join(str(x) for x in r) for r in g) + ")",
            "%%VIEW_BITS%%": sw_html("hc.view_bits"), "%%VIEW_SI%%": sw_html("hc.view_si"),
            "%%VIEW_TICK%%": sw_html("hc.view_tick"), "%%CAP_BITS%%": _cap("hc.cap_bits"),
-           "%%CAP_TICK%%": _cap("hc.cap_tick"), "%%TICK_TABLE%%": _tick_table(d),
-           "%%TICK_AS%%": ", ".join(str(a).replace("-", "−") for a in occ),
-           "%%TICK_DEPTH%%": str(d["views"]["tick"]["depth"])}
+           "%%CAP_TICK%%": _cap("hc.cap_tick"), "%%LADDER%%": _ladder_html(d),
+           "%%OFF_BIT%%": ", ".join(off), "%%ORIGIN%%": html.escape(views_sheet.OKUN[(-1, -1, -1, -1)])}
     out = TEMPLATE
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -457,13 +514,13 @@ TEMPLATE = r"""<!DOCTYPE html>
 :root {
   --bg: #fbfbf9; --fg: #222; --muted: #777; --faint: #c8c8c4; --panel: #f1f1ed; --edge: #8a8a86;
   --even: #2f6fb0; --odd: #c7672a; --axis: #2e8b57; --root: #6b4fa0; --law: #444; --between: #9a9a9a;
-  --alpha: #c0392b; --switch: #b08a1e; --mid: #b9b9b4; --cap: #d8d4c8; --bit: #0f8b8d;
+  --alpha: #c0392b; --switch: #b08a1e; --mid: #b9b9b4; --cap: #d8d4c8; --bit: #0f8b8d; --ladder: #d0342c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #17181a; --fg: #e4e4e0; --muted: #9a9a96; --faint: #444; --panel: #222326; --edge: #8c8c88;
     --even: #6fa8e0; --odd: #e8935a; --axis: #5cc488; --root: #b29be0; --law: #d6d6d2; --between: #8a8a8a;
-    --alpha: #ff7b6b; --switch: #e0bd4f; --mid: #555; --cap: #3d3b35; --bit: #4fd1d3;
+    --alpha: #ff7b6b; --switch: #e0bd4f; --mid: #555; --cap: #3d3b35; --bit: #4fd1d3; --ladder: #ff6a5c;
   }
 }
 * { box-sizing: border-box; }
@@ -496,14 +553,16 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 #ticks { border-collapse: collapse; margin: 6px 0; font-size: 13px; }
 #ticks th, #ticks td, #moves th, #moves td { text-align: left; padding: 2px 10px 2px 0; border-bottom: 1px solid var(--faint); }
 #moves th, #ticks th { color: var(--muted); font-weight: 500; }
+#ladder li { margin: 4px 0; cursor: pointer; }
+#ladder li.lit b { color: var(--ladder); }
 </style>
 </head>
 <body>
 <main>
 <section>
-<h1 data-view="bits">The cube of physics over the base units: time, length, mass and the bit</h1>
+<h1 data-view="bits">The cube of physics as a tesseract over length, duration, mass and the bit</h1>
 <h1 data-view="SI" hidden>The cube of physics as the SI draws it, over time, length, mass and temperature</h1>
-<h1 data-view="tick" hidden>The cube of physics folded onto the tick: every law a power of the tick</h1>
+<h1 data-view="tick" hidden>From the tick: the bit, the length and the mass, step by step through the tesseract</h1>
 <div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
 </section>
 <aside>
@@ -524,30 +583,36 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 </aside>
 <div class="cap" id="hc-explain" data-view="bits">
 <p class="lead">%%CAP_BITS%%.</p>
-<p>Our base units are time T, length L, mass M and the bit. Entropy is counted in bits, and a
+<p>Our base units are length L, duration T, mass M and the bit. Entropy and information are counted in bits, and a
 temperature is an energy per bit, ε = k<sub>B</sub>T ln 2, Landauer's energy of one bit; the kelvin is then
 M L² T⁻² bit⁻¹. The constants, each with the power of c that makes it so, are over the base units</p>
 <p class="eq">%%EQ_BITS%%</p>
 <p>c, ħ/c and G/c² are roots ±e<sub>i</sub> ± e<sub>j</sub> over (T, L, M), and k<sub>B</sub> is the bit's own axis, of
-length one, not a root. The four have determinant −2, all of the 2 in c, ħ and G, and span D<sub>3</sub> ⊕ ℤ: twelve
-roots, the midpoints of the twelve edges of the cube [−1, 1]³ over (T, L, M). Its eight corners (±1, ±1, ±1) are twice
-the shortest vectors (±½)³ of D<sub>3</sub>'s dual, one class of eight, two tetrahedra with an even and an odd number of
-minus signs. The axes T, L and M are in the dual only; doubled, at ±2e<sub>i</sub>, they are the apexes of caps over the
-cube's six faces, and with the eight corners the fourteen vertices of a rhombic dodecahedron whose twelve faces are
-centred on the roots. The bit sits at ±e<sub>bit</sub>, not doubled: it is in the lattice itself.</p>
+length one, not a root. The four have determinant −2, all of the 2 in c, ħ and G, and span D<sub>3</sub> ⊕ ℤ. Drawn as
+the SI's frame is drawn, they make a tesseract [−1, 1]<sup>4</sup> over (T, L, M, bit) with the same six rotation planes.
+Its slice bit = 0 is the cube [−1, 1]³ over (T, L, M): its eight corners are twice the shortest vectors (±½)³ of
+D<sub>3</sub>'s dual and its twelve edge midpoints are the twelve roots, which sit on the tesseract's square faces. The
+axes T, L and M are in the dual only; doubled, at ±2e<sub>i</sub>, they are the apexes of caps over the tesseract's
+cells. The bit is in the lattice itself: k<sub>B</sub> sits at ±e<sub>bit</sub>, the centres of the two cells
+bit = ±1.</p>
 <p>Written in bits, every law loses k<sub>B</sub>, its power going into a power of ln 2
-(k<sub>B</sub><sup>n</sup> → (ln 2)<sup>−n</sup>), and the cube folds onto its ħ–G face. Every law then lies in the
-plane T = 0, bit = 0: on ħ's or G's root, on a doubled axis (the squared Planck groups, and Hawking's temperature and
-the Bekenstein–Hawking entropy on the mass axis), or at the origin, where the ideal gas, Boltzmann's factor and
-equipartition are pure counting. Only Hawking's luminosity and lifetime stay in between. Coulomb, Ampère and von Klitzing
-sit on ħ's root with α in between: e²/(4π ε<sub>0</sub>) = α ħ c. The laws that move, from the SI's frame to bits:</p>
+(k<sub>B</sub><sup>n</sup> → (ln 2)<sup>−n</sup>), and the cube folds onto its ħ–G face. So every law lies in the slice
+bit = 0, and in it in the plane T = 0: on ħ's or G's root, on a doubled axis (the squared Planck groups, and Hawking's
+temperature and the Bekenstein–Hawking entropy on the mass axis), or at the origin, where the ideal gas, Boltzmann's
+factor and equipartition are pure counting. Only Hawking's luminosity and lifetime stay in between. Coulomb, Ampère and
+von Klitzing sit on ħ's root with α in between: e²/(4π ε<sub>0</sub>) = α ħ c. The laws that move, from the SI's frame
+to bits:</p>
 %%MOVES%%
-<p>So the bit view is a cube, drawn in three dimensions, (T, L, M), with its three rotation planes TL, TM and LM.
-The bit is the short axis beside it: k<sub>B</sub> and 1/k<sub>B</sub> at its ends, and no law off zero. The fourth
-dimension of the tesseract was the kelvin. Drawn in the cube is Okun's cube of physics, c, ħ and G each switched on or
-off: the image of {0, 1}<sup>3</sup> under the three roots c, ħ/c and G/c², Gram matrix %%GRAM_BITS%%, each corner
-named as Okun names it. The standard view looks along T, with the three angles at zero. The axes rotated into the
-standard view, written over the constants, are the Planck units and the bit:</p>
+<p>What sits off bit = 0 is what counts bits: the quantities with a power of the bit (%%OFF_BIT%%). Entropy and
+information sit at k<sub>B</sub>'s own place, +e<sub>bit</sub>: Boltzmann's S = k<sub>B</sub> ln W and the
+Bekenstein–Hawking entropy, a horizon's area in bits, are counts there. Temperature, an energy per bit, sits at
+M L² T⁻² bit⁻¹, one step below, where Landauer's k<sub>B</sub>T ln 2 is the energy of one bit. A law is a pure number
+and has no bit; the quantities it relates do.</p>
+<p>Drawn in the tesseract, in yellow, is the cube of physics with c, ħ, G and k<sub>B</sub> each switched on or off:
+the image of {0, 1}<sup>4</sup> under c, ħ/c, G/c² and k<sub>B</sub>, Gram matrix %%GRAM_BITS%%. With k<sub>B</sub>
+off its eight corners are Okun's, from %%ORIGIN%% at the origin to the theory of everything; with k<sub>B</sub> on they
+are lifted one step along the bit. The standard view looks along T, with all six angles at zero. The axes rotated into
+the standard view, written over the constants, are the Planck units and the bit:</p>
 <p class="eq">%%PLANCK_BITS%%</p>
 <p class="muted">Generated from the package (units, cube, views sheet); every coordinate is exact.</p>
 </div>
@@ -578,15 +643,15 @@ angles to ħ and G). The axes rotated into the standard view, written over the c
 </div>
 <div class="cap" id="hc-explain-tick" data-view="tick" hidden>
 <p class="lead">%%CAP_TICK%%.</p>
-<p>With k<sub>B</sub> a count the bit view is a cube over (T, L, M). With c and ħ counts as well, one link a tick and
-one full turn, the three base units fall onto one, the tick: a quantity M<sup>m</sup> L<sup>l</sup> T<sup>t</sup> sits at
-tick<sup>t + l − m</sup>. c and ħ go to tick<sup>0</sup> and G to tick<sup>2</sup>, so every law's dimensionless group,
-read in bits, lands at an even power of the tick, tick<sup>a</sup> with a in {%%TICK_AS%%}, and the Planck unit there
-carries G<sup>a/2</sup>. The odd powers hold no law; there G's power is a half-integer, the one square root of the Planck units.
-Each place is marked with the generation at which the tree of the tick and the bit first makes it (the tick at 0, the
-bit at 1, then products and quotients; grown to generation %%TICK_DEPTH%%):</p>
-%%TICK_TABLE%%
-<p class="muted">Generated from the package (cube, tree); every place is exact.</p>
+<p>We start with the tick alone. A tick either carries a bit or is empty, so the bit is the tick's first branch. With c a
+count, one link a tick, a length is a tick as well; with ħ a count, one full turn, a mass is a tick to the minus one.
+Each step lights its point in the tesseract of the bits view; its generation is the one at which the tree of the tick
+and the bit first makes it (the tick at 0, the bit at 1, then products and quotients), and its value comes from
+CODATA through the package:</p>
+%%LADDER%%
+<p>The tick's powers, tick<sup>a</sup>, are the duration axis: tick<sup>±1</sup> are the centres of the cells
+T = ±1, tick<sup>±2</sup> the doubled axis. A click on a step lights it alone.</p>
+<p class="muted">Generated from the package (units, cube, tree, mass scale); every number is computed from the constants.</p>
 </div>
 </main>
 <script type="application/json" id="data">%%DATA%%</script>
@@ -595,15 +660,18 @@ bit at 1, then products and quotients; grown to generation %%TICK_DEPTH%%):</p>
 const D = JSON.parse(document.getElementById("data").textContent);
 let view = "bits", V = D.views[view], P = V.points;
 const ang = [0, 0, 0, 0, 0, 0];                               // one angle a plane of the view (V.planes)
-const SPIN = 0.15;   // play: the view turns about the vertical axis; the 4D angles stay
+const SPIN = 0.15;
+const LADDER_ANGLES = [0.55, 0.35, 0, 0, 0, 0];                // the ladder's view: duration turned toward length and mass   // play: the view turns about the vertical axis; the 4D angles stay
 const LAYERS = [
   ["corner-even", "corners, even class", false, "--even"], ["corner-odd", "corners, odd class", false, "--odd"],
   ["axis", "axes (doubled)", false, "--axis"], ["root", "constants", true, "--root"],
   ["laws", "laws", false, "--law"], ["between", "in-between laws", false, "--between"],
   ["mid", "edge midpoints", false, "--mid"], ["caps", "caps", false, "--cap"],
-  ["switch", "cube of switches", true, "--switch"], ["edges", "edges", true, "--edge"]];
+  ["switch", "cube of switches", true, "--switch"], ["edges", "edges", true, "--edge"],
+  ["quantities", "quantities", true, "--bit"]];
 const on = {};
 let playing = true, yaw = 0.5, pitch = 0.28, zoom = 1, persp4 = 0.22, tween = null, drag = null, hover = -1;
+let step = 0, stepClock = 0, stepHeld = false;                // the ladder: how many steps are lit
 // a reader who asks for less motion gets the standard view standing still; play starts it
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) playing = false;
 const cv = document.getElementById("c"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
@@ -636,16 +704,23 @@ function buildControls() {
   document.getElementById("reset").onclick = () => { tween = { to: [0.6, 0.25, 0, 0, 0, 0.4], yaw: 0.55, pitch: 0.32, t: 0 }; };
   const p4 = document.getElementById("p4");
   p4.addEventListener("input", () => { persp4 = +p4.value; });
+  document.querySelectorAll("#ladder li").forEach((li, k) => li.addEventListener("click", () => {
+    step = k + 1; stepHeld = true; syncLadder();
+  }));
+}
+function syncLadder() {
+  document.querySelectorAll("#ladder li").forEach((li, k) => li.classList.toggle("lit", k < step));
 }
 function setView(v) {                                          // the one switch: bits, the SI's frame, the tick
+  if (V.ladder && !D.views[v].ladder) { tween = null; ang.fill(0); }
   view = v; V = D.views[v]; P = V.points; hover = -1; tip.style.display = "none";
   document.querySelectorAll("[data-view]").forEach(e => { e.hidden = e.dataset.view !== v; });
   document.querySelectorAll('input[name=frame]').forEach(r => { r.checked = r.value === v; });
   document.querySelectorAll("#angles .sl").forEach((row, i) => {
     const pl = V.planes[i];
     row.hidden = !pl;
-    row.querySelector("span").textContent = pl ? V.axes[pl[0]] + V.axes[pl[1]] : "";
-    if (pl) row.querySelector("input").setAttribute("aria-label", "rotation in the " + V.axes[pl[0]] + V.axes[pl[1]] + " plane");
+    row.querySelector("span").textContent = pl ? V.sym[pl[0]] + V.sym[pl[1]] : "";
+    if (pl) row.querySelector("input").setAttribute("aria-label", "rotation in the " + V.axes[pl[0]] + "–" + V.axes[pl[1]] + " plane");
   });
   document.getElementById("planes").hidden = V.planes.length === 0;
   document.getElementById("p4row").hidden = V.dims !== 4;
@@ -655,6 +730,10 @@ function setView(v) {                                          // the one switch
     row.hidden = !t;
     if (t) row.querySelector(".lt").textContent = t;
   });
+  if (V.ladder) {                                              // all four lit at first, the duration axis turned in
+    step = V.ladder.length + 1; stepClock = 0; stepHeld = false; syncLadder();
+    tween = null; ang.splice(0, 6, ...LADDER_ANGLES);
+  }
   document.getElementById("key").innerHTML = V.key
     .map(([c, t]) => `<div><span class="sw" style="background:var(${c})"></span> ${t}</div>`).join("");
 }
@@ -689,7 +768,7 @@ function project(m, v, W, H) {
     f4 = 1 / Math.max(0.25, 1 - persp4 * q[0]);                // perspective from 4D along the T slot
     x = q[1] * f4; y = q[2] * f4; z = q[3] * f4;               // (L, M, Θ) slots
   } else {
-    x = q[1]; y = q[2]; z = q[0];                              // the cube over (T, L, M), looking along T
+    x = q[1]; y = q[2]; z = q[0];
   }
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   let x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
@@ -726,8 +805,8 @@ function text(t, x, y, centre) {
   ctx.font = font;
 }
 function visible(p) {
-  if (p.kind === "tick") return true;
-  if (p.kind === "bit") return on.root;
+  if (p.kind === "quantity") return on.quantities;
+  if (p.kind === "bit") return on.root || (on.quantities && p.quantities.length > 0);
   if (p.kind === "origin") return on.laws;
   if (p.kind === "root") return on.root || (on.laws && p.laws.length > 0);
   if (p.kind === "axis") return on.axis || (on.laws && p.laws.length > 0);
@@ -739,37 +818,38 @@ function draw() {
   if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  if (V.dims === 1) { drawLine(W, H); return; }
   const m = rot();
-  const unit = zoom * Math.min(W, H) / 7.5, bx = W - 70, by = H / 2;
-  scr = P.map(p => p.kind === "bit" ? { x: bx, y: by - unit * p.v[3], z: 99, f: 1 } : project(m, p.v, W, H));
-  if (V.bit_axis) {                                            // the bit: a short axis beside the cube
-    ctx.strokeStyle = css("--bit"); ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(bx, by - 1.5 * unit); ctx.lineTo(bx, by + 1.5 * unit); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(bx - 6, by); ctx.lineTo(bx + 6, by); ctx.stroke();
-    ctx.fillStyle = css("--bit"); ctx.font = "12px system-ui, sans-serif"; ctx.textBaseline = "middle";
-    ctx.textAlign = "right"; ctx.fillText(V.bit_axis, bx + 30, by - 1.5 * unit - 14);
-    ctx.textAlign = "left"; ctx.fillText("0", bx + 10, by);
-  }
+  scr = P.map(p => project(m, p.v, W, H));
+  const dim = V.ladder ? 0.22 : 1;                             // the ladder: the tesseract stays behind it
   const line = (a, b, col, w, alpha) => {
-    ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.lineWidth = w;
+    ctx.strokeStyle = col; ctx.globalAlpha = alpha * dim; ctx.lineWidth = w;
     ctx.beginPath(); ctx.moveTo(scr[a].x, scr[a].y); ctx.lineTo(scr[b].x, scr[b].y); ctx.stroke(); ctx.globalAlpha = 1;
   };
   if (on.caps) V.caps.forEach(([a, b]) => line(a, b, css("--cap"), 1, 0.9));
   if (on.edges) V.edges.forEach(([a, b]) => line(a, b, css("--edge"), 1.2, 0.75));
   if (on.switch) V.switch_edges.forEach(([a, b]) => line(a, b, css("--switch"), 1.6, 0.9));
+  if (V.slice && on.edges) {                                   // the slice bit = 0, where every law sits
+    ctx.setLineDash([6, 4]);
+    V.slice.forEach(([a, b]) => line(a, b, css("--law"), 1.4, 0.8));
+    ctx.setLineDash([]);
+    const top = V.slice.flat().reduce((i, j) => scr[j].y < scr[i].y ? j : i);
+    ctx.globalAlpha = dim; ctx.fillStyle = css("--law"); ctx.font = "italic 12px system-ui, sans-serif";
+    ctx.textBaseline = "middle"; text(V.slice_label, scr[top].x + 8, scr[top].y - 12); ctx.globalAlpha = 1;
+  }
   const order = P.map((p, i) => i).filter(i => visible(P[i])).sort((a, b) => scr[a].z - scr[b].z);
   const colour = { "corner-even": "--even", "corner-odd": "--odd", axis: "--axis", root: "--root", mid: "--mid",
-                   between: "--between", switch: "--switch", bit: "--bit", origin: "--law" };
+                   between: "--between", switch: "--switch", bit: "--bit", origin: "--law", quantity: "--muted" };
   ctx.textBaseline = "middle";
   for (const i of order) {
     const p = P[i], s = scr[i];
-    const r = { "corner-even": 4.5, "corner-odd": 4.5, axis: 5, bit: 5, root: 3.6, mid: 2, origin: 3, between: 2.6, switch: 3.2 }[p.kind] * Math.sqrt(s.f);
+    const r = { "corner-even": 4.5, "corner-odd": 4.5, axis: 5, bit: 5, root: 3.6, mid: 2, origin: 3, between: 2.6, switch: 3.2, quantity: 2.6 }[p.kind] * Math.sqrt(s.f);
+    const bitq = on.quantities && p.quantities.length > 0 && p.v[3] !== 0;     // a quantity with a bit: off bit = 0
     const showDot = p.kind === "root" ? on.root : p.kind === "axis" ? on.axis : true;
+    ctx.globalAlpha = dim;
     if (showDot) {
-      ctx.fillStyle = css(colour[p.kind]);
-      ctx.globalAlpha = p.kind === "mid" ? 0.8 : 1;
-      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.fillStyle = css(bitq ? "--bit" : colour[p.kind]);
+      ctx.globalAlpha = (p.kind === "mid" ? 0.8 : 1) * dim;
+      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = dim;
     }
     if (on.laws && p.laws.length && p.kind !== "between") {
       ctx.strokeStyle = css("--law"); ctx.lineWidth = 1;
@@ -790,40 +870,48 @@ function draw() {
       const names = p.laws.map(lawName);
       const t = names.length > 3 ? names.slice(0, 3).join(", ") + ` +${names.length - 3}` : names.join(", ");
       ctx.fillStyle = css(p.kind === "between" ? "--between" : "--law"); ctx.font = "11px system-ui, sans-serif";
-      text(t, s.x + r + 4, s.y + dy);
+      text(t, s.x + r + 4, s.y + dy); dy += 13;
     }
+    if (bitq) {
+      ctx.fillStyle = css("--bit"); ctx.font = "italic 11px system-ui, sans-serif";
+      text(p.quantities.join(", "), s.x + r + 4, s.y + dy);
+    }
+    ctx.globalAlpha = 1;
   }
+  if (V.ladder) drawLadder(m, W, H);
   if (hover >= 0 && visible(P[hover])) {
     const s = scr[hover];
     ctx.strokeStyle = css("--fg"); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 2 * Math.PI); ctx.stroke();
   }
 }
-function drawLine(W, H) {                                     // folded onto the tick: the line tick^a
-  const as = P.map(p => p.v[0]), lo = Math.min(...as), hi = Math.max(...as);
-  const step = zoom * (W - 100) / (hi - lo + 1), y0 = H * 0.28, mid = (lo + hi) / 2;
-  scr = P.map(p => ({ x: W / 2 + (p.v[0] - mid) * step, y: y0, z: 0, f: 1 }));
-  ctx.strokeStyle = css("--edge"); ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(W / 2 + (lo - mid - 0.5) * step, y0); ctx.lineTo(W / 2 + (hi - mid + 0.5) * step, y0); ctx.stroke();
-  ctx.textBaseline = "middle";
-  P.forEach((p, i) => {
-    const s = scr[i], full = p.laws.length > 0;
-    ctx.fillStyle = css(full ? "--root" : "--between");
-    ctx.beginPath(); ctx.arc(s.x, s.y, full ? 6 : 3.5, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = css("--fg"); ctx.font = "bold 13px system-ui, sans-serif";
-    text(p.label, s.x, y0 - 44, true);
-    ctx.fillStyle = css("--switch"); ctx.font = "12px system-ui, sans-serif";
-    text(p.g_label, s.x, y0 - 24, true);
-    ctx.fillStyle = css("--muted"); ctx.font = "11px system-ui, sans-serif";
-    text("gen " + p.generation, s.x, y0 + 18, true);
-    ctx.fillStyle = css("--law"); ctx.font = "11px system-ui, sans-serif";
-    p.laws.map(lawName).forEach((n, k) => text(n, s.x, y0 + 42 + 14 * k, true));
+function drawLadder(m, W, H) {                               // the steps tick, bit, length, mass, lit in turn
+  const o = project(m, [0, 0, 0, 0], W, H), ax = css("--axis"), red = css("--ladder");
+  const a0 = project(m, [-2.5, 0, 0, 0], W, H), a1 = project(m, [2.5, 0, 0, 0], W, H);
+  ctx.strokeStyle = ax; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.textBaseline = "middle"; ctx.font = "11px system-ui, sans-serif";
+  V.powers.forEach(pw => {
+    const s = project(m, pw.v, W, H);
+    ctx.fillStyle = ax; ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, 2 * Math.PI); ctx.fill();
+    text(pw.label, s.x + 6, s.y - 10);
   });
-  if (hover >= 0) {
-    const s = scr[hover];
-    ctx.strokeStyle = css("--fg"); ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(s.x, s.y, 10, 0, 2 * Math.PI); ctx.stroke();
+  ctx.fillStyle = css("--fg"); ctx.beginPath(); ctx.arc(o.x, o.y, 3, 0, 2 * Math.PI); ctx.fill();
+  const lit = V.ladder.slice(0, step), pts = lit.map(st => project(m, st.v, W, H));
+  ctx.strokeStyle = red; ctx.lineWidth = 2;
+  pts.forEach(s => { ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(s.x, s.y); ctx.stroke(); });
+  ctx.globalAlpha = 1; ctx.lineWidth = 2.5;
+  if (pts.length > 1) {
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); pts.slice(1).forEach(s => ctx.lineTo(s.x, s.y)); ctx.stroke();
   }
+  lit.forEach((st, k) => {
+    const s = pts[k];
+    ctx.fillStyle = red; ctx.beginPath(); ctx.arc(s.x, s.y, 7, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui, sans-serif"; text(String(k + 1), s.x, s.y + 1, true);
+    ctx.fillStyle = red; ctx.font = "bold 13px system-ui, sans-serif"; text(st.step, s.x + 12, s.y - 8);
+    ctx.fillStyle = css("--fg"); ctx.font = "12px system-ui, sans-serif";
+    text(st.formula + "   gen " + st.generation, s.x + 12, s.y + 8);
+  });
 }
 function frac(x) { return x < 0 ? "−" + (-x) : String(x); }
 function showTip(i, mx, my) {
@@ -832,6 +920,7 @@ function showTip(i, mx, my) {
   const rows = [`<b>(${p.v.map(frac).join(", ")})</b> over (${V.axes.join(", ")})`];
   if (p.label) rows.push(`<b>${html(p.label)}</b>`);
   rows.push(`unit ${html(p.units)} &nbsp;=&nbsp; ${html(p.product)}`);
+  if (p.quantities && p.quantities.length) rows.push("quantities: " + p.quantities.map(html).join(", "));
   p.names.forEach(n => rows.push(html(n)));
   if (p.laws.length) rows.push("laws: " + p.laws.map(lawName).map(html).join(", "));
   tip.innerHTML = rows.join("<br>");
@@ -873,6 +962,10 @@ function tick(now) {
     if (tween.t >= 1) tween = null;
   } else if (playing) {
     yaw += SPIN * dt;
+  }
+  if (V.ladder && playing && !stepHeld) {                      // one step lit every 1.6 s, all four held, again
+    stepClock += dt;
+    if (stepClock > 1.6) { stepClock = 0; step = step >= V.ladder.length + 1 ? 0 : step + 1; syncLadder(); }
   }
   syncSliders();
   draw();

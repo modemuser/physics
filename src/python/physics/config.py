@@ -1358,14 +1358,16 @@ def _make_defaults() -> dict[str, Setting]:
                     "one full turn of the Mercator, ln(mu'^2/m^2) = one turn, so S = (1/3 pi) 2 pi = 2/3 and "
                     "1/alpha(0) -> 1/alpha(0) - 2/3; chosen with 1 + 2 alpha/3 as a guide",
             kind="ansatz",
-            used_by=("modem.translation.screening.gravitational_coupling_read_by_the_proton",),
+            used_by=("modem.translation.screening.gravitational_coupling_read_by_the_proton",
+                     "observer.particles.anomalous_moment.full_turn_shift"),     # the second: run 2763, a miss
             reaches=("test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
                      "test_target_the_hubble_constant_from_the_package_is_plancks"),     # the second: run 2761
             to_find="why the proton reads gravity one full turn further along the projection than the charge, with "
                     "unit charge: the full turn from the modem's projection itself; G cannot yet tell the resummed "
                     "form (+0.38 sigma) from the first order (-0.68 sigma); the Hubble constant (run 2761, -0.01 "
                     "sigma) is not an independent second hit, since 1920 was read from Planck's H0 with CODATA's "
-                    "alpha_G",
+                    "alpha_G; on the electron's line the same turn misses (run 2763: it adds pi/3 to the coefficient "
+                    "of (alpha/pi)^2 against Petermann's -0.328, and moves a_e up 0.49 per cent)",
         ),
     ]
     for e in entries:

@@ -72,12 +72,10 @@ def nav(page, out_name):
         label = page[:1].upper() + page[1:]
         plain_pdf = f'paper/{page}.pdf'
         named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
-        if named_pdf and os.path.exists(os.path.join(root, named_pdf)):
+        if named_pdf and (os.path.exists(os.path.join(root, named_pdf)) or os.path.exists(os.path.join(SITE, named_pdf))):
             href = named_pdf
-        elif os.path.exists(os.path.join(root, plain_pdf)):
-            href = plain_pdf
         else:
-            href = f'{REPO_URL}/releases/latest/download/Exceptional-Universe-{label}.pdf'
+            href = plain_pdf
         pdf_action = f"<a class='page-action' href='{html.escape(href)}'>{sw_html('nav.pdf_action')}</a>"
     cur_key = 'article' if page == 'article-illustrated' else page
     return site_common.site_nav(active=sec, prefix=''), site_common.section_line(sec, current_key=cur_key, prefix=''), pdf_action

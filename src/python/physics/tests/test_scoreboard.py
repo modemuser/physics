@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import ast
 import collections
+import functools
 import importlib
 import math
 import os
@@ -63,6 +64,11 @@ def module_keys() -> dict[str, set[tuple]]:
     }
 
 
+@functools.lru_cache(maxsize=1)
+def _hi_levels_by_key() -> dict[tuple[str, str], object]:
+    return {(r["config"], r["J"]): r["level"] for r in AM.nist_levels("H I")}
+
+
 def from_the_data_module(key: tuple) -> tuple[float | None, float | None, str]:
     """(value, uncertainty, text) of one entry, read from its data module; None where the module gives none"""
     kind = key[0]
@@ -76,7 +82,7 @@ def from_the_data_module(key: tuple) -> tuple[float | None, float | None, str]:
         v = AM.ionization_energies(0)[key[1]][1]
         return v.x, None if math.isnan(v.s) else v.s, ""
     if kind == "H I":
-        (v,) = [r["level"] for r in AM.nist_levels("H I") if (r["config"], r["J"]) == key[1:]]
+        v = _hi_levels_by_key()[key[1:]]
         return v.x, None if math.isnan(v.s) else v.s, ""
     if kind == "binding":
         b, u = NM.bindings()[key[1:]]

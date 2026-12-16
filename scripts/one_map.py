@@ -125,8 +125,8 @@ def place_step(files, recs, dias, last_keys):
             for i in ids:
                 if str(dmap[i].get('tier', '')) == t: where[i] = k
             say = R.ESTABLISHED_TIERS.get(int(t)) if t.isdigit() else 'no tier'
-            tiles.append((k, f'tier {t}: {say}' if t else 'no tier', f'Established results, tier {t}: {say}'))
-        return {'k': 'dia', 'name': name, 'kind': 'dia', 'part': 'Established results', 'tiles': tiles}
+            tiles.append((k, f'tier {t}: {say}' if t else 'no tier', f'Observations, tier {t}: {say}'))
+        return {'k': 'dia', 'name': name, 'kind': 'dia', 'part': 'Observations', 'tiles': tiles}
     if era == 2:
         bands += old_by_layout(old, lay, 'Early layout')
         return era, bands, where
@@ -134,7 +134,7 @@ def place_step(files, recs, dias, last_keys):
         cols, col = resolver(lay)
         for r in new: where[r['id']] = 'n:' + col(r)
         bands += layout_bands(lay, 'n', 'new', 'Current records')
-        if dias: bands.append(dia_band([d['id'] for d in dias], 'Established results: published results to reach'))
+        if dias: bands.append(dia_band([d['id'] for d in dias], 'Observations: published results to reach'))
         bands += old_by_layout(old, lold, 'Earlier records (archived)')
         return era, bands, where
     # era 4: the spine
@@ -184,7 +184,7 @@ def place_step(files, recs, dias, last_keys):
         while b['k'] in seen: b['k'] += "'"
         seen.add(b['k'])
     rest = [d['id'] for d in dias if d['id'] not in where]
-    if rest: bands.append(dia_band(rest, 'Established results in no section'))
+    if rest: bands.append(dia_band(rest, 'Observations in no section'))
     if unsec:
         tiles = []
         for k in dict.fromkeys(unsec):
@@ -357,9 +357,15 @@ def main():
             if isinstance(h, dict):
                 k = h.get('key') or last_keys.get(h.get('id')) or h.get('id')
                 hl_meta[k] = {'id': h.get('id', ''), 'title': h.get('title', ''), 'long': h.get('long_title', ''), 'says': (h.get('says') or '')[:900], 'standing': (h.get('standing') or '')[:600], 'open': (h.get('open') or '')[:400], 'group': h.get('group', '')}
+    sys.path.insert(0, os.path.join(root, 'tools'))
+    import site_words as SW
+    obs_states = {k: SW.sw(f'st.obs_{k}') for k, _, _ in R.ESTABLISHED_STATES}
+    fill_say = [SW.sw(f'om.fill{i}') for i in range(4)]
+    om_words = SW.export_words(prefix='om.')
     data = {'when': datetime.date.today().isoformat(), 'start': START.isoformat(), 'ndays': (datetime.date.today() - START).days + 1,
             'ids': ids, 'R': RS, 'codes': codes_t, 'tk': tks, 'S': strs, 'structs': structs, 'F': frames, 'HL': hl_meta,
-            'diaStates': {k: say for k, say, _ in R.ESTABLISHED_STATES}, 'diaTiers': {str(k): v for k, v in R.ESTABLISHED_TIERS.items()}, 'fillSay': R.FILL_SAY,
+            'diaStates': obs_states, 'diaTiers': {str(k): v for k, v in R.ESTABLISHED_TIERS.items()}, 'fillSay': fill_say,
+            'words': om_words,
             'issueBase': 'https://github.com/modemuser/physics/issues'}
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     b64 = base64.b64encode(gzip.compress(raw, 9)).decode('ascii')

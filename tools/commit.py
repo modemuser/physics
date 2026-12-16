@@ -3,21 +3,26 @@
 
     python tools/commit.py "message" [paths...]     add the paths (if given) and commit them, or commit what is staged
     python tools/commit.py --dry-run "message" [paths...]
+    python tools/commit.py --no-tests "message" [paths...]
 
   * the author and committer are the author of CITATION.cff with the public address (rule 7);
   * a message with an attribution trailer or a generated-with line is refused, and so is an empty one (rule 7);
   * a run folder from 2700 in the commit must have its lab notes' sections: searched first, predictions before
     results, results, slips (rule 6; tools/procedure.py reads them);
+  * before committing a package change, runs touched tests (tools/touched_tests.py) in parallel and refuses if any
+    fail; --no-tests skips them with a warning and records [--no-tests] in the commit message (rule 6);
   * after a commit that touches src/python/physics, tools/targets_watch.py --fast runs and its last line is printed;
     a REACHED or an ERROR is shown loudly and the exit code is 1 (rule 6).
 Nothing is pushed.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -84,9 +89,39 @@ def _git(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedP
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, env=env)
 
 
+def _run_one_test(task: tuple[str, str, str]) -> tuple[str, int, float, str]:
+    """Run one test module via python -m <module> inside <root> with <src_dir> first on PYTHONPATH."""
+    mod, root_s, src_s = task
+    env = dict(os.environ)
+    prev = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{src_s}{os.pathsep}{prev}" if prev else src_s
+    t0 = time.perf_counter()
+    proc = subprocess.run([sys.executable, "-m", mod], cwd=root_s, env=env, capture_output=True, text=True)
+    dt = time.perf_counter() - t0
+    return mod, proc.returncode, dt, (proc.stdout + proc.stderr).strip()
+
+
+def run_touched_tests(modules: list[str], root: Path = ROOT, workers: int | None = None) -> list[tuple[str, int, float, str]]:
+    """Run touched test modules in parallel workers (as targets_watch does)."""
+    if not modules:
+        return []
+    src_s = str(root / "src" / "python")
+    root_s = str(root)
+    tasks = [(m, root_s, src_s) for m in modules]
+    w = min(len(tasks), workers or os.cpu_count() or 1) or 1
+    if w > 1:
+        try:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=w) as pool:
+                return list(pool.map(_run_one_test, tasks))
+        except (OSError, PermissionError):
+            pass
+    return [_run_one_test(t) for t in tasks]
+
+
 def main(argv: list[str]) -> int:
     dry = "--dry-run" in argv
-    args = [a for a in argv if a != "--dry-run"]
+    no_tests = "--no-tests" in argv
+    args = [a for a in argv if a not in ("--dry-run", "--no-tests")]
     if not args:
         print(__doc__)
         return 2
@@ -117,9 +152,32 @@ def main(argv: list[str]) -> int:
             touched = touched_tests.touched_for_working_tree(paths=staged, root=ROOT)
             print(f"touched tests ({len(touched)}): {', '.join(touched) if touched else 'none'}")
         return 0
+    commit_msg = message
+    touched_pre = touched_tests.touched_for_working_tree(paths=staged, root=ROOT) if touches_package(staged) else []
+    if touched_pre:
+        if no_tests:
+            print(f"commit: WARNING --no-tests set; skipping {len(touched_pre)} touched test(s): {', '.join(touched_pre)}")
+            commit_msg = f"{message}\n\n[--no-tests]" if "\n" in message else f"{message} [--no-tests]"
+        else:
+            workers = min(len(touched_pre), os.cpu_count() or 1) or 1
+            print(f"commit: running {len(touched_pre)} touched test(s) with {workers} workers: {', '.join(touched_pre)}", flush=True)
+            t0 = time.perf_counter()
+            results = run_touched_tests(touched_pre, root=ROOT, workers=workers)
+            wall = time.perf_counter() - t0
+            failed = [r for r in results if r[1] != 0]
+            print(f"commit: touched tests: {len(touched_pre) - len(failed)}/{len(touched_pre)} passed in {wall:.2f}s ({workers} workers)", flush=True)
+            if failed:
+                bar = "!" * 100
+                print(bar)
+                for mod, rc, dt, out in failed:
+                    tail = "\n".join(out.splitlines()[-15:]) if out else "(no output)"
+                    print(f"FAIL {mod} (exit {rc}, {dt:.2f}s):\n{tail}")
+                print(bar)
+                print(f"commit: refused, {len(failed)} touched test(s) failed (use --no-tests to override)")
+                return 1
     env = {**os.environ, "GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email,
            "GIT_COMMITTER_NAME": name, "GIT_COMMITTER_EMAIL": email}
-    done = _git("commit", "-m", message, *(["--", *paths] if paths else []), env=env)
+    done = _git("commit", "-m", commit_msg, *(["--", *paths] if paths else []), env=env)
     print((done.stdout + done.stderr).strip())
     if done.returncode:
         return done.returncode

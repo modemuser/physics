@@ -246,10 +246,10 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert "Diamonds" not in status_html
     assert "not_evaded" not in status_html
     assert "(CRY or spine-cited)" not in status_html
-    assert "Established results not yet reached" in status_html
+    assert "Observations not yet reached" in status_html
     assert "Open debts, progress" in status_html
     assert "across all sections" in status_html
-    assert "not evaded" in status_html
+    assert "no-go holds" in status_html
 
     hist = json.load(open(os.path.join(site_dir, "status", "history.json"), encoding="utf-8"))
     iaea = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
@@ -377,8 +377,9 @@ def check_front_page(site_dir: str) -> None:
     expected_sub = f"all sections: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
     assert "open items" in idx_txt
     assert expected_sub in idx_txt, expected_sub
-    for sec_id in ("id=\"reaches\"", "id=\"misses\"", "id=\"method\"", "id=\"counts\""):
+    for sec_id in ('id="where-it-stands"', 'id="method"', 'id="counts"'):
         assert sec_id in idx_txt, sec_id
+    assert 'id="reaches"' not in idx_txt and 'id="misses"' not in idx_txt, "doubled blocks #reaches/#misses must be removed"
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
     assert ".hero .hero-subtitle" in site_css
     m_sub = re.search(r"\.hero \.hero-subtitle\s*\{([^}]*)\}", site_css)
@@ -396,48 +397,37 @@ def check_front_page(site_dir: str) -> None:
     assert "<th>Open</th>" not in s_idx
 
 
-def check_homepage_cards(site_dir: str) -> None:
-    import build_site_pages as bsp
+def check_homepage_no_doubling(site_dir: str) -> None:
+    """Step 00.5: homepage shows each dataset (plus Laws & Observations) once as a glance; details live on status pages."""
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    data = bsp.build_homepage_data(ROOT, site_dir)
-    all_cards = (
-        data["reaches_lean"]
-        + data["reaches_established"]
-        + data["misses_pdg"]
-        + data["misses_established"]
-        + data["misses_missing"]
-    )
-    assert len(data["reaches_lean"]) >= 30
-    assert len(data["reaches_established"]) >= 30
-    assert len(data["misses_pdg"]) > 0 and len(data["misses_established"]) > 0 and len(data["misses_missing"]) > 0
+    stands = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    names = [html.unescape(n).strip() for n in re.findall(r"class=['\"]sb-glance-name['\"]>([^<]+)<", stands)]
+    expected_names = ["Laws", "Observations", "PDG", "IAEA", "NIST", "CODATA", "Planck"]
+    assert names == expected_names, f"expected glances once in order {expected_names}, got {names}"
+    assert 'id="reaches"' not in idx_txt and 'id="misses"' not in idx_txt, "index.html still has doubled #reaches/#misses"
+    assert "<th>Data set</th>" not in idx_txt, "index.html still repeats dataset summary table"
 
+    # Detail from removed homepage cards lives on the status pages (PDG off reasons + missing, laws/obs notes & proofs)
+    pdg_html = open(os.path.join(site_dir, "status", "pdg.html"), encoding="utf-8").read()
     pdg = json.load(open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8"))
-    by_id = {c["id"]: c for c in all_cards}
-    for r in pdg["rows"]:
-        if r["off"]:
-            c = by_id[f"PDG:{r['key']}"]
-            assert c["formula_latex"] == r["law"]
+    for r in pdg.get("rows") or []:
+        if r.get("off"):
+            assert f"id='pdg-{r['key']}'" in pdg_html, r["key"]
+            assert html.escape(r.get("off_reason") or "off") in pdg_html, r["key"]
+    for m in pdg.get("missing") or []:
+        assert html.escape(m["pdgid"]) in pdg_html, m["pdgid"]
 
-    line_counts: dict[str, int] = {}
-    for c in all_cards:
-        assert f"id='card-{c['id']}'" in idx_txt, c["id"]
-        assert c["code_doc"], c["id"]
-        assert c["proof_url"] and c["words_href"] and c["code_url"], c["id"]
-        m = re.fullmatch(r"https://github\.com/modemuser/physics/blob/main/([^#]+)#L(\d+)", c["proof_url"])
-        assert m, f"proof link missing file#Lline: {c['proof_url']}"
-        rel_p, ln = m.group(1), int(m.group(2))
-        full_p = os.path.join(ROOT, rel_p)
-        assert os.path.isfile(full_p), f"missing proof file: {rel_p}"
-        if full_p not in line_counts:
-            line_counts[full_p] = sum(1 for _ in open(full_p, encoding="utf-8", errors="replace"))
-        assert 1 <= ln <= line_counts[full_p], f"bad line {ln} in {rel_p}"
+    obs_html = open(os.path.join(site_dir, "status", "observations.html"), encoding="utf-8").read()
+    obs_data = json.load(open(os.path.join(site_dir, "status", "observations.json"), encoding="utf-8"))
+    for ent in obs_data["entries"][:10]:
+        if ent.get("summary_text"):
+            assert html.escape(ent["summary_text"]) in obs_html, ent["id"]
 
-        m_code = re.fullmatch(r"https://github\.com/modemuser/physics/(?:blob|tree)/main/([^#]+)(?:#L(\d+))?", c["code_url"])
-        assert m_code, f"bad code link: {c['code_url']}"
-        assert os.path.exists(os.path.join(ROOT, m_code.group(1))), f"missing code target: {m_code.group(1)}"
-
-        w_base = c["words_href"].split("#", 1)[0]
-        assert os.path.isfile(os.path.join(site_dir, w_base)), f"missing words target: {c['words_href']}"
+    laws_html = open(os.path.join(site_dir, "status", "laws.html"), encoding="utf-8").read()
+    laws_data = json.load(open(os.path.join(site_dir, "status", "laws.json"), encoding="utf-8"))
+    for ent in laws_data["entries"][:10]:
+        if ent.get("summary_text"):
+            assert html.escape(ent["summary_text"]) in laws_html, ent["id"]
 
 
 def check_claims_theme(site_dir: str) -> None:
@@ -698,7 +688,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
     assert bs.DATASETS == ("pdg", "iaea", "nist", "codata", "planck"), bs.DATASETS
     status_nav = [k for k, _, _ in dict((s[0], s[3]) for s in SITE_SECTIONS)["status"]]
     assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], status_nav
-    glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('class="sb-glances"', 1)[1])
+    glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('<div class="sb-glances">', 1)[1])
     assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
     from physics.data import codata
@@ -716,7 +706,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
 
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert 'id="where-it-stands"' in idx_txt
-    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="reaches"')
+    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="method"')
     for ds in bs.DATASETS:
         assert f'href="status/{ds}.html"' in idx_txt
         assert os.path.isfile(os.path.join(site_dir, "status", f"{ds}.html"))
@@ -748,11 +738,6 @@ def check_scoreboard_live() -> None:
     stands_sec = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
     assert ">slot<" not in stands_sec and "slot" not in re.findall(r"<span class=['\"]sb-glance-total['\"]>([^<]*)<", stands_sec), "stray slot label in glances"
 
-    # Section 1.1 links into the five status pages and agrees with scoreboard.summary()
-    reaches_sec = idx_txt.split('id="reaches"', 1)[1].split("</section>", 1)[0]
-    sec11 = reaches_sec.split("1.1", 1)[1].split("<h3>", 1)[0]
-    assert "within 1%" not in sec11, "section 1.1 still uses old within 1% badge"
-
     by_ds_live: dict[str, list] = {ds: [] for ds in bs.DATASETS}
     for r in live_rows:
         ds = str(r.dataset).strip().lower()
@@ -773,7 +758,6 @@ def check_scoreboard_live() -> None:
         for k in bs.CLASSES + ("total",):
             assert got_sum[k] == exp_sum[k], (ds, k, got_sum[k], exp_sum[k])
         assert f'href="status/{ds}.html"' in idx_txt or f"href='status/{ds}.html'" in idx_txt
-        assert f'href="status/{ds}.html"' in sec11 or f"href='status/{ds}.html'" in sec11, f"section 1.1 missing link to status/{ds}.html"
 
         # Glance card matches typical-deviation main line + within-error/input/not-yet second line
         m_card = re.search(rf'data-sb-dataset="{ds}".*?</article>', stands_sec, re.S)
@@ -1148,20 +1132,36 @@ def check_laws_and_observations(site_dir: str) -> None:
         == obs_data["summary"]["total"]
     )
 
-    # 3. #where-it-stands on index.html and status/index.html has Laws & Observations after the 5 dataset glances
+    # 3. #where-it-stands on index.html and status/index.html has Laws & Observations BEFORE the 5 dataset glances,
+    #    with direct filtered count links and no nested <a> tags.
     for rel in ("index.html", os.path.join("status", "index.html")):
         txt = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         stands = txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
         assert 'id="laws-and-observations"' in stands, f"{rel} missing #laws-and-observations"
-        assert stands.index("sb-editions") < stands.index('id="laws-and-observations"')
-        prefix = "" if rel == "index.html" else ""
+        assert stands.index('id="laws-and-observations"') < stands.index('<div class="sb-glances">'), f"{rel} Laws & Observations must precede dataset glances"
+        assert stands.index('id="laws-and-observations"') < stands.index("sb-editions"), f"{rel} Laws & Observations must precede editions note"
         href_laws = "status/laws.html" if rel == "index.html" else "laws.html"
         href_obs = "status/observations.html" if rel == "index.html" else "observations.html"
         assert f'href="{href_laws}"' in stands and f'href="{href_obs}"' in stands, rel
-        m_laws = re.search(r'data-sb-overview="laws".*?</article>', stands, re.S)
-        m_obs = re.search(r'data-sb-overview="observations".*?</article>', stands, re.S)
+        m_laws = re.search(r'<article[^>]*data-sb-overview="laws".*?</article>', stands, re.S)
+        m_obs = re.search(r'<article[^>]*data-sb-overview="observations".*?</article>', stands, re.S)
         assert m_laws and m_obs, f"{rel} missing Laws/Observations glance cards"
         laws_card, obs_card = m_laws.group(0), m_obs.group(0)
+        for cname, ch in (("laws", laws_card), ("obs", obs_card)):
+            # Verify no nested <a> tags
+            depth = 0
+            for tok in re.findall(r"</?a\b[^>]*>", ch, re.I):
+                if tok.startswith("</"):
+                    depth -= 1
+                else:
+                    depth += 1
+                    assert depth == 1, f"nested <a> in {rel} {cname} card"
+        assert f'href="{href_laws}#state=whole"' in laws_card
+        assert f'href="{href_laws}#state=in-part"' in laws_card
+        assert f'href="{href_laws}#state=open"' in laws_card
+        assert f'href="{href_obs}#state=reached"' in obs_card
+        assert f'href="{href_obs}#state=part"' in obs_card
+        assert f'href="{href_obs}#state=not-evaded"' in obs_card
         assert f">{laws_data['summary']['total']}<" in laws_card
         assert f">{obs_data['summary']['total']}<" in obs_card
         assert "sb-bar-reg" in laws_card and "sb-bar-reg" in obs_card
@@ -1170,14 +1170,32 @@ def check_laws_and_observations(site_dir: str) -> None:
         ls = laws_data["summary"]
         assert f"{ls['whole']} whole" in laws_card and f"{ls['in_part']} in part" in laws_card and f"{ls['open']} open" in laws_card
         os_ = obs_data["summary"]
-        assert f"{os_['reached']} reached" in obs_card and f"{os_['in_part']} in part" in obs_card and f"{os_['open']} open" in obs_card
+        assert f"{os_['reached']} reached" in obs_card and f"{os_['in_part']} partly reached" in obs_card and f"{os_['open']} open" in obs_card
 
-    # 4. status/laws.html and status/observations.html grouped by book chapter with fill/state, record/test, papers
+    # 4. status/laws.html and status/observations.html grouped by book chapter with clickable state filters
     laws_html = open(os.path.join(site_dir, "status", "laws.html"), encoding="utf-8").read()
     obs_html = open(os.path.join(site_dir, "status", "observations.html"), encoding="utf-8").read()
     for name, page, data in (("laws", laws_html, laws_data), ("observations", obs_html, obs_data)):
         assert f"href='../status/{name}.html' aria-current='page'" in page or f'href="../status/{name}.html" aria-current="page"' in page, name
         assert "pdg-rows" in page and "pdg-row" in page, name
+        assert 'class="chapter-group"' in page or "class='chapter-group'" in page, f"{name} missing .chapter-group wrappers"
+        assert 'data-filter-state="all"' in page, f"{name} missing All filter control"
+        assert 'id="filter-bar"' in page, f"{name} missing filter status bar"
+        assert "location.hash" in page and "hashchange" in page, f"{name} missing inline filter script"
+        assert "<script src=" not in page, f"{name} must not depend on external JS libraries"
+        row_states = re.findall(r"<article\b[^>]*data-state=['\"]([^'\"]+)['\"]", page)
+        row_chaps = re.findall(r"<article\b[^>]*data-chapter=['\"]([^'\"]+)['\"]", page)
+        assert len(row_states) == len(data["entries"]), (name, len(row_states), len(data["entries"]))
+        assert len(row_chaps) == len(data["entries"]), (name, len(row_chaps), len(data["entries"]))
+        if name == "laws":
+            for slug in ("whole", "part-proven", "computed", "open"):
+                assert f'data-filter-state="{slug}"' in page, f"laws missing filter link for {slug}"
+        else:
+            for k, cnt in data["summary"]["by_state"].items():
+                if cnt > 0:
+                    slug = k.replace("_", "-")
+                    assert f'data-filter-state="{slug}"' in page, f"observations missing filter link for {slug}"
+                    assert sum(1 for st in row_states if st == slug) == cnt, (slug, cnt)
         assert len(data["chapters"]) >= 5, (name, len(data["chapters"]))
         for ch in data["chapters"]:
             assert html.escape(ch["chapter"]) in page, (name, ch["chapter"])
@@ -1186,6 +1204,8 @@ def check_laws_and_observations(site_dir: str) -> None:
             assert html.escape(ent["id"]) in page, (name, ent["id"])
             if ent.get("papers"):
                 assert html.escape(ent["papers"]) in page, (name, ent["id"], ent["papers"])
+    assert "../paper/figures/screen.svg" in laws_html, "status/laws.html missing screen figure"
+    assert os.path.isfile(os.path.join(site_dir, "paper", "figures", "screen.svg")), "site/paper/figures/screen.svg missing"
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 
@@ -1201,7 +1221,7 @@ def main() -> int:
     check_front_page(site_dir)
     check_start_here_card(site_dir)
     check_book_mobile_overflow(site_dir)
-    check_homepage_cards(site_dir)
+    check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)
     check_progress_and_proofs(site_dir)

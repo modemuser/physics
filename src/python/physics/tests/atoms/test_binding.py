@@ -195,7 +195,18 @@ def _held(roots_at: list, years: int = 2) -> tuple[bool, int, int, bool]:
     for _ in range(120 * years):
         m.step(1)
         one = one and len(m.bodies()) == 1
-        far = max(far, max(abs(x - y) for p in m.live for q in m.live for x, y in zip(p.c, q.c)))
+        live = m.live
+        if len(live) > 1:
+            for d in range(4):
+                lo = hi = live[0].c[d]
+                for p in live[1:]:
+                    v = p.c[d]
+                    if v < lo:
+                        lo = v
+                    elif v > hi:
+                        hi = v
+                if hi - lo > far:
+                    far = hi - lo
     home = all(tuple(p.c) == tuple(at) for p, (_, at, _) in zip(m.places, roots_at))
     return one, far, len(m.world.events), home
 

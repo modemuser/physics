@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -135,6 +136,97 @@ def test_import_graph_is_ast_only_and_cached() -> None:
             check=True,
         )
         assert list(pathlib.Path(nocache_td).rglob("import_graph_*.json")) == []
+
+
+def _make_git_repo(tmp: pathlib.Path) -> pathlib.Path:
+    """Create a minimal git repo with copied commit/touched_tests/procedure tools and a stub target watch."""
+    tools_dir = tmp / "tools"
+    tools_dir.mkdir(parents=True)
+    for name in ("commit.py", "touched_tests.py", "procedure.py"):
+        shutil.copy2(ROOT / "tools" / name, tools_dir / name)
+    (tools_dir / "targets_watch.py").write_text(
+        "import sys\nprint('targets: 0; ok 0, REACHED 0, ERROR 0; wall 0.0s with 1 workers')\nsys.exit(0)\n",
+        encoding="utf-8",
+    )
+    (tmp / "CITATION.cff").write_text(
+        "authors:\n  - given-names: Test\n    family-names: User\n",
+        encoding="utf-8",
+    )
+    (tmp / "procedure").mkdir()
+    (tmp / "procedure" / "rules.toml").write_text("", encoding="utf-8")
+
+    pkg = tmp / "src" / "python" / "physics"
+    tests = pkg / "tests"
+    tests.mkdir(parents=True)
+    (pkg / "__init__.py").write_text("", encoding="utf-8")
+    (pkg / "mod.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (tests / "__init__.py").write_text("", encoding="utf-8")
+    (tests / "test_mod.py").write_text(
+        "import sys\nfrom physics import mod\nif mod.VALUE != 1:\n    raise AssertionError(f'expected 1 got {mod.VALUE}')\nprint('ok test_mod')\n",
+        encoding="utf-8",
+    )
+
+    subprocess.run(["git", "-C", str(tmp), "init"], check=True, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(tmp), "config", "user.name", "Test User"], check=True, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(tmp), "config", "user.email", "physics@misera.org"], check=True, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(tmp), "add", "."], check=True, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(tmp), "commit", "-m", "initial"], check=True, capture_output=True, text=True)
+    return tmp
+
+
+def test_commit_refuses_when_touched_test_fails() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        repo = _make_git_repo(pathlib.Path(td))
+        head_before = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        (repo / "src" / "python" / "physics" / "mod.py").write_text("VALUE = 2\n", encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, str(repo / "tools" / "commit.py"), "break mod", "src/python/physics/mod.py"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+        )
+        head_after = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        out = proc.stdout + proc.stderr
+        assert proc.returncode != 0, out
+        assert head_after == head_before, "commit should have been refused"
+
+
+def test_commit_succeeds_when_touched_test_passes() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        repo = _make_git_repo(pathlib.Path(td))
+        head_before = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        (repo / "src" / "python" / "physics" / "mod.py").write_text("VALUE = 1\nEXTRA = 2\n", encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, str(repo / "tools" / "commit.py"), "ok mod", "src/python/physics/mod.py"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+        )
+        head_after = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        out = proc.stdout + proc.stderr
+        assert proc.returncode == 0, out
+        assert head_after != head_before
+        assert "touched tests" in out.lower(), out
+
+
+def test_commit_no_tests_escape_warns_and_records_in_message() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        repo = _make_git_repo(pathlib.Path(td))
+        head_before = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        (repo / "src" / "python" / "physics" / "mod.py").write_text("VALUE = 2\n", encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, str(repo / "tools" / "commit.py"), "--no-tests", "skip failing test", "src/python/physics/mod.py"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+        )
+        head_after = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        msg = subprocess.run(["git", "-C", str(repo), "log", "-1", "--pretty=%B"], check=True, capture_output=True, text=True).stdout
+        out = proc.stdout + proc.stderr
+        assert proc.returncode == 0, out
+        assert head_after != head_before
+        assert "warning" in out.lower() and "--no-tests" in out, out
+        assert "--no-tests" in msg, msg
 
 
 def test_commit_dry_run_prints_touched_tests() -> None:

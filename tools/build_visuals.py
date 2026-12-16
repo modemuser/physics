@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 from book_pages import book_href  # noqa: E402
 from build_site_pages import render_shell  # noqa: E402
-from site_common import nav_section_for, section_line  # noqa: E402
+from site_common import A11Y_CSS, nav_section_for, section_line  # noqa: E402
 from site_words import sw, sw_html  # noqa: E402
 
 SRC = os.path.join(ROOT, "visuals")
@@ -98,6 +98,8 @@ def build(site_dir: str) -> str:
             if os.path.isdir(os.path.join(out, name)):
                 shutil.rmtree(os.path.join(out, name))
     shutil.copytree(os.path.join(SRC, "lib"), os.path.join(out, "lib"))
+    with open(os.path.join(out, "lib", "deck.css"), "a", encoding="utf-8") as f:   # the pieces carry no bar: the
+        f.write("\n/* the site's accessibility rules (site_common.A11Y_CSS) */\n" + A11Y_CSS)   # skip link, focus, less motion
     ids, vals = _claim_ids(), _values()
     new_modem = os.path.isfile(os.path.join(out, "modem.html"))
     parts = []

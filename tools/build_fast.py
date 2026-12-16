@@ -11,6 +11,11 @@ Every generator except the web papers (which keep their own pandoc passes, .cach
 read every record and write a page only where it changed) runs through tools/site_memo.py: not run at all when nothing
 it reads has changed. SITE_JOBS (default 4) generators run at a time; the papers' own processes are WEBBOOK_WORKERS.
 
+After the lanes, tools/build_site.sh lays tools/site_meta.py over every page (fast and full builds alike: the
+description, preview card, canonical address, icons, skip link; robots.txt, sitemap.xml, feed.xml, 404.html). The
+claim pages take it already in their lane (tools/claim_pages.py calls site_meta.decorate), so the last step rewrites
+only the pages that changed.
+
     python tools/build_fast.py          (from tools/build_site.sh --fast; the site's root is site/)
 """
 from __future__ import annotations

@@ -196,14 +196,15 @@
   }
 
   let data = null;
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const st = {
     tick: 0,
     phase: 0,
-    play: true,
+    play: !still,
     speed: 10,
     acc: 0,
     last: 0,
-    autoCycle: true,
+    autoCycle: !still,
     cycleTimer: 1.4,
     cycleIdx: 0,
     pickTarget: "A",
@@ -961,6 +962,7 @@
 
   Deck.loadData().then(function (d) {
     data = d;
+    if (still) { $("deck-play").textContent = "Play"; $("deck-play").setAttribute("aria-pressed", "false"); $("cycleBtn").setAttribute("aria-pressed", "false"); }
     buildDemoList();
     st.stageA = st.demoPairs[0]; // k = 3 sheet
     renderTables();

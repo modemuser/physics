@@ -50,6 +50,10 @@ try:
     import site_words as _SW  # type: ignore[import-not-found]
 except ImportError:
     _SW = None  # type: ignore[assignment]
+try:
+    import site_meta as _META  # type: ignore[import-not-found]
+except ImportError:
+    _META = None  # type: ignore[assignment]
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
 PLACEHOLDER_RE = re.compile(r"\b(CRY-NEW-\d+)\b")
@@ -497,6 +501,8 @@ class Pages:
         """Write a page of claims/ only when it differs from the file there (a rebuild leaves unchanged pages alone)."""
         self.written.add(name)
         path = os.path.join(self.out, name)
+        if name.endswith(".html") and _META is not None:   # the head block and skip link (tools/site_meta.py), so a
+            text = _META.decorate("claims/" + name, text)    # page is written once, whole, and left alone after
         try:
             with open(path, encoding="utf-8", newline="") as f:
                 if f.read() == text:
@@ -893,11 +899,12 @@ class Pages:
                                  + (" ..." if len(safe_scripts) > 12 else ""))
             for label, url in ru["outputs"]:
                 parts.append(f"<a href='{url}'>{label}</a>")
-            out.append("<li>" + " · ".join(parts) + "</li>")
-            if ru["cmds"]:
+            item = "<li>" + " · ".join(parts)
+            if ru["cmds"]:   # inside the item (a list holds only items), and reachable by keyboard when it scrolls
                 cleaned_cmds = [c for c in (self._clean_cmd_line(x) for x in ru["cmds"]) if c]
                 if cleaned_cmds:
-                    out.append("<pre>" + html.escape("\n".join(cleaned_cmds)) + "</pre>")
+                    item += "<pre tabindex='0'>" + html.escape("\n".join(cleaned_cmds)) + "</pre>"
+            out.append(item + "</li>")
         out.append("</ul>")
         if R["rerun_note"]:
             out.append("<p class='mute'>Re-run from the root of a clean clone with the packages of "

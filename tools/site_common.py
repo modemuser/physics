@@ -858,7 +858,7 @@ details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px;
 .wbtoc li.t2 a { padding-left: 16px; }
 .wbtoc li.k-chapter a { padding-left: 8px; font-weight: 600; margin-top: .35rem; }
 .wbtoc li.t3 a { padding-left: 20px; font-size: 12.5px; }
-.wbtoc .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25em; }
+.wbtoc .num { color: inherit; font-variant-numeric: tabular-nums; margin-right: .25em; }   /* the link's own colour: muted under the link's opacity fell below 4.5:1 */
 .wbtoc details.wbch > summary { list-style: none; cursor: default; position: relative; }
 .wbtoc details.wbch > summary::-webkit-details-marker { display: none; }
 .wbtoc details.wbch > summary::before { content: '\\25B8'; position: absolute; left: -6px; top: 3px; font-size: 10px; color: var(--muted); cursor: pointer; transition: transform .15s; }
@@ -1620,6 +1620,45 @@ a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://mo
 }
 """ % {"h": SITE_NAV_HEIGHT_PX, "h2": SITE_SUBNAV_HEIGHT_PX,
        "h_in": SITE_NAV_HEIGHT_PX - 1, "h2_in": SITE_SUBNAV_HEIGHT_PX - 1}
+
+# Accessibility, on every page that carries the bar (its stylesheet reaches every page: site.css, claims.css, and the
+# pages with their own styles through site_nav_style()). tools/test_site_meta.py checks each piece.
+#  - the skip link (tools/site_meta.py puts it first in <body>): hidden until it has the keyboard's focus;
+#  - a visible focus ring on everything a keyboard can reach;
+#  - links inside running text are underlined (colour alone does not tell a link from its sentence);
+#  - a reader who asks the system for less motion gets none: CSS animations and transitions stop here, and each
+#    canvas page starts paused under the same media query (hypercube, modem, visuals, proofs).
+A11Y_CSS = """\
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 1000;
+  padding: 8px 14px; border-radius: 4px;
+  background: var(--sn-bg, #fdfcfa); color: var(--sn-link, #1e4b82);
+  border: 2px solid var(--sn-link, #1e4b82);
+  font: 600 14px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 8px; }
+:focus-visible {
+  outline: 2px solid var(--sn-link, #1e4b82);
+  outline-offset: 2px;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sn-link, #1e4b82); outline-offset: 2px; }
+:where(p, dd, td, blockquote, figcaption, .breadcrumb, .counts-foot, main li, .site-wrap li, .wbpage li:not(.wbtoc li)):not(.subnav) a:not(.iconlink):not(.home):not(.page-action) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+"""
+SITE_NAV_CSS += A11Y_CSS
 
 
 def site_css(font_prefix: str = "fonts/") -> str:

@@ -8,7 +8,9 @@
   const CLS = {}; D.classes.forEach((c) => { CLS[c.E + "," + c.Q] = c; });
   // ONE route through the page: one root, one clock. T counts the year's ticks; t = T mod 30 is the tick of the day;
   // closing (0..1) is the day's close, when the modem curls the coil into the ring and lays it on the chart.
-  const st = { T: 0, t: 0, closing: -1, yaw: 0.55, run: true };
+  // a reader who asks for less motion gets the page standing still; play starts it
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const st = { T: 0, t: 0, closing: -1, yaw: 0.55, run: !still };
   const tickNow = () => st.T % DAY;
   const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
   const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
@@ -247,6 +249,7 @@
 
   // ---------- controls ----------
   const play = document.getElementById("mp-play");
+  if (still) play.textContent = WD["mp.play"];
   play.addEventListener("click", () => { st.run = !st.run; play.textContent = st.run ? WD["mp.pause"] : WD["mp.play"]; });
   document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; st.root = D.multiplets[st.mult].default_root; drawAll(); });
   const speed = document.getElementById("mp-speed");

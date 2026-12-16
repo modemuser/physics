@@ -50,6 +50,32 @@ def test_the_package_root_is_split_four_ways() -> None:
     assert not _outside_the_four()
 
 
+def _meetings_in_the_machine() -> list[str]:
+    import ast
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "machine")
+    found = []
+    for f in sorted(os.listdir(root)):
+        if not f.endswith(".py"):
+            continue
+        tree = ast.parse(open(os.path.join(root, f)).read())
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and "meet" in n.name.lower():
+                found.append(f"machine/{f}:{n.name}")
+            elif isinstance(n, ast.ImportFrom) and any("meet" in a.name.lower() for a in n.names):
+                found.append(f"machine/{f}: imports " + ", ".join(a.name for a in n.names if "meet" in a.name.lower()))
+    return found
+
+
+@expected_failure(lambda: f"{len(_meetings_in_the_machine())} meetings defined or imported in the machine: "
+                  + "; ".join(_meetings_in_the_machine()))
+def test_the_machine_only_ticks() -> None:
+    """Tom, 16 Dec: the machine only ticks, and every meeting is the modem's ("It is a strong statement, but we should
+    take it very seriously and put it in code and to the test"). The bracket [E_a, E_b] is math; finding two chronons
+    at one place is the modem's (places are the modem's); the event is the observer's. So no module of physics/machine
+    defines a meeting or reads one: the machine is the tick, the chronons and the holons."""
+    assert not _meetings_in_the_machine()
+
+
 def main() -> int:
     return run_module(globals())
 

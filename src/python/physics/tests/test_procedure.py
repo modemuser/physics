@@ -341,6 +341,23 @@ def test_a_run_folder_holds_no_script_without_its_reason() -> None:
     assert bad == [], bad
 
 
+def test_every_test_module_is_run_by_run_all() -> None:
+    """Rule 1's full suite (tests/run_all.py) runs every test module of the package: a module it does not import is a
+    set of targets nobody runs (16 Dec: sixteen were missing, among them the day's CPT tests)."""
+    import ast
+    here = Path(__file__).resolve().parent
+    tree = ast.parse((here / "run_all.py").read_text())
+    imported = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level == 1:
+            pkg = (node.module or "").replace(".", "/")
+            for a in node.names:
+                imported.add(f"{pkg}/{a.name}" if pkg else a.name)
+    files = {str(f.relative_to(here).with_suffix("")) for f in here.rglob("test_*.py")}
+    assert sorted(files - imported) == [], sorted(files - imported)
+
+
+
 def main() -> int:
     return run_module(globals())
 

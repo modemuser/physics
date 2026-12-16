@@ -44,6 +44,7 @@ from .machine import test_screen_layers
 from .machine import test_found_meetings
 from .modem import test_fluid
 from .e8 import test_bulk_boundary
+from . import test_dictionary as test_the_dictionary
 from . import test_marks
 from .nuclei import test_crust, test_end_of_table, test_star
 from .spacetime import test_echoes, test_freeze, test_kerr_newman, test_spinning
@@ -76,6 +77,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/found meetings", test_found_meetings),
     ("modem/fluid", test_fluid),
     ("e8/bulk boundary", test_bulk_boundary),
+    ("the dictionary", test_the_dictionary),
     ("marks", test_marks),
 )
 

@@ -71,6 +71,12 @@ from .nuclei import test_white_dwarf
 from .nuclei import test_white_dwarf_cooling
 from .spacetime import test_echoes, test_freeze, test_kerr_newman, test_spinning
 from .thermo import test_moving
+from .spacetime import test_relativity_bounds, test_cosmology_bounds
+from .quantum import test_foundation_bounds
+from .particles import test_particle_bounds
+from .nuclei import test_bbn_targets
+from .modem import test_screening_targets
+from .laws import test_established_reached
 # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("paper sheets", test_paper_sheets), ("site status", test_site_status), ("established", test_established), ("established/atomic_nuclear", test_est_atomic_nuclear), ("established/cosmology", test_est_cosmology), ("established/electromagnetism", test_est_electromagnetism), ("established/gauge", test_est_gauge), ("established/generations", test_est_generations), ("established/gravitation", test_est_gravitation), ("established/matter", test_est_matter), ("established/particles", test_est_particles), ("established/quantum", test_est_quantum), ("established/spacetime", test_est_spacetime), ("established/thermodynamics", test_est_thermodynamics), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
@@ -121,6 +127,10 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("the dictionary", test_the_dictionary),
     ("marks", test_marks),
     ("three sides", test_three_sides),
+    ("spacetime/relativity bounds", test_relativity_bounds), ("spacetime/cosmology bounds", test_cosmology_bounds),
+    ("quantum/foundation bounds", test_foundation_bounds), ("particles/particle bounds", test_particle_bounds),
+    ("nuclei/bbn targets", test_bbn_targets), ("modem/screening targets", test_screening_targets),
+    ("laws/established reached", test_established_reached),
 )
 
 

@@ -1120,7 +1120,7 @@
     function loop(ts) {
       const dt = Math.min(0.1, (ts - st.last) / 1000 || 0);
       st.last = ts;
-      st.pulse = (st.pulse + dt * 4.2) % (Math.PI * 2);
+      if (!still) st.pulse = (st.pulse + dt * 4.2) % (Math.PI * 2);   // the highlight's pulse rests too
       if (st.play) {
         st.acc += dt * st.speed;
         if (st.acc >= 1) {

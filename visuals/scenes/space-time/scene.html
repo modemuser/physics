@@ -188,20 +188,21 @@
 
   const $ = id => document.getElementById(id);
 
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const st = {
     tab: "cube",      // "cube" | "storeys"
     storey: 12,
     split: -1,        // -1 or 0, 1, 2
     walkKey: "tick",  // "tick" | "weyl" | "dirac"
     step: 0,
-    play: true,
+    play: !still,
     speed: 2,
     acc: 0,
     hold: 0,
     lastTs: 0,
     yaw: 0.62,
     pitch: 0.36,
-    autoOrbit: true,
+    autoOrbit: !still,
     cycleAnim: null,
     tetRot: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
   };
@@ -858,6 +859,7 @@
 
   Deck.loadData().then(d => {
     data = d;
+    if (still) { $("deck-play").textContent = "Play"; $("deck-play").setAttribute("aria-pressed", "false"); }
     buildNumbers();
     drawAll();
     requestAnimationFrame(frameLoop);

@@ -432,6 +432,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The magnetic anomalies": ("anomalous_moment",),
     "The strong force and collisions": ("collision_labels", "collision_targets"),
     "Phases and the clock": ("phase_reach",),
+    "Mirrors and the arrow of time": ("cpt",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning"),
     "The Hubble constant": ("cosmos",),
     "Dark matter": ("higher",),

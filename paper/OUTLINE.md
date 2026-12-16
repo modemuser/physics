@@ -604,6 +604,8 @@ which link order) and prints it in full in the sheets (below).
   (established QCD's own miss below charm, +1.4); the R windows now use the series to a^3.
 - Compact stars (9 since 16 Dec, run 2716): `nuclei.test_star` (five) and `nuclei.test_crust` (BPS's sequence, the sequence
   from measured masses, the measured part's takeovers, APR's proton fraction).
+- Mirrors and the arrow of time (5, added 16 Dec, run 2718): `machine.test_cpt` (running back is CP run forward;
+  a reversal that negates every charge; every meeting run back; the half turn on both pairs; T broken as much as CP).
   (The counts above are of their day; the letter's section 6 and test_paper.LETTER_GROUPS hold the current ones.)
 
 The abstract names A (the quark masses), B (Cabibbo's angle) and E (the light nuclei) as not yet reached.

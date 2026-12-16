@@ -735,3 +735,126 @@ def radar(u0: float, v: float, U: float, T: float) -> tuple[float, float]:
     t1 = (U - u0 - sgn * T) / (v - sgn)
     t2 = (U - u0 + sgn * T) / (v + sgn)
     return (t1 + t2) / 2, (t2 - t1) / 2
+
+
+# -- C, P and the plate's own reversal (run 2718) -------------------------------------------------------------------
+def copy_plate(p: Plate) -> Plate:
+    """A copy of the plate, every array its own."""
+    import copy
+    return copy.deepcopy(p)
+
+
+def conjugate(p: Plate) -> Plate:
+    """C: every root to its opposite, the hidden ones too (in the tick-0 frame, which -1 commutes with)."""
+    q = copy_plate(p)
+    q.root = NEG[q.root]
+    for name in ('hid', 'under_mate', 'under_own'):
+        v = getattr(q, name)
+        if v is not None:
+            setattr(q, name, NEG[v])
+    return q
+
+
+def invert(p: Plate) -> Plate:
+    """P: every place through the centre, x -> -x on the plate (mod L), the four links' coordinates with it, c -> -c
+    (on the links this inverts the lattice time T = sum c as well as space)."""
+    q = copy_plate(p)
+    q.c = -q.c
+    q.origin = ((-q.origin) % q.L).astype(np.int32)
+    return q
+
+
+def _first_inverter() -> NDArray[np.int64]:
+    """An element c of W(E8) with c w c^-1 = w^-1, made from the tick's own word: w^-1 is the same reflections in the
+    reverse order, and moving the first applied reflection s_k to the end is conjugation by s_k (s_k w s_k); a search
+    over the orders of the word (each a direction on the edges of the diagram) reaches the reversed one."""
+    from collections import deque
+    order = tuple(tick.applied(tick.STANDARD_ORDER))
+    S = e8.S
+    adj = [(a, b) for a in order for b in order if a != b and not bool((S[a] @ S[b] == S[b] @ S[a]).all())]
+
+    def key(o: tuple[int, ...]) -> frozenset[tuple[int, int]]:
+        pos = {n: i for i, n in enumerate(o)}
+        return frozenset((a, b) for a, b in adj if pos[a] < pos[b])
+
+    target = key(tuple(reversed(order)))
+    seen = {key(order)}
+    queue: deque[tuple[tuple[int, ...], NDArray[np.int64]]] = deque([(order, e8.I8.copy())])
+    while queue:
+        o, c = queue.popleft()
+        if key(o) == target:
+            return c
+        pos = {n: i for i, n in enumerate(o)}
+        for k in o:
+            if all(pos[b] > pos[k] for a, b in adj if a == k):          # a source: it may be applied first
+                o2 = tuple(n for n in o if n != k) + (k,)
+                if key(o2) not in seen:
+                    seen.add(key(o2))
+                    queue.append((o2, S[k] @ c))
+    raise AssertionError('the reversed word was not reached')
+
+
+def inverters() -> list[NDArray[np.int64]]:
+    """The sixty elements c of W(E8) with c w c = w^-1 (HL-17): +-c_1 w^k, k = 0..29, c_1 any one of them."""
+    c1, w = _first_inverter(), tick.tick_matrix()
+    out, wk = [], e8.I8.copy()
+    for _ in range(tick.DAY):
+        out += [c1 @ wk, -(c1 @ wk)]
+        wk = w @ wk
+    return out
+
+
+def _the_inverter() -> NDArray[np.int64]:
+    """c0: the inverter with w c0 theta = -theta.  The hop needs <w c alpha, theta> = +-<alpha, theta> for every alpha
+    (a run forward of c alpha retraces the run back of alpha), i.e. w c theta = +-theta: of the sixty only +-c0."""
+    w, th = tick.tick_matrix(), np.array(e8.THETA, dtype=np.int64)
+    found = [c for c in inverters() if bool((w @ c @ th == -th).all())]
+    assert len(found) == 1
+    return found[0]
+
+
+INVERTER: NDArray[np.int64] = _the_inverter()
+REVERSE_ROOT: dict[int, NDArray[np.int16]] = {
+    s: np.array([e8.INDEX[tuple(int(v) for v in (s * INVERTER) @ R[i])] for i in range(ROOT_COUNT)], dtype=np.int16)
+    for s in (1, -1)
+}
+
+
+def _plate_map(layout: str, sign: int) -> NDArray[np.int64]:
+    """A: the map of the plate with LAYOUTS[layout][j] A = sign LAYOUTS[layout][3 - j] (links reversed in order)."""
+    lay = LAYOUTS[layout]
+    rows = next((i, j) for i in range(4) for j in range(i + 1, 4) if int(np.linalg.det(lay[[i, j]].astype(float))) != 0)
+    sub = lay[list(rows)].astype(float)
+    img = sign * lay[[3 - rows[0], 3 - rows[1]]].astype(float)
+    a = np.linalg.solve(sub, img).round().astype(np.int64)
+    assert bool((lay @ a == sign * lay[::-1]).all()), 'the layout does not carry the reversed links'
+    return a
+
+
+def reverse(p: Plate, sign: int = 1) -> Plate:
+    """Theta, the plate's own reversal: theta(unstep^n S) = step^n theta(S) (tests/machine/test_cpt.py).
+
+        (x, alpha, t)  ->  (M x, c alpha, -t),    c = sign c0,    (M x)_(3 - j) = sign x_j
+
+    c w c = w^-1 turns the tick round; the links' order t mod 4 runs backwards on j -> 3 - j; the hop carries
+    over because w c0 theta = -theta.  On the plate's pixels M is the map A of the layout.  Hidden roots (tick-0
+    frame) go by c, since w^t c = c w^-t.  For the meetings that are their own inverse (True, 'light', 'pass') the
+    meeting of the present tick is applied first: it sits on the boundary of the tick, after the hop going forward,
+    before it going back.  'fuse' is not its own inverse and gets none: a fused chronon keeps its fusion with the tick
+    of fusion f carried to -f (no reversal of a fusing plate exists; the target test says so)."""
+    q = copy_plate(p)
+    if q.meet in (True, 'light', 'pass'):
+        q._meeting(False)
+    m = REVERSE_ROOT[sign]
+    q.root = m[q.root]
+    for name in ('hid', 'under_mate', 'under_own'):
+        v = getattr(q, name)
+        if v is not None:
+            setattr(q, name, m[v])
+    q.c = (sign * q.c[:, ::-1]).astype(np.int32)
+    q.origin = ((q.origin @ _plate_map(q.layout, sign)) % q.L).astype(np.int32)
+    if q.off_t is not None and q.on is not None:
+        q.off_t = np.where(q.on, -1, -q.off_t).astype(np.int64)
+    q.t = -q.t
+    q.met, q.log, q.hist, q.track = (0, 0, 0), [], [], False
+    return q

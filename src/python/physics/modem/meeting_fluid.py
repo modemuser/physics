@@ -313,22 +313,24 @@ def _is_weight_diagonal(s: NDArray[Any]) -> bool:
 def _weight_maps() -> dict[str, Any]:
     """Static E8 weight-block maps separating pure-root classes (1, 2, 14) from Cartan-bearing ones (72, 304)."""
     blks = _blocks()
-    p1 = blks[1][0][:, 0] // DIM
+    d1, d2, d14, d72, d304 = sorted(blks)
+    p1 = blks[d1][0][:, 0] // DIM
 
-    p2, q2 = blks[2][0] // DIM, blks[2][0] % DIM
+    p2, q2 = blks[d2][0] // DIM, blks[d2][0] % DIM
     a2 = np.zeros((ROOT_COUNT, ROOT_COUNT), dtype=float)
     a2[p2, q2] = 1.0
 
-    p14, q14 = blks[14][0] // DIM, blks[14][0] % DIM
+    p14, q14 = blks[d14][0] // DIM, blks[d14][0] % DIM
     a14 = np.zeros((ROOT_COUNT, ROOT_COUNT), dtype=float)
     a14[p14, q14] = 1.0
     m14_t = np.zeros((ROOT_COUNT, len(p14)), dtype=float)
     m14_t[p14, np.arange(len(p14))[:, None]] = 1.0
 
-    idx72 = blks[72][0]
+    idx72 = blks[d72][0]
     p72, q72 = idx72 // DIM, idx72 % DIM
     nb72 = len(idx72)
-    r72_pos = np.nonzero((p72 < ROOT_COUNT) & (q72 < ROOT_COUNT))[1].reshape(nb72, 56)
+    r72_pos = np.nonzero((p72 < ROOT_COUNT) & (q72 < ROOT_COUNT))[1].reshape(nb72, -1)
+    r72 = int(r72_pos.shape[1])
     p72_pos = np.empty((nb72, RANK), dtype=np.int64)
     q72_pos = np.empty((nb72, RANK), dtype=np.int64)
     for b in range(nb72):
@@ -340,19 +342,19 @@ def _weight_maps() -> dict[str, Any]:
     c72 = q72[np.arange(nb72), p72_pos[:, 0]]
     rp72 = np.take_along_axis(p72, r72_pos, axis=1)
     rq72 = np.take_along_axis(q72, r72_pos, axis=1)
-    cols_r = np.arange(nb72 * 56)
+    cols_r = np.arange(nb72 * r72)
     s72_r = sp.csr_matrix(
-        (np.ones(2 * nb72 * 56), (np.concatenate([rp72.ravel(), rq72.ravel()]), np.concatenate([cols_r, cols_r]))),
-        shape=(ROOT_COUNT, nb72 * 56),
+        (np.ones(2 * nb72 * r72), (np.concatenate([rp72.ravel(), rq72.ravel()]), np.concatenate([cols_r, cols_r]))),
+        shape=(ROOT_COUNT, nb72 * r72),
     )
-    r72_in = sp.csr_matrix((np.ones(nb72 * 56), (cols_r, rp72.ravel())), shape=(nb72 * 56, ROOT_COUNT))
+    r72_in = sp.csr_matrix((np.ones(nb72 * r72), (cols_r, rp72.ravel())), shape=(nb72 * r72, ROOT_COUNT))
     flat72_pp = (rp72[:, :, None] * ROOT_COUNT + rp72[:, None, :]).ravel()
     flat72_qp = (rq72[:, :, None] * ROOT_COUNT + rp72[:, None, :]).ravel()
     flat72_cp = (c72[:, None] * ROOT_COUNT + rp72).ravel()
     flat72_pc = (rp72 * ROOT_COUNT + c72[:, None]).ravel()
     flat72_qc = (rq72 * ROOT_COUNT + c72[:, None]).ravel()
 
-    idx304 = blks[304][0][0]
+    idx304 = blks[d304][0][0]
     p304, q304 = idx304 // DIM, idx304 % DIM
     r304_pos = np.nonzero((p304 < ROOT_COUNT) & (q304 < ROOT_COUNT))[0]
     c304_raw = np.nonzero((p304 >= ROOT_COUNT) & (q304 >= ROOT_COUNT))[0]
@@ -361,6 +363,7 @@ def _weight_maps() -> dict[str, Any]:
     perm304 = np.concatenate([r304_pos, c304_pos])
 
     return {
+        "d14": d14, "d72": d72, "d304": d304, "r72": r72,
         "p1": p1,
         "a2": a2, "d2_deg": a2.sum(axis=1),
         "p14": p14, "q14": q14, "a14": a14, "d14_deg": a14.sum(axis=1), "m14_t": m14_t,
@@ -378,28 +381,30 @@ def _theta_blocks(theta: float) -> dict[str, Any]:
     wm = _weight_maps()
     u = _unitaries(float(theta))
 
-    prob14_0 = np.abs(u[14][0]) ** 2
-    a14, b14, c14 = float(prob14_0[0, 0]), float(prob14_0[0, 13]), float(prob14_0[0, 1])
+    d14, d72, d304, r72 = wm["d14"], wm["d72"], wm["d304"], wm["r72"]
+    n72_p = r72 + RANK
+    prob14_0 = np.abs(u[d14][0]) ** 2
+    a14, b14, c14 = float(prob14_0[0, 0]), float(prob14_0[0, d14 - 1]), float(prob14_0[0, 1])
 
     perm72 = wm["perm72"]
-    u72 = np.take_along_axis(np.take_along_axis(u[72], perm72[:, :, None], axis=1), perm72[:, None, :], axis=2)
-    u72_all_r = u72[:, :, :56]
-    u72_all_p = u72[:, :, 56:64]
-    u72_all_q = u72[:, :, 64:]
+    u72 = np.take_along_axis(np.take_along_axis(u[d72], perm72[:, :, None], axis=1), perm72[:, None, :], axis=2)
+    u72_all_r = u72[:, :, :r72]
+    u72_all_p = u72[:, :, r72:n72_p]
+    u72_all_q = u72[:, :, n72_p:]
 
     perm304 = wm["perm304"]
-    u304 = u[304][0][np.ix_(perm304, perm304)]
+    u304 = u[d304][0][np.ix_(perm304, perm304)]
     u304_rr = u304[:ROOT_COUNT, :ROOT_COUNT]
     u304_rc = u304[:ROOT_COUNT, ROOT_COUNT:]
     u304_cr = u304[ROOT_COUNT:, :ROOT_COUNT]
     u304_cc = u304[ROOT_COUNT:, ROOT_COUNT:]
 
-    u72_pr = u72_all_r[:, 56:64, :]
-    u72_qr = u72_all_r[:, 64:, :]
-    u72_pp = u72_all_p[:, 56:64, :]
-    u72_qp = u72_all_p[:, 64:, :]
-    u72_pq = u72_all_q[:, 56:64, :]
-    u72_qq = u72_all_q[:, 64:, :]
+    u72_pr = u72_all_r[:, r72:n72_p, :]
+    u72_qr = u72_all_r[:, n72_p:, :]
+    u72_pp = u72_all_p[:, r72:n72_p, :]
+    u72_qp = u72_all_p[:, n72_p:, :]
+    u72_pq = u72_all_q[:, r72:n72_p, :]
+    u72_qq = u72_all_q[:, n72_p:, :]
 
     return {
         "k14_diag": a14 + b14 - 2 * c14,
@@ -449,8 +454,10 @@ def _bilinear_weight_diag_parts(
         + ((u_all_p @ rho1) * tb["u72_all_p_c"]).sum(axis=2) * f2c[:, None]
         + ((u_all_q @ rho2) * tb["u72_all_q_c"]).sum(axis=2) * f1c[:, None]
     )
-    f_out += wm["s72_r"] @ y_diag72[:, :56].ravel()
-    f_out[c72] += y_diag72[:, 56:64].sum(axis=1) + y_diag72[:, 64:].sum(axis=1)
+    r72 = wm["r72"]
+    n72_p = r72 + RANK
+    f_out += wm["s72_r"] @ y_diag72[:, :r72].ravel()
+    f_out[c72] += y_diag72[:, r72:n72_p].sum(axis=1) + y_diag72[:, n72_p:].sum(axis=1)
 
     u_pr, u_qr = tb["u72_pr"], tb["u72_qr"]
     rho_out = (u_pr * x_r72[:, None, :]).transpose(1, 0, 2).reshape(RANK, -1) @ tb["u72_pr_c_flat"]
@@ -673,26 +680,28 @@ def _root_columns(theta: float) -> NDArray[np.complex128]:
 
     # d = 72: root inputs (x_R) and E_c (x) I_8 (x_Q)
     c72 = wm["c72"]
+    r72 = wm["r72"]
+    n72_p = r72 + RANK
     prob72_all_r = tb["prob72_all_r"]
-    prob72_rr_w = prob72_all_r[:, :56, :].ravel()
+    prob72_rr_w = prob72_all_r[:, :r72, :].ravel()
     rr_flat = (
         np.bincount(wm["flat72_pp"], weights=prob72_rr_w, minlength=ROOT_COUNT * ROOT_COUNT)
         + np.bincount(wm["flat72_qp"], weights=prob72_rr_w, minlength=ROOT_COUNT * ROOT_COUNT)
-        + np.bincount(wm["flat72_cp"], weights=prob72_all_r[:, 56:, :].sum(axis=1).ravel(), minlength=ROOT_COUNT * ROOT_COUNT)
+        + np.bincount(wm["flat72_cp"], weights=prob72_all_r[:, r72:, :].sum(axis=1).ravel(), minlength=ROOT_COUNT * ROOT_COUNT)
     )
     prob_q_sum = (np.abs(tb["u72_all_q"]) ** 2).sum(axis=2)
-    prob_q_r_w = prob_q_sum[:, :56].ravel()
+    prob_q_r_w = prob_q_sum[:, :r72].ravel()
     rr_flat += (
         np.bincount(wm["flat72_pc"], weights=prob_q_r_w, minlength=ROOT_COUNT * ROOT_COUNT)
         + np.bincount(wm["flat72_qc"], weights=prob_q_r_w, minlength=ROOT_COUNT * ROOT_COUNT)
     )
     rr += rr_flat.reshape(ROOT_COUNT, ROOT_COUNT)
-    rr[c72, c72] += prob_q_sum[:, 56:].sum(axis=1)
+    rr[c72, c72] += prob_q_sum[:, r72:].sum(axis=1)
 
     u_pr, u_qr = tb["u72_pr"], tb["u72_qr"]
     cart72_r = (
         np.einsum("bmr,bnr->brmn", u_pr, u_pr.conj()) + np.einsum("bmr,bnr->brmn", u_qr, u_qr.conj())
-    ).reshape(len(c72) * 56, RANK * RANK)
+    ).reshape(len(c72) * r72, RANK * RANK)
     out[ROOT_COUNT:, :] += (wm["r72_in"].T @ cart72_r).T
     u_pq, u_qq = tb["u72_pq"], tb["u72_qq"]
     out[ROOT_COUNT:, c72] += (
@@ -720,10 +729,12 @@ def _cartan_columns(theta: float) -> NDArray[np.complex128]:
     out = np.zeros((NCOORD, RANK * RANK), dtype=complex)
 
     # d = 72: only x_P = E_ij (for (H_i, c)) is nonzero
+    r72 = wm["r72"]
+    n72_p = r72 + RANK
     u72_all_p = tb["u72_all_p"]                                                 # (240, 72, 8)
     y72_diag = np.einsum("bki,bkj->bkij", u72_all_p, u72_all_p.conj())          # (240, 72, 8, 8)
-    out[:ROOT_COUNT, :] += wm["s72_r"] @ y72_diag[:, :56, :, :].reshape(len(wm["c72"]) * 56, RANK * RANK)
-    out[wm["c72"], :] += (y72_diag[:, 56:64, :, :].sum(axis=1) + y72_diag[:, 64:, :, :].sum(axis=1)).reshape(len(wm["c72"]), RANK * RANK)
+    out[:ROOT_COUNT, :] += wm["s72_r"] @ y72_diag[:, :r72, :, :].reshape(len(wm["c72"]) * r72, RANK * RANK)
+    out[wm["c72"], :] += (y72_diag[:, r72:n72_p, :, :].sum(axis=1) + y72_diag[:, n72_p:, :, :].sum(axis=1)).reshape(len(wm["c72"]), RANK * RANK)
     u72_pp, u72_qp = tb["u72_pp"], tb["u72_qp"]
     out[ROOT_COUNT:, :] += (
         np.einsum("bmi,bnj->mnij", u72_pp, u72_pp.conj()) + np.einsum("bmi,bnj->mnij", u72_qp, u72_qp.conj())

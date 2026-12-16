@@ -389,7 +389,7 @@ def _quadrature(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, A
 
 
 @lru_cache(maxsize=1)
-def _quadrature_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:
+def _quadrature_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:  # number: quadrature nodes
     """Positive octant (qx, qy, qz > 0) of _quadrature (exact 1/8 slice by mu -> -mu and phi -> +-phi, pi - phi)."""
     turn = alphabet.turn()
     mu, wmu = np.polynomial.legendre.leggauss(n_mu)
@@ -398,7 +398,7 @@ def _quadrature_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple
 
 
 @lru_cache(maxsize=1)
-def _quadrature_half_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:
+def _quadrature_half_octant(n_r: int = 160, n_mu: int = 48, n_phi: int = 96) -> tuple[Arr, Arr]:  # number: quadrature nodes
     """D_4h fundamental domain (qx > qy > 0, qz > 0) of _quadrature (exact 1/16 slice including qx <-> qy)."""
     turn = alphabet.turn()
     mu, wmu = np.polynomial.legendre.leggauss(n_mu)
@@ -422,7 +422,7 @@ def _sums(beta: float, b: tuple[float, float, float], m: float) -> Sums:
     if b == (0.0, 0.0, 0.0):
         q, w = _quadrature_half_octant()
         E, v = _energy_and_velocity(q, m)
-        f = 16.0 * w * np.exp(-beta * E)
+        f = 16.0 * w * np.exp(-beta * E)  # number: 16-fold D4h half-octant multiplicity
         vq_xy = 0.5 * float((f * (v[:, 0] * q[:, 0] + v[:, 1] * q[:, 1])).sum())
         vq_zz = float((f * (v[:, 2] * q[:, 2])).sum())
         vq = np.diag([vq_xy, vq_xy, vq_zz])
@@ -601,7 +601,7 @@ class Gas:
         x0, x1, x2 = self.x[:, 0], self.x[:, 1], self.x[:, 2]
         k0, k1, k2 = np.rint(0.5 * x0), np.rint(0.5 * x1), np.rint(0.5 * x2)
         d0, d1, d2 = x0 - 2.0 * k0, x1 - 2.0 * k1, x2 - 2.0 * k2
-        odd = (np.abs(d0) + np.abs(d1) + np.abs(d2)) > 1.5
+        odd = (np.abs(d0) + np.abs(d1) + np.abs(d2)) > 1.5  # number: L1 Voronoi midpoint between BCC even and odd sublattices
         p0 = (2 * k0.astype(np.int64) + np.where(odd, np.where(d0 >= 0.0, 1, -1), 0)) % bx
         p1 = (2 * k1.astype(np.int64) + np.where(odd, np.where(d1 >= 0.0, 1, -1), 0)) % by
         p2 = (2 * k2.astype(np.int64) + np.where(odd, np.where(d2 >= 0.0, 1, -1), 0)) % bz
@@ -622,7 +622,7 @@ class Gas:
         """Every pair at one place, in a random order within each place."""
         codes = self.places()
         vol = int(self.box[0]) * int(self.box[1]) * int(self.box[2])
-        if vol <= 4_000_000:
+        if vol <= 4_000_000:  # number: bincount allocation guard
             counts = np.bincount(codes)
             w_multi = np.nonzero(counts[codes] >= 2)[0]
             if not len(w_multi):

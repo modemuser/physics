@@ -127,8 +127,8 @@ def test_joint_dispersion_and_gradient_matches_separate_calls() -> None:
     """Guard: joint (E, v) evaluation from one cos/sin pass agrees with separate energy() and velocity() to < 1e-14."""
     rng = np.random.default_rng(17)
     q_rand = rng.uniform(-2.0, 2.0, size=(200, 3))
-    q_edge = np.array([[0.0, 0.0, 0.0], [0.7, 0.0, 0.0], [1.0, 1.0, 1.0], [math.pi / 2, 0.0, 0.0],
-                       [math.pi / 2, math.pi / 2, 0.0]])
+    q_edge = np.array([[0.0, 0.0, 0.0], [0.7, 0.0, 0.0], [1.0, 1.0, 1.0], [TURN / 4, 0.0, 0.0],
+                       [TURN / 4, TURN / 4, 0.0]])
     q = np.vstack([q_rand, q_edge])
     for m in (0.0, 0.1):
         E_ref, v_ref = FL.energy(q, m), FL.velocity(q, m)

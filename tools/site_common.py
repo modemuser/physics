@@ -867,7 +867,8 @@ p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
 .wb li { margin: .25em 0; }
 .wb .math.display { display: block; margin: .8em 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; padding: .15em 0; max-width: 100%; }
-mjx-container { max-width: 100%; }
+mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; }
 .wb table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; border-top: 1.5px solid var(--rule-heavy); border-bottom: 1.5px solid var(--rule-heavy); font: 14.5px/1.45 var(--font-ui); }
 .wb th { font: 600 12px/1.35 var(--font-caps); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; border-bottom: 1px solid var(--rule-mid); vertical-align: bottom; padding: .42rem .65rem; }
 .wb td { vertical-align: top; padding: .42rem .65rem; border-bottom: 1px solid var(--line); }

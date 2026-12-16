@@ -127,6 +127,11 @@ BATCH18_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("progress-est", "one-map.html#H-153", "Progress: established results (H-153 Chandrasekhar's limit)"),
 )
 
+BATCH19_CAPTURES: tuple[tuple[str, str, str], ...] = (
+    ("book-overflow", "book.html#first-atom", "Book at 390 px: section 19.1 (formerly 482 px overflow)"),
+    ("progress-est", "one-map.html#H-174", "Progress: established results (H-174 Newton inverse-square limit)"),
+)
+
 _SCROLL_DRILLDOWN_JS = (
     "(function () {"
     "  var p = document.querySelector('.sb-entry-panel');"
@@ -199,6 +204,10 @@ BATCH17_ACTIONS: dict[str, str] = {
 BATCH18_ACTIONS: dict[str, str] = {
     "front-card": "(function(){var el=document.getElementById('start-here');if(el)el.scrollIntoView({block:'center',behavior:'instant'});return true;})()",
     "book-map": "(function(){var el=document.getElementById('the-theories-on-one-map');if(el){el.scrollIntoView({block:'start',behavior:'instant'});window.scrollBy(0,-64);}return true;})()",
+}
+
+BATCH19_ACTIONS: dict[str, str] = {
+    "book-overflow": "(function(){var ps=document.querySelectorAll('.wb p');for(var i=0;i<ps.length;i++){if(ps[i].textContent.indexOf('The 1s runs')>=0){ps[i].scrollIntoView({block:'center',behavior:'instant'});return true;}}var el=document.getElementById('first-atom');if(el){el.scrollIntoView({block:'start',behavior:'instant'});window.scrollBy(0,-64);}return true;})()",
 }
 
 
@@ -673,10 +682,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch15", action="store_true", help="Capture Batch 15 (ladder, 5 glances, dataset pictures & drawers, Koide, paper sheets)")
     ap.add_argument("--batch16", action="store_true", help="Capture Batch 16 (6-section nav, right toggles, unskewed HTML, per-dataset status, Koide MathJax, PDG mu MASS)")
     ap.add_argument("--batch17", action="store_true", help="Capture Batch 17 (Progress, Proofs, NIST Lamb shift, tick w)")
+    ap.add_argument("--batch19", action="store_true", help="Capture Batch 19 (book 390 px overflow site, Progress established results)")
     ap.add_argument("--batch18", action="store_true", help="Capture Batch 18 (front newcomer card, The theories on one map, Status, Progress established)")
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
-    if a.batch18:
+    if a.batch19:
+        caps, acts, title = BATCH19_CAPTURES, BATCH19_ACTIONS, "Batch 19 screenshots"
+    elif a.batch18:
         caps, acts, title = BATCH18_CAPTURES, BATCH18_ACTIONS, "Batch 18 screenshots"
     elif a.batch17:
         caps, acts, title = BATCH17_CAPTURES, BATCH17_ACTIONS, "Batch 17 screenshots"

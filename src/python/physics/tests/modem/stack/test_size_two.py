@@ -42,10 +42,11 @@ def test_a_chronons_tick_carries_at_most_one_bit() -> None:
 @expected_failure(lambda: f"a lone chronon of the 60 ({_names(_SIXTY)}) moves 2 links on its size-two tick under the "
                           "package's rule c -> c + g n_j (Tom's 'follow the bits'); the 180 others never more than 1")
 def test_one_link_a_step_for_every_lone_chronon() -> None:
-    """Target: no chronon's place, alone at its place, moves more than one link in one tick on E12's four links."""
+    """Target: no chronon's place, alone at its place, moves more than one link in one tick on E12's four links, with the
+    bit read whole (v = g)."""
     bad = []
     for r in ROOTS:
-        P = Places()
+        P = Places(reading="whole")
         pid = P.add([r])
         P.step(tick.DAY)
         path = P.places[pid].path
@@ -60,9 +61,9 @@ def test_one_link_a_step_on_the_line_over_any_two_ticks_or_more() -> None:
     """Target, the light-cone form on one line (probe e, i): over any k >= 2 consecutive ticks the summed bit, the move
     along the stack's level, is at most k: |g_t + ... + g_(t+k-1)| <= k for all 240 roots. Only the single size-two
     tick exceeds one unit, by exactly one."""
-    assert max(Z.line_excess(r) for r in ROOTS) == 0
-    assert {Z.line_excess(r, 1) for r in _SIXTY} == {1}
-    assert max(Z.line_excess(r, 1) for r in ROOTS if r not in _SIXTY) == 0
+    assert max(Z.line_excess(r, reading="whole") for r in ROOTS) == 0
+    assert {Z.line_excess(r, 1, reading="whole") for r in _SIXTY} == {1}
+    assert max(Z.line_excess(r, 1, reading="whole") for r in ROOTS if r not in _SIXTY) == 0
 
 
 @expected_failure(lambda: "on E12's four links consecutive ticks lie on different links, so the stencil -s, 2s, -s "
@@ -71,13 +72,13 @@ def test_one_link_a_step_on_the_line_over_any_two_ticks_or_more() -> None:
 def test_one_link_a_step_on_the_links_over_any_two_ticks_or_more() -> None:
     """Target, the light-cone form on the links (probe e, i): no lone chronon's place is more than k links (sum_j |dc_j|)
     from where it was k ticks earlier, k >= 2, under the default link order."""
-    assert max(Z.link_excess(r, 2) for r in _SIXTY) <= 0
+    assert max(Z.link_excess(r, 2, reading="whole") for r in _SIXTY) <= 0
 
 
 def test_one_link_a_step_on_the_links_over_four_ticks_or_more() -> None:
     """From four ticks on every lone chronon keeps within k links of where it was k ticks earlier (all 240 roots)."""
-    assert max(Z.link_excess(r, 4) for r in ROOTS) <= 0
-    assert max(Z.link_excess(r, 1) for r in ROOTS if r not in _SIXTY) <= 0
+    assert max(Z.link_excess(r, 4, reading="whole") for r in ROOTS) <= 0
+    assert max(Z.link_excess(r, 1, reading="whole") for r in ROOTS if r not in _SIXTY) <= 0
 
 
 def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
@@ -145,7 +146,7 @@ def test_on_the_links_the_jiggle_is_space_like() -> None:
         (t,) = [s for s, x in enumerate(g) if abs(x) == 2]
         for year_day in range(4):
             T = t + tick.DAY * year_day
-            path = Z.link_path(r, T + 3)
+            path = Z.link_path(r, T + 3, reading="whole")
             u = tuple(a - b for a, b in zip(path[T + 2], path[T - 1])) if T >= 1 else None
             if u is None:
                 continue

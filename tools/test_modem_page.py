@@ -124,6 +124,10 @@ def check_rings(d: dict, page: str) -> None:
             assert Fraction(r["f"], 30) + rings[2][t % 2] + rings[3][t % 3] + rings[5][t % 5] == g[t], (i, t)
     together = [t for t in range(1, 121) if (t % 2, t % 3, t % 5) == (0, 0, 0)]
     assert together == [30, 60, 90, 120] and d["machine"]["rings_meet"] == lcm(2, 3, 5) == tick.tick_order()
+    shapes = d["machine"]["shapes"]          # the rings drawn as a digon, a triangle and a pentagon: one corner a place
+    assert [(sh["carrier"], sh["corners"]) for sh in shapes] == [(2, 2), (3, 3), (5, 5)]
+    assert all(sh["corners"] == len(d["machine"]["roots"][0]["rings"][str(sh["carrier"])]) for sh in shapes)
+    assert "D.machine.shapes" in page, "the drawing takes its corners from the data"
     body = re.search(r"<section[^>]*id='layer-machine'.*?</section>", page, re.S).group(0)
     assert re.findall(r"<canvas id='([^']+)'", body)[0] == "mp-rings", "the three rings come first"
 

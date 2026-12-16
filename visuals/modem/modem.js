@@ -40,36 +40,48 @@
     drawRings();
   }
 
-  // the three rings: carriers of 2, 3 and 5 places; in the overlap they and the steady part make the bit
+  // the three rings as a digon, a triangle and a pentagon: one corner a place; in the overlap they and the steady part make the bit
   function drawRings() {
     const C = COL(), [x, w, h] = fit(document.getElementById("mp-rings")), r = M.roots[st.root], t = st.t % DAY;
-    const R = Math.min(h * 0.25, w * 0.16), cx = w / 2, cy = h * 0.48, off = R * 0.6;
-    const rings = [[2, C.c2, -Math.PI / 2 - 2.1], [3, C.c3, -Math.PI / 2 + 2.1], [5, C.c5, -Math.PI / 2]];
-    const centre = (ang) => [cx + off * Math.cos(ang + Math.PI), cy + off * Math.sin(ang + Math.PI) + R * 0.08];
+    const R = Math.min(h * 0.33, w * 0.2), cx = w / 2, cy = h * 0.5;
+    const look = { 2: [C.c2, cx, cy, R * 1.25], 3: [C.c3, cx - R * 0.5, cy + R * 0.12, R], 5: [C.c5, cx + R * 0.5, cy + R * 0.04, R] };
     const vmax = Math.max(1e-9, ...[2, 3, 5].flatMap((q) => r.rings[String(q)].map((v) => Math.abs(frac(v)))));
-    rings.forEach(([q, col, ang]) => {
-      const [ox, oy] = centre(ang), vals = r.rings[String(q)], k = t % q;
-      x.globalAlpha = 0.08; x.fillStyle = col; x.beginPath(); x.arc(ox, oy, R, 0, 7); x.fill(); x.globalAlpha = 1;
-      x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); x.arc(ox, oy, R, 0, 7); x.stroke();
-      // the places sit on the outer half of the ring, the pointer steps one place a tick
+    const order = D.machine.shapes.slice().sort((p, q) => q.corners - p.corners);   // pentagon, triangle, then the digon on top
+    order.forEach((sh) => {
+      const q = sh.corners, [col, ox, oy, rad] = look[sh.carrier], vals = r.rings[String(sh.carrier)], k = t % q;
+      const corner = (i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / q; return [ox + rad * Math.cos(a), oy + rad * Math.sin(a), a]; };
+      // the shape
+      x.beginPath(); for (let i = 0; i <= q; i++) { const p = corner(i % q); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+      if (q > 2) { x.globalAlpha = 0.08; x.fillStyle = col; x.fill(); x.globalAlpha = 1; }
+      x.strokeStyle = col; x.lineWidth = 2; x.stroke();
+      // the trail: the edge the pointer just crossed
+      const p0 = corner((k - 1 + q) % q), p1 = corner(k), gr = x.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+      gr.addColorStop(0, "rgba(128,128,128,0)"); gr.addColorStop(1, col);
+      x.strokeStyle = gr; x.lineWidth = 7; x.lineCap = "round"; x.beginPath(); x.moveTo(p0[0], p0[1]); x.lineTo(p1[0], p1[1]); x.stroke(); x.lineCap = "butt";
+      // the corners: each a place, shaded by its value, the exact fraction beside it
       vals.forEach((v, i) => {
-        const a = ang + Math.PI + (i - (q - 1) / 2) * (q === 2 ? 0.9 : q === 3 ? 0.7 : 0.45), px = ox + R * Math.cos(a), py = oy + R * Math.sin(a);
-        const fv = frac(v), rad = 6 + 12 * Math.abs(fv) / vmax;
-        x.beginPath(); x.arc(px, py, rad, 0, 7); x.fillStyle = fv > 0 ? C.b : (fv < 0 ? C.e : C.line);
+        const [px, py, a] = corner(i), fv = frac(v), rr = 6 + 12 * Math.abs(fv) / vmax;
+        x.beginPath(); x.arc(px, py, rr, 0, 7); x.fillStyle = fv > 0 ? C.b : (fv < 0 ? C.e : C.line);
         x.globalAlpha = i === k ? 1 : 0.35; x.fill(); x.globalAlpha = 1;
-        if (i === k) { x.strokeStyle = C.fg; x.lineWidth = 2.5; x.stroke(); x.beginPath(); x.moveTo(ox, oy); x.lineTo(px, py); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); }
-        x.fillStyle = C.fg; x.font = "11px sans-serif"; x.textAlign = "center";
-        x.fillText(v, px + (rad + 12) * Math.cos(a), py + (rad + 12) * Math.sin(a) + 4);
+        if (i === k) { x.strokeStyle = C.fg; x.lineWidth = 2.5; x.stroke(); }
+        const lx = px + (rr + 14) * Math.cos(a), ly = py + (rr + 14) * Math.sin(a) + 4;
+        x.fillStyle = C.fg; x.font = (i === k ? "bold " : "") + "12px sans-serif"; x.textAlign = "center"; x.fillText(v, lx, ly);
       });
-      x.fillStyle = col; x.font = "bold 13px sans-serif"; x.textAlign = "center";
-      x.fillText("c" + q + " · t mod " + q + " = " + k, ox + (R + 52) * Math.cos(ang + Math.PI + (q === 5 ? 0.9 : 0)), oy + (R + 52) * Math.sin(ang + Math.PI + (q === 5 ? 0.9 : 0)) + 4);
+      const lab = sh.carrier === 2 ? [ox + 16, oy - rad - 4] : sh.carrier === 3 ? [ox - rad * 1.05, oy + rad * 0.75] : [ox + rad * 1.05, oy + rad * 0.75];
+      x.fillStyle = col; x.font = "bold 13px sans-serif"; x.textAlign = sh.carrier === 3 ? "right" : "left";
+      x.fillText("c" + sh.carrier + " · t mod " + sh.carrier + " = " + k, lab[0], lab[1]);
     });
+    x.textAlign = "center";
+    x.globalAlpha = 0.85; x.fillStyle = getComputedStyle(document.body).backgroundColor || "#fff";
+    x.beginPath(); x.arc(cx, cy, R * 0.3, 0, 7); x.fill(); x.globalAlpha = 1;
     // the overlap: the bit
     const g = r.bits[t], parts = [String(r.f) + "/" + DAY].concat([2, 3, 5].map((q) => r.rings[String(q)][t % q]));
     x.fillStyle = bitCol(g, C); x.font = "bold " + Math.round(R * 0.42) + "px sans-serif"; x.textAlign = "center";
-    x.fillText(g > 0 ? "+" + g : String(g), cx, cy + R * 0.05);
+    x.fillText(g > 0 ? "+" + g : String(g), cx, cy + R * 0.1);
     x.fillStyle = C.fg; x.font = "11px sans-serif";
-    x.fillText("g = " + parts.join(" + ").replace(/\+ -/g, "− "), cx, cy + R * 0.3);
+    const sum = "g = " + parts.join(" + ").replace(/\+ -/g, "− "), sw2 = x.measureText(sum).width + 10;
+    x.globalAlpha = 0.9; x.fillStyle = getComputedStyle(document.body).backgroundColor || "#fff"; x.fillRect(cx - sw2 / 2, cy + R * 0.42 - 12, sw2, 17); x.globalAlpha = 1;
+    x.fillStyle = C.fg; x.fillText(sum, cx, cy + R * 0.42);
     if (t === 0) { x.fillStyle = C.c2; x.font = "bold 13px sans-serif"; x.fillText(WD["mp.day_closes"] + " · w³⁰ = 1", cx, h - 10); }
     // the day's strip: the bits so far
     const [y, w2, h2] = fit(document.getElementById("mp-strip")), cell = w2 / DAY;

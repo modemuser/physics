@@ -157,7 +157,8 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "rings": rings, "roots": mach_roots,
+        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5),
+                    "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)])} for q in (2, 3, 5)], "rings": rings, "roots": mach_roots,
                     "coxeter_rings": sorted(len(o) for o in orbits(lattice.coxeter_element()))},
         "grid": grid,
         "multiplets": [{"name": k, "roots": v} for k, v in sorted(multiplets.items(), key=lambda kv: (-len(kv[1]), kv[0]))],

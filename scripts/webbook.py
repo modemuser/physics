@@ -712,12 +712,10 @@ def split_book() -> dict:
                 refs_part = ('<h3 class="unnumbered wbrefs" id="' + re.sub(r'\W+', '-', u['id']) + '--references">References</h3>\n'
                           '<div class="references csl-bib-body" role="list">\n' + '\n'.join(entries[c] for c in cited if c in entries) + '\n</div>\n')
             plain = _plain(title)
-            num = re.search(r'<span class="num">(.*?)</span>', title)
-            crumb = (num.group(1) + ' ' if num else '') + plain
         else:
             inner = refs_html
             refs_part = ''
-            plain = crumb = 'References'
+            plain = 'References'
         here = name
         prev = pages[k - 1] if k > 0 else None
         nxt = pages[k + 1] if k + 1 < len(pages) else None
@@ -732,10 +730,9 @@ def split_book() -> dict:
         if u is not None:
             side = side.replace(f'<details class="wbch"><summary><a href="#{u["id"]}"', f'<details class="wbch" open data-kept="1"><summary><a href="#{u["id"]}"', 1)
         page_head = head_up.replace(f'<title>{book_title}</title>', f'<title>{html.escape(plain)} — {book_title}</title>', 1)
-        crumbs = site_common.breadcrumb([('Read', '../note.html'), ('Book', '../book.html')], crumb)
         # the pager follows the text at once, the chapter's references after it (Tom, 16 Dec)
         local = set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner + refs_part))
-        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n' + crumbs + '\n'
+        out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n'
                + _relink(inner, here, where, '../', local) + '\n' + pager + '\n'
                + _relink(refs_part, here, where, '../', local) + cap + '</article></div>' + tail_up)
         open(os.path.join(BOOK_DIR, name), 'w', encoding='utf-8').write(out)

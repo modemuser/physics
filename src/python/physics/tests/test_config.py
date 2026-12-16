@@ -97,7 +97,7 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
             ("fk_propagate_exact", "law_the_thread"),
             ("sorkin_I3", "law_born_rule"),
             ("light_bending", "law_geodesic_metric"),
-            ("phase_window_bits", "law_landauer_heat"),
+            ("landauer_heat", "law_landauer_heat"),
         ]
         for sym, law_name in required_rules:
             if sym in names_in_ast and mod_name != "config":

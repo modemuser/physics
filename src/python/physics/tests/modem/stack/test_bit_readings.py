@@ -271,12 +271,12 @@ def test_a_unit_of_the_bit_in_which_every_carrying_tick_carries_exactly_one_bit(
 def test_temperature_for_the_bit_in_the_base_units_keeps_the_two() -> None:
     """Tom's idea on the cube of physics (math.cube): put entropy S, counted in bits (k_B T ln 2 a bit), in the base in
     place of Theta. Theta = M L^2 T^-2 S^-1 is unimodular, so the determinant of (c, hbar, G, k_B) can change only its sign:
-    over (M, L, T, Theta) it is 2, over (M, L, T, S) k_B is (0, 0, 0, 1) and it is -2. The 2 sits in c, hbar, G over
+    over the SI's (M, L, T, K) it is 2, over (M, L, T, bit), the base since run 2769, k_B is (0, 0, 0, 1) and it is -2. The 2 sits in c, hbar, G over
     (M, L, T) alone (det = -2), which hold no temperature; the bit as a base unit does not remove it."""
-    from physics.math import cube
-    assert cube.determinant(("c", "hbar", "G", "k_B")) == 2
-    assert cube.over_bits(cube.CONSTANTS["k_B"]) == (0, 0, 0, 1)
-    assert cube.determinant(("c", "hbar", "G", "k_B"), base="bits") == -2
+    from physics.math import cube, units
+    assert cube.UNITS == ("M", "L", "T", "bit") and cube.CONSTANTS["k_B"] == (0, 0, 0, 1)   # the bit in the base (run 2769)
+    assert cube.determinant(("c", "hbar", "G", "k_B")) == -2
+    assert units.determinant(units.SI_AXES) in (2, -2)                                         # the SI's kelvin frame: |det| 2
     three = [[cube.CONSTANTS[n][u] for u in range(3)] for n in ("c", "hbar", "G")]
     det3 = sum(three[0][i] * (three[1][(i + 1) % 3] * three[2][(i + 2) % 3] - three[1][(i + 2) % 3] * three[2][(i + 1) % 3])
                for i in range(3))

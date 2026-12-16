@@ -115,7 +115,6 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Observer-side energy per Shannon bit (unit only: eps = k T ln 2; observer local bit price scales with eps, whereas machine-side alpha, omega, N, phi, and T_stream are independent of eps)",
             kind="given",
             used_by=(
-                "modem.screen.phase_window_bits",
                 "observer.matter.thermo.information.heat",
                 "observer.matter.thermo.information.first_law",
                 "observer.matter.thermo.information.maxent_at_eps",
@@ -133,7 +132,9 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="k_B",
             value=1.0,
-            meaning="Boltzmann constant in chosen units (with eps = k_B T ln 2, implied T = eps / (k_B ln 2))",
+            meaning="Boltzmann constant in the observer's units, where temperature is named: with eps = k_B T ln 2 (the energy "
+                    "per bit; the bit is the base unit, run 2769), the implied T = eps / (k_B ln 2); the machine and modem count "
+                    "bits and need no k_B",
             kind="given",
             used_by=("observer.matter.thermo.information.implied_temperature", "observer.matter.thermo.information.heat"),
         ),
@@ -1084,9 +1085,9 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="law_landauer_heat",
             value="dE = k_B T ln 2 dH",
-            meaning="Thermodynamic energy scale eps = k_B T ln 2 per Shannon bit",
+            meaning="Thermodynamic energy scale eps = k_B T ln 2 per Shannon bit (the observer's: the modem counts the bits)",
             kind="borrowed",
-            used_by=("observer.matter.thermo.information.heat", "observer.matter.thermo.information.first_law", "observer.matter.thermo.information.base_layer_potential", "modem.screen.phase_window_bits"),
+            used_by=("observer.matter.thermo.information.heat", "observer.matter.thermo.information.first_law", "observer.matter.thermo.information.base_layer_potential", "observer.matter.thermo.bits.landauer_heat"),
             to_find="Counting half of Landauer (BOT-269) plus an E8-derived thermodynamic scale for eps (CRY-1376)",
         ),
         Setting(

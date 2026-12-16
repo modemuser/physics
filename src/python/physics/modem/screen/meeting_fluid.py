@@ -647,7 +647,7 @@ def euler_closure(rule: str, mach: float = 0.5) -> tuple[float, float]:
 
 
 def eta_over_s(rule: str) -> float:
-    raise NotImplementedError("eta and s in units with hbar = k_B = 1 are not built")
+    raise NotImplementedError("eta and s in units with hbar = 1 and s in bits are not built")
 
 
 # ---------------------------------------------------------------------------------------------- linear response

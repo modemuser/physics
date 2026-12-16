@@ -61,7 +61,7 @@ def _f(v) -> Vec:
 
 def _base(unit: str) -> Vec:
     """an SI base unit (M, L, T, Theta) over the axes"""
-    return _f(U.over_axes(tuple(int(u == unit) for u in U.SI_UNITS)))
+    return _f(U.over_axes(tuple(int(u == unit) for u in U.SI_UNITS), U.SI_AXES))
 
 
 def _add(*vs) -> Vec:
@@ -106,7 +106,7 @@ _TICK_LAWS = {
     r"weak, strong $\alpha_W$, $\alpha_s$": ("a law: alpha_W = 1 / daleth and alpha_s = 1 / gimel, two couplings read "
                                              "on the day and the hour", {"coupling": ORIGIN}),
     r"gravity $\alpha_G$": ("a law: alpha_G = alpha_em 2^(-beth), the coupling of gravity in the charge's",
-                            {"coupling": ORIGIN, "G": _f(U.over_axes(U.SI["G"]))}),
+                            {"coupling": ORIGIN, "G": _f(U.over_axes(U.SI["G"], U.SI_AXES))}),
     r"universe $N\alpha_G^2$": ("a law: N alpha_G^2 = 16 beth, a count of bodies times a coupling squared",
                                 {"count": ORIGIN}),
 }
@@ -145,7 +145,7 @@ def row_vector(row: str) -> RowVector:
         return _rv(_f(CHARGE), CHARGE_ALPHA, reason="half a vector: a charge squared is an energy times a length")
     if row in _SYMBOL:
         name = _SYMBOL[row]
-        return _rv(_f(U.over_axes(U.SI[name])), root=_f(U.root(name)))
+        return _rv(_f(U.over_axes(U.SI[name], U.SI_AXES)), root=_f(U.root(name, U.SI_AXES)))
     if row in _ORIGIN_ROWS:
         return _rv(ORIGIN, reason=_ORIGIN_ROWS[row])
     g = _group(row)

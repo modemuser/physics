@@ -145,6 +145,29 @@ def test_fractions_are_born_on_the_machine_side() -> None:
     assert not _fractions_typed_off_the_machine()
 
 
+def _names_temperature(side: str) -> list[str]:
+    import re
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), side)
+    pat = re.compile(r"k_B|kelvin|\bkT\b|Boltzmann constant")
+    found = []
+    for d, _, files in os.walk(root):
+        for f in files:
+            if f.endswith(".py"):
+                path = os.path.join(d, f)
+                found += [f"{os.path.relpath(path, root)}:{i}" for i, line in enumerate(open(path), 1) if pat.search(line)]
+    return found
+
+
+def test_the_machine_counts_bits_and_names_no_temperature() -> None:
+    """Target (run 2769, 16 Dec: "our machine is a bit machine"): the machine and the modem count bits and need
+    no k_B, no kelvin, no k T anywhere; k_B is the observer's, where temperature is named (eps = k_B T ln 2), and the
+    Settings that carry it (k_B, Landauer's heat) are used by the observer alone."""
+    assert not _names_temperature("machine") and not _names_temperature("modem"), \
+        _names_temperature("machine") + _names_temperature("modem")
+    for name in ("k_B", "law_landauer_heat"):
+        assert all(u.startswith("observer.") for u in config.setting(name).used_by), config.setting(name).used_by
+
+
 def main() -> int:
     return run_module(globals())
 

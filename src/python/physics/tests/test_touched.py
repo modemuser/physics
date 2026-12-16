@@ -168,7 +168,7 @@ def _make_git_repo(tmp: pathlib.Path) -> pathlib.Path:
 
     subprocess.run(["git", "-C", str(tmp), "init"], check=True, capture_output=True, text=True)
     subprocess.run(["git", "-C", str(tmp), "config", "user.name", "Test User"], check=True, capture_output=True, text=True)
-    subprocess.run(["git", "-C", str(tmp), "config", "user.email", "test@example.com"], check=True, capture_output=True, text=True)
+    subprocess.run(["git", "-C", str(tmp), "config", "user.email", "physics@misera.org"], check=True, capture_output=True, text=True)
     subprocess.run(["git", "-C", str(tmp), "add", "."], check=True, capture_output=True, text=True)
     subprocess.run(["git", "-C", str(tmp), "commit", "-m", "initial"], check=True, capture_output=True, text=True)
     return tmp

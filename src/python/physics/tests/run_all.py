@@ -44,6 +44,7 @@ from .machine import test_screen_layers
 from .machine import test_found_meetings
 from .modem import test_fluid
 from .modem import test_meeting_fluid
+from .spacetime import test_walkers_fluid
 from .e8 import test_bulk_boundary
 from .e8 import test_honeycomb_in_e10
 from .atoms import test_many_electron
@@ -81,6 +82,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/found meetings", test_found_meetings),
     ("modem/fluid", test_fluid),
     ("modem/meeting fluid", test_meeting_fluid),
+    ("spacetime/walkers fluid", test_walkers_fluid),
     ("e8/bulk boundary", test_bulk_boundary),
     ("e8/honeycomb in e10", test_honeycomb_in_e10),
     ("atoms/many electron", test_many_electron),

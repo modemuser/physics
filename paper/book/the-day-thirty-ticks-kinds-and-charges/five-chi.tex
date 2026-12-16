@@ -20,7 +20,7 @@ and their twenty differences are twenty roots with day sum zero, the movers. All
 
 \[\sum_{t=0}^{4}\langle w^t a, \chi_1\rangle = -f(a),\]
 
-for every vector of the lattice (Lean) \mk{L CRY-1680}. Tick by tick a bit is a meeting with one of the five only in part; the exact formula is computed, and for the twenty movers each bit is the meeting with one of the five in turn \mk{C CRY-1696}.
+for every vector of the lattice \mk{L CRY-1680}. Tick by tick a bit is a meeting with one of the five only in part; the exact formula is computed, and for the twenty movers each bit is the meeting with one of the five in turn \mk{C CRY-1696}.
 
 \textbf{Why five.} If the tick carries a set of $k$ roots with mutual products $+1$ into itself, it keeps their sum, so the sum is a whole multiple $m\,b$ of the day vector \mk{L CRY-1685}. The sum has squared length $2k + k(k-1) = k(k+1)$, and the roots are independent, so $k \le 8$ (section~\ref{storeys-under-chi}); comparing lengths,
 
@@ -38,7 +38,7 @@ so the squared length of their sum is five diagonal terms of 2 and twenty off-di
 The five are not picked by hand. In the package's labels a root has the kind 'right-handed electron' exactly when it is one of the five, and that kind is defined without them, from the root's products with the five seat weights and its day sum \mk{L CRY-1676, CRY-1588}. Each of the five has day sum $-(2 + 1 + 1 + 1 + 1) = -6$, the counts $(E, Q) = (24, 6)$, one bit every five ticks; the ten roots with a day sum of size six are the five and their opposites \mk{L CRY-1680}.
 
 \paragraph{Two fives among 483,840}
-There are $483\,840$ sets of five roots with all mutual products $+1$ (computed exactly) \mk{C CRY-1624}. For every such five whose sum is $-b$, the set is the five above; if the sum is $b$, it is their opposites; and the two sets differ (Lean) \mk{L CRY-1677}. The proof needs no enumeration. Each member $r_i$ has
+There are $483\,840$ sets of five roots with all mutual products $+1$ \mk{C CRY-1624}. For every such five whose sum is $-b$, the set is the five above; if the sum is $b$, it is their opposites; and the two sets differ \mk{L CRY-1677}. The proof needs no enumeration. Each member $r_i$ has
 
 \[\Big\langle r_i,\ \sum_j r_j\Big\rangle = 2 + 4 = 6 ,\]
 
@@ -59,25 +59,25 @@ The twenty differences $\chi_j - \chi_k$, $j \ne k$, are twenty distinct roots. 
 
 \[\langle r, \chi_j\rangle = +1, \qquad \langle r, \chi_k\rangle = -1, \qquad \langle r, \chi_l\rangle = 0 \ \text{ for the other three}\]
 
-(Lean) \mk{L CRY-1678}. In the package's labels their kind is the neutral singlet. We call them the movers: added to something at seat $k$, the root $\chi_j - \chi_k$ gives something at seat $j$ (section~\ref{kind-of-a-root}).
+\mk{L CRY-1678}. In the package's labels their kind is the neutral singlet. We call them the movers: added to something at seat $k$, the root $\chi_j - \chi_k$ gives something at seat $j$ (section~\ref{kind-of-a-root}).
 
-The mirrors of the twenty movers permute the five: every permutation of the five is made by exactly one element that leaves the gluons' and the W's roots where they are, 120 in all, in every order of the nine; the tick's sixth power is their five-cycle (computed \mk{C CRY-1733}).
+The mirrors of the twenty movers permute the five: every permutation of the five is made by exactly one element that leaves the gluons' and the W's roots where they are, 120 in all, in every order of the nine; the tick's sixth power is their five-cycle \mk{C CRY-1733}.
 
-The five also close triangles with the leptons. In the one label set the five partners $\chi_i$ have charge $+1$ and day sum $-6$, and $-\chi_i$ is the right-handed electron. For each of the $30$ left electrons $e_L$ that meets a $\chi$ (inner product $-1$), $e_L + \chi + x = 0$ with $x$ always a left neutrino root, and $\nu_L + \chi + x = 0$ with $x$ a left-electron root: left electron, chronon and neutrino close a triangle. Two chronons differ by a neutral singlet, $\chi_i - \chi_j$ being a root for all $20$ ordered pairs, whereas $\chi_i + \chi_j$ is not. The roots untouched by the rings are $\pm\chi$ ($10$) and the $20$ neutral singlets; those touched by the ring of three only are the right-handed quarks ($90$) and $6$ gluons, by the ring of two only the lepton doublets ($40$) and $2$ W, by both the quark doublets ($60$) and $12$ X (computed exactly). That the chronon is the right-handed electron and the ring table follow from the definition of the labels; the $30$ triangles and the twenty singlets as differences of chronons are what is new \mk{C CRY-NEW-62}.
+The five also close triangles with the leptons. In the one label set the five partners $\chi_i$ have charge $+1$ and day sum $-6$, and $-\chi_i$ is the right-handed electron. For each of the $30$ left electrons $e_L$ that meets a $\chi$ (inner product $-1$), $e_L + \chi + x = 0$ with $x$ always a left neutrino root, and $\nu_L + \chi + x = 0$ with $x$ a left-electron root: left electron, chronon and neutrino close a triangle. Two chronons differ by a neutral singlet, $\chi_i - \chi_j$ being a root for all $20$ ordered pairs, whereas $\chi_i + \chi_j$ is not. The roots untouched by the rings are $\pm\chi$ ($10$) and the $20$ neutral singlets; those touched by the ring of three only are the right-handed quarks ($90$) and $6$ gluons, by the ring of two only the lepton doublets ($40$) and $2$ W, by both the quark doublets ($60$) and $12$ X \mk{C CRY-NEW-62}. That the chronon is the right-handed electron and the ring table follow from the definition of the labels; the $30$ triangles and the twenty singlets as differences of chronons are what is new \mk{C CRY-NEW-62}.
 
 \paragraph{A day in five ticks}
 The highest root $\vartheta$ reads a root's day sum in thirty ticks. One of the five reads it in five:
 
 \[\sum_{t=0}^{4}\langle w^t a, \chi_1\rangle = -f(a) \qquad\text{for every vector } a \text{ of the lattice}\]
 
-(Lean) \mk{L CRY-1680}. The reason is the ring: $w^t$ keeps the form and carries $\chi_{1-t}$ to $\chi_1$, so the five terms are the products of $a$ with the five, once each.
+\mk{L CRY-1680}. The reason is the ring: $w^t$ keeps the form and carries $\chi_{1-t}$ to $\chi_1$, so the five terms are the products of $a$ with the five, once each.
 
 \paragraph{A single bit}
 Is each single bit a meeting with one of the five? Only in part. Let $\vartheta$ meet $\chi_k$ alone among the five, with product $-1$. Then
 
 \[w^{-t}\vartheta = -\chi_{k-t} - \tfrac16\,b + \vartheta'_t, \qquad g_t(a) = -\langle a, \chi_{k-t}\rangle - \tfrac16 f(a) + \langle a, \vartheta'_t\rangle ,\]
 
-for all 240 roots and all thirty ticks. The first two terms together have squared length $\tfrac56$ and period five. The third, $\vartheta'_t$, is perpendicular to the five: it lies in the plane of the gluons and the W, has squared length $\tfrac76 = \tfrac23 + \tfrac12$ and period exactly six, a part of period three in the gluons' plane and a part of period two along the W's root, and it adds to nought over six ticks. So the three terms are $\vartheta$'s parts on the rings of five (with the steady part), three and two (computed exactly) \mk{C CRY-1696}.
+for all 240 roots and all thirty ticks. The first two terms together have squared length $\tfrac56$ and period five. The third, $\vartheta'_t$, is perpendicular to the five: it lies in the plane of the gluons and the W, has squared length $\tfrac76 = \tfrac23 + \tfrac12$ and period exactly six, a part of period three in the gluons' plane and a part of period two along the W's root, and it adds to nought over six ticks. So the three terms are $\vartheta$'s parts on the rings of five (with the steady part), three and two \mk{C CRY-1696}.
 
 \begin{itemize}
 \item On the twenty movers ($f = 0$, and perpendicular to the gluons and the W) the bit is the meeting with one of the five in turn, on every tick.
@@ -93,7 +93,7 @@ A word of 33 simple reflections carries the package's labels onto the older ones
 
 \[\chi_X \mapsto \alpha_5, \quad \chi_1 \mapsto \alpha_5 + \alpha_6, \quad \chi_2 \mapsto \alpha_5 + \alpha_6 + \alpha_7, \quad \chi_3 \mapsto \alpha_5 + \dots + \alpha_8, \quad \chi_4 \mapsto \alpha_5 + \dots + \alpha_8 - \vartheta :\]
 
-node 5 and the partial sums along the arm 6, 7, 8 and the node that affine $E_8$ adds (Lean) \mk{L CRY-1682}. The older labels call the images of $\chi_1, \dots, \chi_4$ the right-handed electrons of generations one to four, and give $\alpha_5$ no generation (computed) \mk{L CRY-1682; C CRY-1567}.
+node 5 and the partial sums along the arm 6, 7, 8 and the node that affine $E_8$ adds \mk{L CRY-1682}. The older labels call the images of $\chi_1, \dots, \chi_4$ the right-handed electrons of generations one to four, and give $\alpha_5$ no generation \mk{L CRY-1682; C CRY-1567}.
 
 \paragraph{Five chronons of a cell}
 The five are five chronons of a cell: five lines and ten meetings, and $2n = n(n-1)/2$ only at $n = 5$. Here a \emph{cell} on $E_8$'s lattice is a set of holons each adjacent to every other (differing by a root); the largest cell has nine holons (the section on the nucleus in units of $E_8$), and these five $\chi$ are five of the eight edges at one holon of the tick's nine-cell, with their twenty differences as the edges among the five and one tick swapping the two nine-cells that share them \mk{C CRY-1834, CRY-1887; H CRY-NEW-1}. The match with the older picture of five $\chi$ a cell is of counts and of shape \mk{C CRY-1624}. The names are the package's labels: 'right-handed electron' for the five, 'seat' for the index. That hypercharge is minus a sixth of the day sum is the definition of those labels; that the day sum is a count of meetings with the five is the theorem \mk{L CRY-1676}.

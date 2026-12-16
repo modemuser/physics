@@ -23,7 +23,7 @@ The chapter on the tick took the tick as given. Here we say where thirty comes f
 
 with the three arms' elements commuting. This is a theorem in Lean \mk{L CRY-1634}.
 
-\textbf{The three rings.} The tick has three rings, of two, three and five (section~\ref{turn-three-clocks}); they have the arms' orders, but they are the tick's own modes and not the arms' spans (computed exactly) \mk{C CRY-1568}.
+\textbf{The three rings.} The tick has three rings, of two, three and five (section~\ref{turn-three-clocks}); they have the arms' orders, but they are the tick's own modes and not the arms' spans \mk{C CRY-1568}.
 
 \paragraph{An affine Coxeter element}
 The tick is a Coxeter element of the affine Weyl group, the product of all nine simple reflections once each. On $E_8$ the node's reflection acts as the reflection $s_\vartheta$ in the highest root, so the tick is $E_8$'s own Coxeter element in the tick's order, $c'$, followed by $s_\vartheta$ \mk{C CRY-NEW-416}:
@@ -56,16 +56,16 @@ In affine $E_8$ the reflection in a root $\beta + m\delta$ carries a root $a + n
 
 \[\gamma + n\delta \;\longmapsto\; -\gamma + (n + 4)\,\delta ,\]
 
-a theorem \mk{L CRY-123}. In all 15120 such configurations, $\gamma$ goes to its negative four steps along $\delta$ and, with the arms of $-\gamma$ next, back to itself after eight \mk{C CRY-774; L CRY-889}. The product of the four reflections is an involution: it moves a root $x$ by $2\langle x, \gamma\rangle$ steps along $\delta$, so only $\pm\gamma$ move four steps, and applying it again brings them back (computed exactly) \mk{C CRY-830}.
+a theorem \mk{L CRY-123}. In all 15120 such configurations, $\gamma$ goes to its negative four steps along $\delta$ and, with the arms of $-\gamma$ next, back to itself after eight \mk{C CRY-774; L CRY-889}. The product of the four reflections is an involution: it moves a root $x$ by $2\langle x, \gamma\rangle$ steps along $\delta$, so only $\pm\gamma$ move four steps, and applying it again brings them back \mk{C CRY-830}.
 
 \paragraph{The tick by the arms}
 The statement at the head of the section, in full. Write $c_{A_4} = s_8 s_7 s_6 s_5$, $c_{A_2} = s_1 s_3$, $c_{A_1} = s_2$ for the Coxeter elements of the three arms, and $s_0$ for the reflection in the highest root $\vartheta = (2, 3, 4, 6, 5, 4, 3, 2)$, which is how the affine node's reflection acts on $E_8$. A product applies its right factor first. Then, as an identity of whole-number matrices for the standard order,
 
 \[w = s_0\,\big(c_{A_4}\, c_{A_2}\, c_{A_1}\big)\, s_4 = c_{A_1}\, c_{A_2}\, c_{A_5}\, s_4, \qquad c_{A_5} = s_0\, c_{A_4},\]
 
-the three arms' elements commute pairwise and have orders exactly 5, 3 and 2, and $c_{A_5}$, the Coxeter element of the chain of nodes 5, 6, 7, 8 and the affine node, has order exactly 6 (Lean) \mk{L CRY-1634}. Unlike the first statement of this section, no conjugation is needed here; the price is the two reflections $s_4$ and $s_0$ at the ends.
+the three arms' elements commute pairwise and have orders exactly 5, 3 and 2, and $c_{A_5}$, the Coxeter element of the chain of nodes 5, 6, 7, 8 and the affine node, has order exactly 6 \mk{L CRY-1634}. Unlike the first statement of this section, no conjugation is needed here; the price is the two reflections $s_4$ and $s_0$ at the ends.
 
-No theorem joins an arm's element to a ring of the tick. The tick's characteristic polynomial has factors of orders 1, 2, 3 and 5 on spaces of dimensions 1, 1, 2 and 4 (section~\ref{turn-three-clocks}), and the spaces of the rings are not the spans of the arms: the root of the trivalent node has none of its length on the rings of two and three and $4/5$ of it on the ring of five, and the roots of nodes 1, 2 and 3 have $6/5$ there (computed exactly; the table is Lean in section~\ref{turn-three-clocks}) \mk{C CRY-1568}. The dimensions $1, 1, 2, 4$ are $1$ and then $p - 1$ for each arm: a count, with no mechanism found.
+No theorem joins an arm's element to a ring of the tick. The tick's characteristic polynomial has factors of orders 1, 2, 3 and 5 on spaces of dimensions 1, 1, 2 and 4 (section~\ref{turn-three-clocks}), and the spaces of the rings are not the spans of the arms: the root of the trivalent node has none of its length on the rings of two and three and $4/5$ of it on the ring of five, and the roots of nodes 1, 2 and 3 have $6/5$ there (the table is Lean in section~\ref{turn-three-clocks}) \mk{C CRY-1568}. The dimensions $1, 1, 2, 4$ are $1$ and then $p - 1$ for each arm: a count, with no mechanism found.
 
 All 256 orders of the nine reflections give one tick up to an element that fixes the highest root (section~\ref{bit-is-a-meeting}); the picture by the arms belongs to the standard order.
 

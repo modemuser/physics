@@ -46,7 +46,7 @@ product & $2$ & $1$ & $0$ & $-1$ & $-2$ \\ \hline
 number of roots & 1 & 56 & 126 & 56 & 1 \\
 \hline\end{tabular}\end{center}
 
-so $a$ has a nonzero product with $114$ roots, the share $114/240 = 19/40$ (Lean) \mk{L CRY-1645}. This is a textbook property of the root system: the 126 are the roots of the $E_7$ perpendicular to $a$. On a given tick the bits of the 240 roots are their products with one root, which gives the count of 126 empty to 114 carrying over all roots on every tick \mk{C CRY-1106}. As a share of ticks for one pair of roots through the day the statement needs one more step, that the tick permutes the roots, and is not written as a theorem \mk{L CRY-1645}.
+so $a$ has a nonzero product with $114$ roots, the share $114/240 = 19/40$ \mk{L CRY-1645}. This is a textbook property of the root system: the 126 are the roots of the $E_7$ perpendicular to $a$. On a given tick the bits of the 240 roots are their products with one root, which gives the count of 126 empty to 114 carrying over all roots on every tick \mk{C CRY-1106}. As a share of ticks for one pair of roots through the day the statement needs one more step, that the tick permutes the roots, and is not written as a theorem \mk{L CRY-1645}.
 
 \paragraph{Who meets whom}
 With the package's names (section~\ref{classes-of-counts}), computed exactly on all pairs and ticks \mk{C CRY-1562}:
@@ -60,13 +60,13 @@ With the package's names (section~\ref{classes-of-counts}), computed exactly on 
 These shares are counts of ticks. Nothing here turns one into the strength of a coupling.
 
 \paragraph{The 256 orders}
-The nine reflections can be multiplied in different orders. Two orders that agree at every join of the diagram, on which of the two neighbours comes first, give the same element (a theorem by induction) \mk{L CRY-258}, which leaves $2^8 = 256$ orders, one for each orientation of the eight joins. In each of them the linear part has order $\daleth$ (computed exactly) \mk{L CRY-246}.
+The nine reflections can be multiplied in different orders. Two orders that agree at every join of the diagram, on which of the two neighbours comes first, give the same element (a theorem by induction) \mk{L CRY-258}, which leaves $2^8 = 256$ orders, one for each orientation of the eight joins. In each of them the linear part has order $\daleth$ \mk{C CRY-246}.
 
 For each of the 256 an explicit product $G$ of at most 23 letters, taken from the reflections of nodes 1 to 7 and minus the reflection in $\vartheta$, keeps the form, fixes $\vartheta$ and carries that order's tick $w_o$ to the standard one:
 
 \[G^{-1} w_o\, G = w, \qquad \langle w_o^{\,t}\, r,\ \vartheta\rangle = \langle w^t\, G^{-1} r,\ \vartheta\rangle \quad \text{for every } r \text{ and } t \qquad \text{\mk{L CRY-1643}} .\]
 
-So the 240 sequences of bits are the same collection in every order. Every fact that names no root holds in all 256 orders: the characteristic polynomial, the lengths of the orbits, the seven classes of counts with their sizes, the four waves. Which roots sit in which class is carried by $G$; 128 different partitions occur, an order and its reverse sharing one (computed exactly) \mk{C CRY-1560}. The names of the kinds are defined in the standard order.
+So the 240 sequences of bits are the same collection in every order. Every fact that names no root holds in all 256 orders: the characteristic polynomial, the lengths of the orbits, the seven classes of counts with their sizes, the four waves. Which roots sit in which class is carried by $G$; 128 different partitions occur, an order and its reverse sharing one \mk{C CRY-1560}. The names of the kinds are defined in the standard order.
 
 \paragraph{Two chronons meet}
 The structure is a product of two roots, summed over a day. Each root is a chronon and the product is their meeting: a bit is a meeting of two chronons, and the root that reads it is one of them \mk{C CRY-1562}. With $b$ minus the sum of five roots (section~\ref{five-chi}), the day's product $f(a) f(c)$ is, up to sign, the number of the five that $a$ meets times the number that $c$ meets.

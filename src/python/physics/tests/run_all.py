@@ -43,6 +43,7 @@ from .machine import test_arrow, test_bracket, test_cpt, test_cpt_sweep, test_hi
 from .machine import test_screen_layers
 from .modem import test_fluid
 from .e8 import test_bulk_boundary
+from . import test_marks
 from .nuclei import test_crust, test_end_of_table, test_star
 from .spacetime import test_echoes, test_freeze, test_kerr_newman, test_spinning
 from .thermo import test_moving
@@ -73,6 +74,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/screen layers", test_screen_layers),
     ("modem/fluid", test_fluid),
     ("e8/bulk boundary", test_bulk_boundary),
+    ("marks", test_marks),
 )
 
 

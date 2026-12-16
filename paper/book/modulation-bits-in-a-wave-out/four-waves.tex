@@ -14,15 +14,15 @@ and the parts of period 6, 10, 15 and $\daleth$ vanish on every tick.
 
 \textbf{The first equation of the modem.} This is a theorem in Lean \mk{L CRY-1649}. It is the first of the two equations of the modem: whole bits on one side, a wave on the other, and the identity runs both ways, since the thirty bits fix the four parts and the four parts give back the bits.
 
-\textbf{The four parts.} The four parts are the four factors of the tick's characteristic polynomial, $8 = 1 + 1 + 2 + 4$ (Lean \mk{L CRY-1633}).
+\textbf{The four parts.} The four parts are the four factors of the tick's characteristic polynomial, $8 = 1 + 1 + 2 + 4$ \mk{L CRY-1633}.
 
-\textbf{Exact amplitudes.} The amplitudes are exact numbers, rational on the ring of three and in $\mathbb{Q}(\varphi)$ on the ring of five (computed exactly \mk{C CRY-1556}).
+\textbf{Exact amplitudes.} The amplitudes are exact numbers, rational on the ring of three and in $\mathbb{Q}(\varphi)$ on the ring of five \mk{C CRY-1556}.
 
-\textbf{One block.} On one block of $2\times3\times5$ ticks, the tick number being its three residues modulo 2, 3 and 5 (a ring isomorphism of $\mathbb{Z}/\daleth$), the thirty bits are $f/\daleth$ plus one part for each factor, each of mean zero, with no mixed part (Lean; restates \mk{L CRY-1649} on the block) \mk{L CRY-1854}.
+\textbf{One block.} On one block of $2\times3\times5$ ticks, the tick number being its three residues modulo 2, 3 and 5 (a ring isomorphism of $\mathbb{Z}/\daleth$), the thirty bits are $f/\daleth$ plus one part for each factor, each of mean zero, with no mixed part \mk{L CRY-1854}, which restates \mk{L CRY-1649} on the block.
 
-\textbf{Pure tones.} Three kinds of root are pure tones, with one ring only: 2, 6 and 20 roots (Lean \mk{L CRY-1650}).
+\textbf{Pure tones.} Three kinds of root are pure tones, with one ring only: 2, 6 and 20 roots \mk{L CRY-1650}.
 
-\textbf{The second equation.} The second equation, the modem's map (section~\ref{the-hinge}), can be applied to the level. If the level is taken as a height, the steady part and the three ripples compose as velocities do, and the clock rate is a product of four Doppler factors (computed \mk{C CRY-1556}). That step needs a constant which nothing fixes; the bit taken as a velocity, in section~\ref{ticks-and-events}, needs none.
+\textbf{The second equation.} The second equation, the modem's map (section~\ref{the-hinge}), can be applied to the level. If the level is taken as a height, the steady part and the three ripples compose as velocities do, and the clock rate is a product of four Doppler factors \mk{C CRY-1556}. That step needs a constant which nothing fixes; the bit taken as a velocity, in section~\ref{ticks-and-events}, needs none.
 
 \paragraph{The four projections}
 Let $w$ be the tick on $E_8$'s eight directions, in the standard order of the nine reflections. Its characteristic polynomial over the rationals is
@@ -40,10 +40,10 @@ On every one of the $240$ roots the brightness on each carrier is a charge squar
 \[
 \lvert P_1 a\rvert^2 = \tfrac65\,Y^2, \qquad \lvert P_2 a\rvert^2 = 2\,T_3^2, \qquad \lvert P_3 a\rvert^2 = \lvert c\rvert^2, \qquad \lvert P_5 a\rvert^2 = 2 - \tfrac65 Y^2 - 2T_3^2 - \lvert c\rvert^2 ,
 \]
-with $c$ the colour weight: the steady carrier is hypercharge, the carrier of two weak isospin, the carrier of three colour and the carrier of five the ring of five. The ranks $1 + 1 + 2$ are those of $U(1)$, $SU(2)$ and $SU(3)$. Colour's part is nought for the $72$ colourless roots, one tick turns it by a third of a turn, and a root's share of its length on it is $1$ for a gluon, $\tfrac13$ for a quark and nought for a lepton (computed exactly, \texttt{modem.windows.colour\_share}). Section~\ref{forces-are-the-clocks} derives this and reads the forces off it; the two coordinates of the carrier of three are the hour's pair, $\mu$ and $\xi$, as $\alpha$ and $\omega$ are the tick's. Which window shows which charge follows: a window of $k$ ticks averages away the carriers whose period divides $k$ (section~\ref{windows-of-resolution}).
+with $c$ the colour weight: the steady carrier is hypercharge, the carrier of two weak isospin, the carrier of three colour and the carrier of five the ring of five. The ranks $1 + 1 + 2$ are those of $U(1)$, $SU(2)$ and $SU(3)$. Colour's part is nought for the $72$ colourless roots, one tick turns it by a third of a turn, and a root's share of its length on it is $1$ for a gluon, $\tfrac13$ for a quark and nought for a lepton (\texttt{modem.windows.colour\_share}) \mk{C CRY-NEW-197}. Section~\ref{forces-are-the-clocks} derives this and reads the forces off it; the two coordinates of the carrier of three are the hour's pair, $\mu$ and $\xi$, as $\alpha$ and $\omega$ are the tick's. Which window shows which charge follows: a window of $k$ ticks averages away the carriers whose period divides $k$ (section~\ref{windows-of-resolution}).
 
 \paragraph{The decomposition}
-Write $g_1 = f/\daleth$ and $g_p(t) = \langle w^t P_pa, \vartheta\rangle$ for $p = 2, 3, 5$. Then for every integer vector and every tick (Lean \mk{L CRY-1649}):
+Write $g_1 = f/\daleth$ and $g_p(t) = \langle w^t P_pa, \vartheta\rangle$ for $p = 2, 3, 5$. Then for every integer vector and every tick \mk{L CRY-1649}:
 
 \begin{itemize}
 \item $g_t = g_1 + g_2(t) + g_3(t) + g_5(t)$;
@@ -55,22 +55,22 @@ Write $g_1 = f/\daleth$ and $g_p(t) = \langle w^t P_pa, \vartheta\rangle$ for $p
 \end{itemize}
 So each ripple has mean nought over its period, and the steady part alone carries the day sum. The proof is a matrix identity for $w$ and a finite check on a basis, extended by linearity; the absence of the periods 6, 10, 15 and $\daleth$ is checked, not deduced from the polynomial \mk{L CRY-1649}.
 
-The squares add ring by ring. For every integer vector (Lean \mk{L CRY-1650}),
+The squares add ring by ring. For every integer vector \mk{L CRY-1650},
 
 \[\sum_{t=0}^{29} g_t^2 = \frac{f^2}{\daleth} + 15\,|P_2a|^2 + 10\,|P_3a|^2 + 6\,|P_5a|^2 ,\]
 
-which is Parseval's identity for the tick. Term by term, $a_2^2 = |P_2a|^2/2$, $a_3^2/2 = |P_3a|^2/3$ and $(a_{5,1}^2 + a_{5,2}^2)/2 = |P_5a|^2/5$ (computed exactly \mk{C CRY-1556}).
+which is Parseval's identity for the tick. Term by term, $a_2^2 = |P_2a|^2/2$, $a_3^2/2 = |P_3a|^2/3$ and $(a_{5,1}^2 + a_{5,2}^2)/2 = |P_5a|^2/5$ \mk{C CRY-1556}.
 
 \paragraph{The amplitudes and the pure tones}
 On the ring of three $a_3^2$ is rational. On the ring of five the two squared amplitudes are $p \pm q\sqrt5$, conjugates of one another; for the roots with day sum of size 2 and 3 they are
 
 \[a_{5,1} = \frac{2\varphi}{5}, \qquad a_{5,2} = \frac{2(\varphi - 1)}{5} = \frac{2}{5\varphi}, \qquad \varphi = \frac{1 + \sqrt5}{2}\]
 
-(computed exactly, with fractions and sympy; not in Lean \mk{C CRY-1556}).
+(with fractions and sympy \mk{C CRY-1556}).
 
-The first is the larger when the root's two seats are neighbours on the ring of five; for day sums of size 6, 4 and 1 both are $\tfrac25$ (computed \mk{C CRY-1717}; corrects \mk{C CRY-1556}).
+The first is the larger when the root's two seats are neighbours on the ring of five; for day sums of size 6, 4 and 1 both are $\tfrac25$ \mk{C CRY-1717}, which corrects \mk{C CRY-1556}.
 
-Among the 240 roots exactly 2 lie wholly in the ring of two, 6 in the ring of three and 20 in the ring of five, and no root with a day sum other than nought is steady only (Lean \mk{L CRY-1650}). In the package's labels the 2 are the $W^\pm$, the 6 the gluons and the 20 the singlets (computed \mk{C CRY-1556}). They are the 28 roots with day sum nought.
+Among the 240 roots exactly 2 lie wholly in the ring of two, 6 in the ring of three and 20 in the ring of five, and no root with a day sum other than nought is steady only \mk{L CRY-1650}. In the package's labels the 2 are the $W^\pm$, the 6 the gluons and the 20 the singlets \mk{C CRY-1556}. They are the 28 roots with day sum nought.
 
 \begin{center}\begin{tabular}{lllp{0.5\linewidth}}\hline
 ring & period & pure tones & who, in the package's labels \\ \hline
@@ -84,14 +84,14 @@ The bits do not wait for the end of the day: each moves the level as it lands. A
 
 \[\text{level}_t = -\frac{f}{\daleth}\,t + \pi_t, \qquad \pi_{t+\daleth} = \pi_t ,\]
 
-a steady climb with a part of period thirty, for every integer vector and every $t$; and for the 28 roots with day sum nought the level is $-1$, $0$ or $1$ at every tick (Lean \mk{L CRY-1653}). The periodic part is three ripples, one for each ring of frequency $\Omega_j$, of amplitude $a_j/(2\sin(\Omega_j/2))$ (computed exactly \mk{C CRY-1556}). Each of the 28 takes only two of the three values (by script \mk{L CRY-1653}).
+a steady climb with a part of period thirty, for every integer vector and every $t$; and for the 28 roots with day sum nought the level is $-1$, $0$ or $1$ at every tick \mk{L CRY-1653}. The periodic part is three ripples, one for each ring of frequency $\Omega_j$, of amplitude $a_j/(2\sin(\Omega_j/2))$ \mk{C CRY-1556}. Each of the 28 takes only two of the three values (by script \mk{L CRY-1653}).
 
 \paragraph{Through the map}
 So far the structure. Now take the level $n(t)$ as a height on the modem's map,
 
 \[\eta = \eta_1\,n(t): \qquad N(t) = e^{-2\eta_1 n(t)}, \qquad u(t) = \tanh\big(\eta_1\,n(t)\big) .\]
 
-The constant $\eta_1$, the height of one level, is not given by the structure. What follows is the mathematics of that step (computed \mk{C CRY-1556}):
+The constant $\eta_1$, the height of one level, is not given by the structure. What follows is the mathematics of that step \mk{C CRY-1556}:
 
 \begin{itemize}
 \item heights add, so $u(t)$ is the composition of the steady velocity and the three ring velocities by Einstein's rule $(v_1 + v_2)/(1 + v_1v_2)$ (exact, symbolic);
@@ -99,7 +99,7 @@ The constant $\eta_1$, the height of one level, is not given by the structure. W
 \item the steady part alone makes the share of bits a logistic curve, $d\omega/dt = c\,\alpha\omega$ with $c = -2\eta_1 f/\daleth$;
 \item the ripples give a comb of sidebands at multiples of $1/\daleth$ of a tick, with products of modified Bessel functions as weights (in digits: the expansion agrees with the direct transform to $3\times10^{-15}$).
 \end{itemize}
-The line at $1/\daleth$ of a tick itself exists only for the 60 quark doublets, the only roots that carry all three rings; it is of third order in $\eta_1$ (computed \mk{C CRY-1566}).
+The line at $1/\daleth$ of a tick itself exists only for the 60 quark doublets, the only roots that carry all three rings; it is of third order in $\eta_1$ \mk{C CRY-1566}.
 
 These identities hold for any whole-number sequence with these three periods. What is $E_8$'s is the three ring frequencies, the amplitudes and the whole levels \mk{C CRY-1556}.
 

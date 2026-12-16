@@ -241,7 +241,7 @@ def test_the_modems_read_out_keeps_the_tree_and_the_odd_orders() -> None:
             assert A.cyclo_is_zero(turning[0]) and A.cyclo_is_zero(turning[1]) and steady[1] == 0
 
 
-def test_the_modems_read_out_gives_schwingers_one_over_two_pi() -> None:
+def test_the_modems_read_out_has_schwingers_one_over_two_pi_with_coefficient_8_46() -> None:
     """(Q3) With theta's turn, on all five e and for either reading of the tick's eigenvalue -1 (Nyquist j = +-15):
     a_2 = (1/(2 pi)) (2/3)(11 phi - 7) sqrt(3 - phi), exactly: the steady part gives 0 and the turning part y is the
     number of Q(zeta_60) y = (2/3)(11 phi - 7) sqrt(3 - phi)/30 with phi = 2 cos(pi/5), sqrt(3 - phi) = 2 sin(pi/5).

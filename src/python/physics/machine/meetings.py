@@ -352,3 +352,79 @@ def the_meeting(hydrogens: list[tuple[int, int]]) -> Meeting:
         raise ValueError(f'{len(alive)} candidates do all three targets')
     return alive[0]
 
+
+
+# -- a chronon is thirty bits (run 2724, second section) -----------------------------------------------------------------
+# The word of a chronon: the bits it hops on from the present tick, b_s = <w^(s+1) a, theta>, s = 0..DAY-1. The clocks of
+# the tick: E8 = V_1 + V_2 + V_3 + V_5 (steady, periods 2, 3, 5: the primes of the day), P_d the projections,
+#     30 P_1 = S_1,   30 P_d = d S_d - S_1,   S_n = sum_(k < DAY/n) w^(n k)   (integer matrices; exact).
+_W: NDArray[np.int64] = E._w
+_THETA_ROW: NDArray[np.int64] = np.array(E.R[E.THETA] @ E.C, dtype=np.int64)
+CLOCKS: tuple[int, ...] = (1,) + tuple(p for p in range(2, DAY) if DAY % p == 0 and all(p % q for q in range(2, p)))
+TURNS: dict[int, int] = {d: (1 if d == 1 else DAY // d) for d in CLOCKS}   # turns a day; the steady clock one
+
+
+@lru_cache(maxsize=1)
+def word_matrix() -> NDArray[np.int64]:
+    """W, DAY x 8: row s is <w^(s+1) ., theta> on the simple-root coordinates."""
+    rows, wk = [], np.eye(len(_W), dtype=np.int64)
+    for _ in range(DAY):
+        wk = _W @ wk
+        rows.append(_THETA_ROW @ wk)
+    return np.array(rows, dtype=np.int64)
+
+
+def word_rank() -> int:
+    return int(np.linalg.matrix_rank(word_matrix().astype(np.float64)))
+
+
+def word_of_vector(x: NDArray[Any]) -> tuple[int, ...]:
+    return tuple(int(v) for v in word_matrix() @ np.asarray(x, dtype=np.int64))
+
+
+def word(a: int) -> tuple[int, ...]:
+    """The thirty bits a chronon with root a (index) hops on from the present tick."""
+    return word_of_vector(E.R[a])
+
+
+def light_roots_in_words() -> list[int]:
+    """The roots whose word is light's: a bit of +-1 on every tick, alternating (the period-2 clock alone)."""
+    return [a for a in range(ROOT_COUNT)
+            if all(abs(b) == 1 for b in word(a)) and all(x == -y for x, y in zip(word(a), word(a)[1:]))]
+
+
+@lru_cache(maxsize=1)
+def _clock_maps() -> dict[int, NDArray[np.int64]]:
+    """DAY P_d as integer matrices."""
+    def s(n: int) -> NDArray[np.int64]:
+        out, wn, p = np.zeros_like(_W), np.linalg.matrix_power(_W, n), np.eye(len(_W), dtype=np.int64)
+        for _ in range(DAY // n):
+            out, p = out + p, wn @ p
+        return out
+    s1 = s(1)
+    return {d: (s1 if d == 1 else d * s(d) - s1) for d in CLOCKS}
+
+
+def clock_dimensions() -> dict[int, int]:
+    return {d: int(np.trace(m)) // DAY for d, m in _clock_maps().items()}
+
+
+def clock_parts(a: int) -> dict[int, Any]:
+    """|P_d a|^2 for each clock d, exact (Fractions)."""
+    from fractions import Fraction
+    out = {}
+    for d, m in _clock_maps().items():
+        y = m @ E.R[a]
+        out[d] = Fraction(int(y @ E.C @ y), DAY * DAY)
+    return out
+
+
+def day_total(a: int) -> int:
+    """sum_s b_s over the day = DAY <P_1 a, theta> = <S_1 a, theta>: the steady clock only."""
+    return int(_THETA_ROW @ (_clock_maps()[1] @ E.R[a]))
+
+
+def energy(a: int, weights: dict[int, Any]) -> Any:
+    """sum_d k_d |P_d a|^2: the C-even energies the tick keeps (reflect.sides is weights TURNS)."""
+    p = clock_parts(a)
+    return sum(weights[d] * p[d] for d in CLOCKS)

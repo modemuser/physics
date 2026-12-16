@@ -298,6 +298,88 @@ def test_the_merge_is_fusion() -> None:
     assert paths['roots'][0] != paths['roots'][1]
 
 
+# ------------------------------------------------------------------------------------------------ a chronon is thirty bits
+# The owner's picture (16 Dec): a chronon traversing the holon net is thirty bits, not one root. Its word is the bits
+# it hops on from the present tick, word(a) = (<w^(s+1) a, theta>)_(s = 0..29); the clock t mod 60 is shared.
+
+@expected_failure("the word is the root written out: the 30 x 8 matrix of rows <w^(s+1) ., theta> has rank 8, so the "
+                  "240 roots give 240 words and 240 roots x 60 phases the same 240 (a phase is a rotation of the word, "
+                  "another root of the ring); the light pair's orbit holds 2 words, one unordered pair, against the "
+                  "electron's 5 resting pairs: the pigeonhole stands")
+def test_target_the_thirty_bits_give_every_electron_pair_room_to_become_light() -> None:
+    """The room annihilation needs (target 1 with a bijection that keeps the sum, Dirac 1930): the light states a
+    chronon's thirty bits can be in, taken in opposite pairs, are at least as many as the electron's opposite pairs at
+    rest, so that every e e+ pair can go to its own pair of back-to-back lights."""
+    lights = {M.word(a) for a in M.light_roots_in_words()}
+    electron_pairs = {frozenset({M.word(e), M.word(int(E.NEG[e]))}) for e in M.electron_roots()}
+    assert len(lights) // 2 >= len(electron_pairs)
+
+
+def test_a_chronon_s_thirty_bits_are_its_root() -> None:
+    """word(a) = W a, W the 30 x 8 matrix of rows <w^(s+1) ., theta>, rank 8: injective. 240 roots give 240 words, and
+    with the shared clock (60 phases) still 240: the word read from tick t of a chronon whose root was a0 at tick 0 is
+    word(w^t a0). Light's two words alternate, (-1, 1, -1, ...) for u2 and its negative for -u2, each the other's shift.
+    Keeping the sum of the two words tick by tick is keeping a + b (W linear and injective)."""
+    assert M.word_rank() == 8
+    assert len({M.word(a) for a in range(240)}) == 240
+    assert len({M.word(int(E.TICK_POW[t % DAY][a])) for a in range(240) for t in range(2 * DAY)}) == 240
+    wu, wd = M.word(E.U2POS), M.word(E.U2NEG)
+    assert wu == tuple((-1) ** (s + 1) for s in range(DAY)) and wd == tuple(-b for b in wu)
+    assert wd == wu[1:] + wu[:1]
+    assert sorted(M.light_roots_in_words()) == sorted((E.U2POS, E.U2NEG))
+    for a, b in ((0, 7), (E.U2POS, 100), (31, 31)):
+        sw = tuple(x + y for x, y in zip(M.word(a), M.word(b)))
+        assert sw == M.word_of_vector(E.R[a] + E.R[b])
+
+
+def test_the_day_total_reads_only_the_steady_clock() -> None:
+    """sum_s b_s over the day = 30 <P_1 a, theta>: the day's total of the bits sees only the steady clock (the day sum),
+    so keeping only the day totals of the bits keeps the time part of the move and not sigma or the clocks 3 and 5;
+    keeping every bit is keeping a + b."""
+    for a in range(240):
+        assert sum(M.word(a)) == M.day_total(a)
+    assert {M.day_total(a) for a in range(240) if M.clock_parts(a)[1] == 0} == {0}
+
+
+def test_the_package_energy_is_the_clocks_weighted_by_their_turns() -> None:
+    """machine.reflect.sides' energy E = sum_s b_s^2 = |P_1 a|^2 + 15 |P_2 a|^2 + 10 |P_3 a|^2 + 6 |P_5 a|^2: each clock
+    of period d weighted by its turns a day, 30/d (the steady one by 1), exactly on all 240 roots. E8 = V_1 + V_2 + V_3 +
+    V_5 of dimensions 1, 1, 2, 4. Light is all in V_2 (|P_2 u2|^2 = 2: E = 30); the electron in V_1 + V_5
+    (|P_1 e|^2 = 6/5, |P_5 e|^2 = 4/5: E = 6)."""
+    assert M.clock_dimensions() == {1: 1, 2: 1, 3: 2, 5: 4}
+    for a in range(240):
+        p = M.clock_parts(a)
+        assert sum(p.values()) == 2
+        assert sum(reflect.sides(Root(e8.ROOTS[a]))) == M.energy(a, M.TURNS)
+    assert M.clock_parts(E.U2POS) == {1: 0, 2: 2, 3: 0, 5: 0}
+    for e in M.electron_roots():
+        assert M.clock_parts(e) == {1: F(6, 5), 2: 0, 3: 0, 5: F(4, 5)}
+
+
+def test_which_energies_balance_annihilation() -> None:
+    """For an energy sum_d k_d |P_d a|^2 (the general one the tick keeps, C-even): E(e) = E(light) exactly when
+    6 k_1 + 4 k_5 = 10 k_2 (k_3 free). The turns a day (1, 15, 10, 6) give 6 against 30; the clock's period (30, 2, 3, 5)
+    40 against 4; the unweighted norm (each clock once, modem.momentum.brightness) 2 against 2, and then every root
+    weighs 2: it balances the 511 keV line by giving every chronon one energy."""
+    e = M.electron_roots()[0]
+    for k in (M.TURNS, {1: 30, 2: 2, 3: 3, 5: 5}, {1: 1, 2: 1, 3: 1, 5: 1}, {1: 1, 2: 1, 3: 7, 5: 1}, {1: 2, 2: 2, 3: 0, 5: 2},
+              {1: 5, 2: 3, 3: 1, 5: 0}):
+        balanced = M.energy(e, k) == M.energy(E.U2POS, k)
+        assert balanced == (6 * k[1] + 4 * k[5] == 10 * k[2])
+    assert (M.energy(e, M.TURNS), M.energy(E.U2POS, M.TURNS)) == (6, 30)
+    assert {M.energy(a, {1: 1, 2: 1, 3: 1, 5: 1}) for a in range(240)} == {2}
+
+
+@expected_failure("on the plate light is two roots, +-u2, with one word up to sign and one energy (30 in "
+                  "reflect.sides, 2 in the norm); a light's bits are +-1 on every tick; no light of another amount "
+                  "exists, so no threshold can be posed")
+def test_target_lights_come_in_more_than_one_energy() -> None:
+    """Planck 1900, Einstein 1905: light comes in quanta of every energy, E = h nu; a threshold such as the deuteron's
+    photodisintegration (Chadwick and Goldhaber 1934) needs lights below and above it. Target: the lights a chronon can
+    be (its word one of light's) carry more than one energy."""
+    assert len({M.energy(a, M.TURNS) for a in M.light_roots_in_words()}) > 1
+
+
 # ------------------------------------------------------------------------------------------------ the view across machine and modem
 def _decompositions(s: int) -> list[tuple[int, int]]:
     """The pairs (a, b) of roots with a + b = s and <a, b> = -1 (a before b in the roots' order)."""

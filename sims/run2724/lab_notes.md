@@ -188,3 +188,87 @@ candidates read no phase (fixed in the frame of the meeting); a rule fixed in th
 conjugation by w^t. Binding: hydrogen of nuclei.seesaws only (the package's 'e' and the hydrogen's L roots differ in
 name); the light arrives at tick 3 from one direction; no energy threshold could be posed (light has one energy on the
 plate). Labels of reading A. No Lean.
+
+# Second section: a chronon is thirty bits (the coordinator, 16 Dec, from the owner's picture)
+
+"A 30-bit chronon traversing the holon net." The pigeonhole above says a reversible sum-keeping map on single roots
+sends one opposite pair to light, and the plate's 'light' works only through a hidden root carrying the 63-to-1
+information. Question: do a chronon's own thirty bits carry it?
+
+## Setting
+
+    word(a) = (b_0, ..., b_29),   b_s = <w^(s+1) a, theta>   (the bits it hops on from the present tick; plate.HOP, BIT)
+    the clock: t mod 60 (run 2723), shared by every chronon (one tick per tick).
+    w on E8 splits into its clocks (modem.places' docstring): steady (eigenvalue 1, the day sum), period 2 (u2),
+    period 3, period 5: E8 = V_1 + V_2 + V_3 + V_5, dimensions 1 + 1 + 2 + 4 (predicted).
+
+## Predictions (by hand, written before any computation of this section)
+
+1. The word is a linear image of the root, a -> M a with M the 30 x 8 matrix of rows <w^(s+1) ., theta>. theta has a
+   part in every clock (it is the highest root; no clock's projection of it vanishes), so its orbit spans E8: M has
+   rank 8, the word is injective: the 240 roots give exactly 240 words. With the phase: the word read from tick t of
+   a chronon whose root at tick 0 was a0 is word(w^t a0), so 240 roots x 60 phases give the same 240 words (a phase
+   is a rotation of the word, i.e. another root of the same ring). The light pair's orbit holds 2 words, (+-1, -+1,
+   ...) alternating: u2's and -u2's, each the other's shift by one tick.
+2. So the pigeonhole does NOT lift: the thirty bits are the root written out; a meeting on (word, word) is a meeting
+   on (root, root). Keeping the sum of the words tick by tick (every b_s) is keeping a + b (M injective); keeping only
+   the day's totals is weaker: the day sum sum_s b_s reads only the steady clock (V_1), and keeping that alone keeps
+   the time part of the move, not the space part (sigma, V_2) or the clocks 3 and 5. The 30 bits force (iii) as it
+   was. The phase is the machine's clock, shared, so it adds no state to a chronon: a per-chronon phase would be a
+   hidden register by another name (and against one tick per tick).
+3. Room only off the root shell: if a chronon's state may be any vector of E8's lattice (the full hop's state, plate.
+   FullHop), light may be k u2 (bits +-k alternating, an amplitude k), but every map built from W(E8) keeps the norm,
+   |k u2|^2 = 2 k^2 = |e|^2 = 2 forces k = 1: the lift needs a map that is not an isometry, i.e. not built from W(E8).
+   Prediction: no family of part 2 does targets 1 and 2 together; kills as before (pigeonhole; Theta for the
+   involutions); target 3 killed as before, and "a light of the right energy" cannot be posed (light has one word up
+   to sign, one energy).
+4. Energy. reflect.sides is sum_s b_s^2 = sum_d (turns of clock d in a day) x |P_d a|^2 with the weights
+   1 x 30 (steady, as P_1 a is constant), 15 (period 2), 10 (period 3), 6 (period 5)? Predicted: sum_s b_s^2 =
+   30 <P_1 a, theta>^2/... I cannot get the steady weight by hand; I predict the weights by turns: E = c_1 |P_1 a|^2 +
+   15 |P_2 a|^2 + 10 |P_3 a|^2 + 6 |P_5 a|^2 up to the normalisation of theta's parts. Light is all in V_2:
+   |P_2 u2|^2 = 2, E = 30. The electron (ring of five, sigma 0) lies in V_1 + V_5. What gives E(e) = E(light): the
+   unweighted norm, each clock counted once and not by its turns a day, |a|^2 = sum_d |P_d a|^2 = 2 for every root
+   (modem.momentum.brightness): then 2 E(e) = 2 E(light) = 4, kept by every candidate, but every chronon weighs the
+   same, so it cannot carry a mass. Predicted: no weighting by the clocks' periods (turns, period, 1/period) gives
+   E(e) = E(light) except the unweighted one; to be computed.
+
+## Results of the second section (computed, exact; tests/machine/test_meetings.py now 15 ok, 6 expected failures)
+
+Red first: the five new tests failed on the missing functions (word, clock_parts, energy, ...), then machine.meetings
+gained, additively at its end: CLOCKS, TURNS, word_matrix, word_rank, word_of_vector, word, light_roots_in_words,
+clock_dimensions, clock_parts, day_total, energy. No Setting.
+
+1. The thirty bits are the root written out. W (30 x 8, rows <w^(s+1) ., theta>) has rank 8: 240 roots give 240 words;
+   240 roots x 60 phases give the same 240 (a phase rotates the word into another root's of the same ring). Light's
+   words are two, u2's (-1, 1, -1, ...) and -u2's, each the other's shift by one tick; the roots with light's word are
+   +-u2 only. The light pair's orbit holds 2 words, one unordered pair, against the electron's 5 resting pairs: the
+   pigeonhole does NOT lift (expected failure test_target_the_thirty_bits_give_every_electron_pair_room_to_become_light).
+2. Conservation the bits force: W is linear and injective, so keeping the two words' sum tick by tick is keeping a + b,
+   (iii) as before; keeping only the day's totals keeps sum_s b_s = <S_1 a, theta> = 30 <P_1 a, theta>, the steady
+   clock alone (zero on every root with no steady part): the time part of the move, not sigma nor the clocks 3 and 5.
+   So a pair map on (word, word) built from W(E8) and the tick is a pair map on (root, root) and the enumeration of the
+   first section stands as it is: target 1 killed by pigeonhole for every family, target 2 reached by the same 24
+   Theta-reversed meetings for e 0 only, target 3 killed for all. Off the root shell (a state any vector of E8's
+   lattice, as plate.FullHop's): light could be k u2 with bits +-k, but every map built from W(E8) keeps the norm,
+   |k u2|^2 = 2 k^2 = |e|^2 forces k = 1: the room needs a map that is not an isometry, not one built from W(E8). The
+   shared clock adds no state to a chronon: a phase of its own would be a hidden register under another name.
+3. Energy. E8 = V_1 + V_2 + V_3 + V_5 of dimensions 1, 1, 2, 4, and exactly on all 240 roots
+       sum_s b_s^2 = |P_1 a|^2 + 15 |P_2 a|^2 + 10 |P_3 a|^2 + 6 |P_5 a|^2,
+   each clock weighted by its turns a day (30/d; the steady one once). Light lies in V_2, |P_2 u2|^2 = 2: E = 30. The
+   electron lies in V_1 + V_5, |P_1 e|^2 = 6/5, |P_5 e|^2 = 4/5: E = 6/5 + 24/5 = 6. For any C-even energy the tick
+   keeps, sum_d k_d |P_d a|^2, E(e) = E(light) exactly when
+       6 k_1 + 4 k_5 = 10 k_2        (k_3 free).
+   Turns a day: 6 against 30 (fails by the factor 5); the clock's period (30, 2, 3, 5): 40 against 4; the unweighted
+   norm (each clock once, modem.momentum.brightness): 2 against 2, but then every root weighs 2: it balances the 511
+   keV line by giving every chronon one energy, so it carries no mass. Light has one word up to sign and so one energy:
+   Planck's lights of every energy, and with them a threshold, cannot be posed (expected failure
+   test_target_lights_come_in_more_than_one_energy).
+
+Predictions against the results: 1 HELD (rank 8, 240, 240, 2). 2 HELD. 3 HELD (no lift; the isometry argument). 4 HELD:
+the weights are the turns a day, the steady clock weighted 1 (I could not say by hand; it is 1); only weightings with
+6 k_1 + 4 k_5 = 10 k_2 balance, the unweighted norm the one that balances every pair; not predicted: k_3 free (the
+electron and light have no period-3 part), so a one-parameter family k_1 = k_2 = k_5 balances e and light without
+making every root equal.
+
+Limits of the second section: words read from the present tick with the shared clock; a per-chronon phase or link
+offset not modelled (against one tick per tick); lattice states off the root shell argued, not enumerated.

@@ -18,7 +18,7 @@ SLOW: list[str] = []
 def test_config_ledger_kinds_and_cli() -> None:
     """All 6 ledger kinds validate, found_by resolves to real test functions, and --ledger CLI works."""
     counts = config.counts_by_kind()
-    assert set(counts.keys()) == {"given", "put in", "interpretation", "numerics", "borrowed", "found"}
+    assert set(counts.keys()) == {"given", "put in", "interpretation", "numerics", "borrowed", "found", "ansatz"}
     assert sum(counts.values()) == len(config.SETTINGS)
     assert counts["numerics"] >= 5
     assert counts["borrowed"] + counts["found"] >= 10  # a law moves from borrowed to found; none is dropped

@@ -214,12 +214,14 @@ def gravitational_coupling_read_by_the_proton(u, mu: float, pairs, w_mass: float
         S = (1/3 pi) x 1 x 2 pi = 2/3   (one pair of unit charge squared, Mercator distance ln(mu'^2/m^2) = 2 pi),
         alpha_G = alpha(u) 2^-120 x (1/alpha(0)) / (1/alpha(0) - S)   = 2^-127 (1 + 2 alpha(0)/3 + ...) at the hinge.
     The full turn and the unit charge are the reading of this run, chosen with 1 + 2 alpha/3 as a guide (not forced):
-    thread: gravity_full_turn (config.THREADS)."""
+    ansatz: gravity_full_turn (a config Setting of kind 'ansatz')."""
     from physics.modem.modulation import tick_laws
     machine = tick_laws.gravitational_coupling(u)
     inv0 = inverse_alpha_at_zero_read_by_the_modem(1 / float(tick_laws.fine_structure(u)), mu, pairs, w_mass)
     unit = 1.0                                           # number: the proton's charge squared, one colourless pair
-    one_turn = modem_screening(math.exp(alphabet.half_turn()), [(unit, unit)])   # ln(mu'^2/m^2) = 2 pi: one full turn
+    from physics import config
+    span = config.get("gravity_full_turn")              # ln(mu'^2/m^2): one full turn (an ansatz, config)
+    one_turn = modem_screening(math.exp(span / 2), [(unit, unit)])
     return float(machine) * inv0 / (inv0 - one_turn)
 
 # ---------------------------------------------------------- one spin law on E8's gauge roots (run 2539)

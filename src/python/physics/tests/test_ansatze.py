@@ -1,0 +1,64 @@
+"""Ansätze (16 Dec): a step in code that reaches a target but was chosen, not forced (physics' word: an assumed form
+that works, to be derived). Not a put-in (a number with its price) and not a result: a string to pull. Each is a config
+Setting of kind 'ansatz', in the same ledger as the put-ins:
+its value is the step's choice, used_by where it is in the code, reaches the target it turns green, to_find what would
+pull it (force it from the structure)."""
+from __future__ import annotations
+
+import ast
+import importlib
+import pathlib
+
+from physics import config
+from physics.tests.targets import run_module
+
+TESTS = pathlib.Path(__file__).resolve().parent
+
+
+def _test_function(name: str) -> tuple[pathlib.Path, ast.FunctionDef]:
+    for f in TESTS.rglob("test_*.py"):
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.FunctionDef) and node.name == name:
+                return f, node
+    raise AssertionError(f"no test named {name}")
+
+
+def ansatze() -> list:
+    return [e for e in config.SETTINGS.values() if e.kind == "ansatz"]
+
+
+def test_every_ansatz_says_its_step_its_target_and_its_pull() -> None:
+    assert ansatze(), "no ansatz in the ledger"
+    for t in ansatze():
+        assert t.meaning and t.reaches and t.to_find and t.used_by, t
+        assert t.name in config.PRICES, t.name
+
+
+def test_every_ansatz_is_marked_where_it_is_in_the_code() -> None:
+    """The function an ansatz names exists, and its docstring says 'ansatz: <name>', so a reader of the code sees it."""
+    for t in ansatze():
+        for where in t.used_by:
+            mod, fn = ("physics." + where).rsplit(".", 1)
+            f = getattr(importlib.import_module(mod), fn)
+            assert f"ansatz: {t.name}" in (f.__doc__ or ""), (t.name, where)
+
+
+def test_every_ansatz_reaches_its_target() -> None:
+    """An ansatz is a step that reaches a target: the target test exists and carries no expected-failure mark (a step
+    that reaches nothing is a lead, not an ansatz)."""
+    for t in ansatze():
+        _, node = _test_function(t.reaches)
+        assert not any("expected_failure" in ast.unparse(d) for d in node.decorator_list), (t.name, t.reaches)
+
+
+def test_the_gravity_full_turn_is_an_ansatz() -> None:
+    """Run 2760: gravity's coupling reaches CODATA with one more full turn of the proton's screening, chosen."""
+    assert "gravity_full_turn" in {t.name for t in ansatze()}
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

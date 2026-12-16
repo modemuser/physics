@@ -52,13 +52,16 @@ class Setting:
     name: str
     value: Any
     meaning: str
-    kind: str  # 'given', 'put in', 'interpretation', 'numerics', 'borrowed', 'found'
+    kind: str  # 'given', 'put in', 'interpretation', 'numerics', 'borrowed', 'found', 'ansatz'
     used_by: tuple[str, ...]
     to_find: str = ""
     found_by: str = ""
+    reaches: str = ""   # an ansatz's target test: the target its chosen step reaches
 
 
-_VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "found")
+_VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "found", "ansatz")
+# An ansatz (16 Dec): a step in code that reaches a target but was chosen, not forced (a lead that made it into code).
+# Not a result; its value is the step's choice, `reaches` the target it turns green, `to_find` what would pull it.
 
 
 def _codata(quantity: str) -> float:
@@ -1348,6 +1351,19 @@ def _make_defaults() -> dict[str, Setting]:
             kind="interpretation",
             used_by=("observer.spacetime.echoes.echo_amplitudes",),
         ),
+        Setting(
+            name="gravity_full_turn",
+            value=OfTurn(1),
+            meaning="Ansatz (run 2760): gravity's coupling is read through one more pair of unit charge screening over "
+                    "one full turn of the Mercator, ln(mu'^2/m^2) = one turn, so S = (1/3 pi) 2 pi = 2/3 and "
+                    "1/alpha(0) -> 1/alpha(0) - 2/3; chosen with 1 + 2 alpha/3 as a guide",
+            kind="ansatz",
+            used_by=("modem.translation.screening.gravitational_coupling_read_by_the_proton",),
+            reaches="test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
+            to_find="why the proton reads gravity one full turn further along the projection than the charge, with "
+                    "unit charge: the full turn from the modem's projection itself; G cannot yet tell the resummed "
+                    "form (+0.38 sigma) from the first order (-0.68 sigma)",
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e
@@ -1356,6 +1372,8 @@ def _make_defaults() -> dict[str, Setting]:
             assert bool(e.to_find.strip()), f"borrowed entry {e.name!r} must set to_find"
         if e.kind == "found":
             assert bool(e.found_by.strip()), f"found entry {e.name!r} must set found_by"
+        if e.kind == "ansatz":
+            assert e.reaches.strip() and e.to_find.strip(), f"ansatz {e.name!r} must set reaches and to_find"
     return {e.name: e for e in entries}
 
 
@@ -1458,6 +1476,7 @@ def _prices() -> dict[str, NumberClass]:
                                             + 3 / 4 * _zeta(3),
                                             "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3)"),
         "hydrogen_scale": NumberClass("switch"),
+        "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
         **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
@@ -1468,33 +1487,6 @@ def _prices() -> dict[str, NumberClass]:
 
 PRICES: dict[str, NumberClass] = _prices()
 
-
-# ------------------------------------------------------------------------------------------------------------- threads
-@dataclass(frozen=True)
-class Thread:
-    """A step in code that reaches a target but was chosen, not forced (16 Dec): not a put-in (a number with its price),
-    not a result; a string to pull. `where` is the function that takes the step (its docstring says 'thread: <name>'),
-    `reaches` the target test it turns green, `pull` what would force the step from the structure."""
-    name: str
-    step: str
-    where: str
-    reaches: str
-    pull: str
-
-
-THREADS: tuple[Thread, ...] = (
-    Thread(
-        name="gravity_full_turn",
-        step="gravity's coupling is read through one more pair of unit charge screening over one full turn of the "
-             "Mercator (S = (1/3 pi) 2 pi = 2/3, so 1/alpha(0) -> 1/alpha(0) - 2/3), chosen with 1 + 2 alpha/3 as a guide "
-             "(run 2760)",
-        where="physics.modem.translation.screening.gravitational_coupling_read_by_the_proton",
-        reaches="test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
-        pull="why the proton reads gravity one full turn further along the projection than the charge, with unit "
-             "charge: the full turn from the modem's projection itself; G cannot yet tell the resummed form (+0.38 "
-             "sigma) from the first order (-0.68 sigma)",
-    ),
-)
 
 
 def number_class(name: str) -> NumberClass:

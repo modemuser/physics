@@ -429,7 +429,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                     "particles", "paper"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
-                      "screening_targets", "reading_point", "views_of_the_basics"),
+                      "screening_targets", "reading_point"),
     "The gauge fields": ("est_gauge", "condensate", "ring_heavy", "ring_scale"),
     "The magnetic anomalies": ("anomalous_moment",),
     "The strong force and collisions": ("collision_labels", "collision_targets", "est_particles",
@@ -524,15 +524,15 @@ def test_the_letters_ledger_is_the_packages():
     root = pathlib.Path(__file__).resolve().parents[4]
     text = " ".join((root / LETTER_SECTION).read_text().split())
     m = re.search(r"The settings file holds (\d+) entries: (\d+) put in, (\d+) interpretations of mathematical objects "
-                  r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters and (\d+) given\. Of the "
-                  r"numbers put in or given, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
+                  r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters, (\d+) given and (\d+) "
+                  r"ansatz(?:e)?\. Of the numbers put in, given or assumed, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
                   r"(\d+) switches, and (\d+) are measured reals", text)
     assert m, "the ledger sentence is not in the letter"
     said = [0 if g == "none" else int(g) for g in m.groups()]
     k = config.counts_by_kind()
     price = {c: sum(1 for p in config.PRICES.values() if p.number == c) for c in config.NUMBER_CLASSES}
     have = [sum(k.values()), k["put in"], k["interpretation"], k["borrowed"], k["found"], k["numerics"], k["given"],
-            price["whole"], price["rational"], price["algebraic"], price["modem"], price["switch"], price["measured"]]
+            k["ansatz"], price["whole"], price["rational"], price["algebraic"], price["modem"], price["switch"], price["measured"]]
     assert said == have, (said, have)
 
 

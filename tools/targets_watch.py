@@ -37,24 +37,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "python"
 TESTS = SRC / "physics" / "tests"
 
-# Targets skipped by --fast, with why (15 Dec, ten workers on the owner's laptop: all 66 in about 37 s, --fast in about
-# 10 s). The cost is their modules' imports, not the calls; every call takes under 7 s. A name here must be a target.
-SLOW: dict[tuple[str, str], str] = {
-    **{("physics.tests.test_scoreboard", n): "the scoreboard's import reads the five data sets whole: about 36 s"
-       for n in ("test_target_every_codata_constant_comes_from_the_package_within_its_error",
-                 "test_target_every_iaea_binding_and_ground_spin_parity_comes_from_the_package",
-                 "test_target_every_nist_ionization_energy_and_hydrogen_level_comes_from_the_package",
-                 "test_target_every_pdg_value_comes_from_the_package_within_its_error",
-                 "test_target_every_planck_parameter_comes_from_the_package_within_its_error")},
-    ("physics.tests.atoms.test_field", "test_target_the_first_ionization_of_the_p_rows_is_nists"):
-        "the module's import runs Hartree-Fock over the elements: about 21 s",
-    **{("physics.tests.nuclei.test_crust", n): "the module's import builds the chart's held nuclides and scans the "
-       "crust twice (chart and measured masses) for the marks' reasons: about 15 s"
-       for n in ("test_target_the_outer_crust_is_baym_pethick_sutherlands",
-                 "test_target_the_outer_crust_is_the_one_from_measured_masses",
-                 "test_target_with_measured_masses_the_crust_is_the_measured_part_of_table_vii",
-                 "test_target_the_proton_fraction_of_beta_stable_matter_is_aprs")},
-}
+# Targets skipped by --fast (cleared 16 Dec after deferring import-time compute and adding @disk_cache: all 10 former
+# entries now import in <0.85s, run warm in 0.68s-6.16s, and finish under 33s cold). A name here must be a target.
+SLOW: dict[tuple[str, str], str] = {}
 
 
 def targets() -> list[tuple[str, str]]:

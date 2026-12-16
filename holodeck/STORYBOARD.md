@@ -1,5 +1,7 @@
 # Holodeck Storyboard — Batch 12
 
+**Parked (16 Dec):** the holodeck is not built and not on the site's menu; this source stays here untouched. The moving pieces are on Visuals (`visuals/`, `tools/build_visuals.py`).
+
 The big cheat sheet has 44 subject rows and 24 columns from $E_0$ (the One) through $E_8$ (one holon), $E_9$ (the modem), $E_{12}$ (the four-link screen), and $E_{16}$ to the four observer views. Every picture draws precomputed output from the tested Python package (`physics.*`); JavaScript only renders.
 
 ---

@@ -76,7 +76,7 @@ def tag_html(src: str, claims_prefix: str = "../") -> str:
 
 
 def tables_crumb(current: str) -> str:
-    """An item page under Tables (the three sheets, the PDG sheet): Tools › Tables › this page (Tom, 16 Dec)."""
+    """An item page under Tables (the three sheets, the PDG sheet): Tools › Tables › this page (16 Dec)."""
     return breadcrumb([(sw("nav.tools"), "index.html"), (sw("nav.tables"), "index.html")], current)
 
 
@@ -588,9 +588,7 @@ def collect_sheet_stats() -> dict:
     }
 
 
-def copy_or_compile_pdfs(root: str, out_dir: str, tex: bool = True) -> dict[str, bool]:
-    """The sheets' PDFs into out_dir: copied when built, else compiled with tectonic; with tex=False (the site's fast
-    build) nothing is compiled and a PDF already in out_dir from an earlier build stays."""
+def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
     src_dir = os.path.join(root, "sheets")
     avail = {}
     need_compile = []
@@ -604,14 +602,11 @@ def copy_or_compile_pdfs(root: str, out_dir: str, tex: bool = True) -> dict[str,
             shutil.copy2(src, dst)
             avail[name] = True
         else:
-            if not tex and os.path.isfile(dst):
-                avail[name] = True
-                continue
             if name in ("cheatsheet.pdf", "cheatsheet-big.pdf", "sheet-condensed.pdf"):
                 need_compile.append(name)
             avail[name] = False
 
-    if need_compile and tex and shutil.which("tectonic"):
+    if need_compile and shutil.which("tectonic"):
         with tempfile.TemporaryDirectory() as td:
             for nm, gen_fn in (
                 ("cheatsheet.pdf", C.render),
@@ -687,171 +682,8 @@ def publish_nist_html(raw: str) -> str:
     return insert_site_nav(raw, active="status", prefix="../", extra_css=NIST_FRAME_CSS)
 
 
-# ---- the book's three-sides tables on the Tables page (Tom, 16 Dec: "the good tables that we gathered for the book ...
-# with the 3 columns. This could be the meat of the tables page") ---------------------------------------------------
-# Read from the book's own .tex, row by row, every time the site is built: no copy of a cell lives anywhere else.
-# A table qualifies when its header names the machine, the modem and the observer; they come in the book's order.
-_THREE_COLS = ("the machine", "the modem", "the observer")
-
-
-def _balanced(s: str, i: int) -> int:
-    """The index after the {...} group that opens at s[i]."""
-    depth = 0
-    for j in range(i, len(s)):
-        if s[j] == "{":
-            depth += 1
-        elif s[j] == "}":
-            depth -= 1
-            if depth == 0:
-                return j + 1
-    raise ValueError("unbalanced braces")
-
-
-def _book_tex_files(root: str) -> list[str]:
-    """The book's section files in the book's order (paper/book.tex's \\input lines, followed one level down)."""
-    out: list[str] = []
-
-    def walk(path: str) -> None:
-        txt = open(path, encoding="utf-8").read()
-        for m in re.finditer(r"^[ \t]*\\input\{([^}]+)\}", txt, flags=re.M):
-            name = m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex"
-            p = os.path.join(root, "paper", name)
-            if os.path.isfile(p) and p not in out:
-                if p.startswith(os.path.join(root, "paper", "book") + os.sep):
-                    out.append(p)
-                walk(p)
-
-    walk(os.path.join(root, "paper", "book.tex"))
-    return out
-
-
-def three_sides_tables(root: str) -> list[dict]:
-    """Every longtable/tabular in the book whose header names the machine, the modem and the observer, as rows of raw
-    TeX: {'file', 'title', 'label', 'header': [4 cells], 'rows': [('block', text, mark) | ('row', [4 cells])]}."""
-    found = []
-    for path in _book_tex_files(root):
-        tex = open(path, encoding="utf-8").read()
-        for m in re.finditer(r"\\begin\{(longtable|tabular\*?)\}", tex):
-            env = m.group(1)
-            end = tex.find("\\end{" + env + "}", m.end())
-            body = tex[m.end():end]
-            head_m = re.search(r"\\toprule(.*?)\\midrule", body, re.S)
-            if not head_m or not all(("\\textbf{" + c + "}") in head_m.group(1) for c in _THREE_COLS):
-                continue
-            header = [c.strip() for c in head_m.group(1).replace("\\\\", "").split("&")]
-            rest = body[head_m.end():]
-            rest = re.sub(r"\\end(?:first)?(?:head|foot)|\\(?:top|mid|bottom)rule", "", rest)
-            rows: list[tuple] = []
-            for raw in re.split(r"\\\\[ \t]*(?:\n|$)", rest):
-                line = raw.strip()
-                if not line or line.startswith("%"):
-                    continue
-                if line.startswith("\\multicolumn"):
-                    j = line.index("{", line.index("}", line.index("}") + 1) + 1)   # the third argument
-                    inner = line[j + 1:_balanced(line, j) - 1].replace("\\itshape", "").strip()
-                    mark = ""
-                    k = inner.find("\\mk{")
-                    if k >= 0:
-                        mark = inner[k + 4:_balanced(inner, k + 3) - 1]
-                        inner = inner[:k].strip()
-                    rows.append(("block", inner, mark))
-                else:
-                    cells = [c.strip() for c in line.split("&")]
-                    if len(cells) == 4:
-                        rows.append(("row", cells))
-            title_m = re.search(r"\\chapter\*?\{([^}]*)\}", tex[:m.start()]) or re.search(r"\\(?:sub)*section\*?\{([^}]*)\}", tex[:m.start()])
-            found.append({
-                "file": os.path.relpath(path, root),
-                "title": title_m.group(1) if title_m else os.path.basename(path)[:-4],
-                "header": header,
-                "rows": rows,
-            })
-    return found
-
-
-def _cite_html(keys: str, prefix: str) -> str:
-    out = []
-    for k in [x.strip() for x in keys.split(",") if x.strip()]:
-        m = re.match(r"([a-z]+)(\d{4})", k)
-        lab = f"{m.group(1).capitalize()} {m.group(2)}" if m else k
-        out.append(f"<a href='{prefix}book/references.html#ref-{html.escape(k)}'>{html.escape(lab)}</a>")
-    return "[" + ", ".join(out) + "]"
-
-
-def _mark_html(mark: str, prefix: str) -> str:
-    """A mark, as the book's web pages draw it (scripts/webbook.lua): [L CRY-..., ...; C CRY-...], each id a link."""
-    body = re.sub(
-        r"[A-Z]{2,4}-(?:NEW-)?\d+",
-        lambda m: f"<a href='{prefix}claims/{m.group(0)}.html' title='claim {m.group(0)}'>{m.group(0)}</a>",
-        html.escape(mark),
-    )
-    cls = (re.match(r"\s*([A-Za-z]+)", mark) or [None, ""])[1]
-    return f"<span class='wbmk wbmk-{cls}'>[{body}]</span>"
-
-
-def _cells_to_html(cells: list[str], prefix: str) -> list[str]:
-    """TeX cells to HTML in one pandoc call (formulas as MathML, as the book's pages); cites and marks as links."""
-    subs: list[str] = []
-
-    def stash(h: str) -> str:
-        subs.append(h)
-        return f"WBSUB{len(subs) - 1}Z"
-
-    prepped = []
-    for c in cells:
-        c = re.sub(r"~?\\cite\{([^}]*)\}", lambda m: " " + stash(_cite_html(m.group(1), prefix)), c)
-        c = re.sub(r"\\mk\{([^}]*)\}", lambda m: " " + stash(_mark_html(m.group(1), prefix)), c)
-        c = c.replace("\\newline", " ").replace("\\dots\\", "…").replace("\\dots", "…")
-        prepped.append(c)
-    if shutil.which("pandoc"):
-        src = "\n\n".join(f"WBC{i}: {c}" for i, c in enumerate(prepped))
-        r = subprocess.run(["pandoc", "-f", "latex", "-t", "html5", "--math-method=mathml", "--wrap=none"],
-                           input=src, capture_output=True, text=True, check=True)
-        got = {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"<p>WBC(\d+):\s*(.*?)</p>", r.stdout, re.S)}
-        out = [got.get(i, html.escape(c)) for i, c in enumerate(prepped)]
-        out = [re.sub(r"<annotation\b.*?</annotation>|</?semantics>| xmlns=\"[^\"]*\"", "", h, flags=re.S) for h in out]
-    else:
-        out = [html.escape(c) for c in prepped]
-    return [re.sub(r"WBSUB(\d+)Z", lambda m: subs[int(m.group(1))], h) for h in out]
-
-
-def _book_page_for(site_dir: str, title: str) -> str:
-    """The book's web page that holds a chapter (site/book/<page>.html, its heading's id the title's slug)."""
-    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-    book_dir = os.path.join(site_dir, "book")
-    if os.path.isdir(book_dir):
-        for name in sorted(os.listdir(book_dir)):
-            if name.endswith(".html") and f'id="{slug}"' in open(os.path.join(book_dir, name), encoding="utf-8").read():
-                return f"book/{name}"
-    return "book.html"
-
-
-THREE_SIDES_CSS = (
-    "<style>"
-    "table.three-sides{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.4}"
-    "table.three-sides th,table.three-sides td{vertical-align:top;text-align:left;padding:.35rem .5rem;"
-    "border-bottom:1px solid var(--sn-line)}"
-    "table.three-sides thead th{font-weight:normal;border-bottom:2px solid var(--sn-fg)}"
-    "table.three-sides tbody th[scope=row]{font-weight:600;white-space:nowrap}"
-    "table.three-sides tr.ts-block th{font-style:italic;font-weight:normal;padding-top:1rem;color:var(--sn-fg)}"
-    "table.three-sides .wbmk{font-size:.8em;color:var(--sn-muted,#777);font-style:normal}"
-    "table.three-sides td p,table.three-sides th p{margin:0}"
-    "@media (max-width:700px){table.three-sides{min-width:44rem}}"
-    "table.small{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.4}"
-    "table.small th,table.small td{vertical-align:top;text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--sn-line)}"
-    "table.small thead th{font-weight:normal;border-bottom:2px solid var(--sn-fg)}"
-    "table.small tbody th[scope=row]{font-weight:600}"
-    "table.small td p,table.small th p{margin:0}"
-    ".small-table{margin:1.6rem 0 .4rem}.small-table h3{margin:0 0 .4rem;font-size:1.05rem}"
-    ".three-sides-sec>h3{margin-top:2rem}"
-    ".tables-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:.6rem 0 1.2rem}"
-    ".tables-doors .door{margin:0}"
-    "</style>"
-)
-
-
 def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: bool, ver: str,
-                has_pdg_json: bool = False, has_nist_json: bool = False, site_dir: str = "") -> str:
+                has_pdg_json: bool = False, has_nist_json: bool = False) -> str:
     t = stats["tables"]
     big = stats["big"]
     unskew_pdfs = []
@@ -875,32 +707,13 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
     if has_nist:
         related.append(f"<a href='nist.html'>{sw_html('sh.nist_title')}</a>")
     related_html = f"<p class='sec-note'>{sw_html('sh.related_lbl')} " + " · ".join(related) + ".</p>"
-    import small_tables as ST
-    tbls = ST.tables(ROOT, site_dir)
-    groups_html = []
-    for g in ST.GROUPS:
-        sec = ST.render([t for t in tbls if t.group == g])
-        if g == "three-sides":
-            book = next(iter(three_sides_tables(ROOT)), None)
-            src = (f"<p class='meta-line'>{sw_html('sh.ts_from')} <a href='../{_book_page_for(site_dir, book['title'])}'>"
-                   f"{html.escape(book['title'])}</a> (<code>{html.escape(book['file'])}</code>)</p>") if book else ""
-            sec = (f"<div id='three-sides' class='three-sides-sec'><h3>{sw_html('sh.ts_heading')}</h3>"
-                   f"<p>{sw_html('sh.ts_lead')}</p>{src}{sec}</div>")
-        groups_html.append(sec)
     body = f"""
 <header class="hero">
   <h1>{sw_html('sh.title')}</h1>
   <p class="lead">{sw_html('sh.lead')}</p>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
 </header>
-{THREE_SIDES_CSS}
-<h2 id="small-tables">{sw_html('tb.heading')}</h2>
-<p>{sw_html('tb.lead')}</p>
-<p>{sw_html('sh.ts_cube')} <a href="../hypercube/index.html#hc-explain">{sw_html('sh.cube_open')}</a>.</p>
-{''.join(groups_html)}
 
-<h2 id="sheets">{sw_html('sh.sheets_heading')}</h2>
-<p>{sw_html('sh.sheets_lead')}</p>
 <section class="doors">
   <article class="door">
     <h2>{sw_html('sh.unskewed_title')}</h2>
@@ -929,14 +742,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--out", default=None)
-    ap.add_argument("--no-tex", action="store_true", help="compile no PDF (the site's fast build): one built before stays")
     a = ap.parse_args(argv)
 
     root = os.path.abspath(a.root)
     out_dir = os.path.abspath(a.out or os.path.join(root, "site", "sheets"))
     os.makedirs(out_dir, exist_ok=True)
 
-    pdfs = copy_or_compile_pdfs(root, out_dir, tex=not a.no_tex)
+    pdfs = copy_or_compile_pdfs(root, out_dir)
 
     nist_html = os.path.join(root, "sheets", "nist.html")
     has_nist = os.path.isfile(nist_html)
@@ -986,7 +798,7 @@ def main(argv: list[str] | None = None) -> int:
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index(stats, pdfs, has_nist, has_pdg, site_version(root),
-                            has_pdg_json=has_pdg_json, has_nist_json=has_nist_json, site_dir=os.path.dirname(out_dir)))
+                            has_pdg_json=has_pdg_json, has_nist_json=has_nist_json))
 
     print(
         f"build_sheets: wrote {out_dir} "

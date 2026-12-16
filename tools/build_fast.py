@@ -3,7 +3,7 @@
 
 The generators write different folders of site/ (checked when this was written, 16 Dec: webbook the papers and
 site/book/, claim_pages site/claims/, build_sheets site/sheets/, build_status site/status/, the Feynman page
-site/feynman.html, hypercube site/hypercube/, holodeck site/holodeck/). One thing is shared: the pages that link into
+site/feynman.html, hypercube site/hypercube/). One thing is shared: the pages that link into
 the book read site/book/anchors.json, which the book writes; they wait for it (tools/book_pages.py, BOOK_ANCHORS_READY),
 so they can start at once and do their own work while the book is made.
 
@@ -30,8 +30,7 @@ def lanes() -> list[tuple[str, list[list[str]]]]:
     memo = lambda name, *cmd: [PY, "tools/site_memo.py", name, *cmd]
     webbook = [[PY, "tools/test_webbook_ids.py", "--ids"], [PY, "scripts/webbook.py"], [PY, "tools/test_webbook_ids.py", "--aliases"]]
     out = [("webbook", webbook)]   # first: the others may wait for its anchors
-    if os.path.isfile(os.path.join(ROOT, "holodeck", "build.py")):
-        out.append(("holodeck", [memo("holodeck", "holodeck/build.py", "--site", "site")]))
+    # the holodeck is parked (16 Dec): not built
     out += [
         ("build_status", [memo("build_status", "tools/build_status.py")]),
         ("claim_pages", [[PY, "tools/claim_pages.py"]]),

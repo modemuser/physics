@@ -16,7 +16,7 @@
 #   scripts/webbook.py       site/note.html, letter.html, article.html, article-illustrated.html (the article with the
 #                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
 #                            (needs pandoc)
-#   holodeck/build.py        site/holodeck/ (walkable big sheet and data JSONs from the package)
+#   tools/build_visuals.py   site/visuals/ (the slideshow of moving pieces from visuals/, after the pages)
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
@@ -24,7 +24,7 @@
 #   tools/hypercube.py       site/hypercube/index.html (the cube of physics as a 4D tesseract)
 #   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
 #   tools/check_urls.py      verifies every address and #anchor in registry/urls.json
-# This script then copies what the pages link to: the figures, the holodeck if present, the README,
+# This script then copies what the pages link to: the figures, the README,
 # and the PDFs if they were built (CI's job papers puts them in paper/).
 set -euo pipefail
 
@@ -90,9 +90,7 @@ if [ -d tools/fonts ]; then
 fi
 cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
-if [ -f holodeck/build.py ] && { [ "$FAST" -eq 0 ] || [ "$ASSEMBLE_ONLY" -eq 1 ]; }; then   # --fast built it beside the others
-  "$PYTHON" holodeck/build.py --site "$SITE"
-fi
+# The holodeck is parked (16 Dec): its source stays in holodeck/, it is not built and not on the menu.
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
 # listing (paper/Counts-and-Reflections-*.pdf, paper/index.html), which CI's job papers makes.
@@ -116,6 +114,7 @@ if [ "$FAST" -eq 1 ]; then
 else
   "$PYTHON" tools/build_site_pages.py
 fi
+"$PYTHON" tools/build_visuals.py --site "$SITE"
 
 if [ "$SKIP_URL_CHECK" -eq 0 ] && [ -f registry/urls.json ]; then
   "$PYTHON" tools/check_urls.py

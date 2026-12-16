@@ -645,7 +645,7 @@ def test_the_letter_and_appendix_b_type_no_count() -> None:
 
 BOOK_COUNT_SENTENCES = (
     ("paper/book/how-it-is-built.tex",
-     r"the package holds (\S+) tests in (\S+) modules, and (\S+) of them, in (\S+) modules, are targets not yet reached"),
+     r"At the time of writing (\S+) of the package's tests, in (\S+) modules, are targets not yet reached"),
     ("paper/book/negative-results/negative-results.tex",
      r"The package has (\S+) of them: (\S+) single targets and (\S+) that ask a whole data set"),
     ("paper/book/what-is-put-in/put-ins.tex", r"(\S+) read at the modem, (\S+) switches, and (\S+) measured reals"),

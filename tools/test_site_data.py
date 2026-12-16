@@ -348,6 +348,15 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
     assert m_lead, "index.html missing <div class='home-lead'>...</div> for rendered abstract"
     assert m_lead.group(1).strip() == rendered_abs.strip(), "index.html intro does not equal rendered paper/abstract.tex"
 
+    first_title = re.compile(r"exceptional[ _-]?universe", re.I)   # retired 10 Dec: no built page names it (16 Dec)
+    stale = []
+    for dirpath, _dirs, names in os.walk(site_dir):
+        for nm in names:
+            if nm.endswith((".html", ".json", ".js", ".txt", ".xml")):
+                fp = os.path.join(dirpath, nm)
+                if first_title.search(open(fp, encoding="utf-8", errors="replace").read()):
+                    stale.append(os.path.relpath(fp, site_dir))
+    assert not stale, f"the first title on {len(stale)} built page(s): {stale[:20]}"
     for lvl in ("note", "letter", "article", "book"):
         fp = os.path.join(site_dir, f"{lvl}.html")
         txt = open(fp, encoding="utf-8").read()

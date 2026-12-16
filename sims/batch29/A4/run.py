@@ -195,7 +195,7 @@ s5 = sp.sqrt(5)
 phi = (1 + s5) / 2
 # Exact amplitudes a_{5,1}, a_{5,2} by kind (from A5 DFT):
 # - e^c, u^c, Q (|f|=6,4,1): a_{5,1}^2 = a_{5,2}^2 = 4/25 -> a_{5,1}/a_{5,2} = 1 (m_1/m_1)
-#   (Note: CRY-1556 and exceptional-universe.tex line 227 slip in listing |f|=6 with |f|=2,3 for (sqrt(5)+-1)/5)
+#   (Note: CRY-1556 and the article (article.tex, then at line 227) slip in listing |f|=6 with |f|=2,3 for (sqrt(5)+-1)/5)
 # - d^c, L (|f|=2,3): {a_{5,1}^2, a_{5,2}^2} = {(6 +- 2*sqrt(5))/25}, so {a_{5,1}, a_{5,2}} = {(sqrt(5)+-1)/5},
 #   ratio a_max/a_min = (sqrt(5)+1)/(sqrt(5)-1) = (3+sqrt(5))/2 = phi^2 = 2.618034 (sqrt of ratio = phi)
 # - movers (f=0): {a_{5,1}^2, a_{5,2}^2} = {(10 +- 2*sqrt(5))/25},

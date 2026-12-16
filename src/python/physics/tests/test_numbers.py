@@ -289,11 +289,11 @@ def test_no_new_bare_numbers() -> None:
 
 
 def test_top_modules() -> None:
-    """The fifteen modules with the most bare numbers, printed; the whole scan stays under five seconds."""
+    """The fifteen modules with the most bare numbers, printed; the whole scan stays under five seconds of CPU."""
     scan.cache_clear()
-    t0 = time.perf_counter()
+    t0 = time.process_time()   # CPU time: a wall clock fails under a loaded train (5.8 s, 6.0 s seen at load 20)
     hits = scan()
-    dt = time.perf_counter() - t0
+    dt = time.process_time() - t0
     assert dt < 5.0, dt
     total = sum(len(h) for h in hits.values())
     print(f"    bare numbers: {total} in {len(hits)} modules (scan {dt:.2f} s)")

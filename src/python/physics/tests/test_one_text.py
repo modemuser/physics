@@ -713,22 +713,22 @@ def test_no_ladder_of_scales_leftovers() -> None:
 
 
 # The first title, retired 10 Dec for "Generating the Effective Theories of Physics from Counts and Reflections";
-# the PDFs are named for the new one (16 Dec). Records keep history; CI keeps the old unversioned names as aliases
-# so that links already given out (releases/latest/download/Exceptional-Universe-<Level>.pdf) still resolve.
-FIRST_TITLE = re.compile(r"exceptional[ -]universe", re.I)
-FIRST_TITLE_HISTORY = ("docs/MAP", "registry/", "sims/", "notes/", "paper/questions.log", "CHANGELOG")
-FIRST_TITLE_ALIAS_FILES = (".github/workflows/ci.yml", "AGENTS.md")   # the alias line and its explanation
+# the PDFs are named for the new one (16 Dec). The whole repository is searched: records and old runs feed public pages
+# (a claim page is built from its record), and the old download names are not kept (Tom, 16 Dec: only the addresses given
+# in correspondence stay alive while we build). The two guards that name it are the only exceptions.
+FIRST_TITLE = re.compile(r"exceptional[ _-]?universe", re.I)
+FIRST_TITLE_GUARDS = ("src/python/physics/tests/test_one_text.py", "tools/test_site_data.py")
 PDF_STEM = "Counts-and-Reflections"
 
 
 def test_the_first_title_is_retired() -> None:
     """No text names the work by its first title: not a page, a paper, the citation, the notice or the package; the
-    PDFs carry the new stem. Only records (history) keep it, and CI's alias of the old unversioned names."""
+    PDFs carry the new stem. Records, old runs and CI included: nothing keeps it but the guards."""
     import subprocess
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     hits = []
     for rel in files:
-        if rel.startswith(FIRST_TITLE_HISTORY) or rel.endswith((".pdf", ".png", ".jpg", ".npz", ".svg")):
+        if rel in FIRST_TITLE_GUARDS or rel.endswith((".pdf", ".png", ".jpg", ".npz")):
             continue
         try:
             text = (ROOT / rel).read_text(encoding="utf-8")
@@ -737,10 +737,6 @@ def test_the_first_title_is_retired() -> None:
         for m in FIRST_TITLE.finditer(text):
             line = text.count("\n", 0, m.start()) + 1
             row = text.splitlines()[line - 1]
-            if rel in FIRST_TITLE_ALIAS_FILES and "alias" in row.lower():
-                continue
-            if rel in ("src/python/physics/tests/test_one_text.py", "tools/test_site_data.py"):   # guards naming it
-                continue
             hits.append(f"{rel}:{line}: {row.strip()[:120]}")
     assert not hits, f"the first title still in ({len(hits)}):\n" + "\n".join(hits[:40])
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")

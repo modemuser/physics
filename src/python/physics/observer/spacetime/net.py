@@ -59,7 +59,7 @@ class Net:
         self.origin = int(self.place_at[0, 0, 0])
         self._links: NDArray[np.intp] | None = None
         self._hop: Any = None
-        self._split: dict[int, tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]] = {}
+        self._split: tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]] | None = None   # the last symbol's fold, one slot, read only
         self._symbol: NDArray[np.float64] | None = None
 
     def __setattr__(self, name: str, value: Any) -> None:
@@ -174,7 +174,7 @@ class Net:
 
     def _folded(self, symbol: NDArray[np.float64]) -> tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]:
         """(symbol, A, B, w) of apply on the sublattices' real-FFT grid (h, h, h/2 + 1), h = L/2; kept per symbol"""
-        got = self._split.get(id(symbol))
+        got = self._split
         if got is not None and got[0] is symbol:
             return got
         L, h = self.L, self.L // 2
@@ -197,10 +197,10 @@ class Net:
         kh = np.arange(hz)
         r = np.fft.fft(np.eye(1, L, 1)[0])                   # the transform's own phase of a shift by one place, per axis
         w = r[k][:, None, None] * r[k][None, :, None] * r[kh][None, None, :]
-        if len(self._split) >= 8:
-            self._split.clear()
+        for a in (A, B, w):
+            a.setflags(write=False)
         out = (symbol, A, B, w)
-        self._split[id(symbol)] = out
+        object.__setattr__(self, "_split", out)   # the one memo slot of an immutable net
         return out
 
 

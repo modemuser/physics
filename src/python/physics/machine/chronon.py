@@ -31,6 +31,8 @@ that log to the modem.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from types import MappingProxyType
+from collections.abc import Mapping
 from functools import lru_cache
 from typing import Sequence
 
@@ -46,7 +48,7 @@ from physics.math.counts import RANK
 
 
 @lru_cache(maxsize=8)
-def _ring_tables(w_bytes: bytes) -> tuple[NDArray[np.int64], dict[Root, Root], dict[Root, Root], dict[Root, int]]:
+def _ring_tables(w_bytes: bytes) -> tuple[NDArray[np.int64], Mapping[Root, Root], Mapping[Root, Root], Mapping[Root, int]]:
     """(w^-1, next, prev, bit) for the tick w: the tick permutes the 240 roots (eight rings of thirty), a chronon walks its
     ring and its bit is a function on the ring (run 2445). The tables are that structure, built once per tick, not once
     per chronons; the matrix stays the rule for anything off them. Read only."""
@@ -59,8 +61,8 @@ def _ring_tables(w_bytes: bytes) -> tuple[NDArray[np.int64], dict[Root, Root], d
     wR, wiR = R @ w.T, R @ w_inv.T
     bits = wR @ G @ theta
     roots = [Root(r) for r in e8.ROOTS]
-    return (w_inv, {r: Root(v) for r, v in zip(roots, wR)}, {r: Root(v) for r, v in zip(roots, wiR)},
-            {r: int(b) for r, b in zip(roots, bits)})
+    return (w_inv, MappingProxyType({r: Root(v) for r, v in zip(roots, wR)}),
+            MappingProxyType({r: Root(v) for r, v in zip(roots, wiR)}), MappingProxyType({r: int(b) for r, b in zip(roots, bits)}))
 
 
 @dataclass

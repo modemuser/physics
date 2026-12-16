@@ -52,3 +52,20 @@ per bit, eps = k_B T ln 2 (Landauer's energy of one bit; the package's config "e
 - The rotation sheet and the hypercube page draw the SI's frame (D4, the 24-cell, triality); no drawing of the bit
   frame's D3 + Z is built. Their text now says it is the SI's frame.
 - tools/check_forbidden.py fails on the base branch already (names in ~40 tools/tests files); this run adds none.
+
+## Follow-up (train/hypercube, 16 Dec): the hypercube page in the bit frame
+- Searched: tools/hypercube.py, its two tests (physics.tests.test_hypercube_page, tools/test_hypercube.py), the site
+  words that describe the page (sh.ts_cube, sh.cube_desc), the book's cube section (it does not describe the page).
+- Tests first (red): 11 of 12 page tests failed (no views, no moves, no bit frame); test_si's new test failed on
+  si.dual_shortest missing.
+- Package: units.in_lattice(v, axes) and units.dual_shortest(axes). Over the bit the dual's shortest vectors are the
+  eight corners (+-1/2)^3 over (T, L, M), squared length 3/4 (D3's dual, BCC), one class of eight; in the SI's frame
+  the 24 of D4's dual, as shortest_classes. The axes T, L, M are in the dual only; the bit's axis is in the lattice.
+- Page: opens on (T, L, M, bit). The cube [-1, 1]^3 over (T, L, M), its twelve edge midpoints the twelve roots; the
+  axes T, L, M doubled as cap apexes over its six faces (a rhombic dodecahedron, D3's analogue of the 24-cell: 24 cap
+  edges, faces centred on the roots); the bit at +-e_bit undoubled; laws at cube.in_bits; the origin a point of its own
+  (ideal gas, Boltzmann factor, equipartition); the cube of switches a right box, Gram diag(2, 2, 1). A table states
+  the 12 laws that move (cube.corner changes), with corner and place in each frame and the power of ln 2. One switch
+  (two radio buttons) shows the SI's tesseract as before, labelled the SI's frame, with triality.
+- Green: physics.tests.test_hypercube_page 12/12, test_si, test_one_text, tools/test_hypercube.py.
+- Limit: the rotation sheet still draws the SI's frame only.

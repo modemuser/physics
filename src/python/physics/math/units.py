@@ -176,6 +176,21 @@ def in_dual(v, axes: tuple = AXES) -> bool:
     return all(sum(a * b for a, b in zip(v, r)).denominator == 1 for r in _rows(axes))
 
 
+def in_lattice(v, axes: tuple = AXES) -> bool:
+    """v an integer combination of the constants' roots over the axes (over the bit, k_B's axis is; T, L, M are not)"""
+    return _in_span(v, _rows(axes))
+
+
+def dual_shortest(axes: tuple = AXES) -> set[tuple]:
+    """the shortest nonzero vectors of the dual of the constants' lattice (the dual lies in (1/2) Z^4, det 2): over the
+    bit the eight corners (+-1/2)^3 of D3's dual over (T, L, M), squared length 3/4; in the SI's frame D4's dual's 24,
+    the axes and the corners (+-1/2)^4, squared length 1 (shortest_classes)"""
+    h = Fraction(1, 2)
+    vs = [v for v in product((-2 * h, -h, Fraction(0), h, 2 * h), repeat=4) if any(v) and in_dual(v, axes)]
+    least = min(sum(x * x for x in v) for v in vs)
+    return {v for v in vs if sum(x * x for x in v) == least}
+
+
 def shortest_classes() -> dict[str, set[tuple]]:
     """in the SI's frame, the three classes of eight shortest vectors of D4's dual (squared length 1): the axes and the
     even and odd corners of the tesseract (+-1/2)^4"""

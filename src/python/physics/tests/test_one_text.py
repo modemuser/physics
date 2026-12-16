@@ -335,6 +335,10 @@ def _is_prose_chunk(txt: str) -> bool:
     s = " ".join(txt.split())
     if not s or " " not in s:
         return False
+    # Markup is not prose: a tag with its attributes (even one cut off before its '>') leaves no words behind;
+    # '<p>Hello world</p>' still leaves 'Hello world'
+    if s.startswith("<") and " " not in " ".join(re.sub(r"</?[A-Za-z][^<>]*>?", " ", s).split()):
+        return False
     # Skip LaTeX math environments & inline formulas (formulas are math, not site prose)
     s = re.sub(r"\\\[.*?\\\]", " ", s, flags=re.S)
     s = re.sub(r"\$\$.*?\$\$", " ", s, flags=re.S)

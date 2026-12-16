@@ -1116,6 +1116,71 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="the crystal's shear waves on the net in the star's clock and ruler",
         ),
         Setting(
+            name="law_kramers_opacity",
+            value="kappa = (4/3) sqrt(2 pi/(3 m_e k T)) Z^2 e^6 n_e n_i/(h c m_e rho) (h/kT)^3 / 196.5 + sigma_T n_e/rho",
+            meaning="Borrowed (run 2748; Kramers 1923, Rosseland 1924): free-free absorption with Gaunt factor one, "
+                    "averaged over the black body with Rosseland's weight, plus Thomson scattering: a white dwarf's "
+                    "envelope's opacity (every layer fully ionised; no bound-free, no conduction)",
+            kind="borrowed",
+            used_by=("nuclei.white_dwarf.opacity", "nuclei.white_dwarf.free_free_coefficient_cgs"),
+            to_find="light's absorption by a free electron passing an ion, from the package's own photon and charge",
+        ),
+        Setting(
+            name="law_radiative_diffusion",
+            value="d ln T / d ln P = 3 kappa L P / (64 pi sigma G M T^4); T = T_eff, P = (2/3) g / kappa at the photosphere",
+            meaning="Borrowed (run 2748; Eddington): heat carried out by radiation in the diffusion limit through a thin "
+                    "envelope, with the grey atmosphere's photosphere at optical depth 2/3",
+            kind="borrowed",
+            used_by=("nuclei.white_dwarf.envelope",),
+            to_find="the photons' random walk through the envelope's counts (the package's black body and its scattering)",
+        ),
+        Setting(
+            name="law_schwarzschild_convection",
+            value="d ln T / d ln P = min(radiative, adiabatic); adiabatic = (1 + x)/(5/2 + 4x), x = (1-b)(4+b)/b^2",
+            meaning="Borrowed (run 2748; Schwarzschild 1906, Chandrasekhar 1939): where the radiative gradient is "
+                    "steeper than the adiabatic one of an ideal monatomic gas with light (b the gas's share of the "
+                    "pressure) the gas turns over and carries the heat at the adiabatic gradient (efficient convection; "
+                    "no mixing length, no ionisation zone)",
+            kind="borrowed",
+            used_by=("nuclei.white_dwarf.adiabatic_gradient", "nuclei.white_dwarf.envelope"),
+            to_find="the turning over of a gas as many walkers carrying heat (the package's gas at a temperature)",
+        ),
+        Setting(
+            name="law_mestel_envelope",
+            value="T = T_c where P_e(n_e, T = 0) >= n_e k T",
+            meaning="Borrowed (run 2748; Mestel 1952, MNRAS 112, 583): degenerate electrons conduct so well that the core "
+                    "below the depth where they turn degenerate is at one temperature; the radiative envelope ends there",
+            kind="borrowed",
+            used_by=("nuclei.white_dwarf.envelope",),
+            to_find="electron conduction through the Coulomb crystal from the package's own counted electrons and lattice",
+        ),
+        Setting(
+            name="law_mestel_cooling",
+            value="dU/dt = -L, U = (3/2) k T_c N_ions",
+            meaning="Borrowed (run 2748; Mestel 1952): a white dwarf shines its ions' heat; no neutrinos, no contraction, "
+                    "no crystallisation, no electrons' heat",
+            kind="borrowed",
+            used_by=("nuclei.white_dwarf.cooling_age_myr",),
+            to_find="the star's energy budget from the package's interior equation along its cooling",
+        ),
+        Setting(
+            name="white_dwarf_helium_layer",
+            value=Fraction(1, 100),
+            meaning="The mass share of a white dwarf's helium layer above its carbon core (run 2748): the canonical size "
+                    "stellar evolution leaves (the Montreal models' q_He = 1e-2), put in; no package structure sets it",
+            kind="put in",
+            used_by=("nuclei.white_dwarf.layers",),
+        ),
+        Setting(
+            name="white_dwarf_hydrogen_layer",
+            value=Fraction(1, 10000),
+            meaning="The mass share of a hydrogen-atmosphere (DA) white dwarf's hydrogen layer above its helium (run "
+                    "2748): the canonical thick layer (the Montreal models' q_H = 1e-4), put in; a helium atmosphere has "
+                    "none",
+            kind="put in",
+            used_by=("nuclei.white_dwarf.layers",),
+        ),
+        Setting(
             name="law_baryon_to_photon",
             value="eta_B = Omega_b h^2 3 H100^2/(8 pi G m_p) / [(2 zeta(3)/pi^2)(k T0/(hbar c))^3]",
             meaning="Borrowed (run 2721; Planck 2018 VI; the photon density of a black body at T0): the conversion of "
@@ -1355,6 +1420,8 @@ def _prices() -> dict[str, NumberClass]:
         "universe_combinations": NumberClass("whole", 1920, "1920"),
         "scoreboard_close": NumberClass("rational", Fr(1, 1000), "1/1000: one part in a thousand"),
         "echo_surface_links": NumberClass("whole", 1, "1 link"),
+        "white_dwarf_helium_layer": NumberClass("rational", Fr(1, 100), "1/100"),
+        "white_dwarf_hydrogen_layer": NumberClass("rational", Fr(1, 10000), "1/10000"),
         "lamb_form_factor_slope": NumberClass("rational", Fr(11, 24), "11/24"),
         "lamb_anomalous_moment": NumberClass("rational", Fr(3, 8), "3/8"),
         "lamb_next_order": NumberClass("modem", 4 * (1 + 11 / 128 - math.log(2) / 2) + 5 / 48,

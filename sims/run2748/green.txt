@@ -1,0 +1,14 @@
+ok test_target_sirius_b_hot
+xfail test_target_40_eri_b_hot -- 40 Eri B: the package's hot white dwarf (H atmosphere, carbon core) has 0.013766 R_sun at 0.573 suns and 17200 K, against 0.01308 +- 0.0002 (+5.24 per cent)
+ok test_target_procyon_b_hot
+xfail test_target_the_radius_along_the_cooling_is_the_montreal_models -- the package against Bedard 2020's radius: 0.6/40000 K -2.38%, 0.6/20000 K -0.08%, 0.6/10000 K +0.96%, 1.0/40000 K -0.75%, 1.0/20000 K -0.10%, 1.0/10000 K +0.27%
+ok test_target_the_mass_radius_relation_at_20000_k_is_the_montreal_models
+xfail test_target_the_core_temperature_is_the_montreal_models -- the core's temperature: 0.6/25000 K: 1.83e+07 K against 4.24e+07; 0.6/15000 K: 1e+07 K against 1.8e+07; 1.0/25000 K: 1.27e+07 K against 2.33e+07; 1.0/15000 K: 6.92e+06 K against 1.02e+07
+xfail test_target_mestels_law -- the package's envelope at Sirius B gives d ln L / d ln T_c = 3.414 (Thomson scattering beside Kramers' opacity, and the partly degenerate gas at Mestel's boundary)
+xfail test_target_the_cooling_ages -- Mestel's cooling with the package's envelope: Sirius B 39 Myr against 126; Procyon B 370 Myr against 1370
+ok test_the_hot_gas_has_the_cold_and_the_ideal_limits
+xfail test_target_kramers_free_free_rosseland_mean_is_the_textbooks -- Kramers' free-free with Rosseland's weight and CODATA's constants (an ion's mass the proton's) gives K = 3.708e+22, +0.76 per cent from the textbook's three digits
+ok test_the_rosseland_average_of_kramers_law
+ok test_the_envelope_is_the_radiative_zero_polytrope
+ok test_the_hot_star_is_the_cold_star_when_cold
+EXIT 0

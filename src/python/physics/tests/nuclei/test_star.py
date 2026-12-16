@@ -98,8 +98,8 @@ def _sirius_today() -> str:
     R, dR, _ = hst.hst("Sirius B", "radius")
     return (f"the package's carbon matter (electrons and the Coulomb lattice) at zero temperature gives "
             f"{r['R_sun_lattice']:.6f} R_sun at {m} suns against {R} +- {dR}, 6.5 per cent small; the electrons alone "
-            f"give {r['R_sun']:.6f}; the star's heat ({hst.hst('Sirius B', 'effective_temperature')[0]:.0f} K) and its "
-            f"hydrogen layer are not in the package")
+            f"give {r['R_sun']:.6f}; this is the cold star: its heat ({hst.hst('Sirius B', 'effective_temperature')[0]:.0f} K) "
+            f"and its layers are in nuclei.white_dwarf (run 2748, tests/nuclei/test_white_dwarf.py)")
 
 
 @expected_failure(_sirius_today)

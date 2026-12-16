@@ -26,6 +26,7 @@ from fractions import Fraction
 from functools import lru_cache
 
 from physics import e8, light
+from physics.cache import disk_cache
 from physics.light import exchange
 from physics.nuclei import census as light_nucleus
 from physics.e8 import Root
@@ -307,6 +308,7 @@ def swap_spectrum(m) -> tuple[float, float, float]:  # type: ignore[no-untyped-d
     return top, bot, asym
 
 
+@disk_cache
 def cluster_gain(z: int, n: int) -> float:
     """The largest |eigenvalue| of the swap over all clusters of z + n positions holding z protons and n neutrons
     (one nucleon root a position). Run 2347: deuteron, pp, nn 1; triton, helium-3 sqrt3; helium-4 2 sqrt2. These are
@@ -387,6 +389,7 @@ def holon_operator(pos: list[Root], kinds: tuple[int, ...], z: int):  # type: ig
     return sp.csr_matrix((vals, (rows, cols)), shape=(len(states), len(states)))
 
 
+@disk_cache
 def holon_gain(z: int, n: int, k: int) -> float:
     """The largest |eigenvalue| of the swap when k of the holons each hold a deuteron (a linked p-n pair) and the other
     z + n - 2k hold one nucleon, over all clusters of z + n - k holons. Run 2347 part 2: gain falls as k grows (helium-4:

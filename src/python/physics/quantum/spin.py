@@ -21,6 +21,7 @@ spinor sign from the still-borrowed spin-statistics link to exchange symmetry.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 import math
 import time
@@ -33,6 +34,7 @@ import scipy.fft as sfft  # type: ignore[import-untyped]
 from scipy.sparse.linalg import LinearOperator, eigsh, lobpcg  # type: ignore[import-untyped]
 
 from physics import alphabet
+from physics.cache import disk_cache, freeze
 from physics.quantum import walk
 
 # Ensure borrowed laws used by the fine-structure solver are declared honestly.
@@ -686,6 +688,21 @@ def _start_vector(ball: _Ball, blocks: list[_Block], dim: int, rng: np.random.Ge
     return v0
 
 
+@disk_cache
+def _solve_walk_1s_cached(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str,
+    tol: float,
+    kernel: str,
+    full_turn: float,
+) -> float:
+    del full_turn
+    return _solve_walk_1s_uncached(alpha=alpha, m=m, L=L, n_max=n_max, way=way, tol=tol, kernel=kernel)
+
+
 def solve_walk_1s(
     alpha: float,
     m: float,
@@ -718,6 +735,19 @@ def solve_walk_1s(
        same sector, which must span the whole kinetic width T up to q_c^2 / (2 tan m). If LOBPCG's residual stays
        above `tol`, Lanczos on the sector finishes the job.
     """
+    return _solve_walk_1s_cached(float(alpha), float(m), int(L), int(n_max), str(way), float(tol), str(kernel),
+                                 alphabet.turn())
+
+
+def _solve_walk_1s_uncached(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str,
+    tol: float,
+    kernel: str,
+) -> float:
     if way not in ("V", "S"):
         raise ValueError(f"way must be 'V' or 'S', got {way!r}")
     if kernel not in ("sph", "per"):
@@ -754,6 +784,24 @@ def solve_walk_1s(
     return float(np.asarray(ev)[0])
 
 
+@disk_cache
+def _solve_walk_fine_structure_cached(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str,
+    all_sectors: bool,
+    tol: float,
+    kernel: str,
+    full_turn: float,
+) -> FineStructurePoint:
+    del full_turn
+    return _solve_walk_fine_structure_uncached(
+        alpha=alpha, m=m, L=L, n_max=n_max, way=way, all_sectors=all_sectors, tol=tol, kernel=kernel,
+    )
+
+
 def solve_walk_fine_structure(
     alpha: float,
     m: float,
@@ -770,6 +818,22 @@ def solve_walk_fine_structure(
     (and, with all_sectors, the six other sectors as a check). For the 1s alone `solve_walk_1s` is the same sector
     with only its lowest root, preconditioned (16.6 s to 0.9 s at n_max = 19, run 2593); a test compares the two.
     """
+    return _solve_walk_fine_structure_cached(
+        float(alpha), float(m), int(L), int(n_max), str(way), bool(all_sectors), float(tol), str(kernel),
+        alphabet.turn(),
+    )
+
+
+def _solve_walk_fine_structure_uncached(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str,
+    all_sectors: bool,
+    tol: float,
+    kernel: str,
+) -> FineStructurePoint:
     if way not in ("V", "S"):
         raise ValueError(f"way must be 'V' or 'S', got {way!r}")
     if kernel not in ("sph", "per"):
@@ -870,6 +934,19 @@ def solve_walk_fine_structure(
     )
 
 
+@disk_cache
+def _solve_control_fine_structure_cached(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str,
+    full_turn: float,
+) -> Mapping[str, float]:
+    del full_turn
+    return freeze(_solve_control_fine_structure_uncached(alpha=alpha, m=m, L=L, n_max=n_max, way=way))
+
+
 def solve_control_fine_structure(
     alpha: float,
     m: float,
@@ -878,6 +955,18 @@ def solve_control_fine_structure(
     way: str = "V",
 ) -> dict[str, float]:
     """Solve the 4-component Dirac control (`model_B`) in the same momentum ball and `K_sph` kernel."""
+    return dict(_solve_control_fine_structure_cached(
+        float(alpha), float(m), int(L), int(n_max), str(way), alphabet.turn(),
+    ))
+
+
+def _solve_control_fine_structure_uncached(
+    alpha: float,
+    m: float,
+    L: int,
+    n_max: int,
+    way: str,
+) -> dict[str, float]:
     I = alphabet.i()  # the chronon's i
     full_turn = alphabet.turn()
     t0 = time.perf_counter()
@@ -1033,8 +1122,26 @@ def _eigenphases_pi(mat: ComplexArray) -> list[float]:
     return sorted(round(float(x), 6) for x in phases)
 
 
+@disk_cache
+def _quarter_turn_audit_cached(full_turn: float) -> Mapping[str, Any]:
+    del full_turn
+    return freeze(_quarter_turn_audit_uncached())
+
+
+def _thaw(obj: Any) -> Any:
+    if isinstance(obj, Mapping):
+        return {k: _thaw(v) for k, v in obj.items()}
+    if isinstance(obj, tuple):
+        return [_thaw(v) for v in obj]
+    return obj
+
+
 def quarter_turn_audit() -> dict[str, Any]:
     """Test C4x, C4y, C4z intertwiners and R^4 across hop8, full V_L, 16x16 W(k, m), and Dirac control."""
+    return _thaw(_quarter_turn_audit_cached(alphabet.turn()))
+
+
+def _quarter_turn_audit_uncached() -> dict[str, Any]:
     I = alphabet.i()  # the chronon's i
     rng = np.random.default_rng(1)
     qs = rng.uniform(-1.3, 1.3, (8, 3))

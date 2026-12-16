@@ -25,7 +25,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import e8
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.machine import tick as machine_tick
 from physics.counts import RANK
 
@@ -34,7 +34,7 @@ BORROWED_LAWS: tuple[str, ...] = ("law_born_rule",)
 Mat = NDArray[np.float64]
 
 
-@lru_cache(maxsize=1)
+@disk_cache(maxsize=1)
 def _to_orthonormal() -> Mat:
     """L^T with Cartan = L L^T: root coordinates c -> orthonormal coordinates x = L^T c (|x|^2 = <c, c>)."""
     return freeze(np.asarray(np.linalg.cholesky(e8.CARTAN.astype(np.float64)).T, dtype=np.float64))
@@ -53,13 +53,13 @@ def _lines(vectors: list[NDArray[np.int64]]) -> Mat:
     return np.asarray(xs / np.linalg.norm(xs, axis=1)[:, None], dtype=np.float64)
 
 
-@lru_cache(maxsize=1)
+@disk_cache(maxsize=1)
 def root_lines() -> Mat:
     """E8's 120 root lines, as unit vectors in R^8."""
     return freeze(_lines([np.array(r, dtype=np.int64) for r in e8.ROOTS]))
 
 
-@lru_cache(maxsize=4)
+@disk_cache(maxsize=4)
 def shell_lines(shell: int) -> Mat:
     """The lines of the E8 lattice's vectors of norm 2 shell (shell 1: the roots; 2: a + b with <a, b> = 0, norm 4;
     3: a + b with <a, b> = 1, norm 6)."""
@@ -70,7 +70,7 @@ def shell_lines(shell: int) -> Mat:
     return freeze(_lines([a + b for a in roots for b in roots if e8.inner(a, b) == want]))
 
 
-@lru_cache(maxsize=1)
+@disk_cache(maxsize=1)
 def frames() -> tuple[tuple[int, ...], ...]:
     """All sets of eight mutually orthogonal root lines (complete sets of outcomes on E8's lines): 2025 of them."""
     x = root_lines()
@@ -108,12 +108,14 @@ def _quadratic_row(x: NDArray[np.float64]) -> NDArray[np.float64]:
     return np.array([x[i] * x[j] * (1.0 if i == j else 2.0) for i, j in _IDX], dtype=np.float64)
 
 
+@disk_cache
 def frame_readings_dimension() -> int:
     """Dimension of the readings f on the 120 lines with the same sum over every frame (f and its total together)."""
     a = frame_matrix()
     return int(a.shape[1] + 1 - np.linalg.matrix_rank(np.hstack([a, -np.ones((a.shape[0], 1))])))
 
 
+@disk_cache
 def frame_readings_are_quadratic() -> bool:
     """Every reading with the same sum over every frame is r^T M r for a symmetric M (and every such form is one)."""
     a = frame_matrix()

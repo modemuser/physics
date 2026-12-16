@@ -31,11 +31,12 @@ from __future__ import annotations
 
 from collections import Counter
 from fractions import Fraction
-from functools import lru_cache
+from typing import Any
 
 import numpy as np
 
 from physics.alphabet import BETH, DALETH
+from physics.cache import disk_cache
 from physics.e8 import ROOTS, Root
 from physics.modem import walk_spin as WS
 
@@ -96,7 +97,7 @@ def loop_end(a: Root, years: int = 1) -> tuple[int, ...]:
     return tuple(int(v) for v in x)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def density(a: Root) -> tuple[int, tuple[int, ...], tuple[int, ...], tuple[tuple[int, ...], ...]]:
     """(N, S^L, S^R, T) of the year's density, whole numbers (S per year, not per tick)."""
     lw, rw = _turns()
@@ -193,6 +194,7 @@ def cross_term(a: Root, b: Root) -> tuple[tuple[int, ...], tuple[int, ...]]:
 
 # ---- 4. the drift's rest frame -------------------------------------------------------------------------------------
 
+@disk_cache
 def rest_spins(a: Root) -> tuple[tuple[Fraction, ...], tuple[Fraction, ...]]:
     """(S~L, S~R): the two hands' walk spins per tick in the screen's axes (walk_spin.chronon_frame) for the loop in the
     rest frame of its drift, x~_t = x_t - (t / YEAR) u, p~_t = p_t - u / YEAR. The rest loop repeats every year, so its
@@ -213,10 +215,15 @@ def rest_spins(a: Root) -> tuple[tuple[Fraction, ...], tuple[Fraction, ...]]:
     return tl, tr
 
 
-def rest_sigma_by_kind() -> dict[str, Counter]:
-    """{name: Counter of the rest frame's (S~L, S~R) when equal, else the pair}."""
+@disk_cache
+def _rest_sigma_by_kind_cached() -> tuple[tuple[str, tuple[tuple[Any, int], ...]], ...]:
     out: dict[str, Counter] = {}
     for b in ROOTS:
         tl, tr = rest_spins(b)
         out.setdefault(b.name, Counter())[tl if tl == tr else (tl, tr)] += 1
-    return out
+    return tuple((k, tuple(c.items())) for k, c in out.items())
+
+
+def rest_sigma_by_kind() -> dict[str, Counter]:
+    """{name: Counter of the rest frame's (S~L, S~R) when equal, else the pair}."""
+    return {k: Counter(dict(items)) for k, items in _rest_sigma_by_kind_cached()}

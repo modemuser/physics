@@ -21,7 +21,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.atoms import on_the_net
 from physics import config
 from physics import e8
@@ -39,7 +39,7 @@ BORROWED_LAWS: tuple[str, ...] = (
 )
 
 
-@lru_cache(maxsize=8)
+@disk_cache(maxsize=8)
 def _bcc_grid(
     L: int,
 ) -> tuple[
@@ -269,6 +269,11 @@ def _walk_distributions(
     }
 
 
+@disk_cache
+def _link_walk_counts_cached(L: int, n_day: int, ab_val: float) -> Mapping[str, Any]:
+    return freeze(_link_walk_counts_uncached(L=L, n_day=n_day, ab_val=ab_val))
+
+
 def link_walk_counts(L: int = 40, n_steps: int | None = None, a_B: float | None = None) -> dict[str, Any]:
     """Count machine link-walk configurations reaching each BCC site (no force put in) [CRY-NEW-24].
 
@@ -277,6 +282,12 @@ def link_walk_counts(L: int = 40, n_steps: int | None = None, a_B: float | None 
     """
     n_day = int(config.get("boltzmann_day_period")) if n_steps is None else int(n_steps)
     ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
+    res = dict(_link_walk_counts_cached(int(L), n_day, ab_val))
+    res["arrays"] = {k: v.copy() for k, v in res["arrays"].items()}
+    return res
+
+
+def _link_walk_counts_uncached(L: int, n_day: int, ab_val: float) -> dict[str, Any]:
     _xs, _ys, _zs, sx, sy, sz, r = _bcc_grid(L)
 
     states = on_the_net.net_atom_states(L=L, a_B=ab_val, k=5, potential="coulomb", Z=1)
@@ -715,7 +726,7 @@ def jaynes_1s_comparison(L: int = 40, a_B: float | None = None) -> Mapping[str, 
 
 # ---- 3. Through the modem & 4-coset breakdown ---------------------------------------------------
 
-@lru_cache(maxsize=1)
+@disk_cache(maxsize=1)
 def single_link_root_alphabet() -> Mapping[tuple[int, int, int, int], tuple[e8.Root, ...]]:
     """Map each of the 8 single null links (+-n_0..+-n_3) to the E8 roots (9-cell triangles) realizing it under pi5."""
     S_a, _ = screen.nine_cells()
@@ -753,7 +764,7 @@ def _link_chain_for_bcc(dx: int, dy: int, dz: int) -> list[tuple[int, int, int, 
 _COSET_LABELS: tuple[str, ...] = ("(0, 0)", "(0, 1)", "(1, 0)", "(1, 1)")
 
 
-@lru_cache(maxsize=8)
+@disk_cache(maxsize=8)
 def _coset_ids_for_grid(L: int) -> NDArray[np.intp]:
     """Vectorized E8 / Lambda E8 coset index (0..3 -> _COSET_LABELS) for every BCC site."""
     _xs, _ys, _zs, sx, sy, sz, _ = _bcc_grid(L)
@@ -800,7 +811,7 @@ def _verify_root_all_layers(root: e8.Root) -> bool:
     return True
 
 
-@lru_cache(maxsize=4)
+@disk_cache(maxsize=4)
 def _cached_modem_audit(L: int, a_B_list: tuple[float, ...]) -> Mapping[str, Any]:
     alphabet = single_link_root_alphabet()
     counts_per_link = {str(k): len(v) for k, v in sorted(alphabet.items())}
@@ -965,7 +976,7 @@ def _solve_weighted_two_constraints(
     return l1, l2, out
 
 
-@lru_cache(maxsize=4)
+@disk_cache(maxsize=4)
 def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str) -> Mapping[str, Any]:
     states = on_the_net.net_atom_states(L=L, a_B=a_B_val, k=5, potential="coulomb", Z=1)
     coords: NDArray[np.intp] = states["coords"]

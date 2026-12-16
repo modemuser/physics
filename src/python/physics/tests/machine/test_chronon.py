@@ -44,6 +44,23 @@ def _new(meeting: str = "annihilate", order: tuple[int, ...] = tick.STANDARD_ORD
 
 # ---------------------------------------------------------------- rung 0: the arrow
 
+
+def test_the_ring_tables_are_the_tick_matrix_on_every_root() -> None:
+    """The chronons read the tick from its ring tables, built once per tick (chronon._ring_tables) and shared by every
+    chronons: for the standard order and two others, on all 240 roots, next is w a, prev is w^-1 a and the bit is
+    <w a, theta>, each from the matrix; w w^-1 = 1; and a second chronons of one order holds the same tables."""
+    G, theta = np.array(e8.CARTAN, dtype=np.int64), np.array(e8.THETA, dtype=np.int64)
+    for order in (tick.STANDARD_ORDER, tick.all_orders()[0], tick.all_orders()[-1]):
+        a, b = chronons.Chronons(order=order), chronons.Chronons(order=order)
+        assert a._next is b._next and a._bitof is b._bitof
+        w = tick.tick_matrix(order)
+        assert np.array_equal(w @ a.w_inv, np.eye(8, dtype=np.int64))
+        for r in e8.ROOTS:
+            v = np.array(r, dtype=np.int64)
+            assert a._next[Root(r)] == Root(int(x) for x in w @ v)
+            assert a._prev[Root(r)] == Root(int(x) for x in a.w_inv @ v)
+            assert a._bitof[Root(r)] == int((w @ v) @ G @ theta)
+
 def test_the_chronons_runs_back_exactly() -> None:
     """A proton (three quarks) and an electron run a year forward and a year back return to where they started: the
     step is one-to-one; the loop's direction is only its count of ticks and its readers' records."""

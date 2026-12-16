@@ -6,9 +6,9 @@ procedure/rules.toml, the method's one source). No rule of the method requires i
     python tools/brief.py ... --task -          # the task from standard input
 
 The brief, in this order:
-  1. four lines: the method's three, verbatim, with their heading, from procedure/rules.toml; then a fourth, the
-     private list's fourth line when the private list is on this machine (tools/procedure.py private_four_lines),
-     else a generic one, GENERIC_FOURTH;
+  1. the opening: the private list's heading and four lines, word for word, when the private list is on this machine
+     (tools/procedure.py private_heading, private_four_lines); else the method's three steps from procedure/rules.toml
+     and a generic fourth, GENERIC_FOURTH;
   2. "Search done": the records searched twice or more with different words, by registry.py find and seen.py, run
      here and shown (the best hits of each); it says which registry it searched: the private tree named by
      REGISTRY_TREE or <home>/.config/physics/procedure.toml (tools/procedure.py), else this repository's scripts/;
@@ -79,8 +79,13 @@ def fourth_line(private: list[str] | None) -> str:
 
 
 def opening() -> str:
-    """The four lines a brief opens with: the method's three (with their heading), then the fourth."""
-    return procedure.method_lines() + "\n" + fourth_line(procedure.private_four_lines())
+    """The lines a brief opens with: the private list's heading and four lines, word for word, when the private list is
+    on this machine; else the method's three steps, then the generic fourth."""
+    private = procedure.private_four_lines()
+    heading = procedure.private_heading()
+    if private and len(private) >= 4 and heading:
+        return "\n".join([heading, *private[:4]])
+    return procedure.method_lines() + "\n" + fourth_line(private)
 
 
 def build(topic: str, word_sets: list[list[str]], task: str) -> str:

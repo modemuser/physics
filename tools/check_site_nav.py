@@ -548,6 +548,11 @@ def _section_page_list(site_dir: str) -> list[str]:
     return out
 
 
+def _same_row(a: dict, b: dict) -> bool:
+    """Two boxes of the bar sit on one row (the bar wraps on a phone)."""
+    return abs(a["top"] - b["top"]) < min(a["height"], b["height"]) * 0.5
+
+
 def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str]]:
     """Measure header.sitebar and .subbar geometry at 1280x800 and 390x844 in headless Chrome."""
     if not os.path.isfile(CHROME_BIN):
@@ -624,7 +629,12 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
             "var subFontSize=sn?parseFloat(getComputedStyle(sn).fontSize):0;"
             "var subLinks=sn?Array.from(sn.querySelectorAll('a')).map(function(el){"
             "var bx=box(el);bx.label=(el.textContent||'').trim();return bx;}):[];"
+            "var sbIn=sb?sb.querySelector('.subbar-in'):null;"
             "return {"
+            "innerWidth:window.innerWidth,"
+            "navScroll:nav?{sw:nav.scrollWidth,cw:nav.clientWidth}:null,"
+            "subScroll:sbIn?{sw:sbIn.scrollWidth,cw:sbIn.clientWidth}:null,"
+            "docScroll:{sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth},"
             "hasSubbar:Boolean(sb),"
             "sitebar:rb?{top:rb.top,bottom:rb.bottom,height:rb.height,left:rb.left,width:rb.width}:null,"
             "subbar:rsb?{top:rsb.top,bottom:rsb.bottom,height:rsb.height,left:rsb.left,width:rsb.width}:null,"
@@ -660,6 +670,25 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
                 links = [it for it in nav_items if it.get("tag") == "a"]
                 gh_list = [it for it in nav_items if it.get("isRepo")]
                 th_list = [it for it in nav_items if it.get("id") == "wbtheme"]
+                # On a phone the bar wraps: every item, GitHub and the theme button included, lies inside the
+                # viewport, and the bar does not scroll sideways (16 Dec).
+                if vp_name == "390x844":
+                    vw = float(m.get("innerWidth") or 0.0)
+                    for it in nav_items:
+                        if it["right"] > vw + 0.5 or it["left"] < -0.5:
+                            probs.append(
+                                f"{rel} [{vp_name}]: .sitenav item {it['label']!r} spans {it['left']:.1f}..{it['right']:.1f}, "
+                                f"outside the viewport 0..{vw:.0f}"
+                            )
+                    for name, sc in (("header.sitebar nav", m.get("navScroll")), (".subbar-in", m.get("subScroll"))):
+                        if sc and sc["sw"] > sc["cw"]:
+                            probs.append(f"{rel} [{vp_name}]: {name} scrolls sideways (scrollWidth {sc['sw']} > clientWidth {sc['cw']})")
+                    for sl in m.get("subLinks") or []:
+                        if sl["right"] > vw + 0.5 or sl["left"] < -0.5:
+                            probs.append(
+                                f"{rel} [{vp_name}]: .subbar link {sl['label']!r} spans {sl['left']:.1f}..{sl['right']:.1f}, "
+                                f"outside the viewport 0..{vw:.0f}"
+                            )
                 if len(links) < 2 or len(gh_list) != 1 or len(th_list) != 1:
                     probs.append(f"{rel} [{vp_name}]: .sitenav missing expected links, a.repo, or #wbtheme")
                 else:
@@ -667,11 +696,13 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
                     theme = th_list[0]
                     if not (nav_items[-2].get("isRepo") and nav_items[-1].get("id") == "wbtheme"):
                         probs.append(f"{rel} [{vp_name}]: a.repo is not the last <a> immediately before #wbtheme")
-                    if theme["left"] < gh["right"]:
+                    if _same_row(gh, theme) and theme["left"] < gh["right"]:
                         probs.append(
                             f"{rel} [{vp_name}]: #wbtheme left ({theme['left']:.1f}) < a.repo right ({gh['right']:.1f})"
                         )
                     if vp_name == "1280x800":
+                        if not all(_same_row(nav_items[0], it) for it in nav_items):
+                            probs.append(f"{rel} [{vp_name}]: .sitenav is not one row on a wide screen")
                         prev_link = links[-2]
                         gap_before_gh = gh["left"] - prev_link["right"]
                         gap_gh_theme = theme["left"] - gh["right"]
@@ -686,6 +717,8 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
                             )
                 if nav_fs > 0:
                     for prev, nxt in zip(nav_items, nav_items[1:]):
+                        if not _same_row(prev, nxt):
+                            continue
                         gap = nxt["left"] - prev["right"]
                         if gap < 1.0 * nav_fs - 0.5:
                             probs.append(
@@ -701,7 +734,8 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
                     sn_info = f" (subnav top={sn['top']:.1f} height={sn['height']:.1f})" if sn else " (no .subnav)"
                     probs.append(f"{rel} [{vp_name}]: missing .subbar second bar{sn_info}")
                     continue
-                heights_by_vp[vp_name].append(round(sub["height"], 2))
+                if vp_name == "1280x800":   # on a phone the second bar may wrap to two rows on some pages
+                    heights_by_vp[vp_name].append(round(sub["height"], 2))
                 if abs(sub["top"] - sb["bottom"]) > 1.0:
                     probs.append(f"{rel} [{vp_name}]: .subbar top {sub['top']:.1f} != header.sitebar bottom {sb['bottom']:.1f}")
                 if abs(sub["left"] - sb["left"]) > 1.0 or abs(sub["width"] - sb["width"]) > 1.0:

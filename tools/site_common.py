@@ -1426,7 +1426,8 @@ h2.sec-collapsed, h3.sec-collapsed, h4.sec-collapsed { margin-bottom: 0.35rem; }
 
 # The one site menu (14 Dec: "the menu kind of jumps all over the place"): every page of the site carries this bar,
 # made by site_nav(), with the same items in the same order, at the top of the page, full width, one fixed height
-# (it never wraps: on a narrow screen it scrolls sideways). Its colours are its own (--sn-*), following the site's
+# (16 Dec: it wraps, two rows if needed, so on a phone every item is seen without scrolling; --sn-h and --sn2-h
+# follow the bars' measured heights, set by bar_height_script()). Its colours are its own (--sn-*), following the site's
 # theme (data-theme on <html>, else the system's), so it looks the same on pages whose own palettes differ.
 # A page's own sub-links go in a line of class "subnav" under the page's title, never in a second bar.
 SITE_NAV_HEIGHT_PX = 44
@@ -1453,7 +1454,7 @@ header.sitebar {
   z-index: 40;
   margin: 0;
   padding: 0;
-  height: var(--sn-h);
+  min-height: %(h)dpx;
   background: var(--sn-bg);
   border-bottom: 1px solid var(--sn-line);
 }
@@ -1461,22 +1462,19 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 .sitenav {
   box-sizing: border-box;
   max-width: 1152px;   /* px, not rem: some pages set their own root size; = 72rem of the site pages */
-  height: calc(var(--sn-h) - 1px);
+  min-height: %(h_in)dpx;
   margin: 0 auto;
   padding: 0 19.2px;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
+  align-content: center;
   gap: 0 22px;
-  overflow-x: auto;
-  overflow-y: hidden;
   white-space: nowrap;
-  scrollbar-width: none;
   font: 13px/1.4 var(--font-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
   letter-spacing: normal;
   text-transform: none;
 }
-.sitenav::-webkit-scrollbar { display: none; }
 .sitenav a, .sitenav a:visited {
   display: inline;
   flex: none;
@@ -1498,7 +1496,8 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   text-decoration-color: var(--sn-acc);
 }
 .sitenav a.home[aria-current] { text-decoration: none; }
-.sitenav a.repo { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.sitenav .sn-end { display: inline-flex; flex: none; align-items: center; gap: 0 22px; margin-left: auto; }
+.sitenav a.repo { display: inline-flex; align-items: center; gap: 4px; }
 .sitenav a.repo .gh-ico { display: inline-block; width: 14px; height: 14px; flex: none; }
 .sitenav a.repo .ext-mark { font-size: 0.9em; line-height: 1; }
 .sitenav .wbtheme {
@@ -1526,7 +1525,8 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
 .iconlink:hover { color: var(--sn-fg); text-decoration: underline; }
 .iconlink svg { display: inline-block; width: 14px; height: 14px; flex: none; }
 @media (max-width: 640px) {
-  .sitenav { gap: 0 18px; padding: 0 12px; }
+  .sitenav { gap: 4px 18px; padding: 5px 12px; }
+  .sitenav .sn-end { gap: 0 18px; }
   .sitenav a.home { margin-right: 0; }
   .sitenav a.home .home-lbl { display: none; }
   .sitenav .sep { display: none; }
@@ -1537,7 +1537,8 @@ header.sitebar.fixed { position: fixed; top: 0; left: 0; right: 0; }
   .sitenav .wbtheme .wbt { display: none; }
 }
 @media (max-width: 480px) {
-  .sitenav { font-size: 12px; gap: 0 16px; padding: 0 8px; }
+  .sitenav { font-size: 12px; gap: 4px 16px; padding: 5px 8px; }
+  .sitenav .sn-end { gap: 0 16px; }
   .sitenav .wbtheme { padding: 3px 6px; }
 }
 @media print { header.sitebar, div.subbar { display: none; } }
@@ -1548,7 +1549,7 @@ div.subbar {
   z-index: 39;
   margin: 0;
   padding: 0;
-  height: var(--sn2-h);
+  min-height: %(h2)dpx;
   background: var(--sn-bg);
   border-bottom: 1px solid var(--sn-line);
 }
@@ -1556,20 +1557,17 @@ div.subbar.fixed { position: fixed; top: var(--sn-h); left: 0; right: 0; }
 .subbar-in {
   box-sizing: border-box;
   max-width: 1152px;
-  height: calc(var(--sn2-h) - 1px);
+  min-height: %(h2_in)dpx;
   margin: 0 auto;
   padding: 0 19.2px;
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  overflow-x: auto;
-  overflow-y: hidden;
   white-space: nowrap;
-  scrollbar-width: none;
 }
-.subbar-in::-webkit-scrollbar { display: none; }
 .subbar p.subnav {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0 0.65em;
   margin: 0;
@@ -1584,10 +1582,10 @@ div.subbar.fixed { position: fixed; top: var(--sn-h); left: 0; right: 0; }
 .subbar p.subnav a:hover { text-decoration: underline; }
 .subbar p.subnav a[aria-current] { color: var(--sn-fg); font-weight: 600; }
 @media (max-width: 640px) {
-  .subbar-in { padding: 0 12px; }
+  .subbar-in { padding: 5px 12px; }
 }
 @media (max-width: 480px) {
-  .subbar-in { padding: 0 8px; }
+  .subbar-in { padding: 5px 8px; }
   .subbar p.subnav { font-size: 12px; gap: 0 0.55em; }
 }
 .subnav, .breadcrumb {
@@ -1618,7 +1616,8 @@ a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://mo
   font-size: 0.78em;
   opacity: 0.75;
 }
-""" % {"h": SITE_NAV_HEIGHT_PX, "h2": SITE_SUBNAV_HEIGHT_PX}
+""" % {"h": SITE_NAV_HEIGHT_PX, "h2": SITE_SUBNAV_HEIGHT_PX,
+       "h_in": SITE_NAV_HEIGHT_PX - 1, "h2_in": SITE_SUBNAV_HEIGHT_PX - 1}
 
 
 def site_css(font_prefix: str = "fonts/") -> str:
@@ -1758,10 +1757,14 @@ def section_collapse_script() -> str:
         "aria": sw("nav.sec_aria"),
         "col": sw("nav.collapse_all"),
         "exp": sw("nav.expand_all"),
+        "cnt1": sw("nav.sections_count_one", count="__N__"),
         "cnt": sw("nav.sections_count", count="__N__"),
     }, separators=(",", ":"))
     return (
         f"<script>(function () {{\n  var W = {sec_words};\n"
+        "  function countText(n) {\n"
+        "    return (n === 1 ? W.cnt1 : W.cnt).replace('__N__', String(n));\n"
+        "  }\n"
         "  var root = document.querySelector('article.wb') || document.querySelector('.site-wrap') || document.querySelector('main');\n"
         "  if (!root || document.querySelector('.hd-sheet') || document.getElementById('om-app')) return;\n"
         "  var STORE_KEY = 'eu-sections:' + location.pathname;\n"
@@ -1926,7 +1929,7 @@ def section_collapse_script() -> str:
         "  var btnExp = document.createElement('button');\n"
         "  btnExp.type = 'button'; btnExp.className = 'sec-ctl'; btnExp.dataset.secAction = 'expand'; btnExp.textContent = W.exp;\n"
         "  var cnt = document.createElement('span');\n"
-        "  cnt.className = 'sec-count'; cnt.textContent = W.cnt.replace('__N__', String(entries.length));\n"
+        "  cnt.className = 'sec-count'; cnt.textContent = countText(entries.length);\n"
         "  ctl.appendChild(btnCol); ctl.appendChild(btnExp); ctl.appendChild(cnt);\n"
         "  firstEl.parentNode.insertBefore(ctl, firstEl);\n"
         "  btnCol.addEventListener('click', function () { entries.forEach(function (r) { setExpanded(r, false, false); }); saveState(); });\n"
@@ -1970,6 +1973,24 @@ def section_collapse_script() -> str:
     )
 
 
+def bar_height_script() -> str:
+    """The bars wrap on a narrow screen (16 Dec), so their heights vary: keep --sn-h and --sn2-h, which place the
+    second bar and every sticky or fixed panel below the bars, equal to the bars' measured heights."""
+    return (
+        "<script>(function () { var r = document.documentElement, b = document.querySelector('header.sitebar'),\n"
+        "    s = document.querySelector('div.subbar');\n"
+        "  if (!b) return;\n"
+        "  function fit() {\n"
+        "    r.style.setProperty('--sn-h', b.offsetHeight + 'px');\n"
+        "    if (s) r.style.setProperty('--sn2-h', s.offsetHeight + 'px');\n"
+        "  }\n"
+        "  fit();\n"
+        "  if (window.ResizeObserver) { var o = new ResizeObserver(fit); o.observe(b); if (s) o.observe(s); }\n"
+        "  else window.addEventListener('resize', fit);\n"
+        "})();</script>\n"
+    )
+
+
 def theme_toggle_script() -> str:
     """The menu's light/dark toggle button: switches between 'light' and 'dark' in Theme B, persists in
     localStorage ('eu-theme'), and dispatches an 'eu-theme' event on document for custom-canvas pages.
@@ -1992,6 +2013,7 @@ def theme_toggle_script() -> str:
         "    r.setAttribute('data-theme', t); try { localStorage.setItem('eu-theme', t); } catch (e) {} say();\n"
         "    try { document.dispatchEvent(new CustomEvent('eu-theme', { detail: t })); } catch (e) {} };\n"
         "  say(); })();</script>\n"
+        + bar_height_script()
         + section_collapse_script()
     )
 
@@ -2021,19 +2043,21 @@ def site_nav(active: str = "", prefix: str = "") -> str:
             text = html.escape(label)
         aria = " aria-label='Home'" if key == "home" else ""
         parts.append(f"<a{cls} href='{html.escape(prefix + href)}'{cur}{aria}>{text}</a>")
+    end = []   # GitHub and the theme button: one pair at the right, wrapping together on a phone
     for _key, label, href in SITE_NAV_EXTERNAL:
-        parts.append(
+        end.append(
             f"<a class='repo external iconlink' rel='noopener' href='{html.escape(href)}' "
             f"aria-label='{html.escape(label)} (external)' title='{html.escape(label)} (external)'>"
             f"{GH_ICON_SVG}<span class='gh-lbl'>{html.escape(label)}</span>"
             f"<span class='ext-mark' aria-hidden='true'> &#8599;</span></a>"
         )
     theme_aria = sw_html("nav.theme_aria")
-    parts.append(
+    end.append(
         "<button class='wbtheme' id='wbtheme' type='button' "
         f"aria-label='{theme_aria}' "
         f"title='{theme_aria}'></button>"
     )
+    parts.append("<span class='sn-end'>" + "".join(end) + "</span>")
     return ("<header class='sitebar'><nav class='sitenav' aria-label='Site'>" + "".join(parts) + "</nav></header>")
 
 

@@ -32,7 +32,8 @@ The knock-out (the owner's "remove the put-ins ... and see what happens"): `knoc
 raster ('raster': Raster._meeting and _unfuse do nothing), of the chronons ('chronons': chronons_meetings.meet_two meets nothing) and of the
 modem ('modem': Places.step merges no two places), or all three ('all'), by patching the classes in this process; the
 package's files are not edited. `python -m physics.tests.machine.test_light_lead --knock raster physics.tests.machine.
-test_raster` runs a test module with a knock-out; test_knock_out_table (slow) runs every module that builds a raster, a
+test_raster` runs a test module with a knock-out; test_knock_sweeps.test_knock_out_table (level 2; pins in
+test_knock_sweeps_pins) runs every module that builds a raster, a
 chronons or the modem's places with each knock-out and compares with the same modules unpatched.
 
 Run:  PYTHONPATH=src/python python -m physics.tests.machine.test_light_lead
@@ -61,7 +62,7 @@ from physics.tests.targets import expected_failure, run_module
 from physics.modem.screen import raster_meetings as MP
 from physics.modem.screen import photon as P0
 
-SLOW: list[str] = ["test_knock_out_table"]
+SLOW: list[str] = []
 U2 = tuple(int(v) for v in E.R[E.U2POS])
 
 
@@ -263,6 +264,26 @@ def test_light_speed_comes_from_the_hop_alone() -> None:
     assert sum(1 for a in range(ROOT_COUNT) if not E.D60[0][a].any()) == 26
 
 
+def test_the_hop_closes_in_one_period_so_places_are_read_off_one_period() -> None:
+    """The structure the fast places reads: after PERIOD = 60 ticks every root is back (w^30 = 1) on the same link
+    (60 = 0 mod 4), so x(60 k + s) = k D60 + x(s). The period table equals the tick-by-tick hop for every root, every
+    start mod 4, over four periods and a part."""
+    roots = list(range(ROOT_COUNT))
+    for start in range(5):
+        assert np.array_equal(P0.places(roots, 4 * P0.PERIOD + 7, start), P0._places_stepwise(roots, 4 * P0.PERIOD + 7, start))
+    assert np.array_equal(P0.places([5, 5, 17], 0, 2), P0._places_stepwise([5, 5, 17], 0, 2))
+
+
+def test_the_meeting_ticks_by_pairs_are_the_ticks_by_rows() -> None:
+    """meeting_ticks compares the chronons two by two over all ticks at once; it equals the tick-by-tick count of distinct
+    places, for every pair from a spread of roots (light, bodies, apart), three and four chronons, over four periods."""
+    for a in range(0, ROOT_COUNT, 7):
+        for b in range(0, ROOT_COUNT, 5):
+            assert P.meeting_ticks([a, b], 4 * P0.PERIOD, a % 4) == P._meeting_ticks_by_rows([a, b], 4 * P0.PERIOD, a % 4)
+    for rs in ([E.U2POS, E.U2NEG], _hadron('p'), [0, 0, 1], [3, 50, 50, 200], [7]):
+        assert P.meeting_ticks(rs, 2 * P0.PERIOD) == P._meeting_ticks_by_rows(rs, 2 * P0.PERIOD)
+
+
 def test_the_bodies_of_the_rule() -> None:
     """Computed (run 2728): 2037 of the 28,680 root pairs keep meeting (one drift a period), at ten frequencies from 1/60
     to 1/5 a tick; an electron and a positron sent from one place part in time (drift +-(3, 3, 3, 3)), ticking: 'apart'."""
@@ -448,16 +469,6 @@ def test_knocked_out_the_raster_meets_nothing() -> None:
     assert on['met'] > 0 and on['hidden'] > 0
 
 
-KNOCK_MODULES: tuple[str, ...] = (
-    "observer.atoms.test_binding", "collision.test_raster_guards", "laws.test_edge_cases", "machine.test_arrow",
-    "machine.test_conservation", "machine.test_cpt", "machine.test_cpt_sweep", "machine.test_hidden_choices",
-    "modem.modulation.test_loop", "modem.screen.test_meetings", "modem.modulation.test_one_arrow", "modem.screen.test_raster", "modem.screen.test_reflect",
-    "machine.test_stateless", "machine.test_chronon", "modem.stack.test_e12_tick", "modem.test_light", "modem.screen.test_places",
-    "modem.test_recoil", "modem.test_seesaw", "observer.spacetime.test_gravity", "test_universe", "observer.matter.thermo.test_temperature",
-    "observer.nuclei.test_nucleus_views", "modem.screen.test_photon",
-)
-
-
 def run_knocked(module: str, what: str = '') -> dict[str, str]:
     """Run one test module in a subprocess, with a knock-out or none: {test: 'ok' | 'xfail' | 'FAIL'}; the disk cache is
     off, so nothing computed with the meetings on is read back."""
@@ -486,11 +497,15 @@ def marks(stdout: str) -> dict[str, str]:
     return out
 
 
-def knock_out_table(whats: tuple[str, ...] = ('raster', 'chronons', 'modem', 'all')) -> dict[str, dict[str, list[str]]]:
+def knock_out_table(whats: tuple[str, ...] = ('raster', 'chronons', 'modem', 'all'),
+                    modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[str]]]:
     """For each knock-out, module by module: the tests that turn red (ok or xfail before, FAIL after) and those whose
-    expected failure passes with the meeting removed ('reached'), as 'test: before -> after'."""
+    expected failure passes with the meeting removed ('reached'), as 'test: before -> after'. The modules are
+    test_knock_sweeps.KNOCK_MODULES unless given."""
+    if modules is None:
+        from physics.tests.machine.test_knock_sweeps import KNOCK_MODULES as modules
     table: dict[str, dict[str, list[str]]] = {w: {} for w in whats}
-    for mod in KNOCK_MODULES:
+    for mod in modules:
         base = run_knocked(mod)
         for w in whats:
             after = run_knocked(mod, w)
@@ -499,16 +514,13 @@ def knock_out_table(whats: tuple[str, ...] = ('raster', 'chronons', 'modem', 'al
     return table
 
 
-def test_knock_out_table() -> None:
-    """Slow (about 15 minutes): every module that builds a raster, a chronons or the modem's places, run with each knock-out.
-    The table is printed; the test asserts only that knocking out all three meetings turns some test red (the
-    meetings are load-bearing) and that each knock-out leaves some module wholly green."""
-    table = knock_out_table()
-    for w, mods in table.items():
-        print(w, {m: r for m, r in mods.items() if r}, flush=True)
-    assert any(table['all'].values())
+def check_knock_out_table(table: dict[str, dict[str, list[str]]]) -> None:
+    """What the table claims: knocking out all three meetings turns some test red (the meetings are load-bearing) and
+    each knock-out leaves some module wholly green."""
+    assert any(table['all'].values()), table['all']
     for w, mods in table.items():
         assert any(not r for r in mods.values()), w
+
 
 def test_light_carries_a_bit_every_tick_so_its_own_clock_stands_still() -> None:
     """Target (every textbook of relativity): along light's path no proper time passes, d tau = 0. On the raster: light's

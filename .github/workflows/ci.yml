@@ -368,7 +368,6 @@ jobs:
             cp "paper/$f.pdf" "dist/Counts-and-Reflections-$L-$v.pdf"
             # the same without the version: releases/latest/download/Counts-and-Reflections-<Level>.pdf is always the newest
             cp "paper/$f.pdf" "dist/Counts-and-Reflections-$L.pdf"
-            cp "paper/$f.pdf" "dist/Exceptional-Universe-$L.pdf"   # alias: the first title's links already given out still resolve
           done
           # the stable page that always lists the current PDFs (the README links here)
           SITE_TITLE="$(python3 -c 'import html, sys; sys.path.insert(0, "tools"); import site_common as s; print(html.escape(s.SITE_TITLE))')"

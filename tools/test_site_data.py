@@ -348,6 +348,15 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
     assert m_lead, "index.html missing <div class='home-lead'>...</div> for rendered abstract"
     assert m_lead.group(1).strip() == rendered_abs.strip(), "index.html intro does not equal rendered paper/abstract.tex"
 
+    first_title = re.compile(r"exceptional[ _-]?universe", re.I)   # retired 10 Dec: no built page names it (16 Dec)
+    stale = []
+    for dirpath, _dirs, names in os.walk(site_dir):
+        for nm in names:
+            if nm.endswith((".html", ".json", ".js", ".txt", ".xml")):
+                fp = os.path.join(dirpath, nm)
+                if first_title.search(open(fp, encoding="utf-8", errors="replace").read()):
+                    stale.append(os.path.relpath(fp, site_dir))
+    assert not stale, f"the first title on {len(stale)} built page(s): {stale[:20]}"
     for lvl in ("note", "letter", "article", "book"):
         fp = os.path.join(site_dir, f"{lvl}.html")
         txt = open(fp, encoding="utf-8").read()
@@ -1812,6 +1821,27 @@ def check_datasets_heading(site_dir: str) -> None:
             assert frag.index(tok) > ds_pos, f"{label}: {ds} glance does not follow {t_ds!r} heading"
 
 
+def check_section_count_word() -> None:
+    """The count beside Collapse all / Expand all follows its number: '1 section', '2 sections' (words in
+    paper/site-words.tex). The page's own script makes the words; run its countText in node for 0, 1, 2, 7."""
+    import shutil
+    import subprocess
+    from site_common import section_collapse_script
+    from site_words import sw
+    assert sw("nav.sections_count_one", count=1) == "1 section", sw("nav.sections_count_one", count=1)
+    assert sw("nav.sections_count", count=2) == "2 sections", sw("nav.sections_count", count=2)
+    js = section_collapse_script()
+    m_w = re.search(r"var W = (\{.*?\});\n", js)
+    m_f = re.search(r"function countText\(n\) \{.*?\n  \}\n", js, re.S)
+    assert m_w and m_f, "the collapse script must define W and function countText(n) for the section count"
+    node = shutil.which("node")
+    assert node, "node is needed to run the section-count words"
+    prog = (f"var W = {m_w.group(1)};\n{m_f.group(0)}\n"
+            "process.stdout.write(JSON.stringify([0, 1, 2, 7].map(countText)));")
+    out = json.loads(subprocess.run([node, "-e", prog], capture_output=True, text=True, check=True).stdout)
+    assert out == ["0 sections", "1 section", "2 sections", "7 sections"], out
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1829,6 +1859,7 @@ def main() -> int:
     check_the_bar_links_the_source()
     check_book_chapters_nav(site_dir)
     check_nav(site_dir)
+    check_section_count_word()
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)
     check_claim_pages_and_marks(site_dir)

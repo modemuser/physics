@@ -397,7 +397,7 @@ def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -
 
 def link_method_checks(html_text: str) -> str:
     """Wrap the code section in <section id='code'> and link checks and code paths to their GitHub sources."""
-    code_id = html_text.find(' id="the-code-a-generator-with-the-chronons-as-its-test-suite">')
+    code_id = html_text.find(' id="the-code-a-generator-tested-against-measurement">')
     c_start = html_text.rfind('<h2', 0, code_id) if code_id >= 0 else -1
     next_hdr = ' id="four-lengths-of-text">'
     if c_start >= 0:
@@ -409,7 +409,7 @@ def link_method_checks(html_text: str) -> str:
             code_sec = html_text[c_start:c_end]
             code_sec = _replace_outside_links(code_sec, METHOD_CODE_LINKS)
             html_text = html_text[:c_start] + '<section id="code" class="code-section">\n' + code_sec + '</section>\n' + html_text[c_end:]
-            html_text = html_text.replace('href="#the-code-a-generator-with-the-chronons-as-its-test-suite"', 'href="#code"')
+            html_text = html_text.replace('href="#the-code-a-generator-tested-against-measurement"', 'href="#code"')
     a = html_text.find('<article class="wb">')
     end = html_text.find('</article>', a) if a >= 0 else -1
     if a < 0 or end < 0:
@@ -427,7 +427,8 @@ ANCHOR_ALIASES = {
         ('foundations--why-does-time-have-a-direction-and-why-did-the-world-start-in-order', 'foundations--why-does-time-have-a-direction-and-why-did-the-universe-start-in-order'),
     ],
     'method': [
-        ('the-code-a-generator-with-the-world-as-its-test-suite', 'the-code-a-generator-with-the-chronons-as-its-test-suite'),
+        ('the-code-a-generator-with-the-world-as-its-test-suite', 'the-code-a-generator-tested-against-measurement'),
+        ('the-code-a-generator-with-the-chronons-as-its-test-suite', 'the-code-a-generator-tested-against-measurement'),
     ],
     'book': [
         ('the-number-120', 'the-number-beth-120'),

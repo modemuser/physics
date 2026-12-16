@@ -105,7 +105,7 @@ UNREACHED: tuple[tuple[str, str], ...] = (
     (HB, "which comes from the day"),
     (PI, "uses a borrowed law without listing it"),
     (PI, "settings"),
-    (PI, "23 switches, and 6 measured reals"),
+    (PI, r"\nPriceSwitch{} switches, and \nPriceMeasured{} measured reals"),
     (PI, "Born's rule and the reduced mass"),
     ("paper/book/negative-results/negative-results.tex", "or no test that compares it)"),
     ("paper/book/cosmology-the-universe-as-a-whole/cosmology-targets.tex", "the module it needs is not yet in the package"),

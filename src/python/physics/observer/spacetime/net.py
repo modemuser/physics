@@ -59,6 +59,7 @@ class Net:
         self.origin = int(self.place_at[0, 0, 0])
         self._links: NDArray[np.intp] | None = None
         self._hop: Any = None
+        self._split: tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]] | None = None   # the last symbol's fold, one slot, read only
         self._symbol: NDArray[np.float64] | None = None
 
     def __setattr__(self, name: str, value: Any) -> None:
@@ -130,9 +131,77 @@ class Net:
         return grid
 
     def apply(self, symbol: NDArray[np.float64], p: NDArray[np.float64]) -> NDArray[np.float64]:
-        """the operator with the given symbol (on the real-FFT grid) applied to real amplitudes p on the places"""
+        """the operator with the given symbol (on the real-FFT grid) applied to real amplitudes p on the places.
+
+        The net is two simple cubic sublattices of side L/2, the even places 2j and the odd places 2j + (1, 1, 1); the
+        box's grid of L^3 points holds the net's L^3/4 places and three empty points for each. Fold the symbol S over the
+        eight corners k' + (L/2) n, n in {0, 1}^3, of the sublattices' momentum grid:
+
+            A(k') = sum_n S(k' + L n / 2),     B(k') = sum_n (-1)^(n1 + n2 + n3) S(k' + L n / 2),
+            w(k') = the transform's phase of the odd sublattice's shift (1, 1, 1) at k',
+
+        then with p_E, p_O the amplitudes on the two sublattices and ^ their FFTs on (L/2)^3:
+
+            out_E = IFFT[(A p_E^ + w B p_O^) / 8],        out_O = IFFT[(conj(w) B p_E^ + A p_O^) / 8],
+
+        the same operator with four transforms of (L/2)^3 points in place of two of L^3 (_apply_full, the reference)."""
+        p = np.asarray(p)
+        if np.iscomplexobj(p) or self.L % 4:
+            return self._apply_full(symbol, p)
+        _ref, A, B, w = self._folded(symbol)
+        h = self.L // 2
+        ev = self._even_order()
+        grid = np.empty((2, h, h, h), dtype=np.float64)
+        grid.reshape(-1)[ev] = p
+        f = np.fft.rfftn(grid, axes=(1, 2, 3))
+        fe, fo = f[0], f[1]
+        g = np.empty_like(f)
+        g[0] = A * fe + w * B * fo
+        g[1] = np.conj(w) * B * fe + A * fo
+        out: NDArray[np.float64] = np.fft.irfftn(g, s=(h, h, h), axes=(1, 2, 3))
+        return out.reshape(-1)[ev] / 8.0
+
+    def _apply_full(self, symbol: NDArray[np.float64], p: NDArray[np.float64]) -> NDArray[np.float64]:
+        """apply on the box's full grid of L^3 points (the reference the sublattice form is checked against)"""
         out: NDArray[np.float64] = np.fft.irfftn(symbol * np.fft.rfftn(self.to_grid(p)), s=(self.L,) * 3, axes=(0, 1, 2))
         return out[self.xs, self.ys, self.zs]
+
+    def _even_order(self) -> NDArray[np.intp]:
+        """each place's flat index on the (2, L/2, L/2, L/2) grid of the two sublattices (even first, then odd)"""
+        h = self.L // 2
+        par = self.xs % 2
+        return np.asarray(((par * h + self.xs // 2) * h + self.ys // 2) * h + self.zs // 2, dtype=np.intp)
+
+    def _folded(self, symbol: NDArray[np.float64]) -> tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]:
+        """(symbol, A, B, w) of apply on the sublattices' real-FFT grid (h, h, h/2 + 1), h = L/2; kept per symbol"""
+        got = self._split
+        if got is not None and got[0] is symbol:
+            return got
+        L, h = self.L, self.L // 2
+        S = np.asarray(symbol)
+        full = np.empty((L, L, L), dtype=S.dtype)            # the symbol on the whole grid: S(-k) = conj S(k), the kernel real
+        nz = S.shape[2]
+        full[:, :, :nz] = S
+        kz = np.arange(nz, L)
+        full[:, :, nz:] = np.conj(S[(-np.arange(L)) % L][:, (-np.arange(L)) % L][:, :, L - kz])
+        hz = h // 2 + 1
+        A = np.zeros((h, h, hz), dtype=np.result_type(S, np.float64))
+        B = np.zeros_like(A)
+        for n1 in (0, 1):
+            for n2 in (0, 1):
+                for n3 in (0, 1):
+                    blk = full[n1 * h:(n1 + 1) * h, n2 * h:(n2 + 1) * h, n3 * h:n3 * h + hz]
+                    A += blk
+                    B += -blk if (n1 + n2 + n3) % 2 else blk
+        k = np.arange(h)
+        kh = np.arange(hz)
+        r = np.fft.fft(np.eye(1, L, 1)[0])                   # the transform's own phase of a shift by one place, per axis
+        w = r[k][:, None, None] * r[k][None, :, None] * r[kh][None, None, :]
+        for a in (A, B, w):
+            a.setflags(write=False)
+        out = (symbol, A, B, w)
+        object.__setattr__(self, "_split", out)   # the one memo slot of an immutable net
+        return out
 
 
 @lru_cache(maxsize=12)

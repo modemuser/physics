@@ -61,23 +61,36 @@ def _predict_for_potential(potential: str) -> dict[str, float]:
     }
 
 
+_LEVELS: dict[tuple[int, int], list[tuple[float, int]]] | None = None      # one solve per (k, Z) within one score()
+
+
+def _entropic_levels(k: int, Z: int) -> list[tuple[float, int]]:
+    """net_atom_raw(k, 'entropic', Z). Within one score() the config is fixed, so each (k, Z) is solved once and read by
+    every target that needs it (the disk cache is bypassed under a config override, where A-01 alone asked twice)."""
+    if _LEVELS is None:
+        return net_atom_raw(k=k, potential="entropic", Z=Z)
+    if (k, Z) not in _LEVELS:
+        _LEVELS[(k, Z)] = net_atom_raw(k=k, potential="entropic", Z=Z)
+    return _LEVELS[(k, Z)]
+
+
 def _predict_A01() -> float:
-    return float(-np.mean(_expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))[1:5]) / (-net_atom_raw(k=14, potential="entropic", Z=1)[0][0]))
+    return float(-np.mean(_expand_levels(_entropic_levels(14, 1))[1:5]) / (-_entropic_levels(14, 1)[0][0]))
 
 
 def _predict_A02() -> float:
-    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
+    evs = _expand_levels(_entropic_levels(14, 1))
     return float(-np.mean(evs[5:14]) / (-evs[0]))
 
 
 def _predict_A04() -> float:
-    evs = _expand_levels(net_atom_raw(k=14, potential="entropic", Z=1))
+    evs = _expand_levels(_entropic_levels(14, 1))
     return float((evs[1] - np.mean(evs[2:5])) / (-evs[0]))
 
 
 def _predict_A05() -> float:
-    ev1 = _expand_levels(net_atom_raw(k=4, potential="entropic", Z=1))
-    ev2 = _expand_levels(net_atom_raw(k=4, potential="entropic", Z=2))
+    ev1 = _expand_levels(_entropic_levels(4, 1))
+    ev2 = _expand_levels(_entropic_levels(4, 2))
     return float((-ev2[0]) / (-ev1[0]))
 
 
@@ -111,18 +124,23 @@ def predicted_closures() -> list[int]:
 
 def score(potential: str | None = None) -> list[tuple[str, str, float, float, float | None, float | None]]:
     """One row a target: (id, name, measured, sigma, predicted or None, pull or None)."""
+    global _LEVELS
     out: list[tuple[str, str, float, float, float | None, float | None]] = []
     cached = _predict_for_potential(potential) if potential is not None else None
-    for t in TARGETS:
-        v = t.value()
-        try:
-            if cached is not None:
-                p = cached.get(t.id)
-            else:
-                p = t.predict() if t.predict else None
-        except NotImplementedError:
-            p = None
-        out.append((t.id, t.name, v.x, v.s, p, None if p is None else v.pull(p)))
+    outer, _LEVELS = _LEVELS, ({} if _LEVELS is None else _LEVELS)
+    try:
+        for t in TARGETS:
+            v = t.value()
+            try:
+                if cached is not None:
+                    p = cached.get(t.id)
+                else:
+                    p = t.predict() if t.predict else None
+            except NotImplementedError:
+                p = None
+            out.append((t.id, t.name, v.x, v.s, p, None if p is None else v.pull(p)))
+    finally:
+        _LEVELS = outer
     return out
 
 

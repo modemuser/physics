@@ -643,6 +643,124 @@ def test_the_letter_and_appendix_b_type_no_count() -> None:
         assert not missing, f"{rel} uses macros not in paper/counts.tex: {missing}"
 
 
+BOOK_COUNT_SENTENCES = (
+    ("paper/book/how-it-is-built.tex",
+     r"At the time of writing (\S+) of the package's tests, in (\S+) modules, are targets not yet reached"),
+    ("paper/book/negative-results/negative-results.tex",
+     r"The package has (\S+) of them: (\S+) single targets and (\S+) that ask a whole data set"),
+    ("paper/book/what-is-put-in/put-ins.tex", r"(\S+) read at the modem, (\S+) switches, and (\S+) measured reals"),
+    ("paper/book/what-is-put-in/put-ins.tex", r"\\paragraph\{The (\S+) measured reals\.\}"),
+    ("paper/book/what-is-put-in/put-ins.tex", r"(\S+) switches with those above"),
+    ("paper/book/what-is-put-in/put-ins.tex", r"and the (\S+) measured reals first"),
+    ("paper/book/what-is-put-in/put-ins.tex", r"One of the ledger's (\S+) (\S+) is on gravity"),
+    ("paper/book/negative-results/negative-results.tex", r"The (\S+) tests read the scoreboard"),
+)
+
+
+def test_the_books_files_type_no_count() -> None:
+    """The book (paper/book/**) types no count the package owns: the totals of tests and of expected failures, the
+    groups' counts in the negative results and the ledger's counts by price are macros of paper/counts.tex, each
+    group's paragraph its own group's macro; every count macro the book uses is defined there."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    macros = _counts_macros(root)
+    tool = _paper_counts_tool(root)
+    typed: list[str] = []
+    macro = re.compile(r"\\(n[A-Z][A-Za-z]*)(?:\{\})?")
+    for rel, pattern in BOOK_COUNT_SENTENCES:
+        text = " ".join((root / rel).read_text(encoding="utf-8").split())
+        found = re.findall(pattern, text)
+        assert found, f"{rel}: the sentence {pattern!r} is not in the book"
+        for groups in found:
+            for g in (groups if isinstance(groups, tuple) else (groups,)):
+                m = macro.fullmatch(g.rstrip(".,;:"))
+                if not m or m.group(1) not in macros:
+                    typed.append(f"{rel}: {g!r} in {pattern!r}")
+    neg = (root / "paper/book/negative-results/negative-results.tex").read_text(encoding="utf-8")
+    for group, inner in re.findall(r"\\paragraph\{([^{}]+?) \(([^()]+)\)\.\}", neg):
+        if group in LETTER_GROUPS and inner.removesuffix("{}") != "\\" + tool.group_macro_name(group):
+            typed.append(f"negative-results.tex: group {group!r} types ({inner})")
+    for f in sorted((root / "paper" / "book").rglob("*.tex")):
+        missing = sorted(set(re.findall(r"\\(n(?:Targets|Group|Settings|Price|Tests)[A-Za-z]*)", f.read_text())) - set(macros))
+        assert not missing, f"{f.relative_to(root)} uses macros not in paper/counts.tex: {missing}"
+    assert not typed, "typed counts in the book:\n" + "\n".join(typed)
+
+
+# A work the papers name in their text, with the key of its entry in paper/refs.bib: a file that names it cites it.
+NAMED_WORKS = {
+    r"Kittel": "kittel2005",
+    r"OPAL": "iglesias1996",
+    r"Kovtun, Son and Starinets": "kovtun2005",
+    r"J(?:\\\"u|\\\"\{u\}|ü)ttner": "juttner1911",
+    r"Synge": "synge1957",
+    r"Foldy and Wouthuysen": "foldy1950",
+    r"Bethe and Salpeter": "bethe1957",
+    r"Aznabaev": "aznabaev2018",
+    r"Cassisi": "cassisi2007",
+    r"Landau and Lifshitz's fluid": "landau1987",
+}
+
+
+def _paper_tex_files(root: Any) -> list[Any]:
+    return sorted((root / "paper").rglob("*.tex"))
+
+
+def _bib_keys(root: Any) -> set[str]:
+    import re
+    return set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", (root / "paper" / "refs.bib").read_text(encoding="utf-8")))
+
+
+def _uncommented(text: str) -> str:
+    import re
+    return "\n".join(re.sub(r"(?<!\\)%.*", "", line) for line in text.splitlines())
+
+
+def _cite_keys(text: str) -> set[str]:
+    import re
+    return {k.strip() for m in re.finditer(r"\\(?:no)?cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}", text)
+            for k in m.group(1).split(",") if k.strip()}
+
+
+def test_every_cite_key_of_the_papers_has_a_bib_entry() -> None:
+    """Every \\cite key in paper/*.tex, paper/book/** and every other file the papers \\input has an entry in
+    paper/refs.bib, the one bibliography they use; the failure lists the missing keys with their files."""
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[4]
+    for f in ("letter.tex", "article.tex", "book.tex", "note.tex"):
+        if (root / "paper" / f).is_file():
+            text = (root / "paper" / f).read_text(encoding="utf-8")
+            assert "\\bibliography{refs}" in text or "\\cite" not in text, f"paper/{f} uses a bibliography other than refs"
+    bib = _bib_keys(root)
+    missing: dict[str, list[str]] = {}
+    for f in _paper_tex_files(root):
+        for k in _cite_keys(_uncommented(f.read_text(encoding="utf-8"))) - bib:
+            missing.setdefault(k, []).append(str(f.relative_to(root)))
+    assert not missing, "cite keys with no entry in paper/refs.bib: " + "; ".join(
+        f"{k} ({', '.join(v)})" for k, v in sorted(missing.items()))
+
+
+def test_every_work_the_papers_name_is_cited() -> None:
+    """A work the book, the article or the letter names in its text (Kittel's tables, OPAL's opacities, Kovtun, Son
+    and Starinets' bound, Juttner's gas, Synge's, Foldy and Wouthuysen's reduction, Bethe and Salpeter's book,
+    Aznabaev et al.'s helium, Cassisi et al.'s conduction, Landau and Lifshitz's fluid mechanics) has its entry in
+    paper/refs.bib, and every file that names it cites it."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    bib = _bib_keys(root)
+    missing_entries = sorted(k for k in NAMED_WORKS.values() if k not in bib)
+    uncited: list[str] = []
+    for f in _paper_tex_files(root):
+        text = _uncommented(f.read_text(encoding="utf-8"))
+        cites = _cite_keys(text)
+        for name, key in NAMED_WORKS.items():
+            if re.search(name, text) and key not in cites:
+                uncited.append(f"{f.relative_to(root)} names {name!r} without \\cite{{{key}}}")
+    assert not missing_entries and not uncited, (
+        f"no entry in paper/refs.bib: {missing_entries}\n" + "\n".join(uncited))
+
+
 def test_the_letters_count_of_what_is_not_reached_is_the_packages():
     """The letter (section 6) counts the package's expected failures, N in all, M single ones and five that ask a whole
     data set, and gives each group its count in brackets. N is every expected failure but test_one_text's, the five

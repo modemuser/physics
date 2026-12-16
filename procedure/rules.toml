@@ -1,11 +1,22 @@
-# The firm rules of the method: one public source (procedure/README.md says how the rules, their checks and the
-# reminder fit together). Numbered as the firm list the method keeps; a rule held by two different checks is split
-# (18a, 18b). Each rule says what holds it:
-#   held_by = ["path::function", ...]   the checks that enforce it; runs_in says where they run: "run_all"
-#                                        (physics.tests.run_all, CI's experiments) or "check.sh" (tools/check.sh)
-#   held_by = "discipline"               no code holds it yet; why says why, and what code could hold it next
-#   tool = "tools/..."                   the tool that does the step, where one does
+# The method's one source (16 Dec). Every rule of the method is here, and nowhere else: METHOD.md and the site's method
+# page are generated from this file (python tools/procedure.py --method), the short form a session or a brief loads is
+# printed by python tools/procedure.py --short, and README.md, CONTRIBUTING.md and AGENTS.md link to METHOD.md and
+# restate no rule. procedure/README.md says how the pieces fit. Each rule has:
+#   number      its public number, 1, 2, ... in order
+#   private     the number of the firm rule it carries in the private working list (the public list is that list
+#               filtered to the method, in its order; private_only names the rules not carried, with the reason)
+#   short       one line of at most 120 characters: the rule itself, as a session or a brief loads it
+#   statement   the rule in full, one line
+#   text        a short paragraph: what the rule means in practice
+#   held_by     the checks that enforce it, "path::function", each run by physics.tests.run_all or tools/check.sh
+#   discipline  what no code holds yet, and why (and what code could hold it next)
+#   tool        the tool that does the step, where one does
 # Checked by src/python/physics/tests/test_procedure.py.
+
+preface = """
+How a claim here is made, checked and shown. Each rule below says what holds it: a check in this repository, which
+holds even when memory does not, or, where no code can hold it yet, the reason.
+"""
 
 four_lines = """
 **TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
@@ -15,207 +26,232 @@ four_lines = """
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 """
 
+four_lines_lead = "The method has a name, test-driven physics. Every result here is made in this order, by people and by agents alike:"
+
 # the four lines open every brief: tools/brief.py prints them first, read from here
-four_lines_held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_opens_with_the_four_lines"]
+four_lines_held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_opens_with_the_four_lines",
+                      "src/python/physics/tests/test_procedure.py::test_the_four_lines_are_the_private_lists"]
 four_lines_tool = "tools/brief.py"
 
 failed_prediction = "A prediction that failed stays failed, in its test and its notes: never rewrite a test to match what came out."
 
-[[rule]]
-number = "1"
-statement = "Run only the tests a change touches (and the sides test when imports move); the whole suite only when asked."
-held_by = "discipline"
-why = "which tests a change touches is a judgement; a tool that maps a diff to the test modules importing it could hold it"
+[private_only]
+7 = "how the work is shared among the agents on one machine: the organisation of the work, not the method"
 
 [[rule]]
-number = "2"
-statement = "Every put-in number is a Setting in physics/config.py, with its kind and its price; a module reads it with config.get. A choice hidden in code (a table of signs, an ordering, which of a pair comes first) is a put-in too: the mathematics provides it, or it is a Setting until the mathematics does."
+number = 1
+private = 1
+short = "Established physics is the target list: every law and measured table is a test with its source."
+statement = "Every established law and every measured table (PDG, CODATA, IAEA, NIST, Planck, ...) is a test with its source; a law is tested where it is born, its limits by the limit, a table by one test with a figure of merit, never its applications; a target not reached is an expected failure, never a passing test that asserts the miss."
+text = """
+An idea of ours is tested through what established physics says about it, and goes into the tests the moment it is
+said; facts about our own numbers may pass as they are. Where no textbook law exists, the published targets and every
+earlier proof, checked on the package's present objects, are the textbook. Published and measured results are listed
+before they are tried (`registry/established.json`). Each measured table has one list of comparisons, read by the tests
+and by the site alike (`particles/pdg_views.py` for the PDG, `nuclei/chart.py` for the IAEA's nuclear chart); a
+comparison that misses stays on its list, with its size. A failed prediction stays failed.
+"""
+held_by = ["src/python/physics/tests/test_targets.py::test_no_target_miss_is_written_as_a_pass",
+           "src/python/physics/tests/test_targets.py::test_no_miss_is_pinned_in_the_package",
+           "src/python/physics/tests/test_procedure.py::test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed"]
+discipline = "which law or table comes next is chosen when the work is planned; registry/established.json lists each before it is tested"
+
+[[rule]]
+number = 2
+private = 2
+short = "Search first: search the records twice, with different words, before proposing or briefing a run."
+statement = "Before proposing or briefing a run, search the records with scripts/registry.py find and scripts/seen.py, twice with different words; say what was found and what is new relative to which earlier record, and never rerun what is known."
+text = """
+The brief for a run carries that search, run and shown (`tools/brief.py`). Every report and pull request says what
+earlier records already hold.
+"""
+held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_carries_its_search",
+           "src/python/physics/tests/test_procedure.py::test_the_brief_search_ranks_all_words_and_newest_first"]
+discipline = "saying what was found happens in talk; the brief's search section is its written trace"
+tool = "tools/brief.py"
+
+[[rule]]
+number = 3
+private = 3
+short = "Find structure, never add it: look in E8, E9, the tick and the screen; a reading or a label is tested code."
+statement = "When a target needs more than the package has, look for the structure already in the mathematics (E8, E9's bracket and levels, the tick's clocks, the screen) and use it; a reading or a label (light riding on the W, E = h nu, a particle's name) is not a put-in but code in the package, tested against the textbook laws it must meet."
+text = """
+Three sides: the observer names what it sees; the machine runs on the algebra alone and names nothing; the modem
+translates between them. Names live in one place, `physics/labels.py`, which maps the observer's names onto roots and
+their relations and is tested against measurement; `physics/sides.py` says which side each module stands on and what
+it may read. A run is framed in the model's own terms: counts, possibilities, the modem; fields are the far view of
+counts, and a body is never in two places.
+"""
+held_by = ["src/python/physics/tests/test_sides.py::test_every_core_package_has_its_side",
+           "src/python/physics/tests/test_sides.py::test_no_side_reads_the_wrong_way_beyond_its_listed_debts"]
+discipline = "where to look, and how a run is framed, are decided when it is planned; the tests then hold what was found"
+
+[[rule]]
+number = 4
+private = 4
+short = "Put-ins live in config with their price; measured values only from physics.data; a number only from a tested law."
+statement = "A put-in is a free number or a hidden choice (a sign table, an order): it is a setting in physics/config.py, with its kind and its price, until the mathematics provides it; measured values come only from physics.data, one module a source, and are never typed; a number appears only as the output of a tested law."
+text = """
+Every number the code uses is counted on the structure (roots, orders, the shares of a root's two sides), or put in
+and priced (whole, rational, real), or measured and read from its source: CODATA 2022, the PDG, NIST, the IAEA, Planck
+2018, GWTC-1 and Gravity Probe B, each a data module of `physics.data`. A module reads a setting by name. A number
+appears at the storey that first builds it or where it meets a measurement: formulas, not lists of values. A put-in is
+never a Lean axiom: it is a hypothesis of each theorem that uses it, counted once in the ledger.
+"""
 held_by = ["src/python/physics/tests/test_config.py::test_put_ins_and_constants_live_in_config",
-           "src/python/physics/tests/test_config.py::test_every_put_in_has_its_price"]
-runs_in = "run_all"
+           "src/python/physics/tests/test_config.py::test_every_put_in_has_its_price",
+           "src/python/physics/tests/test_scoreboard.py::test_each_measured_value_is_the_data_modules",
+           "src/python/physics/tests/test_numbers.py::test_no_new_bare_numbers",
+           "src/python/physics/tests/test_numbers.py::test_module_code_types_no_named_count"]
 
 [[rule]]
-number = "3"
-statement = "Never type a measured number, not even in config: measured values come only from the data modules of physics.data, one module a source."
-held_by = ["src/python/physics/tests/test_config.py::test_put_ins_and_constants_live_in_config",
-           "src/python/physics/tests/test_scoreboard.py::test_each_measured_value_is_the_data_modules"]
-runs_in = "run_all"
-
-[[rule]]
-number = "4"
-statement = "A cell with a measured value is done only when a test compares with it."
+number = 5
+private = 5
+short = "Guards are tests: pin today's code beside the targets; every rule of motion has a CPT test."
+statement = "Quick tests that pin today's code (conservation, round trips, labels against measurement) stand beside the targets, so that a later change that breaks them is caught; every rule of motion has a CPT test, the debugger: where CPT breaks, a rule is wrong or put in; a measured cell is done only when a test compares with it."
+text = """
+Guards are written with a topic's targets, in the same turn. A cell of a cheat sheet and a compared row of the
+scoreboard each name the test that checks them, and that test reproduces them.
+"""
 held_by = ["src/python/physics/tests/test_cheatsheet.py::test_every_cell_points_at_a_test_or_a_function",
            "src/python/physics/tests/test_scoreboard.py::test_each_compared_row_names_a_test_that_exists_and_its_call_reproduces_it"]
-runs_in = "run_all"
+discipline = "which guards a topic needs is decided with its targets; no check yet lists the rules of motion against their CPT tests"
 
 [[rule]]
-number = "5a"
-statement = "Write the test first and see it red, before the physics is written."
-held_by = "discipline"
-why = "a finished tree does not show the order of the work; a check that a test's first commit precedes its module's could hold it"
-
-[[rule]]
-number = "5b"
-statement = "The physics goes into the package; a run folder holds its lab notes (searched first, predictions before results, results, slips) and small outputs only."
+number = 6
+private = 6
+short = "Physics lives in the package; a run folder holds its lab notes; run only the tests a change touches."
+statement = "The physics goes into the package with its tests; a run folder holds its lab notes (searched first, predictions before results, results, slips) and small outputs only; run only the tests a change touches (the sides test when imports move), and the watch on the targets runs after every change to the package."
+text = """
+A run is a module: what it finds becomes small functions of `src/python/physics/`, with tests registered in
+`physics/tests/run_all.py`. `tools/touched_tests.py` lists the tests a change touches; the whole suite runs only when
+asked. `tools/commit.py` refuses a run whose lab notes lack a section, and after a commit that changes the package it
+runs `tools/targets_watch.py`, so that a target the change reached is seen at once.
+"""
 held_by = ["src/python/physics/tests/test_procedure.py::test_every_run_has_its_lab_notes",
-           "src/python/physics/tests/test_procedure.py::test_a_run_folder_holds_no_script_without_its_reason"]
-runs_in = "run_all"
+           "src/python/physics/tests/test_procedure.py::test_a_run_folder_holds_no_script_without_its_reason",
+           "src/python/physics/tests/test_procedure.py::test_the_commit_tool_watches_the_targets_after_a_package_commit",
+           "src/python/physics/tests/test_procedure.py::test_every_test_module_is_run_by_run_all",
+           "src/python/physics/tests/test_touched.py::test_leaf_change_selects_direct_and_transitive_tests",
+           "src/python/physics/tests/test_touched.py::test_import_line_change_adds_test_sides"]
 tool = "tools/commit.py"
 
 [[rule]]
-number = "6"
-statement = "A commit carries no signature and no attribution trailer, whatever a tool suggests; its author is the author of CITATION.cff with the public address. A run is committed the moment its touched tests pass; it never waits for the papers, whose counts catch up in their own pass."
+number = 7
+private = 8
+short = "Changes reach main only by a reviewed pull request; a commit carries no signature."
+statement = "A change reaches main only by a reviewed pull request; a commit carries no signature and no attribution trailer, whatever a tool suggests, and its author is the author of CITATION.cff with the public address."
+text = """
+A run is committed the moment its touched tests pass; it does not wait for the papers. Commits are made with
+`tools/commit.py`, which refuses a signature line and takes the author from `CITATION.cff`.
+"""
 held_by = ["src/python/physics/tests/test_procedure.py::test_the_commit_tool_refuses_a_signature",
            "src/python/physics/tests/test_procedure.py::test_the_commit_tool_takes_the_authors_name_from_the_citation",
            "src/python/physics/tests/test_procedure.py::test_no_commit_on_this_branch_carries_a_signature"]
-runs_in = "run_all"
+discipline = "a review is a person's word, which no code hears; the pre-push hook (tools/hooks/pre-push) refuses every branch but main and release tags"
 tool = "tools/commit.py"
 
 [[rule]]
-number = "7a"
-statement = "A new firm rule goes into the one list the moment it is said, and into procedure/rules.toml with what holds it."
-held_by = "discipline"
-why = "a rule is said in talk, which no code hears"
-
-[[rule]]
-number = "7b"
-statement = "The public rules follow the firm list: the same numbers, in the same order, and the same four lines."
-held_by = ["src/python/physics/tests/test_procedure.py::test_the_rules_follow_the_private_list",
-           "src/python/physics/tests/test_procedure.py::test_the_four_lines_are_the_private_lists"]
-runs_in = "run_all"
-
-[[rule]]
-number = "8"
-statement = "We never work alone: when two pieces of work are ready, do both at once on disjoint files; physics runs go to subagents, site and mechanical batches to a second agent on its own branch, which is never left idle (its next batch is written the turn the last one is done); the coordinator reviews, commits and talks; never edit a working tree while a batch runs in it."
-held_by = "discipline"
-why = "who works where is decided in talk; a lock file a batch leaves in its working tree, refused by the tools, could hold the second half"
-
-[[rule]]
-number = "9"
-statement = "A side branch merges locally once its work is reviewed, good and merges cleanly; the owner is asked only when there is an issue. The working branch reaches main only by a pull request; never push and never deploy without the owner's word."
-held_by = "discipline"
-why = "the pre-push hook (tools/hooks/pre-push) refuses every branch but main and release tags; a push of main itself waits for a word no code can hear"
-
-[[rule]]
-number = "10"
-statement = "A number appears only as the output of a tested law, at the storey that first builds it or where it meets a measurement; formulas, not lists of values."
-held_by = ["src/python/physics/tests/test_numbers.py::test_no_new_bare_numbers",
-           "src/python/physics/tests/test_numbers.py::test_module_code_types_no_named_count"]
-runs_in = "run_all"
-
-[[rule]]
-number = "11"
-statement = "The map's internal words stay on the map and its history; public text says book section and all sections."
-held_by = ["tools/check_forbidden.py::main"]
-runs_in = "check.sh"
-
-[[rule]]
-number = "12"
-statement = "Menus, section lines and a page's place change only through the one table of docs/SITE-NAV.md and its check."
-held_by = ["tools/check_site_nav.py::check_site_nav"]
-runs_in = "check.sh"
-
-[[rule]]
-number = "13"
-statement = "Frame a run in the model's own terms (counts, possibilities, horizons, the modem; fields only as the far view of counts; a body never in two places); where no textbook law exists, the tests are the textbook."
-held_by = "discipline"
-why = "framing is read, not parsed; the site's list of old-framing words in tools/check_forbidden.py holds part of it on the pages"
-
-[[rule]]
-number = "14a"
-statement = "Every published or measured target is a test that states the target; one not reached is an expected failure, never a passing test that asserts the miss."
-held_by = ["src/python/physics/tests/test_targets.py::test_no_target_miss_is_written_as_a_pass",
-           "src/python/physics/tests/test_targets.py::test_no_miss_is_pinned_in_the_package"]
-runs_in = "run_all"
-
-[[rule]]
-number = "14b"
-statement = "A prediction that failed stays failed, in its test and its notes, and every brief says so."
-held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed"]
-runs_in = "run_all"
-tool = "tools/brief.py"
-
-[[rule]]
-number = "15a"
-statement = "One abstract, paper/abstract.tex, opens all four papers, with no markers in it."
-held_by = ["src/python/physics/tests/test_abstract.py::test_all_four_levels_open_with_it",
-           "src/python/physics/tests/test_abstract.py::test_no_marker_in_the_abstract"]
-runs_in = "run_all"
-
-[[rule]]
-number = "15b"
-statement = "The four papers share one outline; a new result enters the book first, then the shorter papers."
-held_by = "discipline"
-why = "the order of writing is not in the tree; a test that every claim of a shorter paper stands in the book could hold the second half"
-
-[[rule]]
-number = "16"
-statement = "All text comes from LaTeX: claims only in paper/*.tex, the site's own short words only in paper/site-words.tex; nothing else holds a copy. Working words of the project (its states, shapes and nicknames) show on public pages only through their public words."
+number = 8
+private = 9
+short = "One source of text: claims only in paper/*.tex, the method only in procedure/rules.toml; others link, never copy."
+statement = "Claims live only in paper/*.tex (title, abstract, papers) and the site's own short words only in paper/site-words.tex; the method lives only in procedure/rules.toml, from which METHOD.md and the method page are generated; nothing else holds a copy, and other documents link to them."
+text = """
+The project's working words show in public only as their public words. `tools/check_forbidden.py` guards privacy,
+attribution and the move to the present framing; a list is revised when a word blocks ordinary language, never written
+around. The public rules carry the method only, in the order of the working list they are taken from.
+"""
 held_by = ["src/python/physics/tests/test_one_text.py::test_no_copy_of_the_abstract_outside_latex",
            "src/python/physics/tests/test_one_text.py::test_no_copy_of_the_title_outside_latex",
            "src/python/physics/tests/test_one_text.py::test_side_words_do_not_retell_papers",
-           "src/python/physics/tests/test_one_text.py::test_no_free_prose_in_site_templates_and_builders"]
-runs_in = "run_all"
+           "src/python/physics/tests/test_one_text.py::test_no_free_prose_in_site_templates_and_builders",
+           "src/python/physics/tests/test_procedure.py::test_method_md_is_generated_from_the_rules",
+           "src/python/physics/tests/test_procedure.py::test_the_front_door_restates_no_rule",
+           "src/python/physics/tests/test_procedure.py::test_the_rules_follow_the_private_list",
+           "src/python/physics/tests/test_procedure.py::test_the_rules_carry_the_method_only",
+           "tools/check_forbidden.py::main"]
 
 [[rule]]
-number = "17"
-statement = "The forbidden lists guard privacy, attribution and the move to the new framing; revise a list when a word blocks ordinary language, never write around it."
-held_by = ["tools/check_forbidden.py::main"]
-runs_in = "check.sh"
+number = 9
+private = 10
+short = "The papers: one abstract and one outline, the book first; each symbol introduced at first use; status by mark."
+statement = "Note, letter, article and book open with one abstract and share one outline, and a new result enters the book first; every symbol and term is introduced at its first use with its name, its value and what it is; a claim's status is said only by its mark, which links to its record, its runs and its tests."
+text = """
+Each statement in the papers points to its Lean theorem or its test. Exact statements go to Lean 4: a named law counts
+as reached when the law, as a textbook states it, is a Lean theorem about the structure's own objects (`lake build`;
+the axioms only `propext`, `Classical.choice` and `Quot.sound`). Numerical statements stay in Python, with their
+tolerance written in the test. Every result is one record with a permanent address, `/claims/<ID>.html`. The papers
+are written as an outsider among friends, never judging physicists as a group.
+"""
+held_by = ["src/python/physics/tests/test_abstract.py::test_all_four_levels_open_with_it",
+           "src/python/physics/tests/test_abstract.py::test_no_marker_in_the_abstract",
+           "src/python/physics/tests/test_introductions.py::test_every_symbol_is_introduced_where_it_is_first_used",
+           "src/python/physics/tests/test_introductions.py::test_the_four_letters_stand_together_where_the_counting_begins",
+           "src/python/physics/tests/test_marks.py::test_no_standing_typed_in_parentheses",
+           "src/python/physics/tests/test_marks.py::test_every_mark_has_a_letter_and_a_record",
+           "src/python/physics/tests/test_marks.py::test_mark_links_open_their_records"]
+discipline = "the order of writing, the book first, is not in the tree; a test that every claim of a shorter paper stands in the book could hold it"
 
 [[rule]]
-number = "18a"
-statement = "After a commit that changes the package, the targets watch runs at once, so a reached target is seen."
-held_by = ["src/python/physics/tests/test_procedure.py::test_the_commit_tool_watches_the_targets_after_a_package_commit"]
-runs_in = "run_all"
-tool = "tools/commit.py"
+number = 10
+private = 11
+short = "Site navigation changes only through the one table of docs/SITE-NAV.md; every page reads in light and dark."
+statement = "Menus, section lines and a page's place change only through the one table of docs/SITE-NAV.md and its check; every page has a light and a dark theme."
+text = """
+The check compares every built page's menu and section line with the table.
+"""
+held_by = ["tools/check_site_nav.py::check_site_nav"]
+discipline = "the light and dark themes are kept by the one style sheet; no check reads both yet"
 
-[[rule]]
-number = "18b"
-statement = "Every commit goes through tools/commit.py."
-held_by = "discipline"
-why = "git commits without the tool too; a post-commit hook installed by tools/install_hooks.sh could run the watch for those"
 
-[[rule]]
-number = "19"
-statement = "In every paper each symbol and term is introduced at its first use, in reading order, with its name, its value and what it is."
-held_by = ["src/python/physics/tests/test_introductions.py::test_every_symbol_is_introduced_where_it_is_first_used",
-           "src/python/physics/tests/test_introductions.py::test_the_four_letters_stand_together_where_the_counting_begins"]
-runs_in = "run_all"
+[[part]]
+heading = "The code: a generator with the world as its test suite"
+body = """
+The method and the code grew together, and the code is now where the physics lives. The package `physics`
+(`src/python/physics`) generates everything: the numbers in the papers, the cheat sheets, the tables on this site. The
+measured world enters as tests: CODATA, the PDG, NIST and the IAEA tables are read by data modules, and a law holds
+where its test against them passes. Changing a setting in config and rerunning the tests shows at once which laws
+still hold and which break.
 
-[[rule]]
-number = "20a"
-statement = "Search the records first, twice with different words, before proposing or briefing a run; the brief carries that search."
-held_by = ["src/python/physics/tests/test_procedure.py::test_the_brief_carries_its_search"]
-runs_in = "run_all"
-tool = "tools/brief.py"
+**The package, by the sides of the modem.** `physics/sides.py` says which side each module stands on and what it may
+read; `test_sides` enforces it.
 
-[[rule]]
-number = "20b"
-statement = "What the search found is told to the owner before any prediction or brief, never left to the agent alone."
-held_by = "discipline"
-why = "telling happens in talk; the brief's search section is its written trace"
+| Side | Modules | What it holds |
+|---|---|---|
+| math | `e8`, `alphabet`, `units` | the diagrams, roots and lattices; the shares; the four axes and the constants as roots. Reads nothing of physics |
+| machine | `machine`, `particles` | E8 and its tick; the names of its roots (one set of particle labels) |
+| modem | `modem`, `stack` | E9: modulation and demodulation, the projection, the stack of frames |
+| spacetime | `spacetime` | the complement of E8 at E12, signature (3, 1) |
+| observer | `observer` | sees the modem's screen only |
+| universe | `universe` | holds a machine, its modem and its observers; the step loop |
+| application | `atoms`, `nuclei`, `molecules`, `light`, `quantum`, `thermo`, ... | physics computed on top; may read any side, no side reads it |
 
-[[rule]]
-number = "21"
-statement = "Guards and labels are tests too: with a topic's targets, write the quick tests that pass today and pin the code (conservation, round trips, the labels against measurement), so a later change that breaks them is caught; every rule of motion gets a CPT test, the debugger: where CPT breaks, a rule is wrong or put in."
-held_by = "discipline"
-why = "which guards a topic needs is decided with its targets; the tests themselves then hold the code"
+`config` (the settings and their prices) and `bus` (the frames that cross between the sides) belong to every side.
 
-[[rule]]
-number = "22a"
-statement = "Established physics is the target list: every established law and every measured table with error bars belongs in the tests as a target, with its source; a law is tested where it is born, its limits by the limit, a measured table by one test with a figure of merit, never its applications; expected failures fail fast; an idea of ours is tested through what established physics says about it, and goes into the tests the moment it is said."
-held_by = "discipline"
-why = "which law or table comes next is chosen in talk; the established list (registry/established.json) is where each is listed before it is tested"
+**The world as data.** `physics/data/`: `codata.py`, `codata_transitions.py`, `pdg.py`, `nist.py`, `iaea.py`,
+`planck.py`, `gwtc.py`, `gpb.py`, one module a source; the tables themselves and the scripts that fetched them are in
+`registry/data/`.
 
-[[rule]]
-number = "22b"
-statement = "A reading is not a put-in: a reading (light as a polarisation riding on a move, energy as frequency) goes into the package as code and is tested against the textbook laws it must meet, stated as targets (E = h nu, two transverse polarisations); only a free number or a hidden choice is a put-in. A label is a reading too: names live in one place, tested against measurement, and every module reads them from there."
-held_by = "discipline"
-why = "what is a reading and what is a free number is decided when a run is briefed; the tests then hold each reading against the laws"
+**Laws as tests.** `physics/tests/` mirrors the package. `tests/laws/` holds the named laws and the established results
+as tests, one per result, each docstring carrying the result's source and statement; what is not yet tested is listed
+with its reason in `tests/NOT_TESTED.md`. The comparison lists (`particles/pdg_views.py` and its siblings) are read by
+both the tests and this site, so a number on a page is the number a test checked.
 
-[[rule]]
-number = "22c"
-statement = "Structure is found, never added: when a target needs more than the package has, look for the structure already in the mathematics (E8, E9's bracket and levels, the tick's clocks, the screen) that supplies it, and use it."
-held_by = "discipline"
-why = "where to look is decided when a run is briefed; the tests then hold what was found"
+**Proofs.** Lean 4 in `src/lean/`: `Physics` (the structure's own objects), `Reached` (named laws, each stated where
+the objects of `Physics` meet it), `Laws` (textbook statements as targets), `Mixed`, and `Contrib` (outside
+contributions awaiting review).
+
+**The record.** `registry/` holds one record per result (`results/*.jsonl`), the established results
+(`established.json`) and the book's sections (`headlines.json`); `sims/runNNNN/lab_notes.md` says for each run what was
+searched, predicted and found. `sheets/` holds the generated cheat sheets, `tools/` the site and the checks.
+
+**Where to start reading.** `physics/machine_sheet.py` builds the storeys E0 to E16 concept by concept, each from the
+functions that compute it; `physics/universe.py` runs a world end to end; `physics/tests/laws/test_established.py`
+is the list of what is claimed against the literature.
+
+Run one module's tests:
+
+```
+cd src/python && python -m physics.tests.particles.test_pdg_views
+```
+"""

@@ -352,7 +352,7 @@ def _method_summary_lines(root: str, limit: int = 4) -> list[tuple[str, str]]:
     txt = open(mp, encoding="utf-8").read()
     out: list[tuple[str, str]] = []
     for m in re.finditer(r"^##\s+([^\n]+)\n+(.*?)(?=^##\s|\Z)", txt, re.M | re.S):
-        heading = m.group(1).strip()
+        heading = re.sub(r"^\d+\.\s+", "", m.group(1).strip())     # a rule's number: the list numbers it
         if heading.lower().startswith("the code"):
             continue
         body_lines = []

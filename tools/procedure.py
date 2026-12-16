@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""procedure: the firm rules of the method as data (procedure/rules.toml), and the readings the tools share.
+"""procedure: the method's one source (procedure/rules.toml) as data, its renderings, and the readings the tools share.
 
-    rules()               the rules, in order: number, statement, held_by, and why (discipline) or runs_in (code)
+    rules()               the rules, in order: number, private, short, statement, text, held_by, discipline, tool
     four_lines()          the four lines every brief opens with, verbatim (with their heading line)
     failed_prediction()   the line every brief carries on a prediction that failed
+    render_short()        the four lines and each rule's short line: what a session or a brief loads
+    render_method()       METHOD.md: the four lines, then each rule with its paragraph and what holds it
     lab_notes_missing(t)  the sections a run's lab notes lack: searched first, predictions (before results), results, slips
     private_firm_count()  how many firm rules the private list holds, or None when it is not on this machine
+    private_rule_numbers() the private list's rule numbers, in order, or None
     private_four_lines()  the private list's four lines, or None
 
 The private list and the private registry are found by a local file outside the repository,
@@ -14,6 +17,8 @@ PROCEDURE_MD and REGISTRY_TREE; without them the checks that need them are skipp
 repository's scripts/.
 
     python tools/procedure.py             print the rules and what holds each
+    python tools/procedure.py --short     print the four lines and the short lines (at most 25 lines)
+    python tools/procedure.py --method    write METHOD.md from procedure/rules.toml (--check: exit 1 if it differs)
     python tools/procedure.py --lab-notes check the lab notes of every run from 2700 (exit 1 on a gap)
 """
 from __future__ import annotations
@@ -27,6 +32,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "procedure" / "rules.toml"
+METHOD = ROOT / "METHOD.md"
+REPO_URL = "https://github.com/modemuser/physics/blob/main"
+METHOD_HEADER = "<!-- generated from procedure/rules.toml by tools/procedure.py --method; do not edit -->"
 FIRST_CHECKED_RUN = 2700
 
 # a lab-notes section is a heading (any level) whose words carry these
@@ -49,6 +57,57 @@ def four_lines() -> str:
 
 def failed_prediction() -> str:
     return str(data()["failed_prediction"]).strip()
+
+
+def held_by(rule: dict[str, Any]) -> list[str]:
+    h = rule.get("held_by")
+    return [h] if isinstance(h, str) else [str(x) for x in h or []]
+
+
+def render_short() -> str:
+    """The four lines and one short line a rule, with the pointer to the detail: the form a session or a brief loads."""
+    lines = [four_lines(), ""]
+    lines += [f"{r['number']}. {r['short']}" for r in rules()]
+    lines += ["", f"{failed_prediction()} Detail: METHOD.md#rule-<n>."]
+    return "\n".join(lines) + "\n"
+
+
+def _check_link(check: str) -> str:
+    path, fn = check.split("::")
+    return f"[`{Path(path).name}`: `{fn}`]({REPO_URL}/{path})"
+
+
+def _held_paragraph(checks: list[str], discipline: str = "", tool: str = "") -> str:
+    out = []
+    if checks:
+        out.append("Held by " + ", ".join(_check_link(c) for c in checks) + ".")
+    if tool:
+        out.append(f"Tool: [`{tool}`]({REPO_URL}/{tool}).")
+    if discipline:
+        out.append(f"Not yet held by code: {discipline}.")
+    return "*" + " ".join(out) + "*" if out else ""
+
+
+def render_method() -> str:
+    """METHOD.md, whole: the title, the generated header, the preface, the four lines with the failed-prediction line,
+    then each rule (an anchor rule-n, its short line as the heading, its statement, its paragraph, what holds it), then
+    the parts (the code)."""
+    d = data()
+    para = lambda s: " ".join(str(s).split())                       # noqa: E731
+    out = ["# Method", "", METHOD_HEADER, "", para(d["preface"]), "", "## Test-driven physics", "",
+           para(d["four_lines_lead"]), ""]
+    for line in four_lines().splitlines():
+        if line.strip():
+            out += [line.strip(), ""]
+    out += [failed_prediction(), "",
+            _held_paragraph([str(c) for c in d.get("four_lines_held_by", [])], tool=str(d.get("four_lines_tool", ""))), ""]
+    for r in rules():
+        n = r["number"]
+        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {str(r['short']).rstrip('.')}", "", para(r["statement"]), "",
+                para(r["text"]), "", _held_paragraph(held_by(r), str(r.get("discipline", "")), str(r.get("tool", ""))), ""]
+    for part in d.get("part", []):
+        out += [f"## {part['heading']}", "", str(part["body"]).strip(), ""]
+    return "\n".join(out).rstrip() + "\n"
 
 
 def lab_notes_missing(text: str) -> list[str]:
@@ -100,6 +159,15 @@ def private_firm_count() -> int | None:
     return None if text is None else len(re.findall(r"(?m)^\d+\. ", _firm_section(text)))
 
 
+def private_rule_numbers() -> list[int] | None:
+    """The numbers of the private list's firm rules, in order (the numbered lines of its firm section)."""
+    text = _private_text()
+    if text is None:
+        return None
+    m = re.search(r"(?ms)^## Firm rules.*?(?=^## |\Z)", text[text.find("## Firm rules"):] if "## Firm rules" in text else "")
+    return [int(x) for x in re.findall(r"(?m)^(\d+)\. ", m.group(0) if m else "")]
+
+
 def private_four_lines() -> list[str] | None:
     """The four numbered bold lines of the private list's firm rules, each joined across its wrapped lines."""
     text = _private_text()
@@ -120,11 +188,6 @@ def private_four_lines() -> list[str] | None:
     return out
 
 
-def held_by(rule: dict[str, Any]) -> list[str]:
-    h = rule.get("held_by")
-    return [h] if isinstance(h, str) else [str(x) for x in h or []]
-
-
 def main(argv: list[str]) -> int:
     if "--lab-notes" in argv:
         bad = 0
@@ -139,10 +202,24 @@ def main(argv: list[str]) -> int:
                 print(f"{run.name}: lacks {', '.join(lack)}")
         print(f"lab notes: {bad} run(s) with a gap")
         return 1 if bad else 0
+    if "--short" in argv:
+        print(render_short(), end="")
+        return 0
+    if "--method" in argv:
+        text = render_method()
+        if "--check" in argv:
+            same = METHOD.is_file() and METHOD.read_text() == text
+            print("METHOD.md is " + ("current" if same else "stale: run python tools/procedure.py --method"))
+            return 0 if same else 1
+        METHOD.write_text(text)
+        print(f"wrote METHOD.md ({len(text.splitlines())} lines) from procedure/rules.toml")
+        return 0
     for r in rules():
-        h = held_by(r)
-        where = f"discipline ({r.get('why', '')})" if h == ["discipline"] else f"{', '.join(h)} [{r.get('runs_in')}]"
-        print(f"{r['number']:>4}  {r['statement']}\n      held by: {where}")
+        print(f"{r['number']:>4}  (private {r['private']})  {r['short']}")
+        for c in held_by(r):
+            print(f"      held by: {c}")
+        if r.get("discipline"):
+            print(f"      not yet by code: {r['discipline']}")
     return 0
 
 

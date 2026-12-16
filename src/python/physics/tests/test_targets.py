@@ -972,12 +972,16 @@ def test_no_miss_is_pinned_in_the_package() -> None:
 
 
 def test_the_method_is_named_everywhere() -> None:
-    """The method's name stands in every document of the method: METHOD, CONTRIBUTING, README, AGENTS."""
+    """The method's name stands in every front-door document, and its rules in one: METHOD.md (generated from
+    procedure/rules.toml) states the method and its expected failures; README, CONTRIBUTING and AGENTS name it and
+    link to METHOD.md (16 Dec: one source; test_procedure checks they restate no rule)."""
     root = HERE.parents[3]
-    for name in ("METHOD.md", "CONTRIBUTING.md", "README.md", "AGENTS.md"):
+    method = (root / "METHOD.md").read_text().lower()
+    assert "test-driven physics" in method and "expected failure" in method, "METHOD.md"
+    for name in ("CONTRIBUTING.md", "README.md", "AGENTS.md"):
         text = (root / name).read_text()
         assert "test-driven physics" in text.lower(), name
-        assert "expected failure" in text.lower(), name
+        assert "](METHOD.md" in text, name
 
 
 def test_every_target_is_watched() -> None:

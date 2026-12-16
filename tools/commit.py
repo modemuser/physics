@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""commit: make a commit the way the method's rules say (rules 5b, 6 and 18a of procedure/rules.toml).
+"""commit: make a commit the way the method's rules say (rules 6 and 7 of procedure/rules.toml).
 
     python tools/commit.py "message" [paths...]     add the paths (if given) and commit them, or commit what is staged
     python tools/commit.py --dry-run "message" [paths...]
 
-  * the author and committer are the author of CITATION.cff with the public address (rule 6);
-  * a message with an attribution trailer or a generated-with line is refused, and so is an empty one (rule 6);
+  * the author and committer are the author of CITATION.cff with the public address (rule 7);
+  * a message with an attribution trailer or a generated-with line is refused, and so is an empty one (rule 7);
   * a run folder from 2700 in the commit must have its lab notes' sections: searched first, predictions before
-    results, results, slips (rule 5b; tools/procedure.py reads them);
+    results, results, slips (rule 6; tools/procedure.py reads them);
   * after a commit that touches src/python/physics, tools/targets_watch.py --fast runs and its last line is printed;
-    a REACHED or an ERROR is shown loudly and the exit code is 1 (rule 18a).
+    a REACHED or an ERROR is shown loudly and the exit code is 1 (rule 6).
 Nothing is pushed.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ SIGNATURE = re.compile(r"(?im)^\s*co-auth" + r"ored-by\s*:|^\W*generated with\b|
 
 
 def refusals(message: str) -> list[str]:
-    """Why a commit message is refused: empty, or carrying a signature (rule 6). An empty list lets it through."""
+    """Why a commit message is refused: empty, or carrying a signature (rule 7). An empty list lets it through."""
     if not message.strip():
         return ["an empty message"]
     return [f"a signature: {m.group(0).strip()!r}" for m in SIGNATURE.finditer(message)]
@@ -108,7 +108,7 @@ def main(argv: list[str]) -> int:
         return 2
     gaps = lab_notes_gaps(staged)
     if gaps:
-        print("commit: refused, lab notes incomplete (rule 5b): " + "; ".join(gaps))
+        print("commit: refused, lab notes incomplete (rule 6): " + "; ".join(gaps))
         return 2
     name, email = author()
     if dry:
@@ -128,7 +128,7 @@ def main(argv: list[str]) -> int:
         return 0
     touched = touched_tests.touched_for_commit("HEAD", root=ROOT)
     print(f"commit: touched tests ({len(touched)}): {', '.join(touched) if touched else 'none'}")
-    print("commit: the package changed; running the targets watch (rule 18a) ...", flush=True)
+    print("commit: the package changed; running the targets watch (rule 6) ...", flush=True)
     watch = subprocess.run(watch_command(), cwd=ROOT, capture_output=True, text=True)
     lines = [x for x in (watch.stdout + watch.stderr).splitlines() if x.strip()]
     last = lines[-1] if lines else "(the watch printed nothing)"

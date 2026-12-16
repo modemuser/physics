@@ -1,18 +1,25 @@
 """The procedure as code: the firm rules of the method, each held by a check or named as discipline.
 
-The rules are data, in one public source, procedure/rules.toml: each rule has its number (the numbering of the firm
-list the method keeps; a rule held by two different checks is split, 18a and 18b), a one-line statement, and what
-holds it: the tests or tools that enforce it (path::function, each run by physics.tests.run_all or tools/check.sh), or
-"discipline" with the reason no code holds it yet. Three tools hold the steps that were remembered and then forgotten:
+The rules are data, in the method's one public source, procedure/rules.toml (16 Dec): each rule has its public number,
+the number of the private firm rule it carries (the public list is the private one filtered to the method, in the same
+order), a short line (at most 120 characters: what a session or a brief loads), a one-line statement, a paragraph, and
+what holds it: the tests or tools that enforce it (path::function, each run by physics.tests.run_all or tools/check.sh),
+and, for what no code holds yet, "discipline" with the reason. METHOD.md is generated from it (tools/procedure.py
+--method); README, CONTRIBUTING and AGENTS link to it and restate no rule. Three tools hold the steps that were remembered and then forgotten:
 tools/commit.py (commits: no signature, the author of CITATION.cff, the targets watch after a package commit),
 tools/brief.py (briefs: the four lines first, the search done and shown, the firm rules, a failed prediction kept), and
 the lab notes of every run (searched first, predictions, results, slips), read by tools/procedure.py.
 
-    test_every_rule_has_a_statement_and_what_holds_it   a statement and held_by; discipline carries its reason
+    test_every_rule_has_a_statement_and_what_holds_it   short, statement, paragraph; held_by or discipline with its reason
+    test_the_short_lines_are_short                      each short at most 120 characters; --short at most 25 lines
     test_every_check_named_exists                       each path::function names a file and a function in it
-    test_every_check_runs_in_run_all_or_check_sh        and runs where the rule says: run_all's modules or check.sh
-    test_the_rules_follow_the_private_list              numbered 1, 2, ... in order; as many as the private list
+    test_every_check_runs_in_run_all_or_check_sh        and runs in run_all's modules or in check.sh
+    test_the_rules_follow_the_private_list              numbered 1, 2, ...; each carries a private rule, in order;
+                                                        every private rule carried or named private_only with a reason
+    test_the_rules_carry_the_method_only                no private working words (the owner, the agents' queue, ...)
     test_the_four_lines_are_the_private_lists           the four lines, word for word, as the private list has them
+    test_method_md_is_generated_from_the_rules          METHOD.md is tools/procedure.py's render, its header says so
+    test_the_front_door_restates_no_rule                README, CONTRIBUTING, AGENTS: no 12 words of a rule; a link
     test_the_commit_tool_refuses_a_signature            an attribution trailer or a generated-with line is refused
     test_the_commit_tool_takes_the_authors_name_from_the_citation
     test_the_commit_tool_watches_the_targets_after_a_package_commit
@@ -88,17 +95,33 @@ def test_every_rule_has_a_statement_and_what_holds_it() -> None:
     rules = _rules()
     assert rules, "procedure/rules.toml holds no rule"
     for r in rules:
-        n = str(r.get("number", ""))
-        assert re.fullmatch(r"\d+[a-z]?", n), f"rule number {n!r}"
-        st = str(r.get("statement", "")).strip()
-        assert st and "\n" not in st, f"rule {n}: one line of statement"
+        n = r.get("number")
+        assert isinstance(n, int) and n > 0, f"rule number {n!r}"
+        assert isinstance(r.get("private"), int), f"rule {n}: the private rule it carries"
+        for field in ("short", "statement"):
+            st = str(r.get(field, "")).strip()
+            assert st and "\n" not in st, f"rule {n}: one line of {field}"
+        assert str(r.get("text", "")).strip(), f"rule {n}: no paragraph"
         held = _held(r)
-        assert held, f"rule {n}: no held_by"
-        if held == ["discipline"]:
-            assert str(r.get("why", "")).strip(), f"rule {n}: discipline must say why no code holds it yet"
-        else:
-            assert "discipline" not in held, f"rule {n}: held by code or by discipline, not both"
-            assert all("::" in c for c in held), f"rule {n}: held_by is path::function"
+        assert held or str(r.get("discipline", "")).strip(), f"rule {n}: neither held_by nor discipline"
+        assert "discipline" not in held, f"rule {n}: discipline is its own field, with its reason"
+        assert all("::" in c for c in held), f"rule {n}: held_by is path::function"
+
+
+SHORT_MAX = 120          # characters of a rule's short line (16 Dec: what every session and brief loads is short)
+SHORT_LINES_MAX = 25     # lines of tools/procedure.py --short: the four lines and the shorts
+
+
+def test_the_short_lines_are_short() -> None:
+    long = [(r["number"], len(str(r["short"]))) for r in _rules() if len(str(r.get("short", ""))) > SHORT_MAX]
+    assert long == [], f"shorts over {SHORT_MAX} characters: {long}"
+    out = str(_fn(_procedure(), "render_short")())
+    lines = out.strip().splitlines()
+    assert len(lines) <= SHORT_LINES_MAX, f"--short is {len(lines)} lines"
+    four = cast(str, _fn(_procedure(), "four_lines")()).strip()
+    assert out.startswith(four), "--short opens with the four lines"
+    for r in _rules():
+        assert str(r["short"]) in out and str(r["statement"]) not in out, r["number"]
 
 
 def test_every_check_named_exists() -> None:
@@ -143,34 +166,43 @@ def test_every_check_runs_in_run_all_or_check_sh() -> None:
     wrong: list[str] = []
     for r in _rules():
         for c in _held(r):
-            if c == "discipline":
-                continue
             path = c.split("::")[0]
-            where = r.get("runs_in")
             if path.startswith("src/python/physics/tests/"):
-                ok, said = path in run_all, "run_all"
+                ok = path in run_all
             else:
-                ok, said = re.search(rf"(?m)^[^#\n]*\b{re.escape(path)}\b", check_sh) is not None, "check.sh"
+                ok = re.search(rf"(?m)^[^#\n]*\b{re.escape(path)}\b", check_sh) is not None
             if not ok:
                 wrong.append(f"rule {r['number']}: {path} runs in neither run_all nor tools/check.sh")
-            elif where != said:
-                wrong.append(f"rule {r['number']}: runs_in says {where!r}, the check runs in {said}")
     assert wrong == [], wrong
 
 
 def test_the_rules_follow_the_private_list() -> str | None:
-    numbers = [str(r["number"]) for r in _rules()]
-    bases = [int(re.sub(r"[a-z]$", "", n)) for n in numbers]
-    assert sorted(set(bases)) == list(range(1, max(bases) + 1)), f"a number is missing: {numbers}"
-    assert numbers == sorted(numbers, key=lambda n: (int(re.sub(r"[a-z]$", "", n)), n)), f"out of order: {numbers}"
-    for b in set(bases):
-        split = [n for n in numbers if int(re.sub(r"[a-z]$", "", n)) == b]
-        assert split == [str(b)] or split == [f"{b}{chr(ord('a') + i)}" for i in range(len(split))], split
-    count = cast(Callable[[], "int | None"], _fn(_procedure(), "private_firm_count"))()
-    if count is None:
+    rules = _rules()
+    numbers = [int(r["number"]) for r in rules]
+    assert numbers == list(range(1, len(numbers) + 1)), f"numbered 1, 2, ...: {numbers}"
+    carried = [int(r["private"]) for r in rules]
+    assert carried == sorted(set(carried)), f"each carries one private rule, in order: {carried}"
+    only = {int(k): str(v) for k, v in cast(dict[str, Any], _fn(_procedure(), "data")().get("private_only", {})).items()}
+    assert all(v.strip() for v in only.values()), "a private-only rule says why it stays private"
+    assert not set(only) & set(carried), f"carried and private-only: {set(only) & set(carried)}"
+    private = cast(Callable[[], "list[int] | None"], _fn(_procedure(), "private_rule_numbers"))()
+    if private is None:
         return "skip"                                # the private list is not on this machine
-    # the public rules are the private list filtered to the method (no more rules than it has; 16 Dec)
-    assert count > 0, "the private list has no firm rules"
+    assert private == list(range(1, len(private) + 1)), private
+    assert sorted(set(carried) | set(only)) == private, (
+        f"every private rule is carried or private-only: carried {carried}, private-only {sorted(only)}, private {private}")
+
+
+PRIVATE_WORDS = (r"\bTom\b", r"\bGemini\b", r"\bsubagents?\b", r"\bQUEUE\b", r"physics-atom", r"physics-cloud",
+                 r"\bswap\b", r"progress messages?", r"\bvm_stat\b", r"\bchat\b", r"theme B")
+
+
+def test_the_rules_carry_the_method_only() -> None:
+    """The public rules carry the method only: how the work is organised among its agents, the machine's memory and
+    the owner's chat stay in the private list."""
+    text = RULES.read_text()
+    hits = [w for w in PRIVATE_WORDS if re.search(w, text)]
+    assert hits == [], f"private working words in procedure/rules.toml: {hits}"
 
 
 def test_the_four_lines_are_the_private_lists() -> str | None:
@@ -186,7 +218,48 @@ def test_the_four_lines_are_the_private_lists() -> str | None:
     assert [norm(x) for x in lines[1:]] == [norm(x) for x in theirs], (lines[1:], theirs)
 
 
-# -- commits (rules 6 and 18) -------------------------------------------------------------------------------------
+METHOD_HEADER = "generated from procedure/rules.toml by tools/procedure.py --method; do not edit"
+FRONT_DOOR = ("README.md", "CONTRIBUTING.md", "AGENTS.md")
+RESTATE_WORDS = 12       # a run of this many words of a rule, found in a front-door file, is a restatement
+
+
+def test_method_md_is_generated_from_the_rules() -> None:
+    method = (ROOT / "METHOD.md").read_text()
+    assert METHOD_HEADER in "\n".join(method.splitlines()[:3]), "METHOD.md's header does not say it is generated"
+    assert method == str(_fn(_procedure(), "render_method")()), "METHOD.md is not tools/procedure.py --method's output"
+    for r in _rules():
+        assert f'id="rule-{r["number"]}"' in method, f"no anchor rule-{r['number']}"
+
+
+def _words(text: str) -> list[str]:
+    text = re.sub(r"\]\([^)]*\)", "] ", text)                 # a link's address is not words
+    return re.findall(r"[a-z0-9]+", text.replace("`", "").replace("*", "").lower())
+
+
+def test_the_front_door_restates_no_rule() -> None:
+    """README, CONTRIBUTING and AGENTS restate no rule: no run of twelve words of any rule (its short line, statement
+    or paragraph), of the four lines or of the failed-prediction line stands in them; each links to METHOD.md."""
+    d = cast(dict[str, Any], _fn(_procedure(), "data")())
+    sources = [str(d["four_lines"]), str(d["failed_prediction"])]
+    for r in _rules():
+        sources += [str(r["short"]), str(r["statement"]), str(r["text"])]
+    shingles: dict[tuple[str, ...], str] = {}
+    for s in sources:
+        w = _words(s)
+        for i in range(len(w) - RESTATE_WORDS + 1):
+            shingles.setdefault(tuple(w[i:i + RESTATE_WORDS]), s[:50])
+    found: list[str] = []
+    for name in FRONT_DOOR:
+        text = (ROOT / name).read_text()
+        assert "](METHOD.md" in text, f"{name} does not link to METHOD.md"
+        w = _words(text)
+        hit = {shingles[tuple(w[i:i + RESTATE_WORDS])] for i in range(len(w) - RESTATE_WORDS + 1)
+               if tuple(w[i:i + RESTATE_WORDS]) in shingles}
+        found += [f"{name}: {h!r}" for h in sorted(hit)]
+    assert found == [], found
+
+
+# -- commits (rules 6 and 7) -------------------------------------------------------------------------------------
 
 def test_the_commit_tool_refuses_a_signature() -> None:
     commit = _load("commit")
@@ -251,7 +324,7 @@ def test_no_commit_on_this_branch_carries_a_signature() -> str | None:
     assert signed == [], f"commits carrying a signature: {signed}"
 
 
-# -- briefs (rules 5, 14, 20 and the four lines) --------------------------------------------------------------------
+# -- briefs (rules 1, 2 and the four lines) --------------------------------------------------------------------
 
 WORDS = (("dark", "sphere"), ("spinning", "charge"))
 
@@ -285,7 +358,9 @@ def test_the_brief_lists_the_rules_and_keeps_failed_predictions_failed() -> None
     assert line.startswith("A prediction that failed stays failed, in its test and its notes:")
     assert line in text
     for r in _rules():
-        assert str(r["statement"]).strip() in text, f"rule {r['number']} not in the brief"
+        assert str(r["short"]).strip() in text, f"rule {r['number']}'s short line not in the brief"
+        assert str(r["statement"]).strip() not in text, f"rule {r['number']}: the brief carries the short line only"
+    assert "METHOD.md#rule-" in text, "the brief does not point to the rules' detail"
     assert text.rstrip().endswith("Do the task.")
 
 
@@ -318,7 +393,7 @@ def test_the_brief_search_ranks_all_words_and_newest_first() -> None:
     assert matched == sorted(matched, reverse=True), list(zip(pairs, matched))
 
 
-# -- runs (rule 5: lab notes) ---------------------------------------------------------------------------------------
+# -- runs (rule 6: lab notes) ---------------------------------------------------------------------------------------
 
 def test_the_lab_notes_reading_on_examples() -> None:
     missing = _fn(_procedure(), "lab_notes_missing")
@@ -373,7 +448,7 @@ def test_a_run_folder_holds_no_script_without_its_reason() -> None:
 
 
 def test_every_test_module_is_run_by_run_all() -> None:
-    """Rule 1's full suite (tests/run_all.py) runs every test module of the package: a module it does not import is a
+    """Rule 6's full suite (tests/run_all.py) runs every test module of the package: a module it does not import is a
     set of targets nobody runs (16 Dec: sixteen were missing, among them the day's CPT tests)."""
     import ast
     here = Path(__file__).resolve().parent

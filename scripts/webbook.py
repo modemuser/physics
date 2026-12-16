@@ -199,6 +199,8 @@ def build(tex_name, out_name, page, title):
     md_title = ''
     if md:
         md_title, tex = _prep_markdown(raw_src)
+        if page == 'method':   # the rules carry their own numbers (procedure/rules.toml): the page adds none
+            tex = re.sub(r'(?m)^(#{1,6} .*?)\s*$', r'\1 {.unnumbered}', tex)
     else:
         tex = pre(raw_src)
     d = tempfile.mkdtemp()
@@ -385,11 +387,12 @@ def _replace_outside_links(html_text: str, repls: tuple[tuple[str, str], ...]) -
 
 def link_method_checks(html_text: str) -> str:
     """Wrap the code section in <section id='code'> and link checks and code paths to their GitHub sources."""
-    code_hdr = '<h2 class="section" id="the-code-a-generator-with-the-world-as-its-test-suite">'
-    next_hdr = '<h2 class="section" id="four-lengths-of-text">'
-    c_start = html_text.find(code_hdr)
+    code_id = html_text.find(' id="the-code-a-generator-with-the-world-as-its-test-suite">')
+    c_start = html_text.rfind('<h2', 0, code_id) if code_id >= 0 else -1
+    next_hdr = ' id="four-lengths-of-text">'
     if c_start >= 0:
         c_end = html_text.find(next_hdr, c_start)
+        c_end = html_text.rfind('<h2', c_start, c_end) if c_end >= 0 else -1
         if c_end < 0:
             c_end = html_text.find('<p class="livecap">', c_start)
         if c_end > c_start:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""brief: write a brief for an agent the way the method's rules say (the four lines; rules 5, 14b and 20a of
-procedure/rules.toml).
+"""brief: write a brief for an agent the way the method's rules say (the four lines; rules 1 and 2 of
+procedure/rules.toml, the method's one source).
 
     python tools/brief.py --topic "the dark sphere" --words "dark sphere" --words "horizon echo" --task task.md
     python tools/brief.py ... --task -          # the task from standard input
@@ -10,7 +10,7 @@ The brief, in this order:
   2. "Search done": the records searched twice or more with different words, by registry.py find and seen.py, run
      here and shown (the best hits of each); it says which registry it searched: the private tree named by
      REGISTRY_TREE or <home>/.config/physics/procedure.toml (tools/procedure.py), else this repository's scripts/;
-  3. the firm rules' one-liners from procedure/rules.toml;
+  3. the rules' short lines from procedure/rules.toml, with the pointer to each one's detail (METHOD.md#rule-n);
   4. the line on a failed prediction;
   5. the task.
 """
@@ -74,7 +74,8 @@ def build(topic: str, word_sets: list[list[str]], task: str) -> str:
     distinct = {tuple(w) for w in word_sets if w}
     if len(distinct) < 2:
         raise SystemExit("brief: search twice, with different words (two --words)")
-    rules = "\n".join(f"{r['number']}. {r['statement']}" for r in procedure.rules())
+    rules = "\n".join(f"{r['number']}. {r['short']}" for r in procedure.rules())
+    rules += "\n\nDetail of rule n: METHOD.md#rule-n (generated from procedure/rules.toml)."
     parts = [procedure.four_lines(), "", f"Topic: {topic}", "", search_section(word_sets),
              "## The firm rules", "", rules, "", procedure.failed_prediction(), "", "## Task", "", task.strip()]
     return "\n".join(parts) + "\n"

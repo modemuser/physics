@@ -38,14 +38,14 @@ import itertools
 import math
 from fractions import Fraction
 from functools import lru_cache
-from typing import Callable
+from typing import Callable, NamedTuple
 
 import numpy as np
 import scipy.sparse as sp
 from scipy.linalg import expm, logm
 
 from physics import alphabet, config
-from physics.cache import disk_cache
+from physics.cache import disk_cache, freeze
 
 BORROWED_LAWS: tuple[str, ...] = ("law_coulomb_1_over_r", "law_pauli_antisymmetry")
 
@@ -79,7 +79,7 @@ def _generators() -> tuple[tuple[np.ndarray, ...], np.ndarray, float]:
     A = tuple((_generator(h * e[a], 0.0) - _generator(-h * e[a], 0.0)) / (2 * h) for a in range(3))
     B = (_generator(np.zeros(3), h) - _generator(np.zeros(3), -h)) / (2 * h)
     c = math.sqrt(float(np.linalg.eigvalsh(A[0] @ A[0]).max()))
-    return A, B, c
+    return freeze((A, B, c))
 
 
 def dirac_generators() -> tuple[list[np.ndarray], np.ndarray, float]:
@@ -103,7 +103,7 @@ def _rest() -> np.ndarray:
     """u_0: the two rest spinors, B = +1."""
     _, B, _ = _generators()
     e, v = np.linalg.eigh((B + B.conj().T) / 2)
-    return v[:, e > 0]
+    return freeze(v[:, e > 0])
 
 
 def rest_spin() -> list[np.ndarray]:
@@ -146,7 +146,6 @@ def _fw_at(eps: float) -> dict[str, float]:
             "kinetic": -(e2 / (math.sqrt(m * m + e2) + m) - c * c * p2 / (2 * m)) * m ** 3 / (c ** 4 * p2 * p2)}
 
 
-@lru_cache(maxsize=None)
 def foldy_wouthuysen() -> dict[str, float]:
     """{darwin d, spin_orbit s, kinetic k} of the reduction, from the package's Dirac (Richardson in eps: the O(eps^2)
     remainder taken out between eps and eps/2)."""
@@ -195,8 +194,18 @@ def alpha4_coefficient(level: Callable[[float], float]) -> float:
 
 # ------------------------------------------------------------------------------------------------ a subshell's modes
 
+class ModeOperators(NamedTuple):
+    ls: sp.csr_matrix
+    lx: sp.csr_matrix
+    ly: sp.csr_matrix
+    lz: sp.csr_matrix
+    sx: sp.csr_matrix
+    sy: sp.csr_matrix
+    sz: sp.csr_matrix
+
+
 @lru_cache(maxsize=None)
-def _mode_operators(l: int) -> dict[str, sp.csr_matrix]:
+def _mode_operators(l: int) -> ModeOperators:
     """On the subshell's modes (as atoms.many_electron): sum_i l_i.s_i, and L, S, J as components."""
     from physics.atoms import many_electron
     from physics.quantum import fermions
@@ -222,15 +231,14 @@ def _mode_operators(l: int) -> dict[str, sp.csr_matrix]:
         a = math.sqrt(l * (l + 1) - m * (m + 1))                          # <m+1| l_+ |m>
         ls = ls + 0.5 * a * (dag[m + 1 + l][DOWN] @ c[m + l][UP])         # l_+ s_-: m -> m+1, up -> down
         ls = ls + 0.5 * a * (dag[m + l][UP] @ c[m + 1 + l][DOWN])         # l_- s_+: m+1 -> m, down -> up
-    return {"ls": sp.csr_matrix(ls), "lx": lx, "ly": ly, "lz": sp.csr_matrix(lz),
-            "sx": sx, "sy": sy, "sz": sz}
+    return ModeOperators(sp.csr_matrix(ls), sp.csr_matrix(lx), sp.csr_matrix(ly), sp.csr_matrix(lz), sx, sy, sz)
 
 
 def _on_states(l: int, k: int) -> tuple[np.ndarray, dict[str, np.ndarray]]:
     from physics.atoms import many_electron
     B = many_electron._states(l, k)
     ops = _mode_operators(l)
-    return B, {key: B.conj().T @ (op @ B) for key, op in ops.items()}
+    return B, {key: B.conj().T @ (op @ B) for key, op in ops._asdict().items()}
 
 
 def subshell_operators(l: int, k: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:

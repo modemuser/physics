@@ -66,7 +66,7 @@ def closures(z_max: int) -> list[int]:
 # ------------------------------------------------------------------------------------------------ terms
 
 @lru_cache(maxsize=None)
-def _operators(l: int) -> tuple[list[list[sp.csr_matrix]], sp.csr_matrix, sp.csr_matrix, sp.csr_matrix]:
+def _operators(l: int) -> tuple[tuple[tuple[sp.csr_matrix, ...], ...], sp.csr_matrix, sp.csr_matrix, sp.csr_matrix]:
     """The modes c[m + l][s] on the subshell's 2l + 1 places, S^2, L^2 and L_z, all on the modes' space."""
     places = 2 * l + 1
     c = fermions.net_modes(places)
@@ -77,7 +77,7 @@ def _operators(l: int) -> tuple[list[list[sp.csr_matrix]], sp.csr_matrix, sp.csr
     lp = sum((math.sqrt(l * (l + 1) - m * (m + 1)) * (dag[m + 1 + l][s] @ c[m + l][s])
               for m in range(-l, l) for s in (0, 1)), sp.csr_matrix(lz.shape, dtype=complex))
     l2 = lp.conj().T @ lp + lz @ lz + lz
-    return c, sp.csr_matrix(s2), sp.csr_matrix(l2.real), sp.csr_matrix(lz.real)
+    return tuple(tuple(row) for row in c), sp.csr_matrix(s2), sp.csr_matrix(l2.real), sp.csr_matrix(lz.real)
 
 
 def _states(l: int, k: int) -> np.ndarray:

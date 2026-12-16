@@ -43,6 +43,7 @@ from .machine import test_arrow, test_bracket, test_cpt, test_cpt_sweep, test_hi
 from .machine import test_screen_layers
 from .machine import test_found_meetings
 from .modem import test_fluid
+from .modem import test_meeting_fluid
 from .e8 import test_bulk_boundary
 from .e8 import test_honeycomb_in_e10
 from . import test_dictionary as test_the_dictionary
@@ -77,6 +78,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/screen layers", test_screen_layers),
     ("machine/found meetings", test_found_meetings),
     ("modem/fluid", test_fluid),
+    ("modem/meeting fluid", test_meeting_fluid),
     ("e8/bulk boundary", test_bulk_boundary),
     ("e8/honeycomb in e10", test_honeycomb_in_e10),
     ("the dictionary", test_the_dictionary),

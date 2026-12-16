@@ -38,7 +38,7 @@ import math
 
 import numpy as np
 
-from physics import config, labels
+from physics import alphabet, config, labels
 from physics.cache import disk_cache, freeze
 from physics.data import codata, gwtc, iaea
 from physics.light import exchange
@@ -49,7 +49,7 @@ BORROWED_LAWS: tuple[str, ...] = ()
 
 LIGHT_ELEMENTS: tuple[int, ...] = tuple(range(2, 11))          # helium to neon
 ALPHA_TOLERANCE: float = 0.1                                     # MeV
-BCC_PACKING: float = math.pi * math.sqrt(3) / 8                  # body-centred spheres at contact fill this share
+BCC_PACKING: float = alphabet.half_turn() * math.sqrt(3) / 8                  # body-centred spheres at contact fill this share
 NAN = float("nan")
 
 
@@ -213,7 +213,7 @@ def fusion(Z: int, N: int) -> dict:
 
 def _fcc_ball(k: int) -> np.ndarray:
     """the k points of the raster with twelve neighbours (x + y + z even) nearest a point of it"""
-    r = int(np.ceil(np.cbrt(k * 3 / math.pi))) + 2                 # a ball of k points at density one half, with room
+    r = int(np.ceil(np.cbrt(k * 3 / alphabet.half_turn()))) + 2                 # a ball of k points at density one half, with room
     pts = [p for p in itertools.product(range(-r, r + 1), repeat=3) if sum(p) % 2 == 0]
     return np.array(sorted(pts, key=lambda p: (p[0] ** 2 + p[1] ** 2 + p[2] ** 2, p))[:k], dtype=np.int64)
 
@@ -279,7 +279,7 @@ def touching(Z: int, N: int) -> dict:
 def _reference_radius() -> tuple[int, float]:
     """(A, equivalent uniform radius in fm) of the heaviest nuclide with a measured charge radius: R = sqrt(5/3) r_ch."""
     (z, n), (r, _dr) = max(iaea.charge_radii().items(), key=lambda kv: (sum(kv[0]), kv[0]))
-    return z + n, math.sqrt(5) / math.sqrt(3) * r
+    return z + n, (2 * alphabet.phi() - 1) / math.sqrt(3) * r
 
 
 def nuclear_radius(A: int) -> float:
@@ -292,7 +292,7 @@ def nuclear_density(A: int) -> float:
     """A atomic mass units in a sphere of radius nuclear_radius(A), kg/m^3."""
     m_u = codata.value("atomic mass constant")[0]
     R = nuclear_radius(A) * 1e-15
-    return A * m_u / (4 * math.pi * R ** 3 / 3)
+    return A * m_u / (4 * alphabet.half_turn() * R ** 3 / 3)
 
 
 def crystal_density(A: int) -> float:
@@ -305,7 +305,7 @@ def ball_radius(mass_suns: float, A: int | None = None) -> float:
     (solar masses, the sun's mass GM_sun / G)."""
     A = end()["A_max"] if A is None else A
     M = mass_suns * gwtc.gw("sun", "GM_nominal")[0] / codata.value("Newtonian constant of gravitation")[0]
-    return float(np.cbrt(3 * M / (4 * math.pi * crystal_density(A)))) * 1e-3
+    return float(np.cbrt(3 * M / (4 * alphabet.half_turn() * crystal_density(A)))) * 1e-3
 
 
 if __name__ == "__main__":

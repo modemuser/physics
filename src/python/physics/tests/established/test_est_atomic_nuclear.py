@@ -12,6 +12,7 @@ import importlib
 import math
 import sys
 
+from physics import alphabet
 from physics.data import codata, pdg
 from physics.tests.targets import expected_failure, run_module
 
@@ -42,7 +43,7 @@ def test_target_H_199_hydrogen_hyperfine_21cm() -> None:
         * (c ** 2)
         * ((m_p / (m_p + m_e)) ** 3)
         * mu_ratio
-        / (2.0 * math.pi * hbar)
+        / (alphabet.turn() * hbar)
     )
     pred_hz = hyperfine.hydrogen_1s_splitting_hz()
     assert abs(pred_hz / fermi_hz - 1.0) < 1e-2

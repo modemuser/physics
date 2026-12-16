@@ -196,7 +196,7 @@ def _ewald(vectors: np.ndarray, shells: int = 7) -> float:
     R = np.linalg.norm(idx @ vectors, axis=1)
     G = np.linalg.norm(idx @ recip, axis=1)
     real = 0.5 * float(np.sum(erfc(math.sqrt(eta) * R) / R))
-    rec = 2 * pi / V * float(np.sum(np.exp(-G ** 2 / (4 * eta)) / G ** 2))
+    rec = alphabet.turn() / V * float(np.sum(np.exp(-G ** 2 / (4 * eta)) / G ** 2))
     return real + rec - math.sqrt(eta / pi) - pi / (2 * eta * V)
 
 

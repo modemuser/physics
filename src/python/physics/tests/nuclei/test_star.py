@@ -36,6 +36,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 from scipy.special import spherical_jn
 
+from physics import alphabet
 from physics.data import codata, gw170817, gwtc, hst, nanograv, nicer, sgr1806
 from physics.nuclei import star as S
 from physics.tests.targets import expected_failure, run_module
@@ -61,7 +62,7 @@ def chandrasekhar_formula(mu_e: float) -> float:
                                                "Newtonian constant of gravitation"))
     m_u = codata.value("atomic mass constant")[0]
     m_sun = gwtc.gw("sun", "GM_nominal")[0] / G
-    return math.sqrt(3 * math.pi) / 2 * _lane_emden_omega3() * (hbar * c / G) ** 1.5 / (mu_e * m_u) ** 2 / m_sun
+    return math.sqrt(3 * alphabet.half_turn()) / 2 * _lane_emden_omega3() * (hbar * c / G) ** 1.5 / (mu_e * m_u) ** 2 / m_sun
 
 
 def _within(value: float, target: tuple[float, float, float]) -> bool:
@@ -122,8 +123,8 @@ def test_target_the_interior_balance_is_tolman_oppenheimer_volkoff() -> None:
     static spherical metric, with a perfect fluid as source, gives exactly these."""
     eq = S.interior_equations()
     r, m, p, eps = eq["symbols"]
-    assert sp.simplify(eq["dm_dr"] - 4 * sp.pi * r ** 2 * eps) == 0
-    assert sp.simplify(eq["dp_dr"] + (eps + p) * (m + 4 * sp.pi * r ** 3 * p) / (r * (r - 2 * m))) == 0
+    assert sp.simplify(eq["dm_dr"] - 4 * alphabet.half_turn_exact() * r ** 2 * eps) == 0
+    assert sp.simplify(eq["dp_dr"] + (eps + p) * (m + 4 * alphabet.half_turn_exact() * r ** 3 * p) / (r * (r - 2 * m))) == 0
 
 
 def test_target_newtons_balance_in_the_slow_limit() -> None:

@@ -35,7 +35,7 @@ from physics.modem import dictionary
 from physics.spacetime import gravity, horizons
 from physics.data import gwtc
 
-_DPS = 120
+_DPS = 120          # number: mpmath working precision in decimal digits (not the year)
 
 
 def _mp(x):

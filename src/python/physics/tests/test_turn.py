@@ -758,6 +758,8 @@ STOREY_ALLOWLIST: dict[tuple[str, str], str] = {
     ("physics.e8.series", "_continuum_angle"):
         "above E9 the Coxeter element's unit-circle eigenvalues are Salem conjugates that no clock returns: their angle "
         "is a real number, a fraction of the turn only through the turn",
+    ("physics.e8.reach", "turn"):
+        "reads alphabet.turn() at call time for the continuum Haar measure on SU(2) = S^3 and random SU(2) sampling",
     ("physics.particles.goldstones", "lightest_allowed"):
         "the modem's running of 1/alpha(0), (w/3 pi) ln(mu^2/m^2): a logarithm of masses, kept in particles (machine "
         "side in physics.sides) though it is the modem's",

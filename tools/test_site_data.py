@@ -45,14 +45,11 @@ def check_sheets(site_dir: str) -> None:
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
     assert "class='breadcrumb'" in pdg_html
-    # Every table in the Tools section (Tables, One-page table, By subject, Machine view) has both HTML and PDF
+    # The three sheets (One-page table, By subject, Machine view) are item pages under Tables (16 Dec): not in the
+    # Tools bar, each reached from the Tables page, each with both HTML and PDF
     tools_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["tools"]
-    menu_sheet_hrefs = [
-        href.removeprefix("sheets/")
-        for _k, _, href in tools_sec
-        if href.startswith("sheets/") and href != "sheets/index.html"
-    ]
-    assert set(menu_sheet_hrefs) == {"cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"}, menu_sheet_hrefs
+    assert not [h for _k, _, h in tools_sec if h.startswith("sheets/") and h != "sheets/index.html"], tools_sec
+    menu_sheet_hrefs = ["cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"]
     for html_name in menu_sheet_hrefs:
         assert os.path.isfile(os.path.join(site_dir, "sheets", html_name)), html_name
         pdf_name = html_name.replace(".html", ".pdf")
@@ -501,10 +498,8 @@ def check_nav(site_dir: str) -> None:
     sec_pages = {s[0]: [lab for _, lab, _ in s[3]] for s in SITE_SECTIONS}
     assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions", "Answers"], sec_pages["read"]
     assert sec_pages["method"] == ["Method", "Proofs", "Progress"], sec_pages["method"]
-    assert sec_pages["tools"] == [
-        "Holodeck", "Hypercube", "Feynman diagrams", "Tables",
-        "One-page table", "By subject", "Machine view",
-    ], sec_pages["tools"]
+    # Tom, 16 Dec: "the tables should come first ... then the hypercube ... Then Feynman diagrams, and then holodeck"
+    assert sec_pages["tools"] == ["Tables", "Hypercube", "Feynman diagrams", "Holodeck"], sec_pages["tools"]
     assert "Two stars" not in sec_pages["tools"] and "Atom" not in sec_pages["tools"], sec_pages["tools"]
     assert sec_pages["status"] == [
         "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
@@ -559,13 +554,9 @@ def check_nav(site_dir: str) -> None:
     assert 4 <= len(jump_links) <= 6, jump_links
     # Every built Tools section page carries the exact 7-item Tools second bar in order
     expected_tools_labels = [
-        "Holodeck", "Hypercube", "Feynman diagrams", "Tables",
-        "One-page table", "By subject", "Machine view",
+        "Tables", "Hypercube", "Feynman diagrams", "Holodeck",
     ]
-    for rel in (
-        "holodeck/index.html", "hypercube/index.html", "feynman.html", "sheets/index.html",
-        "sheets/cheatsheet-big.html", "sheets/cheatsheet.html", "sheets/cheatsheet-unskewed.html",
-    ):
+    for rel in ("sheets/index.html", "hypercube/index.html", "feynman.html", "holodeck/index.html"):
         tpage = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         m_sub = re.search(r"<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>(.*?)</p>", tpage, re.S)
         assert m_sub, f"{rel}: missing Tools .subbar/.subnav"
@@ -575,8 +566,7 @@ def check_nav(site_dir: str) -> None:
     # Every section page puts the section line in a .subbar right after </header>, before the page title
     for rel in (
         "note.html", "book.html", "method.html", "progress.html", "proofs.html",
-        "feynman.html", "sheets/index.html", "sheets/cheatsheet-big.html",
-        "sheets/cheatsheet.html", "sheets/cheatsheet-unskewed.html", "holodeck/index.html", "hypercube/index.html",
+        "feynman.html", "sheets/index.html", "holodeck/index.html", "hypercube/index.html",
         "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
         "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
     ):
@@ -634,6 +624,69 @@ def check_nav(site_dir: str) -> None:
         assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, ANALYTICS_HEAD + ANALYTICS_HEAD), cache))
         unguarded = "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"x\"}'></script>"
         assert any("analytics beacon" in pr for pr in check_page(td, "index.html", good_body.replace(ANALYTICS_HEAD, unguarded), cache))
+
+
+SHEET_ITEM_PAGES = (
+    ("sheets/cheatsheet-big.html", "One-page table"),
+    ("sheets/cheatsheet.html", "By subject"),
+    ("sheets/cheatsheet-unskewed.html", "Machine view"),
+)
+HOLODECK_MAX_TABLE_ROWS = 20
+
+
+def three_sides_from_tex() -> tuple[list[str], list[str]]:
+    """The book's three-sides table (paper/book/three-sides.tex): its column headings and its block headings."""
+    tex = open(os.path.join(ROOT, "paper", "book", "three-sides.tex"), encoding="utf-8").read()
+    body = tex.split("\\begin{longtable}", 1)[1].split("\\end{longtable}", 1)[0]
+    cols = re.findall(r"\\textbf\{(the (?:machine|modem|observer))\}", body)
+    blocks = [b.strip() for b in re.findall(r"\\multicolumn\{4\}\{@\{\}l\}\{\\itshape ([^\\]+?)\s*\\mk", body)]
+    return cols, blocks
+
+
+def check_tools_section(site_dir: str) -> None:
+    """Tom, 16 Dec, clicking Tools: Tools opens Tables; its bar is Tables, Hypercube, Feynman diagrams, Holodeck; the
+    Tables page's meat is the book's three-sides table; the holodeck page keeps only the holodeck."""
+    from site_common import SITE_NAV_ITEMS, SITE_SECTIONS
+    tools_row = dict((s[0], s) for s in SITE_SECTIONS)["tools"]
+    assert [lab for _k, lab, _h in tools_row[3]] == ["Tables", "Hypercube", "Feynman diagrams", "Holodeck"], tools_row[3]
+    assert tools_row[3][0][2] == "sheets/index.html", tools_row[3]
+    assert dict((k, h) for k, _l, h in SITE_NAV_ITEMS)["tools"] == "sheets/index.html"
+    idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    m_bar = re.search(r"<nav class='sitenav'[^>]*>(.*?)</nav>", idx, re.S)
+    assert m_bar and re.search(r"<a href='sheets/index.html'[^>]*>Tools</a>", m_bar.group(1)), "Tools in the top bar must open Tables"
+    nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
+    assert "| `Tools` | `Tables · Hypercube · Feynman diagrams · Holodeck`" in nav_doc
+    # the three sheets: item pages under Tables, a breadcrumb back to Tables, no second bar
+    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    for rel, label in SHEET_ITEM_PAGES:
+        page = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        assert "class='subnav'" not in page, f"{rel}: an item page under Tables carries no second bar"
+        m_crumb = re.search(r"<p class='breadcrumb'[^>]*>(.*?)</p>", page, re.S)
+        assert m_crumb and "href='index.html'>Tables</a>" in m_crumb.group(1) and label in m_crumb.group(1), rel
+        name = rel.removeprefix("sheets/")
+        assert f"href='{name}'" in tables or f'href="{name}"' in tables, rel
+    # the Tables page's meat: the book's three-sides table, its three columns and every block heading
+    cols, blocks = three_sides_from_tex()
+    assert cols == ["the machine", "the modem", "the observer"], cols
+    assert len(blocks) >= 5, blocks
+    # the three sides come as small tables, one a block (16 Dec), between id='three-sides' and the storeys' table
+    m_ts = re.search(r"id=['\"]three-sides['\"](.*?)id=['\"]t-storeys['\"]", tables, re.S)
+    assert m_ts, "sheets/index.html: no id='three-sides' before the storeys (the book's three-sides table)"
+    ts = m_ts.group(1)
+    assert "<table" in ts, "the three-sides section has no table"
+    ts_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", ts)).split())
+    for c in cols:
+        assert c in ts_text, f"three-sides table on Tables lacks column {c!r}"
+    for b in blocks:   # a block's heading is its question, capitalised
+        assert b.lower() in ts_text.lower(), f"three-sides table on Tables lacks block heading {b!r}"
+    assert "../claims/" in ts, "the three-sides table keeps its marks (links to the claims)"
+    assert "../book/" in ts, "the three-sides table links its book section"
+    assert "../hypercube/index.html" in tables
+    # the holodeck page keeps only the holodeck: no big table (its grid repeated the One-page table's rows)
+    hd = open(os.path.join(site_dir, "holodeck", "index.html"), encoding="utf-8").read()
+    for tbl in re.findall(r"<table\b.*?</table>", hd, re.S):
+        n_rows = len(re.findall(r"<tr\b", tbl))
+        assert n_rows <= HOLODECK_MAX_TABLE_ROWS, f"holodeck/index.html has a table of {n_rows} rows (max {HOLODECK_MAX_TABLE_ROWS})"
 
 
 def check_book_chapters_nav(site_dir: str) -> None:
@@ -1860,6 +1913,7 @@ def main() -> int:
     check_book_chapters_nav(site_dir)
     check_nav(site_dir)
     check_section_count_word()
+    check_tools_section(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)
     check_claim_pages_and_marks(site_dir)

@@ -1642,14 +1642,12 @@ SITE_SECTIONS = (
         ("proofs", sw("nav.proofs"), "proofs.html"),
         ("progress", sw("nav.progress"), "progress.html"),
     )),
-    ("tools", sw("nav.tools"), "holodeck/index.html", (
-        ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
+    # Tom, 16 Dec: the tables first, "the most useful"; the three sheets are item pages under Tables
+    ("tools", sw("nav.tools"), "sheets/index.html", (
+        ("tables", sw("nav.tables"), "sheets/index.html"),
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
-        ("tables", sw("nav.tables"), "sheets/index.html"),
-        ("one-page-table", sw("nav.one_page_table"), "sheets/cheatsheet-big.html"),
-        ("by-subject", sw("nav.by_subject"), "sheets/cheatsheet.html"),
-        ("machine-view", sw("nav.machine_view"), "sheets/cheatsheet-unskewed.html"),
+        ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
     )),
     ("status", sw("nav.status"), "status/index.html", (
         ("status-index", "Overview", "status/index.html"),

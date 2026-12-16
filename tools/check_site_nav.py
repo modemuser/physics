@@ -9,6 +9,8 @@ Enforces Rules 1-9 against SITE_HOME, SITE_SECTIONS and SITE_NAV_EXTERNAL in too
   5. BFS from index.html reaches every non-redirect page within 2 clicks (section/index) or 3 clicks (item).
   7. Only GitHub leaves the site in bar/lines (class 'external', rel='noopener', mark); CSS marks external body links.
   9. At most 7 sections in the bar and 9 pages in a section line.
+With the browser, also: the bars' geometry at 1280x800 and 390x844, and every anchor jump (a load with a fragment,
+a click on an in-page link) lands its target just below the sticky bars, not under them.
 
     python3 tools/check_site_nav.py [--site site]      exit 1 and a list of problems if any check fails
 """
@@ -17,6 +19,7 @@ from __future__ import annotations
 import argparse
 import base64
 import collections
+import contextlib
 import functools
 import html
 from html.parser import HTMLParser
@@ -557,35 +560,11 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
     """Measure header.sitebar and .subbar geometry at 1280x800 and 390x844 in headless Chrome."""
     if not os.path.isfile(CHROME_BIN):
         return {}, [f"Chrome not found at {CHROME_BIN}"]
-    from site_shots import _CDPClient, _QuietHandler, _ThreadingHTTPServer
-
-    def _free_port() -> int:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            s.bind(("127.0.0.1", 0))
-            return int(s.getsockname()[1])
-
     sec_pages = _section_page_list(site_dir)
     if not sec_pages:
         return {}, ["no section pages found in site/"]
     sec_page_set = set(sec_pages)
     pages = (["index.html"] if os.path.isfile(os.path.join(site_dir, "index.html")) else []) + sec_pages
-
-    abs_site = os.path.abspath(site_dir)
-    handler = functools.partial(_QuietHandler, directory=abs_site)
-    srv = _ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    http_port = srv.server_address[1]
-    import threading
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-
-    debug_port = _free_port()
-    user_dir = tempfile.mkdtemp(prefix="site-nav-cdp-")
-    cmd = [
-        CHROME_BIN, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
-        "--no-default-browser-check", f"--remote-debugging-port={debug_port}",
-        f"--user-data-dir={user_dir}", "about:blank",
-    ]
-    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    cdp = None
     measured: dict[str, dict] = {}
     heights_by_vp: dict[str, list[float]] = {"1280x800": [], "390x844": []}
     probs: list[str] = []
@@ -593,23 +572,9 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
         ("1280x800", {"width": 1280, "height": 800, "deviceScaleFactor": 2, "mobile": False}),
         ("390x844", {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True}),
     )
-    try:
-        deadline = time.time() + 15.0
-        ws_url = ""
-        while time.time() < deadline:
-            try:
-                with urllib.request.urlopen(f"http://127.0.0.1:{debug_port}/json", timeout=1) as resp:
-                    targets = json.loads(resp.read().decode("utf-8"))
-                    page_targets = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
-                    if page_targets:
-                        ws_url = page_targets[0]["webSocketDebuggerUrl"]
-                        break
-            except Exception:
-                time.sleep(0.1)
-        if not ws_url:
-            return {}, ["timed out connecting to headless Chrome CDP"]
-        cdp = _CDPClient(ws_url)
-        cdp.call("Page.enable")
+    with _cdp_session(site_dir) as (cdp, base):
+        if cdp is None:
+            return {}, [base]
         expr = (
             "(function(){"
             "var b=document.querySelector('header.sitebar');"
@@ -646,7 +611,7 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
             "};})()"
         )
         for rel in pages:
-            url = f"http://127.0.0.1:{http_port}/{rel}"
+            url = f"{base}/{rel}"
             cdp.call("Page.navigate", {"url": url})
             t_end = time.time() + 8.0
             while time.time() < t_end:
@@ -755,6 +720,55 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
                                     f"{rel} [{vp_name}]: .subbar gap {prev['label']!r} -> {nxt['label']!r} "
                                     f"is {gap:.1f}px (< {sub_fs - 0.5:.1f}px, fontSize={sub_fs:.1f})"
                                 )
+
+    for vp_name, heights in heights_by_vp.items():
+        if heights and (max(heights) - min(heights) > 1.0):
+            probs.append(f"inconsistent .subbar heights [{vp_name}] across section pages: min={min(heights)} max={max(heights)}")
+    return measured, probs
+
+
+@contextlib.contextmanager
+def _cdp_session(site_dir: str):
+    """Serve site_dir over HTTP and open headless Chrome on it; yields (cdp, base URL), or (None, problem)."""
+    from site_shots import _CDPClient, _QuietHandler, _ThreadingHTTPServer
+
+    def _free_port() -> int:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("127.0.0.1", 0))
+            return int(s.getsockname()[1])
+
+    handler = functools.partial(_QuietHandler, directory=os.path.abspath(site_dir))
+    srv = _ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    import threading
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    debug_port = _free_port()
+    user_dir = tempfile.mkdtemp(prefix="site-nav-cdp-")
+    cmd = [
+        CHROME_BIN, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
+        "--no-default-browser-check", f"--remote-debugging-port={debug_port}",
+        f"--user-data-dir={user_dir}", "about:blank",
+    ]
+    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    cdp = None
+    try:
+        deadline = time.time() + 15.0
+        ws_url = ""
+        while time.time() < deadline:
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{debug_port}/json", timeout=1) as resp:
+                    targets = json.loads(resp.read().decode("utf-8"))
+                    page_targets = [t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")]
+                    if page_targets:
+                        ws_url = page_targets[0]["webSocketDebuggerUrl"]
+                        break
+            except Exception:
+                time.sleep(0.1)
+        if not ws_url:
+            yield None, "timed out connecting to headless Chrome CDP"
+            return
+        cdp = _CDPClient(ws_url)
+        cdp.call("Page.enable")
+        yield cdp, f"http://127.0.0.1:{srv.server_address[1]}"
     finally:
         if cdp is not None:
             cdp.close()
@@ -768,16 +782,156 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
         import shutil
         shutil.rmtree(user_dir, ignore_errors=True)
 
-    for vp_name, heights in heights_by_vp.items():
-        if heights and (max(heights) - min(heights) > 1.0):
-            probs.append(f"inconsistent .subbar heights [{vp_name}] across section pages: min={min(heights)} max={max(heights)}")
-    return measured, probs
+
+# An anchor jump lands below the sticky bars (16 Dec, Tom: "clicking on the content scrolls then to the wrong
+# position. It's cut off a bit."): after a load with a fragment, and after a click on an in-page link, the target's
+# top sits between the bottom of the lowest sticky bar and that bottom plus ANCHOR_SLACK_PX.
+ANCHOR_SLACK_PX = 24.0
+ANCHOR_VIEWPORTS = (
+    ("1280x800", {"width": 1280, "height": 800, "deviceScaleFactor": 1, "mobile": False}),
+    ("390x844", {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True}),
+)
+# A heading deep in the page, with a viewport's worth of page below it, so the browser can bring it to the top.
+_PICK_ID_JS = (
+    "(function(sel){var vh=window.innerHeight,H=document.documentElement.scrollHeight;"
+    "var c=Array.from(document.querySelectorAll(sel)).filter(function(e){if(!e.id)return false;"
+    "var y=e.getBoundingClientRect().top+window.scrollY;return y>vh&&H-y>vh*1.2&&e.offsetParent!==null;});"
+    "return c.length?c[Math.floor(c.length/2)].id:'';})(%s)"
+)
+_MEASURE_JS = (
+    "(function(id){var t=document.getElementById(id);if(!t)return {missing:true};"
+    "var bars=[document.querySelector('header.sitebar'),document.querySelector('div.subbar')].filter(Boolean);"
+    "var bottom=0;bars.forEach(function(b){var cs=getComputedStyle(b);"
+    "if(cs.position==='sticky'||cs.position==='fixed'){var r=b.getBoundingClientRect();"
+    "if(r.bottom>bottom)bottom=r.bottom;}});"
+    "var d=document.documentElement,v=window.visualViewport;"
+    "return {top:t.getBoundingClientRect().top,barBottom:bottom,scrollY:window.scrollY,"
+    "sw:d.scrollWidth,cw:d.clientWidth,vvTop:v?v.offsetTop:0};})(%s)"
+)
+# The in-page link to click: an entry of the table of contents (details.wbtoc), to a heading deep in the page.
+_PICK_LINK_JS = (
+    "(function(){var vh=window.innerHeight,H=document.documentElement.scrollHeight;"
+    "var as=Array.from(document.querySelectorAll('details.wbtoc a[href^=\"#\"]'));"
+    "as=as.filter(function(a){var e=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));"
+    "if(!e)return false;var y=e.getBoundingClientRect().top+window.scrollY;return y>vh&&H-y>vh*1.2;});"
+    "if(!as.length)return '';var a=as[Math.floor(as.length/2)];a.setAttribute('data-anchor-probe','1');"
+    "return decodeURIComponent(a.getAttribute('href').slice(1));})()"
+)
+
+
+def _anchor_cases(site_dir: str) -> list[tuple[str, str, str]]:
+    """(page, fragment or '', selector to pick a heading when the fragment is ''), for the pages Tom reads most."""
+    cases: list[tuple[str, str, str]] = [("book.html", "bell", "")]
+    book_dir = os.path.join(site_dir, "book")
+    if os.path.isdir(book_dir):
+        chapters = sorted(f for f in os.listdir(book_dir) if f.endswith(".html"))
+        if chapters:
+            cases.append(("book/" + chapters[len(chapters) // 2], "", "h2[id], h3[id]"))
+    cases.append(("article.html", "", "h2[id], h3[id]"))
+    # (the claim pages have no inner anchors: nothing to jump to there)
+    cases.append(("status/pdg.html", "", "article.pdg-row[id]"))
+    return [c for c in cases if os.path.isfile(os.path.join(site_dir, c[0]))]
+
+
+def _wait_ready(cdp, settle: float = 0.6) -> None:
+    t_end = time.time() + 8.0
+    while time.time() < t_end:
+        st = cdp.call("Runtime.evaluate", {"expression": "document.readyState", "returnByValue": True}).get("result", {}).get("value")
+        if st == "complete":
+            break
+        time.sleep(0.05)
+    _wait_still(cdp, settle)
+
+
+def _wait_still(cdp, settle: float) -> None:
+    """Wait until the page has stopped scrolling (smooth scrolling, late layout), at most 3 s."""
+    last, still_since, t_end = None, time.time(), time.time() + 3.0
+    while time.time() < t_end:
+        y = cdp.call("Runtime.evaluate", {"expression": "window.scrollY", "returnByValue": True}).get("result", {}).get("value")
+        if y != last:
+            last, still_since = y, time.time()
+        elif time.time() - still_since >= settle:
+            return
+        time.sleep(0.05)
+
+
+def _eval(cdp, expr: str):
+    return cdp.call("Runtime.evaluate", {"expression": expr, "returnByValue": True}).get("result", {}).get("value")
+
+
+def _anchor_verdict(label: str, m: dict | None) -> tuple[str, str | None]:
+    """(line, problem or None). A page wider than the phone is a different defect: its layout viewport grows taller
+    than the screen, the screen pans inside it and the sticky bars leave the screen; a miss there is an expected
+    failure that names the overflow, and it turns green when the overflow is fixed."""
+    if not m or m.get("missing"):
+        return f"{label}: target not found", f"{label}: target not found"
+    top, bb = float(m["top"]), float(m["barBottom"])
+    line = f"{label}: target top {top:.1f}, bars end {bb:.1f} (offset {top - bb:+.1f} px)"
+    if bb - 1.0 <= top <= bb + ANCHOR_SLACK_PX:
+        return line, None
+    miss = " -> under the bars, cut off" if top < bb - 1.0 else f" -> more than {ANCHOR_SLACK_PX:.0f} px below the bars"
+    if m.get("sw", 0) > m.get("cw", 0) + 1:
+        return line + miss + (
+            f" EXPECTED FAILURE: the page is wider than the window (scrollWidth {m['sw']} > {m['cw']}), the screen "
+            f"panned {m.get('vvTop', 0):.0f} px inside the layout viewport and the bars left the screen; fix the overflow"
+        ), None
+    return line, line + miss
+
+
+def measure_anchor_jumps_browser(site_dir: str) -> tuple[list[str], list[str]]:
+    """Load pages with a fragment, and click one in-page link, at 1280x800 and 390x844, light and dark: the target's
+    top lies between the bottom of the lowest sticky bar and that bottom plus ANCHOR_SLACK_PX. Returns (lines, problems)."""
+    if not os.path.isfile(CHROME_BIN):
+        return [], [f"Chrome not found at {CHROME_BIN}"]
+    cases = _anchor_cases(site_dir)
+    if not cases:
+        return [], ["no pages for the anchor check in site/"]
+    lines: list[str] = []
+    probs: list[str] = []
+    with _cdp_session(site_dir) as (cdp, base):
+        if cdp is None:
+            return [], [base]
+        for scheme in ("light", "dark"):
+            cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": scheme}]})
+            for vp_name, metrics in ANCHOR_VIEWPORTS:
+                cdp.call("Emulation.setDeviceMetricsOverride", metrics)
+                for rel, frag, sel in cases:
+                    if not frag:
+                        cdp.call("Page.navigate", {"url": f"{base}/{rel}"})
+                        _wait_ready(cdp, 0.2)
+                        frag = _eval(cdp, _PICK_ID_JS % json.dumps(sel)) or ""
+                        if not frag:
+                            probs.append(f"{rel} [{vp_name} {scheme}]: no heading deep enough to test ({sel})")
+                            continue
+                    cdp.call("Page.navigate", {"url": "about:blank"})
+                    cdp.call("Page.navigate", {"url": f"{base}/{rel}#{urllib.parse.quote(frag)}"})
+                    _wait_ready(cdp)
+                    line, prob = _anchor_verdict(f"{rel}#{frag} [{vp_name} {scheme}] load", _eval(cdp, _MEASURE_JS % json.dumps(frag)))
+                    lines.append(line)
+                    if prob:
+                        probs.append(prob)
+                # one click on a table-of-contents entry of the article
+                cdp.call("Page.navigate", {"url": "about:blank"})
+                cdp.call("Page.navigate", {"url": f"{base}/article.html"})
+                _wait_ready(cdp, 0.2)
+                tid = _eval(cdp, _PICK_LINK_JS) or ""
+                if not tid:
+                    probs.append(f"article.html [{vp_name} {scheme}]: no table-of-contents link to click")
+                    continue
+                _eval(cdp, "document.querySelector('a[data-anchor-probe]').click()")
+                _wait_still(cdp, 0.6)
+                line, prob = _anchor_verdict(f"article.html click #{tid} [{vp_name} {scheme}]", _eval(cdp, _MEASURE_JS % json.dumps(tid)))
+                lines.append(line)
+                if prob:
+                    probs.append(prob)
+    return lines, probs
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--site", default=os.path.join(ROOT, "site"))
     ap.add_argument("--no-browser", action="store_true", help="Skip headless Chrome second-bar geometry measurement")
+    ap.add_argument("--verbose", action="store_true", help="Print every anchor jump measured")
     a = ap.parse_args(argv)
     n, probs = check_site_nav(a.site)
     if n == 0:
@@ -789,6 +943,16 @@ def main(argv: list[str] | None = None) -> int:
         probs.extend(bprobs)
         heights = sorted({round(v["subbar"]["height"], 1) for v in measured.values() if v.get("subbar")})
         browser_summary = f" Browser check: {len(measured)} section pages, .subbar height={heights}."
+        anchor_lines, aprobs = measure_anchor_jumps_browser(a.site)
+        xfails = [ln for ln in anchor_lines if "EXPECTED FAILURE" in ln]
+        for ln in anchor_lines:
+            if a.verbose or ln in xfails:
+                print("  anchor " + ln)
+        probs.extend(aprobs)
+        browser_summary += (
+            f" Anchor jumps: {len(anchor_lines) - len(aprobs) - len(xfails)} of {len(anchor_lines)} land just below "
+            f"the bars, {len(xfails)} expected failure(s)."
+        )
     if probs:
         print(f"check_site_nav: {len(probs)} problem(s) in {n} pages:")
         for p in probs[:80]:

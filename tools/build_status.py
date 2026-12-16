@@ -1488,7 +1488,7 @@ _STATE_FILTER_JS = """\
     var scrollNow = function () {
       expandChapter(row);
       try {
-        row.scrollIntoView({ block: "center", behavior: "instant" });
+        row.scrollIntoView({ block: "start", behavior: "instant" });   // lands below the bars (html scroll-padding-top)
       } catch (e) {
         try { row.scrollIntoView(); } catch (e2) {}
       }

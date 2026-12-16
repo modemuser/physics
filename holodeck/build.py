@@ -2009,72 +2009,6 @@ def compute_all_data() -> tuple[dict, dict[str, dict]]:
     return sheet, views
 
 
-def _build_grid_html(sheet: dict) -> str:
-    cols = sheet["columns"]
-    rows = sheet["rows"]
-    cells = sheet["cells"]
-
-    col_groups: list[tuple[str, int]] = []
-    for c in cols:
-        lbl = c["storey_label"]
-        if col_groups and col_groups[-1][0] == lbl:
-            col_groups[-1] = (lbl, col_groups[-1][1] + 1)
-        else:
-            col_groups.append((lbl, 1))
-
-    top_hdr = "".join(f"<th colspan='{span}' data-colgrp='{html.escape(lbl)}'>{html.escape(lbl)}</th>" for lbl, span in col_groups)
-    sub_hdr = "".join(
-        f"<th data-col='{html.escape(c['key'])}' data-storey='{'' if c['storey'] is None else c['storey']}'>"
-        f"{html.escape(c['layer_label'])}</th>"
-        for c in cols
-    )
-    tbody: list[str] = [
-        f"<thead><tr><th class='hd-corner'>Subject</th>{top_hdr}</tr>"
-        f"<tr><th class='hd-corner'>Layer</th>{sub_hdr}</tr></thead><tbody>"
-    ]
-    for grp in sheet["groups"]:
-        tbody.append(
-            f"<tr class='hd-band'><th colspan='{len(cols) + 1}'>{html.escape(grp['title'])}</th></tr>"
-        )
-        for rs in grp["rows"]:
-            r_meta = rows[rs]
-            tds = []
-            for c in cols:
-                ck = c["key"]
-                addr = f"{rs}/{ck}"
-                cell = cells[addr]
-                kind = cell["kind"]
-                pkind = cell["picture_kind"]
-                st_attr = "" if c["storey"] is None else str(c["storey"])
-                is_primary = addr in sheet["views"]
-                if is_primary:
-                    content = "<span class='hd-badge-view'>LIVE</span> " + (cell["math_html"] or cell["const_html"])
-                    cls = "hd-cell hd-kind-view"
-                elif kind == "formula" and pkind and pkind != "formula-only":
-                    content = "<span class='hd-badge-pic'>PIC</span> " + (cell["math_html"] or cell["const_html"])
-                    cls = "hd-cell hd-kind-pic"
-                elif kind == "formula":
-                    content = cell["math_html"] or cell["const_html"]
-                    cls = "hd-cell hd-kind-formula"
-                elif kind == "na":
-                    content = "—"
-                    cls = "hd-cell hd-kind-na"
-                else:
-                    content = "·"
-                    cls = "hd-cell hd-kind-empty"
-                tds.append(
-                    f"<td class='{cls}' data-col='{html.escape(ck)}' data-storey='{st_attr}' data-kind='{kind}' data-pkind='{html.escape(pkind)}'>"
-                    f"<a href='#{html.escape(addr)}' title='{html.escape(addr)}'>{content}</a></td>"
-                )
-            row_col_key = "quantum" if rs == "atoms" else cols[8]["key"]
-            tbody.append(
-                f"<tr><th class='hd-rowhead'><a href='#{html.escape(rs)}/{html.escape(row_col_key)}'>{r_meta['label_html']}</a></th>"
-                f"{''.join(tds)}</tr>"
-            )
-    tbody.append("</tbody>")
-    return f"<div class='hd-grid-scroll'><table class='hd-sheet'>{''.join(tbody)}</table></div>"
-
-
 def render_index_html(sheet: dict) -> str:
     view_cards = []
     for addr, meta in sheet["views"].items():
@@ -2086,7 +2020,6 @@ def render_index_html(sheet: dict) -> str:
             "</a>"
         )
 
-    grid_table = _build_grid_html(sheet)
     title = f"Holodeck — {SITE_TITLE}"
     hd_words = export_words(
         prefix="hd.",
@@ -2129,21 +2062,7 @@ def render_index_html(sheet: dict) -> str:
       </div>
     </div>
 
-    <div class='hd-toolbar'>
-      <div class='hd-filters' role='group' aria-label='{sw_html("hd.filter_aria")}'>
-        <button type='button' class='hd-btn is-active' data-filter='all'><span>{sw_html('hd.filter_all')}</span></button>
-        <button type='button' class='hd-btn' data-filter='core'><span>{sw_html('hd.filter_core')}</span></button>
-        <button type='button' class='hd-btn' data-filter='views'><span>{sw_html('hd.filter_views')}</span></button>
-      </div>
-      <div class='hd-legend'>
-        <span><i class='hd-dot hd-dot-view'></i> {sw_html('hd.leg_view')}</span>
-        <span><i class='hd-dot hd-dot-formula'></i> {sw_html('hd.leg_formula')}</span>
-        <span><i class='hd-dot hd-dot-na'></i> — {sw_html('hd.leg_na')}</span>
-        <span><i class='hd-dot hd-dot-empty'></i> · {sw_html('hd.leg_open')}</span>
-      </div>
-    </div>
-
-    {grid_table}
+    <p class='meta-line'>{sw_html('hd.grid_moved')} <a href='../sheets/cheatsheet-big.html'>{sw_html('nav.one_page_table')}</a>.</p>
   </section>
 
   <section id='hd-cell-view' hidden>

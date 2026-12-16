@@ -19,7 +19,8 @@ def test_every_cell_points_at_a_test_or_a_function() -> None:
     sheets = ([(k, r, cols) for k, r in list(C.ROWS.items()) + list(C.THINGS.items())]
               + [(k, {c: v for c, v in r.items() if c != "ties"}, cols) for k, r in C.CONSTANTS.items()]
               + [(f"E{n}", r, series_cols) for n, r in C.SERIES.items()]
-              + [(f"units E{n}", r, set(C.UNITS_QUANTITIES)) for n, r in C.UNITS.items()])
+              + [(f"units E{n}", r, set(C.UNITS_QUANTITIES)) for n, r in C.UNITS.items()]
+              + [(f"three sides {k}", r, {c[0] for c in C.THREE_SIDES_COLUMNS}) for k, r in C.THREE_SIDES.items()])
     for concept, row, want in sheets:
         assert set(row) == want, concept
         for cell in row.values():
@@ -68,7 +69,7 @@ def test_every_constant_ties_concept_rows_and_stands_in_a_group() -> None:
     flat = [r for _, rows in C.CONSTANT_GROUPS for r in rows]
     assert flat == list(C.CONSTANTS) and len(set(flat)) == len(flat)
     assert [g for g, _ in C.CONSTANT_GROUPS] == ["the rates", "the couplings", "the mass ratios"]
-    assert C.render().count(r"\newpage") == 4 and "the constants" in C.render()
+    assert C.render().count(r"\newpage") == 5 and "the constants" in C.render()
 
 
 def test_the_series_is_the_first_page_with_e0_to_e16_in_four_bands() -> None:
@@ -216,7 +217,7 @@ def test_each_number_stands_where_a_storey_first_builds_it() -> None:
 def _all_cells():
     """every filled cell of every sheet: (where, latex, pointer); open (None) and cannot-be (NA) cells left out"""
     tables = (("concepts", C.ROWS), ("things", C.THINGS), ("constants", C.CONSTANTS), ("big", C.BIG_ROWS),
-              ("series", C.SERIES), ("units", C.UNITS))
+              ("series", C.SERIES), ("units", C.UNITS), ("three sides", C.THREE_SIDES))
     for name, tab in tables:
         for row, cells in tab.items():
             for col, x in cells.items():

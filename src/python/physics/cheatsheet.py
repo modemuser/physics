@@ -7,7 +7,7 @@ quantum, statistical: along the cube's edges). A cell is a formula with its sour
     fn:<module>.<name>  the package function that defines it
 The sheet holds no physics: every fact lives in its module and its test (tests/test_cheatsheet.py resolves them).
 A cell that is None is open: nothing in the package yet. `render()` writes the landscape LaTeX: first the overview of
-the E series (SERIES, run 2521), then the cube of physics (CUBE), the concepts, the things and the constants.
+the E series (SERIES, run 2521), then the three sides (THREE_SIDES, 16 Dec), the cube of physics (CUBE), the concepts, the things and the constants.
 """
 from __future__ import annotations
 
@@ -845,6 +845,216 @@ SERIES: dict[int, dict] = {
 }
 
 
+# The three sides (16 Dec): "this is an excellent table that we need again ... in the cheat sheets ... but also in the
+# write-ups". The machine (E8) runs on the algebra alone and names nothing; the modem (E9) translates; the observer
+# (E10 to E12, spacetime at E12) names what it sees; between them stands the dictionary (physics.labels). Rows in five
+# groups, in the owner's order: what the storey is, how the tick moves, numbers and counting, how it is arranged, what
+# lives there and how it reads. A cell is (tex, pointer) as on the other sheets; its standing is read off its pointer
+# (three_sides_standing): R when the test it points at is an expected failure (a reading not yet tested, its target
+# stated), P when the cell is a published result reached (THREE_SIDES_PUBLISHED, with the source), T otherwise. The
+# tests that no earlier run wrote are in tests/test_three_sides.py (TS).
+THREE_SIDES_COLUMNS: tuple[tuple[str, str, str], ...] = (
+    ("machine", "the machine", r"$E_8$: the algebra alone; names nothing"),
+    ("modem", "the modem", r"$E_9$: translates"),
+    ("observer", "the observer", r"$E_{10}$ to $E_{12}$: names what it sees"),
+)
+THREE_SIDES_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("what the storey is", ("storey", "determinant", "form", "geometry", "roots", "symmetry", "algebra")),
+    ("how the tick moves", ("tick", "eigenvalues", "growth", "time", "arrow")),
+    ("numbers and counting", ("numbers", "counting", "information", "discrete or continuous", "measure")),
+    ("how it is arranged", ("seen as", "order", "holography", "projection")),
+    ("what lives there and how it reads", ("lives there", "light", "charge", "state", "names", "laws", "data")),
+)
+TS = T + "test_three_sides.py::"
+TC = T + "machine/test_two_coxeter_elements.py::"
+_BB = T + "e8/test_bulk_boundary.py::"
+_SL = T + "machine/test_screen_layers.py::"
+_ONE_ARROW = T + "machine/test_one_arrow.py::"
+_NAMES = T + "test_dictionary.py::test_the_machine_names_nothing"
+_DATA = TS + "test_target_only_the_observer_reads_a_measured_table"
+THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
+    # what the storey is
+    "storey": {
+        "machine": (r"$E_8$, the holon: one frame", TS + "test_the_three_sides_are_e8_e9_and_e10_to_e12"),
+        "modem": (r"$E_9$, the stack of frames", TS + "test_the_three_sides_are_e8_e9_and_e10_to_e12"),
+        "observer": (r"$E_{10}$ to $E_{12}$; spacetime at $E_{12}$", TS + "test_the_three_sides_are_e8_e9_and_e10_to_e12")},
+    "determinant": {
+        "machine": (r"$\det C=\fn{e8.series.det_exact(8)}$: unimodular", _SO + "test_det_of_the_form_is_nine_minus_n_from_e3"),
+        "modem": (r"$\det C=\fn{e8.series.det_exact(9)}$", _SO + "test_det_of_the_form_is_nine_minus_n_from_e3"),
+        "observer": (r"$\det C=9-n$: $\fn{e8.series.det_exact(10)}$ at $E_{10}$, $\fn{e8.series.det_exact(12)}$ at $E_{12}$",
+                     _SO + "test_det_of_the_form_is_nine_minus_n_from_e3")},
+    "form": {
+        "machine": (r"positive definite, inertia $(\fn{e8.series.inertia(8)})$", FORM),
+        "modem": (r"degenerate, inertia $(\fn{e8.series.inertia(9)})$; $\delta^2=0$", FORM),
+        "observer": (r"Lorentzian $(n-1,1)$; the complement of $E_8$ at $E_{12}$: $(\fn{spacetime.signature(12)})$", FORM)},
+    "geometry": {
+        "machine": (r"a sphere: the roots on one shell", TS + "test_the_form_makes_a_sphere_a_flat_space_and_a_hyperbolic_space"),
+        "modem": (r"flat: Euclidean, $\delta$ the null direction", TS + "test_the_form_makes_a_sphere_a_flat_space_and_a_hyperbolic_space"),
+        "observer": (r"hyperbolic: $E_{10}$'s chamber of finite volume", _BB + "test_e10s_chamber_has_finite_volume_with_one_ideal_vertex_and_e11s_does_not")},
+    "roots": {
+        "machine": (r"$\fn{e8.series.root_count(8)}$, finite", ROOTS_N),
+        "modem": (r"infinite; $\delta$ imaginary, norm $0$", ROOTS_N),
+        "observer": (r"infinite; imaginary roots of norm $-2$", ROOTS_N)},
+    "symmetry": {
+        "machine": (r"$W(E_8)$, finite: $|W|=\fn{e8.series.group_order(8)}$", TS + "test_the_symmetry_group_is_finite_then_affine"),
+        "modem": (r"the affine group $W(E_8)\ltimes Q(E_8)$: translations along $\delta$", TS + "test_the_symmetry_group_is_finite_then_affine"),
+        "observer": (r"a hyperbolic Coxeter group, growing as the triangle group of $\{n-3,3\}$ ($E_{10}$: $\{7,3\}$)",
+                     _BB + "test_the_storeys_stretch_is_the_growth_of_the_triangle_group_with_its_arms")},
+    "algebra": {
+        "machine": (r"$E_8$'s, of dimension $\fn{e8.bracket.dimension}$; Killing $=2h^\vee(\cdot|\cdot)$",
+                    _BR + "test_the_killing_form_is_2_hv_times_the_root_form_and_the_compact_form_is_negative_definite"),
+        "modem": (r"affine Kac--Moody with its central term; the level-one module, $c=\fn{e8.bracket.sugawara_central_charge(1)}$",
+                  _BR + "test_the_level_one_central_charge_is_the_rank"),
+        "observer": (r"hyperbolic Kac--Moody ($E_{10}$): its root multiplicities",
+                     TS + "test_target_e10s_root_multiplicities_at_level_one_are_the_partitions_in_eight_colours")},
+    # how the tick moves
+    "tick": {
+        "machine": (r"the nine reflections on $E_8$: a turn of order $\daleth=\fn{counts.DAY}$, the clocks' $2\cdot3\cdot5$: it loops",
+                    TC + "test_a_the_tick_is_e8s_coxeter_element_times_the_reflection_of_e9s_node"),
+        "modem": (r"a shear along $\delta$: a straight line", COX),
+        "observer": (r"a boost: a hyperbola, stretched by $\lambda_n$", COX)},
+    "eigenvalues": {
+        "machine": (r"$(x-1)(x+1)\Phi_3\Phi_5$: a still line and clocks of $2,3,5$", TC + "test_d_carter_class_of_the_tick"),
+        "modem": (r"$(x-1)^2\Phi_2\Phi_3\Phi_5$: a Jordan block on $\delta$", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
+        "observer": (r"Salem: $\lambda_n>1$, $1/\lambda_n$, the rest on the unit circle", COX)},
+    "growth": {
+        "machine": (r"none: the group is finite", TS + "test_the_symmetry_group_is_finite_then_affine"),
+        "modem": (r"polynomial: a day's power moves every vector along $\delta$, linearly", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
+        "observer": (r"exponential: Salem per wall crossed, Pisot per layer completed", _BB + "test_the_storeys_stretch_is_salem_and_bdfs_inflation_is_pisot")},
+    "time": {
+        "machine": (r"ticks, $\daleth=\fn{counts.DAY}$ a day; a tick empty or a bit", _SO + "test_the_alphabet_is_born_on_the_storeys"),
+        "modem": (r"frames stacked along $\delta$ (levels $a+n\delta$), a frame a day",
+                  T + "test_paper.py::test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056"),
+        "observer": (r"proper time and clocks, continuous", T + "laws/test_laws.py::test_CRY_078_proper_time_boost_invariant")},
+    "arrow": {
+        "machine": (r"none in the rules: each runs back (Loschmidt), no state held", _ONE_ARROW + "test_target_loschmidt_the_reversed_state_runs_back_to_the_start"),
+        "modem": (r"the stack only grows along $\delta$", TS + "test_target_the_stacks_growth_is_the_observers_arrow"),
+        "observer": (r"the observer's arrow: coarse-grained counts rise from the start", _ONE_ARROW + "test_target_the_arrow_grows_from_the_start_both_ways")},
+    # numbers and counting
+    "numbers": {
+        "machine": (r"whole numbers and fractions; the clocks' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five", HOLON_NUMBERS),
+        "modem": (r"$\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals", PROJ_NUMBERS),
+        "observer": (r"Salem numbers: $\lambda_{10}$ Lehmer's, of degree $\fn{e8.series.salem_degree(10)}$; rising to the plastic number", COX)},
+    "counting": {
+        "machine": (r"shares $\alpha,\omega$, $\alpha+\omega=1$", T + "e8/test_series_overview.py::test_the_shares_build_up_to_the_chronon"),
+        "modem": (r"$u=\omega-\alpha=\sin\theta=\tanh\eta$", T + "test_paper.py::test_hinge_identities_CRY_1508"),
+        "observer": (r"rapidity $\eta$, velocity $\tanh\eta$; the step $\ln\lambda_{12}$", _SO + "test_what_lives_at_e12")},
+    "information": {
+        "machine": (r"bits: a root a word of $\daleth$ bits", T + "machine/test_meetings.py::test_a_chronon_s_thirty_bits_are_its_root"),
+        "modem": (r"modulation and demodulation: bits $\leftrightarrow$ waves (steady $+$ clocks $2,3,5$)",
+                  T + "spacetime/test_horizons.py::test_page_demodulation_is_lossless_on_the_roots"),
+        "observer": (r"measured quantities", T + "test_scoreboard.py::test_each_measured_value_is_the_data_modules")},
+    "discrete or continuous": {
+        "machine": (r"discrete", HOLON_NUMBERS),
+        "modem": (r"discrete counts on one continuous line", TS + "test_the_modems_counts_lie_dense_on_one_line"),
+        "observer": (r"continuous: the full Lorentz group", T + "established/test_est_spacetime.py::test_target_H_163_full_lorentz_group")},
+    "measure": {
+        "machine": (r"counting", HOLON_NUMBERS),
+        "modem": (r"length along the line: rapidities add", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "observer": (r"hyperbolic volume", TS + "test_target_the_observers_measure_is_hyperbolic_volume")},
+    # how it is arranged
+    "seen as": {
+        "machine": (r"a crystal: periodic, in eight dimensions", _BR + "test_the_tick_is_a_symmetry_of_e8s_crystal_allowed_in_eight_dimensions"),
+        "modem": (r"a quasicrystal: the tick's five-fold layered Penrose screen, five depths, the inflation $\Sigma$ by $\phi$",
+                  _SL + "test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling"),
+        "observer": (r"a fluid in the far view: a free gas without meetings; with meetings Boltzmann's count rises",
+                     T + "modem/test_fluid.py::test_continuity_holds_in_the_far_view")},
+    "order": {
+        "machine": (r"periodic", _BR + "test_the_tick_is_a_symmetry_of_e8s_crystal_allowed_in_eight_dimensions"),
+        "modem": (r"ordered, never periodic, self-similar under $\phi$", _SL + "test_the_layered_screen_is_self_same_under_the_inflation"),
+        "observer": (r"isotropic, statistical", _BR + "test_the_screens_far_view_is_isotropic_for_tensors_of_rank_two_and_four")},
+    "holography": {
+        "machine": (r"each holon carries the whole: its $\fn{counts.ROOT_COUNT}$ chronons are its edges", _BR + "test_each_holon_touches_240_others_along_its_chronons"),
+        "modem": (r"the screen: the area bound holds, each leg of the bracket an isometry, Cardy's growth",
+                  _BR + "test_target_the_states_of_a_region_are_bounded_by_its_boundary"),
+        "observer": (r"the bulk, hyperbolic, its boundary the screen", _BB + "test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell_inflation")},
+    "projection": {
+        "machine": (NA, TS + "test_the_machine_reads_no_projection"),
+        "modem": (r"the modem's map, $u=\sin\theta=\tanh\eta$: BDF's global coordinate", _BB + "test_bdfs_global_coordinate_is_the_modems_projection"),
+        "observer": (r"a shift of depth: BDF's discrete Weyl transformation", _BB + "test_bdfs_weyl_transformation_is_a_shift_of_the_modems_depth")},
+    # what lives there and how it reads
+    "lives there": {
+        "machine": (r"the holon: chronon, quark, electron, nucleon, one root each", ONE_ROOT),
+        "modem": (r"the waves, the projection, the screen", COX),
+        "observer": (r"spacetime $(3,1)$: bodies, light paths, horizons", _SO + "test_what_lives_at_e12")},
+    "light": {
+        "machine": (r"$\pm u_2$: the $W^+$ and $W^-$ halves in opposite phase, a bit every tick",
+                    T + "machine/test_light_lead.py::test_light_s_halves_are_the_w_plus_and_w_minus_in_opposite_phase"),
+        "modem": (r"$\nu=\tfrac12$ a tick; at the flat place $\alpha=\omega=\tfrac12$ its speed $N/\psi^2=1$", TS + "test_at_the_modems_flat_place_light_runs_at_one"),
+        "observer": (r"null rays at $c$", T + "laws/test_laws.py::test_CRY_065_light_cone")},
+    "charge": {
+        "machine": (r"an invariant of a root: hypercharge on the steady clock",
+                    T + "modem/test_why_sides.py::test_the_steady_carrier_is_hypercharge_and_the_carrier_of_two_weak_isospin"),
+        "modem": (r"the depth on the screen, $6Y\bmod 5$", _SL + "test_the_depth_read_from_space_time_is_the_hypercharge_mod_five"),
+        "observer": (r"measured charges, $Q=T_3+Y$, conserved", T + "test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge")},
+    "state": {
+        "machine": (r"discrete, reversible, stateless", T + "machine/test_stateless.py::test_the_world_steps_from_its_chronons_alone"),
+        "modem": (r"amplitudes; the meeting $U=e^{i\theta\Omega}$, unitary", _BR + "test_the_brackets_meeting_is_unitary_keeps_the_weight_and_is_cpt_whole"),
+        "observer": (r"readings and probabilities: Born's squares", T + "quantum/test_born.py::test_certainty_needs_the_observers_continuum")},
+    "names": {
+        "machine": (r"none", _NAMES),
+        "modem": (r"none: it translates", _NAMES),
+        "observer": (r"the observer's names, from the dictionary", T + "test_textbook_labels.py::test_every_root_has_a_textbook_name")},
+    "laws": {
+        "machine": (r"algebra: Jacobi, the Weyl group, the bracket", _BR + "test_the_bracket_is_antisymmetric_and_obeys_jacobi_on_every_triple"),
+        "modem": (r"Fourier and projection: the carriers, Mercator, the levels", T + "machine/test_meetings.py::test_the_day_total_reads_only_the_steady_clock"),
+        "observer": (r"Einstein, Newton, Dirac, Schr\"odinger; the fluids' closure", T + "modem/test_fluid.py::test_target_eulers_closure_holds_in_a_flowing_gas")},
+    "data": {
+        "machine": (r"the package's exact numbers", HOLON_NUMBERS),
+        "modem": (r"none: no measured table", _DATA),
+        "observer": (r"the measured tables, with error bars: CODATA, PDG, IAEA, NIST, Planck", T + "test_scoreboard.py::test_each_data_set_is_covered_whole")},
+}
+# the published results the table reaches (P), with their sources
+THREE_SIDES_PUBLISHED: dict[tuple[str, str], str] = {
+    ("symmetry", "observer"): "Kellerhals and Liechti 2022: the growth of the triangle groups",
+    ("algebra", "modem"): "Frenkel and Kac 1980: the level-one module, c = rank",
+    ("growth", "observer"): "Boyle, Dickens and Flicker 2020: Pisot inflation of the boundary quasicrystal",
+    ("numbers", "observer"): "Lehmer 1933: the smallest known Salem number",
+    ("seen as", "modem"): "de Bruijn 1981: the Penrose tiling's vertex set",
+    ("holography", "modem"): "'t Hooft 1993, Susskind 1995: the area bound",
+    ("holography", "observer"): "Boyle, Dickens and Flicker 2020: the bulk and its boundary quasicrystal",
+}
+
+
+@functools.lru_cache(maxsize=None)
+def _expected_failures(path: str) -> frozenset[str]:
+    """the test functions of a test file marked as expected failures"""
+    here = pathlib.Path(__file__).resolve().parent / "tests" / path
+    tree = ast.parse(here.read_text(encoding="utf-8"))
+    return frozenset(n.name for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)
+                     and any("expected_failure" in ast.unparse(d) for d in n.decorator_list))
+
+
+def three_sides_standing(row: str, side: str) -> str:
+    """T a test holds the cell, P a published result reached, R a reading not yet tested (its test an expected
+    failure)"""
+    src = THREE_SIDES[row][side][1]
+    if src.startswith(T):
+        path, fn = src[len(T):].split("::")
+        if fn in _expected_failures(path):
+            return "R"
+    return "P" if (row, side) in THREE_SIDES_PUBLISHED else "T"
+
+
+def _three_sides_table() -> list[str]:
+    cols = [c[0] for c in THREE_SIDES_COLUMNS]
+    spec = r">{\bfseries}p{3.0cm}|" + "|".join(r">{\raggedright\arraybackslash}p{11.6cm}" for _ in cols)
+    out = [r"\begin{tabular}{" + spec + "}",
+           " & " + " & ".join(rf"\textbf{{{c[1]}}}\newline{{\scriptsize {c[2]}}}" for c in THREE_SIDES_COLUMNS)
+           + r"\\ \hline\hline"]
+    for title, rows in THREE_SIDES_GROUPS:
+        out.append(rf"\multicolumn{{{len(cols) + 1}}}{{l}}{{\cellcolor{{band}}\small\itshape {title}}}\\ \hline")
+        for row in rows:
+            cells = []
+            for c in cols:
+                tex, src = THREE_SIDES[row][c]
+                st = three_sides_standing(row, c)
+                tag = rf" {{\color{{src}}\scriptsize[{st}: {_tag(src)}]}}"
+                cells.append(r"{\color{src}---}" + tag if tex == NA else tex + tag)
+            out.append(row + " & " + " & ".join(cells) + r"\\ \hline")
+    return out + [r"\end{tabular}"]
+
+
 # ------------------------------------------------------------------------------------------------- rendering
 def _tag(src: str) -> str:
     if src.startswith(T):
@@ -1349,6 +1559,19 @@ def render() -> str:
              r"Numbers: the kind that first enters in the storey's clocks (the fields $\mathbb{Q}(\cos\frac{2\pi}{d})$ of its $\Phi_d$) "
              r"or, at $E_9$, through the projection. Grey: nothing in the package yet. Under each entry the test that holds it.",
              r"\newpage"]
+    page_sides = [r"\begin{center}{\LARGE\bfseries Holon theory: the three sides}\\[4pt]",
+                  r"{\small the machine runs on the algebra alone and names nothing; the modem translates; the observer "
+                  r"names what it sees, through the dictionary that stands between them}\end{center}",
+                  r"\vspace{2pt}\noindent\small\renewcommand{\arraystretch}{1.35}"] + _three_sides_table() + [
+                  r"\renewcommand{\arraystretch}{1.55}\vspace{6pt}", "",
+                  r"\noindent\scriptsize Under each entry its standing and the test that holds it: T a test holds it, P a "
+                  r"published result reached, R a reading not yet tested (its test an expected failure stating the target). "
+                  r"$\delta$ the null root of $E_9$; the tick the nine reflections of affine $E_8$ (not $E_8$'s Coxeter element), "
+                  r"$\daleth$ its order, the day; $h^\vee$ the dual Coxeter number; $\lambda_n$ the stretch of $E_n$'s Coxeter "
+                  r"element; $\Phi_d$ the cyclotomic polynomial of period $d$; $\Sigma$ the tick's inflation of the screen; "
+                  r"$\Omega$ the meeting's generator; $u$, $\theta$, $\eta$ the projection's step, angle and rapidity; "
+                  r"$N$ the clock, $\psi^2$ the ruler. A dash: the side has no such thing.",
+                  r"\newpage"]
     page_cube = _cube_page() + [r"\newpage"]
     page1 = [r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
              r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
@@ -1369,7 +1592,7 @@ def render() -> str:
              r"\vspace{2pt}\noindent\small"] + _table(CONSTANTS, "2.1cm", CONSTANT_GROUPS, ties=True) + [r"\vspace{6pt}", "",
              r"\noindent\scriptsize The column ties lists the concept rows of the first sheet that a constant links. Grey: nothing in the package yet. "
              r"Under each entry the test or function that holds it."]
-    return fill("\n".join(head + page0 + page_cube + page1 + page2 + page3 + [r"\end{document}"]) + "\n")
+    return fill("\n".join(head + page0 + page_sides + page_cube + page1 + page2 + page3 + [r"\end{document}"]) + "\n")
 
 
 # ------------------------------------------------------------------------------------------- the condensed sheets

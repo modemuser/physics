@@ -52,6 +52,7 @@ from .modem import test_tick_screen
 from .modem import test_tick_sides
 from . import test_dictionary as test_the_dictionary
 from . import test_marks
+from . import test_three_sides
 from .nuclei import test_crust, test_end_of_table, test_star
 from .spacetime import test_echoes, test_freeze, test_kerr_newman, test_spinning
 from .thermo import test_moving
@@ -91,6 +92,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem/tick sides", test_tick_sides),
     ("the dictionary", test_the_dictionary),
     ("marks", test_marks),
+    ("three sides", test_three_sides),
 )
 
 

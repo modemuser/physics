@@ -1004,7 +1004,7 @@ def build_holodeck_placeholder(root: str, site_dir: str) -> None:
 <h1>{sw_html('home.holo_title')}</h1>
 <div class="panel">
   <p><span class="badge">{sw_html('home.holo_badge')}</span> {sw_html('home.holo_note')} (<code>holodeck/</code>)</p>
-  <p>{sw_html('home.holo_browse')} <a href="../note.html">Read</a>{sw_html('home.holo_sheets')} <a href="../sheets/index.html">Tools</a>{sw_html('home.holo_status')} <a href="../status/index.html">Status</a>, · <a href="../two_stars.html">{sw_html('home.holo_stars')}</a>.</p>
+  <p>{sw_html('home.holo_browse')} <a href="../note.html">Read</a>{sw_html('home.holo_sheets')} <a href="../sheets/index.html">Tools</a>{sw_html('home.holo_status')} <a href="../status/index.html">Status</a>.</p>
 </div>
 """
     with open(os.path.join(hdir, "index.html"), "w", encoding="utf-8") as f:
@@ -1046,7 +1046,6 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
 # (address in site/, fixed bar?, the page's own CSS to move its fixed parts below the bar)
 FRAMED_PAGES = (
     ("holodeck/index.html", False, ""),   # made by holodeck/build_index.py, when the holodeck is in the tree
-    ("two_stars.html", True, "#ui{top:calc(var(--sn-h) + var(--sn2-h) + 12px)}"),
 )
 
 
@@ -1060,19 +1059,12 @@ def frame_copied_pages(site_dir: str) -> int:
         if "class='sitenav'" in raw:
             continue
         subbar = ""
-        if rel == "two_stars.html":
-            subbar = section_line("tools", "two-stars", prefix="")
-        elif rel == "holodeck/index.html":
+        if rel == "holodeck/index.html":
             subbar = section_line("tools", "holodeck", prefix="../")
         raw = insert_site_nav(raw, active=nav_section_for(rel), prefix=nav_prefix_for(rel), fixed=fixed, extra_css=css, subbar=subbar)
         with open(path, "w", encoding="utf-8") as f:
             f.write(raw)
         n += 1
-    # Canonicalize sims/run1893/two_stars.html as a redirect stub to two_stars.html
-    sim_dir = os.path.join(site_dir, "sims", "run1893")
-    os.makedirs(sim_dir, exist_ok=True)
-    with open(os.path.join(sim_dir, "two_stars.html"), "w", encoding="utf-8") as f:
-        f.write(redirect_stub_html("../../two_stars.html", f"{SITE_BASE_URL}/two_stars.html", sw("home.stars_title"), "Two stars"))
     return n
 
 

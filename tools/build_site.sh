@@ -60,7 +60,7 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
 fi
 
 echo "== the assets"
-mkdir -p "$SITE/paper/figures" "$SITE/sims/run1893"
+mkdir -p "$SITE/paper/figures"
 if [ -d tools/fonts ]; then
   mkdir -p "$SITE/fonts"
   cp -f tools/fonts/*.woff2 "$SITE/fonts/"
@@ -70,7 +70,6 @@ cp -f paper/figures/*.svg "$SITE/paper/figures/"
 if [ -f holodeck/build.py ]; then
   "$PYTHON" holodeck/build.py --site "$SITE"
 fi
-cp -f sims/run1893/two_stars.html "$SITE/two_stars.html"
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
 # listing (paper/Exceptional-Universe-*.pdf, paper/index.html), which CI's job papers makes.

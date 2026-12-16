@@ -100,6 +100,8 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 10. `measured-compare` — Computed vs measured curves and bars ($1/\alpha(0)$ vs CODATA, NIST hydrogen-like levels, Bell CHSH $2\sqrt2$).
 11. `storey-ladder` — $E_0..E_{16}$ ladder of Cartan det, root counts, Coxeter clocks, Salem stretches $\lambda_n$, and born numbers.
 12. `climb-zoom` — Continuous zoom from $E_8$'s 8 rings to $E_9$'s 4 waves to $E_{12}$'s 4 null links as one object.
+13. `walker-cloud` — 3D electron point cloud (mixed and forward-walked pure $|\psi|^2$) and radial density $D(r)$ from signed walkers (`atoms/quantum`).
+14. `two-stars` — Two equal stars below the limit approaching on the screen: precomputed excess $u$, critical region $u \ge 1$, and clock $N = (1-u)/(1+u)$ (`gravity/screen`).
 
 ### Cell map
 
@@ -528,7 +530,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | gravity/holons | formula-only | Symbolic identity or textbook check at holons with no dedicated diagram needed |
 | gravity/waves | formula-only | Symbolic identity or textbook check at waves with no dedicated diagram needed |
 | gravity/projection | mercator-curve | Primary view: Schwarzschild clock N, ruler psi^2, horizon inversion at rho = M/2 |
-| gravity/screen | links-cone | Shares the E12 four-null-link screen and parity geometry |
+| gravity/screen | two-stars | Primary view: two stars below the limit approaching on the screen (excess u, critical region u >= 1, clock N) |
 | gravity/lens | mercator-curve | Shares the gravity projection / depth-y lens curves |
 | gravity/E13 | formula-only | Higher-dimension formula at E13 without dedicated multi-d canvas |
 | gravity/E14 | formula-only | Higher-dimension formula at E14 without dedicated multi-d canvas |
@@ -752,6 +754,7 @@ Twelve reusable renderers in `holodeck.js` consume precomputed JSON from `holode
 | num-pi/projection | storey-ladder | Transcendental birth at E9 projection in the E-series ladder |
 | num-ln2/projection | storey-ladder | Transcendental birth at E9 projection in the E-series ladder |
 | num-e/projection | storey-ladder | Transcendental birth at E9 projection in the E-series ladder |
+| atoms/quantum | walker-cloud | Primary view: electron cloud and radial density D(r) from signed walkers (H 1s, He 1s2/1s2s/1s2p, Li 2S/2P/boson) |
 
 ---
 

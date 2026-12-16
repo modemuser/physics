@@ -1627,7 +1627,6 @@ SITE_SECTIONS = (
         ("machine-view", sw("nav.machine_view"), "sheets/cheatsheet-unskewed.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
         ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
-        ("two-stars", sw("nav.two_stars"), "two_stars.html"),
     )),
     ("status", sw("nav.status"), "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
@@ -1664,7 +1663,7 @@ _SECTION_RULES = (
     ("method.html", "method"), ("how-it-was-made.html", "method"),
     ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
-    ("feynman.html", "tools"), ("two_stars.html", "tools"),
+    ("feynman.html", "tools"),
 )
 
 

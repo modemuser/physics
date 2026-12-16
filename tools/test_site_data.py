@@ -487,7 +487,7 @@ def check_nav(site_dir: str) -> None:
     assert sec_pages["method"] == ["Method", "Proofs", "Progress", "How it was made"], sec_pages["method"]
     assert sec_pages["tools"] == [
         "Tables", "One-page table", "By subject", "Machine view",
-        "Feynman diagrams", "Holodeck", "Two stars",
+        "Feynman diagrams", "Holodeck",
     ], sec_pages["tools"]
     assert sec_pages["status"] == [
         "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
@@ -523,7 +523,7 @@ def check_nav(site_dir: str) -> None:
     for rel in (
         "note.html", "book.html", "method.html", "progress.html", "proofs.html",
         "feynman.html", "sheets/index.html", "sheets/cheatsheet-big.html",
-        "holodeck/index.html", "two_stars.html",
+        "holodeck/index.html",
         "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
         "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
     ):
@@ -542,7 +542,7 @@ def check_nav(site_dir: str) -> None:
     # Rule 1 repeated-nav checks: 5+ top-bar/section-line links in <p> or <ul> fail; single body links pass
     with tempfile.TemporaryDirectory() as td:
         for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
-                    "method.html", "feynman.html", "how-it-was-made.html", "two_stars.html", "progress.html",
+                    "method.html", "feynman.html", "how-it-was-made.html", "progress.html",
                     "proofs.html", "proofs-old.html", "holodeck/index.html", "sheets/index.html",
                     "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
                     "hypercube/index.html", "sheets/pdg.html", "sheets/nist.html",

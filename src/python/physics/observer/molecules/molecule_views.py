@@ -16,6 +16,7 @@ from physics.cache import freeze
 from physics.observer.atoms.field import hartree_fock as HF
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import day_sums
 from physics.modem import projection as J
 from physics.observer.molecules import hydrogen as HM
 from physics.observer.nuclei import seesaws as S
@@ -49,8 +50,8 @@ def molecule_waves_and_projection(
     else:
         roots = [p_r] * Z_total + [n_r] * N_total + [e_r] * n_elec
 
-    f = sum(tick.day_sum(r) for r in roots)
-    s2 = sum(tick.alternating_sum(r) for r in roots)
+    f = sum(day_sums.day_sum(r) for r in roots)
+    s2 = sum(day_sums.alternating_sum(r) for r in roots)
     q = Fraction(-f, 6) + Fraction(s2, tick.DAY)
 
     ev = sum(F.sides(r)[0] for r in roots)

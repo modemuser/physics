@@ -9,6 +9,7 @@ from physics.modem.projection import lens
 from physics import observer as OB
 from physics.modem.demodulation import root_reading as RR
 from physics.math import kind as particles
+from physics.modem import day_sums
 
 
 def test_depth_shares_counts_agree() -> None:
@@ -66,10 +67,12 @@ def test_frames_and_the_now() -> None:
 def test_the_arrow() -> None:
     from physics.math.e8 import ROOTS
     from physics.machine import tick as TK
+    from physics.modem import day_sums
+    from physics.modem.stack import levels
     o = tuple(TK.STANDARD_ORDER); ro = tuple(reversed(o))
     R = {r: RR.read_root(r) for r in ROOTS}
     now = [r for r in ROOTS if R[r].in_the_now]
-    assert len(now) == 28 and all(abs(TK.level_after(r, t)) <= 1 for r in now for t in range(90))   # CRY-1653
+    assert len(now) == 28 and all(abs(levels.level_after(r, t)) <= 1 for r in now for t in range(90))   # CRY-1653
     assert all(R[r].drift_per_day == -R[r].f and RR.read_root(r, ro).drift_per_day == R[r].f for r in ROOTS)
     for n in (10, 12, 13):                                   # the same order leans the observer to the growing side
         fwd = OB.structural_observer(n, 0, RR.tick_order_in_En(n))
@@ -110,7 +113,7 @@ def test_drift_is_a_conserved_charge_hypercharge_in_the_ticks_frame() -> None:
     from physics.math.e8 import ROOTS
     from physics.observer.particles import vertices
     from physics.machine import tick as TK
-    f = {r: TK.day_sum(r) for r in ROOTS}
+    f = {r: day_sums.day_sum(r) for r in ROOTS}
     assert all(f[a] + f[b] + f[c] == 0 for a, b, c in vertices.triples())
     assert all(RR.drift_as_hypercharge(r) == particles.particle(r).Y for r in ROOTS)
     assert {r for r in ROOTS if f[r] == 0} == {r for r in ROOTS if particles.particle(r).Y == 0}

@@ -35,6 +35,8 @@ import numpy as np
 from physics.math.counts import DAY, YEAR
 from physics.math.e8 import CARTAN, ROOTS, THETA, Root, act, inner
 from physics.machine import tick
+from physics.modem.stack import levels
+from physics.modem import readout
 from physics.modem.stack import bit_readings as BR
 from physics.modem.stack import links as L
 
@@ -42,17 +44,17 @@ from physics.modem.stack import links as L
 @lru_cache(maxsize=None)
 def size_two() -> tuple[tuple[Root, int, int], ...]:
     """Every (root, tick of the day, bit) with |bit| = 2, standard order."""
-    return tuple((Root(r), t, g) for r in ROOTS for t, g in enumerate(tick.bits(r)) if abs(g) == 2)
+    return tuple((Root(r), t, g) for r in ROOTS for t, g in enumerate(readout.bits(r)) if abs(g) == 2)
 
 
 def ternary(root: Root) -> bool:
     """All thirty bits of the root in {-1, 0, 1}."""
-    return all(abs(g) <= 1 for g in tick.bits(root))
+    return all(abs(g) <= 1 for g in readout.bits(root))
 
 
 def stencil(root: Root, half: int = 2) -> tuple[int, ...]:
     """The bits from `half` ticks before to `half` ticks after the root's size-two tick (cyclic over the day)."""
-    g = tick.bits(root)
+    g = readout.bits(root)
     (t,) = [s for s, x in enumerate(g) if abs(x) == 2]
     return tuple(g[(t + d) % DAY] for d in range(-half, half + 1))
 
@@ -61,7 +63,7 @@ def line_excess(root: Root, k_min: int = 2, k_max: int = 2 * DAY, reading: str =
     """max over windows of k consecutive ticks, k_min <= k <= k_max, of |sum of the bits| - k: the move on one line (the
     stack's level) beyond one unit a tick. Bits repeat each day, so windows up to two days cover every remainder. The bit
     read as a step by `reading` (modem.stack.bit_readings, run 2768)."""
-    g = [BR.velocity(x, reading) for x in tick.bits(root)]
+    g = [BR.velocity(x, reading) for x in readout.bits(root)]
     best = -10 ** 9
     for t0 in range(DAY):
         s = 0
@@ -76,7 +78,7 @@ def link_path(root: Root, ticks: int = YEAR, order: str = L.DEFAULT, reading: st
     """The place of a lone chronon on the four links under the package's rule c -> c + g n_(link(t))
     (modem.screen.places, modem.stack.links), from c = 0: the point after each tick, the origin first. The bit read as a
     step by `reading` (modem.stack.bit_readings, run 2768)."""
-    g = [BR.velocity(x, reading) for x in tick.bits(root)]
+    g = [BR.velocity(x, reading) for x in readout.bits(root)]
     c, out = [0, 0, 0, 0], [(0, 0, 0, 0)]
     for t in range(ticks):
         c[L.link(t, order)] += g[t % DAY]
@@ -104,11 +106,11 @@ def interval(u) -> int:
 
 def mirror_level_steps(root: Root) -> tuple[Fraction, ...]:
     """The step a tick of l = n + <alpha_t, theta>/2, the stack level read from the mirror of s_0 (s_0 fixes l).
-    With n's step -g_(t+1) (machine.tick.stack_level_after): l's step is -(g_t + g_(t+1))/2."""
-    g = tick.bits(root)
+    With n's step -g_(t+1) (modem.stack.levels.stack_level_after): l's step is -(g_t + g_(t+1))/2."""
+    g = readout.bits(root)
     out = []
     for t in range(DAY):
-        n0, n1 = tick.stack_level_after(root, t), tick.stack_level_after(root, t + 1)
+        n0, n1 = levels.stack_level_after(root, t), levels.stack_level_after(root, t + 1)
         out.append(Fraction(n1 - n0) + Fraction(g[(t + 1) % DAY] - g[t], 2))
     return tuple(out)
 

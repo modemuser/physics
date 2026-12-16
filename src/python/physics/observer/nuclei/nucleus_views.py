@@ -9,7 +9,7 @@ import numpy as np
 
 from physics.bus import BondFrame
 from physics.modem.screen import reflect as F
-from physics.machine import chronon
+from physics.modem.screen import chronons
 from physics.modem.modulation.loop import YEAR
 from physics.modem.projection import lens
 from physics.modem import modulation as M, projection as J, screen
@@ -61,7 +61,7 @@ def nucleus_screen() -> dict[str, Any]:
 
     he4_spin = float(spin_isospin.touching(4, 2)["spin"])
 
-    w = chronon.Chronons()
+    w = chronons.Chronons()
     k0, l0 = deuts[0]
     k1, l1 = deuts[1]
     ia = w.add([S.place(k0, l0)])

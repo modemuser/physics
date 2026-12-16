@@ -115,7 +115,7 @@ def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
     from physics.modem import modulation
     w = tick.tick_matrix()
     g = next(tuple(int(x) for x in p.root) for p in particles.all_particles() if p.name == "gluon")
-    wg = tuple(int(x) for x in tick.act(w, g))
+    wg = tuple(int(x) for x in e8.act(w, g))
     v = modulation.piece(tuple(int(x) for x in a), 3)
     C = e8.CARTAN
 

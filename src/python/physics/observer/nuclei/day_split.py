@@ -1,7 +1,7 @@
 """The bottom of the nucleus (13 Dec, notes/NUCLEUS-BOTTOM.md): a root's day split into its charge part, its neutrino
 part and the rest; how each part spreads between holons on the raster with twelve neighbours; the balance of holons.
 
-One day convention: the thirty bits g_t = <w^t a, theta>, t = 0..29 (machine.tick.bits, CRY-1480); E and O the sums on
+One day convention: the thirty bits g_t = <w^t a, theta>, t = 0..29 (modem.readout.bits, CRY-1480); E and O the sums on
 even and odd ticks. Then (CRY-1559) Y = -(E + O)/6, T3 = (E - O)/30, Q = -(2E + 3O)/15. (observer.nuclei.census._eo_bits begins
 the day one tick later, so E and O are swapped there; `eo` here is the one convention.)
 
@@ -42,7 +42,7 @@ import numpy as np
 
 from physics.math import e8
 from physics.cache import freeze
-from physics.machine.tick import bits
+from physics.modem.readout import bits
 from physics.modem import modulation as _modem
 from physics.math.e8 import Root
 

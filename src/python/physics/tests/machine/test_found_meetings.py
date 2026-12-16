@@ -78,7 +78,7 @@ def test_the_switch_is_one_setting() -> None:
     raster, the chronons and the modem), read by the three engines."""
     s = config.SETTINGS['meeting_rules']
     assert s.value in RULES and s.kind == 'put in'
-    assert set(s.used_by) == {'modem.screen.raster.Raster', 'machine.chronon.Chronons', 'modem.screen.places.Places'}
+    assert set(s.used_by) == {'modem.screen.raster.Raster', 'modem.screen.chronons.Chronons', 'modem.screen.places.Places'}
     for rule in RULES:
         with config.override(meeting_rules=rule):
             assert config.get('meeting_rules') == rule
@@ -206,7 +206,7 @@ def _chronons_pair() -> Any:
     """An electron (the raster's first 'e' root) and its positron placed so that the modem brings them to one point at
     tick 7, as test_chronons places every pair (the opposite one 2 sum_(s<7) g_s n_L(s) away)."""
     from physics.math.e8 import Root
-    from physics.machine import chronon as chronons
+    from physics.modem.screen import chronons as chronons
     from physics.modem.stack import links as Lk
     from physics.modem.screen.places import Places
     a = Root(e8.ROOTS[int(E.roots_of('e', (0,))[0])])
@@ -221,7 +221,7 @@ def _chronons_pair() -> Any:
 
 
 def test_target_dirac_in_the_chronons_two_lights_nothing_ended() -> None:
-    """Dirac 1930 in E12 (machine.chronon with modem.screen.places): the electron and the positron the modem brings to one point
+    """Dirac 1930 in E12 (modem.screen.chronons with modem.screen.places): the electron and the positron the modem brings to one point
     meet once; under the found rule nothing ends, both go on as the two lights (their roots +-u2 in opposite phase,
     the pair's roots carried as polarisations), the charge is kept, and a step back to the start undoes it exactly."""
     with _found():

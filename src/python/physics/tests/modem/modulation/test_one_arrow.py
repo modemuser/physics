@@ -201,7 +201,7 @@ def test_the_counts_on_the_start() -> None:
 # ------------------------------------------------------------------------------------------------ 2. the wall
 
 def _pair_that_meets(meeting: str) -> Universe:
-    """an electron and a positron sent to one place in a slot where they meet within a day (machine.chronon's rule)"""
+    """an electron and a positron sent to one place in a slot where they meet within a day (modem.screen.chronons's rule)"""
     for slot in range(10):
         u = Universe.new(depths=(0.0, 0.5), meeting=meeting)
         u.prepare("electron", "e-", slot=slot)

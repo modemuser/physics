@@ -508,9 +508,9 @@ def _machine_modules_named_by_the_observer() -> tuple[str, ...]:
 
 
 def test_no_machine_module_bears_an_observers_name() -> None:
-    """Three sides (16 Dec): the machine names nothing, and that holds for its modules' names too: what machine/chronon.py
-    keeps (roots ticked by w, the bits they write, their undo stacks) is the machine's, named by what it is in E8: the
-    chronons; 'photon' is the observer's word for a null pair. A machine module is named by what it is in E8."""
+    """Three sides (16 Dec): the machine names nothing, and that holds for its modules' names too: machine/chronon.py
+    is a root carried by w, named by what it is in E8: the chronon (what the modem keeps of the chronons, their bits and
+    undo stacks, is modem/screen/chronons.py since run 2771); 'photon' is the observer's word for a null pair. A machine module is named by what it is in E8."""
     assert not _machine_modules_named_by_the_observer()
 
 

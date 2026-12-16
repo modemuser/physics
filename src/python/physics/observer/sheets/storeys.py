@@ -19,6 +19,7 @@ from physics.math.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, p
 from physics.math.e8 import Root, series as S
 from physics.modem.screen import reflect
 from physics.machine import tick
+from physics.modem import day_sums
 from physics.modem.projection import lens
 from physics.modem import modulation
 from physics.modem.modulation import tick_laws
@@ -247,8 +248,8 @@ def wave_shares(r: Root) -> dict[str, Fraction]:
     u = f s_2/(15 B) = sigma_e - sigma_o (the sides' u; not the tick shares alpha, omega: tests/modem/demodulation/test_two_pairs.py)."""
     b = modulation.brightness(r)
     B = b[1] + (DALETH // 2) * b[2] + GIMEL * b[3] + (DALETH // 5) * b[5]
-    f = Fraction(tick.day_sum(r))
-    s2 = Fraction(tick.alternating_sum(r))
+    f = Fraction(day_sums.day_sum(r))
+    s2 = Fraction(day_sums.alternating_sum(r))
     u = f * s2 / ((DALETH // 2) * B)
     so = (1 - u) / 2
     se = (1 + u) / 2

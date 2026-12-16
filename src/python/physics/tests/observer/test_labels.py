@@ -6,6 +6,7 @@ import sys
 from physics import config
 from physics.observer import dictionary as L
 from physics.observer.nuclei import seesaws as S
+from physics.math import e8
 
 SLOW: list[str] = []
 
@@ -43,9 +44,11 @@ def test_the_units_and_their_letters() -> None:
     """The four durations (13 Dec): tick, hour, day, year in ticks, matching the machine's constants, with the thing
     that lives that long and its Greek letters."""
     from physics.machine import tick
-    assert [(u.name, u.hebrew, u.ticks) for u in L.UNITS] == [("tick", "ℵ", 1), ("hour", "ℷ", tick.HOUR),
-                                                              ("day", "ℸ", tick.DAY), ("year", "ℶ", tick.YEAR)]
-    assert (tick.HOUR, tick.DAY, tick.YEAR) == (10, 30, 120)
+    from physics.math import e8
+    from physics.math import counts
+    assert [(u.name, u.hebrew, u.ticks) for u in L.UNITS] == [("tick", "ℵ", 1), ("hour", "ℷ", counts.HOUR),
+                                                              ("day", "ℸ", tick.DAY), ("year", "ℶ", counts.YEAR)]
+    assert (counts.HOUR, tick.DAY, counts.YEAR) == (10, 30, 120)
     assert [u.greek for u in L.UNITS] == [("α", "ω", "χ"), ("μ", "ξ"), ("ρ",), ("δ",)]
     assert [u.thing for u in L.UNITS] == ["chronon", "colour", "holon", "body"]
 
@@ -78,7 +81,7 @@ def test_the_hours_pair_is_colour() -> None:
         a = tuple(int(x) for x in p.root)
         mu, xi = L.hour_pair(a)
         assert ((mu, xi) == (0, 0)) == (L.carrier("colour").squared(a) == 0)
-        assert L.hour_pair(tuple(int(x) for x in tick.act(w, a))) == (-xi, mu - xi)
+        assert L.hour_pair(tuple(int(x) for x in e8.act(w, a))) == (-xi, mu - xi)
     g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == "gluon")
     assert L.hour_pair(g) == (1, 0)
 

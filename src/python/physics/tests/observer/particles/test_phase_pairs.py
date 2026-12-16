@@ -40,6 +40,7 @@ from fractions import Fraction
 import sympy as sp
 
 from physics.machine import tick
+from physics.modem import readout
 from physics.modem.demodulation import two_pairs as TP
 from physics.observer.particles import colour_table as CT
 from physics.observer.particles import hand_pairing as HP
@@ -77,7 +78,7 @@ def test_the_link_holds_on_the_fused_pairs() -> None:
     for s in PP.SECTORS:
         for v in PP.fused(s):
             ev, od = TP.sides(v)
-            g = tick.bits(v)
+            g = readout.bits(v)
             f, s2 = sum(g), sum(x if t % 2 == 0 else -x for t, x in enumerate(g))
             assert ev + od == TP.ticks(v)[1] + TP.surplus(v)
             assert (tick.DAY // 2) * (ev - od) == f * s2

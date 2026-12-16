@@ -10,7 +10,7 @@ import numpy as np
 
 from physics.math import e8
 from physics.modem.screen import reflect as F
-from physics.machine.chronon import Chronons
+from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy, m2

@@ -23,9 +23,11 @@ from fractions import Fraction
 from typing import Any, Callable, Iterable, Protocol, Sequence
 
 from physics.machine import tick
+from physics.math import e8
+from physics.math import counts
 
 Root = tuple[int, ...]
-TICK, HOUR, DAY, YEAR = 1, tick.HOUR, tick.DAY, tick.YEAR
+TICK, HOUR, DAY, YEAR = 1, counts.HOUR, tick.DAY, counts.YEAR
 
 
 class Engine(Protocol):
@@ -44,7 +46,7 @@ class Roots:
 
     def step(self, n: int = 1) -> None:
         for _ in range(n):
-            self.roots = [tuple(int(x) for x in tick.act(self.w, r)) for r in self.roots]
+            self.roots = [tuple(int(x) for x in e8.act(self.w, r)) for r in self.roots]
             self.t += 1
 
 

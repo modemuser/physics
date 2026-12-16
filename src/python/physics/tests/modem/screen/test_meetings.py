@@ -41,7 +41,7 @@ from physics.math.counts import DAY
 from physics.math.e8 import Root
 from physics.modem.screen import meetings as M
 from physics.modem.screen import raster as E, reflect
-from physics.machine.chronon import Chronons
+from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws as S

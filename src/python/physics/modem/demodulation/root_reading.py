@@ -33,12 +33,14 @@ class RootReading:
 
 def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
     from physics.machine import tick as TK
+    from physics.modem.stack import levels
+    from physics.modem import readout
     o = tuple(order) if order is not None else tuple(TK.STANDARD_ORDER)
-    g = TK.bits(root, o)
+    g = readout.bits(root, o)
     E = sum(1 for x in g if x == 0); Q = DAY - E
     f = sum(g)
     return RootReading(E, Q, sum(1 for x in g if x > 0), sum(1 for x in g if x < 0), f, Fraction(Q - E, DAY), f == 0,
-                       TK.stack_level_after(root, DAY, o))
+                       levels.stack_level_after(root, DAY, o))
 
 
 def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
@@ -109,5 +111,5 @@ def copy_walk_variance(drifts: list[int], days: int = 200, walkers: int = 2000, 
 
 def drift_as_hypercharge(root) -> Fraction:
     """-f/6: the hypercharge the day's drift reads, equal to particles.particle(root).Y (tested)."""
-    from physics.machine.tick import day_sum
+    from physics.modem.day_sums import day_sum
     return Fraction(-day_sum(root), 6)

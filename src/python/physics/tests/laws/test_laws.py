@@ -25,6 +25,8 @@ from physics.observer.quantum import net
 from physics.observer import quantum
 from physics.observer import spacetime
 from physics.machine import tick
+from physics.modem.stack import levels
+from physics.modem import day_sums
 from physics.observer.quantum import walk
 from physics.math.kind import Particle, all_particles
 
@@ -237,11 +239,11 @@ Tested: The tick w has order 30 on E8 (every root returns after 30 ticks), while
     """
     assert tick.tick_order() == 30
     assert bool((np.linalg.matrix_power(tick.tick_matrix(), 30) == e8.I8).all())
-    nz = [r for r in e8.ROOTS if tick.day_sum(r) != 0]
+    nz = [r for r in e8.ROOTS if day_sums.day_sum(r) != 0]
     assert len(nz) == 212
     for r in nz[::20]:
-        assert tick.stack_level_after(r, 30) == -tick.day_sum(r) != 0
-        assert tick.stack_level_after(r, 60) == -2 * tick.day_sum(r)
+        assert levels.stack_level_after(r, 30) == -day_sums.day_sum(r) != 0
+        assert levels.stack_level_after(r, 60) == -2 * day_sums.day_sum(r)
 
 
 def test_CRY_083_newtons_gravity():

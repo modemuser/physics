@@ -35,6 +35,7 @@ from physics.math.alphabet import DALETH
 from physics.math.e8 import Root
 from physics.modem.screen import reflect
 from physics.machine import tick
+from physics.modem import readout
 
 
 def storey_turns(n: int) -> tuple[int | None, tuple[int, ...]]:
@@ -56,8 +57,8 @@ def storey_turns(n: int) -> tuple[int | None, tuple[int, ...]]:
 
 
 def day_action(root: Root) -> int:
-    """S = sum over a day of g_t^2, the squared bits (machine.tick.bits)."""
-    return sum(g * g for g in tick.bits(root))
+    """S = sum over a day of g_t^2, the squared bits (modem.readout.bits)."""
+    return sum(g * g for g in readout.bits(root))
 
 
 def action_over(root: Root, ticks: int) -> int:

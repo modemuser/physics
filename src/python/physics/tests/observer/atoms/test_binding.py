@@ -38,7 +38,7 @@ def test_owed_a_fusion_sends_no_light() -> None:
     """Owed. Sent to one point under the 'fuse' meeting, a proton and an electron whose sum is a root merge into one
     place holding p + e (12 of 60 pairs, at tick 1), and the 18 goes nowhere. Since hydrogen is not one root, the merge
     itself is what is wrong: an atom is two places that stay two."""
-    from physics.machine import chronon as chronons
+    from physics.modem.screen import chronons as chronons
     from physics.modem.screen import places as PL
     fused = lost = 0
     for k, l in PAIRS:

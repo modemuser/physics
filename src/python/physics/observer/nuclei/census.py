@@ -20,13 +20,14 @@ from physics.math import e8
 from physics.observer import light
 from physics.modem import screen
 from physics.machine import tick
+from physics.modem import readout
 from physics.math.counts import RANK
 
 
 def _eo_bits(r: e8.Root) -> tuple[int, int]:
     """(E, O) of the day begun one tick later: the bits g_1..g_30 (g_30 = g_0), so E and O are the swapped sums of
-    machine.tick.bits (observer.nuclei.day_split.eo has the one convention)."""
-    v = tick.bits(r)
+    modem.readout.bits (observer.nuclei.day_split.eo has the one convention)."""
+    v = readout.bits(r)
     return (sum(v[1::2]), sum(v[0::2]))
 
 

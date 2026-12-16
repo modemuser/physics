@@ -21,6 +21,8 @@ from physics.math.alphabet import BETH, DALETH, GIMEL
 from physics.math.e8 import series as S
 from physics.modem.screen import reflect
 from physics.machine import tick
+from physics.math.e8 import orbits
+from physics.modem import readout
 from physics.modem.translation import action as A
 from physics.modem import modulation
 from physics.modem.modulation import tick_laws
@@ -61,7 +63,7 @@ def test_the_holon_counts_a_whole_action_a_day() -> None:
     actions = []
     for r in e8.ROOTS:
         root = e8.Root(r)
-        g = tick.bits(root)
+        g = readout.bits(root)
         per_tick |= {x * x for x in g}
         S_day = A.day_action(root)
         assert S_day == sum(x * x for x in g) == sum(reflect.sides(root))
@@ -69,7 +71,7 @@ def test_the_holon_counts_a_whole_action_a_day() -> None:
     assert per_tick == {0, 1, 4}
     assert min(x for x in per_tick if x) == 1
     assert set(actions) == {6, 12, 14, 15, 19, 20, 30}
-    assert Fraction(sum(actions), len(actions)) == 15 == DALETH * tick.mean_square_bit()
+    assert Fraction(sum(actions), len(actions)) == 15 == DALETH * readout.mean_square_bit()
 
 
 # ---- the holons: the action handed over in a meeting is whole -----------------------------------------------------------
@@ -80,7 +82,7 @@ def test_a_meeting_hands_over_whole_quanta() -> None:
     exactly it. Over one root of each of the tick's 23 rings against all 240 roots (6456 recoils): the least nonzero
     |Delta S| is 1, a single quantum; |Delta S| runs over 0 .. 9, 11, 13, 15 (0: only momentum moves; never 10, 12,
     14, never more than half a day)."""
-    firsts = [ring[0] for ring in tick.rings()]
+    firsts = [ring[0] for ring in orbits(tick.tick_matrix())]
     moved = A.handed_over(firsts, [e8.Root(r) for r in e8.ROOTS])
     assert moved and all(isinstance(x, int) for x in moved)
     assert min(abs(x) for x in moved if x) == 1

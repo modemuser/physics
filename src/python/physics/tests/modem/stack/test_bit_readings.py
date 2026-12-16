@@ -22,6 +22,8 @@ from collections import Counter
 from fractions import Fraction
 
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.math.e8 import ROOTS, Root, inner
 from physics.modem.screen.places import Places
 from physics.modem.stack import bit_readings as B
@@ -38,7 +40,7 @@ _HALF = Fraction(1, 2)
                   "tick a day with tau^2 = 1 - g^2 = -3: no real own time")
 def test_own_time_is_real_on_every_tick_with_the_bit_read_whole() -> None:
     """Target: for every root and tick, tau_t^2 = 1 - v_t^2 >= 0 with v_t = g_t."""
-    bad = [(r, t) for r in ROOTS for t, g in enumerate(tick.bits(r)) if B.own_time_squared(g, "whole") < 0]
+    bad = [(r, t) for r in ROOTS for t, g in enumerate(readout.bits(r)) if B.own_time_squared(g, "whole") < 0]
     assert not bad, f"{len(bad)} ticks with tau^2 < 0"
 
 
@@ -47,7 +49,7 @@ def test_own_time_is_real_on_every_tick_with_the_bit_read_in_halves() -> None:
     3/4 (a bit of size one), 0 (the size-two tick: light-like, the chronon is the reader +-theta)."""
     seen = Counter()
     for r in ROOTS:
-        for g in tick.bits(r):
+        for g in readout.bits(r):
             v, tau2 = B.velocity(g, "halves"), B.own_time_squared(g, "halves")
             assert tau2 + v * v == 1 and tau2 >= 0
             seen[tau2] += 1
@@ -60,7 +62,7 @@ def test_the_own_time_of_a_tick_is_the_part_across_the_reader() -> None:
     itself: <x_perp, x_perp>/2 = 1 - h^2, on every tick of every root. So tau^2 is not chosen: it is the half-norm of the
     part of the chronon across the reader, and it is never negative."""
     for r in ROOTS[::7] + _SIXTY[:4]:
-        g = tick.bits(r)
+        g = readout.bits(r)
         for t in range(tick.DAY):
             h, across = B.along_and_across(r, t)
             assert h == Fraction(g[t], 2) and across == 1 - h * h >= 0
@@ -69,10 +71,10 @@ def test_the_own_time_of_a_tick_is_the_part_across_the_reader() -> None:
 def test_on_average_the_reader_takes_one_eighth_of_the_one() -> None:
     """Over all 240 roots and 30 ticks the mean of h^2 is 1/8 = 1/rank (the mean of g^2 is 1/2, CRY-1208), so the mean
     own time squared is 7/8: the One of a chronon spread evenly over E8's eight directions, one of them the reader's."""
-    assert tick.mean_square_bit() == _HALF
+    assert readout.mean_square_bit() == _HALF
     n = len(ROOTS) * tick.DAY
-    assert sum(B.velocity(g, "halves") ** 2 for r in ROOTS for g in tick.bits(r)) / n == Fraction(1, 8)
-    assert sum(B.own_time_squared(g, "halves") for r in ROOTS for g in tick.bits(r)) / n == Fraction(7, 8)
+    assert sum(B.velocity(g, "halves") ** 2 for r in ROOTS for g in readout.bits(r)) / n == Fraction(1, 8)
+    assert sum(B.own_time_squared(g, "halves") for r in ROOTS for g in readout.bits(r)) / n == Fraction(7, 8)
 
 
 # ---------------------------------------------------------------------------------------------------- 2. the steps
@@ -123,15 +125,15 @@ def test_the_counts_and_the_clock_do_not_depend_on_the_reading() -> None:
     them (Schwarzschild's clock and ruler, the perihelion, light bending, observer.spacetime.gravity with M put in) read
     no velocity of the bit and are unchanged."""
     for r in ROOTS:
-        g = tick.bits(r)
+        g = readout.bits(r)
         for reading in B.READINGS:
-            assert sum(1 for x in g if B.velocity(x, reading) == 0) == tick.counts(r)[0]
+            assert sum(1 for x in g if B.velocity(x, reading) == 0) == readout.counts(r)[0]
 
 
 def test_the_day_drift_stays_linear_in_halves() -> None:
     """The day's drift sum_t v_t is linear in the root for the whole and the halves readings: sum g = f = <alpha, b>
     (Lean, CRY-056), sum h = f/2; the sign reading breaks it on exactly the 60 (f -+ 1)."""
-    b = tick.day_vector()
+    b = day_sums.day_vector()
     for r in ROOTS:
         f = inner(r, b)
         assert B.drift(r, "whole") == f and B.drift(r, "halves") == Fraction(f, 2)
@@ -144,13 +146,13 @@ def test_the_day_drift_stays_linear_in_halves() -> None:
 def test_alpha_is_the_share_of_own_time_read_in_halves() -> None:
     """Target (CRY-1557's reading, carried to the halves): sum_t tau_t = E for every root."""
     for r in ROOTS:
-        assert B.day_own_time(r, "halves") == (tick.counts(r)[0], 0)
+        assert B.day_own_time(r, "halves") == (readout.counts(r)[0], 0)
 
 
 def test_the_own_time_of_a_day_read_in_halves() -> None:
     """The fact behind the expected failure: sum_t tau_t = E + (sqrt3/2)(Q - s) exactly (a + b sqrt3), s = 1 on the 60."""
     for r in ROOTS:
-        e, q = tick.counts(r)
+        e, q = readout.counts(r)
         s = int(r in _SIXTY)
         assert B.day_own_time(r, "halves") == (e, Fraction(q - s, 2))
 
@@ -174,7 +176,7 @@ def test_the_halves_are_the_screen_steps_half_own_time() -> None:
     3360 ticks of size one only."""
     agree = Counter()
     for r in ROOTS:
-        for g in tick.bits(r):
+        for g in readout.bits(r):
             x2, half_T2 = B.screen_step_split(g)
             assert half_T2 == B.velocity(g, "halves") ** 2
             agree[(abs(g), x2 == B.own_time_squared(g, "halves"))] += 1
@@ -239,7 +241,7 @@ def test_read_in_halves_the_one_holds_on_both_levels_in_squares() -> None:
     = 1 for all 240, with sum h^2 = (Q + 3s)/4 (CRY-1587: sum g^2 = Q + 3s). The counted shares alpha + omega = 1
     (E + Q = 30) hold beside it under every reading."""
     for r in ROOTS:
-        e, q = tick.counts(r)
+        e, q = readout.counts(r)
         s = int(r in _SIXTY)
         v2, tau2 = B.day_squares(r, "halves")
         assert v2 + tau2 == tick.DAY and v2 == Fraction(q + 3 * s, 4) and e + q == tick.DAY
@@ -254,7 +256,7 @@ def test_a_unit_of_the_bit_in_which_every_bit_is_at_most_one_bit() -> None:
     """Target (Tom's, as he means it): a unit of the bit in which every bit of every root, every tick, has size at most
     one bit. The unit is the reader's half-norm <theta, theta>/2 = 1 measured along theta, i.e. h = g/<theta, theta>:
     h in {0, +-1/2, +-1}, and |h| = 1 only where the chronon is the reader."""
-    sizes = Counter(abs(B.velocity(g, "halves")) for r in ROOTS for g in tick.bits(r))
+    sizes = Counter(abs(B.velocity(g, "halves")) for r in ROOTS for g in readout.bits(r))
     assert max(sizes) == 1 and sizes == {0: 3780, _HALF: 3360, 1: 60}
 
 
@@ -264,7 +266,7 @@ def test_a_unit_of_the_bit_in_which_every_bit_is_at_most_one_bit() -> None:
 def test_a_unit_of_the_bit_in_which_every_carrying_tick_carries_exactly_one_bit() -> None:
     """Target (the 2 disappears): one unit u > 0 in which |g|/u = 1 on every tick that carries a bit. The candidates are
     the sizes the bits take; no one of them makes all equal."""
-    sizes = {abs(g) for r in ROOTS for g in tick.bits(r) if g}
+    sizes = {abs(g) for r in ROOTS for g in readout.bits(r) if g}
     assert any({Fraction(s, u) for s in sizes} == {1} for u in sizes)
 
 
@@ -289,7 +291,7 @@ def test_the_size_two_tick_read_whole_is_sideways_not_backwards() -> None:
     three ticks (-s, 2s, -s) make u with own time T = sum u = 0 and <u, u> = 6 > 0: sideways, neither forward nor back
     (run 2767). Read in halves the tick is light-like (tau^2 = 0) and the window u/2 still has T = 0, <u/2, u/2> = 3/2."""
     for r in _SIXTY:
-        g = tick.bits(r)
+        g = readout.bits(r)
         (t,) = [s for s, x in enumerate(g) if abs(x) == 2]
         assert B.own_time_squared(g[t], "whole") == -3 and B.own_time_squared(g[t], "halves") == 0
         T = t + tick.DAY if t < 1 else t

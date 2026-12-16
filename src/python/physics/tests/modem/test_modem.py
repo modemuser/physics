@@ -14,7 +14,9 @@ from physics.math import alphabet, kind as particles
 from physics.observer import si
 from physics.data import codata
 from physics.math.e8 import ROOTS
-from physics.machine.tick import day_sum, rings
+from physics.machine.tick import tick_matrix
+from physics.math.e8 import orbits
+from physics.modem.day_sums import day_sum
 from physics.tests.targets import expected_failure
 from physics.modem.projection.reading_point import reading_point
 
@@ -39,7 +41,7 @@ def test_brightness_adds_to_two_and_steady_is_day_sum() -> None:
 
 
 def test_period_is_ring_length() -> None:
-    length = {r: len(ring) for ring in rings() for r in ring}
+    length = {r: len(ring) for ring in orbits(tick_matrix()) for r in ring}
     assert all(modulation.period(a) == length[a] for a in ROOTS)
 
 
@@ -335,7 +337,8 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
 def test_the_strong_reads_a_third_of_a_day() -> None:
     """alpha_s = 3/ℸ = 3 alpha_W = 1/10 at the machine: the hour (CRY-NEW-182)"""
     from fractions import Fraction
-    from physics.machine.tick import HOUR, DAY
+    from physics.machine.tick import DAY
+    from physics.math.counts import HOUR
     from physics.modem import projection as P
     assert HOUR == 10 and 3 * HOUR == DAY
     assert P.strong_coupling() == Fraction(1, HOUR) == 3 * P.weak_coupling()

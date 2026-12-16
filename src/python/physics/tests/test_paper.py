@@ -18,6 +18,12 @@ from physics.observer.spacetime import gravity
 from physics.modem import projection
 from physics.observer import spacetime
 from physics.machine import tick
+from physics.math.e8 import orbits
+from physics.math.e8 import turns
+from physics.modem import readout
+from physics.modem.stack import levels
+from physics.modem import day_sums
+from physics.math.e8 import coxeter
 from physics.math.kind import all_particles, particle
 from physics.observer.blanks import list_blanks
 from physics.tests.targets import expected_failure
@@ -33,74 +39,74 @@ def test_storeys_roots_and_weyl_orders_CRY_1471():
 
 
 def test_W_has_order_30_in_all_256_orders_CRY_246():
-    orders = tick.all_orders()
+    orders = coxeter.all_orders()
     assert len(orders) == 256
     assert {tick.tick_order(o) for o in orders} == {30}
     assert tick.tick_order(tick.LITERAL_ORDER) == 30
 
 
 def test_day_vector_and_norm_CRY_056():
-    b = tick.day_vector()
+    b = day_sums.day_vector()
     assert b == (3, 6, 8, 15, 10, 6, 3, 1)
     assert e8.inner(b, b) == 30
     assert (tick.tick_matrix() @ np.array(b) == np.array(b)).all()
-    assert all(tick.day_sum(r) == e8.inner(r, b) for r in ROOTS)
+    assert all(day_sums.day_sum(r) == e8.inner(r, b) for r in ROOTS)
 
 
 def test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056():
     W30 = np.linalg.matrix_power(tick.tick_matrix(), 30)
     assert (W30 == e8.I8).all()
     for r in ROOTS[::7]:
-        assert tick.stack_level_after(r, 30) == -tick.day_sum(r)
-        assert tick.level_after(r, 30) == -tick.day_sum(r)
+        assert levels.stack_level_after(r, 30) == -day_sums.day_sum(r)
+        assert levels.level_after(r, 30) == -day_sums.day_sum(r)
 
 
 def test_bits_shift_by_one_under_W_CRY_1480():
     w = tick.tick_matrix()
     for r in ROOTS[::5]:
-        g, g1 = tick.bits(r), tick.bits(e8.act(w, r))
+        g, g1 = readout.bits(r), readout.bits(e8.act(w, r))
         assert g1 == g[1:] + g[:1]
-    assert len({tick.bits(r) for r in ROOTS}) == 240          # the 30 bits differ for all 240 roots
-    assert all(sum(tick.bits(r)) == tick.day_sum(r) for r in ROOTS)     # over a day the signed bits add to f [C CRY-1508]
+    assert len({readout.bits(r) for r in ROOTS}) == 240          # the 30 bits differ for all 240 roots
+    assert all(sum(readout.bits(r)) == day_sums.day_sum(r) for r in ROOTS)     # over a day the signed bits add to f [C CRY-1508]
 
 
 def test_mean_square_of_the_bit_is_one_half_CRY_1208():
-    assert tick.mean_square_bit() == F(1, 2)
+    assert readout.mean_square_bit() == F(1, 2)
 
 
 def test_classes_of_counts_2_6_60_52_60_50_10_CRY_1509():
-    c = Counter(tick.counts(r) for r in ROOTS)
+    c = Counter(readout.counts(r) for r in ROOTS)
     assert dict(c) == {(0, 30): 2, (10, 20): 6, (14, 16): 60, (15, 15): 52, (16, 14): 60, (18, 12): 50, (24, 6): 10}
-    assert all(sum(tick.counts(r)) == 30 for r in ROOTS)
+    assert all(sum(readout.counts(r)) == 30 for r in ROOTS)
 
 
 def test_126_empty_to_114_carrying_over_all_roots_and_ticks_CRY_1106():
-    E = sum(tick.counts(r)[0] for r in ROOTS)
+    E = sum(readout.counts(r)[0] for r in ROOTS)
     assert F(E, 240 * 30 - E) == F(126, 114)
 
 
 def test_counts_constant_on_the_23_rings_CRY_1508():
-    rings = tick.rings()
+    rings = orbits(tick.tick_matrix())
     assert len(rings) == 23
-    assert all(len({tick.counts(r) for r in ring}) == 1 for ring in rings)
+    assert all(len({readout.counts(r) for r in ring}) == 1 for ring in rings)
 
 
 def test_counts_are_a_function_of_the_day_sum_for_f_nonzero_and_three_classes_at_f_zero_CRY_1509():
     by_f: dict[int, set[tuple[int, int]]] = {}
     for r in ROOTS:
-        by_f.setdefault(tick.day_sum(r), set()).add(tick.counts(r))
+        by_f.setdefault(day_sums.day_sum(r), set()).add(readout.counts(r))
     assert all(len(v) == 1 for f, v in by_f.items() if f != 0)
     assert by_f[0] == {(0, 30), (10, 20), (18, 12)}
 
 
 def test_28_roots_close_212_do_not_CRY_080():
-    assert sum(1 for r in ROOTS if tick.day_sum(r) == 0) == 28
+    assert sum(1 for r in ROOTS if day_sums.day_sum(r) == 0) == 28
 
 
 def test_who_sits_in_each_class_particles_CRY_1509():
     t: dict[tuple[int, int], Counter[str]] = {}
     for r in ROOTS:
-        t.setdefault(tick.counts(r), Counter())[particle(r).name] += 1
+        t.setdefault(readout.counts(r), Counter())[particle(r).name] += 1
     assert t[(0, 30)] == {"W": 2}
     assert t[(10, 20)] == {"gluon": 6}
     assert t[(14, 16)] == {"Q": 30, "Qbar": 30}
@@ -111,10 +117,10 @@ def test_who_sits_in_each_class_particles_CRY_1509():
 
 
 def test_ring_of_nine_and_tick_is_ring_times_flip_CRY_1506_1507():
-    R9 = tick.ring_of_nine()
+    R9 = coxeter.ring_of_nine()
     assert e8.matrix_order(R9) == 9
-    assert e8.matrix_order(tick.tick_from_ring()) == 30
-    assert tick.ring_lengths_of_nine() == {9: 26, 3: 2}
+    assert e8.matrix_order(coxeter.tick_from_ring()) == 30
+    assert coxeter.ring_lengths_of_nine() == {9: 26, 3: 2}
     # (turn of the rest) . s_k has order 30 for each k = 0..8 [C CRY-1507]
     for k in range(9):
         # the rest of the nine in the standard order, then s_k
@@ -127,21 +133,21 @@ def test_latch_frame_is_A_plus_x_A_plus_y_A_minus_x_A_minus_y_CRY_1472_1435():
     group = {e8.S[1].tobytes(), e8.S[2].tobytes(), (e8.S[1] @ e8.S[2]).tobytes(), e8.I8.tobytes()}
     assert len(group) == 4                                    # ... the group they generate has order 4 (the latch)
     for r in ROOTS:
-        f0, f1, f2, f3 = tick.latch_frame(r)
-        A, x, y = tick.latch_parts(r)
+        f0, f1, f2, f3 = day_sums.latch_frame(r)
+        A, x, y = day_sums.latch_parts(r)
         assert (f0, f1, f2, f3) == (A + x, A + y, A - x, A - y)
         assert f0 + f2 == f1 + f3 == 2 * A
-        assert f0 == tick.day_sum(r)
+        assert f0 == day_sums.day_sum(r)
 
 
 def test_turn_of_three_and_of_four_CRY_809_1468_1470():
-    assert e8.matrix_order(tick.turn_of_three()) == 3
-    assert e8.matrix_order(tick.turn_of_four()) == 4
+    assert e8.matrix_order(turns.turn_of_three()) == 3
+    assert e8.matrix_order(turns.turn_of_four()) == 4
 
 
 def test_frame_is_four_days_120_is_four_times_30_CRY_1475():
-    C4i = np.rint(np.linalg.inv(tick.turn_of_four())).astype(np.int64)
-    b = np.array(tick.day_vector())
+    C4i = np.rint(np.linalg.inv(turns.turn_of_four())).astype(np.int64)
+    b = np.array(day_sums.day_vector())
     assert sum(e8.inner(np.linalg.matrix_power(C4i, i) @ b, np.linalg.matrix_power(C4i, i) @ b) for i in range(4)) == 120
 
 
@@ -219,7 +225,7 @@ def test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508():
     for u in (F(1, 3), F(-1, 3)):
         a, w = projection.alpha_omega_from_u(u)
         assert a * w == F(2, 9)
-    assert sum(1 for r in ROOTS if F(tick.counts(r)[0] * tick.counts(r)[1], 900) == F(2, 9)) == 6
+    assert sum(1 for r in ROOTS if F(readout.counts(r)[0] * readout.counts(r)[1], 900) == F(2, 9)) == 6
 
 
 # ---------------------------------------------------------------- Part III: what is measured
@@ -400,9 +406,9 @@ def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
     """Paper: level_(t+1) = level_t - g_t with g_t = <w^t a, theta>.  The E9 action (s_0 last) moves the level by -g_(t+1) at tick t,
     so the two differ by g_0 - g_t inside a day and agree at 0 and 30.  Recorded as a convention note, not a failure."""
     for r in ROOTS[::9]:
-        g = tick.bits(r)
+        g = readout.bits(r)
         for t in range(0, 31):
-            assert tick.stack_level_after(r, t) - tick.level_after(r, t) == g[0] - g[t % 30]
+            assert levels.stack_level_after(r, t) - levels.level_after(r, t) == g[0] - g[t % 30]
 
 
 def test_blanks_are_all_functions_that_raise():
@@ -440,7 +446,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices"),
-    "The three sides: machine, modem and observer": ("sides",),
+    "The three sides: machine, modem and observer": ("sides", "labels"),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon",
                                                           "bracket"),
     "Thermodynamics": ("est_thermodynamics",),

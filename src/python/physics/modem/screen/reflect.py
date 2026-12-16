@@ -22,6 +22,7 @@ from physics.math import e8, kind as P
 from physics.cache import freeze
 from physics.math.e8 import Root
 from physics.machine import tick
+from physics.math.e8 import orbits
 from physics.math.counts import RANK
 
 _ROOTS: tuple[Root, ...] = tuple(Root(r) for r in e8.ROOTS)
@@ -104,7 +105,7 @@ def turn(a: Root, a2: Root) -> str:
 
 @lru_cache(maxsize=None)
 def _rings() -> tuple[tuple[Root, ...], ...]:
-    return tuple(tuple(Root(r) for r in ring) for ring in tick.rings())
+    return tuple(tuple(Root(r) for r in ring) for ring in orbits(tick.tick_matrix()))
 
 
 # ---- the seesaw and recoil (run 2449) -----------------------------------------------------------------------------------

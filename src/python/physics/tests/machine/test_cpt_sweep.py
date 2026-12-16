@@ -37,7 +37,8 @@ from physics.observer.atoms import on_the_net
 from physics.math.e8 import Root
 from physics.modem.screen import quasicrystal as H, raster as E
 from physics.modem.modulation import loop as Lp
-from physics.machine import tick, chronon as Wd
+from physics.machine import tick
+from physics.modem.screen import chronons as Wd
 from physics.modem.screen import quasicrystal_meetings as HM, places as Pl, chronon_meetings as WM
 from physics.modem.stack import links as Lk
 from physics.observer.quantum import gravity_entangles as GE, thread as th, walk as QW
@@ -238,7 +239,7 @@ def _pairs(n: int = 1500, seed: int = 11) -> list[tuple[Any, ...]]:
 
 @lru_cache(maxsize=None)
 def row_chronons(kind: str) -> dict[str, Cell]:
-    """The chronons' meeting (machine.chronon, 'reflect', 'recoil', 'annihilate', 'fuse') as a map M on the pair; the
+    """The chronons' meeting (modem.screen.chronons, 'reflect', 'recoil', 'annihilate', 'fuse') as a map M on the pair; the
     meeting sits at the tick's boundary, so its reversal is M X M = X. C: both roots negated; P: the chronons keeps no
     place (modem.screen.places has them), the identity; T: +-c0 on both (the only inverters that meet the hop, 2718).
     Measure: the share of the sampled pairs on which the check fails."""
@@ -288,7 +289,7 @@ def _gas_meeting() -> tuple[tuple[Any, ...], ...]:
 
 @lru_cache(maxsize=None)
 def row_places(kind: str) -> dict[str, Cell]:
-    """E12's tick with the modem's places (modem.screen.places on machine.chronon; links 'forward then mirror'), n = 16 ticks
+    """E12's tick with the modem's places (modem.screen.places on modem.screen.chronons; links 'forward then mirror'), n = 16 ticks
     (the link order's period divides it). C: every root negated; P: every place through the centre, c -> -c (the
     raster's P; the modem's own parity J/2 - I is no map of a body's hop, test_the_modems_parity_is_no_map_of_a_hop);
     T: reverse (below) with each of the sixty inverters and either sign (places mirrored by the reversed link order).
@@ -762,7 +763,7 @@ def test_which_reversals_the_holon_rules_admit() -> None:
 def test_target_radiation_does_not_depend_on_the_order_of_adding() -> None:
     """Target (rule 2): an electron and its positron meeting radiate two lights, and the run is the same whichever of
     the two was added first: no rule of motion reads a label of bookkeeping. Reached in run 2750: e_j goes to the
-    one positive now (machine.chronon lists it first), P e_j to the other (tests/machine/test_cpt_findings)."""
+    one positive now (modem.screen.chronons lists it first), P e_j to the other (tests/machine/test_cpt_findings)."""
     a = ROOTS[5]
     gas = _gas_meeting()[:2]
     assert gas[0][0] == (a,)

@@ -35,6 +35,7 @@ from physics.math import kind as P
 from physics.math.e8 import CARTAN, Root
 from physics.math.e8 import THETA as _THETA
 from physics.machine import tick
+from physics.modem import readout
 from physics.modem import modulation as M
 from physics.modem.demodulation import two_pairs as TP
 
@@ -127,7 +128,7 @@ def charges(v: Sequence[int]) -> tuple[Fraction, Fraction]:
 
 def interference(a: Sequence[int], b: Sequence[int]) -> tuple[int, int]:
     """2 (<g_a, g_b> over the even ticks, over the odd ticks): what the meeting adds to the sides of a + b."""
-    ga, gb = tick.bits(_vec(a)), tick.bits(_vec(b))
+    ga, gb = readout.bits(_vec(a)), readout.bits(_vec(b))
     ev = sum(x * y for t, (x, y) in enumerate(zip(ga, gb)) if t % TWO == 0)
     od = sum(x * y for t, (x, y) in enumerate(zip(ga, gb)) if t % TWO)
     return TWO * ev, TWO * od
@@ -137,7 +138,7 @@ def interference(a: Sequence[int], b: Sequence[int]) -> tuple[int, int]:
 
 def half_day_ticks(v: Sequence[int]) -> tuple[int, int]:
     """(Q_e, Q_o): the ticks with a bit among the even and among the odd ticks of the day."""
-    g = tick.bits(_vec(v))
+    g = readout.bits(_vec(v))
     return (sum(1 for t, x in enumerate(g) if x and t % TWO == 0), sum(1 for t, x in enumerate(g) if x and t % TWO))
 
 

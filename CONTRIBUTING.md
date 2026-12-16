@@ -94,6 +94,7 @@ them there.
     lake build                    # the six libraries: minutes with our release build (only what changed), hours without it
     lake build Physics.E8.Basic   # one module and what it imports
     tools/build_site.sh           # every page into site/, as GitHub Pages serves it (needs pandoc for the web papers)
+    tools/build_site.sh --fast    # the pages only, in seconds after a change (no TeX; procedure/building-the-site.md)
 
 Build one module at a time on a laptop (`lake build <Module>`): the trunk alone takes about 22 minutes and 10.6 GB, and
 some modules need up to 16 GB (`tools/heavy_modules.log`; `tools/claim.py` flags the heavy modules a claim depends on).

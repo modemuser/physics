@@ -13,8 +13,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ANCHORS = os.path.join(ROOT, "site", "book", "anchors.json")
 
 
+def wait_for_book(timeout: float = 900.0) -> None:
+    """When the site is built in lanes (tools/build_fast.py), the book is made beside the other pages: the lane that
+    makes it touches the file named by BOOK_ANCHORS_READY when site/book/anchors.json is written, and a page that
+    links into the book waits for it here. Without that variable there is nothing to wait for."""
+    flag = os.environ.get("BOOK_ANCHORS_READY", "")
+    if not flag:
+        return
+    import time
+    t0 = time.monotonic()
+    while not os.path.exists(flag):
+        if time.monotonic() - t0 > timeout:
+            raise TimeoutError(f"the book's anchors were not ready after {timeout:.0f} s ({flag})")
+        time.sleep(0.1)
+
+
 @functools.lru_cache(maxsize=1)
 def _where() -> dict[str, str]:
+    wait_for_book()
     try:
         return json.load(open(ANCHORS, encoding="utf-8"))
     except (OSError, ValueError):

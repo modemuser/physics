@@ -185,6 +185,62 @@ def _prep_markdown(raw_md: str) -> tuple[str, str]:
     return md_title, ''.join(out)
 
 
+# ---- the pandoc pass, kept by its inputs (16 Dec) -----------------------------------------------------------------
+# A page's pandoc pass depends only on what it reads: the command, the files written next to the input (the input
+# itself, the template, the metadata, the citation style), the filter and what the filter reads, the bibliography and
+# pandoc's version. Its output is kept in .cache/webbook/ (not tracked) under a hash of all of them, so a page whose
+# inputs did not change is not read by pandoc again; WEBBOOK_NO_CACHE=1 runs pandoc every time.
+CACHE_DIR = root + '/.cache/webbook'
+_PANDOC_READS = ('scripts/webbook.lua', 'scripts/webbook_live.json', 'registry/chapters.json', 'paper/refs.bib')
+_PANDOC_VERSION = None
+
+
+def _pandoc_version() -> str:
+    global _PANDOC_VERSION
+    if _PANDOC_VERSION is None:
+        _PANDOC_VERSION = subprocess.run(['pandoc', '--version'], capture_output=True, text=True).stdout
+    return _PANDOC_VERSION
+
+
+def _pandoc_key(cmd: list, d: str) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    for part in [_pandoc_version()] + [c.replace(d, '<tmp>') for c in cmd]:
+        h.update(part.encode('utf-8')); h.update(b'\0')
+    for name in sorted(os.listdir(d)):
+        h.update(name.encode('utf-8')); h.update(b'\0')
+        with open(os.path.join(d, name), 'rb') as f: h.update(f.read())
+        h.update(b'\0')
+    for rel in _PANDOC_READS:
+        p = os.path.join(root, rel)
+        h.update(rel.encode('utf-8')); h.update(b'\0')
+        if os.path.exists(p):
+            with open(p, 'rb') as f: h.update(f.read())
+        h.update(b'\0')
+    return h.hexdigest()
+
+
+def _pandoc_cached(cmd: list, d: str, out_path: str) -> str:
+    """Run the pandoc command `cmd` (whose -o is out_path) or take its output from the cache; returns the output."""
+    use = os.environ.get('WEBBOOK_NO_CACHE', '') != '1'
+    key = _pandoc_key(cmd, d) if use else ''
+    kept = os.path.join(CACHE_DIR, key + '.html')
+    if use and os.path.exists(kept):
+        with open(kept, encoding='utf-8') as f:
+            return f.read()
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=root)
+    if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
+    if r.returncode: sys.exit(r.returncode)
+    with open(out_path, encoding='utf-8') as f:
+        t = f.read()
+    if use:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        tmp = kept + f'.{os.getpid()}.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f: f.write(t)
+        os.replace(tmp, kept)
+    return t
+
+
 def build(tex_name, out_name, page, title):
     md = tex_name.endswith('.md')   # a Markdown page at the repository's root (HOW-IT-WAS-MADE.md), else a paper in paper/
     src = f'{root}/{tex_name}' if md else f'{root}/paper/{tex_name}'
@@ -251,13 +307,10 @@ $body$
            '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page in ('questions', 'answers') else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
            '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
-           '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', f'{SITE}/{out_name}', inp]
+           '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', d + '/out.html', inp]
     if md and md_title:
         cmd.extend(['-M', f'title={md_title}'])
-    r = subprocess.run(cmd, capture_output=True, text=True, cwd=root)
-    if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
-    if r.returncode: sys.exit(r.returncode)
-    t = open(f'{SITE}/{out_name}').read()
+    t = _pandoc_cached(cmd, d, d + '/out.html')   # pandoc writes beside its input: a page in site/ is only ever whole
     badge = lambda k: f'<span class="astate astate-{k}">{sw_html("answers.state_" + k)}</span>'
     t = re.sub(r'(<span id="[^"]*" class="runin">)(<strong>.*?</strong></span>) WBASTATE(\w+)WB ?',
                lambda m: f'{m.group(1)}{badge(m.group(3))} {m.group(2)} ', t)   # the badge inline in the heading, before the question
@@ -667,13 +720,51 @@ ANCHOR_ALIASES = {
 ANCHOR_ALIASES['article-illustrated'] = ANCHOR_ALIASES['article']
 
 
+_TAG_OPEN = re.compile(r'<[a-zA-Z0-9]+\b')
+
+
+def _tag_with_id(t: str, target_id: str, start: int = 0):
+    """(start, end) of the first tag that carries id="target_id", as the pattern <name ... id="target_id" ...> finds
+    it, or None. Found by the id itself and not by trying the pattern at every '<' of a page of megabytes (that took
+    37 s a build, 16 Dec)."""
+    needle = f'id="{target_id}"'
+    i = t.find(needle, start)
+    while i >= 0:
+        if i == 0 or not (t[i - 1].isalnum() or t[i - 1] == '_'):   # \bid: no word character before the id
+            gt = t.rfind('>', 0, i)
+            m = _TAG_OPEN.search(t, gt + 1, i)
+            if m:
+                end = t.find('>', i + len(needle))
+                if end >= 0:
+                    return m.start(), end + 1
+        i = t.find(needle, i + 1)
+    return None
+
+
+_ID_ATTR = re.compile(r'id="([^"]*)"')
+
+
 def apply_anchor_aliases(t, page):
     """Preserve retired live anchors as hidden span aliases right at their current targets."""
-    for old_id, target_id in ANCHOR_ALIASES.get(page, ()):
+    pairs = ANCHOR_ALIASES.get(page, ())
+    olds = [o for o, _ in pairs]
+    if len(set(olds)) == len(olds) and not set(olds) & {g for _, g in pairs}:
+        # no alias names another alias (none repeated, none a target): one pass over the page finds every place
+        have = {m.group(1): m.start() for m in reversed(list(_ID_ATTR.finditer(t)))}   # each id's first place
+        at = {}
+        for g in {g for o, g in pairs if o not in have}:
+            hit = _tag_with_id(t, g, have[g]) if g in have else None
+            at[g] = hit[0] if hit else None
+        ins = [(at[g], k, o) for k, (o, g) in enumerate(pairs) if o not in have and at.get(g) is not None]
+        for pos, _, o in sorted(ins, reverse=True):
+            t = t[:pos] + f'<span id="{o}" aria-hidden="true"></span>' + t[pos:]
+        return t
+    for old_id, target_id in pairs:
         if f'id="{old_id}"' in t:
             continue
-        pat = re.compile(rf'(<[a-zA-Z0-9]+\b[^>]*?\bid="{re.escape(target_id)}"[^>]*>)')
-        t, _ = pat.subn(lambda m: f'<span id="{old_id}" aria-hidden="true"></span>{m.group(1)}', t, count=1)
+        at = _tag_with_id(t, target_id)
+        if at is not None:
+            t = t[:at[0]] + f'<span id="{old_id}" aria-hidden="true"></span>' + t[at[0]:]
     return t
 
 
@@ -1158,23 +1249,47 @@ def beat_heads():
     open(p, 'w').write(s + '\n')
     print(f'recorded {len(spec["heads"])} heads in holodeck/article_beats.json')
 
+def _job(name):
+    """One independent piece of the web pages (run in its own process; the pieces write different files)."""
+    t = site_common.SITE_TITLE
+    if name == 'note': build('note.tex', 'note.html', 'note', f'{t}: the note')
+    elif name == 'letter': build('letter.tex', 'letter.html', 'letter', f'{t}: the letter')
+    elif name == 'article': build('article.tex', 'article.html', 'article', f'{t}: the article')
+    elif name == 'article-illustrated':
+        build('article.tex', 'article-illustrated.html', 'article-illustrated', sw('wb.title_illus', title=t))
+        return illustrate('article-illustrated.html', 'article-illustrated.html')
+    elif name == 'book':
+        build('book.tex', 'book.html', 'book', f'{t}: the book')
+        return split_book()
+    elif name == 'questions': build('questions.tex', 'questions.html', 'questions', sw('wb.title_questions', title=t))
+    elif name == 'answers': build('answers.tex', 'answers.html', 'answers', f'{t}: answers')
+    elif name == 'method': build('METHOD.md', 'method.html', 'method', f'Method — {t}')
+    elif name == 'made': build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', sw('wb.title_made', title=t))
+    return None
+
+
 if __name__ == '__main__':
     if '--beat-heads' in sys.argv: beat_heads(); sys.exit(0)
     ensure_svgs()
-    build('note.tex', 'note.html', 'note', f'{site_common.SITE_TITLE}: the note')
-    build('letter.tex', 'letter.html', 'letter', f'{site_common.SITE_TITLE}: the letter')
-    build('article.tex', 'article.html', 'article', f'{site_common.SITE_TITLE}: the article')
-    if HOLO:
-        build('article.tex', 'article-illustrated.html', 'article-illustrated', sw('wb.title_illus', title=site_common.SITE_TITLE))
-        n_ill, n_all = illustrate('article-illustrated.html', 'article-illustrated.html')
-    if os.path.exists(root + '/paper/book.tex'):
-        build('book.tex', 'book.html', 'book', f'{site_common.SITE_TITLE}: the book')
-        sb = split_book()
+    jobs = ['book', 'note', 'letter', 'article']   # the book first: it is the longest
+    if HOLO: jobs.append('article-illustrated')
+    if not os.path.exists(root + '/paper/book.tex'): jobs.remove('book')
+    if os.path.exists(root + '/paper/questions.tex'): jobs.append('questions')
+    if os.path.exists(root + '/paper/answers.tex'): jobs.append('answers')
+    if os.path.exists(root + '/METHOD.md'): jobs.append('method')
+    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): jobs.append('made')
+    # the pieces run side by side (WEBBOOK_WORKERS processes, 4 by default; 1 runs them one after another here)
+    workers = int(os.environ.get('WEBBOOK_WORKERS', '4') or 1)
+    if workers > 1:
+        import concurrent.futures
+        with concurrent.futures.ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as ex:
+            res = dict(zip(jobs, ex.map(_job, jobs)))
+    else:
+        res = {j: _job(j) for j in jobs}
+    if 'book' in res:
+        sb = res['book']
         print(f"book: {sb['pages']} pages in site/book/, {sb['anchors']} anchors in site/book/anchors.json")
-    if os.path.exists(root + '/paper/questions.tex'): build('questions.tex', 'questions.html', 'questions', sw('wb.title_questions', title=site_common.SITE_TITLE))
-    if os.path.exists(root + '/paper/answers.tex'): build('answers.tex', 'answers.html', 'answers', f'{site_common.SITE_TITLE}: answers')
-    if os.path.exists(root + '/METHOD.md'): build('METHOD.md', 'method.html', 'method', f'Method — {site_common.SITE_TITLE}')
-    if os.path.exists(root + '/HOW-IT-WAS-MADE.md'): build('HOW-IT-WAS-MADE.md', 'how-it-was-made.html', 'made', sw('wb.title_made', title=site_common.SITE_TITLE))
+    if HOLO: n_ill, n_all = res['article-illustrated']
     print('wrote site/: note.html, letter.html, article.html' + (f', article-illustrated.html ({n_ill} of {n_all} beats on the stage)' if HOLO else '') + (', book.html' if os.path.exists(root + '/paper/book.tex') else '')
           + (', questions.html' if os.path.exists(root + '/paper/questions.tex') else '')
           + (', answers.html' if os.path.exists(root + '/paper/answers.tex') else '')

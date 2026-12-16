@@ -476,7 +476,7 @@ class Pages:
         self._rests = {}
         self._decl = {}
         orig_imports, orig_decl = reg.imports, reg.find_decl
-        reg.imports = lambda p: self._imports.setdefault(p, orig_imports(p))
+        reg.imports = lambda p: self._imports[p] if p in self._imports else self._imports.setdefault(p, orig_imports(p))
         reg.find_decl = lambda p, d: self._decl[(p, d)] if (p, d) in self._decl else self._decl.setdefault((p, d), orig_decl(p, d))
         orig_sections = reg.sections_of
 
@@ -487,14 +487,41 @@ class Pages:
             return orig_sections(r)
         reg.sections_of = sections_of
         self.stats = collections.Counter()
+        self._public_memo = {}
+        self.written = set()      # the pages written (or found unchanged) by this run
         self._page_dropped = 0
         self.unresolved = []
         self.no_folder = []
+
+    def write(self, name, text):
+        """Write a page of claims/ only when it differs from the file there (a rebuild leaves unchanged pages alone)."""
+        self.written.add(name)
+        path = os.path.join(self.out, name)
+        try:
+            with open(path, encoding="utf-8", newline="") as f:
+                if f.read() == text:
+                    return
+        except OSError:
+            pass
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
 
     def public_words(self, text, track=True):
         """Filter sentences with banned public-page phrases and map tower->series, spine->book, rope->line of work."""
         if not text:
             return ""
+        hit = self._public_memo.get(text)   # the same text gives the same words (a record is shown on many pages)
+        if hit is None:
+            before = self._page_dropped
+            out = self._public_words(text)
+            hit = self._public_memo[text] = (out, self._page_dropped - before)
+            self._page_dropped = before
+        if track:
+            self._page_dropped += hit[1]
+        return hit[0]
+
+    def _public_words(self, text):
+        track = True
         parts = re.split(r"(?<=[.!?])\s+", str(text).strip())
         kept = []
         for s in parts:
@@ -1027,8 +1054,7 @@ class Pages:
             return
         self._page_dropped = 0
         d = self.claim_data(r)
-        with open(os.path.join(self.out, f"{d['id']}.html"), "w", encoding="utf-8") as f:
-            f.write(self.html_page(d))
+        self.write(f"{d['id']}.html", self.html_page(d))
         self.stats["pages"] += 1
         if self._page_dropped:
             self.stats["dropped_sentences"] += self._page_dropped
@@ -1045,8 +1071,7 @@ class Pages:
             body = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(rid)}</title>"
                     f"<meta http-equiv='refresh' content='0; url={html.escape(target)}'></head>"
                     f"<body><p>Moved to <a href='{html.escape(target)}'>{html.escape(rid)} on Progress</a>.</p></body></html>\n")
-        with open(os.path.join(self.out, f"{rid}.html"), "w", encoding="utf-8") as f:
-            f.write(body)
+        self.write(f"{rid}.html", body)
         self.stats["old_map_stubs"] += 1
 
     def established_html(self, d):
@@ -1114,8 +1139,7 @@ class Pages:
     def established_page(self, d):
         eid = d["id"]
         self._page_dropped = 0
-        with open(os.path.join(self.out, f"{eid}.html"), "w", encoding="utf-8") as f:
-            f.write(self.established_html(d))
+        self.write(f"{eid}.html", self.established_html(d))
         self.stats["established_pages"] += 1
         self.stats["pages"] += 1
         if self._page_dropped:
@@ -1139,8 +1163,7 @@ class Pages:
                         f"<meta http-equiv='refresh' content='0; url={html.escape(target_id)}.html'>"
                         f"<script>location.replace({json.dumps(target_id + '.html')} + (location.hash || ''));</script>"
                         f"</head><body><p>Moved to <a href='{html.escape(target_id)}.html'>{html.escape(target_id)}</a>.</p></body></html>\n")
-            with open(os.path.join(self.out, f"{ph}.html"), "w", encoding="utf-8") as f:
-                f.write(body)
+            self.write(f"{ph}.html", body)
 
     # ================================================================================================
     # GitHub Markdown (the issue body)
@@ -1383,8 +1406,7 @@ class Pages:
             "})();</script>"
         )
         idx_title = f"Claims — {_SC.SITE_TITLE}" if _SC is not None else "Claims: every record by book section"
-        with open(os.path.join(self.out, "index.html"), "w", encoding="utf-8") as f:
-            f.write(self.page(idx_title, "all claims", "".join(b) + resolver))
+        self.write("index.html", self.page(idx_title, "all claims", "".join(b) + resolver))
 
     def rows(self, rs):
         out = ["<table class='idx'>"]
@@ -1438,10 +1460,6 @@ def main(argv=None):
         f.write(_SC.site_css(font_prefix="../fonts/") if _SC is not None else CSS)
 
     only = {x.upper() for x in a.only} if a.only else None
-    if only is None:
-        for fn in os.listdir(out):
-            if fn.endswith(".html"):
-                os.remove(os.path.join(out, fn))
     for r in latest_records(root, only):
         P.claim_page(r)
     for d in getattr(reg, "established", []) or []:
@@ -1450,6 +1468,9 @@ def main(argv=None):
     if only is None:
         P.write_placeholder_stubs()
         P.index_page()
+        for fn in os.listdir(out):   # a page no record makes any more goes
+            if fn.endswith(".html") and fn not in P.written:
+                os.remove(os.path.join(out, fn))
 
     s = P.stats
     print(f"pages: {s['pages']}  (in {out})")

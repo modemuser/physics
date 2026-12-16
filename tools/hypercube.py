@@ -298,15 +298,15 @@ const D = JSON.parse(document.getElementById("data").textContent);
 const P = D.points;
 const PLANES = [["TL", 0, 1], ["TM", 0, 2], ["TΘ", 0, 3], ["LM", 1, 2], ["LΘ", 1, 3], ["MΘ", 2, 3]];
 const ang = [0, 0, 0, 0, 0, 0];
-const SPEED = { 0: 0.11, 5: 0.07 };
+const SPIN = 0.15;   // play: the view turns about the vertical axis; the 4D angles stay
 const LAYERS = [
-  ["corner-even", "corners, even class", true, "--even"], ["corner-odd", "corners, odd class", true, "--odd"],
-  ["axis", "axes (doubled)", true, "--axis"], ["root", "constants on the roots", true, "--root"],
-  ["laws", "laws", true, "--law"], ["between", "in-between laws", true, "--between"],
+  ["corner-even", "corners, even class", false, "--even"], ["corner-odd", "corners, odd class", false, "--odd"],
+  ["axis", "axes (doubled)", false, "--axis"], ["root", "constants on the roots", true, "--root"],
+  ["laws", "laws", false, "--law"], ["between", "in-between laws", false, "--between"],
   ["mid", "edge midpoints", false, "--mid"], ["caps", "24-cell caps", false, "--cap"],
-  ["switch", "cube of switches", false, "--switch"], ["edges", "tesseract edges", true, "--edge"]];
+  ["switch", "cube of switches", true, "--switch"], ["edges", "tesseract edges", true, "--edge"]];
 const on = {};
-let playing = true, yaw = 0.55, pitch = 0.32, zoom = 1, persp4 = 0.22, tween = null, drag = null, hover = -1;
+let playing = true, yaw = 0.5, pitch = 0.28, zoom = 1, persp4 = 0.22, tween = null, drag = null, hover = -1;
 const cv = document.getElementById("c"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const lawName = n => D.law_display[n] || n;
@@ -358,7 +358,6 @@ function syncSliders() {
   document.getElementById("p4v").textContent = persp4.toFixed(2);
 }
 function standardView() {
-  playing = false; syncPlay();
   on.switch = true;
   document.querySelectorAll("#layers input")[LAYERS.findIndex(l => l[0] === "switch")].checked = true;
   tween = { to: [0, 0, 0, 0, 0, 0], yaw: 0.5, pitch: 0.28, t: 0 };
@@ -502,14 +501,13 @@ function tick(now) {
     yaw = f.yaw + (tween.yaw - f.yaw) * k; pitch = f.pitch + (tween.pitch - f.pitch) * k;
     if (tween.t >= 1) tween = null;
   } else if (playing) {
-    for (const k in SPEED) ang[k] += SPEED[k] * dt;
+    yaw += SPIN * dt;
   }
   syncSliders();
   draw();
   requestAnimationFrame(tick);
 }
 buildControls();
-ang[0] = 0.6; ang[1] = 0.25; ang[5] = 0.4;
 if (location.hash === "#standard") { standardView(); tween = null; ang.fill(0); yaw = 0.5; pitch = 0.28; }
 requestAnimationFrame(tick);
 </script>

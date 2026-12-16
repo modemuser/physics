@@ -112,7 +112,7 @@ def the_one_on_both_levels(reading: str) -> dict[str, bool]:
     return {"per tick": per_tick, "share of own time": share, "linear drift": len(ratios) == 1 and zero_ok}
 
 
-_S2 = Fraction(3, 4)                                     # |s_i|^2 for the screen's corners s_i = eps_i/2 (CRY-656)
+_S2 = Fraction(3, 4)   # number: |eps_i/2|^2 = 3 (1/2)^2, the screen's corner (CRY-656); |s_i|^2 for the screen's corners s_i = eps_i/2 (CRY-656)
 
 
 def screen_step_split(g: int) -> tuple[Fraction, Fraction]:

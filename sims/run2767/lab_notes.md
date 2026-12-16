@@ -40,6 +40,8 @@ the hadron labels' sums; the shares under the two alternative countings.
    one link a tick: RED, expected failure: |sum g| reaches 3 (proton, neutron), 4 (Delta++, Omega-), 2 (Lambda,
    Sigma+, Xi0, K+). A gap this run found: these are unit bits adding up, not the size two.
 
+## Predictions
+
 Predicted before the probes: 1 and 2 red on exactly the 60 (held); the size-two tick flanked by opposite bits
 (held: <w theta, theta> = <w^-1 theta, theta> = -1); bodies sent keep one link (held); the coordinator predicted (i)
 green: held on the line, FAILED on the links.

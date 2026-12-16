@@ -60,11 +60,13 @@ link body beta = sqrt3/2), CRY-794/CRY-065 (light at half a cube side). Nothing 
      three-tick window on the links has T = 0, <u, u> = 6 (halves 3/2): GREEN as a fact.
    CPT guard: every reading odd in g; a place read in halves runs back exactly.
 
+## Predictions
+
 Predicted before: halves green per tick (held, and found to be forced: Pythagoras); share of own time red under halves
 (held); places equivalent up to doubled separations (held); counts reading-free (held); the cube's 2 survives the base
 change (held: unimodular). Not predicted: the swap with CRY-656's link body, and that ordinary zigzags are space-like.
 
-## What this says to Tom's question
+## Results: what this says to Tom's question
 
 The One is the half-norm of a root, <alpha, alpha>/2 = 1. The bit g = <x, theta> is measured in the reflection's
 integer, which is twice the part along the reader; in the unit of the One it is h = g/2 and every tick of every root

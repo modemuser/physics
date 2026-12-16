@@ -12,8 +12,8 @@ The durations are physics.math.alphabet's: the tick ℵ = 1, the hour ℷ = 10, 
     gravitational_coupling(u)   alpha_G = alpha_em 2^-gravity_halvings = alpha_em 2^-ℶ
     universe_count(alpha_G)     N = universe_combinations/alpha_G^2,  N alpha_G^2 = 16ℶ = 1920
 
-PUT IN (config): weak_per_day = 1, strong_per_day = 3, gravity_halvings = 120 = ℶ, universe_combinations = 1920 = 16ℶ;
-each is read here with config.get, so it can be turned. The rest energy of a window or a walk is the caller's (one
+PUT IN (config): strong_per_day = 3; ansätze (config, since 16 Dec): weak_per_day = 1, gravity_halvings = 120 = ℶ,
+universe_combinations = |W(E5)| = 16ℶ = 1920 (built from E8, chosen to reach Planck's H0); each is read here with config.get, so it can be turned. The rest energy of a window or a walk is the caller's (one
 scale). The old homes (modem.modulation.windows.energy_gev, observer.nuclei.few_body.walk_scale, modem.projection's couplings and body,
 observer.cosmos.count) call into this module.
 """
@@ -81,6 +81,8 @@ def gravitational_coupling(u: Fraction) -> Fraction:
 
 
 def universe_count(alpha_G: float | Fraction) -> float:
-    """N = universe_combinations/alpha_G^2: the universe's mass in proton masses (runs 2531, 2532), N alpha_G^2 = 16ℶ."""
+    """N = universe_combinations/alpha_G^2: the universe's mass in proton masses (runs 2531, 2532), N alpha_G^2 = 16ℶ.
+
+    ansatz: universe_combinations (N alpha_G^2 = |W(E5)| = 16ℶ, built from E8, chosen to reach Planck's H0)."""
     return config.get("universe_combinations") / float(alpha_G) ** 2
 

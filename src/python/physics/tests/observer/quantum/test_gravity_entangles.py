@@ -343,11 +343,12 @@ def test_13_beyond_the_rest_rate() -> None:
 
 def test_14_the_rule_lives_in_config() -> None:
     """QUA-038 (old map), each possibility carries its own counts, is the Setting turn_inside_each_possibility of kind
-    interpretation with its price; the turn m N is the put-in walk_turn_in_clock."""
+    interpretation with its price; the turn m N is the ansatz walk_turn_in_clock (a put-in until 16 Dec: it reaches
+    Bose et al.'s Newtonian phase)."""
     s = config.setting("turn_inside_each_possibility")
     assert s.kind == "interpretation" and s.value == "each possibility" and "QUA-038" in s.meaning
     t = config.setting("walk_turn_in_clock")
-    assert t.kind == "put in" and t.value == "m N"
+    assert t.kind == "ansatz" and t.value == "m N"
     for name in ("turn_inside_each_possibility", "walk_turn_in_clock"):
         assert config.PRICES[name].number == "switch"
     with config.override(turn_inside_each_possibility="as read"):

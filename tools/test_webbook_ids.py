@@ -108,6 +108,49 @@ def test_paper_sections_scope() -> None:
         assert want in a, f'{want} missing from {a}'
 
 
+COUNTS_A = r"""
+\section{Not reached}\label{app:not-reached}
+\subsection*{Meetings: annihilation, pair creation and binding (33)}
+a.
+\subsection*{Put in (55)}
+b.
+\paragraph{The atoms (16).}
+c.
+\section{From $E_8$ to SU(5)}
+\subsection*{Orbit SO(16), U(1) and permutation (5)(3)(2)}
+d.
+"""
+
+COUNTS_B = (
+    COUNTS_A
+    .replace('(33)', '(34)')
+    .replace('(55)', '(61)')
+    .replace('(16).', '(19).')
+)
+
+
+def test_counts_do_not_change_ids() -> None:
+    a = webbook.heading_ids(COUNTS_A, kind='paper')
+    b = webbook.heading_ids(COUNTS_B, kind='paper')
+    assert a == b, f'heading counts changed ids:\n  A {a}\n  B {b}'
+    for bad in ('-33', '-34', '-55', '-61', '-16', '-19'):
+        assert not any(bad in hid for hid in a + b), f'trailing count {bad!r} leaked into ids: {a}'
+    for want in (
+        'app:not-reached--meetings-annihilation-pair-creation-and-binding',
+        'app:not-reached--put-in',
+        'app:not-reached--the-atoms.',
+        'from-e_8-to-su5',
+        'from-e_8-to-su5--orbit-so16-u1-and-permutation-532',
+    ):
+        assert want in a, f'{want} missing from {a}'
+    al_a = webbook.heading_ids(COUNTS_A, kind='paper', aliases=True)
+    al_b = webbook.heading_ids(COUNTS_B, kind='paper', aliases=True)
+    assert al_a == al_b, f'heading counts changed aliases:\n  A {al_a}\n  B {al_b}'
+    assert 'meetings-annihilation-pair-creation-and-binding' in al_a, al_a
+    assert 'put-in' in al_a, al_a
+    assert 'the-atoms.' in al_a, al_a
+
+
 def test_alias_targets_exist(require: bool = False) -> None:
     """an alias whose target id is gone inserts nothing (apply_anchor_aliases finds no match): the retired address then
     dies silently. Each target must be an id of the built page, and the alias must stand there."""
@@ -135,5 +178,6 @@ if __name__ == '__main__':
     test_later_ids_do_not_move()
     test_scheme()
     test_paper_sections_scope()
+    test_counts_do_not_change_ids()
     test_alias_targets_exist()
     print('test_webbook_ids: all checks passed.')

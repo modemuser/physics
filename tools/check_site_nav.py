@@ -549,7 +549,7 @@ def _section_page_list(site_dir: str) -> list[str]:
 
 
 def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str]]:
-    """Measure header.sitebar and .subbar geometry on every section page in headless Chrome."""
+    """Measure header.sitebar and .subbar geometry at 1280x800 and 390x844 in headless Chrome."""
     if not os.path.isfile(CHROME_BIN):
         return {}, [f"Chrome not found at {CHROME_BIN}"]
     from site_shots import _CDPClient, _QuietHandler, _ThreadingHTTPServer
@@ -559,9 +559,11 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
             s.bind(("127.0.0.1", 0))
             return int(s.getsockname()[1])
 
-    pages = _section_page_list(site_dir)
-    if not pages:
+    sec_pages = _section_page_list(site_dir)
+    if not sec_pages:
         return {}, ["no section pages found in site/"]
+    sec_page_set = set(sec_pages)
+    pages = (["index.html"] if os.path.isfile(os.path.join(site_dir, "index.html")) else []) + sec_pages
 
     abs_site = os.path.abspath(site_dir)
     handler = functools.partial(_QuietHandler, directory=abs_site)
@@ -580,7 +582,12 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
     proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     cdp = None
     measured: dict[str, dict] = {}
+    heights_by_vp: dict[str, list[float]] = {"1280x800": [], "390x844": []}
     probs: list[str] = []
+    viewports = (
+        ("1280x800", {"width": 1280, "height": 800, "deviceScaleFactor": 2, "mobile": False}),
+        ("390x844", {"width": 390, "height": 844, "deviceScaleFactor": 2, "mobile": True}),
+    )
     try:
         deadline = time.time() + 15.0
         ws_url = ""
@@ -598,20 +605,34 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
             return {}, ["timed out connecting to headless Chrome CDP"]
         cdp = _CDPClient(ws_url)
         cdp.call("Page.enable")
-        cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 800, "deviceScaleFactor": 2, "mobile": False})
         expr = (
             "(function(){"
             "var b=document.querySelector('header.sitebar');"
+            "var nav=b?b.querySelector('nav.sitenav'):null;"
             "var sb=document.querySelector('.subbar');"
-            "var sn=document.querySelector('.subnav');"
+            "var sn=document.querySelector('.subbar p.subnav')||document.querySelector('.subnav');"
             "var rb=b?b.getBoundingClientRect():null;"
             "var rsb=sb?sb.getBoundingClientRect():null;"
             "var rsn=sn?sn.getBoundingClientRect():null;"
+            "function box(el){var r=el.getBoundingClientRect();"
+            "return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height,width:r.width};}"
+            "var navFontSize=nav?parseFloat(getComputedStyle(nav).fontSize):0;"
+            "var navItems=nav?Array.from(nav.querySelectorAll('a, #wbtheme')).map(function(el){"
+            "var bx=box(el);bx.tag=el.tagName.toLowerCase();bx.id=el.id||'';"
+            "bx.isRepo=el.classList.contains('repo');bx.label=(el.textContent||el.getAttribute('aria-label')||'').trim();"
+            "return bx;}):[];"
+            "var subFontSize=sn?parseFloat(getComputedStyle(sn).fontSize):0;"
+            "var subLinks=sn?Array.from(sn.querySelectorAll('a')).map(function(el){"
+            "var bx=box(el);bx.label=(el.textContent||'').trim();return bx;}):[];"
             "return {"
             "hasSubbar:Boolean(sb),"
             "sitebar:rb?{top:rb.top,bottom:rb.bottom,height:rb.height,left:rb.left,width:rb.width}:null,"
             "subbar:rsb?{top:rsb.top,bottom:rsb.bottom,height:rsb.height,left:rsb.left,width:rsb.width}:null,"
-            "subnav:rsn?{top:rsn.top,bottom:rsn.bottom,height:rsn.height,left:rsn.left,width:rsn.width}:null"
+            "subnav:rsn?{top:rsn.top,bottom:rsn.bottom,height:rsn.height,left:rsn.left,width:rsn.width}:null,"
+            "navFontSize:navFontSize,"
+            "navItems:navItems,"
+            "subFontSize:subFontSize,"
+            "subLinks:subLinks"
             "};})()"
         )
         for rel in pages:
@@ -623,23 +644,83 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
                 if st == "complete":
                     break
                 time.sleep(0.05)
-            time.sleep(0.15)
-            m = cdp.call("Runtime.evaluate", {"expression": expr, "returnByValue": True}).get("result", {}).get("value", {})
-            measured[rel] = m
-            sb = m.get("sitebar")
-            sub = m.get("subbar")
-            sn = m.get("subnav")
-            if not m.get("hasSubbar") or not sub:
-                sn_info = f" (subnav top={sn['top']:.1f} height={sn['height']:.1f})" if sn else " (no .subnav)"
-                probs.append(f"{rel}: missing .subbar second bar{sn_info}")
-                continue
-            if not sb:
-                probs.append(f"{rel}: missing header.sitebar")
-                continue
-            if abs(sub["top"] - sb["bottom"]) > 1.0:
-                probs.append(f"{rel}: .subbar top {sub['top']:.1f} != header.sitebar bottom {sb['bottom']:.1f}")
-            if abs(sub["left"] - sb["left"]) > 1.0 or abs(sub["width"] - sb["width"]) > 1.0:
-                probs.append(f"{rel}: .subbar box ({sub['left']:.1f}, w={sub['width']:.1f}) != sitebar ({sb['left']:.1f}, w={sb['width']:.1f})")
+            for vp_name, metrics in viewports:
+                cdp.call("Emulation.setDeviceMetricsOverride", metrics)
+                time.sleep(0.08)
+                m = cdp.call("Runtime.evaluate", {"expression": expr, "returnByValue": True}).get("result", {}).get("value", {})
+                if vp_name == "1280x800" and rel in sec_page_set:
+                    measured[rel] = m
+                sb = m.get("sitebar")
+                if not sb:
+                    probs.append(f"{rel} [{vp_name}]: missing header.sitebar")
+                    continue
+
+                nav_items = m.get("navItems") or []
+                nav_fs = float(m.get("navFontSize") or 0.0)
+                links = [it for it in nav_items if it.get("tag") == "a"]
+                gh_list = [it for it in nav_items if it.get("isRepo")]
+                th_list = [it for it in nav_items if it.get("id") == "wbtheme"]
+                if len(links) < 2 or len(gh_list) != 1 or len(th_list) != 1:
+                    probs.append(f"{rel} [{vp_name}]: .sitenav missing expected links, a.repo, or #wbtheme")
+                else:
+                    gh = gh_list[0]
+                    theme = th_list[0]
+                    if not (nav_items[-2].get("isRepo") and nav_items[-1].get("id") == "wbtheme"):
+                        probs.append(f"{rel} [{vp_name}]: a.repo is not the last <a> immediately before #wbtheme")
+                    if theme["left"] < gh["right"]:
+                        probs.append(
+                            f"{rel} [{vp_name}]: #wbtheme left ({theme['left']:.1f}) < a.repo right ({gh['right']:.1f})"
+                        )
+                    if vp_name == "1280x800":
+                        prev_link = links[-2]
+                        gap_before_gh = gh["left"] - prev_link["right"]
+                        gap_gh_theme = theme["left"] - gh["right"]
+                        if gap_before_gh <= gap_gh_theme:
+                            probs.append(
+                                f"{rel} [{vp_name}]: GitHub not pushed right beside #wbtheme "
+                                f"(before={gap_before_gh:.1f}px <= after={gap_gh_theme:.1f}px)"
+                            )
+                        if gap_before_gh < 2.0 * nav_fs:
+                            probs.append(
+                                f"{rel} [{vp_name}]: gap before GitHub ({gap_before_gh:.1f}px) < 2 * fontSize ({2.0 * nav_fs:.1f}px)"
+                            )
+                if nav_fs > 0:
+                    for prev, nxt in zip(nav_items, nav_items[1:]):
+                        gap = nxt["left"] - prev["right"]
+                        if gap < 1.0 * nav_fs - 0.5:
+                            probs.append(
+                                f"{rel} [{vp_name}]: .sitenav gap {prev['label']!r} -> {nxt['label']!r} "
+                                f"is {gap:.1f}px (< {nav_fs - 0.5:.1f}px, fontSize={nav_fs:.1f})"
+                            )
+
+                if rel not in sec_page_set:
+                    continue
+                sub = m.get("subbar")
+                sn = m.get("subnav")
+                if not m.get("hasSubbar") or not sub:
+                    sn_info = f" (subnav top={sn['top']:.1f} height={sn['height']:.1f})" if sn else " (no .subnav)"
+                    probs.append(f"{rel} [{vp_name}]: missing .subbar second bar{sn_info}")
+                    continue
+                heights_by_vp[vp_name].append(round(sub["height"], 2))
+                if abs(sub["top"] - sb["bottom"]) > 1.0:
+                    probs.append(f"{rel} [{vp_name}]: .subbar top {sub['top']:.1f} != header.sitebar bottom {sb['bottom']:.1f}")
+                if abs(sub["left"] - sb["left"]) > 1.0 or abs(sub["width"] - sb["width"]) > 1.0:
+                    probs.append(
+                        f"{rel} [{vp_name}]: .subbar box ({sub['left']:.1f}, w={sub['width']:.1f}) != "
+                        f"sitebar ({sb['left']:.1f}, w={sb['width']:.1f})"
+                    )
+                sub_links = m.get("subLinks") or []
+                sub_fs = float(m.get("subFontSize") or 0.0)
+                if sub_fs > 0:
+                    for prev, nxt in zip(sub_links, sub_links[1:]):
+                        same_row = abs(nxt["top"] - prev["top"]) < min(prev["height"], nxt["height"]) * 0.5
+                        if same_row:
+                            gap = nxt["left"] - prev["right"]
+                            if gap < 1.0 * sub_fs - 0.5:
+                                probs.append(
+                                    f"{rel} [{vp_name}]: .subbar gap {prev['label']!r} -> {nxt['label']!r} "
+                                    f"is {gap:.1f}px (< {sub_fs - 0.5:.1f}px, fontSize={sub_fs:.1f})"
+                                )
     finally:
         if cdp is not None:
             cdp.close()
@@ -653,9 +734,9 @@ def measure_second_bar_browser(site_dir: str) -> tuple[dict[str, dict], list[str
         import shutil
         shutil.rmtree(user_dir, ignore_errors=True)
 
-    heights = [round(v["subbar"]["height"], 2) for v in measured.values() if v.get("subbar")]
-    if heights and (max(heights) - min(heights) > 1.0):
-        probs.append(f"inconsistent .subbar heights across section pages: min={min(heights)} max={max(heights)}")
+    for vp_name, heights in heights_by_vp.items():
+        if heights and (max(heights) - min(heights) > 1.0):
+            probs.append(f"inconsistent .subbar heights [{vp_name}] across section pages: min={min(heights)} max={max(heights)}")
     return measured, probs
 
 

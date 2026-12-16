@@ -75,8 +75,8 @@ def test_CRY_NEW_22_proton_singlet_tick_and_gluon_exchange() -> None:
 
 def test_CRY_NEW_22_minimal_atom_states_and_config_list() -> None:
     """Minimal viable hydrogen reads alpha_em, m_p/m_e, a_B, and textbook Coulomb from config; 1s, 2s, 3x 2p normalized."""
-    assert config.setting("alpha_em").kind == "put in"
-    assert config.setting("mass_ratio_mp_me").kind == "put in"
+    assert config.setting("alpha_em").kind == "given"            # measured, read from physics.data.codata (16 Dec)
+    assert config.setting("mass_ratio_mp_me").kind == "given"
     assert config.setting("coulomb_attraction").kind == "put in"
     assert config.setting("coulomb_attraction").value["reduced_mass"] is True
 

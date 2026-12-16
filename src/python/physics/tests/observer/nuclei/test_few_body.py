@@ -8,6 +8,7 @@ import numpy as np
 from physics import config
 from physics.observer import si
 from physics.observer.nuclei import few_body as F
+from physics.tests.targets import expected_failure, run_module
 
 # measured, passed in here only: the nucleons' mean rest energy m c^2 (CODATA 2022, MeV) and hbar c (MeV fm)
 M_N = F.nucleon_rest_energy()
@@ -42,9 +43,41 @@ def test_light_nuclei_with_su4_exact() -> None:
     assert abs(b["triton"] / b["deuteron"] - 3.85) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 8.98) < 0.01
 
 
+# The light nuclei's target (16 Dec): the tolerance is the package's other light-nucleus target's, 2 per cent a binding
+# (test_bbn_targets: the deuteron, the triton and helium-3 from the package's own scale). The bindings are read in balls
+# one step past light_nuclei's defaults (98, 32, 8), because the defaults have not settled: the next ball raises the
+# deuteron 1.2, the triton 2.1 and helium-4 6.4 per cent, more than the tolerance (helium-4 a further 4.1 per cent at
+# R2 = 18), so an agreement in the default balls is the small balls', not the solver's answer.
+LIGHT_TOLERANCE = 0.02
+BALLS_PAST_THE_DEFAULTS = {"deuteron": (2, 162), "helium-4": (4, 12), "triton": (3, 50)}
+
+
+@expected_failure("the ratios are the table's within 2 per cent only in the default balls (98, 32, 8): t/d 3.76, "
+                  "He-4/d 12.61; the bindings have not settled there (the next balls raise the deuteron 1.2, the triton "
+                  "2.1, helium-4 6.4 per cent, and helium-4 4.1 more at R2 = 18); in the balls (162, 50, 12) He-4/d is "
+                  "13.25, 4.2 per cent above the table's 12.72 (t/d 3.79), and it still rises with the ball")
 def test_light_nuclei_with_a_quarter_of_the_spin_split() -> None:
-    """run 2367: pull = 30 (1 - s) + s (the day's ground pull), s = 1/4; the deuteron at 1.244 x_c (x_d = 0.88):
-    t/d 3.76, He-4/d 12.61 (the table: 3.81, 12.72), the spin-zero pair loose (27/36 of the deuteron's pull, below x_c)"""
+    """Target (IAEA ground states, data.iaea): with a quarter of the day's spin split around the SU(4) mean (ansatz
+    nucleon_spin_split; run 2367: pull = 30 (1 - s) + s (the day's ground pull), s = 1/4) and the deuteron at
+    x_d = 0.88 = 1.244 x_c, the triton's and helium-4's bindings over the deuteron's are the table's (3.81, 12.72) within
+    2 per cent each, the bindings read in balls past the defaults (above). Helium-4 first: it fails fast."""
+    from physics.data import iaea
+    from physics.observer.nuclei import spin_isospin
+    pull = {A: spin_isospin.pull_per_pair(A, Z) for A, Z in ((2, 1), (3, 1), (4, 2))}
+    b = {name: F.gain(A, X_D_FROM_BINDING * pull[A] / pull[2], r2) for name, (A, r2) in BALLS_PAST_THE_DEFAULTS.items()
+         if name != "triton"}
+    measured = {"deuteron": iaea.binding(1, 1), "triton": iaea.binding(1, 2), "helium-4": iaea.binding(2, 2)}
+    he4 = b["helium-4"] / b["deuteron"]
+    assert abs(he4 / (measured["helium-4"] / measured["deuteron"]) - 1) < LIGHT_TOLERANCE, he4
+    A, r2 = BALLS_PAST_THE_DEFAULTS["triton"]
+    t = F.gain(A, X_D_FROM_BINDING * pull[A] / pull[2], r2) / b["deuteron"]
+    assert abs(t / (measured["triton"] / measured["deuteron"]) - 1) < LIGHT_TOLERANCE, t
+
+
+def test_the_quarter_split_in_the_default_balls() -> None:
+    """Guard (the package's own numbers, run 2367): with s = 1/4 and x_d = 0.88, light_nuclei in its default balls
+    (98, 32, 8) gives t/d 3.76, He-4/d 12.61, and the spin-zero pair is loose (27/36 of the deuteron's pull, below
+    x_c). These are not a hit: the balls have not settled (the target above)."""
     from physics.observer.nuclei import spin_isospin
     b = F.light_nuclei(X_D_FROM_BINDING)
     assert abs(b["triton"] / b["deuteron"] - 3.76) < 0.01 and abs(b["helium-4"] / b["deuteron"] - 12.61) < 0.02
@@ -105,14 +138,7 @@ def test_electrons_cannot_merge() -> None:
 
 
 def main() -> int:
-    for t in (test_two_nucleons_bind_above_the_threshold, test_the_walk_is_the_free_spread,
-              test_light_nuclei_with_the_day_and_w_layer, test_light_nuclei_with_su4_exact, test_light_nuclei_with_a_quarter_of_the_spin_split,
-              test_light_between_the_protons_of_helium_3, test_scattering_lengths, test_the_deuteron_spreads_as_its_pull_weakens,
-              test_the_scale_without_the_deuterons_pin,
-              test_electrons_cannot_merge):
-        t()
-        print(f"ok {t.__name__}", flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

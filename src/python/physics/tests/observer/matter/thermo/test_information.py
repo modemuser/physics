@@ -51,7 +51,7 @@ def test_CRY_NEW_16_config_entries_and_cascade():
         "net_potential",
     ):
         s = config.setting(req)
-        assert s.kind in ("given", "put in", "interpretation")
+        assert s.kind in ("given", "put in", "interpretation", "numerics")   # a_B, g, shell_drop: numerics since 16 Dec
         assert len(s.meaning) > 5 and len(s.used_by) >= 1
 
     # Cascade 1: changing eps changes information.heat, screen.phase_window_bits, and joint_phase_entropy

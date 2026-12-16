@@ -33,6 +33,8 @@ from physics.math import alphabet
 from physics import config
 from physics.cache import disk_cache
 from physics.observer.spacetime import echoes, two_bodies
+
+BORROWED_LAWS: tuple[str, ...] = ("spinning_exterior",)
 from physics.data import gpb, gwtc
 
 _DPS = 30          # number: mpmath working precision in decimal digits (not the day)

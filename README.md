@@ -51,14 +51,14 @@ time on a laptop: [`CONTRIBUTING.md`](CONTRIBUTING.md) section 7 says how long a
 The web pages at <https://physics.misera.org/> are the same text as the PDFs, with live figures.
 
 1. **The note**, a quarter of an hour: [the page](https://physics.misera.org/note.html) or
-   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Note.pdf).
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Note.pdf).
 2. **The letter**, half an hour: [the page](https://physics.misera.org/letter.html) or
-   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Letter.pdf).
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Letter.pdf).
 3. **The article**, an afternoon or two: [the page](https://physics.misera.org/article.html) or
-   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Article.pdf). Its
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Article.pdf). Its
    section 6 and its two appendices list what is put in and every target not reached.
 4. **The book**, the same line at full length, the text we keep writing: [the page](https://physics.misera.org/book.html)
-   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Exceptional-Universe-Book.pdf).
+   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Book.pdf).
 5. **Questions and answers**, the objections a referee raises first: [the page](https://physics.misera.org/questions.html).
 6. **The evidence**: the map [`one-map.html`](https://physics.misera.org/one-map.html) (every record, its state and its
    history), the records in [`registry/`](registry/) (schema in [`registry/README.md`](registry/README.md)), the Lean

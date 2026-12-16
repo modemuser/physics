@@ -27,7 +27,8 @@ from physics.math import alphabet
 from physics import config
 
 BORROWED_LAWS: tuple[str, ...] = ("law_one_loop_binding", "law_two_loop_binding", "law_salpeter_recoil",
-                                  "law_nucleus_recoil", "law_deuteron_polarizability")
+                                  "law_nucleus_recoil", "law_deuteron_polarizability", "lamb_two_loop_kallen_sabry",
+                                  "lamb_two_loop_slope", "lamb_two_loop_moment")
 
 
 def _harmonic(n: int) -> float:

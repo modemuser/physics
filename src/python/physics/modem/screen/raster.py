@@ -26,6 +26,8 @@ from numpy.typing import NDArray
 from physics.math import e8
 from physics.math.counts import ROOT_COUNT
 from physics.machine import tick
+from physics.math.e8 import orbits
+from physics.modem import day_sums
 from physics.math.counts import RANK
 
 R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
@@ -44,7 +46,7 @@ LAYOUTS: dict[str, NDArray[np.int64]] = {
     'ii': np.array([[1, 0], [-1, 0], [0, 1], [0, -1]], dtype=np.int64),
     'iii': np.array([[1, 0], [0, 1], [0, -1], [-1, 0]], dtype=np.int64),
 }
-RINGS = tick.rings()
+RINGS = orbits(tick.tick_matrix())
 RING_OF: NDArray[np.int16] = np.zeros(ROOT_COUNT, dtype=np.int16)
 for _k, _ring in enumerate(RINGS):
     for _r in _ring:
@@ -436,7 +438,7 @@ def _charge_table() -> NDArray[np.float64]:
 
 
 CHARGE = _charge_table()
-DAYSUM: NDArray[np.int32] = np.array([tick.day_sum(r) for r in e8.ROOTS], dtype=np.int32)
+DAYSUM: NDArray[np.int32] = np.array([day_sums.day_sum(r) for r in e8.ROOTS], dtype=np.int32)
 
 
 @overload

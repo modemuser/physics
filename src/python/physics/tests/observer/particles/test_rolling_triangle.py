@@ -22,7 +22,8 @@ from fractions import Fraction
 import numpy as np
 
 from physics.math import alphabet
-from physics.machine.tick import DAY, HOUR
+from physics.machine.tick import DAY
+from physics.math.counts import HOUR
 from physics.modem.translation import family_wheel as FW
 from physics.observer.particles import rolling_triangle as RT
 from physics.observer.particles import koide_table as KT

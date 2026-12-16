@@ -10,6 +10,7 @@ from physics.math import e8
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import day_sums
 from physics.modem.translation import momentum as Mm
 from physics.modem import modulation as Mo
 
@@ -38,7 +39,7 @@ def test_light_speed_tick_by_tick_and_mass_in_the_year() -> None:
         for s in range(8):
             assert Mm.m2(Mm.move([a], 1, s)) == 0
         c = Mm.move([a], 120)
-        f = tick.day_sum(a)
+        f = day_sums.day_sum(a)
         assert Mm.m2(c) == 12 * f * f and Mm.energy(c) == f and not Mm.momentum(c).any()
 
 
@@ -60,7 +61,7 @@ def test_owed_a_change_of_link_order_is_not_a_boost() -> None:
     seqs = {(2, 2, 2, 2): (0, 1, 2, 3, 1, 0, 3, 2), (4, 2, 2, 0): (0, 0, 1, 2, 0, 0, 2, 1),
             (4, 4, 0, 0): (0, 0, 1, 1, 0, 0, 1, 1), (8, 0, 0, 0): (0,) * 8}
     for a in ROOTS[::7]:
-        f = tick.day_sum(a)
+        f = day_sums.day_sum(a)
         for N, seq in seqs.items():
             c = Mm.move_in(a, seq, 120)
             assert (2 * c == f * np.array(N)).all()
@@ -77,7 +78,7 @@ def test_the_charge_move_of_a_bouncing_pair_is_blind_to_the_bounces() -> None:
             if b in (a, -a):
                 continue
             for _, a2, b2 in F.elastic(a, b):
-                assert Mm.m2(Mm.move([a2, b2], 120)) == Mm.m2(Mm.move([a, b], 120)) == 12 * (tick.day_sum(a) + tick.day_sum(b)) ** 2
+                assert Mm.m2(Mm.move([a2, b2], 120)) == Mm.m2(Mm.move([a, b], 120)) == 12 * (day_sums.day_sum(a) + day_sums.day_sum(b)) ** 2
 
 
 def test_the_quadratic_candidate_is_kept_by_reflection_only() -> None:

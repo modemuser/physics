@@ -20,9 +20,10 @@ climbs: particles, nuclei, atoms, molecules (13 Dec 2026):
     e8/          Root (a root as a vector: -r its opposite, a + b, a @ b; r.name, r.charge, r.bits); the roots,
                  reflections, Weyl orders; lattice (the 120 lines, frames, theta series); series (E_n's numbers);
                  icosian (E8 as the icosians)
-    machine/     the machine and the engines its loop steps: tick (W, bits, counts, the day, the drift); loop (the game
-                 loop: engines step, readers read); screen (E8 pixels stepped exactly); holons (one E8 at every lattice point)
-    modem/       modulation (carriers 2, 3, 5); projection (counts to clock, ruler, interval); screen; lens; windows (what a
+    machine/     three labels on E8 (run 2771): tick (w, the nine reflections once each, and its order, the day); chronon
+                 (a root carried by w); holon (E8 itself, stepped)
+    modem/       readout (a root's thirty bits against theta, the counts E and Q); day_sums (the drift f, the latch's frame);
+                 stack/levels; screen/chronons (the chronons' log); modulation (carriers 2, 3, 5); projection (counts to clock, ruler, interval); screen; lens; windows (what a
                  window of ticks shows); screening; numbers; dictionary (counts to measured quantities)
     stack/       frame (a body as four day sums on four links); bodies (a body over several frames)
     observer.py  the observer: depth, shares, the boost plane, frames, the now, the arrow, bodies adding counts, drift
@@ -61,14 +62,14 @@ Runs before 2311 (`sims/`) imported the flat layout of the package (e.g. `physic
 `physics.observer.dictionary`); they ran on the commit their notes name.
 
     from physics import e8
-    from physics.machine import tick
+    from physics.modem import readout, day_sums
     from physics import particles
     from physics.modem import projection
     from physics.modem.stack import frame
     r = e8.ROOTS[100]
     p = particles.particle(r)
     print(r, p.name, p.places, p.charge, p.Y, p.T3)    # name, ring places, charge Q = T3 + Y
-    print(tick.bits(r)); E, Q = tick.counts(r); print(E, Q, tick.day_sum(r))
+    print(readout.bits(r)); E, Q = readout.counts(r); print(E, Q, day_sums.day_sum(r))
     h = projection.from_counts(E, Q) if Q else None
     print(h.u, h.N, h.psi2)                      # clock N = E/Q and ruler (2 omega)^2
     fr = frame.frame(r); print(fr, frame.own_time(fr), frame.kind_of_frame(fr))

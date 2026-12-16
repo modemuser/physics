@@ -40,6 +40,10 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 from physics.machine import tick  # noqa: E402
+from physics.math.e8 import orbits
+from physics.math import counts
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.math.e8 import ROOTS, lattice, orbits  # noqa: E402
 from physics.modem import modulation as Mo, projection as P  # noqa: E402
 from physics.modem.projection import reading_point as RP  # noqa: E402
@@ -71,21 +75,21 @@ def check_machine(d: dict) -> None:
     w = tick.tick_matrix()
     assert np.array_equal(np.linalg.matrix_power(w, 30), np.eye(8, dtype=np.int64)) and tick.tick_order() == 30
     assert mach["tick_order"] == 30 and mach["day"] == tick.DAY == 30
-    assert sorted(len(r) for r in mach["rings"]) == sorted(len(r) for r in tick.rings())
+    assert sorted(len(r) for r in mach["rings"]) == sorted(len(r) for r in orbits(tick.tick_matrix()))
     assert sum(len(r) for r in mach["rings"]) == 240
     assert mach["coxeter_rings"] == sorted(len(o) for o in orbits(lattice.coxeter_element())) == [30] * 8
     for i, r in enumerate(mach["roots"]):
         rt = tuple(r["root"])
         assert rt == tuple(ROOTS[i])
-        assert tuple(r["bits"]) == tick.bits(rt)
-        assert (r["E"], r["Q"]) == tick.counts(rt)
-        assert r["f"] == tick.day_sum(rt)
+        assert tuple(r["bits"]) == readout.bits(rt)
+        assert (r["E"], r["Q"]) == readout.counts(rt)
+        assert r["f"] == day_sums.day_sum(rt)
     # each ring is the tick's orbit, in the tick's order
     for ring in mach["rings"]:
         for a, b in zip(ring, ring[1:] + ring[:1]):
             nxt = tuple(int(x) for x in w @ np.array(ROOTS[a], dtype=np.int64))
             assert nxt == tuple(ROOTS[b])
-    classes = Counter(tick.counts(r) for r in ROOTS)
+    classes = Counter(readout.counts(r) for r in ROOTS)
     assert len(classes) == 7
     assert {(c["E"], c["Q"]): c["count"] for c in d["classes"]} == dict(classes)
 
@@ -111,7 +115,7 @@ def check_rings(d: dict, page: str) -> None:
     from math import lcm
     for i, rt in enumerate(ROOTS):
         r = d["machine"]["roots"][i]
-        g = tick.bits(tuple(rt))
+        g = readout.bits(tuple(rt))
         rings = {q: [Fraction(v) for v in r["rings"][str(q)]] for q in (2, 3, 5)}
         for q in (2, 3, 5):
             full = TS.word_carrier(g, q)
@@ -157,7 +161,7 @@ def check_beta(d: dict, page: str) -> None:
         for i, a in enumerate(roots):
             assert inner(a, beta) == m["roots"][i]["bits"][t], (t, i)
         b = winv @ b
-    ring = next(r for r in tick.rings() if tuple(THETA) in {tuple(x) for x in r})
+    ring = next(r for r in orbits(tick.tick_matrix()) if tuple(THETA) in {tuple(x) for x in r})
     assert m["beta_ring"] == len(ring) == len(set(m["beta"]))
     assert "m.beta[" in page.replace("D.machine.beta[", "m.beta["), "the console marks beta_t"
 
@@ -171,11 +175,11 @@ def check_first_bit(d: dict, page: str) -> None:
     for mu in d["multiplets"]:
         r0 = tuple(ROOTS[mu["default_root"]])
         assert mu["default_root"] in mu["roots"]
-        if any(abs(tick.bits(tuple(ROOTS[i]))[0]) < 2 for i in mu["roots"]):
-            assert r0 not in (tuple(THETA), tuple(-x for x in THETA)) and abs(tick.bits(r0)[0]) < 2, mu["name"]
+        if any(abs(readout.bits(tuple(ROOTS[i]))[0]) < 2 for i in mu["roots"]):
+            assert r0 not in (tuple(THETA), tuple(-x for x in THETA)) and abs(readout.bits(r0)[0]) < 2, mu["name"]
     assert "default_root" in page
     # the one root whose first bit is -2 is -theta: g_0 = <a, theta> = -2 only there
-    assert [tuple(r) for r in ROOTS if tick.bits(tuple(r))[0] == -2] == [tuple(-x for x in THETA)]
+    assert [tuple(r) for r in ROOTS if readout.bits(tuple(r))[0] == -2] == [tuple(-x for x in THETA)]
 
 
 def check_route(d: dict, page: str) -> None:
@@ -231,7 +235,7 @@ def check_two(d: dict) -> None:
         cur = np.array(rt, dtype=np.int64)
         for t in range(30):
             c = tuple(int(x) for x in cur)
-            g = tick.bits(tuple(rt))[t]
+            g = readout.bits(tuple(rt))[t]
             assert (abs(g) == 2) == (c in (th, mth)), (i, t)
             if c in (th, mth):
                 on_ring.add(i)
@@ -265,7 +269,7 @@ def check_words(page: str) -> None:
 
 def check_modem(d: dict) -> None:
     mod = d["modem"]
-    words = [tick.bits(r) for r in ROOTS]
+    words = [readout.bits(r) for r in ROOTS]
     lit = [q for q in Mo.DIVISORS_30 if any(any(TS.word_carrier(g, q)) for g in words)]
     dark = [q for q in Mo.DIVISORS_30 if q not in lit]
     assert mod["lit"] == lit == [1, 2, 3, 5]
@@ -304,9 +308,9 @@ def check_spacetime(d: dict) -> None:
     assert st["gram"] == [[int(x) for x in row] for row in spacetime.link_gram(12)]
     assert st["signature"] == list(spacetime.signature(12))
     assert np.allclose(np.array(st["links"]).T, MM.SCREEN_LINKS)
-    assert st["ticks"] == tick.YEAR == 120
+    assert st["ticks"] == counts.YEAR == 120
     for i, r in enumerate(d["machine"]["roots"]):
-        g = tick.bits(tuple(ROOTS[i]))
+        g = readout.bits(tuple(ROOTS[i]))
         assert len(r["places"]) == st["ticks"] + 1 and r["places"][0] == [0, 0, 0, 0]
         for t in range(st["ticks"]):      # each tick the place moves by g_t along link L(t), E12's tick
             step = [b - a for a, b in zip(r["places"][t], r["places"][t + 1])]

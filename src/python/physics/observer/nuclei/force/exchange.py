@@ -194,10 +194,10 @@ def five_carrier_plane_split(v: Root) -> dict[int, float]:
 
 
 def nucleon_number_against_f() -> dict[str, dict[Fraction, int]]:
-    """Over the 240 roots, with f(r) = <r, b> the day's reading (b = machine.tick.day_vector): the ratio of nucleon
+    """Over the 240 roots, with f(r) = <r, b> the day's reading (b = modem.day_sums.day_vector): the ratio of nucleon
     number to f on every root with f != 0 (only -1/3: b(r) = -f/3), and the nucleon number on the roots with f = 0
     (only 0). Returns {'ratio': {value: count}, 'at_f_zero': {value: count}}."""
-    from physics.machine.tick import day_vector
+    from physics.modem.day_sums import day_vector
     day = day_vector()
     ratio: dict[Fraction, int] = {}
     zero: dict[Fraction, int] = {}

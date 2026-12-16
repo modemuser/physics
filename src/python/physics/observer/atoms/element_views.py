@@ -9,6 +9,7 @@ from physics.data import nist as AM
 from physics.observer.atoms.field import hartree_fock as HF, screened
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import day_sums
 from physics.modem.projection import lens
 from physics.modem import projection as J
 from physics.observer.nuclei import seesaws as S
@@ -26,8 +27,8 @@ def element_waves_and_projection(Z: int, N: int) -> dict[str, Any]:
     sl = S.all_slots()
     k0 = sl[0]
     p_r, n_r, e_r = S.proton(k0), S.neutron(k0), S.electron(k0)
-    f = Z * (tick.day_sum(p_r) + tick.day_sum(e_r)) + N * tick.day_sum(n_r)
-    s2 = Z * (tick.alternating_sum(p_r) + tick.alternating_sum(e_r)) + N * tick.alternating_sum(n_r)
+    f = Z * (day_sums.day_sum(p_r) + day_sums.day_sum(e_r)) + N * day_sums.day_sum(n_r)
+    s2 = Z * (day_sums.alternating_sum(p_r) + day_sums.alternating_sum(e_r)) + N * day_sums.alternating_sum(n_r)
     q = Fraction(-f, 6) + Fraction(s2, tick.DAY)
 
     pe, po = F.sides(p_r)

@@ -12,7 +12,7 @@ import numpy as np
 from physics.math import alphabet
 from physics.observer import si
 from physics.modem.screen import reflect as F
-from physics.machine.chronon import Chronons
+from physics.modem.screen.chronons import Chronons
 from physics.modem.translation import momentum as Mm
 from physics.modem.screen.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy
@@ -257,16 +257,17 @@ def test_the_seesaw_is_the_particles_quantum_numbers() -> None:
 
 
 def test_the_charges_are_the_day_sums_and_momentum_their_cross_term() -> None:
-    """Holds, for all 240 roots (run 2452). The day's bits g_t (t = 0..29, machine.tick.bits) have two sums: their sum
+    """Holds, for all 240 roots (run 2452). The day's bits g_t (t = 0..29, modem.readout.bits) have two sums: their sum
     f = -6 Y (hypercharge is the steady wave) and their alternating sum s2 = 30 T3 (weak isospin is the wave of period
     two). The seesaw's momentum is their product, p = E_even - E_odd = f s2 / 15 = -12 Y T3, and the mass follows from
     the waves alone: E^2 - p^2 = 4 E_even E_odd with E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 (b_d = |P_d a|^2)."""
     from physics.math import kind as P
     from physics.machine import tick
+    from physics.modem import day_sums
     from physics.modem import modulation as Mo
     for a in ROOTS:
         p = P.particle(a)
-        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        f, s2 = day_sums.day_sum(a), day_sums.alternating_sum(a)
         assert f == -6 * p.Y and s2 == 30 * p.T3
         ev, od = F.sides(a)
         assert ev - od == Fraction(f * s2, 15)

@@ -56,7 +56,7 @@ from typing import Sequence
 
 from physics import config
 from physics.bus import BondFrame, MeetFrame
-from physics.machine.chronon import Chronons
+from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen import chronon_meetings as WM
 from physics.modem.stack import bit_readings as BR

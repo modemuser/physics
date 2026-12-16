@@ -18,7 +18,9 @@ from numpy.typing import NDArray
 
 from physics.math.e8 import CARTAN, I8, THETA, Root, act, inner
 from physics.observer.spacetime import cartan, form, null_links
-from physics.machine.tick import STANDARD_ORDER, day_sum, generation_day_sums, turn_of_four
+from physics.machine.tick import STANDARD_ORDER
+from physics.modem.day_sums import day_sum, generation_day_sums
+from physics.math.e8.turns import turn_of_four
 from physics.math.counts import RANK
 
 LINKS = null_links(12)
@@ -111,7 +113,7 @@ def turn_intertwines(root: Root) -> bool:
 # ---- the six orders of the four renderings ----------------------------------------------------------
 def _b_pieces(order: Sequence[int] = STANDARD_ORDER) -> tuple[NDArray[np.int64], NDArray[np.int64], list[Fraction], list[Fraction]]:
     """Day vector b, C4^-1, and its split b = m + y, m the part fixed by C4 (|m|^2 = 25), y in the A3 of the carriers."""
-    from physics.machine.tick import day_vector
+    from physics.modem.day_sums import day_vector
     b = np.array(day_vector(order), dtype=np.int64)
     c4i = np.rint(np.linalg.inv(turn_of_four())).astype(np.int64)
     m_arr = sum((np.linalg.matrix_power(c4i, i) @ b for i in range(4)), np.zeros(RANK, dtype=np.int64))

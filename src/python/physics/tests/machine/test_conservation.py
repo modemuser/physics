@@ -25,7 +25,9 @@ import numpy as np
 from physics.math import e8, kind as P
 from physics.math.e8 import Root
 from physics.modem.screen import raster as E
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem.screen import chronons as chronons
 from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.modem.modulation.loop import YEAR
@@ -80,7 +82,7 @@ def test_the_total_root_is_kept_through_ticks_annihilations_and_fusions() -> Non
         g = _gas(meeting)
         w = g.chronons
         t0 = _total(w)
-        dv = np.array(tick.day_vector(), dtype=np.int64)
+        dv = np.array(day_sums.day_vector(), dtype=np.int64)
         for _ in range(YEAR):
             g.step()
             assert _total(w) == t0

@@ -190,16 +190,16 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="chronons_meeting",
             value="annihilate",
-            meaning="The meeting, the only way back from space-time into the machine (machine.chronon, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the raster's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, modem.screen.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old chronons of run 2411, retired 14 Dec, had only 'annihilate')",
+            meaning="The meeting, the only way back from space-time into the machine (modem.screen.chronons, run 2416): two chronons alone at one place; 'annihilate' (exact opposites leave together, the raster's light rule, CRY-1824) or 'fuse' (also two whose sum is a root of one wave become one, CRY-973) or 'reflect' (also, when exactly one elastic hand-over exists, the two exchange a root and stay the particles they were: light reflected off a body, modem.screen.reflect, run 2446; and opposites radiate as two lights, run 2448) or 'recoil' (opposites radiate; and when exactly one hand-over keeps both sides of the pair's seesaw, energy and momentum, it is applied: a recoil when it moves energy between the two, run 2449). (the old chronons of run 2411, retired 14 Dec, had only 'annihilate')",
             kind="put in",
-            used_by=("machine.chronon.Chronons",),
+            used_by=("modem.screen.chronons.Chronons",),
         ),
         Setting(
             name="meeting_rules",
             value="put in",
             meaning="Which meetings the engines run (run 2731): 'put in' (the raster's mode its caller sets: True, 'light', 'fuse', 'pass', 'pass_both', 'fuse_both'; the chronons' chronons_meeting; the modem's merge of places at one point) or 'found' (runs 2725 to 2728: two bare opposite chronons alone at one place become the two lights of modem.screen.photon.meet, the W pair in opposite phase carrying the pair's root as polarisation, e = the raster's sign; two such lights meeting give the pair back; every other two pass; nothing ends and no places merge)",
             kind="put in",
-            used_by=("modem.screen.raster.Raster", "machine.chronon.Chronons", "modem.screen.places.Places"),
+            used_by=("modem.screen.raster.Raster", "modem.screen.chronons.Chronons", "modem.screen.places.Places"),
         ),
         Setting(
             name="place_merge",
@@ -1367,7 +1367,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "taken back, c' = s_theta W, E8's own Coxeter element (the same three clocks multiplied, no steady "
                     "part; run 2597, tests/machine/test_two_coxeter_elements)",
             kind="interpretation",
-            used_by=("machine.tick.tick_matrix", "machine.tick.stack_level_after"),
+            used_by=("machine.tick.tick_matrix", "modem.stack.levels.stack_level_after"),
         ),
         Setting(
             name="echo_surface",

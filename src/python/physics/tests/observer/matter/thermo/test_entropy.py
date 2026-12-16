@@ -10,6 +10,8 @@ from physics.math import e8
 from physics import observer
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import readout
+from physics.modem import day_sums
 from physics.modem.projection import lens
 from physics.modem import modulation as M
 from physics.observer.matter.thermo import entropy as Ent, information
@@ -32,7 +34,7 @@ def test_CRY_NEW_262_entropy_in_the_waves_and_lens() -> None:
         assert sum(q.values()) == Fraction(1)
         assert all(q[d] == M.brightness(a)[d] / 2 for d in M.CARRIERS)
         h_clk = Ent.clock_entropy(a)
-        if tick.day_sum(a) == 0:
+        if day_sums.day_sum(a) == 0:
             assert abs(h_clk) < 1e-15
             pure += 1
         else:
@@ -107,7 +109,7 @@ def test_CRY_NEW_321_entropy_of_two_holons() -> None:
             else:
                 assert gain > 1e-9
                 pos += 1
-            qa, qb = tick.counts(a)[1], tick.counts(b)[1]
+            qa, qb = readout.counts(a)[1], readout.counts(b)[1]
             assert Ent.pair_ways(a, b) == math.comb(30, qa) * math.comb(30, qb)
             assert abs(math.log(Ent.pair_ways(a, b)) - math.log(math.comb(30, qa)) - math.log(math.comb(30, qb))) < 1e-9
     assert zero > 0 and pos > 0

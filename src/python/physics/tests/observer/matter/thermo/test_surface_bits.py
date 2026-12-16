@@ -12,6 +12,8 @@ from physics import config, observer
 from physics.math.alphabet import DALETH, clock, turn
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.modem.translation import momentum as Mm
 from physics.observer.quantum import gravity_entangles as GE
 from physics.observer.spacetime import gravity, higher as H, horizons, net
@@ -233,7 +235,7 @@ def test_k_B_in_holons_is_one_with_ln2_per_bit() -> None:
             assert abs(Temp.pair_inv_temperature(a, b) - math.log(o_tot / e_tot)) < 1e-13
             bits_pair = B * information.binary_entropy(e_tot / B, "bit")
             assert abs(Ent.pair_side_entropy(a, b) - SB.boltzmann_unit() * SB.bits_to_nats(bits_pair)) < 1e-11
-            qa, qb = tick.counts(a)[1], tick.counts(b)[1]
+            qa, qb = readout.counts(a)[1], readout.counts(b)[1]
             assert abs(math.log(Ent.pair_ways(a, b)) - (math.log(math.comb(DALETH, qa)) + math.log(math.comb(DALETH, qb)))) < 1e-11
 
 
@@ -244,7 +246,7 @@ def test_k_B_in_waves_is_one_with_ln2_per_bit() -> None:
     for a in ROOTS:
         ev, od = F.sides(a)
         E = ev + od
-        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        f, s2 = day_sums.day_sum(a), day_sums.alternating_sum(a)
         u = float(Mm.wave_velocity(a))
         assert abs(Temp.wave_inv_temperature(a) - math.log((15 * E - f * s2) / (15 * E + f * s2))) < 1e-13
         h_bit = information.binary_entropy(0.5 * (1.0 + u), "bit")

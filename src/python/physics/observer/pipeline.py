@@ -31,6 +31,8 @@ from physics.observer import quantum
 from physics.modem import screen
 from physics.observer import spacetime
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.modem.modulation.loop import Loop, Reader
 from physics.math.counts import RANK, REFLECTIONS
 
@@ -94,13 +96,13 @@ class BitStream:
 def plain_day_bits(root: e8.Root, order: Sequence[int] | None = None) -> tuple[int, ...]:
     """Plain 0/1 day of a root (1 iff g_t != 0, 0 iff g_t == 0): takes 120 values over the 240 roots."""
     ord_t = tuple(int(x) for x in (config.get("reflection_order") if order is None else order))
-    return tuple(1 if g != 0 else 0 for g in tick.bits(root, ord_t))
+    return tuple(1 if g != 0 else 0 for g in readout.bits(root, ord_t))
 
 
 def day_signs(root: e8.Root, order: Sequence[int] | None = None) -> tuple[int, ...]:
     """Tick sign day of a root (-1, 0, +1): which end of the chronon carries the bit."""
     ord_t = tuple(int(x) for x in (config.get("reflection_order") if order is None else order))
-    return tuple(1 if g > 0 else (-1 if g < 0 else 0) for g in tick.bits(root, ord_t))
+    return tuple(1 if g > 0 else (-1 if g < 0 else 0) for g in readout.bits(root, ord_t))
 
 
 # ---- 1. Machine (positive E8 form) --------------------------------------------------------------
@@ -512,7 +514,7 @@ class Modem:
             root = tbl.get((day_bits, day_sgn))
             if root is None:
                 raise ValueError(f"Channel {ch.channel_id} (bits, signs) does not decode to an E8 root")
-            g_seq = tick.bits(root, ch.order)
+            g_seq = readout.bits(root, ch.order)
             modes = information.bitstream_charge_modes(g_seq)
             alpha, omega = ch.shares()
             chans.append(
@@ -537,7 +539,7 @@ class Modem:
         chans: list[_ProjectedChannel] = []
         for mc in mod.channels:
             with config.override(reflection_order=mc.order):
-                f_drift = mc.delta_sign * tick.day_sum(mc.root, mc.order)
+                f_drift = mc.delta_sign * day_sums.day_sum(mc.root, mc.order)
                 v_e9 = tuple(list(mc.root) + [0])
                 v_plus_drift = tuple(v_e9[i] + f_drift * self.delta_vector()[i] for i in range(REFLECTIONS))
                 root_proj = self.project_e9_to_e8(v_plus_drift)

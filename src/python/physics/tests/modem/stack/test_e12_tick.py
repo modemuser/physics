@@ -8,7 +8,7 @@ import sympy as sp
 
 from physics.math import alphabet, e8
 from physics.math.e8.en import coxeter
-from physics.machine import chronon as chronons
+from physics.modem.screen import chronons as chronons
 from physics.modem.stack import e12_tick as F
 
 

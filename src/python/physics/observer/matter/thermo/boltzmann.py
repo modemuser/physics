@@ -29,6 +29,7 @@ from physics.observer.atoms import hydrogen
 from physics.observer.matter.thermo import information
 from physics.modem import screen
 from physics.machine import tick
+from physics.modem import readout
 from physics.observer.spacetime.net import box
 
 BORROWED_LAWS: tuple[str, ...] = (
@@ -803,9 +804,9 @@ def _verify_root_all_layers(root: e8.Root) -> bool:
         return False
     if screen.glue_class_m(sp[0]) != screen.glue_class_s(sp[1]):
         return False
-    if max(abs(int(g)) for g in tick.bits(root)) > 2:
+    if max(abs(int(g)) for g in readout.bits(root)) > 2:
         return False
-    E_c, Q_c = tick.counts(root)
+    E_c, Q_c = readout.counts(root)
     if E_c < 0 or Q_c <= 0:
         return False
     return True

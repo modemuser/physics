@@ -34,7 +34,8 @@ from site_words import sw, sw_html  # noqa: E402
 
 from physics.math import kind as P  # noqa: E402
 from physics.math.e8 import INDEX, ROOTS, Root, inner  # noqa: E402
-from physics.machine.tick import DAY, HOUR  # noqa: E402
+from physics.machine.tick import DAY  # noqa: E402
+from physics.math.counts import HOUR
 from physics.modem.screen import feynman as F
 from physics.observer.particles import masses as MS  # noqa: E402
 

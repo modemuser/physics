@@ -29,6 +29,7 @@ from physics.math import alphabet
 from physics.math import e8
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import readout
 from physics.modem import modulation as Mod, projection as P
 from physics.modem.projection.reading_point import reading_point
 from physics.observer.matter.thermo import information
@@ -169,7 +170,7 @@ def depth_fisher(y: float) -> float:
 
 def eight_bits(a: e8.Root) -> tuple[int, ...]:
     """The bits of a root's first eight ticks (enough to tell all 240 apart)."""
-    return tick.bits(a)[:8]
+    return readout.bits(a)[:8]
 
 
 def holons_nats(N: float) -> float:

@@ -7,6 +7,7 @@ from fractions import Fraction
 from physics.observer import dictionary
 from physics.math import kind as P
 from physics.machine import tick as TK
+from physics.modem import day_sums
 from physics.math.e8 import ROOTS
 from physics.tests.targets import expected_failure, run_module
 
@@ -23,7 +24,7 @@ def test_charges_textbook_and_the_drift() -> None:
     for r in ROOTS:
         p = P.particle(r)
         assert p.charge == p.T3 + p.Y and p.conjugate().charge == -p.charge
-        assert p.drift == TK.day_sum(r)
+        assert p.drift == day_sums.day_sum(r)
         assert p.conjugate().name != p.name or p.name in ("gluon", "W", "X", "ring")
     F = Fraction                                                       # the textbook hypercharges and isospins
     textbook = {"Q": (F(1, 6), {F(1, 2), F(-1, 2)}), "u^c": (F(-2, 3), {0}), "d^c": (F(1, 3), {0}),

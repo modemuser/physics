@@ -29,6 +29,8 @@ from physics.math import e8
 from physics.math import kind as particles
 from physics.modem import screen
 from physics.machine import tick
+from physics.math.e8 import turns
+from physics.modem import day_sums
 
 SLOW: list[str] = []
 
@@ -153,7 +155,7 @@ def test_CRY_NEW_1_nine_cell_under_pi5():
     """Nine-cell S_a under pi5: 5 points, 5 regular tetrahedra, 36 edges -> 12 space steps, 80 signed triangles -> null links, 20 movers -> 0."""
     chi = screen.five_chi()
     assert len(chi) == 5
-    b = tuple(int(x) for x in tick.day_vector())
+    b = tuple(int(x) for x in day_sums.day_vector())
     assert tuple(sum(chi[a][k] for a in range(5)) for k in range(8)) == tuple(-x for x in b)
     assert screen.is_cell(chi)
 
@@ -560,8 +562,8 @@ def test_unseen_direction_and_tick_level_two_views() -> None:
     s = ud["root"]
     assert particles.particle(s).name == "ring"
     assert particles.particle(s).ring == ud["ring_weights"]
-    assert e8.act(tick.turn_of_four(), s) == s
-    assert [r for r in e8.ROOTS if particles.particle(r).name == "ring" and e8.act(tick.turn_of_four(), r) == r] == [
+    assert e8.act(turns.turn_of_four(), s) == s
+    assert [r for r in e8.ROOTS if particles.particle(r).name == "ring" and e8.act(turns.turn_of_four(), r) == r] == [
         tuple(-x for x in s), s
     ]
 

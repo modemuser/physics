@@ -29,10 +29,14 @@ from numpy.typing import NDArray
 from physics import config
 from physics.cache import freeze
 from physics.math.e8 import CARTAN, ROOTS, exact_inverse, inner
-from physics.machine.tick import DAY, day_vector, tick_matrix
+from physics.machine.tick import DAY, tick_matrix
+from physics.modem.day_sums import day_vector
 
 from physics.math import alphabet
 from physics.math.counts import RANK, ROOT_COUNT
+from physics.math.e8 import turns
+from physics.modem import readout
+from physics.modem import day_sums
 
 BORROWED_LAWS: tuple[str, ...] = ("law_landauer_heat",)
 
@@ -1440,15 +1444,18 @@ def window(v: Sequence[Any], t: int, order: Sequence[int] | None = None) -> tupl
     than chaining 120 ticks sequentially; this function reproduces run 1941 on every root and extends it linearly to
     arbitrary E8 vectors (sums of roots such as hydrogen, deuteron, helium-4)."""
     from physics.machine import tick
+    from physics.modem import day_sums
+    from physics.modem import readout
+    from physics.math.e8 import turns
     ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
     t_mod = t % tick.DAY
-    w_t = tick._powers(ord_t)[t_mod]
-    c4 = tick.turn_of_four()
+    w_t = readout._powers(ord_t)[t_mod]
+    c4 = turns.turn_of_four()
     if all(isinstance(a, int) or (isinstance(a, Fraction) and a.denominator == 1) for a in v):
         xi = np.array([int(a) for a in v], dtype=np.int64)
         out_i: list[int] = []
         for _ in range(4):
-            out_i.append(int(tick._THETA_ROW @ (w_t @ xi)))
+            out_i.append(int(readout._THETA_ROW @ (w_t @ xi)))
             xi = c4 @ xi
         return tuple(out_i)
     x = [Fraction(a) for a in v]
@@ -1465,11 +1472,11 @@ def window_day(v: Sequence[Any], order: Sequence[int] | None = None) -> tuple[tu
     from physics.machine import tick
     ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
     if all(isinstance(a, int) or (isinstance(a, Fraction) and a.denominator == 1) for a in v):
-        gens = tick.generations(tuple(int(a) for a in v))
-        b4 = [tick.bits(g, ord_t) for g in gens]
+        gens = turns.generations(tuple(int(a) for a in v))
+        b4 = [readout.bits(g, ord_t) for g in gens]
         return tuple(tuple(b4[i][t] for i in range(4)) for t in range(tick.DAY))
-    pows = tick._powers(ord_t)
-    c4 = tick.turn_of_four()
+    pows = readout._powers(ord_t)
+    c4 = turns.turn_of_four()
     x = [Fraction(a) for a in v]
     per_frame: list[list[int | Fraction]] = []
     for _ in range(4):
@@ -1530,7 +1537,7 @@ def arrives_as(v: Sequence[Any], frames: int | str = 4) -> dict[str, Any]:
         }
     if frames == 4:
         from physics.machine import tick
-        m = tick.generation_day_sums(tuple(v))
+        m = day_sums.generation_day_sums(tuple(v))
     elif frames == 1:
         m = pi5(v)
     else:
@@ -1550,7 +1557,7 @@ def over_four_frames(v: Sequence[Any]) -> dict[str, Any]:
     one root (a proton and an electron on slots sharing one index) is a body in 36 of its 60 placements (run 2405)."""
     from physics.observer import spacetime
     from physics.machine import tick
-    f = tick.generation_day_sums(tuple(v))
+    f = day_sums.generation_day_sums(tuple(v))
     form = "nothing" if not any(f) else spacetime.link_reading(list(f))[0]
     return {"links": f, "form": form, "at_rest": len(set(f)) == 1 and f[0] != 0}
 
@@ -1566,7 +1573,7 @@ def two_views() -> dict[str, Any]:
     from physics.machine import tick
     roots = [tuple(r) for r in e8.ROOTS]
     p1 = sp.Matrix([[sp.Rational(x) for x in pi5(r)] for r in roots])
-    p4 = sp.Matrix([list(tick.generation_day_sums(r)) for r in roots])
+    p4 = sp.Matrix([list(day_sums.generation_day_sums(r)) for r in roots])
     n = p1.row_join(-p4).nullspace()
     shared = p1 * n[0][:4, :] if len(n) == 1 else None
     f = sp.Matrix([list(r) for r in roots]) * sp.Matrix(e8.CARTAN)

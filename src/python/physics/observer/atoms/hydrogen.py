@@ -24,6 +24,8 @@ from physics.math import e8
 from physics.math import kind as particles
 from physics.modem import screen
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.observer.spacetime.net import box
 from physics.math.counts import RANK
 
@@ -558,7 +560,7 @@ def carry_down_audit(mva: MinimalAtom) -> dict[str, Any]:
     c_d = cosets[ex_demod_idx]
     s_d = min_vecs_by_k[glues[ex_demod_idx]]
     x_d = screen.lift(m_d, s_d, c_d)
-    g_d = tick.bits(x_d)
+    g_d = readout.bits(x_d)
     max_abs_gd = max(abs(int(v)) for v in g_d)
     demod_x_norm2 = e8.inner(x_d, x_d)
 
@@ -570,7 +572,7 @@ def carry_down_audit(mva: MinimalAtom) -> dict[str, Any]:
         cs_v = cosets[idx_scan]
         ss_v = min_vecs_by_k[glues[idx_scan]]
         xs_v = screen.lift(ms, ss_v, cs_v)
-        gs_v = tick.bits(xs_v)
+        gs_v = readout.bits(xs_v)
         mx_v = max(abs(int(v)) for v in gs_v)
         if mx_v >= 3:
             gt2_example = {
@@ -667,10 +669,10 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
 
     p_after_day = mva.proton.tick_step(tick.DAY)
     singlet_after = p_after_day.is_colour_singlet()
-    day_drift_e = tick.day_sum(mva.electron_root)
-    day_drift_p = sum(tick.day_sum(q) for q in mva.proton.quarks)
+    day_drift_e = day_sums.day_sum(mva.electron_root)
+    day_drift_p = sum(day_sums.day_sum(q) for q in mva.proton.quarks)
     p_dbar = Proton.canonical("ubar+ubar+dbar")
-    day_drift_p_dbar = sum(tick.day_sum(q) for q in p_dbar.quarks)
+    day_drift_p_dbar = sum(day_sums.day_sum(q) for q in p_dbar.quarks)
 
     # 2. Observer-side 1s/2p states on the BCC net over 30 ticks (stationary Coulomb vs free walk)
     states = mva.states

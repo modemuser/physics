@@ -25,6 +25,10 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 from physics.machine import tick  # noqa: E402
+from physics.math.e8 import orbits
+from physics.math import counts
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.math import kind as particles  # noqa: E402
 from physics.math.e8 import CARTAN, ROOTS, THETA, lattice, orbits  # noqa: E402
 from physics.modem import modem as MM, modulation as Mo, projection as P  # noqa: E402
@@ -106,10 +110,10 @@ def compute() -> dict:
     rings = _tick_rings()
     mach_roots = []
     for rt in roots:
-        E, Q = tick.counts(rt)
-        g = tick.bits(rt)
+        E, Q = readout.counts(rt)
+        g = readout.bits(rt)
         rings_of = {str(q): [str(v) for v in TS.word_carrier(g, q)[:q]] for q in (2, 3, 5)}
-        mach_roots.append({"root": list(rt), "bits": list(g), "E": E, "Q": Q, "f": tick.day_sum(rt),
+        mach_roots.append({"root": list(rt), "bits": list(g), "E": E, "Q": Q, "f": day_sums.day_sum(rt),
                            "rings": rings_of})
 
     by_class: dict[tuple[int, int], list[int]] = {}
@@ -125,13 +129,13 @@ def compute() -> dict:
         mach_roots[i]["coil"] = {"re": [round(sum(wv["re"][k] for wv in waves), 6) for k in range(tick.DAY * PER_TICK + 1)],
                                  "im": [round(sum(wv["im"][k] for wv in waves), 6) for k in range(tick.DAY * PER_TICK + 1)]}
         place, places = [0, 0, 0, 0], [[0, 0, 0, 0]]
-        for t in range(tick.YEAR):        # E12's tick: the bit g_t is laid on link L(t)
+        for t in range(counts.YEAR):        # E12's tick: the bit g_t is laid on link L(t)
             place = list(place)
             place[L.link(t)] += g[t % tick.DAY]
             places.append(place)
         mach_roots[i]["places"] = places
 
-    words = [tick.bits(r) for r in roots]
+    words = [readout.bits(r) for r in roots]
     c = lattice.coxeter_element()
     idx = {r: i for i, r in enumerate(roots)}
     # the dot of each tick: beta_t = w^(-t) theta, so that g_t(a) = <a, beta_t> for every root a at once
@@ -140,7 +144,7 @@ def compute() -> dict:
     for _ in range(tick.DAY):
         beta.append(idx[tuple(int(x) for x in cur)])
         cur = winv @ cur
-    beta_ring = next(len(r) for r in tick.rings() if tuple(THETA) in {tuple(x) for x in r})
+    beta_ring = next(len(r) for r in orbits(tick.tick_matrix()) if tuple(THETA) in {tuple(x) for x in r})
     grid, seen = [], set()
     for rt in roots:
         if idx[rt] in seen:
@@ -176,8 +180,8 @@ def compute() -> dict:
                   "inverse_alpha_reading": float(1 / P.fine_structure(u_read)), "identity_points": ident},
         "spacetime": {"links": [[_r(v) for v in MM.SCREEN_LINKS[:, j]] for j in range(4)],
                       "gram": [[int(x) for x in row] for row in spacetime.link_gram(12)],
-                      "signature": list(spacetime.signature(12)), "ticks": tick.YEAR,
-                      "link_of_tick": [L.link(t) for t in range(tick.YEAR)]},
+                      "signature": list(spacetime.signature(12)), "ticks": counts.YEAR,
+                      "link_of_tick": [L.link(t) for t in range(counts.YEAR)]},
     }
 
 

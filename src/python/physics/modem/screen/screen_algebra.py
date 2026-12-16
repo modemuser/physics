@@ -147,7 +147,7 @@ def fixed_roots_are_the_ticks_split() -> bool:
     R = fixed_roots()
     n5 = sum(inside(P5, r) for r in R)
     n4 = sum(inside(PV4, r) for r in R)
-    return n5 == 20 and n4 == 20 and n5 + n4 == len(R) == 40
+    return n5 == 20 and n4 == 20 and n5 + n4 == len(R) == 40  # number: the 40 roots split 20 and 20 (the claim the function checks)
 
 
 def split_index() -> int:

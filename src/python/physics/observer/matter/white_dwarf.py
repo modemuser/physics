@@ -63,7 +63,7 @@ BORROWED_LAWS: tuple[str, ...] = ("law_kramers_opacity", "law_radiative_diffusio
 HYDROGEN, HELIUM = (1, 0), (2, 2)
 ATMOSPHERES = ("H", "He", "C")          # hydrogen (DA), helium (DB, DQ), none (bare carbon: the cold check)
 
-ETA_LOW, ETA_HIGH = -40.0, 1e5           # the table's degeneracy; beyond it Boltzmann's gas and the counted cold gas
+ETA_LOW, ETA_HIGH = -40.0, 1e5  # number: the degeneracy table's ends (numerics); beyond them Boltzmann's gas and the counted cold gas
 LOG_THETA_LOW, LOG_THETA_HIGH = -9.0, -0.5
 S_STEP, LOG_THETA_STEP = 0.04, 0.1
 GAUSS_NODES, EDGE_STEP = 24, 4.0          # the table's quadrature: nodes a panel, panel width at the Fermi edge
@@ -72,7 +72,7 @@ STAR_RTOL, R_TOLERANCE = 1e-8, 1e-6         # the interior's integration; the it
 EOS_POINTS = 120                          # number: a table size, not a year; an equation of state's table along T(P), each layer
 P_TOP = 1e27                              # the equation of state's highest pressure (Pa): above any white dwarf's centre
 P_C_LOW, P_C_HIGH = 1e21, 1e26            # the central pressures searched (Pa): 0.31 to 1.35 suns (below, hot bloated stars)
-EDDINGTON_TAU = Fraction(2, 3)
+EDDINGTON_TAU = Fraction(2, 3)  # number: Eddington's photosphere at optical depth 2/3 (the grey atmosphere, a borrowed law)
 
 
 # ================================================================================================ constants
@@ -108,12 +108,12 @@ def _eta_of_s(s):
 def _fd_integrals(eta: float, theta: float) -> tuple[float, float, float]:
     """the three integrals int w(x) / (exp(x - eta) + 1) dx of n, P and u, by adaptive quadrature (the check of the
     table's panels)"""
-    top = max(eta, 0.0) + 80.0
+    top = max(eta, 0.0) + 80.0  # number: the Fermi integral's cut 80 kT above the edge (numerics)
     pts = [eta] if eta > 0 else None
     ws = (lambda x: math.sqrt(x * (2 + theta * x)) * (1 + theta * x),
-          lambda x: (x * (2 + theta * x)) ** 1.5,
-          lambda x: x ** 1.5 * math.sqrt(2 + theta * x) * (1 + theta * x))
-    return tuple(quad(lambda x, w=w: w(x) * expit(eta - x), 0, top, points=pts, limit=400, epsabs=0,
+          lambda x: (x * (2 + theta * x)) ** 1.5,  # number: the Fermi-Dirac integral's power 3/2 (the textbook law)
+          lambda x: x ** 1.5 * math.sqrt(2 + theta * x) * (1 + theta * x))  # number: the Fermi-Dirac integral's power 3/2 (the textbook law)
+    return tuple(quad(lambda x, w=w: w(x) * expit(eta - x), 0, top, points=pts, limit=400, epsabs=0,  # number: quadrature limit (numerics)
                       epsrel=1e-11)[0] for w in ws)
 
 
@@ -125,10 +125,10 @@ def _legendre() -> tuple[np.ndarray, np.ndarray]:
 def _x_breaks(eta: float) -> np.ndarray:
     """panel edges in x: the filled bulk, the Fermi edge in steps of EDGE_STEP, the tail"""
     if eta <= 0:
-        return np.linspace(0.0, 80.0, 9)
-    lo = max(eta - 40.0, 0.0)
+        return np.linspace(0.0, 80.0, 9)  # number: the table's grid (numerics)
+    lo = max(eta - 40.0, 0.0)  # number: the grid's reach 40 kT below the edge (numerics)
     bulk = [0.0] if lo == 0 else [0.0, lo / 4, lo / 2, lo]
-    return np.unique(np.concatenate([bulk, np.arange(lo, eta + 80.0 + EDGE_STEP / 2, EDGE_STEP)]))
+    return np.unique(np.concatenate([bulk, np.arange(lo, eta + 80.0 + EDGE_STEP / 2, EDGE_STEP)]))  # number: the grid's reach 80 kT above the edge (numerics)
 
 
 def fd_integrals(eta: float, thetas: np.ndarray) -> np.ndarray:
@@ -183,19 +183,19 @@ def _gas_of_s(s, T: float):
         ev = lambda f: f(s, [lt], grid=True)[:, 0]
     else:
         ev = lambda f: f(s, lt, grid=False)
-    return a * th ** 1.5 * np.exp(ev(sn)), b * th ** 2.5 * np.exp(ev(sp)), cc * th ** 2.5 * np.exp(ev(su))
+    return a * th ** 1.5 * np.exp(ev(sn)), b * th ** 2.5 * np.exp(ev(sp)), cc * th ** 2.5 * np.exp(ev(su))  # number: the nondegenerate limits' powers of theta, 3/2 and 5/2 (the textbook law)
 
 
 def _cold_x(n: float) -> float:
     """x = p_F / (m c) of the counted cold gas at electron density n"""
-    return (n / _prefactors()[0] * 3) ** (1 / 3)
+    return (n / _prefactors()[0] * 3) ** (1 / 3)  # number: the cube root of the Fermi momentum's 3 n (the textbook law)
 
 
 def _cold(x: float) -> tuple[float, float]:
     """(P, u kinetic) of the counted cold gas at x, closed forms (series below x = 1e-2, where they cancel)"""
     _, b, cc, _ = _prefactors()
     if x < 1e-2:
-        return b * (x ** 5 / 5 - x ** 7 / 14), cc * (x ** 5 / 10 - x ** 7 / 56)
+        return b * (x ** 5 / 5 - x ** 7 / 14), cc * (x ** 5 / 10 - x ** 7 / 56)  # number: the cold gas's series in x (x^5/5 - x^7/14, x^5/10 - x^7/56: the textbook expansion)
     s = math.sqrt(1 + x * x)
     P = b * (x * (2 * x * x - 3) * s + 3 * math.asinh(x)) / 8
     u = cc * ((x * (2 * x * x + 1) * s - math.asinh(x)) / 8 - x ** 3 / 3)
@@ -213,7 +213,7 @@ def electron_gas_at(n: float, T: float) -> dict[str, float]:
     P_cold = _cold(_cold_x(n))[0]
     if n <= _gas_of_s(s_lo, T)[0]:                              # far out of it: Boltzmann's gas
         P = n * c["k_B"] * T
-        return {"P": P, "u": 1.5 * P, "eta": -math.inf, "P_cold": P_cold}
+        return {"P": P, "u": 1.5 * P, "eta": -math.inf, "P_cold": P_cold}  # number: an ideal gas's u = 3P/2 (the textbook law)
     ln = math.log(n)
     s = brentq(lambda q: math.log(_gas_of_s(q, T)[0]) - ln, s_lo, s_hi, xtol=1e-13)
     _, P, u = _gas_of_s(s, T)
@@ -240,12 +240,12 @@ def _ions_and_light(n_e, T: float, ZN: tuple[int, int]):
     c = k()
     ion = _ion(ZN)
     nN = n_e / ion["Z"]
-    a = (3 / (2 * alphabet.turn() * nN)) ** (1 / 3)
+    a = (3 / (2 * alphabet.turn() * nN)) ** (1 / 3)  # number: the ion sphere's radius (3/(4 pi n))^(1/3) (the textbook law)
     eL = nN * _madelung() * ion["Z"] ** 2 * c["alpha"] * c["hbar"] * c["c"] / a
     P_i = nN * c["k_B"] * T
     rad = c["a_rad"] * T ** 4
     rho = n_e * ion["rho_per_electron"]
-    return P_i + eL / 3 + rad / 3, rho * c["c"] ** 2 + 1.5 * P_i + eL + rad, rho
+    return P_i + eL / 3 + rad / 3, rho * c["c"] ** 2 + 1.5 * P_i + eL + rad, rho  # number: radiation's P = u/3 and the ions' u = 3P/2 (the textbook laws)
 
 
 def matter_at(n_e: float, T: float, ZN: tuple[int, int]) -> dict[str, float]:
@@ -269,7 +269,7 @@ def matter_at_pressure(P: float, T: float, ZN: tuple[int, int]) -> dict[str, flo
         Z = ZN[0]
         f = lambda q: (lambda ne: ne * c["k_B"] * T + _ions_and_light(ne, T, ZN)[0])(math.exp(q)) - P
         top = math.log(float(n[0]))
-        qs = np.append(np.arange(math.log(P / ((1 + 1 / Z) * c["k_B"] * T)) - 5, top, 0.25), top)
+        qs = np.append(np.arange(math.log(P / ((1 + 1 / Z) * c["k_B"] * T)) - 5, top, 0.25), top)  # number: the pressure grid's reach and step (numerics)
         fs = [f(q) for q in qs]
         if fs[0] > 0:
             raise ValueError(f"the light alone presses harder than {P} Pa at {T} K")
@@ -303,8 +303,9 @@ def rosseland_factor() -> float:
     """<u^3 / (1 - e^-u)> over Rosseland's weight u^4 e^u / (e^u - 1)^2: the black body's average of the inverse of
     Kramers' free-free frequency dependence u^-3 (1 - e^-u)"""
     w = lambda u: u ** 4 * math.exp(u) / math.expm1(u) ** 2
-    return quad(lambda u: u ** 3 / -math.expm1(-u) * w(u), 0, 200, epsabs=0, epsrel=1e-12)[0] / \
-        quad(w, 0, 200, epsabs=0, epsrel=1e-12)[0]
+    top = 200  # number: the Rosseland integral's upper end (numerics)
+    return quad(lambda u: u ** 3 / -math.expm1(-u) * w(u), 0, top, epsabs=0, epsrel=1e-12)[0] / \
+        quad(w, 0, top, epsabs=0, epsrel=1e-12)[0]
 
 
 @functools.lru_cache(maxsize=1)
@@ -313,8 +314,8 @@ def _free_free_si() -> float:
     nu^-3 (1 - e^-u) per unit volume (Gaunt factor one, e^2 = alpha hbar c), averaged by Rosseland's weight"""
     c = k()
     e2 = c["alpha"] * c["hbar"] * c["c"]
-    return (4 / 3) * math.sqrt(alphabet.turn() / (3 * c["m_e"] * c["k_B"])) * e2 ** 3 / (c["h"] * c["c"] * c["m_e"]) \
-        * (c["h"] / c["k_B"]) ** 3 / rosseland_factor()
+    return ((4 / 3) * math.sqrt(alphabet.turn() / (3 * c["m_e"] * c["k_B"])) * e2 ** 3 / (c["h"] * c["c"] * c["m_e"])  # number: Kramers' free-free prefactor 4/3 (the textbook law)
+            * (c["h"] / c["k_B"]) ** 3 / rosseland_factor())
 
 
 def free_free_coefficient_cgs() -> float:
@@ -329,7 +330,7 @@ def opacity(m: Mapping[str, float], T: float, ZN: tuple[int, int]) -> float:
     """kappa (m^2/kg): Kramers' free-free (Rosseland mean, Gaunt one) plus Thomson scattering"""
     Z = ZN[0]
     n_e, rho = m["n_e"], m["rho"]
-    return _free_free_si() * Z * n_e * n_e / rho * T ** -3.5 + k()["sigma_T"] * n_e / rho
+    return _free_free_si() * Z * n_e * n_e / rho * T ** -3.5 + k()["sigma_T"] * n_e / rho  # number: Kramers' T^-3.5 (the textbook law)
 
 
 # ================================================================================================ the envelope
@@ -361,7 +362,7 @@ def adiabatic_gradient(beta: float) -> float:
     (Schwarzschild's criterion) and carries the heat at this gradient (efficient convection)."""
     beta = min(max(beta, 1e-12), 1.0)
     x = (1 - beta) * (4 + beta) / beta ** 2
-    return (1 + x) / (2.5 + 4 * x)
+    return (1 + x) / (2.5 + 4 * x)  # number: the envelope's fitted form (1 + x)/(2.5 + 4x) (Mestel's cooling, a borrowed law)
 
 
 def envelope(M: float, R: float, T_eff: float, bounds, L: float | None = None) -> dict:
@@ -372,7 +373,7 @@ def envelope(M: float, R: float, T_eff: float, bounds, L: float | None = None) -
     L = 2 * alphabet.turn() * R ** 2 * c["sigma"] * T_eff ** 4 if L is None else L
     ZN0 = _composition(0.0, bounds)
     P = g * 1e-2                                                      # the photosphere: P = (2/3) g / kappa
-    for _ in range(200):
+    for _ in range(200):  # number: iteration cap (numerics)
         P_new = float(EDDINGTON_TAU) * g / opacity(matter_at_pressure(P, T_eff, ZN0), T_eff, ZN0)
         if abs(P_new / P - 1) < 1e-10:
             break
@@ -475,8 +476,8 @@ def structure(eos: HotEquationOfState, P_c: float, dense: bool = False) -> dict:
 
 def _cold_guess(M: float) -> float:
     """a first radius (m): R ~ y^(-1/3) sqrt(1 - y^(4/3)), y = M / M_Ch, at the counted gas's slow-star scale"""
-    y = min(M / S.white_dwarf_limit(newton=True)["M_max"], 0.99)
-    return 1.3e-2 * k()["R_sun"] * y ** (-1 / 3) * math.sqrt(1 - y ** (4 / 3))
+    y = min(M / S.white_dwarf_limit(newton=True)["M_max"], 0.99)  # number: stays below the limiting mass (numerics)
+    return 1.3e-2 * k()["R_sun"] * y ** (-1 / 3) * math.sqrt(1 - y ** (4 / 3))  # number: Nauenberg's 1972 mass-radius fit, 0.013 R_sun and its powers (a borrowed law)
 
 
 def _layer_pressures(M_kg: float, R: float, atmosphere: str, profile: dict | None):
@@ -489,7 +490,7 @@ def _layer_pressures(M_kg: float, R: float, atmosphere: str, profile: dict | Non
             P_b = q * c["G"] * M_kg ** 2 / (2 * alphabet.turn() * R ** 4)
         else:
             sol = profile["sol"]
-            lnp = np.linspace(sol.t[0], sol.t[-1], 4001)
+            lnp = np.linspace(sol.t[0], sol.t[-1], 4001)  # number: the profile's output grid (numerics)
             m = sol.sol(lnp)[1]
             target = m[-1] * (1 - q)
             j = int(np.searchsorted(m, target))
@@ -508,12 +509,12 @@ def hot_star(M: float, T_eff: float, atmosphere: str = "H") -> Mapping:
     R = _cold_guess(M)
     profile = None
     q = 0.0
-    for it in range(40):
+    for it in range(40):  # number: iteration cap (numerics)
         bounds = _layer_pressures(M_kg, R, atmosphere, profile)
         env = envelope(M_kg, R, T_eff, bounds)
         eos = HotEquationOfState(env, bounds)
         mass = lambda q: structure(eos, math.exp(q))["M"] - M
-        lo, hi = (math.log(P_C_LOW), math.log(P_C_HIGH)) if it == 0 else (q - 0.2, q + 0.2)
+        lo, hi = (math.log(P_C_LOW), math.log(P_C_HIGH)) if it == 0 else (q - 0.2, q + 0.2)  # number: the bracket's half width in ln P (numerics)
         while it and mass(lo) > 0:
             lo -= 0.5
         while it and mass(hi) < 0:
@@ -572,7 +573,7 @@ def envelope_index(M: float, T_eff: float, atmosphere: str = "H") -> float:
     env = envelope(M * k()["M_sun"], s["R"], T_eff, bounds)
     sol = env["sol"]
     best = None
-    for lnP in np.linspace(math.log(env["P_ph"]), env["lnP_c"], 400):
+    for lnP in np.linspace(math.log(env["P_ph"]), env["lnP_c"], 400):  # number: the envelope's grid (numerics)
         T = math.exp(float(sol.sol(lnP)[0]))
         if matter_at_pressure(math.exp(lnP), T, _composition(math.exp(lnP), bounds))["eta"] < -2:
             best = float(lnP)
@@ -586,7 +587,7 @@ def cooling_age_myr(M: float, T_eff: float, atmosphere: str = "H", decades: floa
     (the rest, L ~ T_c^s, in closed form); C_V = (3/2) k N_ions of the carbon core"""
     c = k()
     s = hot_star(M, T_eff, atmosphere)
-    C_V = 1.5 * c["k_B"] * M * c["M_sun"] / _ion(S.CARBON)["M"]
+    C_V = 1.5 * c["k_B"] * M * c["M_sun"] / _ion(S.CARBON)["M"]  # number: the ions' heat capacity 3/2 k per ion (the textbook law)
     lnL = np.linspace(math.log(s["L"]), math.log(s["L"]) + decades * math.log(10), points)
     lnT = np.log([core_temperature(M, T_eff, atmosphere, float(math.exp(x))) for x in lnL])
     f = C_V * np.exp(lnT) / np.exp(lnL)                   # C_V dT_c / L = (C_V T_c / L) d ln T_c

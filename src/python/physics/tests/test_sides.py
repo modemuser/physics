@@ -116,6 +116,34 @@ def test_the_reading_point_is_priced_or_derived() -> None:
     assert "HINGE_U = Fraction(-1, 4)" not in src
 
 
+_TRIVIAL = {"Fraction(0)", "Fraction(1)", "Fraction(-1)", "Fraction(0, 1)", "Fraction(1, 1)", "Fraction(-1, 1)"}
+
+
+def _fractions_typed_off_the_machine() -> list[str]:
+    """every Fraction built from literals (other than 0 and 1) in a module that is not math, machine or modem"""
+    import ast
+    found = []
+    for m, path in sorted(sides.modules().items()):
+        if sides.side(m) in ("math", "machine", "modem", "bus") or m == "physics.config":
+            continue
+        for n in ast.walk(ast.parse(open(path, encoding="utf-8").read())):
+            if (isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", None)) == "Fraction"
+                    and n.args and all(isinstance(a, (ast.Constant, ast.UnaryOp)) for a in n.args)
+                    and ast.unparse(n) not in _TRIVIAL):
+                found.append(f"{m}:{n.lineno}:{ast.unparse(n)}")
+    return found
+
+
+@expected_failure(lambda: f"{len(_fractions_typed_off_the_machine())} fractions typed off the machine side: "
+                  + "; ".join(_fractions_typed_off_the_machine()[:10]) + " ...")
+def test_fractions_are_born_on_the_machine_side() -> None:
+    """Tom, 16 Dec: "Fraction are machine side. Thermo is observer side. This should have been a red flag." Exact numbers
+    are born in math, the machine and the modem; the observer, space-time, the dictionary and the applications read
+    them, by name, from there (or from config, with a price). A Fraction typed on their side is a put-in hiding, as
+    u = -1/4 hid in thermo. Target: none is left (0 and 1 aside)."""
+    assert not _fractions_typed_off_the_machine()
+
+
 def main() -> int:
     return run_module(globals())
 

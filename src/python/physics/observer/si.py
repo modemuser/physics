@@ -39,6 +39,12 @@ def in_si(axis: str) -> float:
 
 
 
+def tick_seconds() -> float:
+    """How long a tick lasts, in seconds: the tick is one on the time axis (our own Planck units are the hypercube's,
+    every axis one), so in the standard view it is the Planck time, sqrt(hbar G / c^5). Not a Setting."""
+    return in_si("T")
+
+
 def named_units() -> dict[str, tuple[float, tuple[int, int, int, int]]]:
     """{unit: (value in SI, vector over the axes (T, L, M, Theta))}.
 

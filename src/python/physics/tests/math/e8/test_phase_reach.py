@@ -156,8 +156,6 @@ def test_the_counts_are_whole_numbers_of_size_root_of_the_norm_times_the_units_o
         assert 6 <= np.abs(X).max() / 2 ** (l / 2) <= 8
 
 
-@expected_failure("the package fixes no ticks per second: no Setting says how long a tick is (needed: tick_seconds, "
-                  "an interpretation; with one letter a tick, nine ticks would do)")
 def test_target_brewer_2019_one_ion_in_one_second_reaches_the_aluminium_clock() -> None:
     """Brewer et al. 2019: the 27Al+ clock's fractional systematic uncertainty 9.4e-19. Target: the phase the package's
     counts reach for one ion in one second (as many letters as ticks in a second, the median target) divided by the
@@ -166,8 +164,7 @@ def test_target_brewer_2019_one_ion_in_one_second_reaches_the_aluminium_clock() 
     from physics.data import clocks
     frac, lam = clocks.value("al27_systematic"), clocks.value("al27_wavelength")
     nu = si.value("c") / lam
-    assert "tick_seconds" in config.SETTINGS, "no ticks per second in the package"
-    ticks = int(1.0 / config.get("tick_seconds"))
+    ticks = int(1.0 / si.tick_seconds())        # the tick is our Planck time: no Setting
     eps_turns = reach.reached(ticks, reach.median_constant()) / reach.turn()
     assert eps_turns / nu <= frac
 

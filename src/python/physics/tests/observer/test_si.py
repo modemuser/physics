@@ -31,6 +31,16 @@ def test_the_axes_rotated_into_the_standard_view_are_the_planck_units() -> None:
     assert abs(l_p / sqrt(hbar * G / c ** 3) - 1) < 1e-12 and 1e-35 < l_p < 2e-35
 
 
+def test_the_tick_is_our_planck_time_and_needs_no_setting() -> None:
+    """Our own Planck units are the hypercube's: duration, distance, mass and temperature each one, unitless; the tick is
+    one on the time axis. Rotated into the standard view it is humanity's Planck time, so how long a tick lasts is not
+    a Setting: tick_seconds() is the time axis in the standard view (CODATA's t_P = 5.391247e-44 s)."""
+    from physics import config
+    assert "tick_seconds" not in config.SETTINGS, "a tick's length would be a put-in; it is the time axis"
+    t = K.tick_seconds()
+    assert t == K.in_si("T") and abs(t / 5.391247e-44 - 1) < 1e-5, t
+
+
 def test_triality_three_classes_of_eight() -> None:
     """D4's dual has three classes of eight shortest vectors: the axes +-e_i and the corners (+-1/2)^4 with an even and
     an odd number of minus signs; a map of order three keeps D4 and carries each class to the next."""

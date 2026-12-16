@@ -1,8 +1,10 @@
 """The cube of physics in code (run 2545): constants as exponent vectors, laws at the corners, corner laws by XOR.
 
-A constant is its vector of exponents over the base units (M, L, T, Theta). c, hbar, G and k_B have determinant 2:
-none of their products is a pure number, and the units come out of them only through one square root (the Planck
-units' 1/2). A further constant adds one pure number for each unit it does not add: Lambda gives Lambda hbar G / c^3.
+A constant is its vector of exponents over the base units (M, L, T, bit) (run 2769: entropy counted in bits, temperature
+an energy per bit, eps = k_B T ln 2, so k_B is the bit's axis and the kelvin is KELVIN). c, hbar, G and k_B have
+determinant -2 (+2 over the SI's (M, L, T, K)), all of it in c, hbar, G over (M, L, T): none of their products is a
+pure number, and the units come out of them only through one square root (the Planck units' 1/2). A further constant
+adds one pure number for each unit it does not add: Lambda gives Lambda hbar G / c^3.
 
 A law is the list of its dimensionless groups (Buckingham). In each, the constants hbar, G, k_B appear (c = 1) with an
 exponent vector e in Z^3, defined up to a power, so taken primitive (divided by the gcd of its entries). The law's
@@ -12,7 +14,11 @@ A corner law: every group's primitive vector has its entries in -1, 0, 1. Then t
 parity adds: two corner groups whose product (or quotient) is again a corner group multiply by XOR, a + b mod 2.
 An in-between law has a group with an entry beyond 1 (Stefan-Boltzmann's k_B^4 / hbar^3).
 
-The law forms are the textbooks' (config "textbook_law_groups", borrowed); nothing measured is held here.
+The law forms are the textbooks' (config "textbook_law_groups", borrowed), written with k_B and the kelvin; nothing
+measured is held here. in_bits writes a law in bits: S in bits and eps for k_B T take k_B out of every law, its power
+going into a power of ln 2 (k_B^n -> (ln 2)^-n), and the cube folds onto its hbar-G face. Then Stefan-Boltzmann
+(hbar^-3) and the thermal wavelength (hbar^2) are corner laws at hbar; only Hawking's luminosity and lifetime (G^2)
+stay in between.
 """
 from __future__ import annotations
 
@@ -22,14 +28,15 @@ from math import gcd
 
 BORROWED_LAWS: tuple[str, ...] = ("textbook_law_groups",)
 
-UNITS = ("M", "L", "T", "Theta")
+UNITS = ("M", "L", "T", "bit")
 CONSTANTS: dict[str, tuple[int, int, int, int]] = {
     "c": (0, 1, -1, 0),
     "hbar": (1, 2, -1, 0),
     "G": (-1, 3, -2, 0),
-    "k_B": (1, 2, -2, -1),
+    "k_B": (0, 0, 0, 1),                    # the bit: k_B ln 2 J/K is one bit
     "Lambda": (0, -2, 0, 0),
 }
+KELVIN = (1, 2, -2, -1)                     # the kelvin over UNITS: an energy per bit, eps = k_B T ln 2
 AXES = ("hbar", "G", "k_B")
 
 # Each law: its groups as (exponents of (hbar, G, k_B) in the constant factor as the formula is written, coefficient as
@@ -70,9 +77,9 @@ LAWS: dict[str, list[tuple[tuple[int, int, int], tuple[Fraction, int] | None]]] 
 }
 
 
-def determinant(names) -> Fraction:
-    """the determinant of the constants' exponent rows over (M, L, T, Theta)"""
-    m = [[Fraction(x) for x in CONSTANTS[n]] for n in names]
+def determinant(names, units=UNITS) -> Fraction:
+    """the determinant of the constants' exponent rows over the named units (M, L, T, bit unless named)"""
+    m = [[Fraction(CONSTANTS[n][UNITS.index(u)]) for u in units] for n in names]
     n, d = len(m), Fraction(1)
     for i in range(n):
         p = next((r for r in range(i, n) if m[r][i] != 0), None)
@@ -138,14 +145,25 @@ def is_corner_group(e) -> bool:
     return all(abs(x) <= 1 for x in primitive(e))
 
 
-def is_corner_law(name: str) -> bool:
-    return all(is_corner_group(e) for e, _ in LAWS[name])
+def in_bits(name: str) -> list[tuple[tuple[int, int, int], tuple[Fraction, int] | None, int]]:
+    """the law's groups written in bits (S in bits, eps = k_B T ln 2 for k_B T): (exponents of (hbar, G, k_B) with k_B's
+    zero, coefficient, power of ln 2); k_B^n becomes (ln 2)^-n"""
+    return [((e[0], e[1], 0), c, -e[2]) for e, c in LAWS[name]]
 
 
-def corner(name: str) -> tuple[int, int, int]:
-    """which of hbar, G, k_B the law needs: the union of its groups' supports"""
+def _groups(name: str, bits: bool) -> list[tuple[int, int, int]]:
+    return [e for e, _, _ in in_bits(name)] if bits else [e for e, _ in LAWS[name]]
+
+
+def is_corner_law(name: str, bits: bool = False) -> bool:
+    """every group a corner group; bits=True reads the law in bits (k_B gone)"""
+    return all(is_corner_group(e) for e in _groups(name, bits))
+
+
+def corner(name: str, bits: bool = False) -> tuple[int, int, int]:
+    """which of hbar, G, k_B the law needs: the union of its groups' supports (in bits k_B's is always 0)"""
     s = [0, 0, 0]
-    for e, _ in LAWS[name]:
+    for e in _groups(name, bits):
         s = [a | b for a, b in zip(s, support(e))]
     return tuple(s)
 
@@ -163,6 +181,15 @@ def product(a: str, b: str) -> tuple[tuple[int, ...], tuple[Fraction, int] | Non
     return e, c
 
 
+def product_in_bits(a: str, b: str) -> tuple[tuple[int, ...], tuple[Fraction, int] | None, int]:
+    """the product of two one-group laws written in bits: exponents add, coefficients multiply, ln 2's powers add"""
+    (ea, ca, la), = in_bits(a)
+    (eb, cb, lb), = in_bits(b)
+    e = tuple(x + y for x, y in zip(ea, eb))
+    c = (ca[0] * cb[0], ca[1] + cb[1]) if ca and cb else None
+    return e, c, la + lb
+
+
 def xor_closures() -> tuple[dict[tuple[str, str, int], bool], int]:
     """for every pair of corner groups (of corner laws) and both product (+1) and quotient (-1): where the result is
     again a corner group as it stands (entries in -1, 0, 1), whether it sits at the XOR of the two corners"""
@@ -178,45 +205,55 @@ def xor_closures() -> tuple[dict[tuple[str, str, int], bool], int]:
     return closed, total
 
 
-# The rotated cube. With c = 1 (time measured in lengths), the base units are length, mass and temperature, and the
-# three constants are diagonals of them: hbar = L M, G = L / M, k_B = M / Theta. These are roots e_i +- e_j of D3.
-# FRAME_AXES are the axes of physics.math.units with time left out; AXES above are the cube's switches hbar, G, k_B.
-# The Planck units are the half sums, l_P = (hbar + G) / 2, m_P = (hbar - G) / 2, T_P = m_P - k_B, read on exponents.
-FRAME_AXES = ("L", "M", "Theta")
-ON_FRAME_AXES: dict[str, tuple[int, int, int]] = {"hbar": (1, 1, 0), "G": (1, -1, 0), "k_B": (0, 1, -1)}
+# The rotated cube. With c = 1 (time measured in lengths), the base units are length, mass and the bit, and over them
+# hbar = L M and G = L / M are roots e_i +- e_j, the two diagonals of the length-mass face, while k_B = bit is an axis.
+# The Planck units are the half sums, l_P = (hbar + G) / 2, m_P = (hbar - G) / 2, read on exponents; the bit is k_B.
+# In the SI's frame (L, M, K), the kelvin a base unit, k_B = M / K was a third root, and the three were roots of D3
+# (run 2545); frame="SI" reads that frame. AXES above are the cube's switches hbar, G, k_B.
+FRAME_AXES = ("L", "M", "bit")
+ON_FRAME_AXES: dict[str, tuple[int, int, int]] = {"hbar": (1, 1, 0), "G": (1, -1, 0), "k_B": (0, 0, 1)}
+SI_FRAME_AXES = ("L", "M", "Theta")
+ON_SI_FRAME_AXES: dict[str, tuple[int, int, int]] = {"hbar": (1, 1, 0), "G": (1, -1, 0), "k_B": (0, 1, -1)}
 
 
-def over_axes(name_or_exponents) -> tuple[int, int, int]:
-    """a constant (by name) or a group (exponents of hbar, G, k_B) over the axes (L, M, Theta)"""
+def over_axes(name_or_exponents, frame: str = "bit") -> tuple[int, int, int]:
+    """a constant (by name) or a group (exponents of hbar, G, k_B) over the axes (L, M, bit), or over the SI's
+    (L, M, Theta) with frame="SI"
+    """
+    on = ON_SI_FRAME_AXES if frame == "SI" else ON_FRAME_AXES
     e = name_or_exponents
     if isinstance(e, str):
-        return ON_FRAME_AXES[e]
-    return tuple(sum(x * ON_FRAME_AXES[a][i] for x, a in zip(e, AXES)) for i in range(3))
+        return on[e]
+    return tuple(sum(x * on[a][i] for x, a in zip(e, AXES)) for i in range(3))
 
 
-def gram(names) -> tuple[tuple[int, ...], ...]:
+def gram(names, frame: str = "bit") -> tuple[tuple[int, ...], ...]:
     """the inner products of the constants over the axes (each axis of length 1)"""
-    vs = [over_axes(n) for n in names]
+    vs = [over_axes(n, frame) for n in names]
     return tuple(tuple(sum(a * b for a, b in zip(u, v)) for v in vs) for u in vs)
 
 
-def place_on_axes(name: str) -> str:
-    """'root' if every group of the law is a root e_i +- e_j over the axes, 'doubled axis' if it is 2 e_i, else
-    'neither' (a law with groups of both kinds is listed by its first group that is neither, if any)"""
+def place_on_axes(name: str, frame: str = "bit", bits: bool = False) -> str:
+    """'root' if every group of the law is a root e_i +- e_j over the axes, 'doubled axis' if it is 2 e_i, 'origin' if
+    it carries no constant (pure counting), else 'neither' (a law with groups of several kinds is listed by its first
+    group that is neither, then doubled axis, then origin); bits=True reads the law in bits"""
     kinds = []
-    for e, _ in LAWS[name]:
-        s = sorted(abs(x) for x in over_axes(primitive(e)))
-        kinds.append("root" if s == [0, 1, 1] else "doubled axis" if s == [0, 0, 2] else "neither")
-    return "neither" if "neither" in kinds else "doubled axis" if "doubled axis" in kinds else "root"
+    for e in _groups(name, bits):
+        s = sorted(abs(x) for x in over_axes(primitive(e), frame))
+        kinds.append("root" if s == [0, 1, 1] else "doubled axis" if s == [0, 0, 2] else "origin" if s == [0, 0, 0]
+                     else "neither")
+    return next((k for k in ("neither", "doubled axis", "origin") if k in kinds), "root")
 
 
-def positive_roots_filled() -> list[tuple[int, int, int]]:
-    """the groups (exponents of hbar, G, k_B, primitive, first nonzero positive) of the corner laws that are roots"""
+def positive_roots_filled(frame: str = "bit", bits: bool = False) -> list[tuple[int, int, int]]:
+    """the groups (exponents of hbar, G, k_B, primitive, first nonzero positive) of the laws that are roots"""
     out = set()
     for n in LAWS:
-        for e, _ in LAWS[n]:
+        for e in _groups(n, bits):
             p = primitive(e)
+            if not any(p):
+                continue                                    # the origin: no constant
             p = p if next(x for x in p if x) > 0 else tuple(-x for x in p)
-            if sorted(abs(x) for x in over_axes(p)) == [0, 1, 1]:
+            if sorted(abs(x) for x in over_axes(p, frame)) == [0, 1, 1]:
                 out.add(p)
     return sorted(out)

@@ -1,19 +1,24 @@
-"""The four axes and the cube of physics, pure (runs 2545 to 2548): the math side, which every side may read.
+"""The four axes and the cube of physics, pure (runs 2545 to 2548, 2769): the math side, which every side may read.
 
-The axes are time, length, mass and temperature, each of length one: with the tesseract's corners at (+-1/2)^4 the
-eight +-e_i are twice its cell centres (its eight cubes). The constants, with the powers of c that make them so, are
-roots e_i +- e_j of D4 over them (twice the centres of the tesseract's 24 square faces):
+The base units are time, length, mass and the bit (run 2769, 16 Dec: "If we can use a bit as a base unit, it's
+much better than temperature ... our machine is a bit machine"). Entropy is counted in bits; temperature is derived,
+an energy per bit, eps = k_B T ln 2 (Landauer's energy of one bit), so the kelvin is T^-2 L^2 M bit^-1 and k_B is the
+bit's own axis (k_B ln 2 J/K is one bit). The constants, with the powers of c that make them so, are over the axes
 
-    c = L / T,   hbar / c = L M,   G / c^2 = L / M,   k_B / c^2 = M / Theta.
+    c = L / T,   hbar / c = L M,   G / c^2 = L / M,   k_B = bit.
 
-They span D4 (determinant 2, Gram determinant 4); the axes lie in D4's dual, each a half sum of constants, so an axis
-rotated into the standard view is a Planck unit (L = sqrt(hbar G / c^3) and so on). D4's dual holds three classes of
-eight shortest vectors, the axes and two classes of corners (the tesseract's sixteen corners (+-1/2)^4), and triality
-(a map of order three) carries each to the next.
+They have determinant 2 and Gram determinant 4, all of the 2 in c, hbar, G over (T, L, M): the lattice is D3 + Z (twelve
+roots, the bit an axis of length one). An axis rotated into the standard view is a Planck unit (L = sqrt(hbar G / c^3)
+and so on), and the bit is k_B with no square root.
+
+The SI's frame takes the kelvin as a base unit, SI_AXES = (T, L, M, Theta). There k_B / c^2 = M / Theta is a fourth root
+and the four span D4 (determinant -2, Gram determinant 4); D4's dual holds three classes of eight shortest vectors, the
+axes and two classes of corners (the tesseract's sixteen corners (+-1/2)^4), and triality (a map of order three)
+carries each to the next. That picture is the SI's frame's: over the bit the corners are not in the dual.
 
 Charge adds a unit (current) and two constants (e, eps_0) and exactly one pure number, e^2 / (eps_0 hbar c), which is
 4 pi alpha: charge squared sits on hbar's root, and alpha is the number in between. The mole adds a unit and a
-constant (N_A) together and no pure number: amount of substance is a count.
+constant (N_A) together and no pure number: amount of substance is a count, as the bit is.
 
 Nothing here is measured: the exponents are the SI's definitions, and DEFINITIONS holds the exact numbers that are
 definitions, not measurements (decimal prefixes, the Julian year, the astronomical unit, the parsec). The measured
@@ -28,8 +33,10 @@ from math import gcd, prod
 from physics.math import alphabet
 
 
-AXES = ("T", "L", "M", "Theta")
-SI_UNITS = ("M", "L", "T", "Theta", "I", "N", "J")         # kg, m, s, K, A, mol, cd
+AXES = ("T", "L", "M", "bit")                               # the base units: time, length, mass and the bit
+SI_AXES = ("T", "L", "M", "Theta")                          # the SI's frame: the kelvin a base unit
+SI_UNITS = ("M", "L", "T", "Theta", "I", "N", "J")         # the SI's base units: kg, m, s, K, A, mol, cd
+KELVIN = (-2, 2, 1, -1)                                     # the kelvin over AXES: an energy per bit, eps = k_B T ln 2
 SI: dict[str, tuple[int, ...]] = {                          # exponents over SI_UNITS
     "c": (0, 1, -1, 0, 0, 0, 0),
     "hbar": (1, 2, -1, 0, 0, 0, 0),
@@ -46,24 +53,30 @@ SI: dict[str, tuple[int, ...]] = {                          # exponents over SI_
 CODATA_NAME = {"c": "speed of light in vacuum", "hbar": "reduced Planck constant",
                "G": "Newtonian constant of gravitation", "k_B": "Boltzmann constant"}
 CONSTANTS = ("c", "hbar", "G", "k_B")
-# the SI's seven defining constants (2019) and where each sits: a root of the cube, charge through alpha, a count,
+# the SI's seven defining constants (2019) and where each sits: on the cube (c and h roots, k_B the bit's axis), charge
+# through alpha, a count,
 # the observer (the eye's weighting), or in between (one atom's line: the masses and alpha)
 SI_DEFINING = {"Delta_nu_Cs": "in between: masses and alpha", "c": "root", "h": "root", "e": "alpha",
-               "k_B": "root", "N_A": "count", "K_cd": "observer"}
-C_POWER = {"c": 0, "hbar": -1, "G": -2, "k_B": -2}          # the power of c that makes each a root
+               "k_B": "the bit", "N_A": "count", "K_cd": "observer"}
+C_POWER = {"c": 0, "hbar": -1, "G": -2, "k_B": 0}           # the power of c that makes each a root (k_B: the bit)
+SI_C_POWER = {"c": 0, "hbar": -1, "G": -2, "k_B": -2}       # the same in the SI's frame (k_B / c^2 = M / Theta)
 _JOULE = (-2, 2, 1, 0)
 _LENGTH, _MASS, _TIME = (0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0)
 
 
-def over_axes(si: tuple) -> tuple:
-    """SI exponents (M, L, T, Theta, ...) as a vector over the axes (T, L, M, Theta)"""
-    return (si[2], si[1], si[0], si[3])
+def over_axes(si: tuple, axes: tuple = AXES) -> tuple:
+    """SI exponents (M, L, T, Theta, ...) as a vector over the axes: over (T, L, M, bit) the kelvin is an energy per
+    bit (KELVIN); over the SI's frame (T, L, M, Theta) it is its own axis"""
+    if axes == SI_AXES:
+        return (si[2], si[1], si[0], si[3])
+    k = si[3]
+    return tuple(x + k * y for x, y in zip((si[2], si[1], si[0], 0), KELVIN))
 
 
-def root(name: str) -> tuple[int, int, int, int]:
+def root(name: str, axes: tuple = AXES) -> tuple[int, int, int, int]:
     """the constant times its power of c, over the axes"""
-    k = C_POWER[name]
-    return tuple(a + k * b for a, b in zip(over_axes(SI[name]), over_axes(SI["c"])))
+    k = (SI_C_POWER if axes == SI_AXES else C_POWER)[name]
+    return tuple(a + k * b for a, b in zip(over_axes(SI[name], axes), over_axes(SI["c"], axes)))
 
 
 def _det(m: list[list[Fraction]]) -> Fraction:
@@ -83,16 +96,16 @@ def _det(m: list[list[Fraction]]) -> Fraction:
     return d
 
 
-def _rows() -> list[list[Fraction]]:
-    return [[Fraction(x) for x in root(n)] for n in CONSTANTS]
+def _rows(axes: tuple = AXES) -> list[list[Fraction]]:
+    return [[Fraction(x) for x in root(n, axes)] for n in CONSTANTS]
 
 
-def determinant() -> Fraction:
-    return _det(_rows())
+def determinant(axes: tuple = AXES) -> Fraction:
+    return _det(_rows(axes))
 
 
-def gram_determinant() -> Fraction:
-    r = _rows()
+def gram_determinant(axes: tuple = AXES) -> Fraction:
+    r = _rows(axes)
     return _det([[sum(a * b for a, b in zip(u, v)) for v in r] for u in r])
 
 
@@ -119,23 +132,25 @@ def _inverse(rows: list[list[Fraction]]) -> list[list[Fraction]]:
     return [r[n:] for r in a]
 
 
-def lattice_roots() -> list[tuple[int, ...]]:
-    """the vectors of squared length 2 in the constants' lattice"""
-    return [v for v in product(range(-1, 2), repeat=4) if sum(x * x for x in v) == 2 and _in_span(v)]
+def lattice_roots(axes: tuple = AXES) -> list[tuple[int, ...]]:
+    """the vectors of squared length 2 in the constants' lattice: twelve over the bit (D3's), 24 in the SI's frame"""
+    rows = _rows(axes)
+    return [v for v in product(range(-1, 2), repeat=4) if sum(x * x for x in v) == 2 and _in_span(v, rows)]
 
 
 def to_standard(axis: str) -> dict[str, Fraction]:
-    """an axis as a product of powers of c, hbar, G, k_B (the textbook view)"""
-    v = [Fraction(int(axis == x)) for x in AXES]
-    inv = _inverse(_rows())
+    """an axis as a product of powers of c, hbar, G, k_B (the textbook view); "Theta" is read in the SI's frame"""
+    axes = SI_AXES if axis == "Theta" else AXES
+    power = SI_C_POWER if axes == SI_AXES else C_POWER
+    v = [Fraction(int(axis == x)) for x in axes]
+    inv = _inverse(_rows(axes))
     coeffs = {n: sum(v[j] * inv[j][i] for j in range(4)) for i, n in enumerate(CONSTANTS)}
     out = {n: x for n, x in coeffs.items() if x}
     # coeffs are of the roots c^k X; put the powers of c back
     for n, x in list(out.items()):
-        if n != "c" and C_POWER[n]:
-            out["c"] = out.get("c", Fraction(0)) + x * C_POWER[n]
+        if n != "c" and power[n]:
+            out["c"] = out.get("c", Fraction(0)) + x * power[n]
     return {n: x for n, x in out.items() if x}
-
 
 
 # Exact definitions, not measurements: the decimal prefixes, the day of 86 400 s and the Julian year of 365.25 days,
@@ -155,25 +170,26 @@ def mpc_m() -> float:
     return 1e6 * parsec_m()
 
 
-def in_dual(v) -> bool:
-    """v in D4's dual: all coordinates whole or all half-odd, with v . root whole for every constant"""
+def in_dual(v, axes: tuple = AXES) -> bool:
+    """v in the dual of the constants' lattice: v . root whole for every constant"""
     v = [Fraction(x) for x in v]
-    return all(sum(a * b for a, b in zip(v, r)).denominator == 1 for r in _rows())
+    return all(sum(a * b for a, b in zip(v, r)).denominator == 1 for r in _rows(axes))
 
 
 def shortest_classes() -> dict[str, set[tuple]]:
-    """the three classes of eight shortest vectors of D4's dual (squared length 1): the axes and the even and odd
-    corners of the tesseract (+-1/2)^4"""
+    """in the SI's frame, the three classes of eight shortest vectors of D4's dual (squared length 1): the axes and the
+    even and odd corners of the tesseract (+-1/2)^4"""
     h = Fraction(1, 2)
     axes = {tuple(Fraction(s * int(i == j)) for j in range(4)) for i in range(4) for s in (1, -1)}
     corners = {tuple(s * h for s in signs) for signs in product((1, -1), repeat=4)}
-    assert all(in_dual(v) for v in axes | corners)
+    assert all(in_dual(v, SI_AXES) for v in axes | corners)
     even = {v for v in corners if sum(1 for x in v if x < 0) % 2 == 0}
     return {"axes": axes, "even corners": even, "odd corners": corners - even}
 
 
 def triality() -> list[list[Fraction]]:
-    """an orthogonal map of order three that keeps D4: the half Hadamard matrix times the sign of the last axis"""
+    """an orthogonal map of order three that keeps D4 (the SI's frame): the half Hadamard matrix times the sign of the
+    last axis"""
     h = Fraction(1, 2)
     had = [[h, h, h, h], [h, h, -h, -h], [h, -h, h, -h], [h, -h, -h, h]]
     flip = [Fraction(1), Fraction(1), Fraction(1), Fraction(-1)]
@@ -198,8 +214,9 @@ def order(m) -> int:
     return k
 
 
-def keeps_roots(m) -> bool:
-    rs = set(lattice_roots())
+def keeps_roots(m, axes: tuple = SI_AXES) -> bool:
+    """m keeps the constants' roots (D4's, in the SI's frame, unless other axes are named)"""
+    rs = set(lattice_roots(axes))
     return {tuple(int(x) for x in _apply(m, r)) if all(x.denominator == 1 for x in _apply(m, r)) else None
             for r in rs} == rs
 
@@ -263,7 +280,7 @@ def charge_times_c(j: Fraction) -> tuple:
 # choice), a charge squared is an energy times a length, and the elementary charge is (4 pi alpha)^(1/2) in
 # Planck units. A unit with n powers of the ampere carries charge^n: over the axes half-odd when n is odd, and
 # alpha^(n/2) when read in elementary charges.
-SI_DERIVED: dict[str, tuple[int, int, int, int, int]] = {     # exponents over (M, L, T, Theta, I)
+SI_DERIVED: dict[str, tuple[int, int, int, int, int]] = {     # the SI's exponents over (M, L, T, Theta, I)
     "Hz": (0, 0, -1, 0, 0), "N": (1, 1, -2, 0, 0), "Pa": (1, -1, -2, 0, 0), "J": (1, 2, -2, 0, 0),
     "W": (1, 2, -3, 0, 0), "C": (0, 0, 1, 0, 1), "A": (0, 0, 0, 0, 1), "V": (1, 2, -3, 0, -1),
     "ohm": (1, 2, -3, 0, -2), "S": (-1, -2, 3, 0, 2), "F": (-1, -2, 4, 0, 2), "H": (1, 2, -2, 0, -2),
@@ -274,8 +291,9 @@ NOT_AXES = {"mol": "a count", "cd": "the observer: the eye's weighting",
 
 
 def derived() -> dict[str, tuple[tuple[Fraction, ...], Fraction]]:
-    """each derived unit as (vector over the axes (T, L, M, Theta), power of alpha in elementary charges)"""
-    charge_sq = (Fraction(-2), Fraction(3), Fraction(1), Fraction(0))        # energy x length over (T, L, M, Theta)
+    """each derived unit as (vector over the axes (T, L, M, bit), power of alpha in elementary charges); none of
+    them carries the kelvin, so they read the same in the SI's frame"""
+    charge_sq = (Fraction(-2), Fraction(3), Fraction(1), Fraction(0))        # energy x length over (T, L, M, bit)
     current = tuple(x / 2 for x in charge_sq)
     current = (current[0] - 1,) + current[1:]                                 # a charge per time
     out = {}

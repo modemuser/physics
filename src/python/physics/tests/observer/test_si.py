@@ -10,25 +10,27 @@ from physics.data import codata
 from physics.observer import si as K
 
 
-def test_time_restored_the_four_constants_are_a_basis_of_d4() -> None:
-    """Over (T, L, M, Theta): c = L/T, hbar/c = L M, G/c^2 = L/M, k_B/c^2 = M/Theta, each a root e_i +- e_j;
-    determinant 2, Gram determinant 4 (D4's)."""
-    assert [K.root(n) for n in K.CONSTANTS] == [(-1, 1, 0, 0), (0, 1, 1, 0), (0, 1, -1, 0), (0, 0, 1, -1)]
-    assert K.determinant() == -2 and K.gram_determinant() == 4
-    assert len(K.lattice_roots()) == 24
+def test_the_base_units_are_time_length_mass_and_the_bit() -> None:
+    """Target (run 2769, 16 Dec): the axes are (T, L, M, bit). k_B is the bit's axis itself (C_POWER 0), the
+    kelvin an energy per bit (eps = k_B T ln 2): T^-2 L^2 M bit^-1. Over them c = L/T, hbar/c = L M, G/c^2 = L/M,
+    k_B = bit: determinant 2 and Gram determinant 4 as before, all of the 2 in c, hbar, G over (T, L, M); the lattice
+    is D3 + Z (12 roots, the bit of length one), not D4."""
+    assert K.AXES == ("T", "L", "M", "bit")
+    assert [K.root(n) for n in K.CONSTANTS] == [(-1, 1, 0, 0), (0, 1, 1, 0), (0, 1, -1, 0), (0, 0, 0, 1)]
+    assert K.over_axes(K.SI["k_B"]) == (0, 0, 0, 1) and K.over_axes((0, 0, 0, 1, 0, 0, 0)) == (-2, 2, 1, -1)
+    assert K.determinant() == 2 and K.gram_determinant() == 4
+    assert len(K.lattice_roots()) == 12 and all(r[3] == 0 for r in K.lattice_roots())
+    assert K.to_standard("bit") == {"k_B": 1}
+    assert abs(K.in_si("bit") / (K.value("k_B") * math.log(2.0)) - 1) < 1e-15
 
 
-def test_the_axes_rotated_into_the_standard_view_are_the_planck_units() -> None:
-    """An axis is a half sum of constants: L = sqrt(hbar G / c^3), T = sqrt(hbar G / c^5), M = sqrt(hbar c / G),
-    Theta = sqrt(hbar c^5 / G) / k_B."""
-    h = F(1, 2)
-    assert K.to_standard("L") == {"hbar": h, "G": h, "c": F(-3, 2)}
-    assert K.to_standard("T") == {"hbar": h, "G": h, "c": F(-5, 2)}
-    assert K.to_standard("M") == {"hbar": h, "G": -h, "c": h}
-    assert K.to_standard("Theta") == {"hbar": h, "G": -h, "c": F(5, 2), "k_B": -1}
-    l_p = K.in_si("L")
-    hbar, G, c = (K.value(n) for n in ("hbar", "G", "c"))
-    assert abs(l_p / sqrt(hbar * G / c ** 3) - 1) < 1e-12 and 1e-35 < l_p < 2e-35
+def test_the_sis_frame_the_four_constants_are_a_basis_of_d4() -> None:
+    """In the SI's frame (T, L, M, K), the kelvin a base unit: c = L/T, hbar/c = L M, G/c^2 = L/M, k_B/c^2 = M/K, each a
+    root e_i +- e_j; determinant -2, Gram determinant 4 (D4's)."""
+    f = K.SI_AXES
+    assert [K.root(n, f) for n in K.CONSTANTS] == [(-1, 1, 0, 0), (0, 1, 1, 0), (0, 1, -1, 0), (0, 0, 1, -1)]
+    assert K.determinant(f) == -2 and K.gram_determinant(f) == 4
+    assert len(K.lattice_roots(f)) == 24
 
 
 def test_the_tick_is_our_planck_time_and_needs_no_setting() -> None:
@@ -43,8 +45,10 @@ def test_the_tick_is_our_planck_time_and_needs_no_setting() -> None:
 
 
 def test_triality_three_classes_of_eight() -> None:
-    """D4's dual has three classes of eight shortest vectors: the axes +-e_i and the corners (+-1/2)^4 with an even and
-    an odd number of minus signs; a map of order three keeps D4 and carries each class to the next."""
+    """In the SI's frame, D4's dual has three classes of eight shortest vectors: the axes +-e_i and the corners
+    (+-1/2)^4 with an even and an odd number of minus signs; a map of order three keeps D4 and carries each class to
+    the next. Over the bit the lattice is D3 + Z and the corners are not in its dual: triality is the SI's frame's."""
+    assert not K.in_dual((F(1, 2),) * 4)
     classes = K.shortest_classes()
     assert sorted(len(c) for c in classes.values()) == [8, 8, 8]
     t = K.triality()
@@ -78,13 +82,13 @@ def test_avogadro_is_a_given_count() -> None:
 
 
 def test_the_seven_defining_constants_of_the_si_each_have_a_place() -> None:
-    """c, h, k_B on the cube as roots, e through alpha; N_A and K_cd each bring their own unit and no pure number (a
+    """c, h on the cube as roots, k_B the bit's axis (one bit is k_B ln 2), e through alpha; N_A and K_cd each bring their own unit and no pure number (a
     count, the eye); Delta nu_Cs brings no unit and one pure number: one atom's property, fixed by the masses and
     alpha, which the cube does not hold."""
     assert set(K.SI_DEFINING) == {"Delta_nu_Cs", "c", "h", "e", "k_B", "N_A", "K_cd"}
     assert K.pure_numbers(("c", "hbar", "G", "k_B", "N_A", "K_cd")) == []
     assert len(K.pure_numbers(("c", "hbar", "G", "k_B", "Delta_nu_Cs"))) == 1
-    assert {K.SI_DEFINING[n] for n in ("c", "h", "k_B")} == {"root"}
+    assert {K.SI_DEFINING[n] for n in ("c", "h")} == {"root"} and K.SI_DEFINING["k_B"] == "the bit"
     assert K.SI_DEFINING["N_A"] == "count" and K.SI_DEFINING["K_cd"] == "observer"
     assert K.SI_DEFINING["e"] == "alpha" and K.SI_DEFINING["Delta_nu_Cs"] == "in between: masses and alpha"
 

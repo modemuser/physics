@@ -7,11 +7,51 @@ from physics.math import cube as C
 
 
 def test_the_four_constants_are_independent_and_one_square_root_short_of_the_units() -> None:
-    """Over (M, L, T, Theta) the rows c, hbar, G, k_B have determinant 2: no product of them is a pure number, and the
-    units need one square root (the Planck units' 1/2). With Lambda the kernel is one line: Lambda hbar G / c^3."""
-    assert C.determinant(("c", "hbar", "G", "k_B")) == 2
+    """Over the base units (M, L, T, bit) the rows c, hbar, G, k_B have determinant -2 (+2 over the SI's (M, L, T, K)):
+    no product of them is a pure number, and the units need one square root (the Planck units' 1/2). With Lambda the
+    kernel is one line: Lambda hbar G / c^3."""
+    assert C.determinant(("c", "hbar", "G", "k_B")) == -2
     assert C.pure_numbers(("c", "hbar", "G", "k_B")) == []
     assert C.pure_numbers(("c", "hbar", "G", "k_B", "Lambda")) == [{"c": -3, "hbar": 1, "G": 1, "Lambda": 1}]
+
+
+def test_the_cube_over_mass_length_time_and_the_bit() -> None:
+    """Target (run 2769, 16 Dec): the base units are (M, L, T, bit). Entropy is counted in bits, so k_B = (0,0,0,1)
+    is the bit's own axis (k_B ln 2 = one bit in J/K), and temperature is derived, an energy per bit, eps = k_B T ln 2:
+    the kelvin is M L^2 T^-2 bit^-1. The determinant 2 sits whole in c, hbar, G over (M, L, T): -2 there, times 1."""
+    assert C.UNITS == ("M", "L", "T", "bit")
+    assert C.CONSTANTS["k_B"] == (0, 0, 0, 1)
+    assert C.KELVIN == (1, 2, -2, -1)
+    assert C.determinant(("c", "hbar", "G"), units=("M", "L", "T")) == -2
+    assert C.determinant(("c", "hbar", "G", "k_B")) == C.determinant(("c", "hbar", "G"), units=("M", "L", "T")) * 1
+
+
+def test_in_bits_k_B_leaves_every_law_and_two_in_between_laws_move_to_hbar() -> None:
+    """Target (run 2769): written in bits (S in bits, eps = k_B T ln 2 for k_B T) every law loses k_B, its power going
+    into a power of ln 2 (k_B^n -> (ln 2)^-n), and the cube folds onto the hbar-G face. Before: four in between
+    (Stefan-Boltzmann k_B^4/hbar^3, the thermal wavelength hbar^2/k_B, Hawking's luminosity and lifetime). After: the
+    first two are hbar^-3 and hbar^2, the corner hbar; only Hawking's luminosity and lifetime (G^2) stay in between.
+    The ideal gas, Boltzmann's factor and equipartition move to the origin: pure counting, p V = N eps / ln 2."""
+    for name in C.LAWS:
+        for (e, coeff, ln2) in C.in_bits(name):
+            assert e[2] == 0, name
+    assert C.in_bits("Stefan-Boltzmann")[0][2] == -4 and C.in_bits("Hawking temperature")[0][2] == 1
+    before = {n for n in C.LAWS if not C.is_corner_law(n)}
+    after = {n for n in C.LAWS if not C.is_corner_law(n, bits=True)}
+    assert before == {"Stefan-Boltzmann", "Hawking luminosity", "Hawking lifetime", "thermal wavelength"}
+    assert after == {"Hawking luminosity", "Hawking lifetime"}
+    assert C.corner("Stefan-Boltzmann", bits=True) == C.corner("thermal wavelength", bits=True) == (1, 0, 0)
+    assert {n for n in C.LAWS if C.corner(n, bits=True) == (0, 0, 0)} == {"ideal gas", "Boltzmann factor",
+                                                                          "equipartition"}
+    assert all(C.corner(n, bits=True)[2] == 0 for n in C.LAWS)
+    assert C.corner("Hawking temperature", bits=True) == C.corner("Bekenstein-Hawking", bits=True) == (1, 1, 0)
+    assert C.corner("Jeans", bits=True) == (0, 1, 0) and C.corner("Unruh", bits=True) == (1, 0, 0)
+
+
+def test_smarr_in_bits_the_ln_2_cancels() -> None:
+    """eps_H S_bits = (ln 2 hbar c^3/(8 pi G M)) (4 pi G M^2/(hbar c ln 2)) = M c^2 / 2: origin, 1/2, no ln 2 left."""
+    e, coeff, ln2 = C.product_in_bits("Hawking temperature", "Bekenstein-Hawking")
+    assert e == (0, 0, 0) and coeff == (Fraction(1, 2), 0) and ln2 == 0
 
 
 def test_corner_laws_and_in_between_laws() -> None:
@@ -38,21 +78,32 @@ def test_corner_groups_multiply_by_xor() -> None:
     assert total > 0 and all(ok for ok in closed.values()), [k for k, ok in closed.items() if not ok]
 
 
-def test_the_rotated_cube_the_constants_are_diagonals_of_length_mass_temperature() -> None:
-    """With c = 1 the axes are length, mass and temperature, and the constants are their diagonals:
-    hbar = L M, G = L / M, k_B = M / Theta (roots e_i +- e_j of D3 = A3). hbar and G are the two diagonals of the
-    length-mass face, at right angles; the Planck units are the half sums (l_P^2 = hbar G, m_P^2 = hbar / G,
-    T_P^2 = hbar / (G k_B^2)): the 1/2 in them is the turn by 45 degrees. Of the 24 corner laws 23 sit on a root or on
-    a doubled axis. Of the six positive roots five hold laws: hbar, G, k_B, hbar/k_B (Unruh, Wien, Bekenstein's bound) and
-    hbar/(G k_B) (Hawking, Bekenstein-Hawking); the sixth, G k_B (L / Theta), holds none of the 28, and Jeans (k_B / G)
-    is the one corner law on neither."""
-    assert C.over_axes("hbar") == (1, 1, 0) and C.over_axes("G") == (1, -1, 0) and C.over_axes("k_B") == (0, 1, -1)
-    assert C.gram(("hbar", "G", "k_B")) == ((2, 0, 1), (0, 2, -1), (1, -1, 2))
-    places = {n: C.place_on_axes(n) for n in C.LAWS if C.is_corner_law(n)}
+def test_the_rotated_cube_the_constants_over_length_mass_and_the_bit() -> None:
+    """With c = 1 the base units are length, mass and the bit: hbar = L M and G = L / M are roots e_i +- e_j, the two
+    diagonals of the length-mass face at right angles (the Planck units their half sums, l_P^2 = hbar G,
+    m_P^2 = hbar / G); k_B = bit is an axis of length one, not a root (over the SI's (L, M, K) it was the root M/K of
+    D3). In bits every law lies on the length-mass face, and every corner law sits on a root, a doubled axis or the
+    origin: Jeans (k_B/G before, on neither) is G alone, Unruh and Wien hbar; Hawking's temperature and the
+    Bekenstein-Hawking entropy hbar/G = M^2, the doubled mass axis; the ideal gas, Boltzmann's factor and
+    equipartition the origin. The roots holding laws: hbar and G."""
+    assert C.over_axes("hbar") == (1, 1, 0) and C.over_axes("G") == (1, -1, 0) and C.over_axes("k_B") == (0, 0, 1)
+    assert C.gram(("hbar", "G", "k_B")) == ((2, 0, 0), (0, 2, 0), (0, 0, 1))
+    places = {n: C.place_on_axes(n, bits=True) for n in C.LAWS if C.is_corner_law(n, bits=True)}
+    assert not {n for n, p in places.items() if p == "neither"}, places
+    assert places["Jeans"] == places["Unruh"] == places["Stefan-Boltzmann"] == "root"
+    assert places["Planck length"] == places["Hawking temperature"] == places["Bekenstein-Hawking"] == "doubled axis"
+    assert {n for n, p in places.items() if p == "origin"} == {"ideal gas", "Boltzmann factor", "equipartition"}
+    assert sorted(C.positive_roots_filled(bits=True)) == [(0, 1, 0), (1, 0, 0)]
+
+
+def test_the_rotated_cube_over_the_sis_length_mass_and_kelvin() -> None:
+    """Before (run 2545, the SI's frame, the kelvin a base unit): hbar = L M, G = L / M, k_B = M / K, roots of D3; of
+    the 28 corner laws Jeans (k_B / G) was the one on neither; five of six positive roots held laws."""
+    assert C.over_axes("k_B", frame="SI") == (0, 1, -1)
+    assert C.gram(("hbar", "G", "k_B"), frame="SI") == ((2, 0, 1), (0, 2, -1), (1, -1, 2))
+    places = {n: C.place_on_axes(n, frame="SI") for n in C.LAWS if C.is_corner_law(n)}
     assert {n for n, p in places.items() if p == "neither"} == {"Jeans"}, places
-    assert places["Hawking temperature"] == places["Unruh"] == "root" and places["Planck length"] == "doubled axis"
-    assert sorted(C.positive_roots_filled()) == [(0, 0, 1), (0, 1, 0), (1, -1, -1), (1, 0, -1), (1, 0, 0)]
-    assert C.over_axes((0, 1, 1)) == (1, 0, -1)                     # G k_B: the empty root
+    assert sorted(C.positive_roots_filled(frame="SI")) == [(0, 0, 1), (0, 1, 0), (1, -1, -1), (1, 0, -1), (1, 0, 0)]
 
 
 def main() -> int:

@@ -58,11 +58,11 @@ def _ratio(num: list[str], den: list[str]) -> str:
 
 def exponents(v) -> dict[str, Fraction]:
     """a vector over the axes as a product of powers of hbar, G, k_B, c (as si.to_standard, for any vector)"""
-    inv = si._inverse(si._rows())
+    inv = si._inverse(si._rows(si.SI_AXES))
     v = [Fraction(x) for x in v]
     coeffs = {n: sum(v[j] * inv[j][i] for j in range(4)) for i, n in enumerate(si.CONSTANTS)}
     out = {n: x for n, x in coeffs.items() if x and n != "c"}
-    cpow = coeffs["c"] + sum(x * si.C_POWER[n] for n, x in out.items())
+    cpow = coeffs["c"] + sum(x * si.SI_C_POWER[n] for n, x in out.items())
     if cpow:
         out["c"] = cpow
     return out
@@ -82,8 +82,8 @@ def monomial(v) -> str:
 
 def units(v) -> str:
     """the vector read as a unit over the axes (T, L, M, Theta)"""
-    num = [_pow(AXIS_SYMBOL[n], int(x)) for n, x in zip(si.AXES, v) if x > 0]
-    den = [_pow(AXIS_SYMBOL[n], -int(x)) for n, x in zip(si.AXES, v) if x < 0]
+    num = [_pow(AXIS_SYMBOL[n], int(x)) for n, x in zip(si.SI_AXES, v) if x > 0]
+    den = [_pow(AXIS_SYMBOL[n], -int(x)) for n, x in zip(si.SI_AXES, v) if x < 0]
     return _ratio(num, den)
 
 
@@ -98,8 +98,8 @@ def law_place(name: str) -> list[tuple[int, int, int, int]]:
     for e, _ in cube.LAWS[name]:
         p = cube.primitive(e)
         p = p if next(x for x in p if x) > 0 else tuple(-x for x in p)
-        assert sum(x * si.root(n)[0] for x, n in zip(p, cube.AXES)) == 0      # the c-powers leave no time
-        out.append((0,) + tuple(cube.over_axes(p)))
+        assert sum(x * si.root(n, si.SI_AXES)[0] for x, n in zip(p, cube.AXES)) == 0      # the c-powers leave no time
+        out.append((0,) + tuple(cube.over_axes(p, "SI")))
     return out
 
 
@@ -123,7 +123,7 @@ def data() -> dict:
     for e in sorted(classes["axes"], reverse=True):
         v = _ints([2 * x for x in e])
         i = next(k for k, x in enumerate(v) if x)
-        sym = AXIS_SYMBOL[si.AXES[i]]
+        sym = AXIS_SYMBOL[si.SI_AXES[i]]
         sign = "+" if v[i] > 0 else "−"
         planck = monomial([Fraction(x, 2) for x in v])
         add(v, "axis", label=sign + sym,
@@ -131,10 +131,10 @@ def data() -> dict:
                    f"at {sign}e_{sym}"])
     constants = {}
     for n in si.CONSTANTS:
-        r = si.root(n)
+        r = si.root(n, si.SI_AXES)
         constants[r] = n
         constants[tuple(-x for x in r)] = n
-    for r in sorted(si.lattice_roots(), reverse=True):
+    for r in sorted(si.lattice_roots(si.SI_AXES), reverse=True):
         name = monomial(r)
         is_const = r in constants
         add(r, "root", label=name if is_const else "", constant=is_const,
@@ -145,7 +145,7 @@ def data() -> dict:
 
     between = []
     for law in cube.LAWS:
-        place = cube.place_on_axes(law)
+        place = cube.place_on_axes(law, "SI")
         for v in law_place(law):
             if place == "neither" or sorted(abs(x) for x in v) not in ([0, 0, 1, 1], [0, 0, 0, 2]):
                 key = ("between", v)
@@ -162,7 +162,7 @@ def data() -> dict:
             if law not in points[pid]["laws"]:
                 points[pid]["laws"].append(law)
 
-    hbar_root = si.root("hbar")
+    hbar_root = si.root("hbar", si.SI_AXES)
     assert si.charge_squared_root() == hbar_root
     alpha = si.pure_numbers(("e", "eps_0", "hbar", "c"))
     assert alpha == [{"e": 2, "eps_0": -1, "hbar": -1, "c": -1}], alpha
@@ -180,7 +180,7 @@ def data() -> dict:
     for key, (word, _tex) in cheatsheet.CUBE_CORNERS.items():
         switched = set(key.split()) - {"c"}
         s = tuple(int(a in switched) for a in cube.AXES)
-        v = (0,) + tuple(cube.over_axes(s))
+        v = (0,) + tuple(cube.over_axes(s, "SI"))
         label = " ".join(CONST_SYMBOL[a] for a in cube.AXES if a in switched) or "c = 1"
         add(v, "switch", label=label, key=key, word=word, s=list(s),
             names=[f"corner of the cube of switches: {word}", "the image of the switches under cube.over_axes"])
@@ -188,9 +188,9 @@ def data() -> dict:
     switch_edges = [[a["id"], b["id"]] for i, a in enumerate(sw) for b in sw[i + 1:]
                     if sum(x != y for x, y in zip(a["s"], b["s"])) == 1]
 
-    equations = [f"{monomial(si.root(n))} = {units(si.root(n))}" for n in si.CONSTANTS]
-    planck = [f"{AXIS_SYMBOL[n]} = {monomial([int(n == m) for m in si.AXES])}" for n in si.AXES]
-    return {"axes": [AXIS_SYMBOL[n] for n in si.AXES], "points": points, "edges": edges, "caps": caps,
+    equations = [f"{monomial(si.root(n, si.SI_AXES))} = {units(si.root(n, si.SI_AXES))}" for n in si.CONSTANTS]
+    planck = [f"{AXIS_SYMBOL[n]} = {monomial([int(n == m) for m in si.SI_AXES])}" for n in si.SI_AXES]
+    return {"axes": [AXIS_SYMBOL[n] for n in si.SI_AXES], "points": points, "edges": edges, "caps": caps,
             "switch_edges": switch_edges, "equations": equations, "planck": planck,
             "law_display": LAW_DISPLAY, "between": between,
             "counts": {k: sum(p["kind"] == k for p in points) for k in
@@ -296,7 +296,7 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 <body>
 <main>
 <section>
-<h1>The cube of physics as a hypercube over time, length, mass and temperature</h1>
+<h1>The cube of physics as a hypercube over the SI's time, length, mass and temperature</h1>
 <div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
 </section>
 <aside>
@@ -311,7 +311,7 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 </fieldset>
 </aside>
 <div class="cap" id="hc-explain">
-<p>The four axes are time T, length L, mass M and temperature Θ, each of length one, the centres of the
+<p>In the SI's frame, the kelvin a base unit (our base unit is the bit, and a temperature an energy per bit), the four axes are time T, length L, mass M and temperature Θ, each of length one, the centres of the
 tesseract [−1, 1]<sup>4</sup>'s eight cubic cells. The constants, each with the power of
 c that makes it so, are roots ±e<sub>i</sub> ± e<sub>j</sub> of D<sub>4</sub> over them:</p>
 <p class="eq">%%EQUATIONS%%</p>

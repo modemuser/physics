@@ -34,11 +34,12 @@ def test_the_axes_rotated_into_the_standard_view_are_the_planck_units() -> None:
 def test_the_tick_is_our_planck_time_and_needs_no_setting() -> None:
     """Our own Planck units are the hypercube's: duration, distance, mass and temperature each one, unitless; the tick is
     one on the time axis. Rotated into the standard view it is humanity's Planck time, so how long a tick lasts is not
-    a Setting: tick_seconds() is the time axis in the standard view (CODATA's t_P = 5.391247e-44 s)."""
+    a Setting: tick_seconds() is the time axis in the standard view, CODATA's Planck time within its uncertainty."""
     from physics import config
     assert "tick_seconds" not in config.SETTINGS, "a tick's length would be a put-in; it is the time axis"
     t = K.tick_seconds()
-    assert t == K.in_si("T") and abs(t / 5.391247e-44 - 1) < 1e-5, t
+    t_p, dt_p, _ = codata.value("Planck time")
+    assert t == K.in_si("T") and abs(t - t_p) <= dt_p, (t, t_p)
 
 
 def test_triality_three_classes_of_eight() -> None:

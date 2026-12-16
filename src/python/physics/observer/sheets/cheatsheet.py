@@ -988,7 +988,7 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "modem": (r"the depth on the screen, $6Y\bmod 5$", _SL + "test_the_depth_read_from_space_time_is_the_hypercharge_mod_five"),
         "observer": (r"measured charges, $Q=T_3+Y$, conserved", T + "observer/test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge")},
     "state": {
-        "machine": (r"discrete, reversible, stateless", T + "machine/test_stateless.py::test_the_measured_steps_from_its_chronons_alone"),
+        "machine": (r"discrete, reversible, stateless", T + "machine/test_stateless.py::test_the_chronons_steps_from_its_chronons_alone"),
         "modem": (r"amplitudes; the meeting $U=e^{i\theta\Omega}$, unitary", _BR + "test_the_brackets_meeting_is_unitary_keeps_the_weight_and_is_cpt_whole"),
         "observer": (r"readings and probabilities: Born's squares", T + "observer/quantum/test_born.py::test_certainty_needs_the_observers_continuum")},
     "names": {

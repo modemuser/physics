@@ -481,6 +481,7 @@ def test_pins_are_counted_with_their_table():
     whole table's: the papers count them there once, never again as new targets; its table exists."""
     import ast
     import pathlib
+    import re
     here = pathlib.Path(__file__).resolve().parent
     stems = {f.stem for f in here.rglob("test_*.py")}
     pins = {f.stem: _pins_of(ast.parse(f.read_text())) for f in here.rglob("test_*.py")}
@@ -496,6 +497,7 @@ def expected_failures_by_module() -> Counter:
     test_ function under physics/tests whose decorator is expected_failure"""
     import ast
     import pathlib
+    import re
     here = pathlib.Path(__file__).resolve().parent
     out: Counter = Counter()
     names: dict[str, pathlib.Path] = {}
@@ -516,6 +518,7 @@ def expected_failures_by_module() -> Counter:
 
 def _counts_macros(root: Any = None) -> dict[str, str]:
     import pathlib
+    import re
     import re
     base = pathlib.Path(__file__).resolve().parents[4] if root is None else pathlib.Path(root)
     counts_path = base / "paper" / "counts.tex"
@@ -545,6 +548,7 @@ def _expand_counts(text: str, macros: dict[str, str]) -> str:
 def _paper_counts_tool(root: Any = None) -> Any:
     import importlib.util
     import pathlib
+    import re
     base = pathlib.Path(__file__).resolve().parents[4] if root is None else pathlib.Path(root)
     tool_path = base / "tools" / "paper_counts.py"
     assert tool_path.is_file(), f"missing {tool_path}"
@@ -558,6 +562,9 @@ def _paper_counts_tool(root: Any = None) -> Any:
 def test_the_letter_and_appendix_b_type_no_count() -> None:
     """The letter and appendix B type no count: every count is a macro of paper/counts.tex, and paper/counts.tex is
     what tools/paper_counts.py writes now."""
+    import pathlib
+    import re
+    import re
     import pathlib
     import re
     root = pathlib.Path(__file__).resolve().parents[4]
@@ -663,6 +670,9 @@ def test_the_books_files_type_no_count() -> None:
     group's paragraph its own group's macro; every count macro the book uses is defined there."""
     import pathlib
     import re
+    import re
+    import pathlib
+    import re
     root = pathlib.Path(__file__).resolve().parents[4]
     macros = _counts_macros(root)
     tool = _paper_counts_tool(root)
@@ -726,6 +736,9 @@ def test_every_cite_key_of_the_papers_has_a_bib_entry() -> None:
     """Every \\cite key in paper/*.tex, paper/book/** and every other file the papers \\input has an entry in
     paper/refs.bib, the one bibliography they use; the failure lists the missing keys with their files."""
     import pathlib
+    import re
+    import pathlib
+    import re
     root = pathlib.Path(__file__).resolve().parents[4]
     for f in ("letter.tex", "article.tex", "book.tex", "note.tex"):
         if (root / "paper" / f).is_file():
@@ -747,6 +760,9 @@ def test_every_work_the_papers_name_is_cited() -> None:
     paper/refs.bib, and every file that names it cites it."""
     import pathlib
     import re
+    import re
+    import pathlib
+    import re
     root = pathlib.Path(__file__).resolve().parents[4]
     bib = _bib_keys(root)
     missing_entries = sorted(k for k in NAMED_WORKS.values() if k not in bib)
@@ -766,6 +782,9 @@ def test_the_letters_count_of_what_is_not_reached_is_the_packages():
     data set, and gives each group its count in brackets. N is every expected failure but test_one_text's, the five
     are test_scoreboard's, M the rest; each group's count is the sum over its modules, and every module with an
     expected failure is in exactly one group."""
+    import pathlib
+    import re
+    import re
     import pathlib
     import re
     root = pathlib.Path(__file__).resolve().parents[4]
@@ -794,7 +813,10 @@ def test_the_letters_ledger_is_the_packages():
     package's (physics.config), so the letter cannot fall behind the ledger."""
     import pathlib
     import re
+    import re
     from physics import config
+    import pathlib
+    import re
     root = pathlib.Path(__file__).resolve().parents[4]
     macros = _counts_macros(root)
     text = " ".join(_expand_counts((root / LETTER_SECTION).read_text(), macros).split())
@@ -818,7 +840,10 @@ def test_the_articles_appendices_cover_the_package():
     import ast
     import pathlib
     import re
+    import re
     from physics import config
+    import pathlib
+    import re
     root = pathlib.Path(__file__).resolve().parents[4]
     plain = lambda f: re.sub(r"\\allowbreak\{\}|\\_", lambda m: "" if "allow" in m.group(0) else "_",
                              (root / f).read_text())
@@ -871,6 +896,27 @@ def test_one_e8_and_four_light_and_body():
         used = sum(1 for x in a if x)
         assert kind == ("light" if used == 1 else "body" if used >= 2 else "light")
     assert S.link_reading((1, 1, 1, 1)) == ("body", -12) and S.observer_time(12)[1] == -12
+
+
+PAPER_FILES = ("note", "letter", "article", "book", "questions", "answers")
+
+
+def test_the_author_block_is_two_lines_and_one_in_every_paper() -> None:
+    """The author block under each paper's title is two lines (Tom, 16 Dec: four "seems excessive"): the name with the
+    affiliation, then the address and the site; the same block in all six papers."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    blocks = {}
+    for f in PAPER_FILES:
+        txt = (root / "paper" / f"{f}.tex").read_text(encoding="utf-8")
+        m = re.search(r"\\author\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", txt)
+        assert m, f"paper/{f}.tex has no \\author"
+        blocks[f] = m.group(1).strip()
+    assert len(set(blocks.values())) == 1, {f: b[:60] for f, b in blocks.items()}
+    lines = re.split(r"\\\\(?:\[[^\]]*\])?", next(iter(blocks.values())))
+    assert len(lines) == 2, f"the author block has {len(lines)} lines: {lines}"
+
 
 if __name__ == "__main__":
     sys.exit(main())

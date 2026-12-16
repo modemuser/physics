@@ -212,6 +212,21 @@ def run_check(site_dir: str, urls_path: str, redirects_path: str) -> tuple[int, 
     return len(entries), failures
 
 
+# While we build (until cloud merges into main), only the addresses given in correspondence must stay alive; every other
+# address and anchor may change, and a broken one is listed, not a failure (Tom, 16 Dec). From that merge on, every
+# published address never dies again: then every failure counts.
+GIVEN_IN_CORRESPONDENCE = (
+    "https://physics.misera.org/book.html#bell",
+    "https://physics.misera.org/claims/CRY-2094.html",
+)
+
+
+def split_failures(failures: list[tuple[str, str]]) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """(the broken addresses given in correspondence, the other broken addresses)"""
+    holy = [(u, e) for u, e in failures if u in GIVEN_IN_CORRESPONDENCE]
+    return holy, [(u, e) for u, e in failures if u not in GIVEN_IN_CORRESPONDENCE]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
@@ -233,14 +248,17 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     total, failures = run_check(site_dir, urls_path, redirects_path)
-    if failures:
-        print(f"URL check FAILED: {len(failures)} of {total} entries broken:")
-        for u, err in failures[:40]:
+    holy, free = split_failures(failures)
+    if free:
+        print(f"URL check: {len(free)} of {total} addresses moved (free while we build), e.g.:")
+        for u, err in free[:10]:
+            print(f"  moved {u} -> {err}")
+    if holy:
+        print(f"URL check FAILED: an address given in correspondence is broken:")
+        for u, err in holy:
             print(f"  BROKEN {u} -> {err}")
-        if len(failures) > 40:
-            print(f"  ... and {len(failures) - 40} more")
         return 1
-    print(f"URL check passed: {total} entries resolved cleanly.")
+    print(f"URL check passed: the {len(GIVEN_IN_CORRESPONDENCE)} addresses given in correspondence resolve; {total - len(free)} of {total} in all.")
     return 0
 
 

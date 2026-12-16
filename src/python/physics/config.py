@@ -1469,6 +1469,34 @@ def _prices() -> dict[str, NumberClass]:
 PRICES: dict[str, NumberClass] = _prices()
 
 
+# ------------------------------------------------------------------------------------------------------------- threads
+@dataclass(frozen=True)
+class Thread:
+    """A step in code that reaches a target but was chosen, not forced (16 Dec): not a put-in (a number with its price),
+    not a result; a string to pull. `where` is the function that takes the step (its docstring says 'thread: <name>'),
+    `reaches` the target test it turns green, `pull` what would force the step from the structure."""
+    name: str
+    step: str
+    where: str
+    reaches: str
+    pull: str
+
+
+THREADS: tuple[Thread, ...] = (
+    Thread(
+        name="gravity_full_turn",
+        step="gravity's coupling is read through one more pair of unit charge screening over one full turn of the "
+             "Mercator (S = (1/3 pi) 2 pi = 2/3, so 1/alpha(0) -> 1/alpha(0) - 2/3), chosen with 1 + 2 alpha/3 as a guide "
+             "(run 2760)",
+        where="physics.modem.translation.screening.gravitational_coupling_read_by_the_proton",
+        reaches="test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
+        pull="why the proton reads gravity one full turn further along the projection than the charge, with unit "
+             "charge: the full turn from the modem's projection itself; G cannot yet tell the resummed form (+0.38 "
+             "sigma) from the first order (-0.68 sigma)",
+    ),
+)
+
+
 def number_class(name: str) -> NumberClass:
     """The price of a put-in or given setting: its number class and closed form (KeyError if it has none)."""
     return PRICES[_canonical_name(name)]

@@ -102,7 +102,7 @@ A run is committed as soon as its touched tests pass; it does not wait for the p
 
 <a id="rule-8"></a>
 
-## 8. Each text has one source: claims in paper/*.tex, the method in procedure/rules.toml; other files link to them
+## 8. Each text has one source: claims in `paper/*.tex`, the method in `procedure/rules.toml`; other files link to them
 
 Two copies of a sentence drift apart, and then a reader cannot tell which one is meant. With one source for the claims and one for the method, each page that shows them is generated from it or links to it, and a correction made once is made everywhere.
 

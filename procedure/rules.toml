@@ -207,7 +207,7 @@ tool = "tools/commit.py"
 [[rule]]
 number = 8
 private = 9
-short = "Each text has one source: claims in paper/*.tex, the method in procedure/rules.toml; other files link to them."
+short = "Each text has one source: claims in `paper/*.tex`, the method in `procedure/rules.toml`; other files link to them."
 why = """
 Two copies of a sentence drift apart, and then a reader cannot tell which one is meant. With one source for the
 claims and one for the method, each page that shows them is generated from it or links to it, and a correction made

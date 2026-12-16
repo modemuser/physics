@@ -198,7 +198,7 @@ why = "telling happens in talk; the brief's search section is its written trace"
 
 [[rule]]
 number = "21"
-statement = "Guards and labels are tests too: with a topic's targets, write the quick tests that pass today and pin the code (conservation, round trips, the labels against measurement), so a later change that breaks them is caught."
+statement = "Guards and labels are tests too: with a topic's targets, write the quick tests that pass today and pin the code (conservation, round trips, the labels against measurement), so a later change that breaks them is caught; every rule of motion gets a CPT test, the debugger: where CPT breaks, a rule is wrong or put in."
 held_by = "discipline"
 why = "which guards a topic needs is decided with its targets; the tests themselves then hold the code"
 

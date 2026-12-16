@@ -28,7 +28,7 @@ makes all three meet by the found rule instead. The targets, each with its sourc
        Lyman alpha; the Lamb shift (CODATA A29); hydrogen's 21 cm line (Fermi 1930, from CODATA's constants); a light
        is absorbed by a body it meets.
 
-The sweep (`sweep`, slow): every module that reads a meeting (test_light_lead.KNOCK_MODULES) run with the put-in modes
+The sweep (`sweep`, slow): every module that reads a meeting (test_knock_sweeps.KNOCK_MODULES) run with the put-in modes
 and with the found rule, each in a subprocess (PHYSICS_SET="meeting_rules=found"); the table says which expected
 failures are reached and which passing tests go red.
 
@@ -55,7 +55,7 @@ from physics.tests.targets import expected_failure, run_module
 from physics.modem.screen import raster_meetings as MP
 from physics.modem.screen import photon as P0
 
-SLOW: list[str] = ["test_sweep_both_ways"]
+SLOW: list[str] = []
 RULES = ('put in', 'found')
 
 
@@ -436,9 +436,10 @@ def sweep(modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[st
     """Module by module, the tests whose mark changes from the put-in modes to the found rule: 'reached' (an expected
     failure whose target the found rule reaches), 'red' (ok or xfail before, FAIL after), 'stopped' (no mark after: the
     module stopped at a failure before or at it, its own main not reaching it), 'other'."""
-    from physics.tests.machine import test_light_lead as LL
+    if modules is None:
+        from physics.tests.machine.test_knock_sweeps import KNOCK_MODULES as modules
     out: dict[str, dict[str, list[str]]] = {}
-    for mod in modules or LL.KNOCK_MODULES:
+    for mod in modules:
         base, after = run_module_with(mod, 'put in'), run_module_with(mod, 'found')
         rows: dict[str, list[str]] = {'reached': [], 'red': [], 'stopped': [], 'other': []}
         for k in sorted(set(base) | set(after)):
@@ -452,13 +453,11 @@ def sweep(modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[st
     return out
 
 
-def test_sweep_both_ways() -> None:
-    """Slow (about 15 minutes): every module that reads a meeting, run with the put-in modes and with the found rule. The
-    table is printed (sims/run2731/sweep.txt keeps it); the test asserts that the switch changes some test's mark (the
-    found rule is read) and leaves some module unchanged."""
-    table = sweep()
-    assert any(r['reached'] or r['red'] or r['stopped'] for r in table.values())
-    assert any(not any(r.values()) for r in table.values())
+def check_sweep(table: dict[str, dict[str, list[str]]]) -> None:
+    """What the sweep claims: the switch changes some test's mark (the found rule is read) and leaves some module
+    unchanged."""
+    assert any(r['reached'] or r['red'] or r['stopped'] for r in table.values()), table
+    assert any(not any(r.values()) for r in table.values()), table
 
 
 def main() -> int:

@@ -87,6 +87,7 @@ from .modem.screen import test_meetings, test_photon
 from .modem.modulation import test_one_arrow
 from .machine import test_screen_layers
 from .machine import test_found_meetings
+from .machine import test_knock_sweeps, test_knock_sweeps_pins
 from .modem.translation import test_condensate
 from .modem.translation import test_ring_heavy
 from .machine import test_cpt_findings
@@ -150,6 +151,8 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("nuclei/white dwarf cooling", test_white_dwarf_cooling),
     ("machine/screen layers", test_screen_layers),
     ("machine/found meetings", test_found_meetings),
+    ("machine/knock sweeps", test_knock_sweeps),
+    ("machine/knock sweeps pins", test_knock_sweeps_pins),
     ("modem/translation/condensate", test_condensate),
     ("machine/ring_heavy", test_ring_heavy),
     ("machine/cpt findings", test_cpt_findings),

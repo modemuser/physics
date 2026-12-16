@@ -81,6 +81,16 @@ def test_landing_moves_the_base_branch() -> None:
         assert "train/one" not in _git(repo, "branch", "--list", "train/one"), "a landed car's branch is removed"
 
 
+def test_a_dirty_copy_equal_to_the_train_does_not_stop_the_landing() -> None:
+    # a run left its working copy in the shared checkout, the same as its car: the landing goes through
+    with tempfile.TemporaryDirectory() as d:
+        repo = _repo(d)
+        (repo / "a.py").write_text("x = 2\n")
+        out = train.ride("cloud", ["train/one"], repo, touched=lambda paths, root: [], run=lambda m, r: set(),
+                         land=True)
+        assert _git(repo, "rev-parse", "cloud") == out.tip and _git(repo, "status", "--short") == ""
+
+
 def main() -> int:
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

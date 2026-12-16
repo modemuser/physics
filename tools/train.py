@@ -95,9 +95,16 @@ def _land(repo: Path, base: str, out: Ride) -> None:
     wts = _git(repo, "worktree", "list", "--porcelain").stdout.split("\n\n")
     holder = next((Path(w.split("\n")[0].split(" ", 1)[1]) for w in wts if f"branch refs/heads/{base}" in w), None)
     if holder is not None:
+        # a run's working copy left in the shared checkout, equal to what the train carries, is no conflict: stage it
+        # so the fast-forward keeps it; a copy that differs (someone's work in progress) stops the landing
+        dirty = set(_git(holder, "diff", "--name-only").stdout.split())
+        for path in sorted(dirty & set(_changed(holder, "HEAD", out.tip))):
+            blob = _git(holder, "hash-object", "--", path, check=False).stdout.strip()
+            if blob and blob == _git(holder, "rev-parse", f"{out.tip}:{path}", check=False).stdout.strip():
+                _git(holder, "add", "--", path)
         r = _git(holder, "merge", "--ff-only", "-q", out.tip, check=False)
         if r.returncode != 0:
-            raise SystemExit(f"train: could not fast-forward {base} in {holder}: {(r.stdout + r.stderr).strip()}")
+            raise SystemExit(f"train: tested tip {out.tip} not landed: could not fast-forward {base} in {holder}: {(r.stdout + r.stderr).strip()}")
     else:
         _git(repo, "update-ref", f"refs/heads/{base}", out.tip)
     for br in out.landed:

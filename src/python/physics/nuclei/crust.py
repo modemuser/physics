@@ -36,7 +36,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from physics import alphabet
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.data import iaea
 from physics.nuclei import star as S
 
@@ -141,7 +141,7 @@ def total_pressure(x: float, Z: int, lattice: bool = True) -> float:
 
 # ================================================================================================ the tables of masses
 
-@functools.lru_cache(maxsize=2)
+@disk_cache
 def _table(masses: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(Z, N, M c^2 in MeV): 'chart' the chart's held nuclides and masses (star._held_arrays); 'measured' the measured
     mass (data.iaea) wherever there is one, the chart's elsewhere, over both sets"""
@@ -214,7 +214,7 @@ def _min_g(p: float, masses: str, lattice: bool) -> float:
     return float(np.min(_gibbs_all(p, masses, lattice)[0]))
 
 
-@functools.lru_cache(maxsize=8)
+@disk_cache
 def _p_drip(masses: str, lattice: bool) -> float:
     m_n = _u()["m_n"]
     lo, hi = math.log(_p_start()), math.log(_p_start())
@@ -229,7 +229,7 @@ def drip(masses: str = "chart", lattice: bool = True) -> dict:
     return equilibrium_at_pressure(_p_drip(masses, lattice) * _u()["Pa"], masses, lattice)
 
 
-@functools.lru_cache(maxsize=8)
+@disk_cache
 def _sequence(masses: str, lattice: bool) -> tuple[Mapping, ...]:
     Zs, Ns, Ms = _table(masses)
     p0, p1 = _p_start(), _p_drip(masses, lattice)
@@ -267,7 +267,8 @@ def sequence(masses: str = "chart", lattice: bool = True) -> list[dict]:
 
 # ================================================================================================ the deuteron crystal
 
-def _deuteron_scan(points: int) -> list[dict]:
+@disk_cache
+def _deuteron_scan(points: int) -> tuple[Mapping[str, float], ...]:
     """at each pressure from the deuteron's x = 0.01 (mu_e = m_e c^2) to twice the drip's: g_d, the chart's least g,
     m_n c^2"""
     M_d = _mass(*DEUTERON, "chart")
@@ -278,7 +279,7 @@ def _deuteron_scan(points: int) -> list[dict]:
         d = _state(float(p), 1, 1, M_d)
         out.append({"P_Pa": d["P_Pa"], "mu_e": d["mu_e"], "g_d": d["g"],
                     "g_eq": _min_g(float(p), "chart", True), "m_n": _u()["m_n"]})
-    return out
+    return freeze(tuple(out))
 
 
 def deuteron_lowest(points: int = 400) -> list[tuple[float, float]]:

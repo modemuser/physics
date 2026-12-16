@@ -17,7 +17,10 @@ import numpy as np
 from physics.modem import screen
 from physics.math.counts import ROOT_COUNT
 from physics.math.e8 import ROOTS, Root, act, inner
-from physics.machine.tick import DAY, bits, day_sum, tick_matrix, turn_of_four
+from physics.machine.tick import DAY, tick_matrix
+from physics.modem.readout import bits
+from physics.modem.day_sums import day_sum
+from physics.math.e8.turns import turn_of_four
 from physics.math.e8.series import spectral
 
 ROOTSET = frozenset(ROOTS)

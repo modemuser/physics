@@ -13,7 +13,8 @@ from physics.math import e8, kind as P
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
 from physics.machine import tick
-from physics.machine.chronon import Chronons
+from physics.modem import day_sums
+from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem import modulation as Mo
 from physics.modem.screen.places import Places
@@ -207,7 +208,7 @@ def test_CRY_NEW_334_light_on_the_waves() -> None:
     from physics.modem.translation import momentum as Mm
     best = Fraction(0)
     for a in ROOTS:
-        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        f, s2 = day_sums.day_sum(a), day_sums.alternating_sum(a)
         b = Mo.brightness(a)
         assert b[1] == Fraction(f * f, 30) and 15 * b[2] == Fraction(s2 * s2, 30)
         E = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
@@ -226,7 +227,7 @@ def test_CRY_NEW_334_light_on_the_waves() -> None:
         assert e == [4 * energy(a), 0, 0, 0] and sum(e) / 4 == energy(a)
         assert abs(Mm.screen_speed(e) - 1.0) < 1e-12
     # the same chronon as a body over the year moves along time only: speed 0 (for the roots with a day sum)
-    assert all(Mm.screen_speed(Mm.move([a], 120)) < 1e-12 for a in ROOTS if tick.day_sum(a) != 0)
+    assert all(Mm.screen_speed(Mm.move([a], 120)) < 1e-12 for a in ROOTS if day_sums.day_sum(a) != 0)
 
 
 def main() -> int:

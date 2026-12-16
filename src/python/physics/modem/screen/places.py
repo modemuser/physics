@@ -56,7 +56,7 @@ from typing import Sequence
 
 from physics import config
 from physics.bus import BondFrame, MeetFrame
-from physics.machine.chronon import Chronons
+from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen import chronon_meetings as WM
 from physics.modem.stack import bit_readings as BR
@@ -84,6 +84,9 @@ class Place:
 
 @dataclass
 class Places:
+    """The modem's places (module docstring). Each tick a place moves by its summed bit read as a step by `reading`,
+    by default the ledger's reading of the bit (setting: bit_reading, run 2770: "whole", v = g; "cosine", h = g/2, a
+    candidate ansatz; modem.stack.bit_readings)."""
     chronons: Chronons = field(default_factory=Chronons)
     places: list[Place] = field(default_factory=list)
     history: list[tuple[list[tuple[int, int, int]], list[tuple[int, int, int]], list[int]]] = field(default_factory=list)
@@ -92,7 +95,7 @@ class Places:
     links: str = L.DEFAULT                                       # the link order (modem.stack.links; put in, run 2435)
     blocks: str | None = None                                    # None, 'overlap' or 'tiling' (run 2431)
     level: int = 1                                               # K: blocks of side 2^K
-    reading: str = "whole"                                       # the bit as a step: modem.stack.bit_readings (run 2768)
+    reading: str = field(default_factory=lambda: config.get("bit_reading"))   # the bit as a step (setting, run 2770)
 
     @property
     def t(self) -> int:

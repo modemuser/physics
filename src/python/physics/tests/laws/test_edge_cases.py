@@ -14,7 +14,8 @@ import numpy as np
 from physics.math import e8, kind as P
 from physics.math.e8 import Root
 from physics.modem.modulation import loop as Lp
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick
+from physics.modem.screen import chronons as chronons
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws as S
 from physics.data import iaea
@@ -72,14 +73,14 @@ def test_the_proton_is_stable() -> None:
 
 def test_hydrogen_does_not_annihilate() -> None:
     """Observed: hydrogen is stable; its electron and proton never annihilate. Machine: no quark of any proton triple is
-    the opposite of any electron (machine.chronon, run 2411)."""
+    the opposite of any electron (modem.screen.chronons, run 2411)."""
     from physics.tests.machine.test_chronon import triples
     assert all(q != -Root(S.electron(k)) for t in triples("p") for q in t for k in SLOTS)
 
 
 def test_an_electron_and_a_positron_annihilate() -> None:
     """Observed: e+ e- -> light. Machine: the positron's root is the proton root (Lbar, charge +1), the electron its
-    opposite; sent to one place they annihilate at their first meeting and nothing is left (machine.chronon, E12's
+    opposite; sent to one place they annihilate at their first meeting and nothing is left (modem.screen.chronons, E12's
     tick): at tick 1 in 4 of the 10 slots (3, 6, 8, 9, where the first bit is empty); in the others they part."""
     pos = Root(S.proton(SLOTS[0]))
     assert P.particle(pos).name == "Lbar" and P.particle(pos).charge == 1

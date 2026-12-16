@@ -8,7 +8,9 @@ from collections import Counter
 
 from physics.math import kind as P
 from physics.math.e8 import Root
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem.screen import chronons as chronons
 from physics.modem.modulation.loop import YEAR
 from physics.modem.demodulation import durations as D
 from physics.modem.screen import places as PL
@@ -175,7 +177,7 @@ def test_a_reflection_parts_two_places() -> None:
     one elastic hand-over, exchange it and stay two places (no merge); under 'annihilate' the same pair merges. The
     summed root is kept, and unstep restores both places and roots."""
     from physics.modem.screen import reflect as F
-    from physics.machine.chronon import Chronons
+    from physics.modem.screen.chronons import Chronons
     w0 = Chronons()
     pair = next((a, b) for a in F._ROOTS for b in F._ROOTS
                 if b not in (a, -a) and w0.bit(a) == w0.bit(b) and len(F.elastic(Root(w0._next[a]), Root(w0._next[b]))) == 1)
@@ -216,7 +218,7 @@ def test_CRY_NEW_323_distance_of_two_holons() -> None:
             s0 = m.separation(0, 1)
             m.step(D.PERIOD)
             move = tuple(x - y for x, y in zip(m.separation(0, 1), s0))
-            f = tick.day_sum(a) - tick.day_sum(b)
+            f = day_sums.day_sum(a) - day_sums.day_sum(b)
             assert move == (f,) * 4 == tuple(D.pair_drift(a, b))
             if f == 0:
                 kept += 1

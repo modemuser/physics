@@ -1,7 +1,10 @@
-"""The machine: E8 and its tick (positive form, E8 and below).
+"""The machine: three labels on E8 (procedure rule 3, run 2771).
 
-    tick     the tick w = s_0 s_1 ... s_8 on the 240 roots: bits g_t = <w^t a, theta>, counts E and Q, the day of 30
-             ticks, the drift f = <a, b>, the ring of nine, the latch, the turns of three and four
-    raster    a raster of E8 pixels, stepped exactly at three resolutions
-    holons   many holons on the modem's screen: one E8 at every point of E8's lattice
+    tick     w, the nine reflections of affine E8 once each, and its order DAY = 30
+    chronon  a root of E8 carried by the tick: alpha -> w alpha
+    holon    E8 itself: its 240 roots, stepped by the tick
+
+Every reading of them lives elsewhere, named by what it computes: physics.modem.readout (the bits), physics.modem.day_sums,
+physics.modem.stack.levels, physics.modem.screen.chronons (the chronons' log), physics.math.e8.coxeter and
+physics.math.e8.turns (Weyl-group facts), physics.math.e8.orbits (the rings).
 """

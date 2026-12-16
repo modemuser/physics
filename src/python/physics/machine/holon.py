@@ -1,15 +1,13 @@
-"""The holon: one E8, ticking. The machine is three things: the tick, the chronon, the holon.
+"""The holon: E8 itself, ticking (procedure rule 3, run 2771: a label on E8's parts).
 
-A holon's state is where the tick has carried E8's 240 roots; one step is one tick w (physics.machine.tick), and a
-day of DAY steps (the tick's own order, 30) brings every root home. Nothing here names, meets or reads: holons meet
-on the modem's screen (physics.modem.screen)."""
+A holon's state is where the tick has carried E8's 240 roots, its chronons; one step carries every chronon by w
+(physics.machine.chronon), and a day of DAY steps (the tick's own order, 30) brings every root home. Nothing here names,
+meets or reads: holons meet on the modem's screen (physics.modem.screen)."""
 from __future__ import annotations
 
-from physics.math.e8 import ROOTS, Root, act
-from physics.machine.tick import tick_matrix, tick_order
-
-DAY: int = tick_order()          # 30: the tick's own order on E8
-_W = tick_matrix()
+from physics.math.e8 import ROOTS, Root
+from physics.machine import chronon
+from physics.machine.tick import DAY  # noqa: F401  (the holon's day is the tick's order)
 
 State = tuple[Root, ...]
 
@@ -20,5 +18,5 @@ def start() -> State:
 
 
 def step(state: State) -> State:
-    """One tick: every root carried by w."""
-    return tuple(act(_W, r) for r in state)
+    """One tick: every chronon carried by w."""
+    return tuple(chronon.step(r) for r in state)

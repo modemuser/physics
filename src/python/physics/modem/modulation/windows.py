@@ -30,6 +30,7 @@ from fractions import Fraction
 from physics.math import counts
 from physics.math.alphabet import ALEPH
 from physics.machine import tick
+from physics.math import e8
 from physics.modem.modulation import tick_laws
 
 DAY = counts.DAY
@@ -44,9 +45,9 @@ class Rung:
 
 
 RUNGS: tuple[Rung, ...] = (
-    Rung("year", "beth", tick.YEAR, "bodies: four days, one frame on each link; colourless"),
+    Rung("year", "beth", counts.YEAR, "bodies: four days, one frame on each link; colourless"),
     Rung("day", "daleth", DAY, "hadrons: one frame; colourless"),
-    Rung("hour", "gimel", tick.HOUR, "colour: the ring of three shows"),
+    Rung("hour", "gimel", counts.HOUR, "colour: the ring of three shows"),
     Rung("tick", "aleph", ALEPH, "everything: both rings; nothing finer"),
 )
 
@@ -71,7 +72,7 @@ def colour_seen(root: tuple[int, ...], k: int) -> bool:
     w = tick.tick_matrix()
     seq = [tuple(int(x) for x in root)]
     for _ in range(DAY + k):
-        seq.append(tuple(int(x) for x in tick.act(w, seq[-1])))
+        seq.append(tuple(int(x) for x in e8.act(w, seq[-1])))
 
     def colour(r: tuple[int, ...]) -> tuple[Fraction, ...]:
         f = P.particle(r).force[:3]
@@ -91,7 +92,7 @@ def hour_colours(root: tuple[int, ...]) -> list[tuple[Fraction, ...]]:
     w = tick.tick_matrix()
     seq = [tuple(int(x) for x in root)]
     for _ in range(DAY - 1):
-        seq.append(tuple(int(x) for x in tick.act(w, seq[-1])))
+        seq.append(tuple(int(x) for x in e8.act(w, seq[-1])))
 
     def colour(r: tuple[int, ...]) -> tuple[Fraction, ...]:
         f = P.particle(r).force[:3]
@@ -99,7 +100,7 @@ def hour_colours(root: tuple[int, ...]) -> list[tuple[Fraction, ...]]:
         return tuple(Fraction(x) - m for x in f)
 
     cols = [colour(r) for r in seq]
-    h = tick.HOUR
+    h = counts.HOUR
     return [tuple(sum((c[i] for c in cols[k * h:(k + 1) * h]), Fraction(0)) for i in range(3)) for k in range(DAY // h)]
 
 

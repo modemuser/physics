@@ -46,7 +46,7 @@ def test_corners_axes_roots_and_edges_are_the_packages() -> None:
     lk = _at(d, "axis")
     assert set(lk) == double(cls["axes"])
     assert {p["label"] for p in lk.values()} == {s + n for s in "+−" for n in ("T", "L", "M", "Θ")}
-    assert set(_at(d, "root")) == set(si.lattice_roots()) and len(_at(d, "root")) == 24
+    assert set(_at(d, "root")) == set(si.lattice_roots(si.SI_AXES)) and len(_at(d, "root")) == 24
     pts = d["points"]
     assert len(d["edges"]) == 32 and all(
         sum(x != y for x, y in zip(pts[a]["v"], pts[b]["v"])) == 1 for a, b in d["edges"])
@@ -61,7 +61,7 @@ def test_constants_sit_on_their_roots_with_the_equations() -> None:
     labels = {"c": "c", "hbar": "ħ/c", "G": "G/c²", "k_B": "k_B/c²"}
     inverse = {"c": "1/c", "hbar": "c/ħ", "G": "c²/G", "k_B": "c²/k_B"}
     for n in si.CONSTANTS:
-        r = si.root(n)
+        r = si.root(n, si.SI_AXES)
         assert roots[r]["label"] == labels[n] and roots[r]["constant"]
         assert roots[tuple(-x for x in r)]["label"] == inverse[n]
     assert d["equations"] == ["c = L/T", "ħ/c = L M", "G/c² = L/M", "k_B/c² = M/Θ"]
@@ -82,12 +82,12 @@ def test_laws_sit_where_the_cube_puts_them_with_alpha_on_hbars_root() -> None:
     assert roots[(0, 1, 0, -1)]["laws"] == []                     # G k_B: the empty root
     assert lk[(0, 2, 0, 0)]["laws"] == ["Planck length"]
     assert set(lk[(0, 0, 2, 0)]["laws"]) == {"Planck mass", "COW", "alpha_G", "Chandrasekhar"}
-    assert all(cube.place_on_axes(law) == "doubled axis" for p in lk.values() for law in p["laws"])
+    assert all(cube.place_on_axes(law, "SI") == "doubled axis" for p in lk.values() for law in p["laws"])
     assert between[(0, 3, -1, 4)]["laws"] == ["Stefan-Boltzmann"] and between[(0, 1, -2, 1)]["laws"] == ["Jeans"]
     assert {law for p in between.values() for law in p["laws"]} == {
-        n for n in cube.LAWS if cube.place_on_axes(n) == "neither"}
+        n for n in cube.LAWS if cube.place_on_axes(n, "SI") == "neither"}
     assert all(p["v"][0] == 0 for p in d["points"] if p["laws"])
-    hb = roots[si.root("hbar")]
+    hb = roots[si.root("hbar", si.SI_AXES)]
     assert hb.get("alpha") == "α" and {"Coulomb", "Ampere", "von Klitzing"} <= set(hb["laws"])
 
 
@@ -98,7 +98,7 @@ def test_the_cube_of_switches_carries_the_cheat_sheets_corners() -> None:
     sw = [p for p in d["points"] if p["kind"] == "switch"]
     assert {p["key"] for p in sw} == set(cheatsheet.CUBE_CORNERS)
     assert all(p["word"] == cheatsheet.CUBE_CORNERS[p["key"]][0] for p in sw)
-    assert all(tuple(p["v"]) == (0,) + tuple(cube.over_axes(tuple(p["s"]))) for p in sw)
+    assert all(tuple(p["v"]) == (0,) + tuple(cube.over_axes(tuple(p["s"]), "SI")) for p in sw)
     assert len(d["switch_edges"]) == 12
 
 

@@ -8,7 +8,9 @@ from physics.math import e8, kind as P
 from physics.bus import MeetFrame
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem.screen import chronons as chronons
 from physics.modem.screen import chronon_meetings as WM
 
 ROOTS = F._ROOTS
@@ -53,7 +55,7 @@ def test_an_elastic_reflection_keeps_both_day_sums_and_turns_the_light() -> None
             if b in (a, -a):
                 continue
             for _, a2, b2 in F.elastic(a, b):
-                assert tick.day_sum(a2) == tick.day_sum(a) and tick.day_sum(b2) == tick.day_sum(b)
+                assert day_sums.day_sum(a2) == day_sums.day_sum(a) and day_sums.day_sum(b2) == day_sums.day_sum(b)
                 turns[F.turn(a, a2).split()[0]] += 1
     assert set(turns) == {"phase", "member"}
 

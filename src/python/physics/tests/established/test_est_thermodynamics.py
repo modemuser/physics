@@ -79,6 +79,85 @@ def test_target_H_182_fluctuation_dissipation_theorem() -> None:
     assert response.fdt_residual(omega=1.0, temperature_k=1.0) < 1e-9
 
 
+# ---- the bit as the base unit (run 2769, 16 Dec: "If we can use a bit as a base unit, it's much better than
+# temperature"). Entropy is counted in bits; temperature is derived, an energy per bit, eps = k_B T ln 2 (Landauer's
+# energy of one bit). The textbook laws keep their published forms: each is checked against its SI form, k_B and the
+# kelvin put back by S_SI = k_B ln 2 S_bits and T = eps / (k_B ln 2).
+
+def _rel(a: float, b: float) -> float:
+    return abs(a / b - 1)
+
+
+def test_target_boltzmann_entropy_in_bits() -> None:
+    """Target (Boltzmann 1877; Planck 1901: S = k_B ln W): in bits S = log2 W, and k_B ln 2 S_bits is the SI's
+    k_B ln W, for W = 2, 6, 10^23."""
+    from physics.observer import si
+    from physics.observer.matter.thermo import bits
+    for w in (2.0, 6.0, 1e23):
+        assert bits.boltzmann_entropy(w) == math.log2(w)
+        assert _rel(si.value("k_B") * math.log(2.0) * bits.boltzmann_entropy(w), si.value("k_B") * math.log(w)) < 1e-15
+
+
+def test_target_landauer_bound_in_bits() -> None:
+    """Target (Landauer 1961, doi:10.1147/rd.53.0183): erasing one bit costs at least k_B T ln 2; in bits the energy
+    per bit IS the temperature, eps, so erasing n bits costs n eps: at 300 K eps = 2.87e-21 J."""
+    from physics.data import codata
+    from physics.observer.matter.thermo import bits
+    eps = bits.energy_per_bit(300.0)
+    assert _rel(eps, codata.value("Boltzmann constant")[0] * 300.0 * math.log(2.0)) < 1e-15 and 2.87e-21 < eps < 2.88e-21
+    assert bits.landauer_heat(1, eps) == eps and bits.landauer_heat(5, eps) == 5 * eps
+    assert _rel(bits.kelvin(eps), 300.0) < 1e-15
+
+
+def test_target_stefan_boltzmann_in_bits() -> None:
+    """Target (Stefan 1879, Boltzmann 1884; CODATA 2022 sigma = 5.670374419e-8 W m^-2 K^-4): j = sigma T^4 with
+    sigma = pi^2 k_B^4 / (60 hbar^3 c^2). In bits j = sigma_bits eps^4, sigma_bits = pi^2 / (60 hbar^3 c^2 (ln 2)^4):
+    no k_B; with eps = k_B T ln 2 it is CODATA's sigma."""
+    from physics.data import codata
+    from physics.observer.matter.thermo import bits
+    sigma, dsigma, _ = codata.value("Stefan-Boltzmann constant")
+    t = 5772.0
+    j_bits = bits.stefan_boltzmann_flux(bits.energy_per_bit(t))
+    assert abs(j_bits / t ** 4 - sigma) <= max(dsigma, 1e-9 * sigma), (j_bits / t ** 4, sigma)
+
+
+def test_target_bekenstein_hawking_entropy_in_bits() -> None:
+    """Target (Bekenstein 1973, doi:10.1103/PhysRevD.7.2333; Hawking 1975): S = k_B A / (4 l_P^2). In bits
+    S = A / (4 l_P^2 ln 2), A = 4 pi r_s^2, r_s = 2 G M / c^2: for 2e30 kg (about the Sun) 1.5e77 bits; k_B ln 2
+    times it is the SI's."""
+    from physics.observer import si
+    from physics.observer.matter.thermo import bits
+    m = 2e30                                                           # about a solar mass in kg, only a probe value
+    hbar, g, c, kb = (si.value(n) for n in ("hbar", "G", "c", "k_B"))
+    r_s = 2 * g * m / c ** 2
+    s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)     # the paper's pi
+    assert _rel(kb * math.log(2.0) * bits.bekenstein_hawking_entropy(m), s_si) < 1e-12
+    assert 1.4e77 < bits.bekenstein_hawking_entropy(m) < 1.6e77
+
+
+def test_target_hawking_temperature_in_bits() -> None:
+    """Target (Hawking 1974, doi:10.1038/248030a0): T_H = hbar c^3 / (8 pi G M k_B). In bits eps_H = hbar c^3 ln 2 /
+    (8 pi G M), no k_B; and Smarr's eps_H S_bits = M c^2 / 2, the ln 2 cancelling."""
+    from physics.observer import si
+    from physics.observer.matter.thermo import bits
+    m = 2e30
+    hbar, g, c, kb = (si.value(n) for n in ("hbar", "G", "c", "k_B"))
+    assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12     # the paper's pi
+    assert _rel(bits.hawking_energy_per_bit(m) * bits.bekenstein_hawking_entropy(m), m * c ** 2 / 2) < 1e-12
+
+
+def test_target_ideal_gas_in_bits() -> None:
+    """Target (Clapeyron 1834; CODATA 2022: R = N_A k_B = 8.314462618 J mol^-1 K^-1, the molar volume 22.41396954 L at
+    273.15 K and 101.325 kPa): p V = N k_B T. In bits p V = N eps / ln 2: one mole at 273.15 K in CODATA's molar volume
+    is at 101.325 kPa (to the printed ten digits)."""
+    from physics.data import codata
+    from physics.observer.matter.thermo import bits
+    n_a = codata.value("Avogadro constant")[0]
+    r = codata.value("molar gas constant")[0]
+    v_m = codata.value("molar volume of ideal gas (273.15 K, 101.325 kPa)")[0]
+    p = bits.ideal_gas_pressure(n_a, v_m, bits.energy_per_bit(273.15))
+    assert _rel(p, 101325.0) < 1e-9 and _rel(p, r * 273.15 / v_m) < 1e-9, p
+
 def main() -> int:
     return run_module(globals())
 

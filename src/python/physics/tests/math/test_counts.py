@@ -78,8 +78,9 @@ def test_the_day_is_the_order_of_the_tick() -> None:
     application orders of the nine reflections (CRY-246)."""
     from physics.math import counts as C
     from physics.machine import tick
+    from physics.math.e8 import coxeter
     assert C.DAY == _order(tick.tick_matrix()) == tick.tick_order()
-    orders = tick.all_orders()
+    orders = coxeter.all_orders()
     assert len(orders) == 2 ** (C.REFLECTIONS - 1)
     assert {_order(tick.tick_matrix(o)) for o in orders} == {C.DAY}
 

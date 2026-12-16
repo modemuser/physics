@@ -69,9 +69,9 @@ def _claim_ids() -> set[str]:
 def _values() -> dict:
     from physics.math.counts import DAY
     from physics.math.e8 import ROOTS, orbits, word
-    from physics.machine.tick import rings
+    from physics.machine.tick import tick_matrix
     from physics.data import iaea
-    return {"day": DAY, "roots": len(ROOTS), "cox": len(orbits(word(range(1, 9)))), "tr": len(rings()), "e8": "E8", "top": "E12",
+    return {"day": DAY, "roots": len(ROOTS), "cox": len(orbits(word(range(1, 9)))), "tr": len(orbits(tick_matrix())), "e8": "E8", "top": "E12",
             "n": len(iaea.ground_states()), "z": len({z for z, _n in iaea.ground_states()})}
 
 

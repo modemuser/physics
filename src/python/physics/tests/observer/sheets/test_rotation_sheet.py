@@ -36,7 +36,7 @@ def test_the_figure_has_the_roots_the_axes_and_the_corners() -> None:
     by = lambda k: {p.v for p in pts if p.kind == k}
     cls = U.shortest_classes()
     assert len(pts) == 24 + 8 + 16
-    assert by("root") == set(U.lattice_roots()) and len(by("root")) == 24
+    assert by("root") == set(U.lattice_roots(U.SI_AXES)) and len(by("root")) == 24
     assert by("axis") == cls["axes"] and by("even") == cls["even corners"] and by("odd") == cls["odd corners"]
     xy = [p.xy for p in pts]
     gap = min(math.dist(a, b) for i, a in enumerate(xy) for b in xy[i + 1:])
@@ -82,12 +82,12 @@ def test_the_table_vectors_are_units() -> None:
             assert (r.vector, r.alpha) == U.derived()[r.unit], r.name
         else:
             assert r.alpha == 0
-    for i, axis in enumerate(U.AXES):
+    for i, axis in enumerate(U.SI_AXES):
         assert _row(R.AXIS_NAME[axis]).vector == tuple(F(int(i == j)) for j in range(4))
     for name in U.CONSTANTS:
-        assert _row(R.ROOT_NAME[name]).vector == tuple(F(x) for x in U.root(name))
-    assert _row("action").vector == tuple(F(x) for x in U.over_axes(U.SI["hbar"]))
-    assert _row("entropy").vector == tuple(F(x) for x in U.over_axes(U.SI["k_B"]))
+        assert _row(R.ROOT_NAME[name]).vector == tuple(F(x) for x in U.root(name, U.SI_AXES))
+    assert _row("action").vector == tuple(F(x) for x in U.over_axes(U.SI["hbar"], U.SI_AXES))
+    assert _row("entropy").vector == tuple(F(x) for x in U.over_axes(U.SI["k_B"], U.SI_AXES))
     assert _row("area").vector == (0, 2, 0, 0) and _row("volume").vector == (0, 3, 0, 0)
     for name, big in (("time", "time"), ("length", "distance"), ("mass", "mass"), ("temperature", "temperature"),
                       ("velocity", "velocity"), ("momentum", "momentum"), ("energy", "energy"), ("area", "area")):
@@ -98,11 +98,11 @@ def test_the_table_vectors_are_units() -> None:
 
 def test_over_the_constants_is_to_standard() -> None:
     """An axis over the constants is units.to_standard; a root is its constant with its power of c."""
-    for axis in U.AXES:
+    for axis in U.SI_AXES:
         assert R.over_constants(R.Row.of(R.AXIS_NAME[axis]).vector) == to_std(axis)
     for name in U.CONSTANTS:
-        e = R.over_constants(tuple(F(x) for x in U.root(name)))
-        want = {name: F(1)} if name == "c" else {name: F(1), "c": F(U.C_POWER[name])}
+        e = R.over_constants(tuple(F(x) for x in U.root(name, U.SI_AXES)))
+        want = {name: F(1)} if name == "c" else {name: F(1), "c": F(U.SI_C_POWER[name])}
         assert e == want, (name, e)
 
 
@@ -114,7 +114,7 @@ def test_every_planck_size_is_the_product_of_planck_units() -> None:
     """The size in SI of each row is prod in_si(axis)^v_i (times eps_0^(n/2) for n amperes), and equals the product of
     CODATA's constants over the constants column."""
     for r in R.quantities():
-        mech = math.prod(si.in_si(a) ** float(x) for a, x in zip(U.AXES, r.vector))
+        mech = math.prod(si.in_si(a) ** float(x) for a, x in zip(U.SI_AXES, r.vector))
         eps = R.eps_0() ** (r.amperes / 2)
         assert math.isclose(r.size, mech * eps, rel_tol=1e-12), r.name
         e = R.over_constants(r.vector)
@@ -122,7 +122,7 @@ def test_every_planck_size_is_the_product_of_planck_units() -> None:
         assert math.isclose(r.size, direct, rel_tol=1e-12), r.name
     assert math.isclose(_row("time").size, si.in_si("T"), rel_tol=1e-15)
     for name in U.CONSTANTS:
-        want = si.value(name) * si.value("c") ** U.C_POWER[name]
+        want = si.value(name) * si.value("c") ** U.SI_C_POWER[name]
         assert math.isclose(_row(R.ROOT_NAME[name]).size, want, rel_tol=1e-12), name
     assert math.isclose(_row("action").size, si.value("hbar"), rel_tol=1e-12)
     assert math.isclose(_row("entropy").size, si.value("k_B"), rel_tol=1e-12)
@@ -132,7 +132,7 @@ def test_charge_is_a_half_vector_carrying_alpha_to_the_half() -> None:
     """Charge is half of hbar c's vector (a charge squared is an energy times a length), with alpha^(1/2): the
     elementary charge is (4 pi alpha)^(1/2) Planck charges sqrt(eps_0 hbar c), from CODATA's e, eps_0, hbar, c."""
     q = _row("charge")
-    hbar_c = tuple(F(a + b) for a, b in zip(U.over_axes(U.SI["hbar"]), U.over_axes(U.SI["c"])))
+    hbar_c = tuple(F(a + b) for a, b in zip(U.over_axes(U.SI["hbar"], U.SI_AXES), U.over_axes(U.SI["c"], U.SI_AXES)))
     assert tuple(2 * x for x in q.vector) == hbar_c
     assert any(x.denominator == 2 for x in q.vector) and q.alpha == F(1, 2) and q.amperes == 1
     assert R.over_constants(q.vector) == {"hbar": F(1, 2), "c": F(1, 2)}
@@ -284,7 +284,7 @@ def test_the_corners_are_a_tesseract_and_e8_is_built_the_same_way_one_level_up()
     import numpy as np
     from physics.math import e8
     pm = lambda n: {v for v in itertools.product((-1, 0, 1), repeat=n) if sum(map(abs, v)) == 2}
-    assert {tuple(int(x) for x in r) for r in U.lattice_roots()} == pm(4)
+    assert {tuple(int(x) for x in r) for r in U.lattice_roots(U.SI_AXES)} == pm(4)
     cls = U.shortest_classes()
     corners = {tuple(F(s, 2) for s in v) for v in itertools.product((-1, 1), repeat=4)}
     assert cls["even corners"] | cls["odd corners"] == corners and len(corners) == 16
@@ -323,7 +323,7 @@ def test_axes_roots_momentum_and_corners_are_the_tesseracts_cells_faces_edges_an
     cls = U.shortest_classes()
     assert [len(centres[k]) for k in (3, 2, 1, 0)] == [8, 24, 32, 16]
     assert double(centres[3]) == cls["axes"]
-    assert double(centres[2]) == {tuple(F(x) for x in r) for r in U.lattice_roots()}
+    assert double(centres[2]) == {tuple(F(x) for x in r) for r in U.lattice_roots(U.SI_AXES)}
     momentum = _row("momentum").vector
     assert momentum == (-1, 1, 1, 0) and momentum in double(centres[1])
     assert double(centres[1]) == {v for v in itertools.product((-1, 0, 1), repeat=4) if sum(x * x for x in v) == 3}

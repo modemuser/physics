@@ -98,7 +98,7 @@ def returns(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifted:
 
 def theta_bits() -> NDArray[np.int64]:
     """<a, theta> for every root: the level step a line with root a takes on a tick."""
-    from physics.machine.tick import _THETA_ROW  # pyright: ignore[reportPrivateUsage]
+    from physics.modem.readout import _THETA_ROW  # pyright: ignore[reportPrivateUsage]
     return np.array([int(_THETA_ROW @ np.array(r, dtype=np.int64)) for r in ROOTS], dtype=np.int64)
 
 

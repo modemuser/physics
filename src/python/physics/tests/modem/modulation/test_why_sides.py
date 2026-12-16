@@ -48,6 +48,7 @@ from functools import lru_cache
 from physics.math import kind as P
 from physics.math.e8 import ROOTS, Root
 from physics.machine import tick
+from physics.modem import readout
 from physics.modem import modulation as M
 from physics.modem.demodulation import two_pairs as TP
 from physics.modem.modulation import why_sides as WS
@@ -79,7 +80,7 @@ def test_the_day_sum_is_the_steady_carrier_and_the_alternating_sum_the_carrier_o
     """f = sum_t g_t = DAY c_1 and s_2 = sum_t (-1)^t g_t = DAY c_2, c_d = <P_d v, theta>, on every root and every sum
     of two roots: the carriers of three and five add nothing to either sum over a day."""
     for v in _vectors():
-        g = tick.bits(v)
+        g = readout.bits(v)
         f, s2 = sum(g), sum(x if t % 2 == 0 else -x for t, x in enumerate(g))
         assert f == tick.DAY * WS.amplitude(v, WS.STEADY)
         assert s2 == tick.DAY * WS.amplitude(v, WS.TWO)
@@ -171,7 +172,7 @@ def test_the_gluons_tick_two_ninths_is_the_clock_of_three() -> None:
     assert len(gl) == 6
     for a in gl:
         assert WS.lit(a) == {WS.THREE} and M.period(a) == WS.THREE
-        g = tick.bits(a)
+        g = readout.bits(a)
         assert sorted(g[:WS.THREE]) == [-1, 0, 1] and all(g[t] == g[t % WS.THREE] for t in range(tick.DAY))
         assert math.prod(TP.tick_shares(a)) == TWO_NINTHS
 
@@ -215,7 +216,7 @@ def test_the_leptons_two_ninths_is_not_the_clock_of_three() -> None:
     for a, b in HP.joined_pairs("leptons"):
         v = TP.fused(a, b)
         assert WS.lit(v) == {WS.STEADY, WS.TWO, WS.FIVE}
-        assert all(tick.bits(v)[t] == tick.bits(v)[t % (WS.TWO * WS.FIVE)] for t in range(tick.DAY))
+        assert all(readout.bits(v)[t] == readout.bits(v)[t % (WS.TWO * WS.FIVE)] for t in range(tick.DAY))
         assert WS.half_day_ticks(v) == (9, 9) and WS.half_day_products(v) == (Fraction(6, 25), Fraction(6, 25))
 
 

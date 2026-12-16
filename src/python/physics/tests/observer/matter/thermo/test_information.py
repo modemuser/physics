@@ -54,14 +54,15 @@ def test_CRY_NEW_16_config_entries_and_cascade():
         assert s.kind in ("given", "put in", "interpretation", "numerics")   # a_B, g, shell_drop: numerics since 16 Dec
         assert len(s.meaning) > 5 and len(s.used_by) >= 1
 
-    # Cascade 1: changing eps changes information.heat, screen.phase_window_bits, and joint_phase_entropy
+    # Cascade 1: changing eps changes information.heat (of the modem's phase-window bits) and joint_phase_entropy
     h_default = information.heat(2.0)
     pw_default = screen.phase_window_bits((-1, -1, -1, 0))
     v_default = information.joint_phase_entropy([0.1], Z=1)["V_eff"][0]
     with config.override(eps=2.5):
         assert abs(information.heat(2.0) - 2.5 * h_default / 1.0) < 1e-12
         pw_25 = screen.phase_window_bits((-1, -1, -1, 0))
-        assert abs(pw_25["heat_eps_units"] - 2.5 * pw_default["bits"]) < 1e-12
+        assert pw_25["bits"] == pw_default["bits"] and "eps" not in pw_25
+        assert abs(information.heat(pw_25["bits"]) - 2.5 * pw_default["bits"]) < 1e-12
         v_25 = information.joint_phase_entropy([0.1], Z=1)["V_eff"][0]
         assert abs(v_25 - 2.5 * v_default) < 1e-12
 

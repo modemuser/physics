@@ -128,7 +128,7 @@ def test_carriers_on_the_tick() -> None:
     """Run 2345: nucleon number is read along the steady line (H = -b, so b(r) = 2Y on every root); the kind-changing
     passing roots lie on the two-carrier (period 2), the 20 movers on the five-carrier (period 5)."""
     from physics.math import e8
-    from physics.machine.tick import day_vector
+    from physics.modem.day_sums import day_vector
     from physics.modem import modulation as mod
     b = day_vector()
     H = NF.nucleon_number_direction()

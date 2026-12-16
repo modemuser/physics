@@ -59,7 +59,8 @@ from physics.cache import freeze
 from physics.math.e8 import Root, act
 from physics.modem.translation import trinification as TR
 from physics.modem.modulation import two_ticks as T
-from physics.machine.tick import DAY, HOUR
+from physics.machine.tick import DAY
+from physics.math.counts import HOUR
 from physics.modem.translation import families_from_the_side as FS
 from physics.modem.translation import family_wheel as FW
 from physics.observer.particles import family_ladder as FL

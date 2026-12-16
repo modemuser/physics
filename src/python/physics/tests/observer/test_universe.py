@@ -13,7 +13,10 @@ from physics.math import e8, kind as P
 from physics.observer import spacetime
 from physics.math.e8 import Root
 from physics.modem.screen import raster as E
-from physics.machine import tick, chronon as chronons
+from physics.machine import tick
+from physics.math.e8 import turns
+from physics.modem import day_sums
+from physics.modem.screen import chronons as chronons
 from physics.modem.modulation.loop import DAY, YEAR
 from physics.modem.stack import links as L
 from physics.modem import modem as M
@@ -130,14 +133,14 @@ def test_over_a_year_every_root_rests_in_space_and_moves_along_time_by_its_day_s
     old = _all_roots_apart("t mod 4")
     old.step(60)
     for i, (a, place) in enumerate(zip(e8.ROOTS, old.places)):
-        f, sg = tick.day_sum(Root(a)), int(E.SIGMA[i])
+        f, sg = day_sums.day_sum(Root(a)), int(E.SIGMA[i])
         assert [2 * (v - a0) for v, a0 in zip(place.c, place.path[0])] == [f - 15 * sg * (-1) ** j for j in range(4)]
     w = _all_roots_apart()
     w.step(YEAR)
     out: dict[str, set] = {}
     for i, (a, place) in enumerate(zip(e8.ROOTS, w.places)):
         r = Root(a)
-        f, sg = tick.day_sum(r), int(E.SIGMA[i])
+        f, sg = day_sums.day_sum(r), int(E.SIGMA[i])
         c = [v - a0 for v, a0 in zip(place.c, place.path[0])]
         assert c == [f] * 4
         x = M.point(c)
@@ -267,7 +270,7 @@ def test_the_four_frame_windows_results_do_not_carry_to_e12s_tick() -> None:
     there is no beat (no four where all are pure space). Instead every four shows exactly 126 roots at time 0."""
     from physics.machine import tick
     from physics.modem import modem as Mo
-    w, C = tick.tick_matrix(), tick.turn_of_four()
+    w, C = tick.tick_matrix(), turns.turn_of_four()
     th, G = np.array(e8.THETA), np.array(e8.CARTAN)
     wp = [np.linalg.matrix_power(w, s + 1) for s in range(60)]
     four = lambda v, m: tuple(float(th @ G @ wp[4 * m + k] @ v) for k in range(4))

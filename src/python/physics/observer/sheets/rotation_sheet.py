@@ -1,8 +1,10 @@
 """The rotation sheet (run 2561): the units' frame on one page, and how each textbook quantity rotates from the axes
 into SI.
 
-The axes are time, length, mass and temperature (T, L, M, Theta), each of length one. The four constants with the
-powers of c that make them so are roots of D4 over them (physics.math.units):
+The sheet draws the SI's frame, where the kelvin is a base unit: the axes time, length, mass and temperature
+(T, L, M, Theta), each of length one (physics.math.units.SI_AXES; our base units count the bit in place of temperature,
+units.AXES, where k_B is the bit's axis and the four constants span D3 + Z). The four constants with the powers of c
+that make them so are roots of D4 over the SI's axes:
 
     c = L / T,   hbar / c = L M,   G / c^2 = L / M,   k_B / c^2 = M / Theta.
 
@@ -110,7 +112,7 @@ def _plane() -> tuple[tuple[float, ...], tuple[float, ...]]:
     """an orthonormal basis (a, b) of F4's Coxeter plane in which the Coxeter element turns by +1/12 of a full turn,
     with the axis L drawn straight up: a + i b = sum_k e^(i k theta) c^k e_L picks c's eigenvalue e^(-i theta)."""
     c = [[float(x) for x in r] for r in _coxeter()]
-    u = [float(x == "L") for x in U.AXES]
+    u = [float(x == "L") for x in U.SI_AXES]
     a, b, p = [0.0] * 4, [0.0] * 4, u[:]
     turn = TURN()
     for k in range(TWELVE):
@@ -139,13 +141,13 @@ class Point(NamedTuple):
 
 def points() -> list[Point]:
     cls = U.shortest_classes()
-    roots = {_f(U.root(n)): ROOT_TEX[n] for n in U.CONSTANTS}
-    out = [Point(_f(r), "root", project(r), roots.get(_f(r), "")) for r in sorted(U.lattice_roots(), reverse=True)]
+    roots = {_f(U.root(n, U.SI_AXES)): ROOT_TEX[n] for n in U.CONSTANTS}
+    out = [Point(_f(r), "root", project(r), roots.get(_f(r), "")) for r in sorted(U.lattice_roots(U.SI_AXES), reverse=True)]
     for key, kind in (("axes", "axis"), ("even corners", "even"), ("odd corners", "odd")):
         for v in sorted(cls[key], reverse=True):
             label = ""
             if kind == "axis" and sum(v) == 1:
-                label = AXIS_TEX[U.AXES[next(i for i, x in enumerate(v) if x)]]
+                label = AXIS_TEX[U.SI_AXES[next(i for i, x in enumerate(v) if x)]]
             out.append(Point(_f(v), kind, project(v), label))
     return out
 
@@ -232,7 +234,7 @@ class Row(NamedTuple):
     @property
     def size(self) -> float:
         """the Planck size in SI: the product of the Planck units to the exponents, and eps_0^(n/2) for n amperes"""
-        return math.prod(si.in_si(a) ** float(x) for a, x in zip(U.AXES, self.vector)) * eps_0() ** (self.amperes / 2)
+        return math.prod(si.in_si(a) ** float(x) for a, x in zip(U.SI_AXES, self.vector)) * eps_0() ** (self.amperes / 2)
 
     def tex_alpha(self) -> str:
         return "" if not self.alpha else rf"$\alpha$" if self.alpha == 1 else rf"$\alpha^{{{_frac(self.alpha)}}}$"
@@ -257,9 +259,9 @@ def _add(a, b) -> tuple:
 
 def quantities() -> list[Row]:
     base = lambda u: tuple(int(u == x) for x in ("M", "L", "T", "Theta")) + (0,)
-    rows = [Row(AXIS_NAME[a], "the axes", base({"T": "T", "L": "L", "M": "M", "Theta": "Theta"}[a])) for a in U.AXES]
+    rows = [Row(AXIS_NAME[a], "the axes", base({"T": "T", "L": "L", "M": "M", "Theta": "Theta"}[a])) for a in U.SI_AXES]
     for n in U.CONSTANTS:
-        root_si = _add(U.SI[n][:4], tuple(U.C_POWER[n] * x for x in U.SI["c"][:4]))
+        root_si = _add(U.SI[n][:4], tuple(U.SI_C_POWER[n] * x for x in U.SI["c"][:4]))
         rows.append(Row(ROOT_NAME[n], "the roots", _si5(root_si), note=ROOT_TEX[n]))
     d = U.SI_DERIVED
     mech = [("frequency", "Hz"), ("momentum", None), ("energy", "J"), ("action", None), ("force", "N"),
@@ -280,7 +282,7 @@ def quantities() -> list[Row]:
 
 def over_roots(v: Vec) -> tuple[Fraction, ...]:
     """v as a combination of the roots of c, hbar/c, G/c^2, k_B/c^2"""
-    inv = U._inverse(U._rows())
+    inv = U._inverse(U._rows(U.SI_AXES))
     return tuple(sum(Fraction(v[j]) * inv[j][i] for j in range(4)) for i in range(4))
 
 
@@ -288,7 +290,7 @@ def over_constants(v: Vec) -> dict[str, Fraction]:
     """v as a product of powers of c, hbar, G, k_B (units.to_standard for any vector)"""
     coeffs = dict(zip(U.CONSTANTS, over_roots(v)))
     out = {n: x for n, x in coeffs.items() if x and n != "c"}
-    cpow = coeffs["c"] + sum(x * U.C_POWER[n] for n, x in out.items())
+    cpow = coeffs["c"] + sum(x * U.SI_C_POWER[n] for n, x in out.items())
     if cpow:
         out["c"] = cpow
     return out
@@ -557,7 +559,7 @@ def render() -> str:
         r"\pagestyle{empty}\setlength{\parindent}{0pt}",
         r"\begin{document}",
         r"{\LARGE\bfseries The rotation sheet: the axes and SI}\par\medskip",
-        r"The axes are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one (twice the centres of "
+        r"In the SI's frame (our base unit is the bit), the axes are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one (twice the centres of "
         r"the tesseract's eight cubic cells). The constants, "
         r"with the powers of $c$ that make them so, are roots of $D_4$ over them: "
         r"$c=L/T$, $\hbar/c=LM$, $G/c^2=L/M$, $k_B/c^2=M/\Theta$ (determinant 2, Gram determinant 4).\par\smallskip",
@@ -565,7 +567,7 @@ def render() -> str:
         figure(),
         r"\end{minipage}\hfill",
         r"\begin{minipage}[c]{0.42\textwidth}\small",
-        r"\textcolor{%s}{$\bullet$}~" % COLOUR["root"] + f"the {len(U.lattice_roots())} roots of " + r"$D_4$, the vertices of a 24-cell\\",
+        r"\textcolor{%s}{$\bullet$}~" % COLOUR["root"] + f"the {len(U.lattice_roots(U.SI_AXES))} roots of " + r"$D_4$, the vertices of a 24-cell\\",
         r"\textcolor{%s}{$\bullet$}~the 8 axes $\pm T,\pm L,\pm M,\pm\Theta$\\" % COLOUR["axis"],
         r"\textcolor{%s}{$\bullet$}~8 corners $\frac12(\pm1,\pm1,\pm1,\pm1)$, an even number of minus signs\\"
         % COLOUR["even"],

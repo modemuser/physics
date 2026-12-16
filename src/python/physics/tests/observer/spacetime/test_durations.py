@@ -9,6 +9,8 @@ from physics.math import e8
 from physics.math.e8 import Root
 from physics.modem.screen import raster as E
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.math import counts
 from physics.modem import modulation
 from physics.modem.demodulation import durations as D
 
@@ -20,7 +22,7 @@ def test_the_observers_durations_come_from_the_day_and_the_links() -> None:
     from physics.observer.spacetime import durations as ST
     assert D.LINKS == 4 and D.FOUR == 4 and D.STEP == 1
     assert (D.SHARED, D.PERIOD, D.LINK_SHARE) == (2, 120, 30)
-    assert D.PERIOD == tick.YEAR and D.LINK_SHARE == tick.DAY
+    assert D.PERIOD == counts.YEAR and D.LINK_SHARE == tick.DAY
     assert (ST.shared(30, "t mod 4"), ST.period(30, "t mod 4"), ST.link_share(30, "t mod 4")) == (2, 60, 15)
     assert D.MACHINE == {"tick": 1, "hour": 10, "day": 30, "year": 120}
 
@@ -52,7 +54,7 @@ def test_only_the_period_lets_the_hours_clocks_cancel_on_the_links() -> None:
     year) only the steady part does: the clocks of two, three and five add to nothing on every link (time only). Under
     't mod 4', over its period of 60, the clock of two stayed (direction in space)."""
     every = {1: True, 2: True, 3: True, 5: True}
-    for w in (D.STEP, D.FOUR, tick.HOUR, tick.DAY):
+    for w in (D.STEP, D.FOUR, counts.HOUR, tick.DAY):
         assert D.clocks_seen(w) == every
     steady = {1: True, 2: False, 3: False, 5: False}
     assert D.clocks_seen(D.PERIOD) == D.clocks_seen(D.PERIOD, start=11) == steady
@@ -65,7 +67,7 @@ def test_over_a_period_time_is_the_steady_clock_and_direction_the_clock_of_two()
     -15 (sigma / 2) (-1)^j (direction in space): c_j = 15 (f / 30 - (sigma / 2) (-1)^j), for all 240 roots."""
     for i, a in enumerate(e8.ROOTS):
         r = Root(a)
-        f, sg = Fraction(tick.day_sum(r)), Fraction(int(E.SIGMA[i]))
+        f, sg = Fraction(day_sums.day_sum(r)), Fraction(int(E.SIGMA[i]))
         assert D.per_link(r, D.PERIOD) == (f,) * 4
         want = tuple(15 * (f / tick.DAY - sg / 2 * (-1) ** j) for j in range(4))
         assert D.per_link(r, 60, order="t mod 4") == want
@@ -86,7 +88,7 @@ def test_a_window_moves_a_root_by_one_integer_map_and_a_year_reads_only_the_day_
             assert tuple(int(x) for x in M @ np.array(a)) == D.per_link(Root(a), window, **kw) == D.fold(Root(a), window, **kw)
     M = D.link_map(D.PERIOD)
     assert np.linalg.matrix_rank(M) == 1 and all((M[j] == M[0]).all() for j in range(4))
-    assert all(int(M[0] @ np.array(a)) == tick.day_sum(Root(a)) for a in e8.ROOTS)
+    assert all(int(M[0] @ np.array(a)) == day_sums.day_sum(Root(a)) for a in e8.ROOTS)
     assert np.linalg.matrix_rank(D.link_map(60, order="t mod 4")) == 2
 
 

@@ -7,7 +7,7 @@
    asserts the miss. It turns green, and its mark goes, when the target is reached.**
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
-The chapter. The day's bits g_t = <w^t a, theta> (machine.tick.bits) give a root two pairs of whole counts:
+The chapter. The day's bits g_t = <w^t a, theta> (modem.readout.bits) give a root two pairs of whole counts:
 
   the ticks   (E, Q): E empty ticks (g_t = 0), Q ticks with a bit; alpha = E/30, omega = Q/30, u = omega - alpha.
               The owner's definition: alpha the share of empty ticks, omega of ticks with a bit, alpha + omega = 1.
@@ -44,6 +44,7 @@ from physics.math import kind as P
 from physics.math.e8 import ROOTS, Root
 from physics.modem.screen import reflect
 from physics.machine import tick
+from physics.modem import readout
 from physics.modem import projection as J
 from physics.modem.demodulation import two_pairs as TP
 from physics.tests.targets import run_module
@@ -60,7 +61,7 @@ def test_the_tick_pair_census() -> None:
     assert c == {(0, 30): 2, (10, 20): 6, (14, 16): 60, (15, 15): 52, (16, 14): 60, (18, 12): 50, (24, 6): 10}
     for a in ROOTS:
         E, Q = TP.ticks(a)
-        assert TP.ticks(a) == tick.counts(a) and TP.tick_shares(a) == (Fraction(E, tick.DAY), Fraction(Q, tick.DAY))
+        assert TP.ticks(a) == readout.counts(a) and TP.tick_shares(a) == (Fraction(E, tick.DAY), Fraction(Q, tick.DAY))
 
 
 def test_the_side_pair_census() -> None:
@@ -108,7 +109,7 @@ def test_the_sides_sum_is_the_ticks_with_a_bit_plus_the_surplus() -> None:
     for a in ROOTS:
         ev, od = TP.sides(a)
         E, Q = TP.ticks(a)
-        n2 = sum(1 for g in tick.bits(a) if abs(g) == 2)
+        n2 = sum(1 for g in readout.bits(a) if abs(g) == 2)
         assert ev + od == Q + TP.surplus(a) == Q + 3 * n2
         assert n2 == (1 if P.particle(a).name in ("Q", "Qbar") else 0)
 
@@ -234,12 +235,12 @@ def test_the_composite_views_read_the_summed_sides() -> None:
 
 def test_the_paper_and_the_number_tests_name_their_pair() -> None:
     """The tests behind the papers' sentences: test_paper's share product 2/9 on six roots reads the ticks
-    (tick.counts); test_first_numbers' u = 1/3 at eta = (ln 2)/2 and test_series_overview's holon fractions read the
+    (readout.counts); test_first_numbers' u = 1/3 at eta = (ln 2)/2 and test_series_overview's holon fractions read the
     sides (reflect.sides). Both sets of u hold the 1/3, on different roots (test above)."""
     import inspect
     from physics.tests import test_paper
     from physics.tests.math.e8 import test_first_numbers, test_series_overview
-    assert "tick.counts" in inspect.getsource(test_paper.test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508)
+    assert "readout.counts" in inspect.getsource(test_paper.test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508)
     assert "reflect.sides" in inspect.getsource(test_first_numbers.test_the_transcendentals_enter_at_the_projection)
     assert "reflect.sides" in inspect.getsource(test_series_overview.test_the_holon_counts_whole_numbers_and_fractions)
     assert sum(1 for a in ROOTS if math.prod(TP.tick_shares(a)) == Fraction(2, 9)) == 6

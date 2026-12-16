@@ -14,6 +14,8 @@ from collections import Counter
 from fractions import Fraction
 
 from physics.machine import tick
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.math.e8 import ROOTS, THETA, Root, inner
 from physics.modem.screen.places import Places
 from physics.modem.stack import size_two as Z
@@ -35,17 +37,18 @@ def _names(roots) -> str:
                           "roots are ternary all day. E8 forces it: no lattice read-out is ternary (probe b)")
 def test_a_chronons_tick_carries_at_most_one_bit() -> None:
     """Target (Tom's ternary chronon): for every root alpha and tick t, g_t(alpha) = <w^t alpha, theta> is in {-1, 0, 1}."""
-    bad = [(tuple(r), t, g) for r in ROOTS for t, g in enumerate(tick.bits(r)) if abs(g) > 1]
+    bad = [(tuple(r), t, g) for r in ROOTS for t, g in enumerate(readout.bits(r)) if abs(g) > 1]
     assert not bad, f"{len(bad)} pairs with |g| = 2, e.g. {bad[:2]}"
 
 
 @expected_failure(lambda: f"a lone chronon of the 60 ({_names(_SIXTY)}) moves 2 links on its size-two tick under the "
                           "package's rule c -> c + g n_j (Tom's 'follow the bits'); the 180 others never more than 1")
 def test_one_link_a_step_for_every_lone_chronon() -> None:
-    """Target: no chronon's place, alone at its place, moves more than one link in one tick on E12's four links."""
+    """Target: no chronon's place, alone at its place, moves more than one link in one tick on E12's four links, with the
+    bit read whole (v = g)."""
     bad = []
     for r in ROOTS:
-        P = Places()
+        P = Places(reading="whole")
         pid = P.add([r])
         P.step(tick.DAY)
         path = P.places[pid].path
@@ -60,9 +63,9 @@ def test_one_link_a_step_on_the_line_over_any_two_ticks_or_more() -> None:
     """Target, the light-cone form on one line (probe e, i): over any k >= 2 consecutive ticks the summed bit, the move
     along the stack's level, is at most k: |g_t + ... + g_(t+k-1)| <= k for all 240 roots. Only the single size-two
     tick exceeds one unit, by exactly one."""
-    assert max(Z.line_excess(r) for r in ROOTS) == 0
-    assert {Z.line_excess(r, 1) for r in _SIXTY} == {1}
-    assert max(Z.line_excess(r, 1) for r in ROOTS if r not in _SIXTY) == 0
+    assert max(Z.line_excess(r, reading="whole") for r in ROOTS) == 0
+    assert {Z.line_excess(r, 1, reading="whole") for r in _SIXTY} == {1}
+    assert max(Z.line_excess(r, 1, reading="whole") for r in ROOTS if r not in _SIXTY) == 0
 
 
 @expected_failure(lambda: "on E12's four links consecutive ticks lie on different links, so the stencil -s, 2s, -s "
@@ -71,13 +74,13 @@ def test_one_link_a_step_on_the_line_over_any_two_ticks_or_more() -> None:
 def test_one_link_a_step_on_the_links_over_any_two_ticks_or_more() -> None:
     """Target, the light-cone form on the links (probe e, i): no lone chronon's place is more than k links (sum_j |dc_j|)
     from where it was k ticks earlier, k >= 2, under the default link order."""
-    assert max(Z.link_excess(r, 2) for r in _SIXTY) <= 0
+    assert max(Z.link_excess(r, 2, reading="whole") for r in _SIXTY) <= 0
 
 
 def test_one_link_a_step_on_the_links_over_four_ticks_or_more() -> None:
     """From four ticks on every lone chronon keeps within k links of where it was k ticks earlier (all 240 roots)."""
-    assert max(Z.link_excess(r, 4) for r in ROOTS) <= 0
-    assert max(Z.link_excess(r, 1) for r in ROOTS if r not in _SIXTY) <= 0
+    assert max(Z.link_excess(r, 4, reading="whole") for r in ROOTS) <= 0
+    assert max(Z.link_excess(r, 1, reading="whole") for r in ROOTS if r not in _SIXTY) <= 0
 
 
 def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
@@ -89,13 +92,13 @@ def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
     for label in ("electron", "positron", "neutrino", "antineutrino"):
         for slot in range(len(S.all_slots())):
             rs = D.body_roots(label, slot)
-            worst = max(worst, max(abs(sum(tick.bits(r)[t] for r in rs)) for t in range(tick.DAY)))
+            worst = max(worst, max(abs(sum(readout.bits(r)[t] for r in rs)) for t in range(tick.DAY)))
     for k in S.all_slots():
         for nucleon in "pn":
             for sign in (1, -1):
                 for tr in S.quark_triples(k, nucleon):
                     rs = [Root(tuple(sign * x for x in r)) for r in tr]
-                    bs = [tick.bits(r) for r in rs]
+                    bs = [readout.bits(r) for r in rs]
                     worst = max(worst, max(abs(sum(b[t] for b in bs)) for t in range(tick.DAY)))
                     at_theta += sum(1 for b in bs for x in b if abs(x) == 2)
     assert worst == 1 and at_theta > 0
@@ -107,7 +110,7 @@ def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
 def test_every_hadron_the_dictionary_names_moves_one_link_a_step() -> None:
     """Target: every hadron the dictionary names (HADRONS), sent as its label's roots, moves at most one link a tick."""
     for h in D.HADRONS:
-        bs = [tick.bits(r) for r in h.roots()]
+        bs = [readout.bits(r) for r in h.roots()]
         assert max(abs(sum(b[t] for b in bs)) for t in range(tick.DAY)) <= 1, h.name
 
 
@@ -119,7 +122,7 @@ def test_the_sixty_are_the_quark_doublets() -> None:
     assert len(Z.size_two()) == 60 and len(_SIXTY) == 60
     by = {D.name(r): set() for r in _SIXTY}
     for r, t, g in Z.size_two():
-        by[D.name(r)].add((g, tick.day_sum(r), tick.counts(r)))
+        by[D.name(r)].add((g, day_sums.day_sum(r), readout.counts(r)))
     assert by == {"Q": {(-2, -1, (14, 16))}, "Qbar": {(2, 1, (14, 16))}}
     w = tick.tick_matrix()
     for r, t, g in Z.size_two():
@@ -141,11 +144,11 @@ def test_on_the_links_the_jiggle_is_space_like() -> None:
     """Probe e on E12: the three ticks of the stencil lie on three different links (default order), so the jiggle is the
     displacement u = -s n_a + 2s n_b - s n_c: no own time (sum u = 0), <u, u> = 6, space-like, 4 links in 3 ticks."""
     for r in _SIXTY:
-        g = tick.bits(r)
+        g = readout.bits(r)
         (t,) = [s for s, x in enumerate(g) if abs(x) == 2]
         for year_day in range(4):
             T = t + tick.DAY * year_day
-            path = Z.link_path(r, T + 3)
+            path = Z.link_path(r, T + 3, reading="whole")
             u = tuple(a - b for a, b in zip(path[T + 2], path[T - 1])) if T >= 1 else None
             if u is None:
                 continue
@@ -160,7 +163,7 @@ def test_the_mirror_level_moves_at_most_one_in_halves() -> None:
     steps = Counter(x for r in ROOTS for x in Z.mirror_level_steps(r))
     assert set(steps) == {Fraction(k, 2) for k in (-2, -1, 0, 1, 2)}
     for r in ROOTS:
-        g = tick.bits(r)
+        g = readout.bits(r)
         assert Z.mirror_level_steps(r) == tuple(Fraction(-(g[t] + g[(t + 1) % tick.DAY]), 2) for t in range(tick.DAY))
     from physics.modem.stack import e12_tick
     assert not e12_tick.G_MODEM[8:, 8:].any()
@@ -189,16 +192,16 @@ def test_the_shares_add_to_one_with_a_tick_a_tick() -> None:
     the size-two tick as two bits would give the 60 E + sum |g| = 31 a day (alpha + omega = 31/30); clipping it to one
     would break the day sum f = <alpha, b> on exactly the 60 (f would be 0, not +-1) and move the mean square of the
     bit from 1/2 to 19/40."""
-    b = tick.day_vector()
+    b = day_sums.day_vector()
     for r in ROOTS:
-        e, q = tick.counts(r)
-        g = tick.bits(r)
+        e, q = readout.counts(r)
+        g = readout.bits(r)
         assert e + q == tick.DAY and sum(g) == inner(r, b)
         assert (e + sum(abs(x) for x in g) == 31) == (r in _SIXTY)
         clipped = sum(max(-1, min(1, x)) for x in g)
         assert (clipped != sum(g)) == (r in _SIXTY)
-    assert tick.mean_square_bit() == Fraction(1, 2)
-    clipped_sq = sum(min(1, x * x) for r in ROOTS for x in tick.bits(r))
+    assert readout.mean_square_bit() == Fraction(1, 2)
+    clipped_sq = sum(min(1, x * x) for r in ROOTS for x in readout.bits(r))
     assert Fraction(clipped_sq, len(ROOTS) * tick.DAY) == Fraction(19, 40)
 
 

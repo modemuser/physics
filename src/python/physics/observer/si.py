@@ -1,6 +1,7 @@
 """The axes read in the standard view: CODATA's values and the named units (runs 2547, 2548).
 
-The pure part, the four axes, the constants as D4's roots, triality, the derived units and the exact definitions,
+The pure part, the four axes (time, length, mass, the bit), the constants over them, the SI's frame with its D4 and
+triality, the derived units and the exact definitions,
 is physics.math.units (the math side, which every side may read); everything of it is importable from here too. What is
 here reads CODATA: the constants' values (hbar = h / TURN from the exact h, TURN = 2 pi the shared full turn), the axes in SI (the Planck units), and
 the named units the textbooks use (eV to TeV, Hartree, Rydberg, cm^-1, fm, angstrom, Bohr radius, u, m_e, the Julian
@@ -9,12 +10,14 @@ enters through here; the tests rotate machine quantities into SI here.
 """
 from __future__ import annotations
 
+import math
 from functools import lru_cache
 from math import prod
 
 from physics.math import alphabet
 from physics.data import codata
 from physics.math.units import *  # noqa: F401,F403  (the pure part, importable from here)
+
 from physics.math.units import (_JOULE, _LENGTH, _MASS, _TIME, _apply, _det, _in_span, _inverse, _mul, _rows, AU_M,
                                 CODATA_NAME, JULIAN_YEAR_S, PREFIX, mpc_m, parsec_m, to_standard)  # noqa: F401
 
@@ -28,12 +31,14 @@ def value(name: str) -> float:
 
 
 def in_si(axis: str) -> float:
-    """the axis's size in SI units, from CODATA's constants"""
-    return prod(value(n) ** float(x) for n, x in to_standard(axis).items())
+    """the axis's size in SI units, from CODATA's constants; the bit is k_B ln 2 J/K (k_B itself is a nat), the SI's
+    kelvin axis ("Theta") the Planck temperature"""
+    size = prod(value(n) ** float(x) for n, x in to_standard(axis).items())
+    return size * math.log(2.0) if axis == "bit" else size
 
 
 # ---------------------------------------------------------------- named units
-# The units the textbooks use, each a value in SI and a vector over the axes (T, L, M, Theta). Every value is built
+# The units the textbooks use, each a value in SI and a vector over the axes (T, L, M, bit). Every value is built
 # from CODATA (physics.data.codata) and the SI's exact defining constants; a decimal prefix or the day's 86 400 s is a
 # definition, not a measurement. Every unit of the package enters through here.
 
@@ -46,7 +51,7 @@ def tick_seconds() -> float:
 
 
 def named_units() -> dict[str, tuple[float, tuple[int, int, int, int]]]:
-    """{unit: (value in SI, vector over the axes (T, L, M, Theta))}.
+    """{unit: (value in SI, vector over the axes (T, L, M, bit))}.
 
     Energies (over the joule's axes): J; eV = e x 1 V with e the elementary charge (exact in SI; e enters the axes
     through alpha, SI_DEFINING["e"]), and keV, MeV, GeV, TeV; E_h the Hartree energy; Ry the Rydberg energy (h c R_inf);

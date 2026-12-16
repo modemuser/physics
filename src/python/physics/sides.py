@@ -57,7 +57,7 @@ ALLOWED: dict[str, set[str]] = {
 }
 
 DEBTS: dict[tuple[str, str], str] = {
-    ("physics.math.e8", "physics.machine.tick"): "Root.bits: a root reads its own day",
+    ("physics.math.e8", "physics.modem.readout"): "Root.bits: a root reads its own day (the modem's read-out)",
     ("physics.math.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
     ("physics.math.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
     ("physics.math.kind", "physics.observer.dictionary"): "Particle.name and particles.of: the application modules "

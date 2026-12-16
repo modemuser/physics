@@ -303,7 +303,7 @@ def test_the_chronons_found_meeting_fuses_by_the_bracket_and_runs_back() -> None
     takes a + b, the other ends ('fuse'); the total root is kept, and a step back gives both again."""
     from physics import config
     from physics.bus import MeetFrame
-    from physics.machine import chronon as W
+    from physics.modem.screen import chronons as W
     from physics.modem.screen import chronon_meetings as WM
     with config.override(meeting_rules='found'):
         a = next(r for r in e8.ROOTS if any(Root(r) @ Root(s) == -1 for s in e8.ROOTS))

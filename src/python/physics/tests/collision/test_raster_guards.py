@@ -22,7 +22,7 @@ tests pin that, so a change to the raster that breaks it is caught:
 Already guarded elsewhere, not repeated here: annihilation to light and back, an electron and a late positron fusing
 and splitting again back to t = 0, hydrogen fusing at the first tick or leaving (tests/modem/screen/test_raster.py); the
 chronons' total root, charge and colour at every meeting, its ledger of chronons, baryon and lepton number
-(tests/machine/test_conservation.py, machine.chronon); hadrons built one quark per colour with their charges
+(tests/machine/test_conservation.py, modem.screen.chronons); hadrons built one quark per colour with their charges
 (tests/math/kind/test_particles.py, tests/laws/test_established.py H_115, H_116).
 
 The target of the machine running both ways, test_target_every_fusion_on_the_raster_wakes_whole, was an expected failure

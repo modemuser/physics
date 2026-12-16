@@ -16,6 +16,7 @@ The targets, each a test:
     python tools/test_visuals.py      (or pytest tools/test_visuals.py)
 """
 from __future__ import annotations
+from physics.modem import day_sums
 
 import json
 import pathlib
@@ -138,10 +139,12 @@ def test_every_piece_loads_from_the_static_site() -> None:
 
 def test_the_tick_is_not_the_coxeter_element() -> None:
     """The drawing's eight rings of thirty are E8's Coxeter element's orbits; the tick w is another element of order
-    thirty, with its own 23 rings (tick.rings()). The visible text names the tick's 23 rings and never gives the tick
+    thirty, with its own 23 rings (orbits(tick_matrix())). The visible text names the tick's 23 rings and never gives the tick
     eight rings."""
     from physics.machine import tick as T
-    n = len(T.rings())
+    from physics.math.e8 import orbits
+    from physics.modem import day_sums
+    n = len(orbits(T.tick_matrix()))
     scene = (_site() / "visuals" / "tick" / "scene.html").read_text(encoding="utf-8")
     vis = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", scene, flags=re.S)
     vis = re.sub(r"<[^>]+>", ". ", vis)
@@ -186,8 +189,8 @@ def test_counts_equal_todays_package() -> None:
         cox = orbits(word(range(1, 9)))      # E8's own Coxeter element: the eight rings of thirty in its plane
         assert sorted(radii.values()) == sorted(len(o) for o in cox) == [30] * 8, f"{key}: rings {radii}"
     t = _scene_data("tick")
-    assert tuple(t["b"]) == T.day_vector(), "the day vector"
-    assert sorted(r["length"] for r in t["rings"]) == sorted(len(r) for r in T.rings()), "the tick's 23 rings"
+    assert tuple(t["b"]) == day_sums.day_vector(), "the day vector"
+    assert sorted(r["length"] for r in t["rings"]) == sorted(len(r) for r in orbits(T.tick_matrix())), "the tick's 23 rings"
     n = _scene_data("nuclear-chart")
     chart = set(zip(n["cols"]["z"], n["cols"]["n"]))
     assert n["meta"]["count"] == len(chart) == len(iaea.ground_states()), "the nuclear chart's nuclides"

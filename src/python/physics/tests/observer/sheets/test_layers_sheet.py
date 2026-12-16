@@ -16,6 +16,7 @@ from physics.math.alphabet import ALEPH, BETH, DALETH, GIMEL, side_shares
 from physics.math.e8 import Root
 from physics.modem.screen import reflect
 from physics.machine import tick
+from physics.modem import day_sums
 from physics.modem.demodulation import durations
 from physics.modem.projection import lens
 from physics.modem import modulation, projection
@@ -47,7 +48,7 @@ def test_alphabet_through_the_six_layers() -> None:
         ev, od = reflect.sides(a)
         B = ev + od
         se, so = side_shares(ev, od)
-        f, s2 = tick.day_sum(a), tick.alternating_sum(a)
+        f, s2 = day_sums.day_sum(a), day_sums.alternating_sum(a)
         assert so == Fraction(15 * B - f * s2, 30 * B)
         assert se == Fraction(15 * B + f * s2, 30 * B)
         assert so + se == 1
@@ -216,7 +217,7 @@ def test_rates_and_couplings_through_the_six_layers() -> None:
     wa_r = e8.act(tick.tick_matrix(), a_r)
     med = storeys.pair_mediant_shares(a_r, wa_r)
     assert med["u"] == 0 and med["B"] == sum(reflect.sides(a_r)) * 2
-    assert all(15 * sum(reflect.sides(r)) >= abs(tick.day_sum(r) * tick.alternating_sum(r)) for r in ROOTS)
+    assert all(15 * sum(reflect.sides(r)) >= abs(day_sums.day_sum(r) * day_sums.alternating_sum(r)) for r in ROOTS)
     assert abs(lens.light_mass(1.0, Fraction(1))) == 0.0
 
 

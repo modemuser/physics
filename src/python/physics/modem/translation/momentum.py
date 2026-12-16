@@ -23,6 +23,7 @@ from physics.modem.demodulation import durations as D
 from physics.modem.stack import links as L
 from physics.modem import modulation as Mo
 from physics.math.counts import RANK
+from physics.modem import day_sums
 
 ETA = np.eye(4, dtype=np.int64) - np.ones((4, 4), dtype=np.int64)
 
@@ -37,6 +38,7 @@ def move_in(root: Sequence[int], seq: Sequence[int], window: int) -> np.ndarray:
     """The move under an explicit link sequence (tick t on link seq[t mod len(seq)]), for orders not in modem.stack.links."""
     from physics.math import e8
     from physics.machine import tick
+    from physics.modem import day_sums
     w = np.array(tick.tick_matrix(), dtype=np.int64)
     row = np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64)
     v, c = w @ np.array(root, dtype=np.int64), np.zeros(4, dtype=np.int64)
@@ -171,7 +173,7 @@ def wave_velocity(root):
     from physics.machine import tick
     b = Mo.brightness(root)
     E = b[1] + 15 * b[2] + 10 * b[3] + 6 * b[5]
-    return Fraction(tick.day_sum(root) * tick.alternating_sum(root)) / (15 * E)
+    return Fraction(day_sums.day_sum(root) * day_sums.alternating_sum(root)) / (15 * E)
 
 
 def screen_speed(c) -> float:

@@ -13,6 +13,7 @@ from physics.cache import disk_cache, freeze
 from physics.observer.atoms.field import hartree_fock as HF
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.modem import day_sums
 from physics.modem.projection import lens
 from physics.modem import projection as J
 from physics.observer.molecules import hydrogen as HM, water as W
@@ -28,8 +29,8 @@ def water_waves_and_projection(n_mol: int = 1) -> dict[str, Any]:
     k0 = S.all_slots()[0]
     p_r, n_r, e_r = S.proton(k0), S.neutron(k0), S.electron(k0)
     z_tot, n_tot, e_tot = 10 * n_mol, 8 * n_mol, 10 * n_mol
-    f = z_tot * tick.day_sum(p_r) + n_tot * tick.day_sum(n_r) + e_tot * tick.day_sum(e_r)
-    s2 = z_tot * tick.alternating_sum(p_r) + n_tot * tick.alternating_sum(n_r) + e_tot * tick.alternating_sum(e_r)
+    f = z_tot * day_sums.day_sum(p_r) + n_tot * day_sums.day_sum(n_r) + e_tot * day_sums.day_sum(e_r)
+    s2 = z_tot * day_sums.alternating_sum(p_r) + n_tot * day_sums.alternating_sum(n_r) + e_tot * day_sums.alternating_sum(e_r)
     q = Fraction(-f, 6) + Fraction(s2, tick.DAY)
 
     ev = z_tot * F.sides(p_r)[0] + n_tot * F.sides(n_r)[0] + e_tot * F.sides(e_r)[0]

@@ -41,6 +41,8 @@ from physics.data import nist as AM  # noqa: E402
 from physics.math.e8 import first_numbers as FN, lattice, series as ES  # noqa: E402
 from physics.modem.screen import reflect
 from physics.machine import tick  # noqa: E402
+from physics.modem import day_sums
+from physics.modem import readout
 from physics.modem.projection import lens
 from physics.modem.stack import links as L
 from physics.modem import modem as MM, modulation as Mo, projection as P
@@ -126,9 +128,9 @@ def test_a_package_recomputation(site_dir: str) -> None:
         ring_counts[entry["ring"]] = ring_counts.get(entry["ring"], 0) + 1
         w_rt = tuple(int(v) for v in (w_mat @ np.array(rt, dtype=np.int64)))
         assert entry["next"] == idx_by_root[w_rt]
-        assert tuple(entry["bits"]) == tick.bits(rt)
-        ev, od = tick.counts(rt)
-        assert entry["E"] == ev and entry["Q"] == od and entry["f"] == tick.day_sum(rt)
+        assert tuple(entry["bits"]) == readout.bits(rt)
+        ev, od = readout.counts(rt)
+        assert entry["E"] == ev and entry["Q"] == od and entry["f"] == day_sums.day_sum(rt)
         pt = particles.particle(rt)
         assert entry["name"] == pt.name and entry["charge"] == str(pt.charge)
     assert ring_counts == {i: 30 for i in range(8)}
@@ -140,11 +142,11 @@ def test_a_package_recomputation(site_dir: str) -> None:
     theta_row = np.array(e8.THETA, dtype=float) @ e8.CARTAN.astype(float)
     for item in tw["roots"]:
         rt = tuple(item["root"])
-        g_exp = tick.bits(rt)
+        g_exp = readout.bits(rt)
         assert tuple(item["bits"]) == g_exp
         assert item["period"] == Mo.period(rt)
-        assert item["f"] == tick.day_sum(rt)
-        assert item["s2"] == tick.alternating_sum(rt)
+        assert item["f"] == day_sums.day_sum(rt)
+        assert item["s2"] == day_sums.alternating_sum(rt)
         br_exp = Mo.brightness(rt)
         assert sum(br_exp.values()) == 2
         for d in Mo.CARRIERS:
@@ -365,7 +367,7 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
         assert (c["m2"], c["m3"], c["m5"]) == (t % 2, t % 3, t % 5)
     for item in bk["roots"]:
         rt = tuple(item["root"])
-        assert tuple(item["bits"]) == tick.bits(rt)
+        assert tuple(item["bits"]) == readout.bits(rt)
         br_exp = Mo.brightness(rt)
         for d in Mo.CARRIERS:
             got_b = item["brightness"][str(d)]

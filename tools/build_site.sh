@@ -16,6 +16,7 @@
 #   scripts/webbook.py       site/note.html, letter.html, article.html, article-illustrated.html (the article with the
 #                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
 #                            (needs pandoc)
+#   visuals/modem/build.py   site/visuals/modem.html (the modem page: machine, modem, spacetime; data from the package)
 #   tools/build_visuals.py   site/visuals/ (the slideshow of moving pieces from visuals/, after the pages)
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
@@ -91,6 +92,9 @@ fi
 cp -f README.md "$SITE/"
 cp -f paper/figures/*.svg "$SITE/paper/figures/"
 # The holodeck is parked (16 Dec): its source stays in holodeck/, it is not built and not on the menu.
+if [ -f visuals/modem/build.py ]; then   # before build_visuals.py, which links site/visuals/modem.html when it exists
+  "$PYTHON" visuals/modem/build.py --site "$SITE"
+fi
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
 # listing (paper/Counts-and-Reflections-*.pdf, paper/index.html), which CI's job papers makes.

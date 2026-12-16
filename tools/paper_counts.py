@@ -48,6 +48,22 @@ def group_macro_name(group: str) -> str:
     return name
 
 
+def count_tests() -> tuple[int, int]:
+    """The package's tests: module-level functions named test_* in physics/tests/**/test_*.py, and the modules that
+    hold at least one."""
+    import ast
+
+    tests = modules = 0
+    for f in sorted((SRC_PYTHON / "physics" / "tests").rglob("test_*.py")):
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        n = sum(1 for x in tree.body
+                if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef)) and x.name.startswith("test_"))
+        if n:
+            tests += n
+            modules += 1
+    return tests, modules
+
+
 def compute_counts() -> dict[str, str]:
     """Compute all paper count macros from the physics package."""
     from physics import config
@@ -64,7 +80,11 @@ def compute_counts() -> dict[str, str]:
         "nTargetsSingle": str(single),
         "nTargetsDataSets": str(sets),
         "nTargetsDataSetsWord": english_word(sets),
+        "nTargetModules": str(len(phys)),
     }
+    n_tests, n_modules = count_tests()
+    out["nTestsTotal"] = str(n_tests)
+    out["nTestModules"] = str(n_modules)
 
     for group, modules in LETTER_GROUPS.items():
         macro = group_macro_name(group)
@@ -93,6 +113,7 @@ def compute_counts() -> dict[str, str]:
         "nPriceAlgebraicWord": english_word(price["algebraic"], zero="none"),
         "nPriceModem": str(price["modem"]),
         "nPriceSwitch": str(price["switch"]),
+        "nPriceSwitchWord": english_word(price["switch"]),
         "nPriceMeasured": str(price["measured"]),
         "nPriceMeasuredWord": english_word(price["measured"]),
     }

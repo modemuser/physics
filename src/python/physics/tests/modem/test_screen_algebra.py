@@ -29,7 +29,6 @@ def test_one_holon_spans_every_point() -> None:
     assert all(x.denominator == 1 for row in inv for x in row)
 
 
-@expected_failure("the depth is computed on the lattice (modem.screen_depth), not yet as an automorphism of the algebra")
 def test_the_depth_is_a_grading_of_the_algebra() -> None:
     """Kac, Infinite-dimensional Lie algebras (3rd ed.) ch. 8: an inner automorphism of order 5 of e8 with fixed algebra
     su(5) + su(5); its eigenspaces on the 248 have dimensions 48 (depth 0: 40 roots and the 8 Cartan directions) and 50 at
@@ -41,8 +40,6 @@ def test_the_depth_is_a_grading_of_the_algebra() -> None:
     assert sa.grading_agrees_with_screen_depth()
 
 
-@expected_failure("the weights of E9's basic module and their multiplicities are not computed point by point; "
-                  "e8.bracket.level_one_dimensions gives only the total of each grade")
 def test_the_screen_points_are_the_basic_modules_weights() -> None:
     """Frenkel and Kac, Invent. Math. 62 (1980) 23; Kac ch. 12: the weights of affine E8's basic module are Lambda_0 +
     lambda - (n + |lambda|^2/2) delta for every lambda in E8's lattice, the multiplicity at n steps below the top p_8(n) =
@@ -51,12 +48,73 @@ def test_the_screen_points_are_the_basic_modules_weights() -> None:
     assert [sa.weight_multiplicity_below_top(n) for n in range(6)] == [1, 8, 44, 192, 726, 2464]
 
 
-@expected_failure("the layered screen is not yet read off the algebra's module")
 def test_the_layered_screen_is_the_modules_shadow() -> None:
     """The layered Penrose screen of CRY-NEW-525 (de Bruijn's pentagrid set, point for point) equals the cut-and-project
     shadow of the basic module's weights at one grade, each point's depth its weight's class in A4*/A4, inside a disc of
     radius 6 on the screen."""
     assert _sa().screen_from_module_equals_layered_screen(radius=6)
+
+
+# ------------------------------------------------------------------------------------- added by run 2756 (CRY-NEW-551)
+def test_the_grading_is_an_automorphism_of_order_five() -> None:
+    """Kac ch. 8: theta = exp(2 pi i ad h) keeps the bracket: on every nonzero structure constant [b_i, b_j] -> b_k the
+    grades add mod 5; its fixed roots are two orthogonal A4 of 20 roots each, E8's roots in V_5 and in V_4."""
+    sa = _sa()
+    assert sa.is_automorphism()
+    assert sa.fixed_components() == [20, 20]
+    assert sa.fixed_roots_are_the_ticks_split()
+
+
+def test_the_grading_is_forced_up_to_the_galois_relabelling() -> None:
+    """The torus elements of order 5 fixing the split's roots are (A4 + A4')*/E8 = Z/5 (index 5); the non-trivial ones
+    grade the roots by c . depth, c in (Z/5)*: the chronon's shadow is c = 1."""
+    sa = _sa()
+    assert sa.split_index() == 5
+    assert sa.gradings_are_the_galois_relabellings()
+
+
+def test_the_kac_coordinates_are_one_on_the_node_of_mark_five() -> None:
+    """Kac, Infinite-dimensional Lie algebras, Thm 8.6 and Table Aff 1: the inner automorphisms of order 5 of e8 with
+    fixed algebra su(5) + su(5) have Kac coordinates 1 on the node of mark 5 of affine E8 and 0 elsewhere."""
+    from physics.e8 import THETA
+    s = _sa().kac_coordinates()
+    assert sum(s) == 1 and s[0] == 0 and THETA[s.index(1) - 1] == 5
+
+
+def test_the_grades_from_the_weights_are_the_theta_quotient() -> None:
+    """Frenkel and Kac 1980: dim of grade n of the basic module = coefficient of Theta_E8 / eta^8 (1, 248, 4124, 34752);
+    here summed over the lattice's points, each with its multiplicity from Freudenthal's formula."""
+    from physics.e8 import bracket
+    assert _sa().grade_dimensions_from_weights(3) == bracket.level_one_dimensions(3)
+
+
+def test_freudenthal_holds_point_by_point() -> None:
+    """Kac (11.14.1) at non-dominant weights Lambda_0 + lambda - d delta (lambda nought, roots, norm-4 vectors; and a
+    norm-8 vector, outside the support at small d, multiplicity nought) agrees with the affine-Weyl value p_8(d - |lambda|^2/2)."""
+    sa = _sa()
+    for lam in [(0,) * 8, (1, 0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0, -1), (2, 3, 4, 6, 5, 4, 3, 2),
+                (2, 0, 0, 0, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0, 0, 0), (1, 0, 0, 0, 0, 0, 0, 1), (0, 1, 0, 0, 0, 0, 0, -1)]:
+        for d in range(0, 4):
+            if d or any(lam):
+                assert sa.freudenthal_at(lam, d) == sa.weight_multiplicity(lam, d)
+
+
+def test_e8s_theta_is_five_glued_products() -> None:
+    """Conway and Sloane, SPLAG ch. 4 (E8 = A4 + A4 glued by Z/5); in the module's language the conformal embedding
+    SU(5)_1 x SU(5)_1 in (E8)_1 (Kac ch. 12): Theta_E8 = sum_k Theta_(A4 + k) Theta_(A4' + sigma(k)), the depth k on the
+    screen paired one to one with a coset of A4'."""
+    sa = _sa()
+    assert sa.glue_is_a_bijection()
+    assert sa.glued_theta(3) == sa.e8_theta(3)
+
+
+@expected_failure("the module's weight on a five-fold point is a function of |s|^2 + |h|^2 and the depth only, kept by "
+                  "the star map: the pentagonal windows are the lattice's Delone cells, not read off the module (run 2756)")
+def test_the_windows_are_the_modules_own() -> None:
+    """Tom (16 Dec): the screen lives in E8's algebra, the part is the whole. As a target on the module: the windows of
+    the cut-and-project are the module's own, which needs the module's states on a point of A4* to tell the screen
+    plane from the window plane: some point whose weight changes under the star map sigma_2 (modem.screen_depth)."""
+    assert _sa().star_map_changes_a_weight(radius=4, grade=10)
 
 
 def main() -> int:

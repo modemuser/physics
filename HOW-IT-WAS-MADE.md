@@ -54,7 +54,7 @@ Three more things came from my side, and the first is the one I find hardest to 
 held more of the work in mind than any agent could. Something happened in that holding: a synthesis. The machines
 brought pieces, many of them, from everything they had read. I chose among them. Some fitted at once. Some were clunky,
 and I laid them beside the path as building blocks that might come in handy later, and some did. The machines also
-brought a physicist's reflex, and I fought it regularly: reach for a number, try a fit, look for the physics too
+brought a habit, picked up from all they had read, and I pushed back on it regularly: reach for a number, try a fit, look for the physics too
 eagerly, instead of thinking it through with the pieces we already had.
 
 The knowledge in my mind is not a list. It is a loose net, weighted by how much each piece has been trusted, and using
@@ -104,13 +104,13 @@ reflection. Climbed that way, it leads to E8. I had heard of an E8 theory of eve
 not to work. That made me more curious, not less. If an amateur could reach the same structure that quickly, what was
 wrong with it? The structure, or the way it had been used?
 
-So I kept climbing. What is E9, then? E10? I was free to ask because physics did not hold me down. A physicist taking
-one more step asks at once what it does to the universe: one more dimension, and what would that mean? I never asked
-that. Dimensions did not frighten me; I had always pictured the fields as one large object with many dimensions, and in
+So I kept climbing. What is E9, then? E10? I was free to ask because physics did not hold me down. Someone trained in
+physics would rightly ask at once what one more step does to the universe: one more dimension, and what would that
+mean? As an outsider, I didn't ask. Dimensions did not frighten me; I had always pictured the fields as one large object with many dimensions, and in
 a way that is right, for at every point of our space-time there is an E8 at right angles to it. Only late did I notice that this is the shape string theory has too, the one I had read about as a teenager in *The Elegant Universe*: a small curled-up space at every point, whose shape decides the particles. Theirs comes in some 10^500 variants that someone has to choose among; mine built itself, one plain question about the mathematics at a time, and it is E8, which has no variants at all. I climbed without fear
 of heights, far past E8, until I found where the ladder stops behaving, where our own place on it is, and where the
 building blocks of our world sit. My naivety and my training as an engineer together made moves that felt natural to
-me, and that many physicists would find unphysical and not worth the bother.
+me, and that someone trained in physics might well have set aside.
 
 And the higher I climbed, the more one question nagged at me: this cannot be that easy. Why was I seeing the standard
 model after a few ticks? Was I imagining things? Was my AI agent making it up? The first rungs had been built in quick
@@ -153,7 +153,7 @@ setting in one table. When we change it, the tests show what moves. When a test 
 to pass. It is physics as code.
 
 To a physicist this will look like over-engineering to the nth degree. (To a software engineer, physicists' code often
-looks like one-letter variables all the way down.) But it is the reason the work can be checked and carried on by
+looks like one-letter variables all the way down. Both are fair.) But it is the reason the work can be checked and carried on by
 others, and above all it is the answer to the obvious worry about AI, the one that nagged me on the climb: machines
 produce plausible nonsense at speed. So nothing here asks to be trusted. Every claim says how it is checked: proven in
 Lean, computed by code anyone can run again, done by hand, or put in as an assumption, in the open.

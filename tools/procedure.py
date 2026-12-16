@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """procedure: the method's one source (procedure/rules.toml) as data, its renderings, and the readings the tools share.
 
-    rules()               the rules, in order: number, private, short, why, statement, text, held_by, discipline, tool
+    rules()               the rules, in order: number, private, short, title, why, statement, text, held_by, discipline, tool
     method_lines()        the method's three steps, described (targets as tests first; seen failing, then green; a
                           target not reached an expected failure)
     failed_prediction()   the line on a prediction that failed
@@ -101,9 +101,10 @@ def render_method() -> str:
     imperative verb. No capitals for emphasis and no line bold as a whole; the method's name, test-driven physics, is
     said once in the opening, under its heading. The page opens with the preface and the intro (rules.toml's
     `preface` and `intro`), then the three steps and the line on failed predictions, with what holds them. Each rule
-    then has a stating heading (its `short`), its why (`why`: what goes wrong without it, what it protects), what it
-    means in practice (`statement` and `text`), and what holds it (`held_by`, `tool`, `discipline`). The parts (the
-    code) close the page. procedure/README.md says the same; test_procedure.py holds it."""
+    then has a short title as its heading ("n. title", at most four words: what the contents list shows), its stating
+    sentence (its `short`, word for word in bold) opening its why (`why`: what goes wrong without it, what it
+    protects), what it means in practice (`statement` and `text`), and what holds it (`held_by`, `tool`,
+    `discipline`). The parts (the code) close the page, each under its short title with its sentence in bold. procedure/README.md says the same; test_procedure.py holds it."""
     d = data()
     para = lambda s: " ".join(str(s).split())                       # noqa: E731
     out = ["# Method", "", METHOD_HEADER, "", para(d["preface"]), "", "## Test-driven physics", "",
@@ -111,11 +112,11 @@ def render_method() -> str:
            _held_paragraph([str(c) for c in d.get("lines_held_by", [])], tool=str(d.get("lines_tool", ""))), ""]
     for r in rules():
         n = r["number"]
-        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {str(r['short']).rstrip('.')}", "", para(r["why"]), "",
+        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {r['title']}", "", f"**{para(r['short'])}** {para(r['why'])}", "",
                 para(r["statement"]), "", para(r["text"]), "",
                 _held_paragraph(held_by(r), str(r.get("discipline", "")), str(r.get("tool", ""))), ""]
     for part in d.get("part", []):
-        out += [f"## {part['heading']}", "", str(part["body"]).strip(), ""]
+        out += [f"## {part['title']}", "", f"**{para(part['sentence'])}** {str(part['body']).strip()}", ""]
     return "\n".join(out).rstrip() + "\n"
 
 

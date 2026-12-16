@@ -32,6 +32,11 @@ tools/brief.py is a helping tool that no rule requires; its tests check the tool
                                                         the page's opening is rules.toml's intro
     test_the_way_of_writing_the_page_is_stored          procedure/README.md and render_method's docstring name it
     test_method_md_is_generated_from_the_rules          METHOD.md is tools/procedure.py's render, its header says so
+    test_every_rule_has_a_short_title                   a title of at most four words for each rule and each part
+                                                        (17 Dec: whole sentences as headings read badly in the contents)
+    test_the_method_headings_are_short_titles           every heading at most five words after its number: "n. title"
+    test_each_rule_keeps_its_full_sentence              the short line, word for word in bold, opens its section
+    test_every_rule_anchor_stands_and_every_link_to_one_resolves   rule-n anchors; links to #rule-n in tracked text
     test_the_front_door_restates_no_rule                README, CONTRIBUTING, AGENTS: no 12 words of a rule; a link
     test_the_commit_tool_refuses_a_signature            an attribution trailer or a generated-with line is refused
     test_the_commit_tool_takes_the_authors_name_from_the_citation
@@ -412,7 +417,7 @@ def test_every_rule_says_why_it_exists() -> None:
 # How the method page is written, stored where it is regenerated (16 Dec): procedure/README.md and render_method's
 # docstring each name these points; rules.toml's header points to the README.
 WAY_OF_WRITING = ("seen from outside", "same list", "why each rule exists", '"we"', "presents", "capitals",
-                  "once in the opening", "stating heading", "in practice", "what holds it", "never edited by hand")
+                  "once in the opening", "short title", "stating sentence", "in practice", "what holds it", "never edited by hand")
 
 
 def test_the_way_of_writing_the_page_is_stored() -> None:
@@ -443,6 +448,98 @@ def test_method_md_is_generated_from_the_rules() -> None:
     assert method == str(_fn(_procedure(), "render_method")()), "METHOD.md is not tools/procedure.py --method's output"
     for r in _rules():
         assert f'id="rule-{r["number"]}"' in method, f"no anchor rule-{r['number']}"
+
+
+TITLE_WORDS_MAX = 4        # words of a rule's title (17 Dec: "the titles of the method sections are whole sentences,
+HEADING_WORDS_MAX = 5      # and it doesn't look good in the contents sidebar"); a heading's words after its number
+
+
+def _parts() -> list[dict[str, Any]]:
+    return cast(list[dict[str, Any]], _fn(_procedure(), "data")().get("part", []))
+
+
+def test_every_rule_has_a_short_title() -> None:
+    """Each rule and each part of the page has a title of at most four words: what the contents list shows. It names
+    the rule and does not instruct (no imperative opening), and it is not the short line itself."""
+    bad: list[str] = []
+    for name, item in [(f"rule {r['number']}", r) for r in _rules()] + [(f"part {i}", p) for i, p in enumerate(_parts())]:
+        title = str(item.get("title", "")).strip()
+        words = re.findall(r"[A-Za-z0-9'-]+", title)
+        if not title:
+            bad.append(f"{name}: no title")
+        elif len(title.split()) > TITLE_WORDS_MAX:
+            bad.append(f"{name}: title of {len(title.split())} words: {title!r}")
+        elif words[0].lower() in IMPERATIVES:
+            bad.append(f"{name}: title opens with an imperative: {title!r}")
+        if title.rstrip(".") == str(item.get("short", item.get("sentence", ""))).rstrip("."):
+            bad.append(f"{name}: title is the whole sentence")
+    assert bad == [], bad
+
+
+def _headings(text: str) -> list[str]:
+    text = re.sub(r"(?ms)^```.*?^```", "", text)
+    return re.findall(r"(?m)^#{1,6}\s+(.*?)\s*$", text)
+
+
+def test_the_method_headings_are_short_titles() -> None:
+    """Every heading of METHOD.md is at most five words after its number; a rule's heading is "n. title", a part's
+    heading its title."""
+    method = (ROOT / "METHOD.md").read_text()
+    heads = _headings(method)
+    long = [h for h in heads if len(re.sub(r"^\d+\.\s+", "", h).split()) > HEADING_WORDS_MAX]
+    assert long == [], f"headings over {HEADING_WORDS_MAX} words: {long}"
+    for r in _rules():
+        assert f"{r['number']}. {str(r.get('title', '')).strip()}" in heads, f"rule {r['number']}: no heading 'n. title'"
+    for p in _parts():
+        assert str(p.get("title", "")).strip() in heads, f"part {p.get('title')!r}: no heading"
+
+
+def _section(text: str, start: str, ends: list[str]) -> str:
+    i = text.find(start)
+    assert i >= 0, f"{start!r} not on the page"
+    j = min([k for k in (text.find(e, i + len(start)) for e in ends) if k >= 0] or [len(text)])
+    return text[i:j]
+
+
+def test_each_rule_keeps_its_full_sentence() -> None:
+    """Each rule's short line (and each part's sentence), word for word and in bold, opens its section: the first
+    paragraph under the heading begins with it."""
+    method = (ROOT / "METHOD.md").read_text()
+    rules = _rules()
+    stops = [f'<a id="rule-{r["number"]}">' for r in rules] + [f"## {p.get('title', '')}" for p in _parts()]
+    bad: list[str] = []
+    for r in rules:
+        sec = _section(method, f'<a id="rule-{r["number"]}">', stops)
+        paras = [b.strip() for b in re.split(r"\n\s*\n", sec) if b.strip()]
+        first = paras[2] if len(paras) > 2 else ""          # the anchor, the heading, then the first paragraph
+        if not first.startswith(f"**{str(r['short']).strip()}**"):
+            bad.append(f"rule {r['number']}: section does not open with its short line in bold: {first[:80]!r}")
+    for p in _parts():
+        sec = _section(method, f"## {p.get('title', '')}\n", ["\n## "])
+        paras = [b.strip() for b in re.split(r"\n\s*\n", sec) if b.strip()]
+        first = paras[1] if len(paras) > 1 else ""
+        if not first.startswith(f"**{str(p.get('sentence', '')).strip()}"):
+            bad.append(f"part {p.get('title')!r}: section does not open with its sentence in bold: {first[:80]!r}")
+    assert bad == [], bad
+
+
+def test_every_rule_anchor_stands_and_every_link_to_one_resolves() -> None:
+    """Each rule keeps its stable anchor rule-n on METHOD.md (other pages cite METHOD.md#rule-n and method.html#rule-n),
+    and every link to #rule-n in a tracked Markdown, Python or TOML file names a rule that exists."""
+    method = (ROOT / "METHOD.md").read_text()
+    have = {int(n) for n in re.findall(r'<a id="rule-(\d+)"></a>', method)}
+    assert have == {int(r["number"]) for r in _rules()}, f"rule anchors on METHOD.md: {sorted(have)}"
+    files = subprocess.run(["git", "-C", str(ROOT), "ls-files", "*.md", "*.py", "*.toml", "*.tex", "*.html"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    bad: list[str] = []
+    for f in files:
+        path = ROOT / f
+        if not path.is_file():
+            continue
+        for n in re.findall(r"(?:METHOD\.md|method\.html)#rule-(\d+)\b", path.read_text(errors="replace")):
+            if int(n) not in have:
+                bad.append(f"{f}: #rule-{n}")
+    assert bad == [], f"links to a rule that does not exist: {bad}"
 
 
 def _words(text: str) -> list[str]:

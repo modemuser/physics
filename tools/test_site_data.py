@@ -751,6 +751,50 @@ def check_method(site_dir: str) -> None:
             assert os.path.isfile(target), f"method.html broken GitHub blob link: {rel}"
         else:
             assert os.path.isdir(target), f"method.html broken GitHub tree link: {rel}"
+    check_method_titles(site_dir, txt)
+
+
+def check_method_titles(site_dir: str, txt: str) -> None:
+    """The method page's headings are short titles (17 Dec: "the titles of the method sections are whole sentences,
+    and it doesn't look good in the contents sidebar"): every heading at most five words after its number, the
+    contents sidebar lists "n. title" for each rule, each rule's full sentence still stands in its section, every
+    rule-n anchor stands, and every link to #rule-n anywhere in the built site resolves."""
+    import tomllib
+    with open(os.path.join(ROOT, "procedure", "rules.toml"), "rb") as f:
+        d = tomllib.load(f)
+    rules, parts = d["rule"], d.get("part", [])
+    plain = lambda h: " ".join(html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u2019", "'").split())   # noqa: E731
+    art = txt.split('<article class="wb">', 1)[1].split("</article>", 1)[0]
+    heads = [plain(h) for h in re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", art, re.S)]
+    long = [h for h in heads if len(re.sub(r"^\d+\.\s+", "", h).split()) > 5]
+    assert long == [], f"method.html headings over five words: {long}"
+    toc = re.search(r'<details class="wbtoc" id="wbtoc">(.*?)</details>', txt, re.S)
+    assert toc, "method.html has no contents sidebar"
+    listed = [plain(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", toc.group(1), re.S)]
+    want = [f"{r['number']}. {r['title']}" for r in rules] + [p["title"] for p in parts]
+    missing = [w for w in want if w not in listed]
+    assert missing == [], f"method.html's contents sidebar lacks the short titles {missing}; it lists {listed}"
+    for k, r in enumerate(rules):
+        start = txt.find(f'id="rule-{r["number"]}"')
+        assert start >= 0, f"method.html: no anchor rule-{r['number']}"
+        nxt = txt.find(f'id="rule-{rules[k + 1]["number"]}"', start) if k + 1 < len(rules) else txt.find("</article>", start)
+        sec = plain(txt[start:nxt])
+        sentence = " ".join(str(r["short"]).replace("`", "").split())
+        assert sentence in sec, f"method.html: rule {r['number']}'s full sentence is not in its section: {sentence!r}"
+        assert re.search(r"<strong>", txt[start:nxt]), f"method.html: rule {r['number']}'s sentence is not bold"
+    ids: dict[str, set[str]] = {}
+    bad: list[str] = []
+    for path in glob.glob(os.path.join(site_dir, "**", "*.html"), recursive=True):
+        page = open(path, encoding="utf-8", errors="replace").read()
+        for href in re.findall(r"href=[\"']([^\"']*#rule-\d+)[\"']", page):
+            base, anchor = href.split("#", 1)
+            target = os.path.normpath(os.path.join(os.path.dirname(path), base)) if base else path
+            if target not in ids:
+                ids[target] = set(re.findall(r"\bid=[\"']([^\"']+)[\"']", open(target, encoding="utf-8").read())) \
+                    if os.path.isfile(target) else set()
+            if anchor not in ids[target]:
+                bad.append(f"{os.path.relpath(path, site_dir)} -> {href}")
+    assert bad == [], f"links to #rule-n that do not resolve: {bad}"
 
 
 def check_cited(site_dir: str) -> None:

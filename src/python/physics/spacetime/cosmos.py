@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from fractions import Fraction
 
+from physics import alphabet, config
+
+BORROWED_LAWS: tuple[str, ...] = ("law_baryon_to_photon",)
+
 from physics.modem import tick_laws
 
 
@@ -21,3 +25,14 @@ def count(alpha_G: float | Fraction) -> float:
 def hubble(alpha_G: float | Fraction, G: float, m_p: float, c: float) -> float:
     """H (1/s) of the flat universe whose Hubble sphere holds count(alpha_G) proton masses: c^3/(2 G m_p N)"""
     return c ** 3 / (2 * G * m_p * count(alpha_G))
+
+
+def baryon_to_photon(omega_b_h2: float, G: float, m_p: float, k: float, T0: float, hbar: float, c: float,
+                     h100: float, zeta3: float) -> float:
+    """eta_B = n_b/n_gamma from Omega_b h^2 (run 2721), the borrowed law config "law_baryon_to_photon":
+        n_b = Omega_b h^2 * 3 H100^2/(8 pi G m_p),   n_gamma = (2 zeta(3)/pi^2) (k T0/(hbar c))^3,
+    the mass per baryon taken as the proton's. Every constant is an argument: nothing measured is held here."""
+    config.get("law_baryon_to_photon")
+    pi = alphabet.half_turn()
+    n_gamma = 2 * zeta3 / pi ** 2 * (k * T0 / (hbar * c)) ** 3
+    return omega_b_h2 * 3 * h100 ** 2 / (8 * pi * G * m_p) / n_gamma

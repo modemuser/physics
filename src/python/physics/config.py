@@ -1087,7 +1087,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Borrowed (run 2721; Planck 2018 VI; the photon density of a black body at T0): the conversion of "
                     "Planck's Omega_b h^2 into the baryon-to-photon ratio, the mass per baryon taken as the proton's",
             kind="borrowed",
-            used_by=("tests.machine.test_one_arrow.eta_b_measured",),
+            used_by=("spacetime.cosmos.baryon_to_photon",),
             to_find="the photons' number density from the package's own black body (H-179) and the baryon's mass",
         ),
         Setting(

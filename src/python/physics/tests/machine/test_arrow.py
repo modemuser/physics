@@ -172,8 +172,8 @@ def test_target_cpt_holds_for_passing_at_the_boundary() -> None:
 
 @expected_failure("C = -1 is central in W(E8): every meeting built from E8's reflections, sums and conditions even in "
                   "alpha commutes with C, and P with the hop; so no rule of the plate, the forced ones included, breaks "
-                  "CP (0 on every plate and every rule). A CP-odd meeting needs a choice that tells alpha from -alpha "
-                  "beyond W(E8); the plate's one such table is the charge's sign (_SIGN), used only for light's hidden root")
+                  "CP (0 on every plate and every rule). A CP-odd meeting needs a table read unevenly under alpha -> -alpha "
+                  "(run 2722: the charge's sign _SIGN is odd and keeps CP, as HOP, BIT, SIGMA and CHARGE do)")
 def test_target_cp_is_broken() -> None:
     """The target (Christenson, Cronin, Fitch, Turlay 1964; the PDG's |epsilon| = (2|eta+-| + |eta00|)/3 of the neutral
     kaon, 'S013EP', nonzero beyond its error): some meeting rule of the plate breaks CP, on the plate or on the rule."""

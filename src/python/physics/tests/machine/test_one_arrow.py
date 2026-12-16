@@ -294,7 +294,7 @@ def eta_b_measured() -> tuple[float, float]:
         n_b = Omega_b h^2 * 3 H100^2/(8 pi G m_p),   n_gamma = (2 zeta(3)/pi^2) (k T0/(hbar c))^3,
     H100 = 100 km/s/Mpc (the definition of h), T0 from Fixsen 2009 (physics.data.planck), G, m_p, k, hbar, c from
     CODATA (physics.data.codata); the mass per baryon taken as the proton's. Borrowed law: config's
-    law_baryon_to_photon. (value, 68 per cent error)."""
+    law_baryon_to_photon, read in spacetime.cosmos.baryon_to_photon. (value, 68 per cent error)."""
     from scipy.special import zeta
     G = codata.value('Newtonian constant of gravitation')[0]
     mp = codata.value('proton mass')[0]
@@ -303,9 +303,8 @@ def eta_b_measured() -> tuple[float, float]:
     c = codata.value('speed of light in vacuum')[0]
     T0 = planck.cmb('T0')[0]
     h100 = 1e5 / planck.mpc()
-    pi = alphabet.half_turn()
-    n_gamma = 2 * float(zeta(3)) / pi ** 2 * (k * T0 / (hbar * c)) ** 3
-    per_omega = 3 * h100 ** 2 / (8 * pi * G * mp) / n_gamma
+    from physics.spacetime import cosmos
+    per_omega = cosmos.baryon_to_photon(1.0, G, mp, k, T0, hbar, c, h100, float(zeta(3)))
     ob, up, down = planck.table2('omega_b')
     return per_omega * ob, per_omega * max(up, down)
 

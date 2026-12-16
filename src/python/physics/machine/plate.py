@@ -526,17 +526,14 @@ U2NEG: int = int(_u[SIGMA[_u] == -2][0])       # the two light-like roots, +-u2
 
 
 def _sign_table() -> NDArray[np.int8]:
-    from physics import particles
-    q = np.array([float(particles.particle(r).charge) for r in e8.ROOTS], dtype=np.float64)
-    neg_mask = np.arange(ROOT_COUNT, dtype=np.int16) < NEG
-    out = np.full(ROOT_COUNT, -1, dtype=np.int8)
-    out[neg_mask] = 1
-    nz = q != 0
-    out[nz] = np.sign(q[nz]).astype(np.int8)
-    return out
+    """sgn Q(a), and -sgn ht(a) on the neutral roots: the positive system, fixed by the tick's reflections and the
+    hop's theta (machine.signs; run 2722). Until run 2722 the neutral roots took the listing order of e8.ROOTS, which is
+    the same table."""
+    from physics.machine import signs
+    return signs.sign_table()
 
 
-_SIGN: NDArray[np.int8] = _sign_table()                                    # the charge's sign; for neutral roots one of each opposite pair
+_SIGN: NDArray[np.int8] = _sign_table()                                    # the charge's sign; on neutral roots the positive system's
 
 
 def _pure_table() -> NDArray[np.int8]:

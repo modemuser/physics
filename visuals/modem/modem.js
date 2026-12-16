@@ -17,21 +17,28 @@
     if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
     const x = cv.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h];
   }
+  function isDark() {   // the page's own theme, read from its background
+    const m = (getComputedStyle(document.body).backgroundColor || "").match(/\d+/g);
+    return m ? (+m[0] * 0.299 + +m[1] * 0.587 + +m[2] * 0.114) < 128 : false;
+  }
+  new MutationObserver(() => setTimeout(() => drawAll(), 30)).observe(document.documentElement, { attributes: true });
   const bitCol = (g, C) => g === 0 ? C.e : (Math.abs(g) === 2 ? C.b2 : C.b);
 
   // ---------- layer 1: the machine, a console: E8's 240 roots in eight rings of thirty, each blinking its bit ----------
-  st.mult = 0; st.root = D.multiplets[0].roots[0]; st.within = 1;
+  st.mult = 0; st.root = D.multiplets[0].default_root; st.within = 1;
   function drawMachine() {
     const C = COL(), cv = document.getElementById("mp-machine"), [x, w, h] = fit(cv), G = D.grid, t = st.t % DAY;
     const m = D.machine, mu = D.multiplets[st.mult], on = new Set(mu.roots), cw = w / 30, ch = h / G.length, r = Math.min(cw, ch) * 0.36;
-    x.fillStyle = "#0b0f14"; x.fillRect(0, 0, w, h);
+    const dark = isDark(), K = dark ? { bg: "#0b0f14", off: "#1d2a38", sel: "#f4f4f4", beta: "#3ddc84", p1: "#ffb347", m1: "#58c4ff", p2: "#ff5a4e" }
+      : { bg: "#e9edf1", off: "#c3ccd6", sel: "#1b1f24", beta: "#14934d", p1: "#e07b00", m1: "#1f7fd1", p2: "#d0342c" };
+    x.fillStyle = K.bg; x.fillRect(0, 0, w, h);
     G.forEach((row, i) => row.forEach((ri, j) => {
       const g = M.roots[ri].bits[t], px = cw * (j + 0.5), py = ch * (i + 0.5), sel = on.has(ri);
       x.beginPath(); x.arc(px, py, r, 0, 7);
-      x.fillStyle = g === 0 ? "#1d2a38" : (Math.abs(g) === 2 ? "#ff5a4e" : (g > 0 ? "#ffb347" : "#58c4ff"));
-      x.globalAlpha = sel ? 1 : (g === 0 ? 0.6 : 0.45); x.fill(); x.globalAlpha = 1;
-      if (sel) { x.strokeStyle = "#f4f4f4"; x.lineWidth = 1.5; x.stroke(); }
-      if (ri === m.beta[t]) { x.beginPath(); x.arc(px, py, r + 5, 0, 7); x.strokeStyle = "#3ddc84"; x.lineWidth = 3; x.stroke(); }
+      x.fillStyle = g === 0 ? K.off : (Math.abs(g) === 2 ? K.p2 : (g > 0 ? K.p1 : K.m1));
+      x.globalAlpha = sel ? 1 : (g === 0 ? 0.6 : (dark ? 0.45 : 0.6)); x.fill(); x.globalAlpha = 1;
+      if (sel) { x.strokeStyle = K.sel; x.lineWidth = 1.5; x.stroke(); }
+      if (ri === m.beta[t]) { x.beginPath(); x.arc(px, py, r + 5, 0, 7); x.strokeStyle = K.beta; x.lineWidth = 3; x.stroke(); }
     }));
     cv.onclick = (e) => {
       const b = cv.getBoundingClientRect(), j = Math.floor((e.clientX - b.left) / cw), i = Math.floor((e.clientY - b.top) / ch);
@@ -85,7 +92,9 @@
     if (t === 0) { x.fillStyle = C.c2; x.font = "bold 13px sans-serif"; x.fillText(WD["mp.day_closes"] + " · w³⁰ = 1", bx, by + 44); }
     // the day's strip: the bits so far
     const [y, w2, h2] = fit(document.getElementById("mp-strip")), cell = w2 / DAY;
-    r.bits.forEach((gg, tt) => {
+    const m = D.machine;
+    r.bits.forEach((_, tt) => {
+      const gg = r.bits[m.strip_cell_tick[tt]];
       y.fillStyle = bitCol(gg, C); y.globalAlpha = tt <= t ? (gg === 0 ? 0.35 : 1) : 0.08;
       y.fillRect(tt * cell + 1, 4, cell - 2, h2 - 24); y.globalAlpha = 1;
       if (tt <= t) { y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "center"; y.fillText(gg > 0 ? "+" + gg : String(gg), tt * cell + cell / 2, h2 - 6); }
@@ -246,7 +255,7 @@
   document.querySelectorAll(".mp-play").forEach((el) => el.addEventListener("click", () => {
     const L = el.dataset.layer; st.run[L] = !st.run[L]; el.textContent = st.run[L] ? WD["mp.pause"] : WD["mp.play"];
   }));
-  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; st.root = D.multiplets[st.mult].roots[0]; drawMachine(); });
+  document.getElementById("mp-multiplet").addEventListener("change", (e) => { st.mult = +e.target.value; st.root = D.multiplets[st.mult].default_root; drawMachine(); });
   const speed = document.getElementById("mp-speed");
   const stage = document.getElementById("mp-stage");
   stage.addEventListener("input", () => { st.stage = +stage.value / 1000; st.run.modem = false; document.querySelector(".mp-play[data-layer='modem']").textContent = WD["mp.play"]; drawModem(); });

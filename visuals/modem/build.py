@@ -93,6 +93,11 @@ def _hinge(E: int, Q: int) -> dict:
             "alpha": str(h.alpha), "omega": str(h.omega)}
 
 
+def _default_root(members: list[int], mach_roots: list[dict]) -> int:
+    """The root a particle opens on: the first whose first bit is not the extreme +-2 (only +-theta have it)."""
+    return next((i for i in members if abs(mach_roots[i]["bits"][0]) < 2), members[0])
+
+
 def compute() -> dict:
     roots = [tuple(r) for r in ROOTS]
     rings = _tick_rings()
@@ -164,14 +169,15 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "beta": beta, "beta_ring": beta_ring,
+        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
                     "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
                                 "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
                                 "meeting": [t % len(mach_roots[0]["rings"][str(q)]) for t in range(tick.DAY)]}
                                for q in (2, 3, 5)], "rings": rings, "roots": mach_roots,
                     "coxeter_rings": sorted(len(o) for o in orbits(lattice.coxeter_element()))},
         "grid": grid,
-        "multiplets": [{"name": k, "roots": v} for k, v in sorted(multiplets.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
+        "multiplets": [{"name": k, "roots": v, "default_root": _default_root(v, mach_roots)}
+                       for k, v in sorted(multiplets.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
         "classes": classes,
         "featured": featured,
         "modem": {"lit": lit, "dark": dark, "reading_omega": str(RP.reading_shares()[1]), "reading_u": str(u_read),

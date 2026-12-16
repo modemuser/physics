@@ -162,6 +162,22 @@ def check_beta(d: dict, page: str) -> None:
     assert "m.beta[" in page.replace("D.machine.beta[", "m.beta["), "the console marks beta_t"
 
 
+def check_first_bit(d: dict, page: str) -> None:
+    """The strip's cell k shows g_k (the day starts at t = 0), and the picture does not open on the extreme root."""
+    from physics.math.e8 import THETA
+    m = d["machine"]
+    assert m["strip_cell_tick"] == list(range(30))
+    assert "r.bits[m.strip_cell_tick[tt]]" in page, "the strip reads its cells through the exported indexing"
+    for mu in d["multiplets"]:
+        r0 = tuple(ROOTS[mu["default_root"]])
+        assert mu["default_root"] in mu["roots"]
+        if any(abs(tick.bits(tuple(ROOTS[i]))[0]) < 2 for i in mu["roots"]):
+            assert r0 not in (tuple(THETA), tuple(-x for x in THETA)) and abs(tick.bits(r0)[0]) < 2, mu["name"]
+    assert "default_root" in page
+    # the one root whose first bit is -2 is -theta: g_0 = <a, theta> = -2 only there
+    assert [tuple(r) for r in ROOTS if tick.bits(tuple(r))[0] == -2] == [tuple(-x for x in THETA)]
+
+
 def check_words(page: str) -> None:
     import check_forbidden as CF
     sys.path.insert(0, os.path.join(ROOT, "src", "python", "physics", "tests"))
@@ -264,7 +280,8 @@ def main() -> int:
                      ("page", lambda: check_page(page)),
                      ("console", lambda: check_console(d)), ("words", lambda: check_words(page)),
                      ("rings", lambda: check_rings(d, page)),
-                     ("beta", lambda: check_beta(d, page))):
+                     ("beta", lambda: check_beta(d, page)),
+                     ("first bit", lambda: check_first_bit(d, page))):
         try:
             fn()
             print(f"PASS {name}")

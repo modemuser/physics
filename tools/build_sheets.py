@@ -580,7 +580,9 @@ def collect_sheet_stats() -> dict:
     }
 
 
-def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
+def copy_or_compile_pdfs(root: str, out_dir: str, tex: bool = True) -> dict[str, bool]:
+    """The sheets' PDFs into out_dir: copied when built, else compiled with tectonic; with tex=False (the site's fast
+    build) nothing is compiled and a PDF already in out_dir from an earlier build stays."""
     src_dir = os.path.join(root, "sheets")
     avail = {}
     need_compile = []
@@ -594,11 +596,14 @@ def copy_or_compile_pdfs(root: str, out_dir: str) -> dict[str, bool]:
             shutil.copy2(src, dst)
             avail[name] = True
         else:
+            if not tex and os.path.isfile(dst):
+                avail[name] = True
+                continue
             if name in ("cheatsheet.pdf", "cheatsheet-big.pdf", "sheet-condensed.pdf"):
                 need_compile.append(name)
             avail[name] = False
 
-    if need_compile and shutil.which("tectonic"):
+    if need_compile and tex and shutil.which("tectonic"):
         with tempfile.TemporaryDirectory() as td:
             for nm, gen_fn in (
                 ("cheatsheet.pdf", C.render),
@@ -734,13 +739,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-tex", action="store_true", help="compile no PDF (the site's fast build): one built before stays")
     a = ap.parse_args(argv)
 
     root = os.path.abspath(a.root)
     out_dir = os.path.abspath(a.out or os.path.join(root, "site", "sheets"))
     os.makedirs(out_dir, exist_ok=True)
 
-    pdfs = copy_or_compile_pdfs(root, out_dir)
+    pdfs = copy_or_compile_pdfs(root, out_dir, tex=not a.no_tex)
 
     nist_html = os.path.join(root, "sheets", "nist.html")
     has_nist = os.path.isfile(nist_html)

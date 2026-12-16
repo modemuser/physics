@@ -1004,6 +1004,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "thermo.information.joint_phase_entropy",
                 "thermo.boltzmann.jaynes_1s_comparison",
                 "thermo.boltzmann.jaynes_2p_candidates",
+                "thermo.superconductivity.alpha_minus_omega",
             ),
             to_find="Microstate counting of the 30-tick machine stream (CRY-858, CRY-870) combined with observer bit price eps",
         ),
@@ -1140,6 +1141,29 @@ def _make_defaults() -> dict[str, Setting]:
             kind="borrowed",
             used_by=("particles.r_series.beta", "particles.r_series.alpha_s"),
             to_find="the higher loops from the colour clock's counting, as b0 is",
+        ),
+        Setting(
+            name="law_bcs_reduced_pairing",
+            value="H = sum xi n - V sum b+_k b_k' on |xi| < omega; 1/lambda = int_0^omega dxi tanh(E/2T)/E, lambda = N(0) V",
+            meaning="Borrowed (run 2749; Cooper 1956, Bardeen, Cooper and Schrieffer 1957): a constant attraction -V between "
+                    "pairs (k up, -k down) within omega of the sea, treated in mean field; its universal numbers (2 Delta/k T_c = "
+                    "3.528, Delta C/gamma T_c = 1.426, 3.06 sqrt(1 - t)) are computed with the cutoff removed, so lambda and omega "
+                    "set nothing the tests compare",
+            kind="borrowed",
+            used_by=("thermo.superconductivity.cooper_binding", "thermo.superconductivity.gap",
+                     "thermo.superconductivity.critical_temperature", "thermo.superconductivity.universal_gap"),
+            to_find="the attraction and its shell from the package: the ions' response (law_jellium_overscreening) and the "
+                    "net's sound; the mean field from the many-electron modes (quantum.fermions)",
+        ),
+        Setting(
+            name="law_jellium_overscreening",
+            value="eps(q, w) = 1 + k_s^2/q^2 - Omega_p^2/w^2; V = 4 pi e^2/(q^2 + k_s^2) w^2/(w^2 - Omega_q^2)",
+            meaning="Borrowed (run 2749; Froehlich 1950, Bardeen and Pines 1955, Bohm and Staver 1951): Thomas-Fermi "
+                    "screening of the electrons and the free response of heavy ions; with light's rank-1 exchange "
+                    "(light.exchange) it makes two like charges attract below the ions' frequency",
+            kind="borrowed",
+            used_by=("thermo.superconductivity.pair_interaction", "thermo.superconductivity.bohm_staver_speed"),
+            to_find="the ions and their lattice from the package (no ion lattice or phonon spectrum in it yet)",
         ),
         Setting(
             name="weak_per_day",

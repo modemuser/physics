@@ -8,9 +8,9 @@ One structure for the whole site, so menus never shift between pages.
 4. **One section per page; breadcrumbs on item pages.** Every page belongs to one section. A section page is listed in its section line. An item page (one claim, one established target, a secondary index such as PDFs or book sections) is not listed in any line; it shows a breadcrumb (`<p class='breadcrumb'>`), `Section › [Index ›] This page`, where every part except the last is an internal link and the last is plain text. One click always goes up.
 5. **Reachable from the homepage.** Every non-redirect page is reachable from `index.html`: a section page or section index in at most 2 clicks, an item page in at most 3 clicks. No orphan pages. `tools/check_site_nav.py` crawls from `index.html` and fails on any unreachable or overly deep page.
 6. **Consistent labels.** One short noun per page, identical wherever it appears (bar, section line, breadcrumb, homepage, links in text). Bar labels name sections, not pages.
-7. **External links.** In the top bar and section lines, only GitHub leaves the site. It is visibly external: GitHub mark, label, and `↗`, with class `external` and `rel="noopener"`. Every other bar, line, or breadcrumb link is internal. In body text, links to outside sources (papers, PDG, NIST, IAEA) carry `↗` via one CSS rule on `a[href^="http"]` excluding the site's own hosts.
+7. **External links.** No link in the top bar or a section line leaves the site. The repository is linked from About and the page footer. Links in body text that leave the site are marked external by CSS.
 8. **Nothing moves.** The top bar and section line keep fixed height and position; clicking never alters which sections the bar shows or which pages a line shows. Browser back always works (no scripts swapping menus or rewriting history).
-9. **Size limits.** At most 7 sections in the top bar (beside Home and GitHub) and at most 9 pages in a section line. Larger sections use an index page (as Claims does).
+9. **Size limits.** At most 7 sections in the top bar (beside Home) and at most 9 pages in a section line. Larger sections use an index page (as Claims does).
 
 ## Sections
 
@@ -22,4 +22,3 @@ One structure for the whole site, so menus never shift between pages.
 | `Tools` | `Tables · One-page table · By subject · Machine view · Feynman diagrams · Holodeck · Two stars` |
 | `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Laws · Observations` |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
-| `GitHub ↗` | external link to the repository |

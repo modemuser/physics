@@ -20,6 +20,7 @@ from __future__ import annotations
 import concurrent.futures
 import contextlib
 import fcntl
+import signal
 import os
 import re
 import signal
@@ -94,23 +95,38 @@ def _git(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedP
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, env=env)
 
 
-def _run_one_test(task: tuple[str, str, str]) -> tuple[str, int, float, str]:
+MODULE_TIMEOUT = 1200   # seconds: a touched test module that runs longer has hung; it is stopped and counts as failed
+
+
+def _run_one_test(task: tuple[str, str, str], timeout: float = MODULE_TIMEOUT) -> tuple[str, int, float, str]:
     """Run one test module via python -m <module> inside <root> with <src_dir> first on PYTHONPATH."""
     mod, root_s, src_s = task
     env = dict(os.environ)
     prev = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = f"{src_s}{os.pathsep}{prev}" if prev else src_s
     t0 = time.perf_counter()
-    proc = subprocess.run([sys.executable, "-m", mod], cwd=root_s, env=env, capture_output=True, text=True)
+    proc = subprocess.Popen([sys.executable, "-m", mod], cwd=root_s, env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        rc = proc.returncode
+    except subprocess.TimeoutExpired:
+        # a hung module (and everything it started) is stopped, so the commit and its lock never wait for ever
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        out, err = proc.communicate()
+        rc, err = 124, (err or "") + f"\ncommit: {mod} stopped after {timeout:.0f} s (hung)"
     dt = time.perf_counter() - t0
-    return mod, proc.returncode, dt, (proc.stdout + proc.stderr).strip()
+    return mod, rc, dt, ((out or "") + (err or "")).strip()
 
 
 LOCK = Path.home() / ".cache" / "physics-commit-tests.lock"
 
 
 @contextlib.contextmanager
-def machine_test_lock(path: Path = LOCK, wait_note: bool = True):
+def machine_test_lock(path: Path = LOCK, wait_note: bool = True, holder: str = ""):
     """One commit's touched tests at a time on this machine, whatever the checkout (Tom, 16 Dec: ten agents and no
     progress): each commit already uses every core, so commits that test at once only fight; the next waits its turn."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -119,8 +135,14 @@ def machine_test_lock(path: Path = LOCK, wait_note: bool = True):
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             if wait_note:
-                print("commit: waiting for another commit's touched tests to finish (one at a time on this machine)", flush=True)
+                fh.seek(0)
+                who = fh.read().strip() or "another commit"
+                print(f"commit: waiting for {who} (one commit tests at a time on this machine)", flush=True)
             fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        fh.truncate()
+        fh.write(f"pid {os.getpid()}, {holder or 'a commit'}, since {time.strftime('%H:%M:%S')}\n")
+        fh.flush()
         try:
             yield
         finally:
@@ -214,6 +236,11 @@ def main(argv: list[str]) -> int:
     no_tests = "--no-tests" in argv
     tested_at = next((a.split("=", 1)[1] for a in argv if a.startswith("--tested-at=")), None)
     args = [a for a in argv if a not in ("--dry-run", "--no-tests") and not a.startswith("--tested-at=")]
+    unknown = [a for a in args if a.startswith("--")]
+    if unknown:
+        print(f"commit: unknown option {', '.join(unknown)}; the options are --dry-run, --no-tests, --tested-at=REF[,REF]")
+        print(__doc__)
+        return 2
     if not args:
         print(__doc__)
         return 2
@@ -255,7 +282,7 @@ def main(argv: list[str]) -> int:
             commit_msg = f"{message}\n\n[--no-tests]" if "\n" in message else f"{message} [--no-tests]"
         else:
             workers = effective_workers(len(touched_pre))
-            with machine_test_lock():
+            with machine_test_lock(holder=repr(message.splitlines()[0][:70])):
                 print(f"commit: running {len(touched_pre)} touched test(s) (up to {workers} workers): {', '.join(touched_pre)}", flush=True)
                 t0 = time.perf_counter()
                 results = run_touched_tests(touched_pre, root=ROOT, workers=workers)

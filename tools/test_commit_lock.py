@@ -1,4 +1,5 @@
-"""One commit's touched tests at a time on the machine (tools/commit.py machine_test_lock).
+"""One commit's touched tests at a time on the machine (tools/commit.py machine_test_lock); a hung test module is
+stopped (MODULE_TIMEOUT), so no commit holds the lock for ever; the waiting commit is told who holds it.
 
     python tools/test_commit_lock.py
 """
@@ -13,6 +14,55 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import commit  # noqa: E402
+
+
+def test_a_lock_dies_with_its_commit_not_with_its_children() -> None:
+    # a commit takes the lock, forks a test that hangs, and dies: the lock must be free at once
+    with tempfile.TemporaryDirectory() as d:
+        lock = pathlib.Path(d) / "lock"
+        code = (f"import sys, os, time, pathlib; sys.path.insert(0, {str(pathlib.Path(__file__).resolve().parent)!r}); import commit\n"
+                f"with commit.machine_test_lock(pathlib.Path({str(lock)!r}), wait_note=False):\n"
+                "    if os.fork() == 0:\n        time.sleep(30); os._exit(0)\n"
+                "    print('held', flush=True); time.sleep(0.5)\n")
+        p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+        assert p.stdout.readline().strip() == "held"
+        p.wait()
+        t0 = time.perf_counter()
+        with commit.machine_test_lock(lock, wait_note=False):
+            waited = time.perf_counter() - t0
+        assert waited < 2.0, f"the lock outlived its commit by {waited:.1f} s (held by the hung child)"
+
+def test_a_hung_test_module_is_stopped_and_fails() -> None:
+    with tempfile.TemporaryDirectory() as d:
+        pkg = pathlib.Path(d, "src"); pkg.mkdir()
+        pathlib.Path(pkg, "hangs.py").write_text("import time\ntime.sleep(60)\n")
+        t0 = time.perf_counter()
+        mod, rc, dt, out = commit._run_one_test(("hangs", d, str(pkg)), timeout=2)
+        assert rc != 0 and time.perf_counter() - t0 < 10, (rc, out)
+
+def test_an_unknown_option_is_refused_not_read_as_a_message() -> None:
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = commit.main(["--help"])
+    assert rc == 2 and "unknown option" in buf.getvalue(), buf.getvalue()[:200]
+
+def test_the_waiting_commit_is_told_who_holds_the_lock() -> None:
+    import contextlib, io
+    with tempfile.TemporaryDirectory() as d:
+        lock = pathlib.Path(d) / "lock"
+        code = (f"import sys, time, pathlib; sys.path.insert(0, {str(pathlib.Path(__file__).resolve().parent)!r}); import commit\n"
+                f"with commit.machine_test_lock(pathlib.Path({str(lock)!r}), wait_note=False, holder='the merge'):\n"
+                "    print('held', flush=True); time.sleep(1.5)\n")
+        p = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+        assert p.stdout.readline().strip() == "held"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            with commit.machine_test_lock(lock, wait_note=True):
+                pass
+        p.wait()
+        assert "the merge" in buf.getvalue() and str(p.pid) in buf.getvalue(), buf.getvalue()
+
 
 
 def test_a_second_commit_waits_its_turn() -> None:
@@ -54,6 +104,10 @@ def test_a_merge_tests_only_what_differs_from_the_tested_branch() -> None:
 
 
 def main() -> int:
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and name not in ("test_a_second_commit_waits_its_turn", "test_a_merge_tests_only_what_differs_from_the_tested_branch"):
+            fn()
+            print("ok", name)
     test_a_second_commit_waits_its_turn()
     print("ok test_a_second_commit_waits_its_turn")
     test_a_merge_tests_only_what_differs_from_the_tested_branch()

@@ -1630,7 +1630,7 @@ SITE_SECTIONS = (
 
 # The menu's items, in order: (key, label, address from the site's root). Derived from SITE_HOME and SITE_SECTIONS.
 SITE_NAV_ITEMS = (SITE_HOME,) + tuple((k, lab, href) for k, lab, href, _pages in SITE_SECTIONS)
-SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
+SITE_NAV_EXTERNAL: tuple[tuple[str, str, str], ...] = ()   # no link leaves the site from the top bar (rule 11)
 
 # Externally cited permanent addresses: (site-relative address with optional #anchor, who cites it).
 # Never rename, move, or remove a cited address or its anchor (checked by tools/check_site_nav.py).
@@ -1972,7 +1972,7 @@ GH_ICON_SVG = (
 
 def site_nav(active: str = "", prefix: str = "") -> str:
     """The one site menu: a full-width bar with SITE_NAV_ITEMS in their order, the item of the page's section marked
-    with aria-current (still a link), GitHub, and the theme button. prefix is '../' once per folder below site/."""
+    with aria-current (still a link), and the theme button (no external link: the repository is in the footer). prefix is '../' once per folder below site/."""
     parts = []
     for key, label, href in SITE_NAV_ITEMS:
         cls = " class='home'" if key == "home" else ""

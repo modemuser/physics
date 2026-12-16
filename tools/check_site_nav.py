@@ -7,7 +7,7 @@ Enforces Rules 1-9 against SITE_HOME, SITE_SECTIONS and SITE_NAV_EXTERNAL in too
   3. Section pages carry an identical <p class='subnav'> matching SITE_SECTIONS, right page marked aria-current.
   4. Item pages carry <p class='breadcrumb'> (Section > ... > This page), every part but the last a link.
   5. BFS from index.html reaches every non-redirect page within 2 clicks (section/index) or 3 clicks (item).
-  7. Only GitHub leaves the site in bar/lines (class 'external', rel='noopener', mark); CSS marks external body links.
+  7. No link leaves the site from the bar or a section line (SITE_NAV_EXTERNAL is empty); CSS marks external body links.
   9. At most 7 sections in the bar and 9 pages in a section line.
 
     python3 tools/check_site_nav.py [--site site]      exit 1 and a list of problems if any check fails

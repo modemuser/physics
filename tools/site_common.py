@@ -1081,7 +1081,7 @@ div.subbar.fixed { position: fixed; top: var(--sn-h); }
 }
 .sb-bar-notyet { background: var(--sb-notyet); }
 .sb-reg-block { margin: 0 0 1.35rem; }
-.sb-reg-block h3 { font: 700 1.05rem/1.3 var(--font-head); margin: 0 0 0.55rem; }
+.sb-reg-block h3, .sb-ds-block h3 { font: 700 1.05rem/1.3 var(--font-head); margin: 0 0 0.55rem; }
 .sb-glances-reg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sb-glance-reg {
   display: flex;

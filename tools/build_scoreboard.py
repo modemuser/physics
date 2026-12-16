@@ -1898,9 +1898,12 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
 <section id="where-it-stands" class="stands-section">
   <h2>{sw_html('sb.title')}</h2>
   {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix)}
-  {_diverging_legend_html()}
-  <div class="sb-glances">{''.join(cards)}</div>
-  <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
+  <div class="sb-ds-block" id="data-sets">
+    <h3>{sw_html('sb.datasets_title')}</h3>
+    {_diverging_legend_html()}
+    <div class="sb-glances">{''.join(cards)}</div>
+    <p class="sec-note sb-editions">{html.escape(sb_data['editions_sentence'])}</p>
+  </div>
 </section>
 <script>
 (function () {{

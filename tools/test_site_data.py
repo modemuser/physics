@@ -1772,6 +1772,39 @@ def check_claim_pages_and_marks(site_dir: str) -> None:
         assert needle in p_putin, f"CRY-026 missing {needle}"
 
 
+def check_datasets_heading(site_dir: str) -> None:
+    """Batch 26 (DS): #where-it-stands has Where it stands, Laws and observations, and Data sets in order, with all 5 dataset glances inside #data-sets."""
+    import build_scoreboard as bs
+    from site_words import sw
+
+    t_stands = sw("sb.title")
+    t_reg = sw("sb.reg_title")
+    t_ds = sw("sb.datasets_title")
+    assert (t_stands, t_reg, t_ds) == ("Where it stands", "Laws and observations", "Data sets"), (t_stands, t_reg, t_ds)
+
+    sb_data = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
+    glances_html = bs.render_glances_section(sb_data).split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    idx_stands = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+
+    for label, frag in (("render_glances_section", glances_html), ("site/index.html#where-it-stands", idx_stands)):
+        headings = [
+            html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+            for m in re.finditer(r"<h[23]\b[^>]*>(.*?)</h[23]>", frag, re.S)
+        ]
+        assert headings == [t_stands, t_reg, t_ds], f"{label}: headings {headings} != {[t_stands, t_reg, t_ds]}"
+        ds_open = '<div class="sb-ds-block" id="data-sets">'
+        assert ds_open in frag, f"{label}: missing {ds_open}"
+        ds_block = frag.split(ds_open, 1)[1]
+        ds_h3 = f"<h3>{html.escape(t_ds)}</h3>"
+        assert ds_block.lstrip().startswith(ds_h3), f"{label}: #data-sets must open with {ds_h3}"
+        ds_pos = frag.index(ds_h3)
+        for ds in ("pdg", "iaea", "nist", "codata", "planck"):
+            tok = f'data-sb-dataset="{ds}"'
+            assert tok in ds_block, f"{label}: {ds} glance not inside #data-sets"
+            assert frag.index(tok) > ds_pos, f"{label}: {ds} glance does not follow {t_ds!r} heading"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1798,6 +1831,7 @@ def main() -> int:
     check_nist_lamb_shift_card(site_dir)
     check_paper_sheets_on_web(site_dir)
     check_laws_and_observations(site_dir)
+    check_datasets_heading(site_dir)
     check_observation_anchors(site_dir)
     print("test_site_data: all site JSON data matches physics package and registry.")
     return 0

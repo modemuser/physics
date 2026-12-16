@@ -1680,7 +1680,7 @@ Worked cases in all: 193 of 2274 results.
 - *Ahead:* The Lie algebra of the rank-12 construction and its charge and spin assignment against ours (blank 24); Hayashi, Kawano, Tatar and Watari (arXiv:0901.4941) has not been read; the record of the F-theory relative is still marked open and is to be closed with the literature check of 7 Dec.
 - Records: `CRY-1628`, `CRY-643`, `CRY-636`, `CRY-633`, `CRY-645`, `CRY-1989`, `CRY-1990`, `CRY-1995`, `CRY-2077`, `CRY-2079`, `CRY-2028`, `CRY-2031`, `CRY-2030`, `CRY-1887`, `CRY-1893`, `CRY-1868`, `CRY-1921`, `CRY-1999`, `CRY-2074`, `CRY-1863`, `CRY-NEW-5`, `CRY-NEW-149`, `CRY-NEW-186`, `CRY-NEW-174`, `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-45`.
 
-Not yet under a headline: 28 named laws: Fresnel's drag `CRY-072`; Feynman's sum over paths: the action form and the limit `CRY-095`; Sorkin's three-slit test `CRY-161`; superposition and the double slit `CRY-169`; the atomic nucleus `CRY-158`; the laws of thermodynamics `CRY-110`; Maxwell's demon `CRY-116`; the second law in time `CRY-175`; Friedmann `CRY-079`; cosmological redshift `CRY-081`; the Big Bang `CRY-131`; heat death `CRY-132`; the microwave background `CRY-133`; dark energy `CRY-134`; Hubble's law `CRY-136`; the cosmological principle `CRY-137`; CP violation and the matter excess `CRY-138`; structure formation `CRY-139`; the Chandrasekhar limit `CRY-140`; inflation `CRY-141`; the arrow of time `CRY-142`; Z2 gauge: loop signs are the complete invariant `CRY-068`; the strong coupling constant (alpha_s) `CRY-345`; the electron-to-proton mass ratio (m_e / m_p) `CRY-346`; the strong CP angle (theta_QCD) `CRY-355`; the cosmological constant in Planck units (Lambda l_Pl^2) `CRY-356`; the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b) `CRY-357`; the fine-structure constant `CRY-152`; 10 established results: `H-153`, `H-154`, `H-155`, `H-156`, `H-157`, `H-158`, `H-159`, `H-160`, `H-161`, `H-162`.
+Not yet under a headline: 28 named laws: Fresnel's drag `CRY-072`; Feynman's sum over paths: the action form and the limit `CRY-095`; Sorkin's three-slit test `CRY-161`; superposition and the double slit `CRY-169`; the atomic nucleus `CRY-158`; the laws of thermodynamics `CRY-110`; Maxwell's demon `CRY-116`; the second law in time `CRY-175`; Friedmann `CRY-079`; cosmological redshift `CRY-081`; the Big Bang `CRY-131`; heat death `CRY-132`; the microwave background `CRY-133`; dark energy `CRY-134`; Hubble's law `CRY-136`; the cosmological principle `CRY-137`; CP violation and the matter excess `CRY-138`; structure formation `CRY-139`; the Chandrasekhar limit `CRY-140`; inflation `CRY-141`; the arrow of time `CRY-142`; Z2 gauge: loop signs are the complete invariant `CRY-068`; the strong coupling constant (alpha_s) `CRY-345`; the electron-to-proton mass ratio (m_e / m_p) `CRY-346`; the strong CP angle (theta_QCD) `CRY-355`; the cosmological constant in Planck units (Lambda l_Pl^2) `CRY-356`; the baryon-to-photon and dark-matter ratios (eta_B, Omega_DM / Omega_b) `CRY-357`; the fine-structure constant `CRY-152`; 56 established results: `H-153`, `H-154`, `H-155`, `H-156`, `H-157`, `H-158`, `H-159`, `H-160`, `H-161`, `H-162`, `H-163`, `H-164`, `H-165`, `H-166`, `H-167`, `H-168`, `H-169`, `H-170`, `H-171`, `H-172`, `H-173`, `H-174`, `H-175`, `H-176`, `H-177`, `H-178`, `H-179`, `H-180`, `H-181`, `H-182`, `H-183`, `H-184`, `H-185`, `H-186`, `H-187`, `H-188`, `H-189`, `H-190`, `H-191`, `H-192`, `H-193`, `H-194`, `H-195`, `H-196`, `H-197`, `H-198`, `H-199`, `H-200`, `H-201`, `H-202`, `H-203`, `H-204`, `H-205`, `H-206`, `H-207`, `H-208`.
 
 
 ## The names
@@ -1848,7 +1848,7 @@ The big names the climb aims at, each on the one record that states the law on t
 
 ## Established results
 
-162 established results: 40 filled, 4 escaped, 44 in part, 12 different, 3 evaded, 5 not evaded, 19 not decided, 1 broken, 34 hollow.
+208 established results: 43 filled, 4 escaped, 44 in part, 12 different, 3 evaded, 5 not evaded, 19 not decided, 1 broken, 77 hollow.
 
 An established result is a published or measured result about objects the framework also has (a measured value, a published theorem or derivation, or a published objection), listed before it is tested (`registry/established.json`; the full text is `notes/HOLLOW-DIAMONDS.md`; drawn on the map as a diamond). Observations are targets, not put-ins. The list of everything green, named laws and established results, is `ESTABLISHED.md`. States: filled; escaped: a no-go theorem that does not apply, for a stated reason; filled in part or on a condition; different: the framework gives a definite other answer; evaded by incompleteness: a no-go theorem escaped only because something is not yet specified; not evaded: the no-go theorem bites; not decided; broken: the framework cannot reach it as it stands; hollow: listed, not yet tried.
 
@@ -2016,6 +2016,52 @@ An established result is a published or measured result about objects the framew
 | H-160 | Oganesson-294 inside the nuclide table's end | 2 | filled | `CRY-NEW-506` |
 | H-161 | Temperature of a moving body and the CMB dipole (Landsberg; Planck) | 1 | filled | `CRY-NEW-505` |
 | H-162 | Hydrogen's measured transitions and their Birge ratio (CODATA 2022) | 2 | in part | `CRY-NEW-448`, `CRY-NEW-504` |
+| H-163 | Special relativity: the full 3+1 Lorentz group SO+(3,1) | 1 | hollow |  |
+| H-164 | Galilean velocity addition and absolute time (v/c -> 0 limit) | 2 | filled | `CRY-075`, `CRY-733` |
+| H-165 | Thomas precession from non-collinear Lorentz boosts | 2 | hollow |  |
+| H-166 | CPT theorem for local Lorentz-invariant dynamics | 1 | hollow |  |
+| H-167 | Spin-statistics theorem from microcausality and SO+(3,1) | 1 | hollow |  |
+| H-168 | Yang-Mills non-abelian gauge field equations | 1 | hollow |  |
+| H-169 | Electroweak symmetry breaking and the Fermi constant | 1 | hollow |  |
+| H-170 | QCD asymptotic freedom and strong coupling at M_Z | 1 | hollow |  |
+| H-171 | GIM mechanism and absence of tree-level FCNC | 2 | hollow |  |
+| H-172 | Kobayashi-Maskawa CP violation and the Jarlskog invariant | 1 | hollow |  |
+| H-173 | Full nonlinear Einstein field equations | 1 | hollow |  |
+| H-174 | Newton inverse-square gravitation (weak-field slow limit) | 1 | filled | `CRY-083`, `CRY-736` |
+| H-175 | Kepler's third law from circular orbital angular momentum | 2 | filled | `CRY-083`, `CRY-736` |
+| H-176 | Kerr rotating black hole metric and spin-dependent ISCO | 1 | hollow |  |
+| H-177 | GWTC-1 compact binary merger remnant masses and spins | 2 | hollow |  |
+| H-178 | Laws of thermodynamics and Clausius entropy production | 1 | hollow |  |
+| H-179 | Planck blackbody spectral radiance law | 1 | hollow |  |
+| H-180 | Stefan-Boltzmann radiation law and Wien displacement limit | 2 | hollow |  |
+| H-181 | Bose-Einstein and Fermi-Dirac quantum statistical distributions | 1 | hollow |  |
+| H-182 | Callen-Welton fluctuation-dissipation theorem | 2 | hollow |  |
+| H-183 | Friedmann cosmic expansion equations | 1 | hollow |  |
+| H-184 | Hubble-Lemaitre expansion law and H0 (low-redshift limit) | 1 | hollow |  |
+| H-185 | Dark energy and late-time cosmic acceleration (Omega_Lambda) | 1 | hollow |  |
+| H-186 | Cosmic baryon asymmetry (Omega_b h^2) | 1 | hollow |  |
+| H-187 | Big Bang Nucleosynthesis constraints (N_nu, Omega_b h^2) | 1 | hollow |  |
+| H-188 | Non-relativistic Schrodinger equation as slow Dirac-walk limit | 1 | hollow |  |
+| H-189 | Canonical commutation [x, p] = i hbar and Robertson-Heisenberg uncertainty | 1 | hollow |  |
+| H-190 | Ehrenfest expectation-value limit | 2 | hollow |  |
+| H-191 | Aharonov-Bohm topological vector-potential phase | 1 | hollow |  |
+| H-192 | Feynman path integral sum-over-histories limit | 1 | hollow |  |
+| H-193 | Dynamical 3+1 Maxwell equations | 1 | hollow |  |
+| H-194 | Coulomb inverse-square law (static limit of Maxwell) | 1 | hollow |  |
+| H-195 | Relativistic Lorentz force on a charged walker | 1 | hollow |  |
+| H-196 | Compton scattering and Klein-Nishina cross section | 1 | hollow |  |
+| H-197 | Thomson scattering (low-energy limit of Klein-Nishina) | 2 | hollow |  |
+| H-198 | Casimir vacuum pressure between conducting plates | 2 | hollow |  |
+| H-199 | Hydrogen 21 cm ground-state hyperfine splitting | 1 | hollow |  |
+| H-200 | Anomalous Zeeman g_J splitting and linear hydrogen Stark effect | 2 | hollow |  |
+| H-201 | Fermi weak beta decay and free neutron lifetime | 1 | hollow |  |
+| H-202 | Gamow Coulomb-barrier alpha decay and Geiger-Nuttall law | 2 | hollow |  |
+| H-203 | Nuclear charge-radius saturation R ~ r0 A^(1/3) | 1 | hollow |  |
+| H-204 | Gell-Mann-Oakes-Renner chiral symmetry breaking relation | 2 | hollow |  |
+| H-205 | Gell-Mann-Okubo baryon octet mass relation | 2 | hollow |  |
+| H-206 | Unitarity optical theorem and Breit-Wigner resonance | 1 | hollow |  |
+| H-207 | Callan-Gross deep inelastic scattering parton relation | 2 | hollow |  |
+| H-208 | Three-flavour PMNS neutrino oscillation parameters | 1 | hollow |  |
 
 ## What is presupposed
 

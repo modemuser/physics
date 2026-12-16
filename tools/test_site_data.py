@@ -1082,6 +1082,25 @@ def check_start_here_card(site_dir: str) -> None:
     assert 'id="the-theories-on-one-map"' in book_txt, "book.html missing #the-theories-on-one-map anchor"
 
 
+def check_book_mobile_overflow(site_dir: str) -> None:
+    """Batch 19 (C): inline and display math and every book table stay scrollable within the 390 px viewport."""
+    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    m_mjx = re.search(r"(?:^|\n)mjx-container\s*\{([^}]*)\}", site_css)
+    assert m_mjx, "site.css missing bare mjx-container rule"
+    rule = m_mjx.group(1)
+    assert "max-width: 100%" in rule and "overflow-x: auto" in rule, (
+        f"bare mjx-container rule must bound and horizontally scroll inline equations: {rule!r}"
+    )
+    assert 'mjx-container:not([display="true"])' in site_css, "site.css missing inline mjx-container display rule"
+    book_txt = open(os.path.join(site_dir, "book.html"), encoding="utf-8").read()
+    unwrapped = [
+        m.group(0)
+        for m in re.finditer(r"<table\b[^>]*>", book_txt)
+        if not re.search(r"""class=["'](?:table-scroll|sheet-scroll|big-sheet-stage)["']""", book_txt[max(0, m.start() - 160):m.start()])
+    ]
+    assert not unwrapped, f"book.html has unwrapped tables: {unwrapped[:5]}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_sheets(site_dir)
@@ -1093,6 +1112,7 @@ def main() -> int:
     check_method(site_dir)
     check_front_page(site_dir)
     check_start_here_card(site_dir)
+    check_book_mobile_overflow(site_dir)
     check_homepage_cards(site_dir)
     check_claims_theme(site_dir)
     check_nav(site_dir)

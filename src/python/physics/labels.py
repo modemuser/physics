@@ -227,13 +227,41 @@ _SPECIAL = {
 }
 
 
+_IUPAC_ROOTS = {
+    "0": "nil",
+    "1": "un",
+    "2": "bi",
+    "3": "tri",
+    "4": "quad",
+    "5": "pent",
+    "6": "hex",
+    "7": "sept",
+    "8": "oct",
+    "9": "enn",
+}
+
+
+def _iupac_systematic_name(z: int) -> str:
+    """Systematic IUPAC 1979 element name from decimal digits of atomic number Z."""
+    roots = [_IUPAC_ROOTS[ch] for ch in str(z)]
+    stem = ""
+    for root in roots:
+        if stem.endswith("enn") and root == "nil":
+            stem += "il"
+        else:
+            stem += root
+    if stem.endswith("i"):
+        stem = stem[:-1]
+    return f"{stem}ium"
+
+
 def nucleus_name(A: int, Z: int) -> str:
     if (A, Z) in _SPECIAL:
         return _SPECIAL[(A, Z)]
     if 1 <= Z <= len(ELEMENTS):
         return f"{ELEMENTS[Z - 1]}-{A}"
     if Z > len(ELEMENTS):
-        return f"element-{Z}-{A}"
+        return f"{_iupac_systematic_name(Z)}-{A}"
     raise IndexError(f"invalid atomic number Z={Z}")
 
 

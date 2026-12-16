@@ -11,4 +11,4 @@ Read before bringing an old piece back. Each was in the old slideshow (16 Dec, g
 | Places (places) | "Places, I think it's also been superseded." |
 | Four waves (four-waves) | The same four-wave synthesis as the modem's counted side, which the modem page carries. |
 | The quantum walk with the row of seven (quantum-walk) | Not in the old slideshow; its row of seven is the broken one. The walks stay in the space-time piece. |
-| The engine's other twelve scenes (seeds, mirror, meetings, worldlines) | They needed the local server; only the two scenes the static page draws exactly stay. |
+| The hop on the screen (engine) | "One page needs a local server. So yeah, meh." Without the server only two of its fourteen scenes ran; not worth keeping. |

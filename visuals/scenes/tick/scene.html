@@ -132,10 +132,10 @@
       <div class="tick-grid">
         <div class="tick-panel">
           <h2 class="panel-h">
-            <span>8 rings of 30</span>
+            <span>Coxeter plane</span>
             <span class="panel-sub" id="hoverInfo"></span>
           </h2>
-          <canvas id="ringsCv" width="520" height="460" aria-label="240 roots on 8 rings of 30"></canvas>
+          <canvas id="ringsCv" width="520" height="460" aria-label="240 roots drawn on the Coxeter element's 8 rings of 30"></canvas>
           <div class="f-bar" id="fBar" aria-label="Filter by frames moved a day"></div>
         </div>
 
@@ -157,7 +157,7 @@
       <h1 class="deck-title">One holon ticking</h1>
       <span class="deck-readout">tick <span id="deck-tick">0</span> · day <span id="dayNum">0</span> · <span id="deck-day-readout">0 / 30</span></span>
     </div>
-    <p class="deck-caption">All 240 roots step one turn of nine reflections per tick, thirty a day, coloured by frames moved a day f(α) = ⟨α, b⟩.</p>
+    <p class="deck-caption">All 240 roots step one turn of nine reflections per tick, on the tick's 23 rings; after thirty ticks each is back. Drawn in the Coxeter plane, coloured by frames moved a day f(α) = ⟨α, b⟩.</p>
     <div class="deck-controls">
       <button id="deck-play" aria-pressed="true">Pause</button>
       <button id="deck-prev" aria-label="Step back one tick">−1 tick</button>
@@ -167,7 +167,7 @@
       <label>Speed <input id="deck-speed" type="range" min="1" max="15" value="1" aria-label="Ticks per second"></label>
     </div>
     <div class="deck-status">
-      <span><strong>Exact:</strong> w³⁰ = 1, 240 roots, 8 rings of 30; |f| counts 60, 60, 40, 30, 12, 10, 28 [CRY-053].</span>
+      <span><strong>Exact:</strong> w³⁰ = 1; the tick turns the 240 roots on its 23 rings (lengths 2, 3, 5, 6, 10, 15, 30); the drawing lays them on the Coxeter element's 8 rings of 30; |f| counts 60, 60, 40, 30, 12, 10, 28 [CRY-053].</span>
       <span><strong>Computed:</strong> coil closes in 30 / gcd(30, f) ticks [CRY-830].</span>
       <span><strong>Reading:</strong> day = 30 ticks [CRY-831].</span>
     </div>
@@ -298,7 +298,7 @@
     // Populate Numbers fold
     const numTable = $("numTable");
     numTable.innerHTML =
-      "<tr><th>|f|</th><th>roots</th><th>+f / −f</th><th>coil ticks</th><th>frames / coil</th><th>W rings</th></tr>" +
+      "<tr><th>|f|</th><th>roots</th><th>+f / −f</th><th>coil ticks</th><th>frames / coil</th><th>tick rings</th></tr>" +
       F_ORDER.map(af => {
         const cnt = D.abs_f_counts[af];
         const ringList = D.rings.filter(rg => Math.abs(rg.f) === af);
@@ -343,7 +343,7 @@
         ctx.stroke();
       });
 
-      // Highlight picked root's W-orbit polygon on the 8 rings
+      // Highlight the picked root's ring under the tick, drawn in the Coxeter plane
       const selRoot = D.roots[st.sel];
       const ring = D.rings[selRoot.ring_idx];
       ctx.save();
@@ -408,7 +408,7 @@
       ctx.fillText("solid +f · ring −f", 10, 10);
 
       ctx.textAlign = "right";
-      ctx.fillText("8 × 30 = 240", w - 10, 10);
+      ctx.fillText("Coxeter element: 8 × 30", w - 10, 10);
     }
 
     function drawCoil() {

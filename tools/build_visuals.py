@@ -35,7 +35,6 @@ SRC = os.path.join(ROOT, "visuals")
 MODEM = ("modem", "the-hinge", 0)
 PIECES = (
     ("tick", "frames-stack", 760),
-    ("engine", "one-e8-at-every-place", 760),
     ("space-time", "space-time", 780),
     ("stages", "other-link-sets", 820),
     ("sixteen", "one-generation", 880),
@@ -70,8 +69,9 @@ def _claim_ids() -> set[str]:
 def _values() -> dict:
     from physics.math.counts import DAY
     from physics.math.e8 import ROOTS, orbits, word
+    from physics.machine.tick import rings
     from physics.data import iaea
-    return {"day": DAY, "roots": len(ROOTS), "rings": len(orbits(word(range(1, 9)))), "e8": "E8", "top": "E12",
+    return {"day": DAY, "roots": len(ROOTS), "cox": len(orbits(word(range(1, 9)))), "tr": len(rings()), "e8": "E8", "top": "E12",
             "n": len(iaea.ground_states()), "z": len({z for z, _n in iaea.ground_states()})}
 
 
@@ -93,8 +93,10 @@ def _scene(key: str, sec: str, ids: set[str]) -> str:
 
 def build(site_dir: str) -> str:
     out = os.path.join(site_dir, "visuals")
-    if os.path.isdir(os.path.join(out, "lib")):
-        shutil.rmtree(os.path.join(out, "lib"))
+    if os.path.isdir(out):   # every piece is rebuilt: a dropped one leaves nothing behind (files such as modem.html stay)
+        for name in os.listdir(out):
+            if os.path.isdir(os.path.join(out, name)):
+                shutil.rmtree(os.path.join(out, name))
     shutil.copytree(os.path.join(SRC, "lib"), os.path.join(out, "lib"))
     ids, vals = _claim_ids(), _values()
     new_modem = os.path.isfile(os.path.join(out, "modem.html"))

@@ -33,14 +33,13 @@ import numpy as np  # noqa: E402
 MODEM = ("modem", "the-hinge")              # first, and a link only: another car rebuilds it as visuals/modem.html
 KEPT = {
     "tick": "frames-stack",                  # eight rings of thirty
-    "engine": "one-e8-at-every-place",       # the piece that needed a local server
     "space-time": "space-time",              # the cube, the storeys and the walks
     "stages": "other-link-sets",
     "sixteen": "one-generation",
     "nuclear-chart": "nucleus-in-units-of-e8",
     "elements": "nucleus-in-units-of-e8",
 }
-DROPPED = ("three-views", "nine-holons", "nesting", "places", "four-waves", "row-of-seven", "row7", "quantum-walk")
+DROPPED = ("engine", "three-views", "nine-holons", "nesting", "places", "four-waves", "row-of-seven", "row7", "quantum-walk")
 OLD_LOWEST_SPEED = 1                          # the old dial: min 1, default 4 ticks a second
 RETIRED = re.compile(r"\bplates?\b|holon[ _-]?nets?|\bworld\b|\btower\b|\bspine\b|\bropes?\b|\bgates?\b|\bNOR\b"
                      r"|\bNAND\b|\btom\b|the-one|(?<!\.)\bfloors?\b|\bslabs?\b|\bwall\b|(?<![-#])\bhinge\b|\bmembrane\b"
@@ -107,7 +106,7 @@ def test_no_dropped_piece_appears() -> None:
     st = (comp / "space-time" / "scene.html").read_text(encoding="utf-8")
     assert "row7" not in st.lower() and "row 7" not in st.lower(), "the row of seven is still in space-time"
     listed = (ROOT / "visuals" / "DROPPED.md").read_text(encoding="utf-8")
-    for name in ("row of seven", "three views", "a root on its coil", "nesting", "places"):
+    for name in ("row of seven", "three views", "a root on its coil", "nesting", "places", "engine"):
         assert name in listed.lower(), f"DROPPED.md does not list {name}"
 
 
@@ -135,6 +134,24 @@ def test_every_piece_loads_from_the_static_site() -> None:
                                                r"|holodeck/index\.html|hypercube/index\.html|sheets/index\.html)", u):
                 bad.append(f"{rel}: leaves the visuals for {u}")
     assert not bad, "not static:\n" + "\n".join(bad[:30])
+
+
+def test_the_tick_is_not_the_coxeter_element() -> None:
+    """The drawing's eight rings of thirty are E8's Coxeter element's orbits; the tick w is another element of order
+    thirty, with its own 23 rings (tick.rings()). The visible text names the tick's 23 rings and never gives the tick
+    eight rings."""
+    from physics.machine import tick as T
+    n = len(T.rings())
+    scene = (_site() / "visuals" / "tick" / "scene.html").read_text(encoding="utf-8")
+    vis = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", scene, flags=re.S)
+    vis = re.sub(r"<[^>]+>", ". ", vis)
+    block = _index().split("id='tick'", 1)[1].split("</section>", 1)[0]
+    block = re.sub(r"<[^>]+>", ". ", block)
+    for where, txt in (("index", block), ("scene", vis)):
+        assert re.search(rf"\b{n} rings\b", txt), f"{where}: the tick's {n} rings are not named"
+        bad = re.findall(r"tick[^.;]*?\b(?:8|eight) rings", txt, re.I)
+        assert not bad, f"{where}: the tick given eight rings: {bad}"
+        assert "Coxeter" in txt, f"{where}: the drawing's eight rings are not said to be the Coxeter element's"
 
 
 def test_the_tick_is_slow_by_default() -> None:

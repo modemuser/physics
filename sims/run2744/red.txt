@@ -1,0 +1,38 @@
+FAIL test_rho_is_one_with_the_whole_cartan
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+FAIL test_the_tick_vacuum_does_not_mix_the_z_with_the_ring
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+FAIL test_the_tick_vacuum_puts_the_ring_above_the_z_prime_limits
+AttributeError: module 'physics.machine.condensate' has no attribute 'neutral_masses'
+AttributeError: module 'physics.machine.condensate' has no attribute 'neutral_masses'
+xfail test_the_structure_gives_the_rings_scale_above_the_z_prime_limits -- the ring's own condensate (a) is not forced in scale: the structure reads no ratio of its size to the weak one, so the PDG's floor on the Z' (3.9 TeV, about 43 m_Z) is not reached by a reading
+FAIL test_a_heavy_ring_raises_rho_above_one_through_mixing
+AttributeError: module 'physics.machine.condensate' has no attribute 'ring_condensate'
+FAIL test_the_ring_holds_twenty_roots_an_a4
+AttributeError: module 'physics.machine.condensate' has no attribute 'ring_roots'. Did you mean: 'gauge_roots'?
+FAIL test_a_ring_condensate_leaves_the_standard_model_whole
+AttributeError: module 'physics.machine.condensate' has no attribute 'ring_condensate'
+FAIL test_the_rings_charges_are_the_places
+AttributeError: module 'physics.machine.condensate' has no attribute 'ring_roots'. Did you mean: 'gauge_roots'?
+xfail test_some_vacuum_root_is_unseen_by_the_ring -- every colourless neutral doublet root has 6/5 of |v|^2 = 2 on the ring: a vacuum of one breaks the ring's charges, and if they are global, not gauge, each broken one leaves a massless Goldstone boson
+FAIL test_the_six_higgs_roots_share_one_x_part
+AttributeError: module 'physics.machine.condensate' has no attribute 'ring_mean_part'
+FAIL test_the_tick_vacuum_carries_no_lepton_number
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+FAIL test_the_tick_vacuum_is_one_doublet
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+FAIL test_the_photon_stays_massless_and_couples_as_q_with_the_whole_cartan
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+FAIL test_charge_is_kept_by_the_tick_vacuum_and_c_gives_the_same_masses
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbit_condensate'
+FAIL test_the_ring_is_the_families_and_x
+AttributeError: module 'physics.machine.condensate' has no attribute 'piece_norm_of'. Did you mean: 'piece_norm'?
+FAIL test_the_rank_splits_four_and_four_the_ring_one_galois_orbit_of_order_links
+AttributeError: module 'physics.machine.condensate' has no attribute 'piece_norm_of'. Did you mean: 'piece_norm'?
+xfail test_the_year_reads_the_ring_as_the_four_links_move -- the modem's move over a year, link_map(YEAR), has rank 0 on the ring (it reads only the day sum): no window of the default order reads the ring alone as the four links' move
+xfail test_a_linear_ring_momentum_gives_particle_and_antiparticle_one_energy -- a linear reading of the ring as (E, p) negates the energy under a -> -a (C, and CP), so a particle and its antiparticle would carry opposite energies; the ring's share of the modem's energy move (sum g^2, 6 |P_5 a|^2 a day) is C-even but quadratic, not a 4-vector
+FAIL test_the_modems_energy_move_gives_the_ring_its_share_c_even
+AttributeError: module 'physics.machine.condensate' has no attribute 'clock_energy'
+xfail test_with_the_ring_as_momentum_e_plus_e_minus_meet_in_the_photon_and_the_z_only -- e+ e- with the ring read as the links' (e): the electron's ring remainder (6/5 left, 4/5 right) is carried off only if the ring is the pair's momentum, which today's modem does not read (rank 0 on the ring over a year)

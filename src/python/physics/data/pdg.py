@@ -7,6 +7,7 @@ are the screen's targets, never inputs to the machine.
     summaries()      every row as the PDG gives it (particle id, property id, description, value, errors, unit, limit)
     value(pdgid)     one property by its PDG id (e.g. 'S016M', the proton's mass), as a Measured
     mass(particle)   a particle's mass by its PDG particle id (e.g. 'S016'), in MeV whatever unit the PDG uses
+    limit(pdgid)     a limit printed only as text ('> 5150'), its bound as the value (the Z' limits, node S056)
     values(pdgid)    every PDG value of a property with the PDG's comment ('Assuming normal ordering'), for the nodes
                      fetched whole (`registry/data/pdg_all_values.csv`, fetch_pdg.py --all-values)
     pmns(ordering)   the neutrino mixing (node S067): sin^2 of the three angles, the two splittings, the CP phase, for
@@ -83,6 +84,20 @@ def value(pdgid: str) -> Measured:
         if r['pdgid'] == pdgid:
             return Measured(pdgid, r['description'], float(r['value']), _num(r['error_positive']),
                             _num(r['error_negative']), r['unit'], r['is_limit'], r['value_text'])
+    raise KeyError(pdgid)
+
+
+@lru_cache(maxsize=None)
+def limit(pdgid: str) -> Measured:
+    """A limit the summary table prints only as text ('> 5150', 'OUR LIMIT'): its bound as the value, is_limit True,
+    no errors (run 2744; the Z' limits of node S056)."""
+    for r in summaries():
+        if r['pdgid'] == pdgid:
+            if not r['is_limit']:
+                raise ValueError(f"{pdgid} is not a limit")
+            text = r['value_text'].replace(' ', '')
+            bound = float(r['value']) if r['value'] else float(text.lstrip('<>').replace('E', 'e'))
+            return Measured(pdgid, r['description'], bound, None, None, r['unit'], True, r['value_text'])
     raise KeyError(pdgid)
 
 

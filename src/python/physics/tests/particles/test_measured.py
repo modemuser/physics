@@ -98,6 +98,7 @@ REVIEW_NAMES = {   # run 2580: what was taken from the 2024 Review (registry/dat
                   "delta_alpha_msbar_minus_onshell", "sin2_theta_w_msbar_mz", "sin2_theta_w_onshell",
                   "sin2_theta_eff_lepton", "inverse_alpha_msbar_mz_2022", "sin2_theta_w_msbar_mz_2022",
                   "inverse_alpha_onshell_mz_lep"},
+    "new physics": {"rho_0"},   # run 2744: the electroweak review, eq. 10.87a
 }
 
 

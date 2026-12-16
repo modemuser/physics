@@ -43,6 +43,7 @@ from .machine import test_arrow, test_bracket, test_cpt, test_cpt_sweep, test_hi
 from .machine import test_screen_layers
 from .machine import test_found_meetings
 from .machine import test_condensate
+from .machine import test_ring_heavy
 from .modem import test_fluid
 from .modem import test_meeting_fluid
 from .spacetime import test_walkers_fluid
@@ -85,6 +86,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("machine/screen layers", test_screen_layers),
     ("machine/found meetings", test_found_meetings),
     ("machine/condensate", test_condensate),
+    ("machine/ring_heavy", test_ring_heavy),
     ("modem/fluid", test_fluid),
     ("modem/meeting fluid", test_meeting_fluid),
     ("spacetime/walkers fluid", test_walkers_fluid),

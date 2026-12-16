@@ -16,6 +16,9 @@ four). The gauge algebra the masses are read on is found the same way: the roots
 period-3 spaces, with the Cartan of periods 1, 2 and 3 (the commutant of the fixed line inside what the ring of five
 does not touch).
 
+Run 2744 adds the ring: its 20 roots (an A4), a vacuum of several roots {v_i: |c_i|^2} and its masses, the tick's
+orbits as vacua, and what a day's squared bits hold from each clock.
+
 This module names nothing: which root condenses is the caller's (the dictionary names the roots). What it does not
 read: why one root condenses and not another, the condensate's size, the running of the one coupling.
 """
@@ -23,6 +26,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from functools import lru_cache
+from math import gcd
 from typing import Sequence
 
 import numpy as np
@@ -208,3 +212,149 @@ def mass_spectrum(v: Sequence[int], roots: Sequence[Sequence[int]], cartan: Sequ
         assert abs(float(f) - float(x)) < 1e-9, x
         out[f] = out.get(f, 0) + 1
     return out
+
+
+# ---------------------------------------------------------------- the ring: its roots, a vacuum of several roots (run 2744)
+#
+# A vacuum of several roots, Phi = sum_i c_i E_(v_i), is given as {v_i: |c_i|^2}. On the Cartan its mass matrix is
+#     M_hk = sum_i |c_i|^2 <h, v_i><k, v_i>,
+# a sum of positive rank-one pieces: a direction is massless only if no v_i sees it. Between the plane of periods 1
+# and 2 and the ring (period 5) the block is p (sum_i |c_i|^2 r_i)^T when every v_i has one plane part p and ring
+# part r_i: it vanishes when the weighted ring parts sum to zero, as they do on an orbit of w^6 (the identity on
+# periods 1, 2, 3, period 5 on the ring, where 1 + w + w^2 + w^3 + w^4 = 0).
+
+Vacuum = dict
+
+
+def ring_part(r: Sequence) -> Vec:
+    """P_5 r: the part on the tick's ring, ker Phi_5(w)"""
+    return _project(r, carrier_space(5))
+
+
+@lru_cache(maxsize=1)
+def ring_roots() -> tuple[e8.Root, ...]:
+    """the roots lying wholly in the ring (period 5)"""
+    return tuple(roots_in(carrier_space(5)))
+
+
+def orbit(v: Sequence[int], power: int) -> list[e8.Root]:
+    """the orbit of a root under w^power, in the order w^power carries it"""
+    wp = np.linalg.matrix_power(tick.tick_matrix().astype(np.int64), power)
+    out = [e8.Root(tuple(int(x) for x in v))]
+    while True:
+        nxt = e8.act(wp, out[-1])
+        if nxt == out[0]:
+            return out
+        out.append(nxt)
+
+
+def orbit_condensate(v: Sequence[int], power: int) -> Vacuum:
+    """the vacuum w^power keeps (up to phases): the orbit of v with equal weights, sum |c_i|^2 = 1"""
+    o = orbit(v, power)
+    return {r: Fraction(1, len(o)) for r in o}
+
+
+def ring_condensate() -> list[e8.Root]:
+    """one orbit of the tick on the ring's roots (the first in e8.ROOTS order; the 20 are four orbits of five, each
+    spanning the ring, all giving the same masses (3 - phi)/5 and (2 + phi)/5 twice each)"""
+    return orbit(ring_roots()[0], 1)
+
+
+def ring_sum(vacuum: Vacuum) -> Vec:
+    """sum_i |c_i|^2 P_5 v_i"""
+    parts = [(c, ring_part(v)) for v, c in vacuum.items()]
+    return tuple(sum((c * p[j] for c, p in parts), Fraction(0)) for j in range(RANK))
+
+
+def mixing(vacuum: Vacuum, rows: Sequence[Vec], cols: Sequence[Vec]) -> list[list[Fraction]]:
+    """the Cartan mass matrix's block sum_i |c_i|^2 <h, v_i><k, v_i>, h in rows, k in cols (exact)"""
+    return [[sum((c * form(h, v) * form(k, v) for v, c in vacuum.items()), Fraction(0)) for k in cols] for h in rows]
+
+
+def unseen_by(vacuum: Vacuum, space: Sequence[Vec]) -> list[Vec]:
+    """a basis of the directions h in span(space) with <h, v> = 0 for every root v of the vacuum"""
+    rows = [[form(s, v) for s in space] for v in vacuum]
+    return [tuple(sum((c[k] * Fraction(space[k][j]) for k in range(len(space))), Fraction(0)) for j in range(RANK))
+            for c in _nullspace(rows, len(space))]
+
+
+def _rational_or_float(x: float) -> Fraction | float:
+    """a Fraction where x is one (denominator up to 1000, to 1e-10), else x to nine places"""
+    f = Fraction(float(x)).limit_denominator(1000)
+    return f if abs(float(f) - x) < 1e-10 else round(float(x), 9)
+
+
+def neutral_masses(vacuum: Vacuum, cartan: Sequence[Vec], plane: Sequence[Vec]) -> list[tuple[Fraction | float, float]]:
+    """the Cartan's masses squared (one coupling, |Phi| = 1), each with its direction's share in the plane (0 below 1e-9):
+    eigenvalues of sum_i |c_i|^2 v_i v_i^T on an orthonormal basis of span(cartan); a Fraction where rational"""
+    Q = _orthonormal(cartan)
+    C8 = _C.astype(np.float64)
+    vs = [(float(c), np.array([float(x) for x in v]) @ C8 @ Q) for v, c in vacuum.items()]
+    M = sum((c * np.outer(x, x) for c, x in vs), np.zeros((Q.shape[1], Q.shape[1])))
+    P = _orthonormal(plane)
+    vals, vecs = np.linalg.eigh(M)
+    out = []
+    for k in range(len(vals)):
+        h = Q @ vecs[:, k]                                   # the eigen-direction in simple-root coordinates
+        share = float(np.sum((P.T @ C8 @ h) ** 2))
+        out.append((_rational_or_float(0.0 if abs(vals[k]) < 1e-12 else vals[k]), share if share > 1e-9 else 0.0))
+    return out
+
+
+def mass_matrix_of(vacuum: Vacuum, roots: Sequence[Sequence[int]], cartan: Sequence[Vec]) -> NDArray[np.float64]:
+    """M_AB = Re <[T_A, Phi], [T_B, Phi]>, Phi = sum_i c_i E_(v_i), c_i = sqrt(|c_i|^2) > 0"""
+    ad = bracket.ad_matrices()
+    A = sum((np.sqrt(float(c)) * ad[e8.INDEX[e8.Root(tuple(int(t) for t in v))]].astype(np.float64)
+             for v, c in vacuum.items()), np.zeros((bracket.DIM, bracket.DIM)))
+    T = generators(roots, cartan)
+    moved = -(A @ T)
+    n = T.shape[1]
+    return np.array([[_hermitian(moved[:, a], moved[:, b]).real for b in range(n)] for a in range(n)])
+
+
+def mass_spectrum_of(vacuum: Vacuum, roots: Sequence[Sequence[int]], cartan: Sequence[Vec]) -> dict:
+    """the eigenvalues of mass_matrix_of with multiplicities (Fractions where rational, floats otherwise)"""
+    out: dict = {}
+    for x in np.linalg.eigvalsh(mass_matrix_of(vacuum, roots, cartan)):
+        f = _rational_or_float(0.0 if abs(x) < 1e-12 else float(x))
+        out[f] = out.get(f, 0) + 1
+    return out
+
+
+def charged_mass(vacuum: Vacuum, roots: Sequence[Sequence[int]]) -> Fraction:
+    """the mass squared of the generators of the roots lying in the period-2 space (one value, checked)"""
+    two = [r for r in roots if piece_norm(r, 2) == 2]
+    spec = {m for m in mass_spectrum_of(vacuum, two, ())}
+    assert len(spec) == 1, spec
+    return spec.pop()
+
+
+def ring_masses(roots: Sequence[Sequence[int]]) -> list[float]:
+    """the masses squared of the ring's four Cartan directions under a vacuum of the given roots, equal weights"""
+    vac = {e8.Root(tuple(int(t) for t in r)): Fraction(1, len(roots)) for r in roots}
+    return sorted(float(m) for m, _ in neutral_masses(vac, carrier_space(5), carrier_space(1)))
+
+
+def clock_energy(a: Sequence[int]) -> dict[int, Fraction]:
+    """a day's sum of squared bits from each clock: {d: sum_(t < 30) <w^(t+1) P_d a, theta>^2}"""
+    w = tick.tick_matrix().astype(np.int64)
+    row = [int(x) for x in np.array(e8.THETA, dtype=np.int64) @ _C]
+    out = {}
+    for d in (1, 2, 3, 5):
+        x = list(_project(a, carrier_space(d)))
+        tot = Fraction(0)
+        for _ in range(tick.DAY):
+            x = [sum((int(w[i][j]) * x[j] for j in range(RANK)), Fraction(0)) for i in range(RANK)]
+            tot += sum((row[i] * x[i] for i in range(RANK)), Fraction(0)) ** 2
+        out[d] = tot
+    return out
+
+
+def galois_orbit(d: int) -> tuple[int, ...]:
+    """the k with w's eigenvalues on ker Phi_d(w) equal to zeta_d^k: Phi_d(w) vanishes there and Phi_d is irreducible
+    over Q, so w's characteristic polynomial on it is Phi_d when its dimension is Phi_d's degree; its roots are the
+    zeta_d^k with k prime to d, one orbit of Gal(Q(zeta_d)/Q) (exact, no angle read)"""
+    units = tuple(k for k in range(1, d) if gcd(k, d) == 1)
+    if len(carrier_space(d)) != len(units):
+        raise ValueError(f"ker Phi_{d}(w) has dimension {len(carrier_space(d))}, Phi_{d} degree {len(units)}")
+    return units

@@ -1,0 +1,21 @@
+ok test_rho_is_one_with_the_whole_cartan
+ok test_the_tick_vacuum_does_not_mix_the_z_with_the_ring
+xfail test_the_tick_vacuum_puts_the_ring_above_the_z_prime_limits -- the tick's vacuum leaves the ring's four directions at the weak scale: m^2/m_Z^2 = 0.0955, 0.0955, 0.6545, 0.6545 against the PDG's floor (42.8)^2
+xfail test_the_structure_gives_the_rings_scale_above_the_z_prime_limits -- the ring's own condensate (a) is not forced in scale: the structure reads no ratio of its size to the weak one, so the PDG's floor on the Z' (3.9 TeV, about 43 m_Z) is not reached by a reading
+ok test_a_heavy_ring_raises_rho_above_one_through_mixing
+ok test_the_ring_holds_twenty_roots_an_a4
+ok test_a_ring_condensate_leaves_the_standard_model_whole
+ok test_the_rings_charges_are_the_places
+xfail test_some_vacuum_root_is_unseen_by_the_ring -- every colourless neutral doublet root has 6/5 of |v|^2 = 2 on the ring: a vacuum of one breaks the ring's charges, and if they are global, not gauge, each broken one leaves a massless Goldstone boson
+ok test_the_six_higgs_roots_share_one_x_part
+xfail test_the_tick_vacuum_carries_no_lepton_number -- the tick's vacuum holds 2 lepton-shaped roots (L on a pair with k0) beside the Higgs-shaped: it carries lepton number
+xfail test_the_tick_vacuum_is_one_doublet -- the tick's vacuum is an orbit of 5 roots on 5 pairs of ring places, not one doublet
+ok test_the_photon_stays_massless_and_couples_as_q_with_the_whole_cartan
+ok test_charge_is_kept_by_the_tick_vacuum_and_c_gives_the_same_masses
+xfail test_the_carriers_that_are_e12s_steps_lie_in_the_ring -- the carriers tau_j - tau_k that run 1804 carries onto E12's steps n_a - n_b are roots with parts on every clock: squared parts on periods (1, 2, 3, 5) = (1/30, 1/2, 2/3, 4/5); (2/15, 0, 2/3, 6/5); (3/10, 1/2, 0, 6/5): the steps of space come from the copies (reading B), not from the tick's ring
+xfail test_the_rings_form_is_the_minkowski_form_of_a_four_momentum -- the ring's form is positive definite (signature (4, 0)): no linear reading of its four directions carries the Minkowski form of a 4-momentum
+ok test_the_rank_splits_four_and_four_the_ring_one_galois_orbit_of_order_links
+xfail test_the_year_reads_the_ring_as_the_four_links_move -- the modem's move over a year, link_map(YEAR), has rank 0 on the ring (it reads only the day sum): no window of the default order reads the ring alone as the four links' move
+xfail test_a_linear_ring_momentum_gives_particle_and_antiparticle_one_energy -- a linear reading of the ring as (E, p) negates the energy under a -> -a (C, and CP), so a particle and its antiparticle would carry opposite energies; the ring's share of the modem's energy move (sum g^2, 6 |P_5 a|^2 a day) is C-even but quadratic, not a 4-vector
+ok test_the_modems_energy_move_gives_the_ring_its_share_c_even
+xfail test_with_the_ring_as_momentum_e_plus_e_minus_meet_in_the_photon_and_the_z_only -- e+ e- with the ring read as the links' (e): the electron's ring remainder (6/5 left, 4/5 right) is carried off only if the ring is the pair's momentum, which today's modem does not read (rank 0 on the ring over a year)

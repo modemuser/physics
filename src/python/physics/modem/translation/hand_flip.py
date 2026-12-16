@@ -23,8 +23,8 @@ SPACE = 3
 def rest_state() -> np.ndarray:
     """one hand's rest state at q = 0: a fixed vector of V_L(0) = Rev S8, on the first eight of the sixteen components"""
     w, vecs = np.linalg.eigh(W.REV @ W.S8)
-    psi = np.zeros(16, dtype=complex)
-    psi[:8] = vecs[:, np.isclose(w, 1)][:, 0]
+    psi = np.zeros(2 * len(w), dtype=complex)                # two hands of eight
+    psi[:len(w)] = vecs[:, np.isclose(w, 1)][:, 0]
     return psi
 
 

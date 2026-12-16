@@ -443,6 +443,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Quantum mechanics on the walk": ("est_quantum", "foundation_bounds"),
     "Electromagnetism and light": ("est_electromagnetism",),
     "Phases and the clock": ("phase_reach",),
+    "Units: the tick, the bit and the mass scale": ("tick_and_bit", "tree", "mass_scale"),
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds", "size_two", "bit_readings"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices"),

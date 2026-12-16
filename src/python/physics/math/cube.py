@@ -270,7 +270,7 @@ def positive_roots_filled(frame: str = "bit", bits: bool = False) -> list[tuple[
 # a mass of m a tick makes 2m/pi flips a tick, so m = (pi/2) (flips per tick), a quarter turn per flip rate.
 TICK_AND_BIT = ("tick", "bit")
 ON_TICK_AND_BIT: dict[str, tuple[int, int]] = {"M": (-1, 0), "L": (1, 0), "T": (1, 0), "bit": (0, 1)}
-MARGOLUS_LEVITIN_FACTOR = Fraction(1, 4)                    # of a turn: the walk's rest energy per flip rate, pi/2
+MARGOLUS_LEVITIN_FACTOR = Fraction(1, 4)    # number: of a turn, the walk's rest energy per flip rate (pi/2), hand_flip
 
 # The quantities as the SI defines them, over UNITS (M, L, T, bit) (definitions, nothing measured); temperature is an
 # energy per bit (run 2769)

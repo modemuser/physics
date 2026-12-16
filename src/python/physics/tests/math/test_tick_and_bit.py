@@ -45,13 +45,25 @@ def _tick_s() -> float:
 
 def _bits_per_tick(label: str) -> Fraction:
     """the package's bits per tick of a body: the ticks with a bit in a day over its roots, per tick of the day"""
-    from physics.machine import tick
+    from physics.modem import readout
     from physics.math.counts import DAY
     from physics.observer import dictionary as D
-    return Fraction(sum(tick.counts(r)[1] for r in D.body_roots(label)), DAY)
+    return Fraction(sum(readout.counts(r)[1] for r in D.body_roots(label)), DAY)
 
 
-def _mass_kg(nu: Fraction) -> float:
+def _flips_per_tick(label: str) -> float:
+    """the body's flips per tick through the step from the chronon's rate to the body's (run 2778): the proton's
+    nu_p = (2/pi) sqrt(alpha_G), alpha_G the machine's 2^-127 read by the proton (ansätze gravity_halvings,
+    gravity_full_turn); the electron's nu_p over the package's m_p/m_e (numbers.proton_electron_ratio, 6 pi^5, a count
+    match)"""
+    from physics.modem.demodulation import numbers
+    from physics.modem.modulation import mass_scale
+    from physics.tests.modem.modulation.test_mass_scale import _alpha_G_read
+    nu_p = mass_scale.flips_per_tick(mass_scale.body_over_planck(_alpha_G_read()))
+    return {"proton": nu_p, "electron": nu_p / numbers.proton_electron_ratio()}[label]
+
+
+def _mass_kg(nu: Fraction | float) -> float:
     c = _value("speed of light in vacuum")
     return float(C.MARGOLUS_LEVITIN_FACTOR) * alphabet.turn() * float(nu) * _hbar() / (c * c * _tick_s())
 
@@ -115,21 +127,24 @@ def test_the_walks_hand_flips_at_the_margolus_levitin_time() -> None:
     assert C.MARGOLUS_LEVITIN_FACTOR == Fraction(1, 4)                     # of a turn: pi/2
 
 
-@expected_failure("the package's bits per tick of the electron's root (L, 15 of 30 ticks: 1/2) read as flips per "
-                  "tick give (pi/2)(1/2) Planck masses = 1.7e-8 kg, 1.9e22 times CODATA's m_e: the hierarchy is not in "
-                  "the day's counts")
+@expected_failure("through the halvings (run 2778) nu_e = (2/pi) 2^-127/2 x 1.00244 / (6 pi^5) = 2.6646e-23 gives "
+                  "m_e 2.31e-5 heavy (6 pi^5 is 1.88e-5 low, a count match; m_p 4.3e-6 high); run 2777's reading of the "
+                  "day's counts (15 of 30 ticks: 1/2) missed by 1.9e22, the step from the chronon's rate to the body's "
+                  "skipped")
 def test_the_electron_mass_is_pi_over_two_hbar_bits_per_tick() -> None:
-    """Target (CODATA 2022): m_e = 9.1093837139e-31 kg = (pi/2) hbar nu_e / (c^2 tick), nu_e the electron's bits per
-    tick from the package."""
-    m = _mass_kg(_bits_per_tick("electron"))
+    """Target (CODATA 2022): m_e = 9.1093837139e-31 kg = (pi/2) hbar nu_e / (c^2 tick), nu_e the electron's flips per
+    tick from the package: the proton's (2/pi) sqrt(alpha_G) over the package's m_p/m_e (run 2778)."""
+    m = _mass_kg(_flips_per_tick("electron"))
     assert math.isclose(m, _value("electron mass"), rel_tol=1e-6), m
 
 
-@expected_failure("the proton's three roots (u, Q, d: 12 + 16 + 14 = 42 bits a day, 7/5 a tick) give 4.8e-8 kg, "
-                  "2.9e19 times CODATA's m_p")
+@expected_failure("through the halvings (run 2778) nu_p = (2/pi) sqrt(alpha_G read by the proton) gives m_p 4.3e-6 "
+                  "high: 0.39 of the 1.1e-5 a mass carries from G, but not 1e-6 (no mass in kilograms from the tick "
+                  "can beat G's uncertainty); run 2777's day's counts (42 bits a day, 7/5 a tick) missed by 2.9e19")
 def test_the_proton_mass_is_pi_over_two_hbar_bits_per_tick() -> None:
-    """Target (CODATA 2022): m_p = 1.67262192595e-27 kg = (pi/2) hbar nu_p / (c^2 tick)."""
-    m = _mass_kg(_bits_per_tick("proton"))
+    """Target (CODATA 2022): m_p = 1.67262192595e-27 kg = (pi/2) hbar nu_p / (c^2 tick), nu_p the proton's flips per
+    tick from the package: (2/pi) sqrt(alpha_G), the halvings (run 2778)."""
+    m = _mass_kg(_flips_per_tick("proton"))
     assert math.isclose(m, _value("proton mass"), rel_tol=1e-6), m
 
 
@@ -142,18 +157,21 @@ def test_the_proton_electron_mass_ratio_is_a_ratio_of_bits_per_tick() -> None:
 
 # ---------------------------------------------------------------- 3: length is ticks per bit
 
-@expected_failure("(2/pi) links / (1/2) = 1.27 Planck lengths, not 3.86e-13 m")
+@expected_failure("through the halvings (run 2778): (2/pi) links / nu_e is 2.31e-5 short of 3.8616e-13 m, the "
+                  "electron mass's miss (6 pi^5); run 2777's 1/2 a tick gave 1.27 Planck lengths")
 def test_the_electrons_compton_length_is_ticks_per_bit() -> None:
-    """Target (CODATA 2022): the electron's reduced Compton wavelength 3.8615926744e-13 m = (2/pi) c tick / nu_e."""
-    lam = C.compton_links(_bits_per_tick("electron")) * _value("speed of light in vacuum") * _tick_s()
+    """Target (CODATA 2022): the electron's reduced Compton wavelength 3.8615926744e-13 m = (2/pi) c tick / nu_e, nu_e
+    through the halvings (run 2778)."""
+    lam = C.compton_links(_flips_per_tick("electron")) * _value("speed of light in vacuum") * _tick_s()
     assert math.isclose(lam, _value("reduced Compton wavelength"), rel_tol=1e-6), lam
 
 
-@expected_failure("(2/pi) links / (7/5) = 0.45 Planck lengths, not 2.10e-16 m")
+@expected_failure("through the halvings (run 2778): (2/pi) links / nu_p is 4.3e-6 short of 2.103e-16 m, within G's "
+                  "share (1.1e-5) but not 1e-6; run 2777's 7/5 a tick gave 0.45 Planck lengths")
 def test_the_protons_compton_length_is_ticks_per_bit() -> None:
     """Target (CODATA 2022): the proton's reduced Compton wavelength, the Compton wavelength 1.3214098536e-15 m over a
-    turn, = (2/pi) c tick / nu_p."""
-    lam = C.compton_links(_bits_per_tick("proton")) * _value("speed of light in vacuum") * _tick_s()
+    turn, = (2/pi) c tick / nu_p, nu_p through the halvings (run 2778)."""
+    lam = C.compton_links(_flips_per_tick("proton")) * _value("speed of light in vacuum") * _tick_s()
     assert math.isclose(lam, _value("proton Compton wavelength") / alphabet.turn(), rel_tol=1e-6), lam
 
 
@@ -210,6 +228,7 @@ def test_the_size_two_bit_is_theta_read_against_itself() -> None:
     size-two bit is <theta, theta> = 2, the read-out read against itself. At every tick exactly two roots carry it (one
     at theta, one at -theta); over a day they are the 60 roots Q and Qbar, once each."""
     from physics.machine import tick
+    from physics.modem import readout
     from physics.math.e8 import ROOTS, THETA, inner
     from physics.observer import dictionary as D
     assert inner(THETA, THETA) == 2
@@ -219,7 +238,7 @@ def test_the_size_two_bit_is_theta_read_against_itself() -> None:
     carriers = set()
     for r in ROOTS:
         v = np.array(r)
-        for t, g in enumerate(tick.bits(r)):
+        for t, g in enumerate(readout.bits(r)):
             assert (abs(g) == 2) == (np.array_equal(v, th) or np.array_equal(v, -th)), (r, t)
             if abs(g) == 2:
                 per_tick[t] += 1
@@ -245,10 +264,10 @@ def test_the_cubes_two_is_the_square_spanned_by_two_norm_two_roots() -> None:
 def test_the_two_left_over_is_the_size_two_bit() -> None:
     """Target (Tom, 16 Dec): the 2 left over in the tick-and-bit base (det(c, hbar, G), lambda_C r_s = 2 l_P^2) is the
     size-two bit (|g| = 2 on Q and Qbar): so a body's 2 in lambda_C r_s counts its size-two bits a day (two a tick)."""
-    from physics.machine import tick
+    from physics.modem import readout
     from physics.observer import dictionary as D
     for label in ("electron", "proton"):
-        size_two = sum(1 for r in D.body_roots(label) for g in tick.bits(r) if abs(g) == 2)
+        size_two = sum(1 for r in D.body_roots(label) for g in readout.bits(r) if abs(g) == 2)
         nu = _bits_per_tick(label)
         assert C.compton_links(nu) * C.schwarzschild_links(nu) == _two_of(size_two)
 
@@ -300,10 +319,10 @@ def test_a_bit_is_an_area_of_tick_squares() -> None:
 def test_the_four_of_a_bit_of_horizon_is_the_size_two_bit_squared() -> None:
     """Target (Tom, 16 Dec: "two steps to enclose a square"): the 4 tick-squares of a nat of horizon is the size-two
     bit squared, so a body without a size-two bit would carry another number."""
-    from physics.machine import tick
+    from physics.modem import readout
     from physics.observer import dictionary as D
     for label in ("electron", "proton"):
-        size_two = sum(1 for r in D.body_roots(label) for g in tick.bits(r) if abs(g) == 2)
+        size_two = sum(1 for r in D.body_roots(label) for g in readout.bits(r) if abs(g) == 2)
         assert C.horizon_area_per_nat() == (2 * size_two) ** 2, label
 
 
@@ -330,10 +349,10 @@ def test_every_quantity_is_a_count_of_ticks_once_c_hbar_g_are_one() -> None:
 def test_a_bodys_mass_per_tick_is_omega_over_alpha() -> None:
     """Target (Tom, 16 Dec; CODATA m_e): with a bit a carrying tick, bits per tick is the pure number omega/alpha = 1/N
     (N the clock alpha/omega), and the electron's mass is omega/alpha of its roots in Planck masses."""
-    from physics.machine import tick
+    from physics.modem import readout
     from physics.observer import dictionary as D
-    E = sum(tick.counts(r)[0] for r in D.body_roots("electron"))
-    Q = sum(tick.counts(r)[1] for r in D.body_roots("electron"))
+    E = sum(readout.counts(r)[0] for r in D.body_roots("electron"))
+    Q = sum(readout.counts(r)[1] for r in D.body_roots("electron"))
     planck_mass = math.sqrt(_hbar() * _value("speed of light in vacuum") / _value("Newtonian constant of gravitation"))
     assert math.isclose(Q / E, _value("electron mass") / planck_mass, rel_tol=1e-6)
 

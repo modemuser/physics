@@ -54,13 +54,14 @@ def test_the_reading_point_is_twice_the_unified_angle_less_one() -> None:
 
 
 def test_what_is_put_in_is_one_entry_in_config_with_its_price() -> None:
-    """Rule 4: the identification (the modem reads where the bit share equals the full-symmetry angle) is one put-in
-    in config, with its price; turned, it moves every coupling the package reads, through the package's own code."""
+    """Rule 4: the identification (the modem reads where the bit share equals the full-symmetry angle) is one entry
+    in config, with its price (an ansatz since 16 Dec: chosen, and it reaches alpha at zero); turned, it moves every
+    coupling the package reads, through the package's own code."""
     from physics.modem.projection import reading_point as R
     from physics.modem.modulation import tick_laws
     from physics.modem.translation import unification as U
     s = config.setting("reading_share")
-    assert s.kind == "put in" and "reading_share" in config.PRICES and config.number_class("reading_share").number == "switch"
+    assert s.kind == "ansatz" and "reading_share" in config.PRICES and config.number_class("reading_share").number == "switch"
     assert s.value == "unified weak angle"
     with config.override(reading_share=Fraction(1, 3)):
         assert R.reading_point() == Fraction(-1, 3)
@@ -328,12 +329,13 @@ def test_alpha_w_at_mz_is_the_pdgs() -> None:
     assert abs(1 / float(tick_laws.weak_coupling()) - v) <= s
 
 
-@expected_failure("alpha_W = weak_per_day/ℸ = 1/30 is a count match in config (one per tick of a day, run 2372); no "
-                  "share of the structure set equal to an angle of E8 gives it the way 3/8 gives the reading point")
+@expected_failure("alpha_W = weak_per_day/ℸ = 1/30 is a count match in config (one per tick of a day, run 2372; an "
+                  "ansatz since 16 Dec); no share of the structure set equal to an angle of E8 gives it the way 3/8 "
+                  "gives the reading point")
 def test_alpha_w_is_derived_like_the_reading_point() -> None:
     """Target: alpha_W, the other leg of alpha_em = alpha_W sin^2 theta_W, comes from the structure (a tested law), not
-    from a put-in: config holds no weak_per_day as a put-in."""
-    assert config.setting("weak_per_day").kind != "put in"
+    from a put-in or an ansatz: config holds weak_per_day as neither."""
+    assert config.setting("weak_per_day").kind not in ("put in", "ansatz")
 
 
 def main() -> int:

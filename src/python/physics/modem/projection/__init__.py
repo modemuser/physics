@@ -104,7 +104,8 @@ def weak_mixing(u: Fraction) -> Fraction:
 
 
 def weak_coupling(day: int | None = None) -> Fraction:
-    """alpha_W = g^2/(4 pi) = 1/ℸ: one per tick of a day (modem.modulation.tick_laws.weak_coupling)."""
+    """alpha_W = g^2/(4 pi) = 1/ℸ: one per tick of a day (modem.modulation.tick_laws.weak_coupling).
+    ansatz: weak_per_day"""
     return tick_laws.weak_coupling(day)
 
 
@@ -128,8 +129,9 @@ def fine_structure(u: Fraction) -> Fraction:
 
 def gravitational_coupling(u: Fraction) -> Fraction:
     """alpha_G = G m^2/(hbar c) in the machine: the charge's coupling halved once per tick of the year,
-    alpha(u) 2^-ℶ = (1 - u^2)/ℶ x 2^-ℶ; at the hinge 2^-127 (run 2530). The halvings are a put-in read in
-    modem.modulation.tick_laws (config "gravity_halvings": a count match on CODATA's alpha_G, run 2469; no mechanism yet)."""
+    alpha(u) 2^-ℶ = (1 - u^2)/ℶ x 2^-ℶ; at the hinge 2^-127 (run 2530). The halvings are read in
+    modem.modulation.tick_laws (config "gravity_halvings": a count match on CODATA's alpha_G, run 2469; no mechanism yet).
+    ansatz: gravity_halvings"""
     return tick_laws.gravitational_coupling(u)
 
 

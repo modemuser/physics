@@ -61,6 +61,20 @@ def test_the_gravity_full_turn_is_an_ansatz() -> None:
         "test_target_the_hubble_constant_from_the_package_is_plancks")
 
 
+MOVED_16_DEC = ("gravity_halvings", "reading_share", "weak_per_day", "nucleon_spin_split")
+
+
+def test_the_steps_the_sweep_found_are_ansatze() -> None:
+    """16 Dec: four put-ins that reach a green target but were chosen are ansätze: gravity's 120 halvings (the other
+    half of gravity with the full turn), the reading share (the modem reads at the unified weak angle), alpha_W = 1/30,
+    and the quarter of the spin-isospin split a nucleon pair feels. strong_per_day stays a put-in: no green test
+    compares alpha_s = 1/10 with a measured value (alpha_s(M_Z) = 0.118 is an expected failure)."""
+    names = {t.name for t in ansatze()}
+    assert set(MOVED_16_DEC) <= names, set(MOVED_16_DEC) - names
+    assert config.setting("strong_per_day").kind == "put in"
+    assert config.SETTINGS["gravity_halvings"].reaches[:2] == config.SETTINGS["gravity_full_turn"].reaches
+
+
 def main() -> int:
     return run_module(globals())
 

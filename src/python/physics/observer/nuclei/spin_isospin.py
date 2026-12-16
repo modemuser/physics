@@ -158,7 +158,8 @@ def ground_pull_by_choices(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
 
 
 def pull_per_pair(A: int, Z: int) -> float:
-    """the pull per pair (units of w): the seesaws' SU(4) mean, 30, plus the share s of the day's own split"""
+    """the pull per pair (units of w): the seesaws' SU(4) mean, 30, plus the share s of the day's own split.
+    ansatz: nucleon_spin_split"""
     from physics import config
     s = config.get("nucleon_spin_split")
     return DAY * (1 - s) + s * ground_pull(A, Z)[0]

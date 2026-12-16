@@ -580,7 +580,7 @@ def test_the_letter_and_appendix_b_type_no_count() -> None:
         r"(\\n[A-Za-z]+(?:\{\})?) found laws, "
         r"(\\n[A-Za-z]+(?:\{\})?) numerical parameters, "
         r"(\\n[A-Za-z]+(?:\{\})?) given and "
-        r"(\\n[A-Za-z]+(?:\{\})?) ansatz(?:e)?\. "
+        r"(\\n[A-Za-z]+(?:\{\})?) (?:ansatz|ansatze|ans\\\x22atze|\\nSettingsAnsatzWord(?:\{\})?)\. "
         r"Of the numbers put in, given or assumed, "
         r"(\\n[A-Za-z]+(?:\{\})?) are whole, "
         r"(\\n[A-Za-z]+(?:\{\})?) rational, "
@@ -682,7 +682,7 @@ def test_the_letters_ledger_is_the_packages():
     text = " ".join(_expand_counts((root / LETTER_SECTION).read_text(), macros).split())
     m = re.search(r"The settings file holds (\d+) entries: (\d+) put in, (\d+) interpretations of mathematical objects "
                   r"as physics, (\d+) borrowed laws, (\d+) found laws, (\d+) numerical parameters, (\d+) given and (\d+) "
-                  r"ansatz(?:e)?\. Of the numbers put in, given or assumed, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
+                  r"(?:ansatz|ansatze|ans\\\x22atze)\. Of the numbers put in, given or assumed, (\d+) are whole, (\d+) rational, (\w+) algebraic, (\d+) read at the modem, "
                   r"(\d+) switches, and (\d+) are measured reals", text)
     assert m, "the ledger sentence is not in the letter"
     said = [0 if g == "none" else int(g) for g in m.groups()]

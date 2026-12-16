@@ -43,7 +43,7 @@ def _target_rows_today() -> str:
     return "; ".join(today(V.row(k)) for k in TARGET_ROWS)
 
 
-@expected_failure(_target_rows_today())
+@expected_failure(_target_rows_today)
 def test_target_every_target_row_is_the_pdgs() -> None:
     """Target (PDG): every target row of the list, the bare seesaw's quark to electron ratios, the nucleons' splitting
     and the proton's mass, the hinge's weak angle at the Z and the proton's lifetime, is the PDG's within its error, or
@@ -154,7 +154,7 @@ def _one_per_cent_rows_today() -> str:
     return "; ".join(f"{k} {V.row(k).pull:+.3g} sigma" for k in ONE_PER_CENT_ROWS)
 
 
-@expected_failure("within 1 per cent, not within the PDG's error: " + _one_per_cent_rows_today())
+@expected_failure(lambda: "within 1 per cent, not within the PDG's error: " + _one_per_cent_rows_today())
 def test_target_every_row_within_one_per_cent_is_within_the_pdgs_error() -> None:
     """Target (PDG): the rows that pass their tolerance within one per cent, the muon to electron mass ratio, the W to Z
     mass ratio and the W and Z masses from Fermi's constant, are the PDG's values within the PDG's error, |pull| <= 1.

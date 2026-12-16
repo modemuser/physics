@@ -101,7 +101,7 @@ def _sirius_today() -> str:
             f"hydrogen layer are not in the package")
 
 
-@expected_failure(_sirius_today())
+@expected_failure(_sirius_today)
 def test_target_sirius_b_is_on_the_white_dwarf_curve() -> None:
     """Target (Bond et al. 2017, ApJ 840, 70; data.hst): Sirius B, 1.018 +- 0.011 suns and 0.008098 +- 0.000046
     solar radii, lies on the package's carbon white-dwarf curve: the curve's radius at the measured mass is within
@@ -146,7 +146,7 @@ def _nicer_today() -> str:
     return "the star of end nuclei with the count's hard core at contact; " + "; ".join(out)
 
 
-@expected_failure(_nicer_today())
+@expected_failure(_nicer_today)
 def test_target_nicer_radii_at_nicer_masses() -> None:
     """Target (NICER, data.nicer): the package's star of end nuclei has the measured equatorial radius at the
     measured mass of PSR J0030+0451 (Miller 2019: 13.02 +1.24 -1.06 km at 1.44; Riley 2019: 12.71 +1.14 -1.19 at
@@ -169,7 +169,7 @@ def _lambda_today() -> str:
     return f"the star of end nuclei has Lambda_1.4 = {L['Lambda']:.0f} (k2 = {L['k2']:.3f}, C = {L['C']:.3f}) against {v:.0f} +{up:.0f} -{dn:.0f}"
 
 
-@expected_failure(_lambda_today())
+@expected_failure(_lambda_today)
 def test_target_gw170817_tidal_deformability() -> None:
     """Target (Abbott et al. 2018, PRL 121, 161101; data.gw170817): the tidal deformability of a 1.4-sun star,
     Lambda = (2/3) k2 (R / M)^5, is 190 +390 -120 (90 per cent). The package's star of end nuclei, with its Love number
@@ -183,7 +183,7 @@ def _torsion_today() -> str:
             f"({t['f_local']:.0f} Hz Newtonian), against {min(sgr1806.frequencies())} Hz")
 
 
-@expected_failure(_torsion_today())
+@expected_failure(_torsion_today)
 def test_target_sgr_1806_lowest_oscillation_is_the_fundamental_torsional_mode() -> None:
     """Target (Israel et al. 2005, ApJ 628, L53; Watts and Strohmayer 2006, ApJ 637, L117; data.sgr1806): the lowest
     oscillation in the tail of SGR 1806-20's giant flare, 18 Hz in both, is the star's fundamental torsional mode
@@ -199,7 +199,7 @@ def _capture_today() -> str:
             f"drips neutrons from mu_e = {S.drip_mu_e():.1f} MeV")
 
 
-@expected_failure(_capture_today())
+@expected_failure(_capture_today)
 def test_target_the_end_nucleus_holds_at_the_stars_centre() -> None:
     """Target (the idea of run 2712, read on the package's own chart; no measurement): a star of end nuclei needs the
     end nucleus to hold against the electron sea at its centre: no electron capture with nucleons emitted lowers the

@@ -69,7 +69,7 @@ def _gap_sizes_today() -> str:
             + ", ".join(f"{kind} {c} {d[(kind, c)]:+.2f}" for kind, c in big))
 
 
-@expected_failure(_gap_sizes_today())
+@expected_failure(_gap_sizes_today)
 def test_target_H106_the_gap_sizes_are_iaeas() -> None:
     """Target (IAEA, data.iaea): at every closure the chart's gap equals the measured one within 0.1 MeV."""
     assert all(abs(chart - meas) < 0.1 for meas, chart, _lines in EST.closure_gaps().values())
@@ -96,7 +96,7 @@ def _drip_today() -> str:
             f"with a measured bound nuclide beyond the border: {short}")
 
 
-@expected_failure(_drip_today())
+@expected_failure(_drip_today)
 def test_target_H110_the_drip_line_is_the_measured_one() -> None:
     """Target (IAEA, data.iaea): where the masses show the drip (an unbound measured isotope beyond the heaviest
     bound one) the chart's border is the heaviest bound nuclide, and no element has a measured bound nuclide beyond the

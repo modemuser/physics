@@ -62,7 +62,6 @@ from physics.particles import mixing as X
 K0 = X.K0
 FAMILIES = X.FAMILIES
 COLOURS = X.COLOURS
-ENTRY = X.ENTRY
 SECTORS: dict[str, tuple[str, str]] = {"leptons": ("L", "e^c"), "down": ("Q", "d^c"), "up": ("Q", "u^c")}  # (doublet, singlet)
 X_ = sp.Symbol("x")
 HAND_WEIGHTS = sp.symbols("w_m w_0 w_p")      # the weights of the hand -1, 0, +1
@@ -99,7 +98,12 @@ def _one_place() -> frozenset[str]:
                                                       (SECTORS[s][1], singlet(s, FAMILIES[0]))) if len(p.places) == 1)
 
 
-ONE_PLACE = _one_place()
+def __getattr__(name: str):
+    if name == "ENTRY":
+        return X.ENTRY
+    if name == "ONE_PLACE":
+        return _one_place()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 # ---- 1. the places and the shares -------------------------------------------------------------------------------------

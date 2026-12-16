@@ -116,7 +116,20 @@ def d3_counts(eL: Root, ec: Root, kmax: int = 4) -> list[int] | None:
     return [sum(lv.get(s * n, 0) for n in range(k)) for k in range(1, kmax + 1)]
 
 
-LAMBDA12 = spectral(12)[0]
+_LAMBDA12: float | None = None
+
+
+def _lambda12() -> float:
+    global _LAMBDA12
+    if _LAMBDA12 is None:
+        _LAMBDA12 = spectral(12)[0]
+    return _LAMBDA12
+
+
+def __getattr__(name: str):
+    if name == "LAMBDA12":
+        return _lambda12()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def n_add(c: int) -> int:
@@ -124,7 +137,7 @@ def n_add(c: int) -> int:
 
 
 def n_mult(c: int, k: int) -> float:
-    return ROOT_COUNT - c - math.log(k) / math.log(LAMBDA12)
+    return ROOT_COUNT - c - math.log(k) / math.log(_lambda12())
 
 
 def summary(rows: Sequence[Sequence[int]]) -> dict[tuple[int, ...], int]:

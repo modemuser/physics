@@ -146,7 +146,7 @@ def _offsets_today() -> str:
     return "no offset puts the three angles within 2 sigma of the PDG's; " + "; ".join(parts)
 
 
-@expected_failure(_offsets_today())
+@expected_failure(_offsets_today)
 def test_target_an_offset_gives_the_three_measured_angles() -> None:
     """Target (PDG, data.pdg.pmns): at some offset s one of the four neutrino tables gives sin^2 of the three
     mixing angles within 2 sigma of the measured."""

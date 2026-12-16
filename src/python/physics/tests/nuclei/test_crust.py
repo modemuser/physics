@@ -108,7 +108,7 @@ def _apr_today() -> str:
 
 # ================================================================================================ the targets
 
-@expected_failure(_crust_today())
+@expected_failure(_crust_today)
 def test_target_the_outer_crust_is_baym_pethick_sutherlands() -> None:
     """The sequence of equilibrium nuclei of the package's chart, least Gibbs energy a nucleon at fixed pressure with
     the bcc lattice, (M c^2 + Z mu_e + (4/3) E_L)/A, from the lowest pressure to the drip, is BPS's (Ruester 2006,
@@ -119,7 +119,7 @@ def test_target_the_outer_crust_is_baym_pethick_sutherlands() -> None:
     assert common_in_order(s, t) == len(t) == len(s), (_names(s), _names(t))
 
 
-@expected_failure(_crust_vii_today())
+@expected_failure(_crust_vii_today)
 def test_target_the_outer_crust_is_the_one_from_measured_masses() -> None:
     """The chart's sequence is the modern one from measured masses (Ruester 2006, Table VII: the atomic mass table
     first, BSk8 beyond): Fe-56, Ni-62, Ni-64, Ni-66, Kr-86, Se-84, Ge-82, Zn-80, Zn-82, Pd-128, Ru-126, Mo-124, Zr-122,
@@ -129,7 +129,7 @@ def test_target_the_outer_crust_is_the_one_from_measured_masses() -> None:
     assert common_in_order(s, t) == len(t) == len(s), (_names(s), _names(t))
 
 
-@expected_failure(_measured_today())
+@expected_failure(_measured_today)
 def test_target_with_measured_masses_the_crust_is_the_measured_part_of_table_vii() -> None:
     """The machinery: with measured masses (data.iaea; the chart only where none is measured) the package's Gibbs
     energy with the lattice gives the measured part of Table VII (Fe-56, Ni-62, Ni-64, Ni-66, Kr-86, Se-84, Ge-82,
@@ -162,7 +162,7 @@ def test_target_the_first_layer_is_iron_and_then_nickel_62_with_measured_masses(
     assert abs(rows[0]["rho_top"] / bps1971.value("first takeover density") - 1) < DENSITY_TOLERANCE_DRIP, rows[0]
 
 
-@expected_failure(_apr_today())
+@expected_failure(_apr_today)
 def test_target_the_proton_fraction_of_beta_stable_matter_is_aprs() -> None:
     """Uniform nucleon matter in beta equilibrium past the drip has Akmal, Pandharipande and Ravenhall's proton
     fraction (A18+dv+UIX*): 0.073 at 0.204 fm^-3 (section IV A), and at saturation, 0.16 fm^-3, the one their Tables

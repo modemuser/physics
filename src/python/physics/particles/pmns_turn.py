@@ -52,7 +52,6 @@ from physics.particles import pmns_guesses as G
 
 FAMILIES = X.FAMILIES
 N = len(FAMILIES)
-ENTRY = X.ENTRY
 ZERO_TOL = 10 ** -9
 PHASE_DENOMINATOR = 2 * DAY * N * Ms.RING          # the largest denominator a structural phase is read with
 
@@ -71,7 +70,13 @@ def lepton_square() -> NDArray[np.float64]:
 
 def circulant_law() -> NDArray[np.float64]:
     """ENTRY^2 (N 1 - J)"""
-    return ENTRY ** 2 * (N * np.eye(N) - np.ones((N, N)))
+    return X.ENTRY ** 2 * (N * np.eye(N) - np.ones((N, N)))
+
+
+def __getattr__(name: str):
+    if name == "ENTRY":
+        return X.ENTRY
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 @lru_cache(maxsize=1)

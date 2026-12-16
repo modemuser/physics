@@ -63,7 +63,8 @@ def _entry() -> int:
     return e
 
 
-ENTRY = _entry()
+def _get_entry() -> int:
+    return _entry()
 
 
 # ------------------------------------------------------------------------------------------------ the roots
@@ -92,21 +93,37 @@ def _left_charge(sector: str) -> Fraction:
 
 
 # (right-handed name, its places for family i, left-handed charge, the aligned upper charge or None, doublet name)
-SECTORS = {
-    "up": ("u", lambda i: {i}, _left_charge("up"), None, "Q"),
-    "down": ("d", lambda i: {i, K0}, _left_charge("down"), _left_charge("up"), "Q"),
-    "leptons": ("e", lambda i: {i}, _left_charge("leptons"), None, "L"),
-}
+_SECTORS_CACHE: dict[str, tuple] | None = None
+
+
+def _sectors() -> dict[str, tuple]:
+    global _SECTORS_CACHE
+    if _SECTORS_CACHE is None:
+        _SECTORS_CACHE = {
+            "up": ("u", lambda i: {i}, _left_charge("up"), None, "Q"),
+            "down": ("d", lambda i: {i, K0}, _left_charge("down"), _left_charge("up"), "Q"),
+            "leptons": ("e", lambda i: {i}, _left_charge("leptons"), None, "L"),
+        }
+    return _SECTORS_CACHE
+
+
+def __getattr__(name: str):
+    if name == "ENTRY":
+        return _entry()
+    if name == "SECTORS":
+        return _sectors()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def doublet_root(sector: str, j: int, colour: int | None) -> tuple[P.Particle, int]:
     """(the left-handed root of family j in the sector, its sign): the sign aligns a doublet's lower charge with its
     upper by the weak lowering root, eps(W, a_upper) with W = a_lower - a_upper."""
-    name = SECTORS[sector][4]
+    secs = _sectors()
+    name = secs[sector][4]
     places = {j} if name == "Q" else {j, K0}
     col = colour if name == "Q" else None
-    a = _one(name, SECTORS[sector][2], places, col)
-    upper = SECTORS[sector][3]
+    a = _one(name, secs[sector][2], places, col)
+    upper = secs[sector][3]
     if upper is None:
         return a, 1
     b = _one(name, upper, places, col)
@@ -168,7 +185,8 @@ def second_order(name: str, ordered: bool = False) -> NDArray[np.float64]:
 # ------------------------------------------------------------------------------------------------ the family tables
 
 def right_roots(sector: str, i: int, colour: int | None) -> P.Particle:
-    name, places = SECTORS[sector][0], SECTORS[sector][1](i)
+    sec = _sectors()[sector]
+    name, places = sec[0], sec[1](i)
     return _one(name, None, places, colour if sector != "leptons" else None)
 
 

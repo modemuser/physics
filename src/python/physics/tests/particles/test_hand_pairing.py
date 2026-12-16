@@ -108,7 +108,7 @@ def _quark_rule_today() -> str:
             f"{v['up']['delta_chance'] + v['down']['delta_chance']:.2f}")
 
 
-@expected_failure(_quark_rule_today())
+@expected_failure(_quark_rule_today)
 def test_target_the_rule_lands_in_each_quark_triples_window() -> None:
     """Target (PDG, the quark masses at their quoted scales and run to one scale; predictions Q3, Q4): under one of the
     two amplitude laws, the rule's (delta, r) lands in each quark sector's window, max(2 PDG errors, scheme spread),
@@ -134,7 +134,7 @@ def _quark_ratios_today() -> str:
     return "the form at the rule's (delta, r = 1), against the PDG masses at one scale: " + "; ".join(parts)
 
 
-@expected_failure(_quark_ratios_today())
+@expected_failure(_quark_ratios_today)
 def test_target_the_quark_mass_ratios_come_from_the_rule() -> None:
     """Target (PDG, the quark masses run to one scale): the form at the rule's (delta, r = 1) gives each quark triple's
     mass ratios, i.e. its (delta, r) within three of their PDG errors, as the leptons' within one."""
@@ -186,7 +186,7 @@ def _pair_reach_today() -> str:
             f"|u| = sqrt(1 - 4 delta): {asks}")
 
 
-@expected_failure(_pair_reach_today())
+@expected_failure(_pair_reach_today)
 def test_target_a_fused_pair_reaches_each_quark_sectors_angle() -> None:
     """Target (PDG, the quark masses at their quoted scales and run to one scale): each quark sector's angle, on one of
     its branches (all positive, or the lightest root negative) at one of the two scales, lies within the reach of a
@@ -220,7 +220,7 @@ def _hop_today() -> str:
         f"{b} {s} {x['in_spreads']:+.1f}" + (" (in the window)" if x["hit"] else "") for (b, s), x in sorted(v.items()))
 
 
-@expected_failure(_hop_today())
+@expected_failure(_hop_today)
 def test_target_one_hop_a_colour_lands_in_every_quark_triples_window() -> None:
     """Target (PDG, the quark masses at their quoted scales and run to one scale): the one-hop delta lands in every
     quark triple's window, max(2 PDG errors, scheme spread), on both branches and at both scales."""

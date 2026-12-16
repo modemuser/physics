@@ -149,7 +149,7 @@ def _hydrogen_today() -> str:
             f"{T.expansion_factor()}")
 
 
-@expected_failure(_hydrogen_today())
+@expected_failure(_hydrogen_today)
 def test_target_every_measured_hydrogen_transition_is_the_packages_within_its_error() -> None:
     """Target (CODATA 2022, Table XI): each of hydrogen's 21 measured intervals (1S-2S, 1S-3S, 2S-4P, 2S-8S/8D/12D,
     the differences with a quarter of 1S-2S or 1S-3S, the Lamb shift 2S-2P1/2 and 2S-2P3/2), from the package (the
@@ -176,7 +176,7 @@ def _deuterium_today() -> str:
             f"beyond (eqs. 56-62), the hadronic pairs, three loops: what A5, D's 1S-2S less H's to 15 Hz, measures")
 
 
-@expected_failure(_deuterium_today())
+@expected_failure(_deuterium_today)
 def test_target_every_measured_deuterium_transition_is_the_packages_within_its_error() -> None:
     """Target (CODATA 2022, Table XI): each of deuterium's 8 measured intervals (2S-8S/8D/12D, the differences with a
     quarter of 1S-2S, and the isotope shift of 1S-2S, D less H), from the package with the deuteron's mass and charge
@@ -294,10 +294,17 @@ def _birge_today() -> str:
         return f"no Birge ratio yet ({e})"
 
 
-BIRGE_TODAY = _birge_today()
+_BIRGE_CACHE: str | None = None
 
 
-@expected_failure(BIRGE_TODAY)
+def _birge_reason() -> str:
+    global _BIRGE_CACHE
+    if _BIRGE_CACHE is None:
+        _BIRGE_CACHE = _birge_today()
+    return _BIRGE_CACHE
+
+
+@expected_failure(_birge_reason)
 def test_target_the_packages_shape_birge_ratio_on_hydrogen_is_no_larger_than_the_datas_own() -> None:
     """Target (CODATA 2022, Table XI): with the scale divided out (ratios to 1S-2S), hydrogen's measured rows lie
     about the package no further than the rows of one interval lie about each other: R_B(shape, H) <= R_B(data),
@@ -306,7 +313,7 @@ def test_target_the_packages_shape_birge_ratio_on_hydrogen_is_no_larger_than_the
     assert X.birge_shape("H") <= X.birge_data()
 
 
-@expected_failure(BIRGE_TODAY)
+@expected_failure(_birge_reason)
 def test_target_the_packages_lines_birge_ratio_on_hydrogen_is_no_larger_than_the_datas_own() -> None:
     """Target (CODATA 2022, Table XI): the lines as they are, the scale from the measured alpha and m_e:
     R_B(lines, H) <= R_B(data)."""
@@ -314,14 +321,14 @@ def test_target_the_packages_lines_birge_ratio_on_hydrogen_is_no_larger_than_the
     assert X.birge_lines("H") <= X.birge_data()
 
 
-@expected_failure(BIRGE_TODAY)
+@expected_failure(_birge_reason)
 def test_target_the_packages_shape_birge_ratio_on_deuterium_is_no_larger_than_the_datas_own() -> None:
     """Target (CODATA 2022, Table XI): deuterium's 8 rows as ratios to hydrogen's 1S-2S: R_B(shape, D) <= R_B(data)."""
     from physics.atoms import transitions as X
     assert X.birge_shape("D") <= X.birge_data()
 
 
-@expected_failure(BIRGE_TODAY)
+@expected_failure(_birge_reason)
 def test_target_nists_hydrogen_levels_in_the_shape_form_lie_within_their_errors() -> None:
     """Target (NIST ASD, H I): NIST's 66 rows as ratios to its 2s1/2, against the package's, R_B <= 1."""
     from physics.atoms import transitions as X
@@ -344,7 +351,7 @@ def _order_today() -> str:
             f"split: {'; '.join(out)}")
 
 
-@expected_failure(_order_today())
+@expected_failure(_order_today)
 def test_target_the_package_puts_nists_hydrogen_levels_in_nists_order() -> None:
     """Target (NIST ASD, H I): NIST's 66 rows of hydrogen in the package's order are in NIST's: no pair the other way
     round."""

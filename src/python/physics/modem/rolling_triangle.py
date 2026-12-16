@@ -165,7 +165,15 @@ def cycle() -> tuple[int, ...]:
     return FS.place_cycle()
 
 
-SET_ASIDE = tuple(k for k in FS.place_cycle() if k not in FAMILIES)
+@lru_cache(maxsize=1)
+def _set_aside() -> tuple[int, ...]:
+    return tuple(k for k in FS.place_cycle() if k not in FAMILIES)
+
+
+def __getattr__(name: str):
+    if name == "SET_ASIDE":
+        return _set_aside()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def family_triangle_places(s: int) -> frozenset[int]:

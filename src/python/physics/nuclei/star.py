@@ -55,7 +55,6 @@ from fractions import Fraction
 
 import mpmath
 import numpy as np
-import sympy as sp
 from scipy.integrate import quad, solve_ivp
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq, minimize_scalar
@@ -67,7 +66,7 @@ from physics.data import codata, gwtc, iaea
 from physics.nuclei import chart as C
 from physics.nuclei import end_of_table as EOT
 from physics.quantum import fermions
-from physics.spacetime import horizons, jacobson
+from physics.spacetime import horizons
 from physics.spacetime import net as spacetime_net
 
 BORROWED_LAWS: tuple[str, ...] = ("law_perfect_fluid_source", "law_tidal_love_number", "law_toroidal_modes")
@@ -317,6 +316,8 @@ class EquationOfState:
 @functools.lru_cache(maxsize=1)
 def interior_equations() -> Mapping:
     """dm/dr, dPhi/dr, dp/dr of a static ball of perfect fluid from the package's Einstein tensor (G = c = 1)."""
+    import sympy as sp
+    from physics.spacetime import jacobson
     t, r, th, ph = sp.symbols("t r theta phi", positive=True)
     m_, p_, e_ = sp.symbols("m p epsilon", positive=True)
     Phi, M, P, E = (sp.Function(s)(r) for s in ("Phi", "m", "P", "E"))
@@ -343,6 +344,7 @@ def interior_equations() -> Mapping:
 
 @functools.lru_cache(maxsize=1)
 def _rhs():
+    import sympy as sp
     eq = interior_equations()
     args = eq["symbols"]
     return (sp.lambdify(args, eq["dm_dr"], "math"), sp.lambdify(args, eq["dPhi_dr"], "math"),

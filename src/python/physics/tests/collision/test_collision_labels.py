@@ -195,7 +195,7 @@ def test_the_running_is_the_pdgs_and_at_one_loop_the_packages() -> None:
         assert abs(RS.alpha_s(mu, (anchor[0], 1 / float(anchor[1])), QC.thresholds(), 1) - _alpha_s(gev)) < 1e-9, gev
 
 
-@expected_failure(f"run 2717: the package's alpha_s(M_Z) = strong_per_day/day = {_alpha_s(_gev('S044')):.4f} "
+@expected_failure(lambda: f"run 2717: the package's alpha_s(M_Z) = strong_per_day/day = {_alpha_s(_gev('S044')):.4f} "
                   f"(config strong_per_day = 3, put in; strong_reading = m_Z) against the PDG's "
                   f"{M.review('alpha_s_mz').value} +- {M.review('alpha_s_mz').error_positive}: "
                   f"{(_alpha_s(_gev('S044')) - M.review('alpha_s_mz').value) / M.review('alpha_s_mz').error_positive:+.0f} "
@@ -215,7 +215,7 @@ def test_the_r_ratio_counts_the_package_charges() -> None:
     assert got == [2, Fraction(10, 3), Fraction(11, 3)]
 
 
-@expected_failure(_r_today("below charm"))
+@expected_failure(lambda: _r_today("below charm"))
 def test_the_r_ratio_below_charm_is_the_pdgs() -> None:
     """Target (PDG's R compilation, data.pdg_r_ratio): below the J/psi, R from the established series over u, d, s
     with the package's alpha_s lies within one standard error of the inclusive measurements."""
@@ -228,7 +228,7 @@ def test_the_r_ratio_from_charm_to_bottom_is_the_pdgs() -> None:
     assert _within("charm to bottom")
 
 
-@expected_failure(_r_today("above bottom"))
+@expected_failure(lambda: _r_today("above bottom"))
 def test_the_r_ratio_above_bottom_is_the_pdgs() -> None:
     """Target (PDG's R compilation, data.pdg_r_ratio): above the Upsilon(11020) and below the Z's share, R from the
     established series over u, d, s, c, b with the package's alpha_s lies within one standard error of the measurements."""
@@ -249,7 +249,7 @@ def _test_the_window_with_the_pdgs_alpha_s(name: str) -> None:
     assert _within(name, RS.ORDER, _alpha_s_pdg(RS.ORDER)), _pdg_today(name)
 
 
-@expected_failure(_pdg_today("below charm") + ": established QCD with the measured coupling does not reach this window "
+@expected_failure(lambda: _pdg_today("below charm") + ": established QCD with the measured coupling does not reach this window "
                   "within one standard error either; KEDR alone is reached, the excess is the BES points of 1999 to 2001")
 def test_the_r_ratio_below_charm_with_the_pdgs_alpha_s_is_the_pdgs() -> None:
     """Established physics against the measurement (rule 22, run 2717): below the J/psi, with the PDG's alpha_s(M_Z)

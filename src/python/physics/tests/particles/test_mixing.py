@@ -186,7 +186,7 @@ def _ckm_today() -> str:
             f"J {meas['J']:.3g}; the degenerate tries fix only |V_ud|^2 = {vud2} against {val[0, 0] ** 2:.5f}")
 
 
-@expected_failure(_ckm_today())
+@expected_failure(_ckm_today)
 def test_target_the_ckm_matrix_is_the_pdgs() -> None:
     """Target (PDG 2024 fit, data.pdg.ckm_review): a try of the package on a triple of families gives a full V
     whose nine magnitudes lie within three errors of the fit's."""
@@ -238,7 +238,7 @@ def _splitting_today() -> str:
     return f"the type-I table's ratio takes {got} over the orbits and the two triples, against {r:.4f} +- {e:.4f}"
 
 
-@expected_failure(_splitting_today())
+@expected_failure(_splitting_today)
 def test_target_the_neutrino_splitting_ratio_is_the_measured() -> None:
     """Target (PDG, data.pdg.pmns, normal ordering): the light neutral table of type I, on a triple and a ring
     orbit, gives the ratio of the splittings Delta m^2_21 / Delta m^2_32 within its error."""
@@ -275,7 +275,7 @@ def _pmns_today() -> str:
             f"{', '.join(f'{x:.3f}' for x in w['weights'][0])} against {', '.join(f'{x:.3f}' for x in mw)}")
 
 
-@expected_failure(_pmns_today())
+@expected_failure(_pmns_today)
 def test_target_the_pmns_matrix_is_the_measured_one() -> None:
     """Target (PDG, data.pdg.pmns, normal ordering): a construction of the package (a triple, a ring orbit,
     every e as a partner) gives the three sin^2 of the mixing angles within three errors of the measured."""

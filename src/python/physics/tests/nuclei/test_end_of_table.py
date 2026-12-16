@@ -45,7 +45,7 @@ def _neutron_drip_today() -> str:
             + ", ".join(f"Z={Z} {c}/{m}" for Z, (c, m) in d.items()))
 
 
-@expected_failure(_neutron_drip_today())
+@expected_failure(_neutron_drip_today)
 def test_target_the_neutron_drip_of_helium_to_neon() -> None:
     """Target (IAEA): for helium to neon the chart's S_n = P(Z, N) - B(Z, N - 1) is positive at the last bound isotope
     seen (heaviest N whose ground state does not emit nucleons) and the chart holds nothing heavier: its neutron
@@ -60,7 +60,7 @@ def _proton_drip_today() -> str:
             + ", ".join(f"Z={Z} {c}/{m}" for Z, (c, m) in d.items()))
 
 
-@expected_failure(_proton_drip_today())
+@expected_failure(_proton_drip_today)
 def test_target_the_proton_drip_of_lithium_to_neon() -> None:
     """Target (IAEA): for lithium to neon (helium has no lighter element on the chart) the chart's S_p = P(Z, N) -
     B(Z - 1, N) is positive at the lightest bound isotope seen and negative one neutron lighter: its proton border is
@@ -78,7 +78,7 @@ def _alpha_today() -> str:
             f"{mean:+.2f} MeV, mean miss {mean_abs:.2f}, largest {d[worst]:+.2f} at Z={worst[0]} N={worst[1]}")
 
 
-@expected_failure(_alpha_today())
+@expected_failure(_alpha_today)
 def test_target_the_alpha_energies_of_the_heaviest_chains() -> None:
     """Target (IAEA qa): for every nuclide with N above the last measured mass, up to 177, whose Q_alpha is given to
     better than 0.1 MeV, the chart's Q_alpha = B(Z - 2, N - 2) + B(He-4) - P(Z, N) is the measured one within 0.1 MeV."""
@@ -92,7 +92,7 @@ def _polonium_today() -> str:
     return f"Q_alpha(Po, N=128) - Q_alpha(Po, N=126): chart {chart:.2f} MeV, IAEA {measured:.2f} MeV"
 
 
-@expected_failure(_polonium_today())
+@expected_failure(_polonium_today)
 def test_target_polonium_jumps_across_126() -> None:
     """Target (IAEA qa): polonium's Q_alpha jumps from N = 126 to N = 128 (the parent with two neutrons past the
     closure decays onto it); the chart's jump is the measured one within 0.1 MeV."""
@@ -109,7 +109,7 @@ def _ball_today() -> str:
     return "; ".join(out)
 
 
-@expected_failure(_ball_today())
+@expected_failure(_ball_today)
 def test_target_a_ball_of_end_nuclei_has_nicers_radius() -> None:
     """Target (NICER, PSR J0030+0451, two analyses): a uniform ball of the body-centred crystal of end nuclei at contact,
     of the pulsar's mass, has its radius within the credible interval. A first estimate: Newtonian, uniform, no

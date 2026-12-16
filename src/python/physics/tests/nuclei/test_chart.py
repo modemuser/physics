@@ -37,7 +37,20 @@ def load() -> dict[tuple[int, int], float]:
 
 
 M: dict[tuple[int, int], float] = load()
-MISS: dict[tuple[int, int], float] = {k: nu.binding(*k) - M[k] for k in M}          # formula - measured, MeV: + means the formula holds too much
+_MISS_CACHE: dict[tuple[int, int], float] | None = None
+
+
+def _miss() -> dict[tuple[int, int], float]:
+    global _MISS_CACHE
+    if _MISS_CACHE is None:
+        _MISS_CACHE = {k: nu.binding(*k) - M[k] for k in M}          # formula - measured, MeV: + means the formula holds too much
+    return _MISS_CACHE
+
+
+def __getattr__(name: str):
+    if name == "MISS":
+        return _miss()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def _all_sel(_Z: int, _N: int) -> bool:
@@ -45,7 +58,7 @@ def _all_sel(_Z: int, _N: int) -> bool:
 
 
 def mean_miss(sel: Callable[[int, int], bool] = _all_sel) -> float:
-    return float(np.mean([abs(v) for k, v in MISS.items() if sel(*k)]))
+    return float(np.mean([abs(v) for k, v in _miss().items() if sel(*k)]))
 
 
 def _default_sel(Z: int, N: int) -> bool:
@@ -97,7 +110,7 @@ def mean_drop(kind: str, a: int) -> tuple[float, float, int]:
 # ------------------------------------------------------------------------------------------------ holds
 
 def test_helium_4_is_exact():
-    assert abs(MISS[(2, 2)]) < 1e-9
+    assert abs(_miss()[(2, 2)]) < 1e-9
 
 
 def test_the_bindings_of_six_named_nuclides():
@@ -396,7 +409,7 @@ def _whole_table_today() -> str:
             f"{len(M) - len(_off(M))}; by size (MeV a nucleus) {by}")
 
 
-@expected_failure(_whole_table_today())
+@expected_failure(_whole_table_today)
 def test_target_every_binding_of_the_chart_is_iaeas():
     """Target (IAEA ground states): the formula's binding of every measured nuclide is the evaluation's within its
     uncertainty."""
@@ -405,20 +418,21 @@ def test_target_every_binding_of_the_chart_is_iaeas():
 
 def _per_nucleon_today() -> str:
     big = _big()
-    m = float(np.mean([abs(MISS[k]) / (k[0] + k[1]) for k in big]))
+    miss = _miss()
+    m = float(np.mean([abs(miss[k]) / (k[0] + k[1]) for k in big]))
     b = float(np.mean([M[k] / (k[0] + k[1]) for k in big]))
     return (f"mean miss {m:.4f} MeV a nucleon over {len(big)} nuclides of size 100 and up (one part in {b / m:.0f} of "
             f"the measured {b:.2f} MeV a nucleon), within the uncertainty on {len(big) - len(_off(big))}")
 
 
-@expected_failure(_per_nucleon_today())
+@expected_failure(_per_nucleon_today)
 def test_target_per_nucleon_above_100_is_iaeas() -> None:
     """Target (IAEA): for every measured nuclide of size 100 and up, the formula's binding per nucleon is the
     evaluation's within its uncertainty."""
     assert _off(_big()) == []
 
 
-@expected_failure("formula less IAEA, MeV: " + ", ".join(f"{name} {MISS[(Z, N)]:+.2f}" for name, Z, N in NAMED))
+@expected_failure(lambda: "formula less IAEA, MeV: " + ", ".join(f"{name} {_miss()[(Z, N)]:+.2f}" for name, Z, N in NAMED))
 def test_target_some_nuclei_by_name_are_iaeas() -> None:
     """Target (IAEA): the bindings of calcium-40, lead-208, uranium-238 and iron-56 from the formula are the
     evaluation's within its uncertainty."""
@@ -426,22 +440,22 @@ def test_target_some_nuclei_by_name_are_iaeas() -> None:
 
 
 def _light_today() -> str:
-    named = ", ".join(f"{name} {MISS[(Z, N)]:+.2f}" for name, Z, N in LIGHT_NAMED)
+    named = ", ".join(f"{name} {_miss()[(Z, N)]:+.2f}" for name, Z, N in LIGHT_NAMED)
     light = [k for k in M if k[0] + k[1] < 16]
     raw = float(np.mean([abs(nu.payout_less_cost(*k) - M[k]) for k in M]))
     return (f"formula less IAEA, MeV: {named}; mean miss below size 16 {mean_miss(lambda Z, N: Z + N < 16):.2f} over "
             f"{len(light)} nuclides; over the table {mean_miss():.2f} with the rule, {raw:.2f} without")
 
 
-@expected_failure(_light_today())
+@expected_failure(_light_today)
 def test_target_the_light_nuclides_are_iaeas() -> None:
     """Target (IAEA): with no nucleon held at a loss, the formula's bindings of boron-21, helium-10, boron-19,
     carbon-22 and of every measured nuclide below size 16 are the evaluation's within its uncertainty."""
     assert _off([(Z, N) for _, Z, N in LIGHT_NAMED] + [k for k in M if k[0] + k[1] < 16]) == []
 
 
-@expected_failure("mean of formula less IAEA by parity (protons, neutrons), MeV: " + ", ".join(
-    f"{'eo'[pz]}{'eo'[pn]} {float(np.mean([MISS[k] for k in _parity(pz, pn)])):+.3f}" for pz, pn in PARITIES))
+@expected_failure(lambda: "mean of formula less IAEA by parity (protons, neutrons), MeV: " + ", ".join(
+    f"{'eo'[pz]}{'eo'[pn]} {float(np.mean([_miss()[k] for k in _parity(pz, pn)])):+.3f}" for pz, pn in PARITIES))
 def test_target_every_parity_class_is_iaeas() -> None:
     """Target (IAEA): in each parity class (even or odd protons, even or odd neutrons, size 16 and up) the formula's
     binding is the evaluation's within its uncertainty: parity needs nothing more."""
@@ -465,7 +479,7 @@ def _released_off(way: str) -> list[tuple[int, int]]:
     return out
 
 
-@expected_failure("the energy released, formula against IAEA, mean miss in MeV: " + ", ".join(
+@expected_failure(lambda: "the energy released, formula against IAEA, mean miss in MeV: " + ", ".join(
     f"{way} {yes_no(way)[1]:.2f}" for way in WAYS))
 def test_target_every_ways_released_energy_is_iaeas() -> None:
     """Target (IAEA): for every way out (a neutron, a proton, two of either, beta either way, helium-4) the energy the
@@ -478,7 +492,7 @@ def _valley() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
     """(six or more protons from the most stable of their size, within one of it), sizes 40 and up"""
     far: list[tuple[int, int]] = []
     mid: list[tuple[int, int]] = []
-    for (Z, N) in MISS:
+    for (Z, N) in _miss():
         A = Z + N
         if A < 40:
             continue
@@ -493,11 +507,12 @@ def _valley() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
 
 def _valley_today() -> str:
     far, mid = _valley()
-    return (f"six or more protons from the most stable the formula holds {float(np.mean([MISS[k] for k in far])):+.2f} "
-            f"MeV a nucleus, in the middle {float(np.mean([MISS[k] for k in mid])):+.2f}: the valley too steep")
+    miss = _miss()
+    return (f"six or more protons from the most stable the formula holds {float(np.mean([miss[k] for k in far])):+.2f} "
+            f"MeV a nucleus, in the middle {float(np.mean([miss[k] for k in mid])):+.2f}: the valley too steep")
 
 
-@expected_failure(_valley_today())
+@expected_failure(_valley_today)
 def test_gap_valley_too_steep():
     """Target (IAEA): across the valley of stability, far from the most stable nuclide and in its middle, the formula's
     binding is the evaluation's within its uncertainty."""
@@ -520,7 +535,7 @@ def _closures_today() -> str:
     return f"the drop after a closure, formula against measured, MeV: {drops}: too weak when large, too strong when small"
 
 
-@expected_failure(_closures_today())
+@expected_failure(_closures_today)
 def test_gap_closures_too_weak_when_large_too_strong_when_small() -> None:
     """Target (IAEA): beside each closure (50 and 82 neutrons, 50, 28 and 14 protons) the formula's binding is the
     evaluation's within its uncertainty, so each closure's drop is the measured one."""
@@ -529,14 +544,15 @@ def test_gap_closures_too_weak_when_large_too_strong_when_small() -> None:
 
 
 def _cusp() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
-    on = [k for k in MISS if k[0] == k[1] and k[0] + k[1] >= 16]
-    beside = [k for k in MISS if abs(k[0] - k[1]) == 1 and k[0] + k[1] >= 16]
+    miss = _miss()
+    on = [k for k in miss if k[0] == k[1] and k[0] + k[1] >= 16]
+    beside = [k for k in miss if abs(k[0] - k[1]) == 1 and k[0] + k[1] >= 16]
     return on, beside
 
 
-@expected_failure(f"measured, N = Z is held {float(np.mean([MISS[k] for k in _cusp()[1]]) - np.mean([MISS[k] for k in _cusp()[0]])):.2f}"
+@expected_failure(lambda: f"measured, N = Z is held {float(np.mean([_miss()[k] for k in _cusp()[1]]) - np.mean([_miss()[k] for k in _cusp()[0]])):.2f}"
                   f" MeV more against its neighbours than the formula holds it (mean misses "
-                  f"{float(np.mean([MISS[k] for k in _cusp()[0]])):+.2f} on, {float(np.mean([MISS[k] for k in _cusp()[1]])):+.2f} beside)")
+                  f"{float(np.mean([_miss()[k] for k in _cusp()[0]])):+.2f} on, {float(np.mean([_miss()[k] for k in _cusp()[1]])):+.2f} beside)")
 def test_gap_cusp_at_N_equals_Z():
     """Target (IAEA): on N = Z and beside it (size 16 and up) the formula's binding is the evaluation's within its
     uncertainty: the cusp at N = Z comes from the formula."""
@@ -545,11 +561,11 @@ def test_gap_cusp_at_N_equals_Z():
 
 
 def _sizes(lo: int, hi: int) -> list[tuple[int, int]]:
-    return [k for k in MISS if lo <= k[0] + k[1] < hi]
+    return [k for k in _miss() if lo <= k[0] + k[1] < hi]
 
 
-@expected_failure(f"the formula holds sizes 40 to 90 {float(np.mean([MISS[k] for k in _sizes(40, 90)])):+.2f} MeV a "
-                  f"nucleus, 130 to 170 {float(np.mean([MISS[k] for k in _sizes(130, 170)])):+.2f}: a slow wave with size")
+@expected_failure(lambda: f"the formula holds sizes 40 to 90 {float(np.mean([_miss()[k] for k in _sizes(40, 90)])):+.2f} MeV a "
+                  f"nucleus, 130 to 170 {float(np.mean([_miss()[k] for k in _sizes(130, 170)])):+.2f}: a slow wave with size")
 def test_gap_slow_wave_with_size() -> None:
     """Target (IAEA): at sizes 40 to 90 and 130 to 170 the formula's binding is the evaluation's within its
     uncertainty: no slow wave with size."""
@@ -588,7 +604,7 @@ def test_kind_over_push_across_the_valley_stays_thirty() -> None:
     assert 29 < _count_across_the_valley()[1] < 30.5, _count_across_the_valley()
 
 
-@expected_failure(f"read on lines of fixed size the count's worth is {_count_across_the_valley()[0]:.3f} MeV, the "
+@expected_failure(lambda: f"read on lines of fixed size the count's worth is {_count_across_the_valley()[0]:.3f} MeV, the "
                   f"whole fit's {nu._chart('chart_count')}")
 def test_gap_count_across_the_valley_is_lower() -> None:
     """Target (IAEA): read on lines of fixed size alone, the count's worth is the whole fit's chart_count, to the fit's

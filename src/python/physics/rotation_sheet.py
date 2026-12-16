@@ -198,7 +198,9 @@ def _anchor(deg: float) -> str:
 
 # ---- the table ----------------------------------------------------------------------------------------------------
 
-_CURRENT = U.derived()["A"][0]
+@lru_cache(maxsize=1)
+def _current() -> Vec:
+    return U.derived()["A"][0]
 
 
 class Row(NamedTuple):
@@ -216,7 +218,7 @@ class Row(NamedTuple):
     def vector(self) -> Vec:
         """over the axes: the mechanical part, and each ampere as a charge per time (Coulomb: half of hbar c)"""
         m, l, t, th, i = self.si_exp
-        return tuple(Fraction(a) + i * b for a, b in zip((t, l, m, th), _CURRENT))
+        return tuple(Fraction(a) + i * b for a, b in zip((t, l, m, th), _current()))
 
     @property
     def alpha(self) -> Fraction:

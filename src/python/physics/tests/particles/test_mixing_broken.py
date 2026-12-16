@@ -202,7 +202,7 @@ def _ckm_today() -> str:
             f"3 errors; |J| 0 or {min(big):.3f} to {max(big):.3f} against {J:.3g}")
 
 
-@expected_failure(_ckm_today())
+@expected_failure(_ckm_today)
 def test_target_a_construction_that_breaks_the_reflection_gives_the_pdgs_ckm() -> None:
     """Target (PDG 2024 fit, data.pdg.ckm_review): one of the constructions of (d) and (b2) gives a full V
     whose nine magnitudes lie within three errors of the fit's."""

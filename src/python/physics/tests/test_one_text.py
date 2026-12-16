@@ -107,6 +107,7 @@ _IGNORED_ASSIGN_NAMES = {
     "MATHJAX_HEAD",
     "ANALYTICS_HEAD",
     "GH_ICON_SVG",
+    "PDF_ICON_SVG",
     "CSL",
     "ICSS",
     "NIST_FRAME_CSS",

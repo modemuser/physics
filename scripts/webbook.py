@@ -62,21 +62,23 @@ def heading_ids(tex: str, kind: str = 'book', aliases: bool = False) -> list[str
     tags = re.findall(r'<(?:h[2-6]|span)\b[^>]*>', r.stdout)
     return [m.group(1) for t in tags if ('aria-hidden' in t) == aliases and (m := re.search(r'\bid="([^"]+)"', t))]
 
+PDF_ICON_SVG = (
+    "<svg class='pdf-ico' viewBox='0 0 16 16' width='14' height='14' aria-hidden='true' "
+    "fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'>"
+    "<path d='M3.5 1.75h5.75L12.5 5v9.25h-9z'/>"
+    "<path d='M9.25 1.75V5H12.5'/>"
+    "<path d='M5.5 8.5h5M5.5 11h3.5'/>"
+    "</svg>"
+)
+
+
 def nav(page, out_name):
     """The site's one menu (tools/site_common.site_nav) and the section line from SITE_SECTIONS, plus any page-specific PDF action."""
     sec = site_common.nav_section_for(out_name)
-    vf = os.path.join(root, 'paper', 'version.tex')
-    ver = re.search(r'\\paperversion\}\{([^}]*)\}', open(vf).read()).group(1) if os.path.exists(vf) else None
     pdf_action = ''
     if page in ('note', 'letter', 'article', 'book', 'questions', 'answers'):
-        label = page[:1].upper() + page[1:]
-        plain_pdf = f'paper/{page}.pdf'
-        named_pdf = f'paper/Exceptional-Universe-{label}-{ver}.pdf' if ver else None
-        if named_pdf and (os.path.exists(os.path.join(root, named_pdf)) or os.path.exists(os.path.join(SITE, named_pdf))):
-            href = named_pdf
-        else:
-            href = plain_pdf
-        pdf_action = f"<a class='page-action' href='{html.escape(href)}'>{sw_html('nav.pdf_action')}</a>"
+        href = f'paper/{page}.pdf'
+        pdf_action = f"<p class='paper-pdf'><a class='iconlink' href='{html.escape(href)}' aria-label='{sw_html('nav.pdf_action')}' title='{sw_html('nav.pdf_action')}'>{PDF_ICON_SVG}<span>{sw_html('nav.pdf_short')}</span></a></p>"
     cur_key = 'article' if page == 'article-illustrated' else page
     return site_common.site_nav(active=sec, prefix=''), site_common.section_line(sec, current_key=cur_key, prefix=''), pdf_action
 
@@ -200,6 +202,7 @@ def build(tex_name, out_name, page, title):
     live = {k: v for k, v in json.load(open(root + '/scripts/webbook_live.json')).items() if os.path.exists(root + '/' + v)}   # a live figure only where its page is here
     meta = {'wblive': live}; json.dump(meta, open(d + '/meta.json', 'w'))
     menu, sublinks, pdf_action = nav(page, out_name)
+    pdf_line = f'\n{pdf_action}' if pdf_action else ''
     h1_id = ' id="method"' if page == 'method' else (' id="how-this-was-made"' if page == 'made' else '')
     src_label = tex_name if md else 'paper/' + tex_name
     footer_marks = '' if md else ' ' + sw_html('wb.footer_marks')
@@ -222,7 +225,7 @@ $for(header-includes)$$header-includes$$endfor$
 <div class="wbpage$if(wbtoc)$ hastoc$endif$">
 $if(wbtoc)$<details class="wbtoc" id="wbtoc"><summary>Contents</summary>$wbtoc$</details>$endif$
 <article class="wb">
-$if(title)$<div class="title-row"><h1 class="title"{h1_id}>$title$</h1>{pdf_action}</div>$endif$
+$if(title)$<h1 class="title"{h1_id}>$title$</h1>$endif${pdf_line}
 $if(author)$<p class="author">$for(author)$$author$$endfor$</p>$endif$
 $body$
 <p class="livecap">{sw_html('wb.footer_pre', src=src_label)}{footer_marks}</p>
@@ -263,8 +266,8 @@ $body$
     t = t.replace('WBMAILTOKEN', f'<a class="wbmail" href="#" data-m="{CONTACT[::-1]}">e-mail</a>'
                   '<script>document.querySelectorAll("a.wbmail").forEach(function (a) { var m = a.dataset.m.split("").reverse().join(""); a.href = "mai" + "lto:" + m; a.textContent = m; });</script>')
     t = re.sub(
-        r'<div class="title-row"><h1 class="title"([^>]*)>(.*?)<br />\s*(.*?)</h1>(.*?)</div>',
-        r'<div class="title-row"><h1 class="title"\1>\2</h1>\4</div>\n<p class="subtitle">\3</p>',
+        r'<h1 class="title"([^>]*)>(.*?)<br />\s*(.*?)</h1>',
+        r'<h1 class="title"\1>\2</h1>\n<p class="subtitle">\3</p>',
         t, count=1, flags=re.S,
     )
     # a mark inside a formula (scripts/webbook.lua writes it as text in brackets): gray, as in the PDF
@@ -932,7 +935,11 @@ def illustrate(src='article.html', out='article-illustrated.html', strict=True):
     t = t.replace('</article></div>', f'</article>\n<aside class="istage off" id="istage" aria-label="{sw_html("wb.illus_aria")}"><div class="icap" id="icap"></div><div id="ibox"></div></aside></div>', 1)
     t = t.replace(site_common.section_line('read', current_key='article', prefix=''), '', 1)
     crumb = site_common.breadcrumb([('Read', 'note.html'), ('Article', 'article.html')], 'Illustrated article')
-    t = re.sub(r'(<div class="title-row"><h1[^>]*>.*?</h1>.*?</div>)', lambda m: m.group(1) + '\n' + crumb, t, count=1, flags=re.S)
+    t = re.sub(
+        r'(<h1\b[^>]*>.*?</h1>(?:\s*<p class="subtitle">.*?</p>)?(?:\s*<p class=[\'"]paper-pdf[\'"]>.*?</p>)?)',
+        lambda m: m.group(1) + '\n' + crumb,
+        t, count=1, flags=re.S,
+    )
     t = t.replace('</style>', ICSS + '</style>', 1)
     js = {bid: {'n': bid, 's': b.get('scene') if b['status'] in ('EXISTS', 'ADAPT') else None} for bid, b in beats.items()}
     iw = json.dumps({

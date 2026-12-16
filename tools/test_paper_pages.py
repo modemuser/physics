@@ -211,21 +211,37 @@ def test_the_answers_page_shows_the_state_as_a_badge_before_the_question() -> No
     assert rules and not fixed, fixed or "no .astate rule"
 
 
+def _pdf_links(html_text: str) -> list[tuple[str, str, str, int]]:
+    """Return (href, classes, inner_html, start_pos) for every <a> pointing to paper/*.pdf."""
+    out = []
+    for m in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html_text, re.S):
+        attrs, inner = m.group(1), m.group(2)
+        hm = re.search(r"\bhref=['\"]([^'\"]+)['\"]", attrs)
+        if not hm:
+            continue
+        href = hm.group(1)
+        if re.search(r"(?:^|/)paper/[^/]+\.pdf$", href):
+            cm = re.search(r"\bclass=['\"]([^'\"]*)['\"]", attrs)
+            out.append((href, cm.group(1) if cm else "", inner, m.start()))
+    return out
+
+
 def test_every_paper_page_links_its_local_pdf() -> None:
     bad = []
     for name in PAGES:
+        slug = name.removesuffix(".html")
         path = os.path.join(SITE, name)
         assert os.path.exists(path), f"missing {name} in site/"
         t = open(path, encoding="utf-8").read()
-        m = re.search(r"<a\b[^>]*class=['\"][^'\"]*\bpage-action\b[^'\"]*['\"][^>]*href=['\"]([^'\"]+)['\"]", t)
-        if not m:
-            m = re.search(r"<a\b[^>]*href=['\"]([^'\"]+)['\"][^>]*class=['\"][^'\"]*\bpage-action\b[^'\"]*['\"]", t)
-        if not m:
-            bad.append(f"{name}: missing .page-action link")
+        links = _pdf_links(t)
+        if len(links) != 1:
+            bad.append(f"{name}: expected 1 local PDF link, found {len(links)}")
             continue
-        href = m.group(1)
-        if "github.com" in href or not href.startswith("paper/") or not href.endswith(".pdf"):
-            bad.append(f"{name}: non-local PDF href {href!r}")
+        href, classes, _inner, _pos = links[0]
+        if "github.com" in href or href != f"paper/{slug}.pdf":
+            bad.append(f"{name}: unexpected PDF href {href!r} (expected paper/{slug}.pdf)")
+        elif "iconlink" not in classes.split():
+            bad.append(f"{name}: PDF link missing .iconlink class ({classes!r})")
         elif not os.path.isfile(os.path.join(SITE, href)):
             bad.append(f"{name}: missing local PDF {href} in site/")
     paper_idx = os.path.join(SITE, "paper", "index.html")
@@ -247,6 +263,54 @@ def test_every_paper_page_links_its_local_pdf() -> None:
                     bad.append(f"paper/index.html: {label} row missing local .pdf link")
                 elif not os.path.isfile(os.path.join(SITE, "paper", pdf_m.group(1))):
                     bad.append(f"paper/index.html: missing site/paper/{pdf_m.group(1)}")
+    assert not bad, bad
+
+
+def test_paper_pages_have_one_pdf_iconlink_after_subtitle() -> None:
+    bad = []
+    for name in PAGES:
+        slug = name.removesuffix(".html")
+        path = os.path.join(SITE, name)
+        assert os.path.exists(path), f"missing {name} in site/"
+        t = open(path, encoding="utf-8").read()
+        if re.search(r"\bclass=['\"][^'\"]*\bpage-action\b", t):
+            bad.append(f"{name}: still has .page-action link")
+        h1_m = re.search(r"<h1\b[^>]*class=['\"][^'\"]*\btitle\b[^'\"]*['\"][^>]*>.*?</h1>", t, re.S)
+        if not h1_m:
+            bad.append(f"{name}: missing <h1 class=\"title\">")
+            continue
+        sub_m = re.search(r"<p\b[^>]*class=['\"][^'\"]*\bsubtitle\b[^'\"]*['\"][^>]*>.*?</p>", t[h1_m.end():], re.S)
+        if sub_m:
+            between = t[h1_m.end():h1_m.end() + sub_m.start()]
+            if re.search(r"<a\b", between):
+                bad.append(f"{name}: link found between </h1> and <p class=\"subtitle\">")
+            anchor_end = h1_m.end() + sub_m.end()
+        else:
+            anchor_end = h1_m.end()
+        links = _pdf_links(t)
+        if len(links) != 1:
+            bad.append(f"{name}: expected 1 paper/*.pdf link, found {len(links)}")
+            continue
+        href, classes, inner, pos = links[0]
+        if href != f"paper/{slug}.pdf":
+            bad.append(f"{name}: expected href paper/{slug}.pdf, got {href!r}")
+        if "iconlink" not in classes.split():
+            bad.append(f"{name}: PDF link missing .iconlink class")
+        if "<svg" not in inner or "</svg>" not in inner:
+            bad.append(f"{name}: PDF .iconlink missing inline <svg> icon")
+        if not re.search(r"\bPDF\b", re.sub(r"<[^>]+>", " ", inner)):
+            bad.append(f"{name}: PDF .iconlink missing word 'PDF'")
+        if pos < anchor_end:
+            bad.append(f"{name}: PDF .iconlink appears before end of title/subtitle")
+        wrap_m = re.search(
+            rf"<p\b[^>]*class=['\"][^'\"]*\bpaper-pdf\b[^'\"]*['\"][^>]*>\s*<a\b[^>]*href=['\"]{re.escape(href)}['\"].*?</a>\s*</p>",
+            t,
+            re.S,
+        )
+        if not wrap_m:
+            bad.append(f"{name}: PDF .iconlink not wrapped in <p class=\"paper-pdf\">")
+        if not os.path.isfile(os.path.join(SITE, href)):
+            bad.append(f"{name}: missing site/{href}")
     assert not bad, bad
 
 

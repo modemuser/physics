@@ -491,18 +491,16 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
     assert np.abs(shares - 1 / 7).max() < 0.02
 
 
-@expected_failure("the shown A4 holons through the decagon window (screen radius 9, 101 inner points) have nearest "
-                  "neighbours at three lengths in the golden ratio, 0.4595 : 0.7435 : 1.2030 (Penrose's thin-rhomb short "
-                  "diagonal, edge and thick-rhomb long diagonal stand so), but at the edge length only three or four "
-                  "neighbours (stars at tenths (0, 3, 6) and (0, 1, 4, 7)) and some points none: not Penrose's eight "
-                  "stars of three to seven edges; de Bruijn's window is four pentagons on Z^5's layers, the screen's "
-                  "one decagon")
-def test_target_the_shown_holons_are_the_vertices_of_a_penrose_tiling() -> None:
-    """de Bruijn 1981: the vertices of Penrose's rhombus tiling (Penrose 1974) are a cut-and-project of Z^5 through a
-    plane turned by fifths: every vertex is joined to its nearest neighbours by edges of one length along ten directions,
-    and the vertex stars are de Bruijn's eight kinds, with three to seven edges a vertex."""
+def test_the_depth_blind_screen_is_not_penrose_and_the_layered_one_is() -> None:
+    """de Bruijn 1981: Penrose's vertices are a cut-and-project with four pentagon windows on four layers. Read through
+    one decagon (the depth-blind window, run 2727) the shown holons have edges at three lengths and stars of 3 or 4
+    edges; read by depth (run 2729, physics.modem.layers: E8 = A4 + A4' glued by 5, the depth k = 6Y mod 5, one
+    pentagon window a depth) they are Penrose's vertex set: the target is reached there,
+    tests/machine/test_screen_layers.py::test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling."""
     lengths, degrees, stars = B.screen_patterns(*_screen_points(9))
-    assert len(lengths) == 1 and degrees <= set(range(3, 8)) and len(stars) == 8
+    assert len(lengths) > 1 and not degrees <= set(range(3, 8))
+    from physics.tests.machine import test_screen_layers as L
+    L.test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling()
 
 
 # ------------------------------------------------------------------------------------------- 6. the holographic screen

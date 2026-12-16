@@ -61,7 +61,7 @@ from scipy.optimize import brentq, minimize_scalar
 from scipy.special import erfc
 
 from physics import alphabet
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.data import codata, gwtc, iaea
 from physics.nuclei import chart as C
 from physics.nuclei import end_of_table as EOT
@@ -204,14 +204,14 @@ def _ws_radius(vectors: np.ndarray) -> float:
     return float(np.cbrt(3 * abs(float(np.linalg.det(vectors))) / (4 * alphabet.half_turn())))
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def madelung(kind: str = "bcc") -> float:
     """C in E / ion = C Z^2 e^2 / a: Ewald's energy times the Wigner-Seitz radius."""
     v = _primitive(kind)
     return _ewald(v) * _ws_radius(v)
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def shear_constants(kind: str = "bcc", h: float = 1e-3) -> Mapping[str, float]:
     """c44 and c' = (c11 - c12)/2 in n Z^2 e^2 / a, from the energy of the lattice strained at fixed volume:
     W = 2 c s^2 per volume for F = exp([[0, s, 0], [s, 0, 0], [0, 0, 0]]) (c44) and exp(diag(s, -s, 0)) (c');
@@ -452,22 +452,27 @@ def uniform_ball_y(C_target: float) -> dict:
 
 # ================================================================================================ white dwarfs
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def white_dwarf_eos(lattice: str | None = None) -> EquationOfState:
     return EquationOfState(*CARBON, lattice)
+
+
+@disk_cache
+def _white_dwarf_limit(newton: bool = True) -> Mapping:
+    eos = white_dwarf_eos()
+    mu_e = sum(CARBON) / CARBON[0]
+    if newton:
+        return freeze({"M_max": star(eos, float(eos.P[-1]), newton=True)["M"], "mu_e": mu_e})
+    lp = np.log(eos.P)
+    res = minimize_scalar(lambda q: -star(eos, math.exp(q))["M"], bounds=(lp[len(lp) // 2], lp[-1]), method="bounded",
+                          options={"xatol": 1e-4})
+    return freeze({"M_max": -res.fun, "mu_e": mu_e, "P_c": math.exp(res.x)})
 
 
 def white_dwarf_limit(newton: bool = True) -> dict:
     """The largest carbon white dwarf: Newtonian, the mass at the top of the table (it grows to the limit);
     with the interior equation, the maximum over central pressures."""
-    eos = white_dwarf_eos()
-    mu_e = sum(CARBON) / CARBON[0]
-    if newton:
-        return {"M_max": star(eos, float(eos.P[-1]), newton=True)["M"], "mu_e": mu_e}
-    lp = np.log(eos.P)
-    res = minimize_scalar(lambda q: -star(eos, math.exp(q))["M"], bounds=(lp[len(lp) // 2], lp[-1]), method="bounded",
-                          options={"xatol": 1e-4})
-    return {"M_max": -res.fun, "mu_e": mu_e, "P_c": math.exp(res.x)}
+    return dict(_white_dwarf_limit(newton))
 
 
 def _radius_at_mass(eos: EquationOfState, M_target: float, newton: bool, scan_points: int = 40) -> dict:
@@ -480,7 +485,7 @@ def _radius_at_mass(eos: EquationOfState, M_target: float, newton: bool, scan_po
     return star(eos, math.exp(q), newton=newton)
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def white_dwarf_radius(M: float) -> Mapping:
     """The carbon white dwarf of mass M (suns) on the interior equation: radius in solar radii without and with the
     body-centred lattice."""
@@ -510,13 +515,13 @@ def contact_x(Z: int | None = None, N: int | None = None, packing: float | None 
     return float(np.cbrt(6 * alphabet.half_turn() ** 2 * n_e / modes_per_momentum())) * lam
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def end_eos(hard_core: bool = True) -> EquationOfState:
     Z, N = _end()
     return EquationOfState(Z, N, "bcc", contact_x(Z, N) if hard_core else None)
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def end_star(M: float) -> Mapping:
     """The star of end nuclei of mass M suns: R (km), the hard core's radius (km), its central x and mu_e (MeV)."""
     eos = end_eos()
@@ -536,7 +541,7 @@ def end_star_radius(M: float) -> float:
     return end_star(M)["R"]
 
 
-@functools.lru_cache(maxsize=1)
+@disk_cache
 def end_star_max() -> Mapping:
     """The largest mass of the star of end nuclei over central pressures (the hard core: it grows until 2M/R nears
     8/9)."""
@@ -548,7 +553,7 @@ def end_star_max() -> Mapping:
     return freeze({"M_max": s["M"], "R": s["R"], "C": s["C"], "P_c": math.exp(res.x)})
 
 
-@functools.lru_cache(maxsize=1)
+@disk_cache
 def end_star_electrons_only() -> Mapping:
     """The largest star of end nuclei held by the electrons and the lattice alone (no hard core)."""
     eos = end_eos(hard_core=False)
@@ -558,7 +563,7 @@ def end_star_electrons_only() -> Mapping:
     return freeze({"M_max": -res.fun, "P_c": math.exp(res.x), "x_c": eos.x_of(math.exp(res.x))})
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def end_star_centre(M: float) -> Mapping:
     """mu_e (MeV, rest energy included) and x at the centre of the end star of mass M (frozen at contact in the
     core)."""
@@ -567,7 +572,7 @@ def end_star_centre(M: float) -> Mapping:
     return freeze({"x": x, "mu_e": electron_gas(x)["mu"] / si()["MeV"]})
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def end_star_tidal(M: float) -> Mapping:
     eos = end_eos()
     s = star(eos, end_star(M)["P_c"], love=True)
@@ -604,6 +609,7 @@ def _lowest_mode(r, mu, rho, l: int, w_lo: float, w_hi: float, scan_points: int 
     raise ValueError("no mode in the window")
 
 
+@disk_cache
 def uniform_sphere_torsion(l: int = 2) -> float:
     """k R = w R / v_s of the lowest toroidal mode of a uniform solid sphere (R = 1, mu = rho = 1)."""
     r = np.linspace(1e-4, 1.0, GRID_POINTS)
@@ -611,7 +617,7 @@ def uniform_sphere_torsion(l: int = 2) -> float:
     return _lowest_mode(r, one, one, l, 0.5, 6.0)
 
 
-@functools.lru_cache(maxsize=None)
+@disk_cache
 def end_star_torsion(M: float, l: int = 2) -> Mapping:
     """The fundamental torsional mode of the whole-solid star of end nuclei of mass M: Newtonian on its profile, the
     shear modulus mu = mu_eff n_N Z^2 e^2 / a (Ewald's angle average), the density eps / c^2; f_local and
@@ -644,10 +650,8 @@ def _M(Z: int, N: int) -> float:
     return (Z * k["m_p"] + N * k["m_n"]) * k["c"] ** 2 / k["MeV"] - C.binding(Z, N)
 
 
-def end_capture() -> dict:
-    """The lowest mu_e (MeV, rest energy included) at which the end nucleus (Z, N) with Z - Z' electrons captured
-    becomes a held nuclide (Z', N') plus A - A' free neutrons: min over held (Z' < Z, A' <= A) of
-    [M(Z', N') + (A - A') m_n - M(Z, N)] / (Z - Z')."""
+@disk_cache
+def _end_capture() -> Mapping:
     k = si()
     m_n = k["m_n"] * k["c"] ** 2 / k["MeV"]
     Z, N = _end()
@@ -660,10 +664,17 @@ def end_capture() -> dict:
             if best is None or mu < best[0]:
                 best = (mu, (z, n))
     mu, into = best
-    return {"mu_e": mu, "into": into, "neutrons": Z + N - sum(into)}
+    return freeze({"mu_e": mu, "into": into, "neutrons": Z + N - sum(into)})
 
 
-@functools.lru_cache(maxsize=1)
+def end_capture() -> dict:
+    """The lowest mu_e (MeV, rest energy included) at which the end nucleus (Z, N) with Z - Z' electrons captured
+    becomes a held nuclide (Z', N') plus A - A' free neutrons: min over held (Z' < Z, A' <= A) of
+    [M(Z', N') + (A - A') m_n - M(Z, N)] / (Z - Z')."""
+    return dict(_end_capture())
+
+
+@disk_cache
 def _held_arrays() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     held = sorted(EOT._held_set())
     Zs = np.array([z for z, _n in held])
@@ -688,6 +699,7 @@ def _mev(kg: float) -> float:
     return kg * si()["c"] ** 2 / si()["MeV"]
 
 
+@disk_cache
 def drip_mu_e() -> float:
     """The mu_e (MeV) where the chart's equilibrium nucleus first costs more than a free neutron (searched from the
     electron's rest energy up)."""

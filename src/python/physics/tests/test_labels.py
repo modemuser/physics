@@ -95,8 +95,12 @@ def test_every_element_by_name_and_maxium() -> None:
     assert L.element_z("oganesson") == 118
     assert L.element_z("Polonium") == 84
     assert L.nucleus_name(386, 146) == "Maxium"
-    assert L.nucleus_name(300, 120) == "element-120-300"
-    assert L.nucleus_name(385, 146) == "element-146-385"
+    assert L.nucleus_name(300, 120) == "unbinilium-300"
+    assert L.nucleus_name(385, 146) == "unquadhexium-385"
+    assert L.nucleus_name(299, 119) == "ununennium-299"
+    assert L.nucleus_name(310, 122) == "unbibium-310"
+    assert L.nucleus_name(312, 123) == "unbitrium-312"
+    assert L.nucleus_name(480, 190) == "unennilium-480"
 
 
 def main() -> int:

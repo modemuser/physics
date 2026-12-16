@@ -1204,6 +1204,8 @@ def check_laws_and_observations(site_dir: str) -> None:
             assert html.escape(ent["id"]) in page, (name, ent["id"])
             if ent.get("papers"):
                 assert html.escape(ent["papers"]) in page, (name, ent["id"], ent["papers"])
+    assert "../paper/figures/screen.svg" in laws_html, "status/laws.html missing screen figure"
+    assert os.path.isfile(os.path.join(site_dir, "paper", "figures", "screen.svg")), "site/paper/figures/screen.svg missing"
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 

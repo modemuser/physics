@@ -144,6 +144,7 @@ BATCH22_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("laws-open", "status/laws.html#state=open", "Status Laws: filtered to open"),
     ("obs-all", "status/observations.html", "Status Observations: all rows"),
     ("obs-not-evaded", "status/observations.html#state=not-evaded", "Status Observations: filtered to 5 no-go holds"),
+    ("laws-screen", "status/laws.html#screen-figure", "Status Laws: holographic quasicrystal screen figure"),
 )
 
 _SCROLL_DRILLDOWN_JS = (
@@ -222,6 +223,11 @@ BATCH18_ACTIONS: dict[str, str] = {
 
 BATCH19_ACTIONS: dict[str, str] = {
     "book-overflow": "(function(){var ps=document.querySelectorAll('.wb p');for(var i=0;i<ps.length;i++){if(ps[i].textContent.indexOf('The 1s runs')>=0){ps[i].scrollIntoView({block:'center',behavior:'instant'});return true;}}var el=document.getElementById('first-atom');if(el){el.scrollIntoView({block:'start',behavior:'instant'});window.scrollBy(0,-64);}return true;})()",
+}
+
+
+BATCH22_ACTIONS: dict[str, str] = {
+    "laws-screen": "(function(){var el=document.getElementById('screen-figure');if(el){el.scrollIntoView({block:'center',behavior:'instant'});}return true;})()",
 }
 
 
@@ -703,7 +709,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     acts: dict[str, str] | None = None
     if a.batch22:
-        caps, acts, title = BATCH22_CAPTURES, None, "Batch 22 screenshots"
+        caps, acts, title = BATCH22_CAPTURES, BATCH22_ACTIONS, "Batch 22 screenshots"
     elif a.batch21:
         caps, acts, title = BATCH21_CAPTURES, None, "Batch 21 screenshots"
     elif a.batch19:

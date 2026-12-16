@@ -899,6 +899,11 @@ mjx-container:not([display="true"]) { display: inline-block; vertical-align: mid
 .wb #refs { font-size: 14px; }
 .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .wbmk { font: 11px/1 var(--font-ui); color: var(--muted); white-space: nowrap; }
+.astate { display: inline-block; font: 600 10.5px/1.45 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 0.5em; margin: 0 0.1em; border: 1px solid currentColor; border-radius: 3px; vertical-align: 0.15em; white-space: nowrap; }
+.astate-done { color: var(--ok); }
+.astate-part { color: var(--acc); }
+.astate-notyet { color: var(--warn); }
+.astate-open { color: var(--muted); }
 .wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .wbmk-L { color: var(--lean); }
 .wbmk-L a { color: var(--lean); border-color: var(--lean); }

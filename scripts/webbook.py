@@ -119,6 +119,10 @@ def pre(tex):
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)
     tex = re.sub(r'^[ \t]*\\input\{sheets/pages-full\}[ \t]*$', '\n\nWBPAGESSHEETSFULL\n\n', tex, flags=re.M)
     tex = re.sub(r'^[ \t]*\\input\{sheets/pages-condensed\}[ \t]*$', '\n\nWBPAGESSHEETSCONDENSED\n\n', tex, flags=re.M)
+    tex = re.sub(r'^.*% web: drop[ \t]*$', '', tex, flags=re.M)   # a PDF-only line (answers.tex: the state label's LaTeX)
+    # an answer's state, in front of its question: taken out of the heading (its anchor stays the question's), a badge in build()
+    tex = re.sub(r'\\paragraph\{\\answerstate\{(\w+)\}((?:[^{}]|\{[^{}]*\})*)\}', r'\\paragraph{\2} WBASTATE\1WB ', tex)
+    tex = re.sub(r'\\answerlabel\{(\w+)\}\s*', r'WBASTATE\1WB ', tex)
     tex = inline_inputs(tex)
     title_macros: dict[str, str] = {}
     for macro in ('worktitle', 'worksubtitle'):
@@ -253,6 +257,10 @@ $body$
     if r.stderr.strip(): print(r.stderr.strip(), file=sys.stderr)
     if r.returncode: sys.exit(r.returncode)
     t = open(f'{SITE}/{out_name}').read()
+    badge = lambda k: f'<span class="astate astate-{k}">{sw_html("answers.state_" + k)}</span>'
+    t = re.sub(r'(<span id="[^"]*" class="runin">)(<strong>.*?</strong></span>) WBASTATE(\w+)WB ?',
+               lambda m: f'{m.group(1)}{badge(m.group(3))} {m.group(2)} ', t)   # the badge inline in the heading, before the question
+    t = re.sub(r'WBASTATE(\w+)WB ?', lambda m: badge(m.group(1)) + ' ', t)
     # the contact address: plain in the PDFs, put together in the browser here so that harvesters do not read it in the source
     t = t.replace('WBMAILTOKEN', f'<a class="wbmail" href="#" data-m="{CONTACT[::-1]}">e-mail</a>'
                   '<script>document.querySelectorAll("a.wbmail").forEach(function (a) { var m = a.dataset.m.split("").reverse().join(""); a.href = "mai" + "lto:" + m; a.textContent = m; });</script>')

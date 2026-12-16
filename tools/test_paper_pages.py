@@ -1,4 +1,4 @@
-"""The papers' web pages read cleanly (Tom, 16 Dec).
+"""The papers' web pages read cleanly (16 Dec).
 
   * a book chapter ends with its pager (previous, contents, next) right after the text, then its references:
     "the book navigation should come at the bottom of the text and then the references";
@@ -11,7 +11,12 @@
     there onto the next line when the column is narrow ("horizontal scrolling. That won't work");
   * a bar | or a double bar \\| is spaced as TeX spaces it, as an ordinary symbol: no gap inside |x| or ||R||
     ("the brackets and parentheses have space in them");
-  * a PDF's links to the other levels go to the site, physics.misera.org, not an old address (no redirects).
+  * a PDF's links to the other levels go to the site, physics.misera.org, not an old address (no redirects);
+  * an answer's state (In part, Not yet, Open, Answered) is a label set apart, never the answer's first words:
+    "Do black holes lose information? In part." reads as the answer itself. Each answer in paper/answers.tex
+    carries one \\answerstate{key} in front of its question, its words from paper/site-words.tex; the page shows it
+    as a badge (<span class="astate">) inline in the question's heading, right before its words; the text opens
+    with the answer.
 
     python tools/test_paper_pages.py        (reads the built site/; scripts/webbook.py builds it)
 """
@@ -130,6 +135,62 @@ def test_the_pdfs_link_the_site() -> None:
     raw = open(os.path.join(ROOT, "paper", "levels.tex"), encoding="utf-8").read()
     url = re.search(r"\\newcommand\{\\levelurl\}\{([^}]+)\}", raw).group(1)
     assert url.startswith("https://physics.misera.org/"), url
+
+
+ASTATE_KEYS = ("done", "part", "notyet", "open")
+_STATE_FIRST = re.compile(r"^(?:In part|Not yet|Open|Answered|Yes|No)\s*[.:;]")
+_HEAD = r"\\paragraph\{((?:[^{}]|\{[^{}]*\})*\?)\}"
+
+
+def _answers() -> list[tuple[str, str]]:
+    """(heading, text) for every question of paper/answers.tex (a \\paragraph whose heading ends in '?')."""
+    raw = open(os.path.join(ROOT, "paper", "answers.tex"), encoding="utf-8").read()
+    return re.findall(r"^" + _HEAD + r"\s*(.*)$", raw, re.M)
+
+
+def _state_word(key: str) -> str:
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from site_words import sw
+    return sw(f"answers.state_{key}")
+
+
+def test_no_answer_opens_with_its_state() -> None:
+    bad = [f"{q[:40]} -> {text[:20]}" for q, text in _answers() if _STATE_FIRST.match(text) or "\\answerstate" in text[:20]]
+    assert not bad, f"{len(bad)} answers open with their state: {bad[:4]}"
+
+
+def test_every_answer_carries_one_state_label_before_its_question() -> None:
+    answers = _answers()
+    assert len(answers) >= 40, len(answers)
+    bad = []
+    for q, text in answers:
+        keys = re.findall(r"\\answerstate\{(\w+)\}", q + text)
+        if len(keys) != 1 or keys[0] not in ASTATE_KEYS or not q.startswith("\\answerstate{"):
+            bad.append(f"{q[:40]}: {keys}")
+    assert not bad, f"{len(bad)} questions without one state label in front: {bad[:4]}"
+    words = {k: _state_word(k) for k in ASTATE_KEYS}
+    assert words == {"done": "Answered", "part": "In part", "notyet": "Not yet", "open": "Open"}, words
+
+
+def test_the_answers_page_shows_the_state_as_a_badge_before_the_question() -> None:
+    t = open(os.path.join(SITE, "answers.html"), encoding="utf-8").read()
+    heads = re.findall(r'<span id="[^"]*" class="runin">(.*?)<strong>(.*?)</strong></span>\s*(.{0,60})', t, re.S)
+    heads = [h for h in heads if h[1].rstrip().endswith("?")]
+    assert len(heads) >= 40, len(heads)
+    bad = []
+    for before, q, after in heads:
+        # the badge inside the question's heading, inline, right before the question's words
+        m = re.fullmatch(r'<span class="astate astate-(\w+)">([^<]+)</span>\s*', before)
+        if not m or m.group(1) not in ASTATE_KEYS or m.group(2) != _state_word(m.group(1)) or "astate" in after or _STATE_FIRST.match(after):
+            bad.append(f"{q[:40]} <- {before[:50]}")
+    assert not bad, f"{len(bad)} questions without a badge in front: {bad[:3]}"
+    css = open(os.path.join(SITE, "site.css"), encoding="utf-8").read()
+    for k in ASTATE_KEYS:
+        assert f".astate-{k}" in css, f"no style for .astate-{k} in site/site.css"
+    # light and dark: the badge's colours are the theme's own variables, never a fixed colour
+    rules = re.findall(r"\.astate[\w-]*\s*\{([^}]*)\}", css)
+    fixed = [r for r in rules if re.search(r"(?:^|;)\s*(?:color|background|border)[\w-]*:[^;]*#[0-9a-fA-F]{3}", r)]
+    assert rules and not fixed, fixed or "no .astate rule"
 
 
 def main() -> int:

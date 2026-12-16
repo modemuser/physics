@@ -708,7 +708,7 @@ COX = _SO + "test_the_coxeter_element_turns_then_shears_then_stretches"
 CLOCKS = _SO + "test_the_clocks_bring_their_numbers"
 HOLON_NUMBERS = _SO + "test_the_holon_counts_whole_numbers_and_fractions"
 PROJ_NUMBERS = _SO + "test_the_projection_brings_pi_and_logarithms"
-NAMED = F + "labels.STOREYS"
+NAMED = F + "dictionary.STOREYS"
 _BR = T + "machine/test_bracket.py::"
 
 

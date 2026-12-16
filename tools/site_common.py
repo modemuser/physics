@@ -868,6 +868,9 @@ html:has(section.wbsec) { scroll-behavior: auto; }
 math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
 /* A formula on its own line gets room around it, more above than below (its own depth opens the space below); a wide one scrolls. */
 math[display="block"] { margin: 1.35em 0 1em; padding: .15em 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* Formulas set side by side (\\qquad) are cut into pieces in a row that wraps: on a narrow column a piece goes to the next line. */
+.eqrow { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 2em; row-gap: .6em; margin: 1.35em 0 1em; }
+.eqrow > math[display="block"] { margin: 0; }
 h1.title { font-size: 1.85rem; line-height: 1.22; margin: 1.4rem 0 .45rem; letter-spacing: -.01em; font-family: var(--font-head); }
 p.subtitle { font-size: 1.22rem; line-height: 1.38; margin: -.1rem 0 .7rem; color: var(--fg); opacity: .86; }
 p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
@@ -897,6 +900,11 @@ mjx-container:not([display="true"]) { display: inline-block; vertical-align: mid
 .wb hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .wbmk { font: 11px/1.35 var(--font-ui); color: var(--muted); }
 .wbmk a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--muted); white-space: nowrap; }
+.astate { display: inline-block; font: 600 10.5px/1.45 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 0.5em; margin: 0 0.1em; border: 1px solid currentColor; border-radius: 3px; vertical-align: 0.15em; white-space: nowrap; }
+.astate-done { color: var(--ok); }
+.astate-part { color: var(--acc); }
+.astate-notyet { color: var(--warn); }
+.astate-open { color: var(--muted); }
 .wbmk-L { color: var(--lean); }
 .wbmk-L a { color: var(--lean); border-color: var(--lean); }
 .wbblank { color: var(--blank); font: 12px var(--font-ui); }

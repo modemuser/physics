@@ -10,7 +10,7 @@ Conventions (physics.math.e8): words apply the FIRST listed factor first. The de
 1912 and 1914, node order (4,2,3,5,1,6,7,8,0) as applied (matrix s_0 s_8 s_7 s_6 s_1 s_5 s_3 s_2 s_4); the paper's
 literal "s_0 s_1 ... s_8" as a matrix is the application order (8,7,...,0), LITERAL_ORDER. All 256 orders (one per
 orientation of E9's diagram, physics.math.e8.coxeter.all_orders) are conjugate, CRY-258; which one is the tick is put in
-(tests/machine/test_labels.py). The one setting: config tick_element, the nine reflections (E9's Coxeter element, the
+(tests/machine/test_labels.py). The settings: config reflection_order (the order, a put-in) and tick_element, the nine reflections (E9's Coxeter element, the
 default) or E8's own Coxeter element c' = s_theta w (node 0 taken back, run 2597).
 """
 from __future__ import annotations
@@ -20,10 +20,11 @@ from typing import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import config
 from physics.math.counts import DAY  # noqa: F401  (30: w's order, counted from E8 alone; the alphabet's ℸ)
 from physics.math.e8 import S, matrix_order, word
 
-STANDARD_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
+STANDARD_ORDER: tuple[int, ...] = tuple(config.get("reflection_order"))   # a put-in: the ledger's reflection_order
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 
 
@@ -31,7 +32,6 @@ def applied(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """The reflections the tick applies, read from config 'tick_element' at call time: the nine in the given order
     (the tick w, E9's Coxeter element, the default), or with E9's node 0 taken back, 'eight reflections' (E8's own
     Coxeter element c' = s_theta w when node 0 is applied last; run 2597)."""
-    from physics import config
     assert sorted(order) == list(range(len(S)))
     element = config.get("tick_element")
     if element == "nine reflections":

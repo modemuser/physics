@@ -6,6 +6,7 @@ Every measured number the package compares with comes from a module here, one mo
     codata_transitions    CODATA 2022, Table XI: hydrogen's and deuterium's measured transition frequencies
     pdg                   the Particle Data Group: the API's summary values and the 2024 Review's tables
     nist                  the NIST Atomic Spectra Database: levels and ionization energies
+    aznabaev2018          Aznabaev, Bekbaev and Korobov 2018: helium's nonrelativistic levels (published, computed)
     iaea                  the IAEA's LiveChart: ground states and levels of the nuclides
     planck                Planck 2018 VI: the cosmological parameters; the microwave sky's dipole (Planck 2018 I,
                           Planck 2013 XXVII) and its monopole T0 (FIRAS, Fixsen 2009)

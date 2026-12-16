@@ -9,6 +9,8 @@
     valence       what an atom shows close up: its charge reaching out, its open modes, its spin
     walkers/      the atom by walking: path integrals (feynman_kac), signed walkers for helium and lithium (signed),
                   the atom's shape as a cloud (cloud)
+    correlated    the net's walkers in the limit alpha -> 0, solved variationally for few electrons (correlated Gaussians)
+    many_electron the first ionization energies, shell closures and ground terms H to Ca (run 2738)
     field/        the atom by its own field: self-consistent (self_consistent), Hartree-Fock with exact exchange
                   (hartree_fock), correlation at second order (correlation), the screened field and fill order (screened)
 """

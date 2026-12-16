@@ -107,3 +107,17 @@ def closed_shells(drop: float | None = None) -> list[int]:
         drop = float(config.get("shell_drop"))
     ie = ionization_energies(0)
     return [z for z in sorted(ie) if z + 1 in ie and ie[z + 1][1].x < (1 - drop) * ie[z][1].x]
+
+
+def ground_level(z: int) -> tuple[str, str]:
+    """(term 2S+1 L, J) of the neutral atom's ground level as NIST's Ground Level column gives it: '3P0' -> ('3P', '0'),
+    '4S*<3/2>' -> ('4S', '3/2') (the odd parity's '*' dropped)."""
+    import re
+    with open(os.path.join(DATA, 'nist_ionization_energies.csv'), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r['At. num'] == str(z) and r['Ion Charge'].strip() in ('0', ''):
+                m = re.match(r"(\d+)([A-Z])\*?(?:<(.+)>|(\d+))$", r['Ground Level'].strip())
+                if not m:
+                    raise ValueError(f"Z = {z}: ground level {r['Ground Level']!r} is not in LS coupling")
+                return m.group(1) + m.group(2), m.group(3) or m.group(4)
+    raise KeyError(z)

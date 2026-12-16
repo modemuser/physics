@@ -833,6 +833,14 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("atoms.walkers.feynman_kac.coulomb_potential", "atoms.walkers.feynman_kac.run_feynman_kac_1s", "atoms.walkers.feynman_kac.wick_rotation_check", "atoms.walkers.feynman_kac.signed_2p_and_u2_test", "atoms.walkers.feynman_kac.helium_two_walker"),
         ),
         Setting(
+            name="ecg_basis",
+            value={"size": {1: 24, 2: 100, 3: 300}, "trials": 20, "widths": (0.005, 30.0), "pair_widths": (0.1, 30.0),
+                   "pair_share": 0.5, "walk": 0.3, "independence": 1e-7, "seed": 2738, "sweeps": 2},
+            meaning="Explicitly correlated Gaussians for H_inf (atoms.correlated, run 2738): functions per electron count, random trials per function (and as many steps of the walk), the range of widths in Bohr radii from the nucleus (divided by Z) and of a pair, the share of trials with a pair term, the walk's step in log width, the least share of a new function's norm outside the basis, the seed, refinement sweeps",
+            kind="numerics",
+            used_by=("atoms.correlated.solve",),
+        ),
+        Setting(
             name="fk_dtau",
             value=0.25,
             meaning="Default imaginary-time step dtau for Feynman-Kac / thread propagation on the four null links",
@@ -917,6 +925,8 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="atoms.on_the_net.kernel_table was always the four-link walk's Green function, so the 4e-16 match is an identity: the 1/r kernel shape is intrinsic to the walk (never borrowed), while coupling strength alpha remains put in",
             kind="found",
             used_by=(
+                "atoms.correlated.solve",
+                "atoms.many_electron.terms",
                 "atoms.on_the_net.kernel_table",
                 "atoms.on_the_net.net_atom",
                 "atoms.walkers.feynman_kac.lattice_green_function",
@@ -937,6 +947,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Found (run 2324), all but the strength alpha (put in, fk_alpha): the charges q_e = -1, q_p = +1 come from the roots (run 2260), the 1/r shape from the walk (law_coulomb_1_over_r), and the sign, like repel and unlike attract, from the rank-1 exchange on E12's four null links (light.exchange: <s,s> = -3/4 for a body's source, light's coupling linear in the root, CRY-1204). The walkers (atoms.walkers.signed, feynman_kac.coulomb_potential) call light.exchange.interaction; the other users write the same product",
             kind="found",
             used_by=(
+                "atoms.correlated.solve",
                 "light.exchange.interaction",
                 "thermo.information.electric_potential",
                 "atoms.on_the_net.net_atom",
@@ -956,6 +967,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, found in run 2328): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
             kind="found",
             used_by=("molecules.water.hartree_fock", "nuclei.spin_isospin.touching", 
+                "atoms.correlated.solve",
                 "atoms.recoil.ground",
                 "nuclei.few_body.gain",
                 "nuclei.few_body.binding",
@@ -999,6 +1011,8 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Found (run 2323): electrons put in by the sixteen's two fermion modes (CRY-766), each place's parity carried past the earlier places, have the Slater determinant as amplitude, so the swap of two electrons flips the sign for every spin (same-spin pairs included); a triplet is spatially antisymmetric, a singlet symmetric. Put in: the order of the places; read: a place's two modes as spin",
             kind="found",
             used_by=(
+                "atoms.correlated.solve",
+                "atoms.many_electron.terms",
                 "quantum.fermions.amplitude",
                 "atoms.walkers.signed.helium_exchange_splittings",
                 "atoms.walkers.signed.lithium_three_walker",

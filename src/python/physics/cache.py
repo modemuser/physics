@@ -207,7 +207,7 @@ def _write_disk(path: pathlib.Path, value: Any) -> None:
 
 
 def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = None, pure_args: bool = False) -> Any:
-    """Memoize pure functions in memory and on disk under ~/.cache/physics/<package_hash>/, freezing outputs.
+    """Memoize pure functions in memory and on disk under PHYSICS_CACHE_DIR (default home/.cache/physics/<package_hash>/), freezing outputs.
 
     Bypasses both memory and disk whenever config differs from DEFAULTS or PHYSICS_SET is set (unless pure_args=True
     for pure mathematical functions independent of config and alphabet); bypasses disk when PHYSICS_NO_DISK_CACHE=1.

@@ -348,6 +348,79 @@ def test_every_cached_function_returns_immutable_value() -> None:
     assert violations == [], "mutable cached return values:\n  " + "\n  ".join(violations)
 
 
+def test_disk_cache_cold_warm_bypass_and_recovery() -> None:
+    """Unit test: @disk_cache hashes package source, persists frozen results across cache_clear(), respects
+    PHYSICS_NO_DISK_CACHE=1 and config.override, and recovers cleanly from corrupt cache files."""
+    import os
+    import tempfile
+    from physics import cache as C, config
+
+    h = C.package_hash()
+    assert len(h) == 16 and all(c in "0123456789abcdef" for c in h)
+    assert C.package_hash() == h
+
+    calls = 0
+
+    @C.disk_cache
+    def _sample(x: int) -> tuple[Any, ...]:
+        nonlocal calls
+        calls += 1
+        arr = np.array([x, x + 1], dtype=float)
+        return ([x, x * 2], {"v": arr}, {x})
+
+    prev_dir = os.environ.get("PHYSICS_CACHE_DIR")
+    prev_off = os.environ.get("PHYSICS_NO_DISK_CACHE")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ["PHYSICS_CACHE_DIR"] = tmp
+            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+
+            # Cold compute -> cached in memory and on disk, deeply frozen
+            v1 = _sample(7)
+            assert calls == 1
+            assert find_mutability(v1) == []
+            assert isinstance(v1[1]["v"], np.ndarray) and not v1[1]["v"].flags.writeable
+
+            # Clear in-memory cache -> hits disk without recomputing
+            _sample.cache_clear()
+            v2 = _sample(7)
+            assert calls == 1
+            assert v2[0] == (7, 14) and v2[2] == frozenset({7})
+            assert np.array_equal(v2[1]["v"], np.array([7.0, 8.0]))
+            assert find_mutability(v2) == []
+
+            # Corrupt pickle on disk -> recovers by recomputing
+            _sample.cache_clear()
+            for pkl in (pathlib.Path(tmp) / h).glob("*.pkl"):
+                pkl.write_bytes(b"corrupt-pickle-data")
+            v3 = _sample(7)
+            assert calls == 2
+            assert v3[0] == (7, 14)
+
+            # PHYSICS_NO_DISK_CACHE=1 -> skips disk after cache_clear
+            _sample.cache_clear()
+            os.environ["PHYSICS_NO_DISK_CACHE"] = "1"
+            _sample(7)
+            assert calls == 3
+
+            # config.override -> bypasses both memory and disk
+            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+            with config.override(a_B=99):
+                _sample(7)
+                assert calls == 4
+                _sample(7)
+                assert calls == 5
+    finally:
+        if prev_dir is None:
+            os.environ.pop("PHYSICS_CACHE_DIR", None)
+        else:
+            os.environ["PHYSICS_CACHE_DIR"] = prev_dir
+        if prev_off is None:
+            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+        else:
+            os.environ["PHYSICS_NO_DISK_CACHE"] = prev_off
+
+
 def main() -> int:
     return run_module(globals())
 

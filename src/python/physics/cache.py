@@ -6,15 +6,28 @@ ImmutableMatrix, and read-only numpy arrays with writeable=False).
 """
 from __future__ import annotations
 
+import collections
 import collections.abc
 import dataclasses
-from typing import Any, Iterator, TypeVar
+import functools
+import hashlib
+import os
+import pathlib
+import pickle
+import sys
+import tempfile
+import threading
+from typing import Any, Callable, Iterator, TypeVar
 
 import numpy as np
 import sympy as sp
 
 K = TypeVar("K")
 V = TypeVar("V")
+
+_PKG_ROOT = pathlib.Path(__file__).resolve().parent
+_HASH_SIZE = 16
+CacheInfo = collections.namedtuple("CacheInfo", ["hits", "misses", "maxsize", "currsize"])
 
 
 class FrozenDict(collections.abc.Mapping[K, V]):
@@ -111,3 +124,149 @@ def freeze(obj: Any) -> Any:
         if params and params.frozen:
             return obj
     return obj
+
+
+@functools.lru_cache(maxsize=1)
+def package_hash() -> str:
+    """Short SHA-256 of every .py source file under physics/ excluding tests/ and __pycache__/."""
+    h = hashlib.sha256()
+    files = sorted(
+        p for p in _PKG_ROOT.rglob("*.py")
+        if "tests" not in p.relative_to(_PKG_ROOT).parts
+        and "__pycache__" not in p.parts
+    )
+    for p in files:
+        rel = p.relative_to(_PKG_ROOT).as_posix().encode("utf-8")
+        h.update(rel)
+        h.update(b"\0")
+        h.update(p.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()[:_HASH_SIZE]
+
+
+def _cache_dir() -> pathlib.Path:
+    base = os.environ.get("PHYSICS_CACHE_DIR", "").strip()
+    root = pathlib.Path(base) if base else (pathlib.Path.home() / ".cache" / "physics")
+    return root / package_hash()
+
+
+def _disk_enabled() -> bool:
+    return os.environ.get("PHYSICS_NO_DISK_CACHE", "") != "1"
+
+
+def _is_default_state() -> bool:
+    if os.environ.get("PHYSICS_SET", "").strip():
+        return False
+    cfg = sys.modules.get("physics.config")
+    if cfg is None:
+        return True
+    settings = getattr(cfg, "SETTINGS", None)
+    defaults = getattr(cfg, "DEFAULTS", None)
+    if settings is None or defaults is None:
+        return True
+    for k, d in defaults.items():
+        s = settings.get(k)
+        if s is None or type(s.value) is not type(d.value) or s.value != d.value:
+            return False
+    return True
+
+
+def _disk_key(qualname: str, mem_key: tuple[Any, ...]) -> str | None:
+    try:
+        payload = pickle.dumps((qualname, mem_key), protocol=pickle.HIGHEST_PROTOCOL)
+    except (pickle.PicklingError, TypeError, AttributeError):
+        return None
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _read_disk(path: pathlib.Path) -> tuple[bool, Any]:
+    try:
+        data = path.read_bytes()
+        return True, freeze(pickle.loads(data))
+    except (OSError, EOFError, pickle.UnpicklingError, ValueError, TypeError, AttributeError, ImportError):
+        return False, None
+
+
+def _write_disk(path: pathlib.Path, value: Any) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=".tmp_", suffix=".pkl")
+        tmp_path = pathlib.Path(tmp_name)
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                pickle.dump(value, fh, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp_path, path)
+        except BaseException:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise
+    except (OSError, pickle.PicklingError, TypeError, AttributeError):
+        pass
+
+
+def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = None) -> Any:
+    """Memoize pure functions in memory and on disk under ~/.cache/physics/<package_hash>/, freezing outputs.
+
+    Bypasses both memory and disk whenever config differs from DEFAULTS or PHYSICS_SET is set; bypasses disk when
+    PHYSICS_NO_DISK_CACHE=1. Safe under read-only/sandboxed directories and corrupt cache files."""
+    if fn is None:
+        return lambda f: disk_cache(f, maxsize=maxsize)
+
+    mem: dict[Any, Any] = {}
+    lock = threading.Lock()
+    hits = 0
+    misses = 0
+    qualname = f"{fn.__module__}.{fn.__qualname__}"
+
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        nonlocal hits, misses
+        if not _is_default_state():
+            return freeze(fn(*args, **kwargs))
+
+        mem_key = (args, tuple(sorted(kwargs.items())))
+        with lock:
+            if mem_key in mem:
+                hits += 1
+                return mem[mem_key]
+
+        dkey = _disk_key(qualname, mem_key) if _disk_enabled() else None
+        if dkey is not None:
+            ok, cached = _read_disk(_cache_dir() / f"{dkey}.pkl")
+            if ok:
+                with lock:
+                    hits += 1
+                    if maxsize is None or maxsize > 0:
+                        if maxsize is not None and len(mem) >= maxsize and mem_key not in mem:
+                            mem.pop(next(iter(mem)))
+                        mem[mem_key] = cached
+                return cached
+
+        val = freeze(fn(*args, **kwargs))
+        with lock:
+            misses += 1
+            if maxsize is None or maxsize > 0:
+                if maxsize is not None and len(mem) >= maxsize and mem_key not in mem:
+                    mem.pop(next(iter(mem)))
+                mem[mem_key] = val
+        if dkey is not None:
+            _write_disk(_cache_dir() / f"{dkey}.pkl", val)
+        return val
+
+    def cache_clear() -> None:
+        nonlocal hits, misses
+        with lock:
+            mem.clear()
+            hits = 0
+            misses = 0
+
+    def cache_info() -> CacheInfo:
+        with lock:
+            return CacheInfo(hits, misses, maxsize, len(mem))
+
+    wrapper.__disk_cache__ = True  # type: ignore[attr-defined]
+    wrapper.cache_clear = cache_clear  # type: ignore[attr-defined]
+    wrapper.cache_info = cache_info  # type: ignore[attr-defined]
+    return wrapper

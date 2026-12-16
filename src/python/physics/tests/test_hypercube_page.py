@@ -268,8 +268,8 @@ def test_folded_onto_the_tick_gs_power_is_half_the_ticks() -> None:
                 g = cube.primitive(e[0])
                 if cube.over_the_tick(g) == a:
                     assert Fraction(g[1]) == Fraction(a, 2), law
-    assert _sw("hc.cap_tick") == ("c and ħ as counts: everything is a whole power of the tick, and G's power is half "
-                                  "the tick's")
+    assert _sw("hc.cap_tick") == ("c and ħ as counts: each law lands on a whole tick exponent, and G's exponent is "
+                                  "half of it")
     assert _sw("hc.cap_tick") in _caption(html, "tick")
 
 

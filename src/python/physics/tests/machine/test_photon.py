@@ -33,7 +33,7 @@ from fractions import Fraction as F
 
 import numpy as np
 
-from physics import e8, particles
+from physics import e8, labels, particles
 from physics.counts import DAY, RANK, ROOT_COUNT
 from physics.data import pdg
 from physics.machine import meetings as M, plate as E
@@ -184,10 +184,11 @@ def test_target_the_w_has_its_measured_mass() -> None:
 # ------------------------------------------------------------------------------------------------ guards (rule 21)
 
 def test_plus_minus_u2_are_the_w_with_charge_plus_minus_one() -> None:
-    """The plate names +-u2 'light' and gives them charge +-1 (plate.CHARGE, from the labels); the labels name u2 the W
-    (labels.py, Multiplet "W"): +-u2 are the W+ and W-, the plate's fastest movers."""
+    """The labels name +-u2 the W (labels.root_label; the plate carries no names since run 2731, until then it renamed
+    them 'light'), and the plate gives them charge +-1 (plate.CHARGE): +-u2 are the W+ and W-, the plate's fastest
+    movers."""
     assert (E.CHARGE[E.U2POS], E.CHARGE[E.U2NEG]) == (1.0, -1.0)
-    assert E.KIND[E.U2POS] == E.KIND[E.U2NEG] == 'light'
+    assert labels.root_label(E.U2POS) == labels.root_label(E.U2NEG) == 'W'
     assert particles.particle(e8.ROOTS[E.U2POS]).name == 'W' == particles.particle(e8.ROOTS[E.U2NEG]).name
     assert (int(E.SIGMA[E.U2POS]), int(E.SIGMA[E.U2NEG])) == (2, -2)
 

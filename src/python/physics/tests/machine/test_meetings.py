@@ -35,7 +35,7 @@ import numpy as np
 from functools import lru_cache
 from typing import Any
 
-from physics import e8
+from physics import e8, labels
 from physics.counts import DAY
 from physics.e8 import Root
 from physics.machine import meetings as M, plate as E, reflect
@@ -220,16 +220,16 @@ def test_theta_kept_involutions_make_only_c0_fixed_pairs() -> None:
     meetings (52) make light (40), a gluon pair (4), ring 23 (4), ring 14 (4); the Theta-kept mirrors (8) keep light."""
     c0 = E.REVERSE_ROOT[1]
     assert int(c0[E.U2POS]) == E.U2POS
-    fixed = sorted({E.KIND[a] for a in range(240) if int(c0[a]) == a})
-    assert fixed == ['gluon', 'light', 'ring 14', 'ring 23']
+    fixed = sorted({labels.root_label(a) for a in range(240) if int(c0[a]) == a})
+    assert fixed == ['W', 'gluon', 'ring 14', 'ring 23']        # +-u2 by the labels' name (run 2731)
     assert not any(int(c0[e]) == e for e in M.electron_roots())
     kept = [m for m in M.candidates() if m.family in ('mirror', 'two mirrors') and M.kept_by_theta(m)]
     made = {}
     for m in kept:
         a, _ = M.pair(m, E.U2POS, E.U2NEG)
         assert int(c0[a]) == a
-        made[(m.family, E.KIND[a])] = made.get((m.family, E.KIND[a]), 0) + 1
-    assert made == {('mirror', 'light'): 8, ('two mirrors', 'light'): 40, ('two mirrors', 'gluon'): 4,
+        made[(m.family, labels.root_label(a))] = made.get((m.family, labels.root_label(a)), 0) + 1
+    assert made == {('mirror', 'W'): 8, ('two mirrors', 'W'): 40, ('two mirrors', 'gluon'): 4,
                     ('two mirrors', 'ring 23'): 4, ('two mirrors', 'ring 14'): 4}
 
 
@@ -242,13 +242,13 @@ def test_what_two_lights_make() -> None:
     c0) make it, alike on the four states of the cycle and different on the other pairs: choices left, put-ins by
     rule 2 (which partner, which c')."""
     c0 = E.REVERSE_ROOT[1]
-    assert sorted({E.KIND[a] for a in range(240) if int(c0[a]) == int(E.NEG[a])}) == \
+    assert sorted({labels.root_label(a) for a in range(240) if int(c0[a]) == int(E.NEG[a])}) == \
         ['d 14', 'd 23', 'd^c 14', 'd^c 23', 'e 0', 'e^c 0', 'u 0', 'u^c 0']
     made: dict[str, int] = {}
     for m in M.admissible():
         a, b = M.pair(m, E.U2POS, E.U2NEG)
         if (a, b) not in M.LIGHT_STATES and M.pair(m, a, b) in M.LIGHT_STATES:
-            k = E.KIND[a].replace('^c', '')
+            k = labels.root_label(a).replace('^c', '')
             made[k] = made.get(k, 0) + 1
     assert made == {'gluon': 28, 'ring 23': 28, 'ring 14': 28, 'e 0': 24, 'u 0': 24, 'd 14': 24, 'd 23': 24}
     es = set(M.electron_roots()) | {int(E.NEG[e]) for e in M.electron_roots()}
@@ -258,7 +258,7 @@ def test_what_two_lights_make() -> None:
         if a in es and M.pair(m, a, b) in M.LIGHT_STATES:
             x = M.pair(m, a, b)
             y = M.pair(m, *x)
-            cyc.add((E.KIND[a], x, E.KIND[y[0]], M.pair(m, *y)))
+            cyc.add((labels.root_label(a), x, labels.root_label(y[0]), M.pair(m, *y)))
             assert M.reversed_by_theta(m) and not M.is_involution(m)
     assert cyc == {('e 0', (E.U2NEG, E.U2POS), 'e^c 0', (E.U2POS, E.U2NEG)),
                    ('e^c 0', (E.U2NEG, E.U2POS), 'e 0', (E.U2POS, E.U2NEG))}

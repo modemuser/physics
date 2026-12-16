@@ -47,6 +47,7 @@ from fractions import Fraction
 from dataclasses import dataclass, field
 from typing import Sequence
 
+from physics import config
 from physics.bus import BondFrame, MeetFrame
 from physics.machine.world import World
 from physics.modem import links as L
@@ -143,8 +144,13 @@ class Places:
                 if ids:
                     at.setdefault(tuple(p.c), []).append(p)
             merges, died, turned = [], [], []
+            found = config.get('meeting_rules') == 'found'
             for ps in at.values():
                 if len(ps) < 2:
+                    continue
+                if found:
+                    # the found rule (run 2731): a meeting is read, not merged; the places go on by their own bits
+                    self.world.meet(MeetFrame(self.t, tuple(i for q in ps for i in self.alive(q))))
                     continue
                 keep, mine = ps[0], []
                 for other in ps[1:]:

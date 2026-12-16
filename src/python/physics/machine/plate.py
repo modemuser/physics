@@ -24,7 +24,7 @@ from typing import Any, Sequence, overload
 import numpy as np
 from numpy.typing import NDArray
 
-from physics import e8
+from physics import config, e8
 from physics.counts import ROOT_COUNT
 from physics.machine import tick
 from physics.counts import RANK
@@ -199,14 +199,15 @@ class Plate:
     def step(self, n: int = 1) -> None:
         for _ in range(n):
             self._sgn = 1
-            if self.meet == 'light':                     # this meeting comes before the hop, so the lights part at once
+            mode = self._mode()
+            if mode in ('light', 'found'):               # this meeting comes before the hop, so the lights part at once
                 self._meeting(self.track)
             self.c[:, self.t % 4] += HOP[self.root] if self.on is None else HOP[self.root] * self.on
             self.root = TICK_PERM[self.root]
             self.t += 1
             if self.age is not None and self.on is not None:
                 self.age[~self.on] += 1                  # a held fusion is a tick older
-            if self.meet and self.meet != 'light':
+            if mode and mode not in ('light', 'found'):
                 self._meeting(self.track)
             if self.track:
                 self.hist.append((self.t, self.places().copy(), self.sigma().astype(np.int8)))
@@ -219,16 +220,17 @@ class Plate:
                     self.hist.pop()
                 while self.log and self.log[-1][0] >= self.t:
                     self.log.pop()
-            if self.meet == 'fuse':
+            mode = self._mode()
+            if mode == 'fuse':
                 self._unfuse()
-            elif self.meet and self.meet != 'light':
+            elif mode and mode not in ('light', 'found'):
                 self._meeting(False)                     # a meeting done twice gives back what went in
             self.t -= 1
             if self.age is not None and self.on is not None:
                 self.age[~self.on] -= 1                  # a held fusion is a tick younger
             self.root = TICK_INV[self.root]
             self.c[:, self.t % 4] -= HOP[self.root] if self.on is None else HOP[self.root] * self.on
-            if self.meet == 'light':
+            if mode in ('light', 'found'):
                 self._meeting(False)
                 while self.log and self.log[-1][0] >= self.t:
                     self.log.pop()
@@ -238,6 +240,9 @@ class Plate:
         their meeting makes a root c (the sum for product -1, the difference for +1; CRY-1579) and both are reflected
         in it:      <a,b> = -1:  (a, b) -> (-b, -a)        <a,b> = +1:  (a, b) -> (b, a)        else: they pass.
         Symmetric, simultaneous, and an involution (the new pair has the same product and the same c up to sign)."""
+        if self._mode() == 'found':
+            self._found_meeting(log)
+            return
         p = self.pixels()
         pid = p[:, 1].astype(np.int64) * self.L + p[:, 0]
         if self.meet == 'fuse':
@@ -318,6 +323,46 @@ class Plate:
             self.log.append((self.t, self.places()[ia[k]].copy(), ra[k].copy(), rb[k].copy(), pr[k].copy(),
                              self.root[ia[k]].copy(), self.root[ib[k]].copy()))
 
+    def _mode(self) -> bool | str:
+        """The meeting the plate runs: its caller's mode, or 'found' when config's meeting_rules is 'found' and the plate
+        meets at all (run 2731)."""
+        if self.meet and config.get('meeting_rules') == 'found':
+            return 'found'
+        return self.meet
+
+    def _found_meeting(self, log: bool = False) -> None:
+        """The found meeting (runs 2725 to 2728, machine.photon.meet), two alone on a pixel:
+            both bare and opposite, b = -a:   (a, -a) -> (w^t e u2 hiding a0, w^t (-e) u2 hiding -a0),  a0 = w^-t a,
+                                              e = sgn(a0) (machine.signs);
+            two lights shown opposite, hidden opposite, the first's move sgn of its hidden:   the pair (w^t a0, -w^t a0);
+            anything else passes.
+        A chronon carries in hid its polarisation (tick-0 frame) when it is a light, its own tick-0 root when bare (so a
+        chronon carries all its state). An involution: done twice it gives back what went in."""
+        n = len(self.root)
+        if self.hid is None or len(self.hid) != n:
+            self.hid = at_tick_zero_arr(self.root, self.t).copy()
+        p = self.pixels()
+        ia, ib = _pairs_alone(p[:, 1].astype(np.int64) * self.L + p[:, 0])
+        ra, rb = self.root[ia], self.root[ib]
+        a0, b0 = at_tick_zero_arr(ra, self.t), at_tick_zero_arr(rb, self.t)
+        ha, hb = self.hid[ia], self.hid[ib]
+        make = (ha == a0) & (hb == b0) & (b0 == NEG[a0])
+        mover = np.where(a0 == U2POS, 1, np.where(a0 == U2NEG, -1, 0))
+        back = ~make & (mover != 0) & (b0 == NEG[a0]) & (hb == NEG[ha]) & (mover == _SIGN[ha])
+        w = TICK_POW[self.t % tick.DAY]
+        e = _SIGN[a0[make]]
+        up = np.where(e > 0, U2POS, U2NEG).astype(np.int16)
+        self.root[ia[make]], self.root[ib[make]] = w[up], w[NEG[up]]
+        self.root[ia[back]], self.root[ib[back]] = w[ha[back]], w[hb[back]]
+        self.hid[ia[make]], self.hid[ib[make]] = a0[make], b0[make]
+        self.hid[ia[back]], self.hid[ib[back]] = ha[back], hb[back]
+        k = make | back
+        self.met = (int(k.sum()), 0, int(len(ia)))
+        self._count(ia[k], ib[k])
+        if log and bool(k.any()):
+            self.log.append((self.t, self.places()[ia[k]].copy(), ra[k].copy(), rb[k].copy(),
+                             np.full(int(k.sum()), -1, dtype=np.int32), self.root[ia[k]].copy(), self.root[ib[k]].copy()))
+
     def _count(self, i: NDArray[np.int64], j: NDArray[np.int64]) -> None:
         if self.nmeet is None or len(self.nmeet) != len(self.root):
             self.nmeet = np.zeros(len(self.root), dtype=np.int64)
@@ -371,7 +416,7 @@ class Plate:
         """rho[s + 2, y, x]: chronons of each of the five classes at each pixel."""
         p = self.pixels()
         cls = self.sigma() + 2
-        if self.meet == 'fuse':
+        if self._mode() == 'fuse':
             cls = _where_mask_i32(PURE[self.root] > 0, 4, cls)                # one wave only: drawn in the last colour
         idx = cls * self.L * self.L + p[:, 1] * self.L + p[:, 0]
         if self.on is not None:
@@ -575,17 +620,14 @@ PURE: NDArray[np.int8] = _pure_table()
 
 
 # -- histories: every meeting is a vertex, every chronon between meetings a line ---------------------------------------
-def _label_tables() -> tuple[list[str], NDArray[np.float64]]:
+def _charge_table() -> NDArray[np.float64]:
+    """The roots' charges. The plate carries no names (run 2731): names are the observer's (physics.labels, root_label);
+    until run 2731 the plate kept KIND, the names with places, and renamed +-u2 'light'."""
     from physics import particles
-    labs = [particles.particle(r) for r in e8.ROOTS]
-    kind = [p.name + (' ' + ''.join(str(i) for i in p.places) if p.places else '') for p in labs]
-    charge = np.array([float(p.charge) for p in labs], dtype=np.float64)
-    return kind, charge
+    return np.array([float(particles.particle(r).charge) for r in e8.ROOTS], dtype=np.float64)
 
 
-KIND, CHARGE = _label_tables()
-for _i in (U2POS, U2NEG):
-    KIND[_i] = 'light'                                   # T = 0, half a pixel a tick
+CHARGE = _charge_table()
 DAYSUM: NDArray[np.int32] = np.array([tick.day_sum(r) for r in e8.ROOTS], dtype=np.int32)
 
 
@@ -610,7 +652,9 @@ def at_tick_zero_arr(root: NDArray[np.int16], t: int) -> NDArray[np.int16]:
 
 
 def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
-    """The meetings so far, by what went in and what came out, with what each kind of vertex keeps."""
+    """The meetings so far, by what went in and what came out, with what each kind of vertex keeps. A row's a, b, c, d
+    are root indices in the tick-0 frame (d = -1: the empty pixel), the pair in index order; the observer names them
+    (labels.vertex_names)."""
     turn: Counter[tuple[int, int, int, int]] = Counter()
     swap = 0
     for t, _, ra, rb, pr, rc, rd in plate.log:
@@ -629,7 +673,7 @@ def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
             d_sel[idx_row] = -1 if int(rd_k[idx_row]) < 0 else int(d0_k[idx_row])
         for a, b, c, d in zip(a0[k].tolist(), b0[k].tolist(), c0[k].tolist(), d_sel.tolist()):
             ai, bi, ci, di = int(a), int(b), int(c), int(d)
-            if di >= 0 and KIND[ai] > KIND[bi]:
+            if di >= 0 and ai > bi:
                 ai, bi, ci, di = bi, ai, di, ci
             turn[(ai, bi, ci, di)] += 1
     rows: list[dict[str, Any]] = []
@@ -639,9 +683,7 @@ def vertices(plate: Plate, top: int = 6) -> dict[str, Any]:
         fin, fout = int(DAYSUM[a] + DAYSUM[b]), int(DAYSUM[c] + (DAYSUM[d] if d >= 0 else 0))
         if abs(qin - qout) < 1e-9:
             kept += n
-        rows.append(dict(n=n, a=KIND[a], b=KIND[b], c=KIND[c] + (f' (period {PURE[c]})' if PURE[c] else ''),
-                         d=KIND[d] if d >= 0 else 'the empty pixel', q_in=qin, q_out=qout,
-                         f_in=fin, f_out=fout))
+        rows.append(dict(n=n, a=a, b=b, c=c, d=d, period=int(PURE[c]), q_in=qin, q_out=qout, f_in=fin, f_out=fout))
     total = sum(turn.values())
     return dict(turned=total, exchanged=swap, charge_kept=kept, rows=rows[:top])
 
@@ -871,7 +913,7 @@ def reverse(p: Plate, sign: int = 1) -> Plate:
     before it going back.  'fuse' is not its own inverse and gets none: a fused chronon keeps its fusion with its age
     carried to -age, as the tick of fusion f goes to -f (no reversal of a fusing plate exists; the target test says so)."""
     q = copy_plate(p)
-    if q.meet in (True, 'light', 'pass'):
+    if q._mode() in (True, 'light', 'pass', 'found'):
         q._meeting(False)
     m = REVERSE_ROOT[sign]
     q.root = m[q.root]
@@ -966,6 +1008,9 @@ class BothWaysPlate(Plate):
         self.split: int = 0
 
     def _meeting(self, log: bool = False) -> None:
+        if self._mode() == 'found':
+            self._found_meeting(log)
+            return
         if self.meet == 'pass_both':
             p = self.pixels()
             pid = p[:, 1].astype(np.int64) * self.L + p[:, 0]

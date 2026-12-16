@@ -1,0 +1,185 @@
+Run 2731: every module that reads a meeting (test_light_lead.KNOCK_MODULES), the put-in modes against the found
+rule (PHYSICS_SET='meeting_rules=found'), disk cache off; each test run on its own both ways. Under the put-in modes
+all are green or expected failures. Below: what changes under the found rule, with the failing line and its cause.
+
+   30  A no fusion, no merge
+    2  B nothing ends
+    2  G the found meeting is not kept by Theta (sign or move)
+   11  C no reflect, recoil or radiate (headings)
+    5  D no turning, no passing
+    3  E a light's root changes mid-life; the modem reads six ticks of bits as one lattice vector
+    2  F the found meeting reads the plate's sign (e = sgn a): the sign table is seen
+    2  REACHED
+  55 red, 2 reached; unchanged modules: machine.test_loop, modem.test_e12_tick, spacetime.test_gravity, thermo.test_temperature, nuclei.test_nucleus_views, machine.test_photon
+
+atoms.test_binding: test_owed_a_fusion_sends_no_light
+    A no fusion, no merge
+    assert fused == 12 and lost > 0
+collision.test_plate_guards: test_the_count_with_the_hidden_is_kept_through_fuse_and_wake
+    A no fusion, no merge
+    assert p.on is not None and p.mate is not None and p.off_t is not None
+collision.test_plate_guards: test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing
+    A no fusion, no merge
+    assert p.off_t is not None and p.mate is not None and p.hid is not None
+collision.test_plate_guards: test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_tick
+    A no fusion, no merge
+    assert p.on is not None
+collision.test_plate_guards: test_target_every_fusion_on_the_plate_wakes_whole
+    A no fusion, no merge
+    assert p.off_t is not None and p.mate is not None
+collision.test_plate_guards: test_the_fusing_gas_forward_and_back_is_the_start_exactly
+    A no fusion, no merge
+    assert p.off_t is not None and p.mate is not None
+collision.test_plate_guards: test_the_visible_colour_of_a_fusing_plate_is_kept
+    A no fusion, no merge
+    assert _colour(E.at_tick_zero_arr(p.root, p.t)) != start
+laws.test_edge_cases: test_an_electron_and_a_positron_annihilate
+    B nothing ends
+    assert [e[:2] for e in w.world.events] == [(1, "annihilate")] and w.world.alive == []
+machine.test_arrow: test_target_cpt_holds_for_fusion_both_ways
+    G the found meeting is not kept by Theta (c0 flips the plate's sign, -c0 the move), as in test_found_meetings
+    assert cpt_share(make, sign) == 0 and t_share(make, sign) == 0, name
+machine.test_arrow: test_target_cpt_holds_for_passing_at_the_boundary
+    G the found meeting is not kept by Theta (c0 flips the plate's sign, -c0 the move), as in test_found_meetings
+    assert cpt_share(make, sign) == 0 and t_share(make, sign) == 0, name
+machine.test_arrow: test_the_forced_meetings_are_involutions_that_keep_the_counts
+    A no fusion, no merge
+    raise AssertionError('no hydrogen fuses at the first tick')
+machine.test_arrow: test_the_forced_meetings_do_something
+    A no fusion, no merge
+    assert q.on is not None
+machine.test_arrow: test_hydrogen_fusing_both_ways_splits_at_the_next_tick
+    A no fusion, no merge
+    raise AssertionError('no hydrogen fuses at the first tick')
+machine.test_arrow: test_the_reversals_are_involutions
+    A no fusion, no merge
+    raise AssertionError('no hydrogen fuses at the first tick')
+machine.test_conservation: test_the_total_root_is_kept_through_ticks_annihilations_and_fusions
+    A no fusion, no merge
+    assert kinds["annihilate"] > 0 and (meeting == "annihilate" or kinds["fuse"] > 0)
+machine.test_conservation: test_every_meeting_keeps_charge_and_colour_as_the_screen_names_them
+    A no fusion, no merge
+    assert seen["annihilate"] > 0 and seen["fuse"] > 0
+machine.test_conservation: test_a_gas_keeps_baryon_and_lepton_number_through_its_meetings
+    A no fusion, no merge
+    assert {e[1] for e in w.events} == {"annihilate", "fuse"}
+machine.test_cpt: test_the_plates_own_reversal
+    D no turning, no passing
+    assert _runs_back_under(lambda x: E.reverse(x, sign), p), (name, sign)
+machine.test_cpt: test_c_and_p_are_involutions_and_keep_the_counts
+    A no fusion, no merge
+    raise AssertionError('no hydrogen fuses at the first tick')
+machine.test_cpt: test_what_c_p_and_the_reversal_do_to_the_sums
+    A no fusion, no merge
+    raise AssertionError('no hydrogen fuses at the first tick')
+machine.test_cpt: test_cp_is_a_symmetry_of_every_meeting
+    A no fusion, no merge
+    raise AssertionError('no hydrogen fuses at the first tick')
+machine.test_cpt_sweep: test_target_cpt_world_reflect
+    C no reflect, recoil or radiate (headings)
+    assert c.status == "held", (row, c)
+machine.test_cpt_sweep: test_target_cpt_world_recoil
+    C no reflect, recoil or radiate (headings)
+    assert c.status == "held", (row, c)
+machine.test_cpt_sweep: test_world_reflect_mirrors
+    C no reflect, recoil or radiate (headings)
+    assert _pattern("world: reflect") == "+++++++"
+machine.test_cpt_sweep: test_world_recoil_mirrors
+    C no reflect, recoil or radiate (headings)
+    assert _pattern("world: recoil") == "+++++++"
+machine.test_cpt_sweep: test_places_reflect_mirrors
+    C no reflect, recoil or radiate (headings)
+    assert _pattern("places: reflect") == "-------"
+machine.test_cpt_sweep: test_target_radiation_does_not_depend_on_the_order_of_adding
+    REACHED
+    raise TargetReached(f"{fn.__name__} passes: the target is reached, remove its expected-failure mark ({msg})")
+machine.test_hidden_choices: test_the_sign_is_read_only_where_sigma_is_naught
+    F the found meeting reads the plate's sign (e = sgn a): the sign table is seen
+    assert all((x[2] == y[2]).all() and (x[4] == y[4]).all() for x, y in zip(a, b))
+machine.test_hidden_choices: test_the_plates_picture_does_not_see_the_choice
+    F the found meeting reads the plate's sign (e = sgn a): the sign table is seen
+    assert seen == Counter(zip(map(tuple, pix2.tolist()), root2.tolist(), hid2.tolist())), (name, t)
+machine.test_meetings: test_the_merge_is_fusion
+    A no fusion, no merge
+    assert all(p.merged_into == 0 for p in pl.places[1:]), 'the places did not merge at the first tick'
+machine.test_one_arrow: test_the_counts_are_symmetric_about_the_start
+    REACHED
+    raise TargetReached(f"{fn.__name__} passes: the target is reached, remove its expected-failure mark ({msg})")
+machine.test_one_arrow: test_target_the_wall_only_adds
+    E a light's root changes mid-life; the modem reads six ticks of bits as one lattice vector
+    assert np.array_equal(A @ a, g), "the bits are not those of one lattice vector"
+machine.test_one_arrow: test_which_meetings_break_baryon_number
+    D no turning, no passing
+    assert broken == {True, 'pass', 'pass_both'}
+machine.test_plate: test_meetings_on_an_empty_plate_are_reversible
+    D no turning, no passing
+    assert turned > 100 and len(p.root) == 1500
+machine.test_plate: test_the_log_and_history_follow_the_plate_both_ways
+    D no turning, no passing
+    assert len(p.hist) == 120 and v['turned'] == sum(int((m[4] == -1).sum()) for m in p.log) > 0
+machine.test_plate: test_an_electron_and_a_late_positron_fuse_and_split_again
+    A no fusion, no merge
+    assert v['turned'] == n // 2 == v['charge_kept'] and int(np.asarray(p.on).sum()) == n // 2
+machine.test_plate: test_hydrogen_on_the_plate_fuses_at_the_first_tick_or_leaves
+    A no fusion, no merge
+    assert p.on is not None and p.off_t is not None
+machine.test_reflect: test_the_world_reflects_when_one_elastic_hand_over_exists_and_unsteps
+    C no reflect, recoil or radiate (headings)
+    assert ev is not None and ev.kind == "reflect"
+machine.test_stateless: test_target_the_world_runs_back_from_its_chronons
+    A no fusion, no merge
+    assert ev is not None and ev.kind == 'fuse'
+machine.test_stateless: test_the_window_has_meetings
+    D no turning, no passing
+    assert _met_in_window(name) > 0, name
+machine.test_stateless: test_the_cut_holds_fusions_made_before_it
+    A no fusion, no merge
+    assert p.on is not None and p.age is not None and not bool(p.on.all())
+machine.test_stateless: test_a_fusing_plate_runs_back_past_its_first_tick
+    A no fusion, no merge
+    assert p.on is not None and not bool(p.on.all())
+machine.test_stateless: test_the_full_hops_past_and_the_worlds_events_never_feed_back
+    A no fusion, no merge
+    assert ev is not None and ev.kind == 'fuse'
+machine.test_stateless: test_the_world_steps_from_its_chronons_alone
+    A no fusion, no merge
+    assert ev is not None and ev.kind == 'fuse'
+machine.test_world: test_a_chronon_and_its_opposite_annihilate_where_they_meet
+    B nothing ends
+    assert len(w.world.events) == 1 and not w.world.alive and not w.live
+modem.test_light: test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back
+    C no reflect, recoil or radiate (headings)
+    assert m.world.events[0][1] == "radiate" and A.heading is not None and B.heading is not None
+modem.test_light: test_owed_einsteins_box_the_body_does_not_take_the_lights_momentum
+    C no reflect, recoil or radiate (headings)
+    assert (bounced, kept) == (343, 25)
+modem.test_places: test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet
+    A no fusion, no merge
+    assert first == Counter({None: 46, 1: 12, 8: 2})
+modem.test_places: test_blocks_held_by_the_bond_keep_hydrogen_and_nest
+    A no fusion, no merge
+    assert _hydrogen_held(2) == Counter({(True, True): 48, (False, False): 22, (False, True): 10})
+modem.test_places: test_nothing_leaves_a_place_yet
+    A no fusion, no merge
+    assert len(m.live) == 1
+modem.test_places: test_a_reflection_parts_two_places
+    C no reflect, recoil or radiate (headings)
+    assert [e[1] for e in m.world.events] == ["reflect"] and m.places[pa].c == m.places[pb].c
+modem.test_recoil: test_four_momentum_is_kept_in_radiation
+    C no reflect, recoil or radiate (headings)
+    after = [sum(4 * E * p.heading[k] for p in m.places) for k in range(4)]
+modem.test_seesaw: test_the_recoil_meeting_keeps_energy_and_momentum_in_the_world
+    C no reflect, recoil or radiate (headings)
+    assert kinds == Counter({"recoil": 355, "reflect": 79})
+test_universe: test_the_machine_runs_both_ways_through_its_meetings
+    A no fusion, no merge
+    assert kinds["fuse"] > 0 and kinds["annihilate"] > 0
+test_universe: test_an_electron_and_a_positron_sent_to_one_place_annihilate_only_if_their_first_tick_is_empty
+    E a light's root changes mid-life; the modem reads six ticks of bits as one lattice vector
+    assert np.array_equal(A @ a, g), "the bits are not those of one lattice vector"
+test_universe: test_hydrogen_in_the_world_meets_as_on_the_plate
+    A no fusion, no merge
+    assert out == Counter({(): 48, (1,): 12})
+test_universe: test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it
+    E a light's root changes mid-life; the modem reads six ticks of bits as one lattice vector
+    assert np.array_equal(A @ a, g), "the bits are not those of one lattice vector"

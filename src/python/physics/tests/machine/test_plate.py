@@ -239,7 +239,7 @@ def test_annihilation_to_light_is_one_event_and_comes_back():
     p.step(20)
     v = E.vertices(p)
     assert v['turned'] == n // 2 == v['charge_kept'] and len(v['rows']) == 1          # one event a pair, no chain
-    assert v['rows'][0]['c'].startswith('light') and v['rows'][0]['d'] == 'light'
+    assert sorted([v['rows'][0]['c'], v['rows'][0]['d']]) == sorted([E.U2POS, E.U2NEG])   # +-u2 (named by labels)
     assert sorted(E.SIGMA[p.root].tolist()) == [-2] * (n // 2) + [2] * (n // 2)
     back = False
     for _ in range(200):                                                              # round the plate: they meet again

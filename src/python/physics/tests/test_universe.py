@@ -330,9 +330,9 @@ def test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it() -> No
 
 def test_the_universe_lists_its_put_ins() -> None:
     """A universe says what it was built with: the lens's plane, which link a tick takes, how the modem places a body,
-    the meeting. The numbers each side counts in are shown, not set: the machine's tick, hour, day and year, and
+    the meeting, and whether the meetings are the put-in ones or the found one (meeting_rules, run 2731). The numbers each side counts in are shown, not set: the machine's tick, hour, day and year, and
     space-time's four links with the observer's step, four, link share and period."""
-    assert Universe.new().put_ins() == ("lens_plane", "link_order", "modem_placement", "world_meeting")
+    assert Universe.new().put_ins() == ("lens_plane", "link_order", "meeting_rules", "modem_placement", "world_meeting")
     n = Universe.numbers()
     assert n["machine"]["day"] == 30 and n["machine"]["roots"] == 240
     assert n["space-time"] == {"links": 4, "step": 1, "four": 4, "link share": 30, "period": 120}

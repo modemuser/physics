@@ -39,7 +39,7 @@ from typing import Sequence
 
 import numpy as np
 
-from physics import e8
+from physics import config, e8
 from physics.bus import BondFrame, EventFrame, MeetFrame, TickFrame
 from physics.e8 import Root
 from physics.machine import tick
@@ -56,7 +56,8 @@ class Chronon:
     id: int                        # its number in the world, never reused
     died: int | None = None        # the tick it left (annihilated, or went to the empty place in a fusion)
     log: list[int] = field(default_factory=list)   # its bit for each tick it lived through
-    undo: list[tuple[int, int, Root]] = field(default_factory=list)   # each meeting it was in: (its age, partner, root before)
+    undo: list[tuple] = field(default_factory=list)   # each meeting it was in: (its age, partner, root before[, pol before])
+    pol: Root | None = None        # under the found rule (run 2731): a light's polarisation, the pair's root in the tick-0 frame
 
 
 @dataclass
@@ -136,8 +137,10 @@ class World:
             assert self.t > 0 and all(c.born < self.t for c in self.chronons), "back past a chronon's birth"
             for c in self.chronons:                      # what each chronon carries of its meetings at this tick
                 while c.undo and c.undo[-1][0] == self.t - c.born:
-                    _, _, r = c.undo.pop()
-                    c.root, c.died = r, None
+                    rec = c.undo.pop()
+                    c.root, c.died = rec[2], None
+                    if len(rec) > 3:
+                        c.pol = rec[3]
             while self.events and self.events[-1][0] >= self.t:
                 self.events.pop()                        # the observer's log, kept in step
             self.t -= 1
@@ -174,7 +177,46 @@ class World:
         b.undo.append((self.t - b.born, a.id, b.root))
         self.events.append((self.t, kind, (a.id, b.id), (a.root, b.root)))
 
+    def _meet_found(self, cs: list[Chronon]) -> EventFrame | None:
+        """The found meeting (runs 2725 to 2728, machine.photon.meet; run 2731), exactly two at one place:
+            both bare, b = -a:   the two lights, roots w^t (e u2) and w^t (-e u2), polarisations a0 and -a0 (tick-0 frame),
+                                 e = the plate's sign of a0 (machine.signs); event 'light', nothing ends;
+            two lights shown opposite, polarisations opposite, the first's move the sign of its polarisation: the pair
+                                 back, event 'pair';
+            anything else passes. Each keeps on its stack its root and polarisation before, so a step back undoes it."""
+        if len(cs) != 2:
+            return None
+        from physics.machine import plate as E
+        a, b = cs
+        ia, ib = e8.INDEX.get(a.root), e8.INDEX.get(b.root)
+        if ia is None or ib is None or a.root != -b.root:
+            return None
+        a0 = int(E.at_tick_zero(int(ia), self.t))
+        w = E.TICK_POW[self.t % tick.DAY]
+        if a.pol is None and b.pol is None:
+            e = int(E._SIGN[a0])
+            up = E.U2POS if e > 0 else E.U2NEG
+            self._met_found("light", a, b)
+            a.pol, b.pol = Root(e8.ROOTS[a0]), Root(e8.ROOTS[int(E.NEG[a0])])
+            a.root, b.root = Root(e8.ROOTS[int(w[up])]), Root(e8.ROOTS[int(w[E.NEG[up]])])
+            return EventFrame(self.t, "light", (a.id, b.id), ())
+        if a.pol is not None and b.pol is not None and a.pol == -b.pol and a0 in (E.U2POS, E.U2NEG):
+            pa = int(e8.INDEX[a.pol])
+            if (1 if a0 == E.U2POS else -1) == int(E._SIGN[pa]):
+                self._met_found("pair", a, b)
+                a.root, b.root = Root(e8.ROOTS[int(w[pa])]), Root(e8.ROOTS[int(w[E.NEG[pa]])])
+                a.pol = b.pol = None
+                return EventFrame(self.t, "pair", (a.id, b.id), ())
+        return None
+
+    def _met_found(self, kind: str, a: Chronon, b: Chronon) -> None:
+        a.undo.append((self.t - a.born, b.id, a.root, a.pol))
+        b.undo.append((self.t - b.born, a.id, b.root, b.pol))
+        self.events.append((self.t, kind, (a.id, b.id), (a.root, b.root)))
+
     def _meet_two(self, cs: list[Chronon]) -> EventFrame | None:
+        if config.get('meeting_rules') == 'found':
+            return self._meet_found(cs)
         if len(cs) == 2:
             a, b = cs
             if a.root == -b.root and self.meeting in ("reflect", "recoil"):

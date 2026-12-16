@@ -346,6 +346,34 @@ def reading(r: Root) -> Reading:
                    carrier("colour").squared(r), particles.particle(r).hand)
 
 
+@functools.lru_cache(maxsize=None)
+def root_name(r: Root) -> str:
+    """The one name of a root (rule 22b: names live in one place, every module reads them from here): the package's label
+    set (physics.particles). +-u2 are the W pair; light is a reading of two W in opposite phase (machine.photon), not a
+    root's name (run 2731)."""
+    from physics import particles
+    return particles.particle(Root(r)).name
+
+
+def root_label(i: int) -> str:
+    """The name of the root of index i (e8.ROOTS) with its places, as the observer writes it ('e 0', 'W'; run 2731: the
+    machine carries no names, the plate's KIND is gone)."""
+    from physics import e8, particles
+    r = e8.ROOTS[int(i)]
+    p = particles.particle(r)
+    return root_name(r) + (' ' + ''.join(str(k) for k in p.places) if p.places else '')
+
+
+def vertex_names(row: dict[str, Any]) -> dict[str, Any]:
+    """A row of machine.plate.vertices with its roots named: a, b, c (with its period when it is one wave), d ('the
+    empty pixel' for -1)."""
+    out = dict(row)
+    out['a'], out['b'] = root_label(row['a']), root_label(row['b'])
+    out['c'] = root_label(row['c']) + (f" (period {row['period']})" if row.get('period') else '')
+    out['d'] = root_label(row['d']) if row['d'] >= 0 else 'the empty pixel'
+    return out
+
+
 def check(name_of: Callable[[Root], str] | None = None) -> list[tuple[str, str, Root]]:
     """(chapter, what disagrees, root) for every root whose name's textbook row disagrees with the machine's reading of
     it. name_of(root) -> name; the default is the package's one label set (particles). An empty list: every name fits."""

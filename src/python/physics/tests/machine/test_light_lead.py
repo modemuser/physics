@@ -253,7 +253,7 @@ def test_target_free_light_keeps_its_energy_in_flight_two_halves() -> None:
 
 # ------------------------------------------------------------------------------------------------ guards (rule 21)
 def test_light_speed_comes_from_the_hop_alone() -> None:
-    """The plate names +-u2 'light' (KIND, a naming); the one rule finds them without the name: of the 240 roots only +-u2
+    """The plate named +-u2 'light' (KIND, gone since run 2731); the one rule finds them without a name: of the 240 roots only +-u2
     travel without ticking (T = 0 over a period, space moved); 26 roots do not move at all over a period, the rest tick."""
     assert P.null_movers() == sorted([E.U2POS, E.U2NEG])
     assert sum(1 for a in range(ROOT_COUNT) if not E.D60[0][a].any()) == 26
@@ -360,8 +360,8 @@ def test_the_meeting_keeps_the_tick() -> None:
 # ------------------------------------------------------------------------------------------------ the ledger
 def test_the_ledger_of_light_names_what_exists() -> None:
     """Every Setting the ledger names is in config, and every module it names imports; the ledger holds the meeting
-    put-ins (world_meeting, link_order, modem_placement), the plate's meeting modes and its hidden root, the naming
-    'light' on +-u2, light's speed and the light package."""
+    put-ins (world_meeting, link_order, modem_placement), the plate's meeting modes and its hidden root and the light
+    package; the naming 'light' on +-u2 and light's speed, retired by run 2731, are in photon.RETIRED, not the ledger."""
     names = {x.name for x in P.LEDGER}
     for x in P.LEDGER:
         if x.where == 'config':
@@ -369,8 +369,10 @@ def test_the_ledger_of_light_names_what_exists() -> None:
         for mod in x.read_by:
             importlib.import_module('physics.' + mod.rsplit('.', 1)[0] if mod.count('.') > 1 else 'physics.' + mod)
     for must in ('world_meeting', 'link_order', 'modem_placement', 'alpha_em', 'plate meet', 'plate hidden root',
-                 "KIND 'light'", 'light speed', 'light package', 'photon_screen'):
+                 'light package', 'photon_screen'):
         assert must in names, must
+    for gone in ("KIND 'light'", 'light speed'):
+        assert gone in P.RETIRED and gone not in names, gone
 
 
 # ------------------------------------------------------------------------------------------------ the knock-out

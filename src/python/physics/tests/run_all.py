@@ -41,6 +41,7 @@ from .atoms import test_transitions
 from .e8 import test_phase_reach
 from .machine import test_arrow, test_bracket, test_cpt, test_cpt_sweep, test_hidden_choices, test_light_lead, test_meetings, test_one_arrow, test_photon, test_stateless
 from .machine import test_screen_layers
+from .machine import test_found_meetings
 from .modem import test_fluid
 from .e8 import test_bulk_boundary
 from . import test_marks
@@ -72,6 +73,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("thermo/boltzmann", test_boltzmann), ("thermo/information", test_information), ("thermo/kinematics", test_kinematics_stat), ("thermo/temperature", test_temperature), ("thermo/entropy", test_entropy), ("thermo/modem_information", test_modem_information), ("thermo/surface_bits", test_surface_bits),
     ("atoms/transitions", test_transitions), ("e8/phase reach", test_phase_reach), ("machine/arrow", test_arrow), ("machine/bracket", test_bracket), ("machine/cpt", test_cpt), ("machine/cpt sweep", test_cpt_sweep), ("machine/hidden choices", test_hidden_choices), ("machine/meetings", test_meetings), ("machine/one arrow", test_one_arrow), ("machine/photon", test_photon), ("machine/light lead", test_light_lead), ("machine/stateless", test_stateless), ("nuclei/crust", test_crust), ("nuclei/end of table", test_end_of_table), ("nuclei/star", test_star), ("spacetime/echoes", test_echoes), ("spacetime/freeze", test_freeze), ("spacetime/kerr newman", test_kerr_newman), ("spacetime/spinning", test_spinning), ("thermo/moving", test_moving),
     ("machine/screen layers", test_screen_layers),
+    ("machine/found meetings", test_found_meetings),
     ("modem/fluid", test_fluid),
     ("e8/bulk boundary", test_bulk_boundary),
     ("marks", test_marks),

@@ -110,7 +110,8 @@ def kind_of(roots: Sequence[int], start: int = 0) -> str:
 
 
 def null_movers() -> list[int]:
-    """The roots that travel without ticking: by the hop alone, +-u2 (the plate's 'light', named nowhere here)."""
+    """The roots that travel without ticking: by the hop alone, +-u2 (the W pair; the plate named them 'light' until run
+    2731)."""
     return [a for a in range(ROOT_COUNT) if moves_null(a)]
 
 
@@ -308,6 +309,21 @@ def balancing_weights() -> tuple[dict[int, Fraction], ...]:
     return tuple(out)
 
 
+def light_energies_kev() -> set[float]:
+    """The energies of the lights the found meeting makes, from every opposite pair at every phase of the day, in the
+    forced form read in keV with one electron root as m_e c^2 (PDG S003, physics.data): what the found light gives the
+    measured tables (run 2731)."""
+    from physics.data import pdg
+    m_e_kev = pdg.mass("S003").value * 1000
+    unit = energy(E.R[M.electron_roots()[0]])
+    out = set()
+    for a in range(ROOT_COUNT):
+        for t in range(DAY):
+            for L in meet(M.root_state(a), M.root_state(int(E.NEG[a])), t):
+                out.add(float(light_energy(L) / unit) * m_e_kev)
+    return out
+
+
 # ================================================================================================ reading (b): frequency
 @lru_cache(maxsize=1)
 def _frequency_projectors() -> Mapping[Fraction, NDArray[np.float64]]:
@@ -406,12 +422,6 @@ LEDGER: tuple[Entry, ...] = (
     Entry('plate hidden root', 'plate', 'hidden choice', '-sign(a) u2 (machine.signs)',
           "under 'light' a matter chronon starts with the light -sgn u2 hidden, shown when a = -b and hidden a = -hidden b "
           "meet on a tick light hops on", ('machine.plate', 'machine.signs'), "e e+ -> two lights (one pair of 120)"),
-    Entry("KIND 'light'", 'labels', 'interpretation', '+-u2',
-          "the plate names the roots +-u2 'light' (T = 0, half a pixel a tick); the labels name u2 the W (charge +-1)",
-          ('machine.plate',), "light's speed: |sigma| = 2"),
-    Entry('light speed', 'plate', 'interpretation', 'half a pixel a tick',
-          "light's speed read as the move of +-u2: bits +-1 alternating, T = 0 over four ticks", ('machine.plate',),
-          "massless light, E = |p| c"),
     Entry('world radiate', 'world', 'put in', "meeting 'reflect' or 'recoil'",
           "two opposites radiate: both go on unchanged as two lights, headings e_j and P e_j from the modem",
           ('machine.world', 'modem.places'), "e e+ -> 2 gamma back to back"),
@@ -422,3 +432,14 @@ LEDGER: tuple[Entry, ...] = (
           "hydrogen, the walk's kernel, the exchange on the links, alpha guides", ('light.fock', 'light.kernel',
           'light.exchange', 'light.coupling', 'light.views'), "Coulomb, hydrogen, alpha"),
 )
+
+
+# The ledger's entries the found rules make unneeded (run 2731), each with why; they are gone from LEDGER and config.
+RETIRED: dict[str, str] = {
+    "KIND 'light'": "the plate carries no names (KIND is gone); the observer names roots through physics.labels "
+                    "(root_name, root_label; rule 22b): +-u2 are the W pair; light is the reading of two W in opposite "
+                    "phase (tests/machine/test_found_meetings.py)",
+    'light speed': "light's speed is not read off +-u2 by name: the one rule finds that only +-u2 travel without "
+                   "ticking (null_movers), and the found meeting's lights move null on the plate "
+                   "(test_target_dirac_on_the_plate_two_lights_back_to_back_at_511_kev)",
+}

@@ -185,6 +185,13 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("machine.world.World",),
         ),
         Setting(
+            name="meeting_rules",
+            value="put in",
+            meaning="Which meetings the engines run (run 2731): 'put in' (the plate's mode its caller sets: True, 'light', 'fuse', 'pass', 'pass_both', 'fuse_both'; the world's world_meeting; the modem's merge of places at one point) or 'found' (runs 2725 to 2728: two bare opposite chronons alone at one place become the two lights of machine.photon.meet, the W pair in opposite phase carrying the pair's root as polarisation, e = the plate's sign; two such lights meeting give the pair back; every other two pass; nothing ends and no places merge)",
+            kind="put in",
+            used_by=("machine.plate.Plate", "machine.world.World", "modem.places.Places"),
+        ),
+        Setting(
             name="link_order",
             value="forward then mirror",
             meaning="Which of the four null links the modem lays tick t's bit on (modem.links; the machine sends bits only, run 2435): 0 1 2 3 1 0 3 2, the forward order then its mirror (since run 2436; 't mod 4', as on the plate, run 2416, until then). Among all orders of period dividing 8, nothing faster than light forces every link to take as many even ticks as odd (else weak isospin reaches space and roots move faster than light), and no link preferred forces equal shares: then every lone root moves along time only, c_j = f a year. Which of the 576 such orders is still put in; over a year they agree (run 2435)",
@@ -1310,7 +1317,7 @@ def _prices() -> dict[str, NumberClass]:
                                             + 3 / 4 * _zeta(3),
                                             "197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3)"),
         "hydrogen_scale": NumberClass("switch"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "world_meeting", "meeting_rules", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

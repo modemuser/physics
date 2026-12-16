@@ -26,6 +26,7 @@ import itertools
 from collections import Counter, deque
 from fractions import Fraction
 from functools import lru_cache
+from types import MappingProxyType
 from math import gcd
 from typing import Any, NamedTuple, Sequence
 
@@ -33,7 +34,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import kind
-from physics.math.counts import DAY, RANK, REFLECTIONS
+from physics.math.counts import DAY, HALF_DAY, RANK, REFLECTIONS
 from physics.math.e8 import CARTAN, EDGES, I8, INDEX, ROOT_ARRAY, ROOTS, S, THETA, Root, inner, matrix_order, orbits, word
 
 Order = tuple[int, ...]
@@ -112,9 +113,9 @@ def _order_of_signs(signs: Sequence[int]) -> Order:
 
 
 @lru_cache(maxsize=None)
-def orientations() -> list[Order]:
+def orientations() -> tuple[Order, ...]:
     """The 256 application orders, one per orientation of E9's eight joins."""
-    return sorted({_order_of_signs(s) for s in itertools.product((1, -1), repeat=len(JOINS))})
+    return tuple(sorted({_order_of_signs(s) for s in itertools.product((1, -1), repeat=len(JOINS))}))
 
 
 def canonical(order: Sequence[int]) -> Order:
@@ -255,7 +256,7 @@ def stack_sign(order: Sequence[int]) -> int:
 # ---------------------------------------------------------------- the conjugator g
 
 @lru_cache(maxsize=None)
-def _conjugators(start: tuple[int, ...]) -> dict[tuple[int, ...], NDArray[np.int64]]:
+def _conjugators(start: tuple[int, ...]) -> MappingProxyType[tuple[int, ...], NDArray[np.int64]]:
     """For every orientation, g with w_o = g w_base g^-1, g theta = theta: flipping a source or a sink k != 8 is
     conjugation by s_k (s_1 .. s_7 fix theta; for k = 0 by -s_theta, which also fixes theta)."""
     step = {k: (-S[0] if k == 0 else S[k]) for k in range(REFLECTIONS) if int(_TH_ROW[k - 1] if k else 0) == 0}
@@ -272,7 +273,9 @@ def _conjugators(start: tuple[int, ...]) -> dict[tuple[int, ...], NDArray[np.int
             if new not in out:
                 out[new] = step[k] @ out[s]
                 todo.append(new)
-    return out
+    for g in out.values():
+        g.flags.writeable = False
+    return MappingProxyType(out)
 
 
 def conjugator(order: Sequence[int], base: Sequence[int] = (4, 2, 3, 5, 1, 6, 7, 8, 0)) -> NDArray[np.int64]:
@@ -327,7 +330,7 @@ def reading(r: Root, order: Sequence[int]) -> Reading:
     a = np.array(r, dtype=np.int64)
     colour = Fraction(int(a @ _colour_form(s) @ a), 3)
     p = kind.particle(ROOTS[int(_carried_index(s)[i])])
-    return Reading(Fraction(-(E + O), 6), Fraction(E - O, DAY), Fraction(-(2 * E + 3 * O), 15), colour, p.hand,
+    return Reading(Fraction(-(E + O), 6), Fraction(E - O, DAY), Fraction(-(2 * E + 3 * O), HALF_DAY), colour, p.hand,
                    p.triality)
 
 
@@ -336,14 +339,14 @@ def _signature(x: Reading) -> tuple[Fraction, Fraction, Fraction]:
 
 
 @lru_cache(maxsize=None)
-def _kind_of_signature() -> dict[tuple[Fraction, Fraction, Fraction], kind.Kind]:
+def _kind_of_signature() -> MappingProxyType[tuple[Fraction, Fraction, Fraction], kind.Kind]:
     """(Y, |T3|, colour) -> kind, as the standard order reads it; one kind for each signature."""
     std = (4, 2, 3, 5, 1, 6, 7, 8, 0)
     out: dict[tuple[Fraction, Fraction, Fraction], kind.Kind] = {}
     for r in ROOTS:
         sig, k = _signature(reading(r, std)), kind.particle(r).kind
         assert out.setdefault(sig, k) == k, (sig, k, out[sig])
-    return out
+    return MappingProxyType(out)
 
 
 def order_kinds(order: Sequence[int]) -> tuple[kind.Kind, ...]:
@@ -425,7 +428,7 @@ def label_free_facts(order: Sequence[int]) -> dict[str, Any]:
         "bit histogram": tuple(sorted(Counter(bits.ravel().tolist()).items())),
         "mean square bit": Fraction(int((bits ** 2).sum()), bits.size),               # machine.tick.mean_square_bit
         "gain histogram": tuple(sorted(Counter(int(_TH_ROW @ w @ np.array(r)) for r in ROOTS).items())),   # CRY-1100
-        "size two: 60 on theta's rings": len(sixty) == 60 and sixty == set(p) | set(m),   # modem.stack.size_two
+        "size two: 60 on theta's rings": len(sixty) == len(p) + len(m) and sixty == set(p) | set(m),   # modem.stack.size_two
         "size two: one tick a day each": all(int((np.abs(row) == 2).sum()) == 1 for row in bits if (np.abs(row) == 2).any()),
         "day sums": tuple(sorted(Counter(f.tolist()).items())),
         "straight movers": int(sum(1 for i in range(len(ROOTS)) if abs(f[i]) == cls[i][1])),   # CRY-1560 (6)

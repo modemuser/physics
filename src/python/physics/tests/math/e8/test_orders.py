@@ -33,13 +33,16 @@ from collections import Counter
 import numpy as np
 
 from physics.machine import tick
+from physics.math import e8
+from physics.math.e8 import coxeter
+from physics.modem import day_sums, readout
 from physics.math import kind
 from physics.math.e8 import ROOTS, THETA, Root, inner
 from physics.math.e8 import orders as O
 from physics.observer import dictionary as D
 from physics.tests.targets import expected_failure, run_module
 
-_ALL = O.orientations()
+_ALL = list(O.orientations())
 _STD = tick.STANDARD_ORDER
 
 
@@ -49,7 +52,7 @@ def test_the_orders_are_the_orientations_of_e9s_diagram() -> None:
     """The 256 application orders are the orientations of E9's eight joins, read off the diagram (node 0 joins the
     node theta pairs with); the same list as machine.tick.all_orders, and each gives the tick of the machine."""
     assert len(O.JOINS) == 8 and (0, 8) in O.JOINS
-    assert _ALL == tick.all_orders() and len(_ALL) == 2 ** 8
+    assert _ALL == coxeter.all_orders() and len(_ALL) == 2 ** 8
     for o in _ALL[::17] + [_STD, tick.LITERAL_ORDER]:
         assert (O.tick(o) == tick.tick_matrix(o)).all()
     assert len({O.join_signs(o) for o in _ALL}) == 256
@@ -71,11 +74,11 @@ def test_the_label_free_facts_are_the_packages_in_the_standard_order() -> None:
     """The facts read here are the package's own numbers in the standard order (machine.tick, modem.modulation)."""
     f = O.label_free_facts(_STD)
     assert f["order"] == tick.tick_order() == 30
-    assert f["rings"] == len(tick.rings()) == 23
-    assert f["mean square bit"] == tick.mean_square_bit()
-    assert O.day_vector(_STD) == tick.day_vector()
-    assert f["count classes"] == tuple(sorted(Counter(tick.counts(r) for r in ROOTS).items()))
-    assert f["ring of nine"] == tuple(sorted(tick.ring_lengths_of_nine().items()))
+    assert f["rings"] == len(e8.orbits(tick.tick_matrix())) == 23
+    assert f["mean square bit"] == readout.mean_square_bit()
+    assert O.day_vector(_STD) == day_sums.day_vector()
+    assert f["count classes"] == tuple(sorted(Counter(readout.counts(r) for r in ROOTS).items()))
+    assert f["ring of nine"] == tuple(sorted(coxeter.ring_lengths_of_nine().items()))
 
 
 # ---------------------------------------------------------------- target 2: all, names

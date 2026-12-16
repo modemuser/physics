@@ -25,6 +25,8 @@ import numpy as np
 from physics.data import codata
 from physics.data import planck as C
 from physics.machine import tick
+from physics.math.e8 import coxeter
+from physics.modem import day_sums
 from physics.modem.stack import order_tick as O
 from physics.math.e8 import THETA, inner
 from physics.observer import si
@@ -50,7 +52,7 @@ def _log2_baryons() -> float:
 def test_the_256_orientations_are_the_256_orders() -> None:
     """Each of the 2^8 orientations of the eight joins is one order of the nine (one tick matrix), and back."""
     assert len(O.ORIENTATIONS) == 256 == 2 ** 8
-    assert {O.orientation(o) for o in tick.all_orders()} == set(O.ORIENTATIONS)
+    assert {O.orientation(o) for o in coxeter.all_orders()} == set(O.ORIENTATIONS)
     mats = {O.tick_on_stack(x).tobytes() for x in O.ORIENTATIONS}
     assert len(mats) == 256
 
@@ -88,8 +90,8 @@ def test_a_day_of_each_order_composes_to_nothing() -> None:
     assert all(inner(v, v) == 30 for v in shifts)
     for x, v in zip(O.ORIENTATIONS, shifts):
         sign = 1 if x[0] == 0 else -1
-        assert tick.day_vector(O.canonical_order(x)) == tuple(sign * t for t in v)
-    assert sum(np.array(tick.day_vector(o)) for o in tick.all_orders()).tolist() == [128 * t for t in THETA]
+        assert day_sums.day_vector(O.canonical_order(x)) == tuple(sign * t for t in v)
+    assert sum(np.array(day_sums.day_vector(o)) for o in coxeter.all_orders()).tolist() == [128 * t for t in THETA]
     assert np.array_equal(O.days_of_every_order(), np.eye(9, dtype=np.int64))
 
 

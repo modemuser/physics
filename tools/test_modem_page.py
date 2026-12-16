@@ -330,6 +330,21 @@ def check_page(page: str) -> None:
         "no external URL in the page's script"
 
 
+def check_bar(page: str) -> None:
+    """Tom, 16 Dec: the control bar stays on screen while scrolling ("it helps to slow down and pause and analyze"),
+    and the speed has only a few steps, the slow ones ("only the first 3, 4 make sense"). Sticky needs every ancestor
+    of the bar free of a scroll box: overflow hidden/auto/scroll on one of them pins the bar inside it, clip does not."""
+    m = re.search(r"<input type='range' id='mp-speed'([^>]*)>", page)
+    assert m, "the speed dial"
+    a = dict(re.findall(r"(\w+)='([^']*)'", m.group(1)))
+    steps = round((float(a["max"]) - float(a["min"])) / float(a["step"])) + 1
+    assert 3 <= steps <= 4 and float(a["min"]) <= 1 <= float(a["max"]), f"speed: {steps} steps from {a['min']} to {a['max']}"
+    css = open(os.path.join(ROOT, "visuals", "modem", "modem.css"), encoding="utf-8").read()
+    assert re.search(r"\.mp-bar\{[^}]*position:sticky", css), "the bar is sticky"
+    for rule in re.findall(r"\.mp-wrap\{([^}]*)\}", css):
+        assert not re.search(r"overflow(-[xy])?:(hidden|auto|scroll)", rule), f".mp-wrap makes a scroll box, the bar cannot stick: {rule}"
+
+
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="modem_page_")
     page, d = _build(tmp)
@@ -342,7 +357,7 @@ def main() -> int:
                      ("beta", lambda: check_beta(d, page)),
                      ("first bit", lambda: check_first_bit(d, page)),
                      ("route", lambda: check_route(d, page)), ("marks", lambda: check_marks(page)),
-                     ("two", lambda: check_two(d))):
+                     ("two", lambda: check_two(d)), ("bar", lambda: check_bar(page))):
         try:
             fn()
             print(f"PASS {name}")

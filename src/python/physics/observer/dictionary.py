@@ -729,14 +729,18 @@ def vertex_names(row: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def check(name_of: Callable[[Root], str] | None = None) -> list[tuple[str, str, Root]]:
+def check(name_of: Callable[[Root], str] | None = None,
+          read: Callable[[Root], Any] | None = None) -> list[tuple[str, str, Root]]:
     """(chapter, what disagrees, root) for every root whose name's textbook row disagrees with the machine's reading of
-    it. name_of(root) -> name; the default is the package's one label set (particles). An empty list: every name fits."""
+    it. name_of(root) -> name; the default is the package's one label set (particles). read(root) -> a Reading; the
+    default is the standard order's (`reading`); math.e8.orders.reading reads it in any order of the nine reflections
+    (run 2775). An empty list: every name fits."""
     from physics.math import e8, kind as particles
     name_of = name_of or (lambda r: particles.particle(r).name)
+    read = read or reading
     out: list[tuple[str, str, Root]] = []
     for r in e8.ROOTS:
-        m, x = MULTIPLET.get(name_of(r)), reading(r)
+        m, x = MULTIPLET.get(name_of(r)), read(r)
         if m is None:
             out.append(("names", f"{name_of(r)!r} is in no textbook row", r))
             continue
@@ -748,7 +752,7 @@ def check(name_of: Callable[[Root], str] | None = None) -> list[tuple[str, str, 
             out.append(("weak isospin", f"{m.name}: T3 = {x.weak_isospin}, the textbook T = {m.weak_isospin}", r))
         if x.colour not in {_COLOUR_NORM[c] for c in m.colour}:
             out.append(("colour", f"{m.name}: colour norm {x.colour}, the textbook a {m.colour}", r))
-        t = particles.particle(r).triality
+        t = getattr(x, "triality", particles.particle(r).triality)
         if t and TRIALITY[t] not in m.colour:
             out.append(("colour", f"{m.name}: triality {t}, the textbook a {m.colour}", r))
         if x.hand != m.hand:

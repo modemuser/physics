@@ -1,0 +1,19 @@
+ok test_the_ticks_plane_is_w3_and_b
+ok test_the_direction_the_condensate_does_not_see_is_the_photon
+ok test_the_charged_member_would_leave_the_doublets_mirror
+ok test_no_root_is_parallel_to_the_photon
+ok test_the_condensate_gives_the_textbooks_mass_matrix
+ok test_the_w_is_the_z_times_cos_theta_w_rho_is_one
+xfail test_rho_is_one_with_every_cartan_direction_light -- with the ring's four Cartan directions light too, the condensed root (6/5 of its |v|^2 = 2 on the ring) gives {Fraction(0, 1): 13, Fraction(1
+xfail test_the_w_over_z_mass_ratio_is_pdgs -- the package's angle is unrun: m_W/m_Z = cos theta_W = sqrt(5/8) = 0.7906 at 3/8, the PDG's 80.3625/91.1879 = 0.8813 (the running is test 5)
+ok test_every_candidate_gives_the_same_light_and_masses
+xfail test_the_structure_picks_one_doublet -- the structure leaves 20 roots (the neutral members of the colourless doublets on the ten pairs of ring places, and their opposites) that condense to the s
+ok test_the_meeting_reaches_the_photon_by_charge_and_the_z_by_the_neutral_current
+xfail test_e_plus_e_minus_meet_in_the_photon_and_the_z_only -- an electron's meeting H_a leaves 4/5, 6/5 of |a|^2 = 2 on the ring's four Cartan directions (beyond SU(5)): a neutral boson the PDG does 
+ok test_the_machines_light_is_three_eighths_photon_five_eighths_z
+ok test_the_one_loop_coefficients_are_gqws
+xfail test_sin2_theta_w_at_mz_from_three_eighths -- 3/8 where alpha_s and alpha_em (PDG) say the three couplings meet, run down by one loop with the Standard Model's b: sin^2 theta_W(M_Z) = 0.2076, th
+xfail test_the_photon_has_two_helicities -- the machine's light carries a Cartan direction (its polarisation in the algebra) and a move; no rotation about the move acts on it yet, so its helicity is n
+ok test_charge_is_kept_at_every_vertex_with_the_condensate
+ok test_charge_is_kept_at_every_meeting
+ok test_c_the_conjugate_condensate_gives_the_same_masses_and_light

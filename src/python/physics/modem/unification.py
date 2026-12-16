@@ -119,6 +119,18 @@ def weak_angle_from_three_meeting(families: tuple[int, ...] = (1, 2, 3),
     return t, (inv_s + (b2 - b3) * t) / inv_em
 
 
+def weak_angle_from_three_meeting_at(inverse_alpha_em: float, inverse_alpha_s: float,
+                                     families: tuple[int, ...] = (1, 2, 3),
+                                     higgs_places: tuple[int, int] = (3, 4)) -> tuple[float, float]:
+    """(t, sin^2 theta_W at M_Z) when the three couplings meet at one scale, where sin^2 = 3/8 (the trace form), from
+    the caller's 1/alpha_em and 1/alpha_s at M_Z (run 2742): the formula of weak_angle_from_three_meeting with the
+    two couplings as arguments; nothing measured is held here"""
+    k = float(hypercharge_normalisation())
+    b1, b2, b3 = (float(b) for b in coefficients(families, higgs_places))
+    t = (k * inverse_alpha_em - (1 + k) * inverse_alpha_s) / (b1 + k * b2 - (1 + k) * b3)
+    return t, (inverse_alpha_s + (b2 - b3) * t) / inverse_alpha_em
+
+
 def mass_at(m: Meeting, m_z: float) -> float:
     """the meeting's scale: M = M_Z e^(2 pi t), in M_Z's unit"""
     return m_z * math.exp(alphabet.turn() * float(m.turns))

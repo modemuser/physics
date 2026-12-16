@@ -46,6 +46,7 @@ from .modem import test_fluid
 from .modem import test_meeting_fluid
 from .e8 import test_bulk_boundary
 from .e8 import test_honeycomb_in_e10
+from .atoms import test_many_electron
 from .modem import test_tick_screen
 from . import test_dictionary as test_the_dictionary
 from . import test_marks
@@ -82,6 +83,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem/meeting fluid", test_meeting_fluid),
     ("e8/bulk boundary", test_bulk_boundary),
     ("e8/honeycomb in e10", test_honeycomb_in_e10),
+    ("atoms/many electron", test_many_electron),
     ("modem/tick screen", test_tick_screen),
     ("the dictionary", test_the_dictionary),
     ("marks", test_marks),

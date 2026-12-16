@@ -44,6 +44,9 @@ private = 1
 short = "Established physics is the target list: every law and measured table is a test with its source."
 statement = "Every established law and every measured table (PDG, CODATA, IAEA, NIST, Planck, ...) is a test with its source; a law is tested where it is born, its limits by the limit, a table by one test with a figure of merit, never its applications; a target not reached is an expected failure, never a passing test that asserts the miss."
 text = """
+Where no textbook law exists, the tests are the textbook: the published targets plus what earlier proofs showed, each
+checked against the package's present objects, never re-implemented to pass; the old proofs do not bind the new
+framework, and a failing one is a result. Expected failures fail fast.
 An idea of ours is tested through what established physics says about it, and goes into the tests the moment it is
 said; facts about our own numbers may pass as they are. Where no textbook law exists, the published targets and every
 earlier proof, checked on the package's present objects, are the textbook. Published and measured results are listed
@@ -162,6 +165,9 @@ private = 9
 short = "One source of text: claims only in paper/*.tex, the method only in procedure/rules.toml; others link, never copy."
 statement = "Claims live only in paper/*.tex (title, abstract, papers) and the site's own short words only in paper/site-words.tex; the method lives only in procedure/rules.toml, from which METHOD.md and the method page are generated; nothing else holds a copy, and other documents link to them."
 text = """
+The site's own words (menu labels, captions, a page's one-line purpose) live in one file, paper/site-words.tex: each
+entry short (about 25 words), no typed number, never a retelling of the papers (a test fails on overlap with a paper
+sentence).
 The project's working words show in public only as their public words. `tools/check_forbidden.py` guards privacy,
 attribution and the move to the present framing; a list is revised when a word blocks ordinary language, never written
 around. The public rules carry the method only, in the order of the working list they are taken from.
@@ -182,6 +188,8 @@ private = 10
 short = "The papers: one abstract and one outline, the book first; each symbol introduced at first use; status by mark."
 statement = "Note, letter, article and book open with one abstract and share one outline, and a new result enters the book first; every symbol and term is introduced at its first use with its name, its value and what it is; a claim's status is said only by its mark, which links to its record, its runs and its tests."
 text = """
+The abstract is paper/abstract.tex, read by all four papers, with no markers in it. A letter that means two things in
+one paper is a clash: fix it; a new letter is welcome when it helps.
 Each statement in the papers points to its Lean theorem or its test. Exact statements go to Lean 4: a named law counts
 as reached when the law, as a textbook states it, is a Lean theorem about the structure's own objects (`lake build`;
 the axioms only `propext`, `Classical.choice` and `Quot.sound`). Numerical statements stay in Python, with their

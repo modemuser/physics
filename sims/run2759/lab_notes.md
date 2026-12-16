@@ -47,3 +47,7 @@ test_screen_algebra: 0 FAIL. Full suite not run (the train runs it).
   modem; splitting it out as machine/holon.py is code work (test_the_holon_is_a_thin_wrapper_of_the_algebra,
   test_the_machine_is_three_things stay expected failures).
 - registry records, notes/, sims/ and the generated docs keep the old words (history).
+
+## Scripts (16 Dec)
+The one-shot scripts of this run (draft_table.py, move_four_ways.py, probe.py, retire_words.py) left the folder: a run
+folder holds lab notes, the physics is in the package. They are in commit 12991e69 (git show 12991e69:sims/run2759/<name>).

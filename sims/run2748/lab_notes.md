@@ -141,3 +141,7 @@ Predictions against results:
   (3/2) k N only; Debye cooling not in).
 - Layer sizes q_H = 1e-4, q_He = 1e-2 are put in (config, canonical thick layers).
 - Hamada-Salpeter 1961 not used (scan only); Nauenberg's fit not read.
+
+## Script (16 Dec)
+run.py (a driver of observer.matter.white_dwarf.hot_star against Bedard 2020) left the folder: a run folder holds lab
+notes. It is in commit 8c5467d8 (git show 8c5467d8:sims/run2748/run.py).

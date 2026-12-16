@@ -23,7 +23,7 @@ import importlib
 import pathlib
 import re
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 PKG = pathlib.Path(__file__).resolve().parents[1]
 
@@ -60,10 +60,10 @@ def test_one_name_for_the_screen() -> None:
 
 
 # Retired (Tom, 16 Dec): "plate" and "holon net" (the modem's screen), "world" (the machine's chronons). Humanity's
-# names that contain the letters stay: a world line, a world average (the PDG's), a world-volume; "template" and the
-# like are other words.
+# names that contain the letters stay: a world line, a world average (the PDG's), a world-volume; "template",
+# "Hello world" (markup-comment example) and the like are other words.
 _RETIRED = re.compile(r"\bplates?\b|\bholon[ _-]?nets?\b|holonnet|plate|world", re.I)
-_KEPT = re.compile(r"world[ -]?lines?|world[ -]averages?|world[ -]volumes?|template|platelets?|plateaus?|plateaux", re.I)
+_KEPT = re.compile(r"world[ -]?lines?|world[ -]averages?|world[ -]volumes?|hello world|template|platelets?|plateaus?|plateaux", re.I)
 
 
 def _retired_hits(text: str) -> int:
@@ -79,8 +79,6 @@ def _scanned() -> list[pathlib.Path]:
     return [p for p in files if p.exists()]
 
 
-@expected_failure("one use left (run 2759): the cosmology chapter's title and public address, 'the world as a whole' "
-                  "(paper/book/cosmology-the-world-as-a-whole, registry/chapters.json, urls.json), renamed with a redirect")
 def test_no_retired_name_in_code_or_text() -> None:
     """No word 'plate', 'holon net' or 'world' in any module, identifier, docstring, comment, test, config,
     paper/*.tex (the book's sections too), HOW-IT-WAS-MADE.md or the hand-written docs (docs/MAP*.md, SPINE-INDEX.md,
@@ -91,7 +89,6 @@ def test_no_retired_name_in_code_or_text() -> None:
     assert not hits, f"{len(hits)} files, {sum(hits.values())} uses: {sorted(hits)[:8]}"
 
 
-@expected_failure("one folder left (run 2759): paper/book/cosmology-the-world-as-a-whole, the chapter's public address")
 def test_no_retired_name_in_a_file_name() -> None:
     """No file or folder of the package, the papers or the book is named with 'plate', 'holon net' or 'world'."""
     root = PKG.parents[2]

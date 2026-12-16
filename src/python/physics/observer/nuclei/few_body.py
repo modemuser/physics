@@ -141,7 +141,8 @@ def threshold(R2: int = 98, lo: float = 0.6, hi: float = 0.8) -> float:
 
 
 def light_nuclei(x_d: float, R2: tuple[int, int, int] = (98, 32, 8), pull=None) -> dict[str, float]:
-    """bindings in units of kappa; pull(A, Z) -> pull per pair (default observer.nuclei.spin_isospin.pull_per_pair)"""
+    """bindings in units of kappa; pull(A, Z) -> pull per pair (default observer.nuclei.spin_isospin.pull_per_pair).
+    ansatz: nucleon_spin_split (through the default pull)"""
     if pull is None:
         from physics.observer.nuclei import spin_isospin
         pull = spin_isospin.pull_per_pair

@@ -149,8 +149,10 @@ def test_put_ins_and_constants_live_in_config() -> None:
     (CODATA 2022's Table XI) are scanned the same way."""
     import ast, math, os, re
     from physics.data import codata
-    for name in ("gravity_halvings", "universe_combinations", "strong_per_day", "weak_per_day"):
+    for name in ("universe_combinations", "strong_per_day"):
         assert config.setting(name).kind == "put in" and name in config.PRICES, name
+    for name in ("gravity_halvings", "weak_per_day"):            # ansätze since 16 Dec, still in config with a price
+        assert config.setting(name).kind == "ansatz" and name in config.PRICES, name
     root = os.path.dirname(os.path.abspath(config.__file__))
     files = [os.path.join(d, f) for d, _, fs in os.walk(root) if "/tests" not in d for f in fs if f.endswith(".py")]
     flagged = [f for f in files if "PUT IN" in open(f).read() and f != config.__file__

@@ -1,7 +1,7 @@
 """Ansätze (16 Dec): a step in code that reaches a target but was chosen, not forced (physics' word: an assumed form
 that works, to be derived). Not a put-in (a number with its price) and not a result: a string to pull. Each is a config
 Setting of kind 'ansatz', in the same ledger as the put-ins:
-its value is the step's choice, used_by where it is in the code, reaches the target it turns green, to_find what would
+its value is the step's choice, used_by where it is in the code, reaches the targets it turns green, to_find what would
 pull it (force it from the structure)."""
 from __future__ import annotations
 
@@ -47,13 +47,18 @@ def test_every_ansatz_reaches_its_target() -> None:
     """An ansatz is a step that reaches a target: the target test exists and carries no expected-failure mark (a step
     that reaches nothing is a lead, not an ansatz)."""
     for t in ansatze():
-        _, node = _test_function(t.reaches)
-        assert not any("expected_failure" in ast.unparse(d) for d in node.decorator_list), (t.name, t.reaches)
+        for target in t.reaches:
+            _, node = _test_function(target)
+            assert not any("expected_failure" in ast.unparse(d) for d in node.decorator_list), (t.name, target)
 
 
 def test_the_gravity_full_turn_is_an_ansatz() -> None:
-    """Run 2760: gravity's coupling reaches CODATA with one more full turn of the proton's screening, chosen."""
+    """Run 2760: gravity's coupling reaches CODATA with one more full turn of the proton's screening, chosen; run 2761:
+    the same step, unchanged, carries the Hubble constant from 1920 to Planck's."""
     assert "gravity_full_turn" in {t.name for t in ansatze()}
+    assert config.SETTINGS["gravity_full_turn"].reaches == (
+        "test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
+        "test_target_the_hubble_constant_from_the_package_is_plancks")
 
 
 def main() -> int:

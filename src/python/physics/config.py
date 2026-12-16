@@ -56,12 +56,12 @@ class Setting:
     used_by: tuple[str, ...]
     to_find: str = ""
     found_by: str = ""
-    reaches: str = ""   # an ansatz's target test: the target its chosen step reaches
+    reaches: tuple[str, ...] = ()   # an ansatz's target tests: the targets its chosen step reaches
 
 
 _VALID_KINDS = ("given", "put in", "interpretation", "numerics", "borrowed", "found", "ansatz")
 # An ansatz (16 Dec): a step in code that reaches a target but was chosen, not forced (a lead that made it into code).
-# Not a result; its value is the step's choice, `reaches` the target it turns green, `to_find` what would pull it.
+# Not a result; its value is the step's choice, `reaches` the targets it turns green, `to_find` what would pull it.
 
 
 def _codata(quantity: str) -> float:
@@ -1359,10 +1359,13 @@ def _make_defaults() -> dict[str, Setting]:
                     "1/alpha(0) -> 1/alpha(0) - 2/3; chosen with 1 + 2 alpha/3 as a guide",
             kind="ansatz",
             used_by=("modem.translation.screening.gravitational_coupling_read_by_the_proton",),
-            reaches="test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
+            reaches=("test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
+                     "test_target_the_hubble_constant_from_the_package_is_plancks"),     # the second: run 2761
             to_find="why the proton reads gravity one full turn further along the projection than the charge, with "
                     "unit charge: the full turn from the modem's projection itself; G cannot yet tell the resummed "
-                    "form (+0.38 sigma) from the first order (-0.68 sigma)",
+                    "form (+0.38 sigma) from the first order (-0.68 sigma); the Hubble constant (run 2761, -0.01 "
+                    "sigma) is not an independent second hit, since 1920 was read from Planck's H0 with CODATA's "
+                    "alpha_G",
         ),
     ]
     for e in entries:
@@ -1373,7 +1376,8 @@ def _make_defaults() -> dict[str, Setting]:
         if e.kind == "found":
             assert bool(e.found_by.strip()), f"found entry {e.name!r} must set found_by"
         if e.kind == "ansatz":
-            assert e.reaches.strip() and e.to_find.strip(), f"ansatz {e.name!r} must set reaches and to_find"
+            assert isinstance(e.reaches, tuple) and all(r.strip() for r in e.reaches) and e.reaches \
+                and e.to_find.strip(), f"ansatz {e.name!r} must set reaches (a tuple of target tests) and to_find"
     return {e.name: e for e in entries}
 
 

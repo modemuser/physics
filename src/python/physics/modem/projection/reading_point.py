@@ -34,16 +34,105 @@ from physics.math.alphabet import u_from_shares
 from physics.modem.modulation import tick_laws
 
 
-def charge_length_squared(charge: Callable[[Any], Fraction | int]) -> Fraction:
-    """|h|^2 in E8's form of the Cartan direction h of a charge linear on the roots, <h, a> = charge(a): with q the
-    charge on the simple roots, h = C^-1 q and |h|^2 = q C^-1 q (C the Cartan matrix); linearity checked on all 240"""
+def _cartan_direction(charge: Callable[[Any], Fraction | int]) -> tuple[Fraction, ...]:
+    """Cartan direction h in simple-root coordinates with <h, a> = charge(a) on all 240 roots: h = C^-1 q."""
     from physics.math import e8, kind as particles                                  # read when called: the import stays light
     q = [Fraction(charge(particles.particle(e8.Root(row)))) for row in e8.I8.tolist()]
     off = [r for r in e8.ROOTS if Fraction(charge(particles.particle(r))) != sum(x * c for x, c in zip(q, r))]
     if off:
         raise ValueError(f"the charge is not linear on the roots ({len(off)} off)")
     inv = e8.exact_inverse(e8.CARTAN.tolist())
-    return sum((q[i] * inv[i][j] * q[j] for i in range(len(q)) for j in range(len(q))), Fraction(0))
+    return tuple(sum((inv[i][j] * q[j] for j in range(len(q))), Fraction(0)) for i in range(len(q)))
+
+
+def _cartan_form(u: Sequence[Fraction], v: Sequence[Fraction]) -> Fraction:
+    """E8's Cartan form <u, v> = u^T C v on vectors in simple-root coordinates (exact)."""
+    from physics.math import e8
+    C = e8.CARTAN
+    return sum((u[i] * int(C[i][j]) * v[j] for i in range(len(u)) for j in range(len(v))), Fraction(0))
+
+
+def charge_length_squared(charge: Callable[[Any], Fraction | int]) -> Fraction:
+    """|h|^2 in E8's form of the Cartan direction h of a charge linear on the roots, <h, a> = charge(a): with q the
+    charge on the simple roots, h = C^-1 q and |h|^2 = q C^-1 q (C the Cartan matrix); linearity checked on all 240"""
+    h = _cartan_direction(charge)
+    return _cartan_form(h, h)
+
+
+@functools.lru_cache(maxsize=1)
+def w3_photon_z_shares() -> tuple[Fraction, Fraction]:
+    """Squared projection shares of W3 (h_T3) on the orthogonal pair (A = h_Q, Z = h_T3 - omega h_Q) in E8's form:
+    (3/8, 5/8) at omega = sin^2 theta_W at full symmetry."""
+    h_t3 = _cartan_direction(lambda p: p.T3)
+    h_y = _cartan_direction(lambda p: p.Y)
+    assert _cartan_form(h_t3, h_y) == 0
+    h_q = tuple(a + b for a, b in zip(h_t3, h_y))
+    omega = unified_weak_angle()
+    h_z = tuple(a - omega * b for a, b in zip(h_t3, h_q))
+    assert _cartan_form(h_q, h_z) == 0
+    t3_2 = _cartan_form(h_t3, h_t3)
+    share_a = _cartan_form(h_t3, h_q) ** 2 / (t3_2 * _cartan_form(h_q, h_q))
+    share_z = _cartan_form(h_t3, h_z) ** 2 / (t3_2 * _cartan_form(h_z, h_z))
+    return share_a, share_z
+
+
+@functools.lru_cache(maxsize=1)
+def root_charge_trace_shares() -> dict[str, Fraction]:
+    """Trace ratios Tr G^2 / Tr Q^2 over all 240 roots for G in (T3, Y, Z = T3 - omega Q)."""
+    from physics.math import kind as particles
+    ps = particles.all_particles()
+    omega = unified_weak_angle()
+    tr_q = sum((p.charge ** 2 for p in ps), Fraction(0))
+    tr_t3 = sum((p.T3 ** 2 for p in ps), Fraction(0))
+    tr_y = sum((p.Y ** 2 for p in ps), Fraction(0))
+    tr_z = sum(((p.T3 - omega * p.charge) ** 2 for p in ps), Fraction(0))
+    assert sum(((p.T3 - omega * p.charge) * p.charge for p in ps), Fraction(0)) == 0
+    return {"T3/Q": tr_t3 / tr_q, "Y/Q": tr_y / tr_q, "Z/Q": tr_z / tr_q}
+
+
+def reading_point_counts() -> dict[str, Any]:
+    """Exact E8, family, and tick counts at the reading point u = 2 omega - 1."""
+    from physics.math import counts, e8
+    from physics.modem.demodulation import two_pairs
+    from physics.modem.translation import unification
+    u = reading_point()
+    alpha, omega = reading_shares()
+    inv_em = 1 / tick_laws.fine_structure(u)
+    return {
+        "interval": 1 - u * u,
+        "family_weyl_roots": len(unification.family(1)),
+        "inverse_alpha_em": int(inv_em) if inv_em.denominator == 1 else inv_em,
+        "alpha_w_alpha_omega": tick_laws.weak_coupling() * alpha * omega,
+        "year_shares": (int(counts.YEAR * alpha), int(counts.YEAR * omega)),
+        "root_shares": (int(counts.ROOT_COUNT * alpha), int(counts.ROOT_COUNT * omega)),
+        "day_omega": counts.DAY * omega,
+        "roots_with_tick_omega": sum(1 for r in e8.ROOTS if two_pairs.tick_shares(r)[1] == omega),
+        "roots_with_side_omega": sum(1 for r in e8.ROOTS if two_pairs.side_shares(r)[1] == omega),
+        "roots_with_side_alpha": sum(1 for r in e8.ROOTS if two_pairs.side_shares(r)[0] == alpha),
+    }
+
+
+def rational_power_of_two_points() -> list[tuple[int, Fraction]]:
+    """All (k, u) with u rational in (-1, 0] and 1/alpha_em(u) = YEAR/(1 - u^2) = 2^k.
+    Factoring YEAR = 2^a * odd_y makes 1 - u^2 = odd_y / 2^(k - a), so k - a = 2 j must be even and
+    (2^j)^2 - y^2 = odd_y: every solution comes from a factorisation odd_y = d1 * d2."""
+    year = tick_laws.year()
+    a, odd_y = 0, year
+    while odd_y % 2 == 0:
+        a += 1
+        odd_y //= 2
+    out: list[tuple[int, Fraction]] = []
+    for d1 in range(1, math.isqrt(odd_y) + 1):
+        if odd_y % d1:
+            continue
+        d2 = odd_y // d1
+        if (d1 + d2) % 2:
+            continue
+        x, y = (d1 + d2) // 2, (d2 - d1) // 2
+        if x > 0 and (x & (x - 1)) == 0:
+            j = x.bit_length() - 1
+            out.append((a + 2 * j, Fraction(-y, x)))
+    return sorted(out)
 
 
 @functools.lru_cache(maxsize=1)

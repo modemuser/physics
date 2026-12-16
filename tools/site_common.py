@@ -1642,14 +1642,11 @@ SITE_SECTIONS = (
         ("proofs", sw("nav.proofs"), "proofs.html"),
         ("progress", sw("nav.progress"), "progress.html"),
     )),
-    ("tools", sw("nav.tools"), "holodeck/index.html", (
-        ("holodeck", sw("nav.holodeck"), "holodeck/index.html"),
+    ("tools", sw("nav.tools"), "sheets/index.html", (
+        ("tables", sw("nav.tables"), "sheets/index.html"),
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
-        ("tables", sw("nav.tables"), "sheets/index.html"),
-        ("one-page-table", sw("nav.one_page_table"), "sheets/cheatsheet-big.html"),
-        ("by-subject", sw("nav.by_subject"), "sheets/cheatsheet.html"),
-        ("machine-view", sw("nav.machine_view"), "sheets/cheatsheet-unskewed.html"),
+        ("visuals", sw("nav.visuals"), "visuals/index.html"),
     )),
     ("status", sw("nav.status"), "status/index.html", (
         ("status-index", "Overview", "status/index.html"),
@@ -1679,7 +1676,7 @@ CITED_ADDRESSES: tuple[tuple[str, str], ...] = (
 # Which menu item a page belongs to, by its address in site/ (first match wins).
 _SECTION_RULES = (
     ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "tools"), ("status/", "status"),
-    ("holodeck/", "tools"), ("hypercube/", "tools"), ("sims/", "tools"),
+    ("visuals/", "tools"), ("hypercube/", "tools"), ("sims/", "tools"),
     ("paper/", "read"), ("s/", "read"), ("book/", "read"),
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),

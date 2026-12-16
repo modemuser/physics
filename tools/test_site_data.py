@@ -45,14 +45,11 @@ def check_sheets(site_dir: str) -> None:
     pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
     assert "class='breadcrumb'" in pdg_html
-    # Every table in the Tools section (Tables, One-page table, By subject, Machine view) has both HTML and PDF
+    # The three sheets (One-page table, By subject, Machine view) are item pages under Tables (16 Dec): not in the
+    # Tools bar, each reached from the Tables page, each with both HTML and PDF
     tools_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["tools"]
-    menu_sheet_hrefs = [
-        href.removeprefix("sheets/")
-        for _k, _, href in tools_sec
-        if href.startswith("sheets/") and href != "sheets/index.html"
-    ]
-    assert set(menu_sheet_hrefs) == {"cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"}, menu_sheet_hrefs
+    assert not [h for _k, _, h in tools_sec if h.startswith("sheets/") and h != "sheets/index.html"], tools_sec
+    menu_sheet_hrefs = ["cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"]
     for html_name in menu_sheet_hrefs:
         assert os.path.isfile(os.path.join(site_dir, "sheets", html_name)), html_name
         pdf_name = html_name.replace(".html", ".pdf")
@@ -501,10 +498,8 @@ def check_nav(site_dir: str) -> None:
     sec_pages = {s[0]: [lab for _, lab, _ in s[3]] for s in SITE_SECTIONS}
     assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions", "Answers"], sec_pages["read"]
     assert sec_pages["method"] == ["Method", "Proofs", "Progress"], sec_pages["method"]
-    assert sec_pages["tools"] == [
-        "Holodeck", "Hypercube", "Feynman diagrams", "Tables",
-        "One-page table", "By subject", "Machine view",
-    ], sec_pages["tools"]
+    # 16 Dec: Tables first, then the hypercube, Feynman diagrams and Visuals; the holodeck is parked
+    assert sec_pages["tools"] == ["Tables", "Hypercube", "Feynman diagrams", "Visuals"], sec_pages["tools"]
     assert "Two stars" not in sec_pages["tools"] and "Atom" not in sec_pages["tools"], sec_pages["tools"]
     assert sec_pages["status"] == [
         "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
@@ -557,15 +552,9 @@ def check_nav(site_dir: str) -> None:
     assert m_toc, "claims/index.html missing compact .claims-jump group list"
     jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(jump_links) <= 6, jump_links
-    # Every built Tools section page carries the exact 7-item Tools second bar in order
-    expected_tools_labels = [
-        "Holodeck", "Hypercube", "Feynman diagrams", "Tables",
-        "One-page table", "By subject", "Machine view",
-    ]
-    for rel in (
-        "holodeck/index.html", "hypercube/index.html", "feynman.html", "sheets/index.html",
-        "sheets/cheatsheet-big.html", "sheets/cheatsheet.html", "sheets/cheatsheet-unskewed.html",
-    ):
+    # Every built Tools section page carries the exact Tools second bar in order (the holodeck is parked, 16 Dec)
+    expected_tools_labels = ["Tables", "Hypercube", "Feynman diagrams", "Visuals"]
+    for rel in ("sheets/index.html", "hypercube/index.html", "feynman.html", "visuals/index.html"):
         tpage = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         m_sub = re.search(r"<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>(.*?)</p>", tpage, re.S)
         assert m_sub, f"{rel}: missing Tools .subbar/.subnav"
@@ -575,8 +564,7 @@ def check_nav(site_dir: str) -> None:
     # Every section page puts the section line in a .subbar right after </header>, before the page title
     for rel in (
         "note.html", "book.html", "method.html", "progress.html", "proofs.html",
-        "feynman.html", "sheets/index.html", "sheets/cheatsheet-big.html",
-        "sheets/cheatsheet.html", "sheets/cheatsheet-unskewed.html", "holodeck/index.html", "hypercube/index.html",
+        "feynman.html", "sheets/index.html", "visuals/index.html", "hypercube/index.html",
         "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
         "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
     ):
@@ -598,7 +586,7 @@ def check_nav(site_dir: str) -> None:
     with tempfile.TemporaryDirectory() as td:
         for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
                     "method.html", "feynman.html", "how-it-was-made.html", "progress.html",
-                    "proofs.html", "proofs-old.html", "holodeck/index.html", "sheets/index.html",
+                    "proofs.html", "proofs-old.html", "visuals/index.html", "sheets/index.html",
                     "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
                     "hypercube/index.html", "sheets/pdg.html", "sheets/nist.html",
                     "status/index.html", "status/pdg.html", "status/nist.html", "status/iaea.html",

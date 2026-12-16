@@ -1,0 +1,786 @@
+<!-- route: 2 | kind: structure | server: true -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The hop on the screen</title>
+  <link rel="stylesheet" href="../lib/deck.css">
+  <style>
+    .engine-stage-box {
+      padding: 12px;
+      min-height: 0;
+    }
+    .engine-grid {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr) 296px;
+      gap: 12px;
+      align-items: stretch;
+      min-width: 0;
+    }
+    .engine-grid.panels-hidden {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .engine-grid.panels-hidden .engine-scenes,
+    .engine-grid.panels-hidden .engine-what {
+      display: none;
+    }
+    .engine-scenes,
+    .engine-what {
+      padding: 10px 12px;
+      max-height: min(64vh, 560px);
+      overflow-y: auto;
+      min-width: 0;
+    }
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .scene-list button {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      border-radius: 8px;
+      padding: 6px 8px;
+      min-height: 34px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .scene-list button b {
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 14px;
+    }
+    .scene-list button small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .scene-list button.on {
+      border-color: var(--a);
+      background: rgba(110, 195, 255, 0.14);
+    }
+    .engine-canvas-wrap {
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      background: #07090b;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      height: min(64vh, 560px);
+      min-height: 360px;
+      min-width: 0;
+    }
+    .engine-canvas-wrap.drag {
+      cursor: grabbing;
+    }
+    .engine-canvas-wrap canvas {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-origin: 0 0;
+      image-rendering: pixelated;
+      max-width: none;
+    }
+    .offline-banner {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(12, 14, 19, 0.88);
+      border: 1px solid var(--line);
+      color: #e9e7e0;
+      font-size: 13px;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+    .what-title {
+      font-size: 15px;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .what-text {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .what-formula {
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .what-key {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .what-key span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 0 4px 0 6px;
+      vertical-align: -1px;
+      border-radius: 2px;
+    }
+    .what-key span:first-child {
+      margin-left: 0;
+    }
+    .what-info {
+      margin: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .deck-controls select {
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      min-height: 34px;
+      cursor: pointer;
+    }
+    .help-table, .num-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 8px 0 12px;
+    }
+    .help-table th, .help-table td,
+    .num-table th, .num-table td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .num-table th:not(:first-child),
+    .num-table td:not(:first-child) {
+      text-align: right;
+    }
+    kbd {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--text);
+    }
+    @media (max-width: 1099px) {
+      .engine-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .engine-canvas-wrap {
+        grid-column: 1 / -1;
+        height: 410px;
+      }
+      .engine-scenes,
+      .engine-what {
+        max-height: 340px;
+      }
+    }
+    @media (max-width: 680px) {
+      .engine-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+<main class="deck-main">
+  <section class="deck-stage" aria-label="The hop on the screen">
+    <div class="deck-stage-box engine-stage-box">
+      <div class="engine-grid" id="engine-grid">
+        <aside class="deck-card engine-scenes" id="scenes" aria-label="Scene list">
+          <div class="scene-list" id="list"></div>
+        </aside>
+        <div class="engine-canvas-wrap" id="stage">
+          <canvas id="cv" width="512" height="512" aria-label="The screen"></canvas>
+          <div id="offline-banner" class="offline-banner" hidden></div>
+        </div>
+        <aside class="deck-card engine-what" id="what" aria-label="Scene details">
+          <h2 class="what-title" id="title"></h2>
+          <p class="what-text" id="text"></p>
+          <pre class="what-formula deck-mono" id="formula"></pre>
+          <div class="what-key" id="key"></div>
+          <pre class="what-info deck-mono" id="info"></pre>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="deck-meta">
+    <div class="deck-head">
+      <h1 class="deck-title">The hop on the screen</h1>
+      <span class="deck-readout">tick <span id="deck-tick">0</span> · day <span id="deck-day-readout">0 / 30</span></span>
+    </div>
+    <p class="deck-caption">Every chronon hops by its bit; over sixty ticks the roots part into five classes that drift at five speeds.</p>
+    <div class="deck-controls" role="group" aria-label="Engine controls">
+      <button id="deck-play" aria-pressed="true">Pause</button>
+      <button id="deck-prev" aria-label="Step back">−1</button>
+      <button id="deck-next" aria-label="Step forward">+1</button>
+      <button id="deck-day" aria-label="Step thirty ticks">+30</button>
+      <button id="deck-reset">Reset</button>
+      <select id="res" aria-label="Resolution">
+        <option value="tick">tick</option>
+        <option value="period">60</option>
+        <option value="field">field</option>
+      </select>
+      <button id="nminus" aria-label="Fewer steps per frame">[</button>
+      <span class="deck-mono">×<b id="nlab">4</b></span>
+      <button id="nplus" aria-label="More steps per frame">]</button>
+      <select id="L" aria-label="Screen side">
+        <option>128</option>
+        <option>256</option>
+        <option>512</option>
+        <option>1024</option>
+        <option>2048</option>
+        <option>4096</option>
+      </select>
+      <button id="viewb">2D</button>
+      <button id="fitb">Fit</button>
+      <button id="q" aria-label="Shortcuts">?</button>
+    </div>
+    <div class="deck-status">
+      <span><strong>Exact:</strong> 240 roots, five σ classes (−2..+2), period 60 [CRY-1057, CRY-1657].</span>
+      <span><strong>Computed:</strong> the hop and its drift [CRY-1812].</span>
+      <span><strong>Put in:</strong> layouts, mirror, meetings.</span>
+    </div>
+    <nav class="deck-nav" aria-label="Scene navigation"><!--visuals-nav--></nav>
+  </section>
+
+  <details class="deck-numbers" id="help-fold">
+    <summary>Shortcuts &amp; numbers</summary>
+    <div class="deck-numbers-body">
+      <table class="help-table">
+        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+          <tr><td><kbd>→</kbd> <kbd>←</kbd> · <kbd>Shift</kbd>+<kbd>→</kbd></td><td>Step forward / back · +30 ticks (1 day)</td></tr>
+          <tr><td><kbd>1</kbd>…<kbd>9</kbd></td><td>Load scenes 1–9</td></tr>
+          <tr><td><kbd>R</kbd> · <kbd>T</kbd></td><td>Reset scene · cycle resolution (tick, 60, field)</td></tr>
+          <tr><td><kbd>]</kbd> <kbd>[</kbd> · <kbd>+</kbd> <kbd>−</kbd></td><td>More / fewer steps a frame · bigger / smaller screen</td></tr>
+          <tr><td><kbd>V</kbd> · <kbd>C</kbd></td><td>Cycle view (2D, history, 3D lift, plot) · colour by class / lattice time</td></tr>
+          <tr><td><kbd>A</kbd> <kbd>D</kbd> · <kbd>W</kbd> <kbd>S</kbd></td><td>Turn / tilt 3D lift view</td></tr>
+          <tr><td><kbd>B</kbd> <kbd>N</kbd> · <kbd>F</kbd> / wheel / drag</td><td>Brighter / dimmer · fit · zoom &amp; pan</td></tr>
+          <tr><td><kbd>X</kbd> <kbd>Z</kbd> <kbd>M</kbd> <kbd>G</kbd></td><td>Scene options (meeting rule, pair, beam/target class, sweep)</td></tr>
+          <tr><td><kbd>H</kbd> · <kbd>?</kbd></td><td>Hide / show side panels · toggle this fold</td></tr>
+        </tbody>
+      </table>
+      <table class="num-table deck-mono" id="class-table"></table>
+    </div>
+  </details>
+</main>
+
+<script src="../lib/deck.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const cv = $("cv"), ctx = cv.getContext("2d"), screenStage = $("stage");
+  const WID = Math.random().toString(36).slice(2);
+  const VIEWNAME = { screen: "2D", lift: "3D", history: "history", plot: "plot" };
+  const OFFLINE_MSG = "";
+  const isFile = location.protocol === "file:";
+  const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let SCENES = [];
+  let DATA = null;
+  let extra = "";
+  let cur = 0, playing = !still, busy = false, queue = null, offline = true;
+  let n = 1, view = "screen", colour = "sigma", az = 0.6, el = 1.0, gain = 1;
+  let zoom = 1, ox = 0, oy = 0;
+  let offTick = 0, offAcc = 0, offLast = 0, offRaf = 0;
+  let drag = null, down = null;
+
+  function syncPlayBtn() {
+    const btn = $("deck-play");
+    btn.textContent = playing ? "Pause" : "Play";
+    btn.setAttribute("aria-pressed", String(playing));
+  }
+
+  function setTickReadout(t) {
+    if (t >= 0) {
+      Deck.setTickDisplay(t, 30);
+    } else {
+      const tEl = $("deck-tick");
+      const dEl = $("deck-day-readout");
+      if (tEl) tEl.textContent = String(t);
+      if (dEl) dEl.textContent = (((t % 30) + 30) % 30) + " / 30";
+    }
+  }
+
+  function fit() {
+    const sw = screenStage.clientWidth || 560;
+    const sh = screenStage.clientHeight || 480;
+    const s = Math.min(sw / cv.width, sh / cv.height) * 0.94;
+    zoom = s;
+    ox = -cv.width * s / 2;
+    oy = -cv.height * s / 2;
+    place();
+  }
+
+  function place() {
+    cv.style.transform = "translate(" + ox + "px, " + oy + "px) scale(" + zoom + ")";
+  }
+
+  function cloneScene(raw) {
+    return Object.assign({}, raw, { p: Object.assign({}, raw.p) });
+  }
+
+  function drawOffline(tick) {
+    if (!DATA) return;
+    const sz = 512;
+    if (cv.width !== sz || cv.height !== sz) {
+      cv.width = sz;
+      cv.height = sz;
+      fit();
+    }
+    ctx.fillStyle = "#07090b";
+    ctx.fillRect(0, 0, sz, sz);
+
+    const sc = SCENES[cur];
+    const isLoop = sc && sc.p && sc.p.layout === "i";
+    const isIII = sc && sc.p && sc.p.layout === "iii";
+    const L = isLoop ? 32 : 128;
+    const scale = sz / L;
+    const per = Math.floor(tick / 60);
+    const rem = ((tick % 60) + 60) % 60;
+    const cx0 = sz / 2, cy0 = sz / 2;
+
+    // Subtle coordinate grid
+    ctx.strokeStyle = "rgba(255,255,255,0.06)";
+    ctx.lineWidth = 1;
+    const stepPx = (L / 4) * scale;
+    ctx.beginPath();
+    for (let g = 0; g <= sz; g += stepPx) {
+      ctx.moveTo(g, 0); ctx.lineTo(g, sz);
+      ctx.moveTo(0, g); ctx.lineTo(sz, g);
+    }
+    ctx.stroke();
+
+    // Diagonal reference axis
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.beginPath();
+    if (isIII) {
+      ctx.moveTo(0, 0); ctx.lineTo(sz, sz);
+    } else {
+      ctx.moveTo(0, sz); ctx.lineTo(sz, 0);
+    }
+    ctx.stroke();
+
+    const wrap = (v, m) => ((v % m) + m) % m;
+
+    // Draw each of the 5 sigma classes using verified D60 and 60-tick paths from engine.py
+    DATA.classes.forEach(cls => {
+      const col = "rgb(" + cls.color.join(",") + ")";
+      const basePt = isLoop ? cls.path60_i[rem] : cls.path60_ii[rem];
+      let dx = isLoop ? basePt[0] : (per * cls.drift_60_ii[0] + basePt[0]);
+      let dy = isLoop ? basePt[1] : (per * cls.drift_60_ii[1] + basePt[1]);
+      if (isIII) dy = -dy;
+
+      const px = wrap(L / 2 + dx, L) * scale;
+      const py = wrap(L / 2 - dy, L) * scale;
+
+      // Trail over the last 24 ticks
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      let prevX = null, prevY = null;
+      for (let k = Math.max(0, tick - 24); k <= tick; k++) {
+        const kp = Math.floor(k / 60), kr = ((k % 60) + 60) % 60;
+        const bp = isLoop ? cls.path60_i[kr] : cls.path60_ii[kr];
+        let tx = isLoop ? bp[0] : (kp * cls.drift_60_ii[0] + bp[0]);
+        let ty = isLoop ? bp[1] : (kp * cls.drift_60_ii[1] + bp[1]);
+        if (isIII) ty = -ty;
+        const sx = wrap(L / 2 + tx, L) * scale;
+        const sy = wrap(L / 2 - ty, L) * scale;
+        if (prevX === null || Math.abs(sx - prevX) > sz * 0.4 || Math.abs(sy - prevY) > sz * 0.4) {
+          ctx.moveTo(sx, sy);
+        } else {
+          ctx.lineTo(sx, sy);
+        }
+        prevX = sx; prevY = sy;
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Disc sized by root count (1, 56, 126, 56, 1)
+      const rad = Math.max(5, Math.sqrt(cls.count) * (isLoop ? 1.8 : 2.6));
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.arc(px, py, rad * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#e9e7e0";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Class label
+      ctx.fillStyle = "#e9e7e0";
+      ctx.font = "600 13px ui-monospace, Menlo, Consolas, monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const sLbl = (cls.sigma > 0 ? "+" : "") + cls.sigma;
+      ctx.fillText("σ=" + sLbl + " (" + cls.count + ")", Math.min(sz - 96, px + rad + 6), py);
+    });
+
+    // Origin marker
+    ctx.strokeStyle = "rgba(233,231,224,0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx0 - 6, cy0); ctx.lineTo(cx0 + 6, cy0);
+    ctx.moveTo(cx0, cy0 - 6); ctx.lineTo(cx0, cy0 + 6);
+    ctx.stroke();
+
+    setTickReadout(tick);
+    const scName = sc ? sc.name : "Five discs";
+    $("info").textContent =
+      "(" + scName + ")\n" +
+      "240 roots · period 60 · 23 rings\n" +
+      (isLoop
+        ? "layout (i): D₆₀ = 0, max excursion " + DATA.max_excursion_i + " px\n"
+        : "diagonal drift: −15σ px per 60 ticks\n") +
+      "σ counts: −2(1), −1(56), 0(126), +1(56), +2(1)";
+  }
+
+  function enterOffline() {
+    offline = true;
+    const ban = $("offline-banner");
+    ban.textContent = OFFLINE_MSG;
+    ban.hidden = true;
+    drawOffline(offTick);
+    if (playing && !offRaf) {
+      offLast = 0;
+      offRaf = requestAnimationFrame(offlineLoop);
+    }
+  }
+
+  function offlineLoop(ts) {
+    offRaf = 0;
+    if (!offline) return;
+    const dt = offLast ? Math.max(0, Math.min(0.1, (ts - offLast) / 1000)) : 0.016;
+    offLast = ts;
+    if (playing) {
+      offAcc += dt * Math.max(4, n * 3);
+      if (offAcc >= 1) {
+        const k = Math.floor(offAcc);
+        offAcc -= k;
+        offTick += k;
+        drawOffline(offTick);
+      }
+      offRaf = requestAnimationFrame(offlineLoop);
+    }
+  }
+
+  function stepOffline(delta) {
+    offTick = Math.max(0, offTick + delta);
+    drawOffline(offTick);
+  }
+
+  function resetOffline() {
+    offTick = 0;
+    offAcc = 0;
+    drawOffline(0);
+  }
+
+  function url(steps, reset) {
+    const p = new URLSearchParams({ w: WID, n: steps, res: $("res").value, view, colour, az, el, gain, size: 720 });
+    if (reset) {
+      const s = SCENES[cur].p;
+      p.set("op", "reset");
+      p.set("n", 0);
+      for (const k in s) p.set(k, s[k]);
+      const L = +$("L").value;
+      p.set("L", L);
+      if (s.count) p.set("count", Math.round(s.count * (L / s.L) ** 2));
+    }
+    const u = "/frame?" + p + extra;
+    extra = "";
+    return u;
+  }
+
+  async function frame(steps, reset) {
+    if (offline) {
+      if (reset) resetOffline();
+      else if (steps) stepOffline(steps);
+      else drawOffline(offTick);
+      return;
+    }
+    if (busy) {
+      queue = [steps, reset || (queue && queue[1])];
+      return;
+    }
+    busy = true;
+    let ok = false;
+    try {
+      const r = await Promise.reject(new Error("static"));
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const info = JSON.parse(r.headers.get("X-Info"));
+      const buf = new Uint8ClampedArray(await r.arrayBuffer());
+      const resized = cv.width !== info.w || cv.height !== info.h;
+      if (resized) {
+        cv.width = info.w;
+        cv.height = info.h;
+      }
+      ctx.putImageData(new ImageData(buf, info.w, info.h), 0, 0);
+      if (resized || reset) fit();
+      setTickReadout(info.t);
+      $("info").textContent =
+        (info.L ? info.L + " × " + info.L + " = " + info.L.toLocaleString() + " pixels\n" : "") +
+        "kept: " + info.keeps + "\n" + info.line2 + "\n" + info.ms + " ms a frame" +
+        (info.view === "history" ? "\n\nhistory: across, the place along the drift diagonal; up, the tick; a white dot where a pair turned. One definite history, not a sum over histories; every vertex has two lines in and two out." : "") +
+        (info.table ? "\n\n" + info.table : "");
+      ok = true;
+    } catch (_) {
+      queue = null;
+      enterOffline();
+    } finally {
+      busy = false;
+      if (ok) {
+        if (queue) {
+          const next = queue;
+          queue = null;
+          frame(next[0], next[1]);
+        } else if (playing) {
+          requestAnimationFrame(() => frame(n, false));
+        }
+      }
+    }
+  }
+
+  function load(i) {
+    cur = i;
+    const s = SCENES[i];
+    [...$("list").children].forEach((b, k) => b.classList.toggle("on", k === i));
+    $("title").textContent = s.name;
+    $("text").textContent = s.text;
+    $("formula").textContent = s.formula;
+    $("key").innerHTML = s.key;
+    $("L").value = String(s.p.L);
+    $("res").value = s.res;
+    n = s.n;
+    $("nlab").textContent = n;
+    view = s.view || (s.p.rule === "mirror" || view === "history" ? "screen" : view);
+    $("viewb").textContent = VIEWNAME[view];
+    return frame(0, true);
+  }
+
+  function toggle() {
+    playing = !playing;
+    syncPlayBtn();
+    if (playing) {
+      if (offline) {
+        if (!offRaf) {
+          offLast = performance.now();
+          offRaf = requestAnimationFrame(offlineLoop);
+        }
+      } else {
+        frame(n, false);
+      }
+    }
+  }
+
+  function setN(v) {
+    n = Math.max(1, Math.min(600, v));
+    $("nlab").textContent = n;
+  }
+
+  function cycle(sel, d) {
+    sel.selectedIndex = (sel.selectedIndex + d + sel.options.length) % sel.options.length;
+  }
+
+  function toggleView() {
+    const s = SCENES[cur].p;
+    if (s.rule === "mirror") return;
+    const order = SCENES[cur].views ? SCENES[cur].views : (s.meet || s.track) ? ["screen", "history", "lift"] : ["screen", "lift"];
+    view = order[(order.indexOf(view) + 1) % order.length];
+    $("viewb").textContent = VIEWNAME[view];
+    frame(0, false);
+  }
+
+  function populateNumbersTable() {
+    if (!DATA) return;
+    const tbl = $("class-table");
+    const rows = DATA.classes.map(c => {
+      const s = (c.sigma > 0 ? "+" : "") + c.sigma;
+      const d = "(" + c.drift_60_ii[0] + ", " + c.drift_60_ii[1] + ")";
+      return "<tr><td>σ = " + s + "</td><td>" + c.count + "</td><td>" + d + "</td><td>" + (Math.abs(c.speed_diag)) + " px/tick</td></tr>";
+    }).join("");
+    tbl.innerHTML =
+      "<thead><tr><th>Class</th><th>Roots</th><th>D₆₀ (ii)</th><th>Speed</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody>";
+  }
+
+  $("nplus").onclick = () => setN(n < 4 ? n + 1 : Math.round(n * 1.5));
+  $("nminus").onclick = () => setN(n <= 4 ? n - 1 : Math.round(n / 1.5));
+  $("viewb").onclick = toggleView;
+  $("L").onchange = () => frame(0, true);
+  $("fitb").onclick = fit;
+  $("q").onclick = () => {
+    const hf = $("help-fold");
+    hf.open = !hf.open;
+    if (hf.open) hf.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  Deck.bindControls({
+    onPlay: toggle,
+    onStep: dir => {
+      playing = false;
+      syncPlayBtn();
+      frame(dir * n, false);
+    },
+    onDay: () => {
+      playing = false;
+      syncPlayBtn();
+      if (offline) {
+        stepOffline(30);
+      } else {
+        const resVal = $("res").value;
+        const steps = resVal === "tick" ? 30 : 1;
+        frame(steps, false);
+      }
+    },
+    onReset: () => frame(0, true)
+  });
+
+  addEventListener("keydown", e => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === " " || k === "ArrowRight" || k === "ArrowLeft" || k === "r" || k === "R") return;
+    if (k >= "1" && k <= "9") load(+k - 1);
+    else if (k === "t" || k === "T") cycle($("res"), 1);
+    else if (k === "]") setN(n < 4 ? n + 1 : Math.round(n * 1.5));
+    else if (k === "[") setN(n <= 4 ? n - 1 : Math.round(n / 1.5));
+    else if (k === "+" || k === "=") { cycle($("L"), 1); frame(0, true); }
+    else if (k === "-" || k === "_") { cycle($("L"), -1); frame(0, true); }
+    else if (k === "v" || k === "V") toggleView();
+    else if (k === "c" || k === "C") { colour = colour === "sigma" ? "time" : "sigma"; frame(0, false); }
+    else if (k === "a" || k === "A") { az -= 0.08; frame(0, false); }
+    else if (k === "d" || k === "D") { az += 0.08; frame(0, false); }
+    else if (k === "w" || k === "W") { el = Math.max(0, el - 0.06); frame(0, false); }
+    else if (k === "s" || k === "S") { el = Math.min(1.57, el + 0.06); frame(0, false); }
+    else if (k === "b" || k === "B") { gain = Math.min(3, gain * 1.2); frame(0, false); }
+    else if (k === "n" || k === "N") { gain = Math.max(0.2, gain / 1.2); frame(0, false); }
+    else if (k === "0" || k === "f" || k === "F") fit();
+    else if (SCENES[cur] && SCENES[cur].keys && SCENES[cur].keys[k.toLowerCase()]) {
+      const pair = SCENES[cur].keys[k.toLowerCase()], name = pair[0], vals = pair[1], p = SCENES[cur].p;
+      p[name] = vals[(vals.findIndex(v => String(v) === String(p[name])) + 1) % vals.length];
+      frame(0, true);
+    } else if (SCENES[cur] && SCENES[cur].p.scene === "beam" && (k === "g" || k === "G")) {
+      extra = "&sweep=1";
+      frame(0, false);
+    } else if (cur === 7 && (k === "x" || k === "X")) {
+      SCENES[7].p.meet = { light: "pass", pass: "fuse", fuse: "light" }[SCENES[7].p.meet];
+      frame(0, true);
+    } else if (cur === 8 && (k === "x" || k === "X")) {
+      SCENES[8].p.scene = SCENES[8].p.scene === "collide" ? "crossing" : "collide";
+      frame(0, true);
+    } else if (k === "h" || k === "H") {
+      $("engine-grid").classList.toggle("panels-hidden");
+      fit();
+    } else if (k === "?" || k === "/") {
+      $("help-fold").open = !$("help-fold").open;
+    } else if (k === "Escape") {
+      $("help-fold").open = false;
+    } else {
+      return;
+    }
+    e.preventDefault();
+  });
+
+  screenStage.addEventListener("wheel", e => {
+    e.preventDefault();
+    const rect = screenStage.getBoundingClientRect();
+    const f = Math.exp(-e.deltaY * 0.0015);
+    const cx = e.clientX - (rect.left + rect.width / 2);
+    const cy = e.clientY - (rect.top + rect.height / 2);
+    const z = Math.max(0.05, Math.min(64, zoom * f));
+    ox = cx - (cx - ox) * z / zoom;
+    oy = cy - (cy - oy) * z / zoom;
+    zoom = z;
+    place();
+  }, { passive: false });
+
+  screenStage.addEventListener("pointerdown", e => {
+    down = [e.clientX, e.clientY];
+    drag = [e.clientX - ox, e.clientY - oy];
+    screenStage.classList.add("drag");
+    screenStage.setPointerCapture(e.pointerId);
+  });
+
+  screenStage.addEventListener("pointermove", e => {
+    if (drag) {
+      ox = e.clientX - drag[0];
+      oy = e.clientY - drag[1];
+      place();
+    }
+  });
+
+  screenStage.addEventListener("pointerup", e => {
+    drag = null;
+    screenStage.classList.remove("drag");
+    if (SCENES[cur] && SCENES[cur].click && down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 4) {
+      const r = cv.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width;
+      const fy = (e.clientY - r.top) / r.height;
+      if (fx >= 0 && fx < 1 && fy >= 0 && fy < 1) {
+        extra = "&click=" + fx.toFixed(4) + "," + fy.toFixed(4);
+        frame(0, false);
+      }
+    }
+  });
+
+  addEventListener("resize", fit);
+
+  Deck.loadData().then(d => {
+    DATA = d;
+    SCENES = d.scenes.map(cloneScene);
+    const list = $("list");
+    SCENES.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.innerHTML = "<b>" + (i < 9 ? i + 1 : "·") + "</b><span>" + s.name + "<small>" + s.sub + "</small></span>";
+      b.onclick = () => load(i);
+      list.appendChild(b);
+    });
+    populateNumbersTable();
+    syncPlayBtn();
+    load(0);
+    if (offline) {
+      enterOffline();
+    }
+  });
+})();
+</script>
+</body>
+</html>

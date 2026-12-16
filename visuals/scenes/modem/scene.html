@@ -1,0 +1,957 @@
+<!-- route: 4 | kind: structure -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The modem</title>
+<link rel="stylesheet" href="../lib/deck.css">
+<style>
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.88fr) minmax(0,1.65fr);gap:14px;align-items:start}
+@media (max-width:1100px){.three{grid-template-columns:minmax(0,1fr)}}
+.panel-h{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.a{color:var(--a)} .w{color:var(--w)} .free{color:var(--free);font-weight:600}
+.c2{color:var(--tone2)} .c3{color:var(--tone3)} .c5{color:var(--tone5)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:8px 0}
+.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.cell.e{border-color:var(--a);color:var(--a)}
+.cell.q{background:var(--w);border-color:var(--w);color:#111;font-weight:700}
+.cell.now{box-shadow:0 0 0 2px var(--text)}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:4px;margin:6px 0 8px}
+.cls button{display:grid;grid-template-columns:12px 1fr auto;gap:6px;align-items:center;text-align:left;border-radius:8px;padding:3px 8px;min-height:30px;font-size:13px}
+.cls b{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cls span:last-child{color:var(--muted);white-space:nowrap}
+.rootrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:6px}
+.rootrow button{min-height:30px;padding:2px 10px}
+#rootInfo{overflow-wrap:anywhere;font-size:13px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:18px;margin:6px 0}
+.eq{font-size:16px;text-align:center;margin:10px 0 6px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.eq em{font-style:italic}
+.split{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px}
+.split div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#111;overflow:hidden;white-space:nowrap;min-width:0}
+.split .sa{background:var(--a)} .split .sw{background:var(--w)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.row2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+.grow{flex:1 1 200px;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.grow input{flex:1}
+canvas.drag{cursor:grab;touch-action:pan-y}
+.coilrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.coilrow canvas{flex:0 0 144px;width:144px}
+.coilctl{flex:1;min-width:150px;display:flex;flex-direction:column;gap:8px}
+.coilctl label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.coilctl input{flex:1;min-width:0}
+.track{position:relative;height:8px;border-radius:4px;background:var(--line);margin:14px 0 4px}
+.track .mk{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--text);border-radius:2px}
+.track .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.track .fill{position:absolute;top:0;bottom:0;left:0;background:var(--w);border-radius:4px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);position:relative}
+dl.nums{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 10px}
+dl.nums dt,dl.nums dd{margin:0;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+dl.nums dt{color:var(--muted)}
+dl.nums dd{text-align:right;overflow-wrap:anywhere}
+.pair{display:flex;flex-wrap:wrap;justify-content:space-around;gap:6px;margin-top:8px}
+.pair svg{width:144px;height:144px}
+.fivebox{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0 0;display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+@media (max-width:460px){.fivebox{grid-template-columns:1fr}}
+.fivebox svg{width:150px;height:130px;margin:0 auto}
+.fivebox p{margin:0 0 6px;font-size:13px}
+.under{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;margin-top:10px}
+#dial{width:96px;height:96px}
+.atbtns{display:flex;flex-wrap:wrap;gap:5px}
+.atbtns button{font-size:13px;padding:3px 9px;min-height:30px}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 0}
+svg text{fill:var(--muted);font:13px system-ui,sans-serif}
+.ok{color:var(--ok);font-weight:700} .bad{color:var(--bad);font-weight:700}
+.num-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.num-table th,.num-table td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
+.num-table th:first-child,.num-table td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main class="deck-main">
+
+  <section class="deck-stage" aria-label="Interactive modem figure">
+    <div class="three">
+      <section class="deck-card" aria-label="Counted side">
+        <h2 class="panel-h">Counted</h2>
+        <div class="cls" id="cls"></div>
+        <div class="rootrow"><button id="prev" aria-label="Previous root">◀</button><button id="next" aria-label="Next root">▶</button><span id="rootInfo" class="deck-mono"></span></div>
+        <div class="strip" id="strip" aria-label="Thirty ticks"></div>
+        <canvas id="all" aria-label="All 240 roots"></canvas>
+        <div class="counts deck-mono"><span class="a">E=<span id="cE"></span></span><span class="w">Q=<span id="cQ"></span></span><span id="cB" class="sub" style="margin:0;align-self:center"></span></div>
+        <div class="eq"><span class="a">α</span>+<span class="w">ω</span>=1</div>
+        <div class="split" id="split"><div class="sa" id="sa"></div><div class="sw" id="sw"></div></div>
+        <div class="row deck-mono"><span class="a" id="tA"></span><span class="w" id="tW"></span></div>
+        <div class="fivebox" id="fivebox" hidden>
+          <svg id="ring" viewBox="0 0 150 130" role="img" aria-label="Ring of five places"></svg>
+          <div><p id="fiveTxt"></p></div>
+        </div>
+      </section>
+
+      <section class="deck-card" aria-label="Modem at E9">
+        <h2 class="panel-h">Modem</h2>
+        <canvas id="waves" class="drag" aria-label="Four-wave coil over thirty ticks"></canvas>
+        <div class="coilrow">
+          <canvas id="rings" aria-label="Carriers of period 2, 3, and 5"></canvas>
+          <div class="coilctl">
+            <button id="wOpp" aria-pressed="false">Opposite</button>
+            <label><span>Pull</span><input id="wPull" type="range" min="0" max="1000" value="0" aria-label="Pull coil straight"></label>
+            <div class="sub" id="waveLegend" style="margin:0"><span class="c2">2</span>/<span class="c3">3</span>/<span class="c5">5</span></div>
+          </div>
+        </div>
+        <p class="sub" id="capW"></p>
+        <div class="track"><div class="mid"></div><div class="mk" id="uMk"></div></div>
+        <div class="ends"><span>−1</span><span>0</span><span>+1</span></div>
+        <div class="eq">u = <span class="w">ω</span>−<span class="a">α</span> = sin<em>θ</em> = tanh<em>φ</em></div>
+        <dl class="nums deck-mono" id="nums"></dl>
+        <div class="pair">
+          <svg id="stepsvg" viewBox="0 0 150 150" role="img" aria-label="Step one tick and u across"></svg>
+          <svg id="quarter" viewBox="0 0 150 150" role="img" aria-label="Half angle lambda"></svg>
+        </div>
+      </section>
+
+      <section class="deck-card" aria-label="Measured side">
+        <h2 class="panel-h">Measured</h2>
+        <div class="row2" role="tablist" aria-label="Measured view">
+          <span class="seg"><button id="tabMap" role="tab" aria-selected="true">Map</button><button id="tabSt" role="tab" aria-selected="false">Space-time</button><button id="tabAt" role="tab" aria-selected="false">Atom</button></span>
+        </div>
+        <div id="viewMap">
+          <div class="row2">
+            <label class="grow"><span>Sphere</span><input id="morph" type="range" min="0" max="1000" value="0" aria-label="Sphere to chart"><span>Chart</span></label>
+            <button id="unroll">Unroll</button>
+          </div>
+          <canvas id="map" class="drag" aria-label="Sphere and Mercator chart"></canvas>
+          <p class="sub" id="capMap"></p>
+        </div>
+        <div id="viewSt" hidden>
+          <div class="row2">
+            <span class="seg" role="group" aria-label="Three space directions"><button id="fold" aria-pressed="true">z folded</button><button id="drop" aria-pressed="false">z dropped</button></span>
+          </div>
+          <canvas id="cone" class="drag" aria-label="E12 light cone"></canvas>
+          <dl class="nums deck-mono" id="stNums"></dl>
+        </div>
+        <div id="viewAt" hidden>
+          <div class="row2"><span class="atbtns" id="atA"></span></div>
+          <div class="row2"><span class="atbtns" id="atB"></span></div>
+          <div class="row2"><button id="atPlay" aria-pressed="true">Pause</button><span class="sub deck-mono" id="atClock" style="margin:0"></span></div>
+          <canvas id="atom" class="drag" aria-label="Bohr-radius-4 atom"></canvas>
+          <dl class="nums deck-mono" id="atNums"></dl>
+        </div>
+        <div class="under">
+          <canvas id="dial" width="96" height="96" aria-label="Clock dial"></canvas>
+          <div>
+            <div class="eq" style="text-align:left;margin:0">N = <span class="deck-mono" id="tN"></span></div>
+          </div>
+          <div class="deck-mono" style="font-size:14px;text-align:center">ψ²=<span id="tP"></span></div>
+          <div>
+            <div class="track" style="margin:6px 0 4px"><div class="fill" id="pFill"></div><div class="mk" style="left:25%;background:var(--muted);width:1px"></div></div>
+            <div class="ends"><span>0</span><span style="position:absolute;left:25%;transform:translateX(-50%)">1</span><span>4</span></div>
+            <div class="eq" style="text-align:left;margin:6px 0 0">Nψ² = <span class="deck-mono" id="tI"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="deck-card" style="margin-top:14px" aria-label="Gravity field">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
+        <h2 class="panel-h" style="margin:0">Field</h2>
+        <span class="sub deck-mono" style="margin:0">u=M/2ρ, N²=1−2M/R</span>
+      </div>
+      <canvas id="field" aria-label="Clocks and rulers at 12 radii"></canvas>
+    </section>
+  </section>
+
+  <section class="deck-meta">
+    <div class="deck-head">
+      <h1 class="deck-title">The modem: four waves and projection</h1>
+      <span class="deck-readout">tick <span id="deck-tick">1</span>, day <span id="deck-day-readout">1/30</span></span>
+    </div>
+    <p class="deck-caption">Thirty bits become four waves and project via u = ω−α onto sphere, chart, cone, and field.</p>
+    <div class="deck-controls" role="group" aria-label="Playback and mode">
+      <button id="deck-play" aria-pressed="true">Pause</button>
+      <button id="deck-prev" aria-label="Step back one tick">−1</button>
+      <button id="deck-next" aria-label="Step forward one tick">+1</button>
+      <button id="deck-day" aria-label="Step forward one day">+30</button>
+      <button id="deck-reset">Reset</button>
+      <label>Speed <input id="deck-speed" type="range" min="1" max="30" value="5" aria-label="Ticks per second"></label>
+      <span class="seg" role="group" aria-label="Mode">
+        <button id="mRoot" aria-pressed="true">Root</button>
+        <button id="mAll" aria-pressed="false">All</button>
+        <button id="mFree" aria-pressed="false">Free</button>
+      </span>
+      <button id="five" aria-pressed="false">5χ</button>
+      <label class="grow"><span>u</span><input id="uSlider" type="range" min="-1000" max="1000" value="0" aria-label="Free point u"></label>
+    </div>
+    <div class="deck-status">
+      <span><strong>Exact:</strong> CRY-1649, CRY-1583, CRY-1584, CRY-1346, CRY-1437</span>
+      <span><strong>Computed:</strong> CRY-1512, CRY-1569, CRY-1624</span>
+      <span><strong>Reading:</strong> labels, gravity CRY-188</span>
+    </div>
+    <nav class="deck-nav" aria-label="Scene navigation"><!--visuals-nav--></nav>
+  </section>
+
+  <details class="deck-numbers">
+    <summary>Numbers</summary>
+    <div class="deck-numbers-body">
+      <div id="checkLine" class="sub" style="margin:0 0 10px"></div>
+      <table class="num-table deck-mono" id="classTable"></table>
+    </div>
+  </details>
+
+</main>
+
+<script src="../lib/deck.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const DAY = 30;
+  const KINDS = [
+    { c: "qQ", name: "Q", sym: "Q", col: "#2fa87a", meet: "meets 1 of 5" },
+    { c: "dD", name: "dᶜ", sym: "dᶜ", col: "#1fa3b8", meet: "meets 2 of 5" },
+    { c: "lL", name: "L", sym: "L", col: "#c9a227", meet: "meets 3 of 5" },
+    { c: "uU", name: "uᶜ", sym: "uᶜ", col: "#4c7dff", meet: "meets 4 of 5" },
+    { c: "x",  name: "X", sym: "X", col: "#ff8a3d", meet: "meets all 5" },
+    { c: "eE", name: "eᶜ", sym: "eᶜ", col: "#e667af", meet: "is one of the 5 (or opposite)" },
+    { c: "n",  name: "νᶜ", sym: "νᶜ", col: "#8f95a3", meet: "mover (+1, −1 among the 5)" },
+    { c: "g",  name: "g", sym: "g", col: "#a56eff", meet: "meets 0 of 5" },
+    { c: "w",  name: "W", sym: "W", col: "#e5484d", meet: "meets 0 of 5" }
+  ];
+
+  const COLN = { "1": "singlet", "3": "3", "3b": "3̄", "8": "8" };
+  const PN = ["1", "2", "3", "4", "X"];
+  const PM = 1.25;
+  const S32 = Math.sqrt(3) / 2;
+  const TMAX = 21.5;
+
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; };
+  const frac = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q); p /= g; q /= g; return (q === 1 ? "" + p : p + "/" + q).replace("-", "−"); };
+  const num = (x, d = 4) => Number.isFinite(x) ? x.toFixed(d).replace("-", "−") : (x > 0 ? "+∞" : "−∞");
+  const sg = v => ("" + v).replace("-", "−");
+  const deg = x => num(x * 180 / Math.PI, 2) + "°";
+  const vec = a => "(" + a.map(sg).join(", ") + ")";
+  const wrap = L => { L = (L + Math.PI) % (2 * Math.PI); if (L < 0) L += 2 * Math.PI; return L - Math.PI; };
+
+  function modemCalc(u) {
+    const om = (1 + u) / 2, al = 1 - om;
+    const th = Math.asin(Math.max(-1, Math.min(1, u)));
+    const ph = Math.abs(u) >= 1 ? (u > 0 ? Infinity : -Infinity) : Math.atanh(u);
+    const lam = Math.atan2(Math.sqrt(om), Math.sqrt(al));
+    const N = om === 0 ? null : al / om;
+    return { u, al, om, th, ph, lam, N, psi2: (1 + u) * (1 + u), iv: 1 - u * u };
+  }
+
+  function decodeAtom(ATOM) {
+    const b = s => {
+      const t = atob(s), a = new Int8Array(t.length);
+      for (let i = 0; i < t.length; i++) a[i] = (t.charCodeAt(i) << 24) >> 24;
+      return a;
+    };
+    ATOM.xyz = b(ATOM.sites);
+    ATOM.states.forEach(x => {
+      const q = b(x.amp);
+      x.v = new Float32Array(q.length);
+      for (let i = 0; i < q.length; i++) x.v[i] = q[i] / 127 * x.scale;
+    });
+  }
+
+  function waveHelpers(w) {
+    const M = [
+      { w: Math.PI, A: w.a2, B: 0, amp: Math.abs(w.a2), ring: 2 },
+      { w: 2 * Math.PI / 3, A: w.m3[0], B: w.m3[1], amp: w.m3[2], ring: 3 },
+      { w: 2 * Math.PI / 5, A: w.m51[0], B: w.m51[1], amp: w.m51[2], ring: 5 },
+      { w: 4 * Math.PI / 5, A: w.m52[0], B: w.m52[1], amp: w.m52[2], ring: 5 }
+    ];
+    const re = (t, rs) => M.reduce((s, m) => s + (rs && !rs.includes(m.ring) ? 0 : m.A * Math.cos(m.w * t) + m.B * Math.sin(m.w * t)), 0);
+    const im = (t, rs) => M.reduce((s, m) => s + (rs && !rs.includes(m.ring) ? 0 : m.A * Math.sin(m.w * t) - m.B * Math.cos(m.w * t)), 0);
+    return { f: w.f, v: w.v, a2: w.a2, a3: w.m3[2], a51: w.m51[2], a52: w.m52[2], r: w.r, res: w.res, M, re, im };
+  }
+
+  Deck.loadData().then(D => {
+    decodeAtom(D.atom);
+    const WAVES = D.waves.map(waveHelpers);
+    const CLS = D.classes.map(c => ({ E: c.E, Q: c.Q, u: c.u, n: c.n }));
+    const clsOf = D.eq.map(e => CLS.findIndex(c => c.E === e[0]));
+    KINDS.forEach(k => { k.m = []; });
+    const kindOf = D.labels.map(l => KINDS.findIndex(k => k.c.includes(l.k)));
+    kindOf.forEach((k, i) => KINDS[k].m.push(i));
+    const ORDERED = [].concat(...KINDS.map(k => k.m));
+    const LON = new Float64Array(240);
+    {
+      const per = CLS.map(() => []);
+      ORDERED.forEach(i => per[clsOf[i]].push(i));
+      per.forEach((m, k) => m.forEach((i, j) => { LON[i] = 2 * Math.PI * (j + 0.5 * (k % 2)) / m.length - Math.PI; }));
+    }
+    const CQ = D.bits.map(g => { const a = [0]; g.forEach(v => a.push(a[a.length - 1] + (v !== 0))); return a; });
+    const CSUM = D.bits.map(g => { const a = [0]; g.forEach(v => a.push(a[a.length - 1] + v)); return a; });
+    const TOTQ = [];
+    for (let t = 0; t <= DAY; t++) TOTQ.push(CQ.reduce((s, a) => s + a[t], 0));
+
+    const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const st = {
+      mode: "root", sel: KINDS[5].m[0], t: 1, play: !still, speed: 5, uFree: 0,
+      rot: 0.5, pitch: 0.42, auto: 0, acc: 0, hold: 0, dial: 0, ref: 0, sweep: 0,
+      s: 0, sDir: 0, tab: "map", five: false, yaw: 0.6, cp: 0.3, fold: true, clk: 0,
+      wYaw: -0.55, wPitch: 0.32, wPull: 0, wOpp: false,
+      atA: 0, atB: -1, atT: 0, atPlay: true, atYaw: 0.6, atPitch: 0.35
+    };
+
+    let COL = Deck.cssVars();
+    try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { COL = Deck.cssVars(); render(); }); } catch (_) {}
+
+    function fit(cv, h) {
+      const dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 300;
+      cv.style.height = h + "px";
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+      }
+      const x = cv.getContext("2d");
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.clearRect(0, 0, w, h);
+      return [x, w];
+    }
+
+    const HITS = { all: [], map: [], cone: [] };
+    function pick(name, px, py, rad) {
+      let best = -1, bd = rad * rad, bz = -1e9;
+      for (const h of HITS[name]) {
+        const d = (h[0] - px) ** 2 + (h[1] - py) ** 2;
+        if (d <= rad * rad && (d < bd - 9 || (d < bd + 9 && h[3] > bz))) { best = h[2]; bd = d; bz = h[3]; }
+      }
+      return best;
+    }
+
+    function now() {
+      if (st.mode === "free") return { u: st.uFree, free: true };
+      if (st.t === 0) return { none: true };
+      if (st.mode === "all") { const B = 240 * st.t, Q = TOTQ[st.t]; return { E: B - Q, Q, B, u: (2 * Q - B) / B }; }
+      const Q = CQ[st.sel][st.t], B = st.t;
+      return { E: B - Q, Q, B, u: (2 * Q - B) / B };
+    }
+    const uRun = i => st.t === 0 ? null : (2 * CQ[i][st.t] - st.t) / st.t;
+    function select(i) { st.sel = i; if (st.mode !== "root") { st.mode = "root"; st.play = false; } if (st.t === 0) st.t = DAY; render(); }
+
+    // Build static UI selectors
+    const clsEl = $("cls");
+    KINDS.forEach(c => {
+      const b = document.createElement("button"), e = D.eq[c.m[0]];
+      b.innerHTML = '<b style="background:' + c.col + '"></b><span>' + c.name + '</span><span class="deck-mono">' + c.m.length + " · (" + e[0] + "," + e[1] + ")</span>";
+      b.onclick = () => select(c.m[0]);
+      clsEl.appendChild(b);
+    });
+    const strip = $("strip");
+    for (let t = 0; t < DAY; t++) {
+      const d = document.createElement("div");
+      d.className = "cell";
+      d.title = "tick " + t;
+      strip.appendChild(d);
+    }
+
+    const NICE = n => n.replace("_x2-y2", " x²−y²").replace("_z2", " z²").replace("_", " ");
+    D.atom.states.forEach((x, i) => {
+      const b = document.createElement("button");
+      b.textContent = NICE(x.name);
+      b.onclick = () => { st.atA = i; if (st.atB === i) st.atB = -1; drawAtom(); };
+      $("atA").appendChild(b);
+    });
+    [{ name: "−" }].concat(D.atom.states).forEach((x, i) => {
+      const b = document.createElement("button");
+      b.textContent = NICE(x.name);
+      b.onclick = () => { st.atB = i - 1; st.atT = 0; drawAtom(); };
+      $("atB").appendChild(b);
+    });
+
+    // Populate Numbers fold
+    $("checkLine").innerHTML = '<span class="ok">✓</span> 240 roots · w³⁰ = I · 23 rings · b = ' + vec(D.b) + " · bits checksum " + D.checksum_bits + " · frames checksum " + D.checksum_frames;
+    $("classTable").innerHTML = "<tr><th>(E, Q)</th><th>roots</th><th>u</th><th>N</th><th>ψ²</th><th>θ</th><th>φ</th></tr>" +
+      D.classes.map(c => "<tr><td>(" + c.E + ", " + c.Q + ")</td><td>" + c.n + "</td><td>" + c.u_frac.replace("-", "−") + "</td><td>" + (c.N_frac === null ? "∞" : c.N_frac) + "</td><td>" + c.psi2_frac + "</td><td>" + deg(c.theta) + "</td><td>" + (c.phi === null ? "∞" : num(c.phi, 3)) + "</td></tr>").join("");
+
+    function renderCounted(n) {
+      const k = kindOf[st.sel];
+      [...clsEl.children].forEach((b, j) => b.setAttribute("aria-pressed", st.mode === "root" && j === k));
+      strip.hidden = st.mode === "all";
+      $("prev").disabled = $("next").disabled = st.mode !== "root";
+      if (st.mode === "root") {
+        const i = st.sel, g = D.bits[i], l = D.labels[i], K = KINDS[k], opp = l.k !== K.c[0];
+        $("rootInfo").innerHTML = '<b style="color:' + K.col + '">' + K.sym + (opp ? "̄" : "") + "</b> " + (K.m.indexOf(i) + 1) + "/" + K.m.length + " · " + vec(D.roots[i]) + "<br>f=" + sg(D.f[i]) + " · q=" + frac(3 * l.t10 + 5 * l.fA, 30) + " · Y=" + frac(l.fA, 6) + " · T₃=" + frac(l.t10, 10) + " · " + COLN[l.col] + " · " + l.place.replace("-", "−").replace(">", "→");
+        [...strip.children].forEach((d, t) => {
+          const v = g[t], on = t < st.t;
+          d.className = "cell" + (on ? (v === 0 ? " e" : " q") : "") + (t === st.t - 1 ? " now" : "");
+          d.textContent = on ? (v === 0 ? "0" : (v > 0 ? "+" : "−") + (Math.abs(v) > 1 ? "2" : "")) : "";
+        });
+      } else if (st.mode === "free") {
+        $("rootInfo").innerHTML = '<span class="free">u = ' + num(st.uFree, 3) + "</span>";
+        [...strip.children].forEach(d => { d.className = "cell"; d.textContent = ""; });
+      } else {
+        $("rootInfo").textContent = "240 roots · t = " + st.t + "/30";
+      }
+      drawAll();
+      $("cE").textContent = n.B ? n.E : "–";
+      $("cQ").textContent = n.B ? n.Q : "–";
+      $("cB").textContent = n.B ? "/ " + n.B : "";
+      renderFive();
+    }
+
+    function drawAll() {
+      const cv = $("all"), per = 20, rows = 12, [x, w] = fit(cv, rows * 17 + 6), dx = w / per;
+      const t = st.t - 1;
+      HITS.all.length = 0;
+      ORDERED.forEach((i, p) => {
+        const c = KINDS[kindOf[i]], cx = (p % per + 0.5) * dx, cy = (Math.floor(p / per) + 0.5) * 17 + 3, r = Math.min(6, dx / 2 - 2);
+        const v = t >= 0 && st.mode !== "free" ? D.bits[i][t] : 0;
+        HITS.all.push([cx, cy, i, 0]);
+        x.beginPath(); x.arc(cx, cy, r, 0, 7); x.lineWidth = 1.5; x.strokeStyle = c.col; x.stroke();
+        if (v !== 0) { x.fillStyle = c.col; x.fill(); if (v < 0) { x.fillStyle = COL.panel; x.fillRect(cx - r + 2, cy - 1, 2 * r - 4, 2); } }
+        if (st.five && D.five.includes(i)) { x.beginPath(); x.arc(cx, cy, r + 2.5, 0, 7); x.strokeStyle = COL.text; x.lineWidth = 1; x.stroke(); }
+        if (st.mode === "root" && i === st.sel) { x.beginPath(); x.arc(cx, cy, r + 2.5, 0, 7); x.strokeStyle = COL.text; x.lineWidth = 2; x.stroke(); }
+      });
+    }
+
+    function renderFive() {
+      $("fivebox").hidden = !st.five;
+      if (!st.five) return;
+      const root = st.mode === "root", p = root ? D.prod[st.sel] : null, cx = 75, cy = 66, R = 46, tok = st.t % 5;
+      let s = "";
+      for (let k = 0; k < 5; k++) {
+        const a = -Math.PI / 2 + k * 2 * Math.PI / 5, b = -Math.PI / 2 + (k + 1) * 2 * Math.PI / 5;
+        const x1 = cx + R * Math.cos(a + 0.38), y1 = cy + R * Math.sin(a + 0.38), x2 = cx + R * Math.cos(b - 0.38), y2 = cy + R * Math.sin(b - 0.38);
+        s += '<path d="M' + x1 + " " + y1 + " A" + R + " " + R + " 0 0 1 " + x2 + " " + y2 + '" fill="none" stroke="' + COL.muted + '"/>' +
+          '<path d="M' + x2 + " " + y2 + " l" + (5 * Math.cos(b - 0.38 - 2.2)) + " " + (5 * Math.sin(b - 0.38 - 2.2)) + " M" + x2 + " " + y2 + " l" + (5 * Math.cos(b - 0.38 - 0.9 + Math.PI)) + " " + (5 * Math.sin(b - 0.38 - 0.9 + Math.PI)) + '" stroke="' + COL.muted + '" fill="none"/>';
+      }
+      for (let k = 0; k < 5; k++) {
+        const a = -Math.PI / 2 + k * 2 * Math.PI / 5, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), v = p ? p[k] : null, met = v !== null && v !== 0;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + (met ? KINDS[5].col : COL.panel) + '" stroke="' + KINDS[5].col + '" stroke-width="' + (k === tok ? 3 : 1.5) + '"/>' +
+          '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" style="fill:' + (met ? "#111" : COL.text) + ';font-weight:600">' + (v === null ? "" : (v > 0 ? "+" : "") + sg(v)) + "</text>" +
+          '<text x="' + (cx + (R + 21) * Math.cos(a)) + '" y="' + (cy + (R + 21) * Math.sin(a) + 4) + '" text-anchor="middle">χ' + PN[k] + "</text>";
+      }
+      $("ring").innerHTML = s;
+      const K = KINDS[kindOf[st.sel]];
+      $("fiveTxt").innerHTML = root ? '<span class="deck-mono">' + vec(p) + "</span> · f = −Σ = " + sg(D.f[st.sel]) + " · " + K.meet : "Pick a root";
+    }
+
+    function renderModem(n) {
+      const q = $("quarter"), sv = $("stepsvg");
+      if (n.none) {
+        $("sa").style.flex = "1"; $("sw").style.flex = "1"; $("sa").textContent = $("sw").textContent = "";
+        $("tA").textContent = "α = –"; $("tW").textContent = "ω = –"; $("uMk").style.display = "none";
+        $("nums").innerHTML = "<dt>t = 0</dt><dd>–</dd>"; q.innerHTML = ""; sv.innerHTML = "";
+        return null;
+      }
+      const h = modemCalc(n.u), exa = !!n.B;
+      $("sa").style.flex = h.al + " 1 0"; $("sw").style.flex = h.om + " 1 0";
+      $("sa").textContent = h.al > 0.08 ? "α" : ""; $("sw").textContent = h.om > 0.08 ? "ω" : "";
+      $("tA").textContent = "α = " + (exa ? frac(n.E, n.B) : num(h.al, 3));
+      $("tW").textContent = "ω = " + (exa ? frac(n.Q, n.B) : num(h.om, 3));
+      $("uMk").style.display = ""; $("uMk").style.left = (50 + 50 * h.u) + "%";
+      $("uMk").style.background = n.free ? COL.free : COL.text;
+      const rows = [
+        ["u = ω − α", (exa ? frac(n.Q - n.E, n.B) + " = " : "") + num(h.u)],
+        ["θ", deg(h.th)],
+        ["φ", num(h.ph)],
+        ["λ", deg(h.lam)],
+        ["(√α, √ω)", "(" + num(Math.sqrt(h.al), 3) + ", " + num(Math.sqrt(h.om), 3) + ")"],
+        ["cos θ · cosh φ", Number.isFinite(h.ph) ? num(Math.cos(h.th) * Math.cosh(h.ph)) : "0 · ∞"]
+      ];
+      $("nums").innerHTML = rows.map(r => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join("");
+      const pc = n.free ? COL.free : COL.text;
+      {
+        const R = 108, ox = 24, oy = 130, px = ox + R * Math.cos(h.lam), py = oy - R * Math.sin(h.lam), la = h.lam, ar = 30;
+        q.innerHTML = '<path d="M' + ox + " " + (oy - R) + " A" + R + " " + R + " 0 0 1 " + (ox + R) + " " + oy + '" fill="none" stroke="' + COL.muted + '"/>' +
+          '<path d="M' + ox + " " + (oy - R - 6) + "V" + oy + "H" + (ox + R + 6) + '" fill="none" stroke="' + COL.line + '"/>' +
+          '<path d="M' + (ox + ar) + " " + oy + " A" + ar + " " + ar + " 0 0 0 " + (ox + ar * Math.cos(la)) + " " + (oy - ar * Math.sin(la)) + '" fill="none" stroke="' + COL.text + '"/>' +
+          '<line x1="' + ox + '" y1="' + oy + '" x2="' + px + '" y2="' + py + '" stroke="' + COL.text + '"/>' +
+          '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + oy + '" stroke="' + COL.w + '" stroke-width="3"/>' +
+          '<line x1="' + ox + '" y1="' + py + '" x2="' + px + '" y2="' + py + '" stroke="' + COL.a + '" stroke-width="3"/>' +
+          '<circle cx="' + px + '" cy="' + py + '" r="5" fill="' + pc + '"/>' +
+          '<text x="' + (ox + ar + 6) + '" y="' + (oy - 8) + '">λ</text><text x="' + (ox + R - 28) + '" y="' + (oy + 15) + '">√α</text><text x="2" y="' + (oy - R + 6) + '">√ω</text>';
+      }
+      {
+        const ox = 75, oy = 128, L = 102, ex2 = ox + L * h.u, ey = oy - L, mx = ox + L * h.om, my = oy - L * h.om;
+        sv.innerHTML = '<path d="M' + ox + " " + oy + "L" + (ox - L / 1.6) + " " + (oy - L / 1.6) + "M" + ox + " " + oy + "L" + (ox + L / 1.6) + " " + (oy - L / 1.6) + '" stroke="' + COL.line + '" stroke-dasharray="3 3" fill="none"/>' +
+          '<line x1="' + ox + '" y1="' + oy + '" x2="' + ox + '" y2="' + (oy - L - 8) + '" stroke="' + COL.line + '"/>' +
+          '<line x1="' + (ox - L / 1.6) + '" y1="' + ey + '" x2="' + (ox + L / 1.6) + '" y2="' + ey + '" stroke="' + COL.line + '"/>' +
+          '<line x1="' + ox + '" y1="' + oy + '" x2="' + mx + '" y2="' + my + '" stroke="' + COL.w + '" stroke-width="3"/>' +
+          '<line x1="' + mx + '" y1="' + my + '" x2="' + ex2 + '" y2="' + ey + '" stroke="' + COL.a + '" stroke-width="3"/>' +
+          '<line x1="' + ox + '" y1="' + oy + '" x2="' + ex2 + '" y2="' + ey + '" stroke="' + pc + '" stroke-width="1.5"/>' +
+          '<circle cx="' + ex2 + '" cy="' + ey + '" r="4.5" fill="' + pc + '"/>' +
+          '<text x="' + (ox + 4) + '" y="14">1</text><text x="' + Math.max(4, Math.min(126, ex2 - 5)) + '" y="' + (ey - 8) + '" style="fill:' + COL.text + '">u</text>' +
+          '<text x="12" y="146">(1, u)</text>';
+      }
+      return h;
+    }
+
+    function drawWaves() {
+      const cv = $("waves"), rg = $("rings"), cap = $("capW"), row = cv.nextElementSibling;
+      if (st.mode !== "root") {
+        cv.style.display = "none"; row.style.display = "none";
+        cap.textContent = "Pick a root";
+        return;
+      }
+      cv.style.display = "block"; row.style.display = "flex";
+      const H = Math.max(185, Math.min(270, (cv.clientWidth || 320) * 0.62)), [x, w] = fit(cv, H);
+      const W4 = WAVES[st.sel], g = D.bits[st.sel], s = 1 - st.wPull;
+      const cy = Math.cos(st.wYaw), sy = Math.sin(st.wYaw), cp = Math.cos(st.wPitch), sp = Math.sin(st.wPitch), sc = Math.min(w / 35, H / 7), K = 1.15, ZW = 3.2;
+      const P = (t, y, z) => { const X = t - 14.5, zz = z * K, yy = y * K, x1 = X * cy + zz * sy, z1 = -X * sy + zz * cy, y1 = yy * cp - z1 * sp; return [w / 2 + x1 * sc, H / 2 - y1 * sc]; };
+      const path = (fn, col, lw, al, dash) => {
+        x.globalAlpha = al; x.strokeStyle = col; x.lineWidth = lw; x.setLineDash(dash || []);
+        x.beginPath();
+        for (let i = 0; i <= 290; i++) { const p = fn(i / 10); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
+        x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+      };
+      x.strokeStyle = COL.grid; x.lineWidth = 1; x.beginPath();
+      for (const v of [-2, -1, 0, 1, 2]) { const a = P(0, v, -ZW), b = P(29, v, -ZW); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); }
+      for (let t = 0; t < 30; t += 5) { const a = P(t, -2, -ZW), b = P(t, 2, -ZW); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); }
+      x.stroke();
+      const strand = (sign, col) => {
+        path(t => P(t, sign * (W4.v + s * W4.re(t)), -ZW), Deck.TONE.steady, 1.2, 0.9);
+        g.forEach((v, t) => {
+          const p = P(t, sign * v, -ZW), done = t < st.t;
+          x.beginPath(); x.arc(p[0], p[1], 3.3, 0, 7);
+          x.globalAlpha = sign > 0 ? 1 : 0.55;
+          x.fillStyle = done ? (v === 0 ? COL.a : COL.w) : COL.panel;
+          x.fill(); x.lineWidth = 1.3; x.strokeStyle = v === 0 ? COL.a : COL.w; x.stroke(); x.globalAlpha = 1;
+        });
+        path(t => P(t, sign * W4.v, 0), Deck.TONE.steady, 1.4, 0.9, [5, 4]);
+        path(t => P(t, sign * (W4.v + s * W4.re(t)), sign * s * W4.im(t)), col, 2.3, 1);
+        const tt = Math.min(29, Math.max(0, st.t - 1));
+        const p = P(tt, sign * (W4.v + s * W4.re(tt)), sign * s * W4.im(tt)), q = P(tt, sign * (W4.v + s * W4.re(tt)), -ZW);
+        x.strokeStyle = COL.grid; x.lineWidth = 1; x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); x.stroke();
+        x.beginPath(); x.arc(p[0], p[1], 4.5, 0, 7); x.fillStyle = col; x.fill();
+      };
+      strand(1, COL.text);
+      if (st.wOpp) strand(-1, COL.free);
+
+      {
+        const [y, ww] = fit(rg, 144), c = [ww / 2, 72], amp = Math.max(0.3, W4.M.reduce((a, m) => a + m.amp, 0)), k = (Math.min(ww, 144) / 2 - 10) / amp;
+        y.strokeStyle = COL.grid; y.lineWidth = 1; y.beginPath(); y.moveTo(6, c[1]); y.lineTo(ww - 6, c[1]); y.moveTo(c[0], 6); y.lineTo(c[0], 138); y.stroke();
+        const ring = (rs, col, lw) => {
+          y.strokeStyle = col; y.lineWidth = lw; y.beginPath();
+          for (let i = 0; i <= 300; i++) { const t = i / 10, px = c[0] + k * s * W4.im(t, rs), py = c[1] - k * s * W4.re(t, rs); i ? y.lineTo(px, py) : y.moveTo(px, py); }
+          y.stroke();
+        };
+        y.globalAlpha = 0.85;
+        ring([2], Deck.TONE[2], 1.4);
+        ring([3], Deck.TONE[3], 1.4);
+        ring([5], Deck.TONE[5], 1.4);
+        y.globalAlpha = 1;
+        ring(null, COL.text, 1.7);
+        for (let t = 0; t < 30; t++) {
+          y.beginPath(); y.arc(c[0] + k * s * W4.im(t), c[1] - k * s * W4.re(t), t < st.t ? 2.6 : 1.8, 0, 7);
+          y.fillStyle = t < st.t ? COL.text : COL.muted; y.fill();
+        }
+      }
+      $("wOpp").setAttribute("aria-pressed", st.wOpp);
+      const Q = DAY - D.eq[st.sel][0];
+      cap.innerHTML = '<span class="deck-mono">f/30=' + frac(W4.f, 30) + "</span> · a₂=" + num(Math.abs(W4.a2), 3) + " · a₃=" + num(W4.a3, 3) + " · a₅=" + num(W4.a51, 3) + "," + num(W4.a52, 3) + " · v²+r=" + num(W4.v * W4.v + W4.r, 4) + " vs ω=" + frac(Q, DAY);
+    }
+
+    function mp(u, L, s) {
+      const e = 1 - s, cth = Math.sqrt(Math.max(0, 1 - u * u)), ph = Math.abs(u) >= 1 ? (u > 0 ? PM : -PM) : Math.max(-PM, Math.min(PM, Math.atanh(u)));
+      const c = e * cth + s, h = e * u + s * ph;
+      let X, Z;
+      if (e < 1e-4) { X = L; Z = 0; } else { X = Math.sin(L * e) / e; Z = (Math.cos(L * e) - 1) / e + e; }
+      return [c * X, h, c * Z];
+    }
+
+    function line3(x, pts, col, lw, aF, aB) {
+      for (let pass = 0; pass < 2; pass++) {
+        x.beginPath();
+        for (let i = 1; i < pts.length; i++) {
+          if (((pts[i][2] + pts[i - 1][2]) >= 0) === (pass === 1)) { x.moveTo(pts[i - 1][0], pts[i - 1][1]); x.lineTo(pts[i][0], pts[i][1]); }
+        }
+        x.globalAlpha = pass ? aF : aB; x.strokeStyle = col; x.lineWidth = lw; x.stroke();
+      }
+      x.globalAlpha = 1;
+    }
+
+    function drawMap(n, h) {
+      const cv = $("map"), w0 = cv.clientWidth || 560, H = Math.max(250, Math.min(410, Math.round(w0 * 0.6))), [x, w] = fit(cv, H);
+      const s = st.s, e = 1 - s, gut = 64, wp = w - gut, cx = wp / 2, cy = H / 2 - 4, pe = st.pitch * (1 - 0.85 * s), sp = Math.sin(pe), cp = Math.cos(pe);
+      const maxX = e >= 0.5 ? 1 / e : (e < 1e-4 ? Math.PI : Math.sin(Math.PI * e) / e);
+      const K = Math.min((wp / 2 - 8) / maxX, (H / 2 - 20) / ((e + s * PM) * cp + sp * (e + 0.25 * s) + 0.06));
+      const P = p => [cx + K * p[0], cy - K * (p[1] * cp - p[2] * sp), p[1] * sp + p[2] * cp];
+      const back = 0.28 + 0.72 * s;
+      x.font = "12px ui-monospace,Menlo,Consolas,monospace"; x.textBaseline = "middle"; x.lineCap = "round";
+      const par = (u, a, b, nn) => { const pts = []; for (let i = 0; i <= nn; i++) pts.push(P(mp(u, a + (b - a) * i / nn, s))); return pts; };
+      const mer = (L, u0, u1, nn) => { const pts = [], t0 = Math.asin(u0), t1 = Math.asin(u1); for (let i = 0; i <= nn; i++) pts.push(P(mp(Math.sin(t0 + (t1 - t0) * i / nn), L, s))); return pts; };
+      for (let k = -14; k <= 14; k++) { const p = k * 0.25, a = Math.abs(p) > PM ? e * e : 1; if (a < 0.02) continue; line3(x, par(Math.tanh(p), -Math.PI, Math.PI, 72), COL.grid, 1, a, a * back); }
+      for (let m = 0; m < 12; m++) line3(x, mer(wrap(m * Math.PI / 6 + st.rot), -1, 1, 36), COL.grid, 1, 1, back);
+      if (s > 0.02) {
+        for (const L of [-Math.PI, Math.PI]) line3(x, mer(L, -Math.tanh(PM), Math.tanh(PM), 24), COL.muted, 1, s, s);
+        for (const u of [-Math.tanh(PM), Math.tanh(PM)]) line3(x, par(u, -Math.PI, Math.PI, 72), COL.muted, 1, s, s * back);
+      }
+      if (s < 0.02) { x.beginPath(); x.arc(cx, cy, K, 0, 7); x.strokeStyle = COL.muted; x.lineWidth = 1.2; x.stroke(); }
+      const lab = [], Ll = (Math.PI / 2) * e + Math.PI * s;
+      CLS.forEach((c, k) => {
+        const sel = st.mode === "root" && clsOf[st.sel] === k;
+        line3(x, par(c.u, -Math.PI, Math.PI, 96), sel ? COL.text : COL.muted, (sel ? 1.4 : 0.7) + Math.log(c.n) / 3.2, sel ? 1 : 0.8, (sel ? 1 : 0.8) * back);
+        const q = P(mp(c.u, Ll, s)); lab.push({ x: q[0], y: q[1], c, k });
+      });
+      lab.sort((a, b) => a.y - b.y); lab.forEach(l => l.ly = l.y);
+      for (let it = 0; it < 30; it++) for (let i = 1; i < lab.length; i++) { const d = lab[i].ly - lab[i - 1].ly; if (d < 14) { lab[i].ly += (14 - d) / 2; lab[i - 1].ly -= (14 - d) / 2; } }
+      x.textAlign = "right";
+      lab.forEach(l => {
+        const sel = st.mode === "root" && clsOf[st.sel] === l.k;
+        x.strokeStyle = COL.line; x.lineWidth = 1; x.beginPath(); x.moveTo(l.x + 3, l.y); x.lineTo(w - gut + 8, l.ly); x.stroke();
+        x.fillStyle = sel ? COL.text : COL.muted; x.fillText("(" + l.c.E + "," + l.c.Q + ")" + (l.k === 0 && s > 0.6 ? "↑" : ""), w - 2, l.ly);
+      });
+      const moving = st.mode === "all" && st.t > 0, dots = [];
+      HITS.map.length = 0;
+      for (let i = 0; i < 240; i++) {
+        const sel = st.mode === "root" && i === st.sel;
+        let u = CLS[clsOf[i]].u;
+        if (moving || (sel && st.t > 0)) u = uRun(i);
+        const q = P(mp(u, wrap(LON[i] + st.rot), s));
+        dots.push([q[0], q[1], i, q[2], sel]);
+      }
+      dots.sort((a, b) => a[3] - b[3]);
+      for (const d of dots) {
+        const i = d[2], sel = d[4], five = st.five && D.five.includes(i), r = sel ? 5.5 : five ? 4 : 2.5, a = d[3] >= 0 ? 1 : back;
+        x.globalAlpha = sel ? Math.max(a, 0.6) : a; x.fillStyle = KINDS[kindOf[i]].col; x.beginPath(); x.arc(d[0], d[1], r, 0, 7); x.fill();
+        if (sel || five) { x.strokeStyle = COL.text; x.lineWidth = sel ? 2 : 1; x.beginPath(); x.arc(d[0], d[1], r + 2.5, 0, 7); x.stroke(); }
+        if (five) { x.fillStyle = COL.text; x.textAlign = "center"; x.fillText("χ" + PN[D.five.indexOf(i)], d[0], d[1] - 12); }
+        HITS.map.push([d[0], d[1], i, d[3]]);
+      }
+      x.globalAlpha = 1;
+      if (h && st.mode !== "all") {
+        const col = n.free ? COL.free : COL.text, L = n.free ? 0 : wrap(LON[st.sel] + st.rot);
+        line3(x, mer(L, 0, h.u, 24), col, 2.5, 1, 0.5 + 0.5 * s);
+        if (n.free) {
+          const q = P(mp(h.u, 0, s));
+          line3(x, par(h.u, -Math.PI, Math.PI, 96), col, 1, 0.9, 0.9 * back);
+          x.fillStyle = col; x.beginPath(); x.moveTo(q[0], q[1] - 7); x.lineTo(q[0] + 7, q[1]); x.lineTo(q[0], q[1] + 7); x.lineTo(q[0] - 7, q[1]); x.closePath(); x.fill();
+        }
+      }
+      if (h && st.mode === "all") line3(x, par(h.u, -Math.PI, Math.PI, 96), COL.text, 1.5, 1, back);
+      $("capMap").textContent = (h && st.mode !== "all") ? "θ = " + num(h.th, 3) + " · φ = " + num(h.ph, 3) : "";
+    }
+
+    function stPoint(T, X, Y, Z) {
+      let px = X / 2, py = Y / 2;
+      if (st.fold) {
+        const r2 = Math.hypot(X, Y), r3 = Math.hypot(X, Y, Z) / 2;
+        if (r2 === 0) { px = r3; py = 0; } else { px = X / r2 * r3; py = Y / r2 * r3; }
+      }
+      return [px, S32 * T, py];
+    }
+
+    function drawCone() {
+      const cv = $("cone"), w0 = cv.clientWidth || 560, H = Math.max(280, Math.min(430, Math.round(w0 * 0.75))), [x, w] = fit(cv, H);
+      const cx = w / 2, cy = H / 2, sy = Math.sin(st.yaw), cyw = Math.cos(st.yaw), sp = Math.sin(st.cp), cp = Math.cos(st.cp);
+      const K = Math.min((w / 2 - 8) / TMAX, (H / 2 - 14) / (TMAX * (cp + Math.abs(sp))));
+      const P = p => { const X = p[0] * cyw - p[2] * sy, Z = p[0] * sy + p[2] * cyw; return [cx + K * X, cy - K * (p[1] * cp - Z * sp), p[1] * sp + Z * cp]; };
+      x.font = "13px system-ui,sans-serif"; x.textBaseline = "middle"; x.lineCap = "round";
+      for (const sgn of [-1, 1]) {
+        const pts = []; for (let i = 0; i <= 72; i++) { const a = i * Math.PI / 36; pts.push(P([TMAX * Math.cos(a), sgn * TMAX, TMAX * Math.sin(a)])); }
+        x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.fillStyle = COL.cone; x.fill();
+        line3(x, pts, COL.muted, 1, 0.9, 0.45);
+      }
+      for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, c = Math.cos(a), s = Math.sin(a); line3(x, [P([-TMAX * c, -TMAX, -TMAX * s]), P([0, 0, 0]), P([TMAX * c, TMAX, TMAX * s])], COL.grid, 1, 1, 0.6); }
+      const axis = (a, b, t) => { const p = P(a), q = P(b); x.strokeStyle = COL.line; x.lineWidth = 1; x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); x.stroke(); x.fillStyle = COL.muted; x.textAlign = "center"; x.fillText(t, q[0] + (q[0] - p[0]) * 0.04, q[1] + (q[1] - p[1]) * 0.04); };
+      axis([0, -TMAX, 0], [0, TMAX * 1.02, 0], "w"); axis([-TMAX, 0, 0], [TMAX, 0, 0], "x"); axis([0, 0, -TMAX], [0, 0, TMAX], "y");
+      [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].forEach((q, i) => {
+        const p1 = stPoint(1, q[0], q[1], q[2]), m = TMAX / S32 * 0.97, a = P([0, 0, 0]), b = P(p1.map(v => v * m));
+        x.strokeStyle = COL.w; x.lineWidth = 2; x.globalAlpha = 0.9; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+        x.fillStyle = COL.w; x.textAlign = "center"; x.fillText("n" + "₁₂₃₄"[i], b[0], b[1] - 10); x.globalAlpha = 1;
+      });
+      const part = (i, t) => { const f = D.gen[i].map(j => CSUM[j][t]); return [f[0] + f[1] + f[2] + f[3], f[0] + f[1] - f[2] - f[3], f[0] - f[1] + f[2] - f[3], f[0] - f[1] - f[2] + f[3]]; };
+      const dots = [], tt = st.mode === "all" ? st.t : DAY;
+      HITS.cone.length = 0;
+      for (let i = 0; i < 240; i++) { const v = part(i, tt), q = P(stPoint(v[0], v[1], v[2], v[3])); dots.push([q[0], q[1], i, q[2]]); }
+      dots.sort((a, b) => a[3] - b[3]);
+      for (const d of dots) {
+        const i = d[2], five = st.five && D.five.includes(i);
+        x.globalAlpha = st.mode === "all" ? 0.9 : 0.6; x.fillStyle = KINDS[kindOf[i]].col; x.beginPath(); x.arc(d[0], d[1], five ? 4 : 2.6, 0, 7); x.fill();
+        if (D.iv[i] > 0 && tt === DAY) { x.strokeStyle = COL.text; x.lineWidth = 0.8; x.beginPath(); x.arc(d[0], d[1], 4, 0, 7); x.stroke(); }
+        if (five) { x.globalAlpha = 1; x.strokeStyle = COL.text; x.lineWidth = 1; x.beginPath(); x.arc(d[0], d[1], 6.5, 0, 7); x.stroke(); }
+        HITS.cone.push([d[0], d[1], i, d[3]]);
+      }
+      x.globalAlpha = 1;
+      if (st.mode === "root") {
+        const i = st.sel, col = KINDS[kindOf[i]].col, o = P([0, 0, 0]);
+        x.strokeStyle = COL.text; x.lineWidth = 1; x.globalAlpha = 0.7; x.beginPath(); x.moveTo(o[0], o[1]);
+        let q = o;
+        for (let t = 1; t <= st.t; t++) { const v = part(i, t); q = P(stPoint(v[0], v[1], v[2], v[3])); x.lineTo(q[0], q[1]); }
+        x.stroke(); x.globalAlpha = 1;
+        x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(q[0], q[1]); x.stroke();
+        const a = Math.atan2(q[1] - o[1], q[0] - o[0]);
+        if (Math.hypot(q[0] - o[0], q[1] - o[1]) > 6) {
+          x.fillStyle = col; x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(q[0] - 10 * Math.cos(a - 0.4), q[1] - 10 * Math.sin(a - 0.4)); x.lineTo(q[0] - 10 * Math.cos(a + 0.4), q[1] - 10 * Math.sin(a + 0.4)); x.closePath(); x.fill();
+        }
+        x.strokeStyle = COL.text; x.lineWidth = 2; x.beginPath(); x.arc(q[0], q[1], 6, 0, 7); x.stroke();
+      }
+    }
+
+    function renderSt() {
+      const el = $("stNums");
+      if (st.mode !== "root") {
+        el.innerHTML = st.mode === "all" ? "<dt>240 frames</dt><dd>182 time-like · 56 space-like · 2 zero</dd>" : '<dt class="free">u = ' + num(st.uFree, 3) + "</dt><dd>–</dd>";
+        return;
+      }
+      const i = st.sel, f = D.frames[i], T = D.tt[i], q = D.xyz[i], iv = D.iv[i], zero = !f.some(v => v);
+      const kind = zero ? "zero" : iv < 0 ? "time-like" : iv > 0 ? "space-like" : "null";
+      el.innerHTML = [["frame", vec(f)], ["T = Σf", sg(T)], ["(X, Y, Z)", vec(q)], ["⟨v, v⟩", sg(iv) + " (" + kind + ")"]]
+        .map(r => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join("");
+    }
+
+    function drawAtom() {
+      const cv = $("atom"), H = Math.max(240, Math.min(360, (cv.clientWidth || 320) * 0.75)), [x, w] = fit(cv, H);
+      const A = D.atom.states[st.atA], B = st.atB >= 0 && st.atB !== st.atA ? D.atom.states[st.atB] : null, n = D.atom.n, P = D.atom.xyz;
+      const cy = Math.cos(st.atYaw), sy = Math.sin(st.atYaw), cp = Math.cos(st.atPitch), sp = Math.sin(st.atPitch), sc = Math.min(w, H) / 2 / 22;
+      const dE = B ? B.E - A.E : 0, cs = B ? Math.cos(dE * st.atT) : 0;
+      let mx = 0;
+      for (let i = 0; i < n; i++) { const a = A.v[i], b = B ? B.v[i] : 0, m = B ? (Math.abs(a) + Math.abs(b)) ** 2 / 2 : a * a; if (m > mx) mx = m; }
+      const col = [COL.a, COL.w, COL.text];
+      x.strokeStyle = COL.grid; x.lineWidth = 1;
+      for (const L of [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) {
+        for (const sgn of [1, -1]) {
+          const X = sgn * L[0] * 3, Y = sgn * L[1] * 3, Z = sgn * L[2] * 3, x1 = X * cy + Z * sy, z1 = -X * sy + Z * cy, y1 = Y * cp - z1 * sp;
+          x.beginPath(); x.moveTo(w / 2, H / 2); x.lineTo(w / 2 + x1 * sc, H / 2 - y1 * sc); x.stroke();
+        }
+      }
+      let zc = 0, tot = 0;
+      for (let i = 0; i < n; i++) {
+        const a = A.v[i], b = B ? B.v[i] : 0, rho = B ? (a * a + b * b) / 2 + a * b * cs : a * a;
+        const X = P[3 * i], Y = P[3 * i + 1], Z = P[3 * i + 2]; zc += rho * Z; tot += rho;
+        const al = Math.pow(rho / mx, 0.4); if (al < 0.09) continue;
+        const x1 = X * cy + Z * sy, z1 = -X * sy + Z * cy, y1 = Y * cp - z1 * sp;
+        x.globalAlpha = Math.min(1, al * 0.9); x.fillStyle = B ? col[2] : (a >= 0 ? col[1] : col[0]);
+        const r = 1.3 + 2.6 * Math.min(1, al);
+        x.fillRect(w / 2 + x1 * sc - r, H / 2 - y1 * sc - r, 2 * r, 2 * r);
+      }
+      x.globalAlpha = 1; x.beginPath(); x.arc(w / 2, H / 2, 3, 0, 7); x.fillStyle = COL.free; x.fill();
+      const per = B ? 2 * Math.PI / Math.abs(dE) : 0;
+      $("atClock").textContent = B ? "t = " + Math.floor(st.atT) + " · T = " + num(per, 1) : "static";
+      $("atNums").innerHTML = [[NICE(A.name), num(A.e, 4) + " E₀"], ["r", num(A.r, 2) + " links"], ["kept", num(A.kept, 3)]]
+        .concat(B ? [[NICE(B.name), num(B.e, 4) + " E₀"], ["ΔE", num(Math.abs(dE), 5)], ["⟨z⟩", num(zc / (tot || 1), 3)]] : [])
+        .map(r => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join("");
+      [...$("atA").children].forEach((b, i) => b.setAttribute("aria-pressed", i === st.atA));
+      [...$("atB").children].forEach((b, i) => b.setAttribute("aria-pressed", i - 1 === st.atB));
+      $("atPlay").textContent = st.atPlay ? "Pause" : "Play";
+      $("atPlay").setAttribute("aria-pressed", st.atPlay);
+    }
+
+    function renderMeasured(n, h) {
+      if (st.tab === "map") drawMap(n, h);
+      else if (st.tab === "st") { drawCone(); renderSt(); }
+      else drawAtom();
+      if (!h) { $("tN").textContent = $("tP").textContent = $("tI").textContent = "–"; $("pFill").style.width = "0"; return; }
+      const exa = !!n.B;
+      $("tN").textContent = h.N === null ? "∞" : (exa ? frac(n.E, n.Q) + (n.E % n.Q ? " = " + num(h.N, 3) : "") : num(h.N, 3));
+      $("tP").textContent = exa ? frac(4 * n.Q * n.Q, n.B * n.B) : num(h.psi2, 3);
+      $("tI").textContent = exa ? frac(4 * n.E * n.Q, n.B * n.B) : num(h.iv, 3);
+      $("pFill").style.width = (h.psi2 * 25) + "%";
+    }
+
+    function hand(x, c, cy, a, col, lw, len) {
+      x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.moveTo(c, cy); x.lineTo(c + len * Math.sin(a), cy - len * Math.cos(a)); x.stroke();
+    }
+
+    function drawDial(h) {
+      const cv = $("dial"), [x] = fit(cv, 96), c = 48, R = 40;
+      x.strokeStyle = COL.line; x.lineWidth = 2; x.beginPath(); x.arc(c, c, R, 0, 7); x.stroke();
+      x.strokeStyle = COL.muted; x.lineWidth = 1; x.beginPath();
+      for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; x.moveTo(c + (R - 5) * Math.sin(a), c - (R - 5) * Math.cos(a)); x.lineTo(c + R * Math.sin(a), c - R * Math.cos(a)); }
+      x.stroke();
+      hand(x, c, c, st.ref, COL.muted, 1.5, R - 10);
+      if (h && h.N !== null) hand(x, c, c, st.dial, COL.a, 3, R - 6);
+    }
+
+    function drawField() {
+      const cv = $("field"), w0 = cv.clientWidth || 600, nn = Math.max(4, Math.min(D.gravity.length, Math.floor((w0 - 30) / 76))), H = 178, [x, w] = fit(cv, H);
+      const list = nn >= D.gravity.length ? D.gravity : D.gravity.filter((_, i) => i % 2 === 0 || i === D.gravity.length - 1).slice(0, nn);
+      const cw = (w - 30) / list.length, r = Math.min(22, cw / 2 - 8);
+      x.textBaseline = "middle"; x.textAlign = "center";
+      x.fillStyle = COL.muted; x.beginPath(); x.arc(4, 40, 18, -Math.PI / 2, Math.PI / 2); x.fill();
+      x.fillStyle = COL.panel; x.font = "600 12px system-ui,sans-serif"; x.fillText("M", 10, 40);
+      list.forEach((g, k) => {
+        const cx = 30 + (k + 0.5) * cw;
+        x.strokeStyle = COL.line; x.lineWidth = 2; x.beginPath(); x.arc(cx, 40, r, 0, 7); x.stroke();
+        hand(x, cx, 40, st.ref, COL.muted, 1, r - 7);
+        if (g.N > 0) hand(x, cx, 40, st.clk * g.N, COL.a, 2.5, r - 3);
+        else { x.fillStyle = COL.a; x.beginPath(); x.arc(cx, 40, 3, 0, 7); x.fill(); }
+        x.font = "12px ui-monospace,Menlo,Consolas,monospace";
+        x.fillStyle = COL.muted; x.fillText("ρ=" + g.rho_frac, cx, 76);
+        x.fillStyle = COL.a; x.fillText("N=" + g.N_frac, cx, 92);
+        const bw = cw - 12, bx = cx - bw / 2;
+        x.fillStyle = COL.a; x.fillRect(bx, 104, bw * g.alpha, 10);
+        x.fillStyle = COL.w; x.fillRect(bx + bw * g.alpha, 104, bw * g.omega, 10);
+        x.fillStyle = COL.line; x.fillRect(bx, 128, bw, 6);
+        x.fillStyle = COL.w; x.fillRect(bx, 128, bw * g.psi2 / 4, 6);
+        x.fillStyle = COL.muted; x.fillRect(bx + bw / 4, 125, 1, 12);
+        x.fillStyle = COL.w; x.fillText("ψ²=" + g.psi2_frac, cx, 148);
+        x.fillStyle = COL.muted; x.fillText("R=" + g.R_frac, cx, 166);
+      });
+    }
+
+    let lastN = null, lastH = null;
+    function render() {
+      const n = now(); lastN = n;
+      renderCounted(n);
+      drawWaves();
+      lastH = renderModem(n);
+      renderMeasured(n, lastH);
+      drawDial(lastH);
+      drawField();
+      Deck.setTickDisplay(st.t, DAY);
+      $("deck-play").textContent = st.play ? "Pause" : "Play";
+      $("deck-play").setAttribute("aria-pressed", String(st.play));
+      $("mRoot").setAttribute("aria-pressed", st.mode === "root");
+      $("mAll").setAttribute("aria-pressed", st.mode === "all");
+      $("mFree").setAttribute("aria-pressed", st.mode === "free");
+      $("five").setAttribute("aria-pressed", st.five);
+      $("tabMap").setAttribute("aria-selected", st.tab === "map");
+      $("tabSt").setAttribute("aria-selected", st.tab === "st");
+      $("tabAt").setAttribute("aria-selected", st.tab === "at");
+      $("viewMap").hidden = st.tab !== "map";
+      $("viewSt").hidden = st.tab !== "st";
+      $("viewAt").hidden = st.tab !== "at";
+      $("fold").setAttribute("aria-pressed", st.fold);
+      $("drop").setAttribute("aria-pressed", !st.fold);
+      $("unroll").textContent = st.s > 0.5 ? "Roll up" : "Unroll";
+    }
+
+    function setMode(m) { st.mode = m; if (m !== "free" && st.t === 0) st.t = DAY; }
+    function stepTick(d) {
+      if (st.mode === "free") return;
+      if (d < 0) st.t = st.t <= 1 ? DAY : st.t - 1;
+      else st.t = st.t >= DAY ? 1 : st.t + 1;
+    }
+
+    let last = 0;
+    function frame(ts) {
+      const dt = Math.min(0.1, (ts - last) / 1000 || 0);
+      last = ts;
+      let dirty = false;
+      if (st.auto > 0) st.auto -= dt;
+      else if (!still && st.tab === "map") st.rot += dt * 0.22 * (1 - 0.7 * st.s);
+      st.ref += dt * 1.2;
+      st.clk += dt * 1.2;
+      if (lastH && lastH.N !== null) st.dial += dt * 1.2 * Math.min(lastH.N, 40);
+      if (st.sDir) {
+        const v = still ? 1 : dt / 2.4;
+        st.s = Math.max(0, Math.min(1, st.s + st.sDir * v));
+        $("morph").value = Math.round(st.s * 1000);
+        if (st.s === 0 || st.s === 1) { st.sDir = 0; dirty = true; }
+      }
+      if (st.play) {
+        if (st.mode === "free") {
+          st.sweep += dt * 0.5;
+          st.uFree = Math.sin(st.sweep) * 0.98;
+          $("uSlider").value = Math.round(st.uFree * 1000);
+          dirty = true;
+        } else if (st.hold > 0) {
+          st.hold -= dt;
+        } else {
+          st.acc += dt * st.speed;
+          while (st.acc >= 1) {
+            st.acc -= 1;
+            stepTick(1);
+            dirty = true;
+            if (st.t === DAY) { st.hold = 1.6; st.acc = 0; break; }
+          }
+        }
+      }
+      if (st.tab === "at" && st.atPlay && st.atB >= 0 && st.atB !== st.atA) {
+        st.atT += dt * (still ? 0 : 30);
+        if (!dirty) drawAtom();
+      }
+      if (dirty) render();
+      else {
+        if (st.tab === "map") drawMap(lastN, lastH);
+        drawDial(lastH);
+        drawField();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function grab(cv, name, onDrag) {
+      let d = null;
+      cv.addEventListener("pointerdown", e => { d = { x: e.clientX, y: e.clientY, m: false, t: e.pointerType }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+      cv.addEventListener("pointermove", e => {
+        if (!d) return;
+        const dx = e.clientX - d.x, dy = e.clientY - d.y;
+        if (!d.m && Math.hypot(dx, dy) < 5) return;
+        d.m = true; d.x = e.clientX; d.y = e.clientY;
+        onDrag(dx, d.t === "touch" ? 0 : dy);
+      });
+      const up = e => {
+        if (!d) return;
+        const m = d.m; d = null;
+        if (m || e.type === "pointercancel") return;
+        const r = cv.getBoundingClientRect(), i = pick(name, e.clientX - r.left, e.clientY - r.top, e.pointerType === "touch" ? 16 : 9);
+        if (i >= 0) select(i);
+      };
+      cv.addEventListener("pointerup", up);
+      cv.addEventListener("pointercancel", up);
+    }
+
+    grab($("map"), "map", (dx, dy) => { st.rot += dx * 0.008; st.pitch = Math.max(-1.3, Math.min(1.3, st.pitch + dy * 0.008)); st.auto = 4; drawMap(lastN, lastH); });
+    grab($("cone"), "cone", (dx, dy) => { st.yaw += dx * 0.008; st.cp = Math.max(-1.3, Math.min(1.3, st.cp + dy * 0.008)); drawCone(); });
+    grab($("all"), "all", () => {});
+    grab($("waves"), "waves", (dx, dy) => { st.wYaw += dx * 0.008; st.wPitch = Math.max(-1.3, Math.min(1.3, st.wPitch + dy * 0.008)); drawWaves(); });
+    grab($("atom"), "atom", (dx, dy) => { st.atYaw += dx * 0.008; st.atPitch = Math.max(-1.4, Math.min(1.4, st.atPitch + dy * 0.008)); drawAtom(); });
+
+    $("wOpp").onclick = () => { st.wOpp = !st.wOpp; drawWaves(); };
+    $("wPull").oninput = e => { st.wPull = e.target.value / 1000; drawWaves(); };
+    $("mRoot").onclick = () => { setMode("root"); render(); };
+    $("mAll").onclick = () => { setMode("all"); st.t = 0; st.play = true; st.hold = 0; st.acc = 0; render(); };
+    $("mFree").onclick = () => { st.play = false; setMode("free"); render(); };
+    $("five").onclick = () => { st.five = !st.five; render(); };
+    $("uSlider").oninput = e => { st.play = false; st.mode = "free"; st.uFree = e.target.value / 1000; render(); };
+    const walk = d => { const m = KINDS[kindOf[st.sel]].m; select(m[(m.indexOf(st.sel) + d + m.length) % m.length]); };
+    $("prev").onclick = () => walk(-1);
+    $("next").onclick = () => walk(1);
+    $("morph").oninput = e => { st.sDir = 0; st.s = e.target.value / 1000; render(); };
+    $("unroll").onclick = () => { st.sDir = st.s > 0.5 ? -1 : 1; };
+    $("tabMap").onclick = () => { st.tab = "map"; render(); };
+    $("tabSt").onclick = () => { st.tab = "st"; render(); };
+    $("tabAt").onclick = () => { st.tab = "at"; render(); };
+    $("atPlay").onclick = () => { st.atPlay = !st.atPlay; drawAtom(); };
+    $("fold").onclick = () => { st.fold = true; render(); };
+    $("drop").onclick = () => { st.fold = false; render(); };
+
+    Deck.bindControls({
+      onPlay: () => {
+        st.play = !st.play;
+        if (st.play && st.mode !== "free" && st.t >= DAY) { st.t = 0; st.hold = 0; st.acc = 0; }
+        if (st.play && st.mode === "free") st.sweep = Math.asin(Math.max(-1, Math.min(1, st.uFree / 0.98)));
+        render();
+      },
+      onStep: dir => {
+        st.play = false;
+        if (st.mode === "free") setMode("root");
+        stepTick(dir);
+        render();
+      },
+      onDay: () => {
+        st.play = false;
+        if (st.mode === "free") setMode("root");
+        st.t = DAY;
+        render();
+      },
+      onReset: () => {
+        st.play = false;
+        st.mode = "root";
+        st.sel = KINDS[5].m[0];
+        st.t = DAY;
+        st.s = 0;
+        st.sDir = 0;
+        $("morph").value = 0;
+        render();
+      },
+      onSpeed: v => { st.speed = v; }
+    });
+
+    window.addEventListener("resize", render);
+    render();
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

@@ -75,6 +75,11 @@ def tag_html(src: str, claims_prefix: str = "../") -> str:
     return html.escape(tag)
 
 
+def tables_crumb(current: str) -> str:
+    """An item page under Tables (the three sheets, the PDG sheet): Tools › Tables › this page (16 Dec)."""
+    return breadcrumb([(sw("nav.tools"), "index.html"), (sw("nav.tables"), "index.html")], current)
+
+
 def render_page(title: str, body: str, mathjax: bool = True, subbar: str = "") -> str:
     mj = MATHJAX_HEAD if mathjax else ""
     sb = f"{subbar}\n" if subbar else ""
@@ -164,6 +169,7 @@ def build_cheatsheet_html() -> str:
     parts = [
         f"<div class='title-row'><h1>{sw_html('sh.a3_page_title')}</h1>"
         f"<a class='page-action' href='cheatsheet.pdf'>{sw_html('nav.pdf_action')}</a></div>",
+        tables_crumb(sw("nav.by_subject")),
         f"<p>{sw_html('sh.a3_page_lead')}</p>",
         f"<h2><span class='num'>1</span> {sw_html('sh.a3_s1')}</h2>",
         render_series_html(),
@@ -174,7 +180,7 @@ def build_cheatsheet_html() -> str:
         f"<h2><span class='num'>4</span> {sw_html('sh.a3_s4')}</h2>",
         render_layer_table_html(C.CONSTANTS, groups=C.CONSTANT_GROUPS, ties=True),
     ]
-    return render_page(f"{sw('sh.a3_title')} — {SITE_TITLE}", "\n".join(parts), subbar=section_line("tools", "by-subject", prefix="../"))
+    return render_page(f"{sw('sh.a3_title')} — {SITE_TITLE}", "\n".join(parts), subbar="")
 
 
 def _pop_html(col_key: str, consts: str) -> str:
@@ -532,6 +538,7 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
 
     body = "\n".join([
         f"<div class='title-row'><h1>{sw_html('sh.unskewed_page_title')}</h1>{pdf_act}</div>",
+        tables_crumb(sw("nav.machine_view")),
         f"<p>{sw_html('sh.unskewed_page_lead')}</p>",
         parts_meta,
         f"<h2><span class='num'>1</span> {sw_html('sh.unskewed_s1')}</h2>",
@@ -549,17 +556,18 @@ def build_unskewed_html(pdfs: dict[str, bool]) -> str:
         f"<h3><span class='num'>3.1</span> {sw_html('sh.unskewed_chronons')}</h3>",
         w_table,
     ])
-    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "machine-view", prefix="../"))
+    return render_page(f"{sw('sh.unskewed_title')} — {SITE_TITLE}", body, subbar="")
 
 
 def build_big_html() -> str:
     body = (
         f"<div class='title-row'><h1>{sw_html('sh.big_page_title')}</h1>"
         f"<a class='page-action' href='cheatsheet-big.pdf'>{sw_html('nav.pdf_action')}</a></div>"
+        + tables_crumb(sw("nav.one_page_table"))
         + f"<p>{sw_html('sh.big_legend')}</p>"
         + render_big_sheet_panzoom_html()
     )
-    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body, subbar=section_line("tools", "one-page-table", prefix="../"))
+    return render_page(f"{sw('sh.big_title')} — {SITE_TITLE}", body, subbar="")
 
 
 def collect_sheet_stats() -> dict:
@@ -623,7 +631,7 @@ def build_pdg_placeholder_html(has_pdg_json: bool = False) -> str:
     body = (
         "<header class='hero'>"
         f"<h1>{sw_html('sh.pdg_title')}</h1>"
-        f"{breadcrumb([('Tools', '../holodeck/index.html'), ('Tables', 'index.html')], 'PDG sheet')}"
+        f"{tables_crumb('PDG sheet')}"
         f"<p class='lead'>{sw_html('sh.pdg_slot_lead')}</p>"
         "</header>"
         "<section class='panel'>"

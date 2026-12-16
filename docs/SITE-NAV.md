@@ -19,7 +19,7 @@ One structure for the whole site, so menus never shift between pages.
 | `⌂ physics` | homepage (no section line) |
 | `Read` | `Note · Letter · Article · Book · Questions · Answers` (`book/<chapter>.html` and `book/references.html` carry this bar under `Book`, with no breadcrumb) |
 | `Method` | `Method · Proofs · Progress` |
-| `Tools` | `Holodeck · Hypercube · Feynman diagrams · Tables · One-page table · By subject · Machine view` |
+| `Tools` | `Tables · Hypercube · Feynman diagrams · Visuals` (the holodeck is parked: not built, not on the menu) |
 | `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Laws · Observations` |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
 | `About` | `how-it-was-made.html` (no section line) |

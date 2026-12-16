@@ -448,7 +448,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                                                        "est_gravitation"),
     "The screen, the bulk and the fluid": ("bulk_boundary", "honeycomb_in_e10", "fluid", "meeting_fluid", "tick_screen",
                                            "tick_sides", "walkers_fluid", "three_sides", "screen_depth",
-                                           "screen_algebra"),
+                                           "screen_algebra", "size_two", "bit_readings"),
     "The expanding universe": ("est_cosmology", "dark_energy", "cosmology_bounds", "universe_count"),
     "The early universe": ("first_cascade", "freeze_out", "bbn_targets"),
     "Dark matter": ("higher",),

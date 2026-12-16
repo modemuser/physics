@@ -1,0 +1,354 @@
+"""Meetings from the holon: which meeting of two chronons on one pixel the math gives (run 2724).
+
+Two chronons pass through one holon (one E8, one pixel) on one tick; their roots (a, b) go to (a', b'). The owner asks
+(16 Dec) that the meeting not be put in. A meeting the math gives must be
+    (i)   built from W(E8) and the tick alone (no table, no listing order);
+    (ii)  its own inverse, or reversed by the plate's Theta: c0 M c0 = M^-1 (c0 the inverter, c0 w c0 = w^-1,
+          w c0 theta = -theta; machine.plate.INVERTER); C = -1 is central in W(E8), so CPT is then whole;
+    (iii) a' + b' = a + b: the charge, the day sum and the move on the four links are linear in the root, so all kept;
+    (iv)  local: it reads the two roots (and at most the tick's phase).
+
+The candidates: for h in W(E8),
+
+    M_h (a, b) = (h a, h b)   where h (a + b) = a + b,     else (a, b),
+
+which keeps a + b (iii), reads two roots (iv), is a bijection, and has M_h^-1 = M_(h^-1), c0 M_h c0 = M_(c0 h c0). The
+families: 'mirror' h = s_v (passing, run 2719; v any of the 120 mirrors), 'two mirrors' h = s_p s_q (<p, q> = 0, 3780;
+CRY-1824's two reflections), both involutions; 'tick power' h = w^k (k = 1..29) and 'reversed' h = +-c0 c' with c' = 1,
+s_v or s_p s_q, reversed by Theta by construction (c0 (c0 c') c0 = c' c0 = (c0 c')^-1).
+
+What the tests find (tests/machine/test_meetings.py):
+  pigeonhole   every M_h sends exactly one unordered opposite pair, (h^-1 u2, -h^-1 u2), to the light pair: the
+               opposite pairs are 120, the light pair one. A bijection keeping a + b permutes the opposite pairs, so
+               no candidate (and no pair map at all with (ii) and (iii)) annihilates more than one of the electron's
+               five roots: target 1 is out of reach by counting; the plate's hidden root ('light') holds what the
+               light pair has no room for.
+  Theta        c0 u2 = u2; an involution kept by c0 and C sends (u2, -u2) to (a, -a) with c0 a = a: light, a gluon root or
+               the rings 23 and 14; no root named e is fixed by c0: two lights make no electron pair under a Theta-kept
+               involution. Reversed by Theta, c0 M c0 = M^-1 lets the partner be c0-negated: e0 ('e 0' at tick 0, the
+               one root named e that c0 negates), u 0, d 14, d 23. 24 meetings h = +-c0 s_p s_q run the cycle
+               (u2, -u2) -> (+-e0, -+e0) -> (-u2, u2) -> (-+e0, +-e0) -> (u2, -u2): Breit-Wheeler and its reverse
+               for one electron root of five; which partner and which s_p s_q are choices (rule 2).
+  locality     a pair map reads two roots and keeps their sum: a bound pair alone cannot be given energy; a light on its
+               pixel makes three, and three on a pixel meet nothing (the plate's rule). Under every candidate with CPT
+               whole, hydrogen (nuclei.seesaws) parts by its third tick: nothing binds.
+  merge        a merged place (modem.places) moves by its members' summed bit, a fused chronon by the bit of a + b; the
+               bit is linear, so both are Pi (a, b) = (a + b, nothing): one mechanism, not injective, no reversal.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+from typing import Any
+
+import numpy as np
+from numpy.typing import NDArray
+
+from physics.counts import DAY, ROOT_COUNT
+from physics.machine import plate as E
+
+_SIDE = 256                     # number: the side of the plates target 3 is tried on, wide enough that nothing wraps in a day
+_MID = _SIDE // 2
+_STRIDE = 97                    # number: the sampling stride of sample_candidates (a prime, so every family is sampled)
+LIGHT_STATES: frozenset[tuple[int, int]] = frozenset({(E.U2POS, E.U2NEG), (E.U2NEG, E.U2POS)})
+
+
+@dataclass(frozen=True)
+class Meeting:
+    """M_h: (a, b) -> (h a, h b) where h (a + b) = a + b. h is a permutation of the root indices (H[a] = h a)."""
+    name: str
+    family: str
+    H: tuple[int, ...]
+
+    def __repr__(self) -> str:
+        return f"Meeting({self.name})"
+
+
+def _perm(h: NDArray[Any]) -> tuple[int, ...]:
+    return tuple(int(x) for x in h)
+
+
+@lru_cache(maxsize=1)
+def mirrors() -> tuple[int, ...]:
+    """The 120 mirrors: one root of each pair +-v (the lower index)."""
+    return tuple(v for v in range(ROOT_COUNT) if v < int(E.NEG[v]))
+
+
+@lru_cache(maxsize=1)
+def orthogonal_mirrors() -> tuple[tuple[int, int], ...]:
+    """The 3780 unordered pairs of orthogonal mirrors {p, q}: s_p s_q is an involution."""
+    ms = mirrors()
+    return tuple((p, q) for i, p in enumerate(ms) for q in ms[i + 1:] if int(E.PROD[p, q]) == 0)
+
+
+@lru_cache(maxsize=1)
+def candidates() -> tuple[Meeting, ...]:
+    """Every M_h of the four families (11,731)."""
+    out: list[Meeting] = []
+    ident = np.arange(ROOT_COUNT, dtype=np.int64)
+    for v in mirrors():
+        out.append(Meeting(f"s_{v}", 'mirror', _perm(E.REFL[v])))
+    for p, q in orthogonal_mirrors():
+        out.append(Meeting(f"s_{p} s_{q}", 'two mirrors', _perm(E.REFL[p][E.REFL[q]])))
+    for k in range(1, DAY):
+        out.append(Meeting(f"w^{k}", 'tick power', _perm(E.TICK_POW[k])))
+    for sign in (1, -1):
+        c = E.REVERSE_ROOT[sign].astype(np.int64)
+        tag = 'c0' if sign == 1 else '-c0'
+        out.append(Meeting(tag, 'reversed', _perm(c[ident])))
+        for v in mirrors():
+            out.append(Meeting(f"{tag} s_{v}", 'reversed', _perm(c[E.REFL[v]])))
+        for p, q in orthogonal_mirrors():
+            out.append(Meeting(f"{tag} s_{p} s_{q}", 'reversed', _perm(c[E.REFL[p][E.REFL[q]]])))
+    return tuple(out)
+
+
+def cpt_whole(m: Meeting) -> bool:
+    """(ii) with CPT whole (C = -1 central, so CPT is T): an involution kept by Theta (c0 h c0 = h; run 2719), or a
+    meeting reversed by Theta (the tick powers and the family c0 c', c0 M c0 = M^-1 by construction)."""
+    return kept_by_theta(m) if m.family in ('mirror', 'two mirrors') else True
+
+
+@lru_cache(maxsize=1)
+def admissible() -> tuple[Meeting, ...]:
+    """The candidates with (i) to (iv) and CPT whole: 8 mirrors, 52 two-mirror meetings, 29 tick powers, 7802 c0 c'."""
+    return tuple(m for m in candidates() if cpt_whole(m))
+
+
+def sample_candidates() -> tuple[Meeting, ...]:
+    """A few of each family (every _STRIDE-th, and the first of each), for the checks on all 57,600 ordered pairs."""
+    cs = candidates()
+    firsts = {}
+    for m in cs:
+        firsts.setdefault(m.family, m)
+    return tuple(dict.fromkeys(list(firsts.values()) + list(cs[::_STRIDE])))
+
+
+def pair(m: Meeting, a: int, b: int) -> tuple[int, int]:
+    """The meeting of two roots (indices): (h a, h b) when h keeps a + b, else (a, b)."""
+    ha, hb = m.H[a], m.H[b]
+    if (E.R[ha] + E.R[hb] == E.R[a] + E.R[b]).all():
+        return ha, hb
+    return a, b
+
+
+@lru_cache(maxsize=1)
+def _sums() -> NDArray[np.int64]:
+    return E.R[:, None, :] + E.R[None, :, :]
+
+
+def table(m: Meeting) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    """(A, B): the meeting on every ordered pair, M(a, b) = (A[a, b], B[a, b])."""
+    H = np.array(m.H, dtype=np.int64)
+    RH = E.R[H]
+    act = ((RH[:, None, :] + RH[None, :, :]) == _sums()).all(-1)
+    a = np.broadcast_to(np.arange(ROOT_COUNT)[:, None], act.shape)
+    b = np.broadcast_to(np.arange(ROOT_COUNT)[None, :], act.shape)
+    return np.where(act, H[a], a), np.where(act, H[b], b)
+
+
+def keeps_sum(m: Meeting) -> bool:
+    A, B = table(m)
+    return bool(((E.R[A] + E.R[B]) == _sums()).all())
+
+
+def is_bijection(m: Meeting) -> bool:
+    A, B = table(m)
+    return len(set((A * ROOT_COUNT + B).ravel().tolist())) == ROOT_COUNT * ROOT_COUNT
+
+
+def is_involution(m: Meeting) -> bool:
+    A, B = table(m)
+    a = np.arange(ROOT_COUNT)
+    return bool((A[A, B] == a[:, None]).all() and (B[A, B] == a[None, :]).all())
+
+
+def _conjugated(m: Meeting, sign: int = 1) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    """c M c on every ordered pair, c = sign c0."""
+    c = E.REVERSE_ROOT[sign].astype(np.int64)
+    A, B = table(m)
+    return c[A[np.ix_(c, c)]], c[B[np.ix_(c, c)]]
+
+
+def reversed_by_theta(m: Meeting, sign: int = 1) -> bool:
+    """c M c = M^-1 on every ordered pair (c = sign c0): the meeting, on the tick's boundary, is reversed by Theta."""
+    A, B = table(m)
+    CA, CB = _conjugated(m, sign)
+    # M^-1 composed with c M c is the identity  <=>  M (c M c (a, b)) = (a, b)
+    return bool((A[CA, CB] == np.arange(ROOT_COUNT)[:, None]).all() and (B[CA, CB] == np.arange(ROOT_COUNT)[None, :]).all())
+
+
+def kept_by_theta(m: Meeting) -> bool:
+    """c0 h c0 = h: the meeting M_h is its own conjugate under the reversal (both signs of c0 give the same)."""
+    c = E.REVERSE_ROOT[1].astype(np.int64)
+    H = np.array(m.H, dtype=np.int64)
+    return bool((c[H[c]] == H).all())
+
+
+def light_preimages(m: Meeting) -> list[tuple[int, int]]:
+    """The unordered opposite pairs {a, -a} the meeting sends to the light pair."""
+    return [(a, int(E.NEG[a])) for a in mirrors() if pair(m, a, int(E.NEG[a])) in LIGHT_STATES]
+
+
+@lru_cache(maxsize=1)
+def electron_roots() -> tuple[int, ...]:
+    """The five roots the package names e (physics.particles; one ring of five under the tick, all at rest, sigma 0)."""
+    from physics import e8, particles
+    return tuple(int(e8.INDEX[p.root]) for p in particles.of('e'))
+
+
+def move(a: int, start: int = 0) -> NDArray[np.int64]:
+    """The package's momentum measure: a chronon's move on the four links over sixty ticks from a tick t = start mod 4,
+    the sum of its hops (machine.plate.D60); linear in the root."""
+    return E.D60[start][a].astype(np.int64)
+
+
+# -- a few chronons on the plate with a candidate meeting (the plate's hop and its rule: exactly two on a pixel meet) --
+def run(m: Meeting | None, roots: list[int], origins: list[tuple[int, int]], ticks: int,
+        layout: str = 'ii', until_apart: bool = False) -> list[tuple[list[tuple[int, int]], list[int]]]:
+    """Every tick's (pixels, roots) of a few chronons, unbounded plate, hop then meet (machine.plate.Plate.step); with
+    until_apart, stop after the first tick on which the first two are on different pixels."""
+    lay = E.LAYOUTS[layout].astype(np.int64)
+    c = np.zeros((len(roots), 4), dtype=np.int64)
+    r = np.array(roots, dtype=np.int64)
+    org = np.array(origins, dtype=np.int64)
+    out = []
+    for t in range(ticks):
+        c[:, t % 4] += E.HOP[r]
+        r = E.TICK_PERM[r].astype(np.int64)
+        pix = [tuple(int(x) for x in v) for v in org + c @ lay]
+        if m is not None:
+            at: dict[tuple[int, int], list[int]] = {}
+            for i, px in enumerate(pix):
+                at.setdefault(px, []).append(i)
+            for ids in at.values():
+                if len(ids) == 2:
+                    i, j = ids
+                    r[i], r[j] = pair(m, int(r[i]), int(r[j]))
+        out.append((pix, [int(x) for x in r]))
+        if until_apart and pix[0] != pix[1]:
+            break
+    return out
+
+
+def together_ticks(m: Meeting | None, p: int, e: int, ticks: int = DAY, layout: str = 'ii') -> int:
+    """How many ticks two chronons started on one pixel stay on one pixel under the meeting."""
+    n = 0
+    for pix, _ in run(m, [p, e], [(0, 0), (0, 0)], ticks, layout, until_apart=True):
+        if pix[0] != pix[1]:
+            break
+        n += 1
+    return n
+
+
+def _light_origin(pair_track: list[tuple[int, int]], arrive: int, layout: str) -> tuple[int, int]:
+    """Where a light (u2 at tick 0) must start to land on pair_track's pixel at tick `arrive` (1-based)."""
+    alone = run(None, [E.U2POS], [(0, 0)], arrive, layout)
+    lx, ly = alone[arrive - 1][0][0]
+    px, py = pair_track[arrive - 1]
+    return (px - lx, py - ly)
+
+
+def _is_light(r: int) -> bool:
+    return abs(int(E.SIGMA[r])) == 2
+
+
+def binds_and_splits(m: Meeting, hydrogens: list[tuple[int, int]], ticks: int = DAY, arrive: int = 3,
+                     layout: str = 'ii') -> bool:
+    """Target 3 for a pair map: some hydrogen of the list (a proton and an electron root on one pixel) stays on one pixel for
+    `ticks` ticks alone; and with a light landing on its pixel at tick `arrive`, the light is absorbed (no light shown
+    afterwards) and the two part within the day."""
+    for p, e in hydrogens:
+        alone = run(m, [p, e], [(0, 0), (0, 0)], ticks, layout, until_apart=True)
+        if len(alone) < ticks or not all(pix[0] == pix[1] for pix, _ in alone):
+            continue
+        o = _light_origin([pix[0] for pix, _ in alone], arrive, layout)
+        hit = run(m, [p, e, E.U2POS], [(0, 0), (0, 0), o], arrive + ticks, layout)
+        after = hit[arrive:]
+        absorbed = all(not _is_light(rs[2]) for _, rs in after[1:])
+        parted = any(pix[0] != pix[1] for pix, _ in after)
+        if absorbed and parted:
+            return True
+    return False
+
+
+def _fusing_hydrogen(meet: str, hydrogens: list[tuple[int, int]]) -> tuple[int, int]:
+    """The first hydrogen that fuses at its first tick under the plate's fusion (test_cpt's hydrogen)."""
+    for p, e in hydrogens:
+        q = (E.BothWaysPlate if meet == 'fuse_both' else E.Plate)(_SIDE, 'ii')
+        q.meet = meet
+        q.add([(_MID, _MID), (_MID, _MID)], [p, e])
+        q.step()
+        if q.on is not None and not bool(q.on.all()):
+            return p, e
+    raise ValueError('no hydrogen fuses at its first tick')
+
+
+def fusion_binds_and_splits(meet: str, hydrogens: list[tuple[int, int]], ticks: int = DAY, arrive: int = 3) -> bool:
+    """Target 3 on the plate's fusion ('fuse', or 'fuse_both' of run 2719): hydrogen fused at its first tick stays fused
+    for `ticks` ticks alone; with a light landing on the fused chronon's pixel at tick `arrive`, the light is absorbed
+    and the two part (both shown, on two pixels) within the day."""
+    p, e = _fusing_hydrogen(meet, hydrogens)
+    cls = E.BothWaysPlate if meet == 'fuse_both' else E.Plate
+
+    def plate(with_light: tuple[int, int] | None) -> Any:
+        q = cls(_SIDE, 'ii')
+        q.meet = meet
+        q.add([(_MID, _MID), (_MID, _MID)] + ([with_light] if with_light else []), [p, e] + ([E.U2POS] if with_light else []))
+        return q
+
+    q = plate(None)
+    track = []
+    for _ in range(ticks):
+        q.step()
+        if q.on is None or bool(q.on.all()):
+            return False                                                   # split (or never fused): not bound
+        track.append(tuple(int(x) for x in q.pixels()[0]))
+    lx, ly = _light_origin([(x - _MID, y - _MID) for x, y in track], arrive, 'ii')
+    q = plate((_MID + lx, _MID + ly))
+    q.step(arrive)
+    for _ in range(ticks):
+        q.step()
+        on = np.ones(3, dtype=bool) if q.on is None else q.on
+        shown_light = bool(on[2]) and _is_light(int(q.root[2]))
+        pix = q.pixels()
+        if not shown_light and bool(on[0]) and bool(on[1]) and tuple(pix[0]) != tuple(pix[1]):
+            return True
+    return False
+
+
+# -- the heart: the meeting the math gives -------------------------------------------------------------------------------
+def _annihilates_every_electron(m: Meeting) -> bool:
+    return all(pair(m, e, int(E.NEG[e])) in LIGHT_STATES for e in electron_roots())
+
+
+def _makes_an_electron_pair_that_returns(m: Meeting) -> bool:
+    es = set(electron_roots()) | {int(E.NEG[e]) for e in electron_roots()}
+    a, b = pair(m, E.U2POS, E.U2NEG)
+    return a in es and pair(m, a, b) in LIGHT_STATES
+
+
+def what_kills(m: Meeting, hydrogens: list[tuple[int, int]]) -> list[str]:
+    """The conditions and targets a candidate fails, in the brief's order: (ii) with CPT whole, target 1 (every
+    electron pair annihilates: pigeonhole), target 2 (two lights make an electron pair that annihilates back), target 3
+    (a bound pair holds alone and splits when a light is absorbed; tried only where the others pass)."""
+    out = []
+    if not cpt_whole(m):
+        out.append('(ii): an involution not kept by Theta')
+    if not _annihilates_every_electron(m):
+        out.append('target 1: pigeonhole')
+    if not _makes_an_electron_pair_that_returns(m):
+        out.append('target 2')
+    if not out and not binds_and_splits(m, hydrogens):
+        out.append('target 3: locality')
+    return out
+
+
+def the_meeting(hydrogens: list[tuple[int, int]]) -> Meeting:
+    """The one candidate with (i) to (iv) that does targets 1 to 3; ValueError when there is none or more than one.
+    Target 3 needs a list of bound pairs, given by the caller (what_kills tries it only where 1 and 2 pass)."""
+    alive = [m for m in candidates() if not what_kills(m, hydrogens)]
+    if len(alive) != 1:
+        raise ValueError(f'{len(alive)} candidates do all three targets')
+    return alive[0]
+

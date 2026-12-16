@@ -262,7 +262,7 @@ def render(d: dict) -> str:
 
   <div class='mp-bar' id='mp-bar'>
     <button type='button' id='mp-play'>{sw_html('mp.pause')}</button>
-    <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='0.5' max='8' step='0.5' value='1'></label>
+    <label class='mp-ctl'>{sw_html('mp.speed')} <input type='range' id='mp-speed' min='0.5' max='2' step='0.5' value='1'></label>
     <label class='mp-ctl'>{sw_html('mp.particle')} <select id='mp-multiplet'>{mults}</select></label>
     <span class='mp-read' id='mp-read-bar'></span>
   </div>

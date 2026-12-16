@@ -430,6 +430,7 @@ ANCHOR_ALIASES = {
         ('the-code-a-generator-with-the-world-as-its-test-suite', 'the-code-a-generator-with-the-chronons-as-its-test-suite'),
     ],
     'book': [
+        ('universe-count--what-is-put-in', 'universe-count--what-is-assumed'),   # the paragraph renamed when 1920 became an ansatz (16 Dec); a cited address
         ('the-number-120', 'the-number-beth-120'),
         ('four-days-and-the-number-120-again', 'four-days-and-the-number-beth-again'),
         ('how-many-links-and-a-body-as-120-bits', 'how-many-links-and-a-year-of-beth-bits-the-length-of-a-body'),

@@ -771,7 +771,7 @@ def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
     ]
     meas = [
         st for st in settings
-        if st.get("kind") == "put in" and "(IAEA)" in str(st.get("source", ""))
+        if st.get("kind") in ("put in", "given") and "(IAEA)" in str(st.get("source", ""))   # measured: "given" since the sweep
     ]
     fitted_names = ", ".join(f"<code>{html.escape(str(st['name']))}</code>" for st in fitted)
     fitted_recs = "; ".join(dict.fromkeys(html.escape(str(st.get("record") or "")) for st in fitted if st.get("record")))

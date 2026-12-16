@@ -8,13 +8,17 @@
 #   number      its public number, 1, 2, ... in order
 #   private     the number of the firm rule it carries in the private working list (the public list is that list
 #               filtered to the method, in its order; private_only names the rules not carried, with the reason)
-#   short       one line of at most 120 characters: a statement of what holds, the rule's heading on the page
+#   short       one line of at most 120 characters: a statement of what holds; on the page it opens the rule's
+#               section, word for word in bold
+#   title       at most four words, the rule's heading on the page and its entry in the contents ("n. title"; 17 Dec:
+#               whole sentences as headings read badly in the contents sidebar)
 #   why         a paragraph for a reader: why the rule exists, what goes wrong without it, what it protects
 #   statement   the rule in full, as a description
 #   text        a short paragraph: what the rule means in practice, and where it shows in the repository
 #   held_by     the checks that enforce it, "path::function", each run by physics.tests.run_all or tools/check.sh
 #   discipline  what no code holds yet, and why (and what code could hold it next)
 #   tool        the tool that does the step, where one does
+# A part (below the rules) has a title (its heading) and a sentence (opening it, in bold) and a body.
 # Above the rules: preface (the page's first lines), intro (the opening of test-driven physics), steps (its three
 # steps, described), failed_prediction, and what holds the steps.
 # Checked by src/python/physics/tests/test_procedure.py.
@@ -53,6 +57,7 @@ failed_prediction = "A prediction that failed stays failed, in its test and its 
 number = 1
 private = 1
 short = "Established physics is the target list: each law and each measured table is a test with its source."
+title = "Targets first"
 why = """
 We want every claim measured against what is already known, not against what we hoped to find. If the targets
 were chosen after the physics, it would be easy to test only what works. Writing the known laws and tables down first
@@ -77,6 +82,7 @@ discipline = "which law or table comes next is chosen when the work is planned; 
 number = 2
 private = 2
 short = "Each run starts from a search of the records, made twice with different words, and says what it found."
+title = "A search first"
 why = """
 Earlier runs and proofs are many and easy to forget, and a forgotten result gets computed again, sometimes with
 a different answer. Searching first keeps the work cumulative: a new result is stated against the earlier record it
@@ -96,6 +102,7 @@ tool = "scripts/registry.py"
 number = 3
 private = 3
 short = "Structure is found in the mathematics, never added: E8, E9, the tick, the screen; slow code often hides some."
+title = "Structure is found"
 why = """
 Each piece of structure added by hand is a free choice, and free choices are what a theory of this kind must
 avoid. When a target seems to need something new, the first place we look is the mathematics already present. Slow
@@ -122,6 +129,7 @@ discipline = "where to look, and how a run is framed, are decided when it is pla
 number = 4
 private = 4
 short = "Put-ins live in config with their price; measured values come only from physics.data; numbers from tested laws."
+title = "Put-ins and their price"
 why = """
 A number typed into the code can quietly do the work a theory should do. Keeping each free choice in one place,
 with its kind and its price, makes the count of what is put in visible and keeps it honest; reading each measured
@@ -145,6 +153,7 @@ held_by = ["src/python/physics/tests/test_config.py::test_put_ins_and_constants_
 number = 5
 private = 5
 short = "Guards stand beside the targets: quick tests pin today's code, and each rule of motion has a CPT test."
+title = "Guards"
 why = """
 Targets say where the work must arrive; guards make sure it loses no ground on the way. A change made for one
 result can break another without anyone noticing, and a quick test catches that at once. CPT symmetry serves as the
@@ -163,6 +172,7 @@ discipline = "which guards a topic needs is decided with its targets; no check y
 number = 6
 private = 6
 short = "Physics lives in the package; a run folder holds its lab notes; a change runs the tests it touches."
+title = "Package and run folders"
 why = """
 Results left in scripts beside a run are hard to find, hard to rerun and easy to contradict later. Putting each
 finding into the package, with its tests, makes it part of everything that follows; the lab notes keep the history of
@@ -188,6 +198,7 @@ tool = "tools/commit.py"
 number = 7
 private = 8
 short = "Changes reach main only through a reviewed pull request, and a commit carries no signature."
+title = "Review before main"
 why = """
 Review is the one step where a second reader sees a change before it becomes part of the record. The author of
 each commit is the author named in the citation, so that the history says plainly who is responsible, with no
@@ -208,6 +219,7 @@ tool = "tools/commit.py"
 number = 8
 private = 9
 short = "Each text has one source: claims in `paper/*.tex`, the method in `procedure/rules.toml`; other files link to them."
+title = "One source per text"
 why = """
 Two copies of a sentence drift apart, and then a reader cannot tell which one is meant. With one source for the
 claims and one for the method, each page that shows them is generated from it or links to it, and a correction made
@@ -236,6 +248,7 @@ held_by = ["src/python/physics/tests/test_one_text.py::test_no_copy_of_the_abstr
 number = 9
 private = 10
 short = "The papers share one abstract and one outline, the book first; symbols are introduced at first use; marks say status."
+title = "The papers"
 why = """
 Four papers of different length can be trusted only if they say the same thing; one abstract and one outline,
 with the book written first, keep the shorter ones from drifting. A reader meeting a letter should learn at once what
@@ -265,6 +278,7 @@ discipline = "the order of writing, the book first, is not in the tree; a test t
 number = 10
 private = 11
 short = "Site navigation changes only through the one table in `docs/SITE-NAV.md`; each page reads in light and dark."
+title = "Site navigation"
 why = """
 A site that grows page by page soon has menus that disagree. One table, checked against each built page, keeps
 the navigation the same wherever a reader comes in; two themes keep each page readable whatever the reader's
@@ -280,7 +294,8 @@ discipline = "the light and dark themes are kept by the one style sheet; no chec
 
 
 [[part]]
-heading = "The code: a generator tested against measurement"
+title = "The code"
+sentence = "The code: a generator tested against measurement."
 body = """
 The method and the code grew together, and the code is now where the physics lives. The package `physics`
 (`src/python/physics`) generates everything: the numbers in the papers, the cheat sheets, the tables on this site.

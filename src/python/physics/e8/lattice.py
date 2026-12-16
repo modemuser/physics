@@ -11,18 +11,18 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.alphabet import DALETH
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import CARTAN, ROOTS, ROOT_ARRAY, Root, labels_p, word
 from physics.counts import RANK
 
 
 # ---- the 120 lines, the 2025 frames, the parity proof ------------------------------------------------
-@lru_cache(maxsize=None)
+@disk_cache
 def gram_of_roots() -> NDArray[np.int64]:
     return freeze(ROOT_ARRAY @ CARTAN @ ROOT_ARRAY.T)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def line_indices() -> tuple[int, ...]:
     """Index (into ROOTS) of one root from each of the 120 lines {r, -r}."""
     seen: set[Root] = set()
@@ -35,7 +35,7 @@ def line_indices() -> tuple[int, ...]:
     return tuple(out)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def frames() -> tuple[tuple[int, ...], ...]:
     """The orthogonal 8-sets of lines (Kochen-Specker bases): tuples of positions 0..119 in line_indices()."""
     idx = line_indices()

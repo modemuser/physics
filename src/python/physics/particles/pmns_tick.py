@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import cmath
 import itertools
+from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
 
@@ -36,7 +37,7 @@ from numpy.typing import NDArray
 from physics import alphabet
 from physics import particles as P
 from physics.alphabet import DALETH as DAY
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import INDEX
 from physics.particles import feynman
 from physics.particles import masses as Ms
@@ -58,7 +59,7 @@ PHASE_DENOMINATOR = 2 * DAY * DAY                    # an eigen-angle is read ex
 
 # -- the tick on the roots ---------------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _tick() -> tuple[NDArray[np.int64], NDArray[np.int64]]:
     """(image index, sign) of the lifted tick for every root: S E_i = sign_i E_(image_i)"""
     w = Ms._w()
@@ -75,7 +76,7 @@ def _power(t: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
     return img, sg
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _terms() -> tuple[NDArray[np.float64], ...]:
     """S^-t M S^t for t = 0 .. DAY - 1, M the standing neutral L, Lbar corners (mixing._orbit_terms)"""
     return freeze(tuple(X._orbit_terms(Ms.standing_higgs_corners().astype(float))))
@@ -225,12 +226,12 @@ def neutrino_tick_table(t: int) -> tuple[str, NDArray[np.float64]]:
     return _met(_terms()[t % DAY], _ring())
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _ring_terms(orbit: int) -> tuple[NDArray[np.float64], ...]:
     return freeze(tuple(X._orbit_terms(feynman.standing_corners(Ms.ring_orbits()[orbit]).astype(float))))
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _ring_day(orbit: int) -> NDArray[np.float64]:
     return freeze(Ms.standing_day(Ms.ring_orbits()[orbit]))
 
@@ -292,8 +293,8 @@ def _variants(U: NDArray) -> list[tuple[bool, str, NDArray]]:
     return out
 
 
-def scan(kind: str) -> list[dict]:
-    """every offset s and variant: angles, delta, J, chi2 (three angles, the variant's ordering)"""
+@disk_cache
+def _scan(kind: str) -> tuple[Mapping, ...]:
     out = []
     for s in range(DAY):
         for swap, ordering, V in _variants(pmns(kind, s)):
@@ -301,7 +302,12 @@ def scan(kind: str) -> list[dict]:
             pulls = {q: G.pull(q, a[q], ordering) for q in ("s12", "s23", "s13")}
             out.append({"s": s, "swap": swap, "ordering": ordering, **a, "J": G.jarlskog(V), "pulls": pulls,
                         "chi2": sum(x * x for x in pulls.values())})
-    return out
+    return freeze(tuple(out))
+
+
+def scan(kind: str) -> list[dict]:
+    """every offset s and variant: angles, delta, J, chi2 (three angles, the variant's ordering)"""
+    return [{**dict(r), "pulls": dict(r["pulls"])} for r in _scan(kind)]
 
 
 def mu_tau_gap(kind: str, s: int) -> float:

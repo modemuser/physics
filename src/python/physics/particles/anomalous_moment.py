@@ -48,7 +48,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet
 from physics import particles as P
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import INDEX, ROOTS, THETA, Root, inner
 from physics.light import CHRONON_WEIGHT, W_WEIGHT, light_charge
 from physics.machine.tick import DAY
@@ -102,7 +102,7 @@ def cartan_corners() -> NDArray[np.int64]:
     return np.diag([int(CARTAN_SCALE * light_charge(r)) for r in ROOTS]).astype(np.int64)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def turn(a: Root) -> Fraction:
     """The screen's turn of a root (run 2571)."""
     return screen_spin(tuple(a))
@@ -119,13 +119,14 @@ def charge(a: Root) -> Fraction:
 
 # ---- the insertion, by matrix powers ----------------------------------------------------------------------------
 
-def _graded_powers(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int
-                   ) -> tuple[list[NDArray[np.int64]], list[NDArray[np.int64]]]:
-    """cols[t][k] = (step^t E_a) cut at k corners; rows[s][k] = (E_a^T step^s) cut at k corners; step = (1 + C) S."""
+@disk_cache
+def _graded_powers_cached(start: tuple[int, ...], m_shape: tuple[int, int], m_bytes: bytes, n_ticks: int, k_max: int
+                          ) -> tuple[tuple[NDArray[np.int64], ...], tuple[NDArray[np.int64], ...]]:
+    M = np.frombuffer(m_bytes, dtype=np.int64).reshape(m_shape)
     S = feynman.signed_tick(DAY)
     MS = M @ S
     col = np.zeros((k_max + 1, N_ROOTS), dtype=np.int64)
-    col[0, INDEX[tuple(start)]] = 1
+    col[0, INDEX[start]] = 1
     row = col.copy()
     cols, rows = [col], [row]
     for _ in range(n_ticks):
@@ -138,7 +139,14 @@ def _graded_powers(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int
         row = r
         cols.append(col)
         rows.append(row)
-    return cols, rows
+    return freeze((tuple(cols), tuple(rows)))
+
+
+def _graded_powers(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int
+                   ) -> tuple[tuple[NDArray[np.int64], ...], tuple[NDArray[np.int64], ...]]:
+    """cols[t][k] = (step^t E_a) cut at k corners; rows[s][k] = (E_a^T step^s) cut at k corners; step = (1 + C) S."""
+    return _graded_powers_cached(tuple(start), (int(M.shape[0]), int(M.shape[1])),
+                                 np.ascontiguousarray(M, dtype=np.int64).tobytes(), n_ticks, k_max)
 
 
 def insertion(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
@@ -347,7 +355,7 @@ def _principal(j: int, nyquist: int) -> int:
     return j if j < half else (j - DAY if j > half else nyquist * half)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _phase_weights(nyquist: int) -> tuple[NDArray[np.int64], int]:
     """(W, den): Y = (1/(30^2 den)) sum_(s, s') W[s, s'] . zeta_60^e  S^s X S^s', with
     W(s, s') = sum_(j != j') zeta_30^(-j s - j' s') (zeta_30^m - 1)/(i m), m = j' - j in principal angles;
@@ -371,7 +379,7 @@ def _phase_weights(nyquist: int) -> tuple[NDArray[np.int64], int]:
     return freeze((W, den))
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _tick_powers() -> tuple[NDArray[np.int64], ...]:
     S = feynman.signed_tick(DAY)
     out = [np.eye(N_ROOTS, dtype=np.int64)]
@@ -430,10 +438,29 @@ def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
     return steady, turning
 
 
+@disk_cache
+def _one_loop_modem_cached(start: tuple[int, ...], n_ticks: int, turn_name: str, nyquist: int
+                           ) -> tuple[Fraction, Cyclo]:
+    turn_of = {"turn": turn, "theta_turn": theta_turn, "charge": charge}[turn_name]
+    M = photon_corners()
+    sJ, yJ = insertion_modem(start, M, n_ticks, 2, turn_of, nyquist)
+    sQ, yQ = insertion_modem(start, M, n_ticks, 2, charge, nyquist)
+    if sJ[0] == 0 or sQ[0] == 0:
+        raise ValueError("no tree: the window is not a whole period of the line")
+    if sJ[1] or sQ[1] or not all(cyclo_is_zero(c) for c in (yJ[0], yQ[0], yJ[1], yQ[1])):
+        raise ValueError("the order g_c or the tree's turning part is not zero")
+    r = sJ[2] / sJ[0] - sQ[2] / sQ[0]
+    y = cyclo_add(cyclo_scale(yJ[2], 1 / sJ[0]), cyclo_scale(yQ[2], -1 / sQ[0]))
+    return r, y
+
+
 def one_loop_modem(start: Root, n_ticks: int, turn_of: Callable[[Root], Fraction] = theta_turn, nyquist: int = 1
                    ) -> tuple[Fraction, Cyclo]:
     """(r, y) with a_2 = r + (30/(2 pi)) y through the modem's read-out, the photon's twelve roots as corners:
     a_2 = A_J^(2)/A_J^(0) - A_Q^(2)/A_Q^(0) (the order g_c and the tree's turning part checked zero)."""
+    names = {turn: "turn", theta_turn: "theta_turn", charge: "charge"}
+    if turn_of in names:
+        return _one_loop_modem_cached(tuple(start), n_ticks, names[turn_of], nyquist)
     M = photon_corners()
     sJ, yJ = insertion_modem(start, M, n_ticks, 2, turn_of, nyquist)
     sQ, yQ = insertion_modem(start, M, n_ticks, 2, charge, nyquist)

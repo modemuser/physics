@@ -34,7 +34,7 @@ from numpy.typing import NDArray
 from physics import config, counts
 from physics import particles as P
 from physics.alphabet import DALETH as DAY, GIMEL as HOUR
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import CARTAN, I8, INDEX, ROOT_ARRAY, ROOTS, Root, act, inner, reflection, word
 from physics.machine import tick as TK
 
@@ -63,7 +63,7 @@ def fused_in_node_order() -> NDArray[np.int64]:
     return word(range(1, RANK + 1))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
     """E8's Coxeter elements: the eight simple reflections once each in every order, distinct (one per orientation of
     the tree, 2^7)."""
@@ -76,7 +76,7 @@ def coxeter_elements() -> tuple[NDArray[np.int64], ...]:
 
 # ---- characteristic polynomials as clocks ----------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _cyclotomic_table() -> Mapping[tuple[int, ...], tuple[tuple[int, int], ...]]:
     """Every product of cyclotomic polynomials of degree RANK, by its coefficients."""
     ds = [d for d in range(1, DAY + 1) if sp.totient(d) <= RANK]
@@ -199,7 +199,7 @@ def _a2_components(roots: list[Root]) -> list[list[Root]]:
     return out
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def hour_frame() -> tuple[tuple[Root, ...], tuple[Root, ...], tuple[Root, ...], tuple[Root, ...]]:
     """(colour, family, right, weak): the gluon A2; the A2 of ring roots on the places 1, 2, 3; and the two A2 into
     which the twelve roots orthogonal to both fall: right = e^c, e on places 0, 4 with the ring root between them,
@@ -320,7 +320,7 @@ def _group(gens: list[NDArray[np.int64]]) -> list[NDArray[np.int64]]:
     return list(seen.values())
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def centraliser_of_the_clock_of_five() -> tuple[NDArray[np.int64], ...]:
     """+-w^(6k) y, k = 0 .. 4, y in the Weyl group of the forces' A4 (the roots w^6 keeps): the elements commuting with
     the clock of five, signs tied (minus_one_on_clock_space_in_weyl(5) is False)."""

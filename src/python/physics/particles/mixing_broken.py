@@ -29,7 +29,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import alphabet
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import INDEX, ROOTS
 from physics.machine.tick import DAY
 from physics.modem.modulation import CARRIERS, ramanujan
@@ -70,7 +70,7 @@ def half_tables(sector: str, families: tuple[int, ...] = X.FAMILIES, colour: int
     return (U, D) if sector == "up" else (D, U)
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _terms(name: str) -> tuple[NDArray[np.float64], ...]:
     return freeze(tuple(X._orbit_terms(corners(name))))  # pyright: ignore[reportPrivateUsage]
 
@@ -98,7 +98,7 @@ def carrier_factors() -> dict[int, int]:
     return {d: sum(ramanujan(d, t) for t in range(0, DAY, 2)) for d in CARRIERS}
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def _carrier_day(d: int) -> NDArray[np.float64]:
     return freeze(Ms.day(Ms.standing_higgs_corners(), 0.0, d).real)
 
@@ -162,7 +162,7 @@ def hand_result(sign: int, families: tuple[int, ...] = X.FAMILIES) -> dict:
 
 # ------------------------------------------------------------------------------------------------ (d) histories
 
-@lru_cache(maxsize=None)
+@disk_cache
 def corners(name: str) -> NDArray[np.float64]:
     """The corners of the standing roots of a name at the amplitudes the lifted tick carries ('H': the neutral L, Lbar)."""
     if name == "H":
@@ -195,7 +195,7 @@ def two_corner_matrix(name: str) -> NDArray:
     return ordered_sum(_frames((name,), 0.0), 2).real
 
 
-@lru_cache(maxsize=None)
+@disk_cache
 def history_matrix(S: tuple[str, ...], reading: str, delta: float) -> NDArray:
     frames = _frames(S, delta)
     if reading == "three":

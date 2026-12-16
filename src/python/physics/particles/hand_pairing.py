@@ -32,7 +32,7 @@ import numpy as np
 
 from physics import alphabet
 from physics import particles as P
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import inner
 from physics.particles import composites as C
 from physics.particles import masses as Ms
@@ -47,12 +47,12 @@ ENTRY_TOL = 10 ** -9                                              # an entry of 
 
 # ------------------------------------------------------------------------------------------------ the pairs
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _standing() -> frozenset:
     return frozenset(Ms.standing_higgs())
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def _day() -> np.ndarray:
     return freeze(Ms.standing_day(Ms.standing_higgs()))
 
@@ -264,7 +264,7 @@ def with_one_gluon_u(sector: str) -> frozenset:
                      for g in P.of("gluon"))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def largest_pair_u() -> Fraction:
     """the largest |u| over every sum of two roots: delta = sigma_e sigma_o cannot fall below its value there"""
     from physics.e8 import ROOTS

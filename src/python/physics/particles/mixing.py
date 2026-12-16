@@ -41,7 +41,7 @@ from numpy.typing import NDArray
 
 from physics import alphabet, counts
 from physics import particles as P
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.e8 import INDEX
 from physics.machine.tick import DAY
 from physics.particles import feynman
@@ -143,7 +143,7 @@ def neutrino_doublet_root(j: int) -> tuple[P.Particle, int]:
 
 # ------------------------------------------------------------------------------------------------ the days
 
-@lru_cache(maxsize=None)
+@disk_cache
 def day(delta: float = 0.0) -> NDArray[np.complex128]:
     """The package's day of the standing neutral L and Lbar at the observer's turn delta (delta = 0: hand_pairing's)."""
     return freeze(Ms.day(Ms.standing_higgs_corners(), delta))

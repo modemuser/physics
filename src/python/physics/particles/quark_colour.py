@@ -35,7 +35,7 @@ from fractions import Fraction
 from functools import lru_cache
 
 from physics import alphabet, config
-from physics.cache import freeze
+from physics.cache import disk_cache, freeze
 from physics.data import codata
 from physics.alphabet import DALETH
 from physics.modem import unification as U
@@ -115,7 +115,7 @@ def angle_at(branch: str, mu: float, convention: str = "common") -> tuple[float,
     return branch_angle(branch, masses_at(mu, convention))
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def package_scales() -> Mapping[str, float]:
     """the scales the package names (MeV), lowest first"""
     mz = M.mass("S044").value
@@ -172,7 +172,7 @@ def targets(sector: str) -> dict[str, Fraction]:
             "leptons": lep, "floor": K.side_product(H.largest_pair_u())}
 
 
-@lru_cache(maxsize=1)
+@disk_cache
 def run_verdict(n_points: int = 400) -> Mapping[tuple[str, str, str], tuple]:
     """(branch, convention, target) -> its crossings from 2 GeV to the Planck mass"""
     return freeze({(branch, conv, name): crossings(branch, conv, float(t), n_points)

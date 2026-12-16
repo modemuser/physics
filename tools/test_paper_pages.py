@@ -6,6 +6,7 @@
     ("One work at four lengths ...") is not repeated in the middle of the page;
   * a formula on its own line has room above and below, as it had when MathJax drew it (about 1em): "they have no
     margin, top and bottom, and they look squashed";
+  * a sized bracket that carries a power (\\Big)^2) is drawn at its size, as the opening one is;
   * a PDF's links to the other levels go to the site, physics.misera.org, not an old address (no redirects).
 
     python tools/test_paper_pages.py        (reads the built site/; scripts/webbook.py builds it)
@@ -55,8 +56,23 @@ def test_display_formulas_have_room() -> None:
     css = open(os.path.join(SITE, "site.css"), encoding="utf-8").read()
     m = re.search(r'math\[display="block"\][^{]*\{([^}]*)\}', css)
     assert m, "no rule for math[display=\"block\"] in site/site.css"
-    margin = re.search(r"margin:\s*([\d.]+)em\s+(?:0|auto)", m.group(1))
-    assert margin and float(margin.group(1)) >= 0.8, m.group(1)
+    margin = re.search(r"margin:\s*([\d.]+)em\s+(?:0|auto)(?:\s+([\d.]+)em)?", m.group(1))
+    assert margin, m.group(1)
+    top, bottom = float(margin.group(1)), float(margin.group(2) or margin.group(1))
+    # more above than below: a formula's own depth (sums' limits, subscripts) already opens the space below it
+    assert top >= 1.25 and bottom >= 0.8, (top, bottom)
+
+
+def test_a_sized_bracket_with_a_power_stretches() -> None:
+    # \Big)^2: pandoc makes the bracket the base of an msup, where Chrome does not stretch it ("a bracket problem")
+    pat = re.compile(r"<(msup|msub|msubsup)><mo[^>]*\bminsize=")
+    bad = []
+    for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
+        if os.path.exists(path):
+            n = len(pat.findall(open(path, encoding="utf-8").read()))
+            if n:
+                bad.append(f"{os.path.relpath(path, SITE)}: {n}")
+    assert not bad, bad
 
 
 def test_the_pdfs_link_the_site() -> None:

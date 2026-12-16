@@ -866,8 +866,8 @@ details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px;
 html:has(section.wbsec) { scroll-behavior: auto; }
 /* Formulas are MathML, drawn by the browser (scripts/webbook.py): a font with a MATH table stretches brackets and roots. */
 math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
-/* A formula on its own line gets the room MathJax gave it (1em above and below); a wide one scrolls, not the page. */
-math[display="block"] { margin: 1em 0; padding: .15em 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* A formula on its own line gets room around it, more above than below (its own depth opens the space below); a wide one scrolls. */
+math[display="block"] { margin: 1.35em 0 1em; padding: .15em 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 h1.title { font-size: 1.85rem; line-height: 1.22; margin: 1.4rem 0 .45rem; letter-spacing: -.01em; font-family: var(--font-head); }
 p.subtitle { font-size: 1.22rem; line-height: 1.38; margin: -.1rem 0 .7rem; color: var(--fg); opacity: .86; }
 p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }

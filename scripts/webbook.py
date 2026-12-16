@@ -263,6 +263,7 @@ $body$
     )
     # a mark inside a formula (scripts/webbook.lua writes it as text in brackets): gray, as in the PDF
     t = re.sub(r'<mtext((?: [a-z]+="[^"]*")*)>(\[[A-Z]{1,2} [^\]<]{1,60}\])</mtext>', r'<mtext\1 mathcolor="gray">\2</mtext>', t)
+    t = stretch_sized_scripts(t)
     t = re.sub(r'(src=")(?:\./)?figures/([^"]+?)\.pdf"', lambda m: f'{m.group(1)}paper/figures/{m.group(2)}.svg"', t)
     t = re.sub(r'<table\b.*?</table>', lambda m: f'<div class="table-scroll">{m.group(0)}</div>', t, flags=re.S)
     if 'WBPAGESSHEETSFULL' in t:
@@ -493,6 +494,17 @@ def apply_chapter_keys(t):
 _TEX_IN_HTML = re.compile(r'\\\((.+?)\\\)|\\\[(.+?)\\\]', re.S)
 
 
+def stretch_sized_scripts(t: str) -> str:
+    """A sized bracket that carries a power (\\Big)^2): pandoc makes the bracket the base of an <msup>, where Chrome
+    does not stretch it (Tom, 16 Dec: "a bracket problem"). The bracket goes into an <mrow> with a zero-width strut,
+    which gives it a size to stretch to; its own minsize and maxsize then fix the size, and the power sits as in TeX."""
+    def one(m):
+        attrs = re.sub(r' form="[^"]*"', '', m.group(2))
+        return (f'<{m.group(1)}><mrow><mo{attrs}>{m.group(3)}</mo>'
+                '<mspace width="0" height=".8em" depth=".3em"></mspace></mrow>')
+    return re.sub(r'<(msup|msub|msubsup)><mo((?: [a-z-]+="[^"]*")* minsize="[^"]*"(?: [a-z-]+="[^"]*")*)>([^<]*)</mo>', one, t)
+
+
 def mathml_in_html(h: str) -> str:
     """Every \\(...\\) and \\[...\\] in a piece of HTML rendered to MathML, all in one pandoc call."""
     found = list(dict.fromkeys(m.group(0) for m in _TEX_IN_HTML.finditer(h)))
@@ -508,7 +520,7 @@ def mathml_in_html(h: str) -> str:
     if len(out) != len(found):
         sys.exit(f'mathml_in_html: {len(found)} formulas in, {len(out)} out')
     rep = {f: out[i] for i, f in enumerate(found)}
-    return _TEX_IN_HTML.sub(lambda m: rep[m.group(0)], h)
+    return _TEX_IN_HTML.sub(lambda m: stretch_sized_scripts(rep[m.group(0)]), h)
 
 
 # ---- the book, a page per chapter (16 Dec) ------------------------------------------------------------------------

@@ -88,9 +88,10 @@ if __name__ == '__main__':
         fetch(IE, 'nist_ionization_energies.csv')
         for sp in FIRST:
             levels(sp)
-    elif args == ['--z36']:
+    elif args == ['--z36']:                                             # a table already here is kept as it was fetched
         for sp in z36():
-            levels(sp)
+            if not os.path.exists(os.path.join(HERE, 'nist_levels_' + sp.replace(' ', '_') + '.csv')):
+                levels(sp)
     else:
         for sp in args:
             levels(sp)

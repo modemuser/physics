@@ -360,14 +360,15 @@ jobs:
           for f in note letter article questions book; do tectonic "$f.tex"; done
       - name: Name the PDFs for a download folder
         run: |
-          # Exceptional-Universe-<Level>-<version>.pdf; each PDF's levels line links to these names of its own version
+          # Counts-and-Reflections-<Level>-<version>.pdf; each PDF's levels line links to these names of its own version
           v="$(git describe --tags --always)"
           mkdir -p dist
           for f in note letter article questions book; do
             L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
-            cp "paper/$f.pdf" "dist/Exceptional-Universe-$L-$v.pdf"
-            # the same without the version: releases/latest/download/Exceptional-Universe-<Level>.pdf is always the newest
-            cp "paper/$f.pdf" "dist/Exceptional-Universe-$L.pdf"
+            cp "paper/$f.pdf" "dist/Counts-and-Reflections-$L-$v.pdf"
+            # the same without the version: releases/latest/download/Counts-and-Reflections-<Level>.pdf is always the newest
+            cp "paper/$f.pdf" "dist/Counts-and-Reflections-$L.pdf"
+            cp "paper/$f.pdf" "dist/Exceptional-Universe-$L.pdf"   # alias: the first title's links already given out still resolve
           done
           # the stable page that always lists the current PDFs (the README links here)
           SITE_TITLE="$(python3 -c 'import html, sys; sys.path.insert(0, "tools"); import site_common as s; print(html.escape(s.SITE_TITLE))')"
@@ -377,7 +378,7 @@ jobs:
             echo "<h1>${SITE_TITLE}: the papers</h1><p>${SITE_SUBTITLE}</p><p>Version $v. Older versions: the repository's releases.</p><ul>"
             for f in note letter article book questions; do
               L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
-              echo "<li><a href=\"Exceptional-Universe-$L-$v.pdf\">$L</a> (<a href=\"../$f.html\">web page</a>)</li>"
+              echo "<li><a href=\"Counts-and-Reflections-$L-$v.pdf\">$L</a> (<a href=\"../$f.html\">web page</a>)</li>"
             done
             echo '</ul>'
           } > dist/index.html

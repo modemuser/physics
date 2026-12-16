@@ -296,7 +296,7 @@ def check_titles(site_dir: str) -> None:
         fp = os.path.join(site_dir, rel)
         txt = open(fp, encoding="utf-8").read()
         assert SITE_TITLE in txt, f"{rel} missing SITE_TITLE"
-        masked = re.sub(r"Exceptional-Universe-[A-Za-z0-9._-]+\.pdf", "", txt)
+        masked = txt
         assert "Exceptional" not in masked, f"{rel} still contains 'Exceptional'"
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert SITE_SUBTITLE in idx_txt, "index.html missing SITE_SUBTITLE"

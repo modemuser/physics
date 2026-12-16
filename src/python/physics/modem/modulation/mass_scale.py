@@ -22,6 +22,17 @@ even under r -> -r, so each gives the electron the proton's alpha_G:
     seesaw_mass_squared(root)        m^2 = 4 E_e E_o (CRY-NEW-285)
     pivot_exponent(a, b)             n with a b = 2^-n (masses in Planck masses): the pivot P^2 = m_a m_b
     reading_for_coupling(alpha_G)    the u >= 0 where the bare alpha_em(u) 2^-gravity_halvings equals alpha_G
+
+The odd readings (run 2780): readings that change under r -> -r. The counts (E, Q) are even (g_t -> -g_t keeps which
+ticks carry a bit), so the root's own shares are the same at both ends, and on the proton's seesaw E = Q = 15: N = 1.
+The shares swapped, (alpha, omega) -> (omega, alpha), is u -> -u, the Mercator's phi -> -phi, N = e^(-2 phi) -> 1/N;
+the day sum f = <alpha, b> is odd. Each candidate is a reading, none reaches m_p/m_e (tests/modem/modulation/test_one_seesaw):
+
+    own_clock(root)                  N = alpha/omega = E/Q from the root's own counts
+    ends_by_the_shares(u, a, b)      alpha^a omega^b at u over the same at -u: N(u)^(a - b)
+    share_exponent_for(ratio, u)     the k with N(u)^k = ratio: ln ratio/ln N(u)
+    per_carrying_tick(root, u, how)  e^(-Q x), x = u ("linear") or atanh u ("mercator"), Q the root's carrying ticks
+    halvings_of_the_day_sum(root)    2^-f, f the root's day sum
 """
 from __future__ import annotations
 
@@ -97,3 +108,41 @@ def reading_for_coupling(alpha_G: float) -> float:
     if not 0 <= edge <= 1:
         raise ValueError(f"no u in [0, 1] reads alpha_G = {alpha_G}")
     return math.sqrt(1 - edge)
+
+
+# ---------------------------------------------------------------- the odd readings (run 2780)
+
+def own_clock(root) -> Fraction:
+    """N = alpha/omega = E/Q from the root's own counts (modem.readout.counts): even under r -> -r; 1 on the proton's
+    seesaw (E = Q = 15)"""
+    from physics.modem import readout
+    e, q = readout.counts(root)
+    return Fraction(e, q)
+
+
+def ends_by_the_shares(u: Fraction, a: int, b: int) -> Fraction:
+    """alpha^a omega^b read at u over the same read at -u, the shares swapped at the other end:
+    (alpha/omega)^a (omega/alpha)^b = N(u)^(a - b), N = (1 - u)/(1 + u)"""
+    al, om = alphabet.alpha_omega_from_u(Fraction(u))
+    return (al ** a * om ** b) / (om ** a * al ** b)
+
+
+def share_exponent_for(ratio: float, u: Fraction) -> float:
+    """k with N(u)^k = ratio: the exponent a - b a reading in the shares would need to give the ratio between the ends"""
+    return math.log(ratio) / math.log(float(alphabet.clock(Fraction(u))))
+
+
+def per_carrying_tick(root, u: Fraction, how: str) -> float:
+    """e^(-Q x): a factor e^(-x) on each of the root's Q carrying ticks, x = u ("linear", odd in u) or the Mercator
+    coordinate atanh u ("mercator", e^(-phi) = sqrt N)"""
+    from physics.modem import readout
+    q = readout.counts(root)[1]
+    x = {"linear": float(u), "mercator": math.atanh(float(u))}[how]
+    return math.exp(-q * x)
+
+
+def halvings_of_the_day_sum(root) -> Fraction:
+    """2^-f, f = <alpha, b> the root's day sum (modem.day_sums; the stack's level falls by f a day): odd, 2^3 and 2^-3
+    on the proton's seesaw"""
+    from physics.modem import day_sums
+    return Fraction(2) ** -day_sums.day_sum(root)

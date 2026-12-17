@@ -101,3 +101,31 @@ Branch `gem/2795`, branched from `cloud` tip (`3075310d`, after `clean/math-pure
 - Methods 3 and 4 analyze the `290` non-test library modules (`physics.*` excluding `physics.tests.*`) via Python AST imports; dynamic `pkgutil.iter_modules` / `importlib.import_module` plugin scans (`test_freeze`, `test_config`, `test_ansatze`) are captured dynamically by Method 1 (`read_graph.py`), not static AST imports.
 - Temporal coupling (Method 6) is commit-history evidence whose pair count varies (`114 / 152 / 316`) with the bulk-commit file threshold (`15 / 25 / 50`), so co-change pairs are triage leads only.
 - Pairwise covering array (Method 7) achieved 100% design coverage over all 724 connected pairs (`130` rows), but `7200s` execution finished `20/130` Stage-1 rows and `368/5307` queued Stage-2 localizations (`test_sites` / Tier-2 hub interactions remain largely unrun in this 2-hour window).
+
+## Follow-up (18 Dec): the three settings no physics test read
+
+The owner: "The 3 settings need tests." Searched first: the read graph (`read_graph.json`) and `mutation_score.md` name
+`ecg_basis`, `echo_reflectivity`, `echo_surface_links` as untested. What was new relative to which record: helium's
+targets already stood in `observer/atoms/test_many_electron` (run 2738), but that module is one of the three 180 s
+timeouts the read graph and the fuzz skip; the echo targets (runs 2705, 2706) were tested only with no surface, where
+neither echo setting is read.
+
+Tests (targets first, each with its source):
+- `ecg_basis`: helium's targets moved into their own chapter, `tests/observer/atoms/test_correlated.py` (15 s cold):
+  ground state -2.903724377 E_h (Aznabaev, Bekbaev, Korobov 2018) to 1e-5; first ionization (NIST ASD) to 1e-3; 1s2s
+  split (NIST) to 1e-3; 2 3S and 2 1S (Aznabaev et al.) to 1e-4; the one-electron ion -Z^2/2 guard; the swap-sign guard.
+  Lithium (300 Gaussians, 1.5 min cold) and the table H to Ca stay in `test_many_electron`. Green at once: a reproduction
+  of run 2738's numbers, now traced.
+- `echo_reflectivity`, `tests/observer/spacetime/test_echoes.py`: (e) Oshita, Wang, Afshordi 2020: R = exp(-w/(2 T_H)),
+  T_H = 1/(8 pi M) (Hawking 1975), through `echoes.reflectivity`, to 1e-9 at three pitches; (a') LVK's no significant
+  echoes with a surface put in one link out: A_1 = |T|^2 R = 0.0034 < 0.01 (|T|^2 = 0.369 at the l=2 mode).
+- `echo_surface_links`, `tests/observer/spacetime/test_spinning.py`: (e') Abedi et al. 0.2925 +- 0.0092 s with a surface
+  put in, spinning remnant: 0.2974 s at one link (run 2706's number, now a test). The default package (no surface) keeps
+  (e) as an expected failure.
+
+Mutation check (`three_settings_fuzz.json`; incremental fuzz, 124 s): `ecg_basis` small basis: 5 red (all helium
+targets and the one-electron guard; He ground -2.90070). `echo_reflectivity` 'full': 2 red (A_1 = 0.369). 
+`echo_surface_links` 0: 1 red (delay infinite); 2 and 3: none red (0.2952 s, 0.2939 s, inside Abedi's sigma: the target
+pins the surface's distance only to its logarithm, 8M(1 + 1/sqrt(1 - a^2))/2 ln 2 = 2.3 ms a doubling against a 9.2 ms
+sigma). Read graph: 295 modules, 3255 tests; unread fuzzable settings by physics tests 4 -> 1 (`lens_plane`, an
+unwired label). The three `test_target_*` marks in `test_se_mutation` are removed.

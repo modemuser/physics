@@ -111,6 +111,7 @@ from .math.e8 import test_bulk_boundary
 from .math.e8 import test_orders
 from .math.e8 import test_honeycomb_in_e10
 from .observer.atoms import test_many_electron
+from .observer.atoms import test_correlated
 from .observer.atoms import test_spin_orbit
 from .observer.atoms import test_nist_levels, test_nist_pins
 from .observer.atoms import test_breit
@@ -213,6 +214,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("e8/bulk boundary", test_bulk_boundary), ("machine/bulk boundary", test_bulk_boundary_machine), ("modem/bulk boundary", test_bulk_boundary_modem), ("observer/bulk boundary", test_bulk_boundary_observer),
     ("e8/honeycomb in e10", test_honeycomb_in_e10), ("modem/honeycomb in e10", test_honeycomb_in_e10_modem),
     ("atoms/many electron", test_many_electron),
+    ("observer/atoms/correlated", test_correlated),
     ("atoms/spin orbit", test_spin_orbit),
     ("atoms/nist levels", test_nist_levels),
     ("atoms/nist pins", test_nist_pins),

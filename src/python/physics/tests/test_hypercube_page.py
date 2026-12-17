@@ -24,7 +24,7 @@ from itertools import product
 from fractions import Fraction
 
 from physics.observer.sheets import cheatsheet, views_sheet
-from physics.math import cube, tree
+from physics.math import alphabet, cube, tree
 from physics.observer import si
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
@@ -435,7 +435,7 @@ def test_invert_puts_the_switches_square_at_the_centre_and_ours_around_them() ->
             e = [a - b for a, b in zip(pts[i]["w"], pts[j]["w"])]
             assert sorted(abs(x) for x in e) == [0, 0, 0, 1], e
         if name == "bits":                                  # face-on: the Coxeter plane of the 4-cube, every edge equal
-            face = [(math.cos(k * math.pi / 4), math.sin(k * math.pi / 4)) for k in range(4)]
+            face = [(math.cos(k * alphabet.half_turn() / 4), math.sin(k * alphabet.half_turn() / 4)) for k in range(4)]
             drawn = lambda e: math.hypot(sum(x * f[0] for x, f in zip(e, face)), sum(x * f[1] for x, f in zip(e, face)))
             lens = [drawn([a - b for a, b in zip(pts[i]["w"], pts[j]["w"])]) for i, j in v["switch_edges"]]
             assert max(lens) - min(lens) < 1e-12

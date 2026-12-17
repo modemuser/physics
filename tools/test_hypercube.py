@@ -65,6 +65,17 @@ def test_the_standard_view_button_keeps_playing() -> None:
     assert "playing = false" not in body, "the reader presses play again after it today; it keeps playing"
 
 
+def test_the_page_opens_in_the_si_view() -> None:
+    """Target (the owner, 18 Dec: "I want the SI thing to be the default because it's very pretty"): with no anchor the
+    cube opens over the SI's base units; the bits view is one click away and at #bits."""
+    page = _page()
+    assert 'let view = "SI"' in page, "the script's starting view is not SI"
+    assert re.search(r'value="SI" checked', page), "the SI radio is not the checked one"
+    assert re.search(r'<h1 data-view="SI">', page) and re.search(r'<h1 data-view="bits" hidden>', page), \
+        "the SI heading is not the one shown before the script runs"
+    assert '"#bits"' in page, "the bits view has no anchor of its own"
+
+
 def test_site_hypercube_lives_at_hypercube_index() -> None:
     hc_path = ROOT / "site" / "hypercube" / "index.html"
     assert hc_path.is_file(), f"missing {hc_path}"
@@ -107,7 +118,7 @@ def test_no_html_page_under_site_links_to_old_hypercube_path() -> None:
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SIZES = ((1280, 1000), (390, 900))
-VIEWS = (("bits", ""), ("bits inverted", "&invert"), ("tick", "#tick"))
+VIEWS = (("bits", "#bits"), ("bits inverted", "&invert#bits"), ("tick", "#tick"))
 MAX_SHARE = 0.15                 # the most two labels may overlap: 15 per cent of the smaller one's area
 
 

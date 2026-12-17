@@ -799,16 +799,16 @@ body:not(.inverted) .cap p.inv { display: none; }
 <body>
 <main class="site-wrap">
 <section>
-<h1 data-view="bits">The cube of physics as a tesseract over length, duration, mass and the bit</h1>
-<h1 data-view="SI" hidden>The cube of physics as the SI draws it, over time, length, mass and temperature</h1>
+<h1 data-view="bits" hidden>The cube of physics as a tesseract over length, duration, mass and the bit</h1>
+<h1 data-view="SI">The cube of physics as the SI draws it, over time, length, mass and temperature</h1>
 <h1 data-view="tick" hidden>From the tick: a family tree of the tick and the bit, down to the mass and every law</h1>
 <div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
 <div class="tree-scroll" data-view="tick" hidden>%%TREE%%</div>
 </section>
 <aside>
 <fieldset><legend>base units</legend>
-<label><input type="radio" name="frame" value="bits" checked> %%VIEW_BITS%%</label>
-<label><input type="radio" name="frame" value="SI"> %%VIEW_SI%%</label>
+<label><input type="radio" name="frame" value="bits"> %%VIEW_BITS%%</label>
+<label><input type="radio" name="frame" value="SI" checked> %%VIEW_SI%%</label>
 <label><input type="radio" name="frame" value="tick"> %%VIEW_TICK%%</label>
 </fieldset>
 <fieldset id="motion"><legend>motion</legend>
@@ -905,7 +905,7 @@ computed from the constants.</p>
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
-let view = "bits", V = D.views[view], P = V.points;
+let view = "SI", V = D.views[view], P = V.points;
 const ang = [0, 0, 0, 0, 0, 0];                               // one angle a plane of the view (V.planes)
 const SPIN = 0.15;
 const LAYERS = [
@@ -1266,7 +1266,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 buildControls();
-setView(location.hash === "#si" ? "SI" : location.hash === "#tick" ? "tick" : view);
+setView(location.hash === "#bits" ? "bits" : location.hash === "#tick" ? "tick" : view);
 syncPlay();
 if (location.hash === "#standard") { standardView(); tween = null; ang.fill(0); yaw = 0.5; pitch = 0.28; }
 if (ASK.has("invert")) setInvert(true, true);                  // a check, or a link: the switches' basis at once

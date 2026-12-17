@@ -989,7 +989,7 @@ _DISPLAY = __import__("re").compile(
     r"\\\[(.*?)\\\]|\$\$(.*?)\$\$|\\begin\{(equation|align|gather|multline|eqnarray)(\*?)\}(.*?)\\end\{\3\4\}", 16)
 _INLINE = __import__("re").compile(r"(?<!\\)\$(?!\$)(.+?)(?<!\\)\$|\\\((.+?)\\\)", 16)
 _FLOATS = __import__("re").compile(
-    r"\\begin\{(table|figure)\*?\}.*?\\end\{\1\*?\}|\\begin\{tabular\*?\}.*?\\end\{tabular\*?\}", 16)
+    r"\\begin\{(table|figure|longtable)\*?\}.*?\\end\{\1\*?\}|\\begin\{tabular\*?\}.*?\\end\{tabular\*?\}", 16)
 
 
 def _expanded_paper(name: str) -> str:

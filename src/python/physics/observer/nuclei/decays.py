@@ -39,6 +39,7 @@ import numpy as np
 from physics import config
 from physics.cache import freeze
 from physics.data import codata, iaea
+from physics.math import alphabet
 from physics.observer.nuclei import chart as C
 from physics.observer.nuclei import end_of_table as EOT
 
@@ -218,7 +219,7 @@ def _fermi_integral(z_daughter: int, w0: float, sign: int) -> float:
     w = 1 + (w0 - 1) * (_GL_X + 1) / 2
     p = np.sqrt(w * w - 1)
     eta = sign * _c("fine-structure constant") * z_daughter * w / p
-    x = 2 * math.pi * eta
+    x = alphabet.turn() * eta
     with np.errstate(over="ignore"):
         F = np.where(np.abs(x) < 1e-12, 1.0, x / -np.expm1(-x))
     return float(np.sum(_GL_W * F * p * w * (w0 - w) ** 2) * (w0 - 1) / 2)
@@ -245,7 +246,7 @@ def capture_half_life(Z: int, N: int, q: float | None = None) -> float:
     if not Q > 0:
         return INF
     me = _c("electron mass energy equivalent in MeV")
-    f = 2 * math.pi * (_c("fine-structure constant") * Z) ** 3 * (Q / me) ** 2
+    f = alphabet.turn() * (_c("fine-structure constant") * Z) ** 3 * (Q / me) ** 2
     f += _fermi_integral(Z - 1, 1 + (Q - 2 * me) / me, -1)
     return _ft() / f
 

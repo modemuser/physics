@@ -777,12 +777,10 @@ def test_the_article_keeps_its_cadence_2() -> None:
     _article_section_cadence(ARTICLE_BODY[1])
 
 
-@expected_failure(_ARTICLE_CADENCE_MISS)
 def test_the_article_keeps_its_cadence_3() -> None:
     _article_section_cadence(ARTICLE_BODY[2])
 
 
-@expected_failure(_ARTICLE_CADENCE_MISS)
 def test_the_article_keeps_its_cadence_4() -> None:
     _article_section_cadence(ARTICLE_BODY[3])
 

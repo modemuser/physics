@@ -19,10 +19,13 @@ physics.observer.si, physics.math.cube, physics.math.tree, physics.modem.modulat
   * "SI", as the SI draws it: (T, L, M, Theta), the kelvin a base unit. The constants span D4; the corners (+-1/2)^4,
     doubled, in two classes of triality, the axes doubled, the 24 roots at the tesseract's square faces; laws at
     cube.LAWS with k_B. Six rotation planes; its cube of switches hbar, G, k_B at cube.over_axes;
-  * "tick", the ladder from the tick (anchor #tick): tick, bit, length, mass, lit up as points of the bits tesseract,
-    each with its formula, its generation in the tree of the tick and the bit (tree.tick_and_bit_tree, run 2778) and
-    its value in SI (si.tick_seconds, si.in_si; the proton through mass_scale, run 2778); the tick's powers are the T
-    axis.
+  * "tick", from the tick (anchor #tick), a family tree, flat and 2-D, no tesseract (Tom, 17 Dec: "I have a simple
+    picture like a tree in mind"): tree.tick_and_bit_tree to the generation where the last law is whole, the tick on
+    top, the bit below, one row a generation, each node its cell tick^a bit^k with its quantities and laws, each edge
+    from its two parents with x or /; a wide row counts its unnamed nodes. The path tick, bit, area, mass is lit with
+    its values in SI (si.tick_seconds, si.in_si; the proton through mass_scale, run 2778).
+The bits and SI views have an invert button: the drawing moves into the switches' own basis (c, hbar/c, G/c^2, k_B),
+the yellow figure square at the centre and ours around it, skewed by the inverse Gram matrix (invert()).
 The page states each law that moves between the SI's frame and bits: its corner and place in each.
 
 The lift of a law: a group hbar^a G^b k_B^d of the cube (c = 1) is taken with the power of c that makes each constant
@@ -263,6 +266,7 @@ def view(name: str) -> dict:
     switch_edges = [[a["id"], b["id"]] for k, a in enumerate(sws) for b in sws[k + 1:]
                     if sum(x != y for x, y in zip(a["s"], b["s"])) == 1]
 
+    out_inv = invert(points, axes)
     equations = [f"{monomial(si.root(n, axes), axes)} = {units(si.root(n, axes), axes)}" for n in si.CONSTANTS]
     planck = [f"{AXIS_SYMBOL[n]} = {monomial([int(n == m) for m in axes], axes)}" for n in axes]
     layers = {"corner-even": "corners, even class", "corner-odd": "corners, odd class", "axis": "axes (doubled)",
@@ -276,7 +280,7 @@ def view(name: str) -> dict:
     out = {"frame": name, "axes": words, "sym": sym, "dims": 4, "planes": PLANES,
            "points": points, "edges": edges, "caps": caps, "switch_edges": switch_edges,
            "equations": equations, "planck": planck, "between": between, "layers": layers, "counts": counts,
-           "key": _key(name, counts)}
+           "key": _key(name, counts), "invert": out_inv}
     if bits:                                           # the slice bit = 0, where every law sits: the cube of D3's dual
         mids = [p for p in points if p["kind"] == "mid" and p["v"][3] == 0]
         out["slice"] = [[a["id"], b["id"]] for k, a in enumerate(mids) for b in mids[k + 1:]
@@ -285,6 +289,28 @@ def view(name: str) -> dict:
         out["gram"] = [[sum(x * y for x, y in zip(si.root(m, axes), si.root(n, axes))) for n in SWITCHES]
                        for m in SWITCHES]
     return out
+
+
+def invert(points: list[dict], axes: tuple) -> dict:
+    """the switches' own basis (Tom, 17 Dec: "an invert button that puts the yellow tesseract nicely ordered in the
+    center and our nicely ordered cube around it"): every point v = sum_i s_i root_i (c, hbar/c, G/c^2, k_B, si.root)
+    gets w = s - centre, the centre the yellow figure's own, so the yellow corners are {-1/2, 1/2}^4 (in the SI's frame,
+    where c stays on, {0} x {-1/2, 1/2}^3). The switches' Gram matrix is not the identity: drawn in w, ours carries
+    its inverse, the skew the yellow figure had before."""
+    inv = si._inverse([[Fraction(x) for x in si.root(n, axes)] for n in SWITCHES])
+    coords = lambda v: [sum(Fraction(v[j]) * inv[j][i] for j in range(4)) for i in range(4)]
+    yellow = [coords(p["v"]) for p in points if p["kind"] == "switch"]
+    centre = [sum(y[i] for y in yellow) / len(yellow) for i in range(4)]
+    for p in points:
+        s = coords(p["v"])
+        assert [sum(s[i] * si.root(n, axes)[j] for i, n in enumerate(SWITCHES)) for j in range(4)] == list(p["v"])
+        p["w"] = [float(x - c) for x, c in zip(s, centre)]
+    gram = [[Fraction(sum(x * y for x, y in zip(si.root(m, axes), si.root(n, axes)))) for n in SWITCHES]
+            for m in SWITCHES]
+    ours = si._inverse(gram)
+    return {"basis": list(SWITCHES), "sym": [monomial(si.root(n, axes), axes) for n in SWITCHES],
+            "centre": [float(x) for x in centre], "gram": [[int(x) for x in r] for r in gram],
+            "gram_ours": [[str(x) for x in r] for r in ours]}
 
 
 def _sup(base: str, x) -> str:
@@ -331,15 +357,186 @@ def ladder() -> list[dict]:
     return out
 
 
+TREE_DEPTH = 4                     # the generation where the last law (Hawking's luminosity) is whole
+ROW_SHOW_ALL = 6                   # a row of at most this many nodes shows them all; a wider one counts its unnamed
+BOX_W, GAP, ROW_GAP, PAD = 150, 14, 46, 16
+FONT = {"cell": (13, 17), "q": (11, 14), "law": (10, 12.5), "val": (10.5, 13.5)}   # size, line height
+CHAR_W = {"cell": 7.6, "q": 6.2, "law": 5.5, "val": 6.0}                       # a wide average, to wrap safely
+OP_SIGN = {"times": "×", "over": "÷"}
+TREE_STEPS = {(1, 0): "tick", (0, 1): "bit", (2, 0): "area", (-1, 0): "mass"}
+
+
+def cell_text(cell) -> str:
+    """tick^a bit^k as the tree writes it: tick, bit, tick², tick⁻¹ bit, and 1 for tick⁰ bit⁰"""
+    part = lambda name, x: "" if x == 0 else name if x == 1 else name + str(x).translate(SUP)
+    return " ".join(t for t in (part("tick", cell[0]), part("bit", cell[1])) if t) or "1"
+
+
+def _wrap(text: str, kind: str, width: float = BOX_W - 14) -> list[str]:
+    n = max(8, int(width / CHAR_W[kind]))
+    lines, cur = [], ""
+    for word in text.split(" "):
+        if cur and len(cur) + 1 + len(word) > n:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = (cur + " " + word).strip()
+    return lines + ([cur] if cur else [])
+
+
+def _sci_text(x: float, unit: str, digits: int = 4) -> str:
+    m, e = f"{x:.{digits - 1}e}".split("e")
+    return f"{m} × 10{str(int(e)).translate(SUP)} {unit}"
+
+
+def _path_values(steps: dict) -> dict[tuple, tuple[list[dict], list[str]]]:
+    """the lit nodes' values (from the ladder: CODATA through the package) and the lines that print them"""
+    t, b, L, m = steps["tick"], steps["bit"], steps["length"], steps["mass"]
+    return {
+        (1, 0): ([{"name": "t_P", "value": t["value"], "unit": "s"}, {"name": "c·tick", "value": L["value"], "unit": "m"}],
+                 [f"t_P = {_sci_text(t['value'], 's')}", "length c·tick", f"= {_sci_text(L['value'], 'm')}"]),
+        (0, 1): ([{"name": "k_B ln 2", "value": b["value"], "unit": "J/K"}],
+                 ["k_B ln 2", f"= {_sci_text(b['value'], 'J/K')}"]),
+        (2, 0): ([{"name": "one bit of horizon", "value": b["area_m2"], "unit": "m²"}],
+                 ["one bit of horizon:", "4 ln 2 (c·tick)² =", _sci_text(b["area_m2"], "m²")]),
+        (-1, 0): ([{"name": "m_P", "value": m["value"], "unit": "kg"}, {"name": "m_p", "value": m["proton"], "unit": "kg"}],
+                  [f"m_P = {_sci_text(m['value'], 'kg')}", "proton m_p = m_P √α_G", f"= {_sci_text(m['proton'], 'kg', 6)}"]),
+    }
+
+
+def tree_layout(steps: list[dict]) -> dict:
+    """tree.tick_and_bit_tree to TREE_DEPTH drawn flat: the tick on top, the bit below it, then one row a generation.
+    A row of at most ROW_SHOW_ALL nodes shows them all; a wider one shows its named nodes (a quantity or a law there)
+    and counts the rest. Each node is a box with its cell, its quantities, its laws; each edge runs from a parent to
+    the node's operation (× or ÷), which sits just above it; the path tick, bit, area, mass is lit with its values."""
+    laws_at = tree.first_generation_of_laws(TREE_DEPTH)
+    assert max(max(laws_at.values()), tree.first_generation_of_quantities(TREE_DEPTH)["mass"]) == TREE_DEPTH
+    nodes = tree.tick_and_bit_tree(TREE_DEPTH)
+    values = _path_values({x["step"]: x for x in steps})
+    named = lambda n: bool(n.quantities or n.laws)
+    rows: list[list] = []
+    for g in range(TREE_DEPTH + 1):
+        row = sorted((n for n in nodes if n.generation == g), key=lambda n: n.cell)
+        shown = row if len(row) <= ROW_SHOW_ALL else [n for n in row if named(n)]
+        rest = [n for n in row if n not in shown]
+        rows.append([("node", n) for n in shown] + ([("rest", rest)] if rest else []))
+
+    def lines(kind, item) -> list[list[str]]:
+        if kind == "rest":
+            return [["q", sw("hc.unnamed", n=len(item))]]
+        out = [["cell", cell_text(item.cell)]]
+        if item.quantities:
+            out += [["q", x] for x in _wrap(", ".join(item.quantities), "q")]
+        if item.laws:
+            out += [["law", x] for x in _wrap(", ".join(LAW_DISPLAY.get(x, x) for x in item.laws), "law")]
+        if item.cell in values:
+            out += [["val", x] for x in values[item.cell][1]]
+        return out
+
+    widths = [len(r) * BOX_W + (len(r) - 1) * GAP for r in rows]
+    W = max(widths) + 2 * PAD
+    out_nodes, collapsed, y = [], [], PAD
+    for g, row in enumerate(rows):
+        boxes = [(kind, item, lines(kind, item)) for kind, item in row]
+        h_row = max(10 + sum(FONT[k][1] for k, _ in ls) for _, _, ls in boxes)
+        x0 = (W - widths[g]) / 2
+        if g == 1:                                      # the bit right of the tick's children, clear of the tick's lines
+            x0 = (W - widths[2]) / 2 + widths[2] + GAP
+            assert x0 + BOX_W <= W - PAD / 2
+        for i, (kind, item, ls) in enumerate(boxes):
+            x = x0 + i * (BOX_W + GAP)
+            h = 10 + sum(FONT[k][1] for k, _ in ls)
+            if kind == "rest":
+                collapsed.append({"generation": g, "count": len(item), "cells": [list(n.cell) for n in item],
+                                  "x": x, "y": y, "w": BOX_W, "h": h, "lines": ls})
+                continue
+            n = item
+            d = {"cell": list(n.cell), "generation": n.generation,
+                 "parents": None if n.parents is None else [list(n.parents[0]), list(n.parents[1]), n.parents[2]],
+                 "quantities": list(n.quantities), "laws": list(n.laws), "text": cell_text(n.cell),
+                 "x": x, "y": y, "w": BOX_W, "h": h, "lines": ls, "path": n.cell in TREE_STEPS}
+            if n.cell in TREE_STEPS:
+                d["step"] = TREE_STEPS[n.cell]
+                d["values"] = values[n.cell][0]
+            out_nodes.append(d)
+        y += h_row + ROW_GAP
+    at = {tuple(n["cell"]): n for n in out_nodes}
+    edges = []
+    for n in out_nodes:
+        if not n["parents"]:
+            continue
+        l, r, op = n["parents"]
+        for par in ([l] if l == r else [l, r]):
+            assert tuple(par) in at, (n["cell"], par)
+            edges.append({"from": par, "to": n["cell"], "op": op, "path": n["path"] and at[tuple(par)]["path"]})
+    return {"depth": TREE_DEPTH, "nodes": out_nodes, "collapsed": collapsed, "edges": edges,
+            "branch": {"from": [1, 0], "to": [0, 1]}, "width": W, "height": y - ROW_GAP + PAD}
+
+
+def tree_svg(t: dict) -> str:
+    """the tree as one flat SVG: edges under, operations and boxes over"""
+    e = lambda x: html.escape(str(x), quote=True)
+    at = {tuple(n["cell"]): n for n in t["nodes"]}
+    out = [f'<svg id="tree" viewBox="0 0 {t["width"]:g} {t["height"]:g}" width="{t["width"]:g}" '
+           f'height="{t["height"]:g}" role="img" aria-label="{e(sw("hc.view_tick"))}">']
+    op_y = lambda n: n["y"] - 20                         # the operation's pill sits just above its node
+    tk, bt = at[(1, 0)], at[(0, 1)]
+    out.append(f'<g class="branch"><line x1="{tk["x"] + BOX_W:g}" y1="{tk["y"] + tk["h"] / 2:g}" '
+               f'x2="{bt["x"] + BOX_W / 2:g}" y2="{bt["y"]:g}"/></g>')
+    for ed in t["edges"]:
+        a, b = at[tuple(ed["from"])], at[tuple(ed["to"])]
+        out.append(f'<line class="edge{" path" if ed["path"] else ""}" data-from="{a["cell"][0]},{a["cell"][1]}" '
+                   f'data-to="{b["cell"][0]},{b["cell"][1]}" data-op="{ed["op"]}" x1="{a["x"] + BOX_W / 2:g}" '
+                   f'y1="{a["y"] + a["h"]:g}" x2="{b["x"] + BOX_W / 2:g}" y2="{op_y(b):g}"/>')
+    for n in t["nodes"]:
+        if not n["parents"]:
+            continue
+        l, r, op = n["parents"]
+        label = f"{cell_text(l)} {OP_SIGN[op]} {cell_text(r)}"
+        w = len(label) * 6.2 + 12
+        cx, cy = n["x"] + BOX_W / 2, op_y(n)
+        out.append(f'<g class="op{" path" if n["path"] else ""}" data-to="{n["cell"][0]},{n["cell"][1]}" data-op="{op}">'
+                   f'<line x1="{cx:g}" y1="{cy:g}" x2="{cx:g}" y2="{n["y"]:g}"/>'
+                   f'<rect x="{cx - w / 2:g}" y="{cy - 8:g}" width="{w:g}" height="16" rx="8"/>'
+                   f'<text x="{cx:g}" y="{cy + 4:g}" text-anchor="middle">{e(label)}</text></g>')
+
+    def body(lines, x, y) -> list[str]:
+        out, yy = [], y + 6
+        for kind, text in lines:
+            size, lh = FONT[kind]
+            yy += lh
+            out.append(f'<text class="{kind}" x="{x + 7:g}" y="{yy - (lh - size) / 2 - 2:g}">{e(text)}</text>')
+        return out
+
+    for n in t["nodes"]:
+        c = f'{n["cell"][0]},{n["cell"][1]}'
+        tip = "; ".join([n["text"]] + n["quantities"] + [LAW_DISPLAY.get(x, x) for x in n["laws"]])
+        step = f' data-step="{n["step"]}"' if n.get("step") else ""
+        out.append(f'<g class="node{" path" if n["path"] else ""}" data-cell="{c}" data-generation="{n["generation"]}"'
+                   f'{step}><title>{e(tip)}</title>'
+                   f'<rect x="{n["x"]:g}" y="{n["y"]:g}" width="{n["w"]:g}" height="{n["h"]:g}" rx="5"/>'
+                   + "".join(body(n["lines"], n["x"], n["y"])) + "</g>")
+    for k in t["collapsed"]:
+        tip = ", ".join(cell_text(c) for c in k["cells"])
+        out.append(f'<g class="unnamed" data-generation="{k["generation"]}" data-count="{k["count"]}">'
+                   f'<title>{e(tip)}</title><rect x="{k["x"]:g}" y="{k["y"]:g}" width="{k["w"]:g}" '
+                   f'height="{k["h"]:g}" rx="5"/>' + "".join(body(k["lines"], k["x"], k["y"])) + "</g>")
+    for g in range(t["depth"] + 1):
+        ys = [n["y"] for n in t["nodes"] if n["generation"] == g] or [k["y"] for k in t["collapsed"] if k["generation"] == g]
+        out.append(f'<text class="gen" x="4" y="{ys[0] + 14:g}">{g}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def tick_view(bits: dict) -> dict:
-    """the ladder from the tick, drawn on the bits tesseract's own points: the four steps light up in turn, and the
-    tick's powers tick^a are marked along the duration axis"""
+    """from the tick, a family tree (Tom, 17 Dec: "I have a simple picture like a tree in mind"): flat and 2-D, no
+    tesseract; the ladder's values light the path tick, bit, area, mass"""
     steps = ladder()
-    powers = [{"a": a, "v": [a, 0, 0, 0], "label": _sup("tick", a)} for a in (-2, -1, 1, 2)]
-    key = [["--ladder", "the ladder: tick, bit, length, mass, lit in turn"],
-           ["--axis", "the duration axis: the tick's powers tick<sup>a</sup>"],
-           ["--muted", "the bits tesseract behind it"]]
-    return {**bits, "frame": "tick", "ladder": steps, "powers": powers, "key": key}
+    key = [["--ladder", "the path from the tick: the bit, the area, the mass, with their values"],
+           ["--muted", "× a product, ÷ a quotient of the two parents, just above each node"],
+           ["--faint", "the rest of a wide row, counted: cells no quantity or law names"]]
+    return {"frame": "tick", "axes": [], "sym": [], "dims": 0, "planes": [], "points": [], "edges": [], "caps": [],
+            "switch_edges": [], "layers": {}, "counts": {}, "key": key, "ladder": steps, "tree": tree_layout(steps)}
 
 
 def _key(name: str, c: dict) -> list[list[str]]:
@@ -430,7 +627,8 @@ def _ladder_html(d: dict) -> str:
             more = (f"; the proton, m<sub>P</sub> √α<sub>G</sub> with α<sub>G</sub> as the proton reads the machine's "
                     f"2<sup>−127</sup>: {_sci(s['proton'], 'kg', 6)} (CODATA {_sci(s['proton_codata'], 'kg', 6)}; "
                     f"the bare 2<sup>−127</sup> gives {_sci(s['proton_bare'], 'kg')})")
-        rows.append(f'<li data-step="{s["step"]}"><b>{s["step"]}</b> (generation {s["generation"]}): '
+        cell = {"tick": "1,0", "bit": "0,1", "length": "1,0", "mass": "-1,0"}[s["step"]]
+        rows.append(f'<li data-step="{s["step"]}" data-cell="{cell}"><b>{s["step"]}</b> (generation {s["generation"]}): '
                     f'<span class="eq">{_formula(s["formula"])}</span> = {value}{more}. '
                     f'<span class="muted">{html.escape(s["says"], quote=False)}.</span></li>')
     return '<ol id="ladder">' + "".join(rows) + "</ol>"
@@ -440,7 +638,12 @@ def _cap(key: str) -> str:
     return html.escape(sw(key), quote=False).replace("k_B", "k<sub>B</sub>")
 
 
+def _matrix(m) -> str:
+    return "(" + "; ".join(" ".join(str(x).replace("-", "−") for x in r) for r in m) + ")"
+
+
 def render(d: dict) -> str:
+    from site_common import site_wrap_css
     blob = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     sub = lambda xs: ", &nbsp; ".join(e.replace("k_B", "k<sub>B</sub>") for e in xs)
     g = d["views"]["bits"]["gram"]
@@ -453,7 +656,16 @@ def render(d: dict) -> str:
            "%%VIEW_BITS%%": sw_html("hc.view_bits"), "%%VIEW_SI%%": sw_html("hc.view_si"),
            "%%VIEW_TICK%%": sw_html("hc.view_tick"), "%%CAP_BITS%%": _cap("hc.cap_bits"),
            "%%CAP_TICK%%": _cap("hc.cap_tick"), "%%LADDER%%": _ladder_html(d),
-           "%%OFF_BIT%%": ", ".join(off), "%%ORIGIN%%": html.escape(views_sheet.OKUN[(-1, -1, -1, -1)])}
+           "%%OFF_BIT%%": ", ".join(off), "%%ORIGIN%%": html.escape(views_sheet.OKUN[(-1, -1, -1, -1)]),
+           "%%SITE_WRAP%%": site_wrap_css(), "%%TREE%%": tree_svg(d["views"]["tick"]["tree"]),
+           "%%INVERT%%": sw_html("hc.invert"), "%%INVERT_CAP%%": _cap("hc.invert_cap"),
+           "%%INVERT_HONEST%%": _cap("hc.invert_honest"),
+           "%%GRAM_SI%%": _matrix(d["views"]["SI"]["invert"]["gram"]),
+           "%%GRAM_OURS_BITS%%": _matrix(b["invert"]["gram_ours"]),
+           "%%GRAM_OURS_SI%%": _matrix(d["views"]["SI"]["invert"]["gram_ours"]),
+           "%%WHY_FOUR%%": _cap("hc.why_four"),
+           "%%WHY_TWO%%": re.sub(r"\^(\w)", r"<sup>\1</sup>", _cap("hc.why_two")),
+           "%%DEPTH%%": str(d["views"]["tick"]["tree"]["depth"])}
     out = TEMPLATE
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -525,11 +737,36 @@ TEMPLATE = r"""<!DOCTYPE html>
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; padding: 12px; }
-@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+%%SITE_WRAP%%
+main.site-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; padding-top: 12px; }
+main.site-wrap.flat { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { main.site-wrap { grid-template-columns: minmax(0, 1fr); } }
+section, aside, .cap { min-width: 0; }
+h1 { overflow-wrap: anywhere; }
 h1 { font-size: 18px; font-weight: 600; margin: 4px 0 8px; }
 #stage { position: relative; background: var(--panel); border-radius: 6px; min-height: 520px; }
-canvas { width: 100%; height: 72vh; min-height: 520px; display: block; cursor: grab; }
+canvas { width: 100%; max-width: 100%; height: 72vh; min-height: 520px; display: block; cursor: grab; }
+.tree-scroll { overflow-x: auto; background: var(--panel); border-radius: 6px; padding: 6px 0; }
+#tree { display: block; width: 100%; min-width: 900px; height: auto; font-family: system-ui, sans-serif; }
+#tree .edge { stroke: var(--edge); stroke-width: 1; opacity: .55; }
+#tree .edge.path { stroke: var(--ladder); stroke-width: 2.2; opacity: 1; }
+#tree .branch line { stroke: var(--ladder); stroke-width: 2.2; stroke-dasharray: 5 4; }
+#tree .op line { stroke: var(--edge); stroke-width: 1; opacity: .55; }
+#tree .op rect { fill: var(--bg); stroke: var(--faint); }
+#tree .op text { font-size: 10px; fill: var(--muted); }
+#tree .op.path rect { stroke: var(--ladder); }
+#tree .op.path text { fill: var(--ladder); }
+#tree .node rect, #tree .unnamed rect { fill: var(--bg); stroke: var(--edge); }
+#tree .node.path rect { stroke: var(--ladder); stroke-width: 2.2; }
+#tree .node.focus rect { fill: var(--panel); stroke-width: 3.5; }
+#tree .unnamed rect { stroke: var(--faint); stroke-dasharray: 3 3; }
+#tree .unnamed text { fill: var(--muted); font-style: italic; }
+#tree text.cell { font-size: 13px; font-weight: 600; fill: var(--fg); }
+#tree text.q { font-size: 11px; fill: var(--fg); }
+#tree text.law { font-size: 10px; font-style: italic; fill: var(--muted); }
+#tree text.val { font-size: 10.5px; fill: var(--ladder); }
+#tree text.gen { font-size: 11px; fill: var(--muted); }
+#moves { display: block; overflow-x: auto; max-width: 100%; }
 #tip { position: absolute; pointer-events: none; background: var(--bg); color: var(--fg); border: 1px solid var(--faint);
   border-radius: 4px; padding: 6px 8px; font-size: 12px; max-width: 340px; display: none; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
 #tip b { font-weight: 600; }
@@ -537,7 +774,7 @@ aside { font-size: 13px; }
 fieldset { border: 1px solid var(--faint); border-radius: 6px; margin: 0 0 10px; padding: 6px 10px 8px; }
 legend { color: var(--muted); padding: 0 4px; }
 label { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
-.sl { display: grid; grid-template-columns: 46px 1fr 44px; align-items: center; gap: 6px; }
+.sl { display: grid; grid-template-columns: 72px 1fr 44px; align-items: center; gap: 6px; }
 .sl span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 input[type=range] { width: 100%; }
 button { font: inherit; background: var(--bg); color: var(--fg); border: 1px solid var(--edge); border-radius: 4px;
@@ -545,6 +782,8 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 .sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
 .cap { grid-column: 1 / -1; max-width: 980px; color: var(--fg); }
 .cap p { margin: 6px 0; }
+.cap p.inv { border-left: 3px solid var(--switch); padding-left: 8px; }
+body:not(.inverted) .cap p.inv { display: none; }
 .cap .lead { font-weight: 600; }
 .eq { font-family: "STIX Two Math", "Cambria Math", serif; font-size: 15px; }
 .muted { color: var(--muted); }
@@ -558,12 +797,13 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 </style>
 </head>
 <body>
-<main>
+<main class="site-wrap">
 <section>
 <h1 data-view="bits">The cube of physics as a tesseract over length, duration, mass and the bit</h1>
 <h1 data-view="SI" hidden>The cube of physics as the SI draws it, over time, length, mass and temperature</h1>
-<h1 data-view="tick" hidden>From the tick: the bit, the length and the mass, step by step through the tesseract</h1>
+<h1 data-view="tick" hidden>From the tick: a family tree of the tick and the bit, down to the mass and every law</h1>
 <div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
+<div class="tree-scroll" data-view="tick" hidden>%%TREE%%</div>
 </section>
 <aside>
 <fieldset><legend>base units</legend>
@@ -571,14 +811,15 @@ button { font: inherit; background: var(--bg); color: var(--fg); border: 1px sol
 <label><input type="radio" name="frame" value="SI"> %%VIEW_SI%%</label>
 <label><input type="radio" name="frame" value="tick"> %%VIEW_TICK%%</label>
 </fieldset>
-<fieldset><legend>motion</legend>
+<fieldset id="motion"><legend>motion</legend>
 <button id="play">pause</button><button id="std">standard view</button><button id="reset">reset</button>
+<button id="invert" aria-pressed="false">%%INVERT%%</button>
 <div class="sl" id="p4row"><span>4D</span><input id="p4" aria-label="4D perspective" type="range" min="0" max="0.4" step="0.01" value="0.22"><span id="p4v"></span></div>
 </fieldset>
 <fieldset id="planes"><legend>rotation planes (radians)</legend><div id="angles"></div></fieldset>
 <fieldset id="layerset"><legend>layers</legend><div id="layers"></div></fieldset>
 <fieldset><legend>key</legend><div id="key"></div>
-<p class="muted" style="margin:6px 0 0">Drag to turn the 3D view, wheel to zoom, hover a point for its place, names and laws.</p>
+<p class="muted" id="hint" style="margin:6px 0 0">Drag to turn the 3D view, wheel to zoom, hover a point for its place, names and laws.</p>
 </fieldset>
 </aside>
 <div class="cap" id="hc-explain" data-view="bits">
@@ -614,6 +855,8 @@ off its eight corners are Okun's, from %%ORIGIN%% at the origin to the theory of
 are lifted one step along the bit. The standard view looks along T, with all six angles at zero. The axes rotated into
 the standard view, written over the constants, are the Planck units and the bit:</p>
 <p class="eq">%%PLANCK_BITS%%</p>
+<p class="inv">%%INVERT_CAP%% Their Gram matrix is %%GRAM_BITS%%; drawn in their basis, ours has its inverse,
+%%GRAM_OURS_BITS%%. %%INVERT_HONEST%%</p>
 <p class="muted">Generated from the package (units, cube, views sheet); every coordinate is exact.</p>
 </div>
 <div class="cap" id="hc-explain-si" data-view="SI" hidden>
@@ -639,19 +882,22 @@ Coulomb, Ampère and von Klitzing sit on ħ's root with α in between: e²/(4π 
 ħ, G, k<sub>B</sub> with c = 1, drawn as the image of {0, 1}<sup>3</sup> (a parallelepiped: k<sub>B</sub> is not at right
 angles to ħ and G). The axes rotated into the standard view, written over the constants, are the Planck units:</p>
 <p class="eq">%%PLANCK_SI%%</p>
+<p class="inv">%%INVERT_CAP%% Here c stays on, so the yellow figure is a cube at c = 0 in the switches' coordinates. Their
+Gram matrix is %%GRAM_SI%%; drawn in their basis, ours has its inverse, %%GRAM_OURS_SI%%. %%INVERT_HONEST%%</p>
 <p class="muted">Generated from the package (units, cube, cheatsheet); every coordinate is exact.</p>
 </div>
 <div class="cap" id="hc-explain-tick" data-view="tick" hidden>
 <p class="lead">%%CAP_TICK%%.</p>
-<p>We start with the tick alone. A tick either carries a bit or is empty, so the bit is the tick's first branch. With c a
-count, one link a tick, a length is a tick as well; with ħ a count, one full turn, a mass is a tick to the minus one.
-Each step lights its point in the tesseract of the bits view; its generation is the one at which the tree of the tick
-and the bit first makes it (the tick at 0, the bit at 1, then products and quotients), and its value comes from
-CODATA through the package:</p>
+<p>%%WHY_FOUR%% %%WHY_TWO%%</p>
+<p>The tick is generation 0. A tick either carries a bit or is empty, so the bit is the tick's first branch,
+generation 1. Every later node is a product (×) or a quotient (÷) of two earlier ones, drawn at the first generation
+that makes its cell, with the operation just above it; the box names the quantities that live there and the laws that
+are whole there. A length is the tick's own cell, c·tick, one link a tick; an area is tick × tick, where one bit of
+horizon sits; a mass is tick ÷ tick², a tick to the minus one. Hawking's luminosity is the last law to be whole, at
+generation %%DEPTH%%. The path in red, with its values from CODATA through the package (a click lights its node):</p>
 %%LADDER%%
-<p>The tick's powers, tick<sup>a</sup>, are the duration axis: tick<sup>±1</sup> are the centres of the cells
-T = ±1, tick<sup>±2</sup> the doubled axis. A click on a step lights it alone.</p>
-<p class="muted">Generated from the package (units, cube, tree, mass scale); every number is computed from the constants.</p>
+<p class="muted">Generated from the package (cube, tree, si, mass scale); every node is the tree's, every number
+computed from the constants.</p>
 </div>
 </main>
 <script type="application/json" id="data">%%DATA%%</script>
@@ -662,7 +908,6 @@ const D = JSON.parse(document.getElementById("data").textContent);
 let view = "bits", V = D.views[view], P = V.points;
 const ang = [0, 0, 0, 0, 0, 0];                               // one angle a plane of the view (V.planes)
 const SPIN = 0.15;
-const LADDER_ANGLES = [0.55, 0.35, 0, 0, 0, 0];                // the ladder's view: duration turned toward length and mass   // play: the view turns about the vertical axis; the 4D angles stay
 const LAYERS = [
   ["corner-even", "corners, even class", false, "--even"], ["corner-odd", "corners, odd class", false, "--odd"],
   ["axis", "axes (doubled)", false, "--axis"], ["root", "constants", true, "--root"],
@@ -672,9 +917,11 @@ const LAYERS = [
   ["quantities", "quantities", true, "--bit"]];
 const on = {};
 let playing = true, yaw = 0.5, pitch = 0.28, zoom = 1, persp4 = 0.22, tween = null, drag = null, hover = -1;
-let step = 0, stepClock = 0, stepHeld = false;                // the ladder: how many steps are lit
-// a reader who asks for less motion gets the standard view standing still; play starts it
-if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) playing = false;
+let inv = 0, invTo = 0, invTimer = 0;                                       // invert: 0 our basis, 1 the switches' own
+window.__hcInv = 0;
+// a reader who asks for less motion gets the standard view standing still; play starts it; invert jumps
+const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+if (REDUCED) playing = false;
 const ASK = new URLSearchParams(location.search);
 if (ASK.has("still")) playing = false;                         // a check: the view standing still
 let drawn = [];                                                // the label boxes of this frame (window.__hcLabels)
@@ -708,24 +955,61 @@ function buildControls() {
   document.getElementById("reset").onclick = () => { tween = { to: [0.6, 0.25, 0, 0, 0, 0.4], yaw: 0.55, pitch: 0.32, t: 0 }; };
   const p4 = document.getElementById("p4");
   p4.addEventListener("input", () => { persp4 = +p4.value; });
-  document.querySelectorAll("#ladder li").forEach((li, k) => li.addEventListener("click", () => {
-    step = k + 1; stepHeld = true; syncLadder();
+  document.getElementById("invert").onclick = () => setInvert(invTo === 0);
+  document.querySelectorAll("#ladder li").forEach(li => li.addEventListener("click", () => {
+    const lit = !li.classList.contains("lit");
+    document.querySelectorAll("#ladder li").forEach(x => x.classList.remove("lit"));
+    document.querySelectorAll("#tree g.node").forEach(g => g.classList.remove("focus"));
+    if (!lit) return;
+    li.classList.add("lit");
+    const g = document.querySelector(`#tree g.node[data-cell="${li.dataset.cell}"]`);
+    if (g) g.classList.add("focus");
   }));
 }
-function syncLadder() {
-  document.querySelectorAll("#ladder li").forEach((li, k) => li.classList.toggle("lit", k < step));
+function setInvert(onOff, jump) {                              // the switches' basis, or ours again
+  invTo = onOff ? 1 : 0;
+  clearTimeout(invTimer);
+  if (jump || REDUCED) { inv = invTo; window.__hcInv = inv; }
+  else invTimer = setTimeout(() => { inv = invTo; window.__hcInv = inv; }, 1100);   // done, frames or not
+  const b = document.getElementById("invert");
+  b.setAttribute("aria-pressed", onOff ? "true" : "false");
+  document.body.classList.toggle("inverted", onOff);
+  if (onOff) {                                                 // the yellow figure shown, at the standard view
+    on.switch = true;
+    document.querySelectorAll("#layers input")[LAYERS.findIndex(l => l[0] === "switch")].checked = true;
+    if (jump || REDUCED) { tween = null; ang.fill(0); } else tween = { to: [0, 0, 0, 0, 0, 0], yaw: 0.5, pitch: 0.28, t: 0 };
+  }
+  planeLabels();
 }
-function setView(v) {                                          // the one switch: bits, the SI's frame, the tick
-  if (V.ladder && !D.views[v].ladder) { tween = null; ang.fill(0); }
-  view = v; V = D.views[v]; P = V.points; hover = -1; tip.style.display = "none";
-  document.querySelectorAll("[data-view]").forEach(e => { e.hidden = e.dataset.view !== v; });
-  document.querySelectorAll('input[name=frame]').forEach(r => { r.checked = r.value === v; });
+function planeLabels() {                                       // the planes named by the axes drawn: ours, or the switches
+  const sym = invTo && V.invert ? V.invert.sym : V.sym;
   document.querySelectorAll("#angles .sl").forEach((row, i) => {
     const pl = V.planes[i];
     row.hidden = !pl;
-    row.querySelector("span").textContent = pl ? V.sym[pl[0]] + V.sym[pl[1]] : "";
-    if (pl) row.querySelector("input").setAttribute("aria-label", "rotation in the " + V.axes[pl[0]] + "–" + V.axes[pl[1]] + " plane");
+    row.querySelector("span").textContent = pl ? sym[pl[0]] + " " + sym[pl[1]] : "";
+    if (pl) row.querySelector("input").setAttribute("aria-label", "rotation in the " + sym[pl[0]] + "–" + sym[pl[1]] + " plane");
   });
+}
+function at(p) {                                               // a point's place, between our basis and the switches'
+  if (!inv || !p.w) return p.v;
+  const e = inv * inv * (3 - 2 * inv);
+  return p.v.map((x, i) => x + e * (p.w[i] - x));
+}
+function setView(v) {                                          // the one switch: bits, the SI's frame, the tick
+  view = v; V = D.views[v]; P = V.points; hover = -1; tip.style.display = "none";
+  document.querySelectorAll("[data-view]").forEach(e => { e.hidden = e.dataset.view !== v; });
+  document.querySelectorAll('input[name=frame]').forEach(r => { r.checked = r.value === v; });
+  const flat = !!V.tree;                                       // the tick's tree: flat, no tesseract, no motion
+  document.getElementById("stage").hidden = flat;
+  document.getElementById("motion").hidden = flat;
+  document.getElementById("hint").hidden = flat;
+  const sc = document.querySelector(".tree-scroll"), tk = document.querySelector('#tree g.node[data-cell="1,0"] rect');
+  if (flat && sc && tk) {                                      // a narrow screen scrolls the tree: the tick in the middle
+    const a = sc.getBoundingClientRect(), b = tk.getBoundingClientRect();
+    sc.scrollLeft += (b.left + b.width / 2) - (a.left + a.width / 2);
+  }
+  document.querySelector("main").classList.toggle("flat", flat);
+  planeLabels();
   document.getElementById("planes").hidden = V.planes.length === 0;
   document.getElementById("p4row").hidden = V.dims !== 4;
   document.getElementById("layerset").hidden = Object.keys(V.layers).length === 0;
@@ -734,10 +1018,6 @@ function setView(v) {                                          // the one switch
     row.hidden = !t;
     if (t) row.querySelector(".lt").textContent = t;
   });
-  if (V.ladder) {                                              // all four lit at first, the duration axis turned in
-    step = V.ladder.length + 1; stepClock = 0; stepHeld = false; syncLadder();
-    tween = null; ang.splice(0, 6, ...LADDER_ANGLES);
-  }
   document.getElementById("key").innerHTML = V.key
     .map(([c, t]) => `<div><span class="sw" style="background:var(${c})"></span> ${t}</div>`).join("");
 }
@@ -778,7 +1058,7 @@ function project(m, v, W, H) {
   let x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
   let y1 = cp * y - sp * z1, z2 = sp * y + cp * z1;
   const f3 = 16 / (16 - z2);
-  const s = zoom * Math.min(W, H) / 7.5;
+  const s = zoom * (1 + 0.25 * inv * inv * (3 - 2 * inv)) * Math.min(W, H) / 7.5;   // inverted: the unit figure closer
   return { x: W / 2 + s * f3 * x1, y: H / 2 - s * f3 * y1, z: z2, f: f3 * f4 };
 }
 function runs(t) {                                             // "k_B" a lowered B, "G^{1/2}" a raised 1/2
@@ -856,17 +1136,23 @@ function placeLabels(W, H, taken) {                            // highest rank f
   }
   pending = [];
 }
+function treeLabels() {                                       // the tree's text boxes, for a check
+  drawn = [...document.querySelectorAll("#tree text")].map(t => {
+    const r = t.getBoundingClientRect();
+    return { t: t.textContent, x: r.left, y: r.top, w: r.width, h: r.height };
+  }).filter(b => b.w > 0);
+}
 function draw() {
+  if (V.tree) { if (ASK.has("labels")) { treeLabels(); window.__hcLabels = drawn; expose(); } return; }
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
   drawn = []; pending = [];
   const m = rot();
-  scr = P.map(p => project(m, p.v, W, H));
-  const dim = V.ladder ? 0.22 : 1;                             // the ladder: only the tesseract's lines stay, faint
+  scr = P.map(p => project(m, at(p), W, H));
   const line = (a, b, col, w, alpha) => {
-    ctx.strokeStyle = col; ctx.globalAlpha = alpha * dim; ctx.lineWidth = w;
+    ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.lineWidth = w;
     ctx.beginPath(); ctx.moveTo(scr[a].x, scr[a].y); ctx.lineTo(scr[b].x, scr[b].y); ctx.stroke(); ctx.globalAlpha = 1;
   };
   if (on.caps) V.caps.forEach(([a, b]) => line(a, b, css("--cap"), 1, 0.9));
@@ -877,9 +1163,8 @@ function draw() {
     V.slice.forEach(([a, b]) => line(a, b, css("--law"), 1.4, 0.8));
     ctx.setLineDash([]);
     const top = V.slice.flat().reduce((i, j) => scr[j].y < scr[i].y ? j : i);
-    if (!V.ladder) ask([[V.slice_label, "italic 12px system-ui, sans-serif", css("--law")]], scr[top].x, scr[top].y, 2, 75);
+    ask([[V.slice_label, "italic 12px system-ui, sans-serif", css("--law")]], scr[top].x, scr[top].y, 2, 75);
   }
-  if (V.ladder) { drawLadder(m, W, H); window.__hcLabels = drawn; expose(); return; }
   const order = P.map((p, i) => i).filter(i => visible(P[i])).sort((a, b) => scr[a].z - scr[b].z);
   const colour = { "corner-even": "--even", "corner-odd": "--odd", axis: "--axis", root: "--root", mid: "--mid",
                    between: "--between", switch: "--switch", bit: "--bit", origin: "--law", quantity: "--muted" };
@@ -921,41 +1206,12 @@ function draw() {
 function expose() {                                            // a check reads the label boxes from the page
   if (ASK.has("labels")) document.getElementById("hc-labels").textContent = JSON.stringify(drawn);
 }
-function drawLadder(m, W, H) {                               // the steps tick, bit, length, mass, lit in turn
-  const o = project(m, [0, 0, 0, 0], W, H), ax = css("--axis"), red = css("--ladder");
-  const a0 = project(m, [-2.5, 0, 0, 0], W, H), a1 = project(m, [2.5, 0, 0, 0], W, H);
-  const fs = W < 600 ? 11 : 12, taken = [];
-  ctx.strokeStyle = ax; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
-  ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke(); ctx.setLineDash([]);
-  V.powers.forEach(pw => {
-    const s = project(m, pw.v, W, H);
-    ctx.fillStyle = ax; ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, 2 * Math.PI); ctx.fill();
-    ask([[pw.label, (fs - 1) + "px system-ui, sans-serif", ax]], s.x, s.y, 3, 70);
-  });
-  ctx.fillStyle = css("--fg"); ctx.beginPath(); ctx.arc(o.x, o.y, 3, 0, 2 * Math.PI); ctx.fill();
-  const lit = V.ladder.slice(0, step), pts = lit.map(st => project(m, st.v, W, H));
-  ctx.strokeStyle = red; ctx.lineWidth = 2;
-  pts.forEach(s => { ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(s.x, s.y); ctx.stroke(); });
-  ctx.globalAlpha = 1; ctx.lineWidth = 2.5;
-  if (pts.length > 1) {
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); pts.slice(1).forEach(s => ctx.lineTo(s.x, s.y)); ctx.stroke();
-  }
-  ctx.textBaseline = "middle";
-  lit.forEach((st, k) => {
-    const s = pts[k];
-    ctx.fillStyle = red; ctx.beginPath(); ctx.arc(s.x, s.y, 7, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui, sans-serif"; text(String(k + 1), s.x, s.y + 1, true);
-    taken.push({ x: s.x - 8, y: s.y - 8, w: 16, h: 16 });
-    ask([[st.step + "   gen " + st.generation, `bold ${fs + 1}px system-ui, sans-serif`, red],
-         [st.formula, `${fs}px system-ui, sans-serif`, css("--fg")]], s.x, s.y, 7, 100);
-  });
-  placeLabels(W, H, taken);
-}
 function frac(x) { return x < 0 ? "−" + (-x) : String(x); }
 function showTip(i, mx, my) {
   if (i < 0) { tip.style.display = "none"; return; }
   const p = P[i];
   const rows = [`<b>(${p.v.map(frac).join(", ")})</b> over (${V.axes.join(", ")})`];
+  if (invTo && p.w) rows.push(`(${p.w.map(frac).join(", ")}) over the switches (${V.invert.sym.map(html).join(", ")}), centred`);
   if (p.label) rows.push(`<b>${html(p.label)}</b>`);
   rows.push(`unit ${html(p.units)} &nbsp;=&nbsp; ${html(p.product)}`);
   if (p.quantities && p.quantities.length) rows.push("quantities: " + p.quantities.map(html).join(", "));
@@ -975,7 +1231,7 @@ cv.addEventListener("mousemove", e => {
   }
   let best = -1, bd = 12 * 12;
   P.forEach((p, i) => {
-    if (V.ladder || !visible(p) || !scr[i]) return;
+    if (V.tree || !visible(p) || !scr[i]) return;
     const d = (scr[i].x - mx) ** 2 + (scr[i].y - my) ** 2;
     if (d < bd || (d === bd && best >= 0 && scr[i].z > scr[best].z)) { bd = d; best = i; }
   });
@@ -1001,9 +1257,9 @@ function tick(now) {
   } else if (playing) {
     yaw += SPIN * dt;
   }
-  if (V.ladder && playing && !stepHeld) {                      // one step lit every 1.6 s, all four held, again
-    stepClock += dt;
-    if (stepClock > 1.6) { stepClock = 0; step = step >= V.ladder.length + 1 ? 0 : step + 1; syncLadder(); }
+  if (inv !== invTo) {                                         // the change of basis, a second long
+    inv = invTo > inv ? Math.min(invTo, inv + dt) : Math.max(invTo, inv - dt);
+    window.__hcInv = inv;
   }
   syncSliders();
   draw();
@@ -1013,6 +1269,7 @@ buildControls();
 setView(location.hash === "#si" ? "SI" : location.hash === "#tick" ? "tick" : view);
 syncPlay();
 if (location.hash === "#standard") { standardView(); tween = null; ang.fill(0); yaw = 0.5; pitch = 0.28; }
+if (ASK.has("invert")) setInvert(true, true);                  // a check, or a link: the switches' basis at once
 syncSliders(); draw();                                         // the first frame at once, before any animation frame
 requestAnimationFrame(tick);
 </script>
@@ -1032,6 +1289,10 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError:
         rel = p
     for name, v in d["views"].items():
+        if "tree" in v:
+            print(f"wrote {rel} ({name}): the tree to generation {v['tree']['depth']}, {len(v['tree']['nodes'])} nodes "
+                  f"drawn, {sum(k['count'] for k in v['tree']['collapsed'])} counted")
+            continue
         print(f"wrote {rel} ({name}): " + ", ".join(f"{k} {n}" for k, n in v["counts"].items() if n)
               + f", edges {len(v['edges'])}, caps {len(v['caps'])}")
     print(f"laws that move into bits: {len(d['moves'])}")

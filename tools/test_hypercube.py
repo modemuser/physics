@@ -107,22 +107,16 @@ def test_no_html_page_under_site_links_to_old_hypercube_path() -> None:
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SIZES = ((1280, 1000), (390, 900))
-VIEWS = (("bits", ""), ("tick", "#tick"))
+VIEWS = (("bits", ""), ("bits inverted", "&invert"), ("tick", "#tick"))
 MAX_SHARE = 0.15                 # the most two labels may overlap: 15 per cent of the smaller one's area
 
 
 def _labels(page: pathlib.Path, width: int, height: int, anchor: str) -> list[dict]:
-    """the label boxes the page drew in its last frame (window.__hcLabels, written into #hc-labels when the address
-    asks for it with ?labels), in headless Chrome on a file:// path, standing still (?still) at the view's own
-    standard view"""
-    with tempfile.TemporaryDirectory() as prof:
-        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
-                              f"--user-data-dir={prof}", f"--window-size={width},{height}",
-                              "--virtual-time-budget=1500", "--dump-dom", page.as_uri() + "?still&labels" + anchor],
-                             capture_output=True, text=True, timeout=90).stdout
-    m = re.search(r'<script type="application/json" id="hc-labels">(.*?)</script>', out, re.S)
-    assert m, "the page exposes no label boxes"
-    return json.loads(m.group(1))
+    """the label boxes the page drew in its last frame (window.__hcLabels), in headless Chrome on a file:// path,
+    standing still (?still) at the view's own standard view"""
+    boxes = _probe(page, width, height, "return window.__hcLabels;", "?still&labels" + anchor, wait_ms=1500)
+    assert isinstance(boxes, list), boxes
+    return boxes
 
 
 def _overlap(a: dict, b: dict) -> float:
@@ -132,8 +126,8 @@ def _overlap(a: dict, b: dict) -> float:
 
 
 def test_no_two_labels_overlap() -> None:
-    """Guard (17 Dec, the crowding in the bits and tick views): at 1280 and 390 wide, in the bits view and the tick
-    view at their standard view, no two drawn text labels overlap by more than 15 per cent of the smaller one's
+    """Guard (17 Dec, the crowding in the bits and tick views): at 1280 and 390 wide, in the bits view (as drawn and
+    inverted) and the tick view's tree, no two drawn text labels overlap by more than 15 per cent of the smaller one's
     area."""
     if not os.path.exists(CHROME):
         print("skip: no Chrome")
@@ -150,6 +144,116 @@ def test_no_two_labels_overlap() -> None:
                     if share > MAX_SHARE:
                         bad.append(f"{name} at {w}: {a['t']!r} over {b['t']!r} ({share:.0%})")
     assert not bad, f"{len(bad)} overlaps: " + "; ".join(bad[:12])
+
+
+# ---- the page in the browser: width, invert, the tick's tree (17 Dec) ----
+
+MIN_WINDOW = 500                 # headless Chrome's narrowest window; a narrower screen is an iframe of that width
+
+
+def _probe(page: pathlib.Path, width: int, height: int, js: str, query: str = "", wait_ms: int = 900) -> object:
+    """Load a copy of a page on a file:// path (its relative addresses resolved against the page's own folder by a
+    <base>), run js (a function body returning a value) wait_ms after load, and return its value. A width below
+    headless Chrome's narrowest window is a frame of that width in a host page, which the copy tells its value by
+    postMessage. No server and no port: headless Chrome reads the files and dumps the DOM."""
+    raw = page.read_text(encoding="utf-8")
+    base = f'<base href="{page.parent.as_uri()}/">'
+    probe = ("<script>addEventListener('load',function(){setTimeout(async function(){var r;"
+             f"try{{r=await (async function(){{{js}}})();}}catch(e){{r={{error:String(e)}}}}"
+             "var t=JSON.stringify(r===undefined?null:r);if(parent!==window){parent.postMessage(t,'*');return;}"
+             "var p=document.createElement('pre');p.id='__probe';p.textContent=t;"
+             f"document.body.appendChild(p);}},{wait_ms});}});</script>")
+    raw = re.sub(r"<head>", "<head>" + base, raw, count=1)
+    raw = raw.replace("</body>", probe + "</body>", 1)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = pathlib.Path(tmp) / "probe.html"
+        copy.write_text(raw, encoding="utf-8")
+        url = copy.as_uri() + query
+        if width < MIN_WINDOW:
+            host = pathlib.Path(tmp) / "host.html"
+            host.write_text(
+                "<!DOCTYPE html><html><body style='margin:0'>"
+                f"<iframe src='{url}' style='border:0;width:{width}px;height:{height}px'></iframe>"
+                "<script>addEventListener('message',function(e){var p=document.createElement('pre');p.id='__probe';"
+                "p.textContent=e.data;document.body.appendChild(p);});</script></body></html>", encoding="utf-8")
+            url = host.as_uri()
+        with tempfile.TemporaryDirectory() as prof:
+            out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run",
+                                  "--no-default-browser-check", "--force-device-scale-factor=2", f"--user-data-dir={prof}",
+                                  f"--window-size={max(width, MIN_WINDOW)},{height}",
+                                  f"--virtual-time-budget={wait_ms + 4000}", "--dump-dom", url],
+                                 capture_output=True, text=True, timeout=240).stdout
+    m = re.search(r'<pre id="__probe">(.*?)</pre>', out, re.S)
+    assert m, f"the probe did not run on {page}"
+    import html as _html
+    return json.loads(_html.unescape(m.group(1)))
+
+
+SITE = ROOT / "site"
+HC = SITE / "hypercube" / "index.html"
+BOX = "var r=document.querySelector(%r).getBoundingClientRect();return r.width;"
+# every element shown in <main> ends inside the screen, except inside a box that scrolls on its own
+INSIDE = ("var W=document.documentElement.clientWidth,bad=[];"
+          "document.querySelectorAll('main *').forEach(function(e){if(e.closest('.tree-scroll,#moves'))return;"
+          "if(e.offsetParent===null&&getComputedStyle(e).position!=='fixed')return;"
+          "var r=e.getBoundingClientRect();if(r.width&&r.right>W+1)bad.push(e.tagName+(e.id?'#'+e.id:'')+' '+Math.round(r.right));});"
+          "return {sw:document.documentElement.scrollWidth,W:W,bad:bad.slice(0,8)};")
+
+
+def _have_site() -> bool:
+    if not os.path.exists(CHROME):
+        print("skip: no Chrome")
+        return False
+    assert HC.is_file() and (SITE / "index.html").is_file() and (SITE / "method.html").is_file(), "build the site first"
+    return True
+
+
+def test_the_page_is_no_wider_than_the_sites_other_pages() -> None:
+    """Target (Tom, 17 Dec: "It takes the full width of the page, unlike everything else"): at 1280 wide the page's
+    main content box is no wider than the home page's (.site-wrap) or the method page's (.wbpage)."""
+    if not _have_site():
+        return
+    home = _probe(SITE / "index.html", 1280, 900, BOX % ".site-wrap")
+    method = _probe(SITE / "method.html", 1280, 900, BOX % ".wbpage")
+    hc = _probe(HC, 1280, 900, BOX % "main")
+    assert hc <= min(home, method) + 0.5, (hc, home, method)
+
+
+def test_nothing_runs_past_the_right_edge_at_390() -> None:
+    """Target (the last car's note: at 390 the title and the canvas ran past the right edge): at 390 wide, in the bits
+    view and the tick view, the page is no wider than the screen and nothing in <main> ends right of it (a box that
+    scrolls on its own, the tree and the table of moves, excepted)."""
+    if not _have_site():
+        return
+    for anchor in ("", "#tick"):
+        r = _probe(HC, 390, 900, INSIDE, "?still" + anchor)
+        assert r["sw"] <= r["W"] and not r["bad"], (anchor, r)
+
+
+def test_the_invert_button_toggles_and_back() -> None:
+    """Target: the invert button is there and labelled; a click turns the drawing into the switches' basis (pressed,
+    the interpolation at 1), a second click back (unpressed, at 0)."""
+    if not _have_site():
+        return
+    js = ("var b=document.getElementById('invert'),w=function(t){return new Promise(function(f){setTimeout(f,t)})};"
+          "var out=[b.textContent,b.getAttribute('aria-pressed'),window.__hcInv];b.click();await w(1600);"
+          "out.push(b.getAttribute('aria-pressed'),window.__hcInv,document.body.classList.contains('inverted'));"
+          "b.click();await w(1600);out.push(b.getAttribute('aria-pressed'),window.__hcInv,"
+          "document.body.classList.contains('inverted'));return out;")
+    out = _probe(HC, 1280, 900, js, "?still", wait_ms=300)
+    assert out == ["invert", "false", 0, "true", 1, True, "false", 0, False], out
+
+
+def test_the_tick_view_draws_no_tesseract() -> None:
+    """Target (Tom, 17 Dec: "I have a simple picture like a tree in mind"): in the tick view the tesseract's canvas,
+    its rotation planes, its 4-D slider and the invert button are hidden; the flat tree is shown."""
+    if not _have_site():
+        return
+    js = ("var vis=function(s){var e=document.querySelector(s);if(!e)return null;var r=e.getBoundingClientRect();"
+          "return e.offsetParent!==null&&r.width>0&&r.height>0;};"
+          "return [vis('#c'),vis('#planes'),vis('#p4row'),vis('#invert'),vis('#tree')];")
+    assert _probe(HC, 1280, 900, js, "?still#tick") == [False, False, False, False, True]
+    assert _probe(HC, 1280, 900, js, "?still") == [True, True, True, True, False]
 
 
 def main() -> int:

@@ -869,6 +869,37 @@ svg.fd .pl { fill: var(--acc); }
 svg.fd .mi { fill: var(--warn); }
 .fd-key { font-size: 13.5px; color: var(--muted); }
 table.fd-table thead th { text-transform: none; }
+.fdc-fig { margin: 0.6rem 0 1rem; max-width: 860px; }
+.fdc-fig figcaption { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 0.3rem; }
+.fdc-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; padding: 0; margin: 0 0 0.4rem;
+  font-size: 13.5px; font-family: var(--font-ui); color: var(--fg); }
+.fdc-legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+svg.fdc-key { width: 22px; height: 14px; }
+svg.fdc { width: 100%; height: auto; display: block; font-family: var(--font-ui); }
+svg.fdc.fdc-narrow { display: none; }
+svg.fdc .gr { stroke: var(--line); stroke-width: 1; }
+svg.fdc .ax { fill: var(--muted); }
+svg.fdc .ax.lp { font-style: italic; }
+svg.fdc .dl { fill: var(--fg); }
+.sr .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.sr .mk { stroke: var(--bg); stroke-width: 1.5; }
+.sr .mk.hollow { fill: var(--bg); stroke-width: 2; }
+.sr .hit { fill: transparent; stroke: none; }
+.s-qed .ln { stroke: var(--put); } .s-qed .mk { fill: var(--put); }
+.s-hist .ln { stroke: var(--fg); } .s-hist .mk { fill: var(--fg); }
+.s-back .ln { stroke: var(--acc); } .s-back .mk { fill: var(--acc); }
+.s-sum .ln { stroke: var(--warn); } .s-sum .mk { fill: var(--warn); }
+.s-work .ln { stroke: var(--lean); stroke-dasharray: 5 3; } .s-work .mk.hollow { stroke: var(--lean); }
+svg.fdc .pt:hover .mk { stroke: var(--fg); }
+table.fd-table tfoot th, table.fd-table tfoot td { border-top: 1px solid var(--rule-mid); font-weight: normal; }
+.fd-facts { padding-left: 1.3rem; }
+table.fd-table td.nowrap { white-space: nowrap; }
+.fd-facts > li { margin-bottom: 0.6rem; }
+.fd-test { font-size: 13.5px; color: var(--muted); margin-right: 0.8rem; }
+@media (max-width: 600px) {
+  svg.fdc.fdc-wide { display: none; }
+  svg.fdc.fdc-narrow { display: block; }
+}
 
 /* Web papers and long pages */
 .wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }

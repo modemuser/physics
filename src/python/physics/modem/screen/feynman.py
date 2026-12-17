@@ -8,11 +8,15 @@ with k corners is a sum over histories, signed (Feynman) or unsigned (counting).
 through the modem, the Higgs field),
 that one tick allows at most one corner. The tick moves E_a to eta(a) E_(wa), its lift to the signs (run 2313,
 tick_signs, signed_tick); before run 2313 it moved E_a with no sign (a put-in).
+
+The sum over histories is the matrix power ((1 + g C) S)^N (Feynman's paths as a product of one-step kernels):
+histories_one_by_one walks every history singly, collapse sets their counts (all, returning, signed) against the
+power's multiply-adds, N (k + 1) (240 + nnz C) through order k (tests/modem/screen/test_feynman.py).
 """
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Iterable, NamedTuple
+from typing import Iterable, Mapping, NamedTuple
 
 import numpy as np
 from numpy.typing import NDArray
@@ -97,14 +101,14 @@ def returns(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifted:
 
 
 
-def histories_one_by_one(start: Root, standing: Iterable[Root], n_ticks: int, k_max: int) -> list[tuple[int, int, tuple]]:
-    """Every history of n_ticks ticks with at most k_max corners, walked one by one with the lifted tick and the standing
-    amplitudes (the same weights as tick() and standing_corners): (k, sign, steps), a step being (root index after the
-    tick and the corner, the tick's sign, the standing root met or None, the corner's sign or 0)."""
-    st = list(standing)
+def histories_one_by_one(start: Root, amplitudes: Mapping[Root, int], n_ticks: int, k_max: int
+                         ) -> list[tuple[int, int, tuple]]:
+    """Every history of n_ticks ticks with at most k_max corners, walked one by one with the lifted tick and the corners
+    c_h eps(a, h) (the same weights as tick() and corner_matrix_with(amplitudes)): (k, sign, steps), a step being (root
+    index after the tick and the corner, the tick's sign, the standing root met or None, the corner's sign or 0)."""
     perm, eta = tick_perm(), tick_signs(DAY)
-    c = standing_amplitudes(st, DAY, 6)
-    corners = [[(h, INDEX[Root(b) + h], c[h] * eps(b, h)) for h in st if inner(b, h) == -1] for b in ROOTS]
+    c = dict(amplitudes)
+    corners = [[(h, INDEX[Root(b) + h], c[h] * eps(b, h)) for h in c if inner(b, h) == -1] for b in ROOTS]
     out: list[tuple[int, int, tuple]] = []
 
     def go(n: int, i: int, k: int, sign: int, steps: tuple) -> None:
@@ -136,12 +140,12 @@ class Collapse(NamedTuple):
     multiply_adds: tuple[int, ...]
 
 
-def collapse(start: Root, standing: Iterable[Root], n_ticks: int, k_max: int) -> Collapse:
-    """What the matrix power collapses: the counts of single histories (unsigned power) against the signed sum and the
-    work of the signed power."""
-    st = list(standing)
-    M = standing_corners(st)
-    counted = histories(start, corner_matrix(st, signed=False), n_ticks, k_max, lifted=False)[n_ticks]
+def collapse(start: Root, amplitudes: Mapping[Root, int], n_ticks: int, k_max: int) -> Collapse:
+    """What the matrix power collapses: the counts of single histories (the unsigned power, every corner at one) against
+    the signed sum and the work of the signed power (corners c_h eps(a, h))."""
+    M = corner_matrix_with(dict(amplitudes))
+    counted = histories(start, corner_matrix_with({h: 1 for h in amplitudes}, signed=False), n_ticks, k_max,
+                        lifted=False)[n_ticks]
     signed = histories(start, M, n_ticks, k_max)[n_ticks]
     s0 = INDEX[start]
     ks = range(k_max + 1)

@@ -35,6 +35,8 @@ from physics.modem import day_sums
 from physics.modem import readout
 from physics.math.e8 import CARTAN, ROOTS, THETA, Root, inner
 
+BORROWED_LAWS: tuple[str, ...] = ("law_the_bit_is_twice_spin",)
+
 READINGS = ("whole", "cosine", "sign")
 
 _THETA_NORM = inner(THETA, THETA)            # 2

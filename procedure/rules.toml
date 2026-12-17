@@ -98,9 +98,10 @@ private = [4]
 title = "A ledger of assumptions"
 short = "Each assumption is a named setting in one ledger, with its kind, its price and its users, so it can be taken out again."
 body = """
-A theory of this kind puts some things in by hand: a number not yet derived, a choice of sign or of order, a reading
-that names a mathematical object as a physical one. The danger is less that such choices exist than that they hide,
-typed as a constant in one module and forgotten. We keep every one of them in a single configuration module, the
+A theory of this kind puts some things in by hand: a number not yet derived, a choice of sign or of order. Beside them
+stand its interpretations, each naming a mathematical object as a physical one; an interpretation is not a put-in, and
+the ledger keeps it as a kind of its own. The danger is less that such entries exist than that they hide, typed as a
+constant in one module and forgotten. We keep every one of them in a single configuration module, the
 ledger, as a named setting with its value, its meaning, its kind and the list of functions that use it.
 
 The kinds separate what is given (a scale taken as input), what is put in (a choice the structure has not yet forced),

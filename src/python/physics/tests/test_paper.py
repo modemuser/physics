@@ -785,6 +785,47 @@ def test_every_work_the_papers_name_is_cited() -> None:
         f"no entry in paper/refs.bib: {missing_entries}\n" + "\n".join(uncited))
 
 
+# Hedges on a reading, which the papers never write (procedure rule 10). Readings and labels are stated flatly; a
+# reading is not a put-in (Tom, 7 Dec: "Readings are not put in ... If you say that a reading is put in, everything in
+# the core is put in"; 14 Dec, hard: "we don't say it's a reading, not proven"). What is put in is shown only by the
+# ledger (physics.config) and the claim's mark, a status only by its linked mark.
+HEDGED_READING = (
+    r"\bis\s+a\s+reading\b",                                 # "... is a reading"
+    r"\bare\s+(?:a\s+)?readings?\b",                         # "... are readings", "these names are a reading"
+    r"\b(?:only|just|merely|remains|stays)\s+a\s+reading\b",  # "only a reading"
+    r"\b(?:a|the|are)\s+readings?,\s+(?:not|put\s+in|adopted)\b",  # "a reading, not proven", "the reading, adopted"
+    r"\bnot\s+adopted\b",                                    # "not adopted", "a lead, not adopted"
+    r"\breadings?\s+(?:is|are)\s+(?:adopted|put\s+in)\b",    # "this reading is adopted: it is put in"
+    r"\bput\s+in\s+as\s+(?:a\s+)?readings?\b",               # "put in as a reading"
+    r"\breading\s+(?:of|as)\b[^.]{0,120}?\b(?:is|are)\s+put\s+in\b",  # "the reading of the two times ... is put in"
+    r"\bput\s+in\s+\\mk\{R[\s}]",                            # words "put in" beside a reading's mark R
+    r"\\mk\{R[^}]*\}[.;,]?\s*(?:This|It)\s+is\s+put\s+in\b",  # "... \mk{R ...}. This is put in."
+)
+
+# The rewrite of the note and the letter on branch papers/cadence removes their hedges; the coordinator lifts this
+# exclusion when both land.
+HEDGE_SCAN_EXCLUDED = ("paper/note.tex", "paper/letter.tex", "paper/letter/")
+
+
+def test_no_hedged_reading_in_the_papers() -> None:
+    """No .tex file under paper/ (the four levels, the book's chapter files, the appendices; comments stripped) hedges
+    a reading: never "is a reading", "a reading, not proven", "not adopted", "a lead, not adopted", "this reading is
+    adopted: it is put in" (procedure rule 10). The failure lists file:line and the phrase."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    pattern = re.compile("|".join(f"(?:{p})" for p in HEDGED_READING), re.I)
+    hits: list[str] = []
+    for f in _paper_tex_files(root):
+        rel = str(f.relative_to(root))
+        if any(rel == x or (x.endswith("/") and rel.startswith(x)) for x in HEDGE_SCAN_EXCLUDED):
+            continue
+        text = _uncommented(f.read_text(encoding="utf-8"))
+        for m in pattern.finditer(text):
+            hits.append(f"{rel}:{text.count(chr(10), 0, m.start()) + 1}: {' '.join(m.group(0).split())!r}")
+    assert not hits, f"{len(hits)} hedged readings in the papers:\n" + "\n".join(hits)
+
+
 def test_the_letters_count_of_what_is_not_reached_is_the_packages():
     """The letter (section 6) counts the package's expected failures, N in all, M single ones and five that ask a whole
     data set, and gives each group its count in brackets. N is every expected failure but test_one_text's, the five

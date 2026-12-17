@@ -1149,30 +1149,6 @@ table.summary-table a.state-filter {
 table.summary-table a.state-filter:hover { color: var(--acc); text-decoration: underline; }
 table.summary-table tr.is-active { background: var(--panel); font-weight: 700; }
 table.summary-table tr.is-active a.state-filter { color: var(--acc); }
-figure.screen-fig {
-  margin: 1.25rem 0 1.4rem;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
-  max-width: 100%;
-}
-figure.screen-fig h3 {
-  margin: 0 0 0.55rem;
-  font: 700 1.02rem/1.3 var(--font-head);
-}
-figure.screen-fig img {
-  display: block;
-  width: 100%;
-  max-width: 680px;
-  height: auto;
-  border-radius: 4px;
-}
-figure.screen-fig figcaption {
-  margin-top: 0.55rem;
-  font: 13px/1.45 var(--font-ui);
-  color: var(--muted);
-}
 .sb-counts-main { display: block; color: var(--fg); font-weight: 500; }
 .sb-counts-sub { display: block; color: var(--muted); margin-top: 0.12rem; }
 .sb-leg-note { font: 11.5px/1.35 var(--font-ui); color: var(--muted); flex-basis: 100%; }

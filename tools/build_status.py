@@ -1677,18 +1677,6 @@ def render_laws_html(laws_data: dict) -> str:
     )
     all_lbl = sw("st.filter_all")
     aliases_json = html.escape(json.dumps({"in-part": ["part-proven", "computed"]}, separators=(",", ":")))
-    screen_fig_html = ""
-    screen_data_p = os.path.join(ROOT, "paper", "figures", "screen_data.json")
-    screen_svg_p = os.path.join(ROOT, "paper", "figures", "screen.svg")
-    if os.path.isfile(screen_data_p) and os.path.isfile(screen_svg_p):
-        sd = json.load(open(screen_data_p, encoding="utf-8"))
-        screen_fig_html = (
-            f'<figure class="screen-fig" id="screen-figure">'
-            f'<h3>{sw_html("st.screen_title")}</h3>'
-            f'<img src="../paper/figures/screen.svg" alt="{sw_html("st.screen_alt")}" loading="lazy">'
-            f'<figcaption>{sw_html("st.screen_figcap", radius=int(round(sd["radius"])), count=sd["count"])}</figcaption>'
-            f'</figure>'
-        )
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.laws_title')}</h1>
@@ -1703,7 +1691,6 @@ def render_laws_html(laws_data: dict) -> str:
     <tr><td><a class="state-filter is-active" href="#state=all" data-filter-state="all" data-filter-label="{html.escape(all_lbl)}" aria-pressed="true">{html.escape(all_lbl)}</a></td><td class="num"><a class="state-filter" href="#state=all" data-filter-state="all" data-filter-label="{html.escape(all_lbl)}">{s['total']}</a></td></tr>
   </tbody>
 </table></div>
-{screen_fig_html}
 <div id="filter-bar" class="filter-bar" data-fmt="{sw_html('st.filter_showing', shown='{shown}', total='{total}', label='{label}')}" hidden>
   <span id="filter-msg"></span>
   <a id="filter-reset" class="sb-btn" href="#state=all">{sw_html('st.filter_reset')}</a>

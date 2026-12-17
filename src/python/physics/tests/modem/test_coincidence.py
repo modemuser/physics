@@ -261,9 +261,10 @@ def test_target_the_creation_window_closes_on_both_sides() -> None:
     assert C.body_rate_per_chronon(1e-3) < 1e-9 * top and C.body_rate_per_chronon(1e3) < 1e-9 * top
 
 
-@expected_failure("the window is in chronons per place per tick (lambda) and in ticks; the package has no map from "
-                  "lambda to the bath's temperature, so the window cannot be set against the e+e- and the "
-                  "baryon-antibaryon freeze-out (run 2790)")
+@expected_failure("the window is in chronons per place per tick (lambda) and in ticks; read as a temperature (run 2791, "
+                  "physics.observer.spacetime.reheating) its end is at about 16 Planck temperatures through the shares "
+                  "and at 2.6 MeV through the ruler, neither at the e+e- freeze-out's 13.5 keV, and the coincidence "
+                  "module gives no window end in keV (run 2790)")
 def test_target_the_creation_window_is_at_the_measured_epochs() -> None:
     """Target (Kolb and Turner 1990, ch. 5; the package's own e+e- freeze-out, observer.spacetime.pair_freeze_out,
     T_f = m_e / x_f): the creation window's end, read as a temperature, falls at the e+e- freeze-out for light bodies

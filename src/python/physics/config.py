@@ -1472,10 +1472,43 @@ def _make_defaults() -> dict[str, Setting]:
                     "density lambda = N/P falls as lambda' = -(p_2/2) lambda^3 e^-lambda and creation freezes out; "
                     "'none': no place made, lambda fixed, bodies made for ever",
             kind="ansatz",
-            used_by=("modem.coincidence.density_rate",),
+            used_by=("modem.coincidence.density_rate", "modem.cold_start.density_after"),
             reaches=("test_target_creation_freezes_out_as_space_grows",),
             to_find="places from meetings in the package: which outcome of a two-fold meeting (the root of E12 it sums "
                     "to, on one link or across two) is a new place of the net, and whether one or more",
+        ),
+        Setting(
+            name="density_to_shares",
+            value="a bit at a place",
+            meaning="Ansatz (run 2791, modem.cold_start.shares; the owner, 17 Dec: 'If you have nothing, you can't have "
+                    "temperature'): how lambda chronons a place a tick set the place's tick shares, and so the package's "
+                    "temperature 1/T = ln(alpha/omega). 'a bit at a place': a place's tick carries a bit when a chronon "
+                    "there carries one, the bits Poisson of mean w lambda with w = 19/40 the soup's bit share, so "
+                    "alpha = e^(-w lambda) and 1/T = -ln(e^(w lambda) - 1); 'ratio': omega/alpha = lambda, 1/T = -ln "
+                    "lambda. Both give T = 0 at lambda = 0 (the cold start) and a hotness -1/T rising with lambda",
+            kind="ansatz",
+            used_by=("modem.cold_start.shares", "modem.cold_start.inverse_temperature",
+                     "modem.cold_start.inverse_temperature_of_log_density",
+                     "modem.cold_start.log_density_of_inverse_temperature", "modem.cold_start.equator_density",
+                     "modem.cold_start.inverse_temperature_drop", "observer.spacetime.reheating.crowd_kelvin"),
+            reaches=("test_target_the_start_is_cold", "test_target_the_temperature_rises_as_chronons_fill_the_places",
+                     "test_target_reheating_ends_above_the_bbn_floor", "test_target_the_pairs_freeze_out_after_creation",
+                     "test_target_the_vacuum_today_makes_no_bodies"),
+            to_find="a place's tick shares from the chronons there, counted on the stack: which ticks of a place carry "
+                    "a bit when several chronons share it (one bit if any carries one, or their sum, or the mediant "
+                    "of their counts, run 2500)",
+        ),
+        Setting(
+            name="law_light_count_cubed",
+            value="n = (2 zeta(3)/pi^2) (k T/hbar c)^3",
+            meaning="Borrowed (run 2791; Planck 1900, the black body's count of lights): the lights of a bath at "
+                    "temperature T number n per volume, so T goes as the cube root of the lights' density and "
+                    "T = T_0 (1 + z) as places are made (CRY-1570's ruler); per place of one link cubed, "
+                    "(2 zeta(3)/pi^2)(T/T_P)^3",
+            kind="borrowed",
+            used_by=("observer.spacetime.reheating.ruler_kelvin", "observer.spacetime.reheating.lights_per_place"),
+            to_find="the lights' temperature from the package's own count: a bath of chronons at a place read as "
+                    "a black body (the walk's modes filled by Bose's count at the crowd's temperature)",
         ),
         Setting(
             name="weak_per_day",
@@ -1772,7 +1805,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "body_one_sign", "body_co_moving", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order", "meeting_adds_place", "first_creation_reading",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "body_one_sign", "body_co_moving", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order", "meeting_adds_place", "first_creation_reading", "density_to_shares",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

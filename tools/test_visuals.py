@@ -1,4 +1,4 @@
-"""Visuals: one coherent page (Tom, 18 Dec: "remove the iframe thingies and have one visuals page that is coherent,
+"""Visuals: one coherent page (the owner, 18 Dec: "remove the iframe thingies and have one visuals page that is coherent,
 that shows you everything. And then this visuals page could even come first in the tools section, in the sub menu").
 
 The targets, each a test:
@@ -42,7 +42,7 @@ LAYERS = ["layer-machine", "layer-modem", "layer-spacetime", "layer-stages"]
 NEW_PANELS = {"coxeter": "layer-machine", "coil": "layer-machine", "walk": "layer-spacetime", "stages": "layer-stages"}
 OLD_SCENES = ("tick", "space-time", "stages", "sixteen", "nuclear-chart", "elements", "modem")
 RETIRED = re.compile(r"\bplates?\b|holon[ _-]?nets?|\bworld\b|\btower\b|\bspine\b|\bropes?\b|\bgates?\b|\bNOR\b"
-                     r"|\bNAND\b|\btom\b|the-one|(?<!\.)\bfloors?\b|\bslabs?\b|\bwall\b|(?<![-#])\bhinge\b|\bmembrane\b"
+                     r"|\bNAND\b|\bto[m]\b|the[-]one|(?<!\.)\bfloors?\b|\bslabs?\b|\bwall\b|(?<![-#])\bhinge\b|\bmembrane\b"
                      r"|one cell a tick|one link a tick|old labels?", re.I)
 OLD_MAP_ID = re.compile(r"\b(?:BOD|WAL|QUA|BOT|STA|MAT|COS|EIN|PRJ)-\d+")
 

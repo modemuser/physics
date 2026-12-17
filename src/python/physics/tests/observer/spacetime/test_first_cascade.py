@@ -1,6 +1,6 @@
-"""The first cascade: from one chronon to a universe, and reheating (Tom's side chat, 16 Dec).
+"""The first cascade: from one chronon to a universe, and reheating (the owner's side chat, 16 Dec).
 
-Tom: "We started with nothing ... the first distinction ... only one chronon. So it needs kind of to cascade to create
+The owner: "We started with nothing ... the first distinction ... only one chronon. So it needs kind of to cascade to create
 something out of nothing. Otherwise, we have no universe."
 
 The picture to test (physics.observer.spacetime.cascade): energy per place stays constant while places multiply, so the total

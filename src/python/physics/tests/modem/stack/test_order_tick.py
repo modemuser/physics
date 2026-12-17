@@ -1,6 +1,6 @@
 """The 256 orders as a tick of their own (run 2776; modem.stack.order_tick). Level 1.
 
-Tom (16 Dec): "I have a feeling that the 256 orders are kind of like a new kind of 'tick', that it goes through all of
+The owner (16 Dec): "I have a feeling that the 256 orders are kind of like a new kind of 'tick', that it goes through all of
 them. And that's why we are close to 2^256 somewhere."
 
 The 256 orders of the nine reflections are the 2^8 orientations of E9's eight joins (CRY-258); the structure's own move

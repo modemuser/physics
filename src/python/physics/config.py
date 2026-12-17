@@ -1018,7 +1018,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="One i for all walkers (CRY-857, adopted 2 Dec): two chronons share the chronon's i, so the pair at a meeting is kept on (L(e_x) x 1) D = (1 x L(e_x)) D. With it the event of two's difference channel gives the singlet's -a.b on every direction (CRY-2037); without it E = -a_x b_x - a_z b_z, the direction e_y dead (CRY-2037 H)",
             kind="ansatz",
             reaches=("test_the_network_score_is_six_root_two", "test_the_singlets_correlation_is_minus_a_dot_b", "test_chsh_reaches_tsirelsons_bound_on_the_singlet"),
-            to_find="why every chronon shares one i: the i of translations and of time as one scalar of the whole field, from the tick (adopted 2 Dec, not derived)",
+            to_find="why every chronon shares one i: the i of translations and of time as one scalar of the whole field, from the tick (adopted 2 Dec)",
             used_by=("observer.quantum.singlet.pair", "observer.quantum.real_vs_complex.combined"),
         ),
         Setting(
@@ -1338,7 +1338,7 @@ def _make_defaults() -> dict[str, Setting]:
             name="law_r_ratio_series",
             value="R = N_c sum Q^2 [1 + a + c2 a^2 + c3 a^3] + (sum Q)^2 c3_SI a^3, a = alpha_s/pi",
             meaning="Borrowed (run 2717; Baikov, Chetyrkin, Kuehn and Rittinger 2012, eq. 13; PDG QCD review eq. 9.7-9.9): "
-                    "the established perturbative series of e+e- -> hadrons over mu+mu- to the third order",
+                    "the known perturbative series of e+e- -> hadrons over mu+mu- to the third order",
             kind="borrowed",
             used_by=("observer.particles.r_series.coefficients", "observer.particles.r_series.r_ratio"),
             to_find="the series' coefficients from the colour clock's own counting",

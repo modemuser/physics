@@ -684,7 +684,7 @@ def publish_nist_html(raw: str) -> str:
     return insert_site_nav(raw, active="status", prefix="../", extra_css=NIST_FRAME_CSS)
 
 
-# ---- the book's three-sides tables on the Tables page (Tom, 16 Dec: "the good tables that we gathered for the book ...
+# ---- the book's three-sides tables on the Tables page (the owner, 16 Dec: "the good tables that we gathered for the book ...
 # with the 3 columns. This could be the meat of the tables page") ---------------------------------------------------
 # Read from the book's own .tex, row by row, every time the site is built: no copy of a cell lives anywhere else.
 # A table qualifies when its header names the machine, the modem and the observer; they come in the book's order.

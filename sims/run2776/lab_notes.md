@@ -1,6 +1,6 @@
 # Run 2776: the 256 orders as a tick of their own
 
-Tom (16 Dec): "I have a feeling that the 256 orders are kind of like a new kind of 'tick', that it goes through all of
+The owner (16 Dec): "I have a feeling that the 256 orders are kind of like a new kind of 'tick', that it goes through all of
 them. And that's why we are close to 2^256 somewhere." Exploring, one round: a lead, not a result, unless forced.
 
 Code: `src/python/physics/modem/stack/order_tick.py`; tests `src/python/physics/tests/modem/stack/test_order_tick.py`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run 2751: write the DRAFT mapping table (Tom's shape of 16 Dec, the coordinator's refinement) from a checkout.
+"""Run 2751: write the DRAFT mapping table (the owner's shape of 16 Dec, the coordinator's refinement) from a checkout.
 
     python draft_table.py <checkout> > four_ways.table
 
@@ -33,7 +33,7 @@ ROOT_FILES = {
     # math: E8 and what is counted from it
     "alphabet": "math.alphabet", "counts": "math.counts", "units": "math.units", "cube": "math.cube",
     "depth": "math.depth", "markov": "math.markov",
-    "storeys": "observer.sheets.storeys",            # Tom: math; it reads machine, modem, dictionary and names fields:
+    "storeys": "observer.sheets.storeys",            # the owner: math; it reads machine, modem, dictionary and names fields:
                                                      # the storeys sheet's back end until it is split (run 2743)
     # observer
     "observer": "observer",                          # observer.py becomes observer/__init__.py: the package is the observer
@@ -107,7 +107,7 @@ PACKAGES = {"e8": "math.e8", "spacetime": "observer.spacetime", "atoms": "observ
             "thermo": "observer.matter.thermo"}
 SINGLE = {"spacetime.cosmos": "observer.cosmos",      # cosmos.py becomes observer/cosmos/__init__.py
           "nuclei.star": "observer.matter.star", "nuclei.crust": "observer.matter.crust",
-          "nuclei.white_dwarf": "observer.matter.white_dwarf"}     # stars are matter (Tom, 16 Dec)
+          "nuclei.white_dwarf": "observer.matter.white_dwarf"}     # stars are matter (the owner, 16 Dec)
 
 
 def package_map(old: str) -> str | None:
@@ -160,7 +160,7 @@ def main() -> int:
     mp = {m: (package_map(m) or m) for m in pkg}
     new_set = set(mp.values())
     is_pkg_new = {n: any(o.startswith(n + ".") for o in new_set) for n in new_set}
-    print("# Run 2751: the package's root split four ways. DRAFT mapping (Tom's shape of 16 Dec), not decided.")
+    print("# Run 2751: the package's root split four ways. DRAFT mapping (the owner's shape of 16 Dec), not decided.")
     print("# One line a module: old dotted name -> new dotted name. A line old -> old stays. Edit, then run")
     print("#   python move_four_ways.py --table <this file> [--dry-run]     (from the checkout's root)")
     print("# A new name with modules under it is a package: its module becomes that folder's __init__.py.")

@@ -1,10 +1,10 @@
 """The hypercube page (tools/hypercube.py): the cube of physics drawn over the base units. The page opens on the
-bits tesseract over (T, L, M, bit), read as duration, length, mass and the bit, the base units since run 2769 (Tom, 17
+bits tesseract over (T, L, M, bit), read as duration, length, mass and the bit, the base units since run 2769 (the owner, 17
 Dec: "I want the tesseract to be length, duration, mass, and bit"), drawn as the SI view's tesseract is: four axes, six
 rotation planes, the same 4-D perspective. The laws all sit at bit = 0 (k_B leaves every law, run 2769), a result shown
 inside it; entropy, information, temperature as an energy per bit sit off it. The yellow figure of the switches c, hbar,
 G, k_B (2^4 corners) is drawn inside it, the origin named as Okun names it. One switch of three shows the SI's tesseract
-over (T, L, M, Theta), unchanged, or the tree from the tick, flat and 2-D (Tom, 17 Dec: "I have a simple picture like a
+over (T, L, M, Theta), unchanged, or the tree from the tick, flat and 2-D (the owner, 17 Dec: "I have a simple picture like a
 tree in mind"): tree.tick_and_bit_tree as a family tree, its path tick, bit, area, mass lit with values from the
 package. An invert button draws the bits and SI views in the switches' own basis. The
 page is written into a temporary folder and its embedded data checked against the package (units, cube, tree, si,
@@ -78,7 +78,7 @@ def _visible_text(html: str) -> str:
 
 
 def test_the_page_opens_on_the_bits_tesseract_with_one_switch_of_three_views() -> None:
-    """Target (Tom, 17 Dec: "I want the tesseract to be length, duration, mass, and bit ... and maybe on the same page
+    """Target (the owner, 17 Dec: "I want the tesseract to be length, duration, mass, and bit ... and maybe on the same page
     ... how we can get from just ticks to bits"): the page opens on the tesseract over (T, L, M, bit), its axes read
     duration, length, mass and bit; one radio group of three shows the SI's tesseract over (T, L, M, Theta) or the
     ladder from the tick (anchor #tick)."""
@@ -94,7 +94,7 @@ def test_the_page_opens_on_the_bits_tesseract_with_one_switch_of_three_views() -
 
 
 def test_the_bits_view_is_a_tesseract_drawn_as_the_sis() -> None:
-    """Target (Tom, 17 Dec: "the tesseract to be length, duration, mass, and bit"): four dimensions, the six rotation
+    """Target (the owner, 17 Dec: "the tesseract to be length, duration, mass, and bit"): four dimensions, the six rotation
     planes of the SI's view, the same 4-D perspective slider. The tesseract [-1, 1]^4 over (T, L, M, bit): 16 corners
     (+-1)^4 in two classes by the number of minus signs, 32 edges, 32 edge midpoints; the bit = 0 slice is the cube
     [-1, 1]^3 over (T, L, M) whose corners are D3's dual doubled (si.dual_shortest)."""
@@ -233,7 +233,7 @@ def test_the_yellow_figure_is_drawn_inside_the_bits_tesseract() -> None:
 
 
 def test_no_label_reads_none() -> None:
-    """Target (Tom, 17 Dec: "The center is now called none"): no corner, point or table cell on the page reads
+    """Target (the owner, 17 Dec: "The center is now called none"): no corner, point or table cell on the page reads
     "none"; the origin of the switches carries its physical name."""
     html, d = _page()
     for name, v in d["views"].items():
@@ -276,7 +276,7 @@ def _named(n) -> bool:
 
 
 def test_from_the_tick_is_a_flat_tree_of_the_tick_and_the_bit() -> None:
-    """Target (Tom, 17 Dec: "from the tick, like I have a simple picture like a tree in mind ... Why is it in this, I
+    """Target (the owner, 17 Dec: "from the tick, like I have a simple picture like a tree in mind ... Why is it in this, I
     don't know, 4D, 5D space?"): the third view is tree.tick_and_bit_tree drawn as a family tree, flat and 2-D: the tick
     at the top (generation 0), the bit below it (generation 1), then each generation a row. Every node drawn is the
     tree's (cell, generation, parents, quantities, laws); a row too wide shows its named nodes and the rest as a
@@ -380,7 +380,7 @@ def test_the_tree_lights_the_path_to_length_area_and_mass_with_the_packages_valu
 
 
 def test_the_tick_view_says_why_the_bits_view_is_four_dimensional() -> None:
-    """Target (Tom, 17 Dec: "Why is it so complicated? Why is it in this, I don't know, 4D, 5D space?"): one plain
+    """Target (the owner, 17 Dec: "Why is it so complicated? Why is it in this, I don't know, 4D, 5D space?"): one plain
     sentence: the bits view has four base units, so a quantity's exponents are four numbers; the tree needs two, with c
     and hbar counts every cell is tick^a bit^k."""
     html, _ = _page()
@@ -406,7 +406,7 @@ def _solve(rows: list[tuple], v: tuple) -> tuple[Fraction, ...]:
 
 
 def test_invert_puts_the_switches_square_at_the_centre_and_ours_around_them() -> None:
-    """Target (Tom, 17 Dec: "an invert button that puts the yellow tesseract nicely ordered in the center and our
+    """Target (the owner, 17 Dec: "an invert button that puts the yellow tesseract nicely ordered in the center and our
     nicely ordered cube around it"): inverted, the coordinates are the switches' own, c, hbar/c, G/c^2, k_B
     (si.root), centred on the yellow figure. The yellow corners are then exactly {-1/2, 1/2}^4 in the bits view
     ({0} x {-1/2, 1/2}^3 in the SI's, where c stays on), every one of its edges a unit vector along one axis, so equal

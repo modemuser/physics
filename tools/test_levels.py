@@ -1,4 +1,4 @@
-"""Two levels of tests (procedure, rule 6, Tom 16 Dec): 1, every train: the laws, the guards and fixed pins into every
+"""Two levels of tests (procedure, rule 6, the owner, 16 Dec): 1, every train: the laws, the guards and fixed pins into every
 slow measured table (a few points that pin it, each with its measured value and source); 2, before publishing or to see
 what moved: every measured table whole (NIST, IAEA, PDG, CODATA). A module states `LEVEL = 2` at its top level, with
 the reason in a comment on the same line; no LEVEL is level 1.

@@ -1,6 +1,6 @@
 """The order of the nine reflections: the obvious or all (run 2775; physics.math.e8.orders). Level 1.
 
-Tom (16 Dec): "the order of 9 reflections. Why did we pick that one? One of our main tenets, how we build this
+The owner (16 Dec): "the order of 9 reflections. Why did we pick that one? One of our main tenets, how we build this
 structure in the framework, is either the obvious or all."
 
 The tick is w = the nine reflections of E9's diagram once each. Orders that agree on the direction of each of the
@@ -264,10 +264,10 @@ def test_the_split_by_the_sign_of_the_signed_day_vector() -> None:
         assert O.carried_kind(Root(THETA), o) == kind.particle(Root(THETA)).kind
 
 
-# ---------------------------------------------------------------- Tom's scan: every order names its own roots
+# ---------------------------------------------------------------- the owner's scan: every order names its own roots
 
 def test_the_scan_every_order_names_its_roots_by_its_own_tick() -> None:
-    """Tom (16 Dec): "scan all 256 and see how the labels change". Every order names every root by what its own tick
+    """The owner (16 Dec): "scan all 256 and see how the labels change". Every order names every root by what its own tick
     reads (Y, |T3|, colour; orders.order_kinds), no carrying by g. Predicted before the scan: (a) no name changes its
     count in any order; (b) a name keeps its standard roots only in the order in use and its reverse, except names the
     day vector does not see; (c) no order hands a name its conjugate's roots (particle and antiparticle never swap);

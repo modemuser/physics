@@ -1,4 +1,4 @@
-# Run 2751: the package's root split four ways. DRAFT mapping (Tom's shape of 16 Dec), not decided.
+# Run 2751: the package's root split four ways. DRAFT mapping (the owner's shape of 16 Dec), not decided.
 # One line a module: old dotted name -> new dotted name. A line old -> old stays. Edit, then run
 #   python move_four_ways.py --table <this file> [--dry-run]     (from the checkout's root)
 # A new name with modules under it is a package: its module becomes that folder's __init__.py.

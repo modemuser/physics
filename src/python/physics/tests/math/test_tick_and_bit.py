@@ -1,4 +1,4 @@
-"""Length and mass from the tick and the bit (run 2777, Tom 16 Dec: "The honest base maybe just tick and bit ... Can we
+"""Length and mass from the tick and the bit (run 2777, the owner, 16 Dec: "The honest base maybe just tick and bit ... Can we
 derive length and mass from tick and bit?"). LEVEL 1 (laws and guards, fast; two CODATA pins: m_e, m_p).
 
 With c and hbar read as the machine's counts (one link a tick, one full turn), the four axes (T, L, M, bit) fall onto
@@ -7,15 +7,15 @@ time is the square root of G), k_B at the bit. The walk's mass term flips a chro
 so a mass is (pi/2) hbar (flips per tick) / c^2, and its reduced Compton length (2/pi) c tick / (flips per tick).
 
 Targets (the list comes first; a miss stays an expected failure stating the target):
-  0  the base units are the tick and the bit alone, G's 2 the one number left        (Tom, 16 Dec)
+  0  the base units are the tick and the bit alone, G's 2 the one number left        (the owner, 16 Dec)
   1  every combination tick^a bit^b, a, b in -2..2, tabulated with its quantities and laws
   2  mass is (pi/2) hbar (bits per tick) / c^2: the factor forced by the walk; m_e, m_p, m_p/m_e from the package's counts
   3  the reduced Compton lengths of the electron and the proton from the same counts
   4  lambda_C r_s = 2 l_P^2, and whether its 2 is the cube's determinant
   5  the cube over (tick, bit): where each law of cube.LAWS lands
-  6  the 2 left over is the size-two bit (Tom, 16 Dec: "Kind of feels like you're taking 2 steps to enclose a square")
-  7  area is bit (Tom, 16 Dec): one bit of horizon is 4 ln 2 tick-squares; one unit (the tick) and counting; the 4
-  8  a tick is an empty bit (Tom, 16 Dec): every quantity a count of ticks; mass per tick omega/alpha
+  6  the 2 left over is the size-two bit (the owner, 16 Dec: "Kind of feels like you're taking 2 steps to enclose a square")
+  7  area is bit (the owner, 16 Dec): one bit of horizon is 4 ln 2 tick-squares; one unit (the tick) and counting; the 4
+  8  a tick is an empty bit (the owner, 16 Dec): every quantity a count of ticks; mass per tick omega/alpha
 """
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ def _mass_kg(nu: Fraction | float) -> float:
 # ---------------------------------------------------------------- 0: the base units are the tick and the bit alone
 
 def test_the_base_units_are_the_tick_and_the_bit_alone() -> None:
-    """Target (Tom, 16 Dec): every constant and every law of cube.LAWS is written over (tick, bit) with c and hbar as
+    """Target (the owner, 16 Dec): every constant and every law of cube.LAWS is written over (tick, bit) with c and hbar as
     counts and G's 2 as the one number left. The projection (m, l, t, k) -> (t + l - m, k) takes c and hbar to the
     origin, G to tick^2, k_B to the bit, Lambda to tick^-2; its kernel over (M, L, T) is exactly the whole-number span of
     c and hbar (index 1), so |det(c, hbar, G)| = 2 is G's tick exponent and nothing else; every law's tick exponent is
@@ -262,7 +262,7 @@ def test_the_cubes_two_is_the_square_spanned_by_two_norm_two_roots() -> None:
                   "size-two bit: the 2 is a root's squared length in both places (E8's theta, the cube's hbar and G), "
                   "the same kind of number, with no mechanism found that carries the quark's bit into G")
 def test_the_two_left_over_is_the_size_two_bit() -> None:
-    """Target (Tom, 16 Dec): the 2 left over in the tick-and-bit base (det(c, hbar, G), lambda_C r_s = 2 l_P^2) is the
+    """Target (the owner, 16 Dec): the 2 left over in the tick-and-bit base (det(c, hbar, G), lambda_C r_s = 2 l_P^2) is the
     size-two bit (|g| = 2 on Q and Qbar): so a body's 2 in lambda_C r_s counts its size-two bits a day (two a tick)."""
     from physics.modem import readout
     from physics.observer import dictionary as D
@@ -277,7 +277,7 @@ def _two_of(size_two_bits: int) -> int:
     return 2 * size_two_bits
 
 
-# ---------------------------------------------------------------- 7: area is bit (Tom, 16 Dec: "Area is just bit")
+# ---------------------------------------------------------------- 7: area is bit (the owner, 16 Dec: "Area is just bit")
 
 def test_one_bit_of_horizon_is_four_ln_two_tick_squares() -> None:
     """Target (Bekenstein 1973, Hawking 1975: S = k_B A c^3/(4 G hbar)): one bit of a horizon's entropy (S = k_B ln 2)
@@ -292,7 +292,7 @@ def test_one_bit_of_horizon_is_four_ln_two_tick_squares() -> None:
 
 
 def test_the_base_is_one_unit_the_tick_and_counting() -> None:
-    """Target (Tom, 16 Dec): with c, hbar and k_B all counts (one link a tick, one full turn, one bit = ln 2 nats) the
+    """Target (the owner, 16 Dec): with c, hbar and k_B all counts (one link a tick, one full turn, one bit = ln 2 nats) the
     base is ONE unit, the tick, and counting: every constant and every law lands on a power of the tick; c, hbar, k_B
     span the kernel exactly (index 1); G alone is left, at tick^2, and fixes the tick: the tick is sqrt(hbar G/c^5),
     Planck's time, from the measured constants."""
@@ -309,7 +309,7 @@ def test_the_base_is_one_unit_the_tick_and_counting() -> None:
                   "horizon (Bekenstein-Hawking); an ideal gas's entropy grows with its volume (Sackur-Tetrode), so the "
                   "bit is not an area in general: the tie is a law of horizons, not of the units")
 def test_a_bit_is_an_area_of_tick_squares() -> None:
-    """Target (Tom, 16 Dec: "Area is just bit"): the tick and the bit are not independent: bit = 4 ln 2 (c tick)^2,
+    """Target (the owner, 16 Dec: "Area is just bit"): the tick and the bit are not independent: bit = 4 ln 2 (c tick)^2,
     so over the one tick the bit and an area land on the same power."""
     assert C.over_the_tick("k_B") == C.over_the_tick(C.QUANTITIES["area"])
 
@@ -317,7 +317,7 @@ def test_a_bit_is_an_area_of_tick_squares() -> None:
 @expected_failure("the 4 of S = A/4 is Schwarzschild's 2 squared, and that 2 holds for every mass, the leptons' too, "
                   "which have no size-two bit; 4 = <theta, theta>^2 is only the same number")
 def test_the_four_of_a_bit_of_horizon_is_the_size_two_bit_squared() -> None:
-    """Target (Tom, 16 Dec: "two steps to enclose a square"): the 4 tick-squares of a nat of horizon is the size-two
+    """Target (the owner, 16 Dec: "two steps to enclose a square"): the 4 tick-squares of a nat of horizon is the size-two
     bit squared, so a body without a size-two bit would carry another number."""
     from physics.modem import readout
     from physics.observer import dictionary as D
@@ -326,10 +326,10 @@ def test_the_four_of_a_bit_of_horizon_is_the_size_two_bit_squared() -> None:
         assert C.horizon_area_per_nat() == (2 * size_two) ** 2, label
 
 
-# ---------------------------------------------------------------- 8: a tick is an empty bit (Tom, 16 Dec)
+# ---------------------------------------------------------------- 8: a tick is an empty bit (the owner, 16 Dec)
 
 def test_every_quantity_is_a_count_of_ticks_once_c_hbar_g_are_one() -> None:
-    """Target (Tom, 16 Dec: "bit plus tick, usually you can't add units. But since a tick is an empty bit, maybe you
+    """Target (the owner, 16 Dec: "bit plus tick, usually you can't add units. But since a tick is an empty bit, maybe you
     can"): with c, hbar, G and k_B the one, every quantity is a count: a quantity at tick^a is c^x hbar^y G^(a/2) k_B^z
     times a pure number, G's power half its tick exponent (the one square root, the determinant 2, odd a only), and every
     law of cube.LAWS in bits keeps only its pure coefficient (a fraction, a power of pi, a power of ln 2)."""
@@ -347,7 +347,7 @@ def test_every_quantity_is_a_count_of_ticks_once_c_hbar_g_are_one() -> None:
                   "day's shares gives Planck-scale masses: the electron's L root has omega/alpha = 1, omega = 1/2, "
                   "while m_e is 4.19e-23 Planck masses")
 def test_a_bodys_mass_per_tick_is_omega_over_alpha() -> None:
-    """Target (Tom, 16 Dec; CODATA m_e): with a bit a carrying tick, bits per tick is the pure number omega/alpha = 1/N
+    """Target (the owner, 16 Dec; CODATA m_e): with a bit a carrying tick, bits per tick is the pure number omega/alpha = 1/N
     (N the clock alpha/omega), and the electron's mass is omega/alpha of its roots in Planck masses."""
     from physics.modem import readout
     from physics.observer import dictionary as D

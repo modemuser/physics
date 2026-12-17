@@ -1,4 +1,4 @@
-"""The hypercube page opens in the view a reader wants (Tom, 16 Dec).
+"""The hypercube page opens in the view a reader wants (the owner, 16 Dec).
 
 "What I always do when I get to that page is switch on standard view, then press play again. Then I switch off the
 odd class corners and the axis doubled. And the laws off. The in-between laws off. And that's it. This should be the
@@ -24,7 +24,7 @@ import hypercube  # noqa: E402
 from site_common import SITE_TITLE  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OFF = {"corner-even", "corner-odd", "axis", "laws", "between"}   # Tom: "we can even switch the even corners off"
+OFF = {"corner-even", "corner-odd", "axis", "laws", "between"}   # the owner: "we can even switch the even corners off"
 
 
 def _page() -> str:
@@ -209,7 +209,7 @@ def _have_site() -> bool:
 
 
 def test_the_page_is_no_wider_than_the_sites_other_pages() -> None:
-    """Target (Tom, 17 Dec: "It takes the full width of the page, unlike everything else"): at 1280 wide the page's
+    """Target (the owner, 17 Dec: "It takes the full width of the page, unlike everything else"): at 1280 wide the page's
     main content box is no wider than the home page's (.site-wrap) or the method page's (.wbpage)."""
     if not _have_site():
         return
@@ -245,7 +245,7 @@ def test_the_invert_button_toggles_and_back() -> None:
 
 
 def test_the_tick_view_draws_no_tesseract() -> None:
-    """Target (Tom, 17 Dec: "I have a simple picture like a tree in mind"): in the tick view the tesseract's canvas,
+    """Target (the owner, 17 Dec: "I have a simple picture like a tree in mind"): in the tick view the tesseract's canvas,
     its rotation planes, its 4-D slider and the invert button are hidden; the flat tree is shown."""
     if not _have_site():
         return

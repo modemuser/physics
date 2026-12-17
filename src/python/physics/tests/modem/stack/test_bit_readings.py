@@ -1,6 +1,6 @@
 """Is the bit a half of the One? (run 2768; modem.stack.bit_readings). Level 1.
 
-Tom (16 Dec): "Every chronon has alpha plus omega equals 1. And this feels like you now telling me that some mysterious
+The owner (16 Dec): "Every chronon has alpha plus omega equals 1. And this feels like you now telling me that some mysterious
 Q and Q bar ... has 2. ... Where are we wrong? And if we're not wrong, what does it mean for the rest?"
 
 Every root has <alpha, alpha> = 2, so the One of a chronon is its half-norm. Read in that unit the bit is the part of the
@@ -249,11 +249,11 @@ def test_read_as_the_cosine_the_one_holds_on_both_levels_in_squares() -> None:
 
 # ---------------------------------------------------------------------------------------------------- 5. the bit as a unit
 
-# Tom (16 Dec): "we have a definition for bit, and it's not one of the ground units ... They are related to temperature
+# The owner (16 Dec): "we have a definition for bit, and it's not one of the ground units ... They are related to temperature
 # ... Maybe we're wrong to include temperature in our base set, and we should include bit. And then the 2 disappears."
 
 def test_a_unit_of_the_bit_in_which_every_bit_is_at_most_one_bit() -> None:
-    """Target (Tom's, as he means it): a unit of the bit in which every bit of every root, every tick, has size at most
+    """Target (the owner's, as he means it): a unit of the bit in which every bit of every root, every tick, has size at most
     one bit. The unit is the reader's half-norm <theta, theta>/2 = 1 measured along theta, i.e. h = g/<theta, theta>:
     h in {0, +-1/2, +-1}, and |h| = 1 only where the chronon is the reader."""
     sizes = Counter(abs(B.velocity(g, "cosine")) for r in ROOTS for g in readout.bits(r))
@@ -271,7 +271,7 @@ def test_a_unit_of_the_bit_in_which_every_carrying_tick_carries_exactly_one_bit(
 
 
 def test_temperature_for_the_bit_in_the_base_units_keeps_the_two() -> None:
-    """Tom's idea on the cube of physics (math.cube): put entropy S, counted in bits (k_B T ln 2 a bit), in the base in
+    """The owner's idea on the cube of physics (math.cube): put entropy S, counted in bits (k_B T ln 2 a bit), in the base in
     place of Theta. Theta = M L^2 T^-2 S^-1 is unimodular, so the determinant of (c, hbar, G, k_B) can change only its sign:
     over the SI's (M, L, T, K) it is 2, over (M, L, T, bit), the base since run 2769, k_B is (0, 0, 0, 1) and it is -2. The 2 sits in c, hbar, G over
     (M, L, T) alone (det = -2), which hold no temperature; the bit as a base unit does not remove it."""

@@ -789,7 +789,7 @@ def _cdp_session(site_dir: str):
         shutil.rmtree(user_dir, ignore_errors=True)
 
 
-# An anchor jump lands below the sticky bars (16 Dec, Tom: "clicking on the content scrolls then to the wrong
+# An anchor jump lands below the sticky bars (16 Dec, the owner: "clicking on the content scrolls then to the wrong
 # position. It's cut off a bit."): after a load with a fragment, and after a click on an in-page link, the target's
 # top sits between the bottom of the lowest sticky bar and that bottom plus ANCHOR_SLACK_PX.
 ANCHOR_SLACK_PX = 24.0
@@ -826,7 +826,7 @@ _PICK_LINK_JS = (
 
 
 def _anchor_cases(site_dir: str) -> list[tuple[str, str, str]]:
-    """(page, fragment or '', selector to pick a heading when the fragment is ''), for the pages Tom reads most."""
+    """(page, fragment or '', selector to pick a heading when the fragment is ''), for the pages the owner reads most."""
     cases: list[tuple[str, str, str]] = [("book.html", "bell", "")]
     book_dir = os.path.join(site_dir, "book")
     if os.path.isdir(book_dir):

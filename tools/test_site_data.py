@@ -1616,7 +1616,7 @@ def check_laws_and_observations(site_dir: str) -> None:
             assert html.escape(ent["id"]) in page, (name, ent["id"])
             if ent.get("papers"):
                 assert html.escape(ent["papers"]) in page, (name, ent["id"], ent["papers"])
-    # the screen's figure lives on the modem page (Tom, 17 Dec: "it should go on the modem page")
+    # the screen's figure lives on the modem page (the owner, 17 Dec: "it should go on the modem page")
     assert "screen.svg" not in laws_html and "screen-figure" not in laws_html, "status/laws.html still carries the screen"
     modem_p = os.path.join(site_dir, "visuals", "modem.html")
     if os.path.isfile(modem_p):

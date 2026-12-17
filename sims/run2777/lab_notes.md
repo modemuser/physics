@@ -34,12 +34,12 @@ P5. Absolute masses: the package's bits per tick of the electron (its L root: Q 
     (electron) and ~19 (proton); the ratio 2.8 against 1836. Expected failures.
 P6. lambda_C r_s = 2 l_P^2 is an identity (green). Its 2 is Schwarzschild's coefficient, not the determinant's: with h
     in place of hbar the coefficient changes (4 pi), the determinant does not. Expected failure for "the same 2".
-P7. (Tom's later target) |g_t| = 2 exactly when w^t a = +-theta (Cauchy-Schwarz on norm-2 roots): the size-two bit is
+P7. (the owner's later target) |g_t| = 2 exactly when w^t a = +-theta (Cauchy-Schwarz on norm-2 roots): the size-two bit is
     <theta, theta>. The cube's 2 is the area of the square spanned by hbar/c and G/c^2, two orthogonal roots of norm 2:
     the same kind of 2 (a root's squared length), no mechanism tying the quark's bit to G. Expected failure for
     "the same 2, with a mechanism".
 
-Targets added mid-run from Tom (through the coordinator), each a test before code: the base is the tick and the bit
+Targets added mid-run from the owner (through the coordinator), each a test before code: the base is the tick and the bit
 alone (0); the 2 left over is the size-two bit (6); area is bit, one unit plus counting, the 4 (7); a tick is an empty
 bit: every quantity a count of ticks, mass per tick omega/alpha (8).
 

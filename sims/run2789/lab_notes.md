@@ -6,7 +6,7 @@ they don't form bodies without forming an antibody."
 
 Package: `physics.modem.interaction` (new), `physics.observer.spacetime.pair_freeze_out` (new); tests
 `tests/modem/test_interaction.py`, `tests/observer/spacetime/test_pair_freeze_out.py`. Built on run 2786
-(`modem.body`, imported only) and line/27 (Gemini's `observer.spacetime.freeze_out`, merged in).
+(`modem.body`, imported only) and line/27 (another agent's `observer.spacetime.freeze_out`, merged in).
 
 ## Searched first (twice, different words)
 

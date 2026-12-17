@@ -35,8 +35,8 @@ AXE_SAMPLE = (
 )
 AXE_SEARCH = (
     os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"),
-    os.path.expanduser("~/dev/*/node_modules/axe-core/axe.min.js"),
-    os.path.expanduser("~/dev/*/*/node_modules/axe-core/axe.min.js"),
+    os.path.join(os.path.dirname(ROOT), "*", "node_modules", "axe-core", "axe.min.js"),        # beside the checkout
+    os.path.join(os.path.dirname(ROOT), "*", "*", "node_modules", "axe-core", "axe.min.js"),
     "/usr/local/lib/node_modules/axe-core/axe.min.js",
     "/opt/homebrew/lib/node_modules/axe-core/axe.min.js",
 )

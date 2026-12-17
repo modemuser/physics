@@ -1,7 +1,7 @@
 # Run 2760: gravity's coupling as the proton reads it, from the package's own running (no new setting)
 
 History: first briefed as a priced put-in (1 + 2 alpha/3 as a Setting); held after the search and the baseline; then
-the aim changed (Tom: "A short run, one function, the target, and no new settings"). The put-in was never written.
+the aim changed (the owner: "A short run, one function, the target, and no new settings"). The put-in was never written.
 
 ## Tested (the target first)
 

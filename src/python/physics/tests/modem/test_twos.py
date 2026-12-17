@@ -344,7 +344,7 @@ def test_the_cubes_two_is_theta_theta() -> None:
                   "lambda_C r_s = 2 l_P^2 holds for every flip rate, so for every reading of the bit, and reads no "
                   "root norm")
 def test_schwarzschilds_two_is_theta_theta() -> None:
-    """Target (Tom, 16 Dec, CRY-NEW-561): the 2 of lambda_C r_s = 2 l_P^2 and the 4 of S = A/(4 l_P^2) are
+    """Target (the owner, 16 Dec, CRY-NEW-561): the 2 of lambda_C r_s = 2 l_P^2 and the 4 of S = A/(4 l_P^2) are
     <theta, theta> and its square: they move with the root norm N."""
     assert _row("lambda_C r_s = 2 l_P^2").moves_with_norm and _row("S = A/(4 l_P^2)").moves_with_norm
 

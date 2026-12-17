@@ -1,6 +1,6 @@
 # Run 2770: the cosine reading of the bit, into the ledger as an ansatz
 
-Tom (16 Dec): "put everything that makes sense into an ansatz, like the cosine reading."
+The owner (16 Dec): "put everything that makes sense into an ansatz, like the cosine reading."
 
 ## Searched first
 

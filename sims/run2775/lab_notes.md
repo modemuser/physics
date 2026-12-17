@@ -1,6 +1,6 @@
 # Run 2775: the order of the nine reflections, the obvious or all
 
-Tom (16 Dec): "the order of 9 reflections. Why did we pick that one? One of our main tenets ... is either the obvious
+The owner (16 Dec): "the order of 9 reflections. Why did we pick that one? One of our main tenets ... is either the obvious
 or all." And, mid-run: "scan all 256 and see how the labels change, and maybe we learn something".
 
 Package: `src/python/physics/math/e8/orders.py`; tests `src/python/physics/tests/math/e8/test_orders.py` (Level 1,
@@ -16,7 +16,7 @@ classes), CRY-1014, CRY-1100 (96/160), CRY-1560 (label-free facts in all 256; g 
 CRY-1615 (a root's T varies with the order), CRY-1623 (lepton link counts depend on the order with the labels
 fixed), CRY-1634 (the standard tick is s_0 (c_A4 c_A2 c_A1) s_4), CRY-1685.
 New here relative to CRY-1560: the label-free facts as a package test over all 256 (26 facts); the dictionary
-checked in every order, carried and as written; the obvious orders by name with what each changes; Tom's scan of
+checked in every order, carried and as written; the obvious orders by name with what each changes; the owner's scan of
 the names; the reverse order and the stack's sign.
 
 ## Tested (targets first, seen red: ImportError, then two failures fixed in the module)
@@ -27,7 +27,7 @@ the names; the reverse order and the stack's sign.
 3. "Obvious": the bipartite element, out from the hub, in to the closing node, the literal s_0 ... s_8; the order in
    use is the bipartite element (expected failure); the order in use has a reason no other has.
 4. The size-two bit and the reverse order.
-5. Tom's scan: every order names every root by what its own tick reads, no carrying.
+5. The owner's scan: every order names every root by what its own tick reads, no carrying.
 
 ## Predictions (before)
 
@@ -68,7 +68,7 @@ No label-free fact changes under any of them. The diagram names 20 orders by its
 in to each, and the bipartite pair); "out from the hub" is the only one whose single source is the one node of E9's
 tree with three joins, and the only one in which w = s_0 (c_A4 c_A2 c_A1) s_4.
 
-Tom's scan (each order names its roots by its own tick's (Y, |T3|, colour); 256 orders):
+The owner's scan (each order names its roots by its own tick's (Y, |T3|, colour); 256 orders):
 
 | name | roots | same roots as the order in use | other roots | other count | conjugate's roots |
 |---|---|---|---|---|---|

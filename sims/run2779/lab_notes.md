@@ -122,7 +122,7 @@ pivots 2^-(1/alpha), 2^-138 and the 8 Mercator units are guides, written as expe
 - Two reasons were written before computing and were off: the proton at its own swing is 1.2 per cent heavy (I wrote
   1.9), and the 1/alpha pivot gives 1.71 (I wrote 1.74, with CODATA's 137.036 instead of the package's 137.058). Fixed.
 - test_procedure caught the new module missing from run_all; registered.
-- The system python3 lacks sympy; tools/paper_counts.py --check must run with ~/dev/physics/.venv/bin/python.
+- The system python3 lacks sympy; tools/paper_counts.py --check must run with the repository's .venv/bin/python.
 
 ## Limits
 

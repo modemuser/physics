@@ -854,7 +854,7 @@ def test_the_composite_proton_carries_pdgs_numbers() -> None:
         assert invariants.is_colourless(qs)
 
 
-# ================================================================ the solid's layer (Tom, 16 Dec: a gap a report names
+# ================================================================ the solid's layer (the owner, 16 Dec: a gap a report names
 # becomes targets and names: run 2749 found no ions, no phonons, no cutoff of the package's own)
 
 _SOLID = {

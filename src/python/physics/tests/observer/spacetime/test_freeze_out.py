@@ -1,6 +1,6 @@
-"""Freeze-out: bodies are made by meetings, but not every meeting makes a body (Tom's side chat, 16 Dec).
+"""Freeze-out: bodies are made by meetings, but not every meeting makes a body (the owner's side chat, 16 Dec).
 
-Tom: "bodies are made by meeting only, but not every meeting makes a body ... at the beginning ... all the chronons
+The owner: "bodies are made by meeting only, but not every meeting makes a body ... at the beginning ... all the chronons
 constantly meet each other ... after a few minutes there's so many places that the chronons meet each other less, and
 fewer bodies are created ... then ... when they meet, they're just light. Like it is nowadays."
 

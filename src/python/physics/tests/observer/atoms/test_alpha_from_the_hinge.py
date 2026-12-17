@@ -62,7 +62,7 @@ def test_with_the_w_the_reading_barely_depends_on_the_scale() -> None:
                   "fourth dimension a cube with c = 1 squeezes out), or the 4 of cos^2 theta = 4 alpha omega (then "
                   "alpha_em = alpha omega/DAY carries no four)")
 def test_the_four_in_alpha_is_named_by_the_structure() -> None:
-    """Tom, 16 Dec, on the hypercube page: "what alpha probably also contains is we have a fourth dimension. And standard
+    """The owner, 16 Dec, on the hypercube page: "what alpha probably also contains is we have a fourth dimension. And standard
     physics doesn't. They try to squeeze it into a normal cube, not a hypercube." In the package
     alpha_em = alpha_W (1 - u^2)/4 = cos^2 theta/ℶ, ℶ = LINKS x DAY = 4 x 30, 1/128 at the hinge u = -1/4; the same
     number is alpha omega/ℸ, with no four. Target: fine_structure takes its four from the structure, by name, and a test

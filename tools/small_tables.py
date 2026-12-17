@@ -1,4 +1,4 @@
-"""The Tables page as many small tables (Tom, 16 Dec): each answers one question and fits on a screen (about fifteen
+"""The Tables page as many small tables (the owner, 16 Dec): each answers one question and fits on a screen (about fifteen
 rows, two to four columns, every row linking its claim or its test). Every cell is read from the package, the registry
 or the book's .tex at build time; nothing here types a value.
 

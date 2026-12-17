@@ -154,7 +154,7 @@ LEVELS = [('note', 'Note', 'note.html'), ('letter', 'Letter', 'letter.html'), ('
 
 def levels_line(m):
     """Nothing on the web: the section bar carries the four levels, so the PDF's line under the title (its links and
-    its sentence, paper/levels.tex) is not repeated in the middle of the page (Tom, 16 Dec)."""
+    its sentence, paper/levels.tex) is not repeated in the middle of the page (the owner, 16 Dec)."""
     return ''
 
 CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs; put together in the browser on the pages)
@@ -536,6 +536,8 @@ ANCHOR_ALIASES = {
         ('the-stack-as-the-history-of-the-world', 'the-stack-as-the-history-of-the-universe'),
         ('stack-as-time--the-stack-as-the-history-of-the-world', 'stack-as-time--the-stack-as-the-history-of-the-universe'),
         ('the-hubble-constant-a-target-not-reached', 'the-hubble-constant'),
+        ('the-established-results', 'the-published-and-measured-results'),
+        ('nucleus-in-units-of-e8--the-established-results', 'nucleus-in-units-of-e8--the-published-and-measured-results'),
         ('universe-count--the-hubble-constant-a-target-not-reached', 'universe-count--the-hubble-constant'),
         ('the-couplings', 'forces-are-the-clocks--the-couplings'),
         ('meetings-of-chronons-and-a-plate-of-pixels', 'meetings-of-chronons-and-a-screen-of-pixels'),
@@ -840,7 +842,7 @@ _MTAG = re.compile(r'<(/?)([a-z]+)\b[^>]*?(/?)>')
 def split_display_rows(t: str) -> str:
     """A display formula that sets several formulas side by side with a wide space (\\qquad) is cut there into one
     formula a piece, in a row that wraps: on a narrow column the pieces go onto the next line and nothing scrolls
-    sideways (Tom, 16 Dec: "horizontal scrolling. That won't work")."""
+    sideways (the owner, 16 Dec: "horizontal scrolling. That won't work")."""
     def cuts(body):
         depth, out, start = 0, [], 0
         for m in _MTAG.finditer(body):
@@ -885,7 +887,7 @@ def split_display_rows(t: str) -> str:
 
 def stretch_sized_scripts(t: str) -> str:
     """A sized bracket that carries a power (\\Big)^2): pandoc makes the bracket the base of an <msup>, where Chrome
-    does not stretch it (Tom, 16 Dec: "a bracket problem"). The bracket goes into an <mrow> with a zero-width strut,
+    does not stretch it (the owner, 16 Dec: "a bracket problem"). The bracket goes into an <mrow> with a zero-width strut,
     which gives it a size to stretch to; its own minsize and maxsize then fix the size, and the power sits as in TeX."""
     def one(m):
         attrs = m.group(2)   # its form (prefix, postfix) kept: without it a closing bracket gets an opening one's spacing
@@ -1059,7 +1061,7 @@ def split_book() -> dict:
         if u is not None:
             side = side.replace(f'<details class="wbch"><summary><a href="#{u["id"]}"', f'<details class="wbch" open data-kept="1"><summary><a href="#{u["id"]}"', 1)
         page_head = head_up.replace(f'<title>{book_title}</title>', f'<title>{html.escape(plain)} — {book_title}</title>', 1)
-        # the pager follows the text at once, the chapter's references after it (Tom, 16 Dec)
+        # the pager follows the text at once, the chapter's references after it (the owner, 16 Dec)
         local = set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', inner + refs_part))
         out = (page_head + '<div class="wbpage hastoc">\n' + side + '\n<article class="wb">\n'
                + _relink(inner, here, where, '../', local) + '\n' + pager + '\n'

@@ -144,7 +144,7 @@ def test_the_sixteen_of_w_e5_are_the_hypercubes_corners() -> None:
     """The 16 in |W(E5)| = 16 |W(E4)| is the orbit of omega_5, a spinor of D5: in the orthonormal frame of the vector
     weights (the orbit of omega_1, ten vectors +-eps_i) its members are (+-1/2)^5 with an even count of minus signs,
     so the first four signs fix the fifth, and dropping it maps the sixteen one to one onto the corners (+-1)^4 of the
-    package's hypercube over its four units (cube.UNITS). A reading of the 16 (Tom's guide, 1920 = 16 beth = the
+    package's hypercube over its four units (cube.UNITS). A reading of the 16 (the owner's guide, 1920 = 16 beth = the
     hypercube's corners x a year); no step derives the Hubble sphere's count from it."""
     Ci = e8.exact_inverse(e8.CARTAN[:5, :5].tolist())
     dot = lambda a, b: sum(a[i] * Ci[i][j] * b[j] for i in range(5) for j in range(5))

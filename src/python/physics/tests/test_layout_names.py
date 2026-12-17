@@ -1,4 +1,4 @@
-"""One object, one name, one place (Tom, 16 Dec: "E8 is just a bunch of algebra, so it should be in math. Maybe we need a
+"""One object, one name, one place (the owner, 16 Dec: "E8 is just a bunch of algebra, so it should be in math. Maybe we need a
 thin wrapper around it in the machine ... doesn't the screen maybe belong in the machine as well? We have many names
 now. Screen, it's made from a holon net. I don't know, what is a good name?").
 
@@ -11,7 +11,7 @@ The layout these targets state (the coordinator's call, from the structure):
                five-fold plane, in depths (the Penrose layers). One name, "the screen" (a holographic screen in the
                standard sense); "holon net" and "plate" are retired everywhere: module names are the text's words and
                the text uses the module names, and no retired name is kept, not as an alias, not in the dictionary
-               (Tom, 16 Dec: "module names have to reflect the text and vice versa ... not carry old baggage with us.
+               (the owner, 16 Dec: "module names have to reflect the text and vice versa ... not carry old baggage with us.
                The old baggage is just how we got here"). The screen is the modem's because a projection makes it: one
                holon's lattice is its own dual (det Cartan = 1), so the many holons on the screen are the one holon's
                points seen through the projection, not a second object in the machine.
@@ -59,7 +59,7 @@ def test_one_name_for_the_screen() -> None:
     assert (PKG / "modem" / "screen" / "__init__.py").exists()
 
 
-# Retired (Tom, 16 Dec): "plate" and "holon net" (the modem's screen), "world" (the machine's chronons). Humanity's
+# Retired (the owner, 16 Dec): "plate" and "holon net" (the modem's screen), "world" (the machine's chronons). Humanity's
 # names that contain the letters stay: a world line, a world average (the PDG's), a world-volume; "template",
 # "Hello world" (markup-comment example) and the like are other words.
 _RETIRED = re.compile(r"\bplates?\b|\bholon[ _-]?nets?\b|holonnet|plate|world", re.I)

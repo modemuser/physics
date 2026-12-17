@@ -22,7 +22,7 @@ from typing import Callable, cast
 from . import (registry, test_ansatze, test_cache, test_numwatch, test_targets, test_hypercube_page, test_numbers, test_config,
                test_objects, test_paper, test_abstract, test_one_text, test_paper_sheets, test_screen_figure,
                test_sides, test_site_status, test_touched, test_introductions, test_procedure,
-               test_commit_tool)
+               test_commit_tool, test_ledger_fuzz, test_ledger_fuzz_pins)
 from .math import test_universe_count, test_alphabet, test_counts, test_turn, test_cube, test_depth, test_markov
 from .math import test_tick_and_bit, test_tree
 from .observer import (test_si, test_scoreboard, test_labels, test_observer, test_pipeline, test_textbook_labels,
@@ -196,6 +196,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("quantum/foundation bounds", test_foundation_bounds), ("particles/particle bounds", test_particle_bounds),
     ("nuclei/bbn targets", test_bbn_targets), ("modem/screening targets", test_screening_targets),
     ("laws/established reached", test_established_reached),
+    ("ledger fuzz", test_ledger_fuzz), ("ledger fuzz pins", test_ledger_fuzz_pins),
 )
 
 

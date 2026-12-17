@@ -44,6 +44,7 @@ from physics.cache import freeze
 from physics.observer.particles import composites as C
 from physics.observer.particles import hand_pairing as H
 from physics.observer.particles import quark_angle as QA
+from physics.observer import dictionary
 
 SECTORS = ("leptons", "up", "down")
 QUARK_SECTORS = {"up": ("up", "minus_up"), "down": ("down", "minus_down")}
@@ -107,7 +108,7 @@ def uniform_slots() -> Mapping[str, tuple[int, ...]]:
 def counts() -> dict[str, int]:
     """the counts beside the slots"""
     return {"tick": ALEPH, "event of two": 2, "colours": len(P.COLOUR), "ring places": len(P.CS5),
-            "rank": C.RANK, "X roots": len(P.of("X")), "day": DALETH, "year": BETH}
+            "rank": C.RANK, "X roots": len(dictionary.of("X")), "day": DALETH, "year": BETH}
 
 
 @lru_cache(maxsize=1)

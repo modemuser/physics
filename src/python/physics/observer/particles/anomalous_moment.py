@@ -56,6 +56,7 @@ from physics.modem.translation import walk_spin
 from physics.modem.translation.angular_momentum import screen_spin
 from physics.modem.screen import U2, five_chi
 from physics.modem.screen import feynman
+from physics.observer import dictionary
 
 N_ROOTS = len(ROOTS)
 CARTAN_SCALE = 6          # 6 Q is whole on every root (the photon's weights 1/6 and 1/2)
@@ -70,8 +71,8 @@ def dirac_g(m: float) -> float:
 
 def lines() -> dict[str, list[Root]]:
     """The charged leptons: the right singlets e and the L of charge -1."""
-    return {"e": [p.root for p in P.all_particles() if p.name == "e"],
-            "L": [p.root for p in P.all_particles() if p.name == "L" and p.charge == -1]}
+    return {"e": [p.root for p in P.all_particles() if dictionary.name(p) == "e"],
+            "L": [p.root for p in P.all_particles() if dictionary.name(p) == "L" and p.charge == -1]}
 
 
 def photon_weights() -> dict[Root, Fraction]:

@@ -37,7 +37,7 @@ from .observer.atoms import (test_alpha_from_the_hinge, test_atom, test_binding,
                              test_recoil as test_atoms_recoil, test_valence)
 from .observer.atoms.field import test_field
 from .observer.atoms.walkers import test_manybody
-from .math.e8 import test_first_numbers, test_icosian, test_series_overview
+from .math.e8 import test_first_numbers, test_series_overview
 from .laws import test_edge_cases, test_established, test_laws, test_views_of_the_basics
 from .observer.light import (test_coupling, test_fock, test_kernel, test_light as test_light_light,
                              test_views as test_light_views)
@@ -69,7 +69,8 @@ from .observer.nuclei import (test_census, test_chart, test_chart_shake, test_es
                               test_nucleus_views, test_period_product, test_seesaws, test_slots, test_sweep)
 from .observer.nuclei.force import test_force
 from . import test_codata
-from .math.kind import test_goldstones, test_particles
+from .math.kind import test_particles
+from .observer.particles import test_goldstones
 from .observer.particles import (test_colour_table, test_neutrino_table, test_phase_pairs, test_family_ladder,
                                  test_koide_table, test_higgs, test_kinematics as test_particle_kinematics,
                                  test_masses, test_measured, test_pdg_views, test_neutron_proton_step, test_quark_angle, test_composites,
@@ -90,7 +91,6 @@ from .observer.spacetime import test_dark_energy
 from .observer.spacetime import test_freeze_out, test_first_cascade, test_pair_freeze_out, test_reheating
 
 from .observer.atoms import test_transitions
-from .math.e8 import test_phase_reach
 from .machine import (test_arrow, test_bracket, test_cpt, test_cpt_sweep, test_hidden_choices, test_light_lead,
                       test_stateless)
 from .modem.screen import test_meetings, test_photon
@@ -132,7 +132,39 @@ from .observer.spacetime import test_echoes, test_freeze, test_kerr_newman, test
 from .observer.matter.thermo import test_moving
 from .observer.spacetime import test_relativity_bounds, test_cosmology_bounds
 from .observer.quantum import test_foundation_bounds
-from .math.kind import test_particle_bounds
+from .observer.particles import test_particle_bounds
+from .machine import test_alphabet_machine
+from .modem import test_alphabet_modem
+from .observer import test_alphabet_observer
+from .machine import test_counts_machine
+from .modem import test_counts_modem
+from .observer import test_counts_observer
+from .modem import test_tick_and_bit_modem
+from .observer import test_tick_and_bit_observer
+from .modem import test_tree_modem
+from .machine import test_turn_machine
+from .modem import test_turn_modem
+from .observer import test_turn_observer
+from .machine import test_universe_count_machine
+from .observer import test_universe_count_observer
+from .machine import test_bulk_boundary_machine
+from .modem import test_bulk_boundary_modem
+from .observer import test_bulk_boundary_observer
+from .modem import test_first_numbers_modem
+from .observer import test_first_numbers_observer
+from .modem import test_honeycomb_in_e10_modem
+from .machine import test_icosian_machine
+from .modem import test_icosian_modem
+from .machine import test_orders_machine
+from .modem import test_orders_modem
+from .observer import test_orders_observer
+from .modem import test_phase_reach_modem
+from .observer import test_phase_reach_observer
+from .machine import test_series_overview_machine
+from .modem import test_series_overview_modem
+from .observer import test_series_overview_observer
+from .modem import test_particles_modem
+from .observer.particles import test_particles_observer
 from .observer.nuclei import test_bbn_targets
 from .modem.projection import test_screening_targets
 from .laws import test_established_reached
@@ -140,14 +172,14 @@ from .laws import test_established_reached
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("paper sheets", test_paper_sheets), ("site status", test_site_status), ("established", test_established), ("established/atomic_nuclear", test_est_atomic_nuclear), ("established/cosmology", test_est_cosmology), ("established/electromagnetism", test_est_electromagnetism), ("established/gauge", test_est_gauge), ("established/generations", test_est_generations), ("established/gravitation", test_est_gravitation), ("established/matter", test_est_matter), ("established/particles", test_est_particles), ("established/quantum", test_est_quantum), ("established/spacetime", test_est_spacetime), ("established/thermodynamics", test_est_thermodynamics), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
     ("scoreboard", test_scoreboard),
-    ("config", test_config), ("universe count", test_universe_count), ("ansatze", test_ansatze), ("cache", test_cache), ("alphabet", test_alphabet), ("counts", test_counts), ("turn", test_turn), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("commit tool", test_commit_tool), ("touched", test_touched), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
-    ("math/e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("e8/first numbers", test_first_numbers), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
+    ("config", test_config), ("universe count", test_universe_count), ("machine/universe count", test_universe_count_machine), ("observer/universe count", test_universe_count_observer), ("ansatze", test_ansatze), ("cache", test_cache), ("alphabet", test_alphabet), ("machine/alphabet", test_alphabet_machine), ("modem/alphabet", test_alphabet_modem), ("observer/alphabet", test_alphabet_observer), ("counts", test_counts), ("machine/counts", test_counts_machine), ("modem/counts", test_counts_modem), ("observer/counts", test_counts_observer), ("turn", test_turn), ("machine/turn", test_turn_machine), ("modem/turn", test_turn_modem), ("observer/turn", test_turn_observer), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("commit tool", test_commit_tool), ("touched", test_touched), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
+    ("machine/icosian", test_icosian_machine), ("modem/icosian", test_icosian_modem), ("e8/series overview", test_series_overview), ("machine/series overview", test_series_overview_machine), ("modem/series overview", test_series_overview_modem), ("observer/series overview", test_series_overview_observer), ("e8/first numbers", test_first_numbers), ("modem/first numbers", test_first_numbers_modem), ("observer/first numbers", test_first_numbers_observer), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
     ("modem/screen/raster", test_raster), ("modem/modulation/loop", test_loop), ("machine/chronon", test_chronons), ("machine/labels", test_machine_labels), ("modem/screen/reflect", test_reflect), ("machine/conservation", test_conservation), ("machine/two coxeter elements", test_two_coxeter_elements), ("machine/two ticks", test_two_ticks), ("modem/translation/trinification", test_trinification), ("universe", test_universe),
     ("collision/raster guards", test_raster_guards), ("collision/labels", test_collision_labels), ("collision/targets", test_collision_targets),
-    ("modem", test_modem), ("modem/why sides", test_why_sides), ("modem/lepton power", test_lepton_power), ("modem/screen/__init__", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/screen/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/stack/size two", test_size_two), ("modem/stack/order tick", test_order_tick), ("math/e8/orders", test_orders), ("modem/stack/bit readings", test_bit_readings), ("modem/light", test_light), ("modem/translation/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("screen figure", test_screen_figure), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/translation/action", test_action), ("modem/angular momentum", test_angular_momentum), ("modem/walk spin", test_walk_spin), ("modem/x spin", test_x_spin), ("modem/two pairs", test_two_pairs), ("modem/meeting by demodulation", test_meeting_by_demodulation), ("modem/meeting weights", test_meeting_weights), ("modem/meeting headings", test_meeting_headings), ("modem/body", test_body), ("modem/interaction", test_interaction), ("modem/stack/boosts", test_boosts), ("modem/twos", test_twos), ("modem/coincidence", test_coincidence), ("modem/cold start", test_cold_start),
+    ("modem", test_modem), ("modem/why sides", test_why_sides), ("modem/lepton power", test_lepton_power), ("modem/screen/__init__", test_screen), ("modem/four-frame window", test_four_frame_window), ("modem/screen/places", test_places), ("modem/e12 tick", test_e12_tick), ("modem/stack/size two", test_size_two), ("modem/stack/order tick", test_order_tick), ("math/e8/orders", test_orders), ("machine/orders", test_orders_machine), ("modem/orders", test_orders_modem), ("observer/orders", test_orders_observer), ("modem/stack/bit readings", test_bit_readings), ("modem/light", test_light), ("modem/translation/momentum", test_momentum), ("modem/momentum lens", test_momentum_lens), ("modem/recoil", test_recoil), ("modem/seesaw", test_seesaw), ("modem/families seesaw", test_families_seesaw), ("modem/views", test_views), ("modem/forces", test_forces), ("screen figure", test_screen_figure), ("pipeline", test_pipeline), ("observer", test_observer), ("sides", test_sides), ("modem/translation/action", test_action), ("modem/angular momentum", test_angular_momentum), ("modem/walk spin", test_walk_spin), ("modem/x spin", test_x_spin), ("modem/two pairs", test_two_pairs), ("modem/meeting by demodulation", test_meeting_by_demodulation), ("modem/meeting weights", test_meeting_weights), ("modem/meeting headings", test_meeting_headings), ("modem/body", test_body), ("modem/interaction", test_interaction), ("modem/stack/boosts", test_boosts), ("modem/twos", test_twos), ("modem/coincidence", test_coincidence), ("modem/cold start", test_cold_start),
     ("layout names", test_layout_names),
     ("observer/spacetime/cosmology", test_cosmology), ("observer/spacetime/cosmos", test_cosmos), ("spacetime/modem links", test_modem_links), ("observer/spacetime/durations", test_durations), ("observer/spacetime/gravity", test_gravity), ("observer/spacetime/higher", test_higher), ("observer/spacetime/kinematics", test_kinematics), ("observer/spacetime/stretch", test_stretch), ("observer/spacetime/ways", test_ways), ("spacetime/two bodies", test_two_bodies),
-    ("particles", test_particles), ("observer/particles/kinematics", test_particle_kinematics), ("observer/particles/masses", test_masses), ("observer/particles/vertices", test_vertices),
+    ("particles", test_particles), ("modem/particles", test_particles_modem), ("observer/particles/particles", test_particles_observer), ("observer/particles/kinematics", test_particle_kinematics), ("observer/particles/masses", test_masses), ("observer/particles/vertices", test_vertices),
     ("observer/particles/higgs", test_higgs), ("observer/particles/goldstones", test_goldstones), ("particles/phase pairs", test_phase_pairs), ("particles/family ladder", test_family_ladder), ("particles/koide table", test_koide_table), ("particles/neutrino table", test_neutrino_table), ("particles/colour table", test_colour_table), ("particles/pdg data", test_measured), ("particles/pdg views", test_pdg_views), ("particles/neutron proton step", test_neutron_proton_step), ("particles/quark angle", test_quark_angle), ("observer/particles/composites", test_composites), ("particles/hand pairing", test_hand_pairing), ("particles/quark colour", test_quark_colour), ("observer/particles/mixing", test_mixing), ("particles/angle guesses", test_angle_guesses), ("particles/pmns guesses", test_pmns_guesses), ("particles/mass law guesses", test_mass_law_guesses), ("particles/mixing broken", test_mixing_broken), ("particles/pmns turn", test_pmns_turn), ("particles/pmns tick", test_pmns_tick), ("particles/anomalous moment", test_anomalous_moment), ("codata", test_codata),
     ("observer/quantum/born", test_born), ("observer/quantum/spin", test_spin), ("observer/quantum/gravity_entangles", test_gravity_entangles), ("observer/spacetime/horizons", test_horizons), ("observer/spacetime/evaporation", test_evaporation), ("observer/spacetime/jacobson", test_jacobson), ("observer/quantum/exchange", test_exchange),
     ("observer/quantum/fermions", test_fermions), ("observer/quantum/thread", test_thread), ("observer/quantum/singlet", test_singlet), ("quantum/real vs complex", test_real_vs_complex),
@@ -157,10 +189,10 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("observer/nuclei/sweep", test_sweep), ("observer/nuclei/chart", test_chart), ("nuclei/chart shake", test_chart_shake), ("observer/nuclei/established", test_established_nuclei), ("observer/nuclei/rotor", test_rotor), ("observer/nuclei/deformation", test_deformation), ("nuclei/period product", test_period_product),
     ("atoms", test_atom), ("observer/atoms/binding", test_binding), ("observer/atoms/hydrogen", test_hydrogen), ("observer/atoms/recoil", test_atoms_recoil),
     ("observer/atoms/valence", test_valence), ("atoms/element views", test_element_views), ("observer/atoms/outliers", test_outliers), ("observer/atoms/feynman_kac", test_feynman_kac),
-    ("observer/atoms/manybody", test_manybody), ("observer/atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots), ("modem/families from the side", test_families_from_the_side), ("modem/family wheel", test_family_wheel), ("modem/rolling triangle", test_rolling_triangle), ("cube", test_cube), ("tick and bit", test_tick_and_bit), ("tree", test_tree), ("modem/mass scale", test_mass_scale), ("modem/one seesaw", test_one_seesaw), ("depth", test_depth), ("si", test_si), ("hypercube page", test_hypercube_page), ("views sheet", test_views_sheet), ("rotation sheet", test_rotation_sheet), ("machine sheet", test_machine_sheet), ("numbers", test_numbers), ("numwatch", test_numwatch), ("markov", test_markov), ("modem/translation/unification", test_unification), ("unskew", test_unskew),
+    ("observer/atoms/manybody", test_manybody), ("observer/atoms/field", test_field), ("atoms/coulomb from the net", test_coulomb_from_the_net), ("atoms/alpha from the hinge", test_alpha_from_the_hinge), ("modem/spin law on the roots", test_spin_law_on_the_roots), ("modem/families from the side", test_families_from_the_side), ("modem/family wheel", test_family_wheel), ("modem/rolling triangle", test_rolling_triangle), ("cube", test_cube), ("tick and bit", test_tick_and_bit), ("modem/tick and bit", test_tick_and_bit_modem), ("observer/tick and bit", test_tick_and_bit_observer), ("tree", test_tree), ("modem/tree", test_tree_modem), ("modem/mass scale", test_mass_scale), ("modem/one seesaw", test_one_seesaw), ("depth", test_depth), ("si", test_si), ("hypercube page", test_hypercube_page), ("views sheet", test_views_sheet), ("rotation sheet", test_rotation_sheet), ("machine sheet", test_machine_sheet), ("numbers", test_numbers), ("numwatch", test_numwatch), ("markov", test_markov), ("modem/translation/unification", test_unification), ("unskew", test_unskew),
     ("observer/molecules/hydrogen", test_hydrogen_molecule), ("molecules/molecule views", test_molecule_views), ("observer/molecules/water", test_water), ("molecules/water views", test_water_views),
     ("observer/matter/thermo/boltzmann", test_boltzmann), ("observer/matter/thermo/information", test_information), ("observer/matter/thermo/kinematics", test_kinematics_stat), ("observer/matter/thermo/temperature", test_temperature), ("observer/matter/thermo/entropy", test_entropy), ("observer/matter/thermo/modem_information", test_modem_information), ("observer/matter/thermo/surface_bits", test_surface_bits), ("observer/matter/thermo/superconductivity", test_superconductivity),
-    ("observer/atoms/transitions", test_transitions), ("e8/phase reach", test_phase_reach), ("machine/arrow", test_arrow), ("machine/bracket", test_bracket), ("machine/cpt", test_cpt), ("machine/cpt sweep", test_cpt_sweep), ("machine/hidden choices", test_hidden_choices), ("machine/meetings", test_meetings), ("machine/one arrow", test_one_arrow), ("modem/screen/photon", test_photon), ("machine/light lead", test_light_lead), ("machine/stateless", test_stateless), ("observer/nuclei/crust", test_crust), ("nuclei/end of table", test_end_of_table), ("observer/nuclei/decays", test_decays), ("observer/nuclei/star", test_star), ("observer/spacetime/echoes", test_echoes), ("observer/spacetime/freeze", test_freeze), ("spacetime/kerr newman", test_kerr_newman), ("observer/spacetime/spinning", test_spinning), ("observer/matter/thermo/moving", test_moving),
+    ("observer/atoms/transitions", test_transitions), ("modem/phase reach", test_phase_reach_modem), ("observer/phase reach", test_phase_reach_observer), ("machine/arrow", test_arrow), ("machine/bracket", test_bracket), ("machine/cpt", test_cpt), ("machine/cpt sweep", test_cpt_sweep), ("machine/hidden choices", test_hidden_choices), ("machine/meetings", test_meetings), ("machine/one arrow", test_one_arrow), ("modem/screen/photon", test_photon), ("machine/light lead", test_light_lead), ("machine/stateless", test_stateless), ("observer/nuclei/crust", test_crust), ("nuclei/end of table", test_end_of_table), ("observer/nuclei/decays", test_decays), ("observer/nuclei/star", test_star), ("observer/spacetime/echoes", test_echoes), ("observer/spacetime/freeze", test_freeze), ("spacetime/kerr newman", test_kerr_newman), ("observer/spacetime/spinning", test_spinning), ("observer/matter/thermo/moving", test_moving),
     ("nuclei/white dwarf", test_white_dwarf),
     ("nuclei/white dwarf cooling", test_white_dwarf_cooling),
     ("machine/screen layers", test_screen_layers),
@@ -177,8 +209,8 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("spacetime/walkers fluid", test_walkers_fluid),
     ("thermo/ions and phonons", test_ions_and_phonons), ("spacetime/dark energy", test_dark_energy),
     ("spacetime/freeze-out", test_freeze_out), ("spacetime/pair freeze-out", test_pair_freeze_out), ("spacetime/first cascade", test_first_cascade), ("spacetime/reheating", test_reheating),
-    ("e8/bulk boundary", test_bulk_boundary),
-    ("e8/honeycomb in e10", test_honeycomb_in_e10),
+    ("e8/bulk boundary", test_bulk_boundary), ("machine/bulk boundary", test_bulk_boundary_machine), ("modem/bulk boundary", test_bulk_boundary_modem), ("observer/bulk boundary", test_bulk_boundary_observer),
+    ("e8/honeycomb in e10", test_honeycomb_in_e10), ("modem/honeycomb in e10", test_honeycomb_in_e10_modem),
     ("atoms/many electron", test_many_electron),
     ("atoms/spin orbit", test_spin_orbit),
     ("atoms/nist levels", test_nist_levels),

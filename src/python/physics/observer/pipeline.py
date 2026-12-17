@@ -35,6 +35,7 @@ from physics.modem import day_sums
 from physics.modem import readout
 from physics.modem.modulation.loop import Loop, Reader
 from physics.math.counts import RANK, REFLECTIONS
+from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -730,7 +731,7 @@ def pipeline_bell_chsh(
     angle_a2 = eighth if angle_a2 is None else angle_a2
     angle_b = eighth / 2 if angle_b is None else angle_b
     angle_b2 = -eighth / 2 if angle_b2 is None else angle_b2
-    gluons = [r for r in e8.ROOTS if particles.particle(r).name == "gluon"]
+    gluons = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "gluon"]
     r_a, r_b = gluons[0], e8.neg(gluons[1])
     m = Machine()
     m.add_entangled_pair(r_a, r_b)
@@ -905,11 +906,11 @@ def pipeline_pair_sign_analysis() -> dict[str, Any]:
     chis = screen.five_chi()
     e_minus = [tuple(-x for x in c) for c in chis]
     e_plus = list(chis)
-    u_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "u"]
-    d_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "d"]
-    neutrinos = [r for r in e8.ROOTS if particles.particle(r).name == "ring"]
-    w_plus = [r for r in e8.ROOTS if particles.particle(r).name == "W" and particles.particle(r).charge == 1]
-    w_minus = [r for r in e8.ROOTS if particles.particle(r).name == "W" and particles.particle(r).charge == -1]
+    u_quarks = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "u"]
+    d_quarks = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "d"]
+    neutrinos = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "ring"]
+    w_plus = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "W" and particles.particle(r).charge == 1]
+    w_minus = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "W" and particles.particle(r).charge == -1]
 
     # Proton charge through BitStream carrier modes: 2 u (charge +2/3 each) + 1 d (charge -1/3) = +1
     q_e_minus = pipeline_charge(e_minus[0])

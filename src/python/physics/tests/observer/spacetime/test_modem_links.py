@@ -8,6 +8,7 @@ from fractions import Fraction
 
 from physics.math import e8
 from physics.observer.spacetime import modem_links as D
+from physics.observer import dictionary
 
 
 def test_the_twelve_carriers_are_the_twelve_steps_of_space() -> None:
@@ -43,16 +44,16 @@ def test_two_frames_each_hold_one_motion_still() -> None:
     w = tick.tick_matrix()
     for r in e8.ROOTS:
         x = tuple(int(v) for v in r)
-        name = PA.particle(x).name
+        name = dictionary.name(PA.particle(x))
         for _ in range(30):
             x = tuple(int(v) for v in e8.act(w, x))
-            assert PA.particle(x).name == name
+            assert dictionary.name(PA.particle(x)) == name
     car = [tuple(int(v) for v in c[:8]) for c in D.carriers().values()]
     for r in e8.ROOTS:
         a = tuple(int(v) for v in r)
         for c in car:
             if e8.inner(a, c) == -1:
-                assert PA.particle(tuple(x + y for x, y in zip(a, c))).name != PA.particle(a).name
+                assert dictionary.name(PA.particle(tuple(x + y for x, y in zip(a, c)))) != dictionary.name(PA.particle(a))
 
 
 def test_the_window_curve_in_the_copies_frame() -> None:
@@ -109,7 +110,7 @@ def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
             out.append(step(out[-1]))
         return out
 
-    quarks = [tuple(p.root) for p in P.all_particles() if p.name in ("Q", "u", "d", "u^c", "d^c", "Qbar")]
+    quarks = [tuple(p.root) for p in P.all_particles() if dictionary.name(p) in ("Q", "u", "d", "u^c", "d^c", "Qbar")]
     for q in quarks:
         cols = [colour(x) for x in orbit(q, 150)]
         for k, shows in ((1, True), (10, True), (30, False), (120, False)):
@@ -119,7 +120,7 @@ def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
     proton = S.proton(S.all_slots()[0])
     byq: dict[F, list[tuple[int, ...]]] = {}
     for x in P.all_particles():
-        if x.name != "gluon" and colour(tuple(x.root)) != (0, 0, 0):
+        if dictionary.name(x) != "gluon" and colour(tuple(x.root)) != (0, 0, 0):
             byq.setdefault(F(x.charge), []).append(tuple(x.root))
     trip = [(a, b, c) for a in byq[F(2, 3)] for b in byq[F(2, 3)] if b > a for c in byq[F(-1, 3)]
             if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton)]
@@ -139,7 +140,7 @@ def test_the_windows_of_resolution() -> None:
     assert Wn.window_shows(1) == {"ring of three": True, "ring of five": True}
     assert abs(Wn.energy_gev(1, 0.939) - 28.17) < 1e-9
     from physics.math import kind as P
-    u = next(tuple(p.root) for p in P.all_particles() if p.name == "u")
+    u = next(tuple(p.root) for p in P.all_particles() if dictionary.name(p) == "u")
     assert Wn.colour_seen(u, 10) and not Wn.colour_seen(u, 30)
     try:
         Wn.window_shows(0)
@@ -156,7 +157,7 @@ def test_the_three_hours_are_the_three_colours() -> None:
     from physics.modem.modulation import windows as Wn
     n = 0
     for p in P.all_particles():
-        if p.name in ("Q", "u", "d", "u^c", "d^c", "Qbar"):
+        if dictionary.name(p) in ("Q", "u", "d", "u^c", "d^c", "Qbar"):
             h = Wn.hour_colours(tuple(p.root))
             turn = lambda c, s: tuple(c[(i - s) % 3] for i in range(3))
             assert len(set(h)) == 3 and any(h[1] == turn(h[0], s) and h[2] == turn(h[1], s) for s in (1, 2))
@@ -189,7 +190,7 @@ def test_colour_is_the_carrier_of_three() -> None:
         assert Mo.norm(Mo.piece(r, 3)) == sum(x * x for x in c)
         c1 = colour(tuple(int(x) for x in e8.act(w, r)))
         assert c == (0, 0, 0) or c1 in ((c[2], c[0], c[1]), (c[1], c[2], c[0]))
-        shares.setdefault(p.name, set()).add(Wn.colour_share(r))
+        shares.setdefault(dictionary.name(p), set()).add(Wn.colour_share(r))
     assert shares["gluon"] == {1} and shares["u"] == shares["d"] == {F(1, 3)} and shares["e"] == shares["W"] == {0}
 
 

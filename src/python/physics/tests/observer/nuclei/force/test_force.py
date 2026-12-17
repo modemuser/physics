@@ -7,6 +7,7 @@ from fractions import Fraction
 
 from physics.observer.nuclei.force import exchange as NF
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 
 def test_the_nucleon_roots_read_number_kind_and_charge() -> None:
@@ -105,7 +106,7 @@ def test_what_arrives_is_a_charge_vector_read_two_ways() -> None:
             assert a["form"] == a["count"]
         p = PA.particle(r)
         assert screen.charge_image(Fr(p.Y), Fr(p.T3), p.colour) == tuple(Fr(x) for x in a["links"])
-    q = [(r, PA.particle(r)) for r in e8.ROOTS if PA.particle(r).name == "Q"]
+    q = [(r, PA.particle(r)) for r in e8.ROOTS if dictionary.name(PA.particle(r)) == "Q"]
     up = [x for x in q if x[1].charge == Fr(2, 3)]
     dn = [x for x in q if x[1].charge == Fr(-1, 3)]
 

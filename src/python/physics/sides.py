@@ -57,12 +57,21 @@ ALLOWED: dict[str, set[str]] = {
 }
 
 DEBTS: dict[tuple[str, str], str] = {
-    ("physics.math.e8", "physics.modem.readout"): "Root.bits: a root reads its own day (the modem's read-out)",
-    ("physics.math.e8.icosian", "physics.machine.tick"): "clocks_of_five compares the tick with the hub-less turn",
-    ("physics.math.e8.icosian", "physics.modem.screen"): "phi_matrix uses the screen's projection P5_plus",
-    ("physics.math.kind", "physics.observer.dictionary"): "Particle.name and particles.of: the application modules "
-                                                          "read a root's name off the machine's Particle; the names "
-                                                          "are the dictionary's (run 2736)",
+    # paid 18 Dec (math reads nothing of physics): Root.bits (a root's day is modem.readout.bits), Root.name,
+    # Particle.name and math.kind.of (the names are observer.dictionary.name and .of), the icosians' tick and screen
+    # (math.e8.icosian takes the Coxeter element's order; the tick's is machine.tick.applied()). The modem's reads of
+    # a root's name were hidden behind Particle.name until then; they stand here in the open:
+    ("physics.modem.modem", "physics.observer.dictionary"): "Modem.name: a chronon's root shown by its name",
+    ("physics.modem.modulation.lepton_power", "physics.observer.dictionary"): "a row of the lepton power table keyed "
+                                                                              "by the two roots' names",
+    ("physics.modem.modulation.two_ticks", "physics.observer.dictionary"): "the two ticks' counts and orbit rows keyed "
+                                                                           "by name",
+    ("physics.modem.screen.chain", "physics.observer.dictionary"): "a chain's path read as names",
+    ("physics.modem.screen.raster", "physics.observer.dictionary"): "the raster's roots of a name (dictionary.of)",
+    ("physics.modem.translation.family_wheel", "physics.observer.dictionary"): "a family triangle named by its kind",
+    ("physics.modem.translation.trinification", "physics.observer.dictionary"): "trinification's pieces listed by name",
+    ("physics.modem.translation.walk_spin", "physics.observer.dictionary"): "theta's doublets counted by name",
+    ("physics.modem.translation.x_spin", "physics.observer.dictionary"): "the X spin's planes and halves keyed by name",
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

@@ -65,6 +65,7 @@ from physics.modem.translation import angular_momentum as AM
 from physics.modem.stack import links
 from physics.modem.modem import SCREEN_LINKS
 from physics.observer import spacetime
+from physics.observer import dictionary
 
 HANDS = 2
 LINKS = counts.LINKS
@@ -412,13 +413,13 @@ def theta_doublets() -> frozenset:
 
 
 def theta_doublet_names() -> Counter:
-    return Counter(b.name for b in theta_doublets())
+    return Counter(dictionary.name(b) for b in theta_doublets())
 
 
 def theta_partner_names() -> Counter:
     """(name of b, name of b - theta) for the 56 roots with <b, theta> = 1: the doublets of E9's node."""
     th = Root(THETA)
-    return Counter((b.name, Root(b - th).name) for b in ROOTS if inner(b, th) == 1)
+    return Counter((dictionary.name(b), dictionary.name(Root(b - th))) for b in ROOTS if inner(b, th) == 1)
 
 
 def involution_minus_dimensions() -> tuple[int, ...]:

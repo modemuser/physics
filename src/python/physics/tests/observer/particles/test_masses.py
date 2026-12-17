@@ -10,6 +10,7 @@ from physics.math import alphabet, kind as P
 from physics.math.e8 import INDEX, ROOTS
 from physics.modem.screen import feynman as F
 from physics.observer.particles import masses as MS
+from physics.observer import dictionary
 
 PHI = (1 + math.sqrt(5)) / 2
 
@@ -17,7 +18,7 @@ PHI = (1 + math.sqrt(5)) / 2
 def test_the_tick_moves_the_ring_by_one_and_keeps_names() -> None:
     sh = [MS.ring_shift(r) for r in ROOTS]
     assert Counter(s[1] for s in sh if s) == {1: 220}
-    assert all(s[0] == P.particle(r).name for r, s in zip(ROOTS, sh) if s)
+    assert all(s[0] == dictionary.name(P.particle(r)) for r, s in zip(ROOTS, sh) if s)
 
 
 def test_electron_masses_are_the_ring_modes() -> None:
@@ -26,8 +27,8 @@ def test_electron_masses_are_the_ring_modes() -> None:
     tan(2pi/5), tan(pi/5)); the unlifted tick gave m^2/9 = 2, 15 + 4 phi, 19 - 4 phi (run 2311)."""
     M = MS.standing_higgs_corners()
     D = MS.day(M)
-    e = MS.select(lambda p: p.name == "e")
-    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
+    e = MS.select(lambda p: dictionary.name(p) == "e")
+    L = MS.select(lambda p: dictionary.name(p) == "L" and p.charge == -1)
     ms = MS.masses_by_mode(D, e, L)
     assert sorted(m.k_left for m in ms if m.m > 1e-9) == [-2, -1, 0, 1, 2]
     assert sorted(m.k_left for m in ms if m.m <= 1e-9) == [-2, -1, 0, 1, 2]
@@ -40,8 +41,8 @@ def test_every_carrier_keeps_the_ring_modes_and_the_lens_only_scales() -> None:
     multiplies the electron's masses by one factor: only the aim (the nexus) picks a direction."""
     from physics.modem.projection import lens as LN
     M = MS.standing_higgs_corners()
-    e = MS.select(lambda p: p.name == "e")
-    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
+    e = MS.select(lambda p: dictionary.name(p) == "e")
+    L = MS.select(lambda p: dictionary.name(p) == "L" and p.charge == -1)
     days = {d: MS.day(M, 0.0, d).real for d in (1, 2, 3, 5, 6, 10, 15, 30)}
     for d in (1, 2, 3, 5):
         MS.masses_by_mode(days[d], e, L)                     # raises if the modes mix
@@ -84,17 +85,17 @@ def test_lifted_masses_closed_form_and_su5_relation() -> None:
     from fractions import Fraction as Fr
     S = F.tick()
     D = MS.day(MS.standing_higgs_corners())
-    e = MS.select(lambda p: p.name == "e")
-    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
+    e = MS.select(lambda p: dictionary.name(p) == "e")
+    L = MS.select(lambda p: dictionary.name(p) == "L" and p.charge == -1)
     T = alphabet.turn()                                  # pi/5 a tenth of the turn, 2 pi/5 a fifth
     want = {0: 15 * math.sqrt(10), 1: 15 * math.tan(T / 10), 2: 15 * math.tan(T / 5)}
     ms = [m for m in MS.masses_by_mode(D, e, L, tick=S) if m.m > 1e-9]
     assert sorted(m.k_left for m in ms) == [-2, -1, 0, 1, 2]
     assert all(abs(m.m - want[abs(m.k_left)]) < 1e-9 for m in ms)
     sv = lambda R, C: np.sort(np.linalg.svd(MS.block(D, MS.select(R), MS.select(C)), compute_uv=False))
-    me = sv(lambda p: p.name == "e", lambda p: p.name == "L" and p.charge == -1)
-    md = sv(lambda p: p.name == "d", lambda p: p.name == "Q" and p.charge == Fr(-1, 3))
-    mu = sv(lambda p: p.name == "u", lambda p: p.name == "Q" and p.charge == Fr(2, 3))
+    me = sv(lambda p: dictionary.name(p) == "e", lambda p: dictionary.name(p) == "L" and p.charge == -1)
+    md = sv(lambda p: dictionary.name(p) == "d", lambda p: dictionary.name(p) == "Q" and p.charge == Fr(-1, 3))
+    mu = sv(lambda p: dictionary.name(p) == "u", lambda p: dictionary.name(p) == "Q" and p.charge == Fr(2, 3))
     assert np.allclose(md, np.sort(np.repeat(me, 3)))
     assert np.allclose(mu[:3], 0) and np.allclose(mu[3:], np.sort(np.repeat(me[me < 47], 3)))
 
@@ -109,19 +110,19 @@ def test_two_standing_doublets() -> None:
     ps = P.all_particles()
     rootset = set(ROOTS)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b))
-    O = {n: F.standing_orbits([p.root for p in ps if p.name == n and p.charge == 0]) for n in ("L", "Lbar", "ring")}
+    O = {n: F.standing_orbits([p.root for p in ps if dictionary.name(p) == n and p.charge == 0]) for n in ("L", "Lbar", "ring")}
     assert [len(O[n]) for n in ("L", "Lbar", "ring")] == [2, 2, 4] and all(len(o) == 5 for v in O.values() for o in v)
     sel = MS.select
-    e, Lm = sel(lambda p: p.name == "e"), sel(lambda p: p.name == "L" and p.charge == -1)
-    d, Qd = sel(lambda p: p.name == "d"), sel(lambda p: p.name == "Q" and p.charge == Fr(-1, 3))
-    u, Qu = sel(lambda p: p.name == "u"), sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))
+    e, Lm = sel(lambda p: dictionary.name(p) == "e"), sel(lambda p: dictionary.name(p) == "L" and p.charge == -1)
+    d, Qd = sel(lambda p: dictionary.name(p) == "d"), sel(lambda p: dictionary.name(p) == "Q" and p.charge == Fr(-1, 3))
+    u, Qu = sel(lambda p: dictionary.name(p) == "u"), sel(lambda p: dictionary.name(p) == "Q" and p.charge == Fr(2, 3))
     rank = lambda D, R, C: int((np.linalg.svd(MS.block(D, R, C), compute_uv=False) > 1e-8).sum())
     for n, want in (("L", (5, 15, 0)), ("Lbar", (0, 0, 12))):
         U = O[n][0]
         assert not any(add(a, b) in rootset for a in U for b in U)
         D = MS.day(F.standing_corners(U)).real
         assert (rank(D, e, Lm), rank(D, d, Qd), rank(D, u, Qu)) == want
-    sums = {P.particle(add(a, b)).name for a in O["L"][0] for b in O["Lbar"][0] + O["Lbar"][1] if add(a, b) in rootset}
+    sums = {dictionary.name(P.particle(add(a, b))) for a in O["L"][0] for b in O["Lbar"][0] + O["Lbar"][1] if add(a, b) in rootset}
     assert sums == {"ring"}
     assert rank(MS.day(F.standing_corners(O["ring"][0])).real, e, Lm) == 0
 
@@ -135,13 +136,13 @@ def test_one_doublet_gives_every_mass() -> None:
     Neutrino (Dirac, ring x L(0)) extremes: 15 (2 +- sqrt2)."""
     from fractions import Fraction as Fr
     ps = P.all_particles()
-    L = [h for o in F.standing_orbits([p.root for p in ps if p.name == "L" and p.charge == 0]) for h in o]
+    L = [h for o in F.standing_orbits([p.root for p in ps if dictionary.name(p) == "L" and p.charge == 0]) for h in o]
     Lb = [tuple(-x for x in h) for h in L]
-    assert {P.particle(h).name for h in Lb} == {"Lbar"}
+    assert {dictionary.name(P.particle(h)) for h in Lb} == {"Lbar"}
     sel = MS.select
-    u, Qu = sel(lambda p: p.name == "u"), sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))
-    e, Lm = sel(lambda p: p.name == "e"), sel(lambda p: p.name == "L" and p.charge == -1)
-    ring, L0 = sel(lambda p: p.name == "ring"), sel(lambda p: p.name == "L" and p.charge == 0)
+    u, Qu = sel(lambda p: dictionary.name(p) == "u"), sel(lambda p: dictionary.name(p) == "Q" and p.charge == Fr(2, 3))
+    e, Lm = sel(lambda p: dictionary.name(p) == "e"), sel(lambda p: dictionary.name(p) == "L" and p.charge == -1)
+    ring, L0 = sel(lambda p: dictionary.name(p) == "ring"), sel(lambda p: dictionary.name(p) == "L" and p.charge == 0)
     sv = lambda D, R, C: np.sort(np.linalg.svd(MS.block(D, R, C), compute_uv=False))
     Dd, Du = MS.day(F.standing_corners(L)).real, MS.day(F.standing_corners(Lb)).real
     up = sv(Dd, Qu, u)
@@ -167,17 +168,17 @@ def test_the_ring_gives_the_neutral_sector_a_seesaw() -> None:
     same-name blocks on charged fields are read as family hops, not masses)."""
     from fractions import Fraction as Fr
     ps = P.all_particles()
-    R = F.standing_orbits([p.root for p in ps if p.name == "ring"])
+    R = F.standing_orbits([p.root for p in ps if dictionary.name(p) == "ring"])
     DH = MS.day(F.standing_corners(MS.standing_higgs())).real
     DR = MS.day(F.standing_corners(R[0])).real
     sel = MS.select
-    T = list(sel(lambda p: p.name == "L" and p.charge == 0)) + list(sel(lambda p: p.name == "ring"))
+    T = list(sel(lambda p: dictionary.name(p) == "L" and p.charge == 0)) + list(sel(lambda p: dictionary.name(p) == "ring"))
     assert len(T) - np.linalg.matrix_rank(MS.block(DR, T, T), 1e-8) == 8
     s1, s2 = (np.sort(np.linalg.svd(MS.block(DH + G * DR, T, T), compute_uv=False))[:8] for G in (100, 1000))
     assert np.allclose(s1[:2], 0) and np.allclose(s2[:2], 0)
     assert np.allclose(s1[2:] / s2[2:], 10, rtol=1e-3)
-    for C in ([*sel(lambda p: p.name == "e"), *sel(lambda p: p.name == "L" and p.charge == -1)],
-              [*sel(lambda p: p.name == "u"), *sel(lambda p: p.name == "Q" and p.charge == Fr(2, 3))]):
+    for C in ([*sel(lambda p: dictionary.name(p) == "e"), *sel(lambda p: dictionary.name(p) == "L" and p.charge == -1)],
+              [*sel(lambda p: dictionary.name(p) == "u"), *sel(lambda p: dictionary.name(p) == "Q" and p.charge == Fr(2, 3))]):
         assert np.linalg.matrix_rank(MS.block(DR, C, C), 1e-8) == len(C)
 
 
@@ -188,15 +189,15 @@ def test_masses_read_by_the_hand() -> None:
     Dirac mass."""
     from fractions import Fraction as Fr
     ps = P.all_particles()
-    R = F.standing_orbits([p.root for p in ps if p.name == "ring"])
+    R = F.standing_orbits([p.root for p in ps if dictionary.name(p) == "ring"])
     DH = MS.day(F.standing_corners(MS.standing_higgs())).real
     DR = MS.day(F.standing_corners(R[0])).real
     sel = MS.select
-    charged = [*sel(lambda p: p.name == "e"), *sel(lambda p: p.name == "L" and p.charge == -1)]
+    charged = [*sel(lambda p: dictionary.name(p) == "e"), *sel(lambda p: dictionary.name(p) == "L" and p.charge == -1)]
     assert np.allclose(MS.split(DH, charged)[1], 0) and np.allclose(MS.split(DR, charged)[0], 0)
     sv = lambda D, T: np.sort(np.linalg.svd(MS.split(D, T)[0], compute_uv=False))
     assert np.allclose(sv(DH, charged), sv(DH + 1000 * DR, charged))
-    T = [*sel(lambda p: p.name == "L" and p.charge == 0), *sel(lambda p: p.name == "ring")]
+    T = [*sel(lambda p: dictionary.name(p) == "L" and p.charge == 0), *sel(lambda p: dictionary.name(p) == "ring")]
     a, b = sv(DH + 100 * DR, T), sv(DH + 1000 * DR, T)
     assert np.allclose(a[:2], 0) and np.allclose(a[2:6] / b[2:6], 10, rtol=1e-3)
     assert np.allclose(b[6:8], 15 * (2 - math.sqrt(2)))
@@ -269,10 +270,10 @@ def test_standing_orbits() -> None:
     5 for the ring, and 4 full-tick orbits lie inside the 40. The orbits are disjoint, cover the roots, and are closed
     under S^6."""
     ps = P.all_particles()
-    neutral = [p.root for p in ps if p.charge == 0 and p.name in ("L", "Lbar", "ring")]
+    neutral = [p.root for p in ps if p.charge == 0 and dictionary.name(p) in ("L", "Lbar", "ring")]
     assert len(neutral) == 40
     O6 = F.standing_orbits(neutral)
-    assert [(P.particle(o[0]).name, len(o)) for o in O6] == [("Lbar", 5)] * 2 + [("ring", 5)] * 4 + [("L", 5)] * 2
+    assert [(dictionary.name(P.particle(o[0])), len(o)) for o in O6] == [("Lbar", 5)] * 2 + [("ring", 5)] * 4 + [("L", 5)] * 2
     assert sorted(h for o in O6 for h in o) == sorted(neutral)
     full = F.standing_orbits(neutral, power=1)
     assert sorted(len(o) for o in full) == [5] * 4 + [10] * 4
@@ -292,7 +293,7 @@ def test_the_standing_doublet_leaves_photon_and_gluons_massless() -> None:
     H = MS.standing_higgs()
     assert all(P.particle(h).charge == 0 and P.particle(h).colour in ((0, 0, 0), (1, 1, 1), (-1, -1, -1)) for h in H)
     add = lambda a, b: tuple(x + y for x, y in zip(a, b))
-    moved = lambda n: {p.root for p in P.all_particles() if p.name == n and any(add(p.root, h) in rootset for h in H)}
+    moved = lambda n: {p.root for p in P.all_particles() if dictionary.name(p) == n and any(add(p.root, h) in rootset for h in H)}
     assert moved("gluon") == set() and len(moved("W")) == 2
 
 if __name__ == "__main__":

@@ -44,8 +44,8 @@ $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four nul
   `test_paper::test_det_of_En_is_9_minus_n_CRY_1346_1437`, `e8.test_series_overview::test_det_of_the_form_is_nine_minus_n_from_e3`.
 - Three regimes: positive definite to $E_8$, degenerate at $E_9$ (one null direction $\delta$), Lorentzian from
   $E_{10}$; the Coxeter element turns (finite order), shears, then stretches. Lean CRY-1437; computed exactly
-  CRY-NEW-351. `e8.test_series_overview::test_the_form_is_positive_then_degenerate_then_lorentzian`,
-  `e8.test_series_overview::test_the_coxeter_element_turns_then_shears_then_stretches`,
+  CRY-NEW-351. `observer.test_series_overview_observer::test_the_form_is_positive_then_degenerate_then_lorentzian`,
+  `modem.test_series_overview_modem::test_the_coxeter_element_turns_then_shears_then_stretches`,
   `e8.test_series_overview::test_roots_finite_to_e8_then_infinite_and_imaginary`.
 - The storeys below the holon: $E_0$ holds only $1$; what each of $E_1 \dots E_7$ gives first (shares, clocks,
   $\varphi$ at $E_4$, $\sqrt2$, $\sqrt3$ at $E_5$). Computed exactly CRY-NEW-400, CRY-NEW-401.
@@ -60,11 +60,11 @@ $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four nul
 - Velocities add as rapidities add, clock rates multiply. Lean CRY-1352, CRY-1356.
   `test_paper::test_dictionary_redshift_velocity_heat_walk_bell`.
 - The transcendentals ($\pi$, $e$, $\ln 2$) enter at the projection, not on any storey. Computed exactly.
-  `e8.test_first_numbers::test_the_transcendentals_enter_at_the_projection`,
-  `e8.test_series_overview::test_the_projection_brings_pi_and_logarithms`.
+  `modem.test_first_numbers_modem::test_the_transcendentals_enter_at_the_projection`,
+  `modem.test_series_overview_modem::test_the_projection_brings_pi_and_logarithms`.
 - The complement of $E_8$ in $E_n$ has signature $(n - 9, 1)$: $(3,1)$ at $E_{12}$. Lean CRY-130, CRY-1598;
   computed CRY-1511. `laws.test_laws::test_CRY_130_three_directions_one_time`,
-  `test_paper::test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511`, `e8.test_series_overview::test_what_lives_at_e12`.
+  `test_paper::test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511`, `observer.test_series_overview_observer::test_what_lives_at_e12`.
 - It is spanned by $n - 8$ null links with mutual products $-1$; at $E_{12}$ their sum $w$ has $\langle w,w\rangle = -12$
   and the three pairings $x, y, z$ have length 4, all perpendicular. Lean CRY-1599, CRY-1692, CRY-531.
   `test_paper::test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512`,

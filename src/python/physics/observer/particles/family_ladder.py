@@ -58,6 +58,7 @@ from physics.observer.particles import composites as C
 from physics.modem.screen import feynman as F
 from physics.observer.particles import mass_law_guesses as MLG
 from physics.observer.particles import mixing as X
+from physics.observer import dictionary
 
 K0 = X.K0
 FAMILIES = X.FAMILIES
@@ -231,7 +232,7 @@ def walk_power() -> int:
 
 def walk_root(name: str) -> P.Particle:
     """The first left-handed root of the name on the set-aside place K0."""
-    return next(p for p in P.all_particles() if p.name == name and p.hand == 1 and p.places == (K0,))
+    return next(p for p in P.all_particles() if dictionary.name(p) == name and p.hand == 1 and p.places == (K0,))
 
 
 def walk_sign(name: str, j: int, eta: Sequence[int] | None = None) -> int:

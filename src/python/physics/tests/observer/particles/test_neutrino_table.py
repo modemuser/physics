@@ -48,6 +48,7 @@ from physics.data import published as PB
 from physics.observer.particles import neutrino_table as N
 from physics.observer.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 N_SIGMA = 2
 
@@ -63,8 +64,8 @@ def test_the_neutrinos_dirac_table_is_ring_by_neutral_l() -> None:
     twenty ring roots (the right-handed field), columns the ten neutral L roots (the doublet's neutral member)."""
     assert "neutrinos" not in QA.SINGLET
     rows, cols = N.dirac_table()
-    assert {p.name for p in rows} == {N.singlet_name()} == {"ring"}
-    assert {p.name for p in cols} == {N.doublet_name()} == {QA.DOUBLET["leptons"]}
+    assert {dictionary.name(p) for p in rows} == {N.singlet_name()} == {"ring"}
+    assert {dictionary.name(p) for p in cols} == {N.doublet_name()} == {QA.DOUBLET["leptons"]}
     assert all(p.charge == 0 for p in cols)
     assert (len(rows), len(cols)) == (20, 10)
 

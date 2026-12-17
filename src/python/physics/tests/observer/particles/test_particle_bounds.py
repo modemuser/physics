@@ -1,28 +1,17 @@
 """Measured bounds on particles as targets (run 2755, the Answers page's low-hanging experiments, 16 Dec 2026).
 
-The TARGETS, each with its source (physics.data.published; data.pdg for the PDG's rows):
-  1. the proton outlives Super-Kamiokande's limits, tau/B(p -> e+ pi0) > 2.4e34 yr and tau/B(p -> nu K+) > 5.9e33 yr,
-     wherever E8's leptoquark roots could sit (the two meetings of the couplings, modem.translation.unification);
-  2. the neutrino masses sum below DESI DR2's 0.064 eV (with the CMB, LCDM);
-  3. the turn's CP phase of the leptons lies in NuFIT 6.0's three-sigma range;
-  4. the strong CP angle theta-bar = -arg det(M_u M_d) is below 1e-10 (PDG 2024 from the neutron's EDM) in every
-     construction of the quark tables that breaks CP;
-  5. the colourless sets LHCb found, T_cc+ (c c u-bar d-bar) and P_c(4312)+ (u u d c c-bar), are allowed by the
-     package's colour rule and carry charge +1;
-  6. no root of E8 but the six gluons carries a colour octet's charges: no gluino (ATLAS: none below 2.30 TeV);
-  7. the neutron's only way out is p e nu-bar: no dark channel (Tang et al. 2018), so bottle and beam must agree;
-  8. a guide: colour averages out at the strong scale, Lambda_MSbar(3 flavours) = 332 +- 17 MeV (PDG 2018).
-Run: PYTHONPATH=src/python python -m physics.tests.math.kind.test_particle_bounds
-"""
+The observer's part of tests/math/kind/test_particle_bounds.py (18 Dec: math reads nothing of physics, and a test that
+reads the observer stands under tests/observer/particles); the math stays in tests/math/kind/test_particle_bounds.py."""
 from __future__ import annotations
 
+import sys
 import cmath
-import math
 
 import numpy as np
 
 from physics.data import published as PB
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 
 def _proton_lifetimes() -> dict[str, float]:
@@ -117,7 +106,7 @@ def test_no_root_but_the_gluons_carries_a_colour_octet() -> None:
     to hold a partner of the gluon."""
     from physics.math import kind as P
     octet = [p for p in P.all_particles() if sorted(p.colour) == [-1, 0, 1]]
-    assert len(octet) == 6 and {p.name for p in octet} == {"gluon"}
+    assert len(octet) == 6 and {dictionary.name(p) for p in octet} == {"gluon"}
     assert PB.limit("atlas_gluino") > 0
 
 
@@ -149,4 +138,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

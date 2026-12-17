@@ -41,6 +41,7 @@ from physics.cache import freeze
 from physics.math.e8 import CARTAN, I8, ROOTS, Root, act, inner, orbits, reflection
 from physics.modem.modulation import two_ticks as T
 from physics.math.counts import HOUR
+from physics.observer import dictionary
 
 NAMES: tuple[str, ...] = ("colour", "family", "right", "weak")     # the order of two_ticks.hour_frame
 SWAP_COLOUR_FAMILY: tuple[int, ...] = (1, 0, 2, 3)                  # perm[i]: the A2 that A2 i goes to
@@ -223,7 +224,7 @@ def trinification_content(roots: list[Root]) -> dict[tuple[str, ...], list[str]]
     out: dict[tuple[str, ...], list[str]] = {}
     for r in roots:
         key = tuple(sorted(n for n, Pm in Ps.items() if any(Pm * sp.Matrix(r))))
-        out.setdefault(key, []).append(P.particle(r).name)
+        out.setdefault(key, []).append(dictionary.name(P.particle(r)))
     return out
 
 

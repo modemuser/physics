@@ -77,7 +77,7 @@ def _pdg(mcid: int) -> pdg_mc.State:
 
 
 def _roots(name: str, t3: Fraction | None = None) -> list:
-    return [p.root for p in P.all_particles() if p.name == name and (t3 is None or p.T3 == t3)]
+    return [p.root for p in P.all_particles() if dictionary.name(p) == name and (t3 is None or p.T3 == t3)]
 
 
 # ================================================================ 1. completeness: the PDG's particles
@@ -89,7 +89,7 @@ def test_entry_gluon() -> None:
 
 def test_entry_the_eight_gluons() -> None:
     """Slansky Table 30: the gluons are SU(3)'s adjoint, eight states; the dictionary names all eight"""
-    assert sum(1 for p in P.all_particles() if p.name == "gluon") + sum(1 for n in _entries() if "neutral gluon" in n) == 8
+    assert sum(1 for p in P.all_particles() if dictionary.name(p) == "gluon") + sum(1 for n in _entries() if "neutral gluon" in n) == 8
 
 
 def test_entry_photon() -> None:
@@ -324,8 +324,8 @@ def test_slanskys_branching_counts_the_roots_of_each_name() -> None:
                 ring=(24 - 4, {F(0)}))
     got: dict[str, tuple[int, set]] = {}
     for p in P.all_particles():
-        n, ys = got.get(p.name, (0, set()))
-        got[p.name] = (n + 1, ys | {dictionary.reading(p.root).hypercharge})
+        n, ys = got.get(dictionary.name(p), (0, set()))
+        got[dictionary.name(p)] = (n + 1, ys | {dictionary.reading(p.root).hypercharge})
     assert got == want
 
 
@@ -414,10 +414,10 @@ def test_spin_by_the_two_turns_is_the_textbooks() -> None:
     (1/2, 1/2); read by both turns of the link quaternion (modem.translation.x_spin.j_pair) on all 240 roots"""
     from physics.modem.translation import x_spin
     for p in P.all_particles():
-        if p.name == "ring":
+        if dictionary.name(p) == "ring":
             continue
         want = (F(1, 2), F(0)) if p.hand == 1 else (F(0), F(1, 2)) if p.hand == -1 else (F(1, 2), F(1, 2))
-        assert x_spin.j_pair(p.root) == want, p.name
+        assert x_spin.j_pair(p.root) == want, dictionary.name(p)
 
 
 @expected_failure("the year's link amplitude (spin 1/2 by the left turn) is non-zero on the 12 X roots too: by it the "
@@ -427,7 +427,7 @@ def test_spin_one_half_by_the_year_amplitude_is_the_fermions() -> None:
     the 200 family roots"""
     from physics.modem.translation import walk_spin
     for p in P.all_particles():
-        assert any(walk_spin.year_amplitude(p.root)) == _spin_family(p), p.name
+        assert any(walk_spin.year_amplitude(p.root)) == _spin_family(p), dictionary.name(p)
 
 
 # ================================================================ 3. one name, one place

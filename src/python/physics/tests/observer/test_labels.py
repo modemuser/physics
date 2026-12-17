@@ -82,7 +82,7 @@ def test_the_hours_pair_is_colour() -> None:
         mu, xi = L.hour_pair(a)
         assert ((mu, xi) == (0, 0)) == (L.carrier("colour").squared(a) == 0)
         assert L.hour_pair(tuple(int(x) for x in e8.act(w, a))) == (-xi, mu - xi)
-    g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if p.name == "gluon")
+    g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == "gluon")
     assert L.hour_pair(g) == (1, 0)
 
 

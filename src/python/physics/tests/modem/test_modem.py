@@ -19,6 +19,7 @@ from physics.math.e8 import orbits
 from physics.modem.day_sums import day_sum
 from physics.tests.targets import expected_failure
 from physics.modem.projection.reading_point import reading_point
+from physics.observer import dictionary
 
 SLOW: list[str] = []          # carrier days, observer and focus limits: 2 to 6 s, back in the default run (run 2445)
 
@@ -60,7 +61,7 @@ def test_a_carriers_brightness_is_one_integer_quadratic_form() -> None:
 
 
 def test_carrier_days_add_up() -> None:
-    standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
+    standing = [p.root for p in particles.all_particles() if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
     M = feynman.standing_corners(standing)
     perm = feynman.tick()
     total = sum((modulation.carrier_day(M, perm, d) for d in modulation.DIVISORS_30), np.zeros_like(M))
@@ -74,7 +75,7 @@ def test_fisheye_rest_and_edge() -> None:
 
 
 def test_observer_limits() -> None:
-    standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
+    standing = [p.root for p in particles.all_particles() if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
     _c = feynman.standing_amplitudes(standing, 30, 6)
     corners = {h: _c[h] * feynman.corner_matrix([h], True) for h in standing}
     perm = feynman.tick()
@@ -91,7 +92,7 @@ def test_lowest_harmonics_are_twice_the_carrier() -> None:
 
 
 def test_focus_limits() -> None:
-    standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
+    standing = [p.root for p in particles.all_particles() if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
     M = feynman.standing_corners(standing)
     perm = feynman.tick()
     days = {d: modulation.carrier_day(M, perm, d) for d in modulation.DIVISORS_30}
@@ -104,7 +105,7 @@ def test_focus_limits() -> None:
 def test_the_observers_masses_are_the_focused_days_singular_values() -> None:
     """run 2300 (CRY-NEW-91): the masses an observer at depth y sees are the singular values of the focused day,
     heaviest first; at the configured depth (observer_depth) by default, and deep in (y = 40) those of the day D_1."""
-    standing = [p.root for p in particles.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
+    standing = [p.root for p in particles.all_particles() if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
     M = feynman.standing_corners(standing)
     perm = feynman.tick()
     days = {d: modulation.carrier_day(M, perm, d) for d in modulation.DIVISORS_30}
@@ -153,10 +154,10 @@ def test_zero_modes_in_the_one_label_set() -> None:
     from physics.math import kind as P
     from physics.math.e8 import INDEX
     ps = P.all_particles()
-    S = [INDEX[p.root] for p in ps if (p.name == "L" and p.charge == -1) or p.name == "e"]
+    S = [INDEX[p.root] for p in ps if (dictionary.name(p) == "L" and p.charge == -1) or dictionary.name(p) == "e"]
     perm = feynman.tick()
-    higgs = [p.root for p in ps if p.name in ("L", "Lbar") and p.charge == 0]
-    ring = [p.root for p in ps if p.name == "ring"]
+    higgs = [p.root for p in ps if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
+    ring = [p.root for p in ps if dictionary.name(p) == "ring"]
     for standing in (ring, higgs + ring):
         M = feynman.standing_corners(standing)
         z = lens.zero_modes({d: modulation.carrier_day(M, perm, d)[np.ix_(S, S)] for d in (1, 2, 3, 5)})
@@ -185,10 +186,10 @@ def test_the_nexus_with_the_lifted_tick() -> None:
     H = MS.standing_higgs()
     c = feynman.standing_amplitudes(H, 30, 6)
     corners = {h: (c[h] * feynman.corner_matrix([h], True)).astype(float) for h in H}
-    e = MS.select(lambda p: p.name == "e")
-    L = MS.select(lambda p: p.name == "L" and p.charge == -1)
+    e = MS.select(lambda p: dictionary.name(p) == "e")
+    L = MS.select(lambda p: dictionary.name(p) == "L" and p.charge == -1)
     place = [p.places[0] for p in e]
-    h0 = [h for h in H if particles.particle(h).name == "L"][0]
+    h0 = [h for h in H if dictionary.name(particles.particle(h)) == "L"][0]
     h1 = ROOTS[int(np.flatnonzero(np.linalg.matrix_power(S, 6)[:, INDEX[h0]])[0])]
     out = []
     for h in (h0, h1):

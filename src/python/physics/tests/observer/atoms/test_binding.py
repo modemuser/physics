@@ -12,6 +12,7 @@ from physics.modem.screen import reflect as F
 from physics.observer.nuclei import seesaws as S
 from physics.tests.targets import expected_failure, run_module
 from physics.modem.projection.reading_point import reading_point
+from physics.observer import dictionary
 
 SLOTS = S.all_slots()
 PAIRS = [(k, l) for k in SLOTS for l in SLOTS if len(k & l) == 1]
@@ -80,7 +81,7 @@ def test_p_plus_e_to_hydrogen_and_one_light() -> None:
         for c in ROOTS:
             h = tuple(x - y for x, y in zip(s, c))
             if h in INDEX and energy(h) + energy(c) == energy(p) + energy(e):
-                ways[(P.particle(Root(c)).name, energy(c), P.particle(Root(h)).name, energy(h))] += 1
+                ways[(dictionary.name(P.particle(Root(c))), energy(c), dictionary.name(P.particle(Root(h))), energy(h))] += 1
                 n += 1
         per_pair[n] += 1
     assert per_pair == Counter({12: 60})
@@ -94,7 +95,7 @@ def test_the_18_cannot_leave_as_two_lights() -> None:
     together (things sheet, atom x holons)."""
     from physics.math import kind as P
     from physics.math.e8 import INDEX, ROOTS
-    rings = [h for h in ROOTS if P.particle(Root(h)).name == "ring"]
+    rings = [h for h in ROOTS if dictionary.name(P.particle(Root(h))) == "ring"]
     ways, per_pair = Counter(), Counter()
     for k, l in PAIRS:
         p, e = S.proton(k), S.electron(l)
@@ -105,7 +106,7 @@ def test_the_18_cannot_leave_as_two_lights() -> None:
             for c1 in ROOTS:
                 c2 = tuple(x - y for x, y in zip(rest, c1))
                 if c2 in INDEX and c1 < c2 and energy(c1) + energy(c2) == 18:
-                    n1, n2 = sorted((P.particle(Root(c1)).name, P.particle(Root(c2)).name))
+                    n1, n2 = sorted((dictionary.name(P.particle(Root(c1))), dictionary.name(P.particle(Root(c2)))))
                     ways[(n1, n2, tuple(sorted((energy(c1), energy(c2)))))] += 1
                     n += 1
         per_pair[n] += 1

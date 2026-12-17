@@ -114,7 +114,7 @@ def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
     from physics.machine import tick
     from physics.modem import modulation
     w = tick.tick_matrix()
-    g = next(tuple(int(x) for x in p.root) for p in particles.all_particles() if p.name == "gluon")
+    g = next(tuple(int(x) for x in p.root) for p in particles.all_particles() if KIND_NAMES[p.kind] == "gluon")
     wg = tuple(int(x) for x in e8.act(w, g))
     v = modulation.piece(tuple(int(x) for x in a), 3)
     C = e8.CARTAN
@@ -268,10 +268,17 @@ def kind_of_name(name: str) -> tuple[int, int, int]:
     return _NAME_KINDS[name]
 
 
-def name(r: Root) -> str:
-    """the field's name of a root (its kind's entry)"""
+def name(r: Any) -> str:
+    """the field's name of a root, or of a root's Particle (math.kind): its kind's entry"""
     from physics.math import kind as particles
-    return KIND_NAMES[particles.particle(Root(r)).kind]
+    return KIND_NAMES[r.kind if isinstance(r, particles.Particle) else particles.particle(Root(r)).kind]
+
+
+def of(field: str, places: tuple[int, ...] | None = None) -> list[Any]:
+    """every root's Particle (math.kind) that carries the name `field`, optionally on the given ring places (the
+    observer's lookup; the machine and the math use math.kind.with_kind)"""
+    from physics.math import kind as particles
+    return particles.with_kind(kind_of_name(field), places)
 
 
 def ring_place_set_aside() -> int:
@@ -753,8 +760,7 @@ def root_name(r: Root) -> str:
     """The one name of a root (rule 22b: names live in one place, every module reads them from here): the package's label
     set (physics.math.kind). +-u2 are the W pair; light is a reading of two W in opposite phase (modem.screen.meeting_rule), not a
     root's name (run 2731)."""
-    from physics.math import kind as particles
-    return particles.particle(Root(r)).name
+    return name(r)
 
 
 def root_label(i: int) -> str:
@@ -783,7 +789,7 @@ def check(name_of: Callable[[Root], str] | None = None,
     default is the standard order's (`reading`); math.e8.orders.reading reads it in any order of the nine reflections
     (run 2775). An empty list: every name fits."""
     from physics.math import e8, kind as particles
-    name_of = name_of or (lambda r: particles.particle(r).name)
+    name_of = name_of or name
     read = read or reading
     out: list[tuple[str, str, Root]] = []
     for r in e8.ROOTS:

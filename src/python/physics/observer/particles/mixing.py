@@ -48,6 +48,7 @@ from physics.modem.screen import feynman
 from physics.observer.particles import hand_pairing as HP
 from physics.observer.particles import masses as Ms
 from physics.data import pdg
+from physics.observer import dictionary
 
 K0 = 0                                  # the ring place set aside (particles.in_family's default)
 FAMILIES = tuple(range(1, counts.FAMILIES + 1))   # the generations (modem.translation.unification's default)
@@ -72,7 +73,7 @@ def _get_entry() -> int:
 def colour_of(p: P.Particle) -> int:
     """The colour slot of a quark root: the slot of the +1 for Q, d (triplets), of the 0 for u (an antitriplet)."""
     c = p.colour
-    if p.name == "u":
+    if dictionary.name(p) == "u":
         (i,) = [k for k in COLOURS if c[k] == 0]
     else:
         (i,) = [k for k in COLOURS if c[k] != 0]
@@ -80,7 +81,7 @@ def colour_of(p: P.Particle) -> int:
 
 
 def _one(name: str, charge: Fraction | None, places: set[int], colour: int | None) -> P.Particle:
-    out = [p for p in P.all_particles() if p.name == name and (charge is None or p.charge == charge)
+    out = [p for p in P.all_particles() if dictionary.name(p) == name and (charge is None or p.charge == charge)
            and set(p.places) == places and (colour is None or colour_of(p) == colour)]
     (p,) = out
     return p
@@ -128,7 +129,7 @@ def doublet_root(sector: str, j: int, colour: int | None) -> tuple[P.Particle, i
         return a, 1
     b = _one(name, upper, places, col)
     w = tuple(x - y for x, y in zip(a.root, b.root))
-    assert P.particle(w).name == "W"
+    assert dictionary.name(P.particle(w)) == "W"
     return a, feynman.eps(w, b.root)
 
 
@@ -137,7 +138,7 @@ def neutrino_doublet_root(j: int) -> tuple[P.Particle, int]:
     places = {j, K0}
     nu, e = _one("L", Fraction(0), places, None), _one("L", _left_charge("leptons"), places, None)
     w = tuple(x - y for x, y in zip(e.root, nu.root))
-    assert P.particle(w).name == "W"
+    assert dictionary.name(P.particle(w)) == "W"
     return nu, feynman.eps(w, nu.root)
 
 
@@ -160,7 +161,7 @@ def _orbit_terms(M: NDArray) -> list[NDArray[np.float64]]:
 
 
 def _standing(name: str) -> list:
-    return [p.root for p in P.all_particles() if p.name == name]
+    return [p.root for p in P.all_particles() if dictionary.name(p) == name]
 
 
 @lru_cache(maxsize=None)
@@ -212,7 +213,7 @@ def neutrino_matrix(families: tuple[int, ...] = FAMILIES, orbit: int = 0) -> NDA
     large G): the ring roots eliminated, m_nu = A - B M_R^+ C (the factor 1/G dropped: it does not move a basis),
     with A the L(0)|L(0), B the L(0)|ring and C the ring|L(0) blocks of the doublets' day and M_R the ring|ring block
     of the ring orbit's day; M_R^+ its pseudo-inverse. Rows and columns the families' L(0), aligned in sign."""
-    ring = [p for p in P.all_particles() if p.name == "ring"]
+    ring = [p for p in P.all_particles() if dictionary.name(p) == "ring"]
     nus = [neutrino_doublet_root(j) for j in families]
     D = day().real
     A = np.array([[D[INDEX[b.root], INDEX[a.root]] * s * t for a, s in nus] for b, t in nus])

@@ -33,7 +33,7 @@ from physics.math.e8 import orbits
 from physics.math import counts
 from physics.modem import day_sums
 from physics.modem import readout
-from physics.math import kind as particles  # noqa: E402
+from physics.observer import dictionary  # noqa: E402
 from physics.math.e8 import CARTAN, ROOTS, THETA, lattice, orbits  # noqa: E402
 from physics.modem import modem as MM, modulation as Mo, projection as P  # noqa: E402
 from physics.modem.projection import reading_point as RP  # noqa: E402
@@ -309,7 +309,7 @@ def compute() -> dict:
         grid.append(row)
     multiplets: dict[str, list[int]] = {}
     for i, rt in enumerate(roots):
-        multiplets.setdefault(particles.particle(rt).name, []).append(i)
+        multiplets.setdefault(dictionary.name(rt), []).append(i)
     lit = [q for q in Mo.DIVISORS_30 if any(any(TS.word_carrier(g, q)) for g in words)]
     dark = [q for q in Mo.DIVISORS_30 if q not in lit]
     u_read = RP.reading_point()

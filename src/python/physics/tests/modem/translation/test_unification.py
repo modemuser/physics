@@ -8,6 +8,7 @@ from physics.observer import si
 from physics.math import kind as particles
 from physics.modem.translation import unification as U
 from physics.data import pdg as M
+from physics.observer import dictionary
 
 
 def test_the_normalisation_of_hypercharge_is_counted_on_the_roots() -> None:
@@ -18,7 +19,7 @@ def test_the_normalisation_of_hypercharge_is_counted_on_the_roots() -> None:
 def test_the_light_fields_on_the_roots() -> None:
     """Each family: 15 left-handed roots (Q 6, u^c 3, d^c 3, L 2, e^c 1); the Higgs: two roots, T3 = +-1/2, Y = -1/2."""
     for j in (1, 2, 3, 4):
-        names = sorted(p.name for p in U.family(j))
+        names = sorted(dictionary.name(p) for p in U.family(j))
         assert names == sorted(["Q"] * 6 + ["u^c"] * 3 + ["d^c"] * 3 + ["L"] * 2 + ["e^c"]), (j, names)
     h = U.higgs_doublet()
     assert sorted(p.T3 for p in h) == [Fraction(-1, 2), Fraction(1, 2)] and {p.Y for p in h} == {Fraction(-1, 2)}
@@ -29,7 +30,7 @@ def test_the_coefficients_from_the_roots_are_the_textbooks() -> None:
     (41/10, -19/6, -7), for any three of the four families and any Higgs-shaped pair (both places other than k0)."""
     want = (Fraction(41, 10), Fraction(-19, 6), Fraction(-7))
     assert U.coefficients() == want
-    pairs = [pl for pl in sorted({p.places for p in particles.of("L")}) if 0 not in pl]
+    pairs = [pl for pl in sorted({p.places for p in dictionary.of("L")}) if 0 not in pl]
     assert len(pairs) == 6
     for fams in itertools.combinations((1, 2, 3, 4), 3):
         for pl in pairs:

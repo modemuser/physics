@@ -29,6 +29,7 @@ from physics.machine import tick
 from physics.math.e8 import orbits
 from physics.modem import day_sums
 from physics.math.counts import RANK
+from physics.observer import dictionary
 
 R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
 C: NDArray[np.int64] = np.array(e8.CARTAN, dtype=np.int64)
@@ -312,7 +313,7 @@ for _t in range(1, tick.DAY):
 def roots_of(name: str, places: tuple[int, ...] | None = None) -> list[int]:
     """Root indices of a particle name (physics.math.kind), optionally on given ring places, e.g. roots_of('e', (0,))."""
     from physics.math import kind as particles
-    return [e8.INDEX[p.root] for p in particles.of(name, places)]
+    return [e8.INDEX[p.root] for p in dictionary.of(name, places)]
 
 
 # -- pixels that act on each other: the one-way reflection (run 2142, arm B; a put-in, not from the records) -------

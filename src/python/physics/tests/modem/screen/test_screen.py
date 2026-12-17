@@ -31,6 +31,7 @@ from physics.modem import screen
 from physics.machine import tick
 from physics.math.e8 import turns
 from physics.modem import day_sums
+from physics.observer import dictionary
 
 SLOW: list[str] = []
 
@@ -409,7 +410,7 @@ def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
     assert set(screen.fibre_of((-1, -1, -1, 0), 2)) == set(chi)
 
     # the 20 ring roots (particles): all 20 have m = 0 and full phase s = r
-    nu_singlets = [r for r in e8.ROOTS if particles.particle(r).name == "ring"]
+    nu_singlets = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "ring"]
     assert len(nu_singlets) == 20
     assert set(nu_singlets) == set(screen.movers())
     for r in nu_singlets:
@@ -560,10 +561,10 @@ def test_unseen_direction_and_tick_level_two_views() -> None:
     tv = screen.two_views()
     ud = screen.unseen_direction()
     s = ud["root"]
-    assert particles.particle(s).name == "ring"
+    assert dictionary.name(particles.particle(s)) == "ring"
     assert particles.particle(s).ring == ud["ring_weights"]
     assert e8.act(turns.turn_of_four(), s) == s
-    assert [r for r in e8.ROOTS if particles.particle(r).name == "ring" and e8.act(turns.turn_of_four(), r) == r] == [
+    assert [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "ring" and e8.act(turns.turn_of_four(), r) == r] == [
         tuple(-x for x in s), s
     ]
 

@@ -73,6 +73,7 @@ from physics.observer.particles import masses as Ms
 from physics.data import pdg as PM
 from physics.observer.particles import mixing as X
 from physics.observer.particles import quark_angle as QA
+from physics.observer import dictionary
 
 FAMILIES = X.FAMILIES
 COLOURS = X.COLOURS
@@ -461,12 +462,12 @@ def clock_of_two() -> NDArray[np.int64]:
 def two_clock_census() -> Counter:
     """(name, fixed as a point) -> count over the 240 roots."""
     w2 = clock_of_two()
-    return Counter((P.particle(r).name, act(w2, r) == tuple(r)) for r in ROOTS)
+    return Counter((dictionary.name(P.particle(r)), act(w2, r) == tuple(r)) for r in ROOTS)
 
 
 def negated_names() -> dict[str, int]:
     w2 = clock_of_two()
-    return dict(Counter(P.particle(r).name for r in ROOTS if act(w2, r) == tuple(-x for x in r)))
+    return dict(Counter(dictionary.name(P.particle(r)) for r in ROOTS if act(w2, r) == tuple(-x for x in r)))
 
 
 def swaps_doublet_members() -> bool:
@@ -540,7 +541,7 @@ def fixed_root_signs() -> dict[str, set[int]]:
     for r in ROOTS:
         img, sgn = _image(r)
         if img == tuple(r):
-            out.setdefault(P.particle(r).name, set()).add(sgn)
+            out.setdefault(dictionary.name(P.particle(r)), set()).add(sgn)
     return out
 
 

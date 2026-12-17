@@ -10,6 +10,7 @@ from physics.math import kind as P
 from physics.math.e8 import ROOTS, Root
 from physics.modem.screen import reflect as F
 from physics.modem import modulation as Mo
+from physics.observer import dictionary
 
 ROOTS = [Root(r) for r in ROOTS]
 COLOURED = {"u", "u^c", "d", "d^c", "Q", "Qbar", "X"}
@@ -24,7 +25,7 @@ def test_each_force_is_one_clock() -> None:
         b = Mo.brightness(a)
         assert b[1] == Fraction(6, 5) * p.Y ** 2
         assert b[2] == 2 * p.T3 ** 2
-        assert b[3] == (Fraction(2, 3) if p.name in COLOURED else 2 if p.name == "gluon" else 0)
+        assert b[3] == (Fraction(2, 3) if dictionary.name(p) in COLOURED else 2 if dictionary.name(p) == "gluon" else 0)
         assert b[1] + b[2] + b[3] + b[5] == 2
 
 
@@ -38,7 +39,7 @@ def test_energy_is_the_forces_charges_weighted_by_their_clocks() -> None:
         b = Mo.brightness(a)
         E = sum(F.sides(a))
         assert E == 12 - 5 * b[1] + 9 * b[2] + 4 * b[3] == 12 - 6 * p.Y ** 2 + 18 * p.T3 ** 2 + 4 * b[3]
-        seen[(p.name, E)] += 1
+        seen[(dictionary.name(p), E)] += 1
     assert seen[("W", 30)] == 2 and seen[("gluon", 20)] == 6
 
 

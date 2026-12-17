@@ -18,19 +18,21 @@ The chapter, as tests:
     colours and three families of the standard model);
   - the five homes of the day (alphabet.DALETH, tick.DAY, modem.demodulation.durations.DAY, modem.modulation.windows.DAY, chart_shake.DAY) and
     koide_table.PAIR read counts by import, never a copy.
+
+Since 18 Dec (math reads nothing of physics, tests/test_sides.py) the tests of this chapter that read the machine, the
+modem or the observer stand in tests/machine/test_counts_machine.py, tests/modem/test_counts_modem.py and
+tests/observer/test_counts_observer.py; here stays what is math alone.
 """
 from __future__ import annotations
 
-import ast
-import os
 import sys
 
 import numpy as np
 
 from physics.tests.targets import run_module
 
+
 SLOW: list[str] = []
-_PKG = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def _order(M: np.ndarray) -> int:
@@ -73,18 +75,6 @@ def test_e8_has_dimension_248() -> None:
     assert C.DIMENSION == C.ROOT_COUNT + C.RANK == 248
 
 
-def test_the_day_is_the_order_of_the_tick() -> None:
-    """DAY: the smallest t with w^t = 1 on the tick's own matrix (machine.tick.tick_matrix), the same for all 256
-    application orders of the nine reflections (CRY-246)."""
-    from physics.math import counts as C
-    from physics.machine import tick
-    from physics.math.e8 import coxeter
-    assert C.DAY == _order(tick.tick_matrix()) == tick.tick_order()
-    orders = coxeter.all_orders()
-    assert len(orders) == 2 ** (C.REFLECTIONS - 1)
-    assert {_order(tick.tick_matrix(o)) for o in orders} == {C.DAY}
-
-
 def test_e8s_coxeter_number_is_the_day() -> None:
     """Target, published (Bourbaki planche VII; Humphreys, Reflection Groups and Coxeter Groups 3.18): E8's Coxeter
     number is h = 30, also |roots| / rank. A stated fact: the day (the nine reflections) and E8's Coxeter element (the
@@ -102,85 +92,6 @@ def test_the_year_is_e9s_squared_marks_and_four_days() -> None:
     from physics.math import alphabet as A, counts as C, e8
     assert C.MARKS == (1,) + tuple(e8.THETA)
     assert C.YEAR == sum(m * m for m in C.MARKS) == C.LINKS * C.DAY == A.BETH
-
-
-def test_the_links_are_e12s_null_links_and_space_is_three() -> None:
-    """LINKS = YEAR/DAY: E12's null links; SPACE = LINKS - 1: E12's complement of E8 has signature (SPACE, 1). Target,
-    observed: three directions of space (the storey n = 12, where the complement's signature is (3, 1))."""
-    from physics.math import counts as C
-    from physics.observer import spacetime
-    n = C.RANK + C.LINKS
-    assert len(spacetime.null_links(n)) == C.LINKS
-    assert spacetime.signature(n) == (C.SPACE, 1)
-    assert C.SPACE == 3 and n == 12
-
-
-def test_the_clocks_are_the_primes_of_the_day() -> None:
-    """CLOCKS: the primes dividing the day, (2, 3, 5), their product the day; w^(DAY/p) has order p (the clock of p
-    alone)."""
-    from physics.math import counts as C
-    from physics.machine import tick
-    w = tick.tick_matrix()
-    assert int(np.prod(C.CLOCKS)) == C.DAY
-    assert all(C.DAY % p == 0 and all(p % q for q in range(2, p)) for p in C.CLOCKS)
-    assert all(_order(np.linalg.matrix_power(w, C.DAY // p)) == p for p in C.CLOCKS)
-    assert (C.CLOCK_OF_TWO, C.CLOCK_OF_THREE, C.CLOCK_OF_FIVE) == C.CLOCKS == (2, 3, 5)
-
-
-def test_pair_is_the_event_of_two() -> None:
-    """PAIR = 2: the order of one reflection (an event done twice gives back what went in), the clock of two; the half
-    day DAY/PAIR is two_ticks' HALF, and the tick's half day is the clock of two alone."""
-    from physics.math import counts as C, e8
-    from physics.modem.modulation import two_ticks
-    assert C.PAIR == _order(e8.S[0]) == C.CLOCK_OF_TWO
-    assert all(_order(s) == C.PAIR for s in e8.S)
-    assert C.HALF_DAY == C.DAY // C.PAIR == two_ticks.HALF and C.HALF_DAY * C.PAIR == C.DAY
-
-
-def test_hour_families_and_colours_are_the_clock_of_three() -> None:
-    """HOUR = DAY/3 (alphabet's ℷ), w^HOUR of order 3. Target, observed: three colours and three families. The hour's
-    colour A2 (the gluons) and family A2 (the ring roots on places 1, 2, 3) each have n(n - 1) roots, SU(n) with
-    n = COLOURS = FAMILIES; trinification's families take FAMILIES distinct weights."""
-    from physics.math import alphabet as A, counts as C
-    from physics.modem.translation import trinification as TR
-    assert C.FAMILIES == C.COLOURS == C.CLOCK_OF_THREE
-    assert C.HOUR == C.DAY // C.CLOCK_OF_THREE == A.GIMEL
-    colour, family = TR.quad_part("colour"), TR.quad_part("family")
-    assert len(colour) == C.COLOURS * (C.COLOURS - 1) and len(family) == C.FAMILIES * (C.FAMILIES - 1)
-    assert len({TR.family_weight(j) for j in range(1, C.FAMILIES + 1)}) == C.FAMILIES
-
-
-def _reads_counts(path: str, name: str) -> bool:
-    """The module imports `name` from physics.math.counts, or imports physics.math.counts and its one module-level assignment to
-    `name` holds no literal."""
-    tree = ast.parse(open(os.path.join(_PKG, path)).read())
-    if any(isinstance(n, ast.ImportFrom) and n.module == "physics.math.counts" and any(a.name == name and a.asname is None
-                                                                                 for a in n.names) for n in tree.body):
-        return True
-    imports = any((isinstance(n, ast.ImportFrom) and (n.module == "physics.math.counts"
-                                                      or (n.module == "physics.math" and any(a.name == "counts" for a in n.names))))
-                  or (isinstance(n, ast.Import) and any(a.name == "physics.math.counts" for a in n.names)) for n in tree.body)
-    values = [n.value for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None
-              and any(isinstance(t, ast.Name) and t.id == name
-                      for t in (n.targets if isinstance(n, ast.Assign) else [n.target]))]
-    return imports and len(values) == 1 and not any(isinstance(x, ast.Constant) for x in ast.walk(values[0]))
-
-
-def test_the_homes_of_the_day_and_the_pair_read_counts() -> None:
-    """alphabet.DALETH, tick.DAY, modem.demodulation.durations.DAY, modem.modulation.windows.DAY, observer.nuclei.chart_shake.DAY and
-    observer.particles.koide_table.PAIR read counts by import (no literal on their line), and are equal to it."""
-    from physics.math import alphabet, counts as C
-    from physics.machine import tick
-    from physics.modem.demodulation import durations
-    from physics.modem.modulation import windows
-    from physics.observer.nuclei import chart_shake
-    from physics.observer.particles import koide_table
-    assert alphabet.DALETH == tick.DAY == durations.DAY == windows.DAY == chart_shake.DAY == C.DAY
-    assert koide_table.PAIR == C.PAIR
-    for path, name in (("math/alphabet.py", "DALETH"), ("machine/tick.py", "DAY"), ("modem/demodulation/durations.py", "DAY"),
-                       ("modem/modulation/windows.py", "DAY"), ("observer/nuclei/chart_shake.py", "DAY"),
-                       ("observer/particles/koide_table.py", "PAIR")):
-        assert _reads_counts(path, name), path
 
 
 def main() -> int:

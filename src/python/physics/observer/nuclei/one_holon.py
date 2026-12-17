@@ -25,6 +25,7 @@ from physics.math import e8
 from physics.math import kind as P
 from physics.observer.nuclei.force import exchange as nf
 from physics.math.e8 import Root
+from physics.observer import dictionary
 
 
 
@@ -68,7 +69,7 @@ def nucleon_sets(z: int, n: int) -> tuple[int, int, int, int]:
 def _by_name() -> dict[str, list[Root]]:
     out: dict[str, list[Root]] = collections.defaultdict(list)
     for p in P.all_particles():
-        out[p.name].append(tuple(p.root))
+        out[dictionary.name(p)].append(tuple(p.root))
     return out
 
 
@@ -90,14 +91,14 @@ def _coloured_by_charge() -> dict[Fraction, list]:
     """The coloured particles (all but the colourless ones and the gluons) grouped by charge."""
     out: dict[Fraction, list] = collections.defaultdict(list)
     for p in P.all_particles():
-        if p.colour not in (0, None, (0, 0), "0") and p.name != "gluon":
+        if p.colour not in (0, None, (0, 0), "0") and dictionary.name(p) != "gluon":
             out[Fraction(p.charge)].append(p)
     return out
 
 
 def coloured_roots_by_charge() -> dict[Fraction, collections.Counter]:
     """The coloured roots by charge, then by name (run 2356 S2b)."""
-    return {q: collections.Counter(p.name for p in ps) for q, ps in _coloured_by_charge().items()}
+    return {q: collections.Counter(dictionary.name(p) for p in ps) for q, ps in _coloured_by_charge().items()}
 
 
 def quark_triples(root: Root, charges: tuple[Fraction, Fraction, Fraction]) -> tuple[int, int, dict]:
@@ -121,5 +122,5 @@ def quark_triples(root: Root, charges: tuple[Fraction, Fraction, Fraction]) -> t
                     ok = nests([a.root, b.root, c.root]) > 0
                     tot += 1
                     nest += ok
-                    found[(a.name, b.name, c.name, ok)] += 1
+                    found[(dictionary.name(a), dictionary.name(b), dictionary.name(c), ok)] += 1
     return tot, nest, dict(found)

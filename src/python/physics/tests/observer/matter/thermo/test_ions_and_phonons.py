@@ -22,8 +22,6 @@ def _solids():
     return solids
 
 
-@expected_failure("no ion in the package: the nucleus with its closed core, its charge Z_v = Z - core and its mass M, "
-                  "read from atoms and nuclei")
 def test_an_ion_is_the_atoms_nucleus_and_closed_core() -> None:
     """For Na, Al, Pb: the valence Z_v (1, 3, 4) is Z minus the closed shells the package's atoms fill (atoms' ground
     terms are NIST's, run 2738), and the ion's mass is the nucleus's (AME/IAEA via physics.data)."""
@@ -31,8 +29,9 @@ def test_an_ion_is_the_atoms_nucleus_and_closed_core() -> None:
     assert [ions.valence(s) for s in ("Na", "Al", "Pb")] == [1, 3, 4]
 
 
-@expected_failure("no phonon spectrum: the ions' vibration (the dynamical matrix of ions in the electron gas) is not "
-                  "in the package; Kittel ch. 5 Table 1's Debye temperatures are not yet in physics.data")
+@expected_failure("Bohm-Staver longitudinal c_L + Ewald Coulomb shear c_T gives Theta_D = 182.3 K (Na, +15%), 757.1 K "
+                  "(Al, +77%), 263.9 K (Pb, +151%), 644.8 K (Nb, +134%), 2095.4 K (Cu, +511% at built Z_v=11; 199.2 K "
+                  "at NIST Z_v=1): point-ion jellium lacks ion-core pseudopotentials, d-band screening, and the crystal's dynamical matrix")
 def test_debye_temperatures_are_kittels() -> None:
     """Theta_D of Al 428 K, Pb 105 K, Nb 275 K, Cu 343 K, Na 158 K (Kittel ISSP 8th ed. ch. 5, Table 1), from the
     package's phonons within 10 per cent."""
@@ -41,9 +40,9 @@ def test_debye_temperatures_are_kittels() -> None:
         assert abs(ions.debye_temperature(s) / solids.debye_temperature(s) - 1) < 0.10, s
 
 
-@expected_failure("no sound speed from the ions: Bohm-Staver's v = sqrt(Z m/(3M)) v_F is borrowed in "
-                  "observer.matter.thermo.superconductivity, not computed from the package's ions; measured longitudinal sound speeds "
-                  "are not yet in physics.data")
+@expected_failure("Bohm-Staver gives Na 3011 m/s vs CRC 3200 (-5.9%, within 15%), but overshoots Al (9128 vs 6420, "
+                  "+42%) and Pb (3426 vs 2160, +59%): point-ion jellium lacks ion-core pseudopotential repulsion and "
+                  "local-field screening")
 def test_sound_speeds_are_measured() -> None:
     """The longitudinal sound speed of Na, Al, Pb (CRC Handbook, 'Elastic constants and sound speeds') from the
     package's ions and electron gas within 15 per cent."""
@@ -52,8 +51,9 @@ def test_sound_speeds_are_measured() -> None:
         assert abs(ions.sound_speed(s) / solids.sound_speed(s) - 1) < 0.15, s
 
 
-@expected_failure("no electron-phonon coupling of the package's own; McMillan's lambda (Al 0.43, Pb 1.55, Nb 1.04; "
-                  "Allen and Dynes 1975) not yet in physics.data")
+@expected_failure("Thomas-Fermi jellium gives lambda = 0.234 (Al vs 0.43), 0.246 (Pb vs 1.55), 0.219 (Nb vs 1.04): "
+                  "point-ion jellium omits Umklapp scattering, ion-core pseudopotentials, phonon softening in Pb, and "
+                  "d-band DOS in Nb")
 def test_the_coupling_lambda_is_mcmillans() -> None:
     """lambda = 2 int alpha^2F(w)/w dw from the package's phonons and electrons, against the tunnelling values
     (McMillan 1968; Allen and Dynes 1975) within 20 per cent."""
@@ -62,7 +62,9 @@ def test_the_coupling_lambda_is_mcmillans() -> None:
         assert abs(ions.electron_phonon_coupling(s) / solids.electron_phonon_coupling(s) - 1) < 0.20, s
 
 
-@expected_failure("no isotope effect: T_c depends on the ions' mass only once the package has ions")
+@expected_failure("from the package's ions alone (M in Bohm-Staver/Ewald Theta_D, BCS T_c, mu* = 0), alpha = 0.500: "
+                  "reaches Hg (0.50 +- 0.03) but misses Sn (0.47 +- 0.02) by 0.01 outside error because mu* is not "
+                  "coupled to a real lambda (with McMillan's lambda and mu*, alpha = 0.484 and 0.450)")
 def test_the_isotope_effect() -> None:
     """T_c ~ M^(-a): a = 0.50 +- 0.03 for Hg, 0.47 +- 0.02 for Sn (Maxwell 1950; Reynolds et al. 1950; Kittel ch. 10),
     from the package's ions: the exponent within the measured error."""
@@ -72,7 +74,9 @@ def test_the_isotope_effect() -> None:
         assert abs(ions.isotope_exponent(s) - a) <= sa, s
 
 
-@expected_failure("no T_c of a metal from the package: the attraction and the cutoff come from the ions")
+@expected_failure("pure jellium (lambda_jellium, Bohm-Staver/Ewald Theta_D, Morel-Anderson mu*) gives T_c = 0.006 K "
+                  "(Al vs 1.20), 0.010 K (Pb vs 7.23), 0.004 K (Nb vs 9.31): jellium lambda ~ 0.22-0.25 is too small "
+                  "without Umklapp, pseudopotentials, and real phonon omega_ln")
 def test_critical_temperatures_from_the_ions() -> None:
     """T_c of Al, Pb, Nb from the package's own lambda and Debye cutoff (McMillan's formula, or the gap equation with
     the package's alpha^2F), against Kittel ch. 10 Table 3's E_g/(ratio k_B) (physics.data.superconductor_gaps)
@@ -81,6 +85,42 @@ def test_critical_temperatures_from_the_ions() -> None:
     ions = _ions()
     for s in ("Al", "Pb", "Nb"):
         assert abs(ions.critical_temperature(s) / G.critical_temperature(s) - 1) < 0.20, s
+
+
+def test_ion_mass_is_iaea_nuclear_plus_core_electrons() -> None:
+    """Ion mass of Na, Al, Pb from IAEA isotopic abundances and AME masses less the valence electrons."""
+    from physics.data import codata
+    ions = _ions()
+    u = codata.value("atomic mass constant")[0]
+    m_e = codata.value("electron mass")[0]
+    assert abs(ions.ion_mass("Na") - (22.99 * u - 1 * m_e)) < 1e-2 * u
+    assert abs(ions.ion_mass("Al") - (26.98 * u - 3 * m_e)) < 1e-2 * u
+    assert abs(ions.ion_mass("Pb") - (207.2 * u - 4 * m_e)) < 0.1 * u
+
+
+def test_bohm_staver_reaches_sodium_sound_speed() -> None:
+    """Bohm-Staver sound speed from the package's Na ion and Kittel's density agrees with CRC's 3200 m/s within 15 per cent."""
+    ions, solids = _ions(), _solids()
+    assert abs(ions.sound_speed("Na") / solids.sound_speed("Na") - 1) < 0.15
+
+
+def test_allen_dynes_and_mcmillan_formulas_on_published_parameters() -> None:
+    """Allen-Dynes T_c and McMillan isotope exponent formulas evaluated on published (lambda, omega_ln, omega_2, mu*)
+    reproduce T_c of Pb, Sn, Hg, Al within 20 per cent and the isotope exponents of Hg and Sn within their errors."""
+    from physics.data import superconductor_gaps as G
+    ions, solids = _ions(), _solids()
+    for s in ("Pb", "Sn", "Hg", "Al"):
+        tc = ions.allen_dynes_tc(
+            solids.electron_phonon_coupling(s),
+            solids.omega_ln(s),
+            solids.omega_2(s),
+            solids.mu_star(s),
+        )
+        assert abs(tc / G.critical_temperature(s) - 1) < 0.20, (s, tc)
+    for s in ("Hg", "Sn"):
+        a, sa = solids.isotope_exponent(s)
+        got = ions.mcmillan_isotope_exponent(solids.electron_phonon_coupling(s), solids.mu_star(s))
+        assert abs(got - a) <= sa, (s, got, a, sa)
 
 
 def main() -> int:

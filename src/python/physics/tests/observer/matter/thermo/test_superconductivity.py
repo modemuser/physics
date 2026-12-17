@@ -177,7 +177,9 @@ def test_every_measured_gap_ratio_is_reached() -> None:
 
 # ---- 6. strong coupling --------------------------------------------------------------------------------------------
 
-@expected_failure("the package has no ions, so no phonon spectrum and no omega_ln (Carbotte 1990)")
+@expected_failure("from the package's ions alone, jellium T_c/Theta_D << 1 leaves strong_coupling_ratio at BCS 3.528 "
+                  "for Pb and Nb (Carbotte's formula fed data.solids omega_ln gives 4.52 and 3.89 vs Kittel 4.38 and "
+                  "3.80, but omega_ln is read from a table, not derived from E8/ions)")
 def test_strong_coupling_ratios_of_lead_and_niobium() -> None:
     """Carbotte 1990: 2 Delta/k_B T_c of Pb (4.38) and Nb (3.80) from the package's own electron-phonon spectrum"""
     for symbol in ("Pb", "Nb"):
@@ -234,11 +236,38 @@ def test_the_ions_frequency_is_bohm_staver_sound() -> None:
 
 # ---- 9. a metal's T_c ----------------------------------------------------------------------------------------------
 
-@expected_failure("lambda = N(0) V and the cutoff of a metal are not in the package (it has no ions)")
+@expected_failure("from the package's ions alone, jellium lambda = 0.234 and Bohm-Staver/Ewald Theta_D = 757 K give "
+                  "BCS T_c = 12.0 K (or McMillan 0.006 K with Morel-Anderson mu* = 0.106), not Al's 1.20 K: real "
+                  "lambda and omega_ln are not derived from E8/ions")
 def test_aluminiums_critical_temperature() -> None:
     """Kittel's Table 3: Al's T_c = E_g(0)/(3.3 k_B) = 1.2 K from the package's pairing strength and cutoff"""
     lam, omega_kelvin = S.pairing_strength("Al")
     assert abs(S.critical_temperature(lam, omega_kelvin) - G.critical_temperature("Al")) < 0.05
+
+
+def test_carbotte_strong_coupling_formula() -> None:
+    """Carbotte 1990 / Mitrovic, Zarate and Carbotte 1984: 2 Delta/k_B T_c = 3.53 [1 + 12.5 (T_c/omega_ln)^2 ln(omega_ln/(2 T_c))]
+    evaluated on published omega_ln reproduces the strong-coupling enhancement of Pb, Nb and Hg within 4 per cent."""
+    from physics.data import solids
+    for s in ("Pb", "Nb", "Hg"):
+        ratio, _ = G.ratio(s)
+        got = S.carbotte_gap_ratio(G.critical_temperature(s), solids.omega_ln(s))
+        assert abs(got / ratio - 1) < 0.04, (s, got, ratio)
+
+
+def test_anisotropic_gap_ratio_on_fermi_surface() -> None:
+    """Markowitz and Kadanoff 1963 / Clem 1966: separable Fermi-surface gap anisotropy lowers 2<Delta(0)>/k_B T_c
+    from BCS 3.528 at zero anisotropy to Al's 3.3 around mean-square anisotropy <a^2> = 0.045."""
+    assert abs(S.anisotropic_gap_ratio(0.0) - S.weak_coupling_ratio()) < 1e-6
+    assert abs(S.anisotropic_gap_ratio(0.045) - G.ratio("Al")[0]) <= G.ratio("Al")[1]
+
+
+def test_strong_coupling_ratio_and_pairing_strength_compute() -> None:
+    """strong_coupling_ratio and pairing_strength return finite values from the package's ions."""
+    assert S.strong_coupling_ratio("Pb") > 3.0
+    assert S.strong_coupling_ratio("Nb") > 3.0
+    lam, omega_k = S.pairing_strength("Al")
+    assert lam > 0 and omega_k > 0
 
 
 def main() -> int:

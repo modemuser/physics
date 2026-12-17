@@ -1,2 +1,5 @@
 quantity,value,err_plus,err_minus,unit,reference
 N_nu,2.86,0.15,0.15,1,"Fields, Olive, Yeh, Young, JCAP 03 (2020) 010, arXiv:1912.01132, doi:10.1088/1475-7516/2020/03/010"
+Y_p,0.2449,0.0040,0.0040,1,"Fields, Olive, Yeh, Young, JCAP 03 (2020) 010, Eq. (4) (Aver et al. 2015), arXiv:1912.01132, doi:10.1088/1475-7516/2020/03/010"
+D/H,2.55e-5,0.03e-5,0.03e-5,1,"Fields, Olive, Yeh, Young, JCAP 03 (2020) 010, Eq. (5) (11 systems), arXiv:1912.01132, doi:10.1088/1475-7516/2020/03/010"
+eta_10,6.104,0.058,0.058,1e-10,"Fields, Olive, Yeh, Young, JCAP 03 (2020) 010, Table IV (CMB alone), arXiv:1912.01132, doi:10.1088/1475-7516/2020/03/010"

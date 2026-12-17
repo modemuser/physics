@@ -789,12 +789,10 @@ def test_the_article_keeps_its_cadence_4() -> None:
     _article_section_cadence(ARTICLE_BODY[3])
 
 
-@expected_failure(_ARTICLE_CADENCE_MISS)
 def test_the_article_keeps_its_cadence_5() -> None:
     _article_section_cadence(ARTICLE_BODY[4])
 
 
-@expected_failure(_ARTICLE_CADENCE_MISS)
 def test_the_article_keeps_its_cadence_6() -> None:
     _article_section_cadence(ARTICLE_BODY[5])
 

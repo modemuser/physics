@@ -8,11 +8,15 @@ with k corners is a sum over histories, signed (Feynman) or unsigned (counting).
 through the modem, the Higgs field),
 that one tick allows at most one corner. The tick moves E_a to eta(a) E_(wa), its lift to the signs (run 2313,
 tick_signs, signed_tick); before run 2313 it moved E_a with no sign (a put-in).
+
+The sum over histories is the matrix power ((1 + g C) S)^N (Feynman's paths as a product of one-step kernels):
+histories_one_by_one walks every history singly, collapse sets their counts (all, returning, signed) against the
+power's multiply-adds, N (k + 1) (240 + nnz C) through order k (tests/modem/screen/test_feynman.py).
 """
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Iterable
+from typing import Iterable, Mapping, NamedTuple
 
 import numpy as np
 from numpy.typing import NDArray
@@ -95,6 +99,58 @@ def returns(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int, lifted:
     """A[N, k]: amplitude to come back to `start` after N ticks with k corners."""
     return histories(start, M, n_ticks, k_max, lifted)[:, :, INDEX[start]]
 
+
+
+def histories_one_by_one(start: Root, amplitudes: Mapping[Root, int], n_ticks: int, k_max: int
+                         ) -> list[tuple[int, int, tuple]]:
+    """Every history of n_ticks ticks with at most k_max corners, walked one by one with the lifted tick and the corners
+    c_h eps(a, h) (the same weights as tick() and corner_matrix_with(amplitudes)): (k, sign, steps), a step being (root
+    index after the tick and the corner, the tick's sign, the standing root met or None, the corner's sign or 0)."""
+    perm, eta = tick_perm(), tick_signs(DAY)
+    c = dict(amplitudes)
+    corners = [[(h, INDEX[Root(b) + h], c[h] * eps(b, h)) for h in c if inner(b, h) == -1] for b in ROOTS]
+    out: list[tuple[int, int, tuple]] = []
+
+    def go(n: int, i: int, k: int, sign: int, steps: tuple) -> None:
+        if n == n_ticks:
+            out.append((k, sign, steps))
+            return
+        j, s = int(perm[i]), sign * int(eta[i])
+        go(n + 1, j, k, s, steps + ((j, int(eta[i]), None, 0),))
+        if k < k_max:
+            for h, jj, w in corners[j]:
+                go(n + 1, jj, k + 1, s * w, steps + ((jj, int(eta[i]), h, w),))
+
+    go(0, INDEX[start], 0, 1, ())
+    return out
+
+
+def multiply_adds(n_ticks: int, k_max: int, M: NDArray[np.int64]) -> int:
+    """The matrix power's work through order k_max: on each tick and each order the signed tick (one sign a root) and
+    the corner table (its nonzero entries), n_ticks (k_max + 1) (240 + nnz(M))."""
+    return n_ticks * (k_max + 1) * (N_ROOTS + int(np.count_nonzero(M)))
+
+
+class Collapse(NamedTuple):
+    """Per order k = 0..k_max over n_ticks: every history counted once, those back at the start, their signed sum, and the
+    matrix power's multiply-adds through order k."""
+    histories: tuple[int, ...]
+    returning: tuple[int, ...]
+    signed: tuple[int, ...]
+    multiply_adds: tuple[int, ...]
+
+
+def collapse(start: Root, amplitudes: Mapping[Root, int], n_ticks: int, k_max: int) -> Collapse:
+    """What the matrix power collapses: the counts of single histories (the unsigned power, every corner at one) against
+    the signed sum and the work of the signed power (corners c_h eps(a, h))."""
+    M = corner_matrix_with(dict(amplitudes))
+    counted = histories(start, corner_matrix_with({h: 1 for h in amplitudes}, signed=False), n_ticks, k_max,
+                        lifted=False)[n_ticks]
+    signed = histories(start, M, n_ticks, k_max)[n_ticks]
+    s0 = INDEX[start]
+    ks = range(k_max + 1)
+    return Collapse(tuple(int(counted[k].sum()) for k in ks), tuple(int(counted[k, s0]) for k in ks),
+                    tuple(int(signed[k, s0]) for k in ks), tuple(multiply_adds(n_ticks, k, M) for k in ks))
 
 def theta_bits() -> NDArray[np.int64]:
     """<a, theta> for every root: the level step a line with root a takes on a tick."""

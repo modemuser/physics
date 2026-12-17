@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Write site/feynman.html: Feynman diagrams drawn from the package's own histories (physics.modem.screen.feynman).
 
+The page opens with its result: the electron's anomalous moment order by order in the coupling (two corners a loop),
+QED's published diagram counts per loop beside the package's histories, those that return, their signed sum and the
+matrix power's work, on one log axis and as a table, then the three facts (the sum over histories is a matrix power;
+the cost collapses; the signs cancel), each with its formula and its test, and what is reached and what is not.
+
 A line is an E8 root that ticks (E_a -> eta(a) E_(wa)); after a tick it may meet a standing root h with <a, h> = -1
 and become a + h, with weight c_h eps(a, h). The page explains this with its formulas, draws real histories of one
 charged lepton's root (orders 0 to 3 over an hour of ten ticks) as SVG made here from the histories the generator
@@ -39,17 +44,27 @@ from physics.machine.tick import DAY  # noqa: E402
 from physics.math.counts import HOUR
 from physics.modem.screen import feynman as F
 from physics.observer.particles import masses as MS  # noqa: E402
+from physics.observer.particles import anomalous_moment as AM  # noqa: E402
+from physics.data import published  # noqa: E402
+from physics.math import alphabet  # noqa: E402
 
 FEYNMAN_REL = "src/python/physics/modem/screen/feynman.py"
 MASSES_REL = "src/python/physics/observer/particles/masses.py"
 TESTS = (
+    ("src/python/physics/tests/modem/screen/test_feynman.py", None),
+    ("src/python/physics/tests/observer/particles/test_anomalous_moment.py", None),
     ("src/python/physics/tests/observer/particles/test_masses.py", "test_the_tick_lifted_to_the_signs"),
     ("src/python/physics/tests/observer/particles/test_masses.py", "test_electron_masses_are_the_ring_modes"),
     ("src/python/physics/tests/math/kind/test_particles.py", "test_every_corner_keeps_charge_and_colour"),
     ("src/python/physics/tests/modem/test_modem.py", None),
 )
 K_DRAW = 3          # orders drawn and walked one by one (over an hour)
-K_TABLE = 6         # orders in the count table (from the matrix power)
+K_TABLE = 6         # orders in the count table of the drawn line (from the matrix power)
+K_LEAD = 10         # orders in the lead's figure and table: tree and one to five loops, as far as QED's counts go
+QED_LOOPS = 5       # QED's published diagram counts of the electron's moment, physics.data.published
+TEST_FEYNMAN_REL = "src/python/physics/tests/modem/screen/test_feynman.py"
+TEST_ANOMALY_REL = "src/python/physics/tests/observer/particles/test_anomalous_moment.py"
+WINDOWS = (HOUR, 2 * HOUR, DAY, 2 * DAY)   # the one-loop term over these windows (test_anomalous_moment)
 
 
 # ---- the histories -------------------------------------------------------------------------------------------------
@@ -60,27 +75,8 @@ def _start() -> Root:
 
 
 def walk(start: Root, standing: list[Root], n_ticks: int, k_max: int) -> list[tuple[int, int, tuple]]:
-    """Every history of n_ticks ticks with at most k_max corners, one by one: (k, sign, steps), a step being
-    (root index after the tick and the corner, tick sign, standing root met or None, corner sign)."""
-    perm, eta = F.tick_perm(), F.tick_signs(DAY)
-    c = F.standing_amplitudes(standing, DAY, 6)
-    corners: list[list[tuple[Root, int, int]]] = []
-    for b in ROOTS:
-        corners.append([(h, INDEX[Root(b) + h], c[h] * F.eps(b, h)) for h in standing if inner(b, h) == -1])
-    out: list[tuple[int, int, tuple]] = []
-
-    def go(n: int, i: int, k: int, sign: int, steps: tuple) -> None:
-        if n == n_ticks:
-            out.append((k, sign, steps))
-            return
-        j, s = int(perm[i]), sign * int(eta[i])
-        go(n + 1, j, k, s, steps + ((j, int(eta[i]), None, 0),))
-        if k < k_max:
-            for h, jj, w in corners[j]:
-                go(n + 1, jj, k + 1, s * w, steps + ((jj, int(eta[i]), h, w),))
-
-    go(0, INDEX[start], 0, 1, ())
-    return out
+    """Every history one by one (physics.modem.screen.feynman.histories_one_by_one) with the standing amplitudes."""
+    return F.histories_one_by_one(start, F.standing_amplitudes(standing, DAY, 6), n_ticks, k_max)
 
 
 def check_against_matrix_power(hist: list, start: Root, M: np.ndarray, n_ticks: int, k_max: int) -> None:
@@ -232,6 +228,201 @@ def pick(hist: list, k: int, start: Root, n: int) -> list:
     return chosen[:n]
 
 
+# ---- the lead: the electron's moment, order by order ----------------------------------------------------------------
+
+def qed_diagrams() -> dict[int, int]:
+    """QED's vertex diagrams of the electron's moment per loop, as published (physics.data.published): {loops: count}."""
+    return {n: int(published.value(f"qed_ae_diagrams_loops_{n}")) for n in range(1, QED_LOOPS + 1)}
+
+
+def lead_numbers() -> dict:
+    """Every number the lead shows, read from the package: the electron's line with the photon's corners over a window
+    of DAY steps, orders 0..K_LEAD; QED's counts; the anomaly's coefficients."""
+    e = AM.lines()["e"][0]
+    amp = {h: 1 for h in AM.photon_roots()}
+    c = F.collapse(e, amp, DAY, K_LEAD)
+    M, perm = F.corner_matrix_with(amp), F.tick_perm()
+    first = int(np.count_nonzero(M[:, perm[INDEX[e]]]))
+    turned = sorted({int(np.count_nonzero(M[:, perm[j]])) for j in np.flatnonzero(M[:, perm[INDEX[e]]])})
+    series = AM.anomaly_by_line(AM.photon_corners(), DAY, 4, AM.theta_turn)["e"]
+    windows = [AM.anomaly_series(e, AM.photon_corners(), n, 3, AM.theta_turn)[2] for n in WINDOWS]
+    return {
+        "e": e, "collapse": c, "nnz": int(np.count_nonzero(M)), "first": first, "turned": turned,
+        "step": c.multiply_adds[0], "qed": qed_diagrams(),
+        "a2": sorted({s[2] for s in series}), "a4": [s[4] for s in series], "n_e": len(series),
+        "windows": windows,
+        "coef": AM.one_loop_modem_value(e, DAY, AM.theta_turn).real * alphabet.turn(),
+    }
+
+
+def _sup(n: int) -> str:
+    return f"<tspan baseline-shift='super' font-size='75%'>{n}</tspan>" if n != 1 else ""
+
+
+def _pow10(e: int) -> str:
+    return "1" if e == 0 else ("10" if e == 1 else f"10{_sup(e)}")
+
+
+def chart(d: dict, narrow: bool) -> str:
+    """The lead's figure: per order k, on one log axis, QED's diagrams (at k = 2 n), the line's histories, those back
+    at the start and their signed sum (even k: odd orders never return), and the matrix power's multiply-adds."""
+    c, qed = d["collapse"], d["qed"]
+    ks = list(range(K_LEAD + 1))
+    series = [  # (key, css class, marker, label, points)
+        ("qed", "s-qed", "diamond", sw("fd.s_qed"), [(2 * n, v) for n, v in qed.items()]),
+        ("hist", "s-hist", "circle", sw("fd.s_hist"), [(k, c.histories[k]) for k in ks]),
+        ("back", "s-back", "square", sw("fd.s_back"), [(k, c.returning[k]) for k in ks if k % 2 == 0]),
+        ("sum", "s-sum", "triangle", sw("fd.s_sum"), [(k, abs(c.signed[k])) for k in ks if k % 2 == 0]),
+        ("work", "s-work", "ring", sw("fd.s_work"), [(k, c.multiply_adds[k]) for k in ks]),
+    ]
+    top = max(v for _, _, _, _, pts in series for _, v in pts)
+    decades = int(np.ceil(np.log10(top)))
+    W, left, plot_w = (380, 44, 316) if narrow else (760, 60, 520)
+    font = 11 if narrow else 12
+    dec_h = 19 if narrow else 21
+    y0 = 14
+    H_plot = decades * dec_h
+    pad = 10                                         # below the lowest decade, so its label clears the k row
+    height = y0 + H_plot + pad + (44 if narrow else 48)
+    def X(k: float) -> float:
+        return left + k * plot_w / K_LEAD
+    def Y(v: float) -> float:
+        return y0 + H_plot - np.log10(v) * dec_h
+    o = [f"<svg class='fdc{' fdc-narrow' if narrow else ' fdc-wide'}' viewBox='0 0 {W} {height}' role='img' "
+         f"aria-label='{html.escape(sw('fd.fig_aria'))}' xmlns='http://www.w3.org/2000/svg' font-size='{font}'>"]
+    for e in range(0, decades + 1, 2 if narrow else 1):       # recessive grid, every decade (every second narrow)
+        o.append(f"<line class='gr' x1='{left}' x2='{X(K_LEAD)}' y1='{Y(10 ** e):.1f}' y2='{Y(10 ** e):.1f}'/>")
+        if e % 2 == 0:
+            o.append(f"<text class='ax' x='{left - 6}' y='{Y(10 ** e) + 4:.1f}' text-anchor='end'>{_pow10(e)}</text>")
+    base = y0 + H_plot + pad + 16
+    for k in ks:
+        o.append(f"<text class='ax' x='{X(k):.1f}' y='{base}' text-anchor='middle'>{k}</text>")
+        if k % 2 == 0:
+            lab = str(k // 2) if narrow else (sw("fd.ax_tree") if k == 0 else sw("fd.ax_loop", n=k // 2, plural="s" if k > 2 else ""))
+            o.append(f"<text class='ax lp' x='{X(k):.1f}' y='{base + 15}' text-anchor='middle'>{html.escape(lab)}</text>")
+    o.append(f"<text class='ax' x='{left - 6}' y='{base}' text-anchor='end'>k</text>")
+    if narrow:
+        o.append(f"<text class='ax lp' x='{left - 6}' y='{base + 15}' text-anchor='end'>{html.escape(sw('fd.ax_loops_short'))}</text>")
+    ends = []
+    for key, cls, mark, label, pts in series:
+        path = " ".join(("M" if i == 0 else "L") + f" {X(k):.1f} {Y(v):.1f}" for i, (k, v) in enumerate(pts))
+        o.append(f"<g class='sr {cls}' data-series='{key}'><path class='ln' d='{path}'/>")
+        for k, v in pts:
+            x, y = X(k), Y(v)
+            r = 3.6 if narrow else 4.2
+            if mark == "circle":
+                m = f"<circle class='mk' cx='{x:.1f}' cy='{y:.1f}' r='{r}'/>"
+            elif mark == "ring":
+                m = f"<circle class='mk hollow' cx='{x:.1f}' cy='{y:.1f}' r='{r}'/>"
+            elif mark == "square":
+                m = f"<rect class='mk' x='{x - r:.1f}' y='{y - r:.1f}' width='{2 * r}' height='{2 * r}' rx='1'/>"
+            elif mark == "triangle":
+                m = f"<path class='mk' d='M {x:.1f} {y - r * 1.2:.1f} L {x + r * 1.1:.1f} {y + r * .9:.1f} L {x - r * 1.1:.1f} {y + r * .9:.1f} Z'/>"
+            else:
+                m = f"<path class='mk' d='M {x:.1f} {y - r * 1.3:.1f} L {x + r * 1.1:.1f} {y:.1f} L {x:.1f} {y + r * 1.3:.1f} L {x - r * 1.1:.1f} {y:.1f} Z'/>"
+            o.append(f"<g class='pt' data-k='{k}' data-v='{v}'><title>{html.escape(label)}, k = {k}: {_int(v)}</title>{m}"
+                     f"<circle class='hit' cx='{x:.1f}' cy='{y:.1f}' r='9'/></g>")
+        o.append("</g>")
+        ends.append([Y(pts[-1][1]), label, X(pts[-1][0])])
+    if not narrow:                                   # direct labels at the right end, pushed apart to 15 units
+        ends.sort()
+        for i in range(1, len(ends)):
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + 15)
+        for y, label, x in ends:
+            o.append(f"<text class='dl' x='{X(K_LEAD) + 14:.1f}' y='{y + 4:.1f}'>{html.escape(label)}</text>")
+    o.append("</svg>")
+    return "".join(o)
+
+
+def legend() -> str:
+    items = [("s-qed", "diamond", "fd.s_qed"), ("s-hist", "circle", "fd.s_hist"), ("s-back", "square", "fd.s_back"),
+             ("s-sum", "triangle", "fd.s_sum"), ("s-work", "ring", "fd.s_work")]
+    shapes = {"circle": "<circle class='mk' cx='11' cy='7' r='4'/>", "ring": "<circle class='mk hollow' cx='11' cy='7' r='4'/>",
+              "square": "<rect class='mk' x='7' y='3' width='8' height='8' rx='1'/>",
+              "triangle": "<path class='mk' d='M 11 2 L 15.5 10.5 L 6.5 10.5 Z'/>",
+              "diamond": "<path class='mk' d='M 11 1.5 L 15.5 7 L 11 12.5 L 6.5 7 Z'/>"}
+    return "<ul class='fdc-legend'>" + "".join(
+        f"<li><svg class='fdc-key' viewBox='0 0 22 14' aria-hidden='true'><g class='sr {cls}'><path class='ln' d='M 1 7 L 21 7'/>{shapes[m]}</g></svg>{sw_html(key)}</li>"
+        for cls, m, key in items) + "</ul>"
+
+
+def lead_table(d: dict) -> str:
+    """The figure's numbers, one row an order; the last row says how each column grows."""
+    c, qed = d["collapse"], d["qed"]
+    rows = []
+    for k in range(K_LEAD + 1):
+        n = k // 2
+        loops = (sw_html("fd.ax_tree") if k == 0 else
+                 f"{sw_html('fd.ax_loop', n=n, plural='s' if n > 1 else '')}, \\(\\alpha{'^' + str(n) if n > 1 else ''}\\)") if k % 2 == 0 else ""
+        q = f"{qed[n]:,}" if k % 2 == 0 and n in qed else ""
+        rows.append(f"<tr data-k='{k}'><td class='num'>{k}</td><td class='nowrap'>{loops}</td><td class='num'>{q}</td>"
+                    f"<td class='num'>{c.histories[k]:,}</td><td class='num'>{c.returning[k]:,}</td>"
+                    f"<td class='num'>{_int(c.signed[k])}</td><td class='num'>{c.multiply_adds[k]:,}</td></tr>")
+    grows = (f"<tr class='grows'><th scope='row' colspan='2'>{sw_html('fd.th_grows')}</th>"
+             f"<td class='num'>\\(\\sim n!\\)</td>"
+             f"<td class='num'>\\(\\binom{{N}}{{k}}\\,{d['first']}^{{\\lceil k/2\\rceil}}{d['turned'][0]}^{{\\lfloor k/2\\rfloor}}\\)</td>"
+             f"<td></td><td></td><td class='num'>\\(O(k\\,N\\,\\mathrm{{nnz}}\\,C)\\)</td></tr>")
+    return (
+        "<div class='table-scroll'><table class='data fd-table' id='fd-lead-table'><thead><tr>"
+        f"<th class='num'>{sw_html('fd.th_order')}</th><th>{sw_html('fd.th_loops')}</th>"
+        f"<th class='num'>{sw_html('fd.th_qed')}</th><th class='num'>{sw_html('fd.th_hist')}</th>"
+        f"<th class='num'>{sw_html('fd.th_back')}</th><th class='num'>{sw_html('fd.th_sum')}</th>"
+        f"<th class='num'>{sw_html('fd.th_work')}</th>"
+        "</tr></thead><tbody>" + "".join(rows) + "</tbody><tfoot>" + grows + "</tfoot></table></div>"
+    )
+
+
+def _test(rel: str, fn: str) -> str:
+    return f"<span class='fd-test'>{sw_html('fd.test')} {_code(rel, fn, True)}</span>"
+
+
+MOMENT_TEX = r"\[ a = \tfrac{g}{2} - 1 = a_2\,\alpha + a_4\,\alpha^2 + \cdots, \qquad a_2 = %s, \qquad a_4 = %s, \ldots \;<\; 0 \]"
+
+
+def lead_section(d: dict) -> str:
+    c = d["collapse"]
+    r = {k: c.returning[k] / c.signed[k] for k in (2, 4, 6)}
+    a4 = d["a4"]
+    a2 = d["a2"][0]
+    win = ", ".join(str(n) for n in WINDOWS)
+    frac = lambda v: ("-" if v < 0 else "") + r"\tfrac{%d}{%d}" % (abs(v.numerator), v.denominator)
+    moment_tex = MOMENT_TEX % (frac(a2), frac(a4[0]))
+    return f"""
+<section id="result">
+<h2>{sw_html('fd.sec_count')}</h2>
+<p>{sw_html('fd.r_intro')}</p>
+<figure class="fdc-fig">
+{legend()}
+{chart(d, narrow=False)}
+{chart(d, narrow=True)}
+<figcaption>{sw_html('fd.fig_cap')} {sw_html('fd.fig_odd')}</figcaption>
+</figure>
+{lead_table(d)}
+<p class="fd-key">{sw_html('fd.diff_note')} {sw_html('fd.diff_note2')}</p>
+
+<ol class="fd-facts">
+<li><p><strong>{sw_html('fd.f1_head')}</strong> {sw_html('fd.f1')}</p>
+\\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]
+<p>{_test(TEST_FEYNMAN_REL, 'test_feynmans_sum_over_histories_is_the_matrix_power')}</p></li>
+<li><p><strong>{sw_html('fd.f2_head')}</strong> {sw_html('fd.f2')}</p>
+\\[ H_k(N) = \\binom{{N}}{{k}}\\, {d['first']}^{{\\lceil k/2 \\rceil}}\\, {d['turned'][0]}^{{\\lfloor k/2 \\rfloor}}, \\qquad W_k = N\\,(k+1)\\,\\big({len(ROOTS)} + \\operatorname{{nnz}} C\\big) = {d['step']:,}\\,(k+1) \\]
+<p>{_test(TEST_FEYNMAN_REL, 'test_the_electrons_histories_are_a_binomial_times_its_corners')} {_test(TEST_FEYNMAN_REL, 'test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor')}</p></li>
+<li><p><strong>{sw_html('fd.f3_head')}</strong> {sw_html('fd.f3', r2=f'{r[2]:,.0f}', r4=f'{r[4]:,.0f}', r6=f'{r[6]:,.0f}')} {sw_html('fd.f3_odd')}</p>
+\\[ \\frac{{A_2}}{{H^{{\\circ}}_2}} = \\frac{{{c.signed[2]:,}}}{{{c.returning[2]:,}}}, \\qquad \\frac{{A_4}}{{H^{{\\circ}}_4}} = \\frac{{{c.signed[4]:,}}}{{{c.returning[4]:,}}}, \\qquad \\frac{{A_6}}{{H^{{\\circ}}_6}} = \\frac{{{c.signed[6]:,}}}{{{c.returning[6]:,}}} \\]
+<p>{_test(TEST_FEYNMAN_REL, 'test_the_signs_cancel')}</p></li>
+</ol>
+
+<h3 id="reached">{sw_html('fd.sec_reach')}</h3>
+<p>{sw_html('fd.reach', a2=f'{a2.numerator}/{a2.denominator}', n_e=d['n_e'])} {_test(TEST_ANOMALY_REL, 'test_one_loop_with_thetas_turn_is_the_same_for_every_family')} {_test(TEST_ANOMALY_REL, 'test_against_petermann_the_sign_holds')}</p>
+{moment_tex}
+<p>{sw_html('fd.notreach', coef=f"{d['coef']:.4f}")} {_test(TEST_ANOMALY_REL, 'test_target_the_one_loop_coefficient_is_schwingers')} {_test(TEST_ANOMALY_REL, 'test_target_the_two_loop_coefficient_is_petermanns')}</p>
+\\[ a_2^{{\\text{{read-out}}}} = \\frac{{{d['coef']:.4f}}}{{2\\pi}}, \\qquad a_2^{{\\text{{Schwinger}}}} = \\frac{{1}}{{2\\pi}} \\]
+<p class="fd-key">{sw_html('fd.book_ref')} <a href="{book_href('magnetic-moment')}">{sw_html('fd.book_link_moment')}</a>.</p>
+<p class="fd-key">{sw_html('fd.window', n=DAY, windows=win)} {_test(TEST_ANOMALY_REL, 'test_odd_orders_vanish_and_one_loop_does_not_depend_on_the_window')} {_test(TEST_ANOMALY_REL, 'test_two_loops')}</p>
+</section>
+"""
+
+
 # ---- the page ------------------------------------------------------------------------------------------------------
 
 def _line_of(rel: str, needle: str) -> int:
@@ -254,6 +445,7 @@ def _code(rel: str, symbol: str | None = None, short: bool = False) -> str:
 
 def build(site_dir: str) -> str:
     t0 = time.time()
+    lead = lead_numbers()
     start = _start()
     H = MS.standing_higgs()
     c = F.standing_amplitudes(H, DAY, 6)
@@ -323,6 +515,7 @@ def build(site_dir: str) -> str:
   <p class="lead">{sw_html('fd.lead')}</p>
   <p class="meta-line">{sw_html('fd.meta')} ({_code(FEYNMAN_REL)})</p>
 </header>
+{lead_section(lead)}
 
 <section id="rules">
 <h2>{sw_html('fd.sec_rules')}</h2>
@@ -332,7 +525,6 @@ def build(site_dir: str) -> str:
 \\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(w a_{{n-1}}, h) . \\]
 <p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_code(MASSES_REL, 'standing_higgs')}</p>
 <p>{sw_html('fd.rule_sum')} {_code(FEYNMAN_REL, 'histories')}</p>
-\\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]
 <p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="{book_href('the-road-to-the-phase')}">{sw_html('fd.book_link')}</a>.</p>
 </section>
 
@@ -346,10 +538,7 @@ def build(site_dir: str) -> str:
 </ul>
 <p>{sw_html('fd.cancel_note', n_back=len(back2), n_plus=back2_plus, n_minus=len(back2) - back2_plus)}</p>
 {''.join(figs)}
-</section>
-
-<section id="count">
-<h2>{sw_html('fd.sec_count')}</h2>
+<h3 id="count">{sw_html('fd.sec_drawn_count')}</h3>
 <p>{sw_html('fd.count_intro', nnz=nnz)}</p>
 {table}
 <p class="fd-key">{sw_html('fd.walk_check', k_draw=K_DRAW, n_walked=f'{len(hist):,}', elapsed=f'{elapsed:.1f}')}</p>

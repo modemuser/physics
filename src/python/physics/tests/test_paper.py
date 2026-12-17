@@ -441,7 +441,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The strong force and collisions": ("collision_labels", "collision_targets", "est_particles",
                                          "particle_bounds"),
     "Quantum mechanics on the walk": ("est_quantum", "foundation_bounds"),
-    "Electromagnetism and light": ("est_electromagnetism",),
+    "Electromagnetism and light": ("est_electromagnetism", "interaction"),
     "Phases and the clock": ("phase_reach",),
     "Units: the tick, the bit and the mass scale": ("tick_and_bit", "tree", "mass_scale", "one_seesaw", "twos"),
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds", "size_two", "bit_readings",

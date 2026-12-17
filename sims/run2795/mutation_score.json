@@ -1,0 +1,837 @@
+{
+ "version": 1,
+ "elapsed_seconds": 0.552,
+ "overall": {
+  "total_settings": 87,
+  "killed_settings": 68,
+  "setting_kill_rate": 0.7816,
+  "total_alts": 176,
+  "killed_alts": 134,
+  "moved_alts": 147,
+  "mutation_score": 0.7614,
+  "weak_or_strong_score": 0.8352
+ },
+ "per_side": {
+  "application": {
+   "total_settings": 27,
+   "killed_settings": 20,
+   "total_alts": 45,
+   "killed_alts": 37,
+   "moved_alts": 38,
+   "mutation_score": 0.8222,
+   "weak_or_strong_score": 0.8444
+  },
+  "dictionary": {
+   "total_settings": 22,
+   "killed_settings": 20,
+   "total_alts": 53,
+   "killed_alts": 46,
+   "moved_alts": 50,
+   "mutation_score": 0.8679,
+   "weak_or_strong_score": 0.9434
+  },
+  "machine": {
+   "total_settings": 2,
+   "killed_settings": 2,
+   "total_alts": 4,
+   "killed_alts": 4,
+   "moved_alts": 4,
+   "mutation_score": 1.0,
+   "weak_or_strong_score": 1.0
+  },
+  "math": {
+   "total_settings": 2,
+   "killed_settings": 2,
+   "total_alts": 6,
+   "killed_alts": 2,
+   "moved_alts": 6,
+   "mutation_score": 0.3333,
+   "weak_or_strong_score": 1.0
+  },
+  "modem": {
+   "total_settings": 28,
+   "killed_settings": 21,
+   "total_alts": 58,
+   "killed_alts": 42,
+   "moved_alts": 46,
+   "mutation_score": 0.7241,
+   "weak_or_strong_score": 0.7931
+  },
+  "observer": {
+   "total_settings": 1,
+   "killed_settings": 0,
+   "total_alts": 2,
+   "killed_alts": 0,
+   "moved_alts": 0,
+   "mutation_score": 0.0,
+   "weak_or_strong_score": 0.0
+  },
+  "space-time": {
+   "total_settings": 5,
+   "killed_settings": 3,
+   "total_alts": 8,
+   "killed_alts": 3,
+   "moved_alts": 3,
+   "mutation_score": 0.375,
+   "weak_or_strong_score": 0.375
+  }
+ },
+ "corrected_including_crash_kills": {
+  "overall": {
+   "total_settings": 87,
+   "killed_settings": 70,
+   "setting_kill_rate": 0.8046,
+   "total_alts": 176,
+   "killed_alts": 137,
+   "moved_alts": 149,
+   "mutation_score": 0.7784,
+   "weak_or_strong_score": 0.8466
+  },
+  "per_side": {
+   "application": {
+    "total_settings": 27,
+    "killed_settings": 22,
+    "total_alts": 45,
+    "killed_alts": 39,
+    "moved_alts": 40,
+    "mutation_score": 0.8667,
+    "weak_or_strong_score": 0.8889
+   },
+   "dictionary": {
+    "total_settings": 22,
+    "killed_settings": 20,
+    "total_alts": 53,
+    "killed_alts": 46,
+    "moved_alts": 50,
+    "mutation_score": 0.8679,
+    "weak_or_strong_score": 0.9434
+   },
+   "machine": {
+    "total_settings": 2,
+    "killed_settings": 2,
+    "total_alts": 4,
+    "killed_alts": 4,
+    "moved_alts": 4,
+    "mutation_score": 1.0,
+    "weak_or_strong_score": 1.0
+   },
+   "math": {
+    "total_settings": 2,
+    "killed_settings": 2,
+    "total_alts": 6,
+    "killed_alts": 3,
+    "moved_alts": 6,
+    "mutation_score": 0.5,
+    "weak_or_strong_score": 1.0
+   },
+   "modem": {
+    "total_settings": 28,
+    "killed_settings": 21,
+    "total_alts": 58,
+    "killed_alts": 42,
+    "moved_alts": 46,
+    "mutation_score": 0.7241,
+    "weak_or_strong_score": 0.7931
+   },
+   "observer": {
+    "total_settings": 1,
+    "killed_settings": 0,
+    "total_alts": 2,
+    "killed_alts": 0,
+    "moved_alts": 0,
+    "mutation_score": 0.0,
+    "weak_or_strong_score": 0.0
+   },
+   "space-time": {
+    "total_settings": 5,
+    "killed_settings": 3,
+    "total_alts": 8,
+    "killed_alts": 3,
+    "moved_alts": 3,
+    "mutation_score": 0.375,
+    "weak_or_strong_score": 0.375
+   }
+  }
+ },
+ "n_surviving_alts": 42,
+ "surviving_alts": [
+  {
+   "setting": "link_order",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "t mod 4",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "link_order",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "shifted",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "net_levels_k",
+   "kind": "numerics",
+   "side": "dictionary",
+   "alt": "12",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "chronons_meeting",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "fuse",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "chronons_meeting",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "reflect",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "chronons_meeting",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "recoil",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "meeting_by_demodulation",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "energy kept",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "meeting_by_demodulation",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "any count",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "meeting_weights",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "day overlap",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "meeting_weights",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "carrier kept",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "meeting_weights",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "wave",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "coupling_per_light",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "off",
+   "n_deltas": 3,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "ring_place_set_aside",
+   "kind": "interpretation",
+   "side": "math",
+   "alt": "2",
+   "n_deltas": 4,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "ring_place_set_aside",
+   "kind": "interpretation",
+   "side": "math",
+   "alt": "3",
+   "n_deltas": 4,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "ring_place_set_aside",
+   "kind": "interpretation",
+   "side": "math",
+   "alt": "4",
+   "n_deltas": 3,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "modem_placement",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "zero",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "modem_placement",
+   "kind": "put in",
+   "side": "modem",
+   "alt": "link_0",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "lens_plane",
+   "kind": "put in",
+   "side": "observer",
+   "alt": "E8 Coxeter plane",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "lens_plane",
+   "kind": "put in",
+   "side": "observer",
+   "alt": "first two links",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "cut_and_project_window",
+   "kind": "numerics",
+   "side": "modem",
+   "alt": "0.5",
+   "n_deltas": 6,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "cut_and_project_radius",
+   "kind": "numerics",
+   "side": "modem",
+   "alt": "4.0",
+   "n_deltas": 3,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "cut_and_project_radius",
+   "kind": "numerics",
+   "side": "modem",
+   "alt": "8.0",
+   "n_deltas": 3,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "scoreboard_close",
+   "kind": "interpretation",
+   "side": "dictionary",
+   "alt": "0.0001",
+   "n_deltas": 1,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "scoreboard_close",
+   "kind": "interpretation",
+   "side": "dictionary",
+   "alt": "0.01",
+   "n_deltas": 1,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "alpha_one_loop_budget",
+   "kind": "numerics",
+   "side": "math",
+   "alt": "0.05",
+   "n_deltas": 1,
+   "crash_modules": [
+    "physics.tests.math.kind.test_goldstones"
+   ],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "moving_source_reading",
+   "kind": "ansatz",
+   "side": "space-time",
+   "alt": "doppler links",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "electron_screen",
+   "kind": "interpretation",
+   "side": "application",
+   "alt": "{'kind': 'ebar', 'chi_sign': 1, 'm': (0, 0, 0, 0), 'axis': 'lepton', 'causal': 'time-like', 'norm': -6, 'charge': -1}",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "neutrino_screen",
+   "kind": "interpretation",
+   "side": "application",
+   "alt": "{'kind': 'nu^c/singlet', 'm': (1, 0, 0, 0), 'phase_only': False, 'charge': 0}",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "photon_screen",
+   "kind": "interpretation",
+   "side": "application",
+   "alt": "{'causal': 'time-like', 'single_null_link': False, 'charge': 0}",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "entropic_constraint",
+   "kind": "interpretation",
+   "side": "application",
+   "alt": "phase_only_K",
+   "n_deltas": 7,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "ecg_basis",
+   "kind": "numerics",
+   "side": "application",
+   "alt": "{'size': {1: 12, 2: 24, 3: 48}, 'trials': 8, 'widths': (0.005, 30.0), 'pair_widths': (0.1, 30.0), 'pair_share': 0.5, 'walk': 0.3, 'independence': 1e-07, 'seed': 2738, 'sweeps': 1}",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "fk_dtau",
+   "kind": "numerics",
+   "side": "dictionary",
+   "alt": "0.125",
+   "n_deltas": 8,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "fk_box_L",
+   "kind": "numerics",
+   "side": "dictionary",
+   "alt": "24",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "fk_box_L",
+   "kind": "numerics",
+   "side": "dictionary",
+   "alt": "32",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "thread_krylov",
+   "kind": "numerics",
+   "side": "dictionary",
+   "alt": "20",
+   "n_deltas": 9,
+   "crash_modules": [],
+   "setting_is_load_bearing": true
+  },
+  {
+   "setting": "fk_sign_source",
+   "kind": "interpretation",
+   "side": "application",
+   "alt": "u2_tick_flip",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "place_order",
+   "kind": "numerics",
+   "side": "application",
+   "alt": "reverse coordinate order",
+   "n_deltas": 0,
+   "crash_modules": [
+    "physics.tests.observer.quantum.test_fermions"
+   ],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "observer_directions_continuous",
+   "kind": "ansatz",
+   "side": "application",
+   "alt": "lattice lines only",
+   "n_deltas": 0,
+   "crash_modules": [
+    "physics.tests.observer.quantum.test_born"
+   ],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "echo_surface_links",
+   "kind": "put in",
+   "side": "space-time",
+   "alt": "0",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "echo_surface_links",
+   "kind": "put in",
+   "side": "space-time",
+   "alt": "2",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "echo_surface_links",
+   "kind": "put in",
+   "side": "space-time",
+   "alt": "3",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  },
+  {
+   "setting": "echo_reflectivity",
+   "kind": "interpretation",
+   "side": "space-time",
+   "alt": "full",
+   "n_deltas": 0,
+   "crash_modules": [],
+   "setting_is_load_bearing": false
+  }
+ ],
+ "slack_verdicts": [
+  {
+   "setting": "chronons_meeting",
+   "side": "modem",
+   "verdict": "unwired_label",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 3,
+   "caller_modules": [],
+   "ast_config_modules": [],
+   "affected_modules": [
+    "physics.modem.screen.chronons"
+   ],
+   "reason": "0 config.get calls in library code (Chronons takes meeting='annihilate' parameter); only checked as a ledger entry in test_light_lead",
+   "one_line": "`chronons_meeting` [unwired_label] (phys_tests=1, all_tests=3): 0 config.get calls in library code (Chronons takes meeting='annihilate' parameter); only checked as a ledger entry in test_light_lead"
+  },
+  {
+   "setting": "meeting_by_demodulation",
+   "side": "modem",
+   "verdict": "read_shadowed",
+   "traced_physics_tests_count": 16,
+   "traced_tests_count": 18,
+   "caller_modules": [
+    "physics.modem.demodulation.meeting"
+   ],
+   "ast_config_modules": [
+    "physics.modem.demodulation.meeting"
+   ],
+   "affected_modules": [
+    "physics.modem.demodulation.meeting"
+   ],
+   "reason": "read by 16 physics tests, all of which explicitly use config.override(meeting_by_demodulation=...), shadowing PHYSICS_SET",
+   "one_line": "`meeting_by_demodulation` [read_shadowed] (phys_tests=16, all_tests=18): read by 16 physics tests, all of which explicitly use config.override(meeting_by_demodulation=...), shadowing PHYSICS_SET"
+  },
+  {
+   "setting": "meeting_weights",
+   "side": "modem",
+   "verdict": "read_shadowed",
+   "traced_physics_tests_count": 5,
+   "traced_tests_count": 7,
+   "caller_modules": [
+    "physics.modem.demodulation.meeting"
+   ],
+   "ast_config_modules": [
+    "physics.modem.demodulation.meeting"
+   ],
+   "affected_modules": [
+    "physics.modem.demodulation.meeting"
+   ],
+   "reason": "read by 5 physics tests, all using explicit config.override(meeting_weights=...) or marked @expected_failure",
+   "one_line": "`meeting_weights` [read_shadowed] (phys_tests=5, all_tests=7): read by 5 physics tests, all using explicit config.override(meeting_weights=...) or marked @expected_failure"
+  },
+  {
+   "setting": "link_order",
+   "side": "modem",
+   "verdict": "unwired_label",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 3,
+   "caller_modules": [],
+   "ast_config_modules": [],
+   "affected_modules": [
+    "physics.modem.stack.links"
+   ],
+   "reason": "0 config.get calls in library code; only checked as a ledger entry in test_light_lead",
+   "one_line": "`link_order` [unwired_label] (phys_tests=1, all_tests=3): 0 config.get calls in library code; only checked as a ledger entry in test_light_lead"
+  },
+  {
+   "setting": "modem_placement",
+   "side": "modem",
+   "verdict": "unwired_label",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 3,
+   "caller_modules": [],
+   "ast_config_modules": [],
+   "affected_modules": [
+    "physics.modem.modem"
+   ],
+   "reason": "0 config.get calls in library code; only checked as a ledger entry in test_light_lead and test_universe",
+   "one_line": "`modem_placement` [unwired_label] (phys_tests=1, all_tests=3): 0 config.get calls in library code; only checked as a ledger entry in test_light_lead and test_universe"
+  },
+  {
+   "setting": "lens_plane",
+   "side": "observer",
+   "verdict": "unwired_label",
+   "traced_physics_tests_count": 0,
+   "traced_tests_count": 2,
+   "caller_modules": [],
+   "ast_config_modules": [],
+   "affected_modules": [],
+   "reason": "0 config.get calls in library code and 0 physics tests; documentation/put-in manifest label only",
+   "one_line": "`lens_plane` [unwired_label] (phys_tests=0, all_tests=2): 0 config.get calls in library code and 0 physics tests; documentation/put-in manifest label only"
+  },
+  {
+   "setting": "electron_screen",
+   "side": "application",
+   "verdict": "read_equivalent_label",
+   "traced_physics_tests_count": 6,
+   "traced_tests_count": 6,
+   "caller_modules": [
+    "physics.observer.matter.thermo.information"
+   ],
+   "ast_config_modules": [
+    "physics.observer.matter.thermo.information"
+   ],
+   "affected_modules": [
+    "physics.observer.matter.thermo.information"
+   ],
+   "reason": "read by 6 physics tests via information.particle_phases; copied into metadata 'config' dict without altering computed outputs",
+   "one_line": "`electron_screen` [read_equivalent_label] (phys_tests=6, all_tests=6): read by 6 physics tests via information.particle_phases; copied into metadata 'config' dict without altering computed outputs"
+  },
+  {
+   "setting": "neutrino_screen",
+   "side": "application",
+   "verdict": "read_equivalent_label",
+   "traced_physics_tests_count": 6,
+   "traced_tests_count": 6,
+   "caller_modules": [
+    "physics.observer.matter.thermo.information",
+    "physics.observer.particles.neutrino_table"
+   ],
+   "ast_config_modules": [
+    "physics.observer.matter.thermo.information",
+    "physics.observer.particles.neutrino_table"
+   ],
+   "affected_modules": [
+    "physics.observer.matter.thermo.information",
+    "physics.observer.particles.neutrino_table"
+   ],
+   "reason": "read by 6 physics tests; copied into metadata 'config' dict without altering computed outputs",
+   "one_line": "`neutrino_screen` [read_equivalent_label] (phys_tests=6, all_tests=6): read by 6 physics tests; copied into metadata 'config' dict without altering computed outputs"
+  },
+  {
+   "setting": "photon_screen",
+   "side": "application",
+   "verdict": "read_equivalent_label",
+   "traced_physics_tests_count": 7,
+   "traced_tests_count": 7,
+   "caller_modules": [
+    "physics.observer.matter.thermo.information"
+   ],
+   "ast_config_modules": [
+    "physics.observer.matter.thermo.information"
+   ],
+   "affected_modules": [
+    "physics.observer.matter.thermo.information"
+   ],
+   "reason": "read by 7 physics tests; copied into metadata 'config' dict without altering computed outputs",
+   "one_line": "`photon_screen` [read_equivalent_label] (phys_tests=7, all_tests=7): read by 7 physics tests; copied into metadata 'config' dict without altering computed outputs"
+  },
+  {
+   "setting": "ecg_basis",
+   "side": "application",
+   "verdict": "untested",
+   "traced_physics_tests_count": 0,
+   "traced_tests_count": 0,
+   "caller_modules": [],
+   "ast_config_modules": [
+    "physics.observer.atoms.correlated"
+   ],
+   "affected_modules": [
+    "physics.observer.atoms.correlated"
+   ],
+   "reason": "0 traced tests call correlated.py; changing ecg_basis alters correlated.ground(2, 2) (-2.90372 -> -2.90070)",
+   "one_line": "`ecg_basis` [untested] (phys_tests=0, all_tests=0): 0 traced tests call correlated.py; changing ecg_basis alters correlated.ground(2, 2) (-2.90372 -> -2.90070)"
+  },
+  {
+   "setting": "fk_box_L",
+   "side": "dictionary",
+   "verdict": "read_shadowed",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 2,
+   "caller_modules": [
+    "physics.observer.atoms.walkers.feynman_kac",
+    "physics.observer.dictionary"
+   ],
+   "ast_config_modules": [
+    "physics.observer.atoms.walkers.feynman_kac"
+   ],
+   "affected_modules": [
+    "physics.observer.atoms.walkers.feynman_kac",
+    "physics.observer.dictionary"
+   ],
+   "reason": "read in 1 physics test via config.override(fk_box_L=32) or explicit L=..., shadowing PHYSICS_SET",
+   "one_line": "`fk_box_L` [read_shadowed] (phys_tests=1, all_tests=2): read in 1 physics test via config.override(fk_box_L=32) or explicit L=..., shadowing PHYSICS_SET"
+  },
+  {
+   "setting": "fk_sign_source",
+   "side": "application",
+   "verdict": "read_equivalent_label",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 1,
+   "caller_modules": [
+    "physics.observer.atoms.walkers.feynman_kac"
+   ],
+   "ast_config_modules": [
+    "physics.observer.atoms.walkers.feynman_kac"
+   ],
+   "affected_modules": [
+    "physics.observer.atoms.walkers.feynman_kac"
+   ],
+   "reason": "read by 1 physics test; stored only as metadata string 'config_sign_source'",
+   "one_line": "`fk_sign_source` [read_equivalent_label] (phys_tests=1, all_tests=1): read by 1 physics test; stored only as metadata string 'config_sign_source'"
+  },
+  {
+   "setting": "place_order",
+   "side": "application",
+   "verdict": "false_slack_killed_by_crash",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 3,
+   "caller_modules": [
+    "physics.observer.quantum.fermions"
+   ],
+   "ast_config_modules": [
+    "physics.observer.quantum.fermions"
+   ],
+   "affected_modules": [
+    "physics.observer.quantum.fermions"
+   ],
+   "reason": "actually crashes test_fermions with ValueError under PHYSICS_SET; recorded in other_marks (ok -> None) instead of red by fuzz_ledger.py",
+   "one_line": "`place_order` [false_slack_killed_by_crash] (phys_tests=1, all_tests=3): actually crashes test_fermions with ValueError under PHYSICS_SET; recorded in other_marks (ok -> None) instead of red by fuzz_ledger.py"
+  },
+  {
+   "setting": "observer_directions_continuous",
+   "side": "application",
+   "verdict": "false_slack_killed_by_crash",
+   "traced_physics_tests_count": 1,
+   "traced_tests_count": 2,
+   "caller_modules": [
+    "physics.observer.quantum.born"
+   ],
+   "ast_config_modules": [],
+   "affected_modules": [
+    "physics.observer.quantum.born"
+   ],
+   "reason": "actually crashes test_born with ValueError under PHYSICS_SET; recorded in other_marks (ok -> None) instead of red by fuzz_ledger.py",
+   "one_line": "`observer_directions_continuous` [false_slack_killed_by_crash] (phys_tests=1, all_tests=2): actually crashes test_born with ValueError under PHYSICS_SET; recorded in other_marks (ok -> None) instead of red by fuzz_ledger.py"
+  },
+  {
+   "setting": "echo_surface_links",
+   "side": "space-time",
+   "verdict": "untested",
+   "traced_physics_tests_count": 0,
+   "traced_tests_count": 3,
+   "caller_modules": [
+    "physics.observer.dictionary"
+   ],
+   "ast_config_modules": [
+    "physics.observer.spacetime.echoes",
+    "physics.observer.spacetime.spinning"
+   ],
+   "affected_modules": [
+    "physics.observer.dictionary",
+    "physics.observer.spacetime.echoes",
+    "physics.observer.spacetime.spinning"
+   ],
+   "reason": "0 traced physics tests call echo_delay_seconds/delay under an active surface; changing it shifts delay (0.2513s -> inf)",
+   "one_line": "`echo_surface_links` [untested] (phys_tests=0, all_tests=3): 0 traced physics tests call echo_delay_seconds/delay under an active surface; changing it shifts delay (0.2513s -> inf)"
+  },
+  {
+   "setting": "echo_reflectivity",
+   "side": "space-time",
+   "verdict": "untested",
+   "traced_physics_tests_count": 0,
+   "traced_tests_count": 1,
+   "caller_modules": [],
+   "ast_config_modules": [
+    "physics.observer.spacetime.echoes"
+   ],
+   "affected_modules": [
+    "physics.observer.spacetime.echoes"
+   ],
+   "reason": "0 traced physics tests call echoes.reflectivity(); changing it alters reflectivity(0.5, 1.0) (0.00187 -> 1.0)",
+   "one_line": "`echo_reflectivity` [untested] (phys_tests=0, all_tests=1): 0 traced physics tests call echoes.reflectivity(); changing it alters reflectivity(0.5, 1.0) (0.00187 -> 1.0)"
+  }
+ ],
+ "within_bounds_labels": [
+  {
+   "setting": "coupling_per_light",
+   "side": "modem",
+   "traced_physics_tests_count": 3,
+   "max_abs_delta": 174.847
+  },
+  {
+   "setting": "cut_and_project_radius",
+   "side": "modem",
+   "traced_physics_tests_count": 1,
+   "max_abs_delta": 2.988
+  },
+  {
+   "setting": "scoreboard_close",
+   "side": "dictionary",
+   "traced_physics_tests_count": 18,
+   "max_abs_delta": 9.0
+  }
+ ]
+}

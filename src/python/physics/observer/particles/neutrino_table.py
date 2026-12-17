@@ -33,20 +33,22 @@ koide_table, and needs its line in physics.sides.SIDES.
 """
 from __future__ import annotations
 
+import itertools
 import math
 from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
-from typing import Sequence
+from typing import Any, Sequence
 
 import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics.math import alphabet
+from physics.math import alphabet, counts
 from physics import config
 from physics.math import kind as P
 from physics.cache import freeze
+from physics.observer.particles import composites as C
 from physics.observer.particles import hand_pairing as HP
 from physics.observer.particles import koide_table as K
 from physics.observer.particles import masses as Ms
@@ -327,3 +329,364 @@ def ring_mode_zero_masses() -> NDArray[np.float64]:
     rows, cols = dirac_table()
     D = Ms.day(Ms.standing_higgs_corners()).real
     return np.sort([m.m for m in Ms.masses_by_mode(D, rows, cols) if m.k_left == 0 and m.k_right == 0 and m.m > HP.ENTRY_TOL])
+
+
+# ---- Route A: seesaw at the ring scale (CRY-NEW-547, u/v = YEAR) -------------------------------------------------------
+
+def ring_scale_scales() -> dict[str, Any]:
+    """GeV scales of the ring condensate at u/v = YEAR (CRY-NEW-547) and the required M_R for m_D ~ v."""
+    from physics.modem.translation import condensate, unification
+    from physics.observer import dictionary as D
+    from physics.observer.particles import mass_law_guesses as G
+
+    u_over_v = counts.YEAR
+    v_gev = G.vev()
+    z_gev = PM.mass("S044").value / PM.TO_MEV["GeV"]
+    u_gev = u_over_v * v_gev
+    neutral_h = [r for r in D.higgs_roots() if D.reading(r).charge == 0][0]
+    plane = condensate.carrier_space(1) + condensate.carrier_space(2)
+    (mz2_unit,) = [m for m, _ in condensate.neutral_masses({neutral_h: Fraction(1)}, plane, plane) if m]
+    ring_ms = condensate.ring_masses(condensate.ring_condensate())
+    light_over_z = math.sqrt(float(u_over_v ** 2) * min(ring_ms) / float(mz2_unit))
+    heavy_over_z = math.sqrt(float(u_over_v ** 2) * max(ring_ms) / float(mz2_unit))
+
+    dm32 = abs(PM.pmns("normal")["dm2_32"].value)
+    m_atm_gev = math.sqrt(dm32) * PM.TO_MEV["eV"] / PM.TO_MEV["GeV"]
+    ev_per_gev = PM.TO_MEV["GeV"] * PM.TO_MEV["MeV"] / PM.TO_MEV["eV"]
+    meetings_gev = {
+        f"meeting_{i}{j}": unification.mass_at(unification.meeting(i, j), z_gev)
+        for i, j in ((1, 2), (1, 3), (2, 3))
+    }
+    return {
+        "u_over_v": u_over_v,
+        "v_GeV": v_gev,
+        "z_GeV": z_gev,
+        "u_GeV": u_gev,
+        "lightest_boson_over_z": light_over_z,
+        "heaviest_boson_over_z": heavy_over_z,
+        "lightest_boson_GeV": light_over_z * z_gev,
+        "heaviest_boson_GeV": heavy_over_z * z_gev,
+        "m_atm_eV": m_atm_gev * ev_per_gev,
+        "required_mr_for_v_GeV": v_gev ** 2 / m_atm_gev,
+        **meetings_gev,
+    }
+
+
+def scalar_seesaw_eV(m_d_ev: float, m_r_gev: float) -> float:
+    """Type-I scalar seesaw m_nu = m_D^2 / M_R in eV, given m_D in eV and M_R in GeV."""
+    ev_per_gev = PM.TO_MEV["GeV"] * PM.TO_MEV["MeV"] / PM.TO_MEV["eV"]
+    return (m_d_ev ** 2) / (m_r_gev * ev_per_gev)
+
+
+def route_a_scalar_seesaw() -> dict[str, Any]:
+    """Scalar seesaw m_nu = m_D^2 / M_R at the ring scale u = YEAR * v (and lightest ring boson ~70.5 m_Z) across
+    three Dirac-scale candidates: ring|L0 best uniform form, charged leptons, and weak VEV v."""
+    from physics.observer.particles import mass_law_guesses as G
+
+    scales = ring_scale_scales()
+    ev_per_mev = PM.TO_MEV["MeV"] / PM.TO_MEV["eV"]
+    ev_per_gev = PM.TO_MEV["GeV"] * ev_per_mev
+    dirac_best = list(G.neutrino_prediction()["dirac_masses_eV"])
+    leptons_ev = [PM.mass(pid).value * ev_per_mev for pid in QA.TRIPLES["leptons"]]
+    weak_ev = [scales["v_GeV"] * ev_per_gev]
+    mr_u = scales["u_GeV"]
+    mr_zprime = scales["lightest_boson_GeV"]
+
+    def _eval(ms_ev: list[float]) -> dict[str, Any]:
+        at_u = [scalar_seesaw_eV(m, mr_u) for m in ms_ev]
+        at_zp = [scalar_seesaw_eV(m, mr_zprime) for m in ms_ev]
+        return {
+            "m_D_eV": ms_ev,
+            "masses_eV": at_u,
+            "sum_eV": sum(at_u),
+            "masses_at_zprime_eV": at_zp,
+            "sum_at_zprime_eV": sum(at_zp),
+        }
+
+    m_d_for_atm_eV = math.sqrt(scales["m_atm_eV"] * mr_u * ev_per_gev)
+    return {
+        "M_R_u_GeV": mr_u,
+        "M_R_zprime_GeV": mr_zprime,
+        "dirac_best_form": _eval(dirac_best),
+        "charged_leptons": _eval(leptons_ev),
+        "weak_vev": _eval(weak_ev),
+        "m_D_needed_for_atm_at_u_eV": m_d_for_atm_eV,
+    }
+
+
+def type_one_seesaw_matrix(
+    families: Sequence[int] = (1, 2, 3),
+    orbits: Sequence[int] = (0,),
+    use_hand_rule: bool = True,
+) -> tuple[NDArray[np.float64], int]:
+    """(m_nu, rank(M_R)): light neutral Type-I seesaw matrix A - B M_R^+ C on the chosen family triple's L(0)
+    (leaving place k0 = 0 out) with the given ring orbits summed in M_R. When use_hand_rule is True (masses.split),
+    L(0)|L(0) is a hop and A vanishes identically."""
+    from physics.observer.particles import mixing as X
+
+    ring = [p for p in P.all_particles() if p.name == "ring"]
+    nus = [X.neutrino_doublet_root(j) for j in families]
+    DH, DR_all = _standing_days()
+    if use_hand_rule:
+        all_fields = [*[p for p, _ in nus], *ring]
+        mass_DH, _ = Ms.split(DH, all_fields)
+        n_nu = len(nus)
+        sg = np.array([s for _, s in nus], dtype=float)
+        A = np.zeros((n_nu, n_nu), dtype=float)
+        B = sg[:, None] * mass_DH[:n_nu, n_nu:].real
+        C_mat = mass_DH[n_nu:, :n_nu].real * sg[None, :]
+    else:
+        A = np.array([[DH[Ms.INDEX[b.root], Ms.INDEX[a.root]] * s * t for a, s in nus] for b, t in nus], dtype=float)
+        B = np.array([[DH[Ms.INDEX[b.root], Ms.INDEX[r.root]] * t for r in ring] for b, t in nus], dtype=float)
+        C_mat = np.array([[DH[Ms.INDEX[r.root], Ms.INDEX[a.root]] * s for a, s in nus] for r in ring], dtype=float)
+    DR = sum((DR_all[o] for o in orbits), np.zeros_like(DH))
+    MR = Ms.block(DR, ring, ring).real
+    rank_mr = int(np.linalg.matrix_rank(MR, tol=1e-9))
+    return A - B @ np.linalg.pinv(MR) @ C_mat, rank_mr
+
+
+def _ratios_from_masses(m: Sequence[float]) -> tuple[str, float, float] | None:
+    """(ordering, dm2_21/|dm2_32|, dm2_21/(m3^2 - m1^2)) for three ascending non-degenerate masses, or None."""
+    q = np.sort(np.asarray(m, dtype=float)) ** 2
+    lo, hi = float(q[1] - q[0]), float(q[2] - q[1])
+    span = float(q[2] - q[0])
+    if span <= 1e-12:
+        return None
+    if lo < hi:
+        return ("normal", lo / hi if hi > 1e-12 else math.inf, lo / span)
+    return ("inverted", hi / (lo + hi), hi / span)
+
+
+def route_a_matrix_scan() -> dict[str, Any]:
+    """Exhaustive scan of Type-I seesaw -M_D^T M_R^{-1} M_D over all 4 triples of {1, 2, 3, 4} and all 15 non-empty
+    subsets of the 4 ring orbits, plus the full 10-L0 x 20-ring seesaw at G = YEAR and YEAR^2."""
+    fams = tuple(range(1, Ms.RING))
+    triples = tuple(itertools.combinations(fams, counts.FAMILIES))
+    n_orbits = len(Ms.ring_orbits())
+    orbit_subsets = tuple(
+        sub for r in range(1, n_orbits + 1) for sub in itertools.combinations(range(n_orbits), r)
+    )
+    entries: list[dict[str, Any]] = []
+    normal_32: list[float] = []
+    inverted_32: list[float] = []
+    a_max_without_hand = 0.0
+    for tri in triples:
+        for orb in orbit_subsets:
+            m_hand, r_mr = type_one_seesaw_matrix(tri, orb, use_hand_rule=True)
+            m_full, _ = type_one_seesaw_matrix(tri, orb, use_hand_rule=False)
+            a_max_without_hand = max(a_max_without_hand, float(np.max(np.abs(m_full - m_hand))))
+            s = np.sort(np.linalg.svd(m_hand, compute_uv=False))
+            parsed = _ratios_from_masses(s)
+            row = {
+                "triple": tri,
+                "orbits": orb,
+                "rank_MR": r_mr,
+                "singular_values": tuple(float(x) for x in s),
+                "ordering": parsed[0] if parsed else None,
+                "ratio_32": parsed[1] if parsed else None,
+                "ratio_31": parsed[2] if parsed else None,
+            }
+            entries.append(row)
+            if parsed is not None:
+                if parsed[0] == "normal":
+                    normal_32.append(parsed[1])
+                else:
+                    inverted_32.append(parsed[1])
+
+    # Full 10 x 20 seesaw spectrum at G = YEAR and G = YEAR^2 (all 4 orbits vs 1 orbit)
+    full_10: dict[tuple[int, int], tuple[float, ...]] = {}
+    for g in (counts.YEAR, counts.YEAR ** 2):
+        for n_orb in (1, n_orbits):
+            s_all, _ = seesaw_states(float(g), tuple(range(n_orb)))
+            full_10[g, n_orb] = tuple(float(x) for x in s_all[:len(neutral_members(None))])
+
+    return {
+        "triple_count": len(triples),
+        "orbit_subset_count": len(orbit_subsets),
+        "entries": entries,
+        "normal_ratios_32": sorted(set(round(x, 9) for x in normal_32)),
+        "inverted_ratios_32": sorted(set(round(x, 9) for x in inverted_32)),
+        "max_diff_hand_vs_full": a_max_without_hand,
+        "k0_unlowered_masses": tuple(float(x) for x in ring_mode_zero_masses()),
+        "full_10_light_states": full_10,
+    }
+
+
+# ---- Route B: Dirac pair from the dictionary's own roots & numbers surprise ------------------------------------------
+
+def neutral_dirac_pair_census() -> dict[tuple[str, str], dict[str, Any]]:
+    """Exact census of fused (E_e, E_o) sides, |u|, and delta = sigma_e sigma_o = (1 - u^2)/4 over all neutral
+    colourless pairs (L0, Lbar0, ring) and over all 240 x 240 root pairs in E8."""
+    groups: dict[str, list[P.Particle]] = {
+        "L0": [p for p in P.of("L") if p.charge == 0],
+        "Lbar0": [p for p in P.of("Lbar") if p.charge == 0],
+        "ring": [p for p in P.of("ring")],
+        "gluon": [p for p in P.of("gluon")],
+    }
+    pair_kinds = (("L0", "ring"), ("Lbar0", "ring"), ("L0", "Lbar0"), ("L0", "L0"), ("Lbar0", "Lbar0"), ("ring", "ring"), ("gluon", "gluon"))
+    out: dict[tuple[str, str], dict[str, Any]] = {}
+    for ka, kb in pair_kinds:
+        sides_set: set[tuple[int, int]] = set()
+        us: set[Fraction] = set()
+        deltas: set[Fraction] = set()
+        for pa in groups[ka]:
+            for pb in groups[kb]:
+                s = C.sides(C.vsum((pa.root, pb.root)))
+                if sum(s):
+                    sides_set.add(s)
+                    u = abs(C.u_of(s))
+                    us.add(u)
+                    deltas.add(QA.side_product(u))
+        out[(ka, kb)] = {
+            "sides": frozenset(sides_set),
+            "u_values": tuple(sorted(us)),
+            "deltas": tuple(sorted(deltas)),
+            "max_delta": max(deltas),
+        }
+
+    # Global bound over all 240 x 240 pairs of E8 roots (unordered pairs; sides is even under negation)
+    all_ps = P.all_particles()
+    unique_sums = {C.vsum((pa.root, pb.root)) for i, pa in enumerate(all_ps) for pb in all_ps[i:]}
+    all_us = set()
+    for v in unique_sums:
+        s = C.sides(v)
+        if sum(s):
+            all_us.add(abs(C.u_of(s)))
+    out[("all_E8", "all_E8")] = {
+        "u_values": tuple(sorted(all_us)),
+        "deltas": tuple(sorted(QA.side_product(u) for u in all_us)),
+        "max_delta": max(QA.side_product(u) for u in all_us),
+    }
+    return out
+
+
+def route_b_dirac_variants() -> dict[str, Any]:
+    """Compare Route B Dirac constructions on ring|L0: Koide triangle (r = 1), Koide shares (r^2 = sigma_+/(2 sigma_-)),
+    raw ring|L0 Dirac blocks by family triple, and ring|L0 by ring mode k."""
+    from physics.observer.particles import mass_law_guesses as G
+
+    (u,) = rule_u()
+    delta = phase()
+    m_tri = masses()
+    r2_shares = HP.r_squared(u, "shares")
+    r_shares = math.sqrt(float(r2_shares))
+    m_shares = np.sort(np.array(QA.koide_sqrt(1.0, r_shares, float(delta))) ** 2)
+
+    rows, _ = dirac_table()
+    DH, _ = _standing_days()
+    from physics.observer.particles import mixing as X
+
+    raw_triples: dict[tuple[int, ...], dict[str, Any]] = {}
+    for tri in itertools.combinations(range(1, Ms.RING), counts.FAMILIES):
+        cols = [X.neutrino_doublet_root(j) for j in tri]
+        B = np.array([[DH[Ms.INDEX[r.root], Ms.INDEX[a.root]] * s for a, s in cols] for r in rows], dtype=float)
+        sv = np.sort(np.linalg.svd(B, compute_uv=False))
+        parsed = _ratios_from_masses(sv)
+        raw_triples[tri] = {
+            "singular_values": tuple(float(x) for x in sv),
+            "ordering": parsed[0] if parsed else None,
+            "ratio_32": parsed[1] if parsed else None,
+            "ratio_31": parsed[2] if parsed else None,
+        }
+
+    cols_all = dirac_table()[1]
+    by_mode = Ms.masses_by_mode(DH.astype(complex), rows, cols_all)
+    mode_nonzero = sorted({(m.k_left, round(m.m, 9)) for m in by_mode if m.m > HP.ENTRY_TOL})
+
+    return {
+        "u": u,
+        "delta": delta,
+        "koide_triangle": {
+            "r_squared": Fraction(1),
+            "ordering": ordering(m_tri),
+            "ratio_32": splitting_ratio(m_tri),
+            "ratio_31": _ratios_from_masses(m_tri)[2],
+        },
+        "koide_shares": {
+            "r_squared": r2_shares,
+            "r": r_shares,
+            "Q": QA.q_of_r(r_shares),
+            "masses": tuple(float(x) for x in m_shares),
+            "ordering": ordering(m_shares),
+            "ratio_32": splitting_ratio(m_shares),
+            "ratio_31": _ratios_from_masses(m_shares)[2],
+        },
+        "raw_dirac_triples": raw_triples,
+        "raw_dirac_modes": mode_nonzero,
+        "dirac_best_form_eV": list(G.neutrino_prediction()["dirac_masses_eV"]),
+    }
+
+
+def route_b_numbers_surprise(tol: float = 1e-2, max_size: int = 6) -> dict[str, Any]:
+    """Modem expression hits and look-elsewhere chance (modem.demodulation.numbers) for the needed Koide phase
+    (~0.481 rad), that phase in turns, and the measured splitting ratio (~0.0311)."""
+    from physics.modem.demodulation import numbers
+
+    r_meas, _ = measured_ratio("normal")
+    (d_needed,) = phases_reaching(r_meas, "normal")
+    d_turns = d_needed / alphabet.turn()
+    targets = {
+        "delta_needed": d_needed,
+        "delta_needed_turns": d_turns,
+        "ratio": r_meas,
+    }
+    out: dict[str, Any] = {}
+    for key, val in targets.items():
+        hs = numbers.hits(val, tol, max_size=max_size)
+        if hs:
+            best = hs[0]
+            ch = numbers.chance(val, tol, best.size, max_size=max_size)
+            out[key] = {
+                "target": val,
+                "hits": len(hs),
+                "best_expr": str(best),
+                "best_value": best.value,
+                "best_size": best.size,
+                "chance": ch,
+            }
+        else:
+            out[key] = {"target": val, "hits": 0, "best_expr": None, "best_value": None, "best_size": None, "chance": 0.0}
+    return out
+
+
+# ---- Route C: modem reading of a chronon that never meets (the 20 A4 ring movers) -------------------------------------
+
+def route_c_ring_movers() -> dict[str, Any]:
+    """Exact modem properties of the 20 A4 ring movers (config neutrino_screen): screen projection m = (0,0,0,0),
+    sides (E_e, E_o), |u| = 0, clock_energy, day_sum = 0, g_Z = 0, tick_spectrum, and Cartan orbit spectra."""
+    from physics.modem import day_sums, screen
+    from physics.modem.screen import reflect
+    from physics.modem.translation import condensate
+    from physics.observer.matter.thermo import information
+    from physics.observer.particles import pmns_tick
+
+    cfg = config.get("neutrino_screen")
+    rings = P.of("ring")
+    pdata = information.particle_phases("neutrino")
+    screen_m = {screen.pi5(p.root) for p in rings}
+    sides_set = {reflect.sides(p.root) for p in rings}
+    u_set = {abs(C.u_of(reflect.sides(p.root))) for p in rings}
+    clock_energies = {tuple(sorted(condensate.clock_energy(p.root).items())) for p in rings}
+    day_sum_set = {day_sums.day_sum(p.root) for p in rings}
+    g_z_set = {z_coupling(p) for p in rings}
+    p5_norms = {condensate.piece_norm(p.root, Ms.RING) for p in rings}
+    t_spec = pmns_tick.tick_spectrum("ring")
+    orb_spectra = {tuple(round(x, 9) for x in condensate.ring_masses(o)) for o in Ms.ring_orbits()}
+    phase_norms = {sum(x * x for x in ph) for ph in pdata["phases"]}
+    return {
+        "config": dict(cfg),
+        "count": len(rings),
+        "screen_m": screen_m,
+        "sides": sides_set,
+        "u_values": u_set,
+        "clock_energies": clock_energies,
+        "day_sums": day_sum_set,
+        "g_z_values": g_z_set,
+        "p5_norms": p5_norms,
+        "tick_spectrum": t_spec,
+        "orbit_cartan_spectra": orb_spectra,
+        "screen_phase_count": len(pdata["phases"]),
+        "screen_phase_sq_norms": phase_norms,
+        "mass_scale_eV": 0.0,
+        "splitting_ratio": None,
+    }

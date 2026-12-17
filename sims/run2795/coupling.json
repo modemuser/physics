@@ -1,6 +1,6 @@
 {
  "version": 1,
- "elapsed_seconds": 4.545,
+ "elapsed_seconds": 6.181,
  "n_modules": 291,
  "n_edges": 1492,
  "reads_included": true,
@@ -134,9 +134,9 @@
     "n_modules": 156,
     "Ca": 1,
     "Ce_modules": 54,
-    "Ce_settings": 78,
-    "Ce": 132,
-    "I": 0.992481
+    "Ce_settings": 79,
+    "Ce": 133,
+    "I": 0.992537
    },
    "bus": {
     "n_modules": 2,
@@ -198,9 +198,9 @@
     "n_modules": 25,
     "Ca": 24,
     "Ce_modules": 19,
-    "Ce_settings": 5,
-    "Ce": 24,
-    "I": 0.5
+    "Ce_settings": 7,
+    "Ce": 26,
+    "I": 0.52
    },
    "universe": {
     "n_modules": 1,
@@ -1751,8 +1751,8 @@
    "I": 0.875,
    "Ca_phys": 1,
    "Ce_phys": 5,
-   "Ce_settings": 0,
-   "I_combined": 0.875
+   "Ce_settings": 1,
+   "I_combined": 0.888889
   },
   {
    "module": "physics.observer.atoms.coulomb_from_the_net",
@@ -3192,8 +3192,8 @@
    "I": 0.888889,
    "Ca_phys": 1,
    "Ce_phys": 6,
-   "Ce_settings": 1,
-   "I_combined": 0.9
+   "Ce_settings": 2,
+   "I_combined": 0.909091
   },
   {
    "module": "physics.observer.spacetime.evaporation",
@@ -3357,8 +3357,8 @@
    "I": 0.818182,
    "Ca_phys": 2,
    "Ce_phys": 7,
-   "Ce_settings": 2,
-   "I_combined": 0.846154
+   "Ce_settings": 3,
+   "I_combined": 0.857143
   },
   {
    "module": "physics.observer.spacetime.stretch",

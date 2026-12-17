@@ -1,6 +1,6 @@
 {
  "version": 1,
- "elapsed_seconds": 5.007,
+ "elapsed_seconds": 6.59,
  "n_modules": 291,
  "n_sccs": 278,
  "n_cycles": 8,
@@ -3268,12 +3268,19 @@
    "physics.observer.nuclei.end_of_table",
    "physics.observer.properties"
   ],
+  "ecg_basis": [
+   "physics.observer.atoms.correlated"
+  ],
+  "echo_reflectivity": [
+   "physics.observer.spacetime.echoes"
+  ],
   "echo_surface": [
    "physics.observer.spacetime.echoes",
    "physics.observer.spacetime.spinning"
   ],
   "echo_surface_links": [
-   "physics.observer.properties"
+   "physics.observer.properties",
+   "physics.observer.spacetime.spinning"
   ],
   "electric_coupling": [
    "physics.observer.atoms.on_the_net",
@@ -3577,5 +3584,5 @@
    "physics.observer.matter.white_dwarf"
   ]
  },
- "n_setting_module_edges": 223
+ "n_setting_module_edges": 226
 }

@@ -15,6 +15,12 @@ The chapter (targets first, each with its source):
         Berti, Cardoso, Will, Phys. Rev. D 73, 064030 (2006)                               test_ringdown_is_kerrs
     (d) Schwarzschild's l=2 fundamental mode, Leaver, Proc. R. Soc. A 402, 285 (1985), doi:10.1098/rspa.1985.0119:
         M omega = 0.37367 - 0.08896 i                                                     test_leaver_quasinormal_mode
+    (e) Oshita, Wang, Afshordi, JCAP 04 (2020) 016, doi:10.1088/1475-7516/2020/04/016: a surface near the horizon
+        reflects with the Boltzmann weight R = exp(-omega/(2 T_H)), T_H = 1/(8 pi M) (Hawking, Commun. Math. Phys.
+        43, 199 (1975)); config echo_reflectivity                       test_the_surface_reflects_with_boltzmanns_weight
+    (a') LVK's no significant echoes holds even with a surface put in one link out (config echo_surface 'one link'):
+        the reflectivity (config echo_reflectivity) keeps the first echo under a per cent
+                                                                  test_no_significant_echoes_with_a_surface_put_in
 Facts of the package:
     light's time in the package's clock and ruler is the tortoise coordinate              test_light_time_is_tortoise
     the delay tends to 4M ln(M/eps_R), eps_R = l^2/(8M)                                   test_delay_small_surface
@@ -69,6 +75,25 @@ def test_leaver_quasinormal_mode() -> None:
     (Regge-Wheeler potential in light's time, WKB to third order) to half a per cent."""
     w = echoes.ringdown(l=2)
     assert abs(w.real / 0.37367 - 1) < 5e-3 and abs(w.imag / -0.08896 - 1) < 5e-3
+
+
+def test_the_surface_reflects_with_boltzmanns_weight() -> None:
+    """(e) Oshita, Wang, Afshordi 2020: a surface outside a dark sphere of mass M reflects a wave of pitch omega with
+    the amplitude R = exp(-omega/(2 T_H)), Hawking's temperature T_H = 1/(8 pi M) (G = c = hbar = k = 1). The package's
+    reflectivity (by config echo_reflectivity) equals it at Schwarzschild's l=2 mode and at two other pitches, to 1e-9."""
+    for M, omega in ((1.0, echoes.ringdown(2).real), (1.0, 0.1), (2.0, 0.3)):
+        hawking_temperature = 1 / (8 * math.pi * M)
+        assert abs(echoes.reflectivity(M, omega) / math.exp(-omega / (2 * hawking_temperature)) - 1) < 1e-9
+
+
+def test_no_significant_echoes_with_a_surface_put_in() -> None:
+    """(a') LVK: no significant echoes (Abbott et al. 2021; Westerweck et al. 2018). With a surface put in one link out
+    (config echo_surface 'one link'), the first echo against the ringdown, A_1 = |T|^2 R, must still be under a per
+    cent; the barrier alone lets through |T|^2 = 0.37 at the l=2 mode, so the bound holds only by the surface's
+    reflectivity (config echo_reflectivity)."""
+    with config.override(echo_surface="one link"):
+        first = echoes.echo_amplitudes(M=1.0, n=1)[0]
+    assert 0 < first < 1e-2
 
 
 # ---------------------------------------------------------------- facts

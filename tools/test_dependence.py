@@ -5,7 +5,19 @@ procedure, part of our method." The page draws the table of the ledger's fuzz ru
 rows the settings that turn at least one test red, columns the parts of the package in the sides' order, a cell the
 number of distinct tests of that part turned red by any alternative of the setting (the union over its alternatives).
 
+Redrawn from run 2795 (the owner, 18 Dec: "redraw the dependence page"), which corrected run 2785's table (three
+crashes it had dropped) and added a traced read graph, a mutation score by side and a covering array of pairs. On the
+pairs that rescue each other: "a strong lead, aren't they? Maybe we should sort them like that."
+
 Targets, each a test:
+    the page's matrix is run 2795's corrected table, recomputed here from its singles, cell by cell; the three
+    alternatives run 2785 missed are named
+    the column of reach is the traced read graph's, setting by setting
+    right after the heatmap, the pairs that rescue each other: grouped by setting pair, sorted by how many rescues,
+    each with its alternatives, its tests as marks and its kind; the share of the covering array that ran is said
+    the other interactions are counted, collapsed
+    the mutation score by side is the corrected table's; the settings no test reads link their targets
+    the header names runs 2785 and 2795 and the commands that repeat them
     the page's matrix is the run's table, recomputed here from its singles, cell by cell
     every fuzzable setting of the run stands on the page: in the heatmap or in the list of settings that moved nothing
     the parts stand in the sides' order (physics.sides), then laws, collision and the rest
@@ -45,9 +57,16 @@ def _dep():
     return build_dependence_page
 
 
+RUN = ROOT / "sims" / "run2795"                       # the run the page is drawn from
+PREV = ROOT / "sims" / "run2785" / "ledger_fuzz.json"  # the run it corrected
+
+
+def _json(name: str) -> dict:
+    return json.loads((RUN / name).read_text(encoding="utf-8"))
+
+
 def _run() -> dict:
-    import fuzz_ledger
-    return json.loads(pathlib.Path(fuzz_ledger.DEFAULT_OUT).read_text(encoding="utf-8"))
+    return _json("ledger_fuzz_incremental.json")
 
 
 def _part(test: str) -> str:
@@ -159,6 +178,191 @@ def test_the_parts_stand_in_the_sides_order() -> None:
     assert dep.parts() == folders + ["laws", "collision", "other"], dep.parts()
     heads = re.findall(r"<text class='colhead'[^>]*>([^<]+)</text>", _page())
     assert heads[:len(dep.parts())] == dep.parts(), heads
+
+
+# ---- run 2795: the corrected table, the read graph, the rescues, the mutation score ---------------------------------
+
+def _red_alts(data: dict) -> set[tuple[str, str]]:
+    return {(r["setting"], r["alt_str"]) for r in data["singles"] if r["red"]}
+
+
+def test_the_page_is_drawn_from_run_2795s_corrected_table() -> None:
+    matrix, _r, _q = _expected()
+    page = _page()
+    assert len(matrix) == 70, len(matrix)                     # 70 of 87 load-bearing, not run 2785's 68
+    assert len(re.findall(r"<g class='row' data-setting=", page)) == len(matrix)
+    m = re.search(r"data-lb='(\d+)' data-lb-before='(\d+)'", page)
+    before = {r["setting"] for r in json.loads(PREV.read_text(encoding="utf-8"))["singles"] if r["red"]}
+    assert m and (int(m.group(1)), int(m.group(2))) == (len(matrix), len(before)), (m and m.groups(), len(before))
+
+
+def test_the_three_once_hidden_kills_are_named() -> None:
+    old = json.loads(PREV.read_text(encoding="utf-8"))
+    hidden = sorted(_red_alts(_run()) - _red_alts(old))
+    assert len(hidden) == 3, hidden
+    m = re.search(r"<p class='dep-cap' data-hidden='(\d+)'>(.*?)</p>", _page(), re.S)
+    assert m and int(m.group(1)) == len(hidden), m and m.group(1)
+    text = html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))
+    for s, a in hidden:
+        assert s in text and a in text, (s, a, text)
+
+
+def test_the_read_column_is_the_traced_read_graph() -> None:
+    reads = _json("read_graph.json")["setting_to_test_modules"]
+    page = _page()
+    got = {html.unescape(s): int(n) for s, n in re.findall(r"<g class='read' data-setting='([^']+)' data-n='(\d+)'", page)}
+    matrix, _r, _q = _expected()
+    assert set(got) == set(matrix), sorted(set(matrix) ^ set(got))[:5]
+    bad = {s: (n, len(reads.get(s, ()))) for s, n in got.items() if n != len(reads.get(s, ()))}
+    assert not bad, bad
+    # the reach the static list hid (16 listed) was 188 test modules through the dictionary until the names were split
+    # from the properties (18 Dec): now only the chart's own readers (physics.tests.observer.test_dictionary_sides)
+    assert 16 <= got["chart_layer"] < 30, got["chart_layer"]
+    cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
+    cmp_ = _json("read_graph.json")["comparison_run2785"]
+    assert cap and (int(cap.group(1)), int(cap.group(2))) == (cmp_["total_traced_module_pairs"],
+                                                              cmp_["total_static_union_pairs"]), cap and cap.groups()
+
+
+def _side_of() -> dict[str, str]:
+    import mutation_score
+    reads = _json("read_graph.json")["setting_to_modules"]
+    return {m["setting"]: mutation_score._setting_primary_side(m["setting"], m.get("used_by", []), reads.get(m["setting"], []))
+            for m in _run()["settings"]}
+
+
+def _family(a: str, b: str) -> str:
+    fa, fb = a.split("_", 1)[0], b.split("_", 1)[0]
+    return fa if "_" in a and "_" in b and fa == fb else ""
+
+
+def _rescues() -> list[dict]:
+    """The covering array's rescues grouped by setting pair, most first: each a test that one setting of the pair turns
+    red alone and that passes when both are changed together."""
+    kinds = {m["setting"]: m["kind"] for m in _run()["settings"]}
+    side = _side_of()
+    groups: dict[tuple[str, str], list] = defaultdict(list)
+    for e in _json("covering_array.json")["epistatic_pairs"]:
+        tests = [m.split(": ", 1)[1] for m in e["mark_interactions"] if m.startswith("rescued: ")]
+        if tests:
+            (s1, a1), (s2, a2) = sorted([(e["s1"], e["a1"]), (e["s2"], e["a2"])])
+            groups[(s1, s2)].append((a1, a2, e["module"], tests))
+    out = []
+    for (s1, s2), alts in groups.items():
+        tags = []
+        if kinds[s1] == kinds[s2] == "numerics":
+            tags.append("numerics")
+        if _family(s1, s2):
+            tags.append("family")
+        tags.append("across" if side[s1] != side[s2] else "side")
+        out.append({"pair": f"{s1}+{s2}", "n": sum(len(t) for *_x, t in alts), "alts": len(alts),
+                    "tests": sum(len(t) for *_x, t in alts), "tags": tags})
+    out.sort(key=lambda g: (-g["n"], g["pair"]))
+    return out
+
+
+def _sections(page: str) -> list[str]:
+    return re.findall(r"<section id=\"([^\"]+)\"", page)
+
+
+def test_the_rescues_come_right_after_the_heatmap() -> None:
+    secs = _sections(_page())
+    assert secs[:2] == ["map", "rescues"], secs
+
+
+def test_the_rescues_are_the_covering_arrays_sorted_by_count() -> None:
+    want = _rescues()
+    assert len(want) == 25 and sum(g["alts"] for g in want) == 38, (len(want), sum(g["alts"] for g in want))
+    page = _page()
+    got = [(html.unescape(p), int(n), int(k), t.split()) for p, n, k, t in re.findall(
+        r"<li class='rescue' data-pair='([^']+)' data-n='(\d+)' data-alts='(\d+)' data-tags='([^']*)'", page)]
+    assert [(g["pair"], g["n"], g["alts"], g["tags"]) for g in want] == got, (got[:3], want[:3])
+    assert want[0]["pair"] == "reading_share+weak_per_day", want[0]
+    # every rescued test is cited as a [T] mark, never by its raw name
+    blocks = re.findall(r"<li class='rescue' .*?</ul></li>", page, re.S)
+    assert len(blocks) == len(want)
+    for b, g in zip(blocks, want):
+        n_marks = sum(max(1, len(re.findall(r"<a href=", m))) for m in re.findall(r"<span class='wbmk wbmk-T'>(.*?)</span>", b, re.S))
+        assert n_marks == g["tests"], (g["pair"], n_marks, g["tests"])
+        assert not re.search(r"\btest_[a-z0-9_]+", re.sub(r"<[^>]+>", " ", b)), g["pair"]
+
+
+def test_in_every_rescue_one_setting_alone_turns_the_test_red() -> None:
+    red = {(r["setting"], r["alt_str"]): {t.split(" (")[0] for t in r["red"]} for r in _run()["singles"]}
+    one = both = 0
+    for e in _json("covering_array.json")["epistatic_pairs"]:
+        for m in e["mark_interactions"]:
+            if m.startswith("rescued: "):
+                t = m.split(": ", 1)[1]
+                k = (t in red[(e["s1"], e["a1"])]) + (t in red[(e["s2"], e["a2"])])
+                one += k == 1
+                both += k == 2
+    m = re.search(r"data-rescues='(\d+)' data-one='(\d+)' data-both='(\d+)'", _page())
+    assert m and tuple(map(int, m.groups())) == (one + both, one, both), (m and m.groups(), one, both)
+
+
+def test_the_rescue_caption_says_how_much_of_the_covering_array_ran() -> None:
+    ex = _json("covering_array.json")["execution"]
+    design = _json("covering_array.json")["design"]
+    m = re.search(r"<p class='dep-cap' data-rows='(\d+)' data-of='(\d+)'>", _page())
+    assert m and (int(m.group(1)), int(m.group(2))) == (ex["rows_executed"], design["n_rows"]), m and m.groups()
+
+
+def test_the_other_interactions_are_counted_and_collapsed() -> None:
+    pairs = _json("covering_array.json")["epistatic_pairs"]
+    rescue = [e for e in pairs if any(m.startswith("rescued: ") for m in e["mark_interactions"])]
+    other = [e for e in pairs if e not in rescue]
+    together = [e for e in other if any(m.startswith("synergy_red: ") for m in e["mark_interactions"])]
+    m = re.search(r"<details class='dep-other' data-all='(\d+)' data-rescue='(\d+)' data-together='(\d+)' "
+                  r"data-numbers='(\d+)'>", _page())
+    assert m and tuple(map(int, m.groups())) == (len(pairs), len(rescue), len(together), len(other) - len(together)), \
+        (m and m.groups())
+
+
+def test_the_mutation_score_by_side_is_the_corrected_tables() -> None:
+    side = _side_of()
+    alts: dict[str, int] = defaultdict(int)
+    killed: dict[str, int] = defaultdict(int)
+    for r in _run()["singles"]:
+        alts[side[r["setting"]]] += 1
+        killed[side[r["setting"]]] += bool(r["red"])
+    corrected = _json("mutation_score.json")["corrected_including_crash_kills"]["overall"]
+    assert (sum(killed.values()), sum(alts.values())) == (corrected["killed_alts"], corrected["total_alts"]) == (137, 176)
+    got = {s: (int(k), int(a)) for s, k, a in re.findall(
+        r"<tr class='side' data-side='([^']+)' data-killed='(\d+)' data-alts='(\d+)'", _page())}
+    assert got == {s: (killed[s], alts[s]) for s in alts}, got
+
+
+def test_the_settings_no_test_reads_link_their_targets() -> None:
+    """The run found three settings no physics test read; each links its targets as marks: the tests that read it now
+    (the read graph), else the expected failure that waits for one; and says how many tests its alternatives turn red
+    where it was fuzzed again once read."""
+    untested = sorted(v["setting"] for v in _json("mutation_score.json")["slack_verdicts"] if v["verdict"] == "untested")
+    assert untested == ["ecg_basis", "echo_reflectivity", "echo_surface_links"], untested
+    reads = _json("read_graph.json")["setting_to_physics_tests"]
+    since: dict[str, set[str]] = defaultdict(set)
+    if (RUN / "three_settings_fuzz.json").is_file():
+        for r in _json("three_settings_fuzz.json")["singles"]:
+            since[r["setting"]].update(t.split(" (")[0] for t in r["red"])
+    items = re.findall(r"<li class='untested' data-setting='([^']+)' data-red='(\d*)'>(.*?)</li>", _page(), re.S)
+    assert sorted(html.unescape(s) for s, _r, _b in items) == untested, items
+    for s, red, body in items:
+        hrefs = re.findall(r"<a href='([^']+)'", re.search(r"<span class='wbmk wbmk-T'>(.*?)</span>", body, re.S).group(1))
+        want = reads.get(s) or ["test_se_mutation"]
+        assert len(hrefs) == len(want), (s, hrefs, want)
+        for h, t in zip(hrefs, sorted(want)):
+            assert t.split("::")[0].rsplit(".", 1)[-1] + ".py#L" in h, (s, h, t)
+        assert red == (str(len(since[s])) if s in since else ""), (s, red)
+    assert all(since[s] for s in untested), {s: len(since[s]) for s in untested}   # each is load-bearing once read
+
+
+def test_the_header_names_both_runs_and_the_commands_to_repeat() -> None:
+    head = re.search(r"<header class=\"hero\">(.*?)</header>", _page(), re.S).group(1)
+    text = re.sub(r"<[^>]+>", " ", head)
+    assert "2785" in text and "2795" in text, text
+    codes = [html.unescape(c) for c in re.findall(r"<code>(.*?)</code>", head, re.S)]
+    for tool in ("tools/fuzz_ledger.py --incremental", "tools/read_graph.py", "tools/covering_array.py"):
+        assert any(tool in c for c in codes), (tool, codes)
 
 
 # ---- the site -------------------------------------------------------------------------------------------------------

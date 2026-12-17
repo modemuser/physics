@@ -1,0 +1,69 @@
+{
+ "tool": "tools/fuzz_ledger.py --incremental --prev-json sims/run2795/ledger_fuzz_incremental.json --read-graph sims/run2795/read_graph.json --only ecg_basis,echo_reflectivity,echo_surface_links",
+ "singles": [
+  {
+   "setting": "ecg_basis",
+   "alt_str": "{'size': {1: 12, 2: 24, 3: 48}, 'trials': 8, 'widths': (0.005, 30.0), 'pair_widths': (0.1, 30.0), 'pair_share': 0.5, 'walk': 0.3, 'independence': 1e-07, 'seed': 2738, 'sweeps': 1}",
+   "red": [
+    "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues (ok -> FAIL)",
+    "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists (ok -> FAIL)",
+    "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists (ok -> FAIL)",
+    "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue (ok -> FAIL)",
+    "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly (ok -> FAIL)"
+   ],
+   "reached": [],
+   "other_marks": [],
+   "deltas": {
+    "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue:42:1": 302.1375098521517,
+    "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists:49:2": -3.3141180121071256,
+    "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists:58:3": 27.035992235374007,
+    "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues:65:4": 16.0829547470831,
+    "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly:75:6": 205.09709507649933
+   }
+  },
+  {
+   "setting": "echo_surface_links",
+   "alt_str": "0",
+   "red": [
+    "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out (ok -> FAIL)"
+   ],
+   "reached": [],
+   "other_marks": [],
+   "deltas": {}
+  },
+  {
+   "setting": "echo_surface_links",
+   "alt_str": "2",
+   "red": [],
+   "reached": [],
+   "other_marks": [],
+   "deltas": {
+    "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out:105:13": -0.24420828754204404
+   }
+  },
+  {
+   "setting": "echo_surface_links",
+   "alt_str": "3",
+   "red": [],
+   "reached": [],
+   "other_marks": [],
+   "deltas": {
+    "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out:105:13": -0.3870609781194675
+   }
+  },
+  {
+   "setting": "echo_reflectivity",
+   "alt_str": "full",
+   "red": [
+    "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in (ok -> FAIL)",
+    "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight (ok -> FAIL)"
+   ],
+   "reached": [],
+   "other_marks": [],
+   "deltas": {
+    "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight:86:6": 107776226725.60794,
+    "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in:96:7": 73.10131308161738
+   }
+  }
+ ]
+}

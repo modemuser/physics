@@ -3,7 +3,7 @@
 - **Modules**: 291 in 278 SCCs across 17 topological bands
 - **Edges**: 1479 lower-triangular (DAG), 13 upper-triangular (all inside cycles)
 - **Import cycles (full AST)**: 8 (0 remaining under top-level-only imports)
-- **Setting -> module edges**: 223 across 107 settings
+- **Setting -> module edges**: 226 across 109 settings
 - **Band histogram**: {'0': 30, '1': 25, '2': 3, '3': 7, '4': 30, '5': 25, '6': 20, '7': 20, '8': 27, '9': 26, '10': 20, '11': 14, '12': 14, '13': 13, '14': 8, '15': 5, '16': 4}
 
 ## Import Cycles (Strongly Connected Components of Size > 1)

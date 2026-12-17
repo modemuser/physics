@@ -13,6 +13,8 @@ The chapter (targets first, each with its source):
         (M, a) from GWTC-1 are the Kerr fit; covered by (c) at that spin            test_kerr_ringdown_at_gw150914_spin
     (e) Abedi, Dykaar, Afshordi, Phys. Rev. D 96, 082004 (2017): echo delay 0.2925 +- 0.0092 s with spin
                                                                                    test_abedi_delay_with_spin
+    (e') the same with a surface put in (config echo_surface 'one link') echo_surface_links Planck lengths out
+                                                    test_abedi_delay_with_spin_from_a_surface_one_planck_length_out
     (f) Friedman, Commun. Math. Phys. 63, 243 (1978); Cardoso, Pani, Cadoni, Cavaglia, Class. Quantum Grav. 25,
         195010 (2008): a spinning object with an ergoregion and no horizon is unstable; the spinning dark sphere
         must be stable: every mode decays                                          test_spinning_dark_sphere_is_stable
@@ -88,6 +90,17 @@ def test_kerr_ringdown_at_gw150914_spin() -> None:
 def test_abedi_delay_with_spin() -> None:
     """(e) Abedi et al.: 0.2925 +- 0.0092 s; the package's spinning delay within one sigma."""
     dt = spinning.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
+    v, p, _ = gwtc.gw("GW150914", "abedi_echo_delay")
+    assert abs(dt - v) < p
+
+
+def test_abedi_delay_with_spin_from_a_surface_one_planck_length_out() -> None:
+    """(e') Abedi et al.: 0.2925 +- 0.0092 s. With a surface put in (config echo_surface 'one link') at the proper
+    distance config echo_surface_links links (a link the Planck length) outside the stop of GWTC-1's spinning remnant,
+    the package's delay must sit within one sigma (run 2706's notes: 0.2974 s at one link). The default package has no
+    surface: (e) stays an expected failure."""
+    with config.override(echo_surface="one link"):
+        dt = spinning.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
     v, p, _ = gwtc.gw("GW150914", "abedi_echo_delay")
     assert abs(dt - v) < p
 

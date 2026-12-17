@@ -632,14 +632,18 @@
 \sideword{dep.title}{How the settings reach the parts}
 \sideword{dep.lead}{Each setting of the ledger is swapped for its alternatives in turn and the tests run again; a test that turns red depends on it.}
 \sideword{dep.lead_method}{Mutation testing applied to physics: a setting that turns nothing red is a surviving mutant, a label or a gap in the tests.}
-\sideword{dep.run_line}{Run {run} of {date}: {n_settings} settings, {n_alts} alternatives tried, {n_modules} test modules.}
-\sideword{dep.rerun}{The run is repeated as the ledger grows; this page is redrawn from its table at every build. To repeat it:}
+\sideword{dep.run_line}{Run {run} of {date} corrects and extends run {prev}: {n_settings} settings, {n_alts} alternatives tried, {n_modules} test modules.}
+\sideword{dep.run_line_one}{Run {run} of {date}: {n_settings} settings, {n_alts} alternatives tried, {n_modules} test modules.}
+\sideword{dep.rerun}{The runs are repeated as the ledger grows; this page is redrawn from their tables at every build. To repeat them:}
+\sideword{dep.cmd_read}{the traced read graph, which test reads which setting:}
+\sideword{dep.cmd_fuzz}{the fuzz run, again only where the code or the read graph changed:}
+\sideword{dep.cmd_pairs}{the covering array of pairs of settings:}
 \sideword{dep.ledger_same}{Every setting of these kinds in today's ledger is in this run.}
 \sideword{dep.ledger_new}{Today's ledger holds {n_new} settings of these kinds that this run has not tried yet: {names}.}
 \sideword{dep.sec_map}{Settings against parts}
 \sideword{dep.cap_map}{Rows: the {n_lb} settings that turn at least one test red, most first. Columns: the parts of the package, in the order of its sides.}
 \sideword{dep.cap_cell}{A cell counts the distinct tests of that part turned red by any alternative of the setting: the union over its alternatives.}
-\sideword{dep.cap_reached}{The last column counts targets, expected failures, that some alternative of the setting reaches. Hover over a cell for its alternatives.}
+\sideword{dep.cap_reached}{The column of targets counts expected failures that some alternative of the setting reaches. Hover over a cell for its alternatives.}
 \sideword{dep.col_reached}{targets}
 \sideword{dep.col_all}{all parts}
 \sideword{dep.kind_legend}{Kind of setting:}
@@ -650,6 +654,7 @@
 \sideword{dep.alt_count}{{alt} ({n} red, {reached} reached)}
 \sideword{dep.every_part}{Settings that turn tests red in every part: {names}.}
 \sideword{dep.math_line}{Tests of the math part turned red by some setting: {n_math}. Math reads nothing of physics, so it should move for no setting.}
+\sideword{dep.moved_since_plain}{{n_moved} of the {n_red} red tests have moved since the run; the columns keep the run's paths.}
 \sideword{dep.moved_since}{{n_moved} of the {n_red} red tests have moved since the run, {n_moved_math} of the {n_math} in math; the columns keep the run's paths.}
 \sideword{dep.table_summary}{The same counts as a table}
 \sideword{dep.th_setting}{Setting}
@@ -671,6 +676,47 @@
 \sideword{dep.code_run}{The run's tool:}
 \sideword{dep.code_data}{The run's table and notes:}
 \sideword{dep.code_gen}{This page is drawn by}
+\sideword{dep.hidden}{{n_lb} of {n_settings} settings turn a test red, not {n_before}: run {prev} took a crash for no change and so missed {n_hidden} alternatives: {names}.}
+\sideword{dep.col_read}{read by}
+\sideword{dep.read_title}{{setting}: read by {n} test modules in the traced run}
+\sideword{dep.cap_read}{The last column, {col}, is the reach: test modules that read the setting when run {run} traced them, {traced} pairs against {static} listed statically.}
+\sideword{dep.cap_read_truer}{The traced picture is the truer one: smaller in all, larger where a module reads through another ({setting}: {n_static} listed, {n_traced} read).}
+\sideword{dep.sec_rescue}{Pairs that rescue each other}
+\sideword{dep.cap_rescue}{{n_pairs} pairs of settings, {n} rescues: a test one setting turns red alone passes when the other is changed with it. Most rescues first.}
+\sideword{dep.cap_rescue_meaning}{The tests then see only a combination of the two: a candidate relation between two settings, a lead toward one setting fewer.}
+\sideword{dep.cap_rescue_one}{In all {n} rescues one of the two alone turns the test red and the other alone leaves it green.}
+\sideword{dep.cap_rescue_split}{Of {n} rescues, in {n_one} one of the two alone turns the test red, in {n_both} each does.}
+\sideword{dep.cap_rescue_ran}{The covering array ran {rows} of its {of} rows within its time, so more rescues may come.}
+\sideword{dep.rescue_alt}{{a} with {b}}
+\sideword{dep.rescue_n_title}{{n} rescues: pairs of alternatives and the tests they rescue}
+\sideword{dep.tag_numerics}{both numerics}
+\sideword{dep.tag_family}{one family: {family}}
+\sideword{dep.tag_across}{across sides: {a}, {b}}
+\sideword{dep.tag_side}{one side: {side}}
+\sideword{dep.sec_other}{Other interactions}
+\sideword{dep.other_summary}{{n_other} more interactions in {n_pairs} pairs of settings, where two changed together do what neither does alone}
+\sideword{dep.cap_other}{The covering array confirmed {n_all} interactions; {n_rescue} carry a rescue. Of the rest, {n_together} turn a test red only together, {n_numbers} move numbers only.}
+\sideword{dep.cap_other_top}{The {n} pairs of settings with the most:}
+\sideword{dep.th_pair}{Pair of settings}
+\sideword{dep.th_together}{Red only together}
+\sideword{dep.th_numbers}{Numbers only}
+\sideword{dep.sec_score}{Mutation score by side}
+\sideword{dep.cap_score}{{killed} of {alts} alternatives turn a test red: a mutation score of {pct}. Each setting stands on the lowest side that reads it.}
+\sideword{dep.th_side}{Side}
+\sideword{dep.th_settings}{Settings}
+\sideword{dep.th_lb}{Load-bearing}
+\sideword{dep.th_alts}{Alternatives}
+\sideword{dep.th_killed}{Alternatives red}
+\sideword{dep.th_score}{Score}
+\sideword{dep.cap_untested}{No test reads {n} settings; each has a target, an expected failure until a test reads it:}
+\sideword{dep.cap_untested_since}{No test read {n} settings in run {run}. Each has its targets since, read by a test and turned red by an alternative:}
+\sideword{dep.untested_red}{{n} red under its alternatives}
+\sideword{dep.th_class}{Why}
+\sideword{dep.cls_untested}{no test read it in the run; targets since}
+\sideword{dep.cls_read_shadowed}{each test that reads it sets it}
+\sideword{dep.cls_read_equivalent_label}{read, but carried only as a label}
+\sideword{dep.cls_unwired_label}{in the ledger, read by no code}
+\sideword{dep.cls_within_bounds}{moves numbers within their bounds}
 
 % ---- Holodeck ----
 \sideword{hd.grid_moved}{The scenes walk the rows and columns of the one-page table; the table itself is under Tables:}

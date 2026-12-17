@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """procedure: the method's one source (procedure/rules.toml) as data, its renderings, and the readings the tools share.
 
-    rules()               the rules, in order: number, private, short, title, why, statement, text, held_by, discipline, tool
+    sections()            the essay's sections, in order: number, private, title, short, body, held_by, discipline
     method_lines()        the method's three steps, described (targets as tests first; seen failing, then green; a
                           target not reached an expected failure)
     failed_prediction()   the line on a prediction that failed
-    render_short()        the method's steps and each rule's short line
-    render_method()       METHOD.md: the opening and the steps, then each rule with why it exists, what it means and
-                          what holds it
+    render_short()        the method's steps and each section's short line
+    render_method()       METHOD.md: the essay (preface, sections) and the closing table, what holds each principle
     lab_notes_missing(t)  the sections a run's lab notes lack: searched first, predictions (before results), results, slips
     private_firm_count()  how many firm rules the private list holds, or None when it is not on this machine
     private_rule_numbers() the private list's rule numbers, in order, or None
@@ -20,8 +19,8 @@ The private list and the private registry are found by a local file outside the 
 PROCEDURE_MD and REGISTRY_TREE; without them the checks that need them are skipped and the brief searches this
 repository's scripts/.
 
-    python tools/procedure.py             print the rules and what holds each
-    python tools/procedure.py --short     print the method's lines and the short lines (at most 25 lines)
+    python tools/procedure.py             print the sections and what holds each
+    python tools/procedure.py --short     print the method's steps and the short lines (at most 25 lines)
     python tools/procedure.py --method    write METHOD.md from procedure/rules.toml (--check: exit 1 if it differs)
     python tools/procedure.py --lab-notes check the lab notes of every run from 2700 (exit 1 on a gap)
 """
@@ -39,6 +38,7 @@ RULES = ROOT / "procedure" / "rules.toml"
 METHOD = ROOT / "METHOD.md"
 REPO_URL = "https://github.com/modemuser/physics/blob/main"
 METHOD_HEADER = "<!-- generated from procedure/rules.toml by tools/procedure.py --method; do not edit -->"
+CLOSING = "What holds each principle"
 FIRST_CHECKED_RUN = 2700
 
 # a lab-notes section is a heading (any level) whose words carry these
@@ -51,8 +51,8 @@ def data() -> dict[str, Any]:
         return tomllib.load(f)
 
 
-def rules() -> list[dict[str, Any]]:
-    return list(data()["rule"])
+def sections() -> list[dict[str, Any]]:
+    return list(data()["section"])
 
 
 def method_lines() -> str:
@@ -63,15 +63,15 @@ def failed_prediction() -> str:
     return str(data()["failed_prediction"]).strip()
 
 
-def held_by(rule: dict[str, Any]) -> list[str]:
-    h = rule.get("held_by")
+def held_by(section: dict[str, Any]) -> list[str]:
+    h = section.get("held_by")
     return [h] if isinstance(h, str) else [str(x) for x in h or []]
 
 
 def render_short() -> str:
-    """The method's steps and one short line a rule, with the pointer to the detail."""
+    """The method's steps and one short line a section, with the pointer to the detail."""
     lines = [method_lines(), ""]
-    lines += [f"{r['number']}. {r['short']}" for r in rules()]
+    lines += [f"{s['number']}. {s['short']}" for s in sections()]
     lines += ["", f"{failed_prediction()} Detail: METHOD.md#rule-<n>."]
     return "\n".join(lines) + "\n"
 
@@ -81,42 +81,46 @@ def _check_link(check: str) -> str:
     return f"[`{Path(path).name}`: `{fn}`]({REPO_URL}/{path})"
 
 
-def _held_paragraph(checks: list[str], discipline: str = "", tool: str = "") -> str:
+def _paragraphs(text: str) -> list[str]:
+    """Prose paragraphs, each joined onto one line; the steps' block keeps its lines."""
     out = []
-    if checks:
-        out.append("Held by " + ", ".join(_check_link(c) for c in checks) + ".")
-    if tool:
-        out.append(f"Tool: [`{tool}`]({REPO_URL}/{tool}).")
-    if discipline:
-        out.append(f"Not yet held by code: {discipline}.")
-    return "*" + " ".join(out) + "*" if out else ""
+    for block in re.split(r"\n\s*\n", str(text).strip()):
+        out.append(block.strip() if re.match(r"\d+\. ", block.strip()) else " ".join(block.split()))
+    return out
 
 
 def render_method() -> str:
     """METHOD.md, whole, from procedure/rules.toml; regenerated from it, never edited by hand.
 
-    How the page is written. The method page is the working method seen from outside: the same list, the same items,
-    in the same order and with the same numbers, explaining why each rule exists. It is written in "we" and presents
-    rather than instructs: a heading says what holds, a paragraph explains it; no heading or paragraph opens with an
-    imperative verb. No capitals for emphasis and no line bold as a whole; the method's name, test-driven physics, is
-    said once in the opening, under its heading. The page opens with the preface and the intro (rules.toml's
-    `preface` and `intro`), then the three steps and the line on failed predictions, with what holds them. Each rule
-    then has a short title as its heading ("n. title", at most four words: what the contents list shows), its stating
-    sentence (its `short`, word for word in bold) opening its why (`why`: what goes wrong without it, what it
-    protects), what it means in practice (`statement` and `text`), and what holds it (`held_by`, `tool`,
-    `discipline`). The parts (the code) close the page, each under its short title with its sentence in bold. procedure/README.md says the same; test_procedure.py holds it."""
+    How the page is written (17 Dec). The method page is an essay of a few pages (about 1500 to 2500 words) on what is
+    new in the method, for a reader of scientific method and knowledge engineering: how a claim is made, checked and
+    given its standing, and why. Science basics (reading what is known first, predictions before results, a failed
+    prediction kept failed, citing what is used) get a sentence of background, never a section. The organisation of
+    the work (how changes land, the folders, the site's conventions, the tools' commands) is in CONTRIBUTING.md, and
+    personal preferences appear nowhere public. It is written in "we" and presents rather than instructs: no heading
+    or paragraph opens with an imperative verb, no capitals for emphasis, no line bold as a whole; the method's name,
+    test-driven physics, is said once, where it is introduced. Nothing is said twice on the page. The page opens with
+    the preface; each section is a principle, under its short title ("n. title", at most four words), its short line
+    in bold opening running prose, the three steps shown in the first; the page closes with a table, what holds each
+    principle: the checks (`held_by`) or what no code holds yet and why (`discipline`). procedure/README.md says the
+    same; test_procedure.py holds it."""
     d = data()
-    para = lambda s: " ".join(str(s).split())                       # noqa: E731
-    out = ["# Method", "", METHOD_HEADER, "", para(d["preface"]), "", "## Test-driven physics", "",
-           para(d["intro"]), "", method_lines(), "", failed_prediction(), "",
-           _held_paragraph([str(c) for c in d.get("lines_held_by", [])], tool=str(d.get("lines_tool", ""))), ""]
-    for r in rules():
-        n = r["number"]
-        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {r['title']}", "", f"**{para(r['short'])}** {para(r['why'])}", "",
-                para(r["statement"]), "", para(r["text"]), "",
-                _held_paragraph(held_by(r), str(r.get("discipline", "")), str(r.get("tool", ""))), ""]
-    for part in d.get("part", []):
-        out += [f"## {part['title']}", "", f"**{para(part['sentence'])}** {str(part['body']).strip()}", ""]
+    out = ["# Method", "", METHOD_HEADER, ""]
+    for p in _paragraphs(d["preface"]):
+        out += [p, ""]
+    for s in sections():
+        n = s["number"]
+        body = str(s["body"]).strip().replace("{steps}", method_lines()).replace("{failed_prediction}", failed_prediction())
+        paras = _paragraphs(body)
+        out += [f'<a id="rule-{n}"></a>', "", f"## {n}. {s['title']}", "", f"**{' '.join(str(s['short']).split())}** {paras[0]}", ""]
+        for p in paras[1:]:
+            out += [p, ""]
+    out += [f"## {CLOSING}", "", " ".join(str(d["closing"]).split()), "", "| Principle | Held by |", "|---|---|"]
+    for s in sections():
+        cell = ", ".join(_check_link(c) for c in held_by(s))
+        if s.get("discipline"):
+            cell += ("; " if cell else "") + f"*Not yet held by code: {s['discipline']}.*"
+        out.append(f"| [{s['number']}. {s['title']}](#rule-{s['number']}) | {cell} |")
     return "\n".join(out).rstrip() + "\n"
 
 
@@ -233,12 +237,12 @@ def main(argv: list[str]) -> int:
         METHOD.write_text(text)
         print(f"wrote METHOD.md ({len(text.splitlines())} lines) from procedure/rules.toml")
         return 0
-    for r in rules():
-        print(f"{r['number']:>4}  (private {r['private']})  {r['short']}")
-        for c in held_by(r):
+    for s in sections():
+        print(f"{s['number']:>4}  (private {s['private']})  {s['title']}: {s['short']}")
+        for c in held_by(s):
             print(f"      held by: {c}")
-        if r.get("discipline"):
-            print(f"      not yet by code: {r['discipline']}")
+        if s.get("discipline"):
+            print(f"      not yet by code: {s['discipline']}")
     return 0
 
 

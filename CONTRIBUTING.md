@@ -1,8 +1,8 @@
 # Contributing to `physics`
 
-The method is **test-driven physics**, and its rules hold for people and for automated agents alike. They are in one
-place, [`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`), each with the check that holds it; this file
-says only how to set up, which commands to run and what a pull request must pass. [`AGENTS.md`](AGENTS.md) gives the
+The method is **test-driven physics**, and it holds for people and for automated agents alike. It is set out in one
+place, [`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`), with the checks that hold each principle; this
+file says only how the work is organised: how to set up, which commands to run, where things go and how a change lands. [`AGENTS.md`](AGENTS.md) gives the
 registry's vocabulary and a protocol for reviewing a claim.
 
 A question about a claim goes in an issue, a broader one in the Discussions. For what does not fit either, write to
@@ -17,14 +17,14 @@ physics (at) misera (dot) org.
 
 ## 2. The commands
 
-    python3 scripts/registry.py find <words>       # search the records (METHOD.md, rule 2)
+    python3 scripts/registry.py find <words>       # search the records, twice with different words, before a run
     python3 scripts/seen.py <words>                # search Lean headers, notes and lab notes
     python3 tools/claim.py <ID>                    # one record: its tests, its Lean, its runs
-    python3 tools/procedure.py --short             # the method's rules, one line each
+    python3 tools/procedure.py --short             # the method's principles, one line each
     python3 tools/touched_tests.py                 # the test modules a change touches
     cd src/python && python -m physics.tests.<module>   # one module's tests
     cd src/python && python -m physics.tests.run_all    # the whole suite (several minutes)
-    python3 tools/commit.py "message" paths...     # a commit (METHOD.md, rule 7)
+    python3 tools/commit.py "message" paths...     # a commit (section 10)
 
 ## 3. What a run adds
 
@@ -36,14 +36,26 @@ A run adds or changes a module of the package, with its tests, and keeps its own
     src/python/physics/tests/test_<name>.py   its targets and guards; registered in physics/tests/run_all.py
     registry/results/<rope>.jsonl one record a claim (schema in registry/README.md)
 
-Check that a run's number is free before creating its folder. A target not reached is marked with
-`expected_failure(reason)` from `physics/tests/targets.py`.
+Check that a run's number is free before creating its folder. The physics goes into the package with its tests; the
+run folder keeps the notes and small outputs only, and a script stays there only when its notes say why. A target not
+reached is marked with `expected_failure(reason)` from `physics/tests/targets.py`.
 
-**The settings file.** `src/python/physics/config.py` holds every setting with its meaning, its kind (given, put in,
+**The package, by its sides.** `physics/sides.py` says which side each module stands on, by its top folder, and what it
+may read (`test_sides` enforces it): `physics/math` (E8, its lattices and counts; reads nothing of physics),
+`physics/machine` (what ticks; names nothing), `physics/modem` (E9: modulation, demodulation, projection, the screen,
+the stack), and `physics/observer` (the dictionary of names, space-time at E12, the universe, and the applications:
+atoms, nuclei, light, quantum, ...). `config` and `bus` belong to every side. Measured values come from
+`physics/data/`, one module a source (`codata.py`, `pdg.py`, `nist.py`, `iaea.py`, `planck.py`, `gwtc.py`, `gpb.py`);
+the tables and the scripts that fetched them are in `registry/data/`. `physics/tests/` mirrors the package;
+`tests/laws/` holds the named laws as tests, and what is not yet tested is listed in `tests/NOT_TESTED.md`. To start
+reading: `physics/observer/sheets/machine_sheet.py` (the storeys concept by concept), `physics/observer/universe.py`
+(a universe end to end), `physics/tests/laws/test_established.py` (what is claimed against the literature).
+
+**The settings file.** `src/python/physics/config.py` holds every setting with its meaning, its kind (given, put in, ansatz,
 reading, numerical, borrowed law, found law), the functions that use it and its price (whole number, fraction,
 algebraic number, measured real). A module that uses a borrowed law declares it, `BORROWED_LAWS = ("law_...",)`, and
 is listed in that law's `used_by`; `test_config` checks that the two agree, and a borrowed law becomes found only by a
-test. `physics.labels.dials()` finds the settings that move an output, by nudging each one.
+test. `physics.observer.dictionary.dials()` finds the settings that move an output, by nudging each one.
 
 **Lean, by choice, afterwards,** for exact statements a reader cannot check by running code, for the claims the papers
 rest on, for a settled result read a second time, and for a named law made whole. The Python docstring then cites the
@@ -100,7 +112,9 @@ Build one module at a time on a laptop (`lake build <Module>`): the trunk alone 
 some modules need up to 16 GB (`tools/heavy_modules.log`; `tools/claim.py` flags the heavy modules a claim depends on).
 `tools/build_site.sh` runs the generators (`scripts/spine_index.py`, `scripts/registry.py map`, `scripts/webbook.py`,
 `tools/claim_pages.py`), which write the pages into `site/` and the indexes into `docs/`. `site/` is not tracked; open
-`site/note.html` or `site/one-map.html` in a browser.
+`site/note.html` or `site/one-map.html` in a browser. The site's menus, section lines and each page's place change only
+through the one table in `docs/SITE-NAV.md` and its check (`tools/check_site_nav.py`); every page has a light and a
+dark theme.
 
 ## 8. Gates before a pull request
 
@@ -129,7 +143,10 @@ when a contribution carries one of its results (for example a proof that fills a
 objection), with each person's part stated in the usual roles (CRediT). Each released version stands as it was
 released.
 
-## 10. Commits
+## 10. How a change lands
 
-Plain messages, made with `tools/commit.py` (it refuses what [`METHOD.md`](METHOD.md#rule-7) rule 7 refuses). Cite
-only files that are in the repository.
+A change runs the tests it touches (`python3 tools/touched_tests.py` lists them; the whole suite only when asked), and
+after a change to the package `tools/targets_watch.py` runs every expected failure, so that a target the change
+reached is seen at once. Commits are made with `tools/commit.py`, which takes the author from `CITATION.cff`, checks a
+run's lab notes and runs the targets watch; messages are plain and cite only files in the repository. Work reaches
+`main` only by a reviewed pull request.

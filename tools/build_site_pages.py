@@ -375,7 +375,7 @@ def _method_summary_lines(root: str, limit: int = 4) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     for m in re.finditer(r"^##\s+([^\n]+)\n+(.*?)(?=^##\s|\Z)", txt, re.M | re.S):
         heading = re.sub(r"^\d+\.\s+", "", m.group(1).strip())     # a rule's number: the list numbers it
-        if heading.lower().startswith("the code"):
+        if heading.lower().startswith("what holds"):          # the closing table, not a principle
             continue
         body_lines = []
         for ln in m.group(2).splitlines():
@@ -921,7 +921,7 @@ def build_index(root: str, site_dir: str) -> None:
 <section id="method">
   <h2><span class="num">1</span> {sw_html('home.method_title')}</h2>
   <ol class="method-list">{method_items_html}</ol>
-  <p class="meta-line"><a href="method.html">Method</a> · <a href="method.html#code">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">{sw_html('home.method_pdfs')}</a></p>
+  <p class="meta-line"><a href="method.html">Method</a> · <a href="{REPO_URL}/tree/main/src/python/physics">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">{sw_html('home.method_pdfs')}</a></p>
 </section>
 
 <section class="counts-foot" id="counts" aria-label="Registry counts">

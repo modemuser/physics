@@ -38,8 +38,8 @@ from physics.observer import quantum, si
 from physics.data import codata
 from physics.modem import projection
 from physics.modem.translation import unification
-from physics.observer.nuclei import few_body, nucleon_views
-from physics.observer.particles import hadrons, kinematics, koide_table, masses
+from physics.observer.nuclei import nucleon_views
+from physics.observer.particles import hadrons, kinematics, koide_table, neutron_proton_step
 from physics.data import pdg as PM
 
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -174,25 +174,10 @@ def _z_mass_from_fermi() -> float:
     return _w_mass_from_fermi() / math.sqrt(1 - unification.hinge_weak_angle())
 
 
-def _down_up_step_in_electrons() -> float:
-    """(m_d - m_u)/m_e under the standing doublets at ring mode 0 (run 2382: m_u = 0, m_d = m_e)"""
-    dbl, tabs = masses.standing_doublets(), masses.mass_tables()
-    d_day, u_day = masses.standing_day(dbl["H_d"]), masses.standing_day(dbl["H_u"])
-
-    def at_mode_zero(day: Any, key: str) -> float:
-        return max((m.m for m in masses.masses_by_mode(day, *tabs[key]) if m.k_left == 0 and m.k_right == 0),
-                   default=0)
-    return (at_mode_zero(d_day, "d|Qd") - at_mode_zero(u_day, "u|Qu")) / at_mode_zero(d_day, "e|L")
-
-
 def _neutron_step() -> float:
-    """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u) (hadrons.neutron_proton_step; one quark changes, CRY-NEW-171):
-    the down-up step in electron masses (the PDG's m_e as the unit), the light in units alpha hbar c/u = alpha m_N c^2
-    over u/(hbar/(m_N c)), the raster's unit from tick_laws.walk_scale; alpha(0) from CODATA, m_N CODATA's mean; in MeV"""
-    m_n = few_body.nucleon_rest_energy()
-    _, u_over_compton = few_body.walk_scale(m_n)
-    light_unit = codata.value("fine-structure constant")[0] * m_n / u_over_compton
-    return hadrons.neutron_proton_step(_down_up_step_in_electrons() * _mev("S003M"), light_unit)
+    """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u) in MeV (observer.particles.neutron_proton_step; one quark
+    changes, CRY-NEW-171): the down-up step at ring mode 0 in electron masses, the light from the quark roots"""
+    return neutron_proton_step.step()
 
 
 # -- the list ---------------------------------------------------------------------------------------------------------

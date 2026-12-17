@@ -15,6 +15,9 @@ The targets, each a test:
   * every number of the new panels is the package's: the tick's ring of each root, the Coxeter element's turn, the
     Weyl walk on the body-centred cube (physics.observer.quantum.walk), the seventy stages at E16
     (physics.observer.spacetime.higher);
+  * the stages draw our three-space in 3D again (the old scene's view: our four links a tetrahedron, the shared links
+    the sheet, line or point where planes and lines meet, B's body and the shared slice each moving at the package's
+    speed), and a stage holds long enough to see it, the view turning slowly while it holds;
   * the dropped scenes are listed in visuals/DROPPED.md with their reason; their sources are gone;
   * the holodeck stays parked; no retired word, no old-map id, every claim link resolves.
 
@@ -239,12 +242,89 @@ def test_the_stages_are_the_packages() -> None:
 
 
 def test_the_stages_time_view_moves() -> None:
-    """The time view (B's body projected onto ours) moves with the one clock: B's worldline grows through the tick
-    from the origin, and the last stages leave a fading trail (the owner, 18 Dec: "The time view doesn't do anything. It
+    """The time view (B's body projected onto ours) moves with the one clock: B's worldline grows from the origin while
+    its stage holds, and the last stages leave a fading trail (the owner, 18 Dec: "The time view doesn't do anything. It
     doesn't move")."""
     fn = _fn("drawStages")
-    assert "st.within" in fn, "the worldline grows through the tick"
+    assert re.search(r"grow = [^;]*hold", fn), "the worldline grows through the stage's hold"
     assert "trail" in fn, "the last stages fade behind the current one"
+
+
+# The owner, 18 Dec, on the old scene of the seventy stages: "Looking at the 70 stages visual, the old one was clearly
+# better. It would tick too fast to see the actual 3-dimensional rendering, basically, where planes and lines meet, but it
+# was clearly better. We should bring it back somehow."
+MIN_STAGE_SECONDS = 5          # a stage holds at least this long at the page's default speed, to see the planes and lines
+
+
+def _v2(kin: dict) -> "Fraction":
+    return kin["p_sq"] / kin["T_sq"]
+
+
+def test_the_stages_draw_the_3d_view() -> None:
+    """The old scene's 3D view, back in the stages layer: our three-space with our four links as a tetrahedron, the links
+    B shares with ours where planes and lines meet (all of it, a sheet, a line, a point), that shared slice moving at
+    its own speed and B's body at rest, projected onto ours, moving at its speed; drawn through a projection function.
+    Every number is the package's: the speeds from physics.observer.spacetime.higher.link_kinematics, the directions
+    from our links (physics.modem.modem.SCREEN_LINKS), the old scene's numbers recovered (v = 3/13, sqrt 3/7, 1/5; the
+    slice's 1/3, 1/sqrt 3, 1)."""
+    from fractions import Fraction
+    from physics.modem import modem as MM
+    from physics.observer.spacetime import higher as HI
+    js, fn = _js(), _fn("drawStages")
+    assert "function proj3(" in js and "proj3(" in fn, "the 3D view is drawn through its projection"
+    for key in ("SG.space", "B.dir", "B.v", "B.slice_dir", "B.slice_v"):
+        assert key in fn, f"drawStages does not draw {key}"
+    for k in (4, 3, 2, 1):
+        assert f"B.shared === {k}" in fn, f"the shared slice with {k} links is not drawn"
+    sg = _data()["stages"]
+    A = HI._ours()
+    L = np.asarray(MM.SCREEN_LINKS, dtype=float)
+    space = [L[1:, j] / np.linalg.norm(L[1:, j]) for j in A]
+    assert np.allclose(np.array(sg["space"]), np.array(space), atol=1e-9), "our space: our four links' directions"
+    body_v2, slice_v2 = {}, {}
+    for st in sg["stages"]:
+        c = [Fraction(x) for x in st["on_ours"]]
+        v2 = _v2(HI.link_kinematics(c, 12))
+        assert st["v2"] == str(v2) and abs(st["v"] - math.sqrt(v2)) < 1e-12, st["links"]
+        s = sum(float(cj) * L[1:, j] for cj, j in zip(c, A))
+        t = sum(float(cj) * L[0, j] for cj, j in zip(c, A))
+        assert abs(np.linalg.norm(s) / t - st["v"]) < 1e-9, "the speed is the projected body's own"
+        assert np.allclose(st["dir"], s / np.linalg.norm(s) if np.linalg.norm(s) > 1e-12 else 0, atol=1e-9)
+        shared = [j for j in A if j in st["links"]]
+        if shared:
+            sv2 = _v2(HI.link_kinematics([int(j in shared) for j in A], 12))
+            assert st["slice_v2"] == str(sv2) and abs(st["slice_v"] - math.sqrt(sv2)) < 1e-12
+            ss = sum(L[1:, j] for j in shared)
+            assert np.allclose(st["slice_dir"], ss / np.linalg.norm(ss) if np.linalg.norm(ss) > 1e-12 else 0, atol=1e-9)
+            slice_v2.setdefault(st["shared"], set()).add(sv2)
+        else:
+            assert st["slice_v2"] is None and st["slice_dir"] is None
+        body_v2.setdefault(st["shared"], set()).add(v2)
+    assert body_v2 == {4: {0}, 3: {Fraction(9, 169)}, 2: {Fraction(3, 49)}, 1: {Fraction(1, 25)}, 0: {0}}, body_v2
+    assert slice_v2 == {4: {0}, 3: {Fraction(1, 9)}, 2: {Fraction(1, 3)}, 1: {Fraction(1)}}, slice_v2
+    assert [st["v_str"] for st in sg["stages"] if st["shared"] in (3, 2, 1)][:1] == ["3/13"]
+    assert {st["shared"]: st["slice_v_str"] for st in sg["stages"] if st["shared"]} == {4: "0", 3: "1/3", 2: "1/√3", 1: "1"}
+
+
+def test_a_stage_holds_long_enough_to_see() -> None:
+    """A stage holds MIN_STAGE_SECONDS or more at the page's default speed, on the page's one clock (its ticks, its
+    speed control; the rest of the page keeps its pace), and the 3D view turns slowly while it holds, so the planes and
+    lines read. The stages come in turn by how many links they share (a sheet, a line, a point, none, ours), so every
+    kind shows within the first minute."""
+    js, fn = _js(), _fn("drawStages")
+    sg = _data()["stages"]
+    m = re.search(r"<input type='range' id='mp-speed'([^>]*)>", _page())
+    assert m, "the page's speed control"
+    speed = float(re.search(r"value='([^']+)'", m.group(1)).group(1))
+    assert "const per = 1 / +speed.value;" in js, "the one clock: a tick lasts 1/speed seconds"
+    assert sg["hold_ticks"] / speed >= MIN_STAGE_SECONDS, f"a stage holds {sg['hold_ticks'] / speed} s"
+    assert "SG.hold_ticks" in fn and "st.T % n" not in fn, "the stage is held, not changed every tick"
+    assert "st.T" in fn, "the stages read the one clock"
+    assert "SG.turn_per_tick" in fn and sg["turn_per_tick"] > 0, "the 3D view turns while the stage holds"
+    assert 0.5 <= sg["hold_ticks"] * sg["turn_per_tick"] <= math.pi, "a slow turn: between a twelfth and half a turn a stage"
+    order = sg["order"]
+    assert sorted(order) == list(range(sg["count"])), "every stage, once"
+    assert [sg["stages"][i]["shared"] for i in order[:5]] == [3, 2, 1, 0, 4], "every kind within the first five"
 
 
 def test_the_dropped_scenes_are_listed_and_gone() -> None:

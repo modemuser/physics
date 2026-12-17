@@ -1009,7 +1009,8 @@ def _expanded_paper(name: str) -> str:
                       lambda m: "" if m.group(1).startswith(_CADENCE_SKIP) else read(m.group(1)), text)
 
     text = read(name)
-    text = text[text.find("\\begin{document}"):]
+    start = text.find("\\begin{document}")
+    text = text[start:] if start >= 0 else text     # a section file (no \\begin{document}) is read whole
     return re.split(r"\\bibliography(?:style)?\{", text, maxsplit=1)[0]
 
 
@@ -1066,7 +1067,6 @@ def test_the_note_and_the_letter_keep_their_cadence() -> None:
         if name == "letter" and c["words"] > CADENCE_LETTER_WORDS:
             problems.append(f"letter: {c['words']} words of prose (at most {CADENCE_LETTER_WORDS})")
     assert not problems, "\n".join(problems)
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -26,7 +26,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from physics.tests.targets import run_module
+from physics.tests.targets import expected_failure, run_module
 
 ROOT = Path(__file__).resolve().parents[4]          # the repository (this file is src/python/physics/tests/)
 PAPER = ROOT / "paper"
@@ -741,6 +741,62 @@ def test_the_first_title_is_retired() -> None:
     assert not hits, f"the first title still in ({len(hits)}):\n" + "\n".join(hits[:40])
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert f"{PDF_STEM}-$L-$v.pdf" in ci and f"{PDF_STEM}-$L.pdf" in ci, "CI does not name the PDFs by the new stem"
+
+
+# The article keeps the cadence in its body (procedure rule 10; Tom, 18 Dec: "don't forget the article. The book can be
+# more dense"): short prose with its derivations displayed, detail to the appendices and the book. Its displays may run
+# to several lines; its prose holds the note's limit of inline formulas per 100 words, and a paragraph at most eight.
+# The appendices (A the ledger, B the targets not reached) stay dense and are not read here.
+ARTICLE_CADENCE_PER_PARAGRAPH = 8
+ARTICLE_BODY = ("1-e8-to-spacetime", "2-tick-and-standard-model", "3-gravity", "4-quantum", "5-masses",
+                "6-put-in-and-not-reached")
+
+
+def _article_section_cadence(section: str) -> None:
+    from physics.tests.test_paper import CADENCE_INLINE_PER_100_WORDS, cadence
+    c = cadence("article/" + section)
+    problems = []
+    if c["per_100_words"] > CADENCE_INLINE_PER_100_WORDS:
+        problems.append(f"article {section}: {c['inline']} inline formulas in {c['words']} words, "
+                        f"{c['per_100_words']:.1f} per 100 words (at most {CADENCE_INLINE_PER_100_WORDS})")
+    crowded = [(n, start) for n, _, start in c["paragraphs"] if n > ARTICLE_CADENCE_PER_PARAGRAPH]
+    if crowded:
+        problems.append(f"article {section}: {len(crowded)} paragraphs with more than {ARTICLE_CADENCE_PER_PARAGRAPH} "
+                        f"inline formulas, the first: {crowded[0][1]}")
+    assert not problems, "\n".join(problems)
+
+
+_ARTICLE_CADENCE_MISS = "the article's body has not yet been rewritten in cadence (18 Dec: 9.5 inline per 100 words)"
+
+
+@expected_failure(_ARTICLE_CADENCE_MISS)
+def test_the_article_keeps_its_cadence_1() -> None:
+    _article_section_cadence(ARTICLE_BODY[0])
+
+
+@expected_failure(_ARTICLE_CADENCE_MISS)
+def test_the_article_keeps_its_cadence_2() -> None:
+    _article_section_cadence(ARTICLE_BODY[1])
+
+
+@expected_failure(_ARTICLE_CADENCE_MISS)
+def test_the_article_keeps_its_cadence_3() -> None:
+    _article_section_cadence(ARTICLE_BODY[2])
+
+
+@expected_failure(_ARTICLE_CADENCE_MISS)
+def test_the_article_keeps_its_cadence_4() -> None:
+    _article_section_cadence(ARTICLE_BODY[3])
+
+
+@expected_failure(_ARTICLE_CADENCE_MISS)
+def test_the_article_keeps_its_cadence_5() -> None:
+    _article_section_cadence(ARTICLE_BODY[4])
+
+
+@expected_failure(_ARTICLE_CADENCE_MISS)
+def test_the_article_keeps_its_cadence_6() -> None:
+    _article_section_cadence(ARTICLE_BODY[5])
 
 
 def main() -> int:

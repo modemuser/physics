@@ -108,6 +108,54 @@ def test_the_lead_states_the_coefficient_not_reached() -> None:
     assert f"{coef:.4f}" in lead and "8/5" in lead
 
 
+# ---- the home page's short section (the owner, 18 Dec: "isn't this also front page material? Like a short section
+# showing how useful this framework could already be"; "I don't really want to make the homepage too long") ----------
+
+HOME_SERIES = ("qed", "hist", "work")
+
+
+@functools.lru_cache(maxsize=None)
+def _home() -> str:
+    return B.home_section()
+
+
+def test_the_home_section_is_short_and_links_the_page() -> None:
+    """Target: the home page's section on the sum over histories is a heading, a few lines and one figure (the
+    Feynman page's chart, compact: QED's diagrams, the histories and the matrix power's work), its words site words,
+    and it links the Feynman diagrams page."""
+    from site_words import sw
+    h = _home()
+    assert h.startswith('<section id="sum-over-histories"') and h.rstrip().endswith("</section>"), h[:80]
+    assert f"<h2>{html.escape(sw('home.soh_title'))}</h2>" in h
+    assert re.search(r"<a href=['\"]feynman\.html['\"]", h), "the home section does not link the Feynman page"
+    assert h.count("<figure") == 1 and h.count("<svg class='fdc fdc-wide'") == 1 and h.count("<svg class='fdc fdc-narrow'") == 1
+    prose = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", h, re.S)
+    words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in prose)
+    assert 0 < words <= 90, f"the home section runs to {words} words of prose: keep it short"
+
+
+def test_the_home_sections_numbers_are_the_packages() -> None:
+    """Every point of the home figure and every number in its lines is the package's (collapse over a day on the
+    electron's line with the photon's corners) or the published data's (QED's diagrams), and the coefficient not
+    reached is the modem's read-out's."""
+    h, c, qed = _home(), _collapse(), B.qed_diagrams()
+    wide = h[h.index("<svg class='fdc fdc-wide'"):]
+    wide = wide[:wide.index("</svg>")]
+    want = {"qed": [(2 * n, v) for n, v in qed.items()], "hist": list(enumerate(c.histories)),
+            "work": list(enumerate(c.multiply_adds))}
+    assert set(re.findall(r"data-series='(\w+)'", wide)) == set(HOME_SERIES)
+    for key, pts in want.items():
+        g = wide[wide.index(f"data-series='{key}'"):]
+        got = [(int(k), int(v)) for k, v in re.findall(r"data-k='(\d+)' data-v='(\d+)'", g.split("</g></g>")[0])]
+        assert got == pts, (key, got[:3], pts[:3])
+    text = html.unescape(re.sub(r"<[^>]+>", " ", " ".join(re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", h, re.S))))
+    coef = AM.one_loop_modem_value(AM.lines()["e"][0], DAY, AM.theta_turn).real * B.alphabet.turn()
+    for shown in (f"{qed[max(qed)]:,}", f"{c.multiply_adds[0]:,}", f"{coef:.2f}"):
+        assert shown in text, (shown, text)
+    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
+        assert n in {f"{qed[max(qed)]:,}", f"{c.multiply_adds[0]:,}", f"{coef:.2f}", str(max(qed))}, (n, text)
+
+
 def main() -> int:
     for k, t in list(globals().items()):
         if k.startswith("test_"):

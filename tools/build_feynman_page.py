@@ -359,9 +359,9 @@ def lead_table(d: dict) -> str:
                     f"<td class='num'>{c.histories[k]:,}</td><td class='num'>{c.returning[k]:,}</td>"
                     f"<td class='num'>{_int(c.signed[k])}</td><td class='num'>{c.multiply_adds[k]:,}</td></tr>")
     grows = (f"<tr class='grows'><th scope='row' colspan='2'>{sw_html('fd.th_grows')}</th>"
-             f"<td class='num'>\\(\\sim n!\\)</td>"
-             f"<td class='num'>\\(\\binom{{N}}{{k}}\\,{d['first']}^{{\\lceil k/2\\rceil}}{d['turned'][0]}^{{\\lfloor k/2\\rfloor}}\\)</td>"
-             f"<td></td><td></td><td class='num'>\\(O(k\\,N\\,\\mathrm{{nnz}}\\,C)\\)</td></tr>")
+             f"<td class='num'>\\(O(n!)\\)</td>"
+             f"<td class='num'>\\(O(c^n)\\)</td>"
+             f"<td></td><td></td><td class='num'>\\(O(n)\\)</td></tr>")
     return (
         "<div class='table-scroll'><table class='data fd-table' id='fd-lead-table'><thead><tr>"
         f"<th class='num'>{sw_html('fd.th_order')}</th><th>{sw_html('fd.th_loops')}</th>"

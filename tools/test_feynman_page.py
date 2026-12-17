@@ -101,6 +101,19 @@ def test_the_facts_link_tests_that_exist() -> None:
             "test_target_the_two_loop_coefficient_is_petermanns"} <= names    # what is not reached, linked
 
 
+def test_the_grows_like_row_is_plain_big_o_in_the_loops() -> None:
+    """Target (the owner, 18 Dec: "can we like say QED diagrams grow by O of n factorial, and then the history by
+    something to the k, and then matrix power is O of n basically?"): the table's last row says, in one variable n, the
+    number of loops: QED's diagrams O(n!), the histories O(c^n), the matrix power's work O(n); the exact laws stay in
+    the facts below the table."""
+    page = _page()
+    row = re.search(r"<tr class='grows'>(.*?)</tr>", page, re.S)
+    assert row, "no grows-like row"
+    cells = re.findall(r"\\\((.*?)\\\)", row.group(1))
+    assert cells == ["O(n!)", "O(c^n)", "O(n)"], cells
+    assert "binom{N}{k}" in page.split("<tr class='grows'>", 1)[1], "the exact law of the histories left the page"
+
+
 def test_the_lead_states_the_coefficient_not_reached() -> None:
     p = _page()
     lead = p[p.index('id="reached"'):p.index('id="rules"')]

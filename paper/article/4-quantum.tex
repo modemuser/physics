@@ -59,6 +59,7 @@ g(\text{roots}) = \tfrac12, \qquad g(\text{roots} \cup \text{shell } 2) = \tfrac
 \]
 shell 2 being the lines of the lattice vectors of norm 4 and shell 3 those of norm 6. The gap narrows, and on these shells it does not close.
 
+% abstract: Born's rule
 \paragraph{In every direction it closes.} If the reading is never below nothing in any direction of the observer, its eigenvalues are never below nothing and add to one, and the state's certainty leaves room for one eigenvalue only:
 \[
 r^{T}Mr \ge 0 \ \text{for all } r \;\Longrightarrow\; \lambda_i \ge 0,\ \ \sum_i\lambda_i = 1, \qquad 1 = \Psi^{T}M\Psi = \sum_i \lambda_i\,(v_i\cdot\Psi)^2 \le \max_i \lambda_i \le 1 ,
@@ -135,6 +136,7 @@ D = \tfrac12\,\big(1\otimes e_y - e_y\otimes 1 + e_z\otimes e_x - e_x\otimes e_z
 \]
 It singles out no direction.
 
+% abstract: the correlation -a.b
 \paragraph{The correlation.} Read along $a$ at one end and $b$ at the other by Born's rule as a quadratic form, with the projections on the two outcomes,
 \begin{gather*}
 \Pi_n^{x} = \tfrac12\,(1 + x A_n), \quad x = \pm1, \\
@@ -296,6 +298,7 @@ the kernel being the transform of $1/r$. For a bound level the left side takes o
 p_0^2 = -2\mu E: \qquad \Big(\frac{p^2}{2\mu} - E\Big)\,\phi = \frac{p_0^2 + p^2}{2\mu}\,\phi .
 \]
 
+% abstract: Fock's sphere
 \paragraph{Fock's projection.} Fock~\cite{fock1935} projects momentum space stereographically onto the unit sphere $S^3$,
 \[
 \xi = \Big(\frac{2p_0\,\mathbf p}{p_0^2 + p^2},\ \frac{p_0^2 - p^2}{p_0^2 + p^2}\Big) = (\vec\xi, \xi_4), \qquad |\xi| = 1 .
@@ -334,11 +337,12 @@ which the package computes by quadrature for the first seven degrees \mk{C CRY-N
 \]
 and the Coulomb equation is the sphere's Laplacian.
 
+% abstract: hydrogen's levels
 \paragraph{The levels and their $n^2$.} A solution on the harmonics of degree $n - 1$ needs the kernel's number times the coupling to be one, which fixes the level:
 \[
 \frac{k\mu}{p_0}\cdot\frac1n = 1, \qquad p_0 = \frac{k\mu}{n}, \qquad E_n = -\frac{p_0^2}{2\mu} = \frac{E_1}{n^2}, \qquad E_1 = -\frac{\mu k^2}{2} ,
 \]
-where $E_n$ is hydrogen's $n$-th level, not a storey.
+where $E_n$ is hydrogen's $n$-th level, not a storey \mk{C CRY-NEW-430}.
 
 \paragraph{The multiplicity.} Level $n$ holds all harmonic polynomials of degree $n - 1$ in four coordinates, as many as the polynomials of that degree less those of two degrees lower. On them the Casimir of $SO(4)$ is fixed, and the turns of space, the $SO(3)$ that fixes the fourth coordinate, split them by orbital number:
 \[

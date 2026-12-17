@@ -38,6 +38,7 @@ The same number is the Coxeter polynomial at one. The characteristic polynomials
 \]
 a theorem in Lean for $n = 9$ to $16$ and computed exactly from $3$ to $16$; it fails at $n = 1, 2$ \mk{L CRY-1211; C CRY-NEW-351}. It is the Coxeter polynomial of $E_n$ as Gross, Hironaka and McMullen state it~\cite{gross2009}. On a tree the Coxeter element and the Cartan matrix are tied by a standard identity: write $C_n = U + U^T$ with $U$ upper triangular and ones on its diagonal; then $c_n = -U^{-1}U^T$, so $1 - c_n = U^{-1}C_n$ and $P_n(1) = \det(1 - c_n) = \det C_n$~\cite{humphreys1990}. The right-hand side of the formula vanishes at $x = 1$, and its derivative there is $-(n - 2) + 2 + 5 = 9 - n$; so $P_n(1) = 9 - n$, the determinant again, now as the value at one of the polynomial whose roots are the turn's eigenvalues.
 
+% abstract: the form is degenerate at nine
 \paragraph{Three regimes, by congruence}
 The sign of $9 - n$ sorts the storeys, and Sylvester's law of inertia says how. In our numbering the leading principal minors of $C_n$ are the determinants of the smaller storeys, $D_1, \dots, D_n$; for $n \le 8$ every one is positive, so the form is positive definite, of inertia $(n, 0, 0)$ (positive, negative, null). At $n = 9$ the vector
 \[

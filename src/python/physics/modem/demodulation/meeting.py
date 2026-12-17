@@ -23,6 +23,8 @@ The machine imports nothing from here; the rewrite is the modem setting the mach
 """
 from __future__ import annotations
 
+from types import MappingProxyType
+
 import itertools
 from collections import defaultdict
 from fractions import Fraction
@@ -104,14 +106,14 @@ def invert(g: Sequence[int]) -> Vec | None:
 
 
 @lru_cache(maxsize=1)
-def _pair_sums() -> dict[Vec, tuple[tuple[int, int], ...]]:
+def _pair_sums() -> MappingProxyType:
     """Every unordered pair of roots (i <= j) by its sum."""
     R = np.array(e8.ROOTS, dtype=np.int64)
     out: dict[Vec, list[tuple[int, int]]] = defaultdict(list)
     for i in range(len(R)):
         for j, s in enumerate((R[i] + R[i:]).tolist()):
             out[tuple(s)].append((i, i + j))
-    return {k: tuple(v) for k, v in out.items()}
+    return MappingProxyType({k: tuple(v) for k, v in out.items()})
 
 
 def _sets(s: Vec, k: int) -> list[Outcome]:

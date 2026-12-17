@@ -142,7 +142,7 @@ def patch(radius: float) -> dict[str, Any]:
              for kind, target in enumerate(lengths) if abs(float(dmat[i, j]) - target) < 1e-5]
     corners = [list(hidden([sum(c) for c in zip(*comb)]))
                for k in range(1, 5) for comb in itertools.combinations(screen.five_chi(), k)]
-    rho = area(win) / math.sqrt(5.0)
+    rho = area(win) / (2 * phi - 1)   # sqrt 5 = 2 phi - 1
     return {"radius": float(radius), "density": float(rho), "expected_count": float(rho * alphabet.half_turn() * radius ** 2),
             "count": int(len(xy)), "edge_length": d_edge, "edge_lengths": [float(v) for v in lengths],
             "points": [[float(x), float(y)] for x, y in xy], "edges": edges,

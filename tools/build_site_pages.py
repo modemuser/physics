@@ -777,7 +777,6 @@ def _render_card(card: dict) -> str:
     )
 
 
-HOME_LAWS_SHOWN = 15   # the laws open on the home page before the fold (one screen of rows; a layout number)
 WORDS_A_MINUTE = 200   # a reader's pace through technical prose, for the start card's lengths (a layout number)
 
 
@@ -804,6 +803,40 @@ def _start_length(minutes: int) -> str:
     if minutes < 90:
         return sw("home.start_minutes", n=max(5, 5 * round(minutes / 5)))
     return sw("home.start_hours", n=round(minutes / 60))
+
+
+ANSWER_STATES = ("part", "notyet", "open", "done")   # the order the answers' states are counted in
+
+
+def _qa_column(page: str) -> str:
+    """One companion page in brief (the owner, 18 Dec): each group of paper/<page>.tex one fold, its summary the
+    group's title, its count and (answers) a chip for each state with its count; open, its questions one line each, an
+    answer's state as the Answers page draws it and the question a link to its heading. Every group starts
+    closed, so the home page is no longer than before (the owner: "You should be able to reach the footer in a
+    reasonable amount of time"). Read once by webbook.page_outline, never listed here."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import webbook
+    groups = webbook.page_outline(page)
+    folds = []
+    for g in groups:
+        states = collections.Counter(q["state"] for q in g["questions"] if q["state"])
+        chips = "".join(f' <span class="qa-chip">{webbook.answer_badge(k)} {states[k]}</span>'
+                        for k in ANSWER_STATES if states.get(k))
+        items = "".join(
+            f'<li>{webbook.answer_badge(q["state"]) + " " if q["state"] else ""}'
+            f'<a href="{page}.html#{html.escape(q["id"])}">{q["html"]}</a></li>'
+            for q in g["questions"])
+        folds.append(f'<details class="qa-group"><summary><span class="qa-title">{g["title"]}</span>'
+                     f' <span class="qa-n">{len(g["questions"])}</span>{chips}</summary><ul>{items}</ul></details>')
+    total = sum(len(g["questions"]) for g in groups)
+    if page == "answers":
+        states = collections.Counter(q["state"] for g in groups for q in g["questions"] if q["state"])
+        counts = " · ".join(f'{webbook.answer_badge(k)} {states.get(k, 0)}' for k in ANSWER_STATES)
+        sub = f'<p class="qa-counts">{sw_html("home.qa_answers_count", count=sum(states.values()))} {counts}</p>'
+    else:
+        sub = f'<p class="qa-counts">{sw_html("home.qa_questions_count", count=total)}</p>'
+    return (f'<div class="qa-column" data-page="{page}"><h3><a href="{page}.html">{sw_html("home.qa_" + page)}</a></h3>'
+            f'{sub}{"".join(folds)}</div>')
 
 
 def build_index(root: str, site_dir: str) -> None:
@@ -857,9 +890,6 @@ def build_index(root: str, site_dir: str) -> None:
     misses_est_html = "".join(_render_card(c) for c in data["misses_established"])
     misses_missing_html = "".join(_render_card(c) for c in data["misses_missing"])
 
-    import small_tables
-    laws = small_tables.laws_table(root, prefix="")   # the Tables page's first table, from the same rows, whole
-    laws_html = small_tables.render_folded(laws, HOME_LAWS_SHOWN, sw("home.laws_more", n=len(laws.rows) - HOME_LAWS_SHOWN, total=len(laws.rows)))
 
     lengths = {lvl: reading_minutes(root, lvl) for lvl in ("note", "letter", "article", "book")}
     longer_html = ", ".join(
@@ -891,13 +921,13 @@ def build_index(root: str, site_dir: str) -> None:
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
-<section id="laws-reached">
-  <h2>{sw_html('home.laws_title')}</h2>
-  <p class="lead">{html.escape(laws.question)}</p>
-  {laws_html}
-  <p class="meta-line">{html.escape(laws.note)}</p>
-  <p class="meta-line">{sw_html('home.laws_tables')} <a href="sheets/index.html">{sw_html('home.laws_tables_link')}</a>.
-  {sw_html('home.laws_method')} <a href="method.html">{sw_html('home.laws_method_link')}</a>.</p>
+<section id="questions-and-answers">
+  <h2>{sw_html('home.qa_title')}</h2>
+  <p class="lead">{sw_html('home.qa_lead')}</p>
+  <div class="qa-columns">{_qa_column('answers')}{_qa_column('questions')}</div>
+  <p class="meta-line">{sw_html('home.qa_more')} <a href="answers.html">{sw_html('home.qa_answers_link')}</a> ·
+  <a href="questions.html">{sw_html('home.qa_questions_link')}</a>.
+  {sw_html('home.qa_method')} <a href="method.html">{sw_html('home.qa_method_link')}</a>.</p>
 </section>
 
 <section class="counts-foot" id="counts" aria-label="Registry counts">

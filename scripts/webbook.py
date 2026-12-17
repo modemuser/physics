@@ -62,6 +62,53 @@ def heading_ids(tex: str, kind: str = 'book', aliases: bool = False) -> list[str
     tags = re.findall(r'<(?:h[2-6]|span)\b[^>]*>', r.stdout)
     return [m.group(1) for t in tags if ('aria-hidden' in t) == aliases and (m := re.search(r'\bid="([^"]+)"', t))]
 
+
+def answer_badge(key: str) -> str:
+    """An answer's state as the Answers page draws it (answers.state_<key> in paper/site-words.tex; .astate in the CSS)."""
+    return f'<span class="astate astate-{key}">{sw_html("answers.state_" + key)}</span>'
+
+
+def page_outline(name: str) -> list[dict]:
+    """A companion page in brief, read once from paper/<name>.tex (answers: the open problems; questions: the referee's
+    objections): its groups (the \\section* titles) in order, each {'title', 'id', 'questions': [{'state' (key, or None
+    where the page gives none), 'html' (the question's words), 'id'}]}. The headings alone go through the page's own
+    preparation, reader and filter (pre(), READ_LATEX, webbook.lua), so every id is the id the page gives (an id
+    depends only on its heading and its section) and the words read as they do there. The pandoc pass is kept in
+    .cache/webbook/ by what it reads (the headings, the filter, the pandoc binary), so a build that finds it there runs
+    no command (tools/site_memo.py can then skip the home page's generator)."""
+    import hashlib
+    import shutil
+    tex = open(f'{root}/paper/{name}.tex', encoding='utf-8').read()
+    heads = []
+    for line in tex.splitlines():
+        if re.match(r'\\section\*\{', line):
+            heads.append(line.strip())
+        elif line.startswith('\\paragraph{'):
+            heads.append(line[:balanced(line, len('\\paragraph'))])
+    skeleton = pre('\n\n'.join(heads))
+    cmd = ['pandoc', '-f', READ_LATEX, '-t', 'html5', '--math-method=mathml', '--lua-filter',
+           root + '/scripts/webbook.lua', '-M', 'wbkind=questions', '--wrap=none']
+    exe = os.stat(os.path.realpath(shutil.which('pandoc') or 'pandoc'))
+    h = hashlib.sha256(f'{exe.st_size}:{exe.st_mtime_ns}\0{" ".join(cmd[:4] + cmd[6:])}\0{skeleton}\0'.encode('utf-8'))
+    h.update(open(root + '/scripts/webbook.lua', 'rb').read())
+    kept = os.path.join(CACHE_DIR, f'outline-{name}-{h.hexdigest()}.html')
+    if os.path.exists(kept):
+        out = open(kept, encoding='utf-8').read()
+    else:
+        out = subprocess.run(cmd, input=skeleton, capture_output=True, text=True, check=True).stdout
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        with open(kept + f'.{os.getpid()}.tmp', 'w', encoding='utf-8') as f:
+            f.write(out)
+        os.replace(kept + f'.{os.getpid()}.tmp', kept)
+    groups: list[dict] = []
+    for m in re.finditer(r'<h2\b[^>]*\bid="([^"]+)"[^>]*>(?:<span class="num">[^<]*</span>\s*)?(.*?)</h2>'
+                         r'|<span id="([^"]+)" class="runin"><strong>(.*?)</strong></span>\s*(?:WBASTATE(\w+)WB)?', out, re.S):
+        if m.group(1):
+            groups.append({'title': m.group(2).strip(), 'id': m.group(1), 'questions': []})
+        else:
+            groups[-1]['questions'].append({'state': m.group(5), 'html': m.group(4), 'id': m.group(3)})
+    return groups
+
 PDF_ICON_SVG = (
     "<svg class='pdf-ico' viewBox='0 0 16 16' width='14' height='14' aria-hidden='true' "
     "fill='none' stroke='currentColor' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'>"
@@ -311,7 +358,7 @@ $body$
     if md and md_title:
         cmd.extend(['-M', f'title={md_title}'])
     t = _pandoc_cached(cmd, d, d + '/out.html')   # pandoc writes beside its input: a page in site/ is only ever whole
-    badge = lambda k: f'<span class="astate astate-{k}">{sw_html("answers.state_" + k)}</span>'
+    badge = answer_badge
     t = re.sub(r'(<span id="[^"]*" class="runin">)(<strong>.*?</strong></span>) WBASTATE(\w+)WB ?',
                lambda m: f'{m.group(1)}{badge(m.group(3))} {m.group(2)} ', t)   # the badge inline in the heading, before the question
     t = re.sub(r'WBASTATE(\w+)WB ?', lambda m: badge(m.group(1)) + ' ', t)

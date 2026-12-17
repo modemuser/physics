@@ -603,22 +603,27 @@ table.sheet .src { display: block; margin-top: 0.25rem; color: var(--muted); fon
 }
 .anchor-alias { display: block; position: relative; top: -1rem; visibility: hidden; height: 0; }
 
-/* Homepage: the laws reached (the Tables page's first table, whole; the rows past the first screen in a fold) */
-#laws-reached h2 {
+/* Homepage: questions and answers (the two companion pages in brief: a column each, a fold a group, one line a question) */
+#questions-and-answers h2 {
   margin: 2.2rem 0 0.5rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--line);
 }
-#laws-reached .lead { margin: 0 0 0.6rem; color: var(--muted); }
-#laws-reached table.data { width: 100%; }
-#laws-reached table.data th, #laws-reached table.data td { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
-details.table-more > summary {
-  cursor: pointer;
-  margin: 0.5rem 0;
-  font: 600 14px/1.4 var(--font-ui);
-  color: var(--link);
-}
-details.table-more[open] > summary { margin-bottom: 0.3rem; }
+#questions-and-answers .lead { margin: 0 0 0.8rem; color: var(--muted); }
+.qa-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0.6rem 2.4rem; align-items: start; }
+.qa-column { min-width: 0; }
+.qa-column h3 { font: 700 1.05rem/1.35 var(--font-head); margin: 0 0 0.15rem; }
+.qa-column h3 a { color: inherit; text-decoration: none; }
+.qa-column h3 a:hover { text-decoration: underline; }
+.qa-counts { margin: 0 0 0.45rem; font: 13.5px/1.5 var(--font-ui); color: var(--muted); }
+details.qa-group { border-top: 1px solid var(--line); }
+details.qa-group:last-child { border-bottom: 1px solid var(--line); }
+details.qa-group > summary { cursor: pointer; padding: 0.38rem 0; font: 600 14.5px/1.45 var(--font-ui); }
+details.qa-group > summary .qa-n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; margin-right: 0.3em; }
+.qa-chip { white-space: nowrap; color: var(--muted); font-weight: 400; font-size: 13px; margin-right: 0.25em; }
+details.qa-group ul { list-style: none; padding: 0 0 0.5rem 1.1rem; margin: 0; }
+details.qa-group li { margin: 0 0 0.3rem; font: 14.5px/1.45 var(--font-body); }
+@media (max-width: 640px) { details.qa-group > summary { padding: 0.26rem 0; line-height: 1.35; } #questions-and-answers .lead { font-size: 1rem; } }
 h2 .num, h3 .num, h4 .num {
   color: var(--muted);
   font-weight: 400;

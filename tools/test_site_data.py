@@ -390,7 +390,7 @@ def check_front_page(site_dir: str) -> None:
     expected_sub = f"all sections: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
     assert "open items" in idx_txt
     assert expected_sub in idx_txt, expected_sub
-    for sec_id in ('id="where-it-stands"', 'id="laws-reached"', 'id="counts"'):
+    for sec_id in ('id="where-it-stands"', 'id="questions-and-answers"', 'id="counts"'):
         assert sec_id in idx_txt, sec_id
     assert 'id="reaches"' not in idx_txt and 'id="misses"' not in idx_txt, "doubled blocks #reaches/#misses must be removed"
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
@@ -726,8 +726,8 @@ def check_method(site_dir: str) -> None:
     assert method_sec is not None and [lab for _, lab, _ in method_sec[3]] == ["Method", "Proofs", "Progress"], method_sec
     about_sec = section_by_key("about")
     assert about_sec is not None and about_sec[1] == "About" and about_sec[2] == "how-it-was-made.html" and about_sec[3] == (), about_sec
-    laws_sec = idx_txt.split('id="laws-reached"', 1)[1].split("</section>", 1)[0]
-    assert 'href="method.html"' in laws_sec, "home: the line to the Method page"
+    answers_sec = idx_txt.split('id="questions-and-answers"', 1)[1].split("</section>", 1)[0]
+    assert 'href="method.html"' in answers_sec, "home: the line to the Method page"
     # the method page is an essay (17 Dec): its principles and the closing table of checks, no layout of the code
     assert '<section id="code"' not in txt, "method.html: the code's layout is CONTRIBUTING.md's"
     for token in ("test_config", "test_numbers", "test_sides", "test_targets"):
@@ -934,7 +934,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
 
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert 'id="where-it-stands"' in idx_txt
-    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="laws-reached"')
+    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="questions-and-answers"')
     for ds in bs.DATASETS:
         assert f'href="status/{ds}.html"' in idx_txt
         assert os.path.isfile(os.path.join(site_dir, "status", f"{ds}.html"))
@@ -2018,63 +2018,124 @@ def check_laws_table_derived_in(site_dir: str) -> None:
     assert n >= 10, n
 
 
-def _laws_rows(sec: str) -> list[tuple[str, str, str]]:
-    """(law, its claim link, its 'derived in' link) for every row of the laws tables in an HTML piece."""
-    out = []
-    for tr in re.findall(r"<tr><th scope='row'>.*?</tr>", sec, re.S):
-        first = re.search(r"<th scope='row'><a href='([^']+)'[^>]*>(.*?)</a></th>", tr, re.S)
-        tds = re.findall(r"<td>(.*?)</td>", tr, re.S)
-        m = re.fullmatch(r"<a href='([^']+)'>([^<]+)</a>", tds[0].strip()) if tds else None
-        assert first and m, f"a laws row lacks its claim link or its 'derived in' link: {tr[:200]!r}"
-        out.append((html.unescape(re.sub(r"<[^>]+>", "", first.group(2))).strip(), first.group(1), m.group(1)))
-    return out
-
-
 def check_home_without_how_we_work(site_dir: str) -> None:
     """Target (the owner, 18 Dec: "How we work? Yeah, no ... I don't know"): the home page has no "How we work"
-    section; the method is the Method page's job, and the home page points to it with one line under the laws."""
+    section; the method is the Method page's job, and the home page points to it with one line under the
+    questions and answers."""
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     main = idx_txt.split("<main", 1)[-1]
     assert 'id="method"' not in main, "the home page still has its How we work section (id='method')"
     assert "How we work" not in main, "the home page still says How we work"
     assert "class='method-list'" not in main and 'class="method-list"' not in main, "the home page still lists the method"
-    laws = re.search(r'<section id="laws-reached".*?</section>', main, re.S)
-    assert laws, "the home page has no laws section (id='laws-reached')"
-    assert re.search(r"href=['\"]method\.html['\"]", laws.group(0)), "the home page does not point to the Method page"
+    sec = re.search(r'<section id="questions-and-answers".*?</section>', main, re.S)
+    assert sec, "the home page has no questions and answers (id='questions-and-answers')"
+    assert re.search(r"href=['\"]method\.html['\"]", sec.group(0)), "the home page does not point to the Method page"
 
 
-def check_home_laws_table(site_dir: str) -> None:
-    """Target (the owner, 18 Dec: "The homepage should contain the meat ... some or all of the first 4 tables,
-    because this is the meat people are after"): the home page carries the laws the package reaches, once, as one
-    table: exactly the laws (names, order, count) of the Tables page's first table (its four parts), each with its
-    claim and its 'derived in' link to the book section, every link resolving to an existing page and anchor (read as
-    check_urls reads ids); under it one line sends the reader to Tools > Tables for the other tables."""
-    from check_urls import parse_ids
+def _companion_source(name: str) -> list[tuple[str, list[tuple[str | None, str]]]]:
+    """paper/<name>.tex (answers or questions) read on its own, not through the builder: its groups (the \\section*
+    titles) in order, each with its questions in order as (state key or None, the question's words in TeX)."""
+    tex = open(os.path.join(ROOT, "paper", f"{name}.tex"), encoding="utf-8").read()
+    groups: list[tuple[str, list]] = []
+    for line in tex.splitlines():
+        if m := re.match(r"\\section\*\{(.+)\}\s*$", line):
+            groups.append((m.group(1), []))
+        elif line.startswith("\\paragraph{") and groups:
+            i, depth = len("\\paragraph"), 0
+            for j in range(i, len(line)):
+                depth += {"{": 1, "}": -1}.get(line[j], 0)
+                if depth == 0:
+                    break
+            head = line[i + 1:j]
+            st = re.match(r"\\answerstate\{(\w+)\}", head)
+            groups[-1][1].append((st.group(1) if st else None, head[st.end():] if st else head))
+    return groups
+
+
+def _letters(s: str, tex: bool = False) -> str:
+    """The letters and digits of a heading outside its formulas, accents dropped: a TeX heading and its HTML compare
+    alike (Haag--{\\L}opusza\\'nski and Haag–Łopuszański)."""
+    import unicodedata
+    if tex:
+        s = re.sub(r"\$[^$]*\$", " ", s)
+        s = re.sub(r"\\(?:[A-Za-z]+|.)", "", s)
+    else:
+        s = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<math\b.*?</math>", " ", s, flags=re.S)))
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s).lower())
+
+
+def _runin_heads(page_html: str) -> dict[str, str]:
+    """id -> the heading's words, for every run-in question heading of a built companion page."""
+    return {m.group(1): m.group(2) for m in
+            re.finditer(r'<span id="([^"]+)" class="runin">(?:<span class="astate[^"]*">[^<]*</span>\s*)?<strong>(.*?)</strong></span>',
+                        page_html, re.S)}
+
+
+def _visible(s: str) -> str:
+    s = re.sub(r"<annotation\b.*?</annotation>", "", s, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
+
+
+def check_home_questions_and_answers(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "I'm not sure if we should add the laws table in the bottom ... Perhaps a better
+    thing would be an overview of the answers page"; then: readers "come to the page with questions", but "I don't
+    really want to make the homepage too long. You should be able to reach the footer in a reasonable amount of time"):
+    after Where it stands, in place of the laws table, one section shows both companion pages in brief, side by side:
+    What physics asks (paper/answers.tex) and What a referee asks (paper/questions.tex). Each group of a page is one
+    fold (<details>), closed, its summary the group's title, its count and, for the
+    answers, a chip for each state with its count; open, its questions one line each, exactly the source's (words, order,
+    count), an answer's state label as the Answers page draws it, each question a link to its own heading on its page
+    (an existing anchor, whose words are the link's). The answers' states are counted as the source has them. Links to
+    both pages and to the Method page."""
     from site_words import sw
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
-    m = re.search(r'<section id="laws-reached".*?</section>\s*(?=<section|\Z|<script|</main)', idx_txt, re.S)
-    assert m, "the home page has no laws section (id='laws-reached')"
+    main = idx_txt.split("<main", 1)[-1]
+    assert 'id="laws-reached"' not in main, "the home page still carries the laws table (id='laws-reached')"
+    m = re.search(r'<section id="questions-and-answers".*?</section>', main, re.S)
+    assert m, "the home page has no questions and answers (id='questions-and-answers')"
     sec = m.group(0)
-    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="laws-reached"'), "the laws come after Where it stands"
-    assert html.escape(sw("tb.q_laws")) in sec, "the laws section does not ask the Tables page's question"
-    heads = [html.unescape(re.sub(r"<[^>]+>", "", h)).strip() for h in re.findall(r"<th scope='col'>(.*?)</th>", sec, re.S)]
-    assert heads[:3] == [h.strip() for h in sw("tb.h_laws").split("·")], heads
-    home_rows = _laws_rows(sec)
-    tab_rows = _laws_rows("".join(re.findall(r"<section class='small-table' id='t-laws-\d+'.*?</section>", tables, re.S)))
-    assert len(tab_rows) >= 10, len(tab_rows)
-    assert [r[0] for r in home_rows] == [r[0] for r in tab_rows], (
-        f"the home page's laws ({len(home_rows)}) are not the Tables page's ({len(tab_rows)})")
-    ids_cache: dict[str, set] = {}
-    for law, claim, derived in home_rows:
-        assert os.path.isfile(os.path.join(site_dir, claim)), f"{law}: claim link {claim} does not resolve"
-        path, _, anchor = derived.partition("#")
-        target = os.path.normpath(os.path.join(site_dir, path))
-        assert os.path.isfile(target), f"{law}: {derived} does not resolve"
-        if target not in ids_cache:
-            ids_cache[target] = parse_ids(open(target, encoding="utf-8").read())
-        assert anchor and anchor in ids_cache[target], f"{law}: {derived}: no #{anchor} on that page"
-    assert re.search(r"href=['\"]sheets/index\.html['\"]", sec), "the laws section does not send the reader to Tables"
+    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="questions-and-answers"'), "it comes after Where it stands"
+    cols = re.findall(r'<div class="qa-column" data-page="(\w+)">(.*?)</div>\s*(?=<div class="qa-column"|</div>)', sec, re.S)
+    assert [c for c, _ in cols] == ["answers", "questions"], f"the two columns are not answers then questions: {[c for c, _ in cols]}"
+    for name, col in cols:
+        src = _companion_source(name)
+        assert len(src) >= 5 and sum(len(q) for _, q in src) >= 20, f"paper/{name}.tex read wrong"
+        heads = _runin_heads(open(os.path.join(site_dir, f"{name}.html"), encoding="utf-8").read())
+        folds = re.findall(r"<details class=\"qa-group\"( open)?>(.*?)</details>", col, re.S)
+        assert len(folds) == len(src), f"{name}: {len(folds)} groups on the home page, {len(src)} in the source"
+        assert not any(o for o, _ in folds), f"{name}: every group starts closed (the home page stays short)"
+        for (_, fold), (title, qs) in zip(folds, src):
+            summ = re.search(r"<summary>(.*?)</summary>", fold, re.S).group(1)
+            t = re.search(r'<span class="qa-title">(.*?)</span>', summ, re.S)
+            assert t and _letters(t.group(1)) == _letters(title, tex=True), f"{name}: group {title!r} is shown as {t and t.group(1)!r}"
+            n = re.search(r'<span class="qa-n">(\d+)</span>', summ)
+            assert n and int(n.group(1)) == len(qs), f"{name}: {title}: count {n and n.group(1)} is not the source's {len(qs)}"
+            chips = {k: int(c) for k, c in re.findall(r'<span class="astate astate-(\w+)">[^<]+</span>\s*(\d+)', summ)}
+            want = collections.Counter(st for st, _ in qs if st)
+            assert chips == dict(want), f"{name}: {title}: chips {chips} are not the source's {dict(want)}"
+            items = re.findall(r"<li>(.*?)</li>", fold, re.S)
+            assert len(items) == len(qs), f"{name}: {title}: {len(items)} questions on the home page, {len(qs)} in the source"
+            for li, (state, words) in zip(items, qs):
+                badge = re.match(r'\s*<span class="astate astate-(\w+)">([^<]+)</span>\s*', li)
+                if state is None:
+                    assert not badge, f"{words}: a state label the source does not give"
+                else:
+                    assert badge and badge.group(1) == state and badge.group(2) == sw("answers.state_" + state), (
+                        f"{words}: label {badge and badge.groups()} is not the source's {state!r}")
+                rest = li[badge.end():] if badge else li
+                a = re.fullmatch(rf'\s*<a href="{name}\.html#([^"]+)">(.*?)</a>\s*', rest, re.S)
+                assert a, f"{words}: the question is not one link to its place on {name}.html: {rest[:160]!r}"
+                assert _letters(a.group(2)) == _letters(words, tex=True), f"{_visible(a.group(2))!r} is not the source's {words!r}"
+                assert a.group(1) in heads, f"{words}: {name}.html has no question heading #{a.group(1)}"
+                assert _visible(heads[a.group(1)]) == _visible(a.group(2)), f"#{a.group(1)} heads another question"
+        if name == "answers":
+            counts = collections.Counter(st for _, qs in src for st, _ in qs if st)
+            line = re.search(r'<p class="qa-counts">(.*?)</p>', col, re.S)
+            assert line, "no line counting the answers' states"
+            shown = {k: int(c) for k, c in re.findall(r'<span class="astate astate-(\w+)">[^<]+</span>\s*(\d+)', line.group(1))}
+            assert shown == {k: counts.get(k, 0) for k in ("done", "part", "notyet", "open")}, f"counts {shown}, source {dict(counts)}"
+    for page in ("answers.html", "questions.html", "method.html"):
+        assert re.search(rf"href=['\"]{re.escape(page)}['\"]", sec), f"the section does not link {page}"
 
 
 def check_section_count_word() -> None:
@@ -2113,7 +2174,7 @@ def main() -> int:
     check_status_overview_once(site_dir)
     check_laws_table_derived_in(site_dir)
     check_home_without_how_we_work(site_dir)
-    check_home_laws_table(site_dir)
+    check_home_questions_and_answers(site_dir)
     check_book_mobile_overflow(site_dir)
     check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)

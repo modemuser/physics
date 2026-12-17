@@ -714,7 +714,7 @@ def test_no_ladder_of_scales_leftovers() -> None:
 
 # The first title, retired 10 Dec for "Generating the Effective Theories of Physics from Counts and Reflections";
 # the PDFs are named for the new one (16 Dec). The whole repository is searched: records and old runs feed public pages
-# (a claim page is built from its record), and the old download names are not kept (Tom, 16 Dec: only the addresses given
+# (a claim page is built from its record), and the old download names are not kept (the owner, 16 Dec: only the addresses given
 # in correspondence stay alive while we build). The two guards that name it are the only exceptions.
 FIRST_TITLE = re.compile(r"exceptional[ _-]?universe", re.I)
 FIRST_TITLE_GUARDS = ("src/python/physics/tests/test_one_text.py", "tools/test_site_data.py")
@@ -743,7 +743,7 @@ def test_the_first_title_is_retired() -> None:
     assert f"{PDF_STEM}-$L-$v.pdf" in ci and f"{PDF_STEM}-$L.pdf" in ci, "CI does not name the PDFs by the new stem"
 
 
-# The article keeps the cadence in its body (procedure rule 10; Tom, 18 Dec: "don't forget the article. The book can be
+# The article keeps the cadence in its body (procedure rule 10; the owner, 18 Dec: "don't forget the article. The book can be
 # more dense"): short prose with its derivations displayed, detail to the appendices and the book. Its displays may run
 # to several lines; its prose holds the note's limit of inline formulas per 100 words, and a paragraph at most eight.
 # The appendices (A the ledger, B the targets not reached) stay dense and are not read here.
@@ -793,7 +793,7 @@ def test_the_article_keeps_its_cadence_6() -> None:
     _article_section_cadence(ARTICLE_BODY[5])
 
 
-# The README is the front door (Tom, 18 Dec, before the merge into main: "just as we updated ... the papers, to update
+# The README is the front door (the owner, 18 Dec, before the merge into main: "just as we updated ... the papers, to update
 # the README"). It may not copy the title (rule 16); its heading is the repository's own, "Physics, Generated" (18 Dec:
 # "if I see this repo called physics and then this heading [Counts and Reflections], what?"). It is GitHub's front door, not physics (18 Dec: "this is GitHub. This is not physics"): what the
 # repository is, how to use it, how to contribute. Its example code runs, its links resolve, and it points to every
@@ -826,7 +826,7 @@ def test_the_readmes_links_resolve() -> None:
     links = re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", _readme())
     missing = [l for l in links if not l.startswith(("http://", "https://", "mailto:")) and not (ROOT / l).exists()]
     assert not missing, missing
-    site = set(re.findall(r"https://physics\.misera\.org/([^)\s>#]*)", _readme()))
+    site = set(re.findall(re.escape("https://physics.misera.org/") + r"([^)\s>#]*)", _readme()))
     assert set(README_WAYS_IN) <= site, sorted(set(README_WAYS_IN) - site)
 
 

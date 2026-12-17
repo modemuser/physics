@@ -7,7 +7,7 @@ with the site navigation bar and theme toggle into <site_dir>/hypercube/index.ht
 radio group between them, and every coordinate and number comes from the package (physics.math.units through
 physics.observer.si, physics.math.cube, physics.math.tree, physics.modem.modulation.mass_scale):
   * "bits", the page's first view: the tesseract over the base units (T, L, M, bit) (run 2769), read as duration,
-    length, mass and the bit (Tom, 17 Dec: "I want the tesseract to be length, duration, mass, and bit"), drawn as the
+    length, mass and the bit (the owner, 17 Dec: "I want the tesseract to be length, duration, mass, and bit"), drawn as the
     SI's: four axes, six rotation planes, the 4-D perspective. The tesseract [-1, 1]^4: its bit = 0 slice is the cube
     whose corners are D3's dual doubled (si.dual_shortest) and whose edge midpoints are D3's twelve roots
     (si.lattice_roots); the axes T, L, M doubled at +-2 e_i; the bit's axis is in the lattice (si.in_lattice), k_B at
@@ -19,7 +19,7 @@ physics.observer.si, physics.math.cube, physics.math.tree, physics.modem.modulat
   * "SI", as the SI draws it: (T, L, M, Theta), the kelvin a base unit. The constants span D4; the corners (+-1/2)^4,
     doubled, in two classes of triality, the axes doubled, the 24 roots at the tesseract's square faces; laws at
     cube.LAWS with k_B. Six rotation planes; its cube of switches hbar, G, k_B at cube.over_axes;
-  * "tick", from the tick (anchor #tick), a family tree, flat and 2-D, no tesseract (Tom, 17 Dec: "I have a simple
+  * "tick", from the tick (anchor #tick), a family tree, flat and 2-D, no tesseract (the owner, 17 Dec: "I have a simple
     picture like a tree in mind"): tree.tick_and_bit_tree to the generation where the last law is whole, the tick on
     top, the bit below, one row a generation, each node its cell tick^a bit^k with its quantities and laws, each edge
     from its two parents with x or /; a wide row counts its unnamed nodes. The path tick, bit, area, mass is lit with
@@ -292,7 +292,7 @@ def view(name: str) -> dict:
 
 
 def invert(points: list[dict], axes: tuple) -> dict:
-    """the switches' own basis (Tom, 17 Dec: "an invert button that puts the yellow tesseract nicely ordered in the
+    """the switches' own basis (the owner, 17 Dec: "an invert button that puts the yellow tesseract nicely ordered in the
     center and our nicely ordered cube around it"): every point v = sum_i s_i root_i (c, hbar/c, G/c^2, k_B, si.root)
     gets w = s - centre, the centre the yellow figure's own, so the yellow corners are {-1/2, 1/2}^4 (in the SI's frame,
     where c stays on, {0} x {-1/2, 1/2}^3). The switches' Gram matrix is not the identity: drawn in w, ours carries
@@ -326,7 +326,7 @@ def _alpha_G() -> tuple[float, float]:
 
 
 def ladder() -> list[dict]:
-    """the ladder from the tick (Tom, 17 Dec: "from just ticks to bits, and then to length, which is a tick as well,
+    """the ladder from the tick (the owner, 17 Dec: "from just ticks to bits, and then to length, which is a tick as well,
     and to mass"): each step's place in the bits tesseract (its quantity's exponent vector), its formula, its
     generation in the tree of the tick and the bit (run 2778) and its value in SI from the package"""
     from physics.data import codata
@@ -529,7 +529,7 @@ def tree_svg(t: dict) -> str:
 
 
 def tick_view(bits: dict) -> dict:
-    """from the tick, a family tree (Tom, 17 Dec: "I have a simple picture like a tree in mind"): flat and 2-D, no
+    """from the tick, a family tree (the owner, 17 Dec: "I have a simple picture like a tree in mind"): flat and 2-D, no
     tesseract; the ladder's values light the path tick, bit, area, mass"""
     steps = ladder()
     key = [["--ladder", "the path from the tick: the bit, the area, the mass, with their values"],

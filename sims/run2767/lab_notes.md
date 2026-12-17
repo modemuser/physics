@@ -1,6 +1,6 @@
 # Run 2767: the bit of size two
 
-Tom (16 Dec), seeing a -2 on the modem page: "We have a 30-bit ternary chronon. And now I see a -2. That is broken
+The owner (16 Dec), seeing a -2 on the modem page: "We have a 30-bit ternary chronon. And now I see a -2. That is broken
 physics in my understanding."
 
 Package: `src/python/physics/modem/stack/size_two.py`; tests: `src/python/physics/tests/modem/stack/test_size_two.py`
@@ -29,7 +29,7 @@ the hadron labels' sums; the shares under the two alternative countings.
    60 pairs, |g| = 2, excess exactly 1, Q (30, g = -2, at w^t alpha = -theta) and Qbar (30, g = +2, at +theta).
 2. One link a step, per tick, lone chronon on E12's links (Places, c -> c + g n_j): RED, expected failure: the
    same 60 ticks move 2 links; the 180 others never more than 1.
-3. (Tom's proposal e, coordinator's (i)) the light-cone form over windows of k >= 2 ticks:
+3. (the owner's proposal e, coordinator's (i)) the light-cone form over windows of k >= 2 ticks:
    - on one line (the stack's level, |g_t + ... + g_(t+k-1)| <= k): GREEN for all 240 roots, every window up to two days.
    - on the four links (sum_j |c_j(t+k) - c_j(t)| <= k): RED, expected failure for k = 2 and 3 (3 links in 2 ticks,
      4 in 3); GREEN from k >= 4 for all 240.
@@ -65,7 +65,7 @@ green: held on the line, FAILED on the links.
     tick as two bits: E + sum |g| = 31 for the 60 (alpha + omega = 31/30). Clipping it to one: the day sum
     f = <alpha, b> (Lean, CRY-056) breaks on exactly the 60 (f = 0 instead of +-1), and the mean square of the bit
     moves from 1/2 to 19/40 (= the plain share, CRY-1208). So the 2 is what makes f linear; it is not removable.
-(e) Tom's "follow the bits" is the package's rule. Stencil around the size-two tick: (0, +1, -2, +1, 0) on Q,
+(e) The owner's "follow the bits" is the package's rule. Stencil around the size-two tick: (0, +1, -2, +1, 0) on Q,
     (0, -1, +2, -1, 0) on Qbar: the discrete second difference. On one line: back 1, forward 2, back 1, net 0 (a kick
     that changes no net place). On E12's links the three ticks lie on three different links, so the jiggle is
     u = -s n_a + 2s n_b - s n_c: sum u = 0 (no own time), <u, u> = 6 (space-like), 4 links in 3 ticks.

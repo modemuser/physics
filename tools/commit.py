@@ -165,7 +165,7 @@ LOCK_HELD_ENV = "PHYSICS_TEST_LOCK_HELD"
 
 @contextlib.contextmanager
 def machine_test_lock(path: Path = LOCK, wait_note: bool = True, holder: str = ""):
-    """One commit's touched tests at a time on this machine, whatever the checkout (Tom, 16 Dec: ten agents and no
+    """One commit's touched tests at a time on this machine, whatever the checkout (the owner, 16 Dec: ten agents and no
     progress): each commit already uses every core, so commits that test at once only fight; the next waits its turn."""
     held = os.environ.get(LOCK_HELD_ENV, "")
     if held == str(path.resolve()):          # started by the holder's own tests (test_touched runs commits): no wait
@@ -270,7 +270,7 @@ def run_touched_tests(
 def untested_since(refs: str, staged: list[str], cwd: Path | None = None) -> list[str]:
     """The staged paths whose content differs from every tree in `refs` (comma-separated; for a merge, both parents):
     a file that equals one side's was tested there, so only what the merge itself made new needs its touched tests
-    (Tom, 16 Dec: "Gemini has run more tests than you did")."""
+    (the owner, 16 Dec: another agent had run more of them)."""
     differ = None
     for ref in refs.split(","):
         r = subprocess.run(["git", "diff", "--cached", "--name-only", ref], capture_output=True, text=True, cwd=cwd or ROOT)

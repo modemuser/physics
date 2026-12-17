@@ -661,7 +661,7 @@ def test_no_public_file_mentions_signatures_in_commits() -> None:
         text = " ".join(path.read_text().split())
         for sent in re.split(r"(?<=[.;:!?])\s+", text):
             if (re.search(r"\bcommit", sent, re.I) and re.search(r"\bsign(?:ature|ed|ing)?s?\b", sent, re.I)) \
-                    or re.search(r"co-authored|attribution trailer|generated[- ]with line", sent, re.I):
+                    or re.search(r"co-author(?:ed)|attribution trailer|generated[- ]with line", sent, re.I):
                 bad.append(f"{name}: {sent[:100]!r}")
     assert bad == [], bad
 

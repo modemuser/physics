@@ -101,6 +101,7 @@ BYLINE_FILES = {
 THANKS_FILES = {
     "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/book/front.tex",
     "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "index.html",
+    "book/the-start.html",   # the book's front matter as its own page of the split book (site/book/)
     "paper/questions.tex", "paper/answers.tex", "questions.html", "answers.html",
     "spine/_front.md", "spine.html", "paper/spine.tex",
 }
@@ -125,6 +126,10 @@ SITE_FORB_CI_RE = re.compile(
     re.I,
 )
 SITE_FORB_CS_RE = re.compile(r"\bNOR\b")
+# Published names that hold the word "gates" (quantum-computing gate sets of other authors, cited by name), not the old
+# framing: Parzanchevski and Sarnak's golden gates, and Kliuchnikov, Maslov and Mosca's Clifford and T gates.
+SITE_GATES_ALLOWED_RE = re.compile(
+    r"\bgolden(?:</span>)?(?:\s+|-|‐)(?:<span>)?gates\b|lifford\s+and\s+(?:<span>)?T(?:</span>)?\s+gates\b", re.I)
 SITE_ROPE_RE = re.compile(r"\b(?:ropes?|spines?)\b", re.I)   # internal words: only the map and its history (one-map.html) may say them
 # Site-only public-word scan (Batch 22, step 000): internal state/shape words must not appear in generated public HTML.
 SITE_PUBLIC_STATE_RE = re.compile(
@@ -191,10 +196,12 @@ def mask_allowlisted(rel, txt):
         txt = re.sub(r'(?:\bid="|href="#)[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
     if rel == "registry/urls.json":
         txt = re.sub(r'\.html#[a-z0-9-]+"', lambda m: " " * len(m.group(0)), txt)
+    if rel == "book/anchors.json":   # the split book's anchor index: the same pandoc anchors, as keys
+        txt = re.sub(r'"[a-z0-9.-]+":"book/', lambda m: " " * len(m.group(0)), txt)
     # 1. Physics/math phrases allowed anywhere
     txt = ALLOW_PHRASES_RE.sub(lambda m: " " * len(m.group(0)), txt)
     # 2. Bibliographic authors in spine/refs.json and rendered bibliographies
-    if rel in ("spine/refs.json", "spine.html", "paper/spine.tex") or rel.startswith("site/") or rel in ("note.html", "letter.html", "article.html", "book.html"):
+    if rel in ("spine/refs.json", "spine.html", "paper/spine.tex") or rel.startswith(("site/", "book/")) or rel in ("note.html", "letter.html", "article.html", "book.html"):
         txt = re.sub(r"\bL\.\s*H\.\s*Thomas\b|\bR\.\s*Thomas\b|\bThomas\s+Lorenz\b", " ", txt)
     if rel == "spine/refs.json":
         txt = re.sub(r"\bThomas\b", " ", txt)
@@ -421,6 +428,7 @@ def main():
         if srel in ("one-map.html", "progress.html"):
             raw, _ = one_map_split(raw)
         n_before = len(site_hits)
+        raw = SITE_GATES_ALLOWED_RE.sub(lambda m: " " * len(m.group(0)), raw)
         for m in SITE_FORB_CI_RE.finditer(raw):
             site_hits.append((rel, m.group(0)))
         for m in SITE_FORB_CS_RE.finditer(raw):

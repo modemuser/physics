@@ -1,6 +1,6 @@
 # Run 2768: is the bit a half of the One?
 
-Tom (16 Dec): "this whole project used to be called the one ... Every chronon has alpha plus omega equals 1. And this
+The owner (16 Dec): "this whole project used to be called the one ... Every chronon has alpha plus omega equals 1. And this
 feels like you now telling me that some mysterious Q and Q bar ... has 2. ... Where are we wrong?" And, mid-run: "we
 have a definition for bit, and it's not one of the ground units ... Maybe we're wrong to include temperature in our base
 set, and we should include bit. And then the 2 disappears."
@@ -47,11 +47,11 @@ link body beta = sqrt3/2), CRY-794/CRY-065 (light at half a cube side). Nothing 
      met, no mechanism tested.
    - every screen step g n_j is null for every g; zigzags n_a - n_b are space-like (<u, u> = 2) for the 180 too: the
      space-like windows of run 2767 are not the 60's alone.
-4. The One on both levels: EXPECTED FAILURE for any reading v = phi(g) of the bit alone with (i) tau real per tick,
+4. The one on both levels: EXPECTED FAILURE for any reading v = phi(g) of the bit alone with (i) tau real per tick,
    (ii) sum tau = E, (iii) linear drift. By hand: (ii) forces phi(+-1) = +-1 and |phi(+-2)| = 1, then the 60's drift is
    f -+ 1. Table: whole (F, F, T), halves (T, F, T), sign (T, T, F). Read in halves the One holds per tick and in
    squares a day: sum h^2 + sum tau^2 = 30, sum h^2 = (Q + 3s)/4; the counted alpha + omega = 1 holds in every reading.
-5. Tom's bit as a base unit:
+5. The owner's bit as a base unit:
    - the cube: Theta = M L^2 T^-2 S^-1 is unimodular; k_B -> (0, 0, 0, 1); det(c, hbar, G, k_B) = 2 -> -2. The 2 is
      det of c, hbar, G over (M, L, T) = -2, with no temperature in it. GREEN as computed; the 2 does not go.
    - a unit of the bit with every bit at most one bit: GREEN with the half-norm unit (h in {0, +-1/2, +-1}).
@@ -66,9 +66,9 @@ Predicted before: halves green per tick (held, and found to be forced: Pythagora
 (held); places equivalent up to doubled separations (held); counts reading-free (held); the cube's 2 survives the base
 change (held: unimodular). Not predicted: the swap with CRY-656's link body, and that ordinary zigzags are space-like.
 
-## Results: what this says to Tom's question
+## Results: what this says to the owner's question
 
-The One is the half-norm of a root, <alpha, alpha>/2 = 1. The bit g = <x, theta> is measured in the reflection's
+The one is the half-norm of a root, <alpha, alpha>/2 = 1. The bit g = <x, theta> is measured in the reflection's
 integer, which is twice the part along the reader; in the unit of the One it is h = g/2 and every tick of every root
 keeps h^2 + tau^2 = 1. Nothing is wrong with alpha + omega = 1 (counts) and nothing is wrong with the 2: the 2 is the
 size of one root, <theta, theta>. What is wrong is reading g, not g/2, as a velocity in units of the fastest. The cost

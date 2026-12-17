@@ -18,7 +18,7 @@ Every number the page shows is the package's, recomputed here:
       old-map record id, and every claims/ link names a record of registry/results/;
   (e) the page: four layers in the order machine, modem, spacetime, stages; at most 4 buttons or inputs a layer;
       no external URL in a script or stylesheet (the site's own analytics snippet excepted, as everywhere);
-  (m) the modem whole (Tom, 17 Dec: "The modem is complex ... the crown jewel"): five linked panels in the layer of
+  (m) the modem whole (the owner, 17 Dec: "The modem is complex ... the crown jewel"): five linked panels in the layer of
       the modem, modulation, projection, the stack, the screen and demodulation, each a canvas with its caption, joined
       by one chain set above them (a group, not a nav: the site bar is the one nav); every number they draw is the package's:
         modulation   each root's three carriers as waves that pass through the ring values at every whole tick, its
@@ -30,7 +30,7 @@ Every number the page shows is the package's, recomputed here:
         the screen   the shown holons in the disc, their edges and the window with its 30 corners, all equal to
                      physics.modem.screen.quasicrystal, and each chronon's part on the screen and in the window;
         demodulation the counts read back: (E, Q) = 30 (alpha, omega), u = tanh phi;
-  (s) the screen's figure lives on the modem page, not on the named laws (Tom, 17 Dec: "it should go on the modem page");
+  (s) the screen's figure lives on the modem page, not on the named laws (the owner, 17 Dec: "it should go on the modem page");
   (i) with a browser: every canvas carries ink for a reader who asks for less motion (a still, full picture).
 
     python3 tools/test_modem_page.py            builds into a temporary site and checks it
@@ -350,7 +350,7 @@ def check_page(page: str) -> None:
 
 
 def check_bar(page: str) -> None:
-    """Tom, 16 Dec: the control bar stays on screen while scrolling ("it helps to slow down and pause and analyze"),
+    """The owner, 16 Dec: the control bar stays on screen while scrolling ("it helps to slow down and pause and analyze"),
     and the speed has only a few steps, the slow ones ("only the first 3, 4 make sense"). Sticky needs every ancestor
     of the bar free of a scroll box: overflow hidden/auto/scroll on one of them pins the bar inside it, clip does not."""
     m = re.search(r"<input type='range' id='mp-speed'([^>]*)>", page)

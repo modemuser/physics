@@ -1,8 +1,8 @@
-"""Dark energy as energy per place: meetings make places, not bodies (Tom, 16 Dec).
+"""Dark energy as energy per place: meetings make places, not bodies (the owner, 16 Dec).
 
-Tom: "dark energy feels more like this constant pressure built into the bottom in our own chronons. And just that meetings
+The owner: "dark energy feels more like this constant pressure built into the bottom in our own chronons. And just that meetings
 create places, but doesn't create bodies, I think is enough to explain dark energy." (The other chronons and dark matter
-are left out of this chapter, at Tom's word.)
+are left out of this chapter, at the owner's word.)
 
 The picture to test: space grows by places; each place comes with a ticking holon and an energy e; bodies are not made.
 Then rho_Lambda = e x (places / volume) stays constant while rho_m falls as a^-3; from dE = -p dV a constant density has

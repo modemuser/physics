@@ -1,6 +1,6 @@
 # Run 2757: the book reads fast (site work; no physics record)
 
-Tom (16 Dec): the book is one 4.15 MB page, slow to load, jerky to scroll, ten seconds to follow a menu link.
+The owner (16 Dec): the book is one 4.15 MB page, slow to load, jerky to scroll, ten seconds to follow a menu link.
 The targets came first (tools/test_book_speed.py, written by the coordinator and seen red: MathJax on the page, no page
 per chapter, no content-visibility), then the change in scripts/webbook.py, scripts/webbook.lua and the site's CSS.
 

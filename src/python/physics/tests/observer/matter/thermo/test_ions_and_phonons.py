@@ -1,4 +1,4 @@
-"""Ions and phonons: the gap run 2749 named, as targets (Tom, 16 Dec: "It sounds like a bunch of new tests that we
+"""Ions and phonons: the gap run 2749 named, as targets (the owner, 16 Dec: "It sounds like a bunch of new tests that we
 need. And dictionary definitions.").
 
 Run 2749 reached BCS's universal numbers but none of the metals' own: the package has no ions, so no phonon spectrum,

@@ -117,7 +117,7 @@ def test_the_halvings_make_the_proton_two_to_the_minus_sixty_three_and_a_half_pl
 @expected_failure("nu_p = (2/pi) 2^-127/2 = 2^-64.1515: the walk's quarter turn pi/2 puts log2(pi/2) = 0.6515 into the "
                   "exponent, not a count")
 def test_the_protons_flips_per_tick_are_a_whole_power_of_two() -> None:
-    """Target (Tom's brief: 'one halving every tick of the year'): the proton's flips per tick nu_p = (2/pi) m_p/m_P is
+    """Target (the owner's brief: 'one halving every tick of the year'): the proton's flips per tick nu_p = (2/pi) m_p/m_P is
     2^-n with n a count of the stack (a whole or half-whole number)."""
     from physics.modem.modulation import mass_scale
     n = mass_scale.flip_exponent(mass_scale.body_over_planck(_alpha_G_bare()))

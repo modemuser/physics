@@ -1,4 +1,4 @@
-"""The machine is labels on E8 (run 2771; procedure rule 3, Tom, 16 Dec: "in our machine, the holon is literally ... 24
+"""The machine is labels on E8 (run 2771; procedure rule 3, the owner, 16 Dec: "in our machine, the holon is literally ... 24
 lines. It's just math ... Why do we have all this code that we need to define? Ideally, at some point, I don't want any
 code in there. It should all come from E8"; "the files are more labels. We call the E8 the holon, and we call a part of
 it the chronon, and we call another part of it the tick").

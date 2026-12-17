@@ -1,6 +1,6 @@
 # Run 2756: the screen in E8's algebra (record CRY-NEW-551)
 
-Tom (16 Dec): "I wonder if that screen somehow lives in E8 in the algebra, because then it would be literally true how
+The owner (16 Dec): "I wonder if that screen somehow lives in E8 in the algebra, because then it would be literally true how
 the whole net comes from E8, like the part is the whole and the whole is the part. Can we find it?"
 
 ## Searched first

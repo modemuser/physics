@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The fast build of the site: the same pages as the full build, and fast (Tom, 16 Dec: "3.5 minutes is not fast
+"""The fast build of the site: the same pages as the full build, and fast (the owner, 16 Dec: "3.5 minutes is not fast
 iterating ... maybe we can split it up into site and PDFs").
 
 TARGETS (the timings on an idle machine, load average under 4; tools/build_site.sh --fast):

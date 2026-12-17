@@ -40,7 +40,7 @@ def _outside_the_four() -> list[str]:
 
 
 def test_the_package_root_is_split_four_ways() -> None:
-    """Tom, 16 Dec: "at the root of the package, we should have it split 3 ways: machine, modem, and observer ... and
+    """The owner, 16 Dec: "at the root of the package, we should have it split 3 ways: machine, modem, and observer ... and
     maybe math." The sides of physics.sides become folders: physics/math (E8 and the counts), physics/machine (E8
     ticking), physics/modem (E9: translation), physics/observer/__init__ (spacetime at E12, the dictionary, everything named and
     measured); only what every side shares stays at the root (config, the bus, the cache, the sides' own map, the
@@ -65,7 +65,7 @@ def _meetings_in_the_machine() -> list[str]:
 
 
 def test_the_machine_only_ticks() -> None:
-    """Tom, 16 Dec: the machine only ticks, and every meeting is the modem's ("It is a strong statement, but we should
+    """The owner, 16 Dec: the machine only ticks, and every meeting is the modem's ("It is a strong statement, but we should
     take it very seriously and put it in code and to the test"). The bracket [E_a, E_b] is math; finding two chronons
     at one place is the modem's (places are the modem's); the event is the observer's. So no module of physics/machine
     defines a meeting or reads one: the machine is the tick, the chronons and the holons. Reached in run 2743: the raster,
@@ -96,7 +96,7 @@ def _hinge_words() -> list[str]:
 
 @expected_failure(lambda: f"'hinge' in {len(_hinge_words())} files: " + ", ".join(_hinge_words()[:12]) + " ...")
 def test_no_working_word_hinge() -> None:
-    """Tom, 16 Dec: "What is the hinge? ... this was one of the words we used for parts of the modem before we knew the
+    """The owner, 16 Dec: "What is the hinge? ... this was one of the words we used for parts of the modem before we knew the
     modem and its parts. So why does it creep back in? It's not a physics term." In the package the hinge is one point of
     the projection, u = -1/4 (omega = 3/8, alpha = 5/8), where the couplings are read before they run: the matching point
     of the modem. Target: the package and the papers say it in the modem's words and standard ones, never 'hinge'."""
@@ -138,7 +138,7 @@ def _fractions_typed_off_the_machine() -> list[str]:
 @expected_failure(lambda: f"{len(_fractions_typed_off_the_machine())} fractions typed off the machine side: "
                   + "; ".join(_fractions_typed_off_the_machine()[:10]) + " ...")
 def test_fractions_are_born_on_the_machine_side() -> None:
-    """Tom, 16 Dec: "Fraction are machine side. Thermo is observer side. This should have been a red flag." Exact numbers
+    """The owner, 16 Dec: "Fraction are machine side. Thermo is observer side. This should have been a red flag." Exact numbers
     are born in math, the machine and the modem; the observer, space-time, the dictionary and the applications read
     them, by name, from there (or from config, with a price). A Fraction typed on their side is a put-in hiding, as
     u = -1/4 hid in thermo. Target: none is left (0 and 1 aside)."""

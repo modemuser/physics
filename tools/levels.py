@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """levels: run every test module of level <= N on the current tree and write a dated summary (procedure, rule 6).
 
-Two levels (Tom, 16 Dec): 1, every train: the laws, the guards and fixed pins into every slow measured table; 2, before
+Two levels (the owner, 16 Dec): 1, every train: the laws, the guards and fixed pins into every slow measured table; 2, before
 publishing or to see what moved: every measured table whole (NIST, IAEA, PDG, CODATA). A module states `LEVEL = 2` at
 its top level with its reason in a comment on the same line (tools/test_levels.py checks it); no LEVEL is level 1.
 
-    python tools/levels.py --level 2         # everything; summary in ~/.cache/physics/levels/<date>-L2.txt
+    python tools/levels.py --level 2         # everything; summary in $HOME/.cache/physics/levels/<date>-L2.txt
     python tools/levels.py --level 1         # level 1 only
     python tools/levels.py --only 2          # the level-2 modules alone
     python tools/levels.py --list            # the modules that state a level above 1, with their reasons

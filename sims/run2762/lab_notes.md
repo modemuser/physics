@@ -28,7 +28,7 @@ whether either acts simply transitively there.
   are eight copies of their orbits on the 240, at most 40 long. So the three are NOT one fact by an action; they
   share a number. Prediction: nothing forces 1920 today; the target stays an expected failure.
 
-## Added on the way (coordinator, Tom's guide, not a result): 1920 = 4^3 daleth = 4^2 beth
+## Added on the way (coordinator, the owner's guide, not a result): 1920 = 4^3 daleth = 4^2 beth
 Predicted before computing: the tick w (nine reflections) acting on E8's part with the links fixed gives 64 free
 rings of 30 on the light roots only if w has 8 free rings of 30 on the 240 roots. Prediction: E8's Coxeter element
 does (it is regular, 240 = 8 x 30); the tick w, which is not E8's Coxeter element, may not.
@@ -44,7 +44,7 @@ does (it is regular, 240 = 8 x 30); the tick w, which is not E8's Coxeter elemen
   W(E8) itself not proven, only the same orbit profile and the same kind). As predicted.
 - Neither acts on the light roots with one orbit: orbits on the 1920 are eight copies of their orbits on the 240,
   the longest 40. The light roots and W(D5) share a number; no action found makes them one count. As predicted.
-- Tom's 4^3 daleth: E8's own Coxeter element (eight reflections) has 8 free rings of 30 on the 240, so it cuts the
+- The owner's 4^3 daleth: E8's own Coxeter element (eight reflections) has 8 free rings of 30 on the 240, so it cuts the
   1920 light roots into 64 free rings of a day, 1920 = 4^3 daleth. But the 64 is 2 (sign) x 4 (links) x 8 (E8's
   rings), not one 4 per direction of space; no order-4 element per space direction was found (only the S4 on the
   links, CRY-645, which is one 4). The tick itself (nine reflections, the package's w) is NOT free on the 240: rings
@@ -71,14 +71,14 @@ Conjugacy of <W^15, H^6> with the parabolic W(E5) inside W(E8) is shown by orbit
 the reflections of a 40-root D5, not by an explicit conjugating element. Only the four null links of
 spacetime.null_links were used; other choices of links were not tried.
 
-## Added (coordinator, Tom's guide): the 16 is the hypercube's corners
+## Added (coordinator, the owner's guide): the 16 is the hypercube's corners
 The 16 of |W(E5)| = 16 |W(E4)|, the orbit of omega_5 (a D5 spinor, (+-1/2)^5 with an even count of minus signs in the
 frame of the vector weights), maps one to one onto the corners (+-1)^4 of the package's hypercube over its four units
 by dropping the fifth sign (test_the_sixteen_of_w_e5_are_the_hypercubes_corners), so 1920 = 16 beth = the hypercube's
 corners x a year; a reading, not forced, since no step derives the Hubble sphere's count from it.
 
 ## Follow-up (16 Dec): the 1920 is an ansatz built from E8
-Tom's call: a structural count chosen to reach a target is an ansatz, not a put-in. Config's `universe_combinations`
+The owner's call: a structural count chosen to reach a target is an ansatz, not a put-in. Config's `universe_combinations`
 is now kind "ansatz" and its value is not typed: `config._weyl_order_e5()` returns `math.e8.weyl_order(5)`, the
 W(E5)-orbit of omega_5 (16, the hypercube's corners) times |W(E4)| = 5! = beth, so 1920 = |W(E5)| = 16 beth; the
 group the first five reflections generate, `math.e8.parabolic_group((1, 2, 3, 4, 5))` (new in the package, with

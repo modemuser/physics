@@ -488,7 +488,7 @@ def conjugate_kind(k: kind.Kind) -> kind.Kind:
 
 
 def label_scan(base: Sequence[int] = (4, 2, 3, 5, 1, 6, 7, 8, 0)) -> dict[str, Any]:
-    """Tom's scan (16 Dec): every order names every root by what its own tick reads (order_kinds), no carrying by g.
+    """The owner's scan (16 Dec): every order names every root by what its own tick reads (order_kinds), no carrying by g.
     Per kind: orders that keep exactly base's roots, give other roots, give another count, give the conjugate's roots
     (particle and antiparticle swapped). Per order: the classes of counts against the written kinds (how many kinds
     are split across classes) and how many rings of the tick lie inside one written kind."""

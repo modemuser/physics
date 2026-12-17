@@ -1,4 +1,4 @@
-"""The screen in E8's algebra: the layered Penrose screen as the shadow of the algebra itself (Tom, 16 Dec: "I wonder
+"""The screen in E8's algebra: the layered Penrose screen as the shadow of the algebra itself (the owner, 16 Dec: "I wonder
 if that screen somehow lives in E8 in the algebra, because then it would be literally true how the whole net comes from
 E8, like the part is the whole and the whole is the part").
 
@@ -111,7 +111,7 @@ def test_e8s_theta_is_five_glued_products() -> None:
 @expected_failure("the module's weight on a five-fold point is a function of |s|^2 + |h|^2 and the depth only, kept by "
                   "the star map: the pentagonal windows are the lattice's Delone cells, not read off the module (run 2756)")
 def test_the_windows_are_the_modules_own() -> None:
-    """Tom (16 Dec): the screen lives in E8's algebra, the part is the whole. As a target on the module: the windows of
+    """The owner (16 Dec): the screen lives in E8's algebra, the part is the whole. As a target on the module: the windows of
     the cut-and-project are the module's own, which needs the module's states on a point of A4* to tell the screen
     plane from the window plane: some point whose weight changes under the star map sigma_2 (modem.screen.screen_depth)."""
     assert _sa().star_map_changes_a_weight(radius=4, grade=10)

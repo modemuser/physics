@@ -53,7 +53,7 @@ default link order (physics.modem.stack.links); particles from today's dictionar
 - the five χ / tick-frame particle names → the dictionary's multiplets (physics.math.kind)
 - old-map ids (none carried); claims linked: CRY-1508, CRY-1588, CRY-1893, CRY-1583, CRY-1057, CRY-1620
 
-## 17 Dec: the modem shown whole (Tom: "The modem is complex ... the crown jewel"; the coil alone was "a squiggly line")
+## 17 Dec: the modem shown whole (the owner: "The modem is complex ... the crown jewel"; the coil alone was "a squiggly line")
 
 The layer of the modem is now one chain (a nav of five linked blocks, each with a live reading) and five panels on the
 one clock and the one root, every number from the package:

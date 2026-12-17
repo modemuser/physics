@@ -180,7 +180,7 @@ def test_placeholders_resolve() -> None:
 
 def test_only_the_addresses_given_in_correspondence_fail_while_we_build() -> None:
     """While we build (until cloud merges into main), only the addresses given in correspondence must stay alive; any
-    other broken address is listed, not a failure (Tom, 16 Dec: "one holy link that needs to stay alive")."""
+    other broken address is listed, not a failure (the owner, 16 Dec: "one holy link that needs to stay alive")."""
     assert set(CU.GIVEN_IN_CORRESPONDENCE) == {
         "https://physics.misera.org/book.html#bell", "https://physics.misera.org/claims/CRY-2094.html"}
     holy, free = CU.split_failures([("https://physics.misera.org/book.html#bell", "missing anchor"),

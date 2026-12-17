@@ -1,4 +1,4 @@
-"""The book reads fast (Tom, 16 Dec: "It's a massive book on one page ... loading the page takes forever. Scrolling in it
+"""The book reads fast (the owner, 16 Dec: "It's a massive book on one page ... loading the page takes forever. Scrolling in it
 is jerky. And when I click anything in the menu, it just took 10 seconds to go to another page").
 
 Measured on 16 Dec: site/book.html is 4.15 MB, one page, with 23 669 inline and 961 display formulas typeset in the

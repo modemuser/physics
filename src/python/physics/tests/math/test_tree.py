@@ -1,4 +1,4 @@
-"""The tree of the tick and the bit (run 2778, Tom 16 Dec: "it's more like a tree. You start with a tick and it creates a
+"""The tree of the tick and the bit (run 2778, the owner, 16 Dec: "it's more like a tree. You start with a tick and it creates a
 bit. And then you have a tick and a bit, and then you can combine them again and again and again, and out pops all of
 physics"). LEVEL 1 (laws and guards, fast; nothing measured).
 
@@ -34,7 +34,7 @@ def _generation_of(cell):
 # ---------------------------------------------------------------- the tree's growth
 
 def test_the_tree_grows_from_the_tick_and_the_bit_it_creates() -> None:
-    """Target (Tom, 16 Dec): the root is the tick alone; generation 1 is the bit alone; generation 2 is every product and
+    """Target (the owner, 16 Dec): the root is the tick alone; generation 1 is the bit alone; generation 2 is every product and
     quotient of the two: tick^2 (area), bit^2, tick bit (inverse temperature), tick/bit, bit/tick (entropy rate) and
     tick/tick (the pure number). Every later node has two parents of earlier generations and the operation that made it."""
     nodes = _tree()
@@ -120,7 +120,7 @@ def test_the_quantities_first_appear_by_generation_as_tabulated() -> None:
                   "temperature together at 3; entropy, the latest of history's four (1865), is at 1: the tree's order "
                   "is not history's")
 def test_the_tree_grows_in_historys_order() -> None:
-    """Target (a guide, Tom's brief): time first, then length, then energy and mass, then temperature: each a later
+    """Target (a guide, the owner's brief): time first, then length, then energy and mass, then temperature: each a later
     generation than the one before."""
     from physics.math import tree
     q = tree.first_generation_of_quantities(4)

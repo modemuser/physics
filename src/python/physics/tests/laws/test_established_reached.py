@@ -28,8 +28,8 @@ def _count() -> str:
             + ", ".join(f"{k} {v}" for k, v in sorted(c.items()) if k != "filled"))
 
 
-@expected_failure(lambda: "not every established result is reached: " + _count())
-def test_every_established_result_is_reached() -> None:
+@expected_failure(lambda: "not every published or measured result is reached: " + _count())
+def test_every_published_or_measured_result_is_reached() -> None:
     """Target: every established result is filled (its published statement or number reached by a test)."""
     missing = [e["id"] for e in _entries() if e.get("state") != "filled"]
     assert not missing, missing[:10]

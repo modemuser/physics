@@ -1,6 +1,6 @@
 """The tree of the tick and the bit (run 2778): the quantities grown from the tick, generation by generation.
 
-Tom, 16 Dec: "You start with a tick and it creates a bit. And then you have a tick and a bit, and then you can combine
+The owner, 16 Dec: "You start with a tick and it creates a bit. And then you have a tick and a bit, and then you can combine
 them again and again and again, and out pops all of physics."
 
     generation 0     the tick                  tick^1 bit^0

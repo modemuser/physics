@@ -17,6 +17,7 @@ in the output, never silently, and is not run, so the pass cache never records i
 from __future__ import annotations
 
 import dataclasses
+import re
 import subprocess
 import sys
 import tempfile
@@ -38,8 +39,15 @@ class Ride:
     skipped: dict[str, int] = dataclasses.field(default_factory=dict)     # module: its level, above the train's
 
 
+def _author() -> str:
+    """The commit author's name, as CITATION.cff gives it (given names, then family names)."""
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    given, family = (re.search(rf"{k}-names:\s*(.+)", cff).group(1).strip() for k in ("given", "family"))
+    return f"{given} {family}"
+
+
 def _git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["git", "-c", "user.name=Thomas Misera", "-c", "user.email=physics@misera.org", *args],
+    return subprocess.run(["git", "-c", f"user.name={_author()}", "-c", "user.email=physics@misera.org", *args],
                           cwd=cwd, capture_output=True, text=True, check=check)
 
 

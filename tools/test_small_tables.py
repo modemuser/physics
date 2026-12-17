@@ -1,4 +1,4 @@
-"""The Tables page as many small tables (Tom, 16 Dec): the targets, as tests.
+"""The Tables page as many small tables (the owner, 16 Dec): the targets, as tests.
 
     test_the_groups_come_in_the_pages_order      laws, numbers, three sides, storeys, dictionary, clocks, ledger,
                                                  not reached, data sets: each group has at least one table, in order

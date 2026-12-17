@@ -786,7 +786,7 @@ def test_every_work_the_papers_name_is_cited() -> None:
 
 
 # Hedges on a reading, which the papers never write (procedure rule 10). Readings and labels are stated flatly; a
-# reading is not a put-in (Tom, 7 Dec: "Readings are not put in ... If you say that a reading is put in, everything in
+# reading is not a put-in (the owner, 7 Dec: "Readings are not put in ... If you say that a reading is put in, everything in
 # the core is put in"; 14 Dec, hard: "we don't say it's a reading, not proven"). What is put in is shown only by the
 # ledger (physics.config) and the claim's mark, a status only by its linked mark.
 HEDGED_READING = (
@@ -949,7 +949,7 @@ PAPER_FILES = ("note", "letter", "article", "book", "questions", "answers")
 
 
 def test_the_author_block_is_two_lines_and_one_in_every_paper() -> None:
-    """The author block under each paper's title is two lines (Tom, 16 Dec: four "seems excessive"): the name with the
+    """The author block under each paper's title is two lines (the owner, 16 Dec: four "seems excessive"): the name with the
     affiliation, then the address and the site; the same block in all six papers."""
     import pathlib
     import re
@@ -967,7 +967,7 @@ def test_the_author_block_is_two_lines_and_one_in_every_paper() -> None:
 
 
 # ---------------------------------------------------------------- the cadence of the note and the letter
-# Procedure rule 10 (Tom, 10 Dec: "I like the pacing of the hook with short prose and simple mathematics in between";
+# Procedure rule 10 (the owner, 10 Dec: "I like the pacing of the hook with short prose and simple mathematics in between";
 # 18 Dec: "they used to be far more beautiful ... it looks like symbol soup"): short paragraphs of plain prose under bold
 # run-in heads, at most one simple displayed equation each; detail goes to the article and the book. The bounds are
 # read off the note and the letter of 11 Dec, the pacing the owner liked.

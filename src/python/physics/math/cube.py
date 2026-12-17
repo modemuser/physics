@@ -260,7 +260,7 @@ def positive_roots_filled(frame: str = "bit", bits: bool = False) -> list[tuple[
 
 
 # ---------------------------------------------------------------- over the tick and the bit (run 2777)
-# Tom, 16 Dec: "The honest base maybe just tick and bit." With c and hbar read as counts (one link a tick, one full
+# The owner, 16 Dec: "The honest base maybe just tick and bit." With c and hbar read as counts (one link a tick, one full
 # turn), the axes (M, L, T, bit) fall onto two: a quantity of exponents (m, l, t, k) sits at tick^(t + l - m) bit^k.
 # c and hbar go to the origin, k_B to the bit, G to tick^2 (the tick is the Planck time, the square root of G), and
 # Lambda to tick^-2. The kernel over (M, L, T) is exactly the whole-number span of c and hbar, so the determinant 2 of

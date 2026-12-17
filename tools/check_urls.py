@@ -213,7 +213,7 @@ def run_check(site_dir: str, urls_path: str, redirects_path: str) -> tuple[int, 
 
 
 # While we build (until cloud merges into main), only the addresses given in correspondence must stay alive; every other
-# address and anchor may change, and a broken one is listed, not a failure (Tom, 16 Dec). From that merge on, every
+# address and anchor may change, and a broken one is listed, not a failure (the owner, 16 Dec). From that merge on, every
 # published address never dies again: then every failure counts.
 GIVEN_IN_CORRESPONDENCE = (
     "https://physics.misera.org/book.html#bell",

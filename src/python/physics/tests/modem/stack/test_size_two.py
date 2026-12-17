@@ -1,8 +1,8 @@
 """The bit of size two (run 2767; modem.stack.size_two). Level 1.
 
-Tom (16 Dec): "We have a 30-bit ternary chronon. And now I see a -2. That is broken physics in my understanding."
+The owner (16 Dec): "We have a 30-bit ternary chronon. And now I see a -2. That is broken physics in my understanding."
 
-The targets first: (1) a chronon's tick carries at most one bit; (2) one link a step, per tick and (Tom's proposal,
+The targets first: (1) a chronon's tick carries at most one bit; (2) one link a step, per tick and (the owner's proposal,
 probe e: "follow the bits ... if it's 2, move 2 steps") over windows of k >= 2 ticks, on one line and on the four links;
 (3) every body the dictionary names moves at most one link a tick. Then the probes, each a fact of the package:
 (a) the mirror level, (b) the read-out and the closing root, (c) which multiplets and which bodies, (d) the shares.
@@ -36,13 +36,13 @@ def _names(roots) -> str:
                           f"-theta's rings ({_names(_SIXTY)}), each exceeding one unit by exactly 1; the other 180 "
                           "roots are ternary all day. E8 forces it: no lattice read-out is ternary (probe b)")
 def test_a_chronons_tick_carries_at_most_one_bit() -> None:
-    """Target (Tom's ternary chronon): for every root alpha and tick t, g_t(alpha) = <w^t alpha, theta> is in {-1, 0, 1}."""
+    """Target (the owner's ternary chronon): for every root alpha and tick t, g_t(alpha) = <w^t alpha, theta> is in {-1, 0, 1}."""
     bad = [(tuple(r), t, g) for r in ROOTS for t, g in enumerate(readout.bits(r)) if abs(g) > 1]
     assert not bad, f"{len(bad)} pairs with |g| = 2, e.g. {bad[:2]}"
 
 
 @expected_failure(lambda: f"a lone chronon of the 60 ({_names(_SIXTY)}) moves 2 links on its size-two tick under the "
-                          "package's rule c -> c + g n_j (Tom's 'follow the bits'); the 180 others never more than 1")
+                          "package's rule c -> c + g n_j (the owner's 'follow the bits'); the 180 others never more than 1")
 def test_one_link_a_step_for_every_lone_chronon() -> None:
     """Target: no chronon's place, alone at its place, moves more than one link in one tick on E12's four links, with the
     bit read whole (v = g)."""

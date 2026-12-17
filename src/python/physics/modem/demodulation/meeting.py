@@ -32,7 +32,7 @@ import math
 from collections import defaultdict
 from fractions import Fraction
 from functools import lru_cache
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
@@ -41,6 +41,7 @@ from physics import config
 from physics.cache import freeze
 from physics.machine.tick import DAY, STANDARD_ORDER
 from physics.math import e8
+from physics.math.alphabet import half_turn
 from physics.math.e8 import bracket
 from physics.math.counts import RANK
 from physics.modem import readout
@@ -110,14 +111,14 @@ def invert(g: Sequence[int]) -> Vec | None:
 
 
 @lru_cache(maxsize=1)
-def _pair_sums() -> dict[Vec, tuple[tuple[int, int], ...]]:
+def _pair_sums() -> Mapping[Vec, tuple[tuple[int, int], ...]]:
     """Every unordered pair of roots (i <= j) by its sum."""
     R = np.array(e8.ROOTS, dtype=np.int64)
     out: dict[Vec, list[tuple[int, int]]] = defaultdict(list)
     for i in range(len(R)):
         for j, s in enumerate((R[i] + R[i:]).tolist()):
             out[tuple(s)].append((i, i + j))
-    return {k: tuple(v) for k, v in out.items()}
+    return freeze({k: tuple(v) for k, v in out.items()})
 
 
 def _sets(s: Vec, k: int) -> list[Outcome]:
@@ -431,3 +432,57 @@ def mean_lost_information() -> float:
     prod = r @ e8.CARTAN @ r.T
     vals, counts = np.unique(prod, return_counts=True)
     return float(sum(t[int(v)] * int(k) for v, k in zip(vals, counts)) / prod.size)
+
+
+# ================================================================================================ lights with headings (run 2783)
+#
+# A light read at E12 (modem.stack.headings; config light_heading): a null heading on the links and weight nought in
+# E8, C-odd. The day of any number of lights is the zero day, so demodulation leaves the count of lights open; C takes
+# it: n lights have C = (-1)^n, para (C = +1) even, ortho (C = -1) odd, one light never (no null heading is a pair at
+# rest). One coupling per light (config coupling_per_light, put in): n lights out weigh alpha^n times their phase space.
+
+PARA, ORTHO = +1, -1
+
+
+def lights_c_parity(n: int) -> int:
+    """C of n lights, each C-odd (modem.stack.headings.light_c_parity)."""
+    from physics.modem.stack import headings as H
+    if config.get("light_heading") != "null at E12, weight nought":
+        raise ValueError("lights with headings need config light_heading")
+    return H.light_c_parity() ** int(n)
+
+
+def light_outcomes(c: int, K: int, max_n: int = 3) -> dict[int, int]:
+    """The light outcomes of a pair at rest with C = c, moving K (1, 1, 1, 1) on the links: for each count n of lights,
+    the ordered null headings adding to the pair's move when C allows n, else nought."""
+    from physics.modem.stack import headings as H
+    return {n: H.lights_at_rest(n, K) if lights_c_parity(n) == c else 0 for n in range(1, max_n + 1)}
+
+
+def three_light_volume(K: int) -> float:
+    """R_3 / m^2 read off the net: N_3 = (8/3) R_3 (a point of the even form Q = 0 stands for 2 delta(Q), the links'
+    lattice has covolume sqrt 3 in (E, p) with E = (sqrt 3 / 2) T), m^2 = (M / 2)^2 = 3 K^2."""
+    from physics.modem.stack import headings as H
+    return 3 * H.lights_at_rest(3, K) / 8 / (3 * K * K)
+
+
+def _coupling(alpha: float, n: int) -> float:
+    return alpha ** n if config.get("coupling_per_light") == "one per light" else 1.0
+
+
+def rate_ratio(alpha: float, K: int) -> float:
+    """lambda_p / lambda_o with one coupling per light at leading order: para to two lights (R_2 = pi / 2, the shell
+    T_1 = 2 K), ortho to three (R_3 from the net): alpha^2 R_2 / (alpha^3 R_3 / m^2)."""
+    return _coupling(alpha, 2) * (half_turn() / 2) / (_coupling(alpha, 3) * three_light_volume(K))
+
+
+def para_two_light_share(alpha: float, K: int, with_pairs: bool = True) -> float:
+    """Of what para's meeting at rest changes, the share of two lights: alpha^2 N_2 ways (null headings on the net)
+    against, with_pairs, the zero day's 119 other root pairs {c, -c}, bodies that carry no light (one way each: at rest,
+    at the pair's own threshold), and four lights (alpha^4 R_4 / m^4 against alpha^2 R_2, the textbook's massless
+    R_4 = pi^3 M^4 / 96, M = 2 m: a correction alpha^2 pi^2 / 3)."""
+    from physics.modem.stack import headings as H
+    two = _coupling(alpha, 2) * H.lights_at_rest(2, K)
+    four = two * _coupling(alpha, 2) * half_turn() ** 2 / 3 if config.get("coupling_per_light") == "one per light" else two
+    pairs = (len(demodulate((0,) * DAY, 2)) - 1) if with_pairs else 0
+    return two / (two + four + pairs)

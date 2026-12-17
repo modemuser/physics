@@ -221,7 +221,7 @@ def test_target_the_positronium_rate_ratio_at_leading_order() -> None:
     """Target W4 at QED's leading order: lambda_p/lambda_o = 9 pi / (4 (pi^2 - 9)) alpha^-1 = 1114 (alpha CODATA 2022),
     within one per cent."""
     alpha = codata.value("fine-structure constant")[0]
-    want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / alpha
+    want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / alpha     # the paper's pi
     assert abs(want - 1114) < 1
     assert all(abs(_ratio(e) / want - 1) < 0.01 for e in _electrons())
 

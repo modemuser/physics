@@ -392,7 +392,7 @@ def saha_ionization_fraction(
     cutoff_exp = 100.0 * 7                   # numerics: overflow guard for exp(-B_H / k_B T)
     if exponent > cutoff_exp:
         return 0.0
-    s_val = (1.0 / n_H_m3) * ((m_e_kg * k_B_j_k * T_k) / (2.0 * pi * hbar_j_s ** 2)) ** (3.0 * float(_HALF)) * math.exp(-exponent)
+    s_val = (1.0 / n_H_m3) * ((m_e_kg * k_B_j_k * T_k) / (alphabet.turn() * hbar_j_s ** 2)) ** (3.0 * float(_HALF)) * math.exp(-exponent)
     if s_val <= 0.0:
         return 0.0
     # X_e = 2 / (1 + sqrt(1 + 4 / S)) avoids cancellation at small S

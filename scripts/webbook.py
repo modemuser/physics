@@ -687,7 +687,7 @@ ANCHOR_ALIASES = {
         ('e_9-the-modem-from-counting-to-measuring', 'the-modem.'),
         ('e_12-what-is-measured-spacetime', 'four-null-links.'),
         ('four-whole-numbers.', 'the-tick-and-the-day.'),
-        ('gravity-the-shares-read-as-a-clock-and-a-ruler.', 'a-clock-and-a-ruler.'),
+        ('gravity-the-shares-read-as-a-clock-and-a-ruler.', 'gravity--a-clock-and-a-ruler.'),
         ('its-limits.', 'the-walks-limits.'),
         ('modulation-and-demodulation.', 'three-clocks-added-and-multiplied.'),
         ('numbers-and-what-is-put-in.', 'what-is-put-in-and-what-is-not-reached'),

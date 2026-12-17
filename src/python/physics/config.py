@@ -211,6 +211,14 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="What fixes the number of roots a joined day demodulates into (the day reads only the sum v1 + v2), and the weights of the outcomes (count weights give the two lights 1/120 of e- e+)",
         ),
         Setting(
+            name="meeting_weights",
+            value="count",
+            meaning="How the demodulated outcomes of a meeting are weighted (run 2782, modem.demodulation.meeting.outcome_weights): 'count' (every ordered outcome of the pair state e(1) e+(2) + c e+(1) e(2) gets 1 + c, run 2781), 'day overlap' (two roots out (x, y): <g(x), g(e)> <g(y), g(-e)> + c (x <-> y), squared), 'carrier kept' (the count weight where every carrier's brightness |P_d .|^2, d = 1, 2, 3, 5, summed over the outcome is the pair's) or 'wave' (the zero day's outcomes are the root part of E8's weight-nought block of g (x) g; the bracket's two-body meeting exp(i theta Omega) moves the pair on it, the weight is the share averaged over its period, one day). The price: which reading weights an outcome is chosen; none reaches the two-light branching of one",
+            kind="put in",
+            used_by=("modem.demodulation.meeting",),
+            to_find="The weights of a meeting's outcomes that give e- e+ at rest two lights with certainty, and the third light of the C-odd pair",
+        ),
+        Setting(
             name="place_merge",
             value="for ever",
             meaning="What the modem does with two places at one point that the chronons' meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
@@ -1575,7 +1583,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

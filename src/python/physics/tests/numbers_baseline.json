@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 524,
+ "total": 523,
  "modules": {
   "math/cube.py": 4,
   "math/e8/__init__.py": 1,
@@ -16,7 +16,6 @@
   "modem/modulation/tick_laws.py": 1,
   "modem/screen/__init__.py": 17,
   "modem/screen/feynman.py": 1,
-  "modem/screen/quasicrystal.py": 1,
   "modem/screen/raster.py": 8,
   "modem/screen/raster_meetings.py": 2,
   "modem/screen/reflect.py": 1,

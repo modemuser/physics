@@ -870,6 +870,46 @@ svg.fd .mi { fill: var(--warn); }
 .fd-key { font-size: 13.5px; color: var(--muted); }
 table.fd-table thead th { text-transform: none; }
 
+/* Dependence page: the ledger's settings against the parts of the package (tools/build_dependence_page.py) */
+.dep-fig { margin: 0.6rem 0 1rem; max-width: var(--dep-w, 600px); }
+svg.dep { width: 100%; height: auto; display: block; font-family: var(--font-ui); }
+svg.dep .colhead { fill: var(--fg); font-size: 11px; }
+svg.dep .colhead.ex { fill: var(--muted); }
+svg.dep .rowlab { fill: var(--fg); font-size: 11px; font-family: var(--font-mono); }
+svg.dep .bg { fill: var(--panel); }
+svg.dep .num { font-size: 10px; font-variant-numeric: tabular-nums; fill: var(--fg); }
+svg.dep .num.inv { fill: var(--bg); }
+svg.dep .num.ex { fill: var(--muted); }
+svg.dep .sep { stroke: var(--rule-mid); stroke-width: 1; }
+svg.dep g.cell:hover rect, svg.dep g.reach:hover rect, svg.dep g.row:hover .rowhit { stroke: var(--fg); stroke-width: 1.2; }
+svg.dep .rowhit { fill: transparent; }
+svg.dep .h1 { fill: color-mix(in srgb, var(--sb-pos-full) 12%, var(--bg)); }
+svg.dep .h2 { fill: color-mix(in srgb, var(--sb-pos-full) 24%, var(--bg)); }
+svg.dep .h3 { fill: color-mix(in srgb, var(--sb-pos-full) 40%, var(--bg)); }
+svg.dep .h4 { fill: color-mix(in srgb, var(--sb-pos-full) 55%, var(--bg)); }
+svg.dep .h5 { fill: color-mix(in srgb, var(--sb-pos-full) 80%, var(--bg)); }
+svg.dep .h6 { fill: var(--sb-pos-full); }
+.dep-kind { stroke: none; }
+.dep-kind.k0 { fill: var(--put); }
+.dep-kind.k1 { fill: var(--acc); }
+.dep-kind.k2 { fill: var(--lean); }
+.dep-kind.k3 { fill: var(--muted); }
+.dep-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: center; font: 13px/1.4 var(--font-ui); color: var(--muted); margin: 0.4rem 0; }
+.dep-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.dep-legend svg { width: 12px; height: 12px; }
+.dep-scale i { display: inline-block; width: 18px; height: 12px; vertical-align: -1px; }
+.dep-scale .h1 { background: color-mix(in srgb, var(--sb-pos-full) 12%, var(--bg)); }
+.dep-scale .h2 { background: color-mix(in srgb, var(--sb-pos-full) 24%, var(--bg)); }
+.dep-scale .h3 { background: color-mix(in srgb, var(--sb-pos-full) 40%, var(--bg)); }
+.dep-scale .h4 { background: color-mix(in srgb, var(--sb-pos-full) 55%, var(--bg)); }
+.dep-scale .h5 { background: color-mix(in srgb, var(--sb-pos-full) 80%, var(--bg)); }
+.dep-scale .h6 { background: var(--sb-pos-full); }
+.dep-cap { font-size: 14px; color: var(--muted); margin: 0.3rem 0; max-width: 44rem; }
+details.dep-table summary { cursor: pointer; font: 14px/1.4 var(--font-ui); color: var(--link); margin: 0.6rem 0; }
+table.dep-t thead th { text-transform: none; }
+table.dep-t td code { white-space: normal; overflow-wrap: anywhere; }
+table.dep-t td code.nm { white-space: nowrap; overflow-wrap: normal; }
+
 /* Web papers and long pages */
 .wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }
 .wb a:hover { text-decoration-color: var(--link); }
@@ -1710,6 +1750,7 @@ SITE_SECTIONS = (
         ("tables", sw("nav.tables"), "sheets/index.html"),
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
+        ("dependence", sw("nav.dependence"), "dependence.html"),
     )),
     ("status", sw("nav.status"), "status/index.html", (   # the overview's order (the owner, 18 Dec)
         ("status-index", "Overview", "status/index.html"),
@@ -1742,7 +1783,7 @@ _SECTION_RULES = (
     ("method.html", "method"), ("how-it-was-made.html", "about"),
     ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
-    ("feynman.html", "tools"),
+    ("feynman.html", "tools"), ("dependence.html", "tools"),
 )
 
 

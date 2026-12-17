@@ -20,6 +20,7 @@
 \sideword{nav.by_subject}{By subject}
 \sideword{nav.machine_view}{Machine view}
 \sideword{nav.feynman}{Feynman diagrams}
+\sideword{nav.dependence}{Dependence}
 \sideword{nav.holodeck}{Holodeck}
 \sideword{nav.visuals}{Visuals}
 \sideword{nav.hypercube}{Hypercube}
@@ -584,6 +585,48 @@
 \sideword{fd.order_zero}{Order {k}: no corner}
 \sideword{fd.order_k}{Order {k}: {k} corner{plural}}
 \sideword{fd.order_sum}{All histories of order {k} in an hour: {total} (walked: {walked}); signed sum over end roots: {amp}.}
+\sideword{dep.title}{How the settings reach the parts}
+\sideword{dep.lead}{Each setting of the ledger is swapped for its alternatives in turn and the tests run again; a test that turns red depends on it.}
+\sideword{dep.lead_method}{Mutation testing applied to physics: a setting that turns nothing red is a surviving mutant, a label or a gap in the tests.}
+\sideword{dep.run_line}{Run {run} of {date}: {n_settings} settings, {n_alts} alternatives tried, {n_modules} test modules.}
+\sideword{dep.rerun}{The run is repeated as the ledger grows; this page is redrawn from its table at every build. To repeat it:}
+\sideword{dep.ledger_same}{Every setting of these kinds in today's ledger is in this run.}
+\sideword{dep.ledger_new}{Today's ledger holds {n_new} settings of these kinds that this run has not tried yet: {names}.}
+\sideword{dep.sec_map}{Settings against parts}
+\sideword{dep.cap_map}{Rows: the {n_lb} settings that turn at least one test red, most first. Columns: the parts of the package, in the order of its sides.}
+\sideword{dep.cap_cell}{A cell counts the distinct tests of that part turned red by any alternative of the setting: the union over its alternatives.}
+\sideword{dep.cap_reached}{The last column counts targets, expected failures, that some alternative of the setting reaches. Hover over a cell for its alternatives.}
+\sideword{dep.col_reached}{targets}
+\sideword{dep.col_all}{all parts}
+\sideword{dep.kind_legend}{Kind of setting:}
+\sideword{dep.fig_label}{Heatmap of red tests by setting and part of the package}
+\sideword{dep.cell_title}{{setting} × {part}: {n} red tests. Alternatives tried: {alts}}
+\sideword{dep.row_title}{{setting}, {kind}, default {default}: {n} red tests in all. Alternatives tried: {alts}}
+\sideword{dep.reach_title}{{setting}: {n} targets reached by some alternative}
+\sideword{dep.alt_count}{{alt} ({n} red, {reached} reached)}
+\sideword{dep.every_part}{Settings that turn tests red in every part: {names}.}
+\sideword{dep.math_line}{Tests of the math part turned red by some setting: {n_math}. Math reads nothing of physics, so it should move for no setting.}
+\sideword{dep.moved_since}{{n_moved} of the {n_red} red tests have moved since the run, {n_moved_math} of the {n_math} in math; the columns keep the run's paths.}
+\sideword{dep.table_summary}{The same counts as a table}
+\sideword{dep.th_setting}{Setting}
+\sideword{dep.th_kind}{Kind}
+\sideword{dep.th_default}{Default}
+\sideword{dep.sec_quiet}{Settings that moved nothing}
+\sideword{dep.cap_quiet}{{n_quiet} settings turned no test red and reached no target: so far they are labels.}
+\sideword{dep.cap_slack}{Of these, {n_slack} moved no asserted number at all (slack); the others moved numbers within their bounds.}
+\sideword{dep.th_moved}{Numbers moved}
+\sideword{dep.slack}{slack}
+\sideword{dep.sec_near}{Near misses}
+\sideword{dep.cap_near}{An alternative that reaches a target but turns other tests red: the target's price, counted in red tests.}
+\sideword{dep.th_alt}{Alternative}
+\sideword{dep.th_reached}{Targets reached}
+\sideword{dep.th_red}{Tests red}
+\sideword{dep.free_none}{No alternative reached a target without turning a test red: the run found no free hit.}
+\sideword{dep.free_some}{Alternatives that reached a target with no test turned red: {n_free}.}
+\sideword{dep.sec_code}{The code}
+\sideword{dep.code_run}{The run's tool:}
+\sideword{dep.code_data}{The run's table and notes:}
+\sideword{dep.code_gen}{This page is drawn by}
 
 % ---- Holodeck ----
 \sideword{hd.grid_moved}{The scenes walk the rows and columns of the one-page table; the table itself is under Tables:}

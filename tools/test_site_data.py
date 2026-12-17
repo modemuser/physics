@@ -499,7 +499,7 @@ def check_nav(site_dir: str) -> None:
     assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions", "Answers"], sec_pages["read"]
     assert sec_pages["method"] == ["Method", "Proofs", "Progress"], sec_pages["method"]
     # 18 Dec: Visuals first, then Tables, the hypercube and Feynman diagrams; the holodeck is parked
-    assert sec_pages["tools"] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], sec_pages["tools"]
+    assert sec_pages["tools"] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], sec_pages["tools"]
     assert "Two stars" not in sec_pages["tools"] and "Atom" not in sec_pages["tools"], sec_pages["tools"]
     assert sec_pages["status"] == [   # the owner, 18 Dec: the same order as the overview page
         "Overview", "Laws", "Observations", "PDG", "IAEA", "NIST", "CODATA", "Planck",
@@ -547,8 +547,8 @@ def check_nav(site_dir: str) -> None:
     jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(jump_links) <= 6, jump_links
     # Every built Tools section page carries the exact Tools second bar in order (the holodeck is parked, 16 Dec)
-    expected_tools_labels = ["Visuals", "Tables", "Hypercube", "Feynman diagrams"]
-    for rel in ("sheets/index.html", "hypercube/index.html", "feynman.html", "visuals/index.html"):
+    expected_tools_labels = ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"]
+    for rel in ("sheets/index.html", "hypercube/index.html", "feynman.html", "dependence.html", "visuals/index.html"):
         tpage = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         m_sub = re.search(r"<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>(.*?)</p>", tpage, re.S)
         assert m_sub, f"{rel}: missing Tools .subbar/.subnav"
@@ -558,7 +558,7 @@ def check_nav(site_dir: str) -> None:
     # Every section page puts the section line in a .subbar right after </header>, before the page title
     for rel in (
         "note.html", "book.html", "method.html", "progress.html", "proofs.html",
-        "feynman.html", "sheets/index.html", "visuals/index.html", "hypercube/index.html",
+        "feynman.html", "dependence.html", "sheets/index.html", "visuals/index.html", "hypercube/index.html",
         "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
         "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
     ):
@@ -639,14 +639,14 @@ def check_tools_section(site_dir: str) -> None:
     Tables page's meat is the book's three-sides table; the holodeck is parked (not built, not on the menu)."""
     from site_common import SITE_NAV_ITEMS, SITE_SECTIONS
     tools_row = dict((s[0], s) for s in SITE_SECTIONS)["tools"]
-    assert [lab for _k, lab, _h in tools_row[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], tools_row[3]
+    assert [lab for _k, lab, _h in tools_row[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], tools_row[3]
     assert tools_row[3][1][2] == "sheets/index.html" and tools_row[3][0][2] == "visuals/index.html", tools_row[3]
     assert dict((k, h) for k, _l, h in SITE_NAV_ITEMS)["tools"] == "visuals/index.html"   # Tools opens Visuals (18 Dec)
     idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     m_bar = re.search(r"<nav class='sitenav'[^>]*>(.*?)</nav>", idx, re.S)
     assert m_bar and re.search(r"<a href='visuals/index.html'[^>]*>Tools</a>", m_bar.group(1)), "Tools in the top bar must open Visuals"
     nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
-    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams`" in nav_doc
+    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams · Dependence`" in nav_doc
     # the three sheets: item pages under Tables, a breadcrumb back to Tables, no second bar
     tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
     for rel, label in SHEET_ITEM_PAGES:

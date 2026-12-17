@@ -9,6 +9,7 @@ from physics.math import kind as P
 from physics.modem.screen import reflect as F
 from physics.math.kind import invariants as Inv
 from physics.data import pdg as PM
+from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -19,8 +20,8 @@ def matter_seesaw_table() -> dict[str, Any]:
     """Exact (E, |p|, |u|, m^2) over all 200 matter roots."""
     by_name: dict[str, list[P.Particle]] = {n: [] for n in MATTER_NAMES}
     for p in P.all_particles():
-        if p.name in by_name:
-            by_name[p.name].append(p)
+        if dictionary.name(p) in by_name:
+            by_name[dictionary.name(p)].append(p)
 
     table: dict[str, Any] = {}
     for name, ps in by_name.items():
@@ -63,8 +64,8 @@ def slow_limit_and_confinement() -> dict[str, Any]:
     w_slow = w_slow.subs({sp.sqrt(1 - sp.cos(m) ** 2): sp.sin(m), sp.acos(sp.cos(m)): m})
     sympy_walk_ok = sp.simplify(w_slow - k ** 2 / (8 * sp.tan(m))) == 0
 
-    electrons = [p for p in P.all_particles() if p.name in ("e", "e^c")]
-    quarks = [p for p in P.all_particles() if p.name in ("Q", "Qbar", "u", "u^c", "d", "d^c")]
+    electrons = [p for p in P.all_particles() if dictionary.name(p) in ("e", "e^c")]
+    quarks = [p for p in P.all_particles() if dictionary.name(p) in ("Q", "Qbar", "u", "u^c", "d", "d^c")]
     for p in electrons:
         Inv.check_confined([p])
 

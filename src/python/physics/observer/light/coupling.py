@@ -16,6 +16,7 @@ from physics.math import e8
 from physics.math import kind as particles
 from physics.modem import screen
 from physics.machine import tick
+from physics.observer import dictionary
 
 
 def e12_coxeter_stretch() -> float:
@@ -102,7 +103,7 @@ def run_alpha_candidates() -> dict[str, Any]:
     alpha_guide = float(config.get("alpha_em"))
     e_left = [
         r for r in e8.ROOTS
-        if particles.particle(r).name == "L" and particles.particle(r).charge == -1
+        if dictionary.name(particles.particle(r)) == "L" and particles.particle(r).charge == -1
     ]
     e_right = [e8.neg(c) for c in screen.five_chi()]
 

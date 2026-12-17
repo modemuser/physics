@@ -38,6 +38,7 @@ from physics.math.alphabet import DALETH as DAY, GIMEL as HOUR
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import CARTAN, I8, INDEX, ROOT_ARRAY, ROOTS, Root, act, inner, reflection, word
 from physics.machine import tick as TK
+from physics.observer import dictionary
 
 CLOCKS: tuple[int, ...] = counts.CLOCKS       # the primes of the day
 RANK = len(CARTAN)
@@ -177,7 +178,7 @@ def next_family_steps(M: NDArray[np.int64], families: tuple[int, ...] = (1, 2, 3
     for i, j in enumerate(root_map(M)):
         g = _generation(ps[i])
         if g in nxt and ps[j].kind == ps[i].kind and _generation(ps[j]) == nxt[g]:
-            out[ps[i].name] += 1
+            out[dictionary.name(ps[i])] += 1
     return dict(out)
 
 
@@ -366,5 +367,5 @@ def ring_table(c: NDArray[np.int64]) -> list[dict]:
         counts = [0] * len(c_rings)
         for r in o:
             counts[where[r]] += 1
-        rows.append({"length": len(o), "name": P.particle(o[0]).name, "counts": counts})
+        rows.append({"length": len(o), "name": dictionary.name(P.particle(o[0])), "counts": counts})
     return sorted(rows, key=lambda x: (x["length"], x["name"]))

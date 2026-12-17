@@ -22,6 +22,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics import config
+from physics.observer import dictionary
 from physics.math import e8, kind as P
 from physics.math.e8 import Root
 from physics.modem.screen import raster as E
@@ -158,7 +160,7 @@ def test_b_minus_l_is_linear_and_baryon_number_alone_is_not() -> None:
     for k0 in range(5):
         y = np.array([float(P.b_minus_l(p, k0)) for p in ps])
         assert np.abs(A @ np.linalg.lstsq(A, y, rcond=None)[0] - y).max() < 1e-9
-    matter = [i for i, p in enumerate(ps) if p.name in ("Q", "Qbar", "u", "u^c", "d", "d^c", "L", "Lbar", "e", "e^c")]
+    matter = [i for i, p in enumerate(ps) if dictionary.name(p) in ("Q", "Qbar", "u", "u^c", "d", "d^c", "L", "Lbar", "e", "e^c")]
     M = sp.Matrix([list(e8.ROOTS[i]) for i in matter])
     y = sp.Matrix([sp.Rational(3 * I.baryon([ps[i]]), 3) for i in matter])
     try:
@@ -178,10 +180,10 @@ def test_the_meetings_allowed_keep_baryon_and_lepton_number_and_any_sum_would_no
     unified pattern of proton decay. Baryon number is kept by the meeting rule; B - L by E8."""
     R = [Root(a) for a in e8.ROOTS]
     G = np.array(e8.CARTAN)
-    assert {P.particle(R[i]).name for i in range(240) if E.PURE[i] > 0} == {"W", "gluon", "ring"}
+    assert {dictionary.name(P.particle(R[i])) for i in range(240) if E.PURE[i] > 0} == {"W", "gluon", "ring"}
     for r in R:
         p, m = P.particle(r), P.particle(-r)
-        assert I.baryon([p, m]) == 0 and I.lepton([p, m]) == 0
+        assert I.baryon([p, m]) == 0 and I.lepton([p, m], int(config.get("ring_place_set_aside"))) == 0
     fused, every = Counter(), Counter()
     for i, a in enumerate(R):
         for j in range(i + 1, 240):
@@ -190,7 +192,8 @@ def test_the_meetings_allowed_keep_baryon_and_lepton_number_and_any_sum_would_no
                 continue
             k = e8.INDEX[a + c]
             pa, pc, ps = P.particle(a), P.particle(c), P.particle(a + c)
-            d = (I.baryon([ps]) - I.baryon([pa, pc]), I.lepton([ps]) - I.lepton([pa, pc]))
+            k0 = int(config.get("ring_place_set_aside"))
+            d = (I.baryon([ps]) - I.baryon([pa, pc]), I.lepton([ps], k0) - I.lepton([pa, pc], k0))
             assert P.b_minus_l(ps) == P.b_minus_l(pa) + P.b_minus_l(pc)
             every[d] += 1
             if E.PURE[k] > 0:

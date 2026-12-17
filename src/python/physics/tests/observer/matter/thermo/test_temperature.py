@@ -14,6 +14,7 @@ from physics.modem import day_sums
 from physics.modem import modulation as M
 from physics.modem.screen.places import Places
 from physics.observer.matter.thermo import temperature as Temp
+from physics.observer import dictionary
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
@@ -73,7 +74,7 @@ def test_owed_tick_count_Q_is_not_linear_in_clock_brightness() -> None:
         diff[E - q] += 1
     assert diff == Counter({Fraction(0): 180, Fraction(3): 60})
 
-    reps = [next(p.root for p in P.all_particles() if p.name == nm) for nm in ("W", "gluon", "ring", "e")]
+    reps = [next(p.root for p in P.all_particles() if dictionary.name(p) == nm) for nm in ("W", "gluon", "ring", "e")]
     Bmat = sp.Matrix([[sp.Rational(M.brightness(r)[d]) for d in M.CARRIERS] for r in reps])
     Qvec = sp.Matrix([readout.counts(r)[1] for r in reps])
     assert Bmat.det() != 0

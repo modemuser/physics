@@ -47,6 +47,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 from physics.math import alphabet, e8, kind as particles
+from physics.observer import dictionary  # noqa: E402
 from physics.observer.sheets import cheatsheet as C
 from physics import config
 from physics.observer import quantum, si, spacetime  # noqa: E402
@@ -964,14 +965,14 @@ def build_view_time_holon() -> dict:
             "E": ev,
             "Q": od,
             "f": f_sum,
-            "name": pt.name,
+            "name": dictionary.name(pt),
             "charge": str(pt.charge),
             "Y": str(pt.Y),
             "T3": str(pt.T3),
         })
-        if pt.name in featured_names_wanted and pt.name not in seen_featured:
-            seen_featured.add(pt.name)
-            featured.append({"index": idx, "name": pt.name, "label": f"{pt.name} (E={ev}, Q={od}, f={f_sum})"})
+        if dictionary.name(pt) in featured_names_wanted and dictionary.name(pt) not in seen_featured:
+            seen_featured.add(dictionary.name(pt))
+            featured.append({"index": idx, "name": dictionary.name(pt), "label": f"{dictionary.name(pt)} (E={ev}, Q={od}, f={f_sum})"})
 
     featured.sort(key=lambda item: featured_names_wanted.index(item["name"]))
     return {
@@ -987,13 +988,13 @@ def build_view_time_holon() -> dict:
 def build_view_time_waves() -> dict:
     """View 2 (#time/waves): 30 bits = steady part + clocks of period 2, 3, 5."""
     picks = [
-        ("Q", particles.of("Q")[0].root, sw("hd.pick_q")),
-        ("d^c", particles.of("d^c")[0].root, sw("hd.pick_dc")),
-        ("L", particles.of("L")[0].root, sw("hd.pick_l")),
-        ("e^c", particles.of("e^c")[0].root, sw("hd.pick_ec")),
-        ("W", particles.of("W")[0].root, sw("hd.pick_w")),
-        ("gluon", particles.of("gluon")[0].root, sw("hd.pick_g")),
-        ("ring", particles.of("ring")[0].root, sw("hd.pick_r")),
+        ("Q", dictionary.of("Q")[0].root, sw("hd.pick_q")),
+        ("d^c", dictionary.of("d^c")[0].root, sw("hd.pick_dc")),
+        ("L", dictionary.of("L")[0].root, sw("hd.pick_l")),
+        ("e^c", dictionary.of("e^c")[0].root, sw("hd.pick_ec")),
+        ("W", dictionary.of("W")[0].root, sw("hd.pick_w")),
+        ("gluon", dictionary.of("gluon")[0].root, sw("hd.pick_g")),
+        ("ring", dictionary.of("ring")[0].root, sw("hd.pick_r")),
     ]
     w_mat = tick.tick_matrix().astype(float)
     theta_row = np.array(e8.THETA, dtype=float) @ e8.CARTAN.astype(float)
@@ -1013,7 +1014,7 @@ def build_view_time_waves() -> dict:
         roots_out.append({
             "key": label_key,
             "description": desc,
-            "name": pt.name,
+            "name": dictionary.name(pt),
             "root": list(rt),
             "Y": str(pt.Y),
             "T3": str(pt.T3),
@@ -1043,7 +1044,7 @@ def build_view_velocity_projection() -> dict:
     for r in e8.ROOTS:
         ev, od = reflect.sides(r)
         counts_by_sides[(ev, od)] = counts_by_sides.get((ev, od), 0) + 1
-        nm = particles.particle(r).name
+        nm = dictionary.name(r)
         names = by_sides.setdefault((ev, od), [])
         if nm not in names:
             names.append(nm)
@@ -1291,14 +1292,14 @@ def build_view_block_235() -> dict:
     """Picture 2 (#daleth-day/waves): the day of 30 ticks as a 2 x 3 x 5 block."""
     cells = [{"t": t, "m2": t % 2, "m3": t % 3, "m5": t % 5} for t in range(tick.DAY)]
     picks = [
-        ("W", particles.of("W")[0].root, sw("hd.pick_w")),
-        ("gluon", particles.of("gluon")[0].root, sw("hd.pick_g")),
-        ("ring", particles.of("ring")[0].root, sw("hd.pick_r")),
-        ("e^c", particles.of("e^c")[0].root, sw("hd.pick_ec")),
-        ("X", particles.of("X")[0].root, sw("hd.pick_x")),
-        ("L", particles.of("L")[0].root, sw("hd.pick_l_mod")),
-        ("d^c", particles.of("d^c")[0].root, sw("hd.pick_dc_mod")),
-        ("Q", particles.of("Q")[0].root, sw("hd.pick_q")),
+        ("W", dictionary.of("W")[0].root, sw("hd.pick_w")),
+        ("gluon", dictionary.of("gluon")[0].root, sw("hd.pick_g")),
+        ("ring", dictionary.of("ring")[0].root, sw("hd.pick_r")),
+        ("e^c", dictionary.of("e^c")[0].root, sw("hd.pick_ec")),
+        ("X", dictionary.of("X")[0].root, sw("hd.pick_x")),
+        ("L", dictionary.of("L")[0].root, sw("hd.pick_l_mod")),
+        ("d^c", dictionary.of("d^c")[0].root, sw("hd.pick_dc_mod")),
+        ("Q", dictionary.of("Q")[0].root, sw("hd.pick_q")),
     ]
     roots_out = []
     for key, rt, label in picks:
@@ -1308,7 +1309,7 @@ def build_view_block_235() -> dict:
         roots_out.append({
             "key": key,
             "label": label,
-            "name": pt.name,
+            "name": dictionary.name(pt),
             "root": list(rt),
             "bits": list(tick.bits(rt)),
             "period": Mo.period(rt),
@@ -1575,7 +1576,7 @@ def build_view_mass_holon() -> dict:
         ev, od = reflect.sides(rt)
         nxt = idx_of[tuple(int(v) for v in (w_tick @ np.array(rt, dtype=np.int64)))]
         pt = particles.particle(rt)
-        multiplets[pt.name] = multiplets.get(pt.name, 0) + 1
+        multiplets[dictionary.name(pt)] = multiplets.get(dictionary.name(pt), 0) + 1
         roots_out.append({
             "index": i,
             "next": nxt,
@@ -1587,7 +1588,7 @@ def build_view_mass_holon() -> dict:
             "u": (ev - od) / (ev + od),
             "m2": 4 * ev * od,
             "m": 2.0 * math.sqrt(ev * od),
-            "name": pt.name,
+            "name": dictionary.name(pt),
             "charge": str(pt.charge),
             "Y": str(pt.Y),
             "T3": str(pt.T3),

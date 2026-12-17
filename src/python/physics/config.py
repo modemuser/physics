@@ -285,7 +285,7 @@ def _make_defaults() -> dict[str, Setting]:
             value=0,
             meaning="The ring place k0 the families leave out (convention C1, runs 2180, 2320; the dictionary since run 2736): family j is Q(j), u^c(j), e^c(j), d^c({j, k0}), L({j, k0}); the L roots on pairs without k0 are the Higgs doublets; reading A's generations are the places after k0 in the order the tick carries them (0 -> 1 -> 2 -> 3 -> 4). Every k0 gives the same counts; which one is a choice hidden in code until now",
             kind="interpretation",
-            used_by=("observer.dictionary", "math.kind.b_minus_l", "math.kind.invariants.lepton"),
+            used_by=("observer.dictionary", "modem.coincidence._lepton", "modem.interaction.charges"),
             to_find="A structure of E8, the tick or the screen that singles out one place of the ring of five (none found: the tick turns the five places into each other)",
             alternatives=(1, 2, 3, 4),
         ),
@@ -592,7 +592,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The one-loop tolerance on 1/alpha(0) from the hinge: the leptons' higher loops (0.011), the hadrons at "
                     "one place (0.015), QCD on the quarks' conversion (0.02) (runs 2538, 2544)",
             kind="numerics",
-            used_by=("math.kind.goldstones.alpha_zero_room",),
+            used_by=("observer.particles.goldstones.alpha_zero_room",),
             alternatives=(0.01, 0.05),
         ),
         Setting(
@@ -1674,7 +1674,8 @@ def _make_defaults() -> dict[str, Setting]:
                     "because Planck's H0 gives N alpha_G^2 = 1919.8 +- 11.9 (run 2532, CRY-NEW-352): H0 is reached "
                     "with it, not independently predicted. Other readings of 1920: 4^3 daleth (E8's Coxeter element "
                     "cuts E12's light roots into 64 free days), and E12's light roots 2 (n - 8) 240; none forced "
-                    "(tests/math/test_universe_count.py)",
+                    "(tests/math/test_universe_count.py, tests/machine/test_universe_count_machine.py, "
+                    "tests/observer/test_universe_count_observer.py)",
             kind="ansatz",
             used_by=("modem.modulation.tick_laws.universe_count", "observer.cosmos.count", "observer.cosmos.hubble"),
             reaches=("test_target_the_hubble_constant_from_the_package_is_plancks",

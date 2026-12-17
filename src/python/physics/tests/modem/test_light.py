@@ -94,9 +94,9 @@ def _orbit_symmetry_holds() -> bool:
     along its orbit (modem.screen.reflect.pair_orbits)."""
     for a in ROOTS:
         wa = Root((_W @ np.array(a, dtype=np.int64)).tolist())
-        if P.particle(wa).name != P.particle(a).name or energy(wa) != energy(a) != energy(-a):
+        if dictionary.name(P.particle(wa)) != dictionary.name(P.particle(a)) or energy(wa) != energy(a) != energy(-a):
             return False
-        if P.particle(-a).name != dictionary.CONJUGATE.get(P.particle(a).name, P.particle(a).name):
+        if dictionary.name(P.particle(-a)) != dictionary.CONJUGATE.get(dictionary.name(P.particle(a)), dictionary.name(P.particle(a))):
             return False
     return True
 

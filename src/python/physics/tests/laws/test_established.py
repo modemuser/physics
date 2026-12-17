@@ -30,6 +30,7 @@ from physics.observer.quantum import walk
 from physics.math.kind import Particle, all_particles
 from physics.observer.particles import pdg_views
 from physics.data import pdg
+from physics.observer import dictionary
 
 M_E, M_MU = (pdg.mass(i).value for i in ('S003', 'S004'))   # PDG inputs to Koide's tau; the comparisons: pdg_views
 
@@ -38,8 +39,8 @@ def _families() -> list[list[Particle]]:
     """Every SU(5) family in particles: the 10 (Q, u^c, e^c) at a ring place a with the 5b (d^c, L) on a pair."""
     ps = all_particles()
     pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
-    return [[p for p in ps if p.name in ('Q', 'u^c', 'e^c') and p.places == (a,)]
-            + [p for p in ps if p.name in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
+    return [[p for p in ps if dictionary.name(p) in ('Q', 'u^c', 'e^c') and p.places == (a,)]
+            + [p for p in ps if dictionary.name(p) in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
 
 SLOW: list[str] = []          # names of tests that need CORE_SLOW=1 (none at present: the default run stays under a minute)
 
@@ -218,9 +219,9 @@ Statement: Three light active neutrinos.
 Tested: Only the part reached (SU(5) family in particles): the 200 matter roots are five tens (Q, u^c, e^c at each ring place) and ten five-bars (d^c, L on each pair of places) with their conjugates; on every family (a ten with a five-bar) the hypercharge sums vanish (sum Y, sum Y^3, sum T3^2 Y, sum over coloured Y) and its fifteen negatives are the conjugate family. The old reading's four copies of a sixteen are not a structure of these labels; which families are light, heavy or sterile is NOT tested (put in).
     """
     ps = all_particles()
-    assert sum(1 for p in ps if p.name in ('Q', 'u^c', 'e^c', 'd^c', 'L', 'Qbar', 'u', 'e', 'd', 'Lbar')) == 200
-    assert sorted({p.places for p in ps if p.name == 'e^c'}) == [(a,) for a in range(5)]
-    assert len({p.places for p in ps if p.name == 'L'}) == 10
+    assert sum(1 for p in ps if dictionary.name(p) in ('Q', 'u^c', 'e^c', 'd^c', 'L', 'Qbar', 'u', 'e', 'd', 'Lbar')) == 200
+    assert sorted({p.places for p in ps if dictionary.name(p) == 'e^c'}) == [(a,) for a in range(5)]
+    assert len({p.places for p in ps if dictionary.name(p) == 'L'}) == 10
     fams = _families()
     assert len(fams) == 50
     for L15 in fams:
@@ -229,7 +230,7 @@ Tested: Only the part reached (SU(5) family in particles): the 200 matter roots 
         assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
         assert sum(l.Y for l in L15 if any(l.colour)) == 0
         neg = [p.conjugate() for p in L15]
-        assert {p.name for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'} and all(n.places == p.places for n, p in zip(neg, L15))
+        assert {dictionary.name(p) for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'} and all(n.places == p.places for n, p in zip(neg, L15))
 
 
 def test_H_025_gleason_frame_functions_on_120_lines():

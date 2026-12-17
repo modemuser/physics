@@ -39,11 +39,12 @@ from physics.math.alphabet import BETH, DALETH
 from physics.cache import disk_cache
 from physics.math.e8 import ROOTS, Root
 from physics.modem.translation import walk_spin as WS
+from physics.observer import dictionary
 
 LINKS = WS.LINKS
 SPACE = WS.SPACE
 HALF = Fraction(1, 2)
-FAMILY_NAMES = frozenset(b.name for b in ROOTS if b.particle.hand)
+FAMILY_NAMES = frozenset(dictionary.name(b) for b in ROOTS if b.particle.hand)
 _ROOTSET = frozenset(ROOTS)
 
 
@@ -138,14 +139,14 @@ def plane(a: Root) -> bool:
 def plane_table() -> dict[str, Counter]:
     out: dict[str, Counter] = {}
     for b in ROOTS:
-        out.setdefault(b.name, Counter())[plane(b)] += 1
+        out.setdefault(dictionary.name(b), Counter())[plane(b)] += 1
     return out
 
 
 def halves_by_kind() -> dict[str, Counter]:
     out: dict[str, Counter] = {}
     for b in ROOTS:
-        out.setdefault(b.name, Counter())[halves(b)] += 1
+        out.setdefault(dictionary.name(b), Counter())[halves(b)] += 1
     return out
 
 
@@ -158,7 +159,7 @@ def part_pairs(name: str) -> list[tuple[Root, Root]]:
     for i, a in enumerate(fam):
         for b in fam[i + 1:]:
             c = a + b
-            if c in _ROOTSET and c.name == name:
+            if c in _ROOTSET and dictionary.name(c) == name:
                 out.append((a, b) if a.particle.hand >= b.particle.hand else (b, a))
     return out
 
@@ -169,7 +170,7 @@ def part_hands(name: str) -> Counter:
 
 
 def part_names(name: str) -> Counter:
-    return Counter((a.name, b.name) for a, b in part_pairs(name))
+    return Counter((dictionary.name(a), dictionary.name(b)) for a, b in part_pairs(name))
 
 
 def same_hand_sums() -> Counter:
@@ -180,7 +181,7 @@ def same_hand_sums() -> Counter:
         for b in fam[i + 1:]:
             c = a + b
             if a.particle.hand == b.particle.hand and c in _ROOTSET:
-                out[c.name] += 1
+                out[dictionary.name(c)] += 1
     return out
 
 
@@ -220,7 +221,7 @@ def _rest_sigma_by_kind_cached() -> tuple[tuple[str, tuple[tuple[Any, int], ...]
     out: dict[str, Counter] = {}
     for b in ROOTS:
         tl, tr = rest_spins(b)
-        out.setdefault(b.name, Counter())[tl if tl == tr else (tl, tr)] += 1
+        out.setdefault(dictionary.name(b), Counter())[tl if tl == tr else (tl, tr)] += 1
     return tuple((k, tuple(c.items())) for k, c in out.items())
 
 

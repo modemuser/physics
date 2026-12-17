@@ -34,6 +34,7 @@ from physics.math.e8 import INDEX, ROOTS, Root
 from physics.machine.tick import DAY
 from physics.modem.modulation import ramanujan, tick_operator
 from physics.modem.screen import feynman
+from physics.observer import dictionary
 
 RING = 5
 
@@ -52,7 +53,7 @@ def ring_shift(root: Root) -> tuple[str, int] | None:
     shifts = {(b - a) % RING for a, b in zip(sorted(p.places), sorted(q.places))}
     if len(p.places) == 2 and shifts != {1}:                  # a pair {a, b} -> {a+1, b+1}, sorted order may swap
         shifts = {1} if {(x + 1) % RING for x in p.places} == set(q.places) else shifts
-    return q.name, shifts.pop() if len(shifts) == 1 else -1
+    return dictionary.name(q), shifts.pop() if len(shifts) == 1 else -1
 
 
 def day(M: NDArray[np.int64], delta: float = 0.0, carrier: int = 1,
@@ -152,12 +153,12 @@ def standing_higgs_corners() -> NDArray[np.int64]:
 
 def standing_higgs() -> list[Root]:
     """The standing roots used since run 2299: the neutral L and Lbar (20 roots)."""
-    return [p.root for p in P.all_particles() if p.name in ("L", "Lbar") and p.charge == 0]
+    return [p.root for p in P.all_particles() if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
 
 
 def standing(names: Iterable[str]) -> list[Root]:
     names = set(names)
-    return [p.root for p in P.all_particles() if (p.name in names) or ("L0" in names and p.name in ("L", "Lbar") and p.charge == 0)]
+    return [p.root for p in P.all_particles() if (dictionary.name(p) in names) or ("L0" in names and dictionary.name(p) in ("L", "Lbar") and p.charge == 0)]
 
 
 # ---- two standing doublets and the seesaw (runs 2315 to 2317; records CRY-NEW-44, CRY-NEW-47, CRY-NEW-52) -------------
@@ -168,24 +169,24 @@ def standing_doublets() -> dict[str, list[Root]]:
     Put in: that the Q = 0 colourless L (resp. Lbar) roots stand; nothing selects them yet."""
     out: dict[str, list[Root]] = {}
     for key, name in (("H_d", "L"), ("H_u", "Lbar")):
-        orbits = feynman.standing_orbits([p.root for p in P.all_particles() if p.name == name and p.charge == 0])
+        orbits = feynman.standing_orbits([p.root for p in P.all_particles() if dictionary.name(p) == name and p.charge == 0])
         out[key] = [h for o in orbits for h in o]
     return out
 
 
 def ring_orbits() -> list[list[Root]]:
     """The four S^6 orbits of five among the Q = 0 ring roots (run 2315): the right-handed neutrino's partners."""
-    return feynman.standing_orbits([p.root for p in P.all_particles() if p.name == "ring" and p.charge == 0])
+    return feynman.standing_orbits([p.root for p in P.all_particles() if dictionary.name(p) == "ring" and p.charge == 0])
 
 
 def mass_tables() -> dict[str, tuple[list[P.Particle], list[P.Particle]]]:
     """The four mass tables as (rows, columns): e|L(-1), d|Q(-1/3), u|Q(2/3) and ring|L(0): the Dirac pairings of the
     charged leptons, down quarks, up quarks and neutrinos (the right-handed fields are the rows)."""
     return {
-        "e|L": (select(lambda p: p.name == "e"), select(lambda p: p.name == "L" and p.charge == -1)),
-        "d|Qd": (select(lambda p: p.name == "d"), select(lambda p: p.name == "Q" and p.charge == Fraction(-1, 3))),
-        "u|Qu": (select(lambda p: p.name == "u"), select(lambda p: p.name == "Q" and p.charge == Fraction(2, 3))),
-        "ring|L0": (select(lambda p: p.name == "ring"), select(lambda p: p.name == "L" and p.charge == 0)),
+        "e|L": (select(lambda p: dictionary.name(p) == "e"), select(lambda p: dictionary.name(p) == "L" and p.charge == -1)),
+        "d|Qd": (select(lambda p: dictionary.name(p) == "d"), select(lambda p: dictionary.name(p) == "Q" and p.charge == Fraction(-1, 3))),
+        "u|Qu": (select(lambda p: dictionary.name(p) == "u"), select(lambda p: dictionary.name(p) == "Q" and p.charge == Fraction(2, 3))),
+        "ring|L0": (select(lambda p: dictionary.name(p) == "ring"), select(lambda p: dictionary.name(p) == "L" and p.charge == 0)),
     }
 
 
@@ -210,7 +211,7 @@ def mass_rank(D: NDArray[np.generic], rows: Sequence[P.Particle], cols: Sequence
 
 def seesaw_table() -> list[P.Particle]:
     """The neutral table of run 2317: the 10 neutral L(0) fields followed by the 20 ring fields (30)."""
-    return [*select(lambda p: p.name == "L" and p.charge == 0), *select(lambda p: p.name == "ring")]
+    return [*select(lambda p: dictionary.name(p) == "L" and p.charge == 0), *select(lambda p: dictionary.name(p) == "ring")]
 
 
 def seesaw_day(G: float, orbit: int = 0) -> NDArray[np.float64]:

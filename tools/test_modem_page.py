@@ -111,6 +111,7 @@ def check_machine(d: dict) -> None:
 
 def check_console(d: dict) -> None:
     from physics.math import kind as particles
+    from physics.observer import dictionary
     grid = d["grid"]
     assert len(grid) == 8 and all(len(row) == 30 for row in grid)
     assert sorted(i for row in grid for i in row) == list(range(240))
@@ -119,11 +120,11 @@ def check_console(d: dict) -> None:
         for a, b in zip(row, row[1:] + row[:1]):
             assert tuple(int(x) for x in c @ np.array(ROOTS[a], dtype=np.int64)) == tuple(ROOTS[b])
     names = {mu["name"] for mu in d["multiplets"]}
-    assert names == {particles.particle(r).name for r in ROOTS}
+    assert names == {dictionary.name(r) for r in ROOTS}
     for mu in d["multiplets"]:
-        want = sorted(i for i, r in enumerate(ROOTS) if particles.particle(r).name == mu["name"])
+        want = sorted(i for i, r in enumerate(ROOTS) if dictionary.name(r) == mu["name"])
         assert sorted(mu["roots"]) == want, mu["name"]
-        assert {tuple(ROOTS[i]) for i in mu["roots"]} == {tuple(p.root) for p in particles.of(mu["name"])}, mu["name"]
+        assert {tuple(ROOTS[i]) for i in mu["roots"]} == {tuple(p.root) for p in dictionary.of(mu["name"])}, mu["name"]
 
 
 def check_rings(d: dict, page: str) -> None:

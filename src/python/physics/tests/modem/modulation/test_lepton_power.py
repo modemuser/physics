@@ -55,6 +55,7 @@ from physics.modem.demodulation import two_pairs as TP
 from physics.modem.modulation import why_sides as WS
 from physics.observer.particles import phase_pairs as PP
 from physics.tests.targets import run_module
+from physics.observer import dictionary
 
 ROOTS = [Root(r) for r in ROOTS]
 SECTORS = PP.SECTORS                                  # leptons, neutrinos, down, up
@@ -124,7 +125,7 @@ def test_the_joined_pairs_are_yukawa_vertices() -> None:
     for s in SECTORS:
         for a, b in PP.joined_pairs(s):
             h = Root(tuple(y - x for x, y in zip(a, b)))
-            assert P.particle(h).name in ("L", "Lbar") and P.particle(h).charge == 0
+            assert dictionary.name(P.particle(h)) in ("L", "Lbar") and P.particle(h).charge == 0
             assert inner(a, b) == LP.vertex_meeting() and inner(TP.fused(a, b), TP.fused(a, b)) == LP.vertex_norm()
             assert P.particle(a).charge == P.particle(b).charge
 

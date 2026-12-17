@@ -186,7 +186,7 @@ def test_target_the_depths_carry_georgi_glashows_multiplets() -> None:
     by = D.roots_by_depth()
     assert {k: len(v) for k, v in by.items()} == {0: 40, 1: 50, 2: 50, 3: 50, 4: 50}
     for k, rs in by.items():
-        names = {particles.particle(r).name for r in rs}
+        names = {dictionary.name(particles.particle(r)) for r in rs}
         assert names == want[k], (k, names)
         if k:
             assert {dictionary.MULTIPLET[nm].hand for nm in names} == {hand[k]}

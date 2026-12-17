@@ -33,6 +33,7 @@ from book_pages import book_href  # noqa: E402  (the book is a page per chapter:
 from site_words import sw, sw_html  # noqa: E402
 
 from physics.math import kind as P  # noqa: E402
+from physics.observer import dictionary  # noqa: E402
 from physics.math.e8 import INDEX, ROOTS, Root, inner  # noqa: E402
 from physics.machine.tick import DAY  # noqa: E402
 from physics.math.counts import HOUR
@@ -55,7 +56,7 @@ K_TABLE = 6         # orders in the count table (from the matrix power)
 
 def _start() -> Root:
     """The left-handed charged lepton: the first root named L with charge -1."""
-    return next(p.root for p in P.all_particles() if p.name == "L" and p.charge == -1)
+    return next(p.root for p in P.all_particles() if dictionary.name(p) == "L" and p.charge == -1)
 
 
 def walk(start: Root, standing: list[Root], n_ticks: int, k_max: int) -> list[tuple[int, int, tuple]]:
@@ -107,7 +108,7 @@ def _name_svg(name: str) -> str:
 
 
 def _standing_label(h: Root) -> str:
-    return ("<tspan text-decoration='overline'>L</tspan>" if P.particle(h).name == "Lbar" else "L") + "⁰"
+    return ("<tspan text-decoration='overline'>L</tspan>" if dictionary.name(h) == "Lbar" else "L") + "⁰"
 
 
 def _frac(y: Fraction) -> str:
@@ -149,7 +150,7 @@ def draw(start: Root, steps: tuple, total: int, n_ticks: int) -> str:
     # the line: horizontal runs, a slanted step just after each corner
     pts = [(X(0), Yp(ys[0]))]
     runs: list[tuple[float, float, float, str]] = []      # (x0, x1, y, name) for the kind labels
-    run_x0, run_name = X(0), P.particle(roots[0]).name
+    run_x0, run_name = X(0), dictionary.name(roots[0])
     for n, (j, _e, h, w) in enumerate(steps, start=1):
         if h is None:
             continue
@@ -157,7 +158,7 @@ def draw(start: Root, steps: tuple, total: int, n_ticks: int) -> str:
         pts.append((x, y_old))
         pts.append((x + dx / 2, y_new))
         runs.append((run_x0, x, y_old, run_name))
-        run_x0, run_name = x + dx / 2, P.particle(ROOTS[j]).name
+        run_x0, run_name = x + dx / 2, dictionary.name(ROOTS[j])
     pts.append((max(X(n_ticks), pts[-1][0]), Yp(ys[-1])))
     runs.append((run_x0, pts[-1][0], Yp(ys[-1]), run_name))
     d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
@@ -197,7 +198,7 @@ def caption(start: Root, k: int, sign: int, steps: tuple) -> str:
     where = (sw("fd.cap_corner", plural="s" if len(at) > 1 else "", at=", ".join(at))
              if at else sw("fd.cap_free"))
     sign_s = "+1" if sign > 0 else "&minus;1"
-    return where + sw("fd.cap_ends", end=_plain(end.name), back=back, sign=sign_s, ticks=ticks, corners=corners)
+    return where + sw("fd.cap_ends", end=_plain(dictionary.name(end)), back=back, sign=sign_s, ticks=ticks, corners=corners)
 
 
 def _int(v: int) -> str:
@@ -337,7 +338,7 @@ def build(site_dir: str) -> str:
 
 <section id="diagrams">
 <h2>{sw_html('fd.sec_drawn')}</h2>
-<p>{sw_html('fd.drawn_intro', name=p0.name, charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> ({_code('src/python/physics/math/kind/__init__.py', 'particle')}; {meets} / {len(H)})</p>
+<p>{sw_html('fd.drawn_intro', name=dictionary.name(p0), charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> ({_code('src/python/physics/math/kind/__init__.py', 'particle')}; {meets} / {len(H)})</p>
 <ul class="fd-key">
   <li>{sw_html('fd.key_line')}</li>
   <li>{sw_html('fd.key_corner')}</li>

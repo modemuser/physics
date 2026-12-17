@@ -22,10 +22,11 @@
     COLOURS         CLOCK_OF_THREE                  and the three colours (its colour A2) alike
 
 That LINKS are E12's null links and SPACE its three directions is the observation n = 12 (three directions of space),
-checked in tests/math/test_counts.py against spacetime's null links and signature; it is not derived here.
+checked in tests/observer/test_counts_observer.py against spacetime's null links and signature; it is not derived here.
 
 This module reads E8 (physics.math.e8) and nothing else of the package; the alphabet reads its durations from here
-(physics.sides puts both with the math). Tests: tests/math/test_counts.py.
+(physics.sides puts both with the math). Tests: tests/math/test_counts.py; against the tick, the modem and the
+observer in tests/machine/test_counts_machine.py, tests/modem/test_counts_modem.py and tests/observer/test_counts_observer.py.
 """
 from __future__ import annotations
 

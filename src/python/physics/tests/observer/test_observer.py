@@ -10,6 +10,7 @@ from physics import observer as OB
 from physics.modem.demodulation import root_reading as RR
 from physics.math import kind as particles
 from physics.modem import day_sums
+from physics.observer import dictionary
 
 
 def test_depth_shares_counts_agree() -> None:
@@ -95,7 +96,7 @@ def test_bodies_add_their_counts() -> None:
         a, b = RR.read_root(r), RR.read_root(tuple(-x for x in r))
         assert (a.E, a.Q) == (b.E, b.Q) and a.f == -b.f
     for a in range(5):                                                  # u u d (left-handed, three colours) at a place
-        Q = P.of("Q", (a,))
+        Q = dictionary.of("Q", (a,))
         up = [p for p in Q if p.T3 > 0]; dn = [p for p in Q if p.T3 < 0]
         for x in up:
             for y in up:

@@ -4,14 +4,16 @@ from __future__ import annotations
 
 from physics.math import e8
 from physics.math.e8 import Root
+from physics.observer import dictionary
 
 
 def test_a_root_adds_as_a_vector_and_reads_itself() -> None:
-    """-r is the opposite root, a + b the sum, a @ b the inner product (2 on itself); r.name is the one label set's"""
+    """-r is the opposite root, a + b the sum, a @ b the inner product (2 on itself); its name is the
+    observer's (dictionary.name), read off the one label set"""
     from physics.math import kind as particles
     for r in e8.ROOTS[:40]:
         assert isinstance(r, Root) and r @ r == 2 and -(-r) == r and r + (-r) == Root((0,) * 8)
-        assert r.name == particles.particle(r).name and r.charge == particles.particle(r).charge
+        assert dictionary.name(r) == dictionary.name(particles.particle(r)) and r.charge == particles.particle(r).charge
         assert e8.neg(r) == -r and e8.INDEX[-r] == e8.INDEX[tuple(-x for x in r)]
     a, b = e8.ROOTS[0], e8.ROOTS[1]
     assert a + b == tuple(x + y for x, y in zip(a, b)) and a - b == tuple(x - y for x, y in zip(a, b))

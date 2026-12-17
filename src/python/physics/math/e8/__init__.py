@@ -34,7 +34,8 @@ class Root(tuple):
         a + b, a - b, k * a     sums, differences and whole multiples, coordinate by coordinate
         a @ b       the inner product <a, b> through the Cartan matrix (2 for a root with itself)
 
-    and reads itself: r.particle (the one label set, particles), r.name, r.charge, r.bits (its thirty bits a day)."""
+    and reads its kind: r.particle (the one label set, math.kind) and r.charge. Its name is the observer's
+    (observer.dictionary.name) and its thirty bits a day the modem's (modem.readout.bits)."""
 
     __slots__ = ()
 
@@ -81,17 +82,8 @@ class Root(tuple):
         return particles.particle(self)
 
     @property
-    def name(self) -> str:
-        return self.particle.name
-
-    @property
     def charge(self) -> Fraction:
         return self.particle.charge
-
-    @property
-    def bits(self) -> tuple[int, ...]:
-        from physics.modem import readout
-        return tuple(readout.bits(self))
 
 
 

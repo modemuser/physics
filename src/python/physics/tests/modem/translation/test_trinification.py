@@ -44,6 +44,7 @@ from physics.modem.translation import trinification as TR
 from physics.modem.modulation import two_ticks as T
 from physics.machine.tick import DAY
 from physics.modem.translation import unification as U
+from physics.observer import dictionary
 
 HOUR = DAY // 3
 TICK_CLASS = ((1, 1), (2, 1), (3, 1), (5, 1))
@@ -99,7 +100,7 @@ def test_each_neighbour_hour_turns_one_a2_but_never_one_of_the_four() -> None:
 def test_e9s_node_on_the_fused_clock_turns_quarks_not_colour() -> None:
     """s_theta c* is in the tick's class, and its hour turns the A2 of two Q, two Qbar, one d and one d^c."""
     H = np.linalg.matrix_power(reflection(THETA) @ TR.fused_clock(), HOUR)
-    assert Counter(P.particle(r).name for r in TR.turned_a2(H)) == {"Q": 2, "Qbar": 2, "d": 1, "d^c": 1}
+    assert Counter(dictionary.name(P.particle(r)) for r in TR.turned_a2(H)) == {"Q": 2, "Qbar": 2, "d": 1, "d^c": 1}
 
 
 def test_the_failure_holds_for_every_fused_clock_with_that_hour() -> None:
@@ -121,7 +122,7 @@ def test_the_ticks_own_pair_shows_the_same() -> None:
     four turns. Checked for all 128 Coxeter elements: no tick-class neighbour's hour turns an A2 kept by c^10."""
     cp = T.fused_in_tick_order()
     assert (reflection(THETA) @ cp == T.tick()).all()
-    gluons = frozenset(p.root for p in P.all_particles() if p.name == "gluon")
+    gluons = frozenset(p.root for p in P.all_particles() if dictionary.name(p) == "gluon")
     assert frozenset(TR.turned_a2(np.linalg.matrix_power(T.tick(), HOUR))) == gluons
     assert gluons not in TR.invariant_a2s(np.linalg.matrix_power(cp, HOUR))
     for c in T.coxeter_elements():
@@ -173,9 +174,9 @@ def test_each_family_is_one_weight_and_one_twenty_seven() -> None:
         weights.add(lam)
         assert TR.family_weight(j, hand=-1) == tuple(-x for x in lam)
         tw = TR.twenty_seven(j)
-        assert Counter(P.particle(r).name for r in tw) == {"Q": 6, "d^c": 6, "L": 4, "d": 3, "u^c": 3, "Lbar": 2,
+        assert Counter(dictionary.name(P.particle(r)) for r in tw) == {"Q": 6, "d^c": 6, "L": 4, "d": 3, "u^c": 3, "Lbar": 2,
                                                           "ring": 2, "e^c": 1}
-        assert {P.particle(r).places for r in tw if P.particle(r).name == "ring"} == {(0, j), (j, 4)}
+        assert {P.particle(r).places for r in tw if dictionary.name(P.particle(r)) == "ring"} == {(0, j), (j, 4)}
         content = TR.trinification_content(tw)
         assert {k: Counter(v) for k, v in content.items()} == {
             ("colour", "weak"): {"Q": 6, "d": 3},

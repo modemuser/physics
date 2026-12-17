@@ -54,6 +54,7 @@ from physics.observer.particles import koide_table as K
 from physics.observer.particles import masses as Ms
 from physics.data import pdg as PM
 from physics.observer.particles import quark_angle as QA
+from physics.observer import dictionary
 
 TABLE = "ring|L0"                                   # masses.mass_tables: the neutrinos' Dirac table
 ORDERINGS = ("normal", "inverted")
@@ -67,12 +68,12 @@ def dirac_table() -> tuple[list[P.Particle], list[P.Particle]]:
 
 
 def singlet_name() -> str:
-    (name,) = {p.name for p in dirac_table()[0]}
+    (name,) = {dictionary.name(p) for p in dirac_table()[0]}
     return name
 
 
 def doublet_name() -> str:
-    (name,) = {p.name for p in dirac_table()[1]}
+    (name,) = {dictionary.name(p) for p in dirac_table()[1]}
     return name
 
 
@@ -248,7 +249,7 @@ def brannen_phase() -> float:
 def neutral_members(k0: int | None = 0) -> list[P.Particle]:
     """The neutral roots of the lepton doublet L on the families that leave ring place k0 out (convention C1), or all
     ten on the ring (k0 None)."""
-    return [p for p in P.of("L") if p.charge == 0 and (k0 is None or P.in_family(p, k0))]
+    return [p for p in dictionary.of("L") if p.charge == 0 and (k0 is None or P.in_family(p, k0))]
 
 
 def z_coupling(p: P.Particle) -> Fraction:
@@ -267,7 +268,7 @@ def modem_mass_squared(root) -> int:
 def modem_z_mass_squared() -> Fraction:
     """m_Z^2 = m_W^2/cos^2 theta_W: the W root's modem mass and the hinge's angle."""
     from physics.modem.translation import unification
-    (w, *_) = P.of("W")
+    (w, *_) = dictionary.of("W")
     return modem_mass_squared(w.root) / (1 - unification.hinge_weak_angle())
 
 
@@ -301,7 +302,7 @@ def seesaw_states(G: float, orbits: Sequence[int]) -> tuple[NDArray[np.float64],
 
 
 def _z_weighted(s: NDArray[np.float64], V: NDArray[np.float64], mu: float) -> float:
-    PL = np.diag([1.0 if p.name == "L" else 0.0 for p in Ms.seesaw_table()])
+    PL = np.diag([1.0 if dictionary.name(p) == "L" else 0.0 for p in Ms.seesaw_table()])
     Vl = V[:, s < mu]
     C = Vl.T @ PL @ Vl
     return float((C ** 2).sum())
@@ -424,7 +425,7 @@ def type_one_seesaw_matrix(
     L(0)|L(0) is a hop and A vanishes identically."""
     from physics.observer.particles import mixing as X
 
-    ring = [p for p in P.all_particles() if p.name == "ring"]
+    ring = [p for p in P.all_particles() if dictionary.name(p) == "ring"]
     nus = [X.neutrino_doublet_root(j) for j in families]
     DH, DR_all = _standing_days()
     if use_hand_rule:
@@ -518,10 +519,10 @@ def neutral_dirac_pair_census() -> dict[tuple[str, str], dict[str, Any]]:
     """Exact census of fused (E_e, E_o) sides, |u|, and delta = sigma_e sigma_o = (1 - u^2)/4 over all neutral
     colourless pairs (L0, Lbar0, ring) and over all 240 x 240 root pairs in E8."""
     groups: dict[str, list[P.Particle]] = {
-        "L0": [p for p in P.of("L") if p.charge == 0],
-        "Lbar0": [p for p in P.of("Lbar") if p.charge == 0],
-        "ring": [p for p in P.of("ring")],
-        "gluon": [p for p in P.of("gluon")],
+        "L0": [p for p in dictionary.of("L") if p.charge == 0],
+        "Lbar0": [p for p in dictionary.of("Lbar") if p.charge == 0],
+        "ring": [p for p in dictionary.of("ring")],
+        "gluon": [p for p in dictionary.of("gluon")],
     }
     pair_kinds = (("L0", "ring"), ("Lbar0", "ring"), ("L0", "Lbar0"), ("L0", "L0"), ("Lbar0", "Lbar0"), ("ring", "ring"), ("gluon", "gluon"))
     out: dict[tuple[str, str], dict[str, Any]] = {}
@@ -661,7 +662,7 @@ def route_c_ring_movers() -> dict[str, Any]:
     from physics.observer.particles import pmns_tick
 
     cfg = config.get("neutrino_screen")
-    rings = P.of("ring")
+    rings = dictionary.of("ring")
     pdata = information.particle_phases("neutrino")
     screen_m = {screen.pi5(p.root) for p in rings}
     sides_set = {reflect.sides(p.root) for p in rings}

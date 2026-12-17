@@ -13,6 +13,7 @@ from physics.math import alphabet, e8
 from physics.math.e8 import ROOTS, THETA, Root
 from physics.modem.translation import angular_momentum as AM
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 A1 = Root((1, 0, 0, 0, 0, 0, 0, 0))
 TH = Root(THETA)
@@ -126,7 +127,7 @@ def test_the_screen_spin_is_a_tick_invariant_form_on_the_clocks() -> None:
     assert k["three"] == sp.Rational(1, 2) and k["two"] == -sp.Rational(1, 2) and k["steady"] == 0
     assert sorted(sp.N(v) for v in (k["five (1/5 turn)"], k["five (2/5 turn)"])) == \
         sorted(sp.N(v) for v in ((3 * phi - 4) / 10, -(1 + 3 * phi) / 10))
-    by = Counter((b.name, AM.screen_spin(b)) for b in ROOTS)
+    by = Counter((dictionary.name(b), AM.screen_spin(b)) for b in ROOTS)
     assert {s for (n, s) in by if n == "gluon"} == {Fraction(1, 2)}
     assert {s for (n, s) in by if n == "W"} == {Fraction(-1, 2)}
     assert sum(AM.screen_spin(b) for b in ROOTS) == -15
@@ -141,9 +142,9 @@ def test_owed_the_screen_spin_is_not_a_spin_half_ladder() -> None:
     16-component pair step, g = 2) needs the roots-to-components map, which the package does not have."""
     vals = sorted({AM.screen_spin(b) for b in ROOTS})
     assert len(vals) == 11
-    assert {AM.screen_spin(b) for b in ROOTS if b.name == "Q"} == {Fraction(-7, 120)}
-    assert {AM.screen_spin(b) for b in ROOTS if b.name == "X"} == {Fraction(1, 24)}
-    assert {b.name for b in ROOTS if abs(AM.screen_spin(b)) == Fraction(1, 2)} == {"gluon", "W"}
+    assert {AM.screen_spin(b) for b in ROOTS if dictionary.name(b) == "Q"} == {Fraction(-7, 120)}
+    assert {AM.screen_spin(b) for b in ROOTS if dictionary.name(b) == "X"} == {Fraction(1, 24)}
+    assert {dictionary.name(b) for b in ROOTS if abs(AM.screen_spin(b)) == Fraction(1, 2)} == {"gluon", "W"}
 
 
 def test_a_rigid_rotor_from_the_casimir_and_two_bosons_give_the_even_band() -> None:

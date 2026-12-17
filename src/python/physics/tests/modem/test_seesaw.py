@@ -18,6 +18,7 @@ from physics.modem.screen.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy
 from physics.tests.targets import expected_failure, run_module
 from physics.modem.projection.reading_point import reading_point
+from physics.observer import dictionary
 
 
 def _bits(a, n):
@@ -248,9 +249,9 @@ def test_the_seesaw_is_the_particles_quantum_numbers() -> None:
         p = P.particle(a)
         ev, od = F.sides(a)
         assert ev - od == -12 * p.Y * p.T3
-        formula = 12 - 6 * p.Y ** 2 + Fraction(2 * colour.get(p.name, 0), 3) + Fraction(6 * weak.get(p.name, 0), 4)
-        if p.name in ("gluon", "W"):
-            above[(p.name, ev + od, formula)] += 1
+        formula = 12 - 6 * p.Y ** 2 + Fraction(2 * colour.get(dictionary.name(p), 0), 3) + Fraction(6 * weak.get(dictionary.name(p), 0), 4)
+        if dictionary.name(p) in ("gluon", "W"):
+            above[(dictionary.name(p), ev + od, formula)] += 1
         else:
             assert ev + od == formula
     assert above == Counter({("gluon", 20, 18): 6, ("W", 30, 24): 2})

@@ -411,7 +411,7 @@
    "tests": [
     "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose",
     "observer/particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
-    "math/kind/test_particles.py::test_the_down_up_step_in_the_machine"
+    "observer/particles/test_particles_observer.py::test_the_down_up_step_in_the_machine"
    ],
    "covers": [
     "S017M"

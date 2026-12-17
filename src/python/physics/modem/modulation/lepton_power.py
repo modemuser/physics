@@ -37,6 +37,7 @@ from physics.machine import tick
 from physics.modem import modulation as M
 from physics.modem.demodulation import two_pairs as TP
 from physics.modem.modulation import why_sides as WS
+from physics.observer import dictionary
 
 
 def _vec(v: Sequence[int]) -> tuple[int, ...]:
@@ -164,7 +165,7 @@ def row(a: Sequence[int], b: Sequence[int]) -> Row:
     ev, od = TP.sides(v)
     Y, T3 = WS.charges(v)
     pa, pb = P.particle(Root(_vec(a))), P.particle(Root(_vec(b)))
-    return Row(pa.name, pb.name, ev - od, ev + od, TP.side_u(v), power_terms(v), WS.brightnesses(v), Y, T3, pa.charge)
+    return Row(dictionary.name(pa), dictionary.name(pb), ev - od, ev + od, TP.side_u(v), power_terms(v), WS.brightnesses(v), Y, T3, pa.charge)
 
 
 def table(pairs: Iterable[tuple[Sequence[int], Sequence[int]]]) -> set[Row]:

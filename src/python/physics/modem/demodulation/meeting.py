@@ -19,17 +19,20 @@ with sum a + b: 120, 28, 7, 1, 1 for <a, b> = -2, -1, 0, 1, 2 (the pair itself a
 g(-v) = -g(v): demodulation commutes with C. A state that is odd under exchanging the two chronons' roots has one
 joined day for both orders, so every outcome's amplitude cancels (positronium).
 
+The weights of the outcomes (run 2782, config meeting_weights): count, the day overlap, every carrier kept, or the
+bracket's two-body meeting exp(i theta Omega) averaged over its day on E8's weight-nought block of g (x) g, whose root
+part is exactly the zero day's outcomes. The information a meeting loses: log2 of the outcomes sharing its day.
+
 The machine imports nothing from here; the rewrite is the modem setting the machine's state (tests/test_sides.py).
 """
 from __future__ import annotations
 
-from types import MappingProxyType
-
 import itertools
+import math
 from collections import defaultdict
 from fractions import Fraction
 from functools import lru_cache
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
@@ -38,6 +41,8 @@ from physics import config
 from physics.cache import freeze
 from physics.machine.tick import DAY, STANDARD_ORDER
 from physics.math import e8
+from physics.math.alphabet import half_turn
+from physics.math.e8 import bracket
 from physics.math.counts import RANK
 from physics.modem import readout
 from physics.modem.screen import photon
@@ -106,14 +111,14 @@ def invert(g: Sequence[int]) -> Vec | None:
 
 
 @lru_cache(maxsize=1)
-def _pair_sums() -> MappingProxyType:
+def _pair_sums() -> Mapping[Vec, tuple[tuple[int, int], ...]]:
     """Every unordered pair of roots (i <= j) by its sum."""
     R = np.array(e8.ROOTS, dtype=np.int64)
     out: dict[Vec, list[tuple[int, int]]] = defaultdict(list)
     for i in range(len(R)):
         for j, s in enumerate((R[i] + R[i:]).tolist()):
             out[tuple(s)].append((i, i + j))
-    return MappingProxyType({k: tuple(v) for k, v in out.items()})
+    return freeze({k: tuple(v) for k, v in out.items()})
 
 
 def _sets(s: Vec, k: int) -> list[Outcome]:
@@ -249,3 +254,235 @@ def compare_with_found_rule(t: int = 0) -> dict[str, Any]:
             several += len(out[1]) + len(out[2]) > 1
     return {"old outcome demodulated": demod, "fusion breaks the forced energy": fusion,
             "outcomes per meeting": dict(per), "old outcome is one of several": several}
+
+
+# ================================================================================================ weights (run 2782)
+#
+# Run 2781's count weights give e- e+ the two lights with 1/120. Here the demodulated outcomes are weighted by the
+# modem's reading of the wave (config meeting_weights, a put-in: which reading weights an outcome is chosen, not forced):
+#
+#   'count'         every ordered outcome of the pair state e(1) e+(2) + c e+(1) e(2) gets 1 + c (run 2781)
+#   'day overlap'   two roots out (x, y): <g(x), g(e)> <g(y), g(-e)> + c <g(x), g(-e)> <g(y), g(e)>; other counts nought
+#                   (a day overlap pairs chronon with chronon)
+#   'carrier kept'  the count weight where every carrier's brightness |P_d .|^2 (d = 1, 2, 3, 5) summed over the outcome
+#                   is the pair's (energy kept carrier by carrier), else nought
+#   'wave'          the zero day's two-root outcomes are the root part (E_a, E_-a) of E8's weight-nought block of
+#                   g (x) g; the bracket's two-body meeting U(theta) = exp(i theta Omega) (math.e8.bracket) moves the pair
+#                   on it, and an outcome's weight is its share averaged over U's period (one day):
+#                       <|<o| U(theta) |psi>|^2>_theta = sum_lambda |<o| P_lambda |psi>|^2
+#                   (Omega's levels -1, -1/2, -1/5, 0, 1/30 differ by whole thirtieths, so the cross terms average out).
+#                   The Cartan pairs (H_i, H_j) are on the block too; the day cannot see them.
+
+WEIGHTINGS = ("count", "day overlap", "carrier kept", "wave")
+_CARRIERS = (1, 2, 3, 5)
+
+
+def _gram_day(x: Sequence[int], y: Sequence[int]) -> int:
+    return int(sum(a * b for a, b in zip(day(x), day(y))))
+
+
+@lru_cache(maxsize=None)
+def _brightness(i: int) -> tuple[Fraction, ...]:
+    from physics.modem import modulation
+    b = modulation.brightness(e8.Root(e8.ROOTS[i]))
+    return tuple(Fraction(b[d]) for d in _CARRIERS)
+
+
+def _carrier_sum(ix: Sequence[int]) -> tuple[Fraction, ...]:
+    return tuple(sum((_brightness(i)[k] for i in ix), Fraction(0)) for k in range(len(_CARRIERS)))
+
+
+def wave_block_size() -> int:
+    """The weight-nought block of g (x) g: the 240 ordered root pairs (E_a, E_-a) and the 64 Cartan pairs (H_i, H_j)."""
+    return len(bracket._zero_block()[0])
+
+
+def pair_state(e: int, c: int) -> NDArray[np.float64]:
+    """e(1) e+(2) + c e+(1) e(2) on the block (Chevalley basis): (E_e, E_-e) sits at block place e, (E_-e, E_e) at -e's."""
+    x = np.zeros(wave_block_size())
+    x[e] += 1.0
+    x[int(E.NEG[e])] += c
+    return x
+
+
+def wave_average(psi: NDArray[np.float64]) -> tuple[NDArray[np.float64], ...]:
+    """The state's parts on Omega's levels, in the frame where the block's Hermitian form is the identity (Cholesky),
+    normalised so that their squares add to one. The day's average of a share is the sum of the parts' shares."""
+    ev, vec, lc = bracket._meeting_eigen()
+    y = lc.T @ psi
+    y = y / math.sqrt(float(y @ y))
+    levels = sorted(set(np.round(ev, 9).tolist()))
+    return tuple(vec[:, m] @ (vec[:, m].T @ y) for m in (np.isclose(ev, lv) for lv in levels))
+
+
+def _subspace_share(avg: Sequence[NDArray[np.float64]], basis: NDArray[np.float64]) -> float:
+    """The day's average share on the span of `basis` (columns, Chevalley basis of the block)."""
+    lc = bracket._meeting_eigen()[2]
+    q, _ = np.linalg.qr(lc.T @ basis)
+    return float(sum(np.sum((q.T @ p) ** 2) for p in avg))
+
+
+def root_pair_share(avg: Sequence[NDArray[np.float64]], roots: Sequence[int]) -> float:
+    """The averaged share on the ordered root pairs (E_a, E_-a), a in `roots` (both orders of {a, -a}: give a and -a)."""
+    basis = np.zeros((wave_block_size(), len(roots)))
+    for k, a in enumerate(roots):
+        basis[int(a), k] = 1.0
+    return _subspace_share(avg, basis)
+
+
+def cartan_share(avg: Sequence[NDArray[np.float64]], directions: Sequence[Sequence[Any]]) -> float:
+    """The averaged share on the Cartan pairs H_h (x) H_k, h and k among `directions` (simple-root coordinates; the
+    caller names them: the modem reads no light's name)."""
+    n = len(e8.ROOTS)
+    cols = []
+    for h in directions:
+        for k in directions:
+            x = np.zeros(wave_block_size())
+            x[n:] = np.kron(np.array([float(t) for t in h]), np.array([float(t) for t in k]))
+            cols.append(x)
+    return _subspace_share(avg, np.array(cols).T)
+
+
+@lru_cache(maxsize=1)
+def _swap() -> NDArray[np.float64]:
+    """The exchange of the two factors on the block: (E_a, E_-a) <-> (E_-a, E_a), (H_i, H_j) <-> (H_j, H_i)."""
+    n, size = len(e8.ROOTS), wave_block_size()
+    s = np.zeros((size, size))
+    for a in range(n):
+        s[int(E.NEG[a]), a] = 1.0
+    for i in range(RANK):
+        for j in range(RANK):
+            s[n + RANK * j + i, n + RANK * i + j] = 1.0
+    return freeze(s)
+
+
+def exchange_parity_share(avg: Sequence[NDArray[np.float64]], sign: int) -> float:
+    """The averaged share on the exchange-even (sign +1) or exchange-odd (-1) states of the block."""
+    lc = bracket._meeting_eigen()[2]
+    s = lc.T @ _swap() @ np.linalg.inv(lc.T)
+    p = (np.eye(len(s)) + sign * s) / 2
+    return float(sum(np.sum((p @ x) ** 2) for x in avg))
+
+
+def outcome_weights(e: int, c: int = +1, sizes: Sequence[int] | None = None) -> dict[Outcome, float]:
+    """The weights (config meeting_weights) on the demodulated outcomes (sorted indices; sizes default: config
+    meeting_by_demodulation's) of the pair state e(1) e+(2) + c e+(1) e(2) at tick 0; outcomes of weight nought are
+    kept with 0."""
+    how = config.get("meeting_weights")
+    a, b = e8.ROOTS[e], e8.ROOTS[int(E.NEG[e])]
+    out: dict[Outcome, float] = {}
+    sets = meet(a, b, sizes=sizes)
+    if how == "wave":
+        avg = wave_average(pair_state(e, c))
+        for k, ms in sets.items():
+            for m in ms:
+                out[m] = root_pair_share(avg, sorted(set(m) | {int(E.NEG[m[0]])})) if k == 2 else 0.0
+        return out
+    pair_bright = _carrier_sum((e, int(E.NEG[e])))
+    for k, ms in sets.items():
+        for m in ms:
+            w = 0.0
+            for o in _orderings(m):
+                if how == "day overlap":
+                    amp = (_gram_day(e8.ROOTS[o[0]], a) * _gram_day(e8.ROOTS[o[1]], b)
+                           + c * _gram_day(e8.ROOTS[o[0]], b) * _gram_day(e8.ROOTS[o[1]], a)) if k == 2 else 0
+                else:
+                    amp = 1 + c
+                w += float(amp) ** 2
+            if how == "carrier kept" and _carrier_sum(m) != pair_bright:
+                w = 0.0
+            out[m] = w
+    return out
+
+
+def two_light_branching(e: int, cartan_lights: Sequence[Sequence[Any]] = ()) -> float:
+    """Of what the meeting of the pair state e(1) e+(2) + e+(1) e(2) changes (everything but the pair itself), the share
+    that is two lights: the +-u2 pair, and under 'wave' also the Cartan pairs along `cartan_lights` (the caller's)."""
+    w = outcome_weights(e, +1)
+    stay = tuple(sorted((e, int(E.NEG[e]))))
+    lights = tuple(sorted((E.U2POS, E.U2NEG)))
+    if config.get("meeting_weights") == "wave":
+        avg = wave_average(pair_state(e, +1))
+        two = root_pair_share(avg, lights) + (cartan_share(avg, cartan_lights) if cartan_lights else 0.0)
+        return two / (1.0 - root_pair_share(avg, stay))
+    changed = sum(x for m, x in w.items() if m != stay)
+    return w.get(lights, 0.0) / changed if changed else 0.0
+
+
+# ================================================================================================ the information a meeting loses
+
+
+def lost_information_by_inner_product() -> dict[int, float]:
+    """log2 N, N the outcomes (one and two roots) sharing the joined day of a and b, by <a, b>: a meeting run back
+    cannot tell which of the N went in (a lead toward the arrow of time)."""
+    out: dict[int, float] = {}
+    a = e8.ROOTS[0]
+    for j, b in enumerate(e8.ROOTS):
+        ip = e8.inner(a, b)
+        if ip not in out:
+            n = sum(len(v) for v in meet(a, b, sizes=(1, 2)).values())
+            out[ip] = math.log2(n)
+    return out
+
+
+def mean_lost_information() -> float:
+    """The lost information averaged over the 240 x 240 ordered meetings."""
+    t = lost_information_by_inner_product()
+    r = np.array(e8.ROOTS, dtype=np.int64)
+    prod = r @ e8.CARTAN @ r.T
+    vals, counts = np.unique(prod, return_counts=True)
+    return float(sum(t[int(v)] * int(k) for v, k in zip(vals, counts)) / prod.size)
+
+
+# ================================================================================================ lights with headings (run 2783)
+#
+# A light read at E12 (modem.stack.headings; config light_heading): a null heading on the links and weight nought in
+# E8, C-odd. The day of any number of lights is the zero day, so demodulation leaves the count of lights open; C takes
+# it: n lights have C = (-1)^n, para (C = +1) even, ortho (C = -1) odd, one light never (no null heading is a pair at
+# rest). One coupling per light (config coupling_per_light, put in): n lights out weigh alpha^n times their phase space.
+
+PARA, ORTHO = +1, -1
+
+
+def lights_c_parity(n: int) -> int:
+    """C of n lights, each C-odd (modem.stack.headings.light_c_parity)."""
+    from physics.modem.stack import headings as H
+    if config.get("light_heading") != "null at E12, weight nought":
+        raise ValueError("lights with headings need config light_heading")
+    return H.light_c_parity() ** int(n)
+
+
+def light_outcomes(c: int, K: int, max_n: int = 3) -> dict[int, int]:
+    """The light outcomes of a pair at rest with C = c, moving K (1, 1, 1, 1) on the links: for each count n of lights,
+    the ordered null headings adding to the pair's move when C allows n, else nought."""
+    from physics.modem.stack import headings as H
+    return {n: H.lights_at_rest(n, K) if lights_c_parity(n) == c else 0 for n in range(1, max_n + 1)}
+
+
+def three_light_volume(K: int) -> float:
+    """R_3 / m^2 read off the net: N_3 = (8/3) R_3 (a point of the even form Q = 0 stands for 2 delta(Q), the links'
+    lattice has covolume sqrt 3 in (E, p) with E = (sqrt 3 / 2) T), m^2 = (M / 2)^2 = 3 K^2."""
+    from physics.modem.stack import headings as H
+    return 3 * H.lights_at_rest(3, K) / 8 / (3 * K * K)
+
+
+def _coupling(alpha: float, n: int) -> float:
+    return alpha ** n if config.get("coupling_per_light") == "one per light" else 1.0
+
+
+def rate_ratio(alpha: float, K: int) -> float:
+    """lambda_p / lambda_o with one coupling per light at leading order: para to two lights (R_2 = pi / 2, the shell
+    T_1 = 2 K), ortho to three (R_3 from the net): alpha^2 R_2 / (alpha^3 R_3 / m^2)."""
+    return _coupling(alpha, 2) * (half_turn() / 2) / (_coupling(alpha, 3) * three_light_volume(K))
+
+
+def para_two_light_share(alpha: float, K: int, with_pairs: bool = True) -> float:
+    """Of what para's meeting at rest changes, the share of two lights: alpha^2 N_2 ways (null headings on the net)
+    against, with_pairs, the zero day's 119 other root pairs {c, -c}, bodies that carry no light (one way each: at rest,
+    at the pair's own threshold), and four lights (alpha^4 R_4 / m^4 against alpha^2 R_2, the textbook's massless
+    R_4 = pi^3 M^4 / 96, M = 2 m: a correction alpha^2 pi^2 / 3)."""
+    from physics.modem.stack import headings as H
+    two = _coupling(alpha, 2) * H.lights_at_rest(2, K)
+    four = two * _coupling(alpha, 2) * half_turn() ** 2 / 3 if config.get("coupling_per_light") == "one per light" else two
+    pairs = (len(demodulate((0,) * DAY, 2)) - 1) if with_pairs else 0
+    return two / (two + four + pairs)

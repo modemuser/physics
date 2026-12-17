@@ -226,6 +226,12 @@ PI_IMPORT_ROOTS = {"math", "cmath", "numpy", "sympy", "mpmath", "scipy", "torch"
 PAPERS_PI_MARK = "# the paper's pi"
 # "tests/<path>: <the stripped line>" -> why the test keeps the paper's pi: an outside formula compared as written.
 PAPERS_PI: dict[str, str] = {
+    "tests/modem/demodulation/test_meeting_weights.py: want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / alpha     # the paper's pi":
+        "Pirenne (1946), Ore and Powell (1949): the positronium rate ratio at leading order, 9 pi / (4 (pi^2 - 9)) alpha^-1, as published",
+    "tests/modem/demodulation/test_meeting_headings.py: want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / _alpha_codata()     # the paper's pi":
+        "Pirenne (1946), Ore and Powell (1949): the positronium rate ratio at leading order, 9 pi / (4 (pi^2 - 9)) alpha^-1, as published",
+    "tests/modem/demodulation/test_meeting_headings.py: return H.lights_at_rest(3, K_NET) / (4 * math.pi ** 2 * K_NET ** 2)     # the paper's pi":
+        "the textbook's invariant three-body volume for massless bodies, R_3 = pi^2 M^2 / 8, compared with the net's count",
     "tests/established/test_est_thermodynamics.py: s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)     # the paper's pi":
         "Bekenstein and Hawking (1973/75): S = k_B A c^3/(4 G hbar) with A = 4 pi r_s^2, the SI's area as published",
     "tests/established/test_est_thermodynamics.py: assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12     # the paper's pi":

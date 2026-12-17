@@ -112,6 +112,15 @@ measured lifetime; the guard with tau_n gives 0.2469.) The step does not move in
 For information only, other readings: 4.353 m_e less the light, 1.983: Y_p 0.022; run from alpha_1 = alpha_2, 1.270:
 0.338; from Planck, 1.612: 0.148.
 
+## Slips
+
+- The module was written before the first test run; red was shown afterwards by running the bodies with their marks
+  lifted (the order of test-driven physics was broken once, the reds are real).
+- The brief named Gasser-Leutwyler 1982 for -0.58(16); read at source it is Gasser, Leutwyler, Rusetsky 2020 (1982
+  gave 0.76(30)). The brief named CODATA 2018; the data module holds CODATA 2022.
+- The record took CRY-NEW-569, which the night's fuzzing brief had reserved; the fuzzing's record is renumbered when
+  it lands.
+
 ## Limits
 
 - BMW's split is convention-dependent (their ref. 17); the QCD part of M_n - M_p and the MS-bar m_d - m_u are related

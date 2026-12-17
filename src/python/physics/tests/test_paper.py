@@ -450,7 +450,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders", "order_tick"),
     "The three sides: machine, modem and observer": ("sides", "labels"),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
-                                                          "bracket"),
+                                                          "bracket", "coincidence"),
     "Thermodynamics": ("est_thermodynamics",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",
                                                                        "est_gravitation"),

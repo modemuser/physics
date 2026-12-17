@@ -1695,7 +1695,7 @@ SITE_SECTIONS = (
         ("proofs", sw("nav.proofs"), "proofs.html"),
         ("progress", sw("nav.progress"), "progress.html"),
     )),
-    ("tools", sw("nav.tools"), "sheets/index.html", (
+    ("tools", sw("nav.tools"), "visuals/index.html", (   # Tools opens the visuals (the owner, 18 Dec)
         ("visuals", sw("nav.visuals"), "visuals/index.html"),      # first in the submenu (Tom, 18 Dec)
         ("tables", sw("nav.tables"), "sheets/index.html"),
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),

@@ -365,7 +365,7 @@ def test_every_canvas_stands_still_for_a_reader_who_asks_for_less_motion() -> No
             checked += 1
             if a != b:
                 moving.append(rel)
-    assert checked >= 5, checked
+    assert checked == len(CANVAS_PAGES), (checked, CANVAS_PAGES)   # every page with a canvas, checked
     assert not moving, f"still moving under prefers-reduced-motion: {moving}"
 
 

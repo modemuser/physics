@@ -696,6 +696,13 @@
     x.strokeStyle = K.shown; x.setLineDash([4, 3]); x.beginPath(); const o = Q([0, 0]), e2 = Q([tmx, tmx]); x.moveTo(o[0], o[1]); x.lineTo(e2[0], e2[1]); x.stroke(); x.setLineDash([]);
     say(x, "light", e2[0] - 4, e2[1] + 14, K.shown, 10.5, "right");
     say(x, WD["mp.time"], PX0 + 4, PY0 + 12, K.muted, 10.5, "left");
+    // B's worldline in ours: it grows from the origin through the tick on the one clock; the last stages fade behind it
+    const grow = st.run ? st.within : 1, trail = st.run ? [3, 2, 1].map((d) => (k0 - d + n) % n) : [];
+    trail.forEach((j, i) => { const q = Q(all[j]); x.strokeStyle = shCol(SG.stages[j].shared); x.globalAlpha = 0.15 + 0.15 * i; x.lineWidth = 1.5; x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(q[0], q[1]); x.stroke(); });
+    x.globalAlpha = 1;
+    const qB = Q([all[k0][0] * grow, all[k0][1] * grow]);
+    x.strokeStyle = shCol(B.shared); x.lineWidth = 2.5; x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(qB[0], qB[1]); x.stroke();
+    x.beginPath(); x.arc(qB[0], qB[1], 4, 0, 7); x.fillStyle = shCol(B.shared); x.fill();
     all.forEach((p, i) => { const q = Q(p); x.beginPath(); x.arc(q[0], q[1], i === k0 ? 6 : 3, 0, 7); x.fillStyle = shCol(SG.stages[i].shared); x.globalAlpha = i === k0 ? 1 : 0.5; x.fill(); x.globalAlpha = 1; if (i === k0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); } });
     live("mp-read-stages", "B = {" + B.links.map((j) => "n" + (j + 1)).join(", ") + "} · " + B.shared + " shared with A · overlap " + B.overlap + " · P_A T_B = (" + B.on_ours.join(", ") + ") · ⟨v, v⟩ = " + fstr(B.vv) + " · " + B.reading);
   }

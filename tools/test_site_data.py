@@ -635,16 +635,16 @@ def three_sides_from_tex() -> tuple[list[str], list[str]]:
 
 
 def check_tools_section(site_dir: str) -> None:
-    """Tom, 16 Dec, clicking Tools: Tools opens Tables; its bar is Visuals (first since 18 Dec), Tables, Hypercube, Feynman diagrams; the
+    """Clicking Tools opens Visuals (18 Dec; Tables until then); its bar is Visuals (first since 18 Dec), Tables, Hypercube, Feynman diagrams; the
     Tables page's meat is the book's three-sides table; the holodeck is parked (not built, not on the menu)."""
     from site_common import SITE_NAV_ITEMS, SITE_SECTIONS
     tools_row = dict((s[0], s) for s in SITE_SECTIONS)["tools"]
     assert [lab for _k, lab, _h in tools_row[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], tools_row[3]
     assert tools_row[3][1][2] == "sheets/index.html" and tools_row[3][0][2] == "visuals/index.html", tools_row[3]
-    assert dict((k, h) for k, _l, h in SITE_NAV_ITEMS)["tools"] == "sheets/index.html"
+    assert dict((k, h) for k, _l, h in SITE_NAV_ITEMS)["tools"] == "visuals/index.html"   # Tools opens Visuals (18 Dec)
     idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     m_bar = re.search(r"<nav class='sitenav'[^>]*>(.*?)</nav>", idx, re.S)
-    assert m_bar and re.search(r"<a href='sheets/index.html'[^>]*>Tools</a>", m_bar.group(1)), "Tools in the top bar must open Tables"
+    assert m_bar and re.search(r"<a href='visuals/index.html'[^>]*>Tools</a>", m_bar.group(1)), "Tools in the top bar must open Visuals"
     nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
     assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams`" in nav_doc
     # the three sheets: item pages under Tables, a breadcrumb back to Tables, no second bar

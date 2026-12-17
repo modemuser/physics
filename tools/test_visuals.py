@@ -107,6 +107,7 @@ def test_visuals_first_in_the_tools_menu() -> None:
     from site_common import SITE_SECTIONS, section_line
     tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
     assert [lab for _k, lab, _a in tools[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], tools[3]
+    assert tools[2] == "visuals/index.html", ("Tools in the menu opens the visuals, the first of its submenu", tools[2])
     nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
     assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams`" in nav, "docs/SITE-NAV.md"
     for key in ("visuals", "tables", "hypercube", "feynman"):       # every Tools page's second bar
@@ -235,6 +236,15 @@ def test_the_stages_are_the_packages() -> None:
         assert (st["reading"], st["vv"]) == tuple(map(str, spacetime.link_reading([c[i] for i in A], 12)))
         counts[st["shared"]] = counts.get(st["shared"], 0) + 1
     assert counts == {4: 1, 3: 16, 2: 36, 1: 16, 0: 1}
+
+
+def test_the_stages_time_view_moves() -> None:
+    """The time view (B's body projected onto ours) moves with the one clock: B's worldline grows through the tick
+    from the origin, and the last stages leave a fading trail (the owner, 18 Dec: "The time view doesn't do anything. It
+    doesn't move")."""
+    fn = _fn("drawStages")
+    assert "st.within" in fn, "the worldline grows through the tick"
+    assert "trail" in fn, "the last stages fade behind the current one"
 
 
 def test_the_dropped_scenes_are_listed_and_gone() -> None:

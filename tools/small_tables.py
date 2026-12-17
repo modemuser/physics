@@ -279,7 +279,10 @@ def _ledger_tables() -> list[Table]:
     out = [Table("ledger", "ledger", sw("tb.q_ledger"), _h("tb.h_ledger"), rows, set(), sw("tb.n_ledger"))]
     arows = [Row([s.name, ", ".join(s.reaches) or "—", s.to_find], CONFIG_URL, s.name)
              for s in K.by_kind("ansatz")]
-    out.append(Table("ledger", "ansatze", sw("tb.q_ansatze"), _h("tb.h_ansatze"), arows, set(), sw("tb.n_ansatze")))
+    parts = _chunks(arows)
+    out += [Table("ledger", "ansatze" if len(parts) == 1 else f"ansatze-{i + 1}",
+                  sw("tb.q_ansatze") + (_part(i + 1, len(parts)) if len(parts) > 1 else ""), _h("tb.h_ansatze"),
+                  part, set(), sw("tb.n_ansatze")) for i, part in enumerate(parts)]
     return out
 
 

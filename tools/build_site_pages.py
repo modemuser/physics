@@ -896,6 +896,9 @@ def build_index(root: str, site_dir: str) -> None:
         f"<a href='{lvl}.html'>{sw_html('home.start_' + lvl)}</a> (<span class='start-length'>{_start_length(lengths[lvl])}</span>)"
         for lvl in ("letter", "article", "book"))
 
+    from build_feynman_page import home_section          # here, not at the top: that module imports render_shell from this one
+    sum_over_histories_html = home_section()
+
     open_sub = sw("home.counts_open_sub", debts=counts["open_debts"], questions=counts["open_questions"], leads=counts["open_leads"])
     if counts["open_other"] > 0:
         open_sub += f", other {counts['open_other']}"
@@ -921,6 +924,7 @@ def build_index(root: str, site_dir: str) -> None:
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
+{sum_over_histories_html}
 <section id="questions-and-answers">
   <h2>{sw_html('home.qa_title')}</h2>
   <p class="lead">{sw_html('home.qa_lead')}</p>

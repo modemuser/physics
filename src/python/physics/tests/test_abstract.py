@@ -75,6 +75,9 @@ CLAIMS = (
     "the correlation -a.b",
     "Fock's sphere",
     "hydrogen's levels",
+    "the sum over histories is a matrix power",
+    "QED's diagrams grow factorially",
+    "the matrix power's work grows linearly",
     "Koide's form forced by the family cycle",
     "the sum of the events of two",
     "the phase sigma_e sigma_o = 2/9",
@@ -86,7 +89,8 @@ CLAIMS = (
     "what we put in is counted once",
 )
 # The targets the abstract names as not yet reached (each must have a '% not yet:' line).
-NOT_YET = ("the quark masses", "Cabibbo's angle", "the binding energies of the light nuclei")
+NOT_YET = ("the quark masses", "Cabibbo's angle", "the binding energies of the light nuclei",
+           "the electron's anomalous moment")
 
 # What is notation and not a number: the storeys' names, the proof assistant's version, the signature, sin^2.
 NOTATION = re.compile(r"E_\{?\d+\}?|Lean 4|\(3,\s*1\)|\\sin\^2|\\cos\^2")
@@ -302,6 +306,9 @@ CLAIM_WORDS = {
     "the correlation -a.b": r"-\s*(?:\\[,;!]\s*)*(?:\\(?:mathbf|vec|boldsymbol)\{)?a\}?\s*\\cdot",
     "Fock's sphere": r"Fock",
     "hydrogen's levels": r"hydrogen|\\frac\{E_1\}\{n\^2\}|E_1\s*/\s*n\^2",
+    "the sum over histories is a matrix power": r"matrix power",
+    "QED's diagrams grow factorially": r"factorial",
+    "the matrix power's work grows linearly": r"\blinear",
     "Koide's form forced by the family cycle": r"circulant",
     "the sum of the events of two": r"events? of two|three events",
     "the phase sigma_e sigma_o = 2/9": r"2/9|\\[td]?frac\s*\{?2\}?\s*\{?9\}?|two ninths",
@@ -316,6 +323,7 @@ NOT_YET_WORDS = {
     "the quark masses": r"quark masses|masses of the quarks|quark mass",
     "Cabibbo's angle": r"Cabibbo",
     "the binding energies of the light nuclei": r"light nuclei",
+    "the electron's anomalous moment": r"anomalous (?:magnetic )?moment",
 }
 TIE = re.compile(r"^\s*%\s*abstract:\s*(.*?)\s*$")
 MARK = re.compile(r"\\mk\{\s*[LCDHRPOF]\b[^}]*\b[A-Z]{3}-(?:NEW-)?\d+")
@@ -484,6 +492,12 @@ BODY_NUMBER = re.compile(r"(?<![\w.^{\\/])(\d+(?:\.\d+)?(?:/\d+)?)(?:\s*\\times\
 UNIT = re.compile(r"\$?\s*(?:~|\\,|\\ )?\s*(?:\\mathrm\{)?(?:[kMG]?eV|[kMG]?Hz|cm|km|fm|mas|K\b|s\b)")
 
 
+def _ratio(printed: str) -> float:
+    """A printed number as a value: a decimal, a whole number, or a ratio of them ('8.46/2' of $8.46/2\\pi$)."""
+    top, _, bottom = printed.partition("/")
+    return float(Fraction(top)) / float(Fraction(bottom or "1"))
+
+
 def _repeats() -> list[str]:
     problems = []
     groups = [([(pr, _value(ref)) for pr, ref in nums if not re.fullmatch(r"\d|10\^\{-?\d+\}", pr)], claims)
@@ -492,7 +506,7 @@ def _repeats() -> list[str]:
         for p in passages(level):
             text = p["text"]
             shown = [(f"{m.group(1)}\\times10^{{{m.group(2)}}}" if m.group(2) else m.group(1),
-                      float(Fraction(m.group(1))) * (10.0 ** int(m.group(2)) if m.group(2) else 1.0))
+                      _ratio(m.group(1)) * (10.0 ** int(m.group(2)) if m.group(2) else 1.0))
                      for m in BODY_NUMBER.finditer(text) if not UNIT.match(text, m.end())]
             for nums, claims in groups:
                 if not set(claims) & set(p["ties"]):

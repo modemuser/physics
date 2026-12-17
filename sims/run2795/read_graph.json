@@ -72,6 +72,7 @@
   "physics.tests.modem.modulation.test_why_sides",
   "physics.tests.modem.projection.test_reading_point",
   "physics.tests.modem.projection.test_screening_targets",
+  "physics.tests.modem.screen.test_feynman",
   "physics.tests.modem.screen.test_fluid",
   "physics.tests.modem.screen.test_meeting",
   "physics.tests.modem.screen.test_meeting_fluid",
@@ -300,7 +301,7 @@
   "physics.tests.test_paper",
   "physics.tests.test_touched"
  ],
- "total_cpu_seconds": 3723.64,
+ "total_cpu_seconds": 3730.3,
  "bulk_scan_modules": [
   "physics.tests.observer.test_labels",
   "physics.tests.observer.test_universe",
@@ -4241,6 +4242,31 @@
    "spin_screening_law",
    "turn",
    "weak_per_day"
+  ],
+  "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power": [
+   "chart_layer",
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor": [
+   "chart_layer",
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners": [
+   "chart_layer",
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost": [
+   "chart_layer",
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.modem.screen.test_feynman::test_the_signs_cancel": [
+   "chart_layer",
+   "reflection_order",
+   "tick_element"
   ],
   "physics.tests.modem.screen.test_fluid::test_a_packet_moves_by_einsteins_law_in_every_direction": [
    "chart_layer",
@@ -19021,6 +19047,11 @@
    "turn",
    "weak_per_day"
   ],
+  "physics.tests.modem.screen.test_feynman": [
+   "chart_layer",
+   "reflection_order",
+   "tick_element"
+  ],
   "physics.tests.modem.screen.test_fluid": [
    "chart_layer",
    "reflection_order",
@@ -22423,6 +22454,11 @@
    "physics.tests.modem.modulation.test_why_sides::test_the_steady_carrier_is_hypercharge_and_the_carrier_of_two_weak_isospin",
    "physics.tests.modem.modulation.test_why_sides::test_the_two_root_two_ninths_are_one_fact_on_each_half_day",
    "physics.tests.modem.projection.test_reading_point::test_the_full_symmetry_weak_angle_is_three_eighths_on_e8s_roots",
+   "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power",
+   "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost",
+   "physics.tests.modem.screen.test_feynman::test_the_signs_cancel",
    "physics.tests.modem.screen.test_fluid::test_a_packet_moves_by_einsteins_law_in_every_direction",
    "physics.tests.modem.screen.test_fluid::test_continuity_holds_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_momentum_is_kept_in_the_far_view",
@@ -27624,6 +27660,11 @@
    "physics.tests.modem.projection.test_screening_targets::test_reading_scale_sensitivity_and_gravity_full_turn_against_em_tension",
    "physics.tests.modem.projection.test_screening_targets::test_the_alpha_zero_tension_decomposes_into_anchor_and_screening_terms",
    "physics.tests.modem.projection.test_screening_targets::test_the_screened_alpha_at_zero_is_codatas_within_the_measured_runnings_error",
+   "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power",
+   "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost",
+   "physics.tests.modem.screen.test_feynman::test_the_signs_cancel",
    "physics.tests.modem.screen.test_fluid::test_a_packet_moves_by_einsteins_law_in_every_direction",
    "physics.tests.modem.screen.test_fluid::test_continuity_holds_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_momentum_is_kept_in_the_far_view",
@@ -30745,6 +30786,11 @@
    "physics.tests.modem.modulation.test_why_sides::test_the_two_root_two_ninths_are_one_fact_on_each_half_day",
    "physics.tests.modem.projection.test_reading_point::test_e8_and_tick_counts_at_the_reading_point",
    "physics.tests.modem.projection.test_reading_point::test_the_full_symmetry_weak_angle_is_three_eighths_on_e8s_roots",
+   "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power",
+   "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost",
+   "physics.tests.modem.screen.test_feynman::test_the_signs_cancel",
    "physics.tests.modem.screen.test_fluid::test_continuity_holds_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_momentum_is_kept_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_target_a_density_wave_travels_at_the_speed_of_sound",
@@ -33618,6 +33664,7 @@
    "physics.tests.modem.modulation.test_two_ticks",
    "physics.tests.modem.modulation.test_why_sides",
    "physics.tests.modem.projection.test_reading_point",
+   "physics.tests.modem.screen.test_feynman",
    "physics.tests.modem.screen.test_fluid",
    "physics.tests.modem.screen.test_meeting",
    "physics.tests.modem.screen.test_meeting_fluid",
@@ -34585,6 +34632,7 @@
    "physics.tests.modem.modulation.test_why_sides",
    "physics.tests.modem.projection.test_reading_point",
    "physics.tests.modem.projection.test_screening_targets",
+   "physics.tests.modem.screen.test_feynman",
    "physics.tests.modem.screen.test_fluid",
    "physics.tests.modem.screen.test_meeting",
    "physics.tests.modem.screen.test_meeting_fluid",
@@ -34969,6 +35017,7 @@
    "physics.tests.modem.modulation.test_two_ticks",
    "physics.tests.modem.modulation.test_why_sides",
    "physics.tests.modem.projection.test_reading_point",
+   "physics.tests.modem.screen.test_feynman",
    "physics.tests.modem.screen.test_fluid",
    "physics.tests.modem.screen.test_meeting",
    "physics.tests.modem.screen.test_meeting_fluid",
@@ -37884,6 +37933,11 @@
    "physics.tests.modem.projection.test_screening_targets::test_reading_scale_sensitivity_and_gravity_full_turn_against_em_tension",
    "physics.tests.modem.projection.test_screening_targets::test_the_alpha_zero_tension_decomposes_into_anchor_and_screening_terms",
    "physics.tests.modem.projection.test_screening_targets::test_the_screened_alpha_at_zero_is_codatas_within_the_measured_runnings_error",
+   "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power",
+   "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost",
+   "physics.tests.modem.screen.test_feynman::test_the_signs_cancel",
    "physics.tests.modem.screen.test_fluid::test_a_packet_moves_by_einsteins_law_in_every_direction",
    "physics.tests.modem.screen.test_fluid::test_continuity_holds_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_momentum_is_kept_in_the_far_view",
@@ -41870,6 +41924,11 @@
    "physics.tests.modem.modulation.test_why_sides::test_the_steady_carrier_is_hypercharge_and_the_carrier_of_two_weak_isospin",
    "physics.tests.modem.modulation.test_why_sides::test_the_two_root_two_ninths_are_one_fact_on_each_half_day",
    "physics.tests.modem.projection.test_reading_point::test_the_full_symmetry_weak_angle_is_three_eighths_on_e8s_roots",
+   "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power",
+   "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost",
+   "physics.tests.modem.screen.test_feynman::test_the_signs_cancel",
    "physics.tests.modem.screen.test_fluid::test_a_packet_moves_by_einsteins_law_in_every_direction",
    "physics.tests.modem.screen.test_fluid::test_continuity_holds_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_momentum_is_kept_in_the_far_view",
@@ -45946,6 +46005,11 @@
    "physics.tests.modem.modulation.test_why_sides::test_the_two_root_two_ninths_are_one_fact_on_each_half_day",
    "physics.tests.modem.projection.test_reading_point::test_e8_and_tick_counts_at_the_reading_point",
    "physics.tests.modem.projection.test_reading_point::test_the_full_symmetry_weak_angle_is_three_eighths_on_e8s_roots",
+   "physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power",
+   "physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost",
+   "physics.tests.modem.screen.test_feynman::test_the_signs_cancel",
    "physics.tests.modem.screen.test_fluid::test_continuity_holds_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_momentum_is_kept_in_the_far_view",
    "physics.tests.modem.screen.test_fluid::test_target_a_density_wave_travels_at_the_speed_of_sound",
@@ -47706,6 +47770,7 @@
    "physics.tests.modem.modulation.test_why_sides",
    "physics.tests.modem.projection.test_reading_point",
    "physics.tests.modem.projection.test_screening_targets",
+   "physics.tests.modem.screen.test_feynman",
    "physics.tests.modem.screen.test_fluid",
    "physics.tests.modem.screen.test_meeting",
    "physics.tests.modem.screen.test_meeting_fluid",
@@ -48277,6 +48342,7 @@
    "physics.tests.modem.modulation.test_two_ticks",
    "physics.tests.modem.modulation.test_why_sides",
    "physics.tests.modem.projection.test_reading_point",
+   "physics.tests.modem.screen.test_feynman",
    "physics.tests.modem.screen.test_fluid",
    "physics.tests.modem.screen.test_meeting",
    "physics.tests.modem.screen.test_meeting_fluid",
@@ -48885,6 +48951,7 @@
    "physics.tests.modem.modulation.test_two_ticks",
    "physics.tests.modem.modulation.test_why_sides",
    "physics.tests.modem.projection.test_reading_point",
+   "physics.tests.modem.screen.test_feynman",
    "physics.tests.modem.screen.test_fluid",
    "physics.tests.modem.screen.test_meeting",
    "physics.tests.modem.screen.test_meeting_fluid",
@@ -49986,8 +50053,8 @@
  "comparison_run2785": {
   "total_static_used_by_pairs": 3322,
   "total_static_union_pairs": 3464,
-  "total_traced_module_pairs": 1316,
-  "compression_vs_union": 0.6201,
+  "total_traced_module_pairs": 1319,
+  "compression_vs_union": 0.6192,
   "red_in_traced": 1924,
   "red_in_module_cache": 8,
   "red_in_bulk_scan": 6,
@@ -50088,6 +50155,7 @@
      "physics.tests.modem.modulation.test_two_ticks",
      "physics.tests.modem.modulation.test_why_sides",
      "physics.tests.modem.projection.test_reading_point",
+     "physics.tests.modem.screen.test_feynman",
      "physics.tests.modem.screen.test_fluid",
      "physics.tests.modem.screen.test_meeting",
      "physics.tests.modem.screen.test_meeting_fluid",
@@ -50385,6 +50453,7 @@
      "physics.tests.machine.test_orders_machine",
      "physics.tests.machine.test_turn_machine",
      "physics.tests.machine.test_universe_count_machine",
+     "physics.tests.modem.screen.test_feynman",
      "physics.tests.modem.test_alphabet_modem",
      "physics.tests.modem.test_bulk_boundary_modem",
      "physics.tests.modem.test_counts_modem",
@@ -50457,6 +50526,7 @@
      "physics.tests.machine.test_orders_machine",
      "physics.tests.machine.test_turn_machine",
      "physics.tests.machine.test_universe_count_machine",
+     "physics.tests.modem.screen.test_feynman",
      "physics.tests.modem.test_alphabet_modem",
      "physics.tests.modem.test_first_numbers_modem",
      "physics.tests.modem.test_honeycomb_in_e10_modem",
@@ -50883,10 +50953,10 @@
    "chart_layer": {
     "static_used_by": 16,
     "static_union": 17,
-    "traced_modules": 187,
-    "traced_non_bulk_modules": 180,
-    "traced_tests": 2299,
-    "traced_physics_tests": 2207,
+    "traced_modules": 188,
+    "traced_non_bulk_modules": 181,
+    "traced_tests": 2304,
+    "traced_physics_tests": 2212,
     "red_total": 27,
     "red_in_traced": 27,
     "red_in_module_cache": 0,
@@ -51768,10 +51838,10 @@
    "reflection_order": {
     "static_used_by": 218,
     "static_union": 219,
-    "traced_modules": 244,
-    "traced_non_bulk_modules": 237,
-    "traced_tests": 2767,
-    "traced_physics_tests": 2675,
+    "traced_modules": 245,
+    "traced_non_bulk_modules": 238,
+    "traced_tests": 2772,
+    "traced_physics_tests": 2680,
     "red_total": 570,
     "red_in_traced": 544,
     "red_in_module_cache": 0,
@@ -51888,10 +51958,10 @@
    "tick_element": {
     "static_used_by": 218,
     "static_union": 218,
-    "traced_modules": 191,
-    "traced_non_bulk_modules": 186,
-    "traced_tests": 1726,
-    "traced_physics_tests": 1681,
+    "traced_modules": 192,
+    "traced_non_bulk_modules": 187,
+    "traced_tests": 1731,
+    "traced_physics_tests": 1686,
     "red_total": 703,
     "red_in_traced": 673,
     "red_in_module_cache": 0,
@@ -104480,7 +104550,101 @@
     ]
    },
    "error": ""
+  },
+  "physics.tests.modem.screen.test_feynman": {
+   "module": "physics.tests.modem.screen.test_feynman",
+   "rc": 0,
+   "elapsed": 6.6639,
+   "marks": {
+    "test_feynmans_sum_over_histories_is_the_matrix_power": "ok",
+    "test_the_matrix_power_collapses_the_cost": "ok",
+    "test_the_signs_cancel": "ok",
+    "test_the_electrons_histories_are_a_binomial_times_its_corners": "ok",
+    "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor": "ok"
+   },
+   "import_reads": [
+    "chart_layer",
+    "reflection_order"
+   ],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_feynmans_sum_over_histories_is_the_matrix_power": [
+     "chart_layer",
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor": [
+     "chart_layer",
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_electrons_histories_are_a_binomial_times_its_corners": [
+     "chart_layer",
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_matrix_power_collapses_the_cost": [
+     "chart_layer",
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_signs_cancel": [
+     "chart_layer",
+     "reflection_order",
+     "tick_element"
+    ]
+   },
+   "test_direct_reads": {
+    "test_feynmans_sum_over_histories_is_the_matrix_power": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_electrons_histories_are_a_binomial_times_its_corners": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_matrix_power_collapses_the_cost": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_signs_cancel": [
+     "reflection_order",
+     "tick_element"
+    ]
+   },
+   "test_dict_reads": {
+    "test_feynmans_sum_over_histories_is_the_matrix_power": [],
+    "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor": [],
+    "test_the_electrons_histories_are_a_binomial_times_its_corners": [],
+    "test_the_matrix_power_collapses_the_cost": [],
+    "test_the_signs_cancel": []
+   },
+   "test_bulk_scan": {
+    "test_feynmans_sum_over_histories_is_the_matrix_power": false,
+    "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor": false,
+    "test_the_electrons_histories_are_a_binomial_times_its_corners": false,
+    "test_the_matrix_power_collapses_the_cost": false,
+    "test_the_signs_cancel": false
+   },
+   "caller_reads": {
+    "physics.machine.tick": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "physics.modem.screen": [
+     "reflection_order"
+    ],
+    "physics.observer.nuclei.chart": [
+     "chart_layer"
+    ]
+   },
+   "error": ""
   }
  },
- "wall_seconds": 503.05
+ "wall_seconds": 8.01
 }

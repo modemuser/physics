@@ -621,7 +621,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="events",
             meaning="The families' sqrt-mass table is the sum of the three events of two round the family cycle (the event "
                     "of two, an involution, at each pair of the cycle; CRY-664), equal to the triangle's centre-and-arm table "
-                    "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609). Of the triangle's tables only this one has Q = 2/3; "
+                    "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609, CRY-NEW-427). Of the triangle's tables only this one has Q = 2/3; "
                     "its Gram tables give 1/2 and 5/9. 'centre_and_arm' builds the same table from the lengths",
             kind="interpretation",
             used_by=("observer.particles.koide_table.table",),
@@ -655,14 +655,15 @@ def _make_defaults() -> dict[str, Setting]:
             value="radian",
             meaning="The families' phase sigma_e sigma_o (the side product, hand_pairing) is read as an angle in "
                     "radians, not as a part of the turn: with it the leptons' table gives m_mu/m_e and m_tau/m_mu within "
-                    "1e-4 (run 2609). 'turn' reads the same sigma_e sigma_o as sigma_e sigma_o turns",
+                    "1e-4 (run 2609, CRY-NEW-427). 'turn' reads the same sigma_e sigma_o as sigma_e sigma_o turns",
             kind="interpretation",
             used_by=("observer.particles.koide_table.table",),
         ),
         Setting(
             name="label_reading",
             value="A",
-            meaning="Root labelling reading: 'A' only (physics.math.kind, the tick's frame); the old labels' 'B' is removed",
+            meaning="Root labelling reading: 'A' only (physics.math.kind, the tick's frame); the old labels' 'B' is removed. "
+                    "The labels, which nodes and slabs are which forces and carriers, are CRY-027",
             kind="interpretation",
             used_by=("observer.matter.thermo.information.particle_phases",),
         ),

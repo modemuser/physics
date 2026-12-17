@@ -286,6 +286,111 @@ def test_mark_letters_agree_with_their_records() -> None:
     assert not bad, "marks whose letter claims more than their records, " + _say(bad)
 
 
+# --- A reading is not a put-in (the owner, 7 Dec: "Readings are not put in ... If you say that a reading is put in,
+# everything in the core is put in"; procedure rule 10). The papers' legend: R a reading, P put in. What is put in is
+# said by the ledger (physics.config) and by the registry's put-in records, nothing else.
+#
+# The note and the letter are not read here: their cadence rewrite (18 Dec) rewrites every sentence and mark of
+# them; they join this guard when it lands.
+NOT_YET = ("paper/note.tex", "paper/letter.tex", "paper/letter/")
+LEDGER_PUT = ("put in", "ansatz", "borrowed", "given")
+
+
+def ledger_ties() -> dict[str, set[str]]:
+    """record id -> the kinds of the ledger's settings that name it (in their meaning, to_find or found_by)."""
+    from physics import config
+    ties: dict[str, set[str]] = {}
+    for s in config.DEFAULTS.values():
+        for i in ID.findall(" ".join((s.meaning, s.to_find, s.found_by))):
+            ties.setdefault(i, set()).add(s.kind)
+    return ties
+
+
+def record_kind(rid: str, recs: dict[str, dict], ties: dict[str, set[str]]) -> str:
+    """What a record is for its mark: 'put in', 'reading' or 'result', mechanically, in this order:
+      1. named by a ledger setting of kind put in, ansatz, borrowed or given: 'put in' (the ledger counts it);
+      2. named by a ledger setting of kind interpretation, or sorted 'reading' by the registry itself
+         (the record's own field `sort`): 'reading';
+      3. any other premise or debt of the registry (its own field `kind`): 'put in';
+      4. everything else (a result, a lead, a question): 'result', whose letter follows what its sentence says."""
+    k = ties.get(rid, set())
+    if k & set(LEDGER_PUT):
+        return "put in"
+    if "interpretation" in k or recs[rid].get("sort") == "reading":
+        return "reading"
+    if recs[rid]["kind"] in ("premise", "debt"):
+        return "put in"
+    return "result"
+
+
+def _lettered_groups():
+    """(file, line, letter, record ids in the registry, the text the mark closes) for every group of every mark read
+    here (the note and the letter aside)."""
+    recs = records()
+    for rel, line, body, lead in marks():
+        if rel.startswith(NOT_YET):
+            continue
+        for g in groups(body):
+            m = re.match(r"^([" + LETTERS + r"])(?:\s|$)", g)
+            if m:
+                yield rel, line, m.group(1), [i for i in ID.findall(g) if i in recs], lead
+
+
+def readings_marked_put_in() -> list[str]:
+    recs, ties = records(), ledger_ties()
+    out = []
+    for rel, line, letter, ids, _lead in _lettered_groups():
+        if letter == "P":
+            bad = [i for i in ids if record_kind(i, recs, ties) == "reading"]
+            if bad:
+                out.append(f"{rel}:{line}: P {', '.join(ids)}: {', '.join(bad)} a reading")
+    return out
+
+
+def records_of_two_kinds() -> list[str]:
+    recs, ties = records(), ledger_ties()
+    seen: dict[str, dict[str, list[str]]] = {}
+    for rel, line, letter, ids, _lead in _lettered_groups():
+        if letter in "PR":
+            for i in ids:
+                seen.setdefault(i, {}).setdefault(letter, []).append(f"{rel}:{line}")
+    return [f"{i} ({record_kind(i, recs, ties)}): P at {', '.join(d['P'][:3])}; R at {', '.join(d['R'][:3])}"
+            for i, d in sorted(seen.items()) if "P" in d and "R" in d and record_kind(i, recs, ties) != "result"]
+
+
+def ansatze_called_put_in() -> list[str]:
+    recs, ties = records(), ledger_ties()
+    out = []
+    for rel, line, letter, ids, lead in _lettered_groups():
+        if (letter == "P" and ids and all("ansatz" in ties.get(i, ()) for i in ids)
+                and re.search(r"\bput in\b", lead.split(". ")[-1], re.I)):
+            out.append(f"{rel}:{line}: P {', '.join(ids)}: ...{lead.strip()[-90:]}")
+    return out
+
+
+def test_a_reading_is_marked_R_not_P() -> None:
+    """A reading is marked R, never P. The criterion, mechanical: a record is a reading when a ledger setting of kind
+    interpretation names it or the registry sorts it 'reading', and no setting of kind put in, ansatz, borrowed or given
+    names it (record_kind); no P group of the article, the book or the other papers (the note and the letter aside)
+    names a reading. A sentence that states a reading and a put-in splits its mark: R for the one, P for the other."""
+    bad = readings_marked_put_in()
+    assert not bad, "readings marked P, " + _say(bad)
+
+
+def test_one_record_one_kind() -> None:
+    """A reading or a put-in (record_kind) is marked with one kind across the papers read here: never P in one place
+    and R in another. A result is free: its sentence may state a put-in in one place and a reading in another."""
+    bad = records_of_two_kinds()
+    assert not bad, "records marked P in one place and R in another, " + _say(bad)
+
+
+def test_an_ansatz_is_called_an_ansatz() -> None:
+    """A P group whose records are all ledger ansatze (settings of kind ansatz) closes no sentence that calls its step
+    "put in": an ansatz is counted in the ledger beside the put-ins and is called an ansatz of the ledger."""
+    bad = ansatze_called_put_in()
+    assert not bad, "ansatze called put in, " + _say(bad)
+
+
 def _map_data() -> dict | None:
     page = os.path.join(ROOT, "site", "one-map.html")
     if not os.path.exists(page):

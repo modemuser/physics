@@ -56,7 +56,6 @@ DEFINITIONS: tuple[tuple[str, str], ...] = (
     ("paper/article/6-put-in-and-not-reached.tex", "(a reading of a mathematical object as a"),
     ("paper/book/negative-results/negative-results.tex", "(computed and further off)"),
     ("paper/article/6-put-in-and-not-reached.tex", "(computed and"),
-    ("paper/site-words.tex", "(computed − measured, MeV)"),
     # the site's legends: the fill levels of a named law and the states of an observation, labels, not claims
     ("paper/site-words.tex", "(proven)"),
     ("paper/site-words.tex", "(computed)"),

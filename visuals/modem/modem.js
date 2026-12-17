@@ -660,50 +660,73 @@
     live("mp-read-walk", "step " + s + " · " + fr.sites + " places · Σ p = " + fr.norm.toFixed(6) + " · rms |x| = " + fr.rms.toFixed(3));
   }
 
-  // ---------- layer 4: the stages at E16: one stage B held beside ours, A, and our space in 3D ----------
+  // ---------- layer 4: the stages at E16: one stage B beside ours, A, a kind a tick; the seventy in a table; our space in 3D ----------
   // our space seen from a turning eye: a point (x, y, z) turned by yaw about the up axis and tipped by pitch, then
   // drawn in a light perspective (the old scene's view, brought back)
   function proj3(p, cx, cy, sc, yaw, pitch) {
     const q = rot([p[0], p[2], p[1]], yaw, pitch), k = 3.4 / (3.4 - q[2] * 0.55);
     return [cx + q[0] * sc * k, cy - q[1] * sc * k, q[2]];
   }
+  // the stage at a tick of the one clock: the kinds in turn (4 shared, 3, 2, 1, 0), one a tick; each time round the
+  // next stage of each kind
+  function stageAt(tick) {
+    const SG = D.stages, nk = SG.kind_order.length, list = SG.by_kind[String(SG.kind_order[tick % nk])];
+    return list[Math.floor(tick / nk) % list.length];
+  }
+  window.__mpStages = { at: stageAt, drawn: null };
   function drawStages() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stages")), SG = D.stages, n = SG.stages.length;
-    // the stages' own pace on the one clock: a stage holds SG.hold_ticks ticks, its body and its slice moving and our
-    // space turning while it holds; the page's other layers keep one tick a tick
-    const ticks = st.T + st.Y * D.spacetime.ticks + st.within, held = ticks / SG.hold_ticks, at = Math.floor(held) % n;
-    const hold = (!st.run && st.T === 0 && st.Y === 0) ? 1 : held - Math.floor(held);
-    const k0 = SG.order[at], B = SG.stages[k0], A = new Set(SG.ours), Bs = new Set(B.links);
-    const shCol = (k) => [K.muted, K.neg, K.c3, K.c2, K.pos][k], col = shCol(B.shared);
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stages")), SG = D.stages;
+    // one kind a tick of the one clock, so the page's Speed sets the pace; within the tick B's body and the shared
+    // slice move out from the origin and our space turns on
+    const tick = st.T + st.Y * D.spacetime.ticks, k0 = stageAt(tick), hold = st.within;
+    const B = SG.stages[k0], A = new Set(SG.ours), Bs = new Set(B.links);
+    // one colour for a link's part everywhere: shared with ours green, B's own orange, ours alone blue
+    const SH = K.shown, BO = K.pos, AO = K.neg, col = SH;
+    const role = (j, S) => (S.has(j) ? (A.has(j) ? SH : BO) : (A.has(j) ? AO : null));
     const wide = w >= 700;
-    // the eight links on an octagon: ours ringed, B's filled
-    const ox = wide ? w * 0.14 : w * 0.25, oy = wide ? h * 0.2 : h * 0.575, OR = wide ? Math.min(w * 0.1, h * 0.13) : Math.min(w * 0.17, h * 0.075);
+    // the table: the seventy by kind, each stage a chip of eight dots (its links), the current kind and stage marked
+    const TX0 = 6, TX1 = wide ? w * 0.4 : w - 6, TY0 = wide ? 8 : h * 0.47, colsMax = Math.max(...SG.kind_order.map((k) => Math.ceil(SG.by_kind[String(k)].length / Math.ceil(Math.sqrt(SG.by_kind[String(k)].length / 4)))));
+    const cw = (TX1 - TX0 - 8) / colsMax, chw = cw - 4, chh = Math.max(14, Math.min(chw * 0.7, 26)), head = 19;
+    const groups = [];
+    let y = TY0;
+    SG.kind_order.forEach((k) => {
+      const list = SG.by_kind[String(k)], rows = Math.ceil(Math.sqrt(list.length / 4)), cols = Math.ceil(list.length / rows);
+      const cur = k === B.shared, gh = head + rows * (chh + 4) + 4;
+      if (cur) { x.fillStyle = K.grid; x.fillRect(TX0, y, TX1 - TX0, gh); x.fillStyle = K.fg; x.fillRect(TX0, y, 3, gh); }
+      say(x, k + " " + WD["mp.shared"] + " · " + WD["mp.kind_" + k] + " (" + list.length + ")", TX0 + 9, y + 14, cur ? K.fg : K.muted, 12, "left", cur);
+      list.forEach((si, i) => {
+        const S = new Set(SG.stages[si].links), X = TX0 + 8 + (i % cols) * cw, Y = y + head + Math.floor(i / cols) * (chh + 4), me = si === k0;
+        x.beginPath(); x.roundRect ? x.roundRect(X, Y, chw, chh, 3) : x.rect(X, Y, chw, chh);
+        x.fillStyle = K.bg; x.fill(); x.strokeStyle = me ? K.fg : K.rule; x.lineWidth = me ? 2.2 : 1; x.stroke();
+        const half = SG.n_links / 2;
+        for (let j = 0; j < SG.n_links; j++) {
+          const c = role(j, S), dx = X + chw * ((j % half) + 1) / (half + 1), dy = Y + chh * (Math.floor(j / half) + 1) / 3;
+          x.beginPath(); x.arc(dx, dy, c ? Math.min(3, chh * 0.14) : 1.2, 0, 7); x.fillStyle = c || K.rule;
+          x.globalAlpha = c === AO ? 0.6 : 1; x.fill(); x.globalAlpha = 1;
+        }
+      });
+      groups.push({ kind: k, count: list.length, chips: list.length, current: cur });
+      y += gh + 4;
+    });
+    window.__mpStages.drawn = { groups: groups, stage: k0, chip_dots: SG.n_links };
+    // the eight links on an octagon: ours ringed, B's filled, each in its part's colour
+    const ox = wide ? (TX0 + TX1) / 2 : w * 0.5, OR = wide ? Math.min(w * 0.06, (h - y) * 0.28) : Math.min(w * 0.14, (h - y) * 0.28);
+    const oy = y + (h - y) * 0.46;
     for (let j = 0; j < SG.n_links; j++) {
       const a = -Math.PI / 2 + 2 * Math.PI * j / SG.n_links, X = ox + OR * Math.cos(a), Y = oy + OR * Math.sin(a);
       for (let i = j + 1; i < SG.n_links; i++) { if (!(Bs.has(i) && Bs.has(j))) continue; const b2 = -Math.PI / 2 + 2 * Math.PI * i / SG.n_links; x.strokeStyle = K.rule; x.beginPath(); x.moveTo(X, Y); x.lineTo(ox + OR * Math.cos(b2), oy + OR * Math.sin(b2)); x.stroke(); }
-      x.beginPath(); x.arc(X, Y, 9, 0, 7); x.fillStyle = Bs.has(j) ? col : K.bg; x.fill();
-      x.strokeStyle = A.has(j) ? K.fg : K.rule; x.lineWidth = A.has(j) ? 2.4 : 1; x.stroke();
+      const c = role(j, Bs);
+      x.beginPath(); x.arc(X, Y, 8, 0, 7); x.fillStyle = Bs.has(j) ? c : K.bg; x.fill();
+      x.strokeStyle = A.has(j) ? (Bs.has(j) ? K.fg : AO) : K.rule; x.lineWidth = A.has(j) ? 2.4 : 1; x.stroke();
       say(x, "n" + subs(j + 1), X + 16 * Math.cos(a), Y + 16 * Math.sin(a) + 4, K.muted, 11, "center");
     }
-    say(x, "A ○ · B ●", ox, oy + OR + 34, K.muted, 11.5, "center", true);
-    // the seventy, in a grid, coloured by the links shared with ours
-    const GX0 = 8, GX1 = wide ? w * 0.29 : w - 8, GY0 = wide ? h * 0.47 : h * 0.7, cols = 10, cw = (GX1 - GX0) / cols;
-    const chh = Math.min(cw * 0.8, wide ? (h * 0.4) / 7 : (h * 0.22) / 7);
-    SG.stages.forEach((b, i) => {
-      const X = GX0 + (i % cols) * cw, Y = GY0 + Math.floor(i / cols) * chh;
-      x.fillStyle = shCol(b.shared); x.globalAlpha = i === k0 ? 1 : 0.45; x.fillRect(X + 1, Y + 1, cw - 2, chh - 2); x.globalAlpha = 1;
-      if (i === k0) { x.strokeStyle = K.fg; x.lineWidth = 2; x.strokeRect(X + 1, Y + 1, cw - 2, chh - 2); }
-    });
-    const cnt = [0, 0, 0, 0, 0]; SG.stages.forEach((b) => cnt[b.shared]++);
-    const ly = GY0 + 7 * chh + 18;
-    [4, 3, 2, 1, 0].forEach((k, i) => { const X = GX0 + i * (GX1 - GX0) / 5; x.fillStyle = shCol(k); x.fillRect(X, ly - 9, 10, 10); say(x, k + ": " + cnt[k], X + 14, ly, K.muted, 10.5, "left"); });
-    say(x, "shared links · stages", GX0, ly + 16, K.muted, 10.5, "left");
+    say(x, "A ○ · B ●", ox + OR + 30, oy + 4, K.muted, 11.5, "left", true);
     // our space in 3D: our four links the corners of a tetrahedron; where B's links meet ours (all, a sheet, a line, a
-    // point) in B's colour, that slice moving as fast as it does; B's body moving at its pace; the view turns as it holds
-    const X0 = wide ? w * 0.31 : 4, X1 = wide ? w * 0.73 : w - 4, Y0 = 4, Y1 = wide ? h - 4 : h * 0.47;
+    // point), that slice moving as fast as it does; B's body moving at its pace; the view turns a little each tick
+    const X0 = wide ? w * 0.43 : 4, X1 = w - 4, Y0 = 4, Y1 = wide ? h - 4 : h * 0.45;
     frameBox(x, X0, Y0, X1, Y1, K, WD["mp.our_space"]);
     const cx = (X0 + X1) / 2, cy = Y0 + (Y1 - Y0) * 0.54, sc = Math.min(X1 - X0, Y1 - Y0) * 0.34;
-    const yaw = 0.5 + ticks * SG.turn_per_tick + st.yawStages, pitch = 0.38, P3 = (p) => proj3(p, cx, cy, sc, yaw, pitch);
+    const yaw = 0.5 + (tick + st.within) * SG.turn_per_tick + st.yawStages, pitch = 0.38, P3 = (p) => proj3(p, cx, cy, sc, yaw, pitch);
     const V = SG.space, pv = V.map(P3), sh = [0, 1, 2, 3].filter((j) => Bs.has(SG.ours[j]));
     const add = (p, q, s) => [p[0] + s * q[0], p[1] + s * q[1], p[2] + s * q[2]];
     const unit = (p) => { const r = Math.hypot(p[0], p[1], p[2]); return r > 1e-12 ? [p[0] / r, p[1] / r, p[2] / r] : [0, 0, 0]; };
@@ -718,7 +741,7 @@
     // the shared slice where it stands (its links' corners) ...
     if (B.shared === 4) [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach((f) => poly(f.map((j) => pv[j]), col, 0.12));
     if (B.shared === 3) poly(sh.map((j) => pv[j]), col, 0.28, col);
-    // ... and moving: through the origin when the stage begins, at its own pace along its own direction
+    // ... and moving: from the origin as the tick begins, at its own pace along its own direction
     const go = (v) => v * hold, sd = B.slice_dir;
     if (B.shared === 3) {
       const e1 = unit([V[sh[1]][0] - V[sh[0]][0], V[sh[1]][1] - V[sh[0]][1], V[sh[1]][2] - V[sh[0]][2]]), e2 = unit(cross(sd, e1));
@@ -742,7 +765,7 @@
       x.beginPath(); x.moveTo(pv[i][0], pv[i][1]); x.lineTo(pv[j][0], pv[j][1]); x.stroke(); x.globalAlpha = 1;
     }
     // B's body: its line of motion dashed, the body moving at B.v, its velocity an arrow; its size its mass beside ours
-    const o3 = P3([0, 0, 0]), m0 = -frac(SG.stages.find((b) => b.shared === 4).vv), mr = Math.sqrt(-frac(B.vv) / m0);
+    const o3 = P3([0, 0, 0]), m0 = -frac(SG.stages[SG.by_kind[String(SG.ours.length)][0]].vv), mr = Math.sqrt(-frac(B.vv) / m0);
     if (B.v > 0) {
       const a = P3(add([0, 0, 0], B.dir, -1.05)), b = P3(add([0, 0, 0], B.dir, 1.05));
       x.strokeStyle = K.fg; x.globalAlpha = 0.5; x.setLineDash([4, 4]); x.lineWidth = 1.2; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
@@ -755,36 +778,17 @@
     }
     x.beginPath(); x.arc(o3[0], o3[1], 2.5, 0, 7); x.fillStyle = K.muted; x.fill();
     x.beginPath(); x.arc(bp[0], bp[1], 7 * mr, 0, 7); x.fillStyle = K.fg; x.globalAlpha = 0.85; x.fill(); x.globalAlpha = 1;
-    x.strokeStyle = col; x.lineWidth = 2; x.stroke();
-    // our four corners, the shared ones in B's colour
+    x.strokeStyle = BO; x.lineWidth = 2; x.stroke();
+    // our four corners: shared in green, ours alone in blue
     pv.forEach((p, j) => {
       const s = sh.includes(j);
-      x.beginPath(); x.arc(p[0], p[1], s ? 7 : 5, 0, 7); x.fillStyle = s ? col : K.bg; x.fill(); x.strokeStyle = s ? K.fg : K.muted; x.lineWidth = 1.4; x.stroke();
+      x.beginPath(); x.arc(p[0], p[1], s ? 7 : 5, 0, 7); x.fillStyle = s ? col : K.bg; x.fill(); x.strokeStyle = s ? K.fg : AO; x.lineWidth = 1.6; x.stroke();
       say(x, "n" + subs(SG.ours[j] + 1), p[0] + (p[0] - cx) * 0.14, p[1] + (p[1] - cy) * 0.14 + 4, K.fg, 12.5, "center", true);
     });
     const slice = WD["mp.slice_" + B.shared] + (B.shared ? " · " + WD["mp.moving_at"] + " " + B.slice_v_str : "");
-    say(x, slice, X0 + 8, Y0 + 32, col, 12, "left", true);
-    say(x, "B: v = " + B.v_str, X0 + 8, Y0 + 49, K.fg, 12, "left");
-    // B's body at rest projected onto ours, in ours: time up, distance across, our light cone
-    const PX0 = wide ? w * 0.76 : w * 0.53, PX1 = w - 10, PY0 = wide ? 24 : h * 0.49, PY1 = wide ? h - 24 : h * 0.66, L4 = D.spacetime.links;
-    const pt = (b) => { const c = b.on_ours.map(frac), v = [0, 1, 2, 3].map((k) => c.reduce((a, cj, j) => a + cj * L4[j][k], 0)); return [Math.hypot(v[1], v[2], v[3]), v[0]]; };
-    const all = SG.stages.map(pt), tmx = Math.max(...all.map((p) => p[1])) * 1.1, ssc = Math.min((PX1 - PX0) / tmx, (PY1 - PY0) / tmx);
-    const Q = (p) => [PX0 + p[0] * ssc, PY1 - p[1] * ssc];
-    frameBox(x, PX0, PY0, PX1, PY1, K, null);
-    x.strokeStyle = K.shown; x.setLineDash([4, 3]); x.beginPath(); const o = Q([0, 0]), e2 = Q([tmx, tmx]); x.moveTo(o[0], o[1]); x.lineTo(e2[0], e2[1]); x.stroke(); x.setLineDash([]);
-    say(x, "light", e2[0] - 4, e2[1] + 14, K.shown, 10.5, "right");
-    say(x, WD["mp.time"], PX0 + 4, PY0 + 12, K.muted, 10.5, "left");
-    // B's worldline in ours: it grows from the origin while the stage holds; the slice's dashed beside it; the last
-    // stages fade behind it
-    const grow = hold, trail = st.run ? [3, 2, 1].map((d) => SG.order[(at - d + n) % n]) : [];
-    trail.forEach((j, i) => { const q = Q(all[j]); x.strokeStyle = shCol(SG.stages[j].shared); x.globalAlpha = 0.15 + 0.15 * i; x.lineWidth = 1.5; x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(q[0], q[1]); x.stroke(); });
-    x.globalAlpha = 1;
-    if (B.shared) { const T = all[k0][1] * grow, q = Q([B.slice_v * T, T]); x.strokeStyle = col; x.lineWidth = 1.6; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(q[0], q[1]); x.stroke(); x.setLineDash([]); }
-    const qB = Q([all[k0][0] * grow, all[k0][1] * grow]);
-    x.strokeStyle = K.fg; x.lineWidth = 2.5; x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(qB[0], qB[1]); x.stroke();
-    x.beginPath(); x.arc(qB[0], qB[1], 4, 0, 7); x.fillStyle = K.fg; x.fill();
-    all.forEach((p, i) => { const q = Q(p); x.beginPath(); x.arc(q[0], q[1], i === k0 ? 6 : 3, 0, 7); x.fillStyle = shCol(SG.stages[i].shared); x.globalAlpha = i === k0 ? 1 : 0.5; x.fill(); x.globalAlpha = 1; if (i === k0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); } });
-    live("mp-read-stages", "B = {" + B.links.map((j) => "n" + (j + 1)).join(", ") + "} · " + B.shared + " shared with A: " + slice + " · v = " + B.v_str + " · overlap " + B.overlap + " · P_A T_B = (" + B.on_ours.join(", ") + ") · ⟨v, v⟩ = " + fstr(B.vv) + " · " + B.reading);
+    say(x, B.shared + " " + WD["mp.shared"] + " · " + WD["mp.kind_" + B.shared] + (B.shared ? " · " + WD["mp.moving_at"] + " " + B.slice_v_str : ""), X0 + 8, Y0 + 32, B.shared ? col : K.muted, 12.5, "left", true);
+    say(x, "B = {" + B.links.map((j) => "n" + subs(j + 1)).join(", ") + "} · v = " + B.v_str, X0 + 8, Y0 + 50, K.fg, 12, "left");
+    live("mp-read-stages", "tick " + tick + " · B = {" + B.links.map((j) => "n" + (j + 1)).join(", ") + "} · " + B.shared + " shared with A: " + slice + " · v = " + B.v_str + " · overlap " + B.overlap + " · P_A T_B = (" + B.on_ours.join(", ") + ") · ⟨v, v⟩ = " + fstr(B.vv) + " · " + B.reading);
   }
 
   const PANEL_DRAW = { coxeter: drawCoxeter, coil: drawCoil, modulation: drawModulation, projection: drawProjection, stack: drawStack,

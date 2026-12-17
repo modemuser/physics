@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from physics.tests.targets import run_module
+from physics.tests.targets import run_module  # pyright: ignore[reportUnknownVariableType]
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "temporal_coupling.py"

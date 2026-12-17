@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, run_module  # pyright: ignore[reportUnknownVariableType]
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "dsm.py"

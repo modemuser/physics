@@ -20,7 +20,7 @@ import sys
 from typing import Any
 
 from physics import cache, config
-from physics.tests.targets import run_module
+from physics.tests.targets import run_module  # pyright: ignore[reportUnknownVariableType]
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "read_graph.py"

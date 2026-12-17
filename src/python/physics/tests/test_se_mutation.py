@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, run_module  # pyright: ignore[reportUnknownVariableType]
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "mutation_score.py"
@@ -33,7 +33,7 @@ def _load_tool() -> Any:
 def test_mutation_score_and_per_side_breakdown() -> None:
     """Synthetic singles and side map verify killed/total mutation score overall and per side."""
     ms = _load_tool()
-    singles = [
+    singles: list[dict[str, Any]] = [
         {"setting": "s1", "alt_str": "a1", "red": ["t1"], "reached": [], "deltas": {"d1": 1.0}},
         {"setting": "s1", "alt_str": "a2", "red": [], "reached": [], "deltas": {}},
         {"setting": "s2", "alt_str": "b1", "red": ["t2"], "reached": [], "deltas": {}},

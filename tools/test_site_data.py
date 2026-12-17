@@ -501,8 +501,8 @@ def check_nav(site_dir: str) -> None:
     # 18 Dec: Visuals first, then Tables, the hypercube and Feynman diagrams; the holodeck is parked
     assert sec_pages["tools"] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], sec_pages["tools"]
     assert "Two stars" not in sec_pages["tools"] and "Atom" not in sec_pages["tools"], sec_pages["tools"]
-    assert sec_pages["status"] == [
-        "Overview", "PDG", "IAEA", "NIST", "CODATA", "Planck", "Laws", "Observations",
+    assert sec_pages["status"] == [   # the owner, 18 Dec: the same order as the overview page
+        "Overview", "Laws", "Observations", "PDG", "IAEA", "NIST", "CODATA", "Planck",
     ], sec_pages["status"]
     assert sec_pages["claims"] == [], sec_pages["claims"]
     assert sec_pages["about"] == [], sec_pages["about"]
@@ -916,7 +916,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
     # Item 1 scale order: PDG, IAEA, NIST, CODATA, Planck
     assert bs.DATASETS == ("pdg", "iaea", "nist", "codata", "planck"), bs.DATASETS
     status_nav = [k for k, _, _ in dict((s[0], s[3]) for s in SITE_SECTIONS)["status"]]
-    assert status_nav == ["status-index", "pdg", "iaea", "nist", "codata", "planck", "laws", "observations"], status_nav
+    assert status_nav == ["status-index", "laws", "observations", *bs.DATASETS], status_nav   # the overview's order (18 Dec)
     glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('<div class="sb-glances">', 1)[1])
     assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
@@ -1432,21 +1432,22 @@ global.Response = class { constructor(buf) { this.buf = buf; } async text() { re
         )
 
 
-START_CHOICES = (   # (site word of the label, target): the note first, then the tables, then the longer forms (17 Dec)
+START_CHOICES = (   # (site word of the label, target): the note, the visuals, the tables (the owner, 18 Dec)
     ("home.start_note", "note.html"),
+    ("home.start_visuals", "visuals/index.html"),
     ("home.start_tables", "sheets/index.html"),
-    ("home.start_longer", None),   # a label over three links: START_LONGER
 )
 START_LONGER = (("home.start_letter", "letter.html"), ("home.start_article", "article.html"),
                 ("home.start_book", "book.html"))
 
 
 def check_start_here_card(site_dir: str) -> None:
-    """Target (the owner, 17 Dec: "this where to start sends you to the book, which is not a good place to start ...
-    Should probably get a choice. Here is the note. Or longer forms if you prefer. Or maybe the tables"): the front
-    page's newcomer card offers three choices in this order, each label a site word: the note (the modem first, a
-    few minutes), the tables (sheets/index.html, with the measured comparisons), the longer forms (the letter, the
-    article, the book, each with its length). It no longer sends a newcomer into the book first."""
+    """Target (the owner, 18 Dec: "On the home page, there's this box, start here, 3 ways in. I think it should be the
+    note, the visuals, and the tables. And then the longer forms maybe as an addendum"): the front page's newcomer
+    card offers three ways in, in this order, each label a site word with a one-line description: the note (with its
+    reading time), the visuals (visuals/index.html), the tables (sheets/index.html, with the measured comparisons).
+    The longer forms (the letter, the article, the book, each with its reading time) follow as one short addendum
+    line under the three, not as a fourth choice. It does not send a newcomer into the book first."""
     from site_words import sw
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert 'id="start-here"' in idx_txt, "index.html missing newcomer card id='start-here'"
@@ -1456,20 +1457,26 @@ def check_start_here_card(site_dir: str) -> None:
     start_sec = idx_txt.split('id="start-here"', 1)[1].split("</section>", 1)[0]
     assert "the-theories-on-one-map" not in start_sec, "the newcomer card still sends a newcomer into the book first"
     items = re.findall(r"<p\b[^>]*class=['\"]start-choice['\"][^>]*>(.*?)</p>", start_sec, re.S)
-    assert len(items) == len(START_CHOICES), f"expected {len(START_CHOICES)} choices, found {len(items)}"
+    assert len(items) == len(START_CHOICES), f"expected {len(START_CHOICES)} ways in, found {len(items)}"
     for item, (word, target) in zip(items, START_CHOICES):
-        first = re.search(r"<(a href=['\"]([^'\"]+)['\"]|strong)[^>]*>(.*?)</(?:a|strong)>", item, re.S)
-        assert first, f"choice {word!r} has no label"
-        assert first.group(2) == target, (word, first.group(2), target)
-        assert html.unescape(re.sub(r"<[^>]+>", "", first.group(3))).strip() == sw(word), (word, first.group(3))
-    assert "status/index.html" in items[1], "the tables choice should also lead to the measured comparisons"
-    longer = items[2]
+        first = re.search(r"<a href=['\"]([^'\"]+)['\"][^>]*>(.*?)</a>", item, re.S)
+        assert first, f"way in {word!r} has no link"
+        assert first.group(1) == target, (word, first.group(1), target)
+        assert html.unescape(re.sub(r"<[^>]+>", "", first.group(2))).strip() == sw(word), (word, first.group(2))
+        desc = html.unescape(re.sub(r"<[^>]+>", "", item[first.end():])).strip(" :.")
+        assert desc and sw(word + "_desc").split(";")[0].strip() in desc, f"way in {word!r} lacks its one-line description"
+    assert "status/index.html" in items[2], "the tables' way in should also lead to the measured comparisons"
+    assert re.search(r"<span class=['\"]start-length['\"]>[^<]*\d", items[0]), "the note's way in lacks its reading time"
+    m_more = re.search(r"<p\b[^>]*class=['\"]start-more['\"][^>]*>(.*?)</p>", start_sec, re.S)
+    assert m_more, "the longer forms are missing as one addendum line (class='start-more') under the three ways in"
+    assert start_sec.index("start-more") > start_sec.rindex("start-choice"), "the longer forms come after the three ways in"
+    longer = m_more.group(1)
+    assert "start-choice" not in m_more.group(0), "the longer forms are an addendum line, not a fourth way in"
     for word, target in START_LONGER:
         m = re.search(rf"<a href=['\"]{re.escape(target)}['\"][^>]*>{re.escape(html.escape(sw(word)))}</a>"
                       r"\s*\(<span class=['\"]start-length['\"]>([^<]+)</span>\)", longer)
-        assert m, f"the longer forms lack {word} -> {target} with its length"
+        assert m, f"the longer forms lack {word} -> {target} with its reading time"
         assert re.search(r"\d", m.group(1)), (word, m.group(1))
-    assert re.search(r"<span class=['\"]start-length['\"]>[^<]*\d", items[0]), "the note's choice lacks its length"
     book_txt = open(os.path.join(site_dir, "book.html"), encoding="utf-8").read()
     assert 'id="the-theories-on-one-map"' in book_txt, "book.html missing #the-theories-on-one-map anchor"
 
@@ -1930,6 +1937,88 @@ def check_datasets_heading(site_dir: str) -> None:
             assert frag.index(tok) > ds_pos, f"{label}: {ds} glance does not follow {t_ds!r} heading"
 
 
+def check_status_menu_order(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "on the status page, the sub menu should be overview, laws, observations, and then
+    the data sets, much like it is on the overview page. So the same order"): on every status page the second bar
+    reads Overview, Laws, Observations, then the data sets in the order the overview shows their tiles; that order
+    has one source (build_scoreboard.DATASETS)."""
+    import build_scoreboard as bs
+    want = ["index.html", "laws.html", "observations.html"] + [f"{ds}.html" for ds in bs.DATASETS]
+    ov = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    stands = ov.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    tiles = re.findall(r'data-sb-(?:overview|dataset)="([a-z]+)"', stands)
+    assert ["index"] + [t for t in tiles] == [w.removesuffix(".html") for w in want], (
+        f"the overview's tiles {tiles} and the menu {want} are not in one order")
+    pages = sorted(glob.glob(os.path.join(site_dir, "status", "*.html")))
+    assert len(pages) >= len(want), pages
+    for page in pages:
+        raw = open(page, encoding="utf-8").read()
+        m_bar = re.search(r"<div class='subbar[^']*'>(.*?)</div></div>", raw, re.S)
+        if not m_bar:
+            continue
+        got = [h.removeprefix("../status/") for h in re.findall(r"<a href='([^']+)'", m_bar.group(1))]
+        assert got == want, f"{os.path.relpath(page, site_dir)}: status menu {got} != {want}"
+
+
+def check_status_overview_once(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "On the overview page, we still have the doubling of the nice visual tiles, and
+    another set of tiles that just copy what's above"): the status overview shows each data set and the laws and
+    observations once, as the visual tiles at the top; the lower text cards are gone, and what only they carried
+    (each tile's data file, the PDG headline coverage, the IAEA mean error, the NIST ground configurations) sits in
+    its tile."""
+    import build_scoreboard as bs
+    ov = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    body = ov.split("<div class='site-wrap'>", 1)[1]
+    assert 'class="doors"' not in body and "class='doors'" not in body, "the status overview still has the lower cards"
+    blocks = re.findall(r"<section\b.*?</section>", body, re.S)
+    for key in ("laws", "observations") + bs.DATASETS:
+        holding = [b[:60] for b in blocks if re.search(rf"href=['\"]{key}\.html", b)]
+        assert len(holding) == 1, f"{key}: shown in {len(holding)} blocks of the status overview: {holding}"
+    stands = body.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    arts = re.findall(r'<article class="sb-glance.*?</article>', stands, re.S)
+    by_key = {re.search(r'data-sb-(?:overview|dataset)="([a-z]+)"', a).group(1): a for a in arts}
+    for key, data_file in (("pdg", "pdg.json"), ("iaea", "iaea.json"), ("nist", "nist.json"),
+                           ("codata", "scoreboard.json"), ("planck", "scoreboard.json"),
+                           ("laws", "laws.json"), ("observations", "observations.json")):
+        assert key in by_key, f"no tile for {key}"
+        assert f"href='{data_file}'" in by_key[key] or f'href="{data_file}"' in by_key[key], (
+            f"the {key} tile lacks its data file {data_file}")
+    for key, fact in (("pdg", "Headline coverage"), ("iaea", "mean |error|"), ("nist", "Ground configurations"),
+                      ("nist", "Lamb shift"), ("nist", "Hartree")):
+        assert html.escape(fact) in by_key[key], f"the {key} tile lacks {fact!r}, once only on a lower card"
+
+
+def check_laws_table_derived_in(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "I don't get the column where it comes from. Is this a book chapter title or
+    something? ... where it comes from should be a link"): on Tools > Tables the first table's middle column is the
+    book section each law is derived in; its header is the site word "derived in", the question says so, and every
+    cell is a link to that section in the book that resolves in the built site (check_urls' own reading of ids)."""
+    from check_urls import parse_ids
+    from site_words import sw
+    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    sec = re.search(r"<section class='small-table' id='t-laws-1'.*?</section>", tables, re.S)
+    assert sec, "Tables has no first laws table (t-laws-1)"
+    q = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h3>(.*?)</h3>", sec.group(0), re.S).group(1)))
+    assert q.startswith(sw("tb.q_laws")) and "derived" in sw("tb.q_laws"), q
+    heads = [html.unescape(re.sub(r"<[^>]+>", "", h)).strip() for h in re.findall(r"<th scope='col'>(.*?)</th>", sec.group(0), re.S)]
+    assert heads[1] == sw("tb.h_laws").split("·")[1].strip() == "derived in", heads
+    ids_cache: dict[str, set] = {}
+    n = 0
+    for t in re.findall(r"<section class='small-table' id='t-laws-\d+'.*?</section>", tables, re.S):
+        for tr in re.findall(r"<tr><th scope='row'>.*?</tr>", t, re.S):
+            tds = re.findall(r"<td>(.*?)</td>", tr, re.S)
+            m = re.fullmatch(r"<a href='([^']+)'>([^<]+)</a>", tds[0].strip())
+            assert m, f"a 'derived in' cell is not a link: {tds[0]!r}"
+            path, _, anchor = m.group(1).partition("#")
+            target = os.path.normpath(os.path.join(site_dir, "sheets", path))
+            assert os.path.isfile(target), f"{m.group(1)} does not resolve"
+            if target not in ids_cache:
+                ids_cache[target] = parse_ids(open(target, encoding="utf-8").read())
+            assert anchor and anchor in ids_cache[target], f"{m.group(1)}: no #{anchor} on that page"
+            n += 1
+    assert n >= 10, n
+
+
 def check_section_count_word() -> None:
     """The count beside Collapse all / Expand all follows its number: '1 section', '2 sections' (words in
     paper/site-words.tex). The page's own script makes the words; run its countText in node for 0, 1, 2, 7."""
@@ -1962,6 +2051,9 @@ def main() -> int:
     check_method(site_dir)
     check_front_page(site_dir)
     check_start_here_card(site_dir)
+    check_status_menu_order(site_dir)
+    check_status_overview_once(site_dir)
+    check_laws_table_derived_in(site_dir)
     check_book_mobile_overflow(site_dir)
     check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)

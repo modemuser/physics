@@ -20,7 +20,7 @@ One structure for the whole site, so menus never shift between pages.
 | `Read` | `Note · Letter · Article · Book · Questions · Answers` (`book/<chapter>.html` and `book/references.html` carry this bar under `Book`, with no breadcrumb) |
 | `Method` | `Method · Proofs · Progress` |
 | `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams` (Visuals first, 18 Dec; Tools opens Tables; the three sheets, `One-page table`, `By subject` and `Machine view`, and the PDG sheet are item pages under Tables: `Tools › Tables › <sheet>`; the holodeck is parked: not built, not on the menu) |
-| `Status` | `Overview · PDG · IAEA · NIST · CODATA · Planck · Laws · Observations` |
+| `Status` | `Overview · Laws · Observations · PDG · IAEA · NIST · CODATA · Planck` (the data sets in the overview's order, `site_common.DATASETS`) |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |
 | `About` | `how-it-was-made.html` (no section line) |
 | `GitHub ↗` | external link to the repository (at the right end of the top bar, beside the theme button) |

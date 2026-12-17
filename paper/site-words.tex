@@ -110,11 +110,13 @@
 \sideword{home.start_title}{Three ways in}
 \sideword{home.start_note}{The note}
 \sideword{home.start_note_desc}{the modem first, read on its own; about}
+\sideword{home.start_visuals}{The visuals}
+\sideword{home.start_visuals_desc}{the machine, the modem and spacetime as moving pictures, one at a time}
 \sideword{home.start_tables}{The tables}
 \sideword{home.start_tables_desc}{the numbers at a glance; beside them the}
 \sideword{home.start_tables_status}{measured comparisons}
 \sideword{home.start_longer}{The longer forms}
-\sideword{home.start_longer_desc}{if you prefer more detail:}
+\sideword{home.start_longer_desc}{for more detail:}
 \sideword{home.start_letter}{the letter}
 \sideword{home.start_article}{the article}
 \sideword{home.start_book}{the book}
@@ -221,14 +223,15 @@
 \sideword{st.index_lead}{Quantitative comparisons against measured tables, per-release trends, and open problems by book section.}
 \sideword{st.footer_gen}{Generated from physics and registry by build_status.}
 \sideword{st.med_rel_err}{Median relative error}
+\sideword{st.pdg_more}{Headline coverage {cov_n} / {meas_n} ({cov_pct}; {not_off} not off) · {wlim} within limit · {off} off.}
+\sideword{st.iaea_more}{Coverage {cov} · mean |error| {mae} MeV.}
+\sideword{st.nist_more}{Ground configurations {exact} / {total} ({rate}).}
 \sideword{st.iaea_title}{IAEA nuclear ground-state bindings}
 \sideword{st.iaea_lead}{Computed binding energy against IAEA measured ground states.}
-\sideword{st.iaea_card}{Ground-state binding energies across all {count} measured nuclides: coverage {cov}, median relative error {med}, mean |error| {mae} MeV {note}.}
 \sideword{st.iaea_cov_detail}{{cov} of {meas} nuclides}
 \sideword{st.iaea_across}{across all measured nuclides}
 \sideword{st.iaea_med_abs}{median |error|: {val} MeV}
 \sideword{st.iaea_med_rel_col}{Median rel. error}
-\sideword{st.iaea_open}{Open IAEA chart}
 \sideword{st.iaea_settings}{Settings from}
 \sideword{st.iaea_chart}{Nuclear chart (computed − measured, MeV)}
 \sideword{st.iaea_chart_aria}{Nuclear chart of binding residuals}
@@ -239,9 +242,6 @@
 \sideword{st.iaea_short_note}{({n_meas} IAEA measured bindings, {n_fit} fitted terms in physics.config: {recs}; {count} nuclides compared here)}
 \sideword{st.nist_title}{NIST atomic shells and ionization energies}
 \sideword{st.nist_lead}{Ground configurations, shell closures, and Hartree–Fock first ionization energies against NIST data.}
-\sideword{st.nist_card}{Ground configurations: {exact} / {total} ({rate}). Hartree–Fock first ionization: coverage {cov}, median relative error {med}.}
-\sideword{st.nist_h_card}{Hydrogen levels (Lamb shift): {count} · median {med} rel. · {within} of {count} within NIST error.}
-\sideword{st.nist_hf_card}{Hartree–Fock ionization ({hf_count} elements): median {hf_med}; ground configurations {exact} / {total} ({rate}).}
 \sideword{st.nist_h_row}{Hydrogen levels (Lamb shift)}
 \sideword{st.nist_h_detail}{{within} of {count} within NIST error}
 \sideword{st.nist_hf_row}{Hartree–Fock ionization}
@@ -250,7 +250,6 @@
 \sideword{st.nist_hf_range}{Hartree–Fock Z up to {zmax}}
 \sideword{st.nist_cfg_detail}{{exact} of {tot} match NIST}
 \sideword{st.nist_cfg_col}{NIST ground configuration}
-\sideword{st.nist_open}{Open NIST chart}
 \sideword{st.nist_chart}{First ionization energy across Z ({count} elements, eV)}
 \sideword{st.nist_chart_aria}{NIST first ionization energies by Z}
 \sideword{st.nist_tip}{Hover over an element bar to inspect Z, NIST ionization energy, Hartree–Fock value, and configuration match.}
@@ -262,13 +261,11 @@
 \sideword{st.nist_cfg_diff}{config differs: ours}
 \sideword{st.pdg_title}{PDG particles, couplings, and masses}
 \sideword{st.pdg_lead}{Evaluated comparisons against PDG summary tables. Off rows stay on purpose.}
-\sideword{st.pdg_card}{Headline coverage: {cov_n} / {meas_n} ({cov_pct}; {not_off} not off). Rows: {within} within error, {w1} at most one per cent, {wlim} within limit, {off} off.}
 \sideword{st.pdg_comp_detail}{comparisons against PDG}
 \sideword{st.pdg_above_lim}{above lower limit}
 \sideword{st.pdg_kept_marked}{kept and marked}
 \sideword{st.pdg_cov_detail}{{pct} covered · {not_off} / {meas} not off}
 \sideword{st.pdg_not_off_detail}{over rows not off}
-\sideword{st.pdg_open}{Open PDG page}
 \sideword{st.pdg_glance}{At a glance}
 \sideword{st.pdg_figcap}{Figure {fig_n}. Every comparison with a relative deviation, smallest first, on a logarithmic axis. Click a row for law and proof.}
 \sideword{st.pdg_comparisons}{Comparisons}
@@ -283,12 +280,8 @@
 \sideword{st.pdg_why_off}{Why off:}
 \sideword{st.codata_title}{CODATA fundamental constants}
 \sideword{st.codata_lead}{Fundamental physical constants ({edition}) in CODATA groups against the scoreboard.}
-\sideword{st.codata_card}{Fundamental physical constants ({edition}) in CODATA groups: {total} entries.}
-\sideword{st.codata_open}{Open CODATA page}
 \sideword{st.planck_title}{Planck cosmological parameters}
 \sideword{st.planck_lead}{Cosmological parameters ({edition}) against the scoreboard.}
-\sideword{st.planck_card}{Measured cosmological parameters ({edition}): {total} entries.}
-\sideword{st.planck_open}{Open Planck page}
 \sideword{st.trend_title}{Coverage trend across releases}
 \sideword{st.trend_aria}{Coverage trend by release}
 \sideword{st.trend_note}{Computed from git release tags and the current tree ({count} point(s)).}
@@ -307,12 +300,8 @@
 \sideword{st.no_section}{No section yet}
 \sideword{st.laws_title}{Named laws}
 \sideword{st.laws_lead}{Named laws from the registry, grouped by book chapter and fill.}
-\sideword{st.laws_card}{{total} named laws: {whole} whole, {part_proven} in part (proven), {computed} in part (computed), {open} open.}
-\sideword{st.laws_open}{Open laws page}
 \sideword{st.obs_title}{Observations}
 \sideword{st.obs_lead}{Published and measured observations listed before testing, grouped by book chapter, states read from tests.}
-\sideword{st.obs_card}{{total} observations: {reached} reached, {in_part} partly reached, {open} open.}
-\sideword{st.obs_open}{Open observations page}
 \sideword{st.law_whole}{whole}
 \sideword{st.law_part_proven}{in part (proven)}
 \sideword{st.law_computed}{in part (computed)}
@@ -346,8 +335,8 @@
 % ---- Tables & Pan-Zoom ----
 % ---- Tables: the small tables (tools/small_tables.py), each one question ----
 \sideword{tb.part}{({i} of {n})}
-\sideword{tb.q_laws}{Which laws does the package reach, where does each come from, and how is it held?}
-\sideword{tb.h_laws}{law · where it comes from · how it is held}
+\sideword{tb.q_laws}{Which laws does the package reach, in which section of the book is each derived, and how is it held?}
+\sideword{tb.h_laws}{law · derived in · how it is held}
 \sideword{tb.n_laws}{From the registry's named laws (Status › Laws): whole, or in part with a proof or a computation.}
 \sideword{tb.q_numbers}{Which measured numbers does the package compute, and how far off is each?}
 \sideword{tb.h_numbers}{quantity · package and measured · deviation · class}

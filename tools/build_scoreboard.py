@@ -26,6 +26,7 @@ from physics.data import iaea as NM
 from physics.observer.particles import pdg_views as PV
 from physics.data import pdg as PM
 from physics.data import planck as SM
+import site_common
 from site_common import REPO_URL
 from book_pages import book_href  # the book is a page per chapter: links go to the page holding the anchor
 from site_words import sw, sw_html
@@ -144,7 +145,7 @@ def _compute_spread(entries: list[dict[str, Any]], summary: dict[str, int]) -> d
     }
 
 
-DATASETS: tuple[str, ...] = ("pdg", "iaea", "nist", "codata", "planck")
+DATASETS: tuple[str, ...] = site_common.DATASETS   # one order for the tiles and the Status menu
 HF_IONIZATION_LAW: str = "physics.observer.atoms.field.hartree_fock.first_ionization"
 
 DATASET_META: dict[str, dict[str, str]] = {
@@ -1769,7 +1770,8 @@ def _reg_bar_html(filled: int, in_part: int, open_cnt: int, total: int) -> str:
     return f"<div class='sb-bar sb-bar-reg' aria-hidden='true'>{''.join(segs)}</div>"
 
 
-def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix: str = "status/") -> str:
+def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix: str = "status/",
+                                   extras: dict[str, str] | None = None) -> str:
     if not laws_obs:
         return ""
     laws = laws_obs["laws"]
@@ -1804,7 +1806,7 @@ def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix:
         f"<p class='sb-counts'>"
         f"<span class='sb-counts-main'>{laws_main_links}</span>"
         f"<span class='sb-counts-sub'>{laws_sub_links}</span>"
-        f"</p></article>"
+        f"</p>{_more_html((extras or {}).get('laws'))}</article>"
     )
 
     obs_main_links = " · ".join([
@@ -1829,7 +1831,7 @@ def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix:
         f"<p class='sb-counts'>"
         f"<span class='sb-counts-main'>{obs_main_links}</span>"
         f"<span class='sb-counts-sub'>{' · '.join(obs_sub_items)}</span>"
-        f"</p></article>"
+        f"</p>{_more_html((extras or {}).get('observations'))}</article>"
     )
     return (
         f'<div class="sb-reg-block" id="laws-and-observations">'
@@ -1839,8 +1841,16 @@ def render_laws_observations_block(laws_obs: dict[str, Any] | None, href_prefix:
     )
 
 
-def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/") -> str:
-    """Render 'Where it stands': five dataset glances in scale order, per-dataset diverging legend, and editions."""
+def _more_html(more: str | None) -> str:
+    """A tile's own line under its link (HTML, already escaped): what the status overview adds to a glance."""
+    return f"<p class='sb-glance-more'>{more}</p>" if more else ""
+
+
+def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/",
+                           extras: dict[str, str] | None = None) -> str:
+    """Render 'Where it stands': five dataset glances in scale order, per-dataset diverging legend, and editions.
+    extras: {tile key: HTML line} put inside that tile under its link (the status overview's data files and the facts
+    only it shows; the owner, 18 Dec: each thing once)."""
     avail = bool(sb_data.get("available"))
     cards = []
     for ds_key in DATASETS:
@@ -1866,7 +1876,7 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
             f"aria-label='{html.escape(ds['title'])} glance'></canvas>"
             f"{_bar_html(s)}"
             f"{_counts_html(ds, avail)}"
-            f"</a></article>"
+            f"</a>{_more_html((extras or {}).get(ds_key))}</article>"
         )
 
     compact_fields = (
@@ -1897,7 +1907,7 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
     return f"""
 <section id="where-it-stands" class="stands-section">
   <h2>{sw_html('sb.title')}</h2>
-  {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix)}
+  {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix, extras=extras)}
   <div class="sb-ds-block" id="data-sets">
     <h3>{sw_html('sb.datasets_title')}</h3>
     {_diverging_legend_html()}

@@ -36,6 +36,13 @@ class Tex(str):
 
 
 @dataclass
+class Link:
+    """A plain-text cell that links somewhere (the book section a law is derived in)."""
+    text: str
+    href: str
+
+
+@dataclass
 class Row:
     cells: list                 # str (plain text) or Tex
     href: str                   # the claim's or the test's address: the first cell links it
@@ -125,6 +132,7 @@ def covered(tables: list[Table]) -> set[str]:
 
 def _laws_tables(root: str) -> list[Table]:
     import build_scoreboard
+    from book_pages import book_href
     from physics.observer.sheets import views_sheet as V
     data = build_scoreboard.build_laws_and_observations_data(root)["laws"]
     entries = [e for ch in data["chapters"] for e in ch["entries"] if e.get("fill_slug") in ("whole", "part-proven", "computed")]
@@ -135,7 +143,8 @@ def _laws_tables(root: str) -> list[Table]:
         rows, covers = [], set()
         for e in part:
             held = e["fill_label"] + (" · Lean" if e.get("lean_url") else "") + (" · tested" if e.get("tests") else "")
-            rows.append(Row([e["name"], e.get("section_short") or e["chapter"], held], f"../claims/{e['id']}.html", e["id"]))
+            derived_in = Link(e.get("section_short") or e["section"], book_href(e["section"], "../"))   # the book section
+            rows.append(Row([e["name"], derived_in, held], f"../claims/{e['id']}.html", e["id"]))
             for lw in view_laws:
                 if re.search(r"\b" + re.escape(lw.lower()) + r"\b", e["name"].lower()):
                     covers.add(f"law:{lw}")
@@ -317,6 +326,8 @@ def render(ts: list[Table]) -> str:
     done = iter(B._cells_to_html(list(tex_cells), "../")) if tex_cells else iter(())   # noqa: SLF001
 
     def cell(c) -> str:
+        if isinstance(c, Link):
+            return f"<a href='{html.escape(c.href)}'>{html.escape(c.text)}</a>"
         return next(done) if isinstance(c, Tex) else html.escape(str(c))
 
     out = []

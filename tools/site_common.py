@@ -410,6 +410,7 @@ p.meta-line { margin: 0.5rem 0; }
 .start-card .start-choices { margin: 0.2rem 0 0; }
 .start-card .start-choice { margin: 0 0 0.3rem; }
 .start-card .start-choice > a:first-child, .start-card .start-choice > strong { font-weight: 600; }
+.start-card .start-more { margin: 0.45rem 0 0; padding-top: 0.4rem; border-top: 1px dotted var(--line); color: var(--muted); font-size: 0.9rem; }
 .start-card .start-length { color: var(--muted); font-size: 0.9em; white-space: nowrap; }
 .panel {
   background: transparent;
@@ -1064,6 +1065,17 @@ div.subbar.fixed { position: fixed; top: var(--sn-h); }
   text-decoration: none;
 }
 .sb-glance-link:hover { text-decoration: none; }
+.sb-glance:has(.sb-glance-more) { display: flex; flex-direction: column; }
+.sb-glance:has(.sb-glance-more) > .sb-glance-link { height: auto; flex: 1 1 auto; }
+.sb-glance-more {
+  margin: 0;
+  padding: 0.35rem 0.7rem 0.55rem;
+  border-top: 1px dotted var(--line);
+  font: 11.5px/1.4 var(--font-ui);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.sb-glance-reg .sb-glance-more { padding: 0.35rem 0 0; margin-top: 0.4rem; }
 .sb-glance-head {
   display: flex;
   justify-content: space-between;
@@ -1663,6 +1675,10 @@ def site_css(font_prefix: str = "fonts/") -> str:
 
 SITE_CSS = site_css("fonts/")
 
+# The measured data sets in the one order the site shows them: the status overview's tiles (build_scoreboard) and the
+# Status menu after Overview, Laws, Observations (the owner, 18 Dec: "the same order").
+DATASETS: tuple[str, ...] = ("pdg", "iaea", "nist", "codata", "planck")
+
 # The one table of sections and pages (docs/SITE-NAV.md): bar and section lines are generated from it.
 SITE_HOME = ("home", sw("nav.home"), "index.html")
 SITE_SECTIONS = (
@@ -1685,16 +1701,11 @@ SITE_SECTIONS = (
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
     )),
-    ("status", sw("nav.status"), "status/index.html", (
+    ("status", sw("nav.status"), "status/index.html", (   # the overview's order (the owner, 18 Dec)
         ("status-index", "Overview", "status/index.html"),
-        ("pdg", "PDG", "status/pdg.html"),
-        ("iaea", "IAEA", "status/iaea.html"),
-        ("nist", "NIST", "status/nist.html"),
-        ("codata", "CODATA", "status/codata.html"),
-        ("planck", "Planck", "status/planck.html"),
         ("laws", "Laws", "status/laws.html"),
         ("observations", "Observations", "status/observations.html"),
-    )),
+    ) + tuple((ds, sw(f"sb.ds_{ds}_label"), f"status/{ds}.html") for ds in DATASETS)),
     ("claims", sw("nav.claims"), "claims/index.html", ()),
     ("about", sw("nav.about"), "how-it-was-made.html", ()),
 )

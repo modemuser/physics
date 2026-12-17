@@ -1816,8 +1816,7 @@ def render_observations_html(obs_data: dict) -> str:
 
 
 def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, history: list[dict], ver: str, sb_data: dict | None = None) -> str:
-    nist_med = f"{nist['median_rel_err'] * 100:.1f}%" if nist["median_rel_err"] is not None else "n/a"
-    pdg_med = f"{pdg['median_rel_err_not_off'] * 100:.3f}%" if pdg.get("median_rel_err_not_off") is not None else "n/a"
+    pdg_cov, iaea_cov, iaea_mae = pdg["coverage"], iaea["coverage"], iaea["mean_abs_err_MeV"]
     _, iaea_short_note = _iaea_prices_note(iaea)
     trend_svg = render_trend_svg(history)
 
@@ -1852,24 +1851,22 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
         sec_idx = len(sec_blocks) + 1
         sec_blocks.append(f"<h3><span class='num'>2.{sec_idx}</span> {sec_link}</h3><ul>{''.join(rows)}</ul>")
 
-    glances_html = build_scoreboard.render_glances_section(sb_data, href_prefix="") if sb_data else ""
-    nist_parts_idx = ((sb_data or {}).get("datasets", {}).get("nist", {}) or {}).get("nist_parts")
+    # each thing once (the owner, 18 Dec): the tiles at the top carry what only the old lower cards said
     nist_cfg_rate = f"{nist['config_match_rate'] * 100:.1f}%"
-    if nist_parts_idx:
-        hp_idx = nist_parts_idx["hydrogen"]
-        hfp_idx = nist_parts_idx["hf_ionization"]
-        nist_door_ps = (
-            f"<p>{sw_html('st.nist_h_card', count=hp_idx['count'], med=build_scoreboard._fmt_rel(hp_idx['median']), within=hp_idx['within_error'])}</p>\n"
-            f"    <p>{sw_html('st.nist_hf_card', hf_count=hfp_idx['count'], hf_med=build_scoreboard._fmt_pct(hfp_idx['median']), exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=nist_cfg_rate)}</p>"
-        )
-    else:
-        nist_cov_pct = f"{nist['coverage'] * 100:.1f}%"
-        nist_door_ps = (
-            f"<p>{sw_html('st.nist_card', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=nist_cfg_rate, cov=nist_cov_pct, med=nist_med)}</p>"
-        )
-    laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
-    ls = laws_obs["laws"]["summary"]
-    os_ = laws_obs["observations"]["summary"]
+
+    def _file(name: str) -> str:
+        return f"<a href='{name}'>{name}</a>"
+
+    extras = {
+        "pdg": f"{sw_html('st.pdg_more', cov_n=pdg['covered_count'], meas_n=pdg['measured_count'], cov_pct=f'{pdg_cov * 100:.1f}%', not_off=pdg['covered_not_off_count'], wlim=pdg['within_limit_count'], off=pdg['off_count'])} {_file('pdg.json')}",
+        "iaea": f"{sw_html('st.iaea_more', cov=f'{iaea_cov * 100:.1f}%', mae=f'{iaea_mae:.3f}')} {html.escape(iaea_short_note)} {_file('iaea.json')}",
+        "nist": f"{sw_html('st.nist_more', exact=nist['config_exact_count'], total=nist['config_covered_count'], rate=nist_cfg_rate)} {_file('nist.json')}",
+        "codata": _file("scoreboard.json"),
+        "planck": _file("scoreboard.json"),
+        "laws": _file("laws.json"),
+        "observations": _file("observations.json"),
+    }
+    glances_html = build_scoreboard.render_glances_section(sb_data, href_prefix="", extras=extras) if sb_data else ""
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
@@ -1877,50 +1874,6 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
 </header>
 {glances_html}
-<section class="doors">
-  <article class="door">
-    <h2>{sw_html('sb.ds_pdg_title')}</h2>
-    <p>{sw_html('st.pdg_card', cov_n=pdg['covered_count'], meas_n=pdg['measured_count'], cov_pct=f"{pdg['coverage'] * 100:.1f}%", not_off=pdg['covered_not_off_count'], within=pdg['within_error_count'], w1=pdg['within_1pct_count'], wlim=pdg['within_limit_count'], off=pdg['off_count'])} · {sw_html('st.med_rel_err')}: {pdg_med}.</p>
-    <div class="links"><a href="pdg.html">{sw_html('st.pdg_open')}</a> · <a href="pdg.json">pdg.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.ds_iaea_title')}</h2>
-    <p>{sw_html('st.iaea_card', count=iaea['measured_count'], cov=f"{iaea['coverage'] * 100:.1f}%", med=f"{iaea['median_rel_err'] * 100:.3f}%", mae=f"{iaea['mean_abs_err_MeV']:.3f}", note=iaea_short_note)}</p>
-    <div class="links"><a href="iaea.html">{sw_html('st.iaea_open')}</a> · <a href="iaea.json">iaea.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.ds_nist_title')}</h2>
-    {nist_door_ps}
-    <div class="links"><a href="nist.html">{sw_html('st.nist_open')}</a> · <a href="nist.json">nist.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.ds_codata_title')}</h2>
-    <p>{sw_html('st.codata_card', edition=(sb_data or {}).get('editions', {}).get('codata', 'CODATA 2022'), total=((sb_data or {}).get('datasets', {}).get('codata', {}).get('summary', {}).get('total', 0)))}</p>
-    <div class="links"><a href="codata.html">{sw_html('st.codata_open')}</a> · <a href="scoreboard.json">scoreboard.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.ds_planck_title')}</h2>
-    <p>{sw_html('st.planck_card', edition=(sb_data or {}).get('editions', {}).get('planck', 'Planck 2018'), total=((sb_data or {}).get('datasets', {}).get('planck', {}).get('summary', {}).get('total', 0)))}</p>
-    <div class="links"><a href="planck.html">{sw_html('st.planck_open')}</a> · <a href="scoreboard.json">scoreboard.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.laws_title')}</h2>
-    <p>{sw_html('st.laws_card', total=ls['total'], whole=ls['whole'], part_proven=ls['part_proven'], computed=ls['computed'], open=ls['open'])}</p>
-    <div class="links"><a href="laws.html">{sw_html('st.laws_open')}</a> · <a href="laws.json">laws.json</a></div>
-  </article>
-
-  <article class="door">
-    <h2>{sw_html('sb.obs_title')}</h2>
-    <p>{sw_html('st.obs_card', total=os_['total'], reached=os_['reached'], in_part=os_['in_part'], open=os_['open'])}</p>
-    <div class="links"><a href="observations.html">{sw_html('st.obs_open')}</a> · <a href="observations.json">observations.json</a></div>
-  </article>
-</section>
-
 <section class="chart-box">
   <h2><span class="num">1</span> {sw_html('st.trend_title')}</h2>
   {trend_svg}

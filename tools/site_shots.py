@@ -144,7 +144,7 @@ BATCH22_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("laws-open", "status/laws.html#state=open", "Status Laws: filtered to open"),
     ("obs-all", "status/observations.html", "Status Observations: all rows"),
     ("obs-not-evaded", "status/observations.html#state=not-evaded", "Status Observations: filtered to 5 no-go holds"),
-    ("modem-screen", "visuals/modem.html#mp-p-screen", "The modem: the screen, a holographic quasicrystal"),
+    ("modem-screen", "visuals/index.html#mp-p-screen", "The modem: the screen, a holographic quasicrystal"),
 )
 
 BATCH23_CAPTURES: tuple[tuple[str, str, str], ...] = (

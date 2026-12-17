@@ -71,3 +71,21 @@ one clock and the one root, every number from the package:
   corners), with the chosen particle's chronons turned by the tick: arrows on the screen, dots in the window
   (quasicrystal.is_shown). The figure left the named-laws page;
 - e, demodulation: the height back to the shares, the rings back to the bits, the bits back to the counts.
+
+## 18 Dec: the page is Visuals
+
+The modem page is now the one Visuals page, site/visuals/index.html (tools/build_visuals.py runs this build; Visuals
+first in the Tools menu). No frames: the old scenes are rebuilt as panels on the page's one clock and chosen particle,
+with no controls of their own (visuals/DROPPED.md says what came and what went):
+
+- layer 1, right after the console: the Coxeter plane (the roots at w^t a drawn in the plane of E8's own Coxeter
+  element c, the hand of c on the rim, the rings of 2, 3 and 5 turning at once; the caption says the tick is not c),
+  and the coil (the chronon's tick ring as a phase, its climb n_t on the stack from stack.levels, the bits as beads).
+  The coil sits here because it is the tick scene's second half: the tick's ring of the chosen chronon;
+- the modem, (a) modulation: the coil animation is gone; (b) projection: the day drawn as a wave, longitude 2 pi t/30
+  across, the carriers c2 + c3 + c5 about the class's latitude at scale s = 1/12 (the package has no per-tick
+  latitude, so s is the drawing's), the chart's height phi = phi_of_u(sin lat) from the package; on the sphere the
+  same wave coils round the latitude, the quarter-shifted part lifting it off the sphere;
+- spacetime: the walk, the Weyl walk on the body-centred cube (observer.quantum.walk.weyl_step), twelve steps, again;
+- layer 4, the stages at E16 (observer.spacetime.higher): one stage a tick beside ours, the seventy by shared links,
+  each one's body at rest projected into ours.

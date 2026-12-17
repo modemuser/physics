@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build site/visuals/modem.html: the modem page, the first piece of Visuals, three layers stacked (machine, modem, spacetime).
+"""Build site/visuals/index.html: Visuals, one page in four layers (the machine, the modem, spacetime, the stages).
+
+One clock (Pause, Speed) and one chosen particle drive every panel; no panel has controls, links or a speed of its own
+(18 Dec: "one visuals page that is coherent, that shows you everything"; the scenes once shown in frames are rebuilt
+here as panels: the Coxeter plane and the coil of the tick, the walk of spacetime, the stages).
 
 Every number comes from the package (physics.machine, physics.modem, physics.observer); the page's script only draws.
 The data is written into the page as JSON (<script id='modem-data'>); tools/test_modem_page.py recomputes it.
@@ -40,16 +44,23 @@ from physics.modem.screen import quasicrystal as QC  # noqa: E402
 from physics.modem.stack import frame as FR, levels as LV  # noqa: E402
 from physics.math.e8 import en  # noqa: E402
 from physics.observer import spacetime  # noqa: E402
+from physics.observer.quantum import walk as WK  # noqa: E402
+from physics.observer.spacetime import higher as HI  # noqa: E402
 from site_common import (  # noqa: E402
-    SITE_TITLE, breadcrumb, nav_section_for, section_by_key, site_head_scripts, site_nav, theme_toggle_script,
+    SITE_TITLE, nav_section_for, section_line, site_head_scripts, site_nav, theme_toggle_script,
 )
 from site_words import sw, sw_html  # noqa: E402
 
 SCREEN_RADIUS = 9.0              # the disc of the screen drawn about one holon (the paper's figure's radius)
 PER_TICK = 4                      # samples a tick for drawing the carriers' waves between whole ticks
+WAVE_SCALE = Fraction(1, 12)      # the drawing's scale s in projection (b): radians of latitude per unit of the carriers'
+                                  # wave; the package has no per-tick latitude, so the carriers are drawn about the class's
+WALK_STEPS = 12                   # the walk of spacetime drawn for twelve steps (the old scene's twelve), then again
+WALK_GRID = 32                    # momenta a direction for the walk (twelve steps reach 12 half-units: no wrap at 32)
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
-          "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057"}
+          "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057", "coxeter": "CRY-053", "coil": "CRY-830",
+          "walk": "CRY-636", "stages": "CRY-1609", "stage_proj": "CRY-1518"}
 
 
 def _r(x: float) -> float:
@@ -170,9 +181,51 @@ def _default_root(members: list[int], mach_roots: list[dict]) -> int:
     return calm[0] if calm else next((i for i in members if abs(mach_roots[i]["bits"][0]) < 2), members[0])
 
 
+def _walk() -> dict:
+    """The Weyl walk on the body-centred cube (physics.observer.quantum.walk.weyl_step, the published BCC walk), started
+    at one place with its spin up: the chance at each place after s = 0..WALK_STEPS steps. Places in half units: a step
+    moves by (+-1/2, +-1/2, +-1/2). W(q) = Ez(qz) Ey(qy) Ex(qx), each factor the package's step at one momentum."""
+    n = WALK_GRID
+    q = [4 * math.pi * k / n for k in range(n)]           # exp(i q s/2) has period 4 pi: places are half-integers
+    ex = np.array([WK.weyl_step((v, 0.0, 0.0)) for v in q])
+    ey = np.array([WK.weyl_step((0.0, v, 0.0)) for v in q])
+    ez = np.array([WK.weyl_step((0.0, 0.0, v)) for v in q])
+    W = np.einsum("zab,ybc,xcd->xyzad", ez, ey, ex)
+    psi = np.zeros((n, n, n, 2), dtype=complex)
+    psi[..., 0] = 1.0
+    frames = []
+    for s in range(WALK_STEPS + 1):
+        amp = np.fft.ifftn(psi, axes=(0, 1, 2))
+        prob = (np.abs(amp) ** 2).sum(axis=-1)
+        pts = []
+        for idx in zip(*np.nonzero(prob > 1e-5)):
+            x = [int(i) if i < n // 2 else int(i) - n for i in idx]
+            pts.append(x + [round(float(prob[idx]), 6)])
+        r2 = sum(p[3] * (p[0] ** 2 + p[1] ** 2 + p[2] ** 2) / 4 for p in pts)
+        frames.append({"step": s, "sites": len(pts), "norm": round(float(prob.sum()), 9), "rms": _r(math.sqrt(r2)), "pts": pts})
+        psi = np.einsum("xyzab,xyzb->xyza", W, psi)
+    return {"steps": WALK_STEPS, "frames": frames}
+
+
+def _stages() -> dict:
+    """The stages at E16 (physics.observer.spacetime.higher): eight null links, a stage of our kind any four of them,
+    C(8, 4) = 70; for each, the links it shares with ours, the overlap of the two sets, and its body at rest (the sum of
+    its four links) projected onto ours, read with the package's law <v, v>."""
+    A = HI._ours()
+    out = []
+    for B in __import__("itertools").combinations(range(HI.E16 - counts.RANK), counts.LINKS):
+        c = HI.project_on_links(HI._sum_of(B), A)
+        kind, q = spacetime.link_reading([c[i] for i in A], 12)
+        out.append({"links": list(B), "shared": len(set(A) & set(B)), "overlap": str(HI.set_overlap(B)),
+                    "on_ours": [str(c[i]) for i in A], "reading": kind, "vv": str(q)})
+    return {"n_links": HI.E16 - counts.RANK, "ours": list(A), "count": spacetime.stages_of_our_kind(), "stages": out,
+            "signature": {str(k): list(HI.shared_signature(k)) for k in range(2, counts.LINKS + 1)}}
+
+
 def compute() -> dict:
     roots = [tuple(r) for r in ROOTS]
     rings = _tick_rings()
+    ring_len = {i: len(rg) for rg in rings for i in rg}
     win = QC.window()
     mach_roots = []
     for rt in roots:
@@ -202,7 +255,12 @@ def compute() -> dict:
                 "points": r9(patch["points"]), "edges": patch["edges"], "window": r9(patch["window_vertices"]),
                 "corners": r9(patch["window_corners"]), "five": [idx0[tuple(c)] for c in SC.five_chi()]}
     dia = _diagram()
-    stack_d = {"cox": _coxeter_plane(roots), "marks": dia["marks"], "edges": dia["edges"], "pos": dia["pos"],
+    cox = _coxeter_plane(roots)
+    cx_el = lattice.coxeter_element()
+    a0 = math.atan2(cox[0][1], cox[0][0])
+    j0 = roots.index(tuple(int(x) for x in cx_el @ np.array(roots[0], dtype=np.int64)))
+    turn = round((math.atan2(cox[j0][1], cox[j0][0]) - a0) / (2 * math.pi / tick.DAY)) % tick.DAY
+    stack_d = {"cox": cox, "cox_turn": 1 if turn == 1 else -1, "marks": dia["marks"], "edges": dia["edges"], "pos": dia["pos"],
                "year": counts.YEAR, "day": tick.DAY, "links": counts.LINKS}
     classes = []
     for (E, Q), members in sorted(by_class.items(), key=lambda kv: kv[0][1] - kv[0][0]):
@@ -213,6 +271,15 @@ def compute() -> dict:
         waves = [_carrier_wave(rt, q) for q in (2, 3, 5)]
         mach_roots[i]["coil"] = {"re": [round(sum(wv["re"][k] for wv in waves), 6) for k in range(tick.DAY * PER_TICK + 1)],
                                  "im": [round(sum(wv["im"][k] for wv in waves), 6) for k in range(tick.DAY * PER_TICK + 1)]}
+        # projection (b): the carriers drawn about the class's latitude at scale s; the chart's height is the package's
+        # projection of that latitude, phi = phi_of_u(sin lat); at the poles (|u| = 1) the chart has no height
+        cls_u = P.from_counts(mach_roots[i]["E"], mach_roots[i]["Q"])
+        if abs(cls_u.u) < 1:
+            mach_roots[i]["wave_phi"] = [round(P.phi_of_u(math.sin(cls_u.theta + float(WAVE_SCALE) * v)), 6)
+                                         for v in mach_roots[i]["coil"]["re"]]
+        else:
+            mach_roots[i]["wave_phi"] = None
+        mach_roots[i]["ring_len"] = ring_len[i]
         place, places = [0, 0, 0, 0], [[0, 0, 0, 0]]
         for t in range(counts.YEAR):        # E12's tick: the bit g_t is laid on link L(t)
             place = list(place)
@@ -250,7 +317,7 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "screen": screen_d, "stack": stack_d,
+        "screen": screen_d, "stack": stack_d, "walk": _walk(), "stages": _stages(),
         "machine": {"next": nxt, "day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "per_tick": PER_TICK, "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
                     "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
                                 "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
@@ -263,7 +330,8 @@ def compute() -> dict:
         "classes": classes,
         "modem": {"lit": lit, "dark": dark, "reading_omega": str(RP.reading_shares()[1]), "reading_u": str(u_read),
                   "reading_theta": _r(P.theta_of_u(float(u_read))), "reading_phi": _r(P.phi_of_u(float(u_read))),
-                  "inverse_alpha_reading": float(1 / P.fine_structure(u_read)), "identity_points": ident},
+                  "inverse_alpha_reading": float(1 / P.fine_structure(u_read)), "identity_points": ident,
+                  "wave_scale": float(WAVE_SCALE), "wave_scale_str": str(WAVE_SCALE)},
         "spacetime": {"links": [[_r(v) for v in MM.SCREEN_LINKS[:, j]] for j in range(4)],
                       "gram": [[int(x) for x in row] for row in spacetime.link_gram(12)],
                       "signature": list(spacetime.signature(12)), "ticks": counts.YEAR,
@@ -302,14 +370,15 @@ def _claim(*keys: str) -> str:
     return " ".join(marks)
 
 
-def _crumb() -> str:
-    """Tools › Visuals › The modem: an item page of the Tools section, under the Visuals page (docs/SITE-NAV.md rule 4)."""
-    sec = section_by_key("tools")
-    trail = [(sec[1], "../" + sec[2])]
-    for key, label, href in sec[3]:
-        if key == "visuals":
-            trail.append((label, "../" + href))
-    return breadcrumb(trail, sw("mp.title"))
+def _fig(name: str, title: str, sub: str, alt: str, formula: str, cap: str, claim: str = "") -> str:
+    """A panel of the page: one canvas on the page's one clock and chosen particle, a formula and a caption; no button,
+    input, select or link of its own: its claim mark (a link to the claim) stands just under the panel."""
+    return f"""    <figure class='mp-panel' id='mp-p-{name}'>
+      <h3>{title} <span class='mp-sub'>{sub}</span></h3>
+      <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{alt}'></canvas>
+      <figcaption><p class='mp-formula'>{formula}</p><p>{cap}</p><p class='mp-read' id='mp-read-{name}'></p></figcaption>
+    </figure>
+    <p class='mp-small mp-marks'>{claim}</p>"""
 
 
 PANEL_KEYS = (("modulation", "mod"), ("projection", "proj"), ("stack", "stack"), ("screen", "screen"),
@@ -339,7 +408,7 @@ def _panels(d: dict) -> str:
     caps = {
         "modulation": f"{sw_html('mp.mod_cap', day=m['day'], carriers=_fmt_list([q for q in mo['lit'] if q > 1]))} "
                       f"{sw_html('mp.mod_cap2', lit=_fmt_list(mo['lit']), dark=_fmt_list(mo['dark']), two=2)} {_claim('parts')}",
-        "projection": f"{sw_html('mp.proj_cap')} {sw_html('mp.proj_cap2', u=mo['reading_u'].replace('-', '−'), omega=mo['reading_omega'], inv=inv)} {_claim('projection')}",
+        "projection": f"{sw_html('mp.proj_cap')} {sw_html('mp.proj_wave', lon='2πt/' + str(m['day']), carriers='c₂ + c₃ + c₅', s=mo['wave_scale_str'])} {sw_html('mp.proj_wave2', day=m['day'])} {sw_html('mp.proj_wave3')} {sw_html('mp.proj_cap2', u=mo['reading_u'].replace('-', '−'), omega=mo['reading_omega'], inv=inv)} {_claim('projection')}",
         "stack": f"{sw_html('mp.stack_cap', e8='E8', rings=len(m['coxeter_rings']), day=m['day'])} "
                  f"{sw_html('mp.stack_cap2', e9='E9', year=stk['year'], links=stk['links'])} {_claim('tick12')}",
         "screen": f"{sw_html('mp.screen_cap', radius=int(sc['radius']), count=sc['count'])} "
@@ -349,7 +418,8 @@ def _panels(d: dict) -> str:
     formulas = {
         "modulation": "g<sub>t</sub> = f/30 + Σ<sub>q=2,3,5</sub> Σ<sub>k</sub> A<sub>q,k</sub> cos(2πkt/q + φ<sub>q,k</sub>), "
                       "&nbsp; |P<sub>1</sub>α|² + |P<sub>2</sub>α|² + |P<sub>3</sub>α|² + |P<sub>5</sub>α|² = 2",
-        "projection": "u = ω − α = sin θ = tanh φ, &nbsp; cos θ cosh φ = 1, &nbsp; 1/α<sub>em</sub> = ℶ/(1 − u²)",
+        "projection": "u = ω − α = sin θ = tanh φ, &nbsp; cos θ cosh φ = 1, &nbsp; 1/α<sub>em</sub> = ℶ/(1 − u²); &nbsp; "
+                      "drawn: θ(t) = θ + s (c<sub>2</sub> + c<sub>3</sub> + c<sub>5</sub>)(t), longitude 2πt/30",
         "stack": "s<sub>0</sub>(α, n) = (s<sub>θ</sub>α, n + ⟨α, θ⟩), &nbsp; α + nδ ↦ α, &nbsp; Σ m<sub>i</sub>² = ℶ = 4ℸ",
         "screen": "x ∈ A<sub>4</sub> = E<sub>8</sub> ∩ V<sub>5</sub> ↦ (x<sub>∥</sub> ∈ V<sub>5,1</sub>, x<sub>⊥</sub> ∈ V<sub>5,2</sub>), "
                   "&nbsp; shown ⇔ x<sub>⊥</sub> ∈ W",
@@ -358,9 +428,6 @@ def _panels(d: dict) -> str:
     out = []
     for k, (name, key) in enumerate(PANEL_KEYS):
         extra = ""
-        if name == "modulation":
-            extra = (f"\n      <canvas id='mp-modem' class='mp-canvas mp-coil' role='img' aria-label='{sw_html('mp.coil_alt')}'></canvas>"
-                     f"\n      <p class='mp-small'>{sw_html('mp.coil_cap')}</p>")
         out.append(f"""    <figure class='mp-panel' id='mp-p-{name}'>
       <h3><span class='mp-blk-n'>{'abcde'[k]}</span> {sw_html(f'mp.{key}_name')} <span class='mp-sub'>{sw_html(f'mp.{key}_short', e9='E9')}</span></h3>
       <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{sw_html(f"mp.{key}_alt")}'></canvas>{extra}
@@ -394,7 +461,7 @@ def render(d: dict) -> str:
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>{html.escape(sw('mp.title'))} — {html.escape(SITE_TITLE)}</title>
+<title>{html.escape(sw('vis.title'))} — {html.escape(SITE_TITLE)}</title>
 {site_head_scripts()}
 <link rel='stylesheet' href='../site.css'>
 <style>
@@ -402,11 +469,11 @@ def render(d: dict) -> str:
 </style>
 </head>
 <body>
-{site_nav(active=nav_section_for('visuals/modem.html'), prefix='../')}
+{site_nav(active=nav_section_for('visuals/index.html'), prefix='../')}
+{section_line('tools', 'visuals', prefix='../')}
 <div class='site-wrap mp-wrap'>
-  {_crumb()}
   <header class='hero'>
-    <h1>{sw_html('mp.title')}</h1>
+    <h1>{sw_html('vis.title')}</h1>
     <p class='lead'>{sw_html('mp.lead')}</p>
   </header>
 
@@ -431,6 +498,12 @@ def render(d: dict) -> str:
        β<sub>t</sub> = w<sup>−t</sup>θ.</span> {sw_html('mp.beta_ring', n=m['beta_ring'])}</p>
     <p>{sw_html('mp.console_p', n_roots=len(m['roots']))}</p>
     <canvas id='mp-machine' class='mp-canvas mp-console'></canvas>
+{_fig('coxeter', sw_html('mp.cox_name'), sw_html('mp.cox_short'), sw_html('mp.cox_alt'),
+      "c<sup>30</sup> = w<sup>30</sup> = 1, &nbsp; c ≠ w, &nbsp; lcm(2, 3, 5) = 30",
+      sw_html('mp.cox_cap', e8='E8', n_roots=len(m['roots']), n_cox=len(m['coxeter_rings']), day=m['day']) + ' ' + sw_html('mp.cox_cap2', day=m['day'], n_rings=len(m['rings'])) + ' ' + sw_html('mp.cox_cap3', day=m['day']), _claim('coxeter'))}
+{_fig('coil', sw_html('mp.coil_name'), sw_html('mp.coil_short'), sw_html('mp.coil_alt'),
+      "w<sup>t</sup>α: &nbsp; e<sup>2πi t/L</sup>, &nbsp; L | 30; &nbsp; n<sub>t+1</sub> = n<sub>t</sub> − g<sub>t</sub>, &nbsp; n<sub>t+30</sub> = n<sub>t</sub> − f",
+      sw_html('mp.coil_cap', day=m['day']) + ' ' + sw_html('mp.coil_cap2') + ' ' + sw_html('mp.coil_cap3'), _claim('coil'))}
     <p>{sw_html('mp.machine_p3')}
        {sw_html('mp.machine_p4', n_classes=len(d['classes']))}
        {_claim('classes')}</p>
@@ -443,7 +516,6 @@ def render(d: dict) -> str:
     <p class='mp-formula'>g<sub>t</sub> = f/30 + c<sub>2</sub>(t) + c<sub>3</sub>(t) + c<sub>5</sub>(t)
        &nbsp;→&nbsp; u = ω − α = sin θ = tanh φ &nbsp; {_claim('projection')}</p>
 {_chain()}
-    <p class='mp-read' id='mp-read-modem'></p>
 {_panels(d)}
   </section>
 
@@ -455,6 +527,19 @@ def render(d: dict) -> str:
     <p class='mp-read' id='mp-read-st'></p>
     <canvas id='mp-st' class='mp-canvas mp-tall'></canvas>
     <p>{sw_html('mp.st_p3')}</p>
+{_fig('walk', sw_html('mp.walk_name'), sw_html('mp.walk_short'), sw_html('mp.walk_alt'),
+      "W(q) = e<sup>i q<sub>z</sub>σ<sub>z</sub>/2</sup> e<sup>i q<sub>y</sub>σ<sub>y</sub>/2</sup> e<sup>i q<sub>x</sub>σ<sub>x</sub>/2</sup>, &nbsp; "
+      "cos E = c<sub>x</sub>c<sub>y</sub>c<sub>z</sub> − s<sub>x</sub>s<sub>y</sub>s<sub>z</sub>",
+      sw_html('mp.walk_cap') + ' ' + sw_html('mp.walk_cap2', steps=d['walk']['steps']), _claim('walk'))}
+  </section>
+
+  <section class='mp-layer' id='layer-stages'>
+    <h2>4 · {sw_html('mp.stages_h')} <span class='mp-where'>E16</span></h2>
+    <p>{sw_html('mp.stages_p1', e16='E16', k=d['stages']['n_links'], n=d['stages']['count'], four=4)} {_claim('stages')}</p>
+{_fig('stages', sw_html('mp.stages_name'), sw_html('mp.stages_short', n=d['stages']['count']), sw_html('mp.stages_alt'),
+      "⟨n<sub>i</sub>, n<sub>j</sub>⟩ = −1 (i ≠ j); &nbsp; T<sub>B</sub> = Σ<sub>j∈B</sub> n<sub>j</sub> ↦ P<sub>A</sub>T<sub>B</sub>, &nbsp; "
+      "m² = −⟨v, v⟩",
+      sw_html('mp.stages_cap', n=d['stages']['count']) + ' ' + sw_html('mp.stages_cap2'), _claim('stage_proj'))}
   </section>
 </div>
 <script id='modem-data' type='application/json'>{data_json}</script>
@@ -471,7 +556,7 @@ def render(d: dict) -> str:
 def build(site_dir: str) -> str:
     out_dir = os.path.join(site_dir, "visuals")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "modem.html")
+    path = os.path.join(out_dir, "index.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(render(compute()))
     return path

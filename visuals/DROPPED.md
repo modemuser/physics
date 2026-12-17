@@ -12,3 +12,26 @@ Read before bringing an old piece back. Each was in the old slideshow (16 Dec, g
 | Four waves (four-waves) | The same four-wave synthesis as the modem's counted side, which the modem page carries. |
 | The quantum walk with the row of seven (quantum-walk) | Not in the old slideshow; its row of seven is the broken one. The walks stay in the space-time piece. |
 | The hop on the screen (engine) | "One page needs a local server. So yeah, meh." Without the server only two of its fourteen scenes ran; not worth keeping. |
+
+## 18 Dec: one page, no frames
+
+Tom, 18 Dec: "remove the iframe thingies and have one visuals page that is coherent, that shows you everything";
+"don't just blindly import all the iframe thingies. Because there are links in there and buttons and its own speed
+thing". Visuals is now one page (visuals/modem/build.py, run by tools/build_visuals.py). The scene folders
+(visuals/scenes/) and their library (visuals/lib/) are removed; none of the page's panels reads their data, which was
+frozen JSON. What was kept is rebuilt as a panel on the page's one clock and chosen particle, its numbers from the package:
+
+| Piece (old scene) | What became of it |
+|---|---|
+| The tick (tick): the Coxeter plane | Rebuilt: the panel "The Coxeter plane" right after the console, with the rings of 2, 3 and 5 turning at once. |
+| The tick (tick): the coil and the 30 bits | Rebuilt: the panel "The coil" after it (the chronon's ring as a phase, its climb up the stack, the day's bits as beads). The table of numbers, the filter pills and the buttons are dropped. |
+| Spacetime (space-time): the walks | Rebuilt: the panel "The walk" in the spacetime layer, the Weyl walk on the body-centred cube from physics.observer.quantum.walk. The V* and Dirac walks, the cube and storeys tabs and the split buttons are dropped. |
+| Stages (stages) | Rebuilt: the layer "The stages", from physics.observer.spacetime.higher. The pick A / pick B buttons are dropped: the clock shows one stage a tick. |
+| The sixteen (sixteen) | Dropped: "not super useful" (Tom, 18 Dec). |
+| The nuclear chart (nuclear-chart) | Dropped: "not super useful" (Tom, 18 Dec). The chart against IAEA lives on Status, status/iaea.html. |
+| The elements (elements) | Dropped: "not super useful" (Tom, 18 Dec). The elements against NIST live on Status, status/nist.html. |
+| The modem's own page (visuals/modem.html) | It is the page: site/visuals/index.html. |
+| The frames (iframes) of the old index | Dropped: no frame anywhere under site/visuals. |
+
+No old address is redirected: rule 11 (no redirects while we build; only addresses given in correspondence stay alive),
+and no visuals address was ever published (none is in registry/urls.json).

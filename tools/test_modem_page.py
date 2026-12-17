@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the modem page (site/visuals/modem.html, built by visuals/modem/build.py). Tests first: run red first.
+"""Tests for the modem's layers of Visuals (site/visuals/index.html, built by visuals/modem/build.py; one page since 18 Dec,
+its new panels tested in tools/test_visuals.py). Tests first: run red first.
 
 Every number the page shows is the package's, recomputed here:
   (a) the machine: 240 roots, w^30 = 1, the tick's rings (their lengths), E8's own Coxeter element's eight rings of
@@ -15,7 +16,7 @@ Every number the page shows is the package's, recomputed here:
       exactly at every tick; the three pointers stand at their start together only at t = 0 mod 30;
   (g) today's words: the page passes check_forbidden's tokens and the retired names of test_layout_names, carries no
       old-map record id, and every claims/ link names a record of registry/results/;
-  (e) the page: three layers in the order machine, modem, spacetime; at most 4 buttons or inputs a layer;
+  (e) the page: four layers in the order machine, modem, spacetime, stages; at most 4 buttons or inputs a layer;
       no external URL in a script or stylesheet (the site's own analytics snippet excepted, as everywhere);
   (m) the modem whole (Tom, 17 Dec: "The modem is complex ... the crown jewel"): five linked panels in the layer of
       the modem, modulation, projection, the stack, the screen and demodulation, each a canvas with its caption, joined
@@ -73,7 +74,7 @@ TOL = 1e-9
 def _build(site_dir: str) -> tuple[str, dict]:
     from visuals.modem import build as mb
     mb.main(["--site", site_dir])
-    page = open(os.path.join(site_dir, "visuals", "modem.html"), encoding="utf-8").read()
+    page = open(os.path.join(site_dir, "visuals", "index.html"), encoding="utf-8").read()
     m = re.search(r"<script id='modem-data' type='application/json'>(.*?)</script>", page, re.S)
     assert m, "the page carries its data as <script id='modem-data' type='application/json'>"
     return page, json.loads(m.group(1))
@@ -204,7 +205,7 @@ def check_route(d: dict, page: str) -> None:
     assert len(re.findall(r"<button\b", wrap)) == 1 and "id='mp-play'" in wrap, "one play/pause for the page"
     assert len(re.findall(r"<input\b", wrap)) == 1 and len(re.findall(r"<select\b", wrap)) == 1
     assert "mp-stage" not in page and "st.yt" not in js and "st.pick" not in js and ".mp-play" not in js
-    for fn in ("drawRings", "drawModem", "drawSt"):
+    for fn in ("drawRings", "drawProjection", "drawSt"):
         body = js.split(f"function {fn}()", 1)[1].split("\n  function ", 1)[0]
         assert "st.root" in body or "rootView()" in body, fn
         assert "st.t" in body or "st.T" in body or "tickNow()" in body, fn
@@ -335,7 +336,7 @@ def check_spacetime(d: dict) -> None:
 
 def check_page(page: str) -> None:
     ids = [m.group(1) for m in re.finditer(r"<section[^>]*id='(layer-[a-z]+)'", page)]
-    assert ids == ["layer-machine", "layer-modem", "layer-spacetime"], ids
+    assert ids == ["layer-machine", "layer-modem", "layer-spacetime", "layer-stages"], ids
     for lid in ids:
         body = re.search(rf"<section[^>]*id='{lid}'.*?</section>", page, re.S).group(0)
         n = len(re.findall(r"<(?:button|input|select)\b", body))
@@ -518,7 +519,7 @@ def check_screen_moved() -> None:
     src = open(os.path.join(ROOT, "tools", "build_status.py"), encoding="utf-8").read()
     assert "screen.svg" not in src and "screen-figure" not in src, "the named laws still carry the screen"
     shots = open(os.path.join(ROOT, "tools", "site_shots.py"), encoding="utf-8").read()
-    assert "laws-screen" not in shots and "visuals/modem.html#mp-p-screen" in shots
+    assert "laws-screen" not in shots and "visuals/index.html#mp-p-screen" in shots
 
 
 def check_ink(tmp: str) -> str:
@@ -536,11 +537,11 @@ def check_ink(tmp: str) -> str:
         cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-reduced-motion", "value": "reduce"}]})
         for w, h, mob in ((1280, 900, False), (390, 844, True)):
             cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": mob})
-            cdp.call("Page.navigate", {"url": f"{base}/visuals/modem.html"})
+            cdp.call("Page.navigate", {"url": f"{base}/visuals/index.html"})
             _wait_ready(cdp, settle=0.3)
             time.sleep(1.0)
             got = {c[0]: c for c in (_eval(cdp, ink_js) or [])}
-            for name in PANELS:
+            for name in PANELS + ("coxeter", "coil", "walk", "stages"):
                 assert f"mp-c-{name}" in got, (w, name, sorted(got))
             for cid, ink, cw, ch in got.values():
                 assert cw > 0 and ch > 0 and ink >= 0.005, f"{w}px: canvas {cid} blank under reduced motion ({ink:.4f})"

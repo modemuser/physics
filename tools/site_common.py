@@ -1680,10 +1680,10 @@ SITE_SECTIONS = (
         ("progress", sw("nav.progress"), "progress.html"),
     )),
     ("tools", sw("nav.tools"), "sheets/index.html", (
+        ("visuals", sw("nav.visuals"), "visuals/index.html"),      # first in the submenu (Tom, 18 Dec)
         ("tables", sw("nav.tables"), "sheets/index.html"),
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
-        ("visuals", sw("nav.visuals"), "visuals/index.html"),
     )),
     ("status", sw("nav.status"), "status/index.html", (
         ("status-index", "Overview", "status/index.html"),

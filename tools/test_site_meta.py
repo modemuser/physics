@@ -38,7 +38,7 @@ from site_common import SITE_BASE_URL  # noqa: E402
 SITE = os.environ.get("SITE_DIR", os.path.join(ROOT, "site"))
 BROWSER = "--no-browser" not in sys.argv
 REDIRECT_RE = re.compile(r"http-equiv=['\"]refresh['\"]", re.I)
-EMBEDDED_RE = re.compile(r"^visuals/[^/]+/")   # Visuals' pieces: frames of visuals/index.html, not pages one browses to
+EMBEDDED_RE = re.compile(r"^visuals/[^/]+/")   # nothing below visuals/ is a page of its own (Visuals is one page, 18 Dec)
 FOCUSABLE_RE = re.compile(
     r"<(a\b[^>]*\bhref=|button\b|input\b(?![^>]*type=['\"]hidden)|select\b|textarea\b|summary\b|[a-z]+\b[^>]*\btabindex=['\"]?0)",
     re.I)
@@ -327,20 +327,18 @@ def test_the_feed_lists_the_latest_results_with_their_marks() -> None:
 
 
 def test_focus_and_less_motion_in_every_stylesheet() -> None:
-    for rel in ("site.css", "claims/claims.css", "visuals/lib/deck.css"):
+    for rel in ("site.css", "claims/claims.css"):
         css = open(os.path.join(SITE, rel), encoding="utf-8").read()
         assert ":focus-visible" in css, rel
         assert "@media (prefers-reduced-motion: reduce)" in css, rel
         assert ".skip-link" in css, rel
     for rel, text in pages():
-        if "site.css" in _head(text) or "claims.css" in _head(text) or "deck.css" in _head(text):
+        if "site.css" in _head(text) or "claims.css" in _head(text):
             continue
         assert "prefers-reduced-motion" in text and ".skip-link" in text, f"{rel}: no accessibility rules reach it"
 
 
-CANVAS_PAGES = ("hypercube/index.html", "visuals/modem.html", "proofs.html", "visuals/tick/scene.html",
-                "visuals/space-time/scene.html", "visuals/stages/scene.html", "visuals/sixteen/scene.html",
-                "visuals/nuclear-chart/scene.html", "visuals/elements/scene.html")
+CANVAS_PAGES = ("hypercube/index.html", "visuals/index.html", "proofs.html")
 _CANVAS_HASH = ("(function(){return Array.from(document.querySelectorAll('canvas')).map(function(c){"
                 "try{return c.toDataURL().length+':'+c.toDataURL().slice(-200);}catch(e){return 'x';}}).join('|');})()")
 

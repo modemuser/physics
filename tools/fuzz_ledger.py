@@ -20,6 +20,7 @@ import ast
 from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import contextlib
+import hashlib
 import importlib
 import importlib.machinery
 import importlib.util
@@ -47,7 +48,15 @@ FUZZABLE_KINDS: tuple[str, ...] = ("put in", "interpretation", "ansatz", "numeri
 EXCLUDED_SELF_TESTS: set[str] = {
     "physics.tests.test_ledger_fuzz",
     "physics.tests.test_ledger_fuzz_pins",
+    "physics.tests.test_se_read_graph",
+    "physics.tests.test_se_mutation",
+    "physics.tests.test_se_coupling",
+    "physics.tests.test_se_dsm",
+    "physics.tests.test_se_impact",
+    "physics.tests.test_se_temporal",
+    "physics.tests.test_se_covering_array",
 }
+CELL_SCHEMA_VERSION = 1
 BASELINE_TIMEOUT_EXCLUDES: set[str] = {
     "physics.tests.observer.atoms.test_nist_pins",
     "physics.tests.observer.atoms.test_many_electron",
@@ -468,6 +477,8 @@ def parse_marks(stdout: str) -> dict[str, str]:
 
 
 def _module_file(mod_name: str) -> Path:
+    if mod_name == "physics":
+        return PKG_DIR / "__init__.py"
     parts = mod_name.split(".")[1:]
     cand = PKG_DIR.joinpath(*parts[:-1], parts[-1] + ".py")
     if cand.is_file():
@@ -642,6 +653,168 @@ def _build_refined_import_graph(tt: Any) -> dict[str, list[str]]:
     return {m: sorted(srcs) for m, srcs in sorted(importers.items()) if srcs}
 
 
+# --------------------------------------------------------------------------- incremental hashing & read-graph pruning
+
+def parse_setting_blocks(config_src: str) -> tuple[str, dict[str, str]]:
+    """Split config.py into (scaffold_without_Setting_calls, {setting_name: source_slice})."""
+    try:
+        tree = ast.parse(config_src)
+    except SyntaxError:
+        return config_src, {}
+    lines = config_src.splitlines(keepends=True)
+    spans: list[tuple[int, int, str, str]] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Setting":
+            name_val: str | None = None
+            for kw in node.keywords:
+                if kw.arg == "name" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+                    name_val = kw.value.value
+                    break
+            if name_val is None and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                name_val = node.args[0].value
+            if name_val is not None and node.lineno and node.end_lineno:
+                block = "".join(lines[node.lineno - 1:node.end_lineno])
+                spans.append((node.lineno, node.end_lineno, name_val, block))
+    spans.sort()
+    out_parts: list[str] = []
+    blocks: dict[str, str] = {}
+    cursor = 1
+    for start, end, sname, block in spans:
+        if start < cursor:
+            continue
+        out_parts.extend(lines[cursor - 1:start - 1])
+        out_parts.append(f"<SETTING:{sname}>\n")
+        blocks[sname] = block
+        cursor = end + 1
+    out_parts.extend(lines[cursor - 1:])
+    return "".join(out_parts), blocks
+
+
+def refined_forward_graph(tt: Any | None = None) -> dict[str, list[str]]:
+    """Build forward import graph (module -> direct physics.* deps) using top-level library + all test imports."""
+    tt_mod = tt if tt is not None else _load_touched_tests()
+    rev = _build_refined_import_graph(tt_mod)
+    fwd: dict[str, set[str]] = defaultdict(set)
+    for dep, imps in rev.items():
+        for imp in imps:
+            fwd[imp].add(dep)
+    return {m: sorted(deps) for m, deps in sorted(fwd.items())}
+
+
+def compute_module_closure(mod_name: str, fwd_graph: dict[str, list[str]]) -> list[str]:
+    """Return sorted transitive closure of physics.* modules imported by mod_name (excluding physics.config)."""
+    seen: set[str] = set()
+    q = deque([mod_name])
+    while q:
+        cur = q.popleft()
+        if cur in seen or cur == "physics.config":
+            continue
+        seen.add(cur)
+        for nxt in fwd_graph.get(cur, ()):
+            if nxt not in seen and nxt != "physics.config":
+                q.append(nxt)
+        parent = cur.rsplit(".", 1)[0] if "." in cur else ""
+        while parent:
+            if parent not in seen and parent != "physics.config":
+                q.append(parent)
+            if "." not in parent:
+                break
+            parent = parent.rsplit(".", 1)[0]
+    seen.discard("physics.config")
+    return sorted(seen)
+
+
+def _disk_module_bytes(mod_name: str) -> bytes:
+    try:
+        return _module_file(mod_name).read_bytes()
+    except FileNotFoundError:
+        return b""
+
+
+def module_hash(
+    test_module: str,
+    fwd_graph: dict[str, list[str]],
+    read_settings: set[str] | frozenset[str],
+    file_bytes_fn: Any,
+    config_parsed: tuple[str, dict[str, str]],
+    extra_tag: str = "",
+) -> str:
+    """SHA-256 over schema + Python version + transitive module sources + relevant Setting blocks."""
+    h = hashlib.sha256()
+    h.update(f"v{CELL_SCHEMA_VERSION}:py{sys.version_info.major}.{sys.version_info.minor}\0".encode("utf-8"))
+    if extra_tag:
+        h.update(extra_tag.encode("utf-8"))
+        h.update(b"\0")
+    for mod in compute_module_closure(test_module, fwd_graph):
+        data = file_bytes_fn(mod)
+        if not data:
+            continue
+        h.update(mod.encode("utf-8"))
+        h.update(b"\0")
+        h.update(data)
+        h.update(b"\0")
+    scaffold, blocks = config_parsed
+    h.update(scaffold.encode("utf-8"))
+    h.update(b"\0")
+    keys = sorted(blocks) if "*" in read_settings else sorted(s for s in read_settings if s in blocks)
+    for k in keys:
+        h.update(k.encode("utf-8"))
+        h.update(b"=")
+        h.update(blocks[k].encode("utf-8"))
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def cell_hash(
+    setting: str,
+    alt_str: str,
+    test_module: str,
+    fwd_graph: dict[str, list[str]],
+    read_settings: set[str] | frozenset[str],
+    file_bytes_fn: Any,
+    config_parsed: tuple[str, dict[str, str]],
+) -> str:
+    """SHA-256 for one (setting, alt_str, test_module) fuzz cell."""
+    rel_settings = set(read_settings) | {setting}
+    return module_hash(
+        test_module,
+        fwd_graph,
+        rel_settings,
+        file_bytes_fn,
+        config_parsed,
+        extra_tag=f"{setting}={alt_str}",
+    )
+
+
+def modules_for_setting_with_read_graph(
+    setting: str,
+    union_mods: list[str],
+    read_graph: dict[str, Any],
+) -> list[str]:
+    """Prune union_mods to modules that traced-read setting, are bulk-scan/cache meta-tests, or are untraced."""
+    traced = set(read_graph.get("setting_to_test_modules", {}).get(setting, ()))
+    bulk = set(read_graph.get("bulk_scan_modules", ())) | {"physics.tests.test_cache"}
+    reachable = set(read_graph.get("reachable_modules", ()))
+    return sorted(m for m in union_mods if (m in traced or m in bulk or m not in reachable))
+
+
+def partition_cells_by_hash(
+    specs: list[tuple[str, str, str, str]],
+    prev_cells: dict[str, dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], list[tuple[str, str, str, str]]]:
+    """Split (setting, alt_str, mod, hash) list into (reused_map, missing_list)."""
+    reused: dict[str, dict[str, Any]] = {}
+    missing: list[tuple[str, str, str, str]] = []
+    for s, alt_str, mod, ch in specs:
+        key = f"{s}|{alt_str}|{mod}"
+        prev = prev_cells.get(key)
+        if prev is not None and prev.get("hash") == ch:
+            reused[key] = prev
+        else:
+            missing.append((s, alt_str, mod, ch))
+    return reused, missing
+
+
 def compute_static_reach() -> tuple[dict[str, dict[str, Any]], list[str], list[str]]:
     """Return (reach_by_setting, all_modules, excluded_modules) without importing any test modules."""
     if str(SRC_PYTHON) not in sys.path:
@@ -798,6 +971,7 @@ def _compare_module(base_mod: dict[str, Any], alt_mod: dict[str, Any],
     if "<module>" in am and am["<module>"] in ("FAIL", "TIMEOUT") and "<module>" not in bm:
         red.append(f"{mod_name}::<module> ({am['<module>']})")
     else:
+        rc_nonzero = int(alt_mod.get("rc", 0) or 0) != 0
         for test in sorted(set(bm) | set(am)):
             b, a = bm.get(test), am.get(test)
             if a == b:
@@ -806,6 +980,8 @@ def _compare_module(base_mod: dict[str, Any], alt_mod: dict[str, Any],
                 reached.append(f"{mod_name}::{test}")
             elif a in ("FAIL", "TIMEOUT"):
                 red.append(f"{mod_name}::{test} ({b} -> {a})")
+            elif a is None and rc_nonzero and b in ("ok", "xfail"):
+                red.append(f"{mod_name}::{test} ({b} -> CRASH/None)")
             else:
                 other_marks.append(f"{mod_name}::{test} ({b} -> {a})")
 
@@ -1304,6 +1480,86 @@ def analyze_and_write_reports(data: dict[str, Any], md_path: Path, rel_path: Pat
     }
 
 
+def _git_snapshot(rev: str) -> tuple[dict[str, list[str]], Any, tuple[str, dict[str, str]]]:
+    """Load forward import graph, module-bytes reader, and parsed config.py at git revision `rev`."""
+    tt = _load_touched_tests()
+    listed = subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", rev, "src/python/physics"],
+        text=True,
+        encoding="utf-8",
+    ).splitlines()
+    py_paths = [p for p in listed if p.endswith(".py") and "__pycache__" not in p]
+    # Batch read all blobs via git cat-file --batch
+    spec_input = "".join(f"{rev}:{p}\n" for p in py_paths).encode("utf-8")
+    proc = subprocess.run(
+        ["git", "-C", str(ROOT), "cat-file", "--batch"],
+        input=spec_input,
+        capture_output=True,
+        check=True,
+    )
+    raw = proc.stdout
+    blobs: dict[str, bytes] = {}
+    pos = 0
+    for p in py_paths:
+        nl = raw.find(b"\n", pos)
+        header = raw[pos:nl].decode("utf-8", errors="replace")
+        pos = nl + 1
+        parts = header.split()
+        if len(parts) >= 3 and parts[1] == "blob":
+            size = int(parts[2])
+            blobs[p] = raw[pos:pos + size]
+            pos += size + 1  # trailing newline
+        else:
+            blobs[p] = b""
+
+    mod_to_bytes: dict[str, bytes] = {}
+    is_pkg: set[str] = set()
+    for p in py_paths:
+        rel = Path(p[len("src/python/physics/"):])
+        mod = tt._path_to_module(rel)
+        mod_to_bytes[mod] = blobs[p]
+        if rel.name == "__init__.py":
+            is_pkg.add(mod)
+
+    all_modules = set(mod_to_bytes)
+    fwd: dict[str, list[str]] = {}
+    for mod, b in mod_to_bytes.items():
+        pkg_name = mod if mod in is_pkg else mod.rsplit(".", 1)[0]
+        try:
+            tree = ast.parse(b.decode("utf-8", errors="ignore"))
+        except SyntaxError:
+            fwd[mod] = []
+            continue
+        deps: set[str] = set()
+        for node in _iter_module_import_nodes(tree, include_nested=tt._is_test_module(mod)):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    cur = alias.name
+                    while cur:
+                        if cur in all_modules:
+                            deps.add(cur)
+                        if "." not in cur:
+                            break
+                        cur = cur.rsplit(".", 1)[0]
+            elif isinstance(node, ast.ImportFrom):
+                mod_name = tt._resolve_relative(pkg_name, node.level, node.module) if node.level > 0 else (node.module or "")
+                if not mod_name:
+                    continue
+                if mod_name in all_modules:
+                    deps.add(mod_name)
+                for alias in node.names:
+                    if alias.name == "*":
+                        continue
+                    cand = f"{mod_name}.{alias.name}"
+                    if cand in all_modules:
+                        deps.add(cand)
+        deps.discard(mod)
+        fwd[mod] = sorted(deps)
+
+    cfg_text = mod_to_bytes.get("physics.config", b"").decode("utf-8", errors="replace")
+    return fwd, (lambda m: mod_to_bytes.get(m, b"")), parse_setting_blocks(cfg_text)
+
+
 # --------------------------------------------------------------------------- orchestrator
 
 def main(argv: list[str] | None = None) -> int:
@@ -1319,6 +1575,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-pairs", type=int, default=80, help="Maximum overlapping pairs to test (default 80).")
     ap.add_argument("--probe-hidden", action="store_true", help="Probe fast (<=1.5s) out-of-union modules for 10 core settings.")
     ap.add_argument("--analyze-only", action="store_true", help="Recompute reports from existing JSON.")
+    ap.add_argument("--incremental", action="store_true", help="Key each cell by content hash and skip unchanged cells.")
+    ap.add_argument("--read-graph", type=Path, help="Optional read_graph.json to prune non-reading test modules.")
+    ap.add_argument("--prev-json", type=Path, help="Optional prior ledger_fuzz.json to seed incremental cells.")
+    ap.add_argument("--prev-rev", help="Git revision of --prev-json for computing prior cell hashes.")
     args = ap.parse_args(argv)
 
     if args.worker:
@@ -1336,6 +1596,9 @@ def main(argv: list[str] | None = None) -> int:
 
     t_start = time.perf_counter()
     reach, all_mods, excluded = compute_static_reach()
+    read_graph_data: dict[str, Any] | None = None
+    if args.read_graph is not None:
+        read_graph_data = json.loads(args.read_graph.read_text(encoding="utf-8"))
 
     # Load or initialize resumable state
     if args.out.is_file():
@@ -1346,6 +1609,8 @@ def main(argv: list[str] | None = None) -> int:
             "excluded_modules": excluded,
             "settings": [],
             "baseline": {},
+            "baseline_hashes": {},
+            "cells": {},
             "singles": [],
             "pairs": [],
         }
@@ -1367,10 +1632,81 @@ def main(argv: list[str] | None = None) -> int:
     data["static_graph_mode"] = "refined_top_level_library_all_test_ast"
     data["settings"] = settings_meta
 
+    # Incremental setup (hashes + optional seed from --prev-json)
+    fwd_graph: dict[str, list[str]] = {}
+    cfg_parsed: tuple[str, dict[str, str]] = ("", {})
+    bulk_mods: set[str] = set()
+    rg_mod_settings: dict[str, set[str]] = {}
+    if args.incremental:
+        fwd_graph = refined_forward_graph()
+        cfg_parsed = parse_setting_blocks((PKG_DIR / "config.py").read_text(encoding="utf-8"))
+        if read_graph_data is not None:
+            bulk_mods = set(read_graph_data.get("bulk_scan_modules", ())) | {"physics.tests.test_cache"}
+            rg_mod_settings = {m: set(ss) for m, ss in read_graph_data.get("test_module_to_settings", {}).items()}
+        if args.prev_json is not None and args.prev_json.is_file() and not data.get("cells"):
+            prev_data = json.loads(args.prev_json.read_text(encoding="utf-8"))
+            if args.prev_rev:
+                p_fwd, p_bytes, p_cfg = _git_snapshot(args.prev_rev)
+            else:
+                p_fwd, p_bytes, p_cfg = fwd_graph, _disk_module_bytes, cfg_parsed
+
+            def _prev_reads(m: str) -> set[str]:
+                return {"*"} if (read_graph_data is None or m in bulk_mods or m not in rg_mod_settings) else rg_mod_settings[m]
+
+            # Seed baseline hashes from prev_data
+            prev_bh = prev_data.get("baseline_hashes", {})
+            for m, bres in prev_data.get("baseline", {}).items():
+                if m not in data.get("baseline", {}):
+                    data.setdefault("baseline", {})[m] = bres
+                mh = prev_bh.get(m) or module_hash(m, p_fwd, _prev_reads(m), p_bytes, p_cfg)
+                data.setdefault("baseline_hashes", {})[m] = mh
+
+            # Seed cells from prev_data["cells"] or reconstruct from prev_data["singles"]
+            if prev_data.get("cells"):
+                data.setdefault("cells", {}).update(prev_data["cells"])
+            else:
+                cells_seed: dict[str, Any] = {}
+                for row in prev_data.get("singles", []):
+                    sn = row["setting"]
+                    alt_s = row["alt_str"]
+                    red_by_m: dict[str, list[str]] = defaultdict(list)
+                    rch_by_m: dict[str, list[str]] = defaultdict(list)
+                    oth_by_m: dict[str, list[str]] = defaultdict(list)
+                    del_by_m: dict[str, dict[str, float]] = defaultdict(dict)
+                    for item in row.get("red", []):
+                        red_by_m[item.split("::")[0]].append(item)
+                    for item in row.get("reached", []):
+                        rch_by_m[item.split("::")[0]].append(item)
+                    for item in row.get("other_marks", []):
+                        oth_by_m[item.split("::")[0]].append(item)
+                    for k, dv in row.get("deltas", {}).items():
+                        del_by_m[k.split("::")[0]][k] = dv
+                    for m, pm in row.get("per_module", {}).items():
+                        ch = cell_hash(sn, alt_s, m, p_fwd, _prev_reads(m), p_bytes, p_cfg)
+                        cells_seed[f"{sn}|{alt_s}|{m}"] = {
+                            "hash": ch,
+                            "elapsed": pm.get("elapsed", 0.0),
+                            "red": sorted(red_by_m.get(m, ())),
+                            "reached": sorted(rch_by_m.get(m, ())),
+                            "other_marks": sorted(oth_by_m.get(m, ())),
+                            "deltas": del_by_m.get(m, {}),
+                        }
+                data["cells"] = cells_seed
+
+    def _cur_reads(m: str) -> set[str]:
+        if read_graph_data is None or m in bulk_mods or m not in rg_mod_settings:
+            return {"*"}
+        return rg_mod_settings[m]
+
     # 1. Baseline
     baseline: dict[str, Any] = data.get("baseline", {})
-    all_mods_set = set(all_mods)
-    missing_base = [m for m in all_mods if m not in baseline]
+    baseline_hashes: dict[str, str] = data.setdefault("baseline_hashes", {})
+    if args.incremental:
+        cur_mod_hashes = {m: module_hash(m, fwd_graph, _cur_reads(m), _disk_module_bytes, cfg_parsed) for m in all_mods}
+        missing_base = [m for m in all_mods if m not in baseline or baseline_hashes.get(m) != cur_mod_hashes[m]]
+    else:
+        cur_mod_hashes = {}
+        missing_base = [m for m in all_mods if m not in baseline]
     if missing_base:
         print(f"Running baseline on {len(missing_base)} modules with {args.workers} workers...", flush=True)
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -1380,6 +1716,8 @@ def main(argv: list[str] | None = None) -> int:
                 res = fut.result()
                 m = res["module"]
                 baseline[m] = res
+                if args.incremental:
+                    baseline_hashes[m] = cur_mod_hashes[m]
                 done += 1
                 if res.get("rc", 0) != 0 or done % 40 == 0 or done == len(missing_base):
                     n_fail = sum(1 for v in res.get("marks", {}).values() if v in ("FAIL", "TIMEOUT"))
@@ -1393,81 +1731,178 @@ def main(argv: list[str] | None = None) -> int:
     only_filter = {x.strip() for x in args.only.split(",")} if args.only else None
 
     target_pairs: list[tuple[Any, Any]] = []
+    pair_mods: dict[tuple[str, str], list[str]] = {}
     est_cpu = 0.0
     est_jobs = 0
+    static_jobs_total = 0
     for s in config.DEFAULTS.values():
         if s.kind not in FUZZABLE_KINDS:
             continue
         if only_filter and s.name not in only_filter:
             continue
-        mods = reach[s.name]["union"]
+        union_mods = reach[s.name]["union"]
+        mods = modules_for_setting_with_read_graph(s.name, union_mods, read_graph_data) if read_graph_data is not None else union_mods
         per_alt_cpu = sum(mod_times.get(m, 1.0) for m in mods)
         for alt in s.alternatives:
+            alt_str = config.format_setting_value(alt)
             target_pairs.append((s, alt))
+            pair_mods[(s.name, alt_str)] = mods
             est_cpu += per_alt_cpu
             est_jobs += len(mods)
+            static_jobs_total += len(union_mods)
 
     est_wall = est_cpu / max(1, args.workers)
     print(
         f"Cost estimate: {len({s.name for s, _ in target_pairs})} settings, {len(target_pairs)} (setting, alt) pairs, "
-        f"{est_jobs} jobs, ~{est_cpu:.0f} CPU-s (~{est_wall / 60:.1f} min wall at {args.workers} workers); "
+        f"{est_jobs} jobs (static union {static_jobs_total}), ~{est_cpu:.0f} CPU-s (~{est_wall / 60:.1f} min wall at {args.workers} workers); "
         f"baseline modules={len(baseline)}, baseline_fail_modules={len(base_fails)} {base_fails[:5]}",
         flush=True,
     )
     if args.baseline_only:
         return 0
 
-    # 2. Single-setting sweep (resumable)
-    done_keys = {(r["setting"], r["alt_str"]) for r in data.get("singles", [])}
-    singles: list[dict[str, Any]] = data.get("singles", [])
-    total = len(target_pairs)
-    for idx, (s, alt) in enumerate(target_pairs, 1):
-        alt_str = config.format_setting_value(alt)
-        if (s.name, alt_str) in done_keys:
-            continue
-        mods = reach[s.name]["union"]
-        pset = f"{s.name}={alt_str}"
-        t_pair = time.perf_counter()
-        red_all: list[str] = []
-        reached_all: list[str] = []
-        other_all: list[str] = []
-        deltas_all: dict[str, float] = {}
-        per_mod: dict[str, Any] = {}
-        if mods:
-            with ThreadPoolExecutor(max_workers=args.workers) as pool:
-                futs = {pool.submit(run_module_subprocess, m, pset, args.timeout): m for m in mods}
-                for fut in as_completed(futs):
-                    res = fut.result()
-                    m = res["module"]
-                    cmp_res = _compare_module(baseline[m], res, m)
-                    red_all.extend(cmp_res["red"])
-                    reached_all.extend(cmp_res["reached"])
-                    other_all.extend(cmp_res["other_marks"])
-                    deltas_all.update(cmp_res["deltas"])
-                    per_mod[m] = {"elapsed": cmp_res["elapsed"], "n_red": len(cmp_res["red"]),
-                                  "n_reached": len(cmp_res["reached"]), "n_deltas": len(cmp_res["deltas"])}
-        dt = time.perf_counter() - t_pair
-        row = {
-            "setting": s.name,
-            "kind": s.kind,
-            "alt": alt if isinstance(alt, (bool, int, float, str)) else alt_str,
-            "alt_str": alt_str,
-            "elapsed": round(dt, 3),
-            "n_modules": len(mods),
-            "red": sorted(red_all),
-            "reached": sorted(reached_all),
-            "other_marks": sorted(other_all),
-            "deltas": deltas_all,
-            "per_module": per_mod,
-        }
-        singles.append(row)
-        data["singles"] = singles
-        _atomic_write_json(args.out, data)
+    # 2. Single-setting sweep (incremental or standard)
+    if args.incremental:
+        cells_store: dict[str, dict[str, Any]] = data.setdefault("cells", {})
+        all_specs: list[tuple[str, str, str, str]] = []
+        for s, alt in target_pairs:
+            alt_str = config.format_setting_value(alt)
+            for m in pair_mods[(s.name, alt_str)]:
+                ch = cell_hash(s.name, alt_str, m, fwd_graph, _cur_reads(m), _disk_module_bytes, cfg_parsed)
+                all_specs.append((s.name, alt_str, m, ch))
+
+        reused_map, missing_specs = partition_cells_by_hash(all_specs, cells_store)
         print(
-            f"[{idx}/{total}] {s.name}={alt_str[:40]} -> red={len(red_all)} reached={len(reached_all)} "
-            f"moved_asserts={len(deltas_all)} ({dt:.1f}s)",
+            f"Incremental partition: {len(all_specs)} total cells -> {len(reused_map)} reused, "
+            f"{len(missing_specs)} to run (pruned {static_jobs_total - len(all_specs)} by read_graph)",
             flush=True,
         )
+        t_sweep = time.perf_counter()
+        if missing_specs:
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                futs = {
+                    pool.submit(run_module_subprocess, m, f"{sn}={alt_s}", args.timeout): (sn, alt_s, m, ch)
+                    for sn, alt_s, m, ch in missing_specs
+                }
+                done = 0
+                for fut in as_completed(futs):
+                    sn, alt_s, m, ch = futs[fut]
+                    res = fut.result()
+                    cmp_res = _compare_module(baseline[m], res, m)
+                    cells_store[f"{sn}|{alt_s}|{m}"] = {
+                        "hash": ch,
+                        "elapsed": cmp_res["elapsed"],
+                        "red": cmp_res["red"],
+                        "reached": cmp_res["reached"],
+                        "other_marks": cmp_res["other_marks"],
+                        "deltas": cmp_res["deltas"],
+                    }
+                    done += 1
+                    if done % 50 == 0 or done == len(missing_specs):
+                        _atomic_write_json(args.out, data)
+                        elapsed_sw = time.perf_counter() - t_sweep
+                        rate = done / max(0.01, elapsed_sw)
+                        eta = (len(missing_specs) - done) / max(1e-6, rate) / 60.0
+                        print(f"  [inc {done}/{len(missing_specs)}] {sn}={alt_s[:24]} | {m} ({cmp_res['elapsed']:.1f}s, ETA {eta:.1f}m)", flush=True)
+
+        singles = []
+        for s, alt in target_pairs:
+            alt_str = config.format_setting_value(alt)
+            mods = pair_mods[(s.name, alt_str)]
+            red_all: list[str] = []
+            reached_all: list[str] = []
+            other_all: list[str] = []
+            deltas_all: dict[str, float] = {}
+            per_mod: dict[str, Any] = {}
+            pair_cpu = 0.0
+            for m in mods:
+                c = cells_store[f"{s.name}|{alt_str}|{m}"]
+                red_all.extend(c["red"])
+                reached_all.extend(c["reached"])
+                other_all.extend(c["other_marks"])
+                deltas_all.update(c["deltas"])
+                pair_cpu += float(c.get("elapsed", 0.0))
+                per_mod[m] = {
+                    "elapsed": c.get("elapsed", 0.0),
+                    "n_red": len(c["red"]),
+                    "n_reached": len(c["reached"]),
+                    "n_deltas": len(c["deltas"]),
+                }
+            singles.append({
+                "setting": s.name,
+                "kind": s.kind,
+                "alt": alt if isinstance(alt, (bool, int, float, str)) else alt_str,
+                "alt_str": alt_str,
+                "elapsed": round(pair_cpu, 3),
+                "n_modules": len(mods),
+                "red": sorted(red_all),
+                "reached": sorted(reached_all),
+                "other_marks": sorted(other_all),
+                "deltas": deltas_all,
+                "per_module": per_mod,
+            })
+        data["singles"] = singles
+        data["incremental_stats"] = {
+            "static_union_cells": static_jobs_total,
+            "pruned_cells": len(all_specs),
+            "reused_cells": len(reused_map),
+            "recomputed_cells": len(missing_specs),
+            "baseline_recomputed": len(missing_base),
+            "wall_seconds": round(time.perf_counter() - t_start, 2),
+            "recomputed_cpu_seconds": round(sum(float(cells_store[f"{sn}|{as_}|{m}"].get("elapsed", 0.0)) for sn, as_, m, _ in missing_specs), 2),
+        }
+        _atomic_write_json(args.out, data)
+    else:
+        done_keys = {(r["setting"], r["alt_str"]) for r in data.get("singles", [])}
+        singles = data.get("singles", [])
+        total = len(target_pairs)
+        for idx, (s, alt) in enumerate(target_pairs, 1):
+            alt_str = config.format_setting_value(alt)
+            if (s.name, alt_str) in done_keys:
+                continue
+            mods = pair_mods[(s.name, alt_str)]
+            pset = f"{s.name}={alt_str}"
+            t_pair = time.perf_counter()
+            red_all = []
+            reached_all = []
+            other_all = []
+            deltas_all = {}
+            per_mod = {}
+            if mods:
+                with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                    futs = {pool.submit(run_module_subprocess, m, pset, args.timeout): m for m in mods}
+                    for fut in as_completed(futs):
+                        res = fut.result()
+                        m = res["module"]
+                        cmp_res = _compare_module(baseline[m], res, m)
+                        red_all.extend(cmp_res["red"])
+                        reached_all.extend(cmp_res["reached"])
+                        other_all.extend(cmp_res["other_marks"])
+                        deltas_all.update(cmp_res["deltas"])
+                        per_mod[m] = {"elapsed": cmp_res["elapsed"], "n_red": len(cmp_res["red"]),
+                                      "n_reached": len(cmp_res["reached"]), "n_deltas": len(cmp_res["deltas"])}
+            dt = time.perf_counter() - t_pair
+            row = {
+                "setting": s.name,
+                "kind": s.kind,
+                "alt": alt if isinstance(alt, (bool, int, float, str)) else alt_str,
+                "alt_str": alt_str,
+                "elapsed": round(dt, 3),
+                "n_modules": len(mods),
+                "red": sorted(red_all),
+                "reached": sorted(reached_all),
+                "other_marks": sorted(other_all),
+                "deltas": deltas_all,
+                "per_module": per_mod,
+            }
+            singles.append(row)
+            data["singles"] = singles
+            _atomic_write_json(args.out, data)
+            print(
+                f"[{idx}/{total}] {s.name}={alt_str[:40]} -> red={len(red_all)} reached={len(reached_all)} "
+                f"moved_asserts={len(deltas_all)} ({dt:.1f}s)",
+                flush=True,
+            )
 
     # 2b. Out-of-union dynamic hidden-coupling probe on fast modules for 10 core settings
     if args.probe_hidden:

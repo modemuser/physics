@@ -203,6 +203,14 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.screen.raster.Raster", "modem.screen.chronons.Chronons", "modem.screen.places.Places"),
         ),
         Setting(
+            name="meeting_by_demodulation",
+            value="off",
+            meaning="The meeting read as demodulation (run 2781, modem.demodulation.meeting): where two chronons v1, v2 meet, the modem reads their joined day g(v1) + g(v2) = g(v1 + v2) back into sets of roots with that day and sets the machine's state to every one of them, each with the weight of its ordered assignments to the two chronons (the obvious or all: no outcome chosen). 'off' (the machine closed: nothing rewritten, the state after is the state before; the engines keep meeting_rules), 'energy kept' (sets of two roots: the forced energy <v, v> = 2 a root kept, 2k = 4) or 'any count' (sets of 0 to 3 roots: the day alone, which reads only the sum). The price: the number of roots out is not in the day; 'energy kept' takes it from the forced energy, a law used as a rule",
+            kind="put in",
+            used_by=("modem.demodulation.meeting",),
+            to_find="What fixes the number of roots a joined day demodulates into (the day reads only the sum v1 + v2), and the weights of the outcomes (count weights give the two lights 1/120 of e- e+)",
+        ),
+        Setting(
             name="place_merge",
             value="for ever",
             meaning="What the modem does with two places at one point that the chronons' meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
@@ -1567,7 +1575,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

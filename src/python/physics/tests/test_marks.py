@@ -290,9 +290,8 @@ def test_mark_letters_agree_with_their_records() -> None:
 # everything in the core is put in"; procedure rule 10). The papers' legend: R a reading, P put in. What is put in is
 # said by the ledger (physics.config) and by the registry's put-in records, nothing else.
 #
-# The note and the letter are not read here: their cadence rewrite (18 Dec) rewrites every sentence and mark of
-# them; they join this guard when it lands.
-NOT_YET = ("paper/note.tex", "paper/letter.tex", "paper/letter/")
+# The note and the letter are read too (since their cadence rewrite landed, 18 Dec).
+NOT_YET: tuple[str, ...] = ()   # the note and the letter were rewritten in cadence on 18 Dec and are read too
 LEDGER_PUT = ("put in", "ansatz", "borrowed", "given")
 
 

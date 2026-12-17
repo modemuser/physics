@@ -1,27 +1,22 @@
-% The letter: the article, short (the note, note.tex, is the modem alone). This file is the source: edit it by hand. Build: tectonic letter.tex
+% The letter: the article, short, in short paragraphs of plain prose with simple mathematics between (procedure rule 10). This file is the source: edit it by hand. Build: tectonic letter.tex
 % Every statement and mark is taken from article.tex; when that changes, change this.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=21mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{array,booktabs}
 \usepackage{graphicx}
-\renewcommand{\topfraction}{0.95}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.95}
-\setlength{\textfloatsep}{0.8em}\setlength{\abovecaptionskip}{0.3em}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
-\setlength{\parskip}{0.26em}\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
 \emergencystretch=3em
-\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
 \definecolor{blankc}{RGB}{160,60,20}
 \definecolor{markc}{RGB}{90,90,90}
 \newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
 \newcommand{\blank}[2]{{\color{blankc}\rule[-0.2ex]{2.2em}{0.6pt}\,\textsf{\footnotesize B\,#1: #2}}}
-\setlist{itemsep=0.1em,topsep=0.2em}
-\makeatletter\g@addto@macro\normalsize{\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}\setlength\abovedisplayshortskip{2pt plus 2pt}\setlength\belowdisplayshortskip{5pt plus 2pt minus 2pt}}
-\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
-\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.6ex \@plus .6ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
+\setlist{itemsep=0.15em,topsep=0.2em}
 \input{title}
 \title{\worktitle\\[0.6em]{\normalsize\itshape\mdseries \worksubtitle}}
 \author{Thomas Misera, independent researcher\\[0.2em]

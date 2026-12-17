@@ -967,5 +967,108 @@ def test_the_author_block_is_two_lines_and_one_in_every_paper() -> None:
     assert len(lines) == 2, f"the author block has {len(lines)} lines: {lines}"
 
 
+
+# ---------------------------------------------------------------- the cadence of the note and the letter
+# Procedure rule 10 (Tom, 10 Dec: "I like the pacing of the hook with short prose and simple mathematics in between";
+# 18 Dec: "they used to be far more beautiful ... it looks like symbol soup"): short paragraphs of plain prose under bold
+# run-in heads, at most one simple displayed equation each; detail goes to the article and the book. The bounds are
+# read off the note and the letter of 11 Dec, the pacing the owner liked.
+# The note of 11 Dec had 4.6 inline formulas per 100 words of prose (the coordinator's count; 5.0 by this test's count,
+# which leaves marks and citations out of the words); the letter of 11 Dec 6.4. Both levels now keep to 5.
+CADENCE_INLINE_PER_100_WORDS = 5
+# The note of 11 Dec had at most 13 inline formulas in a paragraph, and most had fewer than 6: a paragraph with more
+# is a string of symbols, not prose.
+CADENCE_INLINE_PER_PARAGRAPH = 6
+# The note of 11 Dec displayed one line of equations at a time (no align with many rows).
+CADENCE_NOTE_DISPLAY_LINES = 1
+# The letter of 11 Dec had 5807 words; by 18 Dec it had grown 2.7 times. The owner did not cap its length, but 9000
+# leaves room for what was found since 11 Dec while sending the detail to the article and the book.
+CADENCE_LETTER_WORDS = 9000
+
+_CADENCE_SKIP = ("sheets/", "title", "levels", "version.tex", "abstract")
+_BRACE = r"\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
+_DISPLAY = __import__("re").compile(
+    r"\\\[(.*?)\\\]|\$\$(.*?)\$\$|\\begin\{(equation|align|gather|multline|eqnarray)(\*?)\}(.*?)\\end\{\3\4\}", 16)
+_INLINE = __import__("re").compile(r"(?<!\\)\$(?!\$)(.+?)(?<!\\)\$|\\\((.+?)\\\)", 16)
+_FLOATS = __import__("re").compile(
+    r"\\begin\{(table|figure)\*?\}.*?\\end\{\1\*?\}|\\begin\{tabular\*?\}.*?\\end\{tabular\*?\}", 16)
+
+
+def _expanded_paper(name: str) -> str:
+    """a paper as a reader meets it: every \\input followed in order, comments dropped, from \\begin{document} to the
+    bibliography; the shared abstract (one text for all four levels, guarded by test_abstract), the title, the levels
+    line and the generated sheets are left out"""
+    import pathlib
+    import re
+    paper = pathlib.Path(__file__).resolve().parents[4] / "paper"
+
+    def read(n: str) -> str:
+        path = paper / (n if n.endswith(".tex") else n + ".tex")
+        if not path.is_file():
+            return ""
+        text = re.sub(r"(?<!\\)%.*", "", path.read_text(encoding="utf-8"))
+        return re.sub(r"\\input\{([^}]+)\}",
+                      lambda m: "" if m.group(1).startswith(_CADENCE_SKIP) else read(m.group(1)), text)
+
+    text = read(name)
+    text = text[text.find("\\begin{document}"):]
+    return re.split(r"\\bibliography(?:style)?\{", text, maxsplit=1)[0]
+
+
+def cadence(name: str) -> dict[str, Any]:
+    """the cadence of a paper's prose: words, inline formulas, displayed equations and the paragraphs. Tables are not
+    prose: their cells are left out, their captions kept as paragraphs. A paragraph runs between blank lines and
+    headings; a word is a token of the prose with a letter or a digit, once formulas, marks, citations and command
+    names are taken out."""
+    import re
+    text = _expanded_paper(name)
+    captions: list[str] = []
+
+    def drop_float(m: Any) -> str:
+        captions.extend(c[1:-1] for c in re.findall(r"\\caption(" + _BRACE + ")", m.group(0)))
+        return "\n\n"
+
+    text = _FLOATS.sub(drop_float, text) + "\n\n" + "\n\n".join(captions)
+    displays = [m.group(0) for m in _DISPLAY.finditer(text)]
+    paragraphs = []
+    for p in re.split(r"\n\s*\n|\\paragraph\*?|\\(?:sub)*section\*?", _DISPLAY.sub(r" \\displayed ", text)):
+        prose = _INLINE.sub(" ", p)
+        prose = re.sub(r"\\(?:mk|cite[a-z]*|ref|eqref|label|url|href)\*?(?:\[[^\]]*\])*" + _BRACE, " ", prose)
+        prose = re.sub(r"[{}~]", " ", re.sub(r"\\[A-Za-z]+\*?", " ", prose))
+        words = sum(1 for w in prose.split() if re.search(r"[A-Za-z0-9]", w))
+        if words or _INLINE.search(p):
+            paragraphs.append((len(_INLINE.findall(p)), words, " ".join(p.split())[:100]))
+
+    def lines(d: str) -> int:
+        inner = re.sub(r"\\begin\{(\w+\*?)\}.*?\\end\{\1\}", "", d[2:-2] if d.startswith("\\[") else d, flags=re.S)
+        return len(re.findall(r"\\\\", inner)) + 1
+
+    words = sum(w for _, w, _ in paragraphs)
+    inline = sum(n for n, _, _ in paragraphs)
+    return {"words": words, "inline": inline, "per_100_words": 100 * inline / max(words, 1),
+            "displays": len(displays), "display_lines": [lines(d) for d in displays], "paragraphs": paragraphs}
+
+
+def test_the_note_and_the_letter_keep_their_cadence() -> None:
+    """The note and the letter read as short prose with simple mathematics in between (procedure rule 10): at most
+    five inline formulas per 100 words of prose, at most six in any paragraph, every displayed equation of the note one
+    line, and the letter at most 9000 words of prose."""
+    problems = []
+    for name in ("note", "letter"):
+        c = cadence(name)
+        if c["per_100_words"] > CADENCE_INLINE_PER_100_WORDS:
+            problems.append(f"{name}: {c['inline']} inline formulas in {c['words']} words, "
+                            f"{c['per_100_words']:.1f} per 100 words (at most {CADENCE_INLINE_PER_100_WORDS})")
+        for n, _, start in c["paragraphs"]:
+            if n > CADENCE_INLINE_PER_PARAGRAPH:
+                problems.append(f"{name}: a paragraph with {n} inline formulas "
+                                f"(at most {CADENCE_INLINE_PER_PARAGRAPH}): {start}")
+        if name == "note" and max(c["display_lines"], default=0) > CADENCE_NOTE_DISPLAY_LINES:
+            problems.append(f"note: a displayed equation of {max(c['display_lines'])} lines")
+        if name == "letter" and c["words"] > CADENCE_LETTER_WORDS:
+            problems.append(f"letter: {c['words']} words of prose (at most {CADENCE_LETTER_WORDS})")
+    assert not problems, "\n".join(problems)
+
+
 if __name__ == "__main__":
     sys.exit(main())

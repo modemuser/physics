@@ -220,12 +220,12 @@ def test_family_roots_on_the_screen() -> None:
     for j in (1, 2, 3):
         for p in FS.family_roots(j, [dictionary.kind_of_name(n) for n in ("Q", "u^c", "e^c", "d^c", "L")]):
             n = FS.piece_norms(p.root)
-            if p.name in ("Q", "u^c", "e^c"):
-                assert n[FS.SCREEN] == n[FS.WINDOW] == Fraction(2, 5), (j, p.name)
+            if dictionary.name(p) in ("Q", "u^c", "e^c"):
+                assert n[FS.SCREEN] == n[FS.WINDOW] == Fraction(2, 5), (j, dictionary.name(p))
             else:
                 near = sp.Rational(2, 5) * (PHI ** 2 if j == 1 else PHI ** -2)
-                assert sp.simplify(n[FS.SCREEN] - near) == 0, (j, p.name)
-                assert sp.simplify(n[FS.SCREEN] + n[FS.WINDOW] - sp.Rational(6, 5)) == 0, (j, p.name)
+                assert sp.simplify(n[FS.SCREEN] - near) == 0, (j, dictionary.name(p))
+                assert sp.simplify(n[FS.SCREEN] + n[FS.WINDOW] - sp.Rational(6, 5)) == 0, (j, dictionary.name(p))
 
 
 def test_each_choice_of_the_family_a2_splits_at_most_two_and_one() -> None:

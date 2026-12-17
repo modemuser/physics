@@ -30,6 +30,7 @@ from physics.math import e8
 from physics.math import kind as particles
 from physics.modem import screen
 from physics.math.counts import RANK
+from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_electric_charges",
@@ -227,9 +228,9 @@ def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: st
     # Proton: colour-singlet ubar + ubar + dbar (charge +1, off axis at s_perp = sqrt(8/3))
     if reading != "A":
         raise ValueError(f"Unknown label_reading: {reading!r} (only 'A', physics.math.kind, remains)")
-    us = [p.root for p in particles.of("u") if p.charge == Fraction(2, 3)]
-    ds = [p.root for p in particles.of("d") if p.charge == Fraction(-1, 3)]
-    nu_roots = tuple(p.root for p in particles.of("ring"))
+    us = [p.root for p in dictionary.of("u") if p.charge == Fraction(2, 3)]
+    ds = [p.root for p in dictionary.of("d") if p.charge == Fraction(-1, 3)]
+    nu_roots = tuple(p.root for p in dictionary.of("ring"))
 
     u_by_c: dict[tuple[Fraction, ...], list[e8.Root]] = collections.defaultdict(list)
     for r in us:

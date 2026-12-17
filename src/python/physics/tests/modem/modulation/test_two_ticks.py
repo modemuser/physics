@@ -34,6 +34,7 @@ from physics.math.e8 import ROOTS, act, e8_mass_ratios
 from physics.modem.modulation import two_ticks as T
 from physics.machine.tick import DAY
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 HALF, HOUR, FIFTH = DAY // 2, DAY // 3, DAY // 5
 PHI = T.clock_parts
@@ -88,7 +89,7 @@ def test_conjugating_by_the_labels_stabiliser_changes_no_count() -> None:
     cp = T.fused_in_tick_order()
     w = T.tick()
     assert T.kept_labels(w)["names"] == 240
-    movers = [w] + [reflection(r) for r in ROOTS if P.particle(r).name in ("gluon", "ring")][:6]
+    movers = [w] + [reflection(r) for r in ROOTS if dictionary.name(P.particle(r)) in ("gluon", "ring")][:6]
     for g in movers:
         gi = np.rint(np.linalg.inv(g)).astype(np.int64)
         assert T.kept_labels(g)["names"] == 240
@@ -102,7 +103,7 @@ def test_the_hours_frame_is_forced_by_colour_and_the_generations() -> None:
     (W, L, Lbar on places 0, 4) and the right A2 (e^c and e at places 0 and 4, the ring root between 0 and 4). The
     product of the four A2 turns has Phi_3^4 for each of the four orientations of the last two."""
     colour, family, right, weak = T.hour_frame()
-    names = lambda s: Counter(P.particle(r).name for r in s)
+    names = lambda s: Counter(dictionary.name(P.particle(r)) for r in s)
     assert names(colour) == {"gluon": 6} and names(family) == {"ring": 6}
     assert names(weak) == {"W": 2, "L": 2, "Lbar": 2}
     assert names(right) == {"e^c": 2, "e": 2, "ring": 2}
@@ -149,7 +150,7 @@ def test_the_ticks_half_turn_is_the_reflection_in_the_w_boson() -> None:
     ring weight 0, charge -+1; and w^15 = s_W. Under c^15 = -1 every root goes to its conjugate."""
     pair = T.half_turn_roots()
     ps = [P.particle(r) for r in pair]
-    assert [p.name for p in ps] == ["W", "W"]
+    assert [dictionary.name(p) for p in ps] == ["W", "W"]
     assert sorted(p.charge for p in ps) == [-1, 1] and all(p.Y == 0 and not any(p.colour) and not any(p.ring)
                                                              for p in ps)
     from physics.math.e8 import reflection
@@ -184,8 +185,8 @@ def test_the_clock_of_five_and_its_commutant() -> None:
     force roots (an A4). -1 on the moving space is not in W(E8) (not whole), so the centraliser of w^6 ties signs:
     it is +-<w^6> x W(A4 of the forces), 1200 elements, all whole and commuting with w^6."""
     moving, fixed = T.clock_space_roots(5)
-    assert Counter(P.particle(r).name for r in moving) == {"ring": 20}
-    assert len(fixed) == 20 and {P.particle(r).name for r in fixed} == {"gluon", "W", "X"}
+    assert Counter(dictionary.name(P.particle(r)) for r in moving) == {"ring": 20}
+    assert len(fixed) == 20 and {dictionary.name(P.particle(r)) for r in fixed} == {"gluon", "W", "X"}
     assert not T.minus_one_on_clock_space_in_weyl(5)
     assert not T.minus_one_on_clock_space_in_weyl(3)
     cen = T.centraliser_of_the_clock_of_five()

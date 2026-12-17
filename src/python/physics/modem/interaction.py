@@ -244,7 +244,7 @@ def antibody(four: Sequence[Sequence[int]]) -> Four:
 def charges(four: Sequence[Sequence[int]]) -> tuple[Fraction, Fraction, Fraction]:
     """(Q, B, L) of the four, by math.kind.invariants on the dictionary's roots."""
     ps = [particles.particle(Root(tuple(int(x) for x in a))) for a in four]
-    return invariants.charge(ps), invariants.baryon(ps), invariants.lepton(ps)
+    return invariants.charge(ps), invariants.baryon(ps), invariants.lepton(ps, int(config.get("ring_place_set_aside")))
 
 
 def perpendicular_four() -> Four:

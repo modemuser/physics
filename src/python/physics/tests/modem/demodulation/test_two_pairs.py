@@ -48,6 +48,7 @@ from physics.modem import readout
 from physics.modem import projection as J
 from physics.modem.demodulation import two_pairs as TP
 from physics.tests.targets import run_module
+from physics.observer import dictionary
 
 ROOTS = [Root(r) for r in ROOTS]
 
@@ -93,8 +94,8 @@ def test_two_ninths_stands_in_both_pairs_on_disjoint_roots() -> None:
     two_ninths = Fraction(2, 9)
     by_ticks = {a for a in ROOTS if math.prod(TP.tick_shares(a)) == two_ninths}
     by_sides = {a for a in ROOTS if math.prod(TP.side_shares(a)) == two_ninths}
-    assert len(by_ticks) == 6 and {P.particle(a).name for a in by_ticks} == {"gluon"}
-    assert len(by_sides) == 12 and {P.particle(a).name for a in by_sides} == {"X"}
+    assert len(by_ticks) == 6 and {dictionary.name(P.particle(a)) for a in by_ticks} == {"gluon"}
+    assert len(by_sides) == 12 and {dictionary.name(P.particle(a)) for a in by_sides} == {"X"}
     assert not by_ticks & by_sides
     assert {math.prod(TP.side_shares(a)) for a in by_ticks} == {Fraction(1, 4)}
     assert {math.prod(TP.tick_shares(a)) for a in by_sides} == {Fraction(1, 4)}
@@ -111,7 +112,7 @@ def test_the_sides_sum_is_the_ticks_with_a_bit_plus_the_surplus() -> None:
         E, Q = TP.ticks(a)
         n2 = sum(1 for g in readout.bits(a) if abs(g) == 2)
         assert ev + od == Q + TP.surplus(a) == Q + 3 * n2
-        assert n2 == (1 if P.particle(a).name in ("Q", "Qbar") else 0)
+        assert n2 == (1 if dictionary.name(P.particle(a)) in ("Q", "Qbar") else 0)
 
 
 def test_the_sides_split_is_the_charges() -> None:
@@ -139,7 +140,7 @@ def test_the_ticks_follow_from_the_sides_not_the_sides_from_the_ticks() -> None:
 # ---- P5: the letter's u = 1/3 ------------------------------------------------------------------------------------------
 
 def test_the_projections_one_third_stands_in_both_pairs() -> None:
-    """The projection's u = 1/3 at eta = (ln 2)/2 (CRY-NEW-369; tests/math/e8/test_first_numbers.py reads the sides):
+    """The projection's u = 1/3 at eta = (ln 2)/2 (CRY-NEW-369; tests/modem/test_first_numbers_modem.py reads the sides):
     in the sides it is the X roots' |u_s|, in the ticks the gluons' |u|; the transcendental is the same, the roots are
     not."""
     tick_third = {a for a in ROOTS if abs(TP.tick_u(a)) == Fraction(1, 3)}
@@ -218,7 +219,7 @@ def test_the_quark_angle_kinds_read_the_sides() -> None:
     assert k["L"] == {Fraction(1, 5)} and k["X"] == {Fraction(1, 3)} and k["Q"] == {Fraction(1, 19)}
     assert k["e"] == k["u"] == k["d"] == {0}
     for a in ROOTS:
-        assert abs(TP.side_u(a)) in k[P.particle(a).name]
+        assert abs(TP.side_u(a)) in k[dictionary.name(P.particle(a))]
 
 
 def test_the_composite_views_read_the_summed_sides() -> None:
@@ -239,7 +240,8 @@ def test_the_paper_and_the_number_tests_name_their_pair() -> None:
     sides (reflect.sides). Both sets of u hold the 1/3, on different roots (test above)."""
     import inspect
     from physics.tests import test_paper
-    from physics.tests.math.e8 import test_first_numbers, test_series_overview
+    from physics.tests.modem import test_first_numbers_modem as test_first_numbers
+    from physics.tests.modem import test_series_overview_modem as test_series_overview
     assert "readout.counts" in inspect.getsource(test_paper.test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508)
     assert "reflect.sides" in inspect.getsource(test_first_numbers.test_the_transcendentals_enter_at_the_projection)
     assert "reflect.sides" in inspect.getsource(test_series_overview.test_the_holon_counts_whole_numbers_and_fractions)

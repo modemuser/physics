@@ -153,7 +153,7 @@ def test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing() -> None
         i = p.mate[j]
         c0 = E.at_tick_zero_arr(p.root[i], p.t)
         assert bool((E.R[p.hid[i]] + E.R[p.hid[j]] - E.R[c0] == 0).all())
-        assert {P.particle(e8.ROOTS[int(c)]).name for c in c0} <= {"W", "gluon", "ring"}
+        assert {L.name(P.particle(e8.ROOTS[int(c)])) for c in c0} <= {"W", "gluon", "ring"}
         fused += len(j)
     assert fused > 200
     for k in S.all_slots():
@@ -174,7 +174,7 @@ def test_the_seesaws_own_pairs_never_fuse() -> None:
         assert int(np.array(a) @ G @ np.array(b)) == -2
     for a, b in deuterons:
         assert int(np.array(a) @ G @ np.array(b)) == -1 and E.PURE[idx[a + b]] == 0
-        assert P.particle(a + b).name == "e^c"
+        assert L.name(P.particle(a + b)) == "e^c"
     p = MP.Raster(256, 'ii')
     p.meet = 'fuse'
     for a, b in pairs + deuterons:
@@ -284,7 +284,7 @@ def test_every_hadron_the_package_names_is_a_whole_turn_of_the_clock_of_three() 
     named += [[P.particle(r) for r in t] for which in ("p", "n") for t in S.quark_triples(S.all_slots()[0], which)]
     assert len(named) > 400
     for ps in named:
-        assert I.is_colourless(ps) and _colour(e8.INDEX[p.root] for p in ps) == (0, 0), [p.name for p in ps]
+        assert I.is_colourless(ps) and _colour(e8.INDEX[p.root] for p in ps) == (0, 0), [L.name(p) for p in ps]
 
 
 def test_every_slots_quark_triples_are_whole_turns() -> None:
@@ -301,14 +301,14 @@ def test_a_third_of_a_turn_left_over_is_never_read_as_one_body() -> None:
     """Every set of one, two or three quark roots of the first family (Q, Qbar, u, u^c, d, d^c at ring place 0) that
     is not a whole turn of the clock of three is refused by check_confined; every one that is a whole turn and a
     singlet passes. A single quark is always a third of a turn."""
-    quarks = [p for p in P.all_particles() if p.name in ("Q", "Qbar", "u", "u^c", "d", "d^c") and 0 in p.places]
+    quarks = [p for p in P.all_particles() if L.name(p) in ("Q", "Qbar", "u", "u^c", "d", "d^c") and 0 in p.places]
     refused = passed = 0
     for n in (1, 2, 3):
         for ps in itertools.combinations(quarks, n):
             mu, xi = _colour(e8.INDEX[p.root] for p in ps)
             try:
                 I.check_confined(ps)
-                assert (mu, xi) == (0, 0), [p.name for p in ps]
+                assert (mu, xi) == (0, 0), [L.name(p) for p in ps]
                 passed += 1
             except AssertionError as err:
                 if "confinement" not in str(err):

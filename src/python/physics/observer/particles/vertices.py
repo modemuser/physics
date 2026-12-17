@@ -21,6 +21,7 @@ from typing import Any
 
 from physics.math.e8 import ROOTS, Root, inner
 from physics.math.kind import Particle, particle
+from physics.observer import dictionary
 
 CONJ: dict[str, str] = {"Q": "Qbar", "u^c": "u", "d^c": "d", "L": "Lbar", "e^c": "e"}
 CONJ.update({v: k for k, v in list(CONJ.items())})
@@ -67,7 +68,7 @@ class Row:
 
 def _family(p: Particle) -> Any:
     """A matter root's family on the ring: its place a (a 10 or 10b) or its pair of places (a 5b or 5); None off matter."""
-    if p.name in BOSONS:
+    if dictionary.name(p) in BOSONS:
         return None
     return p.places[0] if len(p.places) == 1 else p.places
 
@@ -76,14 +77,14 @@ def table() -> dict[tuple[str, ...], Row]:
     rows: dict[tuple[str, ...], Row] = {}
     for t in triples():
         ls = [particle(r) for r in t]
-        key = row_key([x.name for x in ls])
+        key = row_key([dictionary.name(x) for x in ls])
         row = rows.setdefault(key, Row(key))
         row.count += 1
         fams = {str(_family(x)) for x in ls if _family(x) is not None}
-        mat = [x for x in ls if x.name not in BOSONS]
+        mat = [x for x in ls if dictionary.name(x) not in BOSONS]
         if len(mat) >= 2 and len(fams) == 1:
             row.same_family += 1
-        row.charges[tuple(sorted(f"{x.name}({x.charge})" for x in ls))] += 1
+        row.charges[tuple(sorted(f"{dictionary.name(x)}({x.charge})" for x in ls))] += 1
         if len(row.examples) < 3:
             row.examples.append((ls[0], ls[1], ls[2]))
     return rows
@@ -134,7 +135,7 @@ def meets(boson: str) -> Counter[str]:
     """Which names a boson's roots meet (turn into something else)."""
     c: Counter[str] = Counter()
     for t in triples():
-        ks = [particle(r).name for r in t]
+        ks = [dictionary.name(particle(r)) for r in t]
         if boson in ks:
             i = ks.index(boson)
             for j, k in enumerate(ks):
@@ -153,11 +154,11 @@ def yukawa_families() -> dict[str, Counter[str]]:
             row_key(["L", "e^c", "L"]): ("lepton", ("L", "Lbar"))}
     for t in triples():
         ls = [particle(r) for r in t]
-        key = row_key([x.name for x in ls])
+        key = row_key([dictionary.name(x) for x in ls])
         if key not in plan:
             continue
         name, higgs = plan[key]
-        hs = [i for i, x in enumerate(ls) if x.name in higgs]
+        hs = [i for i, x in enumerate(ls) if dictionary.name(x) in higgs]
         for h in hs[:1] if name != "lepton" else hs:
             g = [ls[i].places for i in range(3) if i != h]
             if len(g[0]) == 1 and len(g[1]) == 1:

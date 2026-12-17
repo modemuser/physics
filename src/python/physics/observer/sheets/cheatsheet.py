@@ -413,7 +413,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     "atom": {
         "holon": (NA, T + "observer/atoms/test_binding.py::test_p_minus_e_is_never_a_root"),
         "holons": (r"four: $p(k)+e(l)+n(l)+\nu(k)=0$, the two seesaws in opposition, $E=60$ at rest", T + "observer/atoms/test_binding.py::test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing"),
-        "waves": (r"neutral: the charges cancel", T + "math/kind/test_particles.py::test_hydrogen_is_neutral_and_a_family_cancels"),
+        "waves": (r"neutral: the charges cancel", T + "observer/particles/test_particles_observer.py::test_hydrogen_is_neutral_and_a_family_cancels"),
         "projection": (r"$p,e$: $u=-\tfrac15$; $n,\nu$: $u=+\tfrac15$; the four at rest, $m=60=\frac{24\sqrt6}{\sqrt{1-u^2}}$", T + "observer/atoms/test_binding.py::test_the_four_holons_through_the_projection"),
         "screen": (r"four places held by the bond, at rest, on every slot pair; $p,e$ alone part on 30 of 90", T + "observer/atoms/test_binding.py::test_the_four_holons_hold_as_one_body_at_rest"),
         "lens": (r"levels $=\mu\,\mathrm{sech}\,y$, $\tanh y=Z\alpha_{em}/n$ (Bohr speed): all 386 NIST levels of H, D, He$^+$, Li$^{2+}$ $=$ lens $+$ Lamb ($\alpha_{em}$ put in)", T + "observer/atoms/test_binding.py::test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift"),
@@ -485,10 +485,12 @@ FINE = T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_mo
 FAMILY = T + "test_paper.py::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010"
 
 _FN = T + "math/e8/test_first_numbers.py::"
+_FN_MODEM = T + "modem/test_first_numbers_modem.py::"
+_FN_OBSERVER = T + "observer/test_first_numbers_observer.py::"
 FIRST_PHI = _FN + "test_two_reflections_turn_by_halves_and_thirds_only"
 FIRST_ROOTS = _FN + "test_where_each_square_root_is_first_built"
-SQRT3_BORN = _FN + "test_sqrt3_is_born_at_e6_with_each_storey_alone"
-FIRST_TRANS = _FN + "test_the_transcendentals_enter_at_the_projection"
+SQRT3_BORN = _FN_OBSERVER + "test_sqrt3_is_born_at_e6_with_each_storey_alone"
+FIRST_TRANS = _FN_MODEM + "test_the_transcendentals_enter_at_the_projection"
 
 CONSTANTS: dict[str, dict] = {
     r"$c$": {
@@ -518,7 +520,7 @@ CONSTANTS: dict[str, dict] = {
     r"$G$": {
         "ties": ("gravity", "mass", "area", "information"),
         "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $" + ALPHA_G_REST + r"$: the charge halved once per tick of the year (put in)",
-                  T + "math/e8/test_series_overview.py::test_the_laws_carry_the_ticks"),
+                  T + "observer/test_series_overview_observer.py::test_the_laws_carry_the_ticks"),
         "holons": None, "waves": None,
         "projection": (r"$u=GM/2r$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "observer.spacetime.gravity.clock"),
         "screen": (r"$u=\tfrac{M}{2}G(x)$, $G(x)\to1/r$ on four links", T + "observer/spacetime/test_gravity.py::test_CRY_NEW_263_gravity_on_the_four_link_screen"),
@@ -702,12 +704,15 @@ SERIES_GROUPS: tuple[tuple[str, tuple[int, ...]], ...] = (
 STOREY_LAYERS: dict[int, tuple[str, ...]] = {8: ("holon",), 9: ("waves", "projection"), 12: ("screen", "lens")}
 
 _SO = T + "math/e8/test_series_overview.py::"
-FORM = _SO + "test_the_form_is_positive_then_degenerate_then_lorentzian"
+_SO_MACHINE = T + "machine/test_series_overview_machine.py::"
+_SO_MODEM = T + "modem/test_series_overview_modem.py::"
+_SO_OBSERVER = T + "observer/test_series_overview_observer.py::"
+FORM = _SO_OBSERVER + "test_the_form_is_positive_then_degenerate_then_lorentzian"
 ROOTS_N = _SO + "test_roots_finite_to_e8_then_infinite_and_imaginary"
-COX = _SO + "test_the_coxeter_element_turns_then_shears_then_stretches"
+COX = _SO_MODEM + "test_the_coxeter_element_turns_then_shears_then_stretches"
 CLOCKS = _SO + "test_the_clocks_bring_their_numbers"
-HOLON_NUMBERS = _SO + "test_the_holon_counts_whole_numbers_and_fractions"
-PROJ_NUMBERS = _SO + "test_the_projection_brings_pi_and_logarithms"
+HOLON_NUMBERS = _SO_MODEM + "test_the_holon_counts_whole_numbers_and_fractions"
+PROJ_NUMBERS = _SO_MODEM + "test_the_projection_brings_pi_and_logarithms"
 NAMED = F + "observer.dictionary.STOREYS"
 _BR = T + "machine/test_bracket.py::"
 
@@ -833,7 +838,7 @@ SERIES: dict[int, dict] = {
     11: _lorentz(11, r"$\Phi_2$"),
     12: _lorentz(12, r"$\Phi_3$", "space-time") | {
         "form": (r"$\det=-3$; $(11,1)$; the complement of $E_8$ $(3,1)$", FORM),
-        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO + "test_what_lives_at_e12"),
+        "lives here": (r"the screen: four null links, $(3,1)$; the lens: depth $y=k\ln\lambda_{12}$", _SO_OBSERVER + "test_what_lives_at_e12"),
         "seen as": (r"a fluid to the observer: the far view the same in every direction", _BR + "test_the_screens_far_view_is_isotropic_for_tensors_of_rank_two_and_four")},
     13: _lorentz(13, r"$\Phi_2\Phi_8$"),
     14: _lorentz(14, r"$\Phi_5$"),
@@ -868,6 +873,7 @@ THREE_SIDES_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
 TS = T + "test_three_sides.py::"
 TC = T + "machine/test_two_coxeter_elements.py::"
 _BB = T + "math/e8/test_bulk_boundary.py::"
+_BB_MODEM = T + "modem/test_bulk_boundary_modem.py::"
 _SL = T + "machine/test_screen_layers.py::"
 _ONE_ARROW = T + "modem/modulation/test_one_arrow.py::"
 _NAMES = T + "observer/test_dictionary.py::test_the_machine_names_nothing"
@@ -922,7 +928,7 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "modem": (r"polynomial: a day's power moves every vector along $\delta$, linearly", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
         "observer": (r"exponential: Salem per wall crossed, Pisot per layer completed", _BB + "test_the_storeys_stretch_is_salem_and_bdfs_inflation_is_pisot")},
     "time": {
-        "machine": (r"ticks, $\daleth=\fn{math.counts.DAY}$ a day; a tick empty or a bit", _SO + "test_the_alphabet_is_born_on_the_storeys"),
+        "machine": (r"ticks, $\daleth=\fn{math.counts.DAY}$ a day; a tick empty or a bit", _SO_OBSERVER + "test_the_alphabet_is_born_on_the_storeys"),
         "modem": (r"frames stacked along $\delta$ (levels $a+n\delta$), a frame a day",
                   T + "test_paper.py::test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056"),
         "observer": (r"proper time and clocks, continuous", T + "laws/test_laws.py::test_CRY_078_proper_time_boost_invariant")},
@@ -936,9 +942,9 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "modem": (r"$\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals", PROJ_NUMBERS),
         "observer": (r"Salem numbers: $\lambda_{10}$ Lehmer's, of degree $\fn{math.e8.series.salem_degree(10)}$; rising to the plastic number", COX)},
     "counting": {
-        "machine": (r"shares $\alpha,\omega$, $\alpha+\omega=1$", T + "math/e8/test_series_overview.py::test_the_shares_build_up_to_the_chronon"),
+        "machine": (r"shares $\alpha,\omega$, $\alpha+\omega=1$", T + "observer/test_series_overview_observer.py::test_the_shares_build_up_to_the_chronon"),
         "modem": (r"$u=\omega-\alpha=\sin\theta=\tanh\eta$", T + "test_paper.py::test_hinge_identities_CRY_1508"),
-        "observer": (r"rapidity $\eta$, velocity $\tanh\eta$; the step $\ln\lambda_{12}$", _SO + "test_what_lives_at_e12")},
+        "observer": (r"rapidity $\eta$, velocity $\tanh\eta$; the step $\ln\lambda_{12}$", _SO_OBSERVER + "test_what_lives_at_e12")},
     "information": {
         "machine": (r"bits: a root a word of $\daleth$ bits", T + "modem/screen/test_meetings.py::test_a_chronon_s_thirty_bits_are_its_root"),
         "modem": (r"modulation and demodulation: bits $\leftrightarrow$ waves (steady $+$ clocks $2,3,5$)",
@@ -970,13 +976,13 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "observer": (r"the bulk, hyperbolic, its boundary the screen", _BB + "test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell_inflation")},
     "projection": {
         "machine": (NA, TS + "test_the_machine_reads_no_projection"),
-        "modem": (r"the modem's map, $u=\sin\theta=\tanh\eta$: BDF's global coordinate", _BB + "test_bdfs_global_coordinate_is_the_modems_projection"),
-        "observer": (r"a shift of depth: BDF's discrete Weyl transformation", _BB + "test_bdfs_weyl_transformation_is_a_shift_of_the_modems_depth")},
+        "modem": (r"the modem's map, $u=\sin\theta=\tanh\eta$: BDF's global coordinate", _BB_MODEM + "test_bdfs_global_coordinate_is_the_modems_projection"),
+        "observer": (r"a shift of depth: BDF's discrete Weyl transformation", _BB_MODEM + "test_bdfs_weyl_transformation_is_a_shift_of_the_modems_depth")},
     # what lives there and how it reads
     "lives there": {
         "machine": (r"the holon: chronon, quark, electron, nucleon, one root each", ONE_ROOT),
         "modem": (r"the waves, the projection, the screen", COX),
-        "observer": (r"spacetime $(3,1)$: bodies, light paths, horizons", _SO + "test_what_lives_at_e12")},
+        "observer": (r"spacetime $(3,1)$: bodies, light paths, horizons", _SO_OBSERVER + "test_what_lives_at_e12")},
     "light": {
         "machine": (r"$\pm u_2$: the $W^+$ and $W^-$ halves in opposite phase, a bit every tick",
                     T + "machine/test_light_lead.py::test_light_s_halves_are_the_w_plus_and_w_minus_in_opposite_phase"),
@@ -1099,7 +1105,7 @@ def _table(rows: dict, label_width: str = "1.95cm", groups: tuple = (), ties: bo
 # the storey columns of the big sheet.
 UNITS_QUANTITIES: tuple[str, ...] = tuple(q for _, qs in ROW_GROUPS for q in qs)
 ONE = _SO + "test_the_one_gives_every_quantity_one"
-HOLON_UNITS = _SO + "test_the_holon_gives_each_quantity_its_numbers"
+HOLON_UNITS = _SO_OBSERVER + "test_the_holon_gives_each_quantity_its_numbers"
 _R = lambda q, layer: ROWS[q][layer][1]          # the test behind a concept cell, reused
 
 
@@ -1109,9 +1115,9 @@ def _storey(**cells) -> dict:
 
 UNITS: dict[int, dict] = {n: _storey() for n in range(17)}
 UNITS[0] = {q: ("$1$", ONE) for q in UNITS_QUANTITIES}
-BORN = _SO + "test_the_constants_are_born_below_the_holon"
+BORN = _SO_MACHINE + "test_the_constants_are_born_below_the_holon"
 _GOLD = {4: r", $\phi=2\cos\frac\pi5$"}
-SIDES = _SO + "test_the_sides_are_born_storey_by_storey"
+SIDES = _SO_OBSERVER + "test_the_sides_are_born_storey_by_storey"
 # born at each storey (E_n's roots inside E8's): only the values no lower storey had
 _BORN_AT = {"B": (1, 2, 3, 4, 7), "abs_u": (2, 4, 5), "m2": (1, 2, 3, 4, 5, 7)}  # the storeys where a value is born
 
@@ -1233,7 +1239,7 @@ def _join(a: tuple[str, str], b: tuple[str, str]) -> tuple[str, str]:
     return merge(a[0], b[0]), merge(a[1], b[1])
 
 
-ALPHA = _SO + "test_the_alphabet_is_born_on_the_storeys"
+ALPHA = _SO_OBSERVER + "test_the_alphabet_is_born_on_the_storeys"
 # The alphabet (14 Dec): the four durations and their letters, each where it is born. Columns: a storey key or a layer.
 ALPHABET: dict[str, dict] = {
     r"$\aleph$ tick $\alpha,\omega,\chi$": {
@@ -1253,8 +1259,8 @@ ALPHABET: dict[str, dict] = {
         "holon": ("$" + LINES + "$ positive roots", ALPHA),
         "projection": (r"$\beth=\sum_i\delta_i^2=4\daleth$, $\beth=" + YEAR + "$", ALPHA)},
 }
-SH = _SO + "test_the_shares_build_up_to_the_chronon"
-LAWS = _SO + "test_the_laws_carry_the_ticks"
+SH = _SO_OBSERVER + "test_the_shares_build_up_to_the_chronon"
+LAWS = _SO_OBSERVER + "test_the_laws_carry_the_ticks"
 # The shares (14 Dec): the formulas of alpha + omega = 1, built up to the chronon, whose two sides make them whole.
 SHARES: dict[str, dict] = {
     r"speed $u$": {

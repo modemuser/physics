@@ -14,7 +14,7 @@ from physics.observer import dictionary
 
 
 def _names() -> dict:
-    return {r: particles.particle(r).name for r in e8.ROOTS}
+    return {r: dictionary.name(particles.particle(r)) for r in e8.ROOTS}
 
 
 def test_every_root_has_a_textbook_name() -> None:
@@ -133,11 +133,11 @@ def test_every_particle_has_its_antiparticle_and_the_photon_is_its_own() -> None
         assert neg != tuple(r) and neg in names
         assert b == a.conjugate()
         assert (b.charge, b.Y, b.T3) == (-a.charge, -a.Y, -a.T3) and b.colour == tuple(-c for c in a.colour)
-        pairs[frozenset((a.name, b.name))] += 1
+        pairs[frozenset((dictionary.name(a), dictionary.name(b)))] += 1
     assert set(pairs) == {frozenset(p) for p in (("Q", "Qbar"), ("L", "Lbar"), ("d", "d^c"), ("u", "u^c"), ("e", "e^c"),
                                                  ("W",), ("X",), ("gluon",), ("ring",))}
     assert 248 - len(e8.ROOTS) == 8
-    blind = Counter(particles.particle(r).name for r in e8.ROOTS
+    blind = Counter(dictionary.name(particles.particle(r)) for r in e8.ROOTS
                     if (particles.particle(r).charge, particles.particle(r).Y, particles.particle(r).T3) == (0, 0, 0)
                     and not any(particles.particle(r).colour))
     assert blind == Counter({"ring": 20})

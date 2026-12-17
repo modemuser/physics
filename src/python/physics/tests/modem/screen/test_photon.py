@@ -191,7 +191,7 @@ def test_plus_minus_u2_are_the_w_with_charge_plus_minus_one() -> None:
     movers."""
     assert (E.CHARGE[E.U2POS], E.CHARGE[E.U2NEG]) == (1.0, -1.0)
     assert dictionary.root_label(E.U2POS) == dictionary.root_label(E.U2NEG) == 'W'
-    assert particles.particle(e8.ROOTS[E.U2POS]).name == 'W' == particles.particle(e8.ROOTS[E.U2NEG]).name
+    assert dictionary.name(particles.particle(e8.ROOTS[E.U2POS])) == 'W' == dictionary.name(particles.particle(e8.ROOTS[E.U2NEG]))
     assert (int(E.SIGMA[E.U2POS]), int(E.SIGMA[E.U2NEG])) == (2, -2)
 
 

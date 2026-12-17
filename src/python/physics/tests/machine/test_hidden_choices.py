@@ -41,6 +41,7 @@ from physics.modem.stack import signs
 from physics.machine import tick
 from physics.modem.screen import raster_meetings as MP
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 RASTER_SOURCE = Path(E.__file__)
 N = 24                                                     # ticks
@@ -224,17 +225,17 @@ def test_what_tells_a_neutral_root_from_its_opposite() -> None:
     which is defined on every root but changes along the rings (it reads which tick is tick 0) and agrees with -sgn ht
     on 18 of the 46."""
     ht, f = signs.heights(), signs.day_sums()
-    names = Counter(P.particle(e8.ROOTS[i]).name for i in NEUTRAL)
+    names = Counter(dictionary.name(P.particle(e8.ROOTS[i])) for i in NEUTRAL)
     assert names == Counter({'L': 10, 'Lbar': 10, 'gluon': 6, 'ring': 20})
-    lep = [i for i in NEUTRAL if P.particle(e8.ROOTS[i]).name in ('L', 'Lbar')]
+    lep = [i for i in NEUTRAL if dictionary.name(P.particle(e8.ROOTS[i])) in ('L', 'Lbar')]
     rest = [i for i in NEUTRAL if i not in lep]
     for i in lep:
         p = P.particle(e8.ROOTS[i])
-        assert np.sign(f[i]) == p.hand == np.sign(E.SIGMA[i]) == (1 if p.name == 'L' else -1)
+        assert np.sign(f[i]) == p.hand == np.sign(E.SIGMA[i]) == (1 if dictionary.name(p) == 'L' else -1)
     assert all(f[i] == 0 == E.SIGMA[i] == P.particle(e8.ROOTS[i]).hand for i in rest)
-    assert all(P.particle(e8.ROOTS[i]).name == P.particle(-e8.ROOTS[i]).name for i in rest)
+    assert all(dictionary.name(P.particle(e8.ROOTS[i])) == dictionary.name(P.particle(-e8.ROOTS[i])) for i in rest)
     assert all(f[e8.INDEX[tuple(int(v) for v in E._w @ E.R[i])]] == f[i] for i in range(len(e8.ROOTS)))
-    assert Counter(int(np.sign(ht[i])) for i in lep if P.particle(e8.ROOTS[i]).name == 'L') == Counter({1: 9, -1: 1})
+    assert Counter(int(np.sign(ht[i])) for i in lep if dictionary.name(P.particle(e8.ROOTS[i])) == 'L') == Counter({1: 9, -1: 1})
     first = signs.first_bit_signs()
     assert 0 not in first.tolist() and bool((first[E.NEG] == -first).all())
     assert not all(len({int(first[e8.INDEX[tuple(r)]]) for r in ring}) == 1 for ring in E.RINGS)
@@ -250,7 +251,7 @@ def test_the_sign_is_read_only_where_sigma_is_naught() -> None:
     gluon pairs and the 10 ring pairs, exactly the pairs no label and no day reading tells apart; never on L, Lbar."""
     read = np.nonzero(E.SIGMA == 0)[0]
     assert len(read) == 126
-    assert sorted({P.particle(e8.ROOTS[i]).name for i in NEUTRAL if E.SIGMA[i] == 0}) == ['gluon', 'ring']
+    assert sorted({dictionary.name(P.particle(e8.ROOTS[i])) for i in NEUTRAL if E.SIGMA[i] == 0}) == ['gluon', 'ring']
     assert sum(int(E.SIGMA[i] == 0) for i in NEUTRAL) == 26
     flip = E._SIGN.copy()
     flip[[i for i in NEUTRAL if E.SIGMA[i] != 0]] *= -1                     # L and Lbar flipped: nothing changes

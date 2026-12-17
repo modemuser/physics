@@ -17,10 +17,13 @@ Targets (the list comes first; a miss stays an expected failure stating the targ
   3  the generation at which each named quantity first appears; history's order (time, length, energy and mass,
      temperature) as a guide
   4  with k_B a count the tree is the line tick^a and the bit its first branch; which picture the package forces
+
+Since 18 Dec (math reads nothing of physics, tests/test_sides.py) the tests of this chapter that read the modem stand in
+tests/modem/test_tree_modem.py; here stays what is math alone.
 """
 from __future__ import annotations
 
-from fractions import Fraction
+import sys
 
 from physics.math import cube as C
 from physics.tests.targets import expected_failure, run_module
@@ -179,26 +182,9 @@ def test_with_the_bit_a_count_the_tree_is_the_line_and_the_bit_lands_on_the_1() 
     assert C.over_the_tick("k_B") == 0 and C.over_the_tick("energy") == -1
 
 
-def test_the_package_forces_the_line() -> None:
-    """Target (rule: the machine only ticks): the package's bits are counts of ticks, so the bit is not a second unit.
-    Every root's day reads E empty ticks and Q ticks with a bit, E + Q = 30, and omega = Q/30 is a pure fraction; c,
-    hbar and k_B span the kernel of the projection onto the tick with index 1 (cube.kernel_index_of_the_counts); the
-    walk's mass is (pi/2) flips per tick, a count per tick. The two-axis tree is the line with the bit's place
-    labelled (entropy against number), the SI's k_B; the bit lands on the line's 1, tick^0."""
-    from physics.math.counts import DAY
-    from physics.math.e8 import ROOTS
-    from physics.math import tree
-    from physics.modem import readout
-    for r in ROOTS:
-        e, q = readout.counts(r)
-        assert e + q == DAY and isinstance(Fraction(q, DAY), Fraction)
-    assert C.kernel_index_of_the_counts() == 1
-    assert {n.cell: n.generation for n in tree.tick_tree(1)}[tree.on_the_line((0, 1))] == 1
-
-
 def main() -> int:
     return run_module(globals())
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

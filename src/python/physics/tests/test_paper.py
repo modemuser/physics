@@ -27,6 +27,7 @@ from physics.math.e8 import coxeter
 from physics.math.kind import all_particles, particle
 from physics.observer.blanks import list_blanks
 from physics.tests.targets import expected_failure
+from physics.observer import dictionary
 
 ROOTS = e8.ROOTS
 
@@ -106,7 +107,7 @@ def test_28_roots_close_212_do_not_CRY_080():
 def test_who_sits_in_each_class_particles_CRY_1509():
     t: dict[tuple[int, int], Counter[str]] = {}
     for r in ROOTS:
-        t.setdefault(readout.counts(r), Counter())[particle(r).name] += 1
+        t.setdefault(readout.counts(r), Counter())[dictionary.name(particle(r))] += 1
     assert t[(0, 30)] == {"W": 2}
     assert t[(10, 20)] == {"gluon": 6}
     assert t[(14, 16)] == {"Q": 30, "Qbar": 30}
@@ -157,8 +158,8 @@ def test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010():
     pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
     for a in range(5):
         for pr in pairs:
-            s15 = ([p for p in ps if p.name in ("Q", "u^c", "e^c") and p.places == (a,)]
-                   + [p for p in ps if p.name in ("d^c", "L") and p.places == pr])
+            s15 = ([p for p in ps if dictionary.name(p) in ("Q", "u^c", "e^c") and p.places == (a,)]
+                   + [p for p in ps if dictionary.name(p) in ("d^c", "L") and p.places == pr])
             assert len(s15) == 15
             assert {l.charge for l in s15} == {F(0), F(1, 3), F(-1, 3), F(2, 3), F(-2, 3), F(1), F(-1)}
             assert sum(l.charge for l in s15) == 0 and sum(l.charge ** 3 for l in s15) == 0
@@ -432,7 +433,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The quark and family masses": ("colour_table", "koide_table", "family_ladder", "quark_angle",
                                     "families_from_the_side", "family_wheel", "rolling_triangle", "pdg_views",
                                     "neutrino_table", "hand_pairing", "quark_colour", "composites", "mass_law_guesses",
-                                    "particles", "paper", "neutron_proton_step"),
+                                    "particles_observer", "paper", "neutron_proton_step"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
                       "screening_targets", "reading_point"),
@@ -442,22 +443,25 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                          "particle_bounds"),
     "Quantum mechanics on the walk": ("est_quantum", "foundation_bounds"),
     "Electromagnetism and light": ("est_electromagnetism", "interaction"),
-    "Phases and the clock": ("phase_reach",),
-    "Units: the tick, the bit and the mass scale": ("tick_and_bit", "tree", "mass_scale", "one_seesaw", "twos"),
+    "Phases and the clock": ("phase_reach_modem",),
+    "Units: the tick, the bit and the mass scale": ("tick_and_bit", "tick_and_bit_observer", "tree", "mass_scale",
+                                                    "one_seesaw", "twos"),
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds", "size_two", "bit_readings",
                                             "body", "boosts"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
-    "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders", "order_tick"),
+    "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders_machine", "orders_observer",
+                                                   "order_tick"),
     "The three sides: machine, modem and observer": ("sides", "labels"),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
                                                           "bracket", "coincidence"),
     "Thermodynamics": ("est_thermodynamics",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",
                                                                        "est_gravitation"),
-    "The screen, the bulk and the fluid": ("bulk_boundary", "honeycomb_in_e10", "fluid", "meeting_fluid", "tick_screen",
+    "The screen, the bulk and the fluid": ("bulk_boundary", "bulk_boundary_observer", "honeycomb_in_e10_modem",
+                                           "fluid", "meeting_fluid", "tick_screen",
                                            "tick_sides", "walkers_fluid", "three_sides", "screen_depth",
                                            "screen_algebra"),
-    "The expanding universe": ("est_cosmology", "dark_energy", "cosmology_bounds", "universe_count"),
+    "The expanding universe": ("est_cosmology", "dark_energy", "cosmology_bounds", "universe_count_observer"),
     "The early universe": ("first_cascade", "freeze_out", "bbn_targets", "cold_start", "reheating"),
     "Dark matter": ("higher",),
     "The nuclei": ("force", "few_body", "deformation", "chart", "decays", "established_nuclei", "rotor", "end_of_table",

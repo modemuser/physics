@@ -63,7 +63,8 @@ def slot(root: Root) -> frozenset[int]:
 
 @lru_cache(maxsize=1)
 def neutrinos() -> tuple[Root, ...]:
-    return tuple(p.root for p in P.all_particles() if p.name == "L" and p.charge == 0)
+    from physics.observer import dictionary
+    return tuple(p.root for p in P.all_particles() if dictionary.name(p) == "L" and p.charge == 0)
 
 
 def disjoint(s: frozenset[int], t: frozenset[int]) -> bool:
@@ -392,7 +393,8 @@ def free_filling(core: tuple[Root, Root] | None = None) -> list[tuple[int, float
 # ---------------------------------------------------------------- run 2358: carriers by kind, the Higgs-type relation
 @lru_cache(maxsize=1)
 def _names_and_charges() -> Mapping[Root, tuple[str, Fraction]]:
-    return freeze({tuple(p.root): (p.name, Fraction(p.charge)) for p in P.all_particles()})
+    from physics.observer import dictionary
+    return freeze({tuple(p.root): (dictionary.name(p), Fraction(p.charge)) for p in P.all_particles()})
 
 
 def carrier_kinds() -> dict[tuple[str, str], int]:

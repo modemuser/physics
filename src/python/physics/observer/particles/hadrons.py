@@ -20,6 +20,7 @@ from typing import Sequence
 
 from physics.math import kind as P
 from physics.math.kind.invariants import charge, check_confined, check_pauli
+from physics.observer import dictionary
 
 Flavour = tuple[str, int]
 UP, DOWN, STRANGE = ("u", 0), ("d", 0), ("d", 1)
@@ -28,7 +29,7 @@ UP, DOWN, STRANGE = ("u", 0), ("d", 0), ("d", 1)
 def quark(kind: str, colour: int, place: int = 0) -> P.Particle:
     t3 = Fraction(1, 2) if kind == "u" else Fraction(-1, 2)
     hits = [p for p in P.all_particles()
-            if p.name == "Q" and p.T3 == t3 and p.colour[colour] == 1 and p.places == (place,)]
+            if dictionary.name(p) == "Q" and p.T3 == t3 and p.colour[colour] == 1 and p.places == (place,)]
     if len(hits) != 1:
         raise ValueError(f"no single quark {kind} of colour {colour} at place {place}")
     check_pauli(hits[0])
@@ -62,7 +63,7 @@ def baryon_charge(*flavours: Flavour) -> Fraction:
 
 def pi0_count(place: int = 0) -> Fraction:
     """N_c sum over the left-handed u and d of one family, all colours, of 2 T3 Q^2."""
-    return sum((2 * p.T3 * p.charge ** 2 for p in P.all_particles() if p.name == "Q" and p.places == (place,)),
+    return sum((2 * p.T3 * p.charge ** 2 for p in P.all_particles() if dictionary.name(p) == "Q" and p.places == (place,)),
                Fraction(0))
 
 

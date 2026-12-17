@@ -12,6 +12,7 @@ import numpy as np
 from physics.math import alphabet, e8, kind as P
 from physics.math.e8 import Root
 from physics.machine import tick
+from physics.observer import dictionary
 
 _W = np.array(tick.tick_matrix(), dtype=float)
 _ROW = np.array(e8.THETA, dtype=float) @ np.array(e8.CARTAN, dtype=float)
@@ -30,7 +31,7 @@ def modes(name: str) -> list[tuple[float, float]]:
     """(E, p) of the ring modes k = 0..4 of a name with five ring places, from its first root."""
     Qe, Qo = _sides_forms()
     W6 = np.linalg.matrix_power(_W, 6)
-    a0 = np.array(next(p.root for p in P.all_particles() if p.name == name), dtype=float)
+    a0 = np.array(next(p.root for p in P.all_particles() if dictionary.name(p) == name), dtype=float)
     orb = [a0]
     for _ in range(4):
         orb.append(W6 @ orb[-1])

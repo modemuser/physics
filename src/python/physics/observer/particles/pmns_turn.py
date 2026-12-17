@@ -49,6 +49,7 @@ from physics.observer.particles import masses as Ms
 from physics.data import pdg
 from physics.observer.particles import mixing as X
 from physics.observer.particles import pmns_guesses as G
+from physics.observer import dictionary
 
 FAMILIES = X.FAMILIES
 N = len(FAMILIES)
@@ -180,7 +181,7 @@ def _ring_simple_roots() -> list[tuple[int, ...]]:
     out = []
     for i in range(Ms.RING - 1):
         want = tuple(1 if k == i else -1 if k == i + 1 else 0 for k in range(Ms.RING))
-        (p,) = [p for p in P.all_particles() if p.name == "ring" and p.ring == want]
+        (p,) = [p for p in P.all_particles() if dictionary.name(p) == "ring" and p.ring == want]
         out.append(p.root)
     return out
 

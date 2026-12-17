@@ -15,11 +15,12 @@ from physics.modem.modulation.loop import YEAR
 from physics.modem.demodulation import durations as D
 from physics.modem.screen import places as PL
 from physics.observer.nuclei import seesaws as S
+from physics.observer import dictionary
 
 SLOTS = S.all_slots()
 K0 = SLOTS[0]
 K_H = next(k for k in SLOTS if len(k & K0) == 1)
-QQQ = [t for t in S.quark_triples(K0, "p") if all(P.particle(q).name == "Q" for q in t)][0]
+QQQ = [t for t in S.quark_triples(K0, "p") if all(dictionary.name(P.particle(q)) == "Q" for q in t)][0]
 
 
 def test_a_proton_is_one_place_and_moves_as_its_root() -> None:

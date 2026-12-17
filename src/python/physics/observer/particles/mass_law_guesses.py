@@ -51,6 +51,7 @@ from physics.observer.particles import masses as Ms
 from physics.data import pdg as M
 from physics.observer.particles import quark_angle as QA
 from physics.observer.matter.thermo.modem_information import HINGE_U
+from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -106,7 +107,7 @@ def _m(s) -> float:
 
 @lru_cache(maxsize=1)
 def w_root_mass() -> float:
-    (s,) = {C.sides(p.root) for p in P.of(W_KIND)}
+    (s,) = {C.sides(p.root) for p in dictionary.of(W_KIND)}
     return _m(s)
 
 
@@ -115,7 +116,7 @@ def w_root_mass() -> float:
 @lru_cache(maxsize=1)
 def higgs_shaped() -> tuple[P.Particle, ...]:
     """the neutral L (H_d) and neutral Lbar (H_u) roots"""
-    return tuple(p for p in P.all_particles() if p.name in HIGGS_SHAPED and p.charge == 0)
+    return tuple(p for p in P.all_particles() if dictionary.name(p) in HIGGS_SHAPED and p.charge == 0)
 
 
 @lru_cache(maxsize=1)
@@ -129,7 +130,7 @@ def higgs_pair_census() -> Mapping[tuple, int]:
                 continue
             whole = C.sides(C.vsum((a.root, b.root)))
             parts = C.add(C.sides(a.root), C.sides(b.root))
-            out[(a.name, b.name, inner(a.root, b.root), whole, parts)] += 1
+            out[(dictionary.name(a), dictionary.name(b), inner(a.root, b.root), whole, parts)] += 1
     return freeze(dict(out))
 
 
@@ -212,11 +213,11 @@ def boson_share_of_roots() -> dict[str, Fraction]:
     count give the sum rule's half?"""
     ps = P.all_particles()
     n = len(ps)
-    gauge = sum(1 for p in ps if p.name in (W_KIND, "gluon", X_KIND))
+    gauge = sum(1 for p in ps if dictionary.name(p) in (W_KIND, "gluon", X_KIND))
     higgs = len(higgs_shaped())
-    doublets = sum(1 for p in ps if p.name in HIGGS_SHAPED)
+    doublets = sum(1 for p in ps if dictionary.name(p) in HIGGS_SHAPED)
     return {"gauge": Fraction(gauge, n), "neutral Higgs-shaped": Fraction(higgs, n),
-            "doublets L, Lbar": Fraction(doublets, n), "W of the gauge": Fraction(len(P.of(W_KIND)), gauge)}
+            "doublets L, Lbar": Fraction(doublets, n), "W of the gauge": Fraction(len(dictionary.of(W_KIND)), gauge)}
 
 
 # ------------------------------------------------------------------------------------------------ 1. the Higgs: ratios
@@ -344,7 +345,7 @@ def measured_masses() -> Mapping[str, float]:
 
 
 def _single_sides() -> dict[str, tuple[int, int]]:
-    (w,) = {C.sides(p.root) for p in P.of(W_KIND)}
+    (w,) = {C.sides(p.root) for p in dictionary.of(W_KIND)}
     return {"W": w, "Z": w, "H": higgs_pair(), "p": C.composite_sides("p", "whole", "left")}
 
 
@@ -412,7 +413,7 @@ def x_prediction(form: str | None = None, rule: str | None = None) -> dict:
     """the X root (10, 5) on the best form (its ring mean, like the W), on the sides read against the W, and the
     package's own X mass where alpha_2 = alpha_3 meet (GeV)"""
     form, rule = (form, rule) if form else best_form()
-    (s,) = {tuple(sorted(C.sides(p.root), reverse=True)) for p in P.of(X_KIND)}
+    (s,) = {tuple(sorted(C.sides(p.root), reverse=True)) for p in dictionary.of(X_KIND)}
     fit = uniform_form(form, rule)
     return {"sides": s, "form_GeV": fit["M"] * g_of(s, form) * (1 + 1.0),
             "on_W_GeV": _m(s) / w_root_mass() * measured_gev(SINGLES["W"]),

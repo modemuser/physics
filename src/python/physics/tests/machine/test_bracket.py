@@ -60,6 +60,7 @@ from physics.modem import day_sums
 from physics.math.e8 import coxeter
 from physics.tests.targets import expected_failure, run_module
 from physics.modem.screen import raster_meetings as MP
+from physics.observer import dictionary
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 ZERO = e8.Root((0,) * RANK)
@@ -443,7 +444,7 @@ def test_e8_on_its_golden_half_is_elser_and_sloanes_quasicrystal() -> None:
     phi = alphabet.phi()
     C = np.array(e8.CARTAN, dtype=float)
     R = np.array(ROOTS, dtype=float)
-    for P in icosian.galois_halves():
+    for P in icosian.galois_halves(tick.applied()):
         X = R @ P.T
         nrm = np.einsum('ij,jk,ik->i', X, C, X)
         big, small = nrm.max(), nrm.min()
@@ -617,7 +618,7 @@ def test_the_algebras_tick_makes_the_electrons_ring_of_five_a_ring_of_ten() -> N
     from physics.math import kind as particles
     W = B.tick_lift(tick.STANDARD_ORDER)
     signed = [r for r in orbits(tick.tick_matrix()) if len(r) == 5 and B.ring_signs(W, [r]) == {(5, -1): 1}]
-    assert sorted(particles.particle(e8.Root(r[0])).name for r in signed) == ['e', 'e^c']
+    assert sorted(dictionary.name(particles.particle(e8.Root(r[0]))) for r in signed) == ['e', 'e^c']
     e = M.electron_roots()[0]
     assert B.ring_modes(W, e) == {F(k, 10) for k in (1, 3, 5, 7, 9)}
     neutral = next(r for r in orbits(tick.tick_matrix()) if len(r) == 5 and r not in signed)

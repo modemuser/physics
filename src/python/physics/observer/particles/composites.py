@@ -43,6 +43,7 @@ from physics.modem.screen import reflect
 from physics.observer.particles import hadrons as H
 from physics.data import pdg as M
 from physics.observer.particles.quark_angle import side_product
+from physics.observer import dictionary
 
 Sides = tuple[int, int]
 RANK = len(P.CS5[0])                                       # the eight coordinates of a root
@@ -176,7 +177,7 @@ def vertices() -> Mapping[tuple[str, str, str], frozenset]:
     """(gamma's kind, the two parts' kinds sorted) -> the defects that occur"""
     out: dict[tuple[str, str, str], set] = {}
     for g, a, b in root_sums():
-        key = (g.name,) + tuple(sorted((a.name, b.name)))
+        key = (dictionary.name(g),) + tuple(sorted((dictionary.name(a), dictionary.name(b))))
         out.setdefault(key, set()).add(defect(a.root, b.root))
     return freeze({k: frozenset(v) for k, v in out.items()})
 
@@ -196,15 +197,15 @@ def kind_energy_momentum() -> dict[str, tuple[int, int]]:
     out = {}
     for p in P.all_particles():
         E, D = energy_momentum(sides(p.root))
-        out[p.name] = (E, abs(D))
+        out[dictionary.name(p)] = (E, abs(D))
     return out
 
 
 def pair_u(kind_a: str, kind_b: str) -> Counter:
     """every pair of roots of two kinds summed as one vector: (<a, b>, share a ring place, |u|, charge) -> count"""
     out = Counter()
-    for a in P.of(kind_a):
-        for b in P.of(kind_b):
+    for a in dictionary.of(kind_a):
+        for b in dictionary.of(kind_b):
             s = sides(vsum((a.root, b.root)))
             u = u_of(s)
             out[(inner(a.root, b.root), bool(set(a.places) & set(b.places)), None if u is None else abs(u),
@@ -246,7 +247,7 @@ def quark_roots(name: str) -> list[P.Particle]:
 
 def gluon_cycle() -> list[P.Particle]:
     """three gluon roots whose colour weights run round the three colours (the colourless set of three)"""
-    by_colour = {p.colour: p for p in P.of("gluon")}
+    by_colour = {p.colour: p for p in dictionary.of("gluon")}
     n = len(P.COLOUR)
     cyc = []
     for i in range(n):
@@ -277,7 +278,7 @@ def composite_sides(name: str, rule: str, content: str) -> Sides:
     if content in ("left", "left+gluons", "dirac"):
         parts += [sides(p.root) for p in qs]
     if content in ("right", "dirac"):
-        parts += [sides(P.of(SINGLET[f[0]])[0].root) for f in fl]
+        parts += [sides(dictionary.of(SINGLET[f[0]])[0].root) for f in fl]
     if content == "left+gluons":
         parts += [sides(g.root) for g in _gluons(name)]
     return add(*parts)
@@ -301,7 +302,7 @@ def binding(name: str) -> Sides:
 def summed_kind(name: str) -> str | None:
     """the kind of the summed quark vector when it is a root"""
     v = vsum(p.root for p in quark_roots(name))
-    return P.particle(v).name if inner(v, v) == inner(P.all_particles()[0].root, P.all_particles()[0].root) else None
+    return dictionary.name(P.particle(v)) if inner(v, v) == inner(P.all_particles()[0].root, P.all_particles()[0].root) else None
 
 
 def whole_place_independent() -> bool:

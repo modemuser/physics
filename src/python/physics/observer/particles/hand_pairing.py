@@ -37,6 +37,7 @@ from physics.math.e8 import inner
 from physics.observer.particles import composites as C
 from physics.observer.particles import masses as Ms
 from physics.observer.particles import quark_angle as QA
+from physics.observer import dictionary
 
 SECTORS = {"leptons": "e|L", "up": "u|Qu", "down": "d|Qd"}       # sector -> the package's Dirac table
 BRANCHES = {"leptons": ("leptons",), "up": ("up", "minus_up"), "down": ("down", "minus_down")}
@@ -261,7 +262,7 @@ def colour_sum_u(sector: str) -> frozenset:
 def with_one_gluon_u(sector: str) -> frozenset:
     """|u| of a joined pair fused with one gluon root (every gluon)"""
     return frozenset(abs(C.u_of(C.sides(C.vsum((a, b, g.root))))) for a, b in joined_pairs(sector)
-                     for g in P.of("gluon"))
+                     for g in dictionary.of("gluon"))
 
 
 @disk_cache

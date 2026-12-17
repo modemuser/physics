@@ -53,6 +53,7 @@ from physics.modem.modulation import two_ticks as T
 from physics.machine.tick import DAY
 from physics.modem.translation import families_from_the_side as FS
 from physics.data import pdg as PM
+from physics.observer import dictionary
 
 GRAM = TR.GRAM
 LEFT_KINDS: tuple[P.Kind, ...] = (P.KIND_10_MIXED, P.KIND_10_COLOUR, P.KIND_10_WEAK, P.KIND_5B_COLOUR, P.KIND_5B_WEAK)
@@ -125,7 +126,7 @@ def _triangles(roots: Sequence[Root], name: str, order: Sequence[tuple[Fraction,
             g = sorted(g, key=lambda rw: list(order).index(rw[1]))
         else:
             g = sorted(g, key=lambda rw: P.particle(rw[0]).colour)
-        out.append(Triangle(P.particle(g[0][0]).name, tuple(r for r, _ in g), sp.ImmutableMatrix(off),
+        out.append(Triangle(dictionary.name(P.particle(g[0][0])), tuple(r for r, _ in g), sp.ImmutableMatrix(off),
                             tuple(w for _, w in g)))
     return sorted(out, key=lambda t: (t.name, t.roots))
 

@@ -42,6 +42,7 @@ from physics.modem import screen
 from physics.observer.quantum import thread
 from physics.machine import tick
 from physics.observer.spacetime.net import FORWARD, LINKS, Net, box, green_table
+from physics.observer import dictionary
 
 _np_where: Any = getattr(np, "where")
 _np_repeat: Any = getattr(np, "repeat")
@@ -156,8 +157,8 @@ def bitstream_charges() -> dict[str, Any]:
     """Derive q_e and q_p from BitStream carrier modes via pipeline.pipeline_charge [run 2260]."""
     chis = screen.five_chi()
     e_minus = tuple(-x for x in chis[0])
-    u_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "u"]
-    d_quarks = [r for r in e8.ROOTS if particles.particle(r).name == "d"]
+    u_quarks = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "u"]
+    d_quarks = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "d"]
     q_e = float(pipeline.pipeline_charge(e_minus))
     q_u = float(pipeline.pipeline_charge(u_quarks[0]))
     q_d = float(pipeline.pipeline_charge(d_quarks[0]))

@@ -67,7 +67,7 @@ def test_alphabet_through_the_six_layers() -> None:
     med = storeys.pair_mediant_shares(p_root, e_root)
     assert med["sigma_o"] + med["sigma_e"] == 1
     # Any colourless 3-quark proton triple has total (mu, xi) = (0, 0)
-    coloured = [x for x in particles.all_particles() if x.name != "gluon" and dictionary.hour_pair(x.root) != (0, 0)]
+    coloured = [x for x in particles.all_particles() if dictionary.name(x) != "gluon" and dictionary.hour_pair(x.root) != (0, 0)]
     up = [x.root for x in coloured if x.charge == Fraction(2, 3)]
     down = [x.root for x in coloured if x.charge == Fraction(-1, 3)]
     triple = next((a, b, c) for a in up for b in up if b > a for c in down

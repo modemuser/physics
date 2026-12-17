@@ -17,7 +17,7 @@ t = 0..29; particle labels are `particles` (one set, the tick's frame).
 The package follows the storeys, from what is counted to what is measured, and then the ladder of scale a physicist
 climbs: particles, nuclei, atoms, molecules (13 Dec 2026):
 
-    e8/          Root (a root as a vector: -r its opposite, a + b, a @ b; r.name, r.charge, r.bits); the roots,
+    e8/          Root (a root as a vector: -r its opposite, a + b, a @ b; r.particle, r.charge); the roots,
                  reflections, Weyl orders; lattice (the 120 lines, frames, theta series); series (E_n's numbers);
                  icosian (E8 as the icosians)
     machine/     three labels on E8 (run 2771): tick (w, the nine reflections once each, and its order, the day); chronon
@@ -64,11 +64,12 @@ Runs before 2311 (`sims/`) imported the flat layout of the package (e.g. `physic
     from physics import e8
     from physics.modem import readout, day_sums
     from physics import particles
+    from physics.observer import dictionary
     from physics.modem import projection
     from physics.modem.stack import frame
     r = e8.ROOTS[100]
     p = particles.particle(r)
-    print(r, p.name, p.places, p.charge, p.Y, p.T3)    # name, ring places, charge Q = T3 + Y
+    print(r, dictionary.name(p), p.places, p.charge, p.Y, p.T3)    # name, ring places, charge Q = T3 + Y
     print(readout.bits(r)); E, Q = readout.counts(r); print(E, Q, day_sums.day_sum(r))
     h = projection.from_counts(E, Q) if Q else None
     print(h.u, h.N, h.psi2)                      # clock N = E/Q and ruler (2 omega)^2

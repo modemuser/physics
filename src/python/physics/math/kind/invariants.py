@@ -72,14 +72,12 @@ def baryon(ps: Iterable[P.Particle]) -> Fraction:
     return sum((Fraction(p.triality, 3) for p in ps if p.hand), Fraction(0))
 
 
-def lepton(ps: Iterable[P.Particle], k0: int | None = None) -> Fraction:
+def lepton(ps: Iterable[P.Particle], k0: int) -> Fraction:
     """Lepton number: B - (B - L), with B - L the Cartan charge of particles.b_minus_l on the four families leaving out
     the ring place k0 (run 2320). One for a lepton, minus one for an antilepton, nothing for the Higgs-like doublets
-    (L roots off k0); off the families it is whatever this leaves. Not linear in the roots (B is not)."""
+    (L roots off k0); off the families it is whatever this leaves. Not linear in the roots (B is not). Which k0 is the
+    observer's (config ring_place_set_aside, read by the caller: math reads no setting, 18 Dec)."""
     ps = list(ps)
-    if k0 is None:
-        from physics import config
-        k0 = int(config.get("ring_place_set_aside"))
     return baryon(ps) - sum((P.b_minus_l(p, k0) for p in ps), Fraction(0))
 
 

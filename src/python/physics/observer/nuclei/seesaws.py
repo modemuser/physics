@@ -114,8 +114,9 @@ def closure(k: Slot, l: Slot) -> list[Root]:
 
 def names(r: Root) -> tuple[str, Fraction]:
     """the package's own label of a root (particles, the one label set) and its charge"""
+    from physics.observer import dictionary
     p = particles.particle(r)
-    return p.name, p.charge
+    return dictionary.name(p), p.charge
 
 def loop_sign() -> set[int]:
     """the w() seesaw's own loop on each slot, eps(w, proton) eps(-w, neutron): proton -> neutron -> proton (run 2364)"""
@@ -132,7 +133,7 @@ def quark_triples(k: Slot, which: str = "p") -> tuple[tuple[Root, Root, Root], .
     from physics.observer import dictionary as L
     target, charges = {"p": (proton(k), (F(2, 3), F(2, 3), F(-1, 3))),
                        "n": (neutron(k), (F(2, 3), F(-1, 3), F(-1, 3)))}[which]
-    col = [Root(x.root) for x in particles.all_particles() if x.name != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    col = [Root(x.root) for x in particles.all_particles() if L.name(x) != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
     a_s, b_s, c_s = ([r for r in col if particles.particle(r).charge == q] for q in charges)
     found = {tuple(sorted((a, b, c))) for a in a_s for b in b_s for c in c_s
              if len({a, b, c}) == 3 and a + b + c == Root(target)}

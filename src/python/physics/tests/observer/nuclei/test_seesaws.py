@@ -10,6 +10,7 @@ from physics.observer.nuclei import seesaws as S
 from physics.observer.nuclei.force import day_product as day_force
 from physics.observer.nuclei import spin_isospin
 from physics.observer.nuclei import slots
+from physics.observer import dictionary
 
 
 def test_the_seesaws_carry_the_package_labels() -> None:
@@ -156,9 +157,9 @@ def test_the_light_view_and_the_body_view() -> None:
     Y = sp.Matrix([sp.Rational(str(PA.particle(r).Y)) for r in roots])
     assert sp.Matrix.hstack(v["shared"], Y).rank() == 1
     u = v["unseen"]
-    g = u / max(abs(x) for x in u if PA.particle(roots[list(u).index(x)]).name != "ring" and x != 0)
+    g = u / max(abs(x) for x in u if dictionary.name(PA.particle(roots[list(u).index(x)])) != "ring" and x != 0)
     for i, r in enumerate(roots):
-        name = PA.particle(r).name
+        name = dictionary.name(PA.particle(r))
         if name in ("W", "X", "gluon"):
             assert g[i] == 0
         elif name != "ring":
@@ -235,5 +236,5 @@ def test_hydrogen_as_its_seesaw_pair_is_hydrogen_on_even_ticks_and_neutron_neutr
             assert (v in idx) == (len(k & l) == 1)
             if v in idx:
                 sums += 1
-                assert particles.particle(v).name == "ring" and int(E.PURE[idx[v]]) == 5
+                assert dictionary.name(particles.particle(v)) == "ring" and int(E.PURE[idx[v]]) == 5
     assert sums == 60

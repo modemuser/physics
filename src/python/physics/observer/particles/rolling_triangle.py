@@ -65,6 +65,7 @@ from physics.modem.translation import families_from_the_side as FS
 from physics.modem.translation import family_wheel as FW
 from physics.observer.particles import family_ladder as FL
 from physics.observer.particles import mixing as X
+from physics.observer import dictionary
 
 SILENT, *ROLLED = T.CLOCKS               # the clock of two is silenced; three and five each advance by one
 FAMILIES = X.FAMILIES
@@ -195,7 +196,7 @@ def orbit_lengths(name: str) -> set[int]:
     """The lengths of R's orbits on the left-handed roots of the name."""
     R, out = rolling(), set()
     for p in P.all_particles():
-        if p.name == name and p.hand == 1:
+        if dictionary.name(p) == name and p.hand == 1:
             x, n = act(R, p.root), 1
             while x != p.root:
                 x, n = act(R, x), n + 1

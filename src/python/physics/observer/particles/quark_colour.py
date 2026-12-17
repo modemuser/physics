@@ -40,7 +40,8 @@ from physics.cache import disk_cache, freeze
 from physics.data import codata
 from physics.math.alphabet import DALETH
 from physics.modem.translation import unification as U
-from physics.math.kind import COLOUR, of
+from physics.math.kind import COLOUR
+from physics.observer.dictionary import of
 from physics.observer.particles import hand_pairing as H
 from physics.data import pdg as M
 from physics.observer.particles import quark_angle as K

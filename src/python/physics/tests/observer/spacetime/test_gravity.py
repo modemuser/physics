@@ -20,6 +20,7 @@ from physics.modem.translation import momentum as Mm
 from physics.modem.screen.places import Places
 from physics.observer.spacetime import gravity, net
 from physics.modem.projection.reading_point import reading_point
+from physics.observer import dictionary
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
@@ -129,8 +130,8 @@ def test_CRY_NEW_263_gravity_on_the_four_link_screen() -> None:
 def test_owed_places_have_no_gravitational_backreaction() -> None:
     """Owed: two bodies in modem.screen.places.Places (an electron and a quark) do not deflect each other over a year
     (120 ticks): both keep zero spatial energy move and return to their exact starting link coordinates."""
-    e_root = next(p.root for p in P.all_particles() if p.name == "e")
-    q_root = next(p.root for p in P.all_particles() if p.name == "Q")
+    e_root = next(p.root for p in P.all_particles() if dictionary.name(p) == "e")
+    q_root = next(p.root for p in P.all_particles() if dictionary.name(p) == "Q")
     m = Places()
     pe = m.add([e_root], at=(0, 0, 0, 0))
     pq = m.add([q_root], at=(20, 20, 20, 20))

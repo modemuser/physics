@@ -12,6 +12,7 @@ from physics.machine import tick
 from physics.modem import day_sums
 from physics.modem.screen import chronons as chronons
 from physics.modem.screen import chronon_meetings as WM
+from physics.observer import dictionary
 
 ROOTS = F._ROOTS
 
@@ -63,8 +64,8 @@ def test_an_elastic_reflection_keeps_both_day_sums_and_turns_the_light() -> None
 def test_a_quark_off_an_antiquark_comes_back_half_a_turn_on() -> None:
     """For every Q light and Qbar body with exactly one elastic reflection, the light comes back on its own ring of
     thirty, shifted by fifteen ticks: half a turn."""
-    Q = [r for r in ROOTS if P.particle(r).name == "Q"]
-    Qb = [r for r in ROOTS if P.particle(r).name == "Qbar"]
+    Q = [r for r in ROOTS if dictionary.name(P.particle(r)) == "Q"]
+    Qb = [r for r in ROOTS if dictionary.name(P.particle(r)) == "Qbar"]
     got = Counter()
     for a in Q:
         for b in Qb:
@@ -89,7 +90,7 @@ def test_the_chronons_reflects_when_one_elastic_hand_over_exists_and_unsteps() -
     assert ev is not None and ev.kind == "reflect"
     a2, b2 = w.chronons[ia].root, w.chronons[ib].root
     assert a2 + b2 == a + b and (a2, b2) != (a, b)
-    assert P.particle(a2).name == P.particle(a).name and P.particle(b2).name == P.particle(b).name
+    assert dictionary.name(P.particle(a2)) == dictionary.name(P.particle(a)) and dictionary.name(P.particle(b2)) == dictionary.name(P.particle(b))
     frame = w.tick()
     assert dict(frame.bits)[ia] == w.bit(a2) and dict(frame.bits)[ib] == w.bit(b2)
     assert w.bits(0, 2)[ia]["turned"] == (1,)

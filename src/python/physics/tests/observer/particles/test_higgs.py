@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from physics.math.e8 import ROOTS
 from physics.math.kind import particle
+from physics.observer import dictionary
 
 
 def test_the_hand_of_a_colourless_root_is_its_hypercharge_mod_five() -> None:
@@ -18,7 +19,7 @@ def test_the_hand_of_a_colourless_root_is_its_hypercharge_mod_five() -> None:
         if len(set(p.colour)) == 1:
             assert (p.grade - 2 * int(2 * p.Y)) % 5 == 0          # g = 4Y = 2 (2Y) mod 5
     higgs = {r for r in R if P[r].colour == (0, 0, 0) and abs(P[r].T3) == Fraction(1, 2) and abs(P[r].Y) == Fraction(1, 2)}
-    assert len(higgs) == 40 and {(P[r].name, P[r].hand) for r in higgs} == {("L", 1), ("Lbar", -1)}
+    assert len(higgs) == 40 and {(dictionary.name(P[r]), P[r].hand) for r in higgs} == {("L", 1), ("Lbar", -1)}
     add = lambda a, b: tuple(x + y for x, y in zip(a, b))
     assert not any(add(a, b) in higgs for a in R if P[a].hand == 1 for b in R if P[b].hand == -1)
     shapes = set()
@@ -27,7 +28,7 @@ def test_the_hand_of_a_colourless_root_is_its_hypercharge_mod_five() -> None:
         for a in R:
             b = tuple(-x - y for x, y in zip(h, a))
             if b in RS and P[a].hand == P[b].hand != 0:
-                shapes.add(tuple(sorted((P[a].name, P[b].name))) + (P[h].name,))
+                shapes.add(tuple(sorted((dictionary.name(P[a]), dictionary.name(P[b])))) + (dictionary.name(P[h]),))
     assert shapes == {("Q", "u^c", "Lbar"), ("Q", "d^c", "L"), ("L", "e^c", "L"),
                       ("Qbar", "u", "L"), ("Qbar", "d", "Lbar"), ("Lbar", "e", "Lbar")}
 
@@ -39,6 +40,7 @@ def test_icosian_products_of_the_doublet_roots() -> None:
     the sums L + Lbar (400) are 240 non-roots, 120 ring, 20 W, 20 zero."""
     import collections
     from physics.math.e8 import icosian as I
+    from physics.machine import tick
     from physics.math.kind import CS5, _weight, _y, _Y
     R = [tuple(int(c) for c in r) for r in ROOTS]
     RS = set(R)
@@ -46,7 +48,7 @@ def test_icosian_products_of_the_doublet_roots() -> None:
     higgs = [r for r in R if P[r].colour == (0, 0, 0) and abs(P[r].T3) == Fraction(1, 2) and abs(P[r].Y) == Fraction(1, 2)]
     L = [r for r in higgs if P[r].hand == 1]
     Lb = [r for r in higgs if P[r].hand == -1]
-    ic = I.Icosians(unit=I.orbits()[0][0])
+    ic = I.Icosians(I.orbits(tick.applied())[0][0], tick.applied())
     kinds: collections.Counter = collections.Counter()
     handless = 0
     for a in L:
@@ -57,7 +59,7 @@ def test_icosian_products_of_the_doublet_roots() -> None:
                 g = (2 * sum(w)) % 5
                 g = g - 5 if g > 2 else g
                 if p in RS:
-                    kinds[("root", P[p].name, P[p].hand)] += 1
+                    kinds[("root", dictionary.name(P[p]), P[p].hand)] += 1
                 else:
                     kinds[("not a root", ic.norm(p), g)] += 1
                 if g == 0 and len(set(w[:3])) == 1 and abs(sum((a_ * b_ for a_, b_ in zip(w, _Y)), Fraction(0))) == Fraction(1, 2):
@@ -69,7 +71,7 @@ def test_icosian_products_of_the_doublet_roots() -> None:
     assert kinds[("root", "W", 0)] == 8 and kinds[("root", "e", -1)] == 8
     assert sum(v for k, v in kinds.items() if k[0] == "not a root") == 72 + 4 * 32
     assert {k[1] for k in kinds if k[0] == "not a root"} == {(5, -3)}
-    sums = collections.Counter(P[tuple(x + y for x, y in zip(a, b))].name if tuple(x + y for x, y in zip(a, b)) in RS
+    sums = collections.Counter(dictionary.name(P[tuple(x + y for x, y in zip(a, b))]) if tuple(x + y for x, y in zip(a, b)) in RS
                                else ("zero" if not any(x + y for x, y in zip(a, b)) else "not a root") for a in L for b in Lb)
     assert dict(sums) == {"not a root": 240, "ring": 120, "W": 20, "zero": 20}
 

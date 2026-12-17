@@ -19,7 +19,7 @@ from physics.math.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, p
 from physics.math.e8 import Root, series as S
 from physics.modem.screen import reflect
 from physics.machine import tick
-from physics.modem import day_sums
+from physics.modem import day_sums, readout
 from physics.modem.projection import lens
 from physics.modem import modulation
 from physics.modem.modulation import tick_laws
@@ -51,7 +51,7 @@ def e0_summary() -> dict[str, object]:
 
 
 def _day_bit_counts(r: Root) -> tuple[int, int]:
-    q = sum(1 for b in r.bits if b != 0)
+    q = sum(1 for b in readout.bits(r) if b != 0)
     return DALETH - q, q
 
 
@@ -138,8 +138,8 @@ def _sm_families() -> list[set[tuple[int, ...]]]:
     out: list[set[tuple[int, ...]]] = []
     for a in range(5):
         for pr in pairs:
-            s15 = ([p for p in ps if p.name in ("Q", "u^c", "e^c") and p.places == (a,)]
-                   + [p for p in ps if p.name in ("d^c", "L") and p.places == pr])
+            s15 = ([p for p in ps if dictionary.name(p) in ("Q", "u^c", "e^c") and p.places == (a,)]
+                   + [p for p in ps if dictionary.name(p) in ("d^c", "L") and p.places == pr])
             out.append({tuple(p.root) for p in s15})
     return out
 

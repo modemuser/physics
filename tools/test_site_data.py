@@ -524,13 +524,7 @@ def check_nav(site_dir: str) -> None:
     assert "how the framework is built and checked" in nav_doc.lower()
     assert "how to use it" in nav_doc.lower()
     assert "who made it and why" in nav_doc.lower()
-    method_md = open(os.path.join(ROOT, "METHOD.md"), encoding="utf-8").read()
-    rules_toml = open(os.path.join(ROOT, "procedure", "rules.toml"), encoding="utf-8").read()
-    for src_name, src_txt in (("METHOD.md", method_md), ("procedure/rules.toml", rules_toml)):
-        low = " ".join(src_txt.lower().split())
-        assert "how it is built and checked" in low or "how the framework is built and checked" in low, src_name
-        assert "how to use it" in low, src_name
-        assert "who made it and why" in low, src_name
+    # the sections' purposes stand in SITE-NAV.md (above); the method page holds the method only (17 Dec)
     made_p = os.path.join(site_dir, "how-it-was-made.html")
     assert os.path.isfile(made_p), "missing site/how-it-was-made.html"
     made_html = open(made_p, encoding="utf-8").read()
@@ -732,19 +726,13 @@ def check_method(site_dir: str) -> None:
     assert method_sec is not None and [lab for _, lab, _ in method_sec[3]] == ["Method", "Proofs", "Progress"], method_sec
     about_sec = section_by_key("about")
     assert about_sec is not None and about_sec[1] == "About" and about_sec[2] == "how-it-was-made.html" and about_sec[3] == (), about_sec
-    assert "method.html#code" not in txt.split("</p>", 1)[0]
-    assert "<section id=\"code\"" in txt
     method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
-    assert 'href="method.html"' in method_sec and 'href="method.html#code"' in method_sec
-    for token in (
-        "test_config", "test_numbers", "test_sides", "lake build", "pdg_views.py", "nuclei/chart.py",
-        "src/python/physics", "physics/sides.py", "physics/observer/sheets/machine_sheet.py", "physics/observer/universe.py",
-        "test_established.py", "registry/data/", "src/lean/",
-    ):
+    assert 'href="method.html"' in method_sec
+    assert 'href="https://github.com/modemuser/physics/tree/main/src/python/physics"' in method_sec, "home: the Code link"
+    # the method page is an essay (17 Dec): its principles and the closing table of checks, no layout of the code
+    assert '<section id="code"' not in txt, "method.html: the code's layout is CONTRIBUTING.md's"
+    for token in ("test_config", "test_numbers", "test_sides", "test_targets"):
         assert token in txt, token
-    code_sec = txt.split('<section id="code"', 1)[1].split("</section>", 1)[0]
-    assert "https://github.com/modemuser/physics/tree/main/src/python/physics" in code_sec
-    assert "https://github.com/modemuser/physics/blob/main/src/python/physics/sides.py" in code_sec
     for kind, rel in re.findall(r"https://github\.com/modemuser/physics/(blob|tree)/main/([^'\"#?]+)", txt):
         target = os.path.join(ROOT, rel)
         if kind == "blob":
@@ -757,12 +745,13 @@ def check_method(site_dir: str) -> None:
 def check_method_titles(site_dir: str, txt: str) -> None:
     """The method page's headings are short titles (17 Dec: "the titles of the method sections are whole sentences,
     and it doesn't look good in the contents sidebar"): every heading at most five words after its number, the
-    contents sidebar lists "n. title" for each rule, each rule's full sentence still stands in its section, every
-    rule-n anchor stands, and every link to #rule-n anywhere in the built site resolves."""
+    contents sidebar lists "n. title" for each section of the essay and the closing table, each section's full
+    sentence still stands in it, every rule-n anchor stands, and every link to #rule-n anywhere in the built site
+    resolves."""
     import tomllib
     with open(os.path.join(ROOT, "procedure", "rules.toml"), "rb") as f:
         d = tomllib.load(f)
-    rules, parts = d["rule"], d.get("part", [])
+    rules = d["section"]          # the essay's sections (17 Dec), each a principle under "n. title"
     plain = lambda h: " ".join(html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u2019", "'").split())   # noqa: E731
     art = txt.split('<article class="wb">', 1)[1].split("</article>", 1)[0]
     heads = [plain(h) for h in re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", art, re.S)]
@@ -771,13 +760,13 @@ def check_method_titles(site_dir: str, txt: str) -> None:
     toc = re.search(r'<details class="wbtoc" id="wbtoc">(.*?)</details>', txt, re.S)
     assert toc, "method.html has no contents sidebar"
     listed = [plain(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", toc.group(1), re.S)]
-    want = [f"{r['number']}. {r['title']}" for r in rules] + [p["title"] for p in parts]
+    want = [f"{r['number']}. {r['title']}" for r in rules] + ["What holds each principle"]
     missing = [w for w in want if w not in listed]
     assert missing == [], f"method.html's contents sidebar lacks the short titles {missing}; it lists {listed}"
     for k, r in enumerate(rules):
         start = txt.find(f'id="rule-{r["number"]}"')
         assert start >= 0, f"method.html: no anchor rule-{r['number']}"
-        nxt = txt.find(f'id="rule-{rules[k + 1]["number"]}"', start) if k + 1 < len(rules) else txt.find("</article>", start)
+        nxt = txt.find(f'id="rule-{rules[k + 1]["number"]}"', start) if k + 1 < len(rules) else txt.find("What holds each principle", start)
         sec = plain(txt[start:nxt])
         sentence = " ".join(str(r["short"]).replace("`", "").split())
         assert sentence in sec, f"method.html: rule {r['number']}'s full sentence is not in its section: {sentence!r}"

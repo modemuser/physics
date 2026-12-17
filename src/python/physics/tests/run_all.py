@@ -21,7 +21,8 @@ from typing import Callable, cast
 
 from . import (registry, test_ansatze, test_cache, test_numwatch, test_targets, test_hypercube_page, test_numbers, test_config,
                test_objects, test_paper, test_abstract, test_one_text, test_paper_sheets, test_screen_figure,
-               test_sides, test_site_status, test_touched, test_introductions, test_procedure)
+               test_sides, test_site_status, test_touched, test_introductions, test_procedure,
+               test_commit_tool)
 from .math import test_universe_count, test_alphabet, test_counts, test_turn, test_cube, test_depth, test_markov
 from .math import test_tick_and_bit, test_tree
 from .observer import (test_si, test_scoreboard, test_labels, test_observer, test_pipeline, test_textbook_labels,
@@ -130,7 +131,7 @@ from .laws import test_established_reached
 MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("paper sheets", test_paper_sheets), ("site status", test_site_status), ("established", test_established), ("established/atomic_nuclear", test_est_atomic_nuclear), ("established/cosmology", test_est_cosmology), ("established/electromagnetism", test_est_electromagnetism), ("established/gauge", test_est_gauge), ("established/generations", test_est_generations), ("established/gravitation", test_est_gravitation), ("established/matter", test_est_matter), ("established/particles", test_est_particles), ("established/quantum", test_est_quantum), ("established/spacetime", test_est_spacetime), ("established/thermodynamics", test_est_thermodynamics), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
     ("scoreboard", test_scoreboard),
-    ("config", test_config), ("universe count", test_universe_count), ("ansatze", test_ansatze), ("cache", test_cache), ("alphabet", test_alphabet), ("counts", test_counts), ("turn", test_turn), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("touched", test_touched), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
+    ("config", test_config), ("universe count", test_universe_count), ("ansatze", test_ansatze), ("cache", test_cache), ("alphabet", test_alphabet), ("counts", test_counts), ("turn", test_turn), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("commit tool", test_commit_tool), ("touched", test_touched), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
     ("math/e8/icosian", test_icosian), ("e8/series overview", test_series_overview), ("e8/first numbers", test_first_numbers), ("storeys below", test_storeys_below), ("layers sheet", test_layers_sheet),
     ("modem/screen/raster", test_raster), ("modem/modulation/loop", test_loop), ("machine/chronon", test_chronons), ("machine/labels", test_machine_labels), ("modem/screen/reflect", test_reflect), ("machine/conservation", test_conservation), ("machine/two coxeter elements", test_two_coxeter_elements), ("machine/two ticks", test_two_ticks), ("modem/translation/trinification", test_trinification), ("universe", test_universe),
     ("collision/raster guards", test_raster_guards), ("collision/labels", test_collision_labels), ("collision/targets", test_collision_targets),

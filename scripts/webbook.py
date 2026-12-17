@@ -479,11 +479,6 @@ ANCHOR_ALIASES = {
         ('why-does-time-have-a-direction-and-why-did-the-world-start-in-order', 'why-does-time-have-a-direction-and-why-did-the-universe-start-in-order'),
         ('foundations--why-does-time-have-a-direction-and-why-did-the-world-start-in-order', 'foundations--why-does-time-have-a-direction-and-why-did-the-universe-start-in-order'),
     ],
-    'method': [
-        ('the-code-a-generator-with-the-world-as-its-test-suite', 'the-code'),
-        ('the-code-a-generator-with-the-chronons-as-its-test-suite', 'the-code'),
-        ('the-code-a-generator-tested-against-measurement', 'the-code'),
-    ],
     'book': [
         ('the-number-120', 'the-number-beth-120'),
         ('four-days-and-the-number-120-again', 'four-days-and-the-number-beth-again'),

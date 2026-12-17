@@ -4,9 +4,9 @@ Dec: "I want the tesseract to be length, duration, mass, and bit"), drawn as the
 rotation planes, the same 4-D perspective. The laws all sit at bit = 0 (k_B leaves every law, run 2769), a result shown
 inside it; entropy, information, temperature as an energy per bit sit off it. The yellow figure of the switches c, hbar,
 G, k_B (2^4 corners) is drawn inside it, the origin named as Okun names it. One switch of three shows the SI's tesseract
-over (T, L, M, Theta), unchanged, or the ladder from the tick (Tom: "how we can get from just ticks to bits, and then to
-length, which is a tick as well, and to mass"): tick, bit, length, mass, lit up as points of the same tesseract, each
-with its formula, its generation in the tree of the tick and the bit (run 2778) and its value from the package. The
+over (T, L, M, Theta), unchanged, or the tree from the tick, flat and 2-D (Tom, 17 Dec: "I have a simple picture like a
+tree in mind"): tree.tick_and_bit_tree as a family tree, its path tick, bit, area, mass lit with values from the
+package. An invert button draws the bits and SI views in the switches' own basis. The
 page is written into a temporary folder and its embedded data checked against the package (units, cube, tree, si,
 cheatsheet, views_sheet, mass_scale)."""
 from __future__ import annotations
@@ -265,22 +265,195 @@ def _gen(q: str) -> int:
     return t[cube.over_tick_and_bit(q)]
 
 
-def test_the_ladder_from_the_tick_has_four_steps_in_order() -> None:
-    """Target (Tom, 17 Dec: "how we can get from just ticks to bits, and then to length, which is a tick as well, and to
-    mass"): the third view is a ladder of four steps, tick, bit, length, mass, drawn on the bits tesseract's own points
-    (the same points lighting up): the tick at +e_T, the bit at +e_bit (k_B), the length c tick at +e_L, the mass at
-    +e_M; the tick's powers are the T axis."""
+def _cell_text(cell) -> str:
+    sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+    part = lambda name, x: "" if x == 0 else name if x == 1 else name + str(x).translate(sup)
+    return " ".join(t for t in (part("tick", cell[0]), part("bit", cell[1])) if t) or "1"
+
+
+def _named(n) -> bool:
+    return bool(n.quantities or n.laws)
+
+
+def test_from_the_tick_is_a_flat_tree_of_the_tick_and_the_bit() -> None:
+    """Target (Tom, 17 Dec: "from the tick, like I have a simple picture like a tree in mind ... Why is it in this, I
+    don't know, 4D, 5D space?"): the third view is tree.tick_and_bit_tree drawn as a family tree, flat and 2-D: the tick
+    at the top (generation 0), the bit below it (generation 1), then each generation a row. Every node drawn is the
+    tree's (cell, generation, parents, quantities, laws); a row too wide shows its named nodes and the rest as a
+    count; the depth reaches the mass and every law (tree.first_generation_of_laws). No 4-D drawing: the tick view has
+    no points, no planes, no 4-D perspective."""
     html, d = _page()
-    t, b = d["views"]["tick"], d["views"]["bits"]
-    assert [s["step"] for s in t["ladder"]] == list(LADDER)
-    assert t["points"] == b["points"] and t["dims"] == 4 and t["planes"] == b["planes"] and t["edges"] == b["edges"]
-    at = {s["step"]: tuple(s["v"]) for s in t["ladder"]}
-    assert at == {"tick": (1, 0, 0, 0), "bit": (0, 0, 0, 1), "length": (0, 1, 0, 0), "mass": (0, 0, 1, 0)}
-    assert all(tuple(s["v"]) == _over_axes(q) for s, q in zip(t["ladder"], ("time", "entropy", "length", "mass")))
-    assert [p["a"] for p in t["powers"]] == [-2, -1, 1, 2] and all(p["v"] == [p["a"], 0, 0, 0] for p in t["powers"])
-    assert _sw("hc.cap_tick") in _caption(html, "tick")
-    for s in LADDER:
-        assert f'data-step="{s}"' in html, s
+    t = d["views"]["tick"]
+    tr = t["tree"]
+    depth = tr["depth"]
+    nodes = tree.tick_and_bit_tree(depth)
+    assert depth == max(max(tree.first_generation_of_laws(depth).values()),
+                        tree.first_generation_of_quantities(depth)["mass"])
+    drawn = {tuple(n["cell"]): n for n in tr["nodes"]}
+    whole = {n.cell: n for n in nodes}
+    assert set(drawn) <= set(whole)
+    assert {c for c, n in whole.items() if _named(n)} <= set(drawn)        # every named node is drawn
+    for c, n in drawn.items():
+        m = whole[c]
+        assert n["generation"] == m.generation and n["quantities"] == list(m.quantities) and n["laws"] == list(m.laws)
+        assert n["parents"] == (None if m.parents is None else [list(m.parents[0]), list(m.parents[1]), m.parents[2]])
+        assert n["text"] == _cell_text(c)
+    # the rest of each generation is a count, and nothing is lost
+    for g in range(depth + 1):
+        row = [n for n in nodes if n.generation == g]
+        shown = [c for c, n in drawn.items() if n["generation"] == g]
+        counted = sum(k["count"] for k in tr["collapsed"] if k["generation"] == g)
+        assert len(shown) + counted == len(row), g
+        assert all(not _named(whole[tuple(c)]) for k in tr["collapsed"] if k["generation"] == g for c in k["cells"])
+    assert drawn[(1, 0)]["generation"] == 0 and drawn[(0, 1)]["generation"] == 1
+    assert drawn[(1, 0)]["y"] < drawn[(0, 1)]["y"] < min(n["y"] for n in tr["nodes"] if n["generation"] == 2)
+    # rows: each generation one row, top to bottom
+    ys = {g: {n["y"] for n in tr["nodes"] if n["generation"] == g} for g in range(depth + 1)}
+    assert all(len(v) == 1 for v in ys.values()) and [min(ys[g]) for g in range(depth + 1)] == sorted(min(v) for v in ys.values())
+    # the SVG carries the same nodes
+    svg = re.search(r'<svg id="tree"[^>]*>(.*?)</svg>', html, re.S)
+    assert svg, "the tree is drawn as one flat SVG"
+    cells = re.findall(r'<g class="node[^"]*" data-cell="(-?\d+),(-?\d+)" data-generation="(\d+)"', svg.group(1))
+    assert {(int(a), int(k)): int(g) for a, k, g in cells} == {c: n["generation"] for c, n in drawn.items()}
+    sys.path.insert(0, str(ROOT / "tools"))
+    from site_words import sw
+    for k in tr["collapsed"]:
+        m = re.search(rf'<g class="unnamed" data-generation="{k["generation"]}" data-count="{k["count"]}">(.*?)</g>',
+                      svg.group(1), re.S)
+        assert m and sw("hc.unnamed", n=k["count"]) in m.group(1), k
+    # no 4-D: the tick view has no points to project, no rotation planes, no 4-D perspective
+    assert t["points"] == [] and t["planes"] == [] and t["dims"] == 0
+
+
+def test_every_edge_of_the_tree_is_its_parents_operation() -> None:
+    """Target (tree.Node.parents): each node after the bit is drawn with edges from its two parents (one edge when the
+    two are one node), and the edge carries "×" for times and "÷" for over; the bit hangs from the tick as the tick's
+    first branch (a tick that carries a bit), not as an operation."""
+    html, d = _page()
+    tr = d["views"]["tick"]["tree"]
+    drawn = {tuple(n["cell"]): n for n in tr["nodes"]}
+    sign = {"times": "×", "over": "÷"}
+    want = set()
+    for c, n in drawn.items():
+        if n["parents"]:
+            l, r, op = n["parents"]
+            want |= {(tuple(l), c, op), (tuple(r), c, op)}
+    got = {(tuple(e["from"]), tuple(e["to"]), e["op"]) for e in tr["edges"]}
+    assert got == want
+    assert all(tuple(e["from"]) in drawn for e in tr["edges"])          # every parent of a drawn node is drawn
+    svg = re.search(r'<svg id="tree"[^>]*>(.*?)</svg>', html, re.S).group(1)
+    for c, n in drawn.items():
+        if n["parents"]:
+            l, r, op = n["parents"]
+            m = re.search(rf'<g class="op[^"]*" data-to="{c[0]},{c[1]}" data-op="(\w+)">(.*?)</g>', svg, re.S)
+            assert m and m.group(1) == op, c
+            assert re.sub(r"<[^>]+>", "", m.group(2)).strip() == f"{_cell_text(l)} {sign[op]} {_cell_text(r)}", c
+    assert tr["branch"] == {"from": [1, 0], "to": [0, 1]} and 'class="branch"' in svg
+
+
+def test_the_tree_lights_the_path_to_length_area_and_mass_with_the_packages_values() -> None:
+    """Targets (CODATA through physics.observer.si; cube.horizon_area_per_nat; mass_scale, run 2778): the path from the
+    tick is lit: the tick, whose cell a length c tick shares (t_P = si.tick_seconds(), l_P = si.in_si("L")); the bit
+    (k_B ln 2); the area tick x tick, one bit of horizon = 4 ln 2 (c tick)^2; the mass tick / tick^2, m_P =
+    si.in_si("M") and the proton m_p = m_P sqrt(alpha_G) (mass_scale.body_over_planck)."""
+    import math
+    from physics.modem.modulation import mass_scale
+    from physics.tests.modem.modulation.test_mass_scale import _alpha_G_read
+    html, d = _page()
+    tr = d["views"]["tick"]["tree"]
+    lit = {tuple(n["cell"]): n for n in tr["nodes"] if n.get("path")}
+    assert set(lit) == {(1, 0), (0, 1), (2, 0), (-1, 0)}
+    assert {lit[c]["step"] for c in lit} == {"tick", "bit", "area", "mass"}
+    assert "length" in lit[(1, 0)]["quantities"] and "area" in lit[(2, 0)]["quantities"] and "mass" in lit[(-1, 0)]["quantities"]
+    val = {(c, v["name"]): v["value"] for c, n in lit.items() for v in n["values"]}
+    assert val[((1, 0), "t_P")] == si.tick_seconds() and val[((1, 0), "c·tick")] == si.in_si("L")
+    assert val[((0, 1), "k_B ln 2")] == si.in_si("bit")
+    area = float(cube.horizon_area_per_nat()) * math.log(2)
+    assert val[((2, 0), "one bit of horizon")] == area * si.in_si("L") ** 2
+    assert val[((-1, 0), "m_P")] == si.in_si("M")
+    assert val[((-1, 0), "m_p")] == si.in_si("M") * mass_scale.body_over_planck(_alpha_G_read())
+    lit_edges = {(tuple(e["from"]), tuple(e["to"])) for e in tr["edges"] if e.get("path")}
+    assert lit_edges == {((1, 0), (2, 0)), ((1, 0), (-1, 0)), ((2, 0), (-1, 0))}
+    svg = re.search(r'<svg id="tree"[^>]*>(.*?)</svg>', html, re.S).group(1)
+    for c in lit:
+        assert re.search(rf'<g class="node path" data-cell="{c[0]},{c[1]}"', svg), c
+
+
+def test_the_tick_view_says_why_the_bits_view_is_four_dimensional() -> None:
+    """Target (Tom, 17 Dec: "Why is it so complicated? Why is it in this, I don't know, 4D, 5D space?"): one plain
+    sentence: the bits view has four base units, so a quantity's exponents are four numbers; the tree needs two, with c
+    and hbar counts every cell is tick^a bit^k."""
+    html, _ = _page()
+    cap = _caption(html, "tick")
+    assert _sw("hc.why_four") in cap and _sw("hc.why_two").replace("^a", "a").replace("^k", "k") in cap.replace("^", "")
+    assert _sw("hc.cap_tick") in cap
+
+
+# ---- invert: the switches' own basis ----
+
+def _solve(rows: list[tuple], v: tuple) -> tuple[Fraction, ...]:
+    """s with v = sum_i s_i rows[i], by Gaussian elimination over the rationals"""
+    n = len(rows)
+    a = [[Fraction(rows[i][j]) for i in range(n)] + [Fraction(v[j])] for j in range(n)]
+    for c in range(n):
+        p = next(r for r in range(c, n) if a[r][c])
+        a[c], a[p] = a[p], a[c]
+        a[c] = [x / a[c][c] for x in a[c]]
+        for r in range(n):
+            if r != c and a[r][c]:
+                a[r] = [x - a[r][c] * y for x, y in zip(a[r], a[c])]
+    return tuple(a[i][n] for i in range(n))
+
+
+def test_invert_puts_the_switches_square_at_the_centre_and_ours_around_them() -> None:
+    """Target (Tom, 17 Dec: "an invert button that puts the yellow tesseract nicely ordered in the center and our
+    nicely ordered cube around it"): inverted, the coordinates are the switches' own, c, hbar/c, G/c^2, k_B
+    (si.root), centred on the yellow figure. The yellow corners are then exactly {-1/2, 1/2}^4 in the bits view
+    ({0} x {-1/2, 1/2}^3 in the SI's, where c stays on), every one of its edges a unit vector along one axis, so equal
+    in any face-on view; every point of ours is the inverse map of its original place, minus the same centre."""
+    import math
+    _, d = _page()
+    for name, axes in (("bits", si.AXES), ("SI", si.SI_AXES)):
+        v = d["views"][name]
+        inv = v["invert"]
+        assert inv["basis"] == list(SWITCHES)
+        rows = [si.root(n, axes) for n in SWITCHES]
+        yellow = [p for p in v["points"] if p["kind"] == "switch"]
+        s = [_solve(rows, tuple(p["v"])) for p in yellow]
+        centre = tuple(sum(x[i] for x in s) / len(s) for i in range(4))
+        assert inv["centre"] == [float(x) for x in centre]
+        for p in v["points"]:
+            assert p["w"] == [float(x - c) for x, c in zip(_solve(rows, tuple(p["v"])), centre)], (name, p["v"])
+        w = {tuple(Fraction(x) for x in p["w"]) for p in yellow}
+        h = Fraction(1, 2)
+        if name == "bits":
+            assert w == set(product((-h, h), repeat=4))
+        else:
+            assert w == {(0,) + x for x in product((-h, h), repeat=3)}
+        pts = v["points"]
+        for i, j in v["switch_edges"]:
+            e = [a - b for a, b in zip(pts[i]["w"], pts[j]["w"])]
+            assert sorted(abs(x) for x in e) == [0, 0, 0, 1], e
+        if name == "bits":                                  # face-on: the Coxeter plane of the 4-cube, every edge equal
+            face = [(math.cos(k * math.pi / 4), math.sin(k * math.pi / 4)) for k in range(4)]
+            drawn = lambda e: math.hypot(sum(x * f[0] for x, f in zip(e, face)), sum(x * f[1] for x, f in zip(e, face)))
+            lens = [drawn([a - b for a, b in zip(pts[i]["w"], pts[j]["w"])]) for i, j in v["switch_edges"]]
+            assert max(lens) - min(lens) < 1e-12
+            before = [drawn([a - b for a, b in zip(pts[i]["v"], pts[j]["v"])]) for i, j in v["switch_edges"]]
+            assert max(before) - min(before) > 0.1           # before inverting it was not square
+
+
+def test_invert_says_which_one_is_square() -> None:
+    """Target (honesty, the Gram matrix of the switches is not the identity): after inverting ours carries the skew the
+    yellow one had (its Gram matrix the inverse); the caption says in one sentence that one of the two is square and
+    which one is the choice of basis; the button is labelled with its site word and starts unpressed."""
+    html, d = _page()
+    g = d["views"]["bits"]["gram"]
+    assert g != [[int(i == j) for j in range(4)] for i in range(4)]
+    for name in ("bits", "SI"):
+        assert _sw("hc.invert_honest") in _caption(html, name), name
+    m = re.search(r'<button id="invert"[^>]*aria-pressed="false"[^>]*>(.*?)</button>', html)
+    assert m and m.group(1) == _sw("hc.invert") == "invert"
 
 
 def test_the_ladders_generations_are_the_trees() -> None:

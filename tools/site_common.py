@@ -2252,3 +2252,11 @@ def redirect_stub_html(target_rel: str, canonical_url: str, title: str, label: s
         "</body>\n"
         "</html>\n"
     )
+
+
+def site_wrap_css() -> str:
+    """The site's one content container (.site-wrap: its width, centring and margins), for a self-contained page that
+    does not link site.css; taken from SITE_CSS_BODY, so the two never differ."""
+    m = re.search(r"\.site-wrap, main \{([^}]*)\}", SITE_CSS_BODY)
+    assert m, "SITE_CSS_BODY has no .site-wrap rule"
+    return ".site-wrap {" + m.group(1) + "}"

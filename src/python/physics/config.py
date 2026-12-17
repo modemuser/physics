@@ -1437,6 +1437,47 @@ def _make_defaults() -> dict[str, Setting]:
                     "charge) carried between the bodies, and its weight from the tick",
         ),
         Setting(
+            name="law_poisson_coincidence",
+            value="P(k) = lambda^k e^-lambda / k!",
+            meaning="Borrowed (run 2790; Poisson 1837): at lambda chronons per place per tick, independently placed, a "
+                    "place holds k of them with Poisson's chance; times p_k, the chance that k states of the soup all "
+                    "meet (counted exactly on the 240 x 4 placed chronons), it is the rate of k-fold coincidences "
+                    "that make an outcome (modem.coincidence)",
+            kind="borrowed",
+            used_by=("modem.coincidence.coincidence_rate",),
+            to_find="the chronons' places from the tick and the frames: whether the machine scatters them "
+                    "independently (Poisson) or correlates them (bunched or spread), counted on the stack",
+        ),
+        Setting(
+            name="first_creation_reading",
+            value="forward only",
+            meaning="Ansatz (run 2790, modem.coincidence.first_creation; the owner, 17 Dec: 'the first creation, where "
+                    "4 chronons meet, and it just creates a body'): in the first creation four soup chronons that all "
+                    "meet make a body alone, E12's sum kept, only when the set runs forward in its own time "
+                    "(T = f(s) > 0); a set running back passes as chronons. 'both': every set is made, and the "
+                    "C-symmetric soup gives as many antibodies as bodies. This is where C and CP are broken: the "
+                    "package's census is C-symmetric",
+            kind="ansatz",
+            used_by=("modem.coincidence.first_creation",),
+            reaches=("test_target_first_creation_makes_bodies_alone",),
+            to_find="why a set running back in T is not made in the first creation while today's antibody is read "
+                    "forward (modem.interaction's antibody_reading); a breaking of C and CP by the structure in a "
+                    "four-fold coincidence (the census's products are C- and frame-symmetric)",
+        ),
+        Setting(
+            name="meeting_adds_place",
+            value="one place",
+            meaning="Ansatz (run 2790, modem.coincidence.density_rate; the owner: 'the chronons fill it, thereby "
+                    "creating space in the process'): every two-fold meeting makes one place, P' = P pi_2, so the "
+                    "density lambda = N/P falls as lambda' = -(p_2/2) lambda^3 e^-lambda and creation freezes out; "
+                    "'none': no place made, lambda fixed, bodies made for ever",
+            kind="ansatz",
+            used_by=("modem.coincidence.density_rate",),
+            reaches=("test_target_creation_freezes_out_as_space_grows",),
+            to_find="places from meetings in the package: which outcome of a two-fold meeting (the root of E12 it sums "
+                    "to, on one link or across two) is a new place of the net, and whether one or more",
+        ),
+        Setting(
             name="weak_per_day",
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived; an ansatz since 16 Dec)",
@@ -1731,7 +1772,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "body_one_sign", "body_co_moving", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "body_one_sign", "body_co_moving", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order", "meeting_adds_place", "first_creation_reading",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

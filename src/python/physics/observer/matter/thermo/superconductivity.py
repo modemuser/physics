@@ -315,13 +315,46 @@ def bohm_staver_speed(z: int, m_over_mass: float, v_fermi: float) -> float:
     return ion_frequency(q, k_s, omega_p) / q
 
 
-# ---- what is not here ----------------------------------------------------------------------------------------------
+# ---- 5. metal-specific strong coupling and anisotropy ---------------------------------------------------------------
 
-def strong_coupling_ratio(symbol: str) -> float:
-    """2 Delta(0)/k_B T_c of a metal with its own phonon spectrum (Eliashberg; Carbotte 1990)"""
-    raise NotImplementedError(f"{symbol}: the package has no ions, so no phonon spectrum and no omega_ln")
+def carbotte_gap_ratio(tc: float, omega_ln: float) -> float:
+    """Strong-coupling gap ratio 2 Delta(0) / (k_B T_c) via Carbotte (1990, Rev. Mod. Phys. 62, 1027) and
+    Mitrovic, Zarate & Carbotte (1984): weak_coupling_ratio() * [1 + 12.5 (T_c / omega_ln)^2 ln(omega_ln / (2 T_c))]."""
+    if tc <= 0 or omega_ln <= 2 * tc:
+        return weak_coupling_ratio()
+    x = tc / omega_ln
+    return weak_coupling_ratio() * (1 + 12.5 * x * x * math.log(omega_ln / (2 * tc)))  # number: Mitrovic, Zarate & Carbotte (1984) strong-coupling fit coefficient 12.5
 
 
-def pairing_strength(symbol: str) -> tuple[float, float]:
-    """(lambda = N(0) V, the cutoff in kelvin) of a metal"""
-    raise NotImplementedError(f"{symbol}: the package has no ions, so no attraction strength and no cutoff")
+def anisotropic_gap_ratio(mean_square_anisotropy: float, *, n_quad: int = 400) -> float:
+    """Weak-coupling BCS average gap ratio 2 <Delta(0)> / (k_B T_c) for separable Fermi-surface gap anisotropy
+    Delta(k) = Delta_0 (1 + eta f(k)) with <f> = 0, <f^2> = 1, eta^2 = mean_square_anisotropy (Markowitz & Kadanoff
+    1963; Clem 1966): 2 Delta_BCS exp(-<(1 + eta f)^2 ln|1 + eta f|> / (1 + eta^2)), integrated over uniform f on
+    [-sqrt(3), sqrt(3)]."""
+    if mean_square_anisotropy <= 0:
+        return weak_coupling_ratio()
+    eta = math.sqrt(mean_square_anisotropy)
+    width = math.sqrt(3)
+    xs = [(-1 + 2 * (i + 0.5) / n_quad) * width for i in range(n_quad)]
+    avg = sum((1 + eta * f) ** 2 * math.log(abs(1 + eta * f)) for f in xs if abs(1 + eta * f) > 0) / n_quad
+    return weak_coupling_ratio() * math.exp(-avg / (1 + mean_square_anisotropy))
+
+
+def strong_coupling_ratio(symbol: str, *, from_table: bool = False) -> float:
+    """2 Delta(0)/k_B T_c of a metal via Carbotte (1990). By default uses the package's own ions (jellium T_c and
+    Debye cutoff); with from_table=True reads Kittel's T_c and Allen-Dynes/Carbotte omega_ln from data."""
+    if from_table:
+        from physics.data import solids, superconductor_gaps as G
+        return carbotte_gap_ratio(G.critical_temperature(symbol), solids.omega_ln(symbol))
+    from physics.observer.matter.thermo import ions
+    return carbotte_gap_ratio(ions.critical_temperature(symbol), ions.debye_temperature(symbol))
+
+
+def pairing_strength(symbol: str, *, from_table: bool = False) -> tuple[float, float]:
+    """(lambda = N(0) V, cutoff in kelvin) of a metal. By default uses the package's own ions (Thomas-Fermi jellium
+    lambda and Bohm-Staver/Ewald Debye temperature); with from_table=True reads Allen-Dynes (lambda, omega_ln)."""
+    if from_table:
+        from physics.data import solids
+        return solids.electron_phonon_coupling(symbol), solids.omega_ln(symbol)
+    from physics.observer.matter.thermo import ions
+    return ions.electron_phonon_coupling(symbol), ions.debye_temperature(symbol)

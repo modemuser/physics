@@ -44,6 +44,7 @@ from physics.observer.particles import hand_pairing as HP
 from physics.observer.particles import koide_table as K
 from physics.observer.particles import masses as Ms
 from physics.data import pdg as PM
+from physics.data import published as PB
 from physics.observer.particles import neutrino_table as N
 from physics.observer.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
@@ -182,6 +183,99 @@ def test_T1_the_splitting_ratio_for_normal_ordering() -> None:
     m = N.masses()
     assert N.ordering(m) == "normal"
     assert abs(N.splitting_ratio(m) - R) <= N_SIGMA * err
+
+
+# ---- Route A, B, C facts and targets (run 2774) ---------------------------------------------------------------------
+
+def test_route_a_seesaw_at_ring_scale_facts() -> None:
+    """Route A (seesaw at the ring scale): exact scalar seesaw at u/v = YEAR and exhaustive 3x3 Type-I seesaw scan
+    over all four family triples of {1, 2, 3, 4} and all fifteen non-empty subsets of the four ring orbits."""
+    scales = N.ring_scale_scales()
+    assert scales["u_over_v"] == 120
+    assert scales["lightest_boson_GeV"] > 6000
+    scalar = N.route_a_scalar_seesaw()
+    assert "dirac_best_form" in scalar and "weak_vev" in scalar
+    scan = N.route_a_matrix_scan()
+    assert scan["triple_count"] == 4
+    assert scan["orbit_subset_count"] == 15
+    assert len(scan["k0_unlowered_masses"]) == 2
+
+
+def test_route_b_neutral_dirac_pairs_and_shares_facts() -> None:
+    """Route B (Dirac pairs from the dictionary): all neutral root pairs in E8 satisfy sigma_e sigma_o <= 1/4; the
+    shares amplitude law at |u| = 1/13 and raw ring|L0 singular values, plus modem expression surprise counts."""
+    census = N.neutral_dirac_pair_census()
+    assert ("L0", "ring") in census and ("L0", "Lbar0") in census
+    assert max(row["max_delta"] for row in census.values()) <= Fraction(1, 4)
+    variants = N.route_b_dirac_variants()
+    assert variants["koide_shares"]["r_squared"] == Fraction(7, 12)
+    assert len(variants["raw_dirac_modes"]) > 0
+    surprise = N.route_b_numbers_surprise()
+    assert surprise["delta_needed"]["hits"] >= 0 and surprise["ratio"]["hits"] >= 0
+
+
+def test_route_c_ring_movers_facts() -> None:
+    """Route C (modem reading of a chronon that never meets): the 20 ring roots (neutrino_screen) carry m = (0, 0, 0, 0)
+    on the screen, |u| = 0, g_Z = 0, day sum 0, tick eigen-angles in fifths, and one Cartan spectrum across all four orbits."""
+    rc = N.route_c_ring_movers()
+    assert rc["count"] == 20
+    assert rc["screen_m"] == {(0, 0, 0, 0)}
+    assert rc["u_values"] == {Fraction(0)}
+    assert rc["g_z_values"] == {Fraction(0)}
+    assert rc["day_sums"] == {0}
+    assert len(rc["orbit_cartan_spectra"]) == 1
+
+
+@expected_failure("Route A matrix seesaw -M_D^T M_R^{-1} M_D across all 4 family triples of {1,2,3,4} and all 15 "
+                  "ring-orbit subsets gives 31 normal-ordering ratios (nearest: 0.03395 on (1,2,4) with orbits "
+                  "(0,1,2), +3.7 sigma, and 0.02477 on (1,2,4) with orbits (1,2,3), -8.1 sigma) against PDG "
+                  "0.0311 +- 0.0008; on the full 10-L0 table, k=0 stays unlowered at 15(2 -+ sqrt2)")
+def test_T2_route_a_seesaw_splitting_ratio() -> None:
+    """Target (PDG, normal ordering): Type-I seesaw -M_D^T M_R^{-1} M_D on a family triple and ring-orbit subset gives
+    Delta m^2_21/|Delta m^2_32| within two errors."""
+    R, err = N.measured_ratio("normal")
+    scan = N.route_a_matrix_scan()
+    assert any(abs(r - R) <= N_SIGMA * err for r in scan["normal_ratios_32"])
+
+
+@expected_failure("Route A scalar seesaw m_D^2 / M_R at the ring frame scale u/v = YEAR = 120 (u = 29.55 TeV, "
+                  "lightest ring boson 6.43 TeV) gives 0.00985 eV, 44.4 keV, 9.75 MeV (sum 9.79 MeV) from the uniform "
+                  "Dirac form and 2.05 GeV from v, against S066MAE (0.45 eV) and DESI DR2 (0.064 eV); reaching "
+                  "0.049 eV from v needs M_R = 1.23e15 GeV")
+def test_T3_route_a_ring_scale_seesaw_mass_bound() -> None:
+    """Target (PDG S066MAE and DESI DR2 + CMB sum_mnu): scalar seesaw m_D^2 / M_R at the ring frame scale u = YEAR * v
+    keeps every neutrino below S066MAE and the sum below desi_dr2_sum_mnu."""
+    scalar = N.route_a_scalar_seesaw()
+    top = max(scalar["dirac_best_form"]["masses_eV"])
+    total = sum(scalar["dirac_best_form"]["masses_eV"])
+    assert top < PM.value("S066MAE").value and total < PB.limit("desi_dr2_sum_mnu")
+
+
+@expected_failure("Route B Dirac variants: hand_pairing shares (r^2 = 7/12, Q = 19/36) gives ratio 0.0142 "
+                  "(-21.8 sigma), raw ring|L0 family blocks give 0.500 or 1.000, all neutral E8 root pairs satisfy "
+                  "sigma_e sigma_o <= 1/4 < 0.481 rad, and uniform-form Dirac masses span 0.54 MeV to 17 GeV above "
+                  "S066MAE (0.45 eV); numbers.py hits 0.481 rad at 100 per cent look-elsewhere chance")
+def test_T4_route_b_dirac_variants_splitting_and_scale() -> None:
+    """Target (PDG S067 normal ordering and S066MAE): a non-fitted neutral Dirac pair or ring|L0 spectrum reaches
+    Delta m^2_21/|Delta m^2_32| within two errors and keeps all masses below S066MAE."""
+    R, err = N.measured_ratio("normal")
+    variants = N.route_b_dirac_variants()
+    ratios = [variants["koide_shares"]["ratio_32"]] + [x["ratio_32"] for x in variants["raw_dirac_triples"].values() if x["ratio_32"] is not None]
+    assert any(abs(r - R) <= N_SIGMA * err for r in ratios)
+    assert max(variants["dirac_best_form_eV"]) < PM.value("S066MAE").value
+
+
+@expected_failure("Route C modem reading of the 20 A4 ring movers (neutrino_screen, m = (0,0,0,0), sides (6,6), "
+                  "|u| = 0, day sum 0, g_Z = 0, tick eigen-angles in fifths, identical Cartan spectrum (3 - phi)/5 "
+                  "and (2 + phi)/5 across all 4 orbits) fixes no mass scale and no 3-generation splitting ratio")
+def test_T5_route_c_ring_movers_mass_scale_and_splitting() -> None:
+    """Target (PDG S067, S066MAE, DESI DR2): the modem reading of the 20 A4 ring movers fixes a positive mass scale
+    below S066MAE / desi_dr2_sum_mnu and a three-state splitting ratio within two errors of normal ordering."""
+    R, err = N.measured_ratio("normal")
+    rc = N.route_c_ring_movers()
+    assert rc.get("mass_scale_eV", 0.0) > 0
+    assert rc["mass_scale_eV"] < PM.value("S066MAE").value
+    assert rc.get("splitting_ratio") is not None and abs(rc["splitting_ratio"] - R) <= N_SIGMA * err
 
 
 def main() -> int:

@@ -92,7 +92,7 @@ def _paragraphs(text: str) -> list[str]:
 def render_method() -> str:
     """METHOD.md, whole, from procedure/rules.toml; regenerated from it, never edited by hand.
 
-    How the page is written (17 Dec). The method page is an essay of a few pages (about 1500 to 2500 words) on what is
+    How the page is written (17 Dec). The method page is an essay of a few pages (about 1500 to 3200 words) on what is
     new in the method, for a reader of scientific method and knowledge engineering: how a claim is made, checked and
     given its standing, and why. Science basics (reading what is known first, predictions before results, a failed
     prediction kept failed, citing what is used) get a sentence of background, never a section. The organisation of

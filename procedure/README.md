@@ -12,7 +12,7 @@ from it or links to it:
 
 ## How the method page is written
 
-The method page is an essay of a few pages (about 1500 to 2500 words) on what is new in the method, for a reader of
+The method page is an essay of a few pages (about 1500 to 3200 words) on what is new in the method, for a reader of
 scientific method and knowledge engineering: how a claim is made, checked and given its standing, and why. So:
 
 - science basics (reading what is known before starting, predictions before results, a failed prediction kept failed,

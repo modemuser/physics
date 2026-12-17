@@ -22,7 +22,7 @@ with the reason.
                                                         before main, navigation, folder, touched tests, tool command
     test_no_section_is_a_science_basics_rule            no section is research first, predictions, failed predictions,
                                                         citing sources or lab notes
-    test_the_page_is_an_essay_of_a_few_pages            1500 to 2600 words, each section at least 150 words of prose
+    test_the_page_is_an_essay_of_a_few_pages            1500 to 3300 words, each section at least 150 words of prose
     test_nothing_on_the_page_is_said_twice              no sentence twice; no run of ten words in two paragraphs
     test_every_principle_shows_what_holds_it            the closing table: one row a section, its checks or its reason
     test_the_three_steps_carry_the_private_lists_first_three   the method's three steps, described, carry the phrases
@@ -41,6 +41,8 @@ with the reason.
     test_contributing_holds_the_organisation            what moved out of the method stands in CONTRIBUTING.md
     test_no_public_file_mentions_signatures_in_commits  a personal preference, kept private
     test_the_record_search_ranks_all_words_and_newest_first   the record search: all words first, then the newest
+    test_the_method_names_each_borrowed_method_with_its_tool  the section of methods from software engineering names
+                                                        the seven, each with its tool, held by the tool's tests
     the tool tools/brief.py (checked as a tool; no principle requires it), and the runs' notes:
     test_the_brief_opens_with_the_three_lines_and_a_fourth, test_the_brief_carries_its_search, ...
     test_every_run_has_its_lab_notes                    every tracked run from 2700: searched, predictions, results, slips
@@ -319,7 +321,7 @@ def _page_words(text: str) -> list[str]:
     return [w for w in text.split() if re.search(r"[A-Za-z0-9]", w)]
 
 
-PAGE_WORDS = (1500, 2600)        # an essay of a few pages
+PAGE_WORDS = (1500, 3300)        # an essay of a few pages (3300 since 18 Dec: the section of methods from software engineering)
 SECTION_WORDS_MIN = 150          # a section is running prose, not a line
 
 
@@ -822,6 +824,41 @@ def test_every_test_module_is_run_by_run_all() -> None:
                 imported.add(f"{pkg}/{a.name}" if pkg else a.name)
     files = {str(f.relative_to(here).with_suffix("")) for f in here.rglob("test_*.py")}
     assert sorted(files - imported) == [], sorted(files - imported)
+
+
+# The methods borrowed from software engineering (18 Dec, the owner: "a new section, borrowing ideas from ... software
+# engineering. And then list them ... each of these should be documented"): one section names each method, the tool
+# that does it here and the test module that holds the tool; the physics shake is ours and stays in "Structure is found".
+BORROWED_TITLE = "Methods from software engineering"
+BORROWED = (("mutation testing", "mutation_score.py", "test_se_mutation.py"),
+            ("read graph", "read_graph.py", "test_se_read_graph.py"),
+            ("test impact analysis", "impact_analysis.py", "test_se_impact.py"),
+            ("coupling metrics", "coupling_metrics.py", "test_se_coupling.py"),
+            ("design structure matrix", "dsm.py", "test_se_dsm.py"),
+            ("covering array", "covering_array.py", "test_se_covering_array.py"),
+            ("temporal coupling", "temporal_coupling.py", "test_se_temporal.py"))
+
+
+def test_the_method_names_each_borrowed_method_with_its_tool() -> None:
+    """A section titled "Methods from software engineering" names each of the seven borrowed methods and its tool (a
+    file that exists among the tools), and is held by the tool's test module; the page shows it."""
+    found = [s for s in _sections() if str(s.get("title", "")).strip() == BORROWED_TITLE]
+    assert len(found) == 1, f"no section {BORROWED_TITLE!r}"
+    s = found[0]
+    body = " ".join(str(s["body"]).split()).lower()
+    held = " ".join(_held(s))
+    bad: list[str] = []
+    for method, tool, test in BORROWED:
+        if method not in body:
+            bad.append(f"method not named: {method}")
+        if f"`{tool}`" not in body:
+            bad.append(f"{method}: tool `{tool}` not named")
+        if not (TOOLS / tool).is_file():
+            bad.append(f"{method}: no tool {tool}")
+        if f"src/python/physics/tests/{test}::" not in held:
+            bad.append(f"{method}: not held by {test}")
+    assert bad == [], bad
+    assert f"## {s['number']}. {BORROWED_TITLE}" in _method(), "METHOD.md does not show the section"
 
 
 

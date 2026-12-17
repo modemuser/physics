@@ -452,6 +452,8 @@ def _prose(text: str) -> str:
 def _home_method() -> str:
     """The home page's method section as text: its headings and sentences, as tools/build_site_pages.py reads them."""
     pages = _load("build_site_pages")
+    if not hasattr(pages, "_method_summary_lines"):     # since 18 Dec the home page carries the laws table, not a
+        return ""                                       # method section (tools/test_site_data.py checks it is gone)
     pairs = cast(list[tuple[str, str]], _fn(pages, "_method_summary_lines")(str(ROOT), limit=4))
     return "\n".join(f"{h}\n{s}" for h, s in pairs)
 

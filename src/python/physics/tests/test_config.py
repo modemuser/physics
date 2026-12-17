@@ -147,7 +147,7 @@ SWEEP_16_DEC = {     # the sweep of the put-ins (16 Dec): each Setting's true ki
     "interpretation": ("ring_place_set_aside",),
     "put in": ("mass_angle", "reflection_order", "strong_per_day", "nucleon_spin_split", "chart_pair", "chart_count",
                "chart_closures", "chart_layer", "chart_inner", "chart_inner_range", "chart_odd", "chart_left_out",
-               "chart_push", "chart_bit_positions", "chronons_meeting", "meeting_rules", "place_merge", "link_order",
+               "chart_push", "chart_bit_positions", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "place_merge", "link_order",
                "modem_placement", "lens_plane", "net_potential", "coulomb_attraction", "echo_surface_links"),
 }
 

@@ -587,7 +587,7 @@ def render(d: dict) -> str:
 {_fig('stages', sw_html('mp.stages_name'), sw_html('mp.stages_short', n=d['stages']['count']), sw_html('mp.stages_alt'),
       "⟨n<sub>i</sub>, n<sub>j</sub>⟩ = −1 (i ≠ j); &nbsp; T<sub>B</sub> = Σ<sub>j∈B</sub> n<sub>j</sub> ↦ P<sub>A</sub>T<sub>B</sub>, &nbsp; "
       "m² = −⟨v, v⟩",
-      sw_html('mp.stages_cap', n=d['stages']['count'], five=len(d['stages']['kind_order'])) + ' ' + sw_html('mp.stages_cap2') + ' ' + sw_html('mp.stages_cap3') + ' ' + sw_html('mp.stages_cap4'), _claim('stage_proj'))}
+      sw_html('mp.stages_cap', five=len(d['stages']['kind_order'])) + ' ' + sw_html('mp.stages_capk') + ' ' + sw_html('mp.stages_capt', n=d['stages']['count']) + ' ' + sw_html('mp.stages_cap2') + ' ' + sw_html('mp.stages_cap3') + ' ' + sw_html('mp.stages_cap4'), _claim('stage_proj'))}
   </section>
 </div>
 <script id='modem-data' type='application/json'>{data_json}</script>

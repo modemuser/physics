@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from physics.tests.targets import expected_failure, run_module  # pyright: ignore[reportUnknownVariableType]
+from physics.tests.targets import run_module
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "mutation_score.py"
@@ -79,23 +79,23 @@ def test_mutation_score_data_covers_all_settings_and_16_slack() -> None:
         assert isinstance(row["affected_modules"], list)
 
 
-@expected_failure("ecg_basis has 0 traced tests; missing test of physics.observer.atoms.correlated.ground(2, 2)")
 def test_target_ecg_basis_is_tested_on_correlated_atoms() -> None:
-    """Missing test for ecg_basis: should check physics.observer.atoms.correlated.ground(2, 2) against He ground."""
+    """ecg_basis is read by a physics test: helium against Aznabaev, Bekbaev, Korobov 2018 and NIST
+    (observer.atoms.test_correlated); its smaller basis turns them red."""
     rg = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     assert len(rg["setting_to_physics_tests"].get("ecg_basis", [])) >= 1
 
 
-@expected_failure("echo_reflectivity has 0 traced physics tests; missing test of physics.observer.spacetime.echoes.reflectivity")
 def test_target_echo_reflectivity_is_tested_on_echoes() -> None:
-    """Missing test for echo_reflectivity: should check physics.observer.spacetime.echoes.reflectivity()."""
+    """echo_reflectivity is read by a physics test: Oshita, Wang, Afshordi's Boltzmann reflectivity and LVK's no
+    significant echoes with a surface put in (observer.spacetime.test_echoes); 'full' turns both red."""
     rg = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     assert len(rg["setting_to_physics_tests"].get("echo_reflectivity", [])) >= 1
 
 
-@expected_failure("echo_surface_links has 0 traced physics tests; missing test of echoes.echo_delay_seconds under active surface")
 def test_target_echo_surface_links_is_tested_on_echo_delay() -> None:
-    """Missing test for echo_surface_links: should check echoes.echo_delay_seconds / delay with echo_surface active."""
+    """echo_surface_links is read by a physics test: Abedi et al.'s 0.2925 +- 0.0092 s with a surface put in
+    (observer.spacetime.test_spinning); 0 links turns it red, 2 and 3 stay inside one sigma."""
     rg = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     assert len(rg["setting_to_physics_tests"].get("echo_surface_links", [])) >= 1
 

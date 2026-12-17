@@ -134,6 +134,7 @@
   "physics.tests.observer.atoms.test_atom",
   "physics.tests.observer.atoms.test_binding",
   "physics.tests.observer.atoms.test_breit",
+  "physics.tests.observer.atoms.test_correlated",
   "physics.tests.observer.atoms.test_coulomb_from_the_net",
   "physics.tests.observer.atoms.test_element_views",
   "physics.tests.observer.atoms.test_feynman_kac",
@@ -301,7 +302,7 @@
   "physics.tests.test_paper",
   "physics.tests.test_touched"
  ],
- "total_cpu_seconds": 3730.3,
+ "total_cpu_seconds": 3741.84,
  "bulk_scan_modules": [
   "physics.tests.observer.test_labels",
   "physics.tests.observer.test_universe",
@@ -8266,6 +8267,50 @@
   "physics.tests.observer.atoms.test_breit::test_the_two_body_breit_pauli_coefficients_are_bethe_and_salpeters": [
    "turn"
   ],
+  "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues": [
+   "chart_layer",
+   "ecg_basis",
+   "eps",
+   "reflection_order",
+   "tick_element",
+   "turn"
+  ],
+  "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists": [
+   "chart_layer",
+   "ecg_basis",
+   "eps",
+   "reflection_order",
+   "tick_element",
+   "turn"
+  ],
+  "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists": [
+   "chart_layer",
+   "ecg_basis",
+   "eps",
+   "reflection_order",
+   "tick_element",
+   "turn"
+  ],
+  "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue": [
+   "chart_layer",
+   "ecg_basis",
+   "eps",
+   "reflection_order",
+   "tick_element",
+   "turn"
+  ],
+  "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly": [
+   "chart_layer",
+   "ecg_basis",
+   "eps",
+   "reflection_order",
+   "tick_element",
+   "turn"
+  ],
+  "physics.tests.observer.atoms.test_correlated::test_the_swap_sign_comes_from_the_modes": [
+   "reflection_order",
+   "turn"
+  ],
   "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres": [
    "chart_layer",
    "lamb_anomalous_moment",
@@ -15060,9 +15105,20 @@
    "echo_surface",
    "reflection_order"
   ],
+  "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in": [
+   "echo_reflectivity",
+   "echo_surface",
+   "reflection_order",
+   "turn"
+  ],
   "physics.tests.observer.spacetime.test_echoes::test_ringdown_is_kerrs": [
    "reflection_order",
    "spinning_exterior"
+  ],
+  "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight": [
+   "echo_reflectivity",
+   "reflection_order",
+   "turn"
   ],
   "physics.tests.observer.spacetime.test_echoes::test_thermal_reflectivity": [
    "reflection_order",
@@ -15711,6 +15767,12 @@
   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin": [
    "echo_surface",
    "reflection_order"
+  ],
+  "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out": [
+   "echo_surface",
+   "echo_surface_links",
+   "reflection_order",
+   "spinning_exterior"
   ],
   "physics.tests.observer.spacetime.test_spinning::test_clock_stops_at_kerrs_horizon": [
    "reflection_order",
@@ -19475,6 +19537,14 @@
    "alpha_em",
    "turn"
   ],
+  "physics.tests.observer.atoms.test_correlated": [
+   "chart_layer",
+   "ecg_basis",
+   "eps",
+   "reflection_order",
+   "tick_element",
+   "turn"
+  ],
   "physics.tests.observer.atoms.test_coulomb_from_the_net": [
    "chart_layer",
    "entropic_constraint",
@@ -20368,6 +20438,7 @@
    "tick_element"
   ],
   "physics.tests.observer.spacetime.test_echoes": [
+   "echo_reflectivity",
    "echo_surface",
    "reflection_order",
    "spinning_exterior",
@@ -20473,6 +20544,7 @@
   ],
   "physics.tests.observer.spacetime.test_spinning": [
    "echo_surface",
+   "echo_surface_links",
    "reflection_order",
    "spinning_exterior",
    "turn"
@@ -23044,6 +23116,11 @@
    "physics.tests.observer.atoms.test_binding::test_the_scale_two_ways",
    "physics.tests.observer.atoms.test_binding::test_the_two_body_recoil_beyond_the_reduced_mass",
    "physics.tests.observer.atoms.test_binding::test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared",
@@ -24887,18 +24964,29 @@
    "physics.tests.test_site_status::test_iaea_status_matches_package",
    "physics.tests.test_site_status::test_pdg_and_open_problems_match_registry"
   ],
-  "ecg_basis": [],
+  "ecg_basis": [
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly"
+  ],
   "echo_reflectivity": [
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
+   "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight",
    "physics.tests.test_config::test_every_put_in_has_its_price"
   ],
   "echo_surface": [
    "physics.tests.observer.spacetime.test_echoes::test_abedi_echo_delay",
    "physics.tests.observer.spacetime.test_echoes::test_default_no_surface",
    "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes",
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
    "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out",
    "physics.tests.test_config::test_every_put_in_has_its_price"
   ],
   "echo_surface_links": [
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out",
    "physics.tests.observer.test_labels::test_the_walks_scale_is_moved_by_no_setting",
    "physics.tests.test_config::test_every_put_in_has_its_price",
    "physics.tests.test_config::test_the_sweep_gives_each_put_in_its_kind"
@@ -24977,6 +25065,11 @@
    "physics.tests.observer.atoms.test_atom::test_net_atom_shells_one_then_one_plus_three",
    "physics.tests.observer.atoms.test_atom::test_one_score_solves_each_net_atom_once_and_reads_the_same_levels",
    "physics.tests.observer.atoms.test_atom::test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_the_1s_needs_one_place_an_orbit_of_the_cube",
    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc",
    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_walk_green_function_matches_kernel",
@@ -28377,6 +28470,12 @@
    "physics.tests.observer.atoms.test_binding::test_the_scale_two_ways",
    "physics.tests.observer.atoms.test_binding::test_the_two_body_recoil_beyond_the_reduced_mass",
    "physics.tests.observer.atoms.test_binding::test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
+   "physics.tests.observer.atoms.test_correlated::test_the_swap_sign_comes_from_the_modes",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared",
@@ -29271,7 +29370,9 @@
    "physics.tests.observer.spacetime.test_echoes::test_leaver_quasinormal_mode",
    "physics.tests.observer.spacetime.test_echoes::test_light_time_is_tortoise",
    "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes",
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
    "physics.tests.observer.spacetime.test_echoes::test_ringdown_is_kerrs",
+   "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight",
    "physics.tests.observer.spacetime.test_echoes::test_thermal_reflectivity",
    "physics.tests.observer.spacetime.test_evaporation::test_geometric_optics_cross_section_from_the_light_circle",
    "physics.tests.observer.spacetime.test_evaporation::test_hawking_lifetime_is_the_cube_of_the_mass",
@@ -29402,6 +29503,7 @@
    "physics.tests.observer.spacetime.test_relativity_bounds::test_the_muons_lifetime_in_flight_is_baileys",
    "physics.tests.observer.spacetime.test_relativity_bounds::test_the_sgr_a_shadow_is_ehts",
    "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out",
    "physics.tests.observer.spacetime.test_spinning::test_clock_stops_at_kerrs_horizon",
    "physics.tests.observer.spacetime.test_spinning::test_ergoregion_outside_the_stop",
    "physics.tests.observer.spacetime.test_spinning::test_far_field_is_lense_thirring",
@@ -30114,6 +30216,7 @@
    "physics.tests.observer.spacetime.test_kerr_newman::test_kerr_newman_clock_stops",
    "physics.tests.observer.spacetime.test_kerr_newman::test_kerr_newman_moment_is_q_a",
    "physics.tests.observer.spacetime.test_kerr_newman::test_no_stop_beyond_extremal",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out",
    "physics.tests.observer.spacetime.test_spinning::test_clock_stops_at_kerrs_horizon",
    "physics.tests.observer.spacetime.test_spinning::test_ergoregion_outside_the_stop",
    "physics.tests.observer.spacetime.test_spinning::test_kerr_modes_reduce_to_leaver",
@@ -31365,6 +31468,11 @@
    "physics.tests.observer.atoms.test_binding::test_the_scale_two_ways",
    "physics.tests.observer.atoms.test_binding::test_the_two_body_recoil_beyond_the_reduced_mass",
    "physics.tests.observer.atoms.test_binding::test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
    "physics.tests.observer.atoms.test_element_views::test_CRY_NEW_302_elements_waves",
    "physics.tests.observer.atoms.test_element_views::test_CRY_NEW_303_elements_projection",
    "physics.tests.observer.atoms.test_element_views::test_owed_elements_at_the_lens",
@@ -32373,6 +32481,12 @@
    "physics.tests.observer.atoms.test_breit::test_the_current_of_the_package_dirac_is_gordons",
    "physics.tests.observer.atoms.test_breit::test_the_sodium_d_doublet_is_nists",
    "physics.tests.observer.atoms.test_breit::test_the_two_body_breit_pauli_coefficients_are_bethe_and_salpeters",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
+   "physics.tests.observer.atoms.test_correlated::test_the_swap_sign_comes_from_the_modes",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared",
@@ -32902,6 +33016,8 @@
    "physics.tests.observer.spacetime.test_cosmology::test_the_planck_2018_table_reads",
    "physics.tests.observer.spacetime.test_cosmology::test_the_universes_count_is_diracs_times_a_round_number",
    "physics.tests.observer.spacetime.test_dark_energy::test_the_energy_per_place_gives_plancks_density",
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
+   "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight",
    "physics.tests.observer.spacetime.test_echoes::test_thermal_reflectivity",
    "physics.tests.observer.spacetime.test_evaporation::test_hawking_lifetime_is_the_cube_of_the_mass",
    "physics.tests.observer.spacetime.test_evaporation::test_hawking_luminosity",
@@ -33708,6 +33824,7 @@
    "physics.tests.modem.translation.test_x_spin",
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.test_hydrogen",
@@ -33947,8 +34064,11 @@
    "physics.tests.test_objects",
    "physics.tests.test_site_status"
   ],
-  "ecg_basis": [],
+  "ecg_basis": [
+   "physics.tests.observer.atoms.test_correlated"
+  ],
   "echo_reflectivity": [
+   "physics.tests.observer.spacetime.test_echoes",
    "physics.tests.test_config"
   ],
   "echo_surface": [
@@ -33957,6 +34077,7 @@
    "physics.tests.test_config"
   ],
   "echo_surface_links": [
+   "physics.tests.observer.spacetime.test_spinning",
    "physics.tests.observer.test_labels",
    "physics.tests.test_config"
   ],
@@ -33992,6 +34113,7 @@
   "eps": [
    "physics.tests.machine.test_cpt_sweep",
    "physics.tests.observer.atoms.test_atom",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.test_hydrogen",
@@ -34693,6 +34815,7 @@
    "physics.tests.observer.atoms.test_alpha_from_the_hinge",
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_element_views",
    "physics.tests.observer.atoms.test_feynman_kac",
@@ -35073,6 +35196,7 @@
    "physics.tests.modem.translation.test_x_spin",
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_element_views",
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.test_hydrogen",
@@ -35224,6 +35348,7 @@
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
    "physics.tests.observer.atoms.test_breit",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_element_views",
    "physics.tests.observer.atoms.test_feynman_kac",
@@ -35445,6 +35570,11 @@
    "physics.tests.observer.atoms.test_atom::test_net_atom_shells_one_then_one_plus_three",
    "physics.tests.observer.atoms.test_atom::test_one_score_solves_each_net_atom_once_and_reads_the_same_levels",
    "physics.tests.observer.atoms.test_atom::test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_the_1s_needs_one_place_an_orbit_of_the_cube",
    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc",
    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_walk_green_function_matches_kernel",
@@ -35806,6 +35936,12 @@
    "physics.tests.observer.atoms.test_breit::test_the_current_of_the_package_dirac_is_gordons",
    "physics.tests.observer.atoms.test_breit::test_the_sodium_d_doublet_is_nists",
    "physics.tests.observer.atoms.test_breit::test_the_two_body_breit_pauli_coefficients_are_bethe_and_salpeters",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
+   "physics.tests.observer.atoms.test_correlated::test_the_swap_sign_comes_from_the_modes",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared",
@@ -36335,6 +36471,8 @@
    "physics.tests.observer.spacetime.test_cosmology::test_the_planck_2018_table_reads",
    "physics.tests.observer.spacetime.test_cosmology::test_the_universes_count_is_diracs_times_a_round_number",
    "physics.tests.observer.spacetime.test_dark_energy::test_the_energy_per_place_gives_plancks_density",
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
+   "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight",
    "physics.tests.observer.spacetime.test_echoes::test_thermal_reflectivity",
    "physics.tests.observer.spacetime.test_evaporation::test_hawking_lifetime_is_the_cube_of_the_mass",
    "physics.tests.observer.spacetime.test_evaporation::test_hawking_luminosity",
@@ -38650,6 +38788,12 @@
    "physics.tests.observer.atoms.test_binding::test_the_scale_two_ways",
    "physics.tests.observer.atoms.test_binding::test_the_two_body_recoil_beyond_the_reduced_mass",
    "physics.tests.observer.atoms.test_binding::test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
+   "physics.tests.observer.atoms.test_correlated::test_the_swap_sign_comes_from_the_modes",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared",
@@ -39544,7 +39688,9 @@
    "physics.tests.observer.spacetime.test_echoes::test_leaver_quasinormal_mode",
    "physics.tests.observer.spacetime.test_echoes::test_light_time_is_tortoise",
    "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes",
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
    "physics.tests.observer.spacetime.test_echoes::test_ringdown_is_kerrs",
+   "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight",
    "physics.tests.observer.spacetime.test_echoes::test_thermal_reflectivity",
    "physics.tests.observer.spacetime.test_evaporation::test_geometric_optics_cross_section_from_the_light_circle",
    "physics.tests.observer.spacetime.test_evaporation::test_hawking_lifetime_is_the_cube_of_the_mass",
@@ -39675,6 +39821,7 @@
    "physics.tests.observer.spacetime.test_relativity_bounds::test_the_muons_lifetime_in_flight_is_baileys",
    "physics.tests.observer.spacetime.test_relativity_bounds::test_the_sgr_a_shadow_is_ehts",
    "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out",
    "physics.tests.observer.spacetime.test_spinning::test_clock_stops_at_kerrs_horizon",
    "physics.tests.observer.spacetime.test_spinning::test_ergoregion_outside_the_stop",
    "physics.tests.observer.spacetime.test_spinning::test_far_field_is_lense_thirring",
@@ -42514,6 +42661,11 @@
    "physics.tests.observer.atoms.test_binding::test_the_scale_two_ways",
    "physics.tests.observer.atoms.test_binding::test_the_two_body_recoil_beyond_the_reduced_mass",
    "physics.tests.observer.atoms.test_binding::test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_hydrogen_bounds_the_step_below_four_femtometres",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls",
    "physics.tests.observer.atoms.test_coulomb_from_the_net::test_relativity_falls_out_of_the_walk_five_quarters_alpha_squared",
@@ -44143,7 +44295,13 @@
    "physics.tests.observer.atoms.walkers.test_manybody::test_small_box_walkers_match_exact_grid",
    "physics.tests.observer.atoms.walkers.test_manybody::test_swap_sign_audit_not_derived_from_inversion"
   ],
-  "ecg_basis": [],
+  "ecg_basis": [
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly"
+  ],
   "fk_dtau": [
    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc",
    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_walk_green_function_matches_kernel",
@@ -46584,6 +46742,11 @@
    "physics.tests.observer.atoms.test_binding::test_the_scale_two_ways",
    "physics.tests.observer.atoms.test_binding::test_the_two_body_recoil_beyond_the_reduced_mass",
    "physics.tests.observer.atoms.test_binding::test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_levels_are_the_published_eigenvalues",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_1s2s_singlet_triplet_split_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_first_ionization_is_nists",
+   "physics.tests.observer.atoms.test_correlated::test_heliums_ground_state_is_the_published_eigenvalue",
+   "physics.tests.observer.atoms.test_correlated::test_the_correlated_solver_gives_the_one_electron_ion_exactly",
    "physics.tests.observer.atoms.test_element_views::test_CRY_NEW_302_elements_waves",
    "physics.tests.observer.atoms.test_element_views::test_CRY_NEW_303_elements_projection",
    "physics.tests.observer.atoms.test_element_views::test_owed_elements_at_the_lens",
@@ -47259,9 +47422,13 @@
    "physics.tests.observer.spacetime.test_echoes::test_abedi_echo_delay",
    "physics.tests.observer.spacetime.test_echoes::test_default_no_surface",
    "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes",
-   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin"
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out"
   ],
-  "echo_surface_links": [],
+  "echo_surface_links": [
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out"
+  ],
   "spinning_exterior": [
    "physics.tests.observer.spacetime.test_echoes::test_ringdown_is_kerrs",
    "physics.tests.observer.spacetime.test_freeze::test_nothing_is_evaluated_beyond_the_stop",
@@ -47270,6 +47437,7 @@
    "physics.tests.observer.spacetime.test_kerr_newman::test_kerr_newman_clock_stops",
    "physics.tests.observer.spacetime.test_kerr_newman::test_kerr_newman_moment_is_q_a",
    "physics.tests.observer.spacetime.test_kerr_newman::test_no_stop_beyond_extremal",
+   "physics.tests.observer.spacetime.test_spinning::test_abedi_delay_with_spin_from_a_surface_one_planck_length_out",
    "physics.tests.observer.spacetime.test_spinning::test_clock_stops_at_kerrs_horizon",
    "physics.tests.observer.spacetime.test_spinning::test_ergoregion_outside_the_stop",
    "physics.tests.observer.spacetime.test_spinning::test_kerr_modes_reduce_to_leaver",
@@ -47277,7 +47445,10 @@
    "physics.tests.observer.spacetime.test_spinning::test_no_stop_beyond_extremal",
    "physics.tests.observer.spacetime.test_spinning::test_spinning_dark_sphere_is_stable"
   ],
-  "echo_reflectivity": [],
+  "echo_reflectivity": [
+   "physics.tests.observer.spacetime.test_echoes::test_no_significant_echoes_with_a_surface_put_in",
+   "physics.tests.observer.spacetime.test_echoes::test_the_surface_reflects_with_boltzmanns_weight"
+  ],
   "gravity_full_turn": [
    "physics.tests.laws.test_views_of_the_basics::test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
    "physics.tests.modem.modulation.test_mass_scale::test_the_electron_mass_is_the_protons_over_six_pi_to_the_fifth",
@@ -47330,6 +47501,7 @@
   "eps": [
    "physics.tests.machine.test_cpt_sweep",
    "physics.tests.observer.atoms.test_atom",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.test_hydrogen",
@@ -47408,6 +47580,7 @@
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
    "physics.tests.observer.atoms.test_breit",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_element_views",
    "physics.tests.observer.atoms.test_feynman_kac",
@@ -47831,6 +48004,7 @@
    "physics.tests.observer.atoms.test_alpha_from_the_hinge",
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_element_views",
    "physics.tests.observer.atoms.test_feynman_kac",
@@ -48386,6 +48560,7 @@
    "physics.tests.modem.translation.test_x_spin",
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_coulomb_from_the_net",
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.test_hydrogen",
@@ -48583,7 +48758,9 @@
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.walkers.test_manybody"
   ],
-  "ecg_basis": [],
+  "ecg_basis": [
+   "physics.tests.observer.atoms.test_correlated"
+  ],
   "fk_dtau": [
    "physics.tests.observer.atoms.test_feynman_kac"
   ],
@@ -49007,6 +49184,7 @@
    "physics.tests.modem.translation.test_x_spin",
    "physics.tests.observer.atoms.test_atom",
    "physics.tests.observer.atoms.test_binding",
+   "physics.tests.observer.atoms.test_correlated",
    "physics.tests.observer.atoms.test_element_views",
    "physics.tests.observer.atoms.test_feynman_kac",
    "physics.tests.observer.atoms.test_hydrogen",
@@ -49105,14 +49283,18 @@
    "physics.tests.observer.spacetime.test_echoes",
    "physics.tests.observer.spacetime.test_spinning"
   ],
-  "echo_surface_links": [],
+  "echo_surface_links": [
+   "physics.tests.observer.spacetime.test_spinning"
+  ],
   "spinning_exterior": [
    "physics.tests.observer.spacetime.test_echoes",
    "physics.tests.observer.spacetime.test_freeze",
    "physics.tests.observer.spacetime.test_kerr_newman",
    "physics.tests.observer.spacetime.test_spinning"
   ],
-  "echo_reflectivity": [],
+  "echo_reflectivity": [
+   "physics.tests.observer.spacetime.test_echoes"
+  ],
   "gravity_full_turn": [
    "physics.tests.laws.test_views_of_the_basics",
    "physics.tests.modem.modulation.test_mass_scale",
@@ -49208,6 +49390,9 @@
   ],
   "physics.observer.atoms.breit": [
    "alpha_em"
+  ],
+  "physics.observer.atoms.correlated": [
+   "ecg_basis"
   ],
   "physics.observer.atoms.field.hartree_fock": [
    "alpha_em"
@@ -49471,6 +49656,7 @@
    "universe_combinations"
   ],
   "physics.observer.spacetime.echoes": [
+   "echo_reflectivity",
    "echo_surface"
   ],
   "physics.observer.spacetime.kerr_newman": [
@@ -49478,6 +49664,7 @@
   ],
   "physics.observer.spacetime.spinning": [
    "echo_surface",
+   "echo_surface_links",
    "spinning_exterior"
   ],
   "physics.observer.spacetime.two_bodies": [
@@ -49617,14 +49804,19 @@
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.end_of_table"
   ],
-  "ecg_basis": [],
-  "echo_reflectivity": [],
+  "ecg_basis": [
+   "physics.observer.atoms.correlated"
+  ],
+  "echo_reflectivity": [
+   "physics.observer.spacetime.echoes"
+  ],
   "echo_surface": [
    "physics.observer.spacetime.echoes",
    "physics.observer.spacetime.spinning"
   ],
   "echo_surface_links": [
-   "physics.observer.dictionary"
+   "physics.observer.dictionary",
+   "physics.observer.spacetime.spinning"
   ],
   "electric_coupling": [
    "physics.observer.atoms.on_the_net",
@@ -49967,17 +50159,11 @@
    "physics.observer.matter.white_dwarf"
   ]
  },
- "unread_fuzzable_settings": [
-  "ecg_basis"
- ],
+ "unread_fuzzable_settings": [],
  "unread_fuzzable_by_physics_tests": [
-  "ecg_basis",
-  "echo_reflectivity",
-  "echo_surface_links",
   "lens_plane"
  ],
  "unread_all_settings": [
-  "ecg_basis",
   "law_bcs_reduced_pairing",
   "law_boltzmann_freeze_out",
   "law_born_rule",
@@ -50045,16 +50231,13 @@
    "law_reduced_mass",
    "law_the_bit_is_twice_spin",
    "law_the_thread"
-  ],
-  "numerics": [
-   "ecg_basis"
   ]
  },
  "comparison_run2785": {
   "total_static_used_by_pairs": 3322,
   "total_static_union_pairs": 3464,
-  "total_traced_module_pairs": 1319,
-  "compression_vs_union": 0.6192,
+  "total_traced_module_pairs": 1325,
+  "compression_vs_union": 0.6175,
   "red_in_traced": 1924,
   "red_in_module_cache": 8,
   "red_in_bulk_scan": 6,
@@ -50199,6 +50382,7 @@
      "physics.tests.modem.translation.test_x_spin",
      "physics.tests.observer.atoms.test_atom",
      "physics.tests.observer.atoms.test_binding",
+     "physics.tests.observer.atoms.test_correlated",
      "physics.tests.observer.atoms.test_coulomb_from_the_net",
      "physics.tests.observer.atoms.test_feynman_kac",
      "physics.tests.observer.atoms.test_hydrogen",
@@ -50325,6 +50509,12 @@
     "setting": "coulomb_attraction",
     "modules": [
      "physics.tests.observer.sheets.test_machine_sheet"
+    ]
+   },
+   {
+    "setting": "ecg_basis",
+    "modules": [
+     "physics.tests.observer.atoms.test_correlated"
     ]
    },
    {
@@ -50467,6 +50657,7 @@
      "physics.tests.modem.test_tick_and_bit_modem",
      "physics.tests.modem.test_tree_modem",
      "physics.tests.modem.test_turn_modem",
+     "physics.tests.observer.atoms.test_correlated",
      "physics.tests.observer.atoms.test_valence",
      "physics.tests.observer.particles.test_goldstones",
      "physics.tests.observer.particles.test_higgs",
@@ -50537,6 +50728,7 @@
      "physics.tests.modem.test_series_overview_modem",
      "physics.tests.modem.test_tree_modem",
      "physics.tests.modem.test_turn_modem",
+     "physics.tests.observer.atoms.test_correlated",
      "physics.tests.observer.particles.test_higgs",
      "physics.tests.observer.particles.test_particle_bounds",
      "physics.tests.observer.particles.test_particles_observer",
@@ -50953,10 +51145,10 @@
    "chart_layer": {
     "static_used_by": 16,
     "static_union": 17,
-    "traced_modules": 188,
-    "traced_non_bulk_modules": 181,
-    "traced_tests": 2304,
-    "traced_physics_tests": 2212,
+    "traced_modules": 189,
+    "traced_non_bulk_modules": 182,
+    "traced_tests": 2309,
+    "traced_physics_tests": 2217,
     "red_total": 27,
     "red_in_traced": 27,
     "red_in_module_cache": 0,
@@ -51133,10 +51325,10 @@
    "ecg_basis": {
     "static_used_by": 0,
     "static_union": 0,
-    "traced_modules": 0,
-    "traced_non_bulk_modules": 0,
-    "traced_tests": 0,
-    "traced_physics_tests": 0,
+    "traced_modules": 1,
+    "traced_non_bulk_modules": 1,
+    "traced_tests": 5,
+    "traced_physics_tests": 5,
     "red_total": 0,
     "red_in_traced": 0,
     "red_in_module_cache": 0,
@@ -51148,10 +51340,10 @@
    "echo_reflectivity": {
     "static_used_by": 3,
     "static_union": 3,
-    "traced_modules": 1,
-    "traced_non_bulk_modules": 0,
-    "traced_tests": 1,
-    "traced_physics_tests": 0,
+    "traced_modules": 2,
+    "traced_non_bulk_modules": 1,
+    "traced_tests": 3,
+    "traced_physics_tests": 2,
     "red_total": 0,
     "red_in_traced": 0,
     "red_in_module_cache": 0,
@@ -51165,8 +51357,8 @@
     "static_union": 3,
     "traced_modules": 3,
     "traced_non_bulk_modules": 2,
-    "traced_tests": 5,
-    "traced_physics_tests": 4,
+    "traced_tests": 7,
+    "traced_physics_tests": 6,
     "red_total": 1,
     "red_in_traced": 1,
     "red_in_module_cache": 0,
@@ -51178,10 +51370,10 @@
    "echo_surface_links": {
     "static_used_by": 3,
     "static_union": 4,
-    "traced_modules": 2,
-    "traced_non_bulk_modules": 0,
-    "traced_tests": 3,
-    "traced_physics_tests": 0,
+    "traced_modules": 3,
+    "traced_non_bulk_modules": 1,
+    "traced_tests": 4,
+    "traced_physics_tests": 1,
     "red_total": 0,
     "red_in_traced": 0,
     "red_in_module_cache": 0,
@@ -51838,10 +52030,10 @@
    "reflection_order": {
     "static_used_by": 218,
     "static_union": 219,
-    "traced_modules": 245,
-    "traced_non_bulk_modules": 238,
-    "traced_tests": 2772,
-    "traced_physics_tests": 2680,
+    "traced_modules": 246,
+    "traced_non_bulk_modules": 239,
+    "traced_tests": 2781,
+    "traced_physics_tests": 2689,
     "red_total": 570,
     "red_in_traced": 544,
     "red_in_module_cache": 0,
@@ -51958,10 +52150,10 @@
    "tick_element": {
     "static_used_by": 218,
     "static_union": 218,
-    "traced_modules": 192,
-    "traced_non_bulk_modules": 187,
-    "traced_tests": 1731,
-    "traced_physics_tests": 1686,
+    "traced_modules": 193,
+    "traced_non_bulk_modules": 188,
+    "traced_tests": 1736,
+    "traced_physics_tests": 1691,
     "red_total": 703,
     "red_in_traced": 673,
     "red_in_module_cache": 0,
@@ -91862,113 +92054,6 @@
    },
    "error": ""
   },
-  "physics.tests.observer.spacetime.test_echoes": {
-   "module": "physics.tests.observer.spacetime.test_echoes",
-   "rc": 0,
-   "elapsed": 2.4043,
-   "marks": {
-    "test_no_significant_echoes": "ok",
-    "test_abedi_echo_delay": "xfail",
-    "test_ringdown_is_kerrs": "ok",
-    "test_leaver_quasinormal_mode": "ok",
-    "test_light_time_is_tortoise": "ok",
-    "test_delay_small_surface": "ok",
-    "test_default_no_surface": "ok",
-    "test_thermal_reflectivity": "ok"
-   },
-   "import_reads": [
-    "reflection_order"
-   ],
-   "import_dict_reads": [],
-   "import_bulk_scan": false,
-   "test_reads": {
-    "test_abedi_echo_delay": [
-     "echo_surface",
-     "reflection_order"
-    ],
-    "test_default_no_surface": [
-     "echo_surface",
-     "reflection_order"
-    ],
-    "test_delay_small_surface": [
-     "reflection_order"
-    ],
-    "test_leaver_quasinormal_mode": [
-     "reflection_order"
-    ],
-    "test_light_time_is_tortoise": [
-     "reflection_order"
-    ],
-    "test_no_significant_echoes": [
-     "echo_surface",
-     "reflection_order"
-    ],
-    "test_ringdown_is_kerrs": [
-     "reflection_order",
-     "spinning_exterior"
-    ],
-    "test_thermal_reflectivity": [
-     "reflection_order",
-     "turn"
-    ]
-   },
-   "test_direct_reads": {
-    "test_abedi_echo_delay": [
-     "echo_surface"
-    ],
-    "test_default_no_surface": [
-     "echo_surface"
-    ],
-    "test_delay_small_surface": [],
-    "test_leaver_quasinormal_mode": [],
-    "test_light_time_is_tortoise": [],
-    "test_no_significant_echoes": [
-     "echo_surface"
-    ],
-    "test_ringdown_is_kerrs": [
-     "reflection_order",
-     "spinning_exterior"
-    ],
-    "test_thermal_reflectivity": [
-     "turn"
-    ]
-   },
-   "test_dict_reads": {
-    "test_abedi_echo_delay": [],
-    "test_default_no_surface": [],
-    "test_delay_small_surface": [],
-    "test_leaver_quasinormal_mode": [],
-    "test_light_time_is_tortoise": [],
-    "test_no_significant_echoes": [],
-    "test_ringdown_is_kerrs": [],
-    "test_thermal_reflectivity": []
-   },
-   "test_bulk_scan": {
-    "test_abedi_echo_delay": false,
-    "test_default_no_surface": false,
-    "test_delay_small_surface": false,
-    "test_leaver_quasinormal_mode": false,
-    "test_light_time_is_tortoise": false,
-    "test_no_significant_echoes": false,
-    "test_ringdown_is_kerrs": false,
-    "test_thermal_reflectivity": false
-   },
-   "caller_reads": {
-    "physics.machine.tick": [
-     "reflection_order"
-    ],
-    "physics.math.alphabet": [
-     "turn"
-    ],
-    "physics.observer.spacetime.echoes": [
-     "echo_surface"
-    ],
-    "physics.observer.spacetime.spinning": [
-     "spinning_exterior"
-    ]
-   },
-   "error": ""
-  },
   "physics.tests.observer.quantum.test_spin": {
    "module": "physics.tests.observer.quantum.test_spin",
    "rc": 0,
@@ -95156,144 +95241,6 @@
    "caller_reads": {
     "physics.math.alphabet": [
      "turn"
-    ]
-   },
-   "error": ""
-  },
-  "physics.tests.observer.spacetime.test_spinning": {
-   "module": "physics.tests.observer.spacetime.test_spinning",
-   "rc": 0,
-   "elapsed": 14.3161,
-   "marks": {
-    "test_clock_stops_at_kerrs_horizon": "ok",
-    "test_no_stop_beyond_extremal": "ok",
-    "test_far_field_is_lense_thirring": "ok",
-    "test_gravity_probe_b_frame_dragging": "ok",
-    "test_kerr_modes_reduce_to_leaver": "ok",
-    "test_kerr_ringdown_at_gw150914_spin": "ok",
-    "test_abedi_delay_with_spin": "xfail",
-    "test_spinning_dark_sphere_is_stable": "ok",
-    "test_ergoregion_outside_the_stop": "ok",
-    "test_infall_own_time_is_finite_on_the_clock_and_ruler": "ok"
-   },
-   "import_reads": [
-    "reflection_order"
-   ],
-   "import_dict_reads": [],
-   "import_bulk_scan": false,
-   "test_reads": {
-    "test_abedi_delay_with_spin": [
-     "echo_surface",
-     "reflection_order"
-    ],
-    "test_clock_stops_at_kerrs_horizon": [
-     "reflection_order",
-     "spinning_exterior",
-     "turn"
-    ],
-    "test_ergoregion_outside_the_stop": [
-     "reflection_order",
-     "spinning_exterior",
-     "turn"
-    ],
-    "test_far_field_is_lense_thirring": [
-     "reflection_order",
-     "turn"
-    ],
-    "test_gravity_probe_b_frame_dragging": [
-     "reflection_order",
-     "turn"
-    ],
-    "test_infall_own_time_is_finite_on_the_clock_and_ruler": [
-     "reflection_order"
-    ],
-    "test_kerr_modes_reduce_to_leaver": [
-     "reflection_order",
-     "spinning_exterior"
-    ],
-    "test_kerr_ringdown_at_gw150914_spin": [
-     "reflection_order",
-     "spinning_exterior"
-    ],
-    "test_no_stop_beyond_extremal": [
-     "reflection_order",
-     "spinning_exterior"
-    ],
-    "test_spinning_dark_sphere_is_stable": [
-     "reflection_order",
-     "spinning_exterior"
-    ]
-   },
-   "test_direct_reads": {
-    "test_abedi_delay_with_spin": [
-     "echo_surface"
-    ],
-    "test_clock_stops_at_kerrs_horizon": [
-     "reflection_order",
-     "spinning_exterior",
-     "turn"
-    ],
-    "test_ergoregion_outside_the_stop": [
-     "spinning_exterior",
-     "turn"
-    ],
-    "test_far_field_is_lense_thirring": [
-     "turn"
-    ],
-    "test_gravity_probe_b_frame_dragging": [
-     "turn"
-    ],
-    "test_infall_own_time_is_finite_on_the_clock_and_ruler": [
-     "reflection_order"
-    ],
-    "test_kerr_modes_reduce_to_leaver": [
-     "spinning_exterior"
-    ],
-    "test_kerr_ringdown_at_gw150914_spin": [
-     "spinning_exterior"
-    ],
-    "test_no_stop_beyond_extremal": [
-     "spinning_exterior"
-    ],
-    "test_spinning_dark_sphere_is_stable": [
-     "reflection_order",
-     "spinning_exterior"
-    ]
-   },
-   "test_dict_reads": {
-    "test_abedi_delay_with_spin": [],
-    "test_clock_stops_at_kerrs_horizon": [],
-    "test_ergoregion_outside_the_stop": [],
-    "test_far_field_is_lense_thirring": [],
-    "test_gravity_probe_b_frame_dragging": [],
-    "test_infall_own_time_is_finite_on_the_clock_and_ruler": [],
-    "test_kerr_modes_reduce_to_leaver": [],
-    "test_kerr_ringdown_at_gw150914_spin": [],
-    "test_no_stop_beyond_extremal": [],
-    "test_spinning_dark_sphere_is_stable": []
-   },
-   "test_bulk_scan": {
-    "test_abedi_delay_with_spin": false,
-    "test_clock_stops_at_kerrs_horizon": false,
-    "test_ergoregion_outside_the_stop": false,
-    "test_far_field_is_lense_thirring": false,
-    "test_gravity_probe_b_frame_dragging": false,
-    "test_infall_own_time_is_finite_on_the_clock_and_ruler": false,
-    "test_kerr_modes_reduce_to_leaver": false,
-    "test_kerr_ringdown_at_gw150914_spin": false,
-    "test_no_stop_beyond_extremal": false,
-    "test_spinning_dark_sphere_is_stable": false
-   },
-   "caller_reads": {
-    "physics.machine.tick": [
-     "reflection_order"
-    ],
-    "physics.math.alphabet": [
-     "turn"
-    ],
-    "physics.observer.spacetime.spinning": [
-     "echo_surface",
-     "spinning_exterior"
     ]
    },
    "error": ""
@@ -104644,7 +104591,444 @@
     ]
    },
    "error": ""
+  },
+  "physics.tests.observer.spacetime.test_echoes": {
+   "module": "physics.tests.observer.spacetime.test_echoes",
+   "rc": 0,
+   "elapsed": 2.7531,
+   "marks": {
+    "test_no_significant_echoes": "ok",
+    "test_abedi_echo_delay": "xfail",
+    "test_ringdown_is_kerrs": "ok",
+    "test_leaver_quasinormal_mode": "ok",
+    "test_the_surface_reflects_with_boltzmanns_weight": "ok",
+    "test_no_significant_echoes_with_a_surface_put_in": "ok",
+    "test_light_time_is_tortoise": "ok",
+    "test_delay_small_surface": "ok",
+    "test_default_no_surface": "ok",
+    "test_thermal_reflectivity": "ok"
+   },
+   "import_reads": [
+    "reflection_order"
+   ],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_abedi_echo_delay": [
+     "echo_surface",
+     "reflection_order"
+    ],
+    "test_default_no_surface": [
+     "echo_surface",
+     "reflection_order"
+    ],
+    "test_delay_small_surface": [
+     "reflection_order"
+    ],
+    "test_leaver_quasinormal_mode": [
+     "reflection_order"
+    ],
+    "test_light_time_is_tortoise": [
+     "reflection_order"
+    ],
+    "test_no_significant_echoes": [
+     "echo_surface",
+     "reflection_order"
+    ],
+    "test_no_significant_echoes_with_a_surface_put_in": [
+     "echo_reflectivity",
+     "echo_surface",
+     "reflection_order",
+     "turn"
+    ],
+    "test_ringdown_is_kerrs": [
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_the_surface_reflects_with_boltzmanns_weight": [
+     "echo_reflectivity",
+     "reflection_order",
+     "turn"
+    ],
+    "test_thermal_reflectivity": [
+     "reflection_order",
+     "turn"
+    ]
+   },
+   "test_direct_reads": {
+    "test_abedi_echo_delay": [
+     "echo_surface"
+    ],
+    "test_default_no_surface": [
+     "echo_surface"
+    ],
+    "test_delay_small_surface": [],
+    "test_leaver_quasinormal_mode": [],
+    "test_light_time_is_tortoise": [],
+    "test_no_significant_echoes": [
+     "echo_surface"
+    ],
+    "test_no_significant_echoes_with_a_surface_put_in": [
+     "echo_reflectivity",
+     "echo_surface",
+     "turn"
+    ],
+    "test_ringdown_is_kerrs": [
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_the_surface_reflects_with_boltzmanns_weight": [
+     "echo_reflectivity",
+     "turn"
+    ],
+    "test_thermal_reflectivity": [
+     "turn"
+    ]
+   },
+   "test_dict_reads": {
+    "test_abedi_echo_delay": [],
+    "test_default_no_surface": [],
+    "test_delay_small_surface": [],
+    "test_leaver_quasinormal_mode": [],
+    "test_light_time_is_tortoise": [],
+    "test_no_significant_echoes": [],
+    "test_no_significant_echoes_with_a_surface_put_in": [],
+    "test_ringdown_is_kerrs": [],
+    "test_the_surface_reflects_with_boltzmanns_weight": [],
+    "test_thermal_reflectivity": []
+   },
+   "test_bulk_scan": {
+    "test_abedi_echo_delay": false,
+    "test_default_no_surface": false,
+    "test_delay_small_surface": false,
+    "test_leaver_quasinormal_mode": false,
+    "test_light_time_is_tortoise": false,
+    "test_no_significant_echoes": false,
+    "test_no_significant_echoes_with_a_surface_put_in": false,
+    "test_ringdown_is_kerrs": false,
+    "test_the_surface_reflects_with_boltzmanns_weight": false,
+    "test_thermal_reflectivity": false
+   },
+   "caller_reads": {
+    "physics.machine.tick": [
+     "reflection_order"
+    ],
+    "physics.math.alphabet": [
+     "turn"
+    ],
+    "physics.observer.spacetime.echoes": [
+     "echo_reflectivity",
+     "echo_surface"
+    ],
+    "physics.observer.spacetime.spinning": [
+     "spinning_exterior"
+    ]
+   },
+   "error": ""
+  },
+  "physics.tests.observer.spacetime.test_spinning": {
+   "module": "physics.tests.observer.spacetime.test_spinning",
+   "rc": 0,
+   "elapsed": 10.1393,
+   "marks": {
+    "test_clock_stops_at_kerrs_horizon": "ok",
+    "test_no_stop_beyond_extremal": "ok",
+    "test_far_field_is_lense_thirring": "ok",
+    "test_gravity_probe_b_frame_dragging": "ok",
+    "test_kerr_modes_reduce_to_leaver": "ok",
+    "test_kerr_ringdown_at_gw150914_spin": "ok",
+    "test_abedi_delay_with_spin": "xfail",
+    "test_abedi_delay_with_spin_from_a_surface_one_planck_length_out": "ok",
+    "test_spinning_dark_sphere_is_stable": "ok",
+    "test_ergoregion_outside_the_stop": "ok",
+    "test_infall_own_time_is_finite_on_the_clock_and_ruler": "ok"
+   },
+   "import_reads": [
+    "reflection_order"
+   ],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_abedi_delay_with_spin": [
+     "echo_surface",
+     "reflection_order"
+    ],
+    "test_abedi_delay_with_spin_from_a_surface_one_planck_length_out": [
+     "echo_surface",
+     "echo_surface_links",
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_clock_stops_at_kerrs_horizon": [
+     "reflection_order",
+     "spinning_exterior",
+     "turn"
+    ],
+    "test_ergoregion_outside_the_stop": [
+     "reflection_order",
+     "spinning_exterior",
+     "turn"
+    ],
+    "test_far_field_is_lense_thirring": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_gravity_probe_b_frame_dragging": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_infall_own_time_is_finite_on_the_clock_and_ruler": [
+     "reflection_order"
+    ],
+    "test_kerr_modes_reduce_to_leaver": [
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_kerr_ringdown_at_gw150914_spin": [
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_no_stop_beyond_extremal": [
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_spinning_dark_sphere_is_stable": [
+     "reflection_order",
+     "spinning_exterior"
+    ]
+   },
+   "test_direct_reads": {
+    "test_abedi_delay_with_spin": [
+     "echo_surface"
+    ],
+    "test_abedi_delay_with_spin_from_a_surface_one_planck_length_out": [
+     "echo_surface",
+     "echo_surface_links",
+     "reflection_order",
+     "spinning_exterior"
+    ],
+    "test_clock_stops_at_kerrs_horizon": [
+     "reflection_order",
+     "spinning_exterior",
+     "turn"
+    ],
+    "test_ergoregion_outside_the_stop": [
+     "spinning_exterior",
+     "turn"
+    ],
+    "test_far_field_is_lense_thirring": [
+     "turn"
+    ],
+    "test_gravity_probe_b_frame_dragging": [
+     "turn"
+    ],
+    "test_infall_own_time_is_finite_on_the_clock_and_ruler": [
+     "reflection_order"
+    ],
+    "test_kerr_modes_reduce_to_leaver": [
+     "spinning_exterior"
+    ],
+    "test_kerr_ringdown_at_gw150914_spin": [
+     "spinning_exterior"
+    ],
+    "test_no_stop_beyond_extremal": [
+     "spinning_exterior"
+    ],
+    "test_spinning_dark_sphere_is_stable": [
+     "reflection_order",
+     "spinning_exterior"
+    ]
+   },
+   "test_dict_reads": {
+    "test_abedi_delay_with_spin": [],
+    "test_abedi_delay_with_spin_from_a_surface_one_planck_length_out": [],
+    "test_clock_stops_at_kerrs_horizon": [],
+    "test_ergoregion_outside_the_stop": [],
+    "test_far_field_is_lense_thirring": [],
+    "test_gravity_probe_b_frame_dragging": [],
+    "test_infall_own_time_is_finite_on_the_clock_and_ruler": [],
+    "test_kerr_modes_reduce_to_leaver": [],
+    "test_kerr_ringdown_at_gw150914_spin": [],
+    "test_no_stop_beyond_extremal": [],
+    "test_spinning_dark_sphere_is_stable": []
+   },
+   "test_bulk_scan": {
+    "test_abedi_delay_with_spin": false,
+    "test_abedi_delay_with_spin_from_a_surface_one_planck_length_out": false,
+    "test_clock_stops_at_kerrs_horizon": false,
+    "test_ergoregion_outside_the_stop": false,
+    "test_far_field_is_lense_thirring": false,
+    "test_gravity_probe_b_frame_dragging": false,
+    "test_infall_own_time_is_finite_on_the_clock_and_ruler": false,
+    "test_kerr_modes_reduce_to_leaver": false,
+    "test_kerr_ringdown_at_gw150914_spin": false,
+    "test_no_stop_beyond_extremal": false,
+    "test_spinning_dark_sphere_is_stable": false
+   },
+   "caller_reads": {
+    "physics.machine.tick": [
+     "reflection_order"
+    ],
+    "physics.math.alphabet": [
+     "turn"
+    ],
+    "physics.observer.spacetime.spinning": [
+     "echo_surface",
+     "echo_surface_links",
+     "spinning_exterior"
+    ]
+   },
+   "error": ""
+  },
+  "physics.tests.observer.atoms.test_correlated": {
+   "module": "physics.tests.observer.atoms.test_correlated",
+   "rc": 0,
+   "elapsed": 15.3695,
+   "marks": {
+    "test_heliums_ground_state_is_the_published_eigenvalue": "ok",
+    "test_heliums_first_ionization_is_nists": "ok",
+    "test_heliums_1s2s_singlet_triplet_split_is_nists": "ok",
+    "test_heliums_1s2s_levels_are_the_published_eigenvalues": "ok",
+    "test_the_correlated_solver_gives_the_one_electron_ion_exactly": "ok",
+    "test_the_swap_sign_comes_from_the_modes": "ok"
+   },
+   "import_reads": [
+    "turn"
+   ],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_heliums_1s2s_levels_are_the_published_eigenvalues": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_heliums_1s2s_singlet_triplet_split_is_nists": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_heliums_first_ionization_is_nists": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_heliums_ground_state_is_the_published_eigenvalue": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_the_correlated_solver_gives_the_one_electron_ion_exactly": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_the_swap_sign_comes_from_the_modes": [
+     "reflection_order",
+     "turn"
+    ]
+   },
+   "test_direct_reads": {
+    "test_heliums_1s2s_levels_are_the_published_eigenvalues": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_heliums_1s2s_singlet_triplet_split_is_nists": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_heliums_first_ionization_is_nists": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_heliums_ground_state_is_the_published_eigenvalue": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_the_correlated_solver_gives_the_one_electron_ion_exactly": [
+     "chart_layer",
+     "ecg_basis",
+     "eps",
+     "reflection_order",
+     "tick_element",
+     "turn"
+    ],
+    "test_the_swap_sign_comes_from_the_modes": [
+     "reflection_order",
+     "turn"
+    ]
+   },
+   "test_dict_reads": {
+    "test_heliums_1s2s_levels_are_the_published_eigenvalues": [],
+    "test_heliums_1s2s_singlet_triplet_split_is_nists": [],
+    "test_heliums_first_ionization_is_nists": [],
+    "test_heliums_ground_state_is_the_published_eigenvalue": [],
+    "test_the_correlated_solver_gives_the_one_electron_ion_exactly": [],
+    "test_the_swap_sign_comes_from_the_modes": []
+   },
+   "test_bulk_scan": {
+    "test_heliums_1s2s_levels_are_the_published_eigenvalues": false,
+    "test_heliums_1s2s_singlet_triplet_split_is_nists": false,
+    "test_heliums_first_ionization_is_nists": false,
+    "test_heliums_ground_state_is_the_published_eigenvalue": false,
+    "test_the_correlated_solver_gives_the_one_electron_ion_exactly": false,
+    "test_the_swap_sign_comes_from_the_modes": false
+   },
+   "caller_reads": {
+    "physics.machine.tick": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "physics.math.alphabet": [
+     "turn"
+    ],
+    "physics.modem.screen": [
+     "reflection_order"
+    ],
+    "physics.observer.atoms.correlated": [
+     "ecg_basis"
+    ],
+    "physics.observer.nuclei.chart": [
+     "chart_layer"
+    ],
+    "physics.observer.pipeline": [
+     "eps",
+     "reflection_order"
+    ]
+   },
+   "error": ""
   }
  },
- "wall_seconds": 8.01
+ "wall_seconds": 16.94
 }

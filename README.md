@@ -10,7 +10,8 @@ reaches and what is not reached is said only in the papers, each claim marked wi
 it: start with the abstract of [the note](https://physics.misera.org/note.html). Nothing here has been peer reviewed;
 it is published so that it can be checked.
 
-**The method is test-driven physics.** Its rules, each with the check that holds it, are in [`METHOD.md`](METHOD.md)
+**The method is test-driven physics.** A short essay on it, with the checks that hold each principle, is
+[`METHOD.md`](METHOD.md)
 (generated from [`procedure/rules.toml`](procedure/rules.toml), the method's one source; on the site,
 [the method page](https://physics.misera.org/method.html)).
 

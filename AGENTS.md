@@ -11,9 +11,9 @@ built so that its claims can be checked mechanically, and its weak points are ke
 
 ## The method, and what is claimed
 
-Whether reviewing or contributing, know the method first: **test-driven physics**. Its rules are in one place,
-[`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`; `python3 tools/procedure.py --short` prints them one
-line each), each with the check that holds it; a rule no code holds yet says so and why. Those checks are what a
+Whether reviewing or contributing, know the method first: **test-driven physics**. It is set out in one place,
+[`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`; `python3 tools/procedure.py --short` prints its
+principles one line each), with the checks that hold each principle; a part no code holds yet says so and why. Those checks are what a
 reviewer can run: every target not reached is a test marked as an expected failure, with its reason.
 
 What is claimed is said only in the papers, never here: start with the abstract of the note (`paper/abstract.tex`, the
@@ -272,9 +272,9 @@ Earlier second reads found these kinds of defect; they are a useful checklist:
 
 # Part B. If you want to contribute
 
-The same rules hold for people and for automated agents: the method is [`METHOD.md`](METHOD.md), one rule a section,
-and [`CONTRIBUTING.md`](CONTRIBUTING.md) is how to set up, the commands, what a run adds, the two trees, quarantine,
-branches and ids, building and the gates before a pull request. A commit is made with `tools/commit.py`.
+The same method holds for people and for automated agents: it is [`METHOD.md`](METHOD.md), and
+[`CONTRIBUTING.md`](CONTRIBUTING.md) is how the work is organised: setting up, the commands, what a run adds and the
+package's layout, the two trees, quarantine, branches and ids, building, the gates, and how a change lands.
 
 Resources: Lean builds are slow and sequential, and some modules peak at about 16 GB (`tools/heavy_modules.log`): build
 in the background, one module at a time on a smaller machine. The Python suite runs in several minutes; one module's

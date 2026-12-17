@@ -159,18 +159,52 @@ def cite_test(spec) -> dict:
 def mark_tests(refs) -> str:
     """Tests cited as one mark: [T] for one test (the link on the T), [T 1 2 3] for several (each place a link); the
     test's name in readable words on hover and as the link's accessible name. Empty for no tests."""
-    rs = [cite_test(r) for r in refs]
-    if not rs:
-        return ""
+    return _bracket("T", [cite_test(r) for r in refs], "tm.aria")
 
+
+# The source, the same way (the coordinator, 18 Dec, after the owner's "all the blue links in the rules"): a module or
+# function of the package is cited as [S], the link on the S, its hover title "module · function"
+# (modem/screen/feynman · tick_signs); several in one bracket, [S 1 2 3]. The foot keeps long paths.
+SRC_REL = "src/python/physics"
+
+
+def cite_source(spec) -> dict:
+    """One place of the package's source: its address on GitHub (at the line defining the function) and its title
+    'module · function'. spec is a dict with url and title, or 'a/b.py::fn', 'src/python/physics/a/b.py::fn' or a
+    module path alone."""
+    if isinstance(spec, dict):
+        return {"url": spec["url"], "title": spec["title"]}
+    mod, _, fn = str(spec).partition("::")
+    rel = re.sub(r"^(?:src/python/)?(?:physics/)?", "", mod.strip().lstrip("/"))
+    path = os.path.join(_ROOT, SRC_REL, rel)
+    url = f"{REPO_URL}/blob/main/{SRC_REL}/{rel}"
+    if fn and os.path.isfile(path):
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for i, line in enumerate(fh, 1):
+                if re.match(rf"\s*(?:async\s+)?(?:def|class)\s+{re.escape(fn)}\b|{re.escape(fn)}\s*[:=]", line):
+                    url += f"#L{i}"
+                    break
+    short = re.sub(r"(?:/__init__)?\.py$", "", rel)
+    return {"url": url, "title": f"{short} · {fn}" if fn else short}
+
+
+def _bracket(letter: str, rs: list[dict], aria_key: str) -> str:
     def a(r: dict, text: str) -> str:
         t = html.escape(r["title"], quote=True)
-        aria = html.escape(sw("tm.aria", title=r["title"]), quote=True)
+        aria = html.escape(sw(aria_key, title=r["title"]), quote=True)
         return f"<a href='{html.escape(r['url'], quote=True)}' title='{t}' aria-label='{aria}'>{text}</a>"
 
+    if not rs:
+        return ""
     if len(rs) == 1:
-        return f"<span class='wbmk wbmk-T'>[{a(rs[0], 'T')}]</span>"
-    return "<span class='wbmk wbmk-T'>[T " + " ".join(a(r, str(k)) for k, r in enumerate(rs, 1)) + "]</span>"
+        return f"<span class='wbmk wbmk-{letter}'>[{a(rs[0], letter)}]</span>"
+    return f"<span class='wbmk wbmk-{letter}'>[{letter} " + " ".join(a(r, str(k)) for k, r in enumerate(rs, 1)) + "]</span>"
+
+
+def mark_sources(refs) -> str:
+    """Places of the source cited as one mark: [S] for one (the link on the S), [S 1 2 3] for several; 'module ·
+    function' on hover and as the link's accessible name. Empty for none."""
+    return _bracket("S", [cite_source(r) for r in refs], "sm.aria")
 
 
 _TEST_CODE = r"(?:(?:physics\.)?(?:tests\.)?(?:[a-z0-9_]+\.)*test_\w+(?:\.py)?(?:(?:::|\.)test_\w+)?" \
@@ -314,6 +348,7 @@ SITE_CSS_BODY = """\
   --panel: #f7f5f0;
   --lean: #166534;
   --test: #855d0c;
+  --source: #0f6466;
   --acc: #1e4b82;
   --link: #1e4b82;
   --warn: #9a3412;
@@ -366,6 +401,7 @@ SITE_CSS_BODY = """\
     --panel: #1b1d22;
     --lean: #5fd39a;
     --test: #e0b45e;
+    --source: #63c7c4;
     --acc: #7db0f2;
     --link: #7db0f2;
     --warn: #f0946d;
@@ -413,6 +449,7 @@ SITE_CSS_BODY = """\
   --panel: #1b1d22;
   --lean: #5fd39a;
   --test: #e0b45e;
+  --source: #63c7c4;
   --acc: #7db0f2;
   --link: #7db0f2;
   --warn: #f0946d;
@@ -1220,6 +1257,8 @@ mjx-container:not([display="true"]) { display: inline-block; vertical-align: mid
 .wbmk-L a { color: var(--lean); border-color: var(--lean); }
 .wbmk-T { color: var(--test); }
 .wbmk-T a { color: var(--test); border-color: var(--test); }
+.wbmk-S { color: var(--source); }
+.wbmk-S a { color: var(--source); border-color: var(--source); }
 .wbblank { color: var(--blank); font: 12px var(--font-ui); }
 .wbline { display: inline-block; width: 2.2em; border-bottom: 1px solid var(--blank); }
 figure.wbfig { margin: 1.4rem 0; }
@@ -1902,7 +1941,7 @@ a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://mo
   font-size: 0.78em;
   opacity: 0.75;
 }
-.wbmk-T a[href]::after { content: none !important; }   /* a [T] mark is the test's link: no arrow inside the bracket */
+.wbmk-T a[href]::after, .wbmk-S a[href]::after { content: none !important; }   /* a [T] or [S] mark is its link: no arrow inside the bracket */
 """ % {"h": SITE_NAV_HEIGHT_PX, "h2": SITE_SUBNAV_HEIGHT_PX,
        "h_in": SITE_NAV_HEIGHT_PX - 1, "h2_in": SITE_SUBNAV_HEIGHT_PX - 1}
 

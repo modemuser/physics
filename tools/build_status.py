@@ -47,6 +47,7 @@ from site_common import (  # noqa: E402
     site_nav,
     site_version,
     marks_for_tests,
+    mark_sources,
     mark_tests,
     words_of_test,
     theme_toggle_script,
@@ -1389,7 +1390,9 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
         for r in members:
             pdg_ids = ", ".join(html.escape(pid) for pid in (r.get("pdgid") or []))
             proof = resolve_pdg_row_proof(root, r, line_cache)
-            law_link = f"<a href='{html.escape(proof['law_url'])}'><code>{html.escape(proof['law_label'])}</code></a>"
+            law_mod = re.sub(r"^src/python/physics/|(?:/__init__)?\.py$", "", str(proof.get("law_file") or ""))
+            law_link = mark_sources([{"url": proof["law_url"],   # the source as an [S] mark (18 Dec)
+                                      "title": f"{law_mod} · {proof['law_label']}" if law_mod else str(proof["law_label"])}])
             test_parts = _marks(proof["test_links"])
             if test_parts:
                 proof_html = f"{law_link} {test_parts}"

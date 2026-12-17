@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 import numpy as np  # noqa: E402
 
 from build_site_pages import render_shell  # noqa: E402
-from site_common import REPO_URL, nav_section_for, section_line, mark_tests  # noqa: E402
+from site_common import REPO_URL, nav_section_for, section_line, mark_sources, mark_tests  # noqa: E402
 from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 from site_words import sw, sw_html  # noqa: E402
 
@@ -377,6 +377,11 @@ def lead_table(d: dict) -> str:
     )
 
 
+def _src(*places: tuple[str, str | None]) -> str:
+    """Places of the source as one [S] mark (site_common.mark_sources): [S], or [S 1 2 3] for several."""
+    return mark_sources([f"{rel}::{fn}" if fn else rel for rel, fn in places])
+
+
 def _tests(rel: str, *fns: str) -> str:
     """The tests of one claim as one [T] mark (site_common.mark_tests): [T], or [T 1 2] for several."""
     tests_rel = rel.split("physics/tests/", 1)[1]
@@ -554,24 +559,24 @@ def build(site_dir: str) -> str:
 <header class="hero">
   <h1>{sw_html('fd.title')}</h1>
   <p class="lead">{sw_html('fd.lead')}</p>
-  <p class="meta-line">{sw_html('fd.meta')} ({_code(FEYNMAN_REL)})</p>
+  <p class="meta-line">{sw_html('fd.meta')} {_src((FEYNMAN_REL, None))}</p>
 </header>
 {lead_section(lead)}
 
 <section id="rules">
 <h2>{sw_html('fd.sec_rules')}</h2>
-<p>{sw_html('fd.rule_line')} {_code(FEYNMAN_REL, 'tick_signs')}</p>
+<p>{sw_html('fd.rule_line')} {_src((FEYNMAN_REL, 'tick_signs'))}</p>
 \\[ E_a \\;\\mapsto\\; \\eta(a)\\, E_{{wa}}, \\qquad w = s_0 s_1 \\cdots s_8,\\quad w^{{{DAY}}} = 1 . \\]
-<p>{sw_html('fd.rule_corner')} {_code(FEYNMAN_REL, 'eps')}, {_code(FEYNMAN_REL, 'standing_amplitudes')}, {_code(FEYNMAN_REL, 'corner_matrix')}</p>
+<p>{sw_html('fd.rule_corner')} {_src((FEYNMAN_REL, 'eps'), (FEYNMAN_REL, 'standing_amplitudes'), (FEYNMAN_REL, 'corner_matrix'))}</p>
 \\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(w a_{{n-1}}, h) . \\]
-<p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_code(MASSES_REL, 'standing_higgs')}</p>
-<p>{sw_html('fd.rule_sum')} {_code(FEYNMAN_REL, 'histories')}</p>
+<p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_src((MASSES_REL, 'standing_higgs'))}</p>
+<p>{sw_html('fd.rule_sum')} {_src((FEYNMAN_REL, 'histories'))}</p>
 <p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="{book_href('the-road-to-the-phase')}">{sw_html('fd.book_link')}</a>.</p>
 </section>
 
 <section id="diagrams">
 <h2>{sw_html('fd.sec_drawn')}</h2>
-<p>{sw_html('fd.drawn_intro', name=dictionary.name(p0), charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> ({_code('src/python/physics/math/kind/__init__.py', 'particle')}; {meets} / {len(H)})</p>
+<p>{sw_html('fd.drawn_intro', name=dictionary.name(p0), charge=_frac(p0.charge), places=', '.join(str(i) for i in p0.places), hour=HOUR)} <code>{tuple(p0.root)}</code> {_src(('src/python/physics/math/kind/__init__.py', 'particle'))} ({meets} / {len(H)})</p>
 <ul class="fd-key">
   <li>{sw_html('fd.key_line')}</li>
   <li>{sw_html('fd.key_corner')}</li>

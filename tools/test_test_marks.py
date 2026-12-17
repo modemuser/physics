@@ -23,6 +23,15 @@ Targets (each a test below):
     title in readable words (no underscore before the module's path);
   - a bracket of n tests shows 1 .. n in order.
 
+The source, the same way (the coordinator, 18 Dec, after the owner's "all the blue links in the rules"): code is cited
+as [S], the link on the S, the hover title "module · function" (modem/screen/feynman · tick_signs); several in one
+bracket, [S 1 2 3]. Targets:
+  - the helper (site_common.mark_sources): [S] for one, [S 1 .. n] for several, the title "module · function";
+  - every link in the body to a module of the package (src/python/physics/<...>.py, not a test) is an [S] mark;
+  - no visible "<path>.py · <function>" in the body;
+  - a bracket of n sources shows 1 .. n in order;
+  - the marks' legend (wb.footer_marks) names T a test and S the source.
+
     PYTHONPATH=src/python python tools/test_test_marks.py [--site site]
 """
 from __future__ import annotations
@@ -47,6 +56,9 @@ A_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S | re.I)
 HREF_RE = re.compile(r"""\bhref=(["'])(.*?)\1""", re.S)
 TITLE_RE = re.compile(r"""\btitle=(["'])(.*?)\1""", re.S)
 MARK_T_RE = re.compile(r"""<span class=(["'])wbmk wbmk-T\1>(.*?)</span>""", re.S)
+MARK_S_RE = re.compile(r"""<span class=(["'])wbmk wbmk-S\1>(.*?)</span>""", re.S)
+SRC_HREF_RE = re.compile(r"/blob/main/src/python/physics/(?!tests/)[^\"'#]*\.py(?:#|$)")
+SRC_FN_TEXT_RE = re.compile(r"[\w./]+\.py\s*·\s*\w+")
 
 
 def _drop_element(text: str, start: int) -> int:
@@ -177,6 +189,72 @@ def test_every_link_to_a_test_in_the_body_is_a_t_mark() -> None:
             if not words or "_" in words:
                 bad.append(f"{rel}: title {words!r}")
     assert not bad, f"{len(bad)} test links not marks: {bad[:6]}"
+
+
+def _brackets(mark_re: re.Pattern, letter: str) -> tuple[int, list[str]]:
+    bad: list[str] = []
+    seen = 0
+    for rel, body in bodies():
+        for m in mark_re.finditer(body):
+            seen += 1
+            texts = [re.sub(r"<[^>]+>", "", t).strip() for _a, t in A_RE.findall(m.group(2))]
+            shown = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
+            n = len(texts)
+            want = ([letter], f"[{letter}]") if n == 1 else ([str(k) for k in range(1, n + 1)],
+                                                        f"[{letter} " + " ".join(str(k) for k in range(1, n + 1)) + "]")
+            if n == 0 or texts != want[0] or shown != want[1]:
+                bad.append(f"{rel}: {shown[:60]}")
+    return seen, bad
+
+
+def test_one_source_is_an_s_mark_and_several_share_a_bracket() -> None:
+    from site_common import mark_sources
+    h = mark_sources(["modem/screen/feynman.py::tick_signs"])
+    m = MARK_S_RE.fullmatch(h)
+    assert m and re.sub(r"<[^>]+>", "", m.group(2)) == "[S]", h
+    (attrs, text), = A_RE.findall(m.group(2))
+    assert text == "S" and "src/python/physics/modem/screen/feynman.py#L" in HREF_RE.search(attrs).group(2), h
+    assert html.unescape(TITLE_RE.search(attrs).group(2)) == "modem/screen/feynman · tick_signs", attrs
+    h = mark_sources(["modem/screen/feynman.py::eps", "src/python/physics/modem/screen/feynman.py::histories",
+                      "observer/particles/masses.py"])
+    m = MARK_S_RE.fullmatch(h)
+    assert m and re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))) == "[S 1 2 3]", h
+    titles = [html.unescape(TITLE_RE.search(a).group(2)) for a, _t in A_RE.findall(m.group(2))]
+    assert titles == ["modem/screen/feynman · eps", "modem/screen/feynman · histories", "observer/particles/masses"], titles
+    assert mark_sources([]) == ""
+
+
+def test_every_link_to_the_source_in_the_body_is_an_s_mark() -> None:
+    bad: list[str] = []
+    for rel, body in bodies():
+        marked = {m.start(2) + a.start() for m in MARK_S_RE.finditer(body) for a in A_RE.finditer(m.group(2))}
+        for a in A_RE.finditer(body):
+            hm = HREF_RE.search(a.group(1))
+            if not hm or not SRC_HREF_RE.search(hm.group(2)):
+                continue
+            if a.start() not in marked:
+                bad.append(f"{rel}: {re.sub(r'<[^>]+>', '', a.group(2))[:70]}")
+            elif not TITLE_RE.search(a.group(1)):
+                bad.append(f"{rel}: an [S] with no title")
+    assert not bad, f"{len(bad)} source links not marks: {bad[:6]}"
+
+
+def test_no_source_path_with_a_function_shows_in_the_body() -> None:
+    bad = {rel: hits for rel, body in bodies() if (hits := SRC_FN_TEXT_RE.findall(visible_text(body)))}
+    assert not bad, f"{sum(len(v) for v in bad.values())} 'x.py · fn' on {len(bad)} pages: " + "; ".join(
+        f"{rel} ({v[0]})" for rel, v in list(bad.items())[:6])
+
+
+def test_a_bracket_of_n_sources_shows_1_to_n() -> None:
+    seen, bad = _brackets(MARK_S_RE, "S")
+    assert seen >= 5, f"only {seen} [S] marks on the site"
+    assert not bad, f"{len(bad)} malformed [S] brackets: {bad[:6]}"
+
+
+def test_the_legend_names_the_test_and_the_source() -> None:
+    from site_words import sw
+    legend = sw("wb.footer_marks")
+    assert "T a test" in legend and "S the source" in legend, legend
 
 
 def test_a_bracket_of_n_tests_shows_1_to_n() -> None:

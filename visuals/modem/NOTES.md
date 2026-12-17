@@ -87,5 +87,11 @@ with no controls of their own (visuals/DROPPED.md says what came and what went):
   latitude, so s is the drawing's), the chart's height phi = phi_of_u(sin lat) from the package; on the sphere the
   same wave coils round the latitude, the quarter-shifted part lifting it off the sphere;
 - spacetime: the walk, the Weyl walk on the body-centred cube (observer.quantum.walk.weyl_step), twelve steps, again;
-- layer 4, the stages at E16 (observer.spacetime.higher): one stage a tick beside ours, the seventy by shared links,
-  each one's body at rest projected into ours.
+- layer 4, the stages at E16 (observer.spacetime.higher): one stage held beside ours for eight ticks of the one clock
+  (8 s at the default speed; STAGE_HOLD_TICKS in build.py, and the page's Speed scales it), the seventy by shared
+  links, each one's body at rest projected into ours; and the old scene's 3D view of our space brought back (18 Dec:
+  "the old one was clearly better. It would tick too fast to see the actual 3-dimensional rendering"): our four links a
+  tetrahedron, the shared sheet, line or point, the slice and B's body moving at the package's speeds
+  (link_kinematics: v = 3/13, sqrt 3/7, 1/5; the slice 1/3, 1/sqrt 3, 1), turning 0.2 rad a tick while it holds; drag
+  turns it too. The stages come in turn by shared links (a sheet, a line, a point, none, ours, each kind spread
+  evenly), so every kind shows in the first forty seconds.

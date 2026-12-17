@@ -57,6 +57,12 @@ WAVE_SCALE = Fraction(1, 12)      # the drawing's scale s in projection (b): rad
                                   # wave; the package has no per-tick latitude, so the carriers are drawn about the class's
 WALK_STEPS = 12                   # the walk of spacetime drawn for twelve steps (the old scene's twelve), then again
 WALK_GRID = 32                    # momenta a direction for the walk (twelve steps reach 12 half-units: no wrap at 32)
+# The stages' own pace on the one clock. The owner, 18 Dec, on the old scene: "It would tick too fast to see the actual
+# 3-dimensional rendering, basically, where planes and lines meet, but it was clearly better. We should bring it back."
+STAGE_HOLD_TICKS = 8              # a stage holds eight ticks of the page's clock: 8 s at the default speed (1 tick a second)
+STAGE_TURN_PER_TICK = 0.2         # the 3D view turns 0.2 rad a tick about time's axis: 1.6 rad (about 90 degrees) a stage
+STAGE_KIND_ORDER = (3, 2, 1, 0, 4)   # the stages in turn by links shared: a sheet, a line, a point, none, ours (the old
+                                     # scene's own order of examples), each kind spread evenly over the seventy
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
           "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057", "coxeter": "CRY-053", "coil": "CRY-830",
@@ -207,19 +213,63 @@ def _walk() -> dict:
     return {"steps": WALK_STEPS, "frames": frames}
 
 
+def _root_str(q: Fraction) -> str:
+    """sqrt(q) for q >= 0 a fraction, written exactly: 3/13, √3/7, 1/√3, √(23/18)"""
+    a, b = q.numerator, q.denominator
+    ra, rb = math.isqrt(a), math.isqrt(b)
+    if ra * ra == a and rb * rb == b:
+        return str(Fraction(ra, rb))
+    if rb * rb == b:
+        return f"√{a}/{rb}" if rb != 1 else f"√{a}"
+    if ra * ra == a:
+        return f"{ra}/√{b}"
+    return f"√({q})"
+
+
+def _moving(counts_on_ours: list) -> tuple[Fraction, list[float]]:
+    """speed squared (link_kinematics: |p|^2 / T^2) and the direction in our space of a vector given by its counts on
+    our four links; the direction from our links' spatial parts (MM.SCREEN_LINKS), zero at rest"""
+    kin = HI.link_kinematics(counts_on_ours, 12)
+    s = sum(float(c) * MM.SCREEN_LINKS[1:, j] for j, c in enumerate(counts_on_ours))
+    n = float(np.linalg.norm(s))
+    return kin["p_sq"] / kin["T_sq"], [_r(x / n) if n > 1e-12 else 0.0 for x in s]
+
+
 def _stages() -> dict:
     """The stages at E16 (physics.observer.spacetime.higher): eight null links, a stage of our kind any four of them,
     C(8, 4) = 70; for each, the links it shares with ours, the overlap of the two sets, and its body at rest (the sum of
-    its four links) projected onto ours, read with the package's law <v, v>."""
+    its four links) projected onto ours, read with the package's law <v, v>.
+    For the 3D view of our space (the old scene's, 18 Dec): the body's speed and direction in ours, and the shared
+    slice's (the sum of the shared links, the span where B's planes and lines meet ours: a (k-1)+1 spacetime, a ray of
+    light for k = 1), both by the package's link_kinematics; the old scene's numbers are not pasted, they come out."""
     A = HI._ours()
     out = []
     for B in __import__("itertools").combinations(range(HI.E16 - counts.RANK), counts.LINKS):
         c = HI.project_on_links(HI._sum_of(B), A)
-        kind, q = spacetime.link_reading([c[i] for i in A], 12)
-        out.append({"links": list(B), "shared": len(set(A) & set(B)), "overlap": str(HI.set_overlap(B)),
-                    "on_ours": [str(c[i]) for i in A], "reading": kind, "vv": str(q)})
+        on = [c[i] for i in A]
+        kind, q = spacetime.link_reading(on, 12)
+        v2, d = _moving(on)
+        shared = [i for i in A if i in B]
+        row = {"links": list(B), "shared": len(shared), "overlap": str(HI.set_overlap(B)),
+               "on_ours": [str(x) for x in on], "reading": kind, "vv": str(q),
+               "v2": str(v2), "v": _r(math.sqrt(v2)), "v_str": _root_str(v2), "dir": d,
+               "slice_v2": None, "slice_v": None, "slice_v_str": None, "slice_dir": None}
+        if shared:
+            sv2, sd = _moving([int(i in shared) for i in A])
+            row.update({"slice_v2": str(sv2), "slice_v": _r(math.sqrt(sv2)), "slice_v_str": _root_str(sv2), "slice_dir": sd})
+        out.append(row)
+    rank: dict[int, int] = {}
+    key = []
+    for i, row in enumerate(out):                    # each kind spread evenly over the turn of seventy
+        k = row["shared"]
+        size = sum(1 for r in out if r["shared"] == k)
+        key.append((Fraction(rank.get(k, 0), size), STAGE_KIND_ORDER.index(k), i))
+        rank[k] = rank.get(k, 0) + 1
+    space = [[_r(x) for x in MM.SCREEN_LINKS[1:, j] / np.linalg.norm(MM.SCREEN_LINKS[1:, j])] for j in A]
     return {"n_links": HI.E16 - counts.RANK, "ours": list(A), "count": spacetime.stages_of_our_kind(), "stages": out,
-            "signature": {str(k): list(HI.shared_signature(k)) for k in range(2, counts.LINKS + 1)}}
+            "signature": {str(k): list(HI.shared_signature(k)) for k in range(2, counts.LINKS + 1)},
+            "space": space, "order": [i for *_, i in sorted(key)],
+            "hold_ticks": STAGE_HOLD_TICKS, "turn_per_tick": STAGE_TURN_PER_TICK}
 
 
 def compute() -> dict:
@@ -447,7 +497,8 @@ def render(d: dict) -> str:
                                 "mp.time", "mp.place", "mp.day_closes", "mp.day", "mp.dot_is_root", "mp.dot_is_opposite",
                                 "mp.shown", "mp.not_shown", "mp.level", "mp.window", "mp.screen_word", "mp.spectrum",
                                 "mp.brightness", "mp.sphere", "mp.chart", "mp.year", "mp.frame", "mp.reading", "mp.dark",
-                                "mp.period", "mp.same", "mp.counts_back", "mp.shares", "mp.bits_back")}
+                                "mp.period", "mp.same", "mp.counts_back", "mp.shares", "mp.bits_back", "mp.our_space",
+                                "mp.slice_0", "mp.slice_1", "mp.slice_2", "mp.slice_3", "mp.slice_4", "mp.moving_at")}
     mults = "".join(f"<option value='{k}'>{html.escape(mu['name'])} · {len(mu['roots'])}</option>"
                     for k, mu in enumerate(d["multiplets"]))
 
@@ -539,7 +590,7 @@ def render(d: dict) -> str:
 {_fig('stages', sw_html('mp.stages_name'), sw_html('mp.stages_short', n=d['stages']['count']), sw_html('mp.stages_alt'),
       "⟨n<sub>i</sub>, n<sub>j</sub>⟩ = −1 (i ≠ j); &nbsp; T<sub>B</sub> = Σ<sub>j∈B</sub> n<sub>j</sub> ↦ P<sub>A</sub>T<sub>B</sub>, &nbsp; "
       "m² = −⟨v, v⟩",
-      sw_html('mp.stages_cap', n=d['stages']['count']) + ' ' + sw_html('mp.stages_cap2'), _claim('stage_proj'))}
+      sw_html('mp.stages_cap', n=d['stages']['count'], hold=d['stages']['hold_ticks']) + ' ' + sw_html('mp.stages_cap2') + ' ' + sw_html('mp.stages_cap3') + ' ' + sw_html('mp.stages_cap4'), _claim('stage_proj'))}
   </section>
 </div>
 <script id='modem-data' type='application/json'>{data_json}</script>

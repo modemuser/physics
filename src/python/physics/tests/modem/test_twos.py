@@ -230,11 +230,11 @@ def test_lambda_c_r_s_is_two_planck_areas_under_both_readings() -> None:
     times r_s = 2 G m_e / c^2 over CODATA's Planck length squared, and the package's (2/pi)/nu times pi nu for the
     electron's bits per tick read by the ledger's reading."""
     from physics.modem import readout
-    from physics.observer import dictionary as D
+    from physics.observer import properties
 
     def check():
         from physics.modem.stack import bit_readings as BR
-        roots = D.body_roots("electron")
+        roots = properties.body_roots("electron")
         nu = sum(abs(Fraction(BR.velocity(g))) for r in roots for g in readout.bits(r)) / 30
         assert math.isclose(C.compton_links(nu) * C.schwarzschild_links(nu), 2, rel_tol=1e-14)
         c, G = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation")

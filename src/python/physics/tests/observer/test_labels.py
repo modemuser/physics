@@ -5,6 +5,7 @@ import sys
 
 from physics import config
 from physics.observer import dictionary as L
+from physics.observer import properties
 from physics.observer.nuclei import seesaws as S
 from physics.math import e8
 
@@ -14,7 +15,7 @@ SLOW: list[str] = []
 def test_nucleus_labels_name_the_machines_outputs() -> None:
     """a label is a name on an output: lithium-7 is (7, 3); helium-4's spin is 0, the deuteron's 1"""
     assert L.nucleus("lithium-7") == L.NucleusLabel("lithium-7", 7, 3)
-    assert L.nucleus("helium-4").spin() == 0.0 and L.nucleus("deuteron").spin() == 1.0
+    assert properties.spin(L.nucleus("helium-4")) == 0.0 and properties.spin(L.nucleus("deuteron")) == 1.0
     assert L.nucleus_name(3, 1) == "triton" and L.nucleus_name(8, 4) == "beryllium-8"
 
 
@@ -29,12 +30,12 @@ def test_the_deuteron_grain_is_a_body() -> None:
 
 
 def test_readings_are_the_measured_reals() -> None:
-    assert [r.name for r in L.readings()] == config.measured_reals()
+    assert [r.name for r in properties.readings()] == config.measured_reals()
 
 
 def test_the_walks_scale_is_moved_by_no_setting() -> None:
     """kappa = m c^2/ℸ comes from the day, not a setting; the spin share and the chart's numbers are dials"""
-    d = L.dials()
+    d = properties.dials()
     assert all("walk scale" not in v for v in d.values())
     assert d["nucleon_spin_split"] == ["pull a pair, triton"]
     assert set(n for n, v in d.items() if "chart, carbon-12" in v) == {"helium4_binding", "chart_pair", "chart_count", "chart_push", "chart_left_out"}
@@ -65,10 +66,10 @@ def test_the_carriers_carry_the_charges() -> None:
         f = p.force[:3]
         m = F(sum(f), 3)
         colour_sq = sum((F(x) - m) ** 2 for x in f)
-        assert L.carrier("hypercharge").squared(p.root) == F(p.Y) ** 2
-        assert L.carrier("weak isospin").squared(p.root) == F(p.T3) ** 2
-        assert L.carrier("colour").squared(p.root) == colour_sq
-        assert sum(c.squared(p.root) * c.weight for c in L.CARRIERS) == 2
+        assert properties.charge_squared(L.carrier("hypercharge"), p.root) == F(p.Y) ** 2
+        assert properties.charge_squared(L.carrier("weak isospin"), p.root) == F(p.T3) ** 2
+        assert properties.charge_squared(L.carrier("colour"), p.root) == colour_sq
+        assert sum(properties.charge_squared(c, p.root) * c.weight for c in L.CARRIERS) == 2
 
 
 def test_the_hours_pair_is_colour() -> None:
@@ -79,11 +80,11 @@ def test_the_hours_pair_is_colour() -> None:
     w = tick.tick_matrix()
     for p in P.all_particles():
         a = tuple(int(x) for x in p.root)
-        mu, xi = L.hour_pair(a)
-        assert ((mu, xi) == (0, 0)) == (L.carrier("colour").squared(a) == 0)
-        assert L.hour_pair(tuple(int(x) for x in e8.act(w, a))) == (-xi, mu - xi)
+        mu, xi = properties.hour_pair(a)
+        assert ((mu, xi) == (0, 0)) == (properties.charge_squared(L.carrier("colour"), a) == 0)
+        assert properties.hour_pair(tuple(int(x) for x in e8.act(w, a))) == (-xi, mu - xi)
     g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == "gluon")
-    assert L.hour_pair(g) == (1, 0)
+    assert properties.hour_pair(g) == (1, 0)
 
 
 def test_every_element_by_name_and_maxium() -> None:

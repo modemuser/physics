@@ -41,6 +41,7 @@ import numpy as np
 
 from physics.math import alphabet, e8, kind as particles
 from physics.observer import dictionary
+from physics.observer import properties
 from physics.math.counts import RANK
 from physics.tests.targets import run_module
 
@@ -247,7 +248,7 @@ def test_the_depth_read_from_space_time_is_the_hypercharge_mod_five() -> None:
     Slansky 1981: an SU(5) representation's congruence class (its quintality, the centre Z/5's charge) is
     12 Y mod 5 for hypercharge Y (Q = T3 + Y): 0 the adjoint, 4 the 5bar (d^c, L), 2 the 10 (Q, u^c, e^c). On the 240
     roots: the class of the V_4 part is +- the textbook quintality of the root's name (dictionary.MULTIPLET), the depth is
-    6Y mod 5 for the hypercharge the machine reads off the day's bits (dictionary.reading), and the tick keeps the depth
+    6Y mod 5 for the hypercharge the machine reads off the day's bits (properties.reading), and the tick keeps the depth
     (w moves a holon in its layer: it turns the five chronons among themselves)."""
     L = _L()
     from physics.modem import screen
@@ -264,7 +265,7 @@ def test_the_depth_read_from_space_time_is_the_hypercharge_mod_five() -> None:
             signs.add(c4 * pow(n, -1, FIVE) % FIVE)
         else:
             assert c4 == 0
-        y = dictionary.reading(r).hypercharge
+        y = properties.reading(r).hypercharge
         assert (6 * y).denominator == 1 and L.depth(r) == int(6 * y) % FIVE
         assert L.depth(tuple(int(v) for v in w @ np.array(r))) == L.depth(r)
     assert len(signs) == 1 and next(iter(signs)) in (1, FIVE - 1)

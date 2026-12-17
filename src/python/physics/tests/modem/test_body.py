@@ -208,8 +208,9 @@ def test_target_newtons_first_law_a_free_body_moves_steadily_below_c() -> None:
 
 def _named_bodies() -> tuple[tuple, tuple]:
     from physics.observer import dictionary as L
-    proton = tuple(L.HADRON["proton"].roots()) + (None,)
-    e_left, e_right = L.fermion_roots("e", 1)[0], L.fermion_roots("e", -1)[0]
+    from physics.observer import properties
+    proton = tuple(properties.roots(L.HADRON["proton"])) + (None,)
+    e_left, e_right = properties.fermion_roots("e", 1)[0], properties.fermion_roots("e", -1)[0]
     electron = (e_left, e_right, None, None)
     return proton, electron
 
@@ -277,8 +278,9 @@ def test_the_census_of_four_chronons() -> None:
 
 def _named_three() -> dict[str, tuple]:
     from physics.observer import dictionary as L
+    from physics.observer import properties
     proton, electron = _named_bodies()
-    neutron = tuple(L.HADRON["neutron"].roots()) + (None,)
+    neutron = tuple(properties.roots(L.HADRON["neutron"])) + (None,)
     return {"proton": proton, "neutron": neutron, "electron": electron}
 
 

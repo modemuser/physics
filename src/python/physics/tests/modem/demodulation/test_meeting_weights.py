@@ -48,7 +48,7 @@ from physics.math import e8
 from physics.modem import modulation as MOD
 from physics.modem.demodulation import meeting as D
 from physics.modem.screen import raster as E
-from physics.observer import dictionary as DICT
+from physics.observer import properties
 from physics.tests.targets import expected_failure, run_module
 
 ROOTS = e8.ROOTS
@@ -58,12 +58,12 @@ WEIGHTINGS = ("day overlap", "carrier kept", "wave")
 
 def _electrons() -> list[int]:
     """The dictionary's two electron roots: the left-handed one (T3 = -1/2) first, then the right-handed (T3 = 0)."""
-    rs = sorted(DICT.fermion_roots("e"), key=lambda r: DICT.reading(r).weak_isospin)
+    rs = sorted(properties.fermion_roots("e"), key=lambda r: properties.reading(r).weak_isospin)
     return [int(e8.INDEX[tuple(r)]) for r in rs]
 
 
 def _photon() -> tuple[Fraction, ...]:
-    return tuple(Fraction(x) for x in DICT.neutral()["photon"])
+    return tuple(Fraction(x) for x in properties.neutral()["photon"])
 
 
 def _lights() -> tuple[int, int]:

@@ -11,8 +11,11 @@ The package's root is split four ways, and a module's side is its top folder:
     space-time   physics.observer.spacetime   the complement at E12; takes the tick through the modem
     universe     physics.observer.universe    holds the machine, the modem and the observers
     dictionary   physics.observer.dictionary  the observer's names on the machine's roots, in layers (run 2736):
-                                    reads every side; the observer and the universe may read it, the machine and the
-                                    modem never
+                                    names only, no settings (18 Dec): it reads the mathematics alone; the observer
+                                    and the universe may read it, the machine and the modem never
+                 physics.observer.properties  what the observer reads off the names (charges, the families, the
+                                    readings catalogue, a nucleus's machine output, the dials), split from the
+                                    names on 18 Dec: on the dictionary's side, it reads every side
     application  the rest of physics.observer  physics computed on top of the sides (atoms, nuclei, light, quantum,
                                     matter, molecules, particles, the sheets): may read any side; no side reads it
 
@@ -34,6 +37,7 @@ SIDES: dict[str, str] = {
     "physics.modem": "modem",
     "physics.observer": "observer",
     "physics.observer.dictionary": "dictionary",
+    "physics.observer.properties": "dictionary",              # the names' properties, split from them (18 Dec)
     "physics.observer.spacetime": "space-time",
     "physics.observer.universe": "universe",
     "physics.config": "settings",
@@ -60,7 +64,10 @@ DEBTS: dict[tuple[str, str], str] = {
     # paid 18 Dec (math reads nothing of physics): Root.bits (a root's day is modem.readout.bits), Root.name,
     # Particle.name and math.kind.of (the names are observer.dictionary.name and .of), the icosians' tick and screen
     # (math.e8.icosian takes the Coxeter element's order; the tick's is machine.tick.applied()). The modem's reads of
-    # a root's name were hidden behind Particle.name until then; they stand here in the open:
+    # a root's name were hidden behind Particle.name until then; they stand here in the open. Since 18 Dec each is a
+    # debt to the names only (physics.observer.dictionary reads no setting and imports only the mathematics; the
+    # properties are physics.observer.properties, which no modem module reads): a name the modem shows or keys a
+    # table by, never a setting it reads through the observer:
     ("physics.modem.modem", "physics.observer.dictionary"): "Modem.name: a chronon's root shown by its name",
     ("physics.modem.modulation.lepton_power", "physics.observer.dictionary"): "a row of the lepton power table keyed "
                                                                               "by the two roots' names",

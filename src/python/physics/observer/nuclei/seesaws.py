@@ -131,9 +131,10 @@ def quark_triples(k: Slot, which: str = "p") -> tuple[tuple[Root, Root, Root], .
     18 Q Q Q), each triple sorted (run 2411)."""
     from fractions import Fraction as F
     from physics.observer import dictionary as L
+    from physics.observer import properties
     target, charges = {"p": (proton(k), (F(2, 3), F(2, 3), F(-1, 3))),
                        "n": (neutron(k), (F(2, 3), F(-1, 3), F(-1, 3)))}[which]
-    col = [Root(x.root) for x in particles.all_particles() if L.name(x) != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    col = [Root(x.root) for x in particles.all_particles() if L.name(x) != "gluon" and properties.hour_pair(tuple(x.root)) != (0, 0)]
     a_s, b_s, c_s = ([r for r in col if particles.particle(r).charge == q] for q in charges)
     found = {tuple(sorted((a, b, c))) for a in a_s for b in b_s for c in c_s
              if len({a, b, c}) == 3 and a + b + c == Root(target)}

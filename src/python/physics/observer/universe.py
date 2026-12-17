@@ -64,11 +64,11 @@ class Universe:
         return self.now
 
     def prepare(self, label: str, tag: str, **data: int) -> int:
-        """The user's hand: send a body in by its name and plain data (slot, choice, apart): the dictionary turns the
-        name into roots (dictionary.body_roots), the modem sends the roots."""
-        from physics.observer import dictionary
+        """The user's hand: send a body in by its name and plain data (slot, choice, apart): the dictionary's
+        properties turn the name into roots (properties.body_roots), the modem sends the roots."""
+        from physics.observer import properties
         apart = data.pop("apart", 0)
-        return self.modem.send(dictionary.body_roots(label, **data), tag, apart=apart)
+        return self.modem.send(properties.body_roots(label, **data), tag, apart=apart)
 
     def put_ins(self) -> tuple[str, ...]:
         """The put-ins this universe is built with: config's 'put in' settings used by its parts."""

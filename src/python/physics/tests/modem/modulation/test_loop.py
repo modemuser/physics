@@ -5,6 +5,7 @@ import sys
 from fractions import Fraction as F
 
 from physics.observer import dictionary as L
+from physics.observer import properties
 from physics.math import kind as P
 from physics.modem.modulation import loop as Lp
 from physics.machine import tick
@@ -24,7 +25,7 @@ def test_a_day_brings_every_root_back() -> None:
 def test_the_readers_close_once_a_window() -> None:
     """Over a year: 120 tick readings, 12 hour readings, 4 day readings, 1 year reading, at the window's last tick."""
     g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == "gluon")
-    out = L.colour_by_window([g])
+    out = properties.colour_by_window([g])
     assert [len(out[n]) for n in ("tick", "hour", "day", "year")] == [120, 12, 4, 1]
     assert [t for t, _ in out["hour"]][:3] == [10, 20, 30] and out["year"][0][0] == 120
 
@@ -34,7 +35,7 @@ def test_a_quark_shows_colour_by_the_hour_and_none_by_the_day() -> None:
     day turn round by a third of a turn and add to nought; over a day and a year it is nought."""
     for name in ("u", "d", "u^c", "Q"):
         q = next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == name)
-        out = L.colour_by_window([q])
+        out = properties.colour_by_window([q])
         hours = [v for _, v in out["hour"]]
         assert all(v != (0, 0) for v in hours)
         for k in range(0, 12, 3):
@@ -47,12 +48,12 @@ def test_a_nucleon_is_colourless_at_every_tick() -> None:
     """Run 2407 through the loop: the proton root's quark triples are colourless at every tick."""
     from physics.observer.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
-    coloured = [x for x in P.all_particles() if L.name(x) != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    coloured = [x for x in P.all_particles() if L.name(x) != "gluon" and properties.hour_pair(tuple(x.root)) != (0, 0)]
     up = [tuple(x.root) for x in coloured if x.charge == F(2, 3)]
     down = [tuple(x.root) for x in coloured if x.charge == F(-1, 3)]
     triple = next((a, b, c) for a in up for b in up if b > a for c in down
                   if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton))
-    out = L.colour_by_window(triple, ticks=tick.DAY)
+    out = properties.colour_by_window(triple, ticks=tick.DAY)
     assert all(v == (0, 0) for _, v in out["tick"])
 
 
@@ -73,8 +74,8 @@ def test_the_raster_runs_in_the_loop() -> None:
     qs = [next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == n) for n in ("u", "u^c", "d")]
     pl = MP.Raster(L=32)
     pl.add([[16, 16]] * 3, [e8.INDEX[q] for q in qs])
-    a = Lp.Loop(pl, [Lp.Mean("hour", Lp.HOUR, f=L.raster_colour)]).run(tick.DAY)
-    b = Lp.Loop(Lp.Roots(qs), [Lp.Mean("hour", Lp.HOUR, f=L.colour)]).run(tick.DAY)
+    a = Lp.Loop(pl, [Lp.Mean("hour", Lp.HOUR, f=properties.raster_colour)]).run(tick.DAY)
+    b = Lp.Loop(Lp.Roots(qs), [Lp.Mean("hour", Lp.HOUR, f=properties.colour)]).run(tick.DAY)
     assert a.reading("hour") == b.reading("hour") and pl.t == tick.DAY
 
 
@@ -87,7 +88,7 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
     from physics.math import e8
     from physics.observer.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
-    col = [x for x in P.all_particles() if L.name(x) != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    col = [x for x in P.all_particles() if L.name(x) != "gluon" and properties.hour_pair(tuple(x.root)) != (0, 0)]
     up = [tuple(x.root) for x in col if x.charge == F(2, 3)]
     dn = [tuple(x.root) for x in col if x.charge == F(-1, 3)]
     t3 = next((a, b, c) for a in up for b in up if b > a for c in dn
@@ -109,7 +110,7 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
 def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
     from physics.observer.nuclei import seesaws as S
     proton = S.proton(S.all_slots()[0])
-    col = [x for x in P.all_particles() if L.name(x) != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
+    col = [x for x in P.all_particles() if L.name(x) != "gluon" and properties.hour_pair(tuple(x.root)) != (0, 0)]
     up = [tuple(int(v) for v in x.root) for x in col if x.charge == F(2, 3)]
     dn = [tuple(int(v) for v in x.root) for x in col if x.charge == F(-1, 3)]
     return [(a, b, c) for a in up for b in up if b > a for c in dn

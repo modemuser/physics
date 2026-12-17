@@ -34,14 +34,14 @@ KNOWN_CYCLES: dict[tuple[str, ...], str] = {
     ("physics.modem.projection.reading_point", "physics.modem.translation.unification"):
         "unification imports reading_point at top level; reading_point lazily imports unification.unification_hinge",
     (
-        "physics.observer.dictionary",
         "physics.observer.nuclei.few_body",
         "physics.observer.nuclei.force.day_product",
         "physics.observer.nuclei.seesaws",
-        "physics.observer.nuclei.slots",
         "physics.observer.nuclei.spin_isospin",
+        "physics.observer.properties",
     ):
-        "dictionary imports spin_isospin at top level while seesaws/slots/few_body lazily import dictionary",
+        "properties lazily import seesaws, spin_isospin and few_body while seesaws lazily imports properties "
+        "(hour_pair); the names (observer.dictionary) left this cycle on 18 Dec: they import only the mathematics",
     (
         "physics.observer.atoms.on_the_net",
         "physics.observer.atoms.recoil",

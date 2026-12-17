@@ -41,6 +41,7 @@ from numpy.typing import NDArray
 
 from physics.math import e8, kind as P
 from physics.observer import dictionary as L
+from physics.observer import properties
 from physics.modem.screen import raster as E
 from physics.observer.nuclei import seesaws as S
 from physics.observer.particles import hadrons as H
@@ -50,7 +51,7 @@ from physics.modem.screen import raster_meetings as MP
 
 SLOW = ["test_every_slots_quark_triples_are_whole_turns"]       # about 7 s: seesaws.quark_triples on ten slots
 
-HOUR = [L.hour_pair(e8.ROOTS[i]) for i in range(len(e8.ROOTS))]
+HOUR = [properties.hour_pair(e8.ROOTS[i]) for i in range(len(e8.ROOTS))]
 
 
 def _gas(seed: int = 3, n: int = 1500, side: int = 32) -> MP.Raster:

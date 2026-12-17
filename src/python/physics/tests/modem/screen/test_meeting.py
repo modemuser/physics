@@ -28,7 +28,7 @@ from __future__ import annotations
 import sys
 from fractions import Fraction
 
-from physics.observer import dictionary as D
+from physics.observer import properties
 from physics.math import e8
 from physics.data import pdg
 from physics.math.e8 import Root
@@ -46,17 +46,17 @@ def _MT():
 def _vacuum() -> dict:
     """the tick's vacuum (run 2744): a neutral Higgs root's orbit under w^6, equal weights; which root condenses is the
     caller's (the dictionary names it)"""
-    v = next(r for r in D.higgs_roots() if D.reading(r).charge == 0)
+    v = next(r for r in properties.higgs_roots() if properties.reading(r).charge == 0)
     return _MT().tick_vacuum(v)
 
 
 def _n2(v) -> Fraction:
-    return D._form(v, v)
+    return properties._form(v, v)
 
 
 def _unit_share(x, h) -> Fraction:
     """<x, h>^2 / |h|^2: the squared amplitude of x on the unit direction h"""
-    return D._form(x, h) ** 2 / _n2(h)
+    return properties._form(x, h) ** 2 / _n2(h)
 
 
 def _span_equal(us, vs) -> bool:
@@ -68,7 +68,7 @@ def _span_equal(us, vs) -> bool:
 
 
 def _fermions():
-    return [(f, a) for f in ("e", "u", "d", "nu(e)") for a in D.fermion_roots(f)]
+    return [(f, a) for f in ("e", "u", "d", "nu(e)") for a in properties.fermion_roots(f)]
 
 
 # ---------------------------------------------------------------- 1. e+ e- -> light and Z
@@ -76,12 +76,12 @@ def _fermions():
 def test_an_opposite_pair_meets_in_light_along_the_photon_with_amplitude_e_q() -> None:
     """e+ e- -> gamma*: the meeting's light (the part of H_a the vacuum does not see) has amplitude e Q(a) on the unit
     photon, e^2 = 3/4, on every electron, quark and neutrino root; on colourless roots it is along A alone"""
-    MT, A, vac = _MT(), D.neutral()["photon"], _vacuum()
-    e2 = 2 * D.weinberg_angle()
+    MT, A, vac = _MT(), properties.neutral()["photon"], _vacuum()
+    e2 = 2 * properties.weinberg_angle()
     assert e2 == F(3, 4)
     for f, a in _fermions():
         s = MT.split(a, vac)
-        assert _unit_share(s.light, A) == e2 * D.reading(a).charge ** 2, (f, a)
+        assert _unit_share(s.light, A) == e2 * properties.reading(a).charge ** 2, (f, a)
         if f in ("e", "nu(e)"):
             assert _n2(s.light) == _unit_share(s.light, A), (f, a)       # along A only
 
@@ -89,23 +89,23 @@ def test_an_opposite_pair_meets_in_light_along_the_photon_with_amplitude_e_q() -
 def test_the_massive_part_of_the_plane_is_the_z_by_the_neutral_current() -> None:
     """e+ e- -> Z*: the massive part of H_a in the Standard Model's Cartan (the tick's periods 1, 2, 3) is along Z with
     squared amplitude (g/cos theta_W)^2 (T3 - sin^2 theta_W Q)^2, (g/cos)^2 = 16/5, at mass^2 4/5 (m_Z^2 of run 2744)"""
-    MT, Z, vac, s2 = _MT(), D.neutral()["Z"], _vacuum(), D.weinberg_angle()
+    MT, Z, vac, s2 = _MT(), properties.neutral()["Z"], _vacuum(), properties.weinberg_angle()
     for f, a in _fermions():
         s = MT.split(a, vac)
-        x = D.reading(a)
+        x = properties.reading(a)
         assert _n2(s.heavy) == F(16, 5) * (x.weak_isospin - s2 * x.charge) ** 2, (f, a)
         if any(s.heavy):
-            assert D.parallel(s.heavy, Z) and MT.mass2(s.heavy, vac) == F(4, 5), (f, a)
+            assert properties.parallel(s.heavy, Z) and MT.mass2(s.heavy, vac) == F(4, 5), (f, a)
 
 
 def test_the_meeting_reads_its_light_from_the_vacuum_not_from_the_w_pair() -> None:
     """the light of an electron pair is not H_(u2) (the W pair's direction, W3): it is the photon, whatever neutral
     Higgs root's orbit is the vacuum (the light does not depend on the choice, run 2742)"""
-    MT, A, W3 = _MT(), D.neutral()["photon"], D.neutral()["W3"]
-    for v in [r for r in D.higgs_roots() if D.reading(r).charge == 0]:
-        for a in D.fermion_roots("e"):
+    MT, A, W3 = _MT(), properties.neutral()["photon"], properties.neutral()["W3"]
+    for v in [r for r in properties.higgs_roots() if properties.reading(r).charge == 0]:
+        for a in properties.fermion_roots("e"):
             light = MT.split(a, MT.tick_vacuum(v)).light
-            assert D.parallel(light, A) and not D.parallel(light, W3)
+            assert properties.parallel(light, A) and not properties.parallel(light, W3)
 
 
 # ---------------------------------------------------------------- 2. the massless directions
@@ -113,7 +113,7 @@ def test_the_meeting_reads_its_light_from_the_vacuum_not_from_the_w_pair() -> No
 def test_the_directions_the_vacuum_does_not_see_are_the_photon_and_the_neutral_gluons() -> None:
     """QED and QCD unbroken: of E8's eight Cartan directions the tick's vacuum leaves exactly three massless, span(A, G3,
     G8); W3 and B are not massless"""
-    MT, n = _MT(), D.neutral()
+    MT, n = _MT(), properties.neutral()
     m = MT.massless(_vacuum())
     assert len(m) == 3
     assert _span_equal(m, [n["photon"], n["neutral gluon 3"], n["neutral gluon 8"]])
@@ -130,7 +130,7 @@ def test_the_ring_part_goes_wholly_to_the_rings_massive_modes() -> None:
     assert all(m > 0 for m in MT.ring_masses2(vac))
     for f, a in _fermions():
         s = MT.split(a, vac)
-        assert D._form(s.light, s.ring) == 0 and D._form(s.heavy, s.ring) == 0, (f, a)
+        assert properties._form(s.light, s.ring) == 0 and properties._form(s.heavy, s.ring) == 0, (f, a)
 
 
 def _z_prime_floor() -> float:
@@ -167,7 +167,7 @@ def test_the_brackets_fusion_is_the_modems_meeting_where_the_sum_is_a_root() -> 
             if e8.inner(a, b) == -1:
                 N, c = out
                 assert N in (1, -1) and c == s
-                ra, rb, rc = D.reading(a), D.reading(b), D.reading(c)
+                ra, rb, rc = properties.reading(a), properties.reading(b), properties.reading(c)
                 assert rc.charge == ra.charge + rb.charge
                 n += 1
             else:
@@ -198,7 +198,7 @@ def test_the_meeting_keeps_weight_and_the_norm_of_h_a() -> None:
         s = MT.split(a, vac)
         parts = (s.light, s.heavy, s.ring)
         assert sum((_n2(p) for p in parts), F(0)) == 2, a
-        assert D._form(s.light, s.heavy) == 0
+        assert properties._form(s.light, s.heavy) == 0
         assert tuple(sum(p[i] for p in parts) for i in range(8)) == tuple(F(x) for x in a)
 
 

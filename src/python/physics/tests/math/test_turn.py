@@ -226,6 +226,8 @@ PAPERS_PI: dict[str, str] = {
         'CODATA: alpha = e^2/(4 pi eps0 hbar c) from measured e, eps0, hbar, c',
     "tests/observer/spacetime/test_relativity_bounds.py: k = 2 * math.pi / PB.value(\"nagel_laser_wavelength\") * ell     # the paper's pi":
         "Nagel et al. (2015): the laser's wave number 2 pi/lambda from its measured wavelength, the measured chronons' pi",
+    "tests/observer/spacetime/test_echoes.py: hawking_temperature = 1 / (8 * math.pi * M)     # the paper's pi":
+        "Oshita, Wang and Afshordi (2020): Hawking's temperature T_H = 1/(8 pi M) as the paper writes it, G = c = hbar = k = 1",
 }
 
 

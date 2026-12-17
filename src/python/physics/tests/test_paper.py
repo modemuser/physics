@@ -802,9 +802,7 @@ HEDGED_READING = (
     r"\\mk\{R[^}]*\}[.;,]?\s*(?:This|It)\s+is\s+put\s+in\b",  # "... \mk{R ...}. This is put in."
 )
 
-# The rewrite of the note and the letter on branch papers/cadence removes their hedges; the coordinator lifts this
-# exclusion when both land.
-HEDGE_SCAN_EXCLUDED = ("paper/note.tex", "paper/letter.tex", "paper/letter/")
+HEDGE_SCAN_EXCLUDED: tuple[str, ...] = ()   # the note and the letter were rewritten in cadence on 18 Dec
 
 
 def test_no_hedged_reading_in_the_papers() -> None:

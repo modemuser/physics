@@ -1326,6 +1326,68 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="the ions and their lattice from the package (no ion lattice or phonon spectrum in it yet)",
         ),
         Setting(
+            name="law_slow_pair_annihilation",
+            value="sigma v = pi alpha^2 / m^2 (an e+e- pair at rest to two lights)",
+            meaning="Borrowed (run 2789; Dirac 1930): the slow annihilation rate of a pair, the s-wave sigma_0 of its "
+                    "freeze-out; the package gives the threshold s >= (2 m)^2 and the meeting's kinematics "
+                    "(modem.interaction), not the amplitude's strength",
+            kind="borrowed",
+            used_by=("observer.spacetime.pair_freeze_out.annihilation_rate",),
+            to_find="the light-body vertex with its strength from the meeting (the same missing normalisation as "
+                    "Thomson's sigma_T, tests/modem/test_interaction.py)",
+        ),
+        Setting(
+            name="law_boltzmann_freeze_out",
+            value="dY/dx = -(s <sigma v> / (x H)) (Y^2 - Y_eq^2), Y = n / s, x = m / T",
+            meaning="Borrowed (run 2789; Lee and Weinberg 1977, Kolb and Turner 1990 ch. 5): the number of pairs per "
+                    "entropy as the bath cools, with Friedmann's H in radiation (observer.spacetime.freeze_out) and the "
+                    "equilibrium number from the creation threshold; freeze-out where Y = (1 + c) Y_eq, c (c + 2) = 1",
+            kind="borrowed",
+            used_by=("observer.spacetime.pair_freeze_out.pair_freeze_out",),
+            to_find="the meeting rate and the expansion from the package's own counts (meetings per place per tick "
+                    "against the places made per tick)",
+        ),
+        Setting(
+            name="chronon_placement",
+            value="day sum",
+            meaning="Ansatz (run 2789, modem.interaction.chronon_at): a chronon a of frame i sits at E12 as the root "
+                    "(a, f(a) n_i), its link part run 2786's projection, its E8 part the charges; two chronons of "
+                    "different frames then have the product <a, a'> - f f', closeness its negative. 'unit': (a, n_i), "
+                    "CRY-1619's four. With the day sum every all-meeting four reads time-like, m^2 = |s|^2 + 4",
+            kind="ansatz",
+            used_by=("modem.interaction.chronon_at",),
+            reaches=("test_target_every_all_meeting_four_is_a_body",),
+            to_find="why a chronon's link coefficient is its day sum at E12 (the modem's restricted tick lays the "
+                    "bit g on link j, so a frame of thirty ticks lays f; the full tick T_j keeps G12 but stretches)",
+        ),
+        Setting(
+            name="antibody_reading",
+            value="forward",
+            meaning="Ansatz (run 2789, modem.interaction.threshold_census): the antibody of a four (the four of opposite "
+                    "roots, the bracket's C) has four-vector -d, its own time T running back, since the day sum is "
+                    "linear; the observer reads it forward, charges -s and momentum +d (Stueckelberg 1941, Feynman "
+                    "1949). 'strict': E12's sum kept as it stands; then lights (E8 part nought, T > 0) never make "
+                    "bodies, whose total T is f(0) = 0",
+            kind="ansatz",
+            used_by=("modem.interaction.threshold_census",),
+            reaches=("test_target_breit_wheeler_threshold",),
+            to_find="why the observer reads a four running back in T forward: T is the day sum, a charge (Y = -f/6 in "
+                    "the tick's frame), so energy and a charge are one number for a four; what separates them",
+        ),
+        Setting(
+            name="one_exchange_amplitude",
+            value="net propagator",
+            meaning="Ansatz (run 2789, modem.interaction.one_exchange_cross_section): one exchange between two bodies "
+                    "has the amplitude of the exchanged light's propagator at the transfer q, the net's Green function "
+                    "(pi/2) / (1 - cx cy cz) (observer.spacetime.net.green_table), its square the cross-section up to "
+                    "the strength put in (Born's first order)",
+            kind="ansatz",
+            used_by=("modem.interaction.one_exchange_cross_section",),
+            reaches=("test_target_rutherford_angular_law",),
+            to_find="the exchange as a meeting: a chronon and its opposite on two links (CRY-1703, space-like, no "
+                    "charge) carried between the bodies, and its weight from the tick",
+        ),
+        Setting(
             name="weak_per_day",
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived; an ansatz since 16 Dec)",
@@ -1620,7 +1682,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

@@ -585,6 +585,53 @@ def atom(A: int, Z: int) -> AtomLabel:
     return AtomLabel(ELEMENTS[Z - 1] + f"-{A}", NucleusLabel(nucleus_name(A, Z), A, Z))
 
 
+# ---------------------------------------------------------------- layer 5: solids, from atoms and the sixteen's modes
+
+@dataclass(frozen=True)
+class SolidLabel:
+    """an entry of the solid's layer (run 2773): its name, where the package computes it, and what it is"""
+    name: str
+    where: str
+    what: str
+
+
+@dataclass(frozen=True)
+class IonLabel:
+    """an ion of a solid: a neutral atom less its valence electrons (nucleus plus closed shells)"""
+    symbol: str
+    Z: int
+    core: int
+    valence: int
+    mass_kg: float
+
+
+def ion(symbol: str) -> IonLabel:
+    """the ion label of element `symbol`, built from observer.matter.thermo.ions (atoms.valence + iaea)"""
+    import importlib
+    from physics.data import iaea
+    ions = importlib.import_module("physics.observer.matter.thermo.ions")
+    return IonLabel(symbol, iaea.element_z(symbol), ions.core_electrons(symbol), ions.valence(symbol), ions.ion_mass(symbol))
+
+
+SOLIDS: tuple[SolidLabel, ...] = (
+    SolidLabel("ion", "physics.observer.matter.thermo.ions",
+               "an atom's nucleus with its closed core (atoms.valence.occupation, iaea); charge Z_v = Z - core and mass M"),
+    SolidLabel("crystal", "physics.observer.matter.star",
+               "ions on a lattice (star.madelung, star.shear_constants, data.solids)"),
+    SolidLabel("conduction electron", "physics.observer.matter.thermo.ions",
+               "the Z_v valence electrons per ion not held by the closed core (ions.electron_density, ions.fermi_speed)"),
+    SolidLabel("phonon", "physics.observer.matter.thermo.ions",
+               "a quantum of the ions' vibration (ions.sound_speed, ions.debye_temperature, superconductivity.ion_frequency)"),
+    SolidLabel("plasmon", "physics.observer.matter.thermo.superconductivity",
+               "a quantum of the electron gas's density oscillation (superconductivity.pair_interaction, Thomas-Fermi k_s)"),
+    SolidLabel("cooper pair", "physics.observer.matter.thermo.superconductivity",
+               "two conduction electrons bound in a spin singlet of charge 2 Q_e = -2 (pair_spin, pair_charge, cooper_binding)"),
+    SolidLabel("superconductor", "physics.observer.matter.thermo.superconductivity",
+               "a metal whose Cooper pairs condense below T_c (gap, critical_temperature, london_length_from_pairs)"),
+)
+SOLID: dict[str, SolidLabel] = {s.name: s for s in SOLIDS}
+
+
 # ---------------------------------------------------------------- the observer's readings: entries pointing at the modem
 
 OBSERVABLES: dict[str, tuple[str, str]] = {          # name -> (where the package reads it, what it is)

@@ -872,7 +872,6 @@ def _solid_missing() -> list[str]:
     return [w for w in _SOLID if not _has(w)]
 
 
-@expected_failure(lambda: "the solid's names are not in the dictionary: " + ", ".join(_solid_missing()))
 def test_entry_the_solids_layer() -> None:
     """The dictionary names the solid's objects on the structure's own (a layer above the atoms): """ + \
         "; ".join(f"{k}: {v}" for k, v in _SOLID.items()) + """. Each name sits on what the package computes: the ion on

@@ -603,25 +603,35 @@ table.sheet .src { display: block; margin-top: 0.25rem; color: var(--muted); fon
 }
 .anchor-alias { display: block; position: relative; top: -1rem; visibility: hidden; height: 0; }
 
-/* Homepage entries (numbered paper-like list, no card boxes) */
-#method h2 {
+/* Homepage: the laws reached (the Tables page's first table, whole; the rows past the first screen in a fold) */
+#laws-reached h2 {
   margin: 2.2rem 0 0.5rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--line);
 }
+#laws-reached .lead { margin: 0 0 0.6rem; color: var(--muted); }
+#laws-reached table.data { width: 100%; }
+#laws-reached table.data th, #laws-reached table.data td { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+details.table-more > summary {
+  cursor: pointer;
+  margin: 0.5rem 0;
+  font: 600 14px/1.4 var(--font-ui);
+  color: var(--link);
+}
+details.table-more[open] > summary { margin-bottom: 0.3rem; }
 h2 .num, h3 .num, h4 .num {
   color: var(--muted);
   font-weight: 400;
   margin-right: 0.45em;
   font-variant-numeric: tabular-nums;
 }
-ol.result-list, ol.method-list {
+ol.result-list {
   list-style: none;
   padding: 0;
   margin: 0.4rem 0 1.8rem;
   border-top: 1px solid var(--line);
 }
-.result-entry, .method-item {
+.result-entry {
   border-bottom: 1px solid var(--line);
   padding: 0.78rem 0 0.72rem;
   min-width: 0;
@@ -687,11 +697,6 @@ ol.result-list, ol.method-list {
   color: var(--fg);
   margin: 0.2rem 0 0;
 }
-.method-item h3 {
-  font: 700 1rem/1.35 var(--font-head);
-  margin: 0 0 0.2rem;
-}
-.method-item p { margin: 0; color: var(--muted); font: 14.5px/1.55 var(--font-body); }
 .counts-foot {
   margin-top: 2.2rem;
   padding: 0.8rem 0 0.8rem 1rem;

@@ -794,8 +794,8 @@ def test_the_article_keeps_its_cadence_6() -> None:
 
 
 # The README is the front door (Tom, 18 Dec, before the merge into main: "just as we updated ... the papers, to update
-# the README"). It may not copy the title (rule 16): its heading is the work's short name, the end of \worktitle, which
-# also names the PDFs. It is GitHub's front door, not physics (18 Dec: "this is GitHub. This is not physics"): what the
+# the README"). It may not copy the title (rule 16); its heading is the repository's own, "Physics, Generated" (18 Dec:
+# "if I see this repo called physics and then this heading [Counts and Reflections], what?"). It is GitHub's front door, not physics (18 Dec: "this is GitHub. This is not physics"): what the
 # repository is, how to use it, how to contribute. Its example code runs, its links resolve, and it points to every
 # way in that the home page offers.
 README_WAYS_IN = ("note.html", "letter.html", "article.html", "book.html", "answers.html", "questions.html",
@@ -804,13 +804,6 @@ README_WAYS_IN = ("note.html", "letter.html", "article.html", "book.html", "answ
 
 def _readme() -> str:
     return (ROOT / "README.md").read_text(encoding="utf-8")
-
-
-def test_the_readme_is_headed_by_the_short_name() -> None:
-    first = _readme().splitlines()[0]
-    assert first.startswith("# "), first
-    short = first[2:].strip()
-    assert _macro("worktitle").endswith(" " + short) and len(short.split()) >= 2, (short, _macro("worktitle"))
 
 
 def test_the_readmes_python_runs() -> None:

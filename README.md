@@ -1,4 +1,4 @@
-# Counts and Reflections
+# Physics, Generated
 
 *A Python package that generates the effective theories of physics, whose tests are the measured world, with Lean 4
 proofs beneath it and four papers that say what it reaches.*

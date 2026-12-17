@@ -3,7 +3,7 @@
 
 The generators write different folders of site/ (checked when this was written, 16 Dec: webbook the papers and
 site/book/, claim_pages site/claims/, build_sheets site/sheets/, build_status site/status/, the Feynman page
-site/feynman.html, hypercube site/hypercube/). One thing is shared: the pages that link into
+site/feynman.html, the dependence page site/dependence.html, hypercube site/hypercube/). One thing is shared: the pages that link into
 the book read site/book/anchors.json, which the book writes; they wait for it (tools/book_pages.py, BOOK_ANCHORS_READY),
 so they can start at once and do their own work while the book is made.
 
@@ -41,6 +41,7 @@ def lanes() -> list[tuple[str, list[list[str]]]]:
         ("claim_pages", [[PY, "tools/claim_pages.py"]]),
         ("build_sheets", [memo("build_sheets", "tools/build_sheets.py", "--no-tex")]),
         ("feynman", [memo("feynman", "tools/build_feynman_page.py")]),
+        ("dependence", [memo("dependence", "tools/build_dependence_page.py")]),
         ("hypercube", [memo("hypercube", "tools/hypercube.py", "--site", "site")]),
     ]
     return out

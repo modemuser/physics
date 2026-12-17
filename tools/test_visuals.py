@@ -109,11 +109,11 @@ def test_visuals_is_the_one_page() -> None:
 def test_visuals_first_in_the_tools_menu() -> None:
     from site_common import SITE_SECTIONS, section_line
     tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    assert [lab for _k, lab, _a in tools[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], tools[3]
+    assert [lab for _k, lab, _a in tools[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], tools[3]
     assert tools[2] == "visuals/index.html", ("Tools in the menu opens the visuals, the first of its submenu", tools[2])
     nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
-    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams`" in nav, "docs/SITE-NAV.md"
-    for key in ("visuals", "tables", "hypercube", "feynman"):       # every Tools page's second bar
+    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams · Dependence`" in nav, "docs/SITE-NAV.md"
+    for key in ("visuals", "tables", "hypercube", "feynman", "dependence"):       # every Tools page's second bar
         labels = re.findall(r"<a\b[^>]*>(.*?)</a>", section_line("tools", key))
         assert [re.sub(r"<[^>]+>", "", x).strip() for x in labels][0] == "Visuals", (key, labels)
     sub = re.search(r"<p class='subnav'>(.*?)</p>", _page(), re.S)

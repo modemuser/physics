@@ -28,6 +28,13 @@ Light is one chronon and three empty frames: d = f n_i, null, speed 1; it meets 
 
 The place: frame by frame the projection is the same over any thirty consecutive ticks (w b = b), so after n days the
 body stands at n (T, x): a steady step, the first law.
+
+Run 2788: readings of a body as chronons that TRAVEL TOGETHER (READINGS; travels_together, reading_census). Of the
+owner's 25 Nov words, "two or more chronons that keep meeting are a body", 'keep meeting' may be the meeting AT THE
+MODEM, the four joined into one d ('joined': every four), or demodulation's ('connected', run 2786), or its opposite,
+four that never meet there ('never meet': all six products +1; 'not negative': all >= 0); or the four day sums share a
+sign ('one sign', an ansatz: it reaches every body time-like by algebra, m^2 = 2 e_2 > 0); or the four chronons' own
+frames (modem.stack.frame) lie on one ray ('co-moving': one velocity read from four frames).
 """
 from __future__ import annotations
 
@@ -40,6 +47,7 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
+from physics import config
 from physics.cache import disk_cache, freeze
 from physics.math import e8
 from physics.math.counts import DAY
@@ -47,6 +55,7 @@ from physics.math.e8 import Root, act
 from physics.modem.day_sums import day_sum, day_vector
 from physics.modem.demodulation import meeting as D
 from physics.modem.screen.raster import SPACE2
+from physics.modem.stack import frame as own_frame
 from physics.modem.stack import headings as H
 
 Chronon = Any                    # a root of E8, or None for an empty frame
@@ -284,3 +293,151 @@ def largest_mass_ratio() -> float:
     """The largest ratio of rest masses between two bodies of four, sqrt(max m^2 / least positive m^2)."""
     lo, hi = census()["body m^2 range"]
     return math.sqrt(hi / lo)
+
+
+# ================================================================================================ travelling together (run 2788)
+
+
+READINGS = ("joined", "connected", "never meet", "not negative", "one sign", "co-moving")
+
+
+def _present(chronons: Sequence[Chronon]) -> list[Chronon]:
+    return [a for a in chronons if a is not None]
+
+
+def _root(a: Chronon) -> Root:
+    return Root(tuple(int(x) for x in a))
+
+
+@lru_cache(maxsize=None)
+def _own_frame(a: tuple[int, ...]) -> tuple[int, ...]:
+    return tuple(own_frame.frame(Root(a)))
+
+
+def _same_ray(u: Sequence[int], v: Sequence[int]) -> bool:
+    """u = t v with t > 0 (both non-zero)."""
+    if not any(u) or not any(v):
+        return False
+    return all(u[i] * v[k] == u[k] * v[i] for i in range(4) for k in range(4)) and sum(
+        a * b for a, b in zip(u, v)) > 0
+
+
+def one_sign(chronons: Sequence[Chronon]) -> bool:
+    """ansatz: body_one_sign. The four travel together when their day sums share a sign: none opposite, at least two
+    showing. Then m^2 = 2 sum f_i f_k > 0: time-like by algebra."""
+    if config.get("body_one_sign") != "day sums of one sign":
+        raise ValueError("the 'one sign' body needs config body_one_sign")
+    f = [projection(a) for a in chronons]
+    return sum(1 for x in f if x) >= 2 and (all(x >= 0 for x in f) or all(x <= 0 for x in f))
+
+
+def co_moving(chronons: Sequence[Chronon]) -> bool:
+    """ansatz: body_co_moving. The chronons travel together when their own frames, f(C4^i a) for i = 0..3
+    (modem.stack.frame), lie on one ray: one velocity. Then the day sums f(a_i) = t_i v_0 share a sign: a 'one sign'
+    body, time-like."""
+    if config.get("body_co_moving") != "own frames on one ray":
+        raise ValueError("the 'co-moving' body needs config body_co_moving")
+    p = _present(chronons)
+    frames = [_own_frame(tuple(int(x) for x in a)) for a in p]
+    return len(p) >= 2 and all(_same_ray(frames[0], x) for x in frames[1:])
+
+
+def travels_together(chronons: Sequence[Chronon], reading: str) -> bool:
+    """Whether the chronons (an empty frame is None) are a body in a reading of READINGS; every reading needs at least
+    two chronons."""
+    p = _present(chronons)
+    if len(p) < 2:
+        return False
+    pairs = list(itertools.combinations(p, 2))
+    if reading == "joined":
+        return True
+    if reading == "connected":
+        return keeps_meeting(chronons)
+    if reading == "never meet":
+        return all(e8.inner(_root(a), _root(b)) == 1 for a, b in pairs)
+    if reading == "not negative":
+        return all(e8.inner(_root(a), _root(b)) >= 0 for a, b in pairs)
+    if reading == "one sign":
+        return one_sign(chronons)
+    if reading == "co-moving":
+        return co_moving(chronons)
+    raise KeyError(reading)
+
+
+@lru_cache(maxsize=1)
+def _pair_relations() -> Mapping[str, NDArray[np.bool_]]:
+    """For the readings asked of all six pairs, the relation on the 240 roots."""
+    R = np.array(e8.ROOTS, dtype=np.int64)
+    gram = R @ np.array(e8.CARTAN, dtype=np.int64) @ R.T
+    frames = np.array([_own_frame(tuple(int(x) for x in r)) for r in e8.ROOTS], dtype=np.int64)
+    n = len(frames)
+    ray = np.zeros((n, n), dtype=bool)
+    for i in range(n):
+        for j in range(n):
+            ray[i, j] = _same_ray(frames[i].tolist(), frames[j].tolist())
+    return freeze({"never meet": gram == 1, "not negative": gram >= 0, "co-moving": ray})
+
+
+def _readings_census(indices: tuple[int, ...]) -> dict[str, dict[str, Any]]:
+    """All the readings in one pass over the quadruples: the four-vectors and the pair masks are made once."""
+    assert config.get("body_one_sign") == "day sums of one sign"
+    assert config.get("body_co_moving") == "own frames on one ray"
+    f_all, M_all = _roots_data()
+    idx = np.array(indices, dtype=np.int64)
+    f = f_all[idx]
+    rel = {k: v[np.ix_(idx, idx)] for k, v in _pair_relations().items()}
+    M = M_all[np.ix_(idx, idx)].astype(np.int64)
+    conn = _connected_masks()
+    n = len(idx)
+    base = 2 * DAY + 1
+    tally = {r: np.zeros(4, dtype=np.int64) for r in READINGS}
+    seen = {r: np.zeros(base ** 4, dtype=bool) for r in READINGS}
+    m2 = {r: [None, None] for r in READINGS}
+    triples = _colex_triples(n)
+    for i in range(n - 3):
+        m = n - i - 1
+        t = triples[: m * (m - 1) * (m - 2) // 6] + (i + 1)
+        J, K, L = t[:, 0], t[:, 1], t[:, 2]
+        d = np.stack([np.full(len(J), f[i]), f[J], f[K], f[L]], axis=1)
+        s1, s2 = d.sum(axis=1), (d * d).sum(axis=1)
+        q = s2 - s1 * s1
+        code = np.where(s2 == 0, 3, np.where(q < 0, 0, np.where(q == 0, 1, 2)))
+        tl = code == 0
+        signed = np.sort(np.where((s1 < 0)[:, None], -d, d), axis=1) + DAY
+        key = ((signed[:, 0] * base + signed[:, 1]) * base + signed[:, 2]) * base + signed[:, 3]
+        mask = (M[i, J] | (M[i, K] << 1) | (M[i, L] << 2) | (M[J, K] << 3) | (M[J, L] << 4) | (M[K, L] << 5))
+        sel = {"joined": np.ones(len(J), dtype=bool), "connected": conn[mask],
+               "one sign": ((d != 0).sum(axis=1) >= 2) & ((d >= 0).all(axis=1) | (d <= 0).all(axis=1))}
+        for r, P in rel.items():
+            sel[r] = P[i, J] & P[i, K] & P[i, L] & P[J, K] & P[J, L] & P[K, L]
+        for r in READINGS:
+            x = sel[r]
+            tally[r] += np.bincount(code[x], minlength=4)
+            y = x & tl
+            if y.any():
+                seen[r][key[y]] = True
+                mb = -q[y]
+                lo, hi = int(mb.min()), int(mb.max())
+                m2[r] = [lo if m2[r][0] is None else min(m2[r][0], lo), hi if m2[r][1] is None else max(m2[r][1], hi)]
+    out: dict[str, dict[str, Any]] = {}
+    for r in READINGS:
+        keys = np.nonzero(seen[r])[0]
+        vec = np.stack([keys // base ** 3, keys // base ** 2 % base, keys // base % base, keys % base], axis=1) - DAY
+        out[r] = {"count": int(tally[r].sum()), **{KINDS[k]: int(tally[r][k]) for k in range(4)},
+                  "time-like vectors": tuple(sorted(map(tuple, vec.tolist()))), "m^2 range": tuple(m2[r])}
+    return out
+
+
+@disk_cache(maxsize=None)
+def _readings_census_cached(indices: tuple[int, ...]) -> Mapping[str, Any]:
+    return freeze(_readings_census(indices))
+
+
+def reading_census(reading: str, indices: Sequence[int] | None = None) -> Mapping[str, Any]:
+    """Every unordered quadruple of distinct roots (of `indices`, default all 240) that travels together in `reading`:
+    the count, how many read time-like, null, space-like or zero, the distinct time-like four-vectors (up to the
+    frames' order and sign) and the time-like m^2 range."""
+    if reading not in READINGS:
+        raise KeyError(reading)
+    idx = tuple(range(len(e8.ROOTS))) if indices is None else tuple(int(i) for i in indices)
+    return _readings_census_cached(idx)[reading]

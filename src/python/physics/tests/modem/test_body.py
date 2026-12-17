@@ -260,6 +260,134 @@ def test_the_census_of_four_chronons() -> None:
     assert {p: dict(v) for p, v in small.items() if p in by_hand} == by_hand
 
 
+# ================================================================================================ run 2788: travelling together
+#
+# The owner's 25 Nov words: "two or more chronons that keep meeting are a body". Run 2786 read "meeting" as
+# demodulation's (<a, b> <= 0) and found the more the four meet, the more space-like they read. Run 2788 tries the
+# readings in which a body is four chronons that TRAVEL TOGETHER (modem.body.READINGS):
+#   joined      every four distinct chronons, the meeting read as their joining into one d at the modem;
+#   connected   run 2786's: the demodulation meeting graph on the four connected;
+#   never meet  all six products <a_i, a_k> = +1: no pair is ever rewritten by demodulation;
+#   not negative  all six products >= 0;
+#   one sign    the day sums share a sign (none opposite), at least two of them showing;
+#   co-moving   the four chronons' own frames (modem.stack.frame, f(C4^i a)) lie on one ray: one velocity.
+# Targets for each: R1 every body is time-like (moves below c); R2 the dictionary's electron, proton and neutron are
+# bodies of it and read time-like. And, whatever the reading: m_n - m_p > 0 (R4; R3, m_p / m_e, is B6 above).
+
+
+def _named_three() -> dict[str, tuple]:
+    from physics.observer import dictionary as L
+    proton, electron = _named_bodies()
+    neutron = tuple(L.HADRON["neutron"].roots()) + (None,)
+    return {"proton": proton, "neutron": neutron, "electron": electron}
+
+
+def _reading_report(reading: str) -> str:
+    c = B.reading_census(reading)
+    named = []
+    for name, q in _named_three().items():
+        d = B.four_vector(q)
+        named.append(f"{name} d = {d}, m^2 = {B.mass_squared(d)}, "
+                     f"{'a body' if B.travels_together(q, reading) else 'not a body'}")
+    return (f"reading '{reading}': of {c['count']:,} bodies {c['time-like']:,} time-like, {c['space-like']:,} "
+            f"space-like, {c['null']:,} null, {c['zero']:,} nothing; " + "; ".join(named) + " (run 2788)")
+
+
+def _every_body_time_like_and_the_named_are_bodies(reading: str) -> None:
+    c = B.reading_census(reading)
+    assert c["count"] > 0 and c["time-like"] == c["count"]
+    for q in _named_three().values():
+        assert B.travels_together(q, reading) and B.kind(B.four_vector(q)) == "time-like"
+
+
+@expected_failure(lambda: _reading_report("joined"))
+def test_target_four_joined_at_the_modem_are_time_like_bodies() -> None:
+    """R1, R2 read 'joined': 'keep meeting' is the four's meeting AT THE MODEM, their joining into one d; then every
+    four distinct chronons are a body, and every one is time-like; the dictionary's electron, proton and neutron are
+    bodies and time-like."""
+    _every_body_time_like_and_the_named_are_bodies("joined")
+
+
+@expected_failure(lambda: _reading_report("never meet"))
+def test_target_four_that_never_meet_are_time_like_bodies() -> None:
+    """R1, R2 read 'never meet': a body is four chronons no pair of which demodulation rewrites (all six products +1);
+    every such four is time-like, and the electron, proton and neutron are such bodies."""
+    _every_body_time_like_and_the_named_are_bodies("never meet")
+
+
+@expected_failure(lambda: _reading_report("not negative"))
+def test_target_four_whose_products_are_not_negative_are_time_like_bodies() -> None:
+    """R1, R2 read 'not negative': all six products >= 0; every such four is time-like, and the electron, proton and
+    neutron are such bodies."""
+    _every_body_time_like_and_the_named_are_bodies("not negative")
+
+
+def test_target_four_of_one_sign_are_time_like_bodies() -> None:
+    """R1, R2 read 'one sign': a body is four chronons whose day sums share a sign, at least two showing; every such
+    four is time-like (m^2 = 2 sum f_i f_k > 0), and the electron, proton and neutron are such bodies."""
+    _every_body_time_like_and_the_named_are_bodies("one sign")
+
+
+def test_target_four_that_move_together_are_time_like() -> None:
+    """R1 read 'co-moving': a body is four chronons whose own frames (f(C4^i a), i = 0..3, modem.stack.frame) lie on
+    one ray, one velocity read from four frames; every such four is time-like, so it moves below c."""
+    c = B.reading_census("co-moving")
+    assert c["count"] > 0 and c["time-like"] == c["count"]
+
+
+@expected_failure(lambda: _reading_report("co-moving"))
+def test_target_the_named_particles_move_together() -> None:
+    """R2 read 'co-moving': the dictionary's electron (left and right), proton (u u d) and neutron (u d d) are bodies
+    whose chronons' own frames lie on one ray, and read time-like."""
+    for q in _named_three().values():
+        assert B.travels_together(q, "co-moving") and B.kind(B.four_vector(q)) == "time-like"
+
+
+def test_four_that_move_together_share_a_sign() -> None:
+    """Why 'co-moving' bodies are time-like: own frames on one ray, frame(a_i) = t_i v with t_i > 0, give day sums
+    f(a_i) = t_i v_0 of one sign, none nought (v_0 = 0 would leave the four with nothing; the census finds none): every
+    co-moving body is a 'one sign' body. Checked on every co-moving body's four-vector and on the pinned quadruples."""
+    for d in B.reading_census("co-moving")["time-like vectors"]:
+        assert min(d) >= 1
+    for q in _pinned_quadruples():
+        if B.travels_together(q, "co-moving"):
+            assert B.travels_together(q, "one sign")
+
+
+def _neutron_minus_proton() -> int:
+    n, p = (B.mass_squared(B.four_vector(_named_three()[k])) for k in ("neutron", "proton"))
+    return n - p
+
+
+@expected_failure(lambda: "the dictionary's neutron (u d d, one frame empty) reads d = {n}, its proton d = {p}: "
+                  "m_n^2 - m_p^2 = {diff}, in every reading (run 2788)".format(
+                      n=B.four_vector(_named_three()["neutron"]), p=B.four_vector(_named_three()["proton"]),
+                      diff=_neutron_minus_proton()))
+def test_target_the_neutron_is_heavier_than_the_proton() -> None:
+    """R4. m_n - m_p > 0 (CODATA 2022: m_n / m_p = 1.00137841946, physics.data.codata), from the rest masses of the
+    neutron and the proton the dictionary names, read as bodies of four."""
+    assert codata.value("neutron-proton mass ratio")[0] > 1
+    assert _neutron_minus_proton() > 0
+
+
+def test_the_readings_count_what_they_say() -> None:
+    """Every reading's census adds up, its fast count agrees with the quadruples read one by one on the pinned twenty
+    roots, and 'joined' and 'connected' are run 2786's 'all' and 'body' rows. 'one sign' bodies are time-like by algebra."""
+    whole = B.census()
+    assert dict(B.reading_census("joined"))["count"] == whole["all"]["count"]
+    assert B.reading_census("connected")["time-like"] == whole["body"]["time-like"]
+    for reading in B.READINGS:
+        c = B.reading_census(reading)
+        assert sum(c[k] for k in ("time-like", "null", "space-like", "zero")) == c["count"]
+        small = B.reading_census(reading, PINS[:14])
+        by_hand = {"count": 0, "time-like": 0, "null": 0, "space-like": 0, "zero": 0}
+        for q in itertools.combinations([e8.ROOTS[i] for i in PINS[:14]], 4):
+            if B.travels_together(q, reading):
+                by_hand["count"] += 1
+                by_hand[B.kind(B.four_vector(q))] += 1
+        assert {k: small[k] for k in by_hand} == by_hand, reading
+
+
 def main() -> int:
     return run_module(globals())
 

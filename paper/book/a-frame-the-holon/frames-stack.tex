@@ -1,6 +1,6 @@
 \section{The frames stack: E9 is E8's 240 roots at every whole level}\label{frames-stack}
 
-This section builds the stack and shows what a day does on it. E9 is E8 with one node more, and the one thing it adds is a direction of length nought, so that E8's 240 roots appear again at every whole level. One level is a frame. A tick moves a root round a coil and changes its level by the bit it leaves, and thirty ticks are a pure shift of the level by the root's day sum: after a day E8 is as it was, and what stays is on the stack. We then count what a frame can hold, how the day sum reads storey by storey, where the number $\beth$ comes from, and how four chronons fed to the tick in turn make a frame of four independent numbers. The structure is proven; that a frame carries shares, and that one frame is handed on each day, are readings.
+This section builds the stack and shows what a day does on it. E9 is E8 with one node more, and the one thing it adds is a direction of length nought, so that E8's 240 roots appear again at every whole level. One level is a frame. A tick moves a root round a coil and changes its level by the bit it leaves, and thirty ticks are a pure shift of the level by the root's day sum: after a day E8 is as it was, and what stays is on the stack. We then count what a frame can hold, how the day sum reads storey by storey, where the number $\beth$ comes from, and how four chronons fed to the tick in turn make a frame of four independent numbers. The structure is proven. A frame carries shares, and one frame is handed on each day.
 
 Four words fix the vocabulary. A \emph{frame} is the 240 roots $a + n\delta$ at one whole number $n$, the \emph{frame number} or level. The \emph{stack} is all the frames together, the roots of E9. The projection $a + n\delta \mapsto a$ carries a frame one to one onto the roots of E8.
 
@@ -18,7 +18,7 @@ Four words fix the vocabulary. A \emph{frame} is the 240 roots $a + n\delta$ at 
 
 \[w^{\daleth}a = a \ \text{on E8}, \qquad a + n\delta \;\longmapsto\; a + (n - f)\,\delta \ \text{on the stack}, \qquad f = \langle a, b\rangle, \quad \langle b, b\rangle = \daleth .\]
 
-\textbf{A frame is a day.} A frame is $\daleth$ ticks; one day leaves one frame. The roots of E9, the tick and the day on them, the returns and the frame at each storey are theorems in Lean; that a frame carries shares, and that one frame is handed on each day, are readings.
+\textbf{A frame is a day.} A frame is $\daleth$ ticks; one day leaves one frame. The roots of E9, the tick and the day on them, the returns and the frame at each storey are theorems in Lean. A frame carries shares, and one frame is handed on each day.
 
 \paragraph{What a tick does}
 A tick is the nine simple reflections of E9, each once. Only the ninth changes a frame number, and it changes it by the bit:
@@ -71,7 +71,7 @@ What amounts can sit on a frame? Put shares $p(a) \ge 0$ on its roots, adding to
 
 \[\sum_a p(a)\,\langle a, x\rangle^2 - \langle \mu, x\rangle^2 \;\ge\; 0 ,\]
 
-is nought in every direction exactly when all the weight sits on one root. With all 240 alike, $\mu = 0$ and the second moment $\sum_a p(a)\langle a, x\rangle\langle a, y\rangle$ is $\tfrac14\langle x, y\rangle$: no direction is preferred. With the two tick shares of the chapter on the two counts placed on a root $r$ and its opposite, $\omega$ on $r$ and $\alpha$ on $-r$, the mean is $u\,r$ and the spread $4\alpha\omega\,\langle r, x\rangle^2$. These are theorems \mk{L CRY-055}. So at the least a frame holds one root, with no spread; at the most it holds all 240 alike, with no direction of its own. That a frame carries shares on its roots at all is a reading \mk{O CRY-050}.
+is nought in every direction exactly when all the weight sits on one root. With all 240 alike, $\mu = 0$ and the second moment $\sum_a p(a)\langle a, x\rangle\langle a, y\rangle$ is $\tfrac14\langle x, y\rangle$: no direction is preferred. With the two tick shares of the chapter on the two counts placed on a root $r$ and its opposite, $\omega$ on $r$ and $\alpha$ on $-r$, the mean is $u\,r$ and the spread $4\alpha\omega\,\langle r, x\rangle^2$. These are theorems \mk{L CRY-055}. So at the least a frame holds one root, with no spread; at the most it holds all 240 alike, with no direction of its own. A frame carries shares on its roots \mk{O CRY-050}.
 
 Even one root is not a point. One level up, at E10, the places are the roots $(x, 1, \tfrac12 x\cdot x - 1)$, one for each vector $x$ of E8's lattice, and the roots of the stack at right angles to the place $x$ are exactly the 240 at frames $\langle a, x\rangle$ (a theorem) \mk{L CRY-241}. Read the other way, the root $a + n\delta$ is the wavefront
 
@@ -99,7 +99,7 @@ storey & what is proved & distinct values over the 240 roots \\ \hline
 
 These are Lean; the counts of distinct frames at storeys 3 to 8, namely 164, 198, 224, 238, 240 and 240, are by script \mk{L CRY-1530}. At storey 3 the product $s_1s_3$ has order three, fixes 72 roots and cycles 168 in 56 triples \mk{L CRY-1538}. The group of nodes 1 to 3 commutes element by element with the group of the $A_3$ of the section "The turn of four"; together they have 288 elements, and one vector, $(-2, -3, -4, -6, -15, 0, 0, 0)$, is perpendicular to all 288 images of the day vector, so these span at most seven of the eight directions \mk{L CRY-1542}, and a script finds exactly seven \mk{C CRY-1542}.
 
-Which labels $p_1$, $p_2$ and $p_3$ carry is a reading; in the older labels they are colour and weak isospin \mk{L CRY-1537, CRY-1538}.
+In the older labels $p_1$, $p_2$ and $p_3$ are colour and weak isospin \mk{L CRY-1537, CRY-1538}.
 
 \paragraph{Four days, and the number $\beth$ again}
 With $C_4$ the turn of four of the section of that name, four days with $C_4$ between them make the identity,

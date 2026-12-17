@@ -2,12 +2,13 @@
 % Every equation is the one the package runs. Tests: quantum/test_born.py (CRY-NEW-111), quantum/test_singlet.py
 % (CRY-NEW-429), light/test_fock.py (CRY-NEW-430), laws/test_laws.py (CRY-064, 088, 089, 090, 093, 096, 097, 098, 100,
 % 102, 161, 169, 171), laws/test_established.py (H-010, H-011, H-079), atoms/test_feynman_kac.py (CRY-NEW-26),
-% light/test_kernel.py (CRY-2071), atoms/test_binding.py (CRY-NEW-258), quantum/test_gravity_entangles.py (CRY-NEW-413).
+% light/test_kernel.py (CRY-2071), atoms/test_binding.py (CRY-NEW-258), quantum/test_gravity_entangles.py (CRY-NEW-413),
+% modem/screen/test_feynman.py (CRY-NEW-577), particles/test_anomalous_moment.py (CRY-NEW-411, CRY-NEW-412).
 % Cadence (18 Dec): short prose under run-in heads, the symbols in displayed equations; every claim, number, mark and
 % citation of the earlier text kept.
 \section{Quantum}
 
-Read at a meeting, the modem gives Born's rule and the singlet's correlation, minus the dot product of the two directions read. Fock's projection of momentum space gives hydrogen's levels, and the walk on the four links of section~1 has Dirac's and Schr\"odinger's equations as its limits. This section derives each in turn.
+Read at a meeting, the modem gives Born's rule and the singlet's correlation, minus the dot product of the two directions read. Fock's projection of momentum space gives hydrogen's levels, a charged line's signed histories are summed exactly as one matrix power, and the walk on the four links of section~1 has Dirac's and Schr\"odinger's equations as its limits. This section derives each in turn.
 
 Four things are put in on the way, each named where it enters and counted once: that the observer's directions are continuous, one $i$ for all walkers, the reading direction as the Hopf image of the reading chronon, and that both outcomes of a pair are read where the two meet. For hydrogen the strength of the attraction and the mass are put in; the shape of the attraction, Coulomb's $1/r$, is found.
 
@@ -402,6 +403,38 @@ n_r = 0,\ \kappa_D = n: \quad u = \frac{Z\alpha_{\rm em}}{n}; \qquad \mu\,(1 - \
 E^{\rm proj}_{nl} - E^{\rm NIST}_{nl} = L(nl) - L(1s), \qquad L(ns) - L(1s) \approx L(1s)\,(n^{-3} - 1) .
 \]
 The largest gap grows with the charge as the Lamb shift does, and hydrogen's is its 1s Lamb shift, found from the ionization energy, to a per cent. The fine-structure constant and the reduced mass are put in \mk{D CRY-NEW-258}.
+
+\subsection{The sum over histories as a matrix power}\label{sec:sum-over-histories}
+
+\paragraph{A line and its corners.} On the same roots a charged line ticks: the tick, lifted to the signs, carries a root to its image with a sign. After a tick the line may turn a corner at a root of the photon that meets it at minus one, taking the bracket's sign; two corners make a loop, one power of $\alpha$. With the coupling $g$ at each corner,
+\[
+E_a \mapsto \eta(a)\,E_{wa}, \qquad a \mapsto a + h \ \text{ with weight } g\,\varepsilon(a, h) \quad (\langle a, h\rangle = -1),
+\]
+and a history weighs the product of its signs and couplings.
+
+% abstract: the sum over histories is a matrix power
+\paragraph{Feynman's sum is one matrix power.} Feynman wrote the sum over paths as a product of one-step kernels~\cite{feynman1948}. Here the kernel of one tick is $(1 + gC)\,S$, with $S$ the signed tick and $C$ the table of corners, and the sum is exact:
+\[
+\sum_{\text{histories } a \to b} w \;=\; \big\langle b \,\big|\, \big((1 + gC)\,S\big)^N \,\big|\, a \big\rangle \;=\; \sum_{k \ge 0} g^k A_k(a \to b; N) .
+\]
+On two lines, the electron's with the photon's twelve roots and the left-handed charged lepton's with the standing doublet, every history walked one by one sums to this entry, for every order and every end root, over an hour and over a day \mk{C CRY-NEW-577}.
+
+% abstract: QED's diagrams grow factorially
+\paragraph{What it collapses.} On the electron's line the root meets four of the photon's roots after a tick and the root it turns into meets two, on every tick, so the histories with $k$ corners number exactly
+\[
+H_k(N) = \binom{N}{k}\, 4^{\lceil k/2 \rceil}\, 2^{\lfloor k/2 \rfloor} ,
+\]
+304,012,800 over a day at three loops. The diagrams QED needs for the electron's moment are 1, 7, 72, 891 and 12,672 at one to five loops~\cite{schwinger1948,petermann1957,sommerfield1957,laporta1996,laporta2017,aoyama2012}: the factor from one loop to the next grows, 7, 10, 12, 14, the factorial growth of perturbation theory~\cite{dyson1952}, and each diagram is a multi-loop integral. The histories' factor from one loop to the next falls instead, 3,480, 504, 173, 78, 41, and each history is a whole number \mk{C CRY-NEW-577}. The objects differ; what they share is the order in the coupling, two corners a loop.
+
+% abstract: the matrix power's work grows linearly
+\paragraph{Its work grows linearly.} The power never lists a history. Through order $k$ it costs
+\[
+W_k = N\,(k + 1)\,\big(240 + \operatorname{nnz} C\big)
+\]
+multiply-adds, 27,360 more for each order over a day on the electron's line: linear in the order and in the window, where the histories it sums grow as a binomial \mk{C CRY-NEW-577}. The signs cancel too: of the histories that return to the electron's root, their signed sum keeps one in 29 at one loop, one in about 376 at two and one in about 3,584 at three, and odd orders never come back.
+
+% abstract: the electron's anomalous moment
+\paragraph{What the coefficients do not yet reach.} The same power gives the electron's anomalous moment order by order: $g = 2$ at no corner, a one-loop coefficient the same on all five families, and Petermann's sign at two loops~\cite{petermann1957} \mk{C CRY-NEW-411}. The coefficients do not yet reach Schwinger's: through the modem's read-out the one-loop coefficient is $8.46/2\pi$ against Schwinger's $1/2\pi$~\cite{schwinger1948}, and the two-loop size is 10 to 356 times too large (section~6 and appendix~B) \mk{C CRY-NEW-412}.
 
 \subsection{Two bodies, each with two possibilities of place}
 

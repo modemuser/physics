@@ -2018,6 +2018,22 @@ def check_laws_table_derived_in(site_dir: str) -> None:
     assert n >= 10, n
 
 
+def check_home_sum_over_histories(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "isn't this also front page material? Like a short section showing how useful this
+    framework could already be"): the home page shows the sum over histories as a matrix power in a short section of
+    its own, after where it stands and before the questions and answers, with the Feynman page's figure in compact
+    form and a link to that page; the section is the one tools/build_feynman_page.home_section() writes, so its numbers
+    are the package's (tools/test_feynman_page.py)."""
+    import build_feynman_page
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    assert 'id="sum-over-histories"' in idx_txt, "the home page has no section on the sum over histories"
+    at = {k: idx_txt.index(f'id="{k}"') for k in ("where-it-stands", "sum-over-histories", "questions-and-answers")}
+    assert at["where-it-stands"] < at["sum-over-histories"] < at["questions-and-answers"], at
+    sec = re.search(r'<section id="sum-over-histories".*?</section>', idx_txt, re.S).group(0)
+    assert sec == build_feynman_page.home_section().strip(), "the home section is not the one home_section() writes"
+    assert re.search(r"<a href=['\"]feynman\.html['\"]", sec), "the home section does not link the Feynman page"
+
+
 def check_home_without_how_we_work(site_dir: str) -> None:
     """Target (the owner, 18 Dec: "How we work? Yeah, no ... I don't know"): the home page has no "How we work"
     section; the method is the Method page's job, and the home page points to it with one line under the
@@ -2174,6 +2190,7 @@ def main() -> int:
     check_status_overview_once(site_dir)
     check_laws_table_derived_in(site_dir)
     check_home_without_how_we_work(site_dir)
+    check_home_sum_over_histories(site_dir)
     check_home_questions_and_answers(site_dir)
     check_book_mobile_overflow(site_dir)
     check_homepage_no_doubling(site_dir)

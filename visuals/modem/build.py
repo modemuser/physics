@@ -57,12 +57,12 @@ WAVE_SCALE = Fraction(1, 12)      # the drawing's scale s in projection (b): rad
                                   # wave; the package has no per-tick latitude, so the carriers are drawn about the class's
 WALK_STEPS = 12                   # the walk of spacetime drawn for twelve steps (the old scene's twelve), then again
 WALK_GRID = 32                    # momenta a direction for the walk (twelve steps reach 12 half-units: no wrap at 32)
-# The stages' own pace on the one clock. The owner, 18 Dec, on the old scene: "It would tick too fast to see the actual
-# 3-dimensional rendering, basically, where planes and lines meet, but it was clearly better. We should bring it back."
-STAGE_HOLD_TICKS = 8              # a stage holds eight ticks of the page's clock: 8 s at the default speed (1 tick a second)
-STAGE_TURN_PER_TICK = 0.2         # the 3D view turns 0.2 rad a tick about time's axis: 1.6 rad (about 90 degrees) a stage
-STAGE_KIND_ORDER = (3, 2, 1, 0, 4)   # the stages in turn by links shared: a sheet, a line, a point, none, ours (the old
-                                     # scene's own order of examples), each kind spread evenly over the seventy
+# The stages on the page's one clock. The owner, 18 Dec: "there are basically ... 5 categories that it should flip
+# through ... But actually now it's a bit too slow. So maybe it should be the same speed as everything on the page, so
+# you can use the speed slider." One kind a tick; the page's Speed sets the pace.
+STAGE_TURN_PER_TICK = 0.2         # the 3D view turns 0.2 rad (about 11 degrees) a tick about time's axis
+STAGE_KIND_ORDER = (4, 3, 2, 1, 0)   # the kinds in turn by links shared with ours: all (ours itself), a sheet, a line,
+                                     # a point, none; each time round the next stage of each kind
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
           "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057", "coxeter": "CRY-053", "coil": "CRY-830",
@@ -258,18 +258,14 @@ def _stages() -> dict:
             sv2, sd = _moving([int(i in shared) for i in A])
             row.update({"slice_v2": str(sv2), "slice_v": _r(math.sqrt(sv2)), "slice_v_str": _root_str(sv2), "slice_dir": sd})
         out.append(row)
-    rank: dict[int, int] = {}
-    key = []
-    for i, row in enumerate(out):                    # each kind spread evenly over the turn of seventy
-        k = row["shared"]
-        size = sum(1 for r in out if r["shared"] == k)
-        key.append((Fraction(rank.get(k, 0), size), STAGE_KIND_ORDER.index(k), i))
-        rank[k] = rank.get(k, 0) + 1
+    by_kind: dict[str, list[int]] = {str(k): [] for k in STAGE_KIND_ORDER}     # the table: the seventy by kind
+    for i, row in enumerate(out):
+        by_kind[str(row["shared"])].append(i)
     space = [[_r(x) for x in MM.SCREEN_LINKS[1:, j] / np.linalg.norm(MM.SCREEN_LINKS[1:, j])] for j in A]
     return {"n_links": HI.E16 - counts.RANK, "ours": list(A), "count": spacetime.stages_of_our_kind(), "stages": out,
             "signature": {str(k): list(HI.shared_signature(k)) for k in range(2, counts.LINKS + 1)},
-            "space": space, "order": [i for *_, i in sorted(key)],
-            "hold_ticks": STAGE_HOLD_TICKS, "turn_per_tick": STAGE_TURN_PER_TICK}
+            "space": space, "kind_order": list(STAGE_KIND_ORDER), "by_kind": by_kind,
+            "turn_per_tick": STAGE_TURN_PER_TICK}
 
 
 def compute() -> dict:
@@ -498,7 +494,8 @@ def render(d: dict) -> str:
                                 "mp.shown", "mp.not_shown", "mp.level", "mp.window", "mp.screen_word", "mp.spectrum",
                                 "mp.brightness", "mp.sphere", "mp.chart", "mp.year", "mp.frame", "mp.reading", "mp.dark",
                                 "mp.period", "mp.same", "mp.counts_back", "mp.shares", "mp.bits_back", "mp.our_space",
-                                "mp.slice_0", "mp.slice_1", "mp.slice_2", "mp.slice_3", "mp.slice_4", "mp.moving_at")}
+                                "mp.slice_0", "mp.slice_1", "mp.slice_2", "mp.slice_3", "mp.slice_4", "mp.moving_at",
+                                "mp.kind_0", "mp.kind_1", "mp.kind_2", "mp.kind_3", "mp.kind_4", "mp.shared")}
     mults = "".join(f"<option value='{k}'>{html.escape(mu['name'])} · {len(mu['roots'])}</option>"
                     for k, mu in enumerate(d["multiplets"]))
 
@@ -590,7 +587,7 @@ def render(d: dict) -> str:
 {_fig('stages', sw_html('mp.stages_name'), sw_html('mp.stages_short', n=d['stages']['count']), sw_html('mp.stages_alt'),
       "⟨n<sub>i</sub>, n<sub>j</sub>⟩ = −1 (i ≠ j); &nbsp; T<sub>B</sub> = Σ<sub>j∈B</sub> n<sub>j</sub> ↦ P<sub>A</sub>T<sub>B</sub>, &nbsp; "
       "m² = −⟨v, v⟩",
-      sw_html('mp.stages_cap', n=d['stages']['count'], hold=d['stages']['hold_ticks']) + ' ' + sw_html('mp.stages_cap2') + ' ' + sw_html('mp.stages_cap3') + ' ' + sw_html('mp.stages_cap4'), _claim('stage_proj'))}
+      sw_html('mp.stages_cap', five=len(d['stages']['kind_order'])) + ' ' + sw_html('mp.stages_capk') + ' ' + sw_html('mp.stages_capt', n=d['stages']['count']) + ' ' + sw_html('mp.stages_cap2') + ' ' + sw_html('mp.stages_cap3') + ' ' + sw_html('mp.stages_cap4'), _claim('stage_proj'))}
   </section>
 </div>
 <script id='modem-data' type='application/json'>{data_json}</script>

@@ -17,7 +17,11 @@ The targets, each a test:
     (physics.observer.spacetime.higher);
   * the stages draw our three-space in 3D again (the old scene's view: our four links a tetrahedron, the shared links
     the sheet, line or point where planes and lines meet, B's body and the shared slice each moving at the package's
-    speed), and a stage holds long enough to see it, the view turning slowly while it holds;
+    speed), the view turning a little each tick; no time view beside it;
+  * the stages flip through the five kinds, one stage of each in turn (4 shared, 3, 2, 1, 0), one kind a tick of the
+    page's one clock, so the page's Speed sets the pace; the table of the seventy by kind is back, each stage a chip
+    of little dots, the current kind and stage highlighted;
+  * the play bar stays in sight below the site's sub-menu when the page is scrolled, at 1280 and 390 wide;
   * the dropped scenes are listed in visuals/DROPPED.md with their reason; their sources are gone;
   * the holodeck stays parked; no retired word, no old-map id, every claim link resolves.
 
@@ -60,6 +64,8 @@ def _site() -> pathlib.Path:
         (_SITE / "visuals" / "tick").mkdir(parents=True)          # a stale scene from an older build must go
         (_SITE / "visuals" / "modem.html").write_text("old", encoding="utf-8")
         build_visuals.build(str(_SITE))
+        from site_common import SITE_CSS            # the site's style sheet, for the page in a browser
+        (_SITE / "site.css").write_text(SITE_CSS, encoding="utf-8")
     return _SITE
 
 
@@ -241,19 +247,25 @@ def test_the_stages_are_the_packages() -> None:
     assert counts == {4: 1, 3: 16, 2: 36, 1: 16, 0: 1}
 
 
-def test_the_stages_time_view_moves() -> None:
-    """The time view (B's body projected onto ours) moves with the one clock: B's worldline grows from the origin while
-    its stage holds, and the last stages leave a fading trail (the owner, 18 Dec: "The time view doesn't do anything. It
-    doesn't move")."""
+def test_the_stages_have_no_time_view() -> None:
+    """The owner, 18 Dec, on the stages layer: "this time view on the right is just shit. Like, what is it even? What does
+    it mean? So just remove it." No time view: no light line, no worldline or trail of B's body in ours, no words for
+    it in the layer."""
     fn = _fn("drawStages")
-    assert re.search(r"grow = [^;]*hold", fn), "the worldline grows through the stage's hold"
-    assert "trail" in fn, "the last stages fade behind the current one"
+    for token in ('"light"', "trail", "grow", 'WD["mp.time"]', "tmx", "PX0"):
+        assert token not in fn, f"drawStages still draws the time view ({token})"
+    words = html.unescape(re.sub(r"<[^>]+>", " ", _layer("layer-stages"))).lower()
+    for w in ("light cone", "time view", "worldline", "time up"):
+        assert w not in words, f"the stages layer still speaks of the time view: {w!r}"
 
 
 # The owner, 18 Dec, on the old scene of the seventy stages: "Looking at the 70 stages visual, the old one was clearly
-# better. It would tick too fast to see the actual 3-dimensional rendering, basically, where planes and lines meet, but it
-# was clearly better. We should bring it back somehow."
-MIN_STAGE_SECONDS = 5          # a stage holds at least this long at the page's default speed, to see the planes and lines
+# better. ... We should bring it back somehow." And on the layer it brought back: "there are basically ... 5 categories
+# that it should flip through. And then we can have the table back of what sits in each category with the little dots
+# ... and then just flip through the 5 categories. But actually now it's a bit too slow. So maybe it should be the same
+# speed as everything on the page, so you can use the speed slider."
+KIND_ORDER = [4, 3, 2, 1, 0]   # links shared with ours: all (ours itself), a sheet, a line, a point, none
+TURN_DEG_PER_S = (3, 30)       # the 3D view's turn at the page's default speed: slow enough to read, fast enough to see
 
 
 def _v2(kin: dict) -> "Fraction":
@@ -306,25 +318,105 @@ def test_the_stages_draw_the_3d_view() -> None:
     assert {st["shared"]: st["slice_v_str"] for st in sg["stages"] if st["shared"]} == {4: "0", 3: "1/3", 2: "1/√3", 1: "1"}
 
 
-def test_a_stage_holds_long_enough_to_see() -> None:
-    """A stage holds MIN_STAGE_SECONDS or more at the page's default speed, on the page's one clock (its ticks, its
-    speed control; the rest of the page keeps its pace), and the 3D view turns slowly while it holds, so the planes and
-    lines read. The stages come in turn by how many links they share (a sheet, a line, a point, none, ours), so every
-    kind shows within the first minute."""
+def _stages_probe(width: int, height: int, js: str):
+    """the page in headless Chrome on a file:// path (no server, no port), through tools/test_hypercube's probe"""
+    import test_hypercube as TH
+    import os
+    if not os.path.exists(TH.CHROME):
+        print("skip: no Chrome")
+        return None
+    return TH._probe(_site() / "visuals" / "index.html", width, height, js, wait_ms=1200)
+
+
+def _by_kind() -> dict[int, list[int]]:
+    """the seventy stages grouped by links shared with ours, from the package"""
+    from physics.math import counts
+    from physics.observer.spacetime import higher as HI
+    A = set(HI._ours())
+    out: dict[int, list[int]] = {}
+    for i, B in enumerate(itertools.combinations(range(HI.E16 - counts.RANK), counts.LINKS)):
+        out.setdefault(len(A & set(B)), []).append(i)
+    return out
+
+
+def test_the_stages_flip_through_the_five_kinds() -> None:
+    """One stage of each kind in turn, in the order 4 shared (ours itself), 3 (a sheet), 2 (a line), 1 (a point), 0
+    (none), and again; each time round the next stage of each kind, so every stage shows in time."""
+    sg = _data()["stages"]
+    assert sg["kind_order"] == KIND_ORDER, sg.get("kind_order")
+    assert {int(k): v for k, v in sg["by_kind"].items()} == _by_kind()
+    fn = _fn("drawStages")
+    assert "stageAt(" in fn and "function stageAt(" in _js()
+    seq = _stages_probe(1280, 900, "return [...Array(5 * 40).keys()].map(function(t){return window.__mpStages.at(t);});")
+    if seq is None:
+        return
+    kinds = [sg["stages"][i]["shared"] for i in seq]
+    assert kinds == KIND_ORDER * 40, kinds[:12]
+    for k, members in _by_kind().items():
+        shown = [seq[5 * c + KIND_ORDER.index(k)] for c in range(40)]
+        assert all(sg["stages"][i]["shared"] == k for i in shown)
+        assert set(shown[:len(members)]) == set(members), (k, "each stage of the kind shows in turn")
+
+
+def test_the_stages_keep_the_pages_pace() -> None:
+    """One kind a tick of the page's one clock, so the page's Speed control sets the pace: no hold of several ticks and
+    no timer of the layer's own. The 3D view turns a little each tick, readable at the page's default speed."""
     js, fn = _js(), _fn("drawStages")
     sg = _data()["stages"]
-    m = re.search(r"<input type='range' id='mp-speed'([^>]*)>", _page())
-    assert m, "the page's speed control"
-    speed = float(re.search(r"value='([^']+)'", m.group(1)).group(1))
+    assert "hold_ticks" not in sg and "STAGE_HOLD_TICKS" not in (ROOT / "visuals" / "modem" / "build.py").read_text()
+    assert "hold_ticks" not in fn and not re.search(r"setTimeout|setInterval|Date\.|performance\.", fn)
     assert "const per = 1 / +speed.value;" in js, "the one clock: a tick lasts 1/speed seconds"
-    assert sg["hold_ticks"] / speed >= MIN_STAGE_SECONDS, f"a stage holds {sg['hold_ticks'] / speed} s"
-    assert "SG.hold_ticks" in fn and "st.T % n" not in fn, "the stage is held, not changed every tick"
-    assert "st.T" in fn, "the stages read the one clock"
-    assert "SG.turn_per_tick" in fn and sg["turn_per_tick"] > 0, "the 3D view turns while the stage holds"
-    assert 0.5 <= sg["hold_ticks"] * sg["turn_per_tick"] <= math.pi, "a slow turn: between a twelfth and half a turn a stage"
-    order = sg["order"]
-    assert sorted(order) == list(range(sg["count"])), "every stage, once"
-    assert [sg["stages"][i]["shared"] for i in order[:5]] == [3, 2, 1, 0, 4], "every kind within the first five"
+    assert re.search(r"tick = st\.T \+ st\.Y \* D\.spacetime\.ticks\b", fn) and "stageAt(tick)" in fn, \
+        "the stage is the one clock's tick"
+    m = re.search(r"<input type='range' id='mp-speed'([^>]*)>", _page())
+    speed = float(re.search(r"value='([^']+)'", m.group(1)).group(1))
+    assert "SG.turn_per_tick" in fn and "st.within" in fn, "the 3D view turns smoothly through each tick"
+    deg = math.degrees(sg["turn_per_tick"]) * speed
+    assert TURN_DEG_PER_S[0] <= deg <= TURN_DEG_PER_S[1], f"the 3D view turns {deg:.1f} degrees a second"
+
+
+def test_the_table_of_stages_is_back() -> None:
+    """The old scene's table: the seventy grouped by kind with their counts (1, 16, 36, 16, 1, from the package), each
+    stage a chip of little dots (its links: shared with ours, B's own, ours not in B), the current kind's group and the
+    current stage highlighted."""
+    sg = _data()["stages"]
+    fn = _fn("drawStages")
+    assert "SG.by_kind" in fn and "SG.n_links" in fn, "the chips' dots are the eight links"
+    build_src = (ROOT / "visuals" / "modem" / "build.py").read_text(encoding="utf-8")
+    assert not re.search(r"\b36\b", build_src), "the counts are computed, not typed"
+    drawn = _stages_probe(1280, 900, "return window.__mpStages.drawn;")
+    if drawn is None:
+        return
+    assert [g["kind"] for g in drawn["groups"]] == KIND_ORDER
+    assert [g["count"] for g in drawn["groups"]] == [len(_by_kind()[k]) for k in KIND_ORDER] == [1, 16, 36, 16, 1]
+    assert sum(g["chips"] for g in drawn["groups"]) == sg["count"] == 70
+    cur = sg["stages"][drawn["stage"]]["shared"]
+    assert [g["kind"] for g in drawn["groups"] if g["current"]] == [cur], drawn["groups"]
+    assert drawn["chip_dots"] == 8, "a chip has a dot for each of the eight links"
+
+
+BAR_PROBE = ("var c=document.getElementById('mp-machine');window.scrollTo({top:c.getBoundingClientRect().bottom+scrollY+300,behavior:'instant'});"
+             "await new Promise(function(r){setTimeout(r,400);});"
+             "var bar=document.getElementById('mp-bar'),b=bar.getBoundingClientRect(),"
+             "s=document.querySelector('div.subbar').getBoundingClientRect(),"
+             "h=document.querySelector('header.sitebar').getBoundingClientRect(),"
+             "e=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);"
+             "return {top:b.top,bottom:b.bottom,sub:s.bottom,head:h.bottom,inside:!!e&&bar.contains(e),"
+             "hit:e?(e.tagName+'.'+e.className):null,vh:innerHeight,y:scrollY};")
+
+
+def test_the_play_bar_shows_below_the_sub_menu() -> None:
+    """The owner, 18 Dec: "the sticky play bar is not sticky anymore. Oh, I see it is, but behind the sub menu, so you
+    don't see it." Scrolled past the console, at 1280 and 390 wide, the play bar lies wholly below the sub-menu and
+    nothing covers it."""
+    for w in (1280, 390):
+        r = _stages_probe(w, 900, BAR_PROBE)
+        if r is None:
+            return
+        assert r["y"] > 0, r
+        assert r["top"] >= r["sub"] - 0.5 and r["top"] >= r["head"] - 0.5, (w, "the bar is under the menus", r)
+        assert r["top"] <= r["sub"] + 16 and r["bottom"] <= r["vh"], (w, "the bar does not stick in sight", r)
+        assert r["inside"], (w, "something covers the bar", r)
 
 
 def test_the_dropped_scenes_are_listed_and_gone() -> None:

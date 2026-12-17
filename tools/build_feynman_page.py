@@ -263,9 +263,10 @@ def _pow10(e: int) -> str:
     return "1" if e == 0 else ("10" if e == 1 else f"10{_sup(e)}")
 
 
-def chart(d: dict, narrow: bool) -> str:
+def chart(d: dict, narrow: bool, keys: tuple[str, ...] | None = None) -> str:
     """The lead's figure: per order k, on one log axis, QED's diagrams (at k = 2 n), the line's histories, those back
-    at the start and their signed sum (even k: odd orders never return), and the matrix power's multiply-adds."""
+    at the start and their signed sum (even k: odd orders never return), and the matrix power's multiply-adds; keys
+    picks some of the series (the home page's compact figure)."""
     c, qed = d["collapse"], d["qed"]
     ks = list(range(K_LEAD + 1))
     series = [  # (key, css class, marker, label, points)
@@ -275,6 +276,8 @@ def chart(d: dict, narrow: bool) -> str:
         ("sum", "s-sum", "triangle", sw("fd.s_sum"), [(k, abs(c.signed[k])) for k in ks if k % 2 == 0]),
         ("work", "s-work", "ring", sw("fd.s_work"), [(k, c.multiply_adds[k]) for k in ks]),
     ]
+    if keys is not None:
+        series = [x for x in series if x[0] in keys]
     top = max(v for _, _, _, _, pts in series for _, v in pts)
     decades = int(np.ceil(np.log10(top)))
     W, left, plot_w = (380, 44, 316) if narrow else (760, 60, 520)
@@ -334,9 +337,11 @@ def chart(d: dict, narrow: bool) -> str:
     return "".join(o)
 
 
-def legend() -> str:
+def legend(keys: tuple[str, ...] | None = None) -> str:
     items = [("s-qed", "diamond", "fd.s_qed"), ("s-hist", "circle", "fd.s_hist"), ("s-back", "square", "fd.s_back"),
              ("s-sum", "triangle", "fd.s_sum"), ("s-work", "ring", "fd.s_work")]
+    if keys is not None:
+        items = [x for x in items if x[0][2:] in keys]
     shapes = {"circle": "<circle class='mk' cx='11' cy='7' r='4'/>", "ring": "<circle class='mk hollow' cx='11' cy='7' r='4'/>",
               "square": "<rect class='mk' x='7' y='3' width='8' height='8' rx='1'/>",
               "triangle": "<path class='mk' d='M 11 2 L 15.5 10.5 L 6.5 10.5 Z'/>",
@@ -421,6 +426,40 @@ def lead_section(d: dict) -> str:
 \\[ a_2^{{\\text{{read-out}}}} = \\frac{{{d['coef']:.4f}}}{{2\\pi}}, \\qquad a_2^{{\\text{{Schwinger}}}} = \\frac{{1}}{{2\\pi}} \\]
 <p class="fd-key">{sw_html('fd.book_ref')} <a href="{book_href('magnetic-moment')}">{sw_html('fd.book_link_moment')}</a>.</p>
 <p class="fd-key">{sw_html('fd.window', n=DAY, windows=win)} {_tests(TEST_ANOMALY_REL, 'test_odd_orders_vanish_and_one_loop_does_not_depend_on_the_window', 'test_two_loops')}</p>
+</section>
+"""
+
+
+# ---- the home page's short section -------------------------------------------------------------------------------
+
+HOME_KEYS = ("qed", "hist", "work")     # the compact figure: QED's diagrams, the histories, the matrix power's work
+
+
+def home_numbers() -> dict:
+    """The numbers the home section shows, read from the package: the electron's line with the photon's corners over a
+    day, orders 0..K_LEAD; QED's published counts; the one-loop coefficient through the modem's read-out."""
+    e = AM.lines()["e"][0]
+    c = F.collapse(e, {h: 1 for h in AM.photon_roots()}, DAY, K_LEAD)
+    return {"collapse": c, "qed": qed_diagrams(), "step": c.multiply_adds[0],
+            "coef": AM.one_loop_modem_value(e, DAY, AM.theta_turn).real * alphabet.turn()}
+
+
+def home_section(prefix: str = "") -> str:
+    """The home page's short section (the owner, 18 Dec: "isn't this also front page material? Like a short section
+    showing how useful this framework could already be"): a heading, three lines and the Feynman page's figure in
+    compact form, linking the page. Its words are site words; its numbers the package's."""
+    d = home_numbers()
+    loops = max(d["qed"])
+    return f"""<section id="sum-over-histories">
+  <h2>{sw_html('home.soh_title')}</h2>
+  <p class="lead">{sw_html('home.soh_lead', qed=f"{d['qed'][loops]:,}", loops=loops)} {sw_html('home.soh_power', step=f"{d['step']:,}")}</p>
+  <figure class="fdc-fig">
+  {legend(HOME_KEYS)}
+  {chart(d, narrow=False, keys=HOME_KEYS)}
+  {chart(d, narrow=True, keys=HOME_KEYS)}
+  <figcaption>{sw_html('home.soh_cap')}</figcaption>
+  </figure>
+  <p class="meta-line">{sw_html('home.soh_limit', coef=f"{d['coef']:.2f}")} <a href="{prefix}feynman.html">{sw_html('home.soh_link')}</a>.</p>
 </section>
 """
 

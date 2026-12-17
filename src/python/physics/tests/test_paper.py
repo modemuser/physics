@@ -983,9 +983,9 @@ CADENCE_INLINE_PER_100_WORDS = 5
 CADENCE_INLINE_PER_PARAGRAPH = 6
 # The note of 11 Dec displayed one line of equations at a time (no align with many rows).
 CADENCE_NOTE_DISPLAY_LINES = 1
-# The letter of 11 Dec had 5807 words; by 18 Dec it had grown 2.7 times. The owner did not cap its length, but 9000
-# leaves room for what was found since 11 Dec while sending the detail to the article and the book.
-CADENCE_LETTER_WORDS = 9000
+# No word cap on any level (the owner, 18 Dec: "There is no cap on the papers. No hard cap anyway. We do have some
+# guidelines ... but we have lots of stuff to cover. So we are kind of forced to go over length"). The cadence below
+# governs how the prose reads, never how long it is.
 
 _CADENCE_SKIP = ("sheets/", "title", "levels", "version.tex", "abstract")
 _BRACE = r"\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
@@ -1052,10 +1052,18 @@ def cadence(name: str) -> dict[str, Any]:
             "displays": len(displays), "display_lines": [lines(d) for d in displays], "paragraphs": paragraphs}
 
 
+def test_no_level_has_a_word_cap() -> None:
+    """The owner, 18 Dec: "There is no cap on the papers. No hard cap anyway. We do have some guidelines of how long a
+    note or a letter or an article should be, but we have lots of stuff to cover. So we are kind of forced to go over
+    length." No test of this module fails a level for its length."""
+    caps = [n for n in globals() if __import__("re").fullmatch(r"CADENCE_(NOTE|LETTER|ARTICLE|BOOK)_WORDS", n)]
+    assert not caps, f"a word cap on a level: {caps}"
+
+
 def test_the_note_and_the_letter_keep_their_cadence() -> None:
     """The note and the letter read as short prose with simple mathematics in between (procedure rule 10): at most
     five inline formulas per 100 words of prose, at most six in any paragraph, every displayed equation of the note one
-    line, and the letter at most 9000 words of prose."""
+    line. No level has a word cap (the owner, 18 Dec): length is never a failure."""
     problems = []
     for name in ("note", "letter"):
         c = cadence(name)
@@ -1068,8 +1076,6 @@ def test_the_note_and_the_letter_keep_their_cadence() -> None:
                                 f"(at most {CADENCE_INLINE_PER_PARAGRAPH}): {start}")
         if name == "note" and max(c["display_lines"], default=0) > CADENCE_NOTE_DISPLAY_LINES:
             problems.append(f"note: a displayed equation of {max(c['display_lines'])} lines")
-        if name == "letter" and c["words"] > CADENCE_LETTER_WORDS:
-            problems.append(f"letter: {c['words']} words of prose (at most {CADENCE_LETTER_WORDS})")
     assert not problems, "\n".join(problems)
 
 if __name__ == "__main__":

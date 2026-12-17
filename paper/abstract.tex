@@ -53,6 +53,11 @@ Read at a meeting, the modem gives Born's rule and the correlation $-a\cdot b$.
 Fock's sphere gives hydrogen's levels.
 % claim: Fock's sphere | physics.tests.observer.light.test_fock::test_stereographic_projection_sends_the_coulomb_equation_to_the_spheres_laplacian
 % claim: hydrogen's levels | physics.tests.observer.light.test_kernel::test_hydrogen_levels_and_lines_from_light_kernel
+On the same roots, a charged line's signed histories, whose Feynman diagrams in QED grow factorially with the order, are summed exactly as a matrix power whose work grows linearly with it; the coefficients do not yet reach Schwinger's.
+% claim: the sum over histories is a matrix power | physics.tests.modem.screen.test_feynman::test_feynmans_sum_over_histories_is_the_matrix_power
+% claim: QED's diagrams grow factorially | physics.tests.modem.screen.test_feynman::test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor
+% claim: the matrix power's work grows linearly | physics.tests.modem.screen.test_feynman::test_the_matrix_power_collapses_the_cost
+% claim: the matrix power's work grows linearly | physics.tests.modem.screen.test_feynman::test_the_electrons_histories_are_a_binomial_times_its_corners
 
 The three families' table is forced by their cycle to Koide's form.
 % claim: Koide's form forced by the family cycle | physics.tests.observer.particles.test_koide_table::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant
@@ -82,8 +87,9 @@ Built on the measured alpha particle and deuteron with two fitted numbers, a clu
 The counting below the modem is proven in Lean 4, and the rest is computed and tested in code.
 What we put in is counted once.
 % claim: what we put in is counted once | physics.tests.test_config::test_put_ins_and_constants_live_in_config
-Not yet reached, each a failing test that states its target: the quark masses, Cabibbo's angle, the binding energies of the light nuclei, and others listed below.
+Not yet reached, each a failing test that states its target: the quark masses, Cabibbo's angle, the binding energies of the light nuclei, the electron's anomalous moment, and others listed below.
 % not yet: the quark masses | physics.tests.observer.particles.test_colour_table::test_T1_the_down_quark_ratios
 % not yet: the quark masses | physics.tests.observer.particles.test_colour_table::test_T2_the_up_quark_ratios
 % not yet: Cabibbo's angle | physics.tests.modem.translation.test_angular_momentum::test_the_cabibbo_angle_comes_from_the_package
 % not yet: the binding energies of the light nuclei | physics.tests.observer.nuclei.force.test_force::test_the_swap_gives_the_light_nuclei_bindings
+% not yet: the electron's anomalous moment | physics.tests.observer.particles.test_anomalous_moment::test_target_the_one_loop_coefficient_is_schwingers

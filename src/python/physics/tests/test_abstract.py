@@ -19,6 +19,14 @@ which neither the PDF nor the web page shows:
 This guard holds no copy of the text and no number's value: it holds the names of the claims and of the targets the
 abstract names as not yet reached, reads abstract.tex, and checks it against the package.
 
+Whatever the abstract says, every level takes up in its body, however briefly (the owner, 18 Dec). Each level's body ties
+its passage to the claim by a comment line beside it, which neither the PDF nor the web page shows:
+
+    % abstract: <claim>                                     the claim's name as in CLAIMS, or a target of NOT_YET
+
+The paragraph the tie stands in must say the claim (CLAIM_WORDS) and carry a mark; a number of the claim's sentence that
+the paragraph repeats must be the abstract's. A new abstract sentence lands with its passages in all four levels.
+
 Run: python -m physics.tests.test_abstract
 """
 from __future__ import annotations
@@ -252,6 +260,255 @@ def test_all_four_levels_open_with_it() -> None:
 def test_no_marker_in_the_abstract() -> None:
     """The abstract shows no marks: the paper underneath carries them."""
     assert "\\mk{" not in _read()
+
+
+# ---- every level takes the abstract up in its body (the owner, 18 Dec) -------------------------------------------------------
+# "If that sentence goes in the abstract, every paper needs to pick it up in the body, however short ... you can't say
+# something in the abstract and then not have it in the paper." The tie is a comment line beside the passage that takes
+# a claim up, in each level's own text:
+#
+#     % abstract: <claim>          the claim's name exactly as in CLAIMS (or a target of NOT_YET)
+#
+# A tie belongs to the paragraph it stands in (the lines between two blank lines, with a sentence that runs on past a
+# displayed equation). That paragraph must say the claim in
+# its own words (CLAIM_WORDS: the word or formula without which the claim is not said; a stray mention elsewhere does not
+# count, the tie names the place) and carry a mark, \mk{<letter> <record>}, as every claim of the body does (a mark whose
+# record is still to write counts when test_marks lists it in UNREACHED, as the sentences on the settings are). So the tie
+# cannot drift from its passage, a passage cannot drop its claim or its mark without this test failing, and a claim
+# added to the abstract fails until its passage is written in all four levels.
+
+# The words a passage must say to take a claim up (a regular expression, case ignored, on the passage as printed).
+CLAIM_WORDS = {
+    "the form is degenerate at nine": r"degenerate|9\s*-\s*n\b",
+    "the modem's rapidity": r"rapidity|\\tanh",
+    "signature (3,1) at twelve": r"\(\s*3\s*,\s*1\s*\)|x\^2\s*\+\s*y\^2\s*\+\s*z\^2\s*-\s*t\^2",
+    "four null links": r"null (?:links?|vectors?)",
+    "Dirac's mass shell": r"mass[- ]shell",
+    "the tick sorts the 240 roots into multiplets": r"multiplet",
+    "the standard model's charges": r"charge",
+    "the clocks of 2, 3 and 5 fused": r"\bfus(?:ed|es|ing|ion)\b|clocks multiplied|\\otimes",
+    "trinification": r"trinification",
+    "sin^2 theta_W = 3/8 at unification": r"3/8|\\[td]?frac\s*\{?3\}?\s*\{?8\}?|three eighths",
+    "Schwarzschild's metric": r"Schwarzschild",
+    "light bending": r"\bben[dt]|deflect",
+    "the perihelion": r"perihelion",
+    "Tolman's law": r"Tolman",
+    "Einstein's equations from delta Q = T dS": r"Clausius|\\delta\s*Q",
+    "8 pi G": r"8\s*\\pi\s*G",
+    "Hawking's temperature": r"Hawking|\\frac\{1\}\{8\\pi M\}|1/\(8\\pi M\)",
+    "the lifetime 5120 pi M^3": r"5120",
+    "Page's curve": r"Page",
+    "Born's rule": r"Born",
+    "the correlation -a.b": r"-\s*(?:\\[,;!]\s*)*(?:\\(?:mathbf|vec|boldsymbol)\{)?a\}?\s*\\cdot",
+    "Fock's sphere": r"Fock",
+    "hydrogen's levels": r"hydrogen|\\frac\{E_1\}\{n\^2\}|E_1\s*/\s*n\^2",
+    "Koide's form forced by the family cycle": r"circulant",
+    "the sum of the events of two": r"events? of two|three events",
+    "the phase sigma_e sigma_o = 2/9": r"2/9|\\[td]?frac\s*\{?2\}?\s*\{?9\}?|two ninths",
+    "the lepton mass ratios": r"m_\\mu\s*/\s*m_e|\\frac\{m_\\mu\}\{m_e\}|206\.\d",
+    "the chart's bindings": r"IAEA",
+    "the chart's two fitted numbers": r"\bfit",
+    "hydrogen's levels in NIST's table": r"NIST",
+    "hydrogen's levels with the Lamb shift": r"Lamb",
+    "what we put in is counted once": r"ledger",
+}
+NOT_YET_WORDS = {
+    "the quark masses": r"quark masses|masses of the quarks|quark mass",
+    "Cabibbo's angle": r"Cabibbo",
+    "the binding energies of the light nuclei": r"light nuclei",
+}
+TIE = re.compile(r"^\s*%\s*abstract:\s*(.*?)\s*$")
+MARK = re.compile(r"\\mk\{\s*[LCDHRPOF]\b[^}]*\b[A-Z]{3}-(?:NEW-)?\d+")
+# What is not the body: the shared abstract itself, and the generated or front matter each level \input's.
+NOT_BODY = ("abstract", "title", "levels", "counts", "version", "sheets/")
+
+
+def body(level: str) -> list[tuple[str, int, str]]:
+    """(file, line number, line) of a level's body as a reader meets it: from the line after the abstract's quote to the
+    bibliography, every \\input followed in order, comment lines kept (they hold the ties). A file's end is a blank."""
+    def read(name: str) -> list[tuple[str, int, str]]:
+        path = PAPER / (name if name.endswith(".tex") else name + ".tex")
+        if not path.is_file():
+            return []
+        rel = str(path.relative_to(ROOT))
+        out: list[tuple[str, int, str]] = [(rel, 0, "")]
+        for k, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            out.append((rel, k, line))
+            for m in re.finditer(r"\\input\{([^}]+)\}", re.sub(r"(?<!\\)%.*", "", line)):
+                if not m.group(1).startswith(NOT_BODY):
+                    out.extend(read(m.group(1)))
+                    out.append((rel, k, ""))
+        out.append((rel, 0, ""))
+        return out
+
+    lines = read(level)
+    start = next(i for i, (_, _, ln) in enumerate(lines) if "\\input{abstract}" in ln)
+    end = next((i for i, (_, _, ln) in enumerate(lines) if i > start and re.match(r"\s*\\bibliography\{", ln)),
+               len(lines))
+    return lines[start + 1:end]
+
+
+# A sentence that runs on past a displayed equation is one passage: a block that opens with a display, a mark or a
+# lower-case word continues the block before it.
+CONTINUES = re.compile(r"\s*(?:\\\[|\$\$|\\begin\{(?:equation|align|gather|multline)\*?\}|\\mk\{|[a-z(,;:.])")
+
+
+def blocks(level: str) -> list[list[tuple[str, int, str]]]:
+    """The body's passages: its lines between blank lines, a block that continues a sentence joined to the one before."""
+    out: list[list[tuple[str, int, str]]] = []
+    block: list[tuple[str, int, str]] = []
+    for f, k, ln in body(level) + [("", 0, "")]:
+        if ln.strip():
+            block.append((f, k, ln))
+            continue
+        if block:
+            first = next((x for _, _, x in block if not x.lstrip().startswith("%")), "")
+            if out and first and CONTINUES.match(first) and out[-1][-1][0] == block[0][0]:
+                out[-1].extend(block)
+            else:
+                out.append(block)
+        block = []
+    return out
+
+
+def passages(level: str) -> list[dict]:
+    """The body's passages that carry a tie: {'where': file:line of the tie, 'ties': [names], 'text': the passage as
+    printed (comments dropped)}."""
+    out = []
+    for block in blocks(level):
+        ties = [(f, k, m.group(1)) for f, k, ln in block if (m := TIE.match(ln))]
+        if ties:
+            text = " ".join(re.sub(r"(?<!\\)%.*", "", ln) for _, _, ln in block)
+            out.append({"where": f"{ties[0][0]}:{ties[0][1]}", "ties": [t for _, _, t in ties],
+                        "text": " ".join(text.split())})
+    return out
+
+
+def _marked(p: dict) -> bool:
+    """The passage carries a mark naming a record, or a mark whose record is still to write and is listed so, by its
+    file and the words before it, in test_marks.UNREACHED (the method's own sentences: the settings, the guards)."""
+    from physics.tests.test_marks import UNREACHED
+    if MARK.search(p["text"]):
+        return True
+    where = p["where"].rsplit(":", 1)[0]
+    return any(f == where and " ".join(phrase.split()) + " \\mk{" in p["text"] for f, phrase in UNREACHED)
+
+
+def _words_of(name: str) -> str | None:
+    return CLAIM_WORDS.get(name) or NOT_YET_WORDS.get(name)
+
+
+def _taken_up(level: str) -> dict[str, list[dict]]:
+    """name -> the passages of the level that tie it and say it with a mark."""
+    found: dict[str, list[dict]] = {}
+    for p in passages(level):
+        for name in p["ties"]:
+            words = _words_of(name)
+            if words and re.search(words, p["text"], re.I) and _marked(p):
+                found.setdefault(name, []).append(p)
+    return found
+
+
+def test_the_words_name_every_claim_and_target() -> None:
+    """CLAIM_WORDS names exactly the claims of CLAIMS, NOT_YET_WORDS exactly the targets of NOT_YET."""
+    assert set(CLAIM_WORDS) == set(CLAIMS), sorted(set(CLAIM_WORDS) ^ set(CLAIMS))
+    assert set(NOT_YET_WORDS) == set(NOT_YET), sorted(set(NOT_YET_WORDS) ^ set(NOT_YET))
+
+
+def test_each_tie_stands_beside_its_passage() -> None:
+    """Every '% abstract:' line of a level's body names a claim or a not-yet target of the abstract, stands in a
+    paragraph that prints prose, and that paragraph says the claim in its words and carries a mark with its record."""
+    problems = []
+    for level in LEVELS:
+        for p in passages(level):
+            for name in p["ties"]:
+                words = _words_of(name)
+                if words is None:
+                    problems.append(f"{level} {p['where']}: '{name}' is no claim or target of the abstract")
+                elif not re.search(words, p["text"], re.I):
+                    problems.append(f"{level} {p['where']}: the passage tied to '{name}' does not say it ({words})")
+                elif not _marked(p):
+                    problems.append(f"{level} {p['where']}: the passage tied to '{name}' carries no mark")
+    assert not problems, f"{len(problems)} ties:\n" + "\n".join(problems)
+
+
+def test_every_claim_of_the_abstract_is_taken_up_in_every_levels_body() -> None:
+    """Target (the owner, 18 Dec): every distinct claim of the abstract is taken up in the body of the note, the letter,
+    the article and the book, by a passage tied to it that says it and carries its mark."""
+    names = list(dict.fromkeys(c for c, _ in tagged("claim")))
+    missing = {level: [c for c in names if c not in _taken_up(level)] for level in LEVELS}
+    missing = {level: cs for level, cs in missing.items() if cs}
+    assert not missing, "claims of the abstract no passage takes up:\n" + "\n".join(
+        f"  {level} ({len(cs)}): {cs}" for level, cs in missing.items())
+
+
+def test_every_level_names_what_is_not_yet_reached() -> None:
+    """Every target the abstract names as not yet reached is named in the body of each level (section 6, an appendix
+    or the open problems may serve), by a passage tied to it that names it and carries its mark."""
+    names = list(dict.fromkeys(t for t, _ in tagged("not yet")))
+    missing = {level: [t for t in names if t not in _taken_up(level)] for level in LEVELS}
+    missing = {level: ts for level, ts in missing.items() if ts}
+    assert not missing, "targets not yet reached that a level's body does not name:\n" + "\n".join(
+        f"  {level}: {ts}" for level, ts in missing.items())
+
+
+def _groups() -> list[tuple[list[tuple[str, str]], list[str]]]:
+    """The abstract's sentences as their comment blocks: ([(printed, ref) of its numbers], [its claims]); a block is the
+    comment lines between two printed lines."""
+    out: list[tuple[list[tuple[str, str]], list[str]]] = []
+    nums: list[tuple[str, str]] = []
+    claims: list[str] = []
+    for line in _read().splitlines():
+        m = LINE.match(line)
+        if m:
+            if m.group(1) == "number":
+                nums.append((m.group(2), m.group(3)))
+            elif m.group(1) == "claim":
+                claims.append(m.group(2))
+        elif not line.lstrip().startswith("%"):
+            if nums or claims:
+                out.append((nums, claims))
+            nums, claims = [], []
+    if nums or claims:
+        out.append((nums, claims))
+    return out
+
+
+# A number in a passage repeats one of the abstract's numbers when it lies within this share of it. A passage that
+# repeats it must print the package's value at least once, to the digits it shows; numbers near it beside that are other
+# quantities set next to it (a measured value, a count of a part: 65 levels and the ionization limit beside NIST's 66).
+# Small whole numbers and bounds by order of magnitude (10^{-k}) are not read: they recur in other senses. Nor is a
+# number with a unit after it: the abstract's numbers are pure.
+REPEAT_WITHIN = 0.02
+BODY_NUMBER = re.compile(r"(?<![\w.^{\\/])(\d+(?:\.\d+)?(?:/\d+)?)(?:\s*\\times\s*10\^\{(-?\d+)\})?(?![\d./])")
+UNIT = re.compile(r"\$?\s*(?:~|\\,|\\ )?\s*(?:\\mathrm\{)?(?:[kMG]?eV|[kMG]?Hz|cm|km|fm|mas|K\b|s\b)")
+
+
+def _repeats() -> list[str]:
+    problems = []
+    groups = [([(pr, _value(ref)) for pr, ref in nums if not re.fullmatch(r"\d|10\^\{-?\d+\}", pr)], claims)
+              for nums, claims in _groups()]
+    for level in LEVELS:
+        for p in passages(level):
+            text = p["text"]
+            shown = [(f"{m.group(1)}\\times10^{{{m.group(2)}}}" if m.group(2) else m.group(1),
+                      float(Fraction(m.group(1))) * (10.0 ** int(m.group(2)) if m.group(2) else 1.0))
+                     for m in BODY_NUMBER.finditer(text) if not UNIT.match(text, m.end())]
+            for nums, claims in groups:
+                if not set(claims) & set(p["ties"]):
+                    continue
+                for printed, v in nums:
+                    near = [s for s, x in shown if x and abs(x - float(v)) <= REPEAT_WITHIN * abs(float(v))]
+                    if near and not any(shows(s, v) for s in near):
+                        problems.append(f"{level} {p['where']}: {', '.join(near)} where the abstract prints {printed}")
+    return problems
+
+
+def test_a_number_the_body_repeats_is_the_abstracts() -> None:
+    """A passage tied to a claim that repeats a number of the claim's sentence prints the same number: the package's
+    value to the digits the passage shows."""
+    problems = _repeats()
+    assert not problems, "\n".join(problems)
 
 
 def main() -> int:

@@ -23,6 +23,7 @@ A body of mass $\mu$ bound by $-k/r$ obeys, in momentum space,
 \]
 the kernel $1/|\mathbf p - \mathbf p'|^2$ being the transform of $1/r$. For a bound level put $p_0^2 = -2\mu E$, so that the left side is $(p_0^2 + p^2)\,\phi/2\mu$. In hydrogen $k = Z\alpha_{\rm em}$ and $\mu$ is the reduced mass.
 
+% abstract: Fock's sphere
 \paragraph{Fock's projection}
 Fock projects momentum space stereographically onto the unit sphere $S^3$,
 \[
@@ -58,6 +59,7 @@ which the package computes by quadrature for $n = 1, \dots, 7$ \mk{C CRY-NEW-430
 \]
 and the Coulomb equation is the sphere's Laplacian (test \texttt{test\_stereographic\_projection\_sends\_the\_coulomb\_equation\_to\_the\_spheres\_laplacian}).
 
+% abstract: hydrogen's levels
 \paragraph{The levels and their $n^2$}
 A solution on the harmonics of degree $n - 1$ needs $(k\mu/p_0)\cdot\tfrac1n = 1$, so $p_0 = k\mu/n$ and
 \[
@@ -139,6 +141,7 @@ for $n = 1$ to $6$ and every $j$, to $10^{-14}$ \mk{C CRY-NEW-258}. On the circu
 \paragraph{Every hydrogen-like level NIST gives}
 NIST's atomic spectra database~\cite{kramida2024} lists 386 levels of H\,I, D\,I, He\,II and Li\,III. Measured from the ground, every one of them lies below the lens's level by $L(nl) - L(1s)$, a difference of Lamb shifts, which Dirac's levels do not have; the $s$ levels follow $L(1s)\,(n^{-3} - 1)$ to half a per cent; the largest gap grows with $Z$ as the Lamb shift does ($13.2$ and $58.7$ times hydrogen's in He\,II and Li\,III); and hydrogen's largest gap equals its 1s Lamb shift, found from the ionization energy, to a per cent (test \texttt{test\_every\_hydrogen\_like\_level\_is\_the\_lens\_plus\_the\_lamb\_shift}) \mk{C CRY-NEW-259}. The reduced mass carries the nucleus's mass from the PDG's nucleons and the IAEA's binding.
 
+% abstract: hydrogen's levels in NIST's table
 \paragraph{How close the lens comes}
 On hydrogen alone, the levels NIST lists that the lens names, 65 levels and the ionization limit, are reached to parts in a million: measured from the ground, $\mu(\operatorname{sech}\eta_{nj} - \operatorname{sech}\eta_{1,1/2})$ against NIST's 66 values has a median relative deviation of $2.5\times10^{-6}$ and a largest of $3.3\times10^{-6}$, every one within $10^{-5}$ (test \texttt{test\_the\_lens\_gives\_nists\_hydrogen\_levels\_to\_parts\_in\_a\_million}) \mk{D CRY-NEW-442}. The rms, $0.27\ \mathrm{cm}^{-1}$, is the ground's Lamb shift, since every level lies below the lens's by $L(nl) - L(1s)$ and $L(1s)$ is much the largest; what is put in is the measured $\alpha_{\rm em}$, Coulomb's law and the PDG's masses in $\mu$. Within NIST's uncertainties, which are far smaller, none of the levels is reached by the lens alone; with the Lamb shift of every level and its higher orders, below, 33 are, and every one stays the target (appendix~\ref{app:not-reached}, the atoms).
 
@@ -149,6 +152,7 @@ The lens is a series in $\alpha_{\rm em}^2$; the Lamb shift~\cite{lamb1947} carr
 \]
 on the s levels, at leading order $0.48$ per cent short of the residual (test \texttt{test\_the\_lamb\_shift\_beyond\_the\_lens\_at\_leading\_order}) \mk{C CRY-NEW-341}. Asked what sets $u = \alpha_{\rm em}$ for hydrogen's electron, the package answers with the holon's $1/128$ screened by the charged pairs down to zero energy; it gives NIST's hydrogen through the lens when read at $E_m = 185.0$~GeV, and that the holon sets $E_m$ is owed (test \texttt{test\_owed\_the\_holon\_sets\_the\_energy\_at\_which\_hydrogens\_alpha\_is\_read}) \mk{C CRY-NEW-340}.
 
+% abstract: hydrogen's levels with the Lamb shift
 \paragraph{The Lamb shift of every level}
 The same two meetings shift every level, not only the $s$ levels, and the package computes them level by level \mk{D CRY-NEW-443}. Bethe's logarithm of the level $n$, $l$ is the mean logarithm of the energies the electron's light reaches from it, weighted over hydrogen's own levels: in atomic units with $Z = 1$,
 \[

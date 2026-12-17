@@ -1,0 +1,251 @@
+"""The meeting is demodulation, and demodulation rewrites the machine (run 2781; the owner, 17 Dec: "meetings have a rule,
+but the rule is just demodulation, and thus a rewriting of the machine").
+
+No meeting table. Where two chronons v1, v2 meet, the modem reads their joined day back into roots:
+
+    modulation     g_t(v) = <w^t v, theta>, t = 0..29          (modem.readout.bits; linear in v: g = R v, R 30 x 8)
+    joined day     G = g(v1) + g(v2) = g(v1 + v2)
+    demodulation   D_k(G) = { {r_1 .. r_k} roots : sum_i g(r_i) = G }
+    rewrite        the machine's state after the meeting: every set of D_k(G), each with the weight of its ordered
+                   assignments to the chronons (the obvious or all: no outcome is chosen)
+
+R has rank 8 for all 256 orders and an 8 x 8 minor of determinant 1, so g is injective on the lattice and a whole day in
+its image has a whole preimage: sum_i r_i = v1 + v2 is forced by the demodulation, not put in, and with it every charge
+linear in the root (Q, T3, Y, colour). The day reads only the sum, so it does not fix k. The forced energy <v, v>
+(modem.screen.photon.energy, 2 on every root, CRY-NEW-523) kept gives 2k = 4, k = 2: config meeting_by_demodulation
+'energy kept'; 'any count' gives k = 0..3, 'off' the machine closed (nothing rewritten). The counts of two-root sets
+with sum a + b: 120, 28, 7, 1, 1 for <a, b> = -2, -1, 0, 1, 2 (the pair itself among them).
+
+g(-v) = -g(v): demodulation commutes with C. A state that is odd under exchanging the two chronons' roots has one
+joined day for both orders, so every outcome's amplitude cancels (positronium).
+
+The machine imports nothing from here; the rewrite is the modem setting the machine's state (tests/test_sides.py).
+"""
+from __future__ import annotations
+
+from types import MappingProxyType
+
+import itertools
+from collections import defaultdict
+from fractions import Fraction
+from functools import lru_cache
+from typing import Any, Sequence
+
+import numpy as np
+from numpy.typing import NDArray
+
+from physics import config
+from physics.cache import freeze
+from physics.machine.tick import DAY, STANDARD_ORDER
+from physics.math import e8
+from physics.math.counts import RANK
+from physics.modem import readout
+from physics.modem.screen import photon
+from physics.modem.screen import raster as E
+
+Vec = tuple[int, ...]
+Outcome = tuple[int, ...]                     # a multiset of root indices, sorted (or an ordered tuple where said)
+
+SIZES = {"off": (2,), "energy kept": (2,), "any count": (0, 1, 2, 3)}
+
+
+# ================================================================================================ the readout as a matrix
+
+
+@lru_cache(maxsize=None)
+def _matrix(order: tuple[int, ...]) -> NDArray[np.int64]:
+    cols = [readout.bits(tuple(int(i == j) for j in range(RANK)), order) for i in range(RANK)]
+    return freeze(np.array(cols, dtype=np.int64).T)
+
+
+def readout_matrix(order: Sequence[int] = STANDARD_ORDER) -> NDArray[np.int64]:
+    """R, 30 x 8: g(v) = R v in the simple-root coordinates of the lattice."""
+    return _matrix(tuple(order))
+
+
+def readout_rank(order: Sequence[int] = STANDARD_ORDER) -> int:
+    return int(np.linalg.matrix_rank(readout_matrix(order).astype(np.float64)))
+
+
+@lru_cache(maxsize=None)
+def unimodular_minor(order: tuple[int, ...] = STANDARD_ORDER) -> tuple[int, ...] | None:
+    """The first eight ticks (in lexicographic order) whose rows of R have determinant +-1, or None."""
+    R = readout_matrix(order)
+    for rows in itertools.combinations(range(DAY), RANK):
+        if abs(round(np.linalg.det(R[list(rows)].astype(np.float64)))) == 1:
+            return rows
+    return None
+
+
+def day(v: Sequence[int]) -> tuple[int, ...]:
+    """The day of a lattice vector: g_t(v), t = 0..29 (modem.readout.bits, linear in v)."""
+    return readout.bits(tuple(int(x) for x in v))
+
+
+@lru_cache(maxsize=1)
+def _inverse() -> tuple[tuple[int, ...], NDArray[np.int64]]:
+    rows = unimodular_minor(STANDARD_ORDER)
+    assert rows is not None
+    inv = np.rint(np.linalg.inv(readout_matrix()[list(rows)].astype(np.float64))).astype(np.int64)
+    assert (inv @ readout_matrix()[list(rows)] == np.eye(RANK, dtype=np.int64)).all()
+    return rows, freeze(inv)
+
+
+def invert(g: Sequence[int]) -> Vec | None:
+    """The lattice vector whose day is g, exact (the unimodular minor's whole inverse, checked on all 30 ticks); None
+    for a day not in the image."""
+    rows, inv = _inverse()
+    gg = np.array(g, dtype=np.int64)
+    v = inv @ gg[list(rows)]
+    if not (readout_matrix() @ v == gg).all():
+        return None
+    return tuple(int(x) for x in v)
+
+
+# ================================================================================================ demodulation
+
+
+@lru_cache(maxsize=1)
+def _pair_sums() -> MappingProxyType:
+    """Every unordered pair of roots (i <= j) by its sum."""
+    R = np.array(e8.ROOTS, dtype=np.int64)
+    out: dict[Vec, list[tuple[int, int]]] = defaultdict(list)
+    for i in range(len(R)):
+        for j, s in enumerate((R[i] + R[i:]).tolist()):
+            out[tuple(s)].append((i, i + j))
+    return MappingProxyType({k: tuple(v) for k, v in out.items()})
+
+
+def _sets(s: Vec, k: int) -> list[Outcome]:
+    """The multisets of k roots adding to s, sorted, each once."""
+    if k == 0:
+        return [()] if not any(s) else []
+    if k == 1:
+        i = e8.INDEX.get(s)
+        return [] if i is None else [(int(i),)]
+    if k == 2:
+        return list(_pair_sums().get(s, ()))
+    if k == 3:
+        out = set()
+        for i, r in enumerate(e8.ROOTS):
+            rest = tuple(a - b for a, b in zip(s, r))
+            for j, l in _pair_sums().get(rest, ()):
+                out.add(tuple(sorted((i, j, l))))
+        return sorted(out)
+    raise ValueError("sizes 0 to 3")
+
+
+def demodulate(g: Sequence[int], size: int = 2) -> list[Outcome]:
+    """D_k(G): the sets of `size` roots (indices, sorted) whose days add to the day g; empty if g is no lattice
+    vector's day. The day reads only the sum, so `size` is the caller's (two: the forced energy kept)."""
+    s = invert(g)
+    return [] if s is None else _sets(s, size)
+
+
+def _sizes() -> tuple[int, ...]:
+    return SIZES[config.get("meeting_by_demodulation")]
+
+
+def meet(v1: Sequence[int], v2: Sequence[int], sizes: Sequence[int] | None = None) -> dict[int, list[Outcome]]:
+    """The meeting of two chronons read as demodulation: the outcomes of the joined day g(v1) + g(v2) by size
+    (default: config meeting_by_demodulation's sizes)."""
+    g = tuple(a + b for a, b in zip(day(v1), day(v2)))
+    return {k: demodulate(g, k) for k in (sizes if sizes is not None else _sizes())}
+
+
+def _orderings(m: Outcome) -> list[tuple[int, ...]]:
+    return sorted(set(itertools.permutations(m)))
+
+
+def rewrite(state: Sequence[Any], i: int, j: int) -> tuple[tuple[Fraction, tuple], ...]:
+    """The modem rewriting the machine at the meeting of chronons i and j of `state` (roots): 'off', the state itself
+    with weight one (the machine closed); else every demodulated outcome, each ordered assignment to the chronons one
+    branch of equal weight. Two roots out take the places of i and j; another count replaces them by the outcome
+    put first, the others after in their order."""
+    st = tuple(e8.Root(tuple(int(x) for x in r)) for r in state)
+    if config.get("meeting_by_demodulation") == "off":
+        return ((Fraction(1), st),)
+    rest = tuple(r for n, r in enumerate(st) if n not in (i, j))
+    branches = []
+    for k, sets in meet(st[i], st[j]).items():
+        for m in sets:
+            for o in _orderings(m):
+                roots = tuple(e8.Root(e8.ROOTS[x]) for x in o)
+                if k == 2:
+                    new = list(st)
+                    new[i], new[j] = roots
+                    branches.append(tuple(new))
+                else:
+                    branches.append(roots + rest)
+    w = Fraction(1, len(branches)) if branches else Fraction(0)
+    return tuple((w, b) for b in branches)
+
+
+# ================================================================================================ lights and positronium
+
+
+def _idx(x: Any) -> int:
+    if isinstance(x, (int, np.integer)):
+        return int(x)
+    return int(e8.INDEX[tuple(int(v) for v in x)])
+
+
+def is_light(a: int, t: int = 0) -> bool:
+    """A root that travels without ticking from tick t (modem.screen.photon.moves_null): +-u2 only."""
+    return photon.moves_null(int(a), t)
+
+
+def all_lights(xs: Sequence[Any], t: int = 0) -> bool:
+    """Every member a light (roots or indices); False for nothing."""
+    return bool(len(xs)) and all(is_light(_idx(x), t) for x in xs)
+
+
+def positronium(e: int, c: int) -> dict[tuple[int, ...], int]:
+    """The pair e(1) e+(2) + c e+(1) e(2) (c = +1 the C-even pair, para; c = -1 the C-odd pair, ortho) at its meeting:
+    the amplitudes (unnormalised, whole) on the ordered outcomes. Closed ('off'): the pair itself. Rewritten: each order
+    demodulates its joined day, which is one day for both, so every ordered outcome gets 1 + c."""
+    a, b = e8.ROOTS[e], e8.ROOTS[int(E.NEG[e])]
+    if config.get("meeting_by_demodulation") == "off":
+        return {(e, int(E.NEG[e])): 1, (int(E.NEG[e]), e): c}
+    amp: dict[tuple[int, ...], int] = defaultdict(int)
+    for coeff, (x, y) in ((1, (a, b)), (c, (b, a))):
+        for sets in meet(x, y).values():
+            for m in sets:
+                for o in _orderings(m):
+                    amp[o] += coeff
+    return dict(amp)
+
+
+# ================================================================================================ the old rules beside it
+
+
+def found_rule_outcome(a: int, b: int, t: int = 0) -> Outcome:
+    """What the found meeting (meeting_rules 'found', modem.screen.chronon_meetings.meet_found) makes of two bare
+    chronons a, b at tick t, as a sorted set of root indices: opposites the two lights w^t(+-u2); a + b a root the
+    fusion; anything else passes."""
+    ra, rb = e8.ROOTS[a], e8.ROOTS[b]
+    if all(x == -y for x, y in zip(ra, rb)):
+        w = E.TICK_POW[t % DAY]
+        return tuple(sorted((int(w[E.U2POS]), int(w[E.U2NEG]))))
+    if e8.inner(ra, rb) == -1:
+        return (int(e8.INDEX[tuple(x + y for x, y in zip(ra, rb))]),)
+    return tuple(sorted((a, b)))
+
+
+def compare_with_found_rule(t: int = 0) -> dict[str, Any]:
+    """Over the 240 x 240 ordered meetings at tick t: how many found-rule outcomes are demodulated, how many are the
+    fusion (which breaks the forced energy, 4 to 2), how many two-root outcomes demodulation gives a meeting, and in how
+    many the found rule picks one of several."""
+    n = len(e8.ROOTS)
+    demod = fusion = several = 0
+    per: dict[int, int] = defaultdict(int)
+    for a in range(n):
+        for b in range(n):
+            old = found_rule_outcome(a, b, t)
+            out = meet(e8.ROOTS[a], e8.ROOTS[b], sizes=(1, 2))
+            demod += old in out[len(old)]
+            fusion += len(old) == 1
+            per[len(out[2])] += 1
+            several += len(out[1]) + len(out[2]) > 1
+    return {"old outcome demodulated": demod, "fusion breaks the forced energy": fusion,
+            "outcomes per meeting": dict(per), "old outcome is one of several": several}

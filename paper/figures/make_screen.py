@@ -6,18 +6,12 @@ Caption-free by design: captions live in paper/*.tex and paper/site-words.tex.
 """
 from __future__ import annotations
 
-import itertools
 import json
 import math
 import pathlib
 import subprocess
 
-import numpy as np
-
-from physics.math import alphabet, e8
-from physics.math.e8 import bracket
 from physics.modem.screen import quasicrystal as holons
-from physics.modem import screen
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -26,75 +20,12 @@ FONT = "Helvetica, Arial, sans-serif"
 RADIUS = 9.0
 
 
-def _inside(p: np.ndarray, poly: np.ndarray) -> bool:
-    n = len(poly)
-    cross = [
-        (poly[(i + 1) % n, 0] - poly[i, 0]) * (p[1] - poly[i, 1])
-        - (poly[(i + 1) % n, 1] - poly[i, 1]) * (p[0] - poly[i, 0])
-        for i in range(n)
-    ]
-    return all(c >= -1e-12 for c in cross) or all(c <= 1e-12 for c in cross)
-
-
 def compute_screen_data(radius: float = RADIUS) -> dict:
-    basis = np.array(screen.a4_basis(), dtype=np.int64)
-    gram = basis @ e8.CARTAN @ basis.T
-    coeffs = np.array(bracket.lattice_vectors_up_to(radius ** 2 + 2.5, gram), dtype=np.int64)
-    pts = coeffs @ basis
-    xy_all = np.array([screen.project_screen(p) for p in pts], dtype=float)
-    hid_all = np.array([holons.hidden(p) for p in pts], dtype=float)
-
-    win = np.array(holons.window(), dtype=float)
-    in_win = np.array([_inside(h, win) for h in hid_all])
-    in_disc = np.linalg.norm(xy_all, axis=1) <= radius + 1e-9
-    xy = xy_all[in_win & in_disc]
-
-    # Sort deterministically for clean diffs
-    order = sorted(range(len(xy)), key=lambda i: (round(float(xy[i, 0]), 8), round(float(xy[i, 1]), 8)))
-    xy = xy[order]
-
-    # Edge length: most common nearest-neighbour distance among inner points (as in e8.bracket.screen_patterns)
-    dmat = np.linalg.norm(xy[:, None, :] - xy[None, :, :], axis=2)
-    np.fill_diagonal(dmat, np.inf)
-    r_xy = np.linalg.norm(xy, axis=1)
-    inner_nearest = np.round(dmat[r_xy < radius * 0.5].min(axis=1), 6)
-    vals, counts = np.unique(inner_nearest, return_counts=True)
-    d_edge = float(vals[np.argmax(counts)])
-    phi = alphabet.phi()
-    lengths = (d_edge / phi, d_edge, d_edge * phi)
-
-    edges: list[list[int]] = []
-    n = len(xy)
-    for i in range(n):
-        for j in range(i + 1, n):
-            d = float(dmat[i, j])
-            for kind, target in enumerate(lengths):
-                if abs(d - target) < 1e-5:
-                    edges.append([i, j, kind])
-                    break
-
-    five = screen.five_chi()
-    corners = []
-    for k in range(1, 5):
-        for comb in itertools.combinations(five, k):
-            hx, hy = holons.hidden([sum(c) for c in zip(*comb)])
-            corners.append([round(float(hx), 10), round(float(hy), 10)])
-
-    rho = holons.area(holons.window()) / math.sqrt(5.0)
-    expected = rho * alphabet.half_turn() * (radius ** 2)
-
-    return {
-        "radius": float(radius),
-        "density": float(rho),
-        "expected_count": float(expected),
-        "count": int(len(xy)),
-        "edge_length": float(d_edge),
-        "edge_lengths": [float(v) for v in lengths],
-        "points": [[round(float(x), 10), round(float(y), 10)] for x, y in xy],
-        "edges": edges,
-        "window_vertices": [[round(float(x), 10), round(float(y), 10)] for x, y in win],
-        "window_corners": corners,
-    }
+    """The patch from the package (physics.modem.screen.quasicrystal.patch), rounded for the figure's JSON."""
+    p = holons.patch(radius)
+    r10 = lambda pts: [[round(float(x), 10), round(float(y), 10)] for x, y in pts]  # noqa: E731
+    return {**p, "points": r10(p["points"]), "window_vertices": r10(p["window_vertices"]),
+            "window_corners": r10(p["window_corners"])}
 
 
 def build_svg(data: dict) -> str:

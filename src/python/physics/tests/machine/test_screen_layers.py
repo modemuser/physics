@@ -251,13 +251,13 @@ def test_the_depth_read_from_space_time_is_the_hypercharge_mod_five() -> None:
     (w moves a holon in its layer: it turns the five chronons among themselves)."""
     L = _L()
     from physics.modem import screen
-    still = {particles.particle(r).name for r in screen.still_roots()}
+    still = {dictionary.name(particles.particle(r)) for r in screen.still_roots()}
     assert still == {"gluon", "W", "X"}
     st = screen.a4_still_basis()
     w = L.tick()
     signs = set()
     for r in e8.ROOTS:
-        y_text = dictionary.MULTIPLET[particles.particle(r).name].hypercharge[0]
+        y_text = dictionary.MULTIPLET[dictionary.name(particles.particle(r))].hypercharge[0]
         n = int(12 * y_text) % FIVE
         c4 = L.chain_class(r, st)
         if n:

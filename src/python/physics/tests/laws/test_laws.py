@@ -29,14 +29,15 @@ from physics.modem.stack import levels
 from physics.modem import day_sums
 from physics.observer.quantum import walk
 from physics.math.kind import Particle, all_particles
+from physics.observer import dictionary
 
 
 def _families() -> list[list[Particle]]:
     """Every SU(5) family in particles: the 10 (Q, u^c, e^c) at a ring place a with the 5b (d^c, L) on a pair."""
     ps = all_particles()
     pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
-    return [[p for p in ps if p.name in ('Q', 'u^c', 'e^c') and p.places == (a,)]
-            + [p for p in ps if p.name in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
+    return [[p for p in ps if dictionary.name(p) in ('Q', 'u^c', 'e^c') and p.places == (a,)]
+            + [p for p in ps if dictionary.name(p) in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
 
 SLOW: list[str] = []
 
@@ -75,7 +76,7 @@ Tested: Part: on one family (SU(5) family in particles: the 10 at a ring place w
     for cp in _families():
         assert Counter(l.charge for l in cp) == Counter({F(2, 3): 3, F(-2, 3): 3, F(1, 3): 3, F(-1, 3): 3, F(1): 1, F(-1): 1, F(0): 1})
         assert sum(l.Y ** 3 for l in cp) == 0 and sum(l.Y for l in cp) == 0
-        five = [l for l in cp if l.name in ('d^c', 'L')]
+        five = [l for l in cp if dictionary.name(l) in ('d^c', 'L')]
         assert len(five) == 5 and sum(l.Y ** 3 for l in five) != 0
 
 
@@ -468,12 +469,12 @@ proved in Lean: Physics/Particles/Sixteen.sixteen_sums, Physics/Particles/Sixtee
 Tested: On every family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) the standard-model anomaly sums vanish (Y^3, Y, T3^2 Y, coloured Y); with B-L by the textbook names (a naming) the fifteen has sum(B-L) = sum (B-L)^3 = -1, and with one neutral singlet of B-L = 1 added (a right-handed neutrino; every ring root is neutral) both vanish.
     """
     BL = {'Q': F(1, 3), 'u^c': F(-1, 3), 'd^c': F(-1, 3), 'L': F(-1), 'e^c': F(1)}
-    assert all(p.charge == 0 and p.Y == 0 and p.T3 == 0 for p in all_particles() if p.name == 'ring')
+    assert all(p.charge == 0 and p.Y == 0 and p.T3 == 0 for p in all_particles() if dictionary.name(p) == 'ring')
     for L15 in _families():
         assert sum(l.Y ** 3 for l in L15) == 0 and sum(l.Y for l in L15) == 0
         assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
         assert sum(l.Y for l in L15 if any(l.colour)) == 0
-        assert sum(BL[l.name] for l in L15) == -1 and sum(BL[l.name] ** 3 for l in L15) == -1   # + nu^c (1, 1^3): 0
+        assert sum(BL[dictionary.name(l)] for l in L15) == -1 and sum(BL[dictionary.name(l)] ** 3 for l in L15) == -1   # + nu^c (1, 1^3): 0
 
 
 def test_CRY_111_tolmans_law():
@@ -567,14 +568,14 @@ Tested: Part: the 200 matter roots (SU(5) family in particles: Q, u^c, e^c, d^c,
     """
     conj = {'Q': 'Qbar', 'u^c': 'u', 'e^c': 'e', 'd^c': 'd', 'L': 'Lbar'}
     conj.update({v: k for k, v in list(conj.items())})
-    m = {p.root: p for p in all_particles() if p.name in conj}
+    m = {p.root: p for p in all_particles() if dictionary.name(p) in conj}
     assert len(m) == 200 and all(e8.neg(r) in m for r in m)
     for r, a in m.items():
         b = m[e8.neg(r)]
-        assert a.charge == -b.charge and a.Y == -b.Y and a.T3 == -b.T3 and b.name == conj[a.name] and a.places == b.places
+        assert a.charge == -b.charge and a.Y == -b.Y and a.T3 == -b.T3 and dictionary.name(b) == conj[dictionary.name(a)] and a.places == b.places
     for fam in _families():
         neg = {m[e8.neg(p.root)] for p in fam}
-        assert len(neg) == 15 and {p.name for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'}
+        assert len(neg) == 15 and {dictionary.name(p) for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'}
 
 
 def test_CRY_154_the_weak_force():

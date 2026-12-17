@@ -11,7 +11,7 @@ from physics.data import codata
 from physics.math.e8 import inner
 from physics.modem import projection
 from physics.modem.translation import screening as SC
-from physics.math.kind import goldstones as G
+from physics.observer.particles import goldstones as G
 from physics.data import pdg as M
 from physics.modem.projection.reading_point import reading_point
 

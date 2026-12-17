@@ -28,6 +28,7 @@ from physics.modem import day_sums
 from physics.modem import readout
 from physics.observer.spacetime.net import box
 from physics.math.counts import RANK
+from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = (
     "law_coulomb_1_over_r",
@@ -69,11 +70,11 @@ class Proton:
 
         us = [
             r for r in e8.ROOTS
-            if particles.particle(r).name == uk and particles.particle(r).charge == Fraction(2, 3)
+            if dictionary.name(particles.particle(r)) == uk and particles.particle(r).charge == Fraction(2, 3)
         ]
         ds = [
             r for r in e8.ROOTS
-            if particles.particle(r).name == dk and particles.particle(r).charge == qd
+            if dictionary.name(particles.particle(r)) == dk and particles.particle(r).charge == qd
         ]
         for q1 in us:
             p1 = _p3_vec(q1)
@@ -98,9 +99,9 @@ class Proton:
     def kinds(self) -> tuple[str, str, str]:
         q0, q1, q2 = self._at_tick_zero()
         return (
-            particles.particle(q0).name,
-            particles.particle(q1).name,
-            particles.particle(q2).name,
+            dictionary.name(particles.particle(q0)),
+            dictionary.name(particles.particle(q1)),
+            dictionary.name(particles.particle(q2)),
         )
 
     def charges(self) -> tuple[Fraction, Fraction, Fraction]:
@@ -163,14 +164,14 @@ class Proton:
 
     def allowed_gluon_exchanges(self) -> list[tuple[int, int, e8.Root]]:
         """Return all pairwise bracket exchanges (i, j, gluon) keeping both quark kinds and sum invariant."""
-        gluons = [r for r in e8.ROOTS if particles.particle(r).name == "gluon"]
+        gluons = [r for r in e8.ROOTS if dictionary.name(particles.particle(r)) == "gluon"]
         out: list[tuple[int, int, e8.Root]] = []
         q0s = self._at_tick_zero()
         for i in range(3):
             for j in range(i + 1, 3):
                 qi, qj = self.quarks[i], self.quarks[j]
-                ki, ci = particles.particle(q0s[i]).name, particles.particle(q0s[i]).charge
-                kj, cj = particles.particle(q0s[j]).name, particles.particle(q0s[j]).charge
+                ki, ci = dictionary.name(particles.particle(q0s[i])), particles.particle(q0s[i]).charge
+                kj, cj = dictionary.name(particles.particle(q0s[j])), particles.particle(q0s[j]).charge
                 for g in gluons:
                     if e8.inner(qi, g) == -1 and e8.inner(qj, g) == 1:
                         qi_new = tuple(qi[k] + g[k] for k in range(RANK))
@@ -180,7 +181,7 @@ class Proton:
                         qj0 = tuple(int(x) for x in (winv @ np.array(qj_new, dtype=np.int64))) if self.t % tick.DAY else qj_new
                         li_new = particles.particle(qi0)
                         lj_new = particles.particle(qj0)
-                        if (li_new.name, li_new.charge) == (ki, ci) and (lj_new.name, lj_new.charge) == (kj, cj):
+                        if (dictionary.name(li_new), li_new.charge) == (ki, ci) and (dictionary.name(lj_new), lj_new.charge) == (kj, cj):
                             out.append((i, j, g))
         return out
 
@@ -188,7 +189,7 @@ class Proton:
         """Apply bracket gluon exchange q_i -> q_i + g, q_j -> q_j - g."""
         if i == j or not (0 <= i < 3 and 0 <= j < 3):
             raise ValueError(f"Invalid quark pair indices ({i}, {j})")
-        if particles.particle(gluon).name != "gluon":
+        if dictionary.name(particles.particle(gluon)) != "gluon":
             raise ValueError("Passed root is not a tick-frame gluon")
         qs = list(self.quarks)
         qi_new = tuple(qs[i][k] + gluon[k] for k in range(RANK))
@@ -215,11 +216,11 @@ class Proton:
         for label, uk, dk in combos:
             us = [
                 r for r in e8.ROOTS
-                if particles.particle(r).name == uk and particles.particle(r).charge == Fraction(2, 3)
+                if dictionary.name(particles.particle(r)) == uk and particles.particle(r).charge == Fraction(2, 3)
             ]
             ds = [
                 r for r in e8.ROOTS
-                if particles.particle(r).name == dk and particles.particle(r).charge == Fraction(-1, 3)
+                if dictionary.name(particles.particle(r)) == dk and particles.particle(r).charge == Fraction(-1, 3)
             ]
             ordered = 0
             unordered_sets: set[tuple[int, int, int]] = set()

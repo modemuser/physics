@@ -54,6 +54,7 @@ from physics.modem.demodulation import two_pairs as TP
 from physics.modem.modulation import why_sides as WS
 from physics.observer.particles import hand_pairing as HP
 from physics.tests.targets import run_module
+from physics.observer import dictionary
 
 ROOTS = [Root(r) for r in ROOTS]
 TWO_NINTHS = Fraction(2, 9)
@@ -95,7 +96,7 @@ def test_the_side_split_is_the_beat_of_the_steady_carrier_and_the_carrier_of_two
         assert ev - od == WS.beat(v)
         assert (ev - od) ** 2 == (2 * tick.DAY) ** 2 * math.prod(WS.brightness(v, d) * WS.brightness(WS.THETA, d)
                                                                  for d in (WS.STEADY, WS.TWO))
-    w = [a for a in ROOTS if P.particle(a).name == "W"]
+    w = [a for a in ROOTS if dictionary.name(P.particle(a)) == "W"]
     assert w and all(WS.brightness(a, WS.TWO) == 2 and TP.sides(a)[0] == TP.sides(a)[1] for a in w)
 
 
@@ -168,7 +169,7 @@ def test_the_meeting_writes_two_thirds_of_the_leptons_split() -> None:
 def test_the_gluons_tick_two_ninths_is_the_clock_of_three() -> None:
     """The six gluons light the carrier of three only (b_3 = 2 = |a|^2, period 3); their day is a permutation of
     (1, -1, 0) repeated: one tick in three empty, alpha = 1/3, omega = 2/3, alpha omega = 2/9."""
-    gl = [a for a in ROOTS if P.particle(a).name == "gluon"]
+    gl = [a for a in ROOTS if dictionary.name(P.particle(a)) == "gluon"]
     assert len(gl) == 6
     for a in gl:
         assert WS.lit(a) == {WS.THREE} and M.period(a) == WS.THREE
@@ -184,10 +185,10 @@ def test_the_two_root_two_ninths_are_one_fact_on_each_half_day() -> None:
     sides equal. X: halves (5, 10) or (10, 5), every bit +-1 and Q = DAY/2, so sigma_e, sigma_o ARE the half-day
     shares: sigma_e sigma_o = 2/9, ticks (15, 15)."""
     both = {a for a in ROOTS if WS.half_day_products(a) == (TWO_NINTHS, TWO_NINTHS)}
-    assert Counter(P.particle(a).name for a in both) == {"gluon": 6, "X": 12}
+    assert Counter(dictionary.name(P.particle(a)) for a in both) == {"gluon": 6, "X": 12}
     assert both == {a for a in ROOTS if WS.THREE in WS.lit(a) and WS.FIVE not in WS.lit(a)}
     for a in both:
-        if P.particle(a).name == "gluon":
+        if dictionary.name(P.particle(a)) == "gluon":
             assert WS.half_day_ticks(a) == (10, 10) and math.prod(TP.tick_shares(a)) == TWO_NINTHS
         else:
             assert set(WS.half_day_ticks(a)) == {5, 10} and TP.ticks(a)[1] == tick.DAY // 2 == sum(TP.sides(a))
@@ -199,12 +200,12 @@ def test_no_weyl_element_carries_the_gluons_into_the_x_roots() -> None:
     """The gluons hold a root sum (a, b, a + b all gluons: an A2); no two X roots sum to an X root. A Weyl element is
     linear and keeps the roots, so none carries the gluons into the X roots (and every automorphism of E8's roots is a
     Weyl element). The tick keeps both sets: the gluons go to gluons, the X roots to X roots with their sides swapped."""
-    gl = {a for a in ROOTS if P.particle(a).name == "gluon"}
-    xs = {a for a in ROOTS if P.particle(a).name == "X"}
+    gl = {a for a in ROOTS if dictionary.name(P.particle(a)) == "gluon"}
+    xs = {a for a in ROOTS if dictionary.name(P.particle(a)) == "X"}
     assert WS.holds_a_root_sum(gl) and not WS.holds_a_root_sum(xs)
     for a in gl | xs:
         b = WS.ticked(a)
-        assert P.particle(b).name == P.particle(a).name
+        assert dictionary.name(P.particle(b)) == dictionary.name(P.particle(a))
         if a in xs:
             assert TP.sides(b) == TP.sides(a)[::-1]
 

@@ -51,8 +51,10 @@ from physics import config
 from physics.math.alphabet import DALETH
 from physics.cache import freeze
 from physics.modem.screen import reflect
-from physics.math.kind import COLOUR, all_particles, of
+from physics.math.kind import COLOUR, all_particles
+from physics.observer.dictionary import of
 from physics.data import pdg as M
+from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law", "one_loop_running", "quark_mass_running", "pole_mass_step")
 
@@ -145,7 +147,7 @@ def u_by_kind() -> Mapping[str, frozenset]:
     """|u| of every root, gathered by the root's kind (its label's name)"""
     out: dict[str, set] = {}
     for p in all_particles():
-        out.setdefault(p.name, set()).add(_u(*reflect.sides(p.root)))
+        out.setdefault(dictionary.name(p), set()).add(_u(*reflect.sides(p.root)))
     return freeze({k: frozenset(v) for k, v in out.items()})
 
 

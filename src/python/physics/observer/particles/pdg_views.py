@@ -307,7 +307,7 @@ COMPARISONS: tuple[Comparison, ...] = (
                target("one electron mass of down-up step less a third of a like pair's light at one raster step; the "
                       "step and the light are not seen through the modem here"),
                (_SELF, "observer/particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
-                "math/kind/test_particles.py::test_the_down_up_step_in_the_machine"), ("S017M",), "MeV"),
+                "observer/particles/test_particles_observer.py::test_the_down_up_step_in_the_machine"), ("S017M",), "MeV"),
     Comparison("proton_electron_bare", "proton to electron mass ratio, bare holon",
                r"\frac{m_p}{m_e}=\frac{E_p}{E_e}=1\ \ \text{(bare holon)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mp_over_meL"],

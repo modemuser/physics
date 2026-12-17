@@ -19,6 +19,7 @@ from physics.modem.screen import chronons as chronons
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws as S
 from physics.data import iaea
+from physics.observer import dictionary
 
 SLOTS = S.all_slots()
 
@@ -46,7 +47,7 @@ def test_the_deuteron_is_the_only_two_nucleon_nucleus() -> None:
     assert _nuclides(2) == {(1, 1)}
     roots = set(Root(r) for r in e8.ROOTS)
     pn = [Root(S.proton(k)) + Root(S.neutron(l)) for k in SLOTS for l in SLOTS if not (k & l)]
-    assert pn and all(v in roots and P.particle(v).name == "e^c" for v in pn)
+    assert pn and all(v in roots and dictionary.name(P.particle(v)) == "e^c" for v in pn)
     for f in (S.proton, S.neutron):
         assert not any(Root(f(k)) + Root(f(l)) in roots for k in SLOTS for l in SLOTS)
 
@@ -55,7 +56,7 @@ def test_beta_decay_turns_a_neutron_into_a_proton_through_the_w() -> None:
     """Observed: n -> p + e + anti-nu, through the W (neutron half-life about 880 s, from memory, a guide). Machine:
     neutron(k) - proton(k) is the one W root w() on every slot, and n + e on one slot is that W."""
     w = Root(S.w())
-    assert P.particle(w).name == "W"
+    assert dictionary.name(P.particle(w)) == "W"
     for k in SLOTS:
         assert Root(S.neutron(k)) - Root(S.proton(k)) == w
         assert Root(S.neutron(k)) + Root(S.electron(k)) == w
@@ -67,7 +68,7 @@ def test_the_proton_is_stable() -> None:
     h1 = [r for r in _ground_rows() if r["z"] == "1" and r["n"] == "0"]
     assert h1 and h1[0]["half_life"].strip() == "STABLE"
     w = tick.tick_matrix()
-    assert all(P.particle(Root(int(v) for v in w @ np.array(a, dtype=np.int64))).name == P.particle(a).name
+    assert all(dictionary.name(P.particle(Root(int(v) for v in w @ np.array(a, dtype=np.int64)))) == dictionary.name(P.particle(a))
                for a in e8.ROOTS)
 
 
@@ -83,8 +84,8 @@ def test_an_electron_and_a_positron_annihilate() -> None:
     opposite; sent to one place they annihilate at their first meeting and nothing is left (modem.screen.chronons, E12's
     tick): at tick 1 in 4 of the 10 slots (3, 6, 8, 9, where the first bit is empty); in the others they part."""
     pos = Root(S.proton(SLOTS[0]))
-    assert P.particle(pos).name == "Lbar" and P.particle(pos).charge == 1
-    assert P.particle(-pos).name == "L" and P.particle(-pos).charge == -1
+    assert dictionary.name(P.particle(pos)) == "Lbar" and P.particle(pos).charge == 1
+    assert dictionary.name(P.particle(-pos)) == "L" and P.particle(-pos).charge == -1
     met = []
     for i, k in enumerate(SLOTS):
         w = Places(chronons.Chronons())

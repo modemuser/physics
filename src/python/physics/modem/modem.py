@@ -39,6 +39,7 @@ from physics.math.e8 import Root
 from physics.machine import tick
 from physics.modem.stack import links as L
 from physics.math.counts import RANK
+from physics.observer import dictionary
 
 _CORNERS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
 SCREEN_LINKS = np.array([[math.sqrt(3) / 2, *(c / 2 for c in s)] for s in _CORNERS]).T   # columns n_i, rows (t, x, y, z)
@@ -129,7 +130,7 @@ class Modem:
         """The dictionary's name of a chronon at tick t (now by default), from its demodulated root; '?' while fewer
         than eight of its bits since its last change are known."""
         r = self.demodulate(cid, t)
-        return "?" if r is None else particles.particle(r).name
+        return "?" if r is None else dictionary.name(particles.particle(r))
 
     def demodulate(self, cid: int, t: int | None = None) -> Root | None:
         """A chronon's root (in the frame of tick 0) at tick t, from its bits: solve theta^T G w^(s+1) a = g over the

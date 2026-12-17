@@ -19,9 +19,10 @@ from physics.modem.screen import chronons as chronons
 from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws as S
+from physics.observer import dictionary
 
 ROOTS = [Root(r) for r in e8.ROOTS]
-NAME = {r: P.particle(r).name for r in ROOTS}
+NAME = {r: dictionary.name(P.particle(r)) for r in ROOTS}
 SLOTS = S.all_slots()
 K0 = SLOTS[0]
 REVERSED = tuple(reversed(tick.STANDARD_ORDER))

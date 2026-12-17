@@ -413,13 +413,13 @@ def triangle_identity_for_every_m() -> bool:
 
 # ---------------------------------------------------------------------------------------------- E8's golden line
 
-def golden_line_inflation(k: int, root: int = 0) -> list[list[int]]:
-    """E8's multiplication by phi (math.e8.icosian.phi_matrix, Phi^2 = Phi + 1, inverse Phi - 1) to the power k, on the
-    Z[phi]-line of the simple root e = a_root, in the basis (Phi e, e): an integer 2 x 2 matrix. The order of the
-    basis is the order of the lengths, phi : 1 (Phi stretches by phi on the screen's half); the matrix is the same
-    for every root, since Phi acts as phi on every Z[phi]-line."""
+def golden_line_inflation(k: int, order: Sequence[int], root: int = 0) -> list[list[int]]:
+    """E8's multiplication by phi (math.e8.icosian.phi_matrix of the Coxeter element word(order), Phi^2 = Phi + 1,
+    inverse Phi - 1) to the power k, on the Z[phi]-line of the simple root e = a_root, in the basis (Phi e, e): an
+    integer 2 x 2 matrix. The order of the basis is the order of the lengths, phi : 1 (Phi stretches by phi on the
+    screen's half); the matrix is the same for every root, since Phi acts as phi on every Z[phi]-line."""
     from physics.math.e8 import icosian
-    Phi = np.array(icosian.phi_matrix(), dtype=object)
+    Phi = np.array(icosian.phi_matrix(tuple(order)), dtype=object)
     n = Phi.shape[0]
     one = np.array([[int(i == j) for j in range(n)] for i in range(n)], dtype=object)
     step = Phi if k >= 0 else Phi - one

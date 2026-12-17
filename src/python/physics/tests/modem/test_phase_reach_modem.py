@@ -1,32 +1,18 @@
 """How closely the icosian counts reach a phase (run 2714): the published theorems on integer points of quaternion
 orders in SU(2), and the best single-ion clock, as targets for the package's own ring (physics.math.e8.icosian).
 
-The points: S(m), every icosian of norm m (m = pi^l, pi a prime of Z[phi]), read on the screen half (the Galois half
-where Phi acts as phi) and normalised, x~ = sigma_1(x)/sqrt(sigma_1(m)), a point of SU(2) = S^3 (PU(2) after +-).
-The letters: the event of two, 1 + u (u a unit of trace zero), of norm 2 (q = N(2) = 4); and Parzanchevski and
-Sarnak's icosahedral golden gate T60 = (2 + phi) i + j + k, of norm 7 + 5 phi (q = 59).
-
-Targets (each a test that states it):
-  PS (1.1)     Parzanchevski and Sarnak, Adv. Math. 327, 869 (2018), doi:10.1016/j.aim.2017.06.022: the circuits
-               c0 T c1 ... T ct of the golden gates are distinct elements, N(t) = |C|^2 (|C| - 1)^(t - 1)
-  Ramanujan    LPS, Comm. Pure Appl. Math. 39, S149 (1986) and 40, 401 (1987); PS section 3 (Deligne, [HT01]): the
-               Hecke operator of the q + 1 classes of norm pi has eigenvalue q + 1 on the constants and at most
-               2 sqrt(q) in size on every other harmonic
-  PS (3.9)     almost all balls of volume mu(B) with mu(B) |S| / d((m)) large hold a point: the almost-covering
-               volume exponent is -1, a radius ~ |S|^(-1/3)
-  PS Cor. 3.2  every ball of radius 2 r, mu(B_r) > W, holds a point (W the spectral norm, bounded by Ramanujan)
-  PS sec. 3    a length l = log_q(number of points), so l ~ 3 log_q(1/eps) for almost every target
-  Brewer 2019  Phys. Rev. Lett. 123, 033201: the 27Al+ clock's systematic uncertainty 9.4e-19 (physics.data.clocks)
-"""
+The modem's part of tests/math/e8/test_phase_reach.py (18 Dec: math reads nothing of physics, and a test that reads the
+modem stands under tests/modem); the math stays in tests/math/e8/test_phase_reach.py."""
 from __future__ import annotations
 
+import sys
 import math
 
 import numpy as np
 
-from physics import config
-from physics.math.e8 import reach
+from physics.modem import reach
 from physics.tests.targets import expected_failure, run_module
+
 
 LEVELS = range(2, 7)           # l = 2 .. 6 letters of the event of two (|S(2^6)| = 655 320 icosians)
 
@@ -156,22 +142,9 @@ def test_the_counts_are_whole_numbers_of_size_root_of_the_norm_times_the_units_o
         assert 6 <= np.abs(X).max() / 2 ** (l / 2) <= 8
 
 
-def test_target_brewer_2019_one_ion_in_one_second_reaches_the_aluminium_clock() -> None:
-    """Brewer et al. 2019: the 27Al+ clock's fractional systematic uncertainty 9.4e-19. Target: the phase the package's
-    counts reach for one ion in one second (as many letters as ticks in a second, the median target) divided by the
-    turns of the clock line in that second (nu = c/lambda, lambda ~ 267 nm) is at most the clock's 9.4e-19."""
-    from physics.observer import si
-    from physics.data import clocks
-    frac, lam = clocks.value("al27_systematic"), clocks.value("al27_wavelength")
-    nu = si.value("c") / lam
-    ticks = int(1.0 / si.tick_seconds())        # the tick is our Planck time: no Setting
-    eps_turns = reach.reached(ticks, reach.median_constant()) / reach.turn()
-    assert eps_turns / nu <= frac
-
-
 def main() -> int:
     return run_module(globals())
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

@@ -45,6 +45,7 @@ from physics.data import pdg
 from physics.observer.particles import mixing as X
 from physics.observer.particles import pmns_guesses as G
 from physics.observer.particles import pmns_turn as T
+from physics.observer import dictionary
 
 FAMILIES = X.FAMILIES
 N = len(FAMILIES)
@@ -96,7 +97,7 @@ def doublets(component: str) -> list[tuple[P.Particle, int]]:
 
 
 def _ring() -> list[tuple[P.Particle, int]]:
-    return [(p, 1) for p in P.all_particles() if p.name == "ring"]
+    return [(p, 1) for p in P.all_particles() if dictionary.name(p) == "ring"]
 
 
 def _block(D: NDArray, rows: list[tuple[P.Particle, int]], cols: list[tuple[P.Particle, int]]) -> NDArray[np.float64]:
@@ -206,7 +207,7 @@ def _cycles(indices: list[int]) -> list[tuple[int, int]]:
 
 def tick_spectrum(name: str) -> tuple[Fraction, ...]:
     """the tick's eigen-angles, in turns in [0, 1), on the span of a name's roots (with multiplicity, sorted)"""
-    idx = [INDEX[p.root] for p in P.all_particles() if p.name == name]
+    idx = [INDEX[p.root] for p in P.all_particles() if dictionary.name(p) == name]
     out = []
     for n, p in _cycles(idx):
         h = Fraction(0) if p == 1 else Fraction(1, 2)

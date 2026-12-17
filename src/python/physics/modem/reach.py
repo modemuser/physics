@@ -1,6 +1,8 @@
-"""How closely the icosian counts reach a point of SU(2), a phase among them (run 2714).
+"""How closely the icosian counts reach a point of SU(2), a phase among them (run 2714; on the modem's side since 18 Dec,
+for it reads the tick's ring and the screen's half).
 
-The ring is physics.math.e8.icosian's: E8 as the icosians over Z[phi], a root of the first orbit as 1. An icosian x of
+The ring is the tick's icosians (physics.math.e8.icosian with the tick's order, machine.tick.applied()): E8 as the
+icosians over Z[phi], a root of the first orbit as 1. An icosian x of
 totally positive norm m = N(x) in Z[phi] is read on the screen half (the Galois half where Phi acts as phi):
 
     x~ = sigma_1(x) / sqrt(sigma_1(m))   a point of SU(2) = S^3 (of PU(2) after x ~ -x),
@@ -32,9 +34,10 @@ from physics.math import alphabet
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import CARTAN, ROOTS
 from physics.math.e8 import icosian
+from physics.machine import tick
 
 Vec = tuple[int, ...]
-UNIT_COUNT = len(icosian.binary_icosahedral())     # |D|, the binary icosahedral group: the ring's units
+UNIT_COUNT = len(icosian.binary_icosahedral(tick.applied()))     # |D|, the binary icosahedral group: the ring's units
 
 
 def turn() -> float:
@@ -44,20 +47,25 @@ def turn() -> float:
 
 # ---- the ring, its units and a Hamilton frame ------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
 def ring() -> icosian.Icosians:
-    return icosian.Icosians(unit=icosian.orbits()[0][0])
+    """the tick's icosian ring, a root of the first orbit as 1"""
+    return _ring(tick.applied())
+
+
+@lru_cache(maxsize=1)
+def _ring(order: tuple[int, ...]) -> icosian.Icosians:
+    return icosian.Icosians(icosian.orbits(order)[0][0], order)
 
 
 @disk_cache
 def units() -> tuple[Vec, ...]:
     """the 120 unit icosians (the first orbit of roots)"""
-    return tuple(tuple(int(c) for c in ROOTS[i]) for i in icosian.orbits()[0])
+    return tuple(tuple(int(c) for c in ROOTS[i]) for i in icosian.orbits(tick.applied())[0])
 
 
 def zphi(a: int, b: int, x: Vec) -> NDArray[np.int64]:
     """(a + b phi) x: Phi is the multiplication by phi (central)"""
-    return a * np.array(x, dtype=np.int64) + b * (icosian.phi_matrix() @ np.array(x, dtype=np.int64))
+    return a * np.array(x, dtype=np.int64) + b * (icosian.phi_matrix(tick.applied()) @ np.array(x, dtype=np.int64))
 
 
 @disk_cache
@@ -84,7 +92,7 @@ def frame() -> tuple[Vec, Vec, Vec, Vec]:
 def hamilton() -> NDArray[np.float64]:
     """Q (4 x 8): Q x = the Hamilton coordinates of sigma_1(x) in the frame, sum (Q x)^2 = sigma_1(N(x)). On the screen
     half the E8 form is (1 + 1/sqrt5) Re(sigma_1(x) conj sigma_1(y)) (test_icosian: the first orbit's screen norm)."""
-    Gp, _ = icosian.galois_halves()
+    Gp, _ = icosian.galois_halves(tick.applied())
     A = CARTAN.astype(np.float64)
     s5 = 2 * icosian.PHI - 1
     return freeze(np.array([A @ Gp @ np.array(b, dtype=np.float64) for b in frame()]) / (1 + 1 / s5))

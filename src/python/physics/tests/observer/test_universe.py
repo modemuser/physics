@@ -25,9 +25,10 @@ from physics.observer.nuclei import seesaws as S
 from physics.observer import Observer, screen_boost
 from physics.observer.universe import Universe
 from physics.modem.screen import raster_meetings as MP
+from physics.observer import dictionary
 
 SLOTS = S.all_slots()
-QQQ = next(i for i, t in enumerate(S.quark_triples(SLOTS[0], "p")) if all(P.particle(q).name == "Q" for q in t))
+QQQ = next(i for i, t in enumerate(S.quark_triples(SLOTS[0], "p")) if all(dictionary.name(P.particle(q)) == "Q" for q in t))
 HYDROGEN_SLOT = next(i for i, k in enumerate(SLOTS) if len(k & SLOTS[0]) == 1)
 ETA = np.diag([-1.0, 1, 1, 1])
 
@@ -146,7 +147,7 @@ def test_over_a_year_every_root_rests_in_space_and_moves_along_time_by_its_day_s
         x = M.point(c)
         reading = "nothing" if not any(c) else spacetime.point_reading(tuple(x))[0]
         assert np.allclose(x[1:], 0)
-        out.setdefault(P.particle(r).name, set()).add(reading)
+        out.setdefault(dictionary.name(P.particle(r)), set()).add(reading)
     assert {n for n, v in out.items() if v == {"nothing"}} == {"gluon", "ring", "W"}
     assert all(v == {"body"} for n, v in out.items() if n not in ("gluon", "ring", "W"))
 
@@ -244,7 +245,7 @@ def test_hydrogen_in_the_chronons_meets_as_on_the_raster() -> None:
             out[tuple(e[0] for e in w.events)] += 1
             if w.events:
                 r0 = Root(int(v) for v in np.linalg.matrix_power(w.w_inv, w.t) @ np.array(w.chronons[0].root))
-                assert P.particle(r0).name == "ring"
+                assert dictionary.name(P.particle(r0)) == "ring"
     assert out == Counter({(): 48, (1,): 12})
 
 

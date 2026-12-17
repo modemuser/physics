@@ -34,6 +34,7 @@ from fractions import Fraction
 
 from physics.data import codata
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 
 def _value(name: str) -> float:
@@ -76,7 +77,7 @@ def _electron():
 
 def _dictionary_e():
     from physics.math import kind
-    return next(p.root for p in kind.all_particles() if p.name == "e")
+    return next(p.root for p in kind.all_particles() if dictionary.name(p) == "e")
 
 
 def _hinge() -> Fraction:

@@ -285,8 +285,8 @@ def test_the_labels_of_the_two_reversals() -> None:
         a = P.particle(r)
         b = P.particle(e8.ROOTS[int(E.REVERSE_ROOT[-1][i])])
         c = P.particle(e8.ROOTS[int(E.REVERSE_ROOT[1][i])])
-        assert b.name == a.name and b.Y == a.Y and b.hand == a.hand and b.T3 == -a.T3
-        assert c.name == dictionary.CONJUGATE.get(a.name, a.name) and c.Y == -a.Y and c.hand == -a.hand and c.T3 == a.T3
+        assert dictionary.name(b) == dictionary.name(a) and b.Y == a.Y and b.hand == a.hand and b.T3 == -a.T3
+        assert dictionary.name(c) == dictionary.CONJUGATE.get(dictionary.name(a), dictionary.name(a)) and c.Y == -a.Y and c.hand == -a.hand and c.T3 == a.T3
 
 
 # ------------------------------------------------------------------------------------------------ the half turn (Jost)
@@ -389,8 +389,8 @@ def test_target_parity_is_broken_maximally() -> None:
     """The target (Wu 1957, Goldhaber 1958; the PDG's xi P_mu, pdg.value('S004XI'); V - A gives 1): the weak force
     acts on one hand only. In the labels the left-handed L and Q carry weak isospin on every root, the right-handed
     e, u and d on none, so xi = 1, within the PDG's errors."""
-    left = [P.particle(r) for r in e8.ROOTS if P.particle(r).name in ('L', 'Q')]
-    right = [P.particle(r) for r in e8.ROOTS if P.particle(r).name in ('e', 'u', 'd')]
+    left = [P.particle(r) for r in e8.ROOTS if dictionary.name(P.particle(r)) in ('L', 'Q')]
+    right = [P.particle(r) for r in e8.ROOTS if dictionary.name(P.particle(r)) in ('e', 'u', 'd')]
     assert all(p.T3 != 0 and p.hand == 1 for p in left) and all(p.T3 == 0 and p.hand == -1 for p in right)
     xi = F(len(left) - sum(1 for p in right if p.T3 != 0), len(left))
     m = pdg.value('S004XI')

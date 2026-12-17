@@ -8,6 +8,7 @@ from fractions import Fraction
 
 from physics.math.e8 import ROOTS, Root
 from physics.modem.translation import x_spin as XS
+from physics.observer import dictionary
 
 HALF = Fraction(1, 2)
 FORCES = ("gluon", "W", "ring")
@@ -42,7 +43,7 @@ def test_every_root_reads_one_half_one_half_by_its_density() -> None:
     vector, for the X as for the families and the gauge roots."""
     full = frozenset({(0, 0), (1, 0), (0, 1), (1, 1)})
     for b in ROOTS:
-        assert XS.content(b) == full, (b.name, XS.content(b))
+        assert XS.content(b) == full, (dictionary.name(b), XS.content(b))
         assert XS.j_pair(b) == (HALF, HALF)
 
 
@@ -104,9 +105,9 @@ def test_the_x_loop_never_closes_and_its_opposite_closes_it() -> None:
         u = XS.WS.year_amplitude(b)
         assert XS.loop_end(b, years=2) == tuple(2 * x for x in u)
         closed = not any(u)
-        assert closed == (b.name in FORCES)
+        assert closed == (dictionary.name(b) in FORCES)
     for b in ROOTS:
-        if b.name == "X":
+        if dictionary.name(b) == "X":
             assert XS.loop_end(b) == tuple(-x for x in XS.loop_end(-b))
 
 
@@ -124,7 +125,7 @@ def test_in_the_drifts_rest_frame_every_root_turns_one_plane_with_both_hands_on_
     families and the X off the axis in opposite senses is all orbital, the drift's."""
     for b in ROOTS:
         tl, tr = XS.rest_spins(b)
-        assert tl == tr and tl[1:] == (0, 0), (b.name, tl, tr)
+        assert tl == tr and tl[1:] == (0, 0), (dictionary.name(b), tl, tr)
 
 
 def test_the_rest_spin_per_hand_by_kind() -> None:

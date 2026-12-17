@@ -14,6 +14,7 @@ from physics.observer import light
 from physics.math.e8 import ROOTS, inner
 from physics.math.kind import particle
 from physics.modem.screen import U2, five_chi
+from physics.observer import dictionary
 
 SLOW: list[str] = []
 
@@ -38,12 +39,12 @@ def test_halves_orthogonal_and_mixing_angle() -> None:
 
 
 def test_who_is_dark() -> None:
-    dark = {particle(a).name for a in light.dark_roots()}
+    dark = {dictionary.name(particle(a)) for a in light.dark_roots()}
     assert {"gluon", "ring"} <= dark
-    nus = [a for a in ROOTS if particle(a).name == "L" and particle(a).charge == 0]
+    nus = [a for a in ROOTS if dictionary.name(particle(a)) == "L" and particle(a).charge == 0]
     assert len(nus) == 10 and all(light.light_charge(a) == 0 for a in nus)
     assert all(light.hypercharge_from_chronons(a) == Fraction(-1, 2) and light.t3_from_w(a) == Fraction(1, 2) for a in nus)
-    eL = [a for a in ROOTS if particle(a).name == "L" and particle(a).charge == -1]
+    eL = [a for a in ROOTS if dictionary.name(particle(a)) == "L" and particle(a).charge == -1]
     assert len(eL) == 10 and all(light.light_charge(a) == -1 for a in eL)
 
 

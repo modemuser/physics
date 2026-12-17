@@ -36,6 +36,7 @@ from physics.machine import tick
 from physics.observer.quantum import walk
 from physics.observer.spacetime.net import box
 from physics.math.counts import RANK
+from physics.observer import dictionary
 
 FloatArray = NDArray[np.float64]
 IntArray = NDArray[np.intp]
@@ -84,7 +85,7 @@ def light_charges_audit() -> dict[str, Any]:
     from physics.math import kind as particles
     e_left_roots = [
         r for r in e8.ROOTS
-        if particles.particle(r).name == "L" and particles.particle(r).charge == -1
+        if dictionary.name(particles.particle(r)) == "L" and particles.particle(r).charge == -1
     ]
     q_e_left = sorted({light.light_charge(r) for r in e_left_roots})
 
@@ -105,7 +106,7 @@ def light_charges_audit() -> dict[str, Any]:
         ys = sorted({light.hypercharge_from_chronons(r) for r in rs})
         t3s = sorted({light.t3_from_w(r) for r in rs})
         qs = sorted({light.light_charge(r) for r in rs})
-        tf_kinds = sorted({particles.particle(r).name for r in rs})
+        tf_kinds = sorted({dictionary.name(particles.particle(r)) for r in rs})
         group_summary[str(eo)] = {
             "count": len(rs),
             "Y": [str(v) for v in ys],

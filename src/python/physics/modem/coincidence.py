@@ -251,6 +251,11 @@ def one_rule_by_chance() -> Mapping[str, Any]:
 # ================================================================================================ the two regimes
 
 
+def _lepton(ps: Any) -> Fraction:
+    """lepton number (math.kind.invariants.lepton) on the families leaving out config's ring_place_set_aside"""
+    return invariants.lepton(ps, int(config.get("ring_place_set_aside")))
+
+
 @lru_cache(maxsize=None)
 def _per_root(fn: Any) -> tuple[Fraction, ...]:
     return tuple(fn([particles.particle(a)]) for a in e8.ROOTS)
@@ -301,7 +306,7 @@ def _first_creation(k: int, reading: str) -> Mapping[str, Any]:
     C = _cliques(k)[made]
     out: dict[str, Any] = {"reading": reading, "sets": int(len(V)), "bodies": int((made & (T > 0)).sum()),
                            "antibodies": int((made & (T < 0)).sum())}
-    for name, fn in (("Q", invariants.charge), ("B", invariants.baryon), ("L", invariants.lepton)):
+    for name, fn in (("Q", invariants.charge), ("B", invariants.baryon), ("L", _lepton)):
         per = _per_root(fn)
         den = math.lcm(*(x.denominator for x in per))
         whole = np.array([int(x * den) for x in per], dtype=np.int64)

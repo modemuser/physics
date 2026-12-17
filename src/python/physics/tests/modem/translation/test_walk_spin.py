@@ -118,10 +118,10 @@ def test_the_two_halves_are_equal_only_on_the_clocks_roots_and_four_up_quarks() 
     for b in ROOTS:
         sl, sr = WS.screen_frame_spins(b)
         if sl == sr:
-            equal[b.name] += 1
+            equal[dictionary.name(b)] += 1
             assert sl[1] == sl[2] == 0
     assert equal == Counter({"ring": 20, "gluon": 6, "W": 2, "u": 2, "u^c": 2})
-    clock = Counter((b.name, WS.screen_frame_spins(b)[0][0]) for b in ROOTS if b.name in ("gluon", "W", "ring"))
+    clock = Counter((dictionary.name(b), WS.screen_frame_spins(b)[0][0]) for b in ROOTS if dictionary.name(b) in ("gluon", "W", "ring"))
     assert clock == Counter({("gluon", Fraction(1, 2)): 6, ("W", Fraction(-1, 2)): 2,
                              ("ring", Fraction(-2, 5)): 10, ("ring", Fraction(-1, 10)): 10})
 
@@ -133,7 +133,7 @@ def test_the_theta_doublets_are_not_the_families() -> None:
     hold 92 family roots and 20 force and ring roots (ring 8, X 6, gluon 4, W 2); they differ from the families' 200 in
     128 roots (the best class in 88). The 56 doublets {b, b - theta} pair a family with a family 36 times and a
     family with a force or ring root 20 times (92 = 2 x 36 + 20)."""
-    assert Root(THETA).name == "Qbar"
+    assert dictionary.name(Root(THETA)) == "Qbar"
     d = WS.theta_doublets()
     fam = AM.family_roots()
     assert WS.theta_doublet_names() == Counter({"Q": 15, "Qbar": 15, "d": 14, "d^c": 14, "L": 10, "Lbar": 10,
@@ -182,8 +182,8 @@ def test_the_years_link_amplitude_is_a_chronon_on_exactly_the_movers() -> None:
         assert WS.year_amplitude(b) == (f, f, f, f)
     moving = {b for b in ROOTS if any(WS.year_amplitude(b))}
     assert len(moving) == 212
-    assert Counter(b.name for b in set(ROOTS) - moving) == Counter({"ring": 20, "gluon": 6, "W": 2})
-    assert moving - AM.family_roots() == {b for b in ROOTS if b.name == "X"}
+    assert Counter(dictionary.name(b) for b in set(ROOTS) - moving) == Counter({"ring": 20, "gluon": 6, "W": 2})
+    assert moving - AM.family_roots() == {b for b in ROOTS if dictionary.name(b) == "X"}
     for b in moving:
         u = np.asarray(WS.year_amplitude(b), dtype=float)
         assert np.allclose(WS.rotation_casimir() @ u, 0)

@@ -17,6 +17,7 @@ from physics.math.e8 import ROOTS, Root, inner, neg
 from physics.math.kind import KIND_10_WEAK, KIND_5B_WEAK, particle, with_kind
 from physics.machine.tick import DAY
 from physics.modem.readout import bits
+from physics.observer import dictionary
 
 ROOTSET = frozenset(ROOTS)
 
@@ -72,7 +73,7 @@ def chain_weight(a: Root, path: tuple[Root, ...]) -> Fraction:
 
 def kinds(path: tuple[Root, ...]) -> tuple[str, ...]:
     """The particle names (physics.math.kind) of the roots met along a chain."""
-    return tuple(particle(c).name for c in path)
+    return tuple(dictionary.name(particle(c)) for c in path)
 
 
 def electrons() -> list[tuple[Any, Root, Root]]:

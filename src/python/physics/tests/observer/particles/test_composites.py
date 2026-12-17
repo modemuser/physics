@@ -13,6 +13,7 @@ from fractions import Fraction
 
 from physics.observer.particles import composites as C
 from physics.tests.targets import expected_failure, run_module
+from physics.observer import dictionary
 
 
 # ------------------------------------------------------------------------------------------------ the rule
@@ -79,9 +80,9 @@ def test_x_and_the_lepton_doublet_share_an_energy() -> None:
 def test_isospin_is_the_sign_of_the_momentum_in_the_doublet() -> None:
     """On the 30 Q roots D = E_e - E_o = -2 T3 (up (9, 10), down (10, 9)); on Qbar, +2 T3. A doublet pair (u, d) of one
     colour on summed sides is balanced (E_e = E_o), and so is any set of left quarks with T3 = 0."""
-    for p in C.P.of("Q"):
+    for p in dictionary.of("Q"):
         assert C.energy_momentum(C.sides(p.root))[1] == -2 * p.T3
-    for p in C.P.of("Qbar"):
+    for p in dictionary.of("Qbar"):
         assert C.energy_momentum(C.sides(p.root))[1] == 2 * p.T3
     s = C.composite_sides("pi+", "parts", "left")
     assert s[0] == s[1]

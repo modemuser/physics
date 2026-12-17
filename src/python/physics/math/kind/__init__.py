@@ -10,8 +10,8 @@ A root's label is two integer 5-vectors, `force` and `ring`, each the weight wit
 A root's kind is the machine's own: (s, nc, nw), the weight's sum and its spread over the colour and the weak slots
 (fourteen kinds: six of the 10 and 10b, four of the 5 and 5b, three of the force roots, the ring). The machine names
 nothing (16 Dec, run 2736): the observer's names of the kinds (Q, u^c, e^c, d^c, L, their conjugates, gluon, W, X,
-ring) are entries of the dictionary (physics.observer.dictionary), and Particle.name reads them there (a debt listed in sides.DEBTS:
-the application modules read a root's name off the Particle).
+ring) are entries of the dictionary (physics.observer.dictionary: name(p) a root's name, of(name) the roots of a name);
+nothing here reads them (18 Dec: math reads nothing of physics).
 """
 from __future__ import annotations
 
@@ -70,12 +70,6 @@ class Particle:
     def kind(self) -> Kind:
         """the machine's kind (s, nc, nw) of the root (no name: the dictionary names the kinds)"""
         return _kind(self.force)
-
-    @property
-    def name(self) -> str:
-        """the observer's name of the root's kind, read from the dictionary (a debt: sides.DEBTS)"""
-        from physics.observer import dictionary
-        return dictionary.KIND_NAMES[self.kind]
 
     @property
     def triality(self) -> int:
@@ -139,13 +133,6 @@ def all_particles() -> list[Particle]:
 def with_kind(kind: Kind, places: tuple[int, ...] | None = None) -> list[Particle]:
     """All roots of a kind, optionally on given ring places."""
     return [p for p in all_particles() if p.kind == kind and (places is None or p.places == tuple(places))]
-
-
-def of(name: str, places: tuple[int, ...] | None = None) -> list[Particle]:
-    """All roots the dictionary gives a name (the observer's lookup, kept here for the application modules; the
-    machine's own modules use with_kind)."""
-    from physics.observer import dictionary
-    return with_kind(dictionary.kind_of_name(name), places)
 
 
 # -- B - L: a Cartan charge once a ring place k0 is set aside (run 2320) ----------------------------------------------

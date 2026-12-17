@@ -341,6 +341,7 @@ def test_focus_and_less_motion_in_every_stylesheet() -> None:
 CANVAS_PAGES = ("hypercube/index.html", "visuals/index.html", "proofs.html")
 _CANVAS_HASH = ("(function(){return Array.from(document.querySelectorAll('canvas')).map(function(c){"
                 "try{return c.toDataURL().length+':'+c.toDataURL().slice(-200);}catch(e){return 'x';}}).join('|');})()")
+CANVAS_PAGES += ("status/iaea.html",)   # the status nuclear chart turned, with its decays (18 Dec)
 
 
 def test_every_canvas_stands_still_for_a_reader_who_asks_for_less_motion() -> None:

@@ -804,6 +804,37 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("observer.matter.thermo.boltzmann.jaynes_2p_candidates",),
         ),
         Setting(
+            name="law_alpha_tunnelling",
+            value="t = ln2 / ((v/2R) exp(-2G)), G = sqrt(2 mu Q)/(hbar c) b [arccos sqrt(R/b) - sqrt((R/b)(1 - R/b))], "
+                  "b = 2 Z_d alpha hbar c / Q, v = c sqrt(2Q/mu), R = R(A_d) + R(4)",
+            meaning="Gamow's tunnelling (Gamow 1928; Gurney and Condon 1928): an alpha of the package's Q_alpha knocks on "
+                    "the Coulomb barrier at v/2R and gets through with exp(-2G); the radii from the IAEA's charge radii "
+                    "(end_of_table.nuclear_radius), no number added (18 Dec)",
+            kind="borrowed",
+            to_find="the alpha's escape from the package's own nucleus: its barrier and how often it knocks, from the raster",
+            used_by=("observer.nuclei.decays.alpha_half_life",),
+        ),
+        Setting(
+            name="law_beta_fermi_integral",
+            value="t = ft / f, f = int_1^W0 F(Z', W) p W (W0 - W)^2 dW, F = 2 pi eta/(1 - exp(-2 pi eta)), "
+                  "eta = +-alpha Z' W/p; capture f_K = 2 pi (alpha Z)^3 q^2",
+            meaning="Sargent's rule through Fermi's integral (Fermi 1934; Sargent 1933; capture from the K shell, "
+                    "Konopinski 1966): the package's Q sets the phase space f, a typical ft turns it into a half-life (18 Dec)",
+            kind="borrowed",
+            to_find="the weak step's strength on the package (the nuclear matrix element behind ft) and the electron's "
+                    "phase space from the walk",
+            used_by=("observer.nuclei.decays.beta_minus_half_life", "observer.nuclei.decays.capture_half_life"),
+        ),
+        Setting(
+            name="beta_log_ft",
+            value=5.7,
+            meaning="the typical log ft of allowed beta transitions (Singh, Rodriguez, Wong and Tuli 1998, Nucl. Data "
+                    "Sheets 84, 487): log10 (ft / s) = 5.7 +- 1.1, one published number for every beta emitter (18 Dec)",
+            kind="borrowed",
+            to_find="each transition's ft from the package's nuclei (its spins, parities and overlaps)",
+            used_by=("observer.nuclei.decays.beta_minus_half_life", "observer.nuclei.decays.capture_half_life"),
+        ),
+        Setting(
             name="helium4_binding",
             value=_iaea_table(2, 2),
             meaning="Measured binding of helium-4 in MeV: the unit of observer.nuclei.chart's cluster chart (a borrowed formula). Moved from a module constant by shake 2 (13 Dec)",

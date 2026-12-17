@@ -161,3 +161,98 @@ def test_pdg_and_open_problems_match_registry() -> None:
     assert missing_tbody.count("<tr>") == len(pdg["missing"])
     assert no_val_tbody.count("<tr>") == len(pdg["no_pdg_value"])
     assert "https://github.com/modemuser/physics/blob/main/src/python/physics/tests/" in pdg_html
+
+
+# ---------------------------------------------------------------- the nuclear chart turned, with its decays (18 Dec)
+
+def _iaea_page() -> tuple[Any, dict[str, Any], str]:
+    bs: Any = _load_status_builder()
+    data: dict[str, Any] = bs.build_iaea_data()
+    return bs, data, bs.render_iaea_html(data)
+
+
+def test_iaea_chart_is_turned_by_default() -> None:
+    """The status chart opens on the chart turned by 45 degrees: deuterons A/2 across, N - Z up; a toggle to the
+    standard N-Z view stays. The axes' labels are site words."""
+    import re
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from site_words import sw
+    _bs, data, page = _iaea_page()
+    assert data["axes"]["default"] == "turned"
+    for key in ("st.iaea_axis_deuterons", "st.iaea_axis_lone", "st.iaea_axis_n", "st.iaea_axis_z", "st.iaea_view_turned",
+                "st.iaea_view_standard"):
+        assert sw(key) in page, key
+        assert sw(key) in json_dumps(data["axes"]), key
+    assert re.search(r"view:\s*AXES\.default", page)
+
+
+def json_dumps(x: Any) -> str:
+    import json
+    return json.dumps(x, ensure_ascii=False)
+
+
+def test_iaea_decays_come_from_the_package_beside_the_iaea() -> None:
+    """Every nucleus on the chart carries the package's mode, its Q-values of beta-minus, capture and alpha and its
+    half-life (physics.observer.nuclei.decays), beside the IAEA's mode, Q and half-life (physics.data.iaea)."""
+    import math
+    from physics.observer.nuclei import decays as D
+    _bs, data, _page = _iaea_page()
+    cols = data["decay_cols"]
+    assert len(data["decays"]) == len(data["points"])
+    for p, row in zip(data["points"], data["decays"]):
+        z, n = int(p[0]), int(p[1])
+        r = dict(zip(cols, row))
+        assert r["mode"] == D.predicted_mode(z, n), (z, n)
+        q = D.q_values(z, n)
+        for m in ("B-", "EC", "A"):
+            assert (r["q_" + m] is None and math.isnan(q[m])) or abs(r["q_" + m] - round(q[m], 3)) < 1e-9, (z, n, m)
+        assert r["obs_mode"] == D.observed_mode(z, n)
+        t = D.half_life(z, n)
+        assert (r["t_pred"] is None and not math.isfinite(t)) or abs(r["t_pred"] - float(f"{t:.4g}")) <= 1e-9 * abs(t)
+        hl = NM.half_lives().get((z, n))
+        assert (r["t_obs"] is None and hl is None) or abs(r["t_obs"] - float(f"{hl[0]:.4g}")) <= 1e-9 * hl[0]
+        for m, table in (("B-", NM.beta_energies()), ("EC", NM.capture_energies()), ("A", NM.alpha_energies())):
+            v = table.get((z, n))
+            assert (r["qo_" + m] is None and v is None) or abs(r["qo_" + m] - round(v[0], 3)) < 1e-9
+
+
+def test_iaea_page_prints_the_mode_count() -> None:
+    """The page prints, and the data carries, how many measured nuclei the package sends the measured way, and the
+    beta direction's count (whatever the package gives; the old scene claimed 1838 of 1863 for beta)."""
+    from physics.observer.nuclei import decays as D
+    _bs, data, page = _iaea_page()
+    c = D.mode_counts()
+    assert data["mode_match"] == {k: c[k] for k in ("matched", "compared", "beta_matched", "beta_compared")}
+    assert f"{c['matched']} of {c['compared']}" in page
+    assert f"{c['beta_matched']} of {c['beta_compared']}" in page
+    print(f"  modes {c['matched']}/{c['compared']}, beta {c['beta_matched']}/{c['beta_compared']}")
+
+
+def test_iaea_half_lives_name_their_borrowed_laws() -> None:
+    """Half-lives are shown as the package's Q through borrowed textbook laws, and the caption names each law and the
+    count of borrowed numbers; no fitted half-life line (the old scene's three numbers) is on the page."""
+    from physics import config
+    from physics.observer.nuclei import decays as D
+    _bs, data, page = _iaea_page()
+    assert data["half_life_laws"] == [config.setting(s).meaning for s in D.HALF_LIFE_SETTINGS]
+    assert f"{len(D.borrowed_numbers())} borrowed number" in page
+    for s in D.HALF_LIFE_SETTINGS:
+        assert config.setting(s).meaning.split(":")[0] in page, s
+    assert "hl_a" not in page and "fit (three numbers)" not in page
+    for kind in ("alpha", "beta"):
+        s = data["half_life_scores"][kind]
+        assert s == {k: (round(v, 3) if isinstance(v, float) else v) for k, v in D.half_life_scores()[kind].items()}
+
+
+def test_iaea_script_types_no_numbers() -> None:
+    """Every number the chart shows comes from the data: the page's own script, with the data it is handed taken out,
+    holds no number but small layout integers (0 to 9) and halves."""
+    import re
+    _bs, _data, page = _iaea_page()
+    script = page.split("<script>\n(function () {", 1)[1].split("</script>", 1)[0]
+    script = re.sub(r"var (PTS|DEC|AXES|VIEW|WORDS) = .*?;\n", "", script)
+    script = re.sub(r"'[^'\n]*'|\"[^\"\n]*\"", "''", script)
+    nums = re.findall(r"(?<![\w.$])(\d+(?:\.\d+)?)(?![\w])", script)
+    bad = sorted({x for x in nums if not (x.isdigit() and int(x) < 10) and x != "0.5"})
+    assert bad == [], bad

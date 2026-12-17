@@ -9,6 +9,10 @@ The binding of every nuclide's ground state (`registry/data/iaea_ground_states.c
     bindings()        {(Z, N): (binding, its uncertainty)} in MeV for every measured nuclide of two nucleons or more.
     ground_spins()    {(Z, N): (J-pi text, J, parity, firm)} of every ground state the file gives a J-pi for.
     alpha_energies()  {(Z, N): (Q_alpha, its uncertainty)} in MeV, the file's qa column, every nuclide it gives one for.
+    beta_energies()   {(Z, N): (Q_beta-, its uncertainty)} in MeV, the file's qbm column.
+    capture_energies() {(Z, N): (Q_EC, its uncertainty)} in MeV, the file's qec column (capture and beta-plus).
+    half_lives()      {(Z, N): (half-life in s, first decay mode, its branch)} of every ground state not stable.
+    symbols()         {Z: the element's symbol}.
     element_z(symbol) Z of the element with that symbol in the file ('Po' -> its Z).
     charge_radii()    {(Z, N): (rms charge radius, its uncertainty)} in fm, the file's radius column.
     observed()        {(Z, N): (first decay mode, year of discovery)} for every nuclide the file gives a discovery
@@ -132,6 +136,50 @@ def alpha_energies() -> Mapping[tuple[int, int], tuple[float, float]]:
     """{(Z, N): (Q_alpha, its uncertainty)} in MeV: the file's qa and unc_qa (keV), every nuclide with a qa."""
     return freeze({(Z, N): (float(r['qa']) / 1000, float(r['unc_qa'] or 'nan') / 1000)
                    for Z, N, r in _nuclides() if r['qa'].strip()})
+
+
+@lru_cache(maxsize=1)
+def beta_energies() -> Mapping[tuple[int, int], tuple[float, float]]:
+    """{(Z, N): (Q_beta-, its uncertainty)} in MeV: the file's qbm and unc_qb (keV), every nuclide with a qbm."""
+    return freeze({(Z, N): (float(r['qbm']) / 1000, float(r['unc_qb'] or 'nan') / 1000)
+                   for Z, N, r in _nuclides() if r['qbm'].strip()})
+
+
+@lru_cache(maxsize=1)
+def capture_energies() -> Mapping[tuple[int, int], tuple[float, float]]:
+    """{(Z, N): (Q_EC, its uncertainty)} in MeV: the file's qec and unc_qec (keV), every nuclide with a qec (electron
+    capture and beta-plus share it: beta-plus is open above 2 m_e)."""
+    return freeze({(Z, N): (float(r['qec']) / 1000, float(r['unc_qec'] or 'nan') / 1000)
+                   for Z, N, r in _nuclides() if r['qec'].strip()})
+
+
+@lru_cache(maxsize=1)
+def half_lives() -> Mapping[tuple[int, int], tuple[float, str, float]]:
+    """{(Z, N): (half-life in s, first decay mode, its branch as a share)} of every ground state the file gives a
+    half-life in seconds (column half_life_sec; a stable one is left out). A branch the file leaves blank, or gives as
+    a bound, is read as one."""
+    out = {}
+    for Z, N, r in _nuclides():
+        t = r['half_life_sec'].strip()
+        if not t or r['half_life'].strip().upper() == 'STABLE':
+            continue
+        try:
+            sec = float(t)
+            share = float(r['decay_1_%']) / 100
+        except ValueError:
+            share = 1.0
+            try:
+                sec = float(t)
+            except ValueError:
+                continue
+        out[(Z, N)] = (sec, r['decay_1'].strip(), share if 0 < share <= 1 else 1.0)
+    return freeze(out)
+
+
+@lru_cache(maxsize=1)
+def symbols() -> Mapping[int, str]:
+    """{Z: the element's symbol} as the file writes it."""
+    return freeze({Z: r['symbol'].strip() for Z, _N, r in _nuclides() if r['symbol'].strip()})
 
 
 def element_z(symbol: str) -> int:

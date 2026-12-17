@@ -36,6 +36,7 @@ from physics.data import nist as AM  # noqa: E402
 from physics.observer.atoms.field import hartree_fock as HF  # noqa: E402
 from physics.modem.projection import lens  # noqa: E402
 from physics.observer.nuclei import chart as NC  # noqa: E402
+from physics.observer.nuclei import decays as ND  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
@@ -215,7 +216,9 @@ def build_iaea_data() -> dict:
     rms_mev = math.sqrt(sum(d * d for d in abs_diffs) / len(abs_diffs)) if abs_diffs else 0.0
     within_1pct = sum(1 for r in rel_errs if r <= 0.01)
 
+    decay_block = build_iaea_decays(points)
     return {
+        **decay_block,
         "chart": "iaea",
         "title": sw("st.iaea_title"),
         "measured_count": len(gs),
@@ -231,6 +234,66 @@ def build_iaea_data() -> dict:
         "bins": bins_out,
         "notable": notable,
         "points": points,
+    }
+
+
+DECAY_COLS = ("mode", "q_B-", "q_EC", "q_A", "t_B-", "t_EC", "t_A", "t_pred", "obs_mode", "qo_B-", "qo_EC", "qo_A",
+              "t_obs")
+
+
+def _num(x: float, digits: int = 3) -> float | None:
+    return round(x, digits) if math.isfinite(x) else None
+
+
+def _sig(x: float) -> float | None:
+    return float(f"{x:.4g}") if math.isfinite(x) and x > 0 else None
+
+
+def build_iaea_decays(points: list[list[float]]) -> dict:
+    """The decays of every nucleus on the chart (18 Dec): the package's mode, Q-values and half-lives
+    (physics.observer.nuclei.decays) beside the IAEA's mode, Q-values and half-life (physics.data.iaea); the axes of
+    the chart turned by 45 degrees, its words, and the counts against the IAEA."""
+    qo = {"B-": NM.beta_energies(), "EC": NM.capture_energies(), "A": NM.alpha_energies()}
+    hl = NM.half_lives()
+    rows = []
+    for p in points:
+        z, n = int(p[0]), int(p[1])
+        q = ND.q_values(z, n)
+        t = ND.partial_half_lives(z, n)
+        obs = qo["B-"].get((z, n)), qo["EC"].get((z, n)), qo["A"].get((z, n))
+        rows.append([ND.predicted_mode(z, n), _num(q["B-"]), _num(q["EC"]), _num(q["A"]),
+                     _sig(t["B-"]), _sig(t["EC"]), _sig(t["A"]), _sig(ND.half_life(z, n)), ND.observed_mode(z, n),
+                     *[None if v is None else _num(v[0]) for v in obs],
+                     _sig(hl[(z, n)][0]) if (z, n) in hl else None])
+    on_chart = {(int(p[0]), int(p[1])) for p in points}
+    beyond = {f"{z}:{n}": mode for p in points for z, n, mode in ND.path(int(p[0]), int(p[1]))
+              if (z, n) not in on_chart}
+    c = ND.mode_counts()
+    scores = {k: {kk: (round(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items()}
+              for k, v in ND.half_life_scores().items()}
+    words = {k: sw("st.iaea_" + k) for k in (
+        "view_turned", "view_standard", "colour_residual", "colour_package", "colour_iaea", "colour_miss", "zoom",
+        "step_back", "step_on", "mode_stable", "mode_beta", "mode_capture", "mode_alpha", "mode_none", "package",
+        "measured", "half_life", "mode_word", "path_package", "path_iaea", "find")}
+    return {
+        "axes": {
+            "default": "turned",
+            "turned": {"x": sw("st.iaea_axis_deuterons"), "y": sw("st.iaea_axis_lone"), "label": sw("st.iaea_view_turned")},
+            "standard": {"x": sw("st.iaea_axis_n"), "y": sw("st.iaea_axis_z"), "label": sw("st.iaea_view_standard")},
+            "steps": {m: list(d) for m, d in ND.STEPS.items()},
+            "closures": [c_ for c_ in config.get("chart_closures") if 0 < c_ <= max(max(p[0], p[1]) for p in points)],
+            "chosen": [92, 146],
+            "beyond": beyond,      # the package's paths pass these nuclei, which have no measured binding: their modes
+        },
+        "symbols": {str(z): sym for z, sym in NM.symbols().items()},
+        "words": words,
+        "decay_cols": list(DECAY_COLS),
+        "decays": rows,
+        "mode_match": {k: c[k] for k in ("matched", "compared", "beta_matched", "beta_compared")},
+        "mode_by_kind": c["by_mode"],
+        "half_life_laws": [config.setting(name).meaning for name in ND.HALF_LIFE_SETTINGS],
+        "half_life_borrowed_numbers": ND.borrowed_numbers(),
+        "half_life_scores": scores,
     }
 
 
@@ -792,6 +855,83 @@ def _iaea_prices_note(iaea: dict) -> tuple[str, str]:
     return full_note, short_note
 
 
+IAEA_CHART_VIEW = {     # the chart's layout: pixels, shares of a scale, and the site's colour variables (no physics)
+    "pad": {"L": 52, "R": 14, "T": 12, "B": 44}, "padSmall": {"L": 46, "R": 8, "T": 10, "B": 40}, "small": 600,
+    "aspect": 0.56, "aspectSmall": 0.95, "minH": 300, "maxH": 560,
+    "font": "12px", "fontAxis": "600 13px", "fontFamily": "--font-ui", "fontPx": 14,
+    "titleInset": 4, "tick": 4, "tickPx": 64, "labelGap": 3, "niceSteps": [1, 2, 5, 10, 20, 25, 50, 100],
+    "residualEnd": 6.0, "decadesEnd": 4.0, "alphaFloor": 0.18, "modeAlpha": 0.85, "closureAlpha": 0.2, "cellGap": 0.15,
+    "zoomSpan": {"turned": [22, 26], "standard": [26, 22]}, "maxPath": 60, "pick": 2.5,
+    "arrow": 7, "headAngle": 0.45, "line": 1.6, "lineBold": 3, "dash": [5, 4], "ring": 6,
+    "fallback": "#888",
+    "colours": {"B-": "--sb-neg-full", "EC": "--sb-pos-full", "A": "--warn", "stable": "--fg", "other": "--muted",
+                "none": "--line", "pos": "--sb-pos-full", "neg": "--sb-neg-full", "path": "--acc", "obsPath": "--fg",
+                "frame": "--line", "text": "--fg", "muted": "--muted"},
+}
+_IAEA_CHART_CSS = """<style>
+.nuc-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0.4rem 0 0.6rem}
+.nuc-seg{display:inline-flex;flex-wrap:wrap;gap:4px}
+.nuc-bar button,.nuc-chip{font:13px var(--font-ui);padding:3px 9px;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}
+.nuc-bar button[aria-pressed="true"],.nuc-chip.cur{border-color:var(--acc);color:var(--acc);font-weight:600}
+.nuc-bar input{font:13px var(--font-ui);padding:3px 8px;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:11em}
+#iaeaCanvas{width:100%;cursor:crosshair;touch-action:manipulation}
+.nuc-inspector{margin-top:0.6rem;font:14px/1.5 var(--font-ui)}
+.nuc-name{margin:0.2rem 0 0.4rem;font-size:1.15rem}
+.nuc-sub{color:var(--muted);font-size:0.85rem;font-weight:400}
+.nuc-table{max-width:28rem}
+.nuc-path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0.4rem 0}
+.nuc-arrow,.nuc-end{color:var(--muted);font-size:13px}
+</style>"""
+
+
+def render_iaea_chart(iaea: dict) -> str:
+    """The chart turned by 45 degrees with its decays (18 Dec): every number from the data handed to the script."""
+    laws = [config.setting(n) for n in ND.HALF_LIFE_SETTINGS]
+    alpha_law, beta_law = laws[0].meaning.split(":")[0], laws[1].meaning.split(":")[0]
+    mm = iaea["mode_match"]
+    hs = iaea["half_life_scores"]
+    score_rows = "".join(
+        f"<tr><td>{sw_html('st.iaea_mode_alpha' if k == 'alpha' else 'st.iaea_mode_beta')}"
+        f"{'' if k == 'alpha' else ', ' + sw_html('st.iaea_mode_capture')}</td>"
+        f"<td class='num'>{v['n']}</td><td class='num'>{v['within_1']} ({v['within_1'] / v['n']:.0%})</td>"
+        f"<td class='num'>{v['within_2']} ({v['within_2'] / v['n']:.0%})</td>"
+        f"<td class='num'>{v['median_decades']:.1f}</td><td class='num'>{v['spearman']:.2f}</td>"
+        f"<td class='num'>{v['no_prediction']}</td></tr>"
+        for k, v in hs.items())
+    axes = {**iaea["axes"], "symbols": iaea["symbols"], "cols": iaea["decay_cols"]}
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "status_iaea_chart.js"), encoding="utf-8").read()
+    dump = lambda x: json.dumps(x, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    for k, v in (("__PTS__", iaea["points"]), ("__DEC__", iaea["decays"]), ("__AXES__", axes),
+                 ("__VIEW__", IAEA_CHART_VIEW), ("__WORDS__", iaea["words"]), ("__TIP__", sw("st.iaea_tip"))):
+        js = js.replace(k, dump(v))
+    return f"""{_IAEA_CHART_CSS}
+<section class="chart-box" id="nuclear-chart">
+  <h2><span class="num">3</span> {sw_html('st.iaea_chart')}</h2>
+  <p>{sw_html('st.iaea_caption_axes')} {sw_html('st.iaea_caption_steps')} {sw_html('st.iaea_caption_mirror')}
+     {sw_html('st.iaea_caption_click')}</p>
+  <div class="nuc-bar">
+    <div class="nuc-seg" id="nucView" role="group" aria-label="{sw_html('st.iaea_view_turned')} / {sw_html('st.iaea_view_standard')}"></div>
+    <div class="nuc-seg" id="nucColour" role="group" aria-label="{sw_html('st.iaea_colour_residual')}"></div>
+    <div class="nuc-seg"><button type="button" id="nucZoom" aria-pressed="false"></button>
+      <button type="button" id="nucBack"></button><button type="button" id="nucOn"></button></div>
+    <input id="nucFind" type="search">
+  </div>
+  <canvas id="iaeaCanvas" width="900" height="470" aria-label="{sw_html('st.iaea_chart_aria')}"></canvas>
+  <div class="tooltip" id="iaeaTip">{sw_html('st.iaea_tip')}</div>
+  <div class="nuc-inspector" id="nucInspector" aria-live="polite"></div>
+  <p>{sw_html('st.iaea_modes_line', **mm)} {sw_html('st.iaea_beta_line', **mm)}</p>
+  <p>{html.escape(sw('st.iaea_half_life_alpha', alpha_law=alpha_law), quote=False)}
+     {html.escape(sw('st.iaea_half_life_beta', beta_law=beta_law, ft_law=laws[2].meaning.split(":")[0], log_ft=f"{config.get('beta_log_ft'):g}", n_borrowed=len(iaea['half_life_borrowed_numbers'])), quote=False)}
+     {sw_html('st.iaea_half_life_miss')}</p>
+  <h3>{sw_html('st.iaea_half_life_table')}</h3>
+  <div class="table-scroll"><table class="data">
+    <thead><tr><th>{sw_html('st.iaea_hl_col_mode')}</th>{''.join(f"<th class='num'>{sw_html('st.iaea_hl_col_' + k)}</th>" for k in ('n', 'one', 'two', 'median', 'rho', 'closed'))}</tr></thead>
+    <tbody>{score_rows}</tbody>
+  </table></div>
+</section>
+{js}"""
+
+
 def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     bins_rows = "".join(
         f"<tr><td>{html.escape(b['label'])}</td>"
@@ -818,8 +958,6 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
             f"<td>{html.escape(str(st.get('record') or ''))}</td></tr>"
         )
     iaea_note, _ = _iaea_prices_note(iaea)
-    pts_json = json.dumps(iaea["points"], separators=(",", ":"))
-    iaea_tip = sw("st.iaea_tip")
     laws_obs = (sb_data or {}).get("laws_observations") or build_scoreboard.build_laws_and_observations_data(ROOT)
     ls = laws_obs["laws"]["summary"]
     os_ = laws_obs["observations"]["summary"]
@@ -849,11 +987,7 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
   </table></div>
 </section>
 
-<section class="chart-box">
-  <h2><span class="num">3</span> {sw_html('st.iaea_chart')}</h2>
-  <canvas id="iaeaCanvas" width="900" height="470" aria-label="{sw_html('st.iaea_chart_aria')}"></canvas>
-  <div class="tooltip" id="iaeaTip">{html.escape(iaea_tip)}</div>
-</section>
+{render_iaea_chart(iaea)}
 
 <h2><span class="num">4</span> {sw_html('st.iaea_bins')}</h2>
 <div class="table-scroll"><table class="data">
@@ -867,55 +1001,6 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
   <tbody>{notable_rows}</tbody>
 </table></div>
 
-<script>
-(function () {{
-  var pts = {pts_json};
-  var TIP_DEF = {json.dumps(iaea_tip)};
-  var cv = document.getElementById('iaeaCanvas'), tip = document.getElementById('iaeaTip');
-  var ctx = cv.getContext('2d');
-  var padL = 42, padB = 30, padT = 12, padR = 16;
-  var maxN = 180, maxZ = 120;
-  var cellW = (cv.width - padL - padR) / maxN;
-  var cellH = (cv.height - padT - padB) / maxZ;
-  function colorFor(d) {{
-    var t = Math.max(-1, Math.min(1, d / 6.0));
-    if (t < 0) {{
-      var k = -t;
-      return 'rgb(' + Math.round(235 - 190 * k) + ',' + Math.round(235 - 125 * k) + ',' + Math.round(235 - 15 * k) + ')';
-    }}
-    return 'rgb(' + Math.round(235 - 18 * t) + ',' + Math.round(235 - 140 * t) + ',' + Math.round(235 - 220 * t) + ')';
-  }}
-  var lookup = Object.create(null);
-  function draw() {{
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.strokeStyle = '#8884';
-    ctx.strokeRect(padL, padT, cv.width - padL - padR, cv.height - padT - padB);
-    pts.forEach(function (p) {{
-      var z = p[0], n = p[1], diff = p[4];
-      var x = padL + n * cellW, y = cv.height - padB - (z + 1) * cellH;
-      ctx.fillStyle = colorFor(diff);
-      ctx.fillRect(x, y, Math.max(2, cellW), Math.max(2, cellH));
-      lookup[z + ':' + n] = p;
-    }});
-    ctx.fillStyle = '#777'; ctx.font = '11px system-ui, sans-serif';
-    [0, 50, 100, 150].forEach(function (n) {{ ctx.fillText('N=' + n, padL + n * cellW, cv.height - 10); }});
-    [20, 50, 82].forEach(function (z) {{ ctx.fillText('Z=' + z, 4, cv.height - padB - z * cellH); }});
-  }}
-  draw();
-  cv.addEventListener('mousemove', function (ev) {{
-    var rect = cv.getBoundingClientRect();
-    var sx = (ev.clientX - rect.left) * (cv.width / rect.width);
-    var sy = (ev.clientY - rect.top) * (cv.height / rect.height);
-    var n = Math.floor((sx - padL) / cellW);
-    var z = Math.floor((cv.height - padB - sy) / cellH);
-    var p = lookup[z + ':' + n];
-    if (!p) {{ tip.textContent = TIP_DEF; return; }}
-    tip.textContent = 'Z=' + p[0] + ', N=' + p[1] + ' (A=' + (p[0] + p[1]) + '): IAEA ' + p[2].toFixed(3) +
-      ' MeV, package ' + p[3].toFixed(3) + ' MeV, diff ' + (p[4] >= 0 ? '+' : '') + p[4].toFixed(3) +
-      ' MeV (' + (p[5] * 100).toFixed(3) + '%)';
-  }});
-}})();
-</script>
 """
     return render_page(f"IAEA status — {SITE_TITLE}", body, subbar=status_subnav("iaea"))
 

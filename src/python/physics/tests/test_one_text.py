@@ -793,6 +793,57 @@ def test_the_article_keeps_its_cadence_6() -> None:
     _article_section_cadence(ARTICLE_BODY[5])
 
 
+# The README is the front door (Tom, 18 Dec, before the merge into main: "just as we updated ... the papers, to update
+# the README"). It may not copy the title (rule 16): its heading is the work's short name, the end of \worktitle, which
+# also names the PDFs. A text for outsiders opens with the question, not with E8 (procedure rule 10; 10 Dec). Its
+# example code runs, its links resolve, and it points to every way in that the home page offers.
+README_WAYS_IN = ("note.html", "letter.html", "article.html", "book.html", "answers.html", "questions.html",
+                  "visuals/index.html", "sheets/index.html", "method.html")
+
+
+def _readme() -> str:
+    return (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_the_readme_is_headed_by_the_short_name() -> None:
+    first = _readme().splitlines()[0]
+    assert first.startswith("# "), first
+    short = first[2:].strip()
+    assert _macro("worktitle").endswith(" " + short) and len(short.split()) >= 2, (short, _macro("worktitle"))
+
+
+def test_the_readme_opens_with_the_question() -> None:
+    body = _readme().split("\n\n")
+    prose = [b for b in body[1:] if b.strip() and not b.lstrip().startswith(("#", "*", "```", "-", "|", ">"))]
+    opening = prose[0]
+    e8 = min([i for i in (opening.find("E_8"), opening.find("E8")) if i >= 0], default=len(opening))
+    assert "?" in opening[:e8], "the README's first paragraph asks its question before it names E8: " + opening[:160]
+
+
+def test_the_readmes_python_runs() -> None:
+    import contextlib
+    import io
+    import os
+    blocks = re.findall(r"```python\n(.*?)```", _readme(), re.S)
+    assert blocks, "the README shows a first look at the package"
+    here = os.getcwd()
+    try:
+        os.chdir(ROOT / "src" / "python")
+        for b in blocks:
+            with contextlib.redirect_stdout(io.StringIO()):
+                exec(compile(b, "README.md", "exec"), {})
+    finally:
+        os.chdir(here)
+
+
+def test_the_readmes_links_resolve() -> None:
+    links = re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", _readme())
+    missing = [l for l in links if not l.startswith(("http://", "https://", "mailto:")) and not (ROOT / l).exists()]
+    assert not missing, missing
+    site = set(re.findall(r"https://physics\.misera\.org/([^)\s>#]*)", _readme()))
+    assert set(README_WAYS_IN) <= site, sorted(set(README_WAYS_IN) - site)
+
+
 def main() -> int:
     return run_module(globals())
 

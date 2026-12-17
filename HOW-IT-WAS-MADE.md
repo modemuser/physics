@@ -1,7 +1,7 @@
 # How this was made
 
 The [README](https://github.com/modemuser/physics#how-this-was-made) says it in two paragraphs. This is the longer version, for anyone who wants to know how one person, not a
-physicist, came to write papers on particles, spacetime, gravity and the quantum in five weeks, and why the result is
+physicist, came to write papers on particles, spacetime, gravity and the quantum in six weeks, and why the result is
 built the way it is.
 
 ## The spark
@@ -139,7 +139,7 @@ not tuning numbers but building it well enough that it gives them. Some of it su
 in the picture, but the mathematics kept pointing at them, and their overlap gives a share of dark matter close to the
 one we measure.
 
-Five weeks in, the picture is as simple as the one I started with. Ticks make chronons; 240 chronons make one holon,
+Six weeks in, the picture is as simple as the one I started with. Ticks make chronons; 240 chronons make one holon,
 one E8; and that is all the machine does. Everything else happens at the modem, where what is counted becomes what is
 measured, and seen through it, what comes out looks like physics. Nor could I have built any of it without the
 thousands who worked out the laws and measured the numbers. They are the puzzle pieces, and without such good coverage

@@ -795,8 +795,9 @@ def test_the_article_keeps_its_cadence_6() -> None:
 
 # The README is the front door (Tom, 18 Dec, before the merge into main: "just as we updated ... the papers, to update
 # the README"). It may not copy the title (rule 16): its heading is the work's short name, the end of \worktitle, which
-# also names the PDFs. A text for outsiders opens with the question, not with E8 (procedure rule 10; 10 Dec). Its
-# example code runs, its links resolve, and it points to every way in that the home page offers.
+# also names the PDFs. It is GitHub's front door, not physics (18 Dec: "this is GitHub. This is not physics"): what the
+# repository is, how to use it, how to contribute. Its example code runs, its links resolve, and it points to every
+# way in that the home page offers.
 README_WAYS_IN = ("note.html", "letter.html", "article.html", "book.html", "answers.html", "questions.html",
                   "visuals/index.html", "sheets/index.html", "method.html")
 
@@ -810,14 +811,6 @@ def test_the_readme_is_headed_by_the_short_name() -> None:
     assert first.startswith("# "), first
     short = first[2:].strip()
     assert _macro("worktitle").endswith(" " + short) and len(short.split()) >= 2, (short, _macro("worktitle"))
-
-
-def test_the_readme_opens_with_the_question() -> None:
-    body = _readme().split("\n\n")
-    prose = [b for b in body[1:] if b.strip() and not b.lstrip().startswith(("#", "*", "```", "-", "|", ">"))]
-    opening = prose[0]
-    e8 = min([i for i in (opening.find("E_8"), opening.find("E8")) if i >= 0], default=len(opening))
-    assert "?" in opening[:e8], "the README's first paragraph asks its question before it names E8: " + opening[:160]
 
 
 def test_the_readmes_python_runs() -> None:

@@ -41,6 +41,8 @@ from site_common import (  # noqa: E402
     site_head_scripts,
     site_nav,
     site_version,
+    mark_tests,
+    words_of_test,
     tex_text,
     theme_toggle_script,
 )
@@ -760,6 +762,13 @@ def _render_card(card: dict) -> str:
     else:
         formula_html = ""
     metric_html = f"<p class='entry-metric'>{html.escape(card['metric_text'])}</p>" if card["metric_text"] else ""
+    if "/src/python/physics/tests/" in card["proof_url"]:   # a test: a [T] mark, its name in words on hover (18 Dec)
+        mod = re.search(r"/physics/tests/([\w/]+)\.py", card["proof_url"])
+        proof_ref = "Proof " + mark_tests([{"url": card["proof_url"],
+                                           "title": words_of_test(card["proof_label"]) + (f" ({mod.group(1)})" if mod else "")}])
+    else:
+        proof_ref = (f"<a class='sc-link' href='{html.escape(card['proof_url'])}'>Proof</a> "
+                     f"<span class='entry-ref'><code>{html.escape(card['proof_label'])}</code></span>")
     return (
         f"<li class='{cls}' id='card-{html.escape(card['id'])}'>"
         f"<div class='entry-head'><span class='entry-claim'>{html.escape(card['claim'])}</span>"
@@ -768,7 +777,7 @@ def _render_card(card: dict) -> str:
         f"{formula_html}"
         f"{metric_html}"
         f"<p class='entry-links'>"
-        f"<a class='sc-link' href='{html.escape(card['proof_url'])}'>Proof</a> <span class='entry-ref'><code>{html.escape(card['proof_label'])}</code></span> · "
+        f"{proof_ref} · "
         f"<a class='sc-link' href='{html.escape(card['words_href'])}'>Words</a> <span class='entry-ref'>{html.escape(card['words_label'])}</span> · "
         f"<a class='sc-link' href='{html.escape(card['code_url'])}'>Code</a> <span class='entry-ref'><code>{html.escape(card['code_label'])}</code></span>"
         f"</p>"

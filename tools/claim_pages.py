@@ -760,6 +760,11 @@ class Pages:
         tail = f" {html.escape(t)}" if t else ""
         return f"{a} <span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span>{tail}"
 
+    @staticmethod
+    def tmarks(h):
+        """Tests named in a record's words as [T] marks (site_common.marks_for_tests), never their long names."""
+        return _SC.marks_for_tests(h, bare=True) if _SC is not None else h
+
     def linkify(self, text):
         out, pos = [], 0
         for m in LINK_ID_RE.finditer(text):
@@ -957,7 +962,7 @@ class Pages:
         title_clean = self.public_words(d["title"])
         status_meaning = HTML_STATUS_MEANING.get(st, d["status_meaning"])
         b = []
-        b.append(f"<h1><span class='id'>{html.escape(rid)}</span>{html.escape(title_clean)}</h1>")
+        b.append(f"<h1><span class='id'>{html.escape(rid)}</span>{self.tmarks(html.escape(title_clean))}</h1>")
         b.append("<dl class='facts'>")
         b.append(f"<dt>Status</dt><dd><span class='status s-{st}'>{html.escape(d['status_label'])}</span> "
                  f"{md_inline(status_meaning)}</dd>")
@@ -999,7 +1004,7 @@ class Pages:
         b.append("<h2>Statement</h2>")
         stmt_clean = self.public_words(d["statement"])
         if stmt_clean:
-            b.append(f"<p>{self.linkify(stmt_clean)}</p>")
+            b.append(f"<p>{self.tmarks(self.linkify(stmt_clean))}</p>")
         else:
             b.append("<p class='mute'>See the registry record for the original wording.</p>")
         if d.get("open"):
@@ -1007,18 +1012,15 @@ class Pages:
             open_clean = self.public_words(o["text"])
             if open_clean:
                 lab = f" <span class='mute'>({html.escape(o['class'])}: {html.escape(o['meaning'])})</span>" if o["class"] else ""
-                b.append(f"<h3>What it does not show{lab}</h3><p class='notshown'>{self.linkify(open_clean)}</p>")
+                b.append(f"<h3>What it does not show{lab}</h3><p class='notshown'>{self.tmarks(self.linkify(open_clean))}</p>")
         if d.get("target_hit"):
             th_items = []
             for k, v in d["target_hit"]:
                 v_clean = self.public_words(v)
                 if v_clean:
-                    th_items.append(f"<li><b>{k}</b>: {self.linkify(v_clean)}</li>")
+                    th_items.append(f"<li><b>{k}</b>: {self.tmarks(self.linkify(v_clean))}</li>")
             if th_items:
                 b.append("<h3>A published result reached</h3><ul class='plain'>" + "".join(th_items) + "</ul>")
-        b.append(self.lean_html(d["lean"]))
-        b.append(self.runs_html(d["runs"]))
-        b.append(self.tests_html(d["tests"]))
         b.append(self.putins_html(d["rests"]))
         if d["headlines"] or d["established"] or d["papers"]:
             b.append("<h2>Where the papers use it</h2><ul class='plain'>")
@@ -1045,6 +1047,11 @@ class Pages:
                 b.append("<h3>Seen by</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["seen_by"]) + "</ul>")
             if d["corrects"]:
                 b.append("<h3>It corrects</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrects"]) + "</ul>")
+        # the record's code and tests: the page's foot, where long names and paths may stand (the owner, 18 Dec:
+        # "the footer can have long names and lists of stuff and tests and whatnot, but just not in the prose")
+        foot = self.lean_html(d["lean"]) + self.runs_html(d["runs"]) + self.tests_html(d["tests"])
+        if foot:
+            b.append(f"<div class='page-foot'>{foot}</div>")
         b.append("<div class='cite-box'>"
                  "<b>Cite as:</b> <code>" + html.escape(d["claim_page"]) + "</code>"
                  f" · version <code>{html.escape(self.version)}</code>"
@@ -1091,7 +1098,7 @@ class Pages:
             h for h in getattr(self.reg, "headlines", []) or []
             if eid in (h.get("established") or []) and h.get("key")
         ]
-        b = [f"<h1><span class='id'>{html.escape(eid)}</span>{html.escape(name)}</h1>"]
+        b = [f"<h1><span class='id'>{html.escape(eid)}</span>{self.tmarks(html.escape(name))}</h1>"]
         b.append("<dl class='facts'>")
         b.append(f"<dt>State</dt><dd><span class='status {st_cls}'>{html.escape(st_label)}</span></dd>")
         if d.get("tier") is not None:
@@ -1111,7 +1118,7 @@ class Pages:
                 cleaned = self.public_words(str(d[field]))
                 if cleaned:
                     b.append(f"<h2>{heading}</h2>")
-                    b.append(f"<p>{self.linkify(cleaned)}</p>")
+                    b.append(f"<p>{self.tmarks(self.linkify(cleaned))}</p>")
         if isinstance(d.get("target_hit"), dict):
             th = d["target_hit"]
             items = []
@@ -1123,15 +1130,15 @@ class Pages:
             if items:
                 b.append("<h3>A published result reached</h3><ul class='plain'>")
                 for k, v in items:
-                    b.append(f"<li><b>{html.escape(k)}</b>: {self.linkify(v)}</li>")
+                    b.append(f"<li><b>{html.escape(k)}</b>: {self.tmarks(self.linkify(v))}</li>")
                 b.append("</ul>")
         recs = d.get("records") or []
         if recs:
             b.append("<h2>Linked records</h2><ul class='plain'>"
                      + "".join(f"<li>{self.rec_link(x)}</li>" for x in recs) + "</ul>")
         runs = [self.reg.run_entry(n) for n in (d.get("runs") or [])]
-        if runs:
-            b.append(self.runs_html(self._runs_data({"id": eid, "runs": runs}, count=False)))
+        if runs:   # the page's foot (see claim pages)
+            b.append("<div class='page-foot'>" + self.runs_html(self._runs_data({"id": eid, "runs": runs}, count=False)) + "</div>")
         cite_url = f"{self.pages_url}/claims/{eid}.html"
         b.append("<div class='cite-box'>"
                  "<b>Cite as:</b> <code>" + html.escape(cite_url) + "</code>"

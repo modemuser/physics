@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 import numpy as np  # noqa: E402
 
 from build_site_pages import render_shell  # noqa: E402
-from site_common import REPO_URL, nav_section_for, section_line  # noqa: E402
+from site_common import REPO_URL, nav_section_for, section_line, mark_tests  # noqa: E402
 from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 from site_words import sw, sw_html  # noqa: E402
 
@@ -372,8 +372,10 @@ def lead_table(d: dict) -> str:
     )
 
 
-def _test(rel: str, fn: str) -> str:
-    return f"<span class='fd-test'>{sw_html('fd.test')} {_code(rel, fn, True)}</span>"
+def _tests(rel: str, *fns: str) -> str:
+    """The tests of one claim as one [T] mark (site_common.mark_tests): [T], or [T 1 2] for several."""
+    tests_rel = rel.split("physics/tests/", 1)[1]
+    return mark_tests([f"{tests_rel}::{fn}" for fn in fns])
 
 
 MOMENT_TEX = r"\[ a = \tfrac{g}{2} - 1 = a_2\,\alpha + a_4\,\alpha^2 + \cdots, \qquad a_2 = %s, \qquad a_4 = %s, \ldots \;<\; 0 \]"
@@ -401,24 +403,24 @@ def lead_section(d: dict) -> str:
 <p class="fd-key">{sw_html('fd.diff_note')} {sw_html('fd.diff_note2')}</p>
 
 <ol class="fd-facts">
-<li><p><strong>{sw_html('fd.f1_head')}</strong> {sw_html('fd.f1')}</p>
+<li><p><strong>{sw_html('fd.f1_head')}</strong> {sw_html('fd.f1')} {_tests(TEST_FEYNMAN_REL, 'test_feynmans_sum_over_histories_is_the_matrix_power')}</p>
 \\[ \\sum_{{\\gamma:\\, a \\to b}} w(\\gamma) \\;=\\; \\langle b \\,|\\, \\big((1 + gC)\\,S\\big)^{{N}} \\,|\\, a\\rangle \\;=\\; \\sum_{{k \\ge 0}} g^k A_k(a \\to b;\\, N) \\]
-<p>{_test(TEST_FEYNMAN_REL, 'test_feynmans_sum_over_histories_is_the_matrix_power')}</p></li>
-<li><p><strong>{sw_html('fd.f2_head')}</strong> {sw_html('fd.f2')}</p>
+</li>
+<li><p><strong>{sw_html('fd.f2_head')}</strong> {sw_html('fd.f2')} {_tests(TEST_FEYNMAN_REL, 'test_the_electrons_histories_are_a_binomial_times_its_corners', 'test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor')}</p>
 \\[ H_k(N) = \\binom{{N}}{{k}}\\, {d['first']}^{{\\lceil k/2 \\rceil}}\\, {d['turned'][0]}^{{\\lfloor k/2 \\rfloor}}, \\qquad W_k = N\\,(k+1)\\,\\big({len(ROOTS)} + \\operatorname{{nnz}} C\\big) = {d['step']:,}\\,(k+1) \\]
-<p>{_test(TEST_FEYNMAN_REL, 'test_the_electrons_histories_are_a_binomial_times_its_corners')} {_test(TEST_FEYNMAN_REL, 'test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor')}</p></li>
-<li><p><strong>{sw_html('fd.f3_head')}</strong> {sw_html('fd.f3', r2=f'{r[2]:,.0f}', r4=f'{r[4]:,.0f}', r6=f'{r[6]:,.0f}')} {sw_html('fd.f3_odd')}</p>
+</li>
+<li><p><strong>{sw_html('fd.f3_head')}</strong> {sw_html('fd.f3', r2=f'{r[2]:,.0f}', r4=f'{r[4]:,.0f}', r6=f'{r[6]:,.0f}')} {sw_html('fd.f3_odd')} {_tests(TEST_FEYNMAN_REL, 'test_the_signs_cancel')}</p>
 \\[ \\frac{{A_2}}{{H^{{\\circ}}_2}} = \\frac{{{c.signed[2]:,}}}{{{c.returning[2]:,}}}, \\qquad \\frac{{A_4}}{{H^{{\\circ}}_4}} = \\frac{{{c.signed[4]:,}}}{{{c.returning[4]:,}}}, \\qquad \\frac{{A_6}}{{H^{{\\circ}}_6}} = \\frac{{{c.signed[6]:,}}}{{{c.returning[6]:,}}} \\]
-<p>{_test(TEST_FEYNMAN_REL, 'test_the_signs_cancel')}</p></li>
+</li>
 </ol>
 
 <h3 id="reached">{sw_html('fd.sec_reach')}</h3>
-<p>{sw_html('fd.reach', a2=f'{a2.numerator}/{a2.denominator}', n_e=d['n_e'])} {_test(TEST_ANOMALY_REL, 'test_one_loop_with_thetas_turn_is_the_same_for_every_family')} {_test(TEST_ANOMALY_REL, 'test_against_petermann_the_sign_holds')}</p>
+<p>{sw_html('fd.reach', a2=f'{a2.numerator}/{a2.denominator}', n_e=d['n_e'])} {_tests(TEST_ANOMALY_REL, 'test_one_loop_with_thetas_turn_is_the_same_for_every_family', 'test_against_petermann_the_sign_holds')}</p>
 {moment_tex}
-<p>{sw_html('fd.notreach', coef=f"{d['coef']:.4f}")} {_test(TEST_ANOMALY_REL, 'test_target_the_one_loop_coefficient_is_schwingers')} {_test(TEST_ANOMALY_REL, 'test_target_the_two_loop_coefficient_is_petermanns')}</p>
+<p>{sw_html('fd.notreach', coef=f"{d['coef']:.4f}")} {_tests(TEST_ANOMALY_REL, 'test_target_the_one_loop_coefficient_is_schwingers', 'test_target_the_two_loop_coefficient_is_petermanns')}</p>
 \\[ a_2^{{\\text{{read-out}}}} = \\frac{{{d['coef']:.4f}}}{{2\\pi}}, \\qquad a_2^{{\\text{{Schwinger}}}} = \\frac{{1}}{{2\\pi}} \\]
 <p class="fd-key">{sw_html('fd.book_ref')} <a href="{book_href('magnetic-moment')}">{sw_html('fd.book_link_moment')}</a>.</p>
-<p class="fd-key">{sw_html('fd.window', n=DAY, windows=win)} {_test(TEST_ANOMALY_REL, 'test_odd_orders_vanish_and_one_loop_does_not_depend_on_the_window')} {_test(TEST_ANOMALY_REL, 'test_two_loops')}</p>
+<p class="fd-key">{sw_html('fd.window', n=DAY, windows=win)} {_tests(TEST_ANOMALY_REL, 'test_odd_orders_vanish_and_one_loop_does_not_depend_on_the_window', 'test_two_loops')}</p>
 </section>
 """
 
@@ -544,7 +546,7 @@ def build(site_dir: str) -> str:
 <p class="fd-key">{sw_html('fd.walk_check', k_draw=K_DRAW, n_walked=f'{len(hist):,}', elapsed=f'{elapsed:.1f}')}</p>
 </section>
 
-<section id="code">
+<section id="code" class="page-foot">
 <h2>{sw_html('fd.sec_code')}</h2>
 <ul>
   <li>{sw_html('fd.code_pkg')} {_code(FEYNMAN_REL)}: {_code(FEYNMAN_REL, 'eps', True)}, {_code(FEYNMAN_REL, 'tick_signs', True)}, {_code(FEYNMAN_REL, 'corner_matrix', True)}, {_code(FEYNMAN_REL, 'standing_corners', True)}, {_code(FEYNMAN_REL, 'histories', True)}, {_code(MASSES_REL, 'standing_higgs')}.</li>

@@ -51,6 +51,197 @@ def load_work_title(root: str | None = None) -> tuple[str, str]:
 
 
 SITE_TITLE, SITE_SUBTITLE = load_work_title()
+
+
+# ---- tests cited as marks (18 Dec) ----------------------------------------------------------------------------------
+# The owner: "all the blue links ... with those long names and underscores ... really distract ... use what we use
+# everywhere, the square brackets ... a new category T for test ... Don't really want to give them other IDs than
+# their name." A test is cited as [T], styled as the record marks [L CRY-...] are: the link on the T, the test's name
+# in readable words on hover. Several tests of one claim share one bracket, [T 1 2 3]; the numbers are only places in
+# that bracket. The prose and the body of a page carry marks only; its foot (class page-foot) may keep long names
+# (the owner, 18 Dec: "the footer can have long names and lists of stuff and tests and whatnot"). Checked by
+# tools/test_test_marks.py on every built page.
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TESTS_REL = "src/python/physics/tests"
+_TEST_INDEX: dict | None = None
+
+
+def _test_index() -> dict:
+    """The package's test modules and test functions: {'mods': {rel: {fn: line}}, 'fns': {fn: [rel, ...]}}, rel the
+    module's path under physics/tests (with .py)."""
+    global _TEST_INDEX
+    if _TEST_INDEX is None:
+        mods: dict[str, dict[str, int]] = {}
+        fns: dict[str, list[str]] = {}
+        base = os.path.join(_ROOT, TESTS_REL)
+        for dp, dns, fs in os.walk(base):
+            dns.sort()
+            for f in sorted(fs):
+                if not f.endswith(".py"):
+                    continue
+                rel = os.path.relpath(os.path.join(dp, f), base).replace(os.sep, "/")
+                defs: dict[str, int] = {}
+                with open(os.path.join(dp, f), encoding="utf-8", errors="replace") as fh:
+                    for i, line in enumerate(fh, 1):
+                        m = re.match(r"(?:async\s+)?def\s+(test_\w+)\s*\(", line)
+                        if m and m.group(1) not in defs:
+                            defs[m.group(1)] = i
+                mods[rel] = defs
+                for fn in defs:
+                    fns.setdefault(fn, []).append(rel)
+        _TEST_INDEX = {"mods": mods, "fns": fns}
+    return _TEST_INDEX
+
+
+def _test_module(text: str) -> str | None:
+    """A test module named as a path or dotted ('tests/a/test_b.py', 'physics.tests.a.test_b', 'a.test_b',
+    'test_b.py'): its path under physics/tests, matched by its tail (modules moved into sides keep their tail)."""
+    t = text.strip().strip("/")
+    for pre in (TESTS_REL + "/", "src/python/", "physics/tests/", "tests/", "physics.tests.", "tests."):
+        if t.startswith(pre):
+            t = t[len(pre):]
+    if not t.endswith(".py"):
+        t = t.replace(".", "/") + ".py"
+    mods = _test_index()["mods"]
+    if t in mods:
+        return t
+    tail = [r for r in mods if r.endswith("/" + t)]
+    if len(tail) == 1:
+        return tail[0]
+    base = [r for r in mods if r.rsplit("/", 1)[-1] == t.rsplit("/", 1)[-1]]
+    return base[0] if len(base) == 1 else (tail[0] if tail else None)
+
+
+def words_of_test(name: str) -> str:
+    """A test function's name in readable words: 'test_the_signs_cancel' -> 'the signs cancel'."""
+    w = re.sub(r"^test_", "", name).replace("_", " ").strip()
+    return re.sub(r"\s+", " ", w) or name
+
+
+def cite_test(spec) -> dict:
+    """One test cited: its address on GitHub and its name in readable words. spec is a dict with url and title, or a
+    string: 'a/test_b.py::test_c', 'physics.tests.a.test_b::test_c', 'a.test_b: test_c', 'src/python/physics/
+    tests/a/test_b.py', 'tests/a/test_b.py', 'a.test_b' (a module) or 'test_c' (a function found by its name)."""
+    if isinstance(spec, dict):
+        return {"url": spec["url"], "title": spec.get("title") or words_of_test(spec.get("name", "test"))}
+    s = re.sub(r"\s+", "", str(spec))
+    mod_txt, fn = (re.split(r"::|:", s, maxsplit=1) + [""])[:2]
+    if not fn and re.fullmatch(r"test_\w+", mod_txt) and not mod_txt.endswith(".py"):
+        idx = _test_index()
+        if mod_txt in idx["fns"]:
+            mod_txt, fn = "", mod_txt
+    if not fn and "." in mod_txt and not mod_txt.endswith(".py"):
+        head, _, last = mod_txt.rpartition(".")
+        if last.startswith("test_") and re.search(r"(?:^|[./])test_\w+$", head):
+            mod_txt, fn = head, last                      # a.test_b.test_c: module a.test_b, function test_c
+    idx = _test_index()
+    rel = _test_module(mod_txt) if mod_txt else None
+    if fn and (rel is None or fn not in idx["mods"].get(rel, {})):
+        cands = idx["fns"].get(fn, [])
+        if rel is None and cands:
+            rel = cands[0]
+    short = rel[:-3] if rel else re.sub(r"^(?:src/python/)?(?:physics[./])?(?:tests[./])?", "",
+                                        mod_txt.removesuffix(".py")).replace(".", "/")
+    blob = f"{REPO_URL}/blob/main/{TESTS_REL}"
+    if rel and fn and fn in idx["mods"].get(rel, {}):
+        url = f"{blob}/{rel}#L{idx['mods'][rel][fn]}"
+    elif rel:
+        url = f"{blob}/{rel}"
+    else:
+        url = f"{REPO_URL}/tree/main/{TESTS_REL}"
+    if fn:
+        title = words_of_test(fn) + (f" ({short})" if short else "")
+    else:
+        title = sw("tm.module", mod=short) if short else sw("tm.package")
+    return {"url": url, "title": title}
+
+
+def mark_tests(refs) -> str:
+    """Tests cited as one mark: [T] for one test (the link on the T), [T 1 2 3] for several (each place a link); the
+    test's name in readable words on hover and as the link's accessible name. Empty for no tests."""
+    rs = [cite_test(r) for r in refs]
+    if not rs:
+        return ""
+
+    def a(r: dict, text: str) -> str:
+        t = html.escape(r["title"], quote=True)
+        aria = html.escape(sw("tm.aria", title=r["title"]), quote=True)
+        return f"<a href='{html.escape(r['url'], quote=True)}' title='{t}' aria-label='{aria}'>{text}</a>"
+
+    if len(rs) == 1:
+        return f"<span class='wbmk wbmk-T'>[{a(rs[0], 'T')}]</span>"
+    return "<span class='wbmk wbmk-T'>[T " + " ".join(a(r, str(k)) for k, r in enumerate(rs, 1)) + "]</span>"
+
+
+_TEST_CODE = r"(?:(?:physics\.)?(?:tests\.)?(?:[a-z0-9_]+\.)*test_\w+(?:\.py)?(?:(?:::|\.)test_\w+)?" \
+             r"|(?:(?:src/python/)?physics/)?tests/(?:[\w]+/)*test_\w+\.py(?:::test_\w+)?)"
+_TEST_CODE_RE = re.compile(rf"<code>({_TEST_CODE})</code>(?::\s*<code>(test_\w+)</code>)?")
+_TEST_LINK_RE = re.compile(r"""<a\b[^>]*\bhref=(["'])([^"']*/src/python/physics/tests(?:/[^"']*)?)\1[^>]*>(.*?)</a>""",
+                           re.S)
+_MARKER = "\x00T{}\x00"
+
+
+_TEST_BARE_RE = re.compile(
+    r"(?<![\w/.\-])((?:[a-z0-9_]+[./])*test_\w+(?:\.py)?)"
+    r"(?:(?:::|:\s*|(?<=\.py)\s+)(test_\w+))?(?![\w/])")
+
+
+def marks_for_tests(text: str, bare: bool = False) -> str:
+    """Tests named in rendered HTML (the papers' pages, a record's statement) as [T] marks: a link to a test, or a
+    test's name or path in <code> (a name broken over several <code> spans is joined first; 'module: function' is one
+    test). Neighbours separated only by commas, 'and' or spaces share one bracket; '(test X)' becomes the mark alone.
+    A shell command in <code> (python -m ...) is code to type and stays. bare: also names in plain text (a record's
+    statement, written as words)."""
+    # a name broken over code spans (pandoc splits \\texttt at each \\allowbreak): joined where it names a test only,
+    # so other long code keeps its places to break
+    text = re.sub(r"(?:<code>[^<]*</code>){2,}",
+                  lambda m: m.group(0).replace("</code><code>", "") if "test_" in m.group(0) else m.group(0), text)
+    found: list[dict] = []
+
+    def keep(ref: dict) -> str:
+        found.append(ref)
+        return _MARKER.format(len(found) - 1)
+
+    def from_link(m: re.Match) -> str:
+        url, inner = html.unescape(m.group(2)), m.group(3)
+        plain = re.sub(r"<[^>]+>", "", html.unescape(inner))
+        names = re.findall(r"test_\w+", plain)
+        mod = re.search(rf"{TESTS_REL}/([\w/]+\.py)", url)
+        fn = "" if plain.strip().endswith(".py") or not names else names[-1]
+        short = mod.group(1)[:-3] if mod else ""
+        if fn and mod and "#L" not in url and fn in _test_index()["mods"].get(mod.group(1), {}):
+            url += f"#L{_test_index()['mods'][mod.group(1)][fn]}"
+        title = (words_of_test(fn) + (f" ({short})" if short else "")) if fn else (
+            sw("tm.module", mod=short) if short else sw("tm.package"))
+        return keep({"url": url, "title": title})
+
+    text = _TEST_LINK_RE.sub(from_link, text)
+
+    def from_code(m: re.Match) -> str:
+        spec = m.group(1) + (f"::{m.group(2)}" if m.group(2) else "")
+        return keep(cite_test(spec))
+
+    text = _TEST_CODE_RE.sub(from_code, text)
+    if bare:   # names in the text itself, outside tags and code
+        parts = re.split(r"(<code\b.*?</code>|<[^>]+>)", text, flags=re.S)
+        for i in range(0, len(parts), 2):
+            parts[i] = _TEST_BARE_RE.sub(from_code, parts[i])
+        text = "".join(parts)
+    if not found:
+        return text
+    one = r"\x00T\d+\x00"
+    run_re = re.compile(rf"{one}(?:(?:\s*,\s*|\s*;\s*|\s+and\s+|\s+|,?\s*and\s+){one})*")
+
+    def bracket(m: re.Match) -> str:
+        ids = [int(k) for k in re.findall(r"\x00T(\d+)\x00", m.group(0))]
+        return mark_tests([found[k] for k in ids])
+
+    text = run_re.sub(bracket, text)
+    # '(test [T])', '(tests: [T 1 2])' and '(the test [T])': the mark alone
+    text = re.sub(r"\((?:(?:the\s+)?tests?:?\s*)?(<span class='wbmk wbmk-T'>(?:(?!</span>).)*</span>)\s*\)", r"\1", text)
+    return text
+
+
 MATHJAX_HEAD = (
     "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
     "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
@@ -122,6 +313,7 @@ SITE_CSS_BODY = """\
   --rule-mid: #71737c;
   --panel: #f7f5f0;
   --lean: #166534;
+  --test: #855d0c;
   --acc: #1e4b82;
   --link: #1e4b82;
   --warn: #9a3412;
@@ -173,6 +365,7 @@ SITE_CSS_BODY = """\
     --rule-mid: #7d818b;
     --panel: #1b1d22;
     --lean: #5fd39a;
+    --test: #e0b45e;
     --acc: #7db0f2;
     --link: #7db0f2;
     --warn: #f0946d;
@@ -219,6 +412,7 @@ SITE_CSS_BODY = """\
   --rule-mid: #7d818b;
   --panel: #1b1d22;
   --lean: #5fd39a;
+  --test: #e0b45e;
   --acc: #7db0f2;
   --link: #7db0f2;
   --warn: #f0946d;
@@ -895,7 +1089,6 @@ table.fd-table tfoot th, table.fd-table tfoot td { border-top: 1px solid var(--r
 .fd-facts { padding-left: 1.3rem; }
 table.fd-table td.nowrap { white-space: nowrap; }
 .fd-facts > li { margin-bottom: 0.6rem; }
-.fd-test { font-size: 13.5px; color: var(--muted); margin-right: 0.8rem; }
 @media (max-width: 600px) {
   svg.fdc.fdc-wide { display: none; }
   svg.fdc.fdc-narrow { display: block; }
@@ -1025,6 +1218,8 @@ mjx-container:not([display="true"]) { display: inline-block; vertical-align: mid
 .astate-open { color: var(--muted); }
 .wbmk-L { color: var(--lean); }
 .wbmk-L a { color: var(--lean); border-color: var(--lean); }
+.wbmk-T { color: var(--test); }
+.wbmk-T a { color: var(--test); border-color: var(--test); }
 .wbblank { color: var(--blank); font: 12px var(--font-ui); }
 .wbline { display: inline-block; width: 2.2em; border-bottom: 1px solid var(--blank); }
 figure.wbfig { margin: 1.4rem 0; }
@@ -1707,6 +1902,7 @@ a[href^="http"]:not([href^="https://physics.misera.org"]):not([href^="https://mo
   font-size: 0.78em;
   opacity: 0.75;
 }
+.wbmk-T a[href]::after { content: none !important; }   /* a [T] mark is the test's link: no arrow inside the bracket */
 """ % {"h": SITE_NAV_HEIGHT_PX, "h2": SITE_SUBNAV_HEIGHT_PX,
        "h_in": SITE_NAV_HEIGHT_PX - 1, "h2_in": SITE_SUBNAV_HEIGHT_PX - 1}
 

@@ -91,12 +91,21 @@ def test_the_figures_points_are_the_packages() -> None:
 def test_the_facts_link_tests_that_exist() -> None:
     p = _page()
     lead = p[p.index('id="result"'):p.index('id="rules"')]
-    links = re.findall(r"blob/main/([^#']+)#L\d+'><code>(test_\w+)</code>", html.unescape(lead))
-    assert len(links) >= 9, links
-    for rel, fn in links:
-        tree = ast.parse((ROOT / rel).read_text(encoding="utf-8"))
-        assert fn in {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}, (rel, fn)
-    names = {fn for _, fn in links}
+    # the tests are [T] marks (18 Dec): the link on the mark, the test's name in readable words on hover
+    marks = re.findall(r"<span class='wbmk wbmk-T'>(.*?)</span>", lead)
+    links = [(rel, int(line), title) for m in marks
+             for rel, line, title in re.findall(r"href='[^']*blob/main/([^#']+)#L(\d+)' title='([^']*)'", m)]
+    assert len(marks) == 6 and len(links) >= 9, (len(marks), links)
+    names = set()
+    for rel, line, title in links:
+        src = (ROOT / rel).read_text(encoding="utf-8").splitlines()
+        m = re.match(r"def (test_\w+)\(", src[line - 1])
+        assert m, (rel, line, src[line - 1])                       # the mark lands on the test's def
+        assert html.unescape(title).startswith(m.group(1)[len("test_"):].replace("_", " ")), (title, m.group(1))
+        tree = ast.parse("\n".join(src))
+        assert m.group(1) in {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}, (rel, m.group(1))
+        names.add(m.group(1))
+    assert not re.search(r"\btest_\w+", re.sub(r"<[^>]+>", " ", lead)), "a raw test name in the lead"
     assert {"test_target_the_one_loop_coefficient_is_schwingers",
             "test_target_the_two_loop_coefficient_is_petermanns"} <= names    # what is not reached, linked
 

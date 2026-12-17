@@ -419,6 +419,8 @@ jobs:
         run: tools/build_site.sh
       - name: Verify generated site data matches physics package and registry
         run: python3 tools/test_site_data.py
+      - name: Tests are cited as [T] marks, never by their long names, in the body of every page
+        run: PYTHONPATH=src/python python3 tools/test_test_marks.py
       - name: Forbidden words in what is published (site/ included)
         run: python3 tools/check_forbidden.py
       - uses: actions/upload-pages-artifact@v3

@@ -1644,6 +1644,8 @@ def _sb_words_dict() -> dict[str, str]:
         "fn": sw("sb.panel_function"),
         "inpsrc": sw("sb.panel_input_src"),
         "test": sw("sb.panel_test"),
+        "tm_module": sw("tm.module", mod="{mod}"),
+        "tm_aria": sw("tm.aria", title="{title}"),
         "booksec": sw("sb.panel_book_sec"),
         "lbl_meas": sw("sb.lbl_meas"),
         "lbl_ours": sw("sb.lbl_ours"),
@@ -2134,8 +2136,8 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
         ours_s = (_fmt_opt(e.get("ours")) + ours_u) if e.get("ours") is not None else "—"
         sig_s = f"{e['sigma']:.2f}σ" if isinstance(e.get("sigma"), (int, float)) else "—"
         rel_s = f"{e['relative'] * 100:.3g}%" if isinstance(e.get("relative"), (int, float)) else "—"
-        test_html = (
-            f"<a href='{html.escape(e['test_url'])}'><code>{html.escape(e['test'])}</code></a>"
+        test_html = (   # a [T] mark, the test's name in words on hover (18 Dec)
+            site_common.mark_tests([{"url": e["test_url"], "title": site_common.cite_test(e["test"])["title"]}])
             if e.get("test") and e.get("test_url")
             else "—"
         )
@@ -2228,6 +2230,15 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }}
 
+  // a test as a [T] mark (site_common.mark_tests): the link on the T, its name in readable words on hover
+  function testMark(spec, url) {{
+    var parts = String(spec).split("::");
+    var fn = parts.length > 1 ? parts[parts.length - 1] : "";
+    var mod = parts[0].replace(/^physics\\.tests\\./, "").replace(/\\.py$/, "").replace(/\\./g, "/");
+    var t = fn ? (fn.replace(/^test_/, "").replace(/_/g, " ") + " (" + mod + ")") : SBW.tm_module.replace("{{mod}}", mod);
+    return "<span class=\\"wbmk wbmk-T\\">[<a href=\\"" + esc(url) + "\\" title=\\"" + esc(t) + "\\" aria-label=\\"" + esc(SBW.tm_aria.replace("{{title}}", t)) + "\\">T</a>]</span>";
+  }}
+
   function fmtMeas(ent) {{
     var unit = ent.unit ? (" " + ent.unit) : "";
     if (ent.measured != null) {{
@@ -2275,7 +2286,7 @@ def render_dataset_scoreboard_panel(sb_data: dict[str, Any], ds_key: str, sectio
     var fnHtml = ent.function ? (" · " + esc(SBW.fn) + " <code>" + esc(ent.function) + "</code>") : "";
     var whereHtml = ent.where ? ("<p class='meta-line'>" + esc(SBW.inpsrc) + " <code>" + esc(ent.where) + "</code></p>") : "";
     var whyHtml = ent.why ? ("<p class='meta-line'>" + esc(ent.why) + "</p>") : "";
-    var testHtml = ent.test && ent.test_url ? ("<a href='" + esc(ent.test_url) + "'><code>" + esc(ent.test) + "</code></a>") : "—";
+    var testHtml = ent.test && ent.test_url ? testMark(ent.test, ent.test_url) : "—";
     var secHtml = ent.section ? (" · " + esc(SBW.booksec) + " <a href='" + esc(ent.section_href || ('../book.html#' + ent.section)) + "'>" + esc(ent.section) + "</a>") : "";
     panel.innerHTML =
       "<h3>" + esc(ent.entry) + " <span class='meta-line'>(" + esc(ent.group) + " · " + esc(ent.class) + ")</span></h3>" +

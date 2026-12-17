@@ -46,6 +46,9 @@ from site_common import (  # noqa: E402
     site_head_scripts,
     site_nav,
     site_version,
+    marks_for_tests,
+    mark_tests,
+    words_of_test,
     theme_toggle_script,
 )
 from site_words import sw, sw_html  # noqa: E402
@@ -1286,14 +1289,25 @@ def _find_test_line(root: str, rel_path: str, fn_name: str, cache: dict[str, dic
     return cache[rel_path].get(fn_name)
 
 
+def _marks(links: list[dict]) -> str:
+    """Tests as one [T] mark (site_common.mark_tests); links are {url, spec, name or label}."""
+    out = []
+    for tl in links:
+        spec = str(tl.get("spec") or "")
+        fn = str(tl.get("name") or tl.get("label") or spec.rsplit("::", 1)[-1])
+        mod = spec.split("::", 1)[0].removesuffix(".py") if "::" in spec else ""
+        out.append({"url": tl["url"], "title": words_of_test(fn) + (f" ({mod})" if mod else "")})
+    return mark_tests(out)
+
+
 def _test_link_html(root: str, spec: str, cache: dict[str, dict[str, int]]) -> str:
     if "::" not in spec:
-        return f"<code>{html.escape(spec)}</code>"
+        return mark_tests([spec])
     rel_path, fn_name = spec.split("::", 1)
     line = _find_test_line(root, rel_path, fn_name, cache)
     anchor = f"#L{line}" if line is not None else ""
     url = f"{REPO_URL}/blob/main/src/python/physics/tests/{rel_path}{anchor}"
-    return f"<a href='{html.escape(url)}' title='{html.escape(spec)}'><code>{html.escape(fn_name)}</code></a>"
+    return mark_tests([{"url": url, "title": f"{words_of_test(fn_name)} ({rel_path.removesuffix('.py')})"}])
 
 
 def _pdg_status_badge(status: str) -> str:
@@ -1376,12 +1390,9 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
             pdg_ids = ", ".join(html.escape(pid) for pid in (r.get("pdgid") or []))
             proof = resolve_pdg_row_proof(root, r, line_cache)
             law_link = f"<a href='{html.escape(proof['law_url'])}'><code>{html.escape(proof['law_label'])}</code></a>"
-            test_parts = [
-                f"<a href='{html.escape(tl['url'])}' title='{html.escape(tl['spec'])}'><code>{html.escape(tl['name'])}</code></a>"
-                for tl in proof["test_links"]
-            ]
+            test_parts = _marks(proof["test_links"])
             if test_parts:
-                proof_html = f"{law_link} · {' · '.join(test_parts)}"
+                proof_html = f"{law_link} {test_parts}"
             else:
                 doc_note = f" — {html.escape(proof['law_doc'])}" if proof["law_doc"] else ""
                 proof_html = f"{law_link}{doc_note}"
@@ -1414,7 +1425,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     missing_trs = "".join(
         f"<tr><td><code>{html.escape(m['pdgid'])}</code></td>"
         f"<td>{html.escape(m['name'])}</td>"
-        f"<td>{html.escape(m.get('missing_reason') or '')}</td></tr>"
+        f"<td>{marks_for_tests(html.escape(m.get('missing_reason') or ''), bare=True)}</td></tr>"
         for m in missing
     )
 
@@ -1717,12 +1728,11 @@ def render_laws_html(laws_data: dict) -> str:
             proof_parts = []
             if e["lean_url"]:
                 proof_parts.append(f"<a href='{html.escape(e['lean_url'])}'><code>{html.escape(e['lean_label'])}</code></a>")
-            for tl in e.get("tests") or []:
-                proof_parts.append(f"<a href='{html.escape(tl['url'])}'><code>{html.escape(tl['label'])}</code></a>")
-            proof_html = " · ".join(proof_parts) if proof_parts else "—"
+            proof_html = " · ".join(proof_parts) if proof_parts else ""
+            proof_html = (proof_html + " " + _marks(e.get("tests") or [])).strip() or "—"
             papers_html = html.escape(e["papers"]) if e.get("papers") else "—"
             note_html = (
-                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_summary')}</span>{html.escape(e['summary_text'])}</div>"
+                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_summary')}</span>{marks_for_tests(html.escape(e['summary_text']), bare=True)}</div>"
                 if e.get("summary_text")
                 else ""
             )
@@ -1815,11 +1825,7 @@ def render_observations_html(obs_data: dict) -> str:
                 else:
                     rec_links.append(f"<a href='../claims/{re_id}.html'><code>{re_id}</code></a>")
             rec_html = " · ".join(rec_links) if rec_links else "—"
-            test_links = [
-                f"<a href='{html.escape(tl['url'])}'><code>{html.escape(tl['label'])}</code></a>"
-                for tl in (e.get("tests") or [])
-            ]
-            test_html = " · ".join(test_links) if test_links else "—"
+            test_html = _marks(e.get("tests") or []) or "—"
             sec_html = (
                 f"<a href='{html.escape(book_href(e['section'], '../'))}'>{html.escape(e['section_short'])}</a>"
                 if e["section"]
@@ -1827,7 +1833,7 @@ def render_observations_html(obs_data: dict) -> str:
             )
             papers_html = html.escape(e["papers"]) if e.get("papers") else "—"
             note_html = (
-                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_summary')}</span>{html.escape(e['summary_text'])}</div>"
+                f"<div class='pdg-test'><span class='lbl'>{sw_html('st.lbl_summary')}</span>{marks_for_tests(html.escape(e['summary_text']), bare=True)}</div>"
                 if e.get("summary_text")
                 else ""
             )

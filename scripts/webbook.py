@@ -386,6 +386,7 @@ $body$
     t = apply_anchor_aliases(t, page)
     if page == 'method':
         t = link_method_checks(t)
+    t = site_common.marks_for_tests(t)   # tests cited as [T] marks, never by their long names (18 Dec)
     rp = os.path.join(root, 'registry', 'redirects.json')
     if os.path.isfile(rp):
         hmap = {}

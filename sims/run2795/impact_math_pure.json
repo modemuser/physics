@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "elapsed_seconds": 62.63,
+ "clean_math_pure": {
+  "prev_rev": "d8138867",
+  "head_rev": "f7168ed3",
+  "full_static_cells": 8678,
+  "incremental_cells": 2622,
+  "recomputed_cells": 2622,
+  "reused_cells": 0,
+  "baseline_recomputed": 253,
+  "full_run2785_wall_seconds": 20333.69,
+  "full_run2785_wall_minutes": 338.89,
+  "full_run2785_cpu_minutes": 1858.81,
+  "incremental_wall_seconds": 4667.51,
+  "incremental_wall_minutes": 77.79,
+  "incremental_cpu_minutes": 550.17,
+  "speedup_vs_run2785": 4.36
+ },
+ "commit_benchmark_20": {
+  "n_commits": 20,
+  "static_union_cells": 8678,
+  "pruned_cells": 2622,
+  "median_pct_pruned_non_cleanup": 0.65,
+  "mean_pct_pruned_non_cleanup": 9.08,
+  "commits": [
+   {
+    "commit": "f7168ed3",
+    "subject": "Run 2795: Methods 1-4 and 6 (read graph, mutation score, coupling metrics, DSM, ",
+    "pruned_total": 2622,
+    "invalidated_cells": 54,
+    "pct_of_pruned": 2.06,
+    "pct_of_static": 0.62
+   },
+   {
+    "commit": "6bfc8907",
+    "subject": "Every level takes the abstract up in its body: % abstract: ties beside each pass",
+    "pruned_total": 2622,
+    "invalidated_cells": 0,
+    "pct_of_pruned": 0.0,
+    "pct_of_static": 0.0
+   },
+   {
+    "commit": "4fe756ac",
+    "subject": "The tree grows from 0 and 1: the 0 the root, the 1 the first distinction with it",
+    "pruned_total": 2622,
+    "invalidated_cells": 17,
+    "pct_of_pruned": 0.65,
+    "pct_of_static": 0.2
+   },
+   {
+    "commit": "fc6630a1",
+    "subject": "Math reads nothing of physics: names to the dictionary, reach to the modem, gold",
+    "pruned_total": 2622,
+    "invalidated_cells": 2622,
+    "pct_of_pruned": 100.0,
+    "pct_of_static": 30.21
+   },
+   {
+    "commit": "719e0adf",
+    "subject": "Run 2785 landed: its record renumbered CRY-NEW-576; the eight settings added sin",
+    "pruned_total": 2622,
+    "invalidated_cells": 437,
+    "pct_of_pruned": 16.67,
+    "pct_of_static": 5.04
+   },
+   {
+    "commit": "06572add",
+    "subject": "The forbidden-word scan green before the merge into main: 198 forbidden and 77 s",
+    "pruned_total": 2622,
+    "invalidated_cells": 642,
+    "pct_of_pruned": 24.49,
+    "pct_of_static": 7.4
+   },
+   {
+    "commit": "3c8ede9d",
+    "subject": "README: the old heading back, Physics, Generated",
+    "pruned_total": 2622,
+    "invalidated_cells": 4,
+    "pct_of_pruned": 0.15,
+    "pct_of_static": 0.05
+   },
+   {
+    "commit": "e8ec5c48",
+    "subject": "README: GitHub's front door again in its old structure, updated: the package's f",
+    "pruned_total": 2622,
+    "invalidated_cells": 4,
+    "pct_of_pruned": 0.15,
+    "pct_of_static": 0.05
+   },
+   {
+    "commit": "d4c9c9ff",
+    "subject": "Run 2785: informed fuzzing of the settings ledger (tools/fuzz_ledger.py, tests, ",
+    "pruned_total": 2622,
+    "invalidated_cells": 2622,
+    "pct_of_pruned": 100.0,
+    "pct_of_static": 30.21
+   },
+   {
+    "commit": "c3e43a07",
+    "subject": "README: headed by the short name, opens with the question, its example runs, eve",
+    "pruned_total": 2622,
+    "invalidated_cells": 4,
+    "pct_of_pruned": 0.15,
+    "pct_of_static": 0.05
+   },
+   {
+    "commit": "35a7a2a1",
+    "subject": "The article's sections 3 and 4 in cadence: symbols into displayed equations, cro",
+    "pruned_total": 2622,
+    "invalidated_cells": 4,
+    "pct_of_pruned": 0.15,
+    "pct_of_static": 0.05
+   },
+   {
+    "commit": "b9ea5a92",
+    "subject": "The article's sections 1 and 2 in cadence: the same claims, strings of symbols m",
+    "pruned_total": 2622,
+    "invalidated_cells": 54,
+    "pct_of_pruned": 2.06,
+    "pct_of_static": 0.62
+   },
+   {
+    "commit": "f43e6448",
+    "subject": "The article's sections 5 and 6 in cadence: strings of symbols turned into words,",
+    "pruned_total": 2622,
+    "invalidated_cells": 4,
+    "pct_of_pruned": 0.15,
+    "pct_of_static": 0.05
+   },
+   {
+    "commit": "48e6a783",
+    "subject": "The article's cadence as six targets, one per section of its body, expected fail",
+    "pruned_total": 2622,
+    "invalidated_cells": 54,
+    "pct_of_pruned": 2.06,
+    "pct_of_static": 0.62
+   },
+   {
+    "commit": "e5108d43",
+    "subject": "Marks: the note and the letter read by the mark guards too; the families' table ",
+    "pruned_total": 2622,
+    "invalidated_cells": 0,
+    "pct_of_pruned": 0.0,
+    "pct_of_static": 0.0
+   },
+   {
+    "commit": "3f26d531",
+    "subject": "Marks by kind: a reading is marked R, a put-in P, an ansatz called an ansatz",
+    "pruned_total": 2622,
+    "invalidated_cells": 524,
+    "pct_of_pruned": 19.98,
+    "pct_of_static": 6.04
+   },
+   {
+    "commit": "5d97933c",
+    "subject": "The hedge test now reads the note and the letter too, rewritten in cadence",
+    "pruned_total": 2622,
+    "invalidated_cells": 50,
+    "pct_of_pruned": 1.91,
+    "pct_of_static": 0.58
+   },
+   {
+    "commit": "ccd610f6",
+    "subject": "test_marks: drop a definitions entry the nuclear chart's legend no longer has",
+    "pruned_total": 2622,
+    "invalidated_cells": 0,
+    "pct_of_pruned": 0.0,
+    "pct_of_static": 0.0
+   },
+   {
+    "commit": "dc2293a3",
+    "subject": "Readings stated flatly in the article and the book; a test keeps the hedges out",
+    "pruned_total": 2622,
+    "invalidated_cells": 50,
+    "pct_of_pruned": 1.91,
+    "pct_of_static": 0.58
+   },
+   {
+    "commit": "f260c392",
+    "subject": "test_procedure: the home page has no method section since the laws table took it",
+    "pruned_total": 2622,
+    "invalidated_cells": 0,
+    "pct_of_pruned": 0.0,
+    "pct_of_static": 0.0
+   }
+  ]
+ },
+ "table_comparison": {
+  "exact_matches": 3453,
+  "renamed_matches": 115,
+  "crash_fixes_from_other_marks": 1134,
+  "post_cleanup_new_tests": 87,
+  "post_run2785_pre_cleanup_new": 114,
+  "missed_by_r2785_static": 3,
+  "dynamic_pkg_scan_pre_cleanup": 2,
+  "pruned_old_only": 10,
+  "missing_from_new": [],
+  "unexpected_regressions": [],
+  "old_load_bearing_count": 68,
+  "new_load_bearing_count": 70,
+  "new_only_load_bearing": [
+   "observer_directions_continuous",
+   "place_order"
+  ],
+  "old_only_load_bearing": []
+ }
+}

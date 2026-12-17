@@ -1,8 +1,8 @@
 # Ledger Fuzzing Summary (`sims/run2785/ledger_fuzz.json`)
 
-- **Baseline modules**: 246
-- **Fuzzable settings**: 79 (167 setting-alternative pairs)
-- **Load-bearing settings**: 60
+- **Baseline modules**: 256
+- **Fuzzable settings**: 87 (176 setting-alternative pairs)
+- **Load-bearing settings**: 68
 - **Only-a-label settings**: 19 (16 slack, 3 moving numeric assertions within passing bounds at |Delta| >= 0.01)
 - **Candidate transitions (0 red, >=1 reached)**: 0 across 0 settings
 - **Noise floor**: `|Delta| >= 0.01`, `|eps| >= 0.01` (excludes `<= 0.00286` unseeded `eigsh` ULP jitter)

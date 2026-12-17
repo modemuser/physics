@@ -66,3 +66,15 @@ Observed across **246 baseline modules** (excluding `LEVEL = 2` sweeps, `test_le
 - Excluded from sweep: `LEVEL = 2` sweeps (too slow for per-setting subprocess fuzzing), `test_ledger_fuzz*`, and 3 cold-cache 180s baseline timeouts (`observer.atoms.test_nist_pins`, `observer.atoms.test_many_electron`, `observer.atoms.field.test_field`).
 - Pair epistasis tested only the top 80 overlapping `(setting, alt)` pairs using each active setting's single strongest alternative; higher-order 3-way interactions and all-pair matrices remain untested.
 - Non-fuzzable settings' assertions inside excluded `LEVEL = 2` tables are untouched here; `test_white_dwarf` timed out twice cleanly (`weak_per_day=0`, `gravity_halvings=119`).
+
+## Extension (18 Dec, coordinator): eight settings added on cloud after the run's base
+
+After the merge, eight ansätze added on cloud since the base (62388bc2) had no alternatives and no row:
+body_one_sign (not negative, never meet), body_co_moving (day sums of one sign), chronon_placement (unit),
+antibody_reading (strict), one_exchange_amplitude (contact), first_creation_reading (both), meeting_adds_place (none),
+density_to_shares (ratio); most alternatives are the rivals each setting's meaning names, `contact` and the other body
+rule are the coordinator's. Run with `tools/fuzz_ledger.py --only ...` (531.8 s), resuming the table: modules added
+since the base got a fresh baseline, older modules keep the base's baseline (a limit). All eight are load-bearing
+(red 1 to 8); first_creation_reading = both reaches one target at the price of one red test (a lead). Totals now: 87
+fuzzable settings, 68 load-bearing, 19 labels (16 slack), 0 free hits. The record CRY-NEW-569 of the run was
+renumbered CRY-NEW-576 (569 was taken on cloud meanwhile). The pre-extension table is the merged commit's.

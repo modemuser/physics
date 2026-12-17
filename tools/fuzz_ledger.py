@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Informed fuzzing of the settings ledger (run 2785, CRY-NEW-569).
+"""Informed fuzzing of the settings ledger (run 2785, CRY-NEW-576).
 
 Runs each fuzzable Setting in `src/python/physics/config.py` across its `alternatives` in fresh subprocesses
 (`PHYSICS_NO_DISK_CACHE=1`, `PHYSICS_SET=...`) over the test modules its `used_by` / name reaches, capturing

@@ -116,6 +116,13 @@ up the bill. Because modules read settings by name, a setting can be changed and
 hold and those that break are its cascade. Setting a put-in to its neutral value and watching which targets go red
 shows what it carries, and a setting that moves no output is only a label.
 
+Done for the whole ledger at once, this is mutation testing: every setting that is not given is changed in turn to
+each of its named alternatives, the tests it can reach are rerun, and the table records which tests turn red, which
+missing targets are reached and which tested numbers move. A setting whose change breaks nothing is a surviving
+mutant: either it is a label, or no test yet looks at what it does. A change that reaches a missing target without
+breaking anything would be a free hit; the first such run found none, and its worth lay elsewhere, in a map of which
+setting reaches which part of the package, kept on the site and redrawn each time the run is repeated.
+
 Measured values are fenced in from the other side. They enter only through data modules, one for each published source,
 read from the tables as published and never typed. No new bare number may enter the code: a ratchet over the package refuses one, so each number is counted
 on the structure, priced in the ledger, or read from where it was measured. A comparison with experiment then cannot be
@@ -128,8 +135,10 @@ held_by = ["src/python/physics/tests/test_config.py::test_put_ins_and_constants_
            "src/python/physics/tests/test_ansatze.py::test_every_ansatz_says_its_step_its_target_and_its_pull",
            "src/python/physics/tests/observer/test_scoreboard.py::test_each_measured_value_is_the_data_modules",
            "src/python/physics/tests/test_numbers.py::test_no_new_bare_numbers",
-           "src/python/physics/tests/test_numbers.py::test_module_code_types_no_named_count"]
-discipline = "taking a put-in out and reading its cascade is done setting by setting; no check yet runs it across the whole ledger"
+           "src/python/physics/tests/test_numbers.py::test_module_code_types_no_named_count",
+           "src/python/physics/tests/test_ledger_fuzz.py::test_every_fuzzable_setting_has_alternatives_and_each_parses",
+           "src/python/physics/tests/test_ledger_fuzz.py::test_fuzz_table_covers_every_fuzzable_setting"]
+discipline = "the whole-ledger run takes hours and is repeated as the ledger grows, not at every change"
 
 [[section]]
 number = 3

@@ -238,6 +238,7 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.body.one_sign",),
             reaches=("test_target_four_of_one_sign_are_time_like_bodies",),
             to_find="What in the machine or the modem makes chronons whose day sums share a sign travel together (a meeting rule whose bodies are exactly these), and why a chronon of day sum nought may join either",
+            alternatives=("not negative", "never meet"),
         ),
         Setting(
             name="body_co_moving",
@@ -247,6 +248,7 @@ def _make_defaults() -> dict[str, Setting]:
             used_by=("modem.body.co_moving",),
             reaches=("test_target_four_that_move_together_are_time_like",),
             to_find="Why a chronon's own frame (the turn of four) would decide which chronons travel together, and a co-moving reading that holds the named particles",
+            alternatives=("day sums of one sign",),
         ),
         Setting(
             name="light_heading",
@@ -1498,6 +1500,7 @@ def _make_defaults() -> dict[str, Setting]:
             reaches=("test_target_every_all_meeting_four_is_a_body",),
             to_find="why a chronon's link coefficient is its day sum at E12 (the modem's restricted tick lays the "
                     "bit g on link j, so a frame of thirty ticks lays f; the full tick T_j keeps G12 but stretches)",
+            alternatives=("unit",),
         ),
         Setting(
             name="antibody_reading",
@@ -1512,6 +1515,7 @@ def _make_defaults() -> dict[str, Setting]:
             reaches=("test_target_breit_wheeler_threshold",),
             to_find="why the observer reads a four running back in T forward: T is the day sum, a charge (Y = -f/6 in "
                     "the tick's frame), so energy and a charge are one number for a four; what separates them",
+            alternatives=("strict",),
         ),
         Setting(
             name="one_exchange_amplitude",
@@ -1525,6 +1529,7 @@ def _make_defaults() -> dict[str, Setting]:
             reaches=("test_target_rutherford_angular_law",),
             to_find="the exchange as a meeting: a chronon and its opposite on two links (CRY-1703, space-like, no "
                     "charge) carried between the bodies, and its weight from the tick",
+            alternatives=("contact",),
         ),
         Setting(
             name="law_poisson_coincidence",
@@ -1553,6 +1558,7 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="why a set running back in T is not made in the first creation while today's antibody is read "
                     "forward (modem.interaction's antibody_reading); a breaking of C and CP by the structure in a "
                     "four-fold coincidence (the census's products are C- and frame-symmetric)",
+            alternatives=("both",),
         ),
         Setting(
             name="meeting_adds_place",
@@ -1566,6 +1572,7 @@ def _make_defaults() -> dict[str, Setting]:
             reaches=("test_target_creation_freezes_out_as_space_grows",),
             to_find="places from meetings in the package: which outcome of a two-fold meeting (the root of E12 it sums "
                     "to, on one link or across two) is a new place of the net, and whether one or more",
+            alternatives=("none",),
         ),
         Setting(
             name="density_to_shares",
@@ -1587,6 +1594,7 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="a place's tick shares from the chronons there, counted on the stack: which ticks of a place carry "
                     "a bit when several chronons share it (one bit if any carries one, or their sum, or the mediant "
                     "of their counts, run 2500)",
+            alternatives=("ratio",),
         ),
         Setting(
             name="law_light_count_cubed",

@@ -123,7 +123,7 @@ def patch(radius: float) -> dict[str, Any]:
     from physics.math.e8 import bracket
     basis = np.array(screen.a4_basis(), dtype=np.int64)
     gram = basis @ e8.CARTAN @ basis.T
-    coeffs = np.array(bracket.lattice_vectors_up_to(radius ** 2 + 2.5, gram), dtype=np.int64)
+    coeffs = np.array(bracket.lattice_vectors_up_to(radius ** 2 + 2.5, gram), dtype=np.int64)  # number: a search margin above R squared, so no lattice vector the window shows is missed; the patch is cut by its projection below
     pts = coeffs @ basis
     xy_all = np.array([screen.project_screen(p) for p in pts], dtype=float)
     hid_all = np.array([hidden(p) for p in pts], dtype=float)
@@ -161,7 +161,7 @@ def loops() -> list[dict[str, Any]]:
     return out
 
 
-def ring_shares(n: int = 200_000, seed: int = 0) -> dict[tuple[int, int], float]:
+def ring_shares(n: int = 200_000, seed: int = 0) -> dict[tuple[int, int], float]:  # number: the sample size of a numerical average, numerics not physics
     """How often a shown holon shows k of its five chronons' ends and j of their opposites' (uniform in the window)."""
     W = window()
     rng = np.random.default_rng(seed)

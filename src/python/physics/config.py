@@ -1040,6 +1040,22 @@ def _make_defaults() -> dict[str, Setting]:
             found_by="observer.light.test_light.test_like_charges_repel_from_the_links",
         ),
         Setting(
+            name="law_the_bit_is_twice_spin",
+            value="g = 2m: the whole bit is theta^vee's weight, the cosine h = g/2 its spin m",
+            meaning="Found (run 2784): under the su(2) of the highest root (e_theta, f_theta, theta^vee) every root is the "
+                    "top or bottom of its theta-string, j = |m| (1/2 on 112 roots, 1 on +-theta, 0 on 126), and its "
+                    "weight <x, theta^vee> = 2 <x, theta>/<theta, theta> is the bit g: the whole reading is the weight 2m, "
+                    "the cosine the spin m. The 2 between them is the Cartan diagonal <theta, theta^vee> = 2, the "
+                    "reflection's 2 (s(x) = x - 2 (<x, v>/<v, v>) v), the same for every scale of the form; the package's "
+                    "norm <theta, theta> = 2 makes it equal to the raw product. The stray 2s of the laws are not this "
+                    "one: they split into five sources (modem.twos.census): this 2, d - 1 (the cube's det, G at tick^2, "
+                    "Smarr, the mass scale's square root), borrowed coefficients (Schwarzschild's), the full turn and the "
+                    "count of two (u = 2 omega - 1, ln 2)",
+            kind="found",
+            used_by=("modem.stack.bit_readings.velocity", "modem.twos.census"),
+            found_by="modem.test_twos.test_the_cosine_reading_is_spin_under_thetas_su2",
+        ),
+        Setting(
             name="law_the_thread",
             value="U(z) = exp(-z H) at theta = 0, pi/2, pi",
             meaning="One complex-time propagator U(z) = exp(-z H) on the net: Feynman-Kac count at theta = 0, Schroedinger/Wick quarter turn at theta = pi/2, carried sign at theta = pi. Found (run 2327), given the Born total (law_born_rule, found in run 2328): d/dtau |U|^2 = -2 cos(theta) <H>, so only theta = +-pi/2 keeps what the observer reads summing to the same; the machine's own lifted tick is exp(-i H) with H Hermitian (eigenvalues whole multiples of 2 pi/30), its inverse exp(+i H)",
@@ -1404,9 +1420,11 @@ def _make_defaults() -> dict[str, Setting]:
                     "at rest and the places' meetings, whose set-ups are in whole links; its cost: alpha is no longer the "
                     "share of own time, sum_t tau_t = E + (sqrt3/2)(Q - s)",
             kind="interpretation",
-            to_find="what forces the bit's unit: whole (the reflection's integer, the stack's level jump) or the reader's "
-                    "half-norm <theta, theta>/2 (the cosine, which reaches one link a step); and whether the places' laws "
-                    "(CPT, meetings, the holons at rest) hold under the cosine with their set-ups at twice the links",
+            to_find="what forces the bit's unit: whole (the reflection's integer, the stack's level jump; theta^vee's "
+                    "weight 2m) or the reader's half-norm <theta, theta>/2 (the cosine, theta's su(2) spin m, which reaches "
+                    "one link a step; the 2 between them is the Cartan diagonal, law_the_bit_is_twice_spin, run 2784); and "
+                    "whether the places' laws (CPT, meetings, the holons at rest) hold under the cosine with their set-ups "
+                    "at twice the links",
             used_by=("modem.screen.places.Places", "modem.stack.bit_readings.velocity",
                      "modem.stack.size_two.link_path", "modem.stack.size_two.line_excess"),
         ),

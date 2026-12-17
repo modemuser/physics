@@ -413,3 +413,57 @@ def over_the_constants(v) -> dict[str, Fraction]:
                 f = m[r][i]
                 m[r] = [a - f * b for a, b in zip(m[r], m[i])]
     return {n: m[i][4] for i, n in enumerate(names) if m[i][4]}
+
+
+# ---------------------------------------------------------------- the 2 of the space directions (run 2784)
+# Newton's law in d space directions, F = G m1 m2 / r^(d - 1) (the flux of a point mass spread over a sphere of
+# dimension d - 1), gives G the exponents (-1, d, -2) over (M, L, T); c and hbar do not depend on d. The 2s that ride on
+# G (the determinant of c, hbar, G, G's tick exponent, the Gram determinant, Smarr's 1/2, the square root in
+# m/m_P = sqrt(alpha_G)) are d - 1, the dimension of a horizon, at d = 3 (observer.spacetime.higher.space_dim(12)).
+
+def newton_constant(d: int) -> tuple[int, int, int, int]:
+    """G's exponents over UNITS (M, L, T, bit) in d space directions: F = G m^2 / r^(d - 1), so M^-1 L^d T^-2"""
+    force = (1, 1, -2, 0)
+    return tuple(f + (d - 1) * l - 2 * m for f, l, m in zip(force, (0, 1, 0, 0), (1, 0, 0, 0)))
+
+
+def determinant_in(d: int) -> Fraction:
+    """det of c, hbar, G over (M, L, T) with G in d space directions"""
+    rows = [list(map(Fraction, CONSTANTS["c"][:3])), list(map(Fraction, CONSTANTS["hbar"][:3])),
+            list(map(Fraction, newton_constant(d)[:3]))]
+    a = rows
+    return (a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+            + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0]))
+
+
+def tick_exponent_of_newton(d: int) -> int:
+    """G's tick exponent with c and hbar counts, in d space directions (over_tick_and_bit of newton_constant(d))"""
+    return over_tick_and_bit(newton_constant(d))[0]
+
+
+def gram_determinant_in(d: int) -> int:
+    """the Gram determinant of hbar/c and G/c^2 over the axes (L, M), G in d space directions: hbar = (1, 1),
+    G = (d - 2, -1) (c = 1)"""
+    def on_lm(v):
+        m, l, t, _ = v
+        return (l + t, m)                                   # c = 1: a second is a length
+    h, g = on_lm(CONSTANTS["hbar"]), on_lm(newton_constant(d))
+    hh, hg, gg = h[0] ** 2 + h[1] ** 2, h[0] * g[0] + h[1] * g[1], g[0] ** 2 + g[1] ** 2
+    return hh * gg - hg * hg
+
+
+def mass_power_in_alpha_G(d: int) -> int:
+    """k with G m^k / (hbar c) a pure number over the tick, so m/m_P = alpha_G^(1/k): G's tick exponent over a mass's
+    (a mass is tick^-1)"""
+    return tick_exponent_of_newton(d) // -over_tick_and_bit(QUANTITIES["mass"])[0]
+
+
+def smarr_ratio(d: int) -> Fraction:
+    """T S / (M c^2) of a hole in d space directions, by Euler's theorem on S(M): the horizon's radius from G M / c^2
+    (its length exponent d - 2), its entropy the area in Planck units (length exponent d - 1), so S ~ M^p with
+    p = (d - 1)/(d - 2) and T = dM/dS gives T S = M / p"""
+    m, l, t, _ = (a + b - 2 * c for a, b, c in zip(newton_constant(d), QUANTITIES["mass"], CONSTANTS["c"]))
+    assert (m, t) == (0, 0)                                 # G M / c^2 is a length
+    radius_power = l                                        # r_s^(d - 2) ~ M
+    area_power = d - 1                                      # S ~ A ~ r_s^(d - 1)
+    return Fraction(radius_power, area_power)

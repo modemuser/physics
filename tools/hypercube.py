@@ -19,10 +19,13 @@ physics.observer.si, physics.math.cube, physics.math.tree, physics.modem.modulat
   * "SI", as the SI draws it: (T, L, M, Theta), the kelvin a base unit. The constants span D4; the corners (+-1/2)^4,
     doubled, in two classes of triality, the axes doubled, the 24 roots at the tesseract's square faces; laws at
     cube.LAWS with k_B. Six rotation planes; its cube of switches hbar, G, k_B at cube.over_axes;
-  * "tick", from the tick (anchor #tick), a family tree, flat and 2-D, no tesseract (the owner, 17 Dec: "I have a simple
-    picture like a tree in mind"): tree.tick_and_bit_tree to the generation where the last law is whole, the tick on
-    top, the bit below, one row a generation, each node its cell tick^a bit^k with its quantities and laws, each edge
-    from its two parents with x or /; a wide row counts its unnamed nodes. The path tick, bit, area, mass is lit with
+  * "tick", from 0 and 1 (anchor #tick), a family tree, flat and 2-D, no tesseract (the owner, 17 Dec: "I have a simple
+    picture like a tree in mind"; 18 Dec: "So first 0, and then the first distinction is a 1. And with 0 and 1, we have
+    both the bit and the tick at the same time"): tree.tick_and_bit_tree to the generation where the last law is whole,
+    the 0 on top, the 1 below it with its box (what sits in the cell tick^0 bit^0), the tick and the bit together
+    below the 1, one row a generation, each node its cell read as a fraction (bit/tick, tick/bit, tick², tick·bit,
+    1/tick) with its quantities and laws, each edge from its two parents with x or /; a wide row counts its unnamed
+    nodes. The path tick, bit, area, mass is lit with
     its values in SI (si.tick_seconds, si.in_si; the proton through mass_scale, run 2778).
 The bits and SI views have an invert button: the drawing moves into the switches' own basis (c, hbar/c, G/c^2, k_B),
 the yellow figure square at the centre and ours around it, skewed by the inverse Gram matrix (invert()).
@@ -331,7 +334,7 @@ def ladder() -> list[dict]:
     generation in the tree of the tick and the bit (run 2778) and its value in SI from the package"""
     from physics.data import codata
     from physics.modem.modulation import mass_scale
-    gen = {n.cell: n.generation for n in tree.tick_and_bit_tree(4)}
+    gen = {n.cell: n.generation for n in tree.tick_and_bit_tree(TREE_DEPTH)}
     g = lambda q: gen[cube.over_tick_and_bit(q)]
     read, bare = _alpha_G()
     per_bit = float(cube.horizon_area_per_nat()) * math.log(2)
@@ -344,7 +347,7 @@ def ladder() -> list[dict]:
         "length": {"formula": "c·tick", "value": si.in_si("L"), "unit": "m",
                    "says": "one link a tick: a length is a tick as well"},
         "mass": {"formula": "m_P = √(ħc/G); m_p = m_P √α_G", "value": si.in_si("M"), "unit": "kg",
-                 "says": "a tick to the minus one, the Planck mass; the proton through gravity's coupling",
+                 "says": "1/tick, one over the tick: the Planck mass; the proton through gravity's coupling",
                  "alpha_G": read, "alpha_G_bare": bare,
                  "proton": si.in_si("M") * mass_scale.body_over_planck(read),
                  "proton_bare": si.in_si("M") * mass_scale.body_over_planck(bare),
@@ -357,19 +360,33 @@ def ladder() -> list[dict]:
     return out
 
 
-TREE_DEPTH = 4                     # the generation where the last law (Hawking's luminosity) is whole
+TREE_DEPTH = 5                     # the generation where the last law (Hawking's luminosity) is whole; 4 when the tick
+                                   # was the root, one more since the 0 and the 1 come first (18 Dec)
 ROW_SHOW_ALL = 6                   # a row of at most this many nodes shows them all; a wider one counts its unnamed
 BOX_W, GAP, ROW_GAP, PAD = 150, 14, 46, 16
-FONT = {"cell": (13, 17), "q": (11, 14), "law": (10, 12.5), "val": (10.5, 13.5)}   # size, line height
-CHAR_W = {"cell": 7.6, "q": 6.2, "law": 5.5, "val": 6.0}                       # a wide average, to wrap safely
+FONT = {"cell": (13, 17), "note": (10.5, 13.5), "q": (11, 14), "law": (10, 12.5), "val": (10.5, 13.5)}  # size, line height
+CHAR_W = {"cell": 7.6, "note": 6.0, "q": 6.2, "law": 5.5, "val": 6.0}          # a wide average, to wrap safely
 OP_SIGN = {"times": "×", "over": "÷"}
 TREE_STEPS = {(1, 0): "tick", (0, 1): "bit", (2, 0): "area", (-1, 0): "mass"}
 
 
 def cell_text(cell) -> str:
-    """tick^a bit^k as the tree writes it: tick, bit, tick², tick⁻¹ bit, and 1 for tick⁰ bit⁰"""
-    part = lambda name, x: "" if x == 0 else name if x == 1 else name + str(x).translate(SUP)
-    return " ".join(t for t in (part("tick", cell[0]), part("bit", cell[1])) if t) or "1"
+    """tick^a bit^k as math that reads (the owner, 18 Dec: "Tick over bit, bit over tick"): a product over a product,
+    tick, bit, tick², tick·bit, tick/bit, bit/tick, 1/tick, 1/(tick·bit); 1 for tick⁰ bit⁰ and 0 for the root, no cell;
+    an exponent only for a power"""
+    if cell == tree.ZERO:
+        return "0"
+    part = lambda name, x: name if x == 1 else name + str(x).translate(SUP)
+    up = "·".join(part(n, x) for n, x in zip(("tick", "bit"), cell) if x > 0)
+    down = [part(n, -x) for n, x in zip(("tick", "bit"), cell) if x < 0]
+    if not down:
+        return up or "1"
+    return f"{up or '1'}/{down[0] if len(down) == 1 else '(' + '·'.join(down) + ')'}"
+
+
+def _data_cell(cell) -> str:
+    """a cell as the page's data-cell attribute: "1,0" for the tick, "0,0" for the 1, "" for the 0"""
+    return ",".join(str(x) for x in cell)
 
 
 def _wrap(text: str, kind: str, width: float = BOX_W - 14) -> list[str]:
@@ -405,10 +422,12 @@ def _path_values(steps: dict) -> dict[tuple, tuple[list[dict], list[str]]]:
 
 
 def tree_layout(steps: list[dict]) -> dict:
-    """tree.tick_and_bit_tree to TREE_DEPTH drawn flat: the tick on top, the bit below it, then one row a generation.
-    A row of at most ROW_SHOW_ALL nodes shows them all; a wider one shows its named nodes (a quantity or a law there)
-    and counts the rest. Each node is a box with its cell, its quantities, its laws; each edge runs from a parent to
-    the node's operation (× or ÷), which sits just above it; the path tick, bit, area, mass is lit with its values."""
+    """tree.tick_and_bit_tree to TREE_DEPTH drawn flat: the 0 on top, the 1 below it, the tick and the bit together
+    below the 1, then one row a generation. A row of at most ROW_SHOW_ALL nodes shows them all; a wider one shows its
+    named nodes (a quantity or a law there) and counts the rest. Each node is a box with its cell, its quantities, its
+    laws (the 0 says it is nothing, the 1 that its box holds what follows); each edge runs from a parent to the node's
+    operation (× or ÷), which sits just above it, and a root's branches (the 1 of the 0, the tick and the bit of the 1)
+    are dashed; the path tick, bit, area, mass is lit with its values."""
     laws_at = tree.first_generation_of_laws(TREE_DEPTH)
     assert max(max(laws_at.values()), tree.first_generation_of_quantities(TREE_DEPTH)["mass"]) == TREE_DEPTH
     nodes = tree.tick_and_bit_tree(TREE_DEPTH)
@@ -416,7 +435,7 @@ def tree_layout(steps: list[dict]) -> dict:
     named = lambda n: bool(n.quantities or n.laws)
     rows: list[list] = []
     for g in range(TREE_DEPTH + 1):
-        row = sorted((n for n in nodes if n.generation == g), key=lambda n: n.cell)
+        row = sorted((n for n in nodes if n.generation == g), key=lambda n: (n.cell != tree.TICK, n.cell))
         shown = row if len(row) <= ROW_SHOW_ALL else [n for n in row if named(n)]
         rest = [n for n in row if n not in shown]
         rows.append([("node", n) for n in shown] + ([("rest", rest)] if rest else []))
@@ -425,6 +444,10 @@ def tree_layout(steps: list[dict]) -> dict:
         if kind == "rest":
             return [["q", sw("hc.unnamed", n=len(item))]]
         out = [["cell", cell_text(item.cell)]]
+        if item.cell == tree.ZERO:
+            out += [["note", x] for x in _wrap(sw("hc.zero"), "note")]
+        if item.cell == tree.ONE:
+            out += [["note", x] for x in _wrap(sw("hc.one_box"), "note")]
         if item.quantities:
             out += [["q", x] for x in _wrap(", ".join(item.quantities), "q")]
         if item.laws:
@@ -440,9 +463,6 @@ def tree_layout(steps: list[dict]) -> dict:
         boxes = [(kind, item, lines(kind, item)) for kind, item in row]
         h_row = max(10 + sum(FONT[k][1] for k, _ in ls) for _, _, ls in boxes)
         x0 = (W - widths[g]) / 2
-        if g == 1:                                      # the bit right of the tick's children, clear of the tick's lines
-            x0 = (W - widths[2]) / 2 + widths[2] + GAP
-            assert x0 + BOX_W <= W - PAD / 2
         for i, (kind, item, ls) in enumerate(boxes):
             x = x0 + i * (BOX_W + GAP)
             h = 10 + sum(FONT[k][1] for k, _ in ls)
@@ -453,6 +473,7 @@ def tree_layout(steps: list[dict]) -> dict:
             n = item
             d = {"cell": list(n.cell), "generation": n.generation,
                  "parents": None if n.parents is None else [list(n.parents[0]), list(n.parents[1]), n.parents[2]],
+                 "branch_of": None if n.branch_of is None else list(n.branch_of),
                  "quantities": list(n.quantities), "laws": list(n.laws), "text": cell_text(n.cell),
                  "x": x, "y": y, "w": BOX_W, "h": h, "lines": ls, "path": n.cell in TREE_STEPS}
             if n.cell in TREE_STEPS:
@@ -469,8 +490,9 @@ def tree_layout(steps: list[dict]) -> dict:
         for par in ([l] if l == r else [l, r]):
             assert tuple(par) in at, (n["cell"], par)
             edges.append({"from": par, "to": n["cell"], "op": op, "path": n["path"] and at[tuple(par)]["path"]})
+    branches = [{"from": n["branch_of"], "to": n["cell"]} for n in out_nodes if n["branch_of"] is not None]
     return {"depth": TREE_DEPTH, "nodes": out_nodes, "collapsed": collapsed, "edges": edges,
-            "branch": {"from": [1, 0], "to": [0, 1]}, "width": W, "height": y - ROW_GAP + PAD}
+            "branches": branches, "width": W, "height": y - ROW_GAP + PAD}
 
 
 def tree_svg(t: dict) -> str:
@@ -480,9 +502,10 @@ def tree_svg(t: dict) -> str:
     out = [f'<svg id="tree" viewBox="0 0 {t["width"]:g} {t["height"]:g}" width="{t["width"]:g}" '
            f'height="{t["height"]:g}" role="img" aria-label="{e(sw("hc.view_tick"))}">']
     op_y = lambda n: n["y"] - 20                         # the operation's pill sits just above its node
-    tk, bt = at[(1, 0)], at[(0, 1)]
-    out.append(f'<g class="branch"><line x1="{tk["x"] + BOX_W:g}" y1="{tk["y"] + tk["h"] / 2:g}" '
-               f'x2="{bt["x"] + BOX_W / 2:g}" y2="{bt["y"]:g}"/></g>')
+    for br in t["branches"]:                             # the roots' branches: the 1 of the 0, the tick and the bit of the 1
+        a, b = at[tuple(br["from"])], at[tuple(br["to"])]
+        out.append(f'<line class="branch" data-from="{_data_cell(a["cell"])}" data-to="{_data_cell(b["cell"])}" '
+                   f'x1="{a["x"] + BOX_W / 2:g}" y1="{a["y"] + a["h"]:g}" x2="{b["x"] + BOX_W / 2:g}" y2="{b["y"]:g}"/>')
     for ed in t["edges"]:
         a, b = at[tuple(ed["from"])], at[tuple(ed["to"])]
         out.append(f'<line class="edge{" path" if ed["path"] else ""}" data-from="{a["cell"][0]},{a["cell"][1]}" '
@@ -509,7 +532,7 @@ def tree_svg(t: dict) -> str:
         return out
 
     for n in t["nodes"]:
-        c = f'{n["cell"][0]},{n["cell"][1]}'
+        c = _data_cell(n["cell"])
         tip = "; ".join([n["text"]] + n["quantities"] + [LAW_DISPLAY.get(x, x) for x in n["laws"]])
         step = f' data-step="{n["step"]}"' if n.get("step") else ""
         out.append(f'<g class="node{" path" if n["path"] else ""}" data-cell="{c}" data-generation="{n["generation"]}"'
@@ -529,10 +552,12 @@ def tree_svg(t: dict) -> str:
 
 
 def tick_view(bits: dict) -> dict:
-    """from the tick, a family tree (the owner, 17 Dec: "I have a simple picture like a tree in mind"): flat and 2-D, no
-    tesseract; the ladder's values light the path tick, bit, area, mass"""
+    """from 0 and 1, a family tree (the owner, 17 Dec: "I have a simple picture like a tree in mind"; 18 Dec: "So first 0,
+    and then the first distinction is a 1"): flat and 2-D, no tesseract; the ladder's values light the path tick, bit,
+    area, mass"""
     steps = ladder()
     key = [["--ladder", "the path from the tick: the bit, the area, the mass, with their values"],
+           ["--ladder", "dashed: a branch, the 1 of the 0, the tick and the bit of the 1"],
            ["--muted", "× a product, ÷ a quotient of the two parents, just above each node"],
            ["--faint", "the rest of a wide row, counted: cells no quantity or law names"]]
     return {"frame": "tick", "axes": [], "sym": [], "dims": 0, "planes": [], "points": [], "edges": [], "caps": [],
@@ -634,8 +659,13 @@ def _ladder_html(d: dict) -> str:
     return '<ol id="ladder">' + "".join(rows) + "</ol>"
 
 
-def _cap(key: str) -> str:
-    return html.escape(sw(key), quote=False).replace("k_B", "k<sub>B</sub>")
+def _cap(key: str, **values) -> str:
+    return html.escape(sw(key, **values), quote=False).replace("k_B", "k<sub>B</sub>")
+
+
+def _roots() -> dict[str, str]:
+    """the tree's 0 and 1, as the site words write them"""
+    return {"zero": cell_text(tree.ZERO), "one": cell_text(tree.ONE)}
 
 
 def _matrix(m) -> str:
@@ -655,7 +685,12 @@ def render(d: dict) -> str:
            "%%GRAM_BITS%%": "(" + "; ".join(" ".join(str(x) for x in r) for r in g) + ")",
            "%%VIEW_BITS%%": sw_html("hc.view_bits"), "%%VIEW_SI%%": sw_html("hc.view_si"),
            "%%VIEW_TICK%%": sw_html("hc.view_tick"), "%%CAP_BITS%%": _cap("hc.cap_bits"),
-           "%%CAP_TICK%%": _cap("hc.cap_tick"), "%%LADDER%%": _ladder_html(d),
+           "%%CAP_TICK%%": _cap("hc.cap_tick", **_roots()), "%%LADDER%%": _ladder_html(d),
+           "%%H1_TICK%%": sw_html("hc.h1_tick", **_roots()).replace("&#x27;", "'"),
+           "%%TICK_ROOTS%%": _cap("hc.tick_roots", **_roots()), "%%TICK_PAIR%%": _cap("hc.tick_pair", **_roots()),
+           "%%TICK_GROWS%%": _cap("hc.tick_grows"),
+           "%%TICK_CELLS%%": _cap("hc.tick_cells", area=cell_text((2, 0)), mass=cell_text((-1, 0))),
+           "%%TICK_LAST%%": _cap("hc.tick_last", depth=d["views"]["tick"]["tree"]["depth"]),
            "%%OFF_BIT%%": ", ".join(off), "%%ORIGIN%%": html.escape(views_sheet.OKUN[(-1, -1, -1, -1)]),
            "%%SITE_WRAP%%": site_wrap_css(), "%%TREE%%": tree_svg(d["views"]["tick"]["tree"]),
            "%%INVERT%%": sw_html("hc.invert"), "%%INVERT_CAP%%": _cap("hc.invert_cap"),
@@ -664,8 +699,7 @@ def render(d: dict) -> str:
            "%%GRAM_OURS_BITS%%": _matrix(b["invert"]["gram_ours"]),
            "%%GRAM_OURS_SI%%": _matrix(d["views"]["SI"]["invert"]["gram_ours"]),
            "%%WHY_FOUR%%": _cap("hc.why_four"),
-           "%%WHY_TWO%%": re.sub(r"\^(\w)", r"<sup>\1</sup>", _cap("hc.why_two")),
-           "%%DEPTH%%": str(d["views"]["tick"]["tree"]["depth"])}
+           "%%WHY_TWO%%": re.sub(r"\^(\w)", r"<sup>\1</sup>", _cap("hc.why_two"))}
     out = TEMPLATE
     for k, v in rep.items():
         out = out.replace(k, v)
@@ -750,7 +784,7 @@ canvas { width: 100%; max-width: 100%; height: 72vh; min-height: 520px; display:
 #tree { display: block; width: 100%; min-width: 900px; height: auto; font-family: system-ui, sans-serif; }
 #tree .edge { stroke: var(--edge); stroke-width: 1; opacity: .55; }
 #tree .edge.path { stroke: var(--ladder); stroke-width: 2.2; opacity: 1; }
-#tree .branch line { stroke: var(--ladder); stroke-width: 2.2; stroke-dasharray: 5 4; }
+#tree line.branch { stroke: var(--ladder); stroke-width: 2.2; stroke-dasharray: 5 4; }
 #tree .op line { stroke: var(--edge); stroke-width: 1; opacity: .55; }
 #tree .op rect { fill: var(--bg); stroke: var(--faint); }
 #tree .op text { font-size: 10px; fill: var(--muted); }
@@ -764,6 +798,7 @@ canvas { width: 100%; max-width: 100%; height: 72vh; min-height: 520px; display:
 #tree text.cell { font-size: 13px; font-weight: 600; fill: var(--fg); }
 #tree text.q { font-size: 11px; fill: var(--fg); }
 #tree text.law { font-size: 10px; font-style: italic; fill: var(--muted); }
+#tree text.note { font-size: 10.5px; font-style: italic; fill: var(--muted); }
 #tree text.val { font-size: 10.5px; fill: var(--ladder); }
 #tree text.gen { font-size: 11px; fill: var(--muted); }
 #moves { display: block; overflow-x: auto; max-width: 100%; }
@@ -801,7 +836,7 @@ body:not(.inverted) .cap p.inv { display: none; }
 <section>
 <h1 data-view="bits" hidden>The cube of physics as a tesseract over length, duration, mass and the bit</h1>
 <h1 data-view="SI">The cube of physics as the SI draws it, over time, length, mass and temperature</h1>
-<h1 data-view="tick" hidden>From the tick: a family tree of the tick and the bit, down to the mass and every law</h1>
+<h1 data-view="tick" hidden>%%H1_TICK%%</h1>
 <div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
 <div class="tree-scroll" data-view="tick" hidden>%%TREE%%</div>
 </section>
@@ -889,12 +924,7 @@ Gram matrix is %%GRAM_SI%%; drawn in their basis, ours has its inverse, %%GRAM_O
 <div class="cap" id="hc-explain-tick" data-view="tick" hidden>
 <p class="lead">%%CAP_TICK%%.</p>
 <p>%%WHY_FOUR%% %%WHY_TWO%%</p>
-<p>The tick is generation 0. A tick either carries a bit or is empty, so the bit is the tick's first branch,
-generation 1. Every later node is a product (×) or a quotient (÷) of two earlier ones, drawn at the first generation
-that makes its cell, with the operation just above it; the box names the quantities that live there and the laws that
-are whole there. A length is the tick's own cell, c·tick, one link a tick; an area is tick × tick, where one bit of
-horizon sits; a mass is tick ÷ tick², a tick to the minus one. Hawking's luminosity is the last law to be whole, at
-generation %%DEPTH%%. The path in red, with its values from CODATA through the package (a click lights its node):</p>
+<p>%%TICK_ROOTS%% %%TICK_PAIR%% %%TICK_GROWS%% %%TICK_CELLS%% %%TICK_LAST%%</p>
 %%LADDER%%
 <p class="muted">Generated from the package (cube, tree, si, mass scale); every node is the tree's, every number
 computed from the constants.</p>
@@ -1003,8 +1033,8 @@ function setView(v) {                                          // the one switch
   document.getElementById("stage").hidden = flat;
   document.getElementById("motion").hidden = flat;
   document.getElementById("hint").hidden = flat;
-  const sc = document.querySelector(".tree-scroll"), tk = document.querySelector('#tree g.node[data-cell="1,0"] rect');
-  if (flat && sc && tk) {                                      // a narrow screen scrolls the tree: the tick in the middle
+  const sc = document.querySelector(".tree-scroll"), tk = document.querySelector('#tree g.node[data-cell="0,0"] rect');
+  if (flat && sc && tk) {                                      // a narrow screen scrolls the tree: the 1 in the middle
     const a = sc.getBoundingClientRect(), b = tk.getBoundingClientRect();
     sc.scrollLeft += (b.left + b.width / 2) - (a.left + a.width / 2);
   }

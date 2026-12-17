@@ -22,6 +22,7 @@
 #   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
 #   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.modem.screen.feynman's histories)
+#   tools/build_dependence_page.py site/dependence.html (which setting of the ledger reaches which part, from the fuzz run)
 #   tools/hypercube.py       site/hypercube/index.html (the cube of physics as a 4D tesseract)
 #   tools/build_site_pages.py site/site.css, index.html, s/<key>.html, redirects, placeholders
 #   tools/site_meta.py       last, over every page: description, Open Graph, canonical, icons, skip link, JSON-LD;
@@ -81,6 +82,7 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
     if [ "${BUILD_NO_TEX:-0}" = 1 ]; then "$PYTHON" tools/build_sheets.py --no-tex; else "$PYTHON" tools/build_sheets.py; fi
     "$PYTHON" tools/build_status.py
     "$PYTHON" tools/build_feynman_page.py
+    "$PYTHON" tools/build_dependence_page.py
     "$PYTHON" tools/hypercube.py --site "$SITE"
   fi
 fi

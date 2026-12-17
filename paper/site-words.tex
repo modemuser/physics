@@ -20,6 +20,7 @@
 \sideword{nav.by_subject}{By subject}
 \sideword{nav.machine_view}{Machine view}
 \sideword{nav.feynman}{Feynman diagrams}
+\sideword{nav.dependence}{Dependence}
 \sideword{nav.holodeck}{Holodeck}
 \sideword{nav.visuals}{Visuals}
 \sideword{nav.hypercube}{Hypercube}
@@ -478,7 +479,15 @@
 \sideword{hc.view_tick}{from the tick}
 \sideword{hc.cap_bits}{a tesseract again, over length, duration, mass and the bit: every law sits at bit zero, and what counts bits sits off it}
 \sideword{hc.slice}{bit zero, where every law sits}
-\sideword{hc.cap_tick}{from the tick, a family tree: the bit below it, then every product and quotient, generation by generation, each named where physics names it}
+\sideword{hc.h1_tick}{From {zero} and {one}: the tick and the bit born together, and their family tree down to the mass and every law}
+\sideword{hc.cap_tick}{from {zero} and {one}, a family tree: the tick and the bit together, then every product and quotient, each named where physics names it}
+\sideword{hc.zero}{nothing: the root}
+\sideword{hc.one_box}{the first distinction; its box holds:}
+\sideword{hc.tick_roots}{The root is {zero}, nothing; the first distinction is {one}, whose box holds velocity, action and every law that is a pure number in bits.}
+\sideword{hc.tick_pair}{With {zero} and {one} come the tick and the bit together, one generation later: a tick either carries a bit or is empty.}
+\sideword{hc.tick_grows}{Every later node is a product (×) or a quotient (÷) of two earlier ones, drawn at the first generation that makes its cell.}
+\sideword{hc.tick_cells}{A length is the tick's own cell, c·tick; an area is {area}, where a bit of horizon sits; a mass is {mass}.}
+\sideword{hc.tick_last}{Hawking's luminosity is the last law whole, at generation {depth}. In red, the path with its values from CODATA; a click lights its node:}
 \sideword{hc.why_four}{Why four dimensions: the bits view has four base units, length, duration, mass and the bit, so a quantity's exponents are four numbers.}
 \sideword{hc.why_two}{The tree needs only two: with c and ħ counts, every cell is tick^a bit^k.}
 \sideword{hc.unnamed}{+{n} unnamed}
@@ -609,6 +618,48 @@
 \sideword{fd.window}{Counted over N = {n} steps. At one loop the result is identical for windows of {windows} steps; at two loops it has converged.}
 \sideword{fd.book_link_moment}{The electron's magnetic moment in the book}
 \sideword{fd.sec_drawn_count}{The drawn line, counted}
+\sideword{dep.title}{How the settings reach the parts}
+\sideword{dep.lead}{Each setting of the ledger is swapped for its alternatives in turn and the tests run again; a test that turns red depends on it.}
+\sideword{dep.lead_method}{Mutation testing applied to physics: a setting that turns nothing red is a surviving mutant, a label or a gap in the tests.}
+\sideword{dep.run_line}{Run {run} of {date}: {n_settings} settings, {n_alts} alternatives tried, {n_modules} test modules.}
+\sideword{dep.rerun}{The run is repeated as the ledger grows; this page is redrawn from its table at every build. To repeat it:}
+\sideword{dep.ledger_same}{Every setting of these kinds in today's ledger is in this run.}
+\sideword{dep.ledger_new}{Today's ledger holds {n_new} settings of these kinds that this run has not tried yet: {names}.}
+\sideword{dep.sec_map}{Settings against parts}
+\sideword{dep.cap_map}{Rows: the {n_lb} settings that turn at least one test red, most first. Columns: the parts of the package, in the order of its sides.}
+\sideword{dep.cap_cell}{A cell counts the distinct tests of that part turned red by any alternative of the setting: the union over its alternatives.}
+\sideword{dep.cap_reached}{The last column counts targets, expected failures, that some alternative of the setting reaches. Hover over a cell for its alternatives.}
+\sideword{dep.col_reached}{targets}
+\sideword{dep.col_all}{all parts}
+\sideword{dep.kind_legend}{Kind of setting:}
+\sideword{dep.fig_label}{Heatmap of red tests by setting and part of the package}
+\sideword{dep.cell_title}{{setting} × {part}: {n} red tests. Alternatives tried: {alts}}
+\sideword{dep.row_title}{{setting}, {kind}, default {default}: {n} red tests in all. Alternatives tried: {alts}}
+\sideword{dep.reach_title}{{setting}: {n} targets reached by some alternative}
+\sideword{dep.alt_count}{{alt} ({n} red, {reached} reached)}
+\sideword{dep.every_part}{Settings that turn tests red in every part: {names}.}
+\sideword{dep.math_line}{Tests of the math part turned red by some setting: {n_math}. Math reads nothing of physics, so it should move for no setting.}
+\sideword{dep.moved_since}{{n_moved} of the {n_red} red tests have moved since the run, {n_moved_math} of the {n_math} in math; the columns keep the run's paths.}
+\sideword{dep.table_summary}{The same counts as a table}
+\sideword{dep.th_setting}{Setting}
+\sideword{dep.th_kind}{Kind}
+\sideword{dep.th_default}{Default}
+\sideword{dep.sec_quiet}{Settings that moved nothing}
+\sideword{dep.cap_quiet}{{n_quiet} settings turned no test red and reached no target: so far they are labels.}
+\sideword{dep.cap_slack}{Of these, {n_slack} moved no asserted number at all (slack); the others moved numbers within their bounds.}
+\sideword{dep.th_moved}{Numbers moved}
+\sideword{dep.slack}{slack}
+\sideword{dep.sec_near}{Near misses}
+\sideword{dep.cap_near}{An alternative that reaches a target but turns other tests red: the target's price, counted in red tests.}
+\sideword{dep.th_alt}{Alternative}
+\sideword{dep.th_reached}{Targets reached}
+\sideword{dep.th_red}{Tests red}
+\sideword{dep.free_none}{No alternative reached a target without turning a test red: the run found no free hit.}
+\sideword{dep.free_some}{Alternatives that reached a target with no test turned red: {n_free}.}
+\sideword{dep.sec_code}{The code}
+\sideword{dep.code_run}{The run's tool:}
+\sideword{dep.code_data}{The run's table and notes:}
+\sideword{dep.code_gen}{This page is drawn by}
 
 % ---- Holodeck ----
 \sideword{hd.grid_moved}{The scenes walk the rows and columns of the one-page table; the table itself is under Tables:}

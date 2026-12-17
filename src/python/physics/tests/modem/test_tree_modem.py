@@ -18,7 +18,8 @@ def test_the_package_forces_the_line() -> None:
     Every root's day reads E empty ticks and Q ticks with a bit, E + Q = 30, and omega = Q/30 is a pure fraction; c,
     hbar and k_B span the kernel of the projection onto the tick with index 1 (cube.kernel_index_of_the_counts); the
     walk's mass is (pi/2) flips per tick, a count per tick. The two-axis tree is the line with the bit's place
-    labelled (entropy against number), the SI's k_B; the bit lands on the line's first branch, tick/tick."""
+    labelled (entropy against number), the SI's k_B; the bit lands on the line's 1, tick^0 (the owner, 18 Dec:
+    first 0, then the 1)."""
     from physics.math.counts import DAY
     from physics.math.e8 import ROOTS
     from physics.math import tree

@@ -7,7 +7,7 @@
   const DAY = D.machine.day, M = D.machine, PT = D.machine.per_tick;
   const CLS = {}; D.classes.forEach((c) => { CLS[c.E + "," + c.Q] = c; });
   // ONE route through the page: one root, one clock. T counts the year's ticks; t = T mod 30 is the tick of the day;
-  // closing (0..1) is the day's close, when the modem curls the coil into the ring and lays it on the chart.
+  // closing (0..1) is the day's close, a short hold on the whole day before the next begins.
   // a reader who asks for less motion gets the page standing still; play starts it
   const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const st = { T: 0, t: 0, closing: -1, yaw: 0.55, run: !still };
@@ -115,104 +115,12 @@
     y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 2, cell - 1, h2 - 20);
   }
 
-  // ---------- layer 2: the modem (the coil bends into a ring on the sphere, the sphere unrolls into the chart) ----------
+  // ---------- turning a point of space for the pictures ----------
   function rot(p, yaw, pitch) {
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const X = p[0] * cy + p[2] * sy, Z = -p[0] * sy + p[2] * cy, Y = p[1] * cp - Z * sp;
     return [X, Y, Z * cp + p[1] * sp];
   }
-  function axisPoint(a, f, Rs) {
-    // a in [0, DAY]: the tick; the stage s in [0, 3] decides the shape of the coil's axis
-    const s = st.stage, th = f.theta, u = frac(f.u), ph = f.phi === null ? 2.6 * Math.sign(u) : Math.max(-2.6, Math.min(2.6, f.phi));
-    const half = DAY / 2, R0 = DAY / (2 * Math.PI);
-    if (s <= 1) return [a - half, 0, 0];
-    if (s <= 2) {
-      const b = s - 1, k = b * 2 * Math.PI / DAY, q = a - half;
-      const X = k < 1e-6 ? q : Math.sin(k * q) / k, Z = k < 1e-6 ? 0 : (Math.cos(k * q) - 1) / k + b * R0;
-      const sc = 1 + b * (Rs * Math.cos(th) / R0 - 1);
-      return [X * sc, b * Rs * u, Z * sc];
-    }
-    // unroll: latitude ring (cos th sin L, u, cos th cos L) to the chart (L, phi, 0); e = 1 - s
-    const s3 = s - 2, e = 1 - s3, Lg = 2 * Math.PI * (a - half) / DAY;
-    let X, Z;
-    if (e < 1e-4) { X = Lg; Z = 0; } else { X = Math.sin(Lg * e) / e; Z = (Math.cos(Lg * e) - 1) / e + e; }
-    const c = e * Math.cos(th) + s3, hh = e * u + s3 * ph;
-    return [Rs * c * X, Rs * hh, Rs * c * Z];
-  }
-  function drawModem() {
-    const C = COL(), [x, w, h] = fit(document.getElementById("mp-modem")), f = rootView(), Rs = 6.5;
-    st.stage = st.closing >= 0 ? 1 + 2 * Math.min(1, st.closing * 1.3) : 1;
-    const flat = Math.max(0, Math.min(1, st.stage - 2)), sc = Math.min(w / (w < 600 ? 36 : 42), h / 18), pitch = 0.32 * (1 - flat), yaw = (st.stage > 1 ? 0.35 : 0.18) * (1 - flat);
-    const P = (p) => { const r = rot(p, yaw, pitch); return [w / 2 + r[0] * sc, h * 0.5 - r[1] * sc, r[2]]; };
-    const s = st.stage, amp = 1.0 * (s <= 2 ? 1 : 1 - 0.75 * (s - 2)), steady = frac(f.steady), N = DAY * PT;
-    const re = (i) => f.r.coil.re[i];   // the carriers 2, 3, 5 together: the bit less the steady part
-    const im = (i) => f.r.coil.im[i];
-    // the sphere (fades in for the ring, out for the chart) and the chart's frame
-    const sph = s < 1 ? 0 : s < 2 ? s - 1 : 3 - s;
-    if (sph > 0.01) {
-      x.globalAlpha = 0.35 * sph; x.strokeStyle = C.muted; x.lineWidth = 1;
-      for (let lat = -60; lat <= 60; lat += 30) {
-        const tl = lat * Math.PI / 180; x.beginPath();
-        for (let i = 0; i <= 60; i++) { const L = i / 60 * 2 * Math.PI, p = P([Rs * Math.cos(tl) * Math.sin(L), Rs * Math.sin(tl), Rs * Math.cos(tl) * Math.cos(L)]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-        x.stroke();
-      }
-      for (let k = 0; k < 6; k++) {
-        const L = k * Math.PI / 6; x.beginPath();
-        for (let i = 0; i <= 60; i++) { const tl = -Math.PI / 2 + i / 60 * Math.PI, p = P([Rs * Math.cos(tl) * Math.sin(L), Rs * Math.sin(tl), Rs * Math.cos(tl) * Math.cos(L)]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-        x.stroke();
-      }
-      x.globalAlpha = 1;
-    }
-    // every class's latitude ring (stage 2) and chart line (stage 3), faint; the reading point dashed
-    if (s > 1.6) {
-      const lines = D.classes.map((c) => ({ u: frac(c.u), theta: c.theta, phi: c.phi, dash: false }));
-      lines.push({ u: frac(D.modem.reading_u), theta: D.modem.reading_theta, phi: D.modem.reading_phi, dash: true });
-      lines.forEach((c) => {
-        const ff = { theta: c.theta, u: String(c.u), phi: c.phi };
-        x.globalAlpha = Math.min(1, (s - 1.6) * 2) * (c.dash ? 0.8 : 0.3); x.strokeStyle = c.dash ? C.c2 : C.muted;
-        x.setLineDash(c.dash ? [5, 4] : []); x.lineWidth = 1; x.beginPath();
-        for (let i = 0; i <= 60; i++) { const p = P(axisPoint(i / 2, ff, Rs)); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-        x.stroke(); x.setLineDash([]);
-        if (s > 2.6) { const e = P(axisPoint(DAY, ff, Rs)); x.fillStyle = x.strokeStyle; x.font = "11px sans-serif"; x.textAlign = "left"; x.fillText("u = " + (c.dash ? D.modem.reading_u + " (ω = " + D.modem.reading_omega + ")" : D.classes.find((k) => k.theta === c.theta).u), e[0] + 6, e[1] + 4); }
-        x.globalAlpha = 1;
-      });
-    }
-    // the coil: axis plus the carriers wound around it (re along up, im along the side)
-    const pts = [];
-    for (let i = 0; i <= N; i++) {
-      const a = i / PT, A = axisPoint(a, f, Rs), B = axisPoint(Math.min(DAY, a + 0.05), f, Rs), B0 = axisPoint(Math.max(0, a - 0.05), f, Rs);
-      let T = [B[0] - B0[0], B[1] - B0[1], B[2] - B0[2]]; const tn = Math.hypot(...T) || 1; T = T.map((v) => v / tn);
-      let S = [T[2], 0, -T[0]]; const sn = Math.hypot(...S) || 1; S = S.map((v) => v / sn);   // side: T x up
-      const y0 = (s <= 1 ? steady : 0) * 1;
-      pts.push(P([A[0] + amp * im(i) * S[0], A[1] + y0 + amp * re(i), A[2] + amp * im(i) * S[2]]));
-    }
-    const grow = 1 - Math.pow(1 - Math.min(1, st.within / 0.45), 3), tNow = st.closing >= 0 ? DAY : st.t + grow;   // the coil grows by this tick's bit
-    // the axis (the steady part)
-    x.strokeStyle = C.c2; x.lineWidth = 1.3; x.setLineDash([5, 4]); x.beginPath();
-    for (let i = 0; i <= N; i += 2) { const A = axisPoint(i / PT, f, Rs), p = P([A[0], A[1] + (s <= 1 ? steady : 0), A[2]]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-    x.stroke(); x.setLineDash([]);
-    // the whole day's coil, faint, so the layer is never blank; the grown part is drawn over it
-    x.globalAlpha = 0.22; x.strokeStyle = C.fg; x.lineWidth = 1.6; x.beginPath();
-    for (let i = 0; i <= N; i++) { const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-    x.stroke(); x.globalAlpha = 1;
-    x.strokeStyle = C.fg; x.lineWidth = 2.2; x.beginPath();
-    for (let i = 0; i <= N; i++) { if (i / PT > tNow + 1e-9) break; const p = pts[i]; i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-    x.stroke();
-    // the bits at whole ticks
-    if (s < 1.5) {
-      x.globalAlpha = s <= 1 ? 1 : 1 - 2 * (s - 1);
-      for (let t = 0; t < DAY; t++) {
-        if (t > tNow) break;
-        const g = M.roots[f.index].bits[t], A = axisPoint(t, f, Rs), p = P([A[0], A[1] + g, A[2]]);
-        x.beginPath(); x.arc(p[0], p[1], t === st.t && st.closing < 0 ? 6 : 3.4, 0, 7); x.fillStyle = bitCol(g, C); x.fill();
-      }
-      x.globalAlpha = 1;
-    }
-    const ph = f.phi === null ? "∞" : f.phi.toFixed(3);
-    stamp("mp-read-modem"); document.getElementById("mp-read-modem").textContent +=
-      " · g = " + f.r.bits[st.t] + (Math.abs(f.r.bits[st.t]) === 2 ? " (" + WD[f.r.bits[st.t] > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"] + ")" : "") + " · f/30 = " + f.steady + " · u = ω − α = " + f.u + " · θ = " + f.theta.toFixed(3) + " · φ = " + ph;
-  }
-
   // ---------- layer 3: spacetime (x, y across, time up; the third direction dropped) ----------
   function drawSt() {
     const C = COL(), [x, w, h] = fit(document.getElementById("mp-st")), f = rootView(), S = D.spacetime;
@@ -351,17 +259,21 @@
   }
   function subs(n) { return String(n).split("").map((c) => "₀₁₂₃₄₅₆₇₈₉"[+c]).join(""); }
 
-  // (b) projection: the sphere with every class's latitude, Mercator's chart with every class's height
+  // (b) projection: the day's wave on Mercator's chart and coiled round the sphere about the class's latitude.
+  // The package has no per-tick latitude: the carriers c2 + c3 + c5 (coil.re) are drawn about the class's latitude at the
+  // data's scale s, lat(t) = theta + s re(t); the chart's height of that latitude, phi(t), comes in the data (wave_phi);
+  // on the sphere the quarter-shifted part (coil.im) lifts the wave off the sphere: the coil.
   function drawProjection() {
     const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-projection")), f = rootView(), t0 = tickNow();
-    const wide = w >= 700, mo = D.modem;
-    const scx = wide ? w * 0.2 : w / 2, scy = wide ? h * 0.52 : h * 0.25, Rs = wide ? Math.min(w * 0.16, h * 0.4) : Math.min(w * 0.38, h * 0.2);
-    const tilt = 0.42, lonOf = (t) => -Math.PI + 2 * Math.PI * (t + 0.5) / DAY;
-    const S3 = (lat, lon) => {
-      const X = Math.cos(lat) * Math.sin(lon), Y = Math.sin(lat), Z = Math.cos(lat) * Math.cos(lon);
+    const wide = w >= 700, mo = D.modem, s = mo.wave_scale, N = DAY * PT, re = f.r.coil.re, im = f.r.coil.im;
+    const grown = st.closing >= 0 || !st.run ? N : Math.round((t0 + Math.min(1, st.within)) * PT);   // the wave so far
+    const scx = wide ? w * 0.2 : w / 2, scy = wide ? h * 0.52 : h * 0.24, Rs = wide ? Math.min(w * 0.16, h * 0.4) : Math.min(w * 0.33, h * 0.18);
+    const tilt = 0.42, lonOf = (tau) => -Math.PI + 2 * Math.PI * tau / DAY;
+    const S3 = (lat, lon, rad) => {
+      const q = rad || 1, X = q * Math.cos(lat) * Math.sin(lon), Y = q * Math.sin(lat), Z = q * Math.cos(lat) * Math.cos(lon);
       return [scx + Rs * X, scy - Rs * (Y * Math.cos(tilt) - Z * Math.sin(tilt)), Y * Math.sin(tilt) + Z * Math.cos(tilt)];
     };
-    const curve = (fn, n, style) => {        // a closed curve on the sphere, its far side dashed and faint
+    const curve = (fn, n, style) => {        // a closed curve on the sphere, its far side faint
       for (let i = 0; i < n; i++) {
         const a = fn(i / n), b = fn((i + 1) / n), back = (a[2] + b[2]) / 2 < 0;
         x.globalAlpha = (style.alpha || 1) * (back ? 0.3 : 1); x.strokeStyle = style.col; x.lineWidth = style.lw || 1;
@@ -370,50 +282,62 @@
       x.globalAlpha = 1;
     };
     x.beginPath(); x.arc(scx, scy, Rs, 0, 7); x.fillStyle = K.grid; x.fill(); x.strokeStyle = K.rule; x.lineWidth = 1.2; x.stroke();
-    for (let k = 0; k < 6; k++) curve((s) => S3(-Math.PI / 2 + Math.PI * s, k * Math.PI / 6), 40, { col: K.rule });
-    curve((s) => S3(0, 2 * Math.PI * s), 60, { col: K.muted, alpha: 0.7 });
+    for (let k = 0; k < 6; k++) curve((u) => S3(-Math.PI / 2 + Math.PI * u, k * Math.PI / 6), 40, { col: K.rule });
+    curve((u) => S3(0, 2 * Math.PI * u), 60, { col: K.muted, alpha: 0.5 });
     const cl = D.classes, mine = cl.find((c) => c.u === f.u);
-    cl.forEach((c) => {
-      const me = c === mine;
-      curve((s) => S3(c.theta, 2 * Math.PI * s), 72, { col: me ? K.pos : K.muted, lw: me ? 2.2 : 1, alpha: me ? 1 : 0.65 });
-    });
-    x.setLineDash([5, 4]); curve((s) => S3(mo.reading_theta, 2 * Math.PI * s), 72, { col: K.shown, lw: 1.5 }); x.setLineDash([]);
-    for (let t = 0; t < DAY; t++) {           // the day runs round the class's latitude, a tick a step
-      const p = S3(f.theta, lonOf(t)); if (p[2] < -0.05 && t !== t0) continue;
+    cl.forEach((c) => { if (c !== mine) curve((u) => S3(c.theta, 2 * Math.PI * u), 72, { col: K.muted, lw: 1, alpha: 0.45 }); });
+    curve((u) => S3(mine.theta, 2 * Math.PI * u), 72, { col: K.pos, lw: 1, alpha: 0.5 });
+    x.setLineDash([5, 4]); curve((u) => S3(mo.reading_theta, 2 * Math.PI * u), 72, { col: K.shown, lw: 1.5 }); x.setLineDash([]);
+    // the coil round the sphere: latitude theta + s re, lifted by s im; the whole day faint, the day so far bold
+    const lat = (i) => Math.max(-Math.PI / 2, Math.min(Math.PI / 2, f.theta + s * re[i]));
+    const onS = (i) => S3(lat(i), lonOf(i / PT), 1 + s * im[i]);
+    for (let i = 0; i < N; i++) {
+      const a = onS(i), b = onS(i + 1), back = (a[2] + b[2]) / 2 < 0, done = i < grown;
+      x.globalAlpha = (done ? 1 : 0.35) * (back ? 0.35 : 1); x.strokeStyle = K.pos; x.lineWidth = done ? 2.2 : 1.4;
+      x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    }
+    x.globalAlpha = 1;
+    for (let t = 0; t < DAY; t++) {           // the bits at whole ticks, on the coil
+      const p = onS(t * PT); if (p[2] < -0.05 && t !== t0) continue;
       x.globalAlpha = fade(t) * (p[2] < 0 ? 0.4 : 1); x.beginPath(); x.arc(p[0], p[1], t === t0 ? 6 : 2.6, 0, 7); x.fillStyle = bitCol(f.r.bits[t], K); x.fill(); x.globalAlpha = 1;
       if (t === t0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); }
     }
     say(x, WD["mp.sphere"] + " · sin θ = u", scx, wide ? h - 10 : scy + Rs + 22, K.muted, 12, "center");
     // the chart: longitude across (the day's ticks), height phi; u = 1 at the pole runs off to infinity
-    const CX0 = wide ? w * 0.42 : 34, CX1 = w - 92, CY0 = wide ? 22 : h * 0.5, CY1 = h - 30, cm = (CY0 + CY1) / 2;
-    const fmax = 0.95, fy = (ph) => cm - (CY1 - CY0) / 2 * ph / fmax, cx = (t) => CX0 + (CX1 - CX0) * (t + 0.5) / DAY;
+    const CX0 = wide ? w * 0.42 : 34, CX1 = w - 92, CY0 = wide ? 22 : h * 0.5 + 24, CY1 = h - 30, cm = (CY0 + CY1) / 2;
+    const fmax = 0.95, fy = (ph) => Math.max(CY0, Math.min(CY1, cm - (CY1 - CY0) / 2 * ph / fmax)), cx = (tau) => CX0 + (CX1 - CX0) * tau / DAY;
     frameBox(x, CX0, CY0, CX1, CY1, K, null);
-    for (let t = 0; t <= DAY; t += 5) { const X = CX0 + (CX1 - CX0) * t / DAY; x.strokeStyle = K.rule; x.beginPath(); x.moveTo(X, CY0); x.lineTo(X, CY1); x.stroke(); say(x, String(t), X, CY1 + 13, K.muted, 10.5, "center"); }
+    for (let t = 0; t <= DAY; t += 5) { const X = cx(t); x.strokeStyle = K.rule; x.beginPath(); x.moveTo(X, CY0); x.lineTo(X, CY1); x.stroke(); say(x, String(t), X, CY1 + 13, K.muted, 10.5, "center"); }
     say(x, WD["mp.chart"] + " · tanh φ = u", (CX0 + CX1) / 2, CY0 - 7, K.muted, 12, "center");
     say(x, "φ", CX0 - 8, CY0 + 12, K.muted, 13, "right", false, true);
     if (!wide) say(x, "t", CX1, CY1 + 26, K.muted, 12, "right", false, true);
     cl.forEach((c) => {
       const me = c === mine, Y = c.phi === null ? CY0 + 4 : fy(c.phi), col = me ? K.pos : K.muted;
-      x.strokeStyle = col; x.lineWidth = me ? 2.2 : 1; x.globalAlpha = me ? 1 : 0.7;
-      x.beginPath(); x.moveTo(CX0, Y); x.lineTo(CX1, Y); x.stroke(); x.globalAlpha = 1;
+      x.strokeStyle = col; x.lineWidth = 1; x.globalAlpha = me ? 0.6 : 0.5; if (me) x.setLineDash([2, 3]);
+      x.beginPath(); x.moveTo(CX0, Y); x.lineTo(CX1, Y); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
       say(x, "u = " + fstr(c.u) + (c.phi === null ? ", φ → ∞" : ""), CX1 + 6, Y + 4, col, 11, "left", me);
     });
     const ry = fy(mo.reading_phi);
     x.setLineDash([6, 4]); x.strokeStyle = K.shown; x.lineWidth = 1.6; x.beginPath(); x.moveTo(CX0, ry); x.lineTo(CX1, ry); x.stroke(); x.setLineDash([]);
     say(x, WD["mp.reading"] + ": u = " + fstr(mo.reading_u) + ", ω = " + mo.reading_omega + ", 1/α = " + mo.inverse_alpha_reading.toFixed(0), CX0 + 6, ry + 15, K.shown, 11.5, "left", true);
-    const my = f.phi === null ? CY0 + 4 : fy(f.phi);
+    const wp = f.r.wave_phi, wy = (i) => (wp === null ? CY0 + 4 : fy(wp[i]));
+    for (let i = 0; i < N; i++) {             // the wave: x the tick's place in the day, y the height of the drawn latitude
+      const done = i < grown; x.strokeStyle = K.pos; x.globalAlpha = done ? 1 : 0.35; x.lineWidth = done ? 2.2 : 1.4;
+      x.beginPath(); x.moveTo(cx(i / PT), wy(i)); x.lineTo(cx((i + 1) / PT), wy(i + 1)); x.stroke();
+    }
+    x.globalAlpha = 1;
     for (let t = 0; t < DAY; t++) {
-      x.globalAlpha = fade(t); x.beginPath(); x.arc(cx(t), my, t === t0 ? 6 : 2.6, 0, 7); x.fillStyle = bitCol(f.r.bits[t], K); x.fill(); x.globalAlpha = 1;
+      x.globalAlpha = fade(t); x.beginPath(); x.arc(cx(t), wy(t * PT), t === t0 ? 6 : 2.6, 0, 7); x.fillStyle = bitCol(f.r.bits[t], K); x.fill(); x.globalAlpha = 1;
       if (t === t0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); }
     }
     if (wide) {                                // the same latitude, carried from the sphere to the chart
-      const a = S3(f.theta, Math.PI / 2);
+      const a = S3(f.theta, Math.PI / 2), my = f.phi === null ? CY0 + 4 : fy(f.phi);
       x.strokeStyle = K.pos; x.globalAlpha = 0.55; x.setLineDash([2, 3]); x.lineWidth = 1.2;
       x.beginPath(); x.moveTo(a[0] + 4, a[1]); x.bezierCurveTo((a[0] + CX0) / 2, a[1], (a[0] + CX0) / 2, my, CX0, my); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
     }
-    const ph = f.phi === null ? "∞" : f.phi.toFixed(4);
+    const ph = f.phi === null ? "∞" : f.phi.toFixed(4), latNow = lat(t0 * PT);
     live("mp-live-projection", "u = " + fstr(f.u) + " · φ = " + ph);
-    live("mp-read-projection", "u = ω − α = " + fstr(f.u) + " · θ = " + f.theta.toFixed(4) + " · φ = " + ph + " · " + WD["mp.reading"] + " u = " + fstr(mo.reading_u) + " → 1/α = " + mo.inverse_alpha_reading.toFixed(0));
+    live("mp-read-projection", "tick " + t0 + " · u = ω − α = " + fstr(f.u) + " · θ = " + f.theta.toFixed(4) + " · drawn θ(t) = θ + " + mo.wave_scale_str + " · " + fstr(re[t0 * PT].toFixed(3)) + " = " + latNow.toFixed(4) + " · " + WD["mp.reading"] + " u = " + fstr(mo.reading_u) + " → 1/α = " + mo.inverse_alpha_reading.toFixed(0));
   }
 
   // (c) the stack: frames of E8 at E9, the chronon climbing a level for each bit; the level over a year; E9's marks
@@ -609,7 +533,175 @@
     live("mp-read-demodulation", "φ = " + ph + " → u = " + fstr(f.u) + " → (α, ω) = (" + cls.alpha + ", " + cls.omega + ") → (E, Q) = (" + r.E + ", " + r.Q + ")");
   }
 
-  const PANEL_DRAW = { modulation: drawModulation, projection: drawProjection, stack: drawStack, screen: drawScreen, demodulation: drawDemodulation };
+  // ---------- layer 1, after the console: the Coxeter plane and the coil (from the old tick scene, rebuilt) ----------
+  const easeIn = () => (st.closing >= 0 ? 1 : 1 - Math.pow(1 - Math.min(1, st.within / 0.45), 3));
+  // the tick's turn drawn in the plane of E8's own Coxeter element c: the dots move by w (they dance between the rings),
+  // the hand on the rim turns by c, a thirtieth of a turn a tick; the rings of 2, 3 and 5 turn in the middle
+  function drawCoxeter() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coxeter")), T = st.T % D.spacetime.ticks, t0 = tickNow();
+    const e = st.run ? easeIn() : 1, mu = new Set(D.multiplets[st.mult].roots), cox = SK.cox;
+    const R = Math.min(w, h) * 0.45, cx = w / 2, cy = h / 2;
+    const radii = [...new Set(cox.map((p) => Math.hypot(p[0], p[1]).toFixed(4)))].map(Number);
+    x.strokeStyle = K.rule; x.lineWidth = 1; radii.forEach((r) => { x.beginPath(); x.arc(cx, cy, r * R, 0, 7); x.stroke(); });
+    // the hand of c on the rim: angle 2 pi (T + e) / 30, the direction c turns the plane
+    const ang = SK.cox_turn * 2 * Math.PI * ((st.T % DAY) - (st.run ? 1 - e : 0)) / DAY;
+    const hx = cx + (R + 10) * Math.cos(ang), hy = cy - (R + 10) * Math.sin(ang);
+    x.strokeStyle = K.steady; x.lineWidth = 2.4; x.beginPath(); x.moveTo(cx + (R - 6) * Math.cos(ang), cy - (R - 6) * Math.sin(ang)); x.lineTo(hx, hy); x.stroke();
+    x.beginPath(); x.arc(hx, hy, 4.5, 0, 7); x.fillStyle = K.steady; x.fill();
+    say(x, "c", hx + 8 * Math.cos(ang), hy - 8 * Math.sin(ang) + 4, K.steady, 13, "center", true, true);
+    // all 240 roots turned by c^tau, a rigid turn of the plane: the eight rings of thirty turning, each root blinking its bit
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    for (let i = 0; i < 240; i++) {
+      if (mu.has(i)) continue;
+      const p = cox[i], g = M.roots[i].bits[t0];
+      x.beginPath(); x.arc(cx + (p[0] * ca - p[1] * sa) * R, cy - (p[0] * sa + p[1] * ca) * R, 2.4, 0, 7);
+      x.fillStyle = bitCol(g, K); x.globalAlpha = g === 0 ? 0.28 : 0.55; x.fill(); x.globalAlpha = 1;
+    }
+    // the chosen particle's roots move by the tick w instead: at w^t a, between ticks on their way; they dance between
+    // the rings. The chosen chronon's own ring under the tick is drawn faint.
+    const im = images(st.root), L = M.roots[st.root].ring_len;
+    x.strokeStyle = K.pos; x.globalAlpha = 0.16; x.lineWidth = 1.2; x.beginPath();
+    for (let k = 0; k <= L; k++) { const p = cox[im[k]]; k ? x.lineTo(cx + p[0] * R, cy - p[1] * R) : x.moveTo(cx + p[0] * R, cy - p[1] * R); }
+    x.stroke(); x.globalAlpha = 1;
+    const back = st.run ? T - 1 : T, prev = (back + D.spacetime.ticks) % D.spacetime.ticks;
+    let me = null;
+    mu.forEach((i) => {
+      const ii = images(i), a = cox[ii[prev]], b = cox[ii[T]], k = st.run ? e : 1;
+      const px = cx + (a[0] + (b[0] - a[0]) * k) * R, py = cy - (a[1] + (b[1] - a[1]) * k) * R;
+      if (i === st.root) { me = [px, py]; return; }
+      x.beginPath(); x.arc(px, py, 4, 0, 7); x.fillStyle = K.pos; x.globalAlpha = 0.95; x.fill(); x.globalAlpha = 1;
+      x.strokeStyle = K.bg; x.lineWidth = 1; x.stroke();
+    });
+    if (me) { x.beginPath(); x.arc(me[0], me[1], 7, 0, 7); x.fillStyle = K.pos; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 2; x.stroke(); }
+    // the rings of 2, 3 and 5 in the middle, turning by 360/q a tick, all back at t = 30
+    const rr = R * 0.3;
+    D.machine.shapes.forEach((sh, k) => {
+      const q = sh.corners, col = CARC(K, sh.carrier), rot0 = -2 * Math.PI * ((st.T % DAY) - (st.run ? 1 - e : 0)) / q, r0 = rr * (0.55 + 0.25 * k);
+      x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
+      for (let j = 0; j <= q; j++) { const a2 = rot0 + 2 * Math.PI * j / q - Math.PI / 2, X = cx + r0 * Math.cos(a2), Y = cy + r0 * Math.sin(a2); j ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+      x.stroke();
+      const a3 = rot0 - Math.PI / 2; x.beginPath(); x.arc(cx + r0 * Math.cos(a3), cy + r0 * Math.sin(a3), 3.2, 0, 7); x.fillStyle = col; x.fill();
+    });
+    say(x, WD["mp.day"] + " " + (Math.floor(st.T / DAY) + 1) + " · tick " + t0, 8, 16, K.muted, 11.5, "left", true);
+    say(x, "c: 12° a tick · c₂ 180° · c₃ 120° · c₅ 72°", w - 8, 16, K.muted, 11, "right");
+    if (t0 === 0) say(x, "w³⁰ = c³⁰ = 1", w - 8, h - 8, K.c2, 12, "right", true);
+    live("mp-read-coxeter", "tick " + t0 + " · c turns the rings " + (12 * t0) + "° · the lit dots at w^t α · the chosen chronon's ring under the tick: " + L + " · " + M.roots[st.root].E + " " + WD["mp.empty"] + ", " + M.roots[st.root].Q + " " + WD["mp.carrying"]);
+  }
+
+  // the coil: the chosen chronon's ring under the tick as a circle (its phase, the one i, turns once a ring of L), and the
+  // helix that climbs the stack, n_t from the data's levels, a bead for each tick's bit
+  function drawCoil() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coil")), r = M.roots[st.root], T = st.T % D.spacetime.ticks, t0 = tickNow();
+    const L = r.ring_len, lv = r.levels, e = st.run ? easeIn() : 1, tau = T - (st.run ? 1 - e : 0);
+    const wide = w >= 600, ccx = wide ? w * 0.22 : w * 0.5, ccy = wide ? h * 0.5 : h * 0.24, CR = wide ? Math.min(w * 0.16, h * 0.36) : Math.min(w * 0.3, h * 0.17);
+    x.strokeStyle = K.rule; x.lineWidth = 2; x.beginPath(); x.arc(ccx, ccy, CR, 0, 7); x.stroke();
+    const angOf = (tt) => -Math.PI / 2 + 2 * Math.PI * tt / L;
+    for (let k = 0; k < L; k++) { const a = angOf(k); x.beginPath(); x.arc(ccx + CR * Math.cos(a), ccy + CR * Math.sin(a), k === T % L ? 4.5 : 2.4, 0, 7); x.fillStyle = k === T % L ? K.pos : K.muted; x.fill(); }
+    const pa = angOf(((tau % L) + L) % L);
+    x.strokeStyle = K.pos; x.lineWidth = 2.6; x.beginPath(); x.arc(ccx, ccy, CR, -Math.PI / 2, pa < -Math.PI / 2 ? pa + 2 * Math.PI : pa); x.stroke();
+    x.beginPath(); x.arc(ccx + CR * Math.cos(pa), ccy + CR * Math.sin(pa), 6.5, 0, 7); x.fillStyle = K.pos; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke();
+    say(x, "L = " + L, ccx, ccy - 4, K.fg, 15, "center", true, true);
+    say(x, "e^(2πi t/L)", ccx, ccy + 16, K.muted, 12, "center", false, true);
+    // the helix: around a straight, height the level n_t, one turn a ring
+    const sx = wide ? w * 0.66 : w * 0.5, top = wide ? 24 : h * 0.48, bot = h - 22, mid = (top + bot) / 2, hr = wide ? Math.min(70, w * 0.1) : Math.min(60, w * 0.18);
+    // the coil climbs at the day's mean rate, -f levels a day (n_(t+30) = n_t - f): on the stack's level at each day's end
+    const hAt = (tt) => lv[0] - r.f * tt / DAY;
+    const span = (bot - top) / 6, view = hAt(Math.max(0, tau)), yOf = (n) => mid - (n - view) * span;   // n up
+    x.strokeStyle = K.muted; x.lineWidth = 1.4; x.beginPath(); x.moveTo(sx, top - 6); x.lineTo(sx, bot + 6); x.stroke();
+    for (let n = Math.floor(view - 4); n <= Math.ceil(view + 4); n++) {
+      const y = yOf(n); if (y < top - 4 || y > bot + 4) continue;
+      x.strokeStyle = K.rule; x.lineWidth = 1; x.beginPath(); x.moveTo(sx - 8, y); x.lineTo(sx + 8, y); x.stroke();
+      say(x, "n = " + fstr(n), sx + hr + 14, y + 4, K.muted, 11, "left");
+    }
+    const hp = (tt) => { const a = angOf(tt); return [sx + hr * Math.cos(a), yOf(hAt(tt)) + 10 * Math.sin(a), Math.sin(a)]; };
+    const d0 = T - t0;
+    for (let i = -DAY * 4; i < DAY * 12; i++) {   // the coil, the day so far bold, the rest faint
+      const ta = d0 + i / 8, tb = d0 + (i + 1) / 8, a = hp(ta), b = hp(tb);
+      if ((a[1] < top - 8 && b[1] < top - 8) || (a[1] > bot + 8 && b[1] > bot + 8)) continue;
+      const done = ta >= d0 && tb <= tau + 1e-9;
+      x.strokeStyle = done ? K.pos : K.muted; x.globalAlpha = (done ? 1 : 0.3) * (a[2] < 0 ? 0.45 : 1); x.lineWidth = done ? 2.4 : 1.2;
+      x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    }
+    x.globalAlpha = 1;
+    for (let t = 0; t < DAY; t++) {             // the day's thirty bits as beads on the coil
+      const p = hp(d0 + t), g = r.bits[t]; if (p[1] < top - 10 || p[1] > bot + 10) continue;
+      x.globalAlpha = fade(t) * (p[2] < 0 ? 0.5 : 1); x.beginPath(); x.arc(p[0], p[1], t === t0 ? 6 : 3.4, 0, 7); x.fillStyle = bitCol(g, K); x.fill(); x.globalAlpha = 1;
+      if (t === t0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); }
+    }
+    const yn = yOf(lv[T]);                       // the stack's level now, n_t, on the straight
+    if (yn > top - 6 && yn < bot + 6) { x.strokeStyle = K.pos; x.lineWidth = 3; x.beginPath(); x.moveTo(sx - 12, yn); x.lineTo(sx + 12, yn); x.stroke(); say(x, "nₜ", sx - 16, yn + 4, K.pos, 12, "right", true, true); }
+    say(x, WD["mp.level"] + " n", sx, top - 10 < 12 ? 12 : top - 10, K.muted, 11, "center");
+    live("mp-read-coil", "tick " + t0 + " · g = " + sgn(r.bits[t0]) + " · phase " + (T % L) + "/" + L + " · n = " + fstr(lv[T]) + " · f = " + r.f + " a " + WD["mp.day"]);
+  }
+
+  // ---------- layer 3: the walk of spacetime, one step a tick, twelve steps, then again ----------
+  function drawWalk() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-walk")), WKD = D.walk, T = st.T;
+    const s = st.run ? T % (WKD.steps + 1) : WKD.steps, fr = WKD.frames[s], yaw = 0.5 + 2 * Math.PI * (T + (st.run ? easeIn() : 1)) / D.spacetime.ticks;
+    const sc = Math.min(w, h) * 0.4 / (WKD.steps / 2 + 0.6), cx = w / 2, cy = h / 2 + 6;
+    const P = (v) => { const r = rot([v[0] / 2, v[2] / 2, v[1] / 2], yaw, 0.38); return [cx + r[0] * sc, cy - r[1] * sc, r[2]]; };
+    // the cube the twelve steps can reach, and the four links' directions (+-1/2, +-1/2, +-1/2) of E12's place
+    const m = WKD.steps, cub = [[-m, -m, -m], [m, -m, -m], [m, m, -m], [-m, m, -m], [-m, -m, m], [m, -m, m], [m, m, m], [-m, m, m]];
+    x.strokeStyle = K.rule; x.lineWidth = 1;
+    [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => {
+      const p = P(cub[a]), q = P(cub[b]); x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(q[0], q[1]); x.stroke(); });
+    D.spacetime.links.forEach((nj, j) => {
+      const sg = nj.slice(1).map((v) => Math.sign(v) * s), o = P([0, 0, 0]), q = P(sg);
+      x.strokeStyle = K.links[j]; x.globalAlpha = 0.6; x.lineWidth = 1.2; x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(q[0], q[1]); x.stroke(); x.globalAlpha = 1;
+    });
+    const pmax = Math.max(1e-9, ...fr.pts.map((p) => p[3]));
+    const pts = fr.pts.map((p) => [P(p), p[3]]).sort((a, b) => a[0][2] - b[0][2]);
+    pts.forEach(([q, pr]) => {
+      x.beginPath(); x.arc(q[0], q[1], 1.2 + 6 * Math.sqrt(pr / pmax), 0, 7); x.fillStyle = K.pos;
+      x.globalAlpha = 0.15 + 0.8 * Math.sqrt(pr / pmax); x.fill();
+    });
+    x.globalAlpha = 1;
+    say(x, "step " + s + " / " + WKD.steps, 8, 16, K.muted, 11.5, "left", true);
+    live("mp-read-walk", "step " + s + " · " + fr.sites + " places · Σ p = " + fr.norm.toFixed(6) + " · rms |x| = " + fr.rms.toFixed(3));
+  }
+
+  // ---------- layer 4: the stages at E16, one stage B a tick beside ours, A ----------
+  function drawStages() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stages")), SG = D.stages, n = SG.stages.length;
+    const k0 = st.run ? st.T % n : (SG.stages.findIndex((b) => b.shared === 2)), B = SG.stages[k0], A = new Set(SG.ours), Bs = new Set(B.links);
+    const shCol = (k) => [K.muted, K.neg, K.c3, K.c2, K.pos][k];
+    const wide = w >= 700;
+    // the eight links on an octagon: ours ringed, B's filled
+    const ox = wide ? w * 0.16 : w * 0.25, oy = wide ? h * 0.42 : h * 0.17, OR = wide ? Math.min(w * 0.11, h * 0.3) : Math.min(w * 0.2, h * 0.11);
+    for (let j = 0; j < SG.n_links; j++) {
+      const a = -Math.PI / 2 + 2 * Math.PI * j / SG.n_links, X = ox + OR * Math.cos(a), Y = oy + OR * Math.sin(a);
+      for (let i = j + 1; i < SG.n_links; i++) { if (!(Bs.has(i) && Bs.has(j))) continue; const b2 = -Math.PI / 2 + 2 * Math.PI * i / SG.n_links; x.strokeStyle = K.rule; x.beginPath(); x.moveTo(X, Y); x.lineTo(ox + OR * Math.cos(b2), oy + OR * Math.sin(b2)); x.stroke(); }
+      x.beginPath(); x.arc(X, Y, 9, 0, 7); x.fillStyle = Bs.has(j) ? shCol(B.shared) : K.bg; x.fill();
+      x.strokeStyle = A.has(j) ? K.fg : K.rule; x.lineWidth = A.has(j) ? 2.4 : 1; x.stroke();
+      say(x, "n" + subs(j + 1), X + 16 * Math.cos(a), Y + 16 * Math.sin(a) + 4, K.muted, 11, "center");
+    }
+    say(x, "A ○ · B ●", ox, oy + OR + 34, K.muted, 11.5, "center", true);
+    // the seventy, in a grid, coloured by the links shared with ours
+    const GX0 = wide ? w * 0.33 : 8, GX1 = wide ? w * 0.63 : w - 8, GY0 = wide ? 24 : h * 0.36, cols = 10, cw = (GX1 - GX0) / cols, chh = Math.min(cw * 0.8, wide ? (h - 60) / 7 : h * 0.045);
+    SG.stages.forEach((b, i) => {
+      const X = GX0 + (i % cols) * cw, Y = GY0 + Math.floor(i / cols) * chh;
+      x.fillStyle = shCol(b.shared); x.globalAlpha = i === k0 ? 1 : 0.45; x.fillRect(X + 1, Y + 1, cw - 2, chh - 2); x.globalAlpha = 1;
+      if (i === k0) { x.strokeStyle = K.fg; x.lineWidth = 2; x.strokeRect(X + 1, Y + 1, cw - 2, chh - 2); }
+    });
+    const cnt = [0, 0, 0, 0, 0]; SG.stages.forEach((b) => cnt[b.shared]++);
+    const ly = GY0 + 7 * chh + 18;
+    [4, 3, 2, 1, 0].forEach((k, i) => { const X = GX0 + i * (GX1 - GX0) / 5; x.fillStyle = shCol(k); x.fillRect(X, ly - 9, 10, 10); say(x, k + ": " + cnt[k], X + 14, ly, K.muted, 10.5, "left"); });
+    say(x, "shared links · stages", GX0, ly + 16, K.muted, 10.5, "left");
+    // B's body at rest projected onto ours, in ours: time up, distance across, our light cone
+    const PX0 = wide ? w * 0.68 : 30, PX1 = w - 10, PY0 = wide ? 24 : ly + 34, PY1 = h - 24, L4 = D.spacetime.links;
+    const pt = (b) => { const c = b.on_ours.map(frac), v = [0, 1, 2, 3].map((k) => c.reduce((a, cj, j) => a + cj * L4[j][k], 0)); return [Math.hypot(v[1], v[2], v[3]), v[0]]; };
+    const all = SG.stages.map(pt), tmx = Math.max(...all.map((p) => p[1])) * 1.1, ssc = Math.min((PX1 - PX0) / tmx, (PY1 - PY0) / tmx);
+    const Q = (p) => [PX0 + p[0] * ssc, PY1 - p[1] * ssc];
+    frameBox(x, PX0, PY0, PX1, PY1, K, null);
+    x.strokeStyle = K.shown; x.setLineDash([4, 3]); x.beginPath(); const o = Q([0, 0]), e2 = Q([tmx, tmx]); x.moveTo(o[0], o[1]); x.lineTo(e2[0], e2[1]); x.stroke(); x.setLineDash([]);
+    say(x, "light", e2[0] - 4, e2[1] + 14, K.shown, 10.5, "right");
+    say(x, WD["mp.time"], PX0 + 4, PY0 + 12, K.muted, 10.5, "left");
+    all.forEach((p, i) => { const q = Q(p); x.beginPath(); x.arc(q[0], q[1], i === k0 ? 6 : 3, 0, 7); x.fillStyle = shCol(SG.stages[i].shared); x.globalAlpha = i === k0 ? 1 : 0.5; x.fill(); x.globalAlpha = 1; if (i === k0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); } });
+    live("mp-read-stages", "B = {" + B.links.map((j) => "n" + (j + 1)).join(", ") + "} · " + B.shared + " shared with A · overlap " + B.overlap + " · P_A T_B = (" + B.on_ours.join(", ") + ") · ⟨v, v⟩ = " + fstr(B.vv) + " · " + B.reading);
+  }
+
+  const PANEL_DRAW = { coxeter: drawCoxeter, coil: drawCoil, modulation: drawModulation, projection: drawProjection, stack: drawStack,
+    screen: drawScreen, demodulation: drawDemodulation, walk: drawWalk, stages: drawStages };
   const onScreen = new Set(Object.keys(PANEL_DRAW));
   if (typeof IntersectionObserver === "function") {     // while playing, only the panels in view are redrawn
     const io = new IntersectionObserver((es) => es.forEach((e) => { const k = e.target.id.replace("mp-c-", ""); if (e.isIntersecting) onScreen.add(k); else onScreen.delete(k); }));
@@ -628,14 +720,14 @@
   stc.addEventListener("pointerdown", (e) => { drag = e.clientX; stc.setPointerCapture(e.pointerId); });
   stc.addEventListener("pointermove", (e) => { if (drag !== null) { st.yaw += (e.clientX - drag) * 0.01; drag = e.clientX; drawSt(); } });
   stc.addEventListener("pointerup", () => { drag = null; });
-  function drawAll() { drawMachine(); drawModem(); drawPanels(true); drawSt(); }
+  function drawAll() { drawMachine(); drawPanels(true); drawSt(); }
   // the one clock: every layer reads st.T (and st.t, its tick of the day) and st.root
   let last = 0, acc = 0;
   function frame(ts) {
     const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts;
     if (st.run) {
       const per = 1 / +speed.value;
-      if (st.closing >= 0) {                       // the day closes: the coil curls into the ring and lands on the chart
+      if (st.closing >= 0) {                       // the day closes: the pictures hold the whole day a moment
         st.closing += dt / (4 * per);
         if (st.closing >= 1) { st.closing = -1; acc = 0; st.within = 0; st.T = (st.T + 1) % D.spacetime.ticks; st.t = tickNow(); drawMachine(); }
       } else {
@@ -645,7 +737,7 @@
           else { acc = 0; st.within = 0; st.T = (st.T + 1) % D.spacetime.ticks; st.t = tickNow(); drawMachine(); }
         }
       }
-      drawRings(); drawModem(); drawPanels(false); drawSt();
+      drawRings(); drawPanels(false); drawSt();
     }
     requestAnimationFrame(frame);
   }

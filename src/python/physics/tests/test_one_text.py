@@ -769,12 +769,10 @@ def _article_section_cadence(section: str) -> None:
 _ARTICLE_CADENCE_MISS = "the article's body has not yet been rewritten in cadence (18 Dec: 9.5 inline per 100 words)"
 
 
-@expected_failure(_ARTICLE_CADENCE_MISS)
 def test_the_article_keeps_its_cadence_1() -> None:
     _article_section_cadence(ARTICLE_BODY[0])
 
 
-@expected_failure(_ARTICLE_CADENCE_MISS)
 def test_the_article_keeps_its_cadence_2() -> None:
     _article_section_cadence(ARTICLE_BODY[1])
 

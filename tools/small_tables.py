@@ -132,8 +132,7 @@ def covered(tables: list[Table]) -> set[str]:
 
 def laws_rows(root: str, prefix: str = "../") -> tuple[list[Row], list[set]]:
     """The laws the package reaches, one Row each (law, the book section it is derived in, how it is held), and the
-    old sheet rows each covers. prefix: the way from the page to the site's root ("../" on Tables, "" on the home page);
-    the one source of the laws table, wherever it is shown."""
+    old sheet rows each covers. prefix: the way from the page to the site's root ("../" on Tables)."""
     import build_scoreboard
     from book_pages import book_href
     from physics.observer.sheets import views_sheet as V
@@ -148,13 +147,6 @@ def laws_rows(root: str, prefix: str = "../") -> tuple[list[Row], list[set]]:
         covers.append({f"law:{lw}" for lw in view_laws
                        if re.search(r"\b" + re.escape(lw.lower()) + r"\b", e["name"].lower())})
     return rows, covers
-
-
-def laws_table(root: str, prefix: str = "") -> Table:
-    """The laws table whole, in one piece (the home page shows it once; Tables splits it to fit a screen)."""
-    rows, covers = laws_rows(root, prefix)
-    return Table("laws", "laws", sw("tb.q_laws"), _h("tb.h_laws"), rows, set().union(*covers) if covers else set(),
-                 sw("tb.n_laws"))
 
 
 def _laws_tables(root: str) -> list[Table]:
@@ -333,11 +325,11 @@ def tables(root: str = ROOT, site_dir: str = "") -> list[Table]:
             + _data_tables())
 
 
-def _cells(ts: list[Table], prefix: str = "../"):
+def _cells(ts: list[Table]):
     """The cell renderer for these tables: one pandoc pass for every TeX cell, in the order the cells are met."""
     import build_sheets as B
     tex_cells = [c for t in ts for c in list(t.headers) + [x for r in t.rows for x in r.cells] if isinstance(c, Tex)]
-    done = iter(B._cells_to_html(list(tex_cells), prefix)) if tex_cells else iter(())   # noqa: SLF001
+    done = iter(B._cells_to_html(list(tex_cells), "../")) if tex_cells else iter(())   # noqa: SLF001
 
     def cell(c) -> str:
         if isinstance(c, Link):
@@ -346,10 +338,10 @@ def _cells(ts: list[Table], prefix: str = "../"):
     return cell
 
 
-def _table_html(t: Table, cell, rows: list | None = None) -> str:
+def _table_html(t: Table, cell) -> str:
     ths = "".join(f"<th scope='col'>{cell(h)}</th>" for h in t.headers)
     trs = []
-    for r in (t.rows if rows is None else rows):
+    for r in t.rows:
         cs = [cell(c) for c in r.cells]
         title = f" title='{html.escape(r.title)}'" if r.title else ""
         first = f"<a href='{html.escape(r.href)}'{title}>{cs[0] or '·'}</a>"
@@ -367,18 +359,6 @@ def render(ts: list[Table]) -> str:
         out.append(f"<section class='small-table' id='t-{t.key}' data-group='{t.group}'><h3>{html.escape(t.question)}</h3>"
                    f"{_table_html(t, cell)}{note}</section>")
     return "\n".join(out)
-
-
-def render_folded(t: Table, shown: int, more_label: str, prefix: str = "") -> str:
-    """One table read in place: its first `shown` rows open, the rest in a fold under them that continues the same
-    table (same columns, the head repeated), so no row is left to another page. No question heading: the page gives it."""
-    cell = _cells([t], prefix)
-    head = _table_html(t, cell, t.rows[:shown])
-    rest = t.rows[shown:]
-    if not rest:
-        return head
-    return (head + f"<details class='table-more'><summary>{html.escape(more_label)}</summary>"
-            f"{_table_html(t, cell, rest)}</details>")
 
 
 # ---- the old sheets' rows as small tables, one question each (coverage, 16 Dec) ---------------------------------------

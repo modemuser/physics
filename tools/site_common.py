@@ -1187,7 +1187,8 @@ svg.dep-k { width: 10px; height: 10px; margin: 0 0.25rem 0 0.1rem; vertical-alig
 ul.rp-alts { list-style: none; margin: 0.2rem 0 0 2.2rem; padding: 0; font: 13px/1.5 var(--font-ui); color: var(--muted); }
 ul.rp-alts code.alt { white-space: normal; overflow-wrap: anywhere; color: var(--fg); }
 details.dep-other summary { cursor: pointer; font: 14px/1.4 var(--font-ui); color: var(--link); margin: 0.4rem 0; }
-ul.dep-untested { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+ul.dep-untested { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.dep-red { font: 13px/1.4 var(--font-ui); color: var(--muted); }
 table.dep-score { max-width: 40rem; }
 @media (max-width: 520px) { ul.rp-alts { margin-left: 0.4rem; } }
 

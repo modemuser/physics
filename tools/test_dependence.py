@@ -332,13 +332,26 @@ def test_the_mutation_score_by_side_is_the_corrected_tables() -> None:
 
 
 def test_the_settings_no_test_reads_link_their_targets() -> None:
+    """The run found three settings no physics test read; each links its targets as marks: the tests that read it now
+    (the read graph), else the expected failure that waits for one; and says how many tests its alternatives turn red
+    where it was fuzzed again once read."""
     untested = sorted(v["setting"] for v in _json("mutation_score.json")["slack_verdicts"] if v["verdict"] == "untested")
     assert untested == ["ecg_basis", "echo_reflectivity", "echo_surface_links"], untested
-    items = re.findall(r"<li class='untested' data-setting='([^']+)'>(.*?)</li>", _page(), re.S)
-    assert sorted(html.unescape(s) for s, _b in items) == untested, items
-    for s, body in items:
-        href = re.search(r"<span class='wbmk wbmk-T'>\[<a href='([^']+)'", body)
-        assert href and "test_se_mutation.py#L" in href.group(1), (s, body[:200])
+    reads = _json("read_graph.json")["setting_to_physics_tests"]
+    since: dict[str, set[str]] = defaultdict(set)
+    if (RUN / "three_settings_fuzz.json").is_file():
+        for r in _json("three_settings_fuzz.json")["singles"]:
+            since[r["setting"]].update(t.split(" (")[0] for t in r["red"])
+    items = re.findall(r"<li class='untested' data-setting='([^']+)' data-red='(\d*)'>(.*?)</li>", _page(), re.S)
+    assert sorted(html.unescape(s) for s, _r, _b in items) == untested, items
+    for s, red, body in items:
+        hrefs = re.findall(r"<a href='([^']+)'", re.search(r"<span class='wbmk wbmk-T'>(.*?)</span>", body, re.S).group(1))
+        want = reads.get(s) or ["test_se_mutation"]
+        assert len(hrefs) == len(want), (s, hrefs, want)
+        for h, t in zip(hrefs, sorted(want)):
+            assert t.split("::")[0].rsplit(".", 1)[-1] + ".py#L" in h, (s, h, t)
+        assert red == (str(len(since[s])) if s in since else ""), (s, red)
+    assert all(since[s] for s in untested), {s: len(since[s]) for s in untested}   # each is load-bearing once read
 
 
 def test_the_header_names_both_runs_and_the_commands_to_repeat() -> None:

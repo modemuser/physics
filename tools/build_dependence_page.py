@@ -46,6 +46,7 @@ PAGE = "dependence.html"
 DEFAULT_DATA = ROOT / "sims" / "run2795" / "ledger_fuzz_incremental.json"   # the corrected table (run 2795)
 PREV_DATA = ROOT / "sims" / "run2785" / "ledger_fuzz.json"                 # the table it corrected
 READ_GRAPH, MUTATION, COVERING = "read_graph.json", "mutation_score.json", "covering_array.json"  # beside the data
+SINCE = "three_settings_fuzz.json"            # beside the data: the settings no test read, fuzzed again once read
 TARGETS_OF_UNTESTED = "test_se_mutation.py"   # the module holding a target per setting no test reads
 TOP_OTHER = 8                                 # the other interactions: how many pairs of settings to list
 TAG_WORDS = {"numerics": "dep.tag_numerics", "family": "dep.tag_family", "across": "dep.tag_across",
@@ -117,7 +118,7 @@ def load(path: str | os.PathLike | None = None, prev: str | os.PathLike | None =
     data["_run"] = p.parent.name.removeprefix("run")
     data["_date"] = _run_date(p)
     data["_beside"] = {n: json.loads((p.parent / n).read_text(encoding="utf-8")) if (p.parent / n).is_file() else {}
-                       for n in (READ_GRAPH, MUTATION, COVERING)}
+                       for n in (READ_GRAPH, MUTATION, COVERING, SINCE)}
     q = pathlib.Path(prev or PREV_DATA)
     data["_prev"] = json.loads(q.read_text(encoding="utf-8")) if q.is_file() and q.resolve() != p.resolve() else {}
     data["_prev_run"] = q.parent.name.removeprefix("run")
@@ -310,16 +311,24 @@ def score_by_side(data: dict, sides: dict[str, str]) -> dict:
     return {"rows": out, "killed": killed, "alts": alts}
 
 
-def untested(data: dict) -> list[tuple[str, list[str]]]:
-    """The settings no test reads (the mutation score's class 'untested'), each with its target tests."""
+def untested(data: dict) -> list[dict]:
+    """The settings no test read in the run (the mutation score's class 'untested'), each with its targets: the
+    physics tests that read it now (the read graph), else the target that waits for one; and, where the setting was
+    fuzzed again once read (SINCE), how many tests its alternatives turn red."""
     from site_common import _test_index
     fns = _test_index()["mods"].get(TARGETS_OF_UNTESTED, {})
+    reads = data["_beside"][READ_GRAPH].get("setting_to_physics_tests", {})
+    since: dict[str, set[str]] = defaultdict(set)
+    for r in data["_beside"][SINCE].get("singles", ()):
+        since[r["setting"]].update(_test_id(t) for t in r["red"])
     out = []
     for v in data["_beside"][MUTATION].get("slack_verdicts", ()):
         if v["verdict"] == "untested":
             s = v["setting"]
-            out.append((s, [f"{TARGETS_OF_UNTESTED}::{f}" for f in fns if f.startswith(f"test_target_{s}_")]))
-    return sorted(out)
+            tests = sorted(reads.get(s, ())) or [f"{TARGETS_OF_UNTESTED}::{f}" for f in fns if f.startswith(f"test_target_{s}_")]
+            out.append({"setting": s, "tests": tests, "read": bool(reads.get(s)),
+                        "red": len(since[s]) if s in since else None})
+    return sorted(out, key=lambda u: u["setting"])
 
 
 def slack_class(data: dict) -> dict[str, str]:
@@ -556,9 +565,11 @@ def score_table(sc: dict) -> str:
     return f"<div class='table-scroll'><table class='data dep-t dep-score'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
 
 
-def untested_list(items: list[tuple[str, list[str]]]) -> str:
-    lis = "".join(f"<li class='untested' data-setting='{_e(s)}'><code class='nm'>{_e(s)}</code> {mark_tests(t)}</li>"
-                  for s, t in items)
+def untested_list(items: list[dict]) -> str:
+    lis = "".join(f"<li class='untested' data-setting='{_e(u['setting'])}' data-red='{'' if u['red'] is None else u['red']}'>"
+                  f"<code class='nm'>{_e(u['setting'])}</code> {mark_tests(u['tests'])}"
+                  + (f" <span class='dep-red'>{sw_html('dep.untested_red', n=u['red'])}</span>" if u["red"] else "") + "</li>"
+                  for u in items)
     return f"<ul class='dep-untested'>{lis}</ul>"
 
 
@@ -633,7 +644,7 @@ def render(data: dict) -> str:
 <h2>{sw_html('dep.sec_score')}</h2>
 <p class="dep-cap">{sw_html('dep.cap_score', killed=sc['killed'], alts=sc['alts'], pct=_pct(sc['killed'], sc['alts']))}</p>
 {score_table(sc)}
-<p class="dep-cap">{sw_html('dep.cap_untested', n=len(un))}</p>
+<p class="dep-cap">{sw_html('dep.cap_untested_since' if un and all(u['read'] for u in un) else 'dep.cap_untested', n=len(un), run=data['_run'])}</p>
 {untested_list(un)}
 </section>
 """ if sc["rows"] else ""

@@ -655,6 +655,7 @@ T = ±1, tick<sup>±2</sup> the doubled axis. A click on a step lights it alone.
 </div>
 </main>
 <script type="application/json" id="data">%%DATA%%</script>
+<script type="application/json" id="hc-labels">[]</script>
 <script>
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
@@ -674,6 +675,9 @@ let playing = true, yaw = 0.5, pitch = 0.28, zoom = 1, persp4 = 0.22, tween = nu
 let step = 0, stepClock = 0, stepHeld = false;                // the ladder: how many steps are lit
 // a reader who asks for less motion gets the standard view standing still; play starts it
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) playing = false;
+const ASK = new URLSearchParams(location.search);
+if (ASK.has("still")) playing = false;                         // a check: the view standing still
+let drawn = [];                                                // the label boxes of this frame (window.__hcLabels)
 const cv = document.getElementById("c"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const lawName = n => D.law_display[n] || n;
@@ -796,6 +800,11 @@ function text(t, x, y, centre) {
     for (const [s, dy] of parts) { ctx.font = dy ? small : font; w += ctx.measureText(s).width; }
     x -= w / 2;
   }
+  let tw = 0;
+  for (const [s, dy] of parts) { ctx.font = dy ? small : font; tw += ctx.measureText(s).width; }
+  ctx.font = font;
+  const px = +font.match(/(\d+)px/)[1];
+  drawn.push({ t, x: centre ? x : x, y: y - px / 2 - 1, w: tw, h: px + 2 });
   ctx.textAlign = "left";
   for (const [s, dy] of parts) {
     ctx.font = dy ? small : font;
@@ -813,14 +822,49 @@ function visible(p) {
   return !!on[p.kind];
 }
 let scr = [];
+let pending = [];                                              // the labels asked for in this frame
+function ask(lines, x, y, r, prio) { pending.push({ lines, x, y, r, prio }); }
+function px(font) { return +font.match(/(\d+)px/)[1]; }
+function textWidth(t, font) {
+  const small = font.replace(/(\d+)px/, (m, n) => Math.round(n * 0.75) + "px");
+  let w = 0;
+  for (const [s, dy] of runs(t)) { ctx.font = dy ? small : font; w += ctx.measureText(s).width; }
+  return w;
+}
+function hit(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
+function placeLabels(W, H, taken) {                            // highest rank first: the 8 places around the point,
+  pending.sort((a, b) => b.prio - a.prio);                     // then nudged up and down; a label that fits nowhere goes
+  for (const L of pending) {
+    const hs = L.lines.map(([, f]) => px(f) + 3), h = hs.reduce((a, b) => a + b, 0);
+    const w = Math.max(...L.lines.map(([t, f]) => textWidth(t, f))) + 2, g = L.r + 3;
+    const spots = [[g, -h / 2], [-g - w, -h / 2], [-w / 2, -g - h], [-w / 2, g],
+                   [g, -g - h], [-g - w, -g - h], [g, g], [-g - w, g]];
+    let box = null;
+    for (let k = 0; k <= 8 && !box; k++) {
+      const shift = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2) * h * 0.75;
+      for (const [dx, dy] of spots) {
+        const c = { x: L.x + dx, y: L.y + dy + shift, w, h };
+        if (c.x < 1 || c.y < 1 || c.x + w > W - 1 || c.y + h > H - 1) continue;
+        if (!taken.some(o => hit(c, o))) { box = c; break; }
+      }
+    }
+    if (!box) continue;
+    taken.push(box);
+    let y = box.y;
+    ctx.textBaseline = "middle";
+    L.lines.forEach(([t, f, col], k) => { ctx.font = f; ctx.fillStyle = col; text(t, box.x + 1, y + hs[k] / 2); y += hs[k]; });
+  }
+  pending = [];
+}
 function draw() {
   const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  drawn = []; pending = [];
   const m = rot();
   scr = P.map(p => project(m, p.v, W, H));
-  const dim = V.ladder ? 0.22 : 1;                             // the ladder: the tesseract stays behind it
+  const dim = V.ladder ? 0.22 : 1;                             // the ladder: only the tesseract's lines stay, faint
   const line = (a, b, col, w, alpha) => {
     ctx.strokeStyle = col; ctx.globalAlpha = alpha * dim; ctx.lineWidth = w;
     ctx.beginPath(); ctx.moveTo(scr[a].x, scr[a].y); ctx.lineTo(scr[b].x, scr[b].y); ctx.stroke(); ctx.globalAlpha = 1;
@@ -833,68 +877,60 @@ function draw() {
     V.slice.forEach(([a, b]) => line(a, b, css("--law"), 1.4, 0.8));
     ctx.setLineDash([]);
     const top = V.slice.flat().reduce((i, j) => scr[j].y < scr[i].y ? j : i);
-    ctx.globalAlpha = dim; ctx.fillStyle = css("--law"); ctx.font = "italic 12px system-ui, sans-serif";
-    ctx.textBaseline = "middle"; text(V.slice_label, scr[top].x + 8, scr[top].y - 12); ctx.globalAlpha = 1;
+    if (!V.ladder) ask([[V.slice_label, "italic 12px system-ui, sans-serif", css("--law")]], scr[top].x, scr[top].y, 2, 75);
   }
+  if (V.ladder) { drawLadder(m, W, H); window.__hcLabels = drawn; expose(); return; }
   const order = P.map((p, i) => i).filter(i => visible(P[i])).sort((a, b) => scr[a].z - scr[b].z);
   const colour = { "corner-even": "--even", "corner-odd": "--odd", axis: "--axis", root: "--root", mid: "--mid",
                    between: "--between", switch: "--switch", bit: "--bit", origin: "--law", quantity: "--muted" };
-  ctx.textBaseline = "middle";
   for (const i of order) {
     const p = P[i], s = scr[i];
     const r = { "corner-even": 4.5, "corner-odd": 4.5, axis: 5, bit: 5, root: 3.6, mid: 2, origin: 3, between: 2.6, switch: 3.2, quantity: 2.6 }[p.kind] * Math.sqrt(s.f);
     const bitq = on.quantities && p.quantities.length > 0 && p.v[3] !== 0;     // a quantity with a bit: off bit = 0
     const showDot = p.kind === "root" ? on.root : p.kind === "axis" ? on.axis : true;
-    ctx.globalAlpha = dim;
     if (showDot) {
       ctx.fillStyle = css(bitq ? "--bit" : colour[p.kind]);
-      ctx.globalAlpha = (p.kind === "mid" ? 0.8 : 1) * dim;
-      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = dim;
+      ctx.globalAlpha = p.kind === "mid" ? 0.8 : 1;
+      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
     }
     if (on.laws && p.laws.length && p.kind !== "between") {
       ctx.strokeStyle = css("--law"); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(s.x, s.y, r + 3, 0, 2 * Math.PI); ctx.stroke();
     }
-    ctx.font = "12px system-ui, sans-serif";
-    let dy = 0;
     if (p.label && ((p.kind === "root" && on.root) || (p.kind === "axis" && on.axis) || p.kind === "bit" || p.kind === "switch")) {
-      ctx.fillStyle = css(colour[p.kind]);
-      ctx.font = p.kind === "switch" ? "bold 12px system-ui, sans-serif" : "12px system-ui, sans-serif";
-      text(p.label, s.x + r + 4, s.y + (p.kind === "switch" ? 12 : 0)); dy = 13;
+      const sw = p.kind === "switch";
+      ask([[p.label, sw ? "bold 12px system-ui, sans-serif" : "12px system-ui, sans-serif", css(colour[p.kind])]],
+          s.x, s.y, r, sw ? 80 : 60);
     }
-    if (p.alpha && (on.root || on.laws)) {
-      ctx.fillStyle = css("--alpha"); ctx.font = "bold 13px serif";
-      ctx.fillText("α", s.x - r - 12, s.y);
-    }
+    if (p.alpha && (on.root || on.laws)) ask([["α", "bold 13px serif", css("--alpha")]], s.x, s.y, r, 55);
     if (on.laws && p.laws.length && (p.kind !== "between" || on.between)) {
       const names = p.laws.map(lawName);
       const t = names.length > 3 ? names.slice(0, 3).join(", ") + ` +${names.length - 3}` : names.join(", ");
-      ctx.fillStyle = css(p.kind === "between" ? "--between" : "--law"); ctx.font = "11px system-ui, sans-serif";
-      text(t, s.x + r + 4, s.y + dy); dy += 13;
+      ask([[t, "11px system-ui, sans-serif", css(p.kind === "between" ? "--between" : "--law")]], s.x, s.y, r, 50);
     }
-    if (bitq) {
-      ctx.fillStyle = css("--bit"); ctx.font = "italic 11px system-ui, sans-serif";
-      text(p.quantities.join(", "), s.x + r + 4, s.y + dy);
-    }
-    ctx.globalAlpha = 1;
+    if (bitq) ask([[p.quantities.join(", "), "italic 11px system-ui, sans-serif", css("--bit")]], s.x, s.y, r, 40);
   }
-  if (V.ladder) drawLadder(m, W, H);
+  placeLabels(W, H, []);
+  window.__hcLabels = drawn; expose();
   if (hover >= 0 && visible(P[hover])) {
     const s = scr[hover];
     ctx.strokeStyle = css("--fg"); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 2 * Math.PI); ctx.stroke();
   }
 }
+function expose() {                                            // a check reads the label boxes from the page
+  if (ASK.has("labels")) document.getElementById("hc-labels").textContent = JSON.stringify(drawn);
+}
 function drawLadder(m, W, H) {                               // the steps tick, bit, length, mass, lit in turn
   const o = project(m, [0, 0, 0, 0], W, H), ax = css("--axis"), red = css("--ladder");
   const a0 = project(m, [-2.5, 0, 0, 0], W, H), a1 = project(m, [2.5, 0, 0, 0], W, H);
+  const fs = W < 600 ? 11 : 12, taken = [];
   ctx.strokeStyle = ax; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.stroke(); ctx.setLineDash([]);
-  ctx.textBaseline = "middle"; ctx.font = "11px system-ui, sans-serif";
   V.powers.forEach(pw => {
     const s = project(m, pw.v, W, H);
     ctx.fillStyle = ax; ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, 2 * Math.PI); ctx.fill();
-    text(pw.label, s.x + 6, s.y - 10);
+    ask([[pw.label, (fs - 1) + "px system-ui, sans-serif", ax]], s.x, s.y, 3, 70);
   });
   ctx.fillStyle = css("--fg"); ctx.beginPath(); ctx.arc(o.x, o.y, 3, 0, 2 * Math.PI); ctx.fill();
   const lit = V.ladder.slice(0, step), pts = lit.map(st => project(m, st.v, W, H));
@@ -904,14 +940,16 @@ function drawLadder(m, W, H) {                               // the steps tick, 
   if (pts.length > 1) {
     ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); pts.slice(1).forEach(s => ctx.lineTo(s.x, s.y)); ctx.stroke();
   }
+  ctx.textBaseline = "middle";
   lit.forEach((st, k) => {
     const s = pts[k];
     ctx.fillStyle = red; ctx.beginPath(); ctx.arc(s.x, s.y, 7, 0, 2 * Math.PI); ctx.fill();
     ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui, sans-serif"; text(String(k + 1), s.x, s.y + 1, true);
-    ctx.fillStyle = red; ctx.font = "bold 13px system-ui, sans-serif"; text(st.step, s.x + 12, s.y - 8);
-    ctx.fillStyle = css("--fg"); ctx.font = "12px system-ui, sans-serif";
-    text(st.formula + "   gen " + st.generation, s.x + 12, s.y + 8);
+    taken.push({ x: s.x - 8, y: s.y - 8, w: 16, h: 16 });
+    ask([[st.step + "   gen " + st.generation, `bold ${fs + 1}px system-ui, sans-serif`, red],
+         [st.formula, `${fs}px system-ui, sans-serif`, css("--fg")]], s.x, s.y, 7, 100);
   });
+  placeLabels(W, H, taken);
 }
 function frac(x) { return x < 0 ? "−" + (-x) : String(x); }
 function showTip(i, mx, my) {
@@ -937,7 +975,7 @@ cv.addEventListener("mousemove", e => {
   }
   let best = -1, bd = 12 * 12;
   P.forEach((p, i) => {
-    if (!visible(p) || !scr[i]) return;
+    if (V.ladder || !visible(p) || !scr[i]) return;
     const d = (scr[i].x - mx) ** 2 + (scr[i].y - my) ** 2;
     if (d < bd || (d === bd && best >= 0 && scr[i].z > scr[best].z)) { bd = d; best = i; }
   });
@@ -975,6 +1013,7 @@ buildControls();
 setView(location.hash === "#si" ? "SI" : location.hash === "#tick" ? "tick" : view);
 syncPlay();
 if (location.hash === "#standard") { standardView(); tween = null; ang.fill(0); yaw = 0.5; pitch = 0.28; }
+syncSliders(); draw();                                         // the first frame at once, before any animation frame
 requestAnimationFrame(tick);
 </script>
 </body>

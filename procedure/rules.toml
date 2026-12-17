@@ -284,8 +284,9 @@ Pairwise covering arrays ([Cohen, Dalal, Fredman and Patton 1997](https://doi.or
 of values of every pair of factors in few runs, since most faults need at most two factors to show
 ([Kuhn, Wallace and Gallo 2004](https://doi.org/10.1109/TSE.2004.24)). Here `covering_array.py` keeps the 724 of 2415
 pairs of load-bearing settings that some test reads together and covers them in 130 rows. The first 20 rows found 94
-pairs of settings acting together that the mutation run had not seen, and 37 rescues: each change alone turns a test
-red, both together leave it green. Such a pair is a lead toward one setting fewer.
+pairs of settings acting together that the mutation run had not seen, and 37 rescues: one change alone turns a test
+red, the other alone does not, and both together leave it green. The second change undoes the first, so the tests see
+only a combination of the two: a lead toward one setting fewer.
 
 Temporal coupling, or logical coupling ([Gall, Hajek and Jazayeri 1998](https://doi.org/10.1109/ICSM.1998.738508)), reads the
 history for files that change together though neither uses the other. Here `temporal_coupling.py` found 41 such pairs

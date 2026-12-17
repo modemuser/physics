@@ -1170,6 +1170,27 @@ details.dep-table summary { cursor: pointer; font: 14px/1.4 var(--font-ui); colo
 table.dep-t thead th { text-transform: none; }
 table.dep-t td code { white-space: normal; overflow-wrap: anywhere; }
 table.dep-t td code.nm { white-space: nowrap; overflow-wrap: normal; }
+svg.dep g.read:hover rect { stroke: var(--fg); stroke-width: 1.2; }
+ul.dep-cmds { list-style: none; padding: 0; margin: 0.3rem 0 0; font: 13px/1.45 var(--font-ui); color: var(--muted); }
+ul.dep-cmds li { margin: 0.15rem 0; }
+ul.dep-cmds code { white-space: normal; overflow-wrap: anywhere; }
+.dep-cap.dep-lead { color: var(--fg); font-size: 15px; }
+ol.dep-rescues { list-style: none; padding: 0; margin: 0.8rem 0 1rem; display: grid; gap: 0.45rem; max-width: 56rem; }
+li.rescue { border: 1px solid var(--rule-mid); border-radius: 6px; padding: 0.4rem 0.7rem 0.45rem; }
+.rp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.7rem; }
+.rp-n { font: 600 15px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; min-width: 1.5rem; text-align: right; color: var(--fg); }
+.rp-pair { font-size: 14px; }
+.rp-pair code { white-space: nowrap; }
+svg.dep-k { width: 10px; height: 10px; margin: 0 0.25rem 0 0.1rem; vertical-align: 0; }
+.rp-tags { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+.dep-tag { font: 12px/1.35 var(--font-ui); color: var(--muted); border: 1px solid var(--rule-mid); border-radius: 9px; padding: 0 0.45rem; }
+ul.rp-alts { list-style: none; margin: 0.2rem 0 0 2.2rem; padding: 0; font: 13px/1.5 var(--font-ui); color: var(--muted); }
+ul.rp-alts code.alt { white-space: normal; overflow-wrap: anywhere; color: var(--fg); }
+details.dep-other summary { cursor: pointer; font: 14px/1.4 var(--font-ui); color: var(--link); margin: 0.4rem 0; }
+ul.dep-untested { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.dep-red { font: 13px/1.4 var(--font-ui); color: var(--muted); }
+table.dep-score { max-width: 40rem; }
+@media (max-width: 520px) { ul.rp-alts { margin-left: 0.4rem; } }
 
 /* Web papers and long pages */
 .wb a, .wb a:visited { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); }

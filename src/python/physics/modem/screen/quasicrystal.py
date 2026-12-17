@@ -102,6 +102,53 @@ def shown_share(offsets: Sequence[Sequence[int]], W: Poly | None = None) -> floa
     return area(P) / area(W)
 
 
+def _inside_poly(p: Sequence[float], poly: Sequence[Sequence[float]]) -> bool:
+    n = len(poly)
+    cross = [(poly[(i + 1) % n][0] - poly[i][0]) * (p[1] - poly[i][1])
+             - (poly[(i + 1) % n][1] - poly[i][1]) * (p[0] - poly[i][0]) for i in range(n)]
+    return all(c >= -1e-12 for c in cross) or all(c <= 1e-12 for c in cross)
+
+
+def is_shown(v: Sequence[int], W: Poly | None = None) -> bool:
+    """A lattice vector's holon is shown on the screen when its hidden part lies in the window."""
+    return _inside_poly(hidden(v), window() if W is None else W)
+
+
+def patch(radius: float) -> dict[str, Any]:
+    """The screen within a disc of the given radius about one holon: the shown A4 holons (x on V_(5,1), shown when
+    their hidden part lies in the window), the edges between them of the three lengths d/phi, d, phi d (d the most
+    common nearest distance near the centre), the window's ten vertices and its 30 corners (the sums of 1 to 4 of the
+    day's five chronons, in V_(5,2)). The same patch the paper's figure draws (paper/figures/make_screen.py)."""
+    from physics.math import alphabet, e8
+    from physics.math.e8 import bracket
+    basis = np.array(screen.a4_basis(), dtype=np.int64)
+    gram = basis @ e8.CARTAN @ basis.T
+    coeffs = np.array(bracket.lattice_vectors_up_to(radius ** 2 + 2.5, gram), dtype=np.int64)
+    pts = coeffs @ basis
+    xy_all = np.array([screen.project_screen(p) for p in pts], dtype=float)
+    hid_all = np.array([hidden(p) for p in pts], dtype=float)
+    win = window()
+    keep = np.array([_inside_poly(h, win) for h in hid_all]) & (np.linalg.norm(xy_all, axis=1) <= radius + 1e-9)
+    xy = xy_all[keep]
+    xy = xy[sorted(range(len(xy)), key=lambda i: (round(float(xy[i, 0]), 8), round(float(xy[i, 1]), 8)))]
+    dmat = np.linalg.norm(xy[:, None, :] - xy[None, :, :], axis=2)
+    np.fill_diagonal(dmat, np.inf)
+    inner_nearest = np.round(dmat[np.linalg.norm(xy, axis=1) < radius * 0.5].min(axis=1), 6)
+    vals, counts_ = np.unique(inner_nearest, return_counts=True)
+    d_edge = float(vals[np.argmax(counts_)])
+    phi = alphabet.phi()
+    lengths = (d_edge / phi, d_edge, d_edge * phi)
+    edges = [[i, j, kind] for i in range(len(xy)) for j in range(i + 1, len(xy))
+             for kind, target in enumerate(lengths) if abs(float(dmat[i, j]) - target) < 1e-5]
+    corners = [list(hidden([sum(c) for c in zip(*comb)]))
+               for k in range(1, 5) for comb in itertools.combinations(screen.five_chi(), k)]
+    rho = area(win) / math.sqrt(5.0)
+    return {"radius": float(radius), "density": float(rho), "expected_count": float(rho * alphabet.half_turn() * radius ** 2),
+            "count": int(len(xy)), "edge_length": d_edge, "edge_lengths": [float(v) for v in lengths],
+            "points": [[float(x), float(y)] for x, y in xy], "edges": edges,
+            "window_vertices": [[float(x), float(y)] for x, y in win], "window_corners": corners}
+
+
 def loops() -> list[dict[str, Any]]:
     """The electron's shortest mass loops (run 2271): the holons each passes, as offsets from its start."""
     out: list[dict[str, Any]] = []

@@ -52,3 +52,22 @@ default link order (physics.modem.stack.links); particles from today's dictionar
 - χ (as a cell) → chronon
 - the five χ / tick-frame particle names → the dictionary's multiplets (physics.math.kind)
 - old-map ids (none carried); claims linked: CRY-1508, CRY-1588, CRY-1893, CRY-1583, CRY-1057, CRY-1620
+
+## 17 Dec: the modem shown whole (Tom: "The modem is complex ... the crown jewel"; the coil alone was "a squiggly line")
+
+The layer of the modem is now one chain (a nav of five linked blocks, each with a live reading) and five panels on the
+one clock and the one root, every number from the package:
+
+- a, modulation: the bits as the steady part plus the carriers 2, 3, 5 (cosines fitted to the exact ring values of
+  modulation.tick_sides.word_carrier), the bits' spectrum (lines only at the periods 1, 2, 3, 5), the brightness on each
+  part (modulation.brightness_of, adding to 2); the coil stays as a small element under it;
+- b, projection: the sphere with every class's latitude and Mercator's chart with every class's height
+  (projection.from_counts), the reading point u = -1/4 with 1/alpha = 128 (projection.reading_point, fine_structure);
+- c, the stack: frames of E8 drawn in its Coxeter plane (lattice.coxeter_element), the chronon's level over a year
+  (stack.levels.level_after), each tick coloured by its link (stack.links), E9's diagram with its marks (math.e8.en,
+  math.counts.MARKS: squares add to the year, 120), the root's frame (stack.frame);
+- d, the screen: the holographic quasicrystal of the paper's figure, now drawn live from
+  modem.screen.quasicrystal.patch (shown holons within R = 9, edges in three golden lengths, the window and its 30
+  corners), with the chosen particle's chronons turned by the tick: arrows on the screen, dots in the window
+  (quasicrystal.is_shown). The figure left the named-laws page;
+- e, demodulation: the height back to the shares, the rings back to the bits, the bits back to the counts.

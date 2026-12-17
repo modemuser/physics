@@ -16,7 +16,21 @@ Every number the page shows is the package's, recomputed here:
   (g) today's words: the page passes check_forbidden's tokens and the retired names of test_layout_names, carries no
       old-map record id, and every claims/ link names a record of registry/results/;
   (e) the page: three layers in the order machine, modem, spacetime; at most 4 buttons or inputs a layer;
-      no external URL in a script or stylesheet (the site's own analytics snippet excepted, as everywhere).
+      no external URL in a script or stylesheet (the site's own analytics snippet excepted, as everywhere);
+  (m) the modem whole (Tom, 17 Dec: "The modem is complex ... the crown jewel"): five linked panels in the layer of
+      the modem, modulation, projection, the stack, the screen and demodulation, each a canvas with its caption, joined
+      by one chain set above them (a group, not a nav: the site bar is the one nav); every number they draw is the package's:
+        modulation   each root's three carriers as waves that pass through the ring values at every whole tick, its
+                     spectrum (lines only at the periods 1, 2, 3, 5; Parseval), its brightness on each part (adds to 2);
+        projection   the classes' latitudes and heights, the reading point u = -1/4 with 1/alpha = 128;
+        the stack    E9's marks (squares add to the year, 120; the null vector of E9's form), each root's level on
+                     the stack over a year (stack.levels), its frame of four day sums (stack.frame), E8 drawn in the
+                     plane of its Coxeter element (eight rings of thirty, turned by a thirtieth of a turn);
+        the screen   the shown holons in the disc, their edges and the window with its 30 corners, all equal to
+                     physics.modem.screen.quasicrystal, and each chronon's part on the screen and in the window;
+        demodulation the counts read back: (E, Q) = 30 (alpha, omega), u = tanh phi;
+  (s) the screen's figure lives on the modem page, not on the named laws (Tom, 17 Dec: "it should go on the modem page");
+  (i) with a browser: every canvas carries ink for a reader who asks for less motion (a still, full picture).
 
     python3 tools/test_modem_page.py            builds into a temporary site and checks it
 """
@@ -349,6 +363,191 @@ def check_bar(page: str) -> None:
         assert not re.search(r"overflow(-[xy])?:(hidden|auto|scroll)", rule), f".mp-wrap makes a scroll box, the bar cannot stick: {rule}"
 
 
+PANELS = ("modulation", "projection", "stack", "screen", "demodulation")
+
+
+def check_panels(page: str) -> None:
+    """Five panels, in order, in the layer of the modem, each a canvas with a label and a caption; one chain above."""
+    body = re.search(r"<section[^>]*id='layer-modem'.*?</section>", page, re.S).group(0)
+    ids = re.findall(r"<figure[^>]*id='mp-p-([a-z]+)'", body)
+    assert tuple(ids) == PANELS, ids
+    for name in PANELS:
+        fig = re.search(rf"<figure[^>]*id='mp-p-{name}'.*?</figure>", body, re.S).group(0)
+        cv = re.search(rf"<canvas id='mp-c-{name}'([^>]*)>", fig)
+        assert cv, f"panel {name} has no canvas mp-c-{name}"
+        assert "role='img'" in cv.group(1) and "aria-label='" in cv.group(1), f"panel {name}: canvas unlabelled"
+        assert "<figcaption" in fig, name
+    chain = re.search(r"<div[^>]*id='mp-chain'.*?</div><!-- mp-chain -->", body, re.S)
+    assert chain, "the chain that joins the panels"
+    for name in PANELS:
+        assert f"href='#mp-p-{name}'" in chain.group(0), f"the chain links {name}"
+    js = page.split("<script id='modem-js'>", 1)[1]
+    for name in PANELS:
+        assert f"mp-c-{name}" in js, f"the script draws {name}"
+
+
+def _cos_wave(params, t: float) -> float:
+    return sum(A * math.cos(2 * math.pi * k * t / q + ph) for q, k, A, ph in params)
+
+
+def check_modulation_panel(d: dict) -> None:
+    lit = {1, 2, 3, 5}
+    for i, rt in enumerate(ROOTS):
+        r = d["machine"]["roots"][i]
+        g = readout.bits(tuple(rt))
+        for q in (2, 3, 5):
+            params = [(q, k, A, ph) for k, A, ph in r["waves"][str(q)]]
+            for t in range(30):
+                assert abs(_cos_wave(params, t) - float(TS.word_carrier(g, q)[t])) < 1e-9, (i, q, t)
+        sp = r["spectrum"]
+        assert len(sp) == 16
+        G = np.fft.fft(np.array(g, dtype=float)) / 30
+        for k in range(16):
+            period = 30 // math.gcd(k, 30)
+            want = abs(G[k]) ** 2 * (1 if k in (0, 15) else 2)
+            assert abs(sp[k] - want) < 1e-9, (i, k)
+            if period not in lit:
+                assert sp[k] < 1e-12, (i, k, period)
+        assert abs(sum(sp) - sum(x * x for x in g) / 30) < 1e-9
+        assert abs(sp[0] - (r["f"] / 30) ** 2) < 1e-12
+        br = {int(k): Fraction(v) for k, v in r["brightness"].items()}
+        assert br == {q: Mo.brightness_of(tuple(rt), q) for q in (1, 2, 3, 5)}, i
+        assert sum(br.values()) == 2
+
+
+def check_projection_panel(d: dict, page: str) -> None:
+    mo = d["modem"]
+    assert Fraction(mo["reading_u"]) == Fraction(-1, 4) and round(mo["inverse_alpha_reading"]) == 128
+    fig = re.search(r"<figure[^>]*id='mp-p-projection'.*?</figure>", page, re.S).group(0)
+    assert "−1/4" in fig or "-1/4" in fig, "the reading point is named in the projection's caption"
+    assert ">128<" in fig or " 128" in fig, "one over alpha at the reading point, 128"
+    for c in d["classes"]:
+        h = P.from_counts(c["E"], c["Q"])
+        assert abs(c["theta"] - h.theta) < TOL
+
+
+def check_stack_panel(d: dict, page: str) -> None:
+    from physics.math.e8 import en
+    from physics.modem.stack import levels as LV, frame as F
+    S = d["stack"]
+    marks = S["marks"]
+    assert sum(m * m for m in marks) == S["year"] == counts.YEAR == 120 == 4 * tick.DAY
+    assert sorted(marks) == sorted(counts.MARKS)
+    C9 = np.array(en.cartan(9), dtype=np.int64)
+    assert not np.any(C9 @ np.array(marks, dtype=np.int64)), "the marks are the null vector of E9's form"
+    edges = {tuple(sorted(e)) for e in S["edges"]}
+    assert edges == {(i, j) for i in range(9) for j in range(i + 1, 9) if C9[i, j] != 0}
+    cox = np.array(S["cox"], dtype=float)
+    assert cox.shape == (240, 2)
+    radii = sorted({round(float(np.hypot(*p)), 6) for p in cox})
+    assert len(radii) == 8, radii                               # eight rings of thirty
+    c = lattice.coxeter_element()
+    idx = {tuple(r): i for i, r in enumerate(ROOTS)}
+    ang = 2 * math.pi / 30
+    for i, rt in enumerate(ROOTS):
+        j = idx[tuple(int(x) for x in c @ np.array(rt, dtype=np.int64))]
+        x, y = cox[i]
+        turned = [(x * math.cos(s * ang) - y * math.sin(s * ang), x * math.sin(s * ang) + y * math.cos(s * ang)) for s in (1, -1)]
+        assert min(math.dist(tp, cox[j]) for tp in turned) < 1e-9, i
+    for i, rt in enumerate(ROOTS):
+        r = d["machine"]["roots"][i]
+        assert r["levels"] == [LV.level_after(tuple(rt), T) for T in range(counts.YEAR + 1)], i
+        fr = F.frame(tuple(rt))
+        assert r["frame"] == list(fr) and r["own_time"] == F.own_time(fr) and r["interval"] == F.interval(fr)
+        assert r["kind"] == F.kind_of_vector(F.on_links(fr))
+    fig = re.search(r"<figure[^>]*id='mp-p-stack'.*?</figure>", page, re.S).group(0)
+    assert "120" in fig
+
+
+def _inside(p, poly) -> bool:
+    n = len(poly)
+    cr = [(poly[(i + 1) % n][0] - poly[i][0]) * (p[1] - poly[i][1]) - (poly[(i + 1) % n][1] - poly[i][1]) * (p[0] - poly[i][0])
+          for i in range(n)]
+    return all(x >= -1e-12 for x in cr) or all(x <= 1e-12 for x in cr)
+
+
+def check_screen_panel(d: dict, page: str) -> None:
+    import itertools
+    from physics.modem import screen as SC
+    from physics.modem.screen import quasicrystal as QC
+    sys.path.insert(0, os.path.join(ROOT, "src", "python", "physics", "tests"))
+    import test_screen_figure as TSF
+    S = d["screen"]
+    win = QC.window()
+    assert len(S["window"]) == len(win) == 10
+    assert np.allclose(np.array(S["window"]), np.array(win), atol=1e-9)
+    five = SC.five_chi()
+    want = sorted(tuple(round(v, 9) for v in QC.hidden([sum(c) for c in zip(*comb)]))
+                  for k in range(1, 5) for comb in itertools.combinations(five, k))
+    got = sorted(tuple(round(v, 9) for v in p) for p in S["corners"])
+    assert len(S["corners"]) == len(want) == 30 and np.allclose(np.array(got), np.array(want), atol=1e-8)
+    exp = TSF._expected_shown_in_disc(S["radius"])
+    pts = np.array(S["points"], dtype=float)
+    assert pts.shape == exp.shape and S["count"] == len(exp)
+    a = np.array(sorted((round(float(x), 8), round(float(y), 8)) for x, y in pts))
+    b = np.array(sorted((round(float(x), 8), round(float(y), 8)) for x, y in exp))
+    assert np.allclose(a, b, atol=1e-7)
+    lens = S["edge_lengths"]
+    assert abs(lens[1] / lens[0] - SC.PHI) < 1e-9 and abs(lens[2] / lens[1] - SC.PHI) < 1e-9
+    for i, j, kind in S["edges"]:
+        assert abs(math.dist(pts[i], pts[j]) - lens[kind]) < 1e-6
+    assert [tuple(ROOTS[i]) for i in S["five"]] == [tuple(c) for c in five]
+    w = tick.tick_matrix()
+    idx = {tuple(r): i for i, r in enumerate(ROOTS)}
+    for i, rt in enumerate(ROOTS):
+        r = d["machine"]["roots"][i]
+        assert np.allclose(r["screen"], SC.project_screen(rt), atol=1e-9)
+        assert np.allclose(r["hidden"], QC.hidden(rt), atol=1e-9)
+        assert r["shown"] == _inside(QC.hidden(rt), win), i
+        assert d["machine"]["next"][i] == idx[tuple(int(x) for x in w @ np.array(rt, dtype=np.int64))]
+    fig = re.search(r"<figure[^>]*id='mp-p-screen'.*?</figure>", page, re.S).group(0)
+    txt = re.sub(r"<[^>]+>", " ", fig)
+    assert re.search(r"\b30\b", txt) and re.search(rf"\b{S['count']}\b", txt), "the caption names the corners and the count"
+
+
+def check_demodulation_panel(d: dict) -> None:
+    for c in d["classes"]:
+        a, o = Fraction(c["alpha"]), Fraction(c["omega"])
+        assert (c["E"], c["Q"]) == (30 * a, 30 * o) and a + o == 1 and o - a == Fraction(c["u"])
+        if c["phi"] is not None:
+            assert abs(math.tanh(c["phi"]) - float(Fraction(c["u"]))) < TOL
+
+
+def check_screen_moved() -> None:
+    """The screen's figure left the named laws for the modem page."""
+    src = open(os.path.join(ROOT, "tools", "build_status.py"), encoding="utf-8").read()
+    assert "screen.svg" not in src and "screen-figure" not in src, "the named laws still carry the screen"
+    shots = open(os.path.join(ROOT, "tools", "site_shots.py"), encoding="utf-8").read()
+    assert "laws-screen" not in shots and "visuals/modem.html#mp-p-screen" in shots
+
+
+def check_ink(tmp: str) -> str:
+    """Every canvas of the page carries ink under prefers-reduced-motion (needs Chrome; skipped without it)."""
+    import time
+    from check_site_nav import CHROME_BIN, _cdp_session, _eval, _wait_ready
+    if not os.path.isfile(CHROME_BIN) or os.environ.get("MODEM_BROWSER") == "0":
+        return "skipped: no browser"
+    ink_js = ("(function(){return Array.from(document.querySelectorAll('canvas')).map(function(c){"
+              "var d;try{d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;}catch(e){return [c.id,-1];}"
+              "var n=0,k=0;for(var i=3;i<d.length;i+=4*13){k++;if(d[i]>0)n++;}return [c.id,n/Math.max(k,1),c.width,c.height];});})()")
+    out = []
+    with _cdp_session(tmp) as (cdp, base):
+        assert cdp is not None, base
+        cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-reduced-motion", "value": "reduce"}]})
+        for w, h, mob in ((1280, 900, False), (390, 844, True)):
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": mob})
+            cdp.call("Page.navigate", {"url": f"{base}/visuals/modem.html"})
+            _wait_ready(cdp, settle=0.3)
+            time.sleep(1.0)
+            got = {c[0]: c for c in (_eval(cdp, ink_js) or [])}
+            for name in PANELS:
+                assert f"mp-c-{name}" in got, (w, name, sorted(got))
+            for cid, ink, cw, ch in got.values():
+                assert cw > 0 and ch > 0 and ink >= 0.005, f"{w}px: canvas {cid} blank under reduced motion ({ink:.4f})"
+            out.append(f"{w}px: {len(got)} canvases inked")
+    return "; ".join(out)
+
+
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="modem_page_")
     page, d = _build(tmp)
@@ -361,7 +560,15 @@ def main() -> int:
                      ("beta", lambda: check_beta(d, page)),
                      ("first bit", lambda: check_first_bit(d, page)),
                      ("route", lambda: check_route(d, page)), ("marks", lambda: check_marks(page)),
-                     ("two", lambda: check_two(d)), ("bar", lambda: check_bar(page))):
+                     ("two", lambda: check_two(d)), ("bar", lambda: check_bar(page)),
+                     ("panels", lambda: check_panels(page)),
+                     ("modulation panel", lambda: check_modulation_panel(d)),
+                     ("projection panel", lambda: check_projection_panel(d, page)),
+                     ("stack panel", lambda: check_stack_panel(d, page)),
+                     ("screen panel", lambda: check_screen_panel(d, page)),
+                     ("demodulation panel", lambda: check_demodulation_panel(d)),
+                     ("screen moved", check_screen_moved),
+                     ("ink", lambda: print("  ", check_ink(tmp)))):
         try:
             fn()
             print(f"PASS {name}")

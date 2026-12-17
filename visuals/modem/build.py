@@ -35,12 +35,17 @@ from physics.modem import modem as MM, modulation as Mo, projection as P  # noqa
 from physics.modem.projection import reading_point as RP  # noqa: E402
 from physics.modem.stack import links as L  # noqa: E402
 from physics.modem.modulation import tick_sides as TS  # noqa: E402
+from physics.modem import screen as SC  # noqa: E402
+from physics.modem.screen import quasicrystal as QC  # noqa: E402
+from physics.modem.stack import frame as FR, levels as LV  # noqa: E402
+from physics.math.e8 import en  # noqa: E402
 from physics.observer import spacetime  # noqa: E402
 from site_common import (  # noqa: E402
     SITE_TITLE, breadcrumb, nav_section_for, section_by_key, site_head_scripts, site_nav, theme_toggle_script,
 )
 from site_words import sw, sw_html  # noqa: E402
 
+SCREEN_RADIUS = 9.0              # the disc of the screen drawn about one holon (the paper's figure's radius)
 PER_TICK = 4                      # samples a tick for drawing the carriers' waves between whole ticks
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
@@ -90,6 +95,66 @@ def _carrier_wave(root, q: int) -> dict:
             "brightness": str(Mo.brightness_of(root, q))}
 
 
+def _waves(ring: list) -> list[list[float]]:
+    """A carrier's ring of q values (one a place, t mod q) as cosines: c(t) = sum A cos(2 pi k t / q + ph), [k, A, ph]."""
+    q = len(ring)
+    v = np.array([float(Fraction(x)) for x in ring])
+    V = np.fft.fft(v)
+    out = []
+    for k in range(1, q // 2 + 1):
+        if 2 * k == q:
+            out.append([k, _r(V[k].real / q), 0.0])
+        elif abs(V[k]) > 1e-12:
+            out.append([k, _r(2 * abs(V[k]) / q), _r(float(np.angle(V[k])))])
+    return out
+
+
+def _spectrum(g) -> list[float]:
+    """One-sided power of the day's thirty bits at k = 0..15 (Parseval: the sum is the mean of g squared)."""
+    G = np.fft.fft(np.array(g, dtype=float)) / len(g)
+    n2 = len(g) // 2
+    return [_r(abs(G[k]) ** 2 * (1 if k in (0, n2) else 2)) for k in range(n2 + 1)]
+
+
+def _coxeter_plane(roots) -> list[list[float]]:
+    """E8 drawn in the plane of its Coxeter element c: <a, z> for z the eigenvector of c at e^(2 pi i/30); c turns the
+    picture by a thirtieth of a turn, and the 240 roots fall on eight rings of thirty."""
+    c = lattice.coxeter_element().astype(float)
+    vals, vecs = np.linalg.eig(c)
+    k = int(np.argmin(np.abs(vals - np.exp(2j * math.pi / tick.DAY))))
+    z = vecs[:, k]
+    G = CARTAN.astype(float)
+    p = [complex(np.array(r, dtype=float) @ G @ z) for r in roots]
+    s = max(abs(x) for x in p)
+    return [[_r(x.real / s), _r(x.imag / s)] for x in p]
+
+
+def _diagram() -> dict:
+    """E9's diagram (E_n's chain at n = 9): nodes, edges, marks (the null vector of its form), a layout: the longest
+    path on a line and the short arm above its node."""
+    C = np.array(en.cartan(9), dtype=np.int64)
+    n = len(C)
+    marks = list(counts.MARKS[1:]) + [counts.MARKS[0]]          # node 0 of affine E8 is E9's last node
+    edges = [[i, j] for i in range(n) for j in range(i + 1, n) if C[i, j]]
+    nb = {i: [j for j in range(n) if j != i and C[i, j]] for i in range(n)}
+
+    def far(a: int) -> list[int]:
+        best, stack = [a], [[a]]
+        while stack:
+            path = stack.pop()
+            if len(path) > len(best):
+                best = path
+            stack.extend(path + [j] for j in nb[path[-1]] if j not in path)
+        return best
+    line = far(far(0)[-1])
+    pos = {v: [i, 0] for i, v in enumerate(line)}
+    for v in range(n):
+        if v not in pos:
+            u = next(j for j in nb[v] if j in pos)
+            pos[v] = [pos[u][0], 1]
+    return {"marks": marks, "edges": edges, "pos": [pos[i] for i in range(n)]}
+
+
 def _hinge(E: int, Q: int) -> dict:
     h = P.from_counts(E, Q)
     finite = abs(h.u) < 1
@@ -108,17 +173,37 @@ def _default_root(members: list[int], mach_roots: list[dict]) -> int:
 def compute() -> dict:
     roots = [tuple(r) for r in ROOTS]
     rings = _tick_rings()
+    win = QC.window()
     mach_roots = []
     for rt in roots:
         E, Q = readout.counts(rt)
         g = readout.bits(rt)
         rings_of = {str(q): [str(v) for v in TS.word_carrier(g, q)[:q]] for q in (2, 3, 5)}
+        fr = FR.frame(rt)
         mach_roots.append({"root": list(rt), "bits": list(g), "E": E, "Q": Q, "f": day_sums.day_sum(rt),
-                           "rings": rings_of})
+                           "rings": rings_of, "waves": {q: _waves(v) for q, v in rings_of.items()},
+                           "spectrum": _spectrum(g), "brightness": {str(q): str(Mo.brightness_of(rt, q)) for q in (1, 2, 3, 5)},
+                           "screen": [_r(v) for v in SC.project_screen(rt)], "hidden": [_r(v) for v in QC.hidden(rt)],
+                           "shown": QC.is_shown(rt, win),
+                           "levels": [LV.level_after(rt, T) for T in range(counts.YEAR + 1)],
+                           "frame": list(fr), "own_time": FR.own_time(fr), "interval": FR.interval(fr),
+                           "kind": FR.kind_of_vector(FR.on_links(fr))})
 
     by_class: dict[tuple[int, int], list[int]] = {}
     for i, r in enumerate(mach_roots):
         by_class.setdefault((r["E"], r["Q"]), []).append(i)
+    idx0 = {r: i for i, r in enumerate(roots)}
+    wm = tick.tick_matrix()
+    nxt = [idx0[tuple(int(x) for x in wm @ np.array(r, dtype=np.int64))] for r in roots]
+    patch = QC.patch(SCREEN_RADIUS)
+    r9 = lambda pts: [[round(float(x), 9), round(float(y), 9)] for x, y in pts]  # noqa: E731
+    screen_d = {"radius": patch["radius"], "count": patch["count"], "density": _r(patch["density"]),
+                "expected_count": _r(patch["expected_count"]), "edge_lengths": [_r(v) for v in patch["edge_lengths"]],
+                "points": r9(patch["points"]), "edges": patch["edges"], "window": r9(patch["window_vertices"]),
+                "corners": r9(patch["window_corners"]), "five": [idx0[tuple(c)] for c in SC.five_chi()]}
+    dia = _diagram()
+    stack_d = {"cox": _coxeter_plane(roots), "marks": dia["marks"], "edges": dia["edges"], "pos": dia["pos"],
+               "year": counts.YEAR, "day": tick.DAY, "links": counts.LINKS}
     classes = []
     for (E, Q), members in sorted(by_class.items(), key=lambda kv: kv[0][1] - kv[0][0]):
         classes.append({"E": E, "Q": Q, "count": len(members), **_hinge(E, Q)})
@@ -165,7 +250,8 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "machine": {"day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "per_tick": PER_TICK, "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
+        "screen": screen_d, "stack": stack_d,
+        "machine": {"next": nxt, "day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "per_tick": PER_TICK, "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
                     "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
                                 "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
                                 "meeting": [t % len(mach_roots[0]["rings"][str(q)]) for t in range(tick.DAY)]}
@@ -226,6 +312,63 @@ def _crumb() -> str:
     return breadcrumb(trail, sw("mp.title"))
 
 
+PANEL_KEYS = (("modulation", "mod"), ("projection", "proj"), ("stack", "stack"), ("screen", "screen"),
+              ("demodulation", "demod"))
+
+
+def _chain() -> str:
+    """The modem's five parts as one chain: up from the machine through modulation, projection, the stack and the
+    screen to spacetime; back down by demodulation. Each block links its panel; its last line is read live."""
+    blocks = []
+    for k, (name, key) in enumerate(PANEL_KEYS[:4]):
+        blocks.append(f"<a class='mp-blk mp-blk-{name}' href='#mp-p-{name}'><span class='mp-blk-n'>{'abcd'[k]}</span>"
+                      f"<b>{sw_html(f'mp.{key}_name')}</b><span class='mp-blk-s'>{sw_html(f'mp.{key}_short', e9='E9')}</span>"
+                      f"<span class='mp-live' id='mp-live-{name}'></span></a>")
+    arrows = "<span class='mp-arr' aria-hidden='true'>→</span>"
+    up = arrows.join(blocks)
+    return f"""    <div class='mp-chain' id='mp-chain' role='group' aria-label='{sw_html("mp.chain_label")}'>
+      <div class='mp-lane mp-lane-up'><span class='mp-end'><span>E<sub>8</sub></span><small>{sw_html('mp.from_machine')}</small></span>{arrows}{up}{arrows}<span class='mp-end'><span>E<sub>12</sub></span><small>{sw_html('mp.to_spacetime')}</small></span></div>
+      <div class='mp-lane-tag'><span>↑ {sw_html('mp.up')}</span><span>↓ {sw_html('mp.down')}</span></div>
+      <div class='mp-lane mp-lane-down'><span class='mp-arr' aria-hidden='true'>←</span><a class='mp-blk mp-blk-demodulation' href='#mp-p-demodulation'><span class='mp-blk-n'>e</span><b>{sw_html('mp.demod_name')}</b><span class='mp-blk-s'>{sw_html('mp.demod_short')}</span><span class='mp-live' id='mp-live-demodulation'></span></a><span class='mp-arr' aria-hidden='true'>←</span></div>
+    </div><!-- mp-chain -->"""
+
+
+def _panels(d: dict) -> str:
+    mo, sc, stk, m = d["modem"], d["screen"], d["stack"], d["machine"]
+    inv = f"{mo['inverse_alpha_reading']:.0f}"
+    caps = {
+        "modulation": f"{sw_html('mp.mod_cap', day=m['day'], carriers=_fmt_list([q for q in mo['lit'] if q > 1]))} "
+                      f"{sw_html('mp.mod_cap2', lit=_fmt_list(mo['lit']), dark=_fmt_list(mo['dark']), two=2)} {_claim('parts')}",
+        "projection": f"{sw_html('mp.proj_cap')} {sw_html('mp.proj_cap2', u=mo['reading_u'].replace('-', '−'), omega=mo['reading_omega'], inv=inv)} {_claim('projection')}",
+        "stack": f"{sw_html('mp.stack_cap', e8='E8', rings=len(m['coxeter_rings']), day=m['day'])} "
+                 f"{sw_html('mp.stack_cap2', e9='E9', year=stk['year'], links=stk['links'])} {_claim('tick12')}",
+        "screen": f"{sw_html('mp.screen_cap', radius=int(sc['radius']), count=sc['count'])} "
+                  f"{sw_html('mp.screen_cap2', corners=len(sc['corners']))} {sw_html('mp.screen_cap3')}",
+        "demodulation": f"{sw_html('mp.demod_cap')} {_claim('bits')}",
+    }
+    formulas = {
+        "modulation": "g<sub>t</sub> = f/30 + Σ<sub>q=2,3,5</sub> Σ<sub>k</sub> A<sub>q,k</sub> cos(2πkt/q + φ<sub>q,k</sub>), "
+                      "&nbsp; |P<sub>1</sub>α|² + |P<sub>2</sub>α|² + |P<sub>3</sub>α|² + |P<sub>5</sub>α|² = 2",
+        "projection": "u = ω − α = sin θ = tanh φ, &nbsp; cos θ cosh φ = 1, &nbsp; 1/α<sub>em</sub> = ℶ/(1 − u²)",
+        "stack": "s<sub>0</sub>(α, n) = (s<sub>θ</sub>α, n + ⟨α, θ⟩), &nbsp; α + nδ ↦ α, &nbsp; Σ m<sub>i</sub>² = ℶ = 4ℸ",
+        "screen": "x ∈ A<sub>4</sub> = E<sub>8</sub> ∩ V<sub>5</sub> ↦ (x<sub>∥</sub> ∈ V<sub>5,1</sub>, x<sub>⊥</sub> ∈ V<sub>5,2</sub>), "
+                  "&nbsp; shown ⇔ x<sub>⊥</sub> ∈ W",
+        "demodulation": "φ ↦ u = tanh φ ↦ (α, ω) = ((1 − u)/2, (1 + u)/2) ↦ (E, Q) = 30 (α, ω)",
+    }
+    out = []
+    for k, (name, key) in enumerate(PANEL_KEYS):
+        extra = ""
+        if name == "modulation":
+            extra = (f"\n      <canvas id='mp-modem' class='mp-canvas mp-coil' role='img' aria-label='{sw_html('mp.coil_alt')}'></canvas>"
+                     f"\n      <p class='mp-small'>{sw_html('mp.coil_cap')}</p>")
+        out.append(f"""    <figure class='mp-panel' id='mp-p-{name}'>
+      <h3><span class='mp-blk-n'>{'abcde'[k]}</span> {sw_html(f'mp.{key}_name')} <span class='mp-sub'>{sw_html(f'mp.{key}_short', e9='E9')}</span></h3>
+      <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{sw_html(f"mp.{key}_alt")}'></canvas>{extra}
+      <figcaption><p class='mp-formula'>{formulas[name]}</p><p>{caps[name]}</p><p class='mp-read' id='mp-read-{name}'></p></figcaption>
+    </figure>""")
+    return "\n".join(out)
+
+
 def _fmt_list(xs) -> str:
     return ", ".join(str(x) for x in xs)
 
@@ -234,7 +377,10 @@ def render(d: dict) -> str:
     m, mo, st = d["machine"], d["modem"], d["spacetime"]
     ring_lengths = sorted({len(r) for r in m["rings"]})
     words = {k: sw(k) for k in ("mp.play", "mp.pause", "mp.bits", "mp.empty", "mp.carrying", "mp.steady",
-                                "mp.time", "mp.place", "mp.day_closes", "mp.day", "mp.dot_is_root", "mp.dot_is_opposite")}
+                                "mp.time", "mp.place", "mp.day_closes", "mp.day", "mp.dot_is_root", "mp.dot_is_opposite",
+                                "mp.shown", "mp.not_shown", "mp.level", "mp.window", "mp.screen_word", "mp.spectrum",
+                                "mp.brightness", "mp.sphere", "mp.chart", "mp.year", "mp.frame", "mp.reading", "mp.dark",
+                                "mp.period", "mp.same", "mp.counts_back", "mp.shares", "mp.bits_back")}
     mults = "".join(f"<option value='{k}'>{html.escape(mu['name'])} · {len(mu['roots'])}</option>"
                     for k, mu in enumerate(d["multiplets"]))
 
@@ -291,15 +437,14 @@ def render(d: dict) -> str:
   </section>
 
   <section class='mp-layer' id='layer-modem'>
-    <h2>2 · {sw_html('mp.modem_h')} <span class='mp-where'>E9</span></h2>
+    <h2>2 · {sw_html('mp.modem_h')} <span class='mp-where'>E<sub>9</sub></span></h2>
     <p>{sw_html('mp.modem_p1', n=3, carriers=_fmt_list([q for q in mo['lit'] if q > 1]), dark=_fmt_list(mo['dark']))}
-       {sw_html('mp.modem_p2')} {_claim('parts')}</p>
+       {sw_html('mp.modem_p3')} {_claim('parts')}</p>
     <p class='mp-formula'>g<sub>t</sub> = f/30 + c<sub>2</sub>(t) + c<sub>3</sub>(t) + c<sub>5</sub>(t)
        &nbsp;→&nbsp; u = ω − α = sin θ = tanh φ &nbsp; {_claim('projection')}</p>
+{_chain()}
     <p class='mp-read' id='mp-read-modem'></p>
-    <canvas id='mp-modem' class='mp-canvas mp-tall'></canvas>
-    <p>{sw_html('mp.modem_p3')}
-       {sw_html('mp.modem_p4', omega=mo['reading_omega'], inv=inv)}</p>
+{_panels(d)}
   </section>
 
   <section class='mp-layer' id='layer-spacetime'>

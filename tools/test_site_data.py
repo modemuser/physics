@@ -1551,8 +1551,11 @@ def check_laws_and_observations(site_dir: str) -> None:
             assert html.escape(ent["id"]) in page, (name, ent["id"])
             if ent.get("papers"):
                 assert html.escape(ent["papers"]) in page, (name, ent["id"], ent["papers"])
-    assert "../paper/figures/screen.svg" in laws_html, "status/laws.html missing screen figure"
-    assert os.path.isfile(os.path.join(site_dir, "paper", "figures", "screen.svg")), "site/paper/figures/screen.svg missing"
+    # the screen's figure lives on the modem page (Tom, 17 Dec: "it should go on the modem page")
+    assert "screen.svg" not in laws_html and "screen-figure" not in laws_html, "status/laws.html still carries the screen"
+    modem_p = os.path.join(site_dir, "visuals", "modem.html")
+    if os.path.isfile(modem_p):
+        assert "id='mp-p-screen'" in open(modem_p, encoding="utf-8").read(), "the modem page lacks the screen"
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 

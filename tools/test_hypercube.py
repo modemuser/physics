@@ -10,9 +10,12 @@ the 3D view about the vertical axis (yaw) and leaves the six 4D angles where the
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
 import sys
 import pathlib
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src" / "python"))
@@ -100,6 +103,53 @@ def test_no_html_page_under_site_links_to_old_hypercube_path() -> None:
         if sheets_dir in p.parents and ("href='hypercube.html'" in txt or 'href="hypercube.html"' in txt):
             bad.append(f"{p.relative_to(ROOT)}: links to hypercube.html")
     assert not bad, "; ".join(bad)
+
+
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+SIZES = ((1280, 1000), (390, 900))
+VIEWS = (("bits", ""), ("tick", "#tick"))
+MAX_SHARE = 0.15                 # the most two labels may overlap: 15 per cent of the smaller one's area
+
+
+def _labels(page: pathlib.Path, width: int, height: int, anchor: str) -> list[dict]:
+    """the label boxes the page drew in its last frame (window.__hcLabels, written into #hc-labels when the address
+    asks for it with ?labels), in headless Chrome on a file:// path, standing still (?still) at the view's own
+    standard view"""
+    with tempfile.TemporaryDirectory() as prof:
+        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+                              f"--user-data-dir={prof}", f"--window-size={width},{height}",
+                              "--virtual-time-budget=1500", "--dump-dom", page.as_uri() + "?still&labels" + anchor],
+                             capture_output=True, text=True, timeout=90).stdout
+    m = re.search(r'<script type="application/json" id="hc-labels">(.*?)</script>', out, re.S)
+    assert m, "the page exposes no label boxes"
+    return json.loads(m.group(1))
+
+
+def _overlap(a: dict, b: dict) -> float:
+    w = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
+    h = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
+    return max(w, 0) * max(h, 0) / min(a["w"] * a["h"], b["w"] * b["h"])
+
+
+def test_no_two_labels_overlap() -> None:
+    """Guard (17 Dec, the crowding in the bits and tick views): at 1280 and 390 wide, in the bits view and the tick
+    view at their standard view, no two drawn text labels overlap by more than 15 per cent of the smaller one's
+    area."""
+    if not os.path.exists(CHROME):
+        print("skip: no Chrome")
+        return
+    bad = []
+    with tempfile.TemporaryDirectory() as tmp:
+        page = hypercube.write(pathlib.Path(tmp) / "hypercube.html")
+        for (w, h), (name, anchor) in ((s, v) for s in SIZES for v in VIEWS):
+            boxes = _labels(page, w, h, anchor)
+            assert boxes, (name, w)
+            for i, a in enumerate(boxes):
+                for b in boxes[i + 1:]:
+                    share = _overlap(a, b)
+                    if share > MAX_SHARE:
+                        bad.append(f"{name} at {w}: {a['t']!r} over {b['t']!r} ({share:.0%})")
+    assert not bad, f"{len(bad)} overlaps: " + "; ".join(bad[:12])
 
 
 def main() -> int:

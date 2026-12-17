@@ -106,11 +106,11 @@ def test_the_quantities_first_appear_by_generation_as_tabulated() -> None:
     q = tree.first_generation_of_quantities(4)
     assert q == {
         "time": 0, "length": 0,
-        "entropy": 1, "heat capacity": 1,
+        "entropy": 1, "information": 1, "heat capacity": 1,
         "pure number": 2, "action": 2, "velocity": 2, "area": 2, "time squared": 2,
         "inverse temperature": 2, "entropy per energy": 2, "entropy rate": 2,
         "energy": 3, "mass": 3, "momentum": 3, "frequency": 3, "acceleration": 3, "temperature": 3,
-        "force": 3, "power": 3, "curvature": 3, "mass squared": 3, "volume": 3, "entropy flux": 3,
+        "energy per bit": 3, "force": 3, "power": 3, "curvature": 3, "mass squared": 3, "volume": 3, "entropy flux": 3,
         "inverse entropy": 3,
         "energy density": 4,
     }

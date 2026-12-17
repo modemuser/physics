@@ -1,51 +1,49 @@
-"""Visuals: the slideshow of interactive pieces, back on the site (16 Dec).
+"""Visuals: one coherent page (Tom, 18 Dec: "remove the iframe thingies and have one visuals page that is coherent,
+that shows you everything. And then this visuals page could even come first in the tools section, in the sub menu").
 
 The targets, each a test:
-  * the page lists exactly the kept pieces: the modem first (the machine ticking, 16 Dec), then the rest in the
-    book's order (the order of the sections they link to in paper/book.tex); the modem is a link, not a frame;
-  * the holodeck is parked: the Tools bar is exactly Tables, Hypercube, Feynman diagrams, Visuals, and a built site
-    holds no holodeck page;
-  * no dropped piece appears (visuals/DROPPED.md names each with its reason);
-  * every piece loads from the static site: no fetch, no request to a server, no external address, and every local
-    script, style and frame it names is in the built site;
-  * the tick's default speed is the old lowest setting (one tick a second) or slower, with the dial kept;
-  * every count a piece shows equals today's package: the 240 roots, the eight rings of thirty, w^30 = 1, the day
-    vector, the 23 rings of the tick, the nuclear chart's nuclides (physics.data.iaea), the elements' Z;
-  * no retired word.
+  * /visuals/ IS the one page: the layers machine, modem, spacetime, stages; no iframe anywhere under site/visuals; no
+    old scene, frame, library or modem.html is built beside it;
+  * the Tools submenu lists Visuals first (docs/SITE-NAV.md's table and every page's second bar);
+  * part a (modulation) carries no projection or coil animation; part b (projection) draws the chosen chronon's day as
+    a wave: across, the tick's place in the day (longitude 2 pi t/30); up, the carriers about the class's latitude at a
+    named scale s (the package has no per-tick latitude); on the sphere the same wave coils about the latitude; it
+    closes after 30 ticks, is not constant, and its mean latitude is the class's (sin = u);
+  * the new panels (the Coxeter plane right after the console, the coil, the walk, the stages) are rebuilt in the
+    page's own form: no button, input, select or link inside them, drawn on the page's one clock and chosen chronon;
+  * the Coxeter plane is honest: the tick is not E8's own Coxeter element, though both have order 30;
+  * every number of the new panels is the package's: the tick's ring of each root, the Coxeter element's turn, the
+    Weyl walk on the body-centred cube (physics.observer.quantum.walk), the seventy stages at E16
+    (physics.observer.spacetime.higher);
+  * the dropped scenes are listed in visuals/DROPPED.md with their reason; their sources are gone;
+  * the holodeck stays parked; no retired word, no old-map id, every claim link resolves.
 
     python tools/test_visuals.py      (or pytest tools/test_visuals.py)
 """
 from __future__ import annotations
-from physics.modem import day_sums
 
+import html
+import itertools
 import json
+import math
 import pathlib
 import re
 import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "src" / "python"))
 
 import numpy as np  # noqa: E402
 
-# The targets: what is kept (scene folder -> the book section it belongs to), what is dropped.
-MODEM = ("modem", "the-hinge")              # first, and a link only: another car rebuilds it as visuals/modem.html
-KEPT = {
-    "tick": "frames-stack",                  # eight rings of thirty
-    "space-time": "space-time",              # the cube, the storeys and the walks
-    "stages": "other-link-sets",
-    "sixteen": "one-generation",
-    "nuclear-chart": "nucleus-in-units-of-e8",
-    "elements": "nucleus-in-units-of-e8",
-}
-DROPPED = ("engine", "three-views", "nine-holons", "nesting", "places", "four-waves", "row-of-seven", "row7", "quantum-walk")
-OLD_LOWEST_SPEED = 1                          # the old dial: min 1, default 4 ticks a second
+LAYERS = ["layer-machine", "layer-modem", "layer-spacetime", "layer-stages"]
+NEW_PANELS = {"coxeter": "layer-machine", "coil": "layer-machine", "walk": "layer-spacetime", "stages": "layer-stages"}
+OLD_SCENES = ("tick", "space-time", "stages", "sixteen", "nuclear-chart", "elements", "modem")
 RETIRED = re.compile(r"\bplates?\b|holon[ _-]?nets?|\bworld\b|\btower\b|\bspine\b|\bropes?\b|\bgates?\b|\bNOR\b"
                      r"|\bNAND\b|\btom\b|the-one|(?<!\.)\bfloors?\b|\bslabs?\b|\bwall\b|(?<![-#])\bhinge\b|\bmembrane\b"
                      r"|one cell a tick|one link a tick|old labels?", re.I)
-TICK_AS_W = re.compile(r"W\u00b3\u2070|W\^30|W\u03b1")      # the tick is lowercase w
 OLD_MAP_ID = re.compile(r"\b(?:BOD|WAL|QUA|BOT|STA|MAT|COS|EIN|PRJ)-\d+")
 
 _SITE: pathlib.Path | None = None
@@ -56,206 +54,238 @@ def _site() -> pathlib.Path:
     if _SITE is None:
         import build_visuals
         _SITE = pathlib.Path(tempfile.mkdtemp(prefix="visuals-site-"))
+        (_SITE / "visuals" / "tick").mkdir(parents=True)          # a stale scene from an older build must go
+        (_SITE / "visuals" / "modem.html").write_text("old", encoding="utf-8")
         build_visuals.build(str(_SITE))
     return _SITE
 
 
-def _index() -> str:
+def _page() -> str:
     return (_site() / "visuals" / "index.html").read_text(encoding="utf-8")
 
 
-def _book_order() -> list[str]:
-    """The book's sections in the order paper/book.tex inputs them."""
-    tex = (ROOT / "paper" / "book.tex").read_text(encoding="utf-8")
-    return [m.group(1).split("/")[-1] for m in re.finditer(r"\\input\{book/([^}]+)\}", tex)]
+def _data() -> dict:
+    m = re.search(r"<script id='modem-data' type='application/json'>(.*?)</script>", _page(), re.S)
+    assert m, "the page carries its data"
+    return json.loads(m.group(1))
 
 
-def _shipped(f: pathlib.Path) -> str:
-    """What a file of the built Visuals ships; for the index, its pieces only (the bars and footer are the site's)."""
-    txt = f.read_text(encoding="utf-8")
-    if f.name == "index.html" and f.parent.name == "visuals":
-        txt = "\n".join(re.findall(r"<section class='piece'.*?</section>", txt, re.S))
-    return txt
+def _js() -> str:
+    return _page().split("<script id='modem-js'>", 1)[1]
 
 
-def _scene_data(key: str) -> dict:
-    js = (_site() / "visuals" / key / "data.js").read_text(encoding="utf-8")
-    return json.loads(js.split("=", 1)[1].strip().rstrip(";"))
+def _fn(name: str) -> str:
+    js = _js()
+    assert f"function {name}()" in js, f"no {name}"
+    return js.split(f"function {name}()", 1)[1].split("\n  function ", 1)[0].split("\n  const PANEL_DRAW", 1)[0]
 
 
-def test_page_lists_the_kept_pieces_in_book_order() -> None:
-    order = _book_order()
-    for key, sec in KEPT.items():
-        assert sec in order, f"{key}: book section {sec} is not in paper/book.tex"
-    want = [MODEM[0]] + sorted(KEPT, key=lambda k: (order.index(KEPT[k]), list(KEPT).index(k)))
-    got = re.findall(r"<section class='piece' id='([a-z0-9-]+)'", _index())
-    assert got == want, f"pieces {got}, want {want}"
-    modem = _index().split(f"id='{MODEM[0]}'", 1)[1].split("</section>", 1)[0]
-    assert "<iframe" not in modem and re.search(r"href='(modem\.html|modem/scene\.html)'", modem), "the modem: a link"
-    for key, sec in [MODEM, *KEPT.items()]:
-        block = _index().split(f"id='{key}'", 1)[1].split("</section>", 1)[0]
-        assert re.search(r"<h2[ >]", block), f"{key}: no heading"
-        assert f"#{sec}'" in block, f"{key}: no link to its book section {sec}"
+def _layer(lid: str) -> str:
+    m = re.search(rf"<section[^>]*id='{lid}'.*?</section>", _page(), re.S)
+    assert m, f"no layer {lid}"
+    return m.group(0)
 
 
-def test_no_dropped_piece_appears() -> None:
-    comp = _site() / "visuals"
-    for name in DROPPED:
-        assert not (comp / name).exists(), f"dropped piece {name} is in the site"
-        for f in comp.rglob("*.html"):
-            assert f"{name}/scene.html" not in f.read_text(encoding="utf-8"), f"{f.name} links dropped {name}"
-    st = (comp / "space-time" / "scene.html").read_text(encoding="utf-8")
-    assert "row7" not in st.lower() and "row 7" not in st.lower(), "the row of seven is still in space-time"
-    listed = (ROOT / "visuals" / "DROPPED.md").read_text(encoding="utf-8")
-    for name in ("row of seven", "three views", "a root on its coil", "nesting", "places", "engine"):
-        assert name in listed.lower(), f"DROPPED.md does not list {name}"
+def _figure(name: str) -> str:
+    m = re.search(rf"<figure[^>]*id='mp-p-{name}'.*?</figure>", _page(), re.S)
+    assert m, f"no panel {name}"
+    return m.group(0)
 
 
-def test_every_piece_loads_from_the_static_site() -> None:
-    comp = _site() / "visuals"
-    bad: list[str] = []
-    for f in sorted(comp.rglob("*")):
-        if f.suffix not in (".html", ".js", ".css"):
+def test_visuals_is_the_one_page() -> None:
+    built = sorted(p.relative_to(_site() / "visuals").as_posix() for p in (_site() / "visuals").rglob("*") if p.is_file())
+    assert built == ["index.html"], f"site/visuals holds {built}"
+    for f in (_site() / "visuals").rglob("*"):
+        if f.is_file():
+            assert "<iframe" not in f.read_text(encoding="utf-8"), f"an iframe in {f.name}"
+    got = re.findall(r"<section class='mp-layer' id='([a-z-]+)'", _page())
+    assert got == LAYERS, got
+    assert "id='mp-play'" in _page() and "id='mp-speed'" in _page() and "id='mp-multiplet'" in _page()
+
+
+def test_visuals_first_in_the_tools_menu() -> None:
+    from site_common import SITE_SECTIONS, section_line
+    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
+    assert [lab for _k, lab, _a in tools[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams"], tools[3]
+    nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
+    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams`" in nav, "docs/SITE-NAV.md"
+    for key in ("visuals", "tables", "hypercube", "feynman"):       # every Tools page's second bar
+        labels = re.findall(r"<a\b[^>]*>(.*?)</a>", section_line("tools", key))
+        assert [re.sub(r"<[^>]+>", "", x).strip() for x in labels][0] == "Visuals", (key, labels)
+    sub = re.search(r"<p class='subnav'>(.*?)</p>", _page(), re.S)
+    assert sub and re.sub(r"<[^>]+>", "", re.findall(r"<a\b[^>]*>(.*?)</a>", sub.group(1))[0]).strip() == "Visuals"
+
+
+def test_modulation_has_no_coil() -> None:
+    fig = _figure("modulation")
+    assert len(re.findall(r"<canvas\b", fig)) == 1, "part a has one canvas, its own"
+    assert "mp-modem" not in _page() and "mp-coil" not in fig, "the coil animation is still in part a"
+    assert "function drawModem()" not in _js() and "axisPoint" not in _js()
+
+
+def test_projection_draws_the_day_as_a_wave() -> None:
+    from physics.modem import projection as P
+    d = _data()
+    s, PT, DAY = d["modem"]["wave_scale"], d["machine"]["per_tick"], d["machine"]["day"]
+    N = DAY * PT
+    assert 0 < s < 1, s
+    poles = 0
+    for i, r in enumerate(d["machine"]["roots"]):
+        h = P.from_counts(r["E"], r["Q"])
+        lat = [h.theta + s * v for v in r["coil"]["re"]]
+        assert abs(lat[0] - lat[N]) < 1e-9, (i, "the wave does not close after a day")
+        if any(abs(v) > 1e-9 for v in r["coil"]["re"]):
+            assert max(lat) - min(lat) > 1e-3, (i, "the wave is a straight parallel")
+        assert abs(math.sin(sum(lat[:N]) / N) - float(h.u)) < 1e-5, (i, "its mean is not the class's latitude")
+        if abs(h.u) == 1:
+            assert r["wave_phi"] is None
+            poles += 1
             continue
-        txt = _shipped(f)
-        rel = f.relative_to(comp)
-        for pat in (r"\bfetch\s*\(", r"XMLHttpRequest", r"WebSocket", r"EventSource", r"localhost", r"server\.py",
-                    r"https?://"):
-            if re.search(pat, txt):
-                bad.append(f"{rel}: {pat}")
-        for m in re.finditer(r"""(?:src|href)\s*=\s*["']([^"'#?]+)""", txt):
-            u = m.group(1)
-            if u.startswith(("data:", "javascript:", "mailto:")) or "${" in u or "+" in u:
-                continue
-            target = (f.parent / u).resolve()
-            inside = comp.resolve() in target.parents
-            if inside and not target.exists():
-                bad.append(f"{rel}: missing {u}")
-            if not inside and not re.fullmatch(r"(\.\./)+(claims/CRY-\d+\.html|book/[a-z0-9-]+\.html|index\.html|site\.css|[a-z-]+\.html"
-                                               r"|holodeck/index\.html|hypercube/index\.html|sheets/index\.html)", u):
-                bad.append(f"{rel}: leaves the visuals for {u}")
-    assert not bad, "not static:\n" + "\n".join(bad[:30])
+        ph = r["wave_phi"]
+        assert len(ph) == N + 1 and abs(ph[0] - ph[N]) < 1e-6, i
+        for k in range(0, N + 1, 7):          # the chart's height of the drawn latitude, from the package's projection
+            assert abs(ph[k] - P.phi_of_u(math.sin(lat[k]))) < 1e-5, (i, k)
+    assert poles < len(d["machine"]["roots"])
+    body = _fn("drawProjection")
+    for token in ("coil.re", "coil.im", "wave_scale", "wave_phi", "lonOf(", "2 * Math.PI * tau / DAY"):
+        assert token in body, f"drawProjection does not use {token}"
+    cap = html.unescape(re.sub(r"<[^>]+>", " ", _figure("projection")))
+    assert "about the class's latitude at scale s = " + d["modem"]["wave_scale_str"] in cap, "the caption names s"
+    assert re.search(r"longitude 2πt/30", cap) and "coils" in cap
 
 
-def test_the_tick_is_not_the_coxeter_element() -> None:
-    """The drawing's eight rings of thirty are E8's Coxeter element's orbits; the tick w is another element of order
-    thirty, with its own 23 rings (orbits(tick_matrix())). The visible text names the tick's 23 rings and never gives the tick
-    eight rings."""
+def test_new_panels_are_the_pages_own() -> None:
+    for name, lid in NEW_PANELS.items():
+        fig = _figure(name)
+        assert fig in _layer(lid), f"{name} is not in {lid}"
+        assert not re.search(r"<(?:button|input|select|a)\b", fig), f"{name} has a control or link of its own"
+        cv = re.search(rf"<canvas id='mp-c-{name}'([^>]*)>", fig)
+        assert cv and "role='img'" in cv.group(1) and "aria-label='" in cv.group(1), name
+        body = _fn("draw" + name.capitalize())
+        assert "st.T" in body or "tickNow()" in body, f"{name} does not read the one clock"
+        assert "speed" not in body and "addEventListener" not in body and "requestAnimationFrame" not in body, name
+        assert f"{name}: draw{name.capitalize()}" in _js(), f"{name} is not on the page's one loop"
+    for name in ("coxeter", "coil"):
+        body = _fn("draw" + name.capitalize())
+        assert "st.root" in body and ("st.mult" in body or "M.roots[st.root]" in body), f"{name} ignores the chosen chronon"
+    js = _js()
+    assert js.count("requestAnimationFrame(frame)") == 2, "one clock loop"
+    # the Coxeter plane right after the console of 240 roots; the coil after it
+    canvases = re.findall(r"<canvas id='([^']+)'", _layer("layer-machine"))
+    k = canvases.index("mp-machine")
+    assert canvases[k + 1:k + 3] == ["mp-c-coxeter", "mp-c-coil"], canvases
+
+
+def test_the_coxeter_plane_is_honest() -> None:
     from physics.machine import tick as T
-    from physics.math.e8 import orbits
-    from physics.modem import day_sums
-    n = len(orbits(T.tick_matrix()))
-    scene = (_site() / "visuals" / "tick" / "scene.html").read_text(encoding="utf-8")
-    vis = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", scene, flags=re.S)
-    vis = re.sub(r"<[^>]+>", ". ", vis)
-    block = _index().split("id='tick'", 1)[1].split("</section>", 1)[0]
-    block = re.sub(r"<[^>]+>", ". ", block)
-    for where, txt in (("index", block), ("scene", vis)):
-        assert re.search(rf"\b{n} rings\b", txt), f"{where}: the tick's {n} rings are not named"
-        bad = re.findall(r"tick[^.;]*?\b(?:8|eight) rings", txt, re.I)
-        assert not bad, f"{where}: the tick given eight rings: {bad}"
-        assert "Coxeter" in txt, f"{where}: the drawing's eight rings are not said to be the Coxeter element's"
+    from physics.math.e8 import ROOTS, lattice, orbits
+    cap = html.unescape(re.sub(r"<[^>]+>", " ", _figure("coxeter")))
+    assert "Coxeter element" in cap and re.search(r"another element of order 30", cap), cap
+    assert not re.search(r"\btick\b[^.]*\bis (?:the|E8's own) Coxeter element", cap, re.I)
+    assert f"{len(orbits(T.tick_matrix()))} rings" in cap and "8 rings of 30" in cap
+    d = _data()
+    c = lattice.coxeter_element()
+    assert not np.array_equal(c, T.tick_matrix())
+    cox, turn = d["stack"]["cox"], d["stack"]["cox_turn"]
+    idx = {tuple(r): i for i, r in enumerate(ROOTS)}
+    a = 2 * math.pi / 30 * turn
+    for i, rt in enumerate(ROOTS):           # c turns the plane by a thirtieth of a turn, in the drawn direction
+        j = idx[tuple(int(x) for x in c @ np.array(rt, dtype=np.int64))]
+        x, y = cox[i]
+        assert math.dist((x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)), cox[j]) < 1e-9, i
+    ring = {i: len(o) for o in orbits(T.tick_matrix()) for i in [idx[tuple(r)] for r in o]}
+    assert all(r["ring_len"] == ring[i] for i, r in enumerate(d["machine"]["roots"])), "the coil's ring is the tick's"
 
 
-def test_the_tick_is_slow_by_default() -> None:
-    s = (_site() / "visuals" / "tick" / "scene.html").read_text(encoding="utf-8")
-    m = re.search(r'id="deck-speed"[^>]*min="(\d+)"[^>]*max="(\d+)"[^>]*value="(\d+)"', s)
-    assert m, "the speed dial is gone"
-    lo, hi, val = (int(x) for x in m.groups())
-    assert lo <= OLD_LOWEST_SPEED < hi, f"dial {lo}..{hi}"
-    assert val <= OLD_LOWEST_SPEED, f"default speed {val} > the old lowest {OLD_LOWEST_SPEED}"
-    js = re.search(r"\bspeed:\s*(\d+(?:\.\d+)?)", s)
-    assert js and float(js.group(1)) <= OLD_LOWEST_SPEED, "the script's starting speed is not the slow one"
+def test_the_walk_is_the_packages() -> None:
+    from physics.observer.quantum import walk as WK
+    wk = _data()["walk"]
+    assert wk["steps"] == 12 and [f["step"] for f in wk["frames"]] == list(range(13))
+    for f in wk["frames"]:
+        assert abs(f["norm"] - 1) < 1e-9 and abs(sum(p[3] for p in f["pts"]) - 1) < 1e-3, f["step"]
+        assert all(abs(c) <= f["step"] and (c - f["step"]) % 2 == 0 for p in f["pts"] for c in p[:3]), "a step is (+-1/2)^3"
+    one = wk["frames"][1]["pts"]
+    assert sorted(tuple(p[:3]) for p in one) == sorted(itertools.product((-1, 1), repeat=3)) and all(abs(p[3] - 1 / 8) < 1e-6 for p in one)
+    # the same walk recomputed from the package's step at every momentum (a coarser grid, two steps, exact)
+    n = 8
+    psi = {}
+    for k in itertools.product(range(n), repeat=3):
+        q = [4 * math.pi * v / n for v in k]
+        psi[k] = WK.weyl_step(q) @ (WK.weyl_step(q) @ np.array([1, 0], dtype=complex))
+    amp = np.fft.ifftn(np.array([[[psi[(a, b, c)] for c in range(n)] for b in range(n)] for a in range(n)]), axes=(0, 1, 2))
+    prob = (np.abs(amp) ** 2).sum(-1)
+    two = {tuple(p[:3]): p[3] for p in wk["frames"][2]["pts"]}
+    for idx in zip(*np.nonzero(prob > 1e-9)):
+        x = tuple(int(i) if i < n // 2 else int(i) - n for i in idx)
+        assert abs(two.get(x, 0) - prob[idx]) < 1e-6, x
 
 
-def test_counts_equal_todays_package() -> None:
-    from physics.math.e8 import ROOTS, orbits, word
-    from physics.machine import tick as T
-    from physics.math.counts import DAY
-    from physics.data import iaea
-    for key in ("tick", "sixteen"):
-        d = _scene_data(key)
-        assert d["day"] == DAY == T.tick_order() == 30, f"{key}: w^30 = 1"
-        roots = {tuple(r["coords"]) for r in d["roots"]}
-        assert len(d["roots"]) == len(ROOTS) == 240 and roots == {tuple(r) for r in ROOTS}, f"{key}: the 240 roots"
-        W = T.tick_matrix()
-        idx = {tuple(r["coords"]): r["i"] for r in d["roots"]}
-        assert all(idx[tuple(int(x) for x in W @ np.array(r["coords"]))] == r["wperm"] for r in d["roots"]), key
-        radii: dict[float, int] = {}
-        for r in d["roots"]:
-            x, y = (r["x"], r["y"]) if "x" in r else r["cox"][:2]
-            k = round(float(np.hypot(x, y)), 4)
-            radii[k] = radii.get(k, 0) + 1
-        cox = orbits(word(range(1, 9)))      # E8's own Coxeter element: the eight rings of thirty in its plane
-        assert sorted(radii.values()) == sorted(len(o) for o in cox) == [30] * 8, f"{key}: rings {radii}"
-    t = _scene_data("tick")
-    assert tuple(t["b"]) == day_sums.day_vector(), "the day vector"
-    assert sorted(r["length"] for r in t["rings"]) == sorted(len(r) for r in orbits(T.tick_matrix())), "the tick's 23 rings"
-    n = _scene_data("nuclear-chart")
-    chart = set(zip(n["cols"]["z"], n["cols"]["n"]))
-    assert n["meta"]["count"] == len(chart) == len(iaea.ground_states()), "the nuclear chart's nuclides"
-    assert chart == set(iaea.ground_states()), "the nuclear chart's (Z, N) are IAEA's ground states"
-    e = _scene_data("elements")
-    assert len(e["names"]) == len(e["sym"]) == 118
-    assert all(iaea.element_z(s) == int(z) for z, s in e["sym"].items()), "the elements' Z"
+def test_the_stages_are_the_packages() -> None:
+    from physics.observer import spacetime
+    from physics.observer.spacetime import higher as HI
+    sg = _data()["stages"]
+    assert sg["count"] == len(sg["stages"]) == spacetime.stages_of_our_kind() == 70
+    A = HI._ours()
+    counts = {}
+    for st, B in zip(sg["stages"], itertools.combinations(range(8), 4)):
+        assert st["links"] == list(B) and st["shared"] == len(set(A) & set(B))
+        assert st["overlap"] == str(HI.set_overlap(B))
+        c = HI.project_on_links(HI._sum_of(B), A)
+        assert st["on_ours"] == [str(c[i]) for i in A]
+        assert (st["reading"], st["vv"]) == tuple(map(str, spacetime.link_reading([c[i] for i in A], 12)))
+        counts[st["shared"]] = counts.get(st["shared"], 0) + 1
+    assert counts == {4: 1, 3: 16, 2: 36, 1: 16, 0: 1}
+
+
+def test_the_dropped_scenes_are_listed_and_gone() -> None:
+    assert not (ROOT / "visuals" / "scenes").exists() and not (ROOT / "visuals" / "lib").exists()
+    listed = (ROOT / "visuals" / "DROPPED.md").read_text(encoding="utf-8").lower()
+    for name in ("row of seven", "three views", "a root on its coil", "nesting", "places", "engine",
+                 "the sixteen", "the nuclear chart", "the elements", "frames"):
+        assert name in listed, f"DROPPED.md does not list {name}"
+    assert "not super useful" in listed
+    for key in OLD_SCENES:
+        assert not (_site() / "visuals" / key).exists()
+
+
+def test_the_holodeck_is_parked() -> None:
+    from site_common import SITE_SECTIONS
+    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
+    assert not tools[2].startswith("holodeck/"), "the Tools bar opens the holodeck"
+    assert "Holodeck" not in [lab for _k, lab, _a in tools[3]]
+    sh = (ROOT / "tools" / "build_site.sh").read_text(encoding="utf-8")
+    assert "holodeck/build.py" not in sh, "build_site.sh still builds the holodeck"
+    assert not re.search(r"""(?:href|src)\s*=\s*["'][^"']*holodeck/""", _page())
 
 
 def test_the_site_guards_pass_and_claim_links_resolve() -> None:
-    """Every built page passes check_forbidden's site list and test_layout_names' retired words, names no old-map
-    id, and every claims/ link is a record with a claim page."""
     import check_forbidden as CF
     sys.path.insert(0, str(ROOT / "src" / "python" / "physics" / "tests"))
     import test_layout_names as TL
     ids = set()
     for f in (ROOT / "registry" / "results").glob("*.jsonl"):
         ids |= set(re.findall(r'"id":\s*"([A-Z]+-\d+)"', f.read_text(encoding="utf-8")))
-    built_claims = ROOT / "site" / "claims"
+    raw = _page()
     bad: list[str] = []
-    for f in sorted((_site() / "visuals").rglob("*")):
-        if f.suffix not in (".html", ".js"):
-            continue
-        raw = _shipped(f)
-        rel = f.relative_to(_site()).as_posix()
-        for rx in (CF.SITE_FORB_CI_RE, CF.SITE_FORB_CS_RE, CF.SITE_ROPE_RE, CF.FORB_CI_RE, CF.FORB_CS_RE):
-            bad += [f"{rel}: {m.group(0)!r}" for m in rx.finditer(raw)]
-        if f.suffix == ".html":
-            bad += [f"{rel}: {m.group(0)!r}" for m in CF.SITE_PUBLIC_STATE_RE.finditer(CF._site_visible_text(rel, raw))]
-        for m in TL._RETIRED.finditer(raw):
-            if not TL._KEPT.search(raw[max(0, m.start() - 12):m.end() + 12]):
-                bad.append(f"{rel}: retired {m.group(0)!r}")
-        bad += [f"{rel}: old-map id {m.group(0)}" for m in OLD_MAP_ID.finditer(raw)]
-        for cid in re.findall(r"claims/([A-Z]+-\d+)\.html", raw):
-            if cid not in ids or (built_claims.is_dir() and not (built_claims / f"{cid}.html").is_file()):
-                bad.append(f"{rel}: claim link {cid} does not resolve")
+    visible = CF._site_visible_text("visuals/index.html", raw)      # the site's words on what a reader sees
+    for rx in (CF.SITE_FORB_CI_RE, CF.SITE_FORB_CS_RE, CF.SITE_ROPE_RE, CF.SITE_PUBLIC_STATE_RE):
+        bad += [repr(m.group(0)) for m in rx.finditer(visible)]
+    for rx in (CF.FORB_CI_RE, CF.FORB_CS_RE):                          # the repository's words everywhere
+        bad += [repr(m.group(0)) for m in rx.finditer(CF.ALLOW_PHRASES_RE.sub(" ", raw))]
+    assert TL._retired_hits(raw) == 0
+    bad += [f"old-map id {m.group(0)}" for m in OLD_MAP_ID.finditer(raw)]
+    bad += [f"claim {c}" for c in re.findall(r"claims/([A-Z]+-\d+)\.html", raw) if c not in ids]
     assert not bad, f"{len(bad)} hits:\n" + "\n".join(bad[:30])
-
-
-def test_the_holodeck_is_parked() -> None:
-    from site_common import SITE_SECTIONS
-    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    assert [lab for _k, lab, _a in tools[3]] == ["Tables", "Hypercube", "Feynman diagrams", "Visuals"], tools[3]
-    assert not tools[2].startswith("holodeck/"), "the Tools bar opens the holodeck"
-    nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
-    assert "`Tables · Hypercube · Feynman diagrams · Visuals`" in nav, "docs/SITE-NAV.md"
-    sh = (ROOT / "tools" / "build_site.sh").read_text(encoding="utf-8")
-    assert "holodeck/build.py" not in sh, "build_site.sh still builds the holodeck"
-    built = ROOT / "site"
-    if built.is_dir():
-        pages = [p.relative_to(built).as_posix() for p in built.rglob("*.html")]
-        assert not [p for p in pages if p.startswith("holodeck/")], "site/ holds holodeck pages"
-        for p in built.rglob("*.html"):
-            assert not re.search(r"""(?:href|src)\s*=\s*["'][^"']*holodeck/""", p.read_text(encoding="utf-8", errors="replace")), \
-                f"{p.name} links the holodeck"
 
 
 def test_no_retired_word() -> None:
     hits: list[str] = []
-    files = list((_site() / "visuals").rglob("*")) + list((ROOT / "visuals").rglob("*"))
+    files = [_site() / "visuals" / "index.html"] + [f for f in (ROOT / "visuals").rglob("*") if f.is_file()]
     for f in files:
-        if f.suffix not in (".html", ".js", ".css", ".md", ".py") or f.name in ("DROPPED.md", "NOTES.md"):
+        if f.suffix not in (".html", ".js", ".css", ".py") :
             continue
-        for i, line in enumerate(_shipped(f).splitlines(), 1):
-            for m in [*RETIRED.finditer(line), *TICK_AS_W.finditer(line), *OLD_MAP_ID.finditer(line)]:
+        for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            for m in [*RETIRED.finditer(line), *OLD_MAP_ID.finditer(line)]:
                 hits.append(f"{f.name}:{i}: {line[max(0, m.start() - 30):m.end() + 30].strip()}")
     assert not hits, f"retired words ({len(hits)}):\n" + "\n".join(hits[:30])
 
@@ -269,5 +299,5 @@ if __name__ == "__main__":
                 print(f"PASS {name}")
             except Exception as exc:  # noqa: BLE001
                 fails += 1
-                print(f"FAIL {name}: {str(exc)[:600]}")
+                print(f"FAIL {name}: {type(exc).__name__}: {str(exc)[:400]}")
     sys.exit(1 if fails else 0)

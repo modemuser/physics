@@ -42,10 +42,11 @@
 .mp-panel figcaption p{margin:6px 0}
 .mp-small{font-size:.85em;color:var(--muted,#888);margin:2px 0 6px}
 .mp-c-modulation{height:420px}.mp-c-projection{height:400px}.mp-c-stack{height:520px}.mp-c-screen{height:520px}.mp-c-demodulation{height:250px}
-.mp-coil{height:180px}
+.mp-c-coxeter{height:540px}.mp-c-coil{height:330px}.mp-c-walk{height:470px}.mp-c-stages{height:380px}
+.mp-marks{margin:2px 0 14px}
 @media (max-width:700px){
   .mp-lane-up{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mp-lane .mp-arr,.mp-end{display:none}
   .mp-lane-down{padding:0}.mp-lane-tag{padding:0}.mp-blk{padding:6px 8px}.mp-blk-s{font-size:.72em}
   .mp-c-modulation{height:700px}.mp-c-projection{height:640px}.mp-c-stack{height:700px}.mp-c-screen{height:800px}.mp-c-demodulation{height:500px}
-  .mp-coil{height:140px}.mp-panel{padding:10px 8px 4px}
+  .mp-c-coxeter{height:390px}.mp-c-coil{height:600px}.mp-c-walk{height:390px}.mp-c-stages{height:720px}.mp-panel{padding:10px 8px 4px}
 }

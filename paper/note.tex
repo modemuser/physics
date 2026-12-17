@@ -18,9 +18,6 @@
 \newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
 \newcommand{\blank}[2]{{\color{blankc}\rule[-0.2ex]{2.2em}{0.6pt}\,\textsf{\footnotesize B\,#1: #2}}}
 \setlist{itemsep=0.15em,topsep=0.2em}
-\makeatletter\g@addto@macro\normalsize{\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}\setlength\abovedisplayshortskip{2pt plus 2pt}\setlength\belowdisplayshortskip{5pt plus 2pt minus 2pt}}
-\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex \@plus -.6ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries}}
-\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.6ex \@plus .6ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}\makeatother
 \input{title}
 \title{\worktitle\\[0.6em]{\normalsize\itshape\mdseries \worksubtitle}}
 \author{Thomas Misera, independent researcher\\[0.2em]
@@ -119,7 +116,7 @@ with $f$ the sum of the bits over the day.
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}\relpenalty=10000\binoppenalty=10000
-\begin{tabular}{>{\bfseries}p{2.1cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.45cm}}
+\begin{tabular}{>{\bfseries}p{1.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{3.3cm}}
 \toprule
  & \textbf{holon} ($E_8$) & \textbf{modem} ($E_9$): projection & \textbf{Einstein} & \textbf{Newton}: slow limit \\
 \midrule

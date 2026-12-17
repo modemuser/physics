@@ -367,33 +367,6 @@ def _note_opening_html(root: str) -> str:
     return "".join(f"<p>{_tex_prose_to_html(p)}</p>" for p in paras)
 
 
-def _method_summary_lines(root: str, limit: int = 4) -> list[tuple[str, str]]:
-    mp = os.path.join(root, "METHOD.md")
-    if not os.path.isfile(mp):
-        return []
-    txt = open(mp, encoding="utf-8").read()
-    out: list[tuple[str, str]] = []
-    for m in re.finditer(r"^##\s+([^\n]+)\n+(.*?)(?=^##\s|\Z)", txt, re.M | re.S):
-        heading = re.sub(r"^\d+\.\s+", "", m.group(1).strip())     # a rule's number: the list numbers it
-        if heading.lower().startswith("what holds"):          # the closing table, not a principle
-            continue
-        body_lines = []
-        for ln in m.group(2).splitlines():
-            s = ln.strip()
-            if not s or s.startswith("|") or s.startswith("```"):
-                continue
-            s = re.sub(r"^[-*]\s+", "", s).replace("**", "").replace("`", "")
-            body_lines.append(s)
-            if "." in s:
-                break
-        sent = _first_sentence(" ".join(body_lines), max_len=190)
-        if sent:
-            out.append((heading, sent))
-        if len(out) >= limit:
-            break
-    return out
-
-
 def _extract_docstring_equation(root: str, rel_path: str, prefix: str) -> str:
     full = os.path.join(root, rel_path)
     if not os.path.isfile(full):
@@ -762,7 +735,6 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
     return {
         "note_opening_html": _note_opening_html(root),
         "scoreboard": sb_data,
-        "method_lines": _method_summary_lines(root, limit=4),
         "reaches_measured": reaches_measured,
         "reaches_lean": reaches_lean,
         "reaches_established": reaches_est,
@@ -805,6 +777,7 @@ def _render_card(card: dict) -> str:
     )
 
 
+HOME_LAWS_SHOWN = 15   # the laws open on the home page before the fold (one screen of rows; a layout number)
 WORDS_A_MINUTE = 200   # a reader's pace through technical prose, for the start card's lengths (a layout number)
 
 
@@ -884,10 +857,9 @@ def build_index(root: str, site_dir: str) -> None:
     misses_est_html = "".join(_render_card(c) for c in data["misses_established"])
     misses_missing_html = "".join(_render_card(c) for c in data["misses_missing"])
 
-    method_items_html = "".join(
-        f"<li class='method-item'><h3>{html.escape(h)}</h3><p>{html.escape(s)}</p></li>"
-        for h, s in data["method_lines"]
-    )
+    import small_tables
+    laws = small_tables.laws_table(root, prefix="")   # the Tables page's first table, from the same rows, whole
+    laws_html = small_tables.render_folded(laws, HOME_LAWS_SHOWN, sw("home.laws_more", n=len(laws.rows) - HOME_LAWS_SHOWN, total=len(laws.rows)))
 
     lengths = {lvl: reading_minutes(root, lvl) for lvl in ("note", "letter", "article", "book")}
     longer_html = ", ".join(
@@ -919,10 +891,13 @@ def build_index(root: str, site_dir: str) -> None:
 
 {build_scoreboard.render_glances_section(data['scoreboard'])}
 
-<section id="method">
-  <h2><span class="num">1</span> {sw_html('home.method_title')}</h2>
-  <ol class="method-list">{method_items_html}</ol>
-  <p class="meta-line"><a href="method.html">Method</a> · <a href="{REPO_URL}/tree/main/src/python/physics">Code</a> · <a href="feynman.html">Feynman diagrams</a> · <a href="paper/index.html">{sw_html('home.method_pdfs')}</a></p>
+<section id="laws-reached">
+  <h2>{sw_html('home.laws_title')}</h2>
+  <p class="lead">{html.escape(laws.question)}</p>
+  {laws_html}
+  <p class="meta-line">{html.escape(laws.note)}</p>
+  <p class="meta-line">{sw_html('home.laws_tables')} <a href="sheets/index.html">{sw_html('home.laws_tables_link')}</a>.
+  {sw_html('home.laws_method')} <a href="method.html">{sw_html('home.laws_method_link')}</a>.</p>
 </section>
 
 <section class="counts-foot" id="counts" aria-label="Registry counts">
@@ -932,7 +907,7 @@ def build_index(root: str, site_dir: str) -> None:
   {sw_html('home.counts_sections', sections=counts['sections'])} ·
   {sw_html('home.counts_est', established=counts['established'], filled=counts['est_filled'], part=counts['est_part'])}
   {sw_html('home.counts_links')} <a href="status/index.html">{sw_html('home.counts_status')}</a> · <a href="status/pdg.html">PDG</a> ·
-  <a href="status/iaea.html">IAEA nuclei</a> · <a href="status/nist.html">NIST atoms</a> · <a href="s/index.html">{sw_html('home.counts_book_secs')}</a>.
+  <a href="status/iaea.html">IAEA nuclei</a> · <a href="status/nist.html">NIST atoms</a> · <a href="s/index.html">{sw_html('home.counts_book_secs')}</a> · <a href="paper/index.html">{sw_html('home.counts_pdfs')}</a>.
 </section>
 {hash_script}
 """

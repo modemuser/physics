@@ -390,7 +390,7 @@ def check_front_page(site_dir: str) -> None:
     expected_sub = f"all sections: debts {open_by_kind['debt']}, questions {open_by_kind['question']}, leads {open_by_kind['lead']}"
     assert "open items" in idx_txt
     assert expected_sub in idx_txt, expected_sub
-    for sec_id in ('id="where-it-stands"', 'id="method"', 'id="counts"'):
+    for sec_id in ('id="where-it-stands"', 'id="laws-reached"', 'id="counts"'):
         assert sec_id in idx_txt, sec_id
     assert 'id="reaches"' not in idx_txt and 'id="misses"' not in idx_txt, "doubled blocks #reaches/#misses must be removed"
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
@@ -726,9 +726,8 @@ def check_method(site_dir: str) -> None:
     assert method_sec is not None and [lab for _, lab, _ in method_sec[3]] == ["Method", "Proofs", "Progress"], method_sec
     about_sec = section_by_key("about")
     assert about_sec is not None and about_sec[1] == "About" and about_sec[2] == "how-it-was-made.html" and about_sec[3] == (), about_sec
-    method_sec = idx_txt.split('id="method"', 1)[1].split("</section>", 1)[0]
-    assert 'href="method.html"' in method_sec
-    assert 'href="https://github.com/modemuser/physics/tree/main/src/python/physics"' in method_sec, "home: the Code link"
+    laws_sec = idx_txt.split('id="laws-reached"', 1)[1].split("</section>", 1)[0]
+    assert 'href="method.html"' in laws_sec, "home: the line to the Method page"
     # the method page is an essay (17 Dec): its principles and the closing table of checks, no layout of the code
     assert '<section id="code"' not in txt, "method.html: the code's layout is CONTRIBUTING.md's"
     for token in ("test_config", "test_numbers", "test_sides", "test_targets"):
@@ -935,7 +934,7 @@ def check_scoreboard_contract(site_dir: str) -> None:
 
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     assert 'id="where-it-stands"' in idx_txt
-    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="method"')
+    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="laws-reached"')
     for ds in bs.DATASETS:
         assert f'href="status/{ds}.html"' in idx_txt
         assert os.path.isfile(os.path.join(site_dir, "status", f"{ds}.html"))
@@ -2019,6 +2018,65 @@ def check_laws_table_derived_in(site_dir: str) -> None:
     assert n >= 10, n
 
 
+def _laws_rows(sec: str) -> list[tuple[str, str, str]]:
+    """(law, its claim link, its 'derived in' link) for every row of the laws tables in an HTML piece."""
+    out = []
+    for tr in re.findall(r"<tr><th scope='row'>.*?</tr>", sec, re.S):
+        first = re.search(r"<th scope='row'><a href='([^']+)'[^>]*>(.*?)</a></th>", tr, re.S)
+        tds = re.findall(r"<td>(.*?)</td>", tr, re.S)
+        m = re.fullmatch(r"<a href='([^']+)'>([^<]+)</a>", tds[0].strip()) if tds else None
+        assert first and m, f"a laws row lacks its claim link or its 'derived in' link: {tr[:200]!r}"
+        out.append((html.unescape(re.sub(r"<[^>]+>", "", first.group(2))).strip(), first.group(1), m.group(1)))
+    return out
+
+
+def check_home_without_how_we_work(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "How we work? Yeah, no ... I don't know"): the home page has no "How we work"
+    section; the method is the Method page's job, and the home page points to it with one line under the laws."""
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    main = idx_txt.split("<main", 1)[-1]
+    assert 'id="method"' not in main, "the home page still has its How we work section (id='method')"
+    assert "How we work" not in main, "the home page still says How we work"
+    assert "class='method-list'" not in main and 'class="method-list"' not in main, "the home page still lists the method"
+    laws = re.search(r'<section id="laws-reached".*?</section>', main, re.S)
+    assert laws, "the home page has no laws section (id='laws-reached')"
+    assert re.search(r"href=['\"]method\.html['\"]", laws.group(0)), "the home page does not point to the Method page"
+
+
+def check_home_laws_table(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "The homepage should contain the meat ... some or all of the first 4 tables,
+    because this is the meat people are after"): the home page carries the laws the package reaches, once, as one
+    table: exactly the laws (names, order, count) of the Tables page's first table (its four parts), each with its
+    claim and its 'derived in' link to the book section, every link resolving to an existing page and anchor (read as
+    check_urls reads ids); under it one line sends the reader to Tools > Tables for the other tables."""
+    from check_urls import parse_ids
+    from site_words import sw
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    m = re.search(r'<section id="laws-reached".*?</section>\s*(?=<section|\Z|<script|</main)', idx_txt, re.S)
+    assert m, "the home page has no laws section (id='laws-reached')"
+    sec = m.group(0)
+    assert idx_txt.index('id="where-it-stands"') < idx_txt.index('id="laws-reached"'), "the laws come after Where it stands"
+    assert html.escape(sw("tb.q_laws")) in sec, "the laws section does not ask the Tables page's question"
+    heads = [html.unescape(re.sub(r"<[^>]+>", "", h)).strip() for h in re.findall(r"<th scope='col'>(.*?)</th>", sec, re.S)]
+    assert heads[:3] == [h.strip() for h in sw("tb.h_laws").split("·")], heads
+    home_rows = _laws_rows(sec)
+    tab_rows = _laws_rows("".join(re.findall(r"<section class='small-table' id='t-laws-\d+'.*?</section>", tables, re.S)))
+    assert len(tab_rows) >= 10, len(tab_rows)
+    assert [r[0] for r in home_rows] == [r[0] for r in tab_rows], (
+        f"the home page's laws ({len(home_rows)}) are not the Tables page's ({len(tab_rows)})")
+    ids_cache: dict[str, set] = {}
+    for law, claim, derived in home_rows:
+        assert os.path.isfile(os.path.join(site_dir, claim)), f"{law}: claim link {claim} does not resolve"
+        path, _, anchor = derived.partition("#")
+        target = os.path.normpath(os.path.join(site_dir, path))
+        assert os.path.isfile(target), f"{law}: {derived} does not resolve"
+        if target not in ids_cache:
+            ids_cache[target] = parse_ids(open(target, encoding="utf-8").read())
+        assert anchor and anchor in ids_cache[target], f"{law}: {derived}: no #{anchor} on that page"
+    assert re.search(r"href=['\"]sheets/index\.html['\"]", sec), "the laws section does not send the reader to Tables"
+
+
 def check_section_count_word() -> None:
     """The count beside Collapse all / Expand all follows its number: '1 section', '2 sections' (words in
     paper/site-words.tex). The page's own script makes the words; run its countText in node for 0, 1, 2, 7."""
@@ -2054,6 +2112,8 @@ def main() -> int:
     check_status_menu_order(site_dir)
     check_status_overview_once(site_dir)
     check_laws_table_derived_in(site_dir)
+    check_home_without_how_we_work(site_dir)
+    check_home_laws_table(site_dir)
     check_book_mobile_overflow(site_dir)
     check_homepage_no_doubling(site_dir)
     check_claims_theme(site_dir)

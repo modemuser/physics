@@ -30,12 +30,11 @@ def test_the_form_is_positive_then_degenerate_then_lorentzian() -> None:
 
 
 def test_what_lives_at_e12() -> None:
-    """E12: the screen, four null links spanning the complement of E8 with signature (3, 1); the lens, the observer's
-    depth y = k ln lambda_12 after k turns of E12's Coxeter element."""
+    """E12: the lens, the observer's depth y = k ln lambda_12 after k turns of E12's Coxeter element (its four null
+    links and (3, 1) signature are checked in test_the_form_is_positive_then_degenerate_then_lorentzian and
+    test_counts_observer.py::test_the_links_are_e12s_null_links_and_space_is_three)."""
     import math
     from physics import observer
-    from physics.observer import spacetime
-    assert len(spacetime.null_links(12)) == 4 and spacetime.signature(12) == (3, 1)
     lam = S.stretch_exact(12)
     assert abs(observer.after_turns(7, 12).y - 7 * math.log(lam)) < 1e-9
 
@@ -46,9 +45,8 @@ def test_the_alphabet_is_born_on_the_storeys() -> None:
     the day daleth = 30 is E8's one clock; E9's null root delta holds the day and the year at once:
     sum delta_i = 30 = daleth and sum delta_i^2 = 120 = beth = 4 daleth; and 120 was born as |W(E4)| and is E8's
     positive roots."""
-    from physics.observer import dictionary
-    u = {x.hebrew: x.ticks for x in dictionary.UNITS}
-    assert u == {"ℵ": 1, "ℷ": 10, "ℸ": 30, "ℶ": 120}
+    from physics.math import alphabet as A
+    u = A.LETTERS
     assert S.det_exact(0) == S.group_order(0) == u["ℵ"]
     assert S.positive_real_roots(1, 40) == 1
     assert S.positive_real_roots(4, 40) == u["ℷ"] == u["ℸ"] // 3
@@ -140,20 +138,16 @@ def test_the_sides_are_born_storey_by_storey() -> None:
     E7: 20; E8: 30. |u| = 1 is born nowhere. Momentum comes with a hand: E2 brings -3 only, E4 -1, +1, +3, E5 -5
     and E6 its mirror +5; so 1/T = ln(E_o/E_e): E2 ln 3/2, E4 ln 2/3, ln 9/10, ln 10/9, E5 ln 2, E6 ln 1/2."""
     E = _born(lambda e, o: e + o)
-    assert E == {1: {14}, 2: {15}, 3: {12}, 4: {6, 19}, 5: set(), 6: set(), 7: {20}, 8: {30}}
-    u = _born(lambda e, o: abs(Fraction(e - o, e + o)))
-    assert u == {1: {0}, 2: {Fraction(1, 5)}, 3: set(), 4: {Fraction(1, 19)}, 5: {Fraction(1, 3)}, 6: set(), 7: set(), 8: set()}
+    u = _born(lambda e, o: Fraction(e - o, e + o))
+    abs_u = _born(lambda e, o: abs(Fraction(e - o, e + o)))
     m2 = _born(lambda e, o: 4 * e * o)
-    assert m2 == {1: {196}, 2: {216}, 3: {144}, 4: {36, 360}, 5: {200}, 6: set(), 7: {400}, 8: {900}}
     shares = _born(lambda e, o: Fraction(o, e + o) * Fraction(e, e + o))
     assert Fraction(2, 9) in shares[5]
     p = _born(lambda e, o: e - o)
-    assert p == {1: {0}, 2: {-3}, 3: set(), 4: {-1, 1, 3}, 5: {-5}, 6: {5}, 7: set(), 8: set()}    # E6 mirrors E5
     t = _born(lambda e, o: Fraction(o, e))                                                          # 1/T = ln(E_o/E_e)
-    assert t == {1: {1}, 2: {Fraction(3, 2)}, 3: set(), 4: {Fraction(2, 3), Fraction(9, 10), Fraction(10, 9)},
-                 5: {Fraction(2)}, 6: {Fraction(1, 2)}, 7: set(), 8: set()}
-    from physics.observer.sheets import storeys                                    # the package gives the same, for the sheets
-    for q, born in (("B", E), ("abs_u", u), ("m2", m2), ("p", p), ("N", t)):
+    from physics.observer.sheets import storeys                                    # exact tables in sheets/test_storeys_below.py
+    assert u == storeys.storey_shares_born()["u"]
+    for q, born in (("B", E), ("abs_u", abs_u), ("m2", m2), ("p", p), ("N", t)):
         assert {n: set(storeys.born(q, n)) for n in range(1, 9)} == born, q
 
 

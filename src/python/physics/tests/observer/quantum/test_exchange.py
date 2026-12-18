@@ -10,6 +10,8 @@ SLOW: list[str] = []
 
 
 def test_half_turn_exchange_hop_vs_full() -> None:
+    """C4y commutes with hop8, V_L, and W16 (< 1e-13); R_hop^4 = -I gives half-turn exchange U_half = -1 on every
+    same-eigenstate pair (E_y: 36 -1 vs 28 +1), whereas S8 couples the right factor so D_8^4 = D_16^4 = +I and U_half = +1."""
     res = exchange.half_turn_exchange_audit()
     for err in res["comm_errs"].values():
         assert float(err) < 1e-13
@@ -27,6 +29,8 @@ def test_half_turn_exchange_hop_vs_full() -> None:
 
 
 def test_real_space_fourier_reconstruction() -> None:
+    """Real-space BCC link matrices H_link(d) and V_link(d) = H_link(d) @ S8 summed over the 8 links d in {+-1}^3
+    reconstruct hop8_step(q) and vl_step(q) in momentum space to < 1e-13."""
     rl = exchange.real_space_loop_audit()
     assert rl["fourier_recon_err_hop8"] < 1e-13
     assert rl["fourier_recon_err_vl"] < 1e-13

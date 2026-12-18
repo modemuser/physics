@@ -64,11 +64,15 @@ def test_abedi_echo_delay() -> None:
 
 
 def test_ringdown_is_kerrs() -> None:
-    """(c) GW150914's ringdown is Kerr's: the package's l=m=2 frequency for GWTC-1's remnant equals Kerr's
-    M omega = 1.5251 - 1.1568 (1 - a)^0.1292 (Berti, Cardoso, Will 2006) to a per cent."""
+    """(c) GW150914's ringdown is Kerr's: the package's l=m=2 frequency and damping for GWTC-1's remnant equal Kerr's
+    M omega_R = 1.5251 - 1.1568 (1 - a)^0.1292 and Q = 0.7000 + 1.4187 (1 - a)^(-0.4990), M omega_I = -M omega_R / (2 Q)
+    (Berti, Cardoso, Will 2006, Table VIII) to a per cent."""
     a, _, _ = gwtc.gw("GW150914", "final_spin")
-    kerr = 1.5251 - 1.1568 * (1 - a) ** 0.1292
-    assert abs(echoes.kerr_ringdown(a).real / kerr - 1) < 1e-2
+    kerr_r = 1.5251 - 1.1568 * (1 - a) ** 0.1292
+    kerr_q = 0.7000 + 1.4187 * (1 - a) ** (-0.4990)
+    kerr_i = -kerr_r / (2 * kerr_q)
+    w = echoes.kerr_ringdown(a)
+    assert abs(w.real / kerr_r - 1) < 1e-2 and abs(w.imag / kerr_i - 1) < 1e-2
 
 
 def test_leaver_quasinormal_mode() -> None:
@@ -124,8 +128,17 @@ def test_thermal_reflectivity() -> None:
     """For a surface put in: R(omega) = exp(-TURN omega/(2 kappa)) = exp(-omega/(2 T_H)), the square root of the outside
     reader's weight exp(-TURN E/kappa) between the pitches -E and +E (outside only, run 2710; Oshita, Wang, Afshordi
     2020); at Schwarzschild's l=2 mode about one per cent."""
-    R = echoes.thermal_reflectivity(M=1.0, omega=echoes.ringdown(2).real)
-    assert 1e-3 < R < 2e-2
+    from physics.math import alphabet
+    from physics.modem import translation
+    from physics.observer.spacetime import horizons
+    for M, omega in ((1.0, echoes.ringdown(2).real), (1.0, 0.1), (2.0, 0.3)):
+        kappa = float(translation.surface_gravity(Fraction(M)))
+        t_h = horizons.hawking_temperature(Fraction(M))
+        R = echoes.thermal_reflectivity(M=M, omega=omega)
+        assert abs(R / math.sqrt(horizons.reader_weight(omega, kappa)) - 1) < 1e-12
+        assert abs(R / math.exp(-alphabet.turn() * omega / (2 * kappa)) - 1) < 1e-12
+        assert abs(R / math.exp(-omega / (2 * t_h)) - 1) < 1e-12
+    assert 1e-3 < echoes.thermal_reflectivity(M=1.0, omega=echoes.ringdown(2).real) < 2e-2
 
 
 def main() -> int:

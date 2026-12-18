@@ -219,7 +219,8 @@ def test_the_proton_electron_mass_ratio_is_codatas() -> None:
                   "phi = 8.24): the edge of the projection, none of the package's points (0, -1/4, +-1/5, +-7/8)")
 def test_the_point_where_the_function_reads_the_electron_is_one_the_package_names() -> None:
     """Target (CODATA 2022 m_e): the u >= 0 at which the bare alpha_em(u) 2^-120 equals (m_e/m_P)^2 is a point the
-    package reads at: 0, 1/4 (the reading point, either end), 1/5 (the root's own swing), 7/8 (run 2766)."""
+    package reads at: 0, 1/4 (the reading point, either end), 1/5 (the root's own swing), 7/8 (run 2766).
+    tolerance: 1e-6 is a numerical root-matching tolerance against the exact rational named points {0, 1/5, 1/4, 7/8}."""
     from physics.modem.modulation import mass_scale
     from physics.modem.projection.reading_point import rational_power_of_two_points
     u = mass_scale.reading_for_coupling((_value("electron mass") / _planck_mass()) ** 2)

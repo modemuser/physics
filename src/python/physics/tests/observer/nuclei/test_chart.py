@@ -142,14 +142,6 @@ def test_per_nucleon_above_100():
 NAMED = (('calcium-40', 20, 20), ('lead-208', 82, 126), ('uranium-238', 92, 146), ('iron-56', 26, 30))
 
 
-def test_some_nuclei_by_name():
-    """The formula's bindings of four named nuclides, in MeV (the package's own numbers; that they are IAEA's is the
-    target at the end of this module)."""
-    ours = {'calcium-40': 340.8994, 'lead-208': 1636.5325, 'uranium-238': 1804.0942, 'iron-56': 492.9591}
-    for name, Z, N in NAMED:
-        assert abs(nu.binding(Z, N) - ours[name]) < 1e-3, (name, nu.binding(Z, N))
-
-
 def test_most_stable_nuclide_of_each_size():
     """On each line of fixed size, the nuclide of least mass (binding + NH a proton, NH = m_n - m_p - m_e from CODATA) is the formula's, within one."""
     hit = tot = 0

@@ -374,7 +374,7 @@ jobs:
         with:
           fetch-depth: 0   # the tags, for the version
       - uses: wtfjoke/setup-tectonic@v3
-      - name: Build the PDFs (note, letter, article, questions, book)
+      - name: Build the PDFs (note, letter, article, questions, answers, book)
         run: |
           # the version printed under each title: the tag (v0.1), or the last tag and the commit (v0.1-4-gabc1234)
           printf '\\newcommand{\\paperversion}{%s}\n' "$(git describe --tags --always)" > paper/version.tex
@@ -383,13 +383,13 @@ jobs:
           # A3 document, and every level ends with their pages (pdfpages); their PDFs are build output, not tracked
           (cd paper/sheets && for f in sheet-*.tex; do tectonic "$f"; done)
           cd paper
-          for f in note letter article questions book; do tectonic "$f.tex"; done
+          for f in note letter article questions answers book; do tectonic "$f.tex"; done
       - name: Name the PDFs for a download folder
         run: |
           # Counts-and-Reflections-<Level>-<version>.pdf; each PDF's levels line links to these names of its own version
           v="$(git describe --tags --always)"
           mkdir -p dist
-          for f in note letter article questions book; do
+          for f in note letter article questions answers book; do
             L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
             cp "paper/$f.pdf" "dist/Counts-and-Reflections-$L-$v.pdf"
             # the same without the version: releases/latest/download/Counts-and-Reflections-<Level>.pdf is always the newest
@@ -401,7 +401,7 @@ jobs:
           {
             echo "<!doctype html><meta charset=\"utf-8\"><title>${SITE_TITLE}: the papers</title>"
             echo "<h1>${SITE_TITLE}: the papers</h1><p>${SITE_SUBTITLE}</p><p>Version $v. Older versions: the repository's releases.</p><ul>"
-            for f in note letter article book questions; do
+            for f in note letter article book questions answers; do
               L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
               echo "<li><a href=\"Counts-and-Reflections-$L-$v.pdf\">$L</a> (<a href=\"../$f.html\">web page</a>)</li>"
             done

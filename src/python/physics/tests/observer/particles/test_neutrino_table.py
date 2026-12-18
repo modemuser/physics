@@ -191,15 +191,28 @@ def test_T1_the_splitting_ratio_for_normal_ordering() -> None:
 def test_route_a_seesaw_at_ring_scale_facts() -> None:
     """Route A (seesaw at the ring scale): exact scalar seesaw at u/v = YEAR and exhaustive 3x3 Type-I seesaw scan
     over all four family triples of {1, 2, 3, 4} and all fifteen non-empty subsets of the four ring orbits."""
+    import math
     scales = N.ring_scale_scales()
     assert scales["u_over_v"] == 120
     assert scales["lightest_boson_GeV"] > 6000
     scalar = N.route_a_scalar_seesaw()
-    assert "dirac_best_form" in scalar and "weak_vev" in scalar
+    assert scalar["M_R_u_GeV"] == scales["u_GeV"]
+    assert scalar["M_R_zprime_GeV"] == scales["lightest_boson_GeV"]
+    assert len(scalar["dirac_best_form"]["masses_eV"]) == 3
+    assert scalar["dirac_best_form"]["sum_eV"] > 1e6
+    assert scalar["weak_vev"]["sum_eV"] > 1e9
+    assert scalar["m_D_needed_for_atm_at_u_eV"] > 1e6
     scan = N.route_a_matrix_scan()
     assert scan["triple_count"] == 4
     assert scan["orbit_subset_count"] == 15
+    assert len(scan["entries"]) == 60
+    assert scan["max_diff_hand_vs_full"] < 1e-12
+    assert len(scan["normal_ratios_32"]) == 31 and len(scan["inverted_ratios_32"]) == 5
+    assert {e["rank_MR"] for e in scan["entries"] if len(e["orbits"]) == 1} == {12}
+    assert {e["rank_MR"] for e in scan["entries"] if len(e["orbits"]) >= 2} == {16}
+    expected_k0 = (15.0 * (2.0 - math.sqrt(2.0)), 15.0 * (2.0 + math.sqrt(2.0)))
     assert len(scan["k0_unlowered_masses"]) == 2
+    assert all(abs(a - b) < 1e-9 for a, b in zip(scan["k0_unlowered_masses"], expected_k0))
 
 
 def test_route_b_neutral_dirac_pairs_and_shares_facts() -> None:
@@ -210,9 +223,15 @@ def test_route_b_neutral_dirac_pairs_and_shares_facts() -> None:
     assert max(row["max_delta"] for row in census.values()) <= Fraction(1, 4)
     variants = N.route_b_dirac_variants()
     assert variants["koide_shares"]["r_squared"] == Fraction(7, 12)
-    assert len(variants["raw_dirac_modes"]) > 0
+    modes = variants["raw_dirac_modes"]
+    assert {k for k, _ in modes} == {-2, -1, 0, 1, 2} and len(modes) == 10
+    k0_masses = [m for k, m in modes if k == 0]
+    assert len(k0_masses) == 2 and abs(k0_masses[0] + k0_masses[1] - 60.0) < 1e-6
     surprise = N.route_b_numbers_surprise()
-    assert surprise["delta_needed"]["hits"] >= 0 and surprise["ratio"]["hits"] >= 0
+    for key in ("delta_needed", "delta_needed_turns", "ratio"):
+        row = surprise[key]
+        assert row["hits"] > 100 and row["chance"] > 0.5, (key, row)
+        assert abs(row["best_value"] - row["target"]) < 1e-2, (key, row)
 
 
 def test_route_c_ring_movers_facts() -> None:

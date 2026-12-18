@@ -371,9 +371,9 @@ def test_the_two_halves_fly_apart() -> None:
 def test_the_meeting_keeps_the_tick() -> None:
     """Reading (a) in the tick's frame: the meeting at tick t + 1 of w a is w (the meeting at tick t of a) (the move is
     kept in the frame of tick 0, as the raster keeps its hidden roots), so it is the same at every phase."""
-    for a in range(0, ROOT_COUNT, 3):
+    for a in range(ROOT_COUNT):
         wa = int(E.TICK_PERM[a])
-        for t in (0, 5):
+        for t in range(DAY):
             L1, L2 = _lights(a, t)
             W1, W2 = _lights(wa, t + 1)
             assert (W1, W2) == (P.act(E._w, L1), P.act(E._w, L2))

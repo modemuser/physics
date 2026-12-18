@@ -162,6 +162,7 @@ CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs
 def pre(tex):
     tex = tex.replace(r'>{\raggedright\arraybackslash}', '')   # pandoc eats the first character of every cell after such a column prefix (11 Dec); the PDF keeps it
     tex = tex.replace('\\href{mailto:' + CONTACT + '}{' + CONTACT + '}', ' WBMAILTOKEN')
+    tex = tex.replace(' \\quad \\url{' + site_common.SITE_BASE_URL + '}', '')   # a page has its address in the address bar; the PDFs keep it
     tex = re.sub(r'^\\input\{levels\}\s*$', '', tex, flags=re.M)
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)
     tex = re.sub(r'^[ \t]*\\input\{sheets/pages-full\}[ \t]*$', '\n\nWBPAGESSHEETSFULL\n\n', tex, flags=re.M)

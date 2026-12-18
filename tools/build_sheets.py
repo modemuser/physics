@@ -23,7 +23,6 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 from physics.observer.sheets import cheatsheet as C  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
-    SITE_BASE_URL,
     SITE_TITLE,
     breadcrumb,
     insert_site_nav,
@@ -890,7 +889,7 @@ def build_index(stats: dict, pdfs: dict[str, bool], has_nist: bool, has_pdg: boo
 <header class="hero">
   <h1>{sw_html('sh.title')}</h1>
   <p class="lead">{sw_html('sh.lead')}</p>
-  <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/sheets/"><code>{SITE_BASE_URL}/sheets/</code></a> · Data: {' · '.join(data_links)}</p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code> · Data: {' · '.join(data_links)}</p>
 </header>
 {THREE_SIDES_CSS}
 <h2 id="small-tables">{sw_html('tb.heading')}</h2>

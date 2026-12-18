@@ -2184,6 +2184,21 @@ def check_reading_time_is_the_bodys() -> None:
     print("ok  reading time: the body, the text before \\appendix")
 
 
+def check_no_page_prints_its_own_address(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "It's in the address bar of the browser, isn't it?"): no page of the site shows the
+    site's own address as text (the PDFs keep it: they travel without an address bar); and the dependence page
+    lists no shell commands (they read like instructions to an agent; a tool says how it is run)."""
+    for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
+                "status/index.html", "sheets/index.html", "dependence.html", "method.html", "feynman.html"):
+        txt = open(os.path.join(site_dir, rel), encoding="utf-8").read()
+        body = re.sub(r"<(script|style)\b.*?</\1>", " ", txt.split("<body", 1)[-1], flags=re.S)
+        shown = re.sub(r"<[^>]+>", " ", body)
+        assert "physics.misera.org" not in shown.replace("physics@misera.org", ""), f"{rel} prints the site's address"
+    dep = open(os.path.join(site_dir, "dependence.html"), encoding="utf-8").read()
+    assert "PYTHONPATH=" not in dep and "dep-cmds" not in dep, "dependence.html lists shell commands"
+    print("ok  no page prints its own address; the dependence page lists no commands")
+
+
 def check_section_count_word() -> None:
     """The count beside Collapse all / Expand all follows its number: '1 section', '2 sections' (words in
     paper/site-words.tex). The page's own script makes the words; run its countText in node for 0, 1, 2, 7."""
@@ -2230,6 +2245,7 @@ def main() -> int:
     check_nav(site_dir)
     check_section_count_word()
     check_reading_time_is_the_bodys()
+    check_no_page_prints_its_own_address(site_dir)
     check_tools_section(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)

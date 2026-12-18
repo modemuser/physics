@@ -40,7 +40,6 @@ from physics.observer.nuclei import decays as ND  # noqa: E402
 from physics.data import iaea as NM  # noqa: E402
 from site_common import (  # noqa: E402
     REPO_URL,
-    SITE_BASE_URL,
     SITE_TITLE,
     section_line,
     site_head_scripts,
@@ -1965,7 +1964,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>
   <p class="lead">{sw_html('st.index_lead')}</p>
-  <p class="meta-line">Version <code>{html.escape(ver)}</code> · <a href="{SITE_BASE_URL}/status/"><code>{SITE_BASE_URL}/status/</code></a></p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code></p>
 </header>
 {glances_html}
 <section class="chart-box">

@@ -573,18 +573,6 @@ def untested_list(items: list[dict]) -> str:
     return f"<ul class='dep-untested'>{lis}</ul>"
 
 
-def commands(data: dict) -> list[tuple[str, str]]:
-    """The commands that repeat the runs: the traced read graph, the fuzz run where the code changed, the covering
-    array of pairs (each a site word naming it and the command)."""
-    folder = os.path.dirname(data["_path"])
-    prev = f" --prev-json {data['_prev_path']}" if data.get("_prev_path") else ""
-    py = "PYTHONPATH=src/python python"
-    return [("dep.cmd_read", f"{py} tools/read_graph.py --out {folder}/{READ_GRAPH}"),
-            ("dep.cmd_fuzz", f"{py} tools/fuzz_ledger.py --incremental --read-graph {folder}/{READ_GRAPH}{prev} "
-                             f"--out {data['_path']}"),
-            ("dep.cmd_pairs", f"{py} tools/covering_array.py --out {folder}/{COVERING}")]
-
-
 def render(data: dict) -> str:
     a = analyse(data)
     rc = reach(data)
@@ -605,7 +593,6 @@ def render(data: dict) -> str:
                         n_alts=len(data["singles"]), n_modules=len(data.get("baseline", {}))) if data.get("_prev")
                 else sw_html("dep.run_line_one", run=data["_run"], date=data["_date"], n_settings=n_set,
                              n_alts=len(data["singles"]), n_modules=len(data.get("baseline", {}))))
-    cmds = "".join(f"<li>{sw_html(k)} <code>{_e(c)}</code></li>" for k, c in commands(data))
     hidden_line = (f"<p class='dep-cap' data-hidden='{len(hid['alts'])}'>"
                    + _swh("dep.hidden", n_lb=n_lb, n_settings=n_set, n_before=hid["n_before"], prev=data["_prev_run"],
                           n_hidden=len(hid["alts"]), names=_H(", ".join(_alt_code(x, y) for x, y in hid["alts"])))
@@ -654,7 +641,6 @@ def render(data: dict) -> str:
   <p class="lead">{sw_html('dep.lead')}</p>
   <p>{sw_html('dep.lead_method')}</p>
   <p class="meta-line"{lb_attr}>{run_line} {ledger_line} {sw_html('dep.rerun')}</p>
-  <ul class="dep-cmds">{cmds}</ul>
 </header>
 
 <section id="map">

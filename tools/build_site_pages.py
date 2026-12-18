@@ -331,8 +331,7 @@ def render_shell(title: str, active: str, body: str, prefix: str = "", narrow: b
         f"{sb}"
         f"<div class='{cls}'>\n"
         f"{body}\n"
-        f"<footer class='site-foot'>{sw_html('nav.footer_base')} <code>{SITE_BASE_URL}/</code> · "
-        f"{sw_html('nav.footer_gen')} · "
+        f"<footer class='site-foot'>{sw_html('nav.footer_gen')} · "
         f"<a href='{REPO_URL}'>{sw_html('nav.footer_repo')}</a></footer>\n"
         "</div>\n"
         f"{theme_toggle_script()}\n"
@@ -926,7 +925,7 @@ def build_index(root: str, site_dir: str) -> None:
   <h1>{html.escape(SITE_TITLE)}</h1>
   <p class="hero-subtitle">{html.escape(SITE_SUBTITLE)}</p>
   <div class="home-lead">{data['note_opening_html']}</div>
-  <p class="meta-line">Version <code>{html.escape(ver)}</code> · {sw_html('home.meta_unreviewed')} · <a href="{SITE_BASE_URL}/"><code>{SITE_BASE_URL}/</code></a></p>
+  <p class="meta-line">Version <code>{html.escape(ver)}</code> · {sw_html('home.meta_unreviewed')}</p>
 </header>
 
 <section class="start-card" id="start-here">

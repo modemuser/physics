@@ -80,11 +80,12 @@ def test_textbook_weak_freeze_out_guard_with_codata_step_and_lifetime() -> None:
     fo = _fo()
     inp = _weak_inputs(use_package_step=False)
     tau_n = published.value("ucntau_lifetime")
-    t_bbn = 0.075  # standard BBN start temperature (~ 0.075 MeV after deuterium bottleneck)
+    t_bbn = 0.075  # number: post-bottleneck BBN nuclear-burning start temperature in MeV (Weinberg 2008 ch. 3.2; Kolb & Turner 1990 ch. 4)
     np_bbn = fo.neutron_to_proton_at_nucleosynthesis(**inp, T_bbn_mev=t_bbn, tau_n_s=tau_n)
     y_p = fo.helium_mass_fraction(np_bbn)
     v, sp, sm = F.bbn("Y_p")
-    assert abs(np_bbn * 7 - 1) < 0.10, np_bbn
+    # tolerance: 0.10 (10%), PDG 2024 quotes n/p ~ 1/7 to one digit (ODE gives 0.1408, 1.4% off)
+    assert abs(np_bbn / published.value("pdg24_bbn_np_at_bbn") - 1) < 0.10, np_bbn
     assert abs(y_p - v) <= 2 * max(sp, sm), (y_p, v)
 
 
@@ -127,7 +128,9 @@ def test_thomson_cross_section_and_saha_equilibrium() -> None:
 
     # Saha Thomson freeze-out solver returns a well-posed recombination redshift when supplied cosmological inputs
     z_saha = fo.decoupling_redshift(alpha_em=alpha, **_saha_inputs())
-    assert 1000 < z_saha < 1300, z_saha
+    z_star, _, _ = planck.table2("z_star")
+    # tolerance: 0.05 (5%), textbook Saha equilibrium omits Peebles recombination (~1133 vs z_* = 1089.8)
+    assert abs(z_saha / z_star - 1) < 0.05, (z_saha, z_star)
 
 
 def test_fields2020_table_has_target_rows() -> None:
@@ -173,9 +176,11 @@ def test_the_weak_meetings_freeze_at_about_a_second() -> None:
     within a factor 2 and n/p at the start of nucleosynthesis within 10 per cent of 1/7."""
     fo = _fo()
     inp = _weak_inputs(use_package_step=True)
+    # tolerance: [0.5, 2.0] s, factor of 2 around Weinberg / Kolb & Turner t ~ 1 s weak-freeze-out benchmark
     assert 0.5 < fo.weak_freeze_out_seconds(**inp) < 2.0
     t_bbn = _package_bbn_temperature()
-    assert abs(fo.neutron_to_proton_at_nucleosynthesis(**inp, T_bbn_mev=t_bbn) * 7 - 1) < 0.10
+    # tolerance: 0.10 (10%), PDG 2024 quotes n/p ~ 1/7 to one digit
+    assert abs(fo.neutron_to_proton_at_nucleosynthesis(**inp, T_bbn_mev=t_bbn) / published.value("pdg24_bbn_np_at_bbn") - 1) < 0.10
 
 
 def _the_miss_in_the_packages_freeze_out() -> str:

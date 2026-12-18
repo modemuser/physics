@@ -21,14 +21,13 @@ Put in: nothing beyond the tick (physics.machine.tick, standard order) and, for 
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from math import gcd
 
 import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import CARTAN, ROOTS, Root
 from physics.machine.tick import DAY, tick_matrix
 from physics.math.counts import RANK
@@ -60,7 +59,7 @@ def ramanujan(d: int, t: int) -> int:
     return _mobius(q) * _phi(d) // _phi(q)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _powers() -> tuple[NDArray[np.int64], ...]:
     w = tick_matrix()
     out = [np.eye(RANK, dtype=np.int64)]
@@ -69,7 +68,7 @@ def _powers() -> tuple[NDArray[np.int64], ...]:
     return freeze(tuple(out))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def projector(d: int) -> tuple[tuple[Fraction, ...], ...]:
     """P_d = (1/30) sum_t c_d(t) w^t, exact, acting on simple-root coordinates (column vectors)."""
     assert d in CARRIERS
@@ -77,7 +76,7 @@ def projector(d: int) -> tuple[tuple[Fraction, ...], ...]:
     return tuple(tuple(Fraction(int(x), DAY) for x in row) for row in acc)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def form(d: int) -> NDArray[np.int64]:
     """30 G P_d = sum_t c_d(t) G w^t: a carrier's brightness as one integer quadratic form, |P_d a|^2 = a^T form(d) a / 30
     (run 2445). Symmetric; the four add to 30 G; the steady one is b b^T (b the day vector in the dual coordinates),
@@ -211,8 +210,8 @@ def tick_nodes() -> tuple[int, ...]:
     """The tick as the modem hands it up to space-time: its nine reflections in the order they act, numbered as nodes of
     E_n's diagram (the affine node 0 is node 9). Space-time takes its tick from here, never from the machine; that this
     is the one global tick everywhere above the modem is to be proven, not assumed."""
-    from physics.machine.tick import STANDARD_ORDER
-    return tuple(9 if i == 0 else i for i in STANDARD_ORDER)
+    from physics.machine.tick import order_in_use
+    return tuple(9 if i == 0 else i for i in order_in_use())
 
 
 def pair_period(a: Root, b: Root) -> int:

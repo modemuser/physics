@@ -46,7 +46,7 @@ from dataclasses import dataclass
 from collections.abc import Mapping
 from functools import lru_cache, partial
 
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from typing import Callable
 
 from physics import config
@@ -607,7 +607,7 @@ _BUILDERS: tuple[tuple[str, Callable[[], list[Row]]], ...] = (
 _CALLS: dict[tuple[str, tuple], Callable[[], float]] = {}
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _rows(dataset: str) -> tuple[Row, ...]:
     """one data set's rows (cached apart, so a summary of one data set does not build the other four)"""
     t = time.perf_counter()
@@ -616,7 +616,7 @@ def _rows(dataset: str) -> tuple[Row, ...]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _table() -> tuple[Row, ...]:
     out: list[Row] = []
     for ds, _ in _BUILDERS:

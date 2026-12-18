@@ -47,8 +47,9 @@ import numpy as np
 from physics.math import alphabet
 from physics.math import e8
 from physics.math.alphabet import BETH, DALETH
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache, TICK_SETTINGS, setting_cache
 from physics.math.e8 import CARTAN, I8, INDEX, ROOTS, THETA, Root, exact_inverse, inner
+from physics.modem import kind
 from physics.machine import tick
 from physics.math.e8 import turns
 from physics.modem.stack import links
@@ -212,7 +213,7 @@ def half_whole_class_sizes() -> dict[int, int]:
 
 
 def family_roots() -> frozenset:
-    return frozenset(b for b in ROOTS if b.particle.kind not in FORCE_KINDS)
+    return frozenset(b for b in ROOTS if kind.particle(b).kind not in FORCE_KINDS)
 
 
 def best_family_mismatch() -> int:
@@ -274,7 +275,7 @@ def _link_space() -> np.ndarray:
     return freeze(np.rint(2 * np.asarray(SCREEN_LINKS)[1:]).astype(np.int64))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _bit_rows() -> tuple[np.ndarray, ...]:
     """row_t with g_t(a) = row_t . a, t = 0 .. YEAR - 1 (the modem's convention, modem.demodulation.durations.link_map)."""
     w = np.asarray(tick.tick_matrix(), dtype=np.int64)
@@ -303,7 +304,7 @@ def screen_spin(a: Root) -> Fraction:
     return Fraction(screen_loop(a)[1][0], 2 * 2 * BETH)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _screen_form() -> np.ndarray:
     """Q with L_x(a) = a^T Q a / 2 (Q symmetric, whole)."""
     C = _link_space()
@@ -321,7 +322,7 @@ _CLOCK_NAMES = {0: "steady", DALETH // 2: "two", DALETH // 3: "three", DALETH //
                 2 * DALETH // 5: "five (2/5 turn)"}
 
 
-@alphabet.turn_cache(maxsize=1)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=1)
 def screen_spin_weights() -> Mapping:
     """{clock: kappa_c}, exact (sympy): the eigenvalues of G^-1 Q / (2 x 2 x YEAR) on the tick's invariant planes."""
     full_turn = alphabet.turn()

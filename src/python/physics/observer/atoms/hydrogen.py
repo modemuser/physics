@@ -21,7 +21,7 @@ from physics.math import alphabet
 from physics.observer.atoms import on_the_net
 from physics import config
 from physics.math import e8
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.modem import screen
 from physics.machine import tick
 from physics.modem import day_sums

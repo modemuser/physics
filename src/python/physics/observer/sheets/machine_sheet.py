@@ -32,6 +32,7 @@ from physics.math import alphabet
 from physics.observer.sheets.cheatsheet import fill
 from physics.math.e8 import first_numbers as F
 from physics.math.e8 import series as S
+from physics.cache import tick_cache
 
 CORE: tuple[int, ...] = tuple(range(10))
 EXTENDED: tuple[int, ...] = tuple(range(10, 17))
@@ -535,7 +536,7 @@ def render() -> str:
 MIRRORS: tuple[str, ...] = ("C", "P", "T", "CP", "CT", "PT", "CPT")
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def mirror_grid() -> tuple[tuple[str, tuple[tuple[str, str], ...]], ...]:
     """Every rule of motion x (C, P, T, CP, CT, PT, CPT), from the sweep's own checks (tests/machine/test_cpt_sweep:
     mirror_table): each cell (held, broken or none; the pointer of its test)."""

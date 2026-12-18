@@ -38,8 +38,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import config
-from physics.cache import freeze
-from physics.machine.tick import DAY, STANDARD_ORDER
+from physics.cache import freeze, tick_cache
+from physics.machine.tick import DAY, order_in_use
 from physics.math import e8
 from physics.math.alphabet import half_turn
 from physics.math.e8 import bracket
@@ -63,18 +63,23 @@ def _matrix(order: tuple[int, ...]) -> NDArray[np.int64]:
     return freeze(np.array(cols, dtype=np.int64).T)
 
 
-def readout_matrix(order: Sequence[int] = STANDARD_ORDER) -> NDArray[np.int64]:
+def readout_matrix(order: Sequence[int] | None = None) -> NDArray[np.int64]:
     """R, 30 x 8: g(v) = R v in the simple-root coordinates of the lattice."""
-    return _matrix(tuple(order))
+    return _matrix(tuple(order_in_use() if order is None else order))
 
 
-def readout_rank(order: Sequence[int] = STANDARD_ORDER) -> int:
+def readout_rank(order: Sequence[int] | None = None) -> int:
     return int(np.linalg.matrix_rank(readout_matrix(order).astype(np.float64)))
 
 
+def unimodular_minor(order: tuple[int, ...] | None = None) -> tuple[int, ...] | None:
+    """The first eight ticks (in lexicographic order) whose rows of R have determinant +-1, or None (the order in use
+    when none is given)."""
+    return _unimodular_minor(tuple(order_in_use() if order is None else order))
+
+
 @lru_cache(maxsize=None)
-def unimodular_minor(order: tuple[int, ...] = STANDARD_ORDER) -> tuple[int, ...] | None:
-    """The first eight ticks (in lexicographic order) whose rows of R have determinant +-1, or None."""
+def _unimodular_minor(order: tuple[int, ...]) -> tuple[int, ...] | None:
     R = readout_matrix(order)
     for rows in itertools.combinations(range(DAY), RANK):
         if abs(round(np.linalg.det(R[list(rows)].astype(np.float64)))) == 1:
@@ -87,9 +92,9 @@ def day(v: Sequence[int]) -> tuple[int, ...]:
     return readout.bits(tuple(int(x) for x in v))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _inverse() -> tuple[tuple[int, ...], NDArray[np.int64]]:
-    rows = unimodular_minor(STANDARD_ORDER)
+    rows = unimodular_minor()
     assert rows is not None
     inv = np.rint(np.linalg.inv(readout_matrix()[list(rows)].astype(np.float64))).astype(np.int64)
     assert (inv @ readout_matrix()[list(rows)] == np.eye(RANK, dtype=np.int64)).all()
@@ -281,7 +286,7 @@ def _gram_day(x: Sequence[int], y: Sequence[int]) -> int:
     return int(sum(a * b for a, b in zip(day(x), day(y))))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _brightness(i: int) -> tuple[Fraction, ...]:
     from physics.modem import modulation
     b = modulation.brightness(e8.Root(e8.ROOTS[i]))

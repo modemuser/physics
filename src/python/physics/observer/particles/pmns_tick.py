@@ -35,7 +35,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.alphabet import DALETH as DAY
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import INDEX

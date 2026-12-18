@@ -5,7 +5,7 @@ structure in the framework, is either the obvious or all."
 
 The tick is w = the nine reflections of E9's diagram once each. Orders that agree on the direction of each of the
 diagram's eight joins give the same w (CRY-258), so there are 2^8 = 256 ticks, one per orientation of E9's tree. The
-package uses "out from the hub", machine.tick.STANDARD_ORDER = (4, 2, 3, 5, 1, 6, 7, 8, 0) as applied.
+package uses "out from the hub", machine.tick.order_in_use() = (4, 2, 3, 5, 1, 6, 7, 8, 0) as applied.
 
 The chapter, as targets first:
   1. "All": every label-free fact the package tests in the standard order holds in all 256 orders (a sample of the

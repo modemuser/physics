@@ -32,15 +32,14 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 
 from physics.math import alphabet
 from physics import config
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, TICK_SETTINGS, setting_cache
 from physics.data import codata
 from physics.math.alphabet import DALETH
 from physics.modem.translation import unification as U
-from physics.math.kind import COLOUR
+from physics.modem.kind import COLOUR
 from physics.observer.dictionary import of
 from physics.observer.particles import hand_pairing as H
 from physics.data import pdg as M
@@ -281,7 +280,7 @@ def colour_candidates(sector: str) -> dict[str, Fraction]:
     return {f"{f} x {base}": t[base] * v for base in ("Dirac table", "colour sum") for f, v in colour_factors().items()}
 
 
-@alphabet.turn_cache(maxsize=None)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=None)
 def _colour_verdict(n_sigma: float = 2) -> Mapping[tuple[str, str], Mapping]:
     """(branch, scheme) -> delta, its window, the candidates inside it, the nearest, and the chance (the share of
     [0, pi/3] the candidates' windows cover); the same in the narrow window, the larger of n_sigma PDG errors and the

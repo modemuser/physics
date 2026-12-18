@@ -27,7 +27,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import config
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import CARTAN, ROOTS, exact_inverse, inner
 from physics.machine.tick import DAY, tick_matrix
 from physics.modem.day_sums import day_vector
@@ -697,7 +697,7 @@ def round_coset(v: Sequence[int]) -> tuple[int, int]:
     return (int(m[0] - m[2]) % 2, int(m[1] - m[2]) % 2)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def tetrahedron_corners() -> tuple[tuple[int, ...], ...]:
     """Four corners (h1, a1, a2, a3) of the nine-cell's A3 tetrahedron in all 4 cosets of E8 / Lambda E8 [CRY-NEW-12]."""
     S_a, _ = nine_cells()
@@ -1442,7 +1442,7 @@ def window(v: Sequence[Any], t: int, order: Sequence[int] | None = None) -> tupl
     from physics.modem import day_sums
     from physics.modem import readout
     from physics.math.e8 import turns
-    ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
+    ord_t = tuple(tick.order_in_use() if order is None else order)
     t_mod = t % tick.DAY
     w_t = readout._powers(ord_t)[t_mod]
     c4 = turns.turn_of_four()
@@ -1465,7 +1465,7 @@ def window(v: Sequence[Any], t: int, order: Sequence[int] | None = None) -> tupl
 def window_day(v: Sequence[Any], order: Sequence[int] | None = None) -> tuple[tuple[int | Fraction, ...], ...]:
     """All 30 tick-level link tuples (window(v, t) for t in 0..29) for an E8 vector v (run 1941, run 2406)."""
     from physics.machine import tick
-    ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
+    ord_t = tuple(tick.order_in_use() if order is None else order)
     if all(isinstance(a, int) or (isinstance(a, Fraction) and a.denominator == 1) for a in v):
         gens = turns.generations(tuple(int(a) for a in v))
         b4 = [readout.bits(g, ord_t) for g in gens]
@@ -1594,9 +1594,9 @@ def unseen_direction() -> dict[str, Any]:
 def two_views_at_tick(t: int, order: Sequence[int] | None = None) -> dict[str, Any]:
     """Rank comparison between the light view (pi5) and the tick-t body window v -> window(v, t) on E8 (run 2406)."""
     import sympy as sp
-    from physics.math import kind as PA
+    from physics.modem import kind as PA
     from physics.machine import tick
-    ord_t = tuple(tick.STANDARD_ORDER if order is None else order)
+    ord_t = tuple(tick.order_in_use() if order is None else order)
     roots = [tuple(r) for r in ROOTS]
     p1 = sp.Matrix([[sp.Rational(x) for x in pi5(r)] for r in roots])
     p4_t = sp.Matrix([[sp.Rational(x) for x in window(r, t, ord_t)] for r in roots])

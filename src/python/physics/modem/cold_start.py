@@ -33,8 +33,8 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 
+from physics.cache import tick_cache
 from physics import config
 from physics.math import e8
 from physics.math.counts import DAY
@@ -53,7 +53,7 @@ def _reading(reading: str | None) -> str:
     return r
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def soup_bit_share() -> Fraction:
     """w: the share of ticks with a bit, the mean of Q/DAY over the 240 roots (a root's day is the same in every frame,
     so the 240 x 4 soup has the same share)."""

@@ -368,7 +368,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "as chosen (16 Dec: 'note it as a put in')",
             kind="put in",
             used_by=(
-                "machine.tick.STANDARD_ORDER",
+                "machine.tick.order_in_use",
                 "modem.screen.tick_powers",
                 "modem.screen.five_chi",
                 "modem.screen.nine_cells",

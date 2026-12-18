@@ -36,7 +36,7 @@ from typing import Any, Mapping, Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.modem.day_sums import day_sum
 from physics.math import e8
 from physics.modem.stack import headings as H
@@ -277,7 +277,7 @@ def _primitive(d: Sequence[int]) -> Vector:
     return tuple(int(x) // g for x in d)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _shown_time_like() -> tuple[Vector, ...]:
     """Every time-like four-vector four distinct chronons show, up to the frames' order and sign: every day sum value in
     -6 .. 6 is held by at least four roots, so every d in [-6, 6]^4."""
@@ -292,7 +292,7 @@ def _shown_time_like() -> tuple[Vector, ...]:
     return tuple(sorted(out))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def velocities_from_rest() -> Mapping[str, int]:
     """n: the time-like four-vectors four distinct chronons show (up to order and sign); r: those whose ray the boosts
     reach from the rest frame (the chamber point of the primitive vector is (1, 1, 1, 1))."""

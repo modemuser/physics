@@ -47,7 +47,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import INDEX, ROOTS, THETA, Root, inner
 from physics.observer.light import CHRONON_WEIGHT, W_WEIGHT, light_charge

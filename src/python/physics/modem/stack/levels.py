@@ -14,18 +14,18 @@ from typing import Sequence
 
 import numpy as np
 
-from physics.machine.tick import DAY, STANDARD_ORDER, applied
+from physics.machine.tick import DAY, applied
 from physics.math.e8 import S, Root
 from physics.modem.readout import _THETA_ROW, bits
 
 
-def level_after(root: Root, ticks: int, order: Sequence[int] = STANDARD_ORDER) -> int:
+def level_after(root: Root, ticks: int, order: Sequence[int] | None = None) -> int:
     """Paper's level: level_(t+1) = level_t - g_t, starting at 0: minus the sum of g_0..g_(t-1)."""
     g = bits(root, order)
     return -sum(g[t % DAY] for t in range(ticks))
 
 
-def stack_level_after(root: Root, ticks: int, order: Sequence[int] = STANDARD_ORDER) -> int:
+def stack_level_after(root: Root, ticks: int, order: Sequence[int] | None = None) -> int:
     """The level by the actual action on the stack (alpha, n) of E9: s_0 sends (alpha, n) to
     (s_theta alpha, n + <alpha, theta>), the other s_k act on alpha only [L CRY-034, CRY-1348].
     Agrees with level_after on whole days; inside a day it carries the bit one tick later
@@ -41,6 +41,6 @@ def stack_level_after(root: Root, ticks: int, order: Sequence[int] = STANDARD_OR
     return n
 
 
-def level_after_a_day(root: Root, order: Sequence[int] = STANDARD_ORDER) -> int:
+def level_after_a_day(root: Root, order: Sequence[int] | None = None) -> int:
     """n -> n - f over a day [L CRY-056]."""
     return stack_level_after(root, DAY, order)

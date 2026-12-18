@@ -10,9 +10,7 @@ from __future__ import annotations
 from physics.math.e8 import Root, act
 from physics.machine.tick import tick_matrix
 
-_W = tick_matrix()
-
 
 def step(chronon: Root) -> Root:
-    """One tick: alpha -> w alpha."""
-    return act(_W, chronon)
+    """One tick: alpha -> w alpha, w the tick in use (read at the call)."""
+    return act(tick_matrix(), chronon)

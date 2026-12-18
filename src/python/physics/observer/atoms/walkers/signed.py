@@ -19,7 +19,6 @@ to tame the `r=0` lattice core variance, and `L=12` serves as the exact-grid che
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
-from functools import lru_cache
 import math
 from typing import Any, cast
 
@@ -27,7 +26,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, TICK_SETTINGS, setting_cache, tick_cache
 from physics import config
 from physics.data import nist as atom
 from physics.observer.atoms.walkers import feynman_kac
@@ -268,7 +267,7 @@ def _eval_green(disp: NDArray[np.int64], L: int) -> NDArray[np.float64]:
     return out
 
 
-@alphabet.turn_cache(maxsize=32)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=32)
 def core_cusp_table(
     Z: int, alpha: float, L_core: int = 32, r2_max: int = 64
 ) -> tuple[float, NDArray[np.float64]]:
@@ -433,7 +432,7 @@ def _potential_atom(pos: NDArray[np.int64], L: int, Z: int, alpha: float) -> NDA
     return alpha * v
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _charges(Z: int) -> tuple[float, float]:
     """The electron's and the nucleus's charges from the roots (feynman_kac.bitstream_charges, run 2260): q_e and Z q_p;
     the sign of their meeting comes from observer.light.exchange (run 2324), not typed in."""

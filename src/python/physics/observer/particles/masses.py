@@ -29,7 +29,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.e8 import INDEX, ROOTS, Root
 from physics.machine.tick import DAY
 from physics.modem.modulation import ramanujan, tick_operator

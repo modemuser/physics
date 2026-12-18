@@ -81,12 +81,13 @@ class Chronon:
 @dataclass
 class Chronons:
     meeting: str = "annihilate"   # the modem's rule for this chronons (config chronons_meeting; modem.screen.chronon_meetings)
-    order: tuple[int, ...] = tick.STANDARD_ORDER
+    order: tuple[int, ...] | None = None   # the order in use when none is given (read when the chronons are made)
     t: int = 0
     chronons: list[Chronon] = field(default_factory=list)
     events: list[tuple] = field(default_factory=list)          # the observer's log: (tick, kind, ids, roots before)
 
     def __post_init__(self) -> None:
+        self.order = tick.order_in_use() if self.order is None else tuple(self.order)
         self.w = tick.tick_matrix(self.order)
         self.w_inv, self._next, self._prev, self._bitof = _ring_tables(np.asarray(self.w, dtype=np.int64).tobytes())
         self._theta = np.array(e8.THETA, dtype=np.int64)

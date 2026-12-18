@@ -49,7 +49,7 @@ from physics.math.e8 import bracket as B
 from physics.machine import tick as TK
 from physics.modem import day_sums
 from physics.modem.screen import fluid as FL
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 
 DIM: int = ROOT_COUNT + RANK                          # 248
 NCOORD: int = ROOT_COUNT + RANK * RANK                # 304: root populations + the Cartan's density entries
@@ -79,7 +79,7 @@ def _weights() -> NDArray[np.int64]:
     return wt
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _omega_orthonormal() -> sp.csr_matrix:
     """Omega on g (x) g (index p * 248 + q) in the orthonormal frame: (T^-1 (x) T^-1) Omega (T (x) T)."""
     a = B.ad_matrices()
@@ -551,12 +551,12 @@ def collide(s: State, theta: float) -> State:
     return State(np.real(f_out) / den, rho_out / den)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def turn_permutation() -> NDArray[np.int64]:
     return freeze(FL.ring_step())
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _cartan_turn() -> NDArray[np.float64]:
     """w on the orthonormal Cartan: L^T w L^-T."""
     lc = _cholesky()
@@ -778,7 +778,7 @@ def linear_meeting_columns_slow(theta: float, columns: Any) -> NDArray[np.comple
     return np.array(cols).T
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _turn_matrix() -> NDArray[np.float64]:
     t = np.zeros((NCOORD, NCOORD))
     t[turn_permutation(), np.arange(ROOT_COUNT)] = 1
@@ -856,7 +856,7 @@ def in_plane_shear_nu(kappa: float, theta: float, rule: str) -> float | None:
     return None if len(pick) == 0 else float(-math.log(abs(lam[pick[0]])) / kappa ** 2)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def still_line() -> NDArray[np.float64]:
     """The tick's still line P1 (w v = v), a unit vector in the Cartan metric (root coordinates)."""
     p1 = np.array(day_sums.day_vector(), dtype=float)

@@ -18,7 +18,7 @@ from fractions import Fraction
 from itertools import combinations_with_replacement
 from typing import Sequence
 
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.kind.invariants import charge, check_confined, check_pauli
 from physics.observer import dictionary
 

@@ -17,9 +17,9 @@ Nothing measured is held here: masses, alpha(0) and the hadrons' part are argume
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 from typing import Iterable
 
+from physics.cache import tick_cache
 from physics.math import alphabet
 
 BORROWED_LAWS: tuple[str, ...] = ("spin_screening_law",)
@@ -108,7 +108,7 @@ def charges_squared_per_family(k0: int = 0) -> dict[int, "Fraction"]:
     A Dirac pair counts its two hands, so sum_f N_c Q^2 over a family's Dirac pairs is half of this."""
     from collections import defaultdict
     from fractions import Fraction
-    from physics.math import kind as P
+    from physics.modem import kind as P
     out: dict[int, Fraction] = defaultdict(Fraction)
     for p in P.all_particles():
         if P.in_family(p, k0) and p.hand == 1:
@@ -340,7 +340,7 @@ def colour_t3(p) -> "Fraction":
 def gauge_root_trace(kind: tuple[int, int, int], generator) -> "Fraction":
     """sum over E8's roots of that kind (physics.math.kind: KIND_GAUGE_COLOUR, _WEAK, _MIXED) of the generator squared"""
     from fractions import Fraction
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     return sum((generator(p) ** 2 for p in particles.with_kind(kind)), Fraction(0))
 
 
@@ -359,7 +359,7 @@ def w_matching() -> "Fraction":
     return m * gauge_root_trace(_WEAK, photon_charge)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def strong_b0_from_roots(n_f: int) -> "Fraction":
     """b0 = -(c(1) Tr_gluon T3c^2 + n_f x 2 Weyl x c(1/2) x 1/2): 11 - (2/3) n_f"""
     from fractions import Fraction

@@ -42,7 +42,7 @@ from numpy.typing import NDArray
 from physics.math import alphabet
 from physics.math import e8
 from physics.math.alphabet import DALETH as DAY
-from physics.cache import freeze
+from physics.cache import freeze, TICK_SETTINGS, setting_cache, tick_cache
 from physics.modem.screen import reflect
 from physics.machine import tick
 from physics.data import pdg
@@ -103,7 +103,7 @@ def _thirtieths(M: NDArray) -> tuple[int, ...]:
     return tuple(sorted(k for k in ks if k > 0))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def tick_thirtieths() -> tuple[int, ...]:
     """the tick's angles on R^8 in thirtieths of a turn, the positive ones"""
     return _thirtieths(tick.tick_matrix())
@@ -115,7 +115,7 @@ def smallest_turn() -> Fraction:
     return Fraction(min(_thirtieths(e8.word(range(1, len(e8.THETA) + 1)))), DAY)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def ladder() -> tuple[Fraction, ...]:
     """the distinct |u| = |E_e - E_o|/(E_e + E_o) over the 240 roots, smallest first"""
     us = set()
@@ -130,14 +130,14 @@ def thirds() -> tuple[Fraction, Fraction]:
     return side_shares(ladder()[-1])
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def structural_angles() -> tuple[Fraction, ...]:
     """k/DAY of a turn and its half, k in the tick's angles and the smallest turn's; in turns, distinct, ascending"""
     ks = (smallest_turn().numerator * DAY // smallest_turn().denominator,) + tick_thirtieths()
     return tuple(sorted({Fraction(k, DAY) for k in ks} | {Fraction(k, 2 * DAY) for k in ks}))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def structural_phases() -> tuple[Fraction, ...]:
     """0 and +- every structural angle, in turns, reduced to [0, 1)"""
     return tuple(sorted({Fraction(0)} | {(s * a) % 1 for a in structural_angles() for s in (1, -1)}))
@@ -214,7 +214,7 @@ def _in_domain(q: str, x: float) -> bool:
     return 0 < x < 1
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def candidates(shape: str, q: str) -> Mapping[str, float]:
     """the shape's distinct values in the quantity's domain, by label (the first label of a value)"""
     make, qs = SHAPES[shape]
@@ -274,7 +274,7 @@ def combined_chance(q: str, n_sigma: float, ordering: str = "normal") -> float:
     return chance("", q, n_sigma, ordering, tuple(vals.values()))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def census() -> Mapping[tuple[str, str], Mapping]:
     """(shape, quantity) -> count, hits at 1 and 2 sigma, chance at 1 and 2 sigma, the best candidate and its pull"""
     out = {}
@@ -337,7 +337,7 @@ def rotation(i: int, j: int, theta: float, psi: float) -> NDArray[np.complex128]
     return R
 
 
-@alphabet.turn_cache(maxsize=1)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=1)
 def left_matrices() -> Mapping[str, NDArray[np.complex128]]:
     """TBM from the thirds (|U_e|^2 = omega, alpha, 0), bimaximal, golden 1 (tan theta12 = 1/phi), golden 2
     (cos theta12 = phi/2), and the family cycle's Fourier matrix F3 (the cycle a third of a turn)"""
@@ -360,7 +360,7 @@ def chi2(a: dict[str, float]) -> float:
     return sum(pull(q, a[q]) ** 2 for q in ("s12", "s23", "s13"))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def all_patterns() -> tuple[Mapping, ...]:
     """every left matrix x side x plane x structural angle x structural phase x (mu, tau) exchange"""
     out = []
@@ -382,7 +382,7 @@ def _key(a: dict[str, float]) -> tuple[float, float, float]:
     return tuple(round(a[q], ROUND_DIGITS - 3) for q in ("s12", "s23", "s13"))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def pattern_results() -> tuple[Mapping, ...]:
     """one row per distinct angle triple (its first pattern), ranked by chi^2 over the three angles"""
     seen, rows = set(), []

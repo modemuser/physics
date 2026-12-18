@@ -31,7 +31,7 @@ from functools import lru_cache
 import numpy as np
 
 from physics.math import alphabet
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import inner
 from physics.observer.particles import composites as C

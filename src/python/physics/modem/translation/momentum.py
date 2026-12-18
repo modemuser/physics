@@ -18,7 +18,7 @@ from typing import Iterable, Sequence
 import numpy as np
 
 from physics.math.alphabet import BETH, DALETH
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.modem.demodulation import durations as D
 from physics.modem.stack import links as L
 from physics.modem import modulation as Mo
@@ -111,7 +111,7 @@ def _conjugation():
     return sp.Matrix.hstack(*cols), idx
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def tick_forms(sign: int) -> tuple:
     """The symmetric forms B on E8 with w^T B w = sign B, as exact sympy matrices: sign +1 the energies (dimension 5),
     sign -1 the momenta that flip with the tick's parity (dimension 1)."""
@@ -126,7 +126,7 @@ def tick_forms(sign: int) -> tuple:
     return freeze(tuple(out))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def clock_projectors() -> Mapping:
     """P_d, the tick's clocks as exact projectors on E8 (sympy), from the brightness forms: form(d) = 30 G P_d."""
     import sympy as sp

@@ -27,7 +27,7 @@ from physics import config
 from physics.math.alphabet import DALETH
 from physics.modem import translation
 from physics.math import e8
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.modem import screen
 from physics.math.counts import RANK
 from physics.observer import dictionary

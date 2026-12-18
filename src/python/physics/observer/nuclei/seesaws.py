@@ -22,13 +22,12 @@ import itertools
 from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
 from physics.math import e8
-from physics.math import kind as particles
-from physics.cache import freeze
+from physics.modem import kind as particles
+from physics.cache import freeze, tick_cache
 from physics.observer.nuclei import slots
 from physics.math.e8 import Root
 
@@ -42,7 +41,7 @@ def opposite(r: Root) -> Root:
 
 # ---------------------------------------------------------------- the particles on the slots
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _on_slots() -> tuple[Mapping[Slot, Root], Mapping[Slot, Root]]:
     return freeze(({slots.slot(p): Root(p) for p in slots.protons()}, {slots.slot(n): Root(n) for n in slots.neutrons()}))
 
@@ -61,7 +60,7 @@ def electron(k: Slot) -> Root:
 def neutrino(k: Slot) -> Root:
     return -neutron(k)
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def w() -> Root:
     steps = {neutron(k) - proton(k) for k in all_slots()}
     assert len(steps) == 1, "one w for every slot"
@@ -124,7 +123,7 @@ def loop_sign() -> set[int]:
     return {eps(w(), proton(k)) * eps(-w(), neutron(k)) for k in all_slots()}
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def quark_triples(k: Slot, which: str = "p") -> tuple[tuple[Root, Root, Root], ...]:
     """The three quark roots (colour non-zero, gluons left out) that sum to the proton root on slot k (charges 2/3,
     2/3, -1/3; 90 of them: 66 Q d u, 18 Q Q Q, 6 X u u) or to the neutron root (2/3, -1/3, -1/3; 84: 66 Q d u,

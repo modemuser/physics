@@ -19,7 +19,7 @@ from physics.math import alphabet
 from physics import config
 from physics.cache import disk_cache, freeze
 from physics.observer.matter.thermo import information
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.observer import pipeline
 from physics.modem import screen
 from physics.observer.spacetime.net import box, green_table

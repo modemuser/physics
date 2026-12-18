@@ -13,7 +13,6 @@ clouds are weighted ensembles seen through the modem:
 from __future__ import annotations
 
 from collections.abc import Mapping
-from functools import lru_cache
 import math
 from typing import Any
 
@@ -21,7 +20,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, TICK_SETTINGS, setting_cache, tick_cache
 from physics.observer.atoms import on_the_net
 from physics import config
 from physics.math import e8
@@ -497,7 +496,7 @@ def _tune_linear_coupling(
     return best_lam, best_ev, best_vecs
 
 
-@alphabet.turn_cache(maxsize=4)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=4)
 def _cached_jaynes_1s(
     L: int,
     a_B_val: float,
@@ -792,7 +791,7 @@ def _coset_weights(dist: NDArray[np.float64], coset_ids: NDArray[np.intp], exclu
     return {_COSET_LABELS[k]: float(binned[k]) for k in range(4)}
 
 
-@lru_cache(maxsize=256)
+@tick_cache(maxsize=256)
 def _verify_root_all_layers(root: e8.Root) -> bool:
     """Verify and cache all five pipeline/machine layer invariants on one discrete E8 root."""
     if len(screen.round_map(root)) != 4:

@@ -25,7 +25,6 @@ read: why one root condenses and not another, the condensate's size, the running
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from math import gcd
 from typing import Sequence
 
@@ -36,6 +35,7 @@ from physics.math import alphabet, e8
 from physics.math.counts import RANK, ROOT_COUNT
 from physics.math.e8 import bracket
 from physics.machine import tick
+from physics.cache import tick_cache
 
 Vec = tuple[Fraction, ...]
 _C = e8.CARTAN
@@ -74,7 +74,7 @@ def _nullspace(rows: list[list[Fraction]], n: int) -> list[list[Fraction]]:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def carrier_space(d: int) -> tuple[Vec, ...]:
     """an exact basis of ker Phi_d(w) on the Cartan (simple-root coordinates), d = 1, 2, 3, 5"""
     w = tick.tick_matrix().astype(np.int64)
@@ -133,13 +133,13 @@ def roots_in(space: Sequence[Vec]) -> list[e8.Root]:
     return [r for r in e8.ROOTS if form(p := _project(r, space), p) == 2]
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def gauge_roots() -> tuple[e8.Root, ...]:
     """the roots lying in the period-2 and period-3 spaces"""
     return tuple(roots_in(carrier_space(2) + carrier_space(3)))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def gauge_cartan() -> tuple[Vec, ...]:
     """the Cartan of periods 1, 2 and 3"""
     return carrier_space(1) + carrier_space(2) + carrier_space(3)
@@ -231,7 +231,7 @@ def ring_part(r: Sequence) -> Vec:
     return _project(r, carrier_space(5))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def ring_roots() -> tuple[e8.Root, ...]:
     """the roots lying wholly in the ring (period 5)"""
     return tuple(roots_in(carrier_space(5)))

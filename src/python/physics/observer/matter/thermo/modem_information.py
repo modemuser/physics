@@ -19,7 +19,6 @@ from __future__ import annotations
 import math
 from collections import Counter
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Iterable
 
 import numpy as np
@@ -34,6 +33,7 @@ from physics.modem import modulation as Mod, projection as P
 from physics.modem.projection.reading_point import reading_point
 from physics.observer.matter.thermo import information
 from physics.math.counts import RANK
+from physics.cache import tick_cache
 
 ROOTS: tuple[e8.Root, ...] = tuple(e8.Root(r) for r in e8.ROOTS)
 
@@ -52,7 +52,7 @@ def holon_ruler_squared(a: e8.Root) -> Fraction:
     return Fraction(2 * ev, ev + od) ** 2
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def carrier_lattice(d: int) -> tuple[tuple[int, ...], ...]:
     """An integer basis (simple-root coordinates) of E8 cap P_d(R^8): the rational kernel of 1 - P_d with its
     denominators cleared and each vector made primitive. (Whole when the Gram determinant is squarefree.)"""

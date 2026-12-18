@@ -16,7 +16,6 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Sequence
 
 import numpy as np
@@ -24,7 +23,7 @@ from numpy.typing import NDArray
 
 from physics.math import e8
 from physics.math.e8.bracket import clock_index
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.counts import DAY, RANK, ROOT_COUNT
 from physics.modem.screen import raster as E
 
@@ -32,7 +31,7 @@ PERIOD = 60                      # number: the hop's period on the four links, l
 assert PERIOD == int(np.lcm(DAY, 4))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _period_paths() -> NDArray[np.int64]:
     """PATH[p, a, s]: the place on the four links after s = 0..PERIOD ticks of a chronon with root a sent out at a tick
     t = p mod 4. The hop's period closes the orbit: after PERIOD ticks the root is back (w^30 = 1) and so is the link
@@ -108,7 +107,7 @@ def invariant_forms_dimension() -> int:
     return len(idx) - int(np.linalg.matrix_rank(np.array(rows, dtype=np.float64)))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _frequency_projectors() -> Mapping[Fraction, NDArray[np.float64]]:
     """P_nu, the real projector on the Cartan onto the tick's eigenvalues e^(+-2 pi i nu), nu = m/DAY folded to [0, 1/2]."""
     w = E._w.astype(np.float64)

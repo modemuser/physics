@@ -10,13 +10,14 @@ from __future__ import annotations
 
 from collections import Counter
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any
 
+from physics.cache import tick_cache
 from physics.math.e8 import ROOTS, Root, inner, neg
-from physics.math.kind import KIND_10_WEAK, KIND_5B_WEAK, particle, with_kind
+from physics.modem.kind import KIND_10_WEAK, KIND_5B_WEAK, particle, with_kind
 from physics.machine.tick import DAY
 from physics.modem.readout import bits
+from physics.machine import tick
 from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 ROOTSET = frozenset(ROOTS)
@@ -26,7 +27,7 @@ def add(a: Root, b: Root) -> Root:
     return Root(a) + b
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _bits(r: Root) -> tuple[int, ...]:
     return bits(r)
 
@@ -73,7 +74,7 @@ def chain_weight(a: Root, path: tuple[Root, ...]) -> Fraction:
 
 def kinds(path: tuple[Root, ...]) -> tuple[str, ...]:
     """The particle names (physics.math.kind) of the roots met along a chain."""
-    return tuple(dictionary.name(particle(c)) for c in path)
+    return tuple(dictionary.name(particle(c), order=tick.order_in_use()) for c in path)
 
 
 def electrons() -> list[tuple[Any, Root, Root]]:

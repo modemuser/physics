@@ -39,12 +39,18 @@ from physics.math.alphabet import BETH, DALETH
 from physics.cache import disk_cache
 from physics.math.e8 import ROOTS, Root
 from physics.modem.translation import walk_spin as WS
+from physics.machine import tick
+from physics.modem import kind
 from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 LINKS = WS.LINKS
 SPACE = WS.SPACE
 HALF = Fraction(1, 2)
-FAMILY_NAMES = frozenset(dictionary.name(b) for b in ROOTS if b.particle.hand)
+def family_names() -> frozenset[str]:
+    """the names of the family roots (the roots with a hand) under the tick in use"""
+    return frozenset(dictionary.name(b, order=tick.order_in_use()) for b in ROOTS if kind.particle(b).hand)
+
+
 _ROOTSET = frozenset(ROOTS)
 
 
@@ -139,14 +145,14 @@ def plane(a: Root) -> bool:
 def plane_table() -> dict[str, Counter]:
     out: dict[str, Counter] = {}
     for b in ROOTS:
-        out.setdefault(dictionary.name(b), Counter())[plane(b)] += 1
+        out.setdefault(dictionary.name(b, order=tick.order_in_use()), Counter())[plane(b)] += 1
     return out
 
 
 def halves_by_kind() -> dict[str, Counter]:
     out: dict[str, Counter] = {}
     for b in ROOTS:
-        out.setdefault(dictionary.name(b), Counter())[halves(b)] += 1
+        out.setdefault(dictionary.name(b, order=tick.order_in_use()), Counter())[halves(b)] += 1
     return out
 
 
@@ -154,34 +160,34 @@ def halves_by_kind() -> dict[str, Counter]:
 
 def part_pairs(name: str) -> list[tuple[Root, Root]]:
     """Every unordered pair (a, b) of family roots with a + b a root of the given name, the left part first."""
-    fam = [b for b in ROOTS if b.particle.hand]
+    fam = [b for b in ROOTS if kind.particle(b).hand]
     out = []
     for i, a in enumerate(fam):
         for b in fam[i + 1:]:
             c = a + b
-            if c in _ROOTSET and dictionary.name(c) == name:
-                out.append((a, b) if a.particle.hand >= b.particle.hand else (b, a))
+            if c in _ROOTSET and dictionary.name(c, order=tick.order_in_use()) == name:
+                out.append((a, b) if kind.particle(a).hand >= kind.particle(b).hand else (b, a))
     return out
 
 
 def part_hands(name: str) -> Counter:
     """Counter of (hand of b, hand of a) sorted, over the pairs a + b = a root of the given name."""
-    return Counter(tuple(sorted((a.particle.hand, b.particle.hand))) for a, b in part_pairs(name))
+    return Counter(tuple(sorted((kind.particle(a).hand, kind.particle(b).hand))) for a, b in part_pairs(name))
 
 
 def part_names(name: str) -> Counter:
-    return Counter((dictionary.name(a), dictionary.name(b)) for a, b in part_pairs(name))
+    return Counter((dictionary.name(a, order=tick.order_in_use()), dictionary.name(b, order=tick.order_in_use())) for a, b in part_pairs(name))
 
 
 def same_hand_sums() -> Counter:
     """Names of the roots a + b for family roots a, b of one hand."""
-    fam = [b for b in ROOTS if b.particle.hand]
+    fam = [b for b in ROOTS if kind.particle(b).hand]
     out: Counter = Counter()
     for i, a in enumerate(fam):
         for b in fam[i + 1:]:
             c = a + b
-            if a.particle.hand == b.particle.hand and c in _ROOTSET:
-                out[dictionary.name(c)] += 1
+            if kind.particle(a).hand == kind.particle(b).hand and c in _ROOTSET:
+                out[dictionary.name(c, order=tick.order_in_use())] += 1
     return out
 
 
@@ -221,7 +227,7 @@ def _rest_sigma_by_kind_cached() -> tuple[tuple[str, tuple[tuple[Any, int], ...]
     out: dict[str, Counter] = {}
     for b in ROOTS:
         tl, tr = rest_spins(b)
-        out.setdefault(dictionary.name(b), Counter())[tl if tl == tr else (tl, tr)] += 1
+        out.setdefault(dictionary.name(b, order=tick.order_in_use()), Counter())[tl if tl == tr else (tl, tr)] += 1
     return tuple((k, tuple(c.items())) for k, c in out.items())
 
 

@@ -48,7 +48,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math.counts import DAY, ROOT_COUNT
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.modem.screen import raster as E
 from physics.modem.screen import raster_meetings as MP
 
@@ -86,7 +86,7 @@ def orthogonal_mirrors() -> tuple[tuple[int, int], ...]:
     return tuple((p, q) for i, p in enumerate(ms) for q in ms[i + 1:] if int(E.PROD[p, q]) == 0)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def candidates() -> tuple[Meeting, ...]:
     """Every M_h of the four families (11,731)."""
     out: list[Meeting] = []
@@ -114,7 +114,7 @@ def cpt_whole(m: Meeting) -> bool:
     return kept_by_theta(m) if m.family in ('mirror', 'two mirrors') else True
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def admissible() -> tuple[Meeting, ...]:
     """The candidates with (i) to (iv) and CPT whole: 8 mirrors, 52 two-mirror meetings, 29 tick powers, 7802 c0 c'."""
     return tuple(m for m in candidates() if cpt_whole(m))
@@ -195,11 +195,12 @@ def light_preimages(m: Meeting) -> list[tuple[int, int]]:
     return [(a, int(E.NEG[a])) for a in mirrors() if pair(m, a, int(E.NEG[a])) in LIGHT_STATES]
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def electron_roots() -> tuple[int, ...]:
     """The five roots of the kind (-2, 0, 2) (the 10b's weak pair; the dictionary's e: one ring of five under the tick,
     all at rest, sigma 0)."""
-    from physics.math import e8, kind as particles
+    from physics.math import e8
+    from physics.modem import kind as particles
     return tuple(int(e8.INDEX[p.root]) for p in particles.with_kind(particles.KIND_10B_WEAK))
 
 
@@ -370,7 +371,7 @@ CLOCKS: tuple[int, ...] = (1,) + tuple(p for p in range(2, DAY) if DAY % p == 0 
 TURNS: dict[int, int] = {d: (1 if d == 1 else DAY // d) for d in CLOCKS}   # turns a day; the steady clock one
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def word_matrix() -> NDArray[np.int64]:
     """W, DAY x 8: row s is <w^(s+1) ., theta> on the simple-root coordinates."""
     rows, wk = [], np.eye(len(_W), dtype=np.int64)
@@ -399,7 +400,7 @@ def light_roots_in_words() -> list[int]:
             if all(abs(b) == 1 for b in word(a)) and all(x == -y for x, y in zip(word(a), word(a)[1:]))]
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _clock_maps() -> Mapping[int, NDArray[np.int64]]:
     """DAY P_d as integer matrices."""
     def s(n: int) -> NDArray[np.int64]:
@@ -491,12 +492,13 @@ def form(x: Any, y: Any) -> Any:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def charge_vector() -> tuple[Any, ...]:
     """q with Q(a) = <a, q> for the package's labels (physics.math.kind): q = C^-1 Q(simple roots), exact; E8's Cartan
     matrix is unimodular, so C^-1 is an integer matrix."""
     from fractions import Fraction
-    from physics.math import e8, kind as particles
+    from physics.math import e8
+    from physics.modem import kind as particles
     cinv = np.round(np.linalg.inv(E.C.astype(np.float64))).astype(np.int64)
     assert (E.C @ cinv == np.eye(len(E.C), dtype=np.int64)).all()
     unit = np.eye(len(E.C), dtype=np.int64)
@@ -529,7 +531,7 @@ def photon_part(v: Any) -> Any:
     return form(tuple(int(x) for x in np.asarray(v)), q) / form(q, q)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _move_matrix(start: int) -> NDArray[np.int64]:
     """The move over sixty ticks (raster.D60) as a linear map: row i the move of the i-th simple root."""
     from physics.math import e8

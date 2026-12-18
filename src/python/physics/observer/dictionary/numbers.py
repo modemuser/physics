@@ -38,6 +38,22 @@ from physics.observer.dictionary.names import (AtomLabel, CarrierLabel, HADRON, 
                                                carrier, kind_of_name)
 
 
+def tick_cache() -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """physics.cache.tick_cache (a cache keyed by the tick in use: a changed order is never answered from it), taken at
+    the first call and not at import: importing the dictionary loads only the mathematics"""
+    def deco(f: Callable[..., Any]) -> Callable[..., Any]:
+        made: list[Callable[..., Any]] = []
+
+        @functools.wraps(f)
+        def read(*args: Any, **kwargs: Any) -> Any:
+            if not made:
+                from physics.cache import tick_cache as keyed
+                made.append(keyed()(f))
+            return made[0](*args, **kwargs)
+        return read
+    return deco
+
+
 # ---------------------------------------------------------------- the names under the order in use (run 2796)
 # Which root carries which name under the order of the nine reflections in use is calculated: it reads a setting, so it
 # stands here, not in the names (which read none). The package's name, of, root_name, root_label and vertex_names are
@@ -84,7 +100,7 @@ def charge_squared(c: CarrierLabel, a: Root) -> Fraction:
     return modulation.brightness_of(a, c.period) / c.weight
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
     """(mu, xi): root a's coordinates on the carrier of three, its colour, in the basis (g, w g) of one gluon root g
     and its image under the tick. The tick turns the pair as (mu, xi) -> (-xi, mu - xi), a third of a turn."""
@@ -327,14 +343,14 @@ def _colour_y(r: Root) -> Fraction:
     return Fraction(f[0] + f[1] - 2 * f[2], 3)
 
 
-@functools.lru_cache(maxsize=1)
+@tick_cache()
 def weinberg_angle() -> Fraction:
     """sin^2 theta_W = Tr T3^2 / Tr Q^2 over the algebra's roots (the trace form; SU(5)'s 3/8 at unification)"""
     xs = [reading(r) for r in e8.ROOTS]
     return sum((x.weak_isospin ** 2 for x in xs), Fraction(0)) / sum((x.charge ** 2 for x in xs), Fraction(0))
 
 
-@functools.lru_cache(maxsize=1)
+@tick_cache()
 def neutral() -> Mapping[str, tuple[Fraction, ...]]:
     """the eight Cartan directions the textbook names (unnormalised, as charges: <h, a> is the coupling on root a):
     W3 the weak isospin's, B the hypercharge's (the steady carrier), photon = W3 + B (Q), Z = W3 - sin^2 theta_W Q
@@ -365,7 +381,7 @@ def roots(h: HadronLabel) -> list[Root]:
     return list(_hadron_roots(h.quarks, h.kind))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _hadron_roots(quarks: tuple[str, ...], kind: str) -> tuple[Root, ...]:
     """one root a quark: the left part of each quark entry (an antiquark its negation), one colour each (a baryon's
     three colours; a meson's quark and antiquark of one colour): colourless by construction"""

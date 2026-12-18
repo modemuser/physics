@@ -54,8 +54,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import Root, act
 from physics.modem.translation import trinification as TR
 from physics.modem.modulation import two_ticks as T
@@ -89,19 +89,19 @@ def rolling_power() -> int:
     return next(k for k in range(1, DAY + 1) if k % SILENT == 0 and all(k % p == 1 for p in ROLLED))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def colour_turn() -> NDArray[np.int64]:
     """t_colour = w^HOUR: the carrier of three turned by a third, the rest kept."""
     return freeze(np.linalg.matrix_power(tick(), HOUR))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def ring_step() -> NDArray[np.int64]:
     """t_ring = w^(DAY/5): the carrier of five turned by one place, the rest kept."""
     return freeze(np.linalg.matrix_power(tick(), DAY // ROLLED[-1]))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def rolling() -> NDArray[np.int64]:
     """R = w^k, k = rolling_power()."""
     return freeze(np.linalg.matrix_power(tick(), rolling_power()))
@@ -167,7 +167,7 @@ def cycle() -> tuple[int, ...]:
     return FS.place_cycle()
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _set_aside() -> tuple[int, ...]:
     return tuple(k for k in FS.place_cycle() if k not in FAMILIES)
 
@@ -204,7 +204,7 @@ def orbit_lengths(name: str) -> set[int]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def cell_orbit() -> tuple[tuple[int, int], ...]:
     """(place, colour slot) of R^t Q_0, t = 0 .. DAY/2 - 1, Q_0 the Q root of the down charge at the first family's place
     in colour slot COLOURS[0]: the cells in the order the triangle rolls over them."""
@@ -326,7 +326,7 @@ def orbit_period(sector: str) -> int:
     return _rolled_to(r, r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def steps(sector: str) -> Mapping[tuple[int, int], int]:
     """(i, j) -> s(j -> i): the rolling steps carrying family j's one-place root onto family i's (the entry's direction:
     column j to row i)."""

@@ -42,9 +42,9 @@ from numpy.typing import NDArray
 
 from physics.math import alphabet
 from physics.math import e8
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.alphabet import DALETH as DAY
-from physics.cache import freeze
+from physics.cache import freeze, TICK_SETTINGS, setting_cache, tick_cache
 from physics.observer.particles import masses as Ms
 from physics.data import pdg
 from physics.observer.particles import mixing as X
@@ -80,7 +80,7 @@ def __getattr__(name: str):
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def alignment() -> NDArray[np.float64]:
     """the diagonal signs D, first +1, that make D M_e^T M_e D equal to the circulant law"""
     H = lepton_square()
@@ -186,7 +186,7 @@ def _ring_simple_roots() -> list[tuple[int, ...]]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def ring_weyl_group() -> tuple[NDArray[np.int64], ...]:
     """the Weyl group of the ring's SU(5) inside W(E8), from the reflections in its simple roots (on root coordinates)"""
     gens = [e8.reflection(r) for r in _ring_simple_roots()]
@@ -264,7 +264,7 @@ def coxeter_steps(c: NDArray[np.int64], roots: list[tuple[int, ...]]) -> tuple[F
     return tuple(sorted(out))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def coxeter_family_steps(kind: str) -> Mapping[tuple[Fraction, ...], int]:
     """how many of the Coxeter elements give each sorted triple of steps between the families' roots"""
     rs = family_roots(kind)
@@ -299,7 +299,7 @@ def guess_matrix(psi: Fraction | None = None, swap: bool = True, flip_mu: bool =
     return G.SWAP @ U if swap else U
 
 
-@alphabet.turn_cache(maxsize=1)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=1)
 def rephasing_offset() -> Fraction:
     """the phase, in turns, of the cycle's k = -1 row of F^dagger K relative to the real TBM's mu row (the column
     phases fixed by the electron's row): the two are one matrix up to rephasing, and a turn's phase moves by it"""

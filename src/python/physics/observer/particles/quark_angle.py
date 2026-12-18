@@ -49,9 +49,9 @@ from typing import Callable
 from physics.math import alphabet
 from physics import config
 from physics.math.alphabet import DALETH
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.modem.screen import reflect
-from physics.math.kind import COLOUR, all_particles
+from physics.modem.kind import COLOUR, all_particles
 from physics.observer.dictionary import of
 from physics.data import pdg as M
 from physics.observer import dictionary
@@ -142,7 +142,7 @@ def _u(e: int, o: int) -> Fraction:
     return abs(Fraction(e - o, e + o))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def u_by_kind() -> Mapping[str, frozenset]:
     """|u| of every root, gathered by the root's kind (its label's name)"""
     out: dict[str, set] = {}

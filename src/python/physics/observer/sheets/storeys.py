@@ -8,13 +8,13 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Callable, Sequence, TypeVar
 
 from physics import config
-from physics.math import e8, kind as particles
+from physics.math import e8
+from physics.modem import kind as particles
 from physics.observer import dictionary
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.alphabet import ALEPH, BETH, DALETH, GIMEL, clock, interval, psi, ruler, side_shares
 from physics.math.e8 import Root, series as S
 from physics.modem.screen import reflect
@@ -55,7 +55,7 @@ def _day_bit_counts(r: Root) -> tuple[int, int]:
     return DALETH - q, q
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def storey_shares_born() -> Mapping[str, Mapping[int, frozenset]]:
     """Values of the chronon's sides, shares, and derived quantities born at each storey n = 1..8."""
     def sides(r: Root) -> tuple[int, int]:
@@ -144,7 +144,7 @@ def _sm_families() -> list[set[tuple[int, ...]]]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def storey_couplings_summary() -> Mapping[int, Mapping[str, object]]:
     """Weak mixing trace Tr(T3^2)/Tr(Q^2), complete SM families, and born gauge/gravity couplings on E1..E8."""
     fams = _sm_families()

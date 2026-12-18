@@ -29,7 +29,7 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 
 from physics.observer.nuclei.force.day_product import _T3, _UP
 from physics.observer.nuclei.seesaws import all_slots
@@ -111,14 +111,14 @@ def states(A: int, Z: int) -> SpinIsospin:
 
 # ---------------------------------------------------------------- the ground state on every choice of slots
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _relabellings() -> tuple[Mapping[int, int], ...]:
     """every relabelling of the five places the slots are pairs of (the symmetric group on five letters)"""
     places = sorted(set().union(*all_slots()))
     return freeze(tuple(dict(zip(places, image)) for image in itertools.permutations(places)))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def shape(chosen: tuple) -> tuple:
     """A choice of slots up to a relabelling of the five places. A slot is a pair of places, so A slots are a graph of A
     edges on the five places; the places each pair of nucleons shares, b_ij = |k_i & k_j|, are the same for every
@@ -143,7 +143,7 @@ def _ground_pull(A: int, Z: int, by_shape: bool) -> tuple[float, tuple[int, ...]
     return best
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def ground_pull(A: int, Z: int) -> tuple[float, tuple[int, ...]]:
     """(pull per pair in units of w, the slot relations of the pairs) of the most-bound spin-isospin state of A nucleons,
     Z of them protons, each on its own slot, every pair neighbours (H of SpinIsospin, dense eigenvalues). One solve a
@@ -211,7 +211,7 @@ def _touching(A: int, Z: int, by_shape: bool) -> dict:
                    "spin": round((-1 + np.sqrt(1 + 4 * s2)) / 2, 6), "degeneracy": deg})
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def touching(A: int, Z: int) -> Mapping:
     """A nucleons, Z protons, every pair neighbours, on distinct slots (as ground_pull): grains of at most a deuteron on up
     to four mutually touching pixels (A <= 8). Returns pull per pair and total (units of w), the slot relations, and the

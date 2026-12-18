@@ -83,11 +83,14 @@ NUMBER_READS: dict[str, frozenset[str]] = {
                          "c_image", "direction", "weinberg_angle", "neutral", "machine", "spin", "body_roots", "check")},
     "charge": TICK | RING,      # of a root the tick's; of a hadron, a nucleus or an atom its quark roots' ring place too
     **{k: RING for k in ("ring_place_set_aside", "generation_places")},
-    **{k: RING | ORDER for k in ("baryon_number", "lepton_number", "b_minus_l", "fermion_roots", "generations_reading_a",
-                                 "higgs_roots", "lepton_doublet_roots", "roots", "quark_content", "electrons")},
+    **{k: RING | ORDER for k in ("b_minus_l", "fermion_roots", "generations_reading_a",
+                                 "higgs_roots", "lepton_doublet_roots", "electrons")},
+    # 18 Dec: a hadron's quark roots are kept in a cache keyed by the tick in use (physics.cache.tick_cache: the order
+    # and the tick's element), so what is read through them reads both of the tick's settings
+    **{k: RING | TICK for k in ("baryon_number", "lepton_number", "roots", "quark_content")},
     **{k: ORDER for k in ("name", "of", "root_name", "root_label", "vertex_names", "parity_hand")},
     **{k: frozenset() for k in ("cp", "meeting_direction", "parallel", "generations_reading_b")},
-    "ion": frozenset({"chart_layer", "reflection_order", "shell_drop", "turn"}),
+    "ion": frozenset({"chart_layer", "shell_drop", "turn"}),   # 18 Dec: no order any more (machine.tick read it at import)
 }
 
 
@@ -267,7 +270,9 @@ def test_the_dictionarys_own_read_is_the_ring_place() -> None:
     """Target 2 (the dictionary's own reads, traced: the settings its own modules ask config for): calling every
     number, the dictionary reads ring_place_set_aside and nothing else"""
     own = _traced()["own"]
-    assert own == {"physics.observer.dictionary.numbers": ["ring_place_set_aside"]}, own
+    # 18 Dec: and the tick's two settings, as the key of its caches only (numbers.tick_cache: a changed order is never
+    # answered from a cache; tests/test_order_in_use.py)
+    assert own == {"physics.observer.dictionary.numbers": ["reflection_order", "ring_place_set_aside", "tick_element"]}, own
 
 
 def test_each_number_reads_what_is_listed() -> None:
@@ -326,12 +331,12 @@ def test_every_listed_chart_reader_reads_the_chart() -> None:
 
 def test_the_read_graph_traced_the_dictionary_as_one_package() -> None:
     """the retrace is of today's dictionary: no traced module is physics.observer.properties, and the dictionary's
-    modules read the ring place alone"""
+    modules read the ring place and, as the key of their caches, the tick's two settings"""
     g = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     mods = g["module_to_settings"]
     assert "physics.observer.properties" not in mods
     own = {m: v for m, v in mods.items() if m == DICTIONARY or m.startswith(DICTIONARY + ".")}
-    assert own == {"physics.observer.dictionary.numbers": ["ring_place_set_aside"]}, own
+    assert own == {"physics.observer.dictionary.numbers": ["reflection_order", "ring_place_set_aside", "tick_element"]}, own
 
 
 # ---------------------------------------------------------------- 4. the computed data set against the PDG's

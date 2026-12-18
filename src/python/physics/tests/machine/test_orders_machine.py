@@ -17,7 +17,7 @@ from physics.tests.targets import expected_failure, run_module
 from physics.tests.math.e8.test_orders import _ALL
 
 
-_STD = tick.STANDARD_ORDER
+_STD = tick.order_in_use()
 
 
 # ---------------------------------------------------------------- the orders

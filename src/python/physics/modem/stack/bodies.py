@@ -24,14 +24,13 @@ from physics.math.e8.turns import turn_of_four
 from physics.math.e8.series import spectral
 
 ROOTSET = frozenset(ROOTS)
-_W = tick_matrix()
 _C4 = turn_of_four()
 
 
 def turned(a: Root, t: int) -> Root:
     x = a
     for _ in range(t % DAY):
-        x = act(_W, x)
+        x = act(tick_matrix(), x)
     return x
 
 
@@ -41,7 +40,7 @@ def meeting_ticks(a: Root, c: Root) -> list[int]:
     for t in range(DAY):
         if inner(x, c) == -1:
             out.append(t)
-        x = act(_W, x)
+        x = act(tick_matrix(), x)
     return out
 
 
@@ -84,9 +83,9 @@ def d2_count(eL: Root, ec: Root, h: Root, link_turns: bool) -> int:
     for _ in range(DAY):
         s = tuple(p + q + r for p, q, r in zip(a, hh, ec))
         n += s in ROOTSET and any(q + r for q, r in zip(hh, ec))
-        a = act(_W, a)
+        a = act(tick_matrix(), a)
         if link_turns:
-            hh = act(_W, hh)
+            hh = act(tick_matrix(), hh)
     return n
 
 

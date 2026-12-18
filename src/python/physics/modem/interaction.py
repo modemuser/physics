@@ -57,12 +57,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import config
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math import alphabet, e8
 from physics.math.counts import LINKS, RANK
 from physics.math.e8 import Root
 from physics.math.kind import invariants
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.modem import body as B
 from physics.modem.stack import e12_tick
 
@@ -258,12 +258,12 @@ def perpendicular_four() -> Four:
     return tuple(Root(tuple(int(x) for x in R[ones[i]])) for i in c)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _day_sums() -> NDArray[np.int64]:
     return freeze(np.array([day_sum(a) for a in e8.ROOTS], dtype=np.int64))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _placed_products() -> NDArray[np.int64]:
     """<r_i, r_j> at E12 for two chronons on two different links: <a, a'> - f f' (placement by day sums)."""
     f = _day_sums()
@@ -272,7 +272,7 @@ def _placed_products() -> NDArray[np.int64]:
     return freeze(_e8_gram() - 1)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _all_meeting_quadruples() -> NDArray[np.int64]:
     """Every unordered set of four roots, one per frame on its own link, whose E12 products are all -1 (rows of root
     indices; the frames' order does not change a product)."""
@@ -297,7 +297,7 @@ def all_meeting_fours(limit: int | None = None) -> Iterator[Four]:
         yield tuple(e8.ROOTS[int(i)] for i in row)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _census_arrays() -> tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]:
     """(d, s, |s|^2) of every all-meeting four: four-vectors, E8 sums (root coordinates), their norms."""
     Q = _all_meeting_quadruples()

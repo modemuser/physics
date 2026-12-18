@@ -603,7 +603,7 @@ def occupation_entropy(p: E.Raster) -> float:
 def baryon_number(p: E.Raster) -> Any:
     """B of the chronons shown, each named by its root in the tick-0 frame (math.kind.invariants.baryon: a third a
     quark, minus a third an antiquark), a Fraction."""
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     from physics.math.kind import invariants
     r0 = at_tick_zero_arr(p.root, p.t)[_shown(p)]
     return invariants.baryon(particles.particle(e8.ROOTS[int(i)]) for i in r0)

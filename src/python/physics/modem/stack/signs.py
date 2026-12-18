@@ -73,7 +73,7 @@ def first_bit_signs() -> NDArray[np.int64]:
 
 def sign_table() -> NDArray[np.int8]:
     """One sign per root of e8.ROOTS, odd under a -> -a: sgn Q(a) where the labels give a charge, else -sgn ht(a)."""
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     ht = heights()
     q = [particles.particle(r).charge for r in e8.ROOTS]
     return np.array([int(np.sign(float(q[i]))) if q[i] != 0 else -int(np.sign(ht[i])) for i in range(len(e8.ROOTS))],

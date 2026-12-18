@@ -34,14 +34,13 @@ import cmath
 import itertools
 import math
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet, counts
-from physics.math import kind as P
-from physics.cache import disk_cache, freeze
+from physics.modem import kind as P
+from physics.cache import disk_cache, freeze, tick_cache
 from physics.math.e8 import INDEX
 from physics.machine.tick import DAY
 from physics.modem.screen import feynman
@@ -58,7 +57,7 @@ ZERO_TOL = 10 ** -12                    # a number below this is zero
 PERTURB_EPS = 10 ** -6                  # the small weight of a second-order term (the limit does not depend on it)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _entry() -> int:
     (e,) = HP.entry_sizes("up") | HP.entry_sizes("down") | HP.entry_sizes("leptons")
     return e
@@ -164,7 +163,7 @@ def _standing(name: str) -> list:
     return [p.root for p in P.all_particles() if dictionary.name(p) == name]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def second_order(name: str, ordered: bool = False) -> NDArray[np.float64]:
     """The Dirac term through one meeting with a standing root of the name and one with the doublets in a day:
     D_H D_S + D_S D_H (all pairs of ticks), or time-ordered (sum over t < t' of A(t') B(t), the later acting last)."""

@@ -79,7 +79,7 @@ def test_every_gauge_root_joins_a_left_and_a_right_part() -> None:
     for name in ("X", "W", "gluon"):
         hands = XS.part_hands(name)
         assert hands and set(hands) == {(-1, 1)}, (name, hands)
-    assert set(XS.same_hand_sums()) <= XS.FAMILY_NAMES
+    assert set(XS.same_hand_sums()) <= XS.family_names()
 
 
 def test_the_x_decompositions_are_quark_with_lepton_or_two_quarks() -> None:

@@ -25,7 +25,7 @@ ROOTS = [Root(r) for r in e8.ROOTS]
 NAME = {r: dictionary.name(P.particle(r)) for r in ROOTS}
 SLOTS = S.all_slots()
 K0 = SLOTS[0]
-REVERSED = tuple(reversed(tick.STANDARD_ORDER))
+REVERSED = tuple(reversed(tick.order_in_use()))
 SPAN = Lp.YEAR                       # a year: the day and the link order realign
 # a year run back visits the links in the mirror of the order: L(SPAN - 1 - s) = MIRROR_LINKS[L(s)] (0 <-> 2, 1 <-> 3
 # under the balanced order; under 't mod 4' it was 0 <-> 3, 1 <-> 2 over a year, 0 <-> 1, 2 <-> 3 over a day)
@@ -42,7 +42,7 @@ def _mirror(c) -> tuple[int, ...]:
     return tuple(c[j] for j in MIRROR_LINKS)
 
 
-def _new(meeting: str = "annihilate", order: tuple[int, ...] = tick.STANDARD_ORDER) -> Places:
+def _new(meeting: str = "annihilate", order: tuple[int, ...] = tick.order_in_use()) -> Places:
     return Places(chronons.Chronons(meeting=meeting, order=order))
 
 
@@ -54,7 +54,7 @@ def test_the_ring_tables_are_the_tick_matrix_on_every_root() -> None:
     chronons: for the standard order and two others, on all 240 roots, next is w a, prev is w^-1 a and the bit is
     <w a, theta>, each from the matrix; w w^-1 = 1; and a second chronons of one order holds the same tables."""
     G, theta = np.array(e8.CARTAN, dtype=np.int64), np.array(e8.THETA, dtype=np.int64)
-    for order in (tick.STANDARD_ORDER, coxeter.all_orders()[0], coxeter.all_orders()[-1]):
+    for order in (tick.order_in_use(), coxeter.all_orders()[0], coxeter.all_orders()[-1]):
         a, b = chronons.Chronons(order=order), chronons.Chronons(order=order)
         assert a._next is b._next and a._bitof is b._bitof
         w = tick.tick_matrix(order)

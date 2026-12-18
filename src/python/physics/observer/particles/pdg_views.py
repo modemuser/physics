@@ -30,7 +30,6 @@ import os
 import statistics
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Callable
 
 from physics.math import alphabet
@@ -41,6 +40,7 @@ from physics.modem.translation import unification
 from physics.observer.nuclei import nucleon_views
 from physics.observer.particles import hadrons, kinematics, koide_table, neutron_proton_step
 from physics.data import pdg as PM
+from physics.cache import tick_cache
 
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -401,7 +401,7 @@ def evaluate(c: Comparison) -> Row:
                within, t.kind == "target", t.reason, c.tests, c.covers, c.unit, _tolerance_text(t))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _rows() -> tuple[Row, ...]:
     return tuple(evaluate(c) for c in COMPARISONS)
 

@@ -2,7 +2,7 @@
 
 A cached list, dict, set, Counter, non-frozen dataclass, mutable sympy Matrix, or writeable numpy array lets a caller
 mutate the cached object in place and corrupt every later call. Every cached function (@functools.cache,
-@functools.lru_cache, @alphabet.turn_cache, @physics.cache.disk_cache) must return only:
+@functools.lru_cache, @alphabet.turn_cache, @physics.cache.disk_cache, tick_cache, setting_cache) must return only:
   - immutable atoms (None, bool, int, float, complex, str, bytes, Fraction, Decimal, mpmath numbers, Enum, Path, ...),
   - tuples (including NamedTuples), frozensets, read-only Mappings (MappingProxyType / FrozenDict),
   - numpy arrays with flags.writeable == False,
@@ -49,7 +49,7 @@ SKIP_INNER: set[tuple[str, str]] = {
     ("math/alphabet.py", "at"),
 }
 
-_CACHE_DECS = ("cache", "lru_cache", "turn_cache", "disk_cache")
+_CACHE_DECS = ("cache", "lru_cache", "turn_cache", "disk_cache", "tick_cache", "setting_cache")
 _MUTABLE_ANNOTATION = re.compile(r"\b(?:list|dict|set|Counter)\b|(?<!Immutable)Matrix\b")
 _EXACT_ATOMS = frozenset({
     type(None),

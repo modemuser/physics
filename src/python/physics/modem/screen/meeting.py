@@ -31,13 +31,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
 from physics.math import e8
 from physics.math.counts import RANK
 from physics.math.e8 import bracket
 from physics.modem.translation import condensate as C
+from physics.cache import tick_cache
 
 Vec = tuple[Fraction, ...]
 _RING_PERIOD = 5                 # number: the tick's ring, ker Phi_5(w) (modem.translation.condensate)
@@ -49,7 +49,7 @@ def tick_vacuum(v: Sequence[int]) -> dict:
     return C.orbit_condensate(v, 6)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def whole_cartan() -> tuple[Vec, ...]:
     """E8's eight Cartan directions as the tick splits them: periods 1, 2, 3 (the Standard Model's) and the ring."""
     return C.gauge_cartan() + C.carrier_space(_RING_PERIOD)

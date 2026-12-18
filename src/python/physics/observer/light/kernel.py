@@ -82,7 +82,7 @@ def light_charges_audit() -> dict[str, Any]:
     q_e_right = light.light_charge(e_right)
 
     # Left electron roots in tick's frame (10 roots of kind L with charge -1)
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     e_left_roots = [
         r for r in e8.ROOTS
         if dictionary.name(particles.particle(r)) == "L" and particles.particle(r).charge == -1

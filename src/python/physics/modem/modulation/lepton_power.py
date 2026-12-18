@@ -28,16 +28,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
 from typing import Iterable, Sequence
 
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.e8 import ROOTS, Root, inner
 from physics.machine import tick
 from physics.modem import modulation as M
 from physics.modem.demodulation import two_pairs as TP
 from physics.modem.modulation import why_sides as WS
 from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
+from physics.cache import tick_cache
 
 
 def _vec(v: Sequence[int]) -> tuple[int, ...]:
@@ -59,7 +59,7 @@ def power_terms(v: Sequence[int]) -> tuple[Fraction, ...]:
 
 # ---- the carriers in the labels ---------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _charge_scales() -> tuple[Fraction, Fraction]:
     """(c_1/Y, c_2/T3), one ratio each on all the roots with the charge non-zero."""
     out = []
@@ -91,13 +91,13 @@ def _traceless_norm(x: Sequence[Fraction]) -> Fraction:
 
 def colour_brightness(v: Sequence[int]) -> Fraction:
     """b_3 from the labels: the traceless norm of the force weight's colour slots (Particle.colour), linear readings."""
-    y = _readings(v, P.CS5)
+    y = _readings(v, P.frames()[0])
     return _traceless_norm([y[i] for i in P.COLOUR])
 
 
 def ring_brightness(v: Sequence[int]) -> Fraction:
     """b_5 from the labels: the traceless norm of the ring weight (Particle.ring)."""
-    return _traceless_norm(_readings(v, P.CSB5))
+    return _traceless_norm(_readings(v, P.frames()[1]))
 
 
 # ---- the power without the five ---------------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ def row(a: Sequence[int], b: Sequence[int]) -> Row:
     ev, od = TP.sides(v)
     Y, T3 = WS.charges(v)
     pa, pb = P.particle(Root(_vec(a))), P.particle(Root(_vec(b)))
-    return Row(dictionary.name(pa), dictionary.name(pb), ev - od, ev + od, TP.side_u(v), power_terms(v), WS.brightnesses(v), Y, T3, pa.charge)
+    return Row(dictionary.name(pa, order=tick.order_in_use()), dictionary.name(pb, order=tick.order_in_use()), ev - od, ev + od, TP.side_u(v), power_terms(v), WS.brightnesses(v), Y, T3, pa.charge)
 
 
 def table(pairs: Iterable[tuple[Sequence[int], Sequence[int]]]) -> set[Row]:

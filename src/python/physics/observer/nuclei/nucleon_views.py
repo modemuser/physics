@@ -7,7 +7,7 @@ from typing import Any
 
 from physics.observer import light
 from physics import observer
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.observer.light import exchange
 from physics.modem.screen import reflect as F
 from physics.modem.projection import lens

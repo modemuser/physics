@@ -37,7 +37,6 @@ import itertools
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Sequence
 
 import numpy as np
@@ -46,8 +45,8 @@ from numpy.typing import NDArray
 
 from physics.math import alphabet, counts
 from physics import config
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
 from physics.observer.particles import composites as C
 from physics.observer.particles import hand_pairing as HP
 from physics.observer.particles import koide_table as K
@@ -77,7 +76,7 @@ def doublet_name() -> str:
     return name
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _entries() -> Mapping[tuple, float]:
     rows, cols = dirac_table()
     B = Ms.block(Ms.standing_day(Ms.standing_higgs()), rows, cols)
@@ -285,7 +284,7 @@ def invisible_count(light: Sequence[P.Particle]) -> Fraction:
     return sum((z_coupling(p) / g_nu) ** 2 for p in light) if light else Fraction(0)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _standing_days() -> tuple[NDArray[np.float64], tuple[NDArray[np.float64], ...]]:
     """The standing doublet's day and each ring orbit's day (masses.standing_day), computed once."""
     return freeze((Ms.standing_day(Ms.standing_higgs()), tuple(Ms.standing_day(o) for o in Ms.ring_orbits())))

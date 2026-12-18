@@ -29,7 +29,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics.math import counts, e8
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.machine import tick
 from physics.modem.stack import links as L
 from physics.observer.spacetime import durations as ST
@@ -73,7 +73,7 @@ def per_link(root: e8.Root | tuple, window: int, start: int = 0, order: str = L.
     return tuple(sum((Fraction(int(M[j, i])) * v[i] for i in range(RANK)), Fraction(0)) for j in range(LINKS))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _link_map_cached(window: int, start: int, order: str) -> np.ndarray:
     return freeze(link_map(window, start, order))
 

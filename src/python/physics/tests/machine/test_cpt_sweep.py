@@ -209,7 +209,7 @@ def row_pipeline() -> dict[str, Cell]:
     C = lambda s: (tuple(PL.apply_C(s[0])), s[1], s[2])
     P = lambda s: (s[0], PL.apply_P(s[1]), s[2])
     T = lambda s: (s[0], s[1], PL.apply_T(s[2]))
-    start = (tuple(tuple(r) for r in e8.ROOTS), tuple(tick.STANDARD_ORDER), 1)
+    start = (tuple(tuple(r) for r in e8.ROOTS), tuple(tick.order_in_use()), 1)
     return _cells(run, diff, [start], 7, _with(C, P, [T]))
 
 

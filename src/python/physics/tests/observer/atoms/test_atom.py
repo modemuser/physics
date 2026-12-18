@@ -30,9 +30,10 @@ def test_hydrogen_ionization_energy_with_its_error_bar():
     assert abs(v.x - 13.598434599702) < 1e-12 and abs(v.s - 1.2e-11) < 1e-13
 
 
-def test_every_element_has_a_first_ionization_energy():
+def test_every_element_through_hassium_has_a_first_ionization_energy():
+    """NIST ASD lists neutral-atom first ionization energies for Z = 1..108 (H through Hs; none for 109..118)."""
     ie = atom.ionization_energies(0)
-    assert set(range(1, 105)) <= set(ie), sorted(set(range(1, 119)) - set(ie))
+    assert set(ie) == set(range(1, 109)), sorted(set(range(1, 109)) ^ set(ie))
 
 
 def test_shells_close_at_the_noble_gases():
@@ -59,7 +60,7 @@ _NET: list[tuple[float, int]] = []
 
 def _net() -> list[tuple[float, int]]:
     if not _NET:
-        _NET.extend(on_the_net.net_atom(L=int(config.get("net_box_L")), a_B=4.0))
+        _NET.extend(on_the_net.net_atom(L=int(config.get("net_box_L")), a_B=float(config.get("a_B"))))
     return _NET
 
 
@@ -177,16 +178,17 @@ def test_net_atom_ground_pins_the_put_ins() -> None:
     now (not a fit):
       a_B = None, kernel: g = pi/(tan m a_B) from config (a_B, mass_angle, g); 1% on g moves it by 1.75e-2; pinned to 1e-6.
       textbook Coulomb with the recoil from config mass_ratio_mp_me; 1% on m_p/m_e moves it by 9e-6; pinned to 1e-7."""
+    a_B = float(config.get("a_B"))
     e_default = on_the_net.net_atom(L=32, a_B=None, k=3)[0][0]
     assert abs(e_default - 1.5037829079359732) < 1e-6
-    e_coul = on_the_net.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
+    e_coul = on_the_net.net_atom(L=32, a_B=a_B, k=3, potential="coulomb")[0][0]
     assert abs(e_coul - 1.5028449619717923) < 1e-7
     # the ledger's g is read when a_B is not given (and g differs from its default)
     with config.override(g=1.01 * float(config.get("g"))):
         e_g = on_the_net.net_atom(L=32, a_B=None, k=3)[0][0]
     assert abs(e_g - 1.5212880911425009) < 1e-6
     with config.override(mass_ratio_mp_me=1.01 * float(config.get("mass_ratio_mp_me"))):
-        e_m = on_the_net.net_atom(L=32, a_B=4.0, k=3, potential="coulomb")[0][0]
+        e_m = on_the_net.net_atom(L=32, a_B=a_B, k=3, potential="coulomb")[0][0]
     assert 1e-6 < abs(e_m - e_coul) < 1e-4
 
 
@@ -210,7 +212,7 @@ def test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_it
     assert math.isclose(on_the_net.electric_bohr_length(), float(config.get("a_B")), rel_tol=4e-16)
     # the strength and the length are one function read both ways
     m = float(config.get("mass_angle"))
-    assert math.isclose(on_the_net.bohr_length(m, on_the_net.kernel_strength(m, 4.0)), 4.0, rel_tol=4e-16)
+    assert math.isclose(on_the_net.bohr_length(m, on_the_net.kernel_strength(m, float(a_B))), float(a_B), rel_tol=4e-16)
     # the same potential, place by place: the kernel potential at the electric coupling's strength
     g_em = float(config.get("electric_coupling"))
     v_electric = on_the_net._build_net_operator(16, m, "electric", g_em, 0.0, "", 1)[6]
@@ -236,7 +238,7 @@ def test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_it
 def test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential():
     """Target: NIST's (and Bohr's) hydrogen ratios B_2/B_1 = 1/4, B_3/B_1 = 1/9 and helium's B_1(He+)/B_1(H) = 4, reached
     by the net atom with the electric potential (targets.score) within a per cent."""
-    with config.override(net_box_L=32):
+    with config.override(net_box_L=32):  # L=32 for ~2s baseline speed (default L=64 takes ~20s cold; both fail due to the lattice core)
         rows = {r[0]: r for r in atom_targets.score(potential="electric")}
     for tid in ("A-01", "A-02", "A-05"):
         _i, _nm, x, _s, p, _pull = rows[tid]

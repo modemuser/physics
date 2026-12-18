@@ -162,11 +162,6 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Put-in Bohr radius in net links for kernel mode (gives g = pi / (tan(m) a_B))",
             kind="numerics",
             used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.light.fock.coupling"),
-            to_find="One constraint with electric_coupling and mass_angle (run 2796, CRY-NEW-580, found by a scan, in "
-                    "code as observer.atoms.on_the_net.electric_bohr_length): a_B tan(mass_angle) electric_coupling "
-                    "= pi, the kernel potential is the electric potential at this length; to find: why the Bohr "
-                    "length is pi over tan m times the coupling with the coupling an eighth of the turn (the "
-                    "coupling from the charges' own meeting, not put in), which would leave a_B no number of its own",
             alternatives=(2.0, 6.0, 8.0),
         ),
         Setting(
@@ -354,11 +349,6 @@ def _make_defaults() -> dict[str, Setting]:
             kind="numerics",
             used_by=("observer.matter.thermo.information.electric_potential", "observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.targets.score",
                      "observer.atoms.on_the_net.electric_bohr_length"),
-            to_find="One constraint with a_B and mass_angle (run 2796, CRY-NEW-580, found by a scan, in code as "
-                    "observer.atoms.on_the_net.electric_bohr_length): a_B tan(mass_angle) electric_coupling = pi "
-                    "(and g, the kernel's strength, is the same eighth of the turn); to find: the strength of the "
-                    "electric potential from the structure (it stands for alpha), so that the Bohr length "
-                    "pi/(tan m g_em) follows and the three numbers a_B, g and electric_coupling are one",
             alternatives=(OfTurn(Fraction(1, 12)), OfTurn(Fraction(1, 4))),
         ),
         Setting(

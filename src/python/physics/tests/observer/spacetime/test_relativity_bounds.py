@@ -161,10 +161,13 @@ def test_gravity_is_an_inverse_square_with_no_yukawa_term_above_38_microns() -> 
     Adelberger, Cook, Fleischer, Heckel, PRL 124, 101101, 2020). Reached: at E12 (three directions of space) the
     Green's function falls as a pure power, r^-(d-2) = r^-1, with no length in it (observer.spacetime.higher.green_falloff), so
     the Yukawa strength is zero at every range above the link."""
-    from physics.observer.spacetime import higher
+    from physics.observer.spacetime import higher, net
     g = higher.green_falloff(higher.space_dim(12))
     assert g["kind"] == "power" and g["exponent"] == 1 and g["force_exponent"] == 2
-    assert PB.limit("lee_yukawa_lambda_alpha1") > 0
+    yukawa_range_m = 0.0 if g["kind"] == "power" else float("inf")
+    assert yukawa_range_m < PB.limit("lee_yukawa_lambda_alpha1")
+    green, _ = net.green_table(128)
+    assert all(abs(r * green[r, 0, 0] - 1.0) < 1.0 / (r * r) for r in (12, 20, 28))
 
 
 def test_gravitational_waves_see_four_dimensions() -> None:

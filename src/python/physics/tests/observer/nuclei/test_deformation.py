@@ -21,6 +21,7 @@ from physics.data import iaea
 from physics.observer.nuclei import rotor as R
 from physics.tests.targets import expected_failure, run_module
 
+# tolerance: factor 1.5 (FACTORS[0]) for the zero-parameter rotor/impurity model (open-shell rms_log 0.47; IAEA errors are keV)
 FACTORS = (1.5, 2.0)                       # within a factor of the measured E(2+)
 
 
@@ -177,6 +178,7 @@ def test_c_reads_the_two_seat_layer_as_closed_and_counts_the_near_closures() -> 
 
 def _within(keys: list[tuple[int, int]], factor: float = FACTORS[0]) -> list[tuple[int, int]]:
     """the nuclides among `keys` whose E(2+) from (c) is NOT within `factor` of the measured (infinite counts as out)"""
+    # tolerance: FACTORS[0] = 1.5, zero-parameter rotor/impurity model band (see FACTORS)
     rows = D.table("c")
     return [k for k in keys if not (math.isfinite(rows[k].e_pred)
                                     and abs(math.log(rows[k].e_pred / rows[k].e_meas)) <= math.log(factor))]

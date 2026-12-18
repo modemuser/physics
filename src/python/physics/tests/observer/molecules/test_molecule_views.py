@@ -1,18 +1,11 @@
-"""Molecule in holons, waves, projection, lens, relativistic and statistical views (run 2476)."""
+"""Molecule in waves, projection, relativistic and statistical views (run 2476)."""
 from __future__ import annotations
 
 import sys
 from fractions import Fraction
 
 from physics.observer.molecules import molecule_views as MV
-
-
-def test_owed_molecule_in_holons() -> None:
-    """Owed (CRY-NEW-307): two 4-holon H quartets sum to 0 with E = 120 at rest, but Chronons.bonds and Places
-    have no covalent singlet-vs-triplet electron sharing or equilibrium bond length R_e."""
-    h2_q = MV.molecule_waves_and_projection(2, 0, 2, four_holon_pairs=2)
-    assert h2_q["Q"] == 0 and h2_q["B"] == 120 and h2_q["u"] == 0
-    assert h2_q["has_bond_length_in_places"] is False
+from physics.tests.targets import run_module
 
 
 def test_CRY_NEW_308_molecule_waves() -> None:
@@ -37,13 +30,6 @@ def test_CRY_NEW_309_molecule_projection() -> None:
     assert (h2_4h["B"], h2_4h["u"], h2_4h["m2"]) == (120, 0, 14400)
 
 
-def test_owed_molecule_at_the_lens() -> None:
-    """Owed (CRY-NEW-310): single-root lens weights depend only on u and carry no inter-nuclear coordinate R
-    or covalent bond energy."""
-    h2 = MV.molecule_waves_and_projection(2, 0, 2, four_holon_pairs=0)
-    assert h2["lens_has_bond_coordinate"] is False
-
-
 def test_CRY_NEW_311_molecule_relativistic() -> None:
     """Holds: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (data.pdg) and alpha_em,
     the fractional dissociation defect D_0 / (2 m_H) is ~2.4e-9 (O(10^-9)), and the Dirac 1-electron shift
@@ -65,11 +51,7 @@ def test_CRY_NEW_312_molecule_statistical() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

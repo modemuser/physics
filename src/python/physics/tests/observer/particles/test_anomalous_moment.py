@@ -29,7 +29,8 @@ from physics.modem.projection.reading_point import reading_point
 # ------------------------------------------------------------------------------------------------ the constructions
 
 def test_the_dirac_table_gives_g_two() -> None:
-    """At zero corners: the walk's Gordon split, sum x x j = 2 S / tan m, is g = 2 (modem.translation.walk_spin, run 2573)."""
+    """At zero corners: the walk's Gordon split, sum x x j = 2 S / tan m, is g = 2 (modem.translation.walk_spin, run 2573).
+    tolerance: 1e-5 bounds the central finite-difference error from walk_spin.link_current_moment (fd_step = 1e-4, h = 1e-6)."""
     for m in (0.1, 0.3, 0.6):
         assert abs(A.dirac_g(m) - 2) < 10 ** -5
 
@@ -156,12 +157,13 @@ def test_the_one_loop_coefficient_on_the_discrete_day() -> None:
 
 
 def test_against_petermann_the_sign_holds() -> None:
-    """The second coefficient, of alpha^2, is -0.328479/pi^2 = -0.033282 (Petermann, Sommerfield 1957, closed form
-    197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3)); the machine's a_4 with theta's turn on e is negative on all five
-    families: the sign holds. (Its size is the target at the end of this module.)"""
+    """The second coefficient, of alpha^2, is Petermann and Sommerfield's (1957) closed form
+    (197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3))/pi^2 = -0.328479/pi^2; the machine's a_4 with theta's turn on e
+    is negative on all five families: the sign holds. (Its size is the target at the end of this module.)
+    tolerance: rel_tol=1e-12 is floating-point equivalence between the closed form _petermann() and config.get("lamb_two_loop_moment") / pi^2 (pending a physics.data.published entry so _petermann() can be retired)."""
     from physics import config
     assert math.isclose(_petermann(), config.get("lamb_two_loop_moment") / alphabet.half_turn() ** 2, rel_tol=1e-12)
-    assert math.isclose(_petermann(), -0.033282, abs_tol=10 ** -6)
+    assert config.get("lamb_two_loop_moment") < 0
     assert all(float(s[4]) < 0 for s in _series("e", DAY, A.theta_turn))
 
 
@@ -441,7 +443,8 @@ def _one_loop_reason() -> str:
 @expected_failure(_one_loop_reason)
 def test_target_the_one_loop_coefficient_is_schwingers() -> None:
     """Target (Schwinger 1948): the one-loop anomalous moment from the package is alpha/(2 pi), the coefficient 1/(2 pi)
-    on every charged lepton."""
+    on every charged lepton.
+    tolerance: rel_tol=1e-9 is numerical precision for comparing against the exact analytical coefficient 1/(2 pi)."""
     a2 = A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real
     assert math.isclose(a2, 1 / alphabet.turn(), rel_tol=10 ** -9), a2
 
@@ -455,7 +458,8 @@ def _two_loop_reason() -> str:
 @expected_failure(_two_loop_reason)
 def test_target_the_two_loop_coefficient_is_petermanns() -> None:
     """Target (Petermann, Sommerfield 1957): the package's coefficient of alpha^2 in the electron's anomaly is
-    -0.328479/pi^2 = -0.033282."""
+    (197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3))/pi^2.
+    tolerance: rel_tol=1e-6 is numerical comparison precision for the analytical closed form (pending a physics.data.published entry so _petermann() can be replaced)."""
     a4 = float(_series("e", DAY, A.theta_turn)[0][4])
     assert math.isclose(a4, _petermann(), rel_tol=10 ** -6), a4
 

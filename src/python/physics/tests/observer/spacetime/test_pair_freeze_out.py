@@ -51,6 +51,7 @@ def _inputs() -> dict[str, float]:
 
 def _kolb_turner_x_f(m_gev: float, sigma0_gev_m2: float, g: float, g_star: float, m_pl_gev: float) -> float:
     """Kolb and Turner (1990), eq. (5.43), s-wave (n = 0): the published freeze-out x_f = m / T_f."""
+    # source: Kolb & Turner (1990), The Early Universe, eq. (5.43) coefficient 0.038 (not yet in physics.data)
     a = 0.038 * (g / math.sqrt(g_star)) * m_pl_gev * m_gev * sigma0_gev_m2
     return math.log(a) - 0.5 * math.log(math.log(a))
 
@@ -79,6 +80,7 @@ def test_target_pair_creation_freezes_out() -> None:
     g_star = 2 + 2 * 3 * (7 / 8) * (4 / 11) ** (4 / 3)
     m_pl_gev = codata.value("Planck mass energy equivalent in GeV")[0]
     want = _kolb_turner_x_f(m_gev, sigma0, 2.0, g_star, m_pl_gev)
+    # tolerance: 0.03 (3%), ~1/x_f (~2.6%) asymptotic truncation of Kolb & Turner eq. (5.43) plus evolving g_*(T) and package M_Pl
     assert abs(r["x_f"] / want - 1) < 0.03, (r["x_f"], want)
 
 

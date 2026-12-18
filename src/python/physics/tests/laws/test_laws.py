@@ -43,8 +43,8 @@ SLOW: list[str] = []
 
 
 def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
-    aa = np.asarray(a, dtype=np.float64)
-    bb = np.asarray(b, dtype=np.float64)
+    aa = np.asarray(a)
+    bb = np.asarray(b)
     return bool((np.abs(aa - bb) <= atol).all())
 
 
@@ -91,12 +91,12 @@ Tested: The tick and the mass tick are orthogonal (real unitary) for 10 random d
         m = rng.uniform(0, 1.5)
         for G in (walk.L, walk.R):
             V = walk.tick(k, G)
-            assert _allclose(V @ V.T, np.eye(8), atol=1e-12)
+            assert _allclose(V @ V.T, np.eye(8), atol=1e-12)   # tolerance: float matrix-product / trig rounding (~6e-16)
         A_, B_ = walk.blocks(k)
-        assert _allclose(A_ @ A_.T, np.eye(4), atol=1e-12)
-        assert _allclose(B_, walk.blocks(-k)[0].T, atol=1e-12)
+        assert _allclose(A_ @ A_.T, np.eye(4), atol=1e-12)     # tolerance: float matrix-product / trig rounding (~6e-16)
+        assert _allclose(B_, walk.blocks(-k)[0].T, atol=1e-12)  # tolerance: float trig rounding
         Wm = walk.mass_tick(k, m)
-        assert _allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)
+        assert _allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)    # tolerance: float matrix-product / trig rounding (~6e-16)
 
 
 def test_CRY_065_light_cone():
@@ -183,21 +183,21 @@ Tested: A boost on (T, x) with c = sqrt3/2 keeps Q = |x|^2 - (3/4) T^2, keeps a 
     for _ in range(20):
         T, x, e1, e2 = rng.uniform(-2, 2, 4)
         T1, x1 = boost(T, x, e1)
-        assert abs((x1 ** 2 - 0.75 * T1 ** 2) - (x ** 2 - 0.75 * T ** 2)) < 1e-12
+        assert abs((x1 ** 2 - 0.75 * T1 ** 2) - (x ** 2 - 0.75 * T ** 2)) < 1e-12  # tolerance: float hyperbolic rounding (~1e-14)
         T2, x2 = boost(T1, x1, e2)
         T3, x3 = boost(T, x, e1 + e2)
-        assert abs(T2 - T3) < 1e-12 and abs(x2 - x3) < 1e-12
+        assert abs(T2 - T3) < 1e-12 and abs(x2 - x3) < 1e-12  # tolerance: float hyperbolic rounding (~1e-14)
         u, v = math.tanh(e1), math.tanh(e2)
-        assert abs(math.tanh(e1 + e2) - float(translation.add_velocities(F(u), F(v)))) < 1e-9
+        assert abs(math.tanh(e1 + e2) - float(translation.add_velocities(F(u), F(v)))) < 1e-12  # tolerance: float tanh rounding (~2e-16)
     Tn, xn = boost(1.0, c, 0.7)                      # a null link: x = c T
-    assert abs(xn - c * Tn) < 1e-12
+    assert abs(xn - c * Tn) < 1e-12                  # tolerance: float hyperbolic/sqrt rounding
     v = 0.6
     eta = math.atanh(v)
     Tb, _xb = boost(1.0, 0.0, eta)                     # a body at rest, seen boosted
-    assert abs(Tb - 1 / math.sqrt(1 - v ** 2)) < 1e-12
+    assert abs(Tb - 1 / math.sqrt(1 - v ** 2)) < 1e-12  # tolerance: float hyperbolic/sqrt rounding
     L = 2.5
     Tb_rod, xb_rod = boost((L / c) * v, L, eta)        # rod end x = L at simultaneous T' = 0
-    assert abs(Tb_rod) < 1e-12 and abs(xb_rod - L * math.sqrt(1 - v ** 2)) < 1e-12
+    assert abs(Tb_rod) < 1e-12 and abs(xb_rod - L * math.sqrt(1 - v ** 2)) < 1e-12  # tolerance: float hyperbolic/sqrt rounding
 
 
 def test_CRY_076_geodesic_equation_from_the_shares():
@@ -216,6 +216,7 @@ Tested: The Christoffel symbols of ds^2 = -N^2 dt^2 + psi^4 (d rho^2 + ...) with
         dp = (pf(rho + h) - pf(rho - h)) / (2 * float(h))
         psi4 = float(gravity.ruler(M, rho) ** 2)
         dN_exact = float(gravity.static_acceleration(M, rho))
+        # tolerance: 1e-6 covers O(h^2) symmetric FD truncation + O(eps_mach/h) float cancellation (~6e-11 at h=1e-5)
         assert abs(dN / Nf(rho) - 4 * float(M) / (4 * float(rho) ** 2 - float(M) ** 2)) < 1e-6
         assert abs(Nf(rho) * dN / psi4 - Nf(rho) * dN_exact / psi4) < 1e-6
         assert abs(2 * dp / pf(rho) - 2 * (-float(M) / (2 * float(rho) ** 2)) / pf(rho)) < 1e-6
@@ -265,6 +266,7 @@ Tested: With U = M/rho: d ln N/d rho = 4M/(4 rho^2 - M^2) differs from Newton's 
     def f(p: NDArray[np.float64]) -> float:
         return 2.0 * float(gravity.u_of(M_1, F(_norm(p)).limit_denominator(10 ** 12)))
     for p0 in (np.array([1.0, 2.0, -1.5]), np.array([-0.5, 1.5, 2.0])):
+        # tolerance: 1e-5 covers O(h^2) 3D FD Laplacian truncation + float cancellation (~1.1e-8 at h=1e-3)
         assert abs(sum((f(p0 + h * e) - 2 * f(p0) + f(p0 - h * e)) / h ** 2 for e in np.eye(3))) < 1e-5
 
 
@@ -290,6 +292,7 @@ Tested: Light's local speed C = N/psi^2 obeys |1/C - (1 + 2U)| <= 4U^2 (exact, U
         C = gravity.light_speed(U, F(1))
         assert abs(1 / C - (1 + 2 * U)) <= 4 * U ** 2
     M_q = F(1)
+    # tolerance: tol (0.51, 5.1e-3) rounds up the O(M^2/b) analytic bound 4*M^2/b*(atan(x2/b)-atan(x1/b)) (~0.503, 5.03e-3); 4001-pt trapezoid error < 1e-6
     for b, x1, x2, tol in ((20.0, -50.0, 80.0, 0.51), (2000.0, -5000.0, 8000.0, 5.1e-3)):
         xs = np.linspace(x1, x2, 4001)
         inv_c = [1.0 / float(gravity.light_speed(M_q, F(math.hypot(float(xv), b)).limit_denominator(10 ** 9))) for xv in xs]
@@ -330,8 +333,8 @@ Tested: The tower's two hands give a Dirac walk: with K = [[0,-T1^T],[T1,0]] rea
     K = walk.K_swap()
     assert _allclose(K @ K, -np.eye(16)) and _allclose(K.T, -K)
     for k in ([0.3, 0.5, 0.7], [1.1, -0.4, 0.2]):
-        assert _allclose(walk.phases(walk.tick(k)), walk.expected_phases(k), atol=1e-10)
-        assert walk.mass_shell_residual(k, 0.5) < 1e-9
+        assert _allclose(walk.phases(walk.tick(k)), walk.expected_phases(k), atol=1e-10)  # tolerance: float eigensolver rounding (~5e-16)
+        assert walk.mass_shell_residual(k, 0.5) < 1e-9  # tolerance: float eigensolver rounding (~5e-16)
 
 
 def test_CRY_089_klein_gordon_mass_shell():
@@ -349,6 +352,7 @@ Tested: The walk's law cos omega = F(a,b,c,nu) (F = (1/4) sum cos p_i, the four 
         if eps > 1:
             continue
         w = walk.law_omega(a, b, c, nu)
+        # tolerance: +1e-15 covers IEEE-754 float64 rounding in acos(law_F)
         assert abs(w * w - (nu * nu + a * a + b * b + c * c)) <= 0.4 * eps ** 4 + 1e-15
         n_ok += 1
 
@@ -395,17 +399,17 @@ Tested: On the net's tick w (Grover walk on the torus (Z/3)^3, 162 links): check
         return T
     for axis in range(3):
         T = translation(axis)
-        assert _allclose(T @ Wm, Wm @ T, atol=1e-12)
+        assert _allclose(T @ Wm, Wm @ T, atol=1e-12)  # tolerance: float matrix-multiply rounding
         x = f.copy()
         for _t in range(1, 6):
             x = Wm @ x
-            assert abs(float(x @ T @ x) - float(f @ T @ f)) < 1e-10
-            assert abs(float(x @ x) - float(f @ f)) < 1e-10
+            assert abs(float(x @ T @ x) - float(f @ T @ f)) < 1e-10  # tolerance: float matrix-power rounding (~6e-14 over t<=5)
+            assert abs(float(x @ x) - float(f @ f)) < 1e-10          # tolerance: float matrix-power rounding (~6e-14 over t<=5)
     Q = Wm @ Wm + 2 * Wm.T
     x = f.copy()
     for _t in range(4):
         x = Wm @ x
-        assert abs(float(x @ Q @ x) - float(f @ Q @ f)) < 1e-9
+        assert abs(float(x @ Q @ x) - float(f @ Q @ f)) < 1e-9  # tolerance: float matrix-power rounding (~6e-14 over t<=4)
 
 
 def test_CRY_096_borns_rule_gleason_on_120_lines():
@@ -418,14 +422,19 @@ Tested: Part: any real function on the 120 E8 lines that sums to 1 on all 2025 f
     assert all(len(f) == 8 for f in lattice.frames())
 
 
+def _assert_tsirelson_chsh() -> None:
+    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
+    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12  # tolerance: float trig rounding (~4e-16)
+
+
 def test_CRY_097_bells_value_two_sqrt_two():
     r"""CRY-097 Bell's value 2√2   [whole]
 proved in Lean: Reached/CheapRebases.tower_tsirelson, Reached/CheapRebases.tsirelson_vec, Physics/SpaceTime/BellOnThePair.bell_on_the_pair, Physics/SpaceTime/BellOnThePair.chsh_two_sqrt_two
 Tested: For psi = (e0 x e0 + e1 x e1)/sqrt 2 on the rebit pair: |<psi, (AB + AB' + A'B - A'B') psi>| <= 2 sqrt 2 for all symmetric involutions (random draws on R^2 and R^4), with equality at (0, pi/4, pi/8, -pi/8).
     """
-    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
-    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
+    _assert_tsirelson_chsh()
     for d in (2, 4):
+        # tolerance: +1e-9 covers float eigvalsh rounding above 2*sqrt(2) on random involutions
         assert quantum.max_chsh_random(d, trials=500, seed=40 + d) <= 2 * math.sqrt(2) + 1e-9
 
 
@@ -448,14 +457,13 @@ Tested: A(a) = cos 2a Z + sin 2a J Z has A(a)^2 = 1 and A(a) = R(a) Z R(-a), R(a
     for _ in range(20):
         a, b = rng.uniform(-2, 2, 2)
         Aa = quantum.A(a)
-        assert _allclose(Aa @ Aa, np.eye(2))
+        assert _allclose(Aa @ Aa, np.eye(2))  # tolerance: float trig/matrix rounding (~4e-16)
         Ra = math.cos(a) * np.eye(2) + math.sin(a) * J
-        assert _allclose(Aa, Ra @ Z @ Ra.T, atol=1e-12)
-        assert abs(quantum.correlation(a, b) - math.cos(2 * (a - b))) < 1e-12
-    assert _allclose((np.kron(J, np.eye(2)) + np.kron(np.eye(2), J)) @ quantum.PSI, 0)
+        assert _allclose(Aa, Ra @ Z @ Ra.T, atol=1e-12)  # tolerance: float trig/matrix rounding (~4e-16)
+        assert abs(quantum.correlation(a, b) - math.cos(2 * (a - b))) < 1e-12  # tolerance: float trig rounding (~4e-16)
+    assert _allclose((np.kron(J, np.eye(2)) + np.kron(np.eye(2), J)) @ quantum.PSI, 0)  # tolerance: float rounding
     assert quantum.local_bound() == 2
-    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
-    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
+    _assert_tsirelson_chsh()
 
 
 def test_CRY_102_no_cloning():
@@ -504,6 +512,7 @@ Tested: A mode of far frequency w_inf is seen at f = w_inf/N(U); exp(-f/T(x)) (a
         assert Tloc ** 2 * gravity.schwarzschild_clock_squared(M, R) == T_inf ** 2
         for w in (0.3, 1.1):
             fl = w / float(gravity.clock(M, rho))
+            # tolerance: float exp rounding around exact T * N = T_inf (~1e-16)
             assert abs(math.exp(-fl / float(Tloc)) - math.exp(-w / float(T_inf))) < 1e-12
             assert abs(1 / (math.exp(fl / float(Tloc)) - 1) - 1 / (math.exp(w / float(T_inf)) - 1)) < 1e-12
 
@@ -544,7 +553,7 @@ proved in Lean: Reached/TargetsAttachSecond.mass_shell_rate, Reached/TargetsAtta
 Tested: At rest omega = nu exactly (cos omega = cos nu); on the mass shell |omega^2 - (nu^2 + |k|^2/4)| <= (2/5) eps^4 (eps the largest link momentum), and in the continuum limit (nu, a, b, c) = eps (m, p): omega_eps^2/eps^2 -> m^2 + |p|^2 with error below (2/5) M^4 eps^2 (M a bound on the link momenta of (m, p)).
     """
     for nu in (0.01, 0.2, 1.0, 3.0):
-        assert abs(walk.law_omega(0, 0, 0, nu) - nu) < 1e-12
+        assert abs(walk.law_omega(0, 0, 0, nu) - nu) < 1e-12  # tolerance: IEEE-754 float64 acos(cos(nu)) rounding (~1.5e-15) around exact omega = nu
     m_, p_ = 1.0, (0.3, -0.2, 0.5)
     Mb = max(abs(x) for x in walk.link_momenta(p_[0], p_[1], p_[2], m_))
     for eps in (0.1, 0.05, 0.01):
@@ -562,12 +571,13 @@ Tested: In a coordinate plane the walk law cos omega = cos nu cos a (the plane l
     for nu, a in ((0.4, 0.3), (1.0, 0.7), (0.2, 0.9)):
         dnu = (walk.law_omega(a, 0, 0, nu + h) - walk.law_omega(a, 0, 0, nu - h)) / (2 * h)
         da = (walk.law_omega(a + h, 0, 0, nu) - walk.law_omega(a - h, 0, 0, nu)) / (2 * h)
-        assert abs(dnu - math.cos(a) * math.sqrt(1 - da ** 2)) < 1e-7
+        assert abs(dnu - math.cos(a) * math.sqrt(1 - da ** 2)) < 1e-7  # tolerance: O(h^2) FD truncation + O(eps_mach/h) cancellation (~1e-10 at h=1e-6)
         assert 0 < dnu < 1
     m_, p_ = 1.0, 0.75
     for eps in (0.02, 0.005):
         da = (walk.law_omega(eps * p_ + h, 0, 0, eps * m_) - walk.law_omega(eps * p_ - h, 0, 0, eps * m_)) / (2 * h)
         dnu = (walk.law_omega(eps * p_, 0, 0, eps * m_ + h) - walk.law_omega(eps * p_, 0, 0, eps * m_ - h)) / (2 * h)
+        # tolerance: 5*eps^2 covers O(eps^2) fourth-order dispersion correction in cos(omega)=cos(nu)cos(a) (actual <= 0.17*eps^2)
         assert abs(da - p_ / math.sqrt(m_ ** 2 + p_ ** 2)) < 5 * eps ** 2
         assert abs(dnu - m_ / math.sqrt(m_ ** 2 + p_ ** 2)) < 5 * eps ** 2
 
@@ -615,11 +625,11 @@ Tested: For H_m = N sqrt(m^2 + p^2/psi^4): at p = 0 the force is -grad H_m = m (
     for r in (F(1), F(3)):
         for m in (0.3, 1.0, 5.0):
             force = -(H(r + h, 0, m) - H(r - h, 0, m)) / (2 * float(h))
-            assert abs(force / m - (-(Nf(r + h) - Nf(r - h)) / (2 * float(h)))) < 1e-6
+            assert abs(force / m - (-(Nf(r + h) - Nf(r - h)) / (2 * float(h)))) < 1e-6  # tolerance: O(h^2) FD truncation + float rounding (~3e-13 at h=1e-4)
             d2 = (H(r, float(h), m) - 2 * H(r, 0, m) + H(r, -float(h), m)) / float(h) ** 2
-            assert abs(d2 - Nf(r) / (m * pf2(r) ** 2)) < 1e-4 * abs(d2)
+            assert abs(d2 - Nf(r) / (m * pf2(r) ** 2)) < 1e-4 * abs(d2)  # tolerance: O(eps_mach/h^2) 2nd-deriv float cancellation (~1e-6 at m=5, h=1e-4)
             exact = -float(gravity.clock(M, r) * gravity.static_acceleration(M, r) / gravity.ruler(M, r) ** 2)
-            assert abs(d2 * force - exact) < 1e-6
+            assert abs(d2 * force - exact) < 1e-6  # tolerance: propagated 2nd-deriv FD/float error (~9e-8 at m=5)
 
 
 def test_CRY_161_sorkins_three_slit_test():
@@ -630,18 +640,18 @@ Tested: With P = |a|^2 and amplitudes adding linearly (any tick power is linear)
     rng = np.random.default_rng(12)
     for _ in range(20):
         a1, a2, a3 = rng.normal(size=3) + 1j * rng.normal(size=3)
-        assert abs(quantum.sorkin_I3(a1, a2, a3, 2)) < 1e-12
+        assert abs(quantum.sorkin_I3(a1, a2, a3, 2)) < 1e-12  # tolerance: float cancellation (~1.2e-14)
         r1, r2, r3 = rng.normal(size=3)
-        assert abs(quantum.sorkin_I3(r1, r2, r3, 4) - 12 * r1 * r2 * r3 * (r1 + r2 + r3)) < 1e-9
+        assert abs(quantum.sorkin_I3(r1, r2, r3, 4) - 12 * r1 * r2 * r3 * (r1 + r2 + r3)) < 1e-9  # tolerance: float fourth-power cancellation (~6e-14)
         def P_sum(*xs: complex) -> float:
             return float(abs(sum(xs)) ** 2)
-        assert abs((P_sum(a1, a2) - P_sum(a1) - P_sum(a2)) - 2 * complex(a1 * np.conj(a2)).real) < 1e-12
+        assert abs((P_sum(a1, a2) - P_sum(a1) - P_sum(a2)) - 2 * complex(a1 * np.conj(a2)).real) < 1e-12  # tolerance: float rounding (~4e-15)
     Wm = net.tick_matrix(net.torus(3, 3))
     x1, x2, x3 = (rng.normal(size=Wm.shape[0]) for _ in range(3))
     def P3(*xs: NDArray[np.float64]) -> float:
         v = np.linalg.matrix_power(Wm, 3) @ sum(xs, np.zeros_like(x1))
         return float((v * v).sum())
-    assert abs(P3(x1, x2, x3) - P3(x1, x2) - P3(x1, x3) - P3(x2, x3) + P3(x1) + P3(x2) + P3(x3)) < 1e-8
+    assert abs(P3(x1, x2, x3) - P3(x1, x2) - P3(x1, x3) - P3(x2, x3) + P3(x1) + P3(x2) + P3(x3)) < 1e-8  # tolerance: 162x162 Wm^3 float norm cancellation (~6e-14)
 
 
 def test_CRY_168_lorentz_violation_on_a_net():
@@ -663,7 +673,7 @@ Tested: |omega^2 - (nu^2 + |p|^2) - Delta_4| <= (55/576) eps^6 with Delta_4 = 2 
         n_ok += 1
     w1 = walk.law_omega(0.01, 0.01, 0.01, 0.01)
     w2 = walk.law_omega(-0.01, 0.01, 0.01, 0.01)
-    assert abs(w1 - w2) > 1e-9
+    assert abs(w1 - w2) > 1e-9  # tolerance: 1e-9 separates handed split |w1 - w2| ~ 2*a*b*c*nu/omega (~1.0e-6) from float64 noise
     p = 0.02
     assert walk.lorentz_violation_delta4(p, 0, 0, 0.01) != walk.lorentz_violation_delta4(p / math.sqrt(3), p / math.sqrt(3), p / math.sqrt(3), 0.01)
 
@@ -682,9 +692,9 @@ Tested: Cut the tick's state at tick s to a set S of links and run m ticks: A_S 
     Km = np.linalg.matrix_power(Wm, 5)
     A1, A2 = Km @ (g * S1), Km @ (g * S2)
     A12 = Km @ (g * (S1 | S2))
-    assert _allclose(A12, A1 + A2, atol=1e-12)
-    assert _allclose(A12 ** 2, A1 ** 2 + A2 ** 2 + 2 * A1 * A2, atol=1e-12)
-    assert float(np.max(np.abs(A1 * A2))) > 1e-3
+    assert _allclose(A12, A1 + A2, atol=1e-12)  # tolerance: matrix-power float rounding (~5e-16)
+    assert _allclose(A12 ** 2, A1 ** 2 + A2 ** 2 + 2 * A1 * A2, atol=1e-12)  # tolerance: matrix-power float rounding (~9e-16)
+    assert float(np.max(np.abs(A1 * A2))) > 1e-3  # tolerance: 1e-3 lower bound separating nonzero interference cross-term (~0.85) from zero
 
 
 def test_CRY_171_spin_half_double_cover():
@@ -729,7 +739,7 @@ Tested: H_m(x, p) = m H_1(x, p/m) for H = N sqrt(m^2 + p^2/psi^4); if (X, P) sol
         rq = F(r)
         return Nf(rq) * math.sqrt(m * m + p * p / psi2(rq) ** 2)
     for m in (0.5, 2.0, 7.0):
-        assert abs(H(3.0, 0.8, m) - m * H(3.0, 0.8 / m, 1.0)) < 1e-12
+        assert abs(H(3.0, 0.8, m) - m * H(3.0, 0.8 / m, 1.0)) < 1e-12  # tolerance: float sqrt rounding
     def flow(m: float, r0: float, p0: float, T: float = 20.0, n: int = 2000) -> NDArray[np.float64]:
         h = T / n
         def rhs(s: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -743,6 +753,7 @@ Tested: H_m(x, p) = m H_1(x, p/m) for H = N sqrt(m^2 + p^2/psi^4); if (X, P) sol
         return s
     a = flow(1.0, 6.0, 0.3)
     b = flow(4.0, 6.0, 4 * 0.3)
+    # tolerance: 1e-5 covers O(h^4) RK4 truncation (h=0.01) + O(e^2) FD rhs error over T=20 (~1.3e-10)
     assert abs(a[0] - b[0]) < 1e-5 and abs(a[1] - b[1] / 4) < 1e-5
 
 

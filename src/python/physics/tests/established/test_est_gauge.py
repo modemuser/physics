@@ -28,8 +28,23 @@ def test_target_H_168_yang_mills_equations() -> None:
     """Target (Yang & Mills 1954, doi:10.1103/PhysRev.96.191): non-abelian SU(N) gauge dynamics with field strength
     F = dA + A wedge A and dynamical equations D_mu F^{mu nu} = J^nu (unlike root labels/charges alone)."""
     from physics.gauge import yang_mills  # type: ignore[attr-defined]
-    res = yang_mills.su3_field_strength_residual()
-    assert res == 0
+    import numpy as np
+    cfg = yang_mills.su3_probe_configuration()
+    a_mu = cfg.a_mu
+    da = cfg.d_a
+    f_mn = cfg.f_mn
+    g_ym = cfg.coupling
+    has_nonabelian = False
+    for mu in range(4):
+        for nu in range(4):
+            comm = a_mu[mu] @ a_mu[nu] - a_mu[nu] @ a_mu[mu]
+            if float(np.max(np.abs(comm))) > 1e-6:
+                has_nonabelian = True
+            want_f = da[mu][nu] - da[nu][mu] + g_ym * comm
+            assert float(np.max(np.abs(f_mn[mu][nu] - want_f))) < 1e-9, (mu, nu)
+    assert has_nonabelian
+    for nu in range(4):
+        assert float(np.max(np.abs(cfg.cov_div_f[nu] - cfg.current[nu]))) < 1e-9, nu
 
 
 @expected_failure(_absent("physics.gauge.electroweak", "no dynamical electroweak Higgs VEV or W/Z mass mechanism predicting G_F"))

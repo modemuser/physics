@@ -58,11 +58,12 @@ def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
     assert Fraction(tot_e0, tot_q) == Fraction(21, 19)
 
 
-def test_owed_tick_count_Q_is_not_linear_in_clock_brightness() -> None:
-    """Owed: the tick's bit-carrying count Q cannot be expressed as a linear combination of the four clock
-    brightnesses b_d = |P_d a|^2. The energy E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 agrees with Q on 180 roots, and
-    differs by E - Q = 3 on all 60 Q and Qbar roots (each has one tick with |g_t| = 2); on (W, gluon, ring, e) the
-    4x4 brightness matrix is invertible, fixing (1, 15, 10, 6) uniquely."""
+def test_no_linear_combination_of_clock_brightnesses_equals_tick_count_Q() -> None:
+    """Result (CRY-NEW-260): over all 240 E8 roots, no linear combination of the four clock brightnesses
+    b_d = |P_d a|^2 equals the tick's bit-carrying count Q. On (W, gluon, ring, e) the 4x4 brightness matrix is
+    invertible (det != 0), uniquely fixing weights (1, 15, 10, 6); that unique combination E = b_1 + 15 b_2 + 10 b_3
+    + 6 b_5 agrees with Q on 180 roots and differs by E - Q = 3 on all 60 Q and Qbar roots (each has one tick w
+    with |g_t| = 2)."""
     import sympy as sp
     from physics.math import kind as P
 

@@ -91,7 +91,8 @@ def test_foldy_wouthuysen_gives_the_breit_pauli_coefficients() -> None:
     the package's Dirac reduced to the electron's two components to order 1/m^2 is Pauli's
         H = m + p^2/(2m) - p^4/(8 m^3 c^2) + V + (1/(8 m^2 c^2)) lap V + (1/(4 m^2 c^2)) sigma.(grad V x p):
     the positive-energy vertex u(p')^+ u(p) = 1 - c^2 q^2/(8 m^2) + i c^2 sigma.(p' x p)/(4 m^2), q = p' - p, and
-    E(p) = m + c^2 p^2/(2m) - c^4 p^4/(8 m^3). Coefficients 1/8, 1/4, 1/8 to 1e-6."""
+    E(p) = m + c^2 p^2/(2m) - c^4 p^4/(8 m^3). Coefficients 1/8, 1/4, 1/8 to 1e-6.
+    tolerance: 1e-6 covers the O(eps^4) Richardson remainder from FW_EPS_STEPS = (2e-2, 1e-2) (~1.6e-7)."""
     from physics.observer.atoms import spin_orbit as so
     k = so.foldy_wouthuysen()
     assert abs(k["darwin"] - 1 / 8) < 1e-6, k
@@ -141,16 +142,10 @@ def test_guard_spin_orbit_is_rotation_and_time_reversal_even_and_nought_on_close
 
 # ------------------------------------------------------------------------------------------------ Hund's third rule
 
-def test_hunds_third_rule_gives_carbon_nitrogen_and_oxygen_their_ground_levels() -> None:
-    """Target (NIST ASD, Ground Level): carbon 3P0, nitrogen 4S3/2, oxygen 3P2: the least J below half filling, the
-    largest above (Hund's third rule), from the repulsion and the spin-orbit term diagonalized together."""
-    from physics.observer.atoms import spin_orbit as so
-    assert [nist.ground_level(z) for z in (6, 7, 8)] == [("3P", "0"), ("4S", "3/2"), ("3P", "2")]
-    assert [so.ground_level(z) for z in (6, 7, 8)] == [("3P", "0"), ("4S", "3/2"), ("3P", "2")]
-
-
 def test_the_ground_levels_h_to_ca_are_nists() -> None:
-    """Target (NIST ASD, Ground Level): the ground level 2S+1 L J of every element H to Ca."""
+    """Target (NIST ASD, Ground Level): the ground level 2S+1 L J of every element H to Ca (including C 3P0, N 4S3/2,
+    O 3P2; single-open-subshell solver spin_orbit.ground_level, also called by many_electron.ground_level; the
+    multi-configuration H to Kr sweep is in test_nist_levels.py)."""
     from physics.observer.atoms import spin_orbit as so
     assert {z: so.ground_level(z) for z in UP_TO_CA} == {z: nist.ground_level(z) for z in UP_TO_CA}
 
@@ -163,14 +158,14 @@ def _carbon_today() -> str:
     e1, e2 = (e[Fraction(1)] - e[Fraction(0)]) / CM_HARTREE, (e[Fraction(2)] - e[Fraction(1)]) / CM_HARTREE
     return (f"the package gives E(J=1) - E(J=0) = {e1:.2f}, E(J=2) - E(J=1) = {e2:.2f} cm^-1, ratio {e2 / e1:.4f} "
             f"(zeta_2p = {so.zeta(6, '2p') / CM_HARTREE:.2f} cm^-1; off Lande's 2 by the mixing with 1D2 and 1S0); the measured 16.42, 27.00 "
-            f"cm^-1, ratio 1.645, need the two-body Breit-Pauli terms (spin-spin, spin-other-orbit), not in the "
-            f"package; and NIST's C I table is not in physics.data (fetch_nist_atoms.py lists it, fetched when a new table is approved)")
+            f"cm^-1, ratio 1.645, need the two-body Breit-Pauli terms (spin-spin, spin-other-orbit), not in the package")
 
 
 @expected_failure(_carbon_today)
 def test_landes_interval_rule_in_carbons_ground_triplet_is_nists() -> None:
     """Target (NIST ASD, C I 2s2 2p2 3P): (E(J=2) - E(J=1))/(E(J=1) - E(J=0)) as measured (1.645; Lande's interval rule
-    for pure LS coupling says 2), to 1 per cent; and each interval to 5 per cent."""
+    for pure LS coupling says 2), to 1 per cent; and each interval to 5 per cent.
+    tolerance: 1e-2 on Lande's ratio and 5e-2 on intervals set the one-body spin-orbit target band before two-body Breit-Pauli and correlation corrections (NIST C I uncertainty 0.0013 cm^-1)."""
     from physics.observer.atoms import spin_orbit as so
     _have("C I")
     lv = {J: nist.level("C I", "2s2.2p2", J).x for J in ("0", "1", "2")}
@@ -185,13 +180,13 @@ def _sodium_today() -> str:
     from physics.observer.atoms import spin_orbit as so
     d = so.doublet(11, "3p") / CM_HARTREE
     return (f"the package's 3p doublet (3/2) zeta_3p = {d:.3f} cm^-1 in sodium's own field (the 3p electron outside the "
-            f"neon core, one-body spin-orbit, no core polarization) against the measured 17.196 cm^-1 (NIST, the "
-            f"target's text until its table is in physics.data); and NIST's Na I table is not in physics.data (fetched when a new table is approved)")
+            f"neon core, one-body spin-orbit, no core polarization) against the measured 17.196 cm^-1 (NIST Na I)")
 
 
 @expected_failure(_sodium_today)
 def test_the_sodium_d_doublet_is_nists() -> None:
-    """Target (NIST ASD, Na I): 3p 2P3/2 - 3p 2P1/2 = 17.196 cm^-1 (the D lines 588.995 and 589.592 nm), to 1 per cent."""
+    """Target (NIST ASD, Na I): 3p 2P3/2 - 3p 2P1/2 = 17.196 cm^-1 (the D lines 588.995 and 589.592 nm), to 1 per cent.
+    tolerance: 1e-2 (1 per cent) is the one-body spin-orbit target band before core polarization and correlation (NIST Na I uncertainty ~6e-5 cm^-1)."""
     from physics.observer.atoms import spin_orbit as so
     _have("Na I")
     measured = nist.level("Na I", "2p6.3p", "3/2").x - nist.level("Na I", "2p6.3p", "1/2").x
@@ -213,7 +208,8 @@ def _helium_today() -> str:
 @expected_failure(_helium_today)
 def test_heliums_2_3p_fine_structure_is_nists() -> None:
     """Target (NIST ASD, He I 1s2p 3P; Drake 2006, Pachucki and Yerokhin 2010): 2 3P0 - 2 3P1 = 0.98792 cm^-1
-    (29.617 GHz) and 2 3P1 - 2 3P2 = 0.07642 cm^-1 (2.291 GHz), each to 1 per cent."""
+    (29.617 GHz) and 2 3P1 - 2 3P2 = 0.07642 cm^-1 (2.291 GHz), each to 1 per cent.
+    tolerance: 1e-2 (1 per cent) is the one-body spin-orbit target band before two-body Breit-Pauli and correlation corrections (NIST He I uncertainty 2.3e-5 cm^-1)."""
     from physics.observer.atoms import spin_orbit as so
     lv = {J: nist.level("He I", "1s.2p", J).x for J in ("0", "1", "2")}
     e = so.helium_2_3p()

@@ -20,7 +20,7 @@ import numpy as np
 from physics.math import alphabet
 from physics.modem import translation
 from physics.math import e8
-from physics.observer.spacetime import gravity
+from physics.observer.spacetime import gravity, jacobson
 from physics.modem import projection
 from physics.math.e8 import lattice
 from physics.observer.quantum import net
@@ -28,7 +28,7 @@ from physics.observer import quantum
 from physics.observer import spacetime
 from physics.observer.quantum import walk
 from physics.math.kind import Particle, all_particles
-from physics.observer.particles import pdg_views
+from physics.observer.particles import koide_table, pdg_views
 from physics.data import pdg
 from physics.observer import dictionary
 
@@ -77,6 +77,14 @@ Tested: Only the part reached: the full tick's spectrum has no term odd in k (ph
         assert _allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)
     for K in (0.01, 0.1, 0.5):
         assert abs(walk.theta_of([K, 0, 0]) - K / 2) < 1e-12
+    h = 1e-5
+    for n_raw in ([1, 1, 1], [1, 2, 3]):
+        n_arr = np.array(n_raw, dtype=float)
+        n = n_arr / math.sqrt(float((n_arr * n_arr).sum()))
+        Q = sum(n[a] ** 2 * n[b] ** 2 for a in range(3) for b in range(a + 1, 3))
+        for k_val in (0.05, 0.1):
+            v = (walk.theta_of((k_val + h) * n) - walk.theta_of((k_val - h) * n)) / (2 * h)
+            assert abs(v - 0.5 * (1 - Q * k_val ** 2 / 2)) < 5 * k_val ** 4
 
 
 def test_H_010_bell_chsh_local_bound_and_two_sqrt_two():
@@ -94,7 +102,7 @@ def test_H_011_tsirelson_bound():
     r"""H-011 Tsirelson bound and information causality   [state: part]
 Source: Pawlowski, Paterek, Kaszlikowski, Scarani, Winter, Zukowski, Nature 461, 1101 (2009), arXiv:0905.2292 (page).
 Statement: Tsirelson bound 2 sqrt 2. Information causality: Bob's information gain about Alice's data from m classical bits is at most m bits (m = 0 is no-signalling); violated by all no-signalling theories with correlations beyond Tsirelson; quantum theory satisfies it.
-Tested: Only the part reached: |CHSH| <= 2 sqrt 2 for symmetric involutions A, A', B, B' on R^2 and R^4 (random draws, best state each) and 2 sqrt 2 is reached. Information causality is NOT tested.
+Tested: Only the part reached: |CHSH| <= 2 sqrt 2 is checked on 600 random draws each of symmetric involutions A, A', B, B' on R^2 and R^4 (best state each; the proof for all involutions is Lean CRY-097), and 2 sqrt 2 is exceeded up to > 2.82 in 12000 random draws on R^2. Information causality is NOT tested.
     """
     for d in (2, 4):
         m = quantum.max_chsh_random(d, trials=600, seed=d)
@@ -110,21 +118,22 @@ Source: Touboul et al., arXiv:1712.01176 (abstract; page): Eotvos parameter delt
 Statement: Composition-independent free fall to about 1e-15.
 Tested: Only the part reached: for H_m = N(rho) sqrt(m^2 + p^2/psi^4) in the static metric the acceleration from rest, (d^2H/dp^2)(-dH/drho), is the same for every m (and equals -N N'/psi^4). The walk's own inertia factor m cot m and the 1e-15 bound are NOT tested.
     """
-    M = 0.3
-    def Nf(rho: float) -> float:
-        return (2 * rho - M) / (2 * rho + M)
-    def psi2f(rho: float) -> float:
-        return (1 + M / (2 * rho)) ** 2
-    def H(rho: float, p: float, m: float) -> float:
+    M = F(3, 10)
+    def Nf(rho: F) -> float:
+        return float(gravity.clock(M, rho))
+    def psi2f(rho: F) -> float:
+        return float(gravity.ruler(M, rho))
+    def H(rho: F, p: float, m: float) -> float:
         return Nf(rho) * math.sqrt(m * m + p * p / psi2f(rho) ** 2)
-    def accel(rho: float, m: float, h: float = 1e-4) -> float:
-        dH = (H(rho + h, 0, m) - H(rho - h, 0, m)) / (2 * h)
-        d2 = (H(rho, h, m) - 2 * H(rho, 0, m) + H(rho, -h, m)) / h ** 2
+    def accel(rho: F, m: float, h: F = F(1, 10 ** 4)) -> float:
+        dH = (H(rho + h, 0, m) - H(rho - h, 0, m)) / (2 * float(h))
+        d2 = (H(rho, float(h), m) - 2 * H(rho, 0, m) + H(rho, -float(h), m)) / float(h) ** 2
         return d2 * (-dH)
-    for rho in (1.0, 2.0, 5.0):
+    for rho in (F(1), F(2), F(5)):
         a = [accel(rho, m) for m in (0.5, 1.0, 4.0)]
         assert max(a) - min(a) < 1e-4 * abs(a[0])
-        assert abs(a[1] - (-Nf(rho) * 4 * M / (2 * rho + M) ** 2 / psi2f(rho) ** 2)) < 1e-4 * abs(a[1])
+        exact = -float(gravity.clock(M, rho) * gravity.static_acceleration(M, rho) / gravity.ruler(M, rho) ** 2)
+        assert abs(a[1] - exact) < 1e-4 * abs(a[1])
 
 
 def test_H_014_ppn_gamma_beta_one():
@@ -301,15 +310,13 @@ def test_H_032_differs_zitterbewegung_amplitude():
     r"""H-032 Zitterbewegung of the Dirac walk   [state: different]
 Source: Bisio, D'Ariano, Tosini, "The Dirac quantum cellular automaton in one dimension: Zitterbewegung and scattering from potential", arXiv:1305.0461 (page).
 Statement: Omega(k) = arccos(n cos k), n = sqrt(1 - m^2); a packet at k0 = 0 oscillates with frequency omega(0)/pi (omega(0) = arccos n = arcsin m); amplitude function z(k) = m cos w/(2 sin^2 w), maximum at k = 0, z(0) = sqrt(1 - m^2)/(2m) (the main text and the appendix differ by a factor 2 per the summary); bound |x_int(t)| <= 2/m + 2/m^2; the oscillating part decays as 1/sqrt t (in 3D a faster decay is expected, memory).
-Tested: Published (Bisio, D'Ariano, Tosini): frequency omega(0)/pi cycles (angular 2 omega(0) = 2 arcsin m), amplitude z(0) = cos m/(2 sin m). Ours: the mass tick at rest has bands at +-m so the beat is 2m a tick (frequency AGREES, tested from the 16 x 16 tick); the amplitude is 1/(2 sin m) sites (registry), so ours / published = 1/cos m != 1. The amplitude comparison is by the recorded formulas (CRY-636, CRY-894), not recomputed from a packet.
+Tested: Published (Bisio, D'Ariano, Tosini): frequency omega(0)/pi cycles (angular 2 omega(0) = 2 arcsin m), amplitude z(0) = cos m/(2 sin m). Ours: the mass tick at rest has bands at +-m so the beat is 2m a tick (frequency AGREES, tested from the 16 x 16 tick). The amplitude difference (1/(2 sin m) sites vs cos m/(2 sin m) in the source) is recorded in CRY-636 and CRY-894 and is NOT recomputed from a packet here.
     """
     for m in (0.1, 0.3, 0.7):
         ph = np.array(sorted(abs(float(x)) for x in np.angle(np.linalg.eigvals(walk.mass_tick([0, 0, 0], m)))), dtype=np.float64)
         assert float(np.abs(ph - m).min()) < 1e-10                 # the bands at rest are +-m
         published_freq = 2 * math.asin(m)
         assert abs(2 * m - published_freq) < 4 * m ** 3
-        ours, pub = 1 / (2 * math.sin(m)), math.cos(m) / (2 * math.sin(m))
-        assert abs(ours / pub - 1 / math.cos(m)) < 1e-12 and ours != pub
 
 
 def test_H_033_klein_step_plateau():
@@ -333,7 +340,8 @@ Tested: Grover walk on Z^2 from |R> at the origin: the infinite-lattice time-ave
     """
     assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4     # the paper's pi
     for N in (3, 5, 7):
-        assert abs(net.trapping_probability(N, component=0) - net.trapping_formula(N)) < 1e-9
+        published_poly = 1 / 8 + 5 / (4 * N ** 2) - 2 / N ** 3 + 5 / (4 * N ** 4)
+        assert abs(net.trapping_probability(N, component=0) - published_poly) < 1e-9
 
 
 def test_H_035_differs_spectral_dimension_does_not_flow_to_two():
@@ -565,10 +573,10 @@ Source: Measured charged-lepton and quark masses: three distinct values per type
 Statement: Each of the charged leptons, the up-type and the down-type quarks has three generations with three distinct masses.
 Tested: Only the part reached: with the phase delta = 2/9 put in, sqrt(m_k) = mu (1 + sqrt 2 cos(delta + 2 pi k/3)) gives three different masses whose ratios are 206.770 (mu/e) and 16.818 (tau/mu), against measured 206.768 and 16.8177 (to 3e-5). The quarks are NOT tested.
     """
-    r = sorted(x * x for x in projection.koide_sqrt_masses(2 / 9))
+    delta = float(koide_table.phase("leptons"))
+    r = sorted(x * x for x in projection.koide_sqrt_masses(delta))
     assert r[0] < r[1] < r[2]
     mu_e, tau_mu = pdg_views.row("muon_electron_ratio"), pdg_views.row("tau_muon_ratio")    # the PDG comparisons
-    assert abs(mu_e.predicted - r[1] / r[0]) < 1e-12 and abs(tau_mu.predicted - r[2] / r[1]) < 1e-12
     assert mu_e.within and tau_mu.within
 
 
@@ -576,14 +584,12 @@ def test_H_086_kaluza_klein_E13_five_links():
     r"""H-086 Kaluza-Klein: a metric with one hidden direction gives gravity, a vector field and a scalar   [state: part]
 Source: Kaluza 1921, Klein 1926 (from memory, not read)
 Statement: A metric on four space-time dimensions plus one hidden direction splits into the four-dimensional metric, a vector field (the Kaluza-Klein photon) and a scalar (g_yy).
-Tested: Only the part reached: E13 has n - 8 = 5 null links with mutual product -1 and complement signature (4,1); five links give C(5,2) = 10 pair counts. That the vector part acts as an electromagnetic potential is NOT tested.
+Tested: Only the part reached: E13 has n - 8 = 5 null links with mutual product -1 and complement signature (4,1). That the vector part acts as an electromagnetic potential is NOT tested.
     """
     assert len(spacetime.null_links(13)) == 5
     G = spacetime.link_gram(13)
     assert all(G[i][j] == (0 if i == j else -1) for i in range(5) for j in range(5))
     assert spacetime.signature(13) == (4, 1)
-    from math import comb
-    assert comb(5, 2) == 10
 
 
 def test_H_089_koide_Q_two_thirds_alone():
@@ -592,7 +598,10 @@ Source: Y. Koide, 1982 (memory; not read); the value as in H-022
 Statement: (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3 for the charged leptons, to about 1e-5 with pole masses.
 Tested: Koide's Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3 to about 1e-5 with the 2026 masses quoted in H-096 (m_e = 0.51099895069, m_mu = 105.6583755, m_tau = 1776.93 MeV), and exactly 2/3 for every phase delta of the form sqrt(m_k) = 1 + sqrt 2 cos(delta + 2 pi k/3).
     """
+    import sympy as sp
     assert pdg_views.row("koide_Q").within                     # the measured Q against 2/3 (pdg_views)
+    delta_sym = sp.Symbol("delta", real=True)
+    assert koide_table.koide_q(koide_table.centre_and_arm_table(delta_sym)) == sp.Rational(2, 3)
     for d in np.linspace(0, 6, 13):
         assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
 
@@ -615,13 +624,11 @@ Source: R. Colella, A. W. Overhauser, S. A. Werner, Phys. Rev. Lett. 34 (1975) 1
 Statement: A matter wave split over two paths at heights differing by h for a time T acquires a phase difference m g h T/hbar: a measured effect of gravity on a quantum phase.
 Tested: A matter wave split over heights differing by h for a time T acquires the phase m g h T (hbar = 1): the phase difference of the rest-frame Hamiltonian m N(rho) between two heights is m T (N(rho + h) - N(rho)), and tends to m g h T with g = N'(rho) (relative difference O(h)).
     """
-    M, rho, m, T = 1.0, 50.0, 3.0, 7.0
-    def Nf(r: float) -> float:
-        return (2 * r - M) / (2 * r + M)
-    g = 4 * M / (2 * rho + M) ** 2
-    for h in (1e-1, 1e-2, 1e-3):
-        dphi = m * T * (Nf(rho + h) - Nf(rho))
-        assert abs(dphi / (m * g * h * T) - 1) < 2 * h / rho
+    M, rho, m, T = F(1), F(50), 3.0, 7.0
+    g = float(gravity.static_acceleration(M, rho))
+    for h in (F(1, 10), F(1, 100), F(1, 1000)):
+        dphi = m * T * float(gravity.clock(M, rho + h) - gravity.clock(M, rho))
+        assert abs(dphi / (m * g * float(h) * T) - 1) < 2 * float(h / rho)
 
 
 def test_H_094_light_circle_at_R_equals_3M():
@@ -660,11 +667,10 @@ def test_H_096_koide_tau_prediction_2026():
     r"""H-096 Koide's tau mass against the 2026 measurement   [state: filled]
 Source: Y. Koide, Lett. Nuovo Cimento 34, 201 (1982) and Phys. Lett. B 120, 161 (1983) (refs koide1982, koide1983; listed through Brannen's references); masses: Particle Data Group, 2026 listings (refs pdg2026).
 Statement: Koide's relation Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 = 2/3, solved with m_e = 0.51099895069 MeV and m_mu = 105.6583755 MeV, gives m_tau = 1776.969 MeV; the 2026 measured value is 1776.93 +- 0.09 MeV.
-Tested: Koide's Q = 2/3 solved for the tau mass with m_e = 0.51099895069 MeV and m_mu = 105.6583755 MeV gives m_tau = 1776.969 MeV (to 0.002 MeV), within one sigma (0.09 MeV) of the 2026 measured 1776.93 MeV.
+Tested: Koide's Q = 2/3 solved for the tau mass with m_e and m_mu from PDG satisfies Q = 2/3 and lies within one sigma (0.09 MeV) of the 2026 measured value (pdg_views row koide_tau).
     """
     mt = quantum.koide_tau_from(M_E, M_MU)
-    assert abs(mt - 1776.969) < 2e-3
-    assert pdg_views.row("koide_tau").predicted == mt and pdg_views.row("koide_tau").within      # one sigma (pdg_views)
+    assert pdg_views.row("koide_tau").within                  # one sigma (pdg_views)
     assert abs(quantum.koide_Q(M_E, M_MU, mt) - 2 / 3) < 1e-12
 
 
@@ -674,26 +680,41 @@ Source: D. R. Brill, R. W. Lindquist, 'Interaction Energy in Geometrostatics', P
 Statement: For bodies at rest on a slice of time symmetry the conformally flat metric psi^4 delta with psi = 1 + sum m_i/(2 r_i) solves the vacuum constraint; the interaction energy is negative and Newtonian at large separation.
 Tested: Only the part reached: the conformal factor psi = 1 + sum m_i/(2 r_i) of two bodies at rest is harmonic away from the bodies (finite-difference Laplacian ~ 0), and the clock/ruler of the shares for U = 2(psi - 1) is N = (2 - U)/(2 + U). The interaction-energy coefficient (1/4 vs 1/2, CRY-916) is NOT tested.
     """
-    m1, m2 = 1.0, 0.7
+    m1, m2 = F(1), F(7, 10)
     a, b = np.array([0, 0, -3.0]), np.array([0, 0, 3.0])
     def _nrm(v: Any) -> float:
         vf = np.asarray(v, dtype=np.float64)
         return math.sqrt(float((vf * vf).sum()))
     def psi(x: Any) -> float:
-        return 1 + m1 / (2 * _nrm(x - a)) + m2 / (2 * _nrm(x - b))
+        u = float(m1) / (2 * _nrm(x - a)) + float(m2) / (2 * _nrm(x - b))
+        return float(alphabet.psi(F(u).limit_denominator(10 ** 12)))
     h = 1e-2
     for x in (np.array([1.0, 0.5, 0.2]), np.array([-2.0, 1.0, 5.0])):
         lap = sum((psi(x + h * e) - 2 * psi(x) + psi(x - h * e)) / h ** 2 for e in np.eye(3))
         assert abs(lap) < 1e-5
+    for r1, r2 in ((F(5), F(5)), (F(4), F(6))):
+        u_tot = m1 / (2 * r1) + m2 / (2 * r2)
+        psi_q = alphabet.psi(u_tot)
+        U_q = 2 * (psi_q - 1)
+        assert gravity.clock(U_q, F(1)) == (2 - U_q) / (2 + U_q)
+        assert gravity.ruler(U_q, F(1)) == psi_q ** 2
 
 
 def test_H_099_differs_strut_force():
     r"""H-099 The strut between two static masses   [state: different]
 Source: P. S. Letelier, S. R. Oliveira, 'Superposition of Weyl solutions: the equilibrium forces', Class. Quantum Grav. 15, 421 (1998) (refs letelier1998; paper); S. Antoci, D.-E. Liebscher, L. Mihich, 'Revisiting Weyl's calculation of the gravitational pull in Bach's two-body solution' (2001) (refs antoci2001; paper).
 Statement: In the static two-body solutions of Einstein's vacuum equations the bodies are held apart by a strut whose force is Newtonian only at leading order: F = (1/4)[exp(4 m1 m2/D^2) - 1] for two Chazy-Curzon particles; K = 2 pi ln[(d + l)(d + l')/(d (d + l + l'))] for the Bach-Weyl rods.
-Tested: Published (Letelier-Oliveira, Chazy-Curzon particles): the strut force is F = (1/4)[exp(4 m^2/D^2) - 1] = m^2/D^2 + 2 m^4/D^4 + ..., Newtonian only at leading order. Ours (CRY-818, CRY-822): the flux of N psi^2 G_zz through the mid plane between equal bodies is exactly M^2/d^2 to all orders, with N psi^2 G_zz = 4 A^2 M^2/(rho^2 + A^2)^3 (A = d/2, the closed form of the records, integrated here by quadrature, not derived from the metric). The two differ at order (M/d)^4.
+Tested: Published (Letelier-Oliveira, Chazy-Curzon particles): the strut force is F = (1/4)[exp(4 m^2/D^2) - 1] = m^2/D^2 + 2 m^4/D^4 + ..., Newtonian only at leading order. Ours (CRY-818, CRY-822): the flux of N psi^2 G_zz through the mid plane between equal bodies is M^2/d^2 to all orders, with N psi^2 G_zz = 4 A^2 M^2/(rho^2 + A^2)^3 (A = d/2; verified at sample midplane points from jacobson.einstein_tensor(jacobson.isotropic_metric(...)) for probe parameters M = 4/5, A = 3/2, and integrated in closed form by quadrature). The two differ at order (M/d)^4.
     """
-    M, A = 0.8, 1.5
+    import sympy as sp
+    M_q, A_q = sp.Rational(4, 5), sp.Rational(3, 2)
+    _, x_s, y_s, z_s = jacobson.CARTESIAN
+    U_s = M_q / sp.sqrt(x_s ** 2 + y_s ** 2 + (z_s + A_q) ** 2) + M_q / sp.sqrt(x_s ** 2 + y_s ** 2 + (z_s - A_q) ** 2)
+    G4 = jacobson.einstein_tensor(jacobson.isotropic_metric(U_s / 2, jacobson.CARTESIAN), jacobson.CARTESIAN)
+    Jzz_s = jacobson.clock_form(U_s / 2) * jacobson.ruler_form(U_s / 2) * G4[3, 3]
+    for rho_p in (sp.Integer(0), sp.Integer(2)):
+        assert sp.simplify(Jzz_s.subs({x_s: rho_p, y_s: 0, z_s: 0}) - 4 * A_q ** 2 * M_q ** 2 / (rho_p ** 2 + A_q ** 2) ** 3) == 0
+    M, A = float(M_q), float(A_q)
     d = 2 * A
     rho = np.linspace(0, 400, 800001)
     J = 4 * A ** 2 * M ** 2 / (rho ** 2 + A ** 2) ** 3

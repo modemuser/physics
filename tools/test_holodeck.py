@@ -14,9 +14,14 @@ Checks:
   (h) No physics in holodeck.js: Math.cos/Math.sin/Math.sqrt may only draw (rotate a view or draw a circle), each
       listed with its reason in a comment and checked against the allowlist.
   (i) Every formula is typeset (MathJax head present; no raw sum, sqrt, ^, \\ outside math, and clean rendered HTML).
+
+NOTE (Outcome 4 UNDECIDED): tools/test_holodeck.py asserts the holodeck is built and in SITE_SECTIONS['tools'],
+which contradicts tools/test_visuals.py::test_the_holodeck_is_parked and tools/test_site_data.py::check_tools_section
+("holodeck parked vs unparked"). Keep this file intact until the parking decision is resolved.
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import os
@@ -97,11 +102,15 @@ def _load_json(site_dir: str, rel: str) -> dict:
         return json.load(f)
 
 
-def test_a_package_recomputation(site_dir: str) -> None:
+@functools.lru_cache(maxsize=1)
+def _all_data() -> tuple[dict, dict]:
     import holodeck.build as hb  # noqa: E402
+    return hb.compute_all_data()
 
-    # 1. Every written data file must match a fresh call to holodeck.build
-    fresh_sheet, fresh_views = hb.compute_all_data()
+
+def test_a_package_recomputation(site_dir: str) -> None:
+    # 1. Every written data file must match a fresh call to holodeck.build (cached via _all_data)
+    fresh_sheet, fresh_views = _all_data()
     disk_sheet = _load_json(site_dir, "sheet.json")
     assert disk_sheet == fresh_sheet, "sheet.json differs from fresh holodeck.build recomputation"
     for row, col, fname in FIVE_VIEWS:
@@ -337,10 +346,9 @@ def test_e_screenshot_tool_helpers() -> None:
 
 
 def test_f_all_picture_data_recomputation(site_dir: str) -> None:
-    import holodeck.build as hb  # noqa: E402
-
-    _, fresh_views = hb.compute_all_data()
-    for row, col, fname in ALL_PRIMARY_VIEWS:
+    # FIVE_VIEWS are already compared against _all_data() in test_a_package_recomputation
+    _, fresh_views = _all_data()
+    for row, col, fname in ALL_PRIMARY_VIEWS[len(FIVE_VIEWS):]:
         addr = f"{row}/{col}"
         assert addr in fresh_views, f"missing {addr} in compute_all_data()"
         disk = _load_json(site_dir, fname)

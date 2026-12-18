@@ -12,7 +12,8 @@ alternatives). Beside it: the settings that moved nothing, the near misses (a ta
 tests) and the free hits, if any; from the read graph, each setting's reach; from the covering array, the pairs of
 settings that rescue each other (the owner, 18 Dec: "a strong lead, aren't they? Maybe we should sort them like
 that"), sorted by how many rescues, and the other interactions; from the corrected table, the mutation score by side.
-Every word the page shows comes from paper/site-words.tex (keys dep.*).
+A setting's name links to its row of the ledger page (ledger.html#<name>), and its row here carries the anchor
+row_id(name), which the ledger page links to. Every word the page shows comes from paper/site-words.tex (keys dep.*).
 
     python3 tools/build_dependence_page.py [--site site] [--data sims/runNNNN/ledger_fuzz_incremental.json]
 """
@@ -346,6 +347,17 @@ def _e(s: object) -> str:
     return html.escape(str(s), quote=True)
 
 
+def row_id(setting: str) -> str:
+    """The anchor of a setting's row on this page (the heatmap's row, or its row among the settings that moved
+    nothing): the ledger page links to it."""
+    return "set-" + setting
+
+
+def _ledger(setting: str) -> str:
+    """A setting's name, in the tables, as a link to its row of the ledger page."""
+    return f"<a href='ledger.html#{_e(setting)}'><code class='nm'>{_e(setting)}</code></a>"
+
+
 def _bin(n: int) -> int:
     return max(i + 1 for i, floor in enumerate(BINS) if n >= floor) if n else 0
 
@@ -396,10 +408,10 @@ def heatmap(a: dict) -> tuple[str, int]:
         y = head_h + j * rh
         s = r["setting"]
         alts = _alts(r["tried"])
-        out.append(f"<g class='row' data-setting='{_e(s)}'>")
+        out.append(f"<g class='row' data-setting='{_e(s)}' id='{_e(row_id(s))}'>")
         out.append(f"<g><title>{_e(sw('dep.row_title', setting=s, kind=r['kind'], default=r['default'], n=r['total'], alts=alts))}</title>"
                    f"<rect class='rowhit' x='0' y='{y + 1}' width='{lab_w + 14}' height='{rh - gap}'/>"
-                   f"<text class='rowlab' x='{lab_w}' y='{y + rh / 2 + 4:.1f}' text-anchor='end'>{_e(s)}</text>"
+                   f"<a href='ledger.html#{_e(s)}'><text class='rowlab' x='{lab_w}' y='{y + rh / 2 + 4:.1f}' text-anchor='end'>{_e(s)}</text></a>"
                    f"{_kind_mark(r['kind'], mark_x, y + rh / 2)}</g>")
         for p in ps:
             n = r["cells"][p]
@@ -450,7 +462,7 @@ def table_alt(a: dict) -> str:
             + "".join(f"<th class='num'>{_e(p)}</th>" for p in ps)
             + f"<th class='num'>{sw_html('dep.col_all')}</th><th class='num'>{sw_html('dep.col_reached')}</th>"
             + (f"<th class='num'>{sw_html('dep.col_read')}</th>" if a.get("read") else "") + "</tr>")
-    body = "".join(f"<tr><td><code class='nm'>{_e(r['setting'])}</code></td><td>{_e(r['kind'])}</td>"
+    body = "".join(f"<tr><td>{_ledger(r['setting'])}</td><td>{_e(r['kind'])}</td>"
                    + "".join(f"<td class='num'>{r['cells'][p] or ''}</td>" for p in ps)
                    + f"<td class='num'>{r['total']}</td><td class='num'>{r['reached'] or ''}</td>"
                    + (f"<td class='num'>{a['read'].get(r['setting'], 0)}</td>" if a.get("read") else "") + "</tr>"
@@ -465,7 +477,7 @@ def quiet_table(a: dict) -> str:
             f"<th>{sw_html('dep.th_default')}</th><th class='num'>{sw_html('dep.th_moved')}</th>"
             f"<th>{sw_html('dep.th_class')}</th></tr>")
     why = a.get("why", {})
-    body = "".join(f"<tr class='quiet' data-setting='{_e(r['setting'])}'><td><code class='nm'>{_e(r['setting'])}</code></td>"
+    body = "".join(f"<tr class='quiet' data-setting='{_e(r['setting'])}' id='{_e(row_id(r['setting']))}'><td>{_ledger(r['setting'])}</td>"
                    f"<td>{_e(r['kind'])}</td><td><code>{_e(r['default'])}</code></td>"
                    f"<td class='num'>{r['moved'] if r['moved'] else sw_html('dep.slack')}</td>"
                    f"<td>{sw_html(CLASS_WORDS[why[r['setting']]]) if why.get(r['setting']) in CLASS_WORDS else ''}</td></tr>" for r in a["quiet"])

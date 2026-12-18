@@ -525,6 +525,15 @@ def link_method_checks(html_text: str) -> str:
         return html_text
     head, body, tail = html_text[:a], html_text[a:end], html_text[end:]
     body = _replace_outside_links(body, METHOD_CHECK_LINKS)
+    # section 2 speaks of the ledger: its first "the ledger" in the text links the page that lists it (ledger.html)
+    r2, r3 = body.find('id="rule-2"'), body.find('id="rule-3"')
+    if 0 <= r2 < r3:
+        parts = re.split(r'(<a\b[^>]*>.*?</a>|<h[1-6]\b[^>]*>.*?</h[1-6]>|<[^>]+>)', body[r2:r3], flags=re.S)
+        for i in range(0, len(parts), 2):
+            if 'the ledger' in parts[i]:
+                parts[i] = parts[i].replace('the ledger', 'the <a href="ledger.html">ledger</a>', 1)
+                break
+        body = body[:r2] + ''.join(parts) + body[r3:]
     return head + body + tail
 
 

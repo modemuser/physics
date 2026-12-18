@@ -1198,6 +1198,17 @@ ul.rp-alts code.alt { white-space: normal; overflow-wrap: anywhere; color: var(-
 details.dep-other summary { cursor: pointer; font: 14px/1.4 var(--font-ui); color: var(--link); margin: 0.4rem 0; }
 ul.dep-untested { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 .dep-red { font: 13px/1.4 var(--font-ui); color: var(--muted); }
+/* Ledger page: every setting of physics.config, a table a kind (tools/build_ledger_page.py) */
+.led-kind-sec h2::first-letter { text-transform: uppercase; }
+table.led-t td.led-name { white-space: nowrap; }
+table.led-t td.led-what { min-width: 17rem; }
+table.led-t td.led-val, table.led-t td.led-alts { min-width: 9.5rem; max-width: 20rem; }
+table.led-t td.led-dep { white-space: nowrap; }
+table.led-t tr:target { background: var(--surface-hover); }
+table.led-counts, table.led-prices { max-width: 44rem; }
+.led-note { display: block; margin-top: 0.25rem; font-size: 13px; line-height: 1.45; color: var(--muted); }
+details.led-long summary { cursor: pointer; }
+details.led-long[open] summary { color: var(--muted); }
 table.dep-score { max-width: 40rem; }
 @media (max-width: 520px) { ul.rp-alts { margin-left: 0.4rem; } }
 
@@ -2038,6 +2049,7 @@ SITE_SECTIONS = (
     )),
     ("method", sw("nav.method"), "method.html", (
         ("method", sw("nav.method"), "method.html"),
+        ("ledger", sw("nav.ledger"), "ledger.html"),               # the list the method's section 2 speaks of (18 Dec)
         ("proofs", sw("nav.proofs"), "proofs.html"),
         ("progress", sw("nav.progress"), "progress.html"),
     )),
@@ -2069,7 +2081,7 @@ _SECTION_RULES = (
     ("index.html", "home"),
     ("note.html", "read"), ("letter.html", "read"), ("article.html", "read"), ("article-illustrated.html", "read"),
     ("book.html", "read"), ("questions.html", "read"), ("answers.html", "read"),
-    ("method.html", "method"), ("how-it-was-made.html", "about"),
+    ("method.html", "method"), ("ledger.html", "method"), ("how-it-was-made.html", "about"),
     ("progress.html", "method"), ("proofs.html", "method"), ("proofs-old.html", "method"),
     ("one-map.html", "method"), ("crystal.html", "method"), ("crystal-old.html", "method"),
     ("feynman.html", "tools"), ("dependence.html", "tools"),

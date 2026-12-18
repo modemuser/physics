@@ -137,6 +137,7 @@ def test_target_the_package_gives_the_actinides_above_the_rotor_their_r42() -> N
     is the measured, above the rigid rotor's 10/3, to one per cent."""
     from physics.observer.nuclei import deformation as D
     rows = D.table("c")
+    # tolerance: 0.01 (1%), matching R.EDGE_TOL and Pu-244's ~1% IAEA level uncertainty (E(2+) = 44.2 +- 0.4 keV)
     assert all(abs(rows[k].r_pred / rows[k].r_meas - 1) < 0.01 for k in ABOVE_THE_ROTOR)
 
 

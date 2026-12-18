@@ -1,13 +1,15 @@
 """A deformation from the package's own pieces and the first 2+ energy of every even-even nuclide (observer.nuclei.deformation,
-run 2577). Experiments: each test asserts what holds or, named 'owed', what the package lacks today; a measured target
-not reached is an expected failure (tests/targets.py). The bands round the measured comparisons were written after the
-run saw them, so that a change shows.
+run 2577). Experiments: each test asserts what holds; a measured target not reached is an expected failure
+(tests/targets.py). The bands round the measured comparisons were written after the run saw them, so that a change
+shows.
 
 Run:  cd src/python && PYTHONPATH=. python -m physics.tests.observer.nuclei.test_deformation
 """
 from __future__ import annotations
 
+import csv
 import math
+import os
 import statistics
 import sys
 from fractions import Fraction
@@ -219,30 +221,90 @@ def test_c_gives_zirconium_96_and_98_their_two_plus() -> None:
     assert _within([(40, 56), (40, 58)]) == []
 
 
-def test_owed_r42_at_the_closures_is_below_the_vibrator() -> None:
-    """Owed. The interpolation puts every nuclide with a kind at a closure at the vibrator's 2; measured there the
-    median is 1.68 (run 2572): the closures' R42 below 2 (Pb-208 1.06, Ca-40 1.35) is a seniority-like spectrum no
-    candidate here has."""
+def _closures_r42_today() -> str:
     rows = D.table("c")
-    at = [v.r_meas for k, v in rows.items() if D.impurity(*k) == 0 and v.r_meas is not None]
-    assert all(v.r_pred == 2 for k, v in rows.items() if D.impurity(*k) == 0)
-    assert sorted(at)[len(at) // 2] < 1.75
+    at = [v for k, v in rows.items() if D.impurity(*k) == 0 and v.r_meas is not None]
+    med = statistics.median(v.r_meas for v in at if v.r_meas is not None)
+    rms = math.sqrt(sum((v.r_pred - v.r_meas) ** 2 for v in at if v.r_meas is not None) / len(at))
+    return (f"interpolation puts every nuclide with a kind at a closure at the vibrator's 2; over {len(at)} closures "
+            f"the measured median is {med:.2f} (Pb-208 {rows[(82, 126)].r_meas:.2f}, Ca-40 {rows[(20, 20)].r_meas:.2f}), "
+            f"R42 rms {rms:.3f} (run 2577)")
 
 
-def test_owed_the_light_piles_are_too_coarse_to_deform() -> None:
-    """Owed. Mg-24 (R42 3.01, a rotor) re-packs into a pile with no quadrupole beyond the compact one: four valence
-    pixels in a shell of six, the axis-first choice is the compact pile's own. The raster's light piles do not carry
-    the deformation (CRY-2024 found the same for the most-touching piles)."""
-    sh = D.shape(12, 12)
-    assert sh["valence"] == 4 and sh["shell"] == 6 and sh["D"] == 0
+@expected_failure(_closures_r42_today)
+def test_c_gives_the_closures_their_r42() -> None:
+    """Target (IAEA levels, data.iaea): at every nuclide with a kind at a closure (X = 0), candidate (c)'s
+    E(4+)/E(2+) is the measured ratio within ten per cent (reaching the seniority-like values below 2)."""
+    rows = D.table("c")
+    at = [k for k, v in rows.items() if D.impurity(*k) == 0 and v.r_meas is not None]
+    assert all(abs(rows[k].r_pred / rows[k].r_meas - 1) < 0.1 for k in at if rows[k].r_meas is not None)
 
 
-def test_owed_no_b_e2_or_quadrupole_reader() -> None:
-    """Owed. The IAEA files hold B(E2) (iaea_gammas.csv, column b_e2, Weisskopf units) and spectroscopic quadrupole
-    moments (iaea_levels.csv, column electric_quadrupole), but data.iaea has no reader for either, so the
-    deformation's beta is not compared with them in the package (sims/run2577/lab_notes.md has the comparison done
-    outside it, as a guide)."""
-    assert not any(hasattr(iaea, n) for n in ("b_e2", "transitions", "gammas", "quadrupole"))
+def _light_rotors() -> list[tuple[int, int]]:
+    return [(Z, N) for (Z, N), r in sorted(R.r42_table().items())
+            if Z + N < 40 and D.impurity(Z, N) > 0 and R.nearest_law(r) == "rotor"]
+
+
+def _light_rotors_today() -> str:
+    rotors = _light_rotors()
+    round_ones = [k for k in rotors if D.shape(*k)["D"] == 0]
+    sh_mg = D.shape(12, 12)
+    return (f"{len(round_ones)} of {len(rotors)} light open-shell rotors (including Mg-24, measured R42 "
+            f"{R.r42(12, 12):.2f}: valence {sh_mg['valence']} in a shell of {sh_mg['shell']}) re-pack into a pile "
+            f"with D = 0 and beta = 0 (run 2577)")
+
+
+@expected_failure(_light_rotors_today)
+def test_the_repacked_pile_deforms_for_light_rotors() -> None:
+    """Target (IAEA levels, data.iaea): every light open-shell nuclide (A < 40, X > 0) whose measured E(4+)/E(2+) is
+    nearest the rotor (including Mg-24 at R42 = 3.01) has a prolate re-packed pile (D > 0, beta > 0)."""
+    assert all(D.shape(Z, N)["D"] > 0 and D.shape(Z, N)["beta"] > 0 for Z, N in _light_rotors())
+
+
+def _measured_be2_betas() -> dict[tuple[int, int], float]:
+    """{(Z, N): beta from measured B(E2; 2+_1 -> 0+_1)} via iaea_gammas.csv (data.iaea has no b_e2 reader yet)."""
+    rows = D.table("c")
+    out: dict[tuple[int, int], float] = {}
+    with open(os.path.join(iaea.DATA, "iaea_gammas.csv"), encoding="utf-8") as f_in:
+        for r in csv.DictReader(f_in):
+            if not r["b_e2"].strip():
+                continue
+            try:
+                Z, N = int(r["z"]), int(r["n"])
+                e_i, e_f = float(r["start_level_energy"]), float(r["end_level_energy"])
+                b_wu = float(r["b_e2"])
+            except ValueError:
+                continue
+            if (Z, N) not in rows or b_wu <= 0 or e_f != 0:
+                continue
+            if abs(e_i / 1000.0 - rows[(Z, N)].e_meas) < 0.005:
+                A = Z + N
+                b_up = 5.0 * b_wu * 0.0594 * (A ** (4.0 / 3.0))
+                r0 = 1.2 * (A ** (1.0 / 3.0))
+                out.setdefault((Z, N), 4.0 * math.pi / (3.0 * Z * r0 * r0) * math.sqrt(b_up))
+    return out
+
+
+def _beta_vs_be2_today() -> str:
+    be2 = _measured_be2_betas()
+    ra = [D.shape(Z, N)["beta"] / bm for (Z, N), bm in be2.items()]
+    rb = [D.lifted(Z, N) * D.shape(Z, N, half=True)["beta"] / bm for (Z, N), bm in be2.items()]
+    ha = sum(1 / FACTORS[0] <= x <= FACTORS[0] for x in ra)
+    hb = sum(1 / FACTORS[0] <= x <= FACTORS[0] for x in rb)
+    return (f"over {len(be2)} even-even nuclides with B(E2; 2+_1 -> 0+_1), re-packed pile (a) has median ratio "
+            f"{statistics.median(ra):.2f} ({ha}/{len(be2)} within {FACTORS[0]}), candidate (b) {statistics.median(rb):.2f} "
+            f"({hb}/{len(be2)}); data.iaea has no b_e2 or quadrupole reader yet (run 2577)")
+
+
+@expected_failure(_beta_vs_be2_today)
+def test_the_deformations_beta_matches_iaeas_b_e2() -> None:
+    """Target (IAEA gammas, iaea_gammas.csv): a deformation candidate's beta agrees with the quadrupole deformation
+    beta inferred from measured B(E2; 2+_1 -> 0+_1) within a factor 1.5 across all measured even-even nuclides."""
+    be2 = _measured_be2_betas()
+    betas_a = {k: D.shape(*k)["beta"] for k in be2}
+    betas_b = {k: D.lifted(*k) * D.shape(*k, half=True)["beta"] for k in be2}
+    assert any(all(1 / FACTORS[0] <= betas[k] / bm <= FACTORS[0] for k, bm in be2.items())
+               for betas in (betas_a, betas_b))
 
 
 def main() -> int:

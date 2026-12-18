@@ -52,10 +52,12 @@ def test_target_H_194_coulomb_static_limit() -> None:
     from physics.observer.light import maxwell  # type: ignore[attr-defined]
     eps0, _, _ = codata.value("vacuum electric permittivity")
     for r in (5.0, 10.0, 20.0, 50.0):
+        # tolerance: 1e-6 allows discrete-lattice / continuum-limit solver residual at finite r
         assert abs(maxwell.coulomb_exponent(distance=r) + 2.0) < 1e-6, r
         for q in (1.0, -2.5):
             want = q / (2.0 * alphabet.turn() * eps0 * r * r)
             pred = maxwell.static_electric_field(charge=q, distance=r)
+            # tolerance: 1e-6 allows discrete-lattice / continuum-limit solver residual at finite r
             assert abs(pred / want - 1.0) < 1e-6, (q, r, pred, want)
 
 
@@ -76,6 +78,7 @@ def test_target_H_195_lorentz_force_law() -> None:
         )
         want = tuple(q * (e_f[i] + v_cross_b[i]) for i in range(3))
         pred = lorentz_force.momentum_rate(charge=q, velocity=v, e_field=e_f, b_field=b_f)
+        # tolerance: 1e-9 allows numerical step / float64 rounding in coupled walker momentum rate
         assert all(abs(pred[i] - want[i]) < 1e-9 for i in range(3)), (q, pred, want)
 
 
@@ -87,6 +90,7 @@ def test_target_H_088_larmor_radiation() -> None:
     for q, a in ((1.0, 1.0), (2.0, 1.0), (1.0, 3.0), (0.5, 2.5), (-1.5, 2.0)):
         want = (2.0 / 3.0) * q * q * a * a
         pred = larmor.radiated_power(charge=q, acceleration=a)
+        # tolerance: 1e-6 allows numerical far-field flux integration / discrete mode-sum rounding
         assert abs(pred - want) < 1e-6 * max(1.0, want), (q, a, pred, want)
 
 
@@ -103,11 +107,13 @@ def test_target_H_196_compton_klein_nishina() -> None:
     assert abs(pred_lam - lam_c) <= 3.0 * unc
     turn = alphabet.turn()
     for theta in (0.0, turn / 12.0, turn / 4.0, turn / 3.0, turn / 2.0):
+        # tolerance: 1e-6 allows numerical scattering/kinematic evaluation error (far above CODATA ~3e-10 relative uncertainty)
         assert abs(compton.wavelength_shift_m(theta=theta) - lam_c * (1.0 - math.cos(theta))) <= 1e-6 * lam_c
         for e_mev in (0.05, 0.511, 2.0):
             ratio = 1.0 / (1.0 + (e_mev / m_e_mev) * (1.0 - math.cos(theta)))
             want_ds = 0.5 * (r_e ** 2) * (ratio ** 2) * (ratio + 1.0 / ratio - math.sin(theta) ** 2)
             pred_ds = compton.differential_cross_section_m2(energy_mev=e_mev, theta=theta)
+            # tolerance: 1e-6 allows numerical QED scattering evaluation error (far above CODATA ~5e-10 relative uncertainty)
             assert abs(pred_ds / want_ds - 1.0) < 1e-6, (e_mev, theta, pred_ds, want_ds)
 
 
@@ -127,6 +133,7 @@ def test_target_H_198_casimir_vacuum_force() -> None:
     pressure between conducting rasters F/A = -pi^2 hbar c / (240 d^4)."""
     from physics.observer.light import casimir  # type: ignore[attr-defined]
     prefactor = -(alphabet.half_turn() ** 2) / (2 * math.factorial(5))
+    # tolerance: 1e-6 allows numerical vacuum mode-sum regularization / cutoff convergence error
     assert abs(casimir.dimensionless_pressure_prefactor() - prefactor) < 1e-6
 
 

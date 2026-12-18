@@ -242,15 +242,17 @@ def test_the_six_higgs_roots_share_one_x_part() -> None:
     assert all(dictionary._form(p, mean) > 0 for p in parts)          # all on one side: no weights >= 0 sum them to zero
 
 
-@expected_failure(lambda: f"the tick's vacuum holds {_lepton_shaped()} lepton-shaped roots (L on a pair with k0) "
-                  "beside the Higgs-shaped: it carries lepton number")
+@expected_failure(lambda: "the tick's vacuum holds " + " and ".join(str(n) for n in _lepton_shaped()) + " lepton-shaped "
+                  "roots (L on a pair with k0; on the pentagon's sides and on its diagonals) beside the Higgs-shaped: "
+                  "it carries lepton number")
 def test_the_tick_vacuum_carries_no_lepton_number() -> None:
     """the Standard Model keeps L (no neutrinoless double beta decay seen, PDG): every root of the vacuum has L = 0"""
-    assert _lepton_shaped() == 0
+    assert set(_lepton_shaped()) == {0}
 
 
-def _lepton_shaped() -> int:
-    return sum(1 for vac in _tick_vacua() for r in vac if dictionary.lepton_number(r) != 0)
+def _lepton_shaped() -> list[int]:
+    """the roots with L != 0 in each of the tick's two vacua"""
+    return [sum(1 for r in vac if dictionary.lepton_number(r) != 0) for vac in _tick_vacua()]
 
 
 @expected_failure(lambda: f"the tick's vacuum is an orbit of {len(_tick_vacua()[0])} roots on {len(_tick_vacua()[0])} "

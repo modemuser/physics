@@ -296,11 +296,19 @@ def test_torsional_modes_of_a_uniform_sphere_are_lambs() -> None:
 
 
 def test_the_end_star_is_a_hard_core_in_an_electron_envelope() -> None:
-    """Facts of the star of end nuclei (run 2713): the electrons alone hold at most the Chandrasekhar mass of
-    mu_e = 386/146 with the lattice; at 1.4 suns the core is at the contact density (the count's hard core)."""
+    """Facts of the star of end nuclei (run 2713): without the hard core, electrons with the Z = 146 bcc lattice hold
+    at most 0.664 suns, below the Chandrasekhar limit M_Ch(mu_e = 386/146) = 0.833 suns (lowered by the lattice and
+    gravity); at 1.4 suns the core sits at the contact density (the count's hard core)."""
+    z, n = S._end()
+    mu_e = (z + n) / z
     s = S.end_star(1.4)
     assert s["core_radius_km"] > 0
-    assert S.end_star_electrons_only()["M_max"] < 1.0
+    assert math.isclose(S.end_star_centre(1.4)["x"], S.contact_x(), rel_tol=1e-12)
+    contact_rho = S.matter(S.contact_x(), z, n, "bcc")["rho_rest"]
+    assert math.isclose(S.end_eos().rho_of(s["P_c"]), contact_rho, rel_tol=1e-12)
+    m_max = S.end_star_electrons_only()["M_max"]
+    m_ch = chandrasekhar_formula(mu_e)
+    assert 0.6 < m_max < m_ch < 1.0, (m_max, m_ch)
 
 
 def test_the_chart_never_chooses_the_end_nucleus_and_drips_at_tens_of_mev() -> None:

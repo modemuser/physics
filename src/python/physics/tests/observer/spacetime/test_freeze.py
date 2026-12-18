@@ -3,9 +3,8 @@ are no ticks left, so nothing moves there; a wave can neither pass through nor b
 
 Targets:
     the wave slows as N -> 0 and freezes: it never crosses the stop        test_wave_never_crosses_the_stop
-    it never returns: no share of its flow comes back out                  test_wave_never_returns
+    it never returns / no echoes (Westerweck et al. 2018; LVK 2021)          test_wave_never_returns
     its front's arrival time grows without bound as it nears the stop      test_front_freezes
-    no echoes, then (Westerweck et al. 2018; LVK 2021)                     test_no_echoes_from_a_frozen_wave
 Question: an infaller's own ticks to the stop                              test_own_ticks_converge
 Nothing passes the stop (run 2710): no function of the package evaluates a clock, count, mode or wave beyond it; where
 the clock N enters, N >= 0; inside the stop every radial function of the spacetime modules refuses, at the stop it
@@ -34,7 +33,7 @@ def test_wave_never_crosses_the_stop() -> None:
 
 
 def test_wave_never_returns() -> None:
-    """No share of the flow comes back past the place it was sent from."""
+    """No share of the flow comes back past the place it was sent from (no echoes from the stop)."""
     r = freeze.send(ticks=4000)
     assert r["returned"] == 0
 
@@ -44,11 +43,6 @@ def test_front_freezes() -> None:
     same added time, ln: the peel rate kappa), so it never arrives."""
     t = [freeze.ticks_to_reach(Fraction(1, 10 ** k)) for k in (2, 3, 4)]
     assert t[0] < t[1] < t[2] and abs((t[2] - t[1]) / (t[1] - t[0]) - 1) < 0.1
-
-
-def test_no_echoes_from_a_frozen_wave() -> None:
-    """A wave that freezes sends nothing back: the share returned from the stop is zero."""
-    assert freeze.send(ticks=4000)["returned"] == 0
 
 
 def test_own_ticks_converge() -> None:

@@ -292,7 +292,7 @@ def test_the_orbit_vacuum_is_one_doublets_neutral_member() -> None:
         assert sorted(bool(u) for u in ups) == [False, True]
         (a, up), = [(a, u) for a, u in zip(w, ups) if u]
         assert not C.raised(up, a)
-    assert {dictionary.reading(r).charge for r in up} == {dictionary.reading(next(iter(phi))).charge + dictionary.reading(a).charge}
+        assert {dictionary.reading(r).charge for r in up} == {dictionary.reading(next(iter(phi))).charge + dictionary.reading(a).charge}
 
 
 # ---------------------------------------------------------------- 5. the ring gauged whole: Goldstones
@@ -314,8 +314,20 @@ def test_every_broken_ring_generator_is_eaten() -> None:
 
 def test_the_ring_gauged_whole_leaves_no_extra_massless_boson() -> None:
     """PDG S056 (no extra massless neutral gauge boson): with SU(5)' gauged whole and the tick's vacuum (the Higgs orbit
-    and the ring's orbit at u/v = YEAR), the massless gauge fields are the eight gluons and the photon"""
+    and the ring's orbit at u/v = YEAR), the massless gauge fields are the eight gluons and the photon."""
     assert _massless_whole() == {9}
+    C = _C()
+    roots, cartan = _ring_gauged()
+    n_dict = dictionary.neutral()
+    gluons = [r for r in roots if dictionary.name(r) == "gluon"]
+    non_gluons = [r for r in roots if dictionary.name(r) != "gluon"]
+    for h in _tick_vacua():
+        for o in C.ring_orbits():
+            vac = C.with_ring(h, YEAR ** 2, o)
+            ub = C.unseen_by(vac, cartan)
+            assert len(ub) == 3 and C.rank_of(ub + [n_dict["photon"], n_dict["neutral gluon 3"], n_dict["neutral gluon 8"]]) == 3
+            assert C.mass_spectrum_of(vac, gluons, ()) == {F(0): 6}
+            assert F(0) not in C.mass_spectrum_of(vac, non_gluons, ())
 
 
 def test_the_rings_orbit_alone_leaves_four_ring_directions_unbroken() -> None:

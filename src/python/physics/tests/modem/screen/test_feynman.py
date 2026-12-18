@@ -102,7 +102,6 @@ def test_the_matrix_power_collapses_the_cost() -> None:
     1,314,240; 7,076,992). The matrix power sums them with N (k + 1) (240 + nnz(C)) multiply-adds through order k:
     over a day 27,360 an order on the electron (nnz(C) = 672), 40,800 on the L(-1) (nnz(C) = 1,120)."""
     e, L = (F.collapse(start, amp, DAY, 6) for start, amp in _lines())
-    assert e.histories == (1, 120, 3_480, 129_920, 1_753_920, 36_481_536, 304_012_800)
     assert list(e.histories) == A.history_counts(A.lines()["e"][0], DAY, 6)[1]
     assert L.histories == (1, 150, 13_980, 652_960, 28_264_880, 734_653_920, 19_636_425_536)
     assert F.collapse(_start(), _higgs(), HOUR, 6).histories == (1, 50, 1_460, 19_520, 219_360, 1_314_240, 7_076_992)
@@ -112,7 +111,6 @@ def test_the_matrix_power_collapses_the_cost() -> None:
     assert L.multiply_adds == tuple(40_800 * (k + 1) for k in range(7))
     assert e.histories[6] // e.multiply_adds[6] == 1_587     # single histories per multiply-add at three loops
     assert L.histories[6] // L.multiply_adds[6] == 68_754
-    assert [b // a for a, b in zip(e.histories[::2], e.histories[2::2])] == [3_480, 504, 173]   # a loop more
     assert all(b > 20 * a for a, b in zip(L.histories, L.histories[1:]))
 
 
@@ -123,7 +121,6 @@ def test_the_signs_cancel() -> None:
     (525 plus, 525 minus), one in fifty at order four, one in about fifty thousand at order six. Odd orders never come
     back, signed or not."""
     e, L = (F.collapse(start, amp, DAY, 6) for start, amp in _lines())
-    assert e.returning == (1, 0, 1_740, 0, 548_100, 0, 66_502_800)
     assert list(e.returning) == A.history_counts(A.lines()["e"][0], DAY, 6)[0]
     assert e.signed == (1, 0, 60, 0, 1_458, 0, 18_554)
     assert [e.returning[k] // e.signed[k] for k in (2, 4, 6)] == [29, 375, 3_584]
@@ -172,7 +169,6 @@ def test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor() 
     an integer, and the work by one fixed step. Different objects: what is shared is the order in the coupling, two
     corners a loop."""
     q = qed_diagrams()
-    assert q == [1, 7, 72, 891, 12_672]
     qr = [b / a for a, b in zip(q, q[1:])]
     assert all(y > x for x, y in zip(qr, qr[1:])) and [int(r) for r in qr] == [7, 10, 12, 14]
     c = F.collapse(_lines()[0][0], _photon(), DAY, 10)

@@ -123,7 +123,7 @@ def test_the_chronon_is_a_root_carried_by_the_tick() -> None:
     from physics.machine import chronon, tick
     from physics.math import e8
     w = tick.tick_matrix()
-    for r in e8.ROOTS[::17]:
+    for r in e8.ROOTS:
         assert chronon.step(r) == e8.Root(w @ np.array(r)) and chronon.step(r) in e8.INDEX
 
 

@@ -35,8 +35,9 @@ def test_the_1s_needs_one_place_an_orbit_of_the_cube() -> None:
 
 
 def test_the_nets_ground_lies_deeper_by_c_over_a_B_squared() -> None:
-    """delta_1s = E_1s/E1c - 1: 0.50 at a_B = 4 (run 1933's core); a_B^2 delta settles near 4 at m = pi/4 (a_B = 8, 12, 16)."""
-    assert abs(CN.core_shift(4.0, QUARTER) - 0.5014) < 2e-3
+    """delta_1s = E_1s/E1c - 1: deeper at a_B = 4 (pinned in test_atom.py::test_net_atom_core_deepens_the_ground_by_half);
+    a_B^2 delta settles near 4 at m = pi/4 (a_B = 8, 12, 16)."""
+    assert 16.0 * CN.core_shift(4.0, QUARTER) > 4.4
     for a in (8.0, 12.0, 16.0):
         assert 3.9 < a * a * CN.core_shift(a, QUARTER) < 4.4
 

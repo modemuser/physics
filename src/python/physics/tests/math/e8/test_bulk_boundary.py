@@ -91,7 +91,9 @@ def test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell
     """Target (BDF secs. III to V, eqs. 8, 9, 10): the tessellation {p, q} built from its Coxeter group [p, q] (tiles
     the cosets of <s0, s1>, vertices the cosets of <s1, s2>, exact arithmetic in Z[2 cos(pi/p), 2 cos(pi/q)]); from
     one tile, each layer of vertex completion adds a ring of tiles, each of type n = its vertices on the patch; the
-    ring's type counts are the previous ring's times BDF's cell matrix, and the rings grow by lambda_+."""
+    ring's type counts are the previous ring's times BDF's cell matrix, and the rings grow by lambda_+. For {7, 3},
+    ring 1 is the 7 edge-adjacent type-2 heptagons around the seed, and M = [[2, 1], [1, 1]] iterates (7, 0) ->
+    (14, 7) -> (35, 21) -> (91, 56), giving ring sums 7, 21, 56, 147."""
     for p, q in TILINGS:
         rings = B.vertex_completion_rings(p, q, layers=7)
         M = np.array(bdf_cell_matrix(p, q), dtype=np.int64)
@@ -102,7 +104,13 @@ def test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell
             assert (M @ a == b).all(), (p, q, a, b)
         ratio = sum(vecs[-1]) / sum(vecs[-2])
         assert abs(ratio - bdf_lambda(p, q)) < 1e-3, (p, q, ratio)
-    assert [sum(r.values()) for r in B.vertex_completion_rings(7, 3, layers=4)] == [7, 21, 56, 147]
+    m73 = np.array(bdf_cell_matrix(7, 3), dtype=np.int64)
+    v = np.array([7, 0], dtype=np.int64)
+    expected_73 = []
+    for _ in range(4):
+        expected_73.append(int(v.sum()))
+        v = m73 @ v
+    assert [sum(r.values()) for r in B.vertex_completion_rings(7, 3, layers=4)] == expected_73
 
 
 # ------------------------------------------------------------------------------ 2. the hyperbolic Coxeter groups
@@ -121,13 +129,18 @@ def test_bdfs_tessellation_groups_are_hyperbolic_and_353_is_compact() -> None:
 def test_e10s_chamber_has_finite_volume_with_one_ideal_vertex_and_e11s_does_not() -> None:
     """Target (Kac 1990, ch. 4, 5; Vinberg's criterion): E10 = T(2,3,7) is hyperbolic: its Weyl group acts on H^9
     with a simplex chamber of finite volume, one vertex ideal (removing the last node leaves E9, affine), nine
-    finite. From E11 the chamber has a vertex beyond the boundary (removing the last node leaves E10): infinite
-    volume. Up to E8 the group is finite; E9 acts on flat space."""
+    finite. From E11 (checked up to E14) the chamber has a vertex beyond the boundary (removing a node > 10 leaves
+    an indefinite subdiagram containing E10): infinite volume. Up to E8 (E1..E8) the group is finite (positive form);
+    E9 acts on flat space (degenerate)."""
+    for n in range(1, 9):
+        assert S.kind_of_form(n) == "positive"
+        assert B.chamber_vertices(n) == {"finite": n, "ideal": 0, "beyond": 0}
+    assert S.kind_of_form(9) == "degenerate"
     assert B.chamber_vertices(10) == {"finite": 9, "ideal": 1, "beyond": 0}
     for n in range(11, 15):
         v = B.chamber_vertices(n)
-        assert v["beyond"] >= 1, (n, v)
-    assert [n for n in range(3, 15) if B.chamber_has_finite_volume(n)] == [10]
+        assert v["beyond"] == n - 10 >= 1, (n, v)
+    assert [n for n in range(1, 15) if B.chamber_has_finite_volume(n)] == [10]
 
 
 @expected_failure("every label of E_n's diagram is 3 (simply laced) and the diagram is a T, never a path: no storey's "

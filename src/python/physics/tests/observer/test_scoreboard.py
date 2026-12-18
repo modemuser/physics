@@ -308,9 +308,11 @@ def test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million() -> None:
 
 
 def test_the_scoreboards_hydrogen_levels_keep_their_digits_to_a_hertz() -> None:
-    """Run 2709. The scoreboard's hydrogen levels above the ground (the lens's mu (sech y_1 - sech y_n)) and its
-    ionization energy (mu (1 - sech y_1)) agree with the same law evaluated to 50 digits (mpmath) at the same speeds u
+    """Run 2709. All 66 NIST H I levels (65 bound levels above the ground as the lens's mu (sech y_1 - sech y_n) plus the
+    ionization energy mu (1 - sech y_1)) agree with the same law evaluated to 50 digits (mpmath) at the same speeds u
     to better than 1 Hz; read as mu (sech y_n - sech y_1) they lost 10 to 19 kHz (run 2708)."""
+    import re
+    from fractions import Fraction
     import mpmath
     from physics import config
     from physics.observer import si
@@ -320,10 +322,17 @@ def test_the_scoreboards_hydrogen_levels_keep_their_digits_to_a_hertz() -> None:
     hz_ev = codata.value("Planck constant in eV/Hz")[0]
     hz_cm = hz_ev * si.convert(1, "eV", "cm^-1")
     mu, alpha = board._hydrogen_mu_ev(), float(config.get("alpha_em"))
+    levels = []
+    for r in AM.nist_levels("H I"):
+        c, J, v = r["config"], r["J"], r["level"]
+        m = re.fullmatch(r"(\d+)[spdfghik]", c)
+        if c != "1s" and m and J and not math.isnan(v.x):
+            levels.append((int(m.group(1)), float(Fraction(J))))
+    assert len(levels) == 65
     with mpmath.workdps(50):
         e = lambda n, j: mpmath.mpf(mu) * mpmath.sqrt(1 - mpmath.mpf(lens.level_speed(n, j, alpha)) ** 2)
         assert abs(float(board._hydrogen_ionization_ev() - (mu - e(1, 0.5)))) < hz_ev
-        for n, j in ((2, 0.5), (2, 1.5), (3, 0.5), (8, 2.5), (12, 5.5)):
+        for n, j in sorted(set(levels)):
             exact = (e(n, j) - e(1, 0.5)) * mpmath.mpf(si.convert(1, "eV", "cm^-1"))
             assert abs(float(board._hydrogen_level_cm(n, j) - exact)) < hz_cm, (n, j, float(
                 board._hydrogen_level_cm(n, j) - exact) / hz_cm)

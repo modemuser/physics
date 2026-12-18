@@ -23,6 +23,7 @@ from physics import config
 from physics.data import codata
 from physics.math import alphabet
 from physics.math import cube as C
+from physics.math.counts import DAY
 from physics.math.e8 import CARTAN, ROOTS, THETA, inner, reflection
 from physics.tests.targets import expected_failure, run_module
 
@@ -99,8 +100,8 @@ def test_the_stacks_jump_keeps_its_two_for_every_norm() -> None:
     theta^vee>, the Cartan matrix's diagonal. The whole bit is N-free; its 2 is the reflection's."""
     from physics.modem import readout
     from physics.modem import twos
-    for n in (2, 4):
-        assert all(twos.weight_bits(r, n) == readout.bits(r) for r in ROOTS[::7]), n
+    for n in NORMS:
+        assert all(twos.weight_bits(r, n) == readout.bits(r) for r in ROOTS), n
         assert twos.size_two_weight(n) == 2
     assert _row("the stack's jump at the size-two tick").source == "the reflection's 2"
 
@@ -129,7 +130,7 @@ def test_the_one_is_the_norm_in_thetas_unit() -> None:
     tau^2 = <x_perp, x_perp>_N / <theta, theta>_N."""
     from physics.modem import twos
     for n in NORMS:
-        for r in ROOTS[::11]:
+        for r in ROOTS:
             assert twos.norm_in_thetas_unit(r, n) == 1
             assert twos.half_norm(r, n) == Fraction(n, 2)
             h, tau2 = twos.along_and_across_at(r, n)
@@ -185,15 +186,18 @@ def test_the_two_of_u_is_the_two_shares() -> None:
     counts of g != 0, the same under every reading of the bit and every N."""
     from physics.modem import readout
     from physics.modem import twos
+    from physics.modem.stack import bit_readings as BR
     assert alphabet.u_from_shares(Fraction(5, 8), Fraction(3, 8)) == Fraction(-1, 4)
     assert twos.u_slope() == 2
-    for r in ROOTS[::13]:
+    for r in ROOTS:
         e, q = readout.counts(r)
-        for reading in ("whole", "cosine"):
+        for reading in BR.READINGS:
             with config.override(bit_reading=reading):
-                from physics.modem.stack import bit_readings as BR
                 assert sum(1 for g in readout.bits(r) if BR.velocity(g) != 0) == q
-        assert e + q == 30
+        for n in NORMS:
+            assert sum(1 for g in twos.raw_bits(r, n) if g != 0) == q
+            assert sum(1 for g in twos.weight_bits(r, n) if g != 0) == q
+        assert e + q == DAY
     assert _row("u = 2 omega - 1").source == "the count of two"
     assert _row("Landauer's ln 2").source == "the count of two"
 

@@ -150,7 +150,12 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     lv_att = on_the_net.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=1)
     lv_rep = on_the_net.net_atom(L=16, a_B=4.0, k=4, potential="electric", Z=-1)
     assert lv_att[0][0] > 0.5
-    # pinned to the ledger's electric_coupling: 1 per cent on it moves this level by 4e-3 and V_em(-1, 1, 1) by 8e-3; tolerance 1e-6
+    # Structural equivalence: electric potential at Z=1 equals O_h-reduced kernel solver at a_B_eff = pi / (tan(m) * electric_coupling)
+    m_ang = float(config.get("mass_angle"))
+    ec = float(config.get("electric_coupling"))
+    a_B_eff = alphabet.half_turn() / (math.tan(m_ang) * ec)
+    assert abs(lv_att[0][0] - on_the_net.net_ground(16, a_B_eff, m_ang)) < 1e-9
+    # Regression pin for ledger electric_coupling (1% shift moves this level by 4e-3 and V_em(-1, 1, 1) by 8e-3)
     assert abs(lv_att[0][0] - 1.717667160071139) < 1e-6
     v_em = information.electric_potential(1.0, -1.0, 1.0)["V_em"]
     assert abs(v_em + alphabet.turn() / 8) < 1e-9                  # the electric coupling, an eighth of the turn

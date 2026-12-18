@@ -14,10 +14,13 @@
   const tickNow = () => st.T % DAY;
   const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
   const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
-  const COL = () => ({
+  // one scheme for a bit or any signed value, everywhere on the page (the owner, 18 Dec): 0 neutral, positive orange,
+  // negative blue, and red kept for the outliers +2 and -2
+  const COL = () => { const dk = isDark(); return {
     fg: getComputedStyle(document.body).color, muted: css("--muted", "#888"),
-    line: "rgba(128,128,128,0.35)", e: "#4a90d9", b: "#e0832f", b2: "#c0392b", c2: "#2e9e6b", c3: "#8e44ad", c5: "#d4a017",
-  });
+    line: "rgba(128,128,128,0.35)", e: "#4a90d9", b: "#e0832f", c2: "#2e9e6b", c3: "#8e44ad", c5: "#d4a017",
+    zero: dk ? "#8a94a3" : "#8792a0", pos: dk ? "#ffb347" : "#d06a00", neg: dk ? "#58c4ff" : "#1f6fc0", two: dk ? "#ff6b5e" : "#c0392b",
+  }; };
   function fit(cv) {
     const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
     if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
@@ -28,7 +31,7 @@
     return m ? (+m[0] * 0.299 + +m[1] * 0.587 + +m[2] * 0.114) < 128 : false;
   }
   new MutationObserver(() => setTimeout(() => drawAll(), 30)).observe(document.documentElement, { attributes: true });
-  const bitCol = (g, C) => g === 0 ? C.e : (Math.abs(g) === 2 ? C.b2 : C.b);
+  const bitCol = (g, C) => g === 0 ? C.zero : (Math.abs(g) >= 2 ? C.two : (g > 0 ? C.pos : C.neg));
 
   // ---------- layer 1: the machine, a console: E8's 240 roots in eight rings of thirty, each blinking its bit ----------
   st.mult = 0; st.root = D.multiplets[0].default_root; st.within = 1;
@@ -37,13 +40,13 @@
   function drawMachine() {
     const C = COL(), cv = document.getElementById("mp-machine"), [x, w, h] = fit(cv), G = D.grid, t = tickNow();
     const m = D.machine, mu = D.multiplets[st.mult], on = new Set(mu.roots), cw = w / 30, ch = h / G.length, r = Math.min(cw, ch) * 0.36;
-    const dark = isDark(), K = dark ? { bg: "#0b0f14", off: "#1d2a38", sel: "#f4f4f4", beta: "#3ddc84", p1: "#ffb347", m1: "#58c4ff", p2: "#ff5a4e" }
-      : { bg: "#e9edf1", off: "#c3ccd6", sel: "#1b1f24", beta: "#14934d", p1: "#e07b00", m1: "#1f7fd1", p2: "#d0342c" };
+    const dark = isDark(), K = dark ? { bg: "#0b0f14", off: "#1d2a38", sel: "#f4f4f4", beta: "#3ddc84" }
+      : { bg: "#e9edf1", off: "#c3ccd6", sel: "#1b1f24", beta: "#14934d" };
     x.fillStyle = K.bg; x.fillRect(0, 0, w, h);
     G.forEach((row, i) => row.forEach((ri, j) => {
       const g = M.roots[ri].bits[t], px = cw * (j + 0.5), py = ch * (i + 0.5), sel = on.has(ri);
       x.beginPath(); x.arc(px, py, r, 0, 7);
-      x.fillStyle = g === 0 ? K.off : (Math.abs(g) === 2 ? K.p2 : (g > 0 ? K.p1 : K.m1));
+      x.fillStyle = g === 0 ? K.off : bitCol(g, C);
       x.globalAlpha = sel ? 1 : (g === 0 ? 0.6 : (dark ? 0.45 : 0.6)); x.fill(); x.globalAlpha = 1;
       if (sel) { x.strokeStyle = K.sel; x.lineWidth = 1.5; x.stroke(); }
       if (ri === m.beta[t]) { x.beginPath(); x.arc(px, py, r + 5, 0, 7); x.strokeStyle = K.beta; x.lineWidth = 3; x.stroke(); }
@@ -79,7 +82,7 @@
       x.beginPath(); x.arc(ox, oy, 2.5, 0, 7); x.fillStyle = col; x.fill();
       vals.forEach((v, i) => {
         const [px, py, a] = corner(i), fv = frac(v), rr = 6 + 12 * Math.abs(fv) / vmax, at = i === k && turn > 0.98;
-        x.beginPath(); x.arc(px, py, rr, 0, 7); x.fillStyle = fv > 0 ? C.b : (fv < 0 ? C.e : C.line);
+        x.beginPath(); x.arc(px, py, rr, 0, 7); x.fillStyle = bitCol(Math.sign(fv), C);
         x.globalAlpha = at ? 1 : 0.55; x.fill(); x.globalAlpha = 1;
         if (at) { x.strokeStyle = C.fg; x.lineWidth = 2; x.stroke(); }
         x.fillStyle = C.fg; x.font = "12px sans-serif"; x.textAlign = "center";
@@ -168,7 +171,6 @@
     const C = COL(), dk = isDark();
     return Object.assign(C, {
       steady: dk ? "#7db0f2" : "#1e4b82", c2: dk ? "#5fd39a" : "#1f8a5b", c3: dk ? "#c9a2f5" : "#7b3fb8", c5: dk ? "#f2c14e" : "#a66f00",
-      pos: dk ? "#ffb347" : "#d06a00", neg: dk ? "#58c4ff" : "#1f6fc0", two: dk ? "#ff6b5e" : "#c0392b",
       panel: css("--panel", dk ? "#1b1d22" : "#f7f5f0"), bg: css("--bg", dk ? "#141518" : "#fdfcfa"),
       grid: dk ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.035)", rule: dk ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.14)",
       shown: dk ? "#5fd39a" : "#166534", hid: dk ? "#f87171" : "#b91c1c",
@@ -538,7 +540,7 @@
   // ---------- layer 1, after the console: the Coxeter plane and the coil (from the old tick scene, rebuilt) ----------
   const easeIn = () => (st.closing >= 0 ? 1 : 1 - Math.pow(1 - Math.min(1, st.within / 0.45), 3));
   // the tick's turn drawn in the plane of E8's own Coxeter element c: the dots move by w (they dance between the rings),
-  // the hand on the rim turns by c, a thirtieth of a turn a tick; the rings of 2, 3 and 5 turn in the middle
+  // the hand on the rim turns by c, a thirtieth of a turn a tick; c's two-gon, triangle and pentagon hang on the chosen root's ring
   function drawCoxeter() {
     const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coxeter")), T = st.T % D.spacetime.ticks, t0 = tickNow();
     const e = st.run ? easeIn() : 1, mu = new Set(D.multiplets[st.mult].roots), cox = SK.cox;
@@ -575,17 +577,22 @@
       x.strokeStyle = K.bg; x.lineWidth = 1; x.stroke();
     });
     if (me) { x.beginPath(); x.arc(me[0], me[1], 7, 0, 7); x.fillStyle = K.pos; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 2; x.stroke(); }
-    // the rings of 2, 3 and 5 in the middle, turning by 360/q a tick, all back at t = 30
-    const rr = R * 0.3;
-    D.machine.shapes.forEach((sh, k) => {
-      const q = sh.corners, col = CARC(K, sh.carrier), rot0 = -2 * Math.PI * ((st.T % DAY) - (st.run ? 1 - e : 0)) / q, r0 = rr * (0.55 + 0.25 * k);
-      x.strokeStyle = col; x.lineWidth = 2; x.beginPath();
-      for (let j = 0; j <= q; j++) { const a2 = rot0 + 2 * Math.PI * j / q - Math.PI / 2, X = cx + r0 * Math.cos(a2), Y = cy + r0 * Math.sin(a2); j ? x.lineTo(X, Y) : x.moveTo(X, Y); }
-      x.stroke();
-      const a3 = rot0 - Math.PI / 2; x.beginPath(); x.arc(cx + r0 * Math.cos(a3), cy + r0 * Math.sin(a3), 3.2, 0, 7); x.fillStyle = col; x.fill();
+    // c's two-gon, triangle and pentagon through the chosen root: alpha with c^15 alpha, with c^10 and c^20 alpha, and
+    // with c^6 .. c^24 alpha. c turns this plane by 12 degrees, so every corner is a root of alpha's own ring of thirty,
+    // and the three turn with the ring. They are c's, not the tick's: the lit dots, moved by w, leave them.
+    const b0 = cox[st.root], bx = b0[0] * ca - b0[1] * sa, by = b0[0] * sa + b0[1] * ca;
+    D.machine.shapes.forEach((sh) => {
+      const q = sh.corners, col = CARC(K, sh.carrier);
+      x.strokeStyle = col; x.lineWidth = 1.8; x.globalAlpha = 0.9; x.beginPath();
+      for (let j = 0; j <= q; j++) {
+        const a2 = 2 * Math.PI * j / q, X = cx + (bx * Math.cos(a2) - by * Math.sin(a2)) * R, Y = cy - (bx * Math.sin(a2) + by * Math.cos(a2)) * R;
+        j ? x.lineTo(X, Y) : x.moveTo(X, Y);
+      }
+      x.stroke(); x.globalAlpha = 1;
     });
+    x.beginPath(); x.arc(cx + bx * R, cy - by * R, 4, 0, 7); x.strokeStyle = K.fg; x.lineWidth = 1.4; x.stroke();
     say(x, WD["mp.day"] + " " + (Math.floor(st.T / DAY) + 1) + " · tick " + t0, 8, 16, K.muted, 11.5, "left", true);
-    say(x, "c: 12° a tick · c₂ 180° · c₃ 120° · c₅ 72°", w - 8, 16, K.muted, 11, "right");
+    say(x, "c: 12° a tick · α, c¹⁵α · α, c¹⁰α, c²⁰α · α, c⁶α … c²⁴α", w - 8, 16, K.muted, 11, "right");
     if (t0 === 0) say(x, "w³⁰ = c³⁰ = 1", w - 8, h - 8, K.c2, 12, "right", true);
     live("mp-read-coxeter", "tick " + t0 + " · c turns the rings " + (12 * t0) + "° · the lit dots at w^t α · the chosen chronon's ring under the tick: " + L + " · " + M.roots[st.root].E + " " + WD["mp.empty"] + ", " + M.roots[st.root].Q + " " + WD["mp.carrying"]);
   }

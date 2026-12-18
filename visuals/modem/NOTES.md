@@ -97,3 +97,7 @@ with no controls of their own (visuals/DROPPED.md says what came and what went):
   B's body moving out within each tick at the package's speeds (link_kinematics: v = 3/13, sqrt 3/7, 1/5; the slice
   1/3, 1/sqrt 3, 1), turning 0.2 rad a tick; drag turns it too. The time view beside it is gone (18 Dec: "just
   remove it"), and with it the grid of seventy coloured cells, which the table replaces.
+
+- 18 Dec (the owner): the Coxeter plane's digon, triangle and pentagon no longer sit in the middle at made-up radii; their
+  corners are roots of the chosen root's ring (the root with c^15, c^10, c^6 of it), turning with c. One colour rule for a
+  bit or signed value on the whole page: 0 neutral, positive orange, negative blue, red for +2 and -2 (bitCol).

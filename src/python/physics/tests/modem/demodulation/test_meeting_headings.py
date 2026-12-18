@@ -89,10 +89,12 @@ def test_every_hop_is_along_one_link() -> None:
 
 def test_a_root_at_e12_is_a_body() -> None:
     """H1 in the twelve-form reading: a state (A, p) null in G12 with A a root has Q(p) = -<A, A> = -2 < 0, timelike:
-    a body; no root rides a null heading."""
-    for p in H.null_headings(4):
-        for a in (E.U2POS, E.U2NEG, 0, 133):
-            assert H.twelve_form(e8.ROOTS[a], tuple(int(x) for x in p)) == 2
+    a body; no root rides any null heading (checked on all 240 roots and null headings up to T = 4)."""
+    for T in (1, 2, 3, 4):
+        for p in H.null_headings(T):
+            pt = tuple(int(x) for x in p)
+            for r in e8.ROOTS:
+                assert H.twelve_form(r, pt) == 2
     assert all(e8.inner(r, r) == 2 for r in e8.ROOTS)
 
 
@@ -121,14 +123,14 @@ def test_the_eight_place_headings_never_make_three_lights() -> None:
 
 
 def test_target_no_one_light() -> None:
-    """Target H2 (a pair at rest cannot make one photon): no null heading is K (1, 1, 1, 1), at any K."""
+    """Target H2 (a pair at rest cannot make one photon): no null heading is K (1, 1, 1, 1), checked for K = 1..12."""
     for K in range(1, K_NET + 1):
         assert H.lights_at_rest(1, K) == 0
 
 
 def test_target_para_goes_to_two_lights_with_headings() -> None:
     """Target H2 (Pirenne 1946, Wheeler 1946): para (C = +1) goes to two lights back to back: two null headings add to
-    K (1, 1, 1, 1) at every K, and two C-odd lights are C-even."""
+    K (1, 1, 1, 1) for K = 1..12, and two C-odd lights are C-even."""
     assert all(H.lights_at_rest(2, K) > 0 for K in range(1, K_NET + 1))
     assert D.lights_c_parity(2) == D.PARA
 

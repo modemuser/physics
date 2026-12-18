@@ -57,8 +57,10 @@ def test_euler_and_the_quarter_turn() -> None:
     """e^(i turn) = 1; i = e^(i turn/4), i^2 = -1; four quarter turns are one turn; turn = 2 pi exactly at the given."""
     T = A.turn()
     assert T == config.get("turn")
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding in Euler's identity
     assert abs(cmath.exp(1j * T) - 1) < 1e-15
     i = A.quarter_turn()
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding on quarter-turn powers and phase
     assert abs(i - 1j) < 1e-15 and abs(i * i + 1) < 1e-15 and abs(i ** 4 - 1) < 1e-15
     assert abs(cmath.phase(i) * 4 - T) < 1e-15
     import sympy as sp
@@ -214,10 +216,6 @@ PAPERS_PI: dict[str, str] = {
         "CODATA: h/hbar = 2 pi, the measured chronons' pi",
     "tests/observer/particles/test_anomalous_moment.py: return (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2  # the paper's pi":
         'Petermann, Sommerfield (1957): the two-loop closed form as published',
-    "tests/observer/sheets/test_rotation_sheet.py: assert math.isclose(e / q.size, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi":
-        'CODATA: e = sqrt(4 pi alpha) Planck charges from measured e, alpha',
-    "tests/observer/sheets/test_rotation_sheet.py: assert math.isclose(q.value, math.sqrt(4 * math.pi * alpha), rel_tol=1e-9)     # the paper's pi":
-        'CODATA: e = sqrt(4 pi alpha) Planck charges from measured e, alpha',
     "tests/observer/test_si.py: assert abs(e ** 2 / (4 * math.pi * eps0 * hbar * c) - a) < 3 * da     # the paper's pi":
         'CODATA: alpha = e^2/(4 pi eps0 hbar c) from measured e, eps0, hbar, c',
     "tests/observer/spacetime/test_relativity_bounds.py: k = 2 * math.pi / PB.value(\"nagel_laser_wavelength\") * ell     # the paper's pi":
@@ -484,6 +482,7 @@ def test_eulers_link_of_the_turn_and_the_chronons_i() -> None:
     spiral(1) = 1; quarter_turn() is spiral(1/4); the spiral takes arrays; e^(i turn x) with the alphabet's e. Under
     another turn the spiral follows the turn and the chronon's i does not move."""
     T, i = A.turn(), A.i()
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding on spiral evaluations; 1e-14 on e ** (i T x) covers multi-ULP complex pow rounding
     assert abs(A.spiral(Fraction(1, 4)) - i) < 1e-15 and A.quarter_turn() == A.spiral(Fraction(1, 4))
     assert abs(A.spiral(Fraction(1, 2)) + 1) < 1e-15 and abs(A.spiral(1) - 1) < 1e-15
     for x in (Fraction(1, 30), 0.3, -2.5):

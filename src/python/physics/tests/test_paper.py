@@ -451,7 +451,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders_machine", "orders_observer",
                                                    "order_tick"),
-    "The three sides: machine, modem and observer": ("sides", "labels", "order_in_use"),
+    "The three sides: machine, modem and observer": ("sides", "labels", "order_in_use", "order_sweep"),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
                                                           "bracket", "coincidence"),
     "Thermodynamics": ("est_thermodynamics",),

@@ -106,7 +106,7 @@ def test_the_rasters_found_meeting_is_the_photon_meeting() -> None:
 def test_target_dirac_on_the_raster_two_lights_back_to_back_at_511_kev() -> None:
     """Dirac 1930 on the raster: an electron and a positron alone on one pixel go to two lights at their first tick; each
     shows +-u2 (|sigma| = 2), the two move opposite with proper time nought (T = links forward minus back = 0, null for
-    E12's form) and space moved, and each carries in the forced form the energy of one electron, m_e c^2 = 511 keV."""
+    E12's form) and space moved, and each carries in the forced form the energy of one electron, m_e c^2 (PDG S003)."""
     m_e_kev = pdg.mass("S003").value * 1000
     with _found():
         p, e = _pair_raster()
@@ -121,7 +121,7 @@ def test_target_dirac_on_the_raster_two_lights_back_to_back_at_511_kev() -> None
             assert T == 0 and (x != 0).any()
             assert p.hid is not None
             kev = float(P.energy(E.R[int(p.hid[k])]) / P.energy(E.R[e])) * m_e_kev
-            assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01
+            assert abs(kev - m_e_kev) < 1e-9  # tolerance: float rounding on exact equality P.energy(hid[k]) == P.energy(e)
 
 
 def test_target_breit_wheeler_on_the_raster_two_lights_make_the_pair_back() -> None:

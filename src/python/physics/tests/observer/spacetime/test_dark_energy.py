@@ -85,13 +85,14 @@ def test_the_meeting_rate_is_friedmanns_and_gives_h0() -> None:
                   "acceleration are not computed from places and bodies")
 def test_the_turn_to_acceleration() -> None:
     """With rho_Lambda constant and rho_m ~ a^-3 the ratio grows as a^3, and q = 0 where rho_Lambda = rho_m/2:
-    z_t = (2 Omega_Lambda/Omega_m)^(1/3) - 1 = 0.64 from Planck's values; the package's within 0.05."""
-    ol, _, om, _ = _omegas()
+    z_t = (2 Omega_Lambda/Omega_m)^(1/3) - 1 = 0.64 +- 0.01 from Planck's values; the package's within two sigma."""
+    ol, sl, om, sm = _omegas()
     de = _de()
     for a in (0.5, 2.0):
         assert abs(de.dark_to_matter(a) / de.dark_to_matter(1.0) - a ** 3) < 1e-9 * a ** 3
     z_t = (2 * ol / om) ** (1 / 3) - 1
-    assert abs(de.transition_redshift() - z_t) < 0.05
+    sz = (2 * ol / om) ** (1 / 3) / 3 * math.hypot(sl / ol, sm / om)
+    assert abs(de.transition_redshift() - z_t) <= 2 * sz
 
 
 def main() -> int:

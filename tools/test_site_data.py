@@ -547,7 +547,7 @@ def check_nav(site_dir: str) -> None:
     assert "claims-jump" not in claims_idx, "claims/index.html still carries the jump-to-part line"
     m_toc = re.search(r"<details class='wbtoc' id='wbtoc'[^>]*>(.*?)</details>\s*<div class='claims-body'>", claims_idx, re.S)
     assert m_toc, "claims/index.html has no contents at the side (details.wbtoc before .claims-body)"
-    part_links = re.findall(r"<li class='t1 k-part'>(?:<details class='wbch'><summary>)?<a href='#([^']+)'>", m_toc.group(1))
+    part_links = re.findall(r"<li class='t1'>(?:<details class='wbch'><summary>)?<a href='#([^']+)'>", m_toc.group(1))
     assert 4 <= len(part_links) <= 6, part_links
     toc_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
     assert len(toc_links) > len(part_links), "the parts' sections are not under them"

@@ -1415,10 +1415,10 @@ class Pages:
         items = []
         for top, subs in jump:
             if subs:
-                items.append(f"<li class='t1 k-part'><details class='wbch'><summary>{top}</summary><ul>"
+                items.append(f"<li class='t1'><details class='wbch'><summary>{top}</summary><ul>"
                              + "".join(f"<li class='t2'>{s}</li>" for s in subs) + "</ul></details></li>")
             else:
-                items.append(f"<li class='t1 k-part'>{top}</li>")
+                items.append(f"<li class='t1'>{top}</li>")
         toc = ("<details class='wbtoc' id='wbtoc' open><summary>Contents</summary><ul>" + "".join(items) + "</ul></details>")
         # open at the side when wide, a fold when narrow; the heading in view is marked and its part opened
         toc_js = (

@@ -114,7 +114,7 @@ def test_the_scan_every_order_names_its_roots_by_its_own_tick() -> None:
         assert c["conjugate's roots"] == 0, D.KIND_NAMES[k]
         assert c["same"] >= 2, D.KIND_NAMES[k]
     assert scan["partitions"] == 128
-    for o in _ALL[::15]:
+    for o in _ALL:
         assert O.order_kinds(o) == tuple(O.carried_kind(r, o) for r in ROOTS)
 
 

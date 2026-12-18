@@ -17,7 +17,7 @@ from physics.math.e8 import ROOTS, Root, inner, neg
 from physics.math.kind import KIND_10_WEAK, KIND_5B_WEAK, particle, with_kind
 from physics.machine.tick import DAY
 from physics.modem.readout import bits
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 ROOTSET = frozenset(ROOTS)
 

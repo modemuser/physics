@@ -55,7 +55,8 @@ reading: `physics/observer/sheets/machine_sheet.py` (the storeys concept by conc
 reading, numerical, borrowed law, found law), the functions that use it and its price (whole number, fraction,
 algebraic number, measured real). A module that uses a borrowed law declares it, `BORROWED_LAWS = ("law_...",)`, and
 is listed in that law's `used_by`; `test_config` checks that the two agree, and a borrowed law becomes found only by a
-test. `physics.observer.dictionary.dials()` finds the settings that move an output, by nudging each one.
+test. Which setting moves which output is read off the traced read graph (`tools/read_graph.py`) and the ledger's fuzz
+table (`tools/fuzz_ledger.py`), in `sims/run2795`.
 
 **Lean, by choice, afterwards,** for exact statements a reader cannot check by running code, for the claims the papers
 rest on, for a settled result read a second time, and for a named law made whole. The Python docstring then cites the

@@ -53,7 +53,7 @@ from physics.modem.modulation import two_ticks as T
 from physics.machine.tick import DAY
 from physics.modem.translation import families_from_the_side as FS
 from physics.data import pdg as PM
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 GRAM = TR.GRAM
 LEFT_KINDS: tuple[P.Kind, ...] = (P.KIND_10_MIXED, P.KIND_10_COLOUR, P.KIND_10_WEAK, P.KIND_5B_COLOUR, P.KIND_5B_WEAK)

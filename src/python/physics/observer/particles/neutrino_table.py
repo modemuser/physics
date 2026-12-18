@@ -337,14 +337,13 @@ def ring_mode_zero_masses() -> NDArray[np.float64]:
 def ring_scale_scales() -> dict[str, Any]:
     """GeV scales of the ring condensate at u/v = YEAR (CRY-NEW-547) and the required M_R for m_D ~ v."""
     from physics.modem.translation import condensate, unification
-    from physics.observer import dictionary as D
     from physics.observer.particles import mass_law_guesses as G
 
     u_over_v = counts.YEAR
     v_gev = G.vev()
     z_gev = PM.mass("S044").value / PM.TO_MEV["GeV"]
     u_gev = u_over_v * v_gev
-    neutral_h = [r for r in D.higgs_roots() if D.reading(r).charge == 0][0]
+    neutral_h = [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0][0]
     plane = condensate.carrier_space(1) + condensate.carrier_space(2)
     (mz2_unit,) = [m for m, _ in condensate.neutral_masses({neutral_h: Fraction(1)}, plane, plane) if m]
     ring_ms = condensate.ring_masses(condensate.ring_condensate())

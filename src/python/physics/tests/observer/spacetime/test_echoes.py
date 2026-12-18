@@ -82,7 +82,7 @@ def test_the_surface_reflects_with_boltzmanns_weight() -> None:
     the amplitude R = exp(-omega/(2 T_H)), Hawking's temperature T_H = 1/(8 pi M) (G = c = hbar = k = 1). The package's
     reflectivity (by config echo_reflectivity) equals it at Schwarzschild's l=2 mode and at two other pitches, to 1e-9."""
     for M, omega in ((1.0, echoes.ringdown(2).real), (1.0, 0.1), (2.0, 0.3)):
-        hawking_temperature = 1 / (8 * math.pi * M)
+        hawking_temperature = 1 / (8 * math.pi * M)     # the paper's pi
         assert abs(echoes.reflectivity(M, omega) / math.exp(-omega / (2 * hawking_temperature)) - 1) < 1e-9
 
 

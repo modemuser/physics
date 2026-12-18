@@ -80,7 +80,7 @@ def test_quarks_are_colour_triplets_gluons_an_octet_leptons_colourless() -> None
 def test_proton_neutron_electron_neutrino_carry_their_charges() -> None:
     """the dictionary's proton (u u d) reads charge +1, its neutron (u d d) 0 (layer 2, from its quarks), its electron
     -1 and its neutrino 0 on every root (layer 1)"""
-    assert (dictionary.HADRON["proton"].charge(), dictionary.HADRON["neutron"].charge()) == (1, 0)
+    assert (dictionary.charge(dictionary.HADRON["proton"]), dictionary.charge(dictionary.HADRON["neutron"])) == (1, 0)
     assert {dictionary.reading(r).charge for r in dictionary.fermion_roots("e")} == {-1}
     assert {dictionary.reading(r).charge for r in dictionary.fermion_roots("nu(e)")} == {0}
 
@@ -112,7 +112,7 @@ def test_swapping_proton_and_neutron_breaks_the_machine() -> None:
     """the proton's quarks called the neutron's (u u d read as u d d) and the electron's roots called the neutrino's:
     the machine's charges disagree"""
     p, n = dictionary.HADRON["proton"], dictionary.HADRON["neutron"]
-    assert dictionary.HadronLabel("proton", n.quarks, p.mcid).charge() != p.charge()
+    assert dictionary.charge(dictionary.HadronLabel("proton", n.quarks, p.mcid)) != dictionary.charge(p)
     assert {dictionary.reading(r).charge for r in dictionary.fermion_roots("nu(e)")} != {dictionary.reading(r).charge
                                                                                    for r in dictionary.fermion_roots("e")}
 

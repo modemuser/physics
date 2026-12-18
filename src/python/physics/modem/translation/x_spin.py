@@ -39,7 +39,7 @@ from physics.math.alphabet import BETH, DALETH
 from physics.cache import disk_cache
 from physics.math.e8 import ROOTS, Root
 from physics.modem.translation import walk_spin as WS
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 LINKS = WS.LINKS
 SPACE = WS.SPACE

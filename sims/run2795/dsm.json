@@ -1,33 +1,33 @@
 {
  "version": 1,
- "elapsed_seconds": 4.776,
- "n_modules": 290,
- "n_sccs": 276,
+ "elapsed_seconds": 7.621,
+ "n_modules": 292,
+ "n_sccs": 278,
  "n_cycles": 8,
  "n_top_level_cycles": 0,
  "top_level_cycles": [],
- "n_lower_triangular": 1467,
- "n_upper_triangular": 18,
+ "n_lower_triangular": 1472,
+ "n_upper_triangular": 15,
  "bands_histogram": {
   "0": 30,
   "1": 25,
   "2": 3,
   "3": 7,
-  "4": 29,
-  "5": 20,
-  "6": 14,
-  "7": 10,
-  "8": 12,
-  "9": 10,
-  "10": 8,
-  "11": 16,
-  "12": 17,
-  "13": 21,
-  "14": 26,
-  "15": 15,
-  "16": 5,
-  "17": 9,
-  "18": 8,
+  "4": 30,
+  "5": 23,
+  "6": 17,
+  "7": 16,
+  "8": 22,
+  "9": 17,
+  "10": 13,
+  "11": 14,
+  "12": 12,
+  "13": 11,
+  "14": 13,
+  "15": 11,
+  "16": 8,
+  "17": 8,
+  "18": 7,
   "19": 4,
   "20": 1
  },
@@ -116,6 +116,7 @@
   "physics.modem.stack.order_tick",
   "physics.modem.translation",
   "physics.observer.spacetime.net",
+  "physics.observer.dictionary.names",
   "physics.observer.atoms.field.screened",
   "physics.observer.light.fock",
   "physics.observer.nuclei.sweep",
@@ -133,8 +134,11 @@
   "physics.machine.holon",
   "physics.modem.day_sums",
   "physics.modem.demodulation.durations",
+  "physics.modem.modem",
   "physics.modem.modulation.tick_laws",
+  "physics.modem.modulation.two_ticks",
   "physics.modem.reach",
+  "physics.modem.screen.chain",
   "physics.modem.screen.feynman",
   "physics.modem.stack.levels",
   "physics.modem.translation.condensate",
@@ -155,35 +159,61 @@
   "physics.modem.stack.bit_readings",
   "physics.modem.stack.frame",
   "physics.modem.stack.signs",
+  "physics.modem.translation.angular_momentum",
+  "physics.modem.translation.trinification",
   "physics.observer.cosmos",
+  "physics.observer",
   "physics.data.superconductor_gaps",
   "physics.observer.matter.thermo.bits",
   "physics.observer.nuclei.chart",
   "physics.observer.sheets.unskew",
   "physics.modem.demodulation.two_pairs",
   "physics.modem.screen.layers",
+  "physics.modem.screen.quasicrystal",
+  "physics.modem.screen.raster",
+  "physics.modem.screen.tick_screen",
   "physics.modem.stack.bodies",
   "physics.modem.stack.size_two",
+  "physics.modem.translation.momentum",
   "physics.modem.translation.screening",
+  "physics.modem.translation.walk_spin",
   "physics.modem.twos",
   "physics.observer.spacetime.gravity",
   "physics.observer.light",
+  "physics.observer.matter.thermo.moving",
   "physics.observer.sheets.machine_sheet",
   "physics.observer.sheets.views_sheet",
   "physics.modem.modulation.mass_scale",
+  "physics.modem.modulation.tick_sides",
   "physics.modem.modulation.why_sides",
   "physics.modem.projection.lens",
   "physics.modem.projection.reading_point",
   "physics.modem.translation.unification",
   "physics.modem.projection.screen_turns",
+  "physics.modem.screen.chronon_meetings",
+  "physics.modem.screen.fluid",
+  "physics.modem.screen.photon",
+  "physics.modem.screen.quasicrystal_meetings",
+  "physics.modem.screen.raster_meetings",
   "physics.modem.screen.screen_depth",
+  "physics.modem.stack.headings",
+  "physics.modem.translation.families_from_the_side",
+  "physics.modem.translation.hand_flip",
+  "physics.modem.translation.x_spin",
   "physics.observer.spacetime.freeze",
   "physics.observer.spacetime.horizons",
   "physics.observer.spacetime.two_bodies",
   "physics.observer.nuclei.census",
   "physics.observer.quantum.gravity_entangles",
+  "physics.modem.demodulation.meeting",
+  "physics.modem.modulation.lepton_power",
+  "physics.modem.screen.meeting_fluid",
+  "physics.modem.screen.meetings",
+  "physics.modem.screen.places",
   "physics.modem.screen.screen_algebra",
+  "physics.modem.stack.boosts",
   "physics.modem.translation.action",
+  "physics.modem.translation.family_wheel",
   "physics.observer.spacetime.echoes",
   "physics.observer.spacetime.spinning",
   "physics.observer.spacetime.evaporation",
@@ -192,115 +222,88 @@
   "physics.observer.atoms.lamb",
   "physics.observer.atoms.lamb_orders",
   "physics.observer.nuclei.force.exchange",
+  "physics.modem.body",
+  "physics.modem.screen.meeting_rule",
+  "physics.observer.spacetime.fluid",
+  "physics.observer.spacetime.kerr_newman",
   "physics.observer.spacetime.pair_freeze_out",
   "physics.observer.dictionary",
-  "physics.observer.nuclei.few_body",
+  "physics.observer.dictionary.numbers",
   "physics.observer.nuclei.force.day_product",
   "physics.observer.nuclei.seesaws",
   "physics.observer.nuclei.slots",
   "physics.observer.nuclei.spin_isospin",
   "physics.observer.atoms.transitions",
-  "physics.modem.modem",
-  "physics.modem.modulation.lepton_power",
-  "physics.modem.modulation.two_ticks",
-  "physics.modem.screen.chain",
-  "physics.modem.screen.raster",
+  "physics.observer.matter.thermo.temperature",
+  "physics.modem.interaction",
+  "physics.observer.universe",
   "physics.observer.light.coupling",
   "physics.observer.matter.thermo.information",
-  "physics.observer.nuclei.chart_shake",
-  "physics.observer.nuclei.force.period_product",
-  "physics.observer.nuclei.nucleus",
+  "physics.observer.nuclei.few_body",
+  "physics.observer.nuclei.nucleus_views",
   "physics.observer.nuclei.one_holon",
+  "physics.observer.particles.anomalous_moment",
   "physics.observer.particles.hadrons",
   "physics.observer.particles.kinematics",
   "physics.observer.particles.masses",
   "physics.observer.particles.quark_angle",
   "physics.observer.particles.vertices",
-  "physics.modem.screen.chronon_meetings",
-  "physics.modem.screen.photon",
-  "physics.modem.screen.quasicrystal",
-  "physics.modem.screen.raster_meetings",
-  "physics.modem.screen.tick_screen",
-  "physics.modem.stack.headings",
-  "physics.modem.translation.angular_momentum",
-  "physics.modem.translation.momentum",
-  "physics.modem.translation.trinification",
-  "physics.observer",
+  "physics.observer.sheets.storeys",
+  "physics.modem.coincidence",
+  "physics.observer.matter.thermo.entropy",
   "physics.observer.matter.thermo.kinematics",
   "physics.observer.matter.thermo.modem_information",
-  "physics.observer.nuclei",
-  "physics.observer.nuclei.established",
+  "physics.observer.nuclei.chart_shake",
+  "physics.observer.nuclei.force.period_product",
+  "physics.observer.nuclei.nucleon_views",
+  "physics.observer.nuclei.nucleus",
+  "physics.observer.nuclei.rotor",
   "physics.observer.particles.composites",
   "physics.observer.particles.r_series",
   "physics.observer.pipeline",
-  "physics.modem.demodulation.meeting",
-  "physics.modem.modulation.tick_sides",
-  "physics.modem.screen.fluid",
-  "physics.modem.screen.meetings",
-  "physics.modem.screen.places",
-  "physics.modem.screen.quasicrystal_meetings",
-  "physics.modem.stack.boosts",
-  "physics.modem.translation.families_from_the_side",
-  "physics.modem.translation.walk_spin",
+  "physics.modem.cold_start",
   "physics.observer.atoms.on_the_net",
   "physics.observer.atoms.recoil",
   "physics.observer.atoms.walkers.feynman_kac",
   "physics.observer.quantum.thread",
-  "physics.observer.matter.thermo.entropy",
-  "physics.observer.matter.thermo.moving",
   "physics.observer.matter.thermo.surface_bits",
-  "physics.observer.nuclei.end_of_table",
-  "physics.observer.nuclei.nucleon_views",
-  "physics.observer.nuclei.rotor",
+  "physics.observer.nuclei",
+  "physics.observer.nuclei.deformation",
+  "physics.observer.nuclei.established",
   "physics.observer.particles.hand_pairing",
   "physics.observer.sheets.rotation_sheet",
-  "physics.modem.body",
-  "physics.modem.screen.meeting_fluid",
-  "physics.modem.screen.meeting_rule",
-  "physics.modem.translation.family_wheel",
-  "physics.modem.translation.hand_flip",
-  "physics.modem.translation.x_spin",
-  "physics.observer.spacetime.kerr_newman",
-  "physics.observer.universe",
+  "physics.observer.spacetime.reheating",
   "physics.observer.atoms.coulomb_from_the_net",
   "physics.observer.atoms.hydrogen",
   "physics.observer.atoms.targets",
   "physics.observer.atoms.valence",
   "physics.observer.atoms.walkers.signed",
   "physics.observer.light.kernel",
-  "physics.observer.matter.star",
-  "physics.observer.matter.thermo.temperature",
-  "physics.observer.nuclei.decays",
-  "physics.observer.nuclei.deformation",
-  "physics.observer.nuclei.nucleus_views",
+  "physics.observer.nuclei.end_of_table",
   "physics.observer.particles.angle_guesses",
-  "physics.observer.particles.anomalous_moment",
   "physics.observer.particles.mass_law_guesses",
   "physics.observer.particles.mixing",
   "physics.observer.particles.pmns_guesses",
   "physics.observer.particles.quark_colour",
-  "physics.observer.sheets.storeys",
-  "physics.modem.interaction",
-  "physics.observer.spacetime.fluid",
   "physics.observer.atoms.correlated",
   "physics.observer.atoms.field.self_consistent",
   "physics.observer.atoms.walkers.cloud",
   "physics.observer.light.views",
-  "physics.observer.matter.crust",
+  "physics.observer.matter.star",
   "physics.observer.matter.thermo.boltzmann",
-  "physics.observer.matter.thermo.ions",
-  "physics.observer.matter.thermo.superconductivity",
-  "physics.observer.matter.white_dwarf",
   "physics.observer.molecules.hydrogen",
+  "physics.observer.nuclei.decays",
   "physics.observer.particles.mixing_broken",
   "physics.observer.particles.neutron_proton_step",
   "physics.observer.particles.pmns_turn",
-  "physics.modem.coincidence",
   "physics.observer.atoms.field.hartree_fock",
+  "physics.observer.matter.crust",
+  "physics.observer.matter.thermo.ions",
+  "physics.observer.matter.thermo.superconductivity",
+  "physics.observer.matter.white_dwarf",
   "physics.observer.molecules.water",
   "physics.observer.particles.family_ladder",
   "physics.observer.particles.pmns_tick",
-  "physics.modem.cold_start",
   "physics.observer.atoms.atom",
   "physics.observer.atoms.element_views",
   "physics.observer.atoms.field.correlation",
@@ -309,7 +312,6 @@
   "physics.observer.molecules.water_views",
   "physics.observer.particles.koide_table",
   "physics.observer.particles.rolling_triangle",
-  "physics.observer.spacetime.reheating",
   "physics.observer.atoms",
   "physics.observer.atoms.many_electron",
   "physics.observer.atoms.spin_orbit",
@@ -408,6 +410,7 @@
   "physics.modem.stack.order_tick": 4,
   "physics.modem.translation": 4,
   "physics.observer.spacetime.net": 4,
+  "physics.observer.dictionary.names": 4,
   "physics.observer.atoms.field.screened": 4,
   "physics.observer.light.fock": 4,
   "physics.observer.nuclei.sweep": 4,
@@ -425,8 +428,11 @@
   "physics.machine.holon": 5,
   "physics.modem.day_sums": 5,
   "physics.modem.demodulation.durations": 5,
+  "physics.modem.modem": 5,
   "physics.modem.modulation.tick_laws": 5,
+  "physics.modem.modulation.two_ticks": 5,
   "physics.modem.reach": 5,
+  "physics.modem.screen.chain": 5,
   "physics.modem.screen.feynman": 5,
   "physics.modem.stack.levels": 5,
   "physics.modem.translation.condensate": 5,
@@ -447,35 +453,61 @@
   "physics.modem.stack.bit_readings": 6,
   "physics.modem.stack.frame": 6,
   "physics.modem.stack.signs": 6,
+  "physics.modem.translation.angular_momentum": 6,
+  "physics.modem.translation.trinification": 6,
   "physics.observer.cosmos": 6,
+  "physics.observer": 6,
   "physics.data.superconductor_gaps": 6,
   "physics.observer.matter.thermo.bits": 6,
   "physics.observer.nuclei.chart": 6,
   "physics.observer.sheets.unskew": 6,
   "physics.modem.demodulation.two_pairs": 7,
   "physics.modem.screen.layers": 7,
+  "physics.modem.screen.quasicrystal": 7,
+  "physics.modem.screen.raster": 7,
+  "physics.modem.screen.tick_screen": 7,
   "physics.modem.stack.bodies": 7,
   "physics.modem.stack.size_two": 7,
+  "physics.modem.translation.momentum": 7,
   "physics.modem.translation.screening": 7,
+  "physics.modem.translation.walk_spin": 7,
   "physics.modem.twos": 7,
   "physics.observer.spacetime.gravity": 7,
   "physics.observer.light": 7,
+  "physics.observer.matter.thermo.moving": 7,
   "physics.observer.sheets.machine_sheet": 7,
   "physics.observer.sheets.views_sheet": 7,
   "physics.modem.modulation.mass_scale": 8,
+  "physics.modem.modulation.tick_sides": 8,
   "physics.modem.modulation.why_sides": 8,
   "physics.modem.projection.lens": 8,
   "physics.modem.projection.reading_point": 8,
   "physics.modem.translation.unification": 8,
   "physics.modem.projection.screen_turns": 8,
+  "physics.modem.screen.chronon_meetings": 8,
+  "physics.modem.screen.fluid": 8,
+  "physics.modem.screen.photon": 8,
+  "physics.modem.screen.quasicrystal_meetings": 8,
+  "physics.modem.screen.raster_meetings": 8,
   "physics.modem.screen.screen_depth": 8,
+  "physics.modem.stack.headings": 8,
+  "physics.modem.translation.families_from_the_side": 8,
+  "physics.modem.translation.hand_flip": 8,
+  "physics.modem.translation.x_spin": 8,
   "physics.observer.spacetime.freeze": 8,
   "physics.observer.spacetime.horizons": 8,
   "physics.observer.spacetime.two_bodies": 8,
   "physics.observer.nuclei.census": 8,
   "physics.observer.quantum.gravity_entangles": 8,
+  "physics.modem.demodulation.meeting": 9,
+  "physics.modem.modulation.lepton_power": 9,
+  "physics.modem.screen.meeting_fluid": 9,
+  "physics.modem.screen.meetings": 9,
+  "physics.modem.screen.places": 9,
   "physics.modem.screen.screen_algebra": 9,
+  "physics.modem.stack.boosts": 9,
   "physics.modem.translation.action": 9,
+  "physics.modem.translation.family_wheel": 9,
   "physics.observer.spacetime.echoes": 9,
   "physics.observer.spacetime.spinning": 9,
   "physics.observer.spacetime.evaporation": 9,
@@ -484,115 +516,88 @@
   "physics.observer.atoms.lamb": 9,
   "physics.observer.atoms.lamb_orders": 9,
   "physics.observer.nuclei.force.exchange": 9,
+  "physics.modem.body": 10,
+  "physics.modem.screen.meeting_rule": 10,
+  "physics.observer.spacetime.fluid": 10,
+  "physics.observer.spacetime.kerr_newman": 10,
   "physics.observer.spacetime.pair_freeze_out": 10,
   "physics.observer.dictionary": 10,
-  "physics.observer.nuclei.few_body": 10,
+  "physics.observer.dictionary.numbers": 10,
   "physics.observer.nuclei.force.day_product": 10,
   "physics.observer.nuclei.seesaws": 10,
   "physics.observer.nuclei.slots": 10,
   "physics.observer.nuclei.spin_isospin": 10,
   "physics.observer.atoms.transitions": 10,
-  "physics.modem.modem": 11,
-  "physics.modem.modulation.lepton_power": 11,
-  "physics.modem.modulation.two_ticks": 11,
-  "physics.modem.screen.chain": 11,
-  "physics.modem.screen.raster": 11,
+  "physics.observer.matter.thermo.temperature": 10,
+  "physics.modem.interaction": 11,
+  "physics.observer.universe": 11,
   "physics.observer.light.coupling": 11,
   "physics.observer.matter.thermo.information": 11,
-  "physics.observer.nuclei.chart_shake": 11,
-  "physics.observer.nuclei.force.period_product": 11,
-  "physics.observer.nuclei.nucleus": 11,
+  "physics.observer.nuclei.few_body": 11,
+  "physics.observer.nuclei.nucleus_views": 11,
   "physics.observer.nuclei.one_holon": 11,
+  "physics.observer.particles.anomalous_moment": 11,
   "physics.observer.particles.hadrons": 11,
   "physics.observer.particles.kinematics": 11,
   "physics.observer.particles.masses": 11,
   "physics.observer.particles.quark_angle": 11,
   "physics.observer.particles.vertices": 11,
-  "physics.modem.screen.chronon_meetings": 12,
-  "physics.modem.screen.photon": 12,
-  "physics.modem.screen.quasicrystal": 12,
-  "physics.modem.screen.raster_meetings": 12,
-  "physics.modem.screen.tick_screen": 12,
-  "physics.modem.stack.headings": 12,
-  "physics.modem.translation.angular_momentum": 12,
-  "physics.modem.translation.momentum": 12,
-  "physics.modem.translation.trinification": 12,
-  "physics.observer": 12,
+  "physics.observer.sheets.storeys": 11,
+  "physics.modem.coincidence": 12,
+  "physics.observer.matter.thermo.entropy": 12,
   "physics.observer.matter.thermo.kinematics": 12,
   "physics.observer.matter.thermo.modem_information": 12,
-  "physics.observer.nuclei": 12,
-  "physics.observer.nuclei.established": 12,
+  "physics.observer.nuclei.chart_shake": 12,
+  "physics.observer.nuclei.force.period_product": 12,
+  "physics.observer.nuclei.nucleon_views": 12,
+  "physics.observer.nuclei.nucleus": 12,
+  "physics.observer.nuclei.rotor": 12,
   "physics.observer.particles.composites": 12,
   "physics.observer.particles.r_series": 12,
   "physics.observer.pipeline": 12,
-  "physics.modem.demodulation.meeting": 13,
-  "physics.modem.modulation.tick_sides": 13,
-  "physics.modem.screen.fluid": 13,
-  "physics.modem.screen.meetings": 13,
-  "physics.modem.screen.places": 13,
-  "physics.modem.screen.quasicrystal_meetings": 13,
-  "physics.modem.stack.boosts": 13,
-  "physics.modem.translation.families_from_the_side": 13,
-  "physics.modem.translation.walk_spin": 13,
+  "physics.modem.cold_start": 13,
   "physics.observer.atoms.on_the_net": 13,
   "physics.observer.atoms.recoil": 13,
   "physics.observer.atoms.walkers.feynman_kac": 13,
   "physics.observer.quantum.thread": 13,
-  "physics.observer.matter.thermo.entropy": 13,
-  "physics.observer.matter.thermo.moving": 13,
   "physics.observer.matter.thermo.surface_bits": 13,
-  "physics.observer.nuclei.end_of_table": 13,
-  "physics.observer.nuclei.nucleon_views": 13,
-  "physics.observer.nuclei.rotor": 13,
+  "physics.observer.nuclei": 13,
+  "physics.observer.nuclei.deformation": 13,
+  "physics.observer.nuclei.established": 13,
   "physics.observer.particles.hand_pairing": 13,
   "physics.observer.sheets.rotation_sheet": 13,
-  "physics.modem.body": 14,
-  "physics.modem.screen.meeting_fluid": 14,
-  "physics.modem.screen.meeting_rule": 14,
-  "physics.modem.translation.family_wheel": 14,
-  "physics.modem.translation.hand_flip": 14,
-  "physics.modem.translation.x_spin": 14,
-  "physics.observer.spacetime.kerr_newman": 14,
-  "physics.observer.universe": 14,
+  "physics.observer.spacetime.reheating": 14,
   "physics.observer.atoms.coulomb_from_the_net": 14,
   "physics.observer.atoms.hydrogen": 14,
   "physics.observer.atoms.targets": 14,
   "physics.observer.atoms.valence": 14,
   "physics.observer.atoms.walkers.signed": 14,
   "physics.observer.light.kernel": 14,
-  "physics.observer.matter.star": 14,
-  "physics.observer.matter.thermo.temperature": 14,
-  "physics.observer.nuclei.decays": 14,
-  "physics.observer.nuclei.deformation": 14,
-  "physics.observer.nuclei.nucleus_views": 14,
+  "physics.observer.nuclei.end_of_table": 14,
   "physics.observer.particles.angle_guesses": 14,
-  "physics.observer.particles.anomalous_moment": 14,
   "physics.observer.particles.mass_law_guesses": 14,
   "physics.observer.particles.mixing": 14,
   "physics.observer.particles.pmns_guesses": 14,
   "physics.observer.particles.quark_colour": 14,
-  "physics.observer.sheets.storeys": 14,
-  "physics.modem.interaction": 15,
-  "physics.observer.spacetime.fluid": 15,
   "physics.observer.atoms.correlated": 15,
   "physics.observer.atoms.field.self_consistent": 15,
   "physics.observer.atoms.walkers.cloud": 15,
   "physics.observer.light.views": 15,
-  "physics.observer.matter.crust": 15,
+  "physics.observer.matter.star": 15,
   "physics.observer.matter.thermo.boltzmann": 15,
-  "physics.observer.matter.thermo.ions": 15,
-  "physics.observer.matter.thermo.superconductivity": 15,
-  "physics.observer.matter.white_dwarf": 15,
   "physics.observer.molecules.hydrogen": 15,
+  "physics.observer.nuclei.decays": 15,
   "physics.observer.particles.mixing_broken": 15,
   "physics.observer.particles.neutron_proton_step": 15,
   "physics.observer.particles.pmns_turn": 15,
-  "physics.modem.coincidence": 16,
   "physics.observer.atoms.field.hartree_fock": 16,
+  "physics.observer.matter.crust": 16,
+  "physics.observer.matter.thermo.ions": 16,
+  "physics.observer.matter.thermo.superconductivity": 16,
+  "physics.observer.matter.white_dwarf": 16,
   "physics.observer.molecules.water": 16,
   "physics.observer.particles.family_ladder": 16,
   "physics.observer.particles.pmns_tick": 16,
-  "physics.modem.cold_start": 17,
   "physics.observer.atoms.atom": 17,
   "physics.observer.atoms.element_views": 17,
   "physics.observer.atoms.field.correlation": 17,
@@ -601,7 +606,6 @@
   "physics.observer.molecules.water_views": 17,
   "physics.observer.particles.koide_table": 17,
   "physics.observer.particles.rolling_triangle": 17,
-  "physics.observer.spacetime.reheating": 18,
   "physics.observer.atoms": 18,
   "physics.observer.atoms.many_electron": 18,
   "physics.observer.atoms.spin_orbit": 18,
@@ -700,6 +704,7 @@
   "physics.modem.stack.order_tick": "modem",
   "physics.modem.translation": "modem",
   "physics.observer.spacetime.net": "space-time",
+  "physics.observer.dictionary.names": "dictionary",
   "physics.observer.atoms.field.screened": "application",
   "physics.observer.light.fock": "application",
   "physics.observer.nuclei.sweep": "application",
@@ -717,8 +722,11 @@
   "physics.machine.holon": "machine",
   "physics.modem.day_sums": "modem",
   "physics.modem.demodulation.durations": "modem",
+  "physics.modem.modem": "modem",
   "physics.modem.modulation.tick_laws": "modem",
+  "physics.modem.modulation.two_ticks": "modem",
   "physics.modem.reach": "modem",
+  "physics.modem.screen.chain": "modem",
   "physics.modem.screen.feynman": "modem",
   "physics.modem.stack.levels": "modem",
   "physics.modem.translation.condensate": "modem",
@@ -739,35 +747,61 @@
   "physics.modem.stack.bit_readings": "modem",
   "physics.modem.stack.frame": "modem",
   "physics.modem.stack.signs": "modem",
+  "physics.modem.translation.angular_momentum": "modem",
+  "physics.modem.translation.trinification": "modem",
   "physics.observer.cosmos": "space-time",
+  "physics.observer": "observer",
   "physics.data.superconductor_gaps": "application",
   "physics.observer.matter.thermo.bits": "application",
   "physics.observer.nuclei.chart": "application",
   "physics.observer.sheets.unskew": "application",
   "physics.modem.demodulation.two_pairs": "modem",
   "physics.modem.screen.layers": "modem",
+  "physics.modem.screen.quasicrystal": "modem",
+  "physics.modem.screen.raster": "modem",
+  "physics.modem.screen.tick_screen": "modem",
   "physics.modem.stack.bodies": "modem",
   "physics.modem.stack.size_two": "modem",
+  "physics.modem.translation.momentum": "modem",
   "physics.modem.translation.screening": "modem",
+  "physics.modem.translation.walk_spin": "modem",
   "physics.modem.twos": "modem",
   "physics.observer.spacetime.gravity": "space-time",
   "physics.observer.light": "application",
+  "physics.observer.matter.thermo.moving": "application",
   "physics.observer.sheets.machine_sheet": "application",
   "physics.observer.sheets.views_sheet": "application",
   "physics.modem.modulation.mass_scale": "modem",
+  "physics.modem.modulation.tick_sides": "modem",
   "physics.modem.modulation.why_sides": "modem",
   "physics.modem.projection.lens": "modem",
   "physics.modem.projection.reading_point": "modem",
   "physics.modem.translation.unification": "modem",
   "physics.modem.projection.screen_turns": "modem",
+  "physics.modem.screen.chronon_meetings": "modem",
+  "physics.modem.screen.fluid": "modem",
+  "physics.modem.screen.photon": "modem",
+  "physics.modem.screen.quasicrystal_meetings": "modem",
+  "physics.modem.screen.raster_meetings": "modem",
   "physics.modem.screen.screen_depth": "modem",
+  "physics.modem.stack.headings": "modem",
+  "physics.modem.translation.families_from_the_side": "modem",
+  "physics.modem.translation.hand_flip": "modem",
+  "physics.modem.translation.x_spin": "modem",
   "physics.observer.spacetime.freeze": "space-time",
   "physics.observer.spacetime.horizons": "space-time",
   "physics.observer.spacetime.two_bodies": "space-time",
   "physics.observer.nuclei.census": "application",
   "physics.observer.quantum.gravity_entangles": "application",
+  "physics.modem.demodulation.meeting": "modem",
+  "physics.modem.modulation.lepton_power": "modem",
+  "physics.modem.screen.meeting_fluid": "modem",
+  "physics.modem.screen.meetings": "modem",
+  "physics.modem.screen.places": "modem",
   "physics.modem.screen.screen_algebra": "modem",
+  "physics.modem.stack.boosts": "modem",
   "physics.modem.translation.action": "modem",
+  "physics.modem.translation.family_wheel": "modem",
   "physics.observer.spacetime.echoes": "space-time",
   "physics.observer.spacetime.spinning": "space-time",
   "physics.observer.spacetime.evaporation": "space-time",
@@ -776,115 +810,88 @@
   "physics.observer.atoms.lamb": "application",
   "physics.observer.atoms.lamb_orders": "application",
   "physics.observer.nuclei.force.exchange": "application",
+  "physics.modem.body": "modem",
+  "physics.modem.screen.meeting_rule": "modem",
+  "physics.observer.spacetime.fluid": "space-time",
+  "physics.observer.spacetime.kerr_newman": "space-time",
   "physics.observer.spacetime.pair_freeze_out": "space-time",
   "physics.observer.dictionary": "dictionary",
-  "physics.observer.nuclei.few_body": "application",
+  "physics.observer.dictionary.numbers": "dictionary",
   "physics.observer.nuclei.force.day_product": "application",
   "physics.observer.nuclei.seesaws": "application",
   "physics.observer.nuclei.slots": "application",
   "physics.observer.nuclei.spin_isospin": "application",
   "physics.observer.atoms.transitions": "application",
-  "physics.modem.modem": "modem",
-  "physics.modem.modulation.lepton_power": "modem",
-  "physics.modem.modulation.two_ticks": "modem",
-  "physics.modem.screen.chain": "modem",
-  "physics.modem.screen.raster": "modem",
+  "physics.observer.matter.thermo.temperature": "application",
+  "physics.modem.interaction": "modem",
+  "physics.observer.universe": "universe",
   "physics.observer.light.coupling": "application",
   "physics.observer.matter.thermo.information": "application",
-  "physics.observer.nuclei.chart_shake": "application",
-  "physics.observer.nuclei.force.period_product": "application",
-  "physics.observer.nuclei.nucleus": "application",
+  "physics.observer.nuclei.few_body": "application",
+  "physics.observer.nuclei.nucleus_views": "application",
   "physics.observer.nuclei.one_holon": "application",
+  "physics.observer.particles.anomalous_moment": "application",
   "physics.observer.particles.hadrons": "application",
   "physics.observer.particles.kinematics": "application",
   "physics.observer.particles.masses": "application",
   "physics.observer.particles.quark_angle": "application",
   "physics.observer.particles.vertices": "application",
-  "physics.modem.screen.chronon_meetings": "modem",
-  "physics.modem.screen.photon": "modem",
-  "physics.modem.screen.quasicrystal": "modem",
-  "physics.modem.screen.raster_meetings": "modem",
-  "physics.modem.screen.tick_screen": "modem",
-  "physics.modem.stack.headings": "modem",
-  "physics.modem.translation.angular_momentum": "modem",
-  "physics.modem.translation.momentum": "modem",
-  "physics.modem.translation.trinification": "modem",
-  "physics.observer": "observer",
+  "physics.observer.sheets.storeys": "application",
+  "physics.modem.coincidence": "modem",
+  "physics.observer.matter.thermo.entropy": "application",
   "physics.observer.matter.thermo.kinematics": "application",
   "physics.observer.matter.thermo.modem_information": "application",
-  "physics.observer.nuclei": "application",
-  "physics.observer.nuclei.established": "application",
+  "physics.observer.nuclei.chart_shake": "application",
+  "physics.observer.nuclei.force.period_product": "application",
+  "physics.observer.nuclei.nucleon_views": "application",
+  "physics.observer.nuclei.nucleus": "application",
+  "physics.observer.nuclei.rotor": "application",
   "physics.observer.particles.composites": "application",
   "physics.observer.particles.r_series": "application",
   "physics.observer.pipeline": "application",
-  "physics.modem.demodulation.meeting": "modem",
-  "physics.modem.modulation.tick_sides": "modem",
-  "physics.modem.screen.fluid": "modem",
-  "physics.modem.screen.meetings": "modem",
-  "physics.modem.screen.places": "modem",
-  "physics.modem.screen.quasicrystal_meetings": "modem",
-  "physics.modem.stack.boosts": "modem",
-  "physics.modem.translation.families_from_the_side": "modem",
-  "physics.modem.translation.walk_spin": "modem",
+  "physics.modem.cold_start": "modem",
   "physics.observer.atoms.on_the_net": "application",
   "physics.observer.atoms.recoil": "application",
   "physics.observer.atoms.walkers.feynman_kac": "application",
   "physics.observer.quantum.thread": "application",
-  "physics.observer.matter.thermo.entropy": "application",
-  "physics.observer.matter.thermo.moving": "application",
   "physics.observer.matter.thermo.surface_bits": "application",
-  "physics.observer.nuclei.end_of_table": "application",
-  "physics.observer.nuclei.nucleon_views": "application",
-  "physics.observer.nuclei.rotor": "application",
+  "physics.observer.nuclei": "application",
+  "physics.observer.nuclei.deformation": "application",
+  "physics.observer.nuclei.established": "application",
   "physics.observer.particles.hand_pairing": "application",
   "physics.observer.sheets.rotation_sheet": "application",
-  "physics.modem.body": "modem",
-  "physics.modem.screen.meeting_fluid": "modem",
-  "physics.modem.screen.meeting_rule": "modem",
-  "physics.modem.translation.family_wheel": "modem",
-  "physics.modem.translation.hand_flip": "modem",
-  "physics.modem.translation.x_spin": "modem",
-  "physics.observer.spacetime.kerr_newman": "space-time",
-  "physics.observer.universe": "universe",
+  "physics.observer.spacetime.reheating": "space-time",
   "physics.observer.atoms.coulomb_from_the_net": "application",
   "physics.observer.atoms.hydrogen": "application",
   "physics.observer.atoms.targets": "application",
   "physics.observer.atoms.valence": "application",
   "physics.observer.atoms.walkers.signed": "application",
   "physics.observer.light.kernel": "application",
-  "physics.observer.matter.star": "application",
-  "physics.observer.matter.thermo.temperature": "application",
-  "physics.observer.nuclei.decays": "application",
-  "physics.observer.nuclei.deformation": "application",
-  "physics.observer.nuclei.nucleus_views": "application",
+  "physics.observer.nuclei.end_of_table": "application",
   "physics.observer.particles.angle_guesses": "application",
-  "physics.observer.particles.anomalous_moment": "application",
   "physics.observer.particles.mass_law_guesses": "application",
   "physics.observer.particles.mixing": "application",
   "physics.observer.particles.pmns_guesses": "application",
   "physics.observer.particles.quark_colour": "application",
-  "physics.observer.sheets.storeys": "application",
-  "physics.modem.interaction": "modem",
-  "physics.observer.spacetime.fluid": "space-time",
   "physics.observer.atoms.correlated": "application",
   "physics.observer.atoms.field.self_consistent": "application",
   "physics.observer.atoms.walkers.cloud": "application",
   "physics.observer.light.views": "application",
-  "physics.observer.matter.crust": "application",
+  "physics.observer.matter.star": "application",
   "physics.observer.matter.thermo.boltzmann": "application",
-  "physics.observer.matter.thermo.ions": "application",
-  "physics.observer.matter.thermo.superconductivity": "application",
-  "physics.observer.matter.white_dwarf": "application",
   "physics.observer.molecules.hydrogen": "application",
+  "physics.observer.nuclei.decays": "application",
   "physics.observer.particles.mixing_broken": "application",
   "physics.observer.particles.neutron_proton_step": "application",
   "physics.observer.particles.pmns_turn": "application",
-  "physics.modem.coincidence": "modem",
   "physics.observer.atoms.field.hartree_fock": "application",
+  "physics.observer.matter.crust": "application",
+  "physics.observer.matter.thermo.ions": "application",
+  "physics.observer.matter.thermo.superconductivity": "application",
+  "physics.observer.matter.white_dwarf": "application",
   "physics.observer.molecules.water": "application",
   "physics.observer.particles.family_ladder": "application",
   "physics.observer.particles.pmns_tick": "application",
-  "physics.modem.cold_start": "modem",
   "physics.observer.atoms.atom": "application",
   "physics.observer.atoms.element_views": "application",
   "physics.observer.atoms.field.correlation": "application",
@@ -893,7 +900,6 @@
   "physics.observer.molecules.water_views": "application",
   "physics.observer.particles.koide_table": "application",
   "physics.observer.particles.rolling_triangle": "application",
-  "physics.observer.spacetime.reheating": "space-time",
   "physics.observer.atoms": "application",
   "physics.observer.atoms.many_electron": "application",
   "physics.observer.atoms.spin_orbit": "application",
@@ -1494,6 +1500,13 @@
    "band": 4,
    "size": 1,
    "modules": [
+    "physics.observer.dictionary.names"
+   ]
+  },
+  {
+   "band": 4,
+   "size": 1,
+   "modules": [
     "physics.observer.atoms.field.screened"
    ]
   },
@@ -1613,6 +1626,13 @@
    "band": 5,
    "size": 1,
    "modules": [
+    "physics.modem.modem"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
     "physics.modem.modulation.tick_laws"
    ]
   },
@@ -1620,7 +1640,21 @@
    "band": 5,
    "size": 1,
    "modules": [
+    "physics.modem.modulation.two_ticks"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
     "physics.modem.reach"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.chain"
    ]
   },
   {
@@ -1767,7 +1801,28 @@
    "band": 6,
    "size": 1,
    "modules": [
+    "physics.modem.translation.angular_momentum"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
+    "physics.modem.translation.trinification"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
     "physics.observer.cosmos"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
+    "physics.observer"
    ]
   },
   {
@@ -1816,6 +1871,27 @@
    "band": 7,
    "size": 1,
    "modules": [
+    "physics.modem.screen.quasicrystal"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.raster"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.tick_screen"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
     "physics.modem.stack.bodies"
    ]
   },
@@ -1830,7 +1906,21 @@
    "band": 7,
    "size": 1,
    "modules": [
+    "physics.modem.translation.momentum"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
     "physics.modem.translation.screening"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.translation.walk_spin"
    ]
   },
   {
@@ -1858,6 +1948,13 @@
    "band": 7,
    "size": 1,
    "modules": [
+    "physics.observer.matter.thermo.moving"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
     "physics.observer.sheets.machine_sheet"
    ]
   },
@@ -1873,6 +1970,13 @@
    "size": 1,
    "modules": [
     "physics.modem.modulation.mass_scale"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.modulation.tick_sides"
    ]
   },
   {
@@ -1908,7 +2012,70 @@
    "band": 8,
    "size": 1,
    "modules": [
+    "physics.modem.screen.chronon_meetings"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.fluid"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.photon"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.quasicrystal_meetings"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.raster_meetings"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
     "physics.modem.screen.screen_depth"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.headings"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.translation.families_from_the_side"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.translation.hand_flip"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.translation.x_spin"
    ]
   },
   {
@@ -1950,6 +2117,41 @@
    "band": 9,
    "size": 1,
    "modules": [
+    "physics.modem.demodulation.meeting"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
+    "physics.modem.modulation.lepton_power"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.meeting_fluid"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.meetings"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.places"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
     "physics.modem.screen.screen_algebra"
    ]
   },
@@ -1957,7 +2159,21 @@
    "band": 9,
    "size": 1,
    "modules": [
+    "physics.modem.stack.boosts"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
     "physics.modem.translation.action"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
+    "physics.modem.translation.family_wheel"
    ]
   },
   {
@@ -2008,6 +2224,34 @@
    "band": 10,
    "size": 1,
    "modules": [
+    "physics.modem.body"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.modem.screen.meeting_rule"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.observer.spacetime.fluid"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.observer.spacetime.kerr_newman"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
     "physics.observer.spacetime.pair_freeze_out"
    ]
   },
@@ -2016,7 +2260,7 @@
    "size": 6,
    "modules": [
     "physics.observer.dictionary",
-    "physics.observer.nuclei.few_body",
+    "physics.observer.dictionary.numbers",
     "physics.observer.nuclei.force.day_product",
     "physics.observer.nuclei.seesaws",
     "physics.observer.nuclei.slots",
@@ -2031,38 +2275,24 @@
    ]
   },
   {
-   "band": 11,
+   "band": 10,
    "size": 1,
    "modules": [
-    "physics.modem.modem"
+    "physics.observer.matter.thermo.temperature"
    ]
   },
   {
    "band": 11,
    "size": 1,
    "modules": [
-    "physics.modem.modulation.lepton_power"
+    "physics.modem.interaction"
    ]
   },
   {
    "band": 11,
    "size": 1,
    "modules": [
-    "physics.modem.modulation.two_ticks"
-   ]
-  },
-  {
-   "band": 11,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.chain"
-   ]
-  },
-  {
-   "band": 11,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.raster"
+    "physics.observer.universe"
    ]
   },
   {
@@ -2083,21 +2313,14 @@
    "band": 11,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei.chart_shake"
+    "physics.observer.nuclei.few_body"
    ]
   },
   {
    "band": 11,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei.force.period_product"
-   ]
-  },
-  {
-   "band": 11,
-   "size": 1,
-   "modules": [
-    "physics.observer.nuclei.nucleus"
+    "physics.observer.nuclei.nucleus_views"
    ]
   },
   {
@@ -2105,6 +2328,13 @@
    "size": 1,
    "modules": [
     "physics.observer.nuclei.one_holon"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.anomalous_moment"
    ]
   },
   {
@@ -2143,73 +2373,24 @@
    ]
   },
   {
-   "band": 12,
+   "band": 11,
    "size": 1,
    "modules": [
-    "physics.modem.screen.chronon_meetings"
+    "physics.observer.sheets.storeys"
    ]
   },
   {
    "band": 12,
    "size": 1,
    "modules": [
-    "physics.modem.screen.photon"
+    "physics.modem.coincidence"
    ]
   },
   {
    "band": 12,
    "size": 1,
    "modules": [
-    "physics.modem.screen.quasicrystal"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.raster_meetings"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.tick_screen"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.modem.stack.headings"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.angular_momentum"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.momentum"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.trinification"
-   ]
-  },
-  {
-   "band": 12,
-   "size": 1,
-   "modules": [
-    "physics.observer"
+    "physics.observer.matter.thermo.entropy"
    ]
   },
   {
@@ -2230,14 +2411,35 @@
    "band": 12,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei"
+    "physics.observer.nuclei.chart_shake"
    ]
   },
   {
    "band": 12,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei.established"
+    "physics.observer.nuclei.force.period_product"
+   ]
+  },
+  {
+   "band": 12,
+   "size": 1,
+   "modules": [
+    "physics.observer.nuclei.nucleon_views"
+   ]
+  },
+  {
+   "band": 12,
+   "size": 1,
+   "modules": [
+    "physics.observer.nuclei.nucleus"
+   ]
+  },
+  {
+   "band": 12,
+   "size": 1,
+   "modules": [
+    "physics.observer.nuclei.rotor"
    ]
   },
   {
@@ -2265,63 +2467,7 @@
    "band": 13,
    "size": 1,
    "modules": [
-    "physics.modem.demodulation.meeting"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.modulation.tick_sides"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.fluid"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.meetings"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.places"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.quasicrystal_meetings"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.stack.boosts"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.families_from_the_side"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.walk_spin"
+    "physics.modem.cold_start"
    ]
   },
   {
@@ -2338,20 +2484,6 @@
    "band": 13,
    "size": 1,
    "modules": [
-    "physics.observer.matter.thermo.entropy"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
-    "physics.observer.matter.thermo.moving"
-   ]
-  },
-  {
-   "band": 13,
-   "size": 1,
-   "modules": [
     "physics.observer.matter.thermo.surface_bits"
    ]
   },
@@ -2359,21 +2491,21 @@
    "band": 13,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei.end_of_table"
+    "physics.observer.nuclei"
    ]
   },
   {
    "band": 13,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei.nucleon_views"
+    "physics.observer.nuclei.deformation"
    ]
   },
   {
    "band": 13,
    "size": 1,
    "modules": [
-    "physics.observer.nuclei.rotor"
+    "physics.observer.nuclei.established"
    ]
   },
   {
@@ -2394,56 +2526,7 @@
    "band": 14,
    "size": 1,
    "modules": [
-    "physics.modem.body"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.meeting_fluid"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.modem.screen.meeting_rule"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.family_wheel"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.hand_flip"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.modem.translation.x_spin"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.spacetime.kerr_newman"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.universe"
+    "physics.observer.spacetime.reheating"
    ]
   },
   {
@@ -2492,35 +2575,7 @@
    "band": 14,
    "size": 1,
    "modules": [
-    "physics.observer.matter.star"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.matter.thermo.temperature"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.nuclei.decays"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.nuclei.deformation"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.nuclei.nucleus_views"
+    "physics.observer.nuclei.end_of_table"
    ]
   },
   {
@@ -2528,13 +2583,6 @@
    "size": 1,
    "modules": [
     "physics.observer.particles.angle_guesses"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.particles.anomalous_moment"
    ]
   },
   {
@@ -2563,27 +2611,6 @@
    "size": 1,
    "modules": [
     "physics.observer.particles.quark_colour"
-   ]
-  },
-  {
-   "band": 14,
-   "size": 1,
-   "modules": [
-    "physics.observer.sheets.storeys"
-   ]
-  },
-  {
-   "band": 15,
-   "size": 1,
-   "modules": [
-    "physics.modem.interaction"
-   ]
-  },
-  {
-   "band": 15,
-   "size": 1,
-   "modules": [
-    "physics.observer.spacetime.fluid"
    ]
   },
   {
@@ -2618,7 +2645,7 @@
    "band": 15,
    "size": 1,
    "modules": [
-    "physics.observer.matter.crust"
+    "physics.observer.matter.star"
    ]
   },
   {
@@ -2630,24 +2657,16 @@
   },
   {
    "band": 15,
-   "size": 2,
-   "modules": [
-    "physics.observer.matter.thermo.ions",
-    "physics.observer.matter.thermo.superconductivity"
-   ]
-  },
-  {
-   "band": 15,
-   "size": 1,
-   "modules": [
-    "physics.observer.matter.white_dwarf"
-   ]
-  },
-  {
-   "band": 15,
    "size": 1,
    "modules": [
     "physics.observer.molecules.hydrogen"
+   ]
+  },
+  {
+   "band": 15,
+   "size": 1,
+   "modules": [
+    "physics.observer.nuclei.decays"
    ]
   },
   {
@@ -2675,14 +2694,29 @@
    "band": 16,
    "size": 1,
    "modules": [
-    "physics.modem.coincidence"
+    "physics.observer.atoms.field.hartree_fock"
    ]
   },
   {
    "band": 16,
    "size": 1,
    "modules": [
-    "physics.observer.atoms.field.hartree_fock"
+    "physics.observer.matter.crust"
+   ]
+  },
+  {
+   "band": 16,
+   "size": 2,
+   "modules": [
+    "physics.observer.matter.thermo.ions",
+    "physics.observer.matter.thermo.superconductivity"
+   ]
+  },
+  {
+   "band": 16,
+   "size": 1,
+   "modules": [
+    "physics.observer.matter.white_dwarf"
    ]
   },
   {
@@ -2704,13 +2738,6 @@
    "size": 1,
    "modules": [
     "physics.observer.particles.pmns_tick"
-   ]
-  },
-  {
-   "band": 17,
-   "size": 1,
-   "modules": [
-    "physics.modem.cold_start"
    ]
   },
   {
@@ -2767,13 +2794,6 @@
    "size": 1,
    "modules": [
     "physics.observer.particles.rolling_triangle"
-   ]
-  },
-  {
-   "band": 18,
-   "size": 1,
-   "modules": [
-    "physics.observer.spacetime.reheating"
    ]
   },
   {
@@ -2939,42 +2959,27 @@
   {
    "modules": [
     "physics.observer.dictionary",
-    "physics.observer.nuclei.few_body",
+    "physics.observer.dictionary.numbers",
     "physics.observer.nuclei.force.day_product",
     "physics.observer.nuclei.seesaws",
     "physics.observer.nuclei.slots",
     "physics.observer.nuclei.spin_isospin"
    ],
    "size": 6,
-   "reason": "dictionary imports spin_isospin at top level while seesaws/slots/few_body lazily import dictionary",
+   "reason": "the dictionary's numbers lazily import seesaws and spin_isospin (a body's roots, a nucleus's machine output) while seesaws, slots and day_product import the dictionary for names and hour_pair; the dictionary's names are in no cycle: they import only the mathematics",
    "edges": [
     {
      "from": "physics.observer.dictionary",
-     "to": "physics.observer.nuclei.few_body",
-     "kind": "lazy"
-    },
-    {
-     "from": "physics.observer.dictionary",
-     "to": "physics.observer.nuclei.seesaws",
-     "kind": "lazy"
-    },
-    {
-     "from": "physics.observer.dictionary",
-     "to": "physics.observer.nuclei.spin_isospin",
+     "to": "physics.observer.dictionary.numbers",
      "kind": "top_level"
     },
     {
-     "from": "physics.observer.nuclei.few_body",
+     "from": "physics.observer.dictionary.numbers",
      "to": "physics.observer.nuclei.seesaws",
      "kind": "lazy"
     },
     {
-     "from": "physics.observer.nuclei.few_body",
-     "to": "physics.observer.nuclei.slots",
-     "kind": "lazy"
-    },
-    {
-     "from": "physics.observer.nuclei.few_body",
+     "from": "physics.observer.dictionary.numbers",
      "to": "physics.observer.nuclei.spin_isospin",
      "kind": "lazy"
     },
@@ -3112,26 +3117,14 @@
   },
   {
    "from": "physics.observer.dictionary",
-   "to": "physics.observer.nuclei.few_body"
+   "to": "physics.observer.dictionary.numbers"
   },
   {
-   "from": "physics.observer.dictionary",
+   "from": "physics.observer.dictionary.numbers",
    "to": "physics.observer.nuclei.seesaws"
   },
   {
-   "from": "physics.observer.dictionary",
-   "to": "physics.observer.nuclei.spin_isospin"
-  },
-  {
-   "from": "physics.observer.nuclei.few_body",
-   "to": "physics.observer.nuclei.seesaws"
-  },
-  {
-   "from": "physics.observer.nuclei.few_body",
-   "to": "physics.observer.nuclei.slots"
-  },
-  {
-   "from": "physics.observer.nuclei.few_body",
+   "from": "physics.observer.dictionary.numbers",
    "to": "physics.observer.nuclei.spin_isospin"
   },
   {
@@ -3171,7 +3164,6 @@
   "a_B": [
    "physics.observer.atoms.hydrogen",
    "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary",
    "physics.observer.light.fock"
   ],
   "alpha_em": [
@@ -3180,20 +3172,15 @@
    "physics.observer.atoms.hydrogen",
    "physics.observer.atoms.spin_orbit",
    "physics.observer.atoms.transitions",
-   "physics.observer.dictionary",
    "physics.observer.light.coupling",
    "physics.observer.molecules.molecule_views",
    "physics.observer.molecules.water_views",
    "physics.observer.scoreboard"
   ],
-  "alpha_one_loop_budget": [
-   "physics.observer.dictionary"
-  ],
   "antibody_reading": [
    "physics.modem.interaction"
   ],
   "beta_log_ft": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.decays"
   ],
   "bit_reading": [
@@ -3211,14 +3198,12 @@
    "physics.observer.spacetime.two_bodies"
   ],
   "boltzmann_day_period": [
-   "physics.observer.dictionary",
    "physics.observer.matter.thermo.boltzmann"
   ],
   "boltzmann_measure": [
    "physics.observer.matter.thermo.boltzmann"
   ],
   "chart_bit_positions": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake"
   ],
@@ -3231,13 +3216,11 @@
    "physics.observer.nuclei.rotor"
   ],
   "chart_count": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake",
    "physics.observer.nuclei.end_of_table"
   ],
   "chart_inner": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake"
   ],
@@ -3245,28 +3228,23 @@
    "physics.observer.nuclei.chart"
   ],
   "chart_layer": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake"
   ],
   "chart_left_out": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake"
   ],
   "chart_odd": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake"
   ],
   "chart_pair": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake",
    "physics.observer.nuclei.end_of_table"
   ],
   "chart_push": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake",
    "physics.observer.nuclei.end_of_table"
@@ -3281,32 +3259,34 @@
    "physics.modem.demodulation.meeting"
   ],
   "cut_and_project_radius": [
-   "physics.modem.screen",
-   "physics.observer.dictionary"
+   "physics.modem.screen"
   ],
   "cut_and_project_window": [
    "physics.modem.screen",
-   "physics.observer.atoms.hydrogen",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.hydrogen"
   ],
   "density_to_shares": [
    "physics.modem.cold_start"
   ],
   "deuteron_binding": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.end_of_table"
+  ],
+  "ecg_basis": [
+   "physics.observer.atoms.correlated"
+  ],
+  "echo_reflectivity": [
+   "physics.observer.spacetime.echoes"
   ],
   "echo_surface": [
    "physics.observer.spacetime.echoes",
    "physics.observer.spacetime.spinning"
   ],
   "echo_surface_links": [
-   "physics.observer.dictionary"
+   "physics.observer.spacetime.spinning"
   ],
   "electric_coupling": [
    "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary",
    "physics.observer.matter.thermo.information"
   ],
   "electron_screen": [
@@ -3318,7 +3298,6 @@
   ],
   "eps": [
    "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary",
    "physics.observer.matter.thermo.information",
    "physics.observer.pipeline"
   ],
@@ -3334,23 +3313,19 @@
    "physics.modem.coincidence"
   ],
   "fk_alpha": [
-   "physics.observer.atoms.walkers.feynman_kac",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.walkers.feynman_kac"
   ],
   "fk_box_L": [
-   "physics.observer.atoms.walkers.feynman_kac",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.walkers.feynman_kac"
   ],
   "fk_dtau": [
-   "physics.observer.atoms.walkers.feynman_kac",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.walkers.feynman_kac"
   ],
   "fk_sign_source": [
    "physics.observer.atoms.walkers.feynman_kac"
   ],
   "g": [
-   "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.on_the_net"
   ],
   "gravity_base_field": [
    "physics.observer.atoms.on_the_net",
@@ -3358,17 +3333,14 @@
   ],
   "gravity_full_turn": [
    "physics.modem.translation.screening",
-   "physics.observer.dictionary",
    "physics.observer.particles.anomalous_moment"
   ],
   "gravity_halvings": [
    "physics.modem.modulation.mass_scale",
    "physics.modem.modulation.tick_laws",
-   "physics.observer.dictionary",
    "physics.observer.sheets.storeys"
   ],
   "helium4_binding": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.chart_shake",
    "physics.observer.nuclei.end_of_table"
@@ -3383,7 +3355,6 @@
    "physics.observer.matter.thermo.boltzmann"
   ],
   "k_B": [
-   "physics.observer.dictionary",
    "physics.observer.matter.thermo.information",
    "physics.observer.matter.thermo.surface_bits"
   ],
@@ -3397,19 +3368,16 @@
    "physics.observer.atoms.lamb"
   ],
   "lamb_next_order": [
-   "physics.observer.atoms.lamb",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.lamb"
   ],
   "lamb_two_loop_kallen_sabry": [
    "physics.observer.atoms.lamb_orders"
   ],
   "lamb_two_loop_moment": [
-   "physics.observer.atoms.lamb_orders",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.lamb_orders"
   ],
   "lamb_two_loop_slope": [
-   "physics.observer.atoms.lamb_orders",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.lamb_orders"
   ],
   "law_alpha_tunnelling": [
    "physics.observer.nuclei.decays"
@@ -3440,14 +3408,12 @@
   ],
   "mass_angle": [
    "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary",
    "physics.observer.light.fock",
    "physics.observer.matter.thermo.boltzmann"
   ],
   "mass_ratio_mp_me": [
    "physics.observer.atoms.hydrogen",
    "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary",
    "physics.observer.molecules.hydrogen"
   ],
   "meeting_adds_place": [
@@ -3469,12 +3435,10 @@
    "physics.observer.spacetime.two_bodies"
   ],
   "net_box_L": [
-   "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.on_the_net"
   ],
   "net_levels_k": [
-   "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary"
+   "physics.observer.atoms.on_the_net"
   ],
   "net_potential": [
    "physics.observer.atoms.on_the_net"
@@ -3484,12 +3448,10 @@
    "physics.observer.particles.neutrino_table"
   ],
   "nucleon_spin_split": [
-   "physics.observer.dictionary",
    "physics.observer.nuclei.spin_isospin"
   ],
   "observer_depth": [
-   "physics.modem.projection.lens",
-   "physics.observer.dictionary"
+   "physics.modem.projection.lens"
   ],
   "observer_directions_continuous": [
    "physics.observer.quantum.born"
@@ -3503,7 +3465,6 @@
   ],
   "phase_window_radius_sq": [
    "physics.modem.screen",
-   "physics.observer.dictionary",
    "physics.observer.matter.thermo.information"
   ],
   "photon_screen": [
@@ -3530,21 +3491,16 @@
    "physics.observer.matter.thermo.information",
    "physics.observer.pipeline"
   ],
-  "renou_real_bound": [
-   "physics.observer.dictionary"
-  ],
   "ring_place_set_aside": [
    "physics.modem.coincidence",
    "physics.modem.interaction",
-   "physics.observer.dictionary"
+   "physics.observer.dictionary.numbers"
   ],
   "scoreboard_close": [
-   "physics.observer.dictionary",
    "physics.observer.scoreboard"
   ],
   "shell_drop": [
-   "physics.data.nist",
-   "physics.observer.dictionary"
+   "physics.data.nist"
   ],
   "spin_screening_law": [
    "physics.modem.translation.screening",
@@ -3556,7 +3512,6 @@
   ],
   "strong_per_day": [
    "physics.modem.modulation.tick_laws",
-   "physics.observer.dictionary",
    "physics.observer.particles.quark_angle",
    "physics.observer.particles.quark_colour"
   ],
@@ -3566,7 +3521,6 @@
   "thread_krylov": [
    "physics.observer.atoms.walkers.feynman_kac",
    "physics.observer.atoms.walkers.signed",
-   "physics.observer.dictionary",
    "physics.observer.quantum.thread"
   ],
   "tick_element": [
@@ -3577,7 +3531,6 @@
    "physics.math.alphabet",
    "physics.modem.translation.screening",
    "physics.observer.atoms.on_the_net",
-   "physics.observer.dictionary",
    "physics.observer.light.fock",
    "physics.observer.matter.thermo.boltzmann",
    "physics.observer.matter.thermo.information",
@@ -3588,7 +3541,6 @@
   ],
   "universe_combinations": [
    "physics.modem.modulation.tick_laws",
-   "physics.observer.dictionary",
    "physics.observer.sheets.cheatsheet",
    "physics.observer.sheets.storeys"
   ],
@@ -3596,8 +3548,7 @@
    "physics.observer.quantum.gravity_entangles"
   ],
   "weak_per_day": [
-   "physics.modem.modulation.tick_laws",
-   "physics.observer.dictionary"
+   "physics.modem.modulation.tick_laws"
   ],
   "white_dwarf_helium_layer": [
    "physics.observer.matter.white_dwarf"
@@ -3606,5 +3557,5 @@
    "physics.observer.matter.white_dwarf"
   ]
  },
- "n_setting_module_edges": 223
+ "n_setting_module_edges": 181
 }

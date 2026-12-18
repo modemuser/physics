@@ -4,14 +4,14 @@ Three sides (16 Dec): the machine (E8, the tick) names nothing; the modem transl
 Between them the dictionary, physics.observer.dictionary (to be renamed 'the dictionary'), maps the observer's names onto roots,
 sets of roots, relations of roots and readings. Each test here states a target from established physics with its
 source; a target the dictionary does not reach is an expected failure naming the entry. The fixes are the next run:
-nothing here changes dictionary.py.
+nothing here changes the dictionary.
 
 1. Completeness: every particle of the PDG's table (physics.data.pdg_mc: the fundamentals, their antiparticles, the
    hadrons the package names), every quantum number a textbook assigns, every conserved quantity and the observer's
-   basic readings has an entry in the dictionary (`_entries`: every name dictionary.py holds).
+   basic readings has an entry in the dictionary (`_entries`: every name the dictionary holds).
 2. Correctness: each entry's values read off the machine equal the textbook's on every state (PDG's charges and
    hadron numbers; Slansky 1981, Phys. Rep. 79, 1, Tables 30 and 52, for SU(5) and E8 > SU(5) x SU(5)).
-3. One name, one place: no module outside dictionary.py gives a root or a relation a particle's name, and no root carries
+3. One name, one place: no module outside the dictionary gives a root or a relation a particle's name, and no root carries
    two names.
 4. Uniqueness: where two invariants of the machine could carry one name, both are tested.
 """
@@ -28,7 +28,7 @@ from fractions import Fraction
 
 from physics.math import e8, kind as P
 from physics.observer import dictionary
-from physics import sides
+from physics import config, sides
 from physics.data import pdg_mc
 from physics.math.e8 import inner
 from physics.observer.nuclei import seesaws as S
@@ -49,7 +49,8 @@ def _named(v: object) -> list[str]:
 @functools.lru_cache(maxsize=1)
 def _entries() -> frozenset[str]:
     """Every name the dictionary holds, lower case: its labels' names, its dicts' and tuples' string keys and values,
-    the fields of its Reading, and the measured readings."""
+    the fields of the numbers' Reading, and the ledger's measured readings (config.readings, held by the dictionary
+    until 18 Dec: a view of the ledger, kept among the entries so the audit's counts stay as they were)."""
     out: set[str] = set()
     for k, v in vars(dictionary).items():
         if k.startswith("_") or isinstance(v, (types.ModuleType, type)):
@@ -62,7 +63,7 @@ def _entries() -> frozenset[str]:
             for x in list(v) + list(v.values()):
                 out.update([x] if isinstance(x, str) else _named(x))
     out.update(f.name for f in dataclasses.fields(dictionary.Reading))
-    out.update(r.name for r in dictionary.readings())
+    out.update(r.name for r in config.readings())
     out.update(dictionary.NEUTRAL_NAMES)
     return frozenset(s.lower().replace("_", " ") for s in out)
 
@@ -295,7 +296,7 @@ def test_the_fundamentals_charges_are_pdgs() -> None:
 def test_the_nucleon_labels_carry_pdgs_charges() -> None:
     """the dictionary's proton and neutron (layer 2) and its electron and neutrino (layer 1, every root) read PDG's
     charges (2212, 2112, 11, 12)"""
-    assert dictionary.HADRON["proton"].charge() == _pdg(2212).charge and dictionary.HADRON["neutron"].charge() == _pdg(2112).charge
+    assert dictionary.charge(dictionary.HADRON["proton"]) == _pdg(2212).charge and dictionary.charge(dictionary.HADRON["neutron"]) == _pdg(2112).charge
     for f, mc in (("e", 11), ("nu(e)", 12)):
         assert {dictionary.reading(r).charge for r in dictionary.fermion_roots(f)} == {_pdg(mc).charge}, f
 
@@ -358,18 +359,18 @@ def _lepton(r, k0: int) -> Fraction:
 def test_the_proton_has_the_proton_baryon_number() -> None:
     """PDG 2212: the proton is a baryon, B = 1 (pdg_mc.baryon_number); the dictionary's proton (three quark entries)
     has it"""
-    assert dictionary.HADRON["proton"].baryon_number() == pdg_mc.baryon_number(2212)
+    assert dictionary.baryon_number(dictionary.HADRON["proton"]) == pdg_mc.baryon_number(2212)
 
 
 def test_the_neutron_has_the_neutron_baryon_number() -> None:
     """PDG 2112: B = 1 on the dictionary's neutron"""
-    assert dictionary.HADRON["neutron"].baryon_number() == pdg_mc.baryon_number(2112)
+    assert dictionary.baryon_number(dictionary.HADRON["neutron"]) == pdg_mc.baryon_number(2112)
 
 
 def test_the_deuteron_has_baryon_number_two() -> None:
     """the deuteron is two nucleons, B = 2 pdg_mc.baryon_number(2212): the dictionary's deuteron (layer 3)"""
     d = dictionary.nucleus("deuteron")
-    assert (d.A, d.Z) == (2, 1) and d.baryon_number() == 2 * pdg_mc.baryon_number(2212)
+    assert (d.A, d.Z) == (2, 1) and dictionary.baryon_number(d) == 2 * pdg_mc.baryon_number(2212)
 
 
 def _charged_leptons() -> list:
@@ -393,7 +394,7 @@ def test_every_neutrino_root_has_lepton_number_one() -> None:
 def test_the_conjugate_of_the_electron_is_the_positron() -> None:
     """PDG: the antiparticle of the electron (11) is the positron (-11): Q = +1, B = 0, L = -1; it is a lepton, never
     a root of the dictionary's proton"""
-    proton = {tuple(r) for r in dictionary.HADRON["proton"].roots()}
+    proton = {tuple(r) for r in dictionary.roots(dictionary.HADRON["proton"])}
     for r in dictionary.fermion_roots("e"):
         c = dictionary.cp(r)
         assert (dictionary.reading(c).charge, dictionary.baryon_number(c), dictionary.lepton_number(c)) == (-_pdg(11).charge, 0, -1)
@@ -453,10 +454,11 @@ def _reads_a_name(parent: ast.AST | None) -> bool:
 def _names_outside() -> tuple[tuple[str, int, str], ...]:
     """(module, line, name) for every string constant in a package module outside the dictionary that is a particle's
     name: a word of NAMES anywhere, a letter of LETTERS where it reads a root's name (the data modules excepted: their
-    names are the measurement's own)"""
+    names are the measurement's own; the dictionary is one package since 18 Dec, its names and its numbers, which look
+    things up by the names, both excepted)"""
     out = []
     for m, path in sorted(sides.modules().items()):
-        if m == DICTIONARY or m.startswith("physics.data"):
+        if m == DICTIONARY or m.startswith(DICTIONARY + ".") or m.startswith("physics.data"):
             continue
         tree = ast.parse(open(path).read())
         parent = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
@@ -749,13 +751,13 @@ def test_every_hadron_is_built_from_quark_entries() -> None:
     for h in dictionary.HADRONS:
         assert all(q.removesuffix("bar") in dictionary.QUARK_FLAVOURS for q in h.quarks), h.name
         assert len(h.quarks) == (3 if h.kind == "baryon" else 2)
-        ps = [P.particle(r) for r in h.roots()]
+        ps = [P.particle(r) for r in dictionary.roots(h)]
         assert invariants.is_colourless(ps) and sum(p.triality for p in ps) % 3 == 0, h.name
-        assert h.charge() == (1 if h.mcid > 0 else -1) * _pdg(abs(h.mcid)).charge and h.baryon_number() == pdg_mc.baryon_number(h.mcid), h.name
+        assert dictionary.charge(h) == (1 if h.mcid > 0 else -1) * _pdg(abs(h.mcid)).charge and dictionary.baryon_number(h) == pdg_mc.baryon_number(h.mcid), h.name
         got, want = sorted(_quark_code(q) for q in h.quarks), sorted(pdg_mc.quarks(h.mcid))
         flavourless = lambda c: len(c) == 2 and c[0] == -c[1]
         assert got == want or (flavourless(got) and flavourless(want)), (h.name, got, want)
-        assert h.lepton_number() == 0
+        assert dictionary.lepton_number(h) == 0
 
 
 def test_no_gauge_boson_is_a_hadron() -> None:
@@ -766,7 +768,7 @@ def test_no_gauge_boson_is_a_hadron() -> None:
     assert not names & set(dictionary.NEUTRAL_NAMES) and not names & set(dictionary.KIND_NAMES.values())
     u2 = tuple(int(x) for x in raster.U2)
     assert P.particle(u2).triality == P.particle(u2).hand == 0
-    assert all(P.particle(r).hand and P.particle(r).triality for h in dictionary.HADRONS for r in h.roots())
+    assert all(P.particle(r).hand and P.particle(r).triality for h in dictionary.HADRONS for r in dictionary.roots(h))
 
 
 # ---------------------------------------------------------------- layers 3 and 4: nuclei and atoms
@@ -782,7 +784,7 @@ def test_every_nucleus_is_built_from_nucleons() -> None:
     for Z, N in _observed():
         nu = dictionary.NucleusLabel(dictionary.nucleus_name(Z + N, Z), Z + N, Z)
         assert {n.name for n in nu.nucleons} <= {"proton", "neutron"} and len(nu.nucleons) == Z + N
-        assert nu.charge() == Z and nu.baryon_number() == Z + N, (Z, N)
+        assert dictionary.charge(nu) == Z and dictionary.baryon_number(nu) == Z + N, (Z, N)
 
 
 def test_every_atom_is_a_nucleus_and_electrons() -> None:
@@ -790,7 +792,7 @@ def test_every_atom_is_a_nucleus_and_electrons() -> None:
     IAEA lists"""
     for Z, N in _observed():
         a = dictionary.atom(Z + N, Z)
-        assert a.charge() == 0 and a.lepton_number() == Z and a.baryon_number() == Z + N, (Z, N)
+        assert dictionary.charge(a) == 0 and dictionary.lepton_number(a) == Z and dictionary.baryon_number(a) == Z + N, (Z, N)
 
 
 # ---------------------------------------------------------------- the observer's readings point at the modem
@@ -823,7 +825,7 @@ def test_weak_isospin_is_half_the_period_two_clock() -> None:
     for r in e8.ROOTS:
         t3 = dictionary.reading(r).weak_isospin
         assert t3 == F(inner(r, u2), 2) == P.particle(r).T3
-        assert dictionary.carrier("weak isospin").squared(r) == t3 ** 2
+        assert dictionary.charge_squared(dictionary.carrier("weak isospin"), r) == t3 ** 2
 
 
 def test_hypercharge_by_four_invariants() -> None:
@@ -832,7 +834,7 @@ def test_hypercharge_by_four_invariants() -> None:
     from physics.modem.screen import layers
     for r in e8.ROOTS:
         y = dictionary.reading(r).hypercharge
-        assert y == P.particle(r).Y and dictionary.carrier("hypercharge").squared(r) == y ** 2
+        assert y == P.particle(r).Y and dictionary.charge_squared(dictionary.carrier("hypercharge"), r) == y ** 2
         assert layers.depth(r) == (6 * y) % 5
 
 

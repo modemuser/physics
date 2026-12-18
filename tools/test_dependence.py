@@ -215,7 +215,9 @@ def test_the_read_column_is_the_traced_read_graph() -> None:
     assert set(got) == set(matrix), sorted(set(matrix) ^ set(got))[:5]
     bad = {s: (n, len(reads.get(s, ()))) for s, n in got.items() if n != len(reads.get(s, ()))}
     assert not bad, bad
-    assert got["chart_layer"] >= 150, got["chart_layer"]          # the reach the static list hid (16 listed)
+    # the reach the static list hid (16 listed) was 188 test modules through the dictionary until it computed lazily
+    # (18 Dec): now only the chart's own readers (physics.tests.observer.test_one_dictionary)
+    assert 16 <= got["chart_layer"] < 30, got["chart_layer"]
     cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
     cmp_ = _json("read_graph.json")["comparison_run2785"]
     assert cap and (int(cap.group(1)), int(cap.group(2))) == (cmp_["total_traced_module_pairs"],

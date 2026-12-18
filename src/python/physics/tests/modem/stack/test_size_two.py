@@ -110,7 +110,7 @@ def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
 def test_every_hadron_the_dictionary_names_moves_one_link_a_step() -> None:
     """Target: every hadron the dictionary names (HADRONS), sent as its label's roots, moves at most one link a tick."""
     for h in D.HADRONS:
-        bs = [readout.bits(r) for r in h.roots()]
+        bs = [readout.bits(r) for r in D.roots(h)]
         assert max(abs(sum(b[t] for b in bs)) for t in range(tick.DAY)) <= 1, h.name
 
 

@@ -35,13 +35,15 @@ KNOWN_CYCLES: dict[tuple[str, ...], str] = {
         "unification imports reading_point at top level; reading_point lazily imports unification.unification_hinge",
     (
         "physics.observer.dictionary",
-        "physics.observer.nuclei.few_body",
+        "physics.observer.dictionary.numbers",
         "physics.observer.nuclei.force.day_product",
         "physics.observer.nuclei.seesaws",
         "physics.observer.nuclei.slots",
         "physics.observer.nuclei.spin_isospin",
     ):
-        "dictionary imports spin_isospin at top level while seesaws/slots/few_body lazily import dictionary",
+        "the dictionary's numbers lazily import seesaws and spin_isospin (a body's roots, a nucleus's machine output) "
+        "while seesaws, slots and day_product import the dictionary for names and hour_pair; the dictionary's names "
+        "are in no cycle: they import only the mathematics",
     (
         "physics.observer.atoms.on_the_net",
         "physics.observer.atoms.recoil",

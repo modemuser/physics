@@ -1,10 +1,10 @@
 # Design Structure Matrix (`sims/run2795/dsm.json`)
 
-- **Modules**: 290 in 276 SCCs across 21 topological bands
-- **Edges**: 1467 lower-triangular (DAG), 18 upper-triangular (all inside cycles)
+- **Modules**: 292 in 278 SCCs across 21 topological bands
+- **Edges**: 1472 lower-triangular (DAG), 15 upper-triangular (all inside cycles)
 - **Import cycles (full AST)**: 8 (0 remaining under top-level-only imports)
-- **Setting -> module edges**: 223 across 107 settings
-- **Band histogram**: {'0': 30, '1': 25, '2': 3, '3': 7, '4': 29, '5': 20, '6': 14, '7': 10, '8': 12, '9': 10, '10': 8, '11': 16, '12': 17, '13': 21, '14': 26, '15': 15, '16': 5, '17': 9, '18': 8, '19': 4, '20': 1}
+- **Setting -> module edges**: 181 across 107 settings
+- **Band histogram**: {'0': 30, '1': 25, '2': 3, '3': 7, '4': 30, '5': 23, '6': 17, '7': 16, '8': 22, '9': 17, '10': 13, '11': 14, '12': 12, '13': 11, '14': 13, '15': 11, '16': 8, '17': 8, '18': 7, '19': 4, '20': 1}
 
 ## Import Cycles (Strongly Connected Components of Size > 1)
 
@@ -33,14 +33,11 @@
   - `[lazy]` `physics.observer.atoms.lamb_orders` -> `physics.observer.atoms.lamb`
 
 ### Cycle 5 (size 6)
-- **Modules**: `physics.observer.dictionary`, `physics.observer.nuclei.few_body`, `physics.observer.nuclei.force.day_product`, `physics.observer.nuclei.seesaws`, `physics.observer.nuclei.slots`, `physics.observer.nuclei.spin_isospin`
-- **Reason**: dictionary imports spin_isospin at top level while seesaws/slots/few_body lazily import dictionary
-  - `[lazy]` `physics.observer.dictionary` -> `physics.observer.nuclei.few_body`
-  - `[lazy]` `physics.observer.dictionary` -> `physics.observer.nuclei.seesaws`
-  - `[top_level]` `physics.observer.dictionary` -> `physics.observer.nuclei.spin_isospin`
-  - `[lazy]` `physics.observer.nuclei.few_body` -> `physics.observer.nuclei.seesaws`
-  - `[lazy]` `physics.observer.nuclei.few_body` -> `physics.observer.nuclei.slots`
-  - `[lazy]` `physics.observer.nuclei.few_body` -> `physics.observer.nuclei.spin_isospin`
+- **Modules**: `physics.observer.dictionary`, `physics.observer.dictionary.numbers`, `physics.observer.nuclei.force.day_product`, `physics.observer.nuclei.seesaws`, `physics.observer.nuclei.slots`, `physics.observer.nuclei.spin_isospin`
+- **Reason**: the dictionary's numbers lazily import seesaws and spin_isospin (a body's roots, a nucleus's machine output) while seesaws, slots and day_product import the dictionary for names and hour_pair; the dictionary's names are in no cycle: they import only the mathematics
+  - `[top_level]` `physics.observer.dictionary` -> `physics.observer.dictionary.numbers`
+  - `[lazy]` `physics.observer.dictionary.numbers` -> `physics.observer.nuclei.seesaws`
+  - `[lazy]` `physics.observer.dictionary.numbers` -> `physics.observer.nuclei.spin_isospin`
   - `[top_level]` `physics.observer.nuclei.force.day_product` -> `physics.observer.nuclei.seesaws`
   - `[top_level]` `physics.observer.nuclei.force.day_product` -> `physics.observer.nuclei.slots`
   - `[lazy]` `physics.observer.nuclei.seesaws` -> `physics.observer.dictionary`

@@ -29,7 +29,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.observer import dictionary as D
+from physics.observer import dictionary
 from physics.math import e8
 from physics.math.counts import DAY, LINKS, YEAR
 from physics.data import pdg, pdg_mc
@@ -46,7 +46,7 @@ def _C():
 
 
 def _neutral_higgs() -> list[Root]:
-    return [r for r in D.higgs_roots() if D.reading(r).charge == 0]
+    return [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0]
 
 
 def _plane():
@@ -67,7 +67,7 @@ def _rho(cond, cartan) -> Fraction:
     s = _C().neutral_masses(cond, cartan, _plane())
     mz2 = max((m for m, plane in s if m), key=lambda m: dict((x, y) for x, y in s)[m])    # the most plane-like
     mw2 = _C().charged_mass(cond, _C().gauge_roots())
-    return mw2 / (mz2 * (1 - D.weinberg_angle()))
+    return mw2 / (mz2 * (1 - dictionary.weinberg_angle()))
 
 
 def _z_prime_floor() -> float:
@@ -145,7 +145,7 @@ def test_the_ring_holds_twenty_roots_an_a4() -> None:
     assert len(ring) == 20
     ring_set = set(ring)
     assert all(Root(tuple(x + y for x, y in zip(a, b))) in ring_set for a in ring for b in ring
-               if D._form(a, b) == -1)
+               if dictionary._form(a, b) == -1)
     other = [r for r in e8.ROOTS if C.piece_norm(r, 5) == 0]
     assert len(other) == 20 and set(C.gauge_roots()) <= set(other)
     assert sorted({C.piece_norm(r, 5) for r in e8.ROOTS if r not in ring_set and r not in set(other)}) == [F(4, 5), F(6, 5)]
@@ -194,12 +194,12 @@ def test_some_vacuum_root_is_unseen_by_the_ring() -> None:
 
 def _candidates() -> list[Root]:
     C = _C()
-    A = D.neutral()["photon"]
+    A = dictionary.neutral()["photon"]
     out = []
     for r in e8.ROOTS:
         if C.piece_norm(r, 3) == 0 and C.piece_norm(r, 1) and C.piece_norm(r, 2):
             hs = C.unseen(r, _plane())
-            if len(hs) == 1 and D.parallel(hs[0], A):
+            if len(hs) == 1 and dictionary.parallel(hs[0], A):
                 out.append(r)
     return out
 
@@ -213,7 +213,7 @@ def test_the_six_higgs_roots_share_one_x_part() -> None:
     C = _C()
     parts = [C.ring_part(r) for r in _neutral_higgs()]
     mean = tuple(sum(x) for x in zip(*parts))
-    assert all(D._form(p, mean) > 0 for p in parts)          # all on one side: no weights >= 0 sum them to zero
+    assert all(dictionary._form(p, mean) > 0 for p in parts)          # all on one side: no weights >= 0 sum them to zero
 
 
 @expected_failure(lambda: f"the tick's vacuum holds {_lepton_shaped()} lepton-shaped roots (L on a pair with k0) "
@@ -224,7 +224,7 @@ def test_the_tick_vacuum_carries_no_lepton_number() -> None:
 
 
 def _lepton_shaped() -> int:
-    return sum(1 for r in _tick_vacuum() if D.lepton_number(r) != 0)
+    return sum(1 for r in _tick_vacuum() if dictionary.lepton_number(r) != 0)
 
 
 @expected_failure(lambda: f"the tick's vacuum is an orbit of {len(_tick_vacuum())} roots on {len(_tick_vacuum())} "
@@ -243,10 +243,10 @@ def test_the_photon_stays_massless_and_couples_as_q_with_the_whole_cartan() -> N
     C = _C()
     cond = _tick_vacuum()
     unseen = C.unseen_by(cond, _whole_cartan())
-    n = D.neutral()
+    n = dictionary.neutral()
     assert len(unseen) == 3
     plane_unseen = C.unseen_by(cond, _plane())
-    assert len(plane_unseen) == 1 and D.parallel(plane_unseen[0], n["photon"])
+    assert len(plane_unseen) == 1 and dictionary.parallel(plane_unseen[0], n["photon"])
     spec = C.mass_spectrum_of(cond, C.gauge_roots(), _whole_cartan())
     assert spec[F(0)] == 9 and spec[F(1, 2)] == 2
 
@@ -259,10 +259,10 @@ def test_charge_is_kept_by_the_tick_vacuum_and_c_gives_the_same_masses() -> None
     C = _C()
     cond = _tick_vacuum()
     for v in cond:
-        assert D.reading(v).charge == 0
+        assert dictionary.reading(v).charge == 0
         for a in e8.ROOTS:
             if bracket.bracket_of_roots(v, a) is not None:
-                assert D.reading(Root(tuple(x + y for x, y in zip(a, v)))).charge == D.reading(a).charge
+                assert dictionary.reading(Root(tuple(x + y for x, y in zip(a, v)))).charge == dictionary.reading(a).charge
     conj = {Root(tuple(-x for x in v)): c for v, c in cond.items()}
     assert C.mass_spectrum_of(conj, C.gauge_roots(), _whole_cartan()) == \
            C.mass_spectrum_of(cond, C.gauge_roots(), _whole_cartan())
@@ -302,7 +302,7 @@ def test_the_rings_form_is_the_minkowski_form_of_a_four_momentum() -> None:
 def _ring_signature_list() -> list[int]:
     C = _C()
     ring = C.carrier_space(5)
-    G = np.array([[float(D._form(a, b)) for b in ring] for a in ring])
+    G = np.array([[float(dictionary._form(a, b)) for b in ring] for a in ring])
     return [int(np.sign(x)) for x in np.linalg.eigvalsh(G)]
 
 
@@ -318,7 +318,7 @@ def test_the_rank_splits_four_and_four_the_ring_one_galois_orbit_of_order_links(
     are the ring, whose eigenvalues zeta^k (k = 1..4) are one orbit of Gal(Q(zeta_5)/Q), cyclic of order 4 = LINKS =
     YEAR/DAY: a body's year, one day on each link"""
     C = _C()
-    n = D.neutral()
+    n = dictionary.neutral()
     sm = C.gauge_cartan()
     assert len(sm) == 4 and len(C.carrier_space(5)) == 4 == LINKS == YEAR // DAY
     for k in ("W3", "B", "neutral gluon 3", "neutral gluon 8"):

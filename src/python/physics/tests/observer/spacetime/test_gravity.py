@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-import sys
 from collections import Counter
 from fractions import Fraction
 
@@ -21,13 +20,14 @@ from physics.modem.screen.places import Places
 from physics.observer.spacetime import gravity, net
 from physics.modem.projection.reading_point import reading_point
 from physics.observer import dictionary
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
-def test_owed_gravity_in_the_holon() -> None:
-    """Owed: the holon's own excesses do not source gravity. (Q - E_0)/30 is negative on 120 roots, zero on 52,
-    positive on 68 (sum -12); (E_e - E_o)/E vanishes on 128 rest roots and flips sign every tick. Root energies
+def test_holon_excesses_do_not_source_clock_mass() -> None:
+    """Result (CRY-NEW-265): over all 240 E8 roots, (Q - E_0)/30 is negative on 120 roots, zero on 52, and positive on
+    68 (sum -12); (E_e - E_o)/E vanishes on 128 rest roots and flips sign every tick w. Root energies
     {6, 12, 14, 15, 19, 20, 30} do not enter gravity.clock(M, rho), where M is a free parameter."""
     signs = Counter()
     tot_diff = 0
@@ -50,9 +50,10 @@ def test_owed_gravity_in_the_holon() -> None:
     assert energies == {6, 12, 14, 15, 19, 20, 30}
 
 
-def test_owed_gravity_in_the_waves() -> None:
-    """Owed: the four clocks exhaust E8's rank (1 + 1 + 2 + 4 = 8), vanish on massive root classes (28, 126, 72, 20),
-    and sum to sum_d b_d = 2 identically; tick_forms(+1) has dimension 5 (clock planes only, no spatial source)."""
+def test_no_spatial_source_in_the_four_wave_clocks() -> None:
+    """Result (CRY-NEW-265): over all four carriers (1, 2, 3, 5) and all 240 E8 roots, the four clocks exhaust E8's
+    rank (1 + 1 + 2 + 4 = 8), vanish on massive root classes (28, 126, 72, 20), and sum to sum_d b_d = 2 identically;
+    tick_forms(+1) has dimension 5 (clock planes only, no spatial source u(x))."""
     assert sum(M.rank(d) for d in M.CARRIERS) == 8
     zeros = {d: 0 for d in M.CARRIERS}
     for a in ROOTS:
@@ -66,7 +67,7 @@ def test_owed_gravity_in_the_waves() -> None:
 
 
 def test_CRY_NEW_280_gravity_in_the_holon() -> None:
-    """Holds (with sourcing M in gravity.clock still owed in test_owed_gravity_in_the_holon): root seesaw energy
+    """Holds (with M in gravity.clock left free as checked in test_holon_excesses_do_not_source_clock_mass): root seesaw energy
     E = E_e + E_o is rank-2 quadratic on E8 (coupling_rank == 2), positive and even (E(a) = E(-a) in {6,12,14,15,19,20,30}),
     so on E12's four null links exchange_factor(2) = -9/8 gives universal attraction (sign(2) = -1) between every pair."""
     from physics.observer.light import exchange, views as LV
@@ -82,7 +83,7 @@ def test_CRY_NEW_280_gravity_in_the_holon() -> None:
 
 
 def test_CRY_NEW_281_gravity_in_the_waves() -> None:
-    """Holds (with sourcing spatial u(x) still owed in test_owed_gravity_in_the_waves): over all 240 roots,
+    """Holds (with spatial u(x) left external as checked in test_no_spatial_source_in_the_four_wave_clocks): over all 240 roots,
     E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 > 0 while sum_d b_d = 2, and every single clock vanishes on at least 20 roots
     (zeros == {1: 28, 2: 126, 3: 72, 5: 20}), so gravity couples to all four clocks weighted by their turns a day."""
     from physics.observer.light import views as LV
@@ -127,20 +128,35 @@ def test_CRY_NEW_263_gravity_on_the_four_link_screen() -> None:
     assert checked > 20
 
 
-def test_owed_places_have_no_gravitational_backreaction() -> None:
-    """Owed: two bodies in modem.screen.places.Places (an electron and a quark) do not deflect each other over a year
-    (120 ticks): both keep zero spatial energy move and return to their exact starting link coordinates."""
+def _places_backreaction_miss() -> str:
+    """Compute the Places gravitational backreaction miss reason directly from modem.screen.places.Places."""
     e_root = next(p.root for p in P.all_particles() if dictionary.name(p) == "e")
     q_root = next(p.root for p in P.all_particles() if dictionary.name(p) == "Q")
     m = Places()
     pe = m.add([e_root], at=(0, 0, 0, 0))
     pq = m.add([q_root], at=(20, 20, 20, 20))
     m.step(120)
-    for pid, start in ((pe, (0, 0, 0, 0)), (pq, (20, 20, 20, 20))):
-        en = m.places[pid].energy
-        mean_e = Fraction(sum(en), 4)
-        assert tuple(Fraction(x) - mean_e for x in en) == (0, 0, 0, 0)
-        assert tuple(m.places[pid].c) == tuple(s + day_sums.day_sum(r) for s, r in zip(start, (e_root if pid == pe else q_root,) * 4))
+    return (
+        f"two bodies in Places (e at (0,0,0,0), Q at (20,20,20,20)) return after 120 ticks with zero deflection "
+        f"from free drift (c_e = {tuple(m.places[pe].c)}, c_q = {tuple(m.places[pq].c)}) and isotropic energy moves "
+        f"(e: {tuple(m.places[pe].energy)}, Q: {tuple(m.places[pq].energy)}): Places has no gravitational backreaction"
+    )
+
+
+@expected_failure(_places_backreaction_miss)
+def test_two_bodies_in_places_deflect_gravitationally() -> None:
+    """Target (Newton 1687, Principia; Einstein 1916): two separated massive bodies in modem.screen.places.Places
+    (an electron at (0, 0, 0, 0) and a quark at (20, 20, 20, 20)) attract each other over a year (120 ticks),
+    deviating from free unperturbed drift start + day_sum."""
+    e_root = next(p.root for p in P.all_particles() if dictionary.name(p) == "e")
+    q_root = next(p.root for p in P.all_particles() if dictionary.name(p) == "Q")
+    m = Places()
+    pe = m.add([e_root], at=(0, 0, 0, 0))
+    pq = m.add([q_root], at=(20, 20, 20, 20))
+    m.step(120)
+    free_e = tuple(day_sums.day_sum(e_root) for _ in range(4))
+    free_q = tuple(20 + day_sums.day_sum(q_root) for _ in range(4))
+    assert tuple(m.places[pe].c) != free_e and tuple(m.places[pq].c) != free_q
 
 
 def test_CRY_NEW_264_gravity_at_the_lens() -> None:
@@ -231,11 +247,11 @@ def test_CRY_NEW_273_gravity_quantum_walk_fall() -> None:
         assert 0.0 < u_turn < 1.0
 
 
-def test_owed_no_spin2_graviton_from_trace() -> None:
-    """Owed (CRY-1371): the Fierz-Pauli trace subtraction c = 1 in 2 Tr(eta dPsi eta dPsi) - c (Tr eta dPsi)^2
-    averages isotropically to (7 - c)/30 A:A + (1 - 3c)/30 T^2, which for a monopole A = (T/3) I (A:A = T^2/3)
-    gives (1 - c)/9 T^2: zero iff c = 1 (Fierz-Pauli), whereas 4D trace removal c = 1/2 leaves 1/18 T^2 and
-    Euclidean c = 0 leaves 1/9 T^2."""
+def test_only_fierz_pauli_trace_subtraction_cancels_monopole_radiation() -> None:
+    """Result (CRY-1371): over all trace-subtraction coefficients c in 2 Tr(eta dPsi eta dPsi) - c (Tr eta dPsi)^2,
+    the isotropic quadrupole flux average (7 - c)/30 A:A + (1 - 3c)/30 T^2 on a monopole A = (T/3) I (A:A = T^2/3)
+    equals (1 - c)/9 T^2, vanishing iff c = 1 (Fierz-Pauli); 4D trace removal c = 1/2 leaves 1/18 T^2 and Euclidean
+    trace fixing c = 0 leaves 1/9 T^2."""
     import sympy as sp
 
     c, T = sp.symbols("c T")
@@ -274,18 +290,42 @@ def test_CRY_NEW_274_gravity_statistical_horizon() -> None:
         assert (t_inf / n_val) * n_val == t_inf
 
 
-def test_owed_entropic_base_layer_violates_equivalence() -> None:
-    """Owed (CRY-NEW-17): observer.matter.thermo.information.base_layer_potential gives V_free = -H_p (eps_loc - eps), which scales
-    with each particle's unknown phase entropy H_p (W: 0, electron/proton: log2 5, neutrino: log2 20) rather than mass."""
+def _entropic_equivalence_miss() -> str:
+    """Compute the entropic base-layer equivalence miss reason directly from information.base_layer_potential and CODATA/PDG."""
+    from physics.data import codata, pdg
     from physics.observer.matter.thermo import information
 
     pots = {
         p: float(information.base_layer_potential(r=20.0, particle=p, eps=1.0, profile="harmonic_continuum", source_strength=0.2)["V_free"])
         for p in ("W", "electron", "proton", "neutrino")
     }
-    assert pots["W"] == 0.0
-    assert abs(pots["electron"] - pots["proton"]) < 1e-14
-    assert abs(pots["neutrino"] / pots["electron"] - math.log2(20.0) / math.log2(5.0)) < 1e-12
+    mp_me = codata.value("proton-electron mass ratio")[0]
+    mw_me = pdg.mass("S043").value / codata.value("electron mass energy equivalent in MeV")[0]
+    return (
+        f"base_layer_potential gives V_free = -H_p (eps_loc - eps) scaling with phase entropy H_p "
+        f"(W: 0, electron/proton: log2 5, neutrino: log2 20) rather than inertial mass: "
+        f"V_free(p)/V_free(e) = {pots['proton'] / pots['electron']:.3f} against m_p/m_e = {mp_me:.2f}, "
+        f"V_free(W)/V_free(e) = {pots['W'] / pots['electron']:.1f} against m_W/m_e = {mw_me:.0f}, "
+        f"and V_free(nu)/V_free(e) = {pots['neutrino'] / pots['electron']:.4f} (log2 20 / log2 5)"
+    )
+
+
+@expected_failure(_entropic_equivalence_miss)
+def test_entropic_base_layer_obeys_weak_equivalence() -> None:
+    """Target (Weak Equivalence Principle: Eotvos 1922; Einstein 1916; MICROSCOPE, Touboul et al., PRL 129, 121102,
+    2022, |eta| < 1.5e-15): observer.matter.thermo.information.base_layer_potential couples universally to inertial
+    mass, so V_free(p)/V_free(e) = m_p/m_e (CODATA) and V_free(W)/V_free(e) = m_W/m_e (PDG/CODATA) to 1e-12."""
+    from physics.data import codata, pdg
+    from physics.observer.matter.thermo import information
+
+    pots = {
+        p: float(information.base_layer_potential(r=20.0, particle=p, eps=1.0, profile="harmonic_continuum", source_strength=0.2)["V_free"])
+        for p in ("W", "electron", "proton")
+    }
+    mp_me = codata.value("proton-electron mass ratio")[0]
+    mw_me = pdg.mass("S043").value / codata.value("electron mass energy equivalent in MeV")[0]
+    assert abs((pots["proton"] / pots["electron"]) / mp_me - 1.0) < 1e-12
+    assert abs((pots["W"] / pots["electron"]) / mw_me - 1.0) < 1e-12
 
 
 def test_the_horizon_is_where_the_inversion_meets_itself() -> None:
@@ -314,12 +354,8 @@ def test_the_horizon_is_where_the_inversion_meets_itself() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

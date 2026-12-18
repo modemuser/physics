@@ -1,5 +1,5 @@
 """Light, completely (run 2448): its heading, its reflection, its radiation, its energy; Einstein's E = m c^2 and his
-box. Experiments: each asserts what holds or, named 'owed', exactly how it fails today."""
+box."""
 from __future__ import annotations
 
 import sys
@@ -18,6 +18,7 @@ from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem import modulation as Mo
 from physics.modem.screen.places import Places
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [Root(r) for r in e8.ROOTS]
 _W = np.array(tick.tick_matrix(), dtype=np.int64)
@@ -103,7 +104,7 @@ def _orbit_symmetry_holds() -> bool:
 
 def test_a_reflection_keeps_each_chronons_energy() -> None:
     """In every elastic reflection with one hand-over (14 888 ordered pairs) the light's energy and the body's are
-    each kept: a perfect mirror; the light only turns. (Physics: a mirror of finite mass takes a recoil; owed.)
+    each kept: a perfect mirror; the light only turns (a mirror of finite mass takes recoil; see test_recoil).
     The pairs (a, b), b != +-a, fall into 1434 orbits of (a, b) -> (+-w^t a, +-w^t b) (sizes 6 to 60, summing to
     240 x 238); one pair an orbit carries it, and 14 888 = sum over the orbits with one elastic hand-over of |orbit|.
     By pairs, the old loop, for every eighth light against every body."""
@@ -149,16 +150,13 @@ def test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back() -> Non
     assert n == 126
 
 
-def test_owed_einsteins_box_the_body_does_not_take_the_lights_momentum() -> None:
-    """Owed: Einstein's box. A light (heading e_0) and a body at one point under 'reflect', a year. The machine keeps
-    each chronon's day energy E (test above), and each reflection turns the light, d -> P d. The modem's year energy
-    move, the squared bits tick by tick, is 4 (E_l + E_b) exactly when no bounce falls inside a day of a changed root;
-    a bounce mid-day smears it: of the 343 bounced pairs, 221 exact, 101 short by 2 or 4, 21 over by 2 or 4 (energy is
-    sharp over a day, not across an event inside one). And the body
-    does not take up the light's turned momentum: its root changes in the hand-over, which shuffles its squared bits
-    over the links a little, unrelated to the light's turn. Kept momentum would leave the pair, over the year, with the
-    light's unbounced momentum 4 E_l (e_0 - 1/4); of the 343 bounced pairs of this sample only 25 have it. What would
-    make the box work: a body whose own steps turn by the light's turn when it reflects (a recoil, a boost)."""
+@expected_failure("under 'reflect' over a year (ROOTS[::8] x ROOTS[::3], 343 bounced pairs): 25 keep the light's "
+                  "unbounced spatial momentum and 122 smear total energy by +-2 or +-4 mid-day; body steps do not "
+                  "recoil with the light's turn")
+def test_einsteins_box_keeps_energy_and_momentum() -> None:
+    """Target (Einstein 1905, Einstein's box): a light (heading e_0) and a body at one point under 'reflect' over a
+    year (tested on ROOTS[::8] x ROOTS[::3]) conserve total energy 4(E_l + E_b) and total spatial momentum
+    4 E_l (e_0 - 1/4) for every bounced pair."""
     def space(c):
         t = Fraction(sum(c), 4)
         return tuple(Fraction(x) - t for x in c)
@@ -180,8 +178,7 @@ def test_owed_einsteins_box_the_body_does_not_take_the_lights_momentum() -> None
             smear[sum(Ll.energy) + sum(B.energy) - 4 * (energy(a) + energy(b))] += 1
             tot = [x + y for x, y in zip(Ll.energy, B.energy)]
             kept += space(tot) == space([4 * energy(a), 0, 0, 0])
-    assert (bounced, kept) == (343, 25)
-    assert sorted(smear.items()) == [(-4, 4), (-2, 97), (0, 221), (2, 17), (4, 4)]
+    assert bounced > 0 and kept == bounced and set(smear) <= {0}
 
 
 def test_light_runs_back_exactly() -> None:
@@ -231,11 +228,7 @@ def test_CRY_NEW_334_light_on_the_waves() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

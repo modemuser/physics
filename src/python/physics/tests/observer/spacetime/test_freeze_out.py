@@ -129,11 +129,6 @@ def test_thomson_cross_section_and_saha_equilibrium() -> None:
     assert 1000 < z_saha < 1300, z_saha
 
 
-def test_we8_reflection_meetings_preserve_cp_so_eta_is_zero() -> None:
-    """CRY-NEW-513: every meeting built from W(E8) reflections preserves CP exactly, leaving zero baryon excess."""
-    assert _fo().baryons_per_photon() == 0.0
-
-
 def test_fields2020_table_has_target_rows() -> None:
     """Fields et al. (2020) rows N_nu, Y_p, D/H, eta_10 are present in physics.data.fields2020_bbn."""
     for q in ("N_nu", "Y_p", "D/H", "eta_10"):

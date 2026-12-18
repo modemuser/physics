@@ -147,11 +147,11 @@ ROW_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "light": {
-        "holon": (r"a chronon with one side empty: $u=\pm1$", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
+        "holon": (r"a chronon with one side empty: $u=\pm1$", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
         "holons": (r"opposites $a,-a$ meet: two lights back to back, $E=mc^2$", T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
         "waves": (r"$u=\frac{2fs_2}{f^2+s_2^2+30(10b_3+6b_5)}$, $|u|\le\tfrac13$: no chronon is a light; its heading gives $|u|=1$, $E$ kept",
                   T + "modem/test_light.py::test_CRY_NEW_334_light_on_the_waves"),
-        "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
+        "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
         "screen": (r"one link; parity $P(d)$ keeps time, negates momentum",
                    T + "modem/test_light.py::test_parity_keeps_time_and_negates_momentum"),
         "lens": (r"light mass $m_L=m_0(1-u^2)$ if a carrier lifts it", F + "modem.projection.lens.light_mass"),
@@ -210,7 +210,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "waves": (r"$E=b_1+15b_2+10b_3+6b_5$, $b_d=|P_da|^2$: each clock by its turns a day", T + "modem/test_light.py::test_energy_is_the_squared_bits_c_even_with_each_clock_weighted_by_its_turns"),
         "projection": (r"$B=E_e+E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$E(c)=\tfrac14\sum_jc_j$; a year's move $E\,(1,1,1,1)$",
-                   T + "modem/test_recoil.py::test_owed_no_body_carries_momentum_over_the_year"),
+                   T + "modem/test_recoil.py::test_a_body_carries_momentum_over_the_year"),
         "lens": (r"$E'=m\cosh(\eta+y)=E\cosh y+p\sinh y$, $m$ kept", T + "modem/test_momentum_lens.py::test_CRY_NEW_330_energy_at_the_lens"),
         "einstein": (r"$E=m\cosh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"$E=\omega$, at rest $\omega=m$; slow: $i\partial_t\psi=-\nabla^2\psi/8\nu$",
@@ -465,7 +465,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "screen": None, "lens": None,
         "einstein": (r"$^{16}$O defect $\approx 7.5\times 10^{-3}$ (IAEA); O $1s$ Dirac shift $(8\alpha_{em})^2/4$ ($\alpha_{em}$ put in)",
                      T + "observer/molecules/test_water_views.py::test_CRY_NEW_318_water_relativistic"),
-        "quantum": (r"two molecules repel on the coarse net", T + "observer/molecules/test_water.py::test_water_dimer_repels_on_coarse_net"),
+        "quantum": (r"two molecules repel on the coarse net", T + "observer/molecules/test_water.py::test_water_dimer_forms_a_bound_hydrogen_bond"),
         "statistical": None, "newton": None,
     },
 }

@@ -185,8 +185,7 @@ def test_colour_verdict_and_the_count() -> None:
     and b. Wide window (the larger of 2 PDG errors and the scheme spread): 6 of 12 entries hit, chance gives 1.47, the
     entries are not independent (the minus branches, the schemes). Narrow window (the larger of 2 PDG errors and the
     next loop's size in that scheme): 1 hit, (u, c, t) with pole c and b at 1.1 PDG errors below
-    (1/C_A) sigma_e sigma_o(15/61); chance gives 0.20. No colour factor hits an up and a down branch in one scheme; at one
-    scale (where the running would set the masses) no candidate within 2 PDG errors and the next loop."""
+    (1/C_A) sigma_e sigma_o(15/61); chance gives 0.20. The one-scale narrow and shared-factor targets are below."""
     v = C.colour_verdict()
     assert len(v) == len(QUARK_BRANCHES) * len(C.SCHEMES)
     for key, e in v.items():
@@ -200,10 +199,26 @@ def test_colour_verdict_and_the_count() -> None:
     assert abs(v["up", "pole"]["nearest"][2] + 1.14) < 0.01
     third_of_colour_sum = float(C.colour_factors()["1/C_A"] * C.targets("up")["colour sum"])
     assert abs(v["up", "pole"]["delta"] - third_of_colour_sum) < C.pole_spread("up")
-    for branch in QUARK_BRANCHES:
-        assert v[branch, "common"]["narrow_hits"] == [], branch
     assert v["down", "quoted"]["hits"] == ["C_F/C_A x Dirac table", "C_F/C_A x colour sum"]
-    assert C.shared_factor() == {"quoted": [], "common": [], "pole": []}
+
+
+def _colour_today() -> str:
+    v = C.colour_verdict()
+    n = C.colour_count()
+    best_common = min((abs(v[b, "common"]["nearest"][2]), v[b, "common"]["nearest"][0], b) for b in QUARK_BRANCHES)
+    return (f"0 of {n['candidates']} colour candidates hit any quark branch at one scale in the narrow window "
+            f"(nearest {best_common[1]} on {best_common[2]} at {best_common[0]:.1f} PDG errors); "
+            f"0 shared colour factors hit both up and down in any scheme (wide window: 6 of 12 entries hit, "
+            f"chance {n['expected']:.2f}; narrow: 1 hit up/pole, chance {n['narrow_expected']:.2f})")
+
+
+@expected_failure(_colour_today)
+def test_target_a_colour_candidate_hits_at_one_scale_and_both_sectors() -> None:
+    """Target (PDG, quark masses run to one scale and compared across schemes): at one scale a colour candidate
+    hits a quark branch within max(2 PDG errors, next loop), and some colour factor hits both an up and a down
+    branch in one scheme within max(2 PDG errors, scheme spread)."""
+    v = C.colour_verdict()
+    assert any(v[b, "common"]["narrow_hits"] for b in QUARK_BRANCHES) and any(C.shared_factor().values())
 
 
 def main() -> int:

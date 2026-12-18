@@ -9,6 +9,7 @@ from physics.math import kind as P
 from physics.modem.modulation import loop as Lp
 from physics.machine import tick
 from physics.modem.screen import raster_meetings as MP
+from physics.tests.targets import expected_failure, run_module
 
 SLOW: list[str] = []
 
@@ -78,11 +79,13 @@ def test_the_raster_runs_in_the_loop() -> None:
     assert a.reading("hour") == b.reading("hour") and pl.t == tick.DAY
 
 
-def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
-    """Run 2409 (CRY-NEW-198), a failed prediction kept as a test: three quark roots summing to the proton root, on
-    three neighbouring pixels of the raster, fly apart under every meeting rule (none, reflect, pass, fuse): the spread
-    on the four links is 60 after a year and 240 after four, 15 link steps a day. Meetings act only on one pixel, and
-    once apart the three never meet again."""
+@expected_failure("one-pixel raster meetings act only when two share a pixel: three proton quarks on neighbouring "
+                  "pixels part to spread [60, 120, 180, 240] over four years under none, reflect, pass, and fuse; no "
+                  "neighbour interaction holds them")
+def test_target_raster_meetings_hold_a_nucleon() -> None:
+    """Target (Gell-Mann 1964; Zweig 1964; PDG: quark confinement): three quark roots summing to the proton root,
+    started on three neighbouring pixels of the raster, stay bound as one nucleon (final spread at most 2) under at
+    least one of the raster's one-pixel meeting rules."""
     import numpy as np
     from physics.math import e8
     from physics.observer.nuclei import seesaws as S
@@ -97,13 +100,15 @@ def test_meetings_on_one_pixel_do_not_hold_a_nucleon() -> None:
         c = pl.places().astype(int)
         return max(int(np.abs(c[i] - c[j]).sum()) for i in range(3) for j in range(i + 1, 3))
 
+    held = 0
     for meet in (False, True, "pass", "fuse"):
         pl = MP.Raster(L=512)
         pl.add([[256, 256], [257, 256], [256, 257]], [e8.INDEX[q] for q in t3])
         pl.meet = meet
         lp = Lp.Loop(pl, [Lp.Snapshot("spread", Lp.YEAR, f=spread)]).run(4 * Lp.YEAR)
         s = [v for _, v in lp.reading("spread")]
-        assert abs(s[0] - 60) <= 2 and abs(s[-1] - 240) <= 2, (meet, s)
+        held += s[-1] <= 2
+    assert held > 0
 
 
 def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
@@ -140,22 +145,24 @@ def test_on_the_holons_the_left_handed_proton_moves_as_one() -> None:
     assert net.x[0] == tuple(30 * v for v in Mo.piece(u, 1))
 
 
-def test_meetings_on_the_holons_do_not_hold_the_mixed_triples() -> None:
-    """Run 2410 (CRY-NEW-203): meetings on the screen (modem.screen.quasicrystal_meetings.Holons, meet = reflect or pass, on one holon or
-    across an edge) hold none of the 72 mixed-hand proton triples (Q d u, X u u); across an edge they fire, they do
-    not bind. One setting is tested here, the one with most meetings in the run (edge, reflect, signed)."""
+@expected_failure("on the holon net (edge, reflect, signed: 96 meetings across the 72 mixed-hand triples over four "
+                  "years) 0 of 72 mixed-hand proton triples (66 Q d u, 6 X u u) hold; different hypercharges part them "
+                  "within a day before edge meetings can bind them")
+def test_target_meetings_on_the_holons_hold_mixed_proton_triples() -> None:
+    """Target (PDG; Standard Model u u d proton): meetings on the holon net (modem.screen.quasicrystal_meetings.Holons,
+    edge, reflect, signed) hold at least one of the 72 mixed-hand quark triples (Q d u, X u u) summing to the proton
+    root over four years."""
     from physics.modem.screen import quasicrystal_meetings as HM
     names = {tuple(int(v) for v in x.root): L.name(x) for x in P.all_particles()}
     mixed = [t for t in _proton_triples() if tuple(sorted(names[q] for q in t)) != ("Q", "Q", "Q")]
     assert len(mixed) == 72
-    held, met = 0, 0
+    held = 0
     for t3 in mixed:
         net = HM.Holons(t3, rule="signed", meet="reflect", where="edge")
         lp = Lp.Loop(net, [Lp.Snapshot("s", Lp.DAY, f=lambda e: e.spread())]).run(4 * Lp.YEAR)
         s = [v for _, v in lp.reading("s")]
         held += s[-1] <= max(s[:4])
-        met += net.met
-    assert held == 0 and met > 0
+    assert held > 0
 
 
 def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon() -> None:
@@ -191,16 +198,7 @@ def test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one() -> None:
 
 
 def main() -> int:
-    for t in (test_a_day_brings_every_root_back, test_the_readers_close_once_a_window,
-              test_a_quark_shows_colour_by_the_hour_and_none_by_the_day, test_a_nucleon_is_colourless_at_every_tick,
-              test_windows_are_whole_ticks, test_the_raster_runs_in_the_loop,
-              test_meetings_on_one_pixel_do_not_hold_a_nucleon, test_on_the_holons_the_left_handed_proton_moves_as_one,
-              test_meetings_on_the_holons_do_not_hold_the_mixed_triples,
-              test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon,
-              test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one):
-        t()
-        print(f"ok {t.__name__}", flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

@@ -300,7 +300,7 @@ COMPARISONS: tuple[Comparison, ...] = (
                r"m_n-m_p=0\ \ \text{(both } m=6\sqrt6\text{)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mn_minus_mp"],
                ("S017M", "S016M"), _difference, target("the bare holon does not split the nucleons; owed"),
-               ("observer/nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S017M",), "MeV"),
+               (_SELF,), ("S017M",), "MeV"),
     Comparison("neutron_proton_step", "neutron minus proton mass, the machine's down-up step less the quarks' light",
                r"m_n-m_p=(m_d-m_u)-\frac{\alpha\hbar c}{3\sqrt2\,u},\ m_d-m_u=m_e\ (k=0),\ u=\frac{3\sqrt5\,\hbar}{m_N c}",
                _neutron_step, ("S017M", "S016M"), _difference,
@@ -313,7 +313,7 @@ COMPARISONS: tuple[Comparison, ...] = (
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mp_over_meL"],
                ("S016M", "S003M"), _ratio, target("in the bare holon every root weighs alike (6 pi^5 is a count "
                                                   "match, kept off the list: CRY-NEW-164, CRY-NEW-165)"),
-               ("observer/nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg",), ("S016M",)),
+               (_SELF,), ("S016M",)),
     Comparison("proton_lifetime_x12", "proton lifetime with the X roots where alpha_1 = alpha_2 meet",
                r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_1=\alpha_2",
                lambda: _proton_lifetime(1, 2), ("S016T",), _first,

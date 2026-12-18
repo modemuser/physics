@@ -8,6 +8,7 @@ from fractions import Fraction
 
 from physics.math.e8 import ROOTS, Root
 from physics.modem.screen import reflect as F
+from physics.tests.targets import expected_failure, refused, run_module
 
 ROOTS = [Root(r) for r in ROOTS]
 
@@ -35,18 +36,15 @@ def test_the_projection_reads_the_sides_as_clock_ruler_and_depth() -> None:
     assert n == 240
 
 
-def test_owed_the_interval_of_a_light_running_back() -> None:
-    """Owed. A light has one side empty: u = +1 or -1, and its interval 1 - u^2 is 0 at both. projection.interval
-    computes N psi^2 and gives 0 at u = +1, but at u = -1 the clock N = (1 - u)/(1 + u) divides by zero."""
+@expected_failure("projection.interval computes N psi^2 and divides by zero in N = (1 - u)/(1 + u) at u = -1")
+def test_the_interval_of_a_light_running_back_is_zero() -> None:
+    """Target (light interval 1 - u^2 = 0 at both u = +1 and u = -1): projection.interval gives 0 at both lights."""
     from physics.modem import projection as J
     assert J.interval(Fraction(1)) == 0
     h = J.from_counts(9, 0)
     assert h.u == -1 and 1 - h.u ** 2 == 0
-    try:
-        J.interval(Fraction(-1))
-    except ZeroDivisionError:
-        return
-    raise AssertionError("the interval at u = -1 is now defined: this test is no longer owed")
+    with refused(ZeroDivisionError):
+        assert J.interval(Fraction(-1)) == 0
 
 
 def test_einstein_from_the_two_sides() -> None:
@@ -80,11 +78,7 @@ def test_newton_is_the_slow_limit() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

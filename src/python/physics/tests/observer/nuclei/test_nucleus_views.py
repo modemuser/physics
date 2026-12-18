@@ -6,6 +6,7 @@ import sys
 from fractions import Fraction
 
 from physics.observer.nuclei import nucleus_views as NUV
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_CRY_NEW_295_nucleus_projection() -> None:
@@ -72,21 +73,36 @@ def test_CRY_NEW_299_nucleus_newtonian() -> None:
     assert nw["Z2_over_A"][238] > nw["Z2_over_A"][208] > nw["Z2_over_A"][40]
 
 
-def test_owed_nucleus_binding_from_lens_and_places() -> None:
-    """Owed (CRY-NEW-300): bare projection gives no mass defect on N = Z (m = 15A additive), single-root lens
-    weights carry no MeV nuclear binding scale, and Measured.bonds does not bind two deuteron places."""
+def _binding_today() -> str:
+    from physics.data import iaea, pdg as PM
     he4 = NUV.nucleus_projection(2, 2)
-    assert he4["B"] == he4["m_additive"] == 60
     sc = NUV.nucleus_screen()
-    assert sc["measured_bonds_dd"] is False
+    b_he4, _ = iaea.bindings()[(2, 2)]
+    m_free = 2 * PM.mass("S016").value + 2 * PM.mass("S017").value
+    defect = he4["m_additive"] - math.sqrt(he4["m2"])
+    return (f"bare projection gives helium-4 mass defect {defect:.3g} of {he4['m_additive']} (against IAEA "
+            f"{b_he4:.3f} MeV / {m_free:.1f} MeV = {b_he4 / m_free:.5f}), single-root lens weights carry no MeV "
+            f"nuclear binding scale, and Chronons.bonds on two deuteron places is {sc['measured_bonds_dd']} (run 2474)")
+
+
+@expected_failure(_binding_today)
+def test_target_helium4_binds_from_the_projection_and_screen() -> None:
+    """Target (IAEA ground states, data.iaea; PDG nucleon masses, data.pdg): helium-4 has its measured fractional mass
+    defect B / (2 m_p + 2 m_n) within the IAEA uncertainty from the nucleus projection, and two deuteron places bond
+    on the screen."""
+    from physics.data import iaea, pdg as PM
+    b_he4, b_unc = iaea.bindings()[(2, 2)]
+    m_free = 2 * PM.mass("S016").value + 2 * PM.mass("S017").value
+    target_frac = b_he4 / m_free
+    tol_frac = b_unc / m_free
+    he4 = NUV.nucleus_projection(2, 2)
+    proj_frac = (he4["m_additive"] - math.sqrt(he4["m2"])) / he4["m_additive"]
+    sc = NUV.nucleus_screen()
+    assert sc["measured_bonds_dd"] and abs(proj_frac - target_frac) <= tol_frac
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

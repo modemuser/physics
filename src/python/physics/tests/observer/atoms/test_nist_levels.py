@@ -181,6 +181,12 @@ REACHED_INTERVALS = ("Cl I",)
 REACHED_IONIZATION = ("H I", "He I", "Li I", "O I", "Na I", "K I", "Se I")
 
 
+def _zs(spectra: Iterable[str]) -> tuple[int, ...]:
+    """Atomic numbers (in order, deduplicated) for the given spectrum names ('H I', 'Cl I', ...)."""
+    by_sym = {sym: z for z, (sym, _) in nist.ionization_energies(0).items()}
+    return tuple(dict.fromkeys(by_sym[sp.split()[0]] for sp in spectra))
+
+
 def test_guard_the_ions_ground_levels_reached_today_stay_reached() -> None:
     """Guard: the 32 ions whose ground level (term and J) the package gives as NIST's keep it."""
     rows = {r[0]: r for r in ground_rows(1)}
@@ -189,19 +195,19 @@ def test_guard_the_ions_ground_levels_reached_today_stay_reached() -> None:
 
 def test_guard_the_excited_levels_reached_today_stay_reached() -> None:
     """Guard: hydrogen's 2p and lithium's 2p, the first excited doublets the package gives to 1 per cent, keep it."""
-    rows = {(r[0], r[1]): r for r in excited_rows()}
+    rows = {(r[0], r[1]): r for r in excited_rows(_zs(sp for sp, _ in REACHED_EXCITED))}
     assert all(rows[k][-1] for k in REACHED_EXCITED), [rows[k] for k in REACHED_EXCITED]
 
 
 def test_guard_the_intervals_reached_today_stay_reached() -> None:
     """Guard: chlorine's ground doublet interval, which the package gives to 1 per cent, keeps it."""
-    rows = {r[0]: r for r in interval_rows()}
+    rows = {r[0]: r for r in interval_rows(_zs(REACHED_INTERVALS))}
     assert all(rows[sp][-1] for sp in REACHED_INTERVALS), [rows[sp] for sp in REACHED_INTERVALS]
 
 
 def test_guard_the_ionizations_reached_today_stay_reached() -> None:
     """Guard: the seven first ionization energies the package gives to 1 per cent keep it."""
-    rows = {r[0]: r for r in ionization_rows()}
+    rows = {r[0]: r for r in ionization_rows(_zs(REACHED_IONIZATION))}
     assert all(rows[sp][-1] for sp in REACHED_IONIZATION), [rows[sp] for sp in REACHED_IONIZATION if not rows[sp][-1]]
 
 

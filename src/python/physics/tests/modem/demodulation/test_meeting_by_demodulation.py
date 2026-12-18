@@ -166,15 +166,15 @@ def test_target_electron_and_positron_go_to_two_lights() -> None:
 @expected_failure("closed, nothing is rewritten: the electron and the positron tick on as e and -e (w e, w^2 e, ...), "
                   "never +-u2: the two lights need the rewrite")
 def test_target_electron_and_positron_go_to_two_lights_closed() -> None:
-    """Target T2 with the machine closed (meeting_by_demodulation 'off'): the pair ticks on; do two lights appear?"""
+    """Target T2 (Dirac 1930) with the machine closed (meeting_by_demodulation 'off'): the pair goes to two lights at
+    some tick of the day."""
     e = _electron()
     with config.override(meeting_by_demodulation='off'):
         (_, after), = D.rewrite((ROOTS[e], ROOTS[int(E.NEG[e])]), 0, 1)
-    state = after
-    for t in range(30):
-        assert not D.all_lights(state, t)
-        state = tuple(chronon.step(r) for r in state)
-    assert False, "no two lights in a day"
+    states = [after]
+    for _ in range(29):
+        states.append(tuple(chronon.step(r) for r in states[-1]))
+    assert any(D.all_lights(state, t) and len(state) == 2 for t, state in enumerate(states))
 
 
 def test_target_never_one_light_alone() -> None:

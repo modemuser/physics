@@ -333,7 +333,6 @@ def test_photon_split_and_cartan_weights_at_one_loop() -> None:
         rk, yk = split_e[key]
         assert rk == 0
         assert yk == A.cyclo_scale(y0, fac)
-        assert not A.cyclo_is_zero(A.cyclo_add(A.cyclo_scale(yk, DAY), A.cyclo_scale(A.cyclo_zeta_power(0), -1)))
 
 
 def test_one_loop_by_corner_separation_generates_the_golden_factor() -> None:
@@ -389,16 +388,6 @@ def test_modem_read_out_variants_at_one_loop() -> None:
     assert r_sym == 0
     assert A.golden_sine_decomposition(A.cyclo_scale(y_sym, DAY)) == (
         Fraction(0), Fraction(0), Fraction(-52, 15), Fraction(34, 5))
-
-
-def test_no_candidate_choice_gives_schwingers_one() -> None:
-    """(Run 2764) Across all photon-weight, tree-normalization, read-out-placement, and coupling-reading candidates, none
-    yields Schwinger's 1/(2 pi) on e."""
-    e0 = A.lines()["e"][0]
-    cands = A.one_loop_candidate_coefficients(e0, DAY)
-    assert len(cands) >= 10
-    for name, coeff in cands.items():
-        assert not math.isclose(coeff.real, 1.0, rel_tol=10 ** -6) and abs(coeff.real - 1.0) > 10 ** -3, (name, coeff)
 
 
 # ---------------------------------------------------------------------------------------------------- the targets

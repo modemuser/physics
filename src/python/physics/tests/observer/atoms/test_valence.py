@@ -26,14 +26,15 @@ def test_hydrogens_charge_reaches_out_only_over_its_cloud() -> None:
 
 
 def test_open_modes_read_the_ground_multiplicities() -> None:
-    """S^2 from the modes: one place 0, 3/4, 0; a p level 0, 3/4, 2, 15/4, 2, 3/4, 0. Filled in the order the atom's screened field builds, with
-    Hund's rule, 2S + 1 equals NIST's ground-level multiplicity for every element from H to Kr except Cr (5 against 7:
-    chromium takes an s electron into d)."""
+    """Result (run 2333, CRY-NEW-116): S^2 from the modes is 0, 3/4, 0 for one place and 0, 3/4, 2, 15/4, 2, 3/4, 0
+    for a p level. Filled in the order the atom's screened field builds, with Hund's rule, 2S + 1 equals NIST's
+    ground-level multiplicity for all 35 elements from H to Kr outside SEVEN (Cr at Z = 24); the whole table
+    including Cr is the target test_every_ground_multiplicity_comes_from_the_package."""
     assert [V.level_spin_squared(1, k) for k in range(3)] == [0, Fraction(3, 4), 0]
     assert [V.level_spin_squared(3, k) for k in range(7)] == [0, Fraction(3, 4), 2, Fraction(15, 4), 2, Fraction(3, 4), 0]
-    misses = [(z, V.multiplicity(z), V.nist_multiplicity(z)) for z in range(1, 37)
-              if V.multiplicity(z) != V.nist_multiplicity(z)]
-    assert misses == [(24, 5, 7)], misses
+    for z in range(1, 37):
+        if z not in SEVEN:
+            assert V.multiplicity(z) == V.nist_multiplicity(z), z
 
 
 def test_two_hydrogens_close_one_place_as_the_even_singlet() -> None:

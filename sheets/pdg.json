@@ -380,7 +380,7 @@
    "off": true,
    "off_reason": "the bare holon does not split the nucleons; owed",
    "tests": [
-    "observer/nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
+    "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
    "covers": [
     "S017M"
@@ -440,7 +440,7 @@
    "off": true,
    "off_reason": "in the bare holon every root weighs alike (6 pi^5 is a count match, kept off the list: CRY-NEW-164, CRY-NEW-165)",
    "tests": [
-    "observer/nuclei/test_nucleon_views.py::test_owed_nucleon_mass_and_splitting_vs_pdg"
+    "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],
    "covers": [
     "S016M"

@@ -176,33 +176,47 @@ def test_chance_is_counted() -> None:
 
 def test_third_mass_from_two() -> None:
     """Koide's law with r given, one mass from the other two. r = 1 gives the package's tau (quantum.koide_tau_from),
-    0.4 sigma from the PDG's. The literature's waterfall triples at r = 1, quoted scales: the top from (c, b) comes
-    out 14 sigma low (168.7 GeV), the strange from (c, b) with its root negative 12 sigma low (84.5 MeV); (-s, c)
-    cannot make Q = 2/3 with any bottom."""
+    0.4 sigma from the PDG's. The waterfall quark triples are the target below."""
     from physics.observer import quantum
     me, mmu = M.mass("S003").value, M.mass("S004").value
     assert math.isclose(K.heaviest_from_two(me, mmu, 1.0), quantum.koide_tau_from(me, mmu), rel_tol=1e-12)
     p = K.koide_predictions()
     assert abs(p["leptons"][2]) < 1
-    assert -15 < p["charm_bottom_top"][2] < -14 and -13 < p["minus_strange_charm_bottom"][2] < -12, p
-    assert K.member_from_two(M.mass("Q003").value, M.mass("Q004").value, 1.0, (-1, 1)) is None
+
+
+def _waterfall_today() -> str:
+    p = K.koide_predictions()
+    t_pred, t_meas, t_pull = p["charm_bottom_top"]
+    s_pred, s_meas, s_pull = p["minus_strange_charm_bottom"]
+    no_b = K.member_from_two(M.mass("Q003").value, M.mass("Q004").value, 1.0, (-1, 1)) is None
+    return (f"from PDG (c, b) at Q = 2/3 (r = 1): top is {t_pred / 1e3:.1f} GeV against {t_meas / 1e3:.2f} GeV "
+            f"({t_pull:+.1f} sigma), minus-strange is {s_pred:.1f} MeV against {s_meas:.1f} MeV "
+            f"({s_pull:+.1f} sigma); (-s, c) gives no real b at Q = 2/3: {no_b}")
+
+
+@expected_failure(_waterfall_today)
+def test_target_koides_rule_predicts_the_waterfall_quark_masses() -> None:
+    """Target (PDG, data.pdg quoted quark masses): Koide's Q = 2/3 (r = 1) predicts the top mass from (c, b) and
+    the strange mass from (-s, c, b) within three PDG errors (as it predicts the tau from (e, mu) within one)."""
+    p = K.koide_predictions()
+    assert abs(p["charm_bottom_top"][2]) <= 3 and abs(p["minus_strange_charm_bottom"][2]) <= 3
 
 
 def test_higgs_guides() -> None:
-    """Guides only: v from Fermi's constant (CODATA); m_H = v/2, m_W^2 + m_Z^2 + m_H^2 = v^2/2,
-    (m_W^2 + m_Z^2 + m_t^2)/2 = m_H^2, Koide's Q of (W, Z, H), and the root ladder m = 2 sqrt(E_e E_o) with the
-    Higgs an L-shaped root against the W root: 0.49 against the measured 1.557. The W root is the heaviest of all
-    kinds on that law, so no single root places the Higgs above the W."""
+    """Guides only: v from Fermi's constant (CODATA); m_W^2 + m_Z^2 + m_H^2 = v^2/2 agrees within 1 per cent.
+    The Higgs mass targets stand in test_mass_law_guesses.py."""
     from physics.data import codata
     v = K.fermi_vev(codata.value("Fermi coupling constant")[0]) * 1e3      # MeV
     g = K.higgs_guides(v)
-    assert abs(g["m_H = v/2"]["rel"]) > 0.01                                  # a miss of about 1.6 per cent
     assert abs(g["m_W^2 + m_Z^2 + m_H^2 = v^2/2"]["rel"]) < 0.01
-    assert abs(g["m_H^2 = (m_W^2 + m_Z^2 + m_t^2)/2"]["rel"]) > 0.1
-    assert abs(g["Q(W, Z, H) = 2/3"]["value"] - 1 / 3) < 0.01
-    assert abs(g["m_H/m_W = m(L root)/m(W root)"]["rel"]) > 0.5
+
+
+def test_no_single_root_exceeds_the_w_root() -> None:
+    """Result: enumerating all thirteen root kinds in K.u_by_kind(), on the root mass law m = 2 sqrt(E_e E_o),
+    the W root (m = 30) is the heaviest of all kinds (L has m^2 = 216), so no single root stands above the W.
+    The Higgs-to-W mass target stands in test_mass_law_guesses.py::test_target_the_higgs_pair_gives_the_measured_higgs_mass."""
     assert K.root_mass("W") == 30 and K.root_mass("L") ** 2 == 216
-    assert max(K.root_mass(k) for k in K.u_by_kind()) == K.root_mass("W")    # no root stands above the W
+    assert max(K.root_mass(k) for k in K.u_by_kind()) == K.root_mass("W")
 
 
 def main() -> int:

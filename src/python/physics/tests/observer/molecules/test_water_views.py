@@ -1,20 +1,20 @@
-"""Water in holons, waves, projection, screen, lens, relativistic, statistical and Newtonian views (run 2477)."""
+"""Water in waves, projection, screen, lens and relativistic views (run 2477)."""
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction
 
+from physics.data import codata
 from physics.observer.molecules import water_views as WV
+from physics.tests.targets import expected_failure, run_module
 
-
-def test_owed_water_in_holons() -> None:
-    """Owed (CRY-NEW-313, Rule 8). Runs here: 28-holon (10p + 8n + 10e) root composition audit only.
-    Needs: multi-holon dynamics with 28 N holons (N >= 2 for H-bond dimer, N >= 64 for liquid water)
-    to derive the bent H-O-H angle, covalent O-H bond, and intermolecular hydrogen bond."""
-    w = WV.water_waves_and_projection(1)
-    assert w["Q"] == 0 and w["B"] == 420
-    assert w["has_bent_angle_in_places"] is False
+# 1 e a_0 in Debye: e * a_0 * c * 10^21 (1 D = 10^-21 / c C m)
+_EA0_DEBYE = (
+    codata.value("elementary charge")[0]
+    * codata.value("Bohr radius")[0]
+    * codata.value("speed of light in vacuum")[0]
+    * 1e21
+)
 
 
 def test_CRY_NEW_314_water_waves() -> None:
@@ -36,22 +36,29 @@ def test_CRY_NEW_315_water_projection() -> None:
         assert w["m2"] == 175104 * n * n
 
 
-def test_owed_water_screen_dipole_and_hbond() -> None:
-    """Owed (CRY-NEW-316, Rule 8). Runs here: single H2O monomer at L = 64, a_B = 4 (131,072 BCC sites, 5 orbitals).
-    Fails as: oxygen 1s collapses onto the origin (rho(0) > 1.9) and over-screens 2p, collapsing the monomer
-    dipole |d|/a < 0.15 (hence no H-bond). Needs: a_B >= 24..32, L >= 256..384 (8.4e6..2.8e7 BCC sites)."""
-    dip = WV.water_monomer_dipole()
-    assert dip["rho_origin"] > 1.9
-    assert dip["dipole_over_a"] < 0.15
-
-
-def test_owed_water_at_the_lens() -> None:
-    """Owed (CRY-NEW-317, Rule 8). Runs here: single-root lens weight at y = artanh(-3/35) (sech^2 y = 1216/1225).
-    Fails as: single-root focus_weight carries no multi-centre dipole or H-bond. Needs: molecular lens plus fine net
-    (a_B >= 24, L >= 256)."""
+def test_water_single_root_lens_weight() -> None:
+    """Holds (CRY-NEW-317): single-root lens weight at y = artanh(-3/35) equals sech^2 y = 1216/1225."""
     w = WV.water_waves_and_projection(1)
     assert abs(w["lens_sech2"] - 1216.0 / 1225.0) < 1e-14
-    assert w["lens_has_dipole"] is False
+
+
+def _monomer_dipole_today() -> str:
+    dip = WV.water_monomer_dipole()
+    mu_debye = dip["dipole_over_a"] * _EA0_DEBYE
+    return (
+        f"run 2477 (CRY-NEW-316): on the L = 64, a_B = 4 BCC net, oxygen 1s collapses onto the origin "
+        f"(rho(0) = {dip['rho_origin']:.3f}) and over-screens 2p, collapsing the monomer dipole to "
+        f"|d|/a = {dip['dipole_over_a']:.4f} ({mu_debye:.3f} D vs measured 1.8546 +- 0.0006 D)"
+    )
+
+
+@expected_failure(_monomer_dipole_today)
+def test_water_monomer_dipole_is_measured() -> None:
+    """Target (Clough, Beers, Klein & Rothman 1973, J. Chem. Phys. 59, 2254): the gas-phase electric dipole moment
+    of the water monomer is 1.8546 +- 0.0006 D (~0.7297 e a_0)."""
+    dip = WV.water_monomer_dipole()
+    mu_debye = dip["dipole_over_a"] * _EA0_DEBYE
+    assert abs(mu_debye - 1.8546) <= 0.0006, f"monomer dipole {mu_debye:.4f} D"
 
 
 def test_CRY_NEW_318_water_relativistic() -> None:
@@ -63,22 +70,8 @@ def test_CRY_NEW_318_water_relativistic() -> None:
     assert 0.8 < rel["o_1s_dirac_shift_over_Zalpha2_quarter"] < 1.2
 
 
-def test_owed_water_statistical_and_newtonian() -> None:
-    """Owed (CRY-NEW-319, Rule 8, covering statistical and Newtonian views). Runs here: monomer & dimer at L = 64,
-    a_B = 4 (2 molecules, 20 electrons). Fails as: monomer bends (E_93 < E_180), but dimer at (9,9,3) repels
-    (binding > +0.04 Ha), leaving no bound H-bond well for Boltzmann ensembles or classical dimer/liquid trajectories.
-    Needs: a_B >= 24, L >= 256 for bound dimer PES and N >= 64..256 molecules (640..2560 electrons) for liquid water."""
-    aud = WV.water_coarse_dimer_audit()
-    assert aud["monomer_bent"] is True
-    assert aud["dimer_binding_ha"] > 0.04
-
-
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

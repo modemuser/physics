@@ -16,6 +16,7 @@ from physics.modem.demodulation import durations as D
 from physics.modem.screen import places as PL
 from physics.observer.nuclei import seesaws as S
 from physics.observer import dictionary
+from physics.tests.targets import expected_failure, run_module
 
 SLOTS = S.all_slots()
 K0 = SLOTS[0]
@@ -128,14 +129,17 @@ def test_blocks_held_by_the_bond_keep_hydrogen_and_nest() -> None:
     assert _hydrogen_held(2) == Counter({(True, True): 48, (False, False): 22, (False, True): 10})
 
 
-def test_a_proton_and_an_antiproton_are_bonded_and_frozen() -> None:
-    """The gap on antimatter's side: bonded (sum zero), a proton and its antiproton one step apart move together with
-    summed bit zero: frozen one step apart for a year, no meeting. Nothing annihilates a whole body."""
+@expected_failure("bonded (sum zero) in an overlap block of side 2, proton and antiproton one step apart move together "
+                  "with summed bit zero: frozen at [0, 0, 0, 0] and [1, 0, 0, 0] for a year with no meeting; nothing "
+                  "annihilates a whole body")
+def test_target_a_proton_and_an_antiproton_one_step_apart_annihilate() -> None:
+    """Target (Chamberlain et al. 1955; PDG): a proton and its antiproton one step apart in an overlap block meet and
+    annihilate rather than freezing side by side."""
     m = PL.Places(blocks="overlap", level=1)
     m.add(QQQ, tag="p")
     m.add([-Root(q) for q in QQQ], at=(1, 0, 0, 0), tag="pbar")
     m.step(120)
-    assert [p.c for p in m.places] == [[0, 0, 0, 0], [1, 0, 0, 0]] and not m.chronons.events
+    assert m.chronons.events and not m.live
 
 
 def test_places_run_back_exactly() -> None:
@@ -148,16 +152,15 @@ def test_places_run_back_exactly() -> None:
     assert all(p.merged_into is None for p in m.places)
 
 
-def test_nothing_leaves_a_place_yet() -> None:
-    """The gap, as an experiment: two positrons sent to one point merge at tick 1 and share a place for five years;
-    in nature they repel. What parts things (light sent off) is not built."""
+@expected_failure("two positrons sent to one point hop identically, merge at tick 1, and stay one place for five years; "
+                  "no Coulomb repulsion or emitted light parts like charges")
+def test_target_two_positrons_at_one_point_repel() -> None:
+    """Target (Coulomb 1785): two positrons sent to one point repel and part into two separate places."""
     m = PL.Places()
     m.add([S.proton(K0)], tag="e+")
     m.add([S.proton(K0)], tag="e+")
-    m.step(1)
-    assert len(m.live) == 1
-    m.step(600)
-    assert len(m.live) == 1
+    m.step(601)
+    assert len(m.live) == 2 and m.separation(0, 1) != (0, 0, 0, 0)
 
 
 def test_places_read_the_chronons_only_through_the_bus() -> None:
@@ -228,18 +231,6 @@ def test_CRY_NEW_323_distance_of_two_holons() -> None:
     assert kept > 0 and drift > 0
 
 
-def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-
-
 def test_every_place_sits_in_one_block_at_every_level() -> None:
     """The blocks (modem.screen.places, run 2432): at every level k and every tick, under the tiling (offset 2^(k-1) on odd
     half-periods, none at level 0) and under the overlap, the live places fall into blocks that hold each place once;
@@ -260,3 +251,11 @@ def test_every_place_sits_in_one_block_at_every_level() -> None:
         assert sorted(p.id for ps, _ in m.bodies() for p in ps) == live
         m.step(1)
         live = sorted(p.id for p in m.live)
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

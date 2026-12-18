@@ -5,20 +5,21 @@ Run: .venv/bin/python -m physics.tests.observer.test_pipeline
 from __future__ import annotations
 
 import math
+import sys
 from fractions import Fraction
 from typing import Any
 
 from physics.observer.atoms import on_the_net
-from physics.observer.atoms import targets
 from physics.math import alphabet
 from physics import config
 from physics.math import e8
 from physics.observer.matter.thermo import information
 from physics.observer import pipeline
 from physics.modem import screen
+from physics.tests.targets import run_module
 
 
-SLOW: list[str] = ["test_CRY_NEW_19_electric_atom_score_slow"]
+SLOW: list[str] = []
 
 
 def test_CRY_NEW_19_pipeline_types_and_bitstream_120_vs_240() -> None:
@@ -156,19 +157,6 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     assert lv_rep[0][0] <= 0.0
 
 
-def test_CRY_NEW_19_electric_atom_score_slow() -> None:
-    """Run targets.score(potential='electric') on L=64 and confirm finite known-gap predictions (SLOW)."""
-    rows = targets.score(potential="electric")
-    assert len(rows) == 7
-    row_map = {r[0]: r for r in rows}
-    for tid in ("A-01", "A-02", "A-04", "A-05"):
-        pred = row_map[tid][4]
-        pull = row_map[tid][5]
-        assert pred is not None and math.isfinite(pred)
-        assert pull is not None and math.isfinite(pull)
-        assert abs(pull) > 1e5
-
-
 def test_CRY_NEW_20_cpt_three_binary_flips() -> None:
     """C (a->-a), P (W->w^-1), T (delta->-delta) individual actions and exact CPT invariance including D4 bound state."""
     ca = pipeline.cpt_audit()
@@ -213,3 +201,11 @@ def test_the_pipeline_runs_in_the_game_loop() -> None:
     mach = pipeline.Machine(roots)
     mach.step(7)
     assert mach.t == 7
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

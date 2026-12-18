@@ -28,7 +28,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", ".."))
 DATA = os.path.join(ROOT, 'registry', 'data')
 from physics.observer.nuclei import chart as nu
 from physics.data.iaea import ground_states
-from physics.tests.targets import expected_failure
+from physics.tests.targets import expected_failure, run_module
 
 
 def load() -> dict[tuple[int, int], float]:
@@ -515,7 +515,7 @@ def _valley_today() -> str:
 
 
 @expected_failure(_valley_today)
-def test_gap_valley_too_steep():
+def test_target_across_the_valley_is_iaeas():
     """Target (IAEA): across the valley of stability, far from the most stable nuclide and in its middle, the formula's
     binding is the evaluation's within its uncertainty."""
     far, mid = _valley()
@@ -538,7 +538,7 @@ def _closures_today() -> str:
 
 
 @expected_failure(_closures_today)
-def test_gap_closures_too_weak_when_large_too_strong_when_small() -> None:
+def test_target_beside_the_closures_is_iaeas() -> None:
     """Target (IAEA): beside each closure (50 and 82 neutrons, 50, 28 and 14 protons) the formula's binding is the
     evaluation's within its uncertainty, so each closure's drop is the measured one."""
     for kind, a in CLOSURES:
@@ -555,7 +555,7 @@ def _cusp() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
 @expected_failure(lambda: f"measured, N = Z is held {float(np.mean([_miss()[k] for k in _cusp()[1]]) - np.mean([_miss()[k] for k in _cusp()[0]])):.2f}"
                   f" MeV more against its neighbours than the formula holds it (mean misses "
                   f"{float(np.mean([_miss()[k] for k in _cusp()[0]])):+.2f} on, {float(np.mean([_miss()[k] for k in _cusp()[1]])):+.2f} beside)")
-def test_gap_cusp_at_N_equals_Z():
+def test_target_on_N_equals_Z_and_beside_it_is_iaeas():
     """Target (IAEA): on N = Z and beside it (size 16 and up) the formula's binding is the evaluation's within its
     uncertainty: the cusp at N = Z comes from the formula."""
     on, beside = _cusp()
@@ -568,7 +568,7 @@ def _sizes(lo: int, hi: int) -> list[tuple[int, int]]:
 
 @expected_failure(lambda: f"the formula holds sizes 40 to 90 {float(np.mean([_miss()[k] for k in _sizes(40, 90)])):+.2f} MeV a "
                   f"nucleus, 130 to 170 {float(np.mean([_miss()[k] for k in _sizes(130, 170)])):+.2f}: a slow wave with size")
-def test_gap_slow_wave_with_size() -> None:
+def test_target_bindings_by_size_are_iaeas() -> None:
     """Target (IAEA): at sizes 40 to 90 and 130 to 170 the formula's binding is the evaluation's within its
     uncertainty: no slow wave with size."""
     assert _off(_sizes(40, 90) + _sizes(130, 170)) == []
@@ -608,7 +608,7 @@ def test_kind_over_push_across_the_valley_stays_thirty() -> None:
 
 @expected_failure(lambda: f"read on lines of fixed size the count's worth is {_count_across_the_valley()[0]:.3f} MeV, the "
                   f"whole fit's {nu._chart('chart_count')}")
-def test_gap_count_across_the_valley_is_lower() -> None:
+def test_target_count_across_the_valley_is_the_whole_fits() -> None:
     """Target (IAEA): read on lines of fixed size alone, the count's worth is the whole fit's chart_count, to the fit's
     printed digit (0.001 MeV): one worth across the valley and along it."""
     assert abs(_count_across_the_valley()[0] - nu._chart("chart_count")) < 1e-3, _count_across_the_valley()
@@ -616,15 +616,9 @@ def test_gap_count_across_the_valley_is_lower() -> None:
 
 VALLEY_FLOOR = 223      # of 244 sizes (228 with 30 counts a bit of kind, before 8 Dec; 226 before the inner seats of 9 Dec)
 
+def main() -> int:
+    return run_module(globals())
+
+
 if __name__ == '__main__':
-    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith('test_') and callable(f)]
-    bad = 0
-    for n, f in tests:
-        try:
-            out = f()
-            print(f'xfail {n} -- {out[len("expected failure: "):]}' if isinstance(out, str) else f'ok    {n}')
-        except AssertionError as e:
-            bad += 1
-            print('FAIL ', n, e)
-    print(f'{len(tests) - bad} of {len(tests)} pass; mean miss {mean_miss():.2f} MeV over {len(M)} measured nuclides')
-    sys.exit(1 if bad else 0)
+    sys.exit(main())

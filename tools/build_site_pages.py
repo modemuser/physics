@@ -828,8 +828,8 @@ def _qa_column(page: str) -> str:
     """One companion page in brief (the owner, 18 Dec): each group of paper/<page>.tex one fold, its summary the
     group's title, its count and (answers) a chip for each state with its count; open, its questions one line each, an
     answer's state as the Answers page draws it and the question a link to its heading. Every group starts
-    closed, so the home page is no longer than before (the owner: "You should be able to reach the footer in a
-    reasonable amount of time"). Read once by webbook.page_outline, never listed here."""
+    open (the owner, 18 Dec: "the questions and answers section could be expanded"), the state marks drawn small so
+    the words lead. Read once by webbook.page_outline, never listed here."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import webbook
     groups = webbook.page_outline(page)
@@ -842,7 +842,7 @@ def _qa_column(page: str) -> str:
             f'<li>{webbook.answer_badge(q["state"]) + " " if q["state"] else ""}'
             f'<a href="{page}.html#{html.escape(q["id"])}">{q["html"]}</a></li>'
             for q in g["questions"])
-        folds.append(f'<details class="qa-group"><summary><span class="qa-title">{g["title"]}</span>'
+        folds.append(f'<details class="qa-group" open><summary><span class="qa-title">{g["title"]}</span>'
                      f' <span class="qa-n">{len(g["questions"])}</span>{chips}</summary><ul>{items}</ul></details>')
     total = sum(len(g["questions"]) for g in groups)
     if page == "answers":

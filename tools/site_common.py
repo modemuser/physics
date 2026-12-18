@@ -852,6 +852,14 @@ details.qa-group:last-child { border-bottom: 1px solid var(--line); }
 details.qa-group > summary { cursor: pointer; padding: 0.38rem 0; font: 600 14.5px/1.45 var(--font-ui); }
 details.qa-group > summary .qa-n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; margin-right: 0.3em; }
 .qa-chip { white-space: nowrap; color: var(--muted); font-weight: 400; font-size: 13px; margin-right: 0.25em; }
+/* the states small here, so the questions' words lead (the owner, 18 Dec: "they kind of overpower the actual words") */
+.qa-column .astate { font-size: 8.5px; font-weight: 500; letter-spacing: 0.04em; padding: 0 0.35em; border-color: color-mix(in srgb, currentColor 45%, transparent); vertical-align: 0.2em; opacity: 0.85; }
+/* the claims index: its contents at the side, as the papers have them */
+main:has(> .claims-page), main:has(.claims-page) { max-width: 72rem; }
+.claims-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem; }
+@media (min-width: 1100px) { .claims-page { grid-template-columns: 15rem minmax(0, 54rem); align-items: start; } }
+.claims-body { min-width: 0; }
+.claims-page .wbtoc a, .claims-page .wbtoc a:visited { text-decoration: none; }
 details.qa-group ul { list-style: none; padding: 0 0 0.5rem 1.1rem; margin: 0; }
 details.qa-group li { margin: 0 0 0.3rem; font: 14.5px/1.45 var(--font-body); }
 @media (max-width: 640px) { details.qa-group > summary { padding: 0.26rem 0; line-height: 1.35; } #questions-and-answers .lead { font-size: 1rem; } }

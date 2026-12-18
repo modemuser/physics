@@ -540,12 +540,19 @@ def check_nav(site_dir: str) -> None:
 
     for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
         assert not os.path.exists(old_map_red), f"stale redirect stub {old_map_red} should not exist (Rule 11)"
-    # Claims index offers at most 6 top-level group jump choices (not the 100+ section wall)
+    # Claims index: the contents at the side, as the papers have them (the owner, 18 Dec: "a sidebar with the contents
+    # ... then we don't need the jump to part thing anymore"): at most 6 parts on top (not the 100+ section wall), each
+    # part's sections folded under it, every link landing on a heading of the page
     claims_idx = open(os.path.join(site_dir, "claims", "index.html"), encoding="utf-8").read()
-    m_toc = re.search(r"<p class=['\"]claims-jump[^'\"]*['\"][^>]*>(.*?)</p>", claims_idx, re.S)
-    assert m_toc, "claims/index.html missing compact .claims-jump group list"
-    jump_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
-    assert 4 <= len(jump_links) <= 6, jump_links
+    assert "claims-jump" not in claims_idx, "claims/index.html still carries the jump-to-part line"
+    m_toc = re.search(r"<details class='wbtoc' id='wbtoc'[^>]*>(.*?)</details>\s*<div class='claims-body'>", claims_idx, re.S)
+    assert m_toc, "claims/index.html has no contents at the side (details.wbtoc before .claims-body)"
+    part_links = re.findall(r"<li class='t1 k-part'>(?:<details class='wbch'><summary>)?<a href='#([^']+)'>", m_toc.group(1))
+    assert 4 <= len(part_links) <= 6, part_links
+    toc_links = re.findall(r"<a href='#([^']+)'>", m_toc.group(1))
+    assert len(toc_links) > len(part_links), "the parts' sections are not under them"
+    missing = [t for t in toc_links if f"id='{t}'" not in claims_idx]
+    assert not missing, f"contents links with no heading: {missing[:5]}"
     # Every built Tools section page carries the exact Tools second bar in order (the holodeck is parked, 16 Dec)
     expected_tools_labels = ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"]
     for rel in ("sheets/index.html", "hypercube/index.html", "feynman.html", "dependence.html", "visuals/index.html"):
@@ -2119,7 +2126,7 @@ def check_home_questions_and_answers(site_dir: str) -> None:
         heads = _runin_heads(open(os.path.join(site_dir, f"{name}.html"), encoding="utf-8").read())
         folds = re.findall(r"<details class=\"qa-group\"( open)?>(.*?)</details>", col, re.S)
         assert len(folds) == len(src), f"{name}: {len(folds)} groups on the home page, {len(src)} in the source"
-        assert not any(o for o, _ in folds), f"{name}: every group starts closed (the home page stays short)"
+        assert all(o for o, _ in folds), f"{name}: every group starts open (the owner, 18 Dec: the section expanded)"
         for (_, fold), (title, qs) in zip(folds, src):
             summ = re.search(r"<summary>(.*?)</summary>", fold, re.S).group(1)
             t = re.search(r'<span class="qa-title">(.*?)</span>', summ, re.S)

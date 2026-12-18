@@ -1363,7 +1363,7 @@ class Pages:
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
              + f"; plus {len(self.established)} observations. Earlier records remain listed on "
              "<a href='../progress.html'>Progress</a>.</p>"]
-        jump, body, part = [], [], None
+        jump, body, part = [], [], None      # jump: the side contents, one entry a part, its sections folded under it
         part_idx = 0
         part_counts = collections.Counter()
         sec_parts = []
@@ -1378,12 +1378,14 @@ class Pages:
                 part_idx += 1
                 pid = f"part-{part_idx}"
                 short_part = part.split(":", 1)[0].strip() if ":" in part else part
-                jump.append(f"<a href='#{pid}'>{html.escape(short_part)}</a> <span class='mute'>({part_counts[part]})</span>")
+                jump.append([f"<a href='#{pid}'><span class='num'>{part_idx}</span> {html.escape(short_part)}</a>", []])
                 body.append(f"<h2 id='{pid}'><span class='num'>{part_idx}</span> {html.escape(part)}</h2>")
             anchor = html.escape(h.get("key") or "")
             short_clean = self.public_words(h.get("short") or "", track=False)
             hid = html.escape(h.get("id") or "")
             num_h = f"<span class='num'>{hid}</span> " if hid else ""
+            if rs:
+                jump[-1][1].append(f"<a href='#{anchor}'>{html.escape(short_clean)}</a>")
             body.append(f"<h3 id='{anchor}'>{num_h}<a href='{html.escape(book_href(h.get('key') or '', '../'))}'>"
                         f"{html.escape(short_clean)}</a> <span class='mute'>({len(rs)})</span></h3>")
             body.append(self.rows(rs))
@@ -1391,12 +1393,12 @@ class Pages:
         if rest:
             part_idx += 1
             body.append(f"<h2 id='no-section'><span class='num'>{part_idx}</span> No section yet</h2>")
-            jump.append(f"<a href='#no-section'>No section yet</a> <span class='mute'>({len(rest)})</span>")
+            jump.append([f"<a href='#no-section'><span class='num'>{part_idx}</span> No section yet</a>", []])
             body.append(self.rows(rest))
         if self.established:
             part_idx += 1
             body.append(f"<h2 id='established'><span class='num'>{part_idx}</span> Observations</h2>")
-            jump.append(f"<a href='#established'>Observations</a> <span class='mute'>({len(self.established)})</span>")
+            jump.append([f"<a href='#established'><span class='num'>{part_idx}</span> Observations</a>", []])
             est_rows = ["<table class='idx'>"]
             for d in sorted(self.established, key=lambda x: id_key(x["id"])):
                 eid = html.escape(d["id"])
@@ -1410,9 +1412,26 @@ class Pages:
                 )
             est_rows.append("</table>")
             body.append("".join(est_rows))
-        jump_lbl = _SC.sw_html("sh.claims_jump_lbl") if _SC is not None else "Jump to part:"
-        b.append(f"<p class='claims-jump meta-line'>{jump_lbl} " + " · ".join(jump) + "</p>")
-        b.extend(body)
+        items = []
+        for top, subs in jump:
+            if subs:
+                items.append(f"<li class='t1 k-part'><details class='wbch'><summary>{top}</summary><ul>"
+                             + "".join(f"<li class='t2'>{s}</li>" for s in subs) + "</ul></details></li>")
+            else:
+                items.append(f"<li class='t1 k-part'>{top}</li>")
+        toc = ("<details class='wbtoc' id='wbtoc' open><summary>Contents</summary><ul>" + "".join(items) + "</ul></details>")
+        # open at the side when wide, a fold when narrow; the heading in view is marked and its part opened
+        toc_js = (
+            "<script>(function(){var t=document.getElementById('wbtoc');if(!t)return;"
+            "var wide=matchMedia('(min-width: 1100px)');function fit(){t.open=wide.matches;}fit();wide.addEventListener('change',fit);"
+            "var links=[].slice.call(t.querySelectorAll('a')),heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});"
+            "var cur=null,auto=null;function spy(){var i,best=-1,bt=-Infinity,y;for(i=0;i<heads.length;i++)if(heads[i]){y=heads[i].getBoundingClientRect().top;if(y<140&&y>=bt){bt=y;best=i;}}"
+            "if(best===cur)return;if(cur!==null&&links[cur])links[cur].classList.remove('here');cur=best;if(best<0)return;"
+            "links[best].classList.add('here');var ch=links[best].closest('details.wbch');"
+            "if(ch!==auto){if(auto)auto.open=false;if(ch&&!ch.open){ch.open=true;auto=ch;}else auto=null;}}"
+            "addEventListener('scroll',spy,{passive:true});spy();})();</script>"
+        )
+        b = ["<div class='claims-page'>", toc, "<div class='claims-body'>"] + b + body + ["</div></div>", toc_js]
         resolver = (
             "<script>(function(){var m=" + json.dumps(self.placeholders, separators=(",", ":")) + ";"
             "var q=new URLSearchParams(location.search).get('id')||(location.hash||'').replace(/^#/,'');"

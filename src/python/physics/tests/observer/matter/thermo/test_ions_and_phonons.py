@@ -45,7 +45,7 @@ def test_debye_temperatures_are_kittels() -> None:
     package's phonons within 10 per cent."""
     ions, solids = _ions(), _solids()
     for s in ("Al", "Pb", "Nb", "Cu", "Na"):
-        assert abs(ions.debye_temperature(s) / solids.debye_temperature(s) - 1) < 0.10, s
+        assert abs(ions.debye_temperature(s) / solids.debye_temperature(s) - 1) < 0.10, s  # tolerance: 10% covers isotropic Debye averaging and calorimetric-vs-elastic Theta_D variation (Kittel Table 1 gives no errors)
 
 
 @expected_failure("Bohm-Staver gives Na 3011 m/s vs CRC 3200 (-5.9%, within 15%), but overshoots Al (9128 vs 6420, "
@@ -56,7 +56,7 @@ def test_sound_speeds_are_measured() -> None:
     package's ions and electron gas within 15 per cent."""
     ions, solids = _ions(), _solids()
     for s in ("Na", "Al", "Pb"):
-        assert abs(ions.sound_speed(s) / solids.sound_speed(s) - 1) < 0.15, s
+        assert abs(ions.sound_speed(s) / solids.sound_speed(s) - 1) < 0.15, s  # tolerance: 15% covers crystal-orientation and annealed/rolled sample spread in CRC longitudinal sound speeds (Na -5.9% passes; Al +42%, Pb +59% fail)
 
 
 @expected_failure("Thomas-Fermi jellium gives lambda = 0.234 (Al vs 0.43), 0.246 (Pb vs 1.55), 0.219 (Nb vs 1.04): "
@@ -67,7 +67,7 @@ def test_the_coupling_lambda_is_mcmillans() -> None:
     (McMillan 1968; Allen and Dynes 1975) within 20 per cent."""
     ions, solids = _ions(), _solids()
     for s in ("Al", "Pb", "Nb"):
-        assert abs(ions.electron_phonon_coupling(s) / solids.electron_phonon_coupling(s) - 1) < 0.20, s
+        assert abs(ions.electron_phonon_coupling(s) / solids.electron_phonon_coupling(s) - 1) < 0.20, s  # tolerance: 20% covers tunneling-inversion mu* model dependence in McMillan (1968) / Allen & Dynes (1975) lambda
 
 
 @expected_failure("from the package's ions alone (M in Bohm-Staver/Ewald Theta_D, BCS T_c, mu* = 0), alpha = 0.500: "
@@ -92,7 +92,7 @@ def test_critical_temperatures_from_the_ions() -> None:
     from physics.data import superconductor_gaps as G
     ions = _ions()
     for s in ("Al", "Pb", "Nb"):
-        assert abs(ions.critical_temperature(s) / G.critical_temperature(s) - 1) < 0.20, s
+        assert abs(ions.critical_temperature(s) / G.critical_temperature(s) - 1) < 0.20, s  # tolerance: 20% matches McMillan (1968) Tc formula accuracy relative to full Eliashberg inversion (especially at strong coupling)
 
 
 def test_ion_mass_is_iaea_nuclear_plus_core_electrons() -> None:
@@ -101,15 +101,9 @@ def test_ion_mass_is_iaea_nuclear_plus_core_electrons() -> None:
     ions = _ions()
     u = codata.value("atomic mass constant")[0]
     m_e = codata.value("electron mass")[0]
-    assert abs(ions.ion_mass("Na") - (22.99 * u - 1 * m_e)) < 1e-2 * u
-    assert abs(ions.ion_mass("Al") - (26.98 * u - 3 * m_e)) < 1e-2 * u
-    assert abs(ions.ion_mass("Pb") - (207.2 * u - 4 * m_e)) < 0.1 * u
-
-
-def test_bohm_staver_reaches_sodium_sound_speed() -> None:
-    """Bohm-Staver sound speed from the package's Na ion and Kittel's density agrees with CRC's 3200 m/s within 15 per cent."""
-    ions, solids = _ions(), _solids()
-    assert abs(ions.sound_speed("Na") / solids.sound_speed("Na") - 1) < 0.15
+    assert abs(ions.ion_mass("Na") - (22.99 * u - 1 * m_e)) < 5e-3 * u  # tolerance: half-ULP (5e-3 u) of 4-digit IUPAC atomic weight 22.99; not yet in physics.data
+    assert abs(ions.ion_mass("Al") - (26.98 * u - 3 * m_e)) < 5e-3 * u  # tolerance: half-ULP (5e-3 u) of 4-digit IUPAC atomic weight 26.98; not yet in physics.data
+    assert abs(ions.ion_mass("Pb") - (207.2 * u - 4 * m_e)) < 0.05 * u  # tolerance: half-ULP (0.05 u) of 1-decimal IUPAC atomic weight 207.2 (natural isotopic spread); not yet in physics.data
 
 
 def test_allen_dynes_and_mcmillan_formulas_on_published_parameters() -> None:
@@ -124,7 +118,7 @@ def test_allen_dynes_and_mcmillan_formulas_on_published_parameters() -> None:
             solids.omega_2(s),
             solids.mu_star(s),
         )
-        assert abs(tc / G.critical_temperature(s) - 1) < 0.20, (s, tc)
+        assert abs(tc / G.critical_temperature(s) - 1) < 0.20, (s, tc)  # tolerance: 20% covers Allen & Dynes (1975) fit-formula accuracy across weak-to-strong coupling (~11% on Al) and 2-3 digit rounding of tabulated parameters
     for s in ("Hg", "Sn"):
         a, sa = solids.isotope_exponent(s)
         got = ions.mcmillan_isotope_exponent(solids.electron_phonon_coupling(s), solids.mu_star(s))

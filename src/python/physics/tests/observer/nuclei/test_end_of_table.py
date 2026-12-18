@@ -97,6 +97,7 @@ def test_target_polonium_jumps_across_126() -> None:
     """Target (IAEA qa): polonium's Q_alpha jumps from N = 126 to N = 128 (the parent with two neutrons past the
     closure decays onto it); the chart's jump is the measured one within 0.1 MeV."""
     chart, measured = EOT.polonium_jump()
+    # tolerance: EOT.ALPHA_TOLERANCE (0.1 MeV), matching alpha_misses cutoff (IAEA qa quadrature error is 1.3e-4 MeV)
     assert abs(chart - measured) < EOT.ALPHA_TOLERANCE
 
 

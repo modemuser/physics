@@ -49,16 +49,38 @@ def test_the_pager_comes_before_the_references() -> None:
     assert not bad, bad
 
 
-def test_no_level_line_in_the_text() -> None:
+def _paper_and_book_paths() -> tuple[list[str], list[str]]:
+    """Return (existing_paths, missing_top_pages) for paper HTML pages and site/book/*.html."""
+    existing = []
+    missing = []
+    for n in PAGES:
+        p = os.path.join(SITE, n)
+        if os.path.exists(p):
+            existing.append(p)
+        else:
+            missing.append(n)
+    existing.extend(sorted(glob.glob(os.path.join(SITE, "book", "*.html"))))
+    return existing, missing
+
+
+def test_no_level_line_in_the_text() -> str | None:
     sentences = _level_sentences()
     bad = []
+    checked = 0
+    missing = []
     for name in PAGES:
         path = os.path.join(SITE, name)
         if not os.path.exists(path):
+            missing.append(name)
             continue
+        checked += 1
         t = open(path, encoding="utf-8").read()
         bad += [f"{name}: {s[:40]}" for s in sentences if s in t]
+    if checked == 0:
+        return "skip: no built paper pages in site/"
+    assert not missing, f"partial site/ build, missing: {missing}"
     assert not bad, bad
+    return None
 
 
 def test_display_formulas_have_room() -> None:
@@ -72,19 +94,23 @@ def test_display_formulas_have_room() -> None:
     assert top >= 1.25 and bottom >= 0.8, (top, bottom)
 
 
-def test_a_sized_bracket_with_a_power_stretches() -> None:
+def test_a_sized_bracket_with_a_power_stretches() -> str | None:
     # \Big)^2: pandoc makes the bracket the base of an msup, where Chrome does not stretch it ("a bracket problem")
     pat = re.compile(r"<(msup|msub|msubsup)><mo[^>]*\bminsize=")
     # and every sized bracket keeps its form: without it a closing bracket is spaced as an opening one ("space in them")
     formless = re.compile(r"<mo(?![^>]*\bform=)[^>]*\bminsize=")
+    paths, missing = _paper_and_book_paths()
+    if not paths:
+        return "skip: no built paper pages in site/"
+    assert not missing, f"partial site/ build, missing: {missing}"
     bad = []
-    for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
-        if os.path.exists(path):
-            t = open(path, encoding="utf-8").read()
-            n = len(pat.findall(t)) + len(formless.findall(t))
-            if n:
-                bad.append(f"{os.path.relpath(path, SITE)}: {n}")
+    for path in paths:
+        t = open(path, encoding="utf-8").read()
+        n = len(pat.findall(t)) + len(formless.findall(t))
+        if n:
+            bad.append(f"{os.path.relpath(path, SITE)}: {n}")
     assert not bad, bad
+    return None
 
 
 _TAG = re.compile(r"<(/?)([a-z]+)\b[^>]*?(/?)>")
@@ -106,11 +132,13 @@ def _wide_spaces_at_top(math_inner: str) -> int:
     return n
 
 
-def test_no_display_formula_is_set_side_by_side_in_one_piece() -> None:
+def test_no_display_formula_is_set_side_by_side_in_one_piece() -> str | None:
+    paths, missing = _paper_and_book_paths()
+    if not paths:
+        return "skip: no built paper pages in site/"
+    assert not missing, f"partial site/ build, missing: {missing}"
     bad = []
-    for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
-        if not os.path.exists(path):
-            continue
+    for path in paths:
         t = open(path, encoding="utf-8").read()
         n = sum(1 for m in re.finditer(r'<math display="block">(.*?)</math>', t, re.S) if _wide_spaces_at_top(m.group(1)))
         if n:
@@ -118,33 +146,45 @@ def test_no_display_formula_is_set_side_by_side_in_one_piece() -> None:
     css = open(os.path.join(SITE, "site.css"), encoding="utf-8").read()
     assert ".eqrow" in css and "flex-wrap: wrap" in css.split(".eqrow", 1)[1][:300], "no wrapping row for split formulas"
     assert not bad, bad
+    return None
 
 
-def test_bars_have_no_space_inside() -> None:
+def test_bars_have_no_space_inside() -> str | None:
     pat = re.compile(r"<mo(?![^>]*\blspace=\"0\")[^>]*>(?:\||\u2225|\u2016)</mo>")
+    paths, missing = _paper_and_book_paths()
+    if not paths:
+        return "skip: no built paper pages in site/"
+    assert not missing, f"partial site/ build, missing: {missing}"
     bad = []
-    for path in [os.path.join(SITE, n) for n in PAGES] + sorted(glob.glob(os.path.join(SITE, "book", "*.html"))):
-        if os.path.exists(path):
-            n = len(pat.findall(open(path, encoding="utf-8").read()))
-            if n:
-                bad.append(f"{os.path.relpath(path, SITE)}: {n}")
+    for path in paths:
+        n = len(pat.findall(open(path, encoding="utf-8").read()))
+        if n:
+            bad.append(f"{os.path.relpath(path, SITE)}: {n}")
     assert not bad, bad
+    return None
 
 
-def test_the_pdfs_link_the_site() -> None:
+def test_the_pdfs_link_the_site() -> str | None:
     raw = open(os.path.join(ROOT, "paper", "levels.tex"), encoding="utf-8").read()
     url = re.search(r"\\newcommand\{\\levelurl\}\{([^}]+)\}", raw).group(1)
     assert url.startswith("https://physics.misera.org/"), url
     # and every built PDF says so: the site is its home, never the bare repository (code links into it may stay)
-    import zlib
+    checked = 0
+    missing = []
     for level in ("note", "letter", "article", "book", "questions", "answers"):
         pdf = os.path.join(ROOT, "paper", f"{level}.pdf")
         if not os.path.exists(pdf):
+            missing.append(f"{level}.pdf")
             continue
+        checked += 1
         data = open(pdf, "rb").read()
         text = data + b"".join(_inflate(m.group(1)) for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S))
         assert b"physics.misera.org" in text, f"{level}.pdf does not link the site (stale build?)"
         assert not re.search(rb"github\.com/modemuser/physics(?![/\w])", text), f"{level}.pdf links the repository as its home"
+    if checked == 0:
+        return "skip: paper/*.pdf not built (levels.tex checked)"
+    assert not missing, f"partial PDF build, missing: {missing}"
+    return None
 
 
 def _inflate(blob: bytes) -> bytes:
@@ -316,13 +356,20 @@ def test_paper_pages_have_one_pdf_iconlink_after_subtitle() -> None:
 
 def main() -> int:
     failed = 0
+    skipped = 0
     for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith("test_")):
         try:
-            fn()
-            print("ok", name)
+            res = fn()
+            if isinstance(res, str) and res.startswith(("skip:", "expected failure:")):
+                skipped += 1
+                print("SKIP", name, "--", res)
+            else:
+                print("ok", name)
         except AssertionError as e:
             failed += 1
             print("FAIL", name, "--", str(e)[:200])
+    if skipped:
+        print(f"test_paper_pages: {skipped} checks skipped.")
     return 1 if failed else 0
 
 

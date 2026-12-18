@@ -465,7 +465,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "screen": None, "lens": None,
         "einstein": (r"$^{16}$O defect $\approx 7.5\times 10^{-3}$ (IAEA); O $1s$ Dirac shift $(8\alpha_{em})^2/4$ ($\alpha_{em}$ put in)",
                      T + "observer/molecules/test_water_views.py::test_CRY_NEW_318_water_relativistic"),
-        "quantum": (r"two molecules repel on the coarse net", T + "observer/molecules/test_water.py::test_water_dimer_repels_on_coarse_net"),
+        "quantum": (r"two molecules repel on the coarse net", T + "observer/molecules/test_water.py::test_water_dimer_forms_a_bound_hydrogen_bond"),
         "statistical": None, "newton": None,
     },
 }

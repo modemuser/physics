@@ -11,7 +11,7 @@ the commands answer alike), the generator is not run: its outputs are put back w
 only the files that differ are written. Anything else changed and it runs again, watched again. A generator that runs
 a command other than git is run every time (its inputs cannot be seen). SITE_MEMO=0 runs every generator every time.
 
-Kept beside the generators so that a page's content never depends on the cache: tools/test_fast_build.py builds the
+Kept beside the generators so that a page's content never depends on the cache: tools/check_fast_build.py builds the
 site with the cache and without it and compares the pages.
 """
 from __future__ import annotations

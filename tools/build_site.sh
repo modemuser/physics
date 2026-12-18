@@ -7,7 +7,7 @@
 #                                    pages overwritten in place; the generators run side by side (tools/build_fast.py)
 #                                    and each is skipped when nothing it reads has changed (tools/site_memo.py,
 #                                    .cache/site/; the web papers keep their pandoc passes in .cache/webbook/).
-#                                    The pages are the same as a full build's (tools/test_fast_build.py).
+#                                    The pages are the same as a full build's (tools/check_fast_build.py).
 #
 # The generators write their pages into site/ themselves:
 #   scripts/spine_index.py   docs/SPINE-INDEX.md (tracked, not a page; rebuilt so the indexes match the site)
@@ -56,7 +56,7 @@ if [ "$ASSEMBLE_ONLY" -eq 0 ]; then
   echo "== the generators"
   "$PYTHON" scripts/spine_index.py
   "$PYTHON" scripts/registry.py map
-  if [ "$FAST" -eq 1 ] || [ "${BUILD_NO_TEX:-0}" = 1 ]; then   # BUILD_NO_TEX=1: the full build's pages without its PDFs (tools/test_fast_build.py)
+  if [ "$FAST" -eq 1 ] || [ "${BUILD_NO_TEX:-0}" = 1 ]; then   # BUILD_NO_TEX=1: the full build's pages without its PDFs (tools/check_fast_build.py)
     echo "== the papers: not typeset (--fast or BUILD_NO_TEX=1); the PDFs already built are kept"
   elif command -v tectonic >/dev/null 2>&1; then
     echo "== the papers (tectonic)"

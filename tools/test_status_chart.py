@@ -111,9 +111,11 @@ def _overlaps(boxes: list[list[float]]) -> list[tuple]:
     return bad
 
 
-def _check(width: int) -> None:
-    if not (os.path.isfile(PAGE) and os.path.isfile(CHROME)):
-        return                                   # no built site or no browser here: as test_site_meta, nothing to look at
+def _check(width: int) -> str | None:
+    if not os.path.isfile(PAGE):
+        return f"expected failure: {os.path.relpath(PAGE, ROOT)} not built (run tools/build_site.sh --fast)"
+    if not os.path.isfile(CHROME):
+        return "expected failure: Chrome not installed"
     p = _probe(width)
     assert p["scroll"] <= p["inner"], f"{width}: the page scrolls sideways ({p['scroll']} > {p['inner']})"
     charts = [c for c in p["canvases"] if c["id"] == "iaeaCanvas"]
@@ -131,14 +133,15 @@ def _check(width: int) -> None:
     ins = p["inspector"]
     for word in ("U-238", "Package", "IAEA", "Q", "half-life", "→"):
         assert word in ins, (width, word, ins[:300])
+    return None
 
 
-def test_the_chart_at_1280() -> None:
-    _check(1280)
+def test_the_chart_at_1280() -> str | None:
+    return _check(1280)
 
 
-def test_the_chart_at_390() -> None:
-    _check(390)
+def test_the_chart_at_390() -> str | None:
+    return _check(390)
 
 
 def main() -> int:

@@ -249,7 +249,8 @@ def test_three_family_masses_from_the_package() -> None:
                   "steps (1.96, 0.78) against (2.98, 3.89) measured and leave the up quarks (0, x, x)")
 def test_family_mass_ratios_from_the_package() -> None:
     """Target: the two steps ln(m_2/m_1), ln(m_3/m_2) of every sector (data.pdg; quarks at one scale,
-    mass_law_guesses.measured_masses) from the package's family masses, within a tenth."""
+    mass_law_guesses.measured_masses) from the package's family masses, within a tenth.
+    tolerance: 0.1 (~3x the largest PDG quark log-step uncertainty 0.033 on ln(m_c/m_u), covering tree-level running spread; PDG lepton log-step errors are <= 4.9e-5)."""
     for sector in FL.SECTORS:
         meas = FL.measured_log_steps(sector)
         m = FL.package_masses(sector)

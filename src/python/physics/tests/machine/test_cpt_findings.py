@@ -249,7 +249,7 @@ def test_target_radiation_does_not_depend_on_the_order_of_adding_on_every_pair()
 def test_radiation_gives_the_positive_root_the_tick_s_link() -> None:
     """The heading rule, read from the roots: the light of the root positive now (in the positive system, height > 0)
     takes e_j, its opposite P e_j (j the link of the tick); back to back, e_j + P e_j = (1/2)(1, 1, 1, 1)."""
-    for a in ROOTS[::5]:
+    for a in ROOTS:
         m = Pl.Places(chronons=Wd.Chronons(meeting="reflect"))
         pa, pb = m.add([a]), m.add([-a])
         m.step(1)

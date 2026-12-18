@@ -266,6 +266,8 @@ def test_a_bracket_of_n_tests_shows_1_to_n() -> None:
             texts = [re.sub(r"<[^>]+>", "", t).strip() for _a, t in A_RE.findall(m.group(2))]
             shown = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
             n = len(texts)
+            if n == 0 and shown == "[T]" and "Marks:" in body[max(0, m.start() - 200):m.start()]:
+                continue                      # the papers' legend line names the mark; it links nothing
             want = (["T"], "[T]") if n == 1 else ([str(k) for k in range(1, n + 1)],
                                                  "[T " + " ".join(str(k) for k in range(1, n + 1)) + "]")
             if n == 0 or texts != want[0] or shown != want[1]:

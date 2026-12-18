@@ -76,16 +76,18 @@ def test_a_molecules_views_are_its_modules() -> None:
     """Target: Heitler and London's bond, the H2 singlet below the triplet and H2+'s gerade below its ungerade, through
     the object's views (Molecule.h2, Molecule.hartree_fock), which are the modules' own results on a small 16-site net
     (scaled down from config net_box_L for speed); and an odd number of electrons has no closed shell."""
+    import math
     from physics import config
     from physics.observer.molecules import Molecule, hydrogen, water
     small_L = min(16, int(config.get("net_box_L")))
     m = Molecule.hydrogen((2, 2, 0))
     h = m.h2(L=small_L)
     direct = hydrogen.h2((2, 2, 0), small_L, None)
-    assert h.keys() == direct.keys() and all(abs(h[k] - direct[k]) < 1e-9 for k in h), (h, direct)
+    # tolerance: rel_tol=1e-12 verifies direct delegation to hydrogen.h2 / water.hartree_fock
+    assert h.keys() == direct.keys() and all(math.isclose(h[k], direct[k], rel_tol=1e-12, abs_tol=1e-15) for k in h), (h, direct)
     assert h["singlet"] < h["triplet"] and h["h2plus_g"] < h["h2plus_u"]
     hf = m.hartree_fock(L=small_L)
-    assert abs(hf["energy"] - water.hartree_fock(m.nuclei, n_orb=1, L=small_L)["energy"]) < 1e-9
+    assert math.isclose(hf["energy"], water.hartree_fock(m.nuclei, n_orb=1, L=small_L)["energy"], rel_tol=1e-12, abs_tol=1e-15)
     try:
         Molecule(((1, (0, 0, 0)),)).hartree_fock(L=small_L)
     except ValueError:

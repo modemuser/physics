@@ -65,7 +65,7 @@ CHART_READERS: dict[str, str] = {
                                                   "for the ledger: the chart's count and pair (not chart_layer)",
     "physics.tests.observer.test_counts_observer": "imports observer.nuclei.chart_shake to check that its DAY reads "
                                                    "counts; the shake imports the chart",
-    "physics.tests.machine.test_knock_sweeps_pins": "imports every knock-out module, the chart's tests among them",
+    "physics.tests.machine.test_knock_sweeps_pins": "in run 2795's read_graph snapshot (retired to tools/knock_sweeps.py in run 2799): imported every knock-out module, the chart's tests among them",
 }
 CHART_HOMES = ("physics.tests.observer.nuclei.", "physics.tests.observer.matter.")
 

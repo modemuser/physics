@@ -52,7 +52,7 @@ def test_the_icosian_products_and_the_halves_on_the_fixed_four() -> None:
     R = np.array(ROOTS, dtype=np.int64)
     orb = I.orbits(tick.applied())
     ic = I.Icosians(orb[0][0], tick.applied())
-    assert all(all(isinstance(c, (int, np.integer)) for c in ic.mul(x, y)) for x in R[:60] for y in R[::7])
+    assert all(all(isinstance(c, (int, np.integer)) for c in ic.mul(x, y)) for x in R for y in R)
     norms: dict = {}
     for r in R:
         norms[ic.norm(r)] = norms.get(ic.norm(r), 0) + 1

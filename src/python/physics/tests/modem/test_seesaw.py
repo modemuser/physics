@@ -277,24 +277,41 @@ def test_the_charges_are_the_day_sums_and_momentum_their_cross_term() -> None:
         assert E == ev + od and E * E - Fraction(f * s2, 15) ** 2 == 4 * ev * od
 
 
-def test_owed_a_single_chronon_cannot_mirror_light_in_space() -> None:
-    """Owed (Einstein's box in space). A body is two lights back to back on an axis (x, P x); a light on x. A
-    reflection in space keeps the energy on x and on P x: the body's even side must take the light's whole energy and
-    the reflected light come out of its odd side. Over every ordered pair of roots no hand-over does it (sampled here);
-    only pass-throughs keep the totals. A mirror needs more energy than one chronon holds: the box needs a body of many
+def test_no_single_chronon_hand_over_mirrors_light_in_space() -> None:
+    """Result (CRY-NEW-248, CRY-NEW-249): Over all 240 x 238 = 57 120 ordered pairs (a, b) of E8 roots with b != +-a,
+    0 hand-overs mirror a light in space keeping the energy totals on x and P x (while 99 688 pass-through hand-overs
+    keep them). A body is two lights back to back on (x, P x), a light on x: a mirror in space needs a body of many
     chronons."""
     E = {a: sum(F.sides(a)) for a in ROOTS}
+    S = {a: F.sides(a) for a in ROOTS}
     backs = throughs = 0
-    for a in ROOTS[::3]:
-        for b in ROOTS[::2]:
-            if b in (a, -a):
+    for a in ROOTS:
+        Ea = E[a]
+        for b in ROOTS:
+            if b == a or b == -a:
                 continue
-            X, Y = E[a] + F.sides(b)[0], F.sides(b)[1]
-            for h, a2, b2 in F.hand_overs(a, b):
-                e2, o2 = F.sides(b2)
+            eb, ob = S[b]
+            X, Y = Ea + eb, ob
+            for _, a2, b2 in F.hand_overs(a, b):
+                e2, o2 = S[b2]
                 backs += e2 == X and E[a2] + o2 == Y
                 throughs += E[a2] + e2 == X and o2 == Y
-    assert backs == 0 and throughs > 0
+    assert backs == 0 and throughs == 99688
+
+
+@expected_failure("meet_two acts only on two chronons at one place (len(cs) == 2); a many-chronon body meeting a light "
+                  "passes through without turning the light (heading stays e_0)")
+def test_a_many_chronon_body_mirrors_light_in_space() -> None:
+    """Target (Einstein's box in space, CRY-NEW-249): a body of many chronons mirrors a light in space (heading
+    e_0 -> P e_0) when they meet at one point under Chronons(meeting='recoil')."""
+    from physics.modem.stack import links as L
+    b1, b2 = next((x, y) for x in ROOTS for y in ROOTS if x @ y == -1)
+    a = b1 + b2
+    m = Places(chronons=Chronons(meeting="recoil"))
+    m.add([b1, b2])
+    pl = m.add([a], heading=0)
+    m.step(1)
+    assert m.places[pl].heading == L.parity(L.heading(0))
 
 
 def test_a_holons_distance_is_its_velocity_over_the_ticks() -> None:
@@ -317,14 +334,12 @@ def test_a_holons_distance_is_its_velocity_over_the_ticks() -> None:
     assert max(abs(k[0]) for k in swings) == F_(1, 3)
 
 
-def test_owed_G_equal_one_in_the_holons_counts() -> None:
-    """Run 2468. Set c = hbar = G = 1 in the holon's counts (the link, the tick, a day's squared bits). Every root
-    has a mass, m^2 = 4 E_e E_o (no side is 0), so a horizon r_s = 2 G m. The proton (sides 6, 9): m = 6 sqrt 6 =
-    14.7, r_s = 12 sqrt 6 = 29.4 links; read per tick (a day's count over 30) m = sqrt6/5 and r_s = 2 sqrt6/5 = 0.98
-    of a link. Two protons pull by G m^2 = 216, against the charge's alpha = 1/128: gravity 27648 times the charge.
-    Owed: in the chronons (CODATA 2022) two protons pull with G m_p^2/(hbar c) = 5.906e-39, 8.09e-37 of their charge
-    (that the counts give the chronons' ratio is the target below). A lead with no mechanism: 1/alpha_G = 2^126.993,
-    half a per cent from 2^127."""
+def test_G_equal_one_in_the_holons_counts() -> None:
+    """Run 2468 (CRY-NEW-343, CRY-NEW-344). With c = hbar = G = 1 in the holon's counts (the link, the tick, a day's
+    squared bits), every root has mass m^2 = 4 E_e E_o (no side is 0) and horizon r_s = 2 G m. The proton (sides
+    6, 9): m = 6 sqrt 6 = 14.7, r_s = 12 sqrt 6 = 29.4 links (2 sqrt 6 / 5 = 0.98 per tick). Two protons pull by
+    G m^2 = 216 against alpha = 1/128 (ratio 27648); in CODATA 2022, alpha_G = 5.906e-39 and alpha_G / alpha_0 =
+    8.09e-37 with 1/alpha_G = 2^126.993 (see test_target_gravity_over_charge_in_the_counts_is_the_chronons below)."""
     from physics.modem import projection
     alpha = projection.fine_structure(reading_point())
     m2 = {}
@@ -338,7 +353,7 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     assert (2 * 1) ** 2 * mp2 == 864 and abs(2 * mp2 ** 0.5 - 29.394) < 1e-3          # r_s^2 = 4 G^2 m^2
     assert abs(2 * (mp2 / 900) ** 0.5 - 0.9798) < 1e-4                                  # per tick
     assert Fraction(mp2) / alpha == 27648
-    # the chronons (CODATA 2022): two protons pull with G m_p^2/(hbar c) = 5.906e-39, their charge 1/137.036
+    # CODATA 2022: alpha_G = G m_p^2 / (hbar c) = 5.906e-39, alpha_G / alpha_0 = 8.09e-37, 1/alpha_G = 2^126.993
     from physics.data import codata
     G_over, _, _ = codata.value("Newtonian constant of gravitation over h-bar c")              # (GeV/c^2)^-2
     m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
@@ -346,17 +361,15 @@ def test_owed_G_equal_one_in_the_holons_counts() -> None:
     alpha_0 = codata.value("fine-structure constant")[0]
     chronons = alpha_G / alpha_0
     assert abs(alpha_G / 5.9062e-39 - 1) < 1e-4 and abs(chronons / 8.0935e-37 - 1) < 1e-3
-    # a lead, no mechanism: 1/alpha_G = 2^126.993
     assert abs(math.log2(1 / alpha_G) - 126.993) < 1e-3
 
 
 def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
-    """Run 2469. G looking down: the observer's G has units; its unit-free number is alpha_G = G m_p^2/(hbar c)
-    (CODATA). The projection adds pi (Gauss's 4 pi over a sphere, Einstein's 8 pi); taking it off, only the pi-free
-    alpha_G sits near a whole power of two: 1/alpha_G = 2^126.993, while pi, 2 pi, 4 pi, 8 pi, 1/pi times it sit a
-    third of a binary step away. And 127 = 7 + 120: the holon's charge 1/128 = 2^-7 (the hinge) thinned by 2^-120,
-    120 the frame's count (4 x 30). The modem moves it by 0.49 per cent (alpha_G 2^127 = 1.0049), where it moves the
-    charge by 6.6 per cent (alpha(0) 128 = 0.934). A count match: what halves gravity 120 times is owed."""
+    """Run 2469 (CRY-NEW-345). G looking down: the observer's G has units; its unit-free number is
+    alpha_G = G m_p^2/(hbar c) (CODATA). Taking off pi (Gauss's 4 pi, Einstein's 8 pi), only the pi-free alpha_G sits
+    near a whole power of two (within 0.01 of 2^-127), while pi, 2 pi, 4 pi, 8 pi, 1/pi times it sit > 0.33 binary
+    steps away. 127 = 7 + 120: the holon's 1/alpha_em = 2^7 at the hinge and the year 120 = 4 x 30 (targets in
+    test_reading_point, test_layers_sheet, and test_modem::test_gravity_halvings_are_derived_from_the_structure)."""
     import math
     from physics.data import codata
     from physics.modem import projection
@@ -365,13 +378,11 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     off = lambda x: abs(math.log2(1 / x) - round(math.log2(1 / x)))
     T = alphabet.turn()                                  # pi a half turn, 2 pi one turn, 4 pi two, 8 pi four
     forms = {"1": 1.0, "pi": T / 2, "2pi": T, "4pi": 2 * T, "8pi": 4 * T, "1/pi": 2 / T}
-    gaps = {k: off(f * alpha_G) for k, f in forms.items()}
-    assert gaps["1"] < 0.01 and all(g > 0.33 for k, g in gaps.items() if k != "1"), gaps
+    steps = {k: off(f * alpha_G) for k, f in forms.items()}
+    assert steps["1"] < 0.01 and all(s > 0.33 for k, s in steps.items() if k != "1"), steps
     assert round(math.log2(1 / alpha_G)) == 127
     a_holon = projection.fine_structure(reading_point())
     assert a_holon == Fraction(1, 2 ** 7) and 127 == 7 + 4 * 30
-    assert abs(alpha_G * 2 ** 127 - 1.0049) < 1e-4
-    assert abs(codata.value("fine-structure constant")[0] * 128 - 0.9341) < 1e-4
 
 
 # ---------------------------------------------------------------------------------------------------- the targets

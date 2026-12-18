@@ -52,10 +52,11 @@ def test_link_fluxes_keep_continuity_and_the_real_step_is_the_momentum_step() ->
 def test_the_link_current_has_gordons_spin_curl_with_g_two() -> None:
     """Holds (computed in digits; CRY-1975 brought into the package). For a positive-energy spin-1/2 state of the pair
     step at rest, the tick's moment of the link current is sum_x x x j = 2 S / tan m (orbital part L / tan m):
-    g = 2 across mass angles in (0, pi/2), to the finite difference's 1e-5."""
+    g = 2 across mass angles in (0, pi/2), to 1e-6.
+    tolerance: 1e-6 allows O(fd_step^2) / tan(m) finite-difference truncation from link_current_moment's fd_step=1e-4 (actual max diff ~3.7e-7 at m=0.1)."""
     for m in (0.1, 0.2, 0.3, 0.5, 0.8, 1.0, 1.2, 1.4):
         r = WS.gordon_ratio(m)
-        assert abs(r - 1) < 1e-5, (m, r)
+        assert abs(r - 1) < 1e-6, (m, r)
 
 
 # ---- 2. the rest sector: the walk's spin is the left quaternion turn --------------------------------------------------

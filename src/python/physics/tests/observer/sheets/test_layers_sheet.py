@@ -44,7 +44,7 @@ def test_alphabet_through_the_six_layers() -> None:
     - beth (year): holons pair moves (f_a+f_b)(1,1,1,1) over beth; waves clocks 2,3,5 cancel over beth;
       screen lcm(daleth, 8) = beth = 4 daleth; lens 2^-beth gravity halvings."""
     # aleph across layers
-    for a in ROOTS[::12]:
+    for a in ROOTS:
         ev, od = reflect.sides(a)
         B = ev + od
         se, so = side_shares(ev, od)

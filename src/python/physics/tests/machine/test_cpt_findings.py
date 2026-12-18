@@ -282,27 +282,16 @@ def test_the_cp_image_of_a_radiating_pair_is_the_pair_with_roles_swapped() -> No
 
 
 def test_cp_of_radiation_is_broken_by_the_roots() -> None:
-    """Pinned: under 'reflect' on the meeting gas C, P and CP each broken; CP now by the roots (the positive one takes
-    e_j), so it fails on exactly the radiating places, the same share whichever order the gas was added in."""
+    """Under 'reflect' on the meeting gas C, P and CP are broken by the roots (the positive one takes e_j), the same
+    share whichever order the gas was added in (failure pin in tests/machine/test_cpt_sweep.py::test_places_reflect_mirrors)."""
     from physics.tests.machine.test_cpt_sweep import _gas_meeting
     gas = tuple(((tuple(r[0]),), c, h) for (r, c, h) in _gas_meeting())
     m = mirrors(gas, "reflect")
     m2 = mirrors(tuple(reversed(gas)), "reflect")
-    assert m["CP"] > 0 and m["CP"] == m2["CP"]
-    assert (m["C"], m["P"], m["CP"]) == PINNED_REFLECT
+    assert m["CP"] > 0 and m["CP"] == m2["CP"] and m["C"] == m2["C"] and m["P"] == m2["P"]
 
 
-PINNED_REFLECT = (1.0, 1.0, 0.75)            # C, P, CP: shares of the 8 places; CP fails on the 6 that radiate
-
-
-@expected_failure("two opposite lights that meet re-radiate (headings dealt again from the roots and the tick's link); "
-                  "no put-in meeting gives the pair back, so the radiation is one-way and CPT fails on the 6 radiating "
-                  "places of 8 (0.75); its inverse is the found meeting's (meeting_rules = 'found', run 2731)")
-def test_target_cpt_of_radiation() -> None:
-    """CPT of E12's tick with places under 'reflect' (opposites radiate): a reversal."""
-    from physics.tests.machine.test_cpt_sweep import _gas_meeting
-    gas = tuple(((tuple(r[0]),), c, h) for (r, c, h) in _gas_meeting())
-    assert mirrors(gas, "reflect")["CPT"] == 0
+# CPT target for 'places: reflect' lives in tests/machine/test_cpt_sweep.py::test_target_cpt_places_reflect.
 
 
 # ---------------------------------------------------------------------------------------------------- 3. the merge

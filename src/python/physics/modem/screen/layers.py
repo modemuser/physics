@@ -555,3 +555,31 @@ def neighbourhoods(centres: Sequence[N5], pts: Sequence[N5], radius: float) -> l
         sel = A[(d <= radius + 1e-9) & (d > 1e-9)] - np.asarray(c, dtype=np.int64)
         out.append(frozenset(tuple(int(v) for v in row) for row in sel))
     return out
+
+
+# ----------------------------------------------------------------------------------------------- edges and tiles
+def _step(n: Sequence[int], *js: int) -> N5:
+    """n moved by one chronon shadow f_j for each j given (normal form)"""
+    m = [int(v) for v in n]
+    for j in js:
+        m[j] += 1
+    return normal(m)
+
+
+def edges(pts: Sequence[N5]) -> list[tuple[int, int, int]]:
+    """the edges of a patch: (i, j, k) with pts[k] = pts[i] + f_j, one chronon's shadow apart (the depth steps
+    k -> k + 1 along it)"""
+    at = {normal(n): i for i, n in enumerate(pts)}
+    return [(i, j, at[m]) for i, n in enumerate(pts) for j in range(FIVE) if (m := _step(n, j)) in at]
+
+
+def rhombi(pts: Sequence[N5]) -> list[tuple[int, int, int, int]]:
+    """the tiles of a patch: (n, n + f_i, n + f_i + f_j, n + f_j), i < j, all four in the patch, as indices"""
+    at = {normal(n): i for i, n in enumerate(pts)}
+    out: list[tuple[int, int, int, int]] = []
+    for i0, n in enumerate(pts):
+        for i, j in itertools.combinations(range(FIVE), 2):
+            q = (_step(n, i), _step(n, i, j), _step(n, j))
+            if all(m in at for m in q):
+                out.append((i0, at[q[0]], at[q[1]], at[q[2]]))
+    return out

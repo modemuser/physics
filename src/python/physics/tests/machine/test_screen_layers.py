@@ -340,6 +340,52 @@ def test_deflation_is_local_and_lossless() -> None:
         assert read.setdefault(key, got) == got
 
 
+def test_the_edges_and_rhombi_of_the_layered_screen() -> None:
+    """Penrose 1974, de Bruijn 1981: the tiling's edges join vertices one chronon shadow apart, so an edge steps the
+    depth by one (k -> k + 1 along +f_j); its tiles are rhombi of two kinds, thick and thin, areas and numbers both
+    in the ratio phi. Here layers.edges and layers.rhombi list them for a patch: every edge has length a, joins
+    depths k and k + 1 and no edge touches depth 0; every interior vertex has 3 to 7 edges; a rhombus is n, n + f_i,
+    n + f_i + f_j, n + f_j, all shown; two areas a^2 sin 72 and a^2 sin 36 (ratio phi), thick to thin phi to 1; vertices - edges + tiles = 1 (a disc); and
+    in the middle of the patch every edge lies on exactly two rhombi."""
+    L = _L()
+    pts = _patch()
+    E = L.edges(pts)
+    a2 = L.screen_norm((1, 0, 0, 0, 0))
+    assert len(E) == len(set(E)) and all(i != k for i, _, k in E)
+    deg: Counter = Counter()
+    for i, j, k in E:
+        d = tuple(q - p for p, q in zip(pts[i], pts[k]))
+        assert L.normal(d) == L.normal(tuple(int(t == j) for t in range(FIVE)))
+        assert L.screen_norm(d) == a2
+        assert L.depth_n(pts[k]) == (L.depth_n(pts[i]) + 1) % FIVE and L.depth_n(pts[i]) != 0 != L.depth_n(pts[k])
+        deg[i] += 1
+        deg[k] += 1
+    inner = [i for i, n in enumerate(pts) if L.screen_norm(n) < (RADIUS - 2) ** 2]
+    assert {deg[i] for i in inner} == set(range(3, 8))
+    R = L.rhombi(pts)
+    xy = np.array([L.screen_xy(n) for n in pts])
+    phi = float(L.Golden(0, 1))
+    a = float(a2)
+    areas = []
+    on: Counter = Counter()
+    for q in R:
+        assert len(set(q)) == 4
+        p = xy[list(q)]
+        assert np.allclose(p[0] + p[2], p[1] + p[3])
+        e1, e2 = p[1] - p[0], p[3] - p[0]
+        assert np.isclose(e1 @ e1, a) and np.isclose(e2 @ e2, a)
+        areas.append(abs(e1[0] * e2[1] - e1[1] * e2[0]))
+        for s in range(4):
+            on[frozenset((q[s], q[(s + 1) % 4]))] += 1
+    kinds = sorted({round(v, 9) for v in areas})
+    assert len(kinds) == 2 and np.isclose(kinds[1] / kinds[0], phi)
+    thick = sum(1 for v in areas if v > (kinds[0] + kinds[1]) / 2)
+    assert abs(thick / (len(areas) - thick) - phi) < 0.08     # a round patch of radius 13: the rim counts
+    assert len(pts) - len(E) + len(R) == 1                    # Euler: the rhombi tile the patch, no hole, no overlap
+    middle = set(inner)
+    assert all(on[frozenset((i, k))] == 2 for i, _, k in E if i in middle and k in middle)
+
+
 def main() -> int:
     return run_module(globals())
 

@@ -35,7 +35,7 @@ def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
     from physics.machine import tick as TK
     from physics.modem.stack import levels
     from physics.modem import readout
-    o = tuple(order) if order is not None else tuple(TK.STANDARD_ORDER)
+    o = tuple(order) if order is not None else tuple(TK.order_in_use())
     g = readout.bits(root, o)
     E = sum(1 for x in g if x == 0); Q = DAY - E
     f = sum(g)
@@ -44,10 +44,10 @@ def read_root(root, order: tuple[int, ...] | None = None) -> RootReading:
 
 
 def tick_order_in_En(n: int = 12, extra_first: bool = False) -> tuple[int, ...]:
-    """The tick's order of the nine reflections (tick.STANDARD_ORDER, node 0 = the affine node, a_9 here) in E_n's
+    """The tick's order of the nine reflections (tick.order_in_use(), node 0 = the affine node, a_9 here) in E_n's
     0-based indices, with the nodes 10..n appended (or put first)."""
-    from physics.machine.tick import STANDARD_ORDER
-    nine = tuple(8 if k == 0 else k - 1 for k in STANDARD_ORDER)
+    from physics.machine.tick import order_in_use
+    nine = tuple(8 if k == 0 else k - 1 for k in order_in_use())
     extra = tuple(range(REFLECTIONS, n))
     return extra + nine if extra_first else nine + extra
 

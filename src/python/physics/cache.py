@@ -271,3 +271,44 @@ def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = No
     wrapper.cache_clear = cache_clear  # type: ignore[attr-defined]
     wrapper.cache_info = cache_info  # type: ignore[attr-defined]
     return wrapper
+
+
+def _key_of(value: Any) -> Any:
+    """a setting's value as a cache key (a list or a set read as a tuple or a frozenset)"""
+    if isinstance(value, (list, tuple)):
+        return tuple(_key_of(x) for x in value)
+    if isinstance(value, (set, frozenset)):
+        return frozenset(_key_of(x) for x in value)
+    if isinstance(value, dict):
+        return tuple(sorted((k, _key_of(v)) for k, v in value.items()))
+    return value
+
+
+def setting_cache(*names: str, maxsize: int | None = None) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """lru_cache keyed on the named settings as well, each read at the call (config.get): a cached value that hangs on
+    a setting is computed once per value of the setting and never answered from another value's entry, so
+    config.override cannot be answered from the cache (as math.alphabet.turn_cache does for the turn). The function's
+    own arguments are keyed as lru_cache keys them."""
+    def deco(f: Callable[..., Any]) -> Callable[..., Any]:
+        @functools.lru_cache(maxsize=maxsize)
+        def at(_settings: tuple[Any, ...], *args: Any, **kwargs: Any) -> Any:
+            return f(*args, **kwargs)
+
+        @functools.wraps(f)
+        def read(*args: Any, **kwargs: Any) -> Any:
+            from physics import config
+            return at(tuple(_key_of(config.get(n)) for n in names), *args, **kwargs)
+        read.cache_clear = at.cache_clear          # type: ignore[attr-defined]
+        read.cache_info = at.cache_info            # type: ignore[attr-defined]
+        return read
+    return deco
+
+
+TICK_SETTINGS = ("reflection_order", "tick_element")     # what the tick in use is made of (machine.tick.applied)
+
+
+def tick_cache(maxsize: int | None = None) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """lru_cache keyed on the tick in use as well (the settings reflection_order and tick_element): for every cached
+    function whose value hangs on the tick, so a changed order is never answered from the cache (18 Dec;
+    tests/test_order_in_use.py, tests/test_order_sweep.py)."""
+    return setting_cache(*TICK_SETTINGS, maxsize=maxsize)

@@ -33,7 +33,7 @@ MACHINE = PKG / "machine"
 
 # what each label file may define (top-level names), and nothing else
 LABELS: dict[str, set[str]] = {
-    "tick": {"STANDARD_ORDER", "LITERAL_ORDER", "applied", "tick_matrix", "tick_order", "DAY"},
+    "tick": {"order_in_use", "LITERAL_ORDER", "applied", "tick_matrix", "tick_order", "DAY"},
     "chronon": {"step"},
     "holon": {"State", "start", "step"},
 }
@@ -79,7 +79,7 @@ def test_the_machine_is_the_three_labels() -> None:
 
 def test_each_label_file_defines_only_its_label() -> None:
     """tick: w (applied, tick_matrix, the orders) and DAY; chronon: alpha -> w alpha; holon: start, step, State."""
-    extra = {name: sorted(_defined(_tree(name)) - allowed - {f"_{x}" for x in ("W",)}) for name, allowed in LABELS.items()}
+    extra = {name: sorted(_defined(_tree(name)) - allowed - {"_word"}) for name, allowed in LABELS.items()}   # _word: w, kept per order
     assert not any(extra.values()), extra
 
 
@@ -163,18 +163,20 @@ def test_target_e8s_diagram_is_forced() -> None:
 def test_the_order_of_the_nine_reflections_is_a_put_in_in_the_ledger() -> None:
     """The owner, 16 Dec: "Let's leave the 256 orders hard-coded like we did for so long now. Let's just note it as a put
     in." The order out from the hub, (4, 2, 3, 5, 1, 6, 7, 8, 0), is the ledger's setting reflection_order, kind put in (it
-    fixes the day vector b and so which roots carry which names, runs 2775, 2776); tick.STANDARD_ORDER reads it and
-    tick.py types no order of its own."""
+    fixes the day vector b and so which roots carry which names, runs 2775, 2776); tick.order_in_use() reads it at the call
+    (importing the tick reads no setting: tests/test_order_in_use.py) and tick.py types no order of its own."""
     from physics import config
     from physics.machine import tick
     entry = config.DEFAULTS["reflection_order"]
     assert entry.kind == "put in" and tuple(entry.value) == (4, 2, 3, 5, 1, 6, 7, 8, 0)
-    assert tick.STANDARD_ORDER == tuple(config.get("reflection_order"))
+    assert tick.order_in_use() == tuple(config.get("reflection_order"))
     src = (MACHINE / "tick.py").read_text(encoding="utf-8")
-    assert not re.search(r"^STANDARD_ORDER\b[^=]*=\s*\(\s*\d", src, re.M)
+    typed = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Tuple) and len(n.elts) == 9
+             and sorted(getattr(e, "value", None) for e in n.elts) == list(range(9))]
+    assert [ast.literal_eval(n) for n in typed] == [tick.LITERAL_ORDER], "tick.py types the paper's literal order only"
 
 
-@expected_failure("put in: the order of the nine reflections (tick.STANDARD_ORDER, one of 256); all 256 are conjugate "
+@expected_failure("put in: the order of the nine reflections (tick.order_in_use(), one of 256); all 256 are conjugate "
                   "in E8's Weyl group (CRY-258), which buys every conjugation-invariant reading (the order DAY = 30, the "
                   "ring lengths, the characteristic polynomial) but not the bits of a named root")
 def test_target_the_order_of_the_nine_reflections_is_forced() -> None:

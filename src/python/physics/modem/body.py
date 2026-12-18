@@ -48,7 +48,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics import config
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, tick_cache
 from physics.math import e8
 from physics.math.counts import DAY
 from physics.math.e8 import Root, act
@@ -198,7 +198,7 @@ def _connected_masks() -> NDArray[np.bool_]:
     return freeze(out)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _roots_data() -> tuple[NDArray[np.int64], NDArray[np.bool_]]:
     R = np.array(e8.ROOTS, dtype=np.int64)
     f = R @ np.array(e8.CARTAN, dtype=np.int64) @ np.array(day_vector(), dtype=np.int64)
@@ -309,7 +309,7 @@ def _root(a: Chronon) -> Root:
     return Root(tuple(int(x) for x in a))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _own_frame(a: tuple[int, ...]) -> tuple[int, ...]:
     return tuple(own_frame.frame(Root(a)))
 
@@ -364,7 +364,7 @@ def travels_together(chronons: Sequence[Chronon], reading: str) -> bool:
     raise KeyError(reading)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _pair_relations() -> Mapping[str, NDArray[np.bool_]]:
     """For the readings asked of all six pairs, the relation on the 240 roots."""
     R = np.array(e8.ROOTS, dtype=np.int64)

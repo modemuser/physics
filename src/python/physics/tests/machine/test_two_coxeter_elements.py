@@ -38,7 +38,7 @@ from physics.math.e8 import orbits
 from physics.modem.stack import levels
 from physics.modem import readout
 from physics.modem import day_sums
-from physics.machine.tick import DAY, STANDARD_ORDER
+from physics.machine.tick import DAY, order_in_use
 
 NINE, EIGHT = "nine reflections", "eight reflections"
 X = sp.symbols("x")
@@ -52,7 +52,7 @@ def _w() -> np.ndarray:
 
 def _c_prime() -> np.ndarray:
     """E8's Coxeter element in the tick's own order: the nine reflections with node 0 left out."""
-    return word([k for k in STANDARD_ORDER if k != 0])
+    return word([k for k in order_in_use() if k != 0])
 
 
 def _c() -> np.ndarray:
@@ -120,7 +120,7 @@ def test_a_the_tick_is_e8s_coxeter_element_times_the_reflection_of_e9s_node() ->
     element of E8: order DAY, polynomial Phi_30, conjugate to c = s_1 ... s_8 (same polynomial; all Coxeter elements
     of a tree diagram are conjugate). So c = s_theta w: E8's Coxeter element is the tick with E9's node taken back."""
     w, cp = _w(), _c_prime()
-    assert STANDARD_ORDER[-1] == 0
+    assert order_in_use()[-1] == 0
     assert (w == S[0] @ cp).all()
     assert (S[0] @ w == cp).all()
     assert matrix_order(cp) == matrix_order(_c()) == matrix_order(w) == DAY

@@ -26,7 +26,7 @@ from physics import config
 from physics.math import counts
 from physics.math import e8
 from physics.observer.matter.thermo import information
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.observer import quantum
 from physics.modem import screen
 from physics.observer import spacetime

@@ -24,6 +24,7 @@ from numpy.typing import NDArray
 from physics.math.e8 import CARTAN, INDEX, ROOTS, Root, act, inner
 from physics.machine.tick import DAY, tick_matrix
 from physics.math.counts import RANK
+from physics.cache import tick_cache
 
 N_ROOTS = len(ROOTS)
 
@@ -61,7 +62,7 @@ def tick_perm() -> NDArray[np.int64]:
 def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.int64]:
     """M[b, a] = sum over standing roots h with <a, h> = -1 and a + h = b of eps(a, h) (or 1).
     Every corner is checked against the laws in physics.math.kind.invariants (charge kept, colour kept)."""
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.math.kind.invariants import check_charge_kept, check_colour_kept
     M = np.zeros((N_ROOTS, N_ROOTS), dtype=np.int64)
     vac = list(standing)
@@ -194,7 +195,7 @@ def _act_on(w: tuple[tuple[int, ...], ...], r: Root) -> Root:
     return act(w, r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def tick_signs(order: int = DAY) -> tuple[int, ...]:
     """eta(a) for every root (in ROOTS order): order 30 (eta = -1 on the first simple root, +1 on the others) or
     order 60 (+1 on every simple root); raises if the rules contradict each other."""

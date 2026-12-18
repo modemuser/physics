@@ -51,15 +51,14 @@ import math
 from collections import Counter
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import ROOTS, act, inner
 from physics.modem.modulation import two_ticks as T
 from physics.machine.tick import DAY
@@ -133,7 +132,7 @@ def family_step(sector: str) -> sp.Matrix:
     return _perm(sector, {(j, c): (_next_family(j), c) for j, c in cells(sector)})
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _colour_images(sector: str) -> tuple:
     out = {}
     for j, c in cells(sector):
@@ -156,7 +155,7 @@ def colour_cycle() -> sp.Matrix:
     return M
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def rolling_orbit(sector: str) -> tuple[tuple[int, int | None], ...]:
     """The cells R^t visits from the first family's cell (colour slot COLOURS[0]), t = 0 .. orbit - 1."""
     r0 = cell_root(sector, FAMILIES[0], COLOURS[0])
@@ -400,7 +399,7 @@ def table(sector: str, name: str, rule: str) -> sp.Matrix:
 
 # ---- F5: the masses -------------------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _row(sector: str, name: str, rule: str, view: str) -> Mapping:
     E = effective(table(sector, name, rule), sector, view)
     N = np.array(E.evalf().tolist(), dtype=complex)
@@ -477,7 +476,7 @@ def swaps_doublet_members() -> bool:
                for j in FAMILIES for c in COLOURS)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _powers() -> tuple[sp.ImmutableMatrix, ...]:
     w = sp.ImmutableMatrix(T.tick().tolist())
     out = [sp.ImmutableMatrix(sp.eye(w.rows))]
@@ -486,7 +485,7 @@ def _powers() -> tuple[sp.ImmutableMatrix, ...]:
     return tuple(out)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def clock_projector(d: int) -> sp.ImmutableMatrix:
     """sum_t c_d(t) w^t / DAY: the projector on the tick's clock of d (Ramanujan's sums)."""
     pw = _powers()
@@ -518,7 +517,7 @@ def table_hand_parts(sector: str) -> dict[int, dict[tuple[int, int], int]]:
                 for i in FAMILIES for j in FAMILIES if i != j} for d in CLOCK_PARTS}
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def lifted_two() -> NDArray[np.int64]:
     """The lifted tick's w^(DAY/2) on the 240 root vectors."""
     return freeze(np.linalg.matrix_power(feynman.tick(), T.HALF))
@@ -545,7 +544,7 @@ def fixed_root_signs() -> dict[str, set[int]]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _day_by_parity() -> tuple[NDArray, NDArray]:
     S = feynman.tick().astype(float)
     M = feynman.standing_corners(Ms.standing_higgs()).astype(float)

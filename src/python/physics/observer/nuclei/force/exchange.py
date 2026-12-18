@@ -23,11 +23,10 @@ and ranges are put in; spin is not included. Tests in tests/test_nucleon_force.p
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 
 from physics.math import e8
 from physics.observer import light
-from physics.cache import disk_cache
+from physics.cache import disk_cache, tick_cache
 from physics.observer.light import exchange
 from physics.observer.nuclei import census as light_nucleus
 from physics.math.e8 import Root
@@ -35,7 +34,7 @@ from physics.math.counts import RANK
 
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _objects() -> tuple[tuple[Root, ...], tuple[Root, ...], tuple[Root, ...], Root]:
     o = light_nucleus.nucleus_objects()
     return tuple(o["places"]), tuple(o["protons"]), tuple(o["neutrons"]), tuple(o["changer"])

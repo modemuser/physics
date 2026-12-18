@@ -41,15 +41,14 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Callable, Sequence
 
 import numpy as np
 
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 import sympy as sp
 
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.e8 import INDEX, ROOTS, Root, act, inner
 from physics.machine.tick import DAY, tick_matrix
 from physics.modem.translation import families_from_the_side as FS
@@ -93,7 +92,7 @@ def singlet(sector: str, j: int, colour: int | None = None) -> P.Particle:
     return right(sector, j, colour).conjugate()
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _one_place() -> frozenset[str]:
     return frozenset(n for s in SECTORS for n, p in ((SECTORS[s][0], doublet(s, FAMILIES[0])),
                                                       (SECTORS[s][1], singlet(s, FAMILIES[0]))) if len(p.places) == 1)
@@ -135,7 +134,7 @@ def ring_distance(j: int) -> int:
     return min(n, len(cycle()) - n)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def root_invariants(root: Root) -> Mapping:
     """screen, window: |P v|^2 on the two planes of five as (a, b), a + b phi; E = E_even + E_odd and u of the seesaw."""
     pn = FS.piece_norms(root)
@@ -170,7 +169,7 @@ def own_pair_sides(sector: str, j: int, colour: int | None = None) -> tuple[int,
 
 # ---- 2. the hand ------------------------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _w() -> np.ndarray:
     return freeze(np.array(tick_matrix(), dtype=np.int64))
 
@@ -211,7 +210,7 @@ def day_sign(root: Root, eta: Sequence[int] | None = None) -> int:
     return path_sign(root, DAY, eta)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def walk_power() -> int:
     """The least p with w^p moving every root's places one step along the cycle and keeping its force weight."""
     perm, c = F.tick_perm(), cycle()

@@ -37,7 +37,6 @@ import itertools
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Sequence
 
 import numpy as np
@@ -46,8 +45,8 @@ from numpy.typing import NDArray
 
 from physics.math import alphabet, counts
 from physics import config
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
 from physics.observer.particles import composites as C
 from physics.observer.particles import hand_pairing as HP
 from physics.observer.particles import koide_table as K
@@ -77,7 +76,7 @@ def doublet_name() -> str:
     return name
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _entries() -> Mapping[tuple, float]:
     rows, cols = dirac_table()
     B = Ms.block(Ms.standing_day(Ms.standing_higgs()), rows, cols)
@@ -285,7 +284,7 @@ def invisible_count(light: Sequence[P.Particle]) -> Fraction:
     return sum((z_coupling(p) / g_nu) ** 2 for p in light) if light else Fraction(0)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _standing_days() -> tuple[NDArray[np.float64], tuple[NDArray[np.float64], ...]]:
     """The standing doublet's day and each ring orbit's day (masses.standing_day), computed once."""
     return freeze((Ms.standing_day(Ms.standing_higgs()), tuple(Ms.standing_day(o) for o in Ms.ring_orbits())))
@@ -343,10 +342,10 @@ def ring_scale_scales() -> dict[str, Any]:
     v_gev = G.vev()
     z_gev = PM.mass("S044").value / PM.TO_MEV["GeV"]
     u_gev = u_over_v * v_gev
-    neutral_h = [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0][0]
+    neutral_hs = [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0]
     plane = condensate.carrier_space(1) + condensate.carrier_space(2)
-    (mz2_unit,) = [m for m, _ in condensate.neutral_masses({neutral_h: Fraction(1)}, plane, plane) if m]
-    ring_ms = condensate.ring_masses(condensate.ring_condensate())
+    (mz2_unit,) = {m for h in neutral_hs for m, _ in condensate.neutral_masses({h: Fraction(1)}, plane, plane) if m}   # one value for the six
+    ring_ms = condensate.ring_unit_masses()                 # the same for each of the ring's four orbits
     light_over_z = math.sqrt(float(u_over_v ** 2) * min(ring_ms) / float(mz2_unit))
     heavy_over_z = math.sqrt(float(u_over_v ** 2) * max(ring_ms) / float(mz2_unit))
 

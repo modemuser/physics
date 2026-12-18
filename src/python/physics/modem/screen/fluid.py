@@ -18,7 +18,6 @@ No Setting is read or added: the rules are Holons's, the kernel and the radii ar
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 from typing import Any, Sequence
 
 import numpy as np
@@ -30,13 +29,13 @@ from physics.math.e8 import bracket as B
 from physics.modem.screen import quasicrystal as holons
 from physics.machine import tick
 from physics.modem import screen
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 
 ROOTS: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
 RULES = holons.Holons.RULES
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def ring_step() -> NDArray[np.int64]:
     """perm[i] = the index of w a_i: the tick on the roots"""
     index = {tuple(int(v) for v in r): i for i, r in enumerate(ROOTS)}
@@ -44,7 +43,7 @@ def ring_step() -> NDArray[np.int64]:
     return freeze(np.array([index[tuple(int(v) for v in w @ r)] for r in ROOTS], dtype=np.int64))
 
 
-@lru_cache(maxsize=4)
+@tick_cache(maxsize=4)
 def bits(rule: str) -> NDArray[np.int64]:
     """k(w a) for each root a: whether (bit), by how much (signed) or always (every) the chronon crosses its edge"""
     assert rule in RULES, rule
@@ -74,7 +73,7 @@ class Gas:
             self.t += 1
 
 
-@lru_cache(maxsize=4)
+@tick_cache(maxsize=4)
 def day_drift(rule: str) -> NDArray[np.int64]:
     """D(a) for every root (240 x 8): where a chronon that starts on a stands after one day"""
     gas = Gas(np.zeros_like(ROOTS), np.arange(ROOT_COUNT), rule)
@@ -83,7 +82,7 @@ def day_drift(rule: str) -> NDArray[np.int64]:
     return gas.x
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _parts() -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     eye = np.eye(len(ROOTS[0]))
     P = np.array([screen.project_screen(e) for e in eye]).T
@@ -123,7 +122,7 @@ def _inside(q: NDArray[np.float64], poly: Sequence[tuple[float, float]], tol: fl
     return ok
 
 
-@lru_cache(maxsize=8)
+@tick_cache(maxsize=8)
 def shown_holons(radius: float) -> NDArray[np.int64]:
     """the shown holons at our place within a screen radius: A4's points (E8 coefficients) with the hidden part in the
     window (A4 enumerated to norm radius^2 + 2: the window lies within norm 2)"""

@@ -32,12 +32,12 @@ import math
 from collections import Counter
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
+from physics.math.counts import RANK                       # the eight coordinates of a root
 from physics.math.e8 import inner
 from physics.modem.screen import reflect
 from physics.observer.particles import hadrons as H
@@ -46,7 +46,6 @@ from physics.observer.particles.quark_angle import side_product
 from physics.observer import dictionary
 
 Sides = tuple[int, int]
-RANK = len(P.CS5[0])                                       # the eight coordinates of a root
 
 # ------------------------------------------------------------------------------------------------ sides as a form
 
@@ -94,7 +93,7 @@ def _basis() -> list[tuple[int, ...]]:
     return [tuple(int(i == j) for j in range(RANK)) for i in range(RANK)]
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def forms() -> tuple[np.ndarray, np.ndarray]:
     """the matrices of E_e and E_o on the eight coordinates, from the sides of the basis vectors and their pair sums"""
     b = _basis()
@@ -143,7 +142,7 @@ def defect(a, b) -> Sides:
     return (s[0] + t[0] - g[0], s[1] + t[1] - g[1])
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def root_sums() -> tuple[tuple[P.Particle, P.Particle, P.Particle], ...]:
     """every unordered pair of roots whose sum is a root: (gamma, alpha, beta)"""
     roots = {p.root: p for p in P.all_particles()}
@@ -172,7 +171,7 @@ def census() -> dict[str, int]:
     return dict(out)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def vertices() -> Mapping[tuple[str, str, str], frozenset]:
     """(gamma's kind, the two parts' kinds sorted) -> the defects that occur"""
     out: dict[tuple[str, str, str], set] = {}
@@ -311,7 +310,7 @@ def summed_kind(name: str) -> str | None:
 def whole_place_independent() -> bool:
     """the whole rule's table is the same for every choice of the two families' ring places"""
     ref = None
-    places = range(len(P.CSB5))
+    places = range(len(P.frames()[1]))
     for a in places:
         for b in places:
             if a == b:

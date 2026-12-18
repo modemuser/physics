@@ -25,14 +25,13 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet, e8
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.counts import RANK
 from physics.math.e8 import CARTAN
 from physics.modem.screen import layers
@@ -61,13 +60,13 @@ def _pair_gram(norm: Any) -> tuple[Golden, ...]:
     return tuple(out)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def screen_gram() -> tuple[Golden, ...]:
     """<s_0, s_j>, s_j = P_(5,1) f_j, exact in Q(phi)"""
     return freeze(_pair_gram(layers.screen_norm))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def hidden_gram() -> tuple[Golden, ...]:
     """<u_0, u_j>, u_j = P_(5,2) f_j, exact in Q(phi)"""
     return freeze(_pair_gram(layers.hidden_norm))
@@ -82,7 +81,7 @@ def _in_basis(g: Sequence[Golden]) -> tuple[Point, ...]:
                  for j in range(FIVE))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _s() -> tuple[Point, ...]:
     return freeze(_in_basis(screen_gram()))
 
@@ -105,7 +104,7 @@ def swap_n(n: Sequence[int]) -> N5:
     return layers.normal(out)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def swap_matrix() -> IntArray:
     """sigma_2 on E8 (root coordinates): f_j -> f_(2j) on V_5, the identity on V_4"""
     f, PV4, P5 = layers.shadows(), screen.PV4(), screen.P5()
@@ -122,7 +121,7 @@ def swap_matrix() -> IntArray:
     return freeze(np.array(cols, dtype=np.int64).T)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def swap_reflections() -> tuple[tuple[int, ...], ...]:
     """three mover roots whose reflections compose to sigma_2: the 4-cycle (1 2 4 3) of the f_j is (1 3)(1 4)(1 2),
     and the transposition (a b) is the reflection in the mover root f_a - f_b"""
@@ -144,7 +143,7 @@ def is_shown_swapped(n: Sequence[int]) -> bool:
     return layers.in_polygon(screen_n(n), W)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _float_rows() -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """orthonormal (x, y) of the five s_j and of the five u_j"""
     S = np.array([layers.screen_xy(tuple(int(i == j) for i in range(FIVE))) for j in range(FIVE)])
@@ -264,7 +263,7 @@ def integer_kernel(A: IntArray) -> IntArray:
     return np.array([[U[i][j] for j in range(col, n)] for i in range(n)], dtype=np.int64)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def clock_lattice(d: int) -> IntArray:
     """E8 cap V_d (columns, root coordinates), V_d = ker Phi_d(w)"""
     return freeze(integer_kernel(clock_operator(d)))
@@ -282,7 +281,7 @@ def _projector(d: int) -> tuple[tuple[Fraction, ...], ...]:
     return {1: screen.P1, 2: screen.P2, 3: screen.P3, 5: screen.P5}[d]()
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def shadow_basis(d: int) -> tuple[tuple[Fraction, ...], ...]:
     """a Z-basis of P_d(E8), in the coordinates of clock_lattice(d)'s columns (rational)"""
     B = clock_lattice(d)
@@ -347,7 +346,7 @@ def reduced_2d(G: Sequence[Sequence[Fraction]]) -> list[list[Fraction]]:
     return [[a, abs(b)], [abs(b), c]]
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def clock_glue() -> tuple[int, tuple[int, ...]]:
     """[E8 : L_5 + L_3 + L_1 + L_2] and the invariants of the glue group"""
     M = np.concatenate([clock_lattice(d) for d in CLOCKS], axis=1)
@@ -372,7 +371,7 @@ def shown_in_e8(x: Sequence[int], toward: tuple[int, int] | None = (0, 1)) -> bo
 
 
 # ----------------------------------------------------------------------------------------------- 4. diffraction
-@lru_cache(maxsize=None)
+@tick_cache()
 def window_xy(k: int) -> tuple[tuple[float, float], ...]:
     """W_k in the window plane's orthonormal (x, y), counter-clockwise"""
     P = [layers.hidden_xy(p) for p in layers.window(k % FIVE)]

@@ -68,7 +68,7 @@ def energy_gev(k: int, rest_energy_gev: float) -> float:
 def colour_seen(root: tuple[int, ...], k: int) -> bool:
     """Does a root's colour, in the tick's own frame (physics.math.kind), survive the mean over k ticks from some
     start of the day?"""
-    from physics.math import kind as P
+    from physics.modem import kind as P
     w = tick.tick_matrix()
     seq = [tuple(int(x) for x in root)]
     for _ in range(DAY + k):
@@ -88,7 +88,7 @@ def hour_colours(root: tuple[int, ...]) -> list[tuple[Fraction, ...]]:
     """The colour a root shows in each of the day's three hours (ticks 0-9, 10-19, 20-29), tick's frame. Since
     gimel = 10 = 1 mod 3, each hour starts one step further round the ring of three: for every quark root the three
     hours show its three colours in turn, and they add to zero over the day (run 2407)."""
-    from physics.math import kind as P
+    from physics.modem import kind as P
     w = tick.tick_matrix()
     seq = [tuple(int(x) for x in root)]
     for _ in range(DAY - 1):

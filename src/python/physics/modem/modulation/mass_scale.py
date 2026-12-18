@@ -73,7 +73,7 @@ def halvings_exponent(u: Fraction) -> Fraction:
 def coupling_read_by(root, u, mu: float, pairs, w_mass: float) -> float:
     """alpha_G read by a root at u: the proton's function (screening.gravitational_coupling_read_by_the_proton) given the
     root's charge squared from the labels; the rest (u, the scale mu, the pairs, the W) is the same for every reader"""
-    from physics.math import kind
+    from physics.modem import kind
     from physics.modem.translation import screening
     q = kind.particle(root).charge
     return screening.gravitational_coupling_read_by_the_proton(u, mu, pairs, w_mass, q * q)

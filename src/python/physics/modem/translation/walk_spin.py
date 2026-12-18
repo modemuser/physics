@@ -58,7 +58,7 @@ import numpy as np
 
 from physics.math import alphabet, counts
 from physics.math.alphabet import BETH
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import CARTAN, ROOTS, THETA, Root, inner
 from physics.machine import tick
 from physics.modem.translation import angular_momentum as AM
@@ -306,7 +306,7 @@ def gordon_ratio(m: float) -> float:
 
 # ---- 3. a root on the walk's components ---------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _bit_rows() -> tuple[tuple[int, ...], ...]:
     """row_t with g_t(a) = row_t . a over a year (the modem's convention, modem.demodulation.durations.link_map)."""
     w = np.asarray(tick.tick_matrix(), dtype=np.int64)
@@ -413,13 +413,13 @@ def theta_doublets() -> frozenset:
 
 
 def theta_doublet_names() -> Counter:
-    return Counter(dictionary.name(b) for b in theta_doublets())
+    return Counter(dictionary.name(b, order=tick.order_in_use()) for b in theta_doublets())
 
 
 def theta_partner_names() -> Counter:
     """(name of b, name of b - theta) for the 56 roots with <b, theta> = 1: the doublets of E9's node."""
     th = Root(THETA)
-    return Counter((dictionary.name(b), dictionary.name(Root(b - th))) for b in ROOTS if inner(b, th) == 1)
+    return Counter((dictionary.name(b, order=tick.order_in_use()), dictionary.name(Root(b - th), order=tick.order_in_use())) for b in ROOTS if inner(b, th) == 1)
 
 
 def involution_minus_dimensions() -> tuple[int, ...]:

@@ -35,12 +35,11 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 
 from physics.math import alphabet
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.alphabet import ALEPH, BETH, DALETH
-from physics.cache import freeze
+from physics.cache import freeze, TICK_SETTINGS, setting_cache, tick_cache
 from physics.observer.particles import composites as C
 from physics.observer.particles import hand_pairing as H
 from physics.observer.particles import quark_angle as QA
@@ -68,7 +67,7 @@ def _one(values: set) -> tuple[int, int]:
     return v
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def part_sides(sector: str) -> Mapping[str, tuple[int, int]]:
     """the sorted sides (lo, hi) of the five parts of a sector's Dirac mass"""
     e1, o1 = QA._sides_of(QA.DOUBLET[sector])
@@ -94,7 +93,7 @@ def slots(sector: str) -> dict[str, int]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def uniform_slots() -> Mapping[str, tuple[int, ...]]:
     """the distinct slots as functions of the sector (value triple leptons, up, down), none zero; the first name kept"""
     out: dict[str, tuple[int, ...]] = {}
@@ -107,11 +106,11 @@ def uniform_slots() -> Mapping[str, tuple[int, ...]]:
 
 def counts() -> dict[str, int]:
     """the counts beside the slots"""
-    return {"tick": ALEPH, "event of two": 2, "colours": len(P.COLOUR), "ring places": len(P.CS5),
+    return {"tick": ALEPH, "event of two": 2, "colours": len(P.COLOUR), "ring places": len(P.frames()[0]),
             "rank": C.RANK, "X roots": len(dictionary.of("X")), "day": DALETH, "year": BETH}
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def vocabulary() -> frozenset:
     """every positive number of the slots of all sectors and the counts"""
     vals = {v for s in SECTORS for v in slots(s).values()} | set(counts().values())
@@ -157,7 +156,7 @@ def _ratios():
                     yield f"{x}/{y}", u
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def uniform_forms() -> Mapping[str, Mapping[str, tuple]]:
     """family -> name -> (leptons, up, down) of the quantity (delta, or r^2 for the r families)"""
     us = uniform_slots()
@@ -198,7 +197,7 @@ def _p(sector: str, quantity: str, which: int) -> float:
     return min(1.0, sum(2 * windows(b, quantity)[which] for b in QUARK_SECTORS[sector]) / domain()[quantity])
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _uniform_verdict() -> Mapping[str, Mapping]:
     """family -> tried, the forms that pass the leptons (with their quark scores), the double hits, and the double
     hits chance gives"""
@@ -251,7 +250,7 @@ def uniform_count() -> dict[str, dict]:
 
 # ------------------------------------------------------------------------------------------------ free forms
 
-@alphabet.turn_cache(maxsize=None)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=None)
 def free_candidates(shape: str) -> Mapping[Fraction, str]:
     """distinct values of a free shape in its domain (delta; r^2 for the r shapes), each with its first label"""
     V = sorted(vocabulary())
@@ -285,7 +284,7 @@ def _shape_quantity(shape: str) -> str:
     return "r" if shape.startswith("r ") else "delta"
 
 
-@alphabet.turn_cache(maxsize=1)
+@setting_cache(*TICK_SETTINGS, "turn", maxsize=1)
 def _free_verdict() -> Mapping[tuple[str, str, str], Mapping]:
     """(shape, branch, quantity) -> nearest candidate, its pull, the candidates in the narrow and wide windows, the
     global chance (the share of the domain the windows cover) and the local chance (the share of the band)"""

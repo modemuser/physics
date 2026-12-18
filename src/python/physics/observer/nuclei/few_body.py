@@ -45,7 +45,7 @@ import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as sla
 
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, tick_cache
 
 BORROWED_LAWS: tuple[str, ...] = ("law_the_thread",)   # the lowest level of the walk, as for observer.atoms.recoil
 
@@ -208,7 +208,7 @@ def _own(r) -> int:
     return sum(x * x for x in day_split.day(r))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _pair_parts(a, b):
     from physics.observer.nuclei import day_split
     return day_split.pair_parts(a, b)

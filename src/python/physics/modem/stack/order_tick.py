@@ -25,7 +25,7 @@ from functools import lru_cache
 import numpy as np
 from numpy.typing import NDArray
 
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.machine import tick
 from physics.math.counts import DAY, REFLECTIONS
 from physics.math.e8 import CARTAN, ROOTS, S, THETA
@@ -219,9 +219,9 @@ def _closed_walk_from(seed: int, start: Orientation, tries: int = 200_000) -> tu
     return None
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _first_walk() -> tuple[Orientation, ...]:
-    start = orientation(tick.STANDARD_ORDER)
+    start = orientation(tick.order_in_use())
     for seed in range(100):
         w = _closed_walk_from(seed, start)
         if w is not None:
@@ -246,7 +246,7 @@ def _canonical_cycle(w: tuple[Orientation, ...]) -> tuple[Orientation, ...]:
 
 def closed_walks_found(limit: int = 2) -> int:
     """How many distinct closed walks (up to start and direction) the seeded search finds, up to limit."""
-    start = orientation(tick.STANDARD_ORDER)
+    start = orientation(tick.order_in_use())
     found: set[tuple[Orientation, ...]] = set()
     for seed in range(100):
         w = _closed_walk_from(seed, start)
@@ -309,7 +309,7 @@ def round_on_stack() -> NDArray[np.int64]:
     return m
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def round_largest_level() -> int:
     """The largest |level| any root reaches during one round (one tick of each order along the walk)."""
     states = np.array([list(r) + [0] for r in ROOTS], dtype=np.int64).T

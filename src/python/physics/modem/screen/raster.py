@@ -312,8 +312,8 @@ for _t in range(1, tick.DAY):
 
 def roots_of(name: str, places: tuple[int, ...] | None = None) -> list[int]:
     """Root indices of a particle name (physics.math.kind), optionally on given ring places, e.g. roots_of('e', (0,))."""
-    from physics.math import kind as particles
-    return [e8.INDEX[p.root] for p in dictionary.of(name, places)]
+    from physics.modem import kind as particles
+    return [e8.INDEX[p.root] for p in dictionary.of(name, places, order=tick.order_in_use())]
 
 
 # -- pixels that act on each other: the one-way reflection (run 2142, arm B; a put-in, not from the records) -------
@@ -434,7 +434,7 @@ PURE: NDArray[np.int8] = _pure_table()
 def _charge_table() -> NDArray[np.float64]:
     """The roots' charges. The raster carries no names (run 2731): names are the observer's (physics.observer.dictionary, root_label);
     until run 2731 the raster kept KIND, the names with places, and renamed +-u2 'light'."""
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     return np.array([float(particles.particle(r).charge) for r in e8.ROOTS], dtype=np.float64)
 
 
@@ -574,7 +574,7 @@ def _first_inverter() -> NDArray[np.int64]:
     reverse order, and moving the first applied reflection s_k to the end is conjugation by s_k (s_k w s_k); a search
     over the orders of the word (each a direction on the edges of the diagram) reaches the reversed one."""
     from collections import deque
-    order = tuple(tick.applied(tick.STANDARD_ORDER))
+    order = tuple(tick.applied(tick.order_in_use()))
     S = e8.S
     adj = [(a, b) for a in order for b in order if a != b and not bool((S[a] @ S[b] == S[b] @ S[a]).all())]
 

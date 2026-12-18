@@ -43,7 +43,7 @@ from fractions import Fraction
 
 from physics.math import alphabet
 from physics.math.e8 import inner
-from physics.math.kind import KIND_GAUGE_WEAK, Particle, all_particles, in_family, particle, with_kind
+from physics.modem.kind import KIND_GAUGE_WEAK, Particle, all_particles, in_family, particle, with_kind
 
 
 def doublet_roots() -> list[Particle]:

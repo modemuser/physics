@@ -24,10 +24,9 @@ Measured values are not held here; the tests compare (tests/observer/particles/t
 from __future__ import annotations
 
 from collections.abc import Mapping
-from functools import lru_cache
 from itertools import product
 
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.data import codata
 from physics.data import pdg as PM
 from physics.observer.nuclei import few_body
@@ -37,7 +36,7 @@ MODES = (-2, -1, 0, 1, 2)
 TABLES = {"e": ("H_d", "e|L"), "d": ("H_d", "d|Qd"), "u": ("H_u", "u|Qu")}   # the doublet that gives each its mass
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def mode_masses() -> Mapping[str, Mapping[int, float]]:
     """{kind: {ring mode k: the largest mass at k, in day units}} for e, d (under H_d) and u (under H_u)"""
     dbl, tabs = masses.standing_doublets(), masses.mass_tables()

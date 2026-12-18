@@ -50,7 +50,7 @@ import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import ROOTS, THETA, Root
 from physics.modem.translation import trinification as TR

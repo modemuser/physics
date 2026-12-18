@@ -38,7 +38,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import e8
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math.counts import RANK, ROOT_COUNT
 from physics.math.e8 import CARTAN, THETA
 from physics.math.e8 import bracket
@@ -55,7 +55,7 @@ def _ip(u: Sequence[Fraction | int], v: Sequence[Fraction | int]) -> Fraction:
 
 
 # ================================================================================ 1. the depth as a grading of e8
-@lru_cache(maxsize=1)
+@tick_cache()
 def grading_coweight() -> Vec:
     """h = -f_4 = -P_5 chi_4 in root coordinates (any f_j gives the same grading: f_j - f_4 pairs wholly with E8)"""
     return freeze(tuple(-c for c in layers.shadows()[FIVE - 1]))
@@ -68,7 +68,7 @@ def five_h() -> tuple[int, ...]:
     return tuple(int(c) for c in v)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def ad_five_h() -> NDArray[np.int64]:
     """ad(5h) on the 248, built from the bracket's structure constants: sum_i (5h)_i ad H_i"""
     ad = bracket.ad_matrices()
@@ -80,7 +80,7 @@ def ad_five_h() -> NDArray[np.int64]:
     return freeze(out)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def grades() -> tuple[int, ...]:
     """the grade of each basis vector of the 248 (E_a: 5<a, h> mod 5; H_i: 0), read off the diagonal of ad(5h)"""
     A = ad_five_h()
@@ -111,7 +111,7 @@ def grading_agrees_with_screen_depth() -> bool:
     return all(g[e8.INDEX[e8.Root(r)]] == k for k, rs in by.items() for r in rs)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def fixed_roots() -> tuple[e8.Root, ...]:
     g = grades()
     return freeze(tuple(r for idx, r in enumerate(e8.ROOTS) if g[idx] == 0))
@@ -352,7 +352,7 @@ def grade_dimensions_from_weights(nmax: int) -> tuple[int, ...]:
 
 
 # ================================================================================ 3. the shadow on the screen
-@lru_cache(maxsize=1)
+@tick_cache()
 def a4_prime() -> NDArray[np.int64]:
     """a Z-basis (columns, root coordinates) of A4' = E8 cap V_4 = ker P_5"""
     P = screen.P5()
@@ -382,7 +382,7 @@ def _v4_coords(x: Sequence[int]) -> tuple[Fraction, ...]:
     return tuple(sum((Gi[a][b] * btv[b] for b in range(4)), Fraction(0)) for a in range(4))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def fibre_coset(k: int) -> tuple[Fraction, ...]:
     """the coset of A4' over the screen points of depth k, as its shift mod A4' (A4' coordinates in [0, 1))"""
     n = [0] * FIVE
@@ -405,7 +405,7 @@ def glue_is_a_bijection() -> bool:
     return len({fibre_coset(k) for k in range(FIVE)}) == FIVE
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def fibre_theta(k: int, bound: int) -> tuple[tuple[Fraction, int], ...]:
     """(|v|^2, how many) for v in the coset A4' + v_k with |v|^2 <= bound (Fincke and Pohst on the shifted form)"""
     B = a4_prime()

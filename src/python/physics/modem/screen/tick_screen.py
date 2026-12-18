@@ -51,7 +51,7 @@ from physics.math.alphabet import DALETH as DAY
 from physics.math.e8 import CARTAN, EDGES, ROOT_ARRAY, ROOTS, Root, orbits, word
 from physics.machine import tick as TK
 from physics.modem.modulation import two_ticks
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 
 RANK = len(CARTAN)
 PLANES: tuple[int, ...] = tuple(m for m in range(1, DAY // 2) if math.gcd(m, DAY) == 1)   # 1, 7, 11, 13
@@ -145,7 +145,7 @@ def plane_functionals(M: IntArray, phase_from: Sequence[int] | None = None) -> d
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _F() -> Mapping[int, NDArray[np.complex128]]:
     c = fused()
     return freeze(plane_functionals(c, cyclic_generator(c)))
@@ -171,7 +171,7 @@ def rings() -> list[list[complex]]:
 
 # ------------------------------------------------------------------------------ the module Z[zeta_30]
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _basis() -> tuple[IntArray, IntArray]:
     c = fused()
     g = cyclic_generator(c)
@@ -243,7 +243,7 @@ def window_radii() -> tuple[float, float]:
     return inner, outer
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _lp_data() -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     """the roots' Euclidean vectors R and the screen's orthonormal Euclidean pair (e1, e2)"""
     E = _plane_basis_from(_F()[SCREEN])
@@ -413,7 +413,7 @@ def group_order_on_plane(gens: Sequence[IntArray], c: IntArray, cap: int = 1000)
 
 # ------------------------------------------------------------------------------ the layered screen (run 2729)
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _layered_projector() -> NDArray[np.float64]:
     """P_(5,1) = (P_5 + K/sqrt5)/2 on coordinates: run 2729's screen, the tick's five-fold plane"""
     from physics.modem import screen
@@ -472,7 +472,7 @@ def layer_invariants(d: int) -> tuple[int, ...]:
     return tuple(sorted(abs(int(Sm[i, i])) for i in range(RANK)))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _adjugate(d: int) -> tuple[IntArray, int]:
     M = sp.Matrix(_one_minus(d).tolist())
     adj = np.array(M.adjugate().tolist(), dtype=np.int64)

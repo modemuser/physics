@@ -27,11 +27,11 @@ Side: the modem (reads e8, machine, particles' labels, the modem).
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from math import gcd
 from typing import Callable, Iterable, Sequence
 
-from physics.math import kind as P
+from physics.cache import tick_cache
+from physics.modem import kind as P
 from physics.math.e8 import CARTAN, Root
 from physics.math.e8 import THETA as _THETA
 from physics.machine import tick
@@ -50,7 +50,7 @@ def _vec(v: Sequence[int]) -> tuple[int, ...]:
 
 # ---- the carriers' amplitudes and powers ----------------------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def amplitude(v: Sequence[int], d: int) -> Fraction:
     """c_d = <P_d v, theta>: the carrier d's bit at t = 0. For d = 1 the steady value of every tick, for d = 2 the
     value at the even ticks (minus it at the odd)."""
@@ -61,7 +61,7 @@ def amplitude(v: Sequence[int], d: int) -> Fraction:
     return sum((piece[i] * int(CARTAN[i, k]) * THETA[k] for i in range(n) for k in range(n)), Fraction(0))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def brightness(v: Sequence[int], d: int) -> Fraction:
     """b_d(v) = |P_d v|^2 (modulation.brightness_of)."""
     return M.brightness_of(_vec(v), d)
@@ -109,7 +109,7 @@ def carriers_beating_at_two() -> set[tuple[int, int]]:
 
 # ---- the charges ------------------------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _simple_charges() -> tuple[tuple[Fraction, Fraction], ...]:
     n = len(THETA)
     out = []

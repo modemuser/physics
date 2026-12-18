@@ -39,9 +39,10 @@ from physics.modem.stack import levels
 from physics.modem import readout
 from physics.modem.stack import bit_readings as BR
 from physics.modem.stack import links as L
+from physics.cache import tick_cache
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def size_two() -> tuple[tuple[Root, int, int], ...]:
     """Every (root, tick of the day, bit) with |bit| = 2, standard order."""
     return tuple((Root(r), t, g) for r in ROOTS for t, g in enumerate(readout.bits(r)) if abs(g) == 2)
@@ -115,7 +116,7 @@ def mirror_level_steps(root: Root) -> tuple[Fraction, ...]:
     return tuple(out)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def closing_root() -> Root:
     """gamma: the one root with w gamma = -gamma and <gamma, theta> = +1 (CRY-1100)."""
     w = tick.tick_matrix()

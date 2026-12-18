@@ -125,7 +125,7 @@ def test_ring_of_nine_and_tick_is_ring_times_flip_CRY_1506_1507():
     # (turn of the rest) . s_k has order 30 for each k = 0..8 [C CRY-1507]
     for k in range(9):
         # the rest of the nine in the standard order, then s_k
-        rest = [x for x in tick.STANDARD_ORDER if x != k]
+        rest = [x for x in tick.order_in_use() if x != k]
         assert e8.matrix_order(e8.word(rest + [k])) == 30
 
 
@@ -185,7 +185,7 @@ def test_det_of_En_is_9_minus_n_CRY_1346_1437():
 
 def test_coxeter_polynomial_and_the_one_function_through_nine_CRY_1508():
     # charpoly of w on E8 = (x^6 (x^3 - x - 1) + x^3 + x^2 - 1)/(x - 1) = x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
-    cox8 = e8.word(tick.STANDARD_ORDER[:-1])      # the eight reflections of E8 (w without s_0)
+    cox8 = e8.word(tick.order_in_use()[:-1])      # the eight reflections of E8 (w without s_0)
     poly_fn: Any = getattr(np, "poly")
     assert list(np.rint(poly_fn(cox8.astype(float))).astype(int)) == [1, 1, 0, -1, -1, -1, 0, 1, 1]
     import sympy as sp
@@ -452,7 +452,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders_machine", "orders_observer",
                                                    "order_tick"),
-    "The three sides: machine, modem and observer": ("sides", "labels"),
+    "The three sides: machine, modem and observer": ("sides", "labels", "order_in_use", "order_sweep"),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
                                                           "bracket", "coincidence"),
     "Thermodynamics": ("est_thermodynamics",),

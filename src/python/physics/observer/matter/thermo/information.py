@@ -14,20 +14,19 @@ import collections
 import math
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from typing import Any, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.observer.light import exchange
 from physics import config
 from physics.math.alphabet import DALETH
 from physics.modem import translation
 from physics.math import e8
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.modem import screen
 from physics.math.counts import RANK
 from physics.observer import dictionary
@@ -206,7 +205,7 @@ def maxent_from_mean(energies: Sequence[float], mean_energy: float, tol: float =
 
 # ---- 3. Screen particles and entropic attraction F(r) = eps dH/dr ------------------------------
 
-@lru_cache(maxsize=8)
+@tick_cache(maxsize=8)     # by the tick in use too: the screen's projectors below are the tick's, whatever order is named
 def _particle_data_cached(order: tuple[int, ...], reading: str, proton_shell: str) -> Mapping[str, Any]:
     """Build exact screen/V4 data for electron, proton, neutrino, photon."""
     P3, P5, PV4 = screen.P3(), screen.P5(), screen.PV4()

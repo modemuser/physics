@@ -5,7 +5,7 @@ import math
 from fractions import Fraction
 from typing import Any
 
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.modem.screen import reflect as F
 from physics.math.kind import invariants as Inv
 from physics.data import pdg as PM

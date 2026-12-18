@@ -30,6 +30,7 @@ from fractions import Fraction
 from types import MappingProxyType
 from typing import Any
 
+from physics.cache import tick_cache
 from physics import config
 from physics.math.alphabet import u_from_shares
 from physics.modem.modulation import tick_laws
@@ -37,7 +38,8 @@ from physics.modem.modulation import tick_laws
 
 def _cartan_direction(charge: Callable[[Any], Fraction | int]) -> tuple[Fraction, ...]:
     """Cartan direction h in simple-root coordinates with <h, a> = charge(a) on all 240 roots: h = C^-1 q."""
-    from physics.math import e8, kind as particles                                  # read when called: the import stays light
+    from physics.math import e8
+    from physics.modem import kind as particles                                  # read when called: the import stays light
     q = [Fraction(charge(particles.particle(e8.Root(row)))) for row in e8.I8.tolist()]
     off = [r for r in e8.ROOTS if Fraction(charge(particles.particle(r))) != sum(x * c for x, c in zip(q, r))]
     if off:
@@ -60,7 +62,7 @@ def charge_length_squared(charge: Callable[[Any], Fraction | int]) -> Fraction:
     return _cartan_form(h, h)
 
 
-@functools.lru_cache(maxsize=1)
+@tick_cache()
 def w3_photon_z_shares() -> tuple[Fraction, Fraction]:
     """Squared projection shares of W3 (h_T3) on the orthogonal pair (A = h_Q, Z = h_T3 - omega h_Q) in E8's form:
     (3/8, 5/8) at omega = sin^2 theta_W at full symmetry."""
@@ -77,10 +79,10 @@ def w3_photon_z_shares() -> tuple[Fraction, Fraction]:
     return share_a, share_z
 
 
-@functools.lru_cache(maxsize=1)
+@tick_cache()
 def root_charge_trace_shares() -> Mapping[str, Fraction]:
     """Trace ratios Tr G^2 / Tr Q^2 over all 240 roots for G in (T3, Y, Z = T3 - omega Q)."""
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     ps = particles.all_particles()
     omega = unified_weak_angle()
     tr_q = sum((p.charge ** 2 for p in ps), Fraction(0))
@@ -136,12 +138,12 @@ def rational_power_of_two_points() -> list[tuple[int, Fraction]]:
     return sorted(out)
 
 
-@functools.lru_cache(maxsize=1)
+@tick_cache()
 def unified_weak_angle_three_ways() -> tuple[Fraction, Fraction, Fraction]:
     """sin^2 theta_W at full symmetry, on E8's roots: (|h_T3|^2/(|h_T3|^2 + |h_Y|^2) in E8's form, 1/2 against 5/6;
     the trace form Tr T3^2/Tr Q^2 over the 240 roots; k/(1 + k) with k = Tr T3^2/Tr Y^2 the hypercharge
     normalisation)"""
-    from physics.math import kind as particles
+    from physics.modem import kind as particles
     from physics.modem.translation import unification
     t3, y = charge_length_squared(lambda p: p.T3), charge_length_squared(lambda p: p.Y)   # p: a particles.Particle
     ps = particles.all_particles()
@@ -204,7 +206,7 @@ def inverse_alpha_of_point(u: float) -> float:
     return tick_laws.year() / (1 - u * u)
 
 
-@functools.lru_cache(maxsize=1)
+@tick_cache()
 def _slopes() -> tuple[Fraction, Fraction, Fraction, Fraction]:
     from physics.modem.translation import unification
     return (unification.hypercharge_normalisation(), *unification.coefficients())

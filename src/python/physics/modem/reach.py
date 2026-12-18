@@ -37,7 +37,9 @@ from physics.math.e8 import icosian
 from physics.machine import tick
 
 Vec = tuple[int, ...]
-UNIT_COUNT = len(icosian.binary_icosahedral(tick.applied()))     # |D|, the binary icosahedral group: the ring's units
+def unit_count() -> int:
+    """|D| = 120, the binary icosahedral group: the ring's units (of the tick in use, read at the call)"""
+    return len(icosian.binary_icosahedral(tick.applied()))
 
 
 def turn() -> float:
@@ -292,7 +294,7 @@ def hecke_eigenvalues(letters: tuple[Vec, ...], d: int) -> list[float]:
 def ramanujan_w(l: int, q: int = 4) -> float:
     """Ramanujan's bound on the spectral norm of S(2^l)'s averaging operator: |units| (l + 1) q^(l/2) / |S(2^l)| (the
     Hecke recursion E_(l+1) = M E_l - q E_(l-1) with |mu| <= 2 sqrt(q) gives |E_l| <= (l + 1) q^(l/2))"""
-    return UNIT_COUNT * (l + 1) * q ** (l / 2) / (UNIT_COUNT * (q ** (l + 1) - 1) // (q - 1))
+    return unit_count() * (l + 1) * q ** (l / 2) / (unit_count() * (q ** (l + 1) - 1) // (q - 1))
 
 
 # ---- the golden gates' circuits --------------------------------------------------------------------------------
@@ -333,7 +335,7 @@ def letters_needed(eps: float, c: float, q: int = 4) -> int:
     target to eps (a geodesic angle on S^3)"""
     need = c / haar_volume_small(eps)
     l = 0
-    while UNIT_COUNT // 2 * (q ** (l + 1) - 1) / (q - 1) < need:
+    while unit_count() // 2 * (q ** (l + 1) - 1) / (q - 1) < need:
         l += 1
     return l
 
@@ -348,7 +350,7 @@ def haar_volume_small(r: float) -> float:
 
 def golden_letters_needed(eps: float, c: float) -> int:
     """the least T-count t with sum_(s <= t) |C|^2 (|C| - 1)^(s - 1) + |C| >= c / mu(B_eps) (golden gates, |C| = 60)"""
-    need, C = c / haar_volume_small(eps), UNIT_COUNT // 2
+    need, C = c / haar_volume_small(eps), unit_count() // 2
     t, total = 0, C
     while total < need:
         t += 1
@@ -359,7 +361,7 @@ def golden_letters_needed(eps: float, c: float) -> int:
 def reached(letters: int, c: float, q: int = 4) -> float:
     """the median precision (radians on S^3) that `letters` events of two reach: mu(B) = c / |S~(2^letters)|; for
     large counts the small-ball volume (2/(3 pi)) r^3 is inverted in logs"""
-    logn = math.log(UNIT_COUNT / 2) + (letters + 1) * math.log(q) - math.log(q - 1)
+    logn = math.log(unit_count() / 2) + (letters + 1) * math.log(q) - math.log(q - 1)
     logv = math.log(c) - logn
     if logv > math.log(1e-9):
         return haar_radius(math.exp(logv))

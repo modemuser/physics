@@ -330,7 +330,7 @@ def test_the_tick_lifted_to_the_algebra() -> None:
     by -theta, alpha_0 = delta - theta): an automorphism permuting the root lines along the rings, of order DAY = 30 on the
     algebra; on two of the six rings of five, w^5 E_a = -E_a: in the algebra those two return after ten ticks, the
     other four after five (and four of the six rings of fifteen after thirty)."""
-    W = B.tick_lift(tick.STANDARD_ORDER)
+    W = B.tick_lift(tick.order_in_use())
     assert B.is_automorphism(W)
     assert B.order(W) == DAY
     assert B.ring_signs(W, orbits(tick.tick_matrix())) == {(30, 1): 2, (15, -1): 4, (15, 1): 2, (10, 1): 4, (6, 1): 2, (5, -1): 2,
@@ -616,7 +616,7 @@ def test_the_algebras_tick_makes_the_electrons_ring_of_five_a_ring_of_ten() -> N
     never 1/2. The sign is forced: the same with node 0 lifted by theta or -theta, with every n_k inverted, and in other
     orders of the nine reflections."""
     from physics.math import kind as particles
-    W = B.tick_lift(tick.STANDARD_ORDER)
+    W = B.tick_lift(tick.order_in_use())
     signed = [r for r in orbits(tick.tick_matrix()) if len(r) == 5 and B.ring_signs(W, [r]) == {(5, -1): 1}]
     assert sorted(dictionary.name(particles.particle(e8.Root(r[0]))) for r in signed) == ['e', 'e^c']
     e = M.electron_roots()[0]
@@ -624,7 +624,7 @@ def test_the_algebras_tick_makes_the_electrons_ring_of_five_a_ring_of_ten() -> N
     neutral = next(r for r in orbits(tick.tick_matrix()) if len(r) == 5 and r not in signed)
     assert B.ring_modes(W, e8.INDEX[e8.Root(neutral[0])]) == {F(k, 5) for k in range(5)}
     assert B.ring_modes(W, E.U2POS) == {F(0), F(1, 2)}
-    assert B.ring_signs(B.tick_lift(tick.STANDARD_ORDER, node_zero='theta'), orbits(tick.tick_matrix())) == B.ring_signs(W, orbits(tick.tick_matrix()))
+    assert B.ring_signs(B.tick_lift(tick.order_in_use(), node_zero='theta'), orbits(tick.tick_matrix())) == B.ring_signs(W, orbits(tick.tick_matrix()))
     for o in coxeter.all_orders()[::64]:
         assert B.ring_signs(B.tick_lift(o), orbits(tick.tick_matrix(o)))[(5, -1)] == 2
 
@@ -634,7 +634,7 @@ def test_the_algebras_tick_makes_the_electrons_ring_of_five_a_ring_of_ten() -> N
 def test_target_the_electron_and_its_light_have_one_frequency() -> None:
     """Dirac 1930 and Planck-Einstein (E = h nu, one h): an electron and a positron at rest annihilate into two lights,
     each with the electron's rest energy, so the electron at rest has one frequency, light's (1/2 turn a tick)."""
-    W = B.tick_lift(tick.STANDARD_ORDER)
+    W = B.tick_lift(tick.order_in_use())
     for e in M.electron_roots():
         assert B.ring_modes(W, e) == {F(1, 2)}
 
@@ -647,13 +647,13 @@ def test_the_levels_give_a_continuum_of_frequencies_to_bodies_and_none_to_light(
     rings keep theirs (0 and 1/2 for light, for every phi). The levels give bodies a continuum, light none."""
     for phi in (F(1, 7), F(2, 9)):
         z = complex(np.exp(alphabet.i() * alphabet.turn() * float(phi)))
-        Wz = B.tick_lift_at(tick.STANDARD_ORDER, z)
+        Wz = B.tick_lift_at(tick.order_in_use(), z)
         Wd = np.linalg.matrix_power(Wz, DAY)
-        W1 = np.linalg.matrix_power(B.tick_lift(tick.STANDARD_ORDER).astype(float), DAY)
+        W1 = np.linalg.matrix_power(B.tick_lift(tick.order_in_use()).astype(float), DAY)
         for a in range(ROOT_COUNT):
             f = day_sums.day_sum(ROOTS[a])
             assert abs(Wd[a, a] - W1[a, a] * z ** -f) < 1e-9
-        assert B.ring_modes_at(tick.STANDARD_ORDER, z, E.U2POS) == {F(0), F(1, 2)}
+        assert B.ring_modes_at(tick.order_in_use(), z, E.U2POS) == {F(0), F(1, 2)}
 
 
 def test_the_brackets_fusion_holds_no_baryon() -> None:

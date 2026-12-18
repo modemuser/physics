@@ -28,7 +28,11 @@ from physics.machine import tick
 from physics.modem.stack import links as L
 from physics.math.counts import RANK, LINKS
 
-w = np.array(tick.tick_matrix(), dtype=np.int64)
+def w() -> np.ndarray:
+    """the machine's tick in use, read at the call"""
+    return np.array(tick.tick_matrix(), dtype=np.int64)
+
+
 THETA = np.array(e8.THETA, dtype=np.int64)
 G8 = np.array(e8.CARTAN, dtype=np.int64)
 ROW = THETA @ G8                                         # <x, theta> = ROW @ x
@@ -45,18 +49,18 @@ def restricted(j: int) -> np.ndarray:
     """The modem's tick: (A, c) -> (w A, c + g e_j), [[w, 0], [n_j theta^T G w, I]]. It keeps G_MODEM (not G12): the
     0 and the 1 are forced, as in E9, where every isometry fixes the radical delta."""
     m = np.zeros((RANK + LINKS, RANK + LINKS), dtype=np.int64)
-    m[:RANK, :RANK] = w
+    m[:RANK, :RANK] = w()
     m[RANK:, RANK:] = np.eye(LINKS, dtype=np.int64)
-    m[RANK + j, :RANK] = ROW @ w
+    m[RANK + j, :RANK] = ROW @ w()
     return m
 
 
 def matrix(j: int) -> np.ndarray:
     """T_j as a 12 x 12 integer matrix on (A, c)."""
     m = np.zeros((RANK + LINKS, RANK + LINKS), dtype=np.int64)
-    m[:RANK, :RANK] = w
+    m[:RANK, :RANK] = w()
     m[RANK:, RANK:] = np.eye(LINKS, dtype=np.int64)
-    m[RANK + j, :RANK] = ROW @ w
+    m[RANK + j, :RANK] = ROW @ w()
     for k in range(LINKS):
         if k != j:
             m[:RANK, RANK + k] = THETA
@@ -68,7 +72,7 @@ def apply(j: int, A: Sequence[int], c: Sequence[int]) -> tuple[np.ndarray, np.nd
     """One tick on link j: (A, c) -> (w A + s theta, c + (g + s) e_j)."""
     A, c = np.array(A, dtype=np.int64), np.array(c, dtype=np.int64)
     s = int(c.sum() - c[j])
-    wA = w @ A
+    wA = w() @ A
     c2 = c.copy()
     c2[j] += int(ROW @ wA) + s
     return wA + s * THETA, c2

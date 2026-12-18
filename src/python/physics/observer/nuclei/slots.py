@@ -27,15 +27,14 @@ import collections
 from collections.abc import Mapping
 import math
 from fractions import Fraction
-from functools import lru_cache
 from typing import Callable
 
 import numpy as np
 
 from physics.math import alphabet
 from physics.math import e8
-from physics.cache import freeze
-from physics.math import kind as P
+from physics.cache import freeze, tick_cache
+from physics.modem import kind as P
 from physics.observer.nuclei import census as light_nucleus
 from physics.modem.readout import bits
 from physics.observer.nuclei.force import exchange as nf
@@ -44,7 +43,7 @@ from physics.math.counts import RANK
 
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def places() -> tuple[Root, ...]:
     return tuple(tuple(h) for h in light_nucleus.nucleus_objects()["places"])
 
@@ -61,7 +60,7 @@ def slot(root: Root) -> frozenset[int]:
     return out
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def neutrinos() -> tuple[Root, ...]:
     from physics.observer import dictionary
     return tuple(p.root for p in P.all_particles() if dictionary.name(p) == "L" and p.charge == 0)
@@ -391,7 +390,7 @@ def free_filling(core: tuple[Root, Root] | None = None) -> list[tuple[int, float
 
 
 # ---------------------------------------------------------------- run 2358: carriers by kind, the Higgs-type relation
-@lru_cache(maxsize=1)
+@tick_cache()
 def _names_and_charges() -> Mapping[Root, tuple[str, Fraction]]:
     from physics.observer import dictionary
     return freeze({tuple(p.root): (dictionary.name(p), Fraction(p.charge)) for p in P.all_particles()})

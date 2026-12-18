@@ -52,7 +52,6 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
@@ -69,6 +68,7 @@ from physics.observer.particles import hand_pairing as HP
 from physics.data import pdg as PM
 from physics.observer.particles import mixing as X
 from physics.observer.particles import quark_angle as QA
+from physics.cache import tick_cache
 
 FAMILIES = X.FAMILIES
 PAIR = counts.PAIR                       # an event of two joins two families
@@ -82,7 +82,7 @@ def spiral_exact(x) -> sp.Expr:
 
 # ---- the family cycle and the circulant --------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _cycle() -> tuple[tuple[int, ...], ...]:
     lam = FS.family_weights()
     w = sp.Matrix(TR.fused_hour().tolist())

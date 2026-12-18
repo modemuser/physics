@@ -59,9 +59,9 @@ from numpy.typing import NDArray
 from scipy import integrate, optimize
 
 from physics import config
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.math import e8
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.math.kind import invariants
 from physics.math.counts import LINKS, RANK
 from physics.math.e8 import Root
@@ -78,7 +78,7 @@ OUTCOMES = {2: "chronon", 0: "light"}   # E12 norm of the sum -> outcome; negati
 # ================================================================================================ the soup
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _states() -> tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]:
     """(placed 12-vectors, root index, frame) of the 240 x 4 chronon states, frame-major."""
     placed, roots, frames = [], [], []
@@ -95,7 +95,7 @@ def states() -> int:
     return len(_states()[0])
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _meets() -> NDArray[np.bool_]:
     """Two states meet when their E12 product is -1 (they fuse: the sum is a root)."""
     X = _states()[0]
@@ -104,7 +104,7 @@ def _meets() -> NDArray[np.bool_]:
     return freeze(A)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _cliques(k: int) -> NDArray[np.int64]:
     """Every set of k states that all meet (rows of state indices, increasing)."""
     A = _meets()
@@ -129,7 +129,7 @@ def all_meeting_count(k: int) -> int:
     return int(len(_cliques(k)))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def largest_all_meeting() -> int:
     """The largest k for which the soup holds k chronons that all meet."""
     k = 2
@@ -181,16 +181,16 @@ def ladder_census(k: int) -> Mapping[str, Any]:
 # ================================================================================================ charge and the antibodies
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def charge_form() -> tuple[Fraction, ...]:
     """q_i = the dictionary's charge of the i-th simple root (root coordinates): the charge as a linear form."""
-    return tuple(Root(tuple(int(i == j) for j in range(RANK))).charge for i in range(RANK))
+    return tuple(particles.particle(Root(tuple(int(i == j) for j in range(RANK)))).charge for i in range(RANK))
 
 
 def charge_is_linear() -> bool:
     """Whether Q(a) = q . a for every root of E8 (the dictionary's charge is a linear form)."""
     q = charge_form()
-    return all(a.charge == sum((x * y for x, y in zip(q, a)), Fraction(0)) for a in e8.ROOTS)
+    return all(particles.particle(a).charge == sum((x * y for x, y in zip(q, a)), Fraction(0)) for a in e8.ROOTS)
 
 
 def charge_kept(k: int) -> int:
@@ -199,7 +199,7 @@ def charge_kept(k: int) -> int:
     q = charge_form()
     den = math.lcm(*(x.denominator for x in q))
     q_whole = np.array([int(x * den) for x in q], dtype=np.int64)
-    per_root = np.array([int(a.charge * den) for a in e8.ROOTS], dtype=np.int64)
+    per_root = np.array([int(particles.particle(a).charge * den) for a in e8.ROOTS], dtype=np.int64)
     _, roots, _ = _states()
     C = _cliques(k)
     incoming = per_root[roots[C]].sum(axis=1)
@@ -212,7 +212,7 @@ def soup_is_neutral() -> bool:
     X, roots, frames = _states()
     placed = {tuple(x) for x in X}
     mirrored = all(tuple(I.chronon_at(e8.neg(e8.ROOTS[int(r)]), int(i))) in placed for r, i in zip(roots, frames))
-    total = sum((e8.ROOTS[int(r)].charge for r in roots), Fraction(0))
+    total = sum((particles.particle(e8.ROOTS[int(r)]).charge for r in roots), Fraction(0))
     return mirrored and total == 0 and not X.sum(axis=0).any()
 
 
@@ -256,7 +256,7 @@ def _lepton(ps: Any) -> Fraction:
     return invariants.lepton(ps, int(config.get("ring_place_set_aside")))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _per_root(fn: Any) -> tuple[Fraction, ...]:
     return tuple(fn([particles.particle(a)]) for a in e8.ROOTS)
 
@@ -297,7 +297,7 @@ def first_creation(k: int = BODY_FROM, reading: str | None = None) -> Mapping[st
     return _first_creation(k, reading)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _first_creation(k: int, reading: str) -> Mapping[str, Any]:
     V, _, _ = _sums(k)
     T = V[:, RANK:].sum(axis=1)
@@ -326,7 +326,7 @@ def universe_charge(k: int = BODY_FROM) -> Fraction:
     made = T > 0 if first_creation(k)["reading"] == "forward only" else T != 0
     bodies = sum((sum((x * int(y) for x, y in zip(q, v)), Fraction(0)) for v in V[made, :RANK]), Fraction(0))
     _, roots, _ = _states()
-    soup = sum((e8.ROOTS[int(r)].charge for r in roots), Fraction(0))
+    soup = sum((particles.particle(e8.ROOTS[int(r)]).charge for r in roots), Fraction(0))
     leftover = soup - first_creation(k)["net Q"]
     return bodies + leftover
 

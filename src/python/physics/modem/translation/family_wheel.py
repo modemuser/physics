@@ -38,21 +38,21 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
 import sympy as sp
 
 from physics.math import alphabet, counts
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import THETA, Root
 from physics.modem.translation import trinification as TR
 from physics.modem.modulation import two_ticks as T
 from physics.machine.tick import DAY
 from physics.modem.translation import families_from_the_side as FS
 from physics.data import pdg as PM
+from physics.machine import tick
 from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 GRAM = TR.GRAM
@@ -87,7 +87,7 @@ def norm(v) -> sp.Expr:
     return inner(v, v)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def plane(name: str) -> sp.ImmutableMatrix:
     """The projector onto one A2 of the quad (colour, family, right, weak)."""
     return freeze(TR.projector(TR.quad_part(name)))
@@ -111,7 +111,7 @@ class Triangle:
 
 def _triangles(roots: Sequence[Root], name: str, order: Sequence[tuple[Fraction, ...]] | None) -> list[Triangle]:
     """Group the roots by their part off the A2's plane; each group a triangle (three corners adding to nothing)."""
-    from physics.math import kind as P
+    from physics.modem import kind as P
     Pm = plane(name)
     groups: dict[tuple, list[tuple[Root, tuple[Fraction, ...]]]] = {}
     for r in roots:
@@ -126,12 +126,12 @@ def _triangles(roots: Sequence[Root], name: str, order: Sequence[tuple[Fraction,
             g = sorted(g, key=lambda rw: list(order).index(rw[1]))
         else:
             g = sorted(g, key=lambda rw: P.particle(rw[0]).colour)
-        out.append(Triangle(dictionary.name(P.particle(g[0][0])), tuple(r for r, _ in g), sp.ImmutableMatrix(off),
+        out.append(Triangle(dictionary.name(P.particle(g[0][0]), order=tick.order_in_use()), tuple(r for r, _ in g), sp.ImmutableMatrix(off),
                             tuple(w for _, w in g)))
     return sorted(out, key=lambda t: (t.name, t.roots))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _family_triangles() -> tuple[Triangle, ...]:
     roots = [p.root for j in FAMILIES for p in FS.family_roots(j, LEFT_KINDS)]
     order = [FS.family_weights()[j] for j in FAMILIES]
@@ -143,7 +143,7 @@ def family_triangles() -> list[Triangle]:
     return list(_family_triangles())
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _colour_triangles() -> tuple[Triangle, ...]:
     roots = [p.root for p in FS.family_roots(FAMILIES[0], COLOURED)]
     return tuple(_triangles(roots, "colour", None))
@@ -199,7 +199,7 @@ def cos2_to_the_diagonal(g: Sequence) -> sp.Expr:
 
 # ---- the axes and the readings ---------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _axes() -> tuple[tuple[str, sp.ImmutableMatrix], ...]:
     th = sp.Matrix(THETA)
     b = TR.dual_direction(lambda p: p.Y)

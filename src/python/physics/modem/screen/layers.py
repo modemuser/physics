@@ -44,7 +44,7 @@ from physics.math import alphabet
 from physics.math.e8 import CARTAN
 from physics.math.counts import RANK
 from physics.modem import screen
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 
 FIVE = 5
 Vec = tuple[Fraction, ...]
@@ -150,12 +150,12 @@ def p5(x: Sequence[Any]) -> Vec:
     return tuple(sum((P[i][j] * Fraction(x[j]) for j in range(RANK) if x[j]), Fraction(0)) for i in range(RANK))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _P5() -> tuple[tuple[Fraction, ...], ...]:
     return freeze(screen.P5())
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def shadows() -> tuple[Vec, ...]:
     """the five chronons' shadows f_j = P_5 chi_j on V_5"""
     return freeze(tuple(p5(c) for c in screen.five_chi()))
@@ -202,7 +202,7 @@ def norm_n(n: Sequence[int]) -> Fraction:
     return sum(v * v for v in n) - Fraction(sum(n) ** 2, FIVE)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def tick() -> NDArray[np.int64]:
     """the tick w of the screen's own order (w chi_j = chi_(j+1))"""
     return freeze(np.array(screen.tick_powers()[1], dtype=np.int64))
@@ -218,12 +218,12 @@ def _matrix_on_n(M: Sequence[Sequence[int]] | NDArray[Any]) -> NDArray[np.int64]
     return np.array(cols, dtype=np.int64).T
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def tick_on_n() -> NDArray[np.int64]:
     return freeze(_matrix_on_n(tick()))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def inflation() -> NDArray[np.int64]:
     """Sigma = I + w + w^-1 (screen.sigma_matrix), read on n"""
     return freeze(_matrix_on_n(screen.sigma_matrix()))
@@ -234,7 +234,7 @@ def inflate(n: Sequence[int]) -> N5:
 
 
 # ----------------------------------------------------------------------------------------------- the two planes
-@lru_cache(maxsize=1)
+@tick_cache()
 def _grams() -> tuple[tuple[Golden, ...], tuple[Golden, ...]]:
     """<s_0, s_j> and <u_0, u_j>, exact: P_(5,1) = (P_5 + K/sqrt5)/2, P_(5,2) = (P_5 - K/sqrt5)/2"""
     f = shadows()
@@ -261,7 +261,7 @@ def _in_basis(g: Sequence[Golden]) -> tuple[Point, ...]:
     return tuple(out)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _u() -> tuple[Point, ...]:
     return freeze(_in_basis(_grams()[1]))
 
@@ -285,7 +285,7 @@ def hidden_n(n: Sequence[int]) -> Point:
     return (sum((u[j][0] * n[j] for j in range(FIVE)), Golden(0)), sum((u[j][1] * n[j] for j in range(FIVE)), Golden(0)))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _float_planes() -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     chi = screen.five_chi()
     return freeze(((np.array([screen.project_screen(c) for c in chi]), np.array([screen.project_window(c)[0] for c in chi]))))
@@ -387,7 +387,7 @@ def least_vectors(k: int) -> tuple[N5, ...]:
     return freeze(tuple(sorted(n for n, v in found.items() if v == least)))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def window(k: int) -> tuple[Point, ...]:
     """the window of depth k: the hidden shadow of the Delone cell of A4 + k around the origin"""
     return freeze(tuple(hull(hidden_n(n) for n in least_vectors(k % FIVE))))
@@ -506,7 +506,7 @@ def _neighbour_windows(k: int) -> list[tuple[int, int, list[Point]]]:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def regions(k: int) -> tuple[tuple[tuple[Point, ...], Config], ...]:
     """the window of depth k cut into cells by every edge of every neighbour window; each cell with its
     configuration (read at its centroid, which lies on no edge)"""
@@ -524,7 +524,7 @@ def regions(k: int) -> tuple[tuple[tuple[Point, ...], Config], ...]:
     return freeze(tuple(out))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def frequencies() -> Mapping[Config, Golden]:
     """each configuration's share of the windows' area, exact in Q(phi)"""
     total = sum((area(list(window(k))) for k in range(1, FIVE)), Golden(0))

@@ -70,7 +70,7 @@ def test_the_arrow() -> None:
     from physics.machine import tick as TK
     from physics.modem import day_sums
     from physics.modem.stack import levels
-    o = tuple(TK.STANDARD_ORDER); ro = tuple(reversed(o))
+    o = tuple(TK.order_in_use()); ro = tuple(reversed(o))
     R = {r: RR.read_root(r) for r in ROOTS}
     now = [r for r in ROOTS if R[r].in_the_now]
     assert len(now) == 28 and all(abs(levels.level_after(r, t)) <= 1 for r in now for t in range(90))   # CRY-1653

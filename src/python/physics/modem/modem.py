@@ -34,7 +34,8 @@ from typing import Any
 
 import numpy as np
 
-from physics.math import e8, kind as particles
+from physics.math import e8
+from physics.modem import kind as particles
 from physics.math.e8 import Root
 from physics.machine import tick
 from physics.modem.stack import links as L
@@ -130,7 +131,7 @@ class Modem:
         """The dictionary's name of a chronon at tick t (now by default), from its demodulated root; '?' while fewer
         than eight of its bits since its last change are known."""
         r = self.demodulate(cid, t)
-        return "?" if r is None else dictionary.name(particles.particle(r))
+        return "?" if r is None else dictionary.name(particles.particle(r), order=tick.order_in_use())
 
     def demodulate(self, cid: int, t: int | None = None) -> Root | None:
         """A chronon's root (in the frame of tick 0) at tick t, from its bits: solve theta^T G w^(s+1) a = g over the

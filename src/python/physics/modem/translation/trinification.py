@@ -28,7 +28,6 @@ import itertools
 from collections import Counter
 from collections.abc import Mapping
 from fractions import Fraction
-from functools import lru_cache
 from math import lcm
 from typing import Callable
 
@@ -36,11 +35,12 @@ import numpy as np
 import sympy as sp
 from numpy.typing import NDArray
 
-from physics.math import kind as P
-from physics.cache import freeze
+from physics.modem import kind as P
+from physics.cache import freeze, tick_cache
 from physics.math.e8 import CARTAN, I8, ROOTS, Root, act, inner, orbits, reflection
 from physics.modem.modulation import two_ticks as T
 from physics.math.counts import HOUR
+from physics.machine import tick
 from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 NAMES: tuple[str, ...] = ("colour", "family", "right", "weak")     # the order of two_ticks.hour_frame
@@ -61,13 +61,13 @@ def quad_part(name: str) -> tuple[Root, ...]:
     return quad()[NAMES.index(name)]
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def fused_hour() -> NDArray[np.int64]:
     """w*: colour turned as the tick's hour turns it, the families 1 -> 2 -> 3, and a turn of right and of weak."""
     return freeze(T.colour_family_hour())
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def fused_clock() -> NDArray[np.int64]:
     """c*: a Coxeter element with c*^10 = w* (run 2599)."""
     return freeze(T.coxeter_with_hour(fused_hour()))
@@ -190,7 +190,7 @@ def turn_in_hour(name: str) -> NDArray[np.int64]:
 
 # ---- three families: E8 > E6 x SU(3) ---------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _projections() -> Mapping[Root, tuple[Fraction, ...]]:
     Pm = projector(quad_part("family"))
     return freeze({r: tuple(Fraction(str(x)) for x in Pm * sp.Matrix(r)) for r in ROOTS})
@@ -224,7 +224,7 @@ def trinification_content(roots: list[Root]) -> dict[tuple[str, ...], list[str]]
     out: dict[tuple[str, ...], list[str]] = {}
     for r in roots:
         key = tuple(sorted(n for n, Pm in Ps.items() if any(Pm * sp.Matrix(r))))
-        out.setdefault(key, []).append(dictionary.name(P.particle(r)))
+        out.setdefault(key, []).append(dictionary.name(P.particle(r), order=tick.order_in_use()))
     return out
 
 
@@ -238,7 +238,7 @@ def _simple_pairs(system: list[Root]) -> list[tuple[Root, Root]]:
     return [(a, b) for a in system for b in system if inner(a, b) == -1]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _quad_symmetries(perm: tuple[int, ...]) -> tuple[NDArray[np.int64], ...]:
     """Every whole-number g with g(A2_i) = A2_perm[i]: a simple pair of each A2 sent to any simple pair of its image,
     g = Y X^-1 kept when whole (a whole-number isometry of E8 is in W(E8))."""

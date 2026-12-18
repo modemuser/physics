@@ -20,7 +20,7 @@ from functools import lru_cache
 from typing import Any
 
 from physics.math.e8 import ROOTS, Root, inner
-from physics.math.kind import Particle, particle
+from physics.modem.kind import Particle, particle
 from physics.observer import dictionary
 
 CONJ: dict[str, str] = {"Q": "Qbar", "u^c": "u", "d^c": "d", "L": "Lbar", "e^c": "e"}

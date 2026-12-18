@@ -77,10 +77,6 @@ def test_importing_the_chart_the_chart_reads_no_setting() -> None:
     assert not [m for m, _ in by if m.startswith("physics.observer.nuclei")], by
 
 
-@expected_failure(lambda: "importing the chart still reads " + "; ".join(
-    f"{', '.join(v)} (read by {m})" for m, v in _traced_import()[1]) + ": the chart imports observer.light.exchange, "
-    "which imports modem.screen, which imports machine.tick, whose STANDARD_ORDER = config.get('reflection_order') is "
-    "read at import; the chart's own reads are none (test_importing_the_chart_the_chart_reads_no_setting)")
 def test_importing_the_chart_reads_no_setting_when_traced() -> None:
     """Target: importing a module reads no setting (as tests/observer/test_one_dictionary.py::
     test_importing_the_dictionary_reads_no_setting_when_traced): while the chart is imported, with everything it

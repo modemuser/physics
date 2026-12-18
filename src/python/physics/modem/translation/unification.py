@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from physics.math import alphabet
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.math.units import JULIAN_YEAR_S     # the year as a unit of time (365.25 days of 86 400 s), a definition
 from physics.modem.translation import screening as SC
 from physics.modem.modulation import tick_laws

@@ -22,7 +22,7 @@ import itertools
 from fractions import Fraction
 
 from physics.math import e8
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.observer.nuclei.force import exchange as nf
 from physics.math.e8 import Root
 from physics.observer import dictionary

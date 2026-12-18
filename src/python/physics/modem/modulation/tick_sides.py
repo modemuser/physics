@@ -37,10 +37,10 @@ from numpy.typing import NDArray
 
 from physics.math import alphabet
 from physics.math.e8 import CARTAN, EDGES, I8, ROOTS, S, THETA, Root, word
-from physics.machine.tick import STANDARD_ORDER
+from physics.machine.tick import order_in_use
 from physics.modem import modulation
 from physics.math.counts import DAY, RANK
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 
 IntArray = NDArray[np.int64]
 _THETA_ROW: IntArray = np.array(THETA, dtype=np.int64) @ CARTAN          # <x, theta> = _THETA_ROW . x
@@ -52,12 +52,12 @@ TOL = 1e-9
 
 def tick_w() -> IntArray:
     """w: the nine reflections in the tick's standard order (node 0 applied last), whatever config says"""
-    return word(STANDARD_ORDER)
+    return word(order_in_use())
 
 
 def c_prime() -> IntArray:
     """c' = s_theta w: the eight reflections in the tick's order, E8's Coxeter element"""
-    return word([k for k in STANDARD_ORDER if k != 0])
+    return word([k for k in order_in_use() if k != 0])
 
 
 def s_theta() -> IntArray:
@@ -102,7 +102,7 @@ def e9_reflection(k: int) -> IntArray:
 def e9_tick() -> IntArray:
     """E9's Coxeter element on its own lattice, the nine reflections in the standard order (first listed first)"""
     M = np.eye(RANK + 1, dtype=np.int64)
-    for k in STANDARD_ORDER:
+    for k in order_in_use():
         M = e9_reflection(k) @ M
     return M
 
@@ -305,7 +305,7 @@ def _euclid() -> NDArray[np.float64]:
     return freeze(np.linalg.cholesky(CARTAN.astype(float)).T)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def _layered_basis() -> NDArray[np.float64]:
     """an orthonormal Euclidean pair (2 x 8) spanning run 2729's plane, w's five-fold plane P_(5,1)"""
     from physics.modem.screen import tick_screen
@@ -376,9 +376,9 @@ def reversal(g: IntArray) -> IntArray:
     the source moves s_k g s_k carry g to the bipartite A1 A0 (A0, A1 the products of the reflections of each colour,
     commuting, so involutions) by u, u g u^-1 = A1 A0; then J = u^-1 A0 u (Steinberg 1959)"""
     if (g == c_prime()).all():
-        order, edges = tuple(k for k in STANDARD_ORDER if k != 0), tuple(EDGES)
+        order, edges = tuple(k for k in order_in_use() if k != 0), tuple(EDGES)
     elif (g == tick_w()).all():
-        order, edges = STANDARD_ORDER, E9_EDGES
+        order, edges = order_in_use(), E9_EDGES
     else:
         raise ValueError("reversal knows c' and w")
     nodes = tuple(sorted(order))

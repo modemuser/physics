@@ -18,7 +18,7 @@ def test_on_a_root_at_the_origin_it_is_the_machines_tick() -> None:
     for r in e8.ROOTS:
         for j in range(4):
             A, c = F.apply(j, r, (0, 0, 0, 0))
-            wr = F.w @ np.array(r)
+            wr = F.w() @ np.array(r)
             assert np.array_equal(A, wr) and list(c) == [w.bit(e8.Root(r)) * (k == j) for k in range(4)]
 
 
@@ -42,7 +42,7 @@ def test_it_keeps_e12s_form_and_moves_a_place_by_g_plus_s() -> None:
         assert np.array_equal(M.T @ F.G12 @ M, F.G12)
     A, c = F.apply(1, e8.ROOTS[17], (2, -1, 3, 0))
     s = 2 + 3 + 0
-    assert np.array_equal(A, F.w @ np.array(e8.ROOTS[17]) + s * F.THETA)
+    assert np.array_equal(A, F.w() @ np.array(e8.ROOTS[17]) + s * F.THETA)
     assert int(A @ F.G8 @ A) != 2                       # the E8 part leaves the roots
     v0 = np.concatenate([e8.ROOTS[17], [2, -1, 3, 0]]); v1 = np.concatenate([A, c])
     assert int(v0 @ F.G12 @ v0) == int(v1 @ F.G12 @ v1)
@@ -66,7 +66,7 @@ def test_neither_corner_alone_keeps_e12s_form() -> None:
     """Putting back only theta (keeping the shear's 1) or only the shear (keeping the 0) breaks the isometry: the 0 and
     the 1 of the machine's tick go together, and so do theta and the shear of the full tick."""
     for j in range(4):
-        only_theta = F.matrix(j).copy(); only_theta[8:, 8:] = np.eye(4, dtype=np.int64); only_theta[8 + j, :8] = F.ROW @ F.w
+        only_theta = F.matrix(j).copy(); only_theta[8:, 8:] = np.eye(4, dtype=np.int64); only_theta[8 + j, :8] = F.ROW @ F.w()
         only_shear = F.matrix(j).copy(); only_shear[:8, 8:] = 0
         for m in (only_theta, only_shear):
             assert not np.array_equal(m.T @ F.G12 @ m, F.G12)
@@ -96,7 +96,7 @@ def test_one_tick_three_forms_machine_modem_observer() -> None:
     tick keeps E12's form, not the modem's. In E9 alone (E8 + delta, delta the radical) the Coxeter element has the 0
     and the 1: they are E9's, forced by delta being null and orthogonal to everything."""
     iso = lambda m, G: np.array_equal(m.T @ G @ m, G)
-    assert iso(F.w, F.G8)
+    assert iso(F.w(), F.G8)
     assert all(iso(F.restricted(j), F.G_MODEM) and not iso(F.restricted(j), F.G12) for j in range(4))
     assert all(iso(F.matrix(j), F.G12) and not iso(F.matrix(j), F.G_MODEM) for j in range(4))
     assert np.array_equal(F.G12 - F.G_MODEM, np.block([[np.zeros((8, 8), dtype=np.int64), np.zeros((8, 4), dtype=np.int64)],
@@ -117,8 +117,8 @@ def test_the_observer_never_sees_a_tick_whole_the_machine_always_does() -> None:
     balanced order have the irreducible non-cyclotomic Salem factor x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1: its four
     roots on the circle are not roots of unity (Kronecker), so their phases (0.3679564, 0.1737793 of a turn) never
     return and the tick is smeared. What stays sharp: (x - 1)^4, four fixed directions, and x^2 + x + 1, a period of 3."""
-    assert np.array_equal(np.linalg.matrix_power(F.w, 30), np.eye(8, dtype=np.int64))
-    assert not any(np.array_equal(np.linalg.matrix_power(F.w, k), np.eye(8, dtype=np.int64)) for k in range(1, 30))
+    assert np.array_equal(np.linalg.matrix_power(F.w(), 30), np.eye(8, dtype=np.int64))
+    assert not any(np.array_equal(np.linalg.matrix_power(F.w(), k), np.eye(8, dtype=np.int64)) for k in range(1, 30))
     x = sp.symbols("x")
     salem = sp.Poly(x ** 6 - 6 * x ** 5 - x ** 4 - 4 * x ** 3 - x ** 2 - 6 * x + 1, x)
     assert salem.is_irreducible

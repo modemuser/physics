@@ -34,7 +34,6 @@ from __future__ import annotations
 import itertools
 import math
 from collections.abc import Mapping, Sequence
-from functools import lru_cache
 from typing import Any
 
 import numpy as np
@@ -44,7 +43,7 @@ from numpy.typing import NDArray
 from physics.math import alphabet
 from physics import config
 from physics.observer import si
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, tick_cache
 from physics.observer.light import exchange
 from physics.observer.quantum import fermions
 
@@ -354,7 +353,7 @@ def helium_1s2s() -> tuple[float, float]:
     return float(solve(2, 2, 2, 0)["E"]), float(solve(2, 2, 0, 1)["E"])
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def ionization(z: int) -> float:
     """The neutral atom's first ionization energy, eV: E(ion with z - 1 electrons) - E(atom), both from H_inf."""
     return (ground(z, z - 1) - ground(z, z)) * HARTREE_EV

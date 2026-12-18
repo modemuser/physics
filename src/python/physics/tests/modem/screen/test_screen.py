@@ -445,7 +445,7 @@ def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
 
     # Symmetry under w <-> w^-1: compute Sigma, Lambda, K, P1..P5 from reversed reflection order (w_rev == w^-1)
     w = np.array(tick.tick_matrix(), dtype=np.int64)
-    winv = np.array(tick.tick_matrix(list(reversed(tick.STANDARD_ORDER))), dtype=np.int64)
+    winv = np.array(tick.tick_matrix(list(reversed(tick.order_in_use()))), dtype=np.int64)
     assert bool((w @ winv == np.eye(8, dtype=np.int64)).all())
     pows_inv = [np.eye(8, dtype=np.int64)]
     for _ in range(29):

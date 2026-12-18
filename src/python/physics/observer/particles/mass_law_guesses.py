@@ -38,9 +38,9 @@ from fractions import Fraction
 from functools import lru_cache
 
 from physics.math import alphabet
-from physics.cache import freeze
+from physics.cache import freeze, tick_cache
 from physics.data import codata
-from physics.math import kind as P
+from physics.modem import kind as P
 from physics.math.alphabet import DALETH
 from physics.math.e8 import inner
 from physics.modem import projection
@@ -50,7 +50,6 @@ from physics.observer.particles import hand_pairing as HP
 from physics.observer.particles import masses as Ms
 from physics.data import pdg as M
 from physics.observer.particles import quark_angle as QA
-from physics.observer.matter.thermo.modem_information import HINGE_U
 from physics.observer import dictionary
 
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -105,7 +104,7 @@ def _m(s) -> float:
     return math.sqrt(C.mass_squared(s))
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def w_root_mass() -> float:
     (s,) = {C.sides(p.root) for p in dictionary.of(W_KIND)}
     return _m(s)
@@ -113,13 +112,13 @@ def w_root_mass() -> float:
 
 # ------------------------------------------------------------------------------------------------ 1. the Higgs: roots
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def higgs_shaped() -> tuple[P.Particle, ...]:
     """the neutral L (H_d) and neutral Lbar (H_u) roots"""
     return tuple(p for p in P.all_particles() if dictionary.name(p) in HIGGS_SHAPED and p.charge == 0)
 
 
-@lru_cache(maxsize=1)
+@tick_cache()
 def higgs_pair_census() -> Mapping[tuple, int]:
     """every ordered pair of distinct Higgs-shaped roots: (kinds, <a, b>, fused sides, parts sides) -> count"""
     out = Counter()
@@ -170,6 +169,7 @@ def vocabulary() -> dict[str, Fraction]:
     hinge's own reading at u = -1/4 mirrored: the smaller, (1 - |u|)/2, is omega at the hinge, the larger, (1 + |u|)/2,
     is alpha at the hinge (at u = -1/4 alpha = 5/8, omega = 3/8)."""
     out = {f"sigma_e sigma_o({u})": QA.side_product(u) for u in QA.holon_u_values()}
+    from physics.observer.matter.thermo.modem_information import HINGE_U   # read when called, not while importing
     hinge_u = HINGE_U
     small, large = projection.alpha_omega_from_u(abs(hinge_u))      # the hinge's typed u, read at |u| = 1/4
     out.update({"sin2 theta_W hinge": unification.hinge_weak_angle(), "omega at the hinge": small,
@@ -222,7 +222,7 @@ def boson_share_of_roots() -> dict[str, Fraction]:
 
 # ------------------------------------------------------------------------------------------------ 1. the Higgs: ratios
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def fused_pair_sides(sector: str) -> tuple[int, int]:
     """the one pair of sides of the sector's joined Dirac pairs, fused (run 2576), larger side first"""
     if sector == "neutrinos":

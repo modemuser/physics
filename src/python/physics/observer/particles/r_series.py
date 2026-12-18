@@ -45,7 +45,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from physics.math import alphabet
-from physics.math.kind import COLOUR
+from physics.modem.kind import COLOUR
 from physics.observer.particles import hadrons as H
 from physics.observer.particles import quark_angle as K
 

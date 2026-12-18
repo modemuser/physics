@@ -34,7 +34,7 @@ from physics.data import nist as atom
 from physics.observer.atoms import on_the_net
 from physics import config
 from physics.math import e8
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.observer import pipeline
 from physics.observer.light import exchange
 from physics.observer.quantum import fermions

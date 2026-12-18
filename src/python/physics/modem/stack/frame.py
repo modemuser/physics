@@ -18,7 +18,6 @@ from numpy.typing import NDArray
 
 from physics.math.e8 import CARTAN, I8, THETA, Root, act, inner
 from physics.observer.spacetime import cartan, form, null_links
-from physics.machine.tick import STANDARD_ORDER
 from physics.modem.day_sums import day_sum, generation_day_sums
 from physics.math.e8.turns import turn_of_four
 from physics.math.counts import RANK
@@ -26,7 +25,7 @@ from physics.math.counts import RANK
 LINKS = null_links(12)
 
 
-def frame(root: Root, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
+def frame(root: Root, order: Sequence[int] | None = None) -> tuple[int, ...]:
     """Four day sums f(C4^i alpha), i = 0..3 [C CRY-1512]."""
     return generation_day_sums(root, order)
 
@@ -78,7 +77,7 @@ def averaged(frames: Sequence[Sequence[int]]) -> Fraction:
     return Fraction(sum(vals), len(vals))
 
 
-def light(root: Root, link: int = 0, order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
+def light(root: Root, link: int = 0, order: Sequence[int] | None = None) -> tuple[int, ...]:
     """Light as one link: f(alpha) n_link (null; the zero vector when f = 0) [C CRY-1520]."""
     f = day_sum(root, order)
     return tuple(f * x for x in LINKS[link])
@@ -111,7 +110,7 @@ def turn_intertwines(root: Root) -> bool:
 
 
 # ---- the six orders of the four renderings ----------------------------------------------------------
-def _b_pieces(order: Sequence[int] = STANDARD_ORDER) -> tuple[NDArray[np.int64], NDArray[np.int64], list[Fraction], list[Fraction]]:
+def _b_pieces(order: Sequence[int] | None = None) -> tuple[NDArray[np.int64], NDArray[np.int64], list[Fraction], list[Fraction]]:
     """Day vector b, C4^-1, and its split b = m + y, m the part fixed by C4 (|m|^2 = 25), y in the A3 of the carriers."""
     from physics.modem.day_sums import day_vector
     b = np.array(day_vector(order), dtype=np.int64)
@@ -122,14 +121,14 @@ def _b_pieces(order: Sequence[int] = STANDARD_ORDER) -> tuple[NDArray[np.int64],
     return b, c4i, m, y
 
 
-def renderings_gram(order: Sequence[int] = STANDARD_ORDER) -> list[list[int]]:
+def renderings_gram(order: Sequence[int] | None = None) -> list[list[int]]:
     """Gram of the four fixed vectors b_i = C4^(-i) b: first row (30, 24, 22, 24) in the standard cyclic order [C CRY-1470, CRY-1512]."""
     b, c4i, _, _ = _b_pieces(order)
     bs = [np.linalg.matrix_power(c4i, i) @ b for i in range(4)]
     return [[inner(x, y) for y in bs] for x in bs]
 
 
-def gram_for_cycles(order: Sequence[int] = STANDARD_ORDER) -> list[tuple[Fraction, ...]]:
+def gram_for_cycles(order: Sequence[int] | None = None) -> list[tuple[Fraction, ...]]:
     """First rows of the Gram of the four renderings for each of the six 4-cycles of the four generation slots.
     b = m + y; y is a regular vector l in the A3 of the carriers a_7, a_8, -theta (coordinates l_1..l_4 summing to 0).
     Rows are (30,24,22,24), (30,21,28,21), (30,25,20,25), each twice [C CRY-1470, CRY-1512]; their mean is the regular

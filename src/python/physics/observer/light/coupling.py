@@ -13,7 +13,7 @@ import numpy as np
 
 from physics import config
 from physics.math import e8
-from physics.math import kind as particles
+from physics.modem import kind as particles
 from physics.modem import screen
 from physics.machine import tick
 from physics.observer import dictionary

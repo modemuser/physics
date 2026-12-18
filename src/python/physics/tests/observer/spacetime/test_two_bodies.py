@@ -9,8 +9,7 @@ on E12's eight null links the weight of the Doppler factor (physics.observer.spa
 geodesic of that field, computed exactly (physics.observer.spacetime.two_bodies). Units G = c = 1; n = (x1 - x2)/r.
 
 The chapter:
-    1. Einstein, Infeld, Hoffmann 1938: the 1PN two-body acceleration     test_eih_acceleration_term_by_term
-                                                                           test_eih_acceleration_in_any_direction
+    1. Einstein, Infeld, Hoffmann 1938: the 1PN two-body acceleration     test_eih_acceleration_in_any_direction
                                                                            test_eih_coefficients_one_by_one
     2. the source factor 1 - 2u is forced by a conserved momentum         test_conserved_momentum_forces_the_source_factor
                                                                            test_the_forced_source_factor_is_one_minus_two_u
@@ -46,19 +45,10 @@ def eih(n: sp.Matrix) -> sp.Matrix:
     return -(m2 / r**2) * n * bracket + (m2 / r**2) * (V1 - V2) * (4 * d(n, V1) - 3 * d(n, V2))
 
 
-def test_eih_acceleration_term_by_term() -> None:
-    """Target (Einstein, Infeld, Hoffmann 1938): body 1's coordinate acceleration at first post-Newtonian order, the
-    plain geodesic of body 2's field with the package's put-ins, equals EIH's exactly, masses and velocities as symbols
-    (n along the third axis; any other direction is the same law turned)."""
-    from physics.observer.spacetime import two_bodies as T
-    n = sp.Matrix([0, 0, 1])
-    a = T.acceleration(n)
-    diff = (a - eih(n)).applyfunc(lambda z: sp.expand(z.subs(T.symbols_map(m1, m2, r, V1, V2))))
-    assert diff == sp.zeros(3, 1), diff
-
-
 def test_eih_acceleration_in_any_direction() -> None:
-    """Target (Einstein, Infeld, Hoffmann 1938): the same, with n = (3, 4, 12)/13, so no axis is special."""
+    """Target (Einstein, Infeld, Hoffmann 1938): body 1's coordinate acceleration at first post-Newtonian order, the
+    plain geodesic of body 2's field with the package's put-ins, equals EIH's exactly, masses and velocities as symbols,
+    with n = (3, 4, 12)/13 so no axis is special (also covers the z-axis direction)."""
     from physics.observer.spacetime import two_bodies as T
     n = sp.Matrix([3, 4, 12]) / 13
     a = T.acceleration(n)

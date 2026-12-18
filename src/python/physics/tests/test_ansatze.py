@@ -85,9 +85,9 @@ def test_the_spin_split_is_a_put_in_again() -> None:
 
 
 SWEEP_ANSATZE = {
-    "body_reads_own_field": ("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction",
+    "body_reads_own_field": ("test_eih_acceleration_in_any_direction",
                              "test_eih_coefficients_one_by_one"),
-    "moving_source_reading": ("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction",
+    "moving_source_reading": ("test_eih_acceleration_in_any_direction",
                               "test_eih_coefficients_one_by_one"),
     "reading_direction_is_hopf_image": ("test_the_singlets_correlation_is_minus_a_dot_b",
                                         "test_chsh_reaches_tsirelsons_bound_on_the_singlet"),

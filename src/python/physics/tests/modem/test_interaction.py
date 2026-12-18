@@ -114,7 +114,7 @@ def test_the_antibody_runs_back_in_its_own_time() -> None:
     """The bracket's C takes every root to its opposite; the day sum is linear, so the antibody's four-vector is -d and
     its own time -T: every body's antibody runs back in T."""
     I = _I()
-    for four in I.all_meeting_fours(limit=500):
+    for four in I.all_meeting_fours(limit=None):
         d, dbar = I.four_vector(four), I.four_vector(I.antibody(four))
         assert dbar == tuple(-x for x in d)
 
@@ -125,7 +125,7 @@ def test_target_creation_keeps_every_charge() -> None:
     all-meeting four and its antibody."""
     I = _I()
     n = 0
-    for four in I.all_meeting_fours(limit=2000):
+    for four in I.all_meeting_fours(limit=None):
         q, b, l = I.charges(four)
         qb, bb, lb = I.charges(I.antibody(four))
         assert (q + qb, b + bb, l + lb) == (0, 0, 0)
@@ -138,7 +138,7 @@ def test_no_body_from_lights_alone() -> None:
     made from lights alone, E8 sums adding to nought, have total T nought: a lone body is never made from lights (it would
     carry T = f(s) != 0), only a body with an antibody running back."""
     I = _I()
-    for four in I.all_meeting_fours(limit=500):
+    for four in I.all_meeting_fours(limit=None):
         total = [x + y for x, y in zip(I.four_vector(four), I.four_vector(I.antibody(four)))]
         assert sum(total) == 0 and I.day_sum(I.e8_sum(four)) != 0
 
@@ -176,7 +176,7 @@ def test_target_compton_shift() -> None:
     meeting where the body keeps its charges and its mass."""
     I = _I()
     found = 0
-    for p, k, k2 in I.exchanges(limit=3000):
+    for p, k, k2 in I.exchanges(limit=None, f_max=I.EXCHANGE_LIGHTS):
         shift, one_minus_cos = I.compton_shift(p, k, k2)
         assert shift == one_minus_cos
         found += 1

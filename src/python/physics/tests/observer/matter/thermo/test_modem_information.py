@@ -153,8 +153,8 @@ def test_information_of_holons_adds_and_a_hole_of_their_mass_overtakes_past_n_st
     in, run 2530): it holds less than its holons below N* = ln 240/(4 pi alpha_G) = 2^127 ln 240/(4 pi), more above."""
     eight = {a: MI.eight_bits(a) for a in ROOTS}
     assert len(set(eight.values())) == len(ROOTS)
-    pairs = {(eight[a], eight[b]) for a in ROOTS[::3] for b in ROOTS}
-    assert len(pairs) == len(ROOTS[::3]) * len(ROOTS)
+    pairs = {(eight[a], eight[b]) for a in ROOTS for b in ROOTS}
+    assert len(pairs) == len(ROOTS) ** 2
     aG = P.gravitational_coupling(reading_point())
     assert aG == Fraction(1, 2 ** 127)
     n_star = MI.holons_hole_crossing()

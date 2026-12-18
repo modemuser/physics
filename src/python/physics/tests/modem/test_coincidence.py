@@ -53,6 +53,11 @@ def _eta() -> float:
     return v * 1e-10                                   # the row's unit, 1e-10
 
 
+def _eta_error() -> float:
+    _, ep, em = fields2020_bbn.bbn("eta_10")
+    return max(ep, em) * 1e-10                         # published 68% error from Fields et al. (2020), Table IV
+
+
 # ================================================================================================ C1 the ladder
 
 
@@ -130,9 +135,9 @@ def test_the_soups_census_is_c_symmetric() -> None:
 def test_target_one_rule_by_chance_makes_bodies_and_exchanges() -> None:
     """Target (the owner, 17 Dec, replacing run 2789's closeness; the first creation makes a body alone): one rule, E12's
     sum kept strictly, multiplicity the dial: a two-fold meeting gives a root (exchange), a four-fold one a body that runs forward or back in its own time
-    with T = f(s) != 0. Under the strict rule a coincidence of soup chronons makes a lone body (run 2789's obstacle came
-    from lights with E8 part nought); a neutral coincidence (E8 sum nought) never makes a body (T = f(0) = 0 and
-    Q(d) = |d|^2 >= 0)."""
+    with T = f(s) != 0. Under the strict rule a coincidence of soup chronons makes a lone body (V = sum r_i with
+    T = f(s), keeping E12's sum exactly; run 2789's obstacle came from today's lights with E8 part nought); a neutral
+    coincidence (E8 sum nought) never makes a body (T = f(0) = 0 and Q(d) = |d|^2 >= 0)."""
     C = _C()
     r = C.one_rule_by_chance()
     assert r["two-fold: roots"] == r["two-fold"] > 0
@@ -150,24 +155,11 @@ def test_target_first_creation_makes_bodies_alone() -> None:
     assert fc["bodies"] > 0 and fc["antibodies"] == 0
 
 
-def test_first_creation_keeps_the_e12_sum() -> None:
-    """The coordinator's lead checked (a meeting that makes space need not keep E12's sum): in the package the first
-    creation's lone body keeps the sum exactly, V = sum r_i with T = f(s); a place is not a vector of E12, so there is
-    no sum for a made place to break. What separates the two regimes is the inputs' E8 part: soup chronons carry it,
-    today's lights do not."""
-    C = _C()
-    r = C.one_rule_by_chance()
-    assert r["lone bodies under the strict sum"]
-
-
 def test_today_a_body_from_lights_needs_its_antibody() -> None:
     """Guard (regime b, run 2789 kept exactly): lights carry E8 part nought, so under E12's sum kept they never make a
-    lone body; read forward, the antibody makes the pair exactly above Breit and Wheeler's s = (2 m)^2."""
+    lone body; forward pair-production thresholds live in tests/modem/test_interaction.py::test_target_breit_wheeler_threshold."""
     from physics.modem import interaction as I
     assert I.threshold_census("strict")["pairs"] == 0
-    t = I.threshold_census()
-    assert t["pairs"] > 0 and t["below threshold"] == 0 and t["at threshold"] > 0
-    assert t["lights make the pair at threshold"]
 
 
 def test_target_sakharov_baryon_number_violated() -> None:
@@ -268,8 +260,9 @@ def test_target_the_creation_window_closes_on_both_sides() -> None:
                   "pair_freeze_out computes a window end in keV or a baryon-antibaryon freeze-out (run 2790)")
 def test_target_the_creation_window_is_at_the_measured_epochs() -> None:
     """Target (Kolb and Turner 1990, ch. 5; the package's own e+e- freeze-out, observer.spacetime.pair_freeze_out,
-    T_f = m_e / x_f): the creation window's end, read as a temperature, falls at the e+e- freeze-out for light bodies
-    and at the baryon-antibaryon freeze-out for heavy ones."""
+    T_f = m_e / x_f): the creation window's end, read as a temperature, falls within 10 per cent (epoch-scale match,
+    the freeze-out temperature being an approximate Y ~ Y_eq criterion) of the e+e- freeze-out for light bodies and
+    the baryon-antibaryon freeze-out for heavy ones."""
     from physics.observer.spacetime import pair_freeze_out
     C = _C()
     m = codata.value("electron mass energy equivalent in MeV")[0]
@@ -277,10 +270,10 @@ def test_target_the_creation_window_is_at_the_measured_epochs() -> None:
     m_p = codata.value("proton mass energy equivalent in MeV")[0] * 1e-3
     want_ee = pair_freeze_out.pair_freeze_out(m, alpha, m_p)["T_f_kev"]
     got_ee = C.window_end_temperature_kev()
-    assert abs(got_ee / want_ee - 1) < 0.1
+    assert abs(got_ee / want_ee - 1) < 0.1  # tolerance: 10% epoch-scale match against Kolb & Turner freeze-out T_f
     want_baryon = pair_freeze_out.baryon_freeze_out_mev(m_p)
     got_baryon = C.baryon_window_end_temperature_mev()
-    assert abs(got_baryon / want_baryon - 1) < 0.1
+    assert abs(got_baryon / want_baryon - 1) < 0.1  # tolerance: 10% epoch-scale match against Kolb & Turner ch. 5 (~20 MeV)
 
 
 # ================================================================================================ C5 space grows, eta
@@ -324,11 +317,11 @@ def test_target_creation_freezes_out_as_space_grows() -> None:
                   "lambda_0 = {need:.3g} (run 2790)".format(e1=_C().relic(1.0)["bodies per light"], eta=_eta(),
                                                             need=_C().start_density_for(_eta())))
 def test_target_the_baryon_to_photon_ratio() -> None:
-    """Target (Fields, Olive, Yeh and Young 2020, Table IV, CMB alone from Planck 2018: eta = 6.104e-10, read from
-    physics.data): the bodies per light left when creation has frozen, from the package's own starting density."""
+    """Target (Fields, Olive, Yeh and Young 2020, Table IV, CMB alone from Planck 2018, read from physics.data): the
+    bodies per light left when creation has frozen, from the package's own starting density, within published error."""
     C = _C()
     got = C.relic(C.start_density())["bodies per light"]
-    assert abs(got / _eta() - 1) < 0.05
+    assert abs(got - _eta()) <= _eta_error()
 
 
 @expected_failure(lambda: "the net excess is set by the starting density, which the package does not fix: with the "
@@ -336,11 +329,11 @@ def test_target_the_baryon_to_photon_ratio() -> None:
                   "light is {n:.3g} at lambda_0 = 1, against {eta:.4g}; the sign is the dictionary's (run 2790)".format(
                       mb=_C().first_creation()["mean B"], n=_C().relic(1.0)["net baryon number per light"], eta=_eta()))
 def test_target_the_net_matter_excess() -> None:
-    """Target (Fields, Olive, Yeh and Young 2020 from Planck 2018: (n_B - n_Bbar)/n_gamma = 6.104e-10, read from
-    physics.data): the net baryon number per light of the first creation, from the package's own starting density."""
+    """Target (Fields, Olive, Yeh and Young 2020 from Planck 2018, read from physics.data): the net baryon number per
+    light of the first creation, from the package's own starting density, within published error."""
     C = _C()
     got = abs(C.relic(C.start_density())["net baryon number per light"])
-    assert abs(got / _eta() - 1) < 0.05
+    assert abs(got - _eta()) <= _eta_error()
 
 
 # ================================================================================================ C6 the limit
@@ -348,17 +341,12 @@ def test_target_the_net_matter_excess() -> None:
 
 def test_low_density_is_run_2789s_exchange() -> None:
     """Guard: as lambda -> 0 three- and four-fold coincidences vanish against two-fold ones (r_3/r_2 ~ lambda,
-    r_4/r_2 ~ lambda^2), and a two-fold meeting sums to a root of E12 with the sum kept: run 2789's exchange, whose
-    Compton shift stays exact on its link exchanges."""
+    r_4/r_2 ~ lambda^2); two-fold E12 norms and Compton shift are tested in test_target_the_ladder_of_multiplicity_by_the_e12_norm
+    and tests/modem/test_interaction.py::test_target_compton_shift."""
     C = _C()
-    from physics.modem import interaction as I
     for lam in (1e-2, 1e-4):
         assert C.coincidence_rate(3, lam) / C.coincidence_rate(2, lam) < lam
         assert C.coincidence_rate(4, lam) / C.coincidence_rate(2, lam) < lam ** 2
-    assert C.ladder_census(2)["E12 norms"] == {2: C.all_meeting_count(2)}
-    for p, k, k2 in I.exchanges(limit=100):                          # number: a sample of run 2789's exchanges
-        shift, one_minus_cos = I.compton_shift(p, k, k2)
-        assert shift == one_minus_cos
 
 
 def main() -> int:

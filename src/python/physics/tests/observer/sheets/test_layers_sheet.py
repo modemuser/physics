@@ -25,8 +25,6 @@ from physics.modem.modulation import tick_laws
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws
 from physics.observer.particles import pdg_views
-from physics.observer import cosmos
-from physics.data import planck as SM
 from physics.tests.targets import expected_failure, run_module
 from physics.modem.projection.reading_point import reading_point
 
@@ -149,38 +147,22 @@ def test_shares_through_the_six_layers() -> None:
 
 
 def test_tick_laws_through_the_six_layers() -> None:
-    """The six tick laws across all open layer cells: alpha_em = 1/128 at the hinge and 1/120 at u = 0, alpha_G =
-    2^-127 at the hinge (facts; CODATA's values are the targets below), and 1920 with CODATA's alpha_G against Planck
-    2018's H0."""
-    # E_k and kappa on holon, holons, waves, projection, screen, lens
+    """The six tick laws across the layers sheet (storeys.lens_tick_laws, tick_laws.holon_scales, and hinge couplings:
+    alpha_em = 1/128 at the hinge and 1/120 at u = 0, alpha_G = 2^-127 at the hinge; CODATA's values are the targets
+    below; old-module agreements live in test_alphabet_observer.py and the Planck 2018 H0 check in test_cosmos.py)."""
+    # E_k and kappa on holon and lens
     es_holon = {Fraction(sum(reflect.sides(a)), DALETH) for a in ROOTS}
     assert es_holon == {
         Fraction(1, 5), Fraction(2, 5), Fraction(7, 15), Fraction(1, 2),
         Fraction(19, 30), Fraction(2, 3), Fraction(1),
     }
     assert tick_laws.holon_scales() == sorted(es_holon)                 # the package's, for the sheets
-    assert tick_laws.window_energy(BETH, 1.0) == 0.25
-    assert tick_laws.walk_scale(1.0)[0] == 1.0 / DALETH
-
-    # alpha_em, alpha_W, alpha_s, alpha_G across layers + CODATA comparison
-    G_cod, mp_cod, c_cod, hbar_cod = (
-        codata.value(q)[0] for q in ("Newtonian constant of gravitation", "proton mass",
-                                     "speed of light in vacuum", "reduced Planck constant")
-    )
-    alpha_G_codata = G_cod * mp_cod * mp_cod / (hbar_cod * c_cod)
-    H0_planck, H0_sig, _ = SM.table2("H0")
 
     # the package's couplings at the hinge (u = -1/4) and at u = 0: facts; against CODATA they are the targets below
     assert 1 / tick_laws.fine_structure(reading_point()) == 2 ** 7
     assert 1 / tick_laws.fine_structure(Fraction(0)) == BETH
     assert tick_laws.gravitational_coupling(reading_point()) == Fraction(1, 2 ** 127)
-
-    # N alpha_G^2 = 16 beth = 1920 = 8 * 240 vs Planck H0
     assert config.get("universe_combinations") == 16 * BETH == 8 * len(ROOTS)
-    n_u = tick_laws.universe_count(alpha_G_codata)
-    h0_from_1920 = cosmos.hubble(alpha_G_codata, G_cod, mp_cod, c_cod) / (1000.0 / SM.mpc())
-    assert abs(n_u * alpha_G_codata ** 2 - 16 * BETH) < 1e-9
-    assert abs((h0_from_1920 - H0_planck) / H0_sig) < 0.05
 
     # lens expressions of tick laws
     for yv in (0.0, math.atanh(0.25)):

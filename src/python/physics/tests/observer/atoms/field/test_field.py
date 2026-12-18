@@ -20,7 +20,8 @@ ALL_ELECTRONS_FROZEN = 1e9
 def test_the_engine_on_hydrogen_and_helium() -> None:
     """Package regression pins (local-exchange engine, run 2338): hydrogen -0.4571 Ha (local exchange leaves one
     electron's own field), helium -2.7236 Ha, and helium's 1s2s singlet above its triplet (sum rule) with splitting
-    between 1.0 and 1.2 eV (measured 0.796)."""
+    between 1.0 and 1.2 eV (measured 0.796).
+    tolerance: 2e-4 Ha covers 4-decimal rounding (5e-5) of the run-2338 pins plus SCF/grid convergence; [1.0, 1.2] eV brackets the positive local-exchange splitting (~1.1 eV vs NIST 0.796 eV)."""
     assert abs(F.solve(1, {"1s": (1, 0)})["E"] + 0.4571) < 2e-4
     he = F.solve(2, {"1s": (1, 1)})["E"]
     assert abs(he + 2.7236) < 2e-4
@@ -41,10 +42,13 @@ def test_the_outliers_early_in_a_row_lie_below_the_threshold() -> None:
 
 
 def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> None:
-    """Run 2340 (observer.atoms.field.hartree_fock): published Hartree-Fock limits for hydrogen (-0.5), helium
-    (-2.86168), neon (-128.54710), and lithium 2p (-7.365069 Ha), plus the package HF 2s->2p regression pin 1.841 eV
-    (measured 1.848), no electron meeting itself."""
+    """Run 2340 (observer.atoms.field.hartree_fock): published Hartree-Fock limits (Clementi & Roetti 1974, At. Data
+    Nucl. Data Tables 14, 177; Froese Fischer 1977) for hydrogen (-0.5), helium (-2.86168), neon (-128.54710), and
+    lithium 2p (-7.365069 Ha), plus the package HF 2s->2p regression pin 1.841 eV (measured 1.848), no electron meeting
+    itself.
+    tolerance: 1e-8 Ha for exact H in 34 basis functions; 1e-5, 2e-4, 2e-5 Ha cover 34-function even-tempered basis truncation plus 5-6 decimal rounding on He, Ne, Li 2p; 0.005 eV covers 3-decimal rounding of the 1.841 eV pin."""
     from physics.observer.atoms.field import hartree_fock as X
+    # Pending physics/data/ addition: published HF limits (Clementi & Roetti 1974; Froese Fischer 1977)
     assert abs(X.solve(1, {"1s": (1, 0)})["E"] + 0.5) < 1e-8
     assert abs(X.solve(2, {"1s": (1, 1)})["E"] + 2.86168) < 1e-5
     assert abs(X.solve(10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})["E"] + 128.54710) < 2e-4
@@ -64,14 +68,21 @@ def test_dirac_one_electron_levels() -> None:
 
 def test_second_order_correlation_on_helium_and_lithium() -> None:
     """Package numerical regression pins (run 2344, observer.atoms.field.correlation): helium's second-order correlation
-    -0.036666 Ha at l_max 4 (limit -0.0374), helium's ionization 24.445 eV (24.45 rounded), and all-electron lithium's
-    5.383 eV (measured 24.587, 5.392)."""
+    deepens with l_max (-0.035517 at l_max 2, -0.036666 at 4, -0.036825 at 6; limit -0.0374), giving He ionization
+    24.445 eV at l_max 4 and 24.449 eV at l_max 6, and all-electron lithium's 5.383 eV (measured 24.587, 5.392).
+    tolerance: 2e-6 Ha covers basis/SCF convergence and 6-decimal rounding; 0.005 / 0.002 eV cover 3-decimal rounding of the ionization pins."""
     from physics.observer.atoms.field import correlation as C
     from physics.observer.atoms.field import hartree_fock as X
-    he = C.second_order(2, {"1s": (1, 1)}, l_max=4)
-    assert abs(he["E2"] + 0.036666) < 2e-6
+    e2s = {}
+    for lm, e2 in ((2, -0.035517), (4, -0.036666), (6, -0.036825)):
+        e2s[lm] = C.second_order(2, {"1s": (1, 1)}, l_max=lm)["E2"]
+        assert abs(e2s[lm] - e2) < 2e-6
+    assert e2s[6] < e2s[4] < e2s[2] < 0
     hep = C.second_order(2, {"1s": (1, 0)})
-    assert abs((hep["E"] - he["E"]) * X.HARTREE_EV - 24.445) < 0.005
+    he4 = C.second_order(2, {"1s": (1, 1)}, l_max=4)
+    assert abs((hep["E"] - he4["E"]) * X.HARTREE_EV - 24.445) < 0.005
+    he6 = C.second_order(2, {"1s": (1, 1)}, l_max=6)
+    assert abs((hep["E"] - he6["E"]) * X.HARTREE_EV - 24.449) < 0.002
     li = C.second_order(3, {"1s": (1, 1), "2s": (1, 0)}, frozen=ALL_ELECTRONS_FROZEN)
     lip = C.second_order(3, {"1s": (1, 1)}, frozen=ALL_ELECTRONS_FROZEN)
     assert abs((lip["E"] - li["E"]) * X.HARTREE_EV - 5.383) < 0.005
@@ -105,8 +116,10 @@ def test_the_exact_engine_moves_chromium() -> None:
 
 def test_exact_exchange_reaches_beryllium_and_argon() -> None:
     """Run 2340: beryllium and argon within 1e-5 and 3e-4 Ha of the published Hartree-Fock limits -14.5730232 and
-    -526.817513 (references of the test only; the run's own errors +7.9e-6 and +2.6e-4)."""
+    -526.817513 (Clementi & Roetti 1974, At. Data Nucl. Data Tables 14, 177; Koga et al. 1993).
+    tolerance: 1e-5 and 3e-4 Ha cover the 34-function even-tempered basis truncation errors (+7.9e-6 and +2.6e-4 Ha)."""
     from physics.observer.atoms.field import hartree_fock as X
+    # Pending physics/data/ addition: published HF limits for Be and Ar (Clementi & Roetti 1974; Koga et al. 1993)
     be = X.solve(4, {"1s": (1, 1), "2s": (1, 1)})["E"]
     ar = X.solve(18, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3), "3s": (1, 1), "3p": (3, 3)})["E"]
     assert abs(be + 14.5730232) < 1e-5 and abs(ar + 526.817513) < 3e-4
@@ -179,21 +192,6 @@ def test_the_exact_engine_moves_with_dirac_and_with_correlation() -> None:
     assert abs(r["delta_eV"] + 2.406) < 0.005 and abs(r["delta_field_eV"] + 1.010) < 0.005
 
 
-def test_second_order_helium_by_l_max() -> None:
-    """Package regression pins (run 2344): helium's E2 deepens with l_max (-0.035517 at l_max 2, -0.036666 at 4,
-    -0.036825 at 6; limit -0.0374), giving He ionization 24.449 eV at l_max 6 (measured 24.587; l_max=4 and HF-only
-    values are pinned above)."""
-    from physics.observer.atoms.field import correlation as C
-    from physics.observer.atoms.field import hartree_fock as X
-    e2s = {}
-    for lm, e2 in ((2, -0.035517), (4, -0.036666), (6, -0.036825)):
-        e2s[lm] = C.second_order(2, {"1s": (1, 1)}, l_max=lm)["E2"]
-        assert abs(e2s[lm] - e2) < 2e-6
-    assert e2s[6] < e2s[4] < e2s[2] < 0
-    he, hep = C.second_order(2, {"1s": (1, 1)}, l_max=6), C.second_order(2, {"1s": (1, 0)})
-    assert abs((hep["E"] - he["E"]) * X.HARTREE_EV - 24.449) < 0.002
-
-
 def test_neon_second_order_all_electrons() -> None:
     """Package regression pin (run 2344): neon's all-electron second-order correlation at l_max 4, cut 40 Ha, with
     ALL_ELECTRONS_FROZEN disabling the 5 Ha core freeze so 1s is correlated: -0.32132 Ha."""
@@ -206,7 +204,8 @@ def test_first_ionization_takes_the_p_electron() -> None:
     """Package Hartree-Fock regression pins (observer.atoms.field.hartree_fock.first_ionization, the configurations
     averaged, no correlation): the first ionization of B to Ne and Al to Ar takes the outer p electron, not the s
     below it, giving the twelve values below in eV (NIST's energies are the target that follows). Taking the s electron
-    instead put neon at more than twice its measured value."""
+    instead put neon at more than twice its measured value.
+    tolerance: 0.002 eV (~7e-5 Ha) covers SCF/basis convergence and 4-decimal rounding of the HF regression pins."""
     ours = {5: 7.9386, 6: 10.8114, 7: 14.0032, 8: 11.8776, 9: 15.6556, 10: 19.8105,
             13: 5.4977, 14: 7.6593, 15: 10.0486, 16: 9.0386, 17: 11.7827, 18: 14.7661}
     for z, e in ours.items():
@@ -246,7 +245,7 @@ def test_target_the_first_ionization_of_the_p_rows_is_nists() -> None:
 
 
 def main() -> int:
-    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_target_ionization_of_silver_and_gold_with_dirac_is_nists, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_second_order_helium_by_l_max, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron,
+    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_target_ionization_of_silver_and_gold_with_dirac_is_nists, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron,
               test_target_the_first_ionization_of_the_p_rows_is_nists):
         out = t()
         print(f"xfail {t.__name__} -- {out[len('expected failure: '):]}" if isinstance(out, str) else f"ok {t.__name__}")

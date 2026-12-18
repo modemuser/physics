@@ -2,13 +2,13 @@
 (run 2787; physics.observer.particles.neutron_proton_step). LEVEL 1.
 
 The TARGETS, each with its source (physics.data.codata, physics.data.pdg, physics.data.published):
-  1. m_n - m_p = 1.29333251(38) MeV (CODATA 2022), within one per cent;
+  1. m_n - m_p = 1.29333251(38) MeV (CODATA 2022), within two CODATA errors;
   2. its split (Borsanyi et al., BMW, Science 347 (2015) 1452, Table 1): the QCD part (m_d - m_u) +2.52(29) MeV and
      the QED part -1.00(16) MeV, each within two errors; their ratio, with the measured step, -2.49(37);
   3. the QED part by the Cottingham formula, -0.58(16) MeV (Gasser, Leutwyler, Rusetsky, EPJC 80 (2020) 1121);
   4. m_d - m_u = 2.54(10) MeV, MS-bar at 2 GeV (PDG: m_u = 2.16(7), m_d = 4.70(7)), 4.97(19) electron masses: from a
      reading of the ring of five, or from the machine's step run from a package scale to 2 GeV;
-  5. the free neutron decays: m_n - m_p > m_e, Q_beta = m_n - m_p - m_e = 0.78233 MeV (CODATA), within one per cent.
+  5. the free neutron decays: m_n - m_p > m_e, Q_beta = m_n - m_p - m_e = 0.78233 MeV (CODATA), within two CODATA errors.
 Laws (green): the mass table by ring mode, and the down-up step one electron at k = 0 and none at the other modes.
 The cascade into the freeze-out (n/p, Y_p) is tests/observer/nuclei/test_bbn_targets.py.
 
@@ -26,11 +26,6 @@ from physics.observer.particles import neutron_proton_step as N
 from physics.tests.targets import expected_failure, run_module
 
 SIGMAS = 2
-ONE_PER_CENT = 1 / 100
-
-
-def _measured_step() -> float:
-    return codata.value("neutron-proton mass difference energy equivalent in MeV")[0]
 
 
 def _pdg_down_up() -> tuple[float, float]:
@@ -83,8 +78,10 @@ def test_the_two_pieces_stand_in_bmws_ratio() -> None:
 @expected_failure("the package's step is m_e - alpha hbar c/(3 sqrt2 u) = 0.511 - 0.241 = 0.270 MeV against 1.293: "
                   "both pieces are about four to five times too small")
 def test_the_neutron_proton_step_is_codatas() -> None:
-    """Target: m_n - m_p = 1.29333251(38) MeV (CODATA 2022) from the package, within one per cent."""
-    assert abs(N.step() / _measured_step() - 1) < ONE_PER_CENT, N.step()
+    """Target: m_n - m_p = 1.29333251(38) MeV (CODATA 2022) from the package, within two CODATA errors.
+    tolerance: 2 sigma CODATA 2022 standard uncertainty (3.8e-7 MeV)."""
+    meas, err, _ = codata.value("neutron-proton mass difference energy equivalent in MeV")
+    assert abs(N.step() - meas) <= SIGMAS * err, N.step()
 
 
 @expected_failure("the quark piece is one electron mass, 0.511 MeV, against BMW's 2.52(29): 6.8 errors short")
@@ -130,11 +127,14 @@ def test_the_machines_step_run_to_two_gev_is_the_pdgs() -> None:
 @expected_failure("the package's step, 0.270 MeV, is below m_e = 0.511: Q_beta = -0.241 MeV, the free neutron is stable")
 def test_the_free_neutron_decays_with_codatas_q_value() -> None:
     """Target: the free neutron decays, m_n - m_p > m_e, with Q_beta = m_n - m_p - m_e = 0.78233 MeV (CODATA 2022),
-    within one per cent."""
-    q_measured = _measured_step() - codata.value("electron mass energy equivalent in MeV")[0]
+    within two CODATA errors.
+    tolerance: 2 sigma propagated from CODATA 2022 uncertainties on m_n - m_p and m_e."""
+    step, s_step, _ = codata.value("neutron-proton mass difference energy equivalent in MeV")
+    me, s_me, _ = codata.value("electron mass energy equivalent in MeV")
+    q_measured, q_err = step - me, math.hypot(s_step, s_me)
     q = N.beta_q(N.step())
     assert q > 0, q
-    assert abs(q / q_measured - 1) < ONE_PER_CENT, (q, q_measured)
+    assert abs(q - q_measured) <= SIGMAS * q_err, (q, q_measured)
 
 
 def main() -> int:

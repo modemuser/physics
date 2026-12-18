@@ -59,8 +59,8 @@ CHART_READERS: dict[str, str] = {
     "physics.tests.test_objects": "a nucleus is one object for every view, the chart's binding one of them",
     "physics.tests.observer.test_dictionary": "the readings catalogue (config.readings) lists every measured real of "
                                               "the ledger, the chart's count and pair among them (not chart_layer)",
-    "physics.tests.observer.test_labels": "checks the readings catalogue (config.readings) against the measured reals, "
-                                          "the chart's count and pair among them (not chart_layer)",
+    "physics.tests.observer.test_labels": "in run 2795's snapshot: checked the readings catalogue (config.readings) "
+                                          "against the measured reals before consolidation into test_one_dictionary",
     "physics.tests.observer.test_one_dictionary": "checks the readings catalogue (config.readings) left the dictionary "
                                                   "for the ledger: the chart's count and pair (not chart_layer)",
     "physics.tests.observer.test_counts_observer": "imports observer.nuclei.chart_shake to check that its DAY reads "

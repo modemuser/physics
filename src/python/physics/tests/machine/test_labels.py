@@ -33,7 +33,7 @@ MACHINE = PKG / "machine"
 
 # what each label file may define (top-level names), and nothing else
 LABELS: dict[str, set[str]] = {
-    "tick": {"STANDARD_ORDER", "LITERAL_ORDER", "applied", "tick_matrix", "tick_order", "DAY"},
+    "tick": {"STANDARD_ORDER", "LITERAL_ORDER", "order_in_use", "applied", "tick_matrix", "tick_order", "DAY"},
     "chronon": {"step"},
     "holon": {"State", "start", "step"},
 }
@@ -78,7 +78,7 @@ def test_the_machine_is_the_three_labels() -> None:
 
 
 def test_each_label_file_defines_only_its_label() -> None:
-    """tick: w (applied, tick_matrix, the orders) and DAY; chronon: alpha -> w alpha; holon: start, step, State."""
+    """tick: w (applied, tick_matrix, the orders, the order in use) and DAY; chronon: alpha -> w alpha; holon: start, step, State."""
     extra = {name: sorted(_defined(_tree(name)) - allowed - {f"_{x}" for x in ("W",)}) for name, allowed in LABELS.items()}
     assert not any(extra.values()), extra
 

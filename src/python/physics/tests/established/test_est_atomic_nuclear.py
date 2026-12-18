@@ -46,6 +46,7 @@ def test_target_H_199_hydrogen_hyperfine_21cm() -> None:
         / (alphabet.turn() * hbar)
     )
     pred_hz = hyperfine.hydrogen_1s_splitting_hz()
+    # tolerance: 1e-2 covers omitted O(alpha) electron anomalous moment (a_e ~ 1.16e-3), QED, and proton finite-size shifts vs Essen 1971 (not yet in physics.data)
     assert abs(pred_hz / fermi_hz - 1.0) < 1e-2
 
 
@@ -64,9 +65,11 @@ def test_target_H_200_anomalous_zeeman_and_stark() -> None:
         (1, 1.0, 2.0),
     ):
         want_g = 1.0 + (j * (j + 1.0) + s * (s + 1.0) - l * (l + 1.0)) / (2.0 * j * (j + 1.0))
+        # tolerance: 1e-9 allows numerical eigensolver / float64 rounding on Lande g_J
         assert abs(external_fields.lande_g(l=l, s=s, j=j) - want_g) < 1e-9, (l, s, j)
     for n, n1, n2 in ((2, 1, 0), (2, 0, 1), (2, 0, 0), (3, 2, 0), (3, 1, 0), (3, 1, 1), (4, 3, 0)):
         want_s = 1.5 * n * (n1 - n2)
+        # tolerance: 1e-6 allows finite-field numerical extraction / eigensolver rounding on linear Stark coefficient
         assert abs(external_fields.linear_stark_coeff(n=n, n1=n1, n2=n2) - want_s) < 1e-6, (n, n1, n2)
 
 
@@ -93,6 +96,7 @@ def test_target_H_202_gamow_alpha_decay() -> None:
         lam1 = alpha_decay.decay_rate_s(z_daughter=z_d, q_mev=q1)
         lam2 = alpha_decay.decay_rate_s(z_daughter=z_d, q_mev=q2)
         pred_slope = -math.log(lam2 / lam1) / (z_d / math.sqrt(q2) - z_d / math.sqrt(q1))
+        # tolerance: 0.05 (5%) covers finite nuclear-radius and WKB pre-exponential Q-dependence corrections to the point-nucleus Gamow slope
         assert abs(pred_slope / gamow_slope - 1.0) < 0.05, (z_d, pred_slope, gamow_slope)
 
 
@@ -105,8 +109,10 @@ def test_target_H_203_nuclear_saturation_radius() -> None:
     for a in (16, 40, 64, 120, 208):
         r_rms = saturation.rms_radius_fm(a=a)
         r0_rms = r_rms / (a ** (1.0 / 3.0))
+        # tolerance: 0.85 < r0_rms < 1.05 fm covers empirical Hofstadter charge-radius saturation (uniform-sphere rms sqrt(3/5)*1.2 ~ 0.93 fm) plus surface-skin variation
         assert 0.85 < r0_rms < 1.05, (a, r0_rms)
         densities.append(a / ((4.0 / 3.0) * alphabet.half_turn() * (r_rms ** 3)))
+    # tolerance: 0.15 (15%) covers surface-thickness and Coulomb-expansion variation in interior density across A=16..208
     assert max(densities) / min(densities) - 1.0 < 0.15, densities
 
 

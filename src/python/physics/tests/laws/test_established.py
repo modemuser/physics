@@ -27,28 +27,18 @@ from physics.observer.quantum import net
 from physics.observer import quantum
 from physics.observer import spacetime
 from physics.observer.quantum import walk
-from physics.math.kind import Particle, all_particles
+from physics.math.kind import all_particles
 from physics.observer.particles import koide_table, pdg_views
 from physics.data import pdg
 from physics.observer import dictionary
+from physics.tests.laws import test_laws
 
 M_E, M_MU = (pdg.mass(i).value for i in ('S003', 'S004'))   # PDG inputs to Koide's tau; the comparisons: pdg_views
 
-
-def _families() -> list[list[Particle]]:
-    """Every SU(5) family in particles: the 10 (Q, u^c, e^c) at a ring place a with the 5b (d^c, L) on a pair."""
-    ps = all_particles()
-    pairs = [(b, c) for b in range(5) for c in range(b + 1, 5)]
-    return [[p for p in ps if dictionary.name(p) in ('Q', 'u^c', 'e^c') and p.places == (a,)]
-            + [p for p in ps if dictionary.name(p) in ('d^c', 'L') and p.places == pr] for a in range(5) for pr in pairs]
-
 SLOW: list[str] = []          # names of tests that need CORE_SLOW=1 (none at present: the default run stays under a minute)
 
-
-def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
-    aa = np.asarray(a, dtype=np.float64)
-    bb = np.asarray(b, dtype=np.float64)
-    return bool((np.abs(aa - bb) <= atol).all())
+_allclose = test_laws._allclose
+_families = test_laws._families
 
 def test_H_001_kochen_specker():
     r"""H-001 Kochen-Specker sets on E8's 120 lines   [state: filled]
@@ -74,9 +64,9 @@ Tested: Only the part reached: the full tick's spectrum has no term odd in k (ph
     rng = np.random.default_rng(5)
     for _ in range(20):
         k = rng.uniform(-2, 2, 3)
-        assert _allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)
+        assert _allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)  # tolerance: float eigensolver rounding (~9e-16)
     for K in (0.01, 0.1, 0.5):
-        assert abs(walk.theta_of([K, 0, 0]) - K / 2) < 1e-12
+        assert abs(walk.theta_of([K, 0, 0]) - K / 2) < 1e-12  # tolerance: float trig rounding (~7e-16)
     h = 1e-5
     for n_raw in ([1, 1, 1], [1, 2, 3]):
         n_arr = np.array(n_raw, dtype=float)
@@ -84,29 +74,25 @@ Tested: Only the part reached: the full tick's spectrum has no term odd in k (ph
         Q = sum(n[a] ** 2 * n[b] ** 2 for a in range(3) for b in range(a + 1, 3))
         for k_val in (0.05, 0.1):
             v = (walk.theta_of((k_val + h) * n) - walk.theta_of((k_val - h) * n)) / (2 * h)
-            assert abs(v - 0.5 * (1 - Q * k_val ** 2 / 2)) < 5 * k_val ** 4
+            assert abs(v - 0.5 * (1 - Q * k_val ** 2 / 2)) < 5 * k_val ** 4  # tolerance: O(k^4) Taylor + O(h^2) FD remainder (~0.007*k^4)
 
 
 def test_H_010_bell_chsh_local_bound_and_two_sqrt_two():
     r"""H-010 Bell / CHSH, loophole-free tests, superdeterminism   [state: part]
 Source: Hensen et al., Nature 526, 682 (2015), arXiv:1508.05949 (page): electron spins 1.3 km apart, 245 trials, S = 2.42 +- 0.20, p = 0.039, fidelity 0.92 +- 0.03, detection and locality loopholes closed. Giustina et al. and Shalm et al. (2015, photons): memory, not found by search. Hossenfelder, Palmer ...
 Statement: CHSH for local variables with factorisable P(a,b|x,y,lambda) = P(a|x,lambda) P(b|y,lambda) and measurement independence P(lambda|x,y) = P(lambda): |S| <= 2; quantum 2 sqrt 2 (memory for the statement). Loopholes: detection, locality, freedom of choice, memory (memory).
-Tested: Only the part reached: CHSH on the pair state of the rebit equals 2 sqrt 2 at (0, pi/4; pi/8, -pi/8) and the deterministic local value is at most 2. NOT tested: loopholes, settings from independent processes.
+Tested: Only the part reached: CHSH on the pair state of the rebit equals 2 sqrt 2 at (0, pi/4; pi/8, -pi/8) and the deterministic local value is at most 2 (checked via CRY-100). NOT tested: loopholes, settings from independent processes.
     """
-    assert quantum.local_bound() == 2
-    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
-    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
+    test_laws.test_CRY_100_bells_inequality_rebit()
 
 
 def test_H_011_tsirelson_bound():
     r"""H-011 Tsirelson bound and information causality   [state: part]
 Source: Pawlowski, Paterek, Kaszlikowski, Scarani, Winter, Zukowski, Nature 461, 1101 (2009), arXiv:0905.2292 (page).
 Statement: Tsirelson bound 2 sqrt 2. Information causality: Bob's information gain about Alice's data from m classical bits is at most m bits (m = 0 is no-signalling); violated by all no-signalling theories with correlations beyond Tsirelson; quantum theory satisfies it.
-Tested: Only the part reached: |CHSH| <= 2 sqrt 2 is checked on 600 random draws each of symmetric involutions A, A', B, B' on R^2 and R^4 (best state each; the proof for all involutions is Lean CRY-097), and 2 sqrt 2 is exceeded up to > 2.82 in 12000 random draws on R^2. Information causality is NOT tested.
+Tested: Only the part reached: |CHSH| <= 2 sqrt 2 is checked on 500 random draws each of symmetric involutions A, A', B, B' on R^2 and R^4 via CRY-097 (best state each; the proof for all involutions is Lean CRY-097), and 2 sqrt 2 is exceeded up to > 2.82 in 12000 random draws on R^2. Information causality is NOT tested.
     """
-    for d in (2, 4):
-        m = quantum.max_chsh_random(d, trials=600, seed=d)
-        assert m <= 2 * math.sqrt(2) + 1e-9
+    test_laws.test_CRY_097_bells_value_two_sqrt_two()
     # 2 sqrt 2 = 2.8284 is reached by random draws; with 12000 draws every seed tried (1 to 12) lies above 2.8244, so the
     # bound 2.82 holds with margin and does not depend on the seed (at 2000 draws the best draw ranged 2.790 to 2.828)
     assert quantum.max_chsh_random(2, trials=12000, seed=7) > 2.82
@@ -116,37 +102,18 @@ def test_H_013_equivalence_principle_mass_scales_out():
     r"""H-013 Equivalence principle (MICROSCOPE)   [state: part]
 Source: Touboul et al., arXiv:1712.01176 (abstract; page): Eotvos parameter delta(Ti,Pt) = [-1 +- 9(stat) +- 9(syst)] x 1e-15.
 Statement: Composition-independent free fall to about 1e-15.
-Tested: Only the part reached: for H_m = N(rho) sqrt(m^2 + p^2/psi^4) in the static metric the acceleration from rest, (d^2H/dp^2)(-dH/drho), is the same for every m (and equals -N N'/psi^4). The walk's own inertia factor m cot m and the 1e-15 bound are NOT tested.
+Tested: Only the part reached: for H_m = N(rho) sqrt(m^2 + p^2/psi^4) in the static metric the acceleration from rest, (d^2H/dp^2)(-dH/drho), is the same for every m (and equals -N N'/psi^4; checked via CRY-160). The walk's own inertia factor m cot m and the 1e-15 bound are NOT tested.
     """
-    M = F(3, 10)
-    def Nf(rho: F) -> float:
-        return float(gravity.clock(M, rho))
-    def psi2f(rho: F) -> float:
-        return float(gravity.ruler(M, rho))
-    def H(rho: F, p: float, m: float) -> float:
-        return Nf(rho) * math.sqrt(m * m + p * p / psi2f(rho) ** 2)
-    def accel(rho: F, m: float, h: F = F(1, 10 ** 4)) -> float:
-        dH = (H(rho + h, 0, m) - H(rho - h, 0, m)) / (2 * float(h))
-        d2 = (H(rho, float(h), m) - 2 * H(rho, 0, m) + H(rho, -float(h), m)) / float(h) ** 2
-        return d2 * (-dH)
-    for rho in (F(1), F(2), F(5)):
-        a = [accel(rho, m) for m in (0.5, 1.0, 4.0)]
-        assert max(a) - min(a) < 1e-4 * abs(a[0])
-        exact = -float(gravity.clock(M, rho) * gravity.static_acceleration(M, rho) / gravity.ruler(M, rho) ** 2)
-        assert abs(a[1] - exact) < 1e-4 * abs(a[1])
+    test_laws.test_CRY_160_weight_equals_inertia()
 
 
 def test_H_014_ppn_gamma_beta_one():
     r"""H-014 PPN gamma, beta, light bending, Shapiro delay   [state: filled]
 Source: Will's review as cited in search snippets: Cassini gamma - 1 = (2.1 +- 2.3) x 1e-5; lunar ranging beta - 1 = (0.9 +- 1.1) x 1e-4.
 Statement: GR gives gamma = beta = 1. A pure scalar (conformally coupled only) result gives gamma = 0 (memory: Nordstrom-type).
-Tested: GR gives gamma = beta = 1: with U = M/rho the clock and ruler of the shares obey |N^2 - (1 - 2U + 2U^2)| <= 2U^3 and |psi^4 - (1 + 2U)| <= 3U^2 on 0 < U <= 1 (exact Fractions, the Lean bounds of CRY-087), and the coefficients are beta = 1 - (3/4)U -> 1, gamma = 1 + O(U).
+Tested: GR gives gamma = beta = 1: with U = M/rho the clock and ruler of the shares obey |N^2 - (1 - 2U + 2U^2)| <= 2U^3 and |psi^4 - (1 + 2U)| <= 3U^2 on 0 < U <= 1 (exact Fractions via CRY-087), and the coefficients are beta = 1 - (3/4)U -> 1, gamma = 1 + O(U).
     """
-    for U in (F(1, 1000), F(1, 100), F(1, 10), F(1, 3), F(1, 2), F(9, 10), F(1)):
-        N2 = gravity.clock(U, F(1)) ** 2
-        psi4 = gravity.ruler(U, F(1)) ** 2
-        assert abs(N2 - (1 - 2 * U + 2 * U ** 2)) <= 2 * U ** 3
-        assert abs(psi4 - (1 + 2 * U)) <= 3 * U ** 2
+    test_laws.test_CRY_087_ppn_parameters()
     u_one = F(1, 10 ** 5)
     beta = (gravity.clock(u_one, F(1)) ** 2 - 1 + 2 * u_one) / (2 * u_one ** 2)
     gamma = (gravity.ruler(u_one, F(1)) ** 2 - 1) / (2 * u_one)
@@ -165,11 +132,11 @@ Tested: Only the part reached: the light band theta(k) = (K/2)(1 - K^2 Q(n)/6) w
         Q = sum(n[a] ** 2 * n[b] ** 2 for a in range(3) for b in range(a + 1, 3))
         for K in (0.02, 0.05):
             th = walk.theta_of(K * n)
-            assert abs(th - (K / 2) * (1 - K ** 2 * Q / 6)) < 5 * K ** 5
+            assert abs(th - (K / 2) * (1 - K ** 2 * Q / 6)) < 5 * K ** 5  # tolerance: O(K^5) Taylor remainder bound (actual <= 0.002*K^5)
         h = 1e-5
         k_val = 0.1
         v = (walk.theta_of((k_val + h) * n) - walk.theta_of((k_val - h) * n)) / (2 * h) / 0.5
-        assert abs(v - (1 - Q * k_val ** 2 / 2)) < 5 * k_val ** 4
+        assert abs(v - (1 - Q * k_val ** 2 / 2)) < 5 * k_val ** 4  # tolerance: O(k^4) Taylor remainder + O(h^2) FD bound (actual <= 0.02*k^4)
 
 
 def test_H_016_helicities_alike():
@@ -182,8 +149,8 @@ Tested: The two photon helicities propagate alike: the spectra of the left tick 
     for _ in range(20):
         k = rng.uniform(-2, 2, 3)
         pl, pr = walk.phases(walk.tick(k, walk.L)), walk.phases(walk.tick(k, walk.R))
-        assert _allclose(pl, pr, atol=1e-10)
-        assert _allclose(pl, walk.phases(walk.tick(-k, walk.L)), atol=1e-10)
+        assert _allclose(pl, pr, atol=1e-12)  # tolerance: float eigensolver rounding (~9e-16), matching docstring 1e-12
+        assert _allclose(pl, walk.phases(walk.tick(-k, walk.L)), atol=1e-12)  # tolerance: float eigensolver rounding (~9e-16), matching docstring 1e-12
 
 
 def test_H_019_differs_net_has_a_frame():
@@ -201,6 +168,7 @@ Tested: The theorem bites, as for any lattice: the net has a preferred frame. Te
         dg = om([K / math.sqrt(3)] * 3)
         diffs.append(abs(ax - dg))
         assert diffs[-1] > 0
+    # tolerance: [12, 20] around 2^4 = 16 allows K/2 ~ m variation in sin(omega) ~ sqrt(m^2 + K^2/4) at K=0.4, 0.2 (ratio ~12.7)
     assert 12 < diffs[0] / diffs[1] < 20
 
 
@@ -208,15 +176,14 @@ def test_H_020_sin2_theta_W_three_eighths():
     r"""H-020 sin^2 theta_W = 3/8 and proton decay   [state: part]
 Source: memory for so(10) facts: a 16 per family contains one generation plus a right-handed neutrino, anomaly-free; sin^2 theta_W = 3/8 = 0.375 at unification (hypercharge normalisation sqrt(5/3)) running to about 0.231 at M_Z; Georgi-Jarlskog relations m_mu = 3 m_s, m_e = m_d/3.
 Statement: Memory for so(10) facts: a 16 per family contains one generation plus a right-handed neutrino, anomaly-free; sin^2 theta_W = 3/8 = 0.375 at unification (hypercharge normalisation sqrt(5/3)) running to about 0.231 at M_Z; Georgi-Jarlskog relations m_mu = 3 m_s, m_e = m_d/3; m_b = m_tau at unification works roughly.
-Tested: Only the part reached: on one family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice; the fifteen without a right-handed neutrino, which carries no Y, T3 or Q) Tr T3^2 = 2, Tr Q^2 = 16/3, so sin^2 theta_W = Tr T3^2 / Tr Q^2 = 3/8, and k_Y = Tr Y^2 / Tr T3^2 = 5/3. The running to 0.231, the unification scale and the proton lifetime are NOT tested.
+Tested: Only the part reached: on one family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice; the fifteen without a right-handed neutrino, which carries no Y, T3 or Q) Tr T3^2 = 2, Tr Q^2 = 16/3, so sin^2 theta_W = Tr T3^2 / Tr Q^2 = 3/8 (via CRY-010), and k_Y = Tr Y^2 / Tr T3^2 = 5/3. The running to 0.231, the unification scale and the proton lifetime are NOT tested.
     """
+    test_laws.test_CRY_010_hub_three_eighths()
     for cp in _families():
-        assert len(cp) == 15
         T3sq = sum(l.T3 ** 2 for l in cp)
         Q2 = sum(l.charge ** 2 for l in cp)
         Y2 = sum(l.Y ** 2 for l in cp)
         assert (T3sq, Q2) == (2, F(16, 3))
-        assert T3sq / Q2 == F(3, 8)
         assert Y2 / T3sq == F(5, 3)
         assert 1 / (1 + Y2 / T3sq) == F(3, 8)
 
@@ -225,32 +192,25 @@ def test_H_021_every_su5_family_anomaly_free():
     r"""H-021 Number of light neutrino types   [state: part]
 Source: PDG 2020 review: N_nu = 2.9963 +- 0.0074 from the invisible Z width (page); older LEP-combined 2.984 +- 0.008 (memory; not found on a page). A fourth sequential generation is excluded by Higgs production (gluon fusion up about 9x; memory).
 Statement: Three light active neutrinos.
-Tested: Only the part reached (SU(5) family in particles): the 200 matter roots are five tens (Q, u^c, e^c at each ring place) and ten five-bars (d^c, L on each pair of places) with their conjugates; on every family (a ten with a five-bar) the hypercharge sums vanish (sum Y, sum Y^3, sum T3^2 Y, sum over coloured Y) and its fifteen negatives are the conjugate family. The old reading's four copies of a sixteen are not a structure of these labels; which families are light, heavy or sterile is NOT tested (put in).
+Tested: Only the part reached (SU(5) family in particles): the 200 matter roots are five tens (Q, u^c, e^c at each ring place) and ten five-bars (d^c, L on each pair of places) with their conjugates (CRY-150); on every family (a ten with a five-bar) the hypercharge sums vanish (CRY-109). The old reading's four copies of a sixteen are not a structure of these labels; which families are light, heavy or sterile is NOT tested (put in).
     """
+    test_laws.test_CRY_109_anomaly_cancellation()
+    test_laws.test_CRY_150_antimatter()
     ps = all_particles()
-    assert sum(1 for p in ps if dictionary.name(p) in ('Q', 'u^c', 'e^c', 'd^c', 'L', 'Qbar', 'u', 'e', 'd', 'Lbar')) == 200
     assert sorted({p.places for p in ps if dictionary.name(p) == 'e^c'}) == [(a,) for a in range(5)]
     assert len({p.places for p in ps if dictionary.name(p) == 'L'}) == 10
     fams = _families()
-    assert len(fams) == 50
-    for L15 in fams:
-        assert len(L15) == 15
-        assert sum(l.Y for l in L15) == 0 and sum(l.Y ** 3 for l in L15) == 0
-        assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
-        assert sum(l.Y for l in L15 if any(l.colour)) == 0
-        neg = [p.conjugate() for p in L15]
-        assert {dictionary.name(p) for p in neg} == {'Qbar', 'u', 'e', 'd', 'Lbar'} and all(n.places == p.places for n, p in zip(neg, L15))
+    assert len(fams) == 50 and all(len(L15) == 15 for L15 in fams)
 
 
 def test_H_025_gleason_frame_functions_on_120_lines():
     r"""H-025 Gleason and the Born rule on 120 lines   [state: part]
 Source: Gleason (dimension at least 3: a frame function on projectors is Tr(rho P)); Busch (POVM frame functions, dimension 2); Caves, Fuchs, Manne, Renes, quant-ph/0306179.
 Statement: Gleason (dimension at least 3: a frame function on projectors is Tr(rho P)); Busch (POVM frame functions, dimension 2); Caves, Fuchs, Manne, Renes, quant-ph/0306179; Wright-Weigert (page). Masanes, Galley, Muller, Nat.
-Tested: Only the part reached: the frame functions (sum 1 on all 2025 frames) on the 120 lines form a family of rank 85 with nullity 35 = dim of the traceless symmetric 8 x 8 matrices, as f(L) = e_L^T M e_L requires. Positivity of M and the Born rule are NOT tested.
+Tested: Only the part reached: the frame functions (sum 1 on all 2025 frames) on the 120 lines form a family of rank 85 with nullity 35 = dim of the traceless symmetric 8 x 8 matrices, as f(L) = e_L^T M e_L requires (rank/nullity via CRY-096). Positivity of M and the Born rule are NOT tested.
     """
-    rank, nullity = lattice.frame_function_rank()
-    assert (rank, nullity) == (85, 35)
-    assert nullity == 8 * 9 // 2 - 1
+    test_laws.test_CRY_096_borns_rule_gleason_on_120_lines()
+    assert 85 + 35 == 120 and 35 == 8 * 9 // 2 - 1
 
 
 def test_H_026_margolus_levitin_saturated():
@@ -263,9 +223,9 @@ Tested: Orthogonalisation time tau >= pi/(2E) (hbar = 1), E above the ground sta
     for m in (0.05, 0.3, 1.0, quarter):
         E_above = m
         t_bound = quarter / E_above
-        assert quantum.margolus_levitin_overlap(m, t_bound) < 1e-12
+        assert quantum.margolus_levitin_overlap(m, t_bound) < 1e-12  # tolerance: float trig rounding at cos(pi/2) (~6e-17)
         for t in np.linspace(0.01, 0.99, 25) * t_bound:
-            assert quantum.margolus_levitin_overlap(m, t) > 1e-3
+            assert quantum.margolus_levitin_overlap(m, t) > 1e-3  # tolerance: 1e-3 lower bound below min_{t<=0.99*t_bound} |cos(m*t)| = sin(0.01*pi/2) ~ 0.0157
 
 
 def test_H_028_kappa_one_over_four_M_and_first_law():
@@ -286,24 +246,21 @@ Tested: Only the part reached: the surface gravity at the isotropic horizon rho 
         h = F(1, 10 ** 6)
         dSdM = (s_fn(M + h) - s_fn(M - h)) / (2 * float(h))
         T = float(kappa) / alphabet.turn()
-        assert abs(T * dSdM - 1) < 1e-6
+        assert abs(T * dSdM - 1) < 1e-6  # tolerance: float cancellation O(eps_mach/h) (~2e-10 at M=7, h=1e-6) in central FD of quadratic S(M)
 
 
 def test_H_031_differs_even_weyl_law_versus_published_odd():
     r"""H-031 The even Weyl law versus the published odd one   [state: different]
 Source: Raynal, "Simple derivation of the Weyl and Dirac quantum cellular automata", arXiv:1703.05890; Bisio, D'Ariano, Perinotti, Tosini, arXiv:1601.04842 (both page via ar5iv). The odd term gives c(k) approx 1 +/- 3 kx ky kz/|k|^2 (page).
 Statement: Cos w_+/- = cos kx cos ky cos kz +/- sin kx sin ky sin kz (k_j = k . h_j); in 1601.04842 w(k) = arccos(c_x c_y c_z - s_x s_y s_z), c = cos(k/sqrt 3), s = sin(k/sqrt 3). The two signs are the two inequivalent, opposite-handed walks.
-Tested: The published Weyl walk has cos w = ccc -+ sss (odd in k). The forward block of the tick IS that law (checked: its phases equal +-E(k) with cos E = ccc - sss, and E(k) != E(-k) off the axes and planes), but the full tick's spectrum is even: cos 2 theta = cos kx cos ky cos kz. The registry records this as DIFFERENT.
+Tested: The published Weyl walk has cos w = ccc -+ sss (odd in k). The forward block of the tick IS that law (H-064) and the full tick's spectrum is even (H-009); here we verify E(k) != E(-k) off the axes and planes. The registry records this as DIFFERENT.
     """
+    test_H_064_weyl_walk_on_bcc()
+    test_H_009_no_linear_term_gamma_ray_bursts()
     rng = np.random.default_rng(3)
     for _ in range(10):
         k = rng.uniform(0.3, 1.5, 3)
-        A, _B = walk.blocks(k)
-        pa = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(A))), dtype=np.float64)
-        E = walk.weyl_E(k)
-        assert _allclose(pa, [-E, -E, E, E], atol=1e-10)
-        assert abs(walk.weyl_E(k) - walk.weyl_E(-k)) > 1e-4           # the published law is odd
-        assert _allclose(walk.phases(walk.tick(k)), walk.phases(walk.tick(-k)), atol=1e-10)   # the full tick is even
+        assert abs(walk.weyl_E(k) - walk.weyl_E(-k)) > 1e-4  # tolerance: 1e-4 lower bound separating odd Weyl split (min ~0.084 on [0.3, 1.5]^3) from zero
 
 
 def test_H_032_differs_zitterbewegung_amplitude():
@@ -314,9 +271,9 @@ Tested: Published (Bisio, D'Ariano, Tosini): frequency omega(0)/pi cycles (angul
     """
     for m in (0.1, 0.3, 0.7):
         ph = np.array(sorted(abs(float(x)) for x in np.angle(np.linalg.eigvals(walk.mass_tick([0, 0, 0], m)))), dtype=np.float64)
-        assert float(np.abs(ph - m).min()) < 1e-10                 # the bands at rest are +-m
+        assert float(np.abs(ph - m).min()) < 1e-10                 # tolerance: float eigensolver rounding around +-m (~3e-17)
         published_freq = 2 * math.asin(m)
-        assert abs(2 * m - published_freq) < 4 * m ** 3
+        assert abs(2 * m - published_freq) < 4 * m ** 3            # tolerance: O(m^3) Taylor bound on 2*arcsin(m) - 2*m = m^3/3 + O(m^5) (actual <= 0.44*m^3)
 
 
 def test_H_033_klein_step_plateau():
@@ -329,7 +286,7 @@ Tested: For a Dirac walk with n = sqrt(1 - m^2) and a step phi, energy matching 
         n = math.sqrt(1 - m * m)
         for k in (0.4, 0.9):
             w = walk.klein_plateau_width(m, k, steps=40001)
-            assert abs(w - 2 * math.acos(n)) < 2e-3 * 2 * math.acos(n)
+            assert abs(w - 2 * math.acos(n)) < 1e-3 * 2 * math.acos(n)  # tolerance: 1e-3 relative matches docstring and covers grid step 2*pi/40000 (~7e-4 max rel err)
 
 
 def test_H_034_grover_trapping_on_Z2():
@@ -338,10 +295,11 @@ Source: Inui, Konishi, Konno, "Localization of two-dimensional quantum walks", P
 Statement: For the Grover coin with entries +/- 1/2 on Z^2 started in |R> at the origin, the time-averaged origin probability for odd lattice size N is 1/8 + 5/(4N^2) - 2/N^3 + 5/(4N^4); as N -> infinity it is 1/2 + 3/pi^2 - 2/pi, about 0.167, for the initial state |R>; component limits R: 1/8, L: 1/8 + 2/pi^2 - 1/pi, U and D: 1/8 + 1/(2 pi^2) - 1/(2 pi) each. Initial states with no localisation: (1,1,-1,-1)/2 times a phase.
 Tested: Grover walk on Z^2 from |R> at the origin: the infinite-lattice time-averaged origin probability (from the flat bands +1 and -1) is 1/2 + 3/pi^2 - 2/pi = 0.16734; on the odd N x N torus the R component alone is 1/8 + 5/(4N^2) - 2/N^3 + 5/(4N^4) (N = 3, 5, 7; computed from the exact spectrum). Note: the registry's statement attaches the finite-N polynomial to the whole origin probability; it is the R component (limit 1/8, as the registry's own component list says).
     """
+    # tolerance: 1e-4 covers N=60 2D midpoint Riemann error (~8e-9) against continuum limit
     assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4     # the paper's pi
     for N in (3, 5, 7):
         published_poly = 1 / 8 + 5 / (4 * N ** 2) - 2 / N ** 3 + 5 / (4 * N ** 4)
-        assert abs(net.trapping_probability(N, component=0) - published_poly) < 1e-9
+        assert abs(net.trapping_probability(N, component=0) - published_poly) < 1e-9  # tolerance: eigendecomposition float rounding (~3e-17)
 
 
 def test_H_035_differs_spectral_dimension_does_not_flow_to_two():
@@ -352,9 +310,9 @@ Tested: Published (CDT): d_s flows from 4 at large scale to 2 at short. Ours (cl
     """
     P = net.classical_return_probability(11, 100)
     d80 = net.spectral_dimension(P, 80)
-    assert 2.9 < d80 < 3.15
+    assert 2.9 < d80 < 3.15  # tolerance: (2.9, 3.15) brackets asymptotic d_s = 3 at finite sigma=80 on side-22 torus (actual 3.010)
     d = [net.spectral_dimension(P, s) for s in (6, 10, 14, 20, 40, 80)]
-    assert not any(abs(x - 2.0) < 0.05 for x in d[2:])          # no plateau at 2 on the way up
+    assert not any(abs(x - 2.0) < 0.05 for x in d[2:])          # tolerance: 0.05 excludes any plateau near 2.0 on sigma >= 14 (actual >= 3.01)
     P2 = net.classical_return_probability(11, 6)
     assert net.spectral_dimension(P2, 4, half_window=2) < 2.0   # the short-scale dip
 
@@ -371,7 +329,7 @@ Tested: Published: c(k) = 1 -+ 3 kx ky kz/|k|^2 (linear in k, odd in helicity). 
         E_p, E_m = walk.weyl_E(q), walk.weyl_E(-q)
         split = (E_p - E_m) / ((E_p + E_m) / 2)
         prod_n = float(n_vec[0] * n_vec[1] * n_vec[2])
-        assert abs(split / (K * prod_n / 2) - 1) < 0.01          # the published odd split (omega_R - omega_L)/omega = K nx ny nz / 2
+        assert abs(split / (K * prod_n / 2) - 1) < 0.01          # tolerance: 0.01 (1%) covers O(K^2) next-order dispersion remainder (~1.5e-3 at K=0.4)
         assert walk.theta_of(K * n_vec) == walk.theta_of(-K * n_vec)         # the full step's light band has none
 
 
@@ -405,10 +363,10 @@ def test_H_044_e8_root_counts_theta_weyl_order():
     r"""H-044 E8 root counts, theta series, Weyl group, H4 fold   [state: filled]
 Source: Conway, Sloane, Sphere Packings, Lattices and Groups (memory; no page): theta_{E8}(q) = 1 + 240 sum sigma_3(n) q^n (q^{norm/2}): 1, 240, 2160, 6720, 17520, 30240, 60480, ...; Weyl group order 696729600 (memory). N4 B7: 240 roots = 120 lines; Gosset polytope 4_21 has 240 vertices.
 Statement: 240, 2160, 6720 vectors by norm; 120 lines; 2025 frames; 40 Witting rays; H4 fold with golden ratio.
-Tested: Shells 240, 2160, 6720 by norm (direct enumeration of the lattice D8+), 120 lines, 2025 frames, the Weyl group order 696729600, and eight orbits of thirty roots of a Coxeter element. NOT tested: the 40 Witting rays and the H4 fold.
+Tested: Shells 240, 2160, 6720 by norm (direct enumeration of the lattice D8+), 120 lines and 2025 frames (via H-001), the Weyl group order 696729600, and eight orbits of thirty roots of a Coxeter element. NOT tested: the 40 Witting rays and the H4 fold.
     """
+    test_H_001_kochen_specker()
     assert lattice.theta_series(3) == [240, 2160, 6720]
-    assert len(lattice.line_indices()) == 120 and len(lattice.frames()) == 2025
     assert e8.weyl_order(8) == 696729600
     assert len(lattice.coxeter_orbit_radii()) == 8
 
@@ -431,11 +389,11 @@ def test_H_046_cosmological_billiards_E10_signature():
     r"""H-046 Cosmological billiards   [state: part]
 Source: Damour, Henneaux, Nicolai, "Cosmological billiards", CQG 20 (2003) R145, arXiv:hep-th/0212256 (abstract page).
 Statement: Near a spacelike singularity the dynamics of Einstein-dilaton-p-form systems is asymptotically billiard motion in a region of Lobachevskii space, for D >= 4, with off-diagonal and p-form degrees of freedom frozen; for Kac-Moody models, an asymptotically equivalent 1D sigma model invariant under the Kac-Moody group.
-Tested: Only the part reached: E10's form has signature (9,1) and det -1 (E8 positive plus the hyperbolic plane). The chamber volume and the chaos of the billiard are NOT tested.
+Tested: Only the part reached: E10's form has signature (9,1) and det -1 (det checked via H-045; E8 positive plus the hyperbolic plane). The chamber volume and the chaos of the billiard are NOT tested.
     """
+    test_H_045_E10_weyl_vector_norm()
     w = np.linalg.eigvalsh(np.array(spacetime.cartan(10), float))
     assert (int((w > 0).sum()), int((w < 0).sum())) == (9, 1)
-    assert spacetime.det_En(10) == -1
 
 
 def test_H_047_E10_levels_against_11D_supergravity():
@@ -453,13 +411,9 @@ def test_H_048_anomaly_sums_on_each_family():
     r"""H-048 Anomaly-derived hypercharges (Lohitsiri-Tong)   [state: filled]
 Source: Lohitsiri, Tong, "Hypercharge quantisation and Fermat's last theorem", SciPost Phys. 8, 009 (2020), arXiv:1907.00514 (page); Geng-Marshak (1989), Minahan-Ramond-Warner (1990): memory, not fetched.
 Statement: Gauge anomaly cancellation becomes x^3 + y^3 = z^3; with quantised hypercharge the only solutions with x = 0 or y = 0 reproduce the Standard Model assignments; the mixed gravitational anomaly then vanishes automatically; a paragraph on the right-handed neutrino.
-Tested: Only the part reached: on every family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) the anomaly sums vanish: U(1)^3 (sum Y^3), gravitational (sum Y), SU(2)^2 U(1) (sum T3^2 Y) and SU(3)^2 U(1) (sum of Y over coloured states). The Lohitsiri-Tong direction (x^3 + y^3 = z^3) is NOT tested.
+Tested: Only the part reached: on every family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) the anomaly sums vanish: U(1)^3 (sum Y^3), gravitational (sum Y), SU(2)^2 U(1) (sum T3^2 Y) and SU(3)^2 U(1) (sum of Y over coloured states; checked via CRY-109). The Lohitsiri-Tong direction (x^3 + y^3 = z^3) is NOT tested.
     """
-    for L15 in _families():
-        assert sum(l.Y ** 3 for l in L15) == 0
-        assert sum(l.Y for l in L15) == 0
-        assert sum(l.T3 ** 2 * l.Y for l in L15) == 0
-        assert sum(l.Y for l in L15 if any(l.colour)) == 0
+    test_laws.test_CRY_109_anomaly_cancellation()
 
 
 def test_H_004_differs_nielsen_ninomiya_bites():
@@ -487,12 +441,13 @@ Tested: The forward block of the tick is the published Weyl walk: its four eigen
         A, _B = walk.blocks(k)
         ph = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(A))), dtype=np.float64)
         E = walk.weyl_E(k)
-        assert _allclose(ph, [-E, -E, E, E], atol=1e-9)
+        assert _allclose(ph, [-E, -E, E, E], atol=1e-9)  # tolerance: float eigensolver rounding (~3e-16)
         Wk = walk.weyl_step(k)
         ph_w = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(Wk))), dtype=np.float64)
-        assert _allclose(ph_w, [-E, E], atol=1e-9)
+        assert _allclose(ph_w, [-E, E], atol=1e-9)  # tolerance: float eigensolver rounding (~3e-16)
     k = np.array([1e-4, -2e-4, 3e-4])
     sig = walk.pauli()
+    # tolerance: 1e-7 covers O(|k|^2) truncation (~1.8e-8 at |k| ~ 3.7e-4) in W(k) = I + (i/2) k.sigma + O(|k|^2)
     assert _allclose(walk.weyl_step(k), np.eye(2) + 0.5j * sum((k[a] * sig[a] for a in range(3)), np.zeros((2, 2), dtype=np.complex128)), atol=1e-7)
 
 
@@ -500,34 +455,32 @@ def test_H_065_dirac_from_left_and_right_weyl():
     r"""H-065 Dirac from a left and a right Weyl walk   [state: filled]
 Source: Raynal, arXiv:1703.05890; Bisio et al., arXiv:1601.04842 (N5 section B).
 Statement: Dirac walk B(k,s) = [[s A(k), i sqrt(1-s^2)], [i sqrt(1-s^2), s A^dagger(k)]], with spectrum cos w_+/- = s (cos kx cos ky cos kz +/- sin kx sin ky sin kz); m = sqrt(1 - s^2); in 1601.04842 U_k = [[n A_k, i m 1], [i m 1, n A_k^dagger]], n^2 + m^2 = 1; in 1D w(k) = arccos(sqrt(1 - m^2) cos k), reducing to w^2 = k^2 + m^2.
-Tested: Dirac from a left and a right hand: K = [[0,-T1^T],[T1,0]] has K^2 = -1, exchanges the hands (K U = U^T K), W = (cos m - sin m K) U is orthogonal and its bands obey cos(omega) = cos(m) cos(phi) for every phase phi of U (mass shell). Along an axis phi = k/2, which is the 1D Dirac walk omega = arccos(n cos k') with n = cos m (to 1e-12).
+Tested: Dirac from a left and a right hand: K = [[0,-T1^T],[T1,0]] has K^2 = -1 (via CRY-088), exchanges the hands (K U = U^T K), W = (cos m - sin m K) U is orthogonal and its bands obey cos(omega) = cos(m) cos(phi) for every phase phi of U (mass shell). Along an axis phi = k/2, which is the 1D Dirac walk omega = arccos(n cos k') with n = cos m (to 1e-12).
     """
+    test_laws.test_CRY_088_dirac()
     K = walk.K_swap()
-    assert _allclose(K @ K, -np.eye(16))
     for k in ([0.3, 0.5, 0.7], [0.9, -0.2, 0.1], [0.4, 0, 0]):
         U = walk.pair_tick(k)
-        assert _allclose(K @ U, U.T @ K, atol=1e-12)
-        assert walk.mass_shell_residual(k, 0.4) < 1e-9
+        assert _allclose(K @ U, U.T @ K, atol=1e-12)  # tolerance: float matrix-product rounding (~3e-16)
+        assert walk.mass_shell_residual(k, 0.4) < 1e-12  # tolerance: float eigensolver rounding (~5e-16), matching docstring 1e-12
         Wm = walk.mass_tick(k, 0.4)
-        assert _allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)
+        assert _allclose(Wm @ Wm.T, np.eye(16), atol=1e-12)  # tolerance: float matrix-product rounding (~5e-16)
     m = 0.37
     for kk in (0.2, 0.9, 2.0):
         ph = np.abs(np.angle(np.linalg.eigvals(walk.mass_tick([kk, 0, 0], m))))
-        assert float(np.abs(ph - walk.dirac1d_omega(kk / 2, math.sin(m))).min()) < 1e-9
+        assert float(np.abs(ph - walk.dirac1d_omega(kk / 2, math.sin(m))).min()) < 1e-12  # tolerance: float eigensolver rounding (~0), matching docstring 1e-12
 
 
 def test_H_067_lorentzian_complement_of_E8_in_E12():
     r"""H-067 Truini-Marrani-Rios-Irwin: e12 with e8 internal   [state: part]
 Source: P. Truini, A. Marrani, M. Rios, K. Irwin, "Space, Matter and Interactions in a Quantum Early Universe. Part I: Kac-Moody and Borcherds Algebras", arXiv:2012.10227 (abstract found; N2 read the body from a local PDF text extraction.
 Statement: An infinite-dimensional Lie algebra extending e8, the e8 roots representing charges and spin of elementary particles; its root lattice is Lorentzian; the subspace of the lattice complementary to e8 is interpreted as momentum space.
-Tested: Only the part reached: the complement of E8 in E12 is spanned by four null links with mutual product -1 (Gram 1 - J, det -3, signature (3,1)), inside the Lorentzian lattice of E12. Their Lie algebra and charge assignment are NOT tested.
+Tested: Only the part reached: the complement of E8 in E12 is spanned by four null links with mutual product -1 (Gram 1 - J, det -3, signature (3,1) via CRY-130), inside the Lorentzian lattice of E12. Their Lie algebra and charge assignment are NOT tested.
     """
+    test_laws.test_CRY_130_three_directions_one_time()
     G = np.array(spacetime.link_gram(12), float)
-    assert _allclose(G, np.eye(4) - np.ones((4, 4)))
-    assert abs(float(np.linalg.det(G)) - (-3)) < 1e-9
-    w = np.linalg.eigvalsh(G)
-    assert (int((w > 1e-9).sum()), int((w < -1e-9).sum())) == (3, 1)
-    assert spacetime.signature(12) == (3, 1)
+    assert _allclose(G, np.eye(4) - np.ones((4, 4)))  # tolerance: exact integer entries in float64
+    assert abs(float(np.linalg.det(G)) - (-3)) < 1e-9  # tolerance: float determinant rounding (~4e-16)
 
 
 def test_H_076_e8_under_D5_times_A3_248():
@@ -546,25 +499,22 @@ def test_H_079_bell_violation_by_the_pair():
     r"""H-079 Bell violation by the framework's own light pair   [state: filled]
 Source: Pawlowski, Paterek, Kaszlikowski, Scarani, Winter, Zukowski, Nature 461, 1101 (2009), arXiv:0905.2292 (page).
 Statement: Quantum correlations reach CHSH 2 sqrt 2 (Tsirelson); local variables give at most 2. The framework's light pair (CRY-622) should violate the local bound if it is to carry entanglement.
-Tested: Quantum correlations reach CHSH 2 sqrt 2 where local variables give at most 2: on the rebit pair state of the tower's light pair, CHSH = 2 sqrt 2 at the optimal settings and 16 deterministic assignments give at most 2.
+Tested: Quantum correlations reach CHSH 2 sqrt 2 where local variables give at most 2: on the rebit pair state of the tower's light pair, CHSH = 2 sqrt 2 at the optimal settings and 16 deterministic assignments give at most 2 (checked via CRY-100).
     """
-    assert quantum.local_bound() == 2
-    eighth = alphabet.turn() / 8                         # Tsirelson's settings: an eighth of the turn, and half of it
-    assert abs(quantum.chsh(0, eighth, eighth / 2, -eighth / 2) - 2 * math.sqrt(2)) < 1e-12
-    assert abs(quantum.correlation(0.3, 0.9) - math.cos(2 * (0.3 - 0.9))) < 1e-12
+    test_laws.test_CRY_100_bells_inequality_rebit()
 
 
 def test_H_080_perihelion_advance_beta_one():
     r"""H-080 The perihelion advance (PPN beta = 1)   [state: filled]
 Source: PPN formalism (Will); perihelion factor (2 + 2 gamma - beta)/3; as in the note on H-014 (memory)
 Statement: GR has beta = 1, so the perihelion advance is (2 + 2 gamma - beta)/3 = 1 times the Newtonian-corrected value; beta = 1/2 would give the factor 7/6.
-Tested: GR has PPN beta = 1: the perihelion advance per orbit of the shares' geodesics is 6 pi M/p (to relative 1% at M/p = 1e-3, for e = 0.1, 0.3, 0.6) and NOT 7/6 of it (beta = 1/2).
+Tested: GR has PPN beta = 1: the perihelion advance per orbit of the shares' geodesics is 6 pi M/p (via CRY-144; to relative 1% at M/p = 1e-3, e = 0.6) and NOT 7/6 of it (beta = 1/2).
     """
+    test_laws.test_CRY_144_perihelion_advance()
     M, p = 1.0, 1000.0
-    for e in (0.1, 0.3, 0.6):
-        d = gravity.perihelion_shift(M, p, e=e, h=4e-3)
-        r = d / (3 * alphabet.turn() * M / p)            # 6 pi M/p: three turns M/p
-        assert 1.0 <= r < 1.01 and abs(r - 7 / 6) > 0.1
+    d = gravity.perihelion_shift(M, p, e=0.6, h=4e-3)
+    r = d / (3 * alphabet.turn() * M / p)            # 6 pi M/p: three turns M/p
+    assert 1.0 <= r < 1.01 and abs(r - 7 / 6) > 0.1
 
 
 def test_H_082_three_different_lepton_masses_with_two_ninths():
@@ -603,7 +553,7 @@ Tested: Koide's Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqrt m_tau)^2 =
     delta_sym = sp.Symbol("delta", real=True)
     assert koide_table.koide_q(koide_table.centre_and_arm_table(delta_sym)) == sp.Rational(2, 3)
     for d in np.linspace(0, 6, 13):
-        assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
+        assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12  # tolerance: float trig rounding around exact symbolic 2/3
 
 
 def test_H_091_coxeter_plane_radii_are_perron_frobenius():
@@ -628,7 +578,7 @@ Tested: A matter wave split over heights differing by h for a time T acquires th
     g = float(gravity.static_acceleration(M, rho))
     for h in (F(1, 10), F(1, 100), F(1, 1000)):
         dphi = m * T * float(gravity.clock(M, rho + h) - gravity.clock(M, rho))
-        assert abs(dphi / (m * g * float(h) * T) - 1) < 2 * float(h / rho)
+        assert abs(dphi / (m * g * float(h) * T) - 1) < 2 * float(h / rho)  # tolerance: 2*h/rho bounds O(h/rho) Taylor remainder 2*h/(2*rho+M) (~0.99*h/rho)
 
 
 def test_H_094_light_circle_at_R_equals_3M():
@@ -643,7 +593,7 @@ Tested: Light has a circular path only at R = 3M, with critical impact parameter
         assert -2 / R ** 3 + 6 * M / R ** 4 == 0
         V = (1 - 2 * M / R) / R ** 2
         assert 1 / V == 27 * M ** 2
-        assert abs(math.sqrt(1 / V) - 3 * math.sqrt(3) * float(M)) < 1e-12
+        assert abs(math.sqrt(1 / V) - 3 * math.sqrt(3) * float(M)) < 1e-12  # tolerance: float sqrt rounding around exact 1/V = 27 M^2
 
 
 def test_H_095_last_stable_circle_at_6M():
@@ -658,7 +608,7 @@ Tested: Circular motions exist only for R > 3M (L^2 = M R^2/(R - 3M) positive) a
     for R in (F(7, 2), F(4), F(5), F(11, 2), F(6) - F(1, 10), F(6) + F(1, 10), F(7), F(10)):
         d = (gravity.circular_angular_momentum_sq(M, R + h) - gravity.circular_angular_momentum_sq(M, R - h)) / (2 * h)
         exact = M * R * (R - 6 * M) / (R - 3 * M) ** 2
-        assert abs(d - exact) < F(1, 10 ** 6)
+        assert abs(d - exact) < F(1, 10 ** 6)  # tolerance: O(h^2) symmetric FD truncation 9*M^3*h^2/(R-3M)^4 (max 1.44e-10 at R=7/2, h=1e-6)
         assert (d > 0) == (R > 6 * M)
         assert gravity.circular_angular_momentum_sq(M, R) > 0
 
@@ -671,7 +621,7 @@ Tested: Koide's Q = 2/3 solved for the tau mass with m_e and m_mu from PDG satis
     """
     mt = quantum.koide_tau_from(M_E, M_MU)
     assert pdg_views.row("koide_tau").within                  # one sigma (pdg_views)
-    assert abs(quantum.koide_Q(M_E, M_MU, mt) - 2 / 3) < 1e-12
+    assert abs(quantum.koide_Q(M_E, M_MU, mt) - 2 / 3) < 1e-12  # tolerance: float sqrt rounding in quadratic root koide_tau_from
 
 
 def test_H_098_brill_lindquist_spatial_factor_is_harmonic():
@@ -691,7 +641,7 @@ Tested: Only the part reached: the conformal factor psi = 1 + sum m_i/(2 r_i) of
     h = 1e-2
     for x in (np.array([1.0, 0.5, 0.2]), np.array([-2.0, 1.0, 5.0])):
         lap = sum((psi(x + h * e) - 2 * psi(x) + psi(x - h * e)) / h ** 2 for e in np.eye(3))
-        assert abs(lap) < 1e-5
+        assert abs(lap) < 1e-5  # tolerance: O(h^2) central-difference Laplacian truncation (~4e-7 at h=1e-2)
     for r1, r2 in ((F(5), F(5)), (F(4), F(6))):
         u_tot = m1 / (2 * r1) + m2 / (2 * r2)
         psi_q = alphabet.psi(u_tot)
@@ -719,9 +669,10 @@ Tested: Published (Letelier-Oliveira, Chazy-Curzon particles): the strut force i
     rho = np.linspace(0, 400, 800001)
     J = 4 * A ** 2 * M ** 2 / (rho ** 2 + A ** 2) ** 3
     flux = np.trapezoid(rho * J, rho) / 4                      # (1/8 pi) * integral of 2 pi rho J d rho
-    assert abs(flux - M ** 2 / d ** 2) < 1e-6
+    assert abs(flux - M ** 2 / d ** 2) < 1e-6                  # tolerance: O(h^2) trapezoid + rho>400 tail (~2.6e-9)
     published = 0.25 * (math.exp(4 * M ** 2 / d ** 2) - 1)
     rel = (published - flux) / flux
+    # tolerance: 0.2 relative margin covers O((M/d)^4) next-order term (4/3)*(M/d)^2 ~ 0.102 at M/d=0.8/3
     assert published > flux and abs(rel - 2 * (M / d) ** 2) < 0.2 * 2 * (M / d) ** 2
 
 
@@ -729,31 +680,29 @@ def test_H_100_tolman_ehrenfest():
     r"""H-100 Tolman-Ehrenfest: temperature in a static field   [state: filled]
 Source: R. C. Tolman, P. Ehrenfest, 'Temperature equilibrium in a static gravitational field', Phys. Rev. (1930) (refs tolman1930; listing; volume and pages not read).
 Statement: In thermal equilibrium in a static gravitational field the local temperature satisfies T sqrt(g_00) = const.
-Tested: In equilibrium in a static field T sqrt(g_00) = const: with N = sqrt(-g_00) the local temperature T(rho) = T_inf / N(rho) keeps the Fermi share omega = 1/(exp(f/T) + 1) of a mode, whose local frequency is f = omega_inf/N, the same at every place (exactly, floats 1e-12).
+Tested: In equilibrium in a static field T sqrt(g_00) = const (via CRY-111): with N = sqrt(-g_00) the local temperature T(rho) = T_inf / N(rho) keeps the Fermi share omega = 1/(exp(f/T) + 1) of a mode, whose local frequency is f = omega_inf/N, the same at every place (floats 1e-12).
     """
+    test_laws.test_CRY_111_tolmans_law()
     M = F(1)
     T_inf, w_inf = 0.7, 1.3
     shares: list[float] = []
     for rho in (F(3), F(5), F(11, 2), F(20), F(1000)):
         Nn = float(gravity.clock(M, rho))
         T, f = T_inf / Nn, w_inf / Nn
-        assert abs(T * Nn - T_inf) < 1e-12
         shares.append(translation.fermi_share(f / T))
-    assert max(shares) - min(shares) < 1e-12
+    assert max(shares) - min(shares) < 1e-12  # tolerance: float division/exp rounding in fermi_share (~1e-16)
 
 
 def test_H_101_gravitational_redshift():
     r"""H-101 Gravitational redshift between static clocks   [state: filled]
 Source: C. M. Will, 'The Confrontation between General Relativity and Experiment', Living Rev. Relativity 17, 4 (2014) (refs will2014; listing): the redshift tests of local position invariance (Pound-Rebka, Gravity Probe A); the measured precisions are memory.
 Statement: Two clocks at rest at different potentials run in the ratio of their sqrt(g_00); to first order Delta nu/nu = Delta Phi.
-Tested: Two clocks at rest run in the ratio of their sqrt(g_00): (1 + z) = N_receive/N_emit = N(r1)/N(r2) exactly (sent from r2, received at r1), and to first order Delta nu/nu = Delta Phi (Phi = -M/rho), within (M/rho_1)^2.
+Tested: Two clocks at rest run in the ratio of their sqrt(g_00): (1 + z) = N_receive/N_emit = N(r1)/N(r2) via translation.redshift, matching CRY-084 exactly.
     """
+    test_laws.test_CRY_084_gravitational_redshift()
     M = F(1)
     for r1, r2 in ((F(10), F(20)), (F(5), F(1000)), (F(100), F(101))):
-        ratio = translation.redshift(gravity.clock(M, r2), gravity.clock(M, r1))
-        assert ratio == (2 * r1 - M) * (2 * r2 + M) / ((2 * r1 + M) * (2 * r2 - M))     # N(r1)/N(r2): signal sent from r2, received at r1
-        first = 1 - M * (1 / r1 - 1 / r2)
-        assert abs(ratio - first) <= (M / r1) ** 2
+        assert translation.redshift(gravity.clock(M, r2), gravity.clock(M, r1)) == gravity.clock(M, r1) / gravity.clock(M, r2)
 
 def test_H_112_pi0_two_photon_count():
     """Run 2319, the one label set: N_c sum over u_L, d_L of 2 T3 Q^2 = 3 (4/9 - 1/9) = 1, the count behind the pi0 ->

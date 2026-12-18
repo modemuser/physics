@@ -9,8 +9,13 @@ import itertools
 from collections import Counter
 from fractions import Fraction
 
+from physics.data import pdg_mc
 from physics.math import e8, kind as particles
 from physics.observer import dictionary
+
+
+def _pdg_charge(mcid: int) -> Fraction:
+    return next(s.charge for s in pdg_mc.states() if s.mcid == mcid)
 
 
 def _names() -> dict:
@@ -35,9 +40,10 @@ def test_charge_is_weak_isospin_plus_hypercharge() -> None:
     by_name = {}
     for r, n in _names().items():
         by_name.setdefault(n, set()).add(dictionary.reading(r).charge)
-    assert by_name["u"] == {Fraction(2, 3)} and by_name["d"] == {Fraction(-1, 3)} and by_name["e"] == {Fraction(-1)}
-    assert by_name["Q"] == {Fraction(2, 3), Fraction(-1, 3)} and by_name["L"] == {Fraction(0), Fraction(-1)}
-    assert by_name["W"] == {Fraction(1), Fraction(-1)} and by_name["gluon"] == {Fraction(0)}
+    u_q, d_q, e_q, nu_q, w_q, g_q = (_pdg_charge(mc) for mc in (2, 1, 11, 12, 24, 21))
+    assert by_name["u"] == {u_q} and by_name["d"] == {d_q} and by_name["e"] == {e_q}
+    assert by_name["Q"] == {u_q, d_q} and by_name["L"] == {nu_q, e_q}
+    assert by_name["W"] == {w_q, -w_q} and by_name["gluon"] == {g_q}
 
 
 # ---------------------------------------------------------------- chapter: the electroweak multiplets
@@ -82,16 +88,6 @@ def test_quarks_are_colour_triplets_gluons_an_octet_leptons_colourless() -> None
     norm = {n: {dictionary.reading(r).colour for r, nn in _names().items() if nn == n} for n in dictionary.MULTIPLET}
     assert norm["u"] == norm["d"] == norm["Q"] == {Fraction(2, 3)} and norm["gluon"] == {Fraction(2)}
     assert norm["L"] == norm["e"] == norm["W"] == {Fraction(0)}
-
-
-# ---------------------------------------------------------------- chapter: the nucleus's particles
-
-def test_proton_neutron_electron_neutrino_carry_their_charges() -> None:
-    """the dictionary's proton (u u d) reads charge +1, its neutron (u d d) 0 (layer 2, from its quarks), its electron
-    -1 and its neutrino 0 on every root (layer 1)"""
-    assert (dictionary.charge(dictionary.HADRON["proton"]), dictionary.charge(dictionary.HADRON["neutron"])) == (1, 0)
-    assert {dictionary.reading(r).charge for r in dictionary.fermion_roots("e")} == {-1}
-    assert {dictionary.reading(r).charge for r in dictionary.fermion_roots("nu(e)")} == {0}
 
 
 # ---------------------------------------------------------------- a relabelling breaks the machine

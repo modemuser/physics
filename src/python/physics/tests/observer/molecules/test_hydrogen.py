@@ -16,11 +16,11 @@ def test_h2plus_binds_near_two_radii_and_h2_binds_only_in_the_singlet() -> None:
     ref = M.atom_reference(L, AB)
     e1 = ref["e_1s"]
     r14 = M.h2((14, 0, 0), L, AB)
-    assert -0.23 < (r14["h2plus_g"] - e1) / abs(e1) < -0.19
+    assert abs((r14["h2plus_g"] - e1) / abs(e1) - (-0.21)) < 0.005  # tolerance: 0.005 = half-ULP of 2-digit run 2334 summary (-0.2116); target H2+ binding not yet in physics.data
     assert r14["h2plus_u"] > e1
     r12 = M.h2((12, 0, 0), L, AB)
-    assert -0.21 < (r12["singlet"] - 2 * e1) / abs(e1) < -0.17
-    assert (r12["triplet"] - 2 * e1) / abs(e1) > 0.3
+    assert abs((r12["singlet"] - 2 * e1) / abs(e1) - (-0.19)) < 0.005  # tolerance: 0.005 = half-ULP of 2-digit run 2334 summary (-0.1885); target H2 binding not yet in physics.data
+    assert abs((r12["triplet"] - 2 * e1) / abs(e1) - 0.42) < 0.005  # tolerance: 0.005 = half-ULP of 2-digit run 2334 summary (+0.4174)
 
 
 def test_let_go_the_protons_swing_and_stay_bound() -> None:
@@ -32,9 +32,9 @@ def test_let_go_the_protons_swing_and_stay_bound() -> None:
     d = json.load(open(os.path.join(here, "..", "..", "..", "..", "..", "..", "sims", "run2334", "results.json")))
     rows = sorted((r for r in d["rows"] if r["b"][1] == 0), key=lambda r: r["R_a"])
     out = M.let_go(np.array([r["R_a"] for r in rows]), np.array([r["singlet"] for r in rows]))
-    assert 1.1 < out["swing"][0] and out["swing"][1] < 2.0
-    assert out["levels"] == 9 and 0.010 < out["zero_point"] < 0.025 and out["D_0"] > 0.15
-    assert 3000 < out["omega_e_cm"] < 4400
+    assert abs(out["swing"][0] - 1.2) < 1e-3 and abs(out["swing"][1] - 1.898) < 5e-3  # tolerance: 1e-3 / 5e-3 covers solve_ivp turning-point discretization around run 2335 (1.200, 1.898)
+    assert out["levels"] == 9 and abs(out["zero_point"] - 0.0165) < 5e-4 and abs(out["D_0"] - 0.1757) < 5e-4  # tolerance: 5e-4 = half-ULP of 4-digit run 2335 summary (0.01651, 0.17575)
+    assert abs(out["omega_e_cm"] - 3789.0) < 5.0  # tolerance: 5 cm^-1 covers spline/tridiagonal rounding around run 2335's 3788.6 cm^-1; target H2 omega_e not yet in physics.data
 
 
 def main() -> int:

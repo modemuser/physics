@@ -188,12 +188,13 @@ def test_target_compton_shift() -> None:
                   "units of r_e^2 (run 2789); H-197 (tests/established) stays open for the same reason")
 def test_target_thomson_cross_section() -> None:
     """Target (Thomson 1906; CODATA 2022): a slow light scattering off a free electron has the total cross-section
-    sigma_T = (8 pi / 3) r_e^2 = 6.6524587e-29 m^2; in units of the reduced Compton length squared,
-    sigma_T / lambda-bar_C^2 = (8 pi / 3) alpha^2, from the package's one meeting."""
+    sigma_T = (8 pi / 3) r_e^2; in units of the reduced Compton length squared, sigma_T / lambda-bar_C^2 = (8 pi / 3) alpha^2,
+    from the package's one meeting, within CODATA's propagated alpha uncertainty."""
     I = _I()
-    alpha = codata.value("fine-structure constant")[0]
+    alpha, s_alpha, _ = codata.value("fine-structure constant")
     want = (8 * alphabet.half_turn() / 3) * alpha ** 2
-    assert abs(I.slow_light_cross_section_over_compton_length_squared() / want - 1) < 1e-3
+    s_want = want * (2 * s_alpha / alpha)
+    assert abs(I.slow_light_cross_section_over_compton_length_squared() - want) <= s_want
 
 
 def test_target_rutherford_angular_law() -> None:

@@ -30,7 +30,7 @@ from physics.modem import day_sums
 from physics.modem.stack import order_tick as O
 from physics.math.e8 import THETA, inner
 from physics.observer import si
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, refused, run_module
 
 
 def _log2_dirac() -> float:
@@ -101,7 +101,8 @@ def test_a_day_of_each_order_composes_to_nothing() -> None:
                   "so a closed one moves every mirror equally often and is 9m long; 256 = 9 x 28 + 4 (run 2776, by hand)")
 def test_a_tick_walks_forward_through_all_256_orders_and_closes() -> None:
     """Target: a closed walk through all 256 orders, every step a first mirror moved to the end, every order once."""
-    walk = O.forward_closed_walk()
+    with refused(ValueError):                                   # "a forward closed walk is a multiple of 9 long"
+        walk = O.forward_closed_walk()
     assert len(walk) == 256 and set(walk) == set(O.ORIENTATIONS)
     for a, b in zip(walk, walk[1:] + walk[:1]):
         assert any(O.flip(a, s) == b for s in O.sources(a))

@@ -52,8 +52,8 @@ def test_link_fluxes_keep_continuity_and_the_real_step_is_the_momentum_step() ->
 def test_the_link_current_has_gordons_spin_curl_with_g_two() -> None:
     """Holds (computed in digits; CRY-1975 brought into the package). For a positive-energy spin-1/2 state of the pair
     step at rest, the tick's moment of the link current is sum_x x x j = 2 S / tan m (orbital part L / tan m):
-    g = 2 at every mass angle, to the finite difference's 1e-6."""
-    for m in (0.3, 0.8):
+    g = 2 across mass angles in (0, pi/2), to the finite difference's 1e-5."""
+    for m in (0.1, 0.2, 0.3, 0.5, 0.8, 1.0, 1.2, 1.4):
         r = WS.gordon_ratio(m)
         assert abs(r - 1) < 1e-5, (m, r)
 

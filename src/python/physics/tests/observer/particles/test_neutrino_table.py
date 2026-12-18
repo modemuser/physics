@@ -243,6 +243,9 @@ def test_route_c_ring_movers_facts() -> None:
     assert rc["u_values"] == {Fraction(0)}
     assert rc["g_z_values"] == {Fraction(0)}
     assert rc["day_sums"] == {0}
+    assert len(rc["tick_spectrum"]) == 20
+    assert all((5 * a).denominator == 1 for a in rc["tick_spectrum"])
+    assert set(rc["tick_spectrum"]) == {Fraction(k, 5) for k in range(5)}
     assert len(rc["orbit_cartan_spectra"]) == 1
 
 

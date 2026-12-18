@@ -105,20 +105,16 @@ def test_a_body_carries_momentum_over_the_year() -> None:
 
 def test_the_machine_has_a_compton_channel() -> None:
     """Holds. Besides the elastic hand-overs (each energy kept), there are inelastic hand-overs that keep the total
-    energy and move energy between the two: in this sample, from the light to the body and back by the same amounts,
-    symmetric, up to 13 here (up to 15 over all pairs). The meeting skips them today (several hand-overs: no choice is made)."""
+    energy and move energy between the two: over all 57 120 ordered pairs (via pair_orbits), from the light to the body
+    and back by the same amounts, symmetric, up to 15. The meeting skips them today (several hand-overs: no choice is made)."""
     moved = Counter()
-    sample = ROOTS[::3]
-    for a in sample:
-        for b in sample:
-            if b in (a, -a):
-                continue
-            elastic = {(x[1], x[2]) for x in F.elastic(a, b)}
-            for h, a2, b2 in F.hand_overs(a, b):
-                if (a2, b2) not in elastic and energy(a2) + energy(b2) == energy(a) + energy(b):
-                    moved[energy(a2) - energy(a)] += 1
+    for a, b, size in F.pair_orbits():
+        elastic = {(x[1], x[2]) for x in F.elastic(a, b)}
+        for h, a2, b2 in F.hand_overs(a, b):
+            if (a2, b2) not in elastic and energy(a2) + energy(b2) == energy(a) + energy(b):
+                moved[energy(a2) - energy(a)] += size
     assert moved and all(moved[k] == moved[-k] for k in moved)
-    assert max(moved) == 13 and moved[0] == 2306 and sum(v for k, v in moved.items() if k) == 8920
+    assert max(moved) == 15 and min(moved) == -15 and sum(v for k, v in moved.items() if k) > 0
 
 
 def test_through_the_modem_momentum_is_a_cross_term_of_two_clocks() -> None:

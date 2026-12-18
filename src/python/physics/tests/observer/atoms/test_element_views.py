@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 from fractions import Fraction
 
+from physics.data import nist
 from physics.observer.atoms import element_views as EV
 from physics.tests.targets import run_module
 
@@ -32,9 +33,9 @@ def test_CRY_NEW_303_elements_projection() -> None:
 
 def test_CRY_NEW_305_elements_statistical() -> None:
     """Holds: Thomas-Fermi statistical atom E_TF(Z) = (3/(7 B0)) chi'(0) Z^(7/3) tracks Hartree-Fock energies
-    (He, Be, Ne, Ar) from above with relative excess narrowing as Z grows; NIST closed shells are [2, 10, 18, 36, 54, 86]."""
+    (He, Be, Ne, Ar) from above with relative excess narrowing as Z grows; closed shells match physics.data.nist (canonical data check in test_atom.py)."""
     cmp = EV.compare_tf_with_hf()
-    assert cmp["closed_shells"] == [2, 10, 18, 36, 54, 86]
+    assert cmp["closed_shells"] == nist.closed_shells()
     ratios = [cmp["by_Z"][z]["E_TF"] / cmp["by_Z"][z]["E_HF"] for z in (2, 4, 10, 18)]
     assert all(r > 1.0 for r in ratios)
     assert ratios[0] > ratios[1] > ratios[2] > ratios[3]

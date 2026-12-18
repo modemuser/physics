@@ -110,8 +110,14 @@ jobs:
   # A failing test fails the run; so does a passing test of an established result still marked hollow.
   # ---------------------------------------------------------------------------------------------
   experiments:
+    # Level 1 (the laws, the guards and the pins) in six slices side by side: about half an hour in one process on ten
+    # cores with an empty cache, and a runner is slower and always starts empty. fail-fast off: every slice reports.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -119,10 +125,30 @@ jobs:
           python-version: '3.11'
       - name: Install
         run: python3 -m pip install -r requirements.txt
-      - name: Run every experiment
+      - name: Run this slice of the experiments
         run: |
           cd src/python
-          python3 -m physics.tests.run_all
+          n=$(python3 -c "from physics.tests.run_all import MODULES; print(len(MODULES))")
+          from=$(( n * ${{ matrix.slice }} / 6 ))
+          to=$(( n * (${{ matrix.slice }} + 1) / 6 ))
+          python3 -m physics.tests.run_all --from "$from" --first "$(( to - from ))"
+
+  # Level 2 (every measured table whole, the knock sweeps): nightly and by hand, never on a pull request.
+  experiments-level-2:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: python3 -m pip install -r requirements.txt
+      - name: Run every experiment at level 2
+        run: |
+          cd src/python
+          python3 -m physics.tests.run_all --level 2
 
   # ---------------------------------------------------------------------------------------------
   # Pull requests from outside stay in quarantine (seconds).

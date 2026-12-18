@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-import sys
 from fractions import Fraction
 
 import numpy as np
@@ -19,6 +18,7 @@ from physics.observer.quantum import gravity_entangles as GE
 from physics.observer.spacetime import gravity, higher as H, horizons, net
 from physics.observer.matter.thermo import (entropy as Ent, information, modem_information as MI, surface_bits as SB,
                                             temperature as Temp)
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
@@ -107,13 +107,13 @@ def test_information_of_holons_frame_bits_and_hole_crossing() -> None:
 
 
 def test_information_on_the_screen_surface_bits_against_area_over_four() -> None:
-    """Counting surface bits against Bekenstein-Hawking S = A/4 on the four-link screen:
+    """Counting surface bits on the four-link screen (facts of the package's counts):
     - Chebyshev r-step shell: places / crossing_links = (6 r^2 + 2)/(24 r^2 + 24 r + 8) -> 1/4 exactly; thus 1 bit per
       boundary place gives 1/4 bit/link = (ln 2)/4 ~ 0.1733 nat/link, 1 nat/place gives 1/4 nat/link, and 1 bit per
       crossing link gives ln 2 ~ 0.6931 nat/link.
     - Euclidean sphere of radius R: 1 bit (ln 2 nats) per crossing link gives (sqrt(3)/2) ln 2 ~ 0.6003 nat per unit
-      coordinate area and (3 sqrt(3)/2) ln 2 ~ 1.8008 nat per link area ell^2 = 3 (not 1/4: ratio 6 sqrt(3) ln 2 ~
-      7.2034, matching eta = 1/4 from horizons.area_coefficient at ell/l_P = sqrt(6 sqrt(3) ln 2) ~ 2.6839).
+      coordinate area and (3 sqrt(3)/2) ln 2 ~ 1.8008 nat per link area ell^2 = 3 (ratio 6 sqrt(3) ln 2 ~ 7.2034 to
+      eta = 1/4 from horizons.area_coefficient, matching eta = 1/4 at ell/l_P = sqrt(6 sqrt(3) ln 2) ~ 2.6839).
     - Local unknown-phase fibre on the screen holds log2 5 (electron/proton) and log2 21 (neutral) bits."""
     import sympy as sp
 
@@ -136,7 +136,6 @@ def test_information_on_the_screen_surface_bits_against_area_over_four() -> None
     assert abs(ratios["sphere_nats_per_link_area_at_1bit_per_link"] - (3.0 * math.sqrt(3.0) / 2.0) * math.log(2.0)) < 1e-15
     assert abs(ratios["sphere_ratio_to_quarter"] - 6.0 * math.sqrt(3.0) * math.log(2.0)) < 1e-14
     assert abs(ratios["link_over_planck_length_for_quarter"] - math.sqrt(6.0 * math.sqrt(3.0) * math.log(2.0))) < 1e-14
-    assert abs(ratios["sphere_nats_per_link_area_at_1bit_per_link"] - eta) > 1.5
 
     cross_30, _ = SB.sphere_crossing_links(30.0)
     num_nats_per_link_area = cross_30 * math.log(2.0) / (2.0 * turn() * 30.0 ** 2 / 3.0)
@@ -144,6 +143,29 @@ def test_information_on_the_screen_surface_bits_against_area_over_four() -> None
 
     assert abs(information.phase_bits((-1, -1, -1, 0)) - math.log2(5.0)) < 1e-12
     assert abs(information.phase_bits((0, 0, 0, 0)) - math.log2(21.0)) < 1e-12
+
+
+def _sphere_surface_bits_quarter_reason() -> str:
+    """Compute the Euclidean sphere surface-bits discrepancy against Bekenstein-Hawking S = A/4."""
+    ratios = SB.surface_entropy_ratios()
+    eta = horizons.area_coefficient(Fraction(1))
+    s_per_link_area = ratios["sphere_nats_per_link_area_at_1bit_per_link"]
+    return (
+        f"on a Euclidean sphere of the BCC screen, 1 bit (ln 2 nats) per crossing link gives "
+        f"(3 sqrt(3)/2) ln 2 = {s_per_link_area:.4f} nat per link area ell^2 = 3 against Bekenstein-Hawking "
+        f"eta = {eta:.4f} (ratio {ratios['sphere_ratio_to_quarter']:.4f} = 6 sqrt(3) ln 2, requiring "
+        f"ell/l_P = {ratios['link_over_planck_length_for_quarter']:.4f} rather than 1)"
+    )
+
+
+@expected_failure(_sphere_surface_bits_quarter_reason)
+def test_target_sphere_surface_bits_match_bekenstein_hawking_quarter() -> None:
+    """Target (Bekenstein 1973, Phys. Rev. D 7, 2333; Hawking 1975, Commun. Math. Phys. 43, 199): Bekenstein-Hawking
+    entropy per unit area S/A = eta = 1/4 (horizons.area_coefficient) from 1 bit (ln 2 nats) per crossing link per
+    link-squared area ell^2 = 3 on a Euclidean sphere of the BCC four-link screen, without tuning ell/l_P."""
+    ratios = SB.surface_entropy_ratios()
+    eta = horizons.area_coefficient(Fraction(1))
+    assert abs(ratios["sphere_nats_per_link_area_at_1bit_per_link"] - eta) < 1e-12
 
 
 def test_information_in_quantum_von_neumann_entropy_of_reduced_state() -> None:
@@ -306,12 +328,8 @@ def test_k_B_at_the_lens_is_one_with_tolman_scaling() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

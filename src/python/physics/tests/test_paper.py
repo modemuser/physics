@@ -455,7 +455,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The three sides: machine, modem and observer": ("sides", "labels", "order_in_use", "order_sweep"),
     "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
                                                           "bracket", "coincidence"),
-    "Thermodynamics": ("est_thermodynamics",),
+    "Thermodynamics": ("surface_bits", "est_thermodynamics"),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",
                                                                        "gravity", "est_gravitation"),
     "The screen, the bulk and the fluid": ("bulk_boundary", "bulk_boundary_observer", "honeycomb_in_e10_modem",

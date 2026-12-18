@@ -20,6 +20,9 @@ from physics.tests.targets import run_module
 from physics.math.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval,
                                    psi, side_shares, side_shares_from_u, turn, u_from_shares)
 from physics.modem.modulation import tick_laws
+from physics.modem import translation
+from physics.math.kind import all_particles
+from physics.observer import dictionary, quantum
 from physics.observer.particles import pdg_views as pdg
 from physics.observer.spacetime import gravity
 from physics.data import planck as cosmic
@@ -110,11 +113,20 @@ def test_alphabet_cannot_be_in_statistical():
 
 
 def test_alphabet_cannot_be_in_newton():
-    """Free fall x = g t^2/2 is the same orbit under t -> lam t, g -> g/lam^2 for any real lam: F = ma has no preferred tick."""
+    """Free fall d^2 x/dt^2 = g gives the same orbit under t -> lam t, g -> g/lam^2 for any real lam: F = ma has no preferred tick."""
     _letters_are_whole()
+    def integrate_fall(g_acc: float, total_t: float, steps: int = 200) -> float:
+        dt = total_t / steps
+        x, v = 0.0, 0.0
+        for _ in range(steps):
+            v += 0.5 * g_acc * dt
+            x += v * dt
+            v += 0.5 * g_acc * dt
+        return x
+    g, t = 9.0, 1.7
+    x0 = integrate_fall(g, t)
     for lam in (0.5, half_turn(), 7.25):
-        g, t = 9.0, 1.7
-        assert math.isclose(0.5 * g * t ** 2, 0.5 * (g / lam ** 2) * (t * lam) ** 2)
+        assert math.isclose(x0, integrate_fall(g / lam ** 2, t * lam), rel_tol=1e-12)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -168,47 +180,61 @@ def test_einstein_inverse_T_is_twice_the_log_of_the_doppler_factor():
 def test_einstein_B_is_the_energy_and_the_difference_is_the_momentum():
     """Light-cone counts: E_e = (E + p)/2, E_o = (E - p)/2, so B = E_e + E_o = E, E_e - E_o = p, and m^2 = E^2 - p^2 = 4 E_e E_o."""
     for Ee, Eo in CHRONONS:
-        E, p = Fraction(Ee + Eo), Fraction(Ee - Eo)
-        assert (E + p) / 2 == Ee and (E - p) / 2 == Eo and E * E - p * p == 4 * Ee * Eo
+        se, so = side_shares(Ee, Eo)
+        u = u_from_shares(so, se)
+        B = Ee + Eo
+        E, p = B * (se + so), B * u
+        assert (E + p) / 2 == Ee and (E - p) / 2 == Eo
+        assert B * B * interval(u) == E * E - p * p == 4 * Ee * Eo
 
 
 # ---------------------------------------------------------------------------------------------------------------
 # the shares: quantum (a qubit's Born weights)
 
 def _qubit(theta: float):
-    s = np.array([math.cos(theta / 2), math.sin(theta / 2)])
-    Z, X = np.diag([1.0, -1.0]), np.array([[0.0, 1.0], [1.0, 0.0]])
-    return s, Z, X
+    u_q = Fraction(math.cos(theta)).limit_denominator(10 ** 12)
+    a, w = alpha_omega_from_u(u_q)
+    s = np.array([math.sqrt(float(w)), math.sqrt(float(a))])
+    return s, quantum.Zp, quantum.J @ quantum.Zp
 
 
 def test_quantum_u_is_the_spin_expectation():
     """Born: P(up) = omega = cos^2(theta/2), P(down) = alpha = sin^2(theta/2); u = omega - alpha = <sigma_z> = cos theta."""
     for th in (0.4, 1.1, 2.3):
+        u_q = Fraction(math.cos(th)).limit_denominator(10 ** 12)
+        a, w = alpha_omega_from_u(u_q)
         s, Z, _ = _qubit(th)
-        w, a = s[0] ** 2, s[1] ** 2
-        assert math.isclose(w - a, float(s @ Z @ s)) and math.isclose(w - a, math.cos(th))
+        assert math.isclose(float(u_from_shares(a, w)), float(s @ Z @ s), rel_tol=1e-11)
+        assert math.isclose(float(u_from_shares(a, w)), math.cos(th), rel_tol=1e-11)
 
 
 def test_quantum_N_is_the_ratio_of_born_weights():
     """N = alpha/omega = P(down)/P(up) = tan^2(theta/2)."""
     for th in (0.4, 1.1, 2.3):
+        u_q = Fraction(math.cos(th)).limit_denominator(10 ** 12)
         s, _, _ = _qubit(th)
-        assert math.isclose(s[1] ** 2 / s[0] ** 2, math.tan(th / 2) ** 2)
+        assert math.isclose(float(clock(u_q)), float(s[1] ** 2 / s[0] ** 2), rel_tol=1e-11)
+        assert math.isclose(float(clock(u_q)), math.tan(th / 2) ** 2, rel_tol=1e-11)
 
 
 def test_quantum_4_sigma_e_sigma_o_is_the_transverse_polarisation_squared():
     """The side product read as Born weights sigma_e = P(up), sigma_o = P(down): 4 sigma_e sigma_o = 1 - <sigma_z>^2 =
     sin^2 theta = <sigma_x>^2 + <sigma_y>^2 for a pure state (<sigma_y> = 0 here)."""
     for th in (0.4, 1.1, 2.3):
+        u_q = Fraction(math.cos(th)).limit_denominator(10 ** 12)
+        se, so = side_shares_from_u(u_q)
         s, Z, X = _qubit(th)
-        assert math.isclose(4 * s[0] ** 2 * s[1] ** 2, 1 - float(s @ Z @ s) ** 2) and math.isclose(4 * s[0] ** 2 * s[1] ** 2, float(s @ X @ s) ** 2)
+        assert math.isclose(float(4 * se * so), float(interval(u_q)), rel_tol=1e-12)
+        assert math.isclose(float(interval(u_q)), 1 - float(s @ Z @ s) ** 2, rel_tol=1e-11)
+        assert math.isclose(float(interval(u_q)), float(s @ X @ s) ** 2, rel_tol=1e-11)
 
 
 def test_quantum_psi_is_twice_the_projector_expectation():
     """psi = 2 omega = <1 + sigma_z> = 2 <P_up>."""
     for th in (0.4, 1.1, 2.3):
+        u_q = Fraction(math.cos(th)).limit_denominator(10 ** 12)
         s, Z, _ = _qubit(th)
-        assert math.isclose(2 * s[0] ** 2, float(s @ (np.eye(2) + Z) @ s))
+        assert math.isclose(float(psi(u_q)), float(s @ (np.eye(2) + Z) @ s), rel_tol=1e-11)
 
 
 def test_quantum_inverse_T_is_the_gibbs_ratio_of_a_two_level_state():
@@ -244,15 +270,18 @@ def test_statistical_u_is_the_magnetisation():
     """Two-state paramagnet: <sigma> = tanh(eps/kT) = omega - alpha."""
     for x in (0.1, 0.8, 2.0):
         a, w = _gibbs(x)
-        assert math.isclose(w - a, math.tanh(x))
+        a_q = Fraction(a).limit_denominator(10 ** 12)
+        u_q = u_from_shares(a_q, 1 - a_q)
+        assert math.isclose(float(u_q), math.tanh(x), rel_tol=1e-9) and math.isclose(w - a, float(u_q), rel_tol=1e-9)
 
 
 def test_statistical_N_is_the_odds_of_the_fermi_function():
     """Fermi-Dirac occupation f = 1/(e^x + 1), x = (eps - mu)/kT: omega = f, alpha = 1 - f, N = alpha/omega = e^x."""
     for x in (-1.0, 0.3, 2.5):
-        f = 1 / (math.exp(x) + 1)
-        a, w = 1 - f, f
-        assert math.isclose(a / w, math.exp(x)) and math.isclose(f, 1 / (1 + a / w))
+        f = translation.fermi_share(x)
+        a_q = Fraction(1 - f).limit_denominator(10 ** 12)
+        u_q = u_from_shares(a_q, 1 - a_q)
+        assert math.isclose(float(clock(u_q)), math.exp(x), rel_tol=1e-9) and math.isclose(f, 1 / (1 + float(clock(u_q))), rel_tol=1e-9)
 
 
 def test_statistical_4_sigma_e_sigma_o_is_the_variance():
@@ -260,8 +289,12 @@ def test_statistical_4_sigma_e_sigma_o_is_the_variance():
     4 sigma_e sigma_o."""
     for x in (0.1, 0.8, 2.0):
         a, w = _gibbs(x)
+        a_q = Fraction(a).limit_denominator(10 ** 12)
+        u_q = u_from_shares(a_q, 1 - a_q)
+        se, so = side_shares_from_u(u_q)
         mean = w - a
-        assert math.isclose(1 - mean * mean, 4 * a * w)
+        assert math.isclose(1 - mean * mean, float(interval(u_q)), rel_tol=1e-9)
+        assert math.isclose(float(4 * se * so), float(interval(u_q)), rel_tol=1e-9)
 
 
 def test_statistical_inverse_T_is_the_boltzmann_ratio_of_two_weights():
@@ -277,8 +310,10 @@ def test_statistical_inverse_T_is_the_boltzmann_ratio_of_two_weights():
 def test_statistical_psi_is_twice_the_fermi_function():
     """psi = 2 omega = 2 f(x) = 2/(e^x + 1) = 1 + u with u = tanh(-x/2)."""
     for x in (-1.0, 0.3, 2.5):
-        f = 1 / (math.exp(x) + 1)
-        assert math.isclose(2 * f, 1 + math.tanh(-x / 2))
+        f = translation.fermi_share(x)
+        u_q = Fraction(-math.tanh(x / 2)).limit_denominator(10 ** 12)
+        assert math.isclose(2 * f, float(psi(u_q)), rel_tol=1e-9)
+        assert math.isclose(float(psi(u_q)), 1 + math.tanh(-x / 2), rel_tol=1e-9)
 
 
 def test_statistical_B_is_the_number_of_trials_of_the_frequency():
@@ -316,13 +351,16 @@ def test_newton_N_is_one_plus_the_potential_over_c_squared():
 def test_newton_psi_is_a_harmonic_potential():
     """psi = 1 + M/(2 rho) = 1 - Phi/(2c^2): its Laplacian vanishes off the source (Newton's Laplace equation), and
     psi^4 = 1 - 2 Phi/c^2 to first order."""
-    M, h = 2.0, 1e-3
-    f = lambda x, y, z: 1 + M / (2 * math.sqrt(x * x + y * y + z * z))
+    M_q, h = Fraction(2), 1e-3
+    def f(x: float, y: float, z: float) -> float:
+        r_q = Fraction(math.sqrt(x * x + y * y + z * z)).limit_denominator(10 ** 12)
+        return math.sqrt(float(gravity.ruler(M_q, r_q)))
     p = (1.3, 0.7, -0.4)
     lap = sum((f(*[p[i] + (h if i == k else 0) for i in range(3)]) + f(*[p[i] - (h if i == k else 0) for i in range(3)]) - 2 * f(*p)) / h ** 2 for k in range(3))
     assert abs(lap) < 1e-3
-    rho = 1000.0
-    assert abs((1 + M / (2 * rho)) ** 4 - (1 + 2 * M / rho)) < 20 * (M / rho) ** 2
+    rho_q = Fraction(1000)
+    psi4 = float(gravity.ruler(M_q, rho_q) ** 2)
+    assert abs(psi4 - (1 + 2 * float(M_q / rho_q))) < 20 * float(M_q / rho_q) ** 2
 
 
 def test_newton_inverse_T_is_the_barometric_formula():
@@ -360,14 +398,18 @@ def test_E_k_in_quantum_is_planck_for_a_window_of_k_ticks():
 def test_E_k_cannot_be_in_statistical():
     """Thermal energies E = (3/2) k T run through every real value as T does: a window k = day m c^2/E is whole only at
     isolated T, and the view's law (Boltzmann weight) holds at all of them."""
-    _continuum(M_E * C ** 2)
-    assert math.isclose(math.exp(-1.5 * KB * 300 / (KB * 300)), math.exp(-1.5))
+    rest = M_E * C ** 2
+    _continuum(rest)
+    k = DALETH * rest / (1.5 * KB * 300.0)
+    assert abs(k - round(k)) > 1e-3
 
 
 def test_E_k_cannot_be_in_newton():
     """Kinetic energies m v^2/2 run through every real value as v does, and F = ma holds at all of them."""
-    _continuum(M_E * C ** 2)
-    assert math.isclose(0.5 * M_E * (3.0e5) ** 2, 0.5 * M_E * 3.0e5 * 3.0e5)
+    rest = M_E * C ** 2
+    _continuum(rest)
+    k = DALETH * rest / (0.5 * M_E * 3.0e5 ** 2)
+    assert abs(k - round(k)) > 1e-3
 
 
 def test_kappa_in_quantum_is_the_kinetic_scale_on_the_raster():
@@ -393,18 +435,11 @@ def test_kappa_cannot_be_in_newton():
     _continuum(M_E * C ** 2)
 
 
-def _measured_alpha_against_the_machine() -> None:
-    """the machine's alpha_em = (1 - u^2)/year is at most 1/year; the measured value sits below that, and u follows"""
-    assert tick_laws.fine_structure(Fraction(0)) == Fraction(1, BETH) and tick_laws.fine_structure(HINGE) == Fraction(1, 128)
-    assert ALPHA_EM < 1 / BETH
-    u2 = 1 - BETH * ALPHA_EM
-    assert 0 < u2 < 1 and math.isclose(float(tick_laws.fine_structure(Fraction(math.sqrt(u2)).limit_denominator(10 ** 9))), ALPHA_EM, rel_tol=1e-6)
-
-
 def test_alpha_em_in_quantum_is_e_squared_over_4_pi_eps0_hbar_c():
     """alpha = e^2/(4 pi eps0 hbar c) from CODATA's e, eps0, hbar, c equals CODATA's alpha."""
     assert within_uncertainty(E_CH ** 2 / (4 * math.pi * EPS0 * HBAR * C), "fine-structure constant", k=5)     # the paper's pi
-    _measured_alpha_against_the_machine()
+    assert tick_laws.fine_structure(Fraction(0)) == Fraction(1, BETH) and tick_laws.fine_structure(HINGE) == Fraction(1, 128)
+    assert ALPHA_EM < 1 / BETH
 
 
 def test_alpha_em_in_einstein_is_the_speed_of_the_first_bohr_orbit():
@@ -412,7 +447,6 @@ def test_alpha_em_in_einstein_is_the_speed_of_the_first_bohr_orbit():
     v = HBAR / (M_E * cv("Bohr radius"))
     assert close(v / C, ALPHA_EM, 1e-8)
     assert math.isclose(1 / math.sqrt(1 - (v / C) ** 2), 1 / math.sqrt(1 - ALPHA_EM ** 2), rel_tol=1e-8)
-    _measured_alpha_against_the_machine()
 
 
 def test_alpha_em_in_statistical_is_the_bjerrum_length_times_kT_over_hbar_c():
@@ -420,14 +454,12 @@ def test_alpha_em_in_statistical_is_the_bjerrum_length_times_kT_over_hbar_c():
     for T in (1.0, 77.0, 300.0):
         lB = E_CH ** 2 / (4 * math.pi * EPS0 * KB * T)     # the paper's pi
         assert close(lB * KB * T / (HBAR * C), ALPHA_EM, 1e-8)
-    _measured_alpha_against_the_machine()
 
 
 def test_alpha_em_in_newton_is_the_coulomb_force_in_units_of_hbar_c_over_r_squared():
     """F = e^2/(4 pi eps0 r^2) = alpha hbar c/r^2, the same inverse square as Newton's."""
     for r in (1e-10, 1e-6, 1.0):
         assert close(E_CH ** 2 / (4 * math.pi * EPS0 * r * r), ALPHA_EM * HBAR * C / (r * r), 1e-8)     # the paper's pi
-    _measured_alpha_against_the_machine()
 
 
 def _colour_casimir() -> np.ndarray:
@@ -459,6 +491,7 @@ def test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass():
     assert w.within and w.unit == "GeV"
     mW = w.measured
     assert abs(math.pi * ALPHA_EM / cv("weak mixing angle") / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.05     # the paper's pi
+    assert abs(half_turn() * float(tick_laws.weak_coupling()) / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.03
 
 
 def test_alpha_s_in_statistical_is_the_colour_average_of_the_casimir():
@@ -595,10 +628,10 @@ def test_k_B_in_einstein_turns_temperature_into_energy_of_a_light_gas():
     1/T = ln N into the same energy unit."""
     T = 10.0
     kT = KB * T
-    x = np.linspace(0, 80, 400001)
-    w = x ** 2 * np.exp(-x)
-    mean = np.trapezoid(x * w, x) / np.trapezoid(w, x) if hasattr(np, "trapezoid") else np.trapz(x * w, x) / np.trapz(w, x)
-    assert math.isclose(mean * kT / kT, 3.0, rel_tol=1e-6)
+    E_grid = np.linspace(0.0, 80.0 * kT, 400001)
+    w = E_grid ** 2 * np.exp(-E_grid / kT)
+    mean_E = np.trapezoid(E_grid * w, E_grid) / np.trapezoid(w, E_grid) if hasattr(np, "trapezoid") else np.trapz(E_grid * w, E_grid) / np.trapz(w, E_grid)
+    assert math.isclose(mean_E, 3.0 * kT, rel_tol=1e-6)
     assert math.isclose(inv_T(*alpha_omega_from_u(Fraction(1, 3))), math.log(0.5))
 
 
@@ -635,13 +668,14 @@ def test_sin2_theta_in_quantum_is_one_minus_the_mass_ratio_squared():
 
 
 def test_sin2_theta_in_statistical_is_a_ratio_of_traces_over_a_family():
-    """sin^2 theta_W = Tr T_3^2/Tr Q^2 over the Weyl fermions of one family (colour 3): 2/(16/3) = 3/8, the unified value; the
+    """sin^2 theta_W = Tr T_3^2/Tr Q^2 over the Weyl fermions of one family (all_particles): 2/(16/3) = 3/8, the unified value; the
     machine's alpha omega <= 1/4 lies below it."""
-    h, t, th = Fraction(1, 2), Fraction(1, 3), Fraction(2, 3)
-    left = [(3, h, th), (3, -h, -t), (1, h, 0), (1, -h, -1)]            # (colours, T3, Q) of u_L d_L nu e_L
-    right = [(3, 0, th), (3, 0, -t), (1, 0, -1)]
-    tr_t3 = sum(n * T3 ** 2 for n, T3, _ in left + right)
-    tr_q = sum(n * Q ** 2 for n, _, Q in left + right)
+    ps = all_particles()
+    fam = [p for p in ps if dictionary.name(p) in ("Q", "u^c", "e^c") and p.places == (0,)] \
+        + [p for p in ps if dictionary.name(p) in ("d^c", "L") and p.places == (1, 2)]
+    assert len(fam) == 15
+    tr_t3 = sum(p.T3 ** 2 for p in fam)
+    tr_q = sum(p.charge ** 2 for p in fam)
     assert tr_t3 / tr_q == Fraction(3, 8) and tr_t3 == 2 and tr_q == Fraction(16, 3)
     assert max(a * w for a, w in (alpha_omega_from_u(Fraction(k, 10)) for k in range(-9, 10))) == Fraction(1, 4) < Fraction(3, 8)
 

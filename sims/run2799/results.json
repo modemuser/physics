@@ -1,0 +1,531 @@
+{
+  "modules": [
+    "observer.atoms.test_binding",
+    "collision.test_raster_guards",
+    "laws.test_edge_cases",
+    "machine.test_arrow",
+    "machine.test_conservation",
+    "machine.test_cpt",
+    "machine.test_cpt_sweep",
+    "machine.test_hidden_choices",
+    "modem.modulation.test_loop",
+    "modem.screen.test_meetings",
+    "modem.modulation.test_one_arrow",
+    "modem.screen.test_raster",
+    "modem.screen.test_reflect",
+    "machine.test_stateless",
+    "machine.test_chronon",
+    "modem.stack.test_e12_tick",
+    "modem.test_light",
+    "modem.screen.test_places",
+    "modem.test_recoil",
+    "modem.test_seesaw",
+    "observer.spacetime.test_gravity",
+    "observer.test_universe",
+    "observer.matter.thermo.test_temperature",
+    "observer.nuclei.test_nucleus_views",
+    "modem.screen.test_photon"
+  ],
+  "elapsed_seconds": 142.92,
+  "workers": 8,
+  "knock_out_table": {
+    "raster": {
+      "observer.atoms.test_binding": [],
+      "collision.test_raster_guards": [
+        "test_the_count_with_the_hidden_is_kept_through_fuse_and_wake: ok -> FAIL",
+        "test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing: ok -> FAIL",
+        "test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_tick: ok -> FAIL",
+        "test_target_every_fusion_on_the_raster_wakes_whole: ok -> FAIL",
+        "test_the_fusing_gas_forward_and_back_is_the_start_exactly: ok -> FAIL",
+        "test_the_visible_colour_of_a_fusing_raster_is_kept: ok -> FAIL"
+      ],
+      "laws.test_edge_cases": [],
+      "machine.test_arrow": [
+        "test_target_cpt_holds_for_fusion_both_ways: ok -> FAIL",
+        "test_the_forced_meetings_are_involutions_that_keep_the_counts: ok -> FAIL",
+        "test_the_forced_meetings_do_something: ok -> FAIL",
+        "test_hydrogen_fusing_both_ways_splits_at_the_next_tick: ok -> FAIL",
+        "test_the_reversals_are_involutions: ok -> FAIL"
+      ],
+      "machine.test_conservation": [],
+      "machine.test_cpt": [
+        "test_the_electron_runs_back_as_the_positron: ok -> FAIL",
+        "test_c_and_p_are_involutions_and_keep_the_counts: ok -> FAIL",
+        "test_what_c_p_and_the_reversal_do_to_the_sums: ok -> FAIL",
+        "test_cp_is_a_symmetry_of_every_meeting: ok -> FAIL"
+      ],
+      "machine.test_cpt_sweep": [],
+      "machine.test_hidden_choices": [
+        "test_the_sign_is_read_only_where_sigma_is_naught: ok -> FAIL",
+        "test_the_rasters_picture_does_not_see_the_choice: ok -> FAIL",
+        "test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet: ok -> FAIL",
+        "test_an_odd_sign_table_keeps_cp: ok -> FAIL",
+        "test_a_sign_table_breaks_c_exactly_where_it_is_not_odd: ok -> FAIL"
+      ],
+      "modem.modulation.test_loop": [],
+      "modem.screen.test_meetings": [
+        "test_target_a_bound_pair_holds_alone_and_splits_when_a_light_is_absorbed: xfail -> FAIL",
+        "test_the_hidden_root_is_what_carries_the_annihilation: ok -> FAIL"
+      ],
+      "modem.modulation.test_one_arrow": [
+        "test_the_counts_are_symmetric_about_the_start: xfail -> reached",
+        "test_which_meetings_break_baryon_number: ok -> FAIL"
+      ],
+      "modem.screen.test_raster": [
+        "test_meetings_on_an_empty_raster_are_reversible: ok -> FAIL",
+        "test_the_log_and_history_follow_the_raster_both_ways: ok -> FAIL",
+        "test_passing_the_bit_keeps_every_additive_count_and_is_reversible: ok -> FAIL",
+        "test_annihilation_to_light_is_one_event_and_comes_back: ok -> FAIL",
+        "test_an_electron_and_a_late_positron_fuse_and_split_again: ok -> FAIL",
+        "test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves: ok -> FAIL"
+      ],
+      "modem.screen.test_reflect": [],
+      "machine.test_stateless": [
+        "test_target_noether_every_rule_keeps_the_energy: xfail -> reached",
+        "test_the_window_has_meetings: ok -> FAIL",
+        "test_the_cut_holds_fusions_made_before_it: ok -> FAIL",
+        "test_a_fusing_raster_runs_back_past_its_first_tick: ok -> FAIL",
+        "test_the_full_hops_past_and_the_chronons_events_never_feed_back: ok -> FAIL"
+      ],
+      "machine.test_chronon": [],
+      "modem.stack.test_e12_tick": [],
+      "modem.test_light": [],
+      "modem.screen.test_places": [],
+      "modem.test_recoil": [],
+      "modem.test_seesaw": [],
+      "observer.spacetime.test_gravity": [],
+      "observer.test_universe": [],
+      "observer.matter.thermo.test_temperature": [],
+      "observer.nuclei.test_nucleus_views": [],
+      "modem.screen.test_photon": []
+    },
+    "chronons": {
+      "observer.atoms.test_binding": [],
+      "collision.test_raster_guards": [],
+      "laws.test_edge_cases": [],
+      "machine.test_arrow": [],
+      "machine.test_conservation": [
+        "<module>: None -> FAIL"
+      ],
+      "machine.test_cpt": [],
+      "machine.test_cpt_sweep": [
+        "test_target_cpt_chronons_annihilate: xfail -> reached",
+        "test_target_cpt_chronons_fuse: xfail -> reached",
+        "test_chronons_annihilate_mirrors: ok -> FAIL",
+        "test_chronons_fuse_mirrors: ok -> FAIL",
+        "test_places_reflect_mirrors: ok -> FAIL"
+      ],
+      "machine.test_hidden_choices": [],
+      "modem.modulation.test_loop": [],
+      "modem.screen.test_meetings": [],
+      "modem.modulation.test_one_arrow": [
+        "test_target_the_wall_only_adds: ok -> FAIL"
+      ],
+      "modem.screen.test_raster": [],
+      "modem.screen.test_reflect": [],
+      "machine.test_stateless": [
+        "test_target_the_chronons_runs_back_from_its_chronons: ok -> FAIL",
+        "test_the_full_hops_past_and_the_chronons_events_never_feed_back: ok -> FAIL",
+        "test_the_chronons_steps_from_its_chronons_alone: ok -> FAIL"
+      ],
+      "machine.test_chronon": [
+        "test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL"
+      ],
+      "modem.stack.test_e12_tick": [],
+      "modem.test_light": [
+        "test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL"
+      ],
+      "modem.screen.test_places": [
+        "test_a_reflection_parts_two_places: ok -> FAIL"
+      ],
+      "modem.test_recoil": [],
+      "modem.test_seesaw": [
+        "test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL"
+      ],
+      "observer.spacetime.test_gravity": [],
+      "observer.test_universe": [],
+      "observer.matter.thermo.test_temperature": [],
+      "observer.nuclei.test_nucleus_views": [],
+      "modem.screen.test_photon": []
+    },
+    "modem": {
+      "observer.atoms.test_binding": [
+        "test_fuse_meeting_merges_twelve_pairs_with_energy_unaccounted: ok -> FAIL"
+      ],
+      "collision.test_raster_guards": [],
+      "laws.test_edge_cases": [],
+      "machine.test_arrow": [],
+      "machine.test_conservation": [
+        "<module>: None -> FAIL"
+      ],
+      "machine.test_cpt": [],
+      "machine.test_cpt_sweep": [
+        "test_target_cpt_places_annihilate: xfail -> reached",
+        "test_target_cpt_places_reflect: xfail -> reached",
+        "test_places_annihilate_mirrors: ok -> FAIL",
+        "test_places_reflect_mirrors: ok -> FAIL"
+      ],
+      "machine.test_hidden_choices": [],
+      "modem.modulation.test_loop": [],
+      "modem.screen.test_meetings": [
+        "test_the_merge_is_fusion: ok -> FAIL"
+      ],
+      "modem.modulation.test_one_arrow": [
+        "test_target_the_wall_only_adds: ok -> FAIL"
+      ],
+      "modem.screen.test_raster": [],
+      "modem.screen.test_reflect": [],
+      "machine.test_stateless": [],
+      "machine.test_chronon": [
+        "test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL"
+      ],
+      "modem.stack.test_e12_tick": [],
+      "modem.test_light": [
+        "test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL"
+      ],
+      "modem.screen.test_places": [
+        "test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet: ok -> FAIL",
+        "test_blocks_held_by_the_bond_keep_hydrogen_and_nest: ok -> FAIL",
+        "test_a_reflection_parts_two_places: ok -> FAIL"
+      ],
+      "modem.test_recoil": [],
+      "modem.test_seesaw": [
+        "test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL"
+      ],
+      "observer.spacetime.test_gravity": [],
+      "observer.test_universe": [],
+      "observer.matter.thermo.test_temperature": [],
+      "observer.nuclei.test_nucleus_views": [],
+      "modem.screen.test_photon": []
+    },
+    "all": {
+      "observer.atoms.test_binding": [
+        "test_fuse_meeting_merges_twelve_pairs_with_energy_unaccounted: ok -> FAIL"
+      ],
+      "collision.test_raster_guards": [
+        "test_the_count_with_the_hidden_is_kept_through_fuse_and_wake: ok -> FAIL",
+        "test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing: ok -> FAIL",
+        "test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_tick: ok -> FAIL",
+        "test_target_every_fusion_on_the_raster_wakes_whole: ok -> FAIL",
+        "test_the_fusing_gas_forward_and_back_is_the_start_exactly: ok -> FAIL",
+        "test_the_visible_colour_of_a_fusing_raster_is_kept: ok -> FAIL"
+      ],
+      "laws.test_edge_cases": [],
+      "machine.test_arrow": [
+        "test_target_cpt_holds_for_fusion_both_ways: ok -> FAIL",
+        "test_the_forced_meetings_are_involutions_that_keep_the_counts: ok -> FAIL",
+        "test_the_forced_meetings_do_something: ok -> FAIL",
+        "test_hydrogen_fusing_both_ways_splits_at_the_next_tick: ok -> FAIL",
+        "test_the_reversals_are_involutions: ok -> FAIL"
+      ],
+      "machine.test_conservation": [
+        "<module>: None -> FAIL"
+      ],
+      "machine.test_cpt": [
+        "test_the_electron_runs_back_as_the_positron: ok -> FAIL",
+        "test_c_and_p_are_involutions_and_keep_the_counts: ok -> FAIL",
+        "test_what_c_p_and_the_reversal_do_to_the_sums: ok -> FAIL",
+        "test_cp_is_a_symmetry_of_every_meeting: ok -> FAIL"
+      ],
+      "machine.test_cpt_sweep": [
+        "test_target_cpt_chronons_annihilate: xfail -> reached",
+        "test_target_cpt_chronons_fuse: xfail -> reached",
+        "test_target_cpt_places_annihilate: xfail -> reached",
+        "test_target_cpt_places_reflect: xfail -> reached",
+        "test_chronons_annihilate_mirrors: ok -> FAIL",
+        "test_chronons_fuse_mirrors: ok -> FAIL",
+        "test_places_annihilate_mirrors: ok -> FAIL",
+        "test_places_reflect_mirrors: ok -> FAIL"
+      ],
+      "machine.test_hidden_choices": [
+        "test_the_sign_is_read_only_where_sigma_is_naught: ok -> FAIL",
+        "test_the_rasters_picture_does_not_see_the_choice: ok -> FAIL",
+        "test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet: ok -> FAIL",
+        "test_an_odd_sign_table_keeps_cp: ok -> FAIL",
+        "test_a_sign_table_breaks_c_exactly_where_it_is_not_odd: ok -> FAIL"
+      ],
+      "modem.modulation.test_loop": [],
+      "modem.screen.test_meetings": [
+        "test_target_a_bound_pair_holds_alone_and_splits_when_a_light_is_absorbed: xfail -> FAIL",
+        "test_the_hidden_root_is_what_carries_the_annihilation: ok -> FAIL",
+        "test_the_merge_is_fusion: ok -> FAIL"
+      ],
+      "modem.modulation.test_one_arrow": [
+        "test_the_counts_are_symmetric_about_the_start: xfail -> reached",
+        "test_target_the_wall_only_adds: ok -> FAIL",
+        "test_which_meetings_break_baryon_number: ok -> FAIL"
+      ],
+      "modem.screen.test_raster": [
+        "test_meetings_on_an_empty_raster_are_reversible: ok -> FAIL",
+        "test_the_log_and_history_follow_the_raster_both_ways: ok -> FAIL",
+        "test_passing_the_bit_keeps_every_additive_count_and_is_reversible: ok -> FAIL",
+        "test_annihilation_to_light_is_one_event_and_comes_back: ok -> FAIL",
+        "test_an_electron_and_a_late_positron_fuse_and_split_again: ok -> FAIL",
+        "test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves: ok -> FAIL"
+      ],
+      "modem.screen.test_reflect": [],
+      "machine.test_stateless": [
+        "test_target_the_chronons_runs_back_from_its_chronons: ok -> FAIL",
+        "test_target_noether_every_rule_keeps_the_energy: xfail -> reached",
+        "test_the_window_has_meetings: ok -> FAIL",
+        "test_the_cut_holds_fusions_made_before_it: ok -> FAIL",
+        "test_a_fusing_raster_runs_back_past_its_first_tick: ok -> FAIL",
+        "test_the_full_hops_past_and_the_chronons_events_never_feed_back: ok -> FAIL",
+        "test_the_chronons_steps_from_its_chronons_alone: ok -> FAIL"
+      ],
+      "machine.test_chronon": [
+        "test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL"
+      ],
+      "modem.stack.test_e12_tick": [],
+      "modem.test_light": [
+        "test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL"
+      ],
+      "modem.screen.test_places": [
+        "test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet: ok -> FAIL",
+        "test_blocks_held_by_the_bond_keep_hydrogen_and_nest: ok -> FAIL",
+        "test_a_reflection_parts_two_places: ok -> FAIL"
+      ],
+      "modem.test_recoil": [],
+      "modem.test_seesaw": [
+        "test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL"
+      ],
+      "observer.spacetime.test_gravity": [],
+      "observer.test_universe": [],
+      "observer.matter.thermo.test_temperature": [],
+      "observer.nuclei.test_nucleus_views": [],
+      "modem.screen.test_photon": []
+    }
+  },
+  "sweep_both_ways": {
+    "observer.atoms.test_binding": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    },
+    "collision.test_raster_guards": {
+      "reached": [],
+      "red": [
+        "test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_tick: ok -> FAIL",
+        "test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing: ok -> FAIL",
+        "test_target_every_fusion_on_the_raster_wakes_whole: ok -> FAIL",
+        "test_the_count_with_the_hidden_is_kept_through_fuse_and_wake: ok -> FAIL",
+        "test_the_fusing_gas_forward_and_back_is_the_start_exactly: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "laws.test_edge_cases": {
+      "reached": [],
+      "red": [],
+      "stopped": [
+        "test_an_electron_and_a_positron_annihilate: ok -> None"
+      ],
+      "other": []
+    },
+    "machine.test_arrow": {
+      "reached": [],
+      "red": [
+        "test_hydrogen_fusing_both_ways_splits_at_the_next_tick: ok -> FAIL",
+        "test_target_cpt_holds_for_fusion_both_ways: ok -> FAIL",
+        "test_target_cpt_holds_for_passing_at_the_boundary: ok -> FAIL",
+        "test_the_forced_meetings_do_something: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "machine.test_conservation": {
+      "reached": [],
+      "red": [
+        "<module>: None -> FAIL"
+      ],
+      "stopped": [
+        "test_a_gas_keeps_baryon_and_lepton_number_through_its_meetings: ok -> None",
+        "test_b_minus_l_is_linear_and_baryon_number_alone_is_not: ok -> None",
+        "test_every_meeting_keeps_charge_and_colour_as_the_screen_names_them: ok -> None",
+        "test_the_count_of_chronons_is_kept_in_the_ledger: ok -> None",
+        "test_the_meetings_allowed_keep_baryon_and_lepton_number_and_any_sum_would_not: ok -> None",
+        "test_the_total_place_moves_as_one_chronon_with_the_total_root: ok -> None",
+        "test_the_total_root_is_kept_through_ticks_annihilations_and_fusions: ok -> None"
+      ],
+      "other": []
+    },
+    "machine.test_cpt": {
+      "reached": [],
+      "red": [
+        "test_c_and_p_are_involutions_and_keep_the_counts: ok -> FAIL",
+        "test_the_rasters_own_reversal: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "machine.test_cpt_sweep": {
+      "reached": [],
+      "red": [
+        "test_chronons_recoil_mirrors: ok -> FAIL",
+        "test_chronons_reflect_mirrors: ok -> FAIL",
+        "test_places_reflect_mirrors: ok -> FAIL",
+        "test_target_cpt_chronons_recoil: ok -> FAIL",
+        "test_target_cpt_chronons_reflect: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "machine.test_hidden_choices": {
+      "reached": [],
+      "red": [
+        "test_the_rasters_picture_does_not_see_the_choice: ok -> FAIL",
+        "test_the_sign_is_read_only_where_sigma_is_naught: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.modulation.test_loop": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    },
+    "modem.screen.test_meetings": {
+      "reached": [],
+      "red": [
+        "test_the_merge_is_fusion: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.modulation.test_one_arrow": {
+      "reached": [],
+      "red": [
+        "test_a_high_start_has_no_arrow: ok -> FAIL",
+        "test_target_the_wall_only_adds: ok -> FAIL",
+        "test_target_the_walls_count_is_the_horizons_area: xfail -> FAIL",
+        "test_which_meetings_break_baryon_number: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.screen.test_raster": {
+      "reached": [],
+      "red": [
+        "test_an_electron_and_a_late_positron_fuse_and_split_again: ok -> FAIL",
+        "test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves: ok -> FAIL",
+        "test_the_log_and_history_follow_the_raster_both_ways: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.screen.test_reflect": {
+      "reached": [],
+      "red": [],
+      "stopped": [
+        "test_the_chronons_reflects_when_one_elastic_hand_over_exists_and_unsteps: ok -> None"
+      ],
+      "other": []
+    },
+    "machine.test_stateless": {
+      "reached": [],
+      "red": [
+        "test_a_fusing_raster_runs_back_past_its_first_tick: ok -> FAIL",
+        "test_target_fusion_runs_from_the_chronons_alone: ok -> FAIL",
+        "test_the_chronons_and_the_rasters_clock_carry_every_step: ok -> FAIL",
+        "test_the_hop_and_turning_keep_the_energy: ok -> FAIL",
+        "test_the_involutions_run_back_from_the_chronons_alone: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "machine.test_chronon": {
+      "reached": [],
+      "red": [
+        "test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.stack.test_e12_tick": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    },
+    "modem.test_light": {
+      "reached": [],
+      "red": [
+        "test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.screen.test_places": {
+      "reached": [],
+      "red": [
+        "test_a_reflection_parts_two_places: ok -> FAIL",
+        "test_blocks_held_by_the_bond_keep_hydrogen_and_nest: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.test_recoil": {
+      "reached": [],
+      "red": [
+        "test_four_momentum_is_kept_in_radiation: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "modem.test_seesaw": {
+      "reached": [],
+      "red": [
+        "test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL"
+      ],
+      "stopped": [],
+      "other": []
+    },
+    "observer.spacetime.test_gravity": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    },
+    "observer.test_universe": {
+      "reached": [],
+      "red": [],
+      "stopped": [
+        "test_a_glimpse_does_not_depend_on_when_it_is_taken: ok -> None",
+        "test_a_look_that_reads_no_meeting_writes_nothing: ok -> None",
+        "test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it: ok -> None",
+        "test_a_tick_shows_only_light_and_a_body_needs_four: ok -> None",
+        "test_an_electron_and_a_positron_sent_to_one_place_annihilate_only_if_their_first_tick_is_empty: ok -> None",
+        "test_hydrogen_in_the_chronons_meets_as_on_the_raster: ok -> None",
+        "test_only_reals_and_labels_reach_the_observer: ok -> None",
+        "test_over_a_year_every_root_rests_in_space_and_moves_along_time_by_its_day_sum: ok -> None",
+        "test_sixty_ticks_give_each_link_one_half_of_the_day: ok -> None",
+        "test_the_four_frame_windows_results_do_not_carry_to_e12s_tick: ok -> None",
+        "test_the_machine_runs_both_ways_through_its_meetings: ok -> None",
+        "test_the_observer_only_looks_at_the_screen: ok -> None",
+        "test_the_universe_lists_its_put_ins: ok -> None",
+        "test_two_observers_see_one_screen_through_two_lenses: ok -> None"
+      ],
+      "other": []
+    },
+    "observer.matter.thermo.test_temperature": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    },
+    "observer.nuclei.test_nucleus_views": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    },
+    "modem.screen.test_photon": {
+      "reached": [],
+      "red": [],
+      "stopped": [],
+      "other": []
+    }
+  }
+}

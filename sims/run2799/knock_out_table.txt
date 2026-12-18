@@ -1,0 +1,49 @@
+Knock-out table (25 modules x {none, raster, chronons, modem, all}, disk cache off):
+
+[raster] (8 of 25 modules changed)
+  collision.test_raster_guards: ['test_the_count_with_the_hidden_is_kept_through_fuse_and_wake: ok -> FAIL', 'test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing: ok -> FAIL', 'test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_tick: ok -> FAIL', 'test_target_every_fusion_on_the_raster_wakes_whole: ok -> FAIL', 'test_the_fusing_gas_forward_and_back_is_the_start_exactly: ok -> FAIL', 'test_the_visible_colour_of_a_fusing_raster_is_kept: ok -> FAIL']
+  machine.test_arrow: ['test_target_cpt_holds_for_fusion_both_ways: ok -> FAIL', 'test_the_forced_meetings_are_involutions_that_keep_the_counts: ok -> FAIL', 'test_the_forced_meetings_do_something: ok -> FAIL', 'test_hydrogen_fusing_both_ways_splits_at_the_next_tick: ok -> FAIL', 'test_the_reversals_are_involutions: ok -> FAIL']
+  machine.test_cpt: ['test_the_electron_runs_back_as_the_positron: ok -> FAIL', 'test_c_and_p_are_involutions_and_keep_the_counts: ok -> FAIL', 'test_what_c_p_and_the_reversal_do_to_the_sums: ok -> FAIL', 'test_cp_is_a_symmetry_of_every_meeting: ok -> FAIL']
+  machine.test_hidden_choices: ['test_the_sign_is_read_only_where_sigma_is_naught: ok -> FAIL', 'test_the_rasters_picture_does_not_see_the_choice: ok -> FAIL', 'test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet: ok -> FAIL', 'test_an_odd_sign_table_keeps_cp: ok -> FAIL', 'test_a_sign_table_breaks_c_exactly_where_it_is_not_odd: ok -> FAIL']
+  modem.screen.test_meetings: ['test_target_a_bound_pair_holds_alone_and_splits_when_a_light_is_absorbed: xfail -> FAIL', 'test_the_hidden_root_is_what_carries_the_annihilation: ok -> FAIL']
+  modem.modulation.test_one_arrow: ['test_the_counts_are_symmetric_about_the_start: xfail -> reached', 'test_which_meetings_break_baryon_number: ok -> FAIL']
+  modem.screen.test_raster: ['test_meetings_on_an_empty_raster_are_reversible: ok -> FAIL', 'test_the_log_and_history_follow_the_raster_both_ways: ok -> FAIL', 'test_passing_the_bit_keeps_every_additive_count_and_is_reversible: ok -> FAIL', 'test_annihilation_to_light_is_one_event_and_comes_back: ok -> FAIL', 'test_an_electron_and_a_late_positron_fuse_and_split_again: ok -> FAIL', 'test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves: ok -> FAIL']
+  machine.test_stateless: ['test_target_noether_every_rule_keeps_the_energy: xfail -> reached', 'test_the_window_has_meetings: ok -> FAIL', 'test_the_cut_holds_fusions_made_before_it: ok -> FAIL', 'test_a_fusing_raster_runs_back_past_its_first_tick: ok -> FAIL', 'test_the_full_hops_past_and_the_chronons_events_never_feed_back: ok -> FAIL']
+
+[chronons] (8 of 25 modules changed)
+  machine.test_conservation: ['<module>: None -> FAIL']
+  machine.test_cpt_sweep: ['test_target_cpt_chronons_annihilate: xfail -> reached', 'test_target_cpt_chronons_fuse: xfail -> reached', 'test_chronons_annihilate_mirrors: ok -> FAIL', 'test_chronons_fuse_mirrors: ok -> FAIL', 'test_places_reflect_mirrors: ok -> FAIL']
+  modem.modulation.test_one_arrow: ['test_target_the_wall_only_adds: ok -> FAIL']
+  machine.test_stateless: ['test_target_the_chronons_runs_back_from_its_chronons: ok -> FAIL', 'test_the_full_hops_past_and_the_chronons_events_never_feed_back: ok -> FAIL', 'test_the_chronons_steps_from_its_chronons_alone: ok -> FAIL']
+  machine.test_chronon: ['test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL']
+  modem.test_light: ['test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL']
+  modem.screen.test_places: ['test_a_reflection_parts_two_places: ok -> FAIL']
+  modem.test_seesaw: ['test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL']
+
+[modem] (9 of 25 modules changed)
+  observer.atoms.test_binding: ['test_fuse_meeting_merges_twelve_pairs_with_energy_unaccounted: ok -> FAIL']
+  machine.test_conservation: ['<module>: None -> FAIL']
+  machine.test_cpt_sweep: ['test_target_cpt_places_annihilate: xfail -> reached', 'test_target_cpt_places_reflect: xfail -> reached', 'test_places_annihilate_mirrors: ok -> FAIL', 'test_places_reflect_mirrors: ok -> FAIL']
+  modem.screen.test_meetings: ['test_the_merge_is_fusion: ok -> FAIL']
+  modem.modulation.test_one_arrow: ['test_target_the_wall_only_adds: ok -> FAIL']
+  machine.test_chronon: ['test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL']
+  modem.test_light: ['test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL']
+  modem.screen.test_places: ['test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet: ok -> FAIL', 'test_blocks_held_by_the_bond_keep_hydrogen_and_nest: ok -> FAIL', 'test_a_reflection_parts_two_places: ok -> FAIL']
+  modem.test_seesaw: ['test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL']
+
+[all] (15 of 25 modules changed)
+  observer.atoms.test_binding: ['test_fuse_meeting_merges_twelve_pairs_with_energy_unaccounted: ok -> FAIL']
+  collision.test_raster_guards: ['test_the_count_with_the_hidden_is_kept_through_fuse_and_wake: ok -> FAIL', 'test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing: ok -> FAIL', 'test_a_hidden_chronon_does_not_move_and_a_single_fusion_wakes_whole_at_any_tick: ok -> FAIL', 'test_target_every_fusion_on_the_raster_wakes_whole: ok -> FAIL', 'test_the_fusing_gas_forward_and_back_is_the_start_exactly: ok -> FAIL', 'test_the_visible_colour_of_a_fusing_raster_is_kept: ok -> FAIL']
+  machine.test_arrow: ['test_target_cpt_holds_for_fusion_both_ways: ok -> FAIL', 'test_the_forced_meetings_are_involutions_that_keep_the_counts: ok -> FAIL', 'test_the_forced_meetings_do_something: ok -> FAIL', 'test_hydrogen_fusing_both_ways_splits_at_the_next_tick: ok -> FAIL', 'test_the_reversals_are_involutions: ok -> FAIL']
+  machine.test_conservation: ['<module>: None -> FAIL']
+  machine.test_cpt: ['test_the_electron_runs_back_as_the_positron: ok -> FAIL', 'test_c_and_p_are_involutions_and_keep_the_counts: ok -> FAIL', 'test_what_c_p_and_the_reversal_do_to_the_sums: ok -> FAIL', 'test_cp_is_a_symmetry_of_every_meeting: ok -> FAIL']
+  machine.test_cpt_sweep: ['test_target_cpt_chronons_annihilate: xfail -> reached', 'test_target_cpt_chronons_fuse: xfail -> reached', 'test_target_cpt_places_annihilate: xfail -> reached', 'test_target_cpt_places_reflect: xfail -> reached', 'test_chronons_annihilate_mirrors: ok -> FAIL', 'test_chronons_fuse_mirrors: ok -> FAIL', 'test_places_annihilate_mirrors: ok -> FAIL', 'test_places_reflect_mirrors: ok -> FAIL']
+  machine.test_hidden_choices: ['test_the_sign_is_read_only_where_sigma_is_naught: ok -> FAIL', 'test_the_rasters_picture_does_not_see_the_choice: ok -> FAIL', 'test_the_choice_is_seen_only_in_the_link_places_of_the_two_that_meet: ok -> FAIL', 'test_an_odd_sign_table_keeps_cp: ok -> FAIL', 'test_a_sign_table_breaks_c_exactly_where_it_is_not_odd: ok -> FAIL']
+  modem.screen.test_meetings: ['test_target_a_bound_pair_holds_alone_and_splits_when_a_light_is_absorbed: xfail -> FAIL', 'test_the_hidden_root_is_what_carries_the_annihilation: ok -> FAIL', 'test_the_merge_is_fusion: ok -> FAIL']
+  modem.modulation.test_one_arrow: ['test_the_counts_are_symmetric_about_the_start: xfail -> reached', 'test_target_the_wall_only_adds: ok -> FAIL', 'test_which_meetings_break_baryon_number: ok -> FAIL']
+  modem.screen.test_raster: ['test_meetings_on_an_empty_raster_are_reversible: ok -> FAIL', 'test_the_log_and_history_follow_the_raster_both_ways: ok -> FAIL', 'test_passing_the_bit_keeps_every_additive_count_and_is_reversible: ok -> FAIL', 'test_annihilation_to_light_is_one_event_and_comes_back: ok -> FAIL', 'test_an_electron_and_a_late_positron_fuse_and_split_again: ok -> FAIL', 'test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves: ok -> FAIL']
+  machine.test_stateless: ['test_target_the_chronons_runs_back_from_its_chronons: ok -> FAIL', 'test_target_noether_every_rule_keeps_the_energy: xfail -> reached', 'test_the_window_has_meetings: ok -> FAIL', 'test_the_cut_holds_fusions_made_before_it: ok -> FAIL', 'test_a_fusing_raster_runs_back_past_its_first_tick: ok -> FAIL', 'test_the_full_hops_past_and_the_chronons_events_never_feed_back: ok -> FAIL', 'test_the_chronons_steps_from_its_chronons_alone: ok -> FAIL']
+  machine.test_chronon: ['test_a_chronon_and_its_opposite_annihilate_where_they_meet: ok -> FAIL']
+  modem.test_light: ['test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back: ok -> FAIL']
+  modem.screen.test_places: ['test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet: ok -> FAIL', 'test_blocks_held_by_the_bond_keep_hydrogen_and_nest: ok -> FAIL', 'test_a_reflection_parts_two_places: ok -> FAIL']
+  modem.test_seesaw: ['test_the_recoil_meeting_keeps_energy_and_momentum_in_the_chronons: ok -> FAIL']

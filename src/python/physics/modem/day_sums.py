@@ -12,6 +12,7 @@ Standard order: b = (3,6,8,15,10,6,3,1), <b,b> = 30, w b = b. Sums of the modem'
 from __future__ import annotations
 
 from fractions import Fraction
+from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
@@ -25,7 +26,13 @@ from physics.modem.readout import bits
 def day_vector(order: Sequence[int] | None = None) -> tuple[int, ...]:
     """b = sum_{t<30} w^(-t) theta, so that f(alpha) = <alpha, b> [L CRY-056].
     Standard order: (3,6,8,15,10,6,3,1), <b,b> = 30, w b = b."""
-    winv = word(tuple(reversed(applied(order))))
+    return _day_vector_of(tuple(applied(order)))
+
+
+@lru_cache(maxsize=None)
+def _day_vector_of(reflections: tuple[int, ...]) -> tuple[int, ...]:
+    """The day vector of the tick that applies these reflections: made once for each tick."""
+    winv = word(tuple(reversed(reflections)))
     x, b = np.array(THETA, dtype=np.int64), np.zeros(len(THETA), dtype=np.int64)
     for _ in range(DAY):
         b += x

@@ -228,6 +228,36 @@ def test_every_setting_is_read() -> None:
     assert unread == [], f"Settings nothing reads: {unread}"
 
 
+def test_an_override_gives_back_what_was_there() -> None:
+    """18 Dec: an override of a fraction of the turn (g, mass_angle, ...) put back a plain float, the value read at the
+    turn of the moment. From then on the ledger differed from DEFAULTS for the rest of the process: the disk cache
+    stood aside (physics.cache computes afresh off the defaults), and a later override of the turn no longer moved
+    the setting. The override gives back the value itself; snapshot, changed_since and restore say and undo a change."""
+    from physics import cache
+    was = config.snapshot()
+    try:
+        config.reset()
+        assert cache._is_default_state() and config.changed_since(config.snapshot()) == []
+        of_turn = [k for k, d in config.DEFAULTS.items() if isinstance(d.value, config.OfTurn)]
+        assert "g" in of_turn and "mass_angle" in of_turn, of_turn
+        for k in of_turn:
+            with config.override(**{k: 1.01 * float(config.get(k))}):
+                assert config.changed_since(config.snapshot()) == []
+                assert not cache._is_default_state()
+            assert type(config.setting(k).value) is config.OfTurn, (k, type(config.setting(k).value))
+            assert cache._is_default_state(), k
+            with config.override(turn=1):                       # the setting still moves with the turn
+                assert abs(config.get(k) - float(config.DEFAULTS[k].value.part)) < 1e-15, k
+        before = config.snapshot()
+        config.set("g", 0.5)
+        config.set("meeting_weights", "wave")
+        assert config.changed_since(before) == ["g", "meeting_weights"]
+        config.restore(before)
+        assert config.changed_since(before) == [] and cache._is_default_state()
+    finally:
+        config.restore(was)
+
+
 if __name__ == "__main__":
     for name in sorted(n for n in globals() if n.startswith("test_")):
         globals()[name]()

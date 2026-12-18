@@ -237,6 +237,20 @@ def test_the_information_a_meeting_loses_by_inner_product() -> None:
     assert t == {-2: math.log2(120), -1: math.log2(29), 0: math.log2(7), 1: 0.0, 2: 0.0}
 
 
+def test_the_weightings_are_the_settings_values_and_no_other_is_read() -> None:
+    """meeting.WEIGHTINGS is the Setting's value with its alternatives, in order; a weighting outside it is refused
+    (before, any other word was silently read as 'count')."""
+    st = config.DEFAULTS["meeting_weights"]
+    assert D.WEIGHTINGS == (st.value, *st.alternatives), (D.WEIGHTINGS, st.value, st.alternatives)
+    with config.override(meeting_weights="no such weighting"):
+        try:
+            D.outcome_weights(_electrons()[0])
+        except ValueError as err:
+            assert "no such weighting" in str(err), err
+        else:
+            raise AssertionError("an unknown meeting_weights was read as one of the four")
+
+
 def test_the_mean_information_a_meeting_loses() -> None:
     """Lead: over the 240 x 240 ordered meetings (240 opposite, 13440 at -1, 30240 at 0, 13440 at +1, 240 equal) the
     mean loss is (240 log2 120 + 13440 log2 29 + 30240 log2 7) / 57600 bits."""

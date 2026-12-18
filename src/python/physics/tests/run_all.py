@@ -21,7 +21,9 @@ The run says by itself where it stalls, and stops (18 Dec: a full run sat silent
     A small watchdog process does it from outside (WATCHDOG): a thread or a Python signal handler inside never runs
     while a C loop holds the interpreter's lock;
   - levels as tools/levels.py and tools/commit.py read them: a module stating `LEVEL = 2` is run only with --level 2;
-    without it, the last line lists every module left out.
+    without it, the last line lists every module left out;
+  - a test that leaves a setting changed is a FAIL naming the setting, and the ledger is put back before the next test
+    (off the defaults physics.cache computes everything afresh, so one setting left changed slows every test after it).
 """
 from __future__ import annotations
 
@@ -38,6 +40,7 @@ from collections import Counter
 from types import ModuleType
 from typing import Callable, Sequence, cast
 
+from physics import config
 from . import (registry, test_ansatze, test_cache, test_order_in_use, test_order_sweep, test_numwatch, test_targets, test_run_all, test_hypercube_page, test_numbers, test_config,
                test_objects, test_paper, test_abstract, test_one_text, test_paper_sheets, test_screen_figure,
                test_sides, test_site_status, test_touched, test_introductions, test_procedure,
@@ -380,6 +383,7 @@ def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]],
             print(f"start {label} {name}", flush=True)
             if watch is not None:
                 watch.started(limit, label, name)
+            before = config.snapshot()
             try:
                 r = fn()
                 mark, msg = ("skip", "returned skip") if r == "skip" else ("ok", "")
@@ -390,6 +394,10 @@ def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]],
             finally:
                 if watch is not None:
                     watch.ended()
+            left = config.changed_since(before)
+            if left:        # a setting not put back: off the defaults the disk cache stands aside for every later test
+                config.restore(before)
+                mark, msg = "FAIL", (msg + "; " if mark == "FAIL" else "") + "left the ledger changed: " + ", ".join(left)
         dt = time.time() - t0
         results.append((label, name, mark))
         print(f"{mark:4s}  {_id(name):9s} {name}  ({dt:.1f}s) {msg}", flush=True)

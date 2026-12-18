@@ -53,10 +53,18 @@ def eps(a: Root, b: Root) -> int:
     return -1 if s % 2 else 1
 
 
+@lru_cache(maxsize=None)
+def _perm_of(entries: bytes) -> NDArray[np.int64]:
+    """The permutation of the roots by the matrix of these entries: made once for each matrix, not to be written to."""
+    w = np.frombuffer(entries, dtype=np.int64).reshape(RANK, RANK)
+    perm = np.array([INDEX[act(w, r)] for r in ROOTS], dtype=np.int64)
+    perm.setflags(write=False)
+    return perm
+
+
 def tick_perm() -> NDArray[np.int64]:
-    """Index of w a for every root a."""
-    w = tick_matrix()
-    return np.array([INDEX[act(w, r)] for r in ROOTS], dtype=np.int64)
+    """Index of w a for every root a (the tick asked at the call; one permutation a tick, read only)."""
+    return _perm_of(np.ascontiguousarray(tick_matrix(), dtype=np.int64).tobytes())
 
 
 def corner_matrix(standing: Iterable[Root], signed: bool = True) -> NDArray[np.int64]:

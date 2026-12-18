@@ -106,6 +106,24 @@ def test_the_rotated_cube_over_the_sis_length_mass_and_kelvin() -> None:
     assert sorted(C.positive_roots_filled(frame="SI")) == [(0, 0, 1), (0, 1, 0), (1, -1, -1), (1, 0, -1), (1, 0, 0)]
 
 
+def test_the_frames_are_named_by_their_axes() -> None:
+    """Each frame is read over its own named axes: (L, M, bit), the SI's (L, M, Theta), and (tick, bit); a constant
+    has one exponent per axis, and a frame that is neither is refused (before, any other word was read as 'bit')."""
+    assert set(C.FRAMES) == {"bit", "SI"}
+    assert C.FRAMES["bit"] == (C.FRAME_AXES, C.ON_FRAME_AXES) and C.FRAMES["SI"] == (C.SI_FRAME_AXES, C.ON_SI_FRAME_AXES)
+    for axes, on in C.FRAMES.values():
+        assert all(len(v) == len(axes) for v in on.values()), (axes, on)
+        assert len(C.over_axes((1, 1, 1), frame="SI" if axes is C.SI_FRAME_AXES else "bit")) == len(axes)
+    assert all(len(v) == len(C.TICK_AND_BIT) for v in C.ON_TICK_AND_BIT.values())
+    assert len(C.over_tick_and_bit("G")) == len(C.TICK_AND_BIT)
+    try:
+        C.over_axes("hbar", frame="no such frame")
+    except ValueError as err:
+        assert "no such frame" in str(err), err
+    else:
+        raise AssertionError("an unknown frame was read as the bit's")
+
+
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

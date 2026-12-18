@@ -2051,8 +2051,9 @@ def reset(name: str | None = None) -> None:
 
 @contextmanager
 def override(**kwargs: Any):
-    """Temporarily override settings in `SETTINGS` and restore previous values on exit."""
-    prev = {k: copy.deepcopy(get(k)) for k in kwargs}
+    """Temporarily override settings in `SETTINGS` and restore previous values on exit: the values themselves, so a
+    fraction of the turn (OfTurn) comes back as one and not as the float read at the turn of the moment."""
+    prev = {k: copy.deepcopy(setting(k).value) for k in kwargs}
     try:
         for k, v in kwargs.items():
             set(k, v)
@@ -2060,6 +2061,23 @@ def override(**kwargs: Any):
     finally:
         for k, v in prev.items():
             set(k, v)
+
+
+def snapshot() -> dict[str, Any]:
+    """The live value of every setting, copied: what `changed_since` compares with and `restore` puts back."""
+    return {k: copy.deepcopy(s.value) for k, s in SETTINGS.items()}
+
+
+def changed_since(before: dict[str, Any]) -> list[str]:
+    """The settings whose live value differs, in type or in value, from a snapshot's (sorted)."""
+    return sorted(k for k, v in before.items()
+                  if type(SETTINGS[k].value) is not type(v) or SETTINGS[k].value != v)
+
+
+def restore(before: dict[str, Any]) -> None:
+    """Put every setting back to a snapshot's value."""
+    for k, v in before.items():
+        SETTINGS[k].value = copy.deepcopy(v)
 
 
 def by_kind(kind: str) -> list[Setting]:

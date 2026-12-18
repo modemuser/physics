@@ -182,6 +182,34 @@ def test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor() 
     assert len({b - a for a, b in zip(c.multiply_adds, c.multiply_adds[1:])}) == 1
 
 
+def test_the_ticks_permutation_and_the_day_vector_are_made_once_for_each_tick() -> None:
+    """Shaken (18 Dec): the tick's permutation of the 240 roots and the day vector b = sum_t w^-t theta are properties of
+    the tick; they were made again at every call (12 000 permutations for one steady part, 220 000 day vectors for one
+    count of meetings). Each is made once for a tick, cannot be written to, and follows the tick: under the other tick
+    element (config tick_element) both are that element's, and the nine reflections' again afterwards."""
+    from physics import config
+    from physics.machine import tick
+    from physics.math.e8 import THETA, act, inner, word
+    from physics.modem import day_sums
+    perm, b = F.tick_perm(), day_sums.day_vector()
+    assert F.tick_perm() is perm and day_sums.day_vector() is b
+    assert not perm.flags.writeable
+    w = tick.tick_matrix()
+    assert [int(k) for k in perm] == [INDEX[act(w, r)] for r in ROOTS]
+    assert all(day_sums.day_sum(r) == sum(inner(act(np.linalg.matrix_power(w, t), r), THETA) for t in range(DAY))
+               for r in ROOTS[:12])
+    with config.override(tick_element="eight reflections"):
+        w8 = tick.tick_matrix()
+        assert not np.array_equal(w8, w)
+        assert [int(k) for k in F.tick_perm()] == [INDEX[act(w8, r)] for r in ROOTS]
+        winv = word(tuple(reversed(tick.applied())))
+        x, b8 = np.array(THETA, dtype=np.int64), np.zeros(len(THETA), dtype=np.int64)
+        for _ in range(DAY):
+            b8, x = b8 + x, winv @ x
+        assert day_sums.day_vector() == tuple(int(v) for v in b8) != b
+    assert F.tick_perm() is perm and day_sums.day_vector() is b
+
+
 def main() -> int:
     return run_module(globals())
 

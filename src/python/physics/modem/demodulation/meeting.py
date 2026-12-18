@@ -374,6 +374,8 @@ def outcome_weights(e: int, c: int = +1, sizes: Sequence[int] | None = None) -> 
     meeting_by_demodulation's) of the pair state e(1) e+(2) + c e+(1) e(2) at tick 0; outcomes of weight nought are
     kept with 0."""
     how = config.get("meeting_weights")
+    if how not in WEIGHTINGS:
+        raise ValueError(f"config meeting_weights must be one of {WEIGHTINGS}, got {how!r}")
     a, b = e8.ROOTS[e], e8.ROOTS[int(E.NEG[e])]
     out: dict[Outcome, float] = {}
     sets = meet(a, b, sizes=sizes)

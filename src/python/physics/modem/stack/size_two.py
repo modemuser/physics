@@ -92,12 +92,11 @@ def link_excess(root: Root, k_min: int = 1, ticks: int = YEAR, order: str = L.DE
     """max over windows k >= k_min (inside `ticks`) of sum_j |c_j(t + k) - c_j(t)| - k: links travelled beyond one a
     tick. The link order and the day both repeat within a year (120 ticks), so two years cover every window."""
     path = link_path(root, 2 * ticks, order, reading)
-    best = -10 ** 9
-    for t0 in range(ticks):
-        for k in range(k_min, ticks + 1):
-            d = sum(abs(a - b) for a, b in zip(path[t0 + k], path[t0]))
-            best = max(best, d - k)
-    return best
+    whole = all(isinstance(x, int) for p in path for x in p)
+    den = 1 if whole else int(np.lcm.reduce([Fraction(x).denominator for p in path for x in p]))
+    c = np.array([[int(x * den) for x in p] for p in path], dtype=np.int64)       # the path in whole 1/den
+    best = max(int(np.abs(c[k:k + ticks] - c[:ticks]).sum(axis=1).max()) - k * den for k in range(k_min, ticks + 1))
+    return best if whole else Fraction(best, den)
 
 
 def interval(u) -> int:

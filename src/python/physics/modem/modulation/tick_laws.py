@@ -10,6 +10,7 @@ The durations are physics.math.alphabet's: the tick ℵ = 1, the hour ℷ = 10, 
     year()                      ℶ = 4ℸ
     fine_structure(u)           alpha_em = alpha_W (1 - u^2)/4 = (1 - u^2)/ℶ = alpha omega/ℸ;  1/128 at u = -1/4
     gravitational_coupling(u)   alpha_G = alpha_em 2^-gravity_halvings = alpha_em 2^-ℶ
+    weak_count_halved()         weak_per_day 2^-gravity_halvings = 2^-ℶ: the two settings as one number (CRY-NEW-579)
     universe_count(alpha_G)     N = universe_combinations/alpha_G^2,  N alpha_G^2 = 16ℶ = 1920
 
 PUT IN (config): strong_per_day = 3; ansätze (config, since 16 Dec): weak_per_day = 1, gravity_halvings = 120 = ℶ,
@@ -73,11 +74,32 @@ def fine_structure(u: Fraction) -> Fraction:
     return weak_coupling() * (1 - u * u) / 4
 
 
+def weak_count_halved() -> Fraction:
+    """weak_per_day x 2^-gravity_halvings: the one number through which the two settings enter gravity's coupling,
+    alpha_G(u) = (1 - u^2)/(4ℸ) x weak_per_day 2^-gravity_halvings (gravitational_coupling).
+    The relation (run 2796, CRY-NEW-579; found by a scan of the ledger, not derived):
+
+        weak_per_day x 2^-gravity_halvings = 2^-ℶ,   ℶ = 4ℸ = 120 the year (year()),
+
+    so the bare alpha_G is 2^-127 at the hinge on the whole line (gravity_halvings, weak_per_day) = (120 + k, 2^k), and
+    the two settings are one constraint for gravity, not two dials. What breaks the line back to (120, 1):
+    alpha_W = weak_per_day/ℸ and alpha_em = alpha_W (1 - u^2)/4 double with every step along it, and with them the
+    proton's screening of alpha_G (1/alpha_em = 128/weak_per_day at the hinge) and the weak freeze-out; they pin
+    weak_per_day = 1, and the relation then pins gravity_halvings = ℶ.
+    Tested: tests/modem/modulation/test_mass_scale.test_the_weak_count_halved_is_two_to_the_minus_the_year.
+    ansatz: weak_per_day
+    ansatz: gravity_halvings"""
+    return Fraction(config.get("weak_per_day"), 2 ** config.get("gravity_halvings"))
+
+
 def gravitational_coupling(u: Fraction) -> Fraction:
     """alpha_G = G m^2/(hbar c) = alpha_em 2^-gravity_halvings = (1 - u^2)/ℶ x 2^-ℶ; 2^-127 at the hinge (run 2530).
+    The settings weak_per_day and gravity_halvings enter only as weak_count_halved() (CRY-NEW-579):
+    alpha_G = (1 - u^2)/(4ℸ) x weak_per_day 2^-gravity_halvings.
     pi-free: the pi of Gauss and Einstein (4 pi G, 8 pi G) comes with the projection onto a sphere.
     ansatz: gravity_halvings"""
-    return fine_structure(u) / 2 ** config.get("gravity_halvings")
+    u = Fraction(u)
+    return (1 - u * u) / (4 * DALETH) * weak_count_halved()
 
 
 def universe_count(alpha_G: float | Fraction) -> float:

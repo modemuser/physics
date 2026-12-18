@@ -162,6 +162,11 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Put-in Bohr radius in net links for kernel mode (gives g = pi / (tan(m) a_B))",
             kind="numerics",
             used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.light.fock.coupling"),
+            to_find="One constraint with electric_coupling and mass_angle (run 2796, CRY-NEW-580, found by a scan, in "
+                    "code as observer.atoms.on_the_net.electric_bohr_length): a_B tan(mass_angle) electric_coupling "
+                    "= pi, the kernel potential is the electric potential at this length; to find: why the Bohr "
+                    "length is pi over tan m times the coupling with the coupling an eighth of the turn (the "
+                    "coupling from the charges' own meeting, not put in), which would leave a_B no number of its own",
             alternatives=(2.0, 6.0, 8.0),
         ),
         Setting(
@@ -347,7 +352,13 @@ def _make_defaults() -> dict[str, Setting]:
             value=OfTurn(Fraction(1, 8)),
             meaning="Put-in electromagnetic coupling g_em for signed BitStream electric potential V_em(r) = g_em * Q1 * Q2 * K(r) (charge sign Q1*Q2 comes from BitStream signs; strength is put in)",
             kind="numerics",
-            used_by=("observer.matter.thermo.information.electric_potential", "observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.targets.score"),
+            used_by=("observer.matter.thermo.information.electric_potential", "observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_raw", "observer.atoms.targets.score",
+                     "observer.atoms.on_the_net.electric_bohr_length"),
+            to_find="One constraint with a_B and mass_angle (run 2796, CRY-NEW-580, found by a scan, in code as "
+                    "observer.atoms.on_the_net.electric_bohr_length): a_B tan(mass_angle) electric_coupling = pi "
+                    "(and g, the kernel's strength, is the same eighth of the turn); to find: the strength of the "
+                    "electric potential from the structure (it stands for alpha), so that the Bohr length "
+                    "pi/(tan m g_em) follows and the three numbers a_B, g and electric_coupling are one",
             alternatives=(OfTurn(Fraction(1, 12)), OfTurn(Fraction(1, 4))),
         ),
         Setting(
@@ -1613,12 +1624,16 @@ def _make_defaults() -> dict[str, Setting]:
             value=1,
             meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived; an ansatz since 16 Dec)",
             kind="ansatz",
-            used_by=("modem.modulation.tick_laws.weak_coupling", "modem.projection.weak_coupling"),
+            used_by=("modem.modulation.tick_laws.weak_coupling", "modem.projection.weak_coupling",
+                     "modem.modulation.tick_laws.weak_count_halved"),
             reaches=("test_alpha_W_and_alpha_s_in_quantum_is_alpha_over_sin_squared_theta",
                      "test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass"),
             to_find="alpha_W from the structure the way the reading point's 3/8 comes from E8's roots (a share of the "
                     "structure set equal to an angle of E8); 1/alpha_2(M_Z) = 29.585 asks for more than one per tick "
-                    "(test_alpha_w_at_mz_is_the_pdgs, an expected failure)",
+                    "(test_alpha_w_at_mz_is_the_pdgs, an expected failure). One constraint with gravity_halvings "
+                    "(run 2796, CRY-NEW-579, found by a scan, in code as tick_laws.weak_count_halved): "
+                    "weak_per_day 2^-gravity_halvings = 2^-120; to find: why gravity reads the weak count halved "
+                    "once per tick of the year, so that the relation is derived and one of the two settings goes",
             alternatives=(0, 2, 3),
         ),
         Setting(
@@ -1636,7 +1651,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="ansatz",
             used_by=("modem.modulation.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling",
                      "modem.modulation.mass_scale.halvings_exponent",
-                     "modem.modulation.mass_scale.reading_for_coupling"),
+                     "modem.modulation.mass_scale.reading_for_coupling",
+                     "modem.modulation.tick_laws.weak_count_halved"),
             reaches=("test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty",
                      "test_target_the_hubble_constant_from_the_package_is_plancks",
                      "test_alpha_G_in_einstein_is_half_the_schwarzschild_radius_over_the_compton_wavelength",
@@ -1645,7 +1661,12 @@ def _make_defaults() -> dict[str, Setting]:
                      "test_information_in_einstein_is_the_bekenstein_bound",
                      "test_the_proton_mass_is_the_planck_mass_times_the_root_of_the_coupling_the_proton_reads"),
             to_find="why the charge's coupling is halved once per tick of the body, 120 times, to give gravity's: a "
-                    "mechanism from the stack (one halving a tick of the year), not the count match on CODATA's alpha_G",
+                    "mechanism from the stack (one halving a tick of the year), not the count match on CODATA's alpha_G. "
+                    "One constraint with weak_per_day (run 2796, CRY-NEW-579, found by a scan, in code as "
+                    "tick_laws.weak_count_halved): weak_per_day 2^-gravity_halvings = 2^-120, the bare alpha_G the "
+                    "same on the line (120 + k, 2^k); to find: why the halvings are 120 = 4 x 30, the year's ticks "
+                    "(four frames of a day of thirty), and why they halve the weak count, which would turn the "
+                    "relation from found into derived and leave gravity no setting of its own",
             alternatives=(60, 119, 121, 240),
         ),
         Setting(

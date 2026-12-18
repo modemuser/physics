@@ -971,7 +971,7 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "observer": (r"isotropic, statistical", _BR + "test_the_screens_far_view_is_isotropic_for_tensors_of_rank_two_and_four")},
     "holography": {
         "machine": (r"each holon carries the whole: its $\fn{math.counts.ROOT_COUNT}$ chronons are its edges", _BR + "test_each_holon_touches_240_others_along_its_chronons"),
-        "modem": (r"the screen: the area bound holds, each leg of the bracket an isometry, Cardy's growth",
+        "modem": (r"the screen: the area bound holds to $n = 159$ (fails from $160$), each leg of the bracket an isometry, Cardy's growth",
                   _BR + "test_target_the_states_of_a_region_are_bounded_by_its_boundary"),
         "observer": (r"the bulk, hyperbolic, its boundary the screen", _BB + "test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell_inflation")},
     "projection": {
@@ -1017,7 +1017,6 @@ THREE_SIDES_PUBLISHED: dict[tuple[str, str], str] = {
     ("growth", "observer"): "Boyle, Dickens and Flicker 2020: Pisot inflation of the boundary quasicrystal",
     ("numbers", "observer"): "Lehmer 1933: the smallest known Salem number",
     ("seen as", "modem"): "de Bruijn 1981: the Penrose tiling's vertex set",
-    ("holography", "modem"): "'t Hooft 1993, Susskind 1995: the area bound",
     ("holography", "observer"): "Boyle, Dickens and Flicker 2020: the bulk and its boundary quasicrystal",
 }
 

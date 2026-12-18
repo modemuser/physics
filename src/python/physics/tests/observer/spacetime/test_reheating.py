@@ -172,10 +172,11 @@ def test_target_the_vacuum_today_makes_no_bodies_at_the_density_the_meetings_lea
 def test_target_the_crowd_temperature_is_t0_one_plus_z() -> None:
     """Target (CRY-1570; Fixsen 2009 and the CMB's T(z) = T_0 (1 + z), Planck 2018): as the density of lights rises by
     (1 + z)^3 into the past, the package's temperature from the shares rises by 1 + z, at last scattering z_*
-    (Planck 2018) and at nucleosynthesis."""
+    (Planck 2018) and at nucleosynthesis (tolerance: 0.01, 1% scaling-law target band against ~0.02% errors on T_0 and z_*)."""
     R = _R()
     z_star = planck.table2("z_star")[0]
     for z in (z_star, 1e9):                                          # number: last scattering and nucleosynthesis
+        # tolerance: 0.01 (1%), target scaling-law band across z_* and BBN
         assert abs(R.crowd_rise(_t0(), _unit_kelvin(), z) / (1 + z) - 1) < 0.01
 
 

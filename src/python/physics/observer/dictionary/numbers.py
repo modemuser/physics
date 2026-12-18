@@ -35,7 +35,45 @@ from physics.math.e8 import Root
 from physics.observer.dictionary import names as _names
 from physics.observer.dictionary.names import (AtomLabel, CarrierLabel, HADRON, HadronLabel, KIND_NAMES,
                                                LEPTON_FLAVOURS, MULTIPLET, NucleusLabel, QUARK_FLAVOURS, TRIALITY,
-                                               carrier, kind_of_name, name, reflection_order)
+                                               carrier, kind_of_name)
+
+
+# ---------------------------------------------------------------- the names under the order in use (run 2796)
+# Which root carries which name under the order of the nine reflections in use is calculated: it reads a setting, so it
+# stands here, not in the names (which read none). The package's name, of, root_name, root_label and vertex_names are
+# these; the names part keeps the same functions with the order as an argument.
+
+def reflection_order() -> tuple[int, ...]:
+    """the order of the nine reflections in use, asked of the tick at the call (machine.tick.order_in_use: the setting
+    is the tick's, not the dictionary's): the order the dictionary hands to math.kind, so its names are read off the
+    frames of the tick its readings come from"""
+    from physics.machine import tick
+    return tick.order_in_use()
+
+
+def name(r: Any) -> str:
+    """the field's name of a root (or of a root's Particle) under the order in use"""
+    return _names.name(r, reflection_order())
+
+
+def of(field: str, places: tuple[int, ...] | None = None) -> list[Any]:
+    """every root's Particle that carries the name `field` under the order in use, optionally on given ring places"""
+    return _names.of(field, places, reflection_order())
+
+
+def root_name(r: Root) -> str:
+    """the one name of a root under the order in use"""
+    return _names.root_name(Root(r), reflection_order())
+
+
+def root_label(i: int) -> str:
+    """the name of the root of index i with its places, under the order in use"""
+    return _names.root_label(i, reflection_order())
+
+
+def vertex_names(row: dict[str, Any]) -> dict[str, Any]:
+    """a row of modem.screen.raster.vertices with its roots named, under the order in use"""
+    return _names.vertex_names(row, reflection_order())
 
 
 # ---------------------------------------------------------------- a carrier's charge, and the hour's pair

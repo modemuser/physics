@@ -77,14 +77,16 @@ CHART_HOMES = ("physics.tests.observer.nuclei.", "physics.tests.observer.matter.
 # alphabet's turn
 TICK = frozenset({"reflection_order", "tick_element"})
 RING = frozenset({"ring_place_set_aside"})
+ORDER = frozenset({"reflection_order"})     # run 2796: a name is read off the frames of the tick's order in use
 NUMBER_READS: dict[str, frozenset[str]] = {
     **{k: TICK for k in ("reading", "charge_squared", "hour_pair", "colour", "raster_colour", "colour_by_window",
                          "c_image", "direction", "weinberg_angle", "neutral", "machine", "spin", "body_roots", "check")},
     "charge": TICK | RING,      # of a root the tick's; of a hadron, a nucleus or an atom its quark roots' ring place too
-    **{k: RING for k in ("baryon_number", "lepton_number", "b_minus_l", "ring_place_set_aside", "generation_places",
-                         "fermion_roots", "generations_reading_a", "higgs_roots", "lepton_doublet_roots", "roots",
-                         "quark_content", "electrons")},
-    **{k: frozenset() for k in ("cp", "parity_hand", "meeting_direction", "parallel", "generations_reading_b")},
+    **{k: RING for k in ("ring_place_set_aside", "generation_places")},
+    **{k: RING | ORDER for k in ("baryon_number", "lepton_number", "b_minus_l", "fermion_roots", "generations_reading_a",
+                                 "higgs_roots", "lepton_doublet_roots", "roots", "quark_content", "electrons")},
+    **{k: ORDER for k in ("name", "of", "root_name", "root_label", "vertex_names", "parity_hand")},
+    **{k: frozenset() for k in ("cp", "meeting_direction", "parallel", "generations_reading_b")},
     "ion": frozenset({"chart_layer", "reflection_order", "shell_drop", "turn"}),
 }
 
@@ -115,9 +117,10 @@ def test_the_dictionary_is_one_package_of_names_and_numbers() -> None:
     D = importlib.import_module(DICTIONARY)
     names, numbers = importlib.import_module(NAMES), importlib.import_module("physics.observer.dictionary.numbers")
     assert hasattr(D, "__path__")
-    for part, held in ((names, ("name", "of", "KIND_NAMES", "HADRONS", "NucleusLabel", "ELEMENTS", "PDG_FERMION",
+    for part, held in ((names, ("KIND_NAMES", "HADRONS", "NucleusLabel", "ELEMENTS", "PDG_FERMION",
                                 "TEXTBOOK", "UNITS", "CARRIERS", "SOLIDS", "BODIES")),
-                       (numbers, ("charge", "charge_squared", "hour_pair", "baryon_number", "lepton_number",
+                       (numbers, ("name", "of", "root_label",       # under the order in use: calculated (run 2796)
+                                  "charge", "charge_squared", "hour_pair", "baryon_number", "lepton_number",
                                   "b_minus_l", "cp", "parity_hand", "c_image", "weinberg_angle", "neutral",
                                   "generation_places", "fermion_roots", "roots", "quark_content", "electrons",
                                   "machine", "spin", "ion", "body_roots", "reading", "check"))):
@@ -168,13 +171,16 @@ with tracer.capture("import") as cap:
 out["import"] = {"reads": sorted(cap.reads),
                  "loaded": sorted(m for m in set(sys.modules) - before if m.startswith("physics"))}
 from physics.math import e8
-with tracer.capture("names") as cap:
+from physics.observer.dictionary import names as N    # the names part itself: its name, of, root_name, root_label and
+with tracer.capture("names") as cap:                  # vertex_names take the order as an argument (run 2796)
     x = []
-    for r in e8.ROOTS:
-        x += [D.name(r), D.root_name(r)]
-    x += [D.root_label(i) for i in range(len(e8.ROOTS))]
-    x += [D.vertex_names({"a": 0, "b": 1, "c": 2, "d": -1, "period": 3})]
-    x += [D.of(n) for n in D.KIND_NAMES.values()] + [D.kind_of_name(n) for n in D.KIND_NAMES.values()]
+    for o in (None, (0, 1, 2, 3, 4, 5, 6, 7, 8)):
+        for r in e8.ROOTS:
+            x += [N.name(r, o), N.root_name(r, o)]
+        x += [N.root_label(i, o) for i in range(len(e8.ROOTS))]
+        x += [N.vertex_names({"a": 0, "b": 1, "c": 2, "d": -1, "period": 3}, o)]
+        x += [N.of(n, None, o) for n in D.KIND_NAMES.values()]
+    x += [D.kind_of_name(n) for n in D.KIND_NAMES.values()]
     x += [D.nucleus_name(A, Z) for Z in range(1, 120) for A in (Z, 2 * Z + 1)] + [D.nucleus_name(386, 146)]
     x += [D.element_z(e) for e in D.ELEMENTS] + [D.nucleus(n.name) for n in D.NUCLEI]
     x += [D.atom(2 * Z, Z) for Z in range(1, 20)] + [n.nucleons for n in D.NUCLEI] + [h.kind for h in D.HADRONS]
@@ -183,6 +189,11 @@ out["names"] = {"reads": sorted(cap.reads)}
 names_callers = {k: sorted(v) for k, v in tracer.caller_reads.items()}
 e, he4, h = e8.ROOTS[0], D.nucleus("helium-4"), D.HADRON["proton"]
 NUMBERS = {
+    "name": lambda: [D.name(r) for r in e8.ROOTS],
+    "of": lambda: [D.of(n) for n in D.KIND_NAMES.values()],
+    "root_name": lambda: [D.root_name(r) for r in e8.ROOTS],
+    "root_label": lambda: [D.root_label(i) for i in range(len(e8.ROOTS))],
+    "vertex_names": lambda: D.vertex_names({"a": 0, "b": 1, "c": 2, "d": -1, "period": 3}),
     "reading": lambda: D.reading(e),
     "charge": lambda: [D.charge(e), D.charge(h), D.charge(he4), D.charge(D.atom(4, 2))],
     "charge_squared": lambda: [D.charge_squared(c, e) for c in D.CARRIERS],

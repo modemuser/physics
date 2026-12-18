@@ -1,8 +1,8 @@
 {
  "version": 1,
- "elapsed_seconds": 4.898,
+ "elapsed_seconds": 14.376,
  "n_modules": 292,
- "n_edges": 1489,
+ "n_edges": 1488,
  "reads_included": true,
  "sides": {
   "all_imports": {
@@ -50,9 +50,9 @@
    },
    "settings": {
     "n_modules": 1,
-    "Ca": 74,
+    "Ca": 73,
     "Ce": 3,
-    "I": 0.038961
+    "I": 0.039474
    },
    "space-time": {
     "n_modules": 25,
@@ -112,9 +112,9 @@
    },
    "settings": {
     "n_modules": 1,
-    "Ca": 74,
+    "Ca": 73,
     "Ce": 3,
-    "I": 0.038961
+    "I": 0.039474
    },
    "space-time": {
     "n_modules": 25,
@@ -188,11 +188,11 @@
    },
    "settings": {
     "n_modules": 1,
-    "Ca": 74,
+    "Ca": 73,
     "Ce_modules": 3,
     "Ce_settings": 0,
     "Ce": 3,
-    "I": 0.038961
+    "I": 0.039474
    },
    "space-time": {
     "n_modules": 25,
@@ -250,13 +250,13 @@
   {
    "module": "physics.config",
    "side": "settings",
-   "Ca": 74,
+   "Ca": 73,
    "Ce": 3,
-   "I": 0.038961,
+   "I": 0.039474,
    "Ca_phys": 0,
    "Ce_phys": 0,
    "Ce_settings": 0,
-   "I_combined": 0.038961
+   "I_combined": 0.039474
   },
   {
    "module": "physics.data",
@@ -2044,12 +2044,12 @@
    "module": "physics.observer.dictionary.names",
    "side": "dictionary",
    "Ca": 11,
-   "Ce": 4,
-   "I": 0.266667,
+   "Ce": 3,
+   "I": 0.214286,
    "Ca_phys": 11,
    "Ce_phys": 3,
    "Ce_settings": 0,
-   "I_combined": 0.266667
+   "I_combined": 0.214286
   },
   {
    "module": "physics.observer.dictionary.numbers",
@@ -3486,13 +3486,13 @@
   {
    "module": "physics.config",
    "side": "settings",
-   "Ca": 74,
+   "Ca": 73,
    "Ce": 3,
-   "I": 0.038961,
+   "I": 0.039474,
    "Ca_phys": 0,
    "Ce_phys": 0,
    "Ce_settings": 0,
-   "I_combined": 0.038961
+   "I_combined": 0.039474
   },
   {
    "module": "physics.math.kind",

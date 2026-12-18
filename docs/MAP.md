@@ -1893,7 +1893,7 @@ The big names the climb aims at, each on the one record that states the law on t
 
 ## Established results
 
-208 established results: 43 filled, 4 escaped, 55 in part, 10 different, 3 evaded, 5 not evaded, 18 not decided, 1 broken, 69 hollow.
+208 established results: 43 filled, 4 escaped, 49 in part, 10 different, 3 evaded, 5 not evaded, 18 not decided, 1 broken, 75 hollow.
 
 An established result is a published or measured result about objects the framework also has (a measured value, a published theorem or derivation, or a published objection), listed before it is tested (`registry/established.json`; the full text is `notes/HOLLOW-DIAMONDS.md`; drawn on the map as a diamond). Observations are targets, not put-ins. The list of everything green, named laws and established results, is `ESTABLISHED.md`. States: filled; escaped: a no-go theorem that does not apply, for a stated reason; filled in part or on a condition; different: the framework gives a definite other answer; evaded by incompleteness: a no-go theorem escaped only because something is not yet specified; not evaded: the no-go theorem bites; not decided; broken: the framework cannot reach it as it stands; hollow: listed, not yet tried.
 
@@ -2061,17 +2061,17 @@ An established result is a published or measured result about objects the framew
 | H-160 | Oganesson-294 inside the nuclide table's end | 2 | filled | `CRY-NEW-506` |
 | H-161 | Temperature of a moving body and the CMB dipole (Landsberg; Planck) | 1 | filled | `CRY-NEW-505` |
 | H-162 | Hydrogen's measured transitions and their Birge ratio (CODATA 2022) | 2 | in part | `CRY-NEW-448`, `CRY-NEW-504` |
-| H-163 | Special relativity: the full 3+1 Lorentz group SO+(3,1) | 1 | in part | `CRY-NEW-571` |
+| H-163 | Special relativity: the full 3+1 Lorentz group SO+(3,1) | 1 | hollow | `CRY-NEW-571` |
 | H-164 | Galilean velocity addition and absolute time (v/c -> 0 limit) | 2 | filled | `CRY-075`, `CRY-733` |
 | H-165 | Thomas precession from non-collinear Lorentz boosts | 2 | hollow |  |
-| H-166 | CPT theorem for local Lorentz-invariant dynamics | 1 | in part | `CRY-NEW-512`, `CRY-NEW-513`, `CRY-NEW-514`, `CRY-NEW-545` |
+| H-166 | CPT theorem for local Lorentz-invariant dynamics | 1 | hollow | `CRY-NEW-512`, `CRY-NEW-513`, `CRY-NEW-514`, `CRY-NEW-545` |
 | H-167 | Spin-statistics theorem from microcausality and SO+(3,1) | 1 | hollow |  |
 | H-168 | Yang-Mills non-abelian gauge field equations | 1 | hollow |  |
-| H-169 | Electroweak symmetry breaking and the Fermi constant | 1 | in part | `CRY-NEW-538`, `CRY-NEW-539`, `CRY-NEW-547`, `CRY-NEW-583` |
+| H-169 | Electroweak symmetry breaking and the Fermi constant | 1 | hollow | `CRY-NEW-538`, `CRY-NEW-539`, `CRY-NEW-547`, `CRY-NEW-583` |
 | H-170 | QCD asymptotic freedom and strong coupling at M_Z | 1 | hollow | `CRY-NEW-510` |
 | H-171 | GIM mechanism and absence of tree-level FCNC | 2 | hollow |  |
 | H-172 | Kobayashi-Maskawa CP violation and the Jarlskog invariant | 1 | hollow |  |
-| H-173 | Full nonlinear Einstein field equations | 1 | in part | `CRY-NEW-426` |
+| H-173 | Full nonlinear Einstein field equations | 1 | hollow | `CRY-NEW-426` |
 | H-174 | Newton inverse-square gravitation (weak-field slow limit) | 1 | filled | `CRY-083`, `CRY-736` |
 | H-175 | Kepler's third law from circular orbital angular momentum | 2 | filled | `CRY-083`, `CRY-736` |
 | H-176 | Kerr rotating black hole metric and spin-dependent ISCO | 1 | hollow |  |
@@ -2090,11 +2090,11 @@ An established result is a published or measured result about objects the framew
 | H-189 | Canonical commutation [x, p] = i hbar and Robertson-Heisenberg uncertainty | 1 | hollow |  |
 | H-190 | Ehrenfest expectation-value limit | 2 | hollow |  |
 | H-191 | Aharonov-Bohm topological vector-potential phase | 1 | hollow |  |
-| H-192 | Feynman path integral sum-over-histories limit | 1 | in part | `CRY-NEW-577` |
+| H-192 | Feynman path integral sum-over-histories limit | 1 | hollow | `CRY-NEW-577` |
 | H-193 | Dynamical 3+1 Maxwell equations | 1 | hollow |  |
 | H-194 | Coulomb inverse-square law (static limit of Maxwell) | 1 | hollow |  |
 | H-195 | Relativistic Lorentz force on a charged walker | 1 | hollow |  |
-| H-196 | Compton scattering and Klein-Nishina cross section | 1 | in part | `CRY-NEW-573` |
+| H-196 | Compton scattering and Klein-Nishina cross section | 1 | hollow | `CRY-NEW-573` |
 | H-197 | Thomson scattering (low-energy limit of Klein-Nishina) | 2 | hollow |  |
 | H-198 | Casimir vacuum pressure between conducting plates | 2 | hollow |  |
 | H-199 | Hydrogen 21 cm ground-state hyperfine splitting | 1 | hollow |  |

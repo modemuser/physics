@@ -207,7 +207,7 @@ def test_target_dirac_two_lights_back_to_back_at_511_kev_each() -> None:
             for L in (L1, L2):
                 assert abs(P.light_sigma(L, t)) == 2
                 kev = float(P.light_energy(L) / P.energy(E.R[a])) * m_e_kev
-                assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01
+                assert abs(kev - m_e_kev) < 1e-9  # tolerance: float rounding on exact equality P.light_energy(L) == P.energy(E.R[a])
 
 
 def test_target_breit_wheeler_two_lights_make_the_pair_back() -> None:

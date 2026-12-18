@@ -179,7 +179,7 @@ A published or measured result about objects the framework also has (a measured 
 | H-006 | Coleman-Mandula (and Haag-Lopuszanski-Sohnius) | 1 | `CRY-831`, `CRY-832`, `CRY-836`, `CRY-856` | Coleman and Mandula, 1967; Haag et al., 1975 |
 | H-007 | BCC is the unique lattice for the two-mode walk | 1 | `CRY-642` | Bisio et al., 2015; Bisio et al., 2017; D'Ariano et al., 2017 |
 | H-008 | Collins et al.: Lorentz violation fine-tuning | 1 | `CRY-168`, `CRY-566`, `CRY-748`, `CRY-810` | Collins et al., 2004 |
-| H-022 | Koide relation and Brannen's angle 2/9 | 1 | `CRY-635`, `CRY-648`, `CRY-654`, `CRY-657`, `CRY-658`, `CRY-661`, `CRY-664`, `CRY-668`, `CRY-670`, `CRY-674`, `CRY-675`, `CRY-676`, `CRY-677`, `CRY-679`, `CRY-680`, `CRY-682`, `CRY-683`, `CRY-687`, `CRY-703`, `CRY-706`, `CRY-708`, `CRY-709`, `CRY-710`, `CRY-723`, `CRY-725`, `CRY-728`, `CRY-784`, `CRY-843`, `CRY-NEW-161`, `CRY-NEW-163` | Koide, 1982; Koide, 1983; Brannen, 2006; Takahashi et al., 2026 |
+| H-022 | Koide relation and Brannen's angle 2/9 | 1 | `CRY-635`, `CRY-648`, `CRY-654`, `CRY-657`, `CRY-658`, `CRY-661`, `CRY-664`, `CRY-668`, `CRY-670`, `CRY-674`, `CRY-675`, `CRY-676`, `CRY-677`, `CRY-679`, `CRY-680`, `CRY-682`, `CRY-683`, `CRY-687`, `CRY-703`, `CRY-706`, `CRY-708`, `CRY-709`, `CRY-710`, `CRY-723`, `CRY-725`, `CRY-728`, `CRY-784`, `CRY-843`, `CRY-NEW-161`, `CRY-NEW-163`, `CRY-1288`, `CRY-NEW-390`, `CRY-NEW-427` | Koide, 1982; Koide, 1983; Brannen, 2006; Takahashi et al., 2026 |
 | H-027 | Landauer bound | 1 | `CRY-642` | Landauer, 1961; Bérut et al., 2012 |
 | H-043 | Experimental E8 mass ratios (Coldea, Amelin) | 2 | `CRY-642` | Coldea et al., 2010; Amelin et al., 2020 |
 | H-058 | Myrheim-Meyer dimension of the causal order | 2 | `CRY-642` | Myrheim, 1978 |
@@ -190,7 +190,7 @@ A published or measured result about objects the framework also has (a measured 
 | H-138 | No surface at Sgr A*: thermal, energy-balance and tidal-disruption arguments | 1 | `CRY-739`, `CRY-1254`, `CRY-1264`, `CRY-1306`, `CRY-1593` | Broderick et al., 2009; Akiyama et al., 2022; Carballo-Rubio et al., 2022; Lu et al., 2017 |
 | H-140 | Proton lifetime against the X roots | 2 | `CRY-NEW-360`, `CRY-1588`, `CRY-1940` | Takenaka et al., 2020 |
 | H-141 | Mlodinow-Brun: no free-fermion QCA from the walk in two or more dimensions | 2 | `CRY-088`, `CRY-617`, `CRY-636` | Mlodinow and Brun, 2020 |
-| H-142 | Ergoregion instability of spinning reflecting compact objects, and echo searches | 2 | `CRY-1254`, `CRY-1306` | Maggio et al., 2017; Maggio et al., 2019; Abbott et al., 2025 |
+| H-142 | Ergoregion instability of spinning reflecting compact objects, and echo searches | 2 | `CRY-1254`, `CRY-1306`, `CRY-NEW-445`, `CRY-NEW-446`, `CRY-NEW-503` | Maggio et al., 2017; Maggio et al., 2019; Abbott et al., 2025 |
 | H-143 | Gravitational waves: speed (GW170817) and radiative loss (double pulsar) | 1 | `CRY-669`, `CRY-2073`, `CRY-2075`, `CRY-2076` | Abbott et al., 2017; Kramer et al., 2021 |
 | H-144 | Strong equivalence principle in the pulsar triple system | 2 | `CRY-087`, `CRY-2066`, `CRY-2069` | Archibald et al., 2018 |
 | H-145 | N_eff from the microwave background against extra light neutral states | 2 | `CRY-636`, `CRY-1576`, `CRY-1940` | Planck Collaboration et al., 2020 |
@@ -203,7 +203,7 @@ A published or measured result about objects the framework also has (a measured 
 | id | Name | Tier | Records | Papers |
 |---|---|---|---|---|
 | H-001 | Kochen-Specker sets on E8's 120 lines | 1 | `CRY-635`, `CRY-627` | Waegell and Aravind, 2015; Waegell et al., 2011 |
-| H-012 | Real versus complex quantum theory (Renou et al.), quaternionic tests | 1 | `CRY-724`, `CRY-735`, `CRY-740`, `CRY-854`, `CRY-857`, `CRY-860`, `CRY-875`, `CRY-866`, `CRY-2094` | Renou et al., 2021; Chen et al., 2022; Li et al., 2022; Hoffreumon and Woods, 2026 |
+| H-012 | Real versus complex quantum theory (Renou et al.), quaternionic tests | 1 | `CRY-724`, `CRY-735`, `CRY-740`, `CRY-854`, `CRY-857`, `CRY-860`, `CRY-875`, `CRY-866`, `CRY-2094`, `CRY-NEW-435` | Renou et al., 2021; Chen et al., 2022; Li et al., 2022; Hoffreumon and Woods, 2026 |
 | H-014 | PPN gamma, beta, light bending, Shapiro delay | 1 | `CRY-634`, `CRY-637`, `CRY-639`, `CRY-646`, `CRY-649`, `CRY-651`, `CRY-660`, `CRY-662`, `CRY-721`, `CRY-815`, `CRY-086`, `CRY-085`, `CRY-087`, `CRY-736` | Will, 2014; Bertotti et al., 2003 |
 | H-015 | Cavity anisotropy of the speed of light | 1 | `CRY-634`, `CRY-820` | Herrmann et al., 2009; Kostelecký and Russell, 2011 |
 | H-016 | Vacuum birefringence: helicity splitting | 1 | `CRY-634`, `CRY-603`, `CRY-820` | Kostelecký and Russell, 2011 |
@@ -333,7 +333,7 @@ A published or measured result about objects the framework also has (a measured 
 | H-073 | Axiomatic reconstructions of quantum theory | 3 |  | Hardy, 2001 |
 | H-074 | 't Hooft's cellular automaton | 3 |  | 't Hooft, 2016 |
 | H-075 | Connes' spectral standard model | 3 |  | Chamseddine and Connes, 2012 |
-| H-077 | Fermion-doubling cures in QCA | 3 | `CRY-636` | Bakircioglu et al., 2025; Nielsen and Ninomiya, 1981; Nielsen and Ninomiya, 1981 |
+| H-077 | Fermion-doubling cures in QCA | 3 | `CRY-636`, `CRY-2093` | Bakircioglu et al., 2025; Nielsen and Ninomiya, 1981; Nielsen and Ninomiya, 1981 |
 | H-088 | Radiation by an accelerated charge (Larmor) | 2 | `CRY-666` | Larmor, 1897 |
 | H-092 | Unimodular systems and zonotope counts of a Coxeter orbit | 3 | `CRY-704`, `CRY-711`, `CRY-713`, `CRY-716` | De Concini and Procesi, 2010 |
 | H-097 | Quark mixing: the 2026 CKM fit | 2 | `CRY-837`, `CRY-839`, `CRY-842`, `CRY-845`, `CRY-846`, `CRY-847`, `CRY-848`, `CRY-849`, `CRY-850`, `CRY-851` | Takahashi et al., 2026 |

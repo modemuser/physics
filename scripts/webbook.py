@@ -167,6 +167,13 @@ def pre(tex):
     tex = re.sub(r'^[ \t]*\\input\{sheets/pages-full\}[ \t]*$', '\n\nWBPAGESSHEETSFULL\n\n', tex, flags=re.M)
     tex = re.sub(r'^[ \t]*\\input\{sheets/pages-condensed\}[ \t]*$', '\n\nWBPAGESSHEETSCONDENSED\n\n', tex, flags=re.M)
     tex = re.sub(r'^.*% web: drop[ \t]*$', '', tex, flags=re.M)   # a PDF-only line (answers.tex: the state label's LaTeX)
+    # the questions page's links (its PDF macros are PDF-only lines): a page of this site, an observation's entry, a
+    # test of the package (tools/site_common.py draws a link to a test file as the mark [T])
+    tex = re.sub(r'\\obs\{([^{}]*)\}', r'\\href{status/observations.html\\#\1}{\1}', tex)
+    tex = re.sub(r'\\site\{([^{}]*)\}', r'\\href{\1}', tex)
+    tex = re.sub(r'\\tst\{([^{}]*)\}\{([^{}]*)\}',
+                 lambda m: '\\href{' + site_common.REPO_URL + '/blob/main/src/python/physics/tests/' + m.group(1)
+                 + '.py}{\\texttt{' + m.group(2).replace('_', '\\_') + '}}', tex)
     # an answer's state, in front of its question: taken out of the heading (its anchor stays the question's), a badge in build()
     tex = re.sub(r'\\paragraph\{\\answerstate\{(\w+)\}((?:[^{}]|\{[^{}]*\})*)\}', r'\\paragraph{\2} WBASTATE\1WB ', tex)
     tex = re.sub(r'\\answerlabel\{(\w+)\}\s*', r'WBASTATE\1WB ', tex)
@@ -764,6 +771,15 @@ ANCHOR_ALIASES = {
     ],
 }
 ANCHOR_ALIASES['article-illustrated'] = ANCHOR_ALIASES['article']
+# the questions page, sorted by today's state (18 Dec): three questions changed section; their old scoped anchors stay
+ANCHOR_ALIASES['questions'] = [
+    ('the-objections-not-yet-decided--does-sin2theta_w-38-run-to-the-measured-value',
+     'the-objections-that-stand--does-sin2theta_w-38-run-to-the-measured-value'),
+    ('the-objections-that-dissolve-and-the-failures-we-already-state--do-colemanmandula-and-haagłopuszańskisohnius-not-forbid-mixing-internal-and-spacetime-symmetry',
+     'the-objections-not-yet-decided--do-colemanmandula-and-haagłopuszańskisohnius-not-forbid-mixing-internal-and-spacetime-symmetry'),
+    ('the-objections-that-dissolve-and-the-failures-we-already-state--is-the-lepton-phase-not-numerology-and-is-it-not-already-off',
+     'the-objections-not-yet-decided--is-the-lepton-phase-not-numerology-and-is-it-not-already-off'),
+]
 
 
 _TAG_OPEN = re.compile(r'<[a-zA-Z0-9]+\b')

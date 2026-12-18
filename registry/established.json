@@ -308,14 +308,15 @@
    "CRY-860",
    "CRY-875",
    "CRY-866",
-   "CRY-2094"
+   "CRY-2094",
+   "CRY-NEW-435"
   ],
   "runs": [
    1741,
    1790,
    2244
   ],
-  "note": "Run 1790's 6 sqrt2 used the charge's phase (CRY-860). With the one i as the quarter turn of time the present Bell instance is not a Bell test; the light band supplies a qubit on which 6 sqrt2 holds with a pair state put in. Owed: the Bell instance re-based there. After batch 4 (2 Dec): Reached: 6 sqrt2, the complex value, on the light band with the one i (computed on three axes; the two-party part in Lean). Assumptions written on it: the one i for all walkers is adopted (CRY-857), not derived; the pair state is put in. 10 Dec (evening), run 2244 and its hostile read: state kept. Without the one i (one per pair, or one per chronon) independent sources combine over the reals and T <= 7.6605, against Chen et al.'s 8.09(1): the one i is fixed against real quantum theory with the real tensor product; Hoffreumon and Woods' composition, the tick's own i (CRY-1090, CRY-1095) and the experiments' loopholes not treated. The one i stays a put-in that observation selects."
+  "note": "Run 1790's 6 sqrt2 used the charge's phase (CRY-860). With the one i as the quarter turn of time the present Bell instance is not a Bell test; the light band supplies a qubit on which 6 sqrt2 holds with a pair state put in. Owed: the Bell instance re-based there. After batch 4 (2 Dec): Reached: 6 sqrt2, the complex value, on the light band with the one i (computed on three axes; the two-party part in Lean). Assumptions written on it: the one i for all walkers is adopted (CRY-857), not derived; the pair state is put in. 10 Dec (evening), run 2244 and its hostile read: state kept. Without the one i (one per pair, or one per chronon) independent sources combine over the reals and T <= 7.6605, against Chen et al.'s 8.09(1): the one i is fixed against real quantum theory with the real tensor product; Hoffreumon and Woods' composition, the tick's own i (CRY-1090, CRY-1095) and the experiments' loopholes not treated. The one i stays a put-in that observation selects. 18 Dec: the package's own computation is CRY-NEW-435 (observer.quantum.test_real_vs_complex): two pairs with the one shared i score 6 sqrt2 and over the reals 4 sqrt2; Renou's real bound 7.6605 is borrowed; the measured 8.09(1) below the ideal is an expected failure (CRY-NEW-550). CRY-854 is superseded by it."
  },
  {
   "id": "H-013",
@@ -352,7 +353,7 @@
    1742,
    1750
   ],
-  "note": "Reached: the mass scales out of the static-metric Hamiltonian and the fall from rest has no m (CRY-786, CRY-787, Lean); three sectors share one clock (CRY-732). Missing: the walk's own law departs by the inertia factor m cot m (CRY-825 computed, CRY-828 Lean), so free fall is universal to 1e-15 only if a walker's mass angle is below about 5e-8; the spacing is not fixed (CRY-646 estimates a < 1e-21 m, assuming walkers per nucleon). (10 Dec: merged with the hostile read's entry for the same work: MICROSCOPE: the weak equivalence principle to 1e-15; its reading: evaded.)"
+  "note": "Reached: the mass scales out of the static-metric Hamiltonian and the fall from rest has no m (CRY-786, CRY-787, Lean); three sectors share one clock (CRY-732). Missing: the walk's own law departs by the inertia factor m cot m (CRY-825 computed, CRY-828 Lean), so free fall is universal to 1e-15 only if a walker's mass angle is below about 5e-8; the spacing is not fixed (CRY-646 estimates a < 1e-21 m, assuming walkers per nucleon). (10 Dec: merged with the hostile read's entry for the same work: MICROSCOPE: the weak equivalence principle to 1e-15; its reading: evaded.) 18 Dec: the page Questions and answers files this under the failures stated, in part: the mass scales out on the clock and the ruler, the walk's own law departs."
  },
  {
   "id": "H-014",
@@ -619,7 +620,10 @@
    "CRY-784",
    "CRY-843",
    "CRY-NEW-161",
-   "CRY-NEW-163"
+   "CRY-NEW-163",
+   "CRY-1288",
+   "CRY-NEW-390",
+   "CRY-NEW-427"
   ],
   "runs": [
    1665,
@@ -649,7 +653,7 @@
    2375,
    2377
   ],
-  "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (CRY-NEW-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged."
+  "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (CRY-NEW-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged. 18 Dec: the phase is computed now and no longer put in: the Dirac mass joins pairs of lepton roots whose side shares are 1/3 and 2/3, and the phase is their product, 2/9 (CRY-1288 Lean, CRY-NEW-390); with two interpretations of the ledger (the families' table as three events of two, the phase in radians) the ratios are 206.770 and 16.818 against 206.768 and 16.8177, within 1e-4 and outside the PDG's errors (CRY-NEW-427). The departure below 2/9 at the measured precision stands, so the state is kept."
  },
  {
   "id": "H-023",
@@ -1761,10 +1765,11 @@
   ],
   "state": "hollow",
   "records": [
-   "CRY-636"
+   "CRY-636",
+   "CRY-2093"
   ],
   "runs": [],
-  "note": " (10 Dec: merged with the hostile read's entry for the same work: Fermion doubling in quantum cellular automata, and its covering-map cure; its reading: hollow.)"
+  "note": "(10 Dec: merged with the hostile read's entry for the same work: Fermion doubling in quantum cellular automata, and its covering-map cure; its reading: hollow.) 18 Dec: the cure does not apply (CRY-2093): per hand the walk has seven spin-1 triple points and a band exactly flat at every momentum, which the mass meeting moves whole to the particle's mass; the seven are not copies of the one (spin one against spin one half), so the covering map does not relabel them as flavours. That no covering-map step replaces the tick is not shown. State unchanged."
  },
  {
   "id": "H-078",
@@ -3426,10 +3431,13 @@
   "state": "undecided",
   "records": [
    "CRY-1254",
-   "CRY-1306"
+   "CRY-1306",
+   "CRY-NEW-445",
+   "CRY-NEW-446",
+   "CRY-NEW-503"
   ],
   "runs": [],
-  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-10). No rotating solution exists in the framework."
+  "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-10). 18 Dec: the far field is derived and the near field is borrowed. A ring of the package's moving sources has Lense and Thirring's g_t phi = -2J sin^2(theta)/r, and Gravity Probe B's frame dragging is 39.17 against 37.2 +- 7.2 mas/yr (CRY-NEW-446). Close in, Kerr's exterior is put in as published (the ledger's borrowed setting spinning_exterior): the clock stops at its outer horizon and the l = m = 2 ringdown at spin 0.69 is Kerr's within half a per cent (CRY-NEW-445, CRY-NEW-446). The dark sphere reflects nothing at the stop, where a wave freezes, so the modes computed decay (the ergoregion instability of a reflecting object does not arise) and there are no echoes; the delay of Abedi, Dykaar and Afshordi is an expected failure. A walker with mass is still turned back before the stop (CRY-NEW-503; non-rotating: CRY-1254, CRY-1306). Not decided: Kerr's exterior from the package itself. (The earlier note, 'No rotating solution exists in the framework', is withdrawn.)"
  },
  {
   "id": "H-143",

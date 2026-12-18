@@ -23,15 +23,39 @@ SIGMAS = 2
 X_D_AT_THE_SCALE = 7 / 8   # run 2371's deuteron strength, a count match (tests/observer/nuclei/test_few_body.py)
 
 
-def _helium_share(step_mev: float) -> float:
-    """Y_p = 2x/(1 + x), x = n/p when nuclei form: exp(-step/T_fr) at freeze-out, then the free decay's factor. T_fr
-    is the textbook's, read off PDG's n/p = exp(-Q/T_fr) = 1/6 with the measured Q (CODATA); the decay's factor is the
-    PDG's 1/7 over 1/6."""
+def _textbook_freeze_out(step_mev: float) -> tuple[float, float, float, float]:
+    """(T_fr, n/p at freeze-out, the decay's factor, n/p when nuclei form) for a neutron-proton step: T_fr is the
+    textbook's, read off PDG's n/p = exp(-Q/T_fr) = 1/6 with the measured Q (CODATA); n/p = exp(-step/T_fr) at
+    freeze-out; the decay's factor is the PDG's 1/7 over 1/6."""
     q = codata.value("neutron-proton mass difference energy equivalent in MeV")[0]
     at_freeze = PB.value("pdg24_bbn_np_freezeout")
     t_fr = q / math.log(1 / at_freeze)
-    x = math.exp(-step_mev / t_fr) * PB.value("pdg24_bbn_np_at_bbn") / at_freeze
+    x_fr, decay = math.exp(-step_mev / t_fr), PB.value("pdg24_bbn_np_at_bbn") / at_freeze
+    return t_fr, x_fr, decay, x_fr * decay
+
+
+def _helium_share(step_mev: float) -> float:
+    """Y_p = 2x/(1 + x), x = n/p when nuclei form in the textbook's freeze-out (_textbook_freeze_out)."""
+    x = _textbook_freeze_out(step_mev)[3]
     return 2 * x / (1 + x)
+
+
+def _the_miss_in_the_textbooks_freeze_out() -> str:
+    """The reason of the helium target below, every number computed here: the package's step, the measured step and
+    the target from the data modules."""
+    from physics.observer.particles import pdg_views
+    step = pdg_views.row("neutron_proton_step").predicted
+    q = codata.value("neutron-proton mass difference energy equivalent in MeV")[0]
+    t_fr, x_fr, decay, x = _textbook_freeze_out(step)
+    r = PB.row("aver21_yp")
+    return (f"the package's neutron-proton step is {step:.3f} MeV (observer.particles.pdg_views, row "
+            f"neutron_proton_step) against {q:.3f}. This test puts it into the TEXTBOOK's freeze-out: T_fr = "
+            f"{q:.3f}/ln {1 / PB.value('pdg24_bbn_np_freezeout'):.0f} = {t_fr:.3f} MeV, n/p = exp(-step/T_fr) = "
+            f"{x_fr:.3f} at freeze-out, times the PDG's decay factor {decay:.3f} is n/p = {x:.3f} when nuclei form, so "
+            f"Y_p = 2 (n/p)/(1 + n/p) = {_helium_share(step):.3f} against {r.value} +- {r.err_plus}. The same step in "
+            "the PACKAGE's own freeze-out (the n <-> p rates integrated, the free neutron not decaying since the step "
+            "is below m_e) is the other helium target, observer/spacetime/test_freeze_out.py::"
+            "test_nucleosynthesis_gives_the_light_elements: its n/p is larger, and so is its Y_p")
 
 
 def test_the_textbook_freeze_out_gives_the_measured_helium_share_from_the_measured_step() -> None:
@@ -43,8 +67,7 @@ def test_the_textbook_freeze_out_gives_the_measured_helium_share_from_the_measur
         assert abs(y - r.value) < SIGMAS * r.err_plus, (key, y)
 
 
-@expected_failure("the package's neutron-proton step is 0.270 MeV (observer.particles.pdg_views, row neutron_proton_step) "
-                  "against 1.293: neutrons freeze out nearly as many as protons and Y_p comes out near 0.74")
+@expected_failure(_the_miss_in_the_textbooks_freeze_out)
 def test_the_helium_share_from_the_packages_neutron_step_is_avers() -> None:
     """Target: Y_p = 0.2453 +- 0.0034 (Aver et al., JCAP 03 (2021) 027) with the package's own neutron-proton step in
     the textbook freeze-out."""

@@ -154,8 +154,30 @@ def test_the_weak_meetings_freeze_at_about_a_second() -> None:
     assert abs(fo.neutron_to_proton_at_nucleosynthesis(**inp, T_bbn_mev=t_bbn) * 7 - 1) < 0.10
 
 
-@expected_failure("with the package's neutron-proton step (0.270 MeV) n/p ~ 0.74 gives Y_p ~ 0.85 against 0.2449 +- 0.0040, "
-                  "and D/H has neither a derived eta (baryons_per_photon = 0) nor nuclear d+d fusion cross sections")
+def _the_miss_in_the_packages_freeze_out() -> str:
+    """The reason of the light-elements target below, every number computed here: the package's step, the measured
+    step and the target from the data modules. It also computes the textbook's freeze-out of
+    nuclei/test_bbn_targets.py for the same step, so the two helium targets are seen side by side."""
+    fo = _fo()
+    inp = _weak_inputs(use_package_step=True)
+    q = codata.value("neutron-proton mass difference energy equivalent in MeV")[0]
+    t_bbn = _package_bbn_temperature()
+    x = fo.neutron_to_proton_at_nucleosynthesis(**inp, T_bbn_mev=t_bbn)
+    v, sp, sm = F.bbn("Y_p")
+    at_freeze = published.value("pdg24_bbn_np_freezeout")
+    t_fr = q / math.log(1 / at_freeze)
+    x_tb = math.exp(-inp["Q_mev"] / t_fr) * published.value("pdg24_bbn_np_at_bbn") / at_freeze
+    return (f"with the package's neutron-proton step ({inp['Q_mev']:.3f} MeV against {q:.3f}) in the PACKAGE's own "
+            f"freeze-out (the n <-> p rates integrated down to the package's deuterium temperature {t_bbn:.3f} MeV; the "
+            f"free neutron does not decay, the step being below m_e) n/p = {x:.3f}, so Y_p = 2 (n/p)/(1 + n/p) = "
+            f"{fo.helium_mass_fraction(x):.3f} against {v} +- {max(sp, sm)}. The same step in the TEXTBOOK's freeze-out "
+            f"(T_fr = {q:.3f}/ln {1 / at_freeze:.0f} = {t_fr:.3f} MeV and the PDG's decay factor) is the other helium "
+            "target, observer/nuclei/test_bbn_targets.py::test_the_helium_share_from_the_packages_neutron_step_is_avers: "
+            f"n/p = {x_tb:.3f}, Y_p = {fo.helium_mass_fraction(x_tb):.3f}. And D/H has neither a derived eta "
+            "(baryons_per_photon = 0) nor nuclear d+d fusion cross sections")
+
+
+@expected_failure(_the_miss_in_the_packages_freeze_out)
 def test_nucleosynthesis_gives_the_light_elements() -> None:
     """Fields, Olive, Yeh, Young (JCAP 03 (2020) 010): Y_p = 0.2449 +- 0.0040 (Eq. 4), D/H = (2.55 +- 0.03)e-5 (Eq. 5),
     from the package's meetings at 3 to 20 minutes, within two sigma."""

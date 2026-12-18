@@ -8,6 +8,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -116,6 +117,16 @@ def compute_counts() -> dict[str, str]:
         "nPriceMeasuredWord": english_word(price["measured"]),
     }
     for k, v in ledger.items():
+        assert re.fullmatch(r"[A-Za-z]+", k), f"invalid macro name {k!r}"
+        assert k not in out, f"duplicate macro name {k!r}"
+        out[k] = v
+
+    established = json.loads((ROOT / "registry" / "established.json").read_text(encoding="utf-8"))
+    est_counts = {
+        "nEstablishedTotal": str(len(established)),
+        "nEstablishedFilled": str(sum(1 for r in established if r.get("state") == "filled")),
+    }
+    for k, v in est_counts.items():
         assert re.fullmatch(r"[A-Za-z]+", k), f"invalid macro name {k!r}"
         assert k not in out, f"duplicate macro name {k!r}"
         out[k] = v

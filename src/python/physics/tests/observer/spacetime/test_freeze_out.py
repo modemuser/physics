@@ -88,9 +88,27 @@ def test_textbook_weak_freeze_out_guard_with_codata_step_and_lifetime() -> None:
     assert abs(y_p - v) <= 2 * max(sp, sm), (y_p, v)
 
 
+def _saha_inputs() -> dict[str, float]:
+    """Planck, CODATA, and SI inputs for Saha Thomson decoupling (shared by guard and decoupling miss reason)."""
+    from scipy.special import zeta
+    return dict(
+        eta=published.value("fields20_eta10_cmb") * 1e-10,
+        T0_k=planck.value("Tcmb0")[0],
+        H0_s=planck.hubble(),
+        Omega_m=planck.value("Om0")[0],
+        G_si=si.value("G"),
+        m_e_kg=codata.value("electron mass")[0],
+        hbar_j_s=si.value("hbar"),
+        k_B_j_k=si.value("k_B"),
+        c_m_s=si.value("c"),
+        zeta3=float(zeta(3)),
+        n_eff=planck.value("Neff")[0],
+        Y_p=F.bbn("Y_p")[0],
+    )
+
+
 def test_thomson_cross_section_and_saha_equilibrium() -> None:
     """Exact Thomson formula (8 pi / 3)(alpha hbar / (m_e c))^2 matches CODATA, and Saha X_e -> 1/2 at S = 1/2."""
-    from scipy.special import zeta
     fo = _fo()
     alpha = codata.value("fine-structure constant")[0]
     m_e = codata.value("electron mass")[0]
@@ -107,22 +125,7 @@ def test_thomson_cross_section_and_saha_equilibrium() -> None:
     assert xe_hi > 0.999 and xe_lo < 1e-12
 
     # Saha Thomson freeze-out solver returns a well-posed recombination redshift when supplied cosmological inputs
-    eta_cmb = published.value("fields20_eta10_cmb") * 1e-10
-    z_saha = fo.decoupling_redshift(
-        eta=eta_cmb,
-        alpha_em=alpha,
-        T0_k=planck.value("Tcmb0")[0],
-        H0_s=planck.hubble(),
-        Omega_m=planck.value("Om0")[0],
-        G_si=si.value("G"),
-        m_e_kg=m_e,
-        hbar_j_s=hbar,
-        k_B_j_k=k_B,
-        c_m_s=c,
-        zeta3=float(zeta(3)),
-        n_eff=planck.value("Neff")[0],
-        Y_p=F.bbn("Y_p")[0],
-    )
+    z_saha = fo.decoupling_redshift(alpha_em=alpha, **_saha_inputs())
     assert 1000 < z_saha < 1300, z_saha
 
 
@@ -140,9 +143,34 @@ def test_fields2020_table_has_target_rows() -> None:
 
 # ---- targets ---------------------------------------------------------------------------------------------------------
 
-@expected_failure("weak freeze-out time sits near 1.07 s (alpha_W = 1/30, alpha_G = 2^-127, borrowed Weinberg/Friedmann), "
-                  "but the package's neutron-proton step is 0.270 MeV (pdg_views, against CODATA 1.2933 MeV), which "
-                  "gives exp(-Q/T_f) ~ 0.72 and closes free neutron decay (Q < m_e), leaving n/p ~ 0.74 instead of 1/7")
+def _weak_freeze_out_miss() -> str:
+    """Compute the weak freeze-out miss reason directly from the package's freeze_out and data modules."""
+    fo = _fo()
+    inp = _weak_inputs(use_package_step=True)
+    w = fo.weak_freeze_out(**inp)
+    q_codata = codata.value("neutron-proton mass difference energy equivalent in MeV")[0]
+    alpha_w = tick_laws.weak_coupling()
+    alpha_g = tick_laws.gravitational_coupling(reading_point())
+    ag_str = (
+        f"2^-{alpha_g.denominator.bit_length() - 1}"
+        if alpha_g.numerator == 1 and (alpha_g.denominator & (alpha_g.denominator - 1)) == 0
+        else str(alpha_g)
+    )
+    t_bbn = _package_bbn_temperature()
+    np_bbn = fo.neutron_to_proton_at_nucleosynthesis(**inp, T_bbn_mev=t_bbn)
+    yp_pkg = fo.helium_mass_fraction(np_bbn)
+    at_bbn = published.value("pdg24_bbn_np_at_bbn")
+    return (
+        f"weak freeze-out time is {w['t_f_s']:.2f} s at T_f = {w['T_f_mev']:.3f} MeV "
+        f"(alpha_W = {alpha_w}, alpha_G = {ag_str}, borrowed Weinberg/Friedmann), "
+        f"but the package's neutron-proton step is {inp['Q_mev']:.3f} MeV (pdg_views, against CODATA "
+        f"{q_codata:.4f} MeV), which gives exp(-Q/T_f) = {w['np_at_freeze']:.3f} at freeze-out and closes "
+        f"free neutron decay (Q < m_e = {inp['m_e_mev']:.3f} MeV), leaving n/p = {np_bbn:.3f} at T_bbn = "
+        f"{t_bbn:.3f} MeV (and Y_p = {yp_pkg:.3f}) instead of ~ {at_bbn:.3f} (1/7)"
+    )
+
+
+@expected_failure(_weak_freeze_out_miss)
 def test_the_weak_meetings_freeze_at_about_a_second() -> None:
     """Weinberg, Cosmology (2008) ch. 3.1; Kolb and Turner (1990) ch. 4: the n <-> p meetings freeze at T_f ~ 0.8 MeV,
     t ~ 1 s, n/p = exp(-Q/T_f) ~ 1/6, decaying to ~ 1/7 by the start of nucleosynthesis; the package's freeze time
@@ -167,14 +195,16 @@ def _the_miss_in_the_packages_freeze_out() -> str:
     at_freeze = published.value("pdg24_bbn_np_freezeout")
     t_fr = q / math.log(1 / at_freeze)
     x_tb = math.exp(-inp["Q_mev"] / t_fr) * published.value("pdg24_bbn_np_at_bbn") / at_freeze
+    eta_pkg = fo.baryons_per_photon()
     return (f"with the package's neutron-proton step ({inp['Q_mev']:.3f} MeV against {q:.3f}) in the PACKAGE's own "
             f"freeze-out (the n <-> p rates integrated down to the package's deuterium temperature {t_bbn:.3f} MeV; the "
-            f"free neutron does not decay, the step being below m_e) n/p = {x:.3f}, so Y_p = 2 (n/p)/(1 + n/p) = "
-            f"{fo.helium_mass_fraction(x):.3f} against {v} +- {max(sp, sm)}. The same step in the TEXTBOOK's freeze-out "
-            f"(T_fr = {q:.3f}/ln {1 / at_freeze:.0f} = {t_fr:.3f} MeV and the PDG's decay factor) is the other helium "
-            "target, observer/nuclei/test_bbn_targets.py::test_the_helium_share_from_the_packages_neutron_step_is_avers: "
+            f"free neutron does not decay, the step being below m_e = {inp['m_e_mev']:.3f} MeV) n/p = {x:.3f}, so "
+            f"Y_p = 2 (n/p)/(1 + n/p) = {fo.helium_mass_fraction(x):.3f} against {v} +- {max(sp, sm)}. The same step "
+            f"in the TEXTBOOK's freeze-out (T_fr = {q:.3f}/ln {1 / at_freeze:.0f} = {t_fr:.3f} MeV and the PDG's decay "
+            "factor) is the other helium target, "
+            "observer/nuclei/test_bbn_targets.py::test_the_helium_share_from_the_packages_neutron_step_is_avers: "
             f"n/p = {x_tb:.3f}, Y_p = {fo.helium_mass_fraction(x_tb):.3f}. And D/H has neither a derived eta "
-            "(baryons_per_photon = 0) nor nuclear d+d fusion cross sections")
+            f"(baryons_per_photon = {eta_pkg:.1f}) nor nuclear d+d fusion cross sections")
 
 
 @expected_failure(_the_miss_in_the_packages_freeze_out)
@@ -193,10 +223,17 @@ def test_nucleosynthesis_gives_the_light_elements() -> None:
     assert abs(d_h - v_dh) <= 2 * max(sp_dh, sm_dh), ("D/H", d_h)
 
 
-@expected_failure("no eta: nearly every pair annihilated to light leaves 6.1e-10 baryons per photon; the remainder needs "
-                  "CP violation: CP is exact for every meeting built from E8's reflections (CRY-NEW-513) and breaks only where a "
-                  "pair radiates on E12's chronons (CRY-NEW-545), which no test yet ties to baryon number (the thirds' "
-                  "hand is parity, not CP)")
+def _baryon_excess_miss() -> str:
+    """Compute the baryon-to-photon miss reason directly from freeze_out and fields2020_bbn."""
+    eta_pkg = _fo().baryons_per_photon()
+    v, _, _ = F.bbn("eta_10")
+    return (f"no eta (baryons_per_photon = {eta_pkg:.1f}): nearly every pair annihilated to light leaves "
+            f"{v * 1e-10:.2e} baryons per photon; the remainder needs CP violation: CP is exact for every meeting "
+            "built from E8's reflections (CRY-NEW-513) and breaks only where a pair radiates on E12's chronons "
+            "(CRY-NEW-545), which no test yet ties to baryon number (the thirds' hand is parity, not CP)")
+
+
+@expected_failure(_baryon_excess_miss)
 def test_the_baryons_per_photon() -> None:
     """eta = n_b/n_gamma = 6.1e-10 (Fields et al. 2020, Table IV, eta_10 = 6.104 +- 0.058, from Planck's omega_b); the package's eta
     from meetings that freeze on E12's chronons, where radiation breaks CP (CRY-NEW-545), within two sigma."""
@@ -205,8 +242,22 @@ def test_the_baryons_per_photon() -> None:
     assert abs(eta * 1e10 - v) <= 2 * max(sp, sm)
 
 
-@expected_failure("no derived eta (baryons_per_photon = 0 => n_e = 0), CMB T0, or Omega_m; even with Planck's inputs, "
-                  "Saha Gamma_Thomson = H gives z ~ 1287 at alpha = 1/128 (~1133 at CODATA alpha), outside 1 per cent of z_* = 1089.80")
+def _decoupling_miss() -> str:
+    """Compute the decoupling redshift miss reason directly from freeze_out, tick_laws, codata, and planck."""
+    fo = _fo()
+    eta_pkg = fo.baryons_per_photon()
+    alpha_pkg = tick_laws.fine_structure(reading_point())
+    alpha_codata = codata.value("fine-structure constant")[0]
+    kw = _saha_inputs()
+    z_pkg = fo.decoupling_redshift(alpha_em=float(alpha_pkg), **kw)
+    z_codata = fo.decoupling_redshift(alpha_em=alpha_codata, **kw)
+    z_star, _, _ = planck.table2("z_star")
+    return (f"no derived eta (baryons_per_photon = {eta_pkg:.1f} => n_e = 0), CMB T0, or Omega_m; even with "
+            f"Planck's inputs, Saha Gamma_Thomson = H gives z = {z_pkg:.0f} at alpha = {alpha_pkg} "
+            f"({z_codata:.0f} at CODATA alpha), outside 1 per cent of z_* = {z_star:.2f}")
+
+
+@expected_failure(_decoupling_miss)
 def test_light_decouples_at_planck_z_star() -> None:
     """Planck 2018 table 2: z_* = 1089.80 +- 0.21; the package's decoupling redshift within 1 per cent."""
     z, _, _ = planck.table2("z_star")

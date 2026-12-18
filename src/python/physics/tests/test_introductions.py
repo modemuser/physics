@@ -140,15 +140,29 @@ def test_every_symbol_is_introduced_where_it_is_first_used() -> None:
 
 
 def test_the_four_letters_stand_together_where_the_counting_begins() -> None:
-    """Every paper that uses a Hebrew letter introduces aleph, the tick, as well: the count of ticks is where the
-    letters begin."""
-    lacking = []
+    """Every paper that uses a Hebrew letter introduces all four together in one passage, beginning with aleph, the
+    tick: the count of ticks is where the letters begin."""
+    bad = []
+    letters = ("aleph", "gimel", "daleth", "beth")
     for paper in PAPERS:
         text = reading_order(paper)
-        uses = any(re.search(s, text) for s in (r"\\gimel\b", r"\\daleth\b", r"\\beth\b"))
-        if uses and not re.search(r"\\aleph\b", text):
-            lacking.append(paper)
-    assert not lacking, f"no aleph in {lacking}"
+        pos = {
+            sym: (m.start() if (m := re.search(rf"\\{sym}\b", text)) else None)
+            for sym in letters
+        }
+        if not any(pos[s] is not None for s in ("gimel", "daleth", "beth")):
+            continue
+        missing = [s for s in letters if pos[s] is None]
+        if missing:
+            bad.append(f"{paper}: missing {missing}")
+            continue
+        lo = min(pos[s] for s in letters if pos[s] is not None)
+        hi = max(pos[s] for s in letters if pos[s] is not None)
+        if pos["aleph"] != lo:
+            bad.append(f"{paper}: aleph ({pos['aleph']}) does not lead {pos}")
+        elif hi - lo > 1000 or re.search(r"\\(?:part|chapter|(?:sub)*section)\b", text[lo:hi]):
+            bad.append(f"{paper}: letters spread apart ({hi - lo} chars) or split by heading")
+    assert not bad, "; ".join(bad)
 
 
 def main() -> int:

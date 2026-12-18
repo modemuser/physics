@@ -11,6 +11,7 @@ from physics.observer.nuclei.force import day_product as day_force
 from physics.observer.nuclei import spin_isospin
 from physics.observer.nuclei import slots
 from physics.observer import dictionary
+from physics.tests.targets import run_module
 
 
 def test_the_seesaws_carry_the_package_labels() -> None:
@@ -166,22 +167,6 @@ def test_the_light_view_and_the_body_view() -> None:
             assert g[i] in (-1, 0, 1)
 
 
-def main() -> int:
-    for t in (test_the_seesaws_carry_the_package_labels, test_one_w_trades_every_proton_for_its_neutron,
-              test_the_tower_closes_into_su4, test_the_day_product_in_slots, test_channels_and_su4_in_the_mean,
-              test_ground_pulls, test_closed_units_barely_pull_on_each_other, test_one_solve_a_shape_of_the_slots,
-              test_the_deuteron_crystal_alternates_in_spin,
-              test_lithium7_and_the_gap_at_five):
-        t()
-        print(f"ok {t.__name__}", flush=True)
-    return 0
-
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-
-
 def test_the_tick_swings_the_neutron_seesaw_onto_the_proton_seesaw() -> None:
     """CRY-1873 (run 2156), per slot and with both seesaws. Under the tick the neutron never rests: each tick it lands on a seesaw root of another slot, a proton
     and a neutron in turn (slot 0: n0 p4 n7 p9 n3 p0 n4 p7 n9 p3), five neutron slots and five proton slots, back after
@@ -238,3 +223,11 @@ def test_hydrogen_as_its_seesaw_pair_is_hydrogen_on_even_ticks_and_neutron_neutr
                 sums += 1
                 assert dictionary.name(particles.particle(v)) == "ring" and int(E.PURE[idx[v]]) == 5
     assert sums == 60
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

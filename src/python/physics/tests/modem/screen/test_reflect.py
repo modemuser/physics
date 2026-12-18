@@ -38,8 +38,8 @@ def test_a_reflection_is_a_hand_over_that_keeps_the_sum() -> None:
 def test_who_is_the_light_does_not_matter() -> None:
     """a giving b the root h is b giving a the root -h: the outcomes are the same, so the meeting needs no rule for
     which chronon is the light."""
-    for a in ROOTS[::30]:
-        for b in ROOTS[::7]:
+    for a in ROOTS:
+        for b in ROOTS:
             if b in (a, -a):
                 continue
             ab = {(a2, b2) for _, a2, b2 in F.hand_overs(a, b)}
@@ -51,7 +51,7 @@ def test_an_elastic_reflection_keeps_both_day_sums_and_turns_the_light() -> None
     """When the light and the body stay the same particles, both day sums are kept (the moves along time are
     unchanged) and the light's root turns: along its own ring (a phase) or to another member of its name."""
     turns = Counter()
-    for a in ROOTS[::6]:
+    for a in ROOTS:
         for b in ROOTS:
             if b in (a, -a):
                 continue

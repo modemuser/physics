@@ -457,7 +457,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                                           "bracket", "coincidence"),
     "Thermodynamics": ("est_thermodynamics",),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",
-                                                                       "est_gravitation"),
+                                                                       "gravity", "est_gravitation"),
     "The screen, the bulk and the fluid": ("bulk_boundary", "bulk_boundary_observer", "honeycomb_in_e10_modem",
                                            "fluid", "meeting_fluid", "tick_screen",
                                            "tick_sides", "walkers_fluid", "three_sides", "screen_depth",

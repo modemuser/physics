@@ -175,7 +175,11 @@ def test_e1_to_e7_tick_laws_and_couplings() -> None:
     assert tick_laws.strong_coupling() == Fraction(1, GIMEL)
     assert cp[4]["has_beth"] is True and cp[3]["has_beth"] is False
     assert cp[4]["has_universe_count"] is False and cp[5]["has_universe_count"] is True
-    assert float(config.get("k_B")) == 1.0
+    k_b = float(config.get("k_B"))
+    assert k_b == 1.0
+    sh_n = storeys.storey_shares_born()["N"]
+    assert sh_n[1] == {Fraction(1)} and math.log(float(next(iter(sh_n[1])))) == 0.0
+    assert sh_n[2] == {Fraction(3, 2)} and math.isclose(k_b * math.log(float(next(iter(sh_n[2])))), math.log(3 / 2), rel_tol=1e-12)
 
 
 def main() -> int:

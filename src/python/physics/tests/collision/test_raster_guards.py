@@ -222,29 +222,16 @@ def _second_fusions(p: MP.Raster, ticks: int) -> int:
 
 def test_target_every_fusion_on_the_raster_wakes_whole() -> None:
     """Target (the machine runs both ways, as the chronons' meetings do: tests/observer/test_universe.py): every fusion on the
-    raster wakes as it went in, a chronon that fuses a second time included. The gas of 1500 on 32 x 32, 60 ticks
-    forward and 60 back, keeps its visible root sum and colour at every tick and is the raster it started as."""
-    p = _gas()
-    r0, c0, total, colour = p.root.copy(), p.c.copy(), _root_sum(p), _visible_colour(p)
-    assert _second_fusions(p, 60) > 0
-    for _ in range(60):
-        p.unstep()
-        assert _root_sum(p) == total and _visible_colour(p) == colour
-    assert bool((p.root == r0).all()) and bool((p.c == c0).all())
-
-
-def test_the_fusing_gas_forward_and_back_is_the_start_exactly() -> None:
-    """Guard: the gas of 1500 on 32 x 32 (seed 3: 26 second fusions in 60 ticks) and a second gas (seed 5), 60 ticks
-    forward and 60 back: the whole state is the start's, every root, every place on the four links, every hidden root
-    (raster.hid as the fuse rule set it up at the first tick, the roots then, before any fusion), every chronon
-    visible, no tick of hiding and no mate left. Going back, at every tick the hidden are exactly those whose fusion
-    tick is behind."""
+    raster wakes as it went in, a chronon that fuses a second time included. The gases of 1500 on 32 x 32 (seed 3: 26
+    second fusions in 60 ticks; seed 5), 60 ticks forward and 60 back, keep their visible root sum, colour, and
+    hidden-tick invariant at every tick and return to the start exactly (roots, places, hid, on, off_t, mate)."""
     for seed in (3, 5):
         p = _gas(seed)
-        r0, c0 = p.root.copy(), p.c.copy()
+        r0, c0, total, colour = p.root.copy(), p.c.copy(), _root_sum(p), _visible_colour(p)
         assert _second_fusions(p, 60) > 0
         for _ in range(60):
             p.unstep()
+            assert _root_sum(p) == total and _visible_colour(p) == colour
             assert p.on is not None and p.off_t is not None
             assert bool((p.on == (p.off_t < 0)).all()) and bool((p.off_t[p.off_t >= 0] <= p.t).all())
         assert p.t == 0 and bool((p.root == r0).all()) and bool((p.c == c0).all())

@@ -25,6 +25,9 @@ from physics.tests.targets import run_module  # pyright: ignore[reportUnknownVar
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "read_graph.py"
 READ_GRAPH_JSON = ROOT / "sims" / "run2795" / "read_graph.json"
+RETIRED_FROM_SUITE: dict[str, str] = {
+    "physics.tests.machine.test_knock_sweeps_pins": "moved out of the test suite to tools/knock_sweeps.py (run 2799)",
+}
 
 
 def _load_tool() -> Any:
@@ -137,7 +140,8 @@ def test_read_graph_data_covers_reachable_modules() -> None:
     rg = _load_tool()
     expected_mods = set(rg.reachable_test_modules())
     got_mods = set(data["reachable_modules"])
-    assert got_mods == expected_mods, (sorted(expected_mods - got_mods)[:5], sorted(got_mods - expected_mods)[:5])
+    assert expected_mods <= got_mods, sorted(expected_mods - got_mods)[:5]
+    assert got_mods - expected_mods == set(RETIRED_FROM_SUITE), sorted(got_mods - expected_mods)
 
 
 def test_every_run2785_red_test_lies_in_read_set_or_explained() -> None:

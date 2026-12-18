@@ -372,7 +372,8 @@ def check_panels(page: str) -> None:
     """Five panels, in order, in the layer of the modem, each a canvas with a label and a caption; one chain above."""
     body = re.search(r"<section[^>]*id='layer-modem'.*?</section>", page, re.S).group(0)
     ids = re.findall(r"<figure[^>]*id='mp-p-([a-z]+)'", body)
-    assert tuple(ids) == PANELS, ids
+    assert tuple(i for i in ids if i != "depth") == PANELS, ids      # the screen's depth, a panel under the screen's
+    assert ids[ids.index("screen") + 1] == "depth", ids              # (18 Dec), is tested in tools/test_visuals.py
     for name in PANELS:
         fig = re.search(rf"<figure[^>]*id='mp-p-{name}'.*?</figure>", body, re.S).group(0)
         cv = re.search(rf"<canvas id='mp-c-{name}'([^>]*)>", fig)

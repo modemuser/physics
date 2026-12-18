@@ -3,7 +3,8 @@
 
 One clock (Pause, Speed) and one chosen particle drive every panel; no panel has controls, links or a speed of its own
 (18 Dec: "one visuals page that is coherent, that shows you everything"; the scenes once shown in frames are rebuilt
-here as panels: the Coxeter plane and the coil of the tick, the walk of spacetime, the stages).
+here as panels: the Coxeter plane and the coil of the tick, the walk of spacetime, the stages). The one exception: a drag
+on the canvas of the depth of the screen turns its view.
 
 Every number comes from the package (physics.machine, physics.modem, physics.observer); the page's script only draws.
 The data is written into the page as JSON (<script id='modem-data'>); tools/test_modem_page.py recomputes it.
@@ -50,8 +51,11 @@ from site_common import (  # noqa: E402
     SITE_TITLE, nav_section_for, section_line, site_head_scripts, site_nav, theme_toggle_script,
 )
 from site_words import sw, sw_html  # noqa: E402
+import layers_3d  # noqa: E402  (tools/layers_3d.py: the layered screen's numbers, from physics.modem.screen.layers)
+from physics.modem.screen import layers as LY  # noqa: E402
 
 SCREEN_RADIUS = 9.0              # the disc of the screen drawn about one holon (the paper's figure's radius)
+DEPTH_RADIUS = 12.0             # the disc of the layered screen drawn in the depth panel (the sandbox page draws 16)
 PER_TICK = 4                      # samples a tick for drawing the carriers' waves between whole ticks
 WAVE_SCALE = Fraction(1, 12)      # the drawing's scale s in projection (b): radians of latitude per unit of the carriers'
                                   # wave; the package has no per-tick latitude, so the carriers are drawn about the class's
@@ -66,7 +70,7 @@ STAGE_KIND_ORDER = (4, 3, 2, 1, 0)   # the kinds in turn by links shared with ou
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
           "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057", "coxeter": "CRY-053", "coil": "CRY-830",
-          "walk": "CRY-636", "stages": "CRY-1609", "stage_proj": "CRY-1518"}
+          "walk": "CRY-636", "stages": "CRY-1609", "stage_proj": "CRY-1518", "depth": layers_3d.RECORD}
 
 
 def _r(x: float) -> float:
@@ -268,6 +272,25 @@ def _stages() -> dict:
             "turn_per_tick": STAGE_TURN_PER_TICK}
 
 
+def _depth() -> dict:
+    """The depth of the screen: the layered screen's points within DEPTH_RADIUS, each with its place on the screen, its
+    depth k = sum of n_j mod 5 and its hidden part; the window of each depth; the edges (i, j, m), point m = point i
+    plus the shadow f_j of one chronon; the tick, which takes each chronon's shadow to the next. The numbers are
+    tools/layers_3d.py's (the sandbox page's), from physics.modem.screen.layers; nothing is typed here."""
+    src = layers_3d.data(DEPTH_RADIUS)
+    unit = [tuple(int(t == j) for t in range(LY.FIVE)) for j in range(LY.FIVE)]
+    w = LY.tick_on_n()
+    nxt = [[LY.normal(v) for v in unit].index(LY.normal(tuple(int(v) for v in w @ np.array(u)))) for u in unit]
+    lit = [0]
+    while len(lit) < LY.FIVE:
+        lit.append(nxt[lit[-1]])
+    return {"record": src["record"], "radius": src["radius"], "count": len(src["xy"]), "a": src["a"],
+            "xy": src["xy"], "k": src["k"], "h": src["h"], "counts": src["counts"], "edges": src["edges"],
+            "windows": src["windows"], "shadows": src["shadows"],
+            "hidden_shadows": [[round(float(v), 6) for v in LY.hidden_xy(LY.hidden_n(u))] for u in unit],
+            "tick": {"angle": src["tick"]["angle"], "hidden_angle": src["tick"]["hidden_angle"], "next": nxt, "lit": lit}}
+
+
 def compute() -> dict:
     roots = [tuple(r) for r in ROOTS]
     rings = _tick_rings()
@@ -363,7 +386,7 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "screen": screen_d, "stack": stack_d, "walk": _walk(), "stages": _stages(),
+        "screen": screen_d, "depth": _depth(), "stack": stack_d, "walk": _walk(), "stages": _stages(),
         "machine": {"next": nxt, "day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "per_tick": PER_TICK, "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
                     "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
                                 "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
@@ -449,7 +472,7 @@ def _chain() -> str:
 
 
 def _panels(d: dict) -> str:
-    mo, sc, stk, m = d["modem"], d["screen"], d["stack"], d["machine"]
+    mo, sc, stk, m, dp = d["modem"], d["screen"], d["stack"], d["machine"], d["depth"]
     inv = f"{mo['inverse_alpha_reading']:.0f}"
     caps = {
         "modulation": f"{sw_html('mp.mod_cap', day=m['day'], carriers=_fmt_list([q for q in mo['lit'] if q > 1]))} "
@@ -473,12 +496,22 @@ def _panels(d: dict) -> str:
     }
     out = []
     for k, (name, key) in enumerate(PANEL_KEYS):
-        extra = ""
         out.append(f"""    <figure class='mp-panel' id='mp-p-{name}'>
       <h3><span class='mp-blk-n'>{'abcde'[k]}</span> {sw_html(f'mp.{key}_name')} <span class='mp-sub'>{sw_html(f'mp.{key}_short', e9='E9')}</span></h3>
-      <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{sw_html(f"mp.{key}_alt")}'></canvas>{extra}
+      <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{sw_html(f"mp.{key}_alt")}'></canvas>
       <figcaption><p class='mp-formula'>{formulas[name]}</p><p>{caps[name]}</p><p class='mp-read' id='mp-read-{name}'></p></figcaption>
     </figure>""")
+        if name == "screen":       # right under the screen: its depth, the layered screen in three dimensions
+            sheets = sum(1 for c in dp["counts"] if c)
+            out.append(_fig(
+                "depth", sw_html("mp.depth_name"), sw_html("mp.depth_short"), sw_html("mp.depth_alt"),
+                "k = Σ<sub>j</sub> n<sub>j</sub> mod 5; &nbsp; W<sub>1</sub>, W<sub>2</sub>, W<sub>3</sub>, W<sub>4</sub> = "
+                "P, −φP, φP, −P; &nbsp; x ↦ x + f<sub>j</sub>: k → k + 1",
+                " ".join((sw_html("mp.depth_cap"), sw_html("mp.depth_cap2", windows="P, −φP, φP, −P"),
+                          sw_html("mp.depth_cap3", zero=dp["counts"].index(0), sheets=sheets, count=dp["count"],
+                                  radius=f"{dp['radius']:g}"),
+                          sw_html("mp.depth_cap4"), sw_html("mp.depth_cap5"), sw_html("mp.depth_cap6"))),
+                _claim("depth")))
     return "\n".join(out)
 
 
@@ -495,7 +528,8 @@ def render(d: dict) -> str:
                                 "mp.brightness", "mp.sphere", "mp.chart", "mp.year", "mp.frame", "mp.reading", "mp.dark",
                                 "mp.period", "mp.same", "mp.counts_back", "mp.shares", "mp.bits_back", "mp.our_space",
                                 "mp.slice_0", "mp.slice_1", "mp.slice_2", "mp.slice_3", "mp.slice_4", "mp.moving_at",
-                                "mp.kind_0", "mp.kind_1", "mp.kind_2", "mp.kind_3", "mp.kind_4", "mp.shared")}
+                                "mp.kind_0", "mp.kind_1", "mp.kind_2", "mp.kind_3", "mp.kind_4", "mp.shared",
+                                "mp.depth_word", "mp.hidden_plane", "mp.drag_turn", "mp.lit")}
     mults = "".join(f"<option value='{k}'>{html.escape(mu['name'])} · {len(mu['roots'])}</option>"
                     for k, mu in enumerate(d["multiplets"]))
 

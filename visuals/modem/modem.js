@@ -10,7 +10,7 @@
   // closing (0..1) is the day's close, a short hold on the whole day before the next begins.
   // a reader who asks for less motion gets the page standing still; play starts it
   const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const st = { T: 0, Y: 0, t: 0, closing: -1, yaw: 0.55, yawStages: 0, run: !still };
+  const st = { T: 0, Y: 0, t: 0, closing: -1, yaw: 0.55, yawStages: 0, yawDepth: 0.45, pitchDepth: 1.05, run: !still };
   const tickNow = () => st.T % DAY;
   const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
   const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
@@ -486,6 +486,87 @@
     live("mp-read-screen", "tick " + t0 + " · x∥ = (" + M.roots[me].screen.map((v) => v.toFixed(3)).join(", ") + ") · x⊥ = (" + M.roots[me].hidden.map((v) => v.toFixed(3)).join(", ") + ") · " + WD[shown ? "mp.shown" : "mp.not_shown"]);
   }
 
+  // the depth of the screen: the layered screen in three dimensions, every point lifted onto the sheet of its depth
+  // k (D.depth, from physics.modem.screen.layers); beside it the hidden plane with one window for each depth. The eye
+  // turns about the depth's axis (yaw) and tips (pitch), with no perspective: from straight above it is the flat screen.
+  // Each tick of the one clock the lit edges, one chronon's shadows, pass to the next. Drag turns the view (wired with
+  // the page's controls, below).
+  const DP = D.depth;
+  window.__mpDepth = { view: () => ({ yaw: st.yawDepth, pitch: st.pitchDepth }), drawn: null };
+  function drawDepth() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-depth")), T = st.T, FIVE = DP.counts.length;
+    const wide = w >= 700, R = DP.radius, N = DP.count;
+    const SHEET = [K.zero, K.steady, K.c2, K.c3, K.c5];      // depth 0, empty: the neutral grey; depths 1 to 4: the four parts' colours
+    const VX0 = 0, VX1 = wide ? w * 0.63 : w, VY0 = 0, VY1 = wide ? h : Math.min(h * 0.6, w * 0.92);
+    const cx = (VX0 + VX1) / 2, cy = (VY0 + VY1) / 2 + 8, sc = Math.min((VX1 - VX0) / 2 - 6, (VY1 - VY0) / 2 - 22) / (R * 1.04);
+    const cyaw = Math.cos(st.yawDepth), syaw = Math.sin(st.yawDepth), cp = Math.cos(st.pitchDepth), sp = Math.sin(st.pitchDepth);
+    const gap = 0.16 * R, mid = (FIVE - 1) / 2;
+    // a point (px, py) of the screen on the sheet of depth k: across, up, and how near the eye
+    const at = (px, py, k) => { const x1 = px * cyaw - py * syaw, y1 = px * syaw + py * cyaw, z = (k - mid) * gap;
+      return [cx + sc * x1, cy - sc * (y1 * cp + z * sp), -y1 * sp + z * cp]; };
+    const sx = new Float32Array(N), sy = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const q = at(DP.xy[i][0], DP.xy[i][1], DP.k[i]); sx[i] = q[0]; sy[i] = q[1]; }
+    x.save(); x.beginPath(); x.rect(VX0, VY0, VX1 - VX0, VY1 - VY0); x.clip();
+    // the sheets' rims, the far one first
+    const order = [...Array(FIVE).keys()].sort((a, b) => at(0, 0, a)[2] - at(0, 0, b)[2]);
+    order.forEach((k) => {
+      x.beginPath();
+      for (let i = 0; i <= 72; i++) { const a = i * Math.PI / 36, q = at(R * Math.cos(a), R * Math.sin(a), k); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }
+      x.strokeStyle = SHEET[k]; x.globalAlpha = DP.counts[k] ? 0.4 : 0.7; x.lineWidth = 1; if (!DP.counts[k]) x.setLineDash([3, 4]); x.stroke(); x.setLineDash([]);
+      x.globalAlpha = 1;
+    });
+    // the edges: each is the shadow f_j of one chronon and goes from depth k to depth k + 1; this tick's are lit
+    const lit = DP.tick.lit[T % FIVE], glow = 0.3 + 0.5 * Math.min(1, st.within * 2.5);
+    x.lineWidth = Math.max(0.6, Math.min(1.3, sc * 0.05)); x.strokeStyle = K.muted; x.globalAlpha = 0.4; x.beginPath();
+    DP.edges.forEach((e) => { if (e[1] === lit) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
+    x.stroke();
+    x.lineWidth = Math.max(1, Math.min(1.5, sc * 0.06)); x.strokeStyle = K.fg; x.globalAlpha = glow; x.beginPath();
+    DP.edges.forEach((e) => { if (e[1] !== lit) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
+    x.stroke(); x.globalAlpha = 1;
+    // the points, sheet by sheet from the far one; the place of depth 0, which holds no point, a ring
+    const rad = Math.max(1.3, Math.min(3.2, sc * 0.13));
+    let sheets = 0;
+    order.forEach((k) => {
+      if (!DP.counts[k]) { const o = at(0, 0, k); x.beginPath(); x.arc(o[0], o[1], rad * 2, 0, 7); x.strokeStyle = SHEET[k]; x.lineWidth = 1.4; x.stroke(); return; }
+      sheets++; x.fillStyle = SHEET[k]; x.beginPath();
+      for (let i = 0; i < N; i++) { if (DP.k[i] !== k) continue; x.moveTo(sx[i] + rad, sy[i]); x.arc(sx[i], sy[i], rad, 0, 7); }
+      x.fill();
+    });
+    x.restore();
+    say(x, "V₅,₁ · " + WD["mp.screen_word"] + " · R = " + R + ", N = " + N, wide ? 10 : 8, 16, K.muted, 11.5, "left", true);
+    for (let k = 0; k < FIVE; k++) {
+      const Y = 36 + k * 15, X = wide ? 10 : 8;
+      x.beginPath(); x.arc(X + 5, Y - 4, 4, 0, 7);
+      if (DP.counts[k]) { x.fillStyle = SHEET[k]; x.fill(); } else { x.strokeStyle = SHEET[k]; x.lineWidth = 1.4; x.stroke(); }
+      say(x, "k = " + k + " · " + (DP.counts[k] ? DP.counts[k] : WD["mp.empty"]), X + 15, Y, K.muted, 10.5, "left");
+    }
+    say(x, WD["mp.drag_turn"], VX1 - 10, VY1 - 10, K.muted, 10.5, "right");
+    window.__mpDepth.drawn = { points: N, edges: DP.edges.length, sheets: sheets, lit: lit };
+    // the hidden plane: the window of each depth, every point's hidden part in its sheet's colour, the five chronons'
+    // hidden shadows with this tick's marked
+    const WX0 = wide ? w * 0.64 : 8, WX1 = w - 8, WY0 = wide ? 8 : VY1 + 10, WY1 = h - 8;
+    frameBox(x, WX0, WY0, WX1, WY1, K, "V₅,₂ · " + WD["mp.hidden_plane"] + " · " + WD["mp.window"] + " W₁ … W₄");
+    const wcx = (WX0 + WX1) / 2, wcy = (WY0 + WY1) / 2 + 8;
+    const far = Math.max(...DP.windows.flat().concat(DP.hidden_shadows).map((p) => Math.hypot(p[0], p[1])));
+    const ws = (Math.min(WX1 - WX0, WY1 - WY0 - 40) / 2 - 12) / far, Q = (p) => [wcx + p[0] * ws, wcy - p[1] * ws];
+    for (let k = 0; k < FIVE; k++) {
+      if (!DP.counts[k]) { x.beginPath(); x.arc(wcx, wcy, 4, 0, 7); x.strokeStyle = SHEET[k]; x.lineWidth = 1.4; x.stroke(); continue; }
+      x.beginPath(); DP.windows[k].forEach((p, i) => { const q = Q(p); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.closePath();
+      x.fillStyle = SHEET[k]; x.globalAlpha = 0.07; x.fill(); x.globalAlpha = 0.9; x.strokeStyle = SHEET[k]; x.lineWidth = 1.4; x.stroke();
+      x.globalAlpha = 0.75; x.fillStyle = SHEET[k]; x.beginPath();
+      for (let i = 0; i < N; i++) { if (DP.k[i] !== k) continue; const q = Q(DP.h[i]); x.rect(q[0] - 0.9, q[1] - 0.9, 1.8, 1.8); }
+      x.fill(); x.globalAlpha = 1;
+    }
+    DP.hidden_shadows.forEach((p, j) => {
+      const q = Q(p), on = j === lit, col = on ? K.fg : K.muted;
+      x.strokeStyle = col; x.globalAlpha = on ? glow : 0.55; x.lineWidth = on ? 2 : 1; x.beginPath(); x.moveTo(wcx, wcy); x.lineTo(q[0], q[1]); x.stroke();
+      x.beginPath(); x.arc(q[0], q[1], on ? 3.4 : 2.2, 0, 7); x.fillStyle = col; x.fill(); x.globalAlpha = 1;
+      say(x, "χ" + subs(j + 1), q[0] + (q[0] >= wcx ? 6 : -6), q[1] + (q[1] >= wcy ? 13 : -6), col, 11, q[0] >= wcx ? "left" : "right", on, true);
+    });
+    live("mp-read-depth", "tick " + tickNow() + " · " + WD["mp.lit"] + ": χ" + subs(lit + 1) + " · " + WD["mp.depth_word"] + " k = "
+      + DP.counts.map((c, k) => k + ": " + c).join(", "));
+  }
+
   // (e) demodulation: the way back, from the height to the shares, from the waves to the bits, from the bits to the counts
   function drawDemodulation() {
     const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-demodulation")), f = rootView(), r = f.r, t0 = tickNow();
@@ -802,7 +883,7 @@
   }
 
   const PANEL_DRAW = { coxeter: drawCoxeter, coil: drawCoil, modulation: drawModulation, projection: drawProjection, stack: drawStack,
-    screen: drawScreen, demodulation: drawDemodulation, walk: drawWalk, stages: drawStages };
+    screen: drawScreen, depth: drawDepth, demodulation: drawDemodulation, walk: drawWalk, stages: drawStages };
   const onScreen = new Set(Object.keys(PANEL_DRAW));
   if (typeof IntersectionObserver === "function") {     // while playing, only the panels in view are redrawn
     const io = new IntersectionObserver((es) => es.forEach((e) => { const k = e.target.id.replace("mp-c-", ""); if (e.isIntersecting) onScreen.add(k); else onScreen.delete(k); }));
@@ -826,6 +907,19 @@
   sgc.addEventListener("pointerdown", (e) => { sdrag = e.clientX; sgc.setPointerCapture(e.pointerId); });
   sgc.addEventListener("pointermove", (e) => { if (sdrag !== null) { st.yawStages += (e.clientX - sdrag) * 0.01; sdrag = e.clientX; drawStages(); } });
   sgc.addEventListener("pointerup", () => { sdrag = null; });
+  // the depth of the screen: a drag on its canvas turns the view about the depth's axis and tips it (mouse and touch)
+  const dpc = document.getElementById("mp-c-depth");
+  let ddrag = null;
+  dpc.addEventListener("pointerdown", (e) => { ddrag = [e.clientX, e.clientY]; try { dpc.setPointerCapture(e.pointerId); } catch (err) { /* a pointer the browser does not hold */ } });
+  dpc.addEventListener("pointermove", (e) => {
+    if (ddrag === null) return;
+    const dx = e.clientX - ddrag[0], dy = e.clientY - ddrag[1];
+    if (dx) st.yawDepth += dx * 0.008;
+    if (dy) st.pitchDepth = Math.max(0, Math.min(Math.PI, st.pitchDepth + dy * 0.008));
+    ddrag = [e.clientX, e.clientY]; drawDepth();
+  });
+  dpc.addEventListener("pointerup", () => { ddrag = null; });
+  dpc.addEventListener("pointercancel", () => { ddrag = null; });
   function drawAll() { drawMachine(); drawPanels(true); drawSt(); }
   // the one clock: every layer reads st.T (and st.t, its tick of the day) and st.root
   let last = 0, acc = 0;

@@ -21,6 +21,11 @@ The targets, each a test:
   * the stages flip through the five kinds, one stage of each in turn (4 shared, 3, 2, 1, 0), one kind a tick of the
     page's one clock, so the page's Speed sets the pace; the table of the seventy by kind is back, each stage a chip
     of little dots, the current kind and stage highlighted;
+  * the depth of the screen (the owner, 18 Dec: "put it on the visualization underneath the screen as ... the depth
+    of the holographic quasi-crystal"): one panel right after the screen's, the layered screen in three dimensions,
+    every point on the sheet of its depth; its numbers are physics.modem.screen.layers' (through tools/layers_3d.py,
+    record CRY-NEW-525); no frame, no control or link inside it; the ONE named exception to "no control of its own"
+    is the drag on its canvas, which turns the view (mouse and touch); the data it adds stays under 200 KB;
   * the play bar stays in sight below the site's sub-menu when the page is scrolled, at 1280 and 390 wide;
   * the dropped scenes are listed in visuals/DROPPED.md with their reason; their sources are gone;
   * the holodeck stays parked; no retired word, no old-map id, every claim link resolves.
@@ -393,6 +398,158 @@ def test_the_table_of_stages_is_back() -> None:
     cur = sg["stages"][drawn["stage"]]["shared"]
     assert [g["kind"] for g in drawn["groups"] if g["current"]] == [cur], drawn["groups"]
     assert drawn["chip_dots"] == 8, "a chip has a dot for each of the eight links"
+
+
+# The owner, 18 Dec, on sandbox/layered-screen.html: "put it on the visualization underneath the screen as ... the depth
+# of the holographic quasi-crystal, something like that".
+DEPTH_DATA_MAX = 200_000      # bytes of JSON the panel may add to the page (the sandbox page is 313 KB)
+DEPTH_DRAG = "drag on the canvas mp-c-depth turns the view"     # the one named exception to "no control of its own"
+
+
+def test_the_depth_panel_follows_the_screen() -> None:
+    """The panel exists, in the layer of the modem, right after the screen's panel; it is the page's own: no frame, no
+    button, input, select or link inside it, a labelled canvas drawn on the page's one clock and one loop; its caption
+    states the depth's formula, the four windows and the step of an edge, and cites its claim."""
+    page, layer = _page(), _layer("layer-modem")
+    assert "<iframe" not in page
+    fig = _figure("depth")
+    assert fig in layer, "the depth panel is not in the modem's layer"
+    figs = re.findall(r"<figure[^>]*id='mp-p-([a-z]+)'", layer)
+    assert figs[figs.index("screen") + 1] == "depth", figs
+    canvases = re.findall(r"<canvas id='([^']+)'", layer)
+    assert canvases[canvases.index("mp-c-screen") + 1] == "mp-c-depth", canvases
+    assert not re.search(r"<(?:button|input|select|a|iframe)\b", fig), "the depth panel has a control or link of its own"
+    cv = re.search(r"<canvas id='mp-c-depth'([^>]*)>", fig)
+    assert cv and "role='img'" in cv.group(1) and "aria-label='" in cv.group(1)
+    body = _fn("drawDepth")
+    assert "st.T" in body or "tickNow()" in body, "the depth panel does not read the one clock"
+    assert "speed" not in body and "addEventListener" not in body and "requestAnimationFrame" not in body
+    assert not re.search(r"setTimeout|setInterval|Date\.|performance\.", body)
+    assert "depth: drawDepth" in _js(), "the depth panel is not on the page's one loop"
+    assert _js().count("requestAnimationFrame(frame)") == 2, "one clock loop"
+    cap = html.unescape(re.sub(r"<[^>]+>", " ", fig))
+    cap = re.sub(r"\s+", " ", cap)
+    for token in ("quasicrystal", "depth", "sheet", "k = Σ j n j mod 5", "P, −φP, φP, −P", "k → k + 1"):
+        assert token in cap, f"the depth panel's caption lacks {token!r}: {cap[:300]}"
+    after = page.split(fig, 1)[1][:400]
+    assert "claims/CRY-NEW-525.html" in after.split("<figure", 1)[0], "the claim stands just under the panel"
+    ids = set()
+    for f in (ROOT / "registry" / "results").glob("*.jsonl"):
+        ids |= set(re.findall(r'"id":\s*"([A-Z]+(?:-NEW)?-\d+)"', f.read_text(encoding="utf-8")))
+    assert "CRY-NEW-525" in ids, "the claim's record"
+
+
+def test_the_depth_panel_is_the_packages() -> None:
+    """Every number of the panel is physics.modem.screen.layers': the points shown within the radius, each with its
+    place on the screen, its depth k = sum of n_j mod 5 and its hidden part inside the window of its depth; the four
+    windows P, -phi P, phi P, -P; the edges, each the shadow of one chronon, each changing the depth by one; the tick,
+    a fifth of a turn that takes each chronon's shadow to the next. The build imports them through tools/layers_3d.py
+    and types none of them."""
+    from physics.modem.screen import layers as LY
+    import layers_3d
+    d = _data()["depth"]
+    R, FIVE = d["radius"], LY.FIVE
+    pts = [tuple(n) for n in LY.shown(R, (0, 1))]
+    assert d["count"] == len(pts) == len(d["xy"]) == len(d["k"]) == len(d["h"]) and len(pts) > 500, len(pts)
+    for i in range(0, len(pts), 7):
+        n = pts[i]
+        assert d["k"][i] == LY.depth_n(n) == sum(n) % FIVE, (i, n)
+        assert math.dist(d["xy"][i], LY.screen_xy(n)) < 1e-5 and math.hypot(*d["xy"][i]) < R + 1e-6, i
+        assert math.dist(d["h"][i], LY.hidden_xy(LY.hidden_n(n))) < 1e-5, i
+        assert LY.is_shown(n, (0, 1)), i
+    assert d["k"] == [LY.depth_n(n) for n in pts]
+    assert d["counts"] == [d["k"].count(k) for k in range(FIVE)] and d["counts"][0] == 0, "depth 0 is empty in this limit"
+    assert all(c > 0 for c in d["counts"][1:]), "four sheets are occupied"
+    # the windows: one per depth, P, -phi P, phi P, -P
+    win = [[LY.hidden_xy(p) for p in LY.window(k)] for k in range(FIVE)]
+    assert len(d["windows"]) == FIVE and len(d["windows"][0]) == 1
+    for k in range(FIVE):
+        assert np.allclose(np.array(d["windows"][k]), np.array(win[k]), atol=1e-5), k
+    phi = (1 + math.sqrt(5)) / 2
+    P = sorted(map(tuple, d["windows"][1]))
+    for k, f in ((2, -phi), (3, phi), (4, -1.0)):
+        assert len(d["windows"][k]) == 5
+        assert np.allclose(sorted((f * x, f * y) for x, y in P), sorted(map(tuple, d["windows"][k])), atol=1e-4), (k, f)
+    # the edges: the package's, each one chronon's shadow, each from depth k to depth k + 1
+    assert [tuple(e) for e in d["edges"]] == [tuple(e) for e in LY.edges(pts)]
+    unit = [tuple(int(t == j) for t in range(FIVE)) for j in range(FIVE)]
+    for i, j, m in d["edges"][::11]:
+        assert d["k"][m] == (d["k"][i] + 1) % FIVE, (i, j, m)
+        f = LY.screen_xy(unit[j])
+        assert math.dist((d["xy"][m][0] - d["xy"][i][0], d["xy"][m][1] - d["xy"][i][1]), f) < 1e-4, (i, j, m)
+    assert np.allclose(np.array(d["shadows"]), np.array([LY.screen_xy(u) for u in unit]), atol=1e-5)
+    assert np.allclose(np.array(d["hidden_shadows"]), np.array([LY.hidden_xy(LY.hidden_n(u)) for u in unit]), atol=1e-5)
+    # the tick: a fifth of a turn on the screen, two fifths in the hidden plane, each chronon's shadow to the next
+    T = LY.tick_on_n()
+    nxt = [[LY.normal(v) for v in unit].index(LY.normal(tuple(int(v) for v in T @ np.array(u)))) for u in unit]
+    assert d["tick"]["next"] == nxt and sorted(nxt) == list(range(FIVE))
+    lit = [0]
+    for _ in range(FIVE - 1):
+        lit.append(nxt[lit[-1]])
+    assert d["tick"]["lit"] == lit and sorted(lit) == list(range(FIVE)), "the lit chronon's shadow, tick by tick"
+    assert abs(abs(d["tick"]["angle"]) - 2 * math.pi / FIVE) < 1e-5 and abs(abs(d["tick"]["hidden_angle"]) - 4 * math.pi / FIVE) < 1e-5
+    a = d["tick"]["angle"]
+    f0, f1 = d["shadows"][0], d["shadows"][nxt[0]]
+    assert math.dist((f0[0] * math.cos(a) - f0[1] * math.sin(a), f0[0] * math.sin(a) + f0[1] * math.cos(a)), f1) < 1e-4
+    # the same numbers as the sandbox page's tool; nothing typed in the build
+    src = layers_3d.data(R)
+    assert d["xy"] == src["xy"] and d["k"] == src["k"] and d["h"] == src["h"] and d["edges"] == src["edges"]
+    assert d["record"] == layers_3d.RECORD == "CRY-NEW-525"
+    build_src = (ROOT / "visuals" / "modem" / "build.py").read_text(encoding="utf-8")
+    assert "import layers_3d" in build_src and "CRY-NEW-525" not in build_src.replace('"depth": "CRY-NEW-525"', "")
+    body = _fn("drawDepth")
+    for key in ("DP.xy", "DP.k", "DP.h", "DP.edges", "DP.windows", "DP.tick.lit", "DP.counts"):
+        assert key in body, f"drawDepth does not draw {key}"
+    assert not re.search(r"Math\.(?:sqrt\(5\)|PI \* 2 / 5|PI / 5)|0\.618|1\.618", body), "a number of the screen typed in the script"
+
+
+def test_the_depth_panel_turns_by_drag() -> None:
+    """The one named exception to "no control of its own" (DEPTH_DRAG): the canvas of the depth panel listens to the
+    pointer, mouse and touch alike, and a drag turns the view (across) and tips it (up and down). Nothing else in the
+    panel is a control."""
+    js, fig = _js(), _figure("depth")
+    assert DEPTH_DRAG and not re.search(r"<(?:button|input|select|a)\b", fig)
+    m = re.search(r'const (\w+) = document\.getElementById\("mp-c-depth"\);', js.split("// ---------- controls ----------", 1)[1])
+    assert m, "the depth canvas is not wired in the page's controls"
+    cv = m.group(1)
+    for ev in ("pointerdown", "pointermove", "pointerup", "pointercancel"):
+        assert f'{cv}.addEventListener("{ev}"' in js, f"the depth canvas does not listen to {ev}"
+    assert f"{cv}.setPointerCapture(" in js
+    css = (ROOT / "visuals" / "modem" / "modem.css").read_text(encoding="utf-8")
+    assert re.search(r"\.mp-canvas\{[^}]*touch-action:none", css), "a touch on the canvas would scroll the page, not turn the view"
+    assert re.search(r"\.mp-c-depth\{[^}]*cursor:grab", css), "the canvas does not show that it can be dragged"
+    probe = ("var c=document.getElementById('mp-c-depth');c.scrollIntoView({block:'center',behavior:'instant'});"
+             "await new Promise(function(r){setTimeout(r,200);});"
+             "var b=c.getBoundingClientRect(),X=b.left+b.width*0.3,Y=b.top+b.height*0.5,out=[];"
+             "function ev(t,x,y,pt){c.dispatchEvent(new PointerEvent(t,{pointerId:7,pointerType:pt,clientX:x,clientY:y,bubbles:true,isPrimary:true}));}"
+             "['mouse','touch'].forEach(function(pt){var v0=window.__mpDepth.view();"
+             "ev('pointerdown',X,Y,pt);ev('pointermove',X+60,Y,pt);var v1=window.__mpDepth.view();"
+             "ev('pointermove',X+60,Y-40,pt);var v2=window.__mpDepth.view();ev('pointerup',X+60,Y-40,pt);"
+             "ev('pointermove',X+200,Y+90,pt);var v3=window.__mpDepth.view();out.push([v0,v1,v2,v3]);});"
+             "return {out:out,drawn:window.__mpDepth.drawn};")
+    r = _stages_probe(1280, 900, probe)
+    if r is None:
+        return
+    assert "error" not in r, r
+    for v0, v1, v2, v3 in r["out"]:
+        assert abs(v1["yaw"] - v0["yaw"]) > 0.1 and abs(v1["pitch"] - v0["pitch"]) < 1e-9, ("a drag across turns the view", v0, v1)
+        assert abs(v2["pitch"] - v1["pitch"]) > 0.05 and abs(v2["yaw"] - v1["yaw"]) < 1e-9, ("a drag up tips the view", v1, v2)
+        assert v3 == v2, "after the pointer is lifted the view stays"
+    d = _data()["depth"]
+    assert r["drawn"]["points"] == d["count"] and r["drawn"]["edges"] == len(d["edges"]) and r["drawn"]["sheets"] == 4, r["drawn"]
+
+
+def test_the_depth_panel_keeps_the_page_light() -> None:
+    """The panel's data stays under DEPTH_DATA_MAX bytes; and its four sheets are told apart by the four colours of the
+    modulation's parts (the steady part and the carriers), never by the colours that mean a sign on this page."""
+    d = _data()
+    size = len(json.dumps(d["depth"], separators=(",", ":")).encode())
+    assert size < DEPTH_DATA_MAX, f"the depth panel adds {size} bytes of data"
+    body = _fn("drawDepth")
+    assert "K.steady, K.c2, K.c3, K.c5" in body, "the four sheets' colours are the four parts'"
+    for sign in ("K.pos", "K.neg", "K.two", "bitCol(", "K.links"):
+        assert sign not in body, f"a sheet is drawn in a sign's colour ({sign})"
+    assert "K.zero" in body, "the empty sheet of depth 0 is the neutral grey"
 
 
 BAR_PROBE = ("var c=document.getElementById('mp-machine');window.scrollTo({top:c.getBoundingClientRect().bottom+scrollY+300,behavior:'instant'});"

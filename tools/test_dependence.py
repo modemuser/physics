@@ -356,13 +356,13 @@ def test_the_settings_no_test_reads_link_their_targets() -> None:
     assert all(since[s] for s in untested), {s: len(since[s]) for s in untested}   # each is load-bearing once read
 
 
-def test_the_header_names_both_runs_and_the_commands_to_repeat() -> None:
+def test_the_header_names_both_runs_and_lists_no_commands() -> None:
+    """The header names the run and the one it corrects; it lists no shell commands (the owner, 18 Dec: they read
+    like instructions to an agent; each tool's own docstring says how it is run)."""
     head = re.search(r"<header class=\"hero\">(.*?)</header>", _page(), re.S).group(1)
     text = re.sub(r"<[^>]+>", " ", head)
     assert "2785" in text and "2795" in text, text
-    codes = [html.unescape(c) for c in re.findall(r"<code>(.*?)</code>", head, re.S)]
-    for tool in ("tools/fuzz_ledger.py --incremental", "tools/read_graph.py", "tools/covering_array.py"):
-        assert any(tool in c for c in codes), (tool, codes)
+    assert "PYTHONPATH=" not in head and "dep-cmds" not in head, "the header lists shell commands"
 
 
 # ---- the site -------------------------------------------------------------------------------------------------------

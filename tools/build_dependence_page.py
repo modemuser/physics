@@ -12,7 +12,8 @@ alternatives). Beside it: the settings that moved nothing, the near misses (a ta
 tests) and the free hits, if any; from the read graph, each setting's reach; from the covering array, the pairs of
 settings that rescue each other (the owner, 18 Dec: "a strong lead, aren't they? Maybe we should sort them like
 that"), sorted by how many rescues, and the other interactions; from the corrected table, the mutation score by side.
-A setting's name links to its row of the ledger page (ledger.html#<name>), and its row here carries the anchor
+A setting's name in the tables links to its row of the ledger page (ledger.html#<name>; not in the heatmap, a
+picture read as one image), and its row here carries the anchor
 row_id(name), which the ledger page links to. Every word the page shows comes from paper/site-words.tex (keys dep.*).
 
     python3 tools/build_dependence_page.py [--site site] [--data sims/runNNNN/ledger_fuzz_incremental.json]
@@ -411,7 +412,7 @@ def heatmap(a: dict) -> tuple[str, int]:
         out.append(f"<g class='row' data-setting='{_e(s)}' id='{_e(row_id(s))}'>")
         out.append(f"<g><title>{_e(sw('dep.row_title', setting=s, kind=r['kind'], default=r['default'], n=r['total'], alts=alts))}</title>"
                    f"<rect class='rowhit' x='0' y='{y + 1}' width='{lab_w + 14}' height='{rh - gap}'/>"
-                   f"<a href='ledger.html#{_e(s)}'><text class='rowlab' x='{lab_w}' y='{y + rh / 2 + 4:.1f}' text-anchor='end'>{_e(s)}</text></a>"
+                   f"<text class='rowlab' x='{lab_w}' y='{y + rh / 2 + 4:.1f}' text-anchor='end'>{_e(s)}</text>"
                    f"{_kind_mark(r['kind'], mark_x, y + rh / 2)}</g>")
         for p in ps:
             n = r["cells"][p]

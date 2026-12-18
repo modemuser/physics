@@ -118,15 +118,8 @@ def test_visuals_is_the_one_page() -> None:
 
 
 def test_visuals_first_in_the_tools_menu() -> None:
-    from site_common import SITE_SECTIONS, section_line
-    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    assert [lab for _k, lab, _a in tools[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], tools[3]
-    assert tools[2] == "visuals/index.html", ("Tools in the menu opens the visuals, the first of its submenu", tools[2])
-    nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
-    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams · Dependence`" in nav, "docs/SITE-NAV.md"
-    for key in ("visuals", "tables", "hypercube", "feynman", "dependence"):       # every Tools page's second bar
-        labels = re.findall(r"<a\b[^>]*>(.*?)</a>", section_line("tools", key))
-        assert [re.sub(r"<[^>]+>", "", x).strip() for x in labels][0] == "Visuals", (key, labels)
+    """Visuals sits first in the built visuals/index.html subnav (full Tools submenu order and docs/SITE-NAV.md row are
+    checked in tools/test_site_data.py::check_tools_section)."""
     sub = re.search(r"<p class='subnav'>(.*?)</p>", _page(), re.S)
     assert sub and re.sub(r"<[^>]+>", "", re.findall(r"<a\b[^>]*>(.*?)</a>", sub.group(1))[0]).strip() == "Visuals"
 
@@ -183,8 +176,7 @@ def test_new_panels_are_the_pages_own() -> None:
     for name in ("coxeter", "coil"):
         body = _fn("draw" + name.capitalize())
         assert "st.root" in body and ("st.mult" in body or "M.roots[st.root]" in body), f"{name} ignores the chosen chronon"
-    js = _js()
-    assert js.count("requestAnimationFrame(frame)") == 2, "one clock loop"
+    # one clock loop count is checked in tools/test_modem_page.py::check_route
     # the Coxeter plane right after the console of 240 roots; the coil after it
     canvases = re.findall(r"<canvas id='([^']+)'", _layer("layer-machine"))
     k = canvases.index("mp-machine")
@@ -435,7 +427,6 @@ def test_the_depth_panel_follows_the_screen() -> None:
     assert "speed" not in body and "addEventListener" not in body and "requestAnimationFrame" not in body
     assert not re.search(r"setTimeout|setInterval|Date\.|performance\.", body)
     assert "depth: drawDepth" in _js(), "the depth panel is not on the page's one loop"
-    assert _js().count("requestAnimationFrame(frame)") == 2, "one clock loop"
     cap = html.unescape(re.sub(r"<[^>]+>", " ", fig))
     cap = re.sub(r"\s+", " ", cap)
     for token in ("quasicrystal", "depth", "sheet", "k = Σ j n j mod 5", "P, −φP, φP, −P", "k → k + 1"):
@@ -599,10 +590,8 @@ def test_the_dropped_scenes_are_listed_and_gone() -> None:
 
 
 def test_the_holodeck_is_parked() -> None:
-    from site_common import SITE_SECTIONS
-    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    assert not tools[2].startswith("holodeck/"), "the Tools bar opens the holodeck"
-    assert "Holodeck" not in [lab for _k, lab, _a in tools[3]]
+    """build_site.sh and visuals/index.html do not build or link holodeck/ (Tools menu / site/holodeck absence checked in
+    tools/test_site_data.py::check_tools_section; Outcome 4 UNDECIDED contradiction logged against tools/test_holodeck.py)."""
     sh = (ROOT / "tools" / "build_site.sh").read_text(encoding="utf-8")
     assert "holodeck/build.py" not in sh, "build_site.sh still builds the holodeck"
     assert not re.search(r"""(?:href|src)\s*=\s*["'][^"']*holodeck/""", _page())

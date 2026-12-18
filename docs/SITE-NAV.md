@@ -18,7 +18,7 @@ One structure for the whole site, so menus never shift between pages.
 |---|---|
 | `⌂ physics` | homepage (no section line) |
 | `Read` | `Note · Letter · Article · Book · Questions · Answers` (`book/<chapter>.html` and `book/references.html` carry this bar under `Book`, with no breadcrumb) |
-| `Method` | `Method · Proofs · Progress` |
+| `Method` | `Method · Ledger · Proofs · Progress` (Ledger, every setting of the package's ledger in a table a kind, right after the essay that speaks of it, 18 Dec) |
 | `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams · Dependence` (Visuals first, 18 Dec; Tools opens Visuals; Dependence, the ledger's settings against the parts of the package from the fuzz run, last, 18 Dec; the three sheets, `One-page table`, `By subject` and `Machine view`, and the PDG sheet are item pages under Tables: `Tools › Tables › <sheet>`; the holodeck is parked: not built, not on the menu) |
 | `Status` | `Overview · Laws · Observations · PDG · IAEA · NIST · CODATA · Planck` (the data sets in the overview's order, `site_common.DATASETS`) |
 | `Claims` | index page (claim pages carry `Claims › <ID>`) |

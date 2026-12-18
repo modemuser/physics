@@ -497,7 +497,7 @@ def check_nav(site_dir: str) -> None:
     assert nav_keys == ["home", "read", "method", "tools", "status", "claims", "about"], nav_keys
     sec_pages = {s[0]: [lab for _, lab, _ in s[3]] for s in SITE_SECTIONS}
     assert sec_pages["read"] == ["Note", "Letter", "Article", "Book", "Questions", "Answers"], sec_pages["read"]
-    assert sec_pages["method"] == ["Method", "Proofs", "Progress"], sec_pages["method"]
+    assert sec_pages["method"] == ["Method", "Ledger", "Proofs", "Progress"], sec_pages["method"]
     # 18 Dec: Visuals first, then Tables, the hypercube and Feynman diagrams; the holodeck is parked
     assert sec_pages["tools"] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], sec_pages["tools"]
     assert "Two stars" not in sec_pages["tools"] and "Atom" not in sec_pages["tools"], sec_pages["tools"]
@@ -727,10 +727,10 @@ def check_method(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     from site_common import section_by_key
     assert "href='method.html'" in note_txt
-    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='proofs.html'>Proofs</a> · <a href='progress.html'>Progress</a></p>" in txt
+    assert "<a href='method.html' aria-current='page'>Method</a> · <a href='ledger.html'>Ledger</a> · <a href='proofs.html'>Proofs</a> · <a href='progress.html'>Progress</a></p>" in txt
     assert "how-it-was-made.html" not in txt.split("<div class='subbar", 1)[1].split("</div></div>", 1)[0]
     method_sec = section_by_key("method")
-    assert method_sec is not None and [lab for _, lab, _ in method_sec[3]] == ["Method", "Proofs", "Progress"], method_sec
+    assert method_sec is not None and [lab for _, lab, _ in method_sec[3]] == ["Method", "Ledger", "Proofs", "Progress"], method_sec
     about_sec = section_by_key("about")
     assert about_sec is not None and about_sec[1] == "About" and about_sec[2] == "how-it-was-made.html" and about_sec[3] == (), about_sec
     answers_sec = idx_txt.split('id="questions-and-answers"', 1)[1].split("</section>", 1)[0]
@@ -2277,8 +2277,18 @@ def check_the_tables_address(site_dir: str) -> None:
     assert not bad, f"{len(bad)} links to sheets/ on the site, the first: {bad[:10]}"
 
 
+def check_ledger_page(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "Where's the ledger on the site? ... It should be more visible"): site/ledger.html
+    lists every setting of physics.config exactly once with the package's counts by kind and values, under Method;
+    the targets are tools/test_ledger_page.py's, run here on the built site."""
+    import test_ledger_page
+    test_ledger_page.check(site_dir)
+    print("ok  the ledger page lists every setting of physics.config once, with the package's counts and values")
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
+    check_ledger_page(site_dir)
     check_the_tables_address(site_dir)
     check_sheets(site_dir)
     check_iaea(site_dir)

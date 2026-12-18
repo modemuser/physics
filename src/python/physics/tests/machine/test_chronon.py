@@ -20,6 +20,7 @@ from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.observer.nuclei import seesaws as S
 from physics.observer import dictionary
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [Root(r) for r in e8.ROOTS]
 NAME = {r: dictionary.name(P.particle(r)) for r in ROOTS}
@@ -145,20 +146,21 @@ def test_a_proton_and_an_electron_never_annihilate() -> None:
     assert w.chronons.events == []
 
 
-def test_a_proton_and_an_antiproton_sent_to_one_place() -> None:
-    """The failure on antimatter's side: of the 8100 pairs of a proton triple and an antiproton triple sent to one place,
-    over a year none meets. Each moves as its whole root, the proton (-9, 6, -9, 6) a period and the antiproton the
-    opposite, so they part at once and stay two places. (With a place for each chronon, until run 2428, 381 pairs
-    lost a pair of quarks; on the old chronons 90 annihilated whole.) Nothing yet draws them together."""
-    count = Counter()
-    for t1 in triples("p"):
-        for t2 in triples("p"):
+@expected_failure("each body moves as its summed root, (-3, -3, -3, -3) against (3, 3, 3, 3) a year (bit -1 vs +1 at tick 0), "
+                  "so proton and antiproton part at the first tick and never meet or annihilate (0 events, 2 live places "
+                  "after a year)")
+def test_target_a_proton_and_an_antiproton_sent_to_one_place_annihilate() -> None:
+    """Target (Chamberlain et al. 1955; PDG): a proton and an antiproton sent to one place meet and annihilate, leaving
+    neither surviving. Checked on one representative triple of each quark kind (Q Q Q, Q d u, X u u)."""
+    sample = [next(t for t in triples("p") if tuple(sorted(NAME[q] for q in t)) == k)
+              for k in (("Q", "Q", "Q"), ("Q", "d", "u"), ("X", "u", "u"))]
+    for t1 in sample:
+        for t2 in sample:
             w = _new()
             w.add(t1, tag="p")
             w.add([-q for q in t2], tag="pbar")
             w.step(Lp.YEAR)
-            count[(len(w.chronons.events), len(w.live))] += 1
-    assert count == Counter({(0, 2): 8100})
+            assert w.chronons.events and not w.live
 
 
 def test_the_tick_never_turns_a_quark_into_a_lepton() -> None:
@@ -168,41 +170,38 @@ def test_the_tick_never_turns_a_quark_into_a_lepton() -> None:
     assert all(NAME[Root(int(v) for v in w @ np.array(a, dtype=np.int64))] == NAME[a] for a in ROOTS)
 
 
-# ---------------------------------------------------------------- rungs 5 and 6: bodies, and antimatter apart
+# ---------------------------------------------------------------- rungs 5 and 6: bodies
 
-def test_the_proton_holds_and_the_electron_leaves() -> None:
-    """A Q Q Q proton and its electron (on a slot sharing one index, p + e a ring root) sent to one place as two bodies:
-    the proton holds as one place at (-3, -3, -3, -3) y after y years, the electron at (3, 3, 3, 3) y: one point of
-    space, parting along time only (under 't mod 4' until run 2436 the electron left in space: (-18, 12, -18, 12) y
-    and (18, -12, 18, -12) y). No meeting. (With a place for each chronon, until run 2428, the proton's quarks parted too.) As one body, hydrogen
-    stays at rest (tests/modem/screen/test_places.py); what binds the electron when it comes as its own body is open."""
+def test_the_proton_holds_as_one_place() -> None:
+    """Guard: the 18 Q Q Q proton triples on K0 hold as one place moving (-3, -3, -3, -3) y after y years, and proton +
+    electron on a slot sharing one index is a ring root."""
     k_h = next(k for k in SLOTS if len(k & K0) == 1)
     assert NAME[Root(S.proton(K0)) + Root(S.electron(k_h))] == "ring"
     qqq = [t for t in triples("p") if all(NAME[q] == "Q" for q in t)]
     assert len(qqq) == 18
     w = _new()
     w.add(qqq[0], tag="p")
-    w.add([S.electron(k_h)], tag="e")
     for y in range(1, 4):
         w.step(Lp.YEAR)
         assert w.points("p") == [(-3 * y,) * 4]
-        assert w.points("e") == [(3 * y,) * 4]
-    assert w.chronons.events == []
 
 
-def test_antimatter_started_apart_never_meets() -> None:
-    """A proton triple and its exact antiproton sent one step apart (20 offsets of -1, 0, 1 on the links, the first 10
-    triples, four years): no pair ever meets. They drift apart by their opposite hypercharges."""
-    offsets = [o for o in np.ndindex(3, 3, 3, 3) if any(x != 1 for x in o)][:20]
-    met = Counter()
-    for t in triples("p")[:10]:
-        for o in offsets:
-            w = _new()
-            w.add(t, tag="p")
-            w.add([-q for q in t], at=tuple(int(x) - 1 for x in o), tag="pbar")
-            w.step(4 * Lp.YEAR)
-            met[len(w.chronons.events)] += 1
-    assert met == Counter({0: 200})
+@expected_failure("sent as two bodies without blocks, proton and electron move by their own day sums "
+                  "(-3, -3, -3, -3) and (3, 3, 3, 3) a year, parting by 6 steps along every link each year with no "
+                  "meeting; nothing binds separate bodies at one place")
+def test_target_hydrogen_from_separate_proton_and_electron_stays_bound() -> None:
+    """Target (Rutherford 1911; Bohr 1913): a Q Q Q proton and its electron (on a slot sharing one index, p + e a ring
+    root) sent to one place as two bodies stay bound within one link step of each other over three years."""
+    k_h = next(k for k in SLOTS if len(k & K0) == 1)
+    qqq = [t for t in triples("p") if all(NAME[q] == "Q" for q in t)]
+    w = _new()
+    w.add(qqq[0], tag="p")
+    w.add([S.electron(k_h)], tag="e")
+    for _ in range(3):
+        w.step(Lp.YEAR)
+        p_pts, e_pts = w.points("p"), w.points("e")
+        assert p_pts and e_pts
+        assert max(abs(a - b) for a, b in zip(p_pts[0], e_pts[0])) <= 1
 
 
 
@@ -227,11 +226,7 @@ def test_the_tick_is_a_permutation_of_the_roots_in_its_rings() -> None:
 
 
 def main() -> int:
-    tests = [v for k, v in globals().items() if k.startswith("test_")]
-    for t in tests:
-        t()
-        print("ok", t.__name__)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

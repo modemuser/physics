@@ -4005,7 +4005,7 @@
     "cites": [
       "einstein1905c"
     ],
-    "state": "part",
+    "state": "hollow",
     "records": [
       "CRY-NEW-571"
     ],
@@ -4067,7 +4067,7 @@
     "cost": "months",
     "source_status": "checked",
     "cites": [],
-    "state": "part",
+    "state": "hollow",
     "records": [
       "CRY-NEW-512",
       "CRY-NEW-513",
@@ -4128,7 +4128,7 @@
       "glashow1961",
       "weinberg1967"
     ],
-    "state": "part",
+    "state": "hollow",
     "records": [
       "CRY-NEW-538",
       "CRY-NEW-539",
@@ -4210,7 +4210,7 @@
     "cites": [
       "einstein1916"
     ],
-    "state": "part",
+    "state": "hollow",
     "records": [
       "CRY-NEW-426"
     ],
@@ -4594,7 +4594,7 @@
     "cites": [
       "feynman1948"
     ],
-    "state": "part",
+    "state": "hollow",
     "records": [
       "CRY-NEW-577"
     ],
@@ -4674,7 +4674,7 @@
       "compton1923",
       "klein1929"
     ],
-    "state": "part",
+    "state": "hollow",
     "records": [
       "CRY-NEW-573"
     ],

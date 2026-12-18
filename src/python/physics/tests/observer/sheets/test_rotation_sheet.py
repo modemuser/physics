@@ -165,7 +165,9 @@ def test_nothing_measured_is_typed() -> None:
     assert set(R.CODATA_READ) <= {"vacuum electric permittivity", "electron mass", "proton mass", "elementary charge"}
 
 
-def test_the_page_says_what_is_not_an_axis_and_compiles_to_one_page() -> None:
+def test_the_page_says_what_is_not_an_axis_and_compiles_to_one_page() -> str | None:
+    """render() includes every non-axis reason, required sections, and no banned phrases; compiles to one page when
+    tectonic and pdfinfo are installed, else returns 'skip' (full PDF build lives in tools/rotation_sheet.py)."""
     tex = R.render()
     for unit, reason in U.NOT_AXES.items():
         assert reason in tex, unit
@@ -174,15 +176,17 @@ def test_the_page_says_what_is_not_an_axis_and_compiles_to_one_page() -> None:
     low = tex.lower()
     assert not [p for p in PHRASES if p.lower() in low]
     if not shutil.which("tectonic"):
-        return
+        return "skip"
     with tempfile.TemporaryDirectory() as tmp:
         (pathlib.Path(tmp) / "rotation.tex").write_text(tex)
         subprocess.run(["tectonic", "-X", "compile", "rotation.tex"], cwd=tmp, check=True, capture_output=True)
         pdf = pathlib.Path(tmp) / "rotation.pdf"
         assert pdf.exists()
-        if shutil.which("pdfinfo"):
-            info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
-            assert re.search(r"^Pages:\s+1$", info, re.M), info
+        if not shutil.which("pdfinfo"):
+            return "skip"
+        info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
+        assert re.search(r"^Pages:\s+1$", info, re.M), info
+    return None
 
 
 # ---- the universe in Planck units: measured things over their Planck sizes, pure numbers ------------------------------
@@ -335,8 +339,8 @@ def test_axes_roots_momentum_and_corners_are_the_tesseracts_cells_faces_edges_an
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
+            mark = "skip" if fn() == "skip" else "ok"
+            print(mark, name, flush=True)
     return 0
 
 

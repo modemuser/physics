@@ -238,6 +238,9 @@ def test_target_the_353_boundary_has_the_tick_screens_local_symmetry() -> None:
     at its centre: the same largest turn and the same group."""
     axes = H.icosahedral_axes()
     assert max(axes) == max(TS.turn_orders())
+    assert set(axes) | {1} == TS.turn_orders()
+    rot_order = 1 + sum(sum(1 for j in range(1, k) if math.gcd(j, k) == 1) * n for k, n in axes.items())
+    assert rot_order == max(TS.turn_orders())
 
 
 # ------------------------------------------------------------------------------ 5. the layered screen against it

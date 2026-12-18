@@ -75,12 +75,12 @@ def test_no_uniform_delta_form_hits_both_quark_sectors_narrow() -> None:
 def test_the_uniform_count() -> None:
     """Result: complete census over all 182 forms of DELTA_FAMILIES and all 563 forms of R_FAMILIES = ('shares',
     '1+u', '1-u', 'X/Y') across the 13 distinct non-zero uniform_slots(): 65 delta forms and 63 r forms pass the
-    leptons within 2 PDG errors, with 0 double hits (narrow or wide) for either; expected double wide hits < 1. The
-    PDG target stands below."""
+    leptons within 2 PDG errors, with 0 wide double hits for delta (narrow double hits checked in
+    test_no_uniform_delta_form_hits_both_quark_sectors_narrow) and 0 double hits (narrow or wide) for r; expected
+    double wide hits < 1. The PDG target stands below."""
     u = G.uniform_count()
     assert u["delta"]["tried"] == U_DELTA_TRIED and u["delta"]["passed"] == U_DELTA_PASSED, u["delta"]
     assert u["r"]["tried"] == U_R_TRIED and u["r"]["passed"] == U_R_PASSED, u["r"]
-    assert u["delta"]["double_narrow"] == 0
     assert u["delta"]["double_wide"] == U_DELTA_DOUBLE_WIDE, u["delta"]
     assert u["delta"]["expected_wide"] < 1, u["delta"]
     assert u["r"]["double_narrow"] == 0 and u["r"]["double_wide"] == U_R_DOUBLE_WIDE, u["r"]

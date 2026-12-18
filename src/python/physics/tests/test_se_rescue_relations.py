@@ -4,8 +4,7 @@ Targets:
   - gravity_halvings + weak_per_day: bare gravitational coupling at the reading point obeys the exact
     level-set invariant weak_per_day * 2**(-gravity_halvings) == 2**(-120) (alpha_G_bare == 2**(-127))
     across (120, 1), (121, 2), and (122, 4), while proton-read screening breaks the degeneracy to (120, 1).
-  - mass_angle + net_potential: on on_the_net.net_atom, potential='electric' at mass_angle=m equals
-    potential='kernel' at a_B = pi / (tan(m) * electric_coupling) identically across the mass-angle grid.
+  - mass_angle + net_potential: held exact place-by-place in observer/atoms/test_atom.py::test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_its_coupling (not duplicated here).
   - reading_share + weak_per_day: alpha_em obeys weak_per_day * reading_share * (1 - reading_share) == 15/64,
     while sin^2 theta_W = reading_share * (1 - reading_share) cancels weak_per_day and breaks the level set.
   - strong_per_day + weak_per_day: in modem.translation.unification, t_23 = (180/23) * (1/weak_per_day -
@@ -59,16 +58,6 @@ def test_gravity_halvings_weak_per_day_bare_alpha_g_invariant() -> None:
     # Proton-read screening breaks the degeneracy: only (120, 1) passes the measured alpha_G tolerance
     read_passing = {(row["gravity_halvings"], row["weak_per_day"]) for row in grid["rows"] if row["proton_read_within_tol"]}
     assert read_passing == {(120, 1)}, read_passing
-
-
-def test_mass_angle_net_potential_electric_kernel_equivalence() -> None:
-    """net_atom(potential='electric', m) == net_atom(potential='kernel', a_B=pi/(tan(m)*electric_coupling), m)."""
-    rr = _load_tool()
-    res = rr.scan_mass_angle_net_potential()
-    assert len(res["rows"]) == 3
-    for row in res["rows"]:
-        assert row["n_levels_electric"] == row["n_levels_kernel"], row
-        assert row["max_abs_diff"] < 1e-12, row
 
 
 def test_reading_share_weak_per_day_em_level_set_and_breaking() -> None:

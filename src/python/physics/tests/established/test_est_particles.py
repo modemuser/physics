@@ -36,6 +36,7 @@ def test_target_H_204_gmor_chiral_relation() -> None:
     qq = chiral.chiral_condensate_mev3()
     lhs = (m_pi ** 2) * (f_pi ** 2)
     rhs = -(m_u + m_d) * qq
+    # tolerance: 0.1 (10%) covers NLO O(m_pi^2 / (4 pi f_pi)^2) chiral corrections (~5%) to leading-order GMOR
     assert qq < 0.0 and lhs > 0.0 and abs(lhs - rhs) / lhs < 0.1
 
 
@@ -53,7 +54,9 @@ def test_target_H_205_gell_mann_okubo_baryon_masses() -> None:
     p_sig = hadron_masses.baryon_mass_mev("Sigma")
     p_xi = hadron_masses.baryon_mass_mev("Xi")
     for name, pred, obs in (("N", p_n, m_n), ("Lambda", p_lam, m_lam), ("Sigma", p_sig, m_sig), ("Xi", p_xi, m_xi)):
+        # tolerance: 0.02 (2%) is the dynamical hadron mass target band (above ~0.7% isospin/EM splitting)
         assert abs(pred / obs - 1.0) < 0.02, (name, pred, obs)
+    # tolerance: 0.025 (2.5%) covers O(m_s^2) second-order SU(3) breaking in GMO (PDG octet residual is ~2.1%)
     assert abs(2.0 * (p_n + p_xi) - (3.0 * p_lam + p_sig)) / p_lam < 0.025
 
 
@@ -67,6 +70,7 @@ def test_target_H_206_optical_theorem_breit_wigner() -> None:
         k = scattering.cm_momentum(e_gev)
         f0 = scattering.forward_amplitude(e_gev)
         want = (2.0 * alphabet.turn() / k) * f0.imag
+        # tolerance: 1e-6 allows partial-wave truncation / numerical S-matrix evaluation rounding
         assert sigma_tot > 0.0 and abs(sigma_tot - want) < 1e-6 * sigma_tot, (e_gev, sigma_tot, want)
     m_res, gamma = scattering.resonance_params()
     s_peak = m_res ** 2
@@ -75,6 +79,7 @@ def test_target_H_206_optical_theorem_breit_wigner() -> None:
         s = (m_res + delta * gamma) ** 2
         want_bw = sig_peak * ((m_res * gamma) ** 2) / (((s - s_peak) ** 2) + (m_res * gamma) ** 2)
         pred_bw = scattering.resonance_cross_section(s)
+        # tolerance: 1e-6 allows numerical resonance line-shape evaluation rounding
         assert abs(pred_bw / want_bw - 1.0) < 1e-6, (delta, pred_bw, want_bw)
 
 
@@ -86,6 +91,7 @@ def test_target_H_207_callan_gross_dis() -> None:
     for x in (0.1, 0.2, 0.3, 0.5, 0.7):
         f1 = dis.f1(x)
         f2 = dis.f2(x)
+        # tolerance: 0.05 (5%) covers O(alpha_s) longitudinal F_L and finite-Q^2 target-mass corrections to Callan-Gross
         assert f1 > 0.0 and abs(f2 - 2.0 * x * f1) / f2 < 0.05, (x, f1, f2)
 
 

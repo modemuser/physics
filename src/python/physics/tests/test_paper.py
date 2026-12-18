@@ -434,7 +434,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                     "families_from_the_side", "family_wheel", "rolling_triangle", "pdg_views",
                                     "neutrino_table", "hand_pairing", "quark_colour", "composites", "neutral_partner",
                                     "mass_law_guesses",
-                                    "particles_observer", "paper", "neutron_proton_step"),
+                                    "particles_observer", "paper", "neutron_proton_step", "angle_guesses"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
                       "screening_targets", "reading_point"),

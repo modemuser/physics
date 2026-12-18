@@ -134,6 +134,55 @@ def test_the_electrons_flips_per_tick_are_two_to_the_minus_seventy_five() -> Non
     assert abs(2.0 ** (75 - n) - 1) < _sigma_mass(), n
 
 
+# ---------------------------------------------------------------- 4: the halvings and the weak count, one constraint
+
+def test_the_weak_count_halved_is_two_to_the_minus_the_year() -> None:
+    """Target (run 2796, CRY-NEW-579; the bare alpha_G = 2^-127 of run 2530, exact in fractions):
+    weak_per_day x 2^-gravity_halvings = 2^-ℶ, ℶ = 4ℸ = 120 the year (tick_laws.weak_count_halved, tick_laws.year).
+    The two settings enter gravity's coupling only through this one number: for every u,
+    alpha_G(u) = (1 - u^2)/(4ℸ) x weak_per_day 2^-gravity_halvings. Either setting changed alone breaks it (run this
+    module under PHYSICS_SET="weak_per_day=2" or "gravity_halvings=121"); both moved along it keep it
+    (PHYSICS_SET="weak_per_day=2;gravity_halvings=121")."""
+    from physics import config
+    from physics.math.alphabet import DALETH
+    from physics.modem.modulation import tick_laws
+    from physics.modem.projection.reading_point import reading_point
+    year = tick_laws.year()
+    held = Fraction(1, 2 ** year)
+    assert year == 4 * DALETH
+    assert tick_laws.weak_count_halved() == held, (tick_laws.weak_count_halved(), held)
+    u_read = reading_point()
+    assert tick_laws.gravitational_coupling(u_read) == (1 - u_read * u_read) / (4 * DALETH) * held
+    w, h = int(config.get("weak_per_day")), int(config.get("gravity_halvings"))
+    bare = {u: tick_laws.gravitational_coupling(u) for u in (Fraction(0), u_read, Fraction(1, 3), Fraction(7, 8))}
+    for u, a in bare.items():                                       # the two settings only through the one number
+        assert a == (1 - u * u) / (4 * DALETH) * tick_laws.weak_count_halved(), u
+    with config.override(weak_per_day=2 * w):                       # one setting alone: broken, by a factor of two
+        assert tick_laws.weak_count_halved() == 2 * held
+    with config.override(gravity_halvings=h + 1):
+        assert tick_laws.weak_count_halved() == held / 2
+    for k in (1, 2):                                                # along the relation: (121, 2), (122, 4) at defaults
+        with config.override(weak_per_day=2 ** k * w, gravity_halvings=h + k):
+            assert tick_laws.weak_count_halved() == held
+            assert {u: tick_laws.gravitational_coupling(u) for u in bare} == bare
+
+
+def test_the_weak_and_the_electric_coupling_tell_the_points_of_the_relation_apart() -> None:
+    """What breaks the relation's level set back to one point (run 2796, CRY-NEW-579): along
+    weak_per_day x 2^-gravity_halvings = 2^-ℶ gravity's bare coupling does not move, but alpha_W = weak_per_day/ℸ and
+    alpha_em(u) = alpha_W (1 - u^2)/4 double with every step, so the measured alpha_W and alpha_em (and through
+    1/alpha_em the proton's screening of alpha_G) pin the weak count, and the relation then pins the halvings."""
+    from physics import config
+    from physics.modem.modulation import tick_laws
+    from physics.modem.projection.reading_point import reading_point
+    u = reading_point()
+    w, h = int(config.get("weak_per_day")), int(config.get("gravity_halvings"))
+    a_w, a_em, a_g = tick_laws.weak_coupling(), tick_laws.fine_structure(u), tick_laws.gravitational_coupling(u)
+    with config.override(weak_per_day=2 * w, gravity_halvings=h + 1):
+        assert tick_laws.gravitational_coupling(u) == a_g
+        assert tick_laws.weak_coupling() == 2 * a_w and tick_laws.fine_structure(u) == 2 * a_em
+
+
 def main() -> int:
     return run_module(globals())
 

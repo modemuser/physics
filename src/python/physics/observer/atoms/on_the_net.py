@@ -53,6 +53,64 @@ def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tupl
     return freeze((g / alphabet.half_turn(), n))
 
 
+def kernel_strength(m: float, a_B: float) -> float:
+    """g = pi/(tan m a_B): the strength of the kernel potential -g K(r) whose ground state has the Bohr length a_B
+    (links) for a walker of mass angle m (slow mass tan m; K -> 1/(pi r)); pi the half turn."""
+    return alphabet.half_turn() / (math.tan(m) * a_B)
+
+
+def bohr_length(m: float, g: float) -> float:
+    """a_B = pi/(tan m g): kernel_strength read the other way, the Bohr length (links) of the strength g."""
+    return alphabet.half_turn() / (math.tan(m) * g)
+
+
+def electron_and_proton_charges() -> tuple[Any, Any]:
+    """(Q_e, Q_p), exact: the electron's charge and the proton's (u + u + d), each root read through the pipeline
+    (Machine -> BitStream -> Modem -> View): -1 and +1."""
+    q_e = pipeline.pipeline_charge(tuple(-x for x in screen.five_chi()[0]))
+    u_q = [r_rt for r_rt in pipeline.e8.ROOTS if dictionary.name(particles.particle(r_rt)) == "u"]
+    d_q = [r_rt for r_rt in pipeline.e8.ROOTS if dictionary.name(particles.particle(r_rt)) == "d"]
+    return q_e, pipeline.pipeline_charge(u_q[0]) + pipeline.pipeline_charge(u_q[1]) + pipeline.pipeline_charge(d_q[0])
+
+
+def electric_bohr_length(m: float | None = None, g_em: float | None = None) -> float:
+    """a_B = pi/(tan m g_em): the Bohr length (links) at which the kernel potential IS the electric potential.
+
+    The relation (run 2796, CRY-NEW-580; found by a scan of the ledger, not derived): the electric potential is
+    g_em Q_e Q_p K(r) with Q_e Q_p = -1 (electron_and_proton_charges), the kernel potential -g K(r) with
+    g = pi/(tan m a_B) (kernel_strength); they are one potential when g = g_em, that is
+
+        a_B x tan(mass_angle) x electric_coupling = pi   (the half turn; 4 x 1 x pi/4 at the defaults),
+
+    so the settings a_B and electric_coupling (and g, the same number as electric_coupling) are one constraint at a
+    given mass angle, not independent dials. What breaks it: a_B, electric_coupling or mass_angle changed alone (the
+    kernel atom and the electric atom are then two different atoms: at mass_angle a sixth of the turn the length is
+    4/sqrt3 links, not 4).
+    Tested: tests/observer/atoms/test_atom.test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_its_coupling.
+    m, g_em: the mass angle and the electric coupling, the ledger's unless given."""
+    m_val = float(config.get("mass_angle")) if m is None else float(m)
+    return bohr_length(m_val, float(config.get("electric_coupling")) if g_em is None else float(g_em))
+
+
+def electric_bohr_length_exact(mass_part: Any = None, coupling_part: Any = None) -> Any:
+    """electric_bohr_length as an exact number (sympy): the settings as parts of the turn, m = mass_part x turn and
+    g_em = coupling_part x turn (the ledger's OfTurn parts unless given), a_B = (turn/2)/(tan m g_em), so
+    a_B x tan m x coupling_part = 1/2: 4 at an eighth and an eighth, 4 sqrt3 and 4/sqrt3 at a mass angle of a twelfth
+    and a sixth (CRY-NEW-580)."""
+    import sympy as sp
+    turn = alphabet.turn_exact()
+
+    def part(name: str, given: Any) -> Any:
+        if given is not None:
+            return sp.Rational(given)
+        value = config.setting(name).value                # an OfTurn, or its float once an override has been undone
+        return sp.Rational(value.part) if hasattr(value, "part") else sp.nsimplify(float(value) / alphabet.turn(),
+                                                                                  rational=True)
+
+    part_m, part_g = part("mass_angle", mass_part), part("electric_coupling", coupling_part)
+    return sp.nsimplify(alphabet.half_turn_exact() / (sp.tan(part_m * turn) * part_g * turn))
+
+
 def _build_net_operator(
     L: int,
     m: float,
@@ -100,10 +158,7 @@ def _build_net_operator(
         v_pot = np.asarray(res["V_free"], dtype=np.float64)
         g_eff = 2.0 * float(res["H_bits"]) * eps * float(Z) * source_strength
     elif potential == "electric":
-        q_e = pipeline.pipeline_charge(tuple(-x for x in screen.five_chi()[0]))
-        u_q = [r_rt for r_rt in pipeline.e8.ROOTS if dictionary.name(particles.particle(r_rt)) == "u"]
-        d_q = [r_rt for r_rt in pipeline.e8.ROOTS if dictionary.name(particles.particle(r_rt)) == "d"]
-        q_p = pipeline.pipeline_charge(u_q[0]) + pipeline.pipeline_charge(u_q[1]) + pipeline.pipeline_charge(d_q[0])
+        q_e, q_p = electron_and_proton_charges()
         res = information.electric_potential(kv_arr, q1=q_e, q2=Z * q_p, g_em=g_val)
         v_pot = np.asarray(res["V_em"], dtype=np.float64)
         g_eff = abs(float(res["g_em"]) * float(res["product"]))
@@ -256,7 +311,6 @@ def _resolve_net_params(
     eps = float(config.get("eps"))
     constraint = str(config.get("entropic_constraint"))
     src_strength = float(config.get("gravity_base_field").get("source_strength", 0.2))
-    half = alphabet.half_turn()                                      # pi, the half turn
     if g is not None:
         g_val = float(g)
     elif pot == "electric":
@@ -269,13 +323,13 @@ def _resolve_net_params(
             from physics.observer.atoms import recoil as twobody  # the recoil from the two-body walk (run 2325)
 
             ab_val = ab_val * twobody.recoil_factor(mp_me)
-        g_val = half / (math.tan(m_val) * ab_val)
+        g_val = kernel_strength(m_val, ab_val)
     elif a_B is not None:
-        g_val = half / (math.tan(m_val) * float(a_B))
+        g_val = kernel_strength(m_val, float(a_B))
     elif abs(float(config.setting("g").value) - float(config.DEFAULTS["g"].value)) > 1e-15:     # g itself set, not the turn
         g_val = float(config.get("g"))
     else:
-        g_val = half / (math.tan(m_val) * float(config.get("a_B")))
+        g_val = kernel_strength(m_val, float(config.get("a_B")))
     return L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength
 
 

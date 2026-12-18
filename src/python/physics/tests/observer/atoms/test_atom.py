@@ -182,6 +182,47 @@ def test_net_atom_ground_pins_the_put_ins() -> None:
     assert 1e-6 < abs(e_m - e_coul) < 1e-4
 
 
+def test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_its_coupling() -> None:
+    """Target (run 2796, CRY-NEW-580): the net atom's electric potential g_em Q_e Q_p K(r) is the kernel potential
+    -g K(r), g = pi/(tan m a_B), at the Bohr length a_B = pi/(tan m g_em), and the ledger's a_B IS that length:
+    a_B x tan(mass_angle) x electric_coupling = pi, the half turn (4 x 1 x pi/4 at the defaults).
+    Exact: the charges' product Q_e Q_p = -1 in the package's fractions; the length in exact numbers (sympy, the
+    settings as parts of the turn: a_B tan(m) (g_em/turn) = 1/2); the two potentials the same array, place by place.
+    Either setting changed alone breaks it (PHYSICS_SET="electric_coupling=OfTurn(1/12)" or "a_B=6.0"); both moved
+    along it keep it (PHYSICS_SET="electric_coupling=OfTurn(1/12);a_B=6.0")."""
+    import numpy as np
+    import sympy as sp
+    from physics.config import OfTurn
+    from physics.math import alphabet
+    q_e, q_p = on_the_net.electron_and_proton_charges()
+    assert q_e * q_p == -1 and q_e == -1, (q_e, q_p)
+    # the ledger's Bohr length is the electric coupling's, exactly
+    a_B = sp.Rational(float(config.get("a_B")))
+    assert sp.simplify(on_the_net.electric_bohr_length_exact() - a_B) == 0, (on_the_net.electric_bohr_length_exact(), a_B)
+    assert math.isclose(on_the_net.electric_bohr_length(), float(config.get("a_B")), rel_tol=4e-16)
+    # the strength and the length are one function read both ways
+    m = float(config.get("mass_angle"))
+    assert math.isclose(on_the_net.bohr_length(m, on_the_net.kernel_strength(m, 4.0)), 4.0, rel_tol=4e-16)
+    # the same potential, place by place: the kernel potential at the electric coupling's strength
+    g_em = float(config.get("electric_coupling"))
+    v_electric = on_the_net._build_net_operator(16, m, "electric", g_em, 0.0, "", 1)[6]
+    v_kernel = on_the_net._build_net_operator(16, m, "kernel", g_em, 0.0, "", 1)[6]
+    assert np.array_equal(v_electric, v_kernel) and float(v_kernel.min()) < 0
+    # the mass angle is in the relation: at a twelfth and a sixth of the turn the length is 4 sqrt3 and 4/sqrt3 links
+    part_g = sp.nsimplify(g_em / alphabet.turn(), rational=True)
+    for part_m, tan in ((sp.Rational(1, 12), 1 / sp.sqrt(3)), (sp.Rational(1, 8), sp.Integer(1)),
+                        (sp.Rational(1, 6), sp.sqrt(3))):
+        assert sp.simplify(on_the_net.electric_bohr_length_exact(part_m) * tan * part_g - sp.Rational(1, 2)) == 0
+        assert sp.simplify(sp.tan(part_m * alphabet.turn_exact()) - tan) == 0
+    # one setting alone: broken; both along the relation: kept
+    with config.override(electric_coupling=OfTurn(part_g / 2)):
+        assert sp.simplify(on_the_net.electric_bohr_length_exact() - 2 * a_B) == 0
+        with config.override(a_B=2 * float(config.get("a_B"))):
+            assert sp.simplify(on_the_net.electric_bohr_length_exact() - sp.Rational(float(config.get("a_B")))) == 0
+    with config.override(a_B=float(config.get("a_B")) / 2):
+        assert sp.simplify(on_the_net.electric_bohr_length_exact() - 2 * sp.Rational(float(config.get("a_B")))) == 0
+
+
 @expected_failure("run 2260 (CRY-NEW-19): the net atom with the electric potential (box of 32 links) gives B_2/B_1 = 0.10, "
                   "B_3/B_1 = -0.29 and B_1(He+)/B_1(H) = 8.7; in the box of 64, 0.177, 0.040 and 8.72: the lattice core")
 def test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential():

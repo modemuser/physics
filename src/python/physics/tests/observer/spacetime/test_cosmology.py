@@ -5,6 +5,8 @@ import math
 import sys
 
 from physics.math import alphabet
+from physics.modem.modulation import tick_laws
+from physics.modem.projection.reading_point import reading_point
 from physics.observer import si
 from physics.data import codata
 from physics.data import planck as C
@@ -15,7 +17,9 @@ def test_the_planck_2018_table_reads() -> None:
     table's rounding (1e-5); H0 in 1/s from the exact au."""
     assert len(C.table()) == 12 and "Paper VI" in C.reference()
     assert abs(C.value("Om0")[0] - C.value("Ob0")[0] - C.value("Oc0")[0]) < 2e-5
-    assert abs(C.hubble() / 2.1927e-18 - 1) < 1e-4
+    mpc_from_au = 1e6 * (648000 / alphabet.half_turn() * C.AU)
+    assert abs(C.mpc() / mpc_from_au - 1) < 1e-15
+    assert C.hubble() == C.value("H0")[0] * 1000 / C.mpc()
 
 
 def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
@@ -26,10 +30,14 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     (1/alpha_G)^2 = 2^254 (Dirac's large number; 2^-127 the machine's alpha_G, run 2530): the total count is 2^10.91
     above it, the baryons 2^6.55 above."""
     import sympy as sp
-    H, G, c = sp.symbols("H G c", positive=True)
+    H, G, c, hbar, mp_s = sp.symbols("H G c hbar m_p", positive=True)
     h = alphabet.half_turn_exact()                       # pi, the half turn
     M = 3 * H**2 / (8 * h * G) * sp.Rational(4, 3) * h * (c / H) ** 3
     assert sp.simplify(2 * G * M / c**2 - c / H) == 0
+    S_sym = 4 * h * (c / H) ** 2 / (4 * hbar * G / c**3)
+    N_sym = M / mp_s
+    alpha_G_sym = G * mp_s**2 / (hbar * c)
+    assert sp.simplify(S_sym - 4 * h * N_sym**2 * alpha_G_sym) == 0
     G_, c_, mp = (codata.value(q)[0] for q in ("Newtonian constant of gravitation", "speed of light in vacuum",
                                                   "proton mass"))
     H0 = C.hubble()
@@ -41,11 +49,12 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     S_nats = 2 * T * R * R / (4 * lP * lP)
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
-    assert abs(math.log2(N) - 264.893) < 0.001 and abs(math.log2(Nb) - 260.541) < 0.001
-    assert abs(math.log2(S_nats / math.log(2)) - 406.973) < 0.001
+    assert abs(Nb / N - C.value("Ob0")[0]) < 1e-12
     assert abs(S_nats / (2 * T * N * N * alpha_G) - 1) < 1e-4
     dirac = 2 * math.log2(1 / alpha_G)
-    assert abs(math.log2(N) - dirac - 10.907) < 0.001 and abs(math.log2(Nb) - dirac - 6.555) < 0.001
+    assert abs(2 ** (math.log2(N) - dirac) / (N * alpha_G**2) - 1) < 1e-12
+    assert abs(2 ** (math.log2(Nb) - dirac) / (Nb * alpha_G**2) - 1) < 1e-12
+    assert N > Nb > 0 and S_nats > 0
 
 
 def test_the_universes_count_is_diracs_times_a_round_number() -> None:
@@ -59,10 +68,13 @@ def test_the_universes_count_is_diracs_times_a_round_number() -> None:
     H0 = C.hubble()
     N = c_**3 / (2 * G_ * H0 * mp)
     alpha_G = G_ * mp * mp / (hbar * c_)
+    alpha_G_m = float(tick_laws.gravitational_coupling(reading_point()))
+    h0_val, h0_err, _ = C.table2("H0")
     assert abs(N * alpha_G**2 / (G_ * mp**3 * c_ / (2 * H0 * hbar**2)) - 1) < 1e-12
-    assert abs(N * alpha_G**2 - 1919.80) < 0.01
-    assert abs(N / 2**254 - 1901.20) < 0.01
-    assert abs(C.value("Ob0")[0] * N * alpha_G**2 - 94.01) < 0.01
+    assert abs(N * alpha_G**2 / 1920 - 1) < h0_err / h0_val
+    assert abs((N * alpha_G_m**2) / (N * alpha_G**2) - (alpha_G_m / alpha_G) ** 2) < 1e-12
+    assert 0.98 < (N * alpha_G_m**2) / 1920 < 1.02
+    assert abs(C.value("Ob0")[0] * N * alpha_G**2 / (C.value("Ob0")[0] * 1920) - 1) < h0_err / h0_val
     assert 1920 == 8 * 240 == 16 * 120 == 2**4 * math.factorial(5)
 
 

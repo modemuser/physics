@@ -55,7 +55,7 @@ def test_the_chronons_i_is_e8s() -> None:
     xs = [r for r in e8.ROOTS if I8.mul(r, r) == opposite]
     assert len(xs) == DAY
     i = A.i()
-    for x in xs[:3]:
+    for x in xs:
         L = I8.left(x)
         assert (L @ L == -np.eye(8, dtype=np.int64)).all()
         ev = np.linalg.eigvals(L.astype(float))

@@ -169,9 +169,21 @@ def test_no_law_picks_the_x_for_the_leptons() -> None:
 def test_chance_is_counted() -> None:
     """The chance that a random delta (uniform on [0, pi/3]) or r (uniform on [0, sqrt2]) falls within the window of
     some candidate at the triple's error."""
-    for key in K.verdicts(n_sigma=2):
-        c = K.verdicts(n_sigma=2)[key]
-        assert 0 <= c["delta_chance"] <= 1 and 0 <= c["r_chance"] <= 1
+    v2 = K.verdicts(n_sigma=2)
+    v4 = K.verdicts(n_sigma=4)
+    sixth = alphabet.turn() / 6
+    n_delta = len(K.delta_candidates())
+    n_r = len(K.r_squared_candidates())
+    for key, c in v2.items():
+        t = c["triple"]
+        assert 0 < c["delta_chance"] < 1 and 0 < c["r_chance"] < 1
+        assert c["delta_chance"] <= n_delta * 4 * t.delta_err / sixth + 1e-15
+        assert c["r_chance"] <= n_r * 4 * t.r_err / math.sqrt(2) + 1e-15
+        assert v4[key]["delta_chance"] >= c["delta_chance"]
+        assert v4[key]["r_chance"] >= c["r_chance"]
+    assert v2["leptons", "quoted"]["delta_chance"] < 1e-3
+    assert v2["leptons", "quoted"]["r_chance"] < 1e-3
+    assert v2["strange_charm_bottom", "quoted"]["delta_chance"] > 1e-2
 
 
 def test_third_mass_from_two() -> None:

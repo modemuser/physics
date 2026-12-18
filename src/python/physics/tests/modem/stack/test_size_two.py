@@ -77,6 +77,21 @@ def test_one_link_a_step_on_the_links_over_any_two_ticks_or_more() -> None:
     assert max(Z.link_excess(r, 2, reading="whole") for r in _SIXTY) <= 0
 
 
+def test_the_links_excess_is_the_window_by_window_count() -> None:
+    """link_excess is the plain count, window by window: max over t0 < ticks and k_min <= k <= ticks of
+    sum_j |c_j(t0 + k) - c_j(t0)| - k on the chronon's path, the same number and the same kind of number (whole for
+    the whole bit, a fraction for the cosine), on roots of the 60 and outside them, both readings, three k_min."""
+    def by_hand(r: Root, k_min: int, reading: str, ticks: int = 40) -> int | Fraction:
+        path = Z.link_path(r, 2 * ticks, reading=reading)
+        return max(sum(abs(a - b) for a, b in zip(path[t0 + k], path[t0])) - k
+                   for t0 in range(ticks) for k in range(k_min, ticks + 1))
+    for r in _SIXTY[:3] + [ROOTS[i] for i in (0, 77, 163)]:
+        for reading in ("whole", "cosine", "sign"):
+            for k_min in (1, 2, 4):
+                got, want = Z.link_excess(r, k_min, ticks=40, reading=reading), by_hand(r, k_min, reading)
+                assert got == want and type(got) is type(want), (r, reading, k_min, got, want)
+
+
 def test_one_link_a_step_on_the_links_over_four_ticks_or_more() -> None:
     """From four ticks on every lone chronon keeps within k links of where it was k ticks earlier (all 240 roots)."""
     assert max(Z.link_excess(r, 4, reading="whole") for r in ROOTS) <= 0

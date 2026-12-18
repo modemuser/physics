@@ -72,9 +72,9 @@ CHART_HOMES = ("physics.tests.observer.nuclei.", "physics.tests.observer.matter.
 # what each number of the dictionary reads, traced (target 2), in the order _TRACE calls them. The dictionary's own read
 # is the ring place (ring_place_set_aside); the tick's two settings (its order of the nine reflections and its element)
 # come through what a charge is read off: the day's bits (modem.readout via observer.nuclei.day_split), a carrier's
-# part (modem.modulation), the tick's matrix (machine.tick); an ion's come through observer.matter.thermo.ions, whose
-# import reaches observer.nuclei.chart (its LAYER, read at import: chart_layer), the NIST tables (shell_drop) and the
-# alphabet's turn
+# part (modem.modulation), the tick's matrix (machine.tick); an ion's come through observer.matter.thermo.ions: the
+# NIST tables (shell_drop) and the alphabet's turn (its import reaches observer.nuclei.chart, which reads no setting
+# at import since 18 Dec: until then the chart's LAYER put chart_layer here)
 TICK = frozenset({"reflection_order", "tick_element"})
 RING = frozenset({"ring_place_set_aside"})
 ORDER = frozenset({"reflection_order"})     # run 2796: a name is read off the frames of the tick's order in use
@@ -87,7 +87,7 @@ NUMBER_READS: dict[str, frozenset[str]] = {
                                  "higgs_roots", "lepton_doublet_roots", "roots", "quark_content", "electrons")},
     **{k: ORDER for k in ("name", "of", "root_name", "root_label", "vertex_names", "parity_hand")},
     **{k: frozenset() for k in ("cp", "meeting_direction", "parallel", "generations_reading_b")},
-    "ion": frozenset({"chart_layer", "reflection_order", "shell_drop", "turn"}),
+    "ion": frozenset({"reflection_order", "shell_drop", "turn"}),
 }
 
 
@@ -286,8 +286,8 @@ def _beyond_the_ring_place() -> dict[str, list[str]]:
 
 @expected_failure(lambda: "the numbers read more than the ring place, through what they call: " + "; ".join(
     f"{k} {', '.join(v)}" for k, v in _beyond_the_ring_place().items()) + " (the tick's order and element through the "
-    "day's bits, a carrier's part and the tick's matrix; an ion through observer.matter.thermo.ions, whose import reads "
-    "the chart's LAYER); the dictionary's own read is the ring place alone (test_the_dictionarys_own_read_is_the_ring_place)")
+    "day's bits, a carrier's part and the tick's matrix; an ion the NIST tables' shell_drop and the alphabet's turn through "
+    "observer.matter.thermo.ions); the dictionary's own read is the ring place alone (test_the_dictionarys_own_read_is_the_ring_place)")
 def test_calling_the_numbers_reads_only_the_ring_place() -> None:
     """Target 2 (run 2795's reading: "the computed numbers themselves read only ring_place_set_aside"): every number of
     the dictionary, called, reads at most the ring place the families set aside, through whatever it calls"""

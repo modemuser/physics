@@ -49,7 +49,8 @@ def bit() -> float:
     return _chart("chart_bit_positions") * math.log(2) * _chart("deuteron_binding")
 
 
-LAYER = _chart("chart_layer")     # counts for a layer seat, as config holds it at import; cost() reads config live
+# The counts for a layer seat are config's chart_layer, read by cost() and terms() when called: importing the chart reads
+# no setting (until 18 Dec a constant LAYER held the value as config had it at import).
 # A kind closes a layer at the numbers of config's chart_closures: 2 (T_(k-1) + k) = 2, 6, 14, 28, 50, 82, 126, 184, 258,
 # and the full tetrahedra 8 and 20.
 

@@ -80,7 +80,9 @@ def refit(
     return float(np.mean(np.abs(fixed + X @ c - y))), c
 
 
-def columns(Z: int, N: int, left_out: float = 1.0, bit: float = nu.bit(), push: float = 1.0, layer: float = nu.LAYER) -> tuple[float, float, float]:
+def columns(Z: int, N: int, left_out: float = 1.0, bit: float | None = None, push: float = 1.0, layer: float | None = None) -> tuple[float, float, float]:
+    bit = nu.bit() if bit is None else bit                 # config's, read when called: importing reads no setting
+    layer = nu._chart("chart_layer") if layer is None else layer
     u = (Z + N) / 4
     def c_fn(z: int, n: int) -> float:
         return push * nu.push(z, n) + layer * (nu.layers(z, n) + nu.inner(z, n)) + nu.odd(z, n)

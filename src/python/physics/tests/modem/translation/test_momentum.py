@@ -1,8 +1,7 @@
-"""The shape of energy, momentum and mass, read through the modem (modem.translation.momentum, run 2447). Physics gives the shape;
-each test asserts a part of it that holds or, named 'owed', exactly how it fails today. Experiments."""
+"""The shape of energy, momentum and mass, read through the modem (modem.translation.momentum, run 2447). Each passing
+test holds a computed fact of the link move; a published target not reached is an expected failure
+(physics/tests/targets.py)."""
 from __future__ import annotations
-
-import sys
 
 import numpy as np
 
@@ -13,6 +12,7 @@ from physics.machine import tick
 from physics.modem import day_sums
 from physics.modem.translation import momentum as Mm
 from physics.modem import modulation as Mo
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [Root(r) for r in e8.ROOTS]
 WINDOWS = (1, 4, 8, 30, 120)
@@ -53,19 +53,14 @@ def test_in_the_year_mass_is_the_steady_clock_and_the_clocks_are_momentum() -> N
     assert res < 1e-12 and np.allclose(k, [2 / 5, -2, -1, -3 / 5], atol=1e-9)
 
 
-def test_owed_a_change_of_link_order_is_not_a_boost() -> None:
-    """Owed (a boost keeps m2). Under a period-8 order with link shares N (as many even ticks as odd on each link) a root
-    moves c = (f/2) N over a year, so m2 = (f^2/4)(64 - sum N_j^2): 108, 90, 72, 0 for N = (2,2,2,2), (4,2,2,0),
-    (4,4,0,0), (8,0,0,0) at f = 3. The order changes the mass, down to light on one link: it is not a boost. Read the
-    other way, an invariant m2 picks the equal shares (the default)."""
-    seqs = {(2, 2, 2, 2): (0, 1, 2, 3, 1, 0, 3, 2), (4, 2, 2, 0): (0, 0, 1, 2, 0, 0, 2, 1),
-            (4, 4, 0, 0): (0, 0, 1, 1, 0, 0, 1, 1), (8, 0, 0, 0): (0,) * 8}
-    for a in ROOTS[::7]:
-        f = day_sums.day_sum(a)
-        for N, seq in seqs.items():
-            c = Mm.move_in(a, seq, 120)
-            assert (2 * c == f * np.array(N)).all()
-            assert 4 * Mm.m2(c) == f * f * (64 - sum(n * n for n in N))
+@expected_failure("under period-8 parity-balanced link orders with shares N = (2,2,2,2), (4,2,2,0), (4,4,0,0), "
+                  "(8,0,0,0), a root moves c = (f/2) N over a year so m2 = (f^2/4)(64 - sum N_j^2) = 108, 90, 72, 0 "
+                  "at f = 3 instead of keeping 12 f^2 (CRY-NEW-244, run 2447)")
+def test_a_change_of_link_order_keeps_the_rest_mass_squared() -> None:
+    """Target (Einstein 1905; Lorentz invariance of rest mass): changing the period-8 parity-balanced link order is a
+    boost and leaves m2 = -c^T eta c invariant at 12 f^2 for every root and order."""
+    seqs = ((0, 1, 2, 3, 1, 0, 3, 2), (0, 0, 1, 2, 0, 0, 2, 1), (0, 0, 1, 1, 0, 0, 1, 1), (0,) * 8)
+    assert all(Mm.m2(Mm.move_in(a, seq, 120)) == 12 * day_sums.day_sum(a) ** 2 for a in ROOTS[::7] for seq in seqs)
 
 
 def test_the_charge_move_of_a_bouncing_pair_is_blind_to_the_bounces() -> None:
@@ -123,12 +118,8 @@ def test_CRY_NEW_332_distance_on_the_waves() -> None:
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

@@ -51,7 +51,8 @@ def test_target_H_174_newton_inverse_square_limit() -> None:
             acc = gravity.static_acceleration(mass, far)
             ratio = acc * far * far / mass
             err = abs(ratio - 1)
-            assert err < Fraction(2, scale), (mass, scale, err)
+            # tolerance: exact post-Newtonian correction 1 - (1 + M/(2 rho))^-2 < M/rho = 1/scale
+            assert err < Fraction(1, scale), (mass, scale, err)
             errs.append(err)
         assert errs[-1] < errs[0]
 
@@ -68,6 +69,7 @@ def test_target_H_175_kepler_third_law_limit() -> None:
             omega_sq = (n_sq * l_sq / (radius ** 4)) / (1 + l_sq / (radius ** 2))
             assert omega_sq * (radius ** 3) == mass
             err = abs(l_sq / (mass * radius) - 1)
+            # tolerance: exact GR shift 3M/(R - 3M) = 3/(scale - 3) < 4/scale for scale >= 12
             assert err < Fraction(4, scale), (mass, scale, err)
             errs.append(err)
         assert errs[-1] < errs[0]
@@ -83,6 +85,7 @@ def test_target_H_176_kerr_rotating_black_hole() -> None:
         z2 = math.sqrt(3.0 * a * a + z1 * z1)
         sgn = -1.0 if a < 0.0 else 1.0
         want_isco = 3.0 + z2 - sgn * math.sqrt((3.0 - z1) * (3.0 + z1 + 2.0 * z2))
+        # tolerance: 1e-6 allows numerical root-finding / effective-potential extremum precision for ISCO radius
         assert abs(kerr.isco_radius(a=a) - want_isco) < 1e-6, (a, want_isco)
     turn = alphabet.turn()
     for a in (0.5, 0.9):
@@ -91,6 +94,7 @@ def test_target_H_176_kerr_rotating_black_hole() -> None:
                 sigma = r * r + (a * math.cos(theta)) ** 2
                 s2 = math.sin(theta) ** 2
                 g = kerr.metric(r=r, theta=theta, m=1.0, a=a)
+                # tolerance: 1e-9 allows float64 rounding on Boyer-Lindquist Kerr metric components
                 assert abs(g["tt"] - (-(1.0 - 2.0 * r / sigma))) < 1e-9
                 assert abs(g["tphi"] - (-2.0 * a * r * s2 / sigma)) < 1e-9
                 assert abs(g["phiphi"] - ((r * r + a * a + 2.0 * a * a * r * s2 / sigma) * s2)) < 1e-9

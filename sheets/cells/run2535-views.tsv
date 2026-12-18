@@ -40,10 +40,10 @@ $\chi$: $B=E_e+E_o$	statistical	$\hat p=E_e/B$ (binomial)	test:laws/test_views_o
 $E_k=mc^2\daleth/k$	quantum	$E=h\nu=h/(k\tau)$	test:laws/test_views_of_the_basics.py::test_E_k_in_quantum_is_planck_for_a_window_of_k_ticks
 $E_k=mc^2\daleth/k$	statistical	---	test:laws/test_views_of_the_basics.py::test_E_k_cannot_be_in_statistical
 $E_k=mc^2\daleth/k$	newton	---	test:laws/test_views_of_the_basics.py::test_E_k_cannot_be_in_newton
-$\kappa=mc^2/\daleth$	einstein	---	test:laws/test_views_of_the_basics.py::test_kappa_cannot_be_in_einstein
+$\kappa=mc^2/\daleth$	einstein	---	test:laws/test_views_of_the_basics.py::test_kappa_cannot_be_in_einstein_statistical_or_newton
 $\kappa=mc^2/\daleth$	quantum	$\kappa=3\hbar^2/(2m\Delta x^2)$	test:laws/test_views_of_the_basics.py::test_kappa_in_quantum_is_the_kinetic_scale_on_the_raster
-$\kappa=mc^2/\daleth$	statistical	---	test:laws/test_views_of_the_basics.py::test_kappa_cannot_be_in_statistical
-$\kappa=mc^2/\daleth$	newton	---	test:laws/test_views_of_the_basics.py::test_kappa_cannot_be_in_newton
+$\kappa=mc^2/\daleth$	statistical	---	test:laws/test_views_of_the_basics.py::test_kappa_cannot_be_in_einstein_statistical_or_newton
+$\kappa=mc^2/\daleth$	newton	---	test:laws/test_views_of_the_basics.py::test_kappa_cannot_be_in_einstein_statistical_or_newton
 $\alpha_{em}=(1-u^2)/\beth$	einstein	$v_1/c=\alpha_{em}$, $\gamma=1/\sqrt{1-\alpha_{em}^2}$	test:laws/test_views_of_the_basics.py::test_alpha_em_in_einstein_is_the_speed_of_the_first_bohr_orbit
 $\alpha_{em}=(1-u^2)/\beth$	quantum	$\alpha_{em}=e^2/(4\pi\epsilon_0\hbar c)$	test:laws/test_views_of_the_basics.py::test_alpha_em_in_quantum_is_e_squared_over_4_pi_eps0_hbar_c
 $\alpha_{em}=(1-u^2)/\beth$	statistical	$\alpha_{em}=\ell_Bk_BT/\hbar c$, $\ell_B=e^2/4\pi\epsilon_0k_BT$	test:laws/test_views_of_the_basics.py::test_alpha_em_in_statistical_is_the_bjerrum_length_times_kT_over_hbar_c

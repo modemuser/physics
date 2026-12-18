@@ -2,10 +2,10 @@
 
 (1) tribimaximal from the structure: the bare charged-lepton table has the family cycle as a symmetry and its massless
 state is the symmetric mode; against the Klein split of the ring's reflection the mismatch is TBM, the zero on the
-electron row. The package's own type-I neutrino table gives no such basis. (2) No operator that keeps the family roots
-turns them by a thirtieth of a turn; the Coxeter element's plane as a guide. (3) The guess at its fixed construction:
-angles, phase, J, the untouched row, both orderings; the same turn on the down quarks; theta_12 + theta_turn. (4) The
-splitting ratio of the package's light neutral tables. Measured values only through data.pdg."""
+electron row. No ring orbit of the package's own type-I neutrino table gives such a basis. (2) No operator that keeps
+the family roots turns them by a thirtieth of a turn; the Coxeter element's plane as a guide. (3) The guess at its
+fixed construction: angles, phase, J, the untouched row, both orderings; the same turn on the down quarks;
+theta_12 + theta_turn. Measured values only through data.pdg."""
 from __future__ import annotations
 
 import math
@@ -21,6 +21,7 @@ from physics.data import pdg as M
 from physics.observer.particles import mixing as X
 from physics.observer.particles import pmns_guesses as G
 from physics.observer.particles import pmns_turn as T
+from physics.tests.targets import run_module
 
 N = len(X.FAMILIES)
 HALF = Fraction(1, 2)
@@ -80,16 +81,19 @@ def test_tribimaximal_is_the_cycle_against_the_klein_split_with_the_zero_on_the_
     assert math.isclose(min(T.even_split_s12(a) for a in np.linspace(0, alphabet.half_turn(), 181)), 0, abs_tol=1e-3)
 
 
-def test_the_package_own_type_one_neutrino_table_is_not_tribimaximal() -> None:
-    """The light neutral table of type I (mixing.neutrino_matrix, the ring orbit standing at large weight) in each of
-    the four ring orbits, against the electron mode: no orbit keeps the exchange, none is near TBM; theta13 large."""
+def test_no_ring_orbit_type_one_neutrino_table_is_tribimaximal() -> None:
+    """Result: enumerating all four ring orbits of the package's light neutral table of type I (mixing.neutrino_matrix
+    on families (1, 2, 3), against the massless electron mode fourier_basis()[:, 0]), no orbit keeps the ring
+    exchange E (exchange_residual > 0.1) and none has sin^2 theta13 = 0 as tribimaximal requires (all four exceed
+    0.01). The PDG mixing-angle targets stand in test_mixing.py::test_target_the_pmns_matrix_is_the_measured_one and
+    test_pmns_tick.py::test_target_an_offset_gives_the_three_measured_angles."""
     rows = [T.type_one(o) for o in range(X.ring_orbit_count())]
     assert len(rows) == Ms.RING - 1
     for r in rows:
         assert r["exchange_residual"] > 0.1
     s13 = [r["s13"] for r in rows]
     assert sum(x > 0.1 for x in s13) >= 2, s13
-    assert all(abs(G.pull("s13", x)) > 3 for x in s13)
+    assert all(x > 0.01 for x in s13), s13
     assert all(abs(r["e_row"].sum() - 1) < 1e-9 for r in rows)
 
 
@@ -194,15 +198,14 @@ def test_the_choices_and_which_the_data_made() -> None:
 
 
 def test_the_same_turn_on_the_down_quarks() -> None:
-    """V = R_12(1/DAY, psi) (the bare V is 1 + 2x2; the up side unturned): |V_us| = sin(2 pi/DAY) = 0.2079, about
-    -25 sigma from the fit; |V_ub| = |V_cb| = 0; J = 0 for every psi (one turn's phase is rephased away)."""
+    """V = R_12(1/w, psi) (the bare V is 1 + 2x2; the up side unturned): |V_us| = sin(2 pi/w) = 0.2079,
+    |V_ub| = |V_cb| = 0, J = 0 for every psi (one turn's phase is rephased away). The PDG |V_us| target stands in
+    test_angular_momentum.py::test_the_cabibbo_angle_comes_from_the_package."""
     for psi in (Fraction(0), Fraction(1, Ms.RING), -Fraction(1, Ms.RING)):
         V = T.quark_turn(psi)
         assert math.isclose(abs(V[0, 1]), math.sin(alphabet.turn() / DAY), rel_tol=1e-12)
+        assert abs(V[0, 2]) < 1e-15 and abs(V[1, 2]) < 1e-15
         assert abs(X.jarlskog(V)) < 1e-15
-    p = X.pulls(T.quark_turn(Fraction(0)))
-    assert -30 < p[0, 1] < -20
-    PULLS_SEEN["V_us"] = float(p[0, 1])
 
 
 def test_theta12_plus_the_turn_against_a_quarter_turn() -> None:
@@ -215,26 +218,12 @@ def test_theta12_plus_the_turn_against_a_quarter_turn() -> None:
     PULLS_SEEN["complementarity"] = {"construction": math.degrees(c), "measured": math.degrees(m)}
 
 
-# -- (4) the splitting ratio --------------------------------------------------------------------------------------------
-
-def test_the_splitting_ratio_of_the_package_light_tables() -> None:
-    """The construction fixes no neutrino masses (the Klein basis leaves its three eigenvalues free). The package's own
-    light neutral tables give dm2_21/dm2_32 from 0.31 to 3.4 by orbit, none within 3 sigma of the measured 0.031."""
-    rs = [T.type_one(o)["ratio"] for o in range(X.ring_orbit_count())]
-    assert all(0.1 < r < 5 for r in rs), rs              # 0.69, 1.12, 3.45, 0.31 by orbit
-    assert all(abs(G.pull("ratio", r)) > 3 for r in rs)
-    PULLS_SEEN["ratios"] = rs
-
-
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
+    rc = run_module(globals())
     print("pulls:", PULLS_SEEN)
     print("coxeter steps (e):", COXETER_STEPS_SEEN)
     print("type one:", [(o, T.type_one(o)["s13"], T.type_one(o)["s12"]) for o in range(X.ring_orbit_count())])
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

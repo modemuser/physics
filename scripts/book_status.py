@@ -20,6 +20,11 @@ def slug(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 
+# a chapter whose folder under paper/book is not its title's slug (the folder was named before the chapter had sections
+# in registry/headlines.json; a chapter's title is free, its folder stays)
+FOLDER = {'One diagram, node by node': 'one-diagram'}
+
+
 def name(path):
     """A file's name as \\input writes it: relative to paper/, without .tex."""
     return os.path.relpath(path, paper)[:-len('.tex')]
@@ -49,7 +54,7 @@ def main():
     H = json.load(open(os.path.join(root, 'registry', 'headlines.json')))
     chapters = {}
     for h in H: chapters.setdefault(h['group'], []).append(h['key'])
-    want = [f'book/{slug(g)}/{k}' for g, ks in chapters.items() for k in ['opening'] + ks]
+    want = [f'book/{FOLDER.get(g) or slug(g)}/{k}' for g, ks in chapters.items() for k in ['opening'] + ks]
     for f in want:
         if not os.path.exists(os.path.join(paper, f + '.tex')): problems.append(f'{f}.tex: section file missing')
         elif f not in inputs: problems.append(f'{f}.tex: section not \\input from paper/book.tex')

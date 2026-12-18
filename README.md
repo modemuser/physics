@@ -1,7 +1,7 @@
 # Physics, Generated
 
 *A Python package that generates the effective theories of physics, whose tests are the measured world, with Lean 4
-proofs beneath it and four papers that say what it reaches.*
+proofs beneath it and one paper at four depths that says what it reaches.*
 
 This repository continues the Dynkin diagram of $E_8$ one node at a time and reads off what each step gives: the
 standard model's multiplets and charges from the 240 roots, the modem at nine nodes where whole counts become a
@@ -12,7 +12,7 @@ velocity, and spacetime at twelve. It holds three things that must agree:
   measured tables). Its tests are the published laws and the measured data, each with its source; a target not yet
   reached is a test that fails and says so.
 - **Lean 4 proofs** of the counting below the modem, in six libraries under `src/lean/`.
-- **Four papers** (a note, a letter, an article and a book) and a site that renders them with live figures. What is
+- **One paper at four depths** (a note, a letter, an article and a book) and a site that renders them with live figures. What is
   claimed, how far it reaches and what is not reached is said only there, each claim marked with the record, test or
   theorem behind it.
 
@@ -56,7 +56,7 @@ time on a laptop: [`CONTRIBUTING.md`](CONTRIBUTING.md) section 7 says how long a
 
 ## Read on
 
-The web pages at <https://physics.misera.org/> are the same text as the PDFs, with live figures. The four papers say
+The web pages at <https://physics.misera.org/> are the same text as the PDFs, with live figures. The four depths say
 one thing at four lengths:
 
 1. **The note**, the shortest, read on its own: [the page](https://physics.misera.org/note.html) or

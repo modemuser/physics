@@ -178,19 +178,22 @@ def test_placeholders_resolve() -> None:
         assert "location.replace(t+'.html')" in idx_html
 
 
-def test_only_the_addresses_given_in_correspondence_fail_while_we_build() -> None:
-    """While we build (until cloud merges into main), only the addresses given in correspondence must stay alive; any
-    other broken address is listed, not a failure (the owner, 16 Dec: "one holy link that needs to stay alive")."""
-    assert set(CU.GIVEN_IN_CORRESPONDENCE) == {
-        "https://physics.misera.org/book.html#bell", "https://physics.misera.org/claims/CRY-2094.html"}
+def test_only_a_promised_address_fails_the_build() -> None:
+    """The rule, not a list, says which addresses must stay alive (the owner, 18 Dec; tools/test_addresses.py holds
+    the rule's tests): a section's key and a result's id are promised, of which book.html#bell and
+    claims/CRY-2094.html are instances; an anchor inside a page is free and is listed, not a failure."""
+    assert not hasattr(CU, "GIVEN_IN_CORRESPONDENCE")
+    rule = CU.AddressRule({"bell"})
+    assert rule.kind("https://physics.misera.org/book.html#bell") == "section"
+    assert rule.kind("https://physics.misera.org/claims/CRY-2094.html") == "result"
     holy, free = CU.split_failures([("https://physics.misera.org/book.html#bell", "missing anchor"),
-                                    ("https://physics.misera.org/method.html#old", "missing anchor")])
+                                    ("https://physics.misera.org/method.html#old", "missing anchor")], rule)
     assert [u for u, _ in holy] == ["https://physics.misera.org/book.html#bell"]
     assert [u for u, _ in free] == ["https://physics.misera.org/method.html#old"]
 
 
 def main() -> int:
-    test_only_the_addresses_given_in_correspondence_fail_while_we_build()
+    test_only_a_promised_address_fails_the_build()
     test_checker_passes_and_catches_removals()
     test_harvest_extracts_only_urls()
     test_placeholders_resolve()

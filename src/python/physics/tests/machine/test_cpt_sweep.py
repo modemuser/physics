@@ -11,7 +11,8 @@ The target is that CPT is a reversal. Only that cell is a target: C, P, T, CP ea
 (the weak force breaks C, P, CP and T), so those cells are guards that pin what each rule does, held or broken, with
 the measure of the break. Where CPT is not a reversal the target is an expected failure stating it and the rule that
 breaks it. Each module's C, P and T are its natural ones (said in each row's builder); where there are several
-candidates (the sixty inverters of the tick, HL-17) the row searches them all, as run 2718 did.
+candidates (the sixty inverters of the tick, section reversing-the-turn) the row searches them all, as run 2718
+did.
 
 The table (`mirror_table`) is built from these checks: row x (C, P, T, CP, CT, PT, CPT) -> held, broken or none
 (no such map: a dissipative rule has no reversal), with its measure. Every cell's test is the row's guard or its CPT

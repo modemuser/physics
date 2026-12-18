@@ -793,28 +793,30 @@ def check_method_titles(site_dir: str, txt: str) -> None:
 
 
 def check_cited(site_dir: str) -> None:
-    """Every externally cited address in CITED_ADDRESSES must exist and keep its anchor."""
+    """The rule of addresses (a section by its key, a result by its id; no list of sent links): every key stands in
+    book.html and every record has its claims page; book.html#bell and claims/CRY-2094.html are instances."""
     import tempfile
-    from check_site_nav import check_cited_addresses
-    from site_common import CITED_ADDRESSES
+    import check_urls as CU
+    from check_site_nav import check_promised_addresses, promised_keys_and_ids
 
-    addrs = {addr: note for addr, note in CITED_ADDRESSES}
-    for req in ("book.html#bell", "claims/CRY-2094.html"):
-        assert req in addrs and addrs[req].strip(), f"missing or unnoted cited address: {req}"
-    assert check_cited_addresses(site_dir) == []
+    keys, ids = promised_keys_and_ids()
+    rule = CU.AddressRule.read()
+    assert "bell" in keys and rule.kind("https://physics.misera.org/book.html#bell") == "section"
+    assert "CRY-2094" in ids and rule.kind("https://physics.misera.org/claims/CRY-2094.html") == "result"
+    assert check_promised_addresses(site_dir) == []
 
     with tempfile.TemporaryDirectory() as td:
         os.makedirs(os.path.join(td, "claims"), exist_ok=True)
         open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3 id='bell'>Bell</h3></body></html>")
         open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
-        assert check_cited_addresses(td) == []
+        assert check_promised_addresses(td, ["bell"], ["CRY-2094"]) == []
 
         os.remove(os.path.join(td, "claims", "CRY-2094.html"))
-        assert any("claims/CRY-2094.html" in p for p in check_cited_addresses(td))
+        assert any("claims/CRY-2094.html" in p for p in check_promised_addresses(td, ["bell"], ["CRY-2094"]))
 
         open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
         open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3>Bell</h3></body></html>")
-        assert any("book.html#bell" in p for p in check_cited_addresses(td))
+        assert any("book.html#bell" in p for p in check_promised_addresses(td, ["bell"], ["CRY-2094"]))
 
 
 def check_scoreboard_contract(site_dir: str) -> None:

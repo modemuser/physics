@@ -777,8 +777,8 @@ ANCHOR_ALIASES['questions'] = [
      'the-objections-that-stand--does-sin2theta_w-38-run-to-the-measured-value'),
     ('the-objections-that-dissolve-and-the-failures-we-already-state--do-colemanmandula-and-haagłopuszańskisohnius-not-forbid-mixing-internal-and-spacetime-symmetry',
      'the-objections-not-yet-decided--do-colemanmandula-and-haagłopuszańskisohnius-not-forbid-mixing-internal-and-spacetime-symmetry'),
-    ('the-objections-that-dissolve-and-the-failures-we-already-state--is-the-lepton-phase-not-numerology-and-is-it-not-already-off',
-     'the-objections-not-yet-decided--is-the-lepton-phase-not-numerology-and-is-it-not-already-off'),
+    ('the-objections-not-yet-decided--is-the-lepton-phase-not-numerology-and-is-it-not-already-off',   # 18 Dec: H-022 is part, the answer is back under the failures we state
+     'the-objections-that-dissolve-and-the-failures-we-already-state--is-the-lepton-phase-not-numerology-and-is-it-not-already-off'),
 ]
 
 
@@ -1122,9 +1122,10 @@ def split_book() -> dict:
     if refs_html:
         parts_html.append(f'<ul class="wbcontents"><li class="k-chapter" id="bibliography">{rest(ids_in(refs_html), shown | {"bibliography"})}'
                           '<a href="book/references.html">References</a></li></ul>')
-    # the one address given in correspondence (site_common.CITED_ADDRESSES) opens its section itself
-    cited = {a.split('#', 1)[1]: 'book/' + where[a.split('#', 1)[1]] + '#' + a.split('#', 1)[1]
-             for a, _who in site_common.CITED_ADDRESSES if a.startswith('book.html#') and where.get(a.split('#', 1)[1], 'book.html') != 'book.html'}
+    # book.html#<key> is a section's address (tools/check_urls.AddressRule): for every key of registry/headlines.json it
+    # opens the section itself, on the page that holds it; no list of sent links is kept
+    keys = [h['key'] for h in json.load(open(os.path.join(root, 'registry', 'headlines.json'), encoding='utf-8')) if h.get('key')]
+    cited = {k: 'book/' + where[k] + '#' + k for k in keys if where.get(k, 'book.html') != 'book.html'}
     fwd = ('<script>(function(){var m=' + json.dumps(cited, separators=(',', ':')) + ',h=location.hash.slice(1);'
            'try{h=decodeURIComponent(h);}catch(e){}if(m[h])location.replace(m[h]);})();</script>\n') if cited else ''
     # the contents page has the side contents too, as the note, the letter and the article do: the parts and their

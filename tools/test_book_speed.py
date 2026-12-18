@@ -66,7 +66,7 @@ def test_every_link_into_the_book_lands() -> None:
 
 
 def test_the_cited_address_stays() -> None:
-    """book.html#bell was given in correspondence (tools/site_common.CITED_ADDRESSES): it must still open."""
+    """book.html#bell is a section's address by its key (tools/check_urls.AddressRule): it must still open."""
     s = (SITE / "book.html").read_text(encoding="utf-8")
     assert 'id="bell"' in s
 

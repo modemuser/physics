@@ -78,6 +78,67 @@
  },
  {
   "id": "HL-02",
+  "group": "One diagram, node by node",
+  "part": "I. What is counted: E8",
+  "key": "e-series",
+  "title": "The series from E0 to E16, storey by storey: what each storey can hold",
+  "short": "The series from E0 to E16",
+  "long_title": "The series from E0 to E16 read storey by storey: below E8 no light, gravity or area and no complete family; above E9 the Coxeter boost fixes the shares; where each number is first built; and the tick laws and couplings across the layers",
+  "says": "Read one storey at a time, the series says what each storey can hold. On E1 to E7 light, gravity, area and c cannot exist (|u| <= 1/3 < 1, a positive-definite form, Coxeter order below 30); the weak mixing ratio Tr(T3^2)/Tr(Q^2) is 9/40, 3/20, 9/34, 9/40, 3/10, 27/92 with no complete family of fifteen roots below E8, and 3/8 at E8. Each number is first built at a storey: two reflections turn by halves and thirds only, phi at E4, sqrt2 at E5, and pi, ln 2 and e only with the projection at E9; phi and sqrt2 are the first two steps of the Markov ladder. Above E9 the Coxeter boost y = ln lambda_n fixes the shares (u = tanh y, N = lambda_n^-2, 4 alpha omega = sech^2 y), and d != 3 excludes stable Kepler orbits and dimensionless gauge couplings. Across the layers the tick laws give sin^2 theta_W = 15/64, alpha_em = 1/128 and alpha_G = 2^-127 at E9, set against CODATA. In the four views of standard physics the basics are u = v/c, the lapse N, the isotropic factor psi and the Boltzmann ratio 1/T; the tick letters are in none of them, since each view's law is unchanged when time is rescaled and a tick is a whole count.",
+  "standing": "Computed exactly on the storeys' roots and Coxeter elements; the comparisons with CODATA and the PDG are computed in digits and stand as they come out (15/64 is 5.08 per cent above CODATA's weak mixing angle, 1/128 is 7.06 per cent above alpha, 2^-127 is 0.486 per cent below alpha_G). Nothing here is in Lean.",
+  "open": "Why the series is read up to E16; the couplings at E9 against their measured values; the count of sub-storeys in a number's birth (sqrt3 at E5 or E6).",
+  "records": [
+   "CRY-NEW-354",
+   "CRY-NEW-368",
+   "CRY-NEW-369",
+   "CRY-NEW-402",
+   "CRY-NEW-405",
+   "CRY-NEW-408"
+  ],
+  "parts": [
+   {
+    "claim": "On E1 to E7 light, gravity, area and c cannot exist (|u| <= 1/3, positive-definite form, Coxeter order below 30); there is no complete family of fifteen roots below E8, and the weak mixing ratio is 3/8 first at E8.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-402"
+    ]
+   },
+   {
+    "claim": "Each number is first built at a storey: phi at E4, sqrt2 at E5, pi, ln 2 and e with the projection at E9; phi and sqrt2 have Lagrange values sqrt5 and 2 sqrt2, the first two steps of the Markov ladder.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-369",
+     "CRY-NEW-368"
+    ]
+   },
+   {
+    "claim": "Above E9 the Coxeter boost y = ln lambda_n fixes the shares, u = tanh y and 4 alpha omega = sech^2 y; d != 3 excludes stable Kepler orbits and dimensionless gauge couplings.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-405"
+    ]
+   },
+   {
+    "claim": "Across the layers the tick laws give sin^2 theta_W = 15/64, alpha_em = 1/128 and alpha_G = 2^-127 at E9: +5.08, +7.06 and -0.486 per cent against CODATA.",
+    "level": "numeric",
+    "records": [
+     "CRY-NEW-408"
+    ]
+   },
+   {
+    "claim": "In the four views of standard physics the basics are u = v/c with 4 alpha omega = 1/gamma^2, the lapse N, the isotropic factor psi and the Boltzmann ratio; no view holds the tick letters.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-354"
+    ]
+   }
+  ],
+  "names": [],
+  "established": [],
+  "putins": []
+ },
+ {
+  "id": "HL-03",
   "group": "The chronon",
   "part": "I. What is counted: E8",
   "title": "The χ: a quaternion with a phase",
@@ -141,7 +202,7 @@
   "was_group": "The two counts"
  },
  {
-  "id": "HL-03",
+  "id": "HL-04",
   "group": "The chronon",
   "part": "I. What is counted: E8",
   "key": "chi-and-its-opposite",
@@ -206,12 +267,12 @@
   "putins": [
    "CRY-778"
   ],
-  "was": "HL-37",
+  "was": "HL-03",
   "was_earlier": [],
   "was_group": "E9, the modem: from counting to measuring"
  },
  {
-  "id": "HL-04",
+  "id": "HL-05",
   "group": "The chronon",
   "part": "I. What is counted: E8",
   "key": "storeys-under-chi",
@@ -260,12 +321,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-22",
+  "was": "HL-04",
   "was_earlier": [],
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-05",
+  "id": "HL-06",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "title": "The roots of each storey built by meetings",
@@ -328,7 +389,7 @@
   "key": "roots-by-meetings",
   "long_title": "Closing simple roots under addition at inner product -1 generates exactly the root system of each sub-diagram of E8",
   "short": "Roots by meetings",
-  "was": "HL-04",
+  "was": "HL-05",
   "was_earlier": [
    "HL-04",
    "HL-05",
@@ -338,7 +399,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-06",
+  "id": "HL-07",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "title": "The Hamming code and E8, a textbook setting",
@@ -388,7 +449,7 @@
   "key": "code-gives-e8",
   "long_title": "The extended Hamming code is the only self-dual binary code of length at most 8 with minimum distance 4, and Construction A on it gives E8",
   "short": "Code and lattice",
-  "was": "HL-05",
+  "was": "HL-06",
   "was_earlier": [
    "HL-05",
    "HL-06",
@@ -398,7 +459,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-07",
+  "id": "HL-08",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "title": "All of E8 under the standard-model group",
@@ -468,7 +529,7 @@
   "key": "census-of-e8",
   "long_title": "E8 decomposed under the standard-model group: 99 multiplets, eight copies of one generation, and 48 further multiplets",
   "short": "Census of E8",
-  "was": "HL-06",
+  "was": "HL-07",
   "was_earlier": [
    "HL-10",
    "HL-11",
@@ -479,7 +540,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-08",
+  "id": "HL-09",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "key": "cuts-of-e8",
@@ -671,7 +732,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-16",
+  "was": "HL-08",
   "was_earlier": [
    "HL-16",
    "HL-17",
@@ -681,7 +742,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-09",
+  "id": "HL-10",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "key": "ten-objects",
@@ -787,7 +848,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-17",
+  "was": "HL-09",
   "was_earlier": [
    "HL-17",
    "HL-18",
@@ -797,7 +858,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-10",
+  "id": "HL-11",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "key": "storey-charges",
@@ -884,7 +945,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-18",
+  "was": "HL-10",
   "was_earlier": [
    "HL-18",
    "HL-19",
@@ -894,7 +955,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-11",
+  "id": "HL-12",
   "group": "The roots of E8: what the chronon passes",
   "part": "I. What is counted: E8",
   "key": "hub-is-the-charge",
@@ -971,7 +1032,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-19",
+  "was": "HL-11",
   "was_earlier": [
    "HL-19",
    "HL-20",
@@ -980,7 +1041,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-12",
+  "id": "HL-13",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "tick-taken-apart",
@@ -1039,12 +1100,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-13",
+  "was": "HL-12",
   "was_earlier": [],
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-13",
+  "id": "HL-14",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "ticks-and-events",
@@ -1105,12 +1166,12 @@
   "putins": [
    "CRY-640"
   ],
-  "was": "HL-36",
+  "was": "HL-13",
   "was_earlier": [],
   "was_group": "E9, the modem: from counting to measuring"
  },
  {
-  "id": "HL-14",
+  "id": "HL-15",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "bit-is-a-meeting",
@@ -1180,12 +1241,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-11",
+  "was": "HL-14",
   "was_earlier": [],
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-15",
+  "id": "HL-16",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "turn-of-four",
@@ -1303,12 +1364,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-14",
+  "was": "HL-15",
   "was_earlier": [],
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-16",
+  "id": "HL-17",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "two-turns-braid",
@@ -1477,7 +1538,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-15",
+  "was": "HL-16",
   "was_earlier": [
    "HL-15",
    "HL-16",
@@ -1486,7 +1547,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-17",
+  "id": "HL-18",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "reversing-the-turn",
@@ -1604,7 +1665,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-20",
+  "was": "HL-17",
   "was_earlier": [
    "HL-20",
    "HL-21",
@@ -1613,7 +1674,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-18",
+  "id": "HL-19",
   "group": "The tick: one loop of nine reflections",
   "part": "I. What is counted: E8",
   "key": "lifted-turn",
@@ -1782,7 +1843,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-21",
+  "was": "HL-18",
   "was_earlier": [
    "HL-21",
    "HL-22",
@@ -1791,7 +1852,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-19",
+  "id": "HL-20",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "title": "The affine Coxeter element: thirty from the three arms",
@@ -1887,7 +1948,7 @@
    "CRY-002",
    "CRY-418"
   ],
-  "was": "HL-09",
+  "was": "HL-19",
   "key": "day-of-thirty",
   "long_title": "The affine Coxeter element of E8 has order 30, the least common multiple of the Coxeter numbers 2, 3, 5 of the three arms at the trivalent node",
   "short": "Thirty from three arms",
@@ -1901,7 +1962,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-20",
+  "id": "HL-21",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "key": "turn-three-clocks",
@@ -2286,7 +2347,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-10",
+  "was": "HL-20",
   "was_earlier": [
    "HL-14",
    "HL-15",
@@ -2297,7 +2358,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-21",
+  "id": "HL-22",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "key": "classes-of-counts",
@@ -2386,12 +2447,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-12",
+  "was": "HL-21",
   "was_earlier": [],
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-22",
+  "id": "HL-23",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "key": "five-chi",
@@ -2475,12 +2536,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-23",
+  "was": "HL-22",
   "was_earlier": [],
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-23",
+  "id": "HL-24",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "key": "kind-of-a-root",
@@ -2578,12 +2639,12 @@
    "H-116"
   ],
   "putins": [],
-  "was": "HL-24",
+  "was": "HL-23",
   "was_earlier": [],
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-24",
+  "id": "HL-25",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "key": "charges-as-counts",
@@ -2660,12 +2721,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-25",
+  "was": "HL-24",
   "was_earlier": [],
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-25",
+  "id": "HL-26",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "key": "w-hand-over",
@@ -2714,12 +2775,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-26",
+  "was": "HL-25",
   "was_earlier": [],
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-26",
+  "id": "HL-27",
   "group": "The day: thirty ticks, kinds and charges",
   "part": "I. What is counted: E8",
   "title": "The hypercharge direction and sin²θ_W = 3/8",
@@ -2815,7 +2876,7 @@
   "key": "hypercharge",
   "long_title": "Orthogonality to colour and weak isospin fixes the hypercharge direction, giving sin^2 theta_W = 3/8 at unification",
   "short": "Hypercharge and 3/8",
-  "was": "HL-27",
+  "was": "HL-26",
   "was_earlier": [
    "HL-06",
    "HL-07",
@@ -2825,7 +2886,7 @@
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-27",
+  "id": "HL-28",
   "group": "Generations",
   "part": "I. What is counted: E8",
   "title": "The spinor sixteen as one generation",
@@ -2897,7 +2958,7 @@
   "key": "one-generation",
   "long_title": "The sixteen roots of E6 with coefficient +1 on node 6 form a spinor 16 of SO(10), which holds one generation's charges once the charge assignment is put in",
   "short": "One generation",
-  "was": "HL-28",
+  "was": "HL-27",
   "was_earlier": [
    "HL-07",
    "HL-08",
@@ -2907,7 +2968,7 @@
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-28",
+  "id": "HL-29",
   "group": "Generations",
   "part": "I. What is counted: E8",
   "title": "Three copies alike and a fourth apart",
@@ -3122,7 +3183,7 @@
   "key": "three-and-a-fourth",
   "long_title": "The trivalent node of E8 separates three of the four 16s from the fourth",
   "short": "Three and a fourth",
-  "was": "HL-29",
+  "was": "HL-28",
   "was_earlier": [
    "HL-08",
    "HL-09",
@@ -3132,7 +3193,7 @@
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-29",
+  "id": "HL-30",
   "group": "Generations",
   "part": "I. What is counted: E8",
   "key": "generations-on-a-ring",
@@ -3287,7 +3348,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-30",
+  "was": "HL-29",
   "was_earlier": [
    "HL-09",
    "HL-10",
@@ -3296,7 +3357,7 @@
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-30",
+  "id": "HL-31",
   "group": "Generations",
   "part": "I. What is counted: E8",
   "key": "fourth-and-the-z",
@@ -3363,12 +3424,12 @@
    "H-145"
   ],
   "putins": [],
-  "was": "HL-31",
+  "was": "HL-30",
   "was_earlier": [],
   "was_group": "E8, what is counted: kinds, charges and generations"
  },
  {
-  "id": "HL-31",
+  "id": "HL-32",
   "group": "Modulation: bits in, a wave out",
   "part": "II. The modem: E9",
   "key": "four-waves",
@@ -3441,12 +3502,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-32",
+  "was": "HL-31",
   "was_earlier": [],
   "was_group": "E9, the modem: from counting to measuring"
  },
  {
-  "id": "HL-32",
+  "id": "HL-33",
   "key": "frames-stack",
   "group": "A frame: the holon",
   "part": "II. The modem: E9",
@@ -3618,7 +3679,7 @@
   "putins": [],
   "long_title": "The frames stack: E9 is E8's 240 roots at every whole level, and thirty ticks carry each root one frame on at its own pace",
   "short": "The frames stack",
-  "was": "HL-33",
+  "was": "HL-32",
   "was_earlier": [
    "HL-23",
    "HL-22",
@@ -3629,7 +3690,7 @@
   ]
  },
  {
-  "id": "HL-33",
+  "id": "HL-34",
   "group": "A frame: the holon",
   "part": "II. The modem: E9",
   "was_group": "E9, the modem: from counting to measuring",
@@ -3691,7 +3752,7 @@
   "key": "eight-masses",
   "long_title": "An operator built from the nine reflections of affine E8 has Zamolodchikov's eight E8 mass ratios as the square roots of its eigenvalues",
   "short": "Eight E8 masses",
-  "was": "HL-38",
+  "was": "HL-33",
   "was_earlier": [
    "HL-25",
    "HL-24",
@@ -3703,7 +3764,7 @@
   ]
  },
  {
-  "id": "HL-34",
+  "id": "HL-35",
   "group": "A frame: the holon",
   "part": "II. The modem: E9",
   "key": "one-e8-at-every-place",
@@ -3790,12 +3851,12 @@
    "H-152"
   ],
   "putins": [],
-  "was": "HL-43",
+  "was": "HL-34",
   "was_earlier": [],
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-35",
+  "id": "HL-36",
   "group": "E9, the modem: from counting to measuring",
   "part": "II. The modem: E9",
   "was_group": "The two counts",
@@ -4057,13 +4118,13 @@
   "key": "the-hinge",
   "long_title": "The map at the modem: at affine E8 a root has exactly two counts, and the step (1, u) with u = omega - alpha, measured by the degenerate, the positive and the Lorentzian form, gives u = sin theta = tanh phi, the Gudermannian relation; the clock N = alpha/omega is the ratio of the step's two null components and the ruler (2 omega)^2 the square of one; the far time of light is the height, the mirror is a quarter of an imaginary turn, and a period of the far time is not a temperature",
   "short": "The map at the modem",
-  "was": "HL-22",
+  "was": "HL-35",
   "was_earlier": [
    "HL-04"
   ]
  },
  {
-  "id": "HL-36",
+  "id": "HL-37",
   "group": "E9, the modem: from counting to measuring",
   "part": "II. The modem: E9",
   "title": "The observer's angle: a count read as an arc",
@@ -4200,11 +4261,11 @@
   "was_earlier": [
    "HL-03"
   ],
-  "was": "HL-03",
+  "was": "HL-36",
   "was_group": "The two counts"
  },
  {
-  "id": "HL-37",
+  "id": "HL-38",
   "group": "E9, the modem: from counting to measuring",
   "part": "II. The modem: E9",
   "was_group": "E9: the frames stack",
@@ -4431,7 +4492,7 @@
   "key": "coxeter-above-e8",
   "long_title": "The Coxeter element has order 30 on E8, is a null translation after 30 steps on affine E9, and from E10 on is a boost times rotations",
   "short": "Coxeter element above E8",
-  "was": "HL-34",
+  "was": "HL-37",
   "was_earlier": [
    "HL-24",
    "HL-23",
@@ -4443,7 +4504,7 @@
   ]
  },
  {
-  "id": "HL-38",
+  "id": "HL-39",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "title": "Spacetime is the complement of E8: signature (d, 1) at every storey, (3, 1) at E12",
@@ -4601,7 +4662,7 @@
   "long_title": "The lattice orthogonal to E8 in E_(9+d) has signature (d,1) and is spanned by d + 1 null vectors pairing to -1; at E12 it is three of space and one of time",
   "short": "Where spacetime comes from",
   "core": "full",
-  "was": "HL-39",
+  "was": "HL-38",
   "was_earlier": [
    "HL-27",
    "HL-26",
@@ -4614,7 +4675,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-39",
+  "id": "HL-40",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "title": "The body-centred cubic lattice, two times, and a stack along each link",
@@ -4709,7 +4770,7 @@
    "CRY-579",
    "CRY-780"
   ],
-  "was": "HL-40",
+  "was": "HL-39",
   "was_earlier": [
    "HL-28",
    "HL-27",
@@ -4721,7 +4782,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-40",
+  "id": "HL-41",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "key": "chi-that-all-meet",
@@ -4805,12 +4866,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-41",
+  "was": "HL-40",
   "was_earlier": [],
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-41",
+  "id": "HL-42",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "key": "storeys-with-a-step",
@@ -4881,12 +4942,12 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-42",
+  "was": "HL-41",
   "was_earlier": [],
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-42",
+  "id": "HL-43",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "key": "eight-links",
@@ -5046,7 +5107,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-50",
+  "was": "HL-42",
   "was_earlier": [
    "HL-49",
    "HL-33",
@@ -5057,7 +5118,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-43",
+  "id": "HL-44",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "key": "other-link-sets",
@@ -5215,7 +5276,7 @@
   ],
   "putins": [],
   "core": "omit",
-  "was": "HL-51",
+  "was": "HL-43",
   "was_earlier": [
    "HL-50",
    "HL-34",
@@ -5224,7 +5285,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-44",
+  "id": "HL-45",
   "group": "Spacetime: E10 to E12",
   "part": "III. What is measured: E10 to E12",
   "title": "Boosts to fourth order, and where the walk departs",
@@ -5317,7 +5378,7 @@
   "key": "lorentz",
   "long_title": "Relativistic dispersion to fourth order, exact one-axis boosts of the lattice form, and the first departure from Lorentz invariance",
   "short": "Lorentz to fourth order",
-  "was": "HL-53",
+  "was": "HL-44",
   "was_earlier": [
    "HL-52",
    "HL-36",
@@ -5331,7 +5392,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-45",
+  "id": "HL-46",
   "group": "The storeys above",
   "part": "III. What is measured: E10 to E12",
   "key": "turn-above-e8",
@@ -5499,7 +5560,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-48",
+  "was": "HL-45",
   "was_earlier": [
    "HL-47",
    "HL-31",
@@ -5510,7 +5571,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-46",
+  "id": "HL-47",
   "group": "The storeys above",
   "part": "III. What is measured: E10 to E12",
   "key": "arm-ring-above-e8",
@@ -5600,7 +5661,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-47",
+  "was": "HL-46",
   "was_earlier": [
    "HL-46",
    "HL-30",
@@ -5610,7 +5671,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-47",
+  "id": "HL-48",
   "group": "The storeys above",
   "part": "III. What is measured: E10 to E12",
   "key": "row-of-seven",
@@ -5800,7 +5861,7 @@
   "putins": [
    "CRY-540"
   ],
-  "was": "HL-46",
+  "was": "HL-47",
   "was_earlier": [
    "HL-45",
    "HL-29",
@@ -5813,7 +5874,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-48",
+  "id": "HL-49",
   "group": "The storeys above",
   "part": "III. What is measured: E10 to E12",
   "key": "stretch-above-the-stack",
@@ -5908,7 +5969,7 @@
   ],
   "putins": [],
   "core": "omit",
-  "was": "HL-89",
+  "was": "HL-48",
   "was_earlier": [
    "HL-88",
    "HL-62",
@@ -5917,7 +5978,7 @@
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-49",
+  "id": "HL-50",
   "group": "The storeys above",
   "part": "III. What is measured: E10 to E12",
   "key": "growth-of-the-group",
@@ -5976,7 +6037,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-90",
+  "was": "HL-49",
   "was_earlier": [
    "HL-89",
    "HL-63",
@@ -5985,7 +6046,7 @@
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-50",
+  "id": "HL-51",
   "group": "Matter on the four links",
   "part": "III. What is measured: E10 to E12",
   "key": "frames-on-the-links",
@@ -6097,14 +6158,14 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-56",
+  "was": "HL-50",
   "was_earlier": [
    "HL-55"
   ],
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-51",
+  "id": "HL-52",
   "group": "Matter on the four links",
   "part": "III. What is measured: E10 to E12",
   "title": "A hand-flipping coupling gives the walk Dirac's mass shell",
@@ -6204,7 +6265,7 @@
   "key": "mass-shell",
   "long_title": "A chirality-flipping coupling gives the walk the mass shell cos w = cos m cos phi and the Clifford algebra of Dirac's equation",
   "short": "The mass shell",
-  "was": "HL-57",
+  "was": "HL-51",
   "was_earlier": [
    "HL-56",
    "HL-39",
@@ -6218,7 +6279,7 @@
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-52",
+  "id": "HL-53",
   "group": "Matter on the four links",
   "part": "III. What is measured: E10 to E12",
   "key": "two-chiralities-forced",
@@ -6304,7 +6365,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-58",
+  "was": "HL-52",
   "was_earlier": [
    "HL-57",
    "HL-40",
@@ -6314,7 +6375,7 @@
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-53",
+  "id": "HL-54",
   "group": "Matter on the four links",
   "part": "III. What is measured: E10 to E12",
   "title": "What a Dirac mass inside the 16 conserves",
@@ -6429,7 +6490,7 @@
   "key": "what-a-mass-keeps",
   "long_title": "A Dirac mass pairing inside the 16 conserves colour, electric charge and B - L, and its linking weight has the quantum numbers of the neutral Higgs component",
   "short": "What a mass keeps",
-  "was": "HL-60",
+  "was": "HL-53",
   "was_earlier": [
    "HL-59",
    "HL-42",
@@ -6443,7 +6504,7 @@
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-54",
+  "id": "HL-55",
   "group": "Quantum mechanics: the walk",
   "part": "III. What is measured: E10 to E12",
   "title": "Two quantum walks on the links: the scattering walk and the walk",
@@ -6704,7 +6765,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-49",
+  "was": "HL-54",
   "was_earlier": [
    "HL-48",
    "HL-32",
@@ -6717,7 +6778,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-55",
+  "id": "HL-56",
   "group": "Quantum mechanics: the walk",
   "part": "III. What is measured: E10 to E12",
   "title": "The Grover coin on eight directions lies in E8's Weyl group",
@@ -6776,7 +6837,7 @@
   "putins": [
    "CRY-026"
   ],
-  "was": "HL-08",
+  "was": "HL-55",
   "key": "rule-at-a-place",
   "long_title": "The Grover coin on eight links is minus the reflection of E8 in the all-halves root, an element of E8's Weyl group",
   "short": "Grover coin in W(E8)",
@@ -6790,7 +6851,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-56",
+  "id": "HL-57",
   "group": "Quantum mechanics: the walk",
   "part": "III. What is measured: E10 to E12",
   "title": "Free quantum equations, spin, conservation and superposition from the two walks",
@@ -6970,7 +7031,7 @@
   "key": "quantum-equations",
   "long_title": "The walk gives the free Dirac, Klein-Gordon and Schrodinger equations, spin one half and a bounded group velocity",
   "short": "Quantum equations",
-  "was": "HL-52",
+  "was": "HL-56",
   "was_earlier": [
    "HL-51",
    "HL-35",
@@ -6984,7 +7045,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-57",
+  "id": "HL-58",
   "group": "Quantum mechanics: the walk",
   "part": "III. What is measured: E10 to E12",
   "title": "No colouring of E8's lines, and Gleason's quadratic form",
@@ -7037,7 +7098,7 @@
   "putins": [
    "CRY-777"
   ],
-  "was": "HL-07",
+  "was": "HL-57",
   "key": "kochen-specker",
   "long_title": "E8's 120 root lines give a Kochen-Specker proof and Gleason's quadratic form",
   "short": "Kochen-Specker and Gleason",
@@ -7051,7 +7112,7 @@
   "was_group": "E8, what is counted: the roots, the tick and the day"
  },
  {
-  "id": "HL-58",
+  "id": "HL-59",
   "group": "Quantum mechanics: the walk",
   "part": "III. What is measured: E10 to E12",
   "title": "CHSH at Tsirelson's bound on the eight links, and the chain from the event of two through the modem to E12's directions",
@@ -7182,7 +7243,7 @@
   "key": "bell",
   "long_title": "The walk's photon pair violates the CHSH inequality maximally, reaching Tsirelson's bound 2 sqrt2",
   "short": "Bell",
-  "was": "HL-54",
+  "was": "HL-58",
   "was_earlier": [
    "HL-53",
    "HL-37",
@@ -7196,7 +7257,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-59",
+  "id": "HL-60",
   "group": "Quantum mechanics: the walk",
   "part": "III. What is measured: E10 to E12",
   "title": "Exchange sign from the second factor, and no conserved charge",
@@ -7373,7 +7434,7 @@
   "key": "pauli-and-charge",
   "long_title": "A fermionic exchange sign from a hidden second SU(2), and no conserved charge on the massive pair",
   "short": "Exchange sign and charge",
-  "was": "HL-55",
+  "was": "HL-59",
   "was_earlier": [
    "HL-54",
    "HL-38",
@@ -7387,7 +7448,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-60",
+  "id": "HL-61",
   "group": "Electromagnetism and light",
   "part": "III. What is measured: E10 to E12",
   "title": "A transverse helicity one band obeys Maxwell at leading order",
@@ -7473,7 +7534,7 @@
   "key": "light",
   "long_title": "The combined walk has a transverse helicity +-1 band whose vector part obeys Maxwell's vacuum equations at leading order",
   "short": "A band of light",
-  "was": "HL-61",
+  "was": "HL-60",
   "was_earlier": [
    "HL-60",
    "HL-43",
@@ -7487,7 +7548,7 @@
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-61",
+  "id": "HL-62",
   "group": "Electromagnetism and light",
   "part": "III. What is measured: E10 to E12",
   "key": "body-and-light",
@@ -7597,14 +7658,14 @@
    "H-112"
   ],
   "putins": [],
-  "was": "HL-62",
+  "was": "HL-61",
   "was_earlier": [
    "HL-61"
   ],
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-62",
+  "id": "HL-63",
   "group": "Electromagnetism and light",
   "part": "III. What is measured: E10 to E12",
   "key": "interactions",
@@ -7822,7 +7883,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-59",
+  "was": "HL-62",
   "was_earlier": [
    "HL-58",
    "HL-41",
@@ -7831,7 +7892,7 @@
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-63",
+  "id": "HL-64",
   "group": "Electromagnetism and light",
   "part": "III. What is measured: E10 to E12",
   "key": "magnetic-moment",
@@ -7897,10 +7958,11 @@
   ],
   "names": [],
   "established": [],
-  "putins": []
+  "putins": [],
+  "was": "HL-63"
  },
  {
-  "id": "HL-64",
+  "id": "HL-65",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "The clock and ruler give Schwarzschild's isotropic metric",
@@ -7980,7 +8042,7 @@
   "key": "schwarzschild",
   "long_title": "A lapse and spatial factor built from two complementary fractions give the isotropic Schwarzschild metric exactly, the only such form",
   "short": "Schwarzschild's metric",
-  "was": "HL-63",
+  "was": "HL-64",
   "was_earlier": [
    "HL-64",
    "HL-63",
@@ -7995,7 +8057,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-65",
+  "id": "HL-66",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "key": "chain-to-schwarzschild",
@@ -8071,7 +8133,7 @@
    "CRY-775",
    "CRY-776"
   ],
-  "was": "HL-64",
+  "was": "HL-65",
   "was_earlier": [
    "HL-65",
    "HL-64"
@@ -8079,7 +8141,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-66",
+  "id": "HL-67",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "key": "steady-count",
@@ -8155,7 +8217,7 @@
   "putins": [
    "CRY-775"
   ],
-  "was": "HL-65",
+  "was": "HL-66",
   "was_earlier": [
    "HL-66",
    "HL-65"
@@ -8163,7 +8225,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-67",
+  "id": "HL-68",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "Bending, delay, redshift and orbits in the isotropic metric",
@@ -8307,7 +8369,7 @@
   "key": "tests-of-gravity",
   "long_title": "In that metric: light bending, Shapiro delay, redshift, gamma = beta = 1, perihelion advance, circular orbits and Tolman's law",
   "short": "The classical tests",
-  "was": "HL-66",
+  "was": "HL-67",
   "was_earlier": [
    "HL-67",
    "HL-66",
@@ -8322,7 +8384,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-68",
+  "id": "HL-69",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "The mass scales out of the static-metric Hamiltonian",
@@ -8392,7 +8454,7 @@
   "key": "equivalence",
   "long_title": "For the static-metric Hamiltonian the motion does not depend on the mass: weight equals inertia",
   "short": "Weight equals inertia",
-  "was": "HL-67",
+  "was": "HL-68",
   "was_earlier": [
    "HL-68",
    "HL-67",
@@ -8407,7 +8469,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-69",
+  "id": "HL-70",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "The stress between two bodies at rest carries Newton's force",
@@ -8496,7 +8558,7 @@
   "key": "newtons-force",
   "long_title": "The stress that holds two bodies at rest carries Newton's force with coefficient exactly one",
   "short": "Newton's force",
-  "was": "HL-68",
+  "was": "HL-69",
   "was_earlier": [
    "HL-69",
    "HL-68",
@@ -8511,7 +8573,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-70",
+  "id": "HL-71",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "From the walk and lattice densities to the metric",
@@ -8622,7 +8684,7 @@
   "key": "bridges-to-gravity",
   "long_title": "The walk's dispersion in a static field matches the static-metric Hamiltonian at leading order, and the lattice Green function gives U = M/rho",
   "short": "Bridges to the walk",
-  "was": "HL-69",
+  "was": "HL-70",
   "was_earlier": [
    "HL-70",
    "HL-69",
@@ -8637,7 +8699,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-71",
+  "id": "HL-72",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "Newton's constant in lattice units, as an upper bound",
@@ -8657,7 +8719,8 @@
    "CRY-NEW-343",
    "CRY-NEW-344",
    "CRY-NEW-345",
-   "CRY-NEW-346"
+   "CRY-NEW-346",
+   "CRY-NEW-584"
   ],
   "parts": [
    {
@@ -8701,7 +8764,7 @@
   "key": "newtons-constant",
   "long_title": "Newton's constant in lattice units under stated assumptions: G = 24/(pi^2 (3 G_0 - 1)) = 0.7648",
   "short": "Newton's constant",
-  "was": "HL-70",
+  "was": "HL-71",
   "was_earlier": [
    "HL-71",
    "HL-70",
@@ -8716,7 +8779,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-72",
+  "id": "HL-73",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "Two bodies at first post-Newtonian order, radiation, frame dragging",
@@ -8855,7 +8918,7 @@
   "key": "einstein-beyond-rest",
   "long_title": "Linearised general relativity, quadrupole radiation and frame dragging, on an earlier formalisation layer",
   "short": "Beyond rest",
-  "was": "HL-71",
+  "was": "HL-72",
   "was_earlier": [
    "HL-72",
    "HL-71",
@@ -8870,7 +8933,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-73",
+  "id": "HL-74",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "A charged body: charge as a source of turns",
@@ -8954,7 +9017,7 @@
   "key": "charged-body",
   "long_title": "Charge as a steady source of turns: Gauss's law is the balance of counts, and one rule gives the Reissner-Nordstrom metric",
   "short": "A charged body",
-  "was": "HL-72",
+  "was": "HL-73",
   "was_earlier": [
    "HL-73",
    "HL-72",
@@ -8968,7 +9031,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-74",
+  "id": "HL-75",
   "group": "Gravitation",
   "part": "III. What is measured: E10 to E12",
   "title": "The black sphere: the limit in which the lapse vanishes, the clock a ratio of whole counts, the far time diverging for the smooth profile, a massive body turning back outside it, and whether a place fills open",
@@ -9181,7 +9244,7 @@
   "key": "dark-holes",
   "long_title": "The lapse vanishes only in a limit: the clock is a ratio of whole counts, a massive body turns back outside the limit, a place with whole counts fills in finitely many ticks if the rules are read literally, and the temperature and the entropy are put in",
   "short": "The limit u to 1",
-  "was": "HL-73",
+  "was": "HL-74",
   "was_earlier": [
    "HL-74",
    "HL-73",
@@ -9196,7 +9259,7 @@
   "was_group": "Gravity: the modem from place to place"
  },
  {
-  "id": "HL-75",
+  "id": "HL-76",
   "group": "Atomic and nuclear physics",
   "part": "III. What is measured: E10 to E12",
   "key": "first-atom",
@@ -9308,7 +9371,7 @@
    "H-134"
   ],
   "putins": [],
-  "was": "HL-74",
+  "was": "HL-75",
   "was_earlier": [
    "HL-63",
    "HL-62"
@@ -9316,7 +9379,7 @@
   "was_group": "Matter in spacetime"
  },
  {
-  "id": "HL-76",
+  "id": "HL-77",
   "group": "Atomic and nuclear physics",
   "part": "III. What is measured: E10 to E12",
   "key": "nucleus-in-units-of-e8",
@@ -9593,7 +9656,6 @@
    "CRY-NEW-319",
    "CRY-NEW-351",
    "CRY-NEW-353",
-   "CRY-NEW-354",
    "CRY-NEW-355",
    "CRY-NEW-356",
    "CRY-NEW-357",
@@ -9601,21 +9663,7 @@
    "CRY-NEW-359",
    "CRY-NEW-360",
    "CRY-NEW-361",
-   "CRY-NEW-362",
-   "CRY-NEW-363",
-   "CRY-NEW-364",
-   "CRY-NEW-365",
-   "CRY-NEW-366",
-   "CRY-NEW-367",
-   "CRY-NEW-368",
-   "CRY-NEW-369",
-   "CRY-NEW-370",
    "CRY-NEW-371",
-   "CRY-NEW-372",
-   "CRY-NEW-373",
-   "CRY-NEW-374",
-   "CRY-NEW-376",
-   "CRY-NEW-377",
    "CRY-NEW-378",
    "CRY-NEW-380",
    "CRY-NEW-381",
@@ -9644,13 +9692,10 @@
    "CRY-NEW-502",
    "CRY-NEW-400",
    "CRY-NEW-401",
-   "CRY-NEW-402",
    "CRY-NEW-403",
    "CRY-NEW-404",
-   "CRY-NEW-405",
    "CRY-NEW-406",
    "CRY-NEW-407",
-   "CRY-NEW-408",
    "CRY-NEW-442"
   ],
   "parts": [
@@ -10018,14 +10063,14 @@
    "H-149"
   ],
   "putins": [],
-  "was": "HL-75",
+  "was": "HL-76",
   "was_earlier": [
    "HL-44"
   ],
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-77",
+  "id": "HL-78",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "title": "Koide's relation from three balanced mixings round a triangle",
@@ -10207,7 +10252,7 @@
   "key": "lepton-masses",
   "long_title": "Koide's relation holds identically for three 2 x 2 mixings around a triangle, and the phase 2/9 reproduces the charged-lepton mass ratios",
   "short": "The charged-lepton masses",
-  "was": "HL-76",
+  "was": "HL-77",
   "was_earlier": [
    "HL-75",
    "HL-74",
@@ -10222,7 +10267,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-78",
+  "id": "HL-79",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "title": "Counts of bases along the highest root's Coxeter orbit",
@@ -10288,7 +10333,7 @@
   "key": "day-end-counts",
   "long_title": "Gram determinants along the Coxeter orbit of E8's highest root are 80, 16625 and 278208 at 11, 20 and 28 vectors, a lead for the tau/e mass ratio",
   "short": "Counts along the orbit",
-  "was": "HL-77",
+  "was": "HL-78",
   "was_earlier": [
    "HL-76",
    "HL-75",
@@ -10303,7 +10348,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-79",
+  "id": "HL-80",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "key": "mass-joins-two",
@@ -10380,7 +10425,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-78",
+  "was": "HL-79",
   "was_earlier": [
    "HL-77",
    "HL-76"
@@ -10388,7 +10433,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-80",
+  "id": "HL-81",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "key": "five-minus-two",
@@ -10431,7 +10476,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-79",
+  "was": "HL-80",
   "was_earlier": [
    "HL-78",
    "HL-77"
@@ -10439,7 +10484,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-81",
+  "id": "HL-82",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "key": "higgs-and-neutrinos",
@@ -10502,7 +10547,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-80",
+  "was": "HL-81",
   "was_earlier": [
    "HL-79",
    "HL-78"
@@ -10510,7 +10555,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-82",
+  "id": "HL-83",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "key": "up-type",
@@ -10551,7 +10596,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-81",
+  "was": "HL-82",
   "was_earlier": [
    "HL-80",
    "HL-79"
@@ -10559,7 +10604,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-83",
+  "id": "HL-84",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "key": "two-places-as-one",
@@ -10608,7 +10653,7 @@
   "names": [],
   "established": [],
   "putins": [],
-  "was": "HL-82",
+  "was": "HL-83",
   "was_earlier": [
    "HL-81",
    "HL-80"
@@ -10616,7 +10661,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-84",
+  "id": "HL-85",
   "group": "Particle physics: the masses",
   "part": "III. What is measured: E10 to E12",
   "key": "mixing",
@@ -10725,7 +10770,7 @@
   ],
   "putins": [],
   "core": "omit",
-  "was": "HL-83",
+  "was": "HL-84",
   "was_earlier": [
    "HL-82",
    "HL-81",
@@ -10735,7 +10780,7 @@
   "was_group": "The masses"
  },
  {
-  "id": "HL-85",
+  "id": "HL-86",
   "group": "Thermodynamics",
   "part": "III. What is measured: E10 to E12",
   "title": "A crowd and its temperature",
@@ -10803,7 +10848,7 @@
   "key": "crowd-temperature",
   "long_title": "One definition of temperature for a crowd of counts gives the weights of Boltzmann, Fermi-Dirac and Planck, and A/4 given one assumption",
   "short": "A crowd and its temperature",
-  "was": "HL-84",
+  "was": "HL-85",
   "was_earlier": [
    "HL-83",
    "HL-82",
@@ -10817,7 +10862,7 @@
   "was_group": "Thermodynamics: counting ticks and bits"
  },
  {
-  "id": "HL-86",
+  "id": "HL-87",
   "group": "Thermodynamics",
   "part": "III. What is measured: E10 to E12",
   "key": "erasing-a-bit",
@@ -10875,7 +10920,7 @@
   ],
   "putins": [],
   "core": "omit",
-  "was": "HL-85",
+  "was": "HL-86",
   "was_earlier": [
    "HL-84",
    "HL-83",
@@ -10885,7 +10930,7 @@
   "was_group": "Thermodynamics: counting ticks and bits"
  },
  {
-  "id": "HL-87",
+  "id": "HL-88",
   "group": "Thermodynamics",
   "part": "III. What is measured: E10 to E12",
   "key": "frame-crowd",
@@ -10940,7 +10985,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-86",
+  "was": "HL-87",
   "was_earlier": [
    "HL-85",
    "HL-84",
@@ -10950,7 +10995,7 @@
   "was_group": "Thermodynamics: counting ticks and bits"
  },
  {
-  "id": "HL-88",
+  "id": "HL-89",
   "group": "Thermodynamics",
   "part": "III. What is measured: E10 to E12",
   "key": "no-return",
@@ -11029,7 +11074,7 @@
    "BOT-091"
   ],
   "core": "omit",
-  "was": "HL-87",
+  "was": "HL-88",
   "was_earlier": [
    "HL-86",
    "HL-85",
@@ -11039,7 +11084,7 @@
   "was_group": "Thermodynamics: counting ticks and bits"
  },
  {
-  "id": "HL-89",
+  "id": "HL-90",
   "group": "Thermodynamics",
   "part": "III. What is measured: E10 to E12",
   "key": "two-counts-called-entropy",
@@ -11101,7 +11146,7 @@
    "BOT-091"
   ],
   "core": "omit",
-  "was": "HL-88",
+  "was": "HL-89",
   "was_earlier": [
    "HL-87",
    "HL-86",
@@ -11111,7 +11156,7 @@
   "was_group": "Thermodynamics: counting ticks and bits"
  },
  {
-  "id": "HL-90",
+  "id": "HL-91",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "stack-as-time",
@@ -11186,7 +11231,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-89",
+  "was": "HL-90",
   "was_earlier": [
    "HL-88",
    "HL-87",
@@ -11196,7 +11241,7 @@
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-91",
+  "id": "HL-92",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "title": "E10: finite-order pieces, a billiard that never escapes, and σ₄",
@@ -11283,7 +11328,7 @@
   "key": "e10-billiard",
   "long_title": "Above E8 the Coxeter element's finite-order subspaces follow the Coxeter numbers of A1, A2, A4, D5, E6, E7, E8, and E10 alone among E10 to E14 gives a chaotic billiard of finite volume",
   "short": "E10 and its billiard",
-  "was": "HL-90",
+  "was": "HL-91",
   "was_earlier": [
    "HL-45",
    "HL-44",
@@ -11298,7 +11343,7 @@
   "was_group": "E10 to E12: spacetime and the walk"
  },
  {
-  "id": "HL-92",
+  "id": "HL-93",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "billiard-and-the-beginning",
@@ -11369,7 +11414,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-91",
+  "was": "HL-92",
   "was_earlier": [
    "HL-90",
    "HL-64",
@@ -11378,7 +11423,7 @@
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-93",
+  "id": "HL-94",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "cold-start",
@@ -11462,14 +11507,14 @@
   ],
   "putins": [],
   "core": "omit",
-  "was": "HL-92",
+  "was": "HL-93",
   "was_earlier": [
    "HL-91"
   ],
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-94",
+  "id": "HL-95",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "readings-count-a-window",
@@ -11533,7 +11578,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-93",
+  "was": "HL-94",
   "was_earlier": [
    "HL-92",
    "HL-65",
@@ -11542,7 +11587,7 @@
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-95",
+  "id": "HL-96",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "what-the-stretch-is-not",
@@ -11642,7 +11687,7 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-94",
+  "was": "HL-95",
   "was_earlier": [
    "HL-93",
    "HL-66",
@@ -11651,7 +11696,7 @@
   "was_group": "The world as a whole"
  },
  {
-  "id": "HL-96",
+  "id": "HL-97",
   "group": "Cosmology: the universe as a whole",
   "part": "III. What is measured: E10 to E12",
   "key": "cosmology-targets",
@@ -11702,10 +11747,10 @@
   "putins": [],
   "core": "omit",
   "was_group": "The world as a whole",
-  "was": "HL-95"
+  "was": "HL-96"
  },
  {
-  "id": "HL-97",
+  "id": "HL-98",
   "group": "The constants",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "key": "constants",
@@ -11798,7 +11843,8 @@
    "CRY-NEW-179",
    "CRY-NEW-180",
    "CRY-NEW-182",
-   "CRY-NEW-375"
+   "CRY-NEW-375",
+   "CRY-NEW-585"
   ],
   "parts": [
    {
@@ -12022,7 +12068,7 @@
    "CRY-776"
   ],
   "core": "full",
-  "was": "HL-96",
+  "was": "HL-97",
   "was_earlier": [
    "HL-95",
    "HL-94",
@@ -12036,7 +12082,92 @@
   ]
  },
  {
-  "id": "HL-98",
+  "id": "HL-99",
+  "group": "The constants",
+  "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
+  "key": "cube-of-physics",
+  "title": "The cube of physics: the four constants c, hbar, G, k_B as roots of one lattice of units",
+  "short": "The cube of physics",
+  "long_title": "The cube of physics: c, hbar, G and k_B have determinant 2 over the base units, the textbook laws sit on the cube's corners, the units' frame is D4 with time as the fourth link, and with the bit in place of temperature the axes fall onto the tick and the bit",
+  "says": "The four constants c, hbar, G, k_B have determinant 2 over (M, L, T, Theta), so no product of them is a pure number; written as exponent vectors over (hbar, G, k_B), 24 of 28 textbook laws are corner laws and fill all seven corners. With c = 1 the constants are roots e_i +- e_j of D3 over length, mass and temperature, and the Planck units are half sums; with time as the fourth link, c = L/T, hbar/c = L M, G/c^2 = L/M, k_B/c^2 = M/Theta are a basis of D4 (determinant 2, Gram determinant 4), and triality carries the links and the two classes of half links round. Nothing of the SI is missing: charge adds one pure number, alpha, and the mole and the candela add none. The c axis holds the kinematical algebras (Carroll, Lorentz, Galilei), and x -> 1/x swaps time and space. With the bit as a base unit in place of temperature the constants span D3 + Z, and with c and hbar as counts the axes fall onto (tick, bit) with G at tick^2 the one number left. The sheets (views, rotation, machine, the big sheet) draw the same cube.",
+  "standing": "Computed exactly in the package (the cube, the SI's frame, the kinematical algebras, the sheets); CODATA enters where a Planck size or alpha is compared. Nothing here is in Lean. The list of textbook laws is the textbooks'.",
+  "open": "Why the determinant is 2; the root G k_B holds no law; the absolute masses read from the tick and the bit miss by 19 to 22 orders; 100 numbers of the big sheet have no anchor.",
+  "records": [
+   "CRY-NEW-362",
+   "CRY-NEW-363",
+   "CRY-NEW-364",
+   "CRY-NEW-365",
+   "CRY-NEW-366",
+   "CRY-NEW-367",
+   "CRY-NEW-370",
+   "CRY-NEW-372",
+   "CRY-NEW-373",
+   "CRY-NEW-374",
+   "CRY-NEW-376",
+   "CRY-NEW-377",
+   "CRY-NEW-557",
+   "CRY-NEW-561",
+   "CRY-NEW-568"
+  ],
+  "parts": [
+   {
+    "claim": "c, hbar, G, k_B have determinant 2 over (M, L, T, Theta); 24 of 28 textbook laws are corner laws over (hbar, G, k_B) and fill all seven corners.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-362"
+    ]
+   },
+   {
+    "claim": "With c = 1, hbar = L M, G = L/M, k_B = M/Theta are roots of D3; with time as the fourth link the four constants are a basis of D4 (determinant 2, Gram determinant 4), with triality on the links and half links.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-363",
+     "CRY-NEW-365"
+    ]
+   },
+   {
+    "claim": "Of the SI's seven defining constants c, h, k_B are roots, e enters through alpha, N_A and K_cd bring a unit and no pure number; a derived electrical unit is whole when charge enters squared and half when it enters once.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-366",
+     "CRY-NEW-367"
+    ]
+   },
+   {
+    "claim": "The c axis holds the kinematical algebras: Carroll at c -> 0, Lorentz at c = 1, Galilei at c -> infinity; x -> 1/x swaps time and space.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-364"
+    ]
+   },
+   {
+    "claim": "With the bit in place of temperature the four constants keep determinant 2 and span D3 + Z; with c and hbar as counts the axes fall onto (tick, bit), G at tick^2 the one number left.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-557",
+     "CRY-NEW-561",
+     "CRY-NEW-568"
+    ]
+   },
+   {
+    "claim": "The sheets draw the cube: the views sheet as 81 corners and as the cube of theories, the rotation sheet on F4's Coxeter plane, the machine sheet at the cube's centre, the big sheet audited in the links' frame.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-370",
+     "CRY-NEW-372",
+     "CRY-NEW-373",
+     "CRY-NEW-374",
+     "CRY-NEW-376",
+     "CRY-NEW-377"
+    ]
+   }
+  ],
+  "names": [],
+  "established": [],
+  "putins": []
+ },
+ {
+  "id": "HL-100",
   "group": "What is put in",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "key": "put-ins",
@@ -12067,10 +12198,10 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-97"
+  "was": "HL-98"
  },
  {
-  "id": "HL-99",
+  "id": "HL-101",
   "group": "What is put in",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "key": "crystal-kept",
@@ -12091,10 +12222,10 @@
   "established": [],
   "putins": [],
   "core": "omit",
-  "was": "HL-98"
+  "was": "HL-99"
  },
  {
-  "id": "HL-100",
+  "id": "HL-102",
   "group": "What nobody has measured",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "title": "Light and massive particles depart from Lorentz invariance at short wavelength",
@@ -12145,7 +12276,7 @@
   "key": "predictions-firm",
   "long_title": "Light's speed depends on direction and wavelength, and a massive particle's dispersion has a quartic, chirality-odd correction",
   "short": "Departures at short wavelength",
-  "was": "HL-99",
+  "was": "HL-100",
   "was_earlier": [
    "HL-96",
    "HL-95",
@@ -12159,7 +12290,7 @@
   ]
  },
  {
-  "id": "HL-101",
+  "id": "HL-103",
   "group": "What nobody has measured",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "title": "In a field: anisotropic potential, mass-dependent fall, chromatic bending",
@@ -12268,7 +12399,7 @@
   "key": "predictions-conditional",
   "long_title": "In a gravitational field: a direction-dependent term in Newton's potential, free fall that depends on the mass angle, and no true horizon",
   "short": "Departures in a field",
-  "was": "HL-100",
+  "was": "HL-101",
   "was_earlier": [
    "HL-97",
    "HL-96",
@@ -12282,7 +12413,7 @@
   ]
  },
  {
-  "id": "HL-102",
+  "id": "HL-104",
   "group": "What nobody has measured",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "title": "Leads weakened: a yearly muon mass swing, a polarisation split",
@@ -12339,7 +12470,7 @@
   "long_title": "Leads that existing data probably disfavour: a yearly swing of the muon's mass, a polarisation split of light",
   "short": "Weakened leads",
   "core": "omit",
-  "was": "HL-101",
+  "was": "HL-102",
   "was_earlier": [
    "HL-98",
    "HL-97",
@@ -12353,7 +12484,7 @@
   ]
  },
  {
-  "id": "HL-103",
+  "id": "HL-105",
   "group": "Negative results",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "title": "Routes tried that failed or are narrowed",
@@ -12979,7 +13110,7 @@
   "key": "negative-results",
   "long_title": "Negative results that close or narrow routes",
   "short": "Negative results",
-  "was": "HL-102",
+  "was": "HL-103",
   "was_earlier": [
    "HL-99",
    "HL-98",
@@ -12994,7 +13125,7 @@
   ]
  },
  {
-  "id": "HL-104",
+  "id": "HL-106",
   "group": "Relatives in print",
   "part": "Summary: the numbers, what nobody has measured, what failed, relatives in print",
   "key": "relatives-in-print",
@@ -13112,7 +13243,7 @@
    "H-152"
   ],
   "putins": [],
-  "was": "HL-103",
+  "was": "HL-104",
   "was_earlier": [
    "HL-100",
    "HL-99"

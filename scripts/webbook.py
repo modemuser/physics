@@ -777,8 +777,8 @@ ANCHOR_ALIASES['questions'] = [
      'the-objections-that-stand--does-sin2theta_w-38-run-to-the-measured-value'),
     ('the-objections-that-dissolve-and-the-failures-we-already-state--do-colemanmandula-and-haagłopuszańskisohnius-not-forbid-mixing-internal-and-spacetime-symmetry',
      'the-objections-not-yet-decided--do-colemanmandula-and-haagłopuszańskisohnius-not-forbid-mixing-internal-and-spacetime-symmetry'),
-    ('the-objections-that-dissolve-and-the-failures-we-already-state--is-the-lepton-phase-not-numerology-and-is-it-not-already-off',
-     'the-objections-not-yet-decided--is-the-lepton-phase-not-numerology-and-is-it-not-already-off'),
+    ('the-objections-not-yet-decided--is-the-lepton-phase-not-numerology-and-is-it-not-already-off',   # 18 Dec: H-022 is part, the answer is back under the failures we state
+     'the-objections-that-dissolve-and-the-failures-we-already-state--is-the-lepton-phase-not-numerology-and-is-it-not-already-off'),
 ]
 
 

@@ -34,7 +34,12 @@ def test_every_number_of_the_chart_lives_in_config() -> None:
         s = config.setting(name)
         assert s.kind == "put in" and name in config.PRICES, name
         assert config.PRICES[name].number in ("whole", "rational"), name
-    assert config.get("chart_closures") == (0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258)
+    closures = config.get("chart_closures")
+    assert closures == config.PRICES["chart_closures"].exact          # config pin against ledger entry
+    assert closures[0] == 0 and all(a < b for a, b in zip(closures, closures[1:]))
+    assert all(nu.layers(c, c) == 0.0 for c in closures)
+    with config.override(chart_closures=(0,)):
+        assert nu.layers(26, 30) == 0.0
     with config.override(chart_bit_positions=0):
         assert nu.bit() == 0.0
     with config.override(chart_left_out=0):

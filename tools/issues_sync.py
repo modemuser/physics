@@ -12,8 +12,8 @@ people can comment on. For each record the sync
     (tools/claim_pages.py: one data function, two layouts), with the hidden marker `<!-- claim:<ID> -->` on the
     first line and `<!-- sync:<hash> -->` (the hash of the body) on the last;
   - sets title, body, labels and open or closed from the record, overwriting edits made on GitHub;
-  - writes one comment, and only one kind: when a record's issue that was open before this run closes, a line saying
-    what the record's status now is and what settled it (`settled_by`); a rewritten body gets none;
+  - writes one comment, and only one kind: before it closes a record's issue that was open before this run, a line
+    saying what the record's status now is and what settled it (`settled_by`); a rewritten body gets none;
   - never touches anyone's comments, and never touches an issue without its marker (issues opened by readers).
 It keeps `registry/issue-numbers.json` (id -> issue number), the file the papers' marks link through.
 
@@ -483,6 +483,9 @@ def main(argv=None):
             if not patch:
                 continue
             try:
+                if patch.get("state") == "closed" and not x.get("new"):
+                    gh.comment(x["number"], closing_comment(r))      # the comment first: no issue closes silently
+                    n["closing comments"] += 1
                 gh.update_issue(x["number"], patch)
             except ApiError as e:
                 if e.status == 0 or e.status >= 500:
@@ -490,14 +493,6 @@ def main(argv=None):
                 failed.append((rid, str(e)))
                 continue
             n["updated"] += 1
-            if patch.get("state") == "closed" and not x.get("new"):
-                try:                                   # after the close, so a failed write never says it twice
-                    gh.comment(x["number"], closing_comment(r))
-                    n["closing comments"] += 1
-                except ApiError as e:
-                    if e.status == 0 or e.status >= 500:
-                        raise
-                    failed.append((rid, f"closing comment: {e}"))
             if a.verbose:
                 log(f"updated #{x['number']} {rid}: {', '.join(sorted(patch))}")
     except (RateLimited, Budget) as e:

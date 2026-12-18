@@ -302,8 +302,8 @@ def main():
         notes = [x for x in new if x[0] == "POST comment"]
         check(len(new) == 2 and len(notes) == 1 and notes[0][1] == nums[op] and notes[0][2]["body"].startswith("Settled in the registry by")
               and "CRY-1510" in notes[0][2]["body"] and "test_something::test_it" in notes[0][2]["body"]
-              and new.index(notes[0]) > new.index(patches[0]),
-              "a record that closes: one comment after the close, naming what settled it")
+              and new.index(notes[0]) < new.index(patches[0]),
+              "a record that closes: one comment, then the close, naming what settled it")
         w = len(stub.writes)
         code, out = run(root, port)
         check(code == 0 and len(stub.writes) == w, "the closing comment is not repeated")

@@ -73,7 +73,7 @@ def test_what_a_body_is_inside_does_not_move_it() -> None:
     for t in [QQQ] + list(S.quark_triples(K0, "p")) + [(S.proton(K0),)]:
         m = PL.Places()
         m.add(t, tag="p")
-        m.step(120)
+        m.step(YEAR)
         tracks.append(m.places[0].path)
     assert all(tr == tracks[-1] for tr in tracks)
 
@@ -92,14 +92,19 @@ def _bonded(roots_a, roots_b) -> bool:
 def test_e8_bonds_what_nature_binds() -> None:
     """The machine's bond (run 2432): two units are bonded when their summed roots add to a root or to zero. A proton
     and an electron are bonded on the six electron slots whose sum with the proton is the ring root (1 to 6 against
-    K0) and on K0 itself, where the electron is the proton root's opposite (sum zero); two positrons, or two electrons, never (all 100 slot pairs); a proton and an antiproton always (sum zero); a
-    proton and a neutron never: the deuteron is not bonded this way."""
+    K0) and on K0 itself, where the electron is the proton root's opposite (sum zero); two positrons, or two electrons,
+    never (all 100 slot pairs); a proton and an antiproton always (sum zero). For a proton and a neutron: on the same
+    slot K0 (all 90 x 84 quark triples) and on all 70 overlapping slot pairs they never bond; on the 30 disjoint slot
+    pairs (seesaws.deuterons) their sum is the root seesaws.place(k, l), so they do bond."""
     p = [S.proton(K0)]
     assert [l for l in range(10) if _bonded(p, [S.electron(SLOTS[l])])] == [0, 1, 2, 3, 4, 5, 6]
     assert not any(_bonded([S.proton(a)], [S.proton(b)]) or _bonded([S.electron(a)], [S.electron(b)])
                    for a in SLOTS for b in SLOTS)
     assert _bonded(QQQ, [-Root(q) for q in QQQ])
-    assert not any(_bonded(tp, tn) for tp in S.quark_triples(K0, "p")[:6] for tn in S.quark_triples(K0, "n")[:6])
+    assert not any(_bonded(tp, tn) for tp in S.quark_triples(K0, "p") for tn in S.quark_triples(K0, "n"))
+    deuterons = set(S.deuterons())
+    assert len(deuterons) == 30
+    assert all(_bonded([S.proton(a)], [S.neutron(b)]) == ((a, b) in deuterons) for a in SLOTS for b in SLOTS)
 
 
 def _hydrogen_held(level: int) -> dict:
@@ -111,7 +116,7 @@ def _hydrogen_held(level: int) -> dict:
             m.add(QQQ, tag="p")
             m.add([S.electron(SLOTS[l])], at=tuple(side // 2 * v for v in st), tag="e")
             far = 0
-            for _ in range(240):
+            for _ in range(2 * YEAR):
                 m.step(1)
                 far = max(far, max(abs(x - y) for x, y in zip(*(p.c for p in m.places))))
             out[(l in (1, 2, 3, 4, 5, 6), far <= side - 1)] += 1
@@ -146,8 +151,8 @@ def test_places_run_back_exactly() -> None:
     m = PL.Places(chronons.Chronons(meeting="fuse"))
     m.add(QQQ, tag="p")
     m.add([S.electron(K_H)], at=(3, 0, 0, 0), tag="e")
-    m.step(240)
-    m.unstep(240)
+    m.step(2 * YEAR)
+    m.unstep(2 * YEAR)
     assert m.t == 0 and [p.c for p in m.places] == [[0, 0, 0, 0], [3, 0, 0, 0]]
     assert all(p.merged_into is None for p in m.places)
 

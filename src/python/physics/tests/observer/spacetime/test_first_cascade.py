@@ -31,6 +31,7 @@ def _cascade():
 def test_about_sixty_e_folds() -> None:
     """Flatness and the horizon need N >= ~ 60 e-folds (Guth 1981; Liddle and Lyth 2000 ch. 3); the package's count of
     doublings from the first distinction, as e-folds, between 50 and 70."""
+    # tolerance: [50, 70] e-folds, standard horizon/flatness range across allowed reheating histories (Liddle & Lyth 2000 ch. 3; not yet in physics.data)
     assert 50 <= _cascade().e_folds() <= 70
 
 

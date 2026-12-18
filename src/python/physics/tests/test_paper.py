@@ -34,7 +34,7 @@ ROOTS = e8.ROOTS
 
 # ---------------------------------------------------------------- Part I: what is counted
 def test_storeys_roots_and_weyl_orders_CRY_1471():
-    assert [len(e8.storey_roots(n)) for n in range(1, 9)] == [2, 4, 8, 20, 40, 72, 126, 240]
+    """Storey Weyl orders and orbit sizes (storey root counts are tested in math/e8/test_series_overview.py::test_roots_finite_to_e8_then_infinite_and_imaginary)."""
     assert [e8.weyl_order(n) for n in range(1, 9)] == [2, 4, 12, 120, 1920, 51840, 2903040, 696729600]
     assert [e8.storey_orbit_sizes()[n] for n in (5, 6, 7, 8)] == [16, 27, 56, 240]
 
@@ -168,19 +168,15 @@ def test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010():
 
 
 def test_E8_mass_ratios_CRY_563():
-    r = e8.e8_mass_ratios()
-    for a, b in zip(r, [1, 1.618, 1.989, 2.405, 2.956, 3.218, 3.891, 4.783]):
-        assert abs(a - b) < 6e-4
+    """Zamolodchikov (1989) E8 mass ratios: delegates to canonical laws/test_established.py::test_H_042_zamolodchikov_eight_E8_masses."""
+    from physics.tests.laws import test_established
+    test_established.test_H_042_zamolodchikov_eight_E8_masses()
 
 
 def test_koide_two_thirds_for_every_phase_CRY_664():
-    import sympy as sp
-    delta = sp.Symbol("delta", real=True)
-    roots = ((1, 0), (-sp.Rational(1, 2), sp.sqrt(3) / 2), (-sp.Rational(1, 2), -sp.sqrt(3) / 2))
-    ks = [1 + sp.sqrt(2) * (c * sp.cos(delta) - s * sp.sin(delta)) for c, s in roots]
-    assert sp.simplify(sum(x ** 2 for x in ks) / sum(ks) ** 2) == sp.Rational(2, 3)
-    for d in (0.0, 0.1, 2 / 9, 1.0, 2.5):
-        assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
+    """Koide Q = 2/3 for every phase: delegates to canonical laws/test_established.py::test_H_089_koide_Q_two_thirds_alone."""
+    from physics.tests.laws import test_established
+    test_established.test_H_089_koide_Q_two_thirds_alone()
 
 
 # ---------------------------------------------------------------- Part II: the map
@@ -236,6 +232,7 @@ def test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508():
 
 # ---------------------------------------------------------------- Part III: what is measured
 def test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511():
+    """Complement U + A_{n-9} across n = 10..14 (E12/E13 pins also in test_established::test_H_067, test_H_086)."""
     for n in range(10, 15):
         assert spacetime.is_U_plus_A(n)
         assert spacetime.signature(n) == (n - 9, 1)
@@ -243,6 +240,7 @@ def test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511():
 
 
 def test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512():
+    """n - 8 null links across n = 9..14 (E12/E13 pins also in test_established::test_H_067, test_H_086)."""
     for n in range(9, 15):
         L = spacetime.null_links(n)
         assert len(L) == n - 8
@@ -372,20 +370,24 @@ def test_gravity_clock_ruler_and_schwarzschild_CRY_188():
             a, w = gravity.shares(M, rho)
             assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
             assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
-        assert abs(float(gravity.static_acceleration(M, M * F(10 ** 6))) * 10 ** 12 * float(M) - 1) < 1e-5  # Newton M/rho^2, CRY-083
+        # tolerance: 2*M/rho = 2e-6 bounds O(M/rho) asymptotic remainder = 1e-6 at rho = 10^6 M (Newton M/rho^2, CRY-083)
+        assert abs(float(gravity.static_acceleration(M, M * F(10 ** 6))) * 10 ** 12 * float(M) - 1) < 2e-6
         assert gravity.circular_light_radius(M) == 3 * M and gravity.last_stable_radius(M) == 6 * M  # CRY-789, CRY-823
         # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
-        assert abs(f(M, 6 * M + F(1, 10 ** 6)) - f(M, 6 * M - F(1, 10 ** 6))) < F(1, 10 ** 9)
+        # tolerance: O(h^3/M^2) symmetric difference remainder (~2.2e-19 at h = 1e-6) around dL^2/dR|_{6M} = 0
+        assert abs(f(M, 6 * M + F(1, 10 ** 6)) - f(M, 6 * M - F(1, 10 ** 6))) < F(1, 10 ** 12)
 
 
 def test_numeric_check_light_bending_4M_over_b_CRY_086_815():
-    b = 1000.0
-    assert abs(gravity.bending_isotropic(1.0, b) * b / 4 - 1) < 0.01
+    """Light bending 4M/b: delegates to canonical laws/test_laws.py::test_CRY_086_light_bending (O(M/b) bound)."""
+    from physics.tests.laws import test_laws
+    test_laws.test_CRY_086_light_bending()
 
 
 def test_numeric_check_perihelion_6_pi_M_over_p_CRY_144():
-    p = 1e4
-    assert abs(gravity.perihelion_shift(1.0, p) / (3 * alphabet.turn() / p) - 1) < 0.01     # 6 pi/p: three turns over p
+    """Perihelion advance 6 pi M/p: delegates to canonical laws/test_laws.py::test_CRY_144_perihelion_advance."""
+    from physics.tests.laws import test_laws
+    test_laws.test_CRY_144_perihelion_advance()
 
 
 def test_dictionary_redshift_velocity_heat_walk_bell():
@@ -413,7 +415,7 @@ def test_dictionary_redshift_velocity_heat_walk_bell():
     k = 1e-3
     for vec in ((k, 0, 0), (0, k, 0), (0, 0, k)):
         assert abs(translation.walk_omega(0.0, *vec) / k - 0.5) < 1e-5
-    # Bell: CHSH reaches 2 sqrt 2 [L CRY-097]
+    # Bell: CHSH reaches 2 sqrt 2 on translation.chsh [L CRY-097; rebit pair state also in test_established::test_H_079]
     eighth = alphabet.turn() / 8                         # Tsirelson's settings in eighths of the turn
     for phi0 in (0.0, 0.3, 1.1):
         assert abs(translation.chsh(phi0, phi0 + eighth, phi0 + eighth / 2, phi0 + 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12

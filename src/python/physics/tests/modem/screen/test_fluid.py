@@ -96,6 +96,8 @@ def test_continuity_holds_in_the_far_view() -> None:
                   "rule; a chronon that crosses an edge with a part in V_4 leaves our place of spacetime, and the "
                   "drift's hidden part carries it out of the window".format(*FL.seen_share_after((1, DAY))))
 def test_target_the_count_the_screen_shows_is_kept() -> None:
+    """TARGET (LL sec. 1): the count the screen shows is kept after one tick and one day.
+    tolerance: 1e-9 allows float rounding around unit share (ratio of integer counts)."""
     shares = FL.seen_share_after((1, DAY))
     assert all(abs(s - 1) < 1e-9 for s in shares), shares
 
@@ -112,7 +114,8 @@ def _rest_flux(rule: str) -> np.ndarray:
                   "'signed' a current at rest".format(*np.linalg.eigvalsh(_rest_flux('bit')),
                                                        np.divide(*np.linalg.eigvalsh(_rest_flux('bit')))))
 def test_target_at_rest_the_flux_is_a_pressure() -> None:
-    """TARGET (Pascal; LL sec. 2): at rest Pi = p 1, p > 0."""
+    """TARGET (Pascal; LL sec. 2): at rest Pi = p 1, p > 0.
+    tolerance: 1e-2 allows finite-patch (radius 8, R=4) kernel discretization on the stress tensor ratio."""
     Pi = _rest_flux("bit")
     ev = np.linalg.eigvalsh(Pi)
     assert ev.min() > 0 and ev.max() / ev.min() - 1 < 1e-2, ev
@@ -120,10 +123,11 @@ def test_target_at_rest_the_flux_is_a_pressure() -> None:
 
 def test_the_flux_at_rest_is_the_mean_of_the_drifts() -> None:
     """Guard: the far view at rest reads the rings' drifts, Pi/rho = sum_a v(a) v(a)^T / 240, and the mean drift is
-    nought under 'bit' and 'every' (a gas at rest), not under 'signed' (a current at rest)."""
+    nought under 'bit' and 'every' (a gas at rest), not under 'signed' (a current at rest).
+    tolerance: atol=1e-8 covers far_view._merge's 9-decimal rounding."""
     for rule in H.Holons.RULES:
         v = FL.screen_part(FL.day_drift(rule)) / DAY
-        assert np.allclose(_rest_flux(rule), v.T @ v / ROOT_COUNT, atol=1e-3)
+        assert np.allclose(_rest_flux(rule), v.T @ v / ROOT_COUNT, atol=1e-8)
         assert (np.abs(v.mean(axis=0)).max() < 1e-9) == (rule != "signed")
 
 
@@ -132,7 +136,8 @@ def test_the_flux_at_rest_is_the_mean_of_the_drifts() -> None:
                   "tick), not 1/sqrt2 (nor 1/sqrt3)".format(*FL.sound_over_front("bit"), FL.front_speed("bit")))
 def test_target_sound_is_the_radiation_fluids() -> None:
     """TARGET (LL secs. 64 and 134): c_s^2 = dp/drho = c^2/d, d the dimension the fluid fills: c/sqrt3 in three
-    dimensions, c/sqrt2 on the screen's two. dp/drho from two gases at rest whose densities differ by two."""
+    dimensions, c/sqrt2 on the screen's two. dp/drho from two gases at rest whose densities differ by two.
+    tolerance: rtol=2e-2 allows finite-patch (radius 8, R=4) discretization on dp/drho."""
     p1, r1 = FL.pressure_at_rest(8, "bit", copies=1)
     p2, r2 = FL.pressure_at_rest(8, "bit", copies=2)
     cs2 = (p2 - p1) / (r2 - r1)
@@ -153,7 +158,8 @@ def test_the_pressure_is_linear_in_the_count() -> None:
                   "at worst over two: the mean of cos(k.v t) over the drifts, not one sound wave".format(*FL.sound_wave_miss()))
 def test_target_a_density_wave_travels_at_the_speed_of_sound() -> None:
     """TARGET (LL sec. 64): a small density wave delta rho ~ cos(k x) evolves as cos(c_s k t), c_s^2 = dp/drho, for
-    at least two periods (within 0.05)."""
+    at least two periods (within 0.05).
+    tolerance: 0.05 allows discrete-tick sampling and O(k^2) dispersion over two periods at wavelength 4 days."""
     lam, kept, worst = FL.sound_wave_miss()
     assert worst < 0.05, (lam, kept, worst)
 
@@ -170,7 +176,8 @@ def test_momentum_is_kept_in_the_far_view() -> None:
 @expected_failure(lambda: "Euler's closure fails in a flowing gas (the chronons with v.n > 0 counted twice): "
                   "Pi - rho u u has eigenvalues {:.6f} and {:.6f} per chronon, not one pressure".format(*FL.euler_closure("bit")))
 def test_target_eulers_closure_holds_in_a_flowing_gas() -> None:
-    """TARGET (LL sec. 2, 7): Pi = p 1 + rho u u in the far view of a flowing gas, u = j/rho."""
+    """TARGET (LL sec. 2, 7): Pi = p 1 + rho u u in the far view of a flowing gas, u = j/rho.
+    tolerance: 1e-2 allows finite-patch (radius 8, R=4) discretization on the isotropic pressure residual."""
     ev = FL.euler_closure("bit")
     assert ev[0] > 0 and ev[1] / ev[0] - 1 < 1e-2, ev
 
@@ -180,7 +187,8 @@ def test_target_eulers_closure_holds_in_a_flowing_gas() -> None:
                   "with no nu, eta/s is not defined".format(*FL.shear_nu("bit")))
 def test_target_a_shear_wave_decays_by_viscosity_above_the_kss_bound() -> None:
     """TARGET (LL sec. 15; Kovtun, Son, Starinets 2005): a transverse momentum wave decays as exp(-nu k^2 t), one nu for
-    every long wave, with eta/s >= 1/(4 pi)."""
+    every long wave, with eta/s >= 1/(4 pi).
+    tolerance: 0.1 allows O(k^2) dispersion and discrete-tick half-life rounding between k and 2k."""
     nu1, nu2 = FL.shear_nu("bit")
     assert nu1 is not None and nu2 is not None and abs(nu2 / nu1 - 1) < 0.1, (nu1, nu2)
     assert FL.eta_over_s("bit") >= 1 / (4 * alphabet.half_turn())

@@ -116,12 +116,12 @@ def test_CRY_NEW_16_screen_particles_and_entropic_1_over_r():
 
     r_e8 = information.joint_phase_entropy(ks, Z=1, constraint="e8_inner_K", eps=1.0)
     slope_e8 = _slope(rs, -np.asarray(r_e8["V_eff"], dtype=np.float64))
-    assert -1.02 < slope_e8 < -0.98
+    assert -1.02 < slope_e8 < -0.98  # tolerance: ±0.02 covers subleading O(1/r^2) corrections in log Z over r = 6..28
     assert abs(r_e8["leading_g_eff"] - 1.2) < 1e-12
 
     r_ph = information.joint_phase_entropy(ks, Z=1, constraint="phase_only_K", eps=1.0)
     slope_ph = _slope(rs, -np.asarray(r_ph["V_eff"], dtype=np.float64))
-    assert -2.02 < slope_ph < -1.98
+    assert -2.02 < slope_ph < -1.98  # tolerance: ±0.02 covers subleading O(1/r^2) corrections in log Z over r = 6..28
     assert r_ph["leading_g_eff"] == 0.0
 
     r_loc = information.joint_phase_entropy(ks, Z=1, constraint="local_fibre", eps=1.0)
@@ -164,7 +164,7 @@ def test_CRY_NEW_17_base_layer_field_and_gradient():
     # Radial 1/r scaling for both continuum and BCC harmonic base layer
     pot_cont = information.base_layer_potential(r=rs, particle="electron", eps=1.0, profile="harmonic_continuum", source_strength=M)
     slope_eps_c = _slope(rs, pot_cont["delta_eps_loc"])
-    assert -1.02 < slope_eps_c < -0.98
+    assert -1.02 < slope_eps_c < -0.98  # tolerance: ±0.02 covers O(M/r) subleading deviation in 1/N - 1 = 2u/(1 - u) over r = 6..28
     v_free_c = np.asarray(pot_cont["V_free"], dtype=np.float64)
     v_write_c = np.asarray(pot_cont["V_write"], dtype=np.float64)
     h_bits_c = np.asarray(pot_cont["H_bits"], dtype=np.float64)
@@ -175,7 +175,7 @@ def test_CRY_NEW_17_base_layer_field_and_gradient():
     ks = 1.0 / (alphabet.half_turn() * rs)              # 1/(pi r), pi the half turn
     pot_bcc = information.base_layer_potential(K_val=ks, particle="electron", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
     slope_v_b = _slope(rs, -np.asarray(pot_bcc["V_free"], dtype=np.float64))
-    assert -1.02 < slope_v_b < -0.98
+    assert -1.02 < slope_v_b < -0.98  # tolerance: ±0.02 covers O(M K) subleading deviation in BCC base-layer potential over r = 6..28
 
     pot_nu = information.base_layer_potential(K_val=ks, particle="neutrino", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
     assert abs(float(pot_nu["V_free"][0] / pot_bcc["V_free"][0]) - math.log2(20.0) / math.log2(5.0)) < 1e-12
@@ -250,18 +250,18 @@ def test_CRY_NEW_18_two_sides_stream_temperature_exact():
     slope_deps = _slope(r_arr, obs["delta_eps_loc"])
     slope_t = _slope(r_arr, -mach["T_stream"])
     slope_spread_def = _slope(r_arr, 0.25 - mach["spread"])
-    assert -1.06 < slope_one_minus_n < -0.95
-    assert -1.02 < slope_phi < -0.98
-    assert -1.02 < slope_inv_t < -0.98
-    assert -1.06 < slope_deps < -0.95
-    assert 0.98 < slope_t < 1.02
-    assert -2.02 < slope_spread_def < -1.98
+    assert -1.06 < slope_one_minus_n < -0.95  # tolerance: [-1.06, -0.95] covers O(u) remainder in 1 - N = 2u/(1 + u) over r = 8..28
+    assert -1.02 < slope_phi < -0.98  # tolerance: ±0.02 covers O(u^3) remainder in atanh(u) over r = 8..28
+    assert -1.02 < slope_inv_t < -0.98  # tolerance: ±0.02 covers O(u^3) remainder in -2 atanh(u) over r = 8..28
+    assert -1.06 < slope_deps < -0.95  # tolerance: [-1.06, -0.95] covers O(u) remainder in 1/N - 1 = 2u/(1 - u) over r = 8..28
+    assert 0.98 < slope_t < 1.02  # tolerance: ±0.02 covers O(u^3) remainder in 1/(2 atanh(u)) over r = 8..28
+    assert -2.02 < slope_spread_def < -1.98  # tolerance: ±0.02 covers O(u^4) remainder in 1/4 - alpha*omega = u^2/4 over r = 8..28
 
     # 6. Sharp 0/1 stream sampling reproduces mean omega and Bernoulli spread alpha*omega/B
     sim = information.simulate_stream_window(alpha=0.45, omega=0.55, window_ticks=30, n_windows=4000, seed=42)
-    assert abs(sim["mean_omega_hat"] - 0.55) < 0.01
-    assert abs(sim["mean_spread_unbiased"] - 0.45 * 0.55) < 0.01
-    assert abs(sim["empirical_window_var"] - (0.45 * 0.55) / 30.0) < 0.001
+    assert abs(sim["mean_omega_hat"] - 0.55) < 0.01  # tolerance: ~7 sigma Monte Carlo margin (sigma = 0.00144)
+    assert abs(sim["mean_spread_unbiased"] - 0.45 * 0.55) < 0.01  # tolerance: >7 sigma Monte Carlo sampling margin (n_windows = 4000)
+    assert abs(sim["empirical_window_var"] - (0.45 * 0.55) / 30.0) < 0.001  # tolerance: ~5.5 sigma sampling error on 4000-window variance (sigma ~ 0.00018)
 
 
 

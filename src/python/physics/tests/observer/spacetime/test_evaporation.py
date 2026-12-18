@@ -229,6 +229,13 @@ def test_page_1976_rates_with_greybody_factors_and_species() -> None:
     capture cross-section's share at high E."""
     for s in (Fraction(1, 2), 1, 2):
         assert 0 < ev.greybody_factor(s, 1, 0.1, Fraction(1)) < 1
+    assert ev.greybody_factor(1, 1, 1e-3, Fraction(1)) < 1e-4
+    assert ev.greybody_factor(1, 1, 5.0, Fraction(1)) > 0.99
+    shares = ev.page_species_power_shares(Fraction(1))
+    assert abs(shares["neutrinos"] - 0.81) < 0.03
+    assert abs(shares["photons"] - 0.17) < 0.03
+    assert abs(shares["gravitons"] - 0.02) < 0.01
+    assert abs(sum(shares.values()) - 1) < 1e-6
 
 
 # ---------------------------------------------------------------- 3. Page 1993

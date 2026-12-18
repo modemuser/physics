@@ -70,8 +70,9 @@ def test_binding_with_the_deuteron_pinned_in_each_durations() -> None:
     observer's pulls overbind (triton 10.29): the deuteron's pull falls more than the triton's."""
     from scipy.optimize import brentq
     from physics import config
-    mach = lambda A, Z: (0.75 * 30 + 0.25 * SI.ground_pull(A, Z)[0]) / 30
-    obsv = lambda A, Z: PP.pull_per_pair(A, Z, 0.25)
+    s = float(config.get("nucleon_spin_split"))
+    mach = lambda A, Z: ((1 - s) * 30 + s * SI.ground_pull(A, Z)[0]) / 30
+    obsv = lambda A, Z: PP.pull_per_pair(A, Z, s)
     out = {}
     for name, pull, d in (("machine", mach, 30), ("observer", obsv, 60), ("mixed", obsv, 30)):
         kappa = M_N / d
@@ -90,7 +91,8 @@ def test_the_observers_pulls_bind_no_better_with_the_share_we_have() -> None:
     26.297 (measured 8.482, 7.718, 28.296). The observer's durations do not improve the bindings."""
     from physics import config
     a = float(config.get("alpha_em"))
-    got = {(side, d): tuple(round(float(v), 3) for v in PP.bindings(PP.grounds(side), d, 0.25, M_N, B_D, a).values())
+    s = float(config.get("nucleon_spin_split"))
+    got = {(side, d): tuple(round(float(v), 3) for v in PP.bindings(PP.grounds(side), d, s, M_N, B_D, a).values())
            for side, d in (("machine", 30), ("observer", 60), ("observer", 15))}
     assert got == {("machine", 30): (8.173, 7.582, 26.297), ("observer", 60): (8.853, 8.402, 25.898),
                    ("observer", 15): (12.32, 11.508, 41.092)}

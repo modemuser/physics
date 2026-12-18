@@ -119,6 +119,7 @@ def scan_strong_per_day_weak_per_day() -> dict[str, Any]:
     from physics.math import alphabet
     from physics.modem.translation import unification
     from physics.tests.modem.translation.test_ring_scale import _rho_lead, _ring_over_z, _z_prime_floor
+    from physics.tests.modem.translation.test_ring_heavy import ACROSS, ALIKE
 
     floor_sq = _z_prime_floor() ** 2
     rho_m = pdg.review("rho_0")
@@ -132,7 +133,8 @@ def scan_strong_per_day_weak_per_day() -> dict[str, Any]:
                     t_ij = unification.meeting(i, j).turns
                     ratio = math.exp(alphabet.turn() * float(t_ij))
                     u2 = ratio ** 2 / _ring_over_z(1)
-                    if not (_ring_over_z(u2) > floor_sq and abs(_rho_lead(u2) - rho_m.value) < 2 * rho_m.error_positive):
+                    if not (_ring_over_z(u2) > floor_sq and all(abs(_rho_lead(u2, q) - rho_m.value) < 2 * rho_m.error_positive
+                                                             for q in (ALIKE, ACROSS))):
                         passes = False
                         break
                 rows.append({

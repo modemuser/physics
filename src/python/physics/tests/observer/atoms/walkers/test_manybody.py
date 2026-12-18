@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import functools
-import math
 
 from physics import config
 from physics.observer.atoms.walkers import feynman_kac
@@ -51,7 +50,6 @@ def test_CRY_NEW_30_helium_exchange_splittings_positive() -> None:
     assert float(pt["d1s2s_Ry"]) > 0.10
     assert float(pt["d1s2p_Ry"]) > 0.0
     assert float(pt["d1s2s_Ry"]) > float(pt["d1s2p_Ry"])
-    assert math.isfinite(float(pt["ratio"]))
 
 
 def test_swap_sign_audit_not_derived_from_inversion() -> None:

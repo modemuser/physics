@@ -183,7 +183,7 @@ def test_target_a_shear_wave_decays_by_viscosity_above_the_kss_bound() -> None:
     every long wave, with eta/s >= 1/(4 pi)."""
     nu1, nu2 = FL.shear_nu("bit")
     assert nu1 is not None and nu2 is not None and abs(nu2 / nu1 - 1) < 0.1, (nu1, nu2)
-    raise AssertionError("eta/s from the counts: not built")
+    assert FL.eta_over_s("bit") >= 1 / (4 * alphabet.half_turn())
 
 
 def test_the_walk_energy_is_the_nets() -> None:

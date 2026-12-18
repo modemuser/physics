@@ -33,7 +33,10 @@ from physics.data import nist
 from physics.tests.targets import expected_failure, run_module
 
 Z = range(1, 37)
-TOL = 0.01                                    # the targets' 1 per cent
+# tolerance: 1 per cent target band (against NIST ASD uncertainties v.s, which are 1e-8 to 1e-4 cm^-1 / eV)
+# for the package's single-configuration HF+MP2 and one-body spin-orbit model (before CI, core polarization,
+# two-body Breit-Pauli, or QED Lamb shifts).
+TOL = 0.01
 CM_HARTREE = si.convert(1, "cm^-1", "E_h")    # one cm^-1 in E_h
 
 
@@ -194,19 +197,22 @@ def test_guard_the_ions_ground_levels_reached_today_stay_reached() -> None:
 
 
 def test_guard_the_excited_levels_reached_today_stay_reached() -> None:
-    """Guard: hydrogen's 2p and lithium's 2p, the first excited doublets the package gives to 1 per cent, keep it."""
+    """Guard: hydrogen's 2p and lithium's 2p, the first excited doublets the package gives to 1 per cent, keep it.
+    tolerance: TOL = 0.01 (1 per cent) guards the single-configuration HF+MP2 model accuracy rather than NIST's v.s (~1e-4 cm^-1)."""
     rows = {(r[0], r[1]): r for r in excited_rows(_zs(sp for sp, _ in REACHED_EXCITED))}
     assert all(rows[k][-1] for k in REACHED_EXCITED), [rows[k] for k in REACHED_EXCITED]
 
 
 def test_guard_the_intervals_reached_today_stay_reached() -> None:
-    """Guard: chlorine's ground doublet interval, which the package gives to 1 per cent, keeps it."""
+    """Guard: chlorine's ground doublet interval, which the package gives to 1 per cent, keeps it.
+    tolerance: TOL = 0.01 (1 per cent) guards the one-body spin-orbit model accuracy rather than NIST's lv[1].s."""
     rows = {r[0]: r for r in interval_rows(_zs(REACHED_INTERVALS))}
     assert all(rows[sp][-1] for sp in REACHED_INTERVALS), [rows[sp] for sp in REACHED_INTERVALS]
 
 
 def test_guard_the_ionizations_reached_today_stay_reached() -> None:
-    """Guard: the seven first ionization energies the package gives to 1 per cent keep it."""
+    """Guard: the seven first ionization energies the package gives to 1 per cent keep it.
+    tolerance: TOL = 0.01 (1 per cent) guards the HF+MP2 model accuracy rather than NIST's v.s (~1e-11 to 1e-4 eV)."""
     rows = {r[0]: r for r in ionization_rows(_zs(REACHED_IONIZATION))}
     assert all(rows[sp][-1] for sp in REACHED_IONIZATION), [rows[sp] for sp in REACHED_IONIZATION if not rows[sp][-1]]
 
@@ -235,7 +241,8 @@ def test_every_ions_ground_level_he_to_kr_is_nists() -> None:
 def test_the_first_level_of_each_multiplicity_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, H I to Kr I): for each multiplicity NIST gives below the limit in LS coupling, the lowest level
     of that multiplicity outside the ground term (C I: 1D2 at 10192.657, 3P0 of 2p3s at 60333.448, 5S2 at 33735.121
-    cm^-1): the package's lowest level of that multiplicity has NIST's term and its energy to 1 per cent."""
+    cm^-1): the package's lowest level of that multiplicity has NIST's term and its energy to 1 per cent.
+    tolerance: TOL = 0.01 (1 per cent) is the single-configuration HF+MP2 target band (omits CI/QED; NIST v.s is 1e-8 to 1e-2 cm^-1)."""
     rows = excited_rows()
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]}: {r[2]} vs {r[3][:3]}")
 
@@ -245,7 +252,8 @@ def test_the_first_level_of_each_multiplicity_is_nists_to_1_per_cent() -> None:
 @expected_failure(lambda: WHY_INTERVAL + _misses(interval_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
 def test_the_ground_multiplets_first_interval_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, H I to Kr I): the first fine-structure interval of the ground term, its second level above the
-    ground level (C I 16.4167, O I 158.265, Fe I 415.933 cm^-1), to 1 per cent, for every ground term with two levels."""
+    ground level (C I 16.4167, O I 158.265, Fe I 415.933 cm^-1), to 1 per cent, for every ground term with two levels.
+    tolerance: TOL = 0.01 (1 per cent) is the one-body spin-orbit target band (omits two-body Breit-Pauli and core polarization; NIST lv[1].s is 1e-4 to 1e-2 cm^-1)."""
     rows = interval_rows()
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}")
 
@@ -254,7 +262,8 @@ def test_the_ground_multiplets_first_interval_is_nists_to_1_per_cent() -> None:
 def test_landes_interval_ratio_of_the_ground_multiplet_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, H I to Kr I): the ratio of the ground term's second interval to its first, (E_2 - E_1)/(E_1 -
     E_0) (Lande's rule gives J_2/J_1; C I measures 1.645, O I 0.432, Fe I 0.693), to 1 per cent, for every ground term
-    with three levels or more."""
+    with three levels or more.
+    tolerance: TOL = 0.01 (1 per cent) is the one-body spin-orbit target band (omits two-body Breit-Pauli and term mixing; NIST propagated errors are < 1e-4)."""
     rows = ratio_rows()
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}")
 
@@ -263,7 +272,8 @@ def test_landes_interval_ratio_of_the_ground_multiplet_is_nists_to_1_per_cent() 
 
 @expected_failure(lambda: WHY_IONIZATION + _misses(ionization_rows(), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4f}"))
 def test_the_first_ionization_energy_h_to_kr_is_nists_to_1_per_cent() -> None:
-    """Target (NIST ASD, ionization energies): the first ionization energy of every atom H to Kr, to 1 per cent."""
+    """Target (NIST ASD, ionization energies): the first ionization energy of every atom H to Kr, to 1 per cent.
+    tolerance: TOL = 0.01 (1 per cent) is the nonrelativistic HF+MP2 target band (omits multi-reference CI and QED; NIST v.s is 1e-11 to 1e-4 eV)."""
     rows = ionization_rows()
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4f}")
 

@@ -10,14 +10,20 @@ Run:  PYTHONPATH=. python -m physics.tests.observer.nuclei.test_chart_shake
 """
 from __future__ import annotations
 
+import json
 import math
+import os
+import subprocess
 import sys
+from functools import lru_cache
+from pathlib import Path
 
 from physics.math import alphabet
 from physics import config
 from physics.observer.nuclei import chart as nu
 from physics.observer.nuclei import chart_shake as CS
 from physics.observer.nuclei import few_body
+from physics.tests.targets import expected_failure
 
 CHART_PUT_INS = ("chart_push", "chart_layer", "chart_inner", "chart_inner_range", "chart_odd", "chart_left_out",
                  "chart_closures", "chart_bit_positions")
@@ -34,6 +40,76 @@ def test_every_number_of_the_chart_lives_in_config() -> None:
     with config.override(chart_left_out=0):
         assert nu.joining(3) == config.get("chart_pair") * 3          # three units, three touching pairs, none left out
     assert abs(nu.bit() - 20 * math.log(2) * config.get("deuteron_binding")) < 1e-12
+
+
+_TRACED_IMPORT = r"""
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("tools_read_graph_chart", sys.argv[1])
+rg = importlib.util.module_from_spec(spec); spec.loader.exec_module(rg)
+tracer = rg.install_tracer()
+with tracer.capture("import") as cap:
+    from physics.observer.nuclei import chart
+print("__CHART__ " + json.dumps({"reads": sorted(cap.reads),
+                                 "by": {k: sorted(v) for k, v in sorted(tracer.caller_reads.items())}}))
+"""
+
+
+@lru_cache(maxsize=1)
+def _traced_import() -> tuple[tuple[str, ...], tuple[tuple[str, tuple[str, ...]], ...]]:
+    """(the settings read while the chart is imported, (reading module, its settings) for each), by the tracer
+    (tools/read_graph.py of run 2795) in a fresh interpreter"""
+    root = Path(__file__).resolve().parents[6]
+    env = dict(os.environ, PYTHONPATH=str(root / "src" / "python"))
+    r = subprocess.run([sys.executable, "-c", _TRACED_IMPORT, str(root / "tools" / "read_graph.py")], env=env,
+                       capture_output=True, text=True, timeout=300)
+    line = next((x for x in r.stdout.splitlines() if x.startswith("__CHART__ ")), None)
+    assert line, r.stdout[-2000:] + r.stderr[-3000:]
+    t = json.loads(line.removeprefix("__CHART__ "))
+    return tuple(t["reads"]), tuple((k, tuple(v)) for k, v in t["by"].items())
+
+
+def test_importing_the_chart_the_chart_reads_no_setting() -> None:
+    """Importing a module reads no setting, the chart's part: while the chart is imported no chart_* setting (none of
+    CHART_SETTINGS) is read by anything and the chart's own module reads nothing; its numbers are read from config
+    when a function of the chart is called. Until 18 Dec: LAYER = chart_layer, read at import."""
+    reads, by = _traced_import()
+    assert not [s for s in reads if s in nu.CHART_SETTINGS or s.startswith("chart_")], reads
+    assert not [m for m, _ in by if m.startswith("physics.observer.nuclei")], by
+
+
+@expected_failure(lambda: "importing the chart still reads " + "; ".join(
+    f"{', '.join(v)} (read by {m})" for m, v in _traced_import()[1]) + ": the chart imports observer.light.exchange, "
+    "which imports modem.screen, which imports machine.tick, whose STANDARD_ORDER = config.get('reflection_order') is "
+    "read at import; the chart's own reads are none (test_importing_the_chart_the_chart_reads_no_setting)")
+def test_importing_the_chart_reads_no_setting_when_traced() -> None:
+    """Target: importing a module reads no setting (as tests/observer/test_one_dictionary.py::
+    test_importing_the_dictionary_reads_no_setting_when_traced): while the chart is imported, with everything it
+    imports, the tracer sees no read of any setting."""
+    assert not _traced_import()[0], _traced_import()[0]
+
+
+def test_the_charts_numbers_are_read_when_asked() -> None:
+    """The chart holds no setting's value as a module constant: each real number of CHART_SETTINGS (the two tuples,
+    the closures and the inner range, left out), changed in config, changes the binding the chart gives at once (no
+    reload), the four numbers of the cost its cost too, and the chart gives the old values again when it is put back."""
+    held = [n for n, v in vars(nu).items() if n.isupper() and isinstance(v, (int, float)) and not isinstance(v, bool)]
+    assert not held, held                                             # until 18 Dec: LAYER, chart_layer at import
+    def gives(Z: int, N: int) -> tuple[float, float]:
+        return nu.cost(Z, N), nu.binding(Z, N)
+    tin, iodine, iron = (50, 70), (53, 74), (26, 30)                  # an open layer; an odd seat; inner seats
+    assert nu.layers(*tin) > 0 and nu.odd(*iodine) > 0 and nu.inner(*iron) > 0
+    other = {"chart_layer": (0, tin), "chart_push": (2 * config.get("chart_push"), tin), "chart_inner": (0, iron),
+             "chart_odd": (0, iodine), "chart_count": (2 * config.get("chart_count"), tin),
+             "chart_pair": (2 * config.get("chart_pair"), tin), "chart_left_out": (0, tin),
+             "chart_bit_positions": (0, tin), "helium4_binding": (2 * config.get("helium4_binding"), tin),
+             "deuteron_binding": (2 * config.get("deuteron_binding"), tin)}
+    for name, (value, nucleus) in other.items():
+        was = gives(*nucleus)
+        with config.override(**{name: value}):
+            now = gives(*nucleus)
+        assert now[1] != was[1] and (now[0] != was[0]) == (name in ("chart_layer", "chart_push", "chart_inner",
+                                                                    "chart_odd")), (name, was, now)
+        assert gives(*nucleus) == was, name
 
 
 def test_kappa_is_a_days_share_of_the_nucleon() -> None:
@@ -96,8 +172,8 @@ if __name__ == "__main__":
     bad = 0
     for n, f in tests:
         try:
-            f()
-            print("ok   ", n, flush=True)
+            out = f()
+            print(f"xfail {n} -- {out[len('expected failure: '):]}" if isinstance(out, str) else f"ok    {n}", flush=True)
         except AssertionError as e:
             bad += 1
             print("FAIL ", n, e, flush=True)

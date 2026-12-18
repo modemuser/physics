@@ -256,7 +256,7 @@ def check_two(d: dict) -> None:
             if c in (th, mth):
                 on_ring.add(i)
             cur = w @ cur
-    assert len(on_ring) == 60
+    assert len(on_ring) == 2 * tick.tick_order()
     for mu in d["multiplets"]:
         if any(i not in on_ring for i in mu["roots"]):
             assert mu["default_root"] not in on_ring, mu["name"]
@@ -529,7 +529,7 @@ def check_ink(tmp: str) -> str:
     import time
     from check_site_nav import CHROME_BIN, _cdp_session, _eval, _wait_ready
     if not os.path.isfile(CHROME_BIN) or os.environ.get("MODEM_BROWSER") == "0":
-        return "skipped: no browser"
+        return "expected failure: no browser (Chrome missing or MODEM_BROWSER=0)"
     ink_js = ("(function(){return Array.from(document.querySelectorAll('canvas')).map(function(c){"
               "var d;try{d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;}catch(e){return [c.id,-1];}"
               "var n=0,k=0;for(var i=3;i<d.length;i+=4*13){k++;if(d[i]>0)n++;}return [c.id,n/Math.max(k,1),c.width,c.height];});})()")
@@ -555,6 +555,7 @@ def main() -> int:
     tmp = tempfile.mkdtemp(prefix="modem_page_")
     page, d = _build(tmp)
     fails = 0
+    skipped = 0
     for name, fn in (("machine", lambda: check_machine(d)), ("modem", lambda: check_modem(d)),
                      ("projection", lambda: check_projection(d)), ("spacetime", lambda: check_spacetime(d)),
                      ("page", lambda: check_page(page)),
@@ -571,13 +572,21 @@ def main() -> int:
                      ("screen panel", lambda: check_screen_panel(d, page)),
                      ("demodulation panel", lambda: check_demodulation_panel(d)),
                      ("screen moved", check_screen_moved),
-                     ("ink", lambda: print("  ", check_ink(tmp)))):
+                     ("ink", lambda: check_ink(tmp))):
         try:
-            fn()
-            print(f"PASS {name}")
+            res = fn()
+            if isinstance(res, str) and res.startswith(("expected failure:", "skip:")):
+                skipped += 1
+                print(f"XFAIL {name}: {res}")
+            else:
+                if isinstance(res, str) and res:
+                    print("  ", res)
+                print(f"PASS {name}")
         except Exception as e:  # noqa: BLE001
             fails += 1
             print(f"FAIL {name}: {type(e).__name__}: {e}")
+    if skipped:
+        print(f"test_modem_page: {skipped} browser checks xfail/skipped.")
     return 1 if fails else 0
 
 

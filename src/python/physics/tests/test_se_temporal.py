@@ -78,18 +78,29 @@ def test_import_relation_classification_and_unlinked_clusters() -> None:
 
 
 def test_temporal_coupling_data_pinned() -> None:
-    """sims/run2795/temporal_coupling.json holds git temporal pairs, unlinked clusters, and registry co-citation."""
+    """Live `temporal_coupling.analyze()` and `sims/run2795/temporal_coupling.json` satisfy Tornhill thresholds and cluster invariants."""
+    tc = _load_tool()
+    live = tc.analyze()
     assert TEMPORAL_JSON.is_file(), f"missing {TEMPORAL_JSON}"
     data = json.loads(TEMPORAL_JSON.read_text(encoding="utf-8"))
-    for key in ("git_package", "git_repo_cross_layer", "registry_cocitation", "unlinked_clusters", "sensitivity"):
-        assert key in data, f"missing key {key}"
-    pkg = data["git_package"]
-    assert pkg["n_commits_kept"] > 100
-    assert pkg["n_pairs"] > 0
-    for p in pkg["pairs"]:
-        assert p["shared"] >= 3
-        assert p["coupling"] >= 0.4 - 1e-9
-        assert p["relation"] in ("direct_import", "transitive_import", "test_mirror", "unlinked")
+
+    for label, payload in (("live", live), ("pinned", data)):
+        for key in ("git_package", "git_repo_cross_layer", "registry_cocitation", "unlinked_clusters", "sensitivity"):
+            assert key in payload, (label, key)
+        pkg = payload["git_package"]
+        assert pkg["n_commits_kept"] > 100, label
+        assert pkg["n_pairs"] == len(pkg["pairs"]) > 0, label
+        for p in pkg["pairs"]:
+            assert p["shared"] >= tc.DEFAULT_MIN_SHARED, (label, p)
+            assert p["coupling"] >= tc.DEFAULT_MIN_COUPLING - 1e-9, (label, p)
+            assert p["lift"] >= tc.DEFAULT_MIN_LIFT - 1e-9, (label, p)
+            assert p["p_value"] <= tc.DEFAULT_MAX_P + 1e-9, (label, p)
+            assert p["relation"] in ("direct_import", "transitive_import", "test_mirror", "unlinked"), (label, p)
+        assert payload["unlinked_clusters"] == tc._unlinked_clusters(pkg["pairs"], min_coupling=0.5), label
+        reg = payload["registry_cocitation"]
+        assert reg["n_records_with_multi_mods"] > 0 and reg["n_pairs"] == len(reg["pairs"]) > 0, label
+
+    assert live["git_package"]["n_commits_kept"] >= data["git_package"]["n_commits_kept"]
 
 
 def main() -> int:

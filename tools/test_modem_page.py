@@ -262,25 +262,7 @@ def check_two(d: dict) -> None:
             assert mu["default_root"] not in on_ring, mu["name"]
 
 
-def check_words(page: str) -> None:
-    import check_forbidden as CF
-    sys.path.insert(0, os.path.join(ROOT, "src", "python", "physics", "tests"))
-    import test_layout_names as LN
-    text = CF.ALLOW_PHRASES_RE.sub(" ", page)
-    assert not CF.FORB_CI_RE.search(text) and not CF.FORB_CS_RE.search(text), \
-        (CF.FORB_CI_RE.search(text) or CF.FORB_CS_RE.search(text)).group(0)
-    assert LN._retired_hits(page) == 0
-    for w in (r"\btower\b", r"\bslabs?\b", r"\brope\b", r"\bspine\b", r"\bgates?\b", r"\bhinge\b", r"\bmembrane\b",
-              r"\bwall\b", r"\brender", r"one link a tick"):
-        assert not re.search(w, page, re.I), w
-    assert not re.search(r"\b(?:BOD|WAL|QUA|BOT|STA|COS|MAT|SPI|REB|NUC|ATM|GRV)-\d+", page)
-    ids = set()
-    for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8"):
-        m = re.search(r'"id"\s*:\s*"(CRY-\d+)"', line)
-        if m:
-            ids.add(m.group(1))
-    linked = re.findall(r"href='\.\./claims/(CRY-\d+)\.html'", page)
-    assert linked and all(c in ids for c in linked), [c for c in linked if c not in ids]
+# check_words is superseded by tools/test_visuals.py::test_the_site_guards_pass_and_claim_links_resolve and test_no_retired_word
 
 
 def check_modem(d: dict) -> None:
@@ -443,15 +425,7 @@ def check_stack_panel(d: dict, page: str) -> None:
     cox = np.array(S["cox"], dtype=float)
     assert cox.shape == (240, 2)
     radii = sorted({round(float(np.hypot(*p)), 6) for p in cox})
-    assert len(radii) == 8, radii                               # eight rings of thirty
-    c = lattice.coxeter_element()
-    idx = {tuple(r): i for i, r in enumerate(ROOTS)}
-    ang = 2 * math.pi / 30
-    for i, rt in enumerate(ROOTS):
-        j = idx[tuple(int(x) for x in c @ np.array(rt, dtype=np.int64))]
-        x, y = cox[i]
-        turned = [(x * math.cos(s * ang) - y * math.sin(s * ang), x * math.sin(s * ang) + y * math.cos(s * ang)) for s in (1, -1)]
-        assert min(math.dist(tp, cox[j]) for tp in turned) < 1e-9, i
+    assert len(radii) == 8, radii                               # eight rings of thirty (signed cox_turn rotation is checked in test_visuals.py::test_the_coxeter_plane_is_honest)
     for i, rt in enumerate(ROOTS):
         r = d["machine"]["roots"][i]
         assert r["levels"] == [LV.level_after(tuple(rt), T) for T in range(counts.YEAR + 1)], i
@@ -525,7 +499,9 @@ def check_screen_moved() -> None:
 
 
 def check_ink(tmp: str) -> str:
-    """Every canvas of the page carries ink under prefers-reduced-motion (needs Chrome; skipped without it)."""
+    """Every named canvas of visuals/index.html carries ink at 1280 and 390 under prefers-reduced-motion (complements
+    tools/test_site_meta.py::test_every_canvas_shows_its_drawing_for_a_reader_who_asks_for_less_motion, which checks all
+    CANVAS_PAGES on built site/ at 1280)."""
     import time
     from check_site_nav import CHROME_BIN, _cdp_session, _eval, _wait_ready
     if not os.path.isfile(CHROME_BIN) or os.environ.get("MODEM_BROWSER") == "0":
@@ -559,7 +535,7 @@ def main() -> int:
     for name, fn in (("machine", lambda: check_machine(d)), ("modem", lambda: check_modem(d)),
                      ("projection", lambda: check_projection(d)), ("spacetime", lambda: check_spacetime(d)),
                      ("page", lambda: check_page(page)),
-                     ("console", lambda: check_console(d)), ("words", lambda: check_words(page)),
+                     ("console", lambda: check_console(d)),
                      ("rings", lambda: check_rings(d, page)),
                      ("beta", lambda: check_beta(d, page)),
                      ("first bit", lambda: check_first_bit(d, page)),

@@ -62,17 +62,8 @@ def test_math_is_the_most_stable_side() -> None:
     )
 
 
-def test_observer_and_universe_are_among_the_least_stable_sides() -> None:
-    """Target: observer and universe sit at the unstable end above modem."""
-    cm = _load_tool()
-    live = cm.compute_live(include_reads=False)
-    imp = live["sides"]["physics_imports"]
-    assert imp["observer"]["I"] > imp["modem"]["I"]
-    assert imp["universe"]["I"] == 1.0
-
-
 def test_side_instability_does_not_cross_its_neighbour() -> None:
-    """Target: along math -> machine -> modem -> space-time -> observer -> universe, I never drops at a step."""
+    """Target: along math -> machine -> modem -> space-time -> observer -> universe, I never drops at a step, and universe has I == 1.0."""
     cm = _load_tool()
     live = cm.compute_live(include_reads=False)
     imp = live["sides"]["physics_imports"]
@@ -80,6 +71,7 @@ def test_side_instability_does_not_cross_its_neighbour() -> None:
     vals = [(s, imp[s]["I"]) for s in ladder]
     for (s1, i1), (s2, i2) in zip(vals, vals[1:]):
         assert i1 < i2, f"stability crossing: {s1} ({i1:.4f}) >= {s2} ({i2:.4f})"
+    assert imp["universe"]["I"] == 1.0
 
 
 def test_coupling_data_matches_live() -> None:

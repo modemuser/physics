@@ -144,7 +144,9 @@ def test_target_the_core_temperature_is_the_montreal_models() -> None:
 
 
 def _mestel_today() -> str:
-    return (f"the package's envelope at Sirius B gives d ln L / d ln T_c = {WD.luminosity_slope(1.018, 25369.0, 'H'):.3f} "
+    m = _measured("Sirius B")
+    slope = WD.luminosity_slope(m["M"][0], m["Teff"], m["atmosphere"])
+    return (f"the package's envelope at Sirius B gives d ln L / d ln T_c = {slope:.3f} "
             f"(Thomson scattering beside Kramers' opacity, and the partly degenerate gas at Mestel's boundary)")
 
 
@@ -153,7 +155,8 @@ def test_target_mestels_law() -> None:
     """Target (Mestel 1952, MNRAS 112, 583; Shapiro and Teukolsky 1983, section 4.1): through a radiative envelope of
     Kramers' opacity onto an isothermal degenerate core, L = C M T_c^(7/2). The package's envelope at Sirius B's mass
     gives d ln L / d ln T_c = 7/2 within two per cent."""
-    s = WD.luminosity_slope(1.018, 25369.0, "H")
+    m = _measured("Sirius B")
+    s = WD.luminosity_slope(m["M"][0], m["Teff"], m["atmosphere"])
     assert abs(s / 3.5 - 1) < 0.02, s
 
 
@@ -216,7 +219,8 @@ def test_the_envelope_is_the_radiative_zero_polytrope() -> None:
     """Deep in a radiative envelope of ideal gas and Kramers' opacity, d ln T / d ln P -> 2/(n + 1) with n = 3.25 (the
     radiative-zero solution, T^(17/2) proportional to P^2): the package's envelope of Sirius B within two per cent
     where the gas is still ideal."""
-    assert abs(WD.envelope_index(1.018, 25369.0, "H") - 4 / 17) < 0.02 * 4 / 17
+    m = _measured("Sirius B")
+    assert abs(WD.envelope_index(m["M"][0], m["Teff"], m["atmosphere"]) - 4 / 17) < 0.02 * 4 / 17
 
 
 def test_the_hot_star_is_the_cold_star_when_cold() -> None:

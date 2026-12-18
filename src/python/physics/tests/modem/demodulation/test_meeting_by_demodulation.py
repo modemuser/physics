@@ -43,7 +43,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics import config
-from physics.data import pdg, published
+from physics.data import published
 from physics.math import e8
 from physics.math import kind as particles
 from physics.machine import chronon
@@ -200,8 +200,6 @@ def test_target_never_one_light_alone() -> None:
 def test_target_the_two_lights_are_511_kev_each_and_back_to_back() -> None:
     """Target (PDG S003, m_e c^2 = 0.51099895 MeV; Dirac 1930): the two lights demodulated from e- e+ at rest each carry
     m_e c^2 in the forced energy <v, v> (ratio 1 to one electron root) and move opposite on the four links, each null."""
-    m_e_kev = pdg.mass("S003").value * 1000
-    assert 510.9 < m_e_kev < 511.1
     e = _electron()
     for t in range(DAY):
         two = [m for m in _ee_outcomes(t)[2] if D.all_lights(m, t)]
@@ -220,12 +218,13 @@ def test_target_the_two_lights_are_511_kev_each_and_back_to_back() -> None:
 def test_target_para_positronium_goes_almost_only_to_two_photons() -> None:
     """Target (QED; Wheeler 1946): para-positronium decays to two photons with a branching of one to within about 1e-6
     (the four-photon branch). Read: the weight of the two-light outcome among para's demodulated outcomes, count
-    weights, energy kept."""
+    weights, energy kept.
+    tolerance: 2e-6 matches QED's ~1.4e-6 four-photon branch."""
     with config.override(meeting_by_demodulation='energy kept'):
         amp = D.positronium(_electron(), +1)
     tot = sum(abs(x) ** 2 for x in amp.values())
     two = sum(abs(x) ** 2 for m, x in amp.items() if len(m) == 2 and D.all_lights(m, 0))
-    assert two / tot > 0.99
+    assert abs(two / tot - 1) < 2e-6
 
 
 # ================================================================================================ T3 positronium
@@ -268,14 +267,17 @@ def test_target_ortho_positronium_goes_to_three_photons() -> None:
 def test_target_the_positronium_lifetime_ratio() -> None:
     """Target: tau(o-Ps)/tau(p-Ps) = lambda_p/lambda_o = 7990.9 / 7.0404 = 1135.0 (Al-Ramadhan and Gidley, PRL 72, 1632
     (1994); Vallery, Zitzewitz and Gidley, PRL 90, 203402 (2003); physics.data.published). Read: the ratio of the
-    summed squared amplitudes of para's and ortho's demodulated outcomes, within one per cent."""
-    want = published.value("positronium_para_decay_rate") / published.value("positronium_ortho_decay_rate")
-    assert abs(want - 1135.0) < 1
+    summed squared amplitudes of para's and ortho's demodulated outcomes, within one error.
+    tolerance: 1 sigma propagated from physics.data.published rate uncertainties."""
+    rp_row = published.row("positronium_para_decay_rate")
+    ro_row = published.row("positronium_ortho_decay_rate")
+    want = rp_row.value / ro_row.value
+    rel_err = math.hypot(rp_row.err_plus / rp_row.value, ro_row.err_plus / ro_row.value)
     with config.override(meeting_by_demodulation='any count'):
         rp = sum(abs(x) ** 2 for x in D.positronium(_electron(), +1).values())
         ro = sum(abs(x) ** 2 for x in D.positronium(_electron(), -1).values())
     assert ro > 0
-    assert abs(rp / ro / want - 1) < 0.01
+    assert abs(rp / ro / want - 1) <= rel_err
 
 
 @expected_failure("closed, nothing is rewritten: para-positronium ticks on as the pair and makes no light")

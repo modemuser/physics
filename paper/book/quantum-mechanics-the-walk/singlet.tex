@@ -64,13 +64,13 @@ the means taken in $D$. Each term is fixed by the symmetry of the pair. Since $D
 \[
 P(x, y\,|\,a, b) = \frac{1 - xy\,a\cdot b}{4}, \qquad P(x\,|\,a) = \tfrac12, \qquad E(a, b) = \sum_{x,y} xy\,P(x, y\,|\,a, b) = -\,a\cdot b ,
 \]
-for every pair of directions \mk{C CRY-NEW-429} (test \texttt{test\_the\_singlets\_correlation\_is\_minus\_a\_dot\_b}). The share of an outcome at one end is a half whatever is read at the other: no signalling, as the section on Bell states in general.
+for every pair of directions \mk{C CRY-NEW-429} (test \texttt{test\_\allowbreak{}the\_\allowbreak{}singlets\_\allowbreak{}correlation\_\allowbreak{}is\_\allowbreak{}minus\_\allowbreak{}a\_\allowbreak{}dot\_\allowbreak{}b}). The share of an outcome at one end is a half whatever is read at the other: no signalling, as the section on Bell states in general.
 
 The same law holds chronon by chronon, as an exact polynomial identity. For any two chronons read as they are,
 \[
 \big|\langle q_A\otimes q_B,\ D\rangle\big|^2 = \tfrac14\Big(|q_A|^2|q_B|^2 - h(q_A)\cdot h(q_B)\Big),
 \]
-the overlap taken in the complex form; for unit chronons with $h(q_A) = x\,a$ and $h(q_B) = y\,b$ it is $(1 - xy\,a\cdot b)/4$ \mk{C CRY-NEW-429} (test \texttt{test\_the\_meeting\_share\_is\_the\_hopf\_squares\_dot\_product}). What is read at the meeting is the dot product of the two Hopf squares. That both outcomes are read where the two chronons meet, while the far ends only turn what passes, is the third thing put in, adopted \mk{P QUA-089}.
+the overlap taken in the complex form; for unit chronons with $h(q_A) = x\,a$ and $h(q_B) = y\,b$ it is $(1 - xy\,a\cdot b)/4$ \mk{C CRY-NEW-429} (test \texttt{test\_\allowbreak{}the\_\allowbreak{}meeting\_\allowbreak{}share\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}hopf\_\allowbreak{}squares\_\allowbreak{}dot\_\allowbreak{}product}). What is read at the meeting is the dot product of the two Hopf squares. That both outcomes are read where the two chronons meet, while the far ends only turn what passes, is the third thing put in, adopted \mk{P QUA-089}.
 
 \paragraph{CHSH and Tsirelson's bound}
 With $a = e_x$, $a' = e_z$ and $b, b' = -(e_x \pm e_z)/\sqrt2$,
@@ -88,7 +88,7 @@ so a polarisation angle $a$ is a spin direction at $2a$: the Hopf square doubles
 \[
 \cos 2(a - b) = \cos 2a\cos 2b + \sin 2a\sin 2b = -\,n'\cdot n(b),
 \]
-the law $-\,a\cdot b$ read at the doubled angles \mk{C CRY-NEW-429} (test \texttt{test\_the\_rebits\_cos\_2\_a\_minus\_b\_is\_the\_singlet\_at\_twice\_the\_angle}). Tsirelson's settings $(0, \tfrac\pi4, \tfrac\pi8, -\tfrac\pi8)$ give $2\sqrt2$ there too \mk{L CRY-097}.
+the law $-\,a\cdot b$ read at the doubled angles \mk{C CRY-NEW-429} (test \texttt{test\_\allowbreak{}the\_\allowbreak{}rebits\_\allowbreak{}cos\_\allowbreak{}2\_\allowbreak{}a\_\allowbreak{}minus\_\allowbreak{}b\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}singlet\_\allowbreak{}at\_\allowbreak{}twice\_\allowbreak{}the\_\allowbreak{}angle}). Tsirelson's settings $(0, \tfrac\pi4, \tfrac\pi8, -\tfrac\pi8)$ give $2\sqrt2$ there too \mk{L CRY-097}.
 
 \paragraph{What the one $i$ does}
 Without the one $i$ the pair is the real difference channel $(1\otimes e_y - e_y\otimes 1)/\sqrt2$, and
@@ -121,7 +121,7 @@ to $10^{-12}$, each of Bob's four outcomes seen a quarter of the time, as in the
 \[
 T = 4\sqrt2 ,
 \]
-below the real bound and below $6\sqrt2$ \mk{C CRY-NEW-435} (test \texttt{test\_real\_pairs\_stay\_below\_the\_real\_bound}); this is one real strategy, and the best real score is not computed. That the real run's state is the plain product of the two pairs, and the complex run's that product kept where the two share one $i$, is checked as well (test \texttt{test\_the\_shared\_i\_is\_what\_separates\_them}). So the published target $6\sqrt2$ is reached by the package's own pair, and what reaches it is the one $i$ \mk{P CRY-857}: two chronons that each kept an $i$ of their own would be quantum theory over the reals, whose score Renou's bound caps.
+below the real bound and below $6\sqrt2$ \mk{C CRY-NEW-435} (test \texttt{test\_\allowbreak{}real\_\allowbreak{}pairs\_\allowbreak{}stay\_\allowbreak{}below\_\allowbreak{}the\_\allowbreak{}real\_\allowbreak{}bound}); this is one real strategy, and the best real score is not computed. That the real run's state is the plain product of the two pairs, and the complex run's that product kept where the two share one $i$, is checked as well (test \texttt{test\_\allowbreak{}the\_\allowbreak{}shared\_\allowbreak{}i\_\allowbreak{}is\_\allowbreak{}what\_\allowbreak{}separates\_\allowbreak{}them}). So the published target $6\sqrt2$ is reached by the package's own pair, and what reaches it is the one $i$ \mk{P CRY-857}: two chronons that each kept an $i$ of their own would be quantum theory over the reals, whose score Renou's bound caps.
 
 An earlier pass at this test, on the walk's light band and with the functional rebuilt from memory, gave $6\sqrt2$ on the cube axes and real values $4 + 2\sqrt2$ and $4\sqrt3$ (the section on Bell \mk{C CRY-854, CRY-866}); the run above uses the paper's own functional on the package's objects, and for the real side its numbers replace those.
 

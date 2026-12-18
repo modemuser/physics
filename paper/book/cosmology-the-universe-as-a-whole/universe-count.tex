@@ -5,7 +5,7 @@
 % universe_combinations, both ansätze since 16 Dec (python -m physics.config --ledger). Records: C CRY-NEW-348, CRY-NEW-349;
 % P CRY-NEW-346, CRY-NEW-352; C CRY-NEW-414 for de Sitter's entropy.
 
-The first cosmological data in the package are Planck~2018's parameters~\cite{planck2020}. This section counts the universe with them: the mass inside the Hubble sphere of a flat universe, in proton masses, set against Dirac's large number~\cite{dirac1937}, the square of the inverse gravitational coupling between two protons. The count comes out as Dirac's number times a round number. The package puts that round number in, and the Hubble constant it then gives is a target not reached by $1.6$ standard errors.
+The first cosmological data in the package are Planck~2018's parameters~\cite{planck2020}. This section counts the universe with them: the mass inside the Hubble sphere of a flat universe, in proton masses, set against Dirac's large number~\cite{dirac1937}, the square of the inverse gravitational coupling between two protons. The count comes out as Dirac's number times a round number. The package puts that round number in as an ansatz, and with the bare gravitational coupling the Hubble constant it gives lies $1.6$ standard errors below Planck's, while with gravity's coupling as the proton reads it it lands within $0.01$ standard errors, though not as an independent second hit.
 
 \paragraph{The data}
 The package reads twelve parameters of Planck~2018, Paper~VI, Table~2, for the combination of the temperature and polarisation spectra with lensing and baryon acoustic oscillations, from its data module; the matter fraction is the sum of the baryons' and the cold dark matter's to the table's rounding, and $H_0$ is converted to inverse seconds with the exact astronomical unit \mk{C CRY-NEW-348}. The constants $G$, $\hbar$, $c$ and the proton's mass $m_p$ come from CODATA~2022~\cite{mohr2025}.
@@ -39,6 +39,15 @@ with CODATA's $\alpha_G$, and $1901.20$ over the machine's $2^{254}$, the modem'
 1920 = 8\times240 = 16\times\beth = 2^4\cdot 5! = |W(D_5)| ,
 \]
 a match of counts within the precision of $H_0$, about $0.6$ per cent \mk{C CRY-NEW-349}. Several counts of the machine give it, and which one it is, is open; we keep it as a lead, not as a coincidence.
+
+\paragraph{Where 1920 comes from}
+Several structures of the package carry the count $1920$, and we test whether any of them forces it \mk{C CRY-NEW-553}:
+\begin{itemize}
+\item $|W(E_5)| = |W(D_5)| = 2^4\cdot 5! = 16|W(E_4)| = 4^2\beth = 1920$; the $16$ is the orbit of the weight $\omega_5$, $(\pm\tfrac12)^5$ with an even number of minus signs, which maps one-to-one onto the corners $(\pm1)^4$ of the units' hypercube, so $1920 = 16\,\beth$ is corners times a year;
+\item $E_{12}$'s light roots $\pm(n_j + e)$ (with $n_j$ the four null links and $e$ the $240$ roots of $E_8$) number $2\cdot 4\cdot 240 = 1920$, every one of squared length $2$, and at $E_n$ there are $480(n - 8)$ such roots;
+\item the mixed clock group $\langle w^{15}, H^6\rangle$ has order $1920$ and is the reflection group of the $D_5$ formed by its $40$-root orbit (with orbits $(40, 8\times 16, 6\times 10, 12\times 1)$ on the $240$, identical to the parabolic $W(E_5)$, fixing an $A_3$).
+\end{itemize}
+Neither $W(E_5)$ nor $\langle w^{15}, H^6\rangle$ has one orbit on the $1920$ light roots: both turn $E_8$'s part only, with orbits of length at most $40$, so no group action ties the Weyl order to the light roots. $E_8$'s own Coxeter element cuts the light roots into $64 = 2\times 4\times 8$ free rings of a day ($1920 = 4^3\daleth$, not one $4$ per space direction), while the tick is not free on the $240$ and $s_1\cdots s_9$ does not keep the light roots as a set. So nothing forces $1920$ from the structure, and the target that the universe's count is a count of the structure stays an expected failure (test \texttt{test\_target\_the\_universe\_count\_is\_a\_count\_of\_the\_structure}) \mk{C CRY-NEW-553}.
 
 \paragraph{What is assumed}
 The package carries the match as one ansatz, \texttt{universe\_combinations}, counted once in our ledger (appendix~\ref{app:ledger}): its value is built from $E_8$ as $|W(E_5)|$, the sixteen corners of the units' hypercube times a year, but the count was chosen with Planck's $H_0$ in view, and nothing yet forces it. The universe is $1920$ combinations of Dirac's machine count,

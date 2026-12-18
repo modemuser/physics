@@ -15,7 +15,7 @@ The walk on the four links, summed over its steps, is the net's Green function. 
 \[
 G = \pi K, \qquad r\,G(r) \to 1 \quad (r \to \infty),
 \]
-across all 16,000 places of a box of 40, the walk's sum and the kernel agreeing to rounding (test \texttt{test\_CRY\_NEW\_26\_walk\_green\_function\_matches\_kernel}) \mk{C CRY-NEW-26}. The normalisation is exact: the diffusive walk's summed spread $1/\lambda(q)$, with $\lambda = 1 - c_xc_yc_z$ the symbol of the net's Laplacian, equals $2K(q)$ identically, and on the massless unitary walk the branch $\pm\Omega(q)$ gives $|(1 - e^{i\Omega(q)})^{-1}|^2 = 1/2\lambda(q) = K(q)$ to rounding; the four poles in the Brillouin zone give $K(r) \to 1/\pi r$ (test \texttt{test\_free\_walk\_kernel\_matches\_atom\_table}) \mk{C CRY-NEW-34}. The charges come from the roots, $q_e = -1$ and $q_p = +1$, so $q_eq_p = -1$ (test \texttt{test\_light\_charges\_electron\_and\_nucleon}) \mk{C CRY-NEW-34}. So Coulomb's $1/r$~\cite{coulomb1785} is the shape of the walk's own kernel; in the package's ledger the law is found, not borrowed. Its strength is put in, the coupling $g = \pi/(Ma_B)$ with the Bohr radius $a_B$ in links and the mass $M = \tan m$ of the mass angle $m$ (the settings \texttt{a\_B}, \texttt{fk\_alpha}, \texttt{g}, \texttt{mass\_angle}). Gauss's law on the net and the relativity that Coulomb's law carries there are in section~\ref{interactions}.
+across all 16,000 places of a box of 40, the walk's sum and the kernel agreeing to rounding (test \texttt{test\_CRY\_NEW\_26\_walk\_green\_function\_matches\_kernel}) \mk{C CRY-NEW-26}. The normalisation is exact: the diffusive walk's summed spread $1/\lambda(q)$, with $\lambda = 1 - c_xc_yc_z$ the symbol of the net's Laplacian, equals $2K(q)$ identically, and on the massless unitary walk the branch $\pm\Omega(q)$ gives $|(1 - e^{i\Omega(q)})^{-1}|^2 = 1/2\lambda(q) = K(q)$ to rounding; the four poles in the Brillouin zone give $K(r) \to 1/\pi r$ (test \texttt{test\_free\_walk\_kernel\_matches\_atom\_table}) \mk{C CRY-NEW-34}. The charges come from the roots, $q_e = -1$ and $q_p = +1$, so $q_eq_p = -1$ (test \texttt{test\_light\_charges\_electron\_and\_nucleon}) \mk{C CRY-NEW-34}. So Coulomb's $1/r$~\cite{coulomb1785} is the shape of the walk's own kernel; in the package's ledger the law is found, not borrowed. Its strength is put in, the coupling $g = \pi/(Ma_B)$ with the Bohr radius $a_B$ in links and the mass $M = \tan m$ of the mass angle $m$ (the settings \texttt{a\_B}, \texttt{fk\_alpha}, \texttt{g}, \texttt{mass\_angle}): on \texttt{on\_the\_net.net\_atom}, \texttt{net\_potential='electric'} at \texttt{mass\_angle} $= m$ equals \texttt{net\_potential='kernel'} identically when $a_B = \pi/(\tan m \cdot \text{electric\_coupling})$ ($a_B = 4$ at $m = \mathrm{turn}/8$, $4\sqrt3$ at $\mathrm{turn}/12$, $4/\sqrt3$ at $\mathrm{turn}/6$) \mk{C CRY-NEW-580}. Gauss's law on the net and the relativity that Coulomb's law carries there are in section~\ref{interactions}.
 
 \paragraph{The set-up}
 The light body has the walk's own dispersion $\cos\Omega = \cos m\,c_xc_yc_z$, $c_xc_yc_z$ the symbol of the average over the eight hops, with $m = \pi/4$, on the places of the body-centred net in a periodic box of up to 448 a side \mk{L CRY-726; D CRY-2071}. The heavy body is a fixed place. The net's Laplacian is $(\Delta_{\rm net} f)(x) = \tfrac14\sum_{8\ \text{hops}}\big(f(x+e) - f(x)\big)$, with symbol $-2\lambda$, and the binding is its Green function $K$, with $K(0) = 0.696603$ against half the steady count at a source of the chapter on gravitation, $0.696602$, and $K(0) - K(\text{nearest}) = \tfrac12$ exactly \mk{D CRY-1569; H CRY-2070}:
@@ -24,7 +24,10 @@ with $a_B$ from 3 to 32 links. The levels are found sector by sector under the n
 
 \paragraph{Schr\"odinger's equation with a potential}
 The kinetic phase per tick is a function of the net's Laplacian alone. With $p^2 = -\Delta_{\rm net}$,
-\[E_{\rm kin} = \arccos\big(\cos m\,(1 - \lambda)\big) - m = \lambda\cot m - \tfrac12\cot^3 m\,\lambda^2 + \dots = \frac{p^2}{2M} - \frac{p^4}{8M^3} + \Big(\frac{1}{16M^5} + \frac{1}{48M^3}\Big)p^6 + \dots, \qquad M = \tan m :\]
+\begin{gather*}
+E_{\rm kin} = \arccos\big(\cos m\,(1 - \lambda)\big) - m = \lambda\cot m - \tfrac12\cot^3 m\,\lambda^2 + \dots \\
+= \frac{p^2}{2M} - \frac{p^4}{8M^3} + \Big(\frac{1}{16M^5} + \frac{1}{48M^3}\Big)p^6 + \dots, \qquad M = \tan m :
+\end{gather*}
 Lorentz's shell (with $c = 1$) to fourth order, left at $p^6$ by $p^6/48M^3$. Globally $0 \le E_{\rm kin} \le \lambda\cot m$ and $|E_{\rm kin} - \lambda\cot m| \le \tfrac12\cot^3 m\,\lambda^2$ on $[0, 2]$. With a real potential applied as a phase per tick, $\varphi(t+1) = e^{-iV}e^{-iE_{\rm kin}}\varphi(t)$, the envelope obeys
 \[i\big(\varphi(t+1) - \varphi(t)\big) = -\frac{\Delta_{\rm net}\varphi}{2M} + V\varphi + R\]
 with the remainder bounded in the state's own differences, $D = \Delta_{\rm net}$:
@@ -63,7 +66,7 @@ The s states that reach the centre are the slow ones: the ground state was too d
 
 \paragraph{The atom takes light in and gives it back}
 The atom of Bohr radius 4, in a box of 64, is driven by a classical uniform field of one mode through the walk's own minimal coupling. The field is put in; it is not the pair of Weyl walks of section~\ref{light}.
-\begin{center}\begin{tabular}{ll}\hline
+\begin{center}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}\hline
 drive & what happens \\ \hline
 at the 1s to 2p difference & the occupation of 2p reaches 0.951 at tick 2075 and returns to 0.003 \\
 the same, weak & it reaches 0.9932 at tick 7825 \\

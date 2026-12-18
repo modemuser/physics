@@ -1,25 +1,44 @@
 """Run every experiment of the core: the paper's numbers (test_paper), the established results (test_established) and the named laws
-(test_laws).  One line per test with a mark and its id, then the counts.
+(test_laws).  One `start` line before each test, one line per test with a mark and its id, then the counts.
 
-    .venv/bin/python -m physics.tests.run_all            # about 15 seconds
+    .venv/bin/python -m physics.tests.run_all              # level 1: the laws, the guards and the pins
+    .venv/bin/python -m physics.tests.run_all --level 2    # also the level-2 modules (every measured table whole, the sweeps)
     CORE_SLOW=1 .venv/bin/python -m physics.tests.run_all  # also the tests a module lists in its SLOW
+    .venv/bin/python -m physics.tests.run_all --from 197 --first 60   # a slice of MODULES: 60 modules from index 197
+    .venv/bin/python -m physics.tests.run_all --limit 900  # another default time limit a test, in seconds
 
 Marks: ok, FAIL (the package and the registry disagree, or a port is wrong: nothing is adjusted to make a test pass), skip
 (a test that returned 'skip', or a slow test without CORE_SLOW=1). UNTICKED: a test of an established result passes while
 the registry still marks it hollow; the run fails until the box is ticked. CI runs this (the job 'experiments').
+
+The run says by itself where it stalls, and stops (18 Dec: a full run sat silent at one core for eight hours, its log
+1,500 lines behind in Python's buffer):
+  - every line is flushed, and `start <label> <test>` is printed before a test starts, so a log read at any moment ends
+    with the test that is running;
+  - a test has a time limit: its module's own `TIME_LIMIT` (seconds, the constant tools/commit.py reads) if it states
+    one, else DEFAULT_LIMIT. Past it, every thread's Python stack is written to the log (faulthandler), then
+    `STALL <label> <test> after <s> s`, and the run and the children it started are killed (exit by SIGKILL, not 0).
+    A small watchdog process does it from outside (WATCHDOG): a thread or a Python signal handler inside never runs
+    while a C loop holds the interpreter's lock;
+  - levels as tools/levels.py and tools/commit.py read them: a module stating `LEVEL = 2` is run only with --level 2;
+    without it, the last line lists every module left out.
 """
 from __future__ import annotations
 
+import argparse
+import faulthandler
 import os
 import re
+import signal
+import subprocess
 import sys
 import time
 import traceback
 from collections import Counter
 from types import ModuleType
-from typing import Callable, cast
+from typing import Callable, Sequence, cast
 
-from . import (registry, test_ansatze, test_cache, test_numwatch, test_targets, test_hypercube_page, test_numbers, test_config,
+from . import (registry, test_ansatze, test_cache, test_numwatch, test_targets, test_run_all, test_hypercube_page, test_numbers, test_config,
                test_objects, test_paper, test_abstract, test_one_text, test_paper_sheets, test_screen_figure,
                test_sides, test_site_status, test_touched, test_introductions, test_procedure,
                test_commit_tool, test_ledger_fuzz, test_ledger_fuzz_pins, test_se_read_graph,
@@ -242,6 +261,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("se temporal", test_se_temporal),
     ("se covering array", test_se_covering_array),
     ("se rescue relations", test_se_rescue_relations),
+    ("run all", test_run_all),
 )
 
 
@@ -256,8 +276,97 @@ def _id(name: str) -> str:
     return f"{m.group(1)}-{m.group(2)}" if m else "paper"
 
 
-def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]]) -> None:
+DEFAULT_LIMIT = 600   # seconds a test: the slowest ordinary test of the full run of 17 Dec took 56 s (about two minutes under load); five times that
+LEVELS = (1, 2)       # tools/commit.py's LEVELS
+
+# The watchdog, a process of its own. It reads `start <limit> <label>\t<test>` and `end` lines from the run; when a test is
+# past its limit it has the run write its stacks (SIGUSR1, faulthandler's C handler), writes the STALL line to the same
+# output, and kills the run's other children and the run. It ends when the run closes the pipe.
+WATCHDOG = r"""
+import os, select, signal, subprocess, sys, time
+run, me, buf, cur = int(sys.argv[1]), os.getpid(), b"", None
+while True:
+    wait = None if cur is None else max(0.0, cur[0] - time.monotonic())
+    if select.select([0], [], [], wait)[0]:
+        chunk = os.read(0, 65536)
+        if not chunk:
+            sys.exit(0)
+        buf += chunk
+        *lines, buf = buf.split(b"\n")
+        for line in lines:
+            word, _, rest = line.decode().partition(" ")
+            if word == "start":
+                limit, _, name = rest.partition(" ")
+                cur = (time.monotonic() + float(limit), float(limit), name.replace("\t", " "))
+            else:
+                cur = None
+        continue
+    try:
+        os.kill(run, signal.SIGUSR1)
+        time.sleep(0.5)
+    except ProcessLookupError:
+        sys.exit(0)
+    os.write(1, f"STALL {cur[2]} after {cur[1]:g} s\n".encode())
+    kids = subprocess.run(["pgrep", "-P", str(run)], capture_output=True, text=True).stdout.split()
+    for pid in [int(k) for k in kids if int(k) != me] + [run]:
+        try:
+            os.killpg(pid, signal.SIGKILL) if pid != run and os.getpgid(pid) == pid else os.kill(pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    sys.exit(0)
+"""
+
+
+class Watch:
+    """The run's watchdog: `started(limit, label, test)` before a test, `ended()` after it. Without one (run_module called
+    from elsewhere) nothing is watched."""
+
+    def __init__(self) -> None:
+        sys.stdout.flush()
+        faulthandler.register(signal.SIGUSR1, file=sys.stdout, all_threads=True)
+        self.proc = subprocess.Popen([sys.executable, "-c", WATCHDOG, str(os.getpid())], stdin=subprocess.PIPE)
+
+    def _say(self, line: str) -> None:
+        assert self.proc.stdin is not None
+        try:
+            self.proc.stdin.write((line + "\n").encode())
+            self.proc.stdin.flush()
+        except (BrokenPipeError, ValueError):
+            pass
+
+    def started(self, limit: float, label: str, test: str) -> None:
+        self._say(f"start {limit:g} {label}\t{test}")
+
+    def ended(self) -> None:
+        self._say("end")
+
+    def close(self) -> None:
+        assert self.proc.stdin is not None
+        try:
+            self.proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        self.proc.wait(timeout=10)
+        faulthandler.unregister(signal.SIGUSR1)
+
+
+def module_level(mod: ModuleType) -> int:
+    """A module's level, as tools/commit.py's module_level reads it: its own `LEVEL = 2` at the top level, else 1."""
+    v = getattr(mod, "LEVEL", 1)
+    return int(v) if isinstance(v, int) and not isinstance(v, bool) and v in LEVELS else 1
+
+
+def time_limit(mod: ModuleType, default: float = DEFAULT_LIMIT) -> float:
+    """The time limit of each test of a module: its own `TIME_LIMIT` (seconds, tools/commit.py's constant), else the
+    default."""
+    v = getattr(mod, "TIME_LIMIT", None)
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else float(default)
+
+
+def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]], watch: Watch | None = None,
+               default_limit: float = DEFAULT_LIMIT) -> None:
     slow: set[str] = set(getattr(mod, "SLOW", []))
+    limit = time_limit(mod, default_limit)
     items: list[tuple[str, Callable[[], object]]] = [
         (n, cast(Callable[[], object], f))
         for n, f in vars(mod).items()
@@ -268,6 +377,9 @@ def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]])
         if name in slow and os.environ.get("CORE_SLOW") != "1":
             mark, msg = "skip", "slow (CORE_SLOW=1)"
         else:
+            print(f"start {label} {name}", flush=True)
+            if watch is not None:
+                watch.started(limit, label, name)
             try:
                 r = fn()
                 mark, msg = ("skip", "returned skip") if r == "skip" else ("ok", "")
@@ -275,16 +387,38 @@ def run_module(mod: ModuleType, label: str, results: list[tuple[str, str, str]])
                 mark, msg = "FAIL", f"{type(e).__name__}: {e}"
                 if os.environ.get("CORE_TRACE"):
                     traceback.print_exc()
+            finally:
+                if watch is not None:
+                    watch.ended()
         dt = time.time() - t0
         results.append((label, name, mark))
-        print(f"{mark:4s}  {_id(name):9s} {name}  ({dt:.1f}s) {msg}")
+        print(f"{mark:4s}  {_id(name):9s} {name}  ({dt:.1f}s) {msg}", flush=True)
 
 
-def main() -> int:
+def main(argv: Sequence[str] | None = None, modules: Sequence[tuple[str, ModuleType]] = MODULES) -> int:
+    ap = argparse.ArgumentParser(description="Run every experiment of the core; say where it stalls, and stop.")
+    ap.add_argument("--level", type=int, choices=LEVELS, default=1, help="run every module of level <= N (default 1)")
+    ap.add_argument("--limit", type=float, default=DEFAULT_LIMIT,
+                    help=f"seconds a test may take where its module states no TIME_LIMIT (default {DEFAULT_LIMIT})")
+    ap.add_argument("--from", dest="start", type=int, default=0, help="start at this index of MODULES (default 0)")
+    ap.add_argument("--first", type=int, default=None, help="run this many modules only")
+    a = ap.parse_args(argv)
+    modules = modules[a.start:][:a.first]
     t0 = time.time()
     results: list[tuple[str, str, str]] = []
-    for label, mod in MODULES:
-        run_module(mod, label, results)
+    left_out: list[str] = []
+    reconfigure = getattr(sys.stdout, "reconfigure", None)
+    if reconfigure is not None:
+        reconfigure(line_buffering=True)        # a test's own prints reach the log as they are made
+    watch = Watch()
+    try:
+        for label, mod in modules:
+            if module_level(mod) > a.level:
+                left_out.append(label)
+                continue
+            run_module(mod, label, results, watch, a.limit)
+    finally:
+        watch.close()
 
     dia = registry.established()
     state = {str(d["id"]): str(d["state"]) for d in dia}
@@ -314,6 +448,8 @@ def main() -> int:
         print(f"UNTICKED {i}: its test passes but registry/established.json still says hollow")
     cnt = Counter(m for _, _, m in results)
     print(f"\npassed {cnt['ok']}, failed {cnt['FAIL']}, skipped {cnt['skip']}, unticked {len(untick)}   ({time.time() - t0:.1f} s)")
+    if left_out:
+        print(f"level 2 not run ({len(left_out)}): " + ", ".join(left_out) + "   (ask with --level 2)", flush=True)
     return 1 if cnt["FAIL"] or untick else 0
 
 

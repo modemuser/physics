@@ -428,8 +428,7 @@ def run_module_with(module: str, rules: str) -> dict[str, str]:
     src = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     env['PYTHONPATH'] = os.pathsep.join(p for p in (src, env.get('PYTHONPATH', '')) if p)
     args = [sys.executable, '-m', 'physics.tests.machine.test_light_lead', '--knock', 'none', 'physics.tests.' + module]
-    proc = subprocess.run(args, env=env, capture_output=True, text=True, timeout=3600)
-    return LL.marks(proc.stdout)
+    return LL.run_child(args, env, module, rules)
 
 
 def sweep(modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[str]]]:
@@ -455,7 +454,9 @@ def sweep(modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[st
 
 def check_sweep(table: dict[str, dict[str, list[str]]]) -> None:
     """What the sweep claims: the switch changes some test's mark (the found rule is read) and leaves some module
-    unchanged."""
+    unchanged. No child was stopped at its timeout."""
+    from physics.tests.machine import test_light_lead as LL
+    assert not LL.timed_out(table), LL.timed_out(table)
     assert any(r['reached'] or r['red'] or r['stopped'] for r in table.values()), table
     assert any(not any(r.values()) for r in table.values()), table
 

@@ -285,10 +285,19 @@ listed with its reason, and an expected failure holds the target of none.
 Pairwise covering arrays ([Cohen, Dalal, Fredman and Patton 1997](https://doi.org/10.1109/32.605761)) cover every pair
 of values of every pair of factors in few runs, since most faults need at most two factors to show
 ([Kuhn, Wallace and Gallo 2004](https://doi.org/10.1109/TSE.2004.24)). Here `covering_array.py` keeps the 724 of 2415
-pairs of load-bearing settings that some test reads together and covers them in 130 rows. The first 20 rows found 94
-pairs of settings acting together that the mutation run had not seen, and 37 rescues: one change alone turns a test
-red, the other alone does not, and both together leave it green. The second change undoes the first, so the tests see
-only a combination of the two: a lead toward one setting fewer.
+pairs of load-bearing settings that some test reads together and covers them in 130 rows. All 130 rows found 257
+rescued tests in 60 pairs of settings: one change alone turns a test red, and both together leave it green. The
+second change undoes the first, so the tests see only a combination of the two: a lead toward one setting fewer.
+
+What a rescue hides is then worked out, pair by pair. A rescue counts only when both runs reached the test: a run
+that stops while a module is loading hides a red test and does not rescue it, and 20 early rescues were of that kind.
+For each remaining pair the code the rescued tests share is read, and both settings are varied over a grid on those
+tests. Where the passing cells lie on a curve, the curve is written as an equation and held by a test. Two pairs gave
+exact equations: the bare coupling of gravity depends on the weak count w of a day and the number g of halvings only
+through w 2^(-g), and the electric potential on the net is the kernel potential at a Bohr radius fixed by the mass
+angle. We also record what breaks each curve, the other tests that read one of the two settings alone, since that is
+what still fixes both. Every pair ends as one of five: an exact relation, a relation in part or a threshold, no
+combination found, an artifact of the run, or a defect in the code or its tests, which is then repaired.
 
 Temporal coupling, or logical coupling ([Gall, Hajek and Jazayeri 1998](https://doi.org/10.1109/ICSM.1998.738508)), reads the
 history for files that change together though neither uses the other. Here `temporal_coupling.py` found 41 such pairs
@@ -304,5 +313,7 @@ held_by = ["src/python/physics/tests/test_ledger_fuzz.py::test_fuzz_table_covers
            "src/python/physics/tests/test_se_coupling.py::test_side_instability_does_not_cross_its_neighbour",
            "src/python/physics/tests/test_se_dsm.py::test_no_unlisted_import_cycles_and_no_stale_cycle_entries",
            "src/python/physics/tests/test_se_covering_array.py::test_covering_array_covers_all_connected_pairs_and_skips_disconnected",
+           "src/python/physics/tests/test_se_covering_array.py::test_module_abort_does_not_fabricate_rescues",
+           "src/python/physics/tests/test_se_rescue_relations.py::test_gravity_halvings_weak_per_day_bare_alpha_g_invariant",
            "src/python/physics/tests/test_se_temporal.py::test_temporal_coupling_data_pinned"]
 discipline = "the mutation run and the covering array take hours and are repeated as the ledger grows, the read graph and the impact analysis before each repeat; coupling and the matrix are checked at each run of the suite; temporal coupling is run by hand"

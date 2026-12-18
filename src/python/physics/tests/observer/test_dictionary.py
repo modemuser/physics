@@ -174,8 +174,12 @@ def test_entry_the_first_familys_antiparticles() -> None:
 
 
 def test_entry_antiproton() -> None:
-    """PDG -2212, the antiproton"""
+    """PDG -2212, the antiproton (pdg_mc.states lists particles; antiparticles take -mcid, opposite charge and B)"""
     assert _pdg(2212).name == "p" and _has("antiproton", "pbar", "p bar")
+    anti = dictionary.HADRON["antiproton"]
+    assert anti.mcid == -2212
+    assert dictionary.charge(anti) == -_pdg(2212).charge
+    assert dictionary.baryon_number(anti) == pdg_mc.baryon_number(-2212) == -1
 
 
 def test_entry_proton_neutron_deuteron() -> None:
@@ -801,6 +805,12 @@ def test_every_reading_entry_points_at_the_package() -> None:
     """energy, momentum, angular momentum, mass, frequency, polarisation, phase, distance, own time, spin, parity, C,
     B, L, B - L, generation: each entry names a function or module of the package that reads it"""
     import importlib
+    expected = {
+        "energy", "momentum", "angular momentum", "mass", "frequency", "polarisation", "phase",
+        "distance", "own time", "spin", "parity", "charge conjugation", "baryon number",
+        "lepton number", "B - L", "generation",
+    }
+    assert expected <= set(dictionary.OBSERVABLES), sorted(expected - set(dictionary.OBSERVABLES))
     for n, (path, _) in dictionary.OBSERVABLES.items():
         parts = path.split(".")
         for i in range(len(parts), 0, -1):

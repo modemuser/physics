@@ -342,10 +342,10 @@ def ring_scale_scales() -> dict[str, Any]:
     v_gev = G.vev()
     z_gev = PM.mass("S044").value / PM.TO_MEV["GeV"]
     u_gev = u_over_v * v_gev
-    neutral_h = [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0][0]
+    neutral_hs = [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0]
     plane = condensate.carrier_space(1) + condensate.carrier_space(2)
-    (mz2_unit,) = [m for m, _ in condensate.neutral_masses({neutral_h: Fraction(1)}, plane, plane) if m]
-    ring_ms = condensate.ring_masses(condensate.ring_condensate())
+    (mz2_unit,) = {m for h in neutral_hs for m, _ in condensate.neutral_masses({h: Fraction(1)}, plane, plane) if m}   # one value for the six
+    ring_ms = condensate.ring_unit_masses()                 # the same for each of the ring's four orbits
     light_over_z = math.sqrt(float(u_over_v ** 2) * min(ring_ms) / float(mz2_unit))
     heavy_over_z = math.sqrt(float(u_over_v ** 2) * max(ring_ms) / float(mz2_unit))
 

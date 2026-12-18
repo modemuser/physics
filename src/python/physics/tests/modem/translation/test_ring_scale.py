@@ -32,8 +32,8 @@ from physics.observer import dictionary
 from physics.math.counts import DAY, YEAR
 from physics.data import pdg
 from physics.math.e8 import Root
-from physics.tests.modem.translation.test_ring_heavy import _candidates, _higgs_root, _neutral_higgs, _plane, _rho, _tick_vacuum, \
-    _whole_cartan, _z_prime_floor
+from physics.tests.modem.translation.test_ring_heavy import ACROSS, ALIKE, _candidates, _neutral_higgs, _plane, _rho, _ring_pairs, \
+    _tick_vacua, _whole_cartan, _z_prime_floor
 from physics.tests.targets import expected_failure, run_module
 
 F = Fraction
@@ -46,9 +46,8 @@ def _C():
 
 def _mz2() -> Fraction:
     """m_Z^2 of one neutral Higgs root with |v|^2 = 1, the plane's massive direction"""
-    s = _C().neutral_masses({_higgs_root(): F(1)}, _plane(), _plane())
-    (m,) = [m for m, _ in s if m]
-    return m
+    (m,) = {m for v in _neutral_higgs() for m, _ in _C().neutral_masses({v: F(1)}, _plane(), _plane()) if m}
+    return m                                               # the same for each of the six roots
 
 
 def _ring_over_z(u2: float) -> float:
@@ -56,21 +55,26 @@ def _ring_over_z(u2: float) -> float:
     return float(_C().lightest_ring_mass(u2)) / float(_mz2())
 
 
-def _one_doublet_rho(u2) -> float:
-    """rho with one Higgs root (|v|^2 = 1) and the ring's orbit at total weight u2, the whole Cartan gauge"""
-    return float(_rho(_C().with_ring({_higgs_root(): F(1)}, u2), _whole_cartan()))
+def _one_doublet_rho(u2, q: int) -> float:
+    """rho with one Higgs root (|v|^2 = 1) and an orbit of the ring at total weight u2, the whole Cartan gauge, for
+    the pairs (root, orbit) of mixing q (ALIKE = 4: both sides or both diagonals of the pentagon; ACROSS = 2): one
+    value for all twelve pairs of a kind"""
+    (r,) = {_rho(_C().with_ring({v: F(1)}, u2, o), _whole_cartan()) for v, o, qq in _ring_pairs() if qq == q}
+    return float(r)
 
 
-def _rho_lead(u2) -> float:
-    """rho = 1 + q v^2/u^2 to leading order (condensate.ring_mixing, exact q), one Higgs root and the ring's orbit"""
-    return 1 + float(_C().ring_mixing(_higgs_root())) / float(u2)
+def _rho_lead(u2, q: int) -> float:
+    """rho = 1 + q v^2/u^2 to leading order (condensate.ring_mixing, exact q), one Higgs root and an orbit of the ring"""
+    return 1 + q / float(u2)
 
 
 def _passes(u_over_v: float) -> bool:
-    """the Z' floor and rho_0 within 2 sigma, one Higgs root and the ring at u/v (rho to leading order in v^2/u^2)"""
+    """the Z' floor and rho_0 within 2 sigma, one Higgs root and the ring at u/v (rho to leading order in v^2/u^2),
+    for a root and an orbit alike (q = 4) and across (q = 2): both"""
     m = pdg.review("rho_0")
     u2 = u_over_v ** 2
-    return _ring_over_z(u2) > _z_prime_floor() ** 2 and abs(_rho_lead(u2) - m.value) < 2 * m.error_positive
+    return _ring_over_z(u2) > _z_prime_floor() ** 2 and all(abs(_rho_lead(u2, q) - m.value) < 2 * m.error_positive
+                                                            for q in (ALIKE, ACROSS))
 
 
 # ---------------------------------------------------------------- 1, 2. the scale, candidate by candidate
@@ -84,22 +88,27 @@ def test_the_frame_scale_puts_the_ring_above_the_z_prime_limits() -> None:
 
 
 def test_the_frame_scale_keeps_rho_within_the_pdg() -> None:
-    """RPP 2024 eq. 10.87a, rho_0 = 1.00031(19): one Higgs root (one doublet) and the ring at u/v = YEAR give
-    rho = 1 + 4 v^2/u^2 to leading order, within two standard deviations"""
+    """RPP 2024 eq. 10.87a, rho_0 = 1.00031(19): one Higgs root (one doublet) and an orbit of the ring at u/v = YEAR
+    give rho = 1 + q v^2/u^2 to leading order, within two standard deviations for both: rho - 1 = 1/3600 with the
+    root and the orbit alike (q = 4: 0.2 sigma below), 1/7200 across (q = 2: 0.9 sigma below)"""
     m = pdg.review("rho_0")
-    r = _one_doublet_rho(YEAR ** 2)
-    assert r > 1 and abs(r - m.value) < 2 * m.error_positive
+    for q, lead, sigmas in ((ALIKE, F(1, 3600), 0.2), (ACROSS, F(1, 7200), 0.9)):
+        r = _one_doublet_rho(YEAR ** 2, q)
+        assert F(q, YEAR ** 2) == lead and r > 1 and abs(r - m.value) < 2 * m.error_positive
+        assert round((m.value - 1 - float(lead)) / m.error_positive, 1) == sigmas
 
 
 def test_rho_to_leading_order_is_the_schur_complement() -> None:
     """the Z's mass with the ring heavy falls to |p|^2/(1 + q/u^2) (Schur complement, Sherman and Morrison 1950): the
-    eigenvalues give rho - 1 = q/u^2 to O(u^-4) at u/v = YEAR, q = 4 for the first Higgs root and the first ring orbit;
-    q is 2 or 4 by how the Higgs root's pair of places lies against the orbit"""
+    eigenvalues give rho - 1 = q/u^2 to O(u^-4) at u/v = YEAR, for each of the 24 pairs of a Higgs root and a ring
+    orbit: q = 4 alike, q = 2 across (test_ring_heavy.test_the_ring_mixing_is_four_alike_and_two_across)"""
     C = _C()
     u2 = YEAR ** 2
-    assert C.ring_mixing(_higgs_root()) == 4
-    assert abs(_one_doublet_rho(u2) - _rho_lead(u2)) < 100 / u2 ** 2
-    assert sorted({C.ring_mixing(v, o) for v in _neutral_higgs() for o in C.orbits(C.ring_roots(), 1)}) == [2, 4]
+    pairs = _ring_pairs()
+    assert len(pairs) == 24 and all(C.ring_mixing(v, o) == q for v, o, q in pairs)
+    assert sorted(q for _v, _o, q in pairs) == [ACROSS] * 12 + [ALIKE] * 12
+    for v, o, q in pairs:
+        assert abs(float(_rho(C.with_ring({v: F(1)}, u2, o), _whole_cartan())) - _rho_lead(u2, q)) < 100 / u2 ** 2
 
 
 @expected_failure(lambda: f"u/v = DAY = {DAY}: the ring's lightest boson at {math.sqrt(_ring_over_z(DAY ** 2)):.1f} "
@@ -117,7 +126,7 @@ def test_frame_over_day_puts_the_ring_above_the_floor() -> None:
 
 
 @expected_failure(lambda: f"u^2/v^2 = YEAR = {YEAR}: the ring at {math.sqrt(_ring_over_z(YEAR)):.2f} m_Z, rho - 1 = "
-                  f"{_one_doublet_rho(YEAR) - 1:.4f}")
+                  f"{_one_doublet_rho(YEAR, ALIKE) - 1:.4f} (alike), {_one_doublet_rho(YEAR, ACROSS) - 1:.4f} (across)")
 def test_the_frame_as_u_squared_puts_the_ring_above_the_floor() -> None:
     """PDG S056 and rho_0: the frame read as u^2/v^2 = 120"""
     assert _passes(math.sqrt(YEAR))
@@ -165,14 +174,14 @@ def test_the_coxeter_ratio_puts_the_ring_above_the_floor() -> None:
 
 def test_the_meetings_put_the_ring_above_the_floor_and_keep_rho() -> None:
     """PDG S056 and rho_0: the ring's lightest boson at a meeting of the hinge's couplings, M/M_Z = e^(2 pi t)
-    (t = 432/109, 488/111, 120/23, modem.translation.unification.meeting): above the floor, rho - 1 = 4 v^2/u^2 negligible"""
+    (t = 432/109, 488/111, 120/23, modem.translation.unification.meeting): above the floor, rho - 1 = q v^2/u^2 (q = 4 or 2) negligible"""
     from physics.modem.translation import unification as U
     for i, j in ((1, 2), (1, 3), (2, 3)):
         ratio = math.exp(alphabet.turn() * float(U.meeting(i, j).turns))
         u2 = ratio ** 2 / _ring_over_z(1)
         assert _ring_over_z(u2) > _z_prime_floor() ** 2
         m = pdg.review("rho_0")
-        assert abs(_rho_lead(u2) - m.value) < 2 * m.error_positive
+        assert all(abs(_rho_lead(u2, q) - m.value) < 2 * m.error_positive for q in (ALIKE, ACROSS))
 
 
 @expected_failure(lambda: "two readings pass, the frame (u/v = 120) and the meetings of the hinge's couplings "
@@ -264,11 +273,11 @@ def test_the_five_roots_are_one_doublet_at_five_places() -> None:
     from physics.math import kind as particles
     C = _C()
     assert C.fixes(6, C.gauge_roots())
-    vac = _tick_vacuum()
-    assert len({C.plane_part(r) for r in vac}) == 1
-    places = [p for r in vac for p in particles.particle(r, dictionary.reflection_order()).places]
-    assert len({tuple(sorted(particles.particle(r, dictionary.reflection_order()).places)) for r in vac}) == 5
-    assert sorted(places.count(k) for k in set(places)) == [2] * 5
+    for vac in _tick_vacua():
+        assert len({C.plane_part(r) for r in vac}) == 1
+        places = [p for r in vac for p in particles.particle(r, dictionary.reflection_order()).places]
+        assert len({tuple(sorted(particles.particle(r, dictionary.reflection_order()).places)) for r in vac}) == 5
+        assert sorted(places.count(k) for k in set(places)) == [2] * 5
 
 
 def test_the_orbit_vacuum_is_one_doublets_neutral_member() -> None:
@@ -277,11 +286,12 @@ def test_the_orbit_vacuum_is_one_doublets_neutral_member() -> None:
     C = _C()
     w = [r for r in C.gauge_roots() if C.piece_norm(r, 2) == 2]
     assert len(w) == 2
-    phi = {r: F(1) for r in _tick_vacuum()}
-    ups = [C.raised(phi, a) for a in w]
-    assert sorted(bool(u) for u in ups) == [False, True]
-    (a, up), = [(a, u) for a, u in zip(w, ups) if u]
-    assert not C.raised(up, a)
+    for vac in _tick_vacua():
+        phi = {r: F(1) for r in vac}
+        ups = [C.raised(phi, a) for a in w]
+        assert sorted(bool(u) for u in ups) == [False, True]
+        (a, up), = [(a, u) for a, u in zip(w, ups) if u]
+        assert not C.raised(up, a)
     assert {dictionary.reading(r).charge for r in up} == {dictionary.reading(next(iter(phi))).charge + dictionary.reading(a).charge}
 
 
@@ -297,14 +307,15 @@ def test_every_broken_ring_generator_is_eaten() -> None:
     as the generators the vacuum breaks (the rank of T -> [T, Phi]): every Goldstone is eaten, none left"""
     C = _C()
     roots, cartan = _ring_gauged()
-    for vac in (C.with_ring(_tick_vacuum(), YEAR ** 2), C.with_ring({_higgs_root(): F(1)}, YEAR ** 2)):
+    for higgs, o in _whole_vacua():
+        vac = C.with_ring(higgs, YEAR ** 2, o)
         assert C.massive_count(vac, roots, cartan) == C.broken_count(vac, roots, cartan)
 
 
 def test_the_ring_gauged_whole_leaves_no_extra_massless_boson() -> None:
     """PDG S056 (no extra massless neutral gauge boson): with SU(5)' gauged whole and the tick's vacuum (the Higgs orbit
     and the ring's orbit at u/v = YEAR), the massless gauge fields are the eight gluons and the photon"""
-    assert _massless_whole() == 9
+    assert _massless_whole() == {9}
 
 
 def test_the_rings_orbit_alone_leaves_four_ring_directions_unbroken() -> None:
@@ -312,27 +323,40 @@ def test_the_rings_orbit_alone_leaves_four_ring_directions_unbroken() -> None:
     centralizer in SU(5)' has dimension 4 (beside the twelve of the Standard Model, untouched): 24 - 4 = 20 broken"""
     C = _C()
     roots, cartan = _ring_gauged()
-    spec = C.mass_spectrum_of({s: F(1, 5) for s in C.ring_condensate()}, roots, cartan)
-    assert spec[F(0)] == 12 + 4
+    for o in C.ring_orbits():
+        spec = C.mass_spectrum_of({s: F(1, 5) for s in o}, roots, cartan)
+        assert spec[F(0)] == 12 + 4
 
 
 @expected_failure(lambda: "the four directions every ring vacuum the tick keeps leaves unbroken (a polynomial in one "
                   "cyclic element) take masses from the weak vacuum alone, whatever u: with the tick's vacuum at "
-                  + ", ".join(f"{x:.3f}" for x in _extra_light(_tick_vacuum())) + " m_Z^2, with one Higgs root at "
-                  + ", ".join(f"{x:.3f}" for x in _extra_light({_higgs_root(): F(1)})) + " m_Z^2")
+                  + _extra_light_said(_tick_vacua()) + " m_Z^2, with one Higgs root at "
+                  + _extra_light_said([{v: F(1)} for v in sorted(_neutral_higgs())]) + " m_Z^2")
 def test_the_ring_gauged_whole_puts_every_extra_boson_above_the_floor() -> None:
     """PDG S056: with SU(5)' gauged whole and the ring's orbit at u/v = YEAR, every massive gauge field other than the
     W and the Z is above the Z' floor, for the tick's Higgs orbit and for one Higgs root"""
-    for vac in (_tick_vacuum(), {_higgs_root(): F(1)}):
-        assert min(_extra_light(vac)) > _z_prime_floor() ** 2
+    for higgs, o in _whole_vacua():
+        assert min(_extra_light(higgs, o)) > _z_prime_floor() ** 2
 
 
-def _extra_light(higgs: dict) -> list[float]:
+def _whole_vacua() -> list[tuple[dict, tuple]]:
+    """every Higgs vacuum here (the tick's two orbits, and each of the six roots alone) with every orbit of the ring"""
+    higgs = _tick_vacua() + [{v: F(1)} for v in sorted(_neutral_higgs())]
+    return [(h, o) for h in higgs for o in _C().ring_orbits()]
+
+
+def _extra_light_said(higgs: list[dict]) -> str:
+    """the extra light fields' masses over m_Z^2 for these Higgs vacua with every orbit of the ring, each distinct list once"""
+    seen = sorted({tuple(round(x, 3) for x in _extra_light(h, o)) for h in higgs for o in _C().ring_orbits()})
+    return " or ".join(", ".join(f"{x:.3f}" for x in t) for t in seen)
+
+
+def _extra_light(higgs: dict, ring) -> list[float]:
     """the massive fields of the weak scale (below 10, the ring's own at u^2 (3 - phi)/5 and above) other than the W (1/2)
     and the Z (the heaviest of them), over m_Z^2"""
     C = _C()
     roots, cartan = _ring_gauged()
-    spec = C.mass_spectrum_of(C.with_ring(higgs, YEAR ** 2), roots, cartan)
+    spec = C.mass_spectrum_of(C.with_ring(higgs, YEAR ** 2, ring), roots, cartan)
     light = sorted(float(m) for m, k in spec.items() for _ in range(k) if m and float(m) < 10)
     light.remove(0.5)
     light.remove(0.5)
@@ -340,31 +364,33 @@ def _extra_light(higgs: dict) -> list[float]:
     return [x / z for x in light if x != z]
 
 
-def _rho_whole(higgs: dict) -> float:
-    """rho with SU(5)' gauged whole and the ring's orbit at u/v = YEAR: m_W^2/(m_Z^2 cos^2), the Z the most plane-like
+def _rho_whole(higgs: dict, ring) -> float:
+    """rho with SU(5)' gauged whole and the given orbit of the ring at u/v = YEAR: m_W^2/(m_Z^2 cos^2), the Z the most plane-like
     massive field"""
     C = _C()
     roots, cartan = _ring_gauged()
-    ev, V = np.linalg.eigh(C.mass_matrix_of(C.with_ring(higgs, YEAR ** 2), roots, cartan))
+    ev, V = np.linalg.eigh(C.mass_matrix_of(C.with_ring(higgs, YEAR ** 2, ring), roots, cartan))
     k = max((k for k in range(len(ev)) if ev[k] > 1e-9), key=lambda k: V[0, k] ** 2 + V[1, k] ** 2)
-    return float(C.charged_mass(C.with_ring(higgs, YEAR ** 2), C.gauge_roots())) / (ev[k] * float(1 - dictionary.weinberg_angle()))
+    return float(C.charged_mass(C.with_ring(higgs, YEAR ** 2, ring), C.gauge_roots())) / (ev[k] * float(1 - dictionary.weinberg_angle()))
 
 
 def test_one_doublet_keeps_rho_with_the_ring_gauged_whole() -> None:
     """RPP 2024 eq. 10.87a, rho_0 = 1.00031(19): one Higgs root and the ring's orbit at u/v = YEAR, SU(5)' gauged whole:
-    the Z mixes with nothing new, rho = 1 + 4/YEAR^2 to leading order"""
+    the Z mixes with nothing new, rho = 1 + q/YEAR^2 to leading order, q = 4 alike and q = 2 across, for all 24 pairs"""
     m = pdg.review("rho_0")
-    r = _rho_whole({_higgs_root(): F(1)})
-    assert abs(r - _rho_lead(YEAR ** 2)) < 1e-6 and abs(r - m.value) < 2 * m.error_positive
+    for v, o, q in _ring_pairs():
+        r = _rho_whole({v: F(1)}, o)
+        assert abs(r - _rho_lead(YEAR ** 2, q)) < 1e-6 and abs(r - m.value) < 2 * m.error_positive
 
 
 @expected_failure(lambda: f"with SU(5)' gauged whole the tick's Higgs orbit mixes the Z with the four light ring "
-                  f"fields: rho = {_rho_whole(_tick_vacuum()):.4f}")
+                  "fields: rho = " + ", ".join(sorted({f"{_rho_whole(h, o):.4f}" for h in _tick_vacua()
+                                                         for o in _C().ring_orbits()})))
 def test_the_tick_vacuum_keeps_rho_with_the_ring_gauged_whole() -> None:
     """RPP 2024 eq. 10.87a, rho_0 = 1.00031(19): the tick's Higgs orbit and the ring's orbit at u/v = YEAR, SU(5)' gauged
     whole, within two standard deviations"""
     m = pdg.review("rho_0")
-    assert abs(_rho_whole(_tick_vacuum()) - m.value) < 2 * m.error_positive
+    assert all(abs(_rho_whole(h, o) - m.value) < 2 * m.error_positive for h in _tick_vacua() for o in _C().ring_orbits())
 
 
 @expected_failure(lambda: "every vacuum the tick keeps on the ring (a weight on each of its four orbits) is a "
@@ -388,10 +414,11 @@ def _ring_unbroken_by_kept() -> list[int]:
     return sorted(out)
 
 
-def _massless_whole() -> int:
+def _massless_whole() -> set[int]:
     C = _C()
     roots, cartan = _ring_gauged()
-    return C.mass_spectrum_of(C.with_ring(_tick_vacuum(), YEAR ** 2), roots, cartan).get(F(0), 0)
+    return {C.mass_spectrum_of(C.with_ring(h, YEAR ** 2, o), roots, cartan).get(F(0), 0)
+            for h in _tick_vacua() for o in C.ring_orbits()}
 
 
 def main() -> int:

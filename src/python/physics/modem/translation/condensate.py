@@ -254,10 +254,25 @@ def orbit_condensate(v: Sequence[int], power: int) -> Vacuum:
     return {r: Fraction(1, len(o)) for r in o}
 
 
-def ring_condensate() -> list[e8.Root]:
-    """one orbit of the tick on the ring's roots (the first in e8.ROOTS order; the 20 are four orbits of five, each
-    spanning the ring, all giving the same masses (3 - phi)/5 and (2 + phi)/5 twice each)"""
-    return orbit(ring_roots()[0], 1)
+@tick_cache()
+def ring_orbits() -> tuple[tuple[e8.Root, ...], ...]:
+    """the four orbits of the tick on the ring's twenty roots, five roots each, each spanning the ring and all giving
+    the same masses (ring_unit_masses). None is picked here: a function that needs one takes it as an argument (18 Dec;
+    until then ring_condensate() took the first in e8.ROOTS order). Two step by one place of the ring of five (the
+    pentagon's sides, one orbit the negatives of the other), two by two places (its diagonals): ring_turn"""
+    return tuple(tuple(o) for o in orbits(ring_roots(), 1))
+
+
+def ring_turn(x: Sequence) -> Fraction:
+    """<P_5 x, (w + w^-1) P_5 x>/|P_5 x|^2, twice the cosine between x's ring part and its image under the tick: which
+    way x lies on the ring of five places the tick carries round, read without a name. A ring root joining
+    neighbouring places has -1, one joining places two apart 0; a root on a pair of places (a neutral Higgs root) has
+    1/3 when the two are neighbours (a side of the pentagon) and -4/3 when not (a diagonal). (w is an isometry, so
+    <p, w^-1 p> = <p, w p>.)"""
+    p = ring_part(x)
+    w = tick.tick_matrix()
+    wp = tuple(sum((int(w[i][j]) * p[j] for j in range(len(p))), Fraction(0)) for i in range(len(p)))
+    return 2 * form(p, wp) / form(p, p)
 
 
 def ring_sum(vacuum: Vacuum) -> Vec:
@@ -367,9 +382,8 @@ def galois_orbit(d: int) -> tuple[int, ...]:
 # bracket: [E_a, Phi] for the two roots of period 2. The broken count is the rank of T -> [T, Phi] on the compact
 # generators; the massive count the number of positive eigenvalues of M = A^dagger A (they agree: Goldstone's count).
 
-def with_ring(vacuum: Vacuum, u2, ring: Sequence[Sequence[int]] | None = None) -> Vacuum:
-    """the vacuum with the ring's orbit (ring_condensate() unless given) added at total weight u2, equal weights"""
-    ring = ring_condensate() if ring is None else ring
+def with_ring(vacuum: Vacuum, u2, ring: Sequence[Sequence[int]]) -> Vacuum:
+    """the vacuum with the given orbit of the ring (one of ring_orbits()) added at total weight u2, equal weights"""
     out = dict(vacuum)
     for s in ring:
         r = e8.Root(tuple(int(t) for t in s))
@@ -377,9 +391,17 @@ def with_ring(vacuum: Vacuum, u2, ring: Sequence[Sequence[int]] | None = None) -
     return out
 
 
+def ring_unit_masses() -> tuple[float, ...]:
+    """the masses squared of the ring's four Cartan directions with one orbit of the ring at total weight 1:
+    (3 - phi)/5 and (2 + phi)/5 twice each, the same for each of the four orbits (checked here: no orbit is picked)"""
+    (ms,) = {tuple(ring_masses(o)) for o in ring_orbits()}
+    return ms
+
+
 def lightest_ring_mass(u2) -> float:
-    """the lightest of the ring's four Cartan masses squared with the ring's orbit alone at total weight u2"""
-    return float(u2) * min(ring_masses(ring_condensate()))
+    """the lightest of the ring's four Cartan masses squared with an orbit of the ring alone at total weight u2 (the
+    same for each of the four orbits)"""
+    return float(u2) * min(ring_unit_masses())
 
 
 def orbits(roots: Sequence[Sequence[int]], power: int) -> list[list[e8.Root]]:
@@ -445,11 +467,20 @@ def massive_count(vacuum: Vacuum, roots: Sequence[Sequence[int]], cartan: Sequen
     return int(sum(1 for x in np.linalg.eigvalsh(mass_matrix_of(vacuum, roots, cartan)) if x > 1e-9))
 
 
-def ring_mixing(v: Sequence[int], ring: Sequence[Sequence[int]] | None = None) -> Fraction:
-    """q = b^T R^-1 b, exact: R_ij = sum_s <h_i, s><h_j, s>/n over the ring's orbit (n roots, unit weight), b_i = <h_i, v>,
-    h_i a basis of the ring. With v at weight 1 and the orbit at total weight u^2 the Z's mass falls by the Schur
-    complement (Sherman and Morrison) to |p|^2/(1 + q/u^2): rho = 1 + q/u^2 + O(u^-4)"""
-    ring = ring_condensate() if ring is None else ring
+def ring_mixing(v: Sequence[int], ring: Sequence[Sequence[int]]) -> Fraction:
+    """q = b^T R^-1 b, exact: R_ij = sum_s <h_i, s><h_j, s>/n over the given orbit of the ring (n roots, unit weight),
+    b_i = <h_i, v>, h_i a basis of the ring. With v at weight 1 and the orbit at total weight u^2 the Z's mass falls by
+    the Schur complement (Sherman and Morrison) to |p|^2/(1 + q/u^2): rho = 1 + q/u^2 + O(u^-4).
+
+    For a neutral Higgs root (a pair of ring places at distance d round the five) and an orbit whose roots step by k
+    places, on the two planes the tick turns by 2 pi/5 and 4 pi/5:
+
+        q(d, k) = sum_(j=1..4) (1 + cos(2 pi j d/5))/(1 - cos(2 pi j k/5)) = 4 if d = +-k (mod 5), else 2,
+
+    so q = 4 when the root and the orbit are alike (both sides of the pentagon, or both diagonals: ring_turn 1/3 with
+    -1, or -4/3 with 0) and 2 when they lie across; 4 + 2 = 5 |P_5 v|^2. Three of the six neutral Higgs roots are
+    sides and three diagonals, two of the four orbits step by one and two by two: nothing selects one, so the orbit
+    is an argument and a number that uses q is stated for both (tests/modem/translation/test_ring_heavy.py)"""
     hs = carrier_space(5)
     n = len(ring)
     R = [[sum((form(a, s) * form(b, s) for s in ring), Fraction(0)) / n for b in hs] for a in hs]

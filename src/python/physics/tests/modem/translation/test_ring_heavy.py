@@ -49,11 +49,34 @@ def _neutral_higgs() -> list[Root]:
     return [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0]
 
 
-def _higgs_root() -> Root:
-    """the one neutral Higgs root the single-root vacua are built on: the least in simple-root coordinates, a pick that
-    does not hang on the order of a list (run 2796). What is the same for every candidate, and what is not (the mixing
-    with one orbit of the ring, q = 2 or 4), is test_every_neutral_higgs_root_is_alike_for_the_vacuum"""
-    return min(_neutral_higgs())
+SIDES, DIAGONALS = F(1, 3), F(-4, 3)      # condensate.ring_turn of a neutral Higgs root: its two ring places are neighbours
+STEP_ONE, STEP_TWO = F(-1), F(0)          # (a side of the pentagon) or not (a diagonal); of a ring orbit: its roots join
+ALIKE, ACROSS = 4, 2                      # neighbouring places or not. q (condensate.ring_mixing): 4 alike, 2 across
+
+
+def _alike(v: Root, orbit) -> bool:
+    """a Higgs root on a side with an orbit of sides, or on a diagonal with an orbit of diagonals"""
+    C = _C()
+    return (C.ring_turn(v), C.ring_turn(orbit[0])) in ((SIDES, STEP_ONE), (DIAGONALS, STEP_TWO))
+
+
+def _ring_pairs() -> list[tuple[Root, tuple[Root, ...], int]]:
+    """all 6 x 4 pairs (a neutral Higgs root, an orbit of the tick on the ring's roots) with the q the rule gives: no
+    root and no orbit is picked (18 Dec; the single root min(...) of run 2796 and condensate's first orbit are gone)"""
+    return [(v, o, ALIKE if _alike(v, o) else ACROSS) for v in sorted(_neutral_higgs()) for o in _C().ring_orbits()]
+
+
+def _tick_vacua() -> list[dict]:
+    """(c): the vacua the tick's ring step keeps: a neutral Higgs root's orbit under w^6 (period 5 on the ring, the
+    identity on periods 1, 2, 3), equal weights. The six candidates lie on two orbits, the pentagon's five sides and
+    its five diagonals: two vacua, and every test here holds for both"""
+    C = _C()
+    out: dict[frozenset, dict] = {}
+    for v in sorted(_neutral_higgs()):
+        vac = C.orbit_condensate(v, 6)
+        out.setdefault(frozenset(vac), vac)
+    assert len(out) == 2 and {C.ring_turn(r) for vac in out.values() for r in vac} == {SIDES, DIAGONALS}
+    return list(out.values())
 
 
 def _plane():
@@ -62,12 +85,6 @@ def _plane():
 
 def _whole_cartan():
     return _C().gauge_cartan() + _C().carrier_space(5)
-
-
-def _tick_vacuum() -> dict:
-    """(c): the vacuum the tick's ring step keeps: a neutral Higgs root's orbit under w^6 (period 5 on the ring, the
-    identity on periods 1, 2, 3), equal weights"""
-    return _C().orbit_condensate(_higgs_root(), 6)
 
 
 def _rho(cond, cartan) -> Fraction:
@@ -89,33 +106,34 @@ def _z_prime_floor() -> float:
 def test_rho_is_one_with_the_whole_cartan() -> None:
     """Veltman 1977, RPP 2024 eq. 10.87a (rho_0 = 1.00031(19)): with all eight Cartan directions of E8 as gauge fields
     and the tick's vacuum, rho = m_W^2/(m_Z^2 cos^2 theta_W) = 1, the Z alone in the plane of W3 and B"""
-    r = _rho(_tick_vacuum(), _whole_cartan())
     m = pdg.review("rho_0")
-    assert r == 1 and abs(float(r) - m.value) < 3 * m.error_positive
+    for vac in _tick_vacua():
+        r = _rho(vac, _whole_cartan())
+        assert r == 1 and abs(float(r) - m.value) < 3 * m.error_positive
 
 
 def test_the_tick_vacuum_does_not_mix_the_z_with_the_ring() -> None:
     """the plane-ring block of the Cartan mass matrix, p (sum_i |c_i|^2 r_i)^T, vanishes for the orbit: its ring
     parts sum to zero (1 + w + w^2 + w^3 + w^4 = 0 on ker Phi_5)"""
     C = _C()
-    cond = _tick_vacuum()
-    assert len(cond) == 5
-    assert C.ring_sum(cond) == tuple(F(0) for _ in range(8))
-    assert C.mixing(cond, _plane(), C.carrier_space(5)) == [[0] * 4, [0] * 4]
+    for cond in _tick_vacua():
+        assert len(cond) == 5
+        assert C.ring_sum(cond) == tuple(F(0) for _ in range(8))
+        assert C.mixing(cond, _plane(), C.carrier_space(5)) == [[0] * 4, [0] * 4]
 
 
 # ---------------------------------------------------------------- 2. no extra neutral boson below the Z' limits
 
 @expected_failure(lambda: "the tick's vacuum leaves the ring's four directions at the weak scale: m^2/m_Z^2 = "
-                  + ", ".join(f"{x:.4f}" for x in _ring_over_z()) + f" against the PDG's floor ({_z_prime_floor():.1f})^2")
+                  + "; ".join(", ".join(f"{x:.4f}" for x in _ring_over_z(v)) for v in _tick_vacua()) + f" against the PDG's floor ({_z_prime_floor():.1f})^2")
 def test_the_tick_vacuum_puts_the_ring_above_the_z_prime_limits() -> None:
     """PDG S056: no extra neutral gauge boson below the Z' limits (3.9 to 5.15 TeV): with the whole Cartan gauge and the
     tick's vacuum, every massive neutral direction other than the Z is above (limit/m_Z)^2 m_Z^2"""
-    assert min(_ring_over_z()) > _z_prime_floor() ** 2
+    assert min(min(_ring_over_z(vac)) for vac in _tick_vacua()) > _z_prime_floor() ** 2
 
 
-def _ring_over_z() -> list[float]:
-    s = _C().neutral_masses(_tick_vacuum(), _whole_cartan(), _plane())
+def _ring_over_z(vac: dict) -> list[float]:
+    s = _C().neutral_masses(vac, _whole_cartan(), _plane())
     (mz2,) = [m for m, plane in s if m and plane]
     return sorted(float(m / mz2) for m, plane in s if m and not plane)
 
@@ -126,19 +144,19 @@ def test_the_structure_gives_the_rings_scale_above_the_z_prime_limits() -> None:
     """PDG S056: the ring's condensate u against the weak one v: u/v from the structure, with every ring mass above
     the Z' floor"""
     ratio = _C().ring_scale()
-    assert ratio ** 2 * min(_C().ring_masses(_C().ring_condensate())) > _z_prime_floor() ** 2
+    assert ratio ** 2 * min(_C().ring_unit_masses()) > _z_prime_floor() ** 2
 
 
 def test_a_heavy_ring_raises_rho_above_one_through_mixing() -> None:
     """RPP 2024 sec. 10.7: heavy Z' bosons decrease m_Z through mixing and lead to rho_0 > 1, rho_0 -> 1 as they grow
-    heavy: one Higgs root (its ring part mixes the Z) with the ring's own orbit condensate at scale u^2 = lambda"""
-    C = _C()
-    v = _higgs_root()
-    rhos = []
-    for lam in (1, 10, 100, 1000):
-        cond = {v: F(1)} | {s: F(lam) for s in C.ring_condensate()}
-        rhos.append(_rho(cond, _whole_cartan()))
-    assert all(r > 1 for r in rhos) and rhos == sorted(rhos, reverse=True) and rhos[-1] - 1 < F(1, 100)
+    heavy: one Higgs root (its ring part mixes the Z) with an orbit of the ring condensed at scale u^2 = lambda, for
+    every one of the six roots with every one of the four orbits"""
+    for v, o, _q in _ring_pairs():
+        rhos = []
+        for lam in (1, 10, 100, 1000):
+            cond = {v: F(1)} | {s: F(lam) for s in o}
+            rhos.append(_rho(cond, _whole_cartan()))
+        assert all(r > 1 for r in rhos) and rhos == sorted(rhos, reverse=True) and rhos[-1] - 1 < F(1, 100)
 
 
 # ---------------------------------------------------------------- (a) the ring's own roots
@@ -163,11 +181,12 @@ def test_a_ring_condensate_leaves_the_standard_model_whole() -> None:
     2 and 3 with the Cartan of periods 1, 2, 3, and gives all four ring directions a mass; the ring's 20 roots are four
     orbits of five, and every orbit gives the same masses (the choice is not a put-in)"""
     C = _C()
-    cond = {s: F(1) for s in C.ring_condensate()}
-    assert C.mass_spectrum_of(cond, C.gauge_roots(), C.gauge_cartan()) == {F(0): 12}
-    assert all(m > 0 for m in C.ring_masses(C.ring_condensate()))
-    orbits = {tuple(sorted(C.orbit(s, 1))) for s in C.ring_roots()}
-    assert len(orbits) == 4 and len({tuple(C.ring_masses(o)) for o in orbits}) == 1    # every orbit the same masses
+    orbits = C.ring_orbits()
+    assert len(orbits) == 4 and sorted(r for o in orbits for r in o) == sorted(C.ring_roots())
+    for o in orbits:
+        assert C.mass_spectrum_of({s: F(1) for s in o}, C.gauge_roots(), C.gauge_cartan()) == {F(0): 12}
+        assert tuple(C.ring_masses(o)) == C.ring_unit_masses()                         # every orbit the same masses
+    assert all(m > 0 for m in C.ring_unit_masses())
 
 
 # ---------------------------------------------------------------- (b) the ring as the generations'
@@ -231,15 +250,15 @@ def test_the_tick_vacuum_carries_no_lepton_number() -> None:
 
 
 def _lepton_shaped() -> int:
-    return sum(1 for r in _tick_vacuum() if dictionary.lepton_number(r) != 0)
+    return sum(1 for vac in _tick_vacua() for r in vac if dictionary.lepton_number(r) != 0)
 
 
-@expected_failure(lambda: f"the tick's vacuum is an orbit of {len(_tick_vacuum())} roots on {len(_tick_vacuum())} "
-                  "pairs of ring places, not one doublet")
+@expected_failure(lambda: f"the tick's vacuum is an orbit of {len(_tick_vacua()[0])} roots on {len(_tick_vacua()[0])} "
+                  "pairs of ring places (the pentagon's sides, or its diagonals), not one doublet")
 def test_the_tick_vacuum_is_one_doublet() -> None:
     """the PDG's one H (25): the vacuum is one doublet's neutral member"""
     assert [s.mcid for s in pdg_mc.states() if s.name == "H"] == [25]
-    assert len(_tick_vacuum()) == 1
+    assert all(len(vac) == 1 for vac in _tick_vacua())
 
 
 # ---------------------------------------------------------------- 4. the photon with the whole Cartan
@@ -248,14 +267,14 @@ def test_the_photon_stays_massless_and_couples_as_q_with_the_whole_cartan() -> N
     """Weinberg 1967: with the whole Cartan and the tick's vacuum the massless neutral directions are the photon, the
     two neutral gluons and nothing else; the photon is A = W3 + B (charges Q), the gluons massless (eight)"""
     C = _C()
-    cond = _tick_vacuum()
-    unseen = C.unseen_by(cond, _whole_cartan())
     n = dictionary.neutral()
-    assert len(unseen) == 3
-    plane_unseen = C.unseen_by(cond, _plane())
-    assert len(plane_unseen) == 1 and dictionary.parallel(plane_unseen[0], n["photon"])
-    spec = C.mass_spectrum_of(cond, C.gauge_roots(), _whole_cartan())
-    assert spec[F(0)] == 9 and spec[F(1, 2)] == 2
+    for cond in _tick_vacua():
+        unseen = C.unseen_by(cond, _whole_cartan())
+        assert len(unseen) == 3
+        plane_unseen = C.unseen_by(cond, _plane())
+        assert len(plane_unseen) == 1 and dictionary.parallel(plane_unseen[0], n["photon"])
+        spec = C.mass_spectrum_of(cond, C.gauge_roots(), _whole_cartan())
+        assert spec[F(0)] == 9 and spec[F(1, 2)] == 2
 
 
 # ---------------------------------------------------------------- 5. Q kept, C, CPT
@@ -264,15 +283,15 @@ def test_charge_is_kept_by_the_tick_vacuum_and_c_gives_the_same_masses() -> None
     """[E_v, E_a] keeps Q for every root v of the vacuum; the conjugate vacuum (every v to -v) gives the same spectrum"""
     from physics.math.e8 import bracket
     C = _C()
-    cond = _tick_vacuum()
-    for v in cond:
-        assert dictionary.reading(v).charge == 0
-        for a in e8.ROOTS:
-            if bracket.bracket_of_roots(v, a) is not None:
-                assert dictionary.reading(Root(tuple(x + y for x, y in zip(a, v)))).charge == dictionary.reading(a).charge
-    conj = {Root(tuple(-x for x in v)): c for v, c in cond.items()}
-    assert C.mass_spectrum_of(conj, C.gauge_roots(), _whole_cartan()) == \
-           C.mass_spectrum_of(cond, C.gauge_roots(), _whole_cartan())
+    for cond in _tick_vacua():
+        for v in cond:
+            assert dictionary.reading(v).charge == 0
+            for a in e8.ROOTS:
+                if bracket.bracket_of_roots(v, a) is not None:
+                    assert dictionary.reading(Root(tuple(x + y for x, y in zip(a, v)))).charge == dictionary.reading(a).charge
+        conj = {Root(tuple(-x for x in v)): c for v, c in cond.items()}
+        assert C.mass_spectrum_of(conj, C.gauge_roots(), _whole_cartan()) == \
+               C.mass_spectrum_of(cond, C.gauge_roots(), _whole_cartan())
 
 
 # ---------------------------------------------------------------- (d) the breaking chain
@@ -397,18 +416,82 @@ def test_every_neutral_higgs_root_is_alike_for_the_vacuum() -> None:
     (d = 1, 2, 3, 5), reads (Y, T3, Q) = (1/2, -1/2, 0), and gives the same rho, the same neutral masses and the
     neutral masses, with the tick's vacuum and with the one root alone. Not alike: the mixing q with ONE orbit of the
     ring (condensate.ring_mixing): each of the ring's four orbits gives q = 4 on three candidates and q = 2 on the
-    other three, so a result that uses one root with one ring orbit holds for that pair only"""
+    other three (the whole table and its rule: test_the_ring_mixing_is_four_alike_and_two_across), so a result that
+    uses one root with one ring orbit is stated for both"""
     C, cands = _C(), _neutral_higgs()
     assert len(cands) == 6                                 # one per pair of ring places that leaves out k0
     assert {tuple(C.piece_norm(v, d) for d in (1, 2, 3, 5)) for v in cands} == {(F(3, 10), F(1, 2), F(0), F(6, 5))}
     assert {(x.hypercharge, x.weak_isospin, x.charge) for x in map(dictionary.reading, cands)} == {(F(1, 2), F(-1, 2), F(0))}
-    for o in C.orbits(C.ring_roots(), 1):
+    for o in C.ring_orbits():
         assert sorted(C.ring_mixing(v, o) for v in cands) == [2, 2, 2, 4, 4, 4]
     for vac_of in (lambda v: C.orbit_condensate(v, 6), lambda v: {v: F(1)}):
         assert len({_rho(vac_of(v), _whole_cartan()) for v in cands}) == 1
         # the masses, each massive direction with its share in the plane (a massless direction's share is the basis's)
         assert len({tuple(sorted((round(float(m), 9), round(pl, 9) if m else -1.0)
                                  for m, pl in C.neutral_masses(vac_of(v), _whole_cartan(), _plane()))) for v in cands}) == 1
+
+
+# ---------------------------------------------------------------- which root with which orbit: the whole table (18 Dec)
+
+def _q_closed(d: int, k: int) -> F:
+    """q(d, k) = sum_(j=1..4) (1 + cos(2 pi j d/5))/(1 - cos(2 pi j k/5)), exact in Q(sqrt 5): d the distance round the
+    ring of five between the Higgs root's two places, k the step of the orbit's roots. cos(2 pi/5) = (phi - 1)/2,
+    cos(4 pi/5) = -phi/2; a + b sqrt 5 as a pair of fractions"""
+    cos = {0: (F(1), F(0)), 1: (F(-1, 4), F(1, 4)), 2: (F(-1, 4), F(-1, 4))}       # cos(2 pi m/5), m = 0, 1, 2
+    def c(m: int) -> tuple[F, F]:
+        m %= 5
+        return cos[min(m, 5 - m)]
+    tot = [F(0), F(0)]
+    for j in range(1, 5):
+        (a, b), (e, f) = c(j * d), c(j * k)
+        num, den = (1 + a, b), (1 - e, -f)
+        n = den[0] ** 2 - 5 * den[1] ** 2                                         # 1/(x + y sqrt 5) = (x - y sqrt 5)/n
+        tot[0] += (num[0] * den[0] - 5 * num[1] * den[1]) / n
+        tot[1] += (num[1] * den[0] - num[0] * den[1]) / n
+    assert tot[1] == 0
+    return tot[0]
+
+
+def test_the_ring_mixing_is_four_alike_and_two_across() -> None:
+    """The whole table, six neutral Higgs roots by the four orbits of the tick on the ring's roots (Sherman and Morrison
+    1950 for the Schur complement; the ring is an A4 on five places the tick carries round, Slansky 1981):
+
+        q(v, orbit) = b^T R^-1 b = 4  when the root and the orbit are alike,  2  when they lie across,
+
+    alike: the root's two ring places are neighbours (a side of the pentagon, ring_turn = 1/3) and the orbit's roots
+    join neighbours (ring_turn = -1), or both are diagonals (ring_turn = -4/3 and 0). Three roots are sides, three
+    diagonals; two orbits step by one place (one the negatives of the other), two by two. The reason, on the two
+    planes the tick turns the ring by 2 pi/5 and 4 pi/5: R of an orbit of step k has the eigenvalues
+    (2 - 2 cos(2 pi j k/5))/5 and the root at distance d the weights (2 + 2 cos(2 pi j d/5))/5, so
+
+        q(d, k) = sum_(j=1..4) (1 + cos(2 pi j d/5))/(1 - cos(2 pi j k/5)) = 4 (d = +-k mod 5), 2 (otherwise),
+
+    with q_alike + q_across = 6 = 5 |P_5 v|^2. Nothing here selects a side over a diagonal: every number downstream
+    is stated for both"""
+    C = _C()
+    cands, orbits = sorted(_neutral_higgs()), C.ring_orbits()
+    assert len(cands) == 6 and len(orbits) == 4 and all(len(o) == 5 for o in orbits)
+    assert sorted(C.ring_turn(v) for v in cands) == [DIAGONALS] * 3 + [SIDES] * 3
+    assert sorted(C.ring_turn(o[0]) for o in orbits) == [STEP_ONE] * 2 + [STEP_TWO] * 2
+    assert all({C.ring_turn(s) for s in o} == {C.ring_turn(o[0])} for o in orbits)
+    neg = lambda o: {Root(tuple(-x for x in s)) for s in o}
+    assert all(sum(neg(a) == set(b) and C.ring_turn(a[0]) == C.ring_turn(b[0]) for b in orbits) == 1 for a in orbits)
+    table = {(v, o): C.ring_mixing(v, o) for v in cands for o in orbits}
+    assert all(table[v, o] == q for v, o, q in _ring_pairs())                       # the rule, on all 24
+    assert sorted(table.values()) == [ACROSS] * 12 + [ALIKE] * 12
+    assert (_q_closed(1, 1), _q_closed(2, 2), _q_closed(1, 2), _q_closed(2, 1)) == (4, 4, 2, 2)
+    assert all(_q_closed(d, k) == _q_closed(5 - d, k) == _q_closed(d, 5 - k) for d in (1, 2) for k in (1, 2))
+    assert ALIKE + ACROSS == 5 * C.piece_norm(cands[0], 5) == 6
+
+
+def test_no_ring_function_picks_an_orbit() -> None:
+    """condensate takes the ring's orbit as an argument: ring_mixing and with_ring have no default orbit, and the
+    first orbit in e8.ROOTS order (ring_condensate, 16 Dec) is gone"""
+    import inspect
+    C = _C()
+    assert not hasattr(C, "ring_condensate")
+    for f in (C.ring_mixing, C.with_ring):
+        assert inspect.signature(f).parameters["ring"].default is inspect.Parameter.empty
 
 
 def main() -> int:

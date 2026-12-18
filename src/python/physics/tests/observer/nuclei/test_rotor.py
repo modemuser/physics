@@ -198,8 +198,11 @@ def test_the_deformation_is_in_the_package() -> None:
     """Holds (owed until run 2577). The share of the pile that rotates is the chart's open-layer impurity: E(2+) =
     E_rig(A)/X~ and R42 = 2 + (4/3)X, in observer.nuclei.deformation (tests/observer/nuclei/test_deformation.py)."""
     from physics.observer.nuclei import deformation
-    assert deformation.r42_interpolated(0) == 2
-    assert deformation.two_plus(68, 98, "c") > 0
+    for Z, N in ((68, 98), (92, 146), (82, 126)):
+        X = deformation.impurity(Z, N)
+        Xl = deformation.lifted(Z, N)
+        assert abs(deformation.two_plus(Z, N, "c") - R.rigid_two_plus(Z + N) / Xl) < 1e-12
+        assert deformation.r42(Z, N, "c") == 2 + Fraction(4, 3) * Fraction(X).limit_denominator()
 
 
 def main() -> int:

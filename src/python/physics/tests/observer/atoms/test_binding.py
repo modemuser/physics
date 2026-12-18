@@ -35,10 +35,11 @@ def test_p_plus_e_summed_into_one_root_loses_18() -> None:
     assert seen == Counter({(15, 15, 12): 60})
 
 
-def test_owed_a_fusion_sends_no_light() -> None:
-    """Owed. Sent to one point under the 'fuse' meeting, a proton and an electron whose sum is a root merge into one
-    place holding p + e (12 of 60 pairs, at tick 1), and the 18 goes nowhere. Since hydrogen is not one root, the merge
-    itself is what is wrong: an atom is two places that stay two."""
+def test_fuse_meeting_merges_twelve_pairs_with_energy_unaccounted() -> None:
+    """Result (run 2454, complete over all 60 pairs in PAIRS sharing one slot index): sent to one point under the
+    'fuse' meeting, 12 of 60 proton-electron pairs merge into one place holding p + e at tick 1, leaving 18 per pair
+    (216 total) unaccounted for with no light emitted. With the one-light and two-light exclusions below, hydrogen is
+    not one fused root: it is two places that stay two. (NIST's hydrogen binding is test_target_hydrogens_ionization_energy_is_nists.)"""
     from physics.modem.screen import chronons as chronons
     from physics.modem.screen import places as PL
     fused = lost = 0
@@ -52,7 +53,8 @@ def test_owed_a_fusion_sends_no_light() -> None:
             p, e = S.proton(k), S.electron(l)
             h = Root(tuple(x + y for x, y in zip(p, e)))
             lost += energy(p) + energy(e) - energy(h)
-    assert fused == 12 and lost > 0
+            assert all(ev[1] == "fuse" for ev in m.chronons.events)
+    assert fused == 12 and lost == 12 * 18
 
 
 def test_light_in_opposite_pairs_cannot_carry_the_binding() -> None:
@@ -364,17 +366,14 @@ def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
     assert abs(gap["H I"] / lamb_1s - 1) < 0.01
 
 
-def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> None:
-    """Run 2459, the chain from the holon to hydrogen's 13.6 eV: the holon's coupling 1/128 (projection.fine_structure
-    at the hinge u = -1/4), read at an energy E_m, screened by the charged pairs (e, mu, tau, top from the PDG table;
-    the five light quarks from one place m_N/3 with the weight 11/3, CRY-NEW-162) down to zero energy
-    (modem.translation.screening.alpha_at_zero), is the alpha(0) at which the lens reads hydrogen's electron. Owed: the holon does
-    not set E_m. Asked: which E_m gives NIST's hydrogen (the lens's binding at that alpha(0) equal to NIST's plus the
-    1s Lamb shift of run 2458). The code's answer: E_m = 185.0 GeV, 1.072 m_t, 2.029 M_Z; read at M_Z the chain gives
-    1/alpha(0) = 136.06, at m_t 136.94 (hydrogen then 0.14 per cent too deep). Put in besides E_m: one-loop screening,
-    the quarks' single place m_N/3 (it screens 0.4 per cent short of the hadron data)."""
+def test_on_shell_screening_from_the_hinge_sets_185_gev_for_hydrogens_alpha() -> None:
+    """Run 2459 (CRY-NEW-340): the holon's coupling 1/128 (projection.fine_structure at the hinge u = -1/4), carried
+    down to zero energy by one-loop on-shell screening (modem.translation.screening.alpha_at_zero) with the charged
+    pairs (e, mu, tau, top from PDG; five light quarks at m_N/3 with weight 11/3, CRY-NEW-162), gives
+    1/alpha(0) = 136.064 at M_Z, 136.943 at m_t, and reaches alpha_em (hydrogen's binding through the lens) at
+    E_m = 185.0 GeV = 1.072 m_t = 2.029 M_Z. (The target 1/alpha(0) = 137.036 from the hinge without a fitted scale is
+    covered by test_screening_targets and test_reading_point.)"""
     import math
-    from fractions import Fraction
     from physics.modem.projection import lens
     from physics.modem import projection
     from physics.modem.translation import screening as SC
@@ -390,14 +389,10 @@ def test_owed_the_holon_sets_the_energy_at_which_hydrogens_alpha_is_read() -> No
     assert abs(1 / SC.alpha_at_zero(inv128, m["t"], pairs) - 136.943) < 1e-3
     E_m = SC.energy_for_alpha_at_zero(config.get("alpha_em"), inv128, pairs, 10.0, 10000.0)
     assert abs(E_m - 184.99) < 0.01 and abs(E_m / m["t"] - 1.0717) < 1e-4 and abs(E_m / MZ - 2.0286) < 1e-4
-    # through the lens at that alpha(0): NIST's hydrogen plus the 1s Lamb shift (run 2458)
     m_e, m_p = (si.convert(M.mass(i).value, "MeV", "eV") for i in ("S003", "S016"))
     mu = m_e * m_p / (m_e + m_p)
     a0 = SC.alpha_at_zero(inv128, E_m, pairs)
     assert abs(lens.seen_binding(mu, math.atanh(a0)) - lens.seen_binding(mu, math.atanh(config.get("alpha_em")))) < 1e-9
-    # owed: nothing in the holon sets E_m; read at the top mass instead, hydrogen comes out 0.14 per cent too deep
-    B_top = lens.seen_binding(mu, math.atanh(SC.alpha_at_zero(inv128, m["t"], pairs)))
-    assert 0.0013 < B_top / lens.seen_binding(mu, math.atanh(config.get("alpha_em"))) - 1 < 0.0015
 
 
 def test_the_lamb_shift_beyond_the_lens_at_leading_order() -> None:

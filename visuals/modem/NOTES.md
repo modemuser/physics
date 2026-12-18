@@ -101,3 +101,23 @@ with no controls of their own (visuals/DROPPED.md says what came and what went):
 - 18 Dec (the owner): the Coxeter plane's digon, triangle and pentagon no longer sit in the middle at made-up radii; their
   corners are roots of the chosen root's ring (the root with c^15, c^10, c^6 of it), turning with c. One colour rule for a
   bit or signed value on the whole page: 0 neutral, positive orange, negative blue, red for +2 and -2 (bitCol).
+
+## 18 Dec: the depth of the screen (the owner: "put it on the visualization underneath the screen as ... the depth of the holographic quasi-crystal")
+
+A panel of its own right under the screen's, `mp-p-depth` (drawDepth), the sandbox page sandbox/layered-screen.html
+rebuilt in the page's form; record CRY-NEW-525. Its numbers are tools/layers_3d.py's `data(DEPTH_RADIUS)`, from
+physics.modem.screen.layers (imported, not copied): the points within R = 12 (the sandbox draws 16; 12 keeps the added
+data near 96 KB), each on the sheet of its depth k = Σ n_j mod 5, the edges (each one chronon's shadow, k → k + 1), the
+hidden plane with the four windows P, −φP, φP, −P and every point's hidden part.
+
+- The one clock: each tick the edges of one chronon's shadow are lit, and the tick passes them to the next (w f_j =
+  f_(j+1), from layers.tick_on_n). The picture itself is not spun by the tick: a fifth of a turn a tick would fight the drag.
+- Drag on the canvas turns the view about the depth's axis and tips it (pointer events: mouse and touch). This is the
+  one named exception to "no control inside a panel" (tools/test_visuals.py, DEPTH_DRAG).
+- Colours: the four occupied sheets take the four parts' colours (steady, c2, c3, c5), not the links' four, two of which
+  are the page's plus and minus; the empty sheet of depth 0 is the neutral grey; the lit edges are the text's colour.
+- Left out of the sandbox's controls (the page's panels carry none): the slider "sheets apart", the ring view of the
+  depth, the top-view button (drag straight up reaches it), the switches for edges, tiles, hidden plane and single
+  depths, the wheel and pinch zoom, and the two animations "tick" (sheets turning one after the other) and "inflate"
+  (Σ, depth k → 3k). They stay on the sandbox page.
+- It carries no letter in the chain: PANEL_KEYS stays the modem's five parts; the depth is drawn by `_fig` after (d).

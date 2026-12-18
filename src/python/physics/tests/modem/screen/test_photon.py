@@ -179,8 +179,9 @@ def test_target_the_w_has_its_measured_mass() -> None:
     """The PDG (S043M, the W's mass): the W is massive, so the raster's +-u2 (the W+ and W-) move slower than light, and
     their mass in the package's units is the PDG's."""
     m_w = pdg.mass("S043")
-    assert m_w.value > 0
     assert abs(int(E.SIGMA[E.U2POS])) < 2
+    assert m_w.error_positive is not None
+    assert abs(M.w_mass() - m_w.value) <= m_w.error_positive  # type: ignore[attr-defined]
 
 
 # ------------------------------------------------------------------------------------------------ guards (rule 21)
@@ -252,7 +253,7 @@ def test_the_energy_is_kept_and_light_speed_costs_thirty() -> None:
         assert M.vector_energy(E.R[a], M.TURNS) == M.energy(a, M.TURNS)
     for e in M.electron_roots():
         assert M.energy(e, M.TURNS) == 6
-    vs = {tuple(int(x) for x in E.R[a] + E.R[b]) for a in range(ROOT_COUNT) for b in range(0, ROOT_COUNT, 7)}
+    vs = {tuple(int(x) for x in E.R[a] + E.R[b]) for a in range(ROOT_COUNT) for b in range(ROOT_COUNT)}
     for v in vs:
         s = M.form(v, U2)
         assert M.vector_energy(np.array(v), M.TURNS) >= F(15, 2) * s * s

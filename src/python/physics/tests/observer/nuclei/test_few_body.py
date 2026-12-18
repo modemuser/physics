@@ -48,6 +48,7 @@ def test_light_nuclei_with_su4_exact() -> None:
 # one step past light_nuclei's defaults (98, 32, 8), because the defaults have not settled: the next ball raises the
 # deuteron 1.2, the triton 2.1 and helium-4 6.4 per cent, more than the tolerance (helium-4 a further 4.1 per cent at
 # R2 = 18), so an agreement in the default balls is the small balls', not the solver's answer.
+# tolerance: 0.02 (2%), matching test_bbn_targets and smaller than the finite-ball step (2.1% to 6.4%; IAEA error < 2e-7)
 LIGHT_TOLERANCE = 0.02
 BALLS_PAST_THE_DEFAULTS = {"deuteron": (2, 162), "helium-4": (4, 12), "triton": (3, 50)}
 

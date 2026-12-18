@@ -216,11 +216,13 @@ def test_the_read_column_is_the_traced_read_graph() -> None:
     assert set(got) == set(matrix), sorted(set(matrix) ^ set(got))[:5]
     bad = {s: (n, len(reads.get(s, ()))) for s, n in got.items() if n != len(reads.get(s, ()))}
     assert not bad, bad
-    # the reach the static list hid (16 listed) was 188 test modules through the dictionary until it computed lazily
-    # (18 Dec): now only the chart's own readers (physics.tests.observer.test_one_dictionary)
-    assert 16 <= got["chart_layer"] < 30, got["chart_layer"]
-    cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
     cmp_ = _json("read_graph.json")["comparison_run2785"]
+    # the reach the static list hid (16 listed) was 188 test modules through the dictionary until it computed lazily
+    # (18 Dec): now only the chart's own readers (21 in read_graph.json)
+    chart_cmp = cmp_["per_setting"]["chart_layer"]
+    # tolerance: upper bound 30 catches any regression back to the 188-module eager-dictionary fanout (exact traced count is 21)
+    assert chart_cmp["static_used_by"] <= got["chart_layer"] == chart_cmp["traced_modules"] < 30, (got["chart_layer"], chart_cmp)
+    cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
     assert cap and (int(cap.group(1)), int(cap.group(2))) == (cmp_["total_traced_module_pairs"],
                                                               cmp_["total_static_union_pairs"]), cap and cap.groups()
 
@@ -374,15 +376,11 @@ def test_the_header_names_both_runs_and_the_commands_to_repeat() -> None:
 # ---- the site -------------------------------------------------------------------------------------------------------
 
 def test_the_page_is_under_tools() -> None:
-    from site_common import SITE_SECTIONS, nav_section_for, section_line
-    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    keys = [k for k, _lab, _a in tools[3]]
-    assert "dependence" in keys and keys.index("dependence") == keys.index("feynman") + 1, keys
-    assert dict((k, a) for k, _l, a in tools[3])["dependence"] == "dependence.html"
+    """Dependence sits under Tools, is marked aria-current='page', and is wired into build_site.sh / build_fast.py.
+    (Full Tools submenu order and docs/SITE-NAV.md row are checked in tools/test_site_data.py::check_tools_section.)"""
+    from site_common import nav_section_for, section_line
     assert nav_section_for("dependence.html") == "tools"
     assert "aria-current='page'" in section_line("tools", "dependence")
-    nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
-    assert "Feynman diagrams · Dependence`" in nav, "docs/SITE-NAV.md's Tools row"
     assert "build_dependence_page.py" in (TOOLS / "build_site.sh").read_text() and \
         "build_dependence_page.py" in (TOOLS / "build_fast.py").read_text()
 

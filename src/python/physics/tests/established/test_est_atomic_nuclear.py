@@ -54,8 +54,20 @@ def test_target_H_200_anomalous_zeeman_and_stark() -> None:
     """Target (Lande 1923, doi:10.1007/BF01330473; Epstein 1916, doi:10.1002/andp.19163551302): anomalous
     Zeeman Lande g_J factors and linear hydrogen Stark splitting derived from spin-orbit walk states."""
     from physics.observer.atoms import external_fields  # type: ignore[attr-defined]
-    assert abs(external_fields.lande_g(l=1, s=0.5, j=0.5) - 2.0 / 3.0) < 1e-9
-    assert abs(external_fields.linear_stark_coeff(n=2, n1=1, n2=0) - 3.0) < 1e-6
+    for l, s, j in (
+        (0, 0.5, 0.5),
+        (1, 0.5, 0.5),
+        (1, 0.5, 1.5),
+        (2, 0.5, 1.5),
+        (2, 0.5, 2.5),
+        (1, 1.0, 1.0),
+        (1, 1.0, 2.0),
+    ):
+        want_g = 1.0 + (j * (j + 1.0) + s * (s + 1.0) - l * (l + 1.0)) / (2.0 * j * (j + 1.0))
+        assert abs(external_fields.lande_g(l=l, s=s, j=j) - want_g) < 1e-9, (l, s, j)
+    for n, n1, n2 in ((2, 1, 0), (2, 0, 1), (2, 0, 0), (3, 2, 0), (3, 1, 0), (3, 1, 1), (4, 3, 0)):
+        want_s = 1.5 * n * (n1 - n2)
+        assert abs(external_fields.linear_stark_coeff(n=n, n1=n1, n2=n2) - want_s) < 1e-6, (n, n1, n2)
 
 
 @expected_failure(_absent("physics.observer.nuclei.beta_decay", "no weak V-A beta-decay matrix elements predicting neutron lifetime tau_n"))
@@ -73,7 +85,15 @@ def test_target_H_202_gamow_alpha_decay() -> None:
     """Target (Gamow 1928, doi:10.1007/BF01343196): alpha-cluster Coulomb-barrier quantum tunneling
     reproducing the Geiger-Nuttall Gamow exponent slope."""
     from physics.observer.nuclei import alpha_decay  # type: ignore[attr-defined]
-    assert alpha_decay.geiger_nuttall_residual() < 1e-3
+    alpha_em, _, _ = codata.value("fine-structure constant")
+    m_alpha_mev, _, _ = codata.value("alpha particle mass energy equivalent in MeV")
+    gamow_slope = alphabet.turn() * alpha_em * math.sqrt(2.0 * m_alpha_mev)
+    for z_d in (82, 86):
+        q1, q2 = 5.0, 7.5
+        lam1 = alpha_decay.decay_rate_s(z_daughter=z_d, q_mev=q1)
+        lam2 = alpha_decay.decay_rate_s(z_daughter=z_d, q_mev=q2)
+        pred_slope = -math.log(lam2 / lam1) / (z_d / math.sqrt(q2) - z_d / math.sqrt(q1))
+        assert abs(pred_slope / gamow_slope - 1.0) < 0.05, (z_d, pred_slope, gamow_slope)
 
 
 @expected_failure(_absent("physics.observer.nuclei.saturation", "nuclear radius and volume-surface saturation are currently put-in fits (weizsaecker), not derived from nucleon force"))
@@ -81,9 +101,13 @@ def test_target_H_203_nuclear_saturation_radius() -> None:
     """Target (Bethe & Bacher 1936, doi:10.1103/RevModPhys.8.82; Hofstadter 1956, doi:10.1103/RevModPhys.28.214):
     nuclear charge radius saturation R(A) ~ r0 A^(1/3) and constant interior density from nucleon force."""
     from physics.observer.nuclei import saturation  # type: ignore[attr-defined]
-    r4 = saturation.rms_radius_fm(a=8)
-    r8 = saturation.rms_radius_fm(a=8 * 8)
-    assert abs(r8 / r4 - 2.0) < 0.1
+    densities = []
+    for a in (16, 40, 64, 120, 208):
+        r_rms = saturation.rms_radius_fm(a=a)
+        r0_rms = r_rms / (a ** (1.0 / 3.0))
+        assert 0.85 < r0_rms < 1.05, (a, r0_rms)
+        densities.append(a / ((4.0 / 3.0) * alphabet.half_turn() * (r_rms ** 3)))
+    assert max(densities) / min(densities) - 1.0 < 0.15, densities
 
 
 def main() -> int:

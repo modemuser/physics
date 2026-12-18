@@ -55,6 +55,7 @@ EXCLUDED_SELF_TESTS: set[str] = {
     "physics.tests.test_se_impact",
     "physics.tests.test_se_temporal",
     "physics.tests.test_se_covering_array",
+    "physics.tests.test_se_rescue_relations",
 }
 CELL_SCHEMA_VERSION = 1
 BASELINE_TIMEOUT_EXCLUDES: set[str] = {

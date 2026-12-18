@@ -27,7 +27,7 @@ import numpy as np
 
 from physics.math import alphabet
 from physics.observer import si
-from physics.data import nist
+from physics.data import aznabaev2018, nist
 from physics.tests.targets import expected_failure, run_module
 
 CM_HARTREE = si.convert(1, "cm^-1", "E_h")
@@ -159,12 +159,13 @@ def test_guard_the_hylleraas_exponents_are_the_energys_minimum() -> None:
 
 
 def test_heliums_2_3p_nonrelativistic_energy_is_drakes() -> None:
-    """Target (Drake 2006, Springer Handbook of Atomic, Molecular and Optical Physics, ch. 11, table 11.x; infinite
-    nuclear mass): helium's 1s2p 3P nonrelativistic energy -2.13316419077928 E_h, to 1e-6 relative, from Hylleraas
-    functions solved variationally (no fit)."""
+    """Target (Aznabaev, Bekbaev and Korobov 2018, arXiv:1810.11288, Table II; agrees with Drake 2006, Springer Handbook
+    of Atomic, Molecular and Optical Physics, ch. 11: -2.13316419077928 E_h; infinite nuclear mass): helium's 1s2p 3P
+    nonrelativistic energy to 1e-6 relative, from Hylleraas functions solved variationally (no fit).
+    tolerance: 1e-6 relative covers the OMEGA = 7 (120-function) Hylleraas basis truncation error (~4.5e-8) against the 18000-function benchmark."""
     from physics.observer.atoms import breit
     e = breit.helium_2_3p_energy()
-    assert abs(e / -2.13316419077928 - 1) < 1e-6, e
+    assert abs(e / aznabaev2018.energy("2 3P") - 1) < 1e-6, e
 
 
 def _helium_split() -> tuple[list[float], list[float]]:
@@ -178,7 +179,8 @@ def _helium_split() -> tuple[list[float], list[float]]:
 def test_heliums_2_3p0_2_3p1_interval_is_nists() -> None:
     """Target (NIST ASD, He I 1s2p 3P; Drake 2002; Pachucki and Yerokhin 2010): 2 3P0 - 2 3P1 = 0.98792 cm^-1
     (29.617 GHz; J = 0 on top), to 1 per cent, from the one-body and two-body Breit-Pauli terms of the package's Dirac
-    walkers on helium's own 1s2p 3P."""
+    walkers on helium's own 1s2p 3P.
+    tolerance: 1e-2 (1 per cent) is the O(alpha^2) Breit-Pauli target band without anomalous magnetic moment a_e, QED, or mass-polarization corrections (NIST He I uncertainty 2.3e-5 cm^-1)."""
     pkg, meas = _helium_split()
     assert abs(pkg[0] / meas[0] - 1) < 1e-2, (pkg, meas)
 
@@ -201,7 +203,8 @@ def _helium_reason() -> str:
 @expected_failure(_helium_reason)
 def test_heliums_2_3p1_2_3p2_interval_is_nists() -> None:
     """Target (NIST ASD, He I 1s2p 3P; Drake 2002; Pachucki and Yerokhin 2010): 2 3P1 - 2 3P2 = 0.07642 cm^-1
-    (2.291 GHz), to 1 per cent."""
+    (2.291 GHz), to 1 per cent.
+    tolerance: 1e-2 (1 per cent) is the O(alpha^2) Breit-Pauli target band without anomalous magnetic moment a_e and QED corrections (NIST He I uncertainty 2.3e-5 cm^-1)."""
     pkg, meas = _helium_split()
     assert abs(pkg[1] / meas[1] - 1) < 1e-2, (pkg, meas)
 
@@ -231,7 +234,8 @@ def _carbon_reason() -> str:
 @expected_failure(_carbon_reason)
 def test_landes_ratio_in_carbons_ground_triplet_is_nists() -> None:
     """Target (NIST ASD, C I 2s2 2p2 3P): (E(J=2) - E(J=1))/(E(J=1) - E(J=0)) = 26.997/16.417 = 1.645 (Lande's interval
-    rule for one-body spin-orbit says 2), to 1 per cent."""
+    rule for one-body spin-orbit says 2), to 1 per cent.
+    tolerance: 1e-2 (1 per cent) is the single-configuration Breit-Pauli target band without core-valence correlation or higher-order relativistic terms (NIST C I uncertainty 0.0013 cm^-1)."""
     pkg, meas = _carbon()
     assert abs((pkg[1] / pkg[0]) / (meas[1] / meas[0]) - 1) < 1e-2, (pkg, meas)
 
@@ -239,7 +243,8 @@ def test_landes_ratio_in_carbons_ground_triplet_is_nists() -> None:
 @expected_failure(_carbon_reason)
 def test_carbons_ground_triplet_intervals_are_nists() -> None:
     """Target (NIST ASD, C I 2s2 2p2 3P): E(J=1) - E(J=0) = 16.417 cm^-1 and E(J=2) - E(J=1) = 26.997 cm^-1, each to
-    5 per cent."""
+    5 per cent.
+    tolerance: 5e-2 (5 per cent) is the single-configuration Hartree-Fock + Breit-Pauli target band without core-exchange spin-other-orbit or correlation (NIST C I uncertainty 0.0013 cm^-1)."""
     pkg, meas = _carbon()
     assert all(abs(p / q - 1) < 5e-2 for p, q in zip(pkg, meas)), (pkg, meas)
 
@@ -253,7 +258,8 @@ def _sodium_reason() -> str:
 
 @expected_failure(_sodium_reason)
 def test_the_sodium_d_doublet_is_nists() -> None:
-    """Target (NIST ASD, Na I 3p): 2P3/2 - 2P1/2 = 17.196 cm^-1 (the D lines), to 1 per cent, with the two-body terms."""
+    """Target (NIST ASD, Na I 3p): 2P3/2 - 2P1/2 = 17.196 cm^-1 (the D lines), to 1 per cent, with the two-body terms.
+    tolerance: 1e-2 (1 per cent) is the direct-screening Breit-Pauli target band without core-exchange spin-orbit or core polarization (NIST Na I uncertainty ~6e-5 cm^-1)."""
     from physics.observer.atoms import breit
     measured = nist.level("Na I", "2p6.3p", "3/2").x - nist.level("Na I", "2p6.3p", "1/2").x
     assert abs(breit.sodium_doublet() / CM_HARTREE / measured - 1) < 1e-2

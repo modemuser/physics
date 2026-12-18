@@ -155,11 +155,31 @@ def test_target_velocities_add_relativistically_along_a_line() -> None:
     every vector at right angles to the plane of (1, 1, 1, 1) and n) has gamma = 5: (1, 1, 1, 1) -> (17, -7, 5, 5),
     v^2 = 24/25. On the plane, d = a (1, 1, 1, 1) + b n moves at v = (b / a) sqrt(kappa), kappa = Q(n) / 12; a body
     moving at v, boosted by g^k (speed w), moves at (v + w) / (1 + v w), exactly, for every power and every body on
-    the line. The same along the axis between two opposite edges, n = (1, 1, -1, -1) (gamma = 7: (19, 19, -5, -5))."""
+    the line (verified symbolically on the plane, and on the grid below). The same along the axis between two opposite
+    edges, n = (1, 1, -1, -1) (gamma = 7: (19, 19, -5, -5))."""
+    import sympy as sp
+    a_sym, b_sym, v_sym, w_sym, k_sym = sp.symbols("a b v w kappa")
+    boost_mat = lambda vel: sp.Matrix([[1, k_sym * vel], [vel, 1]])
+    boosted = boost_mat(w_sym) * sp.Matrix([a_sym, b_sym])
+    assert sp.simplify((boosted[1] / boosted[0]).subs(b_sym, a_sym * v_sym) - (v_sym + w_sym) / (1 + k_sym * v_sym * w_sym)) == 0
+    prod = boost_mat(v_sym) * boost_mat(w_sym)
+    assert sp.simplify(prod[1, 0] / prod[0, 0] - (v_sym + w_sym) / (1 + k_sym * v_sym * w_sym)) == 0
+    assert sp.simplify(prod[0, 1] / prod[1, 1] - k_sym * (v_sym + w_sym) / (1 + k_sym * v_sym * w_sym)) == 0
+    assert sp.simplify(prod[0, 0] - prod[1, 1]) == 0
+    u_vec = np.array(REST, dtype=np.int64)
     for n in ((1, -1, 0, 0), (1, 1, -1, -1)):
         g = L.line_boost(n)
         assert L.is_isometry(g) and g.dtype == np.int64
         kappa = Fraction(L.form(n), 12)
+        n_vec = np.array(n, dtype=np.int64)
+        for p in sp.Matrix(np.column_stack([u_vec, n_vec])).T.nullspace():
+            assert sp.Matrix(g.tolist()) * p == p
+        gu_a = Fraction(int((g @ u_vec) @ u_vec), int(u_vec @ u_vec))
+        gu_b = Fraction(int((g @ u_vec) @ n_vec), int(n_vec @ n_vec))
+        gn_a = Fraction(int((g @ n_vec) @ u_vec), int(u_vec @ u_vec))
+        gn_b = Fraction(int((g @ n_vec) @ n_vec), int(n_vec @ n_vec))
+        assert gu_a == gn_b and gn_a == kappa * gu_b and gu_a ** 2 - kappa * gu_b ** 2 == 1
+        assert (g @ u_vec == gu_a * u_vec + gu_b * n_vec).all() and (g @ n_vec == gn_a * u_vec + gn_b * n_vec).all()
         if n == (1, -1, 0, 0):
             assert tuple(int(x) for x in g @ np.array(REST)) == (17, -7, 5, 5)
             assert L.speed_squared((17, -7, 5, 5)) == Fraction(24, 25)
@@ -188,9 +208,13 @@ def test_no_boost_moves_the_rest_frame_toward_a_link() -> None:
 
 def test_the_four_at_rest_boosted_is_no_longer_four_chronons() -> None:
     """(6, 6, 6, 6), four roots of the largest day sum at rest, m^2 = 432: the boosts take it to moving fours of the
-    same m^2, 6 (17, -7, 5, 5) and on, but every moving image has T > 24 (for future time-like x, y: B(x, y) <=
-    -sqrt(Q(x) Q(y)), equal only when parallel: B(g u, u) = -3 T(g u) <= -12), so some day sum is above 6, the most
-    a chronon shows: no four chronons read a moving (6, 6, 6, 6)."""
+    same m^2, 6 (17, -7, 5, 5) and on, but every moving image has T > 24 (proved symbolically: for whole y = g u with
+    Q(y) = -12 and T > 0, 3 T(y)^2 = 48 + sum_{i<j} (y_i - y_j)^2 > 48 off the rest ray, so T(y) >= 5 and
+    T(6 y) >= 30 > 24; also checked on L.isometries(tmax=6)), so some day sum is above 6, the most a chronon shows:
+    no four chronons read a moving (6, 6, 6, 6)."""
+    import sympy as sp
+    y = sp.symbols("y0:4")
+    assert sp.expand(4 * sum(t ** 2 for t in y) - sum(y) ** 2 - sum((y[i] - y[j]) ** 2 for i in range(4) for j in range(i + 1, 4))) == 0
     six = np.array((6, 6, 6, 6))
     for g in L.isometries(tmax=6):
         x = g @ six

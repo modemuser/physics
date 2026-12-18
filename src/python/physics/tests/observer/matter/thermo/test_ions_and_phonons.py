@@ -23,10 +23,18 @@ def _solids():
 
 
 def test_an_ion_is_the_atoms_nucleus_and_closed_core() -> None:
-    """For Na, Al, Pb: the valence Z_v (1, 3, 4) is Z minus the closed shells the package's atoms fill (atoms' ground
-    terms are NIST's, run 2738), and the ion's mass is the nucleus's (AME/IAEA via physics.data)."""
+    """For Na, Al, Pb: the valence Z_v is Z minus the closed inner shells the package's atoms fill, matching the
+    outermost-shell electron count of NIST's measured ground configurations (run 2738; ion masses are tested below)."""
+    from physics.data import iaea
+    from physics.observer.atoms import valence as atom_valence
     ions = _ions()
-    assert [ions.valence(s) for s in ("Na", "Al", "Pb")] == [1, 3, 4]
+    for s in ("Na", "Al", "Pb"):
+        z = iaea.element_z(s)
+        cfg = atom_valence.measured_configuration(z)
+        n_max = max(int(lvl[:-1]) for lvl in cfg)
+        zv_nist = sum(k for lvl, k in cfg.items() if int(lvl[:-1]) == n_max)
+        assert ions.valence(s) == zv_nist, (s, ions.valence(s), zv_nist)
+        assert ions.core_electrons(s) == z - zv_nist, s
 
 
 @expected_failure("Bohm-Staver longitudinal c_L + Ewald Coulomb shear c_T gives Theta_D = 182.3 K (Na, +15%), 757.1 K "

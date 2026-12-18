@@ -2163,6 +2163,27 @@ def check_home_questions_and_answers(site_dir: str) -> None:
         assert re.search(rf"href=['\"]{re.escape(page)}['\"]", sec), f"the section does not link {page}"
 
 
+def check_reading_time_is_the_bodys() -> None:
+    """Target (the owner, 18 Dec: "only count the body"): the start card's reading time of a paper counts its body, the
+    text before \\appendix; a paper with no appendix counts whole. A fixture: a body of 400 words and an appendix of
+    4000 read in 2 minutes, not 22."""
+    import tempfile
+    import build_site_pages as B
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "paper"))
+        with open(os.path.join(tmp, "paper", "body.tex"), "w", encoding="utf-8") as f:
+            f.write("word " * 400)
+        with open(os.path.join(tmp, "paper", "long.tex"), "w", encoding="utf-8") as f:
+            f.write("word " * 4000)
+        with open(os.path.join(tmp, "paper", "p.tex"), "w", encoding="utf-8") as f:
+            f.write("\\input{body}\n\\appendix\n\\input{long}\n\\bibliography{refs}\n")
+        with open(os.path.join(tmp, "paper", "q.tex"), "w", encoding="utf-8") as f:
+            f.write("\\input{body}\n\\bibliography{refs}\n")
+        assert B.reading_minutes(tmp, "p") == 2, B.reading_minutes(tmp, "p")
+        assert B.reading_minutes(tmp, "q") == 2, B.reading_minutes(tmp, "q")
+    print("ok  reading time: the body, the text before \\appendix")
+
+
 def check_section_count_word() -> None:
     """The count beside Collapse all / Expand all follows its number: '1 section', '2 sections' (words in
     paper/site-words.tex). The page's own script makes the words; run its countText in node for 0, 1, 2, 7."""
@@ -2208,6 +2229,7 @@ def main() -> int:
     check_book_chapters_nav(site_dir)
     check_nav(site_dir)
     check_section_count_word()
+    check_reading_time_is_the_bodys()
     check_tools_section(site_dir)
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)

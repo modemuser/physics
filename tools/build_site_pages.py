@@ -797,12 +797,14 @@ WORDS_A_MINUTE = 200   # a reader's pace through technical prose, for the start 
 
 
 def _tex_words(root: str, rel: str, seen: set[str]) -> int:
-    """The words a reader meets in paper/<rel>.tex and every file it \\inputs (comments dropped, a formula one word)."""
+    """The words a reader meets in the body of paper/<rel>.tex and every file it \\inputs (comments dropped, a formula
+    one word; the appendices, everything after \\appendix, and the references are not counted)."""
     p = os.path.join(root, "paper", rel if rel.endswith(".tex") else rel + ".tex")
     if p in seen or not os.path.isfile(p):
         return 0
     seen.add(p)
     t = "\n".join(re.sub(r"(?<!\\)%.*", "", ln) for ln in open(p, encoding="utf-8").read().splitlines())
+    t = t.split("\\appendix", 1)[0]          # the body: what follows \appendix is looked up, not read through
     n = sum(_tex_words(root, m.group(1), seen) for m in re.finditer(r"\\(?:input|include)\{([^}]+)\}", t))
     t = re.sub(r"\\(?:input|include)\{[^}]+\}", " ", t)
     t = re.sub(r"\$\$.*?\$\$|\\\[.*?\\\]|(?<!\\)\$[^$]*\$", " x ", t, flags=re.S)

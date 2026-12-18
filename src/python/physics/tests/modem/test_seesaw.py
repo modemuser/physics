@@ -369,7 +369,7 @@ def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
     alpha_G = G m_p^2/(hbar c) (CODATA). Taking off pi (Gauss's 4 pi, Einstein's 8 pi), only the pi-free alpha_G sits
     near a whole power of two (within 0.01 of 2^-127), while pi, 2 pi, 4 pi, 8 pi, 1/pi times it sit > 0.33 binary
     steps away. 127 = 7 + 120: the holon's 1/alpha_em = 2^7 at the hinge and the year 120 = 4 x 30 (targets in
-    test_reading_point, test_layers_sheet, and test_modem::test_gravity_halvings_are_derived_from_the_structure)."""
+    test_reading_point and test_layers_sheet)."""
     import math
     from physics.data import codata
     from physics.modem import projection

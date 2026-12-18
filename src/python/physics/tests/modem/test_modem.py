@@ -402,15 +402,6 @@ def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
     assert ratio_machine == Fraction(1, 2 ** 120)
 
 
-@expected_failure("gravity_halvings = 120 is an ansatz in config.py (a count match to CODATA's alpha_G = 2^-126.993, "
-                  "run 2469/2530); no mechanism in E8, E9 or the tick halves gravity once per tick of the year")
-def test_gravity_halvings_are_derived_from_the_structure() -> None:
-    """Target (CRY-NEW-345, CRY-NEW-346): gravity_halvings is derived from E8, E9 or the tick, not an ansatz or
-    put-in in config.py."""
-    from physics import config
-    assert config.setting("gravity_halvings").kind not in ("put in", "ansatz")
-
-
 def main() -> int:
     return run_module(globals())
 

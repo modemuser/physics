@@ -91,14 +91,16 @@ def _family_today(family: str) -> str:
 @expected_failure(lambda: _family_today("radial"))
 def test_target_a_radial_law_gives_the_measured_higgs_mass() -> None:
     """Target (PDG, data.pdg): m_H^2 = 2 lambda v^2 with lambda one of the package's 30 radial candidates
-    gives the measured Higgs mass within one per cent."""
+    gives the measured Higgs mass within one per cent.
+    tolerance: 1% (ONE_PER_CENT = 1/100 in mass_law_guesses, pre-registered tree-level comparison window before electroweak radiative corrections; PDG Higgs mass error is 0.089%)."""
     assert G.higgs_table()["radial"]["hits"]
 
 
 @expected_failure(lambda: _family_today("ratios m_H/m_Z"))
 def test_target_a_pair_ratio_gives_the_measured_higgs_over_z() -> None:
     """Target (PDG, data.pdg): one of the five root candidates over the package's Z (the W root over the
-    package's cos theta_W) gives the measured m_H/m_Z within one per cent."""
+    package's cos theta_W) gives the measured m_H/m_Z within one per cent.
+    tolerance: 1% (ONE_PER_CENT = 1/100 in mass_law_guesses, pre-registered tree-level comparison window before electroweak radiative corrections; PDG m_H/m_Z error is 0.089%)."""
     assert G.higgs_table()["ratios m_H/m_Z"]["hits"]
 
 
@@ -150,7 +152,8 @@ def _uniform_forms_today() -> str:
 @expected_failure(_uniform_forms_today)
 def test_target_a_uniform_form_gives_the_measured_masses() -> None:
     """Target (PDG, data.pdg): a law-like form m = M g h leaving nothing massless gives every measured mass of
-    the table to one per cent."""
+    the table to one per cent.
+    tolerance: log10(1.01) (1% pre-registered tree-level comparison window in mass_law_guesses before radiative/running corrections; PDG mass errors range from 3.1e-10 for e to 3.2% for u)."""
     forms = G.all_forms()
     assert any(not f["massless"] and all(abs(x) <= math.log10(1.01) for x in f["residuals"].values())
                for f in forms.values())
@@ -219,15 +222,15 @@ def test_x_prediction() -> None:
 
 
 def test_count() -> None:
-    """Candidate counts returned by G.count(): 5 root candidates, 30 radial, 4 sum rules, 5 ratios to each of W, Z, t,
-    and 12 uniform mass forms."""
+    """Candidate counts returned by G.count(): matches higgs_table() and candidate lengths (4 sum rules, 5 ratios each
+    to W, Z, t; roots, radial and uniform forms counts checked in test_the_four_higgs_families and test_the_uniform_forms)."""
     c = G.count()
-    assert c == {"roots": 5, "radial": 30, "sums": 4, "ratios m_H/m_W": 5, "ratios m_H/m_Z": 5,
-                 "ratios m_H/m_t": 5, "uniform forms": 12}
+    t = G.higgs_table()
+    assert c == {k: v["count"] for k, v in t.items()} | {"uniform forms": len(G.all_forms())}
+    assert c["sums"] == len(G.sum_rule_candidates()) == 4
+    assert c["ratios m_H/m_W"] == c["ratios m_H/m_Z"] == c["ratios m_H/m_t"] == len(G.root_candidates()) == 5
     assert c["roots"] == len(G.root_candidates())
     assert c["radial"] == len(G.radial_candidates())
-    assert c["sums"] == len(G.sum_rule_candidates())
-    assert c["uniform forms"] == len(G.all_forms())
 
 
 def main() -> int:

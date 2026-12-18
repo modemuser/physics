@@ -65,7 +65,7 @@ Config = tuple[tuple[str, int], ...]
 # recomputes the levels; a change elsewhere in the package does not).
 _SOURCES = ("observer/atoms/levels.py", "observer/atoms/valence.py", "observer/atoms/many_electron.py", "observer/atoms/spin_orbit.py", "observer/atoms/correlated.py",
             "observer/atoms/atom.py", "observer/atoms/on_the_net.py", "observer/atoms/field", "observer/atoms/walkers", "observer/quantum/fermions.py", "observer/quantum/walk.py",
-            "observer/light/exchange.py", "data/codata.py", "math/alphabet.py", "observer/si.py", "math/units.py", "cache.py", "math/counts.py")
+            "observer/light/exchange.py", "data/codata.py", "math/alphabet.py", "observer/si.py", "math/units.py", "cache.py", "frozen.py", "math/counts.py")
 # (not data/nist.py: the levels read no measured value; observer.atoms.valence reads NIST's table only for its measured readings)
 # and the values of the settings they read (not config.py's text, which other runs change for settings of their own)
 _SETTINGS = ("alpha_em", "coulomb_attraction", "ecg_basis", "electric_coupling", "entropic_constraint", "eps", "fk_alpha",

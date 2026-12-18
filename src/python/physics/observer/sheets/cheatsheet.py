@@ -147,11 +147,11 @@ ROW_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "light": {
-        "holon": (r"a chronon with one side empty: $u=\pm1$", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
+        "holon": (r"a chronon with one side empty: $u=\pm1$", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
         "holons": (r"opposites $a,-a$ meet: two lights back to back, $E=mc^2$", T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
         "waves": (r"$u=\frac{2fs_2}{f^2+s_2^2+30(10b_3+6b_5)}$, $|u|\le\tfrac13$: no chronon is a light; its heading gives $|u|=1$, $E$ kept",
                   T + "modem/test_light.py::test_CRY_NEW_334_light_on_the_waves"),
-        "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_owed_the_interval_of_a_light_running_back"),
+        "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
         "screen": (r"one link; parity $P(d)$ keeps time, negates momentum",
                    T + "modem/test_light.py::test_parity_keeps_time_and_negates_momentum"),
         "lens": (r"light mass $m_L=m_0(1-u^2)$ if a carrier lifts it", F + "modem.projection.lens.light_mass"),

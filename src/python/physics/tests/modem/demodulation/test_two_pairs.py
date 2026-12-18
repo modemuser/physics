@@ -113,6 +113,12 @@ def test_the_sides_sum_is_the_ticks_with_a_bit_plus_the_surplus() -> None:
         n2 = sum(1 for g in readout.bits(a) if abs(g) == 2)
         assert ev + od == Q + TP.surplus(a) == Q + 3 * n2
         assert n2 == (1 if dictionary.name(P.particle(a)) in ("Q", "Qbar") else 0)
+    non_roots = ((1, 0, 0, 0, 0, 0, 0, 0), (1, 2, 3, -1, 0, 2, -1, 1),
+                 tuple(x + y for x, y in zip(ROOTS[0], ROOTS[5])), (0,) * 8)
+    for v in non_roots:
+        ev, od = TP.sides(v)
+        _, Q = TP.ticks(v)
+        assert ev + od == Q + TP.surplus(v) == Q + sum(g * g - 1 for g in readout.bits(v) if g)
 
 
 def test_the_sides_split_is_the_charges() -> None:
@@ -223,15 +229,21 @@ def test_the_quark_angle_kinds_read_the_sides() -> None:
 
 
 def test_the_composite_views_read_the_summed_sides() -> None:
-    """observer.atoms.element_views, observer.nuclei.nucleon_views read from_counts(E_o, E_e) of the parts' summed sides: hydrogen's u
-    is the u_s of the proton's and the electron's sides added; every proton slot's u is its root's u_s."""
+    """observer.atoms.element_views, observer.nuclei.nucleon_views read from_counts(E_o, E_e) of the parts' summed sides:
+    H (1, 0), He (2, 2), and C (6, 6) read the u_s of their protons', electrons', and neutrons' sides added; every
+    proton and neutron slot's u is its root's u_s."""
     from physics.observer.atoms import element_views as EV
     from physics.observer.nuclei import nucleon_views as NV
     from physics.observer.nuclei import seesaws as S
     k0 = S.all_slots()[0]
-    (pe, po), (ee, eo) = TP.sides(S.proton(k0)), TP.sides(S.electron(k0))
-    assert EV.element_waves_and_projection(1, 0)["u"] == Fraction((pe + ee) - (po + eo), pe + ee + po + eo)
-    assert NV.nucleon_projection()["proton"]["u"] == {TP.side_u(S.proton(k)) for k in S.all_slots()}
+    (pe, po), (ee, eo), (ne, no) = TP.sides(S.proton(k0)), TP.sides(S.electron(k0)), TP.sides(S.neutron(k0))
+    for Z, N in ((1, 0), (2, 2), (6, 6)):
+        ev = Z * (pe + ee) + N * ne
+        od = Z * (po + eo) + N * no
+        assert EV.element_waves_and_projection(Z, N)["u"] == Fraction(ev - od, ev + od)
+    np_proj = NV.nucleon_projection()
+    assert np_proj["proton"]["u"] == {TP.side_u(S.proton(k)) for k in S.all_slots()}
+    assert np_proj["neutron"]["u"] == {TP.side_u(S.neutron(k)) for k in S.all_slots()}
 
 
 def test_the_paper_and_the_number_tests_name_their_pair() -> None:

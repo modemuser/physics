@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/proofs.html (and site/proofs-old.html with the argument old): the 5-library Lean proofs graph (local only). Run: .venv/bin/python scripts/crystal.py"""
+"""Build site/proofs.html (and site/proofs-old.html with the argument old): the 5-library Lean proofs graph. Run: .venv/bin/python scripts/crystal.py"""
 import html, ast, collections, datetime, glob, json, math, os, re, sys
 
 WHICH = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('new', 'old') else 'new'

@@ -34,18 +34,36 @@ from physics.observer import si
 from physics.tests.targets import expected_failure, refused, run_module
 
 
+def _dirac_log2() -> tuple[float, float]:
+    """(value, standard uncertainty) of log2((1/alpha_G)^2) from CODATA G/(hbar c) and m_p."""
+    g_over, s_g_over, _ = codata.value("Newtonian constant of gravitation over h-bar c")
+    mp_mev, s_mp_mev, _ = codata.value("proton mass energy equivalent in MeV")
+    alpha_G = g_over * si.convert(mp_mev, "MeV", "GeV") ** 2
+    err = (2 / math.log(2)) * math.hypot(s_g_over / g_over, 2 * s_mp_mev / mp_mev)
+    return 2 * math.log2(1 / alpha_G), err
+
+
 def _log2_dirac() -> float:
     """log2 of Dirac's (1/alpha_G)^2, alpha_G = G m_p^2/(hbar c) from CODATA."""
-    alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-               * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
-    return 2 * math.log2(1 / alpha_G)
+    return _dirac_log2()[0]
+
+
+def _baryons_log2() -> tuple[float, float]:
+    """(value, standard uncertainty) of log2 of the baryons in a flat universe's Hubble sphere, Omega_b c^3/(2 G H0 m_p),
+    propagating Planck 2018 (omega_b, H0) and CODATA (G, m_p) uncertainties."""
+    G, s_G, _ = codata.value("Newtonian constant of gravitation")
+    c = codata.value("speed of light in vacuum")[0]
+    mp, s_mp, _ = codata.value("proton mass")
+    ob, ob_p, ob_m = C.table2("omega_b")
+    h0, h0_p, h0_m = C.table2("H0")
+    val = math.log2(C.value("Ob0")[0] * c ** 3 / (2 * G * C.hubble() * mp))
+    err = math.hypot(max(ob_p, ob_m) / ob, 3 * max(h0_p, h0_m) / h0, s_G / G, s_mp / mp) / math.log(2)
+    return val, err
 
 
 def _log2_baryons() -> float:
     """log2 of the baryons in a flat universe's Hubble sphere, Omega_b c^3/(2 G H0 m_p), Planck 2018 and CODATA."""
-    G, c, mp = (codata.value(q)[0] for q in ("Newtonian constant of gravitation", "speed of light in vacuum",
-                                                "proton mass"))
-    return math.log2(C.value("Ob0")[0] * c ** 3 / (2 * G * C.hubble() * mp))
+    return _baryons_log2()[0]
 
 
 # ---- guards: the orders and the structure's own move ---------------------------------------------------------------
@@ -166,16 +184,20 @@ def test_a_round_of_the_orders_doubles_a_count_each_step() -> None:
                           f"order is 2^256, Dirac's (1/alpha_G)^2 is 2^{_log2_dirac():.3f} (CODATA): 2^"
                           f"{256 - _log2_dirac():.2f} apart (run 2776)")
 def test_the_count_after_a_round_of_the_orders_is_diracs_number() -> None:
-    """Target: the package's count after one round of the orders is Dirac's (1/alpha_G)^2 (CODATA), 2^254."""
-    assert abs(math.log2(O.round_count()) - _log2_dirac()) < 0.01
+    """Target: the package's count after one round of the orders is Dirac's (1/alpha_G)^2 (CODATA), within CODATA's
+    propagated uncertainty."""
+    want, err = _dirac_log2()
+    assert abs(math.log2(O.round_count()) - want) <= err
 
 
 @expected_failure(lambda: f"a round's own count is 2^{math.log2(max(O.round_largest_level(), 1)):.2f}; one bit an "
                           f"order is 2^256, the Hubble sphere's baryons are 2^{_log2_baryons():.2f} (Planck 2018): 2^"
                           f"{_log2_baryons() - 256:.2f} apart (run 2776)")
 def test_the_count_after_a_round_of_the_orders_is_the_baryons_of_the_hubble_sphere() -> None:
-    """Target: the package's count after one round of the orders is the Hubble sphere's baryons (Planck 2018)."""
-    assert abs(math.log2(O.round_count()) - _log2_baryons()) < 0.01
+    """Target: the package's count after one round of the orders is the Hubble sphere's baryons (Planck 2018), within
+    Planck 2018 and CODATA propagated uncertainties."""
+    want, err = _baryons_log2()
+    assert abs(math.log2(O.round_count()) - want) <= err
 
 
 def main() -> int:

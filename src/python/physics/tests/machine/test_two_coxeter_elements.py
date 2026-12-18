@@ -276,9 +276,17 @@ def test_e_the_modems_carriers_read_w_on_1_2_3_5_and_c_on_30_alone() -> None:
 def test_the_switch_pipes_the_tick_through_c() -> None:
     """config tick_element: "nine reflections" gives w (the default), "eight reflections" gives c' = s_theta w; the
     bits, the day vector and the rings follow at call time (no stale cache). Under c the day vector is nought (c keeps
-    no direction), so every day sum is nought, and the rings are eight of a day."""
+    no direction), so every day sum is nought, and the rings are eight of a day; restored to nine reflections,
+    day_vector() agrees with sum_(t<DAY) w^-t theta."""
     assert config.DEFAULTS["tick_element"].value == NINE
     w = _w()
+    winv = np.linalg.matrix_power(w, DAY - 1)
+    acc = np.zeros(len(THETA), dtype=np.int64)
+    v = np.array(THETA, dtype=np.int64)
+    for _ in range(DAY):
+        acc += v
+        v = winv @ v
+    b_expected = tuple(int(x) for x in acc)
     with config.override(tick_element=EIGHT):
         assert (tick.tick_matrix() == _c_prime()).all()
         assert day_sums.day_vector() == (0,) * 8
@@ -289,7 +297,7 @@ def test_the_switch_pipes_the_tick_through_c() -> None:
     with config.override(tick_element=NINE):
         assert (tick.tick_matrix() == w).all()
         assert readout.bits(ROOTS[0]) != bits_c
-        assert day_sums.day_vector() == (3, 6, 8, 15, 10, 6, 3, 1)
+        assert day_sums.day_vector() == b_expected
     assert inner(THETA, THETA) == 2
 
 

@@ -214,17 +214,22 @@ FRAME_AXES = ("L", "M", "bit")
 ON_FRAME_AXES: dict[str, tuple[int, int, int]] = {"hbar": (1, 1, 0), "G": (1, -1, 0), "k_B": (0, 0, 1)}
 SI_FRAME_AXES = ("L", "M", "Theta")
 ON_SI_FRAME_AXES: dict[str, tuple[int, int, int]] = {"hbar": (1, 1, 0), "G": (1, -1, 0), "k_B": (0, 1, -1)}
+# a frame by its name: its axes, and the constants over them
+FRAMES: dict[str, tuple[tuple[str, ...], dict[str, tuple[int, int, int]]]] = {
+    "bit": (FRAME_AXES, ON_FRAME_AXES), "SI": (SI_FRAME_AXES, ON_SI_FRAME_AXES)}
 
 
 def over_axes(name_or_exponents, frame: str = "bit") -> tuple[int, int, int]:
     """a constant (by name) or a group (exponents of hbar, G, k_B) over the axes (L, M, bit), or over the SI's
     (L, M, Theta) with frame="SI"
     """
-    on = ON_SI_FRAME_AXES if frame == "SI" else ON_FRAME_AXES
+    if frame not in FRAMES:
+        raise ValueError(f"frame must be one of {tuple(FRAMES)}, got {frame!r}")
+    axes, on = FRAMES[frame]
     e = name_or_exponents
     if isinstance(e, str):
         return on[e]
-    return tuple(sum(x * on[a][i] for x, a in zip(e, AXES)) for i in range(3))
+    return tuple(sum(x * on[a][i] for x, a in zip(e, AXES)) for i in range(len(axes)))
 
 
 def gram(names, frame: str = "bit") -> tuple[tuple[int, ...], ...]:
@@ -314,7 +319,7 @@ def over_tick_and_bit(x) -> tuple[int, int]:
         v = tuple(sum(e * CONSTANTS[a][i] for e, a in zip(x, AXES)) for i in range(len(UNITS)))
     else:
         v = tuple(x)
-    return tuple(sum(e * ON_TICK_AND_BIT[u][j] for e, u in zip(v, UNITS)) for j in range(2))
+    return tuple(sum(e * ON_TICK_AND_BIT[u][j] for e, u in zip(v, UNITS)) for j in range(len(TICK_AND_BIT)))
 
 
 def law_over_tick_and_bit(name: str, bits: bool = False) -> tuple[tuple[int, int], ...]:

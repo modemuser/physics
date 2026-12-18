@@ -28,13 +28,8 @@ CENSUS_MODULES = ("physics.tests.math.test_alphabet", "physics.tests.math.e8.tes
 UNUSED_ALLOWED: dict[str, str] = {
     "observer.atoms.field.self_consistent.HARTREE_CM": "the Hartree energy per cm beside HARTREE_EV; no reader yet",
     "observer.sheets.cheatsheet.STOREY_LAYERS": "which layers sit at a storey; a comment still cites it, LAYERS_AT does the work",
-    "math.cube.FRAME_AXES": "the names of the three frame axes, documentation of ON_FRAME_AXES beside it",
-    "observer.dictionary.OUTPUTS": "every output label built at import; no reader yet",
-    "observer.dictionary.NUCLEI": "the nuclei's names for the observer; no reader yet",
-    "observer.dictionary.PACKAGE_HADRONS": "composites' short names for the observer; no reader yet",
     "observer.matter.white_dwarf.ATMOSPHERES": "the three atmospheres the cooling tables cover, documentation",
     "data.bedard2020.REFERENCE": "the table's citation, kept beside its data",
-    "machine.holon.DAY": "the holon's day, the tick's own order; read by test_layout_names",
     "observer.sheets.machine_sheet.PARTS": "a test pointer the machine sheet no longer cites",
     "modem.screen.G5": "a fifth gamma table kept beside the four; no reader yet",
     "modem.screen.M_GRAM": "the metric's Gram table on the four links; no reader yet",

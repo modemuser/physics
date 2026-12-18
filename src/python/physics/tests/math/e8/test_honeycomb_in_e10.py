@@ -109,6 +109,7 @@ def test_its_discriminant_form_is_z11_with_a_non_residue() -> None:
     assert u.denominator == 1 and pow(int(u), 5, 11) == 10                 # Euler's criterion: a non-residue
     gauss = sum(np.exp(1j * alphabet.half_turn() * float(q * k * k)) for k in range(11))
     want = 11 ** 0.5 * np.exp(1j * alphabet.turn() * 6 / 8)
+    # tolerance: 1e-9 allows complex float64 np.exp summation rounding across the 11 terms
     assert abs(gauss - want) < 1e-9
 
 

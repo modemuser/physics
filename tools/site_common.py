@@ -347,7 +347,7 @@ SITE_CSS_BODY = """\
   --rule-mid: #71737c;
   --panel: #f7f5f0;
   --lean: #166534;
-  --test: #855d0c;
+  --test: #166534;
   --source: #0f6466;
   --acc: #1e4b82;
   --link: #1e4b82;
@@ -400,7 +400,7 @@ SITE_CSS_BODY = """\
     --rule-mid: #7d818b;
     --panel: #1b1d22;
     --lean: #5fd39a;
-    --test: #e0b45e;
+    --test: #5fd39a;
     --source: #63c7c4;
     --acc: #7db0f2;
     --link: #7db0f2;
@@ -448,7 +448,7 @@ SITE_CSS_BODY = """\
   --rule-mid: #7d818b;
   --panel: #1b1d22;
   --lean: #5fd39a;
-  --test: #e0b45e;
+  --test: #5fd39a;
   --source: #63c7c4;
   --acc: #7db0f2;
   --link: #7db0f2;

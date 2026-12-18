@@ -1280,7 +1280,7 @@ def check_progress_and_proofs(site_dir: str) -> None:
 
     for new_name, title_word, h1_word in (
         ("progress.html", "Progress", "Progress"),
-        ("proofs.html", "Proofs", "Proofs"),
+        ("proofs.html", "The Lean trees", "The Lean trees"),
         ("proofs-old.html", "Top-down proofs", "Top-down proofs"),
     ):
         p = os.path.join(site_dir, new_name)

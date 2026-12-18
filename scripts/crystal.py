@@ -254,12 +254,12 @@ from site_words import sw
 tpl = open('scripts/crystal_template.html', encoding='utf-8').read()
 OUT = os.path.join('site', 'proofs.html' if WHICH == 'new' else 'proofs-old.html')   # the pages, as GitHub Pages serves them
 os.makedirs('site', exist_ok=True)
-HEADING = sw('nav.proofs') if WHICH == 'new' else sw('nav.proofs_old')
+HEADING = sw('proofs.heading') if WHICH == 'new' else sw('nav.proofs_old')
 TITLE = f'{HEADING} — {site_common.SITE_TITLE}'
 if WHICH == 'new':
     tpl = (
-        tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
-           .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + html.escape(HEADING) + '</h1>')
+        tpl.replace('<title>The Lean trees</title>', '<title>' + html.escape(TITLE) + '</title>')
+           .replace('<h1>The Lean trees</h1>', '<h1>' + html.escape(HEADING) + '</h1>')
     )
     subbar = site_common.section_line('method', 'proofs', prefix='')
     CRYSTAL_BELOW_MENU = (
@@ -272,8 +272,8 @@ if WHICH == 'new':
 else:
     crumb = site_common.breadcrumb([('Method', 'method.html'), (sw('nav.proofs'), 'proofs.html')], HEADING)
     tpl = (
-        tpl.replace('<title>the framework: the Lean crystal</title>', '<title>' + html.escape(TITLE) + '</title>')
-           .replace('<h1>the framework: the Lean crystal</h1>', '<h1>' + html.escape(HEADING) + '</h1>\n' + crumb)
+        tpl.replace('<title>The Lean trees</title>', '<title>' + html.escape(TITLE) + '</title>')
+           .replace('<h1>The Lean trees</h1>', '<h1>' + html.escape(HEADING) + '</h1>\n' + crumb)
     )
     subbar = ''
     CRYSTAL_BELOW_MENU = (

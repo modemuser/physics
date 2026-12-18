@@ -34,6 +34,7 @@ def test_target_H_188_schrodinger_slow_limit() -> None:
         s = schrodinger.slow_limit_sample(mass=mass)
         lhs = alphabet.i() * s.hbar * np.asarray(s.dt_psi, dtype=complex)
         rhs = -(s.hbar ** 2) / (2.0 * mass) * np.asarray(s.lap_psi, dtype=complex) + np.asarray(s.potential) * np.asarray(s.psi, dtype=complex)
+        # tolerance: 1e-6 allows finite-step / long-wavelength O((k a)^2) discretization residual in the slow walk limit
         assert float(np.max(np.abs(lhs - rhs))) < 1e-6, mass
 
 
@@ -51,6 +52,7 @@ def test_target_H_189_commutation_uncertainty() -> None:
     for psi in states:
         psi_arr = np.asarray(psi, dtype=complex)
         comm = np.asarray(x_op(p_op(psi_arr)), dtype=complex) - np.asarray(p_op(x_op(psi_arr)), dtype=complex)
+        # tolerance: 1e-9 allows numerical operator / float64 rounding on walk states
         assert float(np.max(np.abs(comm - alphabet.i() * hbar * psi_arr))) < 1e-9
         assert commutation.uncertainty_product_over_hbar(psi_arr) >= 0.5
 
@@ -63,6 +65,7 @@ def test_target_H_190_ehrenfest_theorem_limit() -> None:
     samples = schrodinger.ehrenfest_samples()
     assert len(samples) >= 2
     for s in samples:
+        # tolerance: 1e-6 allows wavepacket-width / discrete time-step truncation in the Ehrenfest limit
         assert abs(s.d_exp_p_dt - (-s.exp_grad_v)) < 1e-6
         assert abs(s.d_exp_x_dt - s.exp_p / s.mass) < 1e-6
 
@@ -73,6 +76,7 @@ def test_target_H_191_aharonov_bohm_phase() -> None:
     Delta phi = q Phi_B / hbar around a field-free solenoid on the gauged walk."""
     from physics.observer.quantum import aharonov_bohm  # type: ignore[attr-defined]
     for flux in (0.25, 0.5, 1.0, 2.5, -1.7):
+        # tolerance: 1e-9 allows numerical path-phase / float64 rounding around the solenoid
         assert abs(aharonov_bohm.phase_per_flux(flux=flux) - 1.0) < 1e-9, flux
 
 
@@ -87,6 +91,7 @@ def test_target_H_192_feynman_path_integral() -> None:
             alphabet.i() * mass * ((x_b - x_a) ** 2) / (2.0 * hbar * t)
         )
         pred = path_integral.discrete_propagator(x_a=x_a, x_b=x_b, t=t, mass=mass)
+        # tolerance: 1e-6 allows discrete-lattice time-slicing convergence error against the continuum propagator
         assert abs(pred - want) < 1e-6 * abs(want), (x_a, x_b, t, mass, pred, want)
 
 
@@ -95,6 +100,7 @@ def test_target_H_130_hong_ou_mandel_dip() -> None:
     """Target (Hong, Ou, Mandel 1987, doi:10.1103/PhysRevLett.59.2044): two indistinguishable photons at a
     50:50 beam splitter give unit dip visibility V = 1 and zero coincidence probability P_c = 0 dynamically."""
     from physics.observer.quantum import hom  # type: ignore[attr-defined]
+    # tolerance: 1e-6 allows numerical wavepacket overlap / beam-splitter evolution rounding
     assert abs(hom.dip_visibility() - 1.0) < 1e-6
     assert abs(hom.coincidence_probability()) < 1e-6
 

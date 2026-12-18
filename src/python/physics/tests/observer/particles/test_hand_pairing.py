@@ -46,14 +46,13 @@ def test_lepton_rule_gives_two_ninths_and_r_one() -> None:
 
 
 def test_lepton_rule_against_measured() -> None:
-    """The measured leptons (pole masses) sit on the rule's delta and r within one PDG error; the masses the form gives
-    from (delta, r) match the measured ratios to the tau within a part in ten thousand."""
+    """The measured leptons (pole masses) sit on the rule's delta and r within one PDG error (the mass ratios are
+    checked canonically in test_koide_table.py::test_T3_the_lepton_mass_ratios).
+    tolerance: 1 sigma propagated from PDG charged-lepton mass uncertainties (quark_angle.triple)."""
     t = QA.triple("leptons")
     p = H.prediction("leptons", "triangle")
     assert abs(t.delta - p["delta"]) < t.delta_err
     assert abs(t.r - p["r"]) < t.r_err
-    for got, want in zip(p["ratios"], H.measured_ratios("leptons", "quoted")):
-        assert abs(got / want - 1) < 10 ** -4, (got, want)
 
 
 def test_rules_tried_on_the_leptons() -> None:
@@ -137,7 +136,8 @@ def _quark_ratios_today() -> str:
 @expected_failure(_quark_ratios_today)
 def test_target_the_quark_mass_ratios_come_from_the_rule() -> None:
     """Target (PDG, the quark masses run to one scale): the form at the rule's (delta, r = 1) gives each quark triple's
-    mass ratios, i.e. its (delta, r) within three of their PDG errors, as the leptons' within one."""
+    mass ratios, i.e. its (delta, r) within three of their PDG errors, as the leptons' within one.
+    tolerance: 3 sigma (99.7% PDG interval propagated from quark masses run to one scale; 1 sigma for leptons in test_lepton_rule_against_measured)."""
     for sector in ("up", "down"):
         t, p = QA.triple(sector, "common"), H.prediction(sector, "triangle")
         assert abs(t.delta - p["delta"]) <= 3 * t.delta_err and abs(t.r - p["r"]) <= 3 * t.r_err, sector

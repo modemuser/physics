@@ -12,6 +12,9 @@ its own (so the limits here are a second or two):
      line at the end, and is run with `--level 2` (the flag of tools/levels.py);
   e. a knock sweep's child (test_light_lead.run_child, which run_knocked and test_found_meetings.run_module_with start
      their children through) that outlives its timeout is stopped and reported as a failure naming it.
+  f. a test that leaves the ledger changed (a setting set and not put back) is a FAIL naming the setting, and the run
+     puts the ledger back, so the next test starts from the settings the run started with (the stall of 18 Dec: one
+     override that did not give back what it took switched the disk cache off for every test after it).
 A module's own TIME_LIMIT is its tests' limit (b states it once with --limit and once with TIME_LIMIT).
 
 Run:  PYTHONPATH=src/python python -m physics.tests.test_run_all
@@ -150,6 +153,22 @@ def test_a_knock_child_past_its_timeout_is_stopped_and_reported_by_name() -> Non
             assert "throwaway.sleeps" in str(e), e
         else:
             raise AssertionError(f"{check.__name__} passed a table with a timed-out child")
+
+
+def test_a_test_that_leaves_a_setting_changed_fails_and_the_ledger_is_put_back() -> None:
+    """f. The first test sets a switch and does not put it back: FAIL, the setting named. The second, run after it,
+    reads the default again and passes; the run's exit code is not 0."""
+    src = ("from physics import config\n"
+           "def test_a_leaves_a_setting_changed() -> None:\n"
+           "    config.set('meeting_weights', 'wave')\n"
+           "def test_b_reads_the_default() -> None:\n"
+           "    assert config.get('meeting_weights') == config.DEFAULTS['meeting_weights'].value\n")
+    rc, out, _ = _run({"throwaway_leak": src})
+    lines = out.splitlines()
+    bad = [s for s in lines if s.startswith("FAIL") and "test_a_leaves_a_setting_changed" in s]
+    assert len(bad) == 1 and "left the ledger changed: meeting_weights" in bad[0], out
+    assert any(s.startswith("ok") and "test_b_reads_the_default" in s for s in lines), out
+    assert rc != 0, (rc, out)
 
 
 def main() -> int:

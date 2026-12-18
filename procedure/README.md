@@ -43,6 +43,12 @@ the private firm rules it says (`private`, a list), a title, a short line, a bod
 (`path::function`, run by `physics.tests.run_all` or `tools/check.sh`) and, for what no code holds yet, `discipline`
 with the reason. A part that moves from discipline to code gets its check first, then its `held_by`.
 
+**Citations.** A published work is cited as the papers cite it: by the key of its one entry in `paper/refs.bib`,
+written `[@key]` after the authors and year the sentence gives (several works as `[@a; @b]`); never a pasted link.
+The site's page goes through the papers' own citation pass (`tools/citations.py`: pandoc's citeproc, the same style),
+so the mark is a number in order of first citation and the works are listed under References at the foot of the page.
+`METHOD.md` shows the same numbers, linked to the same list, written by the same pass.
+
 **The private list.** The working list of firm rules is kept privately, with the wording and the reasons as they were
 said. Each private rule is said by one section at most, or named in `private_only` with the reason. When the private
 list is on the machine (located by `<home>/.config/physics/procedure.toml` or `PROCEDURE_MD`), the test checks that

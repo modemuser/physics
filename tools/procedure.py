@@ -6,7 +6,9 @@
                           target not reached an expected failure)
     failed_prediction()   the line on a prediction that failed
     render_short()        the method's steps and each section's short line
-    render_method()       METHOD.md: the essay (preface, sections) and the closing table, what holds each principle
+    render_method()       METHOD.md: the essay (preface, sections), the closing table, what holds each principle, and
+                          the references; render_method(site=True) is the same page as pandoc reads it for the site
+    cite_keys()           the keys of paper/refs.bib the method cites ([@key]), in order of first citation
     lab_notes_missing(t)  the sections a run's lab notes lack: searched first, predictions (before results), results, slips
     private_firm_count()  how many firm rules the private list holds, or None when it is not on this machine
     private_rule_numbers() the private list's rule numbers, in order, or None
@@ -32,6 +34,9 @@ import sys
 import tomllib
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import citations  # noqa: E402  (the one citation pass of the pages: pandoc --citeproc on paper/refs.bib)
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "procedure" / "rules.toml"
@@ -89,8 +94,47 @@ def _paragraphs(text: str) -> list[str]:
     return out
 
 
-def render_method() -> str:
+def _page_prose() -> list[str]:
+    """The page's prose in the order it is shown: the preface, each section's body, the closing sentence."""
+    d = data()
+    return [str(d["preface"])] + [str(s["body"]) for s in sections()] + [str(d["closing"])]
+
+
+def cite_keys() -> list[str]:
+    """The works the method cites, by their keys in paper/refs.bib, in order of first citation."""
+    return citations.cited_keys("\n".join(_page_prose()))
+
+
+def _references(keys: list[str]) -> str:
+    """The list of references as pandoc's citeproc writes it (tools/citations.py: the papers' style, the papers'
+    bibliography). On a machine without pandoc the list METHOD.md already carries is kept, so the page can still be
+    compared with its source; test_procedure.py holds that list against paper/refs.bib either way."""
+    made = citations.references_markdown(keys)
+    if made is None:
+        old = METHOD.read_text() if METHOD.is_file() else ""
+        if f"\n## {citations.REFERENCES}\n" not in old:
+            raise RuntimeError("METHOD.md's references are written by pandoc --citeproc: pandoc is not on this machine")
+        made = old.split(f"\n## {citations.REFERENCES}\n", 1)[1].lstrip("\n")
+    return made
+
+
+def _numbered(text: str, keys: list[str]) -> str:
+    """A citation [@key] as its numbered mark, linked to its entry in the references: \\[[n](#ref-key)\\]."""
+    def mark(m: re.Match[str]) -> str:
+        ks = re.findall("@(" + citations.KEY + ")", m.group(1))
+        return "\\[" + ", ".join(f"[{keys.index(k) + 1}](#ref-{k})" for k in ks) + "\\]"
+    return citations.CITATION.sub(mark, text)
+
+
+def render_method(site: bool = False) -> str:
     """METHOD.md, whole, from procedure/rules.toml; regenerated from it, never edited by hand.
+
+    A published work is cited by the key of its entry in paper/refs.bib, the papers' one bibliography: [@key] in
+    rules.toml, after the authors and year the sentence gives. On METHOD.md the key shows as its number, in order of
+    first citation, linked to the work's entry under References at the foot of the page; the entries are written by
+    pandoc's citeproc with the papers' style (tools/citations.py). With site=True the page is given as pandoc reads
+    it for the site (scripts/webbook.py): the keys left as they are, no list, so that the same pass that numbers the
+    papers' citations numbers and lists these.
 
     How the page is written (17 Dec). The method page is an essay of a few pages (about 1500 to 3200 words) on what is
     new in the method, for a reader of scientific method and knowledge engineering: how a claim is made, checked and
@@ -105,6 +149,7 @@ def render_method() -> str:
     principle: the checks (`held_by`) or what no code holds yet and why (`discipline`). procedure/README.md says the
     same; test_procedure.py holds it."""
     d = data()
+    keys = cite_keys()
     out = ["# Method", "", METHOD_HEADER, ""]
     for p in _paragraphs(d["preface"]):
         out += [p, ""]
@@ -121,7 +166,10 @@ def render_method() -> str:
         if s.get("discipline"):
             cell += ("; " if cell else "") + f"*Not yet held by code: {s['discipline']}.*"
         out.append(f"| [{s['number']}. {s['title']}](#rule-{s['number']}) | {cell} |")
-    return "\n".join(out).rstrip() + "\n"
+    text = "\n".join(out).rstrip() + "\n"
+    if site or not keys:
+        return text
+    return _numbered(text, keys) + f"\n## {citations.REFERENCES}\n\n" + _references(keys)
 
 
 def lab_notes_missing(text: str) -> list[str]:

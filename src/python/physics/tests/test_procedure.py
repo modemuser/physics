@@ -43,6 +43,9 @@ with the reason.
     test_the_record_search_ranks_all_words_and_newest_first   the record search: all words first, then the newest
     test_the_method_names_each_borrowed_method_with_its_tool  the section of methods from software engineering names
                                                         the seven, each with its tool, held by the tool's tests
+    test_the_method_cites_published_work_by_key         a published work is cited by its key in paper/refs.bib
+                                                        ([@key]), never by a pasted link or a bare author and year;
+                                                        METHOD.md lists each cited work once, whole, under References
     the tool tools/brief.py (checked as a tool; no principle requires it), and the runs' notes:
     test_the_brief_opens_with_the_three_lines_and_a_fourth, test_the_brief_carries_its_search, ...
     test_every_run_has_its_lab_notes                    every tracked run from 2700: searched, predictions, results, slips
@@ -474,7 +477,10 @@ def _shouting(text: str) -> list[str]:
 
 
 def test_the_method_does_not_shout() -> None:
-    found = {"METHOD.md": _shouting(_method()), "home": _shouting(_home_method())}
+    # the page's own words: an entry of its references carries the cited work's title and venue as published (IEEE,
+    # SIGPLAN), names of sources, and is written by the citation pass from paper/refs.bib, not by the method
+    own = _method().split("\n## References\n", 1)[0]
+    found = {"METHOD.md": _shouting(own), "home": _shouting(_home_method())}
     assert found == {"METHOD.md": [], "home": []}, found
 
 
@@ -867,6 +873,83 @@ def test_the_method_names_each_borrowed_method_with_its_tool() -> None:
             bad.append(f"{method}: not held by {test}")
     assert bad == [], bad
     assert f"## {s['number']}. {BORROWED_TITLE}" in _method(), "METHOD.md does not show the section"
+
+
+# Published work on the method page is cited as the papers cite it (the owner, 18 Dec: "there are citations that are
+# just links to DOIs ... We have standards!"): by the key of its one entry in paper/refs.bib, written [@key] in
+# rules.toml. The author and year in the sentence are made from that entry, and the page ends with the list of
+# references, each whole and with its DOI, numbered in order of first citation (the site's page numbers them the same
+# way, by the papers' own citation pass).
+CITE_KEY = r"\[@([A-Za-z0-9:_-]+)\]"
+BIB_FIELDS = {"article": ("author", "title", "journal", "volume", "pages", "year", "doi"),
+              "inproceedings": ("author", "title", "booktitle", "pages", "year", "doi"),
+              "book": ("author", "title", "publisher", "year")}
+
+
+def _rules_prose() -> list[str]:
+    d = _data()
+    out = [str(d["preface"]), str(d["closing"])]
+    for s in _sections():
+        out += [str(s["short"]), str(s["body"]), str(s.get("discipline", ""))]
+    return [_para(x) for x in out]
+
+
+def _bib() -> dict[str, tuple[str, dict[str, str]]]:
+    text = (ROOT / "paper" / "refs.bib").read_text(encoding="utf-8")
+    out: dict[str, tuple[str, dict[str, str]]] = {}
+    for m in re.finditer(r"(?ms)^@(\w+)\{([^,\s]+),(.*?)^\}", text):
+        fields = {k.lower(): v for k, v in re.findall(r"(?m)^\s*(\w+)\s*=\s*\{(.*)\},?\s*$", m.group(3))}
+        out[m.group(2)] = (m.group(1).lower(), fields)
+    return out
+
+
+def test_the_method_cites_published_work_by_key() -> None:
+    """Target: every published work the method names is cited by the key of its entry in paper/refs.bib ([@key] in
+    rules.toml), the entry whole (authors, title, where it appeared, year, and its DOI where it has one). No link to
+    doi.org is pasted into the method's source, and none stands on METHOD.md outside its list of references; no
+    author and year stand in parentheses without a key. METHOD.md ends with References: one entry a cited work, in
+    order of first citation, each cited, each reached by the link at its citation."""
+    prose = _rules_prose()
+    assert "doi.org" not in RULES.read_text(), "rules.toml pastes a link to doi.org; cite the work by its key, [@key]"
+    bare: list[str] = []
+    for text in prose:
+        flat = re.sub(r"\]\([^)]*\)", "]", text)                    # a link's address is not the sentence
+        for m in re.finditer(r"\(([^()]*)\)", flat):
+            for part in m.group(1).split(";"):
+                if re.search(r"\b[A-Z][A-Za-z]+\b.*\b(?:1[5-9]|20)\d\d\b", part) and not re.search(CITE_KEY, part):
+                    bare.append(part.strip())
+    assert bare == [], f"an author and year with no key in rules.toml: {bare}"
+    keys: list[str] = []
+    for text in prose:
+        for k in re.findall(CITE_KEY, text):
+            if k not in keys:
+                keys.append(k)
+    assert keys, "the method cites no published work by key"
+    bib = _bib()
+    unknown = [k for k in keys if k not in bib]
+    assert unknown == [], f"keys with no entry in paper/refs.bib: {unknown}"
+    lacking = {k: [f for f in BIB_FIELDS.get(bib[k][0], ("author", "title", "year")) if not bib[k][1].get(f)]
+               for k in keys}
+    assert not any(lacking.values()), f"entries not whole: { {k: v for k, v in lacking.items() if v} }"
+    method = _method()
+    assert "[@" not in method, "METHOD.md shows a raw citation key"
+    assert method.count("\n## References\n") == 1, "METHOD.md has no References section (or more than one)"
+    text, refs = method.split("\n## References\n", 1)
+    assert "doi.org" not in text, "METHOD.md links to doi.org outside its references"
+    cited: list[str] = []
+    for k in re.findall(r"\]\(#ref-([A-Za-z0-9:_-]+)\)", text):
+        if k not in cited:
+            cited.append(k)
+    listed = re.findall(r'(?m)^<a id="ref-([A-Za-z0-9:_-]+)"></a>', refs)
+    assert cited == keys, f"METHOD.md cites {cited}; rules.toml cites {keys}"
+    assert listed == keys, f"METHOD.md lists {listed}; cited, in order of first citation: {keys}"
+    entries = [e for e in refs.strip().split("\n\n") if e.strip()]
+    assert len(entries) == len(keys), f"{len(entries)} entries for {len(keys)} works"
+    for n, (k, entry) in enumerate(zip(keys, entries), 1):
+        assert entry.startswith(f'<a id="ref-{k}"></a>[{n}] '), (k, entry[:60])
+        doi = bib[k][1].get("doi")
+        assert not doi or f"https://doi.org/{doi}" in entry, f"{k}: its DOI is not in its entry"
+        assert bib[k][1]["year"] in entry, (k, entry)
 
 
 

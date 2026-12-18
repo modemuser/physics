@@ -792,6 +792,46 @@ def check_method_titles(site_dir: str, txt: str) -> None:
     assert bad == [], f"links to #rule-n that do not resolve: {bad}"
 
 
+def check_method_citations(site_dir: str) -> None:
+    """Target (the owner, 18 Dec: "there are citations that are just links to DOIs ... We have standards!"): the
+    method page cites published work as the papers do: a numbered mark at the citation, linked to the page's list of
+    references; one entry a work, whole and with its DOI, numbered in order of first citation; every entry cited, every
+    citation with its entry; and no link to doi.org anywhere but in that list."""
+    import tomllib
+    txt = open(os.path.join(site_dir, "method.html"), encoding="utf-8").read()
+    with open(os.path.join(ROOT, "procedure", "rules.toml"), "rb") as f:
+        rules = tomllib.load(f)
+    prose = [rules["preface"]] + [s["body"] for s in rules["section"]] + [rules["closing"]]
+    keys: list[str] = []
+    for k in re.findall(r"\[@([A-Za-z0-9:_-]+)\]", "\n".join(prose)):
+        if k not in keys:
+            keys.append(k)
+    assert keys, "the method cites no published work by key (procedure/rules.toml, [@key])"
+    assert 'id="refs"' in txt, "method.html has no list of references"
+    body, refs = txt.split('id="refs"', 1)
+    refs = refs.split("</article>", 1)[0]
+    assert "doi.org" not in body, "method.html links to doi.org outside its list of references"
+    assert "[@" not in body, "method.html shows a raw citation key"
+    assert re.search(r'<h[1-3][^>]*>References</h[1-3]>\s*<div $', body), "the list of references has no heading References"
+    cited: list[str] = []
+    for k, n in re.findall(r'<a href="#ref-([^"]+)"[^>]*>(\d+)</a>', body):
+        if k not in cited:
+            cited.append(k)
+        assert int(n) == cited.index(k) + 1, f"method.html: {k} is marked [{n}], not in order of first citation"
+    listed = re.findall(r'<div id="ref-([^"]+)" class="csl-entry"', refs)
+    assert cited == keys, f"method.html cites {cited}; rules.toml cites {keys}"
+    assert listed == keys, f"method.html lists {listed}; cited, in order of first citation: {keys}"
+    bib = open(os.path.join(ROOT, "paper", "refs.bib"), encoding="utf-8").read()
+    for k in keys:
+        m = re.search(r"(?ms)^@\w+\{" + re.escape(k) + r",(.*?)^\}", bib)
+        assert m, f"{k}: no entry in paper/refs.bib"
+        doi = re.search(r"(?m)^\s*doi\s*=\s*\{(.*)\},?\s*$", m.group(1))
+        entry = refs.split(f'<div id="ref-{k}"', 1)[1].split('<div id="ref-', 1)[0]
+        if doi:
+            assert f'href="https://doi.org/{doi.group(1)}"' in entry, f"method.html: {k}'s entry does not link its DOI"
+    print(f"ok  the method page cites {len(keys)} works by key, each listed once with its DOI")
+
+
 def check_cited(site_dir: str) -> None:
     """The rule of addresses (a section by its key, a result by its id; no list of sent links): every key stands in
     book.html and every record has its claims page; book.html#bell and claims/CRY-2094.html are instances."""
@@ -2247,6 +2287,7 @@ def main() -> int:
     check_titles(site_dir)
     check_abstract_and_title_from_latex(site_dir)
     check_method(site_dir)
+    check_method_citations(site_dir)
     check_front_page(site_dir)
     check_start_here_card(site_dir)
     check_status_menu_order(site_dir)

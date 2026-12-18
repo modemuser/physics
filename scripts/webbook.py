@@ -17,33 +17,8 @@ SITE = root + '/site'   # the pages are written here, as GitHub Pages serves the
 # All webbook styles live in SITE_CSS (tools/site_common.py) so every page uses the house style.
 
 # Citations: pandoc --citeproc on paper/refs.bib, numbered in order of first citation (as BibTeX's unsrt does in the PDFs).
-# No CSL file ships with pandoc offline, so the style is kept here and written next to the temporary input.
-CSL = """<?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
-  <info><title>Numeric, order of citation (unsrt-like)</title><id>webbook-numeric</id><updated>2026-12-10T00:00:00+00:00</updated></info>
-  <macro name="author"><names variable="author"><name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/><substitute><names variable="editor"/><text variable="publisher"/></substitute></names></macro>
-  <macro name="year"><choose><if variable="issued"><date variable="issued"><date-part name="year"/></date></if></choose></macro>
-  <citation collapse="citation-number">
-    <sort><key variable="citation-number"/></sort>
-    <layout prefix="[" suffix="]" delimiter=", "><group delimiter=", "><text variable="citation-number"/><text variable="locator"/></group></layout>
-  </citation>
-  <bibliography second-field-align="flush" entry-spacing="0">
-    <layout suffix=".">
-      <text variable="citation-number" prefix="[" suffix="] "/>
-      <group delimiter=", ">
-        <text macro="author"/>
-        <text variable="title" quotes="true"/>
-        <choose>
-          <if type="book"><text variable="publisher"/></if>
-          <else><group delimiter=" "><text variable="container-title" form="short" font-style="italic"/><text variable="volume" font-weight="bold"/><text variable="page"/></group></else>
-        </choose>
-        <text macro="year" prefix="(" suffix=")"/>
-        <choose><if variable="DOI"><text variable="DOI" prefix="https://doi.org/"/></if><else-if variable="URL"><text variable="URL"/></else-if></choose>
-      </group>
-    </layout>
-  </bibliography>
-</style>
-"""
+# The style and the pass's arguments are tools/citations.py's (no CSL file ships with pandoc offline; it is written next to the temporary input).
+from citations import citeproc_args   # the one citation pass (tools/citations.py), shared with the method page
 
 REPO_URL = 'https://github.com/modemuser/physics'   # home: the repository, where the README is the front door
 
@@ -300,6 +275,9 @@ def build(tex_name, out_name, page, title):
     md = tex_name.endswith('.md')   # a Markdown page at the repository's root (HOW-IT-WAS-MADE.md), else a paper in paper/
     src = f'{root}/{tex_name}' if md else f'{root}/paper/{tex_name}'
     raw_src = open(src).read()
+    if page == 'method':   # the page as pandoc reads it: the citations still keys ([@key]), numbered and listed by the same pass as the papers'
+        import procedure
+        raw_src = procedure.render_method(site=True)
     md_title = ''
     if md:
         md_title, tex = _prep_markdown(raw_src)
@@ -355,14 +333,12 @@ $body$
 {site_common.theme_toggle_script()}
 </body></html>'''
     open(d + '/tpl.html', 'w').write(tpl)
-    open(d + '/numeric.csl', 'w').write(CSL)
     # metadata for the Lua filter
     open(d + '/meta.yaml', 'w').write('---\nwblive:\n' + ''.join(f'  {k}: "{v}"\n' for k, v in live.items()) + '---\n')
     cmd = ['pandoc', '-f', 'markdown' if md else READ_LATEX, '-t', 'html5', '--math-method=mathml', '--template', d + '/tpl.html', '--metadata-file', d + '/meta.yaml',
            '-M', 'wbkind=' + ('essay' if md else 'book' if page == 'book' else 'questions' if page in ('questions', 'answers') else 'paper'),
            '--lua-filter', root + '/scripts/webbook.lua',
-           '--citeproc', '--bibliography', root + '/paper/refs.bib', '--csl', d + '/numeric.csl',
-           '-M', 'reference-section-title=References', '-M', 'link-citations=true', '--wrap=none', '-o', d + '/out.html', inp]
+           *citeproc_args(d + '/numeric.csl'), '--wrap=none', '-o', d + '/out.html', inp]
     if md and md_title:
         cmd.extend(['-M', f'title={md_title}'])
     t = _pandoc_cached(cmd, d, d + '/out.html')   # pandoc writes beside its input: a page in site/ is only ever whole

@@ -9,6 +9,7 @@ from physics.math import kind as particles
 from physics.modem.translation import unification as U
 from physics.data import pdg as M
 from physics.observer import dictionary
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_the_normalisation_of_hypercharge_is_counted_on_the_roots() -> None:
@@ -64,9 +65,20 @@ def test_with_the_light_content_the_three_couplings_do_not_meet() -> None:
 
 def test_alpha_s_from_the_alpha_1_alpha_2_meeting_differs_from_the_hinges() -> None:
     """alpha_3(M_Z) from the alpha_1 = alpha_2 meeting: 1/alpha_3 = 4638/109 - 7 (432/109) = 1614/109 = 14.81,
-    against the hinge's 10. (No measured alpha_s(M_Z) in data.pdg to compare with.)"""
+    against the hinge's 10. (Compared against PDG alpha_s(M_Z) in test_target_alpha_s_at_mz_from_the_alpha_1_alpha_2_meeting.)"""
     assert U.predicted_inverse_coupling(U.meeting(1, 2), 3) == Fraction(1614, 109)
     assert U.hinge_inverse_couplings()[2] == 10
+
+
+@expected_failure("one-loop running from the alpha_1 = alpha_2 meeting gives 1/alpha_3(M_Z) = 1614/109, so "
+                  "alpha_s(M_Z) = 109/1614 = 0.0675, against the PDG's 0.1180(9) (56 sigmas below)")
+def test_target_alpha_s_at_mz_from_the_alpha_1_alpha_2_meeting() -> None:
+    """Target (PDG 2024, review 9, eq. 9.25; physics.data.pdg row alpha_s_mz): alpha_s(M_Z) from running down from
+    the alpha_1 = alpha_2 meeting with the package's one-loop coefficients.
+    tolerance: 3 sigma of the PDG error (0.0675 vs 0.1180(9), -56 sigma)."""
+    meas = M.review("alpha_s_mz")
+    alpha_s = 1 / float(U.predicted_inverse_coupling(U.meeting(1, 2), 3))
+    assert abs(alpha_s - meas.value) <= 3 * meas.error_positive, (alpha_s, meas)
 
 
 def test_sin2_from_the_hinges_alpha_em_and_alpha_s_differs_from_the_hinges() -> None:
@@ -98,11 +110,7 @@ def test_where_alpha_1_and_alpha_2_meet_the_x_roots_give_the_proton_about_ten_to
 
 
 def main() -> int:
-    for name, fn in list(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

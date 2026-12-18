@@ -15,6 +15,7 @@ import sys
 from fractions import Fraction
 
 from physics import config
+from physics.math import alphabet
 from physics.observer.nuclei import deformation as D
 from physics.data import iaea
 from physics.observer.nuclei import rotor as R
@@ -281,7 +282,7 @@ def _measured_be2_betas() -> dict[tuple[int, int], float]:
                 A = Z + N
                 b_up = 5.0 * b_wu * 0.0594 * (A ** (4.0 / 3.0))
                 r0 = 1.2 * (A ** (1.0 / 3.0))
-                out.setdefault((Z, N), 4.0 * math.pi / (3.0 * Z * r0 * r0) * math.sqrt(b_up))
+                out.setdefault((Z, N), 4.0 * alphabet.half_turn() / (3.0 * Z * r0 * r0) * math.sqrt(b_up))
     return out
 
 

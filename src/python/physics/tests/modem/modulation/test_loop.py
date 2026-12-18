@@ -184,10 +184,11 @@ def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_show
     from physics.modem.screen import quasicrystal as H
     W = H.window()
     phi = alphabet.phi()
-    r_exact = 2 * math.cos(math.pi / 5) * math.sqrt(2 / 5)
-    area_exact = 5 * r_exact ** 2 * math.sin(math.pi / 5)
+    half_turn = alphabet.half_turn()
+    r_exact = 2 * math.cos(half_turn / 5) * math.sqrt(2 / 5)
+    area_exact = 5 * r_exact ** 2 * math.sin(half_turn / 5)
     assert abs(r_exact - phi * math.sqrt(2 / 5)) < 1e-12
-    assert abs(area_exact - 2 * phi ** 2 * math.sin(math.pi / 5)) < 1e-12
+    assert abs(area_exact - 2 * phi ** 2 * math.sin(half_turn / 5)) < 1e-12
     radii = [math.hypot(x, y) for x, y in W]
     assert len(W) == 10 and max(radii) - min(radii) < 1e-9 and abs(radii[0] - r_exact) < 1e-9
     assert abs(H.area(W) - area_exact) < 1e-9

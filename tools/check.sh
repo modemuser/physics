@@ -68,6 +68,7 @@ echo "== Gate 5: Forbidden words & no measured-value comparisons in src/lean/Phy
 echo "== Gate 5b: Site navigation (procedure rule 12; when site/ is built) =="
 if [ -d site ]; then
   "$PYTHON" tools/check_site_nav.py
+  "$PYTHON" tools/test_addresses.py   # addresses hang on keys and ids: a section's /s/<key>.html, a result's id
 else
   echo "(site/ not built: tools/build_site.sh first; skipping tools/check_site_nav.py)"
 fi

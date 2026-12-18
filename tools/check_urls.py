@@ -212,19 +212,55 @@ def run_check(site_dir: str, urls_path: str, redirects_path: str) -> tuple[int, 
     return len(entries), failures
 
 
-# While we build (until cloud merges into main), only the addresses given in correspondence must stay alive; every other
-# address and anchor may change, and a broken one is listed, not a failure (the owner, 16 Dec). From that merge on, every
-# published address never dies again: then every failure counts.
-GIVEN_IN_CORRESPONDENCE = (
-    "https://physics.misera.org/book.html#bell",
-    "https://physics.misera.org/claims/CRY-2094.html",
-)
+SECTION_STUB_RE = re.compile(r"/s/([^/]+)\.html$")
+RESULT_RE = re.compile(r"/claims/[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+\.html$")
+OBSERVATION_RE = re.compile(r"H-\d+$")
+RULE_RE = re.compile(r"rule-\d+$")
 
 
-def split_failures(failures: list[tuple[str, str]]) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
-    """(the broken addresses given in correspondence, the other broken addresses)"""
-    holy = [(u, e) for u, e in failures if u in GIVEN_IN_CORRESPONDENCE]
-    return holy, [(u, e) for u, e in failures if u not in GIVEN_IN_CORRESPONDENCE]
+class AddressRule:
+    """Which addresses are promised (the owner, 18 Dec). No list of sent links is kept; the rule says it:
+    a section's address is /s/<key>.html for a key of registry/headlines.json or a retired one
+    (registry/retired-sections.json), and the book's own address at the key, book.html#<key>, the form given out before
+    the forwarding pages; a result's is claims/<id>.html; an observation's is status/observations.html#H-<n>; a rule's
+    is method.html#rule-<n>. A promised address that fails is a failure of the build. Every other address, and every
+    anchor inside a section, is free: a broken one is listed, not a failure."""
+
+    def __init__(self, keys: set[str]) -> None:
+        self.keys = set(keys)
+
+    @classmethod
+    def read(cls, root: str = ROOT) -> "AddressRule":
+        keys: set[str] = set()
+        for name in ("headlines.json", "retired-sections.json"):
+            p = os.path.join(root, "registry", name)
+            if os.path.isfile(p):
+                keys |= {h["key"] for h in json.load(open(p, encoding="utf-8")) if h.get("key")}
+        return cls(keys)
+
+    def kind(self, url: str) -> str | None:
+        """'section', 'result', 'observation' or 'rule' for a promised address; None for a free one."""
+        path, anchor = split_url(url)
+        m = SECTION_STUB_RE.match(path)
+        if m:
+            return "section" if m.group(1) in self.keys and anchor in (None, m.group(1)) else None
+        if path == "/book.html" and anchor in self.keys:
+            return "section"
+        if RESULT_RE.match(path) and anchor is None:
+            return "result"
+        if path == "/status/observations.html" and anchor and OBSERVATION_RE.match(anchor):
+            return "observation"
+        if path == "/method.html" and anchor and RULE_RE.match(anchor):
+            return "rule"
+        return None
+
+
+def split_failures(failures: list[tuple[str, str]], rule: AddressRule | None = None
+                   ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """(the broken promised addresses, the other broken addresses)"""
+    rule = rule or AddressRule.read()
+    holy = [(u, e) for u, e in failures if rule.kind(u)]
+    return holy, [(u, e) for u, e in failures if not rule.kind(u)]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -248,17 +284,20 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     total, failures = run_check(site_dir, urls_path, redirects_path)
-    holy, free = split_failures(failures)
+    rule = AddressRule.read(root)
+    urls_data = json.load(open(urls_path, encoding="utf-8"))
+    n_promised = sum(bool(rule.kind(u)) for k in ("urls", "legacy_redirects", "external_seeded") for u in urls_data.get(k) or [])
+    holy, free = split_failures(failures, rule)
     if free:
-        print(f"URL check: {len(free)} of {total} addresses moved (free while we build), e.g.:")
+        print(f"URL check: {len(free)} of {total} addresses moved (free: no section's, result's, observation's or rule's address), e.g.:")
         for u, err in free[:10]:
             print(f"  moved {u} -> {err}")
     if holy:
-        print(f"URL check FAILED: an address given in correspondence is broken:")
-        for u, err in holy:
-            print(f"  BROKEN {u} -> {err}")
+        print(f"URL check FAILED: {len(holy)} promised addresses (a section's key, a result's id, an observation, a rule) are broken:")
+        for u, err in holy[:40]:
+            print(f"  BROKEN {rule.kind(u)} {u} -> {err}")
         return 1
-    print(f"URL check passed: the {len(GIVEN_IN_CORRESPONDENCE)} addresses given in correspondence resolve; {total - len(free)} of {total} in all.")
+    print(f"URL check passed: the {n_promised} promised addresses (sections by key, results by id, observations, rules) resolve; {total - len(free)} of {total} in all.")
     return 0
 
 

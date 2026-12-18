@@ -571,7 +571,7 @@ def build(site_dir: str) -> str:
 \\[ [E_a, E_h] = \\varepsilon(a, h)\\, E_{{a+h}}, \\qquad w(\\gamma) = g^k \\prod_{{n=1}}^{{N}} \\eta(a_{{n-1}}) \\prod_{{\\text{{corners}}}} c_h\\, \\varepsilon(w a_{{n-1}}, h) . \\]
 <p>{sw_html('fd.rule_standing', len_H=len(H), n_plus=len(H) - n_minus, n_minus=n_minus)} {_src((MASSES_REL, 'standing_higgs'))}</p>
 <p>{sw_html('fd.rule_sum')} {_src((FEYNMAN_REL, 'histories'))}</p>
-<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="{book_href('the-road-to-the-phase')}">{sw_html('fd.book_link')}</a>.</p>
+<p>{sw_html('fd.rule_finite')} {sw_html('fd.book_ref')} <a href="{book_href('lepton-masses')}">{sw_html('fd.book_link')}</a>.</p>
 </section>
 
 <section id="diagrams">

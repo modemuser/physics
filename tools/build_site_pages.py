@@ -989,8 +989,38 @@ def _public_text(text: str) -> str:
     return _PUBLIC_EST_RES_RE.sub(_map_est_res, text)
 
 
+def retired_sections(root: str) -> dict[str, str]:
+    """{a retired section's key: the live key its forwarding page points to} from registry/retired-sections.json
+    (a list of {key, moved_to, date}). A section merged or removed keeps its address /s/<key>.html; a chain of
+    retirements is followed to its live end. ValueError if an entry lacks a field, is a live key, or leads nowhere."""
+    p = os.path.join(root, "registry", "retired-sections.json")
+    if not os.path.isfile(p):
+        return {}
+    live = {h["key"] for h in json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8")) if h.get("key")}
+    moved: dict[str, str] = {}
+    for e in json.load(open(p, encoding="utf-8")):
+        if not (e.get("key") and e.get("moved_to") and e.get("date")):
+            raise ValueError(f"retired-sections.json: an entry needs key, moved_to and date: {e}")
+        if e["key"] in live or e["key"] in moved:
+            raise ValueError(f"retired-sections.json: {e['key']} is a live key or listed twice")
+        moved[e["key"]] = e["moved_to"]
+    out: dict[str, str] = {}
+    for key in moved:
+        to, seen = moved[key], {key}
+        while to in moved:
+            if to in seen:
+                raise ValueError(f"retired-sections.json: {key} moves in a circle")
+            seen.add(to)
+            to = moved[to]
+        if to not in live:
+            raise ValueError(f"retired-sections.json: {key} leads to {to}, which is no section's key")
+        out[key] = to
+    return out
+
+
 def build_section_stubs(root: str, site_dir: str) -> int:
     headlines = json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8"))
+    retired = retired_sections(root)
     s_dir = os.path.join(site_dir, "s")
     os.makedirs(s_dir, exist_ok=True)
     by_part: dict[str, list[dict]] = collections.OrderedDict()
@@ -1005,6 +1035,13 @@ def build_section_stubs(root: str, site_dir: str) -> int:
         target_rel = book_href(key, '../')
         canon = f"{SITE_BASE_URL}/book.html#{key}"
         stub = redirect_stub_html(target_rel, canon, f"{title} — {SITE_TITLE}", sw("home.sec_stub_lbl", title=title))
+        with open(os.path.join(s_dir, f"{key}.html"), "w", encoding="utf-8") as f:
+            f.write(stub)
+        count += 1
+    shorts = {h["key"]: _public_text(h.get("short") or h.get("title") or h["key"]) for h in headlines if h.get("key")}
+    for key, to in retired.items():     # a section merged or removed: its address forwards to its successor
+        stub = redirect_stub_html(book_href(to, '../'), f"{SITE_BASE_URL}/book.html#{to}", f"{shorts[to]} — {SITE_TITLE}",
+                                  sw("home.sec_stub_lbl", title=shorts[to]))
         with open(os.path.join(s_dir, f"{key}.html"), "w", encoding="utf-8") as f:
             f.write(stub)
         count += 1

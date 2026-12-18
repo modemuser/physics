@@ -193,24 +193,22 @@ def kind_of_name(name: str) -> tuple[int, int, int]:
     return _NAME_KINDS[name]
 
 
-def reflection_order() -> tuple[int, ...]:
-    """the order of the nine reflections in use (config reflection_order, read at the call): the order the dictionary
-    hands to math.kind, so its names are read off the frames of the tick its readings come from (run 2796)"""
-    from physics import config
-    return tuple(int(x) for x in config.get("reflection_order"))
-
-
-def name(r: Any) -> str:
-    """the field's name of a root, or of a root's Particle (math.kind): its kind's entry"""
+def name(r: Any, order: tuple[int, ...] | None = None) -> str:
+    """the field's name of a root, or of a root's Particle (math.kind): its kind's entry. The root is read in the
+    frames of the given order of the nine reflections (math.kind's written order when none is given); this part reads
+    no setting: the name under the order in use is the numbers' (dictionary.name, run 2796)"""
     from physics.math import kind as particles
-    return KIND_NAMES[r.kind if isinstance(r, particles.Particle) else particles.particle(Root(r), reflection_order()).kind]
+    if isinstance(r, particles.Particle):
+        return KIND_NAMES[r.kind]
+    return KIND_NAMES[(particles.particle(Root(r)) if order is None else particles.particle(Root(r), tuple(order))).kind]
 
 
-def of(field: str, places: tuple[int, ...] | None = None) -> list[Any]:
-    """every root's Particle (math.kind) that carries the name `field`, optionally on the given ring places (the
-    observer's lookup; the machine and the math use math.kind.with_kind)"""
+def of(field: str, places: tuple[int, ...] | None = None, order: tuple[int, ...] | None = None) -> list[Any]:
+    """every root's Particle (math.kind) that carries the name `field`, optionally on the given ring places, in the
+    frames of the given order (the written order when none is given; the order in use: the numbers' dictionary.of)"""
     from physics.math import kind as particles
-    return particles.with_kind(kind_of_name(field), places, reflection_order())
+    k = kind_of_name(field)
+    return particles.with_kind(k, places) if order is None else particles.with_kind(k, places, tuple(order))
 
 
 # the textbook's fermions of each generation: (name, generation 1..3, the field's kind name, T3 of its left part)
@@ -373,27 +371,27 @@ TEXTBOOK: tuple[Multiplet, ...] = (
 MULTIPLET: dict[str, Multiplet] = {m.name: m for m in TEXTBOOK}
 
 @functools.lru_cache(maxsize=None)
-def root_name(r: Root) -> str:
+def root_name(r: Root, order: tuple[int, ...] | None = None) -> str:
     """The one name of a root (rule 22b: names live in one place, every module reads them from here): the package's label
-    set (physics.math.kind). +-u2 are the W pair; light is a reading of two W in opposite phase (modem.screen.meeting_rule), not a
-    root's name (run 2731)."""
-    return name(r)
+    set (physics.math.kind), in the frames of the given order (the written order when none is given). +-u2 are the W
+    pair; light is a reading of two W in opposite phase (modem.screen.meeting_rule), not a root's name (run 2731)."""
+    return name(r, order)
 
 
-def root_label(i: int) -> str:
+def root_label(i: int, order: tuple[int, ...] | None = None) -> str:
     """The name of the root of index i (e8.ROOTS) with its places, as the observer writes it ('e 0', 'W'; run 2731: the
-    machine carries no names, the raster's KIND is gone)."""
+    machine carries no names, the raster's KIND is gone), in the frames of the given order."""
     from physics.math import e8, kind as particles
     r = e8.ROOTS[int(i)]
-    p = particles.particle(r, reflection_order())
-    return root_name(r) + (' ' + ''.join(str(k) for k in p.places) if p.places else '')
+    p = particles.particle(r) if order is None else particles.particle(r, tuple(order))
+    return root_name(r, order) + (' ' + ''.join(str(k) for k in p.places) if p.places else '')
 
 
-def vertex_names(row: dict[str, Any]) -> dict[str, Any]:
+def vertex_names(row: dict[str, Any], order: tuple[int, ...] | None = None) -> dict[str, Any]:
     """A row of modem.screen.raster.vertices with its roots named: a, b, c (with its period when it is one wave), d ('the
-    empty pixel' for -1)."""
+    empty pixel' for -1), in the frames of the given order."""
     out = dict(row)
-    out['a'], out['b'] = root_label(row['a']), root_label(row['b'])
-    out['c'] = root_label(row['c']) + (f" (period {row['period']})" if row.get('period') else '')
-    out['d'] = root_label(row['d']) if row['d'] >= 0 else 'the empty pixel'
+    out['a'], out['b'] = root_label(row['a'], order), root_label(row['b'], order)
+    out['c'] = root_label(row['c'], order) + (f" (period {row['period']})" if row.get('period') else '')
+    out['d'] = root_label(row['d'], order) if row['d'] >= 0 else 'the empty pixel'
     return out

@@ -28,6 +28,12 @@ STANDARD_ORDER: tuple[int, ...] = tuple(config.get("reflection_order"))   # a pu
 LITERAL_ORDER: tuple[int, ...] = (8, 7, 6, 5, 4, 3, 2, 1, 0)
 
 
+def order_in_use() -> tuple[int, ...]:
+    """The order of the nine reflections in use: config reflection_order, read at the call (run 2796: who reads names
+    off the tick's frames asks the tick which order it is in)."""
+    return tuple(int(x) for x in config.get("reflection_order"))
+
+
 def applied(order: Sequence[int] = STANDARD_ORDER) -> tuple[int, ...]:
     """The reflections the tick applies, read from config 'tick_element' at call time: the nine in the given order
     (the tick w, E9's Coxeter element, the default), or with E9's node 0 taken back, 'eight reflections' (E8's own

@@ -36,13 +36,12 @@ def test_the_full_symmetry_weak_angle_is_three_eighths_on_e8s_roots() -> None:
     from E8's roots three ways: |T3|^2/(|T3|^2 + |Y|^2) in E8's form, (1/2)/(1/2 + 5/6) (CRY-010's squared length 5/6);
     the trace form Tr T3^2/Tr Q^2 over the 240 roots; k/(1 + k) with k = Tr T3^2/Tr Y^2 = 3/5."""
     from physics.observer import dictionary, light
-    from physics.observer import properties
     from physics.modem.projection import reading_point as R
     assert R.charge_length_squared(lambda p: p.T3) == Fraction(1, 2)
     assert R.charge_length_squared(lambda p: p.Y) == Fraction(5, 6)
     assert R.unified_weak_angle() == Fraction(3, 8)
     assert R.unified_weak_angle_three_ways() == (Fraction(3, 8),) * 3
-    assert light.mixing_angle() == properties.weinberg_angle() == R.unified_weak_angle()
+    assert light.mixing_angle() == dictionary.weinberg_angle() == R.unified_weak_angle()
 
 
 def test_the_reading_point_is_twice_the_unified_angle_less_one() -> None:

@@ -1,10 +1,8 @@
-"""Properties: what the observer reads off what it names (split from the dictionary, 18 Dec).
+"""The dictionary's numbers: what the machine computes for each name (one part of the dictionary since 18 Dec).
 
-The dictionary (physics.observer.dictionary) holds the names and nothing else: it reads no setting and imports only
-the mathematics. Everything that reads a setting or computes through the machine, the modem or the applications lives
-here, beside it (the owner, 18 Dec: "the split between names and properties is a good one"; the procedure: names carry
-no settings). Before the split one module did both, so every module that imported the dictionary only to say a name
-was counted as reading the nuclear chart's settings (run 2795: chart_layer reached 188 test modules through it).
+The dictionary is one thing (the owner, 18 Dec): each name with what the machine computes for it, a calculated data
+set that is set against the published one (the PDG's: tests/observer/test_one_dictionary.py). The names are taken from
+outside (dictionary.names); the numbers here are calculated, and they are why a name sits on its roots.
 
     charges of a root      reading, charge_squared (a carrier's), hour_pair and the colour read off a loop or a raster
     the families           ring_place_set_aside (a put-in), generation_places, fermion_roots, the two readings of the
@@ -12,33 +10,32 @@ was counted as reading the nuclear chart's settings (run 2795: chart_layer reach
     conserved numbers      baryon_number, b_minus_l, lepton_number, charge (of a root or of a label), cp, parity_hand,
                            c_image
     the Cartan directions  direction, weinberg_angle, neutral, meeting_direction, parallel
-    the labels' contents   roots (a hadron's quark roots), electrons (an atom's), machine and spin (a nucleus's),
-                           ion (a solid's ion), body_roots (a body sent by name)
+    the labels' contents   roots and quark_content (a hadron's quark roots, read back as flavours), electrons (an
+                           atom's), machine and spin (a nucleus's), ion (a solid's ion), body_roots (a body sent by name)
     the check              check: every root's name against the machine's reading of it
-    the catalogue          readings: every measured real of the settings on its machine number; dials: the settings
-                           that move a set of the machine's outputs (OUTPUTS)
 
-Every import past the mathematics and the names is inside the function that needs it, so importing this module reads
-no setting either: a setting is read where a property is computed.
+Computed lazily (the owner, 18 Dec: "a split inside the dictionary that just computes the numbers that you need
+lazily"): every import past the mathematics and the names stands inside the function that needs it, and nothing is
+computed at import, so importing the dictionary reads no setting and a setting is read where a number is computed;
+what is costly is cached. The dictionary's own read is the ring place the families set aside (ring_place_set_aside).
 """
 from __future__ import annotations
 
 import functools
-import sys
 import types
 from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any, Callable
 
-from physics import config
 from physics.math import e8
 from physics.math.alphabet import DALETH
 from physics.math.counts import RANK
 from physics.math.e8 import Root
-from physics.observer import dictionary
-from physics.observer.dictionary import (AtomLabel, CarrierLabel, HADRON, HadronLabel, KIND_NAMES, LEPTON_FLAVOURS,
-                                         MULTIPLET, NucleusLabel, QUARK_FLAVOURS, TRIALITY, carrier, kind_of_name, name)
+from physics.observer.dictionary import names as _names
+from physics.observer.dictionary.names import (AtomLabel, CarrierLabel, HADRON, HadronLabel, KIND_NAMES,
+                                               LEPTON_FLAVOURS, MULTIPLET, NucleusLabel, QUARK_FLAVOURS, TRIALITY,
+                                               carrier, kind_of_name, name)
 
 
 # ---------------------------------------------------------------- a carrier's charge, and the hour's pair
@@ -111,6 +108,7 @@ def raster_colour(raster: Any) -> tuple[Fraction, Fraction]:
 
 def ring_place_set_aside() -> int:
     """the ring place k0 the families leave out (config: a put-in until the mathematics picks one)"""
+    from physics import config
     return int(config.get("ring_place_set_aside"))
 
 
@@ -180,7 +178,7 @@ def lepton_doublet_roots() -> list[Root]:
     return [p.root for p in particles.with_kind(kind_of_name("L")) if k0 in p.places]
 
 
-FIELD_SETS: dict[str, Callable[[], list[Root]]] = dict(zip(dictionary.FIELD_SET_NAMES, (higgs_roots, lepton_doublet_roots)))
+FIELD_SETS: dict[str, Callable[[], list[Root]]] = dict(zip(_names.FIELD_SET_NAMES, (higgs_roots, lepton_doublet_roots)))
 
 
 # ---------------------------------------------------------------- the conserved numbers of a root, and of a label
@@ -303,13 +301,13 @@ def neutral() -> Mapping[str, tuple[Fraction, ...]]:
     """the eight Cartan directions the textbook names (unnormalised, as charges: <h, a> is the coupling on root a):
     W3 the weak isospin's, B the hypercharge's (the steady carrier), photon = W3 + B (Q), Z = W3 - sin^2 theta_W Q
     (the neutral current T3 - sin^2 theta_W Q), the two neutral gluons (T3 and Y of colour), and the ring's four.
-    The keys are the dictionary's NEUTRAL_NAMES."""
+    The keys are the names' NEUTRAL_NAMES."""
     s2 = weinberg_angle()
     w3 = direction(lambda a: reading(a).weak_isospin)
     b = direction(lambda a: reading(a).hypercharge)
     photon = tuple(x + y for x, y in zip(w3, b))
     z = tuple(x - s2 * q for x, q in zip(w3, photon))
-    return types.MappingProxyType(dict(zip(dictionary.NEUTRAL_NAMES,
+    return types.MappingProxyType(dict(zip(_names.NEUTRAL_NAMES,
                                            (w3, b, photon, z, direction(_colour_t3), direction(_colour_y)))))
 
 
@@ -342,6 +340,27 @@ def _hadron_roots(quarks: tuple[str, ...], kind: str) -> tuple[Root, ...]:
         r = next(x for x in fermion_roots(flav, 1) if particles.particle(x).colour[c] == 1)
         out.append(-Root(r) if bar else Root(r))
     return tuple(out)
+
+
+def flavour(r: Root) -> str:
+    """the quark flavour the machine reads off a quark or antiquark root: the doublet Q (an antiquark's root is Qbar,
+    read on its negation), up or down by the sign of T3, the generation by its ring place in generation_places();
+    an antiquark's flavour is written with a bar ('sbar')"""
+    from physics.math import kind as particles
+    p = particles.particle(Root(r))
+    bar = KIND_NAMES[p.kind] == "Qbar"
+    if bar:
+        p = particles.particle(-Root(r))
+    if KIND_NAMES[p.kind] != "Q" or len(p.places) != 1:
+        raise ValueError(f"{tuple(r)} is no quark doublet's root on one ring place")
+    g = generation_places().index(p.places[0]) + 1
+    f = next(f for f, (gen, up) in QUARK_FLAVOURS.items() if (gen, up) == (g, 1 if p.T3 > 0 else -1))
+    return f + "bar" if bar else f
+
+
+def quark_content(h: HadronLabel) -> tuple[str, ...]:
+    """a hadron's quark content as the machine reads it: each of its roots (roots) read back as a flavour (flavour)"""
+    return tuple(flavour(r) for r in roots(h))
 
 
 def electron() -> Root:
@@ -389,7 +408,7 @@ def body_roots(label: str, slot: int = 0, choice: int = 0) -> list[Root]:
     the slot's pair, a lepton doublet only on the four slots that hold the ring place set aside (lepton_doublet_roots),
     a Higgs doublet's on the other six. Only whole bodies: no naked quark is sent."""
     from physics.observer.nuclei import seesaws as S
-    assert label in dictionary.BODIES, f"the dictionary has no body {label!r}; it sends {dictionary.BODIES}"
+    assert label in _names.BODIES, f"the dictionary has no body {label!r}; it sends {_names.BODIES}"
     assert isinstance(slot, int) and isinstance(choice, int)
     k = S.all_slots()[slot]
     base = label.removeprefix("anti")
@@ -432,7 +451,7 @@ def reading(r: Root) -> Reading:
 def check(name_of: Callable[[Root], str] | None = None,
           read: Callable[[Root], Any] | None = None) -> list[tuple[str, str, Root]]:
     """(chapter, what disagrees, root) for every root whose name's textbook row disagrees with the machine's reading of
-    it. name_of(root) -> name; the default is the package's one label set (dictionary.name). read(root) -> a Reading;
+    it. name_of(root) -> name; the default is the package's one label set (names.name). read(root) -> a Reading;
     the default is the standard order's (`reading`); math.e8.orders.reading reads it in any order of the nine
     reflections (run 2775). An empty list: every name fits."""
     from physics.math import kind as particles
@@ -457,77 +476,4 @@ def check(name_of: Callable[[Root], str] | None = None,
             out.append(("colour", f"{m.name}: triality {t}, the textbook a {m.colour}", r))
         if x.hand != m.hand:
             out.append(("hand", f"{m.name}: hand {x.hand}, the textbook {m.hand}", r))
-    return out
-
-
-# ---------------------------------------------------------------- the observer's readings: the measured reals
-
-@dataclass(frozen=True)
-class ReadingLabel:
-    name: str          # the setting
-    machine: Any       # the machine number it is read as
-    measured: Any      # the value people measured
-    record: str        # where the modem's gap is worked out
-
-
-def readings() -> list[ReadingLabel]:
-    """every measured real of the settings, as a label on its machine number"""
-    out = []
-    for n in config.measured_reals():
-        nc = config.number_class(n)
-        out.append(ReadingLabel(n, nc.machine, config.get(n), nc.record))
-    return out
-
-
-# ---------------------------------------------------------------- dials: settings that move the machine's outputs
-
-OUTPUTS = ("walk scale", "helium-4 pull", "pull a pair, triton", "chart, carbon-12", "fine structure at the hinge",
-           "strong coupling")
-
-
-def _outputs() -> dict[str, Callable[[], float]]:
-    from physics.observer.nuclei import few_body, spin_isospin
-    from physics.observer.nuclei import chart as nu
-    from physics.modem import projection
-    from physics.modem.projection.reading_point import reading_point
-    out = {
-        "walk scale": lambda: few_body.walk_scale(few_body.nucleon_rest_energy())[0],
-        "helium-4 pull": lambda: spin_isospin.touching(4, 2)["total"],
-        "pull a pair, triton": lambda: spin_isospin.pull_per_pair(3, 1),
-        "chart, carbon-12": lambda: nu.binding(6, 6),
-        "fine structure at the hinge": lambda: float(projection.fine_structure(reading_point())),
-        "strong coupling": lambda: float(projection.strong_coupling()),
-    }
-    assert tuple(out) == OUTPUTS, (tuple(out), OUTPUTS)
-    return out
-
-
-def _clear_caches() -> None:
-    for n, mod in list(sys.modules.items()):
-        if n.startswith("physics") and mod is not None:
-            for obj in list(vars(mod).values()):
-                if callable(getattr(obj, "cache_clear", None)):
-                    obj.cache_clear()
-
-
-def _evaluate(outputs: dict[str, Callable[[], float]]) -> dict[str, float]:
-    _clear_caches()
-    return {k: f() for k, f in outputs.items()}
-
-
-def dials(names: list[str] | None = None, rel: float = 1e-3) -> dict[str, list[str]]:
-    """for each numeric setting (int or float): the outputs that move when it moves (a float by the share rel, an int
-    by one). An empty list: a label, as far as OUTPUTS see. Caches are cleared around each evaluation."""
-    outputs = _outputs()
-    base = _evaluate(outputs)
-    out: dict[str, list[str]] = {}
-    for s in config.SETTINGS.values() if names is None else [config.setting(n) for n in names]:
-        v = s.value
-        if isinstance(v, bool) or not isinstance(v, (int, float)):
-            continue
-        new = v + 1 if isinstance(v, int) else (v * (1 + rel) if v else rel)
-        with config.override(**{s.name: new}):
-            moved = _evaluate(outputs)
-        out[s.name] = [k for k in outputs if abs(moved[k] - base[k]) > 1e-12 * max(1.0, abs(base[k]))]
-    _clear_caches()
     return out

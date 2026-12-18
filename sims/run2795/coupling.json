@@ -1,16 +1,16 @@
 {
  "version": 1,
- "elapsed_seconds": 6.181,
- "n_modules": 291,
- "n_edges": 1492,
+ "elapsed_seconds": 6.714,
+ "n_modules": 292,
+ "n_edges": 1487,
  "reads_included": true,
  "sides": {
   "all_imports": {
    "application": {
     "n_modules": 156,
     "Ca": 2,
-    "Ce": 57,
-    "I": 0.966102
+    "Ce": 56,
+    "I": 0.965517
    },
    "bus": {
     "n_modules": 2,
@@ -19,10 +19,10 @@
     "I": 0.0
    },
    "dictionary": {
-    "n_modules": 2,
+    "n_modules": 3,
     "Ca": 42,
-    "Ce": 17,
-    "I": 0.288136
+    "Ce": 13,
+    "I": 0.236364
    },
    "machine": {
     "n_modules": 5,
@@ -71,8 +71,8 @@
    "application": {
     "n_modules": 156,
     "Ca": 1,
-    "Ce": 54,
-    "I": 0.981818
+    "Ce": 53,
+    "I": 0.981481
    },
    "bus": {
     "n_modules": 2,
@@ -81,10 +81,10 @@
     "I": 0.0
    },
    "dictionary": {
-    "n_modules": 2,
+    "n_modules": 3,
     "Ca": 42,
-    "Ce": 16,
-    "I": 0.275862
+    "Ce": 12,
+    "I": 0.222222
    },
    "machine": {
     "n_modules": 5,
@@ -133,10 +133,10 @@
    "application": {
     "n_modules": 156,
     "Ca": 1,
-    "Ce_modules": 54,
+    "Ce_modules": 53,
     "Ce_settings": 79,
-    "Ce": 133,
-    "I": 0.992537
+    "Ce": 132,
+    "I": 0.992481
    },
    "bus": {
     "n_modules": 2,
@@ -147,12 +147,12 @@
     "I": 0.0
    },
    "dictionary": {
-    "n_modules": 2,
+    "n_modules": 3,
     "Ca": 42,
-    "Ce_modules": 16,
-    "Ce_settings": 46,
-    "Ce": 62,
-    "I": 0.596154
+    "Ce_modules": 12,
+    "Ce_settings": 1,
+    "Ce": 13,
+    "I": 0.236364
    },
    "machine": {
     "n_modules": 5,
@@ -1108,13 +1108,13 @@
   {
    "module": "physics.modem.projection",
    "side": "modem",
-   "Ca": 18,
+   "Ca": 17,
    "Ce": 2,
-   "I": 0.1,
-   "Ca_phys": 18,
+   "I": 0.105263,
+   "Ca_phys": 17,
    "Ce_phys": 2,
    "Ce_settings": 0,
-   "I_combined": 0.1
+   "I_combined": 0.105263
   },
   {
    "module": "physics.modem.projection.lens",
@@ -1130,13 +1130,13 @@
   {
    "module": "physics.modem.projection.reading_point",
    "side": "modem",
-   "Ca": 4,
+   "Ca": 3,
    "Ce": 10,
-   "I": 0.714286,
-   "Ca_phys": 4,
+   "I": 0.769231,
+   "Ca_phys": 3,
    "Ce_phys": 9,
    "Ce_settings": 1,
-   "I_combined": 0.733333
+   "I_combined": 0.785714
   },
   {
    "module": "physics.modem.projection.screen_turns",
@@ -2032,13 +2032,35 @@
   {
    "module": "physics.observer.dictionary",
    "side": "dictionary",
-   "Ca": 41,
+   "Ca": 33,
+   "Ce": 2,
+   "I": 0.057143,
+   "Ca_phys": 33,
+   "Ce_phys": 2,
+   "Ce_settings": 0,
+   "I_combined": 0.057143
+  },
+  {
+   "module": "physics.observer.dictionary.names",
+   "side": "dictionary",
+   "Ca": 11,
    "Ce": 3,
-   "I": 0.068182,
-   "Ca_phys": 41,
+   "I": 0.214286,
+   "Ca_phys": 11,
    "Ce_phys": 3,
    "Ce_settings": 0,
-   "I_combined": 0.068182
+   "I_combined": 0.214286
+  },
+  {
+   "module": "physics.observer.dictionary.numbers",
+   "side": "dictionary",
+   "Ca": 1,
+   "Ce": 14,
+   "I": 0.933333,
+   "Ca_phys": 1,
+   "Ce_phys": 13,
+   "Ce_settings": 1,
+   "I_combined": 0.9375
   },
   {
    "module": "physics.observer.light",
@@ -2373,13 +2395,13 @@
   {
    "module": "physics.observer.nuclei.chart",
    "side": "application",
-   "Ca": 11,
+   "Ca": 10,
    "Ce": 4,
-   "I": 0.266667,
-   "Ca_phys": 11,
+   "I": 0.285714,
+   "Ca_phys": 10,
    "Ce_phys": 3,
    "Ce_settings": 12,
-   "I_combined": 0.592593
+   "I_combined": 0.615385
   },
   {
    "module": "physics.observer.nuclei.chart_shake",
@@ -2450,13 +2472,13 @@
   {
    "module": "physics.observer.nuclei.few_body",
    "side": "application",
-   "Ca": 7,
+   "Ca": 6,
    "Ce": 7,
-   "I": 0.5,
-   "Ca_phys": 7,
+   "I": 0.538462,
+   "Ca_phys": 6,
    "Ce_phys": 6,
    "Ce_settings": 0,
-   "I_combined": 0.5
+   "I_combined": 0.538462
   },
   {
    "module": "physics.observer.nuclei.force",
@@ -2561,12 +2583,12 @@
    "module": "physics.observer.nuclei.seesaws",
    "side": "application",
    "Ca": 10,
-   "Ce": 7,
-   "I": 0.411765,
+   "Ce": 6,
+   "I": 0.375,
    "Ca_phys": 10,
-   "Ce_phys": 6,
+   "Ce_phys": 5,
    "Ce_settings": 0,
-   "I_combined": 0.411765
+   "I_combined": 0.375
   },
   {
    "module": "physics.observer.nuclei.slots",
@@ -2792,12 +2814,12 @@
    "module": "physics.observer.particles.neutrino_table",
    "side": "application",
    "Ca": 1,
-   "Ce": 23,
-   "I": 0.958333,
+   "Ce": 22,
+   "I": 0.956522,
    "Ca_phys": 1,
-   "Ce_phys": 21,
+   "Ce_phys": 20,
    "Ce_settings": 3,
-   "I_combined": 0.962963
+   "I_combined": 0.961538
   },
   {
    "module": "physics.observer.particles.neutron_proton_step",
@@ -2930,17 +2952,6 @@
    "Ce_phys": 14,
    "Ce_settings": 2,
    "I_combined": 0.894737
-  },
-  {
-   "module": "physics.observer.properties",
-   "side": "dictionary",
-   "Ca": 5,
-   "Ce": 18,
-   "I": 0.782609,
-   "Ca_phys": 5,
-   "Ce_phys": 17,
-   "Ce_settings": 46,
-   "I_combined": 0.927536
   },
   {
    "module": "physics.observer.quantum",
@@ -3122,10 +3133,10 @@
    "module": "physics.observer.sheets.storeys",
    "side": "application",
    "Ca": 0,
-   "Ce": 17,
+   "Ce": 16,
    "I": 1.0,
    "Ca_phys": 0,
-   "Ce_phys": 15,
+   "Ce_phys": 14,
    "Ce_settings": 2,
    "I_combined": 1.0
   },
@@ -3497,13 +3508,13 @@
   {
    "module": "physics.observer.dictionary",
    "side": "dictionary",
-   "Ca": 41,
-   "Ce": 3,
-   "I": 0.068182,
-   "Ca_phys": 41,
-   "Ce_phys": 3,
+   "Ca": 33,
+   "Ce": 2,
+   "I": 0.057143,
+   "Ca_phys": 33,
+   "Ce_phys": 2,
    "Ce_settings": 0,
-   "I_combined": 0.068182
+   "I_combined": 0.057143
   },
   {
    "module": "physics.modem.readout",
@@ -3599,23 +3610,12 @@
    "module": "physics.observer.particles.neutrino_table",
    "side": "application",
    "Ca": 1,
-   "Ce": 23,
-   "I": 0.958333,
+   "Ce": 22,
+   "I": 0.956522,
    "Ca_phys": 1,
-   "Ce_phys": 21,
+   "Ce_phys": 20,
    "Ce_settings": 3,
-   "I_combined": 0.962963
-  },
-  {
-   "module": "physics.observer.properties",
-   "side": "dictionary",
-   "Ca": 5,
-   "Ce": 18,
-   "I": 0.782609,
-   "Ca_phys": 5,
-   "Ce_phys": 17,
-   "Ce_settings": 46,
-   "I_combined": 0.927536
+   "I_combined": 0.961538
   },
   {
    "module": "physics.observer.particles.colour_table",
@@ -3632,10 +3632,10 @@
    "module": "physics.observer.sheets.storeys",
    "side": "application",
    "Ca": 0,
-   "Ce": 17,
+   "Ce": 16,
    "I": 1.0,
    "Ca_phys": 0,
-   "Ce_phys": 15,
+   "Ce_phys": 14,
    "Ce_settings": 2,
    "I_combined": 1.0
   },
@@ -3660,6 +3660,17 @@
    "Ce_phys": 14,
    "Ce_settings": 2,
    "I_combined": 0.894737
+  },
+  {
+   "module": "physics.observer.dictionary.numbers",
+   "side": "dictionary",
+   "Ca": 1,
+   "Ce": 14,
+   "I": 0.933333,
+   "Ca_phys": 1,
+   "Ce_phys": 13,
+   "Ce_settings": 1,
+   "I_combined": 0.9375
   },
   {
    "module": "physics.observer.nuclei.nucleon_views",

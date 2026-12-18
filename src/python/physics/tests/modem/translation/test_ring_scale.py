@@ -28,7 +28,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics.math import alphabet, e8
-from physics.observer import properties
+from physics.observer import dictionary
 from physics.math.counts import DAY, YEAR
 from physics.data import pdg
 from physics.math.e8 import Root
@@ -194,13 +194,13 @@ def _orbits6() -> list[list[Root]]:
 
 
 @expected_failure(lambda: "the 20 neutral doublet-shaped roots fall into " + str(len(_orbits6())) + " orbits of w^6, "
-                  "each holding " + ", ".join(str(sum(1 for r in o if properties.lepton_number(r))) for o in _orbits6())
+                  "each holding " + ", ".join(str(sum(1 for r in o if dictionary.lepton_number(r))) for o in _orbits6())
                   + " lepton-shaped roots: a 5-cycle of places carries a pair through each place twice, so every orbit "
                   "meets k0 twice")
 def test_some_tick_orbit_carries_no_lepton_number() -> None:
     """the Standard Model's L kept by the vacuum: an orbit of w^6 among the neutral colourless doublet roots (ring
     parts summing to zero) whose roots all have L = 0"""
-    assert any(all(properties.lepton_number(r) == 0 for r in o) for o in _orbits6())
+    assert any(all(dictionary.lepton_number(r) == 0 for r in o) for o in _orbits6())
 
 
 @expected_failure("the Z-ring block of a root v is p_v r_v^T, the same for v and -v; the six Higgs-shaped roots' ring "
@@ -210,11 +210,11 @@ def test_a_vacuum_of_higgs_shaped_roots_does_not_mix_the_z_with_the_ring() -> No
     """rho = 1 with the whole Cartan and L kept: non-negative weights on the Higgs-shaped roots (L = 0, both signs)
     with zero Z-ring mixing"""
     C = _C()
-    higgs = [r for r in _candidates() if properties.lepton_number(r) == 0]
+    higgs = [r for r in _candidates() if dictionary.lepton_number(r) == 0]
     p = C.plane_part(higgs[0])
     eff = [C.ring_part(r) if C.plane_part(r) == p else tuple(-x for x in C.ring_part(r)) for r in higgs]
     mean = tuple(sum(x) for x in zip(*eff))
-    assert not all(properties._form(e, mean) > 0 for e in eff)
+    assert not all(dictionary._form(e, mean) > 0 for e in eff)
 
 
 def test_b_minus_l_is_unseen_by_every_root_that_keeps_b_and_l() -> None:
@@ -222,10 +222,10 @@ def test_b_minus_l_is_unseen_by_every_root_that_keeps_b_and_l() -> None:
     with B = L = 0, and lies outside the span of the photon and the two neutral gluons: a vacuum keeping B and L leaves
     it massless whenever the whole Cartan is gauge"""
     C = _C()
-    h = properties.direction(properties.b_minus_l)
-    keep = [r for r in e8.ROOTS if properties.baryon_number(r) == 0 and properties.lepton_number(r) == 0]
-    assert keep and all(properties._form(h, r) == 0 for r in keep)
-    n = properties.neutral()
+    h = dictionary.direction(dictionary.b_minus_l)
+    keep = [r for r in e8.ROOTS if dictionary.baryon_number(r) == 0 and dictionary.lepton_number(r) == 0]
+    assert keep and all(dictionary._form(h, r) == 0 for r in keep)
+    n = dictionary.neutral()
     assert C.rank_of([n["photon"], n["neutral gluon 3"], n["neutral gluon 8"], h]) == 4
 
 
@@ -240,7 +240,7 @@ def test_a_heavy_ring_keeps_lepton_number() -> None:
 
 def _l_kept_massless() -> int:
     C = _C()
-    vac = {r: F(1) for r in _candidates() + list(C.ring_roots()) if properties.lepton_number(r) == 0}
+    vac = {r: F(1) for r in _candidates() + list(C.ring_roots()) if dictionary.lepton_number(r) == 0}
     return len(C.unseen_by(vac, _whole_cartan()))
 
 
@@ -249,9 +249,9 @@ def test_the_rings_lepton_number() -> None:
     L = 0; every orbit of the tick on the ring holds two with L != 0, of opposite signs"""
     C = _C()
     ring = C.ring_roots()
-    assert sorted(abs(properties.lepton_number(r)) for r in ring) == [0] * 12 + [1] * 8
+    assert sorted(abs(dictionary.lepton_number(r)) for r in ring) == [0] * 12 + [1] * 8
     for o in C.orbits(ring, 1):
-        ls = [properties.lepton_number(r) for r in o if properties.lepton_number(r)]
+        ls = [dictionary.lepton_number(r) for r in o if dictionary.lepton_number(r)]
         assert len(o) == 5 and sorted(ls) == [-1, 1]
 
 
@@ -282,7 +282,7 @@ def test_the_orbit_vacuum_is_one_doublets_neutral_member() -> None:
     assert sorted(bool(u) for u in ups) == [False, True]
     (a, up), = [(a, u) for a, u in zip(w, ups) if u]
     assert not C.raised(up, a)
-    assert {properties.reading(r).charge for r in up} == {properties.reading(next(iter(phi))).charge + properties.reading(a).charge}
+    assert {dictionary.reading(r).charge for r in up} == {dictionary.reading(next(iter(phi))).charge + dictionary.reading(a).charge}
 
 
 # ---------------------------------------------------------------- 5. the ring gauged whole: Goldstones
@@ -347,7 +347,7 @@ def _rho_whole(higgs: dict) -> float:
     roots, cartan = _ring_gauged()
     ev, V = np.linalg.eigh(C.mass_matrix_of(C.with_ring(higgs, YEAR ** 2), roots, cartan))
     k = max((k for k in range(len(ev)) if ev[k] > 1e-9), key=lambda k: V[0, k] ** 2 + V[1, k] ** 2)
-    return float(C.charged_mass(C.with_ring(higgs, YEAR ** 2), C.gauge_roots())) / (ev[k] * float(1 - properties.weinberg_angle()))
+    return float(C.charged_mass(C.with_ring(higgs, YEAR ** 2), C.gauge_roots())) / (ev[k] * float(1 - dictionary.weinberg_angle()))
 
 
 def test_one_doublet_keeps_rho_with_the_ring_gauged_whole() -> None:

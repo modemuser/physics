@@ -41,7 +41,7 @@ from physics.cache import freeze
 from physics.math.e8 import CARTAN, I8, ROOTS, Root, act, inner, orbits, reflection
 from physics.modem.modulation import two_ticks as T
 from physics.math.counts import HOUR
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 NAMES: tuple[str, ...] = ("colour", "family", "right", "weak")     # the order of two_ticks.hour_frame
 SWAP_COLOUR_FAMILY: tuple[int, ...] = (1, 0, 2, 3)                  # perm[i]: the A2 that A2 i goes to

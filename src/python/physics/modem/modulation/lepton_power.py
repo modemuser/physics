@@ -37,7 +37,7 @@ from physics.machine import tick
 from physics.modem import modulation as M
 from physics.modem.demodulation import two_pairs as TP
 from physics.modem.modulation import why_sides as WS
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 
 def _vec(v: Sequence[int]) -> tuple[int, ...]:

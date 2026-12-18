@@ -20,7 +20,6 @@ from physics.math.e8 import ROOTS, THETA, Root, inner
 from physics.modem.screen.places import Places
 from physics.modem.stack import size_two as Z
 from physics.observer import dictionary as D
-from physics.observer import properties
 from physics.tests.targets import expected_failure, run_module
 
 _SIXTY = sorted({r for r, _, _ in Z.size_two()})
@@ -92,7 +91,7 @@ def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
     worst, at_theta = 0, 0
     for label in ("electron", "positron", "neutrino", "antineutrino"):
         for slot in range(len(S.all_slots())):
-            rs = properties.body_roots(label, slot)
+            rs = D.body_roots(label, slot)
             worst = max(worst, max(abs(sum(readout.bits(r)[t] for r in rs)) for t in range(tick.DAY)))
     for k in S.all_slots():
         for nucleon in "pn":
@@ -111,7 +110,7 @@ def test_every_body_the_modem_is_sent_moves_one_link_a_step() -> None:
 def test_every_hadron_the_dictionary_names_moves_one_link_a_step() -> None:
     """Target: every hadron the dictionary names (HADRONS), sent as its label's roots, moves at most one link a tick."""
     for h in D.HADRONS:
-        bs = [readout.bits(r) for r in properties.roots(h)]
+        bs = [readout.bits(r) for r in D.roots(h)]
         assert max(abs(sum(b[t] for b in bs)) for t in range(tick.DAY)) <= 1, h.name
 
 

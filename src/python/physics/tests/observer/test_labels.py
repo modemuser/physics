@@ -1,11 +1,22 @@
-"""Labels on the machine's outputs, and the dials (physics.observer.dictionary, 13 Dec)."""
+"""Labels on the machine's outputs (physics.observer.dictionary, 13 Dec), and the dials' facts on the traced read graph.
+
+The dials (dictionary.dials until 18 Dec) moved each numeric setting a little (a float by a thousandth, an int by one),
+cleared every cache and watched six outputs; importing the dictionary built those outputs, so every module that imported
+it for a name was traced as reading the nuclear chart (run 2795). The dials retired; their three facts stand on what the
+method already measures, each output pinned by the test that states it: the traced read graph (sims/run2795/
+read_graph.json: what each test reads, tools/read_graph.py) and the fuzz table (sims/run2795/
+ledger_fuzz_incremental.json: which setting's alternatives turn a test red or move a value it compares,
+tools/fuzz_ledger.py).
+"""
 from __future__ import annotations
 
+import json
 import sys
+from functools import lru_cache
+from pathlib import Path
 
 from physics import config
 from physics.observer import dictionary as L
-from physics.observer import properties
 from physics.observer.nuclei import seesaws as S
 from physics.math import e8
 
@@ -15,7 +26,7 @@ SLOW: list[str] = []
 def test_nucleus_labels_name_the_machines_outputs() -> None:
     """a label is a name on an output: lithium-7 is (7, 3); helium-4's spin is 0, the deuteron's 1"""
     assert L.nucleus("lithium-7") == L.NucleusLabel("lithium-7", 7, 3)
-    assert properties.spin(L.nucleus("helium-4")) == 0.0 and properties.spin(L.nucleus("deuteron")) == 1.0
+    assert L.spin(L.nucleus("helium-4")) == 0.0 and L.spin(L.nucleus("deuteron")) == 1.0
     assert L.nucleus_name(3, 1) == "triton" and L.nucleus_name(8, 4) == "beryllium-8"
 
 
@@ -30,15 +41,80 @@ def test_the_deuteron_grain_is_a_body() -> None:
 
 
 def test_readings_are_the_measured_reals() -> None:
-    assert [r.name for r in properties.readings()] == config.measured_reals()
+    assert [r.name for r in config.readings()] == config.measured_reals()
+
+
+RUN2795 = Path(__file__).resolve().parents[5] / "sims" / "run2795"
+# the outputs the dials watched, each pinned by the test that states it
+WALK_SCALE = "physics.tests.observer.nuclei.test_nucleon_views::test_CRY_NEW_291_nucleon_quantum"   # kappa = m_N/30
+TRITON_PAIR = "physics.tests.observer.nuclei.test_few_body::test_the_scale_without_the_deuterons_pin"   # pull_per_pair(3, 1)
+CHART_NAMED = "physics.tests.observer.nuclei.test_chart::test_the_bindings_of_six_named_nuclides"   # the chart's bindings
+# the dials' chart settings that moved carbon-12's binding (helium4_binding is measured: the fuzz has no alternative)
+CARBON_DIALS = frozenset({"helium4_binding", "chart_pair", "chart_count", "chart_push", "chart_left_out"})
+
+
+@lru_cache(maxsize=1)
+def _graph() -> dict:
+    return json.loads((RUN2795 / "read_graph.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _fuzz() -> dict:
+    return json.loads((RUN2795 / "ledger_fuzz_incremental.json").read_text(encoding="utf-8"))
+
+
+def _reads(test: str) -> set[str]:
+    """the settings a test reads, traced (the read graph)"""
+    return set(_graph()["test_to_settings"][test])
+
+
+@lru_cache(maxsize=None)
+def _moved_by(test: str) -> frozenset[str]:
+    """the settings some alternative of which, in the fuzz table, turns the test red or moves a value it compares"""
+    out = set()
+    for key, cell in _fuzz()["cells"].items():
+        s = key.split("|", 1)[0]
+        if any(r.startswith(test + " ") for r in cell["red"]) or any(
+                d.startswith(test + ":") and v for d, v in cell["deltas"].items()):
+            out.add(s)
+    return frozenset(out)
+
+
+def _numeric(name: str) -> bool:
+    v = config.setting(name).value
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def test_the_walks_scale_is_moved_by_no_setting() -> None:
-    """kappa = m c^2/ℸ comes from the day, not a setting; the spin share and the chart's numbers are dials"""
-    d = properties.dials()
-    assert all("walk scale" not in v for v in d.values())
-    assert d["nucleon_spin_split"] == ["pull a pair, triton"]
-    assert set(n for n, v in d.items() if "chart, carbon-12" in v) == {"helium4_binding", "chart_pair", "chart_count", "chart_push", "chart_left_out"}
+    """kappa = m c^2/ℸ comes from the day, not a setting (the dials' first fact): the test that pins the walk's scale
+    (kappa = m_N/30, u = sqrt(45) hbar/(m_N c)) reads no numeric setting in the read graph (only the tick's order and
+    element, which are not numbers), and no alternative of any setting in the fuzz table turns it red or moves it"""
+    assert _reads(WALK_SCALE) and not [s for s in _reads(WALK_SCALE) if _numeric(s)], sorted(_reads(WALK_SCALE))
+    assert not _moved_by(WALK_SCALE), sorted(_moved_by(WALK_SCALE))
+
+
+def test_the_spin_split_moves_the_triton_pair_and_not_the_scale_or_the_chart() -> None:
+    """the dials' second fact: of their outputs nucleon_spin_split moved the triton's pull per pair alone. In the read
+    graph one module of the package reads it, observer.nuclei.spin_isospin (pull_per_pair), and neither the walk's scale
+    nor the chart's bindings read it; in the fuzz table its alternatives move the triton's pair and neither of them"""
+    assert _graph()["setting_to_modules"]["nucleon_spin_split"] == ["physics.observer.nuclei.spin_isospin"]
+    assert "nucleon_spin_split" in _reads(TRITON_PAIR) and "nucleon_spin_split" in _moved_by(TRITON_PAIR)
+    for out in (WALK_SCALE, CHART_NAMED):
+        assert "nucleon_spin_split" not in _reads(out) | _moved_by(out), out
+
+
+def test_the_chart_settings_that_move_its_bindings() -> None:
+    """the dials' third fact: chart_pair, chart_count, chart_push, chart_left_out and helium4_binding moved carbon-12's
+    binding. No test pins carbon-12; the chart's bindings of six named nuclides (helium-4 to uranium-238) stand for it:
+    all five are read there (read graph), and the four the fuzz varies move it (fuzz table). The fuzz table moves five
+    more chart settings there: the layer, the inner term and its range, the closures and the bit positions reach nuclides
+    carbon-12 does not (oxygen-16 to nickel-56 lie in the inner range), and the dials varied no tuple (the closures)"""
+    assert CARBON_DIALS <= _reads(CHART_NAMED), sorted(CARBON_DIALS - _reads(CHART_NAMED))
+    fuzzed = {m["setting"] for m in _fuzz()["settings"]}
+    assert CARBON_DIALS - fuzzed == {"helium4_binding"}
+    assert CARBON_DIALS & fuzzed <= _moved_by(CHART_NAMED), sorted(CARBON_DIALS & fuzzed - _moved_by(CHART_NAMED))
+    assert {s for s in _moved_by(CHART_NAMED) if s.startswith("chart_")} - CARBON_DIALS == {
+        "chart_layer", "chart_inner", "chart_inner_range", "chart_closures", "chart_bit_positions"}
 
 
 def test_the_units_and_their_letters() -> None:
@@ -66,10 +142,10 @@ def test_the_carriers_carry_the_charges() -> None:
         f = p.force[:3]
         m = F(sum(f), 3)
         colour_sq = sum((F(x) - m) ** 2 for x in f)
-        assert properties.charge_squared(L.carrier("hypercharge"), p.root) == F(p.Y) ** 2
-        assert properties.charge_squared(L.carrier("weak isospin"), p.root) == F(p.T3) ** 2
-        assert properties.charge_squared(L.carrier("colour"), p.root) == colour_sq
-        assert sum(properties.charge_squared(c, p.root) * c.weight for c in L.CARRIERS) == 2
+        assert L.charge_squared(L.carrier("hypercharge"), p.root) == F(p.Y) ** 2
+        assert L.charge_squared(L.carrier("weak isospin"), p.root) == F(p.T3) ** 2
+        assert L.charge_squared(L.carrier("colour"), p.root) == colour_sq
+        assert sum(L.charge_squared(c, p.root) * c.weight for c in L.CARRIERS) == 2
 
 
 def test_the_hours_pair_is_colour() -> None:
@@ -80,11 +156,11 @@ def test_the_hours_pair_is_colour() -> None:
     w = tick.tick_matrix()
     for p in P.all_particles():
         a = tuple(int(x) for x in p.root)
-        mu, xi = properties.hour_pair(a)
-        assert ((mu, xi) == (0, 0)) == (properties.charge_squared(L.carrier("colour"), a) == 0)
-        assert properties.hour_pair(tuple(int(x) for x in e8.act(w, a))) == (-xi, mu - xi)
+        mu, xi = L.hour_pair(a)
+        assert ((mu, xi) == (0, 0)) == (L.charge_squared(L.carrier("colour"), a) == 0)
+        assert L.hour_pair(tuple(int(x) for x in e8.act(w, a))) == (-xi, mu - xi)
     g = next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == "gluon")
-    assert properties.hour_pair(g) == (1, 0)
+    assert L.hour_pair(g) == (1, 0)
 
 
 def test_every_element_by_name_and_maxium() -> None:
@@ -113,6 +189,8 @@ def test_every_element_by_name_and_maxium() -> None:
 def main() -> int:
     for t in (test_nucleus_labels_name_the_machines_outputs, test_the_deuteron_grain_is_a_body,
               test_readings_are_the_measured_reals, test_the_walks_scale_is_moved_by_no_setting,
+              test_the_spin_split_moves_the_triton_pair_and_not_the_scale_or_the_chart,
+              test_the_chart_settings_that_move_its_bindings,
               test_the_units_and_their_letters, test_the_carriers_carry_the_charges, test_the_hours_pair_is_colour,
               test_every_element_by_name_and_maxium):
         t()

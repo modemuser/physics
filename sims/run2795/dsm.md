@@ -1,10 +1,10 @@
 # Design Structure Matrix (`sims/run2795/dsm.json`)
 
-- **Modules**: 291 in 278 SCCs across 17 topological bands
-- **Edges**: 1479 lower-triangular (DAG), 13 upper-triangular (all inside cycles)
+- **Modules**: 292 in 278 SCCs across 21 topological bands
+- **Edges**: 1472 lower-triangular (DAG), 15 upper-triangular (all inside cycles)
 - **Import cycles (full AST)**: 8 (0 remaining under top-level-only imports)
-- **Setting -> module edges**: 226 across 109 settings
-- **Band histogram**: {'0': 30, '1': 25, '2': 3, '3': 7, '4': 30, '5': 25, '6': 20, '7': 20, '8': 27, '9': 26, '10': 20, '11': 14, '12': 14, '13': 13, '14': 8, '15': 5, '16': 4}
+- **Setting -> module edges**: 181 across 107 settings
+- **Band histogram**: {'0': 30, '1': 25, '2': 3, '3': 7, '4': 30, '5': 23, '6': 17, '7': 16, '8': 22, '9': 17, '10': 13, '11': 14, '12': 12, '13': 11, '14': 13, '15': 11, '16': 8, '17': 8, '18': 7, '19': 4, '20': 1}
 
 ## Import Cycles (Strongly Connected Components of Size > 1)
 
@@ -32,7 +32,21 @@
   - `[lazy]` `physics.observer.atoms.lamb` -> `physics.observer.atoms.lamb_orders`
   - `[lazy]` `physics.observer.atoms.lamb_orders` -> `physics.observer.atoms.lamb`
 
-### Cycle 5 (size 4)
+### Cycle 5 (size 6)
+- **Modules**: `physics.observer.dictionary`, `physics.observer.dictionary.numbers`, `physics.observer.nuclei.force.day_product`, `physics.observer.nuclei.seesaws`, `physics.observer.nuclei.slots`, `physics.observer.nuclei.spin_isospin`
+- **Reason**: the dictionary's numbers lazily import seesaws and spin_isospin (a body's roots, a nucleus's machine output) while seesaws, slots and day_product import the dictionary for names and hour_pair; the dictionary's names are in no cycle: they import only the mathematics
+  - `[top_level]` `physics.observer.dictionary` -> `physics.observer.dictionary.numbers`
+  - `[lazy]` `physics.observer.dictionary.numbers` -> `physics.observer.nuclei.seesaws`
+  - `[lazy]` `physics.observer.dictionary.numbers` -> `physics.observer.nuclei.spin_isospin`
+  - `[top_level]` `physics.observer.nuclei.force.day_product` -> `physics.observer.nuclei.seesaws`
+  - `[top_level]` `physics.observer.nuclei.force.day_product` -> `physics.observer.nuclei.slots`
+  - `[lazy]` `physics.observer.nuclei.seesaws` -> `physics.observer.dictionary`
+  - `[top_level]` `physics.observer.nuclei.seesaws` -> `physics.observer.nuclei.slots`
+  - `[lazy]` `physics.observer.nuclei.slots` -> `physics.observer.dictionary`
+  - `[top_level]` `physics.observer.nuclei.spin_isospin` -> `physics.observer.nuclei.force.day_product`
+  - `[top_level]` `physics.observer.nuclei.spin_isospin` -> `physics.observer.nuclei.seesaws`
+
+### Cycle 6 (size 4)
 - **Modules**: `physics.observer.atoms.on_the_net`, `physics.observer.atoms.recoil`, `physics.observer.atoms.walkers.feynman_kac`, `physics.observer.quantum.thread`
 - **Reason**: feynman_kac <-> thread <-> on_the_net top-level cycle via thread/potential helpers; recoil lazily imported by on_the_net
   - `[lazy]` `physics.observer.atoms.on_the_net` -> `physics.observer.atoms.recoil`
@@ -41,27 +55,14 @@
   - `[top_level]` `physics.observer.atoms.walkers.feynman_kac` -> `physics.observer.quantum.thread`
   - `[top_level]` `physics.observer.quantum.thread` -> `physics.observer.atoms.on_the_net`
 
-### Cycle 6 (size 5)
-- **Modules**: `physics.observer.nuclei.few_body`, `physics.observer.nuclei.force.day_product`, `physics.observer.nuclei.seesaws`, `physics.observer.nuclei.spin_isospin`, `physics.observer.properties`
-- **Reason**: properties lazily import seesaws, spin_isospin and few_body while seesaws lazily imports properties (hour_pair); the names (observer.dictionary) left this cycle on 18 Dec: they import only the mathematics
-  - `[lazy]` `physics.observer.nuclei.few_body` -> `physics.observer.nuclei.seesaws`
-  - `[lazy]` `physics.observer.nuclei.few_body` -> `physics.observer.nuclei.spin_isospin`
-  - `[top_level]` `physics.observer.nuclei.force.day_product` -> `physics.observer.nuclei.seesaws`
-  - `[lazy]` `physics.observer.nuclei.seesaws` -> `physics.observer.properties`
-  - `[top_level]` `physics.observer.nuclei.spin_isospin` -> `physics.observer.nuclei.force.day_product`
-  - `[top_level]` `physics.observer.nuclei.spin_isospin` -> `physics.observer.nuclei.seesaws`
-  - `[lazy]` `physics.observer.properties` -> `physics.observer.nuclei.few_body`
-  - `[lazy]` `physics.observer.properties` -> `physics.observer.nuclei.seesaws`
-  - `[lazy]` `physics.observer.properties` -> `physics.observer.nuclei.spin_isospin`
-
 ### Cycle 7 (size 2)
-- **Modules**: `physics.observer.atoms.many_electron`, `physics.observer.atoms.spin_orbit`
-- **Reason**: both modules lazily import each other inside solver/audit functions
-  - `[lazy]` `physics.observer.atoms.many_electron` -> `physics.observer.atoms.spin_orbit`
-  - `[lazy]` `physics.observer.atoms.spin_orbit` -> `physics.observer.atoms.many_electron`
-
-### Cycle 8 (size 2)
 - **Modules**: `physics.observer.matter.thermo.ions`, `physics.observer.matter.thermo.superconductivity`
 - **Reason**: ions imports superconductivity at top level; superconductivity lazily imports ions inside helper
   - `[top_level]` `physics.observer.matter.thermo.ions` -> `physics.observer.matter.thermo.superconductivity`
   - `[lazy]` `physics.observer.matter.thermo.superconductivity` -> `physics.observer.matter.thermo.ions`
+
+### Cycle 8 (size 2)
+- **Modules**: `physics.observer.atoms.many_electron`, `physics.observer.atoms.spin_orbit`
+- **Reason**: both modules lazily import each other inside solver/audit functions
+  - `[lazy]` `physics.observer.atoms.many_electron` -> `physics.observer.atoms.spin_orbit`
+  - `[lazy]` `physics.observer.atoms.spin_orbit` -> `physics.observer.atoms.many_electron`

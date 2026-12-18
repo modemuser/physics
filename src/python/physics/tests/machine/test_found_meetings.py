@@ -299,7 +299,7 @@ def _machine_name_readers() -> dict[str, list[str]]:
                 found.append(f'KIND, line {node.lineno}')
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 mods = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
-                if 'physics.observer.dictionary' in mods or (isinstance(node, ast.ImportFrom) and node.module == 'physics.observer'
+                if any(m == 'physics.observer.dictionary' or m.startswith('physics.observer.dictionary.') for m in mods) or (isinstance(node, ast.ImportFrom) and node.module == 'physics.observer'
                                                 and any(a.name == 'dictionary' for a in node.names)):
                     found.append(f'imports dictionary, line {node.lineno}')
         if found:

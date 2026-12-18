@@ -65,7 +65,7 @@ from physics.modem.translation import angular_momentum as AM
 from physics.modem.stack import links
 from physics.modem.modem import SCREEN_LINKS
 from physics.observer import spacetime
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 HANDS = 2
 LINKS = counts.LINKS

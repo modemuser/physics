@@ -29,7 +29,7 @@ from physics.machine import tick
 from physics.math.e8 import orbits
 from physics.modem import day_sums
 from physics.math.counts import RANK
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 R: NDArray[np.int64] = np.array(e8.ROOTS, dtype=np.int64)
 C: NDArray[np.int64] = np.array(e8.CARTAN, dtype=np.int64)

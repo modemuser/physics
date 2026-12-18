@@ -84,8 +84,8 @@ def pair_count() -> int:
 
 def pair_charge() -> Fraction:
     """the pair's charge: pair_count() electrons, each the dictionary's electron charge"""
-    from physics.observer import properties
-    q_e = properties.reading(properties.body_roots("electron")[0]).charge
+    from physics.observer import dictionary
+    q_e = dictionary.reading(dictionary.body_roots("electron")[0]).charge
     return pair_count() * q_e
 
 

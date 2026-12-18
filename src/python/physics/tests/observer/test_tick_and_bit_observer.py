@@ -35,8 +35,7 @@ def _bits_per_tick(label: str) -> Fraction:
     from physics.modem import readout
     from physics.math.counts import DAY
     from physics.observer import dictionary as D
-    from physics.observer import properties
-    return Fraction(sum(readout.counts(r)[1] for r in properties.body_roots(label)), DAY)
+    return Fraction(sum(readout.counts(r)[1] for r in D.body_roots(label)), DAY)
 
 
 def _flips_per_tick(label: str) -> float:
@@ -128,7 +127,6 @@ def test_the_size_two_bit_is_theta_read_against_itself() -> None:
     from physics.modem import readout
     from physics.math.e8 import ROOTS, THETA, inner
     from physics.observer import dictionary as D
-    from physics.observer import properties
     assert inner(THETA, THETA) == 2
     w = tick.tick_matrix()
     th = np.array(THETA)
@@ -154,9 +152,8 @@ def test_the_two_left_over_is_the_size_two_bit() -> None:
     size-two bit (|g| = 2 on Q and Qbar): so a body's 2 in lambda_C r_s counts its size-two bits a day (two a tick)."""
     from physics.modem import readout
     from physics.observer import dictionary as D
-    from physics.observer import properties
     for label in ("electron", "proton"):
-        size_two = sum(1 for r in properties.body_roots(label) for g in readout.bits(r) if abs(g) == 2)
+        size_two = sum(1 for r in D.body_roots(label) for g in readout.bits(r) if abs(g) == 2)
         nu = _bits_per_tick(label)
         assert C.compton_links(nu) * C.schwarzschild_links(nu) == _two_of(size_two)
 
@@ -201,9 +198,8 @@ def test_the_four_of_a_bit_of_horizon_is_the_size_two_bit_squared() -> None:
     bit squared, so a body without a size-two bit would carry another number."""
     from physics.modem import readout
     from physics.observer import dictionary as D
-    from physics.observer import properties
     for label in ("electron", "proton"):
-        size_two = sum(1 for r in properties.body_roots(label) for g in readout.bits(r) if abs(g) == 2)
+        size_two = sum(1 for r in D.body_roots(label) for g in readout.bits(r) if abs(g) == 2)
         assert C.horizon_area_per_nat() == (2 * size_two) ** 2, label
 
 
@@ -215,9 +211,8 @@ def test_a_bodys_mass_per_tick_is_omega_over_alpha() -> None:
     (N the clock alpha/omega), and the electron's mass is omega/alpha of its roots in Planck masses."""
     from physics.modem import readout
     from physics.observer import dictionary as D
-    from physics.observer import properties
-    E = sum(readout.counts(r)[0] for r in properties.body_roots("electron"))
-    Q = sum(readout.counts(r)[1] for r in properties.body_roots("electron"))
+    E = sum(readout.counts(r)[0] for r in D.body_roots("electron"))
+    Q = sum(readout.counts(r)[1] for r in D.body_roots("electron"))
     planck_mass = math.sqrt(_hbar() * _value("speed of light in vacuum") / _value("Newtonian constant of gravitation"))
     assert math.isclose(Q / E, _value("electron mass") / planck_mass, rel_tol=1e-6)
 

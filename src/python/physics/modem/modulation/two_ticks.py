@@ -38,7 +38,7 @@ from physics.math.alphabet import DALETH as DAY, GIMEL as HOUR
 from physics.cache import disk_cache, freeze
 from physics.math.e8 import CARTAN, I8, INDEX, ROOT_ARRAY, ROOTS, Root, act, inner, reflection, word
 from physics.machine import tick as TK
-from physics.observer import dictionary
+from physics.observer.dictionary import names as dictionary  # the names only (sides.DEBTS)
 
 CLOCKS: tuple[int, ...] = counts.CLOCKS       # the primes of the day
 RANK = len(CARTAN)

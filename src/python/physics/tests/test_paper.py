@@ -470,7 +470,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions",
                   "many_electron", "spin_orbit", "breit", "nist_levels"),
     "Solids and superconductivity": ("superconductivity", "ions_and_phonons"),
-    "The dictionary": ("dictionary",),
+    "The dictionary": ("dictionary", "one_dictionary"),
     "The data sets": ("scoreboard", "established_reached"),
 }
 NOT_PHYSICS = ("one_text", "marks", "se_dsm", "se_mutation")

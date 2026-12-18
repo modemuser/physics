@@ -1,6 +1,6 @@
 # Coupling Metrics per Side (`sims/run2795/coupling.json`)
 
-- **Modules analyzed**: 291, **import edges**: 1492, **traced setting reads loaded**: True
+- **Modules analyzed**: 292, **import edges**: 1487, **traced setting reads loaded**: True
 - **Architectural ladder crossings (`math < machine < modem < space-time < observer < universe`)**: 0
 
 ## Per-Side Metrics (Physics Imports vs Combined with Traced Settings)
@@ -13,10 +13,10 @@
 | `machine` | 5 | 90 | 3 | 0.0323 | 2 | 0.0526 |
 | `modem` | 76 | 66 | 20 | 0.2326 | 30 | 0.4310 |
 | `space-time` | 25 | 24 | 19 | 0.4419 | 7 | 0.5200 |
-| `dictionary` | 2 | 42 | 16 | 0.2759 | 46 | 0.5962 |
+| `dictionary` | 3 | 42 | 12 | 0.2222 | 1 | 0.2364 |
 | `observer` | 1 | 5 | 4 | 0.4444 | 0 | 0.4444 |
 | `universe` | 1 | 0 | 8 | 1.0000 | 0 | 1.0000 |
-| `application` | 156 | 1 | 54 | 0.9818 | 79 | 0.9925 |
+| `application` | 156 | 1 | 53 | 0.9815 | 79 | 0.9925 |
 
 ## Top 10 Most Afferently Coupled Modules (Highest Ca)
 
@@ -29,7 +29,7 @@
 | `physics.machine.tick` | `machine` | 76 | 3 | 0.038 | 2 |
 | `physics.config` | `settings` | 73 | 3 | 0.039 | 0 |
 | `physics.math.kind` | `math` | 59 | 1 | 0.017 | 0 |
-| `physics.observer.dictionary` | `dictionary` | 41 | 3 | 0.068 | 0 |
+| `physics.observer.dictionary` | `dictionary` | 33 | 2 | 0.057 | 0 |
 | `physics.modem.readout` | `modem` | 27 | 3 | 0.100 | 0 |
 | `physics.modem.modulation` | `modem` | 25 | 5 | 0.167 | 0 |
 
@@ -38,12 +38,12 @@
 | Module | Side | Ca | Ce | I | Settings read |
 |---|---|---:|---:|---:|---:|
 | `physics.observer.scoreboard` | `application` | 1 | 25 | 0.962 | 2 |
-| `physics.observer.particles.neutrino_table` | `application` | 1 | 23 | 0.958 | 3 |
-| `physics.observer.properties` | `dictionary` | 5 | 18 | 0.783 | 46 |
+| `physics.observer.particles.neutrino_table` | `application` | 1 | 22 | 0.957 | 3 |
 | `physics.observer.particles.colour_table` | `application` | 1 | 17 | 0.944 | 0 |
-| `physics.observer.sheets.storeys` | `application` | 0 | 17 | 1.000 | 2 |
+| `physics.observer.sheets.storeys` | `application` | 0 | 16 | 1.000 | 2 |
 | `physics.observer.atoms.walkers.feynman_kac` | `application` | 2 | 15 | 0.882 | 5 |
 | `physics.observer.pipeline` | `application` | 2 | 15 | 0.882 | 2 |
+| `physics.observer.dictionary.numbers` | `dictionary` | 1 | 14 | 0.933 | 1 |
 | `physics.observer.nuclei.nucleon_views` | `application` | 1 | 14 | 0.933 | 0 |
 | `physics.observer.nuclei.nucleus_views` | `application` | 0 | 14 | 1.000 | 0 |
 | `physics.observer.particles.anomalous_moment` | `application` | 1 | 14 | 0.933 | 2 |

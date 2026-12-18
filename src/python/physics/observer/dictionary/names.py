@@ -1,15 +1,17 @@
-"""The dictionary: the names people gave, put on what the machine outputs (13 Dec; names only since 18 Dec).
+"""The dictionary's names: the names people gave, put on what the machine outputs (13 Dec; one part of the dictionary
+since 18 Dec).
 
 The machine runs from E8 alone and outputs structures: roots, grains, nuclei, numbers. A label is a typed name of one
-of them; it moves no output. Names carry no settings (the owner, 18 Dec: "the split between names and properties is a
-good one"): this module reads no setting, imports only the mathematics (physics.math) and computes nothing past a
-lookup. What the observer reads off a named thing (its charges, its roots where a put-in picks them, a nucleus's
-machine output, the measured readings, the dials) is physics.observer.properties.
+of them; it moves no output. What is here is taken from outside, from the textbooks and the PDG: the fields' names,
+the hadrons' quark entries and Monte Carlo numbers, the elements, the textbook's multiplets, the units and the
+carriers. What the machine computes for each name (its charges, its baryon and lepton number, its colour and hand, a
+hadron's roots and quark content, a nucleus's machine output) is the dictionary's other part, dictionary.numbers. This
+part reads no setting and imports only the mathematics (physics.math), at any depth.
 
 Levels, each with its own signature:
 
     KIND_NAMES    layer 1: a field, one a root kind   Q, u^c, e^c, d^c, L, conjugates, gluon, W  kind -> name
-    NEUTRAL_NAMES layer 1: a Cartan direction         W3, B, photon, Z, the two neutral gluons   (properties.neutral)
+    NEUTRAL_NAMES layer 1: a Cartan direction         W3, B, photon, Z, the two neutral gluons   (numbers.neutral)
     HadronLabel   layer 2: quark entries              proton = u u d, pi+ = u dbar              -> quark names
     NucleusLabel  layer 3: Z protons, A - Z neutrons  helium-4 = (A, Z) = (4, 2)                -> nucleons
     AtomLabel     layer 4: a nucleus, Z electrons     hydrogen-1                                -> its nucleus
@@ -19,9 +21,9 @@ Levels, each with its own signature:
 The durations (13 Dec): the tick aleph (1 tick; the shares alpha, omega and the chronon chi), the hour gimel (10; colour,
 its pair mu, xi), the day daleth (30; the holon rho), the year beth (120, four days, one frame on each link; the body,
 delta). The carriers (run 2408, CRY-NEW-197): the tick's four carriers (modem.modulation) carry the four charges, on all
-240 roots |P_d a|^2 = weight x charge^2 (properties.charge_squared): steady = hypercharge (6/5), two = weak isospin (2),
+240 roots |P_d a|^2 = weight x charge^2 (numbers.charge_squared): steady = hypercharge (6/5), two = weak isospin (2),
 three = colour (1), five = the ring of five (rank 4). The hour's pair mu, xi are a root's coordinates on the carrier of
-three (properties.hour_pair).
+three (numbers.hour_pair).
 
 The dictionary in layers (run 2736, 16 Dec): the machine names nothing (physics.math.kind gives each root its kind);
 the observer names what it sees; here the names are put on the algebra's 248 (layer 1), and each higher layer's entries
@@ -312,16 +314,16 @@ OBSERVABLES: dict[str, tuple[str, str]] = {          # name -> (where the packag
     "distance": ("physics.modem.stack.links", "the move on E12's four links"),
     "own time": ("physics.modem.translation.own_time_rate", "d tau = N dt"),
     "spin": ("physics.modem.translation.x_spin.j_pair", "both turns of the link quaternion (not yet the textbook's)"),
-    "parity": ("physics.observer.properties.parity_hand", "P reverses the hand"),
-    "charge conjugation": ("physics.observer.properties.c_image", "every charge negated, the hand kept; CP is properties.cp"),
-    "baryon number": ("physics.observer.properties.baryon_number", "a third of the triality on a root with a hand"),
-    "lepton number": ("physics.observer.properties.lepton_number", "B - (B - L)"),
-    "B - L": ("physics.observer.properties.b_minus_l", "the Cartan charge (4Y - X)/5"),
-    "generation": ("physics.observer.properties.generation_places", "reading A; reading B is generations_reading_b"),
+    "parity": ("physics.observer.dictionary.parity_hand", "P reverses the hand"),
+    "charge conjugation": ("physics.observer.dictionary.c_image", "every charge negated, the hand kept; CP is dictionary.cp"),
+    "baryon number": ("physics.observer.dictionary.baryon_number", "a third of the triality on a root with a hand"),
+    "lepton number": ("physics.observer.dictionary.lepton_number", "B - (B - L)"),
+    "B - L": ("physics.observer.dictionary.b_minus_l", "the Cartan charge (4Y - X)/5"),
+    "generation": ("physics.observer.dictionary.generation_places", "reading A; reading B is generations_reading_b"),
 }
-NEUTRAL_NAMES = ("W3", "B", "photon", "Z", "neutral gluon 3", "neutral gluon 8")   # the keys of properties.neutral()
+NEUTRAL_NAMES = ("W3", "B", "photon", "Z", "neutral gluon 3", "neutral gluon 8")   # the keys of numbers.neutral()
 NEUTRAL_PDG = {"photon": 22, "Z": 23}  # number: PDG Monte Carlo numbers, the catalogue's keys; the PDG's numbers of the neutral bosons named here
-FIELD_SET_NAMES = ("Higgs", "lepton doublet")   # the keys of properties.FIELD_SETS
+FIELD_SET_NAMES = ("Higgs", "lepton doublet")   # the keys of numbers.FIELD_SETS
 
 
 # ---------------------------------------------------------------- bodies sent into the machine by name (from modem.send)
@@ -334,7 +336,7 @@ BODIES = ("electron", "positron", "neutrino", "antineutrino", "proton", "antipro
 @dataclass(frozen=True)
 class Multiplet:
     """one row of a textbook's table of the Standard Model (and of SU(5) and E8 beyond it): how a named field transforms.
-    The machine does not read these: it reads the root (properties.reading), and properties.check sets the two side
+    The machine does not read these: it reads the root (numbers.reading), and numbers.check sets the two side
     by side."""
     name: str
     chapter: str                       # where a textbook puts it

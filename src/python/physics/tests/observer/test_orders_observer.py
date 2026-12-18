@@ -11,7 +11,6 @@ from physics.math import kind
 from physics.math.e8 import ROOTS, inner
 from physics.math.e8 import orders as O
 from physics.observer import dictionary as D
-from physics.observer import properties
 from physics.tests.targets import expected_failure, run_module
 from physics.tests.machine.test_orders_machine import _STD
 from physics.tests.math.e8.test_orders import _ALL
@@ -20,13 +19,13 @@ from physics.tests.math.e8.test_orders import _ALL
 def _check(o: tuple[int, ...], carried: bool) -> list:
     """dictionary.check with the order's own readings: names carried with g, or as written."""
     name_of = (lambda r: D.KIND_NAMES[O.carried_kind(r, o)]) if carried else None
-    return properties.check(name_of=name_of, read=lambda r: O.reading(r, o))
+    return D.check(name_of=name_of, read=lambda r: O.reading(r, o))
 
 
 def test_the_orders_reading_is_the_dictionarys_in_the_standard_order() -> None:
     """In the standard order the order's own reading (bits and the carrier of three of w_o) is dictionary.reading."""
     for r in ROOTS:
-        x, y = properties.reading(r), O.reading(r, _STD)
+        x, y = D.reading(r), O.reading(r, _STD)
         assert (x.hypercharge, x.weak_isospin, x.charge, x.colour, x.hand) == (
             y.hypercharge, y.weak_isospin, y.charge, y.colour, y.hand)
     assert _check(_STD, carried=False) == [] and _check(_STD, carried=True) == []

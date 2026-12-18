@@ -123,7 +123,7 @@ from .modem.screen import test_screen_depth
 from .modem.screen import test_screen_algebra
 from .modem.projection import test_reading_point
 from .observer import test_dictionary as test_the_dictionary
-from .observer import test_dictionary_sides
+from .observer import test_one_dictionary
 from . import test_marks
 from . import test_three_sides
 from .observer.matter import test_crust, test_star
@@ -226,7 +226,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("modem/screen in the algebra", test_screen_algebra),
     ("modem/reading point", test_reading_point),
     ("the dictionary", test_the_dictionary),
-    ("the dictionary: names apart from properties", test_dictionary_sides),
+    ("the dictionary: one package, computed lazily", test_one_dictionary),
     ("marks", test_marks),
     ("three sides", test_three_sides),
     ("spacetime/relativity bounds", test_relativity_bounds), ("spacetime/cosmology bounds", test_cosmology_bounds),

@@ -1984,6 +1984,21 @@ def measured_reals() -> list[str]:
     return [n for n, c in PRICES.items() if c.number == "measured"]
 
 
+@dataclass(frozen=True)
+class ReadingLabel:
+    """a measured real of the ledger as a label on its machine number (moved here from the dictionary on 18 Dec: a view
+    of the ledger, not a name with what the machine computes for it)"""
+    name: str          # the setting
+    machine: Any       # the machine number it is read as
+    measured: Any      # the value people measured
+    record: str        # where the modem's gap is worked out
+
+
+def readings() -> list[ReadingLabel]:
+    """every measured real of the settings, as a label on its machine number"""
+    return [ReadingLabel(n, number_class(n).machine, get(n), number_class(n).record) for n in measured_reals()]
+
+
 def _canonical_name(name: str) -> str:
     return _ALIASES.get(name, name)
 

@@ -44,6 +44,7 @@ def test_the_diagram_with_ones_on_its_links() -> None:
     assert sp.simplify(lam[3] - (1 + sp.sqrt(5)) / 2) == 0
     assert sp.simplify(lam[5] - (sp.sqrt(2) + sp.sqrt(6)) / 2) == 0
     for n, h in ((5, 8), (7, 18), (8, 30)):
+        # tolerance: 1e-12 allows sympy-to-float64 numerical evaluation rounding
         assert abs(float(lam[n - 1]) - float(2 * sp.cos(alphabet.half_turn_exact() / h))) < 1e-12
 
 

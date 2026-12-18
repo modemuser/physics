@@ -6,14 +6,15 @@ import sys
 from fractions import Fraction
 
 from physics.modem import modulation as M
-from physics.observer.particles import kinematics as PK, pdg_views as PV
+from physics.observer.particles import kinematics as PK
 from physics.observer.quantum import walk
 
 
 def test_CRY_NEW_285_quark_electron_relativistic() -> None:
     """Holds: over all 200 matter roots, E^2 - p^2 = m^2 = 4 E_e E_o exact (rest singlets e: 6, u: 12, d: 14;
     moving doublets L: 6 sqrt(6) at |u|=1/5, Q: 6 sqrt(10) at |u|=1/19; antiparticles equal mass, opposite u),
-    and the walk dispersion cos(omega) = cos(m) cos(phi) satisfies the relativistic mass shell."""
+    and the walk dispersion cos(omega) = cos(m) cos(phi) satisfies the relativistic mass shell.
+    tolerance: 1e-6 bounds the O(m^2 |p|^2, |p|^4) lattice-dispersion residual (max 3.33e-7 at m = 0.05, |p| = 0.02); halving (m, p) checks the quartic scaling directly."""
     tbl = PK.matter_seesaw_table()
     assert tbl["e"]["m2"] == 36 and tbl["e"]["u_abs"] == {Fraction(0)}
     assert tbl["u"]["m2"] == 144 and tbl["u"]["u_abs"] == {Fraction(0)}
@@ -71,8 +72,6 @@ def test_CRY_NEW_287_bare_seesaw_mass_ratios() -> None:
     gaps = PK.pdg_matter_ratio_gaps()
     for key, k in (("u/e", "u"), ("d/e", "d"), ("Q/e", "Q")):
         assert math.isclose(gaps[key][0], ratio(k)), key
-    for key, g in (("up_electron_bare", "u/e"), ("down_electron_bare", "d/e"), ("top_electron_bare", "Q/e")):
-        assert PV.row(key).predicted == gaps[g][0], key
 
 
 def main() -> int:

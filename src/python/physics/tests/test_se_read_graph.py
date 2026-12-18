@@ -53,35 +53,46 @@ def test_tracer_records_config_get_and_of_turn() -> None:
 
 
 def test_tracer_propagates_reads_through_disk_cache_and_lru_cache() -> None:
-    """A cache hit in a second test still attributes the setting read during the cold evaluation."""
+    """A cache hit (disk_cache with PHYSICS_CACHE_DIR enabled, and lru_cache) still attributes the setting reads."""
+    import tempfile
+
     rg = _load_tool()
-    prev_env = os.environ.get("PHYSICS_NO_DISK_CACHE")
-    os.environ["PHYSICS_NO_DISK_CACHE"] = "1"
-    tracer = rg.install_tracer()
-    try:
-        @cache.disk_cache
-        def _dc_fn(x: int) -> float:
-            return float(config.get("a_B")) + x
+    prev_no_disk = os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+    prev_cache_dir = os.environ.get("PHYSICS_CACHE_DIR")
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["PHYSICS_CACHE_DIR"] = tmp
+        tracer = rg.install_tracer()
+        try:
+            @cache.disk_cache
+            def _dc_fn(x: int) -> float:
+                return float(config.get("a_B")) + x
 
-        @functools.lru_cache(maxsize=8)
-        def _lru_fn(x: int) -> float:
-            return float(config.get("g")) + x
+            @functools.lru_cache(maxsize=8)
+            def _lru_fn(x: int) -> float:
+                return float(config.get("g")) + x
 
-        with tracer.capture("cold_call") as r1:
-            _ = _dc_fn(17)
-            _ = _lru_fn(17)
-        assert {"a_B", "g", "turn"} <= r1.reads
+            with tracer.capture("cold_call") as r1:
+                _ = _dc_fn(17)
+                _ = _lru_fn(17)
+            assert {"a_B", "g", "turn"} <= r1.reads
+            assert list(Path(tmp).rglob("*.pkl")), "disk_cache did not write a .pkl entry to PHYSICS_CACHE_DIR"
 
-        with tracer.capture("hit_call") as r2:
-            _ = _dc_fn(17)
-            _ = _lru_fn(17)
-        assert {"a_B", "g", "turn"} <= r2.reads
-    finally:
-        tracer.uninstall()
-        if prev_env is None:
-            os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
-        else:
-            os.environ["PHYSICS_NO_DISK_CACHE"] = prev_env
+            with tracer.capture("hit_call") as r2:
+                _ = _dc_fn(17)
+                _ = _lru_fn(17)
+            assert {"a_B", "g", "turn"} <= r2.reads
+            assert _dc_fn.cache_info().hits == 1
+            assert _lru_fn.cache_info().hits == 1
+        finally:
+            tracer.uninstall()
+            if prev_no_disk is None:
+                os.environ.pop("PHYSICS_NO_DISK_CACHE", None)
+            else:
+                os.environ["PHYSICS_NO_DISK_CACHE"] = prev_no_disk
+            if prev_cache_dir is None:
+                os.environ.pop("PHYSICS_CACHE_DIR", None)
+            else:
+                os.environ["PHYSICS_CACHE_DIR"] = prev_cache_dir
 
 
 def test_tracer_records_calling_physics_module() -> None:
@@ -149,8 +160,23 @@ def test_every_run2785_red_test_lies_in_read_set_or_explained() -> None:
     assert READ_GRAPH_JSON.is_file(), f"missing {READ_GRAPH_JSON}"
     data = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     cmp_data = data["comparison_run2785"]
-    unexplained = cmp_data.get("red_unexplained", [])
+    assert "red_unexplained" in cmp_data
+    unexplained = cmp_data["red_unexplained"]
     assert unexplained == [], f"Red tests outside traced read sets: {unexplained[:10]}"
+    fuzzable = {s.name for s in config.DEFAULTS.values() if s.kind in ("put in", "interpretation", "ansatz", "numerics")}
+    per_setting = cmp_data["per_setting"]
+    assert set(per_setting) == fuzzable
+    for sname, srow in per_setting.items():
+        assert "red_unexplained" in srow and srow["red_unexplained"] == [], (sname, srow)
+    accounted = (
+        cmp_data["red_in_traced"]
+        + cmp_data["red_in_module_cache"]
+        + cmp_data["red_in_bulk_scan"]
+        + cmp_data["red_moved_and_in_traced"]
+        + cmp_data["red_timeout"]
+        + len(unexplained)
+    )
+    assert accounted == sum(srow["red_total"] for srow in per_setting.values())
 
 
 def main() -> int:

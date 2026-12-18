@@ -57,14 +57,14 @@ def test_day_vector_and_norm_CRY_056():
 def test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056():
     W30 = np.linalg.matrix_power(tick.tick_matrix(), 30)
     assert (W30 == e8.I8).all()
-    for r in ROOTS[::7]:
+    for r in ROOTS:
         assert levels.stack_level_after(r, 30) == -day_sums.day_sum(r)
         assert levels.level_after(r, 30) == -day_sums.day_sum(r)
 
 
 def test_bits_shift_by_one_under_W_CRY_1480():
     w = tick.tick_matrix()
-    for r in ROOTS[::5]:
+    for r in ROOTS:
         g, g1 = readout.bits(r), readout.bits(e8.act(w, r))
         assert g1 == g[1:] + g[:1]
     assert len({readout.bits(r) for r in ROOTS}) == 240          # the 30 bits differ for all 240 roots
@@ -174,6 +174,11 @@ def test_E8_mass_ratios_CRY_563():
 
 
 def test_koide_two_thirds_for_every_phase_CRY_664():
+    import sympy as sp
+    delta = sp.Symbol("delta", real=True)
+    roots = ((1, 0), (-sp.Rational(1, 2), sp.sqrt(3) / 2), (-sp.Rational(1, 2), -sp.sqrt(3) / 2))
+    ks = [1 + sp.sqrt(2) * (c * sp.cos(delta) - s * sp.sin(delta)) for c, s in roots]
+    assert sp.simplify(sum(x ** 2 for x in ks) / sum(ks) ** 2) == sp.Rational(2, 3)
     for d in (0.0, 0.1, 2 / 9, 1.0, 2.5):
         assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
 
@@ -281,13 +286,17 @@ def test_light_is_one_link_212_of_the_roots_CRY_1520():
 def test_a_ladder_frame_and_frames_added_have_interval_minus_three_quarters_t_squared_CRY_1515_1520():
     """The 128 matter roots are ladders, frames f = (F, F+1, F+2, F+3) up to order: <v, v> = -(3/4) T^2 + 5 with T
     the frame's own time [C CRY-1515]; m ladder frames added, averaged over their relative cyclic alignments, give
-    -(3/4) T^2 + 5 m with T the total [C CRY-1520]."""
+    -(3/4) T^2 + 5 m with T the total [C CRY-1520] (checked for m = 2..5 and all pairs with lad[0])."""
     lad = [frame.frame(r) for r in ROOTS if sorted(frame.frame(r)) == list(range(min(frame.frame(r)), min(frame.frame(r)) + 4))]
     assert len(lad) == 128
     assert all(frame.interval(f) == F(-3, 4) * frame.own_time(f) ** 2 + 5 for f in lad)
-    for m in (2, 3):
+    for m in (2, 3, 4, 5):
         T = sum(frame.own_time(f) for f in lad[:m])
         assert frame.averaged(lad[:m]) == F(-3, 4) * T * T + 5 * m
+    t0 = frame.own_time(lad[0])
+    for f in lad:
+        T = t0 + frame.own_time(f)
+        assert frame.averaged([lad[0], f]) == F(-3, 4) * T * T + 10
 
 
 def _electron_pairs() -> list[tuple]:
@@ -355,18 +364,18 @@ def test_turns_available_0_1_0_3_0_1_0_7_CRY_1516_908():
 
 
 def test_gravity_clock_ruler_and_schwarzschild_CRY_188():
-    M = F(3)
-    for rho in (F(7), F(10), F(100)):
-        N, R = gravity.clock(M, rho), gravity.areal_radius(M, rho)
-        assert N ** 2 == 1 - 2 * M / R
-        a, w = gravity.shares(M, rho)
-        assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
-        assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
-    assert abs(float(gravity.static_acceleration(F(1), F(10 ** 6))) * 10 ** 12 - 1) < 1e-5          # Newton M/rho^2, CRY-083
-    assert gravity.circular_light_radius(F(1)) == 3 and gravity.last_stable_radius(F(1)) == 6  # CRY-789, CRY-823
-    # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
     f = gravity.circular_angular_momentum_sq
-    assert f(F(1), F(6) + F(1, 10 ** 6)) - f(F(1), F(6) - F(1, 10 ** 6)) < F(1, 10 ** 9)
+    for M in (F(1), F(3), F(5)):
+        for rho in (3 * M, 10 * M, 100 * M):
+            N, R = gravity.clock(M, rho), gravity.areal_radius(M, rho)
+            assert N ** 2 == 1 - 2 * M / R
+            a, w = gravity.shares(M, rho)
+            assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
+            assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
+        assert abs(float(gravity.static_acceleration(M, M * F(10 ** 6))) * 10 ** 12 * float(M) - 1) < 1e-5  # Newton M/rho^2, CRY-083
+        assert gravity.circular_light_radius(M) == 3 * M and gravity.last_stable_radius(M) == 6 * M  # CRY-789, CRY-823
+        # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
+        assert abs(f(M, 6 * M + F(1, 10 ** 6)) - f(M, 6 * M - F(1, 10 ** 6))) < F(1, 10 ** 9)
 
 
 def test_numeric_check_light_bending_4M_over_b_CRY_086_815():
@@ -381,32 +390,39 @@ def test_numeric_check_perihelion_6_pi_M_over_p_CRY_144():
 
 def test_dictionary_redshift_velocity_heat_walk_bell():
     # velocities add as heights, clock rates multiply [L CRY-1352, CRY-1356]
-    v1, v2 = F(1, 2), F(2, 5)
     def n_clock(v: F) -> F:
         return projection.clock(v)
-    assert n_clock(translation.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
-    assert translation.redshift(F(1, 2), F(1)) == 2
+    for v1, v2 in ((F(1, 2), F(2, 5)), (F(-1, 3), F(3, 4)), (F(0), F(1, 2))):
+        assert n_clock(translation.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
+    for n1, n2 in ((F(1, 2), F(1)), (F(2, 3), F(5, 4))):
+        assert translation.redshift(n1, n2) == n2 / n1
     # heat: omega = Fermi form of 1/T = ln(alpha/omega); W largest at alpha = omega [L CRY-870; C CRY-858]
-    a, w = F(2, 5), F(3, 5)
-    assert abs(translation.fermi_share(translation.inverse_temperature(a, w)) - 0.6) < 1e-12
-    assert max(range(31), key=lambda q: translation.ways(30, q)) == 15
+    for a, w in ((F(2, 5), F(3, 5)), (F(1, 4), F(3, 4)), (F(7, 10), F(3, 10))):
+        assert abs(translation.fermi_share(translation.inverse_temperature(a, w)) - float(w)) < 1e-12
+    for B in (10, 20, 30):
+        assert max(range(B + 1), key=lambda q: translation.ways(B, q)) == B // 2
     # horizon: kappa = 1/(4M), temperature 1/(8 pi M), area 16 pi M^2 [L CRY-791, CRY-1259]
-    assert translation.surface_gravity(F(3)) == F(1, 12) and translation.temperature(F(3)) == F(1, 24)
-    assert translation.limit_sphere_area_over_pi(F(2)) == 64
-    assert abs(translation.cold_start_clock(0.3, 2.0) - math.exp(-0.6)) < 1e-15
+    for M in (F(1), F(2), F(3)):
+        assert translation.surface_gravity(M) == 1 / (4 * M) and translation.temperature(M) == 1 / (8 * M)
+        assert translation.limit_sphere_area_over_pi(M) == 16 * M * M
+    for c, t in ((0.3, 2.0), (0.5, 1.5)):
+        assert abs(translation.cold_start_clock(c, t) - math.exp(-c * t)) < 1e-15
     # walk: at rest w = m [L CRY-088]; light covers half a cube side a step: w ~ |k|/2 [L CRY-065]
-    assert abs(translation.walk_omega(0.4, 0, 0, 0) - 0.4) < 1e-12
+    for m in (0.1, 0.4, 0.9):
+        assert abs(translation.walk_omega(m, 0, 0, 0) - m) < 1e-12
     k = 1e-3
-    assert abs(translation.walk_omega(0.0, k, 0, 0) / k - 0.5) < 1e-5
+    for vec in ((k, 0, 0), (0, k, 0), (0, 0, k)):
+        assert abs(translation.walk_omega(0.0, *vec) / k - 0.5) < 1e-5
     # Bell: CHSH reaches 2 sqrt 2 [L CRY-097]
     eighth = alphabet.turn() / 8                         # Tsirelson's settings in eighths of the turn
-    assert abs(translation.chsh(0, eighth, eighth / 2, 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
+    for phi0 in (0.0, 0.3, 1.1):
+        assert abs(translation.chsh(phi0, phi0 + eighth, phi0 + eighth / 2, phi0 + 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
 
 
 def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
     """Paper: level_(t+1) = level_t - g_t with g_t = <w^t a, theta>.  The E9 action (s_0 last) moves the level by -g_(t+1) at tick t,
     so the two differ by g_0 - g_t inside a day and agree at 0 and 30.  Recorded as a convention note, not a failure."""
-    for r in ROOTS[::9]:
+    for r in ROOTS:
         g = readout.bits(r)
         for t in range(0, 31):
             assert levels.stack_level_after(r, t) - levels.level_after(r, t) == g[0] - g[t % 30]

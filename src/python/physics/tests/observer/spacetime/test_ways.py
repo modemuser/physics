@@ -10,10 +10,34 @@ from physics.observer.spacetime import ways as Wy
 
 
 def test_the_observers_clock_has_three_phases() -> None:
-    """Eight ticks of the default order read with E12's form: circle phases 0.1737793, 1/3, 0.3679564 of a turn."""
+    """Eight ticks of the default order read with E12's form: the three unit-circle phases in (0, 1/2] of the exact
+    characteristic polynomial (x - 1)^4 (x^2 + x + 1) (x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1), namely 1/3 and the two
+    angles with 2 cos(2 pi a) solving y^3 - 6y^2 - 4y + 8 = 0."""
+    import math
+    import sympy as sp
+    from physics.modem.stack import e12_tick as F, links as L
+
+    x = sp.Symbol("x")
+    cp = sp.Matrix(F.product(L.DEFAULT, 8)).charpoly(x)
+    exact: list[float] = []
+    for fac, _ in sp.factor_list(cp.as_expr(), x)[1]:
+        poly = sp.Poly(fac, x)
+        if poly.eval(1) == 0:
+            continue
+        for rt in poly.nroots(n=30):
+            c = complex(rt)
+            if abs(abs(c) - 1) < 1e-12:
+                ang = math.atan2(c.imag, c.real) / alphabet.turn()
+                if 1e-12 < ang <= 0.5 + 1e-12:
+                    exact.append(ang)
+    exact.sort()
     angles = [a for a, _ in Wy.clock()]
-    assert len(angles) == 3
-    assert abs(angles[0] - 0.1737793) < 1e-6 and abs(angles[1] - 1 / 3) < 1e-9 and abs(angles[2] - 0.3679564) < 1e-6
+    assert len(angles) == len(exact) == 3
+    assert all(abs(a - b) < 1e-12 for a, b in zip(angles, exact))
+    assert abs(angles[1] - 1 / 3) < 1e-12
+    for a in (angles[0], angles[2]):
+        y = 2 * math.cos(alphabet.turn() * a)
+        assert abs(y ** 3 - 6 * y ** 2 - 4 * y + 8) < 1e-12
 
 
 def test_with_the_modems_tick_every_place_is_in_phase() -> None:

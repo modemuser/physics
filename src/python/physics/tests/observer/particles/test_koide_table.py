@@ -23,7 +23,8 @@ diagonal (d = 0); the missing piece is each family's own entry, d, of size sqrt2
   F4   CRY-664's object, the three events of two round the family cycle, built and compared;
   F5   the masses that follow, leptons and quarks, one round.
 
-The targets (data.pdg through quark_angle): T1 Koide's Q, T2 Brannen's phase, T3 the lepton ratios, T4 the
+The targets (data.pdg through quark_angle): T1 Koide's Q, T2 Brannen's phase (canonical test in
+modem/translation/test_family_wheel.py::test_target_brannens_phase_from_the_triangle), T3 the lepton ratios, T4 the
 order with the states on the families, T5 the down quarks, T6 the up quarks, T7 Foot's angle.
 
 Run: python -m physics.tests.observer.particles.test_koide_table
@@ -296,14 +297,9 @@ def test_T1_koides_q_for_the_charged_leptons() -> None:
     assert abs(float(K.koide_q(K.table("leptons"))) - t.Q) <= N_SIGMA * q_err
 
 
-def test_T2_brannens_phase_for_the_charged_leptons() -> None:
-    """Target (PDG): Brannen's phase of the measured charged leptons, to 1e-4, from the same table."""
-    _, _, delta = K.brannen(s="leptons")
-    assert abs(delta - QA.triple("leptons").delta) < 1e-4
-
-
 def test_T3_the_lepton_mass_ratios() -> None:
-    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4 (relative) of measured, from the same table."""
+    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4 (relative) of measured, from the same table.
+    tolerance: 1e-4 (~2x the 4.9e-5 PDG m_tau relative error; tree-level Koide at delta = 2/9 sits at +9.8e-6 (+452 PDG sigma) on m_mu/m_e and +2.0e-5 (0.40 sigma) on m_tau/m_mu, ignoring QED radiative corrections; the strict PDG-error target is test_pdg_views.py::test_target_every_row_within_one_per_cent_is_within_the_pdgs_error)."""
     e, mu, tau = K.masses("leptons")
     for p, m in zip((mu / e, tau / mu), _measured_lepton_ratios()):
         assert abs(p / m - 1) < 1e-4

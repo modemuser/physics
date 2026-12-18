@@ -1,5 +1,4 @@
-"""Momentum, test first (run 2449): physics' shape for momentum and recoil, then where momentum lands in the modem.
-Each test asserts what holds or, named 'owed', exactly how it fails today. Experiments."""
+"""Momentum, test first (run 2449): physics' shape for momentum and recoil, and where momentum lands in the modem."""
 from __future__ import annotations
 
 import sys
@@ -14,6 +13,7 @@ from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
 from physics.modem.screen.places import Places
 from physics.tests.modem.test_light import ROOTS, _ROW, _W, energy, m2
+from physics.tests.targets import expected_failure, run_module
 
 
 def space(c):
@@ -49,12 +49,12 @@ def test_four_momentum_is_kept_in_radiation() -> None:
         assert after == [2 * E] * 4
 
 
-def test_owed_a_perfect_mirror_cannot_recoil() -> None:
-    """Owed (recoil). A light (E_a, along e_j) off a body at rest (E_b), each energy kept (every elastic reflection,
-    test_light): keeping the four-momentum would leave the body c_b' = (E_b - 2 E_a)(1, 1, 1, 1) + 8 E_a e_j, of mass
-    m2 = 12 E_b^2 - 48 E_a^2: its mass must drop, and when E_b < 2 E_a no body can take the light's turn. Over the
-    unique elastic reflections no body can for 14 408 of the 14 888, and in the other 480 its mass drops (the light and body here are single chronons,
-    E 6 to 30): sums over the orbits of the pairs under the tick and the sign, of their sizes. Physics: the light gives the mirror energy at each turn (Compton), E' = E / (1 + 2E/M)."""
+def test_no_elastic_single_chronon_reflection_keeps_four_momentum_and_mass() -> None:
+    """Result (CRY-NEW-246): Over all 240 x 238 = 57 120 ordered pairs (a, b) with b != +-a (the 1434 orbits under
+    (a, b) -> (+-w^t a, +-w^t b), w the tick), 14 888 have a unique elastic reflection keeping each chronon's day
+    energy (E_a, E_b in [6, 30]). Conserving four-momentum leaves the body with
+    c_b' = (E_b - 2 E_a)(1, 1, 1, 1) + 8 E_a e_j and m2 = 12 E_b^2 - 48 E_a^2 < 12 E_b^2: its mass must drop in all
+    14 888, and in 14 408 (E_b < 2 E_a) no body can take the light's turn (only 480 have E_b >= 2 E_a)."""
     j = 0
     d, pd = L.heading(j), L.parity(L.heading(j))
 
@@ -63,33 +63,44 @@ def test_owed_a_perfect_mirror_cannot_recoil() -> None:
         before = [Eb + 4 * Ea * x for x in d]
         cb = [x - 4 * Ea * y for x, y in zip(before, pd)]
         assert cb == [Eb - 2 * Ea + 8 * Ea * (k == j) for k in range(4)]
-        assert m2(cb) == 12 * Eb * Eb - 48 * Ea * Ea
+        assert m2(cb) == 12 * Eb * Eb - 48 * Ea * Ea < 12 * Eb * Eb
         return Eb < 2 * Ea
 
-    # over the orbits of (a, b) -> (+-w^t a, +-w^t b): energies and elastic reflections are the orbit's (test_light)
     no_body = n = 0
     for a, b, size in F.pair_orbits():
         if len(F.elastic(a, b)) == 1:
             n += size
             no_body += size * body_after(a, b)
     assert (n, no_body, n - no_body) == (14888, 14408, 480)
-    # by pairs, the old loop, for every eighth light against every body: the same reading pair by pair
-    for a in ROOTS[::8]:
-        for b in ROOTS:
-            if b not in (a, -a) and len(F.elastic(a, b)) == 1:
-                body_after(a, b)
 
 
-def test_owed_no_body_carries_momentum_over_the_year() -> None:
-    """Owed (a body in motion). Under the default order each link sees every tick of the day once a year, so every
-    body's energy move over a year is E (1, 1, 1, 1), whatever its roots: at rest, always. A body can carry momentum
-    only inside the year, or as lights of unequal energy (test above)."""
+@expected_failure("every unique elastic hand-over (14 888 pairs) keeps the light's energy E_a instead of Compton's "
+                  "E_a / (1 + 2 E_a / E_b), leaving the body with m2 = 12 E_b^2 - 48 E_a^2 (< 0 in 14 408 pairs)")
+def test_a_reflected_light_gives_the_mirror_compton_recoil() -> None:
+    """Target (Compton 1923): a light (E_a, along e_0) reflected back (P e_0) off a body at rest (E_b) leaves the
+    light with E_a' = E_a / (1 + 2 E_a / E_b) so that four-momentum is conserved with the body's rest mass
+    m2 = 12 E_b^2 kept."""
+    for a, b, _ in F.pair_orbits():
+        w = F.elastic(a, b)
+        if len(w) == 1:
+            Ea, Eb = energy(a), energy(b)
+            assert energy(w[0][1]) == Fraction(Ea, 1 + Fraction(2 * Ea, Eb))
+
+
+@expected_failure("under the default link order 'forward then mirror' each link sees every tick of the 30-tick day "
+                  "once per year (120 ticks), so every body's year energy move is E (1, 1, 1, 1) with spatial momentum "
+                  "(0, 0, 0, 0)")
+def test_a_body_carries_momentum_over_the_year() -> None:
+    """Target (relativistic four-momentum of a body in motion, Einstein 1905): in Places over a year (120 ticks), a
+    body of chronons (tested on ROOTS[::7] x ROOTS[::31]) can carry nonzero spatial momentum."""
+    momenta = []
     for a in ROOTS[::7]:
         for b in ROOTS[::31]:
             m = Places()
             p = m.add([a, b])
             m.step(120)
-            assert space(m.places[p].energy) == (0, 0, 0, 0)
+            momenta.append(space(m.places[p].energy))
+    assert any(p != (0, 0, 0, 0) for p in momenta)
 
 
 def test_the_machine_has_a_compton_channel() -> None:
@@ -161,11 +172,7 @@ def test_energy_is_the_clocks_diagonal_and_the_parity_momentum_their_one_cross_t
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":

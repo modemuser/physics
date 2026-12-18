@@ -448,7 +448,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Units: the tick, the bit and the mass scale": ("tick_and_bit", "tick_and_bit_observer", "tree", "mass_scale",
                                                     "one_seesaw", "twos"),
     "Lorentz invariance and its theorems": ("est_spacetime", "est_matter", "relativity_bounds", "size_two", "bit_readings",
-                                            "body", "boosts"),
+                                            "body", "boosts", "recoil"),
     "Mirrors and the arrow of time": ("cpt", "arrow", "cpt_sweep", "one_arrow", "cpt_findings"),
     "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders_machine", "orders_observer",
                                                    "order_tick"),

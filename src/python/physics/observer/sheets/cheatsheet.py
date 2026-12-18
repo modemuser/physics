@@ -210,7 +210,7 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "waves": (r"$E=b_1+15b_2+10b_3+6b_5$, $b_d=|P_da|^2$: each clock by its turns a day", T + "modem/test_light.py::test_energy_is_the_squared_bits_c_even_with_each_clock_weighted_by_its_turns"),
         "projection": (r"$B=E_e+E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"$E(c)=\tfrac14\sum_jc_j$; a year's move $E\,(1,1,1,1)$",
-                   T + "modem/test_recoil.py::test_owed_no_body_carries_momentum_over_the_year"),
+                   T + "modem/test_recoil.py::test_a_body_carries_momentum_over_the_year"),
         "lens": (r"$E'=m\cosh(\eta+y)=E\cosh y+p\sinh y$, $m$ kept", T + "modem/test_momentum_lens.py::test_CRY_NEW_330_energy_at_the_lens"),
         "einstein": (r"$E=m\cosh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"$E=\omega$, at rest $\omega=m$; slow: $i\partial_t\psi=-\nabla^2\psi/8\nu$",

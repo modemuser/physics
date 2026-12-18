@@ -20,6 +20,7 @@ from physics.tests.targets import run_module  # pyright: ignore[reportUnknownVar
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "covering_array.py"
 COVERING_JSON = ROOT / "sims" / "run2795" / "covering_array.json"
+COVERING_2796_JSON = ROOT / "sims" / "run2796" / "covering_array.json"
 
 
 def _load_tool() -> Any:
@@ -276,6 +277,22 @@ def test_classify_pair_kind_and_rescue_counts() -> None:
     assert "one_family" in c_fam["tags"] and "same_side" in c_fam["tags"]
     c_acr = ca.classify_pair("entropic_constraint", "net_box_L", meta, sides_map)
     assert "across_sides" in c_acr["tags"] and "both_numerics" not in c_acr["tags"]
+
+
+def test_covering_array_run2796_pinned() -> None:
+    """sims/run2796/covering_array.json executes all 130 rows, prioritizes Stage 2, and has no <module> rescue artifacts."""
+    assert COVERING_2796_JSON.is_file(), f"missing {COVERING_2796_JSON}"
+    data = json.loads(COVERING_2796_JSON.read_text(encoding="utf-8"))
+    des = data["design"]
+    ex = data["execution"]
+    assert des["design_coverage"] == 1.0
+    assert ex["rows_executed"] == des["n_rows"] == 130, ex
+    assert ex["stage2_pairs_localized"] > 0
+    assert "rescues_summary" in data and data["rescues_summary"]["distinct_setting_pairs"] > 0
+    for ep in data["epistatic_pairs"]:
+        for mi in ep.get("mark_interactions", ()):
+            if mi.startswith("rescued: "):
+                assert not mi.endswith("::<module>"), mi
 
 
 def main() -> int:

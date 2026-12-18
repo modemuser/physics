@@ -60,21 +60,37 @@ def test_surviving_mutant_classification() -> None:
 
 
 def test_mutation_score_data_covers_all_settings_and_16_slack() -> None:
-    """sims/run2795/mutation_score.json covers all 87 fuzzable settings, 176 alts, and 16 slack verdicts."""
+    """Live `mutation_score.analyze()` and `sims/run2795/mutation_score.json` cover every fuzzable setting of
+    `physics.config`, every alternative, and every slack setting in `SLACK_16`."""
+    from physics import config
+
+    ms = _load_tool()
+    fuzzable = [
+        s for s in config.DEFAULTS.values()
+        if s.kind in ("put in", "interpretation", "ansatz", "numerics")
+    ]
+    n_settings = len(fuzzable)
+    n_alts = sum(len(s.alternatives) for s in fuzzable)
+
+    live = ms.analyze()
     assert MUTATION_JSON.is_file(), f"missing {MUTATION_JSON}"
     data = json.loads(MUTATION_JSON.read_text(encoding="utf-8"))
-    assert data["overall"]["total_settings"] == 87
-    assert data["overall"]["total_alts"] == 176
-    assert len(data["slack_verdicts"]) == 16
-    for row in data["slack_verdicts"]:
-        assert row["verdict"] in (
-            "untested",
-            "unwired_label",
-            "read_equivalent_label",
-            "read_shadowed",
-            "read_unasserted",
-            "false_slack_killed_by_crash",
-        )
+
+    assert live["overall"] == data["overall"]
+    assert live["overall"]["total_settings"] == n_settings
+    assert live["overall"]["total_alts"] == n_alts
+    assert [r["setting"] for r in live["slack_verdicts"]] == list(ms.SLACK_16)
+    assert [r["setting"] for r in data["slack_verdicts"]] == list(ms.SLACK_16)
+    valid_verdicts = (
+        "untested",
+        "unwired_label",
+        "read_equivalent_label",
+        "read_shadowed",
+        "read_unasserted",
+        "false_slack_killed_by_crash",
+    )
+    for row in live["slack_verdicts"]:
+        assert row["verdict"] in valid_verdicts
         assert row["one_line"].strip()
         assert isinstance(row["affected_modules"], list)
 
@@ -82,22 +98,60 @@ def test_mutation_score_data_covers_all_settings_and_16_slack() -> None:
 def test_target_ecg_basis_is_tested_on_correlated_atoms() -> None:
     """ecg_basis is read by a physics test: helium against Aznabaev, Bekbaev, Korobov 2018 and NIST
     (observer.atoms.test_correlated); its smaller basis turns them red."""
+    from physics import config
+    from physics.tests.observer.atoms import test_correlated
+
     rg = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     assert len(rg["setting_to_physics_tests"].get("ecg_basis", [])) >= 1
+    smaller_basis = config.DEFAULTS["ecg_basis"].alternatives[0]
+    with config.override(ecg_basis=smaller_basis):
+        try:
+            test_correlated.test_heliums_ground_state_is_the_published_eigenvalue()
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("smaller ecg_basis did not turn correlated helium ground state red")
 
 
 def test_target_echo_reflectivity_is_tested_on_echoes() -> None:
     """echo_reflectivity is read by a physics test: Oshita, Wang, Afshordi's Boltzmann reflectivity and LVK's no
     significant echoes with a surface put in (observer.spacetime.test_echoes); 'full' turns both red."""
+    from physics import config
+    from physics.tests.observer.spacetime import test_echoes
+
     rg = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     assert len(rg["setting_to_physics_tests"].get("echo_reflectivity", [])) >= 1
+    with config.override(echo_reflectivity="full"):
+        for fn in (
+            test_echoes.test_the_surface_reflects_with_boltzmanns_weight,
+            test_echoes.test_no_significant_echoes_with_a_surface_put_in,
+        ):
+            try:
+                fn()
+            except AssertionError:
+                pass
+            else:
+                raise AssertionError(f"echo_reflectivity='full' did not turn {fn.__name__} red")
 
 
 def test_target_echo_surface_links_is_tested_on_echo_delay() -> None:
     """echo_surface_links is read by a physics test: Abedi et al.'s 0.2925 +- 0.0092 s with a surface put in
     (observer.spacetime.test_spinning); 0 links turns it red, 2 and 3 stay inside one sigma."""
+    from physics import config
+    from physics.tests.observer.spacetime import test_spinning
+
     rg = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     assert len(rg["setting_to_physics_tests"].get("echo_surface_links", [])) >= 1
+    with config.override(echo_surface_links=0):
+        try:
+            test_spinning.test_abedi_delay_with_spin_from_a_surface_one_planck_length_out()
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("echo_surface_links=0 did not turn test_spinning red")
+    for links in (2, 3):
+        with config.override(echo_surface_links=links):
+            test_spinning.test_abedi_delay_with_spin_from_a_surface_one_planck_length_out()
 
 
 def main() -> int:

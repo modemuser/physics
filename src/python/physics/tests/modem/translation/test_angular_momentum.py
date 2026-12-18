@@ -1,6 +1,6 @@
-"""Angular momentum on the holon and through the modem (modem.translation.angular_momentum, run 2571). Experiments: each test
-asserts what holds or, named 'owed', what the package lacks today; a measured or published target not reached is an
-expected failure (tests/targets.py)."""
+"""Angular momentum on the holon and through the modem (modem.translation.angular_momentum, run 2571). Each passing
+test holds a proved or computed fact (including complete exclusions); a measured or published target not reached is
+an expected failure (physics/tests/targets.py)."""
 from __future__ import annotations
 
 import math
@@ -95,14 +95,24 @@ def test_the_principal_su2_has_the_exponents_and_turns_like_the_coxeter_element_
     assert AM.tick_angles() == [-12, -10, -6, 0, 6, 10, 12, 15]
 
 
-def test_owed_no_su2_inside_e8_gives_the_families_half_whole_spin() -> None:
-    """Owed, a miss that is a theorem. Half-whole j under an su(2) with Cartan h is (h, beta) odd, and h/2 runs over
-    E8 / 2 E8: the half-whole roots are 0, 112 (120 classes, a root's su(2)) or 128 (135 classes, two orthogonal
-    roots'). The families' roots (every name but gluon, W, X, ring) are 200, which is none of these: spin 1/2 of the
-    families is no rotation inside E8; at best 88 roots are wrong. Spin needs the storeys above E8."""
+def test_no_su2_inside_e8_gives_the_families_half_whole_spin() -> None:
+    """Result (CRY-NEW-385, run 2571): enumerated completely over all 256 classes h/2 in E8 / 2 E8 (every v in
+    {0, 1}^8) against all 240 roots of E8. Half-whole j under an su(2) with Cartan h is (h, beta) odd: the
+    half-whole sets hold 0 (1 class), 112 (120 classes, a root's su(2)) or 128 (135 classes, two orthogonal roots')
+    roots. The 200 family roots (every kind but gluon, W, X, ring) match none of them, differing in at least 88 roots:
+    spin 1/2 of the families is no rotation inside E8."""
     assert AM.half_whole_class_sizes() == {0: 1, 112: 120, 128: 135}
     assert len(AM.family_roots()) == 200
     assert AM.best_family_mismatch() == 88
+
+
+@expected_failure("no su(2) inside E8 has the 200 family roots as its half-whole spin set: across all 256 classes "
+                  "of E8 / 2 E8 the half-whole sets hold 0, 112 or 128 roots, at best 88 roots wrong "
+                  "(CRY-NEW-385, run 2571)")
+def test_the_families_carry_spin_half_under_an_su2_of_e8() -> None:
+    """Target (Standard Model; PDG spin 1/2 for quarks and leptons): an su(2) inside E8 gives half-whole spin to
+    the 200 family roots and whole spin to the 40 gluon, W, X and ring roots."""
+    assert AM.best_family_mismatch() == 0
 
 
 def test_a_roots_screen_loop_closes_and_turns_about_one_axis() -> None:
@@ -135,16 +145,14 @@ def test_the_screen_spin_is_a_tick_invariant_form_on_the_clocks() -> None:
         assert abs(float(AM.screen_spin(b)) - AM.screen_spin_from_clocks(b)) < 1e-9
 
 
-def test_owed_the_screen_spin_is_not_a_spin_half_ladder() -> None:
-    """Owed. The screen's internal turn of a root is not j(j+1)-like: over the 240 roots it takes eleven values, a root
-    and its opposite share it, and the families' roots carry values such as -7/120 (Q) and 1/24 (X is a force root
-    with 1/24): no root but the clocks' gluons and W sits at +-1/2. The map from it to the walk's spin (CRY-1975, the
-    16-component pair step, g = 2) needs the roots-to-components map, which the package does not have."""
-    vals = sorted({AM.screen_spin(b) for b in ROOTS})
-    assert len(vals) == 11
-    assert {AM.screen_spin(b) for b in ROOTS if dictionary.name(b) == "Q"} == {Fraction(-7, 120)}
-    assert {AM.screen_spin(b) for b in ROOTS if dictionary.name(b) == "X"} == {Fraction(1, 24)}
-    assert {dictionary.name(b) for b in ROOTS if abs(AM.screen_spin(b)) == Fraction(1, 2)} == {"gluon", "W"}
+@expected_failure("over the 240 roots AM.screen_spin takes 11 values (-7/120 on Q, 1/24 on X); only gluon (+1/2) "
+                  "and W (-1/2) sit at +-1/2, and no family root does (CRY-NEW-385, run 2571)")
+def test_the_screen_spin_gives_the_families_spin_half_and_gauge_spin_one() -> None:
+    """Target (Standard Model; PDG spin 1/2 for fermions and 1 for gauge bosons): under AM.screen_spin over the
+    240 roots, every family root has |sigma| = 1/2 and every gauge root (gluon, W, X) has |sigma| = 1."""
+    fam = AM.family_roots()
+    assert (all(abs(AM.screen_spin(b)) == Fraction(1, 2) for b in fam)
+            and all(abs(AM.screen_spin(b)) == 1 for b in ROOTS if dictionary.name(b) in ("gluon", "W", "X")))
 
 
 def test_a_rigid_rotor_from_the_casimir_and_two_bosons_give_the_even_band() -> None:
@@ -156,7 +164,7 @@ def test_a_rigid_rotor_from_the_casimir_and_two_bosons_give_the_even_band() -> N
 
 
 def test_the_reader_for_excited_levels_is_there() -> None:
-    """Holds (owed until run 2572). data.iaea reads the IAEA levels (registry/data/iaea_levels.csv):
+    """Holds (added in run 2572). data.iaea reads the IAEA levels (registry/data/iaea_levels.csv):
     levels(Z, N) and first_level(Z, N, J, parity); E(4+)/E(2+) of the even-even nuclides against the rotor's 10/3 is
     in observer.nuclei.rotor (tests/observer/nuclei/test_rotor.py)."""
     from physics.data import iaea

@@ -64,7 +64,7 @@ def test_the_hubble_constant_from_1920() -> None:
     H, s, _ = C.table2("H0")
     h_measured = cosmos.hubble(_alpha_G(), G, mp, c) / KMS_MPC
     assert math.isclose(h_measured, c ** 3 / (2 * G * (ucomb / _alpha_G() ** 2) * mp) / KMS_MPC)
-    assert abs((h_measured - H) / s) < 0.05
+    assert abs((h_measured - H) / s) < 0.05  # tolerance: 0.05 sigma bounds integer rounding of N=1919.8 to 1920 (~0.017 sigma) within Planck's 1-sigma
     a_g_bare = float(P.gravitational_coupling(reading_point()))
     h_bare = cosmos.hubble(a_g_bare, G, mp, c) / KMS_MPC
     assert h_bare < H

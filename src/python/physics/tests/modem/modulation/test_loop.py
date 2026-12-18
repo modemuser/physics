@@ -31,10 +31,13 @@ def test_the_readers_close_once_a_window() -> None:
 
 
 def test_a_quark_shows_colour_by_the_hour_and_none_by_the_day() -> None:
-    """Run 2407 through the loop: a quark's colour averaged over an hour is never nought, and the three hours of a
-    day turn round by a third of a turn and add to nought; over a day and a year it is nought."""
-    for name in ("u", "d", "u^c", "Q"):
-        q = next(tuple(int(x) for x in p.root) for p in P.all_particles() if L.name(p) == name)
+    """Run 2407 through the loop: every coloured non-gluon root (all 162 roots of Q, Qbar, u, u^c, d, d^c, X) shows
+    nonzero colour averaged over an hour, and the three hours of a day turn round by a third of a turn and add to
+    nought; over a day and a year it is nought."""
+    quarks = [tuple(int(x) for x in p.root) for p in P.all_particles()
+              if L.name(p) != "gluon" and L.hour_pair(tuple(p.root)) != (0, 0)]
+    assert len(quarks) == 162
+    for q in quarks:
         out = L.colour_by_window([q])
         hours = [v for _, v in out["hour"]]
         assert all(v != (0, 0) for v in hours)
@@ -45,16 +48,20 @@ def test_a_quark_shows_colour_by_the_hour_and_none_by_the_day() -> None:
 
 
 def test_a_nucleon_is_colourless_at_every_tick() -> None:
-    """Run 2407 through the loop: the proton root's quark triples are colourless at every tick."""
+    """Run 2407 through the loop: all 90 quark triples summing to each of the 10 proton slots are colourless at every
+    tick."""
     from physics.observer.nuclei import seesaws as S
-    proton = S.proton(S.all_slots()[0])
     coloured = [x for x in P.all_particles() if L.name(x) != "gluon" and L.hour_pair(tuple(x.root)) != (0, 0)]
-    up = [tuple(x.root) for x in coloured if x.charge == F(2, 3)]
-    down = [tuple(x.root) for x in coloured if x.charge == F(-1, 3)]
-    triple = next((a, b, c) for a in up for b in up if b > a for c in down
-                  if tuple(x + y + z for x, y, z in zip(a, b, c)) == tuple(proton))
-    out = L.colour_by_window(triple, ticks=tick.DAY)
-    assert all(v == (0, 0) for _, v in out["tick"])
+    up = [tuple(int(v) for v in x.root) for x in coloured if x.charge == F(2, 3)]
+    dn = [tuple(int(v) for v in x.root) for x in coloured if x.charge == F(-1, 3)]
+    for slot in S.all_slots():
+        proton = tuple(int(v) for v in S.proton(slot))
+        triples = [(a, b, c) for a in up for b in up if b > a for c in dn
+                   if tuple(x + y + z for x, y, z in zip(a, b, c)) == proton]
+        assert len(triples) == 90
+        for triple in triples:
+            out = L.colour_by_window(triple, ticks=tick.DAY)
+            assert all(v == (0, 0) for _, v in out["tick"])
 
 
 def test_windows_are_whole_ticks() -> None:
@@ -166,15 +173,24 @@ def test_target_meetings_on_the_holons_hold_mixed_proton_triples() -> None:
 
 
 def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon() -> None:
-    """Run 2272 (CRY-NEW-56): the window A4's Voronoi cell casts on V(5,2) is a regular decagon of circumradius 1.0233
-    and area 3.0777 (no radius put in). Shown holons, uniform in it: every one shows at least two of the five
-    chronons' ends and two of their opposites', and (2, 2) is the commonest ring, about 0.237 of them."""
+    """Run 2272 (CRY-NEW-56): the five chi project onto V(5,2) to a regular pentagon of radius sqrt(2/5). The 30
+    Voronoi corners are sums of 1..4 of them; the outer 10 vertices are sums of two adjacent (and complementary three
+    consecutive) chi, giving a regular decagon of circumradius R = 2 cos(pi/5) sqrt(2/5) = phi sqrt(2/5) and area
+    5 R^2 sin(pi/5) = 2 phi^2 sin(pi/5) (no radius put in). Shown holons (Monte Carlo n = 20_000, seed = 0): every one
+    shows at least two of the five chronons' ends and two of their opposites', and (2, 2) is the commonest ring,
+    about 0.237."""
     import math
+    from physics.math import alphabet
     from physics.modem.screen import quasicrystal as H
     W = H.window()
+    phi = alphabet.phi()
+    r_exact = 2 * math.cos(math.pi / 5) * math.sqrt(2 / 5)
+    area_exact = 5 * r_exact ** 2 * math.sin(math.pi / 5)
+    assert abs(r_exact - phi * math.sqrt(2 / 5)) < 1e-12
+    assert abs(area_exact - 2 * phi ** 2 * math.sin(math.pi / 5)) < 1e-12
     radii = [math.hypot(x, y) for x, y in W]
-    assert len(W) == 10 and max(radii) - min(radii) < 1e-9 and abs(radii[0] - 1.0233) < 1e-4
-    assert abs(H.area(W) - 3.0777) < 1e-4
+    assert len(W) == 10 and max(radii) - min(radii) < 1e-9 and abs(radii[0] - r_exact) < 1e-9
+    assert abs(H.area(W) - area_exact) < 1e-9
     rings = H.ring_shares(n=20_000)
     assert min(a for a, _ in rings) == 2 and min(b for _, b in rings) == 2
     assert max(rings, key=lambda k: rings[k]) == (2, 2) and abs(rings[(2, 2)] - 0.237) < 0.01
@@ -182,17 +198,22 @@ def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_show
 
 def test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one() -> None:
     """Run 2272 (CRY-NEW-57): the electron's shortest mass loops (run 2271), x -> x + e_L -> ... -> x, 30 of one link
-    and 240 of two, are shown (every holon they pass shown) on 0.37 to 0.75 and 0.17 to 0.75 of the shown holons. Two
-    holons whose hidden parts lie further apart than the window is wide are never shown together."""
+    and 240 of two, are shown (every holon they pass shown) on exact golden-ratio shares of order one:
+    L = 1 spans [3/(5 phi), 1 - 2/(5 phi)], L = 2 spans [3/(5 phi) - 1/5, 1 - 2/(5 phi)]. Two holons whose hidden
+    parts lie further apart than the window is wide are never shown together."""
+    from physics.math import alphabet
     from physics.modem.screen import quasicrystal as H
     from physics.modem import screen
     W = H.window()
+    phi = alphabet.phi()
     shares: dict[int, list[float]] = {1: [], 2: []}
     for lp in H.loops():
         shares[lp["L"]].append(H.shown_share(lp["offsets"], W))
     assert (len(shares[1]), len(shares[2])) == (30, 240)
-    assert 0.37 < min(shares[1]) and max(shares[1]) < 0.76
-    assert 0.17 < min(shares[2]) and max(shares[2]) < 0.76
+    lo1, lo2, hi = 3 / (5 * phi), 3 / (5 * phi) - 1 / 5, 1 - 2 / (5 * phi)
+    assert abs(min(shares[1]) - lo1) < 1e-9 and abs(max(shares[1]) - hi) < 1e-9
+    assert abs(min(shares[2]) - lo2) < 1e-9 and abs(max(shares[2]) - hi) < 1e-9
+    assert 0 < lo2 < lo1 < hi < 1
     far = tuple(4 * v for v in screen.five_chi()[0])
     assert H.shown_share([far]) == 0.0
 

@@ -7,7 +7,7 @@ import numpy as np
 
 from physics.observer.molecules import hydrogen as M
 
-L, AB = 96, 8.0
+L, AB = 96, 8.0  # run 2334 grid (1.5x net_box_L=64, 2x a_B=4.0): a ~ 7.48 sites resolves R = 1.60..1.87 a on BCC sites (12,0,0), (14,0,0) with < 0.004 |e_1s| box-image tail
 
 
 def test_h2plus_binds_near_two_radii_and_h2_binds_only_in_the_singlet() -> None:

@@ -378,7 +378,8 @@ def test_target_the_strong_peaks_scale_by_phi() -> None:
 def test_target_the_intensities_are_decagonal_al_ni_cos() -> None:
     """Weber et al. 2008 (and Steurer and Deloudi 2009): the measured intensities of decagonal Al-Ni-Co's strongest
     reflections in the quasiperiodic plane, against the layered screen's, peak for peak in ratio to the strongest, after
-    one scale of length (the quasilattice constant)."""
+    one scale of length (the quasilattice constant).
+    tolerance: 0.1 allows 10% experimental/dynamical-diffraction uncertainty on normalised strong-peak ratios."""
     from physics.data import decagonal_al_ni_co as data      # noqa: F401
     D = _D()
     ours = [I for I, n in _peaks() if any(n)]

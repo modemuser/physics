@@ -170,17 +170,18 @@ def test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing() -> None:
 
 def test_hydrogen_weighs_its_proton_seesaw_not_the_mean_of_both() -> None:
     """Run 2455, against measurement (data.pdg, the PDG table: m_p, m_n, m_e; the neutrino's mass, below
-    1e-6 MeV, taken as 0). In the holon all four roots weigh 15, so the mean of the two seesaws,
-    (E(p) + E(e) + E(n) + E(nu)) / 2 = 30, equals E(p) + E(e): there the mean and the sum cannot be told apart. On the
-    screen they can. The mean would put hydrogen (m_n - m_p - m_e) / 2 = 0.391 MeV above p + e; measured hydrogen sits
-    alpha^2 mu / 2 = 13.6 eV below it. So hydrogen weighs its proton seesaw: a mix (1 - x)(p + e) + x (n + nu) would need
-    x = -B / (m_n - m_p - m_e) = -1.74e-5, a negative weight, i.e. no mix."""
-    from physics.data import pdg as M
+    1e-6 MeV, taken as 0; data.nist: H I ionization energy). In the holon all four roots weigh 15, so the mean of the
+    two seesaws, (E(p) + E(e) + E(n) + E(nu)) / 2 = 30, equals E(p) + E(e): there the mean and the sum cannot be told
+    apart. On the screen they can. The mean would put hydrogen (m_n - m_p - m_e) / 2 = 0.391 MeV above p + e; measured
+    hydrogen sits alpha^2 mu / 2 = 13.6 eV below it. So hydrogen weighs its proton seesaw: a mix (1 - x)(p + e) + x (n + nu)
+    would need x = -B / (m_n - m_p - m_e) = -1.74e-5, a negative weight, i.e. no mix.
+    tolerance: 0.001 eV covers the Dirac O(alpha^4) binding (+1.8e-4 eV) and Lamb shift (-3.4e-5 eV) omitted from Bohr's alpha^2 mu / 2."""
+    from physics.data import nist as A, pdg as M
     assert sum(energy(f(SLOTS[0])) for f in (S.proton, S.electron, S.neutron, S.neutrino)) / 2 == 30
     m_p, m_n, m_e, m_nu = M.mass("S016").value, M.mass("S017").value, M.mass("S003").value, 0.0
     alpha = codata.value("fine-structure constant")[0]
     B = alpha ** 2 / 2 * m_e / (1 + m_e / m_p)
-    assert abs(si.convert(B, "MeV", "eV") - 13.598) < 0.001
+    assert abs(si.convert(B, "MeV", "eV") - A.ionization_energies(0)[1][1].x) < 0.001
     m_H = m_p + m_e - B
     mean = (m_p + m_e + m_n + m_nu) / 2
     assert abs((mean - (m_p + m_e)) - 0.39117) < 1e-5 and mean - m_H > 25000 * B
@@ -336,12 +337,13 @@ def lens_levels(spectrum: str, Z: int, N: int) -> list[tuple[str, str, float, fl
 
 
 def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
-    """Run 2458, part 2. Every level NIST gives for H I, D I, He II and Li III (66, 66, 127, 127 levels named by n, l)
-    against the lens (Dirac's levels through the projection, the nucleus's reduced mass, Z alpha put in). Measured
-    from the ground, every other level lies below the lens by L(nl) - L(1s) (the lens has no Lamb shift, which lifts
-    1s the most): all 382 below; the s levels follow L(1s)(1/n^3 - 1) to half a per cent (n = 2..6); the largest gap
-    L grows with Z as the Lamb shift does: He II 13.2 and Li III 58.7 times H I (Z^4 = 16, 81 softened by the
-    logarithm); H I's L is the 1s Lamb shift found from the ionization energy (8.15 GHz) to a per cent."""
+    """Run 2458, part 2. Every level NIST ASD (physics.data.nist: H I, D I, He II, Li III) gives (66, 66, 127, 127 levels
+    named by n, l) against the lens (Dirac's levels through the projection, the nucleus's reduced mass, Z alpha put in).
+    Measured from the ground, every other level lies below the lens by L(nl) - L(1s) (the lens has no Lamb shift, which
+    lifts 1s the most): all 382 below; the s levels follow L(1s)(1/n^3 - 1) to half a per cent (n = 2..6); the largest
+    gap L grows with Z as the Lamb shift does: He II 13.2 and Li III 58.7 times H I (Z^4 = 16, 81 softened by the
+    logarithm); H I's L is the 1s Lamb shift found from the ionization energy (8.15 GHz) to a per cent.
+    tolerance: 0.006 allows 1/n^3 vs n-dependence of ln k0(ns) (2.98 at 1s to ~2.73 at 6s); (13, 13.5) and (58, 59.5) bracket Z^4 ln((Z alpha)^-2) scaling against NIST; 0.01 covers O(alpha^2) and 1/n^3 residuals between E(1s) - E(2p) and L(1s)."""
     import math
     from physics import config
     from physics.data import nist as A
@@ -426,8 +428,10 @@ def test_bethes_logarithm_of_published_levels_from_hydrogens_own_levels() -> Non
     """Run 2703. Bethe's logarithm for eight published (n, l) levels up to 4f, from hydrogen's own levels
     (observer.atoms.lamb.bethe_log; the levels below and beside n are taken out of the resolvent and added one by one,
     the rest by Dalgarno and Lewis's resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry).
-    Against Drake and Swainson (PRA 41, 1243, 1990) to 2e-4."""
+    Against Drake and Swainson (PRA 41, 1243, 1990) to 2e-4.
+    tolerance: 2e-4 covers the Dalgarno-Lewis resolvent basis truncation and numerical quadrature in lamb.bethe_log."""
     from physics.observer.atoms import lamb
+    # Pending physics/data/ addition: Drake & Swainson (1990) Table I Bethe logarithms
     published = {(1, 0): 2.984128556, (2, 0): 2.811769893, (2, 1): -0.030016709, (3, 0): 2.767663612,
                  (3, 1): -0.038190229, (3, 2): -0.005232148, (4, 0): 2.749811840, (4, 3): -0.001733661}
     for (n, l), v in published.items():
@@ -467,24 +471,16 @@ def test_the_lamb_shift_of_every_level_at_leading_order() -> None:
         assert abs(L(n, 0, 0.5) * n ** 3 / L(1, 0, 0.5) - 1) < 0.05
 
 
-def test_the_protons_size_lifts_the_s_levels() -> None:
-    """Run 2703. A proton of rms charge radius r_p (CODATA) lifts an s level by (2/3)(Z alpha)^4 mu^3 r_p^2/n^3 (the
-    Coulomb field inside the charge, read at |psi(0)|^2 = (Z alpha mu)^3/(pi n^3)); other levels not at this order.
-    1s: 1.1 MHz, 4.6e-9 eV."""
-    from physics.observer.atoms import lamb
+def test_each_nucleus_brings_its_own_size() -> None:
+    """Runs 2703, 2709. The size term reads the nucleus's own rms charge radius (CODATA 2022): the proton's for hydrogen
+    (1s: 1.1 MHz, ~4.6e-9 eV), the deuteron's for deuterium, (2/3)(Z alpha)^4 mu^3 r_N^2/n^3; other levels vanish at this
+    order; the default is the proton. At deuterium's 1S the deuteron's 2.128 fm lifts by 6.4 times the proton's 1.1 MHz
+    ((r_d/r_p)^2 with the reduced masses).
+    tolerance: [4.5e-9, 4.65e-9] eV brackets CODATA 2022 r_p = 0.84075(64) fm; 1e-12 verifies exact 1/n^3 formula."""
+    from physics.observer.atoms import lamb, transitions as X
     alpha, m_e, mu, per_cm = _lamb_cm()
     s1 = lamb.finite_size(1, 0, 1, alpha, mu)
     assert 4.5e-9 < s1 < 4.65e-9, s1
-    assert abs(lamb.finite_size(2, 0, 1, alpha, mu) * 8 / s1 - 1) < 1e-12
-    assert lamb.finite_size(2, 1, 1, alpha, mu) == 0
-
-
-def test_each_nucleus_brings_its_own_size() -> None:
-    """Run 2709. The size term reads the nucleus's own rms charge radius (CODATA 2022): the proton's for hydrogen,
-    the deuteron's for deuterium, (2/3)(Z alpha)^4 mu^3 r_N^2/n^3; the default is the proton. At deuterium's 1S the
-    deuteron's 2.128 fm lifts by 6.4 times the proton's 1.1 MHz ((r_d/r_p)^2 with the reduced masses)."""
-    from physics.observer.atoms import lamb, transitions as X
-    alpha, m_e, mu, per_cm = _lamb_cm()
     r = {x: codata.value(f"{x} rms charge radius")[0] / si.hbar_c("eV", "m") for x in ("proton", "deuteron")}
     mu_d = X.reduced_mass("D")
     for nucleus, m_r in (("proton", mu), ("deuteron", mu_d)):
@@ -527,13 +523,16 @@ def test_the_nucleus_recoil_on_p_levels_codata_2022_eq_30() -> None:
 
 
 def test_the_deuterons_polarizability_codata_2022_eq_55() -> None:
-    """Run 2709. CODATA 2022 eqs. (53), (55) (in the parametrization of Yerokhin et al. 2019, as CODATA cites it):
-    the deuteron's two-photon polarizability lowers an s level by E_pol/h = -21.78(22) d_l0/n^3 kHz; borrowed
-    (observer.atoms.lamb_orders.polarizability). Nothing on l > 0, and nothing for the proton (its alpha^5 nuclear term,
-    eq. (51), the Friar radius, is about 0.1 kHz at 1S and not in the package)."""
+    """Run 2709. CODATA 2022 (Mohr, Newell, Taylor, Tiesinga, Rev. Mod. Phys. 97, 025002, 2025) eqs. (53), (55)
+    (in the parametrization of Yerokhin et al. 2019, as CODATA cites it): the deuteron's two-photon polarizability lowers
+    an s level by E_pol/h = -21.78(22) d_l0/n^3 kHz; borrowed (observer.atoms.lamb_orders.polarizability). Nothing on l > 0,
+    and nothing for the proton (its alpha^5 nuclear term, eq. (51), the Friar radius, is about 0.1 kHz at 1S and not in
+    the package).
+    tolerance: 1e-8 kHz covers the 10-digit cutoff in CODATA's Planck constant in eV/Hz (2.2e-10 relative * 21.78 ~ 4.9e-9); 1e-12 checks floating-point 1/n^3 scaling."""
     from physics.observer.atoms import lamb_orders as Q
+    # Pending physics/data/ addition: CODATA 2022 eq. (55) deuteron polarizability (-21.78(22) kHz)
     d1 = _khz(Q.polarizability(1, 0, "deuteron"))
-    assert abs(d1 + 21.78) < 1e-6, d1                     # h in eV/Hz as CODATA prints it, 2e-10
+    assert abs(d1 + 21.78) < 1e-8, d1
     assert abs(_khz(Q.polarizability(2, 0, "deuteron")) * 8 / d1 - 1) < 1e-12
     assert Q.polarizability(2, 1, "deuteron") == 0 and Q.polarizability(1, 0, "proton") == 0
 
@@ -592,11 +591,18 @@ def test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment() ->
     anomalous moment a2 = 197/144 + zeta(2)/2 - 3 zeta(2) ln2 + (3/4) zeta(3) = -0.328 479 (Petermann, Sommerfield
     1957), the screening pairs at two loops -82/81 (Kallen and Sabry 1955); on l > 0 the moment alone,
     -a2/(kappa (2l + 1)) (with (mu/m)^2). The next order B50 = -21.554 47 on s levels (Pachucki 1994; Eides and
-    Shelyuto 1995). At 1s: B40 +1.02 MHz, B50 -0.30 MHz."""
+    Shelyuto 1995). At 1s: B40 +1.02 MHz, B50 -0.30 MHz.
+    tolerance: 1e-14 checks exact evaluation of the analytical closed forms; [1.015, 1.025] and [-0.300, -0.296] MHz bracket the 1s summary pins."""
+    import math
+    from scipy.special import zeta
     from physics.observer.atoms import lamb_orders as Q
     alpha, m_e, mu, per_cm = _lamb_cm()
-    assert abs(Q.b40(0, 0.5) - 0.538941) < 1e-6, Q.b40(0, 0.5)
-    assert abs(Q.b40(1, 0.5) - 0.328479 / 3) < 1e-6 and abs(Q.b40(1, 1.5) + 0.328479 / 6) < 1e-6
+    z2, z3, ln2 = float(zeta(2)), float(zeta(3)), math.log(2)
+    s2 = -4819 / 5184 - (49 / 72) * z2 + 3 * z2 * ln2 - (3 / 4) * z3
+    a2 = 197 / 144 + z2 / 2 - 3 * z2 * ln2 + (3 / 4) * z3
+    b40_s = 4 * s2 - 82 / 81 + a2
+    assert abs(Q.b40(0, 0.5) - b40_s) < 1e-14, Q.b40(0, 0.5)
+    assert abs(Q.b40(1, 0.5) + a2 / 3) < 1e-14 and abs(Q.b40(1, 1.5) - a2 / 6) < 1e-14
     lead = _mhz(Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(4,)))
     assert 1.015 < lead < 1.025, lead
     b50 = _mhz(Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(5,)))
@@ -611,10 +617,13 @@ def test_the_one_loop_lamb_shift_at_alpha_z_alpha_six() -> None:
     A61 = 4(1 + ... + 1/n) + (28/3) ln2 - 4 ln n - 601/180 - 77/(45 n^2) on s levels (5.4194 at 1s, 5.9301 at 2s),
     G_SE from Table VI (-30.290 240 at 1s; Jentschura, Mohr and Soff 1999); the screening pairs V61 L + G_VP with
     V61 = -2/15 and G_VP from Table VIII, and Wichmann and Kroll's 19/45 - pi^2/27. At 1s: -3.20 MHz from the electron's
-    own light, -0.08 MHz from the pairs; on d levels A61 alone. The muon's pairs, -(4/15)(m/m_mu)^2 at (Z alpha)^4: -5 kHz at 1s."""
+    own light, -0.08 MHz from the pairs; on d levels A61 alone. The muon's pairs, -(4/15)(m/m_mu)^2 at (Z alpha)^4: -5 kHz at 1s.
+    tolerance: 1e-14 checks exact evaluation of CODATA 2010 eq. (38); MHz/kHz intervals bracket the one-loop summary pins."""
+    import math
     from physics.observer.atoms import lamb_orders as Q
     alpha, m_e, mu, per_cm = _lamb_cm()
-    assert abs(Q.a61(1, 0, 0.5) - 5.419373) < 1e-5 and abs(Q.a61(2, 0, 0.5) - 5.930118) < 1e-5
+    a61_s = lambda n: 4 * sum(1 / k for k in range(1, n + 1)) + (28 / 3) * math.log(2) - 4 * math.log(n) - 601 / 180 - 77 / (45 * n ** 2)
+    assert abs(Q.a61(1, 0, 0.5) - a61_s(1)) < 1e-14 and abs(Q.a61(2, 0, 0.5) - a61_s(2)) < 1e-14
     se = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("self",)))
     assert -3.22 < se < -3.18, se
     vp = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("pairs",)))

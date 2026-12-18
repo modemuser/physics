@@ -50,17 +50,43 @@ REDIRECT_RE = re.compile(r"http-equiv=['\"]refresh['\"]", re.I)
 EMBEDDED_RE = re.compile(r"^visuals/[^/]+/")
 DESC_MIN, DESC_MAX = 50, 160
 
-# The favicon: the tesseract as the hypercube page draws it in its standard view (a cube inside a cube, corners
-# joined), white on the site's link blue.
-FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-<rect width="32" height="32" rx="6" fill="#1e4b82"/>
-<g fill="none" stroke="#fdfcfa" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
-<rect x="5.5" y="5.5" width="21" height="21"/>
-<rect x="11.5" y="11.5" width="9" height="9"/>
-<path d="M5.5 5.5 11.5 11.5M26.5 5.5 20.5 11.5M5.5 26.5 11.5 20.5M26.5 26.5 20.5 20.5"/>
-</g>
-</svg>
-"""
+# The favicon (18 Dec): one root of E8 with its images under the Coxeter element's turns by a half, a third and a
+# fifth: the line, the triangle and the pentagon on one corner, as the visuals page draws them in the Coxeter plane;
+# 2, 3 and 5 are the primes of the day of thirty ticks. One colour, following the browser's light or dark theme.
+# The line is one screen pixel at 16 px and grows slowly with the size, FAVICON_LINE(s) = (s/16)^0.44 px
+# (1.0 at 16, 1.4 at 32, 1.6 at 48, 2.9 at 180), set by the size the icon is drawn at.
+FAVICON_LINE_POWER = 0.44
+
+
+def favicon_line(size: float) -> float:
+    """The line's width in screen pixels for an icon drawn at `size` pixels."""
+    return (size / 16.0) ** FAVICON_LINE_POWER
+
+
+def _favicon_path(q: int) -> str:
+    import math
+    pts = [(50 + 44 * math.sin(2 * math.pi * j / q), 52 - 44 * math.cos(2 * math.pi * j / q)) for j in range(q)]
+    return "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in pts) + ("" if q == 2 else " Z")
+
+
+def favicon_svg(fixed_size: int | None = None, colour: str | None = None, background: str | None = None) -> str:
+    """The mark. With no size it adapts: the line's weight by the drawn size (media queries), the colour by the theme."""
+    unit = lambda s: 100.0 * favicon_line(s) / s          # the width in the drawing's units (the box is 100)
+    if fixed_size is None:
+        style = ("<style>path{fill:none;stroke:#1b1f24;stroke-linejoin:round;stroke-linecap:round;"
+                 f"stroke-width:{unit(180):.2f}}}"
+                 + "".join(f"@media (max-width:{m}px){{path{{stroke-width:{unit(s):.2f}}}}}"
+                           for m, s in ((96, 64), (56, 48), (40, 32), (24, 16)))
+                 + "@media (prefers-color-scheme:dark){path{stroke:#e8eaed}}</style>")
+    else:
+        style = (f"<style>path{{fill:none;stroke:{colour or '#1b1f24'};stroke-linejoin:round;stroke-linecap:round;"
+                 f"stroke-width:{unit(fixed_size):.2f}}}</style>")
+    back = f'<rect width="100" height="100" fill="{background}"/>' if background else ""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + style + back
+            + "".join(f'<path d="{_favicon_path(q)}"/>' for q in (5, 3, 2)) + "</svg>\n")
+
+
+FAVICON_SVG = favicon_svg()
 
 _TEX = {"alpha": "α", "omega": "ω", "theta": "θ", "eta": "η", "phi": "φ", "chi": "χ", "rho": "ρ", "lambda": "λ",
         "pi": "π", "sin": "sin", "tanh": "tanh", "cos": "cos", "to": "→", "times": "×", "le": "≤", "ge": "≥"}

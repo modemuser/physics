@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the site's two images in headless Chrome, from the built site: tools/site_assets/og-image.png (the one
 preview card, 1200 x 630: the hypercube page's own canvas in the dark theme beside the title) and
-tools/site_assets/apple-touch-icon.png (180 x 180: the favicon's tesseract, square).
+tools/site_assets/apple-touch-icon.png (180 x 180: the favicon's mark, dark on the page's paper).
 
 Run once after a change of the title, the hypercube's figure or the favicon; the build copies the two files
 (tools/site_meta.py). They are kept in the repository so that a build needs no browser.
@@ -91,7 +91,8 @@ def main(argv: list[str] | None = None) -> int:
                                  "sub": html.escape(SITE_SUBTITLE), "url": html.escape(SITE_BASE_URL.split("//")[1]),
                                  "img": img})
         og = _shot(cdp, *OG_SIZE)
-        square = FAVICON_SVG.replace(' rx="6"', "")
+        from site_meta import favicon_svg
+        square = favicon_svg(fixed_size=180, colour="#1b1f24", background="#fdfcfa")   # a touch icon is opaque
         _write_page(cdp, "<!DOCTYPE html><html><head><style>html,body{margin:0;width:180px;height:180px;overflow:hidden}"
                          "svg{display:block;width:180px;height:180px}</style></head><body>" + square + "</body></html>")
         icon = _shot(cdp, 180, 180)

@@ -208,9 +208,13 @@ def test_the_hand_in_time_splits_the_down_quarks_and_not_the_up() -> None:
     and three corners: the down quarks get three different masses, about 0.065 : 0.456 : 1, the lightest state mostly
     family 1, the middle mostly family 2, the heaviest mostly family 3, in the order of the forward steps from the
     set-aside place (1, 2, 3); the up quarks keep (0, x, x), their table antisymmetric in the two families."""
+    expected_ratios = {"three": (0.064543, 0.456415), "one and three": (0.065357, 0.453237)}
     for reading in ("three", "one and three"):
         md, fam = FL.time_ordered("down", reading)
-        assert md[0] > 10 ** -2 and len({round(v, 6) for v in md}) == 3, (reading, md)
+        assert math.isclose(md[2], 1.0, rel_tol=1e-12)
+        assert abs(md[0] - 0.065) < 1e-3 and abs(md[1] - 0.456) < 4e-3, (reading, md)
+        assert math.isclose(md[0], expected_ratios[reading][0], abs_tol=1e-5)
+        assert math.isclose(md[1], expected_ratios[reading][1], abs_tol=1e-5)
         assert fam == tuple(sorted(FL.FAMILIES, key=FL.forward_distance)), (reading, fam)
         mu, _ = FL.time_ordered("up", reading)
         assert mu[0] < 10 ** -7 and abs(mu[1] - mu[2]) < 10 ** -7, (reading, mu)
@@ -222,7 +226,11 @@ def test_the_place_and_the_weights_label_three_families() -> None:
     pairs, the weight singling out family 2 and the pair root family 1."""
     lab = FL.family_labels()
     assert len(set(lab.values())) == 3
-    assert lab[1][0] == lab[3][0] != lab[2][0] and lab[2][1] == lab[3][1] != lab[1][1]
+    w_13 = (Fraction(14, 45), Fraction(2, 45))           # (2/45)(6 + phi^2) = (2/45)(7 + phi)
+    w_2 = (Fraction(4, 9), Fraction(-2, 9))              # (2/9) phi^-2 = (2/9)(2 - phi)
+    p_1 = (Fraction(2, 5), Fraction(2, 5))               # (2/5) phi^2 = (2/5)(1 + phi)
+    p_23 = (Fraction(4, 5), Fraction(-2, 5))             # (2/5) phi^-2 = (2/5)(2 - phi)
+    assert lab == {1: (w_13, p_1), 2: (w_2, p_23), 3: (w_13, p_23)}
 
 
 @expected_failure("the package's law gives 15 (0, sqrt3, sqrt3) in every sector: the table is antisymmetric up to signs, "

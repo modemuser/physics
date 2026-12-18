@@ -192,10 +192,6 @@ PAPERS_PI: dict[str, str] = {
         "Pirenne (1946), Ore and Powell (1949): the positronium rate ratio at leading order, 9 pi / (4 (pi^2 - 9)) alpha^-1, as published",
     "tests/modem/demodulation/test_meeting_headings.py: return H.lights_at_rest(3, K_NET) / (4 * math.pi ** 2 * K_NET ** 2)     # the paper's pi":
         "the textbook's invariant three-body volume for massless bodies, R_3 = pi^2 M^2 / 8, compared with the net's count",
-    "tests/established/test_est_thermodynamics.py: s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)     # the paper's pi":
-        "Bekenstein and Hawking (1973/75): S = k_B A c^3/(4 G hbar) with A = 4 pi r_s^2, the SI's area as published",
-    "tests/established/test_est_thermodynamics.py: assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12     # the paper's pi":
-        "Hawking (1974): T_H = hbar c^3/(8 pi G M k_B) as published, compared with the package's energy per bit",
     "tests/laws/test_established.py: assert abs(net.trapping_infinite(60) - (0.5 + 3 / math.pi ** 2 - 2 / math.pi)) < 1e-4     # the paper's pi":
         'Inui, Konishi, Konno (2004): the trapping limit 1/2 + 3/pi^2 - 2/pi as published; the package integrates the zone',
     "tests/laws/test_established.py: want = [1, 2 * c(math.pi / 5), 2 * c(math.pi / 30), 4 * c(math.pi / 5) * c(7 * math.pi / 30), 4 * c(math.pi / 5) * c(2 * math.pi / 15),     # the paper's pi":

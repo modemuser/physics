@@ -221,10 +221,10 @@ def _named_bodies() -> tuple[tuple, tuple]:
                       e=B.mass_squared(B.four_vector(_named_bodies()[1])),
                       r=_ratio_named(), best=round(B.largest_mass_ratio(), 2)))
 def test_target_the_proton_to_electron_mass_ratio() -> None:
-    """B6. m_p / m_e = 1836.152673426 (CODATA 2022) from the bodies' rest masses, m = sqrt(m^2) in E12's form, for the
-    proton and the electron the dictionary names."""
-    ratio = codata.value("proton-electron mass ratio")[0]
-    assert abs(_ratio_named() - ratio) < 1e-6 * ratio
+    """B6. m_p / m_e (CODATA 2022) from the bodies' rest masses, m = sqrt(m^2) in E12's form, for the proton and the
+    electron the dictionary names, within CODATA's standard uncertainty."""
+    ratio, err, _ = codata.value("proton-electron mass ratio")
+    assert abs(_ratio_named() - ratio) <= err
 
 
 def _ratio_named() -> float:

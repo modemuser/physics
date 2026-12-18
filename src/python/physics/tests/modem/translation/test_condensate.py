@@ -256,12 +256,7 @@ def test_the_machines_light_is_three_eighths_photon_five_eighths_z() -> None:
 
 
 # ---------------------------------------------------------------- 5. the running
-
-def test_the_one_loop_coefficients_are_gqws() -> None:
-    """Georgi, Quinn and Weinberg 1974 (SU(5) normalisation, one Higgs doublet, three families): b = (41/10, -19/6, -7),
-    counted on E8's roots (modem.translation.unification)"""
-    from physics.modem.translation import unification as U
-    assert U.coefficients() == (F(41, 10), F(-19, 6), F(-7))
+# One-loop coefficients (41/10, -19/6, -7) are tested at their source in test_unification.py::test_the_coefficients_from_the_roots_are_the_textbooks.
 
 
 def _sin2_from_measured() -> float:

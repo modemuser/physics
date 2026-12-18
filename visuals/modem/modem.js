@@ -15,11 +15,12 @@
   const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
   const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
   // one scheme for a bit or any signed value, everywhere on the page (the owner, 18 Dec): 0 neutral, positive orange,
-  // negative blue, and red kept for the outliers +2 and -2
+  // negative blue, and red kept for the outliers +2 and -2. The chosen chronon's highlight (me) is none of these: white on
+  // the dark theme, black on the light one
   const COL = () => { const dk = isDark(); return {
     fg: getComputedStyle(document.body).color, muted: css("--muted", "#888"),
     line: "rgba(128,128,128,0.35)", e: "#4a90d9", b: "#e0832f", c2: "#2e9e6b", c3: "#8e44ad", c5: "#d4a017",
-    zero: dk ? "#8a94a3" : "#8792a0", pos: dk ? "#ffb347" : "#d06a00", neg: dk ? "#58c4ff" : "#1f6fc0", two: dk ? "#ff6b5e" : "#c0392b",
+    me: dk ? "#ffffff" : "#111111", zero: dk ? "#8a94a3" : "#8792a0", pos: dk ? "#ffb347" : "#d06a00", neg: dk ? "#58c4ff" : "#1f6fc0", two: dk ? "#ff6b5e" : "#c0392b",
   }; };
   function fit(cv) {
     const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
@@ -155,9 +156,9 @@
     x.strokeStyle = C.fg; x.lineWidth = 2; x.beginPath();
     for (let i = 0; i <= n; i++) { const p = P(path[i]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
     x.stroke();
-    const cur = P(path[n]); x.beginPath(); x.arc(cur[0], cur[1], 5, 0, 7); x.fillStyle = C.b; x.fill();
+    const cur = P(path[n]); x.beginPath(); x.arc(cur[0], cur[1], 5, 0, 7); x.fillStyle = C.me; x.fill();
     const q = path[n], T = st.T % S.ticks, g = f.r.bits[T % DAY];
-    if (n > T) { const a0 = P(path[T]); x.strokeStyle = C.b; x.lineWidth = 4; x.beginPath(); x.moveTo(a0[0], a0[1]); x.lineTo(cur[0], cur[1]); x.stroke(); }
+    if (n > T) { const a0 = P(path[T]); x.strokeStyle = C.me; x.lineWidth = 4; x.beginPath(); x.moveTo(a0[0], a0[1]); x.lineTo(cur[0], cur[1]); x.stroke(); }
     stamp("mp-read-st"); document.getElementById("mp-read-st").textContent +=
       " · g = " + g + (Math.abs(g) === 2 ? " (" + WD[g > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"] + ")" : "") + " → n" + S.link_of_tick[T] + " · " + WD["mp.place"] + " (t, x, y, z) = (" + q.map((v) => v.toFixed(2)).join(", ") + ")";
   }
@@ -289,14 +290,14 @@
     curve((u) => S3(0, 2 * Math.PI * u), 60, { col: K.muted, alpha: 0.5 });
     const cl = D.classes, mine = cl.find((c) => c.u === f.u);
     cl.forEach((c) => { if (c !== mine) curve((u) => S3(c.theta, 2 * Math.PI * u), 72, { col: K.muted, lw: 1, alpha: 0.45 }); });
-    curve((u) => S3(mine.theta, 2 * Math.PI * u), 72, { col: K.pos, lw: 1, alpha: 0.5 });
+    curve((u) => S3(mine.theta, 2 * Math.PI * u), 72, { col: K.me, lw: 1, alpha: 0.5 });
     x.setLineDash([5, 4]); curve((u) => S3(mo.reading_theta, 2 * Math.PI * u), 72, { col: K.shown, lw: 1.5 }); x.setLineDash([]);
     // the coil round the sphere: latitude theta + s re, lifted by s im; the whole day faint, the day so far bold
     const lat = (i) => Math.max(-Math.PI / 2, Math.min(Math.PI / 2, f.theta + s * re[i]));
     const onS = (i) => S3(lat(i), lonOf(i / PT), 1 + s * im[i]);
     for (let i = 0; i < N; i++) {
       const a = onS(i), b = onS(i + 1), back = (a[2] + b[2]) / 2 < 0, done = i < grown;
-      x.globalAlpha = (done ? 1 : 0.35) * (back ? 0.35 : 1); x.strokeStyle = K.pos; x.lineWidth = done ? 2.2 : 1.4;
+      x.globalAlpha = (done ? 1 : 0.35) * (back ? 0.35 : 1); x.strokeStyle = K.me; x.lineWidth = done ? 2.2 : 1.4;
       x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
     }
     x.globalAlpha = 1;
@@ -315,7 +316,7 @@
     say(x, "φ", CX0 - 8, CY0 + 12, K.muted, 13, "right", false, true);
     if (!wide) say(x, "t", CX1, CY1 + 26, K.muted, 12, "right", false, true);
     cl.forEach((c) => {
-      const me = c === mine, Y = c.phi === null ? CY0 + 4 : fy(c.phi), col = me ? K.pos : K.muted;
+      const me = c === mine, Y = c.phi === null ? CY0 + 4 : fy(c.phi), col = me ? K.me : K.muted;
       x.strokeStyle = col; x.lineWidth = 1; x.globalAlpha = me ? 0.6 : 0.5; if (me) x.setLineDash([2, 3]);
       x.beginPath(); x.moveTo(CX0, Y); x.lineTo(CX1, Y); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
       say(x, "u = " + fstr(c.u) + (c.phi === null ? ", φ → ∞" : ""), CX1 + 6, Y + 4, col, 11, "left", me);
@@ -325,7 +326,7 @@
     say(x, WD["mp.reading"] + ": u = " + fstr(mo.reading_u) + ", ω = " + mo.reading_omega + ", 1/α = " + mo.inverse_alpha_reading.toFixed(0), CX0 + 6, ry + 15, K.shown, 11.5, "left", true);
     const wp = f.r.wave_phi, wy = (i) => (wp === null ? CY0 + 4 : fy(wp[i]));
     for (let i = 0; i < N; i++) {             // the wave: x the tick's place in the day, y the height of the drawn latitude
-      const done = i < grown; x.strokeStyle = K.pos; x.globalAlpha = done ? 1 : 0.35; x.lineWidth = done ? 2.2 : 1.4;
+      const done = i < grown; x.strokeStyle = K.me; x.globalAlpha = done ? 1 : 0.35; x.lineWidth = done ? 2.2 : 1.4;
       x.beginPath(); x.moveTo(cx(i / PT), wy(i)); x.lineTo(cx((i + 1) / PT), wy(i + 1)); x.stroke();
     }
     x.globalAlpha = 1;
@@ -335,9 +336,9 @@
     }
     if (wide) {                                // the same height, carried from the chart to the sphere's latitude
       const a = S3(f.theta, -Math.PI / 2), my = f.phi === null ? CY0 + 4 : fy(f.phi), x0 = CX1 + 92, x1 = a[0] - 5;
-      x.strokeStyle = K.pos; x.globalAlpha = 0.55; x.setLineDash([2, 3]); x.lineWidth = 1.2;
+      x.strokeStyle = K.me; x.globalAlpha = 0.55; x.setLineDash([2, 3]); x.lineWidth = 1.2;
       x.beginPath(); x.moveTo(x0, my); x.bezierCurveTo((x0 + x1) / 2, my, (x0 + x1) / 2, a[1], x1, a[1]); x.stroke(); x.setLineDash([]);
-      x.beginPath(); x.moveTo(x1 + 4, a[1]); x.lineTo(x1 - 3, a[1] - 4); x.lineTo(x1 - 3, a[1] + 4); x.closePath(); x.fillStyle = K.pos; x.fill(); x.globalAlpha = 1;
+      x.beginPath(); x.moveTo(x1 + 4, a[1]); x.lineTo(x1 - 3, a[1] - 4); x.lineTo(x1 - 3, a[1] + 4); x.closePath(); x.fillStyle = K.me; x.fill(); x.globalAlpha = 1;
     }
     const ph = f.phi === null ? "∞" : f.phi.toFixed(4), latNow = lat(t0 * PT);
     live("mp-live-projection", "u = " + fstr(f.u) + " · φ = " + ph);
@@ -358,29 +359,29 @@
       const y = fy(n), here = n === nNow, zero = n === 0;
       x.beginPath(); x.ellipse(cxm, y, rx * 1.06, ry * 1.06, 0, 0, 7);
       x.fillStyle = K.bg; x.globalAlpha = 0.72; x.fill(); x.globalAlpha = 1;
-      x.strokeStyle = here ? K.pos : (zero ? K.fg : K.rule); x.lineWidth = here || zero ? 1.6 : 1; x.stroke();
+      x.strokeStyle = here ? K.me : (zero ? K.fg : K.rule); x.lineWidth = here || zero ? 1.6 : 1; x.stroke();
       if (here || zero || nF <= 9) {
         for (let i = 0; i < 240; i++) {
           const p = at(i, n); x.beginPath(); x.arc(p[0], p[1], here || zero ? 1.7 : 1.1, 0, 7);
-          x.fillStyle = mu.has(i) && here ? K.pos : K.muted; x.globalAlpha = here ? 0.85 : (zero ? 0.55 : 0.3); x.fill();
+          x.fillStyle = mu.has(i) && here ? K.me : K.muted; x.globalAlpha = here ? 0.85 : (zero ? 0.55 : 0.3); x.fill();
         }
         x.globalAlpha = 1;
       }
-      if (here || zero || (n - lo) % Math.max(1, Math.ceil(nF / 8)) === 0) say(x, "n = " + fstr(n), cxm - rx * 1.06 - 6, y + 4, here ? K.pos : K.muted, 10.5, "right", here);
+      if (here || zero || (n - lo) % Math.max(1, Math.ceil(nF / 8)) === 0) say(x, "n = " + fstr(n), cxm - rx * 1.06 - 6, y + 4, here ? K.me : K.muted, 10.5, "right", here);
     }
     // the chronon's way through the stack this day: at tick t it is w^t alpha on frame n_t
     x.lineWidth = 1.4;
     const d0 = T - (T % DAY);
     for (let t = d0; t < d0 + DAY; t++) {
       const a = at(im[t], lv[t]), b = at(im[t + 1], lv[t + 1]);
-      x.strokeStyle = K.pos; x.globalAlpha = st.run && t >= T ? 0.1 : 0.8;
+      x.strokeStyle = K.me; x.globalAlpha = st.run && t >= T ? 0.1 : 0.8;
       x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
     }
     x.globalAlpha = 1;
     const cur = at(im[T], nNow), base = at(im[T], 0);
     x.setLineDash([4, 4]); x.strokeStyle = K.fg; x.lineWidth = 1.2; x.beginPath(); x.moveTo(cur[0], cur[1]); x.lineTo(base[0], base[1]); x.stroke(); x.setLineDash([]);
     x.beginPath(); x.arc(base[0], base[1], 4, 0, 7); x.strokeStyle = K.fg; x.stroke();
-    x.beginPath(); x.arc(cur[0], cur[1], 6.5, 0, 7); x.fillStyle = K.pos; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke();
+    x.beginPath(); x.arc(cur[0], cur[1], 6.5, 0, 7); x.fillStyle = K.me; x.fill(); x.strokeStyle = K.bg; x.lineWidth = 1.5; x.stroke();
     say(x, "α + nδ ↦ α", (cur[0] + base[0]) / 2 + 10, (cur[1] + base[1]) / 2 + (nNow === 0 ? -14 : 4), K.fg, 13, "left", false, true);
     // the level over a year: one frame is four days, ℶ = 120 ticks; each tick's bit laid on its link
     const PX0 = wide ? w * 0.53 : 34, PX1 = w - 12, PY0 = wide ? 22 : AY1 + 22, PY1 = wide ? h * 0.55 : AY1 + (h - AY1) * 0.52;
@@ -395,7 +396,7 @@
       x.beginPath(); x.moveTo(px(t), py(lv[t])); x.lineTo(px(t + 1), py(lv[t])); x.lineTo(px(t + 1), py(lv[t + 1])); x.stroke();
     }
     x.globalAlpha = 1;
-    x.beginPath(); x.arc(px(T), py(lv[T]), 4.5, 0, 7); x.fillStyle = K.pos; x.fill();
+    x.beginPath(); x.arc(px(T), py(lv[T]), 4.5, 0, 7); x.fillStyle = K.me; x.fill();
     say(x, fstr(hi), PX1 - 6, py(hi) + 4, K.muted, 10, "right"); if (lo !== hi) say(x, fstr(lo), PX1 - 6, py(lo) - 2, K.muted, 10, "right");
     // E9's diagram with its marks: their squares add to the year, one frame
     const DX0 = PX0, DX1 = PX1, DY0 = PY1 + 30, DY1 = h - 8;
@@ -406,8 +407,8 @@
     SK.edges.forEach(([i, j]) => { x.beginPath(); x.moveTo(nx(SK.pos[i]), nyy(SK.pos[i])); x.lineTo(nx(SK.pos[j]), nyy(SK.pos[j])); x.stroke(); });
     SK.pos.forEach((p, i) => {
       const last = i === SK.pos.length - 1;
-      x.beginPath(); x.arc(nx(p), nyy(p), rad, 0, 7); x.fillStyle = K.bg; x.fill(); x.strokeStyle = last ? K.pos : K.fg; x.lineWidth = 1.4; x.stroke();
-      say(x, String(SK.marks[i]), nx(p), nyy(p) + 4, last ? K.pos : K.fg, 11, "center", true);
+      x.beginPath(); x.arc(nx(p), nyy(p), rad, 0, 7); x.fillStyle = K.bg; x.fill(); x.strokeStyle = last ? K.me : K.fg; x.lineWidth = 1.4; x.stroke();
+      say(x, String(SK.marks[i]), nx(p), nyy(p) + 4, last ? K.me : K.fg, 11, "center", true);
     });
     say(x, SK.marks.map((m) => m + "²").join(" + ") + " = " + SK.year + " = " + SK.links + " × " + DAY, (DX0 + DX1) / 2, DY1 - 6, K.muted, 10.5, "center");
     live("mp-live-stack", "n = " + fstr(nNow));
@@ -445,7 +446,7 @@
     const o = P([0, 0]);
     mu.roots.forEach((i) => { const j = imgOf(i); if (j === me) return; x.globalAlpha = 0.55; arrow(o, P(M.roots[j].screen), M.roots[j].shown ? K.shown : K.hid, 1.2); x.globalAlpha = 1; });
     arrow(o, P(M.roots[me].screen), M.roots[me].shown ? K.shown : K.hid, 2.6);
-    x.beginPath(); x.arc(o[0], o[1], 5, 0, 7); x.strokeStyle = K.pos; x.lineWidth = 2; x.stroke();
+    x.beginPath(); x.arc(o[0], o[1], 5, 0, 7); x.strokeStyle = K.me; x.lineWidth = 2; x.stroke();
     // the same, magnified: the holons near this one and the chronons' arrows, three times larger
     const zR = wide ? Math.min(78, DR * 0.32) : Math.min(70, DR * 0.34), zx = Math.min(w - zR - 4, DXc + DR - zR * 0.55), zy = Math.min(h - zR - 20, DYc + DR - zR * 0.55), zs = zR / 1.9;
     const Z = (p) => [zx + p[0] * zs, zy - p[1] * zs];
@@ -459,7 +460,7 @@
     const zo = Z([0, 0]);
     mu.roots.forEach((i) => { const j = imgOf(i); if (j === me) return; x.globalAlpha = 0.6; arrow(zo, Z(M.roots[j].screen), M.roots[j].shown ? K.shown : K.hid, 1.4); x.globalAlpha = 1; });
     arrow(zo, Z(M.roots[me].screen), M.roots[me].shown ? K.shown : K.hid, 2.8);
-    x.beginPath(); x.arc(zo[0], zo[1], 4.5, 0, 7); x.strokeStyle = K.pos; x.lineWidth = 2; x.stroke();
+    x.beginPath(); x.arc(zo[0], zo[1], 4.5, 0, 7); x.strokeStyle = K.me; x.lineWidth = 2; x.stroke();
     x.restore();
     say(x, "× " + (zs / s).toFixed(1), zx, zy + zR + 13, K.muted, 10.5, "center");
     x.strokeStyle = K.muted; x.setLineDash([2, 3]); x.lineWidth = 1; x.beginPath(); x.arc(o[0], o[1], 1.9 * s, 0, 7); x.stroke(); x.setLineDash([]);
@@ -564,7 +565,7 @@
     // the chosen particle's roots move by the tick w instead: at w^t a, between ticks on their way; they dance between
     // the rings. The chosen chronon's own ring under the tick is drawn faint.
     const im = images(st.root), L = M.roots[st.root].ring_len;
-    x.strokeStyle = K.pos; x.globalAlpha = 0.16; x.lineWidth = 1.2; x.beginPath();
+    x.strokeStyle = K.me; x.globalAlpha = 0.16; x.lineWidth = 1.2; x.beginPath();
     for (let k = 0; k <= L; k++) { const p = cox[im[k]]; k ? x.lineTo(cx + p[0] * R, cy - p[1] * R) : x.moveTo(cx + p[0] * R, cy - p[1] * R); }
     x.stroke(); x.globalAlpha = 1;
     const back = st.run ? T - 1 : T, prev = (back + D.spacetime.ticks) % D.spacetime.ticks;
@@ -573,10 +574,10 @@
       const ii = images(i), a = cox[ii[prev]], b = cox[ii[T]], k = st.run ? e : 1;
       const px = cx + (a[0] + (b[0] - a[0]) * k) * R, py = cy - (a[1] + (b[1] - a[1]) * k) * R;
       if (i === st.root) { me = [px, py]; return; }
-      x.beginPath(); x.arc(px, py, 4, 0, 7); x.fillStyle = K.pos; x.globalAlpha = 0.95; x.fill(); x.globalAlpha = 1;
+      x.beginPath(); x.arc(px, py, 4, 0, 7); x.fillStyle = K.me; x.globalAlpha = 0.95; x.fill(); x.globalAlpha = 1;
       x.strokeStyle = K.bg; x.lineWidth = 1; x.stroke();
     });
-    if (me) { x.beginPath(); x.arc(me[0], me[1], 7, 0, 7); x.fillStyle = K.pos; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 2; x.stroke(); }
+    if (me) { x.beginPath(); x.arc(me[0], me[1], 7, 0, 7); x.fillStyle = K.me; x.fill(); x.strokeStyle = K.bg; x.lineWidth = 2; x.stroke(); }
     // c's two-gon, triangle and pentagon through the chosen root: alpha with c^15 alpha, with c^10 and c^20 alpha, and
     // with c^6 .. c^24 alpha. c turns this plane by 12 degrees, so every corner is a root of alpha's own ring of thirty,
     // and the three turn with the ring. They are c's, not the tick's: the lit dots, moved by w, leave them.
@@ -605,10 +606,10 @@
     const wide = w >= 600, ccx = wide ? w * 0.22 : w * 0.5, ccy = wide ? h * 0.5 : h * 0.24, CR = wide ? Math.min(w * 0.16, h * 0.36) : Math.min(w * 0.3, h * 0.17);
     x.strokeStyle = K.rule; x.lineWidth = 2; x.beginPath(); x.arc(ccx, ccy, CR, 0, 7); x.stroke();
     const angOf = (tt) => -Math.PI / 2 + 2 * Math.PI * tt / L;
-    for (let k = 0; k < L; k++) { const a = angOf(k); x.beginPath(); x.arc(ccx + CR * Math.cos(a), ccy + CR * Math.sin(a), k === T % L ? 4.5 : 2.4, 0, 7); x.fillStyle = k === T % L ? K.pos : K.muted; x.fill(); }
+    for (let k = 0; k < L; k++) { const a = angOf(k); x.beginPath(); x.arc(ccx + CR * Math.cos(a), ccy + CR * Math.sin(a), k === T % L ? 4.5 : 2.4, 0, 7); x.fillStyle = k === T % L ? K.me : K.muted; x.fill(); }
     const pa = angOf(((tau % L) + L) % L);
-    x.strokeStyle = K.pos; x.lineWidth = 2.6; x.beginPath(); x.arc(ccx, ccy, CR, -Math.PI / 2, pa < -Math.PI / 2 ? pa + 2 * Math.PI : pa); x.stroke();
-    x.beginPath(); x.arc(ccx + CR * Math.cos(pa), ccy + CR * Math.sin(pa), 6.5, 0, 7); x.fillStyle = K.pos; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke();
+    x.strokeStyle = K.me; x.lineWidth = 2.6; x.beginPath(); x.arc(ccx, ccy, CR, -Math.PI / 2, pa < -Math.PI / 2 ? pa + 2 * Math.PI : pa); x.stroke();
+    x.beginPath(); x.arc(ccx + CR * Math.cos(pa), ccy + CR * Math.sin(pa), 6.5, 0, 7); x.fillStyle = K.me; x.fill(); x.strokeStyle = K.bg; x.lineWidth = 1.5; x.stroke();
     say(x, "L = " + L, ccx, ccy - 4, K.fg, 15, "center", true, true);
     say(x, "e^(2πi t/L)", ccx, ccy + 16, K.muted, 12, "center", false, true);
     // the helix: around a straight, height the level n_t, one turn a ring
@@ -628,7 +629,7 @@
       const ta = d0 + i / 8, tb = d0 + (i + 1) / 8, a = hp(ta), b = hp(tb);
       if ((a[1] < top - 8 && b[1] < top - 8) || (a[1] > bot + 8 && b[1] > bot + 8)) continue;
       const done = ta >= d0 && tb <= tau + 1e-9;
-      x.strokeStyle = done ? K.pos : K.muted; x.globalAlpha = (done ? 1 : 0.3) * (a[2] < 0 ? 0.45 : 1); x.lineWidth = done ? 2.4 : 1.2;
+      x.strokeStyle = done ? K.me : K.muted; x.globalAlpha = (done ? 1 : 0.3) * (a[2] < 0 ? 0.45 : 1); x.lineWidth = done ? 2.4 : 1.2;
       x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
     }
     x.globalAlpha = 1;
@@ -638,7 +639,7 @@
       if (t === t0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); }
     }
     const yn = yOf(lv[T]);                       // the stack's level now, n_t, on the straight
-    if (yn > top - 6 && yn < bot + 6) { x.strokeStyle = K.pos; x.lineWidth = 3; x.beginPath(); x.moveTo(sx - 12, yn); x.lineTo(sx + 12, yn); x.stroke(); say(x, "nₜ", sx - 16, yn + 4, K.pos, 12, "right", true, true); }
+    if (yn > top - 6 && yn < bot + 6) { x.strokeStyle = K.me; x.lineWidth = 3; x.beginPath(); x.moveTo(sx - 12, yn); x.lineTo(sx + 12, yn); x.stroke(); say(x, "nₜ", sx - 16, yn + 4, K.me, 12, "right", true, true); }
     say(x, WD["mp.level"] + " n", sx, top - 10 < 12 ? 12 : top - 10, K.muted, 11, "center");
     live("mp-read-coil", "tick " + t0 + " · g = " + sgn(r.bits[t0]) + " · phase " + (T % L) + "/" + L + " · n = " + fstr(lv[T]) + " · f = " + r.f + " a " + WD["mp.day"]);
   }
@@ -661,7 +662,7 @@
     const pmax = Math.max(1e-9, ...fr.pts.map((p) => p[3]));
     const pts = fr.pts.map((p) => [P(p), p[3]]).sort((a, b) => a[0][2] - b[0][2]);
     pts.forEach(([q, pr]) => {
-      x.beginPath(); x.arc(q[0], q[1], 1.2 + 6 * Math.sqrt(pr / pmax), 0, 7); x.fillStyle = K.pos;
+      x.beginPath(); x.arc(q[0], q[1], 1.2 + 6 * Math.sqrt(pr / pmax), 0, 7); x.fillStyle = K.me;
       x.globalAlpha = 0.15 + 0.8 * Math.sqrt(pr / pmax); x.fill();
     });
     x.globalAlpha = 1;

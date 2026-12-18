@@ -13,7 +13,7 @@ from __future__ import annotations
 from fractions import Fraction
 import math
 
-from physics.data import codata, fields2020_bbn as F, pdg, planck, published
+from physics.data import codata, fields2020_bbn as F, nist, pdg, planck, published
 from physics.modem.modulation import tick_laws
 from physics.modem.projection.reading_point import reading_point
 from physics.observer import si
@@ -120,8 +120,9 @@ def test_thomson_cross_section_and_saha_equilibrium() -> None:
     assert abs(sigma_t / sigma_codata - 1) < 1e-9, (sigma_t, sigma_codata)
 
     # High T => X_e near 1; low T => X_e near 0
-    xe_hi = fo.saha_ionization_fraction(1e5, 1e6, m_e, k_B, hbar, 13.6 * si.named_units()["eV"][0])
-    xe_lo = fo.saha_ionization_fraction(300.0, 1e6, m_e, k_B, hbar, 13.6 * si.named_units()["eV"][0])
+    b_h = si.to_si(nist.ionization_energies(0)[1][1].x, "eV")
+    xe_hi = fo.saha_ionization_fraction(1e5, 1e6, m_e, k_B, hbar, b_h)
+    xe_lo = fo.saha_ionization_fraction(300.0, 1e6, m_e, k_B, hbar, b_h)
     assert xe_hi > 0.999 and xe_lo < 1e-12
 
     # Saha Thomson freeze-out solver returns a well-posed recombination redshift when supplied cosmological inputs

@@ -1,10 +1,10 @@
 # Design Structure Matrix (`sims/run2795/dsm.json`)
 
-- **Modules**: 292 in 278 SCCs across 21 topological bands
-- **Edges**: 1472 lower-triangular (DAG), 15 upper-triangular (all inside cycles)
+- **Modules**: 295 in 281 SCCs across 21 topological bands
+- **Edges**: 1502 lower-triangular (DAG), 15 upper-triangular (all inside cycles)
 - **Import cycles (full AST)**: 8 (0 remaining under top-level-only imports)
-- **Setting -> module edges**: 181 across 107 settings
-- **Band histogram**: {'0': 30, '1': 25, '2': 3, '3': 7, '4': 30, '5': 23, '6': 17, '7': 16, '8': 22, '9': 17, '10': 13, '11': 14, '12': 12, '13': 11, '14': 13, '15': 11, '16': 8, '17': 8, '18': 7, '19': 4, '20': 1}
+- **Setting -> module edges**: 360 across 107 settings
+- **Band histogram**: {'0': 30, '1': 24, '2': 3, '3': 8, '4': 30, '5': 24, '6': 15, '7': 15, '8': 16, '9': 17, '10': 20, '11': 17, '12': 12, '13': 12, '14': 13, '15': 11, '16': 8, '17': 8, '18': 7, '19': 4, '20': 1}
 
 ## Import Cycles (Strongly Connected Components of Size > 1)
 
@@ -26,13 +26,7 @@
   - `[lazy]` `physics.observer.spacetime.echoes` -> `physics.observer.spacetime.spinning`
   - `[top_level]` `physics.observer.spacetime.spinning` -> `physics.observer.spacetime.echoes`
 
-### Cycle 4 (size 2)
-- **Modules**: `physics.observer.atoms.lamb`, `physics.observer.atoms.lamb_orders`
-- **Reason**: both modules lazily import each other inside order-comparison helpers
-  - `[lazy]` `physics.observer.atoms.lamb` -> `physics.observer.atoms.lamb_orders`
-  - `[lazy]` `physics.observer.atoms.lamb_orders` -> `physics.observer.atoms.lamb`
-
-### Cycle 5 (size 6)
+### Cycle 4 (size 6)
 - **Modules**: `physics.observer.dictionary`, `physics.observer.dictionary.numbers`, `physics.observer.nuclei.force.day_product`, `physics.observer.nuclei.seesaws`, `physics.observer.nuclei.slots`, `physics.observer.nuclei.spin_isospin`
 - **Reason**: the dictionary's numbers lazily import seesaws and spin_isospin (a body's roots, a nucleus's machine output) while seesaws, slots and day_product import the dictionary for names and hour_pair; the dictionary's names are in no cycle: they import only the mathematics
   - `[top_level]` `physics.observer.dictionary` -> `physics.observer.dictionary.numbers`
@@ -45,6 +39,12 @@
   - `[lazy]` `physics.observer.nuclei.slots` -> `physics.observer.dictionary`
   - `[top_level]` `physics.observer.nuclei.spin_isospin` -> `physics.observer.nuclei.force.day_product`
   - `[top_level]` `physics.observer.nuclei.spin_isospin` -> `physics.observer.nuclei.seesaws`
+
+### Cycle 5 (size 2)
+- **Modules**: `physics.observer.atoms.lamb`, `physics.observer.atoms.lamb_orders`
+- **Reason**: both modules lazily import each other inside order-comparison helpers
+  - `[lazy]` `physics.observer.atoms.lamb` -> `physics.observer.atoms.lamb_orders`
+  - `[lazy]` `physics.observer.atoms.lamb_orders` -> `physics.observer.atoms.lamb`
 
 ### Cycle 6 (size 4)
 - **Modules**: `physics.observer.atoms.on_the_net`, `physics.observer.atoms.recoil`, `physics.observer.atoms.walkers.feynman_kac`, `physics.observer.quantum.thread`

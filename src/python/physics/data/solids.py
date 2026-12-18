@@ -16,7 +16,7 @@ import os
 from collections.abc import Mapping
 from functools import lru_cache
 
-from physics.cache import freeze
+from physics.frozen import freeze
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'solids.csv')
 DENSITY_UNIT = 1e28  # atomic_density_1e28_m3 is in 10^28 m^-3 (= 10^22 cm^-3)

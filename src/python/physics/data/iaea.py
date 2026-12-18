@@ -42,7 +42,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import NamedTuple
 
-from physics.cache import freeze
+from physics.frozen import freeze
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', 'registry', 'data'))

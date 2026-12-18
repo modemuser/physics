@@ -201,6 +201,7 @@
   "physics.tests.observer.particles.test_measured",
   "physics.tests.observer.particles.test_mixing",
   "physics.tests.observer.particles.test_mixing_broken",
+  "physics.tests.observer.particles.test_neutral_partner",
   "physics.tests.observer.particles.test_neutrino_table",
   "physics.tests.observer.particles.test_neutron_proton_step",
   "physics.tests.observer.particles.test_particle_bounds",
@@ -306,7 +307,7 @@
   "physics.tests.test_targets",
   "physics.tests.test_touched"
  ],
- "total_cpu_seconds": 3669.91,
+ "total_cpu_seconds": 3679.35,
  "bulk_scan_modules": [
   "physics.tests.observer.test_universe",
   "physics.tests.test_ansatze",
@@ -10828,6 +10829,68 @@
    "reflection_order",
    "tick_element"
   ],
+  "physics.tests.observer.particles.test_neutral_partner::test_every_roots_step_does_the_same": [],
+  "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus": [
+   "reflection_order",
+   "ring_place_set_aside",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_target_the_neutral_partners_two_photon_count_is_one": [
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_target_the_pi0_and_the_omega_have_their_measured_masses": [
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one": [
+   "reflection_order",
+   "ring_place_set_aside",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination": [
+   "reflection_order",
+   "ring_place_set_aside",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_brackets_meeting_tells_the_two_combinations_apart": [
+   "reflection_order"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_colourless_pair_is_the_plain_sum_over_the_colours": [
+   "reflection_order"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_other_combination_is_killed_by_the_step_and_its_opposite": [
+   "reflection_order"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e": [
+   "reflection_order",
+   "ring_place_set_aside",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_single_roots_are_numbers_on_each_pair": [
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_summed_vector_see_nought_for_both_pairs": [
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_sign_is_no_convention": [
+   "reflection_order"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar": [
+   "reflection_order",
+   "ring_place_set_aside",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_tick_keeps_the_two_combinations_apart": [
+   "reflection_order",
+   "tick_element"
+  ],
+  "physics.tests.observer.particles.test_neutral_partner::test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place": [
+   "reflection_order",
+   "tick_element"
+  ],
   "physics.tests.observer.particles.test_neutrino_table::test_T1_the_splitting_ratio_for_normal_ordering": [
    "family_phase_unit",
    "family_root_table",
@@ -16886,6 +16949,11 @@
    "tick_element",
    "turn"
   ],
+  "physics.tests.observer.particles.test_neutral_partner": [
+   "reflection_order",
+   "ring_place_set_aside",
+   "tick_element"
+  ],
   "physics.tests.observer.particles.test_neutrino_table": [
    "electron_screen",
    "family_phase_unit",
@@ -22914,6 +22982,21 @@
    "physics.tests.observer.particles.test_mixing_broken::test_the_up_table_keeps_a_massless_state_and_a_pair",
    "physics.tests.observer.particles.test_mixing_broken::test_three_corners_break_the_repetition",
    "physics.tests.observer.particles.test_mixing_broken::test_two_meetings_of_one_kind_never_reach_a_dirac_table",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_neutral_partners_two_photon_count_is_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pi0_and_the_omega_have_their_measured_masses",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_brackets_meeting_tells_the_two_combinations_apart",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_colourless_pair_is_the_plain_sum_over_the_colours",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_other_combination_is_killed_by_the_step_and_its_opposite",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_single_roots_are_numbers_on_each_pair",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_summed_vector_see_nought_for_both_pairs",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_sign_is_no_convention",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_keeps_the_two_combinations_apart",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place",
    "physics.tests.observer.particles.test_neutrino_table::test_T1_the_splitting_ratio_for_normal_ordering",
    "physics.tests.observer.particles.test_neutrino_table::test_T2_route_a_seesaw_splitting_ratio",
    "physics.tests.observer.particles.test_neutrino_table::test_T3_route_a_ring_scale_seesaw_mass_bound",
@@ -23467,6 +23550,11 @@
    "physics.tests.modem.translation.test_ring_scale::test_the_stretch_puts_the_ring_above_the_floor",
    "physics.tests.modem.translation.test_ring_scale::test_the_structure_forces_one_scale",
    "physics.tests.modem.translation.test_ring_scale::test_the_tick_vacuum_keeps_rho_with_the_ring_gauged_whole",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar",
    "physics.tests.observer.particles.test_neutrino_table::test_T3_route_a_ring_scale_seesaw_mass_bound",
    "physics.tests.observer.particles.test_neutrino_table::test_route_a_seesaw_at_ring_scale_facts",
    "physics.tests.observer.test_dictionary::test_b_minus_l_is_the_textbooks_on_the_families",
@@ -25481,6 +25569,17 @@
    "physics.tests.observer.particles.test_mixing_broken::test_the_up_table_keeps_a_massless_state_and_a_pair",
    "physics.tests.observer.particles.test_mixing_broken::test_three_corners_break_the_repetition",
    "physics.tests.observer.particles.test_mixing_broken::test_two_meetings_of_one_kind_never_reach_a_dirac_table",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_neutral_partners_two_photon_count_is_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pi0_and_the_omega_have_their_measured_masses",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_single_roots_are_numbers_on_each_pair",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_summed_vector_see_nought_for_both_pairs",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_keeps_the_two_combinations_apart",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place",
    "physics.tests.observer.particles.test_neutrino_table::test_T1_the_splitting_ratio_for_normal_ordering",
    "physics.tests.observer.particles.test_neutrino_table::test_T2_route_a_seesaw_splitting_ratio",
    "physics.tests.observer.particles.test_neutrino_table::test_T3_route_a_ring_scale_seesaw_mass_bound",
@@ -28366,6 +28465,7 @@
    "physics.tests.observer.particles.test_masses",
    "physics.tests.observer.particles.test_mixing",
    "physics.tests.observer.particles.test_mixing_broken",
+   "physics.tests.observer.particles.test_neutral_partner",
    "physics.tests.observer.particles.test_neutrino_table",
    "physics.tests.observer.particles.test_neutron_proton_step",
    "physics.tests.observer.particles.test_particle_bounds",
@@ -28444,6 +28544,7 @@
    "physics.tests.modem.translation.test_condensate",
    "physics.tests.modem.translation.test_ring_heavy",
    "physics.tests.modem.translation.test_ring_scale",
+   "physics.tests.observer.particles.test_neutral_partner",
    "physics.tests.observer.particles.test_neutrino_table",
    "physics.tests.observer.test_dictionary",
    "physics.tests.observer.test_one_dictionary",
@@ -28718,6 +28819,7 @@
    "physics.tests.observer.particles.test_masses",
    "physics.tests.observer.particles.test_mixing",
    "physics.tests.observer.particles.test_mixing_broken",
+   "physics.tests.observer.particles.test_neutral_partner",
    "physics.tests.observer.particles.test_neutrino_table",
    "physics.tests.observer.particles.test_neutron_proton_step",
    "physics.tests.observer.particles.test_particle_bounds",
@@ -30604,6 +30706,11 @@
    "physics.tests.modem.translation.test_ring_scale::test_the_stretch_puts_the_ring_above_the_floor",
    "physics.tests.modem.translation.test_ring_scale::test_the_structure_forces_one_scale",
    "physics.tests.modem.translation.test_ring_scale::test_the_tick_vacuum_keeps_rho_with_the_ring_gauged_whole",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar",
    "physics.tests.observer.particles.test_neutrino_table::test_T3_route_a_ring_scale_seesaw_mass_bound",
    "physics.tests.observer.particles.test_neutrino_table::test_route_a_seesaw_at_ring_scale_facts",
    "physics.tests.observer.test_dictionary::test_b_minus_l_is_the_textbooks_on_the_families",
@@ -32485,6 +32592,21 @@
    "physics.tests.observer.particles.test_mixing_broken::test_the_up_table_keeps_a_massless_state_and_a_pair",
    "physics.tests.observer.particles.test_mixing_broken::test_three_corners_break_the_repetition",
    "physics.tests.observer.particles.test_mixing_broken::test_two_meetings_of_one_kind_never_reach_a_dirac_table",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_neutral_partners_two_photon_count_is_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pi0_and_the_omega_have_their_measured_masses",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_brackets_meeting_tells_the_two_combinations_apart",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_colourless_pair_is_the_plain_sum_over_the_colours",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_other_combination_is_killed_by_the_step_and_its_opposite",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_single_roots_are_numbers_on_each_pair",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_summed_vector_see_nought_for_both_pairs",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_sign_is_no_convention",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_keeps_the_two_combinations_apart",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place",
    "physics.tests.observer.particles.test_neutrino_table::test_T1_the_splitting_ratio_for_normal_ordering",
    "physics.tests.observer.particles.test_neutrino_table::test_T2_route_a_seesaw_splitting_ratio",
    "physics.tests.observer.particles.test_neutrino_table::test_T3_route_a_ring_scale_seesaw_mass_bound",
@@ -37811,6 +37933,17 @@
    "physics.tests.observer.particles.test_mixing_broken::test_the_up_table_keeps_a_massless_state_and_a_pair",
    "physics.tests.observer.particles.test_mixing_broken::test_three_corners_break_the_repetition",
    "physics.tests.observer.particles.test_mixing_broken::test_two_meetings_of_one_kind_never_reach_a_dirac_table",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_neutral_partners_two_photon_count_is_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pi0_and_the_omega_have_their_measured_masses",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_pion_has_three_charge_states_and_the_omega_one",
+   "physics.tests.observer.particles.test_neutral_partner::test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_single_roots_are_numbers_on_each_pair",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_rules_on_the_summed_vector_see_nought_for_both_pairs",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_keeps_the_two_combinations_apart",
+   "physics.tests.observer.particles.test_neutral_partner::test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place",
    "physics.tests.observer.particles.test_neutrino_table::test_T1_the_splitting_ratio_for_normal_ordering",
    "physics.tests.observer.particles.test_neutrino_table::test_T2_route_a_seesaw_splitting_ratio",
    "physics.tests.observer.particles.test_neutrino_table::test_T3_route_a_ring_scale_seesaw_mass_bound",
@@ -38613,6 +38746,7 @@
    "physics.tests.modem.translation.test_condensate",
    "physics.tests.modem.translation.test_ring_heavy",
    "physics.tests.modem.translation.test_ring_scale",
+   "physics.tests.observer.particles.test_neutral_partner",
    "physics.tests.observer.particles.test_neutrino_table",
    "physics.tests.observer.test_dictionary",
    "physics.tests.observer.test_one_dictionary",
@@ -38831,6 +38965,7 @@
    "physics.tests.observer.particles.test_masses",
    "physics.tests.observer.particles.test_mixing",
    "physics.tests.observer.particles.test_mixing_broken",
+   "physics.tests.observer.particles.test_neutral_partner",
    "physics.tests.observer.particles.test_neutrino_table",
    "physics.tests.observer.particles.test_neutron_proton_step",
    "physics.tests.observer.particles.test_particle_bounds",
@@ -39822,6 +39957,7 @@
    "physics.tests.observer.particles.test_masses",
    "physics.tests.observer.particles.test_mixing",
    "physics.tests.observer.particles.test_mixing_broken",
+   "physics.tests.observer.particles.test_neutral_partner",
    "physics.tests.observer.particles.test_neutrino_table",
    "physics.tests.observer.particles.test_neutron_proton_step",
    "physics.tests.observer.particles.test_particle_bounds",
@@ -41221,8 +41357,8 @@
  "comparison_run2785": {
   "total_static_used_by_pairs": 3322,
   "total_static_union_pairs": 3464,
-  "total_traced_module_pairs": 1094,
-  "compression_vs_union": 0.6842,
+  "total_traced_module_pairs": 1097,
+  "compression_vs_union": 0.6833,
   "red_in_traced": 1924,
   "red_in_module_cache": 8,
   "red_in_bulk_scan": 6,
@@ -41477,6 +41613,7 @@
      "physics.tests.observer.atoms.test_correlated",
      "physics.tests.observer.particles.test_goldstones",
      "physics.tests.observer.particles.test_higgs",
+     "physics.tests.observer.particles.test_neutral_partner",
      "physics.tests.observer.particles.test_particle_bounds",
      "physics.tests.observer.particles.test_particles_observer",
      "physics.tests.observer.particles.test_vertices",
@@ -41498,6 +41635,7 @@
    {
     "setting": "ring_place_set_aside",
     "modules": [
+     "physics.tests.observer.particles.test_neutral_partner",
      "physics.tests.observer.test_one_dictionary"
     ]
    },
@@ -41554,6 +41692,7 @@
      "physics.tests.observer.atoms.test_correlated",
      "physics.tests.observer.particles.test_goldstones",
      "physics.tests.observer.particles.test_higgs",
+     "physics.tests.observer.particles.test_neutral_partner",
      "physics.tests.observer.particles.test_particle_bounds",
      "physics.tests.observer.particles.test_particles_observer",
      "physics.tests.observer.sheets.test_unskew",
@@ -42857,10 +42996,10 @@
    "reflection_order": {
     "static_used_by": 218,
     "static_union": 219,
-    "traced_modules": 211,
-    "traced_non_bulk_modules": 206,
-    "traced_tests": 2058,
-    "traced_physics_tests": 2014,
+    "traced_modules": 212,
+    "traced_non_bulk_modules": 207,
+    "traced_tests": 2073,
+    "traced_physics_tests": 2029,
     "red_total": 570,
     "red_in_traced": 544,
     "red_in_module_cache": 0,
@@ -42872,10 +43011,10 @@
    "ring_place_set_aside": {
     "static_used_by": 174,
     "static_union": 175,
-    "traced_modules": 16,
-    "traced_non_bulk_modules": 15,
-    "traced_tests": 112,
-    "traced_physics_tests": 110,
+    "traced_modules": 17,
+    "traced_non_bulk_modules": 16,
+    "traced_tests": 117,
+    "traced_physics_tests": 115,
     "red_total": 1,
     "red_in_traced": 1,
     "red_in_module_cache": 0,
@@ -42977,10 +43116,10 @@
    "tick_element": {
     "static_used_by": 218,
     "static_union": 218,
-    "traced_modules": 208,
-    "traced_non_bulk_modules": 203,
-    "traced_tests": 1941,
-    "traced_physics_tests": 1900,
+    "traced_modules": 209,
+    "traced_non_bulk_modules": 204,
+    "traced_tests": 1952,
+    "traced_physics_tests": 1911,
     "red_total": 703,
     "red_in_traced": 673,
     "red_in_module_cache": 0,
@@ -94499,7 +94638,217 @@
     ]
    },
    "error": ""
+  },
+  "physics.tests.observer.particles.test_neutral_partner": {
+   "module": "physics.tests.observer.particles.test_neutral_partner",
+   "rc": 0,
+   "elapsed": 9.4338,
+   "marks": {
+    "test_target_the_pion_has_three_charge_states_and_the_omega_one": "ok",
+    "test_target_the_neutral_partners_two_photon_count_is_one": "ok",
+    "test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination": "ok",
+    "test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus": "xfail",
+    "test_target_the_pi0_and_the_omega_have_their_measured_masses": "xfail",
+    "test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar": "ok",
+    "test_the_sign_is_no_convention": "ok",
+    "test_every_roots_step_does_the_same": "ok",
+    "test_the_other_combination_is_killed_by_the_step_and_its_opposite": "ok",
+    "test_the_colourless_pair_is_the_plain_sum_over_the_colours": "ok",
+    "test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e": "ok",
+    "test_the_rules_on_the_summed_vector_see_nought_for_both_pairs": "ok",
+    "test_the_rules_on_the_single_roots_are_numbers_on_each_pair": "ok",
+    "test_the_brackets_meeting_tells_the_two_combinations_apart": "ok",
+    "test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place": "ok",
+    "test_the_tick_keeps_the_two_combinations_apart": "ok"
+   },
+   "import_reads": [],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_every_roots_step_does_the_same": [],
+    "test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_target_the_neutral_partners_two_photon_count_is_one": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_target_the_pi0_and_the_omega_have_their_measured_masses": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_target_the_pion_has_three_charge_states_and_the_omega_one": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_the_brackets_meeting_tells_the_two_combinations_apart": [
+     "reflection_order"
+    ],
+    "test_the_colourless_pair_is_the_plain_sum_over_the_colours": [
+     "reflection_order"
+    ],
+    "test_the_other_combination_is_killed_by_the_step_and_its_opposite": [
+     "reflection_order"
+    ],
+    "test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_the_rules_on_the_single_roots_are_numbers_on_each_pair": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_rules_on_the_summed_vector_see_nought_for_both_pairs": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_sign_is_no_convention": [
+     "reflection_order"
+    ],
+    "test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_the_tick_keeps_the_two_combinations_apart": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place": [
+     "reflection_order",
+     "tick_element"
+    ]
+   },
+   "test_direct_reads": {
+    "test_every_roots_step_does_the_same": [],
+    "test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_target_the_neutral_partners_two_photon_count_is_one": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_target_the_pi0_and_the_omega_have_their_measured_masses": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_target_the_pion_has_three_charge_states_and_the_omega_one": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_the_brackets_meeting_tells_the_two_combinations_apart": [
+     "reflection_order"
+    ],
+    "test_the_colourless_pair_is_the_plain_sum_over_the_colours": [
+     "reflection_order"
+    ],
+    "test_the_other_combination_is_killed_by_the_step_and_its_opposite": [
+     "reflection_order"
+    ],
+    "test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_the_rules_on_the_single_roots_are_numbers_on_each_pair": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_rules_on_the_summed_vector_see_nought_for_both_pairs": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_sign_is_no_convention": [
+     "reflection_order"
+    ],
+    "test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "test_the_tick_keeps_the_two_combinations_apart": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place": [
+     "reflection_order",
+     "tick_element"
+    ]
+   },
+   "test_dict_reads": {
+    "test_every_roots_step_does_the_same": [],
+    "test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus": [],
+    "test_target_the_neutral_partners_two_photon_count_is_one": [],
+    "test_target_the_pi0_and_the_omega_have_their_measured_masses": [],
+    "test_target_the_pion_has_three_charge_states_and_the_omega_one": [],
+    "test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination": [],
+    "test_the_brackets_meeting_tells_the_two_combinations_apart": [],
+    "test_the_colourless_pair_is_the_plain_sum_over_the_colours": [],
+    "test_the_other_combination_is_killed_by_the_step_and_its_opposite": [],
+    "test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e": [],
+    "test_the_rules_on_the_single_roots_are_numbers_on_each_pair": [],
+    "test_the_rules_on_the_summed_vector_see_nought_for_both_pairs": [],
+    "test_the_sign_is_no_convention": [],
+    "test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar": [],
+    "test_the_tick_keeps_the_two_combinations_apart": [],
+    "test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place": []
+   },
+   "test_bulk_scan": {
+    "test_every_roots_step_does_the_same": false,
+    "test_target_the_dictionarys_pi0_is_the_neutral_partner_of_its_pi_plus": false,
+    "test_target_the_neutral_partners_two_photon_count_is_one": false,
+    "test_target_the_pi0_and_the_omega_have_their_measured_masses": false,
+    "test_target_the_pion_has_three_charge_states_and_the_omega_one": false,
+    "test_target_the_schemes_quarks_of_the_neutral_mesons_are_in_the_machines_combination": false,
+    "test_the_brackets_meeting_tells_the_two_combinations_apart": false,
+    "test_the_colourless_pair_is_the_plain_sum_over_the_colours": false,
+    "test_the_other_combination_is_killed_by_the_step_and_its_opposite": false,
+    "test_the_right_handed_u_and_d_are_joined_by_a_root_of_the_kind_e": false,
+    "test_the_rules_on_the_single_roots_are_numbers_on_each_pair": false,
+    "test_the_rules_on_the_summed_vector_see_nought_for_both_pairs": false,
+    "test_the_sign_is_no_convention": false,
+    "test_the_step_of_the_pi_plus_gives_u_ubar_minus_d_dbar": false,
+    "test_the_tick_keeps_the_two_combinations_apart": false,
+    "test_the_tick_takes_u_ubar_to_d_dbar_at_the_next_place": false
+   },
+   "caller_reads": {
+    "physics.machine.tick": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "physics.modem.modulation": [
+     "reflection_order",
+     "tick_element"
+    ],
+    "physics.observer.dictionary.numbers": [
+     "reflection_order",
+     "ring_place_set_aside",
+     "tick_element"
+    ],
+    "physics.observer.particles.composites": [
+     "reflection_order",
+     "tick_element"
+    ]
+   },
+   "error": ""
   }
  },
- "wall_seconds": 15.8
+ "wall_seconds": 10.92
 }

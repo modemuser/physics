@@ -13,7 +13,7 @@ import os
 from collections.abc import Mapping
 from functools import lru_cache
 
-from physics.cache import freeze
+from physics.frozen import freeze
 
 NANOGRAV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data',
                         'nanograv.csv')

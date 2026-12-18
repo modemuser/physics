@@ -19,9 +19,10 @@ The package's root is split four ways, and a module's side is its top folder:
                                     matter, molecules, particles, the sheets): may read any side; no side reads it
 
 config is everyone's (the settings and their prices), and so is the bus (physics.bus: the frames that cross between
-the sides; it reads nothing). A side may read the sides in ALLOWED; an application may read
-anything. What still reads the wrong way is listed in DEBTS, each with what it reads and why it is still there: the
-test (tests/test_sides.py) fails on a new wrong-way read and on a debt already paid but still listed.
+the sides; it reads nothing) with the cache and the frozen values (physics.frozen). A side may read the sides in
+ALLOWED; an application may read anything. What still reads the wrong way is listed in DEBTS, each with what it
+reads and why it is still there: the test (tests/test_sides.py) fails on a new wrong-way read and on a debt already
+paid but still listed.
 """
 from __future__ import annotations
 
@@ -41,6 +42,7 @@ SIDES: dict[str, str] = {
     "physics.config": "settings",
     "physics.bus": "bus",
     "physics.cache": "bus",
+    "physics.frozen": "bus",                                  # freeze and FrozenDict: reads nothing
     "physics.data.pdg": "machine",
     "physics.data.planck": "space-time",
     "physics.data.gwtc": "space-time",

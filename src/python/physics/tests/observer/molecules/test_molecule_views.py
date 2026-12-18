@@ -1,9 +1,11 @@
 """Molecule in waves, projection, relativistic and statistical views (run 2476)."""
 from __future__ import annotations
 
+import math
 import sys
 from fractions import Fraction
 
+from physics.data import pdg as PM
 from physics.observer.molecules import molecule_views as MV
 from physics.tests.targets import run_module
 
@@ -32,11 +34,13 @@ def test_CRY_NEW_309_molecule_projection() -> None:
 
 def test_CRY_NEW_311_molecule_relativistic() -> None:
     """Holds: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (data.pdg) and alpha_em,
-    the fractional dissociation defect D_0 / (2 m_H) is ~2.4e-9 (O(10^-9)), and the Dirac 1-electron shift
-    from hartree_fock.one_electron_1s(1) is ~alpha^2 / 4."""
+    the fractional dissociation defect D_0 / (2 m_H) is ~1.27e-9 (O(10^-9)), and the Dirac 1-electron shift
+    from hartree_fock.one_electron_1s(1) is alpha^2 / 4 to O(alpha^2)."""
     rel = MV.h2_relativistic_defect()
-    assert 1e-9 < rel["dissociation_mass_defect_frac"] < 5e-9
-    assert 0.8 < rel["dirac_shift_over_alpha2_quarter"] < 1.2
+    m_h2_bare = 2.0 * (PM.mass("S016").value + PM.mass("S003").value)
+    assert math.isclose(rel["dissociation_mass_defect_frac"], rel["D_0_mev"] / m_h2_bare, rel_tol=1e-12)
+    assert abs(rel["dissociation_mass_defect_frac"] - 1.27e-9) < 0.01e-9  # tolerance: 0.01e-9 covers 3-digit rounding of 1.2728e-9 from run 2334 D_0
+    assert abs(rel["dirac_shift_over_alpha2_quarter"] - 1.0) < 1e-4  # tolerance: 1e-4 covers O(alpha^2) ~ 1.3e-5 Dirac series remainder and radial grid discretization in one_electron_1s(1)
 
 
 def test_CRY_NEW_312_molecule_statistical() -> None:

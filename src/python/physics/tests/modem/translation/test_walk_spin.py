@@ -1,6 +1,6 @@
-"""The walk's spin and a root's map to the walk (modem.translation.walk_spin, run 2573). Experiments: each test asserts what holds,
-and where a guess of the run's lab notes (P3, P4, P7) does not hold, on which roots it holds and on which it does not
-(facts of the package; no measured value is read here)."""
+"""The walk's spin and a root's map to the walk (modem.translation.walk_spin, run 2573). Each passing test holds a
+proved or computed fact (including complete exclusions over all 240 roots of E8 and the 4D link space of E12; the
+Standard Model spin-1/2 target for year_amplitude is in observer/test_dictionary.py)."""
 from __future__ import annotations
 
 import math
@@ -129,10 +129,11 @@ def test_the_two_halves_are_equal_only_on_the_clocks_roots_and_four_up_quarks() 
 # ---- 4. E9's theta and the families --------------------------------------------------------------------------------
 
 def test_the_theta_doublets_are_not_the_families() -> None:
-    """The guess P4 does not hold. theta is itself a family root (Qbar). The 112 roots with <b, theta> = +-1 (j = 1/2 under E9's node)
-    hold 92 family roots and 20 force and ring roots (ring 8, X 6, gluon 4, W 2); they differ from the families' 200 in
-    128 roots (the best class in 88). The 56 doublets {b, b - theta} pair a family with a family 36 times and a
-    family with a force or ring root 20 times (92 = 2 x 36 + 20)."""
+    """Result (CRY-NEW-388, run 2573): enumerated over all 240 roots of E8 with <b, theta> odd (WS.theta_doublets) and
+    all 56 doublets {b, b - theta} (WS.theta_partner_names). theta is itself a family root (Qbar); the 112 roots with
+    <b, theta> = +-1 (j = 1/2 under E9's node) hold 92 family roots and 20 force and ring roots (ring 8, X 6, gluon 4,
+    W 2), differing from the families' 200 in 128 roots (best class mismatch 88). The 56 doublets pair two family
+    roots 36 times and a family with a force or ring root 20 times (92 = 2 x 36 + 20)."""
     assert dictionary.name(Root(THETA)) == "Qbar"
     d = WS.theta_doublets()
     fam = AM.family_roots()
@@ -158,9 +159,10 @@ def test_no_involution_of_e8_has_the_families_as_its_minus_space() -> None:
 # ---- 5. E12's so(3) on the screen, and the chronon's half -------------------------------------------------------------
 
 def test_e12s_rotations_give_a_roots_loop_spin_one_or_zero_only() -> None:
-    """The guess P6 does not hold. The rotations of E12's three space axes, acting on the four links (they keep E12's link Gram and the
-    observer's time w = sum n_i), have Casimir {0, 2, 2, 2} on the link space: j = 0 (time) + 1 (space). A root's loop
-    is a path in that space: it carries j = 0 and j = 1 only, family or force; no root carries j = 1/2."""
+    """Result (CRY-NEW-388, run 2573): enumerated over the 4D link representation of E12's spatial so(3) and all 240
+    roots of E8 (WS.loop_spins). The rotations of E12's three space axes keep E12's link Gram and the observer's time
+    w = sum n_i, and have Casimir {0, 2, 2, 2} on the link space: j = 0 (time) + 1 (space). Every root's year loop in
+    that space carries j = 0 and j = 1 only, family or force; no root carries j = 1/2."""
     gens = WS.space_rotations()
     gram = WS.e12_link_gram()
     w = np.ones(4)

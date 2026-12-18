@@ -859,7 +859,7 @@ main:has(> .claims-page), main:has(.claims-page) { max-width: 72rem; }
 .claims-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem; }
 @media (min-width: 1100px) { .claims-page { grid-template-columns: 15rem minmax(0, 54rem); align-items: start; } }
 .claims-body { min-width: 0; }
-.claims-page .wbtoc a, .claims-page .wbtoc a:visited { text-decoration: none; }
+main .claims-page details.wbtoc li a, main .claims-page details.wbtoc li a:visited { text-decoration: none; }
 details.qa-group ul { list-style: none; padding: 0 0 0.5rem 1.1rem; margin: 0; }
 details.qa-group li { margin: 0 0 0.3rem; font: 14.5px/1.45 var(--font-body); }
 @media (max-width: 640px) { details.qa-group > summary { padding: 0.26rem 0; line-height: 1.35; } #questions-and-answers .lead { font-size: 1rem; } }
@@ -1998,7 +1998,7 @@ A11Y_CSS = """\
 }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible,
 textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sn-link, #1e4b82); outline-offset: 2px; }
-:where(p, dd, td, blockquote, figcaption, .breadcrumb, .counts-foot, main li, .site-wrap li, .wbpage li:not(.wbtoc li)):not(.subnav) a:not(.iconlink):not(.home):not(.page-action) {
+:where(p, dd, td, blockquote, figcaption, .breadcrumb, .counts-foot, main li:not(.wbtoc li), .site-wrap li, .wbpage li:not(.wbtoc li)):not(.subnav) a:not(.iconlink):not(.home):not(.page-action) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;

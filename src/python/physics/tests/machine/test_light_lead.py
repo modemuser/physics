@@ -44,9 +44,11 @@ import contextlib
 import importlib
 import inspect
 import os
+import signal
 import subprocess
 import sys
 import textwrap
+import time
 from fractions import Fraction as F
 from typing import Any, Iterator
 
@@ -476,8 +478,45 @@ def run_knocked(module: str, what: str = '') -> dict[str, str]:
     env['PYTHONPATH'] = os.pathsep.join(p for p in (os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))))), env.get('PYTHONPATH', '')) if p)
     args = [sys.executable, '-m', 'physics.tests.machine.test_light_lead', '--knock', what or 'none', 'physics.tests.' + module]
-    p = subprocess.run(args, env=env, capture_output=True, text=True, timeout=3600)
-    return marks(p.stdout)
+    return run_child(args, env, module, what or 'none')
+
+
+CHILD_TIMEOUT = 600  # number: seconds; a sweep's child (one test module, cold) took at most about 110 s alone: five times that. A child past it has hung
+
+
+def run_child(args: list[str], env: dict[str, str], module: str, what: str,
+              timeout: float | None = None) -> dict[str, str]:
+    """One child of a sweep (run_knocked's, test_found_meetings.run_module_with's): its marks, and one flushed line
+    `child <module> <what> <seconds> s` as it ends. A child still running after `timeout` seconds (CHILD_TIMEOUT) is
+    killed with everything it started, not waited on, and is one FAIL whose name says which child it was
+    ('<timeout:module:what:600s>'); check_knock_out_table and test_found_meetings.check_sweep refuse a table holding
+    one."""
+    limit = CHILD_TIMEOUT if timeout is None else timeout
+    t0 = time.monotonic()
+    proc = subprocess.Popen(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
+    try:
+        out, _ = proc.communicate(timeout=limit)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.communicate()
+        print(f"child {module} {what} TIMEOUT after {limit:g} s: killed, a FAIL", flush=True)
+        return {f"{TIMED_OUT}{module}:{what}:{limit:g}s>": 'FAIL'}
+    print(f"child {module} {what} {time.monotonic() - t0:.1f} s", flush=True)
+    return marks(out)
+
+
+TIMED_OUT = '<timeout:'
+
+
+def timed_out(rows: Any) -> list[str]:
+    """The rows of a sweep's table that name a child stopped at its timeout."""
+    if isinstance(rows, dict):
+        return [r for v in rows.values() for r in timed_out(v)]
+    return [r for r in rows if r.startswith(TIMED_OUT)]
 
 
 def marks(stdout: str) -> dict[str, str]:
@@ -516,7 +555,8 @@ def knock_out_table(whats: tuple[str, ...] = ('raster', 'chronons', 'modem', 'al
 
 def check_knock_out_table(table: dict[str, dict[str, list[str]]]) -> None:
     """What the table claims: knocking out all three meetings turns some test red (the meetings are load-bearing) and
-    each knock-out leaves some module wholly green."""
+    each knock-out leaves some module wholly green. No child was stopped at its timeout."""
+    assert not timed_out(table), timed_out(table)
     assert any(table['all'].values()), table['all']
     for w, mods in table.items():
         assert any(not r for r in mods.values()), w

@@ -230,7 +230,7 @@ def test_c_at_the_lens_keeps_null_cone_and_local_speed_one() -> None:
     """At the lens of depth y: screen boosts keep the null cone dt^2 - |dx|^2 = 0 for single-link moves (c = 1),
     local proper light speed d ell / d tau = 1, while coordinate light speed is N/psi^2 = e^{-4y} cosh^2 y."""
     eta = np.diag([-1.0, 1.0, 1.0, 1.0])
-    for a in ROOTS[::12]:
+    for a in ROOTS:
         c_null = Mm.move([a], 1)
         for y in (0.0, 0.35, -0.8):
             d2 = observer.seen_displacement(c_null, y)

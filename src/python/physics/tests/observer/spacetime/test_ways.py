@@ -55,12 +55,13 @@ def test_with_the_modems_tick_every_place_is_in_phase() -> None:
 
 
 def test_with_the_full_tick_ways_to_one_place_partly_decohere() -> None:
-    """With the full tick ways to one place carry different E8 parts: coherence for root 0 at six ticks lies well
-    between random phases (about 1 / ways per place) and 1."""
+    """With the full tick ways to one place carry different E8 parts: coherence for root 0 at six ticks (~0.50-0.64)
+    lies well above the random-phase floor (~0.0034, > 20x) and below full phase-locked coherence (1)."""
     v = Wy.ways(6, e8.ROOTS[0])
     rnd = Wy.screen(v, phases=np.exp(1j * alphabet.turn() * np.random.default_rng(1).random(len(v)))).coherence()
     for _, row in Wy.clock():
         c = Wy.screen(v, row).coherence()
+        # tolerance: 20 * rnd (~0.07) separates partial coherence (~0.50-0.64) above random-phase noise (~0.0034), and 0.99 separates it from full coherence (1)
         assert 20 * rnd < c < 0.99
 
 

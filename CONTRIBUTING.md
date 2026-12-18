@@ -96,6 +96,11 @@ them there.
 - Lines of work live on branches, one a line. On a branch, new records use placeholder ids (`CRY-NEW-1`, `DRAFT-...`),
   checked with `python3 scripts/registry.py check --branch`. At the merge, final ids are assigned
   (`python3 scripts/registry.py next <rope>`) and `python3 scripts/registry.py check` must pass.
+- Before a merge into `main`, the registry's open records (leads, questions, debts, open results) are read against
+  the package as it stands. A record is settled only when a later record and a passing test, or a Lean theorem, carry
+  the answer; one answered in part keeps its status and its open text is rewritten to what is still open; one that
+  cannot be decided stays open. The issues follow the registry after the merge, so this is what closes an answered
+  issue.
 - The generated Markdown indexes in `docs/` (`MAP.md`, `MAP-old.md`, `ESTABLISHED.md`, `SPINE-INDEX.md`) are
   tracked; rebuild them with `python3 scripts/registry.py map` and `python3 scripts/spine_index.py` before a commit
   that changes their sources. `METHOD.md` is tracked and generated too: after a change to `procedure/rules.toml`, run

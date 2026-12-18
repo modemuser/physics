@@ -77,11 +77,11 @@ def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
     assert (p_pi4.L, p_020.L) == (74, 362)
     (p_ways,) = spin.run_fine_structure_sweep((0.3,), (0.3,), n_max=10, box_mult=22.0, way="S")
 
-    assert p_pi4.ratio_walk_dirac > 1.7
-    assert 0.85 < p_020.ratio_walk_dirac < 1.20
+    assert 1.9 < p_pi4.ratio_walk_dirac < 2.1  # tolerance: ±0.1 around sec^2(pi/4) = 2.0 covers finite n_max=10, L=74 ball cutoff (actual 1.979)
+    assert 0.95 < p_020.ratio_walk_dirac < 1.10  # tolerance: [0.95, 1.10] around sec^2(0.2) = 1.041 covers finite n_max=10, L=362 ball/box cutoff (actual 1.007)
     assert p_020.ratio_walk_dirac < p_pi4.ratio_walk_dirac
-    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.15
-    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32
+    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.05  # tolerance: 0.05 covers finite n_max=10, L=362 ball/box cutoff (-3.3%) and no-pair Brown-Ravenhall O(alpha^2) shift
+    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32  # tolerance: 1.5 threshold separates j=1/2 (<J^2>=0.65 vs 3/4) from j=3/2 (2.98 vs 15/4) under ball boundary
 
     assert p_ways.ratio_walk_dirac < 0.0
     assert p_ways.j2_2p12 < 1.5 < p_ways.j2_2p32
@@ -92,7 +92,7 @@ def test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball() -> 
     spherical-cutoff kernel as the walk (run 2265's control B, CRY-NEW-32), reaches it to a few per cent, so the ball and
     the kernel do not make the walk's sec^2 m."""
     ctrl = spin.solve_control_fine_structure(0.3, 0.2, 362, n_max=10)
-    assert abs(ctrl["ratio_ctrl_dirac"] - 1.0) < 0.05, ctrl["ratio_ctrl_dirac"]
+    assert abs(ctrl["ratio_ctrl_dirac"] - 1.0) < 0.05, ctrl["ratio_ctrl_dirac"]  # tolerance: 5% covers finite n_max=10 momentum-ball and R=L/2 spherical-cutoff kernel residual (+1.45%)
     assert ctrl["e_1s"] < ctrl["e_2p12"] < ctrl["e_2p32"] < 0.0
 
 

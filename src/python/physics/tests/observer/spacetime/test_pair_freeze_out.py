@@ -58,6 +58,10 @@ def _kolb_turner_x_f(m_gev: float, sigma0_gev_m2: float, g: float, g_star: float
 def test_creation_is_open_only_above_threshold() -> None:
     """The bath makes pairs only from light pairs with s >= (2 m)^2; the equilibrium number of pairs falls as
     exp(-m/T) below T ~ m: n_eq(T) / T^3 at T = m/20 is below 1e-3 of its value at T = m."""
+    from fractions import Fraction
+    from physics.modem import interaction
+    assert not interaction.creation_open(Fraction(399, 100), 1, 1)
+    assert interaction.creation_open(4, 1, 1) and interaction.creation_open(5, 1, 1)
     P = _P()
     m = _inputs()["m_e_mev"]
     assert P.equilibrium_pairs(m, m / 20) / (m / 20) ** 3 < 1e-3 * P.equilibrium_pairs(m, m) / m ** 3
@@ -72,7 +76,9 @@ def test_target_pair_creation_freezes_out() -> None:
     r = P.pair_freeze_out(**inp)
     m_gev = inp["m_e_mev"] * 1e-3
     sigma0 = alphabet.half_turn() * inp["alpha"] ** 2 / m_gev ** 2
-    want = _kolb_turner_x_f(m_gev, sigma0, 2.0, r["g_star"], r["M_Pl_gev"])
+    g_star = 2 + 2 * 3 * (7 / 8) * (4 / 11) ** (4 / 3)
+    m_pl_gev = codata.value("Planck mass energy equivalent in GeV")[0]
+    want = _kolb_turner_x_f(m_gev, sigma0, 2.0, g_star, m_pl_gev)
     assert abs(r["x_f"] / want - 1) < 0.03, (r["x_f"], want)
 
 

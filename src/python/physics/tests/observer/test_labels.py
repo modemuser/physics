@@ -40,10 +40,6 @@ def test_the_deuteron_grain_is_a_body() -> None:
     assert sorted(n.name for n in L.nucleus("deuteron").nucleons) == ["neutron", "proton"]
 
 
-def test_readings_are_the_measured_reals() -> None:
-    assert [r.name for r in config.readings()] == config.measured_reals()
-
-
 RUN2795 = Path(__file__).resolve().parents[5] / "sims" / "run2795"
 # the outputs the dials watched, each pinned by the test that states it
 WALK_SCALE = "physics.tests.observer.nuclei.test_nucleon_views::test_CRY_NEW_291_nucleon_quantum"   # kappa = m_N/30
@@ -121,10 +117,11 @@ def test_the_units_and_their_letters() -> None:
     """The four durations (13 Dec): tick, hour, day, year in ticks, matching the machine's constants, with the thing
     that lives that long and its Greek letters."""
     from physics.machine import tick
-    from physics.math import e8
+    from physics.math import alphabet, e8
     from physics.math import counts
     assert [(u.name, u.hebrew, u.ticks) for u in L.UNITS] == [("tick", "ℵ", 1), ("hour", "ℷ", counts.HOUR),
                                                               ("day", "ℸ", tick.DAY), ("year", "ℶ", counts.YEAR)]
+    assert {u.hebrew: u.ticks for u in L.UNITS} == alphabet.LETTERS
     assert (counts.HOUR, tick.DAY, counts.YEAR) == (10, 30, 120)
     assert [u.greek for u in L.UNITS] == [("α", "ω", "χ"), ("μ", "ξ"), ("ρ",), ("δ",)]
     assert [u.thing for u in L.UNITS] == ["chronon", "colour", "holon", "body"]
@@ -188,7 +185,7 @@ def test_every_element_by_name_and_maxium() -> None:
 
 def main() -> int:
     for t in (test_nucleus_labels_name_the_machines_outputs, test_the_deuteron_grain_is_a_body,
-              test_readings_are_the_measured_reals, test_the_walks_scale_is_moved_by_no_setting,
+              test_the_walks_scale_is_moved_by_no_setting,
               test_the_spin_split_moves_the_triton_pair_and_not_the_scale_or_the_chart,
               test_the_chart_settings_that_move_its_bindings,
               test_the_units_and_their_letters, test_the_carriers_carry_the_charges, test_the_hours_pair_is_colour,

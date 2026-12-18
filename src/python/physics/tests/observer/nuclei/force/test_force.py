@@ -186,6 +186,7 @@ def test_the_swap_gives_the_light_nuclei_bindings() -> None:
     for z, n in ((1, 2), (2, 1), (2, 2)):                       # helium-4's gain (40 s) only once the others hold
         ratio = NF.cluster_gain(z, n) / NF.cluster_gain(1, 1)
         seen = iaea.binding(z, n) / deuteron
+        # tolerance: 0.1 (10%), coarse leading-order check on the unscaled swap eigenvalue ratio (IAEA error < 2e-7)
         assert abs(ratio / seen - 1) < 0.1, (z, n, ratio, seen)
 
 

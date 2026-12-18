@@ -42,7 +42,7 @@ from physics.tests.targets import expected_failure, run_module
 MEV_TOLERANCE_TAKEOVER = 0.1      # MeV: a takeover's mu_e, measured masses (AME 2003 against the IAEA's newer file)
 MEV_TOLERANCE_DRIP = 0.5          # MeV, set before computing: over twice the published spread (26.09 to 26.29)
 DENSITY_TOLERANCE_DRIP = 0.1      # relative: BPS state 4.3e11 g/cm^3 to two digits
-PROTON_FRACTION_TOLERANCE = 0.2   # relative
+PROTON_FRACTION_TOLERANCE = 0.2   # relative; tolerance: quadratic E_sym approximation vs full APR98 EOS and 2-digit rounding of 0.073 (~10% spread; ideal gas misses by ~10x)
 
 
 # ================================================================================================ helpers for targets
@@ -102,9 +102,11 @@ def _measured_today() -> str:
 
 
 def _apr_today() -> str:
-    return (f"the package's nucleons are ideal Fermi gases: x_p = {K.npe(0.16)['x_p']:.4f} at 0.16 fm^-3 against "
-            f"APR's {apr_proton_fraction(0.16):.3f}; {K.npe(0.204)['x_p']:.4f} at 0.204 against 0.073 (no symmetry "
-            "energy of interacting nucleons in the package)")
+    n_sat = apr1998.densities("saturation density")[0]
+    n_trans = apr1998.densities("proton fraction beta stable")[0]
+    return (f"the package's nucleons are ideal Fermi gases: x_p = {K.npe(n_sat)['x_p']:.4f} at {n_sat} fm^-3 against "
+            f"APR's {apr_proton_fraction(n_sat):.3f}; {K.npe(n_trans)['x_p']:.4f} at {n_trans} against "
+            f"{apr1998.value('proton fraction beta stable', n_trans)} (no symmetry energy of interacting nucleons in the package)")
 
 
 # ================================================================================================ the targets
@@ -168,8 +170,10 @@ def test_target_the_proton_fraction_of_beta_stable_matter_is_aprs() -> None:
     """Uniform nucleon matter in beta equilibrium past the drip has Akmal, Pandharipande and Ravenhall's proton
     fraction (A18+dv+UIX*): 0.073 at 0.204 fm^-3 (section IV A), and at saturation, 0.16 fm^-3, the one their Tables
     VI and VII give through E_sym = E_PNM - E_SNM (computed here, electrons and muons); each within 20 per cent."""
-    for n_b, target in ((apr1998.value("saturation density", 0.16), apr_proton_fraction(0.16)),
-                        (0.204, apr1998.value("proton fraction beta stable", 0.204))):
+    n_sat = apr1998.densities("saturation density")[0]
+    n_trans = apr1998.densities("proton fraction beta stable")[0]
+    for n_b, target in ((apr1998.value("saturation density", n_sat), apr_proton_fraction(n_sat)),
+                        (n_trans, apr1998.value("proton fraction beta stable", n_trans))):
         x = K.npe(n_b)["x_p"]
         assert abs(x / target - 1) < PROTON_FRACTION_TOLERANCE, (n_b, x, target)
 
@@ -239,9 +243,10 @@ def test_ideal_npe_matter_has_one_proton_in_two_hundred_at_saturation() -> None:
     """The ideal n + p + e Fermi gases (star.electron_gas's counting for each, beta equilibrium mu_n = mu_p + mu_e,
     n_p = n_e) at 0.16 fm^-3: x_p near the textbook's 1/200, between 0.004 and 0.006; and
     the equilibrium holds."""
-    r = K.npe(0.16)
-    assert 0.004 < r["x_p"] < 0.006, r
-    assert abs(r["mu_n"] - r["mu_p"] - r["mu_e"]) < 1e-6, r
+    n_sat = apr1998.densities("saturation density")[0]
+    r = K.npe(n_sat)
+    assert 0.004 < r["x_p"] < 0.006, r  # tolerance: ±0.001 (±20%) bracket around textbook 1/200 = 0.005 benchmark at nuclear saturation density
+    assert abs(r["mu_n"] - r["mu_p"] - r["mu_e"]) < 1e-6, r  # tolerance: brentq root tolerance on beta-equilibrium balance
 
 
 def main() -> int:

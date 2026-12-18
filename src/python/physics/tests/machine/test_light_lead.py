@@ -31,10 +31,9 @@ The targets (established; rule 22), each with its source:
 The knock-out (the owner's "remove the put-ins ... and see what happens"): `knocked_out(what)` removes the meeting of the
 raster ('raster': Raster._meeting and _unfuse do nothing), of the chronons ('chronons': chronons_meetings.meet_two meets nothing) and of the
 modem ('modem': Places.step merges no two places), or all three ('all'), by patching the classes in this process; the
-package's files are not edited. `python -m physics.tests.machine.test_light_lead --knock raster physics.tests.machine.
-test_raster` runs a test module with a knock-out; test_knock_sweeps.test_knock_out_table (level 2; pins in
-test_knock_sweeps_pins) runs every module that builds a raster, a
-chronons or the modem's places with each knock-out and compares with the same modules unpatched.
+package's files are not edited. `python -m physics.tests.machine.test_light_lead --knock raster physics.tests.machine.test_raster` runs a test
+module with a knock-out; `tools/knock_sweeps.py` (sims/run2799/) runs every module that builds a raster, chronons or
+the modem's places with each knock-out and compares with the same modules unpatched.
 
 Run:  PYTHONPATH=src/python python -m physics.tests.machine.test_light_lead
 """
@@ -43,12 +42,8 @@ from __future__ import annotations
 import contextlib
 import importlib
 import inspect
-import os
-import signal
-import subprocess
 import sys
 import textwrap
-import time
 from fractions import Fraction as F
 from typing import Any, Iterator
 
@@ -471,95 +466,53 @@ def test_knocked_out_the_raster_meets_nothing() -> None:
     assert on['met'] > 0 and on['hidden'] > 0
 
 
-def run_knocked(module: str, what: str = '') -> dict[str, str]:
-    """Run one test module in a subprocess, with a knock-out or none: {test: 'ok' | 'xfail' | 'FAIL'}; the disk cache is
-    off, so nothing computed with the meetings on is read back."""
-    env = dict(os.environ, PHYSICS_NO_DISK_CACHE='1')
-    env['PYTHONPATH'] = os.pathsep.join(p for p in (os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))), env.get('PYTHONPATH', '')) if p)
-    args = [sys.executable, '-m', 'physics.tests.machine.test_light_lead', '--knock', what or 'none', 'physics.tests.' + module]
-    return run_child(args, env, module, what or 'none')
+def test_knocked_out_the_chronons_and_modem_meet_nothing_and_nucleus_views_is_unchanged() -> None:
+    """In-process guard (replacing the subprocess pins): knocking out 'chronons' stops Chronons pair annihilation,
+    knocking out 'modem' stops Places.step from merging places, knocking out 'all' stops raster, chronons and modem
+    meetings together, while non-meeting views (nucleus_views) stay unchanged under every knock-out."""
+    from physics.math import e8
+    from physics.modem.screen import chronons as chronons_mod, places as PL
+    from physics.observer.nuclei import nucleus_views as NUV, seesaws as S
 
+    e_root = e8.ROOTS[int(E.roots_of('e', (0,))[0])]
 
-CHILD_TIMEOUT = 600  # number: seconds; a sweep's child (one test module, cold) took at most about 110 s alone: five times that. A child past it has hung
+    def _annihilate_pair() -> tuple[int, int]:
+        pl = PL.Places(chronons_mod.Chronons(meeting='annihilate'))
+        pl.add([e_root], tag='e-')
+        pl.add([-e_root], tag='e+')
+        pl.step(1)
+        return len(pl.chronons.events), len(pl.chronons.alive)
 
+    slots = S.all_slots()
 
-def run_child(args: list[str], env: dict[str, str], module: str, what: str,
-              timeout: float | None = None) -> dict[str, str]:
-    """One child of a sweep (run_knocked's, test_found_meetings.run_module_with's): its marks, and one flushed line
-    `child <module> <what> <seconds> s` as it ends. A child still running after `timeout` seconds (CHILD_TIMEOUT) is
-    killed with everything it started, not waited on, and is one FAIL whose name says which child it was
-    ('<timeout:module:what:600s>'); check_knock_out_table and test_found_meetings.check_sweep refuse a table holding
-    one."""
-    limit = CHILD_TIMEOUT if timeout is None else timeout
-    t0 = time.monotonic()
-    proc = subprocess.Popen(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                            start_new_session=True)
-    try:
-        out, _ = proc.communicate(timeout=limit)
-    except subprocess.TimeoutExpired:
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        proc.communicate()
-        print(f"child {module} {what} TIMEOUT after {limit:g} s: killed, a FAIL", flush=True)
-        return {f"{TIMED_OUT}{module}:{what}:{limit:g}s>": 'FAIL'}
-    print(f"child {module} {what} {time.monotonic() - t0:.1f} s", flush=True)
-    return marks(out)
+    def _merge_pair(k: Any, l: Any) -> int:
+        pl = PL.Places(chronons_mod.Chronons(meeting='fuse'))
+        pl.add([S.proton(k)], tag='p')
+        pl.add([S.electron(l)], tag='e')
+        pl.step(1)
+        return len(pl.live)
 
+    # Find one (proton, electron) slot pair that merges at tick 1 when unpatched.
+    pair_slots = next((k, l) for k in slots for l in slots if len(k & l) == 1 and _merge_pair(k, l) == 1)
 
-TIMED_OUT = '<timeout:'
+    assert _annihilate_pair() == (1, 0)
+    assert _merge_pair(*pair_slots) == 1
+    base_proj = NUV.nucleus_projection(2, 2)
+    base_sc = NUV.nucleus_screen()
 
-
-def timed_out(rows: Any) -> list[str]:
-    """The rows of a sweep's table that name a child stopped at its timeout."""
-    if isinstance(rows, dict):
-        return [r for v in rows.values() for r in timed_out(v)]
-    return [r for r in rows if r.startswith(TIMED_OUT)]
-
-
-def marks(stdout: str) -> dict[str, str]:
-    """run_module's lines to {test: mark}; a FAIL whose traceback is TargetReached (an expected failure whose target is
-    now reached) is 'reached'."""
-    out: dict[str, str] = {}
-    last = ''
-    for line in stdout.splitlines():
-        parts = line.split()
-        if len(parts) >= 2 and parts[0] in ('ok', 'xfail', 'FAIL'):
-            out[parts[1]] = parts[0]
-            last = parts[1]
-        elif last and 'TargetReached' in line and out.get(last) == 'FAIL':
-            out[last] = 'reached'
-    if not out:
-        out['<module>'] = 'FAIL'
-    return out
-
-
-def knock_out_table(whats: tuple[str, ...] = ('raster', 'chronons', 'modem', 'all'),
-                    modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[str]]]:
-    """For each knock-out, module by module: the tests that turn red (ok or xfail before, FAIL after) and those whose
-    expected failure passes with the meeting removed ('reached'), as 'test: before -> after'. The modules are
-    test_knock_sweeps.KNOCK_MODULES unless given."""
-    if modules is None:
-        from physics.tests.machine.test_knock_sweeps import KNOCK_MODULES as modules
-    table: dict[str, dict[str, list[str]]] = {w: {} for w in whats}
-    for mod in modules:
-        base = run_knocked(mod)
-        for w in whats:
-            after = run_knocked(mod, w)
-            table[w][mod] = [f"{k}: {base.get(k)} -> {v}" for k, v in after.items() if v in ('FAIL', 'reached')
-                             and base.get(k) != v]
-    return table
-
-
-def check_knock_out_table(table: dict[str, dict[str, list[str]]]) -> None:
-    """What the table claims: knocking out all three meetings turns some test red (the meetings are load-bearing) and
-    each knock-out leaves some module wholly green. No child was stopped at its timeout."""
-    assert not timed_out(table), timed_out(table)
-    assert any(table['all'].values()), table['all']
-    for w, mods in table.items():
-        assert any(not r for r in mods.values()), w
+    with knocked_out('chronons'):
+        assert _annihilate_pair() == (0, 2)
+        assert NUV.nucleus_projection(2, 2) == base_proj
+    with knocked_out('modem'):
+        assert _merge_pair(*pair_slots) == 2
+        assert NUV.nucleus_projection(2, 2) == base_proj
+    with knocked_out('all'):
+        c = raster_counts('fuse')
+        assert c['met'] == 0 and c['hidden'] == 0 and c['lights at end'] == c['lights at start']
+        assert _annihilate_pair() == (0, 2)
+        assert _merge_pair(*pair_slots) == 2
+        assert NUV.nucleus_projection(2, 2) == base_proj
+        assert NUV.nucleus_screen() == base_sc
 
 
 def test_light_carries_a_bit_every_tick_so_its_own_clock_stands_still() -> None:

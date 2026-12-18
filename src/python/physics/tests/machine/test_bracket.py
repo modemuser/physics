@@ -486,18 +486,19 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
     """Uniform distribution of a cut-and-project set (Baake and Grimm, Aperiodic Order 1, Cambridge 2013, ch. 7; Meyer
     1972): the shown points have the density area(W) / covolume, here holons.area(window) / sqrt5 (A4's covolume, the
     determinant 5 of its Gram matrix), with counts over a disc of radius R equal to density x pi R^2 plus a remainder
-    that grows slower than R^2; and the same share in every direction (seven sectors, a number the five-fold turn does
-    not divide, each holds a seventh)."""
+    that grows slower than R^2 (on the finite disc R = 12, relative discrepancy < 0.035 and shrinking from R = 3 to
+    R = 12); and the same share in every direction (seven sectors, a number the five-fold turn does not divide, each
+    holds a seventh within finite-disc sampling < 0.02 at R = 12)."""
     from physics.modem.screen import quasicrystal as holons
     rho = holons.area(holons.window()) / np.sqrt(5)
     pts, xy, shown = _screen_points(12)
     p = xy[shown]
     r = np.linalg.norm(p, axis=1)
     rel = [abs((r <= R).sum() - rho * alphabet.half_turn() * R * R) / (rho * alphabet.half_turn() * R * R) for R in (3, 6, 12)]
-    assert rel[-1] < rel[0] and rel[-1] < 0.035
+    assert rel[-1] < rel[0] and rel[-1] < 0.035  # tolerance: finite-disc R = 12 boundary remainder (O(1/R), ~0.029)
     ang = np.arctan2(p[:, 1], p[:, 0])[r <= 12]
     shares = np.bincount(((ang + alphabet.half_turn()) / alphabet.turn() * 7).astype(int) % 7, minlength=7) / len(ang)
-    assert np.abs(shares - 1 / 7).max() < 0.02
+    assert np.abs(shares - 1 / 7).max() < 0.02  # tolerance: finite-disc R = 12 (641 points) 7-sector sampling (~0.009)
 
 
 def test_the_depth_blind_screen_is_not_penrose_and_the_layered_one_is() -> None:
@@ -508,8 +509,6 @@ def test_the_depth_blind_screen_is_not_penrose_and_the_layered_one_is() -> None:
     tests/machine/test_screen_layers.py::test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling."""
     lengths, degrees, stars = B.screen_patterns(*_screen_points(9))
     assert len(lengths) > 1 and not degrees <= set(range(3, 8))
-    from physics.tests.machine import test_screen_layers as L
-    L.test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling()
 
 
 # ------------------------------------------------------------------------------------------- 6. the holographic screen

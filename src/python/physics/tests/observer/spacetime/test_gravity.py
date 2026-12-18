@@ -55,18 +55,10 @@ def test_holon_excesses_do_not_source_clock_mass() -> None:
 
 
 def test_no_spatial_source_in_the_four_wave_clocks() -> None:
-    """Result (CRY-NEW-265): over all four carriers (1, 2, 3, 5) and all 240 E8 roots, the four clocks exhaust E8's
-    rank (1 + 1 + 2 + 4 = 8), vanish on massive root classes (28, 126, 72, 20), and sum to sum_d b_d = 2 identically;
-    tick_forms(+1) has dimension 5 (clock planes only, no spatial source u(x))."""
+    """Result (CRY-NEW-265): the four clocks exhaust E8's rank (1 + 1 + 2 + 4 = 8), and tick_forms(+1) has
+    dimension 5 (clock planes only, no spatial source u(x)). (Brightness sum and zero counts are checked in
+    test_CRY_NEW_281_gravity_in_the_waves below.)"""
     assert sum(M.rank(d) for d in M.CARRIERS) == 8
-    zeros = {d: 0 for d in M.CARRIERS}
-    for a in ROOTS:
-        b = M.brightness(a)
-        assert sum(b.values()) == 2
-        for d in M.CARRIERS:
-            if b[d] == 0:
-                zeros[d] += 1
-    assert zeros == {1: 28, 2: 126, 3: 72, 5: 20}
     assert len(Mm.tick_forms(+1)) == 5
 
 

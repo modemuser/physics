@@ -5,22 +5,22 @@
 Three kinds, as in test_nucleus:
   data        the measured tables load and say what NIST says, with the error bars carried.
   holds       what the package gets right today, with the bound as a floor (the net atom of run 1933, its attraction put in).
-  known gap   what the package does not reach today, written as a test that the gap is still there. When one fails,
-              something got better: move it up to 'holds' with the measured error bar as its bound.
+  target      the measured table reached: each a test that states the target, marked an expected failure
+              (physics.tests.targets) while the package does not reach it, the reason giving today's answer. When one
+              passes, TargetReached is raised and its mark goes.
 """
 from __future__ import annotations
 
 import math
+import sys
 
 from physics.data import nist as atom
 from physics.observer.atoms import on_the_net
 from physics.observer.atoms import targets as atom_targets
 from physics import config
-from physics.tests.targets import expected_failure
+from physics.tests.targets import expected_failure, run_module
 
-SLOW: list[str] = [
-    'test_config_cascade_moves_net_atom_and_score',
-]
+SLOW: list[str] = []
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -131,36 +131,44 @@ def test_one_score_solves_each_net_atom_once_and_reads_the_same_levels():
     assert on_the_net.net_atom_raw is real
 
 
-# ------------------------------------------------------------------------------------------------ known gaps
+# ------------------------------------------------------------------------------------------------ targets
 
-def test_gap_entropic_predictions_measure_lattice_core():
-    """A-01, A-02, A-04, A-05 remain known gaps: predictions come from put-in K(r) * (6/5) eps at a_B ~ 2.6 sites.
-
-    The 1e5..1e10 sigma pulls measure the discrete BCC lattice core, not hydrogen (SLOW).
-    """
+def _entropic_today() -> str:
     rows = {r[0]: r for r in atom_targets.score()}
-    for tid in ('A-01', 'A-02', 'A-04', 'A-05'):
-        _, _, _x, _s, p, pull = rows[tid]
-        assert p is not None and math.isfinite(p)
-        assert pull is not None and math.isfinite(pull)
-        assert abs(pull) > 1e5, (tid, p, pull)
-    p01, p02 = rows['A-01'][4], rows['A-02'][4]
-    assert p01 is not None and p02 is not None
-    assert p01 < 0.25 and p02 < p01
+    parts = [f"{tid} = {rows[tid][4]:.4g} ({rows[tid][5]:+.2g} sigma)" for tid in ("A-01", "A-02", "A-04", "A-05")]
+    return "entropic net atom at L = 64 (a_B ~ 2.6 sites): " + ", ".join(parts) + "; the discrete BCC lattice core"
 
 
-def test_gap_remaining_open_targets():
-    """Three targets still have no prediction function at all: A-03 (fine structure), A-06 (deuterium), A-07 (eV scale)."""
-    open_ = [t.id for t in atom_targets.TARGETS if t.predict is None]
-    assert open_ == ['A-03', 'A-06', 'A-07'], open_
+@expected_failure(_entropic_today)
+def test_target_entropic_net_atom_reaches_nist_targets() -> None:
+    """Target (NIST ASD, A-01, A-02, A-04, A-05): hydrogen's B_2/B_1, B_3/B_1, Lamb shift (2s 1/2 - 2p 1/2)/B_1, and
+    helium's B_1(He+)/B_1(H), from atom_targets.score() (entropic potential), within NIST's uncertainty."""
+    rows = {r[0]: r for r in atom_targets.score()}
+    for tid in ("A-01", "A-02", "A-04", "A-05"):
+        _i, _nm, x, s, p, pull = rows[tid]
+        assert p is not None and pull is not None and abs(pull) <= 1, (tid, p, x, s, pull)
 
 
-def test_gap_shell_closures_not_yet_from_the_screen():
-    try:
-        atom_targets.predicted_closures()
-    except NotImplementedError:
-        return
-    raise AssertionError('predicted_closures now answers: compare with MEASURED_CLOSURES and move this up')
+@expected_failure("A-03 (fine structure), A-06 (deuterium against hydrogen) and A-07 (hydrogen ionization energy in eV) "
+                  "have no predictor in atom_targets.TARGETS yet (predict is None)")
+def test_target_open_atom_targets_match_nist() -> None:
+    """Target (NIST ASD, A-03, A-06, A-07): hydrogen's fine structure (2p 3/2 - 2p 1/2)/B_1, deuterium against
+    hydrogen B_1(D)/B_1(H), and hydrogen's first ionization energy (eV) from atom_targets.TARGETS within NIST's error."""
+    for t in atom_targets.TARGETS:
+        if t.id not in ("A-03", "A-06", "A-07"):
+            continue
+        v = t.value()
+        assert t.predict is not None, (t.id, "no predictor yet")
+        p = t.predict()
+        assert abs(v.pull(p)) <= 1, (t.id, p, v.x, v.s, v.pull(p))
+
+
+@expected_failure("atom_targets.predicted_closures() raises NotImplementedError (A-08: the shells 2, 8, 8, 18, 18, 32 "
+                  "with closures 2, 10, 18, 36, 54, 86 are not yet derived from the screen)")
+def test_target_shell_closures_come_from_the_screen() -> None:
+    """Target (NIST ASD, A-08): the atomic numbers where the first ionization energy drops by more than half,
+    atom.closed_shells() = (2, 10, 18, 36, 54, 86), come from the screen (atom_targets.predicted_closures)."""
+    assert tuple(atom_targets.predicted_closures()) == tuple(atom.closed_shells())
 
 
 def test_net_atom_ground_pins_the_put_ins() -> None:
@@ -257,9 +265,9 @@ def test_lithiums_cloud_has_two_shells_and_without_the_swap_sign_one() -> None:
     assert cloud.ranked_radii_bohr(bos).mean(axis=0)[2] < 1.0
 
 
+def main() -> int:
+    return run_module(globals())
+
+
 if __name__ == '__main__':
-    import time
-    for name, fn in sorted((n, f) for n, f in globals().items() if n.startswith('test_')):
-        t0 = time.time()
-        fn()
-        print(f'ok  {name}  ({time.time() - t0:.1f} s)')
+    sys.exit(main())

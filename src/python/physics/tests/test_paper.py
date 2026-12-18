@@ -970,6 +970,93 @@ def test_the_author_block_is_two_lines_and_one_in_every_paper() -> None:
 
 
 
+# ---------------------------------------------------------------- the questions page: sorted by state, short by linking
+# The owner's plan for paper/questions.tex: each answer a few sentences with its verdict, number and marks, and a link
+# to the observation that carries the detail (\obs{H-nnn}: status/observations.html#H-nnn, one entry for every result of
+# registry/established.json). The page's sections follow the states there, and its opening counts its own sections.
+QUESTIONS_SECTIONS = ("The objections that stand", "The objections not yet decided",
+                      "The objections that dissolve, and the failures we already state", "Is this not already known?",
+                      "What is put in?")
+# the state an answer's first observation must have, by section (None: any state but not_evaded)
+QUESTIONS_STATE = {QUESTIONS_SECTIONS[0]: "not_evaded", QUESTIONS_SECTIONS[1]: "undecided", QUESTIONS_SECTIONS[2]: None}
+_NUMBER_WORDS = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                 "seventeen eighteen nineteen twenty").split()
+
+
+def _number_word(n: int) -> str:
+    return _NUMBER_WORDS[n] if n <= 20 else "twenty-" + _NUMBER_WORDS[n - 20]
+
+
+def questions_page() -> dict[str, list[tuple[str, str]]]:
+    """paper/questions.tex by section: {section title: [(question, answer text)]}, comments stripped."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    text = _uncommented((root / "paper" / "questions.tex").read_text(encoding="utf-8"))
+    out: dict[str, list[tuple[str, str]]] = {}
+    for part in re.split(r"\\section\*\{", text)[1:]:
+        title, body = part.split("}", 1)
+        out[title] = [(q, a) for q, a in re.findall(r"\\paragraph\{((?:[^{}]|\{[^{}]*\})*)\}(.*?)(?=\\paragraph\{|\\bibliographystyle|\Z)", body, re.S)]
+    return out
+
+
+def test_the_questions_page_links_observations_that_exist_and_sorts_by_their_state() -> None:
+    """Every observation the questions page links (\\obs{H-nnn}) is a result of registry/established.json, so it has
+    its entry on the Observations page; every answer of the first two sections links at least one; and the first one an
+    answer links has the state of its section: not_evaded under the objections that stand, undecided under those not
+    yet decided, and no not_evaded one under those that dissolve."""
+    import json
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    state = {r["id"]: r["state"] for r in json.loads((root / "registry" / "established.json").read_text(encoding="utf-8"))}
+    page = questions_page()
+    assert tuple(page) == QUESTIONS_SECTIONS, list(page)
+    bad = []
+    for title, answers in page.items():
+        for q, a in answers:
+            ids = re.findall(r"\\obs\{([^}]*)\}", a)
+            bad += [f"{q}: {i} is not in registry/established.json" for i in ids if i not in state]
+            if title not in QUESTIONS_STATE:
+                continue
+            want = QUESTIONS_STATE[title]
+            if want and not ids:
+                bad.append(f"{title}: {q}: links no observation")
+            elif ids and ids[0] in state and (state[ids[0]] != want if want else state[ids[0]] == "not_evaded"):
+                bad.append(f"{title}: {q}: {ids[0]} is {state[ids[0]]}")
+    assert not bad, "\n".join(bad)
+
+
+def test_the_questions_opening_counts_its_own_sections() -> None:
+    """The opening of the questions page says how many objections stand, are not decided and dissolve: each count, as
+    a word, is the number of answers in its section."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    text = _uncommented((root / "paper" / "questions.tex").read_text(encoding="utf-8"))
+    opening = " ".join(re.search(r"\\begin\{quote\}(.*?)\\end\{quote\}", text, re.S).group(1).split())
+    page = questions_page()
+    n = [len(page[s]) for s in QUESTIONS_SECTIONS[:3]]
+    for count, words in zip(n, (r"stand\b", r"(?:are )?not (?:yet )?decided", r"dissolve")):
+        assert re.search(rf"\b{_number_word(count)} {words}", opening), (
+            f"the opening does not say '{_number_word(count)} ...' for {count} answers ({words}): {opening[:400]}")
+
+
+def test_every_test_the_questions_page_cites_is_in_the_package() -> None:
+    """Every test the questions page cites (\\tst{module}{function}, drawn [T]) is a test function of the package."""
+    import pathlib
+    import re
+    root = pathlib.Path(__file__).resolve().parents[4]
+    text = _uncommented((root / "paper" / "questions.tex").read_text(encoding="utf-8"))
+    cited = [(m, f) for m, f in re.findall(r"\\tst\{([^{}]*)\}\{([^{}]*)\}", text) if "#" not in m]
+    missing = []
+    for mod, fn in cited:
+        f = root / "src" / "python" / "physics" / "tests" / f"{mod}.py"
+        if not f.is_file() or not re.search(rf"^def {re.escape(fn)}\(", f.read_text(encoding="utf-8"), re.M):
+            missing.append(f"{mod}: {fn}")
+    assert cited and not missing, f"tests cited and not found: {missing}" if cited else "the questions page cites no test"
+
+
 # ---------------------------------------------------------------- the cadence of the note and the letter
 # Procedure rule 10 (the owner, 10 Dec: "I like the pacing of the hook with short prose and simple mathematics in between";
 # 18 Dec: "they used to be far more beautiful ... it looks like symbol soup"): short paragraphs of plain prose under bold

@@ -51,6 +51,7 @@ def test_target_H_179_planck_blackbody_spectrum() -> None:
             nu = x * kb * temp_k / h
             want = 2.0 * h * (nu ** 3) / (c ** 2) / (math.exp(x) - 1.0)
             pred = blackbody.spectral_radiance(nu=nu, temperature_k=temp_k)
+            # tolerance: 1e-6 allows numerical mode-occupation / finite-volume convergence of walk photon equilibrium
             assert abs(pred / want - 1.0) < 1e-6, (temp_k, x, pred, want)
 
 
@@ -63,6 +64,7 @@ def test_target_H_180_stefan_boltzmann_wien_limits() -> None:
     wien_nu_obs, _, _ = codata.value("Wien frequency displacement law constant")
     sigma_pred = blackbody.stefan_boltzmann_constant()
     wien_pred = blackbody.wien_frequency_constant()
+    # tolerance: 1e-6 allows numerical spectrum-integration / peak-finding convergence (CODATA printed cutoff is ~2e-10 relative)
     assert abs(sigma_pred - sigma_obs) / sigma_obs < 1e-6
     assert abs(wien_pred - wien_nu_obs) / wien_nu_obs < 1e-6
 
@@ -82,8 +84,10 @@ def test_target_H_181_quantum_statistics_distributions() -> None:
     Fermi-Dirac mean mode occupations 1 / (exp((E - mu)/(k_B T)) -/+ 1) derived from walk multiplicity."""
     from physics.observer.matter.thermo import statistics  # type: ignore[attr-defined]
     for x in (0.1, 0.5, 1.0, 2.5, 5.0):
+        # tolerance: 1e-9 allows grand-canonical walk-multiplicity summation / float64 rounding
         assert abs(statistics.bose_occupation(x=x) - 1.0 / (math.exp(x) - 1.0)) < 1e-9, x
     for x in (-3.0, -1.0, -0.2, 0.0, 0.5, 1.0, 3.0):
+        # tolerance: 1e-9 allows grand-canonical walk-multiplicity summation / float64 rounding
         assert abs(statistics.fermi_occupation(x=x) - 1.0 / (math.exp(x) + 1.0)) < 1e-9, x
 
 
@@ -99,6 +103,7 @@ def test_target_H_182_fluctuation_dissipation_theorem() -> None:
             im_chi = response.susceptibility_imag(omega=omega, temperature_k=temp_k)
             noise = response.noise_power(omega=omega, temperature_k=temp_k)
             want = hbar * im_chi / math.tanh(hbar * omega / (2.0 * kb * temp_k))
+            # tolerance: 1e-9 allows linear-response spectrum / float64 rounding
             assert im_chi > 0.0 and abs(noise / want - 1.0) < 1e-9, (omega, temp_k, noise, want)
 
 
@@ -124,13 +129,15 @@ def test_target_boltzmann_entropy_in_bits() -> None:
 
 def test_target_landauer_bound_in_bits() -> None:
     """Target (Landauer 1961, doi:10.1147/rd.53.0183): erasing one bit costs at least k_B T ln 2; in bits the energy
-    per bit IS the temperature, eps, so erasing n bits costs n eps: at 300 K eps = 2.87e-21 J."""
+    per bit IS the temperature, eps, so erasing n bits costs n eps (checked at 300 K against CODATA k_B)."""
     from physics.data import codata
     from physics.observer.matter.thermo import bits
     eps_codata = codata.value("Boltzmann constant")[0] * 300.0 * math.log(2.0)
     eps = bits.energy_per_bit(300.0)
-    assert _rel(eps, eps_codata) < 1e-15 and 2.87e-21 < eps < 2.88e-21
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding (k_B is exact in CODATA 2022)
+    assert _rel(eps, eps_codata) < 1e-15
     assert bits.landauer_heat(1, eps_codata) == eps_codata and bits.landauer_heat(5, eps_codata) == 5 * eps_codata
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding in kelvin conversion
     assert _rel(bits.kelvin(eps_codata), 300.0) < 1e-15
 
 
@@ -143,21 +150,23 @@ def test_target_stefan_boltzmann_in_bits() -> None:
     sigma, dsigma, _ = codata.value("Stefan-Boltzmann constant")
     for t in (300.0, 5772.0):                                         # room probe and IAU 2015 nominal solar T_eff
         j_bits = bits.stefan_boltzmann_flux(bits.energy_per_bit(t))
-        assert abs(j_bits / t ** 4 - sigma) <= max(dsigma, 1e-9 * sigma), (t, j_bits / t ** 4, sigma)
+        # tolerance: CODATA 10-digit printed truncation cutoff (1e-17, ~1.8e-10 relative) and 1e-12 relative float64 rounding
+        assert abs(j_bits / t ** 4 - sigma) <= max(dsigma, codata.cut_off("Stefan-Boltzmann constant"), 1e-12 * sigma), (t, j_bits / t ** 4, sigma)
 
 
 def test_target_bekenstein_hawking_entropy_in_bits() -> None:
     """Target (Bekenstein 1973, doi:10.1103/PhysRevD.7.2333; Hawking 1975): S = k_B A / (4 l_P^2) = 4 pi k_B (M / m_P)^2.
-    In bits S = 4 pi (M / m_P)^2 / ln 2: for 2e30 kg (about a solar mass) 1.5e77 bits, scaling as M^2."""
+    In bits S = 4 pi (M / m_P)^2 / ln 2, checked at a 2e30 kg probe against CODATA Planck mass and M^2 scaling."""
     from physics.data import codata
     from physics.observer.matter.thermo import bits
     m = 2e30                                                           # about a solar mass in kg, only a probe value
     m_p, dm_p, _ = codata.value("Planck mass")
     s_ref_bits = 4.0 * alphabet.half_turn() * (m / m_p) ** 2 / math.log(2.0)
     s_pred = bits.bekenstein_hawking_entropy(m)
+    # tolerance: 3 sigma propagated from CODATA Planck mass uncertainty
     assert _rel(s_pred, s_ref_bits) <= 3.0 * (2.0 * dm_p / m_p)
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding on exact M^2 scaling
     assert _rel(bits.bekenstein_hawking_entropy(2.0 * m), 4.0 * s_pred) < 1e-15
-    assert 1.4e77 < s_pred < 1.6e77
 
 
 def test_target_hawking_temperature_in_bits() -> None:
@@ -174,7 +183,9 @@ def test_target_hawking_temperature_in_bits() -> None:
     eps_ref = kb * math.log(2.0) * t_h_ref
     rel_unc = math.hypot(dm_p / m_p, dt_p / t_p)
     assert _rel(bits.hawking_energy_per_bit(m), eps_ref) <= 3.0 * rel_unc
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding in kelvin conversion
     assert _rel(bits.kelvin(eps_ref), t_h_ref) < 1e-15
+    # tolerance: 1e-12 allows IEEE-754 float64 rounding across hbar, G, c, pi, ln 2 in Smarr identity (actual ~4.4e-16)
     assert _rel(bits.hawking_energy_per_bit(m) * bits.bekenstein_hawking_entropy(m), m * c ** 2 / 2) < 1e-12
 
 

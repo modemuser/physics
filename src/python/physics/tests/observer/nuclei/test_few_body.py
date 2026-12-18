@@ -131,10 +131,13 @@ def test_the_scale_without_the_deuterons_pin() -> None:
 
 def test_electrons_cannot_merge() -> None:
     """run 2360: deuterium (a place and an electron) on 13 places, kernels free: B by kappa 3.0759, 2.8495, 2.6283;
-    with mu = 1/2 on the neutrino part and the rest and the electron 1836 times lighter: 1.0984, 0.7454"""
+    with mu = 1/2 on the neutrino part and the rest and the measured proton-electron mass ratio (CODATA): 1.0984, 0.7454"""
+    from physics.data import codata
     s = F.region(2)
+    r_mp_me = codata.value("proton-electron mass ratio")[0]
+    mu_run2360 = (0, 0.5, 0.5)   # floated 8 Dec parameter probed in run 2360 (few_body.binding takes mu explicitly)
     assert [round(F.binding(s, "he", k, 1, (0, 0, 0)), 4) for k in (0, 1, 4)] == [3.0759, 2.8495, 2.6283]
-    assert [round(F.binding(s, "he", k, 1836, (0, 0.5, 0.5)), 4) for k in (0, 1)] == [1.0984, 0.7454]
+    assert [round(F.binding(s, "he", k, r_mp_me, mu_run2360), 4) for k in (0, 1)] == [1.0984, 0.7454]
 
 
 def main() -> int:

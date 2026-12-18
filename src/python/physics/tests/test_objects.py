@@ -9,9 +9,9 @@ from physics.observer import dictionary
 
 def test_a_root_adds_as_a_vector_and_reads_itself() -> None:
     """-r is the opposite root, a + b the sum, a @ b the inner product (2 on itself); its name is the
-    observer's (dictionary.name), read off the one label set"""
+    observer's (dictionary.name), read off the one label set, checked across all 240 roots"""
     from physics.math import kind as particles
-    for r in e8.ROOTS[:40]:
+    for r in e8.ROOTS:
         assert isinstance(r, Root) and r @ r == 2 and -(-r) == r and r + (-r) == Root((0,) * 8)
         assert dictionary.name(r) == dictionary.name(particles.particle(r)) and r.charge == particles.particle(r).charge
         assert e8.neg(r) == -r and e8.INDEX[-r] == e8.INDEX[tuple(-x for x in r)]
@@ -28,26 +28,29 @@ def test_a_root_adds_as_a_vector_and_reads_itself() -> None:
 
 
 def test_the_seesaws_are_roots_with_their_opposites() -> None:
-    """electron = -proton, neutrino = -neutron, place = proton + neutron (observer.nuclei.seesaws), as Root arithmetic"""
+    """electron = -proton, neutrino = -neutron, place = proton + neutron (observer.nuclei.seesaws), as Root arithmetic
+    across all deuteron slot pairs"""
     from physics.observer.nuclei import seesaws as S
-    for k, l in S.deuterons()[:10]:
+    for k, l in S.deuterons():
         assert S.electron(k) == -S.proton(k) and S.neutrino(k) == -S.neutron(k)
         assert S.place(k, l) == S.proton(k) + S.neutron(l) == S.neutron(k) + S.proton(l)
         assert S.neutron(k) == S.proton(k) + S.w()
 
 
 def test_a_nucleus_is_one_object_for_every_view() -> None:
-    from physics.observer.nuclei import Nucleus, chart, spin_isospin
+    from physics.observer.nuclei import Nucleus, chart, few_body, spin_isospin
     from physics.data import iaea
+    from physics.tests.observer.nuclei.test_few_body import X_D_FROM_BINDING
     he4 = Nucleus.named("helium-4")
     assert (he4.Z, he4.N, he4.A, he4.name) == (2, 2, 4, "helium-4")
     assert he4.measured() == iaea.ground_states()[(2, 2)] and he4.chart() == chart.binding(2, 2)
     assert he4.pull_per_pair() == spin_isospin.pull_per_pair(4, 2)
     assert Nucleus(1, 1).spin_isospin()["spin"] == 1.0                  # the deuteron's spin one
     assert Nucleus(26, 30).measured() is not None and Nucleus(1, 1).measured() is None   # the table starts at Z, N = 2
-    assert abs(Nucleus(1, 1).few_body(0.88) - 0.0574) < 1e-4            # the deuteron walking, in units of kappa (few_body)
+    deuteron_walk = Nucleus(1, 1).few_body(x_d=X_D_FROM_BINDING)
+    assert deuteron_walk > 0.0 and deuteron_walk == few_body.light_nuclei(x_d=X_D_FROM_BINDING)["deuteron"]
     try:
-        Nucleus(3, 3).few_body(0.88)
+        Nucleus(3, 3).few_body(x_d=X_D_FROM_BINDING)
         raise RuntimeError("few_body walked lithium-6")
     except ValueError:
         pass
@@ -71,18 +74,20 @@ def test_a_molecule_is_one_object_for_every_view() -> None:
 
 def test_a_molecules_views_are_its_modules() -> None:
     """Target: Heitler and London's bond, the H2 singlet below the triplet and H2+'s gerade below its ungerade, through
-    the object's views (Molecule.h2, Molecule.hartree_fock), which are the modules' own results on a small net; and an
-    odd number of electrons has no closed shell."""
+    the object's views (Molecule.h2, Molecule.hartree_fock), which are the modules' own results on a small 16-site net
+    (scaled down from config net_box_L for speed); and an odd number of electrons has no closed shell."""
+    from physics import config
     from physics.observer.molecules import Molecule, hydrogen, water
+    small_L = min(16, int(config.get("net_box_L")))
     m = Molecule.hydrogen((2, 2, 0))
-    h = m.h2(L=16)
-    direct = hydrogen.h2((2, 2, 0), 16, None)
+    h = m.h2(L=small_L)
+    direct = hydrogen.h2((2, 2, 0), small_L, None)
     assert h.keys() == direct.keys() and all(abs(h[k] - direct[k]) < 1e-9 for k in h), (h, direct)
     assert h["singlet"] < h["triplet"] and h["h2plus_g"] < h["h2plus_u"]
-    hf = m.hartree_fock(L=16)
-    assert abs(hf["energy"] - water.hartree_fock(m.nuclei, n_orb=1, L=16)["energy"]) < 1e-9
+    hf = m.hartree_fock(L=small_L)
+    assert abs(hf["energy"] - water.hartree_fock(m.nuclei, n_orb=1, L=small_L)["energy"]) < 1e-9
     try:
-        Molecule(((1, (0, 0, 0)),)).hartree_fock(L=16)
+        Molecule(((1, (0, 0, 0)),)).hartree_fock(L=small_L)
     except ValueError:
         pass
     else:

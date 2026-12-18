@@ -29,6 +29,7 @@ def test_holon_excesses_do_not_source_clock_mass() -> None:
     """Result (CRY-NEW-265): over all 240 E8 roots, (Q - E_0)/30 is negative on 120 roots, zero on 52, and positive on
     68 (sum -12); (E_e - E_o)/E vanishes on 128 rest roots and flips sign every tick w. Root energies
     {6, 12, 14, 15, 19, 20, 30} do not enter gravity.clock(M, rho), where M is a free parameter."""
+    import inspect
     signs = Counter()
     tot_diff = 0
     rest = 0
@@ -48,6 +49,9 @@ def test_holon_excesses_do_not_source_clock_mass() -> None:
     assert Fraction(tot_diff, 30) == -12
     assert rest == 128
     assert energies == {6, 12, 14, 15, 19, 20, 30}
+    assert list(inspect.signature(gravity.clock).parameters) == ["M", "rho"]
+    for e in sorted(energies):
+        assert gravity.clock(Fraction(e), Fraction(30)) == Fraction(60 - e, 60 + e)
 
 
 def test_no_spatial_source_in_the_four_wave_clocks() -> None:

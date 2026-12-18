@@ -26,6 +26,9 @@ SLOW: list[str] = []
 # ------------------------------------------------------------------------------------------------ data
 
 def test_hydrogen_ionization_energy_with_its_error_bar():
+    """NIST ASD ver. 5.12 (Kramida, Ralchenko, Reader and NIST ASD Team 2024, DOI 10.18434/T4W30F;
+    registry/data/nist_ionization_energies.csv): hydrogen's first ionization energy 13.598434599702(12) eV.
+    tolerance: 1e-12 eV on value and 1e-13 eV on uncertainty verify exact table loading one digit past NIST's printed precision."""
     v = atom.ionization_energies(0)[1][1]
     assert abs(v.x - 13.598434599702) < 1e-12 and abs(v.s - 1.2e-11) < 1e-13
 
@@ -76,7 +79,8 @@ def test_net_atom_2p_within_four_percent_of_a_quarter():
 
 
 def test_net_atom_core_deepens_the_ground_by_half():
-    """The net's finite core deepens the 1s: 1.5013 E1c at a_B = 4 (run 1933). A floor: if this moves, the port is wrong."""
+    """The net's finite core deepens the 1s: 1.5013 E1c at a_B = 4 (run 1933). A floor: if this moves, the port is wrong.
+    tolerance: 2e-3 covers 4-decimal rounding of the run-1933 L = 64 regression pin."""
     assert abs(_net()[0][0] - 1.5013) < 2e-3, _net()[0]
 
 
@@ -237,7 +241,8 @@ def test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_it
                   "B_3/B_1 = -0.29 and B_1(He+)/B_1(H) = 8.7; in the box of 64, 0.177, 0.040 and 8.72: the lattice core")
 def test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential():
     """Target: NIST's (and Bohr's) hydrogen ratios B_2/B_1 = 1/4, B_3/B_1 = 1/9 and helium's B_1(He+)/B_1(H) = 4, reached
-    by the net atom with the electric potential (targets.score) within a per cent."""
+    by the net atom with the electric potential (targets.score) within a per cent.
+    tolerance: 0.01 (1 per cent) covers Bohr's ideal ratios before recoil/Lamb shifts and L = 32 box discretization (NIST error bars ~1e-6 are checked in test_target_entropic_net_atom_reaches_nist_targets)."""
     with config.override(net_box_L=32):  # L=32 for ~2s baseline speed (default L=64 takes ~20s cold; both fail due to the lattice core)
         rows = {r[0]: r for r in atom_targets.score(potential="electric")}
     for tid in ("A-01", "A-02", "A-05"):

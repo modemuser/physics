@@ -255,6 +255,12 @@ def test_page_average_entropy_exact_on_small_counts() -> None:
         avg = mpmath.quad(lambda x: dens(x) * h(x), [0, 0.5, 1]) / mpmath.quad(dens, [0, 0.5, 1])
         assert abs(float(avg) - float(ev.page_entropy(2, n))) < 1e-12, (n, avg)
     mpmath.mp.dps = 15
+    n_page = 10
+    S_page = ev.page_curve(n_page)
+    for k in range(n_page + 1):
+        m, n2 = 2 ** min(k, n_page - k), 2 ** max(k, n_page - k)
+        want = sum(1 / j for j in range(n2 + 1, m * n2 + 1)) - (m - 1) / (2 * n2)
+        assert abs(float(S_page[k]) - want) < 1e-12, (k, S_page[k], want)
 
 
 def test_page_average_entropy_of_random_pure_states() -> None:

@@ -48,7 +48,8 @@ def _expected_shown_in_disc(radius: float) -> np.ndarray:
 
 
 def test_screen_data_holds_exact_shown_holons_in_disc() -> None:
-    """(a) screen_data.json holds exact shown A4 holons inside disc R from physics.modem.screen.quasicrystal and modem.screen."""
+    """(a) screen_data.json holds exact shown A4 holons inside disc R from physics.modem.screen.quasicrystal and modem.screen.
+    tolerance: make_screen.py serializes coordinates rounded to 10 decimals; sorted 8-decimal tuples match within atol=1e-7 and edge lengths within 1e-6."""
     assert DATA_PATH.is_file(), f"missing {DATA_PATH}"
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     radius = float(data["radius"])
@@ -95,7 +96,8 @@ def test_screen_count_matches_run2727_density() -> None:
     expected = rho * alphabet.half_turn() * (radius ** 2)
     n = len(data["points"])
     rel = abs(n - expected) / expected
-    assert rel < 0.05, f"count={n}, density*area={expected:.2f}, rel={rel:.4f}"
+    # tolerance: finite-disc boundary remainder O(1/R) (< 0.035 at R=12 in machine/test_bracket.py; actual ~0.0022 at R=9)
+    assert rel < 0.035, f"count={n}, density*area={expected:.2f}, rel={rel:.4f}"
 
 
 def test_screen_inset_decagon_and_30_corners_drawn() -> None:

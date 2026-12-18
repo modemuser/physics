@@ -1,14 +1,15 @@
-"""The X's spin with both turns, and its parts (modem.translation.x_spin, run 2578). Experiments: each test asserts what holds or,
-named 'miss', exactly how it misses today."""
+"""The X's spin with both turns, and its parts (modem.translation.x_spin, run 2578). Each passing test holds a
+computed fact (including complete exclusions); a published target not reached is an expected failure
+(physics/tests/targets.py)."""
 from __future__ import annotations
 
-import sys
 from collections import Counter
 from fractions import Fraction
 
 from physics.math.e8 import ROOTS, Root
 from physics.modem.translation import x_spin as XS
 from physics.observer import dictionary
+from physics.tests.targets import expected_failure, run_module
 
 HALF = Fraction(1, 2)
 FORCES = ("gluon", "W", "ring")
@@ -47,11 +48,11 @@ def test_every_root_reads_one_half_one_half_by_its_density() -> None:
         assert XS.j_pair(b) == (HALF, HALF)
 
 
-def test_miss_with_its_drift_the_plane_test_splits_the_doublets_not_the_x_from_the_families() -> None:
-    """Miss (P3 on the families; the X as guessed). With the drift left in (the loop from x_0 = 0),
-    |S^L|^2 = |S^R|^2 (the year's area turns one plane) on the 28 roots of the tick's clocks and on 36 family roots,
-    all weak singlets (d, d^c 10 each, u, u^c 6, e, e^c 2), never on a Q, an L or an X: the guess 'never on a family
-    root' fails on the singlets; the X sides with the doublets."""
+def test_with_drift_the_plane_test_holds_on_clocks_and_36_singlets_only() -> None:
+    """Result (CRY-NEW-392, run 2578): enumerated over all 240 roots of E8 (XS.plane_table). With the drift left in
+    (the loop from x_0 = 0), |S^L|^2 = |S^R|^2 (the year's area turns one plane) holds on the 28 roots of the tick's
+    clocks and on 36 family roots, all weak singlets (d, d^c 10 each, u, u^c 6, e, e^c 2), and never on a Q, an L or
+    an X: the with-drift plane test does not separate the X from the families."""
     table = XS.plane_table()
     for name in FORCES:
         assert set(table[name]) == {True}, name
@@ -88,10 +89,11 @@ def test_the_x_decompositions_are_quark_with_lepton_or_two_quarks() -> None:
     assert set(names) == {("Q", "e"), ("L", "d"), ("Q", "u"), ("e^c", "Qbar"), ("d^c", "Lbar"), ("u^c", "Qbar")}
 
 
-def test_miss_the_x_spin_is_not_the_sum_of_its_parts() -> None:
-    """Miss (P4): the spin is quadratic; S(a + b) = S(a) + S(b) + C(a, b) with C != 0 on every decomposition of the
-    X into two family roots, so the X's year spin is neither the sum nor the difference of its parts' year spins: a
-    root sum adds amplitudes (a superposition), not two spins (a product)."""
+def test_every_x_decomposition_has_a_nonzero_spin_cross_term() -> None:
+    """Result (CRY-NEW-392, run 2578): enumerated over every unordered pair (a, b) of the 200 family roots with a + b an
+    X root (XS.part_pairs('X')). The spin is quadratic, so S(a + b) = S(a) + S(b) + C(a, b) has C != 0 on every
+    decomposition, and the X's year spin is neither the sum nor the difference of its parts' year spins: a root sum
+    adds amplitudes (a superposition), not two spins (a product)."""
     for a, b in XS.part_pairs("X"):
         assert XS.cross_term(a, b) != ((0, 0, 0), (0, 0, 0))
 
@@ -136,23 +138,19 @@ def test_the_rest_spin_per_hand_by_kind() -> None:
             assert {v[0] for v in table[nm]} == values, (nm, table[nm])
 
 
-def test_miss_the_x_turns_like_a_vector_but_at_a_twelfth_of_the_w() -> None:
-    """Miss (exact). Only the W and the gluons carry +-1/2 in each hand (+-1 together) in the rest frame; the X carries
-    1/24 in each hand, a twelfth of the W's, and the ring's gauge roots 2/5 and 1/10: the year's loop gives the X the
-    vector's shape (one plane, both hands aligned) but not the gauge bosons' unit."""
-    table = XS.rest_sigma_by_kind()
-    full = {nm for nm, c in table.items() if {abs(v[0]) for v in c} == {HALF}}
-    assert full == {"W", "gluon"}
-    assert {12 * v[0] for v in table["X"]} == {-v[0] for v in table["W"]} == {HALF}
+@expected_failure("in the drift's rest frame only W (-1/2) and gluon (+1/2) carry |sigma~| = 1/2 per hand (+-1 "
+                  "together); X carries 1/24 per hand (a twelfth of W) and the ring roots -2/5 and -1/10 "
+                  "(CRY-NEW-392, run 2578)")
+def test_every_gauge_boson_carries_the_spin_one_unit_in_the_rest_frame() -> None:
+    """Target (Standard Model and SU(5) gauge bosons, spin 1): in the drift's rest frame every gauge root
+    (W, gluon, X) carries |sigma~| = 1/2 in each hand (spin 1 together)."""
+    full = {nm for nm, c in XS.rest_sigma_by_kind().items() if {abs(v[0]) for v in c} == {HALF}}
+    assert {"W", "gluon", "X"} <= full, full
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k)
-    return 0
+    return run_module(globals())
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

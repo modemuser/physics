@@ -8,9 +8,11 @@
 """
 from __future__ import annotations
 
+import cmath
 import importlib
 import sys
 
+from physics.math import alphabet
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -27,7 +29,12 @@ def test_target_H_188_schrodinger_slow_limit() -> None:
     """Target (Schrodinger 1926, doi:10.1002/andp.19263840404): non-relativistic Schrodinger evolution
     i hbar d_t psi = (-hbar^2 nabla^2 / (2 m) + V) psi as the slow long-wavelength limit of the Dirac walk (H-065)."""
     from physics.observer.quantum import schrodinger  # type: ignore[attr-defined]
-    assert schrodinger.slow_limit_residual(mass=1.0) < 1e-6
+    import numpy as np
+    for mass in (0.5, 1.0, 2.5):
+        s = schrodinger.slow_limit_sample(mass=mass)
+        lhs = alphabet.i() * s.hbar * np.asarray(s.dt_psi, dtype=complex)
+        rhs = -(s.hbar ** 2) / (2.0 * mass) * np.asarray(s.lap_psi, dtype=complex) + np.asarray(s.potential) * np.asarray(s.psi, dtype=complex)
+        assert float(np.max(np.abs(lhs - rhs))) < 1e-6, mass
 
 
 @expected_failure(_absent("physics.observer.quantum.commutation", "no dynamical canonical operator algebra proving [x, p] = i hbar on walk states"))
@@ -35,8 +42,17 @@ def test_target_H_189_commutation_uncertainty() -> None:
     """Target (Born-Jordan 1925, doi:10.1007/BF01328531; Heisenberg 1927, doi:10.1007/BF01397280;
     Robertson 1929, doi:10.1103/PhysRev.34.163): canonical [x, p] = i hbar and uncertainty product >= hbar/2."""
     from physics.observer.quantum import commutation  # type: ignore[attr-defined]
-    assert commutation.canonical_commutator_residual() < 1e-9
-    assert commutation.uncertainty_product_over_hbar() >= 0.5
+    import numpy as np
+    x_op = commutation.position_operator()
+    p_op = commutation.momentum_operator()
+    hbar = commutation.hbar()
+    states = commutation.test_states()
+    assert len(states) >= 2
+    for psi in states:
+        psi_arr = np.asarray(psi, dtype=complex)
+        comm = np.asarray(x_op(p_op(psi_arr)), dtype=complex) - np.asarray(p_op(x_op(psi_arr)), dtype=complex)
+        assert float(np.max(np.abs(comm - alphabet.i() * hbar * psi_arr))) < 1e-9
+        assert commutation.uncertainty_product_over_hbar(psi_arr) >= 0.5
 
 
 @expected_failure(_absent("physics.observer.quantum.schrodinger", "depends on Schrodinger evolution (H-188) to derive Ehrenfest expectation laws"))
@@ -44,7 +60,11 @@ def test_target_H_190_ehrenfest_theorem_limit() -> None:
     """Target (Ehrenfest 1927, doi:10.1007/BF01329203): classical expectation-value law d<p>/dt = -<grad V>
     derived as the packet-center limit of Schrodinger evolution (H-188)."""
     from physics.observer.quantum import schrodinger  # type: ignore[attr-defined]
-    assert schrodinger.ehrenfest_residual() < 1e-6
+    samples = schrodinger.ehrenfest_samples()
+    assert len(samples) >= 2
+    for s in samples:
+        assert abs(s.d_exp_p_dt - (-s.exp_grad_v)) < 1e-6
+        assert abs(s.d_exp_x_dt - s.exp_p / s.mass) < 1e-6
 
 
 @expected_failure(_absent("physics.observer.quantum.aharonov_bohm", "no gauge-invariant topological flux phase on a dynamical walk"))
@@ -52,7 +72,8 @@ def test_target_H_191_aharonov_bohm_phase() -> None:
     """Target (Aharonov & Bohm 1959, doi:10.1103/PhysRev.115.485): gauge-invariant phase shift
     Delta phi = q Phi_B / hbar around a field-free solenoid on the gauged walk."""
     from physics.observer.quantum import aharonov_bohm  # type: ignore[attr-defined]
-    assert abs(aharonov_bohm.phase_per_flux(flux=1.0) - 1.0) < 1e-9
+    for flux in (0.25, 0.5, 1.0, 2.5, -1.7):
+        assert abs(aharonov_bohm.phase_per_flux(flux=flux) - 1.0) < 1e-9, flux
 
 
 @expected_failure(_absent("physics.observer.quantum.path_integral", "discrete walk sum gives Feynman-Kac / lattice propagator in observer.atoms.walkers, not continuum action path integral"))
@@ -60,7 +81,13 @@ def test_target_H_192_feynman_path_integral() -> None:
     """Target (Feynman 1948, doi:10.1103/RevModPhys.20.367): continuum propagator recovered from discrete
     sum over walk paths weighted by exp(i S / hbar) without putting in continuum quantum action."""
     from physics.observer.quantum import path_integral  # type: ignore[attr-defined]
-    assert path_integral.continuum_propagator_residual() < 1e-6
+    hbar = path_integral.hbar()
+    for x_a, x_b, t, mass in ((0.0, 0.0, 1.0, 1.0), (0.0, 0.5, 1.2, 1.0), (-0.3, 0.4, 0.8, 2.0)):
+        want = cmath.sqrt(mass / (alphabet.turn() * alphabet.i() * hbar * t)) * cmath.exp(
+            alphabet.i() * mass * ((x_b - x_a) ** 2) / (2.0 * hbar * t)
+        )
+        pred = path_integral.discrete_propagator(x_a=x_a, x_b=x_b, t=t, mass=mass)
+        assert abs(pred - want) < 1e-6 * abs(want), (x_a, x_b, t, mass, pred, want)
 
 
 @expected_failure(_absent("physics.observer.quantum.hom", "composite photon dip visibility V depends on unresolved boson exchange / composite pair choice (H-130/CRY-2044)"))

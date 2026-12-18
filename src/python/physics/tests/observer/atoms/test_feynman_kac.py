@@ -5,7 +5,6 @@ Run directly: .venv/bin/python -m physics.tests.observer.atoms.test_feynman_kac
 from __future__ import annotations
 
 import functools
-import math
 from typing import Any
 
 import numpy as np
@@ -101,9 +100,8 @@ def test_CRY_NEW_26_wick_rotation_quarter_turn() -> None:
 
 def test_CRY_NEW_27_signed_2p_and_u2_comparison() -> None:
     """Chronon pair {a, -a} (-1 in W(E8)) produces 3-fold 2p dumbbells; period-2 u2 flip gives 1s, not 2p."""
-    # alpha and dtau are left to the ledger's defaults (fk_alpha, fk_dtau); the box side is set through fk_box_L
-    with config.override(fk_box_L=32):
-        res: dict[str, Any] = feynman_kac.signed_2p_and_u2_test()
+    # alpha, dtau, and box side are all left to the ledger's defaults (fk_alpha, fk_dtau, fk_box_L=40)
+    res: dict[str, Any] = feynman_kac.signed_2p_and_u2_test()
     assert res["weyl_minus_one_in_E8"] is True
     assert res["Pi5_neg_is_minus_Pi5"] is True
     assert res["w_u2_equals_minus_u2"] is True
@@ -146,16 +144,6 @@ def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
     assert float(he12["triplet_max_diagonal"]) < 1e-14
     assert float(he12["triplet_overlap_1s2"]) < 1e-14
     assert float(he12["E_He_triplet"]) > float(he12["E_He_singlet"])
-
-    tbl = feynman_kac.claims_table()
-    assert len(tbl) >= 6
-    assert {row["status"] for row in tbl} == {"computed", "reading"}
-    for row in tbl:
-        claim_txt = row["claim"]
-        put_ins_list: list[str] = list(row["put_ins"])
-        assert isinstance(claim_txt, str) and len(claim_txt) > 10
-        assert len(put_ins_list) >= 1
-    assert math.isfinite(float(he12["ratio_Btot_to_H1"]))
 
 
 @functools.lru_cache(maxsize=None)

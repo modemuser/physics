@@ -156,8 +156,8 @@ def test_whole_patterns_ranked() -> None:
     res = G.pattern_results()
     assert len(res) == G.pattern_count()
     held = [r for r in res if r["max_pull"] < 2]
-    assert len(held) == 4 and not [r for r in res if r["max_pull"] < 1]
-    # every held triple is a charged leptons' correction (R^dagger on the left) by the smallest turn, 1/DAY
+    assert len(held) == 4
+    # every held triple is a charged leptons' correction (R^dagger on the left) by the smallest turn, 1/w
     for r in held:
         assert r["side"] == "left" and r["theta"] == Fraction(1, DAY), r
         assert math.isclose(r["angles"]["s13"], math.sin(alphabet.turn() / DAY) ** 2 / 2, rel_tol=1e-12)
@@ -168,6 +168,21 @@ def test_whole_patterns_ranked() -> None:
     assert G.pattern_count() > 2000
     ch1, ch2 = G.pattern_chance(1, samples=20000), G.pattern_chance(2, samples=20000)
     assert 0 < ch1 < ch2 < 0.02, (ch1, ch2)
+
+
+def _whole_pattern_one_sigma_today() -> str:
+    best = G.pattern_results()[0]
+    return (f"0 of {G.pattern_count()} distinct whole-matrix triples hit all three PDG angles within 1 sigma "
+            f"(4 hit within 2 sigma); best is {best['left']} ({best['side']} {best['plane']}, theta={best['theta']}, "
+            f"psi={best['psi']}, swap={best['swap']}) at max pull {best['max_pull']:.2f} sigma "
+            f"(s23 pull {best['pulls']['s23']:+.2f})")
+
+
+@expected_failure(_whole_pattern_one_sigma_today)
+def test_target_a_whole_pattern_hits_within_one_sigma() -> None:
+    """Target (PDG, data.pdg.pmns, normal ordering): some pattern of the whole-matrix guess family hits all three
+    mixing angles within 1 sigma."""
+    assert any(r["max_pull"] < 1 for r in G.pattern_results())
 
 
 def test_the_prediction() -> None:

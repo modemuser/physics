@@ -392,13 +392,14 @@ def test_target_a_particle_and_its_antiparticle_run_alike() -> None:
 def test_target_parity_is_broken_maximally() -> None:
     """The target (Wu 1957, Goldhaber 1958; the PDG's xi P_mu, pdg.value('S004XI'); V - A gives 1): the weak force
     acts on one hand only. In the labels the left-handed L and Q carry weak isospin on every root, the right-handed
-    e, u and d on none, so xi = 1, within the PDG's errors."""
+    e, u and d on none, so xi = 1, within two standard errors (2 sigma) of the PDG's value (1.25 sigma from 1)."""
     left = [P.particle(r) for r in e8.ROOTS if dictionary.name(P.particle(r)) in ('L', 'Q')]
     right = [P.particle(r) for r in e8.ROOTS if dictionary.name(P.particle(r)) in ('e', 'u', 'd')]
     assert all(p.T3 != 0 and p.hand == 1 for p in left) and all(p.T3 == 0 and p.hand == -1 for p in right)
     xi = F(len(left) - sum(1 for p in right if p.T3 != 0), len(left))
     m = pdg.value('S004XI')
     assert m.error_negative is not None and m.error_positive is not None
+    # tolerance: 2 sigma (PDG S004XI is 1.0009 -0.0007, 1.25 sigma from V-A's 1)
     assert m.value - 2 * m.error_negative <= float(xi) <= m.value + 2 * m.error_positive
 
 

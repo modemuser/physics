@@ -63,39 +63,19 @@ def test_light_nuclei_are_wigners_su4_in_the_observers_durations() -> None:
     assert abs(SI.ground_pull(3, 1)[0] / 30 - 1.0175) < 1e-4
 
 
-def test_binding_with_the_deuteron_pinned_in_each_durations() -> None:
-    """A guide, not a result (measured values passed here only): the deuteron pinned at its binding (IAEA), m c^2 = M_N (CODATA),
-    s = 1/4. Machine pulls with the day's scale kappa = m c^2/30: triton 8.173, helium-3 7.582. Observer pulls with
-    the period's scale kappa = m c^2/60: triton 8.853, helium-3 8.402 (measured 8.482, 7.718). With the day's scale the
-    observer's pulls overbind (triton 10.29): the deuteron's pull falls more than the triton's."""
-    from scipy.optimize import brentq
-    from physics import config
-    s = float(config.get("nucleon_spin_split"))
-    mach = lambda A, Z: ((1 - s) * 30 + s * SI.ground_pull(A, Z)[0]) / 30
-    obsv = lambda A, Z: PP.pull_per_pair(A, Z, s)
-    out = {}
-    for name, pull, d in (("machine", mach, 30), ("observer", obsv, 60), ("mixed", obsv, 30)):
-        kappa = M_N / d
-        xd = brentq(lambda x: F.gain(2, x, 400) * kappa - B_D, 0.71, 3.0)
-        x3 = xd * pull(3, 1) / pull(2, 1)
-        bt = F.gain(3, x3, 50) * kappa
-        light = F.light_per_unit(float(config.get("alpha_em")), M_N / kappa) * F.mean_inverse_distance(3, x3, 50) * kappa
-        out[name] = (round(bt, 3), round(bt - light, 3))
-    assert out == {"machine": (8.173, 7.582), "observer": (8.853, 8.402), "mixed": (10.291, 9.685)}
-
-
 def test_the_observers_pulls_bind_no_better_with_the_share_we_have() -> None:
     """Run 2424, a test thrown out as a fit: with the one share in config (1/4), the deuteron's binding (IAEA) and m c^2 = M_N (CODATA)
     (measured, passed here only), the observer's pulls bind triton, helium-3, helium-4 at 8.853, 8.402, 25.898 with the
-    period's scale (m c^2/60) and 12.32, 11.508, 41.09 with a link share's (m c^2/15); the machine's day 8.173, 7.582,
-    26.297 (measured 8.482, 7.718, 28.296). The observer's durations do not improve the bindings."""
+    period's scale (m c^2/60), 12.32, 11.508, 41.092 with a link share's (m c^2/15), and 10.291, 9.685, 32.172 with
+    the day's scale (m c^2/30); the machine's day gives 8.173, 7.582, 26.297 (measured 8.482, 7.718, 28.296). The
+    observer's durations do not improve the bindings."""
     from physics import config
     a = float(config.get("alpha_em"))
     s = float(config.get("nucleon_spin_split"))
     got = {(side, d): tuple(round(float(v), 3) for v in PP.bindings(PP.grounds(side), d, s, M_N, B_D, a).values())
-           for side, d in (("machine", 30), ("observer", 60), ("observer", 15))}
+           for side, d in (("machine", 30), ("observer", 60), ("observer", 30), ("observer", 15))}
     assert got == {("machine", 30): (8.173, 7.582, 26.297), ("observer", 60): (8.853, 8.402, 25.898),
-                   ("observer", 15): (12.32, 11.508, 41.092)}
+                   ("observer", 30): (10.291, 9.685, 32.172), ("observer", 15): (12.32, 11.508, 41.092)}
 
 
 def main() -> int:

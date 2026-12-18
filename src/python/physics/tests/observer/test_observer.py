@@ -23,10 +23,12 @@ def test_depth_shares_counts_agree() -> None:
 
 
 def test_thirds_and_turns() -> None:
+    from physics.math.e8 import series
     t = OB.from_u(OB.THIRDS_U)
     assert abs(t.angle_per_tick - 2 / 9) < 1e-12 and abs(t.light_mass(Fraction(2)) - 8 / 9 * math.sqrt(2)) < 1e-12
     lam = OB.stretch(12)
-    assert abs(lam - 1.2612309611) < 1e-9
+    assert lam > 1 and abs(lam - series.stretch_exact(12)) < 1e-12
+    assert abs(float(series.salem_factor(12).eval(lam))) < 1e-12
     o = OB.after_turns(30, 12)
     assert abs(o.count_ratio - lam ** 60) / lam ** 60 < 1e-9 and abs(o.y - 30 * math.log(lam)) < 1e-12
 

@@ -21,6 +21,7 @@ import math
 from physics.data import codata
 from physics.data import pdg as PM
 from physics.data import published as PB
+from physics.math import alphabet
 from physics.observer.particles import neutron_proton_step as N
 from physics.tests.targets import expected_failure, run_module
 
@@ -50,7 +51,7 @@ def test_the_ring_modes_give_e_d_and_u_one_mass_each_and_u_none_at_mode_zero() -
     quark the same except at k = 0, where it has none. In day units m_0 = 15 sqrt10 and m_(+-2)^2, m_(+-1)^2 =
     2250 (1/2 +- 1/sqrt5): the two pairs' squares add to m_0^2, and m_(+-2)/m_(+-1) = phi^3."""
     mm = N.mode_masses()
-    phi = (1 + math.sqrt(5)) / 2
+    phi = alphabet.phi()
     for k in N.MODES:
         assert abs(mm["e"][k] - mm["d"][k]) < 1e-9
         assert abs(mm["u"][k] - (0.0 if k == 0 else mm["e"][k])) < 1e-9

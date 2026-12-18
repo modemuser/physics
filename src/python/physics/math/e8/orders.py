@@ -23,7 +23,7 @@ E9's closing node, s_0 = s_theta on E8.
 from __future__ import annotations
 
 import itertools
-from collections import Counter, deque
+from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from types import MappingProxyType
@@ -35,20 +35,14 @@ from numpy.typing import NDArray
 
 from physics.math import kind
 from physics.math.counts import DAY, HALF_DAY, RANK, REFLECTIONS
-from physics.math.e8 import CARTAN, EDGES, I8, INDEX, ROOT_ARRAY, ROOTS, S, THETA, Root, inner, matrix_order, orbits, word
+# the joins, the orientations and the conjugators are math.e8's (math.kind reads them there); handed on here
+from physics.math.e8 import (CARTAN, I8, INDEX, JOINS, ROOT_ARRAY, ROOTS, S, THETA, Root, canonical,  # noqa: F401
+                             conjugators, inner, join_signs, matrix_order, orbits, order_of_signs, reverse, sinks,
+                             sources, word)
 
 Order = tuple[int, ...]
 _THETA = np.array(THETA, dtype=np.int64)
 _TH_ROW = _THETA @ CARTAN                                 # <a, theta> = _TH_ROW @ a
-
-
-def _joins() -> tuple[tuple[int, int], ...]:
-    """E9's eight joins: E8's seven, and node 0 joined to the node theta pairs with (<theta, a_k> != 0)."""
-    closing = tuple((0, k) for k in range(1, RANK + 1) if int(_TH_ROW[k - 1]) != 0)
-    return closing + tuple(EDGES)
-
-
-JOINS: tuple[tuple[int, int], ...] = _joins()
 
 
 def _neighbours() -> dict[int, tuple[int, ...]]:
@@ -85,65 +79,14 @@ def hub() -> int:
 
 # ---------------------------------------------------------------- orders and orientations
 
-def join_signs(order: Sequence[int]) -> tuple[int, ...]:
-    """For each join (u, v): +1 if u is applied before v, -1 if after."""
-    pos = {n: i for i, n in enumerate(order)}
-    return tuple(1 if pos[u] < pos[v] else -1 for u, v in JOINS)
-
-
-def _order_of_signs(signs: Sequence[int]) -> Order:
-    """The order (smallest node first among those ready) with the given join signs."""
-    succ: dict[int, list[int]] = {n: [] for n in range(REFLECTIONS)}
-    indeg = {n: 0 for n in range(REFLECTIONS)}
-    for (u, v), s in zip(JOINS, signs):
-        a, b = (u, v) if s == 1 else (v, u)
-        succ[a].append(b)
-        indeg[b] += 1
-    out: list[int] = []
-    ready = sorted(n for n in indeg if indeg[n] == 0)
-    while ready:
-        n = ready.pop(0)
-        out.append(n)
-        for m in succ[n]:
-            indeg[m] -= 1
-            if indeg[m] == 0:
-                ready.append(m)
-        ready.sort()
-    return tuple(out)
-
-
 @lru_cache(maxsize=None)
 def orientations() -> tuple[Order, ...]:
     """The 256 application orders, one per orientation of E9's eight joins."""
-    return tuple(sorted({_order_of_signs(s) for s in itertools.product((1, -1), repeat=len(JOINS))}))
-
-
-def canonical(order: Sequence[int]) -> Order:
-    """The listed representative of an order's orientation."""
-    return _order_of_signs(join_signs(order))
-
-
-def reverse(order: Sequence[int]) -> Order:
-    """The reverse order: the inverse tick."""
-    return canonical(tuple(reversed(tuple(order))))
+    return tuple(sorted({order_of_signs(s) for s in itertools.product((1, -1), repeat=len(JOINS))}))
 
 
 def same_tick(a: Sequence[int], b: Sequence[int]) -> bool:
     return join_signs(a) == join_signs(b)
-
-
-def sources(order: Sequence[int]) -> tuple[int, ...]:
-    """The nodes applied before all their neighbours."""
-    s = join_signs(order)
-    out = []
-    for n in range(REFLECTIONS):
-        if all((s[i] == 1) == (u == n) for i, (u, v) in enumerate(JOINS) if n in (u, v)):
-            out.append(n)
-    return tuple(out)
-
-
-def sinks(order: Sequence[int]) -> tuple[int, ...]:
-    return sources(reverse(order))
 
 
 def out_from(v: int) -> Order:
@@ -196,7 +139,7 @@ def is_hub_then_arms(order: Sequence[int]) -> bool:
 
 @lru_cache(maxsize=None)
 def _tick(signs: tuple[int, ...]) -> NDArray[np.int64]:
-    w = word(_order_of_signs(signs))
+    w = word(order_of_signs(signs))
     w.setflags(write=False)
     return w
 
@@ -255,37 +198,14 @@ def stack_sign(order: Sequence[int]) -> int:
 
 # ---------------------------------------------------------------- the conjugator g
 
-@lru_cache(maxsize=None)
-def _conjugators(start: tuple[int, ...]) -> MappingProxyType[tuple[int, ...], NDArray[np.int64]]:
-    """For every orientation, g with w_o = g w_base g^-1, g theta = theta: flipping a source or a sink k != 8 is
-    conjugation by s_k (s_1 .. s_7 fix theta; for k = 0 by -s_theta, which also fixes theta)."""
-    step = {k: (-S[0] if k == 0 else S[k]) for k in range(REFLECTIONS) if int(_TH_ROW[k - 1] if k else 0) == 0}
-
-    out = {start: I8.copy()}
-    todo = deque([start])
-    while todo:
-        s = todo.popleft()
-        o = _order_of_signs(s)
-        for k in set(sources(o)) | set(sinks(o)):
-            if k not in step:
-                continue
-            new = tuple(-x if k in JOINS[i] else x for i, x in enumerate(s))
-            if new not in out:
-                out[new] = step[k] @ out[s]
-                todo.append(new)
-    for g in out.values():
-        g.flags.writeable = False
-    return MappingProxyType(out)
-
-
 def conjugator(order: Sequence[int], base: Sequence[int] = (4, 2, 3, 5, 1, 6, 7, 8, 0)) -> NDArray[np.int64]:
     """g fixing theta, keeping the form, with tick(order) = g tick(base) g^-1 (base: out from the hub)."""
-    return _conjugators(join_signs(base))[join_signs(order)]
+    return conjugators(join_signs(base))[join_signs(order)]
 
 
 @lru_cache(maxsize=None)
 def _carried_index(signs: tuple[int, ...]) -> NDArray[np.int64]:
-    gi = inverse(conjugator(_order_of_signs(signs)))
+    gi = inverse(conjugator(order_of_signs(signs)))
     return np.array([INDEX[Root(int(x) for x in gi @ np.array(r))] for r in ROOTS], dtype=np.int64)
 
 

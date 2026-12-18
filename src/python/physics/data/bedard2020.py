@@ -23,7 +23,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from physics.cache import freeze
+from physics.frozen import freeze
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'registry', 'data', 'bedard2020')
 REFERENCE = ("Bedard, Bergeron, Brassard and Fontaine, ApJ 901, 93 (2020), doi:10.3847/1538-4357/abafbe; the cooling "

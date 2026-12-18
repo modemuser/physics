@@ -30,7 +30,7 @@ def test_the_observer_space_time_and_universe_owe_nothing() -> None:
 
 
 FOUR = ("math", "machine", "modem", "observer")
-SHARED = {"__init__.py", "config.py", "bus.py", "cache.py", "sides.py", "data", "tests", "__pycache__"}
+SHARED = {"__init__.py", "config.py", "bus.py", "cache.py", "frozen.py", "sides.py", "data", "tests", "__pycache__"}
 
 
 def _outside_the_four() -> list[str]:
@@ -43,7 +43,7 @@ def test_the_package_root_is_split_four_ways() -> None:
     """The owner, 16 Dec: "at the root of the package, we should have it split 3 ways: machine, modem, and observer ... and
     maybe math." The sides of physics.sides become folders: physics/math (E8 and the counts), physics/machine (E8
     ticking), physics/modem (E9: translation), physics/observer/__init__ (spacetime at E12, the dictionary, everything named and
-    measured); only what every side shares stays at the root (config, the bus, the cache, the sides' own map, the
+    measured); only what every side shares stays at the root (config, the bus, the cache, the frozen values, the sides' own map, the
     data and the tests)."""
     assert not _outside_the_four()
 

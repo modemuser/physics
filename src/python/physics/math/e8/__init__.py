@@ -11,7 +11,10 @@ Convention (stated once, for the whole package):
 """
 from __future__ import annotations
 
+from collections import deque
 from fractions import Fraction
+from functools import lru_cache
+from types import MappingProxyType
 from typing import Any, Iterable, Sequence
 
 import numpy as np
@@ -157,6 +160,88 @@ def matrix_order(M: NDArray[np.int64], cap: int = 2000) -> int:
             return n
         x_mat = M @ x_mat
     raise ValueError("order above cap")
+
+# ---- E9's eight joins, the orientations of its tree, and the isometry that carries one tick to another ----------
+# (here since 18 Dec: math.kind reads a root off the frames of any order and needs the conjugator; math.e8.orders,
+# which reads math.kind, builds on these)
+Order = tuple[int, ...]
+# E8's seven joins, and node 0 joined to the node theta pairs with (<theta, a_k> != 0)
+JOINS: tuple[tuple[int, int], ...] = (tuple((0, k) for k in range(1, len(CARTAN) + 1) if inner(THETA, I8[k - 1]) != 0)
+                                      + tuple(EDGES))
+
+
+def join_signs(order: Sequence[int]) -> tuple[int, ...]:
+    """For each join (u, v): +1 if u is applied before v, -1 if after."""
+    pos = {n: i for i, n in enumerate(order)}
+    return tuple(1 if pos[u] < pos[v] else -1 for u, v in JOINS)
+
+
+def order_of_signs(signs: Sequence[int]) -> Order:
+    """The order (smallest node first among those ready) with the given join signs."""
+    succ: dict[int, list[int]] = {n: [] for n in range(len(S))}
+    indeg = {n: 0 for n in range(len(S))}
+    for (u, v), s in zip(JOINS, signs):
+        a, b = (u, v) if s == 1 else (v, u)
+        succ[a].append(b)
+        indeg[b] += 1
+    out: list[int] = []
+    ready = sorted(n for n in indeg if indeg[n] == 0)
+    while ready:
+        n = ready.pop(0)
+        out.append(n)
+        for m in succ[n]:
+            indeg[m] -= 1
+            if indeg[m] == 0:
+                ready.append(m)
+        ready.sort()
+    return tuple(out)
+
+
+def canonical(order: Sequence[int]) -> Order:
+    """The listed representative of an order's orientation."""
+    return order_of_signs(join_signs(order))
+
+
+def reverse(order: Sequence[int]) -> Order:
+    """The reverse order: the inverse tick."""
+    return canonical(tuple(reversed(tuple(order))))
+
+
+def sources(order: Sequence[int]) -> tuple[int, ...]:
+    """The nodes applied before all their neighbours."""
+    s = join_signs(order)
+    out = []
+    for n in range(len(S)):
+        if all((s[i] == 1) == (u == n) for i, (u, v) in enumerate(JOINS) if n in (u, v)):
+            out.append(n)
+    return tuple(out)
+
+
+def sinks(order: Sequence[int]) -> tuple[int, ...]:
+    return sources(reverse(order))
+
+
+@lru_cache(maxsize=None)
+def conjugators(start: tuple[int, ...]) -> MappingProxyType[tuple[int, ...], NDArray[np.int64]]:
+    """For every orientation, g with w_o = g w_base g^-1, g theta = theta: flipping a source or a sink k != 8 is
+    conjugation by s_k (s_1 .. s_7 fix theta; for k = 0 by -s_theta, which also fixes theta)."""
+    step = {k: (-S[0] if k == 0 else S[k]) for k in range(len(S)) if k == 0 or inner(THETA, I8[k - 1]) == 0}
+
+    out = {start: I8.copy()}
+    todo = deque([start])
+    while todo:
+        s = todo.popleft()
+        o = order_of_signs(s)
+        for k in set(sources(o)) | set(sinks(o)):
+            if k not in step:
+                continue
+            new = tuple(-x if k in JOINS[i] else x for i, x in enumerate(s))
+            if new not in out:
+                out[new] = step[k] @ out[s]
+                todo.append(new)
+    for g in out.values():
+        g.flags.writeable = False
+    return MappingProxyType(out)
 
 
 def neg(r: Sequence[int]) -> Root:

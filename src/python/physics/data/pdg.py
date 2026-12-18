@@ -40,7 +40,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from physics.math import units
-from physics.cache import freeze
+from physics.frozen import freeze
 
 BORROWED_LAWS: tuple[str, ...] = ()
 

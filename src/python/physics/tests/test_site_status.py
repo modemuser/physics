@@ -43,6 +43,8 @@ def test_iaea_status_matches_package() -> None:
 
 
 def test_nist_status_matches_package() -> None:
+    """Verify build_nist_data() matches physics.data.nist, valence configurations, Dirac hydrogen ratios, and Rydberg scale.
+    tolerance: HF.first_ionization(1) vs CODATA Rydberg (< 1e-8 eV) covers finite 34-exponent radial grid discretization (~1.4e-10 eV)."""
     import math
     from physics import config
     bs: Any = _load_status_builder()
@@ -56,7 +58,8 @@ def test_nist_status_matches_package() -> None:
         == {k: v for k, v in AV.measured_configuration(z).items() if v}
     )
     assert nist["config_exact_count"] == exact
-    assert abs(float(HF.first_ionization(1)) - codata.value("Rydberg constant times hc in eV")[0]) < 1e-6
+    # tolerance: finite 34-exponent basis / radial grid discretization (~1.4e-10 eV) against CODATA Rydberg
+    assert abs(float(HF.first_ionization(1)) - codata.value("Rydberg constant times hc in eV")[0]) < 1e-8
     alpha = float(config.get("alpha_em"))
     lim = AM.limit("H I").x
     b1_meas = lim - AM.level("H I", "1s", "1/2").x

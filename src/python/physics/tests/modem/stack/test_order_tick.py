@@ -25,6 +25,7 @@ import numpy as np
 from physics.data import codata
 from physics.data import planck as C
 from physics.machine import tick
+from physics.math.counts import REFLECTIONS
 from physics.math.e8 import coxeter
 from physics.modem import day_sums
 from physics.modem.stack import order_tick as O
@@ -59,7 +60,7 @@ def test_the_256_orientations_are_the_256_orders() -> None:
 
 def test_a_source_to_sink_move_is_a_conjugation() -> None:
     """w -> s w s: flipping a source s of the orientation is conjugating its tick by s_s (CRY-258), on the stack."""
-    for x in O.ORIENTATIONS[::17]:
+    for x in O.ORIENTATIONS:
         for s in O.sources(x) + O.sinks(x):
             A = O.AFFINE[s]
             assert np.array_equal(O.tick_on_stack(O.flip(x, s)), A @ O.tick_on_stack(x) @ A)
@@ -71,14 +72,29 @@ def test_the_moves_join_all_256_in_one_class() -> None:
 
 
 def test_flipping_all_sources_at_once_ends_in_the_bipartite_two_cycle() -> None:
-    """The all-sources map: its cycles and how many orders fall into each (computed, run 2776)."""
+    """The all-sources map: every one of the 256 orders falls into the one bipartite 2-cycle (every node a source or
+    a sink, all joins reversed each step) (computed, run 2776)."""
     cyc = O.all_sources_cycles()
-    assert sorted(len(c) for c in cyc) == O.ALL_SOURCES_CYCLE_LENGTHS
+    assert [len(c) for c in cyc] == [2]
+    assert O.all_sources_basins() == {0: len(O.ORIENTATIONS)}
+    c0, c1 = cyc[0]
+    assert set(O.sources(c0)) | set(O.sinks(c0)) == set(range(REFLECTIONS))
+    assert c1 == tuple(1 - d for d in c0) and O.all_sources(c0) == c1 and O.all_sources(c1) == c0
 
 
 def test_moving_the_first_mirror_to_the_end_has_its_cycles() -> None:
-    """The first-to-end map on the canonical order (smallest source first): its cycle lengths (computed, run 2776)."""
-    assert sorted(len(c) for c in O.first_to_end_cycles()) == O.FIRST_TO_END_CYCLE_LENGTHS
+    """The first-to-end map on the canonical order (smallest source first): all 256 fall into one 9-cycle, the nine
+    rotations of one order (computed, run 2776)."""
+    cyc = O.first_to_end_cycles()
+    assert [len(c) for c in cyc] == [REFLECTIONS]
+    in_cyc = set(cyc[0])
+    for x in cyc[0]:
+        nxt = O.first_to_end(x)
+        assert O.canonical_order(nxt) == O.canonical_order(x)[1:] + O.canonical_order(x)[:1]
+    for x in O.ORIENTATIONS:
+        y = x
+        while y not in in_cyc:
+            y = O.first_to_end(y)
 
 
 def test_a_day_of_each_order_composes_to_nothing() -> None:

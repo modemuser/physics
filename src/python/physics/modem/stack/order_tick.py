@@ -160,10 +160,6 @@ def first_to_end_cycles() -> list[list[Orientation]]:
     return _cycles(first_to_end)
 
 
-ALL_SOURCES_CYCLE_LENGTHS: list[int] = sorted(len(c) for c in all_sources_cycles())
-FIRST_TO_END_CYCLE_LENGTHS: list[int] = sorted(len(c) for c in first_to_end_cycles())
-
-
 # ---- closed walks through the 256 ----------------------------------------------------------------------------------
 
 def heights(x: Orientation) -> tuple[int, ...]:

@@ -201,7 +201,7 @@ def test_the_reversal_of_passing_reads_the_bit_about_to_hop() -> None:
     m, mc = MP.pair_rule('pass'), MP.conjugate_pair_rule('pass', 'T')
     v = E.WINV_THETA
     pv = E.PROD[:, v]
-    for a in range(0, 240, 7):
+    for a in range(240):
         for b in range(240):
             act = pv[a] + pv[b] == 0 and abs(int(pv[a])) == 1
             assert mc(a, b) == ((int(E.REFL[v, a]), int(E.REFL[v, b])) if act else (a, b))

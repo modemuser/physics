@@ -72,6 +72,7 @@ def _gap_sizes_today() -> str:
 @expected_failure(_gap_sizes_today)
 def test_target_H106_the_gap_sizes_are_iaeas() -> None:
     """Target (IAEA, data.iaea): at every closure the chart's gap equals the measured one within 0.1 MeV."""
+    # tolerance: 0.1 MeV (100 keV), nuclear mass-formula target band (IAEA propagated error on averaged gaps is a few keV)
     assert all(abs(chart - meas) < 0.1 for meas, chart, _lines in EST.closure_gaps().values())
 
 

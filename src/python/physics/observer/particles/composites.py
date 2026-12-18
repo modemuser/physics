@@ -261,16 +261,14 @@ def gluon_cycle_vector() -> tuple[int, ...]:
     return vsum(g.root for g in gluon_cycle())
 
 
-def _gluons(name: str) -> list[P.Particle]:
-    """one gluon for each pair of quarks"""
-    k = len(HADRONS[name][1])
-    return gluon_cycle()[:k * (k - 1) // 2]
-
-
-def composite_sides(name: str, rule: str, content: str) -> Sides:
-    qs, fl = quark_roots(name), HADRONS[name][1]
+def sides_of(shape: str, fl: tuple, rule: str, content: str) -> Sides:
+    """the sides of a set of quarks of the given shape and flavours under a rule and a content (the hadrons' table and
+    any other flavour set, run 2797: d dbar)"""
+    qs = H.baryon(*fl) if shape == BARYON else H.meson(*fl)
+    k = len(fl)
+    gluons = gluon_cycle()[:k * (k - 1) // 2]              # one gluon for each pair of quarks
     if rule == "whole":
-        extra = _gluons(name) if content == "left+gluons" else []
+        extra = gluons if content == "left+gluons" else []
         if content not in ("left", "left+gluons"):
             raise ValueError("the whole rule needs roots: left quarks")
         return sides(vsum([p.root for p in qs + extra]))
@@ -280,8 +278,13 @@ def composite_sides(name: str, rule: str, content: str) -> Sides:
     if content in ("right", "dirac"):
         parts += [sides(dictionary.of(SINGLET[f[0]])[0].root) for f in fl]
     if content == "left+gluons":
-        parts += [sides(g.root) for g in _gluons(name)]
+        parts += [sides(g.root) for g in gluons]
     return add(*parts)
+
+
+def composite_sides(name: str, rule: str, content: str) -> Sides:
+    shape, fl, _ = HADRONS[name]
+    return sides_of(shape, fl, rule, content)
 
 
 def table(rule: str, content: str) -> dict[str, dict]:

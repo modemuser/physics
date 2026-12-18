@@ -74,7 +74,9 @@ def make_handler(stub):
         def route(self):
             u = urllib.parse.urlparse(self.path)
             q = dict(urllib.parse.parse_qsl(u.query))
-            m = re.fullmatch(rf"/repos/{REPO}/(issues|labels)(?:/(\d+))?", u.path)
+            m = re.fullmatch(rf"/repos/{REPO}/(issues|labels)(?:/(\d+))?(/comments)?", u.path)
+            if m and m.group(3):
+                return "comments", int(m.group(2)), q
             return (m.group(1), int(m.group(2)) if m.group(2) else None, q) if m else (None, None, q)
 
         def do_GET(self):
@@ -125,6 +127,9 @@ def make_handler(stub):
                              user={"login": "github-actions[bot]", "type": "Bot"}, author_association="NONE")
                 stub.writes.append(("POST", n, data))
                 return self.send(201, self.issue_json(n))
+            if what == "comments" and num in stub.issues:
+                stub.writes.append(("POST comment", num, data))
+                return self.send(201, {"id": len(stub.writes), "body": data["body"]})
             self.send(404, {"message": "Not Found"})
 
         def do_PATCH(self):
@@ -276,20 +281,32 @@ def main():
               and stub.issues[nums[op]]["state_reason"] == "reopened" and stub.issues[nums[cl]]["title"] == S.title_for(
                   next(r for r in recs if r["id"] == cl)) and "good first issue" not in stub.issues[nums[ids[0]]]["labels"],
               f"manual edits overwritten in {len(new)} writes (reopened {op}, title of {cl}, labels of {ids[0]})")
-        check(all("comments" not in str(x) for x in new), "comments never touched")
+        check(all(x[0] != "POST comment" for x in new), "no comment for a title, a label or a reopening")
 
         # 6. a record changes in the registry: open -> settled, new title
         recs2 = [dict(r) for r in recs]
         tgt = next(r for r in recs2 if r["id"] == op)
         tgt["status"], tgt["title"], tgt["open_class"], tgt["kind"] = "settled", tgt["title"] + " (settled)", None, "result"
+        tgt["settled_by"] = "CRY-1510; physics.tests.test_something::test_it (ok)"
         write_recs(root, recs2)
         w = len(stub.writes)
         code, out = run(root, port)
         new = stub.writes[w:]
         it = stub.issues[nums[op]]
-        check(code == 0 and len(new) == 1 and set(new[0][2]) >= {"title", "body", "labels", "state"}
+        patches = [x for x in new if x[0] == "PATCH"]
+        check(code == 0 and len(patches) == 1 and set(patches[0][2]) >= {"title", "body", "labels", "state"}
               and it["state"] == "closed" and it["state_reason"] == "completed" and "status: settled" in it["labels"],
               "a changed record: one write with title, body, labels and state")
+        # Target (the owner, 18 Dec): an issue that the registry closes says so once, in one comment naming what
+        # settled it; a rewritten body gets no comment, and the comment is not repeated.
+        notes = [x for x in new if x[0] == "POST comment"]
+        check(len(new) == 2 and len(notes) == 1 and notes[0][1] == nums[op] and notes[0][2]["body"].startswith("Settled in the registry by")
+              and "CRY-1510" in notes[0][2]["body"] and "test_something::test_it" in notes[0][2]["body"]
+              and new.index(notes[0]) > new.index(patches[0]),
+              "a record that closes: one comment after the close, naming what settled it")
+        w = len(stub.writes)
+        code, out = run(root, port)
+        check(code == 0 and len(stub.writes) == w, "the closing comment is not repeated")
 
         # 7. a lost entry and a wrong entry in the numbers file: found again by the marker, no new issue
         nums2 = dict(nums)

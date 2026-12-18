@@ -25,14 +25,12 @@ def test_CRY_NEW_295_nucleus_projection() -> None:
 
 
 def test_CRY_NEW_296_nucleus_screen() -> None:
-    """Holds: all 30 deuteron places are 'body' in screen.over_four_frames (12 at rest (-6,-6,-6,-6)), move along time
-    only over a year in Places, and spin_isospin.touching(4, 2) has spin 0; Measured.bonds does not bind two deuteron places."""
+    """Holds: at-rest deuteron places move along time only over a year in Places, and spin_isospin.touching(4, 2)
+    has spin 0. (Deuteron 4-frame counts are checked in test_seesaws.py::test_hydrogen_is_a_body_over_four_frames;
+    Chronons.bonds is tested in test_target_helium4_binds_from_the_projection_and_screen below.)"""
     sc = NUV.nucleus_screen()
-    assert sc["deuteron_total"] == 30 and sc["deuteron_bodies"] == 30
-    assert sc["deuteron_at_rest"] == 12
     assert sc["places_year_rest_motion"] == [-6, -6, -6, -6]
     assert sc["he4_touching_spin"] == 0.0
-    assert sc["measured_bonds_dd"] is False
 
 
 def test_CRY_NEW_297_nucleus_lens() -> None:

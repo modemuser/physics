@@ -1,10 +1,11 @@
 """Water in waves, projection, screen, lens and relativistic views (run 2477)."""
 from __future__ import annotations
 
+import math
 import sys
 from fractions import Fraction
 
-from physics.data import codata
+from physics.data import codata, iaea as NM, pdg as PM
 from physics.observer.molecules import water_views as WV
 from physics.tests.targets import expected_failure, run_module
 
@@ -63,11 +64,13 @@ def test_water_monomer_dipole_is_measured() -> None:
 
 def test_CRY_NEW_318_water_relativistic() -> None:
     """Holds: from PDG (data.pdg) and IAEA (data.iaea), O-16 nuclear mass defect
-    B_IAEA(8,8)/M_H2O_bare is ~7.5e-3, and oxygen 1s Dirac shift from hartree_fock.one_electron_1s(8)
-    matches (8 alpha)^2 / 4."""
+    B_IAEA(8,8)/M_H2O_bare is ~7.55e-3, and oxygen 1s Dirac shift from hartree_fock.one_electron_1s(8)
+    matches (8 alpha)^2 / 4 to O((Z alpha)^2) and radial grid discretization."""
     rel = WV.water_relativistic_scales()
-    assert 0.006 < rel["o16_nuclear_defect_frac"] < 0.010
-    assert 0.8 < rel["o_1s_dirac_shift_over_Zalpha2_quarter"] < 1.2
+    m_bare = 10.0 * PM.mass("S016").value + 8.0 * PM.mass("S017").value + 10.0 * PM.mass("S003").value
+    assert math.isclose(rel["o16_nuclear_defect_frac"], NM.ground_states()[(8, 8)] / m_bare, rel_tol=1e-12)
+    assert abs(rel["o16_nuclear_defect_frac"] - 0.00755) < 5e-5  # tolerance: 5e-5 = half-ULP of 3-digit 7.55e-3
+    assert abs(rel["o_1s_dirac_shift_over_Zalpha2_quarter"] - 1.0) < 5e-3  # tolerance: 5e-3 covers O((Z alpha)^2) ~ 8.5e-4 Dirac term and radial grid discretization at Z = 8 (+1.7e-3)
 
 
 def main() -> int:

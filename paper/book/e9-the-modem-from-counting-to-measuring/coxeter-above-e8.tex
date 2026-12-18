@@ -10,7 +10,7 @@ We first state the three regimes and what is proved of them. We then follow the 
 
 \textbf{Rotation, translation, boost.} Up to eight nodes the form is positive and the Coxeter element is a rotation of finite order; at nine the form has one direction of no length, $\delta$, and the Coxeter element is a translation along it that never returns; from ten on the form is Lorentzian and the Coxeter element is a boost. Circle, line, hyperbola:
 
-\begin{center}\begin{tabular}{llp{0.5\linewidth}l}\hline
+\begin{center}\begin{tabular}{@{}ll>{\raggedright}p{0.36\linewidth}l@{}}\hline
 $n$ & form & the Coxeter element & we read it as \\ \hline
 6, 7, 8 & positive & a rotation: order 12, 18, 30 & what is counted \\
 9 & one null direction $\delta$ & a translation: $x \mapsto x - \langle x, b\rangle\,\delta$ after thirty steps & the modem \\
@@ -106,7 +106,7 @@ Above E9, out of the $21$ pairs of finite clocks, $11$ meet and $10$ never meet,
 \end{itemize}
 Over one complete $360$-storey super-cycle ($E_9$ to $E_{368}$), $14$ distinct multi-clock overlaps appear, capped at four clocks simultaneously across eight maximal ($\ge 3$-clock) patches (the remaining patches above E38):
 
-\begin{center}\small\begin{tabular}{llllp{.3\linewidth}}\hline
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{.24\linewidth}@{}}\hline
 Clocks meeting & First storey ($\ge 9$) & Repeats every & Exact /360 & Role in the map \\ \hline
 $2, 3, 5$ & \textbf{E9} (then \textbf{E39}) & \texttt{30} & \texttt{9} (+3 with 8) & Opening modem ($E_9$ uniquely adds $\Phi_1^2$) \\
 $2, 3, 8$ & \textbf{E21} & \texttt{24} & \texttt{12} (+3 with 5) & First meeting of colour and $D_5$ \\
@@ -123,7 +123,10 @@ Computed exactly, verified on $P_n(x)$ through $n = 369$ \mk{C CRY-1775}.
 \paragraph{The storey function and three views}
 Divide the Coxeter polynomial of $E_n$ by $x^{(n+1)/2}$. At a zero each side is then a power less its inverse, and the zeros obey one equation on both sides of nine \mk{C CRY-1913}:
 
-\[S\big(\tfrac{n+1}{2}z\big) = S\big(\tfrac{n-3}{2}z\big) + S\big(\tfrac{n-5}{2}z\big), \qquad S = \sin,\ z = \tfrac{2\pi m}{h} \ (n = 4, \dots, 8); \qquad S = \sinh,\ z = \eta_n = \ln\lambda_n \ (n \ge 10) .\]
+\begin{gather*}
+S\big(\tfrac{n+1}{2}z\big) = S\big(\tfrac{n-3}{2}z\big) + S\big(\tfrac{n-5}{2}z\big), \\
+S = \sin,\ z = \tfrac{2\pi m}{h} \ (n = 4, \dots, 8); \qquad S = \sinh,\ z = \eta_n = \ln\lambda_n \ (n \ge 10) .
+\end{gather*}
 
 At E8 it is $\sin 54^\circ = \sin 30^\circ + \sin 18^\circ$; above nine it is checked for $n = 10$ to $24$, the identities to 40 digits, and none of it is in Lean. Solved for the storey,
 
@@ -161,7 +164,10 @@ The images $(r\,r_N)^m E_8''$ are a ladder of E8, each at right angles to a time
 
 Turn the time axis by a quarter, so that its squared length changes sign, and the mirror gives a rotation. For a mirror in $\tau + n$ with $|\tau|^2 = a$ and $|n|^2 = \mp b$,
 
-\[\cosh\eta = \frac{a + b}{a - b}, \quad \cos\theta = \frac{a - b}{a + b} : \qquad \cos\theta\,\cosh\eta = 1 , \qquad u = \sin\theta = \tanh\eta = \frac{2\sqrt{ab}}{a + b} , \qquad \tan\frac\theta2 = \tanh\frac\eta2 = \sqrt{\frac ba} .\]
+\begin{gather*}
+\cosh\eta = \frac{a + b}{a - b}, \quad \cos\theta = \frac{a - b}{a + b} : \qquad \cos\theta\,\cosh\eta = 1, \\
+u = \sin\theta = \tanh\eta = \frac{2\sqrt{ab}}{a + b} , \qquad \tan\frac\theta2 = \tanh\frac\eta2 = \sqrt{\frac ba} .
+\end{gather*}
 
 This holds for any mirror once the sign of one norm is flipped, and the flip is put in by hand: it is the modem's pairing, $\operatorname{tr}R\,\operatorname{tr}B = 4$ (the same $u$, the trace inverted), and what E17 supplies is the numbers. For $N$ against $t$, $(a, b) = (14, 8)$, $\cos\theta = \tfrac{3}{11}$ and $u = \tfrac{4\sqrt7}{11}$; inside the seven nucleon dimensions, $(8, 2)$, $\cos\theta = \tfrac35$, $\cosh\eta = \tfrac53$, $u = \tfrac45$ \mk{C CRY-1946}. This corrects an earlier reading of the two axes, which took the $\sqrt7$ to mean that the modem has no clean $u$ there \mk{C CRY-1907}. Between two stages of four links the pairing stays excluded, as above \mk{C CRY-1922}. Open: that the turned axis is a lattice of the series.
 

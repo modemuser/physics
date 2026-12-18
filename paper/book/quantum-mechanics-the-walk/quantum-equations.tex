@@ -22,7 +22,7 @@ So the 36 symmetric $8 \times 8$ matrices give readings with the same sum over e
 \[
 f(L) = e_L^{\mathsf T}Me_L, \qquad \sum_{L \in F} f(L) = \operatorname{tr} M = 1 ,
 \]
-Gleason's theorem~\cite{gleason1957} on $E_8$'s own lines (test \texttt{test\_every\_frame\_reading\_is\_a\_quadratic\_form}; Lean, \texttt{laws.test\_laws}: \texttt{test\_CRY\_096\_borns\_rule\_gleason\_on\_120\_lines}). The directions along which a reading can move with every frame sum held form a space of dimension $120 - 85 = 35$, the traceless symmetric matrices \mk{L CRY-096}. The section on Kochen and Specker reaches the same form from 85 certified frames; what it leaves open, positivity, is the next step here.
+Gleason's theorem~\cite{gleason1957} on $E_8$'s own lines (test \texttt{test\_\allowbreak{}every\_\allowbreak{}frame\_\allowbreak{}reading\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}quadratic\_\allowbreak{}form}; Lean, \texttt{laws.\allowbreak{}test\_\allowbreak{}laws}: \texttt{test\_\allowbreak{}CRY\_\allowbreak{}096\_\allowbreak{}borns\_\allowbreak{}rule\_\allowbreak{}gleason\_\allowbreak{}on\_\allowbreak{}120\_\allowbreak{}lines}). The directions along which a reading can move with every frame sum held form a space of dimension $120 - 85 = 35$, the traceless symmetric matrices \mk{L CRY-096}. The section on Kochen and Specker reaches the same form from 85 certified frames; what it leaves open, positivity, is the next step here.
 
 % abstract: Born's rule
 \paragraph{The certainty gap}
@@ -80,7 +80,10 @@ The walk carries a potential. On the body-centred net let $(\Delta_{\rm net} f)(
 
 Lorentz's shell to fourth order, with $0 \le E_{\rm kin} \le \lambda\cot m$ globally. The envelope then obeys
 
-\[i\big(\varphi(t+1) - \varphi(t)\big) = -\frac{\Delta_{\rm net}\varphi}{2M} + V\varphi + R, \qquad \|R\| \le \|\Delta_{\rm net}^2\varphi\|\Big(\frac1{8M^3} + \frac1{8M^2}\Big) + \sup|V|\,\frac{\|\Delta_{\rm net}\varphi\|}{2M} + \frac{\|V^2\varphi\|}2 ,\]
+\begin{gather*}
+i\big(\varphi(t+1) - \varphi(t)\big) = -\frac{\Delta_{\rm net}\varphi}{2M} + V\varphi + R, \\
+\|R\| \le \|\Delta_{\rm net}^2\varphi\|\Big(\frac1{8M^3} + \frac1{8M^2}\Big) + \sup|V|\,\frac{\|\Delta_{\rm net}\varphi\|}{2M} + \frac{\|V^2\varphi\|}2 ,
+\end{gather*}
 
 for any real $V$, with a weak form of the same kind that is what the levels of an atom need (checked symbolically and on hydrogen-shaped states, where every bound holds with room 3 to 10) \mk{H CRY-2070}. The atom's kernel $(-\Delta_{\rm net})^{-1}\delta$ is the same Laplacian's Green's function \mk{C CRY-2070}. Assumed: the state lies in one band of the walk with its two hands coupled, and the field enters as a phase per tick; the sixteen-component limit, Pauli's, is not done \mk{C CRY-2070}.
 

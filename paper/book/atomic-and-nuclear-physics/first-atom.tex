@@ -24,7 +24,10 @@ with $a_B$ from 3 to 32 links. The levels are found sector by sector under the n
 
 \paragraph{Schr\"odinger's equation with a potential}
 The kinetic phase per tick is a function of the net's Laplacian alone. With $p^2 = -\Delta_{\rm net}$,
-\[E_{\rm kin} = \arccos\big(\cos m\,(1 - \lambda)\big) - m = \lambda\cot m - \tfrac12\cot^3 m\,\lambda^2 + \dots = \frac{p^2}{2M} - \frac{p^4}{8M^3} + \Big(\frac{1}{16M^5} + \frac{1}{48M^3}\Big)p^6 + \dots, \qquad M = \tan m :\]
+\begin{gather*}
+E_{\rm kin} = \arccos\big(\cos m\,(1 - \lambda)\big) - m = \lambda\cot m - \tfrac12\cot^3 m\,\lambda^2 + \dots \\
+= \frac{p^2}{2M} - \frac{p^4}{8M^3} + \Big(\frac{1}{16M^5} + \frac{1}{48M^3}\Big)p^6 + \dots, \qquad M = \tan m :
+\end{gather*}
 Lorentz's shell (with $c = 1$) to fourth order, left at $p^6$ by $p^6/48M^3$. Globally $0 \le E_{\rm kin} \le \lambda\cot m$ and $|E_{\rm kin} - \lambda\cot m| \le \tfrac12\cot^3 m\,\lambda^2$ on $[0, 2]$. With a real potential applied as a phase per tick, $\varphi(t+1) = e^{-iV}e^{-iE_{\rm kin}}\varphi(t)$, the envelope obeys
 \[i\big(\varphi(t+1) - \varphi(t)\big) = -\frac{\Delta_{\rm net}\varphi}{2M} + V\varphi + R\]
 with the remainder bounded in the state's own differences, $D = \Delta_{\rm net}$:
@@ -63,7 +66,7 @@ The s states that reach the centre are the slow ones: the ground state was too d
 
 \paragraph{The atom takes light in and gives it back}
 The atom of Bohr radius 4, in a box of 64, is driven by a classical uniform field of one mode through the walk's own minimal coupling. The field is put in; it is not the pair of Weyl walks of section~\ref{light}.
-\begin{center}\begin{tabular}{ll}\hline
+\begin{center}\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}\hline
 drive & what happens \\ \hline
 at the 1s to 2p difference & the occupation of 2p reaches 0.951 at tick 2075 and returns to 0.003 \\
 the same, weak & it reaches 0.9932 at tick 7825 \\

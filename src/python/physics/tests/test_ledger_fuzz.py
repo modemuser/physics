@@ -75,14 +75,40 @@ def test_non_fuzzable_kinds_are_accounted_for() -> None:
 
 
 def test_fuzz_table_covers_every_fuzzable_setting() -> None:
-    """`sims/run2785/ledger_fuzz.json` covers every fuzzable setting of `physics.config` and its alternatives."""
+    """`sims/run2785/ledger_fuzz.json` (pinned run-2785 artifact) and live `tools/fuzz_ledger.py` cover every
+    fuzzable setting of `physics.config` and every `(setting, alt)` alternative pair."""
+    import importlib.util
+
     assert LEDGER_FUZZ_JSON.is_file(), f"missing {LEDGER_FUZZ_JSON}"
     data = json.loads(LEDGER_FUZZ_JSON.read_text(encoding="utf-8"))
-    expected = {s.name for s in config.DEFAULTS.values() if s.kind in FUZZABLE_KINDS}
+    fuzzable = [s for s in config.DEFAULTS.values() if s.kind in FUZZABLE_KINDS]
+    expected = {s.name for s in fuzzable}
+    expected_pairs = {(s.name, config.format_setting_value(alt)) for s in fuzzable for alt in s.alternatives}
+
     seen_settings = {row["setting"] for row in data.get("settings", [])}
     assert seen_settings == expected, (sorted(expected - seen_settings), sorted(seen_settings - expected))
+    seen_setting_pairs = {(row["setting"], alt) for row in data.get("settings", []) for alt in row.get("alternatives", [])}
+    assert seen_setting_pairs == expected_pairs, (
+        sorted(expected_pairs - seen_setting_pairs)[:5],
+        sorted(seen_setting_pairs - expected_pairs)[:5],
+    )
+
     singles_settings = {row["setting"] for row in data.get("singles", [])}
     assert singles_settings == expected, (sorted(expected - singles_settings), sorted(singles_settings - expected))
+    singles_pairs = {(row["setting"], row["alt_str"]) for row in data.get("singles", [])}
+    assert singles_pairs == expected_pairs, (
+        sorted(expected_pairs - singles_pairs)[:5],
+        sorted(singles_pairs - expected_pairs)[:5],
+    )
+
+    tool_path = ROOT / "tools" / "fuzz_ledger.py"
+    spec = importlib.util.spec_from_file_location("tools_fuzz_ledger_live", tool_path)
+    assert spec is not None and spec.loader is not None
+    fl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fl)
+    assert tuple(fl.FUZZABLE_KINDS) == FUZZABLE_KINDS
+    live_reach, _all_mods, _excl = fl.compute_static_reach()
+    assert set(live_reach) == expected, (sorted(expected - set(live_reach)), sorted(set(live_reach) - expected))
 
 
 def main() -> int:

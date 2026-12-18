@@ -5,6 +5,8 @@ from __future__ import annotations
 import functools
 
 from physics import config
+from physics.data import nist as atom
+from physics.observer import si
 from physics.observer.atoms.walkers import feynman_kac
 from physics.observer.atoms.walkers import signed as manybody
 from physics.tests.targets import expected_failure
@@ -13,18 +15,31 @@ from physics.tests.targets import expected_failure
 
 SLOW: list[str] = ['test_CRY_NEW_30_helium_exchange_splittings_positive', 'test_CRY_NEW_31_lithium_three_walkers_2s_shell']  # honest numerics over two minutes each (13 Dec); run with CORE_SLOW=1
 
-def test_nist_helium_and_lithium_tables() -> None:
-    """NIST He I exchange splittings and Li I..III limits match published CSV values."""
-    he = manybody.nist_helium_splittings()
-    assert abs(float(he["d1s2s_cm"]) - 6421.465859) < 1e-4
-    assert abs(float(he["d1s2p_cm"]) - 2047.986795) < 1e-4
-    assert abs(float(he["ratio"]) - 3.1355016) < 1e-5
+def _nist_lv(rows: list[dict], cfg: str, term: str, j: str) -> float:
+    return next(float(r["level"].x) for r in rows if r["config"] == cfg and r["term"] == term and r["J"] == j)
 
+
+def test_nist_helium_and_lithium_tables() -> None:
+    """NIST ASD ver. 5.12 (physics.data.nist): He I exchange splittings and Li I..III limits match table reads.
+    tolerance: 1e-12 verifies exact identity with physics.data.nist and CODATA 2022 SI cm^-1 -> eV conversion."""
+    he_rows = atom.nist_levels("He I")
+    d1s2s = _nist_lv(he_rows, "1s.2s", "1S", "0") - _nist_lv(he_rows, "1s.2s", "3S", "1")
+    p3_cent = (1 * _nist_lv(he_rows, "1s.2p", "3P*", "0") + 3 * _nist_lv(he_rows, "1s.2p", "3P*", "1")
+               + 5 * _nist_lv(he_rows, "1s.2p", "3P*", "2")) / 9.0
+    d1s2p = _nist_lv(he_rows, "1s.2p", "1P*", "1") - p3_cent
+    he = manybody.nist_helium_splittings()
+    assert abs(float(he["d1s2s_cm"]) - d1s2s) < 1e-12
+    assert abs(float(he["d1s2p_cm"]) - d1s2p) < 1e-12
+    assert abs(float(he["ratio"]) - d1s2s / d1s2p) < 1e-12
+
+    cm_to_ev = si.convert(1, "cm^-1", "eV")
+    li_rows = atom.nist_levels("Li I")
+    p_cent = (2 * _nist_lv(li_rows, "1s2.2p", "2P*", "1/2") + 4 * _nist_lv(li_rows, "1s2.2p", "2P*", "3/2")) / 6.0
     li = manybody.nist_lithium_reference()
-    assert abs(float(li["IE_Li_I_eV"]) - 5.391714996) < 1e-6
-    assert abs(float(li["IE_Li_II_eV"]) - 75.640097) < 1e-4
-    assert abs(float(li["IE_Li_III_eV"]) - 122.454359) < 1e-4
-    assert abs(float(li["Li_I_2P_2S_eV"]) - 1.847846) < 1e-4
+    assert abs(float(li["IE_Li_I_eV"]) - atom.limit("Li I").x * cm_to_ev) < 1e-12
+    assert abs(float(li["IE_Li_II_eV"]) - atom.limit("Li II").x * cm_to_ev) < 1e-12
+    assert abs(float(li["IE_Li_III_eV"]) - atom.limit("Li III").x * cm_to_ev) < 1e-12
+    assert abs(float(li["Li_I_2P_2S_eV"]) - p_cent * cm_to_ev) < 1e-12
 
 
 def test_small_box_walkers_match_exact_grid() -> None:
@@ -99,8 +114,8 @@ def _lithium_sweep() -> dict:
 
 
 def test_the_helium_1s2s_singlet_lies_above_its_triplet_as_in_nist() -> None:
-    """Target: NIST He I's order, 1s2s 1S above 1s2s 3S (the exchange split is positive). The signed walkers' sweep
-    (run 2264, CRY-NEW-30) puts the singlet above the triplet at every point."""
+    """Target: NIST He I's order, 1s2s 1S above 1s2s 3S (the exchange split is positive). Fast level-1 pin (L = 24
+    alpha -> 0 sweep) of SLOW test_CRY_NEW_30_helium_exchange_splittings_positive (run 2264, CRY-NEW-30)."""
     he = _helium_sweep()
     assert len(he["sweep"]) == len(_SMALL_HE)
     for pt in he["sweep"]:
@@ -121,9 +136,9 @@ def test_the_helium_exchange_splits_reach_nist_he_i() -> None:
 
 
 def test_lithiums_third_electron_goes_to_2s_as_in_nist() -> None:
-    """Target: NIST Li I's ground configuration 1s^2 2s. With the swap sign the third walker leaves the 1s shell for
-    2s, 2S below 2P below 4S, at every point of the sweep (run 2264, CRY-NEW-31); without it the three collapse into
-    1s^3 below 2S."""
+    """Target: NIST Li I's ground configuration 1s^2 2s. Fast level-1 pin (L = 24 alpha -> 0 sweep) of SLOW
+    test_CRY_NEW_31_lithium_three_walkers_2s_shell (run 2264, CRY-NEW-31): with the swap sign the third walker leaves
+    1s for 2s (2S < 2P < 4S); without it the three collapse into 1s^3 below 2S."""
     li = _lithium_sweep()
     assert len(li["sweep"]) == len(_SMALL_LI)
     for pt in li["sweep"]:

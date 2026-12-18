@@ -23,6 +23,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src" / "py
 
 import build_feynman_page as B  # noqa: E402
 
+from physics.data import published  # noqa: E402
 from physics.machine.tick import DAY  # noqa: E402
 from physics.modem.screen import feynman as F  # noqa: E402
 from physics.observer.particles import anomalous_moment as AM  # noqa: E402
@@ -68,7 +69,8 @@ def test_the_tables_numbers_are_the_packages() -> None:
         assert n[0] == k
         assert n[2] == (qed.get(k // 2) if k % 2 == 0 and k else None), (k, cells[2])
         assert n[3:] == [c.histories[k], c.returning[k], c.signed[k], c.multiply_adds[k]], (k, n)
-    assert qed == {1: 1, 2: 7, 3: 72, 4: 891, 5: 12_672}
+    assert qed == {n: int(published.value(f"qed_ae_diagrams_loops_{n}")) for n in range(1, B.QED_LOOPS + 1)}
+    assert all(published.row(f"qed_ae_diagrams_loops_{n}").reference for n in range(1, B.QED_LOOPS + 1))
 
 
 def test_the_figures_points_are_the_packages() -> None:

@@ -17,11 +17,10 @@ def _delta(z: int) -> float:
 
 
 def test_the_3d_movers_lie_below_the_3d_stayers() -> None:
-    """Cr and Cu (measured movers) have lower Delta = E(3d^(n+1) 4s) - E(3d^n 4s^2) than V, Mn, Ni (stayers):
-    Cr -2.60, Cu -2.18 against V -1.70, Ni -1.30, Mn +1.38 eV. The zero itself is off (local exchange)."""
+    """Cr and Cu (measured movers) have lower Delta = E(3d^(n+1) 4s) - E(3d^n 4s^2) than V, Mn, Ni (stayers),
+    even though the local-exchange zero itself is offset (exact Delta values are pinned in test_field.py)."""
     d = {z: _delta(z) for z in (23, 24, 25, 28, 29)}
     assert max(d[24], d[29]) < min(d[23], d[25], d[28])
-    assert abs(d[24] + 2.596) < 0.02 and abs(d[25] - 1.384) < 0.02
 
 
 def main() -> int:

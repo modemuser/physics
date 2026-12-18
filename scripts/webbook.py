@@ -1086,7 +1086,7 @@ def split_book() -> dict:
         return set(html.unescape(x) for x in re.findall(r'\bid="([^"]+)"', h))
     def rest(ids, shown):
         return ''.join(f'<span id="{html.escape(a)}" aria-hidden="true"></span>' for a in sorted(ids - shown))
-    parts_html, open_list = ['<span id="wbtoc" aria-hidden="true"></span>'], False   # the side contents' old address
+    parts_html, open_list = [], False   # the side contents (below) hold the address wbtoc
     shown = ids_in(front) | {'wbtoc'}
     for u in units:
         if u['part']:
@@ -1111,7 +1111,10 @@ def split_book() -> dict:
              for a, _who in site_common.CITED_ADDRESSES if a.startswith('book.html#') and where.get(a.split('#', 1)[1], 'book.html') != 'book.html'}
     fwd = ('<script>(function(){var m=' + json.dumps(cited, separators=(',', ':')) + ',h=location.hash.slice(1);'
            'try{h=decodeURIComponent(h);}catch(e){}if(m[h])location.replace(m[h]);})();</script>\n') if cited else ''
-    contents = (head + fwd + '<div class="wbpage">\n<article class="wb">' + _relink(front, 'book.html', where, '')
+    # the contents page has the side contents too, as the note, the letter and the article do: the parts and their
+    # chapters, each chapter's sections folded under it (the owner, 18 Dec)
+    contents = (head + fwd + '<div class="wbpage hastoc">\n' + _relink(toc, 'book.html', where, '')
+                + '\n<article class="wb">' + _relink(front, 'book.html', where, '')
                 + '\n'.join(parts_html) + '\n' + cap + '</article></div>' + tail)
     open(f'{SITE}/book.html', 'w', encoding='utf-8').write(contents)
     json.dump({a: 'book/' + p if p != 'book.html' else p for a, p in sorted(where.items())},

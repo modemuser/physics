@@ -9,9 +9,10 @@ from physics.tests.targets import run_module
 
 
 def test_CRY_NEW_302_elements_waves() -> None:
-    """Holds: for Z protons, N neutrons and Z electrons across all elements, charges cancel Q = -f/6 + s2/30 = 0
-    with steady wave f = -3N and period-2 wave s2 = -15N."""
-    for Z, N in ((1, 0), (2, 2), (6, 6), (26, 30), (79, 118)):
+    """Holds: for Z protons, N neutrons and Z electrons across all elements Z = 1..118, charges cancel
+    Q = -f/6 + s2/30 = 0 with steady wave f = -3N and period-2 wave s2 = -15N."""
+    for Z in range(1, 119):
+        N = 0 if Z == 1 else round(1.5 * Z)
         el = EV.element_waves_and_projection(Z, N)
         assert el["Q"] == 0
         assert el["f"] == -3 * N

@@ -971,8 +971,6 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
   <p class="lead">{sw_html('st.iaea_lead')} (<code>physics.observer.nuclei.chart</code>, <code>physics.data.iaea</code>)</p>
   <p class="meta-line">Data: <a href="iaea.json">iaea.json</a></p>
 </header>
-{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
-
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
@@ -981,6 +979,8 @@ def render_iaea_html(iaea: dict, sb_data: dict | None = None) -> str:
     <tr><td>Mean |error|</td><td class="num">{iaea['mean_abs_err_MeV']:.3f} MeV</td><td>{sw_html('st.iaea_med_abs', val=f"{iaea['median_abs_err_MeV']:.3f}")}</td></tr>
   </tbody>
 </table></div>
+
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "iaea") if sb_data else ""}
 
 <section class="panel">
   <h2><span class="num">2</span> {sw_html('st.iaea_settings')} <code>physics.config</code></h2>
@@ -1065,8 +1065,6 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
   <p class="lead">{sw_html('st.nist_lead')} (<code>physics.observer.atoms.valence</code>)</p>
   <p class="meta-line">Data: <a href="nist.json">nist.json</a>{nist_sheet_link}</p>
 </header>
-{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
-
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
@@ -1075,6 +1073,8 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
     <tr><td>Shell closures</td><td class="num">{len(nist['closures_measured'])}</td><td>{', '.join(str(x) for x in nist['closures_measured'])}</td></tr>
   </tbody>
 </table></div>
+
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "nist") if sb_data else ""}
 
 <section class="chart-box">
   <h2><span class="num">2</span> {sw_html('st.nist_chart', count=nist['measured_count'])}</h2>
@@ -1455,8 +1455,6 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
   <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.observer.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
   <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
 </header>
-{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}
-
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>
   <tbody>
@@ -1469,6 +1467,8 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
     <tr><td>{sw_html('st.med_rel_err')}</td><td class="num">{med_str}</td><td>{sw_html('st.pdg_not_off_detail')}</td></tr>
   </tbody>
 </table></div>
+
+{build_scoreboard.render_dataset_scoreboard_panel(sb_data, "pdg") if sb_data else ""}
 
 <h2><span class="num">2</span> {sw_html('st.pdg_glance')}</h2>
 <figure class="pdg-figure" id="pdg-glance">

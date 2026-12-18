@@ -25,7 +25,7 @@ def test_bound_free_opacity_is_opals() -> None:
     from physics.data import opal  # type: ignore[attr-defined]
     wd = _wd()
     for (x, logt, logr), kappa in opal.rosseland_means().items():
-        assert abs(wd.rosseland_opacity(x, logt, logr) / kappa - 1) < 0.10  # type: ignore[attr-defined]
+        assert abs(wd.rosseland_opacity(x, logt, logr) / kappa - 1) < 0.10  # type: ignore[attr-defined]  # tolerance: 10% covers OPAL grid interpolation and radiative-opacity EOS differences (physics.data.opal not yet fetched)
 
 
 @expected_failure("no electron conduction in the degenerate core; Cassisi et al. 2007's conductive opacities are not "
@@ -36,7 +36,7 @@ def test_electron_conduction_is_cassisis() -> None:
     from physics.data import cassisi2007  # type: ignore[attr-defined]
     wd = _wd()
     for (z, logrho, logt), kappa in cassisi2007.conductive_opacities().items():
-        assert abs(wd.conductive_opacity(z, logrho, logt) / kappa - 1) < 0.15  # type: ignore[attr-defined]
+        assert abs(wd.conductive_opacity(z, logrho, logt) / kappa - 1) < 0.15  # type: ignore[attr-defined]  # tolerance: 15% covers theoretical uncertainty of Coulomb-scattering conductive opacities across partial degeneracy (physics.data.cassisi2007 not yet fetched)
 
 
 @expected_failure("no neutrino cooling: plasmon and pair neutrino losses are not in observer.matter.white_dwarf; Itoh et al. "
@@ -47,7 +47,7 @@ def test_plasma_neutrino_losses_are_itohs() -> None:
     from physics.data import itoh1996  # type: ignore[attr-defined]
     wd = _wd()
     for (logrho, logt), q in itoh1996.plasmon_emissivity().items():
-        assert abs(wd.plasmon_neutrino_emissivity(logrho, logt) / q - 1) < 0.10  # type: ignore[attr-defined]
+        assert abs(wd.plasmon_neutrino_emissivity(logrho, logt) / q - 1) < 0.10  # type: ignore[attr-defined]  # tolerance: 10% covers Itoh et al. (1996) analytic-fit accuracy vs numerical phase-space integrals (physics.data.itoh1996 not yet fetched)
 
 
 @expected_failure("no freezing of the core: the one-component plasma's melting at Gamma = 175 and its latent heat are "
@@ -59,14 +59,14 @@ def test_the_core_freezes_on_gaias_q_branch() -> None:
     from physics.data import gaia_q_branch  # type: ignore[attr-defined]
     wd = _wd()
     for mass, mg in gaia_q_branch.onset().items():
-        assert abs(wd.crystallisation_magnitude(mass) - mg) < 0.2  # type: ignore[attr-defined]
+        assert abs(wd.crystallisation_magnitude(mass) - mg) < 0.2  # type: ignore[attr-defined]  # tolerance: 0.2 mag covers Gaia DR2 Q-branch colour-magnitude width and C/O profile uncertainty (physics.data.gaia_q_branch not yet fetched)
 
 
 @expected_failure("the core is carbon only; the carbon-oxygen profile of a 0.6 solar-mass core is not computed")
 def test_the_core_is_carbon_and_oxygen() -> None:
     """The central oxygen mass fraction of a 0.6 solar-mass white dwarf is about 0.7 (Salaris et al. 2010, ApJ 716,
     1241; from helium burning's 12C(alpha, gamma)16O); the package's within 0.1."""
-    assert abs(_wd().central_oxygen_fraction(0.6) - 0.7) < 0.1  # type: ignore[attr-defined]
+    assert abs(_wd().central_oxygen_fraction(0.6) - 0.7) < 0.1  # type: ignore[attr-defined]  # tolerance: 0.1 covers 12C(alpha,gamma)16O reaction-rate and convective-overshoot uncertainty in Salaris et al. (2010); 0.7 not yet in physics.data
 
 
 def main() -> int:

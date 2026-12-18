@@ -136,13 +136,12 @@ def _overlap(a: dict, b: dict) -> float:
     return max(w, 0) * max(h, 0) / min(a["w"] * a["h"], b["w"] * b["h"])
 
 
-def test_no_two_labels_overlap() -> None:
+def test_no_two_labels_overlap() -> str | None:
     """Guard (17 Dec, the crowding in the bits and tick views): at 1280 and 390 wide, in the bits view (as drawn and
     inverted) and the tick view's tree, no two drawn text labels overlap by more than 15 per cent of the smaller one's
     area."""
     if not os.path.exists(CHROME):
-        print("skip: no Chrome")
-        return
+        return "expected failure: Chrome not installed"
     bad = []
     with tempfile.TemporaryDirectory() as tmp:
         page = hypercube.write(pathlib.Path(tmp) / "hypercube.html")
@@ -155,6 +154,7 @@ def test_no_two_labels_overlap() -> None:
                     if share > MAX_SHARE:
                         bad.append(f"{name} at {w}: {a['t']!r} over {b['t']!r} ({share:.0%})")
     assert not bad, f"{len(bad)} overlaps: " + "; ".join(bad[:12])
+    return None
 
 
 # ---- the page in the browser: width, invert, the tick's tree (17 Dec) ----
@@ -211,41 +211,43 @@ INSIDE = ("var W=document.documentElement.clientWidth,bad=[];"
           "return {sw:document.documentElement.scrollWidth,W:W,bad:bad.slice(0,8)};")
 
 
-def _have_site() -> bool:
+def _site_skip_reason() -> str | None:
     if not os.path.exists(CHROME):
-        print("skip: no Chrome")
-        return False
-    assert HC.is_file() and (SITE / "index.html").is_file() and (SITE / "method.html").is_file(), "build the site first"
-    return True
+        return "expected failure: Chrome not installed"
+    if not (HC.is_file() and (SITE / "index.html").is_file() and (SITE / "method.html").is_file()):
+        return "expected failure: site/ not built (build the site first)"
+    return None
 
 
-def test_the_page_is_no_wider_than_the_sites_other_pages() -> None:
+def test_the_page_is_no_wider_than_the_sites_other_pages() -> str | None:
     """Target (the owner, 17 Dec: "It takes the full width of the page, unlike everything else"): at 1280 wide the page's
     main content box is no wider than the home page's (.site-wrap) or the method page's (.wbpage)."""
-    if not _have_site():
-        return
+    if skip := _site_skip_reason():
+        return skip
     home = _probe(SITE / "index.html", 1280, 900, BOX % ".site-wrap")
     method = _probe(SITE / "method.html", 1280, 900, BOX % ".wbpage")
     hc = _probe(HC, 1280, 900, BOX % "main")
     assert hc <= min(home, method) + 0.5, (hc, home, method)
+    return None
 
 
-def test_nothing_runs_past_the_right_edge_at_390() -> None:
+def test_nothing_runs_past_the_right_edge_at_390() -> str | None:
     """Target (the last car's note: at 390 the title and the canvas ran past the right edge): at 390 wide, in the bits
     view and the tick view, the page is no wider than the screen and nothing in <main> ends right of it (a box that
     scrolls on its own, the tree and the table of moves, excepted)."""
-    if not _have_site():
-        return
+    if skip := _site_skip_reason():
+        return skip
     for anchor in ("", "#tick"):
         r = _probe(HC, 390, 900, INSIDE, "?still" + anchor)
         assert r["sw"] <= r["W"] and not r["bad"], (anchor, r)
+    return None
 
 
-def test_the_invert_button_toggles_and_back() -> None:
+def test_the_invert_button_toggles_and_back() -> str | None:
     """Target: the invert button is there and labelled; a click turns the drawing into the switches' basis (pressed,
     the interpolation at 1), a second click back (unpressed, at 0)."""
-    if not _have_site():
-        return
+    if skip := _site_skip_reason():
+        return skip
     js = ("var b=document.getElementById('invert'),w=function(t){return new Promise(function(f){setTimeout(f,t)})};"
           "var out=[b.textContent,b.getAttribute('aria-pressed'),window.__hcInv];b.click();await w(1600);"
           "out.push(b.getAttribute('aria-pressed'),window.__hcInv,document.body.classList.contains('inverted'));"
@@ -253,26 +255,25 @@ def test_the_invert_button_toggles_and_back() -> None:
           "document.body.classList.contains('inverted'));return out;")
     out = _probe(HC, 1280, 900, js, "?still", wait_ms=300)
     assert out == ["invert", "false", 0, "true", 1, True, "false", 0, False], out
+    return None
 
 
-def test_the_tick_view_draws_no_tesseract() -> None:
+def test_the_tick_view_draws_no_tesseract() -> str | None:
     """Target (the owner, 17 Dec: "I have a simple picture like a tree in mind"): in the tick view the tesseract's canvas,
     its rotation planes, its 4-D slider and the invert button are hidden; the flat tree is shown."""
-    if not _have_site():
-        return
+    if skip := _site_skip_reason():
+        return skip
     js = ("var vis=function(s){var e=document.querySelector(s);if(!e)return null;var r=e.getBoundingClientRect();"
           "return e.offsetParent!==null&&r.width>0&&r.height>0;};"
           "return [vis('#c'),vis('#planes'),vis('#p4row'),vis('#invert'),vis('#tree')];")
     assert _probe(HC, 1280, 900, js, "?still#tick") == [False, False, False, False, True]
     assert _probe(HC, 1280, 900, js, "?still") == [True, True, True, True, False]
+    return None
 
 
 def main() -> int:
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k)
-    return 0
+    from physics.tests.targets import run_module
+    return run_module(globals())
 
 
 if __name__ == "__main__":

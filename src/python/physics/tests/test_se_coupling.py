@@ -90,7 +90,7 @@ def test_coupling_data_matches_live() -> None:
     live = cm.compute_live(include_reads=True)
     assert saved["sides"]["physics_imports"] == live["sides"]["physics_imports"]
     assert saved["sides"]["combined_with_reads"] == live["sides"]["combined_with_reads"]
-    assert len(saved["modules"]) == len(live["modules"])
+    assert saved["modules"] == live["modules"]
 
 
 def main() -> int:

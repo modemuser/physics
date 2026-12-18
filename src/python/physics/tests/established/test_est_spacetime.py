@@ -63,8 +63,10 @@ def test_target_H_164_galilean_limit() -> None:
     for eps in (1e-2, 1e-3, 1e-4, 1e-5):
         u1, u2 = 2.0 * eps, 3.0 * eps
         u_sum = math.tanh(projection.phi_of_u(u1) + projection.phi_of_u(u2))
+        # tolerance: exact relativistic correction is -u1 u2 / (1 + u1 u2) = O(eps^2) (< 10 eps^2), with 1e-6 floor for float64 cancellation at eps=1e-5
         assert abs((u_sum - (u1 + u2)) / (-(u1 + u2) * u1 * u2) - 1.0) < max(10.0 * eps ** 2, 1e-6), eps
         clk_err = abs(float(projection.clock(eps)) - 1.0)
+        # tolerance: exact clock shift |N(eps) - 1| = 2 eps / (1 + eps) < 3 eps
         assert clk_err < 3.0 * eps, eps
         clk_errs.append(clk_err)
     assert clk_errs[-1] < clk_errs[0]
@@ -92,6 +94,7 @@ def test_target_H_165_thomas_precession() -> None:
         )
         want = tuple((gamma - 1.0) * c / v2 for c in v_cross_a)
         pred = lorentz.thomas_precession(v, a)
+        # tolerance: 1e-12 allows float64 rounding in SO+(3,1) boost-composition extraction
         assert all(abs(pred[i] - want[i]) < 1e-12 for i in range(3)), (v, a, pred, want)
 
 

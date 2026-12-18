@@ -4,6 +4,7 @@ Run: .venv/bin/python -m physics.tests.modem.test_modem
 from __future__ import annotations
 
 from fractions import Fraction
+import sys
 
 import numpy as np
 
@@ -17,7 +18,7 @@ from physics.math.e8 import ROOTS
 from physics.machine.tick import tick_matrix
 from physics.math.e8 import orbits
 from physics.modem.day_sums import day_sum
-from physics.tests.targets import expected_failure
+from physics.tests.targets import expected_failure, run_module
 from physics.modem.projection.reading_point import reading_point
 from physics.observer import dictionary
 
@@ -386,29 +387,33 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
 
 
 def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
-    """Run 2530. Put in: the machine's gravitational coupling is the charge's halved once per tick of the year,
-    alpha_G(u) = alpha(u) 2^-ℶ (the year ℶ = 4 x 30 = 120, projection.body); at the hinge 2^-7 x 2^-120 = 2^-127. Against CODATA 2022:
-    two protons pull with alpha_G = 1.0049 x 2^-127 (the modem's 0.49 per cent, owed); the Planck mass is
-    sqrt(1/alpha_G) proton masses, 2^63.5 = 1.3044e19 in the machine, 1.3012e19 measured; between two holons
-    (protons) gravity over charge is 2^-120 = 7.52e-37 in the machine, 8.09e-37 measured (the charge's 6.6 and
-    gravity's 0.49 per cent together)."""
+    """Run 2530 (CRY-NEW-346). Facts of the machine's gravitational coupling alpha_G(u) = alpha(u) 2^-beth
+    (beth = 4 x 30 = 120, projection.body): at the hinge 2^-7 x 2^-120 = 2^-127, M_P/m_p = 2^63.5 = 1.3044e19
+    (CODATA's 1.3012e19), and alpha_G / alpha_em = 2^-120 (measured targets in test_reading_point and
+    test_layers_sheet)."""
     from physics.data import codata
     from physics.modem import projection as P
     hinge = reading_point()
     aG = P.gravitational_coupling(hinge)
     assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
-    measured_aG = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
-    assert abs(measured_aG / float(aG) - 1.0049) < 1e-4
     planck_over_proton = codata.value("Planck mass")[0] / codata.value("proton mass")[0]
     assert abs(float(aG) ** -0.5 / 1.3044e19 - 1) < 1e-4 and abs(planck_over_proton / 1.3012e19 - 1) < 1e-4
     ratio_machine = aG / P.fine_structure(hinge)
-    ratio_measured = measured_aG / codata.value("fine-structure constant")[0]
-    assert ratio_machine == Fraction(1, 2 ** 120) and abs(ratio_measured / float(ratio_machine) - 1.076) < 1e-3
+    assert ratio_machine == Fraction(1, 2 ** 120)
+
+
+@expected_failure("gravity_halvings = 120 is an ansatz in config.py (a count match to CODATA's alpha_G = 2^-126.993, "
+                  "run 2469/2530); no mechanism in E8, E9 or the tick halves gravity once per tick of the year")
+def test_gravity_halvings_are_derived_from_the_structure() -> None:
+    """Target (CRY-NEW-345, CRY-NEW-346): gravity_halvings is derived from E8, E9 or the tick, not an ansatz or
+    put-in in config.py."""
+    from physics import config
+    assert config.setting("gravity_halvings").kind not in ("put in", "ansatz")
+
+
+def main() -> int:
+    return run_module(globals())
 
 
 if __name__ == "__main__":
-    for name, f in list(globals().items()):
-        if name.startswith("test_") and callable(f):
-            f()
-            print("ok", name)
+    sys.exit(main())

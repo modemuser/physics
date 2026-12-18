@@ -637,7 +637,7 @@ def three_sides_from_tex() -> tuple[list[str], list[str]]:
     tex = open(os.path.join(ROOT, "paper", "book", "three-sides.tex"), encoding="utf-8").read()
     body = tex.split("\\begin{longtable}", 1)[1].split("\\end{longtable}", 1)[0]
     cols = re.findall(r"\\textbf\{(the (?:machine|modem|observer))\}", body)
-    blocks = [b.strip() for b in re.findall(r"\\multicolumn\{4\}\{@\{\}l\}\{\\itshape ([^\\]+?)\s*\\mk", body)]
+    blocks = [b.strip() for b in re.findall(r"\\multicolumn\{4\}\{@\{\}(?:l|p\{[^{}]*\}@\{\})\}\{\\itshape ([^\\]+?)\s*\\mk", body)]
     return cols, blocks
 
 

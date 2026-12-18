@@ -744,7 +744,9 @@ def three_sides_tables(root: str) -> list[dict]:
                 if not line or line.startswith("%"):
                     continue
                 if line.startswith("\\multicolumn"):
-                    j = line.index("{", line.index("}", line.index("}") + 1) + 1)   # the third argument
+                    j = line.index("{")                                             # the third argument, by balanced braces:
+                    for _ in range(2):                                              # the column spec may hold braces (p{...})
+                        j = line.index("{", _balanced(line, j))
                     inner = line[j + 1:_balanced(line, j) - 1].replace("\\itshape", "").strip()
                     mark = ""
                     k = inner.find("\\mk{")

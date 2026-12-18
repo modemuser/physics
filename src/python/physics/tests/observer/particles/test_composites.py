@@ -159,6 +159,8 @@ def test_spin_and_strangeness_are_not_on_the_sides() -> None:
     Lambda, Sigma+ and Xi0 weigh as the proton under the left-handed parts."""
     for rule, content in C.COMPOSITIONS:
         t = C.table(rule, content)
+        delta_plus = C.sides_of(C.BARYON, (C.U, C.U, C.D_), rule, content)
+        assert delta_plus == t["p"]["sides"] and C.mass(delta_plus) == t["p"]["mass"]
         assert t["omega"]["mass"] == t["pi0"]["mass"]
     cmp = C.compare("parts", "left")
     assert all(cmp[f"{h}/p"]["model"] == 1 for h in ("Lambda", "Sigma+", "Xi0"))

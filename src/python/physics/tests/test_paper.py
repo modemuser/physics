@@ -466,7 +466,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The early universe": ("first_cascade", "freeze_out", "bbn_targets", "cold_start", "reheating"),
     "Dark matter": ("higher",),
     "The nuclei": ("force", "few_body", "deformation", "chart", "decays", "established_nuclei", "rotor", "end_of_table",
-                   "est_atomic_nuclear"),
+                   "nucleus_views", "est_atomic_nuclear"),
     "Compact stars": ("star", "crust", "white_dwarf", "white_dwarf_cooling"),
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions",
                   "many_electron", "spin_orbit", "breit", "nist_levels"),

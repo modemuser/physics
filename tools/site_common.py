@@ -1173,7 +1173,8 @@ svg.dep .h6 { fill: var(--sb-pos-full); }
 .dep-scale .h4 { background: color-mix(in srgb, var(--sb-pos-full) 55%, var(--bg)); }
 .dep-scale .h5 { background: color-mix(in srgb, var(--sb-pos-full) 80%, var(--bg)); }
 .dep-scale .h6 { background: var(--sb-pos-full); }
-.dep-cap { font-size: 14px; color: var(--muted); margin: 0.3rem 0; max-width: 44rem; }
+/* the page's prose at the site's own size (the owner, 18 Dec: "the font on the dependence page looks smaller") */
+.dep-cap { margin: 0.5rem 0; max-width: 44rem; }
 details.dep-table summary { cursor: pointer; font: 14px/1.4 var(--font-ui); color: var(--link); margin: 0.6rem 0; }
 table.dep-t thead th { text-transform: none; }
 table.dep-t td code { white-space: normal; overflow-wrap: anywhere; }
@@ -1182,7 +1183,7 @@ svg.dep g.read:hover rect { stroke: var(--fg); stroke-width: 1.2; }
 ul.dep-cmds { list-style: none; padding: 0; margin: 0.3rem 0 0; font: 13px/1.45 var(--font-ui); color: var(--muted); }
 ul.dep-cmds li { margin: 0.15rem 0; }
 ul.dep-cmds code { white-space: normal; overflow-wrap: anywhere; }
-.dep-cap.dep-lead { color: var(--fg); font-size: 15px; }
+.dep-cap.dep-lead { color: var(--fg); }
 ol.dep-rescues { list-style: none; padding: 0; margin: 0.8rem 0 1rem; display: grid; gap: 0.45rem; max-width: 56rem; }
 li.rescue { border: 1px solid var(--rule-mid); border-radius: 6px; padding: 0.4rem 0.7rem 0.45rem; }
 .rp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.7rem; }

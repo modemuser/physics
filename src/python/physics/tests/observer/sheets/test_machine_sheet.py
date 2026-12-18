@@ -196,9 +196,10 @@ def test_the_footer_says_what_stays_off() -> None:
     assert "no anchor" in tex and all(lab in tex for _, lab, _, _ in M.NO_TEST)
 
 
-def test_the_render_is_two_parts_one_page_each() -> None:
+def test_the_render_is_two_parts_one_page_each() -> str | None:
     """render() is a standalone LaTeX document: the core (E0..E9) on one A3 landscape page, the extended storeys
-    (E10..E16) on a second; tectonic compiles it to two pages."""
+    (E10..E16) on a second; compiles to two pages when tectonic is installed, else returns 'skip' (full PDF build
+    lives in tools/machine_sheet.py)."""
     tex = M.render()
     assert r"\documentclass" in tex and "a3paper" in tex and "landscape" in tex
     core, extended = tex.split(r"\clearpage")
@@ -207,7 +208,7 @@ def test_the_render_is_two_parts_one_page_each() -> None:
     assert not any(rf"$\boldsymbol{{E_{{{n}}}}}$" in core for n in M.EXTENDED)
     assert all(rf"$\boldsymbol{{E_{{{n}}}}}$" in extended for n in M.EXTENDED)
     if shutil.which("tectonic") is None:
-        return
+        return "skip"
     with tempfile.TemporaryDirectory() as d:
         p = pathlib.Path(d) / "machine.tex"
         p.write_text(tex)
@@ -215,18 +216,15 @@ def test_the_render_is_two_parts_one_page_each() -> None:
                            text=True)
         assert r.returncode == 0, r.stderr[-2000:]
         assert "(2 pages," in (pathlib.Path(d) / "machine.log").read_text()
+    return None
 
 
 def main() -> int:
     for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            t()
-            print("ok", k, flush=True)
+        if k.startswith("test_") and callable(t):
+            mark = "skip" if t() == "skip" else "ok"
+            print(mark, k, flush=True)
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
 
 
 def test_the_sheets_reader_reads_every_form_it_accepts() -> None:
@@ -242,3 +240,7 @@ def test_the_sheets_reader_reads_every_form_it_accepts() -> None:
     assert M.conductor(sp.sqrt(5)) == 5
     assert M.conductor(sp.I * sp.sqrt(3)) == 3
     assert M.conductor(sp.sqrt(2) + sp.sqrt(3) + sp.I) % 4 == 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

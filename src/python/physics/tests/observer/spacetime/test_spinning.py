@@ -32,7 +32,7 @@ from physics import config
 from physics.data import codata
 from physics.observer.spacetime import spinning
 from physics.data import gpb, gwtc
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, refused, run_module
 
 
 def _c() -> float:
@@ -89,7 +89,8 @@ def test_kerr_ringdown_at_gw150914_spin() -> None:
                   "surface put in outside the stop would give one (0.2974 s at one link, run 2706's notes)")
 def test_abedi_delay_with_spin() -> None:
     """(e) Abedi et al.: 0.2925 +- 0.0092 s; the package's spinning delay within one sigma."""
-    dt = spinning.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
+    with refused(ValueError):                                   # "no surface outside the clock's stop: no echoes"
+        dt = spinning.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
     v, p, _ = gwtc.gw("GW150914", "abedi_echo_delay")
     assert abs(dt - v) < p
 

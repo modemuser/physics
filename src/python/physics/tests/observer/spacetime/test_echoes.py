@@ -37,7 +37,7 @@ from physics import config
 from physics.data import codata
 from physics.observer.spacetime import echoes
 from physics.data import gwtc
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, refused, run_module
 
 
 def _c() -> float:
@@ -57,7 +57,8 @@ def test_no_significant_echoes() -> None:
                   "delay; with a surface put in one link (l_P) out, non-spinning, Delta t = 0.25 s, spinning 0.2974 s")
 def test_abedi_echo_delay() -> None:
     """(b) Abedi et al.: GW150914 echoes at Delta t = 0.2925 +- 0.0092 s. The package's delay must sit within one sigma."""
-    dt = echoes.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
+    with refused(ValueError):                                   # "no surface outside the clock's stop: no echoes"
+        dt = echoes.echo_delay_seconds("GW150914", codata.value("Planck length")[0], _c())
     v, p, _ = gwtc.gw("GW150914", "abedi_echo_delay")
     assert abs(dt - v) < p
 

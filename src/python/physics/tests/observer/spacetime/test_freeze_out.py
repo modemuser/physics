@@ -19,7 +19,7 @@ from physics.modem.projection.reading_point import reading_point
 from physics.observer import si
 from physics.observer.nuclei import few_body
 from physics.observer.particles import pdg_views
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, refused, run_module
 
 
 def _fo():
@@ -189,7 +189,9 @@ def test_light_decouples_at_planck_z_star() -> None:
     """Planck 2018 table 2: z_* = 1089.80 +- 0.21; the package's decoupling redshift within 1 per cent."""
     z, _, _ = planck.table2("z_star")
     alpha_pkg = float(tick_laws.fine_structure(reading_point()))
-    assert abs(_fo().decoupling_redshift(alpha_em=alpha_pkg) / z - 1) < 0.01
+    with refused(ValueError):                                   # "cannot solve Gamma_Thomson = H": no derived eta
+        z_pkg = _fo().decoupling_redshift(alpha_em=alpha_pkg)
+    assert abs(z_pkg / z - 1) < 0.01
 
 
 def main() -> int:

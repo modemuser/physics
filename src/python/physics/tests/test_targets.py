@@ -1025,6 +1025,128 @@ def test_one_mark_for_every_target() -> None:
                          for x in ast.walk(ast.parse(f.read_text()))))
     assert own == [], f"an expected_failure of its own (import it from physics.tests.targets): {own}"
 
+# What counts as a target not reached (18 Dec, after run 2796's "exception-type masking artifacts"): the mark used to
+# take any AssertionError, AttributeError, ImportError or ValueError, so under changed settings a crash of one type was
+# swallowed as "expected" and a crash of another showed as FAIL. The rule is stated here, fixture by fixture.
+
+def _verdict(body: Callable[[], None]) -> str:
+    """How run_module reports one marked test with this body: 'xfail', 'FAIL' or 'ok'."""
+    import contextlib
+    import io
+    from physics.tests.targets import expected_failure
+    sink = io.StringIO()
+    with contextlib.redirect_stdout(sink):
+        rc = run_module({"test_fixture": expected_failure("the reason")(body)})
+    word = sink.getvalue().split()[0]
+    assert (rc == 1) == (word == "FAIL"), (rc, sink.getvalue())
+    return word
+
+
+def _package_code(source: str) -> Callable[[], None]:
+    """A function whose code sits in a file of the package, not of the tests (for a failure that is the package's)."""
+    ns: dict = {}
+    exec(compile(source, str(HERE.parent / "modem" / "a_fixture.py"), "exec"), ns)   # noqa: S102 - a fixture
+    return ns["f"]
+
+
+def test_a_crash_is_not_an_expected_failure() -> None:
+    """An expected failure is a target not reached. A marked test that crashes (any exception that is not the target's
+    own miss) is a FAIL, whatever its type: KeyError, ZeroDivisionError, RuntimeError, ValueError, TypeError,
+    IndexError, an AttributeError on a value, an ImportError of something outside the package."""
+    def key() -> None:
+        {}["no such key"]
+    def zero() -> None:
+        1 / 0
+    def runtime() -> None:
+        raise RuntimeError("the solver did not converge")
+    def value() -> None:
+        raise ValueError("a setting out of range")
+    def type_() -> None:
+        len(3)                                                              # type: ignore[arg-type]
+    def index() -> None:
+        [][0]
+    def attribute_of_a_value() -> None:
+        None.share                                                          # type: ignore[attr-defined]
+    def import_from_outside() -> None:
+        import no_such_distribution_xyz                                     # type: ignore[import-not-found]  # noqa: F401
+    for body in (key, zero, runtime, value, type_, index, attribute_of_a_value, import_from_outside):
+        assert _verdict(body) == "FAIL", body.__name__
+
+
+def test_a_crash_before_the_target_is_not_an_expected_failure() -> None:
+    """A test whose target would be missed, but which crashes on an unrelated ValueError before it reaches its
+    assertion, is a FAIL: the miss was never stated."""
+    def body() -> None:
+        n = int("thirty")                                                   # the unrelated crash
+        assert n == 31                                                      # the target, never reached
+    assert _verdict(body) == "FAIL"
+
+
+def test_a_failure_inside_the_package_is_not_an_expected_failure() -> None:
+    """The miss is the test's own statement. An assertion that fails inside the package (a guard of the package's own),
+    or an import that fails inside the package (a module that is there and broken), is a FAIL."""
+    guard = _package_code("def f():\n    assert 1 == 2, 'a guard of the package'\n")
+    broken = _package_code("def f():\n    from physics.math import no_such_module_xyz\n")
+    def by_guard() -> None:
+        guard()
+        assert False, "the target"
+    def by_broken_import() -> None:
+        broken()
+    assert _verdict(by_guard) == "FAIL"
+    assert _verdict(by_broken_import) == "FAIL"
+
+
+def test_an_assertion_miss_is_an_expected_failure() -> None:
+    """A marked test whose own assertion about the target fails is an expected failure, with its reason."""
+    from physics.tests.targets import expected_failure
+    def body() -> None:
+        assert 0.511 == 0.5, "the target"
+    assert _verdict(body) == "xfail"
+    assert expected_failure("the reason")(body)() == "expected failure: the reason"
+
+
+def test_what_the_package_does_not_have_is_an_expected_failure() -> None:
+    """A target can be missed because the package does not have the thing yet. Three ways state that, and each is an
+    expected failure: the test itself names a module or a module's function of the package that is not there (the
+    import or the attribute fails on the test's own line); the package says so with NotImplementedError; or the test
+    marks the one call whose refusal is the miss with `refused`."""
+    from physics.tests.targets import refused
+    def no_module() -> None:
+        from physics.observer import no_such_module_xyz                     # type: ignore[attr-defined]  # noqa: F401
+    def no_submodule() -> None:
+        import physics.no_such_package_xyz.thing                            # type: ignore[import-not-found]  # noqa: F401
+    def no_function() -> None:
+        from physics import config
+        config.no_such_function_xyz()                                       # type: ignore[attr-defined]
+    def not_built() -> None:
+        raise NotImplementedError("the package has no ions")
+    def the_package_refuses() -> None:
+        with refused(ValueError):
+            raise ValueError("no surface outside the clock's stop: no echoes")
+    for body in (no_module, no_submodule, no_function, not_built, the_package_refuses):
+        assert _verdict(body) == "xfail", body.__name__
+    def another_type_inside_refused() -> None:
+        with refused(ValueError):
+            {}["no such key"]
+    assert _verdict(another_type_inside_refused) == "FAIL"
+
+
+def test_a_reached_target_is_flagged() -> None:
+    """A marked test whose body passes raises TargetReached (a FAIL in run_module, REACHED in the watch), also when it
+    is called from inside another marked test."""
+    from physics.tests.targets import TargetReached, expected_failure
+    def body() -> None:
+        assert 1 + 1 == 2
+    assert _verdict(body) == "FAIL"
+    marked = expected_failure("the reason")(body)
+    try:
+        marked()
+    except TargetReached as e:
+        assert "remove its expected-failure mark" in str(e)
+    else:
+        raise AssertionError("a reached target was not flagged")
+    assert _verdict(marked) == "FAIL"
+
 
 def main() -> int:
     return run_module(globals())

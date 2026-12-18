@@ -34,6 +34,10 @@ def _value(name: str) -> float:
     return codata.value(name)[0]
 
 
+def _unc(name: str) -> float:
+    return codata.value(name)[1]
+
+
 def _hbar() -> float:
     return _value("Planck constant") / alphabet.turn()
 
@@ -242,8 +246,11 @@ def test_lambda_c_r_s_is_two_planck_areas_under_both_readings() -> None:
         nu = sum(abs(Fraction(BR.velocity(g))) for r in roots for g in readout.bits(r)) / 30
         assert math.isclose(C.compton_links(nu) * C.schwarzschild_links(nu), 2, rel_tol=1e-14)
         c, G = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation")
-        r_s = 2 * G * _value("electron mass") / c ** 2
-        assert math.isclose(_value("reduced Compton wavelength") * r_s / _value("Planck length") ** 2, 2, rel_tol=5e-5)
+        lc, me, lp = _value("reduced Compton wavelength"), _value("electron mass"), _value("Planck length")
+        r_s = 2 * G * me / c ** 2
+        rel_err = math.hypot(_unc("reduced Compton wavelength") / lc, _unc("Newtonian constant of gravitation") / G,
+                             _unc("electron mass") / me, 2 * _unc("Planck length") / lp)
+        assert math.isclose(lc * r_s / lp ** 2, 2, rel_tol=rel_err)
     _both_readings(check)
 
 
@@ -254,10 +261,11 @@ def test_bekenstein_hawking_is_a_quarter_area_under_both_readings() -> None:
 
     def check():
         m = 2.0e30
-        c, G = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation")
+        c, G, lp = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation"), _value("Planck length")
         area = 4 * alphabet.half_turn() * (2 * G * m / c ** 2) ** 2
         nats = bits.bekenstein_hawking_entropy(m) * math.log(2)
-        assert math.isclose(nats, area / (4 * _value("Planck length") ** 2), rel_tol=5e-5)
+        rel_err = math.hypot(2 * _unc("Newtonian constant of gravitation") / G, 2 * _unc("Planck length") / lp)
+        assert math.isclose(nats, area / (4 * lp ** 2), rel_tol=rel_err)
     _both_readings(check)
 
 
@@ -290,8 +298,11 @@ def test_the_proton_mass_is_planck_mass_times_root_alpha_g_under_both_readings()
 
     def check():
         c, G, m_p = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation"), _value("proton mass")
+        m_P = _value("Planck mass")
         alpha_g = G * m_p ** 2 / (_hbar() * c)
-        assert math.isclose(mass_scale.body_over_planck(alpha_g) * _value("Planck mass"), m_p, rel_tol=5e-5)
+        rel_err = math.hypot(0.5 * _unc("Newtonian constant of gravitation") / G,
+                             _unc("proton mass") / m_p, _unc("Planck mass") / m_P)
+        assert math.isclose(mass_scale.body_over_planck(alpha_g) * m_P, m_p, rel_tol=rel_err)
     _both_readings(check)
 
 

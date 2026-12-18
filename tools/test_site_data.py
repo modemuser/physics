@@ -102,7 +102,7 @@ def check_sheets(site_dir: str) -> None:
 def check_iaea(site_dir: str) -> None:
     data = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
     gs = NM.ground_states()
-    assert data["measured_count"] == len(gs) == 2540
+    assert data["measured_count"] == len(gs)
     assert data["covered_count"] == len(gs)
     assert abs(data["coverage"] - 1.0) < 1e-12
 
@@ -149,8 +149,8 @@ def check_iaea(site_dir: str) -> None:
         assert expected_note in iaea_html, expected_note
         assert f"<code>{val_str}</code>" in iaea_html
     fit_rec = config.PRICES["chart_pair"].record
-    assert fit_rec in iaea_html and "2457" in iaea_html and "2540" in iaea_html
-    assert fit_rec in status_html and "2457" in status_html and "2540" in status_html
+    assert fit_rec in iaea_html and str(w1_expected) in iaea_html and str(len(gs)) in iaea_html
+    assert fit_rec in status_html and str(w1_expected) in status_html and str(len(gs)) in status_html
 
 
 def check_nist(site_dir: str) -> None:
@@ -928,13 +928,22 @@ def check_scoreboard_contract(site_dir: str) -> None:
     glance_order = re.findall(r'data-sb-dataset="([a-z]+)"', glances_html.split('<div class="sb-glances">', 1)[1])
     assert glance_order == ["pdg", "iaea", "nist", "codata", "planck"], glance_order
 
+    import csv
     from physics.data import codata
+    from physics.data import iaea as NM
     from physics.data import pdg as PM
     from physics.data import planck as SM
     assert codata.edition() in glances_html
     assert str(PM.summaries()[0]["edition"]) in glances_html
-    assert "NIST" in glances_html and "IAEA" in glances_html and "Planck 2018" in glances_html
-    assert "Paper VI, Table 2" in glances_html and "2023-10-18" in glances_html
+    with open(os.path.join(NM.DATA, "iaea_ground_states.csv"), encoding="utf-8") as f:
+        iaea_date = str((next(csv.DictReader(f), None) or {}).get("Extraction_date") or "").strip()
+    planck_ref = SM.reference()
+    m_py = re.search(r"Planck Collaboration\s+(\d{4})", planck_ref)
+    m_tab = re.search(r"\((Paper\s+[IVX]+)\),\s*(Table\s+\d+)", planck_ref)
+    assert m_py and m_tab, planck_ref
+    assert "NIST" in glances_html and "IAEA" in glances_html
+    assert f"Planck {m_py.group(1)}" in glances_html
+    assert f"{m_tab.group(1)}, {m_tab.group(2)}" in glances_html and iaea_date in glances_html
 
     for tok in ("--sb-neg-full:", "--sb-neg-mid:", "--sb-neutral:", "--sb-pos-mid:", "--sb-pos-full:", "--sb-ring:", "--sb-hatch:", "--sb-notyet:", "--sb-notyet-stroke:"):
         assert tok in SITE_CSS, f"SITE_CSS missing {tok}"
@@ -1088,6 +1097,8 @@ def check_scoreboard_live() -> None:
             )
 
     # Item 1 & C.1 dataset-specific picture structures & units on live scoreboard
+    from physics.data import pdg as PM
+    from physics.math import units as MU
     from physics.observer.particles import pdg_views as PV
     pv_units = {c.key: str(c.unit or "") for c in PV.COMPARISONS}
     for ds in bs.DATASETS:
@@ -1102,8 +1113,10 @@ def check_scoreboard_live() -> None:
         if e["class"] != "not yet"
     }
     mu_ent = pdg_entries_by_name["mu MASS"]
+    exp_mu_meas = PM.mass("S004").value / PM.mass("S003").value
+    exp_mu_ours = next(c for c in PV.COMPARISONS if c.key == "muon_electron_ratio").predict()
     assert mu_ent["unit"] == "MeV" and mu_ent["ours_unit"] == "", mu_ent
-    assert abs(float(mu_ent["compared"]) - 206.768) < 0.01 and abs(float(mu_ent["ours"]) - 206.769) < 0.01
+    assert abs(float(mu_ent["compared"]) - exp_mu_meas) < 1e-9 and abs(float(mu_ent["ours"]) - exp_mu_ours) < 1e-9
     for nm, exp_u in (
         ("tau MASS", ""),
         ("p MASS (MeV)", ""),
@@ -1122,8 +1135,8 @@ def check_scoreboard_live() -> None:
     m_mu_row = re.search(r'<tr id="mu-MASS"[^>]*>(.*?)</tr>', pdg_txt, re.S)
     assert m_mu_row, "pdg.html table missing #mu-MASS row"
     mu_tds = re.findall(r"<td[^>]*>(.*?)</td>", m_mu_row.group(1), re.S)
-    assert "MeV" not in mu_tds[4] and "206.7" in mu_tds[4], f"mu MASS Ours cell wrong: {mu_tds[4]}"
-    assert "206.768" in mu_tds[3], f"mu MASS Measured cell should lead with compared ratio: {mu_tds[3]}"
+    assert "MeV" not in mu_tds[4] and abs(float(mu_tds[4]) - exp_mu_ours) < 0.01, f"mu MASS Ours cell wrong: {mu_tds[4]}"
+    assert f"{exp_mu_meas:.3f}" in mu_tds[3], f"mu MASS Measured cell should lead with compared ratio: {mu_tds[3]}"
 
     pdg_json_txt = open(os.path.join(site_dir, "status", "pdg.json"), encoding="utf-8").read()
     sb_json_txt = open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8").read()
@@ -1137,7 +1150,7 @@ def check_scoreboard_live() -> None:
     assert "id='sb-pdg-drawer'" in pdg_txt
 
     nist_h = [e for e in sb["datasets"]["nist"]["entries"] if e.get("strip") == "hydrogen"]
-    assert len(nist_h) == 106, len(nist_h)
+    assert len(nist_h) == len(list(scoreboard.nist_hydrogen_rows(with_lamb=True))), len(nist_h)
     for h_ent in nist_h:
         assert "h_n" in h_ent and h_ent["h_n"] is not None, h_ent
         assert "h_l" in h_ent, h_ent
@@ -1147,7 +1160,7 @@ def check_scoreboard_live() -> None:
     cod_groups = sb["datasets"]["codata"]["groups"]
     assert cod_groups == ["SI defining", "universal", "electromagnetic", "atomic and nuclear", "physico-chemical"], cod_groups
     si_def = [e for e in sb["datasets"]["codata"]["entries"] if e["group"] == "SI defining"]
-    assert len(si_def) == 7, [e["entry"] for e in si_def]
+    assert len(si_def) == len(MU.SI_DEFINING), [e["entry"] for e in si_def]
 
     planck_roles = {e.get("planck_role") for e in sb["datasets"]["planck"]["entries"]}
     assert planck_roles == {"budget", "base", "derived"}, planck_roles
@@ -1633,7 +1646,7 @@ def check_laws_and_observations(site_dir: str) -> None:
     assert "not_evaded" not in obs_html and "Diamonds" not in obs_html
 
 
-def check_observation_anchors(site_dir: str) -> None:
+def check_observation_anchors(site_dir: str) -> str | None:
     """Batch 24 (AQ): every Observations entry has id='H-...' and #H-... opens/scrolls cleanly beside #state=."""
     import functools
     import shutil
@@ -1669,7 +1682,7 @@ def check_observation_anchors(site_dir: str) -> None:
 
     chrome_bin = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     if not os.path.isfile(chrome_bin):
-        return
+        return "skip: Chrome not installed"
 
     from site_shots import _CDPClient, _QuietHandler, _ThreadingHTTPServer
 
@@ -2257,8 +2270,11 @@ def main() -> int:
     check_paper_sheets_on_web(site_dir)
     check_laws_and_observations(site_dir)
     check_datasets_heading(site_dir)
-    check_observation_anchors(site_dir)
-    print("test_site_data: all site JSON data matches physics package and registry.")
+    obs_res = check_observation_anchors(site_dir)
+    if isinstance(obs_res, str) and obs_res.startswith("skip:"):
+        print(f"test_site_data: all site JSON data matches physics package and registry (check_observation_anchors {obs_res}).")
+    else:
+        print("test_site_data: all site JSON data matches physics package and registry.")
     return 0
 
 

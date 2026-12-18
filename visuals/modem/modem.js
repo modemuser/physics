@@ -259,7 +259,8 @@
   }
   function subs(n) { return String(n).split("").map((c) => "₀₁₂₃₄₅₆₇₈₉"[+c]).join(""); }
 
-  // (b) projection: the day's wave on Mercator's chart and coiled round the sphere about the class's latitude.
+  // (b) projection: from Mercator's flat chart to the sphere (the owner, 18 Dec: the chart first, then the sphere): the
+  // day's wave on the chart, and the same wave coiled round the sphere about the class's latitude.
   // The package has no per-tick latitude: the carriers c2 + c3 + c5 (coil.re) are drawn about the class's latitude at the
   // data's scale s, lat(t) = theta + s re(t); the chart's height of that latitude, phi(t), comes in the data (wave_phi);
   // on the sphere the quarter-shifted part (coil.im) lifts the wave off the sphere: the coil.
@@ -267,7 +268,7 @@
     const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-projection")), f = rootView(), t0 = tickNow();
     const wide = w >= 700, mo = D.modem, s = mo.wave_scale, N = DAY * PT, re = f.r.coil.re, im = f.r.coil.im;
     const grown = st.closing >= 0 || !st.run ? N : Math.round((t0 + Math.min(1, st.within)) * PT);   // the wave so far
-    const scx = wide ? w * 0.2 : w / 2, scy = wide ? h * 0.52 : h * 0.24, Rs = wide ? Math.min(w * 0.16, h * 0.4) : Math.min(w * 0.33, h * 0.18);
+    const scx = wide ? w * 0.8 : w / 2, scy = wide ? h * 0.52 : h * 0.74, Rs = wide ? Math.min(w * 0.16, h * 0.4) : Math.min(w * 0.33, h * 0.18);
     const tilt = 0.42, lonOf = (tau) => -Math.PI + 2 * Math.PI * tau / DAY;
     const S3 = (lat, lon, rad) => {
       const q = rad || 1, X = q * Math.cos(lat) * Math.sin(lon), Y = q * Math.sin(lat), Z = q * Math.cos(lat) * Math.cos(lon);
@@ -304,7 +305,7 @@
     }
     say(x, WD["mp.sphere"] + " · sin θ = u", scx, wide ? h - 10 : scy + Rs + 22, K.muted, 12, "center");
     // the chart: longitude across (the day's ticks), height phi; u = 1 at the pole runs off to infinity
-    const CX0 = wide ? w * 0.42 : 34, CX1 = w - 92, CY0 = wide ? 22 : h * 0.5 + 24, CY1 = h - 30, cm = (CY0 + CY1) / 2;
+    const CX0 = 34, CX1 = wide ? w * 0.6 - 92 : w - 92, CY0 = 22, CY1 = wide ? h - 30 : h * 0.5 - 30, cm = (CY0 + CY1) / 2;
     const fmax = 0.95, fy = (ph) => Math.max(CY0, Math.min(CY1, cm - (CY1 - CY0) / 2 * ph / fmax)), cx = (tau) => CX0 + (CX1 - CX0) * tau / DAY;
     frameBox(x, CX0, CY0, CX1, CY1, K, null);
     for (let t = 0; t <= DAY; t += 5) { const X = cx(t); x.strokeStyle = K.rule; x.beginPath(); x.moveTo(X, CY0); x.lineTo(X, CY1); x.stroke(); say(x, String(t), X, CY1 + 13, K.muted, 10.5, "center"); }
@@ -330,10 +331,11 @@
       x.globalAlpha = fade(t); x.beginPath(); x.arc(cx(t), wy(t * PT), t === t0 ? 6 : 2.6, 0, 7); x.fillStyle = bitCol(f.r.bits[t], K); x.fill(); x.globalAlpha = 1;
       if (t === t0) { x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke(); }
     }
-    if (wide) {                                // the same latitude, carried from the sphere to the chart
-      const a = S3(f.theta, Math.PI / 2), my = f.phi === null ? CY0 + 4 : fy(f.phi);
+    if (wide) {                                // the same height, carried from the chart to the sphere's latitude
+      const a = S3(f.theta, -Math.PI / 2), my = f.phi === null ? CY0 + 4 : fy(f.phi), x0 = CX1 + 92, x1 = a[0] - 5;
       x.strokeStyle = K.pos; x.globalAlpha = 0.55; x.setLineDash([2, 3]); x.lineWidth = 1.2;
-      x.beginPath(); x.moveTo(a[0] + 4, a[1]); x.bezierCurveTo((a[0] + CX0) / 2, a[1], (a[0] + CX0) / 2, my, CX0, my); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+      x.beginPath(); x.moveTo(x0, my); x.bezierCurveTo((x0 + x1) / 2, my, (x0 + x1) / 2, a[1], x1, a[1]); x.stroke(); x.setLineDash([]);
+      x.beginPath(); x.moveTo(x1 + 4, a[1]); x.lineTo(x1 - 3, a[1] - 4); x.lineTo(x1 - 3, a[1] + 4); x.closePath(); x.fillStyle = K.pos; x.fill(); x.globalAlpha = 1;
     }
     const ph = f.phi === null ? "∞" : f.phi.toFixed(4), latNow = lat(t0 * PT);
     live("mp-live-projection", "u = " + fstr(f.u) + " · φ = " + ph);

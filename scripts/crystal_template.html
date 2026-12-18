@@ -607,6 +607,7 @@ const fps=[...document.querySelectorAll('.fp')], pbtn=[...document.querySelector
 function openP(name){ fps.forEach(p=>p.classList.toggle('open', name!=null && p.id==='p-'+name)); pbtn.forEach(b=>b.classList.toggle('on', b.dataset.p===name)); }
 pbtn.forEach(b=>b.onclick=()=>{ openP(b.classList.contains('on')?null:b.dataset.p); });
 document.querySelectorAll('.fp [data-close]').forEach(b=>b.onclick=()=>openP(null));
+if(!location.hash) openP('about');   // the page says what it is when it opens; an address with an anchor opens its own target
 $('sideclose').onclick=()=>select(-1);
 function setClean(on){ document.body.classList.toggle('clean', on); if(on) openP(null); TOP=topH(); }
 $('hidebar').onclick=()=>setClean(true); $('showbar').onclick=()=>setClean(false);

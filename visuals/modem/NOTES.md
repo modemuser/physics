@@ -10,7 +10,7 @@ Data from the package only (physics.machine, physics.modem, physics.observer, ph
    an optional ring of five places.
 2. Modem: the four-wave coil over thirty ticks (steady part plus carriers 2, 3, 5; drag, "pull straight",
    "opposite"), the carriers as three rings, the u track, the step (1, u) and the half angle λ.
-3. Measured, in three tabs: Map (sphere unrolled to Mercator's chart), Space-time (a cone of E12's four null links,
+3. Measured, in three tabs: Map (Mercator's flat chart closed into the sphere), Space-time (a cone of E12's four null links,
    182/56/2 frames), Atom (two shells on a 64-site box); under it a Field panel (u = M/2ρ, N, ψ²).
 
 ## What the page is now: three layers, scrolled
@@ -20,7 +20,8 @@ Data from the package only (physics.machine, physics.modem, physics.observer, ph
    and its roots light up while their thirty bits fill in tick by tick.
 2. The modem (E9): the chosen root's coil (steady part f/30 as axis, carriers 2, 3, 5 wound round it, from
    physics.modem.modulation's pieces); the coil curls into a ring (w^30 = 1: the day closes), the ring sits on the
-   sphere at latitude θ (sin θ = u), and the sphere unrolls onto Mercator's chart at height φ (tanh φ = u). Every
+   sphere at latitude θ (sin θ = u); the projection is drawn from Mercator's flat chart, height φ (tanh φ = u), to the
+   sphere (the owner, 18 Dec: from the chart to the sphere, not from the sphere to the chart). Every
    class's line and the reading point (ω = 3/8, u = -1/4, 1/α = 128 at the modem) are drawn on the chart.
 3. Spacetime (E12): the four null links n_0..n_3 (Gram 1 - J, signature (3, 1)); the chronon's place over a year,
    T_j(α, c) = (wα, c + g n_j), with the count laid on each link drawn as a point on that link; the other classes'

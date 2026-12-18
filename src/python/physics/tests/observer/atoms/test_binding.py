@@ -422,11 +422,11 @@ def test_the_lamb_shift_beyond_the_lens_at_leading_order() -> None:
     assert abs(lnk0 - 2.98387) < 1e-5
 
 
-def test_bethes_logarithm_of_every_level_from_hydrogens_own_levels() -> None:
-    """Run 2703. Bethe's logarithm of any level (n, l), from hydrogen's own levels (observer.atoms.lamb.bethe_log; the levels
-    below and beside n are taken out of the resolvent and added one by one, the rest by Dalgarno and Lewis's
-    resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry). Against Drake and Swainson
-    (PRA 41, 1243, 1990) to 2e-4."""
+def test_bethes_logarithm_of_published_levels_from_hydrogens_own_levels() -> None:
+    """Run 2703. Bethe's logarithm for eight published (n, l) levels up to 4f, from hydrogen's own levels
+    (observer.atoms.lamb.bethe_log; the levels below and beside n are taken out of the resolvent and added one by one,
+    the rest by Dalgarno and Lewis's resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry).
+    Against Drake and Swainson (PRA 41, 1243, 1990) to 2e-4."""
     from physics.observer.atoms import lamb
     published = {(1, 0): 2.984128556, (2, 0): 2.811769893, (2, 1): -0.030016709, (3, 0): 2.767663612,
                  (3, 1): -0.038190229, (3, 2): -0.005232148, (4, 0): 2.749811840, (4, 3): -0.001733661}
@@ -449,8 +449,8 @@ def test_the_lamb_shift_of_every_level_at_leading_order() -> None:
     """Run 2703. The leading Lamb shift of a level (n, l, j), in units of a = alpha (Z alpha)^4 mu^3/(pi n^3 m^2):
     s levels a (4/3)[ln (Z alpha)^-2 - ln k0(n, 0) + 5/6 - 1/5]; others a [-(4/3) ln k0(n, l) - 1/(2 kappa (2l + 1))],
     the electron's anomalous moment turning the spin-orbit term (kappa = l for j = l - 1/2, -(l + 1) for j = l + 1/2).
-    The classic shift 2s - 2p_1/2 comes within one per cent of NIST's (the next orders are not in); 2p_1/2 falls,
-    2p_3/2 rises; s levels fall off as 1/n^3 to the change of ln k0."""
+    The classic shift 2s - 2p_1/2 comes within one per cent of NIST's (the next orders are not in); for all l > 0
+    up to n = 4, j = l - 1/2 falls and j = l + 1/2 rises; s levels fall off as 1/n^3 to the change of ln k0."""
     from physics.observer.atoms import lamb
     from physics.data import nist as A
     alpha, m_e, mu, per_cm = _lamb_cm()
@@ -459,7 +459,10 @@ def test_the_lamb_shift_of_every_level_at_leading_order() -> None:
     nist = A.level("H I", "2s", "1/2").x - A.level("H I", "2p", "1/2").x
     ours = L(2, 0, 0.5) - L(2, 1, 0.5)
     assert abs(ours / nist - 1) < 0.01, (ours, nist)
-    assert L(2, 1, 0.5) < 0 < L(2, 1, 1.5)
+    for n in range(1, 5):
+        assert L(n, 0, 0.5) > 0
+        for l in range(1, n):
+            assert L(n, l, l - 0.5) < 0 < L(n, l, l + 0.5), (n, l)
     for n in range(2, 6):
         assert abs(L(n, 0, 0.5) * n ** 3 / L(1, 0, 0.5) - 1) < 0.05
 
@@ -567,12 +570,19 @@ def test_the_leading_order_carries_the_reduced_mass_in_its_logarithm() -> None:
     """Run 2704. CODATA 2010 (Mohr, Taylor and Newell, Rev. Mod. Phys. 84, 1527, 2012, sec. IV.A.1.d): the leading
     Lamb shift's logarithm reads (m/mu)(Z alpha)^-2, not (Z alpha)^-2, and the anomalous moment's term on l > 0
     carries (mu/m)^2, not (mu/m)^3 (Sapirstein and Yennie 1990). At 1s the logarithm's argument adds
-    (4/3) alpha (Z alpha)^4 (mu^3/m^2)/pi ln(m/mu) = +0.59 MHz; at 2p_1/2 the moment's factor lifts by about 9 kHz."""
+    (4/3) alpha (Z alpha)^4 (mu^3/m^2)/pi ln(m/mu) = +0.59 MHz; at 2p_1/2 the moment's factor shifts 2p_1/2 by -9.2 kHz
+    (lifting 2s - 2p_1/2 by 9.2 kHz)."""
+    from physics import config
     from physics.observer.atoms import lamb
     alpha, m_e, mu, per_cm = _lamb_cm()
     d1 = _mhz(lamb.lamb_shift(1, 0, 0.5, 1, alpha, m_e, mu)
               - lamb.lamb_shift_s(1, 1, alpha, m_e, mu, ln_k0=lamb.bethe_log(1, 0)))
     assert 0.585 < d1 < 0.595, d1
+    with config.override(lamb_anomalous_moment=0.0):
+        no_mom = lamb.lamb_shift(2, 1, 0.5, 1, alpha, m_e, mu)
+    mom = lamb.lamb_shift(2, 1, 0.5, 1, alpha, m_e, mu) - no_mom
+    d2p = _khz(mom * (1 - mu / m_e))
+    assert -9.3 < d2p < -9.1, d2p
 
 
 def test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment() -> None:

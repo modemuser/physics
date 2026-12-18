@@ -167,7 +167,8 @@ def test_a_rigid_rotor_from_the_casimir_and_two_bosons_give_the_even_band() -> N
 def test_the_reader_for_excited_levels_is_there() -> None:
     """Holds (added in run 2572). data.iaea reads the IAEA levels (registry/data/iaea_levels.csv):
     levels(Z, N) and first_level(Z, N, J, parity), smoke-tested on (Z = 68, N = 98); E(4+)/E(2+) of all even-even
-    nuclides against the rotor's 10/3 is in observer.nuclei.rotor (tests/observer/nuclei/test_rotor.py)."""
+    nuclides against the rotor's 10/3 is in observer.nuclei.rotor (tests/observer/nuclei/test_rotor.py).
+    tolerance: 1/10 is a smoke-test window around the rigid-rotor 10/3 allowing centrifugal stretching in Er-166 (actual diff 0.045)."""
     from physics.data import iaea
     assert all(hasattr(iaea, n) for n in ("levels", "first_level"))
     two, four = iaea.first_level(68, 98, 2, +1), iaea.first_level(68, 98, 4, +1)

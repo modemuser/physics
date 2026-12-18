@@ -178,22 +178,8 @@ def test_placeholders_resolve() -> None:
         assert "location.replace(t+'.html')" in idx_html
 
 
-def test_only_a_promised_address_fails_the_build() -> None:
-    """The rule, not a list, says which addresses must stay alive (the owner, 18 Dec; tools/test_addresses.py holds
-    the rule's tests): a section's key and a result's id are promised, of which book.html#bell and
-    claims/CRY-2094.html are instances; an anchor inside a page is free and is listed, not a failure."""
-    assert not hasattr(CU, "GIVEN_IN_CORRESPONDENCE")
-    rule = CU.AddressRule({"bell"})
-    assert rule.kind("https://physics.misera.org/book.html#bell") == "section"
-    assert rule.kind("https://physics.misera.org/claims/CRY-2094.html") == "result"
-    holy, free = CU.split_failures([("https://physics.misera.org/book.html#bell", "missing anchor"),
-                                    ("https://physics.misera.org/method.html#old", "missing anchor")], rule)
-    assert [u for u, _ in holy] == ["https://physics.misera.org/book.html#bell"]
-    assert [u for u, _ in free] == ["https://physics.misera.org/method.html#old"]
-
-
 def main() -> int:
-    test_only_a_promised_address_fails_the_build()
+    # AddressRule + split_failures rule tests live in tools/test_addresses.py
     test_checker_passes_and_catches_removals()
     test_harvest_extracts_only_urls()
     test_placeholders_resolve()

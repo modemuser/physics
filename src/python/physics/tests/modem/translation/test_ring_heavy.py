@@ -393,7 +393,7 @@ def test_the_modems_energy_move_gives_the_ring_its_share_c_even() -> None:
     C = _C()
     w = np.array(tick.tick_matrix(), dtype=np.int64)
     row = np.array(e8.THETA, dtype=np.int64) @ np.array(e8.CARTAN, dtype=np.int64)
-    for a in e8.ROOTS[:40]:
+    for a in e8.ROOTS:
         x = np.array(a, dtype=np.int64)
         g2 = sum(int(row @ np.linalg.matrix_power(w, t + 1) @ x) ** 2 for t in range(DAY))
         g2m = sum(int(row @ np.linalg.matrix_power(w, t + 1) @ -x) ** 2 for t in range(DAY))

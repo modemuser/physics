@@ -43,11 +43,20 @@ def test_charge_is_weak_isospin_plus_hypercharge() -> None:
 # ---------------------------------------------------------------- chapter: the electroweak multiplets
 
 def test_hypercharge_of_every_field() -> None:
-    """Y as the textbook gives it: Q 1/6, u 2/3, d -1/3, L -1/2, e -1, the conjugates the opposite"""
+    """Y as the textbook gives it: Q 1/6, u 2/3, d -1/3, L -1/2, e -1, the conjugates the opposite; W, gluon, ring 0; X +-5/6"""
     assert not [c for c in dictionary.check() if c[0] == "hypercharge"]
-    for name, m in dictionary.MULTIPLET.items():
+    expected_y = {
+        "Q": {Fraction(1, 6)}, "u": {Fraction(2, 3)}, "d": {Fraction(-1, 3)},
+        "L": {Fraction(-1, 2)}, "e": {Fraction(-1)},
+        "Qbar": {Fraction(-1, 6)}, "u^c": {Fraction(-2, 3)}, "d^c": {Fraction(1, 3)},
+        "Lbar": {Fraction(1, 2)}, "e^c": {Fraction(1)},
+        "W": {Fraction(0)}, "gluon": {Fraction(0)}, "ring": {Fraction(0)},
+        "X": {Fraction(5, 6), Fraction(-5, 6)},
+    }
+    assert set(expected_y) == set(dictionary.MULTIPLET)
+    for name, want in expected_y.items():
         ys = {dictionary.reading(r).hypercharge for r, n in _names().items() if n == name}
-        assert ys == set(m.hypercharge), (name, ys)
+        assert ys == want, (name, ys, want)
 
 
 def test_doublets_and_singlets_of_weak_isospin() -> None:
@@ -100,7 +109,7 @@ def test_every_swap_of_two_names_breaks_the_machine() -> None:
 def test_renaming_one_root_breaks_the_machine() -> None:
     """call one root by any other name and the check finds it: the name sits on the root, not on the set"""
     names = _names()
-    for r in e8.ROOTS[::7]:
+    for r in e8.ROOTS:
         for other in dictionary.MULTIPLET:
             if other == names[r]:
                 continue

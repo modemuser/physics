@@ -153,6 +153,7 @@ def test_the_r_series_is_the_published_one() -> None:
     eq. (15) prints c_2 = 1.40902 for n_f = 5, where its own eq. (13) and the PDG's (9.9a) give 1.4092 (365/24 - 11
     zeta_3 - 5 (11/12 - 2/3 zeta_3) = 1.40923): a misprint in the source, so n_f = 5's c_2 is held by (9.9a) above."""
     last_digit = lambda printed: 10 ** -len(printed.split(".")[1])
+    # tolerance: one unit of the last printed decimal in PDG RPP 2024 eq. (9.9) and Baikov et al. (2012) eqs. (13)-(15)
     pdg = {2: ("1.9857", "-0.1152", "0"), 3: ("-6.63694", "-1.20013", "-0.00518")}
     for n, printed in pdg.items():
         for got, want in zip(RS.coefficient_in_n_f(n), printed):
@@ -187,17 +188,19 @@ def test_the_r_series_has_the_parton_count_and_the_textbook_first_order() -> Non
 def test_the_running_is_the_pdgs_and_at_one_loop_the_packages() -> None:
     """Established (the PDG's QCD review, eq. (9.3)): mu^2 d alpha_s/d mu^2 = -(b_0 alpha^2 + b_1 alpha^3 + b_2 alpha^4)
     with b_0 = (33 - 2 n_f)/(12 pi), b_1 = (153 - 19 n_f)/(24 pi^2), b_2 = (2857 - 5033 n_f/9 + 325 n_f^2/27)/(128 pi^3);
-    b_0 is the package's, counted on the gluon roots (quark_angle.strong_b0); at one loop the established running is
-    the package's (quark_angle.inverse_alpha_s) at every scale from 1 GeV to the top's mass."""
+    b_0 is the package's, counted on the gluon roots (quark_angle.strong_b0); at one loop the established ODE
+    integration agrees with the package's exact closed form (quark_angle.inverse_alpha_s) within 1e-9 ODE solver
+    precision at every scale from 1 GeV to the top's mass."""
     pi = alphabet.half_turn()
     for nf in range(len(P.COLOUR) * 2 + 1):
         b0, b1, b2 = RS.beta(nf)
-        assert abs(b0 - (33 - 2 * nf) / (12 * pi)) < 1e-12
-        assert abs(b1 - (153 - 19 * nf) / (24 * pi ** 2)) < 1e-12
-        assert abs(b2 - (2857 - 5033 * nf / 9 + 325 * nf ** 2 / 27) / (128 * pi ** 3)) < 1e-12
+        assert abs(b0 - (33 - 2 * nf) / (12 * pi)) < 1e-12  # tolerance: float rounding
+        assert abs(b1 - (153 - 19 * nf) / (24 * pi ** 2)) < 1e-12  # tolerance: float rounding
+        assert abs(b2 - (2857 - 5033 * nf / 9 + 325 * nf ** 2 / 27) / (128 * pi ** 3)) < 1e-12  # tolerance: float rounding
     anchor = QC.strong_anchor()
     for gev in (1.0, 2.0, 3.0, 5.0, 10.0, 30.0, 91.0, 170.0):
         mu = gev * MEV_PER_GEV
+        # tolerance: 1e-9 ODE solver precision (solve_ivp) vs exact 1-loop closed form quark_angle.inverse_alpha_s
         assert abs(RS.alpha_s(mu, (anchor[0], 1 / float(anchor[1])), QC.thresholds(), 1) - _alpha_s(gev)) < 1e-9, gev
 
 

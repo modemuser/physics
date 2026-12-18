@@ -324,7 +324,7 @@ def test_the_density_rides_on_the_still_lines_momentum() -> None:
                   "tick read in the package's units): not built; the kinematic nu is computed")
 def test_target_eta_over_s_is_above_the_kss_bound() -> None:
     """TARGET (Kovtun, Son, Starinets 2005): eta/s >= 1/(4 pi) for the gas's shear viscosity and entropy density."""
-    MF.eta_over_s("bit")
+    assert MF.eta_over_s("bit") >= 1 / (4 * alphabet.half_turn())
 
 
 # ---------------------------------------------------------------------------------------------- 6. the H-theorem

@@ -79,7 +79,7 @@ def test_target_the_star_map_is_galois_conjugation() -> None:
     D, L = _D(), _L()
     assert [g.conjugate() for g in D.screen_gram()] == list(D.hidden_gram())
     assert D.screen_gram() != D.hidden_gram()
-    for n in _patch()[:400] + tuple(L.least_vectors(2)):
+    for n in _patch() + tuple(L.least_vectors(2)):
         assert D.conjugate(D.screen_n(n)) == L.hidden_n(n)
         assert L.screen_norm(n).conjugate() == L.hidden_norm(n)
 
@@ -346,7 +346,7 @@ def test_target_the_peaks_sit_on_a_decagonal_module() -> None:
     assert np.allclose(steps, range(FIVE))
     assert len(D.shadow_basis(5)) == 4
     phi = alphabet.phi()
-    for I, n in _peaks()[:30]:
+    for I, n in _peaks():
         assert np.allclose(D.screen_vec(L.inflate(n)), phi * D.screen_vec(n))
 
 
@@ -355,7 +355,7 @@ def test_target_the_laue_symmetry_is_ten_fold_with_mirrors() -> None:
     are kept by the ten-fold turn and by mirrors (Friedel's I(-q) = I(q) with the five-fold turn makes ten). Here, on the
     module points within the bounds: I(w m) = I(m), I(-m) = I(m), I(mirror m) = I(m)."""
     D = _D()
-    for I, n in _peaks()[:200]:
+    for I, n in _peaks():
         for m in (D.turn_n(n), tuple(-v for v in n), D.mirror_n(n)):
             assert abs(D.intensity(m) - I) < 1e-9 * max(1.0, I), (n, m)
 

@@ -91,9 +91,9 @@ def test_site_hypercube_lives_at_hypercube_index() -> None:
 
 
 def test_sheets_has_no_hypercube_page() -> None:
-    sheets_dir = ROOT / "site" / "sheets"
+    sheets_dir = ROOT / "site" / "tables"
     assert sheets_dir.is_dir(), f"missing {sheets_dir}"
-    assert not (sheets_dir / "hypercube.html").exists(), "old site/sheets/hypercube.html must not exist"
+    assert not (sheets_dir / "hypercube.html").exists(), "site/tables/hypercube.html must not exist"
     for p in sorted(sheets_dir.glob("*.html")):
         txt = p.read_text(encoding="utf-8", errors="replace")
         assert "The cube of physics as a hypercube" not in txt, f"{p} is the hypercube page"
@@ -105,7 +105,7 @@ def test_sheets_has_no_hypercube_page() -> None:
 def test_no_html_page_under_site_links_to_old_hypercube_path() -> None:
     site_dir = ROOT / "site"
     assert site_dir.is_dir(), f"missing {site_dir}"
-    sheets_dir = site_dir / "sheets"
+    sheets_dir = site_dir / "tables"
     bad: list[str] = []
     for p in sorted(site_dir.rglob("*.html")):
         txt = p.read_text(encoding="utf-8", errors="replace")

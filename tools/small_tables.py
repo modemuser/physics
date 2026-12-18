@@ -224,7 +224,7 @@ def _storeys_tables() -> list[Table]:
         lives = s["lives here"][0] if s.get("lives here") else ""
         src = (s.get("form") or s.get("name"))[1]
         rows.append(Row([Tex(f"$E_{{{n}}}$ " + name), Tex(form), Tex(lives)],
-                        _test_href(src) if src.startswith("test:") else "../sheets/cheatsheet.html", src))
+                        _test_href(src) if src.startswith("test:") else "../tables/cheatsheet.html", src))
         covers.add(f"series:E{n}")
     low = [r for r, n in zip(rows, sorted(C.SERIES)) if n <= 12]
     high = [r for r, n in zip(rows, sorted(C.SERIES)) if n > 12]
@@ -393,7 +393,7 @@ def _across_tables(group: str, key: str, qkey: str, rows_by_name: dict, id_prefi
     for name, r in rows_by_name.items():
         cells = [_first(r, ks) for ks in (MACHINE_KEYS, MODEM_KEYS, OBSERVER_KEYS)]
         src = next((s for _t, s in cells if s.startswith("test:")), "")
-        href = _test_href(src) if src else "../sheets/cheatsheet.html"
+        href = _test_href(src) if src else "../tables/cheatsheet.html"
         rows.append((Row([_sheet_tex(name)] + [_sheet_tex(t) if t else "—" for t, _s in cells], href, src), f"{id_prefix}:{name}"))
     parts = _chunks(rows)
     return [Table(group, f"{key}-{i + 1}" if len(parts) > 1 else key, sw(qkey) + _part(i + 1, len(parts)), _h("tb.h_across"),
@@ -414,7 +414,7 @@ def _big_across_tables(group: str, key: str, qkey: str, names: list[str]) -> lis
                         t = c[0]
                         break
             cells.append(_sheet_tex(t) if t else "—")
-        rows.append(Row([_sheet_tex(name)] + cells, "../sheets/cheatsheet-big.html", "One-page table"))
+        rows.append(Row([_sheet_tex(name)] + cells, "../tables/cheatsheet-big.html", "One-page table"))
         covers.add(f"big:{name}")
     return [Table(group, key, sw(qkey), _h("tb.h_across"), rows, covers, sw("tb.n_big"))]
 
@@ -428,13 +428,13 @@ def _sheet_tables() -> dict[str, list[Table]]:
     crow, ccov = [], set()
     for c in V.corners():
         if c.laws:
-            crow.append(Row([", ".join(c.names) or "·", ", ".join(c.laws), str(c.u)], "../sheets/cheatsheet-unskewed.html", "Machine view"))
+            crow.append(Row([", ".join(c.names) or "·", ", ".join(c.laws), str(c.u)], "../tables/cheatsheet-unskewed.html", "Machine view"))
             ccov |= {f"law:{lw}" for lw in c.laws}
     for i, p in enumerate(parts := _chunks(crow)):
         out["laws"].append(Table("laws", f"views-{i + 1}", sw("tb.q_views") + _part(i + 1, len(parts)), _h("tb.h_views"), p,
                                  ccov if i == 0 else set(), sw("tb.n_views")))
     brow = [Row([b.law, Tex("$" + V.FORM_TEX.get(b.law, "") + "$") if V.FORM_TEX.get(b.law) else "—", b.axis],
-                "../sheets/cheatsheet-unskewed.html", "Machine view") for b in V.in_between()]
+                "../tables/cheatsheet-unskewed.html", "Machine view") for b in V.in_between()]
     out["laws"].append(Table("laws", "in-between", sw("tb.q_between"), _h("tb.h_between"), brow,
                              {f"law:{b.law}" for b in V.in_between()}, sw("tb.n_views")))
     # numbers: the universe in Planck units
@@ -454,7 +454,7 @@ def _sheet_tables() -> dict[str, list[Table]]:
         st, txt, ptrs = first_entry.get(concept, (birth, "", ()))
         src = next((p for p in ptrs if p.startswith("test:")), "")
         mrow.append((Row([_sheet_tex(concept), Tex(f"$E_{{{st}}}$"), _sheet_tex(txt) if txt else "—"],
-                         _test_href(src) if src else "../sheets/cheatsheet-unskewed.html", src), f"machine:{concept}"))
+                         _test_href(src) if src else "../tables/cheatsheet-unskewed.html", src), f"machine:{concept}"))
     for i, p in enumerate(parts := _chunks(mrow)):
         out["storeys"].append(Table("storeys", f"machine-{i + 1}", sw("tb.q_machine") + _part(i + 1, len(parts)), _h("tb.h_machine"),
                                     [r for r, _ in p], {c for _, c in p}, sw("tb.n_machine")))

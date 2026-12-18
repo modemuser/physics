@@ -31,7 +31,7 @@ AXE_SAMPLE = (
     "hypercube/index.html",
     "visuals/index.html",
     "claims/CRY-2094.html",
-    "sheets/cheatsheet.html",
+    "tables/cheatsheet.html",
 )
 AXE_SEARCH = (
     os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"),

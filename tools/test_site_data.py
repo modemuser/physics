@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that generated site/sheets/ and site/status/ JSON data matches the physics package and registry."""
+"""Verify that generated site/tables/ and site/status/ JSON data matches the physics package and registry."""
 from __future__ import annotations
 
 import collections
@@ -31,7 +31,7 @@ from site_common import SITE_SUBTITLE, SITE_TITLE  # noqa: E402
 
 def check_sheets(site_dir: str) -> None:
     from site_common import SITE_SECTIONS
-    data = json.load(open(os.path.join(site_dir, "sheets", "sheets.json"), encoding="utf-8"))
+    data = json.load(open(os.path.join(site_dir, "tables", "sheets.json"), encoding="utf-8"))
     big_rows = [r for _, rs in C.BIG_GROUPS for r in rs]
     big_filled = sum(C.big_cell(r, k, n) is not None for r in big_rows for k, n, _ in C.BIG_COLUMNS)
     assert data["big"]["rows"] == len(big_rows), data["big"]
@@ -41,42 +41,42 @@ def check_sheets(site_dir: str) -> None:
     assert data["tables"]["concepts"]["rows"] == len(C.ROWS)
     assert data["tables"]["things"]["rows"] == len(C.THINGS)
     assert data["tables"]["constants"]["rows"] == len(C.CONSTANTS)
-    assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.html"))
-    pdg_html = open(os.path.join(site_dir, "sheets", "pdg.html"), encoding="utf-8").read()
+    assert os.path.isfile(os.path.join(site_dir, "tables", "pdg.html"))
+    pdg_html = open(os.path.join(site_dir, "tables", "pdg.html"), encoding="utf-8").read()
     assert "<h1>PDG particles sheet</h1>" in pdg_html
     assert "class='breadcrumb'" in pdg_html
     # The three sheets (One-page table, By subject, Machine view) are item pages under Tables (16 Dec): not in the
     # Tools bar, each reached from the Tables page, each with both HTML and PDF
     tools_sec = dict((s[0], s[3]) for s in SITE_SECTIONS)["tools"]
-    assert not [h for _k, _, h in tools_sec if h.startswith("sheets/") and h != "sheets/index.html"], tools_sec
+    assert not [h for _k, _, h in tools_sec if h.startswith("tables/") and h != "tables/index.html"], tools_sec
     menu_sheet_hrefs = ["cheatsheet-unskewed.html", "cheatsheet.html", "cheatsheet-big.html"]
     for html_name in menu_sheet_hrefs:
-        assert os.path.isfile(os.path.join(site_dir, "sheets", html_name)), html_name
+        assert os.path.isfile(os.path.join(site_dir, "tables", html_name)), html_name
         pdf_name = html_name.replace(".html", ".pdf")
         if os.path.isfile(os.path.join(ROOT, "sheets", pdf_name)):
-            assert os.path.isfile(os.path.join(site_dir, "sheets", pdf_name)), pdf_name
-    unskew_html = open(os.path.join(site_dir, "sheets", "cheatsheet-unskewed.html"), encoding="utf-8").read()
+            assert os.path.isfile(os.path.join(site_dir, "tables", pdf_name)), pdf_name
+    unskew_html = open(os.path.join(site_dir, "tables", "cheatsheet-unskewed.html"), encoding="utf-8").read()
     for n in ("1", "2", "3"):
         assert f"<span class='num'>{n}</span>" in unskew_html, f"unskewed sheet missing section {n}"
-    sheets_idx = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    sheets_idx = open(os.path.join(site_dir, "tables", "index.html"), encoding="utf-8").read()
     doors_html = sheets_idx.split('<section class="doors">', 1)[1].split("</section>", 1)[0]
     door_html_links = re.findall(r'<div class="links"><a href="([^"]+\.html)">', doors_html)
     assert set(door_html_links) == set(menu_sheet_hrefs), (door_html_links, menu_sheet_hrefs)
     for name in ("cheatsheet-unskewed.pdf", "machine.pdf", "views.pdf", "rotation.pdf"):
         if os.path.isfile(os.path.join(ROOT, "sheets", name)):
-            assert os.path.isfile(os.path.join(site_dir, "sheets", name)), name
+            assert os.path.isfile(os.path.join(site_dir, "tables", name)), name
             assert f"href='{name}'" in sheets_idx, name
     assert "the machine, the views, the rotation" in sheets_idx.lower()
     assert "textbook-facing" in sheets_idx
     if os.path.isfile(os.path.join(ROOT, "sheets", "cheatsheet-unskewed.pdf")):
         assert doors_html.index("cheatsheet-unskewed.pdf") < doors_html.index("cheatsheet.html")
     if os.path.isfile(os.path.join(ROOT, "sheets", "pdg.json")):
-        assert os.path.isfile(os.path.join(site_dir, "sheets", "pdg.json"))
-        assert json.load(open(os.path.join(site_dir, "sheets", "pdg.json"), encoding="utf-8")) == json.load(
+        assert os.path.isfile(os.path.join(site_dir, "tables", "pdg.json"))
+        assert json.load(open(os.path.join(site_dir, "tables", "pdg.json"), encoding="utf-8")) == json.load(
             open(os.path.join(ROOT, "sheets", "pdg.json"), encoding="utf-8")
         )
         assert "href='pdg.json'" in sheets_idx
-    nist_html_path = os.path.join(site_dir, "sheets", "nist.html")
+    nist_html_path = os.path.join(site_dir, "tables", "nist.html")
     if os.path.isfile(nist_html_path):
         nist_sheet = open(nist_html_path, encoding="utf-8").read()
         assert "href='../status/nist.html'" in nist_sheet
@@ -84,8 +84,8 @@ def check_sheets(site_dir: str) -> None:
         assert SITE_TITLE in nist_sheet.split("</title>", 1)[0]
         assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
         status_nist = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
-        assert "href='../sheets/nist.html'" in status_nist
-    assert not os.path.exists(os.path.join(site_dir, "sheets", "hypercube.html"))
+        assert "href='../tables/nist.html'" in status_nist
+    assert not os.path.exists(os.path.join(site_dir, "tables", "hypercube.html"))
     assert "has_hypercube" not in data
     hc_path = os.path.join(site_dir, "hypercube", "index.html")
     assert os.path.isfile(hc_path), f"missing {hc_path}"
@@ -93,7 +93,7 @@ def check_sheets(site_dir: str) -> None:
     assert SITE_TITLE in hc.split("</title>", 1)[0]
     assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
     assert "class='breadcrumb'" not in hc
-    assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
+    assert "hypercube.html" not in [href.removeprefix("tables/") for _, _, href in tools_sec]
     sheets_body = sheets_idx.split('<section class="doors">', 1)[1]
     assert sheets_body.count("href='../hypercube/index.html'") + sheets_body.count('href="../hypercube/index.html"') == 1
     assert 'class="quick-links"' not in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
@@ -282,11 +282,11 @@ def check_titles(site_dir: str) -> None:
         os.path.join("status", "planck.html"),
         os.path.join("status", "laws.html"),
         os.path.join("status", "observations.html"),
-        os.path.join("sheets", "index.html"),
-        os.path.join("sheets", "cheatsheet.html"),
-        os.path.join("sheets", "cheatsheet-big.html"),
-        os.path.join("sheets", "nist.html"),
-        os.path.join("sheets", "pdg.html"),
+        os.path.join("tables", "index.html"),
+        os.path.join("tables", "cheatsheet.html"),
+        os.path.join("tables", "cheatsheet-big.html"),
+        os.path.join("tables", "nist.html"),
+        os.path.join("tables", "pdg.html"),
         os.path.join("paper", "index.html"),
     ]
     for rel in pages:
@@ -555,7 +555,7 @@ def check_nav(site_dir: str) -> None:
     assert not missing, f"contents links with no heading: {missing[:5]}"
     # Every built Tools section page carries the exact Tools second bar in order (the holodeck is parked, 16 Dec)
     expected_tools_labels = ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"]
-    for rel in ("sheets/index.html", "hypercube/index.html", "feynman.html", "dependence.html", "visuals/index.html"):
+    for rel in ("tables/index.html", "hypercube/index.html", "feynman.html", "dependence.html", "visuals/index.html"):
         tpage = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         m_sub = re.search(r"<div class=['\"]subbar(?: fixed)?['\"]><div class=['\"]subbar-in['\"]><p class=['\"]subnav['\"]>(.*?)</p>", tpage, re.S)
         assert m_sub, f"{rel}: missing Tools .subbar/.subnav"
@@ -565,7 +565,7 @@ def check_nav(site_dir: str) -> None:
     # Every section page puts the section line in a .subbar right after </header>, before the page title
     for rel in (
         "note.html", "book.html", "method.html", "progress.html", "proofs.html",
-        "feynman.html", "dependence.html", "sheets/index.html", "visuals/index.html", "hypercube/index.html",
+        "feynman.html", "dependence.html", "tables/index.html", "visuals/index.html", "hypercube/index.html",
         "status/index.html", "status/iaea.html", "status/nist.html", "status/pdg.html",
         "status/codata.html", "status/planck.html", "status/laws.html", "status/observations.html",
     ):
@@ -587,9 +587,9 @@ def check_nav(site_dir: str) -> None:
     with tempfile.TemporaryDirectory() as td:
         for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
                     "method.html", "feynman.html", "how-it-was-made.html", "progress.html",
-                    "proofs.html", "proofs-old.html", "visuals/index.html", "sheets/index.html",
-                    "sheets/cheatsheet-unskewed.html", "sheets/cheatsheet.html", "sheets/cheatsheet-big.html",
-                    "hypercube/index.html", "sheets/pdg.html", "sheets/nist.html",
+                    "proofs.html", "proofs-old.html", "visuals/index.html", "tables/index.html",
+                    "tables/cheatsheet-unskewed.html", "tables/cheatsheet.html", "tables/cheatsheet-big.html",
+                    "hypercube/index.html", "tables/pdg.html", "tables/nist.html",
                     "status/index.html", "status/pdg.html", "status/nist.html", "status/iaea.html",
                     "status/codata.html", "status/planck.html", "claims/index.html"):
             p = os.path.join(td, rel)
@@ -626,9 +626,9 @@ def check_nav(site_dir: str) -> None:
 
 
 SHEET_ITEM_PAGES = (
-    ("sheets/cheatsheet-big.html", "One-page table"),
-    ("sheets/cheatsheet.html", "By subject"),
-    ("sheets/cheatsheet-unskewed.html", "Machine view"),
+    ("tables/cheatsheet-big.html", "One-page table"),
+    ("tables/cheatsheet.html", "By subject"),
+    ("tables/cheatsheet-unskewed.html", "Machine view"),
 )
 
 
@@ -647,7 +647,7 @@ def check_tools_section(site_dir: str) -> None:
     from site_common import SITE_NAV_ITEMS, SITE_SECTIONS
     tools_row = dict((s[0], s) for s in SITE_SECTIONS)["tools"]
     assert [lab for _k, lab, _h in tools_row[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], tools_row[3]
-    assert tools_row[3][1][2] == "sheets/index.html" and tools_row[3][0][2] == "visuals/index.html", tools_row[3]
+    assert tools_row[3][1][2] == "tables/index.html" and tools_row[3][0][2] == "visuals/index.html", tools_row[3]
     assert dict((k, h) for k, _l, h in SITE_NAV_ITEMS)["tools"] == "visuals/index.html"   # Tools opens Visuals (18 Dec)
     idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     m_bar = re.search(r"<nav class='sitenav'[^>]*>(.*?)</nav>", idx, re.S)
@@ -655,13 +655,13 @@ def check_tools_section(site_dir: str) -> None:
     nav_doc = open(os.path.join(ROOT, "docs", "SITE-NAV.md"), encoding="utf-8").read()
     assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams · Dependence`" in nav_doc
     # the three sheets: item pages under Tables, a breadcrumb back to Tables, no second bar
-    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    tables = open(os.path.join(site_dir, "tables", "index.html"), encoding="utf-8").read()
     for rel, label in SHEET_ITEM_PAGES:
         page = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         assert "class='subnav'" not in page, f"{rel}: an item page under Tables carries no second bar"
         m_crumb = re.search(r"<p class='breadcrumb'[^>]*>(.*?)</p>", page, re.S)
         assert m_crumb and "href='index.html'>Tables</a>" in m_crumb.group(1) and label in m_crumb.group(1), rel
-        name = rel.removeprefix("sheets/")
+        name = rel.removeprefix("tables/")
         assert f"href='{name}'" in tables or f'href="{name}"' in tables, rel
     # the Tables page's meat: the book's three-sides table, its three columns and every block heading
     cols, blocks = three_sides_from_tex()
@@ -669,7 +669,7 @@ def check_tools_section(site_dir: str) -> None:
     assert len(blocks) >= 5, blocks
     # the three sides come as small tables, one a block (16 Dec), between id='three-sides' and the storeys' table
     m_ts = re.search(r"id=['\"]three-sides['\"](.*?)id=['\"]t-storeys['\"]", tables, re.S)
-    assert m_ts, "sheets/index.html: no id='three-sides' before the storeys (the book's three-sides table)"
+    assert m_ts, "tables/index.html: no id='three-sides' before the storeys (the book's three-sides table)"
     ts = m_ts.group(1)
     assert "<table" in ts, "the three-sides section has no table"
     ts_text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", ts)).split())
@@ -1234,10 +1234,10 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
     """Item 4: article.html and letter.html render 'The sheets' from package tables, and Big Sheet pans & zooms."""
     art_p = os.path.join(site_dir, "article.html")
     let_p = os.path.join(site_dir, "letter.html")
-    big_p = os.path.join(site_dir, "sheets", "cheatsheet-big.html")
+    big_p = os.path.join(site_dir, "tables", "cheatsheet-big.html")
     assert os.path.isfile(art_p), "site/article.html missing (run scripts/webbook.py)"
     assert os.path.isfile(let_p), "site/letter.html missing (run scripts/webbook.py)"
-    assert os.path.isfile(big_p), "site/sheets/cheatsheet-big.html missing"
+    assert os.path.isfile(big_p), "site/tables/cheatsheet-big.html missing"
 
     art = open(art_p, encoding="utf-8").read()
     assert 'id="the-sheets"' in art and 'class="paper-sheets"' in art, "article.html missing .paper-sheets under #the-sheets"
@@ -1245,17 +1245,17 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
     assert 'class="big-sheet-pz"' in art and "big-pz-in" in art and "big-pz-out" in art, (
         "article.html missing pan-zoom Big Sheet"
     )
-    assert 'href="sheets/cheatsheet.html"' in art and 'href="sheets/cheatsheet-big.html"' in art
+    assert 'href="tables/cheatsheet.html"' in art and 'href="tables/cheatsheet-big.html"' in art
 
     let = open(let_p, encoding="utf-8").read()
     assert 'id="the-sheets"' in let and 'class="paper-sheets"' in let, "letter.html missing .paper-sheets under #the-sheets"
     assert let.index('id="the-sheets"') < let.index('class="paper-sheets"')
     assert "cond-series" in let and "cond-star" in let, "letter.html missing condensed sheets tables"
-    assert 'href="sheets/cheatsheet-big.html"' in let
+    assert 'href="tables/cheatsheet-big.html"' in let
 
     big = open(big_p, encoding="utf-8").read()
     assert 'class="big-sheet-pz"' in big and "big-pz-in" in big and "big-sheet-viewport" in big, (
-        "sheets/cheatsheet-big.html must wrap Big Sheet in pan-and-zoom .big-sheet-pz"
+        "tables/cheatsheet-big.html must wrap Big Sheet in pan-and-zoom .big-sheet-pz"
     )
     assert r"4\sigma_e\sigma_o" in big and r"mass <span class='math inline'>\(4\alpha\omega\)</span>" not in big and "4αω" not in big, (
         "Big sheet row header must use 4\\sigma_e\\sigma_o rather than 4\\alpha\\omega"
@@ -1443,7 +1443,7 @@ global.Response = class { constructor(buf) { this.buf = buf; } async text() { re
 START_CHOICES = (   # (site word of the label, target): the note, the visuals, the tables (the owner, 18 Dec)
     ("home.start_note", "note.html"),
     ("home.start_visuals", "visuals/index.html"),
-    ("home.start_tables", "sheets/index.html"),
+    ("home.start_tables", "tables/index.html"),
 )
 START_LONGER = (("home.start_letter", "letter.html"), ("home.start_article", "article.html"),
                 ("home.start_book", "book.html"))
@@ -1453,7 +1453,7 @@ def check_start_here_card(site_dir: str) -> None:
     """Target (the owner, 18 Dec: "On the home page, there's this box, start here, 3 ways in. I think it should be the
     note, the visuals, and the tables. And then the longer forms maybe as an addendum"): the front page's newcomer
     card offers three ways in, in this order, each label a site word with a one-line description: the note (with its
-    reading time), the visuals (visuals/index.html), the tables (sheets/index.html, with the measured comparisons).
+    reading time), the visuals (visuals/index.html), the tables (tables/index.html, with the measured comparisons).
     The longer forms (the letter, the article, the book, each with its reading time) follow as one short addendum
     line under the three, not as a fourth choice. It does not send a newcomer into the book first."""
     from site_words import sw
@@ -2003,7 +2003,7 @@ def check_laws_table_derived_in(site_dir: str) -> None:
     cell is a link to that section in the book that resolves in the built site (check_urls' own reading of ids)."""
     from check_urls import parse_ids
     from site_words import sw
-    tables = open(os.path.join(site_dir, "sheets", "index.html"), encoding="utf-8").read()
+    tables = open(os.path.join(site_dir, "tables", "index.html"), encoding="utf-8").read()
     sec = re.search(r"<section class='small-table' id='t-laws-1'.*?</section>", tables, re.S)
     assert sec, "Tables has no first laws table (t-laws-1)"
     q = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h3>(.*?)</h3>", sec.group(0), re.S).group(1)))
@@ -2018,7 +2018,7 @@ def check_laws_table_derived_in(site_dir: str) -> None:
             m = re.fullmatch(r"<a href='([^']+)'>([^<]+)</a>", tds[0].strip())
             assert m, f"a 'derived in' cell is not a link: {tds[0]!r}"
             path, _, anchor = m.group(1).partition("#")
-            target = os.path.normpath(os.path.join(site_dir, "sheets", path))
+            target = os.path.normpath(os.path.join(site_dir, "tables", path))
             assert os.path.isfile(target), f"{m.group(1)} does not resolve"
             if target not in ids_cache:
                 ids_cache[target] = parse_ids(open(target, encoding="utf-8").read())
@@ -2189,7 +2189,7 @@ def check_no_page_prints_its_own_address(site_dir: str) -> None:
     site's own address as text (the PDFs keep it: they travel without an address bar); and the dependence page
     lists no shell commands (they read like instructions to an agent; a tool says how it is run)."""
     for rel in ("index.html", "note.html", "letter.html", "article.html", "book.html", "questions.html",
-                "status/index.html", "sheets/index.html", "dependence.html", "method.html", "feynman.html"):
+                "status/index.html", "tables/index.html", "dependence.html", "method.html", "feynman.html"):
         txt = open(os.path.join(site_dir, rel), encoding="utf-8").read()
         body = re.sub(r"<(script|style)\b.*?</\1>", " ", txt.split("<body", 1)[-1], flags=re.S)
         shown = re.sub(r"<[^>]+>", " ", body)
@@ -2220,8 +2220,26 @@ def check_section_count_word() -> None:
     assert out == ["0 sections", "1 section", "2 sections", "7 sections"], out
 
 
+def check_the_tables_address(site_dir: str) -> None:
+    """The Tables pages stand at tables/, the name the menu gives them: tables/index.html is there, the site has no
+    sheets/ directory, and no generated page links to sheets/ (the address was never published: no forwarding page)."""
+    assert os.path.isfile(os.path.join(site_dir, "tables", "index.html")), "site/tables/index.html missing"
+    assert not os.path.exists(os.path.join(site_dir, "sheets")), "site/sheets/ must not exist: the address is tables/"
+    href_re = re.compile(r"""(?:href|src)\s*=\s*["']([^"'#?]*)""")
+    bad = []
+    for p in sorted(glob.glob(os.path.join(site_dir, "**", "*.html"), recursive=True)):
+        txt = open(p, encoding="utf-8", errors="replace").read()
+        for h in href_re.findall(txt):
+            if h.startswith("sheets/") or "/sheets/" in h:
+                if "github.com/" in h or "/observer/sheets/" in h:   # the repository's own folders keep their names
+                    continue
+                bad.append(f"{os.path.relpath(p, site_dir)}: {h}")
+    assert not bad, f"{len(bad)} links to sheets/ on the site, the first: {bad[:10]}"
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
+    check_the_tables_address(site_dir)
     check_sheets(site_dir)
     check_iaea(site_dir)
     check_nist(site_dir)

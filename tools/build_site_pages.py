@@ -934,7 +934,7 @@ def build_index(root: str, site_dir: str) -> None:
   <div class="start-choices">
     <p class="start-choice"><a href="note.html">{sw_html('home.start_note')}</a>: {sw_html('home.start_note_desc')} <span class='start-length'>{_start_length(lengths['note'])}</span>.</p>
     <p class="start-choice"><a href="visuals/index.html">{sw_html('home.start_visuals')}</a>: {sw_html('home.start_visuals_desc')}.</p>
-    <p class="start-choice"><a href="sheets/index.html">{sw_html('home.start_tables')}</a>: {sw_html('home.start_tables_desc')} <a href="status/index.html">{sw_html('home.start_tables_status')}</a>.</p>
+    <p class="start-choice"><a href="tables/index.html">{sw_html('home.start_tables')}</a>: {sw_html('home.start_tables_desc')} <a href="status/index.html">{sw_html('home.start_tables_status')}</a>.</p>
   </div>
   <p class="start-more">{sw_html('home.start_longer')}, {sw_html('home.start_longer_desc')} {longer_html}.</p>
 </section>

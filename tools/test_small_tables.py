@@ -6,7 +6,7 @@
     test_every_row_links_its_claim_or_test       the first cell of every row is a link
     test_every_old_sheet_row_is_in_a_small_table every row of By subject, One-page table and Machine view is in a small
                                                  table or in LEFT_OUT with a reason (a target, reached 16 Dec)
-    test_the_tables_page_draws_every_table       site/sheets/index.html holds every table's section (needs a built site)
+    test_the_tables_page_draws_every_table       site/tables/index.html holds every table's section (needs a built site)
 
     python tools/test_small_tables.py
 """
@@ -75,12 +75,12 @@ def test_every_old_sheet_row_is_in_a_small_table() -> None:
 
 
 def test_the_tables_page_draws_every_table() -> None:
-    page = os.path.join(ROOT, "site", "sheets", "index.html")
+    page = os.path.join(ROOT, "site", "tables", "index.html")
     if not os.path.isfile(page):
         return
     txt = open(page, encoding="utf-8").read()
     for t in _tables():
-        assert f"id='t-{t.key}'" in txt, f"sheets/index.html lacks the table {t.key}"
+        assert f"id='t-{t.key}'" in txt, f"tables/index.html lacks the table {t.key}"
     order = [txt.index(f"id='t-{t.key}'") for t in _tables()]
     assert order == sorted(order), "the small tables are not in the page's order"
     assert txt.index("id='t-") < txt.index('<section class="doors">'), "the small tables come before the sheets"

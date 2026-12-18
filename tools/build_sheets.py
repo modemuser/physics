@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/sheets/ from physics.observer.sheets.cheatsheet (read-only) and copy built PDFs / sheets/nist.html.
+"""Build site/tables/ from physics.observer.sheets.cheatsheet (read-only) and copy built PDFs / sheets/nist.html.
 
 Never modifies physics/observer/sheets/cheatsheet.py, tools/cheatsheet.py, or sheets/nist.html.
 """
@@ -269,9 +269,9 @@ def render_article_sheets_html(prefix: str = "") -> str:
     """Render 'The sheets' body for article.html: pan-zoom Big Sheet, A3 tables, and sheet links."""
     links = (
         '<p class="paper-sheets-links">'
-        f'<a href="{prefix}sheets/cheatsheet.html">{sw_html("sh.paper_open_a3")}</a> · '
-        f'<a href="{prefix}sheets/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
-        f'<a href="{prefix}sheets/cheatsheet-big.pdf">{sw_html("sh.paper_open_big_pdf")}</a></p>'
+        f'<a href="{prefix}tables/cheatsheet.html">{sw_html("sh.paper_open_a3")}</a> · '
+        f'<a href="{prefix}tables/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
+        f'<a href="{prefix}tables/cheatsheet-big.pdf">{sw_html("sh.paper_open_big_pdf")}</a></p>'
     )
     parts = [
         '<section class="paper-sheets">',
@@ -351,8 +351,8 @@ def render_condensed_sheets_html(prefix: str = "") -> str:
 
     links = (
         '<p class="paper-sheets-links">'
-        f'<a href="{prefix}sheets/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
-        f'<a href="{prefix}sheets/sheet-condensed.pdf">{sw_html("sh.paper_open_cond_pdf")}</a></p>'
+        f'<a href="{prefix}tables/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
+        f'<a href="{prefix}tables/sheet-condensed.pdf">{sw_html("sh.paper_open_cond_pdf")}</a></p>'
     )
     parts = [
         '<section class="paper-sheets">',
@@ -931,7 +931,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     root = os.path.abspath(a.root)
-    out_dir = os.path.abspath(a.out or os.path.join(root, "site", "sheets"))
+    out_dir = os.path.abspath(a.out or os.path.join(root, "site", "tables"))
     os.makedirs(out_dir, exist_ok=True)
 
     pdfs = copy_or_compile_pdfs(root, out_dir, tex=not a.no_tex)

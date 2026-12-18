@@ -2063,7 +2063,7 @@ def render_index_html(sheet: dict) -> str:
       </div>
     </div>
 
-    <p class='meta-line'>{sw_html('hd.grid_moved')} <a href='../sheets/cheatsheet-big.html'>{sw_html('nav.one_page_table')}</a>.</p>
+    <p class='meta-line'>{sw_html('hd.grid_moved')} <a href='../tables/cheatsheet-big.html'>{sw_html('nav.one_page_table')}</a>.</p>
   </section>
 
   <section id='hd-cell-view' hidden>

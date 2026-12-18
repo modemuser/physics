@@ -93,7 +93,7 @@ BATCH15_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view: leptons phase sigma_e sigma_o = 2/9"),
     ("article-sheets", "article.html#the-sheets", "Article: The sheets with pan-zoom Big Sheet"),
     ("letter-sheets", "letter.html#the-sheets", "Letter: The sheets with condensed tables"),
-    ("big-sheet", "sheets/cheatsheet-big.html", "Sheets: pan-zoom Big Sheet"),
+    ("big-sheet", "tables/cheatsheet-big.html", "Sheets: pan-zoom Big Sheet"),
 )
 
 BATCH16_CAPTURES: tuple[tuple[str, str, str], ...] = (
@@ -102,8 +102,8 @@ BATCH16_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("status-iaea", "status/iaea.html", "Status IAEA: scaled to +/-1.23% showing shell closures"),
     ("status-nist", "status/nist.html", "Status NIST: scaled to +/-8.25% periodic table"),
     ("folded-sections", "letter.html", "Folding toggles on right of numbered section titles"),
-    ("sheets-index", "sheets/index.html", "Sheets: 3 matching sheets and related links once"),
-    ("sheets-unskewed", "sheets/cheatsheet-unskewed.html", "Sheets: unskewed HTML view beside PDF"),
+    ("sheets-index", "tables/index.html", "Sheets: 3 matching sheets and related links once"),
+    ("sheets-unskewed", "tables/cheatsheet-unskewed.html", "Sheets: unskewed HTML view beside PDF"),
     ("method-map", "method.html", "Method: sub-menu carrying Map and Crystal"),
     ("one-map", "progress.html", "Map: moved under Method"),
     ("koide-view", "holodeck/index.html#const-lepton-ratios/waves", "Koide view: MathJax delta = sigma_e sigma_o = 2/9 and subscripts"),
@@ -151,7 +151,7 @@ BATCH23_CAPTURES: tuple[tuple[str, str, str], ...] = (
     ("progress", "progress.html", "Progress: records through time and records graph"),
     ("proofs", "proofs.html", "Proofs: Lean theorem graph"),
     ("book", "book.html", "Book: second bar and claim marks"),
-    ("tools-tables", "sheets/index.html", "Tools: Tables overview"),
+    ("tools-tables", "tables/index.html", "Tools: Tables overview"),
 )
 
 _SCROLL_DRILLDOWN_JS = (

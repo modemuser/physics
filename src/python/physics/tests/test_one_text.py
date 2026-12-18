@@ -798,7 +798,7 @@ def test_the_article_keeps_its_cadence_6() -> None:
 # repository is, how to use it, how to contribute. Its example code runs, its links resolve, and it points to every
 # way in that the home page offers.
 README_WAYS_IN = ("note.html", "letter.html", "article.html", "book.html", "answers.html", "questions.html",
-                  "visuals/index.html", "sheets/index.html", "method.html")
+                  "visuals/index.html", "tables/index.html", "method.html")
 
 
 def _readme() -> str:

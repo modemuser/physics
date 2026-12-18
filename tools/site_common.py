@@ -2043,7 +2043,7 @@ SITE_SECTIONS = (
     )),
     ("tools", sw("nav.tools"), "visuals/index.html", (   # Tools opens the visuals (the owner, 18 Dec)
         ("visuals", sw("nav.visuals"), "visuals/index.html"),      # first in the submenu (the owner, 18 Dec)
-        ("tables", sw("nav.tables"), "sheets/index.html"),
+        ("tables", sw("nav.tables"), "tables/index.html"),
         ("hypercube", sw("nav.hypercube"), "hypercube/index.html"),
         ("feynman", sw("nav.feynman"), "feynman.html"),
         ("dependence", sw("nav.dependence"), "dependence.html"),
@@ -2063,7 +2063,7 @@ SITE_NAV_EXTERNAL = (("repo", "GitHub", REPO_URL),)
 
 # Which menu item a page belongs to, by its address in site/ (first match wins).
 _SECTION_RULES = (
-    ("claims/", "claims"), ("sheets/nist.html", "status"), ("sheets/", "tools"), ("status/", "status"),
+    ("claims/", "claims"), ("tables/nist.html", "status"), ("tables/", "tools"), ("status/", "status"),
     ("visuals/", "tools"), ("hypercube/", "tools"), ("sims/", "tools"),
     ("paper/", "read"), ("s/", "read"), ("book/", "read"),
     ("index.html", "home"),

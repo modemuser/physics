@@ -1035,7 +1035,7 @@ def render_nist_html(nist: dict, sb_data: dict | None = None) -> str:
         "match": sw("st.nist_cfg_match"),
         "diff": sw("st.nist_cfg_diff"),
     }, separators=(",", ":"))
-    nist_sheet_link = " · <a href='../sheets/nist.html'>" + sw_html("st.nist_periodic_link") + "</a>" if nist.get("has_nist_sheet") else ""
+    nist_sheet_link = " · <a href='../tables/nist.html'>" + sw_html("st.nist_periodic_link") + "</a>" if nist.get("has_nist_sheet") else ""
     nist_parts = ((sb_data or {}).get("datasets", {}).get("nist", {}) or {}).get("nist_parts")
     cov_pct = f"{nist['coverage'] * 100:.1f}%"
     if nist_parts:
@@ -1452,7 +1452,7 @@ def render_pdg_html(pdg: dict, root: str = ROOT, sb_data: dict | None = None) ->
 <header class="hero">
   <h1>{html.escape(pdg.get('title') or sw('st.pdg_title'))}</h1>
   <p class="lead">{sw_html('st.pdg_lead')} (<code>physics.observer.particles.pdg_views</code>, <code>physics.data.pdg</code>)</p>
-  <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../sheets/pdg.json">sheets/pdg.json</a></p>
+  <p class="meta-line">Data: <a href="pdg.json">pdg.json</a> · <a href="../tables/pdg.json">tables/pdg.json</a></p>
 </header>
 <div class="table-scroll"><table class="data summary-table">
   <thead><tr><th>Summary</th><th class="num">Value</th><th>Detail</th></tr></thead>

@@ -19,7 +19,7 @@
 #   tools/build_visuals.py   site/visuals/index.html (Visuals, one page: machine, modem, spacetime, stages; built by
 #                            visuals/modem/build.py from the package, after the pages)
 #   tools/claim_pages.py     site/claims/<ID>.html, one page a record
-#   tools/build_sheets.py    site/sheets/ (cheat sheets and NIST sheet when present)
+#   tools/build_sheets.py    site/tables/ (cheat sheets and NIST sheet when present)
 #   tools/build_status.py    site/status/ (IAEA, NIST, PDG slot, open problems, trends)
 #   tools/build_feynman_page.py site/feynman.html (Feynman diagrams drawn from physics.modem.screen.feynman's histories)
 #   tools/build_dependence_page.py site/dependence.html (which setting of the ledger reaches which part, from the fuzz run)
@@ -104,8 +104,8 @@ pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/que
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
 sheet_pdfs=(paper/sheets/sheet-*.pdf)
 if [ "${#sheet_pdfs[@]}" -gt 0 ]; then
-  mkdir -p "$SITE/sheets"
-  cp -f "${sheet_pdfs[@]}" "$SITE/sheets/"
+  mkdir -p "$SITE/tables"
+  cp -f "${sheet_pdfs[@]}" "$SITE/tables/"
 fi
 named=(paper/Counts-and-Reflections-*.pdf)
 if [ "${#named[@]}" -gt 0 ]; then

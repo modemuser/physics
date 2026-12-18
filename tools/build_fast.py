@@ -2,7 +2,7 @@
 """The generators of the site side by side, for tools/build_site.sh --fast (the fast loop for clicking through).
 
 The generators write different folders of site/ (checked when this was written, 16 Dec: webbook the papers and
-site/book/, claim_pages site/claims/, build_sheets site/sheets/, build_status site/status/, the Feynman page
+site/book/, claim_pages site/claims/, build_sheets site/tables/, build_status site/status/, the Feynman page
 site/feynman.html, the dependence page site/dependence.html, hypercube site/hypercube/). One thing is shared: the pages that link into
 the book read site/book/anchors.json, which the book writes; they wait for it (tools/book_pages.py, BOOK_ANCHORS_READY),
 so they can start at once and do their own work while the book is made.

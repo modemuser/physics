@@ -17,7 +17,7 @@ Targets (each a test below):
   - the helper (site_common.mark_tests): one test is [T] with the link on the T; n tests are [T 1 .. n], each number a
     link; the hover title is the test's name in readable words with the module's short path after it;
   - on every built page under site/, the visible body text (outside the foot, scripts and styles) holds no raw test
-    name: no identifier test_<words> and no path tests/<...>.py. Exempt: the Tables pages (site/sheets/), whose
+    name: no identifier test_<words> and no path tests/<...>.py. Exempt: the Tables pages (site/tables/), whose
     tables list tests as their data; a shell command in <code> (python -m ...), which is code to type, not a name cited;
   - every link to a test in the body is a [T] mark: inside a .wbmk-T bracket, its text T or a place number, with a
     title in readable words (no underscore before the module's path);
@@ -49,7 +49,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 from physics.tests.targets import run_module  # noqa: E402
 
 SITE = os.environ.get("SITE_DIR", os.path.join(ROOT, "site"))
-EXEMPT_DIRS = ("sheets/",)          # the Tables pages list tests as their data
+EXEMPT_DIRS = ("tables/",)          # the Tables pages list tests as their data
 RAW_RE = re.compile(r"\btest_[a-z0-9_]+|\btests/[A-Za-z0-9_./]*\btest_\w+\.py")
 TEST_HREF_RE = re.compile(r"/src/python/physics/tests(?:/|$|#)")
 A_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S | re.I)

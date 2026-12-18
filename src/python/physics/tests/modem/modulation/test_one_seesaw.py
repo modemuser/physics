@@ -152,8 +152,12 @@ def test_the_seesaw_pivot_is_the_planck_mass_halved_by_the_inverse_fine_structur
 @expected_failure("log2(m_p m_e/m_P^2) = -137.835; 128 + 10 = 138 is 0.165 bits away: m_e from the pivot is 0.89 of "
                   "CODATA's; and the 10 has no source in the package")
 def test_the_seesaw_pivot_is_the_planck_mass_halved_a_hundred_and_thirty_eight_times() -> None:
-    """Target (CODATA 2022 m_e, a guide from the owner's brief): m_p m_e = m_P^2 2^-(128 + 10)."""
-    m = _planck_mass() ** 2 * 2.0 ** -(128 + 10) / _proton_mass()
+    """Target (CODATA 2022 m_e, a guide from the owner's brief): m_p m_e = m_P^2 2^-(128 + 10), where 128 is
+    1/alpha_em at the hinge and 10 is an un-derived guide from the brief (lead: no source in the package)."""
+    from physics.modem.modulation import tick_laws
+    inv_alpha = int(1 / tick_laws.fine_structure(_hinge()))
+    extra_halvings = 10  # lead: un-derived guide from owner's brief (no source in package)
+    m = _planck_mass() ** 2 * 2.0 ** -(inv_alpha + extra_halvings) / _proton_mass()
     assert abs(m / _value("electron mass") - 1) < _sigma_mass(), m / _value("electron mass")
 
 
@@ -217,8 +221,9 @@ def test_the_point_where_the_function_reads_the_electron_is_one_the_package_name
     """Target (CODATA 2022 m_e): the u >= 0 at which the bare alpha_em(u) 2^-120 equals (m_e/m_P)^2 is a point the
     package reads at: 0, 1/4 (the reading point, either end), 1/5 (the root's own swing), 7/8 (run 2766)."""
     from physics.modem.modulation import mass_scale
+    from physics.modem.projection.reading_point import rational_power_of_two_points
     u = mass_scale.reading_for_coupling((_value("electron mass") / _planck_mass()) ** 2)
-    named = (0.0, 0.25, 0.2, 0.875)
+    named = [0.0, abs(float(mass_scale.own_swing(_electron())))] + [abs(float(p)) for _, p in rational_power_of_two_points()]
     assert any(abs(u - x) < 1e-6 for x in named), (u, 1 - u * u, math.atanh(u))
 
 

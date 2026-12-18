@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Rule 11: No redirects while we build except addresses given in correspondence.
+"""Rule 11: No redirects while we build except promised addresses (a section by its key: tools/check_urls.AddressRule).
 
 Verifies:
 1) registry/redirects.json holds ONLY {"/book.html#bell": "/book/quantum.html#bell"}.
 2) None of the removed redirect stubs (map.html, map/index.html, one-map.html,
    crystal.html, crystal-old.html, or index.html#<old> hash-redirect JS) exist
    when the site is built with build_site_pages.py.
-3) tools/check_urls.py::run_check(site_dir, urls_path, redirects_path) reports 0 failures.
+3) No promised address of registry/urls.json fails on the built site (a free address may: it is listed, not a failure).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_site_pages as BSP  # noqa: E402
 import check_urls as CU  # noqa: E402
-from site_common import CITED_ADDRESSES, SITE_BASE_URL  # noqa: E402
+from site_common import SITE_BASE_URL  # noqa: E402
 
 EXPECTED_REDIRECTS = {"/book.html#bell": "/book/quantum.html#bell"}
 REMOVED_STUBS = (
@@ -41,8 +41,8 @@ def test_redirects_registry_only_correspondence() -> None:
         f"registry/redirects.json has {len(data)} entries; expected ONLY {EXPECTED_REDIRECTS}, "
         f"extra keys: {sorted(set(data) - set(EXPECTED_REDIRECTS))[:10]}"
     )
-    cited_book = [addr for addr, _ in CITED_ADDRESSES if addr.startswith("book.html#")]
-    assert cited_book == ["book.html#bell"], cited_book
+    rule = CU.AddressRule.read(ROOT)
+    assert all(rule.kind(SITE_BASE_URL + k) == "section" for k in data), "a redirect that is no section's address by its key"
     anchors_path = os.path.join(ROOT, "site", "book", "anchors.json")
     if os.path.isfile(anchors_path):
         anchors = json.load(open(anchors_path, encoding="utf-8"))
@@ -73,20 +73,21 @@ def test_no_removed_redirect_stubs() -> None:
             assert "location.replace(m[h])" not in idx_html, "site/index.html still contains hash_redirects script"
 
 
-def test_check_urls_zero_failures() -> None:
+def test_no_promised_address_fails() -> None:
+    """The rule (the owner, 18 Dec): a section's address by its key, a result's by its id, an observation's and a
+    rule's must resolve; every other address is free and a broken one is listed, not a failure."""
     site_dir = os.path.join(ROOT, "site")
     urls_path = os.path.join(ROOT, "registry", "urls.json")
     redirects_path = os.path.join(ROOT, "registry", "redirects.json")
     assert os.path.isdir(site_dir), f"site/ directory not built: {site_dir}"
-    urls_data = json.load(open(urls_path, encoding="utf-8"))
-    urls_set = set(urls_data.get("urls") or [])
-    assert f"{SITE_BASE_URL}/book.html#bell" in urls_set, "urls.json missing book.html#bell"
-    assert f"{SITE_BASE_URL}/claims/CRY-2094.html" in urls_set, "urls.json missing claims/CRY-2094.html"
+    rule = CU.AddressRule.read(ROOT)
+    urls_set = set(json.load(open(urls_path, encoding="utf-8")).get("urls") or [])
+    for u, kind in ((f"{SITE_BASE_URL}/book.html#bell", "section"), (f"{SITE_BASE_URL}/claims/CRY-2094.html", "result")):
+        assert u in urls_set and rule.kind(u) == kind, u
     total, failures = CU.run_check(site_dir, urls_path, redirects_path)
     assert total > 0, "urls.json is empty"
-    assert not failures, (
-        f"check_urls failed on {len(failures)} of {total} entries; first 5: {failures[:5]}"
-    )
+    promised, _free = CU.split_failures(failures, rule)
+    assert not promised, f"{len(promised)} promised addresses fail; first 5: {promised[:5]}"
 
 
 def main() -> int:

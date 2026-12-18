@@ -93,7 +93,14 @@
    "CRY-NEW-369",
    "CRY-NEW-402",
    "CRY-NEW-405",
-   "CRY-NEW-408"
+   "CRY-NEW-408",
+   "CRY-NEW-351",
+   "CRY-NEW-400",
+   "CRY-NEW-401",
+   "CRY-NEW-403",
+   "CRY-NEW-404",
+   "CRY-NEW-406",
+   "CRY-NEW-407"
   ],
   "parts": [
    {
@@ -130,6 +137,37 @@
     "level": "exact",
     "records": [
      "CRY-NEW-354"
+    ]
+   },
+   {
+    "claim": "The series in one table: det of the form 1, 2, 4 and then 9 - n from E3; positive to E8, degenerate at E9, Lorentzian from E10; at E0 det = 1, no roots and no clock, so no duration longer than a tick and no tick law.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-351",
+     "CRY-NEW-400"
+    ]
+   },
+   {
+    "claim": "Births on E1 to E7: the primes of the day at E1 (2), E3 (3) and E4 (5), the shares and the hour pair storey by storey.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-401"
+    ]
+   },
+   {
+    "claim": "Above E9, with k = n - 8 null links and d = n - 9 space directions: m^2 = T^2 - |p|^2 exactly, light speed 1/sqrt(k) on the walk, a spinor step at k = 2, 4, 8 only; the sphere's area and the Laplacian's Green's function for d = 1 to 7.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-403",
+     "CRY-NEW-404"
+    ]
+   },
+   {
+    "claim": "Across the six layers (holon, holons, waves, projection, screen, lens): the alphabet, the durations and the shares, the holon's ruler psi = 2 E_e/B in {2/3, 4/5, 18/19, 1, 20/19, 6/5, 4/3}.",
+    "level": "exact",
+    "records": [
+     "CRY-NEW-406",
+     "CRY-NEW-407"
     ]
    }
   ],
@@ -9654,7 +9692,6 @@
    "CRY-NEW-317",
    "CRY-NEW-318",
    "CRY-NEW-319",
-   "CRY-NEW-351",
    "CRY-NEW-353",
    "CRY-NEW-355",
    "CRY-NEW-356",
@@ -9690,12 +9727,6 @@
    "CRY-NEW-500",
    "CRY-NEW-501",
    "CRY-NEW-502",
-   "CRY-NEW-400",
-   "CRY-NEW-401",
-   "CRY-NEW-403",
-   "CRY-NEW-404",
-   "CRY-NEW-406",
-   "CRY-NEW-407",
    "CRY-NEW-442"
   ],
   "parts": [

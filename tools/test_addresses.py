@@ -29,14 +29,12 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 
 import build_site_pages as BSP  # noqa: E402
 import check_urls as CU  # noqa: E402
-from physics.tests.targets import expected_failure, run_module  # noqa: E402
+from physics.tests.targets import run_module  # noqa: E402
 from site_common import SITE_BASE_URL  # noqa: E402
 
 SITE = os.path.join(ROOT, "site")
 # a label with a prefix names a chapter, an equation, a table, a figure: not a section
 NOT_A_SECTION = re.compile(r"(ch|part|eq|tab|fig|fn|cite):|ref-")
-# the pages that are the papers themselves: what they link is test_the_papers_link_a_section_only_by_its_key's
-PAPER_PAGE = re.compile(r"(book(/[^/]+)?|article(-illustrated)?|letter|note|questions|answers)\.html$")
 SECTION_PAGE = re.compile(r"(book(/[^/]+)?|article(-illustrated)?)\.html$")
 HREF = re.compile(r"""href=(?:"([^"]*)"|'([^']*)')""")
 
@@ -159,60 +157,60 @@ def test_the_generators_link_a_section_only_by_its_key() -> None:
     assert bad == [], bad
 
 
+def _document(rel: str) -> str:
+    """The document a page of the site belongs to: the book is one (book.html and book/<chapter>.html), so is the
+    article with its illustrated twin; every other page is its own."""
+    if rel == "book.html" or rel.startswith("book/"):
+        return "book"
+    if rel in ("article.html", "article-illustrated.html"):
+        return "article"
+    return rel
+
+
 def test_the_sites_pages_link_a_section_only_by_its_key() -> None:
-    """On the built site, a page that is not one of the papers links into the book or the article only at #<key>
-    (or at a chapter, an equation, a table: a label with its prefix), never at an anchor made from a title."""
+    """On the built site a link from one document into a section of the book or the article is an address given
+    out: it lands at #<key> (or at a chapter, an equation, a table: a label with its prefix), never at an anchor made
+    from a title. A link inside one document (a \\ref, resolved by TeX in the PDF; the book's own pages among each
+    other) is no address: anchors inside a document are free (d)."""
     _need_site()
     keys = set(_keys())
     bad = set()
     for f in glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True):
         rel = os.path.relpath(f, SITE).replace(os.sep, "/")
-        if PAPER_PAGE.match(rel):
-            continue
         for m in HREF.finditer(open(f, encoding="utf-8", errors="replace").read()):
             h = html.unescape(m.group(1) or m.group(2) or "")
             if "#" not in h or re.match(r"[a-z]+:", h):
                 continue
             base, frag = h.split("#", 1)
             tgt = os.path.normpath(os.path.join(os.path.dirname(rel), base)).replace(os.sep, "/") if base else rel
+            if _document(tgt) == _document(rel):
+                continue
             if SECTION_PAGE.match(tgt) and frag and frag not in keys and not NOT_A_SECTION.match(frag):
                 bad.add(f"{rel} -> {tgt}#{frag}")
     assert bad == set(), sorted(bad)[:20]
 
 
 def _paper_violations() -> list[str]:
-    """In the papers' LaTeX: a \\ref to a section whose label is no key, and a \\site link to a book or article
-    section at an anchor that is no key."""
+    """In the papers' LaTeX, what becomes a URL given out: a \\site, \\href or \\url to the site that names a
+    section of the book or the article at an anchor that is no key. A \\ref is resolved by TeX inside one document
+    and is no address."""
     keys = set(_keys())
     files = [f for f in glob.glob(os.path.join(ROOT, "paper", "**", "*.tex"), recursive=True)
              if os.path.basename(f) not in ("spine.tex", "site-words.tex")]
-    texts = {f: open(f, encoding="utf-8").read() for f in files}
-    sec = re.compile(r"\\(?:section|subsection|subsubsection)\*?\{(?:[^{}]|\{[^{}]*\})*\}\s*\\label\{([^}]*)\}")
-    not_keys = {m.group(1) for t in texts.values() for m in sec.finditer(t)} - keys
     bad = []
-    for f, t in sorted(texts.items()):
+    for f in sorted(files):
         rel = os.path.relpath(f, ROOT)
-        bad += [f"{rel}: \\ref{{{m.group(1)}}}" for m in re.finditer(r"\\ref\{([^}]*)\}", t) if m.group(1) in not_keys]
-        bad += [f"{rel}: \\site{{{m.group(0)}}}"
-                for m in re.finditer(r"(?:book(?:/[a-z0-9-]+)?|article)\.html\\#([A-Za-z0-9_:.\-]+)", t)
-                if m.group(1) not in keys]
+        bad += [f"{rel}: {m.group(0)}"
+                for m in re.finditer(r"(?:book(?:/[a-z0-9-]+)?|article(?:-illustrated)?)\.html\\?#([A-Za-z0-9_:.\-]+)",
+                                     open(f, encoding="utf-8").read())
+                if m.group(1) not in keys and not NOT_A_SECTION.match(m.group(1))]
     return bad
 
 
-def _paper_miss() -> str:
-    bad = _paper_violations()
-    labels = {b.split("{", 1)[1].rstrip("}") for b in bad if "\\ref{" in b}
-    return (f"target: the papers link a book or article section only by a key of registry/headlines.json; today "
-            f"{len(bad)} links do not ({len(labels)} section labels of the book and the article are no keys: give "
-            f"each section its key in the registry, or point the link at the section that has one)")
-
-
-@expected_failure(_paper_miss)
 def test_the_papers_link_a_section_only_by_its_key() -> None:
-    """paper/*.tex and paper/book/**: every link to a section names a key that exists."""
+    """paper/*.tex and paper/book/**: every link to the site that names a section names a key that exists."""
     bad = _paper_violations()
-    if bad:     # the miss, said so that tests.targets reads it as the target not reached (the assertion is not the package's)
-        raise NotImplementedError(f"{len(bad)} links to a section by a label that is no key")
+    assert bad == [], bad
 
 
 def test_the_rule_says_which_addresses_are_promised() -> None:

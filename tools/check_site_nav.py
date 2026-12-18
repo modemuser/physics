@@ -44,7 +44,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from site_common import (  # noqa: E402
     ANALYTICS_HEAD,
-    CITED_ADDRESSES,
     SITE_HOME,
     SITE_NAV_EXTERNAL,
     SITE_SECTIONS,
@@ -489,35 +488,43 @@ def check_reachability(
     return probs
 
 
-def check_cited_addresses(site_dir: str) -> list[str]:
-    """Every address in CITED_ADDRESSES must exist as a non-redirect HTML page and keep its #anchor id."""
+def promised_keys_and_ids(root: str = ROOT) -> tuple[list[str], list[str]]:
+    """(every section's key, every record's id) from the registry: what the rule of addresses promises
+    (tools/check_urls.AddressRule: a section by its key, a result by its id; no list of sent links is kept)."""
+    import glob
+    keys = [h["key"] for h in json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8")) if h.get("key")]
+    ids = [json.loads(line)["id"] for f in sorted(glob.glob(os.path.join(root, "registry", "results", "*.jsonl")))
+           for line in open(f, encoding="utf-8") if line.strip()]
+    return keys, ids
+
+
+def check_promised_addresses(site_dir: str, keys: list[str] | None = None, ids: list[str] | None = None) -> list[str]:
+    """The rule of addresses on the built site: book.html is a full page (no redirect stub) that holds an element
+    with id=<key> for every section's key, and claims/<id>.html exists for every record's id."""
     probs: list[str] = []
-    if not CITED_ADDRESSES:
-        return ["CITED_ADDRESSES is empty"]
+    if keys is None or ids is None:
+        k0, i0 = promised_keys_and_ids()
+        keys, ids = (k0 if keys is None else keys), (i0 if ids is None else ids)
     site_abs = os.path.abspath(site_dir)
-    for addr, note in CITED_ADDRESSES:
-        if not note or not note.strip():
-            probs.append(f"cited address {addr!r} is missing a note on who cites it")
-        rel_path, _, anchor = addr.partition("#")
-        full = os.path.normpath(os.path.join(site_abs, rel_path))
-        if not (full == site_abs or full.startswith(site_abs + os.sep)) or not os.path.isfile(full):
-            probs.append(f"cited address missing: {addr}")
-            continue
-        text = open(full, encoding="utf-8", errors="replace").read()
+    book = os.path.join(site_abs, "book.html")
+    if not os.path.isfile(book):
+        probs.append("promised address missing: book.html")
+    else:
+        text = open(book, encoding="utf-8", errors="replace").read()
         if REDIRECT_RE.search(text[:2000]):
-            probs.append(f"cited address {addr} resolves to a redirect stub instead of a full page")
-            continue
-        if anchor:
-            id_pat = re.compile(r"""\bid\s*=\s*(?:"%s"|'%s')""" % (re.escape(anchor), re.escape(anchor)))
-            if not id_pat.search(text):
-                probs.append(f"cited address {addr} is missing element id={anchor!r}")
+            probs.append("promised address book.html resolves to a redirect stub instead of a full page")
+        else:
+            have = set(re.findall(r"""\bid\s*=\s*["']([^"']+)["']""", text))
+            probs += [f"promised address book.html#{k} is missing element id={k!r}" for k in keys if k not in have]
+    probs += [f"promised address missing: claims/{i}.html" for i in ids
+              if not os.path.isfile(os.path.join(site_abs, "claims", f"{i}.html"))]
     return probs
 
 
 def check_site_nav(site_dir: str) -> tuple[int, list[str]]:
     """(pages checked, problems)."""
     probs: list[str] = check_rules_config()
-    probs += check_cited_addresses(site_dir)
+    probs += check_promised_addresses(site_dir)
     css_cache: dict[str, str] = {}
     pages: dict[str, str] = {}
     redirects: dict[str, str] = {}

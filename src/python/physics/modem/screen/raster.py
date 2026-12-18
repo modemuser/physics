@@ -600,7 +600,8 @@ def _first_inverter() -> NDArray[np.int64]:
 
 
 def inverters() -> list[NDArray[np.int64]]:
-    """The sixty elements c of W(E8) with c w c = w^-1 (HL-17): +-c_1 w^k, k = 0..29, c_1 any one of them."""
+    """The sixty elements c of W(E8) with c w c = w^-1 (section reversing-the-turn): +-c_1 w^k, k = 0..29, c_1 any one
+    of them."""
     c1, w = _first_inverter(), tick.tick_matrix()
     out, wk = [], e8.I8.copy()
     for _ in range(tick.DAY):

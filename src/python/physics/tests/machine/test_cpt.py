@@ -15,7 +15,8 @@ What the raster does instead (computed by hand, then by the tests below): C and 
 with the step (an exact symmetry, not a reversal). A reversal Theta must carry w to w^-1 and the links' order
 t mod 4 to its reverse:
     Theta: (x, alpha, t) -> (M x, c alpha, -t),     c w c = w^-1,   w c theta = -eps theta,   (M x)_(3-j) = eps x_j,
-and of the sixty inverters of the tick (HL-17) only c = +-c0 meet the hop's condition. The reversal holds for the free
+and of the sixty inverters of the tick (section reversing-the-turn) only c = +-c0 meet the hop's condition. The
+reversal holds for the free
 hop, for the turning meeting and for annihilation to light (with the meeting at the boundary of the tick); it fails for
 passing the bit and for fusion. Neither of the two reverses every charge on all 240 roots: c0 conjugates every name and
 keeps T3; -c0 keeps every name and negates T3 alone (the weak partner).
@@ -147,7 +148,8 @@ def test_target_running_back_is_cp_running_forward() -> None:
 @expected_failure("the hop fixes the reversal up to sign: c = +-c0 (test_only_two_inverters_meet_the_hop). c0 "
                   "conjugates every name and negates Y and the hand but keeps T3, so on the 114 roots of the weak "
                   "doublets Q is not negated (an electron of L runs back as an antineutrino); -c0 keeps every name "
-                  "and negates T3 alone. The class of HL-17 that negates every charge, (c b = -b, k even), does not "
+                  "and negates T3 alone. The class of section reversing-the-turn that negates every charge, "
+                  "(c b = -b, k even), does not "
                   "meet the hop")
 def test_target_running_back_is_the_antiparticle_on_every_root() -> None:
     """The target (Feynman, Stueckelberg; CPT with C negating every charge): a reversal of the raster whose root map
@@ -207,7 +209,8 @@ def test_the_electron_runs_back_as_the_positron() -> None:
 
 
 def test_only_two_inverters_meet_the_hop() -> None:
-    """The sixty inverters c (c w c = w^-1; HL-17) are +-c0 w^k, all distinct involutions in W(E8); the hop maps
+    """The sixty inverters c (c w c = w^-1; section reversing-the-turn) are +-c0 w^k, all distinct involutions in W(E8);
+    the hop maps
     exactly only if w c theta = +-theta, and exactly two of the sixty meet it: c0 (w c0 theta = -theta, det +1)
     and -c0."""
     w = tick.tick_matrix()
@@ -279,7 +282,8 @@ def test_cp_is_a_symmetry_of_every_meeting() -> None:
 
 
 def test_the_labels_of_the_two_reversals() -> None:
-    """-c0 keeps every name, Y and the hand and negates T3 on all 240 roots (HL-17's class that negates T3 alone);
+    """-c0 keeps every name, Y and the hand and negates T3 on all 240 roots (section reversing-the-turn's class that
+    negates T3 alone);
     c0 = C (-c0) conjugates every name, negates Y and the hand and keeps T3 (the class that keeps T3)."""
     for i, r in enumerate(e8.ROOTS):
         a = P.particle(r)

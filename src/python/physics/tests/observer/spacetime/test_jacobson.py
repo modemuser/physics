@@ -35,7 +35,7 @@ The chapter:
    15. STA-056: the clock is vacuum for two bodies                             test_old_map_clock_is_vacuum_for_two_bodies
    16. STA-057 read through Jacobson: two bodies at rest, vacuum between       test_two_bodies_at_rest_obey_the_equation_of_state (xfail)
    17. CRY-069: Einstein at rest with a source                                 test_old_map_einstein_at_rest_with_a_source
-  the assembly (the pieces test_horizons' expected failure asks for)           test_einstein_from_horizons
+  the assembly                                                                test_einstein_from_horizons
 """
 from __future__ import annotations
 
@@ -200,8 +200,10 @@ def test_clausius_on_a_local_horizon_gives_eight_pi_G() -> None:
 def test_einstein_from_horizons_in_schwarzschild_vacuum() -> None:
     """Target: in vacuum the equation of state is R_kk = 0 for every null k (Jacobson 1995 with T_ab = 0). Checked: the
     residual R_kk - 4 TURN T_kk of jacobson.einstein_from_horizons on the package's Schwarzschild (no source) is
-    exactly 0 at every sample place and direction, for every M."""
+    exactly 0 at every sample place and direction, for M != 1 (M = 1 is checked in test_einstein_from_horizons)."""
     for M in MASSES:
+        if M == 1:
+            continue
         coeff, residual = J.einstein_from_horizons(M)
         assert abs(coeff / (4 * alphabet.turn()) - 1) < 1e-9 and residual == 0
 
@@ -315,10 +317,9 @@ def test_old_map_einstein_at_rest_with_a_source() -> None:
 
 def test_einstein_from_horizons() -> None:
     """Target: imposing delta Q = T dS on every local horizon gives G_ab + Lambda g_ab = 8 pi G T_ab (Jacobson 1995).
-    The pieces test_horizons::test_jacobson_einsteins_equations asks for are in jacobson: a local horizon through any
-    event (local_horizon: the reader's T and eta), its focusing (Raychaudhuri, integrated) and the flux across it; the
-    chain gives the coefficient 4 TURN = 8 pi G and, on the package's Schwarzschild, residual 0 in every null
-    direction."""
+    The pieces are in jacobson: a local horizon through any event (local_horizon: the reader's T and eta), its
+    focusing (Raychaudhuri, integrated) and the flux across it; the chain gives the coefficient 4 TURN = 8 pi G and,
+    on the package's Schwarzschild (M = 1), residual 0 in every null direction."""
     for piece in ("local_horizon", "focusing", "flux_across"):
         assert hasattr(J, piece), piece
     coeff, residual = J.einstein_from_horizons(Fraction(1))

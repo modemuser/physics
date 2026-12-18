@@ -81,8 +81,10 @@ def test_bdf_letter_inflation_has_det_one_and_a_pisot_eigenvalue() -> None:
         assert round(np.linalg.det(np.array(M, dtype=float))) == 1
         assert M[0][0] + M[1][1] == 2 * bdf_gamma(p, q)
         lam = B.largest_eigenvalue(M)
+        # tolerance: 1e-12 allows float64 eigensolver (np.linalg.eigvals) rounding
         assert abs(lam - bdf_lambda(p, q)) < 1e-12, (p, q, lam)
         assert B.is_pisot(B.charpoly(M)), (p, q)
+    # tolerance: 1e-12 allows float64 eigensolver (np.linalg.eigvals) rounding
     assert abs(B.largest_eigenvalue(B.letter_inflation_matrix(7, 3)) - alphabet.phi() ** 2) < 1e-12
     assert abs(B.largest_eigenvalue(B.letter_inflation_matrix(5, 4)) - (2 + math.sqrt(3))) < 1e-12
 
@@ -103,6 +105,7 @@ def test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell
         for a, b in zip(vecs, vecs[1:]):
             assert (M @ a == b).all(), (p, q, a, b)
         ratio = sum(vecs[-1]) / sum(vecs[-2])
+        # tolerance: 1e-3 covers O(lambda_+^(-12)) subleading eigenvalue decay after 7 completion layers (actual ~2.2e-5 for {7,3})
         assert abs(ratio - bdf_lambda(p, q)) < 1e-3, (p, q, ratio)
     m73 = np.array(bdf_cell_matrix(7, 3), dtype=np.int64)
     v = np.array([7, 0], dtype=np.int64)
@@ -161,6 +164,7 @@ def test_the_storeys_stretch_is_the_growth_of_the_triangle_group_with_its_arms()
     Checked as rational functions for m = 7..13 and as an identity in xm = t^m for every m."""
     for n in range(10, 17):
         m = n - 3
+        # tolerance: 1e-12 allows float64 polynomial root-finding (sympy nroots) precision
         assert abs(B.triangle_growth_rate(2, 3, m) - S.stretch_exact(n)) < 1e-12, n
         assert B.triangle_growth_denominator_matches_storey(m), n
     assert B.triangle_identity_for_every_m()
@@ -170,6 +174,7 @@ def test_the_cusped_limit_grows_by_the_plastic_number() -> None:
     """Target (Floyd 1992: a cusped planar Coxeter group grows by a Pisot number, the limit of the Salem growths of
     its cocompact neighbours): Delta(2, 3, oo), the group of the Farey tiling {oo, 3}, grows by the plastic number
     x^3 = x + 1, the limit of the storeys' stretches (math.e8.series.stretch_limit), the smallest Pisot number."""
+    # tolerance: 1e-12 allows float64 polynomial root-finding (sympy nroots) precision
     assert abs(B.triangle_growth_rate(2, 3, None) - S.stretch_limit()) < 1e-12
     t = sp.Symbol("t")
     assert B.is_pisot(sp.Poly(t ** 3 - t - 1, t))
@@ -187,6 +192,7 @@ def test_the_storeys_stretch_is_salem_and_bdfs_inflation_is_pisot() -> None:
         M = B.letter_inflation_matrix(n - 3, 3)
         assert bdf_gamma(n - 3, 3) == Fraction(n - 7, 2)
         assert B.is_pisot(B.charpoly(M)), n
+    # tolerance: 1e-12 allows float64 eigensolver (np.linalg.eigvals) rounding
     assert abs(B.largest_eigenvalue(B.letter_inflation_matrix(9, 3)) - (5 + math.sqrt(21)) / 2) < 1e-12
 
 

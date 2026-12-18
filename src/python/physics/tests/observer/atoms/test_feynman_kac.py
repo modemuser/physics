@@ -80,7 +80,8 @@ def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
                   "16, 24, 32, 40 links; the lattice core at this coupling deepens the 1s")
 def test_the_walks_1s_is_bohrs_ground_energy() -> None:
     """Target: Bohr's ground energy E_1s = -alpha^2 / 2 (in units of the mass), reached by the Feynman-Kac 1s on the
-    four links within two per cent, in every box of the scan (here 12 and 16 links)."""
+    four links within two per cent, in every box of the scan (here 12 and 16 links).
+    tolerance: 0.02 (2 per cent) covers finite-box (L = 12, 16) and lattice-core residuals at alpha = 0.25."""
     for row in _fk_1s()["box_scan"]:
         assert abs(float(row["E_fk_over_E1c"]) - 1.0) < 0.02, row
 
@@ -130,11 +131,15 @@ def test_CRY_NEW_27_signed_2p_and_u2_comparison() -> None:
 
 
 def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
-    """Helium binds 1s^2 only in the symmetric singlet; antisymmetrized 1s^2 vanishes identically."""
+    """Helium binds 1s^2 only in the symmetric singlet; antisymmetrized 1s^2 vanishes identically.
+    NIST ASD ver. 5.12 (physics.data.nist) reference values match feynman_kac.nist_helium_reference().
+    tolerance: 1e-12 verifies exact float identity with physics.data.nist."""
+    from physics.data import nist as nist_data
+    ie0, ie1 = nist_data.ionization_energies(0), nist_data.ionization_energies(1)
     nist = feynman_kac.nist_helium_reference()
-    assert abs(float(nist["IE_He_I_eV"]) - 24.587389011) < 1e-6
-    assert abs(float(nist["IE_He_II_eV"]) - 54.4177655282) < 1e-6
-    assert abs(float(nist["ratio_Btot_to_H1"]) - 5.8098713) < 1e-4
+    assert abs(float(nist["IE_He_I_eV"]) - ie0[2][1].x) < 1e-12
+    assert abs(float(nist["IE_He_II_eV"]) - ie1[2][1].x) < 1e-12
+    assert abs(float(nist["ratio_Btot_to_H1"]) - (ie0[2][1].x + ie1[2][1].x) / ie0[1][1].x) < 1e-12
 
     he12 = feynman_kac.helium_exact_grid(L=12, alpha=ALPHA, dtau=DTAU, n_steps=180)
     assert float(he12["E_He_singlet"]) < float(he12["E_He_plus_1s"])
@@ -170,7 +175,8 @@ def test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion() -> None:
                   "5.810 and 0.4518: the lattice core at Z = 2")
 def test_two_walkers_reach_nists_helium_ratios() -> None:
     """Target: NIST's helium, B_tot / B_1(H) = 5.810 and IE(He I) / IE(He II) = 0.4518, reached by the two signed
-    walkers' DMC within five per cent at every coupling of the run."""
+    walkers' DMC within five per cent at every coupling of the run.
+    tolerance: 0.05 (5 per cent) covers finite-box (L_dmc = 16), branching DMC Monte Carlo sampling error (n_walkers = 600), and infinite-nuclear-mass recoil omission."""
     he = _he_two_walker()
     nist = he["nist"]
     for d in he["dmc"]:

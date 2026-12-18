@@ -49,6 +49,13 @@ def _neutral_higgs() -> list[Root]:
     return [r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0]
 
 
+def _higgs_root() -> Root:
+    """the one neutral Higgs root the single-root vacua are built on: the least in simple-root coordinates, a pick that
+    does not hang on the order of a list (run 2796). What is the same for every candidate, and what is not (the mixing
+    with one orbit of the ring, q = 2 or 4), is test_every_neutral_higgs_root_is_alike_for_the_vacuum"""
+    return min(_neutral_higgs())
+
+
 def _plane():
     return _C().carrier_space(1) + _C().carrier_space(2)
 
@@ -60,7 +67,7 @@ def _whole_cartan():
 def _tick_vacuum() -> dict:
     """(c): the vacuum the tick's ring step keeps: a neutral Higgs root's orbit under w^6 (period 5 on the ring, the
     identity on periods 1, 2, 3), equal weights"""
-    return _C().orbit_condensate(_neutral_higgs()[0], 6)
+    return _C().orbit_condensate(_higgs_root(), 6)
 
 
 def _rho(cond, cartan) -> Fraction:
@@ -126,7 +133,7 @@ def test_a_heavy_ring_raises_rho_above_one_through_mixing() -> None:
     """RPP 2024 sec. 10.7: heavy Z' bosons decrease m_Z through mixing and lead to rho_0 > 1, rho_0 -> 1 as they grow
     heavy: one Higgs root (its ring part mixes the Z) with the ring's own orbit condensate at scale u^2 = lambda"""
     C = _C()
-    v = _neutral_higgs()[0]
+    v = _higgs_root()
     rhos = []
     for lam in (1, 10, 100, 1000):
         cond = {v: F(1)} | {s: F(lam) for s in C.ring_condensate()}
@@ -180,7 +187,7 @@ def test_the_rings_charges_are_the_places() -> None:
     assert len(classes) == 30
     assert sorted(len(v) for v in classes.values()) == [5] * 20 + [10] * 10
     for rs in classes.values():
-        assert len({tuple(sorted(particles.particle(r).places)) for r in rs}) == 1
+        assert len({tuple(sorted(particles.particle(r, dictionary.reflection_order()).places)) for r in rs}) == 1
 
 
 @expected_failure("every colourless neutral doublet root has 6/5 of |v|^2 = 2 on the ring: a vacuum of one breaks the "
@@ -380,6 +387,28 @@ def test_with_the_ring_as_momentum_e_plus_e_minus_meet_in_the_photon_and_the_z_o
     """(e3) PDG: e+ e- annihilate through the photon and the Z only; with the gauge Cartan of periods 1, 2, 3 (rho = 1,
     run 2742) and the ring read as momentum, the ring part of H_a is the pair's energy-momentum carried off"""
     assert _ring_rank_year() == 4
+
+
+# ---------------------------------------------------------------- which neutral Higgs root: all alike (run 2796)
+
+def test_every_neutral_higgs_root_is_alike_for_the_vacuum() -> None:
+    """Run 2796: the vacuum is built on one neutral Higgs root, and no result here may hang on which (on the order of
+    a list): every candidate has the same parts on the tick's four carrier spaces, |P_d v|^2 = 3/10, 1/2, 0, 6/5
+    (d = 1, 2, 3, 5), reads (Y, T3, Q) = (1/2, -1/2, 0), and gives the same rho, the same neutral masses and the
+    neutral masses, with the tick's vacuum and with the one root alone. Not alike: the mixing q with ONE orbit of the
+    ring (condensate.ring_mixing): each of the ring's four orbits gives q = 4 on three candidates and q = 2 on the
+    other three, so a result that uses one root with one ring orbit holds for that pair only"""
+    C, cands = _C(), _neutral_higgs()
+    assert len(cands) == 6                                 # one per pair of ring places that leaves out k0
+    assert {tuple(C.piece_norm(v, d) for d in (1, 2, 3, 5)) for v in cands} == {(F(3, 10), F(1, 2), F(0), F(6, 5))}
+    assert {(x.hypercharge, x.weak_isospin, x.charge) for x in map(dictionary.reading, cands)} == {(F(1, 2), F(-1, 2), F(0))}
+    for o in C.orbits(C.ring_roots(), 1):
+        assert sorted(C.ring_mixing(v, o) for v in cands) == [2, 2, 2, 4, 4, 4]
+    for vac_of in (lambda v: C.orbit_condensate(v, 6), lambda v: {v: F(1)}):
+        assert len({_rho(vac_of(v), _whole_cartan()) for v in cands}) == 1
+        # the masses, each massive direction with its share in the plane (a massless direction's share is the basis's)
+        assert len({tuple(sorted((round(float(m), 9), round(pl, 9) if m else -1.0)
+                                 for m, pl in C.neutral_masses(vac_of(v), _whole_cartan(), _plane()))) for v in cands}) == 1
 
 
 def main() -> int:

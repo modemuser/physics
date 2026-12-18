@@ -47,6 +47,49 @@ def test_statistics_is_not_a_grading_of_the_bracket() -> None:
             assert any(gi for gi, p in zip(g, roots) if p.hand == 0)
 
 
+# ---------------------------------------------------------------- the frames follow the order they are given (run 2796)
+
+_ORDERS = ((4, 2, 3, 5, 1, 6, 7, 8, 0), (0, 1, 2, 3, 4, 5, 6, 7, 8), (8, 7, 6, 5, 4, 3, 2, 1, 0))
+
+
+def test_the_written_frames_are_the_frames_of_the_order_they_were_written_in() -> None:
+    """CS5 and CSB5 as written are frames(WRITTEN_ORDER), and a root's particle with no order given is its particle
+    in that order: the default results stay what they were"""
+    assert P.WRITTEN_ORDER == _ORDERS[0] and P.frames(P.WRITTEN_ORDER) == (P.CS5, P.CSB5)
+    assert all(P.particle(r) == P.particle(r, P.WRITTEN_ORDER) for r in ROOTS)
+
+
+def test_the_frames_charges_are_what_the_given_orders_tick_reads() -> None:
+    """Run 2796 (the pair reflection_order + ring_place_set_aside): the weights read off the frames of an order give
+    the charges that order's own tick reads off its thirty bits, Y = -(E + O)/6, T3 = (E - O)/30, Q = T3 + Y
+    (math.e8.orders.reading), on all 240 roots: in the written order, in (0, 1, .., 8) and in (8, 7, .., 0)"""
+    from physics.math.e8 import orders as O
+    for o in _ORDERS:
+        for r in ROOTS:
+            p, x = P.particle(r, o), O.reading(r, o)
+            assert (p.Y, p.T3, p.charge) == (x.hypercharge, x.weak_isospin, x.charge), (o, r)
+
+
+def test_the_frames_kinds_are_the_given_orders_own_kinds() -> None:
+    """the kind read off the frames of an order is the kind the order's own tick names the root by (Y, |T3|, colour:
+    orders.order_kinds, no carrying by g), root by root, and the ring weights are a 10's place or a 5b's pair"""
+    from physics.math.e8 import orders as O
+    for o in _ORDERS:
+        assert tuple(P.particle(r, o).kind for r in ROOTS) == O.order_kinds(o), o
+        assert Counter(p.kind for p in P.all_particles(o)) == Counter(p.kind for p in P.all_particles())
+        assert Counter(p.places for p in P.all_particles(o)) == Counter(p.places for p in P.all_particles())
+
+
+def test_conjugate_and_b_minus_l_follow_the_order() -> None:
+    """a root's conjugate is its negation's particle in the same order; B - L (a Cartan charge on the families that
+    leave out a ring place) is linear in the root in every order's frames, with the same values counted"""
+    for o in _ORDERS:
+        ps = P.all_particles(o)
+        assert all(p.conjugate() == P.particle(tuple(-x for x in p.root), o) for p in ps)
+        for k0 in range(5):
+            assert Counter(P.b_minus_l(p, k0, o) for p in ps) == Counter(P.b_minus_l(p, k0) for p in P.all_particles())
+
+
 def main() -> int:
     return run_module(globals())
 

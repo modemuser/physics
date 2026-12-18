@@ -22,11 +22,35 @@ from functools import lru_cache
 from physics.math.e8 import ROOTS, Root, inner
 
 # The two SU(5) frames in simple-root coordinates (run 1826, frames.json "project"): a root's reading on frame i is
-# <root, c_i>/5. CS5: the forces (colour 0..2, weak 3..4); CSB5: the tick's ring of five.
+# <root, c_i>/5. CS5: the forces (colour 0..2, weak 3..4); CSB5: the tick's ring of five. As written they are the
+# frames of the tick in the order WRITTEN_ORDER; the frames of any other order of the nine reflections are frames(order)
+# (run 2796). Math reads no setting: whoever reads names off a tick passes that tick's order.
+WRITTEN_ORDER: tuple[int, ...] = (4, 2, 3, 5, 1, 6, 7, 8, 0)
 CS5 = ((-1, -2, -1, -5, -5, -2, -1, -2), (-6, -7, -11, -15, -10, -7, -6, -2), (4, 3, 4, 5, 5, 3, 4, 3),
        (4, 8, 9, 15, 10, 8, 4, 3), (-1, -2, -1, 0, 0, -2, -1, -2))
 CSB5 = ((2, -1, 2, 0, 0, -1, -3, -1), (-3, -1, -3, -5, -5, -6, -3, -1), (-3, -6, -8, -10, -10, -6, -3, -1),
         (2, 4, 7, 10, 10, 9, 7, 4), (2, 4, 2, 5, 5, 4, 2, -1))
+
+
+@lru_cache(maxsize=None)
+def _frames(signs: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
+    from physics.math.e8 import orders                     # at the call: orders reads this module
+    written = orders.join_signs(WRITTEN_ORDER)
+    if signs == written:
+        return CS5, CSB5
+    g = orders._conjugators(written)[signs]
+    cs5, csb5 = (tuple(tuple(int(x) for x in g @ list(c)) for c in cs) for cs in (CS5, CSB5))
+    return cs5, csb5
+
+
+def frames(order: tuple[int, ...] = WRITTEN_ORDER) -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
+    """(CS5, CSB5) of the tick in the given order of the nine reflections: c_i -> g c_i, with g the isometry that
+    fixes theta and carries the written order's tick to the given one, w_o = g w g^-1 (math.e8.orders.conjugator), so
+    <a, g c_i> = <g^-1 a, c_i>: a root reads in order o what g^-1 a reads in the written order. Computed at the call,
+    cached per tick (two orders with one tick share their frames). The numbering of the colour slots and of the ring's
+    places is carried by that g; the charges and the kind do not depend on it."""
+    from physics.math.e8 import orders
+    return _frames(orders.join_signs(order))
 
 
 def _y(root: Root, cs: tuple[tuple[int, ...], ...]) -> list[Fraction]:
@@ -117,22 +141,25 @@ class Particle:
         return -1 if self.grade > 0 else (1 if self.grade < 0 else 0)
 
     def conjugate(self) -> "Particle":
-        return particle(-Root(self.root))
+        """the particle of the opposite root, in the same frames: both weights negated"""
+        return Particle(tuple(-x for x in self.root), tuple(-x for x in self.force), tuple(-x for x in self.ring))
 
 
 @lru_cache(maxsize=None)
-def particle(root: Root) -> Particle:
-    f, r = _weight(_y(root, CS5)), _weight(_y(root, CSB5))
+def particle(root: Root, order: tuple[int, ...] = WRITTEN_ORDER) -> Particle:
+    """A root's two weights, read off the frames of the given order (a tuple; the written order unless given)."""
+    cs5, csb5 = frames(order)
+    f, r = _weight(_y(root, cs5)), _weight(_y(root, csb5))
     return Particle(tuple(root), f, r)
 
 
-def all_particles() -> list[Particle]:
-    return [particle(r) for r in ROOTS]
+def all_particles(order: tuple[int, ...] = WRITTEN_ORDER) -> list[Particle]:
+    return [particle(r, order) for r in ROOTS]
 
 
-def with_kind(kind: Kind, places: tuple[int, ...] | None = None) -> list[Particle]:
-    """All roots of a kind, optionally on given ring places."""
-    return [p for p in all_particles() if p.kind == kind and (places is None or p.places == tuple(places))]
+def with_kind(kind: Kind, places: tuple[int, ...] | None = None, order: tuple[int, ...] = WRITTEN_ORDER) -> list[Particle]:
+    """All roots of a kind, optionally on given ring places, in the frames of the given order."""
+    return [p for p in all_particles(order) if p.kind == kind and (places is None or p.places == tuple(places))]
 
 
 # -- B - L: a Cartan charge once a ring place k0 is set aside (run 2320) ----------------------------------------------
@@ -154,9 +181,9 @@ def _bl_on_family(p: Particle) -> Fraction:
 
 
 @lru_cache(maxsize=None)
-def _bl_direction(k0: int) -> tuple[Fraction, ...]:
+def _bl_direction(k0: int, order: tuple[int, ...] = WRITTEN_ORDER) -> tuple[Fraction, ...]:
     import numpy as np
-    fam = [p for p in all_particles() if in_family(p, k0)]
+    fam = [p for p in all_particles(order) if in_family(p, k0)]
     want = [_bl_on_family(p) for p in fam]
     A = np.array([p.root for p in fam], dtype=float)
     lam = np.linalg.lstsq(A, np.array([float(w) for w in want]), rcond=None)[0]
@@ -167,6 +194,7 @@ def _bl_direction(k0: int) -> tuple[Fraction, ...]:
     return exact
 
 
-def b_minus_l(p: Particle, k0: int = 0) -> Fraction:
-    """B - L of any root, by the Cartan direction that is B - L on the four families leaving out k0."""
-    return sum((Fraction(r) * x for r, x in zip(p.root, _bl_direction(k0))), Fraction(0))
+def b_minus_l(p: Particle, k0: int = 0, order: tuple[int, ...] = WRITTEN_ORDER) -> Fraction:
+    """B - L of any root, by the Cartan direction that is B - L on the four families leaving out k0 (the families of
+    the frames of the given order: the order p was read in)."""
+    return sum((Fraction(r) * x for r, x in zip(p.root, _bl_direction(k0, order))), Fraction(0))

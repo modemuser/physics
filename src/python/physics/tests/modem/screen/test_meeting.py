@@ -46,7 +46,7 @@ def _MT():
 def _vacuum() -> dict:
     """the tick's vacuum (run 2744): a neutral Higgs root's orbit under w^6, equal weights; which root condenses is the
     caller's (the dictionary names it)"""
-    v = next(r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0)
+    v = min(r for r in dictionary.higgs_roots() if dictionary.reading(r).charge == 0)   # no pick by list order (run 2796)
     return _MT().tick_vacuum(v)
 
 

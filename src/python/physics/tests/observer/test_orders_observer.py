@@ -118,6 +118,23 @@ def test_the_scan_every_order_names_its_roots_by_its_own_tick() -> None:
         assert O.order_kinds(o) == tuple(O.carried_kind(r, o) for r in ROOTS)
 
 
+# ---------------------------------------------------------------- the dictionary under the live order (run 2796)
+
+def test_the_dictionary_names_agree_with_its_readings_under_the_live_order() -> None:
+    """Run 2796: under config reflection_order = o the dictionary's names (math.kind's frames of the order the
+    dictionary passes) agree with the charges the dictionary reads off the same order's tick: every root's hypercharge,
+    weak isospin and charge, in the order in use, in (0, 1, .., 8) and in (8, 7, .., 0)"""
+    from physics import config
+    for o in (_STD, (0, 1, 2, 3, 4, 5, 6, 7, 8), (8, 7, 6, 5, 4, 3, 2, 1, 0)):
+        with config.override(reflection_order=o):
+            for r in ROOTS:
+                p, x, y = kind.particle(r, D.reflection_order()), D.reading(r), O.reading(r, o)
+                assert D.name(r) == D.KIND_NAMES[p.kind]
+                assert (p.Y, p.T3, p.charge) == (x.hypercharge, x.weak_isospin, x.charge) == (
+                    y.hypercharge, y.weak_isospin, y.charge), (o, r)
+                assert x.hand == p.hand
+
+
 def main() -> int:
     return run_module(globals())
 

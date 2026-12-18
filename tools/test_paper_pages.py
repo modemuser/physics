@@ -267,23 +267,9 @@ def _pdf_links(html_text: str) -> list[tuple[str, str, str, int]]:
 
 
 def test_every_paper_page_links_its_local_pdf() -> None:
+    """site/paper/index.html links each level's local .pdf (per-page PDF iconlink checks live in
+    test_paper_pages_have_one_pdf_iconlink_after_subtitle)."""
     bad = []
-    for name in PAGES:
-        slug = name.removesuffix(".html")
-        path = os.path.join(SITE, name)
-        assert os.path.exists(path), f"missing {name} in site/"
-        t = open(path, encoding="utf-8").read()
-        links = _pdf_links(t)
-        if len(links) != 1:
-            bad.append(f"{name}: expected 1 local PDF link, found {len(links)}")
-            continue
-        href, classes, _inner, _pos = links[0]
-        if "github.com" in href or href != f"paper/{slug}.pdf":
-            bad.append(f"{name}: unexpected PDF href {href!r} (expected paper/{slug}.pdf)")
-        elif "iconlink" not in classes.split():
-            bad.append(f"{name}: PDF link missing .iconlink class ({classes!r})")
-        elif not os.path.isfile(os.path.join(SITE, href)):
-            bad.append(f"{name}: missing local PDF {href} in site/")
     paper_idx = os.path.join(SITE, "paper", "index.html")
     if os.path.isfile(paper_idx):
         idx_html = open(paper_idx, encoding="utf-8").read()

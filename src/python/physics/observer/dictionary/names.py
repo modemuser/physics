@@ -193,17 +193,24 @@ def kind_of_name(name: str) -> tuple[int, int, int]:
     return _NAME_KINDS[name]
 
 
+def reflection_order() -> tuple[int, ...]:
+    """the order of the nine reflections in use (config reflection_order, read at the call): the order the dictionary
+    hands to math.kind, so its names are read off the frames of the tick its readings come from (run 2796)"""
+    from physics import config
+    return tuple(int(x) for x in config.get("reflection_order"))
+
+
 def name(r: Any) -> str:
     """the field's name of a root, or of a root's Particle (math.kind): its kind's entry"""
     from physics.math import kind as particles
-    return KIND_NAMES[r.kind if isinstance(r, particles.Particle) else particles.particle(Root(r)).kind]
+    return KIND_NAMES[r.kind if isinstance(r, particles.Particle) else particles.particle(Root(r), reflection_order()).kind]
 
 
 def of(field: str, places: tuple[int, ...] | None = None) -> list[Any]:
     """every root's Particle (math.kind) that carries the name `field`, optionally on the given ring places (the
     observer's lookup; the machine and the math use math.kind.with_kind)"""
     from physics.math import kind as particles
-    return particles.with_kind(kind_of_name(field), places)
+    return particles.with_kind(kind_of_name(field), places, reflection_order())
 
 
 # the textbook's fermions of each generation: (name, generation 1..3, the field's kind name, T3 of its left part)
@@ -378,7 +385,7 @@ def root_label(i: int) -> str:
     machine carries no names, the raster's KIND is gone)."""
     from physics.math import e8, kind as particles
     r = e8.ROOTS[int(i)]
-    p = particles.particle(r)
+    p = particles.particle(r, reflection_order())
     return root_name(r) + (' ' + ''.join(str(k) for k in p.places) if p.places else '')
 
 

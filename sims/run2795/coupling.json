@@ -1,8 +1,8 @@
 {
  "version": 1,
- "elapsed_seconds": 6.714,
+ "elapsed_seconds": 4.898,
  "n_modules": 292,
- "n_edges": 1487,
+ "n_edges": 1489,
  "reads_included": true,
  "sides": {
   "all_imports": {
@@ -50,9 +50,9 @@
    },
    "settings": {
     "n_modules": 1,
-    "Ca": 73,
+    "Ca": 74,
     "Ce": 3,
-    "I": 0.039474
+    "I": 0.038961
    },
    "space-time": {
     "n_modules": 25,
@@ -112,9 +112,9 @@
    },
    "settings": {
     "n_modules": 1,
-    "Ca": 73,
+    "Ca": 74,
     "Ce": 3,
-    "I": 0.039474
+    "I": 0.038961
    },
    "space-time": {
     "n_modules": 25,
@@ -188,11 +188,11 @@
    },
    "settings": {
     "n_modules": 1,
-    "Ca": 73,
+    "Ca": 74,
     "Ce_modules": 3,
     "Ce_settings": 0,
     "Ce": 3,
-    "I": 0.039474
+    "I": 0.038961
    },
    "space-time": {
     "n_modules": 25,
@@ -250,13 +250,13 @@
   {
    "module": "physics.config",
    "side": "settings",
-   "Ca": 73,
+   "Ca": 74,
    "Ce": 3,
-   "I": 0.039474,
+   "I": 0.038961,
    "Ca_phys": 0,
    "Ce_phys": 0,
    "Ce_settings": 0,
-   "I_combined": 0.039474
+   "I_combined": 0.038961
   },
   {
    "module": "physics.data",
@@ -778,13 +778,13 @@
   {
    "module": "physics.math.e8.orders",
    "side": "math",
-   "Ca": 0,
+   "Ca": 1,
    "Ce": 3,
-   "I": 1.0,
-   "Ca_phys": 0,
+   "I": 0.75,
+   "Ca_phys": 1,
    "Ce_phys": 3,
    "Ce_settings": 0,
-   "I_combined": 1.0
+   "I_combined": 0.75
   },
   {
    "module": "physics.math.e8.series",
@@ -812,12 +812,12 @@
    "module": "physics.math.kind",
    "side": "math",
    "Ca": 59,
-   "Ce": 1,
-   "I": 0.016667,
+   "Ce": 2,
+   "I": 0.032787,
    "Ca_phys": 59,
-   "Ce_phys": 1,
+   "Ce_phys": 2,
    "Ce_settings": 0,
-   "I_combined": 0.016667
+   "I_combined": 0.032787
   },
   {
    "module": "physics.math.kind.invariants",
@@ -1163,13 +1163,13 @@
   {
    "module": "physics.modem.readout",
    "side": "modem",
-   "Ca": 27,
+   "Ca": 28,
    "Ce": 3,
-   "I": 0.1,
-   "Ca_phys": 27,
+   "I": 0.096774,
+   "Ca_phys": 28,
    "Ce_phys": 2,
    "Ce_settings": 0,
-   "I_combined": 0.1
+   "I_combined": 0.096774
   },
   {
    "module": "physics.modem.screen",
@@ -2044,12 +2044,12 @@
    "module": "physics.observer.dictionary.names",
    "side": "dictionary",
    "Ca": 11,
-   "Ce": 3,
-   "I": 0.214286,
+   "Ce": 4,
+   "I": 0.266667,
    "Ca_phys": 11,
    "Ce_phys": 3,
    "Ce_settings": 0,
-   "I_combined": 0.214286
+   "I_combined": 0.266667
   },
   {
    "module": "physics.observer.dictionary.numbers",
@@ -2417,13 +2417,13 @@
   {
    "module": "physics.observer.nuclei.day_split",
    "side": "application",
-   "Ca": 5,
+   "Ca": 4,
    "Ce": 6,
-   "I": 0.545455,
-   "Ca_phys": 5,
+   "I": 0.6,
+   "Ca_phys": 4,
    "Ce_phys": 5,
    "Ce_settings": 0,
-   "I_combined": 0.545455
+   "I_combined": 0.6
   },
   {
    "module": "physics.observer.nuclei.decays",
@@ -3486,24 +3486,24 @@
   {
    "module": "physics.config",
    "side": "settings",
-   "Ca": 73,
+   "Ca": 74,
    "Ce": 3,
-   "I": 0.039474,
+   "I": 0.038961,
    "Ca_phys": 0,
    "Ce_phys": 0,
    "Ce_settings": 0,
-   "I_combined": 0.039474
+   "I_combined": 0.038961
   },
   {
    "module": "physics.math.kind",
    "side": "math",
    "Ca": 59,
-   "Ce": 1,
-   "I": 0.016667,
+   "Ce": 2,
+   "I": 0.032787,
    "Ca_phys": 59,
-   "Ce_phys": 1,
+   "Ce_phys": 2,
    "Ce_settings": 0,
-   "I_combined": 0.016667
+   "I_combined": 0.032787
   },
   {
    "module": "physics.observer.dictionary",
@@ -3519,13 +3519,13 @@
   {
    "module": "physics.modem.readout",
    "side": "modem",
-   "Ca": 27,
+   "Ca": 28,
    "Ce": 3,
-   "I": 0.1,
-   "Ca_phys": 27,
+   "I": 0.096774,
+   "Ca_phys": 28,
    "Ce_phys": 2,
    "Ce_settings": 0,
-   "I_combined": 0.1
+   "I_combined": 0.096774
   },
   {
    "module": "physics.modem.modulation",

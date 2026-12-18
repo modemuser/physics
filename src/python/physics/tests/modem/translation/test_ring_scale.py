@@ -32,7 +32,7 @@ from physics.observer import dictionary
 from physics.math.counts import DAY, YEAR
 from physics.data import pdg
 from physics.math.e8 import Root
-from physics.tests.modem.translation.test_ring_heavy import _candidates, _neutral_higgs, _plane, _rho, _tick_vacuum, \
+from physics.tests.modem.translation.test_ring_heavy import _candidates, _higgs_root, _neutral_higgs, _plane, _rho, _tick_vacuum, \
     _whole_cartan, _z_prime_floor
 from physics.tests.targets import expected_failure, run_module
 
@@ -46,7 +46,7 @@ def _C():
 
 def _mz2() -> Fraction:
     """m_Z^2 of one neutral Higgs root with |v|^2 = 1, the plane's massive direction"""
-    s = _C().neutral_masses({_neutral_higgs()[0]: F(1)}, _plane(), _plane())
+    s = _C().neutral_masses({_higgs_root(): F(1)}, _plane(), _plane())
     (m,) = [m for m, _ in s if m]
     return m
 
@@ -58,12 +58,12 @@ def _ring_over_z(u2: float) -> float:
 
 def _one_doublet_rho(u2) -> float:
     """rho with one Higgs root (|v|^2 = 1) and the ring's orbit at total weight u2, the whole Cartan gauge"""
-    return float(_rho(_C().with_ring({_neutral_higgs()[0]: F(1)}, u2), _whole_cartan()))
+    return float(_rho(_C().with_ring({_higgs_root(): F(1)}, u2), _whole_cartan()))
 
 
 def _rho_lead(u2) -> float:
     """rho = 1 + q v^2/u^2 to leading order (condensate.ring_mixing, exact q), one Higgs root and the ring's orbit"""
-    return 1 + float(_C().ring_mixing(_neutral_higgs()[0])) / float(u2)
+    return 1 + float(_C().ring_mixing(_higgs_root())) / float(u2)
 
 
 def _passes(u_over_v: float) -> bool:
@@ -97,7 +97,7 @@ def test_rho_to_leading_order_is_the_schur_complement() -> None:
     q is 2 or 4 by how the Higgs root's pair of places lies against the orbit"""
     C = _C()
     u2 = YEAR ** 2
-    assert C.ring_mixing(_neutral_higgs()[0]) == 4
+    assert C.ring_mixing(_higgs_root()) == 4
     assert abs(_one_doublet_rho(u2) - _rho_lead(u2)) < 100 / u2 ** 2
     assert sorted({C.ring_mixing(v, o) for v in _neutral_higgs() for o in C.orbits(C.ring_roots(), 1)}) == [2, 4]
 
@@ -266,8 +266,8 @@ def test_the_five_roots_are_one_doublet_at_five_places() -> None:
     assert C.fixes(6, C.gauge_roots())
     vac = _tick_vacuum()
     assert len({C.plane_part(r) for r in vac}) == 1
-    places = [p for r in vac for p in particles.particle(r).places]
-    assert len({tuple(sorted(particles.particle(r).places)) for r in vac}) == 5
+    places = [p for r in vac for p in particles.particle(r, dictionary.reflection_order()).places]
+    assert len({tuple(sorted(particles.particle(r, dictionary.reflection_order()).places)) for r in vac}) == 5
     assert sorted(places.count(k) for k in set(places)) == [2] * 5
 
 
@@ -297,7 +297,7 @@ def test_every_broken_ring_generator_is_eaten() -> None:
     as the generators the vacuum breaks (the rank of T -> [T, Phi]): every Goldstone is eaten, none left"""
     C = _C()
     roots, cartan = _ring_gauged()
-    for vac in (C.with_ring(_tick_vacuum(), YEAR ** 2), C.with_ring({_neutral_higgs()[0]: F(1)}, YEAR ** 2)):
+    for vac in (C.with_ring(_tick_vacuum(), YEAR ** 2), C.with_ring({_higgs_root(): F(1)}, YEAR ** 2)):
         assert C.massive_count(vac, roots, cartan) == C.broken_count(vac, roots, cartan)
 
 
@@ -319,11 +319,11 @@ def test_the_rings_orbit_alone_leaves_four_ring_directions_unbroken() -> None:
 @expected_failure(lambda: "the four directions every ring vacuum the tick keeps leaves unbroken (a polynomial in one "
                   "cyclic element) take masses from the weak vacuum alone, whatever u: with the tick's vacuum at "
                   + ", ".join(f"{x:.3f}" for x in _extra_light(_tick_vacuum())) + " m_Z^2, with one Higgs root at "
-                  + ", ".join(f"{x:.3f}" for x in _extra_light({_neutral_higgs()[0]: F(1)})) + " m_Z^2")
+                  + ", ".join(f"{x:.3f}" for x in _extra_light({_higgs_root(): F(1)})) + " m_Z^2")
 def test_the_ring_gauged_whole_puts_every_extra_boson_above_the_floor() -> None:
     """PDG S056: with SU(5)' gauged whole and the ring's orbit at u/v = YEAR, every massive gauge field other than the
     W and the Z is above the Z' floor, for the tick's Higgs orbit and for one Higgs root"""
-    for vac in (_tick_vacuum(), {_neutral_higgs()[0]: F(1)}):
+    for vac in (_tick_vacuum(), {_higgs_root(): F(1)}):
         assert min(_extra_light(vac)) > _z_prime_floor() ** 2
 
 
@@ -354,7 +354,7 @@ def test_one_doublet_keeps_rho_with_the_ring_gauged_whole() -> None:
     """RPP 2024 eq. 10.87a, rho_0 = 1.00031(19): one Higgs root and the ring's orbit at u/v = YEAR, SU(5)' gauged whole:
     the Z mixes with nothing new, rho = 1 + 4/YEAR^2 to leading order"""
     m = pdg.review("rho_0")
-    r = _rho_whole({_neutral_higgs()[0]: F(1)})
+    r = _rho_whole({_higgs_root(): F(1)})
     assert abs(r - _rho_lead(YEAR ** 2)) < 1e-6 and abs(r - m.value) < 2 * m.error_positive
 
 

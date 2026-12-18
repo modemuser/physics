@@ -35,7 +35,7 @@ from physics.math.e8 import Root
 from physics.observer.dictionary import names as _names
 from physics.observer.dictionary.names import (AtomLabel, CarrierLabel, HADRON, HadronLabel, KIND_NAMES,
                                                LEPTON_FLAVOURS, MULTIPLET, NucleusLabel, QUARK_FLAVOURS, TRIALITY,
-                                               carrier, kind_of_name, name)
+                                               carrier, kind_of_name, name, reflection_order)
 
 
 # ---------------------------------------------------------------- a carrier's charge, and the hour's pair
@@ -54,7 +54,7 @@ def _hour_pair(a: Root) -> tuple[Fraction, Fraction]:
     from physics.machine import tick
     from physics.modem import modulation
     w = tick.tick_matrix()
-    g = next(tuple(int(x) for x in p.root) for p in particles.all_particles() if KIND_NAMES[p.kind] == "gluon")
+    g = next(tuple(int(x) for x in p.root) for p in particles.all_particles(reflection_order()) if KIND_NAMES[p.kind] == "gluon")
     wg = tuple(int(x) for x in e8.act(w, g))
     v = modulation.piece(tuple(int(x) for x in a), 3)
     C = e8.CARTAN
@@ -129,10 +129,10 @@ def fermion_roots(flavour: str, hand: int = 0) -> list[Root]:
     pl = generation_places()[g - 1]
     quark = flavour in QUARK_FLAVOURS
     pair = {pl, k0}
-    left = [p.root for p in particles.with_kind(kind_of_name("Q" if quark else "L"))
+    left = [p.root for p in particles.with_kind(kind_of_name("Q" if quark else "L"), None, reflection_order())
             if p.T3 == Fraction(up, 2) and set(p.places) == ({pl} if quark else pair)]
     rk, rp = (("u", {pl}) if up > 0 else ("d", pair)) if quark else (("e", {pl}) if up < 0 else (None, None))
-    right = [] if rk is None else [p.root for p in particles.with_kind(kind_of_name(rk)) if set(p.places) == rp]
+    right = [] if rk is None else [p.root for p in particles.with_kind(kind_of_name(rk), None, reflection_order()) if set(p.places) == rp]
     return left if hand == 1 else right if hand == -1 else left + right
 
 
@@ -143,7 +143,7 @@ def generations_reading_a() -> dict[int, dict[str, list[Root]]]:
     k0 = ring_place_set_aside()
     out: dict[int, dict[str, list[Root]]] = {}
     for g, pl in enumerate(generation_places(), 1):
-        fam = [p for p in particles.all_particles() if particles.in_family(p, k0) and p.hand == 1
+        fam = [p for p in particles.all_particles(reflection_order()) if particles.in_family(p, k0) and p.hand == 1
                and (p.places == (pl,) or set(p.places) == {pl, k0})]
         out[g] = {}
         for p in fam:
@@ -168,14 +168,14 @@ def higgs_roots() -> list[Root]:
     the L roots there, are (1, 2)_(-1/2), the conjugate doublet). Found: math.kind.invariants.lepton gives them L = 0"""
     from physics.math import kind as particles
     k0 = ring_place_set_aside()
-    return [p.root for p in particles.with_kind(kind_of_name("Lbar")) if k0 not in p.places]
+    return [p.root for p in particles.with_kind(kind_of_name("Lbar"), None, reflection_order()) if k0 not in p.places]
 
 
 def lepton_doublet_roots() -> list[Root]:
     """the lepton doublets: the L roots whose pair holds k0 (four families)"""
     from physics.math import kind as particles
     k0 = ring_place_set_aside()
-    return [p.root for p in particles.with_kind(kind_of_name("L")) if k0 in p.places]
+    return [p.root for p in particles.with_kind(kind_of_name("L"), None, reflection_order()) if k0 in p.places]
 
 
 FIELD_SETS: dict[str, Callable[[], list[Root]]] = dict(zip(_names.FIELD_SET_NAMES, (higgs_roots, lepton_doublet_roots)))
@@ -195,14 +195,14 @@ def baryon_number(x: Any) -> Fraction:
     if isinstance(x, AtomLabel):
         return baryon_number(x.nucleus)
     from physics.math import kind as particles
-    p = particles.particle(Root(x))
+    p = particles.particle(Root(x), reflection_order())
     return Fraction(p.triality, 3) if p.hand else Fraction(0)
 
 
 def b_minus_l(r: Root) -> Fraction:
     """B - L, the Cartan charge (4Y - X)/5 on the four families leaving out k0 (particles.b_minus_l)"""
     from physics.math import kind as particles
-    return particles.b_minus_l(particles.particle(Root(r)), ring_place_set_aside())
+    return particles.b_minus_l(particles.particle(Root(r), reflection_order()), ring_place_set_aside(), reflection_order())
 
 
 def lepton_number(x: Any) -> Fraction:
@@ -235,7 +235,7 @@ def cp(r: Root) -> Root:
 def parity_hand(r: Root) -> int:
     """P reverses the hand: the image of a root under P has hand -hand (a Weyl field's (1/2, 0) to (0, 1/2))"""
     from physics.math import kind as particles
-    return -particles.particle(Root(r)).hand
+    return -particles.particle(Root(r), reflection_order()).hand
 
 
 def c_image(r: Root) -> tuple[Fraction, Fraction, Fraction, int]:
@@ -278,14 +278,14 @@ def direction(charge: Callable[[Root], Fraction]) -> tuple[Fraction, ...]:
 
 def _colour_t3(r: Root) -> Fraction:
     from physics.math import kind as particles
-    f = particles.particle(Root(r)).force
+    f = particles.particle(Root(r), reflection_order()).force
     return Fraction(f[0] - f[1], 2)
 
 
 def _colour_y(r: Root) -> Fraction:
     """the colour hypercharge Y_c = 2 T8/sqrt3 = (w0 + w1 - 2 w2)/3, rational"""
     from physics.math import kind as particles
-    f = particles.particle(Root(r)).force
+    f = particles.particle(Root(r), reflection_order()).force
     return Fraction(f[0] + f[1] - 2 * f[2], 3)
 
 
@@ -337,7 +337,7 @@ def _hadron_roots(quarks: tuple[str, ...], kind: str) -> tuple[Root, ...]:
         bar = q.endswith("bar")
         flav = q[:-3] if bar else q
         c = i if kind == "baryon" else 0
-        r = next(x for x in fermion_roots(flav, 1) if particles.particle(x).colour[c] == 1)
+        r = next(x for x in fermion_roots(flav, 1) if particles.particle(x, reflection_order()).colour[c] == 1)
         out.append(-Root(r) if bar else Root(r))
     return tuple(out)
 
@@ -347,10 +347,10 @@ def flavour(r: Root) -> str:
     read on its negation), up or down by the sign of T3, the generation by its ring place in generation_places();
     an antiquark's flavour is written with a bar ('sbar')"""
     from physics.math import kind as particles
-    p = particles.particle(Root(r))
+    p = particles.particle(Root(r), reflection_order())
     bar = KIND_NAMES[p.kind] == "Qbar"
     if bar:
-        p = particles.particle(-Root(r))
+        p = particles.particle(-Root(r), reflection_order())
     if KIND_NAMES[p.kind] != "Q" or len(p.places) != 1:
         raise ValueError(f"{tuple(r)} is no quark doublet's root on one ring place")
     g = generation_places().index(p.places[0]) + 1
@@ -438,14 +438,20 @@ class Reading:
     hand: int
 
 
-@functools.lru_cache(maxsize=None)
 def reading(r: Root) -> Reading:
-    """What the machine reads off a root: a property of the root, not of its name (so cached per root, run 2445)."""
+    """What the machine reads off a root: a property of the root, not of its name (so cached per root, run 2445, and
+    per order of the nine reflections, run 2796: the bits and the hand are read in the order in use)."""
+    return _reading(Root(r), reflection_order())
+
+
+@functools.lru_cache(maxsize=None)
+def _reading(r: Root, order: tuple[int, ...]) -> Reading:
     from physics.math import kind as particles
-    from physics.observer.nuclei import day_split
-    E, O = day_split.eo(r)
+    from physics.modem.readout import bits
+    v = bits(r, order)
+    E, O = sum(v[0::2]), sum(v[1::2])
     return Reading(Fraction(-(E + O), 6), Fraction(E - O, DALETH), Fraction(-(2 * E + 3 * O), 15),
-                   charge_squared(carrier("colour"), r), particles.particle(r).hand)
+                   charge_squared(carrier("colour"), r), particles.particle(r, order).hand)
 
 
 def check(name_of: Callable[[Root], str] | None = None,
@@ -471,7 +477,7 @@ def check(name_of: Callable[[Root], str] | None = None,
             out.append(("weak isospin", f"{m.name}: T3 = {x.weak_isospin}, the textbook T = {m.weak_isospin}", r))
         if x.colour not in {_COLOUR_NORM[c] for c in m.colour}:
             out.append(("colour", f"{m.name}: colour norm {x.colour}, the textbook a {m.colour}", r))
-        t = getattr(x, "triality", particles.particle(r).triality)
+        t = getattr(x, "triality", particles.particle(r, reflection_order()).triality)
         if t and TRIALITY[t] not in m.colour:
             out.append(("colour", f"{m.name}: triality {t}, the textbook a {m.colour}", r))
         if x.hand != m.hand:

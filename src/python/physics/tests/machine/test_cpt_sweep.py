@@ -761,17 +761,7 @@ def test_which_reversals_the_holon_rules_admit() -> None:
     assert ok("every") == [(k, -1) for k in range(60)]
 
 
-def test_target_radiation_does_not_depend_on_the_order_of_adding() -> None:
-    """Target (rule 2): an electron and its positron meeting radiate two lights, and the run is the same whichever of
-    the two was added first: no rule of motion reads a label of bookkeeping. Reached in run 2750: e_j goes to the
-    one positive now (modem.screen.chronons lists it first), P e_j to the other (tests/machine/test_cpt_findings)."""
-    a = ROOTS[5]
-    gas = _gas_meeting()[:2]
-    assert gas[0][0] == (a,)
-    p, q = rebuild(gas, "reflect"), rebuild(gas[::-1], "reflect")
-    p.step(16)
-    q.step(16)
-    assert snapshot(p) == snapshot(q)
+# Radiation order-independence target lives in tests/machine/test_cpt_findings.py::test_target_radiation_does_not_depend_on_the_order_of_adding_on_every_pair.
 
 
 # ---------------------------------------------------------------------------------------------------- guards on the maps

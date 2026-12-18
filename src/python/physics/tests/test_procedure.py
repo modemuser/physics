@@ -22,7 +22,7 @@ with the reason.
                                                         before main, navigation, folder, touched tests, tool command
     test_no_section_is_a_science_basics_rule            no section is research first, predictions, failed predictions,
                                                         citing sources or lab notes
-    test_the_page_is_an_essay_of_a_few_pages            1500 to 3300 words, each section at least 150 words of prose
+    test_the_page_is_an_essay_of_a_few_pages            at least 1500 words, no cap; each section at least 150 words of prose
     test_nothing_on_the_page_is_said_twice              no sentence twice; no run of ten words in two paragraphs
     test_every_principle_shows_what_holds_it            the closing table: one row a section, its checks or its reason
     test_the_three_steps_carry_the_private_lists_first_three   the method's three steps, described, carry the phrases
@@ -321,13 +321,21 @@ def _page_words(text: str) -> list[str]:
     return [w for w in text.split() if re.search(r"[A-Za-z0-9]", w)]
 
 
-PAGE_WORDS = (1500, 3300)        # an essay of a few pages (3300 since 18 Dec: the section of methods from software engineering)
+PAGE_WORDS_MIN = 1500            # an essay, not a list of lines: checked from below only, no cap (the owner, 18 Dec)
 SECTION_WORDS_MIN = 150          # a section is running prose, not a line
+
+
+def test_the_method_page_has_no_word_cap() -> None:
+    """The owner, 18 Dec: "There is no fucking cap anywhere. Especially not on things like a method page." The page is
+    checked from below only (an essay, not a list of lines): no length bound of this module has an upper end."""
+    caps = [n for n, v in globals().items() if n.endswith("_WORDS") and isinstance(v, tuple) and v
+            and all(isinstance(x, int) for x in v)]
+    assert not caps, f"a word cap on the method page: {caps}"
 
 
 def test_the_page_is_an_essay_of_a_few_pages() -> None:
     n = len(_page_words(_method()))
-    assert PAGE_WORDS[0] <= n <= PAGE_WORDS[1], f"METHOD.md has {n} words; an essay of a few pages has {PAGE_WORDS}"
+    assert n >= PAGE_WORDS_MIN, f"METHOD.md has {n} words; an essay is at least {PAGE_WORDS_MIN}"
     short = [(s["number"], k) for s in _sections() if (k := len(_page_words(str(s["body"])))) < SECTION_WORDS_MIN]
     assert short == [], f"sections under {SECTION_WORDS_MIN} words: {short}"
 

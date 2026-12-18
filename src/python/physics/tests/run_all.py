@@ -23,7 +23,7 @@ from . import (registry, test_ansatze, test_cache, test_numwatch, test_targets, 
                test_objects, test_paper, test_abstract, test_one_text, test_paper_sheets, test_screen_figure,
                test_sides, test_site_status, test_touched, test_introductions, test_procedure,
                test_commit_tool, test_ledger_fuzz, test_ledger_fuzz_pins, test_se_read_graph,
-               test_se_mutation, test_se_coupling, test_se_dsm, test_se_impact, test_se_temporal, test_se_covering_array)
+               test_se_mutation, test_se_coupling, test_se_dsm, test_se_impact, test_se_temporal, test_se_covering_array, test_se_rescue_relations)
 from .math import test_universe_count, test_alphabet, test_counts, test_turn, test_cube, test_depth, test_markov
 from .math import test_tick_and_bit, test_tree
 from .observer import (test_si, test_scoreboard, test_labels, test_observer, test_pipeline, test_textbook_labels,
@@ -241,6 +241,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
     ("se impact", test_se_impact),
     ("se temporal", test_se_temporal),
     ("se covering array", test_se_covering_array),
+    ("se rescue relations", test_se_rescue_relations),
 )
 
 

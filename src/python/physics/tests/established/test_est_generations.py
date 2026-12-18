@@ -28,7 +28,15 @@ def test_target_H_171_gim_mechanism() -> None:
     """Target (Glashow-Iliopoulos-Maiani 1970, doi:10.1103/PhysRevD.2.1285): tree-level flavour-changing neutral
     currents vanish identically by CKM unitarity (V^dagger V = I)."""
     from physics.gauge import flavor  # type: ignore[attr-defined]
-    assert flavor.tree_fcnc_amplitude("s", "d") == 0
+    import numpy as np
+    v = np.asarray(flavor.ckm_matrix(), dtype=complex)
+    assert v.shape == (3, 3)
+    assert float(np.max(np.abs(v.conj().T @ v - np.eye(3)))) < 1e-12
+    for q1, q2 in (
+        ("d", "s"), ("s", "d"), ("d", "b"), ("b", "d"), ("s", "b"), ("b", "s"),
+        ("u", "c"), ("c", "u"), ("u", "t"), ("t", "u"), ("c", "t"), ("t", "c"),
+    ):
+        assert abs(flavor.tree_fcnc_amplitude(q1, q2)) < 1e-15, (q1, q2)
 
 
 @expected_failure(_absent("physics.gauge.flavor", "no derived three-generation CKM matrix predicting the Jarlskog invariant J"))

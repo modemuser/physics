@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import itertools
 import sys
-from fractions import Fraction
 
 from physics.observer.nuclei.force import exchange as NF
 from physics.tests.targets import expected_failure, run_module
@@ -41,7 +40,6 @@ def test_summed_over_a_nucleus_the_terms_take_the_formulas_forms() -> None:
     for z, n in ((1, 1), (2, 2), (3, 5)):  # the count against the pairs one by one
         for reading in ("b", "tau", "q"):
             assert NF.nucleus_sum(z, n, reading, 1) == NF.nucleus_sum_by_pairs(z, n, reading, 1)
-    assert Fraction(1) == 1
 
 
 def test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio() -> None:
@@ -59,8 +57,10 @@ def test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio() -> None:
             assert abs(NF.potential(r0, ms, mv)) < 1e-12 and abs(r0 - math.log(4 / 3) / (mv - ms)) < 1e-12
     t = 2 / math.sqrt(3)
     assert NF.binds_in_bulk(1.0, t + 1e-9) and not NF.binds_in_bulk(1.0, t - 1e-9)
-    for rv in (0.80, 0.85):
-        assert abs(NF.vector_over_scalar_depth(1.0, math.sqrt((4 / 3) / rv)) - rv) < 1e-12
+    assert NF.vector_over_scalar_depth(1.0, 1.252) > 0.85 > NF.vector_over_scalar_depth(1.0, 1.253)
+    assert NF.vector_over_scalar_depth(1.0, 1.290) > 0.80 > NF.vector_over_scalar_depth(1.0, 1.291)
+    assert all(0.80 <= NF.vector_over_scalar_depth(1.0, mv) <= 0.85 and NF.binds_in_bulk(1.0, mv)
+               for mv in (1.2525, 1.27, 1.2909))
 
 
 def test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds() -> None:
@@ -119,10 +119,15 @@ def test_what_arrives_is_a_charge_vector_read_two_ways() -> None:
 
     assert triple_images(up, up, dn) == {screen.pi5(NF.protons()[0])}
     assert triple_images(up, dn, dn) == {screen.pi5(NF.neutrons()[0])}
+    from physics.observer.nuclei import seesaws
     beaker = screen.arrives_as(tuple(5 * x for x in NF.protons()[0]), frames=1)
     assert beaker["form"] == beaker["count"] == "light"
-    hydrogen = tuple(x - y for x, y in zip(NF.protons()[0], NF.protons()[0]))
-    assert screen.arrives_as(hydrogen, frames=1)["form"] == "nothing"
+    sl = seesaws.all_slots()
+    k0 = next(k for k in sl if tuple(seesaws.proton(k)) == NF.protons()[0])
+    k1 = next(k for k in sl if k != k0)
+    for e_root in (seesaws.electron(k0), seesaws.electron(k1)):
+        hydrogen = tuple(x + y for x, y in zip(NF.protons()[0], e_root))
+        assert screen.arrives_as(hydrogen, frames=1)["form"] == "nothing"
 
 
 def test_carriers_on_the_tick() -> None:
@@ -146,8 +151,6 @@ def test_the_tick_carriers_of_the_nuclear_force() -> None:
     class (0, 0, 0, 2) of period 5, split over the five-carrier's two planes as 1 -/+ 1/sqrt5 (ten each way); the
     nucleon number is -1/3 of the day's reading f on all 212 roots with f != 0 and 0 on the 28 with f = 0."""
     from fractions import Fraction as F
-    import math
-    from physics.math import e8
     assert all(NF.carriers(h) == {1: F(6, 5), 2: 0, 3: 0, 5: F(4, 5)} for h in NF._objects()[0])
     assert NF.mover_classes() == {((1, 0), (2, 0), (3, 0), (5, 2)): (20, 5)}
     lo, hi = 1 - 5 ** -0.5, 1 + 5 ** -0.5
@@ -157,7 +160,6 @@ def test_the_tick_carriers_of_the_nuclear_force() -> None:
     assert abs(sum(NF.five_carrier_plane_split(NF.passing_roots()["keep_kind"][0]).values()) - 2) < 1e-9
     nn = NF.nucleon_number_against_f()
     assert nn["ratio"] == {F(-1, 3): 212} and nn["at_f_zero"] == {F(0): 28}
-    assert e8 is not None and math.isclose(lo + hi, 2)
 
 
 def test_the_swap_on_clusters_of_nucleon_roots() -> None:
@@ -171,7 +173,7 @@ def test_the_swap_on_clusters_of_nucleon_roots() -> None:
     for z, n, g in ((1, 1, 1.0), (2, 0, 1.0), (0, 2, 1.0), (1, 2, math.sqrt(3)), (2, 1, math.sqrt(3))):
         assert abs(NF.cluster_gain(z, n) - g) < 1e-9, (z, n)
     top, bot, asym = NF.swap_spectrum(NF.swap_operator(NF.clusters(4)[0], 2))
-    assert asym == 0 and top == -bot and top <= 2 * math.sqrt(2) + 1e-9
+    assert asym == 0 and top == -bot and abs(top - 2 * math.sqrt(2)) < 1e-9
 
 
 @expected_failure("the swap's largest eigenvalues against the deuteron's are 1.73, 1.73 and 2.83 for triton, helium-3 "

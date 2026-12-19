@@ -5,6 +5,7 @@ import sys
 from fractions import Fraction
 
 from physics.observer.atoms import valence as V
+from physics.observer.quantum import fermions
 from physics.tests.targets import expected_failure, run_module
 
 # Pending physics/data/ addition (no Madelung order table exists in physics.data yet; see report).
@@ -37,6 +38,13 @@ def test_open_modes_read_the_ground_multiplicities() -> None:
             assert V.multiplicity(z) == V.nist_multiplicity(z), z
 
 
+def test_two_hydrogens_close_one_place_as_the_even_singlet() -> None:
+    """Hydrogen's 1s is open (S^2 = 3/4); two electrons close one place (S^2 = 0) only as the singlet, whose space sign
+    is +1: even in space."""
+    assert V.level_spin_squared(1, 1) == Fraction(3, 4) and V.level_spin_squared(1, 2) == 0
+    assert fermions.space_sign("singlet") == 1 and fermions.space_sign("triplet") == -1
+
+
 def test_the_order_builds_itself() -> None:
     """Run 2336: no list. The neutral atom's screened field (chi'(0) = -1.588071; Baker 1930, Phys. Rev. 36, 630;
     Kobayashi et al. 1955, J. Phys. Soc. Jpn. 10, 759) binds the subshells as Z grows in Madelung's (n + l, n)
@@ -60,15 +68,15 @@ def test_the_order_builds_itself() -> None:
 
 
 def test_the_spin_rule_holds_by_induction_and_reads_the_whole_table() -> None:
-    """Run 2337: S = (1/2) min(k, 2n - k) equals the modes' S^2 for n = 1, 3 at every k (n = 5 took ~67 s cold in
-    run 2337 for 16^5 states and is omitted from this fast check). Read over the elements beyond Kr (Z = 37..103;
-    H..Kr are checked in test_open_modes_read_the_ground_multiplicities), NIST gives the ground level in LS coupling for
-    66 elements (Pb at Z = 82 is jj), and 2S + 1 equals NIST's ground multiplicity at all 60 outside SEVEN (Nb, Mo, Pd,
-    Ce, Gd, Cm; 95 of 102 total with H..Kr)."""
+    """Run 2337: S = (1/2) min(k, 2n - k) equals the modes' S^2 for n = 1, 3 at every k (n = 5 in the run). Read over
+    the whole table H to Lr, NIST gives the ground level in LS coupling for 102 elements (Pb is given in jj), and 2S + 1
+    equals NIST's ground multiplicity at all 95 of them outside the seven named before comparing (Cr, Nb, Mo, Pd, Ce,
+    Gd, Cm, where the built filling is not the atom's own). The whole table is the target
+    test_every_ground_multiplicity_comes_from_the_package."""
     for n in (1, 3):
         assert all(V.hund_spin_squared(n, k) == V.level_spin_squared(n, k) for k in range(2 * n + 1))
     agree, skipped = [], []
-    for z in range(37, 104):
+    for z in range(1, 104):
         try:
             measured = V.nist_multiplicity(z)
         except ValueError:
@@ -78,7 +86,7 @@ def test_the_spin_rule_holds_by_induction_and_reads_the_whole_table() -> None:
             assert V.multiplicity(z) == measured, z
             agree.append(z)
     assert skipped == [82]
-    assert len(agree) == 60
+    assert len(agree) == 95
 
 
 @expected_failure("the built (Madelung) filling gives 2S + 1 off NIST's at Cr, Nb, Mo, Pd, Ce, Gd, Cm, which take an "

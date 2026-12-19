@@ -94,7 +94,7 @@ def two_loop(n: int, l: int, j: float, Z: int, alpha: float, m: float, mu: float
 
 
 def a61(n: int, l: int, j: float) -> float:
-    """A61 of CODATA 2010 eq. 38: s, p and higher l"""
+    """A61 of CODATA 2010 eq. (38) (Sec. IV.A.1.d five-line block A41..A61, tag on the A50 line): s, p and higher l"""
     law = config.get("law_one_loop_binding")
     if l == 0:
         c2, c0, cn = (float(x) for x in law["A61_s"])

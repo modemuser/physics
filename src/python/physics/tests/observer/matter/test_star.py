@@ -83,7 +83,7 @@ def test_target_chandrasekhars_limit_is_the_largest_white_dwarf() -> None:
     assert abs(wd["mu_e"] - 2) < 1e-12
     target = chandrasekhar_formula(wd["mu_e"])
     assert abs(wd["M_max"] / target - 1) < 1e-3, (wd["M_max"], target)  # tolerance: 1e-3 matches docstring ("one part in a thousand") over 600-point EOS and finite P_c grid (actual ~7e-8)
-    # Modern-constants textbook print 5.83 not yet opened in a primary source; kept beside verified Eq. (63) 5.728 (m_H)
+    # Modern-constants textbook print 5.83 (with m_u), kept beside verified Chandrasekhar 1935 Eq. (63) 5.728 (with m_H)
     assert abs(target * wd["mu_e"] ** 2 - 5.83) < 0.01  # tolerance: 0.01 covers 3-digit rounding (5.83 vs CODATA 2022 5.8252)
     m_u = codata.value("atomic mass constant")[0]
     m_p = codata.value("proton mass")[0]
@@ -276,12 +276,20 @@ def test_madelung_constants_by_ewald() -> None:
 
 
 def test_shear_modulus_of_the_coulomb_crystal() -> None:
-    """The body-centred Coulomb crystal's shear constants by straining Ewald's sum at fixed volume: c44 = 0.1827,
-    c' = (c11 - c12)/2 = 0.0245 in n Z^2 e^2 / a (Fuchs 1936), and their angle average (2 c' + 3 c44)/5 = 0.1194 the
-    effective shear modulus of Ogata and Ichimaru 1990 (Phys. Rev. A 42, 4867)."""
+    """The body-centred Coulomb crystal's shear constants by straining Ewald's sum at fixed volume, checked against
+    physics.data.published (Baiko 2011, MNRAS 416, 22, arXiv:1104.0173, Table 1, confirming Fuchs 1936 and Ogata &
+    Ichimaru 1990): S_1212 = 0.74240395, A = 0.19894377, mu_eff = 0.48523113 in units of n Z^2 e^2 / (2 a_l) with
+    n a_l^3 = 2; converted to n Z^2 e^2 / a via a / (2 a_l) = (1/2) (3 / (8 pi))^(1/3), these give c44 = 0.18276965,
+    c' = (c11 - c12)/2 = A/2 = 0.02448861, and angle average mu_eff = (2 c' + 3 c44)/5 = 0.11945723.
+    tolerance: 1e-6 covers the finite-difference strain step in S.shear_constants('bcc') (actual residuals 3.6e-7, 4.7e-7, 4.0e-7)."""
+    from physics.data import published
+    factor = 0.5 * (3.0 / (8.0 * math.pi)) ** (1.0 / 3.0)
+    c44_ref = published.value("baiko11_bcc_s1212") * factor
+    c_prime_ref = 0.5 * published.value("baiko11_bcc_a") * factor
+    mu_eff_ref = published.value("baiko11_bcc_mu_eff") * factor
     el = S.shear_constants("bcc")
-    assert abs(el["c44"] - 0.1827) < 1e-4 and abs(el["c_prime"] - 0.0245) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers 4-decimal printing in Fuchs (1936); not yet in physics.data
-    assert abs(el["mu_eff"] - 0.1194) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers 4-decimal printing in Ogata & Ichimaru (1990); not yet in physics.data
+    assert abs(el["c44"] - c44_ref) < 1e-6 and abs(el["c_prime"] - c_prime_ref) < 1e-6, (el, c44_ref, c_prime_ref)
+    assert abs(el["mu_eff"] - mu_eff_ref) < 1e-6, (el, mu_eff_ref)
 
 
 def test_love_number_of_a_uniform_ball_newtonian() -> None:

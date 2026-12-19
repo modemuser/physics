@@ -2373,6 +2373,160 @@ def check_ledger_page(site_dir: str) -> None:
     print("ok  the ledger page lists every setting of physics.config once, with the package's counts and values")
 
 
+def check_loading_physics_bars(site_dir: str) -> None:
+    """Part 1: 'Loading physics' horizontal bars on the home page, built solely from existing Status data."""
+    from site_common import DATASETS
+    from site_words import sw
+
+    idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    m_sec = re.search(r"<section\b[^>]*id=[\"']loading-physics[\"'][^>]*>(.*?)</section>", idx_txt, re.S)
+    assert m_sec, "index.html missing <section id='loading-physics'>"
+    pos_sum = idx_txt.index('id="summary"')
+    pos_lp = m_sec.start()
+    pos_start = idx_txt.index('id="start-here"')
+    assert pos_sum < pos_lp < pos_start, f"loading-physics order: summary={pos_sum}, lp={pos_lp}, start={pos_start}"
+
+    sec_html = m_sec.group(0)
+    sec_inner = m_sec.group(1)
+    assert "<script" not in sec_html.lower(), "loading-physics must not require JavaScript"
+    assert html.escape(sw("home.loading_title")) in sec_inner, "loading-physics missing heading from site-words.tex"
+    assert html.escape(sw("home.loading_caption")) in sec_inner, "loading-physics missing caption from site-words.tex"
+
+    obs_data = json.load(open(os.path.join(site_dir, "status", "observations.json"), encoding="utf-8"))
+    laws_data = json.load(open(os.path.join(site_dir, "status", "laws.json"), encoding="utf-8"))
+    sb_data = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
+
+    # Parse every bar element
+    bars: list[dict[str, str]] = []
+    for m in re.finditer(r"<a\b([^>]*data-lp-bar=[\"']1[\"'][^>]*)>(.*?)</a>", sec_inner, re.S):
+        attrs_s, inner = m.group(1), m.group(2)
+        attrs = {k: html.unescape(v) for k, _q, v in re.findall(r"([a-z0-9-]+)=([\"'])(.*?)\2", attrs_s)}
+        attrs["_inner"] = inner
+        bars.append(attrs)
+    assert bars, "loading-physics has no data-lp-bar elements"
+
+    # Expected chapter orders
+    obs_chapters = [ch["chapter"] for ch in obs_data["chapters"]]
+    laws_chapters = [ch["chapter"] for ch in laws_data["chapters"]]
+    got_obs_chapters = [b["data-field"] for b in bars if b.get("data-kind") == "observations"]
+    got_laws_chapters = [b["data-field"] for b in bars if b.get("data-kind") == "laws"]
+    got_tables = [b["data-field"] for b in bars if b.get("data-kind") == "table"]
+
+    assert got_obs_chapters == obs_chapters, (got_obs_chapters, obs_chapters)
+    assert got_laws_chapters == laws_chapters, (got_laws_chapters, laws_chapters)
+    assert set(got_tables) == set(DATASETS), (got_tables, DATASETS)
+    assert len(got_tables) == len(DATASETS), got_tables
+
+    # Every bar's arithmetic, displayed digits, and link resolution
+    obs_sum_r = obs_sum_p = obs_sum_n = obs_sum_t = 0
+    laws_sum_r = laws_sum_p = laws_sum_n = laws_sum_t = 0
+    tbl_sum_t = 0
+    allowed_digits: set[str] = set()
+
+    for ch in obs_data["chapters"]:
+        c = collections.Counter(e["state"] for e in ch["entries"])
+        r = c["filled"] + c["escaped"]
+        p = c["part"]
+        t = len(ch["entries"])
+        n = t - r - p
+        allowed_digits.update(map(str, (r, p, n, t)))
+    for k in ("reached", "in_part", "open", "total"):
+        allowed_digits.add(str(obs_data["summary"][k]))
+
+    for ch in laws_data["chapters"]:
+        c = collections.Counter(e["fill"] for e in ch["entries"])
+        r = c[3]
+        p = c[2] + c[1]
+        n = c[0]
+        t = len(ch["entries"])
+        allowed_digits.update(map(str, (r, p, n, t)))
+    for k in ("whole", "in_part", "open", "total"):
+        allowed_digits.add(str(laws_data["summary"][k]))
+
+    for ds_key in DATASETS:
+        s = sb_data["datasets"][ds_key]["summary"]
+        w, cl, mi, inp, ny, tot = s["within error"], s["close"], s["missed"], s["input"], s["not yet"], s["total"]
+        allowed_digits.update(map(str, (w, cl + mi, inp, ny, inp + ny, tot)))
+
+    for b in bars:
+        kind = b["data-kind"]
+        assert kind in ("observations", "laws", "table"), kind
+        r = int(b["data-reached"])
+        p = int(b["data-in-part"])
+        n = int(b["data-not-yet"])
+        t = int(b["data-total"])
+        assert t > 0, b
+        assert r + p + n == t, b
+        digits_m = re.search(r"class=['\"]lp-digits['\"]>\s*(\d+)\s*/\s*(\d+)\s*<", b["_inner"])
+        assert digits_m, f"bar missing lp-digits: {b}"
+        assert (int(digits_m.group(1)), int(digits_m.group(2))) == (r, t), (digits_m.groups(), r, t)
+
+        if kind == "observations":
+            obs_sum_r += r; obs_sum_p += p; obs_sum_n += n; obs_sum_t += t
+        elif kind == "laws":
+            laws_sum_r += r; laws_sum_p += p; laws_sum_n += n; laws_sum_t += t
+        else:
+            ds_key = b["data-field"]
+            s = sb_data["datasets"][ds_key]["summary"]
+            assert r == s["within error"], (ds_key, r, s)
+            assert p == s["close"] + s["missed"], (ds_key, p, s)
+            assert n == s["input"] + s["not yet"], (ds_key, n, s)
+            assert t == s["total"], (ds_key, t, s)
+            tbl_sum_t += t
+
+        href = b["href"]
+        page, _, anchor = href.partition("#")
+        target = os.path.join(site_dir, page)
+        assert os.path.isfile(target), f"loading-physics bar links missing file: {href}"
+        if anchor:
+            tgt_txt = open(target, encoding="utf-8").read()
+            assert f"id='{anchor}'" in tgt_txt or f'id="{anchor}"' in tgt_txt, f"missing anchor {href}"
+
+    # Also check field links resolve
+    for href in re.findall(r"class=['\"]lp-field['\"][^>]*href=['\"]([^'\"]+)['\"]", sec_inner):
+        page, _, anchor = href.partition("#")
+        target = os.path.join(site_dir, page)
+        assert os.path.isfile(target), f"loading-physics field links missing file: {href}"
+        if anchor:
+            tgt_txt = open(target, encoding="utf-8").read()
+            assert f"id='{anchor}'" in tgt_txt or f'id="{anchor}"' in tgt_txt, f"missing field anchor {href}"
+
+    assert (obs_sum_r, obs_sum_p, obs_sum_n, obs_sum_t) == (
+        obs_data["summary"]["reached"], obs_data["summary"]["in_part"],
+        obs_data["summary"]["open"], obs_data["summary"]["total"],
+    ), (obs_sum_r, obs_sum_p, obs_sum_n, obs_sum_t, obs_data["summary"])
+    assert (laws_sum_r, laws_sum_p, laws_sum_n, laws_sum_t) == (
+        laws_data["summary"]["whole"], laws_data["summary"]["in_part"],
+        laws_data["summary"]["open"], laws_data["summary"]["total"],
+    ), (laws_sum_r, laws_sum_p, laws_sum_n, laws_sum_t, laws_data["summary"])
+    expected_tbl_tot = sum(sb_data["datasets"][k]["summary"]["total"] for k in DATASETS)
+    assert tbl_sum_t == expected_tbl_tot, (tbl_sum_t, expected_tbl_tot)
+
+    # Every digit rendered inside the section text must exist in the status data
+    vis_text = re.sub(r"<[^>]+>", " ", sec_inner)
+    # Remove known field-name digits like E8, E9, E10, E12, 30 (from chapter names in headlines.json)
+    chap_digits = set(re.findall(r"\d+", " ".join(obs_chapters + laws_chapters)))
+    bad_digits = [d for d in re.findall(r"\d+", vis_text) if d not in allowed_digits and d not in chap_digits]
+    assert not bad_digits, f"loading-physics shows digits absent from status data: {bad_digits}"
+
+    # Tracked history file matches current counts
+    hist_path = os.path.join(ROOT, "registry", "loading-history.json")
+    assert os.path.isfile(hist_path), f"missing {hist_path}"
+    hist = json.load(open(hist_path, encoding="utf-8"))
+    assert isinstance(hist, list) and len(hist) >= 1, hist
+    latest = hist[-1]
+    assert latest.get("version"), latest
+    assert latest["totals"]["observations"]["total"] == obs_data["summary"]["total"], latest["totals"]
+    assert latest["totals"]["laws"]["total"] == laws_data["summary"]["total"], latest["totals"]
+    assert latest["totals"]["tables"]["total"] == expected_tbl_tot, latest["totals"]
+
+    # CSS rules use existing variables and are responsive
+    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    for tok in (".loading-physics", ".lp-row", ".lp-track", ".lp-seg-reached", ".lp-seg-part", ".lp-seg-notyet", "var(--sb-within)", "var(--sb-pos-mid)", "var(--sb-neutral)", "max-width: 640px"):
+        assert tok in site_css, f"site.css missing {tok}"
+    print("ok  loading physics bars match status data, resolve links, and match loading-history.json")
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_ledger_page(site_dir)
@@ -2387,6 +2541,7 @@ def main() -> int:
     check_method(site_dir)
     check_method_citations(site_dir)
     check_front_page(site_dir)
+    check_loading_physics_bars(site_dir)
     check_start_here_card(site_dir)
     check_status_menu_order(site_dir)
     check_status_overview_once(site_dir)

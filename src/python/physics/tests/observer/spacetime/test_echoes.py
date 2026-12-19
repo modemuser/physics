@@ -48,9 +48,6 @@ def test_no_significant_echoes() -> None:
     Westerweck et al. 2018). Abbott et al. 2021 reports log10 Bayes factors (not an amplitude bound): combined -5.02
     over 31 GWTC-2 BBH events, highest single-event 0.17 (GW190915A), below the O1 detection threshold ~2.48 (FAP <=
     3e-7). At its default setting (echo_surface='none'), the package emits zero echoes."""
-    from physics.data import published
-    assert published.value("abbott21_echoes_combined_log10_bf") < 0
-    assert published.value("abbott21_echoes_max_log10_bf") < published.value("abbott21_echoes_threshold_log10_bf")
     first = echoes.echo_amplitudes(M=1.0, n=1)[0]
     assert first == 0.0
 

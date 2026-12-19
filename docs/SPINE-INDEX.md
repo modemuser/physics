@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2594 records on the new map; 2594 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2595 records on the new map; 2595 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -3032,7 +3032,6 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `ONE-053` 2026-12-12 Atom shapes from forward-walked densities: lithium and helium clouds
 - ▣ `ONE-108` 2026-12-12 The recoil from a coupled two-body walk: the reduced mass exact on the net
 - ▣ `ONE-415` 2026-12-15 Fock's sphere in the package: stereographic projection of momentum space sends hydrogen's momentum-space Coulomb equation to the sphere's La
-- ▣ `ONE-428` 2026-12-15 Hydrogen's 66 NIST levels with the Lamb shift: Bethe's logarithm of every level computed from hydrogen's own levels, the leading Lamb shift 
 - ▣ `ONE-429` 2026-12-15 Hydrogen's 66 NIST levels with the next QED orders (two loops, alpha (Z alpha)^6 with its logarithms, Salpeter's recoil, D60, radiative reco
 - ▣ `ONE-433` 2026-12-15 Hydrogen and deuterium against the 29 measured transitions CODATA 2022 takes as input (Table XI, 16 experiments): 7 of 21 hydrogen rows with
 - ▣ `ONE-438` 2026-12-15 The Birge ratio of the package's hydrogen against the measured transitions (CODATA 2022, Table XI): with the scale divided out, each row a r (not cited by the section)
@@ -3040,11 +3039,16 @@ Claims cite: `CRY-1569`, `CRY-1631`, `CRY-2071`, `CRY-2070`, `CRY-2077`, `CRY-20
 - ▣ `ONE-470` 2026-12-16 Spin-orbit coupling from the package's Dirac: the walk's Dirac pocket (the Weyl step and its mirror, coupled by the mass meeting; c = 1/2) r (not cited by the section) [also: pauli-and-charge]
 - ▣ `ONE-473` 2026-12-16 Two of the package's Dirac walkers exchanging one light give Breit's interaction: the walker's current (its own generators) is Gordon's, con (not cited by the section) [also: pauli-and-charge]
 - ▣ `ONE-474` 2026-12-16 NIST's atomic levels H to Kr as targets: the ground level (term and J) of every atom H to Kr comes from the package (36 of 36): the lowest l (not cited by the section) [also: pauli-and-charge]
+- ▣ `ONE-527` 2026-12-19 Bethe logarithm residuals of observer.atoms.lamb.bethe_log are within 1e-6 (largest 8.66e-7 at 4s), not 1e-7 (not cited by the section)
 
 **By hand and readings** (2)
 
 - ■ `CRY-2018` 2026-12-09 The chronon's square doubles the dial: at zero energy r = rho^gamma maps the radial equation in Mercator's coordinate to itself with Q -> ga (not cited by the section)
 - ■ `CRY-2023` 2026-12-09 The inverse dial: no map of central problems sends W = omega_r/omega_phi to 1/W. The physical duality (Newton-Hooke, energy <-> coupling) ha (not cited by the section)
+
+**Failed, withdrawn, superseded or corrected** (1)
+
+- ▣ `ONE-428` 2026-12-15 Hydrogen's 66 NIST levels with the Lamb shift: Bethe's logarithm of every level computed from hydrogen's own levels, the leading Lamb shift  [corrected by ONE-527]
 
 Old map: 3 records; none cited by the spine.
 

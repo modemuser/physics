@@ -1753,7 +1753,7 @@ def render_laws_html(laws_data: dict) -> str:
                 f"</article>"
             )
         chapters_html.append(
-            f"<section class='chapter-group' data-chapter='{html.escape(chap_slug)}'>"
+            f"<section class='chapter-group' id='chap-{html.escape(chap_slug)}' data-chapter='{html.escape(chap_slug)}'>"
             f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} <span class='chap-count'>({len(ch['entries'])})</span></h2>"
             f"<div class='pdg-rows'>{''.join(items)}</div>"
             f"</section>"
@@ -1856,7 +1856,7 @@ def render_observations_html(obs_data: dict) -> str:
                 f"</article>"
             )
         chapters_html.append(
-            f"<section class='chapter-group' data-chapter='{html.escape(chap_slug)}'>"
+            f"<section class='chapter-group' id='chap-{html.escape(chap_slug)}' data-chapter='{html.escape(chap_slug)}'>"
             f"<h2><span class='num'>{idx}</span> {html.escape(ch['chapter'])} <span class='chap-count'>({len(ch['entries'])})</span></h2>"
             f"<div class='pdg-rows'>{''.join(items)}</div>"
             f"</section>"

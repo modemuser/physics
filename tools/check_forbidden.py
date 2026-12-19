@@ -12,7 +12,7 @@ The built web site, `site/` (ignored by git, published by GitHub Pages; tools/bu
 exists: a page there is judged by its path inside the site (`site/note.html` as `note.html`). `one-map.html`'s
 embedded data (gzip, base64) is decoded and scanned too.
 Implements the explicit allow-list from REVIEW-1.md Point 2 & Addendum:
-  1. Physics/math terms: "Thomas precession", "Thomas-Wigner", "Thomas-Fermi", "Thomas's rule",
+  1. Physics/math terms: "Thomas precession", "Thomas-Wigner", "Thomas-Fermi", "Thomas's rule", "Thomas's necessary condition",
      and bibliographic author names in spine/refs.json.
   2. Paper byline & licences: "Thomas Misera" in the four papers (note, letter, article, book: .tex and .html; questions),
      the spine (spine/_front.md, spine.html, paper/spine.tex), LICENSE, LICENSE-text and NOTICE.
@@ -85,6 +85,7 @@ ALLOW_PHRASES_RE = re.compile(
     r"\bphysics\.misera\.org\b|"                                          # the site's address (since 14 Dec), on purpose
     r"\bThomas\s+precession\b|\bThomas\s*(?:-|‐|‑|–|—|--|---|\\textendash\s*|&ndash;|&#8211;)\s*(?:Wigner|Fermi)\b"
     r"|\bThomas(?:'s|’s)\s+rule\b"
+    r"|\bThomas(?:'s|’s)\s+necessary\s+condition\b"
     r"|\bthomas(?:_|\\_)(?:\\allowbreak\{\})?precession\b"                # the test name test_target_H_165_thomas_precession
     ,
     re.I,

@@ -231,8 +231,8 @@ def test_the_joint_singlet_carries_the_whole_joint_phase() -> None:
 # ---- F4: the leptons ------------------------------------------------------------------------------------------------
 
 def test_every_construction_gives_back_the_lepton_table() -> None:
-    """T4 (run 2609, colour does not spoil the leptons): without colour (three cells), every table (family, joint,
-    both, nine) and every phase rule gives koide_table's lepton table exactly (and thus the same masses and ratios)."""
+    """Without colour (three cells), every table (family, joint, both, nine) and every phase rule gives koide_table's
+    lepton table exactly."""
     ref = K.table("leptons")
     for name in CT.TABLES:
         for rule in CT.PHASES:
@@ -385,6 +385,18 @@ def test_T3_the_quarks_koide_q() -> None:
                 for rule in CT.PHASES:
                     hits.append(abs(CT.grid(sector)[(name, rule, "singlet")]["Q"] - t.Q) <= N_SIGMA * q_err)
         assert any(hits)
+
+
+def test_T4_the_leptons_unchanged() -> None:
+    """Target (run 2609, PDG within 1e-3 there): every construction, with no colour, gives run 2609's m_mu/m_e and
+    m_tau/m_mu to 1e-5 (relative): colour does not spoil the leptons."""
+    e, mu, tau = K.masses("leptons")
+    ref = (mu / e, tau / mu)
+    for name in CT.TABLES:
+        for rule in CT.PHASES:
+            m1, m2, m3 = CT.masses("leptons", name, rule, "singlet")
+            for p, q in zip((m2 / m1, m3 / m2), ref):
+                assert abs(p / q - 1) < 1e-5
 
 
 def main() -> int:

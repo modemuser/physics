@@ -467,7 +467,7 @@ follow. The quarks ask for more than the table gives; colour and the clock of tw
 - Target hit: Koide's $Q$ and Brannen's phase of the measured charged leptons, and $m_\mu/m_e$, $m_\tau/m_\mu$ within
   $10^{-3}$, from the table, no $r$ put in. Computed in digits CRY-NEW-427.
   `particles.test_koide_table::test_T1_koides_q_for_the_charged_leptons`,
-  `modem.translation.test_family_wheel::test_target_brannens_phase_from_the_triangle`,
+  `particles.test_koide_table::test_T2_brannens_phase_for_the_charged_leptons`,
   `particles.test_koide_table::test_T3_the_lepton_mass_ratios`.
 - The tau mass from Koide's $2/3$ with the electron and muon, within one error. Computed in digits CRY-843.
   `laws.test_established::test_H_096_koide_tau_prediction_2026`.
@@ -477,7 +477,7 @@ follow. The quarks ask for more than the table gives; colour and the clock of tw
   back. Computed exactly CRY-NEW-428. `particles.test_colour_table::test_the_colour_cycle_is_a_turn_of_three_at_every_family`,
   `particles.test_colour_table::test_the_commutant_of_family_and_colour`, `particles.test_colour_table::test_the_colour_singlet_carries_a_circulant`,
   `particles.test_colour_table::test_the_rise_of_c_over_d_through_colour`, `particles.test_colour_table::test_the_half_share_caps_c_over_d_on_the_singlet`,
-  `particles.test_colour_table::test_every_construction_gives_back_the_lepton_table`.
+  `particles.test_colour_table::test_every_construction_gives_back_the_lepton_table`, `particles.test_colour_table::test_T4_the_leptons_unchanged`.
 - What the clock of two did: it is the reflection in the W root, fixes every right-handed root, has the up quarks even
   and the down quarks and leptons odd; each Dirac row joins one mode of the doublet; the root table is not a step of it
   (why $\sqrt m$); the tables' invariant $-1$ does not follow it; the hand lives on the clock of five. Computed exactly

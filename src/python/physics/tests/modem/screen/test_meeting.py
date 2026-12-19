@@ -121,9 +121,11 @@ def test_the_directions_the_vacuum_does_not_see_are_the_photon_and_the_neutral_g
 # ---------------------------------------------------------------- 3. the ring
 
 def test_the_ring_part_goes_wholly_to_the_rings_massive_modes() -> None:
-    """the ring part of H_a is orthogonal to the light and the Z in every fermion split (Cartan mass-matrix
-    non-mixing, positivity, and Z' scale target are tested in modem/translation/test_ring_heavy.py)"""
+    """the vacuum's Cartan mass matrix keeps the ring (period 5) apart from the light and the Z (no mixing, run 2744),
+    and every ring direction is massive: the ring part of H_a never shows as light"""
     MT, vac = _MT(), _vacuum()
+    assert MT.ring_mixes_with_the_rest(vac) is False
+    assert all(m > 0 for m in MT.ring_masses2(vac))
     for f, a in _fermions():
         s = MT.split(a, vac)
         assert dictionary._form(s.light, s.ring) == 0 and dictionary._form(s.heavy, s.ring) == 0, (f, a)

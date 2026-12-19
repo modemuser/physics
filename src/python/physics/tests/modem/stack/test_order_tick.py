@@ -111,8 +111,11 @@ def test_moving_the_first_mirror_to_the_end_has_its_cycles() -> None:
         assert O.canonical_order(nxt) == O.canonical_order(x)[1:] + O.canonical_order(x)[:1]
     for x in O.ORIENTATIONS:
         y = x
-        while y not in in_cyc:
+        for _ in range(len(O.ORIENTATIONS)):
+            if y in in_cyc:
+                break
             y = O.first_to_end(y)
+        assert y in in_cyc, x
 
 
 def test_a_day_of_each_order_composes_to_nothing() -> None:

@@ -10,8 +10,7 @@ Targets (each a test below), at 1280 and at 390 wide, for a reader who asks for 
 
     python tools/test_status_chart.py [--site site]
 
-Without a built site (site/status/iaea.html) or without Chrome the tests look at nothing and pass, as
-tools/test_site_meta.py's browser tests do.
+Without a built site (site/status/iaea.html) the tests fail; without Chrome they return an expected failure notice.
 """
 from __future__ import annotations
 
@@ -112,8 +111,7 @@ def _overlaps(boxes: list[list[float]]) -> list[tuple]:
 
 
 def _check(width: int) -> str | None:
-    if not os.path.isfile(PAGE):
-        return f"expected failure: {os.path.relpath(PAGE, ROOT)} not built (run tools/build_site.sh --fast)"
+    assert os.path.isfile(PAGE), f"{os.path.relpath(PAGE, ROOT)} not built (run tools/build_site.sh --fast)"
     if not os.path.isfile(CHROME):
         return "expected failure: Chrome not installed"
     p = _probe(width)

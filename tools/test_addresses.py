@@ -36,6 +36,20 @@ SITE = os.path.join(ROOT, "site")
 # a label with a prefix names a chapter, an equation, a table, a figure: not a section
 NOT_A_SECTION = re.compile(r"(ch|part|eq|tab|fig|fn|cite):|ref-")
 SECTION_PAGE = re.compile(r"(book(/[^/]+)?|article(-illustrated)?)\.html$")
+# The home page's abstract and summary link passages of the article by its own anchors ('% link: phrase | page' in
+# paper/abstract.tex and paper/summary.tex): not promised addresses, and tools/test_site_data.py holds that each
+# anchor stands on the built page, so a renamed passage fails the build.
+HOME_LINK_LINE = re.compile(r"(?m)^%\s*link:.*$")
+
+
+def _home_links() -> set:
+    out = set()
+    for name in ("abstract.tex", "summary.tex"):
+        raw = open(os.path.join(ROOT, "paper", name), encoding="utf-8").read()
+        out |= {m.group(1) for m in re.finditer(r"(?m)^%\s*link:.*\|\s*(\S+)\s*$", raw)}
+    return out
+
+
 HREF = re.compile(r"""href=(?:"([^"]*)"|'([^']*)')""")
 
 
@@ -174,6 +188,7 @@ def test_the_sites_pages_link_a_section_only_by_its_key() -> None:
     other) is no address: anchors inside a document are free (d)."""
     _need_site()
     keys = set(_keys())
+    home = _home_links()
     bad = set()
     for f in glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True):
         rel = os.path.relpath(f, SITE).replace(os.sep, "/")
@@ -184,6 +199,8 @@ def test_the_sites_pages_link_a_section_only_by_its_key() -> None:
             base, frag = h.split("#", 1)
             tgt = os.path.normpath(os.path.join(os.path.dirname(rel), base)).replace(os.sep, "/") if base else rel
             if _document(tgt) == _document(rel):
+                continue
+            if rel == "index.html" and h in home:
                 continue
             if SECTION_PAGE.match(tgt) and frag and frag not in keys and not NOT_A_SECTION.match(frag):
                 bad.add(f"{rel} -> {tgt}#{frag}")
@@ -202,7 +219,7 @@ def _paper_violations() -> list[str]:
         rel = os.path.relpath(f, ROOT)
         bad += [f"{rel}: {m.group(0)}"
                 for m in re.finditer(r"(?:book(?:/[a-z0-9-]+)?|article(?:-illustrated)?)\.html\\?#([A-Za-z0-9_:.\-]+)",
-                                     open(f, encoding="utf-8").read())
+                                     HOME_LINK_LINE.sub("", open(f, encoding="utf-8").read()))
                 if m.group(1) not in keys and not NOT_A_SECTION.match(m.group(1))]
     return bad
 

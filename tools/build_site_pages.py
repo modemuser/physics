@@ -362,18 +362,27 @@ def _tex_prose_to_html(tex: str) -> str:
 # the first standing of each phrase is linked; the table is the abstract's own '% link:' lines (tools/test_site_data.py
 # holds the phrases and the pages).
 def home_abstract_links(root: str) -> tuple[tuple[str, str], ...]:
-    """The '% link: phrase | page' lines of paper/abstract.tex, in order."""
-    raw = open(os.path.join(root, "paper", "abstract.tex"), encoding="utf-8").read()
+    return home_links(root, "abstract.tex")
+
+
+def home_links(root: str, name: str) -> tuple[tuple[str, str], ...]:
+    """The '% link: phrase | page' lines of paper/<name>, in order."""
+    raw = open(os.path.join(root, "paper", name), encoding="utf-8").read()
     return tuple((m.group(1).strip(), m.group(2).strip())
                  for m in re.finditer(r"^%\s*link:\s*(.*?)\s*\|\s*(\S+)\s*$", raw, re.M))
 
 
-def _home_abstract_html(root: str) -> str:
-    out = _note_opening_html(root)
-    for phrase, href in home_abstract_links(root):
-        if out.count(phrase) < 1:
-            raise ValueError(f"the abstract no longer says '{phrase}' (its link line)")
-        out = out.replace(phrase, f"<a class='lead-link' href='{href}'>{phrase}</a>", 1)
+def _home_abstract_html(root: str, name: str = "abstract.tex") -> str:
+    out = _note_opening_html(root, name)
+    for phrase, href in home_links(root, name):
+        shown = html.escape(phrase)
+        hits = [m.start() for m in re.finditer(re.escape(shown), out)]
+        # a phrase inside a link already made (a shorter one within a longer) is not linked again
+        free = [i for i in hits if out.rfind("<a ", 0, i) <= out.rfind("</a>", 0, i)]
+        if not free:
+            raise ValueError(f"paper/{name} no longer says '{phrase}' (its link line)")
+        i = free[0]
+        out = out[:i] + f"<a class='lead-link' href='{href}'>{shown}</a>" + out[i + len(shown):]
     return out
 
 
@@ -760,7 +769,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
 
     return {
         "note_opening_html": _home_abstract_html(root),
-        "summary_html": _summary_html(root),
+        "summary_html": _home_abstract_html(root, "summary.tex"),
         "scoreboard": sb_data,
         "reaches_measured": reaches_measured,
         "reaches_lean": reaches_lean,

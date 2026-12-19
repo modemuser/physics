@@ -381,7 +381,22 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
     assert rendered_sum.strip() and "% claim:" not in rendered_sum, "homepage summary rendered empty or with ties"
     m_sum = re.search(r"<div class=[\"']home-summary[\"']>(.*?)</div>", idx_txt, re.S)
     assert m_sum, "index.html missing <div class='home-summary'>...</div> for rendered paper/summary.tex"
-    assert m_sum.group(1).strip() == rendered_sum.strip(), "index.html summary does not equal rendered paper/summary.tex"
+    # the summary's results are links too, each to its passage of the article (not the book, which is the long form) or its data page (19 Dec): the words are
+    # the summary's, every '% link:' line of paper/summary.tex is on the page once, and its page exists
+    summ = m_sum.group(1).strip()
+    assert re.sub(r"<a class='lead-link' href='[^']*'>(.*?)</a>", r"\1", summ) == rendered_sum.strip(), \
+        "index.html summary, its links taken out, does not equal rendered paper/summary.tex"
+    sum_links = bsp.home_links(ROOT, "summary.tex")
+    assert len(sum_links) >= 20, f"the summary has {len(sum_links)} link lines"
+    for must in ("Schwarzschild's metric", "Einstein's equations", "Born's rule", "Bell's inequality", "Koide's form",
+                 "one ledger", "proven in Lean 4"):
+        assert must in dict(sum_links), f"the summary's links lack: {must}"
+    for phrase, href in sum_links:
+        assert summ.count(f"<a class='lead-link' href='{href}'>{html.escape(phrase)}</a>") == 1, f"home summary: no link on '{phrase}'"
+        page, _, anchor = href.partition("#")
+        assert os.path.isfile(os.path.join(site_dir, page)), f"home summary links a missing page: {href}"
+        if anchor:
+            assert f'id="{anchor}"' in open(os.path.join(site_dir, page), encoding="utf-8").read(), f"home summary: no anchor {href}"
     order = [idx_txt.index(html.escape(tex_title)), idx_txt.index("hero-subtitle"), m_lead.start(), m_sum.start(),
              idx_txt.index("start-card")]
     assert order == sorted(order), f"home page order (title, subtitle, abstract, summary, rest): {order}"

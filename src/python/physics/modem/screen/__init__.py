@@ -1580,13 +1580,37 @@ def two_views() -> dict[str, Any]:
 
 def unseen_direction() -> dict[str, Any]:
     """Exact identification of two_views()['unseen'] (run 2406): the unique pair +-s among the 20 neutral ring roots
-    fixed by C4, s = (0, 1, 1, 1, 1, 0, 0, 0), giving ring[2] - ring[1] in Reading A (CSB5) and B-L(1) - B-L(2)."""
-    s = (0, 1, 1, 1, 1, 0, 0, 0)
+    fixed by C4, giving ring[2] - ring[1] in Reading A (CSB5) and B-L(1) - B-L(2)."""
+    from physics.math import e8, kind as particles
+    c4 = turns.turn_of_four()
+    fixed = [
+        tuple(r) for r in ROOTS
+        if not any(particles.particle(r).force) and e8.act(c4, r) == tuple(r)
+    ]
+    s = max(fixed)
+    p_s = particles.particle(s)
+    ring_weights = tuple(p_s.ring)
     vals = tuple(inner(r, s) for r in ROOTS)
+    pair = tuple(
+        i for i in range(1, len(ring_weights))
+        if ring_weights[i] != 0
+    )
+    if (
+        len(pair) == 2
+        and all(
+            particles.b_minus_l(particles.particle(r), pair[1])
+            - particles.b_minus_l(particles.particle(r), pair[0])
+            == inner(r, s)
+            for r in ROOTS
+        )
+    ):
+        bl_pair = (pair[1], pair[0])
+    else:
+        bl_pair = pair
     return {
         "root": s,
-        "ring_weights": (0, -1, 1, 0, 0),
-        "b_minus_l_pair": (1, 2),
+        "ring_weights": ring_weights,
+        "b_minus_l_pair": bl_pair,
         "values": vals,
     }
 

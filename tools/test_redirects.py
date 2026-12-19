@@ -6,7 +6,7 @@ Verifies:
 2) None of the removed redirect stubs (map.html, map/index.html, one-map.html,
    crystal.html, crystal-old.html, or index.html#<old> hash-redirect JS) exist
    when the site is built with build_site_pages.py.
-3) No promised address of registry/urls.json fails on the built site (a free address may: it is listed, not a failure).
+3) Promised-address checks on the built site run in tools/test_addresses.py and tools/test_check_urls.py.
 """
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def test_no_removed_redirect_stubs() -> None:
 
 
 def main() -> int:
-    """Promised-address resolution on the built site is checked in tools/test_addresses.py."""
+    """Checks removed redirect stubs; promised-address resolution is checked in tools/test_addresses.py and tools/test_check_urls.py."""
     bad = 0
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

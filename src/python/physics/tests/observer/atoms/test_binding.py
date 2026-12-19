@@ -618,20 +618,22 @@ def test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment() ->
 
 
 def test_the_one_loop_lamb_shift_at_alpha_z_alpha_six() -> None:
-    """Run 2704. The order alpha (Z alpha)^6 (CODATA 2010 eqs. 37, 38, 46-49): the electron's own light
+    """Run 2704. The order alpha (Z alpha)^6 (CODATA 2010, Mohr, Taylor & Newell 2012, arXiv:1203.5425, Sec. IV.A.1.d-e,
+    eqs. 36-38, 45-49; eq. 38 is a five-line block defining A41, A40, A50, A62, A61 together, with the tag (38) printed
+    on the middle A50 line, citing Erickson & Yennie 1965): the electron's own light
     (alpha/pi)(Z alpha)^6 (mu^3/m^2)/n^3 [A62 L^2 + A61 L + G_SE], L = ln (m/mu)(Z alpha)^-2, A62 = -1 on s levels,
-    A61 = 4(1 + ... + 1/n) + (28/3) ln2 - 4 ln n - 601/180 - 77/(45 n^2) on s levels (5.4194 at 1s, 5.9301 at 2s),
+    A61 = 4(1 + ... + 1/n) + (28/3) ln2 - 4 ln n - 601/180 - 77/(45 n^2) on s levels (5.419374 at 1s, 5.930118 at 2s),
     G_SE from Table VI (-30.290 240 at 1s; Jentschura, Mohr and Soff 1999); the screening pairs V61 L + G_VP with
     V61 = -2/15 and G_VP from Table VIII, and Wichmann and Kroll's 19/45 - pi^2/27. At 1s: -3.20 MHz from the electron's
     own light, -0.08 MHz from the pairs; on d levels A61 alone. The muon's pairs, -(4/15)(m/m_mu)^2 at (Z alpha)^4: -5 kHz at 1s.
-    tolerance: 1e-14 checks exact evaluation of CODATA 2010 eq. (38); MHz/kHz intervals bracket the one-loop summary pins."""
+    tolerance: 1e-14 checks exact evaluation of CODATA 2010 eq. (38); 1e-6 checks rounded 6-decimal values of eq. (38); MHz/kHz intervals bracket the one-loop summary pins."""
     import math
     from physics.observer.atoms import lamb_orders as Q
     alpha, m_e, mu, per_cm = _lamb_cm()
     a61_s = lambda n: 4 * sum(1 / k for k in range(1, n + 1)) + (28 / 3) * math.log(2) - 4 * math.log(n) - 601 / 180 - 77 / (45 * n ** 2)
     assert abs(Q.a61(1, 0, 0.5) - a61_s(1)) < 1e-14 and abs(Q.a61(2, 0, 0.5) - a61_s(2)) < 1e-14
-    # Published decimals (CODATA 2010 eq. 38)
-    assert abs(Q.a61(1, 0, 0.5) - 5.419373) < 1e-5 and abs(Q.a61(2, 0, 0.5) - 5.930118) < 1e-5
+    # Numerical evaluation of CODATA 2010 eq. (38) A61 (five-line block A41..A61, tag (38) on the A50 line)
+    assert abs(Q.a61(1, 0, 0.5) - 5.419374) < 1e-6 and abs(Q.a61(2, 0, 0.5) - 5.930118) < 1e-6
     se = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("self",)))
     assert -3.22 < se < -3.18, se
     vp = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("pairs",)))

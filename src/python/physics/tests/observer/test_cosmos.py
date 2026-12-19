@@ -5,7 +5,6 @@ import math
 import sys
 from fractions import Fraction
 
-from physics import config
 from physics.data import codata
 from physics.modem import projection as P
 from physics.observer import cosmos
@@ -42,39 +41,35 @@ def _h_machine() -> float:
 
 
 def test_how_tightly_the_data_pin_1920() -> None:
-    """N alpha_G^2 from Planck's H0 = 67.66 +- 0.42: 1919.8 +- 11.9; over twenty integers fit at one sigma,
-    so the data alone do not single out config.get('universe_combinations')."""
-    ucomb = int(config.get("universe_combinations"))
+    """N alpha_G^2 from Planck's H0 = 67.66 +- 0.42: 1919.8 +- 11.9; every integer 1908..1932 fits at one sigma,
+    so the data alone do not single out 1920."""
     G, mp, c, hbar = _consts()
     H, s, _ = C.table2("H0")
     f = lambda h: c ** 3 / (2 * G * h * KMS_MPC * mp) * _alpha_G() ** 2
     centre, spread = f(H), f(H - s) - f(H)
-    lo, hi = math.ceil(centre - spread), math.floor(centre + spread)
-    fits = [n for n in range(lo - 10, hi + 11) if abs(n - centre) <= spread]
-    assert round(centre) == ucomb and ucomb in fits and fits == list(range(lo, hi + 1)) and hi - lo >= 20
+    assert abs(centre - 1919.8) < 0.1 and abs(spread - 11.9) < 0.1
+    assert [n for n in range(1800, 2050) if abs(n - centre) <= spread] == list(range(1908, 1932))
 
 
 def test_the_hubble_constant_from_1920() -> None:
-    """With CODATA's alpha_G, universe_combinations agrees with Planck's H0 to 0.05 sigma (circular: 1920 came from it);
-    H goes as alpha_G^2 between bare 2^-127, the screened coupling, and CODATA's alpha_G (Planck's H0 from the package
-    is the target below, reached since run 2761 through the screened coupling). Across the six data combinations
-    N alpha_G^2 stays within each combination's own one sigma of universe_combinations."""
-    ucomb = config.get("universe_combinations")
+    """With CODATA's alpha_G, 1920 gives H0 = 67.653, 0.02 sigma from Planck (circular: 1920 came from it); with the
+    machine's bare 2^-127 the count gives H = 66.99 km/s/Mpc, and H goes as alpha_G^2 (Planck's H0 from the package is the
+    target below, reached since run 2761 through the screened coupling). Across the six data combinations N alpha_G^2
+    stays within each combination's own one sigma of 1920."""
     G, mp, c, hbar = _consts()
     H, s, _ = C.table2("H0")
     h_measured = cosmos.hubble(_alpha_G(), G, mp, c) / KMS_MPC
-    assert math.isclose(h_measured, c ** 3 / (2 * G * (ucomb / _alpha_G() ** 2) * mp) / KMS_MPC)
-    assert abs((h_measured - H) / s) < 0.05  # tolerance: 0.05 sigma bounds integer rounding of N=1919.8 to 1920 (~0.017 sigma) within Planck's 1-sigma
+    assert abs(h_measured - 67.653) < 0.001 and abs((h_measured - H) / s) < 0.05
     a_g_bare = float(P.gravitational_coupling(reading_point()))
     h_bare = cosmos.hubble(a_g_bare, G, mp, c) / KMS_MPC
-    assert h_bare < H
+    assert abs(h_bare - 66.99) < 0.01
     assert math.isclose(h_measured / h_bare, (_alpha_G() / a_g_bare) ** 2)
     assert math.isclose(_h_machine() / h_bare, (_alpha_G_read() / a_g_bare) ** 2)
     for d in C.table2_data():
         h, up, lo = C.table2("H0", d)
         n = c ** 3 / (2 * G * h * KMS_MPC * mp) * _alpha_G() ** 2
-        sigma = n * (up if n > ucomb else lo) / h
-        assert abs(n - ucomb) < sigma, (d, n, sigma)          # every combination within its own one sigma
+        sigma = n * (up if n > 1920 else lo) / h
+        assert abs(n - 1920) < sigma, (d, n, sigma)          # every combination within its own one sigma
 
 
 def test_fractions_of_1920_against_omega() -> None:

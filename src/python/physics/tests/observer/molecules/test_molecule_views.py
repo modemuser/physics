@@ -33,12 +33,14 @@ def test_CRY_NEW_309_molecule_projection() -> None:
 
 
 def test_CRY_NEW_311_molecule_relativistic() -> None:
-    """Holds: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (data.pdg) and alpha_em,
-    the fractional dissociation defect D_0 / (2 m_H) is ~1.27e-9 (O(10^-9)), and the Dirac 1-electron shift
-    from hartree_fock.one_electron_1s(1) is alpha^2 / 4 to O(alpha^2)."""
+    """Package regression pin (run 2334 H2 singlet curve, D_0 = 2.39 eV; measured H2 D_0 ~ 4.48 eV gives ~2.4e-9,
+    not yet in physics.data): with PDG m_p, m_e (data.pdg) and alpha_em, the package's fractional dissociation defect
+    D_0 / (2 m_H) is ~1.27e-9, and the Dirac 1-electron shift from hartree_fock.one_electron_1s(1) is alpha^2 / 4 to
+    O(alpha^2)."""
     rel = MV.h2_relativistic_defect()
     m_h2_bare = 2.0 * (PM.mass("S016").value + PM.mass("S003").value)
     assert math.isclose(rel["dissociation_mass_defect_frac"], rel["D_0_mev"] / m_h2_bare, rel_tol=1e-12)
+    # Package regression pin for run 2334 D_0 = 2.39 eV (not a measured target; measured H2 D_0 ~ 4.48 eV is not yet in physics.data)
     assert abs(rel["dissociation_mass_defect_frac"] - 1.27e-9) < 0.01e-9  # tolerance: 0.01e-9 covers 3-digit rounding of 1.2728e-9 from run 2334 D_0
     assert abs(rel["dirac_shift_over_alpha2_quarter"] - 1.0) < 1e-4  # tolerance: 1e-4 covers O(alpha^2) ~ 1.3e-5 Dirac series remainder and radial grid discretization in one_electron_1s(1)
 

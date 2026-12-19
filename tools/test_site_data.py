@@ -484,7 +484,8 @@ def check_front_page(site_dir: str) -> None:
 def check_homepage_no_doubling(site_dir: str) -> None:
     """Step 00.5: homepage shows each dataset (plus Laws & Observations) once as a glance; details live on status pages."""
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    stands = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    # up to the section's script: the bars by field are a section inside it (19 Dec)
+    stands = idx_txt.split('id="where-it-stands"', 1)[1].split("<script", 1)[0]
     names = [html.unescape(n).strip() for n in re.findall(r"class=['\"]sb-glance-name['\"]>([^<]+)<", stands)]
     expected_names = ["Laws", "Observations", "PDG", "IAEA", "NIST", "CODATA", "Planck"]
     assert names == expected_names, f"expected glances once in order {expected_names}, got {names}"
@@ -2051,7 +2052,16 @@ def check_datasets_heading(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     idx_stands = idx_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
 
-    for label, frag in (("render_glances_section", glances_html), ("site/index.html#where-it-stands", idx_stands)):
+    t_field = sw("home.loading_title")
+    ov_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
+    ov_stands = ov_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
+    with_bars = [t_stands, t_reg, t_field, t_ds]     # the home page and the status page: the bars by field between
+    for label, frag in (("site/index.html#where-it-stands", idx_stands), ("site/status/index.html", ov_stands)):
+        got = [html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+               for m in re.finditer(r"<h[23]\b[^>]*>(.*?)</h[23]>", frag, re.S)]
+        assert got == with_bars, f"{label}: headings {got} != {with_bars}"
+        assert 'id="loading-physics"' in frag or "id='loading-physics'" in frag, f"{label}: no bars by field"
+    for label, frag in (("render_glances_section", glances_html),):
         headings = [
             html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
             for m in re.finditer(r"<h[23]\b[^>]*>(.*?)</h[23]>", frag, re.S)
@@ -2380,12 +2390,13 @@ def check_loading_physics_bars(site_dir: str) -> None:
     from site_words import sw
 
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    m_sec = re.search(r"<section\b[^>]*id=[\"']loading-physics[\"'][^>]*>(.*?)</section>", idx_txt, re.S)
-    assert m_sec, "index.html missing <section id='loading-physics'>"
-    pos_sum = idx_txt.index('id="summary"')
-    pos_lp = m_sec.start()
-    pos_start = idx_txt.index('id="start-here"')
-    assert pos_sum < pos_lp < pos_start, f"loading-physics order: summary={pos_sum}, lp={pos_lp}, start={pos_start}"
+    m_sec = re.search(r"<div\b[^>]*id=[\"']loading-physics[\"'][^>]*>(.*?)</div><!--/loading-physics-->", idx_txt, re.S)
+    assert m_sec, "index.html missing the bars by field, id='loading-physics'"
+    # The owner, 19 Dec: abstract, summary, three ways in, then where it stands: the two boxes (laws, observations),
+    # the bars by field, the data sets; then the rest of the page.
+    order = [idx_txt.index('id="summary"'), idx_txt.index('id="start-here"'), idx_txt.index('id="where-it-stands"'),
+             idx_txt.index('data-sb-overview="laws"'), m_sec.start(), idx_txt.index('id="data-sets"')]
+    assert order == sorted(order), f"home page order (summary, start, stands, boxes, bars, data sets): {order}"
 
     sec_html = m_sec.group(0)
     sec_inner = m_sec.group(1)

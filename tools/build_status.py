@@ -1959,7 +1959,12 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
         "laws": _file("laws.json"),
         "observations": _file("observations.json"),
     }
-    glances_html = build_scoreboard.render_glances_section(sb_data, href_prefix="", extras=extras) if sb_data else ""
+    by_field = ""
+    if sb_data:      # the bars by field, as on the home page, between the two boxes and the data sets (the owner, 19 Dec)
+        import build_site_pages  # noqa: E402  (here, not at the top: that module imports this one)
+        by_field = build_site_pages.render_loading_physics_section(
+            build_site_pages.build_loading_physics_data(ROOT, sb_data), href_prefix="")
+    glances_html = build_scoreboard.render_glances_section(sb_data, href_prefix="", extras=extras, between=by_field) if sb_data else ""
     body = f"""
 <header class="hero">
   <h1>{sw_html('st.index_title')}</h1>

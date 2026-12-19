@@ -1849,10 +1849,11 @@ def _more_html(more: str | None) -> str:
 
 
 def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/",
-                           extras: dict[str, str] | None = None) -> str:
+                           extras: dict[str, str] | None = None, between: str = "") -> str:
     """Render 'Where it stands': five dataset glances in scale order, per-dataset diverging legend, and editions.
     extras: {tile key: HTML line} put inside that tile under its link (the status overview's data files and the facts
-    only it shows; the owner, 18 Dec: each thing once)."""
+    only it shows; the owner, 18 Dec: each thing once). between: HTML put between the two boxes (laws, observations)
+    and the data sets: the home page's bars by field (the owner, 19 Dec)."""
     avail = bool(sb_data.get("available"))
     cards = []
     for ds_key in DATASETS:
@@ -1910,6 +1911,7 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
 <section id="where-it-stands" class="stands-section">
   <h2>{sw_html('sb.title')}</h2>
   {render_laws_observations_block(sb_data.get('laws_observations'), href_prefix=href_prefix, extras=extras)}
+  {between}
   <div class="sb-ds-block" id="data-sets">
     <h3>{sw_html('sb.datasets_title')}</h3>
     {_diverging_legend_html()}

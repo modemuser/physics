@@ -1080,7 +1080,7 @@ def _lp_bar_link(
     )
 
 
-def render_loading_physics_section(lp_data: dict) -> str:
+def render_loading_physics_section(lp_data: dict, href_prefix: str = "status/") -> str:
     """Render the plain-HTML/CSS 'Loading physics' horizontal bar chart for the homepage."""
     fields = lp_data["fields"]
     max_obs = max((f["observations"]["total"] for f in fields if "observations" in f), default=1)
@@ -1094,18 +1094,18 @@ def render_loading_physics_section(lp_data: dict) -> str:
         ch = f["field"]
         slug = f["slug"]
         if "observations" in f:
-            field_href = f"status/observations.html#chap-{slug}"
+            field_href = f"{href_prefix}observations.html#chap-{slug}"
         elif "laws" in f:
-            field_href = f"status/laws.html#chap-{slug}"
+            field_href = f"{href_prefix}laws.html#chap-{slug}"
         else:
-            field_href = f"status/{f['tables'][0]['key']}.html"
+            field_href = f"{href_prefix}{f['tables'][0]['key']}.html"
 
         bars: list[str] = []
         if "observations" in f:
             o = f["observations"]
             bars.append(_lp_bar_link(
                 kind="observations", field_key=ch, tag=obs_lbl,
-                href=f"status/observations.html#chap-{slug}",
+                href=f"{href_prefix}observations.html#chap-{slug}",
                 reached=o["reached"], in_part=o["in_part"], not_yet=o["not_yet"],
                 total=o["total"], max_total=max_obs,
                 aria=sw("home.loading_bar_aria", field=ch, kind=obs_lbl, **o),
@@ -1114,7 +1114,7 @@ def render_loading_physics_section(lp_data: dict) -> str:
             lw = f["laws"]
             bars.append(_lp_bar_link(
                 kind="laws", field_key=ch, tag=laws_lbl,
-                href=f"status/laws.html#chap-{slug}",
+                href=f"{href_prefix}laws.html#chap-{slug}",
                 reached=lw["reached"], in_part=lw["in_part"], not_yet=lw["not_yet"],
                 total=lw["total"], max_total=max_laws,
                 aria=sw("home.loading_bar_aria", field=ch, kind=laws_lbl, **lw),
@@ -1122,7 +1122,7 @@ def render_loading_physics_section(lp_data: dict) -> str:
         for t in f.get("tables") or []:
             bars.append(_lp_bar_link(
                 kind="table", field_key=t["key"], tag=t["label"],
-                href=f"status/{t['key']}.html",
+                href=f"{href_prefix}{t['key']}.html",
                 reached=t["reached"], in_part=t["in_part"], not_yet=t["not_yet"],
                 inp=t["input"], not_yet_raw=t["not_yet_raw"],
                 total=t["total"], max_total=max_tbl,
@@ -1146,12 +1146,12 @@ def render_loading_physics_section(lp_data: dict) -> str:
         "</div>"
     )
     return (
-        f"<section class='loading-physics' id='loading-physics' aria-label='{sw_html('home.loading_aria')}'>\n"
-        f"  <h2>{sw_html('home.loading_title')}</h2>\n"
+        f"<div class='loading-physics' id='loading-physics' aria-label='{sw_html('home.loading_aria')}'>\n"
+        f"  <h3>{sw_html('home.loading_title')}</h3>\n"
         f"  <p class='sec-note'>{sw_html('home.loading_caption')}</p>\n"
         f"  {legend}\n"
         f"  <div class='lp-rows'>{''.join(rows_html)}</div>\n"
-        f"</section>\n"
+        f"</div><!--/loading-physics-->\n"
     )
 
 
@@ -1235,7 +1235,6 @@ def build_index(root: str, site_dir: str) -> None:
   <div class="home-summary">{data['summary_html']}</div>
 </section>
 
-{loading_physics_html}
 <section class="start-card" id="start-here">
   <p class="start-kicker">{sw_html('home.start_kicker')}</p>
   <h2>{sw_html('home.start_title')}</h2>
@@ -1247,7 +1246,7 @@ def build_index(root: str, site_dir: str) -> None:
   <p class="start-more">{sw_html('home.start_longer')}, {sw_html('home.start_longer_desc')} {longer_html}.</p>
 </section>
 
-{build_scoreboard.render_glances_section(data['scoreboard'])}
+{build_scoreboard.render_glances_section(data['scoreboard'], between=loading_physics_html)}
 
 {sum_over_histories_html}
 <section id="questions-and-answers">

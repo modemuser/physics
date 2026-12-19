@@ -589,8 +589,8 @@ p.meta-line { margin: 0.5rem 0; }
 .home-summary { line-height: 1.7; max-width: 56rem; margin: 0.4rem 0 0; }
 .home-summary p { margin: 0 0 1rem; }
 .home-summary-wrap h2 { margin-bottom: 0.3rem; }
-.loading-physics { margin: 0 0 2.6rem; }
-.loading-physics h2 { margin-bottom: 0.25rem; }
+.loading-physics { margin: 1.6rem 0 2rem; }
+.loading-physics h3 { margin-bottom: 0.25rem; }
 .lp-legend {
   display: flex;
   flex-wrap: wrap;

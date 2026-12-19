@@ -36,7 +36,7 @@ def test_target_H_171_gim_mechanism() -> None:
         ("d", "s"), ("s", "d"), ("d", "b"), ("b", "d"), ("s", "b"), ("b", "s"),
         ("u", "c"), ("c", "u"), ("u", "t"), ("t", "u"), ("c", "t"), ("t", "c"),
     ):
-        assert abs(flavor.tree_fcnc_amplitude(q1, q2)) < 1e-15, (q1, q2)
+        assert flavor.tree_fcnc_amplitude(q1, q2) == 0, (q1, q2)
 
 
 @expected_failure(_absent("physics.gauge.flavor", "no derived three-generation CKM matrix predicting the Jarlskog invariant J"))

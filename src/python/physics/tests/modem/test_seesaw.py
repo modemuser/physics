@@ -334,9 +334,55 @@ def test_a_holons_distance_is_its_velocity_over_the_ticks() -> None:
     assert max(abs(k[0]) for k in swings) == F_(1, 3)
 
 
-# Exact m^2 table is covered by test_the_seesaw_is_the_particles_quantum_numbers; G = 1 vs CODATA target by
-# test_target_gravity_over_charge_in_the_counts_is_the_chronons below; alpha_G = 2^-127 targets by
-# tests/modem/projection/test_reading_point.py and tests/modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year.
+def test_G_equal_one_in_the_holons_counts() -> None:
+    """Run 2468 (CRY-NEW-343, CRY-NEW-344). With c = hbar = G = 1 in the holon's counts (the link, the tick, a day's
+    squared bits), every root has mass m^2 = 4 E_e E_o (no side is 0) and horizon r_s = 2 G m. The proton (sides
+    6, 9): m = 6 sqrt 6 = 14.7, r_s = 12 sqrt 6 = 29.4 links (2 sqrt 6 / 5 = 0.98 per tick). Two protons pull by
+    G m^2 = 216 against alpha = 1/128 (ratio 27648); in CODATA 2022, alpha_G = 5.906e-39 and alpha_G / alpha_0 =
+    8.09e-37 with 1/alpha_G = 2^126.993 (see test_target_gravity_over_charge_in_the_counts_is_the_chronons below)."""
+    from physics.modem import projection
+    alpha = projection.fine_structure(reading_point())
+    m2 = {}
+    for a in ROOTS:
+        ev, od = F.sides(a)
+        assert ev > 0 and od > 0
+        m2[tuple(sorted((ev, od)))] = 4 * ev * od
+    assert sorted(m2.items()) == [((3, 3), 36), ((5, 10), 200), ((6, 6), 144), ((6, 9), 216), ((7, 7), 196),
+                                  ((9, 10), 360), ((10, 10), 400), ((15, 15), 900)]
+    mp2 = m2[(6, 9)]
+    assert (2 * 1) ** 2 * mp2 == 864 and abs(2 * mp2 ** 0.5 - 29.394) < 1e-3          # r_s^2 = 4 G^2 m^2
+    assert abs(2 * (mp2 / 900) ** 0.5 - 0.9798) < 1e-4                                  # per tick
+    assert Fraction(mp2) / alpha == 27648
+    # CODATA 2022: alpha_G = G m_p^2 / (hbar c) = 5.906e-39, alpha_G / alpha_0 = 8.09e-37, 1/alpha_G = 2^126.993
+    from physics.data import codata
+    G_over, _, _ = codata.value("Newtonian constant of gravitation over h-bar c")              # (GeV/c^2)^-2
+    m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
+    alpha_G = G_over * m_p ** 2
+    alpha_0 = codata.value("fine-structure constant")[0]
+    chronons = alpha_G / alpha_0
+    assert abs(alpha_G / 5.9062e-39 - 1) < 1e-4 and abs(chronons / 8.0935e-37 - 1) < 1e-3
+    assert abs(math.log2(1 / alpha_G) - 126.993) < 1e-3
+
+
+def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
+    """Run 2469 (CRY-NEW-345). G looking down: the observer's G has units; its unit-free number is
+    alpha_G = G m_p^2/(hbar c) (CODATA). Taking off pi (Gauss's 4 pi, Einstein's 8 pi), only the pi-free alpha_G sits
+    near a whole power of two (within 0.01 of 2^-127), while pi, 2 pi, 4 pi, 8 pi, 1/pi times it sit > 0.33 binary
+    steps away. 127 = 7 + 120: the holon's 1/alpha_em = 2^7 at the hinge and the year 120 = 4 x 30 (targets in
+    test_reading_point and test_layers_sheet)."""
+    import math
+    from physics.data import codata
+    from physics.modem import projection
+    alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
+               * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
+    off = lambda x: abs(math.log2(1 / x) - round(math.log2(1 / x)))
+    T = alphabet.turn()                                  # pi a half turn, 2 pi one turn, 4 pi two, 8 pi four
+    forms = {"1": 1.0, "pi": T / 2, "2pi": T, "4pi": 2 * T, "8pi": 4 * T, "1/pi": 2 / T}
+    steps = {k: off(f * alpha_G) for k, f in forms.items()}
+    assert steps["1"] < 0.01 and all(s > 0.33 for k, s in steps.items() if k != "1"), steps
+    assert round(math.log2(1 / alpha_G)) == 127
+    a_holon = projection.fine_structure(reading_point())
+    assert a_holon == Fraction(1, 2 ** 7) and 127 == 7 + 4 * 30
 
 
 # ---------------------------------------------------------------------------------------------------- the targets

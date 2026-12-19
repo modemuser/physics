@@ -74,8 +74,10 @@ def test_the_ground_configurations_h_to_ca_are_nists() -> None:
 
 def test_the_ground_terms_h_to_ca_are_nists() -> None:
     """Target (NIST ASD, Ground Level): the ground term 2S+1 L of every element H to Ca (including C 3P, N 4S, O 3P)."""
-    from physics.observer.atoms import many_electron
+    from physics.observer.atoms import many_electron, spin_orbit as so
+    assert [nist.ground_level(z)[0] for z in (6, 7, 8)] == ["3P", "4S", "3P"]
     assert {z: many_electron.ground_term(z) for z in UP_TO_CA} == {z: nist.ground_level(z)[0] for z in UP_TO_CA}
+    assert all(many_electron.ground_level(z) == so.ground_level(z) for z in (6, 7, 8))
 
 
 # ------------------------------------------------------------------------------------------------ guards

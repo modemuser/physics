@@ -34,7 +34,7 @@ notation of mathematics and physics, at the depth where they either hold or brea
 
 ## What the machines did, and what I did
 
-So I worked with AI agents, Claude and Gemini. They put my thoughts into mathematics, checked whether the mathematics
+So I worked with AI agents. They put my thoughts into mathematics, checked whether the mathematics
 holds together, found the logical flaws quickly, and tested whether the result tells the story of the measured universe.
 Then round again. It is the loop a theoretical physicist works in, and I could not have run it on my own.
 
@@ -46,9 +46,7 @@ What it lacks is the middle. Each agent saw only part of the work and forgot wha
 
 The middle is what I brought: a context window of a day, a week, a month. "Hold on, yesterday we did this; have you
 forgotten?" "Go back to last week, it is there, look for it like this." A few times I went back to the very beginning
-and connected dots that were simply out of reach for the agents. The work ran in layers (Claude orchestrated subagents,
-among them a Gemini orchestrator with subagents of its own, all on one machine), and I was the one context that held it
-together and steered.
+and connected dots that were simply out of reach for the agents. I was the one context that held it together and steered.
 
 Three more things came from my side, and the first is the one I find hardest to put into words. It is not only that I
 held more of the work in mind than any agent could. Something happened in that holding: a synthesis. The machines

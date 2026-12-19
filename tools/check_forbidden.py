@@ -45,8 +45,8 @@ BINARY_EXTS = {
 }
 
 _CI_TOKENS = [
-    # Privacy and attribution: the owner's name and addresses, private documents, AI tools (credited only in the one
-    # thanks sentence and the README's disclosure).
+    # Privacy and attribution: the owner's name and addresses, private documents, AI products (public text says "AI agents"
+    # and names none).
     "the" + "one",
     "the-" + "one",
     "cla" + "ude",
@@ -97,14 +97,6 @@ BYLINE_FILES = {
     "LICENSE", "LICENSE-text", "NOTICE",
     "HOW-IT-WAS-MADE.md", "how-it-was-made.html",   # the story of how it was made, signed
 }
-# Files that may carry the one thanks sentence of the papers (exactly THANKS_SENTENCE_RE)
-THANKS_FILES = {
-    "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/book/front.tex",
-    "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "index.html",
-    "book/the-start.html",   # the book's front matter as its own page of the split book (site/book/)
-    "paper/questions.tex", "paper/answers.tex", "questions.html", "answers.html",
-    "spine/_front.md", "spine.html", "paper/spine.tex",
-}
 # Must be ignored (and never tracked): the companion, the migration program, the local entry point, the build
 MUST_IGNORE = ("private/", "tools/migrate/", ".lake/", "CLAUDE.local.md")
 PRIVATE_PREFIXES = ("private/", "tools/migrate/")
@@ -112,9 +104,6 @@ PRIVATE_FILES = ("CLAUDE.local.md",)
 SITE = "site"   # the built web site: not tracked, published by GitHub Pages
 SELF = ("tools/static_check.py", "tools/check_forbidden.py", ".gitignore")
 BYLINE_RE = re.compile(r"\bThomas\s+Misera\b")
-THANKS_SENTENCE_RE = re.compile(
-    r"We\s+thank\s+Claude\s+and\s+Gemini\s+for\s+their\s+help\s+with\s+the\s+mathematics,\s+the\s+code\s+and\s+the\s+(?:text|wording)\."
-)
 
 # Gate 5: measured-value comparison markers inside Physics/ Lean code
 MEASURED_RE = re.compile(r"\b(?:CODATA|PDG|GeV|MeV|keV|eV_measured|sin2thetaW_exp)\b")
@@ -218,16 +207,7 @@ def mask_allowlisted(rel, txt):
     # 3b. The gate that refuses to track the private companion names its files (since 9 Dec)
     if rel in (".github/workflows/ci.yml", "tools/check.sh", "tools/hooks/pre-push", "tools/install_hooks.sh"):
         txt = re.sub(r"\bCLA" + r"UDE\.local\.md\b", lambda m: " " * len(m.group(0)), txt)
-    # 4. The exact thanks sentence in the papers (THANKS_FILES); the two names anywhere in "## How this was made" of README.md
-    if rel in THANKS_FILES:
-        txt = THANKS_SENTENCE_RE.sub(lambda m: " " * len(m.group(0)), txt)
-    elif rel in ("HOW-IT-WAS-MADE.md", "site/HOW-IT-WAS-MADE.md", "how-it-was-made.html", "site/how-it-was-made.html"):
-        txt = re.sub(r"\b(?:Cla" + r"ude|Gem" + r"ini)\b", lambda mm: " " * len(mm.group(0)), txt)   # the whole page is the story
-    elif rel in ("README.md", "site/README.md"):   # the site carries a copy
-        m = re.search(r"(?ms)^## How this was made\b.*?(?=^## |\Z)", txt)
-        if m:
-            sec_masked = re.sub(r"\b(?:Cla" + r"ude|Gem" + r"ini)\b", lambda mm: " " * len(mm.group(0)), m.group(0))   # the two names, in this section only
-            txt = txt[:m.start()] + sec_masked + txt[m.end():]
+    # 4. (19 Dec) No allowance for the names of AI products: public text says "AI agents" and names none.
     return txt
 
 

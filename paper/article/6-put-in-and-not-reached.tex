@@ -15,6 +15,8 @@ not reached, with the package's present answer and the reason.
 
 \subsection{How the work is built}
 
+\paragraph{Kept in Git.} The theory is kept as software is kept: in one Git repository, as a Python package with a program that checks it. What is put in by hand is a named setting in one ledger (appendix~\ref{app:ledger}), and since the package reads its settings by name, each can be swapped and the tests rerun to see what breaks. Every number printed in this paper is recomputed from the package by a test. The history of the repository keeps every step, the wrong ones included, so the order in which targets were fixed and reached can be read from it. The method is set out in full on the website.
+
 \paragraph{Targets first.} We work by \emph{test-driven physics}. For each subject the published and measured targets
 are written first, each as a test that states its target: the law as a textbook states it, the value as its source
 gives it. We run them and see them fail, and only then write the physics into the package until they pass. A target

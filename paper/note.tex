@@ -272,7 +272,7 @@ R_B = 1.72 \quad\text{against}\quad 1.71 .
 \]
 Planck's ratio of cold dark to ordinary matter lies 0.2 of its standard errors from it~\cite{planck2020}. No law of the package yet makes an overlap a weight, so this is a lead, and its test is a target. (Letter, section~6.)
 
-\paragraph{How it is built.} We work by test-driven physics: the published and measured targets are written first, each a test that states its target, and the physics goes into the package until they pass; a target not reached stays a failing test that states it, never a passing test that asserts the miss. Every number the structure does not give stands in one settings file, with its kind and its price; measured values are read only from CODATA, the PDG, NIST, the IAEA and Planck. The counting below the modem is proven in Lean~4~\cite{demoura2021}; the rest is computed and tested in code.
+\paragraph{How it is built.} The theory is kept in one Git repository as a Python package. We work by test-driven physics: the published and measured targets are written first, each a test that states its target, and the physics goes into the package until they pass; a target not reached stays a failing test that states it, never a passing test that asserts the miss. Every number the structure does not give stands in one settings file, with its kind and its price; measured values are read only from CODATA, the PDG, NIST, the IAEA and Planck. Each setting can be swapped to see what breaks, and the history keeps every step. The counting below the modem is proven in Lean~4~\cite{demoura2021}; the rest is computed and tested in code.
 
 % abstract: what we put in is counted once
 % abstract: Cabibbo's angle

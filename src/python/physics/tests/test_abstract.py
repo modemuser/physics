@@ -479,6 +479,25 @@ def test_every_claim_of_the_abstract_is_taken_up_in_every_levels_body() -> None:
         f"  {level} ({len(cs)}): {cs}" for level, cs in missing.items())
 
 
+def test_the_method_the_abstract_names_is_said_in_every_level() -> None:
+    """Target (the owner, 19 Dec: "we talk about Git in the abstract, and there's no Git to be found in the paper"): what
+    the abstract says of how the theory is kept (in Git, targets first, one ledger, the history) is said in the body
+    of the note, the letter, the article and the book."""
+    import glob
+    import os
+    paper = os.path.join(ROOT, "paper")
+    files = {"note": ["note.tex"], "letter": ["letter/*.tex"], "article": ["article/*.tex"],
+             "book": ["book/front.tex", "book/how-it-is-built.tex"]}
+    missing = []
+    for level, pats in files.items():
+        body = " ".join(open(f, encoding="utf-8").read() for pat in pats for f in sorted(glob.glob(os.path.join(paper, pat))))
+        body = " ".join(body.split())
+        for words in ("Git repository", "written first", "swapped", "keeps every step"):
+            if words not in body:
+                missing.append(f"{level}: {words}")
+    assert not missing, missing
+
+
 def test_every_level_names_what_is_not_yet_reached() -> None:
     """Every target the abstract names as not yet reached is named in the body of each level (section 6, an appendix
     or the open problems may serve), by a passage tied to it that names it and carries its mark."""

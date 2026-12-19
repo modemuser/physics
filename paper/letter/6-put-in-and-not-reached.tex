@@ -6,7 +6,7 @@
 %   as tests/test_targets.py reads the tests, grouped by test module.
 \section{What is put in and what is not reached}
 
-\paragraph{How it is built.} We work by \emph{test-driven physics}. For each subject the published and measured targets
+\paragraph{How it is built.} The theory is kept in one Git repository as a Python package. We work by \emph{test-driven physics}. For each subject the published and measured targets
 are written first, each as a test that states its target: the law as a textbook states it, the value as its source
 gives it. We run them and see them fail, and only then write the physics into the package until they pass. A target
 not reached stays a failing test that states the target, marked as an expected failure with the reason it is not
@@ -17,7 +17,7 @@ a borrowed law lists it \mk{C}. Every number the code uses that the structure do
 file, with its kind and its price (whole, rational, algebraic, read at the modem, measured, or a switch between
 readings); a number chosen with a target in view counts as an input as much as a measured one. No measured number is
 typed: measured values are read only from CODATA 2022~\cite{mohr2025}, the PDG~\cite{pdg2026}, NIST~\cite{kramida2024}, the IAEA~\cite{iaea2026,wang2021}
-and Planck~\cite{planck2020} \mk{C}. Names of physics are labels and move no output. Lean~\cite{demoura2021,mathlib2020}
+and Planck~\cite{planck2020} \mk{C}. Each setting can be swapped to see what breaks, and the history keeps every step. Names of physics are labels and move no output. Lean~\cite{demoura2021,mathlib2020}
 is kept for what must be exact and general, statements about every root, every net, every storey; where a calculation
 is strong, computed is enough.
 

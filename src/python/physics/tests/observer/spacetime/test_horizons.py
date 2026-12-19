@@ -187,7 +187,7 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     assert 42 < math.log10(S / N) < 43                       # nats per proton mass of the count: not one
     # the machine's alpha_G = 2^-127: S = 4 pi 1920^2 2^381 nats
     aG_m = projection.gravitational_coupling(reading_point())
-    assert aG_m == tick_laws.gravitational_coupling(reading_point())
+    assert aG_m == Fraction(1, 2**127) and aG_m == tick_laws.gravitational_coupling(reading_point())
     bits_m = horizons.sphere_entropy_of_count(aG_m) / math.log(2)
     assert abs(math.log2(bits_m) - (math.log2(2 * alphabet.turn() * 1920 ** 2 / math.log(2)) + 381)) < 1e-9
     assert 406 < math.log2(bits_m) < 408 and 264 < math.log2(cosmos.count(aG_m)) < 266

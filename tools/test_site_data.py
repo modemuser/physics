@@ -85,8 +85,14 @@ def check_sheets(site_dir: str) -> None:
         assert "<nav class='sitenav'" in nist_sheet and "href='../index.html'" in nist_sheet
         status_nist = open(os.path.join(site_dir, "status", "nist.html"), encoding="utf-8").read()
         assert "href='../sheets/nist.html'" in status_nist
-    # site/sheets/hypercube.html absence and site/hypercube/index.html checks live in tools/test_hypercube.py
+    assert not os.path.exists(os.path.join(site_dir, "sheets", "hypercube.html"))
     assert "has_hypercube" not in data
+    hc_path = os.path.join(site_dir, "hypercube", "index.html")
+    assert os.path.isfile(hc_path), f"missing {hc_path}"
+    hc = open(hc_path, encoding="utf-8").read()
+    assert SITE_TITLE in hc.split("</title>", 1)[0]
+    assert "<nav class='sitenav'" in hc and "href='../index.html'" in hc
+    assert "class='breadcrumb'" not in hc
     assert "hypercube.html" not in [href.removeprefix("sheets/") for _, _, href in tools_sec]
     sheets_body = sheets_idx.split('<section class="doors">', 1)[1]
     assert sheets_body.count("href='../hypercube/index.html'") + sheets_body.count('href="../hypercube/index.html"') == 1
@@ -95,7 +101,7 @@ def check_sheets(site_dir: str) -> None:
 def check_iaea(site_dir: str) -> None:
     data = json.load(open(os.path.join(site_dir, "status", "iaea.json"), encoding="utf-8"))
     gs = NM.ground_states()
-    assert data["measured_count"] == len(gs)
+    assert data["measured_count"] == len(gs) == 2540
     assert data["covered_count"] == len(gs)
     assert abs(data["coverage"] - 1.0) < 1e-12
 
@@ -142,8 +148,8 @@ def check_iaea(site_dir: str) -> None:
         assert expected_note in iaea_html, expected_note
         assert f"<code>{val_str}</code>" in iaea_html
     fit_rec = config.PRICES["chart_pair"].record
-    assert fit_rec in iaea_html and str(w1_expected) in iaea_html and str(len(gs)) in iaea_html
-    assert fit_rec in status_html and str(w1_expected) in status_html and str(len(gs)) in status_html
+    assert fit_rec in iaea_html and str(w1_expected) in iaea_html and str(len(gs)) in iaea_html and "2457" in iaea_html and "2540" in iaea_html
+    assert fit_rec in status_html and str(w1_expected) in status_html and str(len(gs)) in status_html and "2457" in status_html and "2540" in status_html
 
 
 def check_nist(site_dir: str) -> None:
@@ -525,7 +531,8 @@ def check_nav(site_dir: str) -> None:
         "how-it-was-made.html must have no .subnav second bar"
     )
 
-    # Removed redirect stubs (Rule 11) are checked in tools/test_redirects.py::test_no_removed_redirect_stubs
+    for old_map_red in (os.path.join(site_dir, "map", "index.html"), os.path.join(site_dir, "map.html")):
+        assert not os.path.exists(old_map_red), f"stale redirect stub {old_map_red} should not exist (Rule 11)"
     # Claims index: the contents at the side, as the papers have them (the owner, 18 Dec: "a sidebar with the contents
     # ... then we don't need the jump to part thing anymore"): at most 6 parts on top (not the 100+ section wall), each
     # part's sections folded under it, every link landing on a heading of the page
@@ -779,7 +786,33 @@ def check_method_titles(site_dir: str, txt: str) -> None:
     assert bad == [], f"links to #rule-n that do not resolve: {bad}"
 
 
-    # Promised-address checks live in tools/test_addresses.py
+def check_cited(site_dir: str) -> None:
+    """The rule of addresses (a section by its key, a result by its id; no list of sent links): every key stands in
+    book.html and every record has its claims page; book.html#bell and claims/CRY-2094.html are instances."""
+    import tempfile
+    import check_urls as CU
+    from check_site_nav import check_promised_addresses, promised_keys_and_ids
+
+    keys, ids = promised_keys_and_ids()
+    rule = CU.AddressRule.read()
+    assert "bell" in keys and rule.kind("https://physics.misera.org/book.html#bell") == "section"
+    assert "CRY-2094" in ids and rule.kind("https://physics.misera.org/claims/CRY-2094.html") == "result"
+    assert check_promised_addresses(site_dir) == []
+
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "claims"), exist_ok=True)
+        open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3 id='bell'>Bell</h3></body></html>")
+        open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
+        assert check_promised_addresses(td, ["bell"], ["CRY-2094"]) == []
+
+        os.remove(os.path.join(td, "claims", "CRY-2094.html"))
+        assert any("claims/CRY-2094.html" in p for p in check_promised_addresses(td, ["bell"], ["CRY-2094"]))
+
+        open(os.path.join(td, "claims", "CRY-2094.html"), "w", encoding="utf-8").write("<html><body>CRY-2094</body></html>")
+        open(os.path.join(td, "book.html"), "w", encoding="utf-8").write("<html><body><h3>Bell</h3></body></html>")
+        assert any("book.html#bell" in p for p in check_promised_addresses(td, ["bell"], ["CRY-2094"]))
+
+
 def check_scoreboard_contract(site_dir: str) -> None:
     """Item 4 contract tests: five glances, categorical classes, editions from package, drill-down and anchors."""
     import build_scoreboard as bs
@@ -900,9 +933,11 @@ def check_scoreboard_contract(site_dir: str) -> None:
     m_py = re.search(r"Planck Collaboration\s+(\d{4})", planck_ref)
     m_tab = re.search(r"\((Paper\s+[IVX]+)\),\s*(Table\s+\d+)", planck_ref)
     assert m_py and m_tab, planck_ref
-    assert "NIST" in glances_html and "IAEA" in glances_html
+    assert "NIST" in glances_html and "IAEA" in glances_html and "Planck 2018" in glances_html
+    assert "Paper VI, Table 2" in glances_html and "2023-10-18" in glances_html
+    assert iaea_date and iaea_date in glances_html
     assert f"Planck {m_py.group(1)}" in glances_html
-    assert f"{m_tab.group(1)}, {m_tab.group(2)}" in glances_html and iaea_date in glances_html
+    assert f"{m_tab.group(1)}, {m_tab.group(2)}" in glances_html
 
     for tok in ("--sb-neg-full:", "--sb-neg-mid:", "--sb-neutral:", "--sb-pos-mid:", "--sb-pos-full:", "--sb-ring:", "--sb-hatch:", "--sb-notyet:", "--sb-notyet-stroke:"):
         assert tok in SITE_CSS, f"SITE_CSS missing {tok}"
@@ -1075,6 +1110,7 @@ def check_scoreboard_live() -> None:
     exp_mu_meas = PM.mass("S004").value / PM.mass("S003").value
     exp_mu_ours = next(c for c in PV.COMPARISONS if c.key == "muon_electron_ratio").predict()
     assert mu_ent["unit"] == "MeV" and mu_ent["ours_unit"] == "", mu_ent
+    assert abs(float(mu_ent["compared"]) - 206.7682827) < 1e-4 and abs(float(mu_ent["ours"]) - 206.769) < 0.01
     assert abs(float(mu_ent["compared"]) - exp_mu_meas) < 1e-9 and abs(float(mu_ent["ours"]) - exp_mu_ours) < 1e-9
     for nm, exp_u in (
         ("tau MASS", ""),
@@ -1110,7 +1146,7 @@ def check_scoreboard_live() -> None:
     assert "id='sb-pdg-drawer'" in pdg_txt
 
     nist_h = [e for e in sb["datasets"]["nist"]["entries"] if e.get("strip") == "hydrogen"]
-    assert len(nist_h) == len(list(scoreboard.nist_hydrogen_rows(with_lamb=True))), len(nist_h)
+    assert len(nist_h) == len(list(scoreboard.nist_hydrogen_rows(with_lamb=True))) == 106, len(nist_h)
     for h_ent in nist_h:
         assert "h_n" in h_ent and h_ent["h_n"] is not None, h_ent
         assert "h_l" in h_ent, h_ent
@@ -1120,7 +1156,7 @@ def check_scoreboard_live() -> None:
     cod_groups = sb["datasets"]["codata"]["groups"]
     assert cod_groups == ["SI defining", "universal", "electromagnetic", "atomic and nuclear", "physico-chemical"], cod_groups
     si_def = [e for e in sb["datasets"]["codata"]["entries"] if e["group"] == "SI defining"]
-    assert len(si_def) == len(MU.SI_DEFINING), [e["entry"] for e in si_def]
+    assert len(si_def) == len(MU.SI_DEFINING) == 7, [e["entry"] for e in si_def]
 
     planck_roles = {e.get("planck_role") for e in sb["datasets"]["planck"]["entries"]}
     assert planck_roles == {"budget", "base", "derived"}, planck_roles
@@ -1265,7 +1301,9 @@ def check_progress_and_proofs(site_dir: str) -> None:
         head_t = txt.split("</title>", 1)[0]
         assert title_word in head_t and f"<h1>{h1_word}</h1>" in txt, f"{new_name} must be titled {title_word}"
 
-    # Removed redirect stubs (one-map.html, crystal.html, crystal-old.html) are checked in tools/test_redirects.py::test_no_removed_redirect_stubs
+    for old_name in ("one-map.html", "crystal.html", "crystal-old.html"):
+        p = os.path.join(site_dir, old_name)
+        assert not os.path.exists(p), f"stale redirect stub {p} should not exist (Rule 11)"
     proofs_html = open(os.path.join(site_dir, "proofs.html"), encoding="utf-8").read()
     assert "href='proofs-old.html'" in proofs_html or 'href="proofs-old.html"' in proofs_html, "proofs.html must link to proofs-old.html"
     assert "crystal-old.html" not in proofs_html, "proofs.html still links to crystal-old.html"
@@ -2016,6 +2054,7 @@ def check_home_sum_over_histories(site_dir: str) -> None:
     assert at["where-it-stands"] < at["sum-over-histories"] < at["questions-and-answers"], at
     sec = re.search(r'<section id="sum-over-histories".*?</section>', idx_txt, re.S).group(0)
     assert sec == build_feynman_page.home_section().strip(), "the home section is not the one home_section() writes"
+    assert re.search(r"<a href=['\"]feynman\.html['\"]", sec), "the home section does not link the Feynman page"
 
 
 def check_home_without_how_we_work(site_dir: str) -> None:
@@ -2225,6 +2264,7 @@ def main() -> int:
     check_progress_and_proofs(site_dir)
     check_progress_records_graph(site_dir)
     check_claim_pages_and_marks(site_dir)
+    check_cited(site_dir)
     check_scoreboard_contract(site_dir)
     check_scoreboard_live()
     check_nist_lamb_shift_card(site_dir)

@@ -256,13 +256,31 @@ def check_two(d: dict) -> None:
             if c in (th, mth):
                 on_ring.add(i)
             cur = w @ cur
-    assert len(on_ring) == 2 * tick.tick_order()
+    assert len(on_ring) == 2 * tick.tick_order() == 60
     for mu in d["multiplets"]:
         if any(i not in on_ring for i in mu["roots"]):
             assert mu["default_root"] not in on_ring, mu["name"]
 
 
-# check_words is superseded by tools/test_visuals.py::test_the_site_guards_pass_and_claim_links_resolve and test_no_retired_word
+def check_words(page: str) -> None:
+    import check_forbidden as CF
+    sys.path.insert(0, os.path.join(ROOT, "src", "python", "physics", "tests"))
+    import test_layout_names as LN
+    text = CF.ALLOW_PHRASES_RE.sub(" ", page)
+    assert not CF.FORB_CI_RE.search(text) and not CF.FORB_CS_RE.search(text), \
+        (CF.FORB_CI_RE.search(text) or CF.FORB_CS_RE.search(text)).group(0)
+    assert LN._retired_hits(page) == 0
+    for w in (r"\btower\b", r"\bslabs?\b", r"\brope\b", r"\bspine\b", r"\bgates?\b", r"\bhinge\b", r"\bmembrane\b",
+              r"\bwall\b", r"\brender", r"one link a tick"):
+        assert not re.search(w, page, re.I), w
+    assert not re.search(r"\b(?:BOD|WAL|QUA|BOT|STA|COS|MAT|SPI|REB|NUC|ATM|GRV)-\d+", page)
+    ids = set()
+    for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8"):
+        m = re.search(r'"id"\s*:\s*"(CRY-\d+)"', line)
+        if m:
+            ids.add(m.group(1))
+    linked = re.findall(r"href='\.\./claims/(CRY-\d+)\.html'", page)
+    assert linked and all(c in ids for c in linked), [c for c in linked if c not in ids]
 
 
 def check_modem(d: dict) -> None:
@@ -535,7 +553,7 @@ def main() -> int:
     for name, fn in (("machine", lambda: check_machine(d)), ("modem", lambda: check_modem(d)),
                      ("projection", lambda: check_projection(d)), ("spacetime", lambda: check_spacetime(d)),
                      ("page", lambda: check_page(page)),
-                     ("console", lambda: check_console(d)),
+                     ("console", lambda: check_console(d)), ("words", lambda: check_words(page)),
                      ("rings", lambda: check_rings(d, page)),
                      ("beta", lambda: check_beta(d, page)),
                      ("first bit", lambda: check_first_bit(d, page)),

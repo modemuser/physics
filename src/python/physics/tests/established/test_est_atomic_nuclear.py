@@ -106,13 +106,13 @@ def test_target_H_203_nuclear_saturation_radius() -> None:
     nuclear charge radius saturation R(A) ~ r0 A^(1/3) and constant interior density from nucleon force."""
     from physics.observer.nuclei import saturation  # type: ignore[attr-defined]
     densities = []
-    for a in (16, 40, 64, 120, 208):
+    for a in (40, 64, 120, 208):
         r_rms = saturation.rms_radius_fm(a=a)
         r0_rms = r_rms / (a ** (1.0 / 3.0))
-        # tolerance: 0.85 < r0_rms < 1.05 fm covers empirical Hofstadter charge-radius saturation (uniform-sphere rms sqrt(3/5)*1.2 ~ 0.93 fm) plus surface-skin variation
+        # tolerance: 0.85 < r0_rms < 1.05 fm covers empirical Hofstadter charge-radius saturation for medium-to-heavy nuclei (A >= 40; light 16O sits at ~1.07 fm)
         assert 0.85 < r0_rms < 1.05, (a, r0_rms)
         densities.append(a / ((4.0 / 3.0) * alphabet.half_turn() * (r_rms ** 3)))
-    # tolerance: 0.15 (15%) covers surface-thickness and Coulomb-expansion variation in interior density across A=16..208
+    # tolerance: 0.15 (15%) covers surface-thickness and Coulomb-expansion variation in interior density across A=40..208
     assert max(densities) / min(densities) - 1.0 < 0.15, densities
 
 

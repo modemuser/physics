@@ -274,6 +274,7 @@ else:
     tpl = (
         tpl.replace('<title>The Lean trees</title>', '<title>' + html.escape(TITLE) + '</title>')
            .replace('<h1>The Lean trees</h1>', '<h1>' + html.escape(HEADING) + '</h1>\n' + crumb)
+           .replace('<p>The proofs are drawn as two trees.', '<p class="lead">' + html.escape(sw('lead.proofs_old')) + '</p>\n<p>The proofs are drawn as two trees.', 1)
     )
     subbar = ''
     CRYSTAL_BELOW_MENU = (

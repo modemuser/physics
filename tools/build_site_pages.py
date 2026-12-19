@@ -1357,6 +1357,7 @@ def build_section_stubs(root: str, site_dir: str) -> int:
     parts_html = [
         f"<h1>{sw_html('home.sec_title')}</h1>",
         breadcrumb([("Read", "../note.html"), ("Book", "../book.html")], sw("home.sec_title")),
+        f"<p class='lead'>{sw_html('lead.sections')}</p>",
         f"<p>{sw_html('home.sec_intro', count=count)} (<code>/s/&lt;key&gt;.html</code>){sw_html('home.sec_fwd')} <a href='../book.html'>{sw_html('home.sec_book')}</a>.</p>",
     ]
     for part, items in by_part.items():
@@ -1425,6 +1426,7 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
     body = (
         f"<h1>{sw_html('home.paper_title', title=SITE_TITLE)}</h1>"
         f"{breadcrumb([('Read', '../note.html')], 'PDFs')}"
+        f"<p class='lead'>{sw_html('lead.pdfs')}</p>"
         f"<p>Version <code>{html.escape(ver)}</code>. {sw_html('home.paper_older')} <a href='{REPO_URL}/releases'>{sw_html('home.paper_releases')}</a>.</p>"
         f"<ul>{''.join(rows)}</ul>"
     )

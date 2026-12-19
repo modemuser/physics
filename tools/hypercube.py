@@ -687,6 +687,7 @@ def render(d: dict) -> str:
            "%%VIEW_TICK%%": sw_html("hc.view_tick"), "%%CAP_BITS%%": _cap("hc.cap_bits"),
            "%%CAP_TICK%%": _cap("hc.cap_tick", **_roots()), "%%LADDER%%": _ladder_html(d),
            "%%H1_TICK%%": sw_html("hc.h1_tick", **_roots()).replace("&#x27;", "'"),
+           "%%LEAD%%": sw_html("lead.cube"),
            "%%TICK_ROOTS%%": _cap("hc.tick_roots", **_roots()), "%%TICK_PAIR%%": _cap("hc.tick_pair", **_roots()),
            "%%TICK_GROWS%%": _cap("hc.tick_grows"),
            "%%TICK_CELLS%%": _cap("hc.tick_cells", area=cell_text((2, 0)), mass=cell_text((-1, 0))),
@@ -837,6 +838,7 @@ body:not(.inverted) .cap p.inv { display: none; }
 <h1 data-view="bits" hidden>The cube of physics as a tesseract over length, duration, mass and the bit</h1>
 <h1 data-view="SI">The cube of physics as the SI draws it, over time, length, mass and temperature</h1>
 <h1 data-view="tick" hidden>%%H1_TICK%%</h1>
+<p class="lead">%%LEAD%%</p>
 <div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
 <div class="tree-scroll" data-view="tick" hidden>%%TREE%%</div>
 </section>

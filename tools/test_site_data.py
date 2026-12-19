@@ -2384,6 +2384,22 @@ def check_ledger_page(site_dir: str) -> None:
     print("ok  the ledger page lists every setting of physics.config once, with the package's counts and values")
 
 
+def check_every_page_opens_with_its_lead(site_dir: str) -> None:
+    """The owner, 20 Dec: every page of the site opens with a lead, one or two sentences that stand on their own. The
+    pages that had none or a weak one carry the lead written for them in paper/site-words.tex."""
+    from site_words import sw
+    pages = {"status/index.html": "st.index_lead", "status/laws.html": "st.laws_lead",
+             "status/observations.html": "st.obs_lead", "tables/index.html": "sh.lead", "404.html": "missing.lead",
+             "claims/index.html": "lead.claims", "s/index.html": "lead.sections", "paper/index.html": "lead.pdfs",
+             "progress.html": "lead.progress", "hypercube/index.html": "lead.cube", "proofs-old.html": "lead.proofs_old"}
+    plain = lambda s: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())   # noqa: E731
+    missing = [p for p, key in pages.items()
+               if plain(sw(key)) not in plain(open(os.path.join(site_dir, p), encoding="utf-8").read())]
+    assert not missing, f"pages without their lead: {missing}"
+    assert "While the site is being built" not in open(os.path.join(site_dir, "404.html"), encoding="utf-8").read()
+    print(f"ok every page opens with its lead ({len(pages)} written on 20 Dec)")
+
+
 def check_one_count_of_observations(site_dir: str) -> None:
     """The owner, 19 Dec ("Use 47 everywhere, Status is the count"): the observations reached are counted one way, as
     the status page counts them (reached = filled or escaped; not reached = every other state but in part). The
@@ -2576,6 +2592,7 @@ def main() -> int:
     check_front_page(site_dir)
     check_loading_physics_bars(site_dir)
     check_one_count_of_observations(site_dir)
+    check_every_page_opens_with_its_lead(site_dir)
     check_start_here_card(site_dir)
     check_status_menu_order(site_dir)
     check_status_overview_once(site_dir)

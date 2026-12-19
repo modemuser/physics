@@ -383,7 +383,7 @@ def main():
     out = os.path.join(R.SITE, 'progress.html'); os.makedirs(R.SITE, exist_ok=True)
     # the site's one menu and second bar on top (tools/site_common.py); the record panel opens below them
     sys.path.insert(0, os.path.join(root, 'tools')); import site_common
-    tpl = tpl.replace('/*TITLE*/', html.escape(site_common.SITE_TITLE), 1)
+    tpl = tpl.replace('/*TITLE*/', html.escape(site_common.SITE_TITLE), 1).replace('/*LEAD*/', html.escape(SW.sw('lead.progress')), 1)
     subbar = site_common.section_line('method', 'progress', prefix='')
     page = site_common.insert_site_nav(tpl, active='method', prefix='', extra_css='aside{top:calc(var(--sn-h) + var(--sn2-h))}', subbar=subbar)
     open(out, 'w', encoding='utf-8').write(page.replace('/*DATA*/', b64))

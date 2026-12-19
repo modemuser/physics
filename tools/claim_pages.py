@@ -1359,6 +1359,7 @@ class Pages:
             by_sec[sec].append(r)
             status[r.get("status")] += 1
         b = ["<h1><span class='id'>Claims</span>Records and observations</h1>",
+             f"<p class='lead'>{html.escape(_SW.sw('lead.claims')) if _SW is not None else ''}</p>",
              f"<p>{len(new_recs)} current records (<code>crystal.jsonl</code>): "
              + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
              + f"; plus {len(self.established)} observations. Earlier records remain listed on "

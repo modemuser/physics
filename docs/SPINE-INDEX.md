@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2595 records on the new map; 2595 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2598 records on the new map; 2598 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -4118,7 +4118,7 @@ Claims cite: `CRY-207`, `CRY-226`, `CRY-261`, `CRY-538`, `CRY-539`, `CRY-573`, `
 
 - ◆ `CRY-539` 2026-11-30 Strategy by premises (30 Nov): the old crystal has the dynamics, the new one the structure; the new crystal supplies the old crystal's premi
 
-**Open questions and leads** (10)
+**Open questions and leads** (12)
 
 - ✓ `CRY-226` 2026-11-30 The atlas, version one: where each thing of physics sits in the scaffolding, by shape, with its name assumed; nineteen namings are what the 
 - ✓ `CRY-261` 2026-11-30 The rough map of the whole: one picture from the One to the web with every region of physics hung on it, four joints, and the few places for
@@ -4130,6 +4130,8 @@ Claims cite: `CRY-207`, `CRY-226`, `CRY-261`, `CRY-538`, `CRY-539`, `CRY-573`, `
 - ◌ `CRY-528` 2026-11-30 [Target Spec Put-In Archive] Gem #34 structural definitions: fccShiftFinsetZ, fiveW5, wA4Submonoid, and wA4GroupEquivS5
 - ◌ `CRY-529` 2026-11-30 [Target Spec Put-In Archive] Gem #34 mathematical-physics readings: mulOh3, quatOfSO3, Minkowski PDE operators, Lie-algebra isomorphisms, tm
 - ○ `CRY-573` 2026-11-30 Which of the parked targets attach to the tower's walk first: a survey of 17 of the 93, the ranking, and the next two lemmas
+- ◉ `ONE-528` 2026-12-19 Backlog: no program checks that a formula typed by hand in the papers has the same form as its function in the package (not cited by the section)
+- ◉ `ONE-529` 2026-12-19 Backlog: the Lean libraries have not grown since the theory became a package (not cited by the section)
 
 **Failed, withdrawn, superseded or corrected** (2)
 
@@ -4231,9 +4233,10 @@ Claims cite: `CRY-1628`, `CRY-643`, `CRY-636`, `CRY-633`, `CRY-645`, `CRY-1989`,
 - ▣ `CRY-1863` 2026-12-09 The tick against E8 own Coxeter element: both of order 30 and nothing else in common: the tick has det -1, fixes the day vector, polynomial 
 - ▣ `CRY-1865` 2026-12-09 The ladder is not a tower of equal steps in m^2: m^2 = (3/4)T^2 - 5 = 12k(k + 1) - 2 at T = 2 + 4k, differences 24, 48, 72, 96, second diffe (not cited by the section)
 
-**Open questions and leads** (1)
+**Open questions and leads** (2)
 
 - ○ `CRY-1628` 2026-12-08 A published relative of the five places: E8 contains SU(5) x SU(5), and in F-theory model building the second SU(5)'s five weights label the
+- ◉ `ONE-530` 2026-12-19 Backlog: a references page on the site where each entry shows how far it was read (not cited by the section)
 
 Old map: 0 records; none cited by the spine.
 

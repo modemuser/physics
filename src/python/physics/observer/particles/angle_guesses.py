@@ -106,7 +106,8 @@ def uniform_slots() -> Mapping[str, tuple[int, ...]]:
 
 def counts() -> dict[str, int]:
     """the counts beside the slots"""
-    return {"tick": ALEPH, "event of two": 2, "colours": len(P.COLOUR), "ring places": len(P.frames()[0]),
+    from physics.math import counts as _counts
+    return {"tick": ALEPH, "event of two": _counts.PAIR, "colours": len(P.COLOUR), "ring places": len(P.frames()[0]),
             "rank": C.RANK, "X roots": len(dictionary.of("X")), "day": DALETH, "year": BETH}
 
 

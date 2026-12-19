@@ -1602,7 +1602,8 @@ def two_views() -> dict[str, Any]:
 def unseen_direction() -> dict[str, Any]:
     """Exact identification of two_views()['unseen'] (run 2406): the unique pair +-s among the 20 neutral ring roots
     fixed by C4, giving ring[2] - ring[1] in Reading A (CSB5) and B-L(1) - B-L(2)."""
-    from physics.math import e8, kind as particles
+    from physics.math import e8
+    from physics.modem import kind as particles
     c4 = turns.turn_of_four()
     fixed = [
         tuple(r) for r in ROOTS

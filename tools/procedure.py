@@ -144,7 +144,7 @@ def render_method(site: bool = False) -> str:
     personal preferences appear nowhere public. It is written in "we" and presents rather than instructs: no heading
     or paragraph opens with an imperative verb, no capitals for emphasis, no line bold as a whole; the method's name,
     test-driven physics, is said once, where it is introduced. Nothing is said twice on the page. The page opens with
-    the preface; each section is a principle, under its short title ("n. title", at most four words), its short line
+    the preface; each section is a principle, under its short title ("n. title", at most ten words), its short line
     in bold opening running prose, the three steps shown in the first; the page closes with a table, what holds each
     principle: the checks (`held_by`) or what no code holds yet and why (`discipline`). procedure/README.md says the
     same; test_procedure.py holds it."""

@@ -25,7 +25,7 @@ scientific method and knowledge engineering: how a claim is made, checked and gi
   (PDG, CODATA, ...);
 - the method's name, test-driven physics, is said once, where it is introduced;
 - nothing is said twice: no sentence stands twice on the page, and no run of ten words stands in two paragraphs;
-- each section is a principle under a short title ("n. title", at most four words: what the contents list shows), its
+- each section is a principle under a short title ("n. title", at most ten words: what the contents list shows), its
   short line in bold opening running prose; the three steps stand in the first section;
 - the page closes with a table, what holds each principle: the checks that enforce it, or, where no code holds a part
   yet, what is held by discipline and what could hold it next;

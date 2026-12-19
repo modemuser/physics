@@ -83,7 +83,7 @@ def test_kerr_modes_reduce_to_leaver() -> None:
     assert abs(w.real - leaver_r) < 1e-4 and abs(w.imag - leaver_i) < 1e-4
     w_wkb = echoes.ringdown(l=2)
     # tolerance: 5e-3 (0.5%), 3rd-order WKB truncation error on Schwarzschild l=2 (0.14% real, 0.29% imag)
-    assert abs(w_wkb.real / w.real - 1) < 5e-3 and abs(w_wkb.imag / w.imag - 1) < 5e-3
+    assert abs(w_wkb.real / leaver_r - 1) < 5e-3 and abs(w_wkb.imag / leaver_i - 1) < 5e-3
 
 
 def test_kerr_ringdown_at_gw150914_spin() -> None:

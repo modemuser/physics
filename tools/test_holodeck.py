@@ -596,7 +596,7 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
         for lv in ion["levels"]:
             exp_lens = mu * (1.0 / math.cosh(math.atanh(lens.level_speed(lv["n"], lv["j"], za))) - ground) * per_cm
             assert abs(lv["lens_cm1"] - exp_lens) < 1e-6
-    assert total_levels == expected_total_levels
+    assert total_levels == expected_total_levels == 386
 
     # 12b. Centre-and-arm & events table quantities in Koide view
     x2_exp, l2_exp = KT.triangle_lengths()

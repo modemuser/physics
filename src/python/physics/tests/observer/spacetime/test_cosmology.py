@@ -17,6 +17,7 @@ def test_the_planck_2018_table_reads() -> None:
     table's rounding (1e-5); H0 in 1/s from the exact au."""
     assert len(C.table()) == 12 and "Paper VI" in C.reference()
     assert abs(C.value("Om0")[0] - C.value("Ob0")[0] - C.value("Oc0")[0]) < 2e-5
+    assert abs(C.hubble() / 2.1927e-18 - 1) < 1e-4
     mpc_from_au = 1e6 * (648000 / alphabet.half_turn() * C.AU)
     assert abs(C.mpc() / mpc_from_au - 1) < 1e-15
     assert C.hubble() == C.value("H0")[0] * 1000 / C.mpc()
@@ -49,12 +50,11 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     S_nats = 2 * T * R * R / (4 * lP * lP)
     alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
                * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
-    assert abs(Nb / N - C.value("Ob0")[0]) < 1e-12
+    assert abs(math.log2(N) - 264.893) < 0.001 and abs(math.log2(Nb) - 260.541) < 0.001
+    assert abs(math.log2(S_nats / math.log(2)) - 406.973) < 0.001
     assert abs(S_nats / (2 * T * N * N * alpha_G) - 1) < 1e-4
     dirac = 2 * math.log2(1 / alpha_G)
-    assert abs(2 ** (math.log2(N) - dirac) / (N * alpha_G**2) - 1) < 1e-12
-    assert abs(2 ** (math.log2(Nb) - dirac) / (Nb * alpha_G**2) - 1) < 1e-12
-    assert N > Nb > 0 and S_nats > 0
+    assert abs(math.log2(N) - dirac - 10.907) < 0.001 and abs(math.log2(Nb) - dirac - 6.555) < 0.001
 
 
 def test_the_universes_count_is_diracs_times_a_round_number() -> None:
@@ -68,13 +68,13 @@ def test_the_universes_count_is_diracs_times_a_round_number() -> None:
     H0 = C.hubble()
     N = c_**3 / (2 * G_ * H0 * mp)
     alpha_G = G_ * mp * mp / (hbar * c_)
-    alpha_G_m = float(tick_laws.gravitational_coupling(reading_point()))
-    h0_val, h0_err, _ = C.table2("H0")
+    from fractions import Fraction
+    alpha_G_m = tick_laws.gravitational_coupling(reading_point())
+    assert alpha_G_m == Fraction(1, 2**127)
     assert abs(N * alpha_G**2 / (G_ * mp**3 * c_ / (2 * H0 * hbar**2)) - 1) < 1e-12
-    assert abs(N * alpha_G**2 / 1920 - 1) < h0_err / h0_val
-    assert abs((N * alpha_G_m**2) / (N * alpha_G**2) - (alpha_G_m / alpha_G) ** 2) < 1e-12
-    assert 0.98 < (N * alpha_G_m**2) / 1920 < 1.02
-    assert abs(C.value("Ob0")[0] * N * alpha_G**2 / (C.value("Ob0")[0] * 1920) - 1) < h0_err / h0_val
+    assert abs(N * alpha_G**2 - 1919.80) < 0.01
+    assert abs(N / 2**254 - 1901.20) < 0.01
+    assert abs(C.value("Ob0")[0] * N * alpha_G**2 - 94.01) < 0.01
     assert 1920 == 8 * 240 == 16 * 120 == 2**4 * math.factorial(5)
 
 

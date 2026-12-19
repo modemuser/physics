@@ -308,11 +308,11 @@ def test_a_forced_structural_scale_with_one_tenth_gives_pdg_alpha_s() -> None:
     th_msbar = (mc, mb, M.value("Q007TP2").value * MEV_PER_GEV)
     from physics import config
     from physics.math.counts import DAY, YEAR
-    assert config.setting("strong_reading").kind == "found"
     forced_scales = (mz, mz * (YEAR / DAY), mz * DAY, mz * YEAR, mz * alphabet.phi())
     anchor_alpha = _alpha_s_anchor()
-    assert any(abs(RS.alpha_s(mz, (s, anchor_alpha), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
-                   - pdg.value) <= pdg.error_positive for s in forced_scales)
+    hit = any(abs(RS.alpha_s(mz, (s, anchor_alpha), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+                  - pdg.value) <= pdg.error_positive for s in forced_scales)
+    assert config.setting("strong_reading").kind == "found" and hit
 
 
 @expected_failure(lambda: f"run 2717: the package's alpha_s(M_Z) = strong_per_day/day = {_alpha_s(_gev('S044')):.4f} "

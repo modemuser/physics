@@ -152,11 +152,11 @@ def test_on_the_holons_the_left_handed_proton_moves_as_one() -> None:
     assert net.x[0] == tuple(30 * v for v in Mo.piece(u, 1))
 
 
-@expected_failure("on the holon net (edge, reflect, signed: 96 meetings across the 72 mixed-hand triples over four "
+@expected_failure("on the screen's lattice (edge, reflect, signed: 96 meetings across the 72 mixed-hand triples over four "
                   "years) 0 of 72 mixed-hand proton triples (66 Q d u, 6 X u u) hold; different hypercharges part them "
                   "within a day before edge meetings can bind them")
 def test_target_meetings_on_the_holons_hold_mixed_proton_triples() -> None:
-    """Target (PDG; Standard Model u u d proton): meetings on the holon net (modem.screen.quasicrystal_meetings.Holons,
+    """Target (PDG; Standard Model u u d proton): meetings on the screen's lattice (modem.screen.quasicrystal_meetings.Holons,
     edge, reflect, signed) hold at least one of the 72 mixed-hand quark triples (Q d u, X u u) summing to the proton
     root over four years."""
     from physics.modem.screen import quasicrystal_meetings as HM

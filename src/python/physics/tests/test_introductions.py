@@ -25,7 +25,7 @@ INTRODUCTIONS: dict[str, tuple[str, ...]] = {
     # the two shares of the ticks, and what the modem makes of them
     r"\\alpha(?![_^A-Za-z])": (r"empty",),
     r"\\omega(?![_^A-Za-z])": (r"bit",),
-    r"\bmodem\b": (r"modulat|projection|device|turns",),
+    r"\bmodem\b": (r"modulat|projection|device|turns|counting becomes measuring",),
     r"(?<![\\A-Za-z_{])u\s*=": (r"velocit|step",),
     r"\\theta(?![_A-Za-z])": (r"angle|latitude|Mercator",),
     r"\\eta(?![_A-Za-z])": (r"rapidity",),

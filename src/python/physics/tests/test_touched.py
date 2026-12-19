@@ -142,7 +142,7 @@ def _make_git_repo(tmp: pathlib.Path) -> pathlib.Path:
     """Create a minimal git repo with copied commit/touched_tests/procedure tools and a stub target watch."""
     tools_dir = tmp / "tools"
     tools_dir.mkdir(parents=True)
-    for name in ("commit.py", "touched_tests.py", "procedure.py"):
+    for name in ("commit.py", "touched_tests.py", "procedure.py", "citations.py"):
         shutil.copy2(ROOT / "tools" / name, tools_dir / name)
     (tools_dir / "targets_watch.py").write_text(
         "import sys\nprint('targets: 0; ok 0, REACHED 0, ERROR 0; wall 0.0s with 1 workers')\nsys.exit(0)\n",

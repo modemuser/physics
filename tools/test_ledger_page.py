@@ -357,7 +357,7 @@ def test_nothing_of_the_first_version_is_lost_and_nothing_needs_a_script() -> No
         head = " ".join(s.meaning.split())[:40]
         ok = head in text and name in text
         ok = ok and (not s.to_find or " ".join(s.to_find.split())[:30] in text)
-        ok = ok and (name not in config.PRICES or config.PRICES[name].number in text)
+        ok = ok and (name not in config.PRICES or __import__("site_words").sw(f"led.class_{config.PRICES[name].number}") in text)
         ok = ok and body.count("class='wbmk wbmk-S'") >= 1 + (1 if s.used_by else 0)
         ok = ok and all(_said(t) in body or t.split("::")[-1] in body for t in ((s.found_by,) if s.found_by else ()) + s.reaches)
         ok = ok and all(" ".join(_led().show_value(x).split())[:40] in text for x in s.alternatives)
@@ -392,6 +392,17 @@ def test_every_table_scrolls_on_a_phone() -> None:
     assert len(tables) >= 1, len(tables)
     for pos in tables:
         assert page[:pos].rstrip().endswith("<div class='table-scroll'>"), page[pos - 60:pos + 40]
+
+
+def test_the_labels_are_a_readers() -> None:
+    """Target (the owner, 19 Dec): given is a unit, not textbook physics; among the classes of number "whole" reads
+    "integer" beside rational and algebraic; and a switch is a choice, not a number."""
+    from site_words import sw
+    page = _page()
+    assert sw("led.kind_given").startswith("a unit"), sw("led.kind_given")
+    assert sw("led.class_whole") == "integer" and sw("led.class_switch") == "a choice, not a number"
+    rows = dict(re.findall(r"<tr class='led-price' data-class='([^']+)' data-n='\d+'><td>([^<]*)</td>", page))
+    assert rows["whole"] == "integer" and rows["switch"] == "a choice, not a number", rows
 
 
 def test_the_words_come_from_site_words() -> None:

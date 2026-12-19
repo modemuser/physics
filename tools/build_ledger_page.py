@@ -220,7 +220,7 @@ def _price(name: str) -> str:
     c = config.PRICES.get(name)
     if c is None:
         return ""
-    text = c.number + (f", {c.form}" if c.form else "")
+    text = sw(f"led.class_{c.number}") + (f", {c.form}" if c.form else "")
     if c.machine is not None:
         text += "; " + sw("led.price_machine", machine=show_value(c.machine))
     if c.record:
@@ -377,7 +377,7 @@ def price_table() -> str:
     from physics import config
     head = (f"<tr><th>{sw_html('led.th_class')}</th><th>{sw_html('led.th_storey')}</th>"
             f"<th class='num'>{sw_html('led.th_n')}</th></tr>")
-    body = "".join(f"<tr class='led-price' data-class='{_e(c)}' data-n='{n}'><td>{_e(c)}</td>"
+    body = "".join(f"<tr class='led-price' data-class='{_e(c)}' data-n='{n}'><td>{sw_html(f"led.class_{c}")}</td>"
                    f"<td>{_e(config.STOREY_OF_CLASS[c])}</td><td class='num'>{n}</td></tr>"
                    for c in config.NUMBER_CLASSES
                    for n in [sum(1 for p in config.PRICES.values() if p.number == c)])

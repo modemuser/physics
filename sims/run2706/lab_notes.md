@@ -10,7 +10,7 @@
   The moving source's field is in spacetime/two_bodies.py (boosted rest field, h_0i = -k U V_i, k = 4).
 - Old wall records (coordinator's pointer): WAL-100 (a body creeping up with the ruler is turned back at a finite gap,
   never crosses), WAL-126 (a marking wall sends back (1-v)/(1+v) of a body), WAL-140 (run 1249: on one body's profile
-  all light comes back, nothing across). New relative to: CRY-NEW-414, CRY-NEW-424, run 2705.
+  all light comes back, nothing across). New relative to: ONE-399, ONE-409, run 2705.
 
 ## Tested, predictions BEFORE computing
 1. A turning ring of the package's moving sources gives far away g_t phi = -(k/2) J sin^2 theta / r = -2J sin^2 theta/r
@@ -38,7 +38,7 @@
   (1e-8). Walk (gravity.walk_turn_back_clock): turned back at N_turn = N0 m/(pi - m) > 0 for any m > 0: never reaches.
   The package goes BOTH ways, by level: the continuum says finite (GR); the walk says the body runs out of band (the model's
   picture, WAL-100's). Not forced here.
-- QUESTION 2, reflection at the stop: continuum (CRY-NEW-424): through, absorbed. Walk band edge read for a wave
+- QUESTION 2, reflection at the stop: continuum (ONE-409): through, absorbed. Walk band edge read for a wave
   (local phase E/N reaches the half turn at N = |E|/(turn/2)): turned back fully at l = |Mw - m M Omega_H|/((turn/2) M kappa)
   links: 0.475 link (Schwarzschild l=2), 0.194 link (a = 0.69). So on the walk the stop reflects, in line with WAL-140,
   against run 2705's default. If so: echoes A_k = 0.369, 0.293, 0.233 (non-spinning, full R; LVK sees none: tension),
@@ -57,7 +57,7 @@
   a tested walk simulation. Earth's numbers and IM Peg's declination typed from memory (marked in the CSV).
 
 ## Second part (15 Dec: at the stop there are no ticks left, nothing moves; a wave neither passes nor bounces)
-- FLAGGED: CRY-NEW-424's continuation of modes through the stop to alpha < 0 "inside" is a textbook step that contradicts
+- FLAGGED: ONE-409's continuation of modes through the stop to alpha < 0 "inside" is a textbook step that contradicts
   the model. Code that uses it: spacetime/evaporation.py (the crowd's 1/T = ln|alpha/omega| + i TURN/2 "through the
   stop", lines 11-13, 84; and with it horizons' Hawking weight as derived there), spacetime/echoes.py
   thermal_reflectivity (the square root of that weight) and its old docstring reason for 'none', config echo_surface /

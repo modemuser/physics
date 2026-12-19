@@ -166,9 +166,9 @@ A published or measured result about objects the framework also has (a measured 
 |---|---|---|---|---|
 | H-004 | Nielsen-Ninomiya, and the Weyl points of the BCC walk | 1 | `CRY-636`, `CRY-2093` | Nielsen and Ninomiya, 1981; Nielsen and Ninomiya, 1981; Bisio et al., 2017 |
 | H-019 | Bombelli-Henson-Sorkin: discreteness without symmetry breaking | 1 | `CRY-168`, `CRY-748`, `CRY-810` | Bombelli et al., 2009 |
-| H-135 | A sequential fourth generation is excluded by the Higgs signal strengths | 1 | `CRY-809`, `CRY-838`, `CRY-1576`, `CRY-2090`, `CRY-2091`, `CRY-NEW-361`, `CRY-NEW-438`, `CRY-NEW-440` | Eberhardt et al., 2012 |
-| H-136 | Bell's theorem: no local machine gives the singlet's law | 1 | `CRY-2037`, `CRY-2046`, `CRY-2047`, `CRY-2058`, `CRY-2059`, `CRY-2092`, `CRY-2094`, `CRY-NEW-429` | Bell, 1964; Hensen et al., 2015; Giustina et al., 2015; Shalm et al., 2015 |
-| H-139 | The couplings do not unify with Standard-Model content | 2 | `CRY-NEW-360`, `CRY-009`, `CRY-010` | Amaldi et al., 1991 |
+| H-135 | A sequential fourth generation is excluded by the Higgs signal strengths | 1 | `CRY-809`, `CRY-838`, `CRY-1576`, `CRY-2090`, `CRY-2091`, `ONE-346`, `ONE-423`, `ONE-425` | Eberhardt et al., 2012 |
+| H-136 | Bell's theorem: no local machine gives the singlet's law | 1 | `CRY-2037`, `CRY-2046`, `CRY-2047`, `CRY-2058`, `CRY-2059`, `CRY-2092`, `CRY-2094`, `ONE-414` | Bell, 1964; Hensen et al., 2015; Giustina et al., 2015; Shalm et al., 2015 |
+| H-139 | The couplings do not unify with Standard-Model content | 2 | `ONE-345`, `CRY-009`, `CRY-010` | Amaldi et al., 1991 |
 
 ### Not decided (18)
 
@@ -176,24 +176,24 @@ A published or measured result about objects the framework also has (a measured 
 
 | id | Name | Tier | Records | Papers |
 |---|---|---|---|---|
-| H-006 | Coleman-Mandula (and Haag-Lopuszanski-Sohnius) | 1 | `CRY-831`, `CRY-832`, `CRY-836`, `CRY-856`, `CRY-NEW-571` | Coleman and Mandula, 1967; Haag et al., 1975 |
+| H-006 | Coleman-Mandula (and Haag-Lopuszanski-Sohnius) | 1 | `CRY-831`, `CRY-832`, `CRY-836`, `CRY-856`, `ONE-504` | Coleman and Mandula, 1967; Haag et al., 1975 |
 | H-007 | BCC is the unique lattice for the two-mode walk | 1 | `CRY-642` | Bisio et al., 2015; Bisio et al., 2017; D'Ariano et al., 2017 |
 | H-008 | Collins et al.: Lorentz violation fine-tuning | 1 | `CRY-168`, `CRY-566`, `CRY-748`, `CRY-810` | Collins et al., 2004 |
-| H-027 | Landauer bound | 1 | `CRY-642`, `CRY-NEW-16`, `CRY-NEW-502`, `CRY-NEW-557` | Landauer, 1961; Bérut et al., 2012 |
+| H-027 | Landauer bound | 1 | `CRY-642`, `ONE-016`, `ONE-436`, `ONE-490` | Landauer, 1961; Bérut et al., 2012 |
 | H-043 | Experimental E8 mass ratios (Coldea, Amelin) | 2 | `CRY-642` | Coldea et al., 2010; Amelin et al., 2020 |
 | H-058 | Myrheim-Meyer dimension of the causal order | 2 | `CRY-642` | Myrheim, 1978 |
-| H-105 | A closure at 184 neutrons, or none | 3 | `CRY-NEW-382` | Bender et al., 1999; Bhuyan and Patra, 2012 |
+| H-105 | A closure at 184 neutrons, or none | 3 | `ONE-367` | Bender et al., 1999; Bhuyan and Patra, 2012 |
 | H-130 | Two photons on one beam splitter leave together: the Hong-Ou-Mandel dip | 1 | `CRY-2044` | Hong et al., 1987 |
 | H-132 | The horizon problem: the microwave sky is even across regions never in causal contact | 1 | `CRY-2047`, `CRY-2048` | Smoot et al., 1992; Aghanim et al., 2020; Guth, 1981; Handsteiner et al., 2017 |
-| H-137 | The photon's mass bound against light's band under the mass coupling | 1 | `CRY-617`, `CRY-820`, `CRY-NEW-538`, `CRY-NEW-539` | Ryutov, 2007; Takahashi et al., 2026 |
-| H-138 | No surface at Sgr A*: thermal, energy-balance and tidal-disruption arguments | 1 | `CRY-739`, `CRY-1254`, `CRY-1264`, `CRY-1306`, `CRY-1593`, `CRY-NEW-445`, `CRY-NEW-446`, `CRY-NEW-503`, `CRY-NEW-550` | Broderick et al., 2009; Akiyama et al., 2022; Carballo-Rubio et al., 2022; Lu et al., 2017 |
-| H-140 | Proton lifetime against the X roots | 2 | `CRY-NEW-360`, `CRY-1588`, `CRY-1940`, `CRY-NEW-392`, `CRY-NEW-550` | Takenaka et al., 2020 |
+| H-137 | The photon's mass bound against light's band under the mass coupling | 1 | `CRY-617`, `CRY-820`, `ONE-471`, `ONE-472` | Ryutov, 2007; Takahashi et al., 2026 |
+| H-138 | No surface at Sgr A*: thermal, energy-balance and tidal-disruption arguments | 1 | `CRY-739`, `CRY-1254`, `CRY-1264`, `CRY-1306`, `CRY-1593`, `ONE-430`, `ONE-431`, `ONE-437`, `ONE-483` | Broderick et al., 2009; Akiyama et al., 2022; Carballo-Rubio et al., 2022; Lu et al., 2017 |
+| H-140 | Proton lifetime against the X roots | 2 | `ONE-345`, `CRY-1588`, `CRY-1940`, `ONE-377`, `ONE-483` | Takenaka et al., 2020 |
 | H-141 | Mlodinow-Brun: no free-fermion QCA from the walk in two or more dimensions | 2 | `CRY-088`, `CRY-617`, `CRY-636` | Mlodinow and Brun, 2020 |
-| H-142 | Ergoregion instability of spinning reflecting compact objects, and echo searches | 2 | `CRY-1254`, `CRY-1306`, `CRY-NEW-445`, `CRY-NEW-446`, `CRY-NEW-503` | Maggio et al., 2017; Maggio et al., 2019; Abbott et al., 2025 |
+| H-142 | Ergoregion instability of spinning reflecting compact objects, and echo searches | 2 | `CRY-1254`, `CRY-1306`, `ONE-430`, `ONE-431`, `ONE-437` | Maggio et al., 2017; Maggio et al., 2019; Abbott et al., 2025 |
 | H-143 | Gravitational waves: speed (GW170817) and radiative loss (double pulsar) | 1 | `CRY-669`, `CRY-2073`, `CRY-2075`, `CRY-2076` | Abbott et al., 2017; Kramer et al., 2021 |
 | H-144 | Strong equivalence principle in the pulsar triple system | 2 | `CRY-087`, `CRY-2066`, `CRY-2069` | Archibald et al., 2018 |
-| H-145 | N_eff from the microwave background against extra light neutral states | 2 | `CRY-636`, `CRY-1576`, `CRY-1940`, `CRY-NEW-440` | Planck Collaboration et al., 2020 |
-| H-147 | Dark to ordinary matter: the measured ratio Omega_c / Omega_b | 2 | `CRY-2095`, `CRY-1518`, `CRY-930`, `CRY-NEW-439`, `CRY-NEW-441` | Planck Collaboration et al., 2020 |
+| H-145 | N_eff from the microwave background against extra light neutral states | 2 | `CRY-636`, `CRY-1576`, `CRY-1940`, `ONE-425` | Planck Collaboration et al., 2020 |
+| H-147 | Dark to ordinary matter: the measured ratio Omega_c / Omega_b | 2 | `CRY-2095`, `CRY-1518`, `CRY-930`, `ONE-424`, `ONE-426` | Planck Collaboration et al., 2020 |
 
 ### Filled (43)
 
@@ -202,12 +202,12 @@ A published or measured result about objects the framework also has (a measured 
 | id | Name | Tier | Records | Papers |
 |---|---|---|---|---|
 | H-001 | Kochen-Specker sets on E8's 120 lines | 1 | `CRY-635`, `CRY-627` | Waegell and Aravind, 2015; Waegell et al., 2011 |
-| H-012 | Real versus complex quantum theory (Renou et al.), quaternionic tests | 1 | `CRY-724`, `CRY-735`, `CRY-740`, `CRY-854`, `CRY-857`, `CRY-860`, `CRY-875`, `CRY-866`, `CRY-2094`, `CRY-NEW-435` | Renou et al., 2021; Chen et al., 2022; Li et al., 2022; Hoffreumon and Woods, 2026 |
+| H-012 | Real versus complex quantum theory (Renou et al.), quaternionic tests | 1 | `CRY-724`, `CRY-735`, `CRY-740`, `CRY-854`, `CRY-857`, `CRY-860`, `CRY-875`, `CRY-866`, `CRY-2094`, `ONE-420` | Renou et al., 2021; Chen et al., 2022; Li et al., 2022; Hoffreumon and Woods, 2026 |
 | H-014 | PPN gamma, beta, light bending, Shapiro delay | 1 | `CRY-634`, `CRY-637`, `CRY-639`, `CRY-646`, `CRY-649`, `CRY-651`, `CRY-660`, `CRY-662`, `CRY-721`, `CRY-815`, `CRY-086`, `CRY-085`, `CRY-087`, `CRY-736` | Will, 2014; Bertotti et al., 2003 |
 | H-015 | Cavity anisotropy of the speed of light | 1 | `CRY-634`, `CRY-820` | Herrmann et al., 2009; Kostelecký and Russell, 2011 |
 | H-016 | Vacuum birefringence: helicity splitting | 1 | `CRY-634`, `CRY-603`, `CRY-820` | Kostelecký and Russell, 2011 |
 | H-026 | Margolus-Levitin bound | 1 | `CRY-635` | Margolus and Levitin, 1998 |
-| H-028 | Hawking temperature and Bekenstein-Hawking entropy | 1 | `CRY-791`, `CRY-739`, `CRY-790`, `WAL-050`, `WAL-051`, `CRY-642`, `CRY-646`, `CRY-NEW-424`, `CRY-NEW-503` | Bekenstein, 1973; Hawking, 1975 |
+| H-028 | Hawking temperature and Bekenstein-Hawking entropy | 1 | `CRY-791`, `CRY-739`, `CRY-790`, `WAL-050`, `WAL-051`, `CRY-642`, `CRY-646`, `ONE-409`, `ONE-437` | Bekenstein, 1973; Hawking, 1975 |
 | H-033 | Klein step: plateau width | 2 | `CRY-636` | Bisio et al., 2013 |
 | H-034 | Grover walk on Z^2: trapping probability | 2 | `CRY-636` | Inui et al., 2004 |
 | H-038 | Grover walk spectrum from the graph spectrum; flat bands | 2 | `CRY-642` | Konno et al., 2018 |
@@ -230,17 +230,17 @@ A published or measured result about objects the framework also has (a measured 
 | H-100 | Tolman-Ehrenfest: temperature in a static field | 2 | `CRY-790`, `CRY-813`, `CRY-111` | Tolman and Ehrenfest, 1930 |
 | H-101 | Gravitational redshift between static clocks | 1 | `CRY-084`, `CRY-087`, `CRY-651` | Will, 2014; Pound and Rebka, 1960; Vessot et al., 1980 |
 | H-102 | Frame dragging by a rotating body (Lense-Thirring) | 1 | `EIN-079`, `EIN-077` | Will, 2014; Lense and Thirring, 1918; Ciufolini and Pavlis, 2004; Everitt et al., 2011 |
-| H-126 | Spin gravitates like orbital motion: the gravitomagnetic field of a body is sourced by J = L + S | 1 | `CRY-1975`, `CRY-NEW-447`, `CRY-NEW-503` | Belinfante, 1940; Lense and Thirring, 1918; Misner et al., 1973 |
+| H-126 | Spin gravitates like orbital motion: the gravitomagnetic field of a body is sourced by J = L + S | 1 | `CRY-1975`, `ONE-432`, `ONE-437` | Belinfante, 1940; Lense and Thirring, 1918; Misner et al., 1973 |
 | H-127 | The sign of spin-orbit: vector binding gives the atom's order, scalar binding the nucleus's | 2 | `CRY-1978`, `CRY-1973`, `CRY-1974` | Duerr, 1956; Walecka, 1974; Ginocchio, 2005 |
 | H-128 | The noble-gas closures 2, 10, 18, 36, 54, 86, 118 and Madelung's n + l rule | 1 | `CRY-1998`, `CRY-1999`, `CRY-2000`, `CRY-2001`, `CRY-2002` | Madelung, 1936; Demkov and Ostrovsky, 1972; Kholodenko and Kauffman, 2019 |
 | H-129 | A spinor turned by a full turn changes sign: the 4 pi period in neutron interference (Rauch et al.; Werner et al., 1975) | 1 | `CRY-2042` | Rauch et al., 1975; Werner et al., 1975 |
 | H-133 | Hydrogen's levels and lines: E_n = -R/n^2, n^2 states a level, the Lyman and Balmer series | 1 | `CRY-2071`, `CRY-2070` | Balmer, 1885; Rydberg, 1890; Bohr, 1913; Schrödinger, 1926 |
-| H-151 | Lehmer's number at E10 and Salem numbers up to the plastic number | 2 | `CRY-265`, `CRY-1211`, `CRY-330`, `CRY-1170`, `CRY-NEW-58` | McMullen, 2002 |
-| H-153 | Chandrasekhar's limit for ideal white dwarfs | 1 | `CRY-NEW-507` | Chandrasekhar, 1931 |
-| H-154 | Tolman-Oppenheimer-Volkoff's equation of hydrostatic balance | 1 | `CRY-NEW-507` | Tolman, 1939; Oppenheimer and Volkoff, 1939 |
-| H-155 | Largest neutron-star mass at least PSR J0740+6620 | 2 | `CRY-NEW-507` | Fonseca et al., 2021 |
-| H-160 | Oganesson-294 inside the nuclide table's end | 2 | `CRY-NEW-506` | IAEA Nuclear Data Section, 2026; Wang et al., 2021 |
-| H-161 | Temperature of a moving body and the CMB dipole (Landsberg; Planck) | 1 | `CRY-NEW-505` | Landsberg, 1966; Fixsen, 2009; Aghanim et al., 2014; Aghanim et al., 2020 |
+| H-151 | Lehmer's number at E10 and Salem numbers up to the plastic number | 2 | `CRY-265`, `CRY-1211`, `CRY-330`, `CRY-1170`, `ONE-058` | McMullen, 2002 |
+| H-153 | Chandrasekhar's limit for ideal white dwarfs | 1 | `ONE-441` | Chandrasekhar, 1931 |
+| H-154 | Tolman-Oppenheimer-Volkoff's equation of hydrostatic balance | 1 | `ONE-441` | Tolman, 1939; Oppenheimer and Volkoff, 1939 |
+| H-155 | Largest neutron-star mass at least PSR J0740+6620 | 2 | `ONE-441` | Fonseca et al., 2021 |
+| H-160 | Oganesson-294 inside the nuclide table's end | 2 | `ONE-440` | IAEA Nuclear Data Section, 2026; Wang et al., 2021 |
+| H-161 | Temperature of a moving body and the CMB dipole (Landsberg; Planck) | 1 | `ONE-439` | Landsberg, 1966; Fixsen, 2009; Aghanim et al., 2014; Aghanim et al., 2020 |
 | H-164 | Galilean velocity addition and absolute time (v/c -> 0 limit) | 2 | `CRY-075`, `CRY-733` | Einstein, 1905 |
 | H-174 | Newton inverse-square gravitation (weak-field slow limit) | 1 | `CRY-083`, `CRY-736` | Newton, 1687 |
 | H-175 | Kepler's third law from circular orbital angular momentum | 2 | `CRY-083`, `CRY-736` | Newton, 1687 |
@@ -252,54 +252,54 @@ A published or measured result about objects the framework also has (a measured 
 | id | Name | Tier | Records | Papers |
 |---|---|---|---|---|
 | H-009 | Photon-speed bounds from gamma-ray bursts | 1 | `CRY-634`, `CRY-603`, `CRY-636`, `CRY-820`, `CRY-748` | Vasileiou et al., 2013 |
-| H-010 | Bell / CHSH, loophole-free tests, superdeterminism | 1 | `CRY-650`, `CRY-666`, `CRY-724`, `CRY-735`, `CRY-740`, `CRY-2037`, `CRY-2038`, `CRY-NEW-19`, `CRY-NEW-429` | Clauser et al., 1969; Hensen et al., 2015; Giustina et al., 2015; Shalm et al., 2015; Hossenfelder and Palmer, 2020 |
-| H-011 | Tsirelson bound and information causality | 1 | `CRY-740`, `CRY-735`, `CRY-650`, `CRY-642`, `CRY-724`, `CRY-2037`, `CRY-2038`, `CRY-NEW-429` | Cirel'son, 1980; Pawłowski et al., 2009 |
+| H-010 | Bell / CHSH, loophole-free tests, superdeterminism | 1 | `CRY-650`, `CRY-666`, `CRY-724`, `CRY-735`, `CRY-740`, `CRY-2037`, `CRY-2038`, `ONE-019`, `ONE-414` | Clauser et al., 1969; Hensen et al., 2015; Giustina et al., 2015; Shalm et al., 2015; Hossenfelder and Palmer, 2020 |
+| H-011 | Tsirelson bound and information causality | 1 | `CRY-740`, `CRY-735`, `CRY-650`, `CRY-642`, `CRY-724`, `CRY-2037`, `CRY-2038`, `ONE-414` | Cirel'son, 1980; Pawłowski et al., 2009 |
 | H-013 | Equivalence principle (MICROSCOPE) | 1 | `CRY-634`, `CRY-639`, `CRY-646`, `CRY-721`, `CRY-723`, `CRY-732`, `CRY-786`, `CRY-787`, `CRY-825`, `CRY-828`, `CRY-586` | Touboul et al., 2017; Touboul et al., 2022 |
-| H-020 | sin^2 theta_W = 3/8 and proton decay | 1 | `CRY-642`, `CRY-436`, `CRY-624`, `CRY-837`, `CRY-840`, `CRY-NEW-64`, `CRY-NEW-360`, `CRY-NEW-520`, `CRY-NEW-538`, `CRY-NEW-549`, `CRY-NEW-550` | Georgi and Glashow, 1974; Georgi et al., 1974; Georgi and Jarlskog, 1979 |
-| H-021 | Number of light neutrino types | 1 | `CRY-642`, `CRY-647`, `CRY-648`, `CRY-654`, `CRY-661`, `CRY-668`, `CRY-674`, `CRY-681`, `CRY-683`, `CRY-684`, `CRY-685`, `CRY-216`, `CRY-838`, `CRY-837`, `CRY-NEW-438` | ALEPH et al., 2006; Takahashi et al., 2026 |
-| H-022 | Koide relation and Brannen's angle 2/9 | 1 | `CRY-635`, `CRY-648`, `CRY-654`, `CRY-657`, `CRY-658`, `CRY-661`, `CRY-664`, `CRY-668`, `CRY-670`, `CRY-674`, `CRY-675`, `CRY-676`, `CRY-677`, `CRY-679`, `CRY-680`, `CRY-682`, `CRY-683`, `CRY-687`, `CRY-703`, `CRY-706`, `CRY-708`, `CRY-709`, `CRY-710`, `CRY-723`, `CRY-725`, `CRY-728`, `CRY-784`, `CRY-843`, `CRY-NEW-161`, `CRY-NEW-163`, `CRY-1288`, `CRY-NEW-390`, `CRY-NEW-427` | Koide, 1982; Koide, 1983; Brannen, 2006; Takahashi et al., 2026 |
-| H-025 | Gleason and the Born rule on 120 lines | 1 | `CRY-642`, `CRY-627`, `CRY-2026`, `CRY-NEW-111` | Gleason, 1957; Busch, 2003; Caves et al., 2004 |
+| H-020 | sin^2 theta_W = 3/8 and proton decay | 1 | `CRY-642`, `CRY-436`, `CRY-624`, `CRY-837`, `CRY-840`, `ONE-064`, `ONE-345`, `ONE-454`, `ONE-471`, `ONE-482`, `ONE-483` | Georgi and Glashow, 1974; Georgi et al., 1974; Georgi and Jarlskog, 1979 |
+| H-021 | Number of light neutrino types | 1 | `CRY-642`, `CRY-647`, `CRY-648`, `CRY-654`, `CRY-661`, `CRY-668`, `CRY-674`, `CRY-681`, `CRY-683`, `CRY-684`, `CRY-685`, `CRY-216`, `CRY-838`, `CRY-837`, `ONE-423` | ALEPH et al., 2006; Takahashi et al., 2026 |
+| H-022 | Koide relation and Brannen's angle 2/9 | 1 | `CRY-635`, `CRY-648`, `CRY-654`, `CRY-657`, `CRY-658`, `CRY-661`, `CRY-664`, `CRY-668`, `CRY-670`, `CRY-674`, `CRY-675`, `CRY-676`, `CRY-677`, `CRY-679`, `CRY-680`, `CRY-682`, `CRY-683`, `CRY-687`, `CRY-703`, `CRY-706`, `CRY-708`, `CRY-709`, `CRY-710`, `CRY-723`, `CRY-725`, `CRY-728`, `CRY-784`, `CRY-843`, `ONE-161`, `ONE-163`, `CRY-1288`, `ONE-375`, `ONE-412` | Koide, 1982; Koide, 1983; Brannen, 2006; Takahashi et al., 2026 |
+| H-025 | Gleason and the Born rule on 120 lines | 1 | `CRY-642`, `CRY-627`, `CRY-2026`, `ONE-111` | Gleason, 1957; Busch, 2003; Caves et al., 2004 |
 | H-040 | Landau levels and Hofstadter bands for a walk with link phases | 2 | `CRY-895` | Cedzich et al., 2019 |
 | H-046 | Cosmological billiards | 2 | `CRY-341` | Damour et al., 2003 |
-| H-051 | Jacobson 1995: Einstein equation as an equation of state | 2 | `CRY-NEW-414`, `CRY-NEW-426` | Jacobson, 1995 |
-| H-057 | Black-hole evaporation time | 2 | `CRY-NEW-424`, `CRY-NEW-503` | Hawking, 1975; Page, 1976 |
+| H-051 | Jacobson 1995: Einstein equation as an equation of state | 2 | `ONE-399`, `ONE-411` | Jacobson, 1995 |
+| H-057 | Black-hole evaporation time | 2 | `ONE-409`, `ONE-437` | Hawking, 1975; Page, 1976 |
 | H-066 | The photon as a pair of Weyl fermions | 2 | `CRY-622`, `CRY-669`, `CRY-671`, `CRY-805`, `CRY-820`, `CRY-876` | Bisio et al., 2016; Bisio et al., 2015 |
 | H-067 | Truini-Marrani-Rios-Irwin: e12 with e8 internal | 3 | `CRY-643`, `CRY-531`, `CRY-645`, `CRY-831` | Truini et al., 2021 |
 | H-076 | Octonionic and E8 constructions of the Standard Model | 3 | `CRY-633`, `CRY-213`, `CRY-838`, `CRY-216` | Manogue et al., 2022 |
-| H-082 | Three different family masses | 1 | `CRY-644`, `CRY-647`, `CRY-648`, `CRY-654`, `CRY-657`, `CRY-658`, `CRY-661`, `CRY-664`, `CRY-668`, `CRY-670`, `CRY-674`, `CRY-675`, `CRY-676`, `CRY-677`, `CRY-679`, `CRY-680`, `CRY-682`, `CRY-683`, `CRY-687`, `CRY-843`, `CRY-846`, `CRY-NEW-390`, `CRY-NEW-427`, `CRY-NEW-428` | Takahashi et al., 2026 |
+| H-082 | Three different family masses | 1 | `CRY-644`, `CRY-647`, `CRY-648`, `CRY-654`, `CRY-657`, `CRY-658`, `CRY-661`, `CRY-664`, `CRY-668`, `CRY-670`, `CRY-674`, `CRY-675`, `CRY-676`, `CRY-677`, `CRY-679`, `CRY-680`, `CRY-682`, `CRY-683`, `CRY-687`, `CRY-843`, `CRY-846`, `ONE-375`, `ONE-412`, `ONE-413` | Takahashi et al., 2026 |
 | H-083 | Gravitational waves: two tensor polarisations at the speed of light | 1 | `CRY-653`, `CRY-655`, `CRY-656`, `CRY-659`, `CRY-663`, `CRY-667`, `CRY-669`, `CRY-671`, `CRY-672`, `CRY-673`, `CRY-686`, `CRY-693`, `CRY-700`, `CRY-712`, `CRY-729`, `CRY-730` | Abbott et al., 2016; Abbott et al., 2017 |
 | H-085 | Light and gravitational waves travel at the same speed | 1 | `CRY-656`, `CRY-653`, `CRY-659`, `CRY-663`, `CRY-667`, `CRY-669`, `CRY-671`, `CRY-672`, `CRY-673`, `CRY-686`, `CRY-712`, `CRY-729`, `CRY-730` | Abbott et al., 2017 |
 | H-086 | Kaluza-Klein: a metric with one hidden direction gives gravity, a vector field and a scalar | 2 | `CRY-663`, `CRY-673` | Kaluza, 1921; Klein, 1926 |
 | H-087 | Pair creation at a supercritical step and in a field (Klein, Schwinger) | 2 | `CRY-666` | Klein, 1929; Sauter, 1931; Schwinger, 1951; Bisio et al., 2013 |
 | H-090 | The quadrupole formula for gravitational radiation | 1 | `CRY-729`, `CRY-730`, `CRY-712`, `EIN-086` | Einstein, 1918 |
 | H-098 | Brill-Lindquist data for two bodies at rest | 2 | `CRY-775`, `CRY-793`, `CRY-855`, `CRY-896`, `CRY-916` | Brill and Lindquist, 1963 |
-| H-103 | Two-body motion at first post-Newtonian order (Einstein-Infeld-Hoffmann) | 1 | `CRY-1794`, `CRY-1796`, `CRY-1797`, `CRY-1798`, `CRY-1800`, `CRY-1802`, `CRY-1803`, `CRY-NEW-431` | Einstein et al., 1938; Klioner and Soffel, 2000 |
-| H-104 | The nuclear magic numbers 2, 8, 20, 28, 50, 82, 126 | 1 | `CRY-1868`, `CRY-1977`, `CRY-1978`, `CRY-1993`, `CRY-1994`, `CRY-NEW-131` | Mayer, 1949; Haxel et al., 1949 |
-| H-106 | Shell gaps at the closures | 2 | `CRY-NEW-382` | IAEA Nuclear Data Section, 2026; Wang et al., 2021 |
-| H-107 | Nuclear binding energies (the measured mass table) | 2 | `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-NEW-371`, `CRY-NEW-442` | IAEA Nuclear Data Section, 2026; Wang et al., 2021 |
-| H-108 | The semi-empirical mass formula (Weizsaecker; Bethe and Bacher) | 2 | `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-NEW-442` | von Weizsäcker, 1935; Bethe and Bacher, 1936 |
+| H-103 | Two-body motion at first post-Newtonian order (Einstein-Infeld-Hoffmann) | 1 | `CRY-1794`, `CRY-1796`, `CRY-1797`, `CRY-1798`, `CRY-1800`, `CRY-1802`, `CRY-1803`, `ONE-416` | Einstein et al., 1938; Klioner and Soffel, 2000 |
+| H-104 | The nuclear magic numbers 2, 8, 20, 28, 50, 82, 126 | 1 | `CRY-1868`, `CRY-1977`, `CRY-1978`, `CRY-1993`, `CRY-1994`, `ONE-131` | Mayer, 1949; Haxel et al., 1949 |
+| H-106 | Shell gaps at the closures | 2 | `ONE-367` | IAEA Nuclear Data Section, 2026; Wang et al., 2021 |
+| H-107 | Nuclear binding energies (the measured mass table) | 2 | `CRY-1869`, `CRY-1870`, `CRY-1871`, `ONE-356`, `ONE-427` | IAEA Nuclear Data Section, 2026; Wang et al., 2021 |
+| H-108 | The semi-empirical mass formula (Weizsaecker; Bethe and Bacher) | 2 | `CRY-1869`, `CRY-1870`, `CRY-1871`, `ONE-427` | von Weizsäcker, 1935; Bethe and Bacher, 1936 |
 | H-109 | Nickel-56 and the iron peak | 2 | `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1874` | Fewell, 1995; Wang et al., 2021 |
-| H-111 | One-pion exchange between nucleons | 3 | `CRY-1931`, `CRY-NEW-582` | Yukawa, 1935 |
-| H-112 | The neutral pion decays to two photons | 3 | `CRY-NEW-49`, `CRY-NEW-582` | Adler, 1969; Bell and Jackiw, 1969; Takahashi et al., 2026 |
+| H-111 | One-pion exchange between nucleons | 3 | `CRY-1931`, `ONE-514` | Yukawa, 1935 |
+| H-112 | The neutral pion decays to two photons | 3 | `ONE-049`, `ONE-514` | Adler, 1969; Bell and Jackiw, 1969; Takahashi et al., 2026 |
 | H-113 | The charged pion decays to a muon and a neutrino | 3 | `CRY-1931` | Lattes et al., 1947; Takahashi et al., 2026 |
 | H-114 | Kaons: strange mesons, charged and neutral | 3 | `CRY-1938` | Rochester and Butler, 1947; Gell-Mann, 1956; Nakano and Nishijima, 1953 |
-| H-115 | The eightfold way: the baryon octet and decuplet | 3 | `CRY-NEW-49` | Gell-Mann, 1962; Ne'eman, 1961; Barnes et al., 1964 |
-| H-116 | The Delta resonance, four charge states | 3 | `CRY-NEW-49` | Anderson et al., 1952 |
-| H-117 | Hypernuclei exist | 3 | `CRY-NEW-382` | Danysz and Pniewski, 1953 |
-| H-118 | Even-even nuclei have 0+ ground states | 3 | `CRY-NEW-382` | IAEA Nuclear Data Section, 2026 |
-| H-119 | First 2+ energies and B(E2) of even-even nuclei | 3 | `CRY-1943`, `CRY-NEW-382`, `CRY-NEW-386`, `CRY-NEW-391` | IAEA Nuclear Data Section, 2026; Raman et al., 2001 |
+| H-115 | The eightfold way: the baryon octet and decuplet | 3 | `ONE-049` | Gell-Mann, 1962; Ne'eman, 1961; Barnes et al., 1964 |
+| H-116 | The Delta resonance, four charge states | 3 | `ONE-049` | Anderson et al., 1952 |
+| H-117 | Hypernuclei exist | 3 | `ONE-367` | Danysz and Pniewski, 1953 |
+| H-118 | Even-even nuclei have 0+ ground states | 3 | `ONE-367` | IAEA Nuclear Data Section, 2026 |
+| H-119 | First 2+ energies and B(E2) of even-even nuclei | 3 | `CRY-1943`, `ONE-367`, `ONE-371`, `ONE-376` | IAEA Nuclear Data Section, 2026; Raman et al., 2001 |
 | H-121 | The E1 isospin rule in N = Z nuclei | 3 | `CRY-1943`, `CRY-1944`, `CRY-1951` | IAEA Nuclear Data Section, 2026; Trainor, 1952; Radicati, 1952 |
-| H-122 | Ground-state spins and parities of light nuclei | 3 | `CRY-1949`, `CRY-1950`, `CRY-1982`, `CRY-NEW-146`, `CRY-NEW-186`, `CRY-NEW-187` | IAEA Nuclear Data Section, 2026; Mayer, 1949; Haxel et al., 1949 |
+| H-122 | Ground-state spins and parities of light nuclei | 3 | `CRY-1949`, `CRY-1950`, `CRY-1982`, `ONE-146`, `ONE-186`, `ONE-187` | IAEA Nuclear Data Section, 2026; Mayer, 1949; Haxel et al., 1949 |
 | H-124 | The 56 of the quark model | 3 | `CRY-1949`, `CRY-1950` | Gürsey and Radicati, 1964; Sakita, 1964; Gell-Mann, 1962 |
-| H-125 | Dirac's g = 2: a spin-1/2 particle's magnetic moment is twice the orbital value per unit angular momentum | 1 | `CRY-1975`, `CRY-NEW-411`, `CRY-NEW-412`, `CRY-NEW-447`, `CRY-NEW-540` | Dirac, 1928; Gordon, 1928 |
-| H-131 | Two electrons on one beam splitter leave apart: fermion antibunching | 2 | `CRY-2043`, `CRY-NEW-106` | Bocquillon et al., 2013; Liu et al., 1998 |
-| H-134 | Hydrogen's fine structure (Dirac 1928): E_nj depends on n and j only, splitting of order alpha^2 R / n^3 | 1 | `CRY-2072`, `CRY-NEW-32`, `CRY-NEW-258`, `CRY-NEW-357`, `CRY-NEW-444`, `CRY-NEW-537` | Dirac, 1928; Sommerfeld, 1916 |
-| H-148 | Wigner's SU(4) supermultiplets: spins of the light nuclei, the closure at mass five, saturation | 2 | `CRY-NEW-145`, `CRY-NEW-146`, `CRY-NEW-148`, `CRY-NEW-149`, `CRY-NEW-150`, `CRY-NEW-185`, `CRY-NEW-186`, `CRY-NEW-187` | (none) |
-| H-149 | The Tjon line: triton and helium-4 bindings move together | 2 | `CRY-NEW-173`, `CRY-NEW-174`, `CRY-NEW-175` | (none) |
-| H-150 | One-loop vacuum polarisation: the running of the fine-structure constant | 2 | `CRY-NEW-160`, `CRY-NEW-161`, `CRY-NEW-162`, `CRY-NEW-163`, `CRY-NEW-549` | Uehling, 1935; Peskin and Schroeder, 1995 |
-| H-152 | The E8 to A4 cut-and-project quasicrystal: ten-fold order with inflation by the golden ratio | 3 | `CRY-NEW-5`, `CRY-NEW-9`, `CRY-NEW-56`, `CRY-NEW-125`, `CRY-NEW-525`, `CRY-NEW-542`, `CRY-NEW-533` | Elser and Sloane, 1987; Moody and Patera, 1993 |
-| H-158 | Sirius B's mass and radius (HST) | 2 | `CRY-NEW-507`, `CRY-NEW-543` | Bond et al., 2017 |
-| H-162 | Hydrogen's measured transitions and their Birge ratio (CODATA 2022) | 2 | `CRY-NEW-448`, `CRY-NEW-504` | Mohr et al., n.d.; Birge, 1932; Parthey et al., 2011; Grinin et al., 2020; Bezginov et al., 2019 |
+| H-125 | Dirac's g = 2: a spin-1/2 particle's magnetic moment is twice the orbital value per unit angular momentum | 1 | `CRY-1975`, `ONE-396`, `ONE-397`, `ONE-432`, `ONE-473` | Dirac, 1928; Gordon, 1928 |
+| H-131 | Two electrons on one beam splitter leave apart: fermion antibunching | 2 | `CRY-2043`, `ONE-106` | Bocquillon et al., 2013; Liu et al., 1998 |
+| H-134 | Hydrogen's fine structure (Dirac 1928): E_nj depends on n and j only, splitting of order alpha^2 R / n^3 | 1 | `CRY-2072`, `ONE-032`, `ONE-258`, `ONE-342`, `ONE-429`, `ONE-470` | Dirac, 1928; Sommerfeld, 1916 |
+| H-148 | Wigner's SU(4) supermultiplets: spins of the light nuclei, the closure at mass five, saturation | 2 | `ONE-145`, `ONE-146`, `ONE-148`, `ONE-149`, `ONE-150`, `ONE-185`, `ONE-186`, `ONE-187` | (none) |
+| H-149 | The Tjon line: triton and helium-4 bindings move together | 2 | `ONE-173`, `ONE-174`, `ONE-175` | (none) |
+| H-150 | One-loop vacuum polarisation: the running of the fine-structure constant | 2 | `ONE-160`, `ONE-161`, `ONE-162`, `ONE-163`, `ONE-482` | Uehling, 1935; Peskin and Schroeder, 1995 |
+| H-152 | The E8 to A4 cut-and-project quasicrystal: ten-fold order with inflation by the golden ratio | 3 | `ONE-005`, `ONE-009`, `ONE-056`, `ONE-125`, `ONE-458`, `ONE-475`, `ONE-466` | Elser and Sloane, 1987; Moody and Patera, 1993 |
+| H-158 | Sirius B's mass and radius (HST) | 2 | `ONE-441`, `ONE-476` | Bond et al., 2017 |
+| H-162 | Hydrogen's measured transitions and their Birge ratio (CODATA 2022) | 2 | `ONE-433`, `ONE-438` | Mohr et al., n.d.; Birge, 1932; Parthey et al., 2011; Grinin et al., 2020; Bezginov et al., 2019 |
 
 ### Hollow (75)
 
@@ -315,7 +315,7 @@ A published or measured result about objects the framework also has (a measured 
 | H-037 | Deformed Lorentz transformations and the invariant k = pi/2 | 2 |  | Bibeau-Delisle et al., 2015; Bisio et al., 2017 |
 | H-039 | Dirac walk in 3+1 with an EM field: error order | 2 |  | Arrighi et al., 2014; Jay et al., 2018 |
 | H-041 | Thirring automaton: bound states at zero coupling | 2 |  | Bisio et al., 2018 |
-| H-049 | Mixing angles and the neutrino mass sum | 2 | `CRY-837`, `CRY-839`, `CRY-842`, `CRY-845`, `CRY-846`, `CRY-847`, `CRY-848`, `CRY-849`, `CRY-NEW-395`, `CRY-NEW-409`, `CRY-NEW-410`, `CRY-NEW-432`, `CRY-NEW-550` | Harrison et al., 2002; Gatto et al., 1968; An et al., 2012; Planck Collaboration et al., 2020 |
+| H-049 | Mixing angles and the neutrino mass sum | 2 | `CRY-837`, `CRY-839`, `CRY-842`, `CRY-845`, `CRY-846`, `CRY-847`, `CRY-848`, `CRY-849`, `ONE-380`, `ONE-394`, `ONE-395`, `ONE-417`, `ONE-483` | Harrison et al., 2002; Gatto et al., 1968; An et al., 2012; Planck Collaboration et al., 2020 |
 | H-050 | Cosmological constant from counts (Sorkin; holographic count) | 2 |  | Ahmed et al., 2004; Sorkin, 2007; Ahmed and Sorkin, 2013; Zwane et al., 2018; Surya, 2019 |
 | H-052 | Verlinde's entropic force | 2 | `CRY-737`, `CRY-833` | Verlinde, 2011; Kobakhidze, 2011 |
 | H-053 | Padmanabhan's equipartition | 2 |  | Padmanabhan, 2010 |
@@ -338,38 +338,38 @@ A published or measured result about objects the framework also has (a measured 
 | H-077 | Fermion-doubling cures in QCA | 3 | `CRY-636`, `CRY-2093` | Bakircioglu et al., 2025; Nielsen and Ninomiya, 1981; Nielsen and Ninomiya, 1981 |
 | H-088 | Radiation by an accelerated charge (Larmor) | 2 | `CRY-666` | Larmor, 1897 |
 | H-092 | Unimodular systems and zonotope counts of a Coxeter orbit | 3 | `CRY-704`, `CRY-711`, `CRY-713`, `CRY-716` | De Concini and Procesi, 2010 |
-| H-097 | Quark mixing: the 2026 CKM fit | 2 | `CRY-837`, `CRY-839`, `CRY-842`, `CRY-845`, `CRY-846`, `CRY-847`, `CRY-848`, `CRY-849`, `CRY-850`, `CRY-851`, `CRY-NEW-393`, `CRY-NEW-395`, `CRY-NEW-399` | Takahashi et al., 2026 |
-| H-163 | Special relativity: the full 3+1 Lorentz group SO+(3,1) | 1 | `CRY-NEW-571` | Einstein, 1905 |
+| H-097 | Quark mixing: the 2026 CKM fit | 2 | `CRY-837`, `CRY-839`, `CRY-842`, `CRY-845`, `CRY-846`, `CRY-847`, `CRY-848`, `CRY-849`, `CRY-850`, `CRY-851`, `ONE-378`, `ONE-380`, `ONE-384` | Takahashi et al., 2026 |
+| H-163 | Special relativity: the full 3+1 Lorentz group SO+(3,1) | 1 | `ONE-504` | Einstein, 1905 |
 | H-165 | Thomas precession from non-collinear Lorentz boosts | 2 |  | (none) |
-| H-166 | CPT theorem for local Lorentz-invariant dynamics | 1 | `CRY-NEW-512`, `CRY-NEW-513`, `CRY-NEW-514`, `CRY-NEW-545` | (none) |
+| H-166 | CPT theorem for local Lorentz-invariant dynamics | 1 | `ONE-446`, `ONE-447`, `ONE-448`, `ONE-478` | (none) |
 | H-167 | Spin-statistics theorem from microcausality and SO+(3,1) | 1 |  | Pauli, 1940 |
 | H-168 | Yang-Mills non-abelian gauge field equations | 1 |  | (none) |
-| H-169 | Electroweak symmetry breaking and the Fermi constant | 1 | `CRY-NEW-538`, `CRY-NEW-539`, `CRY-NEW-547`, `CRY-NEW-583` | Glashow, 1961; Weinberg, 1967 |
-| H-170 | QCD asymptotic freedom and strong coupling at M_Z | 1 | `CRY-NEW-510` | Gross and Wilczek, 1973; Politzer, 1973 |
+| H-169 | Electroweak symmetry breaking and the Fermi constant | 1 | `ONE-471`, `ONE-472`, `ONE-480`, `ONE-515` | Glashow, 1961; Weinberg, 1967 |
+| H-170 | QCD asymptotic freedom and strong coupling at M_Z | 1 | `ONE-444` | Gross and Wilczek, 1973; Politzer, 1973 |
 | H-171 | GIM mechanism and absence of tree-level FCNC | 2 |  | (none) |
 | H-172 | Kobayashi-Maskawa CP violation and the Jarlskog invariant | 1 |  | Kobayashi and Maskawa, 1973 |
-| H-173 | Full nonlinear Einstein field equations | 1 | `CRY-NEW-426` | Einstein, 1916 |
+| H-173 | Full nonlinear Einstein field equations | 1 | `ONE-411` | Einstein, 1916 |
 | H-176 | Kerr rotating black hole metric and spin-dependent ISCO | 1 |  | Kerr, 1963 |
 | H-177 | GWTC-1 compact binary merger remnant masses and spins | 2 |  | Abbott et al., 2019 |
-| H-178 | Laws of thermodynamics and Clausius entropy production | 1 | `CRY-NEW-515` | Clausius, 1865 |
+| H-178 | Laws of thermodynamics and Clausius entropy production | 1 | `ONE-449` | Clausius, 1865 |
 | H-179 | Planck blackbody spectral radiance law | 1 |  | Planck, 1901 |
 | H-180 | Stefan-Boltzmann radiation law and Wien displacement limit | 2 |  | (none) |
 | H-181 | Bose-Einstein and Fermi-Dirac quantum statistical distributions | 1 |  | Fermi, 1926 |
 | H-182 | Callen-Welton fluctuation-dissipation theorem | 2 |  | (none) |
 | H-183 | Friedmann cosmic expansion equations | 1 |  | Friedman, 1922 |
-| H-184 | Hubble-Lemaitre expansion law and H0 (low-redshift limit) | 1 | `CRY-NEW-552`, `CRY-NEW-553` | Hubble, 1929; Aghanim et al., 2020 |
+| H-184 | Hubble-Lemaitre expansion law and H0 (low-redshift limit) | 1 | `ONE-485`, `ONE-486` | Hubble, 1929; Aghanim et al., 2020 |
 | H-185 | Dark energy and late-time cosmic acceleration (Omega_Lambda) | 1 |  | Riess et al., 1998; Perlmutter et al., 1999; Aghanim et al., 2020 |
-| H-186 | Cosmic baryon asymmetry (Omega_b h^2) | 1 | `CRY-NEW-515`, `CRY-NEW-575` | Aghanim et al., 2020 |
-| H-187 | Big Bang Nucleosynthesis constraints (N_nu, Omega_b h^2) | 1 | `CRY-NEW-569` | Aghanim et al., 2020 |
+| H-186 | Cosmic baryon asymmetry (Omega_b h^2) | 1 | `ONE-449`, `ONE-507` | Aghanim et al., 2020 |
+| H-187 | Big Bang Nucleosynthesis constraints (N_nu, Omega_b h^2) | 1 | `ONE-502` | Aghanim et al., 2020 |
 | H-188 | Non-relativistic Schrodinger equation as slow Dirac-walk limit | 1 |  | Schrödinger, 1926 |
 | H-189 | Canonical commutation [x, p] = i hbar and Robertson-Heisenberg uncertainty | 1 |  | Heisenberg, 1927 |
 | H-190 | Ehrenfest expectation-value limit | 2 |  | Ehrenfest, 1927 |
 | H-191 | Aharonov-Bohm topological vector-potential phase | 1 |  | Aharonov and Bohm, 1959 |
-| H-192 | Feynman path integral sum-over-histories limit | 1 | `CRY-NEW-577` | Feynman, 1948 |
+| H-192 | Feynman path integral sum-over-histories limit | 1 | `ONE-509` | Feynman, 1948 |
 | H-193 | Dynamical 3+1 Maxwell equations | 1 |  | Maxwell, 1865 |
 | H-194 | Coulomb inverse-square law (static limit of Maxwell) | 1 |  | Maxwell, 1865 |
 | H-195 | Relativistic Lorentz force on a charged walker | 1 |  | Maxwell, 1865 |
-| H-196 | Compton scattering and Klein-Nishina cross section | 1 | `CRY-NEW-573` | Compton, 1923; Klein, 1929 |
+| H-196 | Compton scattering and Klein-Nishina cross section | 1 | `ONE-505` | Compton, 1923; Klein, 1929 |
 | H-197 | Thomson scattering (low-energy limit of Klein-Nishina) | 2 |  | Klein, 1929 |
 | H-198 | Casimir vacuum pressure between conducting plates | 2 |  | (none) |
 | H-199 | Hydrogen 21 cm ground-state hyperfine splitting | 1 |  | (none) |
@@ -405,11 +405,11 @@ A published or measured result about objects the framework also has (a measured 
 | H-035 | Spectral dimension flow (CDT, asymptotic safety) | 2 | `CRY-634` | Ambjørn et al., 2005 |
 | H-036 | Photon from two Weyl walkers: speed formula and tilt | 2 | `CRY-820`, `CRY-603`, `CRY-636`, `CRY-805`, `CRY-671`, `CRY-622` | Bisio et al., 2015; Bisio et al., 2016 |
 | H-099 | The strut between two static masses | 2 | `CRY-793`, `CRY-818`, `CRY-822`, `CRY-833` | Letelier and Oliveira, 1998; Antoci et al., 2001 |
-| H-110 | The neutron drip line | 3 | `CRY-NEW-382` | Ahn et al., 2019 |
+| H-110 | The neutron drip line | 3 | `ONE-367` | Ahn et al., 2019 |
 | H-120 | Mirror transitions | 3 | `CRY-1943`, `CRY-1944` | IAEA Nuclear Data Section, 2026 |
-| H-156 | NICER's radii of PSR J0030+0451 and PSR J0740+6620 | 2 | `CRY-NEW-506`, `CRY-NEW-507` | Miller et al., 2019; Riley et al., 2019; Riley et al., 2021; Miller et al., 2021 |
-| H-157 | GW170817's tidal deformability at 1.4 solar masses | 2 | `CRY-NEW-507` | Abbott et al., 2018; Hinderer, 2008 |
-| H-159 | SGR 1806-20's lowest crust torsional oscillation | 2 | `CRY-NEW-507` | Israel et al., 2005; Watts and Strohmayer, 2006 |
+| H-156 | NICER's radii of PSR J0030+0451 and PSR J0740+6620 | 2 | `ONE-440`, `ONE-441` | Miller et al., 2019; Riley et al., 2019; Riley et al., 2021; Miller et al., 2021 |
+| H-157 | GW170817's tidal deformability at 1.4 solar masses | 2 | `ONE-441` | Abbott et al., 2018; Hinderer, 2008 |
+| H-159 | SGR 1806-20's lowest crust torsional oscillation | 2 | `ONE-441` | Israel et al., 2005; Watts and Strohmayer, 2006 |
 
 ### Evaded (3)
 
@@ -427,5 +427,5 @@ A published or measured result about objects the framework also has (a measured 
 
 | id | Name | Tier | Records | Papers |
 |---|---|---|---|---|
-| H-123 | No single photon between two 0+ states | 3 | `CRY-1951`, `CRY-NEW-382` | IAEA Nuclear Data Section, 2026 |
+| H-123 | No single photon between two 0+ states | 3 | `CRY-1951`, `ONE-367` | IAEA Nuclear Data Section, 2026 |
 

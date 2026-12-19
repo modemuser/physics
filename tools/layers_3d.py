@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The layered screen in three dimensions and time: one standalone sandbox page (sandbox/layered-screen.html).
 
-Every number on the page is the package's (physics.modem.screen.layers; record CRY-NEW-525, run 2729): the patch is
+Every number on the page is the package's (physics.modem.screen.layers; record ONE-458, run 2729): the patch is
 layers.shown(RADIUS, toward=(0, 1)), the depth layers.depth_n, the screen and hidden coordinates layers.screen_xy and
 layers.hidden_xy(layers.hidden_n), the windows layers.window, the edges and tiles layers.edges and layers.rhombi,
 the tick layers.tick_on_n and the inflation layers.inflate. The page only draws them (tools/test_layers_3d.py).
@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "python"))
 from physics.modem.screen import layers as L  # noqa: E402
 
 RADIUS = 16.0                 # the patch on the screen, in E8 units
-RECORD = "CRY-NEW-525"
+RECORD = "ONE-458"
 OUT = os.path.join(ROOT, "sandbox", "layered-screen.html")
 FIVE = L.FIVE
 

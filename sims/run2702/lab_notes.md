@@ -1,7 +1,7 @@
 # Run 2702: does the package make an overlap a weight? The other link sets at E16 against Planck's dark-to-ordinary ratio
 
 The target (already a test, red): `tests/spacetime/test_higher.py::test_target_the_dark_to_ordinary_ratio_is_plancks`,
-Planck 2018 VI Table 2 (spacetime.measured), Omega_c h^2 / Omega_b h^2. The lead (CRY-2095, ported as CRY-NEW-439):
+Planck 2018 VI Table 2 (spacetime.measured), Omega_c h^2 / Omega_b h^2. The lead (CRY-2095, ported as ONE-424):
 the product of the principal cosines between our four-link set A and the other 69 sets of E16 sums to 16/3.
 The question: does a law the package already has read another set's content in ours with that weight?
 
@@ -9,7 +9,7 @@ The question: does a law the package already has read another set's content in o
 
 registry.py find "dark matter", "link set overlap", "other link sets", "E16 weight", "principal cosines"; seen.py
 "dark matter weight", "stages E16 others"; grep of registry/results for CRY-2095, CRY-1518, CRY-899, CRY-1609, CRY-930,
-CRY-905, CRY-900, CRY-918, CRY-NEW-439; the book's other-link-sets.tex (read only).
+CRY-905, CRY-900, CRY-918, ONE-424; the book's other-link-sets.tex (read only).
 
 - CRY-1518 (computed): a body at rest in another set, projected onto ours: time-like, mass sqrt10/3, sqrt(23/18),
   sqrt(3/2), 4/3 of m for k = 3, 2, 1, 0 shared links; energy (16 - k)/12 m. Two splitting rules x five weights give

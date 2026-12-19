@@ -197,7 +197,7 @@ def test_net_atom_ground_pins_the_put_ins() -> None:
 
 
 def test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_its_coupling() -> None:
-    """Target (run 2796, CRY-NEW-580): the net atom's electric potential g_em Q_e Q_p K(r) is the kernel potential
+    """Target (run 2796, ONE-512): the net atom's electric potential g_em Q_e Q_p K(r) is the kernel potential
     -g K(r), g = pi/(tan m a_B), at the Bohr length a_B = pi/(tan m g_em), and the ledger's a_B IS that length:
     a_B x tan(mass_angle) x electric_coupling = pi, the half turn (4 x 1 x pi/4 at the defaults).
     Exact: the charges' product Q_e Q_p = -1 in the package's fractions; the length in exact numbers (sympy, the
@@ -237,7 +237,7 @@ def test_the_electric_potential_is_the_kernel_potential_at_the_bohr_length_of_it
         assert sp.simplify(on_the_net.electric_bohr_length_exact() - 2 * sp.Rational(float(config.get("a_B")))) == 0
 
 
-@expected_failure("run 2260 (CRY-NEW-19): the net atom with the electric potential (box of 32 links) gives B_2/B_1 = 0.10, "
+@expected_failure("run 2260 (ONE-019): the net atom with the electric potential (box of 32 links) gives B_2/B_1 = 0.10, "
                   "B_3/B_1 = -0.29 and B_1(He+)/B_1(H) = 8.7; in the box of 64, 0.177, 0.040 and 8.72: the lattice core")
 def test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential():
     """Target: NIST's (and Bohr's) hydrogen ratios B_2/B_1 = 1/4, B_3/B_1 = 1/9 and helium's B_1(He+)/B_1(H) = 4, reached
@@ -252,7 +252,7 @@ def test_target_bohrs_ratios_from_the_net_atom_with_the_electric_potential():
 
 def test_lithiums_cloud_has_two_shells_and_without_the_swap_sign_one() -> None:
     """Target: lithium's ground state 1s^2 2s has two shells, the radial density D(r) = 4 pi r^2 rho peaked once inside
-    one Bohr radius and once outside two. Run 2270 (CRY-NEW-53): the atom's shape from the signed walkers, forward
+    one Bohr radius and once outside two. Run 2270 (ONE-053): the atom's shape from the signed walkers, forward
     walked for |psi|^2 (Atom.cloud, observer.atoms.walkers.cloud), here on a small box and a short run: the third electron sits
     several times further out than the second, D(r) has two peaks; the same three walkers without the swap sign
     (bosons) have one shell."""

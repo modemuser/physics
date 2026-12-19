@@ -11,11 +11,11 @@ Explore mode, one round. Question: is the `1/r` kernel the atom uses (`atom.kern
 On file:
 - `CRY-1204` (run 1888): `K(r) -> 1/(pi r)` on the BCC net; rank-1 vs rank-2 link sources.
 - `CRY-1569` and `CRY-2071` (run 2230): hydrogen on the BCC net with `H = [omega(k) - m] - g K(r)` (`m = pi/4`, `g = pi/a_B` put in) reproduces `1, 1/4, 1/9`, Lyman `3/4`, Balmer `5/9`, and dipole `0.743 a_B` in the continuum limit.
-- `CRY-NEW-26` (run 2263, `physics.fk.walk_green_sum`): `G(x) ~ 1/r` from the symmetric 8-link random walk `P` with `(pi/2)` scaling and BitStream charges `pipeline.pipeline_charge`, matching `atom.kernel_table` (`law_coulomb_1_over_r` marked `found` for the shape, strength put in).
+- `ONE-026` (run 2263, `physics.fk.walk_green_sum`): `G(x) ~ 1/r` from the symmetric 8-link random walk `P` with `(pi/2)` scaling and BitStream charges `pipeline.pipeline_charge`, matching `atom.kernel_table` (`law_coulomb_1_over_r` marked `found` for the shape, strength put in).
 - `run 2275` (`physics.light`): exact charge operator `Q(a) = (1/6) sum_i <chi_i, a> + (1/2) <u2, a>` on all 240 roots in the tick's-frame labels.
 - `CRY-1873` (run 2156): the 20 nucleon roots on the five places `h_i`, split by even/odd tick bit sums `EO` into 10 proton-like and 10 neutron-like roots.
 
-New relative to `CRY-NEW-26`, `CRY-2071`, and `run 2275`:
+New relative to `ONE-026`, `CRY-2071`, and `run 2275`:
 1. Exact factor-by-factor identification of `K(q) = 1/(2 lambda(q))` with BOTH the free diffusive 8-link random walk `sum_n P^n` (factor `2`) AND the free massless unitary walk `V_L(2q)` (exact identity `|(1 - e^{i omega(q)})^-1|^2 = 1/(2 lambda(q)) = K(q)` on the `+-omega` branch, factor `1`), plus tracing the `1/(pi r)` asymptotic to the `4` BCC Brillouin-zone poles (`4 / (4 pi) = 1/pi`).
 2. Running hydrogen directly with the derived free-walk kernel and exact charges from `physics.light.light_charge` on the electron root and CRY-1873's proton-like root (with coupling `alpha` still put in).
 

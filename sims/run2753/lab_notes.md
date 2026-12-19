@@ -2,20 +2,20 @@
 
 Test-driven physics: the targets are the chapter, src/python/physics/tests/modem/test_reading_point.py (each with its
 source), written first and seen red; then the physics in the package (physics/modem/reading_point.py, new). Record
-CRY-NEW-549. The test test_sides.test_the_reading_point_is_priced_or_derived was the coordinator's red target.
+ONE-482. The test test_sides.test_the_reading_point_is_priced_or_derived was the coordinator's red target.
 
 ## Searched first
 
 The coordinator's search (both registries; `hinge reading point`, `weak angle 3/8 full symmetry fine structure 128`):
-CRY-NEW-158 (run 2373: alpha_em = alpha omega/30 = (1 - u^2)/120; the measured 127.951 and 137.036 sit at
-u = -0.2493 and -0.3526; open: "what moves u with the energy scale"), CRY-NEW-157 (the point (5/8, 3/8) named, omega =
+ONE-158 (run 2373: alpha_em = alpha omega/30 = (1 - u^2)/120; the measured 127.951 and 137.036 sit at
+u = -0.2493 and -0.3526; open: "what moves u with the energy scale"), ONE-157 (the point (5/8, 3/8) named, omega =
 3/8 = sin^2 theta_W at full symmetry), CRY-010 (Lean, old map: the hypercharge direction forced by blindness to the
 colour and weak nodes, squared length 5/6, sin^2 = 3/8), CRY-1553 (the hinge map among six ingredients not in E8),
 CRY-1605 (Lean: |eps_5 - theta|^2 at E11 is 3/8, beside the weak angle), CRY-837 (the census: 3/8 at the top is
 structure), CRY-1554 (alpha omega = 15/64). Mine, this repository's registry: `registry.py find matching point
-couplings read modem` (nothing closer than CRY-NEW-525, 538, 536, none on the point), `registry.py find running slide u
-energy scale screening`: CRY-NEW-163 (1/alpha(0) from 128 with leptons and quarks at m_N/3), CRY-NEW-160 (the modem's
-screening; 1/128 seen at 179 GeV on-shell), CRY-NEW-158; `seen.py reading point price unified weak angle`: nothing.
+couplings read modem` (nothing closer than ONE-458, 538, 536, none on the point), `registry.py find running slide u
+energy scale screening`: ONE-163 (1/alpha(0) from 128 with leptons and quarks at m_N/3), ONE-160 (the modem's
+screening; 1/128 seen at 179 GeV on-shell), ONE-158; `seen.py reading point price unified weak angle`: nothing.
 Read whole: sims/run2373/lab_notes.md; modem/tick_laws.py, modem/projection.py, modem/unification.py,
 modem/screening.py, light/__init__.py (mixing_angle: (1/2)/(1/2 + 5/6) on E8's form), dictionary.weinberg_angle (the
 trace form), tests/atoms/test_alpha_from_the_hinge.py (137.06), tests/machine/test_condensate.py (run 2742: sin^2 at
@@ -27,7 +27,7 @@ scoreboard, rotation_sheet, machine_sheet, cheatsheet, mass_law_guesses), litera
 
 New relative to them: (1) the point computed from the angle, in one function, every copy replaced; (2) what is put in
 said as one config entry with its price; (3) the cascade: the point moved, every coupling target set against it;
-(4) the running read as a slide of u, set against QED's screening (CRY-NEW-158's open); (5) the alpha_W leg.
+(4) the running read as a slide of u, set against QED's screening (ONE-158's open); (5) the alpha_W leg.
 
 ## What is tested, and predictions (written before any code)
 
@@ -104,7 +104,7 @@ u = -1/4, (alpha, omega) = (5/8, 3/8). The tick laws there (modem.tick_laws):
     at 0.461 GeV (predicted 0.46). Along the way: u = -0.2500 (M_Z), -0.2890 (10 GeV), -0.3167 (1.77), -0.3239 (1),
     -0.3379 (0.31), -0.3423 (0.105), -0.3461 (0.0157), -0.3528 (m_e). A steady slide (phi = atanh u straight in
     ln mu through m_e and M_Z) is off QED's running by -3.67 in 1/alpha at 0.31 GeV (predicted > 0.5): RED. So the
-    running is a slide of u only as QED's screening re-read; no law of its own is found. CRY-NEW-158's open is
+    running is a slide of u only as QED's screening re-read; no law of its own is found. ONE-158's open is
     answered that far: what moves u with the scale is the charged pairs' screening, nothing else in the modem.
 (4) alpha_W. 1/alpha_2(M_Z) = 127.951 x 0.23122 = 29.585 +- 0.006 against 30: +1.40 per cent, RED. The two M_Z
     readings ask u = -0.2493 (alpha_em) and -0.2741 (sin^2); with alpha_em = alpha_W sin^2 theta_W at one u, their
@@ -136,7 +136,7 @@ u = -1/4, (alpha, omega) = (5/8, 3/8). The tick laws there (modem.tick_laws):
 ## Landed by run 2758 (16 Dec)
 
 Applied on main after run 2758 (584ca69e). Conflicts, both mechanical: run_all.py (screen_algebra and reading_point,
-both kept) and crystal.jsonl (both sides' records kept; the line where run 2756 joined CRY-NEW-546 and CRY-NEW-551 split
+both kept) and crystal.jsonl (both sides' records kept; the line where run 2756 joined ONE-479 and ONE-484 split
 in two). Paper lines: reading_share in appendix A (a switch), the reading point's four expected failures in appendix B
 under the couplings, test_sides' reached row out, reading_point in the couplings' group; the ledger 128 = 59 put in,
 23 switches; 394 not reached, 388 single. test_marks' UNREACHED keys follow the ledger ("23 switches"), and the site's

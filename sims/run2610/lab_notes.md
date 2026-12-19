@@ -11,7 +11,7 @@ Tests: `src/python/physics/tests/particles/test_colour_table.py`. Names checked 
 
 ## Searched first
 
-- `registry.py find colour Koide`: 0. `find quark Koide`: CRY-NEW-396 (run 2582: guesses for the quark angles, no uniform
+- `registry.py find colour Koide`: 0. `find quark Koide`: ONE-381 (run 2582: guesses for the quark angles, no uniform
   form hits up and down at once; the quark matches sit where chance covers most of the window). `find colour family
   table`: 0. `find nine places`: 0. Also `find Koide colour`, `quark masses colour`, `colour cycle family cycle`,
   `circulant colour`: 0.
@@ -22,7 +22,7 @@ Tests: `src/python/physics/tests/particles/test_colour_table.py`. Names checked 
 - `seen.py Koide colour quark`, `seen.py family colour circulant nine`: nothing. `seen.py Koide quark`: runs 1745, 2570,
   2582. `seen.py colour cycle`: CRY-1734, CRY-1737, CRY-1844 (Lean: on a quark's three colours the colour cycle C and the
   own-time phase U obey C U C^-1 = omega U; no common eigenvector).
-- Read: run 2609 (`particles/koide_table.py`, CRY-NEW-427), run 2608 (`modem/rolling_triangle.py`, CRY-NEW-425), run 2576
+- Read: run 2609 (`particles/koide_table.py`, ONE-412), run 2608 (`modem/rolling_triangle.py`, ONE-410), run 2576
   (`particles/hand_pairing.py`: the colour sum of the joined pairs, |u| = 15/61 up and 3/73 down; one gluon fused; the
   hop variant delta = alpha omega/3), run 2579 (`particles/quark_colour.py`: SU(3) factors on the angle, chance-level
   hits), runs 2600 and 2602 (the fused hour as four turns of three; colour on the carrier of three, family on five).

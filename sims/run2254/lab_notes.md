@@ -4,7 +4,7 @@
 
 - `CRY-1477` (`TheFrameAsOneStep`) and `CRY-1472` (`TheLatchTurnsInFour`) prove that the latch's two commuting reflections $s_1 = S[1]$ (`sMat 0`) and $s_2 = S[2]$ (`sMat 1`) generate $\{I, s_1, s_2, s_1 s_2\} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$ and make $s_1 W^{30} s_0 W^{30} s_1 W^{30} s_0 W^{30} = 1$ across four days.
 - `CRY-060` and `CRY-869` identify a four's $24$ roots ($D_4$) with the $24$ Hurwitz unit quaternions $2T = Q_8 \cup \frac{\pm 1 \pm i \pm j \pm k}{2}$.
-- `CRY-1836`, `CRY-NEW-4`, `CRY-NEW-5`, `CRY-NEW-10`, and `CRY-NEW-11` establish $\Sigma = I + W + W^{-1}$, the index-$4$ round map $A = [[-1,1,1,0],[1,-1,1,0],[1,1,-1,0],[0,0,0,1]]$, and the unique `C_ref44` bound state on `D4_ball_25`.
+- `CRY-1836`, `ONE-004`, `ONE-005`, `ONE-010`, and `ONE-011` establish $\Sigma = I + W + W^{-1}$, the index-$4$ round map $A = [[-1,1,1,0],[1,-1,1,0],[1,1,-1,0],[0,0,0,1]]$, and the unique `C_ref44` bound state on `D4_ball_25`.
 
 What is new: identifying $A$ with the tick's own two-tick symmetric sum $\Lambda = W^2 + W^{-2} - I$, comparing $\Pi_5 \circ \Lambda$ against the four-frame map $v_{C_4}$, testing whether `CRY-1477`'s latch flips permute the four cosets of $E_8 / \Lambda E_8$ and cover $M$ once under $\Pi_5 \circ \Lambda$, and completely characterizing the unique `C_ref44` Hurwitz 24-cell bound state.
 

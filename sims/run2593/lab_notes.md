@@ -20,7 +20,7 @@ asserts, no pytest. Nothing was installed.
   matvec 48 real-to-real transforms (8 mirror-parity groups x 3 axes x forward and back): 12 of 16 s in DCT/DST.
 - `_get_mirror_context`, once a process, 3.6 s: `_solve_intertwiner` ran `np.linalg.svd(mat)` with full matrices on a
   2048 x 256 stack, building a 2048 x 2048 U that is thrown away (1.2 s a mirror, three mirrors). The same SVD made
-  `test_CRY_NEW_33_quarter_turn_sign_and_eigenvalues` 3.3 s.
+  `test_ONE_033_quarter_turn_sign_and_eigenvalues` 3.3 s.
 
 ## The structure
 
@@ -63,8 +63,8 @@ asserts, no pytest. Nothing was installed.
 | test | before | after |
 |---|---|---|
 | coulomb_from_the_net: with two chiralities the 1s is Brown and Ravenhall's | 92.4 s | 5.3 s |
-| spin: CRY-NEW-32 small-m fine structure and way S | 7.9 s | 5.1 s |
-| spin: CRY-NEW-33 quarter-turn sign | 3.3 s | 0.4 s |
+| spin: ONE-032 small-m fine structure and way S | 7.9 s | 5.1 s |
+| spin: ONE-033 quarter-turn sign | 3.3 s | 0.4 s |
 | spin: the 1s alone is the full solve's 1s (new) | | 1.5 s |
 | one solve, (0.3, 0.2, L 230, n_max 19) | 16.6 s | 0.9 s |
 
@@ -93,8 +93,8 @@ Ravenhall's 0.031722 (d0/BR - 1 = -0.5 per cent), C = K/alpha^2 = 1.657: the doc
 ## Limits
 
 - What is left in the slow test is the four balls' band set-up (`_ball`, 16 x 16 eigh at every octant point, about
-  1 s each) and about 13 matvecs a solve. The 2p solve (`solve_walk_fine_structure`'s odd sector, CRY-NEW-32) is
+  1 s each) and about 13 matvecs a solve. The 2p solve (`solve_walk_fine_structure`'s odd sector, ONE-032) is
   unchanged: the same resolvent preconditioner with block size 3 would serve it, but the <J^2> labelling and the
   near-degenerate 2p_1/2, 2p_3/2 were not tried here.
-- C4y (the one quarter turn that commutes with the walk, CRY-NEW-33) maps (+,+,+) to itself and would halve the
+- C4y (the one quarter turn that commutes with the walk, ONE-033) maps (+,+,+) to itself and would halve the
   sector again; it was not used: it halves the vector, not the transform grid, and the matvec cost is the grid.

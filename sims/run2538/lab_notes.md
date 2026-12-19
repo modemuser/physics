@@ -3,7 +3,7 @@
 ## Searched first
 - `registry.py find`: "alpha 128 Z mass", "MSbar scheme", "running alpha screening", "1/128 hinge", "W boson antiscreen",
   "Mercator distance screening", "alpha hat Z": no record. `seen.py` "MS-bar", "127.9": only the hinge's sin^2 (CRY-1554).
-- The chain so far (modem.screening, runs 2374 to 2377, 2459; CRY-NEW-159..163, CRY-NEW-340): the holon gives
+- The chain so far (modem.screening, runs 2374 to 2377, 2459; ONE-159..163, ONE-325): the holon gives
   1/alpha = 128 exactly at the hinge (modem.projection.fine_structure(-1/4)). Screened down to zero energy by the charged
   pairs (e, mu, tau; the quarks at one place m_N/3 with weight 11/3; the top), each pair taken with the on-shell
   one-loop form (ln(s/m^2) - 5/3 for light pairs), 128 read at M_Z gives 1/alpha(0) = 136.064; 137.036 needs the read
@@ -21,7 +21,7 @@ The -5/3 of the old chain is the process constant: 1/alpha_MSbar(M_Z) - 1/alpha_
 (7/4) ln(M_Z^2/M_W^2)), the standard conversion, which this formula reproduces (100/27 = (5/9)(20/3)).
 
 ## Predictions (before the run)
-1. Read at mu = M_Z: 1/alpha(0) = 137.06 +- 0.03 (one-loop budget of CRY-NEW-163), against 137.036.
+1. Read at mu = M_Z: 1/alpha(0) = 137.06 +- 0.03 (one-loop budget of ONE-163), against 137.036.
 2. The slope with the scale: d(1/alpha(0))/d ln mu = (2/3 pi)(20/3 - 21/4) = 17/(18 pi) = 0.30 between M_W and m_t,
    against 40/(9 pi) = 1.41 for the on-shell chain without the W: a factor 2 in the scale moves the result by 0.2,
    not by 1.
@@ -58,7 +58,7 @@ hinge sits at the Z and the scale barely matters: a factor 2 moves 1/alpha(0) by
 ## Limits
 - One loop throughout: the leptons' higher loops (about 0.011), the hadrons at one place m_N/3 (about 0.015), the QCD
   correction to the quarks' conversion (about 0.02) are each of the size of the 0.022 left.
-- The quark place m_N/3 was set by the hadrons' on-shell screening (CRY-NEW-162).
+- The quark place m_N/3 was set by the hadrons' on-shell screening (ONE-162).
 
 ## Slips
 - A stray `cat >>` with no input hung one shell command; stopped, no file changed.

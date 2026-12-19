@@ -1,7 +1,7 @@
 # Run 2424: the spin-split share on the observer's side
 
 **Searched first.** config 'nucleon_spin_split' (s = 1/4, put in, 'chosen from the table's need, not derived'),
-CRY-NEW-151 (run 2367), CRY-NEW-186 (s = 0.24 loses the crystal's alternation), CRY-NEW-217 (run 2423),
+ONE-151 (run 2367), ONE-186 (s = 0.24 loses the crystal's alternation), ONE-217 (run 2423),
 nuclei.force.day_product.frame_day_product (the four renderings).
 
 **What s is.** pull per pair = (1 - s) mean + s ground(A): how much of the spin-isospin split a pair feels around

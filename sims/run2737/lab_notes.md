@@ -2,17 +2,17 @@
 
 Test-driven physics: the targets come first as tests (src/python/physics/tests/modem/test_tick_screen.py), seen red,
 then the physics goes into the package (physics.modem.tick_screen; the screen is the modem's). No scripts here; the
-tests are the run. Record CRY-NEW-533.
+tests are the run. Record ONE-466.
 
 ## Searched first
 
 The coordinator's brief: `registry.py find` and `seen.py` with `Coxeter plane Petrie projection` and `cyclotomic model
-set thirty fold`, this repository and the private tree. Found: CRY-NEW-526 (run 2730, Boyle, Dickens and Flicker's
+set thirty fold`, this repository and the private tree. Found: ONE-459 (run 2730, Boyle, Dickens and Flicker's
 conformal quasicrystals on the Coxeter groups), CRY-1434 (quaternion turns of E8 give four planes), CRY-1759 (the turn
 of E_k returning at E_(k+h)), CRY-563 and H-091 (c's eight rings in its Coxeter plane at the Perron-Frobenius radii,
 physics.e8.lattice.coxeter_orbit_radii, physics.machine.two_ticks.coxeter_radii), the island records CRY-681..688
-(Z[zeta_n] modules on the pocket ladder), HL-75. Read also: run 2729 (CRY-NEW-525, the layered screen: the tick's
-five-fold plane, A4*'s five classes, Penrose), run 2734 (CRY-NEW-530, {3,5,3} in E10; its lead: a flat pattern with
+(Z[zeta_n] modules on the pocket ladder), HL-75. Read also: run 2729 (ONE-458, the layered screen: the tick's
+five-fold plane, A4*'s five classes, Penrose), run 2734 (ONE-463, {3,5,3} in E10; its lead: a flat pattern with
 both five- and three-fold centres needs a Z[zeta_15]-module of rank 8), run 2597/2599 (two_ticks: w and c').
 None builds the cut-and-project set of E8 on a Coxeter plane, its window, its inflation, its layer classes, or relates it
 to the layered screen. New here: all of that.

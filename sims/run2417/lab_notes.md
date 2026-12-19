@@ -2,7 +2,7 @@
 
 **Searched first.** QUA-096 (a mark needs a meeting; a reading is where two meet), QUA-089 (for a pair the far places
 only turn; the one reading is where the two meet), P4 (counts are not below nothing and the wall only adds, said from
-one side), BOT-093 (P1: the total grows in time), CRY-NEW-213 (run 2416, the universe on E12's tick, the machine runs
+one side), BOT-093 (P1: the total grows in time), ONE-213 (run 2416, the universe on E12's tick, the machine runs
 both ways through its meetings), CRY-1829 (a root's bits by period).
 
 **Question.** What does an observer write to the modem? From the premises: a reading is a meeting, so to read is to

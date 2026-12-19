@@ -6,17 +6,17 @@ Exploring (a guess is a guide and is said to be one). Code: `physics.particles.c
 ## Searched first
 
 `registry.py find proton quarks sides` (0 records), `find hadron mass` (CRY-354, open: alpha_G waits for the hadron
-mass), `find gluon sides` (0), `find nucleon mass` (CRY-NEW-291, CRY-NEW-294, CRY-NEW-298, CRY-2019), `find sides
-additive` (0), `find pair_mediant` (CRY-NEW-406), `seen.py proton sides` (CRY-NEW-254, -257, -295, -342, -343).
+mass), `find gluon sides` (0), `find nucleon mass` (ONE-287, ONE-290, ONE-294, CRY-2019), `find sides
+additive` (0), `find pair_mediant` (ONE-391), `seen.py proton sides` (ONE-254, -257, -295, -342, -343).
 What stands and is not repeated:
 
-- CRY-NEW-384 (run 2570): every root of a kind has one pair of sides (E_e, E_o) up to exchange; u, alpha omega =
+- ONE-369 (run 2570): every root of a kind has one pair of sides (E_e, E_o) up to exchange; u, alpha omega =
   (1 - u^2)/4, m = 2 sqrt(E_e E_o) by kind; the leptons' Koide angle 2/9 is the X roots' (u = 1/3).
-- CRY-NEW-294, -295, -257: the nuclei line takes a nucleon as ONE root at sides (6, 9) (proton) or (9, 6)
+- ONE-290, -295, -257: the nuclei line takes a nucleon as ONE root at sides (6, 9) (proton) or (9, 6)
   (neutron), sums the sides of A nucleons componentwise (B = 15 A, u = (N - Z)/(5A)), and owes m_n - m_p and
   m_p/m_e (the bare holon gives m_n = m_p).
-- CRY-NEW-406: mediant shares for a pair (sides summed), a choice of the layers sheet.
-- CRY-NEW-291: hadrons.baryon builds colourless three-quark baryons with charges 1 and 0 (no masses).
+- ONE-391: mediant shares for a pair (sides summed), a choice of the layers sheet.
+- ONE-287: hadrons.baryon builds colourless three-quark baryons with charges 1 and 0 (no masses).
 
 New here: (1) whether the sides add on root sums (alpha + beta = gamma, all three roots), i.e. whether summing sides
 is the structure's own rule or a choice; (2) every bracket of two kinds that gives X, W, gluon (and every other
@@ -67,7 +67,7 @@ sums alpha + beta = gamma:
 | energy of the defect >= 0 (fusing releases energy) | 6720, all |
 | defect >= 0 on both sides | 6660; the 60 others are Q = X + e^c and Qbar = X + e, defect (4, -2) or (-2, 4) |
 
-So: summing the parts' sides (the nuclei line's rule, CRY-NEW-295) is NOT the structure's rule for a fused body; it
+So: summing the parts' sides (the nuclei line's rule, ONE-291) is NOT the structure's rule for a fused body; it
 is the invariant mass of free parts (the four-momenta (E, D) added). The structure's own rule for parts fused into one
 vector is the sides of the summed vector, and on every root sum it lies below the parts in energy: a binding, a mass
 defect, never an anti-binding. Two rules are therefore carried below: "parts" (free) and "whole" (fused).
@@ -166,7 +166,7 @@ roots; every match above is a guide.
   quark pairs are gluon-linked (identical flavours in two colours differ by a gluon root: the inner product of the
   pair is 1, so uuu and sss are the heaviest fused baryons, norm 12 against the proton's 8). What they do not see:
   spin (Delta+ = uud is the proton's content and omega the pi0's: every rule on roots gives them one mass; spin is
-  from above E8, CRY-NEW-385), and, in the parts rule, the family (s weighs as d). The strangeness and hyperfine
+  from above E8, ONE-370), and, in the parts rule, the family (s weighs as d). The strangeness and hyperfine
   splittings (Lambda/p 1.19, Delta/p 1.31) are not on E8's sides.
 - The right-handed singlets d (7, 7) heavier than u (6, 6) give n heavier than p and K0 heavier than K+ (both signs
   right, as m_d > m_u), the splittings 20 to 40 times too large.

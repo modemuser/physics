@@ -1,6 +1,6 @@
 # Run 2270: the atom's shape from the walkers, as a 3D cloud
 
-Explore mode (AGENTS.md rule 2). New relative to run 2264 (CRY-NEW-29..31), which read each state's shape as three
+Explore mode (AGENTS.md rule 2). New relative to run 2264 (ONE-029..31), which read each state's shape as three
 mean radii from one final snapshot of the walkers (the mixed density psi_T psi): here every walker's electron positions
 are recorded over the measurement, and forward walking (descendant counts after a fixed time) gives the pure density
 |psi|^2 within the guide's fixed nodes. Code: `physics.cloud` (new), a recorder callback in `physics.manybody`.

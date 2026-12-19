@@ -13,7 +13,7 @@ Package: `physics/thermo/modem_information.py`; tests: `physics/tests/thermo/tes
   `physics/modem/modulation.py`). New here: the steady part's 30, the product 900 and the index 30 of the four parts.
 - `scripts/seen.py`: "fisher information", "index 30 carriers", "shell 6r^2+2", "information carriers bits",
   "areal radius 1-N^2": nothing on these.
-- Package: `thermo/information.py` (Shannon, phase bits), `thermo/entropy.py` (wave and lens entropy, CRY-NEW-262),
+- Package: `thermo/information.py` (Shannon, phase bits), `thermo/entropy.py` (wave and lens entropy, ONE-262),
   `spacetime/gravity.py` (areal radius, net Green function, horizon S = A/4), `modem/lens.py` (`ruler_at_depth`:
   psi^2 = e^{2y} sech^2 y already there), `modem/modulation.py` (projectors P_d, pieces, brightness).
 
@@ -82,6 +82,6 @@ Module `physics.tests.thermo.test_modem_information`: 8 tests, all pass (the fir
   the bounds are exact, but nothing here ties psi^2 to a horizon area of one holon: one holon has none (N >= 1/2).
 - The carrier lattices' index DALETH is exact; that the carriers' cells are the waves' "area" is the row's choice of
   word (squared covolumes; the three-clock plane's cell area sqrt 3 is a true area).
-- Screen: the shell is a cube's surface (Chebyshev), area 24 r^2 at 4 per place; the 1/r of G is from CRY-NEW-263.
+- Screen: the shell is a cube's surface (Chebyshev), area 24 r^2 at 4 per place; the 1/r of G is from ONE-263.
 - The holons' crossing uses alpha_G = 2^-127 (a put-in, config "gravity_halvings", run 2530).
 - Fisher information is per tick for independent draws of omega(y); a root's day is not independent draws.

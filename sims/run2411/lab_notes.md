@@ -2,7 +2,7 @@
 
 **Searched first.** Records: CRY-1821 (open: annihilation of a resting pair without a hidden root), CRY-1824, CRY-1832
 (the plate's 'light' meeting: a and -a turn into two lights, the sum kept, the step undone by a second meeting);
-CRY-NEW-198, 199, 203 (runs 2409, 2410: on the holon net a chronon drifts by its hypercharge, 30 P_1 a a day; the
+ONE-198, 199, 203 (runs 2409, 2410: on the holon net a chronon drifts by its hypercharge, 30 P_1 a a day; the
 18 Q Q Q proton triples move as one, the 72 mixed ones part and no meeting holds them). Nothing on antiprotons, and
 nothing on the proton and the positron sharing a root.
 
@@ -75,7 +75,7 @@ and do not meet again when started apart; e+ and e- do the same; what differs is
 - 0b CONFIRMED: a day of -a forward moves exactly as a day of a backward.
 - 0c, sharper than predicted: a chronon a run backward walks exactly the holons that -W^-1 a_T walks forward when the
   tick's reflections act in the reverse order, on all 240 for a year. Time reversal = charge conjugation x the reversed
-  hand: CPT as an identity of the tick (CRY-NEW-204). That the reversed order is spatial parity is a reading.
+  hand: CPT as an identity of the tick (ONE-204). That the reversed order is spatial parity is a reading.
 **Rung 1 CONFIRMED.** Placed to meet at tick 7, all 240 pairs annihilate at their first meeting (212 at tick 7, 20 at
   tick 2, 8 at tick 1). The positron's root is the proton root (Lbar, +1).
 **Rung 2 CONFIRMED.** No quark of the 90 proton triples is opposite to any of the ten electrons (0 of 900): hydrogen

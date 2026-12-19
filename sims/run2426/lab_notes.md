@@ -1,7 +1,7 @@
 # Run 2426: the split cleaned: sides in the code, one world, the four-frame results on E12's tick
 
-**Searched first.** CRY-NEW-208, 213 (the open points: the four-frame results on E12's tick; the import rule not
-enforced), CRY-NEW-204, 205 (the old world's ladder), tests/spacetime/test_stretch.py (the one import guard there was).
+**Searched first.** ONE-208, 213 (the open points: the four-frame results on E12's tick; the import rule not
+enforced), ONE-204, 205 (the old world's ladder), tests/spacetime/test_stretch.py (the one import guard there was).
 
 **Done.**
 1. observer.py reads no machine: the root readings (read_root, Body, body_of, drift_as_hypercharge, tick_order_in_En,
@@ -20,7 +20,7 @@ enforced), CRY-NEW-204, 205 (the old world's ladder), tests/spacetime/test_stret
    - antiproton one step away: never meets (200 of 200).
    - e+ e- at one place: annihilate at tick 1 in slots 3, 6, 8, 9 (tests/laws/test_edge_cases.py).
    - the four-frame tests compute the window's bits from W, C4, theta directly.
-3. The four-frame results on E12's tick (the open point of CRY-NEW-213): none carries. C4 turns a four by the screen's
+3. The four-frame results on E12's tick (the open point of ONE-213): none carries. C4 turns a four by the screen's
    L in 294 of 3600 (root, four); time does not come from the C4-fixed four alone; no beat. Every one of the fifteen
    fours of a period shows exactly 126 roots at time 0 (test_universe).
 4. Sides in the code (physics/sides.py): math (e8), machine (machine, particles), modem (modem, stack), space-time,

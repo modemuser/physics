@@ -12,7 +12,7 @@ No meeting table. Where two chronons v1, v2 meet, the modem reads their joined d
 R has rank 8 for all 256 orders and an 8 x 8 minor of determinant 1, so g is injective on the lattice and a whole day in
 its image has a whole preimage: sum_i r_i = v1 + v2 is forced by the demodulation, not put in, and with it every charge
 linear in the root (Q, T3, Y, colour). The day reads only the sum, so it does not fix k. The forced energy <v, v>
-(modem.screen.photon.energy, 2 on every root, CRY-NEW-523) kept gives 2k = 4, k = 2: config meeting_by_demodulation
+(modem.screen.photon.energy, 2 on every root, ONE-456) kept gives 2k = 4, k = 2: config meeting_by_demodulation
 'energy kept'; 'any count' gives k = 0..3, 'off' the machine closed (nothing rewritten). The counts of two-root sets
 with sum a + b: 120, 28, 7, 1, 1 for <a, b> = -2, -1, 0, 1, 2 (the pair itself among them).
 

@@ -7,15 +7,15 @@ NIST's H I table come within NIST's errors? If not, which row, which term, or wh
 - `registry.py find lamb` (the earlier records): 218 fuzzy hits, none on the Lamb shift beyond the old map's "2s/2p degenerate
   before the Lamb shift"; `seen.py two loop`: hits on loops of gates and the hypercharge (HL-26), nothing on two-loop
   QED. The registry of physics-cloud holds the two records that matter:
-  - CRY-NEW-341 (run 2467): leading Lamb shift of 1s, Bethe's logarithm computed, 0.42 per cent short.
-  - CRY-NEW-443 (run 2703): every level; recoil (Barker-Glover), alpha (Z alpha)^5 on s levels, the proton's size;
+  - ONE-326 (run 2467): leading Lamb shift of 1s, Bethe's logarithm computed, 0.42 per cent short.
+  - ONE-428 (run 2703): every level; recoil (Barker-Glover), alpha (Z alpha)^5 on s levels, the proton's size;
     median 1.26e-10, largest 6.26e-10, 27 of 66 within; the ground's 0.39 MHz left; the R_inf floor 5.6e-12.
 - The package: `particles/test_anomalous_moment.py` holds Petermann's two-loop moment as a test helper
   (`_petermann`), not as a setting; nothing on Kallen-Sabry, B50, A6x, Salpeter.
 - Source read for every coefficient below (pdftotext of the arXiv copy, not recalled): Mohr, Taylor, Newell, CODATA
   2010, Rev. Mod. Phys. 84, 1527 (2012), section IV.A.1, eqs. (26)-(80), Tables V, VI, VIII, IX, X.
 
-New relative to CRY-NEW-443: the orders beyond (Z alpha)^5 alpha, the reduced-mass factors CODATA puts on the leading
+New relative to ONE-428: the orders beyond (Z alpha)^5 alpha, the reduced-mass factors CODATA puts on the leading
 order (the log's argument (m/mu)(Z alpha)^-2; the moment term on l > 0 by (mu/m)^2, not (mu/m)^3), and the scale.
 
 ## Test list (first, seen red)

@@ -9,11 +9,11 @@ Test-driven physics: targets in `src/python/physics/tests/observer/matter/thermo
 ## Searched first
 
 1. `scripts/registry.py find superconductivity gap ratio Eliashberg`:
-   - `CRY-NEW-544` (run 2749): `observer.matter.thermo.superconductivity` establishes the pair operator $P_x = c_{x,\downarrow} c_{x,\uparrow}$ on the sixteen's two fermion modes, spin singlet, charge $2 Q_e = -2$, hard-core boson algebra, $\Phi_0 = h/2e$, $K_J = 2e/h$, Cooper binding, the universal BCS gap equation ($2\Delta(0)/k_B T_c = 3.5278$, $\Delta C/\gamma T_c = 1.4261$, $\Delta(t)/\sqrt{1-t} \to 3.0633$), London penetration depth $\lambda_L$, and jellium overscreening / Bohm-Staver sound. Open: no ions, no phonon spectrum, no $\lambda$ or $\omega_{\ln}$ of a metal; Al 3.3, Pb 4.38, Nb 3.80, and 12 of 14 rows of Kittel's Table 3 are expected failures.
-   - `CRY-NEW-549` (run 2753): reading point $u = -1/4$.
+   - `ONE-477` (run 2749): `observer.matter.thermo.superconductivity` establishes the pair operator $P_x = c_{x,\downarrow} c_{x,\uparrow}$ on the sixteen's two fermion modes, spin singlet, charge $2 Q_e = -2$, hard-core boson algebra, $\Phi_0 = h/2e$, $K_J = 2e/h$, Cooper binding, the universal BCS gap equation ($2\Delta(0)/k_B T_c = 3.5278$, $\Delta C/\gamma T_c = 1.4261$, $\Delta(t)/\sqrt{1-t} \to 3.0633$), London penetration depth $\lambda_L$, and jellium overscreening / Bohm-Staver sound. Open: no ions, no phonon spectrum, no $\lambda$ or $\omega_{\ln}$ of a metal; Al 3.3, Pb 4.38, Nb 3.80, and 12 of 14 rows of Kittel's Table 3 are expected failures.
+   - `ONE-482` (run 2753): reading point $u = -1/4$.
 2. `scripts/registry.py find ions phonons Debye solid`:
-   - `CRY-NEW-543` (run 2748, `white_dwarf`): electron gas, ionic $n_i k_B T$, bcc Madelung lattice.
-   - `CRY-NEW-528`: fluid in observer space.
+   - `ONE-476` (run 2748, `white_dwarf`): electron gas, ionic $n_i k_B T$, bcc Madelung lattice.
+   - `ONE-461`: fluid in observer space.
 3. `scripts/seen.py superconductivity ions phonons`:
    - `sims/run2749/lab_notes.md`: confirms run 2749 had no ions, no phonon spectrum, no metal $\lambda$, $\omega_{\ln}$, or $T_c$.
    - `sims/run2751/lab_notes.md`: module move to `observer/matter/thermo/`.

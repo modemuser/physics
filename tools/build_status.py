@@ -1714,7 +1714,7 @@ def render_laws_html(laws_data: dict) -> str:
             state_slug = html.escape(e.get("fill_slug") or {3: "whole", 2: "part-proven", 1: "computed", 0: "open"}[fl])
             rec_html = (
                 f"<code>{rid}</code>"
-                if e["id"].startswith("CRY-NEW-")
+                if "-NEW-" in e["id"]
                 else f"<a href='../claims/{rid}.html'><code>{rid}</code></a>"
             )
             parts_str = (
@@ -1822,7 +1822,7 @@ def render_observations_html(obs_data: dict) -> str:
             rec_links = []
             for r in e.get("records") or []:
                 re_id = html.escape(r)
-                if r.startswith("CRY-NEW-"):
+                if "-NEW-" in r:
                     rec_links.append(f"<code>{re_id}</code>")
                 else:
                     rec_links.append(f"<a href='../claims/{re_id}.html'><code>{re_id}</code></a>")
@@ -1922,7 +1922,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
             else html.escape(s["short"])
         )
         def _claim_ref(rid: str, new_map: bool = False) -> str:
-            if rid.startswith("CRY-NEW-"):
+            if "-NEW-" in rid:
                 return f"<code>{html.escape(rid)}</code>"
             if new_map:
                 return f"<a href='../claims/{html.escape(rid)}.html'>{html.escape(rid)}</a>"

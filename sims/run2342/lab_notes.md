@@ -2,7 +2,7 @@
 ## Searched
 registry 'relativistic atom', 'Douglas Kroll', 'Dirac hydrogen fine structure', 'Darwin term', 'scalar relativistic',
 'Dirac Coulomb levels': nothing on point. Before: CRY-088 (Dirac, whole: the walk's mass tick, cos w = cos m cos phi,
-whose long-wave limit is E^2 = m^2 + p^2), CRY-NEW-124 (run 2340: exact exchange, 16 of 22; misses W, Th, U, Cm, which
+whose long-wave limit is E^2 = m^2 + p^2), ONE-124 (run 2340: exact exchange, 16 of 22; misses W, Th, U, Cm, which
 lie where relativity is known to matter, Ce's singlet, V).
 ## What is tested
 The one-electron part of matter.exchange_field is replaced by Dirac's equation in the nucleus's field, with c = 1/alpha

@@ -266,10 +266,7 @@ MODULES: tuple[tuple[str, ModuleType], ...] = (
 
 
 def _id(name: str) -> str:
-    m = re.match(r"test_CRY_NEW_(\d+)", name)
-    if m:
-        return f"CRY-NEW-{m.group(1)}"
-    m = re.match(r"test_(H|CRY)_(\d+)", name)
+    m = re.match(r"test_(H|CRY|ONE)_(\d+)", name)
     if m:
         return f"{m.group(1)}-{m.group(2)}"
     m = re.search(r"_(CRY|BOT|COS)_(\d+)", name)

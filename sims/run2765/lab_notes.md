@@ -3,7 +3,7 @@
 ## Searched first
 
 Two registry searches with different word sets before computing:
-- `scripts/registry.py find strong coupling alpha_s` (39 records): `CRY-NEW-510` (run 2717, R-ratio series in `r_series.py`, package `alpha_s(M_Z) = 1/10` misses PDG `0.1180(9)` by `-20 sigma` and causes the `R` miss above bottom and the larger part below charm), `CRY-NEW-182` (put-in `strong_per_day = 3`, `1/alpha_s = day/3 = 10`), `CRY-NEW-180` (open question: at 1-loop, `1/alpha_s = 10` falls at `337 GeV` near `2 m_t`, while `1/alpha_W = 30` falls at `208 GeV`), `CRY-NEW-179` (run 2392: 1-loop running from `alpha_s(m_N/3) = 1` gives `alpha_s(M_Z) = 0.1198` and `1/alpha_s(E_h) = 9.20`), `CRY-NEW-549` (run 2753, `reading_point.py`: `alpha_s = 1/10` independent of `u`, `-15%` at `M_Z`).
+- `scripts/registry.py find strong coupling alpha_s` (39 records): `ONE-444` (run 2717, R-ratio series in `r_series.py`, package `alpha_s(M_Z) = 1/10` misses PDG `0.1180(9)` by `-20 sigma` and causes the `R` miss above bottom and the larger part below charm), `ONE-182` (put-in `strong_per_day = 3`, `1/alpha_s = day/3 = 10`), `ONE-180` (open question: at 1-loop, `1/alpha_s = 10` falls at `337 GeV` near `2 m_t`, while `1/alpha_W = 30` falls at `208 GeV`), `ONE-179` (run 2392: 1-loop running from `alpha_s(m_N/3) = 1` gives `alpha_s(M_Z) = 0.1198` and `1/alpha_s(E_h) = 9.20`), `ONE-482` (run 2753, `reading_point.py`: `alpha_s = 1/10` independent of `u`, `-15%` at `M_Z`).
 - `scripts/registry.py find scale reading running threshold` (272 records): `CRY-837`, `CRY-402`, `CRY-728`, `test_ring_scale` (`YEAR = 120`, `DAY = 30`, `YEAR/DAY = 4`, `sqrt(YEAR)`, `phi`, unification meetings).
 - `scripts/seen.py alpha_s strong_per_day strong_reading` (9 hits): `sims/run2579/lab_notes.md`, `sims/run2717/lab_notes.md`, `sims/run2570/lab_notes.md`, `sims/run2543/lab_notes.md`.
 - Also read whole: `r_series.py`, `quark_colour.py`, `quark_angle.py`, `screening.py`, `unification.py`, `reading_point.py`, `sides.py`, `test_collision_labels.py`, `test_views_of_the_basics.py`, `test_quark_colour.py`, `sims/run2760/lab_notes.md`, `sims/run2763/lab_notes.md`, `sims/run2392/lab_notes.md`, `sims/run2394/lab_notes.md`, `sims/run2717/lab_notes.md`.
@@ -19,7 +19,7 @@ Tests written FIRST in `src/python/physics/tests/collision/test_collision_labels
 ## Predictions (before computing)
 
 1. **Inverting PDG `alpha_s^(5)(M_Z) = 0.1180 +- 0.0009` to `1/alpha_s(mu_*) = 10`:**
-   - At 1-loop (`n_f = 5` up to `m_t ~ 172.6 GeV`, `n_f = 6` above): `b_0(5) = 23/(12 pi)`, `b_0(6) = 7/(4 pi)`, so `d(1/alpha_s)/d ln mu` is `23/(6 pi) = 1.220` then `7/(2 pi) = 1.114`. Starting from `1/0.1180 = 8.4746`, `1/alpha_s(m_t) ~ 9.25`, leaving `0.75` to run at `n_f = 6`, landing at `mu_* ~ 337 GeV` (with `+- 0.0009` band roughly `318 to 357 GeV`, matching CRY-NEW-180).
+   - At 1-loop (`n_f = 5` up to `m_t ~ 172.6 GeV`, `n_f = 6` above): `b_0(5) = 23/(12 pi)`, `b_0(6) = 7/(4 pi)`, so `d(1/alpha_s)/d ln mu` is `23/(6 pi) = 1.220` then `7/(2 pi) = 1.114`. Starting from `1/0.1180 = 8.4746`, `1/alpha_s(m_t) ~ 9.25`, leaving `0.75` to run at `n_f = 6`, landing at `mu_* ~ 337 GeV` (with `+- 0.0009` band roughly `318 to 357 GeV`, matching ONE-180).
    - At 2-loop and 3-loop: `b_1 > 0` (`2 b_1 alpha_s ~ +0.05` on the slope of `1/alpha_s`, ~4% faster running) lowers `mu_*` by ~5-6%, to roughly `315-320 GeV` (with `+- 0.0009` band ~`300 to 340 GeV`). Using `m_t(m_t) ~ 163-165 GeV` instead of `M_t = 172.6 GeV` shifts `mu_*` down by ~1-2 GeV.
    - Heavy-quark decoupling matching at `m_t` (`11/72 (alpha_s/pi)^2` in MS-bar, `-7/24 (alpha_s/pi)^2` in pole scheme) shifts `alpha_s` by `~ 0.02-0.03%`, moving `alpha_s(M_Z)` by `< 0.00005` (`< 0.05 sigma`) and `mu_*` by `< 1 GeV`.
 2. **Candidate scales run down from `1/alpha_s(scale) = 10` to `M_Z` (3-loop MS-bar, `n_f = 5, 6`):**
@@ -34,7 +34,7 @@ Tests written FIRST in `src/python/physics/tests/collision/test_collision_labels
      - Scales `~ mu_*` (`~ 318 GeV` at 3-loop): `M_Z e^(2 pi / 5)` (`320.4 GeV`) and `2 m_t(m_t)` (`~ 325-330 GeV`) give `alpha_s(M_Z) ~ 0.1181 - 0.1186` (within 1 sigma).
      - `2 m_t` (`345.2 GeV`): at 1-loop gives `~ 0.1177` (`-0.3 sigma`); at 3-loop gives `~ 0.1193` (`+1.4 sigma`, outside 1 sigma).
      - `4 M_Z` (`364.8 GeV`), `M_Z e^(pi/2)` (`438.7 GeV`), `DAY * M_Z`, `YEAR * M_Z`, `ring_scale`, `unification` meetings: all `> mu_*`, giving `alpha_s(M_Z) > 0.120` (`+2 to +10+ sigma`).
-   - Running UP from `alpha_s(m_N/3) = 1`: at 1-loop gives `0.1198` (`+2.0 sigma`, CRY-NEW-179), at 2/3-loop perturbation theory breaks down at `alpha_s = 1` (the beta function is non-perturbative there).
+   - Running UP from `alpha_s(m_N/3) = 1`: at 1-loop gives `0.1198` (`+2.0 sigma`, ONE-179), at 2/3-loop perturbation theory breaks down at `alpha_s = 1` (the beta function is non-perturbative there).
 3. **Forcedness and downstream R-ratio:**
    - **No scale is forced by E8, E9, or the modem** to be the strong coupling's reading scale; `2 m_t` (or `2 m_t(m_t)` or `M_Z e^(2 pi / 5)`) would be an **ansatz candidate** (like `gravity_full_turn`), not a forced law. Therefore `test_the_package_alpha_s_at_the_z_is_the_pdgs` (`strong_reading = "m_Z"`, `-20 sigma`) stays `@expected_failure`.
    - Running `R` above bottom with `alpha_s(M_Z)` from `2 m_t` or `M_Z e^(2 pi / 5)` (both near `0.118-0.119`) will bring the residual down from `+0.116 (+1.4 sigma)` to `~ +0.07 (+0.9 sigma)`, inside 1 sigma (closing the window above bottom, just like PDG `0.1180`).
@@ -51,7 +51,7 @@ Tests written FIRST in `src/python/physics/tests/collision/test_collision_labels
     - 2-loop (continuous): `322.87 GeV [305.15, 341.32]`; 2-loop MS-bar matched (`1 + 11/72 (a/pi)^2`): `322.40 GeV [304.70, 340.82]`
     - 3-loop (continuous): `322.56 GeV [304.85, 340.99]`; 3-loop MS-bar matched (CKS eq. 6): `322.03 GeV [304.36, 340.43]`
   - `Q007TP` (`M_t = 172.60 GeV`, direct/pole):
-    - 1-loop (continuous): `337.43 GeV [318.27, 357.43]` (reproduces CRY-NEW-180)
+    - 1-loop (continuous): `337.43 GeV [318.27, 357.43]` (reproduces ONE-180)
     - 2-loop (continuous): `320.78 GeV [303.18, 339.12]`; 2-loop pole-matched (`1 - 7/24 (a/pi)^2`): `321.67 GeV [304.01, 340.06]`
     - 3-loop (continuous): `320.43 GeV [302.85, 338.74]`; 3-loop with 2-loop pole matching: `321.32 GeV [303.68, 339.69]`
   - Without top threshold (`n_f = 5` only, for contrast): 3-loop `301.54 GeV [286.58, 317.02]` (~20 GeV lower).

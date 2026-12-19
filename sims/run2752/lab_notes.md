@@ -2,16 +2,16 @@
 
 Test-driven physics: the targets are the chapter, src/python/physics/tests/machine/test_ring_scale.py (each with its
 source), written first and seen red; then the physics in the package (physics/machine/condensate.py, structure only:
-it names nothing). Record CRY-NEW-547. Follows run 2744 (CRY-NEW-539).
+it names nothing). Record ONE-480. Follows run 2744 (ONE-472).
 
 ## Searched first
 
-The coordinator's search (both registries; `condensate ring scale`, `Z prime unification lepton vacuum`): CRY-NEW-539
+The coordinator's search (both registries; `condensate ring scale`, `Z prime unification lepton vacuum`): ONE-472
 (run 2744, the tick's orbit vacuum, rho = 1 exactly, the ring at the weak scale, rho - 1 -> 4/(5 lambda) with the
-ring's own orbit), CRY-NEW-538 (run 2742, light as the unseen Cartan direction; the meeting of alpha_s and alpha_em
-at 6.8e14 GeV from the PDG's couplings), CRY-NEW-360 (the three couplings run from the hinge do not meet),
-CRY-NEW-160/159 (the modem's screening of alpha_em). Mine (this repository's registry, `Higgs doublet orbit lepton`,
-`unification scale stretch level`; seen.py `Goldstone eaten broken generators`): CRY-NEW-47 (runs 2317, 2318: the
+ring's own orbit), ONE-471 (run 2742, light as the unseen Cartan direction; the meeting of alpha_s and alpha_em
+at 6.8e14 GeV from the PDG's couplings), ONE-345 (the three couplings run from the hinge do not meet),
+ONE-160/159 (the modem's screening of alpha_em). Mine (this repository's registry, `Higgs doublet orbit lepton`,
+`unification scale stretch level`; seen.py `Goldstone eaten broken generators`): ONE-047 (runs 2317, 2318: the
 ring's roots standing at a weight G give the neutral sector a type I seesaw, light states falling as 1/G: the ring
 condensate as a Majorana mass), CRY-1664, CRY-1694 (Lean: the 40 doublet-shaped roots sit four on each of the ten
 pairs of places; exactly ten neutral L-type, two a pair with their opposites), CRY-1681 (each doublet root sits on two
@@ -22,14 +22,14 @@ M/M_Z = e^(2 pi t) = 6.5e10, 9.9e11, 1.7e14, read before the predictions), e8/se
 stack/frame.py; dictionary.higgs_roots (the Lbar roots on the six pairs without k0), lepton_doublet_roots (the four
 pairs with k0), lepton_number = B - (B - L), B - L = (4Y - X)/5.
 
-New relative to CRY-NEW-539: a scale for the ring tested candidate by candidate; the lepton number of every vacuum
+New relative to ONE-472: a scale for the ring tested candidate by candidate; the lepton number of every vacuum
 the tick keeps counted exactly and tied to B - L; the five roots read as one doublet; SU(5)' gauged whole (its 20
 roots, not only its Cartan), with the Goldstones counted.
 
 ## What is tested, and predictions (written before any code)
 
 Units of the module: one coupling, the weak vacuum |Phi_w|^2 = v^2 = 1 gives m_Z^2 = 4/5; the ring's orbit at total
-weight u^2 gives the ring's four Cartan directions m^2 = u^2 (3 - phi)/5, u^2 (2 + phi)/5 (twice each, CRY-NEW-539).
+weight u^2 gives the ring's four Cartan directions m^2 = u^2 (3 - phi)/5, u^2 (2 + phi)/5 (twice each, ONE-472).
 The PDG's floor (S056, the weakest, Z_eta > 3.9 TeV) is (3900/91.19)^2 = 1829 m_Z^2, so the ring needs
     (u/v)^2 (3 - phi)/4 > 1829,   u/v > 72.8.
 With one Higgs root (one doublet) and the ring's orbit, rho - 1 -> 4/(5 lambda) with lambda = u^2/5 per ring root
@@ -109,7 +109,7 @@ eigenvalues at u/v = 120 to O(u^-4) (green).
     directions, RED. "L kept" and "the ring heavy" exclude each other for every vacuum, not only the tick's. The ring's
     own 20 roots: the 8 joining k0 to a family place carry L = +-1, the 12 of SU(4) none; each w-orbit on the ring holds
     one of each sign (GREEN, as predicted). The textbook's counterpart is gauged B - L broken by a field with L != 0
-    (Marshak and Mohapatra 1980), which is how CRY-NEW-47's seesaw reads the ring.
+    (Marshak and Mohapatra 1980), which is how ONE-047's seesaw reads the ring.
 (3) One doublet. GREEN, as predicted: w^6 fixes every root of the Standard Model's gauge algebra (it commutes with the
     gauge group); the five roots share one plane part, sit on five pairs of places, each place twice; the orbit's
     vacuum Phi = sum_k E_(v_k) is lowered to zero by one W root and raised by the other to a charged state of charge

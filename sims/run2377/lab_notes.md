@@ -1,7 +1,7 @@
 # run2377: 1/alpha(0) from the machine's 128 and structural screening: the one scale left, and the precision reachable
 
 ## Searched first
-CRY-NEW-157 to 162. config: alpha_em (put in), the proton/electron mass ratio 1836.15267343 (put in): the two real
+ONE-157 to 162. config: alpha_em (put in), the proton/electron mass ratio 1836.15267343 (put in): the two real
 numbers left besides the unit m c^2.
 
 ## What is tested

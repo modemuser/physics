@@ -83,7 +83,7 @@ def test_each_prediction_is_the_package_functions_output() -> None:
 def test_the_neutron_step_is_the_machines_down_up_step_less_the_light() -> None:
     """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u): the down-up step of the standing doublets at ring mode 0 (the
     electron's mass, m_u = 0), the light from the quark roots, u = 3 sqrt5 hbar/(m_N c) the raster's unit
-    (tick_laws.walk_scale); one quark changes (CRY-NEW-171). A target row: its agreement with the PDG is the expected
+    (tick_laws.walk_scale); one quark changes (ONE-171). A target row: its agreement with the PDG is the expected
     failure test_target_every_target_row_is_the_pdgs."""
     from physics.observer.nuclei import few_body
     from physics.observer.particles import neutron_proton_step as NPS

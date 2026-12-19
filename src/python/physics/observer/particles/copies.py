@@ -1,7 +1,7 @@
 """The copies' frame: the old labels (reading B, CRY-213), brought back as the observer's frame (run 2406).
 
 The package's labels (physics.math.kind) are the tick's own frame: there the tick keeps every root's name over a day,
-and a step of space (a carrier hop) changes it (CRY-NEW-194). The copies' frame is the mirror: a carrier takes a member
+and a step of space (a carrier hop) changes it (ONE-194). The copies' frame is the mirror: a carrier takes a member
 to its namesake in another copy with all labels kept (Lean CRY-254), and the tick changes the labels tick by tick
 (CRY-961). An observer who moves and keeps the same particle reads in this frame (a reading).
 

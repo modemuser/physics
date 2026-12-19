@@ -21,17 +21,17 @@ Read: the filled neighbours (distance/projection and /screen, velocity/lens, mom
    Guess for the bound: steady + two clocks alone give |u| <= 1/sqrt(15) if b2 = s2^2/30 (not yet checked).
 
 ## Results (all five hold; no cell owed)
-- energy/lens: test_CRY_NEW_330 (modem/test_momentum_lens.py). E' = m cosh(phi + y) = E cosh y + p sinh y, m kept, all 240
+- energy/lens: test_ONE_320 (modem/test_momentum_lens.py). E' = m cosh(phi + y) = E cosh y + p sinh y, m kept, all 240
   roots, read through observer.screen_boost (lens.energy_seen, lens.mass_seen). Prediction 1 held.
-- distance/lens: test_CRY_NEW_331 (same file). psi^2 = (e^y sech y)^2 equals the projection's (2 omega)^2 on all 240 roots at
+- distance/lens: test_ONE_321 (same file). psi^2 = (e^y sech y)^2 equals the projection's (2 omega)^2 on all 240 roots at
   their own depth; a root's screen displacement over windows 1, 2, 3, 5, 8, 30 boosts as (dx cosh y + dt sinh y), perpendicular
   part and interval kept; one step stays null. Prediction 2 held.
-- distance/waves: test_CRY_NEW_332 (modem/test_momentum.py). c = sum_d c_d exactly (durations.clock_moves); the steady clock has
+- distance/waves: test_ONE_322 (modem/test_momentum.py). c = sum_d c_d exactly (durations.clock_moves); the steady clock has
   no space part for windows 8, 16, 40, 120; so space comes from the clocks 2, 3, 5; zero over the year; nonzero on some roots at 8;
   at window 30 the steady clock does leave space. Prediction 3 held.
-- distance/statistical: test_CRY_NEW_333 (thermo/test_kinematics_stat.py). psi_hat = 2 omega_hat is unbiased, Var = (1-u^2)/B,
+- distance/statistical: test_ONE_323 (thermo/test_kinematics_stat.py). psi_hat = 2 omega_hat is unbiased, Var = (1-u^2)/B,
   relative variance N/B, by exact binomial sum (B = 6) on all 240 roots. Prediction 4 held. Put in: ticks independent draws.
-- light/waves: test_CRY_NEW_334 (modem/test_light.py). b1 = f^2/30 and 15 b2 = s2^2/30 exactly, so
+- light/waves: test_ONE_324 (modem/test_light.py). b1 = f^2/30 and 15 b2 = s2^2/30 exactly, so
   u = 2 f s2/(f^2 + s2^2 + 30(10 b3 + 6 b5)); |u| = 1 would need f = +-s2 and clocks 3, 5 dark: no root; max |u| = 1/3 (exact).
   Prediction 5 partly failed: I guessed the bound 1/sqrt(15) from steady + two; the actual steady+two bound is |u| <= 1 (AM-GM,
   equality at f = +-s2), and the 1/3 is the roots' own maximum with the clocks 3 and 5 lit. A light keeps E and gets |u| = 1 from

@@ -10,18 +10,18 @@ normal picture, "so it's a good guess. Let's put it in." Code: `physics.particle
 quark`, `find mass ratios scale invariant`, `find colour factor Koide`; `seen.py quark running angle`. What stands and
 is not repeated:
 
-- CRY-NEW-384 (run 2570): (r, delta) of every triple from the PDG table, quoted scales and one scale (one-loop running,
+- ONE-369 (run 2570): (r, delta) of every triple from the PDG table, quoted scales and one scale (one-loop running,
   b0 = 11 - (2/3) n_f on E8's gluon roots, gamma0 = 6 C_F, the top's pole step, anchor 1/alpha_s = 10 read at m_Z);
   the one-scale ratios do not depend on which common scale (the docstring of particles.quark_angle).
-- CRY-NEW-390 (run 2576): the Dirac table's joined pairs fused: leptons (9, 18), |u| = 1/3, delta = 2/9, r = 1; up
+- ONE-375 (run 2576): the Dirac table's joined pairs fused: leptons (9, 18), |u| = 1/3, delta = 2/9, r = 1; up
   |u| = 5/47, delta = 546/2209; down |u| = 1/51, delta = 650/2601; the colour sum (15/61, 3/73) and one gluon keep
   delta above 2/9; any fused pair has delta >= 4/25; one hop a colour (delta/3) hits the up triple at the quoted scales
   only.
-- CRY-NEW-360 (run 2543): the package's own high scales: alpha_1 = alpha_2 at 432/109 turns (6e12 GeV), alpha_2 =
+- ONE-345 (run 2543): the package's own high scales: alpha_1 = alpha_2 at 432/109 turns (6e12 GeV), alpha_2 =
   alpha_3 at 120/23 turns (1.6e16 GeV), from the hinge's couplings read at m_Z (modem.unification).
 - CRY-723: with the family phase counted against the body's own events all three masses slow together and their ratios
   are fixed: the same shape as below (a common factor leaves the angle).
-- CRY-NEW-163: the route to 1/alpha(0) needs the top at one scale (the machine's energy, 185 GeV).
+- ONE-163: the route to 1/alpha(0) needs the top at one scale (the machine's energy, 185 GeV).
 
 New here: (1) the angle as a function of the scale, delta(mu) and r(mu) for (u, c, t), (d, s, b) and (-d, s, b) from
 2 GeV to the Planck scale, in two conventions (all six run to mu; each heavy quark held at its own mass below it), and

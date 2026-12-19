@@ -1,4 +1,4 @@
-"""Tests for physics.observer.pipeline, C/P/T flips, Weyl -1 chirality storeys, gravity vs electric force (CRY-NEW-19..21).
+"""Tests for physics.observer.pipeline, C/P/T flips, Weyl -1 chirality storeys, gravity vs electric force (ONE-019..21).
 
 Run: .venv/bin/python -m physics.tests.observer.test_pipeline
 """
@@ -22,7 +22,7 @@ from physics.tests.targets import run_module
 SLOW: list[str] = []
 
 
-def test_CRY_NEW_19_pipeline_types_and_bitstream_120_vs_240() -> None:
+def test_ONE_019_pipeline_types_and_bitstream_120_vs_240() -> None:
     """Three-signature types (positive/degenerate/Lorentzian), no atom in Machine, 120 plain vs 240 signed bits, E9 delta killed."""
     assert pipeline.Machine.SIGNATURE_TYPE == "positive"
     assert pipeline.Machine.STOREY == "E8"
@@ -86,7 +86,7 @@ def test_CRY_NEW_19_pipeline_types_and_bitstream_120_vs_240() -> None:
             assert not hasattr(ev, hidden_name), hidden_name
 
 
-def test_CRY_NEW_19_census_and_3d_atom_through_pipeline() -> None:
+def test_ONE_019_census_and_3d_atom_through_pipeline() -> None:
     """Run 2255 census through Machine -> BitStream -> Modem -> View matches exact counts and builds 3D atom purely from View."""
     view = pipeline.run_2255_census_via_pipeline()
     summary = view.census_summary()
@@ -106,7 +106,7 @@ def test_CRY_NEW_19_census_and_3d_atom_through_pipeline() -> None:
     assert obs_atom.attractive is True
 
 
-def test_CRY_NEW_19_bell_chsh_and_tsirelson_through_pipeline() -> None:
+def test_ONE_019_bell_chsh_and_tsirelson_through_pipeline() -> None:
     """Bell CHSH (H-010) reaches 2 sqrt 2 through pre-spacetime pipeline and drops to <= 2 under local factorization."""
     nl = pipeline.pipeline_bell_chsh(local_factor=False)
     assert nl["interval_ab"] > 0
@@ -119,7 +119,7 @@ def test_CRY_NEW_19_bell_chsh_and_tsirelson_through_pipeline() -> None:
     assert abs(float(loc["chsh"])) <= 2.0 + 1e-12
 
 
-def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
+def test_ONE_019_gravity_base_layer_and_electric_bitstream_force() -> None:
     """Gravity base-layer config (unsigned, machine vs observer split) vs signed BitStream electric force (Q = -dc/6 + p2/30)."""
     # Part B: gravity_base_field naming and unsigned machine/observer separation
     g_set = config.setting("gravity_base_field")
@@ -162,7 +162,7 @@ def test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force() -> None:
     assert lv_rep[0][0] <= 0.0
 
 
-def test_CRY_NEW_20_cpt_three_binary_flips() -> None:
+def test_ONE_020_cpt_three_binary_flips() -> None:
     """C (a->-a), P (W->w^-1), T (delta->-delta) individual actions and exact CPT invariance including D4 bound state."""
     ca = pipeline.cpt_audit()
     assert ca["C_antiparticle_matches"] == 240
@@ -182,7 +182,7 @@ def test_CRY_NEW_20_cpt_three_binary_flips() -> None:
     assert ca["D4_eigenspace_preserved_under_all"] is True
 
 
-def test_CRY_NEW_21_weyl_minus_one_chirality_storeys() -> None:
+def test_ONE_021_weyl_minus_one_chirality_storeys() -> None:
     """-1 belongs to W(E_n) iff n in {1, 2, 7, 8}; chirality lives in the middle storeys E_3..E_6."""
     cs = e8.chiral_storeys()
     assert cs == {1: True, 2: True, 3: False, 4: False, 5: False, 6: False, 7: True, 8: True}

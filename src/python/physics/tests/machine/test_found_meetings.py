@@ -461,8 +461,8 @@ def test_the_found_rule_changes_chronons_and_modem_meetings_and_keeps_non_meetin
             except AssertionError:
                 failed = True
             assert failed, f"{fn.__name__} did not fail under meeting_rules='found'"
-        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
-        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
+        test_nucleus_views.test_ONE_291_nucleus_projection()
+        test_nucleus_views.test_ONE_292_nucleus_screen()
 
 
 def main() -> int:

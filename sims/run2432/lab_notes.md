@@ -1,6 +1,6 @@
 # Run 2432: blocks held by E8's bond
 
-**Searched first.** CRY-NEW-224 (run 2431: blocks as places bind without regard to content); CRY-NEW-223 (exchange
+**Searched first.** ONE-224 (run 2431: blocks as places bind without regard to content); ONE-223 (exchange
 between neighbours does not bind); CRY-973 (the fuse meeting: <a, b> = -1, the sum a root of one wave). Checked
 before building: p + e is a root (the ring) for 6 of the 10 electron slots against K0; e+ + e+ and e- + e- never (0 of
 100 slot pairs each); p + pbar = 0; two of the three pairs of a QQQ proton's quarks add to a root, one is orthogonal;

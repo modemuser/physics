@@ -4,7 +4,7 @@ The owner, 16 Dec: "Penrose tiling, for example, it's a flat thing, isn't it? I 
 totally flat due to the structure in many dimensions. It has some depth to it, and you see different things at
 different depths. And we had this. The screen has like layers to it, but I think our layers were too crude."
 
-What was there (run 2727, modem.screen.quasicrystal, CRY-NEW-524): the screen shows the holons of A4 = E8 cap V_5 whose hidden
+What was there (run 2727, modem.screen.quasicrystal, ONE-457): the screen shows the holons of A4 = E8 cap V_5 whose hidden
 part lies in one decagon, the hidden shadow of A4's Voronoi cell; five-fold and aperiodic, but not Penrose's vertex
 set. Here the structure already in E8 is used (rule 22c): E8 holds A4 + A4' (V_5 and V_4) with index 5, so E8's
 shadow on V_5 is A4*, five classes k = 0..4 (A4*/A4 = Z/5), and a holon's class, its depth, is fixed by where it

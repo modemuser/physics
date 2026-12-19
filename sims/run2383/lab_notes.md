@@ -1,8 +1,8 @@
 # run2383: the whole machine through one modem angle: the screen, and whether one number makes every row exact
 
 ## Searched first
-CRY-NEW-156 (nuclei at x_d = 7/8), CRY-NEW-158 (1/alpha = 120/(1 - u^2)), CRY-NEW-165 (6 pi^5), CRY-NEW-168 (neutron
-step), CRY-NEW-171? none. modem.projection.fine_structure is the only modem map in the package so far.
+ONE-156 (nuclei at x_d = 7/8), ONE-158 (1/alpha = 120/(1 - u^2)), ONE-165 (6 pi^5), ONE-168 (neutron
+step), ONE-171? none. modem.projection.fine_structure is the only modem map in the package so far.
 
 ## What is tested
 The machine: x_d = 7/8, s = 1/4, kappa = m c^2/24, m_p/m_e = 6 pi^5, m_n - m_p = 3 m_e - light, alpha_em through the

@@ -1,8 +1,8 @@
 # Run 2331: what passes between nucleons, and what arrives on the other side of the modem
 ## Searched
 registry 'lens', 'screen scale', 'modem scale', 'size of a pixel', 'nucleon size' (no record on a nuclear scale from the
-modem); the lens runs 2296-2311 (CRY-NEW-84 to CRY-NEW-103: carriers 2, 3, 5, the focus sech(y)^(m_d), the light
-state's mass 4 c alpha omega); the screen runs 2246-2254 (Pi_5 onto E12's four links, CRY-1836, CRY-NEW-4/5);
+modem); the lens runs 2296-2311 (ONE-084 to ONE-103: carriers 2, 3, 5, the focus sech(y)^(m_d), the light
+state's mass 4 c alpha omega); the screen runs 2246-2254 (Pi_5 onto E12's four links, CRY-1836, ONE-004/5);
 CRY-1919 (movers neutral, blind to A), CRY-1931 (32 joining roots). Code: modem.modulation, modem.lens, modem.screen,
 matter.nucleon_force.
 ## Slip

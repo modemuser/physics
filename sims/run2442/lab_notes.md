@@ -1,6 +1,6 @@
 # Run 2442: the full tick on E12 = E8 + L4, in the package
 
-Searched first: CRY-1057 (Lean: T_j n_k = n_k + n_j + theta), CRY-NEW-235 (the correction to the block matrix),
+Searched first: CRY-1057 (Lean: T_j n_k = n_k + n_j + theta), ONE-235 (the correction to the block matrix),
 CRY-781 and CRY-556 (the turn above E9 is a boost with a Salem stretch), CRY-1413 and CRY-1503 (the T_j are not the
 machine's step; mixed sides).
 
@@ -9,7 +9,7 @@ script: on a root at the origin it is the machine's tick; it sends the other lin
 form; each corner alone does not; in the order t mod 4 and in the balanced order it stretches; a lone root leaves the
 roots.
 
-Predictions: none written before; the work went straight into the package. Asked beforehand (CRY-NEW-235): does
+Predictions: none written before; the work went straight into the package. Asked beforehand (ONE-235): does
 a shift of every place matter, does a lone body move along time only, do two ways to one point carry different bits.
 
 Results (exact characteristic polynomials; the stretch in digits):

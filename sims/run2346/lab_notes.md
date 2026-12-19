@@ -1,7 +1,7 @@
 # run2346: the 8 Dec balance rerun with the tick's own carriers in place of the put-in one half a pixel
 
 ## Searched first
-- Run 2345 (CRY-NEW-129): nucleon number is the steady line (H = -b); what passes between nucleon roots rides the
+- Run 2345 (ONE-129): nucleon number is the steady line (H = -b); what passes between nucleon roots rides the
   carriers (movers on 5, the changer on 2); each modem part hosts one family of carriers whole.
 - The 8 Dec scratch probes (the older deck plan and its nucleus probes, kept privately; no run folder, no record):
   each nucleon root's day split into a charge part c (spreads freely, kernel g, Watson's g0 = 1.34466) and the part a
@@ -65,7 +65,7 @@ Round clusters, roots free: gain per nucleon 0.78 (A = 2), 1.84 (4), 2.89 (8), 3
 - Q4 (the kernels above pi/2 change sign at the first neighbour; holding from 4pi/5 and pi): HALF. 4pi/5 and pi change
   sign as predicted and 4pi/5 holds (+4.19 in helium-4); 2pi/5 is also slightly negative (not predicted) and adds
   nearly nothing; pi works against the deuteron: with a negative kernel at contact, like kinds gain and unlike lose,
-  the opposite of the rank-1 sign along kind under a positive kernel (CRY-NEW-112) and of nature (pn binds, pp and
+  the opposite of the rank-1 sign along kind under a positive kernel (ONE-112) and of nature (pn binds, pp and
   nn do not).
 
 ## Reading

@@ -87,7 +87,7 @@ def test_target_the_hubble_constant_from_the_package_is_plancks() -> None:
     """Target (Planck 2018 VI, Table 2): the Hubble constant from the package (1920 combinations and the machine's own
     alpha_G, 2^-127 as the proton reads it, in place of CODATA's G m_p^2/(hbar c)) is Planck's H0 within its 68 per cent
     limits. Reached (run 2761): 67.654 against 67.66 +- 0.42, -0.01 sigma (bare 2^-127: 67.00, -1.58 sigma); not independent of the alpha_G target, since
-    1920 was read from Planck's H0 with CODATA's alpha_G (CRY-NEW-352)."""
+    1920 was read from Planck's H0 with CODATA's alpha_G (ONE-337)."""
     H, s, _ = C.table2("H0")
     assert abs(_h_machine() - H) <= s, _h_machine()
 

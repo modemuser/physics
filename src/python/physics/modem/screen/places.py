@@ -29,7 +29,7 @@ Put in: the side 2 and the alternation. Meetings stay at points.
 A reflection parts (run 2446): when the chronons' meeting is a reflection (modem.screen.reflect, meeting 'reflect') the two
 exchange a root and do not merge; they stay two places at the point where they met and each goes on by its own bits.
 Otherwise the merge is config `place_merge` (run 2750): 'for ever' (the package's put-in: once merged, chronons share a
-place for ever; one-way, it breaks T and CPT, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two):
+place for ever; one-way, it breaks T and CPT, ONE-448) or 'splits' (forced by the reversal, symmetric in the two):
 two places alone at a point become one place (`join`) that moves by the summed bit, each of the two keeping its own
 track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there
 with it (each one's own move since the merge back to zero); three or more at a point pass. Splits and merges are read
@@ -298,7 +298,7 @@ class Places:
     def _headings_after(kind: str, two: list, j: int, ids: tuple[int, ...] = ()) -> list:
         """A reflection reverses each light's heading (parity); bodies keep none. Radiation: e_j to the place of the
         chronon the chronons lists first (the one positive now, machine.chronon), P e_j to the other: read from the roots,
-        never from the order the places were added (run 2750; it was, CRY-NEW-514)."""
+        never from the order the places were added (run 2750; it was, ONE-448)."""
         if kind == "radiate":
             first = ids[0]
             return [L.heading(j) if first in q.members else L.parity(L.heading(j)) for q in two]

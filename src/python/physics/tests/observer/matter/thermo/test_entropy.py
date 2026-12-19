@@ -19,7 +19,7 @@ from physics.observer.matter.thermo import entropy as Ent, information
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
-def test_CRY_NEW_262_entropy_in_the_waves_and_lens() -> None:
+def test_ONE_262_entropy_in_the_waves_and_lens() -> None:
     """Holds. In the waves: clock shares q_d = b_d/2 add to 1 on all 240 roots, with H_clk = -sum q_d log2 q_d zero
     on the 28 single-clock roots (f = 0: W, gluon, ring) and positive on all 212 others; seesaw wave entropy
     h((1+u)/2) with u = f s2/(15E) equals binary_entropy(E_e/E, 'nat'), maximal (ln 2) on the 128 rest roots.
@@ -68,7 +68,7 @@ def test_CRY_NEW_262_entropy_in_the_waves_and_lens() -> None:
         assert abs(Ent.lens_entropy_slope(yv) - (-yv * lens.focus_weight(2, yv))) < 1e-14
 
 
-def test_CRY_NEW_271_entropy_newtonian() -> None:
+def test_ONE_271_entropy_newtonian() -> None:
     """Holds: in the weak-field limit, binary entropy h((1+u)/2) = ln 2 - u^2/2 + O(u^4) (and h(y) = ln 2 - y^2/2 +
     O(y^4)), with first law dE = T dS (dH_bits = dE / (T k_B ln 2))."""
     import sympy as sp
@@ -90,7 +90,7 @@ def test_CRY_NEW_271_entropy_newtonian() -> None:
     assert abs(information.first_law(2.0, eps=1.5) - T_imp * dS_nat) < 1e-13
 
 
-def test_CRY_NEW_321_entropy_of_two_holons() -> None:
+def test_ONE_317_entropy_of_two_holons() -> None:
     """Holds. Two holons: the pair's seesaw entropy S = E h(E_e/E) on the summed sides is at least the two parts'
     E_a h_a + E_b h_b (h concave); the gain, the entropy of mixing, is zero exactly when the two have one temperature
     (equal E_o/E_e) and positive otherwise. The ways of two independent days multiply, W = C(30, Q_a) C(30, Q_b), so

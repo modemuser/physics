@@ -4,8 +4,8 @@
 - `registry.py find echo`: 11 records, none on gravitational-wave echoes (BOT-186 is a 320-tick echo of the
   open net's streams, a different thing; WAL-122 the modem both ways). `find dark sphere`: 0. `find reflect`: 371,
   none on a reflecting surface at the clock's stop. `seen.py echoes`: only WAL-122's wording.
-- physics-cloud registry: "echo" only in bottom/wall/crystal as above. Dark-sphere records: CRY-NEW-414 (horizons as
-  targets: kappa = 1/(4M), peel rate, S = A/4), CRY-NEW-424 (Hawking from the crowd: modes are CONTINUED through the
+- physics-cloud registry: "echo" only in bottom/wall/crystal as above. Dark-sphere records: ONE-399 (horizons as
+  targets: kappa = 1/(4M), peel rate, S = A/4), ONE-409 (Hawking from the crowd: modes are CONTINUED through the
   clock's stop, alpha < 0 inside, weight exp(-TURN E/kappa)), CRY-1307/1279/1289 (pair creation at a collapsing clock).
   Old map: WAL-058 / STA-065 "a cell is 1.311 Planck lengths" (not in the package); the package's only link scale is
   quantum/gravity_entangles (G = hbar = c = 1, a link the Planck length, in a docstring).
@@ -19,7 +19,7 @@ a ringdown repeats as echoes; delay and amplitude.
 1. Light's crossing time in the package's form dt = psi^2/N drho equals the tortoise form; delay between the light
    ring (R = 3M) and a surface at proper distance l from the stop: Delta t ~ 8M ln(M/l) (= 4M ln(M/eps_R) with
    eps_R = l^2/(8M), coordinate).
-2. eps: the package has NO surface outside the stop: CRY-NEW-424 continues modes through it. So the package's own answer
+2. eps: the package has NO surface outside the stop: ONE-409 continues modes through it. So the package's own answer
    is eps = 0, no echoes. A surface one link out (a link = Planck length) is a put-in.
 3. With l = l_P and GW150914's remnant (~68 Msun detector frame, M ~ 3.4e-4 s): Delta t ~ 8 x 3.4e-4 x 92 ~ 0.25 s,
    non-spinning; Abedi et al. quote ~0.29 s with spin. Expect a ~15 per cent miss for want of spin.

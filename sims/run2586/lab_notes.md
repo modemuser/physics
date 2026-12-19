@@ -6,21 +6,21 @@ Code: `physics.particles.pmns_turn`, test `physics/tests/particles/test_pmns_tur
 ## Searched first
 
 `registry.py find tribimaximal` (3: MAT-090, CRY-1193, CRY-1227), `find Coxeter element` (103, the day's thirty and the
-tick's turns: CRY-063, CRY-080, CRY-552, ...), `find PMNS` (17: CRY-351 the open summit, CRY-837, CRY-NEW-395,
-CRY-NEW-397), `find family cycle` (42: CRY-674, CRY-696, CRY-708, CRY-725, CRY-837, CRY-839), `find half-day exchange`
+tick's turns: CRY-063, CRY-080, CRY-552, ...), `find PMNS` (17: CRY-351 the open summit, CRY-837, ONE-380,
+ONE-382), `find family cycle` (42: CRY-674, CRY-696, CRY-708, CRY-725, CRY-837, CRY-839), `find half-day exchange`
 (4: CRY-966, CRY-968, CRY-971, CRY-997), `find lepton mixing` (7: CRY-351, CRY-725, CRY-839, CRY-851, CRY-861, CRY-997,
 CRY-1881), `find theta13` (0); `seen.py tribimaximal Coxeter` (0 lines), `seen.py PMNS family cycle` (MAP rows of
-CRY-1007, CRY-NEW-397, HL-29, HL-36, HL-47, HL-76). What stands and is not repeated:
+CRY-1007, ONE-382, HL-29, HL-36, HL-47, HL-76). What stands and is not repeated:
 
-- CRY-NEW-397 (run 2584, `particles.pmns_guesses`): the guess U = SWAP_mu,tau R_12(2 pi/DAY, -2 pi/5)^dagger U_TBM,
+- ONE-382 (run 2584, `particles.pmns_guesses`): the guess U = SWAP_mu,tau R_12(2 pi/DAY, -2 pi/5)^dagger U_TBM,
   the only kind of 9720 within 2 sigma on all three angles; chance of such a family hit 1.25 per cent; the phase's sign
   taken from the data. This run reuses its matrices (pdg_matrix, rotation, angles, jarlskog, pull).
 - CRY-997 (run 1831, old labels): the family cycle C and the half-day exchange S (1 and 3 with a sign) generate S4;
   the Fourier basis of C against the Klein four's joint eigenvectors (1, 0, 1), e_2, (1, 0, -1) is TBM, the zero on the
   symmetric mode, there the heaviest lepton ("the wrong row").
-- CRY-NEW-395 (run 2581, `particles.mixing`): the bare Dirac tables give V = 1 + 2x2 and J = 0 by the ring's
+- ONE-380 (run 2581, `particles.mixing`): the bare Dirac tables give V = 1 + 2x2 and J = 0 by the ring's
   reflection j -> 4 - j; the type-I light neutral table (`mixing.neutrino_matrix`) was scored there only by blocks.
-- CRY-NEW-399 (run 2585, `particles.mixing_broken`): the first J != 0 from the X standing at the 2/9 turn.
+- ONE-384 (run 2585, `particles.mixing_broken`): the first J != 0 from the X standing at the 2/9 turn.
 - CRY-837: a mass table that commutes with the family cycle gives a permutation.
 - run 2571 (`modem.angular_momentum`): Cabibbo guide sin(2 pi/DAY) = 0.208, 7.6 per cent below |V_us|.
 

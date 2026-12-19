@@ -1,7 +1,7 @@
 # Run 2340: exact exchange from the fermion sign (Hartree-Fock), and the outliers again
 ## Searched
 registry 'Hartree Fock' (none, run 2338), 'exact exchange', 'self-interaction' (searched now: none on point). Before:
-CRY-NEW-122 (matter.field, local exchange), CRY-NEW-123 (the outliers: ranked right in every row, one zero per row off;
+ONE-122 (matter.field, local exchange), ONE-123 (the outliers: ranked right in every row, one zero per row off;
 windows 3d (-2.18, -1.70), 4d (-2.02, -0.29), 5d (-3.44, -2.95), 4f (+2.77, +3.90), 5f (+6.12, +7.51) eV).
 The package's found law pauli_antisymmetry (the exchange sign) is what exact exchange is: for electrons of one spin the
 pair amplitude is a determinant, and its energy carries -<ab|ba> for every pair, an electron's own term cancelling its

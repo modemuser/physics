@@ -8,7 +8,7 @@ things the sum throws away are there:
   modes    every place of an atom (an orbital) carries the sixteen's two modes (observer.quantum.fermions); a place with one of
            them filled is open, S^2 = 3/4; empty or full it is closed, S^2 = 0. Filling Z electrons level by level,
            open modes of one level taking the same spin (Hund's first rule, read from the exchange sign of
-           manybody's CRY-NEW-30), the spin of the atom is read off the modes (spin_squared), and its 2S + 1 is the
+           manybody's ONE-030), the spin of the atom is read off the modes (spin_squared), and its 2S + 1 is the
            multiplicity NIST gives for the ground level (nist_multiplicity).
 
 Put in: Hund's first rule as that reading. The order the levels fill is built by the atom's screened field

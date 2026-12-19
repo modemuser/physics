@@ -5,8 +5,8 @@ Batch 29 (`gem/2785`), branched from `cloud` tip (`62388bc2`). Aim: map how the 
 ## Searched first
 
 - `scripts/registry.py find fuzz sweep settings`: 0 records hold at least half (`fuzz`, `sweep`, `settings`).
-- `scripts/registry.py find knock out cascade take a put-in out`: 537 records, top hits including `CRY-NEW-548` (run 2743: the machine only ticks; 53 modules swept both ways with `meeting_rules=found`), `CRY-NEW-514` (`place_merge`), `CRY-NEW-556` (`bit_reading`, 22 tests red in 14 modules when set to `'cosine'`).
-- `scripts/seen.py fuzz sweep knock`: 4 matches (`CRY-NEW-558`, `sims/run2770/lab_notes.md`, noting `test_knock_sweeps` level-2 subprocess harness).
+- `scripts/registry.py find knock out cascade take a put-in out`: 537 records, top hits including `ONE-481` (run 2743: the machine only ticks; 53 modules swept both ways with `meeting_rules=found`), `ONE-448` (`place_merge`), `ONE-489` (`bit_reading`, 22 tests red in 14 modules when set to `'cosine'`).
+- `scripts/seen.py fuzz sweep knock`: 4 matches (`ONE-491`, `sims/run2770/lab_notes.md`, noting `test_knock_sweeps` level-2 subprocess harness).
 - Inspected `python -m physics.config --ledger` and all 135 `Setting` entries in `src/python/physics/config.py`:
   - **Fuzzable (79)**: `put in` (26), `interpretation` (23), `ansatz` (12), `numerics` (18).
   - **Not fuzzed this round (56)**:
@@ -76,5 +76,5 @@ density_to_shares (ratio); most alternatives are the rivals each setting's meani
 rule are the coordinator's. Run with `tools/fuzz_ledger.py --only ...` (531.8 s), resuming the table: modules added
 since the base got a fresh baseline, older modules keep the base's baseline (a limit). All eight are load-bearing
 (red 1 to 8); first_creation_reading = both reaches one target at the price of one red test (a lead). Totals now: 87
-fuzzable settings, 68 load-bearing, 19 labels (16 slack), 0 free hits. The record CRY-NEW-569 of the run was
-renumbered CRY-NEW-576 (569 was taken on cloud meanwhile). The pre-extension table is the merged commit's.
+fuzzable settings, 68 load-bearing, 19 labels (16 slack), 0 free hits. The record ONE-502 of the run was
+renumbered ONE-508 (569 was taken on cloud meanwhile). The pre-extension table is the merged commit's.

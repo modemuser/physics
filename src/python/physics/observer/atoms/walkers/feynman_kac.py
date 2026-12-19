@@ -1,6 +1,6 @@
 """Feynman-Kac atom on the four null links, Wick rotation, signed 2p states, and two-walker Helium.
 
-Implements Run 2263 [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28]:
+Implements Run 2263 [ONE-026, ONE-027, ONE-028]:
   1. Lattice Green's function G(x) from the four-link walk summed over steps to convergence
      (normalized so G ~ 1/r far out), paired with signed BitStream charges q_e * q_p = -1
      (V(x) = alpha * q1 * q2 * G(x)), and compared directly against on_the_net.kernel_table K(r).
@@ -581,7 +581,7 @@ def run_feynman_kac_1s(
     dtaus: tuple[float, ...],
     boxes: tuple[int, ...],
 ) -> dict[str, Any]:
-    """Step 2 of run 2263 (CRY-NEW-26): Feynman-Kac 1s convergence, net 1s overlap, the scans over `dtaus` and over the
+    """Step 2 of run 2263 (ONE-026): Feynman-Kac 1s convergence, net 1s overlap, the scans over `dtaus` and over the
     box sides `boxes`, and stochastic DMC. The run's own scans (dtau 1, 1/2, 1/4, 1/8, 1/20; boxes 16, 24, 32, 40) are
     in sims/run2263/lab_notes.md."""
     L_val = int(config.get("fk_box_L")) if L is None else int(L)
@@ -1533,7 +1533,7 @@ def helium_two_walker(
     n_meas: int,
     dtau: float | None = None,
 ) -> dict[str, Any]:
-    """Step 5 of run 2263 (CRY-NEW-28): two signed walkers for helium (the singlet only for 1s^2) at each coupling of
+    """Step 5 of run 2263 (ONE-028): two signed walkers for helium (the singlet only for 1s^2) at each coupling of
     `alphas`, on the exact grid in each box of `L_exact` and by branching DMC in a box of `L_dmc`, beside NIST He I.
     The run's own settings (alpha = fk_alpha and fk_alpha / 2; exact boxes 12 and 16; DMC box 32 with 3000 walkers,
     400 + 400 steps) are in sims/run2263/lab_notes.md."""

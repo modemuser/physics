@@ -9,7 +9,7 @@
    - `CRY-010` (hypercharge direction in E4/E8 with `sin^2 theta_W = 3/8` from `|Y|^2 = det E4/det E3 = 5/6`);
    - `CRY-1113` (run 1869: handedness of singlet/gluon rings vs C/P/T on walk matrices);
    - `CRY-406` (domain-wall chirality in E8/E10).
-2. `python3 scripts/seen.py chirality CPT "Weyl -1"` confirmed `CRY-1113`, `CRY-406`, plus earlier runs `CRY-150` (antimatter `r -> -r`), `CRY-1477` (latch), `CRY-1836`, `CRY-1888`, `CRY-2087`, `H-010`, `H-011`, and `CRY-NEW-14..18` (runs 2255-2259: census, split/lift bijection, `config` + `info` Shannon/Jaynes entropy, `base_field` gravity-like universality, machine `T_stream` separation).
+2. `python3 scripts/seen.py chirality CPT "Weyl -1"` confirmed `CRY-1113`, `CRY-406`, plus earlier runs `CRY-150` (antimatter `r -> -r`), `CRY-1477` (latch), `CRY-1836`, `CRY-1888`, `CRY-2087`, `H-010`, `H-011`, and `ONE-014..18` (runs 2255-2259: census, split/lift bijection, `config` + `info` Shannon/Jaynes entropy, `base_field` gravity-like universality, machine `T_stream` separation).
 3. Nothing in the registry yet implements the three-signature OO separation (`Machine` positive E8 -> `BitStream` -> `Modem` degenerate E9 -> `View` Lorentzian E12), tests whether plain `0/1` bits lose the root sign (`120` vs `240`), checks Bell `2 sqrt 2` vs local `2` through the pipeline, records `-1 in W(E_n)` across storeys `1..8`, or checks signed electric attraction directly from BitStream tick signs into `atom.net_atom(potential="electric")`.
 
 ## Goal

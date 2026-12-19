@@ -21,7 +21,7 @@ second the net's, the same at every m. At the real alpha
     delta_1s = 5 alpha^2/4 + C_lat alpha^2 tan^2 m:
 
 relativity's share is fixed; the net's falls with the step. Hydrogen's s levels, met by the lens plus Lamb to half a per
-cent of the 1s Lamb shift (runs 2458, 2467; CRY-NEW-259), bound the net's share, hence tan m: a step is at most a
+cent of the 1s Lamb shift (runs 2458, 2467; ONE-259), bound the net's share, hence tan m: a step is at most a
 small fraction of the electron's reduced Compton length.
 """
 from __future__ import annotations

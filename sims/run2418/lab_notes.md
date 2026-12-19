@@ -1,6 +1,6 @@
 # Run 2418: the observer's durations, apart from the machine's
 
-**Searched first.** CRY-NEW-213, CRY-NEW-214 (sixty ticks, the 15), CRY-1829 (a root's bits by carrier), machine.tick's
+**Searched first.** ONE-213, ONE-214 (sixty ticks, the 15), CRY-1829 (a root's bits by carrier), machine.tick's
 names (tick, hour 10, day 30, year 120 with the year read as 'one frame on each link' in the four-frame window).
 
 **Why.** The 60 and the 15 of run 2416 come from space-time counting in fours while the machine counts in days. The

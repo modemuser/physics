@@ -2,12 +2,12 @@
 
 Test-driven physics: the targets are the chapter, src/python/physics/tests/machine/test_condensate.py (each with its
 source), written first and seen red; then the physics in the package (physics/machine/condensate.py, structure only:
-it names nothing). Record CRY-NEW-538.
+it names nothing). Record ONE-471.
 
 ## Searched first
 
-The coordinator (brief), both registries, `photon Weinberg` and `electroweak mixing Higgs`: CRY-NEW-520 (the plate's
-null movers +-u2 are the W pair, not the photon; T3 = u2/2 on the period-2 clock), CRY-NEW-532 (run 2736: the
+The coordinator (brief), both registries, `photon Weinberg` and `electroweak mixing Higgs`: ONE-454 (the plate's
+null movers +-u2 are the W pair, not the photon; T3 = u2/2 on the period-2 clock), ONE-465 (run 2736: the
 dictionary's photon A = sin W3 + cos B as a Cartan direction, Z = W3 - sin^2 Q, sin^2 theta_W = Tr T3^2/Tr Q^2 = 3/8;
 six Higgs doublets against one; the machine's light H_(u2) = W3 alone, an expected failure), CRY-438 (old put-in: the
 tree-level unification angle and one-loop running), CRY-457 (Lean: an E8 Higgs quartic, two Higgs), CRY-344 (open:
@@ -29,7 +29,7 @@ Mine, in the package (grep weinberg, theta_w, sin2 in physics/):
 Read whole: tests/test_dictionary.py (the Cartan and Higgs parts), machine/photon.py, e8/bracket.py (the compact
 basis, the invariant form), run 2736's and 2731's notes.
 
-What is new relative to them: none of them has the condensate. CRY-NEW-532 names A and Z by their charges; run 2275
+What is new relative to them: none of them has the condensate. ONE-465 names A and Z by their charges; run 2275
 writes the photon as a sum of meetings. Neither says why A, and not H_(u2) or any other Cartan direction, is light.
 Here: the direction a condensed root does not see, and the gauge bosons' masses from the bracket.
 

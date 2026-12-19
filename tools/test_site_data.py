@@ -1908,7 +1908,7 @@ def check_claim_pages_and_marks(site_dir: str) -> None:
     """Step P: every \\mk and .wbmk id has a non-redirect /claims/<ID>.html page, .wbmk links there,
     and claim pages include statement, public status, runs/tests, and rests-on / rested-on-by."""
     mk_re = re.compile(r"\\mk\{([^{}]*)\}")
-    id_re = re.compile(r"\b(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
+    id_re = re.compile(r"\b([A-Z]{2,4}-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
     tex_ids: set[str] = set()
     for pat in ("paper/*.tex", "paper/**/*.tex"):
         for fp in glob.glob(os.path.join(ROOT, pat), recursive=True):
@@ -1933,7 +1933,7 @@ def check_claim_pages_and_marks(site_dir: str) -> None:
     )
 
     wbmk_span_re = re.compile(r"<span class=[\"']wbmk[^\"']*[\"']>(.*?)</span>", re.S)
-    href_id_re = re.compile(r"""href=["']claims/(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\.html["'][^>]*>\1</a>""")
+    href_id_re = re.compile(r"""href=["']claims/([A-Z]{2,4}-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\.html["'][^>]*>\1</a>""")
     bad_marks: list[tuple[str, str]] = []
     for paper_rel in ("note.html", "letter.html", "article.html", "book.html"):
         txt = open(os.path.join(site_dir, paper_rel), encoding="utf-8").read()
@@ -1950,10 +1950,10 @@ def check_claim_pages_and_marks(site_dir: str) -> None:
                     bad_marks.append((paper_rel, f"unlinked {rid} in {span[:120]}"))
     assert not bad_marks, f"{len(bad_marks)} bad .wbmk link(s), first 3: {bad_marks[:3]}"
 
-    # Representative content checks: CRY-NEW with runs+tests, old-map marked record, put-in with dependents
-    p_new = open(os.path.join(site_dir, "claims", "CRY-NEW-26.html"), encoding="utf-8").read()
+    # Representative content checks: a ONE record with runs+tests, old-map marked record, put-in with dependents
+    p_new = open(os.path.join(site_dir, "claims", "ONE-026.html"), encoding="utf-8").read()
     for needle in ("<h2>Statement</h2>", "<h2>Runs</h2>", "lab notes", "<h2>Tests</h2>", "test_feynman_kac.py", "<h2>What it rests on</h2>"):
-        assert needle in p_new, f"CRY-NEW-26 missing {needle}"
+        assert needle in p_new, f"ONE-026 missing {needle}"
     p_bot = open(os.path.join(site_dir, "claims", "BOT-091.html"), encoding="utf-8").read()
     for needle in ("<h2>Statement</h2>", "s-adopted'>adopted", "<h2>What it rests on</h2>"):
         assert needle in p_bot, f"BOT-091 missing {needle}"

@@ -38,7 +38,7 @@ neutron root on disjoint slots add to a place: the deuteron is one root, with th
 
 The five places h_1..h_5 have product +1 two by two **[code: modem.screen.five_chi]**. A nucleon root has product 1
 with three places and 0 with two: those two are its **slot**; ten slots, the ten pairs of places, for each kind
-**[code: matter.slots; record CRY-NEW-131]**. Products between nucleon roots, by slot relation **[record: CRY-1898]**:
+**[code: matter.slots; record ONE-131]**. Products between nucleon roots, by slot relation **[record: CRY-1898]**:
 like kinds +1 sharing a place, 0 disjoint; proton with neutron -1 disjoint (they join: a deuteron), 0 sharing one,
 +1 same slot. Three more places make eight (two sets) **[record: CRY-1834]**.
 
@@ -112,7 +112,7 @@ The Higgs has never entered a nucleus computation.
 | piece | status |
 |---|---|
 | bracket, signs, Jacobi | code, record |
-| slots, products by slot, layers 1, 3, 6 | code, record (CRY-NEW-131) |
+| slots, products by slot, layers 1, 3, 6 | code, record (ONE-131) |
 | charge from the day | Lean/record (CRY-1480, CRY-1559) |
 | day split c, a, R | numbers recomputed today; split scratch |
 | charge spread g | read in (Watson), code in the fitted module |
@@ -126,14 +126,14 @@ The Higgs has never entered a nucleus computation.
 ## 7. Where the bottom breaks (known)
 
 1. **The joined deuteron gains 24 counts inside one holon; measured 1.65** (one nucleon a holon's unit) **or 2.1**
-   (two). The fold binds far too much inside, and is invisible between holons (CRY-NEW-134, CRY-NEW-137, CRY-NEW-138).
+   (two). The fold binds far too much inside, and is invisible between holons (ONE-134, ONE-137, ONE-138).
 2. **The gain sits in the wrong place**: one holon holds 12 of the 15 a nucleon can gain (80 per cent); measured, helium-4
    has 45 per cent of a deep nucleon's binding. Binding is mostly between neighbours in nature, mostly inside in ours.
 3. **Like neighbours push and every pair is paid the same**: no reward for a closing figure; helium-4's jump
    (1 : 3.8 : 3.5 : 12.7 for d, t, He-3, He-4) is in no count.
 4. **One nucleon or one deuteron a holon**: the valley wants a deuteron a holon; the piles used one nucleon a holon.
 5. **A nucleon is one antilepton-labelled root, or three quarks**: not settled.
-6. **Shells come only from an order of places put in** (CRY-NEW-139); the swap alone has none.
+6. **Shells come only from an order of places put in** (ONE-139); the swap alone has none.
 7. **The Higgs is absent**; the neutrino enters only as the part of the day that is taken in, and as the closing partner
    of a neutron.
 8. **Two day conventions in the code** (`tick.bits` from W^0, `_eo_bits` from W^1).
@@ -154,14 +154,14 @@ The Higgs has never entered a nucleus computation.
    240 roots; the three parts of a day; the free spread g with g(0) = 9 Gamma(1/3)^6 / (2^(14/3) pi^4) = 1.34466
    (three times Watson's integral, computed, no longer read in); the taken-in spread K_mu, mu an argument with no
    default. Commit cd144d05.
-2. **What a holon holds** (run 2356, CRY-NEW-140): one root. A nucleon root is a nesting of three quark roots (90 ways
+2. **What a holon holds** (run 2356, ONE-140): one root. A nucleon root is a nesting of three quark roots (90 ways
    for a proton, 84 for a neutron); the linked deuteron is one root; nothing with three or more nucleons. Breaks 4 and
    5 above are answered: both a nucleon and a deuteron fit; quarks are the nesting inside the nucleon's root.
-3. **The four lightest from these pieces alone** (run 2357, CRY-NEW-141): ratios t, He-3, He-4 to d at best 1.25,
+3. **The four lightest from these pieces alone** (run 2357, ONE-141): ratios t, He-3, He-4 to d at best 1.25,
    1.25, 2.0 against 3.81, 3.47, 12.72; with deuteron holons allowed they win everywhere (24 inside). Any pair sum caps
    He-4/d at 6. The every-second-holon idea taken out changes no shape. **The missing piece is the cost of motion**:
    the walk has never entered a nucleus.
-4. **Neutrino and Higgs** (run 2358, CRY-NEW-142): no neutrino travels between nucleon roots (carriers: 120 ring
+4. **Neutrino and Higgs** (run 2358, ONE-142): no neutrino travels between nucleon roots (carriers: 120 ring
    movers, 20 W). The deuteron's join is the Higgs-type relation of CRY-1627, root for root, with the neutron's
    neutrino as the Higgs-type root for the proton's slot.
 

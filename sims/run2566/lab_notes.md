@@ -103,7 +103,7 @@ Left where they are, since they use PDG values as inputs or compare measured wit
 PDG: the screening at M_Z and the hadrons' place (test_modem, the PDG masses are inputs), the ball grammar's no-hit for
 the muon and the pion (test_modem), alpha(0) from the hinge (test_alpha_from_the_hinge, against CODATA), hydrogen and
 the Lamb shift (test_binding, against NIST), the nucleons' CODATA mean against the PDG (test_nucleon_views
-CRY-NEW-291), CODATA against the PDG (test_codata). `particles/kinematics.py::pdg_matter_ratio_gaps` and
+ONE-287), CODATA against the PDG (test_codata). `particles/kinematics.py::pdg_matter_ratio_gaps` and
 `nuclei/nucleon_views.py::nucleon_relativistic_vs_pdg` still read the PDG themselves for their own dicts; the list takes
 only their bare predictions.
 
@@ -122,4 +122,4 @@ only their bare predictions.
 
 ## Coordinator, at review
 
-The row proton_electron_ratio (m_p/m_e = 6 pi^5) is taken off the list: the package itself calls it a count match (CRY-NEW-164, chance 1.7 per cent in the alphabet) and its ten-ball reading was withdrawn (CRY-NEW-165). Under rule 10 a number on the list must be the output of a law. m_p now stands only as the bare holon row (off). Counts after: 15 rows, 4 within error, 3 within 1 per cent, 1 within limit, 7 off; 10 of 22 headline ids covered, 5 not off.
+The row proton_electron_ratio (m_p/m_e = 6 pi^5) is taken off the list: the package itself calls it a count match (ONE-164, chance 1.7 per cent in the alphabet) and its ten-ball reading was withdrawn (ONE-165). Under rule 10 a number on the list must be the output of a law. m_p now stands only as the bare holon row (off). Counts after: 15 rows, 4 within error, 3 within 1 per cent, 1 within limit, 7 off; 10 of 22 headline ids covered, 5 not off.

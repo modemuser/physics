@@ -1,4 +1,4 @@
-"""Boltzmann / Jaynes ensemble of discrete atom constructions seen through the modem [CRY-NEW-24, CRY-NEW-25].
+"""Boltzmann / Jaynes ensemble of discrete atom constructions seen through the modem [ONE-024, ONE-025].
 
 Tests the reading (run 2262) that the machine carries one discrete four-holon core (electron -chi plus
 proton colour-singlet triple) at a time on four-link displacements, while the observer's 1s and 2p
@@ -275,7 +275,7 @@ def _link_walk_counts_cached(L: int, n_day: int, ab_val: float) -> Mapping[str, 
 
 
 def link_walk_counts(L: int = 40, n_steps: int | None = None, a_B: float | None = None) -> dict[str, Any]:
-    """Count machine link-walk configurations reaching each BCC site (no force put in) [CRY-NEW-24].
+    """Count machine link-walk configurations reaching each BCC site (no force put in) [ONE-024].
 
     Tests both the forward 4-link walk (+n_0..+n_3, 4 frames to a body: return at n=4 is 4!/4^4 = 3/32)
     and the symmetric 8-link walk (+-n_0..+-n_3), at fixed n = boltzmann_day_period and summed over n = 1..30.
@@ -715,7 +715,7 @@ def _cached_jaynes_1s(
 
 
 def jaynes_1s_comparison(L: int = 40, a_B: float | None = None) -> Mapping[str, Any]:
-    """Compare Jaynes max-entropy weightings (<r>, <1/r>, T_walk+<r>, prior C(x)) with net 1s [CRY-NEW-24]."""
+    """Compare Jaynes max-entropy weightings (<r>, <1/r>, T_walk+<r>, prior C(x)) with net 1s [ONE-024]."""
     ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
     n_day = int(config.get("boltzmann_day_period"))
     measure = str(config.get("boltzmann_measure"))
@@ -924,7 +924,7 @@ def modem_ensemble_audit(
     L: int = 40,
     a_B_list: tuple[float, ...] = (2.0, 4.0, 6.0, 8.0),
 ) -> Mapping[str, Any]:
-    """Audit discrete ensemble members through all 5 layers and explain the 1s four-coset split [CRY-NEW-24]."""
+    """Audit discrete ensemble members through all 5 layers and explain the 1s four-coset split [ONE-024]."""
     return _cached_modem_audit(L, a_B_list)
 
 
@@ -1195,7 +1195,7 @@ def _cached_2p_candidates(L: int, a_B_val: float, m_angle: float, selected: str)
 
 
 def jaynes_2p_candidates(L: int = 40, a_B: float | None = None) -> Mapping[str, Any]:
-    """Test structural second constraints for 2p shapes and 1:3 (2s:2p) degeneracy [CRY-NEW-25]."""
+    """Test structural second constraints for 2p shapes and 1:3 (2s:2p) degeneracy [ONE-025]."""
     ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
     m_angle = float(config.get("mass_angle"))
     selected = str(config.get("jaynes_2p_constraint"))

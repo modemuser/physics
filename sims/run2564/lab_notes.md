@@ -1,12 +1,12 @@
 # Run 2564: the views sheet folded to Okun's cube with heat, 16 cells, every axis with its physics on [0, 1]
 
-Follows run 2560 (CRY-NEW-372). Module `physics/views_sheet.py`, tests `tests/test_views_sheet.py` (12 tests, about
+Follows run 2560 (ONE-357). Module `physics/views_sheet.py`, tests `tests/test_views_sheet.py` (12 tests, about
 3 s with the compile), tool `tools/views_sheet.py` (writes and compiles `sheets/views.tex`).
 
 ## Searched first
-- `registry.py find Okun cube theories`: 0 records. `find tesseract`: 0. `find views sheet`: CRY-NEW-372 (run 2560, the
-  81-corner sheet), CRY-NEW-370 (run 2557, the views in u named as a sheet to build), CRY-NEW-251 (the first cheat
-  sheet), CRY-NEW-351 (the E series table). Run 2546 (CRY-NEW-364): the c axis as P1(F2), x = c^2, x -> 1/x as u -> -u.
+- `registry.py find Okun cube theories`: 0 records. `find tesseract`: 0. `find views sheet`: ONE-357 (run 2560, the
+  81-corner sheet), ONE-355 (run 2557, the views in u named as a sheet to build), ONE-251 (the first cheat
+  sheet), ONE-336 (the E series table). Run 2546 (ONE-349): the c axis as P1(F2), x = c^2, x -> 1/x as u -> -u.
 - New here relative to run 2560: the c axis flipped to 1/c; the half x -> oo cut away and stated in one note; 16 cells
   in place of 81; every cell named (laws, an algebra, or the literature); every law written as its textbook formula on
   the page, with a test that a formula carries exactly the constants of its place; Okun's eight names on the k_B -> 0

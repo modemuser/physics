@@ -1,4 +1,4 @@
-"""Run 2746: the NIST atomic levels of every atom and singly charged ion, Z = 1 to 36, as targets (record CRY-NEW-541).
+"""Run 2746: the NIST atomic levels of every atom and singly charged ion, Z = 1 to 36, as targets (record ONE-474).
 
 The targets come first, each a test that states it (NIST Atomic Spectra Database ver. 5.12: Kramida, Ralchenko, Reader
 and NIST ASD Team 2024, DOI 10.18434/T4W30F; physics.data.nist, registry/data/nist_levels_*.csv and

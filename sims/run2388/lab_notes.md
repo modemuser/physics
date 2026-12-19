@@ -1,8 +1,8 @@
 # run2388: at kappa = m c^2/ℸ, the deuteron sets the strength and the triton the spin share; He-4 and He-3 predicted
 
 ## Searched first
-CRY-NEW-174 (run 2387: at kappa = m c^2/ℸ with x_d set by the triton and s = 1/4: d +4.4%, He-3 +2.2%, He-4 +0.3%),
-CRY-NEW-156 (s = 1/4, x_d = 7/8 at m c^2/24), config nucleon_spin_split (s, a put-in read off t/d in run 2367).
+ONE-174 (run 2387: at kappa = m c^2/ℸ with x_d set by the triton and s = 1/4: d +4.4%, He-3 +2.2%, He-4 +0.3%),
+ONE-156 (s = 1/4, x_d = 7/8 at m c^2/24), config nucleon_spin_split (s, a put-in read off t/d in run 2367).
 ## What is tested
 kappa = m c^2/ℸ (ℸ = 30), light at that unit. x_d by the deuteron (2.2246), then s by the triton (8.482):
 pull share = (ℸ(1 - s) + 30.524 s)/(ℸ(1 - s) + 54 s). Predict He-4 (R2 = 16) and He-3 (R2 = 50), both with light.

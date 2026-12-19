@@ -47,7 +47,7 @@ def test_the_day_product_in_slots() -> None:
 
 
 def test_the_frames_day_product_averages_the_four_renderings() -> None:
-    """run 2369 (CRY-NEW-153): the force over a frame is the day product averaged over its four renderings C4^i
+    """run 2369 (ONE-153): the force over a frame is the day product averaged over its four renderings C4^i
     (one a link); the 0-th rendering is the pair itself. For a proton and the neutron on one slot the day product is 0
     and the renderings give 0, 6, 0, 2: the frame's average is 2."""
     k0 = S.all_slots()[0]
@@ -93,7 +93,7 @@ def test_one_solve_a_shape_of_the_slots() -> None:
 
 
 def test_the_deuteron_crystal_alternates_in_spin() -> None:
-    """k deuterons on touching pixels: ground spin 1, 0, 1 for k = 1, 2, 3, the gains alternate (run 2398, CRY-NEW-186)"""
+    """k deuterons on touching pixels: ground spin 1, 0, 1 for k = 1, 2, 3, the gains alternate (run 2398, ONE-186)"""
     c = [spin_isospin.crystal(k) for k in (1, 2, 3)]
     assert [x["spin"] for x in c] == [1.0, 0.0, 1.0] and [x["degeneracy"] for x in c] == [3, 1, 3]
     assert abs(c[1]["pull_per_pair"] - 30.524174696) < 1e-8 and abs(c[2]["pull_per_pair"] - 16.779860852) < 1e-8
@@ -103,7 +103,7 @@ def test_the_deuteron_crystal_alternates_in_spin() -> None:
 
 def test_lithium7_and_the_gap_at_five() -> None:
     """lithium-7 (three deuterons and a neutron) has spin 1/2 and is the mirror of beryllium-7; a fifth nucleon on
-    helium-4 gains only 12.4 w, against 91.6 onto the triton and 50.5 onto lithium-6 (run 2398, CRY-NEW-187)"""
+    helium-4 gains only 12.4 w, against 91.6 onto the triton and 50.5 onto lithium-6 (run 2398, ONE-187)"""
     li7, he5 = spin_isospin.touching(7, 3), spin_isospin.touching(5, 2)
     assert li7["spin"] == 0.5 and he5["spin"] == 0.5
     gain = lambda a, b: a["total"] - b["total"]

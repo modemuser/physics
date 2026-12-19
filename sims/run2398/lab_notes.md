@@ -1,8 +1,8 @@
 # run2398: the deuteron crystal: k deuterons, one a pixel, bonded by exchange
 
 ## Searched first
-registry: no deuteron-crystal record. CRY-NEW-132 (a linked deuteron core sorts the slots, closures 8 and 20),
-CRY-1934/1935 (old: deuteron chains along tick orbits; flat to A = 5). Run 2397 (CRY-NEW-185 and its addendum): frozen
+registry: no deuteron-crystal record. ONE-132 (a linked deuteron core sorts the slots, closures 8 and 20),
+CRY-1934/1935 (old: deuteron chains along tick orbits; flat to A = 5). Run 2397 (ONE-185 and its addendum): frozen
 alphas pull 3/4 w a touching pair, frozen deuterons 0; helium-4's relations (1,1,0,0,1,1) are two deuterons and four
 shared cross pairs: helium-4 is the first deuteron crystal (13 Dec). In code: seesaws.deuteron(k, l) = (proton(k),
 neutron(l)), the two roots add to one place (the e^c root), its seesaw opposite the right electron (electron = -proton,
@@ -19,7 +19,7 @@ D2: the gains alternate as deuterons pair: G(3) well below G(2) and G(4) (ratio 
    (guide, not a result): binding added per deuteron 2.22, 26.07, 3.70, 24.51 MeV (d, He-4, Li-6, Be-8).
 D3: the ground state's total spin is 1 for k odd and 0 for k even (d 1+, He-4 0+, Li-6 1+, Be-8 0+).
 D4: at most five deuterons fit on ten distinct slots; the slots run out at k = 5 (neon-10 is no nucleus; the next
-   shell needs two a slot, CRY-NEW-132): a limit of the slot picture, to be stated.
+   shell needs two a slot, ONE-132): a limit of the slot picture, to be stated.
 ## Results (out.txt; seesaws.crystal, test_the_deuteron_crystal_alternates_in_spin)
 | k | A | pull a pair (w) | total P(k) | gain G(k) | spin S | degeneracy |
 | 1 | 2 | 54             | 54.000     | 54.000    | 1      | 3 |
@@ -39,7 +39,7 @@ Honest limit: with the spin share s = 0.24 the pull a pair is 30 (1 - s) + s X; 
    221.7, 331.1 w). The alternation lives in the spin split; physical binding needs the walk (the kinetic cost of the
    grains) and the touching count of real geometry, not all pairs neighbours.
 D4: the ten slots hold five deuterons at most (k = 5 uses every slot, one choice; dim 258048 in its sector, to build
-   in the sector directly); beyond, two a slot (CRY-NEW-132).
+   in the sector directly); beyond, two a slot (ONE-132).
 ## Next
 The grains on the walk: k deuterons as grains on the raster with the machine's bonds between touching grains, the
 kinetic cost of each grain, the light; scored on the binding gains 2.22, 26.07, 3.70, 24.51 MeV.
@@ -58,7 +58,7 @@ L1 HELD: lithium-7's spin is 1/2 (one doublet); with L = 1 it makes the measured
    reach (no orbital motion here). Helium-5 the same (measured 3/2-: S = 1/2, L = 1).
 L2 HELD: the neutron onto lithium-6 gains 50.53 w, less than the third deuteron's 68.55.
 Mirrors exactly equal (triton = helium-3, helium-5 = lithium-5, lithium-7 = beryllium-7): the machine is charge
-   symmetric (CRY-NEW-184); their differences are the light and the quark masses.
+   symmetric (ONE-184); their differences are the light and the quark masses.
 Not predicted, found: the neutron's gain onto the triton 91.57 w, onto helium-4 12.41 w, onto lithium-6 50.53 w.
    Helium-4 is closed: a fifth nucleon gains a seventh of what the fourth did. Measured neutron separations (guide):
    20.58 (helium-4), -0.73 (helium-5, unbound), 7.25 (lithium-7) MeV: the same order, smallest at five. The gap at

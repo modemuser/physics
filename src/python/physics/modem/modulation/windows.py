@@ -4,9 +4,9 @@ A measurement reads the machine through a window of ticks. The natural windows a
 
     year (beth, four days, 120 ticks)  >  day (daleth, one frame, 30)  >  hour (gimel = daleth/3, 10)  >  tick (aleph, 1)
 
-The labels of the 240 roots ride on the tick's rings of 3 and 5 (CRY-NEW-195), so what a window shows is decided by
+The labels of the 240 roots ride on the tick's rings of 3 and 5 (ONE-195), so what a window shows is decided by
 which rings it averages away: a window that 3 divides averages the ring of three (colour's clock in the tick's own
-frame), one that 5 divides the ring of five. Hence the layers (CRY-NEW-196):
+frame), one that 5 divides the ring of five. Hence the layers (ONE-196):
 
     year, day     colourless: every single quark's colour averages to zero; hadrons, the nucleon colourless
     hour          colour shows: 10 is not a multiple of 3; the ring of five is averaged away

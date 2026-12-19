@@ -4,7 +4,7 @@ The force between two nucleons is the product of their days (observer.nuclei.day
 
     day_product(a, b) = 6 shared(a, b) - 9/2 + 30 t3(a) t3(b)       shared = 2 same slot, 1 one place, 0 disjoint
 
-and the w() seesaw (observer.nuclei.seesaws) completes its isospin part, t3 t3' -> t . t' (CRY-NEW-148): a proton and a neutron
+and the w() seesaw (observer.nuclei.seesaws) completes its isospin part, t3 t3' -> t . t' (ONE-148): a proton and a neutron
 trade places. Spin enters through the event of two: the sum channel (spin one) and the difference channel (spin zero),
 with sign +1 and -1 (CRY-2006). So the pair's energy, in units of the neighbour weight w, is
 
@@ -17,7 +17,7 @@ Over a frame (run 2369): rendering_day_product(a, b, i) is the day product of th
 link of the frame; frame_day_product averages the four.
 
 The sign of the w() exchange is the one that keeps isospin unitary (the seesaw's own loop sign eps(w, p) eps(-w, n) is
--1 on all ten slots; by hand, CRY-NEW-148). The strength w and the walk's scale are observer.nuclei.few_body's. The signs of what
+-1 on all ten slots; by hand, ONE-148). The strength w and the walk's scale are observer.nuclei.few_body's. The signs of what
 two connected E8s exchange are observer.nuclei.force.exchange. Put in: nothing here.
 """
 from __future__ import annotations

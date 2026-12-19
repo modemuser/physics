@@ -1,8 +1,8 @@
 # Run 2441: two slits on four links over thirty ticks; fringe spacing against omega and against a moving start
 
-**Searched first.** CRY-NEW-233 (run 2440: one link a tick with turns at bit ticks: light speed on one link for every
+**Searched first.** ONE-233 (run 2440: one link a tick with turns at bit ticks: light speed on one link for every
 root, packets slower with omega; interference not decided on a 14-tick screen; an even start cancels under the
-quarter turn); CRY-NEW-232 (1+1: fringes need a phase that depends on the way).
+quarter turn); ONE-232 (1+1: fringes need a phase that depends on the way).
 
 **Set-up (probe.py).** Version (P) of run 2440 on arrays: a way's place on the links (c0, c1, c2, c3), sum c = t;
 every way starts at the origin on link 0; each tick it moves one step on its link; at a tick with g != 0 it may change

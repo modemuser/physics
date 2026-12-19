@@ -11,22 +11,22 @@ reached the first step of the fluid: the screen's own tick keeps exactly the iso
 
 ## Searched first
 
-The coordinator (brief): `fluid isotropic far view` (CRY-NEW-524, run 2727; CRY-NEW-507, the compact star's perfect
-fluid with an equation of state from counts; CRY-1282, CRY-1284; CRY-NEW-426, Jacobson on the package's objects;
-CRY-NEW-354) and `continuity sound viscosity` (CRY-1286, the walk's rate on its shell; old archive records CRY-512,
+The coordinator (brief): `fluid isotropic far view` (ONE-457, run 2727; ONE-441, the compact star's perfect
+fluid with an equation of state from counts; CRY-1282, CRY-1284; ONE-411, Jacobson on the package's objects;
+ONE-339) and `continuity sound viscosity` (CRY-1286, the walk's rate on its shell; old archive records CRY-512,
 CRY-500, CRY-454, CRY-429, not to be built on).
-Mine, with other words: `registry.py find hydrodynamic Euler sound pressure`: CRY-NEW-507 (the TOV interior from a
+Mine, with other words: `registry.py find hydrodynamic Euler sound pressure`: ONE-441 (the TOV interior from a
 perfect fluid, P from the fermion count: a fluid put in as the textbook's form, not derived from chronons), CRY-930,
-CRY-445/442 (archive). `seen.py chronon gas drift screen`: CRY-NEW-213 (the universe on E12's tick), CRY-1829 (a root's
+CRY-445/442 (archive). `seen.py chronon gas drift screen`: ONE-213 (the universe on E12's tick), CRY-1829 (a root's
 bits g_t = f/30 + (sigma/2)(-1)^t + p3 + p5: the period-2 part is its drift; a coarse observer loses the periodic parts),
-CRY-NEW-515 (coarse-grained counts on the plate rise from the source both ways), CRY-NEW-516. `registry.py find
+ONE-449 (coarse-grained counts on the plate rise from the source both ways), ONE-450. `registry.py find
 viscosity Lorentz isotropy packet`: CRY-1806 (the walk's body: chronons carry energy and momentum, meetings carry the
 stress, von Laue), CRY-1414, CRY-1412 (the anisotropy is the hop's), CRY-168 in tests/laws (the leading Lorentz
 violation Delta_4 of the walk, in Lean), H-015 (the cavity anisotropy is quadratic in K), test_star's
 `test_the_walks_dispersion_is_einsteins_in_the_far_view` (omega^2 = m^2 + q^2, error falling as the square).
 
 What is new relative to them: no record coarse-grains the chronons of the holon net (machine.holons.HolonNet, run 2409)
-into a density, a current and a momentum flux on the screen; CRY-NEW-507 takes the perfect fluid as given; CRY-1829
+into a density, a current and a momentum flux on the screen; ONE-441 takes the perfect fluid as given; CRY-1829
 names the drift but not its far view. The dispersion's isotropy is tested already (test_star, CRY-168, H-015: not
 repeated); new here is the packet, every direction, its group velocity against the law averaged over its momenta.
 

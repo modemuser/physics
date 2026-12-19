@@ -1,6 +1,6 @@
 # Run 2530: gravity as the charge halved once per tick of the body, put in (cells: G x one holon; gravity and charge x holons; charge x projection)
 
-Searched first: CRY-NEW-343..345 (runs 2468-2469), modem.projection.fine_structure and body (4 x 30 = 120, machine.tick.BODY).
+Searched first: ONE-328..345 (runs 2468-2469), modem.projection.fine_structure and body (4 x 30 = 120, machine.tick.BODY).
 Put in (counted once, on its cells and record): the machine's gravitational coupling is the charge's halved once per
 tick of the body, alpha_G(u) = alpha(u) 2^-body = (1 - u^2)/120 x 2^-120; at the hinge 2^-127.
 Predictions (CODATA 2022): alpha_G(world)/alpha_G(hinge) = 1.0049; the Planck mass over the proton's

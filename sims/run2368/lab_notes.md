@@ -2,7 +2,7 @@
 
 ## Searched first
 registry "coulomb helium-3", "raster spacing fermi"; seen.py "helium-3 triton coulomb": nothing on the light between
-helium-3's protons on the new map (CRY-105 is a parked Coulomb-on-FCC target spec, not this). CRY-NEW-151 (run 2367):
+helium-3's protons on the new map (CRY-105 is a parked Coulomb-on-FCC target spec, not this). ONE-151 (run 2367):
 the quarter of the spin split, t/d 3.76, He-4/d 12.61, the deuteron at x_d = 0.88.
 
 ## What is tested

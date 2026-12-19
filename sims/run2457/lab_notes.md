@@ -1,7 +1,7 @@
 # Run 2457: the four holons through the projection (cell: atom x projection)
 
-Searched first: CRY-NEW-247/248 (sides, the projection from_counts(E_odd, E_even): B = E, Bu = p, m^2 = 4 E_e E_o),
-tests/modem/test_views.py (the projection reads the sides as clock, ruler, depth), CRY-NEW-254/256 (the quartet,
+Searched first: ONE-247/248 (sides, the projection from_counts(E_odd, E_even): B = E, Bu = p, m^2 = 4 E_e E_o),
+tests/modem/test_views.py (the projection reads the sides as clock, ruler, depth), ONE-254/256 (the quartet,
 sides 30 and 30, held at rest on the screen).
 Facts used: e = -p flips every bit, so e has p's sides; nu has n's sides.
 Predictions (tests/atoms/test_binding.py, before running):

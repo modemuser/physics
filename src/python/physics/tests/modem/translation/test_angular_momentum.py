@@ -97,7 +97,7 @@ def test_the_principal_su2_has_the_exponents_and_turns_like_the_coxeter_element_
 
 
 def test_no_su2_inside_e8_gives_the_families_half_whole_spin() -> None:
-    """Result (CRY-NEW-385, run 2571): enumerated completely over all 256 classes h/2 in E8 / 2 E8 (every v in
+    """Result (ONE-370, run 2571): enumerated completely over all 256 classes h/2 in E8 / 2 E8 (every v in
     {0, 1}^8) against all 240 roots of E8. Half-whole j under an su(2) with Cartan h is (h, beta) odd: the
     half-whole sets hold 0 (1 class), 112 (120 classes, a root's su(2)) or 128 (135 classes, two orthogonal roots')
     roots. The 200 family roots (every kind but gluon, W, X, ring) match none of them, differing in at least 88 roots:
@@ -109,7 +109,7 @@ def test_no_su2_inside_e8_gives_the_families_half_whole_spin() -> None:
 
 @expected_failure("no su(2) inside E8 has the 200 family roots as its half-whole spin set: across all 256 classes "
                   "of E8 / 2 E8 the half-whole sets hold 0, 112 or 128 roots, at best 88 roots wrong "
-                  "(CRY-NEW-385, run 2571)")
+                  "(ONE-370, run 2571)")
 def test_the_families_carry_spin_half_under_an_su2_of_e8() -> None:
     """Target (Standard Model; PDG spin 1/2 for quarks and leptons): an su(2) inside E8 gives half-whole spin to
     the 200 family roots and whole spin to the 40 gluon, W, X and ring roots."""
@@ -147,7 +147,7 @@ def test_the_screen_spin_is_a_tick_invariant_form_on_the_clocks() -> None:
 
 
 @expected_failure("over the 240 roots AM.screen_spin takes 11 values (-7/120 on Q, 1/24 on X); only gluon (+1/2) "
-                  "and W (-1/2) sit at +-1/2, and no family root does (CRY-NEW-385, run 2571)")
+                  "and W (-1/2) sit at +-1/2, and no family root does (ONE-370, run 2571)")
 def test_the_screen_spin_gives_the_families_spin_half_and_gauge_spin_one() -> None:
     """Target (Standard Model; PDG spin 1/2 for fermions and 1 for gauge bosons): under AM.screen_spin over the
     240 roots, every family root has |sigma| = 1/2 and every gauge root (gluon, W, X) has |sigma| = 1."""

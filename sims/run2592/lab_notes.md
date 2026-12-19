@@ -1,15 +1,15 @@
 # Run 2592: the one-loop moment: window, coupling's normalization, the modem's continuous read-out
 
-Follows run 2591 (commit 26831acf, CRY-NEW-411; `physics/particles/anomalous_moment.py`).
+Follows run 2591 (commit 26831acf, ONE-396; `physics/particles/anomalous_moment.py`).
 
 ## Searched (before any prediction)
 
-- `registry.py find anomalous moment`: CRY-NEW-411 (run 2591, the moment on the histories: a_2 = 8/5, ten times
-  Schwinger) and CRY-NEW-341 (run 2467, the Lamb shift, where the anomalous moment's 5/6 piece is put in).
+- `registry.py find anomalous moment`: ONE-396 (run 2591, the moment on the histories: a_2 = 8/5, ten times
+  Schwinger) and ONE-326 (run 2467, the Lamb shift, where the anomalous moment's 5/6 piece is put in).
 - `registry.py find Schwinger`: CRY-448 (parked target archive, Schwinger tunneling named as missing), CRY-666 (run
-  1684, the walk's own Schwinger pair-creation exponent, a different Schwinger), CRY-NEW-411.
+  1684, the walk's own Schwinger pair-creation exponent, a different Schwinger), ONE-396.
 - `seen.py g-2 magnetic moment loop`: CRY-409, CRY-590, CRY-659, CRY-859 (charge as a steady source of turns), the
-  record "the walk's own link current has Gordon's spin curl with g = 2 exactly" (run 2186), CRY-NEW-411; run 1645's
+  record "the walk's own link current has Gordon's spin curl with g = 2 exactly" (run 2186), ONE-396; run 1645's
   note on plaquette current loops; run 1945's source list for the muon g-2 measurement.
 - `seen.py gyromagnetic electron vertex photon`: CRY-666, CRY-963, CRY-964 (line experiments with typed couplings),
   CRY-1008, CRY-1203 (the W vertex, no projector).
@@ -20,7 +20,7 @@ Follows run 2591 (commit 26831acf, CRY-NEW-411; `physics/particles/anomalous_mom
   each 1/(4 pi r)), and `light.exchange` writes E = -2 g^2 c_a c_b <s, s> K(r) = (3/2) g^2 q_a q_b K(r) with "the strength
   and |exchange_factor(1)| go into alpha".
 
-NEW relative to CRY-NEW-411: the window sweep below 30 and off the multiples of ten; the normalisation table; the
+NEW relative to ONE-396: the window sweep below 30 and off the multiples of ten; the normalisation table; the
 continuous read-out (all of question 3).
 
 ## Predictions (written before the computations of questions 2 and 3; see the slip for question 1)

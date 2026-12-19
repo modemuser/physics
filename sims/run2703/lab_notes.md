@@ -5,9 +5,9 @@ The question: with the Lamb shift added, do the 66 levels come within NIST's err
 ## Searched first
 - `registry.py find lamb`, `seen.py lamb shift`, crystal.jsonl: the old map has nothing on the Lamb shift beyond the
   Dirac fine structure (the 2s/2p degeneracy "before the Lamb shift"). The package has:
-  - run 2458 / CRY-NEW-442: the lens (Dirac through the projection) gives NIST's 66 H I rows to a median 2.5e-6,
+  - run 2458 / ONE-427: the lens (Dirac through the projection) gives NIST's 66 H I rows to a median 2.5e-6,
     largest 3.3e-6, rms 0.27 cm^-1, the ground's Lamb shift; every level lies below the lens by L(nl) - L(1s).
-  - run 2467 / CRY-NEW-341: `atoms.lamb`, leading Lamb shift for 1s only (Bethe log 2.98387 by Dalgarno-Lewis,
+  - run 2467 / ONE-326: `atoms.lamb`, leading Lamb shift for 1s only (Bethe log 2.98387 by Dalgarno-Lewis,
     screening share -1/5 from modem.screening); 1s gives 3.3559e-5 eV = 8115 MHz, NIST's residual 3.3701e-5 eV:
     0.42 per cent short. What it missed: every level other than 1s (no ln k0(n, l), no p, d, f terms), the proton's size.
 - Targets that exist: `test_target_hydrogens_ionization_energy_is_nists` (1s, xfail) and the broad scoreboard target

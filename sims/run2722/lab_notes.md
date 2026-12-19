@@ -13,10 +13,10 @@ The coordinator's search (brief, two sets of words, registry.py find and seen.py
   HL-53, HL-59 (exchange sign from the second factor, no conserved charge), HL-62, HL-75.
 - `positive roots orientation`: CRY-334, CRY-657, CRY-682, CRY-972, CRY-1765 (E13 bits across five reflection orders),
   CRY-1773, BOT-180, BOT-333 (the forced place rule at eight links is minus E8's mirror in the all-halves root).
-- Coordinator: run 2719 (CRY-NEW-513, uncommitted) named _SIGN the plate's only table that tells alpha from -alpha
-  beyond W(E8) and the one place a CP-odd rule could come from; run 2718 (CRY-NEW-512) CPT on the plate.
+- Coordinator: run 2719 (ONE-447, uncommitted) named _SIGN the plate's only table that tells alpha from -alpha
+  beyond W(E8) and the one place a CP-odd rule could come from; run 2718 (ONE-446) CPT on the plate.
 
-What is new relative to run 2719 (CRY-NEW-513): 2719 named the table; here every table the plate builds at import is
+What is new relative to run 2719 (ONE-447): 2719 named the table; here every table the plate builds at import is
 checked against the listing order of E8's roots, the neutral roots' sign is traced to its source, and the claim about
 CP is tested.
 

@@ -9,7 +9,7 @@ Earlier records:
 - `H-028` (`part`), `CRY-791`, `CRY-739`, `CRY-858`: horizon Hawking temperature `T_H = kappa / (2 pi) = 1 / (8 pi M)` gives `eps_horizon = ln(2) / (8 pi M)`.
 - `WAL-015` / `CRY-858` / `CRY-1326` / `CRY-1397`: two Boltzmann weights exist on the map: Weight 1 (tick crowd `1/T_c = ln(alpha/omega) = ln N = -2 phi`, a dimensionless potential, negative near a mass and infinite in flat space) vs Weight 2 (Tolman walker crowd `e^(-E N / T_inf)`, obeying `T_loc N = T_inf`, `H-100` / `CRY-111`).
 - `CRY-1569` (run 1933) & `atom.py`: BCC net atom with put-in `-g K(r)`, `g = pi / (tan(m) a_B)`.
-- `CRY-NEW-14` & `CRY-NEW-15`: electron = `-chi` (`ebar`, `m = (1,1,1,0)`), proton = 3 colour-singlet quarks (`ubar+ubar+dbar`, `m = (-1,-1,-1,0)`, ground shell `|s|^2 = 4/5`), neutrino = phase only (`m = (0,0,0,0)`).
+- `ONE-014` & `ONE-015`: electron = `-chi` (`ebar`, `m = (1,1,1,0)`), proton = 3 colour-singlet quarks (`ubar+ubar+dbar`, `m = (-1,-1,-1,0)`, ground shell `|s|^2 = 4/5`), neutrino = phase only (`m = (0,0,0,0)`).
 
 ## Goal
 1. Inspect all entries in `physics.config` and verify cascade overrides (`eps`, `net_potential`, `entropic_constraint`).
@@ -57,7 +57,7 @@ Earlier records:
      - **`eps = 2.0`:** deeper finite-core binding (`A-01 = 0.102896`, `A-02 = 0.037652`, `A-04 = -0.074080`, `A-05 = 2.832220`).
 
 5. **Exchange-rate consistency audit (`eps = 1.0`, `M_horizon = 1.0`, `alpha = 2/3`, `omega = 1/3`):**
-   - Compatible with a single `eps`: `H-027` (`eps`, given), `CRY-NEW-16` (`eps`), `WAL-015/H-100` Weight 2 Tolman walker crowd (`eps / N = 0.500` locally, `eps` at infinity), and `WAL-013` hinge clock ratio (`omega/alpha = 1/N = 0.500` dimensionless multiplier).
+   - Compatible with a single `eps`: `H-027` (`eps`, given), `ONE-016` (`eps`), `WAL-015/H-100` Weight 2 Tolman walker crowd (`eps / N = 0.500` locally, `eps` at infinity), and `WAL-013` hinge clock ratio (`omega/alpha = 1/N = 0.500` dimensionless multiplier).
    - Incompatible with a single `eps`: `H-028` horizon temperature (`eps_H = ln(2)/(8 pi M) = 0.027579` at `M = 1`; equals `1.0` only at `M = 0.027579`), `WAL-015/CRY-870` Weight 1 tick crowd (`1/T_c = ln(alpha/omega)`, gives `eps_tick = 1/log2(N) = 1.0` at `omega = 1/3` only by coincidence, diverges `inf` in flat space `alpha = omega = 1/2`, turns negative near a body), and `CRY-1370/1376` mark heat ratio (matches only if `E_in = eps`).
 
 ## Verdicts on predictions

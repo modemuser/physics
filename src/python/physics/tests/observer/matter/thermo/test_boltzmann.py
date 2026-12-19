@@ -1,4 +1,4 @@
-"""Tests for physics.observer.matter.thermo.boltzmann (run 2262) [CRY-NEW-24, CRY-NEW-25].
+"""Tests for physics.observer.matter.thermo.boltzmann (run 2262) [ONE-024, ONE-025].
 
 Run directly: .venv/bin/python -m physics.tests.observer.matter.thermo.test_boltzmann
 """
@@ -10,7 +10,7 @@ from physics import config
 SLOW: list[str] = []
 
 
-def test_CRY_NEW_24_link_walk_constructions() -> None:
+def test_ONE_024_link_walk_constructions() -> None:
     """Plain link-walk counts reproduce exact combinatorics and give diffusive/Green packets, not 1s."""
     res = boltzmann.link_walk_counts(L=40, n_steps=30, a_B=4.0)
     assert abs(res["exact_fwd_return_n4"] - 24.0 / 256.0) < 1e-14
@@ -26,7 +26,7 @@ def test_CRY_NEW_24_link_walk_constructions() -> None:
     assert summaries["fwd_step_n"]["overlap_1s"] < summaries["sym_day_avg"]["overlap_1s"]
 
 
-def test_CRY_NEW_24_jaynes_1s_and_measures() -> None:
+def test_ONE_024_jaynes_1s_and_measures() -> None:
     """Jaynes <r> max-entropy gives exp(-lam r), <1/r> diverges as L^3, and config overrides cascade."""
     j_res = boltzmann.jaynes_1s_comparison(L=40, a_B=4.0)
     matched = j_res["2a_fixed_r"]["matched_1s"]
@@ -66,7 +66,7 @@ def test_CRY_NEW_24_jaynes_1s_and_measures() -> None:
     assert abs(j_ovr["active_selected"]["resolved_lam"]["mean_r"] - 6.0) < 1e-6
 
 
-def test_CRY_NEW_24_modem_ensemble_and_cosets() -> None:
+def test_ONE_024_modem_ensemble_and_cosets() -> None:
     """Every discrete member holds across all 5 layers and (0,0) coset excess vanishes as a_B grows."""
     mod = boltzmann.modem_ensemble_audit(L=40, a_B_list=(2.0, 4.0, 6.0, 8.0))
     assert mod["all_8_null_links_realized"] is True
@@ -86,7 +86,7 @@ def test_CRY_NEW_24_modem_ensemble_and_cosets() -> None:
         assert abs(val - 0.25) < 0.01
 
 
-def test_CRY_NEW_25_2p_candidates() -> None:
+def test_ONE_025_2p_candidates() -> None:
     """Angular momentum / odd parity yields 3-fold 2p dumbbells; screen phase, tick sense, and dipole fail."""
     res = boltzmann.jaynes_2p_candidates(L=40, a_B=4.0)
     cands = res["candidates"]
@@ -114,7 +114,7 @@ def test_CRY_NEW_25_2p_candidates() -> None:
     assert ang["gives_1_3_degeneracy"] is False
 
 
-def test_CRY_NEW_25_claims_table() -> None:
+def test_ONE_025_claims_table() -> None:
     """Claims table distinguishes 9 computed claims from 1 reading and maps every cited put-in to physics.config."""
     tbl = boltzmann.claims_table()
     assert len(tbl) == 10

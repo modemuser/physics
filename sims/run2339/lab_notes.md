@@ -1,7 +1,7 @@
 # Run 2339: the engine on the outliers and their neighbours
 ## Searched
-registry 's d transfer energy', 'chromium configuration', 'transition metal configuration': none. Before: CRY-NEW-121
-(the outlier pattern, a lead), CRY-NEW-122 (matter.field, first version: local exchange, 5 to 11 per cent low on He and
+registry 's d transfer energy', 'chromium configuration', 'transition metal configuration': none. Before: ONE-121
+(the outlier pattern, a lead), ONE-122 (matter.field, first version: local exchange, 5 to 11 per cent low on He and
 Li). Engine sped up for this run: levels warm-started from the previous step by inverse iteration and checked by one
 Sturm count (He unchanged to 1e-8 Ha; Cr in 6 s).
 ## Tested

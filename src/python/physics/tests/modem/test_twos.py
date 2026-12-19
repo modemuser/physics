@@ -128,7 +128,7 @@ def test_the_cosine_reading_is_spin_under_thetas_su2() -> None:
 
 
 def test_the_one_is_the_norm_in_thetas_unit() -> None:
-    """Target (CRY-NEW-556: 1 = <alpha, alpha>/2 = h^2 + tau^2): the One of a chronon is its norm in theta's unit,
+    """Target (ONE-489: 1 = <alpha, alpha>/2 = h^2 + tau^2): the One of a chronon is its norm in theta's unit,
     <alpha, alpha>_N / <theta, theta>_N = 1 for every N; the half-norm <alpha, alpha>_N / 2 is the One only at N = 2.
     The 2 of the half-norm is <theta, theta>; and h^2 + tau^2 = 1 on every root for every N with
     tau^2 = <x_perp, x_perp>_N / <theta, theta>_N."""
@@ -359,7 +359,7 @@ def test_the_cubes_two_is_theta_theta() -> None:
                   "lambda_C r_s = 2 l_P^2 holds for every flip rate, so for every reading of the bit, and reads no "
                   "root norm")
 def test_schwarzschilds_two_is_theta_theta() -> None:
-    """Target (the owner, 16 Dec, CRY-NEW-561): the 2 of lambda_C r_s = 2 l_P^2 and the 4 of S = A/(4 l_P^2) are
+    """Target (the owner, 16 Dec, ONE-494): the 2 of lambda_C r_s = 2 l_P^2 and the 4 of S = A/(4 l_P^2) are
     <theta, theta> and its square: they move with the root norm N."""
     assert _row("lambda_C r_s = 2 l_P^2").moves_with_norm and _row("S = A/(4 l_P^2)").moves_with_norm
 

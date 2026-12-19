@@ -26,7 +26,7 @@ ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
 def test_holon_excesses_do_not_source_clock_mass() -> None:
-    """Result (CRY-NEW-265): over all 240 E8 roots, (Q - E_0)/30 is negative on 120 roots, zero on 52, and positive on
+    """Result (ONE-265): over all 240 E8 roots, (Q - E_0)/30 is negative on 120 roots, zero on 52, and positive on
     68 (sum -12); (E_e - E_o)/E vanishes on 128 rest roots and flips sign every tick w. Root energies
     {6, 12, 14, 15, 19, 20, 30} do not enter gravity.clock(M, rho), where M is a free parameter."""
     import inspect
@@ -55,14 +55,14 @@ def test_holon_excesses_do_not_source_clock_mass() -> None:
 
 
 def test_no_spatial_source_in_the_four_wave_clocks() -> None:
-    """Result (CRY-NEW-265): the four clocks exhaust E8's rank (1 + 1 + 2 + 4 = 8), and tick_forms(+1) has
+    """Result (ONE-265): the four clocks exhaust E8's rank (1 + 1 + 2 + 4 = 8), and tick_forms(+1) has
     dimension 5 (clock planes only, no spatial source u(x)). (Brightness sum and zero counts are checked in
-    test_CRY_NEW_281_gravity_in_the_waves below.)"""
+    test_ONE_277_gravity_in_the_waves below.)"""
     assert sum(M.rank(d) for d in M.CARRIERS) == 8
     assert len(Mm.tick_forms(+1)) == 5
 
 
-def test_CRY_NEW_280_gravity_in_the_holon() -> None:
+def test_ONE_276_gravity_in_the_holon() -> None:
     """Holds (with M in gravity.clock left free as checked in test_holon_excesses_do_not_source_clock_mass): root seesaw energy
     E = E_e + E_o is rank-2 quadratic on E8 (coupling_rank == 2), positive and even (E(a) = E(-a) in {6,12,14,15,19,20,30}),
     so on E12's four null links exchange_factor(2) = -9/8 gives universal attraction (sign(2) = -1) between every pair."""
@@ -78,7 +78,7 @@ def test_CRY_NEW_280_gravity_in_the_holon() -> None:
     assert exchange.interaction(6.0, 30.0, k=2) < 0.0
 
 
-def test_CRY_NEW_281_gravity_in_the_waves() -> None:
+def test_ONE_277_gravity_in_the_waves() -> None:
     """Holds (with spatial u(x) left external as checked in test_no_spatial_source_in_the_four_wave_clocks): over all 240 roots,
     E = b_1 + 15 b_2 + 10 b_3 + 6 b_5 > 0 while sum_d b_d = 2, and every single clock vanishes on at least 20 roots
     (zeros == {1: 28, 2: 126, 3: 72, 5: 20}), so gravity couples to all four clocks weighted by their turns a day."""
@@ -91,7 +91,7 @@ def test_CRY_NEW_281_gravity_in_the_waves() -> None:
     assert audit["min_energy"] == 6
 
 
-def test_CRY_NEW_263_gravity_on_the_four_link_screen() -> None:
+def test_ONE_263_gravity_on_the_four_link_screen() -> None:
     """Holds (with put-in mass M and harmonic rule): on the BCC box of four null links, G_box obeys
     (1 - P) G_box = (pi/2)(delta_0 - 1/n); on the infinite net u(x) = (M/2) G(x) tends to M/(2r), matching
     gravity.clock and gravity.ruler."""
@@ -155,7 +155,7 @@ def test_two_bodies_in_places_deflect_gravitationally() -> None:
     assert tuple(m.places[pe].c) != free_e and tuple(m.places[pq].c) != free_q
 
 
-def test_CRY_NEW_264_gravity_at_the_lens() -> None:
+def test_ONE_264_gravity_at_the_lens() -> None:
     """Holds: at radius rho, the observer's depth is y = artanh(M/(2 rho)) = -(1/2) ln N, so N = e^{-2y},
     psi^2 = (1 + tanh y)^2, and every carrier d > 1 fades as w_d = (1 - u^2)^(m_d/2) -> 0 at the horizon rho -> M/2,
     leaving only the steady backlight w_1 = 1."""
@@ -189,7 +189,7 @@ def test_CRY_NEW_264_gravity_at_the_lens() -> None:
             assert gravity.carrier_weight_in_field(d, M_f, rho_near) < Fraction(1, 200)
 
 
-def test_CRY_NEW_272_light_newtonian() -> None:
+def test_ONE_272_light_newtonian() -> None:
     """Holds: with clock alone, n_clk = 1/N = (2 rho + M)/(2 rho - M) = 1 + M/rho + O(M^2) gives deflection 2M/b
     (half of isotropic n = psi^2/N = 1 + 2M/rho + O(M^2), 4M/b)."""
     import sympy as sp
@@ -211,7 +211,7 @@ def test_CRY_NEW_272_light_newtonian() -> None:
     assert abs(d_iso / d_clk - 2.0) < 1e-2
 
 
-def test_CRY_NEW_273_gravity_quantum_walk_fall() -> None:
+def test_ONE_273_gravity_quantum_walk_fall() -> None:
     """Holds: on the walk (cos w = cos m cos q, q = kx/2), a body falling from rest at N_0 has local speed
     (v/c)^2 = 1 - sin^2 m / sin^2(m N_0/N) = (1 - (N/N_0)^2)(1 - m^2/3) + O(m^4) -> 1 - (N/N_0)^2 as m -> 0,
     and turns back at N/N_0 = m/(pi - m) (u_turn = 1 - 2m/pi < 1, strictly outside the horizon)."""
@@ -258,7 +258,7 @@ def test_only_fierz_pauli_trace_subtraction_cancels_monopole_radiation() -> None
     assert sp.simplify(avg.subs(c, 0) - sp.Rational(1, 9) * T ** 2) == 0
 
 
-def test_CRY_NEW_274_gravity_statistical_horizon() -> None:
+def test_ONE_274_gravity_statistical_horizon() -> None:
     """Holds (with T_H = kappa/(2 pi) = 1/(8 pi M) from CRY-870): from N^2 = 1 - 2M/R, kappa = 1/(4M) and A = 16 pi M^2;
     integrating dM = T_H dS gives S = 4 pi M^2 = A/4, with Tolman T N = T_inf."""
     import sympy as sp
@@ -330,7 +330,7 @@ def test_the_horizon_is_where_the_inversion_meets_itself() -> None:
     projection's own u = M/(2 rho) it is u -> 1/u (modem.projection), a mirror of the projection, not a place beyond
     the stop (gravity refuses rho < M/2, run 2710). It
     meets itself at rho = M/2, the horizon: R = 2M is the least areal radius, A = 16 pi M^2, and the surface holds
-    S = A/4 = 4 pi M^2 (CRY-NEW-274). For N holons of the proton's mass with the machine's alpha_G = 2^-127 (put in,
+    S = A/4 = 4 pi M^2 (ONE-274). For N holons of the proton's mass with the machine's alpha_G = 2^-127 (put in,
     run 2530): S = 4 pi N^2 2^-127, one nat at N = 2^63.5/sqrt(4 pi)."""
     import math
     from physics.modem import projection as P

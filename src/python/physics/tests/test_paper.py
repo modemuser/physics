@@ -302,8 +302,8 @@ def _electron_pairs() -> list[tuple]:
     return [(eL, ec) for _, eL, ec in chain.electrons()]
 
 
-def test_meetings_of_the_electrons_left_and_right_over_frames_CRY_NEW_60_61():
-    """Run 2274 (CRY-NEW-60, CRY-NEW-61), exact integers over the 50 left-right electron pairs of one label set. A
+def test_meetings_of_the_electrons_left_and_right_over_frames_ONE_060_61():
+    """Run 2274 (ONE-060, ONE-061), exact integers over the 50 left-right electron pairs of one label set. A
     meeting on tick t: <w^t e_L, e^c> = -1; the left meets the right 18 ticks a day (D1, c_1 = 18 for every pair).
     D2, the right on the neighbouring holon across one of the ten ring links: with the link fixed a link carries 0, 6
     or 12 meetings; with the link turning each pair meets across exactly two links, 18 ticks each. D3, frames as the
@@ -323,9 +323,9 @@ def test_meetings_of_the_electrons_left_and_right_over_frames_CRY_NEW_60_61():
         assert B.d3_counts(a, c) == [6, 12, 18, 24]
 
 
-@expected_failure("run 2274 (CRY-NEW-60, CRY-NEW-101): no pair and no definition (D1, D2, D3) gives the gaps; the "
+@expected_failure("run 2274 (ONE-060, ONE-101): no pair and no definition (D1, D2, D3) gives the gaps; the "
                   "additive counts need c = 18, 41, 53 and 41 occurs only at k = 4")
-def test_the_lepton_mass_gaps_come_from_meetings_over_frames_CRY_NEW_60():
+def test_the_lepton_mass_gaps_come_from_meetings_over_frames_ONE_060():
     """Target (PDG): the muon sits ln(m_mu/m_e)/ln lambda_12 = 22.97 ticks of E12's stretch above the electron and the
     tau ln(m_tau/m_mu)/ln lambda_12 = 12.16 above the muon. Read N = 240 - c_k (additive) or N = 240 - c_k - ln k /
     ln lambda_12 (multiplicative) for k = 1, 2, 3 frames: some left-right pair under some definition of a body over

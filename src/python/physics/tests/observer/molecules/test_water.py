@@ -44,7 +44,7 @@ def _dimer_today() -> str:
     bind_ha = r["binding"] / ha
     bind_ev = bind_ha * si.convert(1, "E_h", "eV")
     return (
-        f"run 2401 (CRY-NEW-319): on the bare-nucleus a_B = 4, L = {_DIMER_L} BCC net at collinear R_OO = 5.44 a "
+        f"run 2401 (ONE-315): on the bare-nucleus a_B = 4, L = {_DIMER_L} BCC net at collinear R_OO = 5.44 a "
         f"(shift (9, 9, 3)), the water dimer repels with binding {bind_ha:+.4f} Ha ({bind_ev:+.3f} eV) instead of "
         f"forming a bound hydrogen bond (-0.25 to -0.10 eV), because oxygen 1s collapses onto the origin and "
         f"collapses the monomer dipole"

@@ -25,7 +25,7 @@ QQQ = [t for t in S.quark_triples(K0, "p") if all(dictionary.name(P.particle(q))
 
 
 def test_a_proton_is_one_place_and_moves_as_its_root() -> None:
-    """A Q Q Q proton (whose quarks part when each keeps its own place, CRY-NEW-219) is one place for ever and moves
+    """A Q Q Q proton (whose quarks part when each keeps its own place, ONE-219) is one place for ever and moves
     (-3, -3, -3, -3) a year, along time only, the proton root's own move under the balanced link order (run 2436;
     under 't mod 4' it was (-9, 6, -9, 6) a period, faster than light): what each quark is inside does not move it."""
     m = PL.Places()
@@ -50,7 +50,7 @@ def test_hydrogen_as_one_body_is_at_rest() -> None:
 
 
 def test_a_proton_and_an_electron_sent_to_one_point_merge_or_never_meet() -> None:
-    """As two bodies at one point, over a year: 12 of the 60 slot pairs merge at tick 1 (as CRY-NEW-212), 2 at tick 8,
+    """As two bodies at one point, over a year: 12 of the 60 slot pairs merge at tick 1 (as ONE-212), 2 at tick 8,
     46 never (under 't mod 4': 12 at tick 1, 48 never)."""
     first = Counter()
     for k in SLOTS:
@@ -210,7 +210,7 @@ def tick_root(v, w):
     return w.w @ np.array(v)
 
 
-def test_CRY_NEW_323_distance_of_two_holons() -> None:
+def test_ONE_319_distance_of_two_holons() -> None:
     """Holds. Two places apart drift only by the difference of their roots: after a year (120 ticks) the separation
     has moved (f_a - f_b)(1, 1, 1, 1), f the day sum, along time only, as the modem's durations say (pair_drift). The
     pair keeps its distance exactly when f_a = f_b."""

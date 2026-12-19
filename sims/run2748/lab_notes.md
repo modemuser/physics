@@ -2,15 +2,15 @@
 
 ## Searched first
 
-- The brief's search (this repository and the private tree; white dwarf star, Chandrasekhar mass radius): CRY-NEW-507
+- The brief's search (this repository and the private tree; white dwarf star, Chandrasekhar mass radius): ONE-441
   (run 2713: the compact star, nuclei.star; the cold carbon white dwarfs, Chandrasekhar's limit reached, Sirius B an
-  expected failure 6.5 per cent small with the lattice) and CRY-NEW-506; nothing else on white dwarfs.
+  expected failure 6.5 per cent small with the lattice) and ONE-440; nothing else on white dwarfs.
 - My own, with other words: registry.py find cooling luminosity envelope (none); seen.py Mestel cooling opacity
-  Kramers (none); registry.py find finite temperature Fermi gas (CRY-NEW-507; CRY-1424 and CRY-1375, the gas law of a
+  Kramers (none); registry.py find finite temperature Fermi gas (ONE-441; CRY-1424 and CRY-1375, the gas law of a
   walker gas on the net with a temperature put in; CRY-1324, CRY-1326, CRY-1354, the Fermi factor on a hinge).
 - Nothing on: an electron gas at a temperature in a star, opacity, a radiative envelope, a core temperature, cooling.
 
-New relative to CRY-NEW-507: heat (the electrons' Fermi occupation at a temperature, the ions' thermal pressure,
+New relative to ONE-441: heat (the electrons' Fermi occupation at a temperature, the ions' thermal pressure,
 radiation), the layers (helium, hydrogen), the radiative envelope (Kramers' opacity), the core's temperature, the
 cooling age; new targets 40 Eri B, Procyon B, the Montreal sequences.
 

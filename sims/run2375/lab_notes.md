@@ -1,8 +1,8 @@
 # run2375: the modem's screening from the package's own charges and the leptons' Mercator places
 
 ## Searched first
-CRY-NEW-160 (screening in code; 1/alpha = 128 at 179 GeV on-shell), CRY-NEW-159 (target 9.036), CRY-664 (Koide's form,
-sum m/(sum sqrt m)^2 = 2/3 for every delta; projection.koide_sqrt_masses), CRY-NEW-158.
+ONE-160 (screening in code; 1/alpha = 128 at 179 GeV on-shell), ONE-159 (target 9.036), CRY-664 (Koide's form,
+sum m/(sum sqrt m)^2 = 2/3 for every delta; projection.koide_sqrt_masses), ONE-158.
 
 ## What is tested
 (a) The screening's weight sum_f N_c Q^2 counted on the roots (particles.in_family, charge): per family of sixteen

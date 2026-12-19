@@ -4,12 +4,12 @@ ok         14.2s  physics.tests.atoms.test_field.test_the_local_engine_moves_chr
 ok         59.8s  physics.tests.atoms.test_field.test_ionization_of_silver_and_gold_with_dirac  
 ok         29.2s  physics.tests.atoms.test_field.test_the_exact_engine_moves_with_dirac_and_with_correlation  
 ok          3.3s  physics.tests.atoms.test_field.test_neon_second_order_all_electrons  
-ok         34.0s  physics.tests.atoms.test_manybody.test_CRY_NEW_30_helium_exchange_splittings_positive  
-ok         25.2s  physics.tests.atoms.test_manybody.test_CRY_NEW_31_lithium_three_walkers_2s_shell  
+ok         34.0s  physics.tests.atoms.test_manybody.test_ONE_030_helium_exchange_splittings_positive  
+ok         25.2s  physics.tests.atoms.test_manybody.test_ONE_031_lithium_three_walkers_2s_shell  
 ok        128.8s  physics.tests.light.test_kernel.test_hydrogen_levels_and_lines_from_light_kernel  
 ok          6.2s  physics.tests.modem.test_modem.test_carrier_days_add_up  
 ok          2.2s  physics.tests.modem.test_modem.test_observer_limits  
 ok          6.2s  physics.tests.modem.test_modem.test_focus_limits  
 ok         35.3s  physics.tests.quantum.test_thread.test_observer_tunes_the_signed_stream_to_2p  
-ok         18.4s  physics.tests.test_pipeline.test_CRY_NEW_19_electric_atom_score_slow  
+ok         18.4s  physics.tests.test_pipeline.test_ONE_019_electric_atom_score_slow  
 FAIL        0.1s  physics.tests.test_paper.test_sharing_a_modem  AttributeError: module 'physics.tests.test_paper' has no attribute 'test_sharing_a_modem'

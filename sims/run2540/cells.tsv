@@ -42,7 +42,7 @@ $\daleth$ day $\rho$	E4	$5\mid\daleth$ $5$	test:test_storeys_below.py::test_e1_t
 $\daleth$ day $\rho$	E5	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
 $\daleth$ day $\rho$	E6	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
 $\daleth$ day $\rho$	E7	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
-$\daleth$ day $\rho$	holons	$\mathrm{lcm}(n_a,n_b)\mid\daleth$	test:modem/test_modem.py::test_CRY_NEW_322_time_of_two_holons
+$\daleth$ day $\rho$	holons	$\mathrm{lcm}(n_a,n_b)\mid\daleth$	test:modem/test_modem.py::test_ONE_318_time_of_two_holons
 $\daleth$ day $\rho$	waves	$\daleth=\mathrm{lcm}(2,3,5)$ $30$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\daleth$ day $\rho$	E10	$E_9\text{-stacks}$ $2$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $\daleth$ day $\rho$	E11	$E_9\text{-stacks}$ $3$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
@@ -59,7 +59,7 @@ $\beth$ year $\delta$	E3	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_
 $\beth$ year $\delta$	E5	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
 $\beth$ year $\delta$	E6	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
 $\beth$ year $\delta$	E7	---	test:test_storeys_below.py::test_e1_to_e7_alphabet_born_and_cannot_be
-$\beth$ year $\delta$	holons	$(f_a+f_b)(1,1,1,1)$	test:modem/test_places.py::test_CRY_NEW_323_distance_of_two_holons
+$\beth$ year $\delta$	holons	$(f_a+f_b)(1,1,1,1)$	test:modem/test_places.py::test_ONE_319_distance_of_two_holons
 $\beth$ year $\delta$	waves	$\sum_{\beth}P_{2,3,5}a=0$	test:test_layers_sheet.py::test_alphabet_through_the_six_layers
 $\beth$ year $\delta$	E10	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
 $\beth$ year $\delta$	E11	---	test:spacetime/test_higher.py::test_d_equals_3_uniqueness_cannot_be_above_e9
@@ -120,7 +120,7 @@ $1/T=\ln(\alpha/\omega)$	E4	$1/T=\ln\frac23$ $\ln\frac9{10}$ $\ln\frac{10}9$	tes
 $1/T=\ln(\alpha/\omega)$	E5	$1/T=\ln2$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $1/T=\ln(\alpha/\omega)$	E6	$1/T=\ln\frac12$	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
 $1/T=\ln(\alpha/\omega)$	E7	---	test:test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys
-$1/T=\ln(\alpha/\omega)$	holons	$1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$	test:thermo/test_temperature.py::test_CRY_NEW_320_temperature_of_two_holons
+$1/T=\ln(\alpha/\omega)$	holons	$1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$	test:thermo/test_temperature.py::test_ONE_316_temperature_of_two_holons
 $1/T=\ln(\alpha/\omega)$	waves	$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$	test:test_layers_sheet.py::test_shares_through_the_six_layers
 $1/T=\ln(\alpha/\omega)$	E10	$1/T=-2\ln\lambda_{10}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9
 $1/T=\ln(\alpha/\omega)$	E11	$1/T=-2\ln\lambda_{11}$	test:spacetime/test_higher.py::test_coxeter_boost_shares_entropy_temperature_and_info_above_e9

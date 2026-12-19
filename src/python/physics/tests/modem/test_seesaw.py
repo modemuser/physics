@@ -278,7 +278,7 @@ def test_the_charges_are_the_day_sums_and_momentum_their_cross_term() -> None:
 
 
 def test_no_single_chronon_hand_over_mirrors_light_in_space() -> None:
-    """Result (CRY-NEW-248, CRY-NEW-249): Over all 240 x 238 = 57 120 ordered pairs (a, b) of E8 roots with b != +-a,
+    """Result (ONE-248, ONE-249): Over all 240 x 238 = 57 120 ordered pairs (a, b) of E8 roots with b != +-a,
     0 hand-overs mirror a light in space keeping the energy totals on x and P x (while 99 688 pass-through hand-overs
     keep them). A body is two lights back to back on (x, P x), a light on x: a mirror in space needs a body of many
     chronons."""
@@ -302,7 +302,7 @@ def test_no_single_chronon_hand_over_mirrors_light_in_space() -> None:
 @expected_failure("meet_two acts only on two chronons at one place (len(cs) == 2); a many-chronon body meeting a light "
                   "passes through without turning the light (heading stays e_0)")
 def test_a_many_chronon_body_mirrors_light_in_space() -> None:
-    """Target (Einstein's box in space, CRY-NEW-249): a body of many chronons mirrors a light in space (heading
+    """Target (Einstein's box in space, ONE-249): a body of many chronons mirrors a light in space (heading
     e_0 -> P e_0) when they meet at one point under Chronons(meeting='recoil')."""
     from physics.modem.stack import links as L
     b1, b2 = next((x, y) for x in ROOTS for y in ROOTS if x @ y == -1)
@@ -335,7 +335,7 @@ def test_a_holons_distance_is_its_velocity_over_the_ticks() -> None:
 
 
 def test_G_equal_one_in_the_holons_counts() -> None:
-    """Run 2468 (CRY-NEW-343, CRY-NEW-344). With c = hbar = G = 1 in the holon's counts (the link, the tick, a day's
+    """Run 2468 (ONE-328, ONE-329). With c = hbar = G = 1 in the holon's counts (the link, the tick, a day's
     squared bits), every root has mass m^2 = 4 E_e E_o (no side is 0) and horizon r_s = 2 G m. The proton (sides
     6, 9): m = 6 sqrt 6 = 14.7, r_s = 12 sqrt 6 = 29.4 links (2 sqrt 6 / 5 = 0.98 per tick). Two protons pull by
     G m^2 = 216 against alpha = 1/128 (ratio 27648); in CODATA 2022, alpha_G = 5.906e-39 and alpha_G / alpha_0 =
@@ -365,7 +365,7 @@ def test_G_equal_one_in_the_holons_counts() -> None:
 
 
 def test_G_looking_down_the_pi_free_coupling_is_a_power_of_two() -> None:
-    """Run 2469 (CRY-NEW-345). G looking down: the observer's G has units; its unit-free number is
+    """Run 2469 (ONE-330). G looking down: the observer's G has units; its unit-free number is
     alpha_G = G m_p^2/(hbar c) (CODATA). Taking off pi (Gauss's 4 pi, Einstein's 8 pi), only the pi-free alpha_G sits
     near a whole power of two (within 0.01 of 2^-127), while pi, 2 pi, 4 pi, 8 pi, 1/pi times it sit > 0.33 binary
     steps away. 127 = 7 + 120: the holon's 1/alpha_em = 2^7 at the hinge and the year 120 = 4 x 30 (targets in

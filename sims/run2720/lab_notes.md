@@ -12,9 +12,9 @@ QUA-143`; grep of the package's tests for reverse, unstep, time_reversal):
   because it reverses the order of the thirds. QUA-138, QUA-142, WAL-169, WAL-180 (old map: the walk's reversal by
   the reversed links, Lean). CRY-1107 (the sixty inverters; on the walk C and P act alike, CP = 1, CPT = T),
   CRY-1196 (the fifteen conjugations on the walk), CRY-641, CRY-724 (the walk's K).
-- Run 2718 (CRY-NEW-512, tests/machine/test_cpt.py): the plate. CP exact for every meeting rule; the reversal
+- Run 2718 (ONE-446, tests/machine/test_cpt.py): the plate. CP exact for every meeting rule; the reversal
   Theta = (links in reverse order, c0, t -> -t) holds on the free hop, turning and light, breaks on fusion and
-  passing. Run 2719 (CRY-NEW-513, another agent, tests/machine/test_arrow.py): fusion and passing per rule.
+  passing. Run 2719 (ONE-447, another agent, tests/machine/test_arrow.py): fusion and passing per rule.
 - In the package's tests already: tests/machine/test_world.py::test_backward_is_the_antiparticle_forward_in_the_mirror_hand
   (E12's tick run back for a year = -w a_end forward in the OTHER machine, reflections reversed, links mirrored);
   test_world::test_the_world_runs_back_exactly (unstep); pipeline.cpt_audit (labels and census under C, P, T, not

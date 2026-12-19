@@ -174,7 +174,7 @@ def collect_live_urls(base_url: str) -> set[str]:
                     out.add(f"{SITE_BASE_URL}/{page}#{aid}")
             if page in ("one-map.html", "progress.html"):
                 for rid in _one_map_ids_from_raw(raw):
-                    if not rid.startswith("CRY-NEW-"):
+                    if "-NEW-" not in rid:
                         out.add(f"{SITE_BASE_URL}/progress.html#{rid}")
             if page == "claims/index.html":
                 for m in CLAIM_HREF_RE.finditer(raw):
@@ -222,7 +222,7 @@ def collect_site_urls(root: str, site_dir: str) -> set[str]:
 
     if os.path.isfile(os.path.join(site_dir, "progress.html")) or os.path.isfile(os.path.join(site_dir, "one-map.html")):
         for rid in one_map_ids(site_dir):
-            if not rid.startswith("CRY-NEW-"):
+            if "-NEW-" not in rid:
                 out.add(f"{SITE_BASE_URL}/progress.html#{rid}")
     return out
 

@@ -1,11 +1,11 @@
-# Run 2736: the dictionary fixed, in layers, and renamed (CRY-NEW-532)
+# Run 2736: the dictionary fixed, in layers, and renamed (ONE-465)
 
 ## Searched first
 
 The brief's search (this repository's registry and the private tree; words: labels dictionary proton composite;
-Weinberg angle Higgs doublet spin label): CRY-NEW-531 (run 2735, the audit this run answers), CRY-1885 (the nucleus
+Weinberg angle Higgs doublet spin label): ONE-464 (run 2735, the audit this run answers), CRY-1885 (the nucleus
 picture's dictionary: a place is an e^c root), CRY-1548 (two dictionaries, readings A and B), CRY-1467 (three and a
-fourth), CRY-NEW-361 (the Goldstone the W eats: 40 colourless doublet-shaped roots, ten complex doublets), CRY-438 and
+fourth), ONE-346 (the Goldstone the W eats: 40 colourless doublet-shaped roots, ten complex doublets), CRY-438 and
 CRY-436 (wave 6: tree-level Weinberg angle 3/8 as a reading). Read whole: tests/test_dictionary.py and
 sims/run2735/lab_notes.md. New relative to them: the dictionary is built in layers (the algebra's 248, hadrons, nuclei,
 atoms), each entry of a layer from entries of the layer below, and the names leave the machine's and the modem's

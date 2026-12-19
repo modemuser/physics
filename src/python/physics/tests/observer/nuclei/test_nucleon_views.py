@@ -9,7 +9,7 @@ from physics.observer.nuclei import nucleon_views as NV
 from physics.data import pdg as PM
 
 
-def test_CRY_NEW_288_nucleon_projection() -> None:
+def test_ONE_284_nucleon_projection() -> None:
     """Holds: all 10 proton roots have (E_e, E_o) = (6, 9), B = 15, p = -3, u = -1/5, N = 3/2, psi^2 = 16/25, m^2 = 216;
     all 10 neutron roots have (9, 6), B = 15, p = +3, u = +1/5, N = 2/3, psi^2 = 36/25, m^2 = 216. All 90 proton
     and 84 neutron quark triples sum to the nucleon root."""
@@ -24,7 +24,7 @@ def test_CRY_NEW_288_nucleon_projection() -> None:
     assert pr["triples_sum_to_root"] is True
 
 
-def test_CRY_NEW_289_nucleon_lens() -> None:
+def test_ONE_285_nucleon_lens() -> None:
     """Holds: proton depth y = artanh(-1/5) = -(1/2) ln(3/2), neutron y = +artanh(1/5), both with sech^2 y = 24/25
     and identical focus_weight(d, y); every nucleon root is colourless (b_3 = 0) while each constituent quark has b_3 = 2/3."""
     ln = NV.nucleon_lens()
@@ -36,7 +36,7 @@ def test_CRY_NEW_289_nucleon_lens() -> None:
     assert ln["quark_b3"] == {Fraction(2, 3)}
 
 
-def test_CRY_NEW_290_nucleon_relativistic() -> None:
+def test_ONE_286_nucleon_relativistic() -> None:
     """Holds: bare holon E^2 - p^2 = m^2 = 216 for both p and n; against PDG (data.pdg),
     m_p / (2 m_u + m_d) > 50 (binding dominates), m_n - m_p > m_e (beta decay Q > 0), and quark-root EM self-energy
     lifts proton over neutron by +1/(3 sqrt 2) in alpha hbar c / u."""
@@ -47,7 +47,7 @@ def test_CRY_NEW_290_nucleon_relativistic() -> None:
     assert abs(rel["em_proton_minus_neutron_unit"] - 1.0 / (3.0 * math.sqrt(2.0))) < 1e-14
 
 
-def test_CRY_NEW_291_nucleon_quantum() -> None:
+def test_ONE_287_nucleon_quantum() -> None:
     """Holds: colourless 3-quark baryons (hadrons.baryon) have charges 1 (uud) and 0 (udd) matching light.light_charge
     on all 20 nucleon roots; isospin root w() trades p <-> n with loop_sign = {-1}; pi0_count() == 1;
     walk_scale(m_N) = (m_N/30, sqrt(45)) with m_N from CODATA, which is the PDG's mean within the PDG's errors."""
@@ -62,7 +62,7 @@ def test_CRY_NEW_291_nucleon_quantum() -> None:
     assert abs(q["u_over_compton"] - math.sqrt(45.0)) < 1e-12
 
 
-def test_CRY_NEW_292_nucleon_statistical() -> None:
+def test_ONE_288_nucleon_statistical() -> None:
     """Holds: 10 slots each (log2 10 bits), 90 proton and 84 neutron quark triples; thermal Jaynes ensemble
     (e^{-E/T} put in) at PDG dm = m_n - m_p reproduces n/p = exp(-dm/T)."""
     st = NV.nucleon_statistical((0.5, 1.0, 2.0))
@@ -74,7 +74,7 @@ def test_CRY_NEW_292_nucleon_statistical() -> None:
         assert abs(ratio - target) < 1e-13
 
 
-def test_CRY_NEW_293_nucleon_newtonian() -> None:
+def test_ONE_289_nucleon_newtonian() -> None:
     """Holds: SymPy slow limit E = m_N + p^2/(2 m_N) with PDG m_p, m_n and reduced mass mu_np; on the FCC raster,
     pn binds at x_d = 0.88 > x_c = 0.706 (scattering length ~4.30 u) while spin-0 pp and nn stay below threshold
     and pp repels via observer.light.exchange.interaction(+1, +1) > 0."""

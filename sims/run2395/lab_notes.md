@@ -1,8 +1,8 @@
 # run2395: helium-3's light: the box, and the neutron's mass in the triton
 
 ## Searched first
-CRY-NEW-181 (the sweep: He-3 the largest model error, +1.9 per cent at the best point; t - He-3 = 0.593 against the
-measured 0.764 MeV), CRY-NEW-175, CRY-NEW-157 (the light nuclei cannot read alpha_em). Looked up now: the machine's
+ONE-181 (the sweep: He-3 the largest model error, +1.9 per cent at the best point; t - He-3 = 0.593 against the
+measured 0.764 MeV), ONE-175, ONE-157 (the light nuclei cannot read alpha_em). Looked up now: the machine's
 pull is the same for t (3,1) and He-3 (3,2), 30.524 w: charge symmetric.
 ## What is tested
 The gap t - He-3 in the model: the light alone (charge symmetric pull). In standard nuclear physics (from memory, a

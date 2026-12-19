@@ -56,8 +56,8 @@ except ImportError:
     _META = None  # type: ignore[assignment]
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
-PLACEHOLDER_RE = re.compile(r"\b(CRY-NEW-\d+)\b")
-LINK_ID_RE = re.compile(r"\b(CRY-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
+PLACEHOLDER_RE = re.compile(r"\b([A-Z]{2,4}-NEW-\d+)\b")
+LINK_ID_RE = re.compile(r"\b([A-Z]{2,4}-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
 
 
 def _map_tower(m):
@@ -280,7 +280,7 @@ def build_registry(root, lean_dirs=None, heavy_log=None, claim_dir=None):
 
 
 def load_placeholders(path):
-    """placeholder CRY-NEW-n -> final id (registry/placeholder-ids.json); {} if absent."""
+    """placeholder ONE-NEW-n -> final id (registry/placeholder-ids.json); {} if absent."""
     try:
         with open(path, encoding="utf-8") as f:
             d = json.load(f)
@@ -366,7 +366,7 @@ PAPER_LEVELS = (
     ("the book", "book.html", ("paper/book.tex", "paper/book/**/*.tex")),
 )
 MK_RE = re.compile(r"\\mk\{([^{}]*)\}")
-MK_ID_RE = re.compile(r"\b(?:CRY-NEW-\d+|[A-Z]{3}-\d{3,4}|H-\d{3})\b")
+MK_ID_RE = re.compile(r"\b(?:[A-Z]{2,4}-NEW-\d+|[A-Z]{3}-\d{3,4}|H-\d{3})\b")
 
 
 def index_holding_tests(root):
@@ -1458,9 +1458,9 @@ class Pages:
 
 
 def id_key(rid):
-    if rid.startswith("CRY-NEW-"):
-        n = rid[len("CRY-NEW-"):]
-        return ("CRY-NEW", int(n) if n.isdigit() else 0)
+    if "-NEW-" in rid:                               # a branch placeholder, e.g. ONE-NEW-3
+        p, _, n = rid.rpartition("-")
+        return (p, int(n) if n.isdigit() else 0)
     p, _, n = rid.partition("-")
     return (p, int(n) if n.isdigit() else 0)
 

@@ -1,8 +1,8 @@
 # Run 2461: entropy in the waves and at the lens
 
 Searched first:
-- `python3 scripts/registry.py find entropy` (152 records; `CRY-870` `dh/domega = ln(alpha/omega)`, `CRY-922` frame crowd entropy, `CRY-NEW-16` Shannon bits and Jaynes, `CRY-NEW-18` `binary_entropy`).
-- `python3 scripts/registry.py find "binary entropy"` (matches `CRY-870`, `CRY-NEW-18`).
+- `python3 scripts/registry.py find entropy` (152 records; `CRY-870` `dh/domega = ln(alpha/omega)`, `CRY-922` frame crowd entropy, `ONE-016` Shannon bits and Jaynes, `ONE-018` `binary_entropy`).
+- `python3 scripts/registry.py find "binary entropy"` (matches `CRY-870`, `ONE-018`).
 - `python3 scripts/seen.py entropy` (links `CRY-870`, `WAL-008`, `WAL-009`, `CRY-922`).
 - `python3 scripts/seen.py phase_bits` (0 lines).
 
@@ -16,7 +16,7 @@ Predictions written before running:
    - `dh/domega = (dh/dy)/(domega/dy) = -2 y = 1/T`, connecting `entropy/lens` directly to `temperature/lens`.
 
 Results (`tests/thermo/test_entropy.py` passed after initial `ImportError`):
-- `test_CRY_NEW_262_entropy_in_the_waves_and_lens`:
+- `test_ONE_262_entropy_in_the_waves_and_lens`:
   - Clock-brightness shares `b_d/2` add to 1 on all 240 roots; `H_clk` is 0 on the 28 `f = 0` roots (2 `W`, 6 `gluon`, 20 `ring`) and positive on all 212 `f != 0` roots.
   - Seesaw wave entropy `h((1+u)/2)` with `u = f s_2 / (15 E)` equals `binary_entropy(E_e/E, 'nat')` on all 240 roots, reaching `ln 2` on the 128 rest roots (`E_e = E_o`).
   - Lens entropy: `h(y) = ln(2 cosh y) - y tanh y`, `dh/dy = -y sech^2 y` (`-y` times clock-2 lens focus weight), `dh/domega = -2y` verified symbolically (`sympy`) and numerically against `observer.Observer` and `modem.lens.focus_weight`.

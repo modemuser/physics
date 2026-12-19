@@ -1,4 +1,4 @@
-"""The bulk and its boundary (run 2730, CRY-NEW-526): the storeys' hyperbolic Weyl groups against the regular
+"""The bulk and its boundary (run 2730, ONE-459): the storeys' hyperbolic Weyl groups against the regular
 tessellations of Boyle, Dickens and Flicker (Phys. Rev. X 10, 011009 (2020), "BDF") and their boundary quasicrystals.
 
 - BDF's letter inflation (their eq. 6) counted: the matrix of eq. 7, det 1, trace 2 gamma.

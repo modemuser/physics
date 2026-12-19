@@ -13,7 +13,7 @@ from physics.tests.targets import expected_failure
 
 
 
-SLOW: list[str] = ['test_CRY_NEW_30_helium_exchange_splittings_positive', 'test_CRY_NEW_31_lithium_three_walkers_2s_shell']  # honest numerics over two minutes each (13 Dec); run with CORE_SLOW=1
+SLOW: list[str] = ['test_ONE_030_helium_exchange_splittings_positive', 'test_ONE_031_lithium_three_walkers_2s_shell']  # honest numerics over two minutes each (13 Dec); run with CORE_SLOW=1
 
 def _nist_lv(rows: list[dict], cfg: str, term: str, j: str) -> float:
     return next(float(r["level"].x) for r in rows if r["config"] == cfg and r["term"] == term and r["J"] == j)
@@ -66,7 +66,7 @@ def test_small_box_walkers_match_exact_grid() -> None:
     assert z_3s < 4.0, z_3s
 
 
-def test_CRY_NEW_30_helium_exchange_splittings_positive() -> None:
+def test_ONE_030_helium_exchange_splittings_positive() -> None:
     """Two signed BCC walkers give singlet above triplet in both 1s2s and 1s2p."""
     pt = manybody.helium_walkers_at_point(
         128, 0.20, n_walkers=1600, t_burn_ry=2.0, t_meas_ry=5.0, seed=200
@@ -87,7 +87,7 @@ def test_swap_sign_audit_not_derived_from_inversion() -> None:
     assert aud["derived_from_chronon_pair"] is False
 
 
-def test_CRY_NEW_31_lithium_three_walkers_2s_shell() -> None:
+def test_ONE_031_lithium_three_walkers_2s_shell() -> None:
     """Three signed BCC walkers force 3rd electron into 2s (2S < 2P < 4S) above collapsed boson 1s^3."""
     r_bos = manybody.run_ct_gfmc_walkers(
         96, 3, 0.20, "boson", n_e=3, n_walkers=900, t_burn_ry=1.5, t_meas_ry=2.5, seed=300
@@ -124,14 +124,14 @@ def _lithium_sweep() -> dict:
 
 def test_the_helium_1s2s_singlet_lies_above_its_triplet_as_in_nist() -> None:
     """Target: NIST He I's order, 1s2s 1S above 1s2s 3S (the exchange split is positive). Fast level-1 pin (L = 24
-    alpha -> 0 sweep) of SLOW test_CRY_NEW_30_helium_exchange_splittings_positive (run 2264, CRY-NEW-30)."""
+    alpha -> 0 sweep) of SLOW test_ONE_030_helium_exchange_splittings_positive (run 2264, ONE-030)."""
     he = _helium_sweep()
     assert len(he["sweep"]) == len(_SMALL_HE)
     for pt in he["sweep"]:
         assert pt["d1s2s_Ry"] > 0.0, pt
 
 
-@expected_failure("run 2264 (CRY-NEW-30): on its full grid (L alpha about 24, alpha from 0.20 to 0.08) the walkers' "
+@expected_failure("run 2264 (ONE-030): on its full grid (L alpha about 24, alpha from 0.20 to 0.08) the walkers' "
                   "alpha -> 0 extrapolation gives the 1s2s split 0.0689 +- 0.0026 Ry against NIST's 0.05855 Ry; the "
                   "small grid here is further off")
 def test_the_helium_exchange_splits_reach_nist_he_i() -> None:
@@ -146,7 +146,7 @@ def test_the_helium_exchange_splits_reach_nist_he_i() -> None:
 
 def test_lithiums_third_electron_goes_to_2s_as_in_nist() -> None:
     """Target: NIST Li I's ground configuration 1s^2 2s. Fast level-1 pin (L = 24 alpha -> 0 sweep) of SLOW
-    test_CRY_NEW_31_lithium_three_walkers_2s_shell (run 2264, CRY-NEW-31): with the swap sign the third walker leaves
+    test_ONE_031_lithium_three_walkers_2s_shell (run 2264, ONE-031): with the swap sign the third walker leaves
     1s for 2s (2S < 2P < 4S); without it the three collapse into 1s^3 below 2S."""
     li = _lithium_sweep()
     assert len(li["sweep"]) == len(_SMALL_LI)
@@ -155,7 +155,7 @@ def test_lithiums_third_electron_goes_to_2s_as_in_nist() -> None:
         assert pt["boson_collapsed_below_2S"], pt
 
 
-@expected_failure("run 2264 (CRY-NEW-31): on its full grid (alpha from 0.20 to 0.08) the walkers' alpha -> 0 "
+@expected_failure("run 2264 (ONE-031): on its full grid (alpha from 0.20 to 0.08) the walkers' alpha -> 0 "
                   "extrapolation gives IE(Li I) = 6.05 +- 0.26 eV against NIST's 5.3917 eV, IE(Li II) 82.13 against "
                   "75.64 eV; the small grid here is further off")
 def test_the_lithium_ionization_energies_reach_nist() -> None:

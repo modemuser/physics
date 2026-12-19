@@ -19,7 +19,7 @@ and over a period every clock but the steady one adds to nothing on every link: 
 each link, along time only (run 2436). Under 't mod 4' (length 4) they were 15 and 60: a link got one parity of the
 day, the clock of two piled on alternate links (direction in space, faster than light for lone doublets):
 
-    c_j = 15 (f / 30 - (sigma / 2) (-1)^j)        over 60 ticks in 't mod 4' (CRY-NEW-213)
+    c_j = 15 (f / 30 - (sigma / 2) (-1)^j)        over 60 ticks in 't mod 4' (ONE-213)
 """
 from __future__ import annotations
 

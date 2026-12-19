@@ -1,4 +1,4 @@
-"""Run 2262: The Boltzmann Run - atom as constructions seen as an average [CRY-NEW-24, CRY-NEW-25].
+"""Run 2262: The Boltzmann Run - atom as constructions seen as an average [ONE-024, ONE-025].
 
 Usage:
     PYTHONPATH=src/python .venv/bin/python sims/run2262/run.py

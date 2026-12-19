@@ -14,7 +14,7 @@ from physics.observer.spacetime import net
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
-def test_CRY_NEW_282_charge_relativistic() -> None:
+def test_ONE_278_charge_relativistic() -> None:
     """Holds (with Maxwell's covariant field equations borrowed, alpha put in):
     1. On E12's four null links (observer.light.exchange), a comoving pair with link shares s moving at speed v obeys
        -2 <s, s> = (3/2)(1 - v^2) exact in Fraction arithmetic (magnetic pinch weakens electric repulsion by 1/gamma^2).
@@ -37,7 +37,7 @@ def test_CRY_NEW_282_charge_relativistic() -> None:
     assert chk["comoving_force_pinch_exact"] is True
 
 
-def test_CRY_NEW_283_charge_statistical() -> None:
+def test_ONE_279_charge_statistical() -> None:
     """Holds (with e^{-q Phi / T} Boltzmann screening and coupling alpha put in):
     1. On the 240 E8 roots under Jaynes weights p_i propto 2^{-E_i/eps}, <Q> = 0 for every eps > 0 (since Q(-a) = -Q(a))
        and <Q^2> -> sum Q^2 / 240 exact in the high-T limit.
@@ -70,7 +70,7 @@ def test_CRY_NEW_283_charge_statistical() -> None:
         prev_ratio = ratio
 
 
-def test_CRY_NEW_284_charge_newtonian() -> None:
+def test_ONE_280_charge_newtonian() -> None:
     """Holds (with coupling alpha put in): on the BCC net, discrete Gauss's law (1 - P)(2 K_box) = delta_0 - 1/n holds
     to machine precision, and V(r) = interaction(q1, q2, k=1) * alpha * pi * K_walk(r) gives Coulomb's 1/r law
     and radial inverse-square force F(r) = -dV/dr -> alpha q1 q2 / r^2 (like charges repel, unlike attract)."""

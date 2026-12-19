@@ -57,7 +57,7 @@ def test_area_on_the_screen_a_shell_of_r_steps_holds_6r2_plus_2_places() -> None
     """On the four-link net the places r steps from a place are those with max|x_i| = r: 6 r^2 + 2 of them for r >= 1
     (counted by walking the links of net.box(32), r < 8), the ball holds V_r = (r+1)^3 + r^3. Gauss on the screen: the outflux of
     the box Green function, sum over the ball of (1 - P) G, is (pi/2)(1 - V_r/n) at every r, to 1e-12; on the infinite
-    net pi/2 through every shell, with G -> 1/r (CRY-NEW-263): the shell's 6 r^2 places carry the field's 1/r^2."""
+    net pi/2 through every shell, with G -> 1/r (ONE-263): the shell's 6 r^2 places carry the field's 1/r^2."""
     lat = net.box(32)
     dist = MI.step_distances(lat)
     shells = Counter(int(d) for d in dist)

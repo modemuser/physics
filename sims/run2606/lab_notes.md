@@ -18,9 +18,9 @@ clock's stop), the hole's and the radiation's possibilities. "Horizon" is the st
   min(|a|, |b|) ln 2, S_ext = 0 at complete evaporation, Hayden-Preskill I(R:E) + I(R:L) = 2 S_R), CRY-451/470/472/
   479/481 (parked archives of those Lean targets), CRY-858 (the crowd 1/T = ln(alpha/omega); T_H and evaporation only
   "with one further assumption (F): periodic in turned time"), CRY-1298 (Hartle-Hawking: nothing evaporates if
-  single-valuedness means Euclidean regularity of the two-sided state), CRY-1443 (queue chain flux), CRY-NEW-414 (run
+  single-valuedness means Euclidean regularity of the two-sided state), CRY-1443 (queue chain flux), ONE-399 (run
   2595: the horizons chapter).
-- `find Page curve`: WAL-195, CRY-179, CRY-470, CRY-NEW-414.
+- `find Page curve`: WAL-195, CRY-179, CRY-470, ONE-399.
 - `find WAL-049`: WAL-049 (put-in, "Premise R: what a horizon shows is what a reader at it finds", weight
   exp(-2 pi W/kappa); Lean TopDown/Horizon/AreaOverFour.pieces_give_ways), WAL-050 (S = 4 pi M^2 from W and R),
   WAL-051 (the share 64 M^2 r^2/(2r + M)^4 <= 1; R carries the 2 pi), WAL-032 (T S = M/2 for T = c kappa; A/4 iff
@@ -139,7 +139,7 @@ state at the horizon (Unruh's state, positive frequency in the Kruskal coordinat
 ## What is new relative to the records
 
 - CRY-858 had T_H only under (F), periodicity in turned time; here T_H comes from the crowd of a mode, with the step
-  above. CRY-NEW-414 (run 2595) had T_H through the reader at the peel rate with WAL-049; here the same weight without
+  above. ONE-399 (run 2595) had T_H through the reader at the peel rate with WAL-049; here the same weight without
   the reader, and the two routes agree to 1e-10.
 - WAL-158, CRY-176: evaporation now in the package, the luminosity and the M^3 lifetime exactly, from a Stefan-Boltzmann
   constant computed from whole counts (the package had only a CODATA check of sigma).

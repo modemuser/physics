@@ -1,6 +1,6 @@
 # Run 2443: one tick, three forms
 
-Searched first: CRY-NEW-235, CRY-NEW-236 (run 2442), CRY-1503 (the T_j mixed: E8 content machine side, link terms
+Searched first: ONE-235, ONE-236 (run 2442), CRY-1503 (the T_j mixed: E8 content machine side, link terms
 above), the four links each with its own stack.
 
 Asked: are the machine's W, the modem's tick [[W, 0], [g n_j, I]] and the full T_j one tick read with three forms?
@@ -16,4 +16,4 @@ stacks side by side; turning on the links' pairing with each other is the step t
 stretch. Not shown: that the observer can build the full T_j from what the modem passes (it needs the root); not in Lean.
 
 Added (same run): the observer never sees a tick whole. W^30 = 1; with E12s form the balanced order has the Salem factor
-x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1, phases 0.3679564 and 0.1737793 of a turn that never return. CRY-NEW-238.
+x^6 - 6x^5 - x^4 - 4x^3 - x^2 - 6x + 1, phases 0.3679564 and 0.1737793 of a turn that never return. ONE-238.

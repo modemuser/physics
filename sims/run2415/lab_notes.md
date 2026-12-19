@@ -2,7 +2,7 @@
 
 **Searched first.** CRY-1873 (run 2156): a slot's proton and neutron roots are five ticks apart on one ring of ten;
 now a test (`tests/nuclei/test_seesaws.test_the_tick_swings_the_neutron_seesaw_onto_the_proton_seesaw`).
-CRY-NEW-188: a nucleon with its seesaw partner arrives as nothing. Run 2405: hydrogen as one root read over four frames
+ONE-188: a nucleon with its seesaw partner arrives as nothing. Run 2405: hydrogen as one root read over four frames
 is a body in 36 of 60 placements. CRY-1812, CRY-973: the plate and its 'fuse' meeting (two on a pixel whose sum is a
 root of one wave only become one; the other goes to the empty pixel; reversible). Run 2414 (this session): no reading
 of four chronons on four frames is a body at rest, because a link's day sum reads hypercharge.

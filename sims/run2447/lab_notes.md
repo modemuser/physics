@@ -1,7 +1,7 @@
 # Run 2447: the shape of energy, momentum and mass, as tests
 
 Searched first: run 2445 (link_map, the brightness forms), run 2435 (an order moves all roots by a common (f/8) N),
-CRY-NEW-242 and 243 (reflection, bouncing pairs), the registry for energy, momentum, mass (CRY-551, CRY-802: walks, not
+ONE-242 and 243 (reflection, bouncing pairs), the registry for energy, momentum, mass (CRY-551, CRY-802: walks, not
 the places picture). No place-level energy or momentum in the package.
 
 Method (top down): physics gives the shape; push it through the modem and see how the parts land on the tick. The

@@ -10,10 +10,10 @@ counted, and its chance of a hit is computed. Code: `physics.particles.pmns_gues
 CRY-1227), `find golden ratio mixing` (0), `find Cabibbo` (3: CRY-157, CRY-350, CRY-670), `find Jarlskog` (16, mostly
 old Lean templates: CRY-157, CRY-470 with J = 16/225 of a witness matrix), `find quark lepton complementarity` (0),
 `find theta13` (0), `find mixing angle golden` (0), `find neutrino splitting ratio` (0); `seen.py PMNS mixing angles`
-(119 lines: ESTABLISHED and MAP rows of CRY-351, the hollow target H-049, CRY-NEW-395). What stands and is not
+(119 lines: ESTABLISHED and MAP rows of CRY-351, the hollow target H-049, ONE-380). What stands and is not
 repeated:
 
-- CRY-NEW-395 (run 2581, `particles.mixing`): the package's own Dirac tables give no CKM and no PMNS, for exact
+- ONE-380 (run 2581, `particles.mixing`): the package's own Dirac tables give no CKM and no PMNS, for exact
   reasons (each table repeats on every even tick of the day; by ring mode the tables commute with the family cycle).
   This run does not build mass tables: it guesses the matrix directly from the structure's turns.
 - CRY-837: a mass table that commutes with the family cycle gives a permutation; something must break the cycle.

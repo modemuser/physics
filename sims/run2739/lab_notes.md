@@ -7,8 +7,8 @@ machine). modem.fluid and modem.meeting_fluid are read, not edited. No scripts h
 
 ## Searched first
 
-The coordinator (brief): `fluid sound viscosity Juttner` (CRY-NEW-528 run 2732, the screen's free gas; CRY-NEW-529 run
-2733, the bracket's meetings on the screen; CRY-NEW-524 run 2727, the meeting from E9's bracket; CRY-NEW-507 the compact
+The coordinator (brief): `fluid sound viscosity Juttner` (ONE-461 run 2732, the screen's free gas; ONE-462 run
+2733, the bracket's meetings on the screen; ONE-457 run 2727, the meeting from E9's bracket; ONE-441 the compact
 star's perfect fluid put in as the textbook's form; CRY-930; archive CRY-454) and `walkers meeting net momentum`
 (CRY-707, CRY-700, CRY-686 no two-walker gate binds a pair at the light cone, CRY-669, CRY-667 rigid pairs on the
 net, CRY-650 Bell on the net's light; private tree also CRY-2093 the walk's doublers, CRY-1806 the walk's own body:

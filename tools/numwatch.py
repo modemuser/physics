@@ -1012,7 +1012,7 @@ _MASKS = [re.compile(p) for p in (
     r"-?[\d.]+\s*\\(?:textwidth|linewidth|textheight|columnwidth|paperwidth)",
     r"![\d.]+",                                                               # colour mixes
     r"_\{(?:[^{}]|\{[^{}]*\})*\}", r"_\\?[A-Za-z]*\d+", r"_\d",               # subscripts are labels
-    r"\b(?:run|runs|CRY|BOT|COS|H|CRY-NEW)[\s~-]?\d+(?:[-,]\s*\d+)*",          # records and runs
+    r"\b(?:run|runs|CRY|BOT|COS|H|ONE)[\s~-]?\d+(?:[-,]\s*\d+)*",          # records and runs
     r"\bE\d+\b", r"\b[A-Z]\d\b", r"\b[a-z]+\d+[a-z]*\b",                     # names: E8, D4, a3paper
 )]
 _TOKEN = re.compile(

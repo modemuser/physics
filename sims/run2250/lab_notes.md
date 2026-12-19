@@ -5,10 +5,10 @@ out-of-sample predictions on hydrogen 2p, 3d, and helium's $1s^2$ ground state a
 topologies.
 
 ## Searched first
-Prior searches in `run2246` to `run2249` (`CRY-1569`, `CRY-1706`, `CRY-2070`, `CRY-2071`, `CRY-2087`, `CRY-NEW-4`
-to `CRY-NEW-7`).
+Prior searches in `run2246` to `run2249` (`CRY-1569`, `CRY-1706`, `CRY-2070`, `CRY-2071`, `CRY-2087`, `ONE-004`
+to `ONE-007`).
 - On file: `CRY-2071` and `CRY-1706` solve the continuum-like lattice walk on BCC sites (with $g, m, a_B$
-  put in); `CRY-NEW-6` (`run2248`) and `CRY-NEW-7` (`run2249`) established the static 3D shapes and pullbacks
+  put in); `ONE-006` (`run2248`) and `ONE-007` (`run2249`) established the static 3D shapes and pullbacks
   of the 5-fold quasicrystal ($v_{C_4}$) and the $A_3$ lattice ($\Pi_5$).
 - Not on file: fitting a small explicit knob set on 1s and 2s alone on these holon graphs and predicting 2p, 3d,
   and helium ($Z = 2$ Hartree) with all knobs frozen.

@@ -1,8 +1,8 @@
-"""One screen, seen by depth (run 2747, CRY-NEW-542).
+"""One screen, seen by depth (run 2747, ONE-475).
 
 The owner, 16 Dec: "There's only one screen ... Do you mean which depth? ... it depends."
 
-What was there: run 2729 (modem.screen.layers, CRY-NEW-525): E8's shadow on the tick's five-fold 4-space V_5 is A4*, five
+What was there: run 2729 (modem.screen.layers, ONE-458): E8's shadow on the tick's five-fold 4-space V_5 is A4*, five
 classes (the depth k = sum n_j mod 5), each with its window W_k in the window plane V_(5,2): pentagons P, -phi P,
 phi P, -P and a point; the shown points are Penrose's vertices; depth = 6Y mod 5. Runs 2737 and 2740: the tick w is
 (x - 1)(x + 1) Phi_3 Phi_5 on E8, a still line, a -1 line, the clock of three's plane and the clock of five's block

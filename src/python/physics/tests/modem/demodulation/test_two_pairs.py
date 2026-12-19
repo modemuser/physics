@@ -24,8 +24,8 @@ sides. The facts tested here:
   P4  the link: B = Q + sum_t (g_t^2 - 1) over the ticks with a bit (Q + 3 n_2 on a root, n_2 the ticks with |g| = 2),
       E_e - E_o = f s_2/15 = -12 Y T3; so the ticks are a function of the sides on the roots, the sides are not a
       function of the ticks (the charges split them);
-  P5  the projection's u = 1/3 at eta = (ln 2)/2 (CRY-NEW-369's root) stands in both pairs, on different roots;
-  P6  the decisive one: the leptons' phase arg c = 2/9 (CRY-NEW-390, observer.particles.koide_table) reads the SIDES of the
+  P5  the projection's u = 1/3 at eta = (ln 2)/2 (ONE-354's root) stands in both pairs, on different roots;
+  P6  the decisive one: the leptons' phase arg c = 2/9 (ONE-375, observer.particles.koide_table) reads the SIDES of the
       fused Yukawa pair; the tick shares of the pair, of its parts and of their mediant give no 2/9;
   P7  every law that calls the projection on a root, with the pair it reads.
 
@@ -146,7 +146,7 @@ def test_the_ticks_follow_from_the_sides_not_the_sides_from_the_ticks() -> None:
 # ---- P5: the letter's u = 1/3 ------------------------------------------------------------------------------------------
 
 def test_the_projections_one_third_stands_in_both_pairs() -> None:
-    """The projection's u = 1/3 at eta = (ln 2)/2 (CRY-NEW-369; tests/modem/test_first_numbers_modem.py reads the sides):
+    """The projection's u = 1/3 at eta = (ln 2)/2 (ONE-354; tests/modem/test_first_numbers_modem.py reads the sides):
     in the sides it is the X roots' |u_s|, in the ticks the gluons' |u|; the transcendental is the same, the roots are
     not."""
     tick_third = {a for a in ROOTS if abs(TP.tick_u(a)) == Fraction(1, 3)}
@@ -158,7 +158,7 @@ def test_the_projections_one_third_stands_in_both_pairs() -> None:
 # ---- P6: the decisive test, the leptons' phase --------------------------------------------------------------------------
 
 def test_the_leptons_phase_reads_the_sides_of_the_fused_pair() -> None:
-    """The phase arg c = delta of CRY-NEW-390 (observer.particles.koide_table.phase, hand_pairing's rule) on the Yukawa pairs
+    """The phase arg c = delta of ONE-375 (observer.particles.koide_table.phase, hand_pairing's rule) on the Yukawa pairs
     the lifted day joins, (a, b) = (doublet, singlet), fused into a + b:
         leptons  30 pairs, a + b: sides (9, 18), sigma_e sigma_o = 2/9 = delta;   ticks (12, 18), alpha omega = 6/25;
         down     90 pairs:        sides (25, 26),                 650/2601 = delta; ticks (8, 22),         44/225;

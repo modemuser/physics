@@ -288,7 +288,7 @@ def test_target_the_central_term_gives_each_light_one_electrons_energy() -> None
 
 # ------------------------------------------------------------------------------------------ 5. the rings and edges
 def test_the_rings_of_five_and_ten_are_e9s_coxeter_orbits_by_their_clocks() -> None:
-    """The owner's raster (the screen, CRY-NEW-56): rings of five and of ten. The tick w (E9's Coxeter element, its
+    """The owner's raster (the screen, ONE-056): rings of five and of ten. The tick w (E9's Coxeter element, its
     finite part) splits E8 = V1 + V2 + V3 + V5 (clocks of period 1, 2, 3, 5); a root's ring length is the lcm of the
     periods of the clocks it has a part in. Rings of five: no period-2 or 3 part (6 rings, 30 roots, the five chronons
     of the screen among them); rings of ten: a period-2 and a period-5 part and no period-3 part (4 rings)."""
@@ -303,7 +303,7 @@ def test_the_rings_of_five_and_ten_are_e9s_coxeter_orbits_by_their_clocks() -> N
 
 
 def test_the_screens_ten_is_the_five_with_its_opposites_an_orbit_of_minus_the_tick() -> None:
-    """The screen's ring of ten (the five chronons shown and their opposites, CRY-NEW-56) is one orbit of -w, the tick
+    """The screen's ring of ten (the five chronons shown and their opposites, ONE-056) is one orbit of -w, the tick
     times E8's central element -1 (the longest element of W(E8), C on the roots): (-w)^5 chi = -chi."""
     from physics.modem import screen
     five = [e8.Root(c) for c in screen.five_chi()]
@@ -537,66 +537,24 @@ def test_the_level_one_states_grow_by_cardys_formula() -> None:
 
 
 def _e8_ball_counts(n_max: int) -> list[tuple[int, int]]:
-    """Exact (inside, crossing) for E8 balls |x|^2 <= 2n, n = 1..n_max, via E8 = D8 union (D8 + s) and one fixed root
-    r0 = (1, 1, 0..0) (all 240 roots lie in one W(E8) orbit, so each root sees the same <x, r> distribution on |x|^2 = 2k)."""
-    m2 = 2 * n_max
-    e, o = np.zeros(m2 + 1, dtype=np.int64), np.zeros(m2 + 1, dtype=np.int64)
-    for m in range(math.isqrt(m2) + 1):
-        (e if m % 2 == 0 else o)[m * m] += 1 if m == 0 else 2
-    e6, o6 = np.zeros(m2 + 1, dtype=np.int64), np.zeros(m2 + 1, dtype=np.int64)
-    e6[0] = 1
-    for _ in range(6):
-        e6, o6 = (np.convolve(e6, e)[:m2 + 1] + np.convolve(o6, o)[:m2 + 1],
-                  np.convolve(e6, o)[:m2 + 1] + np.convolve(o6, e)[:m2 + 1])
+    """The package's count by shells (physics.math.e8.bracket.ball_counts_by_shells)."""
+    return B.ball_counts_by_shells(n_max)
 
-    te, to = np.zeros(n_max + 1, dtype=np.int64), np.zeros(n_max + 1, dtype=np.int64)
-    m_bound = math.isqrt(2 * n_max) + 2
-    for m in range(-m_bound, m_bound + 1):
-        t = ((2 * m + 1) ** 2 - 1) // 8
-        if t <= n_max:
-            (te if m % 2 == 0 else to)[t] += 1
-    he6, ho6 = np.zeros(n_max + 1, dtype=np.int64), np.zeros(n_max + 1, dtype=np.int64)
-    he6[0] = 1
-    for _ in range(6):
-        he6, ho6 = (np.convolve(he6, te)[:n_max + 1] + np.convolve(ho6, to)[:n_max + 1],
-                    np.convolve(he6, to)[:n_max + 1] + np.convolve(ho6, te)[:n_max + 1])
 
-    umax = int(math.ceil(2 * math.sqrt(n_max))) + 2
-    dist = np.zeros((n_max + 1, 2 * umax + 1), dtype=object)
-    dist[:] = 0
-    lim = int(math.isqrt(m2)) + 1
-    for x1 in range(-lim, lim + 1):
-        for x2 in range(-lim, lim + 1):
-            n12 = x1 * x1 + x2 * x2
-            if n12 > m2:
-                continue
-            src6 = e6 if (x1 + x2) % 2 == 0 else o6
-            u = x1 + x2
-            for k in range(n_max + 1):
-                rem = 2 * k - n12
-                if 0 <= rem <= m2:
-                    dist[k, u + umax] += int(src6[rem])
-    for m1 in range(-lim - 1, lim + 1):
-        for m2_ in range(-lim - 1, lim + 1):
-            s = ((2 * m1 + 1) ** 2 + (2 * m2_ + 1) ** 2 - 2) // 8
-            if 1 + s > n_max:
-                continue
-            src6 = he6 if (m1 + m2_) % 2 == 0 else ho6
-            u = m1 + m2_ + 1
-            for k in range(1 + s, n_max + 1):
-                dist[k, u + umax] += int(src6[k - 1 - s])
-
-    out = []
-    for n in range(1, n_max + 1):
-        inside = int(dist[:n + 1, :].sum())
-        crossing = sum(ROOT_COUNT * int(dist[k, max(0, n - k + umax):].sum())
-                       for k in range(n + 1) if n - k <= umax)
-        out.append((inside, crossing))
-    return out
+def test_the_area_bound_holds_to_a_ball_the_package_names() -> None:
+    """Fact (the record of the area bound's crossover; recomputed independently on 19 Dec with no import from the
+    package): S = inside * ln 248 <= A/4 = crossing/4 holds for every ball n = 1..159 and fails at n = 160. The
+    package names both balls (the sheets and the papers print them from here), and the two counts by shells at the
+    crossover are the ones the independent computation gave."""
+    assert (B.area_bound_holds_to(), B.area_bound_fails_from()) == (159, 160)
+    counts = B.ball_counts_by_shells(160)
+    assert counts[158] == (41_998_456_321, 926_768_406_000) and counts[159] == (43_130_914_081, 948_466_573_680)
+    log_dim = math.log(B.dimension())
+    assert all(i * log_dim <= c / 4 for i, c in counts[:159]) and counts[159][0] * log_dim > counts[159][1] / 4
 
 
 def test_e8_ball_counts_match_bfs_for_small_balls() -> None:
-    """Fact (CRY-NEW-524, CRY-NEW-587): exact (inside, crossing) counts for E8 balls |x|^2 <= 2n, n = 1, 2, 3,
+    """Fact (ONE-457, ONE-519): exact (inside, crossing) counts for E8 balls |x|^2 <= 2n, n = 1, 2, 3,
     match both the direct BFS ball_counts and the theta-series helper _e8_ball_counts."""
     expected = [(241, 43_920), (2_401, 363_600), (9_121, 1_223_760)]
     got_bfs = [B.ball_counts(n) for n in (1, 2, 3)]
@@ -735,7 +693,7 @@ def test_target_the_electron_and_its_light_have_one_frequency() -> None:
 def test_the_levels_give_a_continuum_of_frequencies_to_bodies_and_none_to_light() -> None:
     """E9's levels, read through the spectral parameter z = e^(2 pi i phi) (a state spread over the levels a + n delta with
     phase phi a level): the tick at z (node 0 lifted with E_-theta t, E_theta t^-1 at t = z) has
-    w(z)^DAY E_a = s_a z^(-f(a)) E_a, f(a) = the day sum (the level moves n -> n - f a day, CRY-NEW-2): the levels give every root with a steady part (f != 0) a
+    w(z)^DAY E_a = s_a z^(-f(a)) E_a, f(a) = the day sum (the level moves n -> n - f a day, ONE-002): the levels give every root with a steady part (f != 0) a
     frequency f(a) phi / DAY a tick on top of its ring's, any value as phi runs; light (+-u2, f = 0) and the neutral
     rings keep theirs (0 and 1/2 for light, for every phi). The levels give bodies a continuum, light none."""
     for phi in (F(1, 7), F(2, 9)):

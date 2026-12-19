@@ -18,7 +18,7 @@ Code: `physics/machine/two_ticks.py`, tests `physics/tests/machine/test_two_tick
 - `seen.py generations Coxeter`: HL-15 (order four on nodes 7, 8 and the affine node: day sums one apart along four
   generations), HL-28 (three copies alike and a fourth apart), HL-102 (c^15 = -1 negates every charge), CRY-973 (the
   tick as three clocks in all 256 orders; the clocks are NOT the old labels' weak, colour, long arm, in any order),
-  CRY-1534, CRY-1590. `seen.py unification running`: CRY-NEW-360 (run 2543, modem.unification: b = (41/10, -19/6, -7)
+  CRY-1534, CRY-1590. `seen.py unification running`: ONE-345 (run 2543, modem.unification: b = (41/10, -19/6, -7)
   counted on the roots; from the machine's own couplings (modem.tick_laws) 1/alpha = (294/5, 30, 10) the meetings are at 432/109 (1-2),
   488/111 (1-3), 120/23 (2-3) turns; H-139 not evaded).
 - Run 2597 (commit 513b1da0, tests/machine/test_two_coxeter_elements.py): W in class A4 + A2 + A1, c ~ W_2 (x) W_3 (x) W_5
@@ -29,7 +29,7 @@ Code: `physics/machine/two_ticks.py`, tests `physics/tests/machine/test_two_tick
   C4 = s_0 s_8 s_7 (four roots, day sums F .. F+3). Both are used here.
 
 New relative to these: the label action of the powers of c (none recorded), W^15's pair named, the classes of
-W(E8) with clocks d | 30 and their one-reflection links, the measured couplings' meetings (CRY-NEW-360 ran from the
+W(E8) with clocks d | 30 and their one-reflection links, the measured couplings' meetings (ONE-345 ran from the
 machine's couplings, not from the measured values), and the W-ring / c-ring table.
 
 ## Predictions (written before computing)

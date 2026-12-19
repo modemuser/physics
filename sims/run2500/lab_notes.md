@@ -19,13 +19,13 @@ thermo/temperature.py, thermo/entropy.py, tests/atoms/test_binding.py (read only
 
 ## Results
 All four predictions held on first run after the functions existed (the tests first failed on the missing functions).
-- CRY-NEW-320 temperature (tests/thermo/test_temperature.py): pair ratio (E_o^a+E_o^b)/(E_e^a+E_e^b), mediant, equals
+- ONE-316 temperature (tests/thermo/test_temperature.py): pair ratio (E_o^a+E_o^b)/(E_e^a+E_e^b), mediant, equals
   both at equal ratio, kept by every recoil of ROOTS[::4]. Holds.
-- CRY-NEW-321 entropy (tests/thermo/test_entropy.py): E h(E_e/E) >= parts, mixing gain 0 iff equal temperature, ways
+- ONE-317 entropy (tests/thermo/test_entropy.py): E h(E_e/E) >= parts, mixing gain 0 iff equal temperature, ways
   multiply. Holds.
-- CRY-NEW-322 time (tests/modem/test_modem.py): both back iff k multiple of lcm of periods; bonded sum's period divides.
+- ONE-318 time (tests/modem/test_modem.py): both back iff k multiple of lcm of periods; bonded sum's period divides.
   Holds.
-- CRY-NEW-323 distance (tests/modem/test_places.py): year drift (f_a - f_b)(1,1,1,1) by stepping two places. Holds.
+- ONE-319 distance (tests/modem/test_places.py): year drift (f_a - f_b)(1,1,1,1) by stepping two places. Holds.
 ## Slips
 - First entropy test line was garbled (a stray *0 term); simplified. Sheet tool needs the venv python (scipy).
 - The pair's ways product is the independent-days count: it says nothing yet about a bonded pair, whose day is the sum

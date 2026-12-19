@@ -2,7 +2,7 @@
 
 ## Searched first
 registry: 'electron nucleus balance', 'electron swap nucleon', 'seesaw' (only the neutrino seesaw, unrelated),
-'electron cannot merge', 'atom closed electron place': nothing. New relative to CRY-NEW-143 (run 2359: nucleons that
+'electron cannot merge', 'atom closed electron place': nothing. New relative to ONE-143 (run 2359: nucleons that
 walk, no electrons). Roots (computed 13 Dec): e_R = -h (minus a place), e_L = -p, p + e_L = 0 = n + nu, h + e_L = n.
 
 ## The rule (the picture of 13 Dec)

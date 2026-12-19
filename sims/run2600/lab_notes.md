@@ -1,6 +1,6 @@
 # Run 2600: trinification in the fused hour: E9's node breaks it, three families as E8 > E6 x SU(3), equal couplings
 
-The owner, 15 Dec: "put this into code". Run 2599 (CRY-NEW-417) left two leads: (1) a Coxeter element c* whose hour
+The owner, 15 Dec: "put this into code". Run 2599 (ONE-402) left two leads: (1) a Coxeter element c* whose hour
 c*^10 = w is four turns of three at once on four orthogonal A2s (colour, family, SU(3)_L, SU(3)_R): trinification with a
 family SU(3); (2) the tick's hour W^10 turns colour only (Phi_1^6 Phi_3). Here both become tests, and a failure is a result.
 
@@ -13,7 +13,7 @@ free with ls). Imports `physics.machine.two_ticks` (run 2599), `physics.particle
 - `registry.py find trinification`: CRY-1098 (batch 12: 11200 sets of four orthogonal A2 in E8, each gives
   248 = 32 + 8 x 27, the 216 roots in four conjugate pairs 27 + 27bar; in the OLD labels exactly one set holds the old
   colour and the old family A2; neither turn keeps any set), CRY-1123 (Lean, one quad: 24 + 8 x 27 by residues mod 3),
-  CRY-NEW-417 (run 2599).
+  ONE-402 (run 2599).
 - `find E6 family SU(3)`: 0 records. `find E6 27 family`: MAT-145 (proven, tower node order: 240 = 72 + 6 + 81 + 81,
   the turn s_8 after s_theta carries three blocks of 27), MAT-149 (lead: four commuting A2s of E8, the 62208 symmetries
   keeping them permute them in all 24 ways; colour and family told apart only by the node order), CRY-558 (A2 = E6-perp

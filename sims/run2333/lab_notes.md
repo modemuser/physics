@@ -3,14 +3,14 @@ Run 2332 found the screen's image of a thing is its summed charges, the far view
 What the sum throws away, close up: places (the cloud) and the modes at a place (run 2323).
 ## Searched
 registry 'unpaired valence', 'open shell radical', 'Hund', 'multiplicity ground term', 'enclosed charge cloud' (none on
-point). Package: matter.atom.net_atom_states (the net's 1s, 2s, 2p, CRY-NEW-22), quantum.born (run 2328),
-quantum.fermions.place_spin / net_spin (run 2323), manybody's CRY-NEW-30 (two signed walkers: singlet above triplet in
-1s2s and 1s2p, that is the exchange sign behind Hund's first rule) and CRY-NEW-31 (lithium's third electron in 2s).
+point). Package: matter.atom.net_atom_states (the net's 1s, 2s, 2p, ONE-022), quantum.born (run 2328),
+quantum.fermions.place_spin / net_spin (run 2323), manybody's ONE-030 (two signed walkers: singlet above triplet in
+1s2s and 1s2p, that is the exchange sign behind Hund's first rule) and ONE-031 (lithium's third electron in 2s).
 Data already local: registry/data/nist_ionization_energies.csv, column 'Ground Level' (e.g. 2S<1/2>, 1S0).
 ## Put in
 - The order the places of an atom fill: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p (Madelung's; CRY-2000 read it from the
   Thomas-Fermi atom; here taken as given).
-- Hund's first rule as a reading of the exchange sign (CRY-NEW-30): within a level of several places, open modes take
+- Hund's first rule as a reading of the exchange sign (ONE-030): within a level of several places, open modes take
   the same spin.
 ## Predicted
 V1. Hydrogen on the net, by the Born rule: the charge inside radius r, Q(r) = 1 - sum_{|x| < r} |psi_1s(x)|^2, is 1 at
@@ -45,7 +45,7 @@ V3. H2: the two atoms' open modes close one place, the bonding level, as the sin
 What makes hydrogen reactive and helium inert is not in the screen's sum of labels; it is in the modes at a place:
 H, Li, Na, B, Al, F, Cl, open by one; C, Si, O, S by two; N, P by three; the noble gases and Be, Mg closed. That is the
 valence column of the table's first three rows, read off the sixteen's two modes with nothing fitted. Put in: the fill
-order and Hund's rule (read from the exchange sign of CRY-NEW-30, not derived from it here).
+order and Hund's rule (read from the exchange sign of ONE-030, not derived from it here).
 ## Slip
 I predicted V1 against the nominal a_B; the net's 1s has its own, smaller size. Recorded, not chased.
 ## Next

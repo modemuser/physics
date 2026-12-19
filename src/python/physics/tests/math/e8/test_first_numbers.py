@@ -28,7 +28,7 @@ def test_the_clocks_with_their_parts() -> None:
 def test_where_each_square_root_is_first_built() -> None:
     """Born, each storey alone (the rule: its own clocks, run 2521, and its own diagram): sqrt-3 at E3, sqrt5 at E4, i
     and sqrt2 at E5, sqrt3 (clock of twelve) and sqrt6 (diagram, 2 cos(pi/12)) at E6, sqrt15 at E8 (diagram,
-    2 cos(pi/30)); sqrt10 and sqrt7 at no storey up to E16. With the parts (the count beside the rule, CRY-NEW-369):
+    2 cos(pi/30)); sqrt10 and sqrt7 at no storey up to E16. With the parts (the count beside the rule, ONE-354):
     sqrt-3 at E3; sqrt5 (phi) at E4; i, sqrt2, sqrt3, sqrt6, sqrt10, sqrt15 at E5; sqrt7 never."""
     qs = (-3, 5, -1, 2, 3, 6, 10, 15, 7)
     assert {q: F.birth(q) for q in qs} == {-3: 3, 5: 4, -1: 5, 2: 5, 3: 6, 6: 6, 10: None, 15: 8, 7: None}

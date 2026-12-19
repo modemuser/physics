@@ -5,7 +5,7 @@ Exploring, one round; a candidate with a constant taken from the data is a guide
 
 ## The question
 
-Run 2572 (CRY-NEW-386, `nuclei/rotor.py`): R42 = E(4+)/E(2+) over 619 even-even nuclides has a vibrator hump and a
+Run 2572 (ONE-371, `nuclei/rotor.py`): R42 = E(4+)/E(2+) over 619 even-even nuclides has a vibrator hump and a
 rotor hump; it is near 2 at the chart's closures and rises with the chart's open-layer impurity X = x(Z) x(N),
 x = 4 f (s - f)/s^2 (Spearman +0.73); the pile's rigid moment, E_rig(A) = 3 hbar^2 / I_pile(A), gives the heavy rotors'
 E(2+) within a median 1.03. The package's nucleus is a sphere, so H-119 (first 2+ energies) is broken
@@ -25,7 +25,7 @@ E(2+) and R42 for every even-even nuclide; compare with the measured levels by r
   borrowed selector (largest C2).
 - CRY-2032, CRY-2033, CRY-2052, CRY-2053 (runs 2209 to 2217): the shell-correction minimum of the walk's shells with
   a textbook liquid drop: rare earths beta2 about 0.28, actinides 0.23; about twenty put-ins; outside the package.
-- CRY-NEW-386 (run 2572): the starting point above.
+- ONE-371 (run 2572): the starting point above.
 Nothing in the package computes a deformation, a quadrupole moment or an excitation energy (grep: no beta2, no
 quadrupole outside config and thermo).
 

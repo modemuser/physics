@@ -3,21 +3,21 @@
 ## Searched first
 
 - registry.py find: drip, heaviest, crust, neutron star, oganesson, superheavy.
-- Found: CRY-NEW-382 (run 2567, physics.nuclei.established): the chart's neutron border for He to Mg (4, 6, 8, 10,
+- Found: ONE-367 (run 2567, physics.nuclei.established): the chart's neutron border for He to Mg (4, 6, 8, 10,
   10, 14, 16, 16, 20, 20, 22), exact at O only, and a prediction beyond Al (Ca 42, Fe 52, Sn 112, Pb 184, U 206); the
   chart closes at 184 (the two-neutron gap of the even elements 110 to 124 peaks there). Its drip target
   (tests/nuclei/test_established_nuclei.py::test_target_H110_the_drip_line_is_the_measured_one) reads the drip from
   the masses (S_n, S_2n); it stays as it is.
 - CRY-1868 (the closure count on E8, ending 184 = 240 - 56), CRY-1871 (no closure at 184 decided; masses end at 160
   neutrons, alpha energies at 177; with the end of the layer at 184 the chart's Q_alpha for N = 170 to 177 misses by
-  +0.02 MeV on average, 0.39 mean miss), CRY-1884, CRY-1897, CRY-1869, CRY-1870, CRY-NEW-442 (the chart: two fitted
+  +0.02 MeV on average, 0.39 mean miss), CRY-1884, CRY-1897, CRY-1869, CRY-1870, ONE-427 (the chart: two fitted
   numbers, median 0.13 per cent on 2539 IAEA nuclides).
 - slots.carrier_closures on the first eight places: 2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240:
   the layers by the count end at 184, and the 56 movers (the centre, named by no place) close the root system at 240.
 - No record on: the end of the table, the proton drip, the existence of oganesson-294 as a target, two end nuclei
   fusing or touching, a crystal of nuclei, a ball of it.
 
-New relative to CRY-NEW-382: the proton side, the drip read from what was observed (the decay modes in the IAEA file),
+New relative to ONE-367: the proton side, the drip read from what was observed (the decay modes in the IAEA file),
 the end of the whole table (Z, N, A), the separations at the end, fusing and touching, the ball.
 
 ## What is tested, and why
@@ -39,7 +39,7 @@ sides; the measured alpha energies of the heaviest chains to N = 177 (IAEA qa co
 - Z_max set by the chart (the push: proton drip meets neutron drip), 150 to 200; N_max set by the count at 240 (the
   chart's neutron border passes 240 before the proton drip closes the table); A_max about 400 to 440.
 - Og-294 held by the chart: yes (the chart's border for U is 206 neutrons; 176 is well inside).
-- Light drip lines: the neutron border as CRY-NEW-382 (exact at O only); the proton side closer (the push is
+- Light drip lines: the neutron border as ONE-367 (exact at O only); the proton side closer (the push is
   counted), exact for 3 to 5 of He to Ne.
 - Q_alpha to N = 177: within 0.5 MeV on average, not within 0.1 MeV each (CRY-1871: mean miss 0.39).
 - Q_alpha across N = 184 (a prediction, not a target): a jump of 1.5 to 3 MeV between N = 184 and 186 for Z = 114 to
@@ -83,7 +83,7 @@ sides; the measured alpha energies of the heaviest chains to N = 177 (IAEA qa co
 Targets:
 - Og-294 inside the end: REACHED (green; 118 <= 146, 176 <= 240, held with S_p 1.89, S_n 8.64, S_d 8.09 MeV).
 - Neutron drip He to Ne (last bound seen, IAEA decay modes and masses), chart/seen: 4/6, 6/8, 8/10, 10/14, 10/16,
-  14/16, 16/16, 16/22, 20/24: exact at O only; the chart's border is short by 2 to 6 everywhere else (as CRY-NEW-382).
+  14/16, 16/16, 16/22, 20/24: exact at O only; the chart's border is short by 2 to 6 everywhere else (as ONE-367).
   Expected failure.
 - Proton drip Li to Ne, chart/seen: 3/3, 3/3, 4/3, 4/3, 6/5, 5/5, 7/8, 7/7: exact at Li, Be, O, Ne (4 of 8); one
   neutron off at B, C, N, F. Expected failure.
@@ -98,7 +98,7 @@ Q_alpha(186) - Q_alpha(184) is the only clear rise of the two-neutron steps N = 
 
 Against the predictions: Z_max 146 (predicted 150 to 200: FAILED, a little low); N_max = 240 by the count (held);
 A_max 386 (predicted 400 to 440: FAILED); Og-294 held (held); proton drip 3 to 5 exact (held, 4); neutron drip as
-CRY-NEW-382 (held); alpha mean miss under 0.5 (held, 0.37), not each within 0.1 (held); the 184 jump 1.5 to 3 MeV for
+ONE-367 (held); alpha mean miss under 0.5 (held, 0.37), not each within 0.1 (held); the 184 jump 1.5 to 3 MeV for
 Z = 114 to 120 (FAILED in part: 0.8 to 2.2; at 116 and 118 below 1.5); S_alpha < 0 at the end (held), S_p, S_n, S_d > 0
 (held, S_p only 0.83); fusing forbidden by the count and below by hundreds of MeV (held, 2035); touching: pull 'a few
 PAIR, tens of MeV' (FAILED: 24 pairs, 127 MeV) but the push wins by twelve times (held); density 1.5e17 (held), ball

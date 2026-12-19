@@ -19,7 +19,7 @@ subtitle *Einstein, Dirac, Schrödinger and Bell on one ladder, from quarks to w
   of kind "interpretation" or a record marked so).
 - A test is written `<module under physics.tests>::<function>`, e.g. `laws.test_laws::test_CRY_088_dirac`. Every test
   named here was run on 15 Dec and passes (or, in section 6, returns its expected failure).
-- Records are ids of `registry/results/crystal.jsonl` (`CRY-nnn`, `CRY-NEW-nnn`).
+- Records are ids of `registry/results/crystal.jsonl` (`CRY-nnn`, `ONE-nnn`).
 - Symbols, one meaning each in all four levels (15 Dec, from the letter's writers): $\theta$ the modem's latitude,
   $\vartheta$ E8's highest root, $\eta$ the rapidity ($u = \tanh\eta$), $\varphi$ the golden ratio, $r$ the isotropic
   radius, $R = r\psi^2$ the areal one, $b$ the day vector, $\beta_d$ a brightness, $w$ for $1/R$ in the orbit equation.
@@ -40,15 +40,15 @@ $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four nul
 **Claims:**
 
 - The first $n$ nodes give $E_n$; $\det C(E_n) = 9 - n$ from $n = 3$ (det 1, 2, 4 for $E_0$, $E_1$, $E_2$). Lean
-  CRY-1346, CRY-1437 ($n = 6$ to $12$); computed exactly CRY-NEW-351 ($n = 3$ to $16$).
+  CRY-1346, CRY-1437 ($n = 6$ to $12$); computed exactly ONE-336 ($n = 3$ to $16$).
   `test_paper::test_det_of_En_is_9_minus_n_CRY_1346_1437`, `e8.test_series_overview::test_det_of_the_form_is_nine_minus_n_from_e3`.
 - Three regimes: positive definite to $E_8$, degenerate at $E_9$ (one null direction $\delta$), Lorentzian from
   $E_{10}$; the Coxeter element turns (finite order), shears, then stretches. Lean CRY-1437; computed exactly
-  CRY-NEW-351. `observer.test_series_overview_observer::test_the_form_is_positive_then_degenerate_then_lorentzian`,
+  ONE-336. `observer.test_series_overview_observer::test_the_form_is_positive_then_degenerate_then_lorentzian`,
   `modem.test_series_overview_modem::test_the_coxeter_element_turns_then_shears_then_stretches`,
   `e8.test_series_overview::test_roots_finite_to_e8_then_infinite_and_imaginary`.
 - The storeys below the holon: $E_0$ holds only $1$; what each of $E_1 \dots E_7$ gives first (shares, clocks,
-  $\varphi$ at $E_4$, $\sqrt2$, $\sqrt3$ at $E_5$). Computed exactly CRY-NEW-400, CRY-NEW-401.
+  $\varphi$ at $E_4$, $\sqrt2$, $\sqrt3$ at $E_5$). Computed exactly ONE-385, ONE-386.
   `test_storeys_below::test_e0_cannot_hold_higher_durations_or_tick_laws`,
   `e8.test_first_numbers::test_where_each_square_root_is_first_built`,
   `e8.test_series_overview::test_the_one_gives_every_quantity_one`.
@@ -73,7 +73,7 @@ $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four nul
   CRY-1619.
 - Every vector of $E_{12}$ is one of $E_8$ plus a whole combination of the four links, lengths adding. Lean CRY-1656.
 - The tick on $E_8 \oplus L_4$ is one isometry of $E_{12}$: $T_j n_k = n_k + n_j + \theta$ for $k \ne j$. Lean CRY-1057;
-  computed CRY-NEW-235, CRY-NEW-236, CRY-NEW-237. `modem.test_e12_tick::test_it_sends_the_other_links_to_n_k_plus_n_j_plus_theta`,
+  computed ONE-235, ONE-236, ONE-237. `modem.test_e12_tick::test_it_sends_the_other_links_to_n_k_plus_n_j_plus_theta`,
   `modem.test_e12_tick::test_it_keeps_e12s_form_and_moves_a_place_by_g_plus_s`,
   `modem.test_e12_tick::test_one_tick_three_forms_machine_modem_observer`.
 - A step that turns the links into one another exists for 1, 2, 4, 8 links only: $1+1$ at $E_{10}$, $3+1$ at
@@ -86,7 +86,7 @@ $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four nul
   departure from Lorentz is at fourth order. Lean CRY-065, CRY-075, CRY-168. `laws.test_laws::test_CRY_065_light_cone`,
   `laws.test_laws::test_CRY_075_lorentz_transformations`, `laws.test_laws::test_CRY_168_lorentz_violation_on_a_net`.
 - Above $E_{12}$: Minkowski kinematics on $k = n - 8$ links in $d = n - 9$ directions, and why only $d = 3$ holds the
-  standard constants. Computed CRY-NEW-403, CRY-NEW-405. `spacetime.test_higher::test_link_kinematics_and_light_speed_in_d_space_directions`,
+  standard constants. Computed ONE-388, ONE-390. `spacetime.test_higher::test_link_kinematics_and_light_speed_in_d_space_directions`,
   `spacetime.test_higher::test_d_equals_3_uniqueness_cannot_be_above_e9`.
 
 Count: 18 claims.
@@ -117,9 +117,9 @@ $$\langle n_i, n_j\rangle = -1\ (i \ne j),\quad \langle n_i, n_i\rangle = 0, \qq
   `lorentz.tex`; `book/matter-on-the-four-links/mass-shell.tex`; `book/the-chronon/chi.tex`, `chi-and-its-opposite.tex`.
   (No book file carries a `\fromspine` mark; all were last edited 11 to 13 Dec.)
 - Stale: `book/the-storeys-above/turn-above-e8.tex` (13 Dec) and `book/a-frame-the-holon/one-e8-at-every-place.tex`
-  (13 Dec): the tick as one isometry of $E_8 \oplus L_4$ with its full off-diagonal block (CRY-NEW-235 to 237, 14 Dec)
-  is not in them; the E series as one table $E_0$ to $E_{16}$ (CRY-NEW-351, 14 Dec) and the storeys below the holon
-  (CRY-NEW-400, 401) are in no book section. `e9-.../the-hinge.tex` and `opening.tex` use the old word "hinge" for the
+  (13 Dec): the tick as one isometry of $E_8 \oplus L_4$ with its full off-diagonal block (ONE-235 to 237, 14 Dec)
+  is not in them; the E series as one table $E_0$ to $E_{16}$ (ONE-336, 14 Dec) and the storeys below the holon
+  (ONE-385, 401) are in no book section. `e9-.../the-hinge.tex` and `opening.tex` use the old word "hinge" for the
   modem: rename in the rewrite.
 
 **Notes for the book:** "The universe is one matrix" with its correction: the tick as one block matrix on
@@ -185,18 +185,18 @@ trinification with $\sin^2\theta_W = 3/8$.
   `test_textbook_labels::test_every_swap_of_two_names_breaks_the_machine`.
 - Three generations alike and a fourth apart. Lean CRY-809.
 - The forces are the clocks: hypercharge on the steady clock ($b_1 = 6Y^2/5$), weak isospin on the clock of two,
-  colour on the clock of three. Computed exactly CRY-NEW-252. `modem.test_forces::test_each_force_is_one_clock`.
+  colour on the clock of three. Computed exactly ONE-252. `modem.test_forces::test_each_force_is_one_clock`.
 - The one-loop coefficients counted on the roots are the textbook's. Computed exactly.
   `modem.test_unification::test_the_coefficients_from_the_roots_are_the_textbooks`.
 - Trinification: the fused hour is the tick's hour times three turns of three; the family $A_2$'s centraliser is
-  $E_6$; the roots split as $E_6$, the family and six 27s; each family is one weight and one 27. Computed CRY-NEW-419.
+  $E_6$; the roots split as $E_6$, the family and six 27s; each family is one weight and one 27. Computed ONE-404.
   `machine.test_trinification::test_the_fused_hour_is_the_ticks_hour_times_three_turns`,
   `machine.test_trinification::test_the_family_a2s_centraliser_is_e6`,
   `machine.test_trinification::test_the_roots_split_as_e6_the_family_and_six_twenty_sevens`,
   `machine.test_trinification::test_each_family_is_one_weight_and_one_twenty_seven`.
 - Hypercharge lies in the weak and right $A_2$ (weak part $1/3$, right part $4/3$ of $|T_3|^2$), so where the
   couplings are equal $\sin^2\theta_W = 3/8$; the same $3/8$ from the hub at full symmetry. Lean CRY-010; computed
-  CRY-NEW-419. `machine.test_trinification::test_hypercharge_lies_in_the_weak_and_right_a2`,
+  ONE-404. `machine.test_trinification::test_hypercharge_lies_in_the_weak_and_right_a2`,
   `machine.test_trinification::test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths`,
   `laws.test_laws::test_CRY_010_hub_three_eighths`.
 - The tick's half turn is the reflection in the W root. Computed exactly.
@@ -234,10 +234,10 @@ $$\sin^2\theta_W = \frac{|T_3|^2}{|T_3|^2 + |Y_{\rm weak}|^2 + |Y_{\rm right}|^2
   `book/generations/one-generation.tex`, `three-and-a-fourth.tex`; `book/modulation-bits-in-a-wave-out/four-waves.tex`;
   `book/the-tick-one-loop-of-nine-reflections/tick-taken-apart.tex`, `ticks-and-events.tex`.
 - Stale: `book/the-day-thirty-ticks-kinds-and-charges/turn-three-clocks.tex` (13 Dec): has the clocks, not the tensor
-  product $c = W_2 \otimes W_3 \otimes W_5$ nor trinification (CRY-NEW-419, 15 Dec) nor the forces as clocks
-  (CRY-NEW-252, 14 Dec). `book/the-roots-of-e8-what-the-chronon-passes/cuts-of-e8.tex` names trinification as a cut
+  product $c = W_2 \otimes W_3 \otimes W_5$ nor trinification (ONE-404, 15 Dec) nor the forces as clocks
+  (ONE-252, 14 Dec). `book/the-roots-of-e8-what-the-chronon-passes/cuts-of-e8.tex` names trinification as a cut
   only. `book/generations/generations-on-a-ring.tex` (13 Dec): lacks the family triangle seen from the side and the
-  rolling (CRY-NEW-420, 422, 425, 15 Dec).
+  rolling (ONE-405, 422, 425, 15 Dec).
 
 **Notes for the book:** "Cite the affine Coxeter literature in day-of-thirty.tex": the spectrum
 $\Phi_1\Phi_2\Phi_3\Phi_5$ and order 30 at every ordering are classical (the Coxeter polynomial of an extended Dynkin
@@ -283,32 +283,32 @@ its radiation follows Page's curve.
   `spacetime.test_horizons::test_hawking_surface_gravity_from_the_clock`, `spacetime.test_horizons::test_hawking_outgoing_light_peels_at_kappa`.
 - Jacobson: $\delta Q = T\,dS$ on a local horizon, with Unruh's $T = \kappa/2\pi$ and $S = A/4$ from the net's shell
   counts, forces $R_{ab}k^ak^b = 8\pi G\, T_{ab}k^ak^b$; null directions force a multiple of the metric; Bianchi fixes it
-  up to $\Lambda$; $\Lambda$ is de Sitter's. Computed CRY-NEW-426; Jacobson's principle borrowed
+  up to $\Lambda$; $\Lambda$ is de Sitter's. Computed ONE-411; Jacobson's principle borrowed
   (`law_clausius_local_horizon`). `spacetime.test_jacobson::test_clausius_on_a_local_horizon_gives_eight_pi_G`,
   `spacetime.test_jacobson::test_einstein_from_horizons`, `spacetime.test_jacobson::test_bekenstein_quarter_from_the_shell_counts`,
   `spacetime.test_jacobson::test_null_directions_force_a_multiple_of_the_metric`, `spacetime.test_jacobson::test_bianchi_fixes_f_up_to_lambda`,
   `spacetime.test_jacobson::test_lambda_is_de_sitters_horizon`, `spacetime.test_jacobson::test_dust_ball_to_first_order`.
 - Hawking's temperature $T_H = \kappa/2\pi = 1/(8\pi M)$ from the crowd's count along outgoing light; the spectrum is
-  thermal; Unruh's reader and Tolman at the stop. Computed CRY-NEW-424.
+  thermal; Unruh's reader and Tolman at the stop. Computed ONE-409.
   `spacetime.test_evaporation::test_hawking_temperature_from_the_crowds_count`,
   `spacetime.test_horizons::test_hawking_thermal_spectrum_is_the_crowds_share`,
   `spacetime.test_horizons::test_unruh_reader_weight`, `spacetime.test_horizons::test_unruh_tolman_at_the_clocks_stop`.
-- Bekenstein–Hawking $S = A/4$; Gibbons–Hawking for de Sitter. Computed CRY-NEW-426.
+- Bekenstein–Hawking $S = A/4$; Gibbons–Hawking for de Sitter. Computed ONE-411.
   `spacetime.test_horizons::test_bekenstein_hawking_area_over_four`, `spacetime.test_horizons::test_gibbons_hawking_de_sitter_against_the_count`.
 - Evaporation: Stefan–Boltzmann from whole counts, luminosity $1/(15360\pi M^2)$, lifetime $5120\pi M^3$ (photons
-  only, geometric optics), negative heat capacity, Zurek's $4/3$. Computed CRY-NEW-424.
+  only, geometric optics), negative heat capacity, Zurek's $4/3$. Computed ONE-409.
   `spacetime.test_evaporation::test_stefan_boltzmann_from_the_crowds_whole_counts`, `spacetime.test_evaporation::test_hawking_luminosity`,
   `spacetime.test_evaporation::test_hawking_lifetime_is_the_cube_of_the_mass`,
   `spacetime.test_evaporation::test_old_map_CRY_082_negative_heat_capacity_and_the_cubic_decay`,
   `spacetime.test_evaporation::test_zurek_the_radiations_entropy_is_four_thirds_of_the_spheres_loss`.
 - Page's curve: the radiation's entropy rises, turns when half the bits have left (Page time $M = M_0/\sqrt2$) and falls
-  to nought; Page's average entropy exact on small counts; demodulation is lossless on the roots. Computed CRY-NEW-424.
+  to nought; Page's average entropy exact on small counts; demodulation is lossless on the roots. Computed ONE-409.
   `spacetime.test_evaporation::test_page_curve_over_the_evaporation`, `spacetime.test_evaporation::test_page_curve_turns_at_half_the_bits`,
   `spacetime.test_evaporation::test_page_average_entropy_exact_on_small_counts`,
   `spacetime.test_horizons::test_page_demodulation_is_lossless_on_the_roots`.
-- One shared turn: every $2\pi$ of the horizon laws is the one Setting `turn`. Computed CRY-NEW-415.
+- One shared turn: every $2\pi$ of the horizon laws is the one Setting `turn`. Computed ONE-400.
   `spacetime.test_horizons::test_the_turn_is_one_shared_object_in_every_horizon_law`.
-- In $d \ge 3$ directions the shares give Tangherlini's metric. Computed CRY-NEW-403.
+- In $d \ge 3$ directions the shares give Tangherlini's metric. Computed ONE-388.
   `spacetime.test_higher::test_tangherlini_schwarzschild_from_modem_shares_for_d_ge_3`.
 
 Count: 15 claims. Rests on a reading, counted once: the shares read as a clock and a ruler (two working rules,
@@ -346,7 +346,7 @@ $$\kappa = \frac1{4M},\quad T_H = \frac{1}{8\pi M},\quad P = \frac{1}{15360\pi M
   `tests-of-gravity.tex`, `equivalence.tex`, `newtons-force.tex`, `einstein-beyond-rest.tex` (rename "black sphere" to
   the dark sphere where it occurs).
 - Stale: `book/gravitation/dark-holes.tex` (13 Dec): it stops at the lapse and the area; Hawking's temperature from the
-  crowd, the evaporation and Page's curve (CRY-NEW-424, 15 Dec) and Jacobson (CRY-NEW-426, 15 Dec) are in no book
+  crowd, the evaporation and Page's curve (ONE-409, 15 Dec) and Jacobson (ONE-411, 15 Dec) are in no book
   section; its title says "black sphere". `book/thermodynamics/crowd-temperature.tex` (13 Dec): the crowd's temperature
   without Hawking. `book/gravitation/newtons-constant.tex` (11 Dec): check against the turned frame of the cube (notes
   for the book) before reuse. `book/gravitation/opening.tex` says "black sphere".
@@ -368,7 +368,7 @@ Schrödinger; hydrogen's levels are the electron's mass read through the modem.
 
 - The tick keeps only the sum of squares; on $E_8$'s 120 root lines (2025 frames of eight) every reading with the same
   sum over every frame is a quadratic form: Born's rule as Gleason's on $E_8$'s lines. Lean CRY-096 (part);
-  computed CRY-NEW-111. `quantum.test_born::test_the_tick_keeps_only_the_sum_of_squares`,
+  computed ONE-111. `quantum.test_born::test_the_tick_keeps_only_the_sum_of_squares`,
   `quantum.test_born::test_every_frame_reading_is_a_quadratic_form`, `quantum.test_born::test_certainty_needs_the_observers_continuum`,
   `laws.test_laws::test_CRY_096_borns_rule_gleason_on_120_lines`.
 - Squares of amplitudes leave no third-order term (Sorkin); superposition and the double slit on the net. Lean CRY-161,
@@ -386,14 +386,14 @@ Schrödinger; hydrogen's levels are the electron's mass read through the modem.
 - Noether on the tick. Lean CRY-093. `laws.test_laws::test_CRY_093_noether_on_the_tick`.
 - Hydrogen's levels: Dirac's Coulomb levels are the electron's mass read through the modem's lens at Bohr's speed;
   every hydrogen-like level NIST gives is the lens plus the Lamb shift (the coupling $\alpha$ put in). Computed in digits
-  CRY-NEW-258. `atoms.test_binding::test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed`,
+  ONE-258. `atoms.test_binding::test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed`,
   `atoms.test_binding::test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift`.
 - The net's own kernel binds a light walker with levels $1, \tfrac14, \tfrac19$ and $n^2$ states (coupling put in).
   Computed in digits CRY-2071. `light.test_kernel::test_hydrogen_levels_and_lines_from_light_kernel`.
-- With two chiralities the walk's 1s is the no-pair Dirac 1s. Computed CRY-NEW-357.
+- With two chiralities the walk's 1s is the no-pair Dirac 1s. Computed ONE-342.
   `quantum.test_spin::test_dirac_and_brown_ravenhall_reference`, `quantum.test_spin::test_the_1s_alone_in_its_mirror_sector_is_the_full_solves_1s`.
 - Gravity entangles two bodies: for two bodies each with two possibilities of place, the walk's phase is Newton's phase
-  (target hit, Bose et al. 2017). Computed CRY-NEW-413; the rule that each possibility carries its own counts is a
+  (target hit, Bose et al. 2017). Computed ONE-398; the rule that each possibility carries its own counts is a
   Setting (`turn_inside_each_possibility`). `quantum.test_gravity_entangles::test_07_target_Bose_et_al_the_walks_phase_is_the_newtonian_phase`,
   `quantum.test_gravity_entangles::test_14_the_rule_lives_in_config`.
 
@@ -421,18 +421,18 @@ $$\sin^2\Omega = \sin^2 m + \cos^2 m\,\frac{1 - \cos k_x\cos k_y\cos k_z}{2} \to
 **Old text to reuse:**
 
 - Current: `book/quantum-mechanics-the-walk/two-walks.tex`, `quantum-equations.tex` (Born by the event of two;
-  rewrite to lead with the frames of CRY-NEW-111), `kochen-specker.tex`, `bell.tex`, `rule-at-a-place.tex`;
+  rewrite to lead with the frames of ONE-111), `kochen-specker.tex`, `bell.tex`, `rule-at-a-place.tex`;
   `book/atomic-and-nuclear-physics/first-atom.tex`; `book/matter-on-the-four-links/mass-shell.tex`.
-- Stale: `book/atomic-and-nuclear-physics/first-atom.tex` lacks the levels at the lens (CRY-NEW-258, 14 Dec) and the
-  two-chirality 1s (CRY-NEW-357, 14 Dec). Gravity entangling two bodies (CRY-NEW-413, 15 Dec) is in no book section.
+- Stale: `book/atomic-and-nuclear-physics/first-atom.tex` lacks the levels at the lens (ONE-258, 14 Dec) and the
+  two-chirality 1s (ONE-342, 14 Dec). Gravity entangling two bodies (ONE-398, 15 Dec) is in no book section.
   `bell.tex` states the real-against-complex value $6\sqrt2$, which has no test (below): keep it marked computed with
   its record, out of the note and the letter.
 
 **Notes for the book:** "The cube of physics": the quantum corner $\hbar$ and the empty corner $G\,\hbar$, now partly
 reached by the two-body phase.
 
-**Not yet tied:** none of the abstract's sentences here: $-\,a\cdot b$ is CRY-NEW-429 (`quantum.singlet`), Fock's
-sphere CRY-NEW-430 (`light.fock`), both tested since 15 Dec.
+**Not yet tied:** none of the abstract's sentences here: $-\,a\cdot b$ is ONE-414 (`quantum.singlet`), Fock's
+sphere ONE-415 (`light.fock`), both tested since 15 Dec.
 
 ---
 
@@ -447,25 +447,25 @@ follow. The quarks ask for more than the table gives; colour and the clock of tw
 - The family cycle $P$ (the fused hour on the three family weights) is a turn of three. Computed exactly.
   `particles.test_koide_table::test_the_family_cycle_is_a_turn_of_three`.
 - Every Hermitian $3 \times 3$ table commuting with $P$ is a circulant $d\,1 + cP + \bar c P^{-1}$: Koide's form,
-  $\sqrt{m_k} = d + 2|c|\cos(\arg c + 2\pi k/3)$. Computed exactly CRY-NEW-427.
+  $\sqrt{m_k} = d + 2|c|\cos(\arg c + 2\pi k/3)$. Computed exactly ONE-412.
   `particles.test_koide_table::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant`,
   `particles.test_koide_table::test_the_modes_and_the_eigenvalues`.
 - $Q = \mathrm{tr}\,T^2/(\mathrm{tr}\,T)^2 = (1 + 2|c|^2/d^2)/3 = (1 + \text{moving}/\text{staying})/3$: Koide's $2/3$
-  is staying equal to moving. Computed exactly CRY-NEW-427. `particles.test_koide_table::test_the_circulant_law`,
+  is staying equal to moving. Computed exactly ONE-412. `particles.test_koide_table::test_the_circulant_law`,
   `particles.test_koide_table::test_koide_is_equipartition_of_staying_and_moving`.
 - An event of two at half share is a Hermitian involution, $s^2 = 1/2$; three events round the cycle sum to
   $1 + s(uP + \bar uP^{-1})$, $|c|/d = 1/\sqrt2$, $Q = 2/3$ for every phase; the same table as the family triangle's
-  centre and arm. Lean CRY-664, CRY-731; computed exactly CRY-NEW-427; the choice of this table is a reading
+  centre and arm. Lean CRY-664, CRY-731; computed exactly ONE-412; the choice of this table is a reading
   (`family_root_table = "events"`). `particles.test_koide_table::test_an_event_of_two_is_a_hermitian_involution_at_half_share`,
   `particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table`,
   `particles.test_koide_table::test_the_centre_and_arm_table_is_koides`, `test_paper::test_koide_two_thirds_for_every_phase_CRY_664`.
 - The phase: $\arg c = \alpha\omega = (1 - u^2)/4$ at the joined pairs' $|u|$, $2/9$ for the leptons ($|u| = 1/3$),
-  taken in radians (the reading of a count as an arc, BOT-126). Computed exactly CRY-NEW-390, CRY-NEW-427.
+  taken in radians (the reading of a count as an arc, BOT-126). Computed exactly ONE-375, ONE-412.
   `particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
 - The package's Dirac table is this circulant without its diagonal ($d = 0$, $\arg c = $ a twelfth of the turn).
   Computed exactly. `particles.test_koide_table::test_the_dirac_table_is_the_circulant_without_diagonal`.
 - Target hit: Koide's $Q$ and Brannen's phase of the measured charged leptons, and $m_\mu/m_e$, $m_\tau/m_\mu$ within
-  $10^{-3}$, from the table, no $r$ put in. Computed in digits CRY-NEW-427.
+  $10^{-3}$, from the table, no $r$ put in. Computed in digits ONE-412.
   `particles.test_koide_table::test_T1_koides_q_for_the_charged_leptons`,
   `particles.test_koide_table::test_T2_brannens_phase_for_the_charged_leptons`,
   `particles.test_koide_table::test_T3_the_lepton_mass_ratios`.
@@ -474,14 +474,14 @@ follow. The quarks ask for more than the table gives; colour and the clock of tw
 - The quarks, what colour did: the hour turns colour alone ($C$); tables commuting with family and colour span nine
   $P^aC^b$; on the colour singlet any such table is again a circulant; moving through colour adds nothing to the
   moving part, and the half share caps $|c|/d \le 1/\sqrt2$; without colour every construction gives the lepton table
-  back. Computed exactly CRY-NEW-428. `particles.test_colour_table::test_the_colour_cycle_is_a_turn_of_three_at_every_family`,
+  back. Computed exactly ONE-413. `particles.test_colour_table::test_the_colour_cycle_is_a_turn_of_three_at_every_family`,
   `particles.test_colour_table::test_the_commutant_of_family_and_colour`, `particles.test_colour_table::test_the_colour_singlet_carries_a_circulant`,
   `particles.test_colour_table::test_the_rise_of_c_over_d_through_colour`, `particles.test_colour_table::test_the_half_share_caps_c_over_d_on_the_singlet`,
   `particles.test_colour_table::test_every_construction_gives_back_the_lepton_table`, `particles.test_colour_table::test_T4_the_leptons_unchanged`.
 - What the clock of two did: it is the reflection in the W root, fixes every right-handed root, has the up quarks even
   and the down quarks and leptons odd; each Dirac row joins one mode of the doublet; the root table is not a step of it
   (why $\sqrt m$); the tables' invariant $-1$ does not follow it; the hand lives on the clock of five. Computed exactly
-  CRY-NEW-428. `particles.test_colour_table::test_the_clock_of_two_is_the_reflection_in_the_w_root`,
+  ONE-413. `particles.test_colour_table::test_the_clock_of_two_is_the_reflection_in_the_w_root`,
   `particles.test_colour_table::test_the_lifted_clock_of_two_has_up_even_and_down_odd`,
   `particles.test_colour_table::test_each_dirac_row_joins_one_mode_of_the_doublet`,
   `particles.test_colour_table::test_the_root_table_is_not_a_step_of_the_clock_of_two`,
@@ -516,8 +516,8 @@ $$\delta = \alpha\omega = \frac{1 - u^2}{4} = \frac29 \quad (|u| = \tfrac13)$$
 - Current in part: `book/particle-physics-the-masses/lepton-masses.tex` (13 Dec): the events of two and the phase
   $2/9$ (CRY-664, 731, 843) stand; `mass-joins-two.tex`, `up-type.tex`, `mixing.tex`.
 - Stale: `lepton-masses.tex` lacks the circulant forced by the cycle, staying equal to moving and the target hits
-  (CRY-NEW-427, 15 Dec); the colour table (CRY-NEW-428, 15 Dec) is in no book section; `generations-on-a-ring.tex`
-  (13 Dec) lacks the wheel and the rolling (CRY-NEW-422, 425).
+  (ONE-412, 15 Dec); the colour table (ONE-413, 15 Dec) is in no book section; `generations-on-a-ring.tex`
+  (13 Dec) lacks the wheel and the rolling (ONE-407, 425).
 
 **Notes for the book:** "Title and subtitle": Koide's $2/3$ and the tau mass from it as a relation among constants;
 $\alpha$ and $\sin^2\theta_W$ at $M_Z$ open (a letter of its own if $\alpha$ is reached).
@@ -543,7 +543,7 @@ The ledger of put-ins, the expected failures grouped, and how to check every cla
 - Every target the package does not reach is a failing test that states the target, never a pass that asserts the miss.
   `test_targets::test_no_target_miss_is_written_as_a_pass`, `test_targets::test_the_guard_sees_a_miss_written_as_a_pass`.
 - Every comparison with the PDG is one list, each prediction the package's function, each status following its pull.
-  Computed in digits CRY-NEW-380. `particles.test_pdg_views::test_every_row_holds_its_tolerance_or_is_off_on_purpose`,
+  Computed in digits ONE-365. `particles.test_pdg_views::test_every_row_holds_its_tolerance_or_is_off_on_purpose`,
   `particles.test_pdg_views::test_each_prediction_is_the_package_functions_output`.
 
 Count: 5 claims.

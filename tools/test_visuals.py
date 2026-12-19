@@ -24,7 +24,7 @@ The targets, each a test:
   * the depth of the screen (the owner, 18 Dec: "put it on the visualization underneath the screen as ... the depth
     of the holographic quasi-crystal"): one panel right after the screen's, the layered screen in three dimensions,
     every point on the sheet of its depth; its numbers are physics.modem.screen.layers' (through tools/layers_3d.py,
-    record CRY-NEW-525); no frame, no control or link inside it; the ONE named exception to "no control of its own"
+    record ONE-458); no frame, no control or link inside it; the ONE named exception to "no control of its own"
     is the drag on its canvas, which turns the view (mouse and touch); the data it adds stays under 200 KB;
   * the play bar stays in sight below the site's sub-menu when the page is scrolled, at 1280 and 390 wide;
   * the dropped scenes are listed in visuals/DROPPED.md with their reason; their sources are gone;
@@ -433,11 +433,11 @@ def test_the_depth_panel_follows_the_screen() -> None:
     for token in ("quasicrystal", "depth", "sheet", "k = Σ j n j mod 5", "P, −φP, φP, −P", "k → k + 1"):
         assert token in cap, f"the depth panel's caption lacks {token!r}: {cap[:300]}"
     after = page.split(fig, 1)[1][:400]
-    assert "claims/CRY-NEW-525.html" in after.split("<figure", 1)[0], "the claim stands just under the panel"
+    assert "claims/ONE-458.html" in after.split("<figure", 1)[0], "the claim stands just under the panel"
     ids = set()
     for f in (ROOT / "registry" / "results").glob("*.jsonl"):
         ids |= set(re.findall(r'"id":\s*"([A-Z]+(?:-NEW)?-\d+)"', f.read_text(encoding="utf-8")))
-    assert "CRY-NEW-525" in ids, "the claim's record"
+    assert "ONE-458" in ids, "the claim's record"
 
 
 def test_the_depth_panel_is_the_packages() -> None:
@@ -495,9 +495,9 @@ def test_the_depth_panel_is_the_packages() -> None:
     # the same numbers as the sandbox page's tool; nothing typed in the build
     src = layers_3d.data(R)
     assert d["xy"] == src["xy"] and d["k"] == src["k"] and d["h"] == src["h"] and d["edges"] == src["edges"]
-    assert d["record"] == layers_3d.RECORD == "CRY-NEW-525"
+    assert d["record"] == layers_3d.RECORD == "ONE-458"
     build_src = (ROOT / "visuals" / "modem" / "build.py").read_text(encoding="utf-8")
-    assert "import layers_3d" in build_src and "CRY-NEW-525" not in build_src.replace('"depth": "CRY-NEW-525"', "")
+    assert "import layers_3d" in build_src and "ONE-458" not in build_src.replace('"depth": "ONE-458"', "")
     body = _fn("drawDepth")
     for key in ("DP.xy", "DP.k", "DP.h", "DP.edges", "DP.windows", "DP.tick.lit", "DP.counts"):
         assert key in body, f"drawDepth does not draw {key}"

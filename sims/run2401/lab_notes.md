@@ -1,9 +1,9 @@
 # run2401: the hydrogen bond in the water dimer on the net (13 Dec)
 
 ## Searched first
-- `python3 scripts/registry.py find hydrogen bond` -> 91 records match at least one word; only `CRY-NEW-117` (run 2334, `matter.molecule`: H2+ and H2 on the BCC net) is a molecule on the net. No water or hydrogen-bond record exists.
+- `python3 scripts/registry.py find hydrogen bond` -> 91 records match at least one word; only `ONE-117` (run 2334, `matter.molecule`: H2+ and H2 on the BCC net) is a molecule on the net. No water or hydrogen-bond record exists.
 - `python3 scripts/registry.py find dimer` -> `CRY-444` (parked top-down target archive, SG kick dimer only). No water dimer.
-- `python3 scripts/seen.py hydrogen bond` and `python3 scripts/seen.py water dimer` -> `CRY-NEW-117`, `sims/run2334/lab_notes.md`, `sims/run2400/lab_notes.md`, and `notes/claims-2026-12-13.md` line 195 (the note listing water and the water dimer as next steps).
+- `python3 scripts/seen.py hydrogen bond` and `python3 scripts/seen.py water dimer` -> `ONE-117`, `sims/run2334/lab_notes.md`, `sims/run2400/lab_notes.md`, and `notes/claims-2026-12-13.md` line 195 (the note listing water and the water dimer as next steps).
 
 ## Tested and why
 After run 2400 (`physics.matter.water`, water bent at `93.0°` for `|b|^2 = 19` = `1.812 a`), we test the hydrogen bond in the water dimer `(H2O)_2`: 20 electrons in 10 doubly occupied orbitals, closed-shell Hartree-Fock on the same BCC net (`physics.matter.molecule.Net`, walk dispersion + 4-link kernel + root exchange signs).

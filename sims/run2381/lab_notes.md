@@ -1,7 +1,7 @@
 # run2381: where the three quarks sit, asked of the roots
 
 ## Searched first
-CRY-NEW-166 (run 2380: the light part chosen at one raster step; the quark part left), particles.hadrons.baryon.
+ONE-166 (run 2380: the light part chosen at one raster step; the quark part left), particles.hadrons.baryon.
 
 ## What is asked
 The raster's neighbours sit at |r|^2 = 2, a root's length; read the quark roots of hadrons.baryon as places. Their

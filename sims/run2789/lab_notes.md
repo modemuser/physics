@@ -14,7 +14,7 @@ Package: `physics.modem.interaction` (new), `physics.observer.spacetime.pair_fre
   Gram 3I - J, sum norm k(3 - k), four perpendicular roots on E12's four links), CRY-1631 (a free body gives off no
   light; Compton's relation an identity of the links' form), CRY-1703 (a chronon and its opposite on one link: null,
   label-free; on two links space-like), CRY-1817, CRY-1831, CRY-1832 (meetings on the plate bind nothing),
-  CRY-NEW-518 (no pair map annihilates every electron pair), CRY-NEW-570 (run 2786, the body of four).
+  ONE-452 (no pair map annihilates every electron pair), ONE-503 (run 2786, the body of four).
 - grep of the records for Breit-Wheeler, Thomson cross, Rutherford, all-meeting four: none; Compton: CRY-1131, CRY-1631,
   CRY-1703. `seen.py "pair creation threshold"`, `seen.py "Compton Thomson Rutherford scattering"`: nothing.
 - In the package: tests/established/test_est_electromagnetism.py already holds H-196 (Compton, Klein-Nishina) and
@@ -55,7 +55,7 @@ P7  The one rule (E12 sum kept, closeness the only dial) gives exchange at every
 Red first (no module): `test_interaction` 12 FAIL, 1 xfail (Thomson, its own reason); `test_pair_freeze_out` 2 FAIL.
 Green: `test_interaction` 11 ok, 2 xfail; `test_pair_freeze_out` 2 ok.
 
-## Results (record CRY-NEW-573)
+## Results (record ONE-505)
 
 - I1, the level (exact). Gram 3I - J, sum norm k(3 - k). E8: 2240 all-meeting triples, no four. E_(8+k) as E8 beside
   k null links of form I - J: det 9 - n (as E_n's own diagram); inertia (8,0,0), (8,1,0), (9,0,1), (10,0,1), (11,0,1)

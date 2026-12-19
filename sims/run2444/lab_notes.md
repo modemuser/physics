@@ -1,7 +1,7 @@
 # Run 2444: the sum over ways with the observer's phases (E12's form, the stretch divided out)
 
 Searched first: CRY-169 (double slit in Lean, generic amplitudes), CRY-095 (Feynman sum, phases put in), CRY-296 (Tits
-signs), runs 2439 to 2441 (phases put in: i per turn, quarter turns; sparse and erratic), CRY-NEW-236 to 238 (the full
+signs), runs 2439 to 2441 (phases put in: i per turn, quarter turns; sparse and erratic), ONE-236 to 238 (the full
 tick; one tick, three forms; the observer's phases never return).
 
 Built: `physics.spacetime.ways`, tests in `tests/spacetime/test_ways.py`. A way is a choice of link at each of n ticks

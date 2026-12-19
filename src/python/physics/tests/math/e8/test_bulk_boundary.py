@@ -1,4 +1,4 @@
-"""The bulk and its boundary quasicrystal (run 2730, CRY-NEW-526).
+"""The bulk and its boundary quasicrystal (run 2730, ONE-459).
 
 Source: Boyle, Dickens and Flicker, "Conformal Quasicrystals and Holography", Phys. Rev. X 10, 011009 (2020),
 doi 10.1103/PhysRevX.10.011009 (BDF). A regular {p, q} tessellation of the hyperbolic plane (q p-gons at a vertex,

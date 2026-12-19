@@ -1,4 +1,4 @@
-"""Minimal viable atom (top down) and scale-ratio audit [CRY-NEW-22, CRY-NEW-23].
+"""Minimal viable atom (top down) and scale-ratio audit [ONE-022, ONE-023].
 
 Builds hydrogen on the observer side (electron -chi on the lepton axis, proton as a colour singlet of
 three quarks whose V3 clock-plane vectors sum to zero, textbook Coulomb put in via config with
@@ -49,7 +49,7 @@ def _v4_norm2_exact(m: tuple[int, int, int, int]) -> Fraction:
 
 @dataclass(frozen=True)
 class Proton:
-    """Three quark roots whose V3 (clock-plane) parts sum to zero, landing on the lepton axis [CRY-NEW-22]."""
+    """Three quark roots whose V3 (clock-plane) parts sum to zero, landing on the lepton axis [ONE-022]."""
 
     quarks: tuple[e8.Root, e8.Root, e8.Root]
     t: int = 0
@@ -317,7 +317,7 @@ def build_minimal_atom(
     a_B: float | None = None,
     proton_combo: str = "ubar+ubar+Q",
 ) -> MinimalAtom:
-    """Build the minimal viable hydrogen atom on the observer side (Coulomb put in via config) [CRY-NEW-22]."""
+    """Build the minimal viable hydrogen atom on the observer side (Coulomb put in via config) [ONE-022]."""
     e_root = e8.neg(screen.five_chi()[0])
     e_m = screen.round_map(e_root)
     proton = Proton.canonical(proton_combo)
@@ -382,7 +382,7 @@ def _min_a4_coset_norm2_by_glue() -> dict[int, float]:
 
 
 def carry_down_audit(mva: MinimalAtom) -> dict[str, Any]:
-    """Carry the minimal hydrogen atom down through all five layers and report invariants & breaks [CRY-NEW-22]."""
+    """Carry the minimal hydrogen atom down through all five layers and report invariants & breaks [ONE-022]."""
     coords: NDArray[np.intp] = mva.states["coords"]
     psi_1s: NDArray[np.float64] = mva.states["psi_1s"]
     psi_2p: NDArray[np.float64] = mva.states["psi_2p"]
@@ -660,7 +660,7 @@ def carry_down_audit(mva: MinimalAtom) -> dict[str, Any]:
 
 
 def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
-    """Advance the machine configuration forward one day (30 ticks) and carry it back up [CRY-NEW-22]."""
+    """Advance the machine configuration forward one day (30 ticks) and carry it back up [ONE-022]."""
     I = alphabet.i()  # the chronon's i
     # 1. Discrete 4-holon core (Machine -> 30 ticks -> BitStream -> Modem -> View)
     core_roots_0 = (mva.electron_root, *mva.proton.quarks)
@@ -739,7 +739,7 @@ def tick_one_day_roundtrip(mva: MinimalAtom) -> dict[str, Any]:
 
 
 def scale_ratio_audit() -> dict[str, Any]:
-    """Test whether alpha^-1 and m_p/m_e come from one lens step k without rounding exponents [CRY-NEW-23]."""
+    """Test whether alpha^-1 and m_p/m_e come from one lens step k without rounding exponents [ONE-023]."""
     phi = screen.PHI
 
     # 1. Forms fixed a priori from the spectra of Lambda and Sigma alone:

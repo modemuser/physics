@@ -5,8 +5,8 @@ can be pointed at tests the suite already has, layer by layer, with the concept 
 
 Searched first: `registry.py find` (fine structure, Koide, weak mixing, proton electron mass ratio, Boltzmann constant,
 hbar, speed of light, Newton constant), `seen.py` (proton electron mirror), grep of tests for alpha, Koide, weak mixing,
-strong, mass_ratio, screening. CRY-NEW-340 (hydrogen's alpha read at E_m), CRY-NEW-178 (proton and electron mirror roots,
-ratio 1), CRY-NEW-182 (alpha_s = 3/30), CRY-NEW-158 (1/128 at the hinge) are the earlier records.
+strong, mass_ratio, screening. ONE-325 (hydrogen's alpha read at E_m), ONE-178 (proton and electron mirror roots,
+ratio 1), ONE-182 (alpha_s = 3/30), ONE-158 (1/128 at the hinge) are the earlier records.
 
 Filled (27 of 90 cells), each from an existing test or function:
 - c: holon (seesaw sides, one unit), projection (E^2 - p^2 = m^2), screen (half a cube side a step), relativistic (tanh), Newtonian (c to infinity).
@@ -21,7 +21,7 @@ Filled (27 of 90 cells), each from an existing test or function:
 
 Stayed grey: all other cells. No test for: hbar below the quantum view; G in the holon, the holons and the waves; k_B in
 the waves, projection, screen, lens and relativistic views; alpha_s in the holon, screen and views; sin^2 theta_W at the
-screen and in the views; m_p/m_e on the waves, projection, screen and views (6 pi^5 was withdrawn, CRY-NEW-178).
+screen and in the views; m_p/m_e on the waves, projection, screen and views (6 pi^5 was withdrawn, ONE-178).
 No new physics test was written; the only new tests are the sheet's own (ties are ROWS keys, groups hold each constant once).
 
 Cleanup: tests/modem/test_modem.py takes the lepton, top and Z masses from physics.particles.measured (S003, S004, S035,

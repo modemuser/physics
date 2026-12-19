@@ -5,9 +5,9 @@ Code: `src/python/physics/nuclei/measured.py` (two new readers), `src/python/phy
 
 ## The question
 
-Run 2571 (CRY-NEW-385, `modem/angular_momentum.py`) built E8's su(2)s from the roots; any su(2) Casimir gives a rotor
+Run 2571 (ONE-370, `modem/angular_momentum.py`) built E8's su(2)s from the roots; any su(2) Casimir gives a rotor
 band E_J = J(J+1)/(2I), so E(4+)/E(2+) = 10/3 and E(6+)/E(2+) = 7, and identical spin-1 bosons give the even band
-J = 0, 2, 4. The package's nuclei (run 2567, CRY-NEW-382: H-118 in part, H-119 broken) have no excitations, and
+J = 0, 2, 4. The package's nuclei (run 2567, ONE-367: H-118 in part, H-119 broken) have no excitations, and
 `nuclei.measured` read ground states only (run 2571 left an owed test for it). Here:
 1. readers for the measured levels: `levels(Z, N)` and `first_level(Z, N, J, parity)`;
 2. R42 = E(4+_1)/E(2+_1) over all even-even nuclides with a measured first 2+ and 4+, against the three textbook laws
@@ -25,8 +25,8 @@ J = 0, 2, 4. The package's nuclei (run 2567, CRY-NEW-382: H-118 in part, H-119 b
   doubly magic 1.26 (8), one magic 1.64 (115), neither and one two away 2.23 (182), both four or more away 2.66 (368);
   along a chain the magic member has the lower R42 in 174 of 187. Tentative J-pi taken for the first 2+ where lowest.
 - H-119 (established, broken): first 2+ energies, B(E2) and R42 at and away from closures.
-- CRY-NEW-382 (run 2567): no nuclear excitation with angular momentum, no quadrupole operator in the package.
-- CRY-NEW-385 (run 2571): the rotor law and the even band from two spin-1 bosons, in the package.
+- ONE-367 (run 2567): no nuclear excitation with angular momentum, no quadrupole operator in the package.
+- ONE-370 (run 2571): the rotor law and the even band from two spin-1 bosons, in the package.
 - The other hits (CRY-409, BOT-164, the walk's bands) are not about nuclear levels.
 
 New relative to CRY-1943: the readers are in the package (CRY-1943's parsing stayed in its run); the closures are the

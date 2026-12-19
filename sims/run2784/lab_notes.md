@@ -10,22 +10,22 @@ Budget: 2 hours, one round.
 
 `scripts/registry.py find`:
 - "unwanted two": 0 records.
-- "size two": 18, among them CRY-NEW-556 (run 2768, h = g/2), CRY-NEW-555 (run 2767), CRY-1558 (|g| = 2 iff w^t alpha
+- "size two": 18, among them ONE-489 (run 2768, h = g/2), ONE-488 (run 2767), CRY-1558 (|g| = 2 iff w^t alpha
   = +-theta), CRY-1651 (Lean: tau^2 = -3 on the 60), CRY-1587.
-- "half norm": 0; "half-norm": CRY-NEW-558, CRY-NEW-556, CRY-1085.
-- "determinant two": 0; "det 2": CRY-NEW-351, CRY-1524, CRY-684, CRY-534, CRY-407, CRY-321, CRY-299 (other dets).
-- "factor two": CRY-NEW-89 (failed), CRY-839..846, BOT-127, BOT-139, BOD-059 (old map, not on this question).
-- "smarr": CRY-NEW-362 and old-map parked records.
+- "half norm": 0; "half-norm": ONE-491, ONE-489, CRY-1085.
+- "determinant two": 0; "det 2": ONE-336, CRY-1524, CRY-684, CRY-534, CRY-407, CRY-321, CRY-299 (other dets).
+- "factor two": ONE-089 (failed), CRY-839..846, BOT-127, BOT-139, BOD-059 (old map, not on this question).
+- "smarr": ONE-347 and old-map parked records.
 - "theta,theta": CRY-1085, CRY-1063.
 `scripts/seen.py`: "unwanted two" 0, "theta theta two" 0, "half norm" 1 (run 2768's own notes).
 
-Read: CRY-NEW-561 (run 2777), CRY-NEW-557 (run 2769), CRY-NEW-556 (run 2768), CRY-NEW-558 (run 2770); code
+Read: ONE-494 (run 2777), ONE-490 (run 2769), ONE-489 (run 2768), ONE-491 (run 2770); code
 size_two.py, bit_readings.py, cube.py, tree.py, mass_scale.py, config's bit_reading; tests test_tick_and_bit.py
 (sections 4, 6, 7: three expected failures already say "only the same number" for lambda_C r_s, the 4 of a bit of
 horizon, and the 2 left over vs the size-two bit), test_cube.py (Smarr's 1/2).
 
 Slip in the brief: CRY-365 is not "D4 determinant 2, Gram determinant 4" (it is a ShortLex entropy record). The
-determinant 2 with Gram determinant 4 is CRY-NEW-557's (run 2769): the four constants keep det -2, Gram det 4, span
+determinant 2 with Gram determinant 4 is ONE-490's (run 2769): the four constants keep det -2, Gram det 4, span
 D3 + Z in place of the SI frame's D4.
 
 What the coordinator found, verified:
@@ -127,7 +127,7 @@ and equipartition's coefficients are already borrowed (cube.LAWS, textbook_law_g
 ## Slips
 
 - The brief cites CRY-365 for "D4 determinant 2, Gram determinant 4"; CRY-365 is a ShortLex entropy record. The
-  determinant 2 / Gram 4 is CRY-NEW-557's.
+  determinant 2 / Gram 4 is ONE-490's.
 - The brief's two N conventions disagree ("readings g/N" and "the cosine family g (2/N)"). I used the form scaled to
   <theta, theta> = N, under which both of the package's readings are N-free; only the raw product moves.
 - Order: the cube's d-functions were printed once at the console before tests/modem/test_twos.py existed (a probe of

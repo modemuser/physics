@@ -10,7 +10,7 @@ with every charge reversed. The nucleus's seesaws, on the ten slots (pairs of th
     deuteron(k, l) the linked pair (proton(k), neutron(l)); its partner (neutron(k), proton(l)) sums to the same place
 
     tower(k, l)    the six seesaws a deuteron and w() make: they close into one SU(4) (A3), simple roots
-                   proton(k) - w() - proton(l), highest root the place; nothing else (CRY-NEW-149)
+                   proton(k) - w() - proton(l), highest root the place; nothing else (ONE-149)
     loop_sign()    the w() seesaw's own loop on each slot, eps(w, p) eps(-w, n): -1 on all ten (run 2364)
 
 What the seesaws pull with is observer.nuclei.force.day_product; the spin-isospin state they take, observer.nuclei.spin_isospin.

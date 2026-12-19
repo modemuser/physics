@@ -44,7 +44,7 @@ def test_sides_do_not_add_on_root_sums_the_cross_term_binds() -> None:
     with the sides exchanged). On every one of the 6720 the energy of the defect sides(alpha) + sides(beta) -
     sides(gamma) is >= 0: fusing two roots into one releases energy (a binding), never takes it in; on 6660 it
     releases on both sides, on the 60 sums Q = X + e^c and Qbar = X + e one side takes in 2 while the other gives 4.
-    So summing the parts' sides (the nuclei line's rule, CRY-NEW-295) is a choice: the invariant mass of free parts.
+    So summing the parts' sides (the nuclei line's rule, ONE-291) is a choice: the invariant mass of free parts.
     The structure's own rule for a fused body is the sides of the summed vector."""
     c = C.census()
     assert c["root sums"] == 6720 and c["additive"] == 46 and c["additive exchanged"] == 0, c
@@ -155,7 +155,7 @@ def test_no_composite_lands_on_x_or_the_lepton_doublet() -> None:
 def test_spin_and_strangeness_are_not_on_the_sides() -> None:
     """Delta+ (uud) has the proton's content and omega the pi0's, so every rule on roots gives them the proton's and the
     pi0's mass (a fact of the package; their measured masses are in the target below). Spin is not in E8's roots
-    (CRY-NEW-385). Under the parts rule the families carry one set of sides, so the strange quark weighs as the down:
+    (ONE-370). Under the parts rule the families carry one set of sides, so the strange quark weighs as the down:
     Lambda, Sigma+ and Xi0 weigh as the proton under the left-handed parts."""
     for rule, content in C.COMPOSITIONS:
         t = C.table(rule, content)

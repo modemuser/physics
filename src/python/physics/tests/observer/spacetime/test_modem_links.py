@@ -1,4 +1,4 @@
-"""The dictionary between the modem's links and spacetime's links (run 1804, CRY-948; run 2405, CRY-NEW-193): the
+"""The dictionary between the modem's links and spacetime's links (run 1804, CRY-948; run 2405, ONE-193): the
 twelve carriers between the copies of the sixteen are carried exactly onto the twelve steps of space by one element of
 E12's Weyl group. Each test is an experiment that fails if the claim fails."""
 from __future__ import annotations
@@ -37,7 +37,7 @@ def test_the_dictionary_is_an_isometry_of_e12() -> None:
 
 
 def test_two_frames_each_hold_one_motion_still() -> None:
-    """Run 2405 (CRY-NEW-194). In the tick's own labels (physics.math.kind) the tick keeps a root's name over a whole
+    """Run 2405 (ONE-194). In the tick's own labels (physics.math.kind) the tick keeps a root's name over a whole
     day, and no carrier hop (a step of space) keeps one; the copies' frame is the mirror (CRY-961, CRY-254)."""
     from physics.math import kind as PA
     from physics.machine import tick
@@ -57,7 +57,7 @@ def test_two_frames_each_hold_one_motion_still() -> None:
 
 
 def test_the_window_curve_in_the_copies_frame() -> None:
-    """Run 2407 (CRY-NEW-195). In the copies' frame (physics.observer.particles.copies) no matter root keeps its kind over a
+    """Run 2407 (ONE-195). In the copies' frame (physics.observer.particles.copies) no matter root keeps its kind over a
     day; the day means of the labels lie on one line, Q = (8/5) Y and T3 = (3/5) Y, for all 240 roots; the charge rides
     on the rings of 3 and 5 only, so a window of 15 ticks reads the day exactly and shorter windows do not."""
     from fractions import Fraction as F
@@ -87,7 +87,7 @@ def test_the_window_curve_in_the_copies_frame() -> None:
 
 
 def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
-    """Run 2407 (CRY-NEW-196). Tick's frame: a single quark's colour averaged over a window of the ladder is nonzero
+    """Run 2407 (ONE-196). Tick's frame: a single quark's colour averaged over a window of the ladder is nonzero
     at every start for a tick and for the hour (10 ticks) and exactly zero for a day (30) and a body (120); the 90
     quark triples (charges 2/3, 2/3, -1/3) that sum to the proton root are colourless at every tick."""
     from fractions import Fraction as F
@@ -132,7 +132,7 @@ def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
 
 
 def test_the_windows_of_resolution() -> None:
-    """Run 2407 (CRY-NEW-196): the four windows, body, frame, hour, tick, and the rings each leaves unaveraged."""
+    """Run 2407 (ONE-196): the four windows, body, frame, hour, tick, and the rings each leaves unaveraged."""
     from physics.data import codata
     from physics.modem.modulation import windows as Wn
     from physics.observer import si
@@ -171,7 +171,7 @@ def test_the_three_hours_are_the_three_colours() -> None:
 
 
 def test_colour_is_the_carrier_of_three() -> None:
-    """Run 2408 (CRY-NEW-197): the tick's carrier of three is a plane; a root's part on it has the squared length of
+    """Run 2408 (ONE-197): the tick's carrier of three is a plane; a root's part on it has the squared length of
     its colour weight for all 240 roots, is zero exactly for the colourless, and one tick turns the colour by a third
     of a turn; the share of a root's length on it is 0, 1/3 (quarks, X) or 1 (gluons)."""
     from fractions import Fraction as F
@@ -199,7 +199,7 @@ def test_colour_is_the_carrier_of_three() -> None:
 
 
 def test_the_carriers_are_the_forces() -> None:
-    """Run 2408 (CRY-NEW-197): the tick's carriers split E8's rank 8 as 1 + 1 + 2 + 4, and on all 240 roots
+    """Run 2408 (ONE-197): the tick's carriers split E8's rank 8 as 1 + 1 + 2 + 4, and on all 240 roots
     |P_1 a|^2 = (6/5) Y^2 (the steady part, hypercharge), |P_2 a|^2 = 2 T3^2 (the carrier of two, weak isospin),
     |P_3 a|^2 = |colour|^2 (the carrier of three); the carrier of five, rank 4, holds the rest."""
     from fractions import Fraction as F

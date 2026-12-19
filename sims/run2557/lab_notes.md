@@ -6,8 +6,8 @@ corner of the cube (`physics/cube.py`), and every blue constant is read for its 
 first built (`physics/e8/first_numbers.py`, run 2556). Module `physics/unskew.py`, tests `tests/test_unskew.py`.
 
 ## Searched first
-- `registry.py find`: "big sheet" 0 records; "unskew" 0; "cheat sheet" 4 (CRY-NEW-251 the concepts by layers,
-  CRY-NEW-350 the constants page, CRY-NEW-351 the E series page, CRY-NEW-365 time as the fourth link, the D4 frame
+- `registry.py find`: "big sheet" 0 records; "unskew" 0; "cheat sheet" 4 (ONE-251 the concepts by layers,
+  ONE-335 the constants page, ONE-336 the E series page, ONE-350 time as the fourth link, the D4 frame
   this audit uses); "audit" 266 records, none about the sheet (old-map audits of assumptions and gates).
   Second words: "sheet audit", "dimension links", "column storey corner": 0 records.
 - `seen.py`: "big sheet" in runs 2533 (the hbar row), 2534 (area and information in the modem's layers), 2535 (the

@@ -1,4 +1,4 @@
-"""The icosahedral honeycomb {3,5,3} in E10's lattice (run 2734, CRY-NEW-530).
+"""The icosahedral honeycomb {3,5,3} in E10's lattice (run 2734, ONE-463).
 
 [3,5,3], the group of the {3,5,3} honeycomb of hyperbolic 3-space, is a Coxeter group over Z[phi]: its Cartan-like
 matrix A (2 on the diagonal, -2 cos(pi/m) off it; 2 cos(pi/5) = phi) has signature (3, 1), its Galois conjugate (4, 0).

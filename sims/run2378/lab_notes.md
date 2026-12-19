@@ -1,7 +1,7 @@
 # run2378: disciplined numerology: the modem's alphabet, hits and their chance
 
 ## Searched first
-CRY-NEW-163 (put-ins left: alpha_em, m_p/m_e), CRY-NEW-35, CRY-NEW-23, CRY-1882 (failed hunts for 1/137 in counts), the
+ONE-163 (put-ins left: alpha_em, m_p/m_e), ONE-035, ONE-023, CRY-1882 (failed hunts for 1/137 in counts), the
 config's m_p/m_e = 6 pi^5 (13 Dec, a count match).
 
 ## What is built (modem/numbers.py)

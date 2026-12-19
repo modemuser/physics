@@ -8,13 +8,13 @@ Ran the repository searches before designing tests or writing code:
 
 - `scripts/registry.py find neutrino mass seesaw splitting`: 166 records. Key records read:
   - `CRY-349` (open): neutrino mass-squared splitting ratios `Delta m^2_21 / Delta m^2_31` and absolute scale ratio; open on the clean crystal with zero free parameters.
-  - `CRY-NEW-440` (computed, run 2701): Z invisible width (`S007NE`); modem mass makes all 4 or 10 neutral `L` roots light; ring seesaw lowers conjugate modes `+-1, +-2` in pairs while mode `k = 0` keeps Dirac masses `15 (2 -+ sqrt2)`, giving 4, 8, or 10, never 3 without two put-ins.
-  - `CRY-NEW-432` (computed): `ring|L0` at `|u| = 1/13`, `delta_nu = 42/169 rad`, Koide `Q = 2/3` and normal ordering, splitting ratio `0.00457` against PDG `0.0311` (requires `delta` near `0.481 rad`).
-  - `CRY-NEW-409` (computed, run 2586): PMNS construction; `mixing.neutrino_matrix` type-I table gives no TBM.
-  - `CRY-NEW-47`, `CRY-1788`, `CRY-1227`.
-- `scripts/registry.py find B - L ring scale 547`: 3884 records; read `CRY-NEW-547` (`tools/claim.py CRY-NEW-547`) and `CRY-NEW-548`:
-  - `CRY-NEW-547` (computed, run 2752; `sims/run2754` is absent in this tree): `u/v = YEAR = 120` puts the ring's Cartan gauge bosons at `70.5 m_Z` (`6.4 TeV`) and `114 m_Z` (`10.4 TeV`), clearing PDG `S056` (`Z'` limits) with `rho = 1 + 4/120^2 = 1 + 1/3600` (`0.2 sigma` from `rho_0`), though not forced (coupling meetings also pass). Every `w^6` orbit of the 20 neutral doublet roots has 2 lepton-shaped (`L = +-1`) roots; `B - L` is unseen by every `B = L = 0` root, so keeping `L` and making the ring heavy exclude each other; 8 of 20 ring roots carry `L = +-1`, two per `w`-orbit with opposite signs.
-- `scripts/seen.py neutrino seesaw ring_scale 2754`: 0 hits for all four; `scripts/seen.py neutrino seesaw`: 63 hits (`CRY-NEW-440`, `CRY-NEW-47`, `CRY-349`, `sims/run2701`, `run2581`, `run2568`, Lean seesaw definitions).
+  - `ONE-425` (computed, run 2701): Z invisible width (`S007NE`); modem mass makes all 4 or 10 neutral `L` roots light; ring seesaw lowers conjugate modes `+-1, +-2` in pairs while mode `k = 0` keeps Dirac masses `15 (2 -+ sqrt2)`, giving 4, 8, or 10, never 3 without two put-ins.
+  - `ONE-417` (computed): `ring|L0` at `|u| = 1/13`, `delta_nu = 42/169 rad`, Koide `Q = 2/3` and normal ordering, splitting ratio `0.00457` against PDG `0.0311` (requires `delta` near `0.481 rad`).
+  - `ONE-394` (computed, run 2586): PMNS construction; `mixing.neutrino_matrix` type-I table gives no TBM.
+  - `ONE-047`, `CRY-1788`, `CRY-1227`.
+- `scripts/registry.py find B - L ring scale 547`: 3884 records; read `ONE-480` (`tools/claim.py ONE-480`) and `ONE-481`:
+  - `ONE-480` (computed, run 2752; `sims/run2754` is absent in this tree): `u/v = YEAR = 120` puts the ring's Cartan gauge bosons at `70.5 m_Z` (`6.4 TeV`) and `114 m_Z` (`10.4 TeV`), clearing PDG `S056` (`Z'` limits) with `rho = 1 + 4/120^2 = 1 + 1/3600` (`0.2 sigma` from `rho_0`), though not forced (coupling meetings also pass). Every `w^6` orbit of the 20 neutral doublet roots has 2 lepton-shaped (`L = +-1`) roots; `B - L` is unseen by every `B = L = 0` root, so keeping `L` and making the ring heavy exclude each other; 8 of 20 ring roots carry `L = +-1`, two per `w`-orbit with opposite signs.
+- `scripts/seen.py neutrino seesaw ring_scale 2754`: 0 hits for all four; `scripts/seen.py neutrino seesaw`: 63 hits (`ONE-425`, `ONE-047`, `CRY-349`, `sims/run2701`, `run2581`, `run2568`, Lean seesaw definitions).
 - Read existing code and tests: `sims/run2752/lab_notes.md`, `observer/particles/neutrino_table.py`, `tests/observer/particles/test_neutrino_table.py`, `observer/particles/mixing.py`, `tests/observer/particles/test_mixing.py`, `observer/particles/mass_law_guesses.py`, `tests/observer/particles/test_mass_law_guesses.py`, `observer/particles/koide_table.py`, `observer/particles/hand_pairing.py`, `observer/particles/masses.py`, `observer/particles/quark_angle.py`, `modem/translation/condensate.py`, `tests/modem/translation/test_ring_scale.py`, `tests/modem/translation/test_ring_heavy.py`, `observer/matter/thermo/information.py`, `config.py` (`neutrino_screen`), `data/pdg.py`, `data/planck.py`, `data/published.py`, and `modem/demodulation/numbers.py`.
 
 ## Tested
@@ -44,7 +44,7 @@ Written before running any new route computations:
 
 All four predictions (`P1`–`P4`) held. None of the three unforced routes reaches both the PDG normal-ordering splitting ratio `Delta m^2_21 / |Delta m^2_32| = 0.03107 +- 0.00077` (error in quadrature) and the neutrino mass bounds (`S066MAE < 0.45 eV`, `desi_dr2_sum_mnu < 0.064 eV`, Planck 2018 `< 0.12 eV`).
 
-### Route A — Seesaw at the ring scale (`CRY-NEW-547`, `u/v = YEAR = 120`)
+### Route A — Seesaw at the ring scale (`ONE-480`, `u/v = YEAR = 120`)
 - **Ring scales (`ring_scale_scales`)**: `v = 246.22 GeV`, `m_Z = 91.188 GeV`, `u = 120 v = 29546.36 GeV` (`29.55 TeV`), lightest ring Cartan boson `70.53 m_Z = 6431.87 GeV`, heaviest `114.13 m_Z = 10406.98 GeV`.
 - **Scalar seesaw `m_nu = m_D^2 / M_R` (`route_a_scalar_seesaw`)**:
   - `ring|L0` best uniform Dirac form (`0.539 MeV`, `1.145 GeV`, `16.97 GeV`) at `M_R = u = 29.55 TeV`: `(0.00985 eV, 44.38 keV, 9.745 MeV)`, sum `9.790 MeV` (at `6.43 TeV`: sum `44.97 MeV`), exceeding `S066MAE` (`0.45 eV`) and `desi_dr2_sum_mnu` (`0.064 eV`) / Planck (`0.12 eV`) by ~`10^7`–`10^8`.
@@ -77,7 +77,7 @@ All four predictions (`P1`–`P4`) held. None of the three unforced routes reach
   - `delta_needed / (2 pi) = 0.07652 turns`: `437` hits, best `1/8 phi^-1 = 0.07725` (size `2`), `chance = 0.705`.
   - `R_meas = 0.03107`: `293` hits, best `11/248 sqrt2^-1 = 0.03136` (size `3`), `chance = 0.953`.
 - **Ansatz candidates (NOT added to `config.py`)**:
-  - Brannen shift `delta_lep + pi/12 = 2/9 + pi/12 = 0.48402 rad` gives `ratio_32 = 0.0318` (already noted in `CRY-NEW-432`); not forced (package shift is `40/1521`).
+  - Brannen shift `delta_lep + pi/12 = 2/9 + pi/12 = 0.48402 rad` gives `ratio_32 = 0.0318` (already noted in `ONE-417`); not forced (package shift is `40/1521`).
   - Route A `(1, 2, 4)` + orbits `(0, 1, 2)` gives `0.03395` (`+3.7 sigma`), also unforced.
 
 ### Route C — Modem reading of a chronon that never meets (`route_c_ring_movers`)
@@ -92,6 +92,6 @@ All four predictions (`P1`–`P4`) held. None of the three unforced routes reach
 
 ## Limits
 
-- `sims/run2754` is absent on this branch; `CRY-NEW-547` corresponds to `sims/run2752`.
+- `sims/run2754` is absent on this branch; `ONE-480` corresponds to `sims/run2752`.
 - No route derives the neutrino mass scale (`m_nu ~ 0.05 eV`) or the normal-ordering splitting ratio `0.0311` without putting in a new high scale (`M_R ~ 1.2e15 GeV`, e.g. a coupling meeting) or an unforced phase (`delta ~ 0.481 rad`, e.g. Brannen's `pi/12` shift).
 - All targets remain `@expected_failure` (`test_T1` through `test_T5` in `test_neutrino_table.py`); `paper/counts.tex` and `paper/article/B-not-reached.tex` updated accordingly.

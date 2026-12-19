@@ -15,9 +15,9 @@ The coordinator's search (brief, two sets of words, registry.py find and seen.py
 - `baryon asymmetry Sakharov`: CRY-138 (open, old map: Sakharov necessity on a Boltzmann ODE, the sphaleron 28/79, a
   w_0 CP Nelson-Barr leptogenesis: a top-down target specification, demoted on 30 Nov), CRY-357 (open: eta_B and
   Omega_DM/Omega_b as dimensionless targets), CRY-150 (proven: the 16/-16 mirror in E8).
-- Mine, in the package: run 2719 (CRY-NEW-513, tests/machine/test_arrow.py, read whole): BothWaysPlate ('pass_both',
+- Mine, in the package: run 2719 (ONE-447, tests/machine/test_arrow.py, read whole): BothWaysPlate ('pass_both',
   'fuse_both') keeps Theta, CP and CPT exactly; no W(E8) rule breaks CP; the plate's arrow lives only in one-way fusion
-  and in passing's order of reading. Run 2718 (CRY-NEW-512, test_cpt.py). The modem's marks (modem.modem.Modem.marks,
+  and in passing's order of reading. Run 2718 (ONE-446, test_cpt.py). The modem's marks (modem.modem.Modem.marks,
   run 2417): written only by Observer.look, a list that only grows; Universe.run refuses to run back past a mark;
   tests/test_universe.py::test_a_mark_is_only_added_and_the_universe_will_not_run_back_past_it. The dark sphere's
   evaporation (spacetime.evaporation, runs 2606, 2710): S_BH = A/4 from the first law, the radiation's entropy 4/3 of
@@ -135,7 +135,7 @@ the three conditions as switches, the sphaleron 28/79, a w_0 CP leptogenesis), n
 from a CP-even start and makes no excess; the missing condition is named: CP. Places a CP-odd rule could come from:
 the plate's one table that tells alpha from -alpha (plate._SIGN, light's hidden root) and the shared i (CRY-857).
 
-Record: CRY-NEW-515 (514 left to the other agent's run 2720), section reversing-the-turn, also cosmology-targets.
+Record: ONE-449 (514 left to the other agent's run 2720), section reversing-the-turn, also cosmology-targets.
 
 ## Slips
 

@@ -8,7 +8,7 @@
 1. `python3 scripts/registry.py find proton singlet gluon 137 1836` returned 7 records including:
    - `MAT-110` (run 1309: three colour strands 120 degrees apart summing to zero, SU(3) and singlet put in);
    - `CRY-1556` (exact harmonics of the 30 bits in period 2, 3, 5 rings);
-   - `CRY-NEW-14..21` (runs 2255-2260: tick-frame quark/lepton separation, two-way split/lift fibres, three-signature OO pipeline, CPT flips, and BitStream electric charge).
+   - `ONE-014..21` (runs 2255-2260: tick-frame quark/lepton separation, two-way split/lift fibres, three-signature OO pipeline, CPT flips, and BitStream electric charge).
 2. `python3 scripts/seen.py "colour singlet" "m_p/m_e" "Bohr radius"` returned 0 records holding all terms together: nothing in the registry yet builds a dynamic Proton singlet tested under tick + gluon bracket exchange, carries 1s/2p eigenstates top-down through all five pipeline layers to pinpoint every break, or measures the `1..10^4` look-elsewhere rate of `Lambda`/`Sigma` scale ratios against `alpha^-1 = 137.036` and `m_p/m_e = 1836.15`.
 
 ## Goal

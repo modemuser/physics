@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for the sandbox page of the layered screen in three dimensions and time (sandbox/layered-screen.html, built by
-tools/layers_3d.py from physics.modem.screen.layers; record CRY-NEW-525, run 2729). Tests first: run red first.
+tools/layers_3d.py from physics.modem.screen.layers; record ONE-458, run 2729). Tests first: run red first.
 
 Every number the page draws is the package's, recomputed here:
   (a) vertices: the exported set is layers.shown(radius, toward=(0, 1)) point for point (the whole n_j, the screen

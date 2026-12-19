@@ -1,4 +1,4 @@
-"""The meeting's lights with headings at E12, and one coupling per light (run 2783, CRY-NEW-567).
+"""The meeting's lights with headings at E12, and one coupling per light (run 2783, ONE-500).
 
 **TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**

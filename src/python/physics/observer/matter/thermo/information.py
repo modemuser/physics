@@ -55,7 +55,7 @@ def shannon_entropy(probs: Sequence[float] | NDArray[Any]) -> float:
 
 
 def phase_bits(m: Sequence[int], radius_sq: Fraction | int | float | None = None) -> float:
-    """Missing phase bits log2(fibre_size) at spacetime point m [BOT-269, CRY-NEW-15]."""
+    """Missing phase bits log2(fibre_size) at spacetime point m [BOT-269, ONE-015]."""
     r2_val: Fraction | int | float = int(config.get("phase_window_radius_sq")) if radius_sq is None else radius_sq
     k = screen.glue_class_m(m)
     n = screen.a4_coset_ball_count(k, r2_val)
@@ -65,7 +65,7 @@ def phase_bits(m: Sequence[int], radius_sq: Fraction | int | float | None = None
 
 
 def fibre_bits(radius_sq: int | None = None) -> dict[tuple[int, int, int, int], float]:
-    """Map {m: log2(fibre_size)} over the E8 ball |x|^2 <= radius_sq [CRY-NEW-15]."""
+    """Map {m: log2(fibre_size)} over the E8 ball |x|^2 <= radius_sq [ONE-015]."""
     if radius_sq is None:
         radius_sq = int(config.get("phase_window_radius_sq"))
     return {m: math.log2(cnt) for m, cnt in screen.fibre_counts(radius_sq).items()}
@@ -439,7 +439,7 @@ def consistency_table(
 
     Compares against the single given `eps` from config (`eps = config.get('eps')` if None):
       1. H-027 Landauer (BOT-269, CRY-1376)
-      2. info.py screen Jaynes phase bath (CRY-NEW-16)
+      2. info.py screen Jaynes phase bath (ONE-016)
       3. WAL-015 / CRY-858 Weight 2: walker crowd e^(-f N / T_inf) under Tolman redshift (H-100, CRY-111)
       4. Hinge clock ratio T_loc / T_inf = omega / alpha = 1 / N (WAL-013, CRY-858)
       5. H-028 Horizon first law T_H = kappa / (2 pi) = 1 / (8 pi M) (CRY-791, CRY-739, CRY-858)
@@ -468,7 +468,7 @@ def consistency_table(
             "note": "Counting half proven (BOT-269); heat scale k_B T ln 2 = eps is taken as given here.",
         },
         {
-            "id": "CRY-NEW-16",
+            "id": "ONE-016",
             "side": "observer",
             "name": "Screen Jaynes phase bath (info.py)",
             "eps_formula": "eps (given in config)",

@@ -8,7 +8,7 @@ the package's temperature, test the cold start, and set the creation window agai
 
 ## Searched first (twice, different words)
 
-- `registry.py find cold start temperature` (0 records holding half), `find reheating` (3: CRY-NEW-550, the reheating
+- `registry.py find cold start temperature` (0 records holding half), `find reheating` (3: ONE-483, the reheating
   temperature listed as not yet a test; CRY-509 and CRY-491, parked top-down archives with reheating open),
   `find omega alpha temperature` (0), `find temperature ticks empty` (0), `find temperature` (176), `find cold` (37);
   `seen.py cold start temperature` (127 lines), `seen.py reheating omega alpha`.
@@ -26,7 +26,7 @@ the package's temperature, test the cold start, and set the creation window agai
   of two temperatures joined through E = mN failed as stated; no reading of time and length gave the measured history.
 - CRY-1572 (run 1946): with all 240 present the shares are 21/40 and 19/40 from the first tick, no history.
 - CRY-2047 (run 2227): all 240 chronons hold one place at tick 0; every two last met at the start.
-- CRY-NEW-574 (run 2790): lambda falls as lambda' = -(p_2/2) lambda^3 e^-lambda (ansatz meeting_adds_place); the
+- ONE-506 (run 2790): lambda falls as lambda' = -(p_2/2) lambda^3 e^-lambda (ansatz meeting_adds_place); the
   window 1.394 < lambda < 5.526, peak 3.0; eta reached only at a chosen lambda_0 = 2.84e-4; no map from lambda to a
   temperature.
 - In the package: `observer.si.tick_seconds` (the tick is the Planck time, not a Setting; every axis one), the data
@@ -74,7 +74,7 @@ P6  The crowd's temperature is logarithmic in the density, the ruler's a cube ro
 Red first (no modules): 15 FAIL (7 in tests/modem/test_cold_start.py, 8 in tests/observer/spacetime/test_reheating.py).
 Green: test_cold_start 6 ok, 1 expected failure; test_reheating 4 ok, 4 expected failures.
 
-## Results (record CRY-NEW-575)
+## Results (record ONE-507)
 
 - The package's temperature is 1/T = ln(alpha/omega) (modem.translation.inverse_temperature), not omega/alpha (the ratio
   of ways, the clock's inverse). Used unchanged; no second definition (a test checks the identity).

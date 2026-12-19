@@ -3,7 +3,7 @@
 registry 'correlation energy', 'Moller Plesset', 'second order perturbation electrons', 'helium exact walkers',
 'electron gas correlation', 'configuration interaction', 'correlation' (atoms), 'helium': nothing on correlation in
 atoms. Closest: matter.feynman_kac.helium_exact_grid (two electrons exactly on the net, by walkers). Before:
-CRY-NEW-124 (exact exchange), CRY-NEW-126 (Dirac's equation: 17 of 22; misses V -0.20 stays, Cu +0.07 moves,
+ONE-124 (exact exchange), ONE-126 (Dirac's equation: 17 of 22; misses V -0.20 stays, Cu +0.07 moves,
 W -1.29 stays, Tb -3.54 stays, Bk -1.41 stays).
 ## What is tested
 The next term of the same Hamiltonian, no new put-in: second order in the electrons' repulsion on the field of run

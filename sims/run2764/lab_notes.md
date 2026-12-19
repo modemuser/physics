@@ -5,10 +5,10 @@ Question: What in the package's modem read-out (`physics.observer.particles.anom
 ## Searched first
 
 Two registry searches with different word sets (`scripts/registry.py find`), plus `scripts/seen.py`:
-1. `scripts/registry.py find anomalous moment schwinger loop` -> 33 records, led by `CRY-NEW-554` (run 2763: gravity's full turn on the electron's line moves only the coupling, blocked first by `8.4628`), `CRY-NEW-412` (run 2592: the modem's read-out gives `a_2 = (1/(2 pi))(2/3)(11 phi - 7) sqrt(3 - phi)`), `CRY-NEW-411` (run 2591: discrete day `8/5`), `CRY-NEW-341` (run 2467: Lamb shift), `CRY-666` (run 1684: walk's Schwinger pair creation, different).
-2. `scripts/registry.py find modem insertion photon weights ward` -> 8 records (`CRY-NEW-551`, `CRY-NEW-532`, `CRY-2027`, `CRY-1806`, etc.); nothing decomposes `8.4628` into photon-corner, turn-normalization, and read-out factors.
+1. `scripts/registry.py find anomalous moment schwinger loop` -> 33 records, led by `ONE-487` (run 2763: gravity's full turn on the electron's line moves only the coupling, blocked first by `8.4628`), `ONE-397` (run 2592: the modem's read-out gives `a_2 = (1/(2 pi))(2/3)(11 phi - 7) sqrt(3 - phi)`), `ONE-396` (run 2591: discrete day `8/5`), `ONE-326` (run 2467: Lamb shift), `CRY-666` (run 1684: walk's Schwinger pair creation, different).
+2. `scripts/registry.py find modem insertion photon weights ward` -> 8 records (`ONE-484`, `ONE-465`, `CRY-2027`, `CRY-1806`, etc.); nothing decomposes `8.4628` into photon-corner, turn-normalization, and read-out factors.
 3. `scripts/seen.py anomalous moment schwinger` -> `sims/run2591/lab_notes.md`, `sims/run2592/lab_notes.md`, `sims/run2763/lab_notes.md`, `sims/run2745/lab_notes.md`.
-4. Read records `CRY-NEW-291`, `341`, `411`, `412`, `540`, `550`, `554` and `CRY-081`, `082`, `296`, `302`, `448`, `587`, `647`, `666`; read whole `anomalous_moment.py`, `test_anomalous_moment.py`, `feynman.py`, `observer/light/__init__.py`, `kernel.py`, `exchange.py`, `coupling.py`, `angular_momentum.py`, `walk_spin.py`, `screen/__init__.py`, `screen/photon.py`.
+4. Read records `ONE-287`, `341`, `411`, `412`, `540`, `550`, `554` and `CRY-081`, `082`, `296`, `302`, `448`, `587`, `647`, `666`; read whole `anomalous_moment.py`, `test_anomalous_moment.py`, `feynman.py`, `observer/light/__init__.py`, `kernel.py`, `exchange.py`, `coupling.py`, `angular_momentum.py`, `walk_spin.py`, `screen/__init__.py`, `screen/photon.py`.
 
 ## Tested
 

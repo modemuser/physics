@@ -1,7 +1,7 @@
 # run2373: the fine-structure constant through the modem
 
 ## Searched first
-CRY-NEW-157 (alpha_em(M_Z) = alpha omega / 30 = 1/128 at the hinge (5/8, 3/8)), CRY-1554 (the hinge, alpha omega =
+ONE-157 (alpha_em(M_Z) = alpha omega / 30 = 1/128 at the hinge (5/8, 3/8)), CRY-1554 (the hinge, alpha omega =
 15/64), CRY-010 (sin^2 theta_W = 3/8 at full symmetry: here omega), CRY-152 (open), CRY-1508 (the hinge identities,
 modem.projection). machine.tick.DAY = 30.
 

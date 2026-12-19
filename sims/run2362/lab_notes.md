@@ -2,8 +2,8 @@
 
 ## Searched first
 CRY-2006 (two chronons' event of two: the difference channel is the singlet, weight (1 - h.h')/2), CRY-2037, CRY-1950
-(spin 1/2 put in across the modem), CRY-1949, CRY-NEW-145 (run 2361: V.V' = 6 a.b - 3/2 + 18 t3 t3'; like pairs push),
-CRY-NEW-143 (run 2359: motion multiplies the pairs' signs). No record joins the event's channels to the day balance.
+(spin 1/2 put in across the modem), CRY-1949, ONE-145 (run 2361: V.V' = 6 a.b - 3/2 + 18 t3 t3'; like pairs push),
+ONE-143 (run 2359: motion multiplies the pairs' signs). No record joins the event's channels to the day balance.
 
 ## Built
 Each nucleon: a root (its day V) and a spin one half (its chronon's direction). The event of two takes a pair into the

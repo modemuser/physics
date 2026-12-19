@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-11
 - **Branch:** `atom-screen`
-- **Placeholder IDs:** `CRY-NEW-24`, `CRY-NEW-25` (recorded as `kind: "lead"`, not `result`)
+- **Placeholder IDs:** `ONE-024`, `ONE-025` (recorded as `kind: "lead"`, not `result`)
 
 ## Searched first
 
@@ -12,8 +12,8 @@
    Nothing covers an ensemble of discrete four-link machine constructions weighted by Shannon/Jaynes maximum entropy on the BCC net.
 2. `python3 scripts/seen.py "maximum entropy" "constructions" "angular momentum"` -> 0 matches.
 3. Direct predecessors in this line:
-   - Run 2257 (`CRY-NEW-14`, `physics.info`: Shannon entropy in bits, Jaynes maximum entropy);
-   - Run 2261 (`CRY-NEW-22`, `physics.hydrogen`: discrete four-holon core holds through all five pipeline layers while quantum `1s`/`2p` break first at `lens^-1` and need fractional/negative machine weights; `1s` lens-coset weights showed `(0,0) = 0.342` vs `0.219 x 3`).
+   - Run 2257 (`ONE-014`, `physics.info`: Shannon entropy in bits, Jaynes maximum entropy);
+   - Run 2261 (`ONE-022`, `physics.hydrogen`: discrete four-holon core holds through all five pipeline layers while quantum `1s`/`2p` break first at `lens^-1` and need fractional/negative machine weights; `1s` lens-coset weights showed `(0,0) = 0.342` vs `0.219 x 3`).
 
 ## Goal
 
@@ -134,4 +134,4 @@ Computed via `PYTHONPATH=src/python .venv/bin/python sims/run2262/run.py` (`28.8
 ## Limits
 
 - Stationary single-box (`L = 40`) calculations; does not derive the Coulomb attraction, `alpha_em`, `m_p/m_e`, or `a_B` (all remain put in via `physics.config`).
-- Recorded as leads (`CRY-NEW-24`, `CRY-NEW-25`, `kind: "lead"`) pending second read.
+- Recorded as leads (`ONE-024`, `ONE-025`, `kind: "lead"`) pending second read.

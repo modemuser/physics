@@ -1,4 +1,4 @@
-"""The icosahedral honeycomb {3,5,3} in E10's lattice (run 2734, CRY-NEW-530).
+"""The icosahedral honeycomb {3,5,3} in E10's lattice (run 2734, ONE-463).
 
 Run 2730 (physics.math.e8.bulk) found that [3,5,3], the group of the {3,5,3} honeycomb of hyperbolic space (icosahedral
 cells, three around each edge), has a Gram form over Q(sqrt5) of signature (3, 1) whose Galois conjugate is (4, 0):
@@ -17,7 +17,7 @@ The targets, each with its source:
     3. Vinberg 1972, Math. USSR Sb. 16, 17-35, doi 10.1070/SM1972v016n01ABEH001346: the reflection group of II_(9,1)
        has the diagram E10 and is of index 2 in O(II_(9,1)) (O+ = W(E10)).
     4. Boyle, Dickens and Flicker, Phys. Rev. X 10, 011009 (2020) sec. VIII; Nemeth 2017: the {3,5,3} boundary
-       quasicrystal grows by phi^8 a layer; run 2729 (CRY-NEW-525): the layered screen is Penrose's vertex set,
+       quasicrystal grows by phi^8 a layer; run 2729 (ONE-458): the layered screen is Penrose's vertex set,
        inflated by Sigma with unit phi.
 
 Run:  PYTHONPATH=src/python python -m physics.tests.math.e8.test_honeycomb_in_e10

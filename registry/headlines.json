@@ -88,86 +88,86 @@
   "standing": "Computed exactly on the storeys' roots and Coxeter elements; the comparisons with CODATA and the PDG are computed in digits and stand as they come out (15/64 is 5.08 per cent above CODATA's weak mixing angle, 1/128 is 7.06 per cent above alpha, 2^-127 is 0.486 per cent below alpha_G). Nothing here is in Lean.",
   "open": "Why the series is read up to E16; the couplings at E9 against their measured values; the count of sub-storeys in a number's birth (sqrt3 at E5 or E6).",
   "records": [
-   "CRY-NEW-354",
-   "CRY-NEW-368",
-   "CRY-NEW-369",
-   "CRY-NEW-402",
-   "CRY-NEW-405",
-   "CRY-NEW-408",
-   "CRY-NEW-351",
-   "CRY-NEW-400",
-   "CRY-NEW-401",
-   "CRY-NEW-403",
-   "CRY-NEW-404",
-   "CRY-NEW-406",
-   "CRY-NEW-407"
+   "ONE-339",
+   "ONE-353",
+   "ONE-354",
+   "ONE-387",
+   "ONE-390",
+   "ONE-393",
+   "ONE-336",
+   "ONE-385",
+   "ONE-386",
+   "ONE-388",
+   "ONE-389",
+   "ONE-391",
+   "ONE-392"
   ],
   "parts": [
    {
     "claim": "On E1 to E7 light, gravity, area and c cannot exist (|u| <= 1/3, positive-definite form, Coxeter order below 30); there is no complete family of fifteen roots below E8, and the weak mixing ratio is 3/8 first at E8.",
     "level": "exact",
     "records": [
-     "CRY-NEW-402"
+     "ONE-387"
     ]
    },
    {
     "claim": "Each number is first built at a storey: phi at E4, sqrt2 at E5, pi, ln 2 and e with the projection at E9; phi and sqrt2 have Lagrange values sqrt5 and 2 sqrt2, the first two steps of the Markov ladder.",
     "level": "exact",
     "records": [
-     "CRY-NEW-369",
-     "CRY-NEW-368"
+     "ONE-354",
+     "ONE-353"
     ]
    },
    {
     "claim": "Above E9 the Coxeter boost y = ln lambda_n fixes the shares, u = tanh y and 4 alpha omega = sech^2 y; d != 3 excludes stable Kepler orbits and dimensionless gauge couplings.",
     "level": "exact",
     "records": [
-     "CRY-NEW-405"
+     "ONE-390"
     ]
    },
    {
     "claim": "Across the layers the tick laws give sin^2 theta_W = 15/64, alpha_em = 1/128 and alpha_G = 2^-127 at E9: +5.08, +7.06 and -0.486 per cent against CODATA.",
     "level": "numeric",
     "records": [
-     "CRY-NEW-408"
+     "ONE-393"
     ]
    },
    {
     "claim": "In the four views of standard physics the basics are u = v/c with 4 alpha omega = 1/gamma^2, the lapse N, the isotropic factor psi and the Boltzmann ratio; no view holds the tick letters.",
     "level": "exact",
     "records": [
-     "CRY-NEW-354"
+     "ONE-339"
     ]
    },
    {
     "claim": "The series in one table: det of the form 1, 2, 4 and then 9 - n from E3; positive to E8, degenerate at E9, Lorentzian from E10; at E0 det = 1, no roots and no clock, so no duration longer than a tick and no tick law.",
     "level": "exact",
     "records": [
-     "CRY-NEW-351",
-     "CRY-NEW-400"
+     "ONE-336",
+     "ONE-385"
     ]
    },
    {
     "claim": "Births on E1 to E7: the primes of the day at E1 (2), E3 (3) and E4 (5), the shares and the hour pair storey by storey.",
     "level": "exact",
     "records": [
-     "CRY-NEW-401"
+     "ONE-386"
     ]
    },
    {
     "claim": "Above E9, with k = n - 8 null links and d = n - 9 space directions: m^2 = T^2 - |p|^2 exactly, light speed 1/sqrt(k) on the walk, a spinor step at k = 2, 4, 8 only; the sphere's area and the Laplacian's Green's function for d = 1 to 7.",
     "level": "exact",
     "records": [
-     "CRY-NEW-403",
-     "CRY-NEW-404"
+     "ONE-388",
+     "ONE-389"
     ]
    },
    {
     "claim": "Across the six layers (holon, holons, waves, projection, screen, lens): the alphabet, the durations and the shares, the holon's ruler psi = 2 E_e/B in {2/3, 4/5, 18/19, 1, 20/19, 6/5, 4/3}.",
     "level": "exact",
     "records": [
-     "CRY-NEW-406",
-     "CRY-NEW-407"
+     "ONE-391",
+     "ONE-392"
     ]
    }
   ],
@@ -257,7 +257,7 @@
    "CRY-1478",
    "CRY-1324",
    "CRY-1846",
-   "CRY-NEW-3"
+   "ONE-003"
   ],
   "parts": [
    {
@@ -1434,7 +1434,7 @@
    "CRY-1147",
    "CRY-1152",
    "CRY-1176",
-   "CRY-NEW-125"
+   "ONE-125"
   ],
   "parts": [
    {
@@ -1746,7 +1746,7 @@
    "CRY-1044",
    "CRY-1046",
    "CRY-1137",
-   "CRY-NEW-41"
+   "ONE-041"
   ],
   "parts": [
    {
@@ -2054,34 +2054,34 @@
    "CRY-1633",
    "CRY-1635",
    "CRY-1636",
-   "CRY-NEW-85",
-   "CRY-NEW-86",
-   "CRY-NEW-87",
-   "CRY-NEW-88",
-   "CRY-NEW-5",
-   "CRY-NEW-9",
-   "CRY-NEW-12",
-   "CRY-NEW-14",
-   "CRY-NEW-15",
-   "CRY-NEW-16",
-   "CRY-NEW-17",
-   "CRY-NEW-18",
-   "CRY-NEW-19",
-   "CRY-NEW-20",
-   "CRY-NEW-21",
-   "CRY-NEW-22",
-   "CRY-NEW-23",
-   "CRY-NEW-24",
-   "CRY-NEW-25",
-   "CRY-NEW-26",
-   "CRY-NEW-27",
-   "CRY-NEW-28",
-   "CRY-NEW-29",
-   "CRY-NEW-30",
-   "CRY-NEW-31",
-   "CRY-NEW-416",
-   "CRY-NEW-417",
-   "CRY-NEW-419"
+   "ONE-085",
+   "ONE-086",
+   "ONE-087",
+   "ONE-088",
+   "ONE-005",
+   "ONE-009",
+   "ONE-012",
+   "ONE-014",
+   "ONE-015",
+   "ONE-016",
+   "ONE-017",
+   "ONE-018",
+   "ONE-019",
+   "ONE-020",
+   "ONE-021",
+   "ONE-022",
+   "ONE-023",
+   "ONE-024",
+   "ONE-025",
+   "ONE-026",
+   "ONE-027",
+   "ONE-028",
+   "ONE-029",
+   "ONE-030",
+   "ONE-031",
+   "ONE-401",
+   "ONE-402",
+   "ONE-404"
   ],
   "parts": [
    {
@@ -2509,8 +2509,8 @@
    "CRY-1682",
    "CRY-1683",
    "CRY-1696",
-   "CRY-NEW-62",
-   "CRY-NEW-1"
+   "ONE-062",
+   "ONE-001"
   ],
   "parts": [
    {
@@ -2834,9 +2834,9 @@
    "CRY-1045",
    "CRY-1605",
    "CRY-1554",
-   "CRY-NEW-64",
-   "CRY-NEW-100",
-   "CRY-NEW-50"
+   "ONE-064",
+   "ONE-100",
+   "ONE-050"
   ],
   "parts": [
    {
@@ -3260,14 +3260,14 @@
    "CRY-1534",
    "CRY-1682",
    "CRY-1040",
-   "CRY-NEW-75",
-   "CRY-NEW-83",
-   "CRY-NEW-84",
-   "CRY-NEW-102",
-   "CRY-NEW-420",
-   "CRY-NEW-422",
-   "CRY-NEW-423",
-   "CRY-NEW-425"
+   "ONE-075",
+   "ONE-083",
+   "ONE-084",
+   "ONE-102",
+   "ONE-405",
+   "ONE-407",
+   "ONE-408",
+   "ONE-410"
   ],
   "parts": [
    {
@@ -3413,8 +3413,8 @@
    "CRY-1622",
    "CRY-1627",
    "CRY-809",
-   "CRY-NEW-438",
-   "CRY-NEW-440"
+   "ONE-423",
+   "ONE-425"
   ],
   "parts": [
    {
@@ -3577,8 +3577,8 @@
    "CRY-1538",
    "CRY-1542",
    "CRY-1492",
-   "CRY-NEW-2",
-   "CRY-NEW-12"
+   "ONE-002",
+   "ONE-012"
   ],
   "parts": [
    {
@@ -3811,7 +3811,7 @@
   "long_title": "Every integer vector of E12 is one vector of E8 plus one whole combination of the four null links, with squared lengths adding; on this split the reflection in node 9 adds p theta to the E8 part and lowers the first link coordinate by p: read as one E8 at every point of the links' lattice, and a bit as a hop",
   "says": "Every integer vector of E12 is one vector of E8 plus one whole combination of the four null links, and the squared length adds: <v, v> = <a, a> + x^T (1 - J) x. A vector of E8 is one of the 240 roots exactly when its squared length is 2; E8 has 1, 240 and 2160 vectors of squared length 0, 2 and 4. Written on this split, the reflection in node 9 sends (a, x) to (a + p theta, x with its first link coordinate lowered by p), with p = <x, delta> - <a, theta>: where <x, delta> = 0, a root with <a, theta> = 0 is left where it is and one with <a, theta> = s moves s steps along the first link. We read the split as one E8 at every point of the links' lattice, and the reflection that closes the loop as the hop: an empty tick leaves the chi, a bit moves it along a link. The product of E12's twelve reflections, taken as E8's eight, then node 9, then nodes 12, 11, 10, has the characteristic polynomial (x^2 + x + 1)(x^10 - x^8 - x^5 - x^2 + 1). Played through, not yet a result: with all 240 roots present the shares are 21/40 and 19/40 from the first tick, and the cloud carried to E12 settles on one line and grows by 0.232 a tick; with the growing line subtracted the 240 form a filled ball about one link across that never grows and is nearly isotropic on average; and if each bit frees a copy of the reader's root, the causal graph has two in and two out and its layers double, but everything that grows there was added by the rule and not given by the structure. Added 11 to 13 Dec: the affine reflection s_0 shifts lattice points by the highest root and every root's frame by its day sum, the two actions tied by the standard affine duality (Kac, Humphreys); we read the loop back as a step along a chronon (by hand, a reading to be read again). A chronon is one edge of E8's lattice seen from both ends, belonging to two adjacent points; a cell is a set of mutually adjacent points, at most nine. The tick's five-fold plane cuts E8 into an aperiodic ten-fold pattern with inflation by phi through A4, mixed by the golden cat map I + W + W^-1 (eigenvalues phi^(+-2)), with a window that the A4 Voronoi cell casts as a regular decagon (computed; reaches the known E8 to A4 cut-and-project quasicrystal: Elser and Sloane 1987; Baake, Kramer, Schlottmann and Zeidler 1990; Moody and Patera 1993). The modem's split and lift is an exact bijection on all 26,641 points of E8 with |x|^2 <= 8. The longest Weyl element is -1 for E_n with n = 1, 2, 7, 8 and not for 3 to 6. C, P and T as a -> -a, W -> W^-1, delta -> -delta: a reading on computed involutions, a lead. Quantum walks on E8's bracket: flat bands with compact bound states, on D4 the triality circulation over the 24 Hurwitz units (a computed lead).",
   "standing": "Lean: the split of E12 with the squared lengths adding, and the counts of short vectors of E8; the reflection in node 9 on the split; the characteristic polynomial of the product of the twelve reflections. Computed in digits: the three explorations. A reading: a point of the links' lattice as a place with one E8 above it, the ninth reflection as the hop, and the three factors as loop, hop and turn. Added 11 to 13 Dec: computed for the cut and its window, the golden cat map, the split and lift and the Weyl groups; by hand and a reading for the loop back as a step along a chronon; leads: the screen's dynamics, C, P and T, walks on the bracket, the entropic readings. Withdrawn: the six-dimensional ball window (wrong for the question).",
-  "open": "That the ninth reflection on E12 is the tick carried through the modem is a ruling of the reading, taken as given; nothing here says a chi is at a place or moves; irreducibility of the factor of degree ten and its largest root in Lean; what in the explorations is given by the structure and what is added by the rule. A second read of the chronon reading; the hyperbolic bulk above E9 whose boundary the layered screen (Penrose's vertex set, CRY-NEW-525) would be; which edges of the nine-cell become E12's links.",
+  "open": "That the ninth reflection on E12 is the tick carried through the modem is a ruling of the reading, taken as given; nothing here says a chi is at a place or moves; irreducibility of the factor of degree ten and its largest root in Lean; what in the explorations is given by the structure and what is added by the rule. A second read of the chronon reading; the hyperbolic bulk above E9 whose boundary the layered screen (Penrose's vertex set, ONE-458) would be; which edges of the nine-cell become E12's links.",
   "records": [
    "CRY-1656",
    "CRY-1657",
@@ -3819,30 +3819,30 @@
    "CRY-1572",
    "CRY-1577",
    "CRY-1579",
-   "CRY-NEW-2",
-   "CRY-NEW-4",
-   "CRY-NEW-5",
-   "CRY-NEW-6",
-   "CRY-NEW-7",
-   "CRY-NEW-8",
-   "CRY-NEW-9",
-   "CRY-NEW-10",
-   "CRY-NEW-11",
-   "CRY-NEW-12",
-   "CRY-NEW-13",
-   "CRY-NEW-14",
-   "CRY-NEW-15",
-   "CRY-NEW-16",
-   "CRY-NEW-17",
-   "CRY-NEW-18",
-   "CRY-NEW-19",
-   "CRY-NEW-20",
-   "CRY-NEW-21",
-   "CRY-NEW-33",
-   "CRY-NEW-56",
-   "CRY-NEW-57",
-   "CRY-NEW-192",
-   "CRY-NEW-193"
+   "ONE-002",
+   "ONE-004",
+   "ONE-005",
+   "ONE-006",
+   "ONE-007",
+   "ONE-008",
+   "ONE-009",
+   "ONE-010",
+   "ONE-011",
+   "ONE-012",
+   "ONE-013",
+   "ONE-014",
+   "ONE-015",
+   "ONE-016",
+   "ONE-017",
+   "ONE-018",
+   "ONE-019",
+   "ONE-020",
+   "ONE-021",
+   "ONE-033",
+   "ONE-056",
+   "ONE-057",
+   "ONE-192",
+   "ONE-193"
   ],
   "parts": [
    {
@@ -3943,25 +3943,25 @@
    "CRY-1553",
    "CRY-2064",
    "CRY-2065",
-   "CRY-NEW-114",
-   "CRY-NEW-115",
-   "CRY-NEW-157",
-   "CRY-NEW-158",
-   "CRY-NEW-159",
-   "CRY-NEW-160",
-   "CRY-NEW-161",
-   "CRY-NEW-162",
-   "CRY-NEW-163",
-   "CRY-NEW-171",
-   "CRY-NEW-188",
-   "CRY-NEW-208",
-   "CRY-NEW-209",
-   "CRY-NEW-210",
-   "CRY-NEW-211",
-   "CRY-NEW-433",
-   "CRY-NEW-434",
-   "CRY-NEW-436",
-   "CRY-NEW-437"
+   "ONE-114",
+   "ONE-115",
+   "ONE-157",
+   "ONE-158",
+   "ONE-159",
+   "ONE-160",
+   "ONE-161",
+   "ONE-162",
+   "ONE-163",
+   "ONE-171",
+   "ONE-188",
+   "ONE-208",
+   "ONE-209",
+   "ONE-210",
+   "ONE-211",
+   "ONE-418",
+   "ONE-419",
+   "ONE-421",
+   "ONE-422"
   ],
   "parts": [
    {
@@ -4183,29 +4183,29 @@
    "CRY-1281",
    "CRY-1288",
    "CRY-1301",
-   "CRY-NEW-40",
-   "CRY-NEW-76",
-   "CRY-NEW-77",
-   "CRY-NEW-78",
-   "CRY-NEW-79",
-   "CRY-NEW-80",
-   "CRY-NEW-81",
-   "CRY-NEW-82",
-   "CRY-NEW-89",
-   "CRY-NEW-90",
-   "CRY-NEW-91",
-   "CRY-NEW-92",
-   "CRY-NEW-93",
-   "CRY-NEW-94",
-   "CRY-NEW-95",
-   "CRY-NEW-96",
-   "CRY-NEW-97",
-   "CRY-NEW-98",
-   "CRY-NEW-99",
-   "CRY-NEW-103",
-   "CRY-NEW-415",
-   "CRY-NEW-418",
-   "CRY-NEW-421"
+   "ONE-040",
+   "ONE-076",
+   "ONE-077",
+   "ONE-078",
+   "ONE-079",
+   "ONE-080",
+   "ONE-081",
+   "ONE-082",
+   "ONE-089",
+   "ONE-090",
+   "ONE-091",
+   "ONE-092",
+   "ONE-093",
+   "ONE-094",
+   "ONE-095",
+   "ONE-096",
+   "ONE-097",
+   "ONE-098",
+   "ONE-099",
+   "ONE-103",
+   "ONE-400",
+   "ONE-403",
+   "ONE-406"
   ],
   "parts": [
    {
@@ -4569,8 +4569,8 @@
    "CRY-1511",
    "CRY-1598",
    "CRY-1600",
-   "CRY-NEW-67",
-   "CRY-NEW-104"
+   "ONE-067",
+   "ONE-104"
   ],
   "parts": [
    {
@@ -4736,7 +4736,7 @@
    "CRY-991",
    "CRY-1599",
    "CRY-1692",
-   "CRY-NEW-4"
+   "ONE-004"
   ],
   "parts": [
    {
@@ -5189,8 +5189,8 @@
    "CRY-904",
    "CRY-583",
    "CRY-2095",
-   "CRY-NEW-439",
-   "CRY-NEW-441"
+   "ONE-424",
+   "ONE-426"
   ],
   "parts": [
    {
@@ -5933,11 +5933,11 @@
    "CRY-1012",
    "CRY-972",
    "CRY-583",
-   "CRY-NEW-58",
-   "CRY-NEW-59",
-   "CRY-NEW-70",
-   "CRY-NEW-206",
-   "CRY-NEW-207"
+   "ONE-058",
+   "ONE-059",
+   "ONE-070",
+   "ONE-206",
+   "ONE-207"
   ],
   "parts": [
    {
@@ -6111,9 +6111,9 @@
    "CRY-1500",
    "CRY-1502",
    "CRY-1601",
-   "CRY-NEW-60",
-   "CRY-NEW-61",
-   "CRY-NEW-104"
+   "ONE-060",
+   "ONE-061",
+   "ONE-104"
   ],
   "parts": [
    {
@@ -6333,7 +6333,7 @@
    "CRY-1182",
    "CRY-1186",
    "CRY-1156",
-   "CRY-NEW-127"
+   "ONE-127"
   ],
   "parts": [
    {
@@ -6582,7 +6582,7 @@
    "CRY-1095",
    "CRY-1096",
    "CRY-1101",
-   "CRY-NEW-36"
+   "ONE-036"
   ],
   "parts": [
    {
@@ -7174,8 +7174,8 @@
    "CRY-2038",
    "CRY-2058",
    "CRY-2059",
-   "CRY-NEW-429",
-   "CRY-NEW-435"
+   "ONE-414",
+   "ONE-420"
   ],
   "parts": [
    {
@@ -7320,16 +7320,16 @@
    "CRY-1026",
    "CRY-2043",
    "CRY-2044",
-   "CRY-NEW-33",
-   "CRY-NEW-36",
-   "CRY-NEW-48",
-   "CRY-NEW-49",
-   "CRY-NEW-105",
-   "CRY-NEW-106",
-   "CRY-NEW-107",
-   "CRY-NEW-109",
-   "CRY-NEW-110",
-   "CRY-NEW-111"
+   "ONE-033",
+   "ONE-036",
+   "ONE-048",
+   "ONE-049",
+   "ONE-105",
+   "ONE-106",
+   "ONE-107",
+   "ONE-109",
+   "ONE-110",
+   "ONE-111"
   ],
   "parts": [
    {
@@ -7501,9 +7501,9 @@
    "CRY-876",
    "CRY-2043",
    "CRY-2044",
-   "CRY-NEW-63",
-   "CRY-NEW-64",
-   "CRY-NEW-109"
+   "ONE-063",
+   "ONE-064",
+   "ONE-109"
   ],
   "parts": [
    {
@@ -7608,9 +7608,9 @@
    "CRY-1705",
    "CRY-1838",
    "CRY-1703",
-   "CRY-NEW-37",
-   "CRY-NEW-34",
-   "CRY-NEW-35"
+   "ONE-037",
+   "ONE-034",
+   "ONE-035"
   ],
   "parts": [
    {
@@ -7727,11 +7727,11 @@
    "CRY-1204",
    "CRY-1246",
    "CRY-1423",
-   "CRY-NEW-65",
-   "CRY-NEW-66",
-   "CRY-NEW-107",
-   "CRY-NEW-109",
-   "CRY-NEW-34"
+   "ONE-065",
+   "ONE-066",
+   "ONE-107",
+   "ONE-109",
+   "ONE-034"
   ],
   "parts": [
    {
@@ -7938,34 +7938,34 @@
   "short": "The magnetic moment",
   "long_title": "The walk's Dirac table gives g = 2; with the photon's twelve roots as corners the odd orders vanish and the one-loop term is the same on every family, 8/5 on the discrete day and (1/2 pi)(2/3)(11 phi - 7) sqrt(3 - phi) = 8.4628/(2 pi) through the modem's read-out, which supplies Schwinger's 1/(2 pi); the two-loop term has Petermann's sign and not his size; Feynman's sum over histories is a matrix power; Schwinger's coefficient, Petermann's size and the measured anomalies are not reached",
   "says": "At no corner of the photon the moment is the walk's own: the walk's Gordon split, the sum of x times j of the walk's current, is 2S/tan m with S the spin and m the mass angle, so g_Dirac = 2. A line is a charged lepton's root, the five right singlets e and the ten L of charge -1; each ticks with the lifted tick S, of order thirty, and returns after a day with the sign +1; inside the day S^5 E_a = -E_a on an e root (an orbit of five roots) and an L root goes round ten with the sign +1. A line may take one corner a tick, a -> a + h with amplitude g_c eps(a, h), h a standing root with <a, h> = -1. The photon's corners are its twelve roots, +-chi_1, ..., +-chi_5 (the day's five chronons) and +-u_2 (the W's root); the tick maps the set to itself and their Cartan weights give the charge on all 240 roots, Q(a) = (1/6) sum_i <chi_i, a> + (1/2) <u_2, a>. An external field acts at one tick by a diagonal insertion X: the charge Q, or a turn, the screen's turn or the turn about E8's highest root, J_theta(a) = <a, theta>/2, the su(2) of E9's node. The g-factor is Dirac's value times the loop's change of the turn's coupling over the charge's, g(g_c) = g_Dirac (A_J(g_c)/A_J^(0)) / (A_Q(g_c)/A_Q^(0)), a = g/2 - 1 = sum_k a_k g_c^k, so the return amplitude cancels in the ratio. Feynman's sum over histories is a matrix power: the signed sum over every history of N ticks from a to b with k corners is the coefficient of g_c^k in <b|((1 + g_c C) S)^N|a>, with C the table of corners; walked one by one the histories agree with it for every order and every end root on two lines, the electron's first right root with the photon's twelve roots as corners and the left-handed charged lepton with the standing doublet. On the electron's line the histories with k corners in N ticks number exactly H_k(N) = C(N, k) 4^ceil(k/2) 2^floor(k/2) (1; 120; 3,480; 129,920; 1,753,920; 36,481,536; 304,012,800 over a day, k = 0..6), a falling factor a loop (3,480, 504, 173, 78, 41), while QED's vertex diagrams of the electron's moment number 1, 7, 72, 891, 12,672 at one to five loops (factors 7, 10, 12, 14); the power's work through order k is W_k = N (k + 1) (240 + nnz C), nnz C = 672, 27,360 multiply-adds an order over a day, linear in the order. Of the returning histories the signed sum keeps one in 29 at one loop, one in about 376 at two, one in about 3,584 at three; odd orders never return. A photon taken as its Cartan element keeps the root and gives a = 0 at every order, exactly, for both turns: the moment needs the photon's twelve roots, and with them odd orders vanish. With the turn about theta the one-loop term is the same on every family, a_2 = 8/5 on all five e and a_2 = -18/5 on all ten L; with the screen's turn it is 17, 9, 17, 11, 11 on the five e. It is a constant of the line's own period, not of the day: a_2(N) = 8/5 at every multiple of 5 ticks up to 300 (multiples of 10 on L). With alpha = g_c^2, 8/5 = (16 pi/5)(1/(2 pi)) = 10.05 times Schwinger's 1/(2 pi); it is rational, and a finite signed sum over a day supplies no pi. At two loops, with the turn about theta on the five e, a_4 = -196/25, -227/50, -17/50, -246/25, -296/25, the same over one, two and four days: the sign of Petermann's and Sommerfield's -0.328479/pi^2 on every family, 10 to 356 times its size; on the L lines a_4 grows by -72 a day. Through the modem's read-out the insertion is read at a continuous phase of the tick and averaged over one tick, X -> D + (30/(2 pi)) Y, with D the part the tick leaves steady and Y the part that turns with it; averaged over the tick's orbit the turn about theta is -1/10 of the charge on all 240 roots, so the steady part gives no anomaly and the whole moment comes from the turning part. On all five e, a_2 = (1/(2 pi)) (2/3) (11 phi - 7) sqrt(3 - phi) = 8.4628/(2 pi) = 1.3469, phi = 2 cos(pi/5), exact in the field of the sixtieth roots of unity: the 1/(2 pi) of Schwinger's term is the read-out's own, from (e^{i s} - 1)/(i s) over a phase s of the tick, and its coefficient is 8.46 where Schwinger's is 1. On the ten L lines the tick's eigenvalue -1 has no principal angle and the two readings give complex-conjugate a_2; the screen's turn is steady on every orbit and keeps its 17, 9, 17, 11, 11. No computation in the package fixes the corner's amplitude g_c against the fine-structure constant (Gaussian g_c^2 = alpha, the walk's kernel pi alpha, Heaviside-Lorentz 4 pi alpha); every reading with a pi moves the one-loop coefficient away from Schwinger's, to 31.6 and 126 times.",
-  "standing": "Computed exactly: g = 2 from the walk's Gordon split; the lines, their periods and the photon's twelve roots with the charge formula; a = 0 for a photon that keeps the root; the vanishing odd orders; a_2 = 8/5 and -18/5 and the five a_4 on the discrete day (rational; run 2591, CRY-NEW-411); the read-out's a_2 in Q(zeta_60) and the steady part of the turn (run 2592, CRY-NEW-412); the sum over histories as a matrix power, the count H_k(N), the work W_k and the cancellation of signs (CRY-NEW-577); QED's diagram counts are published values. Put in: the photon's twelve roots at amplitude one; the turn about theta as the spin; alpha = g_c^2; for the read-out, the principal angle of the tick's eigenvalues. Expected failures, each a test that states the target: Schwinger's coefficient 1/(2 pi) on every charged lepton (8.46/(2 pi) through the read-out, 10.05/(2 pi) on the discrete day); Petermann's and Sommerfield's -0.328479/pi^2 (the sign holds, the size is 10 to 356 times); the electron's anomaly of CODATA 2022 within its uncertainty (8.48 times at one loop through the read-out); the muon's, for which the package has no line of its own.",
+  "standing": "Computed exactly: g = 2 from the walk's Gordon split; the lines, their periods and the photon's twelve roots with the charge formula; a = 0 for a photon that keeps the root; the vanishing odd orders; a_2 = 8/5 and -18/5 and the five a_4 on the discrete day (rational; run 2591, ONE-396); the read-out's a_2 in Q(zeta_60) and the steady part of the turn (run 2592, ONE-397); the sum over histories as a matrix power, the count H_k(N), the work W_k and the cancellation of signs (ONE-509); QED's diagram counts are published values. Put in: the photon's twelve roots at amplitude one; the turn about theta as the spin; alpha = g_c^2; for the read-out, the principal angle of the tick's eigenvalues. Expected failures, each a test that states the target: Schwinger's coefficient 1/(2 pi) on every charged lepton (8.46/(2 pi) through the read-out, 10.05/(2 pi) on the discrete day); Petermann's and Sommerfield's -0.328479/pi^2 (the sign holds, the size is 10 to 356 times); the electron's anomaly of CODATA 2022 within its uncertainty (8.48 times at one loop through the read-out); the muon's, for which the package has no line of its own.",
   "open": "The prefactor (2/3)(11 phi - 7) sqrt(3 - phi) in place of 1; the corners read at a continuous phase too; a_4 through the modem; the branch of the eigenvalue -1 on the L lines; the corner's amplitude tied to Coulomb's law; the physical electron, with e and L mixed by the Higgs corners.",
   "records": [
-   "CRY-NEW-411",
-   "CRY-NEW-412",
-   "CRY-NEW-577"
+   "ONE-396",
+   "ONE-397",
+   "ONE-509"
   ],
   "parts": [
    {
     "claim": "At no corner the walk's Gordon split is 2S/tan m, with S the spin and m the mass angle: g_Dirac = 2.",
     "level": "exact",
     "records": [
-     "CRY-NEW-411"
+     "ONE-396"
     ]
    },
    {
     "claim": "A photon taken as its Cartan element keeps the root and gives a = 0 at every order; with the photon's twelve roots as corners the odd orders vanish.",
     "level": "exact",
     "records": [
-     "CRY-NEW-411"
+     "ONE-396"
     ]
    },
    {
     "claim": "With the turn about theta the one-loop term is a_2 = 8/5 on all five e and -18/5 on all ten L, rational, 16 pi/5 = 10.05 times Schwinger's 1/(2 pi) with alpha = g_c^2; it is a constant of the line's own period (a_2(N) = 8/5 at every multiple of 5 ticks up to 300), not of the day.",
     "level": "exact",
     "records": [
-     "CRY-NEW-411",
-     "CRY-NEW-412"
+     "ONE-396",
+     "ONE-397"
     ],
     "note": "Put in: the photon's twelve roots at amplitude one, the turn about theta as the spin, alpha = g_c^2. Schwinger's coefficient is an expected failure."
    },
@@ -7973,7 +7973,7 @@
     "claim": "At two loops a_4 = -196/25, -227/50, -17/50, -246/25, -296/25 on the five e: the sign of Petermann's and Sommerfield's -0.328479/pi^2 on every family, 10 to 356 times its size.",
     "level": "exact",
     "records": [
-     "CRY-NEW-411"
+     "ONE-396"
     ],
     "note": "Petermann's coefficient is an expected failure."
    },
@@ -7981,7 +7981,7 @@
     "claim": "Read at a continuous phase and averaged over a tick, X -> D + (30/(2 pi)) Y; the steady part of the turn about theta is -1/10 of the charge on all 240 roots and gives no anomaly; on all five e, a_2 = (1/(2 pi)) (2/3) (11 phi - 7) sqrt(3 - phi) = 8.4628/(2 pi) = 1.3469.",
     "level": "exact",
     "records": [
-     "CRY-NEW-412"
+     "ONE-397"
     ],
     "note": "Exact in Q(zeta_60). Put in: the principal angle of the tick's eigenvalues. The coefficient is 8.46 where Schwinger's is 1: an expected failure."
    },
@@ -7989,7 +7989,7 @@
     "claim": "The signed sum over every history of N ticks from a to b with k corners is the coefficient of g_c^k in <b|((1 + g_c C) S)^N|a>; on the electron's line the histories number H_k(N) = C(N, k) 4^ceil(k/2) 2^floor(k/2), and the power's work is N (k + 1) (240 + nnz C), linear in the order, against QED's 1, 7, 72, 891, 12,672 vertex diagrams at one to five loops.",
     "level": "exact",
     "records": [
-     "CRY-NEW-577"
+     "ONE-509"
     ],
     "note": "QED's counts are published values (physics.data.published)."
    }
@@ -8631,7 +8631,7 @@
    "CRY-1504",
    "CRY-1701",
    "CRY-1808",
-   "CRY-NEW-413"
+   "ONE-398"
   ],
   "parts": [
    {
@@ -8754,11 +8754,11 @@
    "CRY-1267",
    "CRY-1265",
    "CRY-1276",
-   "CRY-NEW-343",
-   "CRY-NEW-344",
-   "CRY-NEW-345",
-   "CRY-NEW-346",
-   "CRY-NEW-584"
+   "ONE-328",
+   "ONE-329",
+   "ONE-330",
+   "ONE-331",
+   "ONE-516"
   ],
   "parts": [
    {
@@ -8843,7 +8843,7 @@
    "CRY-2082",
    "CRY-2083",
    "CRY-2084",
-   "CRY-NEW-431"
+   "ONE-416"
   ],
   "parts": [
    {
@@ -9097,13 +9097,13 @@
    "WAL-050",
    "CRY-1593",
    "CRY-1670",
-   "CRY-NEW-414",
-   "CRY-NEW-424",
-   "CRY-NEW-426",
-   "CRY-NEW-445",
-   "CRY-NEW-446",
-   "CRY-NEW-447",
-   "CRY-NEW-347"
+   "ONE-399",
+   "ONE-409",
+   "ONE-411",
+   "ONE-430",
+   "ONE-431",
+   "ONE-432",
+   "ONE-332"
   ],
   "parts": [
    {
@@ -9316,41 +9316,41 @@
    "CRY-2078",
    "CRY-2079",
    "CRY-2072",
-   "CRY-NEW-6",
-   "CRY-NEW-7",
-   "CRY-NEW-8",
-   "CRY-NEW-34",
-   "CRY-NEW-53",
-   "CRY-NEW-108",
-   "CRY-NEW-106",
-   "CRY-NEW-110",
-   "CRY-NEW-111",
-   "CRY-NEW-116",
-   "CRY-NEW-117",
-   "CRY-NEW-118",
-   "CRY-NEW-119",
-   "CRY-NEW-120",
-   "CRY-NEW-121",
-   "CRY-NEW-122",
-   "CRY-NEW-123",
-   "CRY-NEW-124",
-   "CRY-NEW-126",
-   "CRY-NEW-128",
-   "CRY-NEW-22",
-   "CRY-NEW-23",
-   "CRY-NEW-24",
-   "CRY-NEW-25",
-   "CRY-NEW-26",
-   "CRY-NEW-27",
-   "CRY-NEW-28",
-   "CRY-NEW-29",
-   "CRY-NEW-30",
-   "CRY-NEW-31",
-   "CRY-NEW-32",
-   "CRY-NEW-430",
-   "CRY-NEW-443",
-   "CRY-NEW-444",
-   "CRY-NEW-448"
+   "ONE-006",
+   "ONE-007",
+   "ONE-008",
+   "ONE-034",
+   "ONE-053",
+   "ONE-108",
+   "ONE-106",
+   "ONE-110",
+   "ONE-111",
+   "ONE-116",
+   "ONE-117",
+   "ONE-118",
+   "ONE-119",
+   "ONE-120",
+   "ONE-121",
+   "ONE-122",
+   "ONE-123",
+   "ONE-124",
+   "ONE-126",
+   "ONE-128",
+   "ONE-022",
+   "ONE-023",
+   "ONE-024",
+   "ONE-025",
+   "ONE-026",
+   "ONE-027",
+   "ONE-028",
+   "ONE-029",
+   "ONE-030",
+   "ONE-031",
+   "ONE-032",
+   "ONE-415",
+   "ONE-428",
+   "ONE-429",
+   "ONE-433"
   ],
   "parts": [
    {
@@ -9424,7 +9424,7 @@
   "title": "Points of the root lattice of E8 are connected by E8's own bracket; nine mutually adjacent points carry all 240 roots, and n + 1 of them count the oscillator and the spin-orbit series of the nuclear shell closures; the form of a mass term comes out, no binding energy and no net in space",
   "short": "The nucleus in units of E8",
   "long_title": "On the root lattice of E8, with points adjacent when they differ by a root, a path closes into a triangle exactly where the bracket is not zero; nine mutually adjacent points carry all 240 roots as 72 edges and 84 + 84 signed triples, the published cut of E8 over SL(9); n + 1 of them carry 2 C(n+2,3) = 2, 8, 20, 40, 70, 112, 168, 240 roots, or n(n^2 + 5)/3 = 2, 6, 14, 28, 50, 82, 126, 184 with edges at one point only; the roots read as nucleons are the two members of a colourless weak doublet and a closed three of them is a charged lepton's mass triangle; under E8's Coxeter element the lattice holds scaled copies of itself for ever; the measured bindings 1 : 3.81 : 12.72 are given by no count tried, and no net of twelve neighbours in space comes out",
-  "says": "Put a point of the root lattice of E8 at every place of a raster and call two adjacent when they differ by a root. A path by roots a, b closes into a triangle exactly when a + b is a root, that is when the bracket [e_a, e_b] is not zero; the signs of the bracket agree round every tetrahedron of points, which is Jacobi's identity. Nine points can be mutually adjacent and no more; the nine are alike, and all 240 roots are their 72 directed edges and the 84 + 84 signed triples +-(p_i + p_j + p_k - s/3), s the sum of the nine: E8 over A8 with index 3, the published decomposition under SL(9). Singling out one of the nine gives the grading over SL(8), 56 + 56 + 56 + 28 + 28 + 8 + 8. Any n + 1 of the nine carry 2 C(n+2,3) = 2, 8, 20, 40, 70, 112, 168, 240 roots, the closed shells of the harmonic oscillator, and with edges kept at one point only n(n^2 + 5)/3 = 2, 6, 14, 28, 50, 82, 126, 184, Haxel's spin-orbit series; the measured closures are 2, 8, 20 of the first and 28, 50, 82, 126 of the second. The element of order thirty fixes one of the nine and carries five round. In its own labels those five are the right-handed electrons; the twenty roots that meet three of the five are the two members of a colourless weak doublet (the two kinds are weak isospin +1/2 and -1/2, charge 1 and 0), the root by which the kinds differ is the W, and on eight the grade is 3Y +- T3; no coloured root lies on five. A closed three p + n = h is the triangle of a charged lepton's mass term; a closed four p + p' + n + n' = 2h is two such triangles with the neutral legs re-paired, and under the bracket the two re-pairings add. Among the twenty roots a set in which no two differ by a root has at most four members, two of each kind; in all of E8 three roots with products -1 two by two sum to zero and admit no fourth, and without such pairs a root has at most four neighbours of product -1, which then form a closed four about its opposite. Under E8's Coxeter element c the lattice holds scaled copies of itself of ratio sqrt2 (index 16), sqrt3 (81), 2 (256 = 1 + 120 + 135) and 2 phi - 1 (625), each with the same adjacency, bracket and turn, and so for ever; the element of order thirty keeps of these only the doubling, and a closed four is one step of the doubled copy. The walk bound in a short well by an attractive scalar and a repulsive vector gives the shell model's closures, 2, 8, 20, 28, 50 (82 in a deeper well), in a window g_v/g_s = 0.8 to 0.85, which is exactly Delta/|Sigma| in [9, 37/3]; the well is the modem's share, Woods-Saxon's profile being alpha at phi = (r - R)/2a with spin-orbit surface term alpha omega/a, and its ratio is put in, not forced. We read the two kinds as proton and neutron and a closed four as helium-4; that is a reading, and so is that the counts are the closures. Set against the measured table as a guide, the bindings of two, three and four nucleons are 1 : 3.81 : 12.72; no count of roots, closed threes or pairs gives them, nine mutually adjacent nucleons are refused, and a net with twelve neighbours, on which the heavier nuclei are flat at 2.80 MeV a link, does not come out of the structure: projected to space the 240 steps give the body-centred lattice. Why no size comes out: the element of order thirty sees a set of these roots through their sum S alone, with sum over a day of the squared bits = 6|S|^2 - (3/2)A^2 + (9/2)(N - Z)^2, and to every invariant of E8 a deuteron, a triton or a closed four is one root made sqrt(A) larger. For gamma decay, only the twenty differences of two of the five are neutral, colourless and change neither A nor N - Z; at E12 such a root is not light. Against the measured levels of the 27 nuclides up to A = 8 (13 bound, 10 of them with no bound excited state), the picture on five has everything up to helium-4 and everything unbound right and misses every bound nucleus above helium-4. Measured, as the table to reach (IAEA gamma transitions, 299,105 of 2,288 nuclides): the first 2+ of 673 even-even nuclei falls from a median 3973 keV with both numbers closed to 252 keV far from closures while B(E2) rises from 4.3 to 78.7 Weisskopf units; mirror E2 strengths differ by a median factor 1.52; electric dipole transitions between isospin-0 states of N = Z nuclei are weaker by 8 to 57. Placed up the stack, closed fours take one frame each and bind at the free chain's slope above it, with no shell; counted across frames k frames hold 16, 40, 60 nucleons and then 20 a frame, 8 and 20 a kind at one and two frames, nothing at 28, 82 or 126. Spin one half is not inside E8 beside the charges: the commutant of the standard model's algebra is the sl(5) of the five, and under any sl(2) in it 0, 4 or 6 of the ten pairs of the five carry half-whole spin, never all ten; it enters as a product, a root times a two-component spinor of the walk at E12 (put in), and with a pairing rule (put in) 10 of 14 light ground states have their spin and parity, the four misses being those with orbital motion. With hypercharge 1/2 on all twenty roots, sum of Q <a, P_k> = (1/2) sum of <a, P_k> + sum of T3 <a, P_k>, so the electric dipole between isospin-0 states of N = Z vanishes once P_k is read as position. A seventh independent direction of the twenty's kind comes only from colour, from a second root system orthogonal to E8 that is at least E6 (E15 and above), or from the one time-like direction between the two mirrored E8 of E17. Added 11 to 13 Dec (exact counts on the model unless said; status computed, none of it in Lean). The pull between nucleons. Through the seesaws (a nucleon root with its lepton partner on one pair of the five places: proton with the left electron, neutron with the neutrino, the place with the right electron) one W root carries every proton to the neutron of its slot: isospin is one seesaw. A linked deuteron (p_k + n_l = h, a place) and the W span exactly twelve roots, an A3, the shape of Wigner's SU(4) of spin and isospin (reaches Wigner 1937), though its third SU(2) is not spin: it carries a nucleon to an antinucleon (a reading). With spin brought in through the event of two (put in) and the W layer, the day's pull is V.V' = 6b - 9/2 + (15/2) tau.tau', and its s-wave channels are 54/6, 42/18, 30/30 w (spin one/spin nought) for slots disjoint, sharing a place, equal: SU(4) in the mean, 30 w for every slot relation; the sign of the exchange is fixed by unitarity, by hand. The pull is exactly charge symmetric: the changer's reflection, an isometry, carries the ten protons onto the ten neutrons slot by slot, so pp = nn, and through the screen p and n differ only by T3; with electron = -proton and neutrino = -neutron this is automatic, not a finding, and charge-symmetry breaking can come only from the down-up step. The light nuclei. On the raster walk with the day's pull three numbers fix the light nuclei: the scale kappa, read as m c^2/30 (one over the day) after the walk's Tjon line was found to meet the measured triton and helium-4 at m c^2/30.72 (reaches the Tjon line, Tjon 1975); the pull's unit w = kappa/39.4, fitted to the deuteron; and the spin share s = 0.24, fitted to the triton (1/4 sits at the 95 per cent edge of the sweep, and no other allowed fraction survives). Helium-3 is then the one output: +2.2 per cent. Helium-4 is not a test: it was used with the triton to read kappa, and its +0.3 per cent is only the rounding of 30.72 to 30. Of helium-3's shortfall in the triton to helium-3 gap (0.607 against 0.764 MeV) about half is the charge-symmetry breaking the pull does not have, the rest the light, short by about 11 per cent. The slots give no force of three (the many-body shortfall is 15.4758 w a pair in both the triton and helium-4). Saturation: closed units barely pull; in the direct term two helium-4 units pull 3/4 w a touching pair against 30.1 inside (the trace 9/2 - 6b, exact), two frozen deuterons 0, so the pull saturates in the direct term (reaches Wigner 1937: closed supermultiplets trace out the spin-isospin exchange); the direct fold of two frozen helium-4 units gives no bond at touching distance (+0.75 MeV), and carbon-12's attraction is not in the direct term. The deuteron crystal (a reading: a deuteron is one root, a place): one to four deuterons on mutually touching pixels have ground spins 1, 0, 1, 0 (the deuteron, helium-4, lithium-6, beryllium-8), exact on the model, and lithium-7, three deuterons and a neutron, has spin 1/2 and is the exact mirror of beryllium-7: the spins of Wigner's SU(4) ground supermultiplets reached from E8's nucleon roots (reaches Wigner 1937; Franzini and Radicati 1963). The gap at mass five: helium-4 closes, a fifth nucleon gaining a seventh of what the fourth did (12.4 against 91.6 w), a drop and not yet an unbinding; the closure is that of the s-shell's SU(4) quartet, the [4] supermultiplet (known). Through the screen a bare proton and a bare neutron arrive alike, both null; a nucleon with its seesaw partner arrives as nothing; the first body is the deuteron, time-like; the screen shows a root's charges. Shells from the slots: a linked deuteron's field sorts the ten slots 4 : 6, and with two a slot (put in) gives closures at 8 and 20 of a kind; filled a place at a time, counting only links carried by a place gives all eight of 2, 8, 20, 28, 50, 82, 126, 184, but that rule was selected as 3 of 30 tried, not forced, and with no order of places put in the bracket's swap gives no shells at all. One holon holds one root: a proton or a neutron root is a nesting of three quark roots (90 and 84 ways), the linked deuteron is one root, and nothing of three or more nucleons fits. One frame on E12's links shows charges only, so a neutral atom arrives as nothing; over four frames a hydrogen atom that is one root of E8 is a body in 36 of 60 placements, and the deuteron a body in all 30 (CRY-NEW-189). The screen now reads four frames by default; read forward, the atom is all 18 forward placements together, a body (CRY-NEW-190).",
+  "says": "Put a point of the root lattice of E8 at every place of a raster and call two adjacent when they differ by a root. A path by roots a, b closes into a triangle exactly when a + b is a root, that is when the bracket [e_a, e_b] is not zero; the signs of the bracket agree round every tetrahedron of points, which is Jacobi's identity. Nine points can be mutually adjacent and no more; the nine are alike, and all 240 roots are their 72 directed edges and the 84 + 84 signed triples +-(p_i + p_j + p_k - s/3), s the sum of the nine: E8 over A8 with index 3, the published decomposition under SL(9). Singling out one of the nine gives the grading over SL(8), 56 + 56 + 56 + 28 + 28 + 8 + 8. Any n + 1 of the nine carry 2 C(n+2,3) = 2, 8, 20, 40, 70, 112, 168, 240 roots, the closed shells of the harmonic oscillator, and with edges kept at one point only n(n^2 + 5)/3 = 2, 6, 14, 28, 50, 82, 126, 184, Haxel's spin-orbit series; the measured closures are 2, 8, 20 of the first and 28, 50, 82, 126 of the second. The element of order thirty fixes one of the nine and carries five round. In its own labels those five are the right-handed electrons; the twenty roots that meet three of the five are the two members of a colourless weak doublet (the two kinds are weak isospin +1/2 and -1/2, charge 1 and 0), the root by which the kinds differ is the W, and on eight the grade is 3Y +- T3; no coloured root lies on five. A closed three p + n = h is the triangle of a charged lepton's mass term; a closed four p + p' + n + n' = 2h is two such triangles with the neutral legs re-paired, and under the bracket the two re-pairings add. Among the twenty roots a set in which no two differ by a root has at most four members, two of each kind; in all of E8 three roots with products -1 two by two sum to zero and admit no fourth, and without such pairs a root has at most four neighbours of product -1, which then form a closed four about its opposite. Under E8's Coxeter element c the lattice holds scaled copies of itself of ratio sqrt2 (index 16), sqrt3 (81), 2 (256 = 1 + 120 + 135) and 2 phi - 1 (625), each with the same adjacency, bracket and turn, and so for ever; the element of order thirty keeps of these only the doubling, and a closed four is one step of the doubled copy. The walk bound in a short well by an attractive scalar and a repulsive vector gives the shell model's closures, 2, 8, 20, 28, 50 (82 in a deeper well), in a window g_v/g_s = 0.8 to 0.85, which is exactly Delta/|Sigma| in [9, 37/3]; the well is the modem's share, Woods-Saxon's profile being alpha at phi = (r - R)/2a with spin-orbit surface term alpha omega/a, and its ratio is put in, not forced. We read the two kinds as proton and neutron and a closed four as helium-4; that is a reading, and so is that the counts are the closures. Set against the measured table as a guide, the bindings of two, three and four nucleons are 1 : 3.81 : 12.72; no count of roots, closed threes or pairs gives them, nine mutually adjacent nucleons are refused, and a net with twelve neighbours, on which the heavier nuclei are flat at 2.80 MeV a link, does not come out of the structure: projected to space the 240 steps give the body-centred lattice. Why no size comes out: the element of order thirty sees a set of these roots through their sum S alone, with sum over a day of the squared bits = 6|S|^2 - (3/2)A^2 + (9/2)(N - Z)^2, and to every invariant of E8 a deuteron, a triton or a closed four is one root made sqrt(A) larger. For gamma decay, only the twenty differences of two of the five are neutral, colourless and change neither A nor N - Z; at E12 such a root is not light. Against the measured levels of the 27 nuclides up to A = 8 (13 bound, 10 of them with no bound excited state), the picture on five has everything up to helium-4 and everything unbound right and misses every bound nucleus above helium-4. Measured, as the table to reach (IAEA gamma transitions, 299,105 of 2,288 nuclides): the first 2+ of 673 even-even nuclei falls from a median 3973 keV with both numbers closed to 252 keV far from closures while B(E2) rises from 4.3 to 78.7 Weisskopf units; mirror E2 strengths differ by a median factor 1.52; electric dipole transitions between isospin-0 states of N = Z nuclei are weaker by 8 to 57. Placed up the stack, closed fours take one frame each and bind at the free chain's slope above it, with no shell; counted across frames k frames hold 16, 40, 60 nucleons and then 20 a frame, 8 and 20 a kind at one and two frames, nothing at 28, 82 or 126. Spin one half is not inside E8 beside the charges: the commutant of the standard model's algebra is the sl(5) of the five, and under any sl(2) in it 0, 4 or 6 of the ten pairs of the five carry half-whole spin, never all ten; it enters as a product, a root times a two-component spinor of the walk at E12 (put in), and with a pairing rule (put in) 10 of 14 light ground states have their spin and parity, the four misses being those with orbital motion. With hypercharge 1/2 on all twenty roots, sum of Q <a, P_k> = (1/2) sum of <a, P_k> + sum of T3 <a, P_k>, so the electric dipole between isospin-0 states of N = Z vanishes once P_k is read as position. A seventh independent direction of the twenty's kind comes only from colour, from a second root system orthogonal to E8 that is at least E6 (E15 and above), or from the one time-like direction between the two mirrored E8 of E17. Added 11 to 13 Dec (exact counts on the model unless said; status computed, none of it in Lean). The pull between nucleons. Through the seesaws (a nucleon root with its lepton partner on one pair of the five places: proton with the left electron, neutron with the neutrino, the place with the right electron) one W root carries every proton to the neutron of its slot: isospin is one seesaw. A linked deuteron (p_k + n_l = h, a place) and the W span exactly twelve roots, an A3, the shape of Wigner's SU(4) of spin and isospin (reaches Wigner 1937), though its third SU(2) is not spin: it carries a nucleon to an antinucleon (a reading). With spin brought in through the event of two (put in) and the W layer, the day's pull is V.V' = 6b - 9/2 + (15/2) tau.tau', and its s-wave channels are 54/6, 42/18, 30/30 w (spin one/spin nought) for slots disjoint, sharing a place, equal: SU(4) in the mean, 30 w for every slot relation; the sign of the exchange is fixed by unitarity, by hand. The pull is exactly charge symmetric: the changer's reflection, an isometry, carries the ten protons onto the ten neutrons slot by slot, so pp = nn, and through the screen p and n differ only by T3; with electron = -proton and neutrino = -neutron this is automatic, not a finding, and charge-symmetry breaking can come only from the down-up step. The light nuclei. On the raster walk with the day's pull three numbers fix the light nuclei: the scale kappa, read as m c^2/30 (one over the day) after the walk's Tjon line was found to meet the measured triton and helium-4 at m c^2/30.72 (reaches the Tjon line, Tjon 1975); the pull's unit w = kappa/39.4, fitted to the deuteron; and the spin share s = 0.24, fitted to the triton (1/4 sits at the 95 per cent edge of the sweep, and no other allowed fraction survives). Helium-3 is then the one output: +2.2 per cent. Helium-4 is not a test: it was used with the triton to read kappa, and its +0.3 per cent is only the rounding of 30.72 to 30. Of helium-3's shortfall in the triton to helium-3 gap (0.607 against 0.764 MeV) about half is the charge-symmetry breaking the pull does not have, the rest the light, short by about 11 per cent. The slots give no force of three (the many-body shortfall is 15.4758 w a pair in both the triton and helium-4). Saturation: closed units barely pull; in the direct term two helium-4 units pull 3/4 w a touching pair against 30.1 inside (the trace 9/2 - 6b, exact), two frozen deuterons 0, so the pull saturates in the direct term (reaches Wigner 1937: closed supermultiplets trace out the spin-isospin exchange); the direct fold of two frozen helium-4 units gives no bond at touching distance (+0.75 MeV), and carbon-12's attraction is not in the direct term. The deuteron crystal (a reading: a deuteron is one root, a place): one to four deuterons on mutually touching pixels have ground spins 1, 0, 1, 0 (the deuteron, helium-4, lithium-6, beryllium-8), exact on the model, and lithium-7, three deuterons and a neutron, has spin 1/2 and is the exact mirror of beryllium-7: the spins of Wigner's SU(4) ground supermultiplets reached from E8's nucleon roots (reaches Wigner 1937; Franzini and Radicati 1963). The gap at mass five: helium-4 closes, a fifth nucleon gaining a seventh of what the fourth did (12.4 against 91.6 w), a drop and not yet an unbinding; the closure is that of the s-shell's SU(4) quartet, the [4] supermultiplet (known). Through the screen a bare proton and a bare neutron arrive alike, both null; a nucleon with its seesaw partner arrives as nothing; the first body is the deuteron, time-like; the screen shows a root's charges. Shells from the slots: a linked deuteron's field sorts the ten slots 4 : 6, and with two a slot (put in) gives closures at 8 and 20 of a kind; filled a place at a time, counting only links carried by a place gives all eight of 2, 8, 20, 28, 50, 82, 126, 184, but that rule was selected as 3 of 30 tried, not forced, and with no order of places put in the bracket's swap gives no shells at all. One holon holds one root: a proton or a neutron root is a nesting of three quark roots (90 and 84 ways), the linked deuteron is one root, and nothing of three or more nucleons fits. One frame on E12's links shows charges only, so a neutral atom arrives as nothing; over four frames a hydrogen atom that is one root of E8 is a body in 36 of 60 placements, and the deuteron a body in all 30 (ONE-189). The screen now reads four frames by default; read forward, the atom is all 18 forward placements together, a body (ONE-190).",
   "standing": "Computed exactly, in integers, with assertions: the triangles and the sign round tetrahedra (eight sign conventions), the nine points and the two series, the dictionary of names, the closed fours and their re-pairings, the sets with no exchange pair, the scaled copies and their indices, the projections to space and the count of A3 subsystems. Published and not ours: E8 over A8 with index 3 and the gradings under SL(9) and SL(8) (sources read); the two shell series (Haxel's and the textbook's); E8 modulo 2 as 1 + 120 + 135 and the scaled copies of E8 in itself (known; named from memory, no source opened). Computed in digits against the measured table, as a guide: the ratios of the lightest bindings, the mirror nuclei, the flat link (found post hoc), the earlier fit. A reading: the names proton, neutron and helium-4, and the counts as closures. Put in for the guide and not for the counts: a net with twelve neighbours. Computed, as a guide: the walk's closures on a short well and their window, the share as the well, the walk's own shell correction (which does not improve the binding formula) and the closures of frames. Nothing here is in Lean. Added 9 Dec, computed exactly: the identity for a cluster's day (3730 clusters, both orders of the reflections), the minimal polynomial that makes a cluster one scaled root, the pair Casimir's values, the count of roots that leave A and N - Z unchanged, the graph of sets under such steps and the stabiliser of the five (order 1440). Computed against measured tables, as a guide: the binding formula's chart and half-lives (two borrowed textbook rules, three numbers of scale), and thirteen rules for states against the adopted levels up to A = 8. From memory, no source opened: the textbook level order and the pseudo-spin scheme. Added 9 Dec, evening, computed exactly: the identity beside a closed four and the 32 roots that join; clusters at adjacent points, at E17, on neighbouring levels and on chains wound by the element of order thirty; the closed form of a wound chain over the periods 2, 3 and 5; the Gram determinant as a capacity (four orthogonal, six independent, none from seven). As a guide against the IAEA tables: the scores of the criteria, none of which binds lithium with A = 5 and beryllium-8 unbound. Textbook, from memory, no source opened: Hadamard's and Fischer's inequalities; pion exchange. Added 9 Dec. Counted on the IAEA table of gamma transitions, nothing fitted, no uncertainties in the file: the first 2+ energies, B(E2), the 0+ to 0+ rows, the mirror pairs and the E1 strengths by isospin. Computed exactly: the commutant of the standard model's algebra in E8 and the count 0, 4 or 6 of half-whole pairs (6561 choices scanned); the grade mod 5 of the hand; the identity for charge times position (2000 clusters); the 56 as a count of multisets; the rank added by a further root, by the root system orthogonal to E8 at E12 to E17 and by the mirror of E17; the signs of the Gram determinant across that mirror. Put in, two things: a two-component spinor of E12's walk on every root with the hand as chirality, and a pairing rule for nuclei. As a guide against the IAEA ground states: 14 of 14 for whole against half-whole spin, 10 of 14 for spin and parity. Textbook, from memory: the isospin rule for E1, effective charges, the 56. Added 11 to 13 Dec. Exact counts on the model (records with status computed; none in Lean): the seesaws and the W, the A3 of a deuteron with the W, the day's channels 54/6, 42/18, 30/30 w, the charge swap, the screen's images, the deuteron crystal's spins and the closure's pulls, the cross trace 9/2 - 6b, the slots' layers and links, the nesting of quark roots. Computed in digits on the raster walk: the light nuclei's bindings, the scattering lengths, the Tjon line, the sweep of s and w, the fold of two helium-4 units, the light between protons. Put in: spin through the event of two (CRY-2006), the W exchange's sign (by hand), two a slot, the order of the places, the walk's hop. Fitted or chosen with the target in view: w (to the deuteron), s (to the triton), the 30 in kappa (read after the Tjon line met the measured pair at 30.72). A reading: the A3 as Wigner's SU(4), the deuteron as one root, the crystal, the names. Superseded: kappa = m c^2/24 with x_d = 7/8 and 'no measured pin' (helium-4 was not converged; at the converged box it is over-bound by about 5 per cent). Withdrawn: the 'loose' spin-zero pair (judged against a finite ball's threshold; at s = 1/4 it is bound by a few keV, scattering length +89 fm against the measured -23.7 fm; not yet reported at s = 0.24 and kappa = m c^2/30); the pull's unit as the neutron step through phi (failed).",
   "open": "The ratio of vector to scalar in the well, and a from the share, are not forced; the walk's own shells with the net's 1/r kernel fail (the second s lies below the p levels); frames give no magic number at 28, 82 or 126. Orbital motion, first: nothing carries an angular momentum of the pairs of the five, which the four missed ground states (lithium-7, beryllium-9, boron-10, oxygen-17), the multipole of a gamma and the shell model's levels need; which rotation in the algebra of the five, if any, adds to the spin; the product of the twenty roots, two spin states and A members was not decomposed. That the two-component spinor attaches to each root with the hand as chirality is put in. What weighs the part of the charge direction that is equal on both kinds against the part that is opposite in a gamma; no mirror ratio is forced; no single-photon rule between 0+ states on clusters. Whether a capacity by rank is the right count (it steps at 7, not at 5); what removes A = 5; whether the sign of the Gram determinant across the mirror of E17 means anything. What a link or a closed four is worth: the form of a term comes out, its size does not, as for the masses. No count and no pair quantity of the root systems these roots generate gives 1 : 3.81 : 12.72 (10,325 combinations tried); a four-body invariant was not computed. That an exchange pair costs, which would make four the full shell, is open. A net of twelve neighbours in space does not come out: the 240 steps project to the body-centred lattice (eight nearest) or a hexagonal prism, the element of order thirty keeps no A3, and whether its square (which keeps two) is the element to use is not decided. The nesting belongs to E8's Coxeter element and not to the element of order thirty, which keeps only the doubling among the copies up to index 625; which of the two a layered nucleus should use is open. Why edges count for the closures 2, 8, 20 and not for 28 to 126 has no mechanism; a closure at 184 neutrons is not decided, and the known nuclei stop seven neutrons short. The flat 2.80 MeV a link was found post hoc and may be two errors cancelling. The finite counts are ready for Lean. What holds lithium together: in the pair count |S|^2 a closed four holds nothing beside it, right for A = 5 and beryllium-8 and wrong for lithium-6 and lithium-7; no rule tried keeps both the linked deuteron and the closed four at the bottom. Whether a gamma is the charge direction with a difference of two of the five as the transition, or one null vector's frame shed by two such differences together. Which rotation inside the algebra of the five is space's, for spin and parity. Tried since and not enough: a second unit at an adjacent point, in a second E8, on a neighbouring level of affine E8 and on a chain wound by the element of order thirty; every sum over pairs is the squared length of the summed root, and the Gram determinant gives a stop at four and at six, not a sign at five and eight (the measured stops are four, five and eight). Tried since: two E8 that share directions (the mirrored pair of E17). Not tried: a count that is not a sum over pairs (a link whose root is itself a member on the summed level), the outside unit as a linked deuteron or triton, eight in place of five. For the pion: its range, the potential, spin and parity. Open since 13 Dec: w = kappa/39.4 and s = 0.24 from the structure (the model's own errors must shrink before a sweep can pick w); the down-up step as the source of charge-symmetry breaking; the missing 11 per cent of the light; the exchange term between closed units, where any alpha-alpha attraction must live, and carbon-12; orbital motion (lithium-7's measured 3/2- needs L = 1, as does helium-5's odd parity); the unbinding at mass five, which needs the walk's kinetic cost (helium-5 is unbound in nature, -0.73 MeV); the crystal's bindings in MeV (grains on the walk); lithium-6's isospin; the spin-zero pair at s = 0.24; why links carried by a place select the closures; whether the A3's third SU(2) has anything to do with spin.",
   "records": [
@@ -9500,234 +9500,234 @@
    "CRY-2021",
    "CRY-1976",
    "CRY-1977",
-   "CRY-NEW-1",
-   "CRY-NEW-3",
-   "CRY-NEW-4",
-   "CRY-NEW-37",
-   "CRY-NEW-112",
-   "CRY-NEW-113",
-   "CRY-NEW-114",
-   "CRY-NEW-115",
-   "CRY-NEW-129",
-   "CRY-NEW-130",
-   "CRY-NEW-131",
-   "CRY-NEW-132",
-   "CRY-NEW-133",
-   "CRY-NEW-134",
-   "CRY-NEW-135",
-   "CRY-NEW-136",
-   "CRY-NEW-137",
-   "CRY-NEW-138",
-   "CRY-NEW-139",
-   "CRY-NEW-140",
-   "CRY-NEW-141",
-   "CRY-NEW-142",
-   "CRY-NEW-143",
-   "CRY-NEW-144",
-   "CRY-NEW-145",
-   "CRY-NEW-146",
-   "CRY-NEW-147",
-   "CRY-NEW-148",
-   "CRY-NEW-149",
-   "CRY-NEW-150",
-   "CRY-NEW-151",
-   "CRY-NEW-152",
-   "CRY-NEW-153",
-   "CRY-NEW-154",
-   "CRY-NEW-155",
-   "CRY-NEW-156",
-   "CRY-NEW-157",
-   "CRY-NEW-166",
-   "CRY-NEW-167",
-   "CRY-NEW-169",
-   "CRY-NEW-170",
-   "CRY-NEW-171",
-   "CRY-NEW-172",
-   "CRY-NEW-173",
-   "CRY-NEW-174",
-   "CRY-NEW-175",
-   "CRY-NEW-176",
-   "CRY-NEW-177",
-   "CRY-NEW-181",
-   "CRY-NEW-183",
-   "CRY-NEW-184",
-   "CRY-NEW-185",
-   "CRY-NEW-186",
-   "CRY-NEW-187",
-   "CRY-NEW-188",
-   "CRY-NEW-10",
-   "CRY-NEW-11",
-   "CRY-NEW-13",
-   "CRY-NEW-189",
-   "CRY-NEW-190",
-   "CRY-NEW-191",
-   "CRY-NEW-192",
-   "CRY-NEW-193",
-   "CRY-NEW-194",
-   "CRY-NEW-195",
-   "CRY-NEW-196",
-   "CRY-NEW-197",
-   "CRY-NEW-198",
-   "CRY-NEW-199",
-   "CRY-NEW-200",
-   "CRY-NEW-201",
-   "CRY-NEW-202",
-   "CRY-NEW-203",
-   "CRY-NEW-204",
-   "CRY-NEW-205",
-   "CRY-NEW-212",
-   "CRY-NEW-213",
-   "CRY-NEW-214",
-   "CRY-NEW-215",
-   "CRY-NEW-216",
-   "CRY-NEW-217",
-   "CRY-NEW-218",
-   "CRY-NEW-219",
-   "CRY-NEW-220",
-   "CRY-NEW-221",
-   "CRY-NEW-222",
-   "CRY-NEW-223",
-   "CRY-NEW-224",
-   "CRY-NEW-225",
-   "CRY-NEW-226",
-   "CRY-NEW-227",
-   "CRY-NEW-228",
-   "CRY-NEW-229",
-   "CRY-NEW-230",
-   "CRY-NEW-231",
-   "CRY-NEW-232",
-   "CRY-NEW-233",
-   "CRY-NEW-234",
-   "CRY-NEW-235",
-   "CRY-NEW-236",
-   "CRY-NEW-237",
-   "CRY-NEW-238",
-   "CRY-NEW-239",
-   "CRY-NEW-240",
-   "CRY-NEW-241",
-   "CRY-NEW-242",
-   "CRY-NEW-243",
-   "CRY-NEW-244",
-   "CRY-NEW-245",
-   "CRY-NEW-246",
-   "CRY-NEW-247",
-   "CRY-NEW-248",
-   "CRY-NEW-249",
-   "CRY-NEW-250",
-   "CRY-NEW-251",
-   "CRY-NEW-252",
-   "CRY-NEW-253",
-   "CRY-NEW-254",
-   "CRY-NEW-255",
-   "CRY-NEW-260",
-   "CRY-NEW-261",
-   "CRY-NEW-262",
-   "CRY-NEW-263",
-   "CRY-NEW-264",
-   "CRY-NEW-265",
-   "CRY-NEW-266",
-   "CRY-NEW-267",
-   "CRY-NEW-268",
-   "CRY-NEW-269",
-   "CRY-NEW-270",
-   "CRY-NEW-271",
-   "CRY-NEW-272",
-   "CRY-NEW-273",
-   "CRY-NEW-274",
-   "CRY-NEW-275",
-   "CRY-NEW-256",
-   "CRY-NEW-257",
-   "CRY-NEW-258",
-   "CRY-NEW-320",
-   "CRY-NEW-321",
-   "CRY-NEW-322",
-   "CRY-NEW-323",
-   "CRY-NEW-330",
-   "CRY-NEW-331",
-   "CRY-NEW-332",
-   "CRY-NEW-333",
-   "CRY-NEW-334",
-   "CRY-NEW-259",
-   "CRY-NEW-340",
-   "CRY-NEW-341",
-   "CRY-NEW-342",
-   "CRY-NEW-350",
-   "CRY-NEW-280",
-   "CRY-NEW-281",
-   "CRY-NEW-282",
-   "CRY-NEW-283",
-   "CRY-NEW-284",
-   "CRY-NEW-285",
-   "CRY-NEW-286",
-   "CRY-NEW-287",
-   "CRY-NEW-288",
-   "CRY-NEW-289",
-   "CRY-NEW-290",
-   "CRY-NEW-291",
-   "CRY-NEW-292",
-   "CRY-NEW-293",
-   "CRY-NEW-294",
-   "CRY-NEW-295",
-   "CRY-NEW-296",
-   "CRY-NEW-297",
-   "CRY-NEW-298",
-   "CRY-NEW-299",
-   "CRY-NEW-300",
-   "CRY-NEW-301",
-   "CRY-NEW-302",
-   "CRY-NEW-303",
-   "CRY-NEW-304",
-   "CRY-NEW-305",
-   "CRY-NEW-306",
-   "CRY-NEW-307",
-   "CRY-NEW-308",
-   "CRY-NEW-309",
-   "CRY-NEW-310",
-   "CRY-NEW-311",
-   "CRY-NEW-312",
-   "CRY-NEW-313",
-   "CRY-NEW-314",
-   "CRY-NEW-315",
-   "CRY-NEW-316",
-   "CRY-NEW-317",
-   "CRY-NEW-318",
-   "CRY-NEW-319",
-   "CRY-NEW-353",
-   "CRY-NEW-355",
-   "CRY-NEW-356",
-   "CRY-NEW-357",
-   "CRY-NEW-358",
-   "CRY-NEW-359",
-   "CRY-NEW-360",
-   "CRY-NEW-361",
-   "CRY-NEW-371",
-   "CRY-NEW-378",
-   "CRY-NEW-380",
-   "CRY-NEW-381",
-   "CRY-NEW-382",
-   "CRY-NEW-383",
-   "CRY-NEW-384",
-   "CRY-NEW-385",
-   "CRY-NEW-386",
-   "CRY-NEW-387",
-   "CRY-NEW-388",
-   "CRY-NEW-389",
-   "CRY-NEW-390",
-   "CRY-NEW-391",
-   "CRY-NEW-392",
-   "CRY-NEW-393",
-   "CRY-NEW-394",
-   "CRY-NEW-395",
-   "CRY-NEW-396",
-   "CRY-NEW-397",
-   "CRY-NEW-398",
-   "CRY-NEW-399",
-   "CRY-NEW-409",
-   "CRY-NEW-410",
-   "CRY-NEW-500",
-   "CRY-NEW-501",
-   "CRY-NEW-502",
-   "CRY-NEW-442"
+   "ONE-001",
+   "ONE-003",
+   "ONE-004",
+   "ONE-037",
+   "ONE-112",
+   "ONE-113",
+   "ONE-114",
+   "ONE-115",
+   "ONE-129",
+   "ONE-130",
+   "ONE-131",
+   "ONE-132",
+   "ONE-133",
+   "ONE-134",
+   "ONE-135",
+   "ONE-136",
+   "ONE-137",
+   "ONE-138",
+   "ONE-139",
+   "ONE-140",
+   "ONE-141",
+   "ONE-142",
+   "ONE-143",
+   "ONE-144",
+   "ONE-145",
+   "ONE-146",
+   "ONE-147",
+   "ONE-148",
+   "ONE-149",
+   "ONE-150",
+   "ONE-151",
+   "ONE-152",
+   "ONE-153",
+   "ONE-154",
+   "ONE-155",
+   "ONE-156",
+   "ONE-157",
+   "ONE-166",
+   "ONE-167",
+   "ONE-169",
+   "ONE-170",
+   "ONE-171",
+   "ONE-172",
+   "ONE-173",
+   "ONE-174",
+   "ONE-175",
+   "ONE-176",
+   "ONE-177",
+   "ONE-181",
+   "ONE-183",
+   "ONE-184",
+   "ONE-185",
+   "ONE-186",
+   "ONE-187",
+   "ONE-188",
+   "ONE-010",
+   "ONE-011",
+   "ONE-013",
+   "ONE-189",
+   "ONE-190",
+   "ONE-191",
+   "ONE-192",
+   "ONE-193",
+   "ONE-194",
+   "ONE-195",
+   "ONE-196",
+   "ONE-197",
+   "ONE-198",
+   "ONE-199",
+   "ONE-200",
+   "ONE-201",
+   "ONE-202",
+   "ONE-203",
+   "ONE-204",
+   "ONE-205",
+   "ONE-212",
+   "ONE-213",
+   "ONE-214",
+   "ONE-215",
+   "ONE-216",
+   "ONE-217",
+   "ONE-218",
+   "ONE-219",
+   "ONE-220",
+   "ONE-221",
+   "ONE-222",
+   "ONE-223",
+   "ONE-224",
+   "ONE-225",
+   "ONE-226",
+   "ONE-227",
+   "ONE-228",
+   "ONE-229",
+   "ONE-230",
+   "ONE-231",
+   "ONE-232",
+   "ONE-233",
+   "ONE-234",
+   "ONE-235",
+   "ONE-236",
+   "ONE-237",
+   "ONE-238",
+   "ONE-239",
+   "ONE-240",
+   "ONE-241",
+   "ONE-242",
+   "ONE-243",
+   "ONE-244",
+   "ONE-245",
+   "ONE-246",
+   "ONE-247",
+   "ONE-248",
+   "ONE-249",
+   "ONE-250",
+   "ONE-251",
+   "ONE-252",
+   "ONE-253",
+   "ONE-254",
+   "ONE-255",
+   "ONE-260",
+   "ONE-261",
+   "ONE-262",
+   "ONE-263",
+   "ONE-264",
+   "ONE-265",
+   "ONE-266",
+   "ONE-267",
+   "ONE-268",
+   "ONE-269",
+   "ONE-270",
+   "ONE-271",
+   "ONE-272",
+   "ONE-273",
+   "ONE-274",
+   "ONE-275",
+   "ONE-256",
+   "ONE-257",
+   "ONE-258",
+   "ONE-316",
+   "ONE-317",
+   "ONE-318",
+   "ONE-319",
+   "ONE-320",
+   "ONE-321",
+   "ONE-322",
+   "ONE-323",
+   "ONE-324",
+   "ONE-259",
+   "ONE-325",
+   "ONE-326",
+   "ONE-327",
+   "ONE-335",
+   "ONE-276",
+   "ONE-277",
+   "ONE-278",
+   "ONE-279",
+   "ONE-280",
+   "ONE-281",
+   "ONE-282",
+   "ONE-283",
+   "ONE-284",
+   "ONE-285",
+   "ONE-286",
+   "ONE-287",
+   "ONE-288",
+   "ONE-289",
+   "ONE-290",
+   "ONE-291",
+   "ONE-292",
+   "ONE-293",
+   "ONE-294",
+   "ONE-295",
+   "ONE-296",
+   "ONE-297",
+   "ONE-298",
+   "ONE-299",
+   "ONE-300",
+   "ONE-301",
+   "ONE-302",
+   "ONE-303",
+   "ONE-304",
+   "ONE-305",
+   "ONE-306",
+   "ONE-307",
+   "ONE-308",
+   "ONE-309",
+   "ONE-310",
+   "ONE-311",
+   "ONE-312",
+   "ONE-313",
+   "ONE-314",
+   "ONE-315",
+   "ONE-338",
+   "ONE-340",
+   "ONE-341",
+   "ONE-342",
+   "ONE-343",
+   "ONE-344",
+   "ONE-345",
+   "ONE-346",
+   "ONE-356",
+   "ONE-363",
+   "ONE-365",
+   "ONE-366",
+   "ONE-367",
+   "ONE-368",
+   "ONE-369",
+   "ONE-370",
+   "ONE-371",
+   "ONE-372",
+   "ONE-373",
+   "ONE-374",
+   "ONE-375",
+   "ONE-376",
+   "ONE-377",
+   "ONE-378",
+   "ONE-379",
+   "ONE-380",
+   "ONE-381",
+   "ONE-382",
+   "ONE-383",
+   "ONE-384",
+   "ONE-394",
+   "ONE-395",
+   "ONE-434",
+   "ONE-435",
+   "ONE-436",
+   "ONE-427"
   ],
   "parts": [
    {
@@ -10130,21 +10130,21 @@
    "CRY-1603",
    "CRY-1604",
    "CRY-1589",
-   "CRY-NEW-38",
-   "CRY-NEW-39",
-   "CRY-NEW-42",
-   "CRY-NEW-43",
-   "CRY-NEW-54",
-   "CRY-NEW-55",
-   "CRY-NEW-68",
-   "CRY-NEW-69",
-   "CRY-NEW-71",
-   "CRY-NEW-72",
-   "CRY-NEW-101",
-   "CRY-NEW-161",
-   "CRY-NEW-427",
-   "CRY-NEW-428",
-   "CRY-NEW-432"
+   "ONE-038",
+   "ONE-039",
+   "ONE-042",
+   "ONE-043",
+   "ONE-054",
+   "ONE-055",
+   "ONE-068",
+   "ONE-069",
+   "ONE-071",
+   "ONE-072",
+   "ONE-101",
+   "ONE-161",
+   "ONE-412",
+   "ONE-413",
+   "ONE-417"
   ],
   "parts": [
    {
@@ -10397,9 +10397,9 @@
    "CRY-1666",
    "CRY-1690",
    "CRY-1673",
-   "CRY-NEW-45",
-   "CRY-NEW-379",
-   "CRY-NEW-46"
+   "ONE-045",
+   "ONE-364",
+   "ONE-046"
   ],
   "parts": [
    {
@@ -10531,11 +10531,11 @@
    "CRY-1629",
    "CRY-1681",
    "CRY-1624",
-   "CRY-NEW-44",
-   "CRY-NEW-47",
-   "CRY-NEW-50",
-   "CRY-NEW-51",
-   "CRY-NEW-52"
+   "ONE-044",
+   "ONE-047",
+   "ONE-050",
+   "ONE-051",
+   "ONE-052"
   ],
   "parts": [
    {
@@ -11209,8 +11209,8 @@
    "CRY-246",
    "CRY-830",
    "CRY-020",
-   "CRY-NEW-73",
-   "CRY-NEW-74"
+   "ONE-073",
+   "ONE-074"
   ],
   "parts": [
    {
@@ -11764,9 +11764,9 @@
    "CRY-514",
    "CRY-356",
    "CRY-357",
-   "CRY-NEW-348",
-   "CRY-NEW-349",
-   "CRY-NEW-352"
+   "ONE-333",
+   "ONE-334",
+   "ONE-337"
   ],
   "parts": [],
   "names": [],
@@ -11854,28 +11854,28 @@
    "CRY-1790",
    "CRY-1789",
    "CRY-1882",
-   "CRY-NEW-35",
-   "CRY-NEW-59",
-   "CRY-NEW-157",
-   "CRY-NEW-158",
-   "CRY-NEW-160",
-   "CRY-NEW-161",
-   "CRY-NEW-162",
-   "CRY-NEW-163",
-   "CRY-NEW-164",
-   "CRY-NEW-165",
-   "CRY-NEW-166",
-   "CRY-NEW-167",
-   "CRY-NEW-168",
-   "CRY-NEW-169",
-   "CRY-NEW-171",
-   "CRY-NEW-177",
-   "CRY-NEW-178",
-   "CRY-NEW-179",
-   "CRY-NEW-180",
-   "CRY-NEW-182",
-   "CRY-NEW-375",
-   "CRY-NEW-585"
+   "ONE-035",
+   "ONE-059",
+   "ONE-157",
+   "ONE-158",
+   "ONE-160",
+   "ONE-161",
+   "ONE-162",
+   "ONE-163",
+   "ONE-164",
+   "ONE-165",
+   "ONE-166",
+   "ONE-167",
+   "ONE-168",
+   "ONE-169",
+   "ONE-171",
+   "ONE-177",
+   "ONE-178",
+   "ONE-179",
+   "ONE-180",
+   "ONE-182",
+   "ONE-360",
+   "ONE-517"
   ],
   "parts": [
    {
@@ -12124,72 +12124,72 @@
   "standing": "Computed exactly in the package (the cube, the SI's frame, the kinematical algebras, the sheets); CODATA enters where a Planck size or alpha is compared. Nothing here is in Lean. The list of textbook laws is the textbooks'.",
   "open": "Why the determinant is 2; the root G k_B holds no law; the absolute masses read from the tick and the bit miss by 19 to 22 orders; 100 numbers of the big sheet have no anchor.",
   "records": [
-   "CRY-NEW-362",
-   "CRY-NEW-363",
-   "CRY-NEW-364",
-   "CRY-NEW-365",
-   "CRY-NEW-366",
-   "CRY-NEW-367",
-   "CRY-NEW-370",
-   "CRY-NEW-372",
-   "CRY-NEW-373",
-   "CRY-NEW-374",
-   "CRY-NEW-376",
-   "CRY-NEW-377",
-   "CRY-NEW-557",
-   "CRY-NEW-561",
-   "CRY-NEW-568"
+   "ONE-347",
+   "ONE-348",
+   "ONE-349",
+   "ONE-350",
+   "ONE-351",
+   "ONE-352",
+   "ONE-355",
+   "ONE-357",
+   "ONE-358",
+   "ONE-359",
+   "ONE-361",
+   "ONE-362",
+   "ONE-490",
+   "ONE-494",
+   "ONE-501"
   ],
   "parts": [
    {
     "claim": "c, hbar, G, k_B have determinant 2 over (M, L, T, Theta); 24 of 28 textbook laws are corner laws over (hbar, G, k_B) and fill all seven corners.",
     "level": "exact",
     "records": [
-     "CRY-NEW-362"
+     "ONE-347"
     ]
    },
    {
     "claim": "With c = 1, hbar = L M, G = L/M, k_B = M/Theta are roots of D3; with time as the fourth link the four constants are a basis of D4 (determinant 2, Gram determinant 4), with triality on the links and half links.",
     "level": "exact",
     "records": [
-     "CRY-NEW-363",
-     "CRY-NEW-365"
+     "ONE-348",
+     "ONE-350"
     ]
    },
    {
     "claim": "Of the SI's seven defining constants c, h, k_B are roots, e enters through alpha, N_A and K_cd bring a unit and no pure number; a derived electrical unit is whole when charge enters squared and half when it enters once.",
     "level": "exact",
     "records": [
-     "CRY-NEW-366",
-     "CRY-NEW-367"
+     "ONE-351",
+     "ONE-352"
     ]
    },
    {
     "claim": "The c axis holds the kinematical algebras: Carroll at c -> 0, Lorentz at c = 1, Galilei at c -> infinity; x -> 1/x swaps time and space.",
     "level": "exact",
     "records": [
-     "CRY-NEW-364"
+     "ONE-349"
     ]
    },
    {
     "claim": "With the bit in place of temperature the four constants keep determinant 2 and span D3 + Z; with c and hbar as counts the axes fall onto (tick, bit), G at tick^2 the one number left.",
     "level": "exact",
     "records": [
-     "CRY-NEW-557",
-     "CRY-NEW-561",
-     "CRY-NEW-568"
+     "ONE-490",
+     "ONE-494",
+     "ONE-501"
     ]
    },
    {
     "claim": "The sheets draw the cube: the views sheet as 81 corners and as the cube of theories, the rotation sheet on F4's Coxeter plane, the machine sheet at the cube's centre, the big sheet audited in the links' frame.",
     "level": "exact",
     "records": [
-     "CRY-NEW-370",
-     "CRY-NEW-372",
-     "CRY-NEW-373",
-     "CRY-NEW-374",
-     "CRY-NEW-376",
-     "CRY-NEW-377"
+     "ONE-355",
+     "ONE-357",
+     "ONE-358",
+     "ONE-359",
+     "ONE-361",
+     "ONE-362"
     ]
    }
   ],
@@ -12633,22 +12633,22 @@
    "CRY-1881",
    "CRY-1882",
    "CRY-1861",
-   "CRY-NEW-35",
-   "CRY-NEW-44",
-   "CRY-NEW-56",
-   "CRY-NEW-70",
-   "CRY-NEW-71",
-   "CRY-NEW-74",
-   "CRY-NEW-76",
-   "CRY-NEW-77",
-   "CRY-NEW-89",
-   "CRY-NEW-154",
-   "CRY-NEW-155",
-   "CRY-NEW-156",
-   "CRY-NEW-164",
-   "CRY-NEW-165",
-   "CRY-NEW-168",
-   "CRY-NEW-177"
+   "ONE-035",
+   "ONE-044",
+   "ONE-056",
+   "ONE-070",
+   "ONE-071",
+   "ONE-074",
+   "ONE-076",
+   "ONE-077",
+   "ONE-089",
+   "ONE-154",
+   "ONE-155",
+   "ONE-156",
+   "ONE-164",
+   "ONE-165",
+   "ONE-168",
+   "ONE-177"
   ],
   "parts": [
    {
@@ -13187,13 +13187,13 @@
    "CRY-1999",
    "CRY-2074",
    "CRY-1863",
-   "CRY-NEW-5",
-   "CRY-NEW-149",
-   "CRY-NEW-186",
-   "CRY-NEW-174",
-   "CRY-NEW-160",
-   "CRY-NEW-161",
-   "CRY-NEW-45"
+   "ONE-005",
+   "ONE-149",
+   "ONE-186",
+   "ONE-174",
+   "ONE-160",
+   "ONE-161",
+   "ONE-045"
   ],
   "parts": [
    {

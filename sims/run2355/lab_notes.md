@@ -1,7 +1,7 @@
 # run2355: a free filling: all 240 roots compete; the swap's binding decides; closures from the drops (the scale)
 
 ## Searched first
-Runs 2348-2354 (CRY-NEW-131 to 138). Put in there: two a slot; the order of filling (one place at a time, which
+Runs 2348-2354 (ONE-131 to 138). Put in there: two a slot; the order of filling (one place at a time, which
 builds the shells and the ends 40, 70, 112, 168); a rule selected 3 of 30; the sign 'fewer links lower'. Run 2353's
 swap binding needs no sign. CRY-1935 (wound chains: exchange pairs minus links; the fixed part (3/20)k^2), CRY-1977
 (capacity of frames), CRY-2016 (closures from holon representations). None fills without an order put in.

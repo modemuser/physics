@@ -7,7 +7,7 @@
 - Mine: `registry.py find` "moving body temperature", "Doppler temperature", "CMB dipole", "Ott Planck temperature",
   "temperature boost", "Landsberg", "cosmic microwave": 0 records each. `seen.py` "temperature boost", "Landsberg",
   "cosmic microwave", "Unruh reader weight": 0 lines. `find Unruh`: 36 records (WAL-041/042/043, WAL-049 put-in,
-  PRJ-013, CRY-111 Tolman, CRY-454..456, CRY-NEW-424, ...); `find Tolman`: CRY-111 (Tolman's law, proven).
+  PRJ-013, CRY-111 Tolman, CRY-454..456, ONE-409, ...); `find Tolman`: CRY-111 (Tolman's law, proven).
   established.json: no entry for the dipole or a moving body's temperature (one for the horizon problem, one for N_eff).
 - Package read: thermo/temperature.py (1/T = ln(E_o/E_e) on the sides; ln(alpha/omega) on the lens; Tolman
   T_loc = T_inf e^{2y}); alphabet.py:282 (1/T = ln(alpha/omega) = ln N, the holon's inverse temperature);
@@ -15,7 +15,7 @@
   1/(e^{TURN E/kappa} + 1), reader_weight); spacetime/evaporation (whole counts 1/(e^{k/T} - 1) on modes d^3k);
   observer.py (the lens: screen_boost(y), boost_frame, seen_four_momentum); laws test
   test_einstein_inverse_T_is_twice_the_log_of_the_doppler_factor (ln N = 2 ln(nu'/nu)).
-- New relative to: WAL-042 (the weight), CRY-111 (Tolman), CRY-NEW-424 (Hawking from the crowd).
+- New relative to: WAL-042 (the weight), CRY-111 (Tolman), ONE-409 (Hawking from the crowd).
 
 ## Tested
 1. Target (Planck 2018 I, A&A 641, A1, Table 2 and Sect. 2; FIRAS T0, Fixsen 2009): a reader moving at beta through
@@ -57,7 +57,7 @@
    rapidity (uniform motion) gives one pitch and no weight on the negative one (T = 0), acceleration g gives
    T = g/TURN (reader_temperature, already tested).
 
-## Results (physics.thermo.moving; tests/thermo/test_moving.py: 10 ok, 0 expected failures; record CRY-NEW-505)
+## Results (physics.thermo.moving; tests/thermo/test_moving.py: 10 ok, 0 expected failures; record ONE-439)
 Every prediction held.
 1. Lens Doppler D = 1/(gamma (1 - beta cos theta)) to 1e-12 at beta in {0, 1e-3, 0.1, 0.5, 0.9}; aberration
    (c + beta)/(1 + beta c) to 1e-12; cell Jacobian 1 to 1e-9 (beta 0.9); ln(1 + 1/n) = E'/(T0 D) to 1e-10: a black
@@ -80,8 +80,8 @@ Every prediction held.
 ## Slips
 - The brief's guess "monopole T0 (1 + beta^2/6)" is the photon NUMBER's temperature; the mean temperature moves the
   other way, T0 (1 - beta^2/6). Both are in the test, with the energy's (1 + beta^2/3).
-- Took CRY-NEW-504 first; the hydrogen agent had written CRY-NEW-504 a minute earlier (registry check caught the
-  duplicate); renumbered to CRY-NEW-505.
+- Took ONE-438 first; the hydrogen agent had written ONE-438 a minute earlier (registry check caught the
+  duplicate); renumbered to ONE-439.
 - A first draft of sky_means wrote 1/3 and 1/4 as exponents (bare numbers, rule 10); replaced by cbrt and two square
   roots before the numbers test ran.
 

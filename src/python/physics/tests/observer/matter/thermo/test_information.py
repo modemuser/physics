@@ -32,7 +32,7 @@ def _slope(xs: NDArray[np.float64], ys: Any) -> float:
     return float(np.polyfit(np.log(xs), np.log(yf), 1)[0])
 
 
-def test_CRY_NEW_16_config_entries_and_cascade():
+def test_ONE_016_config_entries_and_cascade():
     """Every put-in/given/interpretation lives in config.SETTINGS and overrides cascade downstream."""
     for req in (
         "eps",
@@ -78,7 +78,7 @@ def test_CRY_NEW_16_config_entries_and_cascade():
         assert len(atom.closed_shells()) <= len(targets.MEASURED_CLOSURES)
 
 
-def test_CRY_NEW_16_shannon_and_jaynes_maxent():
+def test_ONE_016_shannon_and_jaynes_maxent():
     """Shannon bits, first law dE = eps dH, and Jaynes max-entropy strictly beats perturbed distributions."""
     assert abs(information.phase_bits((-1, -1, -1, 0)) - math.log2(5.0)) < 1e-12
     assert abs(information.phase_bits((0, 0, 0, 0)) - math.log2(21.0)) < 1e-12
@@ -101,7 +101,7 @@ def test_CRY_NEW_16_shannon_and_jaynes_maxent():
     assert information.shannon_entropy(p0 + delta) < res_mean["H_bits"] - 1e-5
 
 
-def test_CRY_NEW_16_screen_particles_and_entropic_1_over_r():
+def test_ONE_016_screen_particles_and_entropic_1_over_r():
     """Electron = -chi, proton = 3 quarks (ground 5 = +chi phases), and e8_inner_K gives 1/r force."""
     e_data = information.particle_phases("electron")
     p_data = information.particle_phases("proton")
@@ -128,19 +128,19 @@ def test_CRY_NEW_16_screen_particles_and_entropic_1_over_r():
     assert _allclose(r_loc["V_eff"], 0.0)
 
 
-def test_CRY_NEW_16_exchange_rate_consistency_audit():
+def test_ONE_016_exchange_rate_consistency_audit():
     """Consistency table flags compatible vs incompatible exchange rates across H-027, H-028, hinge, Boltzmann weights."""
     tbl = {row["id"]: row for row in information.consistency_table(eps=1.0, M_horizon=1.0, alpha=Fraction(2, 3), omega=Fraction(1, 3))}
     assert len(tbl) == 7
     assert tbl["H-027"]["serves_single_eps"] is True
-    assert tbl["CRY-NEW-16"]["serves_single_eps"] is True
+    assert tbl["ONE-016"]["serves_single_eps"] is True
     assert tbl["WAL-015/H-100"]["serves_single_eps"] is True
     assert tbl["WAL-013/Hinge"]["serves_single_eps"] is True
     assert tbl["H-028"]["serves_single_eps"] is False
     assert tbl["WAL-015/CRY-870"]["serves_single_eps"] is False
 
 
-def test_CRY_NEW_17_base_layer_field_and_gradient():
+def test_ONE_017_base_layer_field_and_gradient():
     """Base-layer field (alpha, omega) satisfies alpha+omega=1, matches gravity.clock, and yields 1/r eps_loc gradient."""
     # Flat default
     a0, o0 = information.base_shares()
@@ -181,7 +181,7 @@ def test_CRY_NEW_17_base_layer_field_and_gradient():
     assert abs(float(pot_nu["V_free"][0] / pot_bcc["V_free"][0]) - math.log2(20.0) / math.log2(5.0)) < 1e-12
 
 
-def test_CRY_NEW_18_two_sides_stream_temperature_exact():
+def test_ONE_018_two_sides_stream_temperature_exact():
     """Verify exact 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2 phi and strict separation from eps."""
     # 1. Config holds both sides explicitly and consistency_table distinguishes them
     assert config.get("stream_temperature_side")["side"] == "machine"
@@ -190,7 +190,7 @@ def test_CRY_NEW_18_two_sides_stream_temperature_exact():
     rows = {row["id"]: row for row in information.consistency_table(alpha=6, omega=9)}
     assert rows["WAL-015/CRY-870"]["side"] == "machine"
     assert rows["WAL-015/CRY-870"]["serves_single_eps"] is False
-    for obs_id in ("H-027", "CRY-NEW-16", "WAL-015/H-100", "WAL-013/Hinge"):
+    for obs_id in ("H-027", "ONE-016", "WAL-015/H-100", "WAL-013/Hinge"):
         assert rows[obs_id]["side"] == "observer"
 
     # 2. Exact identity 1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2 phi across u and projection.from_counts

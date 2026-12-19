@@ -1,7 +1,7 @@
 # Run 2469: G looking down, from the observer's G through the projection to the machine (cell: G x one holon)
 
-Searched first: CRY-NEW-343/344 (G = 1 in the counts is 10^40.5 too strong; 1/alpha_G = 2^126.993, a lead),
-CRY-582 (old map: G = 24/(pi^2 (3 G0 - 1)), pi^2 in it), CRY-NEW-158 (alpha = (1 - u^2)/120, 1/128 at the hinge),
+Searched first: ONE-328/344 (G = 1 in the counts is 10^40.5 too strong; 1/alpha_G = 2^126.993, a lead),
+CRY-582 (old map: G = 24/(pi^2 (3 G0 - 1)), pi^2 in it), ONE-158 (alpha = (1 - u^2)/120, 1/128 at the hinge),
 the frame of 120 = 4 x 30 (test_paper.test_frame_is_four_days_120...).
 The lead to work backwards from: pi enters at the projection, so the machine's number for gravity carries no pi.
 The observer's G has units; the unit-free number is alpha_G = G m_p^2/(hbar c) (CODATA). Looking down, strip what the

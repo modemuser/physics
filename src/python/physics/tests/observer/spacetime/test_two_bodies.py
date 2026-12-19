@@ -92,7 +92,7 @@ def test_the_forced_source_factor_is_one_minus_two_u() -> None:
 def test_the_conserved_momentum_is_the_published_one() -> None:
     """Target (Blanchet, Living Rev. Rel. 17, 2 (2014), the 1PN linear momentum of two bodies in harmonic coordinates):
         P = m1 v1 [1 + v1^2/2 - m2/(2r)] - (m1 m2/(2r)) (n.v1) n + (1 <-> 2),
-    is the momentum the package finds conserved under its own two-body law (unique among momenta that split into each body's own, as CRY-NEW-431 says)."""
+    is the momentum the package finds conserved under its own two-body law (unique among momenta that split into each body's own, as ONE-416 says)."""
     from physics.observer.spacetime import two_bodies as T
     n = sp.Matrix([0, 0, 1])
     d = lambda a, b: (a.T * b)[0]

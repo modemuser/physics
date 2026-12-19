@@ -1,8 +1,8 @@
 # run2380: the neutron as the proton plus the w step
 
 ## Searched first
-CRY-NEW-148 (the w layer: neutron(k) = proton(k) + w on every slot), CRY-NEW-156 (w = 7 m c^2/6912 = 0.951 MeV as the
-pull's strength in the light nuclei), CRY-NEW-164/165 (the alphabet with chance; m_p/m_e = 6 pi^5, the ten-ball is the
+ONE-148 (the w layer: neutron(k) = proton(k) + w on every slot), ONE-156 (w = 7 m c^2/6912 = 0.951 MeV as the
+pull's strength in the light nuclei), ONE-164/165 (the alphabet with chance; m_p/m_e = 6 pi^5, the ten-ball is the
 proton's alone: the neutron is no ball).
 
 ## What is tested

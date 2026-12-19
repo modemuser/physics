@@ -20,10 +20,10 @@ direction on a level of the stack; [e_(a+m delta), e_(-a+m' delta)] = -(h_a t^(m
 2177, "that a meeting is the bracket is a reading"), CRY-151, CRY-265; COS-122, CRY-1095, CRY-1131, CRY-1560, CRY-1579,
 CRY-1824.
 Mine: `registry.py find Kac Moody affine central extension level`: CRY-282, CRY-643, CRY-652, CRY-1810, CRY-303 (Tits
-cover and level-L Heisenberg commutator in Lean), CRY-552, CRY-1929, CRY-1932, CRY-NEW-2 (s_0 shifts the stack level by
+cover and level-L Heisenberg commutator in Lean), CRY-552, CRY-1929, CRY-1932, ONE-002 (s_0 shifts the stack level by
 n -> n - f). `seen.py ring five ten raster holon edge`: HL-75 (points of E8's root lattice connected by E8's own
-bracket), CRY-NEW-56 (many E8 on the screen: the window a regular decagon; "the rings are not five and ten": the
-prediction that rings concentrate on 5 and 10 failed), CRY-NEW-67, CRY-1894.
+bracket), ONE-056 (many E8 on the screen: the window a regular decagon; "the rings are not five and ten": the
+prediction that rings concentrate on 5 and 10 failed), ONE-067, CRY-1894.
 Holography (item 6): WAL-194 (open: which count the map bounds by a surface), CRY-178 (open: holographic audit, an
 FCC bulk-vs-cut crossover at R >= 73, a top-down specification); the tests S = A/4 (test_horizons, test_jacobson) and
 the Bekenstein bound (test_views_of_the_basics), not repeated here.

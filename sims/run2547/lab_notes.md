@@ -5,8 +5,8 @@
 the package uses moles. "triality": 19 records; nearest CRY-061 (Lean): E8 holds two D4 ("the two fours"),
 240 = 24 + 24 + 192, the 192 in three blocks of 64, each 8 by 8, carried onto one another by a turn of order three.
 New here: the units' own D4, its three classes of eight, charge and the mole placed on it.
-Builds on run 2545 (CRY-NEW-362, 363: the cube; hbar = L M, G = L/M, k_B = M/Theta with c = 1) and run 2546
-(CRY-NEW-364: the c axis is P1(F2)).
+Builds on run 2545 (ONE-347, 363: the cube; hbar = L M, G = L/M, k_B = M/Theta with c = 1) and run 2546
+(ONE-349: the c axis is P1(F2)).
 
 ## What is tested
 A. Time restored as the fourth link. Over (T, L, M, Theta) the constants with their powers of c,

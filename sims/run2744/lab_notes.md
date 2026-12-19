@@ -2,13 +2,13 @@
 
 Test-driven physics: the targets are the chapter, src/python/physics/tests/machine/test_ring_heavy.py (each with its
 source), written first and seen red; then the physics in the package (physics/machine/condensate.py, structure only:
-it names nothing). Record CRY-NEW-539.
+it names nothing). Record ONE-472.
 
 ## Searched first
 
-The coordinator's search (both registries; `condensate rho Higgs doublet`, `ring Cartan neutral boson`): CRY-NEW-538
+The coordinator's search (both registries; `condensate rho Higgs doublet`, `ring Cartan neutral boson`): ONE-471
 (run 2742: light is the Cartan direction the condensate does not see; with the ring's four Cartan directions light,
-rho = 2/5 and the electron's H_a leaves 6/5 (left), 4/5 (right) on the ring), CRY-NEW-532 (the dictionary's neutral
+rho = 2/5 and the electron's H_a leaves 6/5 (left), 4/5 (right) on the ring), ONE-465 (the dictionary's neutral
 bosons), CRY-837 (rho = 1 among the constants that fall out), CRY-156 (the Higgs census, open), CRY-1240 (the arm ring
 above E8). Mine, in the package: machine/condensate.py and its test (run 2742); dictionary.higgs_roots,
 generation_places (reading A: the families on the ring's places, k0 set aside); spacetime/modem_links.py (run 1804:

@@ -1,9 +1,9 @@
 """Part 3 one-round exploration (run 2406): a C4 at every point on a small periodic BCC net (L = 8, 128 sites).
 
-Tests two parameter-free probes suggested by CRY-NEW-192, CRY-NEW-193, and physics.quantum.walk:
+Tests two parameter-free probes suggested by ONE-192, ONE-193, and physics.quantum.walk:
   Probe A: Link-routed C4 frames (F_i stepping along tetrahedral BCC links e_0..e_3 = screen.S2_TAU,
            with and without the BCC walk's S8 scattering) and the retarded four-link window.
-  Probe B: The CRY-NEW-192/193 field step
+  Probe B: The ONE-192/193 field step
                Phi(x, t+1) = W Phi(x, t) + sum_c ad(E_c) Phi(x - e_c, t)
            where c ranges over the 12 dictionary carriers tau_j - tau_k on space steps n_(5-j) - n_(5-k)
            mapped to e_(4-j) - e_(4-k) on the BCC net, read site-by-site via screen.arrives_as.
@@ -177,10 +177,10 @@ def probe_a() -> None:
             print(f"    step {step}: sites={len(state):3d}  tick@{step}={dict(site_forms)}  day_form={dict(day_forms)}")
 
 
-# ---- Probe B: CRY-NEW-192/193 dictionary carrier field step on BCC net ---------------------------
+# ---- Probe B: ONE-192/193 dictionary carrier field step on BCC net ---------------------------
 
 def dictionary_carriers_on_bcc() -> list[tuple[tuple[int, ...], tuple[int, int, int]]]:
-    """The 12 carriers tau_j - tau_k mapped to BCC steps e_(4-j) - e_(4-k) (from CRY-NEW-193)."""
+    """The 12 carriers tau_j - tau_k mapped to BCC steps e_(4-j) - e_(4-k) (from ONE-193)."""
     cars = D.carriers()
     out: list[tuple[tuple[int, ...], tuple[int, int, int]]] = []
     for (j, k), c12 in sorted(cars.items()):

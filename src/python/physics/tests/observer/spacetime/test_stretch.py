@@ -19,7 +19,7 @@ ORDERS = {"tick, then s10..s16": TICK + UP, "tick, then s16..s10": TICK + UP[::-
 
 
 def test_forward_and_backward_sit_at_the_two_ends_of_the_links() -> None:
-    """Run 2412 (CRY-NEW-206): E16's turn stretches by lambda_16 = series.stretch_exact(16) (CRY-NEW-58); with the tick
+    """Run 2412 (ONE-206): E16's turn stretches by lambda_16 = series.stretch_exact(16) (ONE-058); with the tick
     then s10..s16, the forward-growing direction on the eight links is (lambda^-7, .., lambda^-1, 1) and the
     backward-growing one its mirror (1, lambda^-1, .., lambda^-7): forward growth piles on the far links, backward growth
     on ours (n_1 = -delta to n_4, E12's)."""

@@ -2,8 +2,8 @@
 
 ## Searched first
 CRY-1627 (the ten neutral lepton-doublet roots on the ten slots; root a on slot P is the Higgs-type root for b on P'
-iff e^c_k + (charged partner of b) + a = 0, P and P' disjoint, k the fifth place; 30 ordered pairs), CRY-NEW-129
-(run 2345: the carriers between nucleon roots are the 20 movers and the changer), CRY-NEW-140 (run 2356: the deuteron
+iff e^c_k + (charged partner of b) + a = 0, P and P' disjoint, k the fifth place; 30 ordered pairs), ONE-129
+(run 2345: the carriers between nucleon roots are the 20 movers and the changer), ONE-140 (run 2356: the deuteron
 is one root, a place), the table of notes/NUCLEUS-BOTTOM.md (places are e^c roots; p = -e, n = -nu).
 
 ## Asked

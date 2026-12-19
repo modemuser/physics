@@ -321,7 +321,7 @@ def nucleon_rest_energy() -> float:
 
 
 def walk_scale(rest_energy: float, per: int | None = None) -> tuple[float, float]:
-    """(kappa, u / (hbar/(m c))): the walk's scale is a day's share of the rest energy, kappa = m c^2/ℸ (CRY-NEW-174),
+    """(kappa, u / (hbar/(m c))): the walk's scale is a day's share of the rest energy, kappa = m c^2/ℸ (ONE-174),
     and the raster's unit follows from kappa = 3 hbar^2/(2 m u^2): u = sqrt(3 ℸ/2) hbar/(m c) = 3 sqrt5 hbar/(m c)
     (modem.modulation.tick_laws.walk_scale). per: the divisor, ℸ unless given (run 2371 used 24, u = 6 hbar/(m c), as a count
     match; kept for its test)"""

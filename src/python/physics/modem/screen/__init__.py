@@ -8,11 +8,11 @@ Records cited:
     CRY-1836  Phi_5 intertwiner and Pi_5 : E8 -> M = span_Z(n_1..n_4)
     BOT-269   counting half of Landauer's principle (merging k states requires log2 k tape entries)
     CRY-1376  Landauer's energy per bit, the observer's reading (temperature named there, not here)
-    CRY-NEW-1 cells on E8's lattice, nine-cells S_a and S_b, five chi as edges
-    CRY-NEW-4 E8 = A4^still + A4 with glue Z/5Z, cut-and-project onto V_(5,1), inflation Sigma, Pisano periods
-    CRY-NEW-5 Lambda = w^2 + w^-2 - I and Pi_5 o Lambda = A_round o Pi_5 with {4, 4, 4} covariance
-    CRY-NEW-12 E8 / Lambda E8 = Z/2 x Z/2, M / A_round M, nine-cell A3 tetrahedron corners in all 4 cosets
-    CRY-NEW-15 two-way modem (split/lift), fibre counting, odd half D = w - w^-1, phase-window heat reading
+    ONE-001 cells on E8's lattice, nine-cells S_a and S_b, five chi as edges
+    ONE-004 E8 = A4^still + A4 with glue Z/5Z, cut-and-project onto V_(5,1), inflation Sigma, Pisano periods
+    ONE-005 Lambda = w^2 + w^-2 - I and Pi_5 o Lambda = A_round o Pi_5 with {4, 4, 4} covariance
+    ONE-012 E8 / Lambda E8 = Z/2 x Z/2, M / A_round M, nine-cell A3 tetrahedron corners in all 4 cosets
+    ONE-015 two-way modem (split/lift), fibre counting, odd half D = w - w^-1, phase-window heat reading
 """
 from __future__ import annotations
 
@@ -336,7 +336,7 @@ def check_K_squared() -> bool:
 
 
 def P5_plus() -> np.ndarray:
-    """Projector (P5 + K / sqrt(5)) / 2 onto the 72-degree screen plane V_(5,1) [CRY-NEW-4]."""
+    """Projector (P5 + K / sqrt(5)) / 2 onto the 72-degree screen plane V_(5,1) [ONE-004]."""
     assert check_K_squared()
     p5 = np.array([[float(x) for x in r] for r in P5()], dtype=np.float64)
     k5 = np.array([[float(x) for x in r] for r in K_operator()], dtype=np.float64)
@@ -344,7 +344,7 @@ def P5_plus() -> np.ndarray:
 
 
 def P5_minus() -> np.ndarray:
-    """Projector (P5 - K / sqrt(5)) / 2 onto the 144-degree window plane V_(5,2) [CRY-NEW-4]."""
+    """Projector (P5 - K / sqrt(5)) / 2 onto the 144-degree window plane V_(5,2) [ONE-004]."""
     assert check_K_squared()
     p5 = np.array([[float(x) for x in r] for r in P5()], dtype=np.float64)
     k5 = np.array([[float(x) for x in r] for r in K_operator()], dtype=np.float64)
@@ -369,7 +369,7 @@ def _sigma_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def sigma_matrix() -> tuple[tuple[int, ...], ...]:
-    """Integer one-tick symmetric sum Sigma = I + w + w^-1 on E8 [CRY-NEW-4, CRY-NEW-12]."""
+    """Integer one-tick symmetric sum Sigma = I + w + w^-1 on E8 [ONE-004, ONE-012]."""
     return _sigma_matrix_for(_order())
 
 
@@ -384,7 +384,7 @@ def _lambda_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def lambda_matrix() -> tuple[tuple[int, ...], ...]:
-    """Integer two-tick symmetric sum Lambda = w^2 + w^-2 - I = Sigma^2 - 2 Sigma - 2 I, det 4 [CRY-NEW-5, CRY-NEW-12]."""
+    """Integer two-tick symmetric sum Lambda = w^2 + w^-2 - I = Sigma^2 - 2 Sigma - 2 I, det 4 [ONE-005, ONE-012]."""
     return _lambda_matrix_for(_order())
 
 
@@ -401,7 +401,7 @@ def lambda_action(v: Sequence[int]) -> tuple[int, ...]:
 
 
 def eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
-    """Eigenvalues of Sigma and Lambda on the five orthogonal eigenspaces of w [CRY-NEW-12].
+    """Eigenvalues of Sigma and Lambda on the five orthogonal eigenspaces of w [ONE-012].
 
     Verifies Sigma * P_i = lambda_i * P_i and Lambda * P_i = mu_i * P_i exactly (with K = sqrt(5)(P5+ - P5-)).
     """
@@ -433,7 +433,7 @@ def eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
 # ---- 3. Cells, nine-cells S_a and S_b, and the five chi ----------------------------------------
 
 def is_cell(points: Sequence[Sequence[int]]) -> bool:
-    """Return True iff every pair of distinct points has E8 squared distance 2 and all points are distinct [CRY-NEW-1]."""
+    """Return True iff every pair of distinct points has E8 squared distance 2 and all points are distinct [ONE-001]."""
     pts = [tuple(int(x) for x in p) for p in points]
     n = len(pts)
     if len(set(pts)) != n:
@@ -467,7 +467,7 @@ def _five_chi_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def five_chi() -> tuple[tuple[int, ...], ...]:
-    """The tick's ordered five chi roots (sum = -b, mutual inner products +1, w chi_k = chi_{(k+1)%5}) [CRY-1676, CRY-NEW-1]."""
+    """The tick's ordered five chi roots (sum = -b, mutual inner products +1, w chi_k = chi_{(k+1)%5}) [CRY-1676, ONE-001]."""
     return _five_chi_for(_order())
 
 
@@ -498,7 +498,7 @@ def _nine_cells_for(order: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], ...]
 
 
 def nine_cells() -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
-    """Return (S_a, S_b): the two nine-cells containing origin and the five chi, swapped by w [CRY-NEW-1].
+    """Return (S_a, S_b): the two nine-cells containing origin and the five chi, swapped by w [ONE-001].
 
     Each nine-cell is ordered [p0, h1..h5, a1..a3] where p0 = 0, h1..h5 = five_chi(), and a_k / b_k follow
     the 6-cycle w(a_0) = b_0, w(b_0) = a_1, w(a_1) = b_1, w(b_1) = a_2, w(a_2) = b_2, w(b_2) = a_0.
@@ -507,13 +507,13 @@ def nine_cells() -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ..
 
 
 def nine_cell_edges(cell: Sequence[Sequence[int]]) -> list[tuple[int, ...]]:
-    """The 72 directed root edges p_j - p_i (i != j) of a nine-cell [CRY-NEW-1]."""
+    """The 72 directed root edges p_j - p_i (i != j) of a nine-cell [ONE-001]."""
     pts = [tuple(int(x) for x in p) for p in cell]
     return [tuple(pts[j][k] - pts[i][k] for k in range(RANK)) for i in range(len(pts)) for j in range(len(pts)) if i != j]
 
 
 def nine_cell_triangles(cell: Sequence[Sequence[int]]) -> list[tuple[int, ...]]:
-    """The 168 signed barycentric triangle vectors +- (p_i + p_j + p_k - (sum p)/3) of a nine-cell [CRY-NEW-1]."""
+    """The 168 signed barycentric triangle vectors +- (p_i + p_j + p_k - (sum p)/3) of a nine-cell [ONE-001]."""
     pts = [tuple(int(x) for x in p) for p in cell]
     s3 = tuple(sum(pts[m][k] for m in range(len(pts))) // 3 for k in range(RANK))
     out: list[tuple[int, ...]] = []
@@ -611,7 +611,7 @@ def _pi5_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def pi5_matrix() -> tuple[tuple[int, ...], ...]:
-    """The exact 4x8 integer matrix Pi_5 = Phi_5^-1 o P_V4 sending E8 to E12 null links M [CRY-1836, CRY-NEW-5]."""
+    """The exact 4x8 integer matrix Pi_5 = Phi_5^-1 o P_V4 sending E8 to E12 null links M [CRY-1836, ONE-005]."""
     return _pi5_matrix_for(_order())
 
 
@@ -622,7 +622,7 @@ def _round_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def round_matrix() -> tuple[tuple[int, ...], ...]:
-    """The exact 4x8 integer matrix round = Pi_5 o Lambda = A_round o Pi_5 [CRY-NEW-5]."""
+    """The exact 4x8 integer matrix round = Pi_5 o Lambda = A_round o Pi_5 [ONE-005]."""
     return _round_matrix_for(_order())
 
 
@@ -637,7 +637,7 @@ def pi5(v: Sequence[Any]) -> tuple[Any, ...]:
 
 
 def round_map(v: Sequence[Any]) -> tuple[Any, ...]:
-    """Project an 8D vector onto E12's four null link coordinates via round = Pi_5 o Lambda [CRY-NEW-5]."""
+    """Project an 8D vector onto E12's four null link coordinates via round = Pi_5 o Lambda [ONE-005]."""
     R = round_matrix()
     if all(isinstance(x, (int, np.integer)) for x in v):
         iv = [int(x) for x in v]
@@ -673,7 +673,7 @@ def own_time(m: Sequence[Any]) -> int | Fraction:
 
 
 def space_tau(m: Sequence[Any]) -> tuple[Fraction, Fraction, Fraction]:
-    """Orthonormal 3D spatial vector (1/2) S_2^T m in the rest frame of tau = (1, 1, 1, 1) [CRY-NEW-5]."""
+    """Orthonormal 3D spatial vector (1/2) S_2^T m in the rest frame of tau = (1, 1, 1, 1) [ONE-005]."""
     m0, m1, m2, m3 = (Fraction(x) for x in m)
     return (
         Fraction(m0 + m1 - m2 - m3, 2),
@@ -683,7 +683,7 @@ def space_tau(m: Sequence[Any]) -> tuple[Fraction, Fraction, Fraction]:
 
 
 def covariance_matrix(map_4x8: Sequence[Sequence[Any]]) -> tuple[tuple[Fraction, ...], ...]:
-    """Exact 3x3 Frame (T) covariance S_tau M C_8^-1 M^T S_tau^T [CRY-NEW-5]."""
+    """Exact 3x3 Frame (T) covariance S_tau M C_8^-1 M^T S_tau^T [ONE-005]."""
     S_tau_T = [[Fraction(S2_TAU[i][j], 2) for i in range(4)] for j in range(3)]  # 3 x 4
     SM = _mat_mul(S_tau_T, map_4x8)  # 3 x 8
     C8_inv = exact_inverse(CARTAN.tolist())
@@ -692,14 +692,14 @@ def covariance_matrix(map_4x8: Sequence[Sequence[Any]]) -> tuple[tuple[Fraction,
 
 
 def round_coset(v: Sequence[int]) -> tuple[int, int]:
-    """Coset representative in E8 / Lambda E8 = M / A_round M = Z/2 x Z/2 [CRY-NEW-12]."""
+    """Coset representative in E8 / Lambda E8 = M / A_round M = Z/2 x Z/2 [ONE-012]."""
     m = pi5(v)
     return (int(m[0] - m[2]) % 2, int(m[1] - m[2]) % 2)
 
 
 @tick_cache()
 def tetrahedron_corners() -> tuple[tuple[int, ...], ...]:
-    """Four corners (h1, a1, a2, a3) of the nine-cell's A3 tetrahedron in all 4 cosets of E8 / Lambda E8 [CRY-NEW-12]."""
+    """Four corners (h1, a1, a2, a3) of the nine-cell's A3 tetrahedron in all 4 cosets of E8 / Lambda E8 [ONE-012]."""
     S_a, _ = nine_cells()
     # S_a = (p0, h1..h5, a1..a3)
     return (S_a[1], S_a[6], S_a[7], S_a[8])
@@ -723,7 +723,7 @@ def _a4_basis_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def a4_basis() -> tuple[tuple[int, ...], ...]:
-    """Four simple roots spanning A4 = E8 cap V_5 (movers, det 5) [CRY-NEW-4]."""
+    """Four simple roots spanning A4 = E8 cap V_5 (movers, det 5) [ONE-004]."""
     return _a4_basis_for(_order())
 
 
@@ -733,7 +733,7 @@ def _a4_still_basis_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def a4_still_basis() -> tuple[tuple[int, ...], ...]:
-    """Four simple roots spanning A4^still = E8 cap V_4 (still roots, det 5) [CRY-NEW-4]."""
+    """Four simple roots spanning A4^still = E8 cap V_4 (still roots, det 5) [ONE-004]."""
     return _a4_still_basis_for(_order())
 
 
@@ -757,7 +757,7 @@ def _e8_glue_generator_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], tup
 
 
 def e8_glue_generator() -> tuple[tuple[int, ...], tuple[Fraction, ...], tuple[Fraction, ...]]:
-    """Return (root, coords_still, coords_a4) generating E8 / (A4^still + A4) = Z/5Z [CRY-NEW-4]."""
+    """Return (root, coords_still, coords_a4) generating E8 / (A4^still + A4) = Z/5Z [ONE-004]."""
     return _e8_glue_generator_for(_order())
 
 
@@ -773,7 +773,7 @@ def _sigma_on_a4_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def sigma_on_a4() -> tuple[tuple[int, ...], ...]:
-    """Exact 4x4 unimodular integer matrix of Sigma = I + w + w^-1 in the A4 basis [CRY-NEW-4]."""
+    """Exact 4x4 unimodular integer matrix of Sigma = I + w + w^-1 in the A4 basis [ONE-004]."""
     return _sigma_on_a4_for(_order())
 
 
@@ -824,14 +824,14 @@ def _screen_basis_data() -> Mapping[str, Any]:
 
 
 def project_screen(v: Sequence[float] | NDArray[Any]) -> tuple[float, float]:
-    """Project an 8D vector onto the 72-degree screen plane V_(5,1) in orthonormal E8 coordinates [CRY-NEW-4]."""
+    """Project an 8D vector onto the 72-degree screen plane V_(5,1) in orthonormal E8 coordinates [ONE-004]."""
     arr = np.asarray(v, dtype=np.float64)
     p = _screen_basis_data()["P51_8"] @ arr
     return float(p[0]), float(p[1])
 
 
 def project_window(v: Sequence[float] | NDArray[Any]) -> tuple[tuple[float, float], tuple[float, float, float, float]]:
-    """Project an 8D vector onto the complementary 6-space: (V_(5,2), V_4) orthonormal coordinates [CRY-NEW-4]."""
+    """Project an 8D vector onto the complementary 6-space: (V_(5,2), V_4) orthonormal coordinates [ONE-004]."""
     arr = np.asarray(v, dtype=np.float64)
     d = _screen_basis_data()
     p52 = d["P52_8"] @ arr
@@ -915,7 +915,7 @@ def cut_and_project(
     shift_v52: Sequence[float] | None = None,
     shift_v4: Sequence[float] | None = None,
 ) -> dict[str, Any]:
-    """Cut-and-project E8 onto the 72-degree screen V_(5,1) with spherical window |x_perp| <= window [CRY-NEW-4].
+    """Cut-and-project E8 onto the 72-degree screen V_(5,1) with spherical window |x_perp| <= window [ONE-004].
 
     Parameters:
         window: radius R_perp in the 6D perpendicular space V_4 + V_(5,2) (defaults to config.get('cut_and_project_window')).
@@ -1012,7 +1012,7 @@ def cut_and_project(
 
 
 def pisano_period(n: int) -> int:
-    """Exact period of Sigma_A4 modulo n on the torsion torus (1/n)A4 / A4 [CRY-NEW-4]."""
+    """Exact period of Sigma_A4 modulo n on the torsion torus (1/n)A4 / A4 [ONE-004]."""
     if n <= 1:
         return 1
     S = np.array(sigma_on_a4(), dtype=np.int64) % n
@@ -1083,7 +1083,7 @@ norm2_exact = _norm2_exact
 
 
 def v4_from_m(m: Sequence[int]) -> tuple[Fraction, ...]:
-    """Exact inverse of pi5 on V_4: BV4 @ Phi5 @ m in Q^8 [CRY-1836, CRY-NEW-15]."""
+    """Exact inverse of pi5 on V_4: BV4 @ Phi5 @ m in Q^8 [CRY-1836, ONE-015]."""
     if len(m) != 4:
         raise ValueError(f"Expected 4-vector m, got length {len(m)}")
     fm = [Fraction(int(x)) for x in m]
@@ -1092,7 +1092,7 @@ def v4_from_m(m: Sequence[int]) -> tuple[Fraction, ...]:
 
 
 def glue_class_m(m: Sequence[int]) -> int:
-    """Unique glue class k in 0..4 fixed by spacetime point m in M = span_Z(n_1..n_4) [CRY-NEW-4, CRY-NEW-15]."""
+    """Unique glue class k in 0..4 fixed by spacetime point m in M = span_Z(n_1..n_4) [ONE-004, ONE-015]."""
     v4 = v4_from_m(m)
     gm = _exact_glue_maps()
     coords = _mat_vec(gm["coords_st_from_e8"], v4)
@@ -1104,7 +1104,7 @@ def glue_class_m(m: Sequence[int]) -> int:
 
 
 def glue_class_s(s: Sequence[Any]) -> int:
-    """Unique glue class k in 0..4 of a screen point s in A4* = P_5(E8) subset V_5 [CRY-NEW-4, CRY-NEW-15]."""
+    """Unique glue class k in 0..4 of a screen point s in A4* = P_5(E8) subset V_5 [ONE-004, ONE-015]."""
     if len(s) != RANK:
         raise ValueError(f"Expected 8-vector s in V_5, got length {len(s)}")
     fs = tuple(Fraction(x) for x in s)
@@ -1121,7 +1121,7 @@ def glue_class_s(s: Sequence[Any]) -> int:
 
 
 def split(x: Sequence[int]) -> tuple[tuple[int, int, int, int], tuple[Fraction, ...], tuple[int, int]]:
-    """Exact forward half of the two-way modem: E8 lattice point x -> (m, s, c) [CRY-NEW-15].
+    """Exact forward half of the two-way modem: E8 lattice point x -> (m, s, c) [ONE-015].
 
     Returns:
         m = pi5(x) in Z^4 (spacetime link coordinates, visible to observer)
@@ -1143,7 +1143,7 @@ def lift(
     s: Sequence[Any],
     c: Sequence[int] | None = None,
 ) -> tuple[int, ...]:
-    """Exact inverse half of the two-way modem: (m, s, c) -> x in E8 [CRY-NEW-15].
+    """Exact inverse half of the two-way modem: (m, s, c) -> x in E8 [ONE-015].
 
     Verifies that the lens coset c agrees with m mod A_round M and that m and s share the same
     Z/5 glue class, returning the unique integer E8 lattice point x = v4_from_m(m) + s.
@@ -1208,12 +1208,12 @@ a4_coset_ball_vectors = _a4_coset_ball_vectors
 
 
 def a4_coset_ball_count(k: int, radius_sq: Fraction | int | float) -> int:
-    """Count exact points s in (A4 + k g_A4) with |s|^2 <= radius_sq [CRY-NEW-15]."""
+    """Count exact points s in (A4 + k g_A4) with |s|^2 <= radius_sq [ONE-015]."""
     return len(_a4_coset_ball_vectors(k, radius_sq))
 
 
 def e8_ball(radius_sq: int) -> list[tuple[int, ...]]:
-    """All integer E8 lattice points x with inner(x, x) <= radius_sq via A4^still + A4 + Z/5 glue [CRY-NEW-15]."""
+    """All integer E8 lattice points x with inner(x, x) <= radius_sq via A4^still + A4 + Z/5 glue [ONE-015]."""
     r2_int = int(radius_sq)
     if r2_int < 0:
         return []
@@ -1251,7 +1251,7 @@ def e8_ball(radius_sq: int) -> list[tuple[int, ...]]:
 
 
 def fibre_counts(radius_sq: int) -> dict[tuple[int, int, int, int], int]:
-    """Count how many E8 ball points (|x|^2 <= radius_sq) share each spacetime image m = pi5(x) [CRY-NEW-15]."""
+    """Count how many E8 ball points (|x|^2 <= radius_sq) share each spacetime image m = pi5(x) [ONE-015]."""
     counts: dict[tuple[int, int, int, int], int] = {}
     for x in e8_ball(radius_sq):
         m = pi5(x)
@@ -1260,7 +1260,7 @@ def fibre_counts(radius_sq: int) -> dict[tuple[int, int, int, int], int]:
 
 
 def fibre_of(m: Sequence[int], radius_sq: int) -> list[tuple[int, ...]]:
-    """All E8 points x with inner(x, x) <= radius_sq and pi5(x) == tuple(m) [CRY-NEW-15]."""
+    """All E8 points x with inner(x, x) <= radius_sq and pi5(x) == tuple(m) [ONE-015]."""
     im = tuple(int(v) for v in m)
     v4 = v4_from_m(im)
     rem = Fraction(int(radius_sq)) - _norm2_exact(v4)
@@ -1279,12 +1279,12 @@ def _odd_tick_matrix_for(order: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
 
 
 def odd_tick_matrix() -> tuple[tuple[int, ...], ...]:
-    """Integer antisymmetric half D = w - w^-1 (2i sin theta on each eigenspace) [CRY-NEW-15]."""
+    """Integer antisymmetric half D = w - w^-1 (2i sin theta on each eigenspace) [ONE-015]."""
     return _odd_tick_matrix_for(_order())
 
 
 def odd_eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
-    """Exact verification and eigenvalues of D = w - w^-1 on the five w-eigenspaces [CRY-NEW-15]."""
+    """Exact verification and eigenvalues of D = w - w^-1 on the five w-eigenspaces [ONE-015]."""
     I = alphabet.i()  # the chronon's i
     D = _to_frac_mat(odd_tick_matrix())
     C8 = [[Fraction(int(CARTAN[i, j])) for j in range(RANK)] for i in range(RANK)]
@@ -1310,7 +1310,7 @@ def odd_eigenvalues_on_parts() -> dict[str, dict[str, Any]]:
 
 
 def phase_window_bits(m: Sequence[int], radius_sq: Fraction | int | float | None = None) -> dict[str, Any]:
-    """Fibre size and log2 bit count over one tick/phase window at spacetime point m [BOT-269, CRY-1376, CRY-NEW-15].
+    """Fibre size and log2 bit count over one tick/phase window at spacetime point m [BOT-269, CRY-1376, ONE-015].
 
     Counts bits only (run 2769: the machine is a bit machine, the bit the base unit): the heat of those bits, eps per
     bit with eps the observer's energy per bit, is observer.matter.thermo.information.heat.
@@ -1333,7 +1333,7 @@ def phase_window_bits(m: Sequence[int], radius_sq: Fraction | int | float | None
 
 @lru_cache(maxsize=2)
 def d4_bound_state() -> Mapping[str, Any]:
-    """Unique C_ref44 bound eigenstate on the 25-holon D4 1-ball (nodes 2,3,4,5 of Bourbaki E8) [CRY-NEW-13, run 2254].
+    """Unique C_ref44 bound eigenstate on the 25-holon D4 1-ball (nodes 2,3,4,5 of Bourbaki E8) [ONE-013, run 2254].
 
     Returns the 24 D4 roots, the 240 directed edges of the 25-holon ball, the 192 shell edges,
     and the normalized +1 eigenstate psi_25 (zero on all 48 radial edges, +-1/sqrt(192) on the 192 shell edges).

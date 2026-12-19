@@ -2,11 +2,11 @@
 
 ## Searched first
 - `registry.py find dirac`, `chirality`, `darwin`, `spin-orbit`; the package (quantum/spin.py).
-- Runs 2230 and 2265 (CRY-2072, CRY-NEW-32): hydrogen on the 16-component walk with two chiralities
+- Runs 2230 and 2265 (CRY-2072, ONE-032): hydrogen on the 16-component walk with two chiralities
   (`quantum.spin.solve_walk_fine_structure`, no-pair, the net's Green kernel): the 2p split is Dirac's times sec^2 m,
   to Dirac's as m -> 0 (2.1 at pi/4 to 1.06 at m = 0.1); the 2s - 2p_1/2 gap tracks Brown and Ravenhall's no-pair value.
   The 1s itself was computed there (e_1s) but never compared.
-- Run 2536 (CRY-NEW-356): on the scalar walk the 1s lies deeper by 5 alpha^2/4 (Klein-Gordon) plus the net's
+- Run 2536 (ONE-341): on the scalar walk the 1s lies deeper by 5 alpha^2/4 (Klein-Gordon) plus the net's
   C alpha^2 tan^2 m.
 - New here: the 1s on the walk with spin against Dirac, Brown-Ravenhall and Klein-Gordon, over m.
 

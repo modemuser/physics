@@ -1,7 +1,7 @@
 # run2374: the modem's screening: where the observed coupling equals the machine's 1/128
 
 ## Searched first
-registry: "vacuum polarization", "running coupling", "screening of charge": nothing. CRY-NEW-157/158/159 (the machine
+registry: "vacuum polarization", "running coupling", "screening of charge": nothing. ONE-157/158/159 (the machine
 holds 1/128; the modem must carry it to 1/137.036).
 
 ## What is built (modem/screening.py; standard QED at one loop, the names are the readings)

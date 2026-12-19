@@ -3,7 +3,7 @@
 ## Searched first
 - `registry.py find`: "beta function gauge", "Nielsen Hughes", "11/3 gluon", "W boson charge root": none;
   "asymptotic freedom": CRY-155 (open; b0 = 11 - 2 n_f/3 = 7 on E8's colour generators, old crystal) and CRY-135.
-- The package: modem.screening.strong_inverse_coupling types b0 = 11 N_c/3 - 2 n_f/3; run 2538 (CRY-NEW-358) borrowed
+- The package: modem.screening.strong_inverse_coupling types b0 = 11 N_c/3 - 2 n_f/3; run 2538 (ONE-343) borrowed
   the W's weight -21/4 and matching 1/6 as numbers (config "w_screening"). particles names the force roots: gluon, W, X.
 - New here: both from one place: the sum over E8's roots of a generator squared, times one spin law per root kind.
 

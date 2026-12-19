@@ -2,7 +2,7 @@
 
 Test-driven physics: the targets first as tests (src/python/physics/tests/modem/test_tick_sides.py), seen red, then the
 physics in the package (physics.modem.tick_sides; it reads e8, the tick, the modem's modulation and run 2737's and
-run 2729's screens). No scripts here; the tests are the run. Record CRY-NEW-536.
+run 2729's screens). No scripts here; the tests are the run. Record ONE-469.
 
 The question (the coordinator's brief, after run 2737): could E8's Coxeter element be the other side of the tick, both
 true, the screen already past the modem's bits-to-waves part? The reading to test: c' = s_theta w (eight reflections,
@@ -13,11 +13,11 @@ the waves; the modem's modulation is the passage from c' to w.
 ## Searched first
 
 The coordinator's search (`registry.py find` and `seen.py`, this repository and the private tree, with `Coxeter element
-tick nine reflections` and `modulation carriers steady bits waves`). Found: CRY-NEW-416 (run 2597,
+tick nine reflections` and `modulation carriers steady bits waves`). Found: ONE-401 (run 2597,
 tests/machine/test_two_coxeter_elements.py): w = s_theta c', w's angles and rings, w the three clocks side by side and
 c' their tensor product (conjugate in GL_8(Z) to w_2 (x) w_3 (x) w_5), the Chinese remainder split, and the modem's
-Ramanujan projectors reading w on d = 1, 2, 3, 5 and c' on d = 30 alone; CRY-NEW-533 (run 2737, modem.tick_screen):
-c''s screen P_1; CRY-NEW-525 (run 2729, modem.layers): the layered screen on w's five-fold plane; CRY-1556, CRY-1829,
+Ramanujan projectors reading w on d = 1, 2, 3, 5 and c' on d = 30 alone; ONE-466 (run 2737, modem.tick_screen):
+c''s screen P_1; ONE-458 (run 2729, modem.layers): the layered screen on w's five-fold plane; CRY-1556, CRY-1829,
 CRY-1854 (a root's thirty bits are a steady part and three carriers); CRY-1757 (no steady part above E9); HL-17 and
 run 2718 (plate.inverters, the sixty inverters of the tick, CPT on the plate).
 New here, relative to those: the carriers of the 30-bit WORD (a Ramanujan filter on the bits, the signal side) equal
@@ -146,5 +146,5 @@ modem's bits-to-waves part" has an exact form: each screen is one Fourier bin of
   windows.
 - The reversal is tested as a group statement and against the plate's sixty; the hop's condition (test_cpt's
   +-c0) is not asked of J_w.
-- The tensor-product relation c' ~ w_2 (x) w_3 (x) w_5 is run 2597's (CRY-NEW-416) and not redone; here it is seen on
+- The tensor-product relation c' ~ w_2 (x) w_3 (x) w_5 is run 2597's (ONE-401) and not redone; here it is seen on
   the words' frequencies only.

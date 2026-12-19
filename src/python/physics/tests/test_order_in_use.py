@@ -566,7 +566,7 @@ print("__OUT__ " + json.dumps({"wrong": {k: sorted(v) for k, v in wrong.items()}
 
 # functions of the walk that refuse a changed order for a reason of their own (not a name read in the wrong order)
 _NO_PI5 = ("the screen's whole-number intertwiner Pi5 does not exist for this order (modem.screen: 'Could not construct "
-           "integer Pi5 intertwiner'): the screen itself, not a name, refuses this tick (CRY-NEW-559: the dictionary as "
+           "integer Pi5 intertwiner'): the screen itself, not a name, refuses this tick (ONE-492: the dictionary as "
            "written holds in 2 of the 256 orders)")
 WALK_REFUSES: dict[str, str] = {
     "physics.observer.atoms.walkers.feynman_kac.bitstream_charges": _NO_PI5,

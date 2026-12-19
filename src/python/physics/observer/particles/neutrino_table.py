@@ -331,10 +331,10 @@ def ring_mode_zero_masses() -> NDArray[np.float64]:
     return np.sort([m.m for m in Ms.masses_by_mode(D, rows, cols) if m.k_left == 0 and m.k_right == 0 and m.m > HP.ENTRY_TOL])
 
 
-# ---- Route A: seesaw at the ring scale (CRY-NEW-547, u/v = YEAR) -------------------------------------------------------
+# ---- Route A: seesaw at the ring scale (ONE-480, u/v = YEAR) -------------------------------------------------------
 
 def ring_scale_scales() -> dict[str, Any]:
-    """GeV scales of the ring condensate at u/v = YEAR (CRY-NEW-547) and the required M_R for m_D ~ v."""
+    """GeV scales of the ring condensate at u/v = YEAR (ONE-480) and the required M_R for m_D ~ v."""
     from physics.modem.translation import condensate, unification
     from physics.observer.particles import mass_law_guesses as G
 

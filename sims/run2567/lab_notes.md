@@ -16,13 +16,13 @@ tests `tests/nuclei/test_established_nuclei.py`.
   184 = 240 - 56), CRY-1869 (the cluster chart, 1.69 MeV mean miss, a fit), CRY-1870 (the put-in series is the
   textbook's (n^3 + 5n)/3), CRY-1871 (open: no closure at 184 decided; the measured masses end at 160 neutrons, the
   alpha energies at 177), CRY-1993/1994 and CRY-2012 to CRY-2014 (the walk in a Woods-Saxon well: the magic numbers in a
-  window of g_v/g_s, put in), CRY-NEW-371 (run 2558: the chart's put-ins in config and taken out one at a time). H-106
+  window of g_v/g_s, put in), ONE-356 (run 2558: the chart's put-ins in config and taken out one at a time). H-106
   quotes the discussion's measured gaps (8.6, 5.2, 4.4, 5.2, 4.7, 4.5, 3.6 MeV at 8, 14, 20, 28, 50, 82, 126) and its
   fitted formula's (9.7, 7.7, 7.0, 6.1, 2.6, 2.4, 3.3), and asks that the measured column be recomputed from the table.
 - `registry.py find ground state spin even`: CRY-1921 (spin and parity are not given by the places; a layer is twice
   J = 0, twice J = (n-2)/2 and so on under the so(3) of the older places), CRY-1943 (the measured gammas as a table:
   673 first 2+, 410 B(E2), 357 E0-only rows), CRY-1951 (no J = 1 operator on a cluster: the photon direction is a scalar
-  of every so(3) in the commutant), CRY-NEW-186 (run 2398: k deuterons on touching pixels have ground spin 1, 0, 1, 0).
+  of every so(3) in the commutant), ONE-186 (run 2398: k deuterons on touching pixels have ground spin 1, 0, 1, 0).
 - In the package: `nuclei.chart` (binding, payout_less_cost, the closures as config `chart_closures`, a put-in that
   already holds 184 and 258), `nuclei.chart_shake` (the take-out table, and closure_drop: the drop at a closure, measured against the chart),
   `nuclei.slots` (carrier_closures, rule_closures, binding_closures: closures counted on E8's roots),
@@ -135,7 +135,7 @@ the event of two; the ground state's total spin from S(S + 1) = <S^2>. For the e
 touching pixels of a deuteron each):
 
     helium-4, helium-6, helium-8, beryllium-6, beryllium-8, carbon-8:   S = 0, degeneracy 1 each
-    (for contrast lithium-6, odd-odd: S = 1, degeneracy 3; CRY-NEW-186 has the deuterons' 1, 0, 1, 0)
+    (for contrast lithium-6, odd-odd: S = 1, degeneracy 3; ONE-186 has the deuterons' 1, 0, 1, 0)
 
 Prediction 4 held. In part only: J = S needs no orbital part, and the package has neither orbital angular momentum nor
 parity for a nucleus; nothing above A = 8 (the slots touch at most four pixels). Rule 4: the measured J^pi (IAEA's jp

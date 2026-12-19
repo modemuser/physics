@@ -1,8 +1,8 @@
 # run2366: the seesaws in the package; their SU(4) taken as exact, against the light nuclei
 
 ## Searched first
-CRY-NEW-147 (run 2363, the universal curves and what the table needs), CRY-NEW-148 (run 2364, the w layer: channels
-54/6, 42/18, 30/30; the deuteron's disjoint triplet too strong), CRY-NEW-149 (run 2365, the seesaws close into SU(4)).
+ONE-147 (run 2363, the universal curves and what the table needs), ONE-148 (run 2364, the w layer: channels
+54/6, 42/18, 30/30; the deuteron's disjoint triplet too strong), ONE-149 (run 2365, the seesaws close into SU(4)).
 
 ## What this run is (a run is a module)
 The readings of runs 2360 to 2365 go into the package: `matter/seesaws.py` (proton, neutron, electron, neutrino, w,
@@ -13,7 +13,7 @@ The run scripts of 2363 to 2365 stay as the record of those runs; their logic no
 
 ## The question
 Taken as given: the seesaws' SU(4) is exact, so every pair, the deuteron included, pulls the SU(4) mean, 30 w
-(the mean of the two channels for every slot relation, CRY-NEW-148). Then one strength x = 30 w / kappa for all.
+(the mean of the two channels for every slot relation, ONE-148). Then one strength x = 30 w / kappa for all.
 Put in: kappa (the walk's), x (one strength, scanned; the measured t/d chooses it, outside the package).
 
 ## Predictions (before the run)

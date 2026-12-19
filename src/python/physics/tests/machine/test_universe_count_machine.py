@@ -1,6 +1,6 @@
 """Where the universe's 1920 comes from (run 2762): the structural counts that are 1920, and the target that the
 universe's count N alpha_G^2 is one of them for a reason, not read from Planck's H0 (config universe_combinations,
-put in by run 2532, CRY-NEW-352).
+put in by run 2532, ONE-337).
 
 The machine's part of tests/math/test_universe_count.py (18 Dec: math reads nothing of physics, and a test that reads
 the machine stands under tests/machine); the math stays in tests/math/test_universe_count.py."""

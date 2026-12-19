@@ -1,8 +1,8 @@
 # run2393: pin and sweep, part 1: the binding curves tabulated once
 
 ## Searched first
-CRY-NEW-175, 176, 177 (the light nuclei hang on x = pull w/kappa; s and w set by d and t), CRY-NEW-179 (alpha_s window
-at the hinge), CRY-NEW-163 (alpha(0) route fixes E_h to about 1 per cent).
+ONE-175, 176, 177 (the light nuclei hang on x = pull w/kappa; s and w set by d and t), ONE-179 (alpha_s window
+at the hinge), ONE-163 (alpha(0) route fixes E_h to about 1 per cent).
 ## What is done
 Every light nucleus depends on the pull only through x. Tabulate once: few_body.gain(A, x, R2) and
 mean_inverse_distance(A, x, R2) for A = 2 (R2 400), 3 (R2 50), 4 (R2 16), x in [0.60, 1.10] by 0.02. A sweep then

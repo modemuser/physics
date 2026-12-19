@@ -12,9 +12,9 @@ The coordinator's search (brief, two sets of words, registry.py find and seen.py
   CRY-1207 (an arrow from a record that only gains), BOT-034; headlines HL-50, HL-84.
 - `CP violation plate fusion`: CRY-138 (Sakharov; CP), CRY-142 (the arrow of time, w_0 CP flavour T-violation; open),
   CRY-508 (parked: KM/Jarlskog readings), COS-011 (why bodies and not their mirror bodies), CRY-087.
-- Coordinator: run 2718 (CRY-NEW-512, tests/machine/test_cpt.py), read whole before writing.
+- Coordinator: run 2718 (ONE-446, tests/machine/test_cpt.py), read whole before writing.
 
-What is new relative to run 2718 (CRY-NEW-512): 2718 found CP exact for every meeting rule and the plate's reversal
+What is new relative to run 2718 (ONE-446): 2718 found CP exact for every meeting rule and the plate's reversal
 Theta = (M, c0, t -> -t) holding on the free hop, turning and light, failing on fusion (not an involution) and passing
 the bit (reads the bit just hopped); it stated "T as much as CP" as one expected failure over all plates. Here: the
 failure is split per rule with its amounts (on the plate and on the rule itself), and a variant of each rule forced by

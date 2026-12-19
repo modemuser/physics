@@ -122,7 +122,7 @@ def test_the_scale_without_the_deuterons_pin() -> None:
     from physics.observer.nuclei import spin_isospin
     kappa, n = F.walk_scale(M_N, per=24)
     assert abs(kappa - M_N / 24) < 1e-12 and n == 6
-    assert F.walk_scale(M_N) == (M_N / 30, float(np.sqrt(45)))   # the day (CRY-NEW-174)
+    assert F.walk_scale(M_N) == (M_N / 30, float(np.sqrt(45)))   # the day (ONE-174)
     x = {A: X_D_AT_THE_SCALE * spin_isospin.pull_per_pair(A, Z) / spin_isospin.pull_per_pair(2, 1) for A, Z in ((2, 1), (3, 1))}
     assert abs(F.gain(2, x[2], 400) * kappa - 2.196) < 0.002
     bt = F.gain(3, x[3], 50) * kappa

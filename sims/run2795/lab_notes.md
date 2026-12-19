@@ -1,11 +1,11 @@
 # Run 2795: Software Engineering Methods on the Physics Package
 
-Branch `gem/2795`, branched from `cloud` tip (`3075310d`, after `clean/math-pure` merged at `386bfe5c`). Aim: apply seven software engineering analysis methods as tools under `tools/` with tests in `src/python/physics/tests/`, collect their outputs in `sims/run2795/`, and judge what each method reveals beyond run 2785 (`CRY-NEW-576`), what it costs, and whether it sticks.
+Branch `gem/2795`, branched from `cloud` tip (`3075310d`, after `clean/math-pure` merged at `386bfe5c`). Aim: apply seven software engineering analysis methods as tools under `tools/` with tests in `src/python/physics/tests/`, collect their outputs in `sims/run2795/`, and judge what each method reveals beyond run 2785 (`ONE-508`), what it costs, and whether it sticks.
 
 ## Searched first
 
-- `scripts/registry.py find coupling mutation covering array`: 33 records hold at least half (`CRY-464` and `CRY-NEW-13` match `coupling` / `covering`; 0 records apply software-engineering mutation testing, DSM, or covering arrays to the package).
-- `scripts/registry.py find read graph fuzz ledger`: 144 records hold at least half, led by `CRY-NEW-576` (run 2785: informed fuzzing of the 79-then-87 fuzzable settings ledger in `tools/fuzz_ledger.py`, yielding 68 load-bearing, 19 labels of which 16 slack, 0 pure candidates, and 22/80 epistatic pairs).
+- `scripts/registry.py find coupling mutation covering array`: 33 records hold at least half (`CRY-464` and `ONE-013` match `coupling` / `covering`; 0 records apply software-engineering mutation testing, DSM, or covering arrays to the package).
+- `scripts/registry.py find read graph fuzz ledger`: 144 records hold at least half, led by `ONE-508` (run 2785: informed fuzzing of the 79-then-87 fuzzable settings ledger in `tools/fuzz_ledger.py`, yielding 68 load-bearing, 19 labels of which 16 slack, 0 pure candidates, and 22/80 epistatic pairs).
 - `scripts/seen.py coupling dsm mutation covering`: 2 lines hold at least most (`CRY-464`, `docs/MAP.md`), confirming no prior DSM, traced read graph, Martin coupling metrics, temporal coupling, or covering-array sweep exists in the repository.
 
 ## Tested

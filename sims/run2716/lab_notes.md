@@ -6,11 +6,11 @@
   seen.py neutron star crust (the static Hamiltonian, uniform bodies at the limit: none on the crust); registry.py
   find and seen.py electron capture drip: nothing. No record on beta equilibrium, neutron drip, the crust's sequence
   or deuteron crystals.
-- Nearest: CRY-NEW-506 (run 2712: the end of the table, Maxium), CRY-NEW-507 (run 2713, the star:
+- Nearest: ONE-440 (run 2712: the end of the table, Maxium), ONE-441 (run 2713, the star:
   `star.equilibrium(mu_e)`, least (M c^2 + Z mu_e)/A over the chart's 7430 held nuclides at fixed mu_e, the lattice
   left out: Ni-62, Ca-48, Ge-82, Ni-78; `star.drip_mu_e()` = 24.3 MeV; `star.end_capture()`).
 
-New relative to CRY-NEW-507: the Gibbs energy at fixed pressure with the bcc lattice in it (the transitions where
+New relative to ONE-441: the Gibbs energy at fixed pressure with the bcc lattice in it (the transitions where
 pressure and Gibbs energy are equal, as BPS), the sequence nuclide by nuclide against published tables, the machinery
 checked with measured masses, the drip's mu_e and density against BPS, the deuteron crystal as a guard on the owner's
 idea, and uniform n + p + e matter past the drip.

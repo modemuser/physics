@@ -12,9 +12,9 @@ Names checked free before writing (`ls`): sims/run2605, spacetime/jacobson.py, t
 
 ## Searched first
 
-- `registry.py find Jacobson`: CRY-NEW-414 only (run 2595: Jacobson's first law dM = T dS passes; Einstein's equations
+- `registry.py find Jacobson`: ONE-399 only (run 2595: Jacobson's first law dM = T dS passes; Einstein's equations
   from local horizons an expected failure). `find Einstein equation of state`, `find Raychaudhuri focusing`,
-  `find Raychaudhuri`, `find null energy`, `find local horizon` (CRY-NEW-414 again): nothing else.
+  `find Raychaudhuri`, `find null energy`, `find local horizon` (ONE-399 again): nothing else.
 - `find Ricci` (54): STA-056 (old Lean: the clock part R_00 = R_0i = 0 for any harmonic excess, any number of bodies),
   STA-057 (old Lean: R_ij = 0 for one body, nonzero (-M1 M2/2 at a point) for two: the ruler is no vacuum beyond one
   body), EIN-047, EIN-059 (linearised GR), EIN-093.
@@ -140,7 +140,7 @@ before.
 
 What is new relative to the records: H-051 (hollow) gets its three pieces on the package: (i) eta = 1/4 from the
 shell counts, but eta per flat patch depends on the normal (H-051's own fail criterion, met); (ii) Unruh (run 2595);
-(iii) Raychaudhuri on the package's clock and ruler. CRY-NEW-414's expected failure (Einstein from local horizons)
+(iii) Raychaudhuri on the package's clock and ruler. ONE-399's expected failure (Einstein from local horizons)
 now has its pieces and the coefficient 8 pi G = TURN/eta. STA-056, STA-057, CRY-069, CRY-188 (old Lean) hold on the
 current package's forms; STA-057 read through Jacobson: two bodies at rest violate the equation of state in vacuum.
 New: inside any uniform ball the package's tied clock (N psi^2 = 1 - u^2) forces an anisotropic stress at order

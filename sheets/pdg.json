@@ -293,7 +293,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
+    "observer/particles/test_kinematics.py::test_ONE_283_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q002M"
@@ -322,7 +322,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
+    "observer/particles/test_kinematics.py::test_ONE_283_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q001M"
@@ -351,7 +351,7 @@
    "off": true,
    "off_reason": "bare seesaw masses are of order one; the modem's spread is owed",
    "tests": [
-    "observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios"
+    "observer/particles/test_kinematics.py::test_ONE_283_bare_seesaw_mass_ratios"
    ],
    "covers": [
     "Q007TP"
@@ -438,7 +438,7 @@
    "tolerance": "a target: within the PDG's error or above its limit (an expected failure while not reached)",
    "within": false,
    "off": true,
-   "off_reason": "in the bare holon every root weighs alike (6 pi^5 is a count match, kept off the list: CRY-NEW-164, CRY-NEW-165)",
+   "off_reason": "in the bare holon every root weighs alike (6 pi^5 is a count match, kept off the list: ONE-164, ONE-165)",
    "tests": [
     "observer/particles/test_pdg_views.py::test_every_row_holds_its_tolerance_or_is_off_on_purpose"
    ],

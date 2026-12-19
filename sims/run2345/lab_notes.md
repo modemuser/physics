@@ -1,7 +1,7 @@
 # run2345: the nuclear force's carriers and their masses, from the roots and the tick
 
 ## Question
-CRY-NEW-112/113 gave every sign of the nuclear force from the nucleon roots, with one coupling along nucleon number:
+ONE-112/113 gave every sign of the nuclear force from the nucleon roots, with one coupling along nucleon number:
 V(r) = g^2 (e^{-m_v r} - (3/4) e^{-m_s r}) / r. Left open: which exchange carries each part, and its mass (m_v/m_s),
 and the overall scale. The atom's lesson: there the force was given and we only solved; here the force is the open
 question. This run asks the structure for the carriers' masses before any binding is computed.
@@ -43,14 +43,14 @@ No binding is computed. No fit. The overall scale (MeV) is not asked: the framew
 ## Results (out.txt; exact unless said)
 - P1 HIT, and with it the predicted failure. H = -b exactly (<H,H> = 30, W H = H). Nucleon number b(r) = <r,H>/3 =
   -f(r)/3 = 2Y on all 240 roots (212 with f != 0 at ratio -1/3, the 28 with f = 0 at 0). The "nucleon number" reading
-  of CRY-NEW-112 is the steady line, hypercharge's: in the phase-per-tick reading its rank-1 (vector) and rank-2
+  of ONE-112 is the steady line, hypercharge's: in the phase-per-tick reading its rank-1 (vector) and rank-2
   (scalar) exchanges are massless, long range. They cannot be the short-range omega and sigma. Their pair sums
   A(A - 1)/2 stand; their range does not.
 - P2 HIT. The changer c (and -c, the two kind-changing passing roots) has W c = -c: all brightness on the two-carrier
   (2 of 2), period 2, phase pi per tick.
 - P3 HIT. All 20 movers (the kind-keeping passing roots) lie on the five-carrier alone (2 of 2), period 5. Over the
   two planes (2 pi/5 and 4 pi/5 per tick) they split 1 - 1/sqrt5 : 1 + 1/sqrt5 (10 movers) or the reverse (10):
-  the same 1 +- 1/sqrt5 as the icosian images' squared radii (CRY-NEW-125). A place h_k splits 6/5 steady, 4/5 five.
+  the same 1 +- 1/sqrt5 as the icosian images' squared radii (ONE-125). A place h_k splits 6/5 steady, 4/5 five.
 - P4 HIT (follows from P1).
 - P5 no vector/scalar ratio: both are massless here. A count match, as a LEAD only: the phase of the changer over the
   movers' two phases is pi/(4 pi/5) = 5/4 and pi/(2 pi/5) = 5/2; 5/4 lies just under the walk's shell window

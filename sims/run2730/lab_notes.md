@@ -2,7 +2,7 @@
 
 Test-driven physics: the targets come first as tests (src/python/physics/tests/e8/test_bulk_boundary.py), seen red,
 then the physics goes into the package (a new module physics.e8.bulk). No scripts here; the tests are the run.
-Record CRY-NEW-526.
+Record ONE-459.
 
 Source (found by the owner): Boyle, Dickens and Flicker, "Conformal Quasicrystals and Holography", Phys. Rev. X 10,
 011009 (2020), doi 10.1103/PhysRevX.10.011009 (BDF). A regular {p, q} tessellation of the hyperbolic plane carries on
@@ -13,7 +13,7 @@ Pisot-Vijayaraghavan (PV) largest eigenvalue lambda_+ = gamma + (gamma^2 - 1)^(1
 ## Searched first
 
 The coordinator (brief): `registry.py find` and `seen.py` with `bulk boundary quasicrystal hyperbolic` and
-`Salem Pisot inflation`, this repository and the private tree: CRY-NEW-524 (run 2727: a crystal in eight dimensions,
+`Salem Pisot inflation`, this repository and the private tree: ONE-457 (run 2727: a crystal in eight dimensions,
 a quasicrystal on the screen, Elser-Sloane reached; Penrose's vertex set an expected failure), CRY-1810 (open: the
 modem at E9 the flat boundary between E8's sphere and the hyperbolic storeys, depth in a hyperbolic space), CRY-330
 (the exact word-growth ladder W(E10..E14); the Coxeter radii from Lehmer's number to the plastic number). Run 2729

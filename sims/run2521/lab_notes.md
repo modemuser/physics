@@ -5,7 +5,7 @@
   "number field sqrt5": nothing on the whole phrase; single words then: "Lehmer" (CRY-265, CRY-292: Lehmer's degree-10
   polynomial for E10 in Lean; CRY-330, CRY-1170: the turn's polynomial (x - 1) P_n = x^(n-2)(x^3 - x - 1) + x^3 + x^2 - 1
   for E8 to E24 and the rise of lambda_n to the plastic number, digits; H-151 the established result), "9 - n" (CRY-411,
-  CRY-1346, CRY-1437: det E_n = 9 - n, Lean; test_paper checks n = 6..14), "plastic number" (CRY-337, CRY-NEW-58: lambda_n
+  CRY-1346, CRY-1437: det E_n = 9 - n, Lean; test_paper checks n = 6..14), "plastic number" (CRY-337, ONE-058: lambda_n
   and gamma_n for E10..E16, digits), "cyclotomic" (CRY-284, CRY-291, CRY-299: the cyclotomic pockets above E9), "Coxeter
   element" (MAT-127: the clocks 2, 2, 6, 5, 8, 12, 18, 30 of the storeys). "sqrt5 golden" and "Weyl order storeys": nothing.
 - In the package: `e8.storey_roots`, `e8.weyl_order` (test_paper CRY-1471), `spacetime.det_En`, `spacetime.signature`

@@ -1,8 +1,8 @@
 # Run 2456: the four holons as places (cell: atom x holons, atom x screen)
 
-Searched first: CRY-NEW-225 (blocks held by E8's bond: places in one block move together when their summed roots add
+Searched first: ONE-225 (blocks held by E8's bond: places in one block move together when their summed roots add
 to a root or to zero; hydrogen as QQQ + e held on the six ring slots and on K0, the other 24 part at level 1),
-CRY-NEW-229 (lone roots move along time only, c_j = f a year), CRY-NEW-254 (the quartet p(k), e(l), n(l), nu(k) sums
+ONE-229 (lone roots move along time only, c_j = f a year), ONE-254 (the quartet p(k), e(l), n(l), nu(k) sums
 to zero), test_places.py (_hydrogen_held, test_a_proton_and_an_antiproton_are_bonded_and_frozen).
 
 The bond is pairwise: p(k) + nu(k) = p(k) - n(k) = -w and e(l) + n(l) = w are roots on every slot, and the two pairs

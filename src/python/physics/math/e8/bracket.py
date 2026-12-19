@@ -726,6 +726,90 @@ def ball_counts(n: int) -> tuple[int, int]:
     return len(p), int((norms[:, None] + 2 * xr + 2 > 2 * n).sum())
 
 
+@lru_cache(maxsize=None)
+def _ball_counts_by_shells(n_max: int) -> tuple[tuple[int, int], ...]:
+    """Exact (inside, crossing) for E8 balls |x|^2 <= 2n, n = 1..n_max, via E8 = D8 union (D8 + s) and one fixed root
+    r0 = (1, 1, 0..0) (all 240 roots lie in one W(E8) orbit, so each root sees the same <x, r> distribution on |x|^2 = 2k)."""
+    m2 = 2 * n_max
+    e, o = np.zeros(m2 + 1, dtype=np.int64), np.zeros(m2 + 1, dtype=np.int64)
+    for m in range(math.isqrt(m2) + 1):
+        (e if m % 2 == 0 else o)[m * m] += 1 if m == 0 else 2
+    e6, o6 = np.zeros(m2 + 1, dtype=np.int64), np.zeros(m2 + 1, dtype=np.int64)
+    e6[0] = 1
+    for _ in range(6):
+        e6, o6 = (np.convolve(e6, e)[:m2 + 1] + np.convolve(o6, o)[:m2 + 1],
+                  np.convolve(e6, o)[:m2 + 1] + np.convolve(o6, e)[:m2 + 1])
+
+    te, to = np.zeros(n_max + 1, dtype=np.int64), np.zeros(n_max + 1, dtype=np.int64)
+    m_bound = math.isqrt(2 * n_max) + 2
+    for m in range(-m_bound, m_bound + 1):
+        t = ((2 * m + 1) ** 2 - 1) // 8
+        if t <= n_max:
+            (te if m % 2 == 0 else to)[t] += 1
+    he6, ho6 = np.zeros(n_max + 1, dtype=np.int64), np.zeros(n_max + 1, dtype=np.int64)
+    he6[0] = 1
+    for _ in range(6):
+        he6, ho6 = (np.convolve(he6, te)[:n_max + 1] + np.convolve(ho6, to)[:n_max + 1],
+                    np.convolve(he6, to)[:n_max + 1] + np.convolve(ho6, te)[:n_max + 1])
+
+    umax = int(math.ceil(2 * math.sqrt(n_max))) + 2
+    dist = np.zeros((n_max + 1, 2 * umax + 1), dtype=object)
+    dist[:] = 0
+    lim = int(math.isqrt(m2)) + 1
+    for x1 in range(-lim, lim + 1):
+        for x2 in range(-lim, lim + 1):
+            n12 = x1 * x1 + x2 * x2
+            if n12 > m2:
+                continue
+            src6 = e6 if (x1 + x2) % 2 == 0 else o6
+            u = x1 + x2
+            for k in range(n_max + 1):
+                rem = 2 * k - n12
+                if 0 <= rem <= m2:
+                    dist[k, u + umax] += int(src6[rem])
+    for m1 in range(-lim - 1, lim + 1):
+        for m2_ in range(-lim - 1, lim + 1):
+            s = ((2 * m1 + 1) ** 2 + (2 * m2_ + 1) ** 2 - 2) // 8
+            if 1 + s > n_max:
+                continue
+            src6 = he6 if (m1 + m2_) % 2 == 0 else ho6
+            u = m1 + m2_ + 1
+            for k in range(1 + s, n_max + 1):
+                dist[k, u + umax] += int(src6[k - 1 - s])
+
+    out = []
+    for n in range(1, n_max + 1):
+        inside = int(dist[:n + 1, :].sum())
+        crossing = sum(ROOT_COUNT * int(dist[k, max(0, n - k + umax):].sum())
+                       for k in range(n + 1) if n - k <= umax)
+        out.append((inside, crossing))
+    return tuple(out)
+
+
+def ball_counts_by_shells(n_max: int) -> list[tuple[int, int]]:
+    """(holons inside, links crossing) for every ball |x|^2 <= 2n, n = 1..n_max, counted by shells; ball_counts(n)
+    walks the ball itself and agrees on the small balls."""
+    return list(_ball_counts_by_shells(n_max))
+
+
+AREA_BOUND_SEARCH = 256          # number: the largest ball searched for the crossover (numerics; S/(A/4) grows as n^(1/2))
+
+
+def area_bound_fails_from() -> int:
+    """The first ball n at which S = inside * ln(dimension) exceeds A/4 = crossing/4 (the volume law, inside ~ n^4,
+    overtakes the area, crossing ~ n^(7/2))."""
+    log_dim = math.log(dimension())
+    for n, (inside, crossing) in enumerate(_ball_counts_by_shells(AREA_BOUND_SEARCH), start=1):
+        if inside * log_dim > crossing / 4:
+            return n
+    raise ValueError(f"the area bound holds through n = {AREA_BOUND_SEARCH}")
+
+
+def area_bound_holds_to() -> int:
+    """The last ball at which the area bound S <= A/4 still holds."""
+    return area_bound_fails_from() - 1
+
+
 # ------------------------------------------------------------------------------ the bracket as a tensor (holography)
 @lru_cache(maxsize=None)
 def compact_structure_coo() -> tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.float64]]:

@@ -197,7 +197,7 @@ def test_light_runs_back_exactly() -> None:
     assert all(p.energy == [0] * 4 for p in m.places)
 
 
-def test_CRY_NEW_334_light_on_the_waves() -> None:
+def test_ONE_324_light_on_the_waves() -> None:
     """Holds (run 2510). On the clocks a chronon's velocity is u = f s2/(15 E) with E = b1 + 15 b2 + 10 b3 + 6 b5, where
     b1 = f^2/30 and 15 b2 = s2^2/30, so u = 2 f s2/(f^2 + s2^2 + 30(10 b3 + 6 b5)) (momentum.wave_velocity, all 240
     roots). |u| = 1 would need f = +-s2 and the clocks of 3 and 5 dark, so that all the bits fall on one parity: no

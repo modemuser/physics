@@ -1,7 +1,7 @@
 # run2371: take the deuteron's pin out: the scale from u = 6 hbar/(m c), kappa = m c^2 / 24
 
 ## Searched first
-CRY-NEW-152 (kappa = 38.73 MeV, u = 1.267 fm from the deuteron's binding), run 2370 (a_t = 5.45 fm at x_d = 0.88; the
+ONE-152 (kappa = 38.73 MeV, u = 1.267 fm from the deuteron's binding), run 2370 (a_t = 5.45 fm at x_d = 0.88; the
 open threshold 0.650; s = 0.310 from a_s).
 
 ## Why

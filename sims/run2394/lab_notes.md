@@ -1,8 +1,8 @@
 # run2394: the hour (a third of a day, written ℸ/3, no symbol) as the strong coupling's machine value
 
 ## Searched first
-CRY-NEW-180 (1/alpha_s = 10 at 337 GeV, the weak's 30 at 208 GeV), CRY-NEW-179, CRY-NEW-100 (the drift is hypercharge,
-f = -6Y; old labels b_rest with |b_rest|^2 = 10 of 30), CRY-NEW-158 (alpha_W = 1/ℸ).
+ONE-180 (1/alpha_s = 10 at 337 GeV, the weak's 30 at 208 GeV), ONE-179, ONE-100 (the drift is hypercharge,
+f = -6Y; old labels b_rest with |b_rest|^2 = 10 of 30), ONE-158 (alpha_W = 1/ℸ).
 ## Built (a working assumption, 13 Dec)
 machine.tick.THIRD = DAY // 3 = 10 (the hour); modem.projection.strong_coupling() = 3/ℸ = 3 alpha_W; test in test_modem.
 ## A look: does the day's drift give the strong a third? (no prediction written)

@@ -74,7 +74,7 @@ def test_in_the_year_mass_is_the_steady_clock_and_the_clocks_are_momentum() -> N
 
 @expected_failure("under period-8 parity-balanced link orders with shares N = (2,2,2,2), (4,2,2,0), (4,4,0,0), "
                   "(8,0,0,0), a root moves c = (f/2) N over a year so m2 = (f^2/4)(64 - sum N_j^2) = 108, 90, 72, 0 "
-                  "at f = 3 instead of keeping 12 f^2 (CRY-NEW-244, run 2447)")
+                  "at f = 3 instead of keeping 12 f^2 (ONE-244, run 2447)")
 def test_a_change_of_link_order_keeps_the_rest_mass_squared() -> None:
     """Target (Einstein 1905; Lorentz invariance of rest mass): changing the period-8 parity-balanced link order is a
     boost and leaves m2 = -c^T eta c invariant at 12 f^2 for every root and order."""
@@ -114,7 +114,7 @@ def test_the_quadratic_candidate_is_kept_by_reflection_only() -> None:
     assert all(sum(Mo.brightness_of(a, d) for d in Mo.CARRIERS) == 2 for a in ROOTS)
 
 
-def test_CRY_NEW_332_distance_on_the_waves() -> None:
+def test_ONE_322_distance_on_the_waves() -> None:
     """Holds (run 2510). A body's move over a window splits by the tick's clocks, c = sum over d in (1, 2, 3, 5) of the
     move of the clock's own piece, c_d = M_w P_d a (modem.demodulation.durations.clock_moves), exactly. The steady clock (d = 1)
     moves every link alike when the window is a whole number of link orders (8 ticks; windows 8, 16, 40, 120 here): all

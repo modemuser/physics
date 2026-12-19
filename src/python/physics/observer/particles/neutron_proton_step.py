@@ -4,7 +4,7 @@
 
 The quark piece is read on the ring of five (observer.particles.masses): under the standing doublets the day's mass
 tables e|L, d|Qd (H_d) and u|Qu (H_u) have one mass per ring mode k = 0, +-1, +-2, the same for e, d and u except
-that u has none at k = 0. The light piece is the like quark pairs one raster step apart (CRY-NEW-167).
+that u has none at k = 0. The light piece is the like quark pairs one raster step apart (ONE-167).
 
     mode_masses()                    {'e', 'd', 'u'}: {k: mass in day units}, the largest singular value at each mode
     down_up_step_in_electrons(...)   (m_d(k_d) - m_u(k_u))/m_e(k_e); the package's reading is k = 0 for all three

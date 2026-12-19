@@ -1,4 +1,4 @@
-"""Demodulation's weights and the third light (run 2782, CRY-NEW-566).
+"""Demodulation's weights and the third light (run 2782, ONE-499).
 
 **TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**
@@ -15,7 +15,7 @@ wave (modem.demodulation.meeting, config meeting_weights):
     'carrier kept'  weight one when every carrier's brightness |P_d .|^2 (d = 1, 2, 3, 5) summed over the outcome is the
                     pair's, else nought (energy kept carrier by carrier, the modem's reading of energy)
     'wave'          the zero day's outcomes are the root part of E8's weight-nought block of g (x) g; the bracket's
-                    two-body meeting U(theta) = exp(i theta Omega) (math.e8.bracket, CRY-NEW-524) moves the pair on it;
+                    two-body meeting U(theta) = exp(i theta Omega) (math.e8.bracket, ONE-457) moves the pair on it;
                     weight = the share averaged over U's period (one day), sum_lambda |P_lambda psi|^2 on each outcome
 
 The targets:
@@ -30,7 +30,7 @@ The targets:
   W5  (a lead, not a target) the information a meeting loses: log2 of the outcomes sharing one joined day.
 
 Lights are read two ways, both stated where used: the package's null movers +-u2 (modem.screen.photon.null_movers), and
-the meeting's light along the photon's Cartan direction A (CRY-NEW-548; the dictionary names A, the modem reads none).
+the meeting's light along the photon's Cartan direction A (ONE-481; the dictionary names A, the modem reads none).
 
 Run: python -m physics.tests.modem.demodulation.test_meeting_weights
 """

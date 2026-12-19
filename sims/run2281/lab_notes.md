@@ -5,7 +5,7 @@
 / "own time" / "proper time charge" / "null left" / checkerboard / "zigzag mass"`.
 - Run 2272 (physics.holonnet): a holon is a lattice point, its 240 chronons the edges to x + r; the electron's mass loops
   on the screen have order-one shares; what is left is time.
-- CRY-1836, CRY-NEW-5: Pi_5 sends E8 to E12's null links (screen.pi5, own_time, causal_kind).
+- CRY-1836, ONE-005: Pi_5 sends E8 to E12's null links (screen.pi5, own_time, causal_kind).
 - MAT-091 (old map, open): mass as how often a zigzag flips.
 New here: each kind's edge in space-time (causal kind, own time) and the corner of three as a triangle of holons.
 

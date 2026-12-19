@@ -6,8 +6,8 @@ Branch `gem/2796`, branched from `cloud` tip (`d756d71b`, after `gem/2795` lande
 
 ## Searched first
 
-- `scripts/registry.py find covering array rescue interaction`: 2 records hold at least half (`CRY-NEW-578` for run 2795's audit and `CRY-NEW-576` for run 2785's fuzzing; 0 records yet analyze what the covering array's rescuing pairs hide as equations/relations between settings).
-- `scripts/seen.py covering_array rescued`: 1 line holds at least most (`CRY-NEW-578` in `registry/results/crystal.jsonl`).
+- `scripts/registry.py find covering array rescue interaction`: 2 records hold at least half (`ONE-510` for run 2795's audit and `ONE-508` for run 2785's fuzzing; 0 records yet analyze what the covering array's rescuing pairs hide as equations/relations between settings).
+- `scripts/seen.py covering_array rescued`: 1 line holds at least most (`ONE-510` in `registry/results/crystal.jsonl`).
 
 ## Tested
 
@@ -31,11 +31,11 @@ Branch `gem/2796`, branched from `cloud` tip (`d756d71b`, after `gem/2795` lande
 2. **Step A.2 — Full 130-row covering array (`sims/run2796/covering_array.json`, `covering_array.md`, `34,200.2s` wall / `207,068.8s` CPU at 8 workers)**:
    - **Prediction verdicts**: (1) Stage 1 finished all `130/130` rows (`6,979` new jobs) in `10,015.0s` (`2.78h`, slightly faster than the `3.0–3.5h` prediction), leaving `24,185s` (`6.72h`) for Stage 2. (2) Confirmed **3,344** epistatic `(pair, alt, module)` interactions (`3,218` missed by run 2785's top-80 budget, far exceeding `150+`) and **257** rescued tests across **163** `(pair, alt, module)` cells and **60** distinct setting pairs (`29` `across_sides`, `45` `one_family`, `31` `same_side`, `4` `both_numerics`).
    - **Stage-2 coverage**: `6,576 / 17,944` queued candidates localized (`6,208` new jobs this run): `991 / 999` in bucket `(a_rescued)` (99.2%), `5,545 / 10,640` in `(b_cross_side)` (52.1%), and `40 / 6,305` in `(c_rest)`.
-3. **Step B — What the rescues hide (`tools/rescue_relations.py`, `test_se_rescue_relations.py`, `CRY-NEW-579`..`581`)**:
+3. **Step B — What the rescues hide (`tools/rescue_relations.py`, `test_se_rescue_relations.py`, `ONE-511`..`581`)**:
    - **Test first**: `test_se_rescue_relations.py` failed `4/4 RED` on missing `tools/rescue_relations.py`, then passed `4/4 ok`.
    - **Confirmed exact relations**:
-     - `gravity_halvings + weak_per_day` (`CRY-NEW-579`): `weak_per_day * 2**(-gravity_halvings) == 2**(-120)` (`alpha_G_bare(-1/4) == 2**(-127)`) holds identically at `(120, 1)`, `(121, 2)`, `(122, 4)` across all 9 rescued tests in 6 modules (`laws.test_views_of_the_basics`, `observer.test_cosmos`, `observer.spacetime.test_freeze_out`, `observer.matter.thermo.test_modem_information`, `observer.spacetime.test_horizons`, `modem.test_twos`). Broken to `(120, 1)` by proton screening (`128/weak_per_day`), `alpha_W = weak_per_day/30`, and freeze-out time `t_f`.
-     - `mass_angle + net_potential` (`CRY-NEW-580`): `net_atom(potential='electric', m) == net_atom(potential='kernel', a_B = pi/(tan(m) * electric_coupling), m)` identically (`max |diff| = 0.0` across `OfTurn(1/12)`, `OfTurn(1/8)`, `OfTurn(1/6)`).
+     - `gravity_halvings + weak_per_day` (`ONE-511`): `weak_per_day * 2**(-gravity_halvings) == 2**(-120)` (`alpha_G_bare(-1/4) == 2**(-127)`) holds identically at `(120, 1)`, `(121, 2)`, `(122, 4)` across all 9 rescued tests in 6 modules (`laws.test_views_of_the_basics`, `observer.test_cosmos`, `observer.spacetime.test_freeze_out`, `observer.matter.thermo.test_modem_information`, `observer.spacetime.test_horizons`, `modem.test_twos`). Broken to `(120, 1)` by proton screening (`128/weak_per_day`), `alpha_W = weak_per_day/30`, and freeze-out time `t_f`.
+     - `mass_angle + net_potential` (`ONE-512`): `net_atom(potential='electric', m) == net_atom(potential='kernel', a_B = pi/(tan(m) * electric_coupling), m)` identically (`max |diff| = 0.0` across `OfTurn(1/12)`, `OfTurn(1/8)`, `OfTurn(1/6)`).
    - **Partial / threshold relations (no put-in dropped)**:
      - `reading_share + weak_per_day`: `weak_per_day * omega * (1 - omega) = 15/64` preserves `alpha_em = 1/128`, broken by `sin^2 theta_W = omega * (1 - omega)` (cancels `w`) and proton screening; run 2795's `w=0` rescues were `<module>`-crash masking artifacts.
      - `strong_per_day + weak_per_day`: exact reciprocal `t_23 = (180/23) * (1/w - 1/s)` over `{1..5} x {1..4}`, rescuing `test_ring_scale` whenever `1/w - 1/s > 23*ln(44.75)/(360*pi) = 0.0773`.
@@ -49,7 +49,7 @@ Branch `gem/2796`, branched from `cloud` tip (`d756d71b`, after `gem/2795` lande
 ## Slips
 
 - **Pre-patch `<module>`-abort masking carried from run 2795**: Run 2795's `covering_array.json` emitted `rescued:` when a partner aborted at `<module>`; fixed in `tools/covering_array.py` and cleaned via targeted re-verification (`0/20` confirmed, `20/20` reclassified).
-- **`test_se_rescue_relations` exclusion & `CRY-NEW-579` substring guard**: `test_se_read_graph` and `test_procedure` required registering `test_se_rescue_relations` in `EXCLUDED_SELF_TESTS` (`tools/read_graph.py`, `tools/fuzz_ledger.py`) and `src/python/physics/tests/run_all.py`, and avoiding the substring `"end"` in `CRY-NEW-579` so `registry.py find end nucleus crystal` keeps `CRY-NEW-506` in the top 8 hits.
+- **`test_se_rescue_relations` exclusion & `ONE-511` substring guard**: `test_se_read_graph` and `test_procedure` required registering `test_se_rescue_relations` in `EXCLUDED_SELF_TESTS` (`tools/read_graph.py`, `tools/fuzz_ledger.py`) and `src/python/physics/tests/run_all.py`, and avoiding the substring `"end"` in `ONE-511` so `registry.py find end nucleus crystal` keeps `ONE-440` in the top 8 hits.
 - **Sequential-runner modules**: `observer.molecules.test_water` (`g=1/12 + mass_angle=1/12` failing `test_water_is_bent_at_bond_length`) and `modem.screen.test_reflect` / `observer.quantum.test_thread` run sequentially without `run_module`, so earlier test failures abort later tests (`ok -> None`). Direct per-test subprocess verification separated genuine rescues from sequential aborts.
 
 ## Limits

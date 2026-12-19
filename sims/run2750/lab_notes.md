@@ -10,20 +10,20 @@ The coordinator's search (brief: `CPT radiation headings`, `merge places reversi
 (`registry.py find split merge time reversal`, `find reversible fusion annihilation`, `seen.py order of adding
 headings`):
 
-- CRY-NEW-514 (run 2720, the sweep): five CPT breaks; (4) radiation's headings read the order of adding
+- ONE-448 (run 2720, the sweep): five CPT breaks; (4) radiation's headings read the order of adding
   (Places._headings_after: e_j to the place added first, P e_j to the other), the one CP break of the sweep; (3) the
   modem's merge never splits; (1, 2) annihilation and fusion one-way; (5) passing in theta on the holon net.
-- CRY-NEW-513 (run 2719): on the plate the reversal forces fusion that also splits ('fuse_both': a fused chronon alone
+- ONE-447 (run 2719): on the plate the reversal forces fusion that also splits ('fuse_both': a fused chronon alone
   on the pixel of the partner it last fused with splits back) and passing in the boundary root v0 = theta + w^-1 theta;
   no meeting built from W(E8) breaks CP.
-- CRY-NEW-518 (run 2724, machine.meetings): the modem's merge is fusion's map Pi(a, b) = (a + b, nothing): one
+- ONE-452 (run 2724, machine.meetings): the modem's merge is fusion's map Pi(a, b) = (a + b, nothing): one
   mechanism (bits are linear), not injective, no reversal.
-- CRY-NEW-527 (run 2731): the found meeting behind config.meeting_rules ('found': nothing ends, no places merge,
+- ONE-460 (run 2731): the found meeting behind config.meeting_rules ('found': nothing ends, no places merge,
   lights meeting give the pair back).
 - Runs 2446, 2448 (radiation: e_j and P e_j, back to back; test_light's E = m c^2 radiates 126 pairs added at one
   point, every one with bit 0 at the first tick).
 
-New here relative to CRY-NEW-514 and CRY-NEW-513: the fixes on E12's tick with the modem's places (2719 did the plate
+New here relative to ONE-448 and ONE-447: the fixes on E12's tick with the modem's places (2719 did the plate
 only): radiation's headings from the roots, a merge that splits, and the price of what stays one-way.
 
 ## Tested, and predicted (written before any code)
@@ -50,7 +50,7 @@ only): radiation's headings from the roots, a merge that splits, and the price o
    non-opposite pairs that meet ('places: merge splits' row pattern --+++++ as free places), unstep exact; under the
    default 'for ever' CPT broken (expected failure, the price).
    Predicted share of merged pairs that split within a year (120 ticks): about 0.3 (a guess).
-5. Fusion: with places the world's fusion and the modem's merge are one map (CRY-NEW-518); the merge that splits is
+5. Fusion: with places the world's fusion and the modem's merge are one map (ONE-452); the merge that splits is
    the reversible fusion on E12's tick: a merged fusable pair (<a, b> = -1, a + b of one wave) moves step for step as
    the world's fused chronon a + b until it splits. Predicted HELD (bits linear).
 6. Annihilation: its reversible version is the found meeting (run 2731). CPT of world + places under

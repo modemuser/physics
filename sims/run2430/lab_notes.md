@@ -3,7 +3,7 @@
 **Searched first.** registry.py find (exchange neighbour; reflect edge holon; swap a-b; holon net meeting reflect;
 proton held electron left): nothing on exchange between places. Relatives: the holon net's `reflect` meeting (run
 2409, machine.holons.HolonNet, where='edge': chronons one root apart; (a, b) -> (-b, -a) at <a, b> = -1, (b, a) at
-+1); CRY-NEW-222 (run 2429: nothing leaves a place; p pbar never meet; an electron beside a proton leaves).
++1); ONE-222 (run 2429: nothing leaves a place; p pbar never meet; an electron beside a proton leaves).
 
 **Checked first (exact, all 26880 pairs).** The holon net's exchanges are Weyl reflections: s_(a+b) (a, b) = (-b, -a)
 at <a, b> = -1, s_(a-b) (a, b) = (b, a) at +1. A reflection in v keeps the pair's total only if <a + b, v> = 0
@@ -36,7 +36,7 @@ Put in: what a neighbour is (one link step). Forced given that: the swap (the on
 4. p and pbar one step apart (18 x 18 x 8 = 2592): 104 swaps, no annihilation, all six chronons left in every case.
 
 **Verdict.** Thrown out: an exchange of range one link acts for a tick or two, then the bodies have parted. In the
-places a bound thing is one place (hydrogen as one body sits at rest, CRY-NEW-221): binding is sharing a place, not a
+places a bound thing is one place (hydrogen as one body sits at rest, ONE-221): binding is sharing a place, not a
 force between neighbours. So what is missing is a way into one place other than landing on it exactly (12 of 60 at
 tick 1) and a way out; a capture of two places at different points moves the places' sum, and something must carry
 that difference away: the shape of p + e -> H + light. Binding and emission are one missing rule.

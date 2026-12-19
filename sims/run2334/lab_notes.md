@@ -2,7 +2,7 @@
 ## Searched
 registry 'H2 molecule', 'hydrogen molecule bond', 'two protons two electrons', 'Heitler London', 'covalent bond': none.
 So nothing on molecules before. Used: matter.atom (the net's one-electron H: the walk's dispersion
-arccos(cos m prod cos q) - m, and the kernel potential K, CRY-NEW-22), matter.manybody (the charges from the roots and
+arccos(cos m prod cos q) - m, and the kernel potential K, ONE-022), matter.manybody (the charges from the roots and
 the sign of each pair from light.exchange: e-p attract, e-e and p-p repel, with the same alpha K), matter.valence
 (run 2333: hydrogen's place open, closed only as the even singlet).
 ## Method

@@ -1,4 +1,4 @@
-"""The reading point: where on the projection the modem reads the couplings (run 2753, CRY-NEW-549).
+"""The reading point: where on the projection the modem reads the couplings (run 2753, ONE-482).
 
 The couplings the package reads (modem.modulation.tick_laws) are read at one point of the projection, u = omega - alpha. There
 

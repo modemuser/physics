@@ -1,7 +1,7 @@
 # run2369: is the quarter the frame's four renderings?
 
 ## Searched first
-CRY-NEW-151 (the share 1/4), stack.frame (a body as four day sums on four links, CRY-1512), machine.tick.generations.
+ONE-151 (the share 1/4), stack.frame (a body as four day sums on four links, CRY-1512), machine.tick.generations.
 
 ## Idea and prediction (written before the computation)
 A frame is four renderings C4^i a (i = 0..3), one per link. If the SU(4) part of the day product is the same in all four

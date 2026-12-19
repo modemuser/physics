@@ -1,6 +1,6 @@
 # Run 2449: momentum, test first, then through the modem
 
-Searched first: CRY-NEW-244 (the shape as tests: the linear move is a charge; owed boost, box, carrier), CRY-NEW-245
+Searched first: ONE-244 (the shape as tests: the linear move is a charge; owed boost, box, carrier), ONE-245
 (light, energy = squared bits, E = m c^2 exact for radiation, box owed: no recoil). The order of work (asked): write
 physics' momentum shape as tests, then look through the modem where momentum lands.
 

@@ -19,7 +19,7 @@ What earlier records tried, and what failed:
   the generations are degenerate); with all ten amounts two stay massless; nothing makes the others heavy.
 - many days (CRY-1674): only exp(a C) spreads the neutrinos by 10^11, and then two heavy and two light, not one and
   three.
-- the package's seesaw (CRY-NEW-47, CRY-NEW-52): ring orbit at weight G (put in): light states fall as 1/G; book: one
+- the package's seesaw (ONE-047, ONE-052): ring orbit at weight G (put in): light states fall as 1/G; book: one
   orbit 2 massless + 4 light, all four orbits 2 massless + 8 light, a pair at 15(2 - sqrt2) kept.
 - no record computes a Z width from masses; none counts the light states weighted by their Z coupling.
 

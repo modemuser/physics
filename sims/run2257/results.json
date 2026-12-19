@@ -376,7 +376,7 @@
       "note": "Counting half proven (BOT-269); heat scale k_B T ln 2 = eps is taken as given here."
     },
     {
-      "id": "CRY-NEW-16",
+      "id": "ONE-016",
       "name": "Screen Jaynes phase bath (info.py)",
       "eps_formula": "eps (given in config)",
       "eps_value": 1.0,

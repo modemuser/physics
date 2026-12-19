@@ -1,6 +1,6 @@
 [
   {
-    "id": "CRY-NEW-a",
+    "id": "ONE-NEW-a",
     "rope": "crystal",
     "date": "2026-12-09",
     "origin": "ours",
@@ -17,7 +17,7 @@
     "open": "Most touching pairs does not select a nuclear shape. Something else would have to fix which pile is the nucleus; CRY-1874 found the same for the 15-pile. Exactness above u = 18 and the full set of ties there are not established. The chart's P(10) slip is in src/python/physics/nucleus.py and was not changed by this run."
   },
   {
-    "id": "CRY-NEW-b",
+    "id": "ONE-NEW-b",
     "rope": "crystal",
     "date": "2026-12-09",
     "origin": "ours",

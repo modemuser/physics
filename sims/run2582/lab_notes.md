@@ -1,7 +1,7 @@
 # Run 2582: guesses for the quarks' Koide angle and amplitude from the structure's own numbers, counted
 
 Guessing mode: exploring is free; a guess is a guide and is said to be one. Every family of guesses is counted and the
-chance of a hit at its window computed, so a hit reads as what it is (as CRY-NEW-164 did for 6 pi^5). Code:
+chance of a hit at its window computed, so a hit reads as what it is (as ONE-164 did for 6 pi^5). Code:
 `physics.particles.angle_guesses`, test `physics/tests/particles/test_angle_guesses.py`.
 
 ## Searched first
@@ -9,16 +9,16 @@ chance of a hit at its window computed, so a hit reads as what it is (as CRY-NEW
 `registry.py find quark Koide angle` (136 records at half or more), `find Koide 2/19` (102), `find Koide delta doublet
 energy` (157); `seen.py Koide quark angle`, `seen.py two over nineteen doublet`. What stands and is not repeated:
 
-- CRY-NEW-384 (run 2570): (r, delta) of every triple from the PDG table, quoted and at one scale; u by kind (Q 1/19,
+- ONE-369 (run 2570): (r, delta) of every triple from the PDG table, quoted and at one scale; u by kind (Q 1/19,
   L 1/5, X 1/3, singlets 0); 12 delta candidates (alpha omega(u) times 1/3, 1, 3) and 7 r candidates (r^2 = 1 +- u):
   no quark hit at one scale; chance summed 0.51, one r hit.
-- CRY-NEW-390 (run 2576): the Dirac table's joined pairs fused, sides (9, 18) leptons, (21, 26) up, (25, 26) down;
+- ONE-375 (run 2576): the Dirac table's joined pairs fused, sides (9, 18) leptons, (21, 26) up, (25, 26) down;
   delta = alpha omega(|D|/E) gives 2/9 for the leptons and misses both quark sectors by factors 2.4 and 4.1; no fused
   pair of two roots gives delta below 4/25 under delta = alpha omega.
 - Run 2579 (quark_colour): the running leaves the one-scale angle exactly (flavour-blind); SU(3)'s colour ratios on the
   Dirac table's angle give one narrow hit (up, pole scheme, chance about 0.2) and nothing shared by up and down.
 - CRY-837, CRY-1112: named readings (hop shares 3/5, 1/2; phases 2/9, 1/9, 2/27) excluded at three scales.
-- CRY-NEW-164: the counting of chance for a hit in a declared alphabet.
+- ONE-164: the counting of chance for a hit in a declared alphabet.
 
 New here: (1) a vocabulary of integers taken from the structure only (the sides of the kinds of each Dirac mass, the
 fused pair, the colour-summed pair, the mediant on summed sides; E = E_e + E_o, D = E_e - E_o; the counts 3, 5, 8, 12,

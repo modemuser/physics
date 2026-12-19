@@ -4,17 +4,17 @@ The owner, 16 Dec: "There's only one screen ... Do you mean which depth? ... it 
 
 Test-driven physics: the targets first as tests (src/python/physics/tests/modem/test_screen_depth.py), seen red, then
 the physics in the package (physics.modem.screen_depth, new; it reads modem.layers, modem.screen and the dictionary
-and names nothing). Record CRY-NEW-542.
+and names nothing). Record ONE-475.
 
 ## Searched first
 
 The coordinator's search (brief): `registry.py find` and `seen.py` with `screen depth window` and `Galois quasicrystal
-diffraction`, this repository and the private tree. Found: CRY-NEW-525 (run 2729, modem.layers: depth = the class in
+diffraction`, this repository and the private tree. Found: ONE-458 (run 2729, modem.layers: depth = the class in
 A4*/A4, windows P, -phi P, phi P, -P and a point, Penrose's vertex set, Mazac's frequencies, depth = 6Y mod 5),
-CRY-NEW-533 (run 2737, the tick screen of c', a 30-fold model set, not the tick's screen), CRY-NEW-536 (run 2740, w and
-c' two readings of the clocks 2, 3, 5; the layered screen is bin 6 of the w word), CRY-NEW-5 (lead: E8 cut and
-project on the five-fold plane), CRY-NEW-524 (run 2727, the decagon screen), CRY-NEW-526 and CRY-NEW-530 (Boyle,
-Dickens and Flicker; {3,5,3}), CRY-NEW-208 (the universe seen only through its screen), CRY-NEW-331 (the ruler at the
+ONE-466 (run 2737, the tick screen of c', a 30-fold model set, not the tick's screen), ONE-469 (run 2740, w and
+c' two readings of the clocks 2, 3, 5; the layered screen is bin 6 of the w word), ONE-005 (lead: E8 cut and
+project on the five-fold plane), ONE-457 (run 2727, the decagon screen), ONE-459 and ONE-463 (Boyle,
+Dickens and Flicker; {3,5,3}), ONE-208 (the universe seen only through its screen), ONE-321 (the ruler at the
 lens), and the old private records CRY-660, CRY-365, BOT-146 (not on the subject). Seen line 154 of the private notes:
 the Elser-Sloane quasicrystal shadow on each Galois half of the icosians. Read whole: runs 2729, 2737, 2740, 2742
 lab notes, modem/layers.py, tests/machine/test_screen_layers.py; run 2744's notes (the ring as the four links).

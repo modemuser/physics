@@ -11,8 +11,8 @@ Explore mode, one round. Question: exchange two identical walkers by a sequence 
 On file:
 - `CRY-785` (`Physics/SpaceTime/PauliWithOneHand.lean`, run 1764): in Lean, `SWAP = kS * kF` (`exchange_sign_is_minus_second_factor`), where every hop `F_a` commutes with the second factor `R_b`, while `S8` does not; Pauli sign `-1` requires projecting/agreeing on the second factor (`(R_z tensor R_z) psi = -psi`, put in).
 - `CRY-953` (run 1808): `V_L` has symmetry `D_4h` about the middle move axis `y`.
-- `CRY-NEW-31` (run 2264): single-particle `{a, -a}` inversion does not commute with two-electron repulsion `G_12`.
-- `CRY-NEW-33` (run 2265, `physics.spin.quarter_turn_audit`): `C4y` is the unique commuting cubic axis (`< 1e-15`); on `hop8` alone (`R_hop = Rev diag(u_L, u_L)`, `u_L = (I_4 + L_y)/sqrt(2)`), `R_hop^4 = -I_8` with spinor eigenphases `{+-pi/4, +-3pi/4}`; with `S8` (`V_L` and `W16`), `D_8^4 = +I_8` and `D_16^4 = +I_16` (left x right spin-1/2, eigenphases `{0, +-pi/2, pi}`); spin-statistics remains `borrowed` in `law_pauli_antisymmetry`.
+- `ONE-031` (run 2264): single-particle `{a, -a}` inversion does not commute with two-electron repulsion `G_12`.
+- `ONE-033` (run 2265, `physics.spin.quarter_turn_audit`): `C4y` is the unique commuting cubic axis (`< 1e-15`); on `hop8` alone (`R_hop = Rev diag(u_L, u_L)`, `u_L = (I_4 + L_y)/sqrt(2)`), `R_hop^4 = -I_8` with spinor eigenphases `{+-pi/4, +-3pi/4}`; with `S8` (`V_L` and `W16`), `D_8^4 = +I_8` and `D_16^4 = +I_16` (left x right spin-1/2, eigenphases `{0, +-pi/2, pi}`); spin-statistics remains `borrowed` in `law_pauli_antisymmetry`.
 
 New here: direct two-walker exchange phase computation under half-turn transport `U_half = R^2 tensor R^2` and full internal exchange `E_y = SWAP_int (R^2 tensor R^2)` across all eigenstates of `hop8`, `V_L`, and `W16`; real-space BCC link-projector closed loops (`H_link` vs `V_link`); momentum-space Berry/Wilczek-Zee holonomy on `hop8` vs `V_L`; and a concrete proposal (not applied) for `law_pauli_antisymmetry` in `physics.config`.
 

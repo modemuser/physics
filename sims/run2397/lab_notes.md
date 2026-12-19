@@ -4,7 +4,7 @@
 registry: no alpha-alpha or folding record on the new map (CRY-158, old map, an FCC bond saturation, not this).
 matter.nucleus: the chart counts helium-4 units with chart_pair = 5.28 MeV a touching pair of units (fitted, priced
 measured in config since shake 2). seesaws.pair_energy: 2 (day product) x (spin exchange) as a spin-isospin operator.
-CRY-NEW-181: best point s = 0.2398, kappa/w = 39.39 at kappa = m c^2/ℸ.
+ONE-181: best point s = 0.2398, kappa/w = 39.39 at kappa = m c^2/ℸ.
 ## The idea (13 Dec: each level hands up a few numbers; no sweeps over the level below)
 Two helium-4 units, each frozen in its own ground state (few_body, A = 4, R2 = 16), placed on the raster. A nucleon of
 one unit and a nucleon of the other are distinguishable and each unit is spin-isospin saturated (one nucleon of each

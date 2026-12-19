@@ -1,8 +1,8 @@
 # Run 2438: the crossing root as a chronon in flight
 
-**Searched first.** CRY-NEW-230 (run 2437: under the balanced order motion in space comes back only from hand-overs,
+**Searched first.** ONE-230 (run 2437: under the balanced order motion in space comes back only from hand-overs,
 as kicks -+x_r[t, Y); the instant seesaw binds the deuteron as a breathing pair but merges positrons; range one
-block); CRY-NEW-226 (lead: the crossing root must travel as a chronon of its own); CRY-NEW-229 (the balanced order).
+block); ONE-226 (lead: the crossing root must travel as a chronon of its own); ONE-229 (the balanced order).
 
 **The rule (Places(carriers=True); World.emit, World._absorb; bus NearFrame).** After a tick's moves and meetings,
 for two live places P, Q within one level-K block: if r = S_P - S_Q is a root, a chronon a of P has <a, r> = 1 and

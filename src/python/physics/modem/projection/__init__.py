@@ -111,8 +111,8 @@ def weak_coupling(day: int | None = None) -> Fraction:
 
 def strong_coupling(day: int | None = None) -> Fraction:
     """alpha_s = 3/ℸ = 1/ℷ: the hour, a third of a day, three times the weak's 1/ℸ (modem.modulation.tick_laws.strong_coupling;
-    CRY-NEW-182). The modem reads it at its own place (1/alpha_s = 10 at 337 GeV in the measured running,
-    CRY-NEW-180), which is open."""
+    ONE-182). The modem reads it at its own place (1/alpha_s = 10 at 337 GeV in the measured running,
+    ONE-180), which is open."""
     return tick_laws.strong_coupling(day)
 
 

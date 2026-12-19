@@ -1,7 +1,7 @@
 """Trinification in the fused hour: what one reflection does to it, three families as E8 > E6 x SU(3), and the weak
 angle where the couplings are equal (run 2600).
 
-Run 2599 (CRY-NEW-417) built a Coxeter element c* (the fused clock) whose hour c*^10 = w* is four turns of three at once
+Run 2599 (ONE-402) built a Coxeter element c* (the fused clock) whose hour c*^10 = w* is four turns of three at once
 on four orthogonal A2 (the quad): colour (the gluons), family (the ring roots on places 1, 2, 3), right (e^c, e and
 the ring root on places 0, 4) and weak (W, L, Lbar on places 0, 4): colour x family x SU(3)_L x SU(3)_R. The tick's
 hour w^10 turns colour alone (Phi_1^6 Phi_3). The chapter:

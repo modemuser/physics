@@ -36686,7 +36686,7 @@
      "max_abs_epistasis": 9799.807473,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -9799.807473
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -9799.807473
      },
      "mark_interactions": []
     },
@@ -36770,19 +36770,19 @@
      "n_nonzero_eps": 14,
      "top_epistasis": {
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -16.183159,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -6.561425,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -6.561425,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 2.441107,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.796922,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.146509,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": -0.051449,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": -0.05025,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.015319
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.796922,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.146509,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": -0.051449,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": -0.05025,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.015319
      },
      "mark_interactions": []
     },
@@ -36836,7 +36836,7 @@
      "max_abs_epistasis": 0.057701,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.057701
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.057701
      },
      "mark_interactions": []
     },
@@ -37406,7 +37406,7 @@
      "max_abs_epistasis": 0.213081,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_electric_atom_score_slow:169:69": -0.213081
+      "physics.tests.observer.test_pipeline::test_ONE_019_electric_atom_score_slow:169:69": -0.213081
      },
      "mark_interactions": []
     },
@@ -38292,7 +38292,7 @@
      "max_abs_epistasis": 3398145464.483643,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_16_config_entries_and_cascade:67:8": 3398145464.483643
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_016_config_entries_and_cascade:67:8": 3398145464.483643
      },
      "mark_interactions": []
     },
@@ -38383,7 +38383,7 @@
      "max_abs_epistasis": 17017.951856,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": 17017.951856
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": 17017.951856
      },
      "mark_interactions": []
     },
@@ -38428,23 +38428,23 @@
      "max_abs_epistasis": 245433435.589909,
      "n_nonzero_eps": 14,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.025798,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.018938,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": 0.010542,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": 0.010416,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.025798,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.018938,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": 0.010542,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": 0.010416,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
      ]
     },
     "physics.tests.observer.nuclei.test_decays": {
@@ -38550,7 +38550,7 @@
      "max_abs_epistasis": 0.037692,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.037692
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.037692
      },
      "mark_interactions": []
     },
@@ -39299,7 +39299,7 @@
      "n_nonzero_eps": 0,
      "top_epistasis": {},
      "mark_interactions": [
-      "rescued: physics.tests.modem.screen.test_places::test_CRY_NEW_323_distance_of_two_holons",
+      "rescued: physics.tests.modem.screen.test_places::test_ONE_319_distance_of_two_holons",
       "rescued: physics.tests.modem.screen.test_places::test_a_proton_and_an_antiproton_are_bonded_and_frozen",
       "rescued: physics.tests.modem.screen.test_places::test_a_reflection_parts_two_places",
       "rescued: physics.tests.modem.screen.test_places::test_blocks_held_by_the_bond_keep_hydrogen_and_nest",
@@ -39731,7 +39731,7 @@
      "max_abs_epistasis": 9799.807473,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -9799.807473
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -9799.807473
      },
      "mark_interactions": []
     },
@@ -39759,9 +39759,9 @@
      "max_abs_epistasis": 89828679513998.64,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_temperature::test_CRY_NEW_261_temperature_on_the_screen_and_lens:115:21": -89828679513998.64,
-      "physics.tests.observer.matter.thermo.test_temperature::test_CRY_NEW_261_temperature_on_the_screen_and_lens:116:22": -89828679513998.64,
-      "physics.tests.observer.matter.thermo.test_temperature::test_CRY_NEW_261_temperature_on_the_screen_and_lens:117:23": 72949360320885.8
+      "physics.tests.observer.matter.thermo.test_temperature::test_ONE_261_temperature_on_the_screen_and_lens:115:21": -89828679513998.64,
+      "physics.tests.observer.matter.thermo.test_temperature::test_ONE_261_temperature_on_the_screen_and_lens:116:22": -89828679513998.64,
+      "physics.tests.observer.matter.thermo.test_temperature::test_ONE_261_temperature_on_the_screen_and_lens:117:23": 72949360320885.8
      },
      "mark_interactions": []
     },
@@ -39805,17 +39805,17 @@
      "max_abs_epistasis": 2.593828,
      "n_nonzero_eps": 11,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.593828,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.593828,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.761453,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 1.611073,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 1.611073,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 1.043482,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.752212,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": 0.231424,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -0.017529
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.752212,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": 0.231424,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -0.017529
      },
      "mark_interactions": []
     },
@@ -40931,10 +40931,10 @@
      "max_abs_epistasis": 0.481135,
      "n_nonzero_eps": 4,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:147:63": -0.481135,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:133:54": 0.219165,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:135:56": 0.127013,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:134:55": 0.08544
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:147:63": -0.481135,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:133:54": 0.219165,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:135:56": 0.127013,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:134:55": 0.08544
      },
      "mark_interactions": []
     },
@@ -41133,9 +41133,9 @@
      "max_abs_epistasis": 14481.16175,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -14481.16175,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:50:17": 0.472252,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:51:18": 0.042306
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -14481.16175,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:50:17": 0.472252,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:51:18": 0.042306
      },
      "mark_interactions": []
     },
@@ -41154,7 +41154,7 @@
       "physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian:73:17": 0.33108
      },
      "mark_interactions": [
-      "synergy_red: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+      "synergy_red: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
       "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
       "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
      ]
@@ -41289,19 +41289,19 @@
      "max_abs_epistasis": 2.700602,
      "n_nonzero_eps": 10,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.700602,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.700602,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.148041,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -0.639311,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": 0.388545,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": 0.335648,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.10994,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.021051,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.016019
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": 0.388545,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": 0.335648,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.10994,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.021051,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.016019
      },
      "mark_interactions": [
-      "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion"
+      "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion"
      ]
     },
     "physics.tests.observer.atoms.test_binding": {
@@ -42263,12 +42263,12 @@
      "max_abs_epistasis": 7.37639,
      "n_nonzero_eps": 6,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:90:34": 7.37639,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:147:63": -0.928637,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:133:54": 0.908552,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:134:55": 0.82833,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:135:56": 0.283594,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": -0.211745
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:90:34": 7.37639,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:147:63": -0.928637,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:133:54": 0.908552,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:134:55": 0.82833,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:135:56": 0.283594,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": -0.211745
      },
      "mark_interactions": []
     },
@@ -42319,7 +42319,7 @@
      "max_abs_epistasis": 0.510826,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_18_two_sides_stream_temperature_exact:226:71": -0.510826
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_018_two_sides_stream_temperature_exact:226:71": -0.510826
      },
      "mark_interactions": []
     },
@@ -42461,9 +42461,9 @@
      "max_abs_epistasis": 17017.951856,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": 17017.951856,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:50:17": 0.794818,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:51:18": 0.071993
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": 17017.951856,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:50:17": 0.794818,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:51:18": 0.071993
      },
      "mark_interactions": []
     },
@@ -42680,20 +42680,20 @@
      "n_nonzero_eps": 15,
      "top_epistasis": {
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -16.183159,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -6.561425,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -6.561425,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 2.441107,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.796922,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.827881,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.146509,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": -0.051449,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": -0.05025,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.015319
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.796922,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.827881,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.146509,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": -0.051449,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": -0.05025,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.015319
      },
      "mark_interactions": []
     },
@@ -42996,9 +42996,9 @@
      "max_abs_epistasis": 328299.268629,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force:153:61": -328299.268629,
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_electric_atom_score_slow:169:69": -0.299799,
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force:151:60": -0.191131
+      "physics.tests.observer.test_pipeline::test_ONE_019_gravity_base_layer_and_electric_bitstream_force:153:61": -328299.268629,
+      "physics.tests.observer.test_pipeline::test_ONE_019_electric_atom_score_slow:169:69": -0.299799,
+      "physics.tests.observer.test_pipeline::test_ONE_019_gravity_base_layer_and_electric_bitstream_force:151:60": -0.191131
      },
      "mark_interactions": []
     },
@@ -43726,8 +43726,8 @@
      "max_abs_epistasis": 0.62948,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:133:54": 0.62948,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": -0.156252
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:133:54": 0.62948,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": -0.156252
      },
      "mark_interactions": []
     },
@@ -43822,8 +43822,8 @@
      "max_abs_epistasis": 7018387305144.012,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_16_config_entries_and_cascade:65:7": -7018387305144.012,
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_16_config_entries_and_cascade:64:5": -1.209062
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_016_config_entries_and_cascade:65:7": -7018387305144.012,
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_016_config_entries_and_cascade:64:5": -1.209062
      },
      "mark_interactions": []
     },
@@ -43875,11 +43875,11 @@
      "max_abs_epistasis": 9799.807473,
      "n_nonzero_eps": 5,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -9799.807473,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:36:10": 2.115253,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:34:9": -0.393742,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:51:18": -0.277586,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:44:15": 0.150809
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -9799.807473,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:36:10": 2.115253,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:34:9": -0.393742,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:51:18": -0.277586,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:44:15": 0.150809
      },
      "mark_interactions": []
     },
@@ -43963,19 +43963,19 @@
      "max_abs_epistasis": 2.700602,
      "n_nonzero_eps": 9,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.700602,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.700602,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.148041,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -0.639311,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": 0.388545,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": 0.335648,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.226155,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.10994,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": 0.388545,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": 0.335648,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.226155,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.10994,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc",
-      "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc",
+      "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion"
      ]
     },
     "physics.tests.observer.nuclei.test_decays": {
@@ -44605,9 +44605,9 @@
      "max_abs_epistasis": 630234.795339,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force:153:61": 630234.795339,
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force:151:60": 0.366913,
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_electric_atom_score_slow:169:69": -0.313627
+      "physics.tests.observer.test_pipeline::test_ONE_019_gravity_base_layer_and_electric_bitstream_force:153:61": 630234.795339,
+      "physics.tests.observer.test_pipeline::test_ONE_019_gravity_base_layer_and_electric_bitstream_force:151:60": 0.366913,
+      "physics.tests.observer.test_pipeline::test_ONE_019_electric_atom_score_slow:169:69": -0.313627
      },
      "mark_interactions": []
     },
@@ -45326,7 +45326,7 @@
      "max_abs_epistasis": 0.40176,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": 0.40176
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": 0.40176
      },
      "mark_interactions": []
     },
@@ -45436,9 +45436,9 @@
      "max_abs_epistasis": 89828679513998.64,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_temperature::test_CRY_NEW_261_temperature_on_the_screen_and_lens:115:21": -89828679513998.64,
-      "physics.tests.observer.matter.thermo.test_temperature::test_CRY_NEW_261_temperature_on_the_screen_and_lens:116:22": -89828679513998.64,
-      "physics.tests.observer.matter.thermo.test_temperature::test_CRY_NEW_261_temperature_on_the_screen_and_lens:117:23": 72949360320885.8
+      "physics.tests.observer.matter.thermo.test_temperature::test_ONE_261_temperature_on_the_screen_and_lens:115:21": -89828679513998.64,
+      "physics.tests.observer.matter.thermo.test_temperature::test_ONE_261_temperature_on_the_screen_and_lens:116:22": -89828679513998.64,
+      "physics.tests.observer.matter.thermo.test_temperature::test_ONE_261_temperature_on_the_screen_and_lens:117:23": 72949360320885.8
      },
      "mark_interactions": []
     },
@@ -45554,19 +45554,19 @@
      "n_nonzero_eps": 14,
      "top_epistasis": {
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -16.183159,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -6.561425,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -6.561425,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 2.441107,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.796922,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.146509,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": -0.051449,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": -0.05025,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.015319
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.796922,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.146509,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": -0.051449,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": -0.05025,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.015319
      },
      "mark_interactions": []
     },
@@ -45686,7 +45686,7 @@
      "max_abs_epistasis": 0.329921,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.329921
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.329921
      },
      "mark_interactions": []
     },
@@ -46962,7 +46962,7 @@
      "max_abs_epistasis": 0.510826,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_18_two_sides_stream_temperature_exact:226:71": -0.510826
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_018_two_sides_stream_temperature_exact:226:71": -0.510826
      },
      "mark_interactions": []
     },
@@ -47175,23 +47175,23 @@
      "max_abs_epistasis": 245433435.589909,
      "n_nonzero_eps": 14,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.025798,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.018938,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": 0.010542,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": 0.010416,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.025798,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.018938,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": 0.010542,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": 0.010416,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
      ]
     },
     "physics.tests.observer.nuclei.test_chart_shake": {
@@ -48163,15 +48163,15 @@
      "max_abs_epistasis": 1.416667,
      "n_nonzero_eps": 9,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:100:39": -1.416667,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:102:40": -0.808594,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:147:63": -0.481135,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:133:54": 0.219165,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": 0.168406,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:135:56": 0.127013,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:134:55": 0.08544,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:90:34": -0.063063,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:91:35": 0.013459
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:100:39": -1.416667,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:102:40": -0.808594,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:147:63": -0.481135,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:133:54": 0.219165,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": 0.168406,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:135:56": 0.127013,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:134:55": 0.08544,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:90:34": -0.063063,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:91:35": 0.013459
      },
      "mark_interactions": []
     },
@@ -48348,20 +48348,20 @@
      "n_nonzero_eps": 16,
      "top_epistasis": {
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -16.183159,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -6.561425,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -6.561425,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 2.866337,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": -2.800919,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 2.441107,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.796922,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.146509,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": -0.051449,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": -0.05025,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.021207,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.016182
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.796922,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.146509,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": -0.051449,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": -0.05025,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.021207,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.016182
      },
      "mark_interactions": []
     },
@@ -48449,7 +48449,7 @@
      "max_abs_epistasis": 2983.944676,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -2983.944676
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -2983.944676
      },
      "mark_interactions": []
     },
@@ -49375,7 +49375,7 @@
      "max_abs_epistasis": 0.539549,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": 0.539549
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": 0.539549
      },
      "mark_interactions": []
     },
@@ -49437,23 +49437,23 @@
      "n_nonzero_eps": 17,
      "top_epistasis": {
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.141231,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.793597,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.73058,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.141231,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.793597,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.73058,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.617068,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -0.138032,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": -0.055556,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.027473,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": 0.010542
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.617068,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -0.138032,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": -0.055556,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.027473,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": 0.010542
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
      ]
     },
     "physics.tests.observer.matter.test_crust": {
@@ -49669,7 +49669,7 @@
      "max_abs_epistasis": 9799.807473,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -9799.807473
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -9799.807473
      },
      "mark_interactions": []
     },
@@ -49684,7 +49684,7 @@
      "max_abs_epistasis": 0.035831,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.035831
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.035831
      },
      "mark_interactions": []
     },
@@ -50214,9 +50214,9 @@
      "max_abs_epistasis": 1555232.448174,
      "n_nonzero_eps": 3,
      "top_epistasis": {
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force:153:61": -1555232.448174,
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_gravity_base_layer_and_electric_bitstream_force:151:60": -0.905433,
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_electric_atom_score_slow:169:69": 0.589125
+      "physics.tests.observer.test_pipeline::test_ONE_019_gravity_base_layer_and_electric_bitstream_force:153:61": -1555232.448174,
+      "physics.tests.observer.test_pipeline::test_ONE_019_gravity_base_layer_and_electric_bitstream_force:151:60": -0.905433,
+      "physics.tests.observer.test_pipeline::test_ONE_019_electric_atom_score_slow:169:69": 0.589125
      },
      "mark_interactions": []
     },
@@ -50480,7 +50480,7 @@
      "max_abs_epistasis": 0.396712,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": -0.396712
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": -0.396712
      },
      "mark_interactions": []
     },
@@ -50591,11 +50591,11 @@
      "max_abs_epistasis": 17017.951856,
      "n_nonzero_eps": 5,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": 17017.951856,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:36:10": 2.115253,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:34:9": -0.393742,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:51:18": -0.277586,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:44:15": 0.150809
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": 17017.951856,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:36:10": 2.115253,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:34:9": -0.393742,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:51:18": -0.277586,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:44:15": 0.150809
      },
      "mark_interactions": []
     },
@@ -50694,7 +50694,7 @@
      "max_abs_epistasis": 0.754304,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.754304
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.754304
      },
      "mark_interactions": []
     },
@@ -50757,24 +50757,24 @@
      "max_abs_epistasis": 6.0,
      "n_nonzero_eps": 15,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -6.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.593828,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -2.248817,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -6.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.593828,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -2.248817,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.761453,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 1.611073,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 1.611073,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 1.043482,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": 1.000983,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": 0.611111,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.241888,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.225834,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.115385,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": 1.000983,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": 0.611111,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.241888,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.225834,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.115385,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc"
      ]
     },
     "physics.tests.observer.sheets.test_layers_sheet": {
@@ -50916,7 +50916,7 @@
      "max_abs_epistasis": 0.274766,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_electric_atom_score_slow:169:69": 0.274766
+      "physics.tests.observer.test_pipeline::test_ONE_019_electric_atom_score_slow:169:69": 0.274766
      },
      "mark_interactions": []
     },
@@ -51300,7 +51300,7 @@
      "max_abs_epistasis": 0.510826,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_18_two_sides_stream_temperature_exact:226:71": -0.510826
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_018_two_sides_stream_temperature_exact:226:71": -0.510826
      },
      "mark_interactions": []
     },
@@ -51318,20 +51318,20 @@
      "max_abs_epistasis": 2.593828,
      "n_nonzero_eps": 14,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.593828,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -2.348033,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.593828,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -2.348033,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.761453,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 1.611073,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -1.290727,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 1.611073,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -1.290727,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 1.043482,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.913889,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": 0.881785,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": 0.518519,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": -0.455261,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.345899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.059066
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.913889,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": 0.881785,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": 0.518519,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": -0.455261,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.345899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.059066
      },
      "mark_interactions": []
     },
@@ -51468,7 +51468,7 @@
      "max_abs_epistasis": 11.379718,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -11.379718
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -11.379718
      },
      "mark_interactions": []
     },
@@ -51527,7 +51527,7 @@
      "max_abs_epistasis": 0.288506,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.288506
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.288506
      },
      "mark_interactions": []
     },
@@ -52507,8 +52507,8 @@
      "max_abs_epistasis": 0.494993,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": 0.494993,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:134:55": -0.021539
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": 0.494993,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:134:55": -0.021539
      },
      "mark_interactions": []
     },
@@ -52558,24 +52558,24 @@
      "max_abs_epistasis": 245433435.589909,
      "n_nonzero_eps": 20,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.141231,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.73058,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.141231,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.73058,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -0.138032,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": -0.055556,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.027473
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -0.138032,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": -0.055556,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.027473
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
      ]
     },
     "physics.tests.modem.test_modem": {
@@ -52763,7 +52763,7 @@
      "max_abs_epistasis": 16903.037592,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": 16903.037592
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": 16903.037592
      },
      "mark_interactions": []
     },
@@ -53935,7 +53935,7 @@
      "max_abs_epistasis": 1.038168,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": -1.038168
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": -1.038168
      },
      "mark_interactions": []
     },
@@ -53999,8 +53999,8 @@
      "max_abs_epistasis": 3398145464.483637,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_16_config_entries_and_cascade:67:8": 3398145464.483637,
-      "physics.tests.observer.matter.thermo.test_information::test_CRY_NEW_16_screen_particles_and_entropic_1_over_r:110:24": -149.0
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_016_config_entries_and_cascade:67:8": 3398145464.483637,
+      "physics.tests.observer.matter.thermo.test_information::test_ONE_016_screen_particles_and_entropic_1_over_r:110:24": -149.0
      },
      "mark_interactions": []
     },
@@ -54015,12 +54015,12 @@
      "max_abs_epistasis": 2.0,
      "n_nonzero_eps": 6,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -1.929976,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": 0.611111,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": 0.568848,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.297935,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.115385
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -1.929976,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": 0.611111,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": 0.568848,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.297935,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.115385
      },
      "mark_interactions": []
     },
@@ -54906,7 +54906,7 @@
       "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:45:11": -33.997038
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+      "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
       "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
       "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond",
       "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian"
@@ -55401,10 +55401,10 @@
      "max_abs_epistasis": 0.569255,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": -0.569255
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": -0.569255
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip"
+      "rescued: physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip"
      ]
     },
     "physics.tests.modem.stack.test_size_two": {
@@ -55462,24 +55462,24 @@
      "max_abs_epistasis": 245433435.589909,
      "n_nonzero_eps": 18,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.699503,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.699503,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.175824,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.060399,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.053097,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.025798,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.018938
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.175824,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.060399,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.053097,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.025798,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.018938
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+      "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
      ]
     },
     "physics.tests.observer.matter.thermo.test_information": {
@@ -56585,7 +56585,7 @@
      "max_abs_epistasis": 0.109819,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.109819
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.109819
      },
      "mark_interactions": []
     },
@@ -57086,8 +57086,8 @@
      "max_abs_epistasis": 6.755146,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:90:34": -6.755146,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip:132:53": 0.539549
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:90:34": -6.755146,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_top_down_carry_down_breaks_and_roundtrip:132:53": 0.539549
      },
      "mark_interactions": []
     },
@@ -57316,8 +57316,8 @@
      "max_abs_epistasis": 114.914263,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -114.914263,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_25_2p_candidates:112:45": 0.605769
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -114.914263,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_025_2p_candidates:112:45": 0.605769
      },
      "mark_interactions": []
     },
@@ -57655,22 +57655,22 @@
      "max_abs_epistasis": 28003353.610665,
      "n_nonzero_eps": 13,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.984893,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.984893,
       "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.148041,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 0.952836,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 0.952836,
       "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -0.639311,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": 0.388545,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": 0.335648,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.13019,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.10994,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.01974,
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": 0.388545,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": 0.335648,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.13019,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.10994,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.01974,
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
      },
      "mark_interactions": [
-      "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion"
+      "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion"
      ]
     },
     "physics.tests.test_abstract": {
@@ -57780,10 +57780,10 @@
      "max_abs_epistasis": 11.627047,
      "n_nonzero_eps": 4,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:111:42": -11.627047,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:102:40": -1.375,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:100:39": 0.583333,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:90:34": 0.035595
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:111:42": -11.627047,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:102:40": -1.375,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:100:39": 0.583333,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:90:34": 0.035595
      },
      "mark_interactions": []
     },
@@ -57940,7 +57940,7 @@
      "max_abs_epistasis": 0.325733,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.325733
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.325733
      },
      "mark_interactions": []
     },
@@ -58095,8 +58095,8 @@
      "max_abs_epistasis": 41.013263,
      "n_nonzero_eps": 2,
      "top_epistasis": {
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_24_jaynes_1s_and_measures:57:20": -41.013263,
-      "physics.tests.observer.matter.thermo.test_boltzmann::test_CRY_NEW_25_2p_candidates:112:45": 0.745192
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_024_jaynes_1s_and_measures:57:20": -41.013263,
+      "physics.tests.observer.matter.thermo.test_boltzmann::test_ONE_025_2p_candidates:112:45": 0.745192
      },
      "mark_interactions": []
     },
@@ -58186,7 +58186,7 @@
      "max_abs_epistasis": 0.209676,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.test_pipeline::test_CRY_NEW_19_electric_atom_score_slow:169:69": -0.209676
+      "physics.tests.observer.test_pipeline::test_ONE_019_electric_atom_score_slow:169:69": -0.209676
      },
      "mark_interactions": []
     },
@@ -58847,7 +58847,7 @@
      "max_abs_epistasis": 0.227044,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.227044
+      "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.227044
      },
      "mark_interactions": []
     },
@@ -59562,7 +59562,7 @@
       "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:44:10": -0.020457
      },
      "mark_interactions": [
-      "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+      "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
       "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
       "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
      ]
@@ -59625,10 +59625,10 @@
      "max_abs_epistasis": 4.0,
      "n_nonzero_eps": 4,
      "top_epistasis": {
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:100:39": -4.0,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:91:35": 0.935397,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:102:40": 0.175781,
-      "physics.tests.observer.atoms.test_hydrogen::test_CRY_NEW_22_minimal_atom_states_and_config_list:90:34": -0.170594
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:100:39": -4.0,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:91:35": 0.935397,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:102:40": 0.175781,
+      "physics.tests.observer.atoms.test_hydrogen::test_ONE_022_minimal_atom_states_and_config_list:90:34": -0.170594
      },
      "mark_interactions": []
     },
@@ -59728,7 +59728,7 @@
      "max_abs_epistasis": 0.169846,
      "n_nonzero_eps": 1,
      "top_epistasis": {
-      "physics.tests.observer.nuclei.test_nucleus_views::test_CRY_NEW_298_nucleus_relativistic:60:27": 0.169846
+      "physics.tests.observer.nuclei.test_nucleus_views::test_ONE_294_nucleus_relativistic:60:27": 0.169846
      },
      "mark_interactions": []
     },
@@ -61320,10 +61320,10 @@
    "max_abs_epistasis": 5.699503,
    "n_nonzero_eps": 4,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.699503,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.175824,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.060399,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.053097
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.699503,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.175824,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.060399,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.053097
    },
    "mark_interactions": []
   },
@@ -61351,12 +61351,12 @@
    "max_abs_epistasis": 5.141231,
    "n_nonzero_eps": 6,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.141231,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.73058,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -0.138032,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": -0.055556,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.027473
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.141231,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.73058,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -0.138032,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": -0.055556,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.027473
    },
    "mark_interactions": []
   },
@@ -61397,23 +61397,23 @@
    "max_abs_epistasis": 245433435.589909,
    "n_nonzero_eps": 14,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
     "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
     "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.025798,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.018938,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": 0.010542,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": 0.010416,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.025798,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.018938,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": 0.010542,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": 0.010416,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+    "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
    ]
   },
   "coulomb_attraction={'form': '-alpha / r', 'ruler': 'a_B', 'reduced_mass': False, 'source': 'no reduced mass'}|entropic_constraint=phase_only_K|physics.tests.observer.atoms.test_feynman_kac": {
@@ -61544,17 +61544,17 @@
    "max_abs_epistasis": 2.700602,
    "n_nonzero_eps": 8,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.700602,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.700602,
     "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.148041,
     "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -0.639311,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": 0.388545,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": 0.335648,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.10994,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": 0.388545,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": 0.335648,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.10994,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
    },
    "mark_interactions": [
-    "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion"
+    "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion"
    ]
   },
   "coulomb_attraction={'form': '-alpha / r', 'ruler': 'a_B', 'reduced_mass': False, 'source': 'no reduced mass'}|mass_angle=OfTurn(1/4)|physics.tests.observer.atoms.test_atom": {
@@ -61622,9 +61622,9 @@
    "max_abs_epistasis": 1.793597,
    "n_nonzero_eps": 3,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.793597,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.014915,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.793597,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.014915,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
    },
    "mark_interactions": []
   },
@@ -61652,11 +61652,11 @@
    "max_abs_epistasis": 28003353.610665,
    "n_nonzero_eps": 5,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 0.952836,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -0.191296,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.131806,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.01974
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 0.952836,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -0.191296,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.131806,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.01974
    },
    "mark_interactions": []
   },
@@ -65047,7 +65047,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:45:11": -33.997038
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian"
@@ -65227,7 +65227,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian:73:17": 0.33108
    },
    "mark_interactions": [
-    "synergy_red: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "synergy_red: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
    ]
@@ -65966,7 +65966,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:44:10": -0.020457
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
    ]
@@ -66573,23 +66573,23 @@
    "max_abs_epistasis": 245433435.589909,
    "n_nonzero_eps": 14,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
     "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
     "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.025798,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.018938,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": 0.010542,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": 0.010416,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.025798,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.018938,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": 0.010542,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": 0.010416,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+    "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
    ]
   },
   {
@@ -66651,11 +66651,11 @@
    "max_abs_epistasis": 28003353.610665,
    "n_nonzero_eps": 5,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 0.952836,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -0.191296,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.131806,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.01974
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 0.952836,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -0.191296,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.131806,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.01974
    },
    "mark_interactions": []
   },
@@ -68372,7 +68372,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:45:11": -33.997038
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian"
@@ -68473,7 +68473,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian:73:17": 0.33108
    },
    "mark_interactions": [
-    "synergy_red: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "synergy_red: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
    ]
@@ -68677,7 +68677,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:44:10": -0.020457
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
    ]
@@ -68780,10 +68780,10 @@
    "max_abs_epistasis": 5.699503,
    "n_nonzero_eps": 4,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.699503,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.175824,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.060399,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.053097
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.699503,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.175824,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.060399,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.053097
    },
    "mark_interactions": []
   },
@@ -68818,12 +68818,12 @@
    "max_abs_epistasis": 5.141231,
    "n_nonzero_eps": 6,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.141231,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.73058,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -0.138032,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": -0.055556,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.027473
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.141231,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.73058,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -0.138032,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": -0.055556,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.027473
    },
    "mark_interactions": []
   },
@@ -69200,17 +69200,17 @@
    "max_abs_epistasis": 2.700602,
    "n_nonzero_eps": 8,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.700602,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.700602,
     "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.148041,
     "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -0.639311,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": 0.388545,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": 0.335648,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.10994,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": 0.388545,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": 0.335648,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.10994,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
    },
    "mark_interactions": [
-    "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion"
+    "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion"
    ]
   },
   {
@@ -69313,9 +69313,9 @@
    "max_abs_epistasis": 1.793597,
    "n_nonzero_eps": 3,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.793597,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.014915,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.793597,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.014915,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
    },
    "mark_interactions": []
   },
@@ -70974,23 +70974,23 @@
    "max_abs_epistasis": 245433435.589909,
    "n_nonzero_eps": 14,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 43.695701,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -245433435.589909,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 43.695701,
     "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": 9.297095,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": 1.391161,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": 1.391161,
     "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": -0.622344,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": -0.611455,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": -0.558537,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.233899,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.025798,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.018938,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:59:12": 0.010542,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:126:41": 0.010416,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": -0.611455,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": -0.558537,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.314205,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.233899,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.025798,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.018938,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:59:12": 0.010542,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:126:41": 0.010416,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison"
+    "rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison"
    ]
   },
   {
@@ -71052,11 +71052,11 @@
    "max_abs_epistasis": 28003353.610665,
    "n_nonzero_eps": 5,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:66:16": 0.952836,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -0.191296,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": -0.131806,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:72:19": -0.01974
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:67:17": -28003353.610665,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:66:16": 0.952836,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -0.191296,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": -0.131806,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:72:19": -0.01974
    },
    "mark_interactions": []
   },
@@ -72711,7 +72711,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:45:11": -33.997038
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian"
@@ -72812,7 +72812,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_statistical_and_newtonian:73:17": 0.33108
    },
    "mark_interactions": [
-    "synergy_red: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "synergy_red: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "synergy_red: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
    ]
@@ -73016,7 +73016,7 @@
     "physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond:44:10": -0.020457
    },
    "mark_interactions": [
-    "rescued: physics.tests.observer.molecules.test_water_views::test_CRY_NEW_318_water_relativistic",
+    "rescued: physics.tests.observer.molecules.test_water_views::test_ONE_314_water_relativistic",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_at_the_lens",
     "rescued: physics.tests.observer.molecules.test_water_views::test_owed_water_screen_dipole_and_hbond"
    ]
@@ -73119,10 +73119,10 @@
    "max_abs_epistasis": 5.699503,
    "n_nonzero_eps": 4,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.699503,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.175824,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": 0.060399,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.053097
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.699503,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.175824,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": 0.060399,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.053097
    },
    "mark_interactions": []
   },
@@ -73157,12 +73157,12 @@
    "max_abs_epistasis": 5.141231,
    "n_nonzero_eps": 6,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:119:37": -5.141231,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_helium_singlet_only_1s2:147:55": -2.0,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:114:34": 0.73058,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:115:35": -0.138032,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:92:23": -0.055556,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_wick_rotation_quarter_turn:94:25": -0.027473
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:119:37": -5.141231,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_helium_singlet_only_1s2:147:55": -2.0,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:114:34": 0.73058,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:115:35": -0.138032,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:92:23": -0.055556,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_wick_rotation_quarter_turn:94:25": -0.027473
    },
    "mark_interactions": []
   },
@@ -73539,17 +73539,17 @@
    "max_abs_epistasis": 2.700602,
    "n_nonzero_eps": 8,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -2.700602,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -2.700602,
     "physics.tests.observer.atoms.test_feynman_kac::test_two_walkers_reach_nists_helium_ratios:190:68": 1.148041,
     "physics.tests.observer.atoms.test_feynman_kac::test_the_walks_1s_is_bohrs_ground_energy:86:22": -0.639311,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:127:42": 0.388545,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison:131:46": 0.335648,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:58:11": 0.10994,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:127:42": 0.388545,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison:131:46": 0.335648,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:176:66": 0.331454,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:58:11": 0.10994,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion:177:67": 0.081975
    },
    "mark_interactions": [
-    "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion"
+    "synergy_red: physics.tests.observer.atoms.test_feynman_kac::test_ONE_028_two_walkers_bind_helium_below_its_ion"
    ]
   },
   {
@@ -73652,9 +73652,9 @@
    "max_abs_epistasis": 1.793597,
    "n_nonzero_eps": 3,
    "top_epistasis": {
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:76:20": -1.793597,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:62:15": 0.014915,
-    "physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_26_feynman_kac_1s_and_dmc:77:21": 0.010166
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:76:20": -1.793597,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:62:15": 0.014915,
+    "physics.tests.observer.atoms.test_feynman_kac::test_ONE_026_feynman_kac_1s_and_dmc:77:21": 0.010166
    },
    "mark_interactions": []
   },

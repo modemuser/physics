@@ -16,7 +16,7 @@ Exploring (a guess is a guide and is said to be one). Code: `physics.particles.q
 - CRY-837: named readings (hop shares 3/5, 1/2; phases 2/9, 1/9, 2/27) excluded at three scales.
 - CRY-1141: sqrt(m) as one linear reading for all kinds fails; CRY-1171: on the ring of nine the phase between
   generations is three hops, 2/27 a hop.
-- CRY-NEW-164: the counting of chance for a hit in a declared alphabet.
+- ONE-164: the counting of chance for a hit in a declared alphabet.
 
 New here: (1) the parameters (r, delta) of all five triples from the package's PDG table with propagated errors, in
 the package, with the quarks also run to one scale; (2) the candidates computed from the holon's own sides of the 240
@@ -176,7 +176,7 @@ Higgs add to one half (and the top's Yukawa near 1 the other half); no law of th
 ## Limits
 
 - One-loop running only, with the package's alpha_s = 1/10 put at m_Z: where the package reads its alpha_s is open
-  (CRY-NEW-180). The one-scale numbers move with the anchor (the up triple's delta by 0.0036 between 1/alpha_s = 10 and
+  (ONE-180). The one-scale numbers move with the anchor (the up triple's delta by 0.0036 between 1/alpha_s = 10 and
   the world's value); two-loop running and threshold matching would move them further. The PDG table the package holds
   has no alpha_s.
 - The top's direct mass is taken as its pole mass.

@@ -267,7 +267,7 @@ AUDIT_DISAGREE: dict[tuple[str, str], tuple[str, tuple[str, ...], tuple[str, ...
                                   (r"\mathrm{Tr}\,T_3^2", r"\frac{9}{40}"), (r"\frac29",)),
     (r"mass $4\sigma_e\sigma_o$", "E5"): ("observer/sheets/test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys",
                                           (r"4\sigma_e\sigma_o", r"\frac89"), (r"\alpha\omega",)),
-    ("temperature", "waves"): ("observer/matter/thermo/test_temperature.py::test_CRY_NEW_260_temperature_in_the_holon_and_waves",
+    ("temperature", "waves"): ("observer/matter/thermo/test_temperature.py::test_ONE_260_temperature_in_the_holon_and_waves",
                                (r"1/T=\ln\frac{15E-fs_2}{15E+fs_2}",), (r"$\times$",)),
     ("mass", "holon"): ("modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio", (r"\phi",), ()),
     (r"$\hbar$", "einstein"): ("modem/translation/test_action.py::test_one_hbar_for_energy_and_momentum", (r"b^2=a^2",), ()),

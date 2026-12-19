@@ -3,8 +3,8 @@
 Searched first:
 - `python3 scripts/registry.py find "Maxwell-Boltzmann"` (`CRY-133`).
 - `python3 scripts/registry.py find equipartition` (`CRY-591`).
-- `python3 scripts/seen.py maxent` (`CRY-177`, `CRY-NEW-16`).
-- `python3 scripts/seen.py stream_spread` (`BOT-135`, `CRY-NEW-18`).
+- `python3 scripts/seen.py maxent` (`CRY-177`, `ONE-016`).
+- `python3 scripts/seen.py stream_spread` (`BOT-135`, `ONE-018`).
 
 Predictions written before running:
 1. Momentum (statistical):
@@ -18,8 +18,8 @@ Predictions written before running:
    - In the slow Boltzmann ensemble (`p = m v`), `P(v) propto exp(-m v^2 / (2 T))`, `<v> = 0`, `<v^2> = T / m`.
 
 Results (`tests/thermo/test_kinematics_stat.py` passed after initial `ImportError`):
-- `test_CRY_NEW_267_momentum_statistical`: E8 Jaynes ensemble gives `<p> = 0` at every `eps > 0` and exact high-T `<p^2> = 3`; `sympy` slow Boltzmann limit of `E = m cosh phi` gives `P(p) propto exp(-p^2/(2mT))` with `<p> = 0`, `<p^2> = mT`, and boosted `E - v p = (m/cosh y) cosh(phi - y)`.
-- `test_CRY_NEW_268_mass_statistical`: `(m/B)^2 = 4 alpha omega = Var(+-1)` verified exact (`Fraction`) over all 240 roots (`1` on 128 rest roots, `< 1` on 112 moving roots, `0` at `u = +-1`); slow Jaynes gives `<E> = m + T/2` and `m = <p^2>/T`.
-- `test_CRY_NEW_269_velocity_statistical`: `Var(u_hat) = (1 - u^2)/B = 4 alpha omega / B` verified exact over all 240 roots and matches `4 * simulate_stream_window(...)["exact_window_var"]`; slow Jaynes gives `<v> = 0` and `<v^2> = T/m`.
+- `test_ONE_267_momentum_statistical`: E8 Jaynes ensemble gives `<p> = 0` at every `eps > 0` and exact high-T `<p^2> = 3`; `sympy` slow Boltzmann limit of `E = m cosh phi` gives `P(p) propto exp(-p^2/(2mT))` with `<p> = 0`, `<p^2> = mT`, and boosted `E - v p = (m/cosh y) cosh(phi - y)`.
+- `test_ONE_268_mass_statistical`: `(m/B)^2 = 4 alpha omega = Var(+-1)` verified exact (`Fraction`) over all 240 roots (`1` on 128 rest roots, `< 1` on 112 moving roots, `0` at `u = +-1`); slow Jaynes gives `<E> = m + T/2` and `m = <p^2>/T`.
+- `test_ONE_269_velocity_statistical`: `Var(u_hat) = (1 - u^2)/B = 4 alpha omega / B` verified exact over all 240 roots and matches `4 * simulate_stream_window(...)["exact_window_var"]`; slow Jaynes gives `<v> = 0` and `<v^2> = T/m`.
 - `tests/test_sides.py`: ok.
 - Classification: all three cells are derived from the slow limit of `E = m cosh phi` under Jaynes (`law_maxent_boltzmann`, borrowed) together with exact stream variance identities on `(E_e, E_o)`.

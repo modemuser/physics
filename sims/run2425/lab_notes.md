@@ -1,7 +1,7 @@
 # Run 2425: light sent and taken in, in the world on E12's tick; does hydrogen hold together?
 
-**Searched first.** CRY-NEW-212 to 216 (the world, fuse, the mark, conservation), CRY-NEW-34 (hydrogen on the static net
-from the free walk's kernel, coupling put in), CRY-NEW-189 (hydrogen a body over four frames). Checked today: in the
+**Searched first.** ONE-212 to 216 (the world, fuse, the mark, conservation), ONE-034 (hydrogen on the static net
+from the free walk's kernel, coupling put in), ONE-189 (hydrogen a body over four frames). Checked today: in the
 world a proton and an electron sent to one place fuse at tick 1 in 12 of 60 slot pairs (one ring root, no levels); the
 other 48 drift apart for ever, (-18, 12, -18, 12) on the links a period (proton (-9, 6, -9, 6), electron the opposite).
 The world has no pull at a distance: each chronon hops by its own bit, the only contact is a meeting at one place.

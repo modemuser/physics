@@ -5,7 +5,7 @@ Exploring: guides are marked as guides.
 
 ## The question
 
-Run 2571 (CRY-NEW-385): no su(2) inside E8 gives the families' 200 roots spin one half (the half-whole sets of any
+Run 2571 (ONE-370): no su(2) inside E8 gives the families' 200 roots spin one half (the half-whole sets of any
 su(2) have 0, 112 or 128 roots); E9's node theta gives j = 1/2 on the 112 roots with b_8 = +-1; through the modem a
 root's screen loop closes over a year with internal angular momentum sigma(a) = sum_c kappa_c |a_c|^2/|a|^2. Owed
 there: a map from roots to the walk's sixteen components, to compare sigma with the walk's spin. So: (1) bring the

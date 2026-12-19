@@ -532,22 +532,22 @@ def test_knocked_out_the_chronons_and_modem_meet_nothing_and_nucleus_views_is_un
         _expect_fail(test_stateless.test_the_window_has_meetings, 'raster')
         assert NUV.nucleus_projection(2, 2) == base_proj
         assert NUV.nucleus_screen() == base_sc
-        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
-        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
+        test_nucleus_views.test_ONE_291_nucleus_projection()
+        test_nucleus_views.test_ONE_292_nucleus_screen()
     with knocked_out('chronons'):
         assert _annihilate_pair() == (0, 2)
         _expect_fail(test_chronon.test_a_chronon_and_its_opposite_annihilate_where_they_meet, 'chronons')
         assert NUV.nucleus_projection(2, 2) == base_proj
         assert NUV.nucleus_screen() == base_sc
-        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
-        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
+        test_nucleus_views.test_ONE_291_nucleus_projection()
+        test_nucleus_views.test_ONE_292_nucleus_screen()
     with knocked_out('modem'):
         assert _merge_pair(*pair_slots) == 2
         _expect_fail(test_meetings.test_the_merge_is_fusion, 'modem')
         assert NUV.nucleus_projection(2, 2) == base_proj
         assert NUV.nucleus_screen() == base_sc
-        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
-        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
+        test_nucleus_views.test_ONE_291_nucleus_projection()
+        test_nucleus_views.test_ONE_292_nucleus_screen()
     with knocked_out('all'):
         c = raster_counts('fuse')
         assert c['met'] == 0 and c['hidden'] == 0 and c['lights at end'] == c['lights at start']
@@ -555,8 +555,8 @@ def test_knocked_out_the_chronons_and_modem_meet_nothing_and_nucleus_views_is_un
         assert _merge_pair(*pair_slots) == 2
         assert NUV.nucleus_projection(2, 2) == base_proj
         assert NUV.nucleus_screen() == base_sc
-        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
-        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
+        test_nucleus_views.test_ONE_291_nucleus_projection()
+        test_nucleus_views.test_ONE_292_nucleus_screen()
 
 
 def test_light_carries_a_bit_every_tick_so_its_own_clock_stands_still() -> None:

@@ -8,8 +8,8 @@ which input stops it?
 
 ## Searched first
 - The earlier records (registry of physics-cloud): no record compares with measured transition frequencies; the
-  records that matter are CRY-NEW-341 (run 2467, leading Lamb shift of 1s), CRY-NEW-443 (run 2703, every level, NIST)
-  and CRY-NEW-444 (run 2704, two loops, alpha (Z alpha)^6, Salpeter; NIST, median 1.35e-11, 31 of 66 within).
+  records that matter are ONE-326 (run 2467, leading Lamb shift of 1s), ONE-428 (run 2703, every level, NIST)
+  and ONE-429 (run 2704, two loops, alpha (Z alpha)^6, Salpeter; NIST, median 1.35e-11, 31 of 66 within).
   `grep Parthey|Matveev|Bezginov|Grinin registry/`: nothing. `grep "1S-2S|transition frequenc"`: only old records on
   lepton masses (CRY-717, CRY-1571), not this.
 - The package: atoms.lamb (lens + level_shift), atoms.lamb_orders (run 2704's orders), physics.codata (CODATA 2022
@@ -23,7 +23,7 @@ which input stops it?
   between hyperfine centroids. The experiments' references from the paper's bibliography; their 16 DOIs each checked
   at api.crossref.org (title, journal, volume, page, year, first author all match).
 
-New relative to CRY-NEW-444: the comparison with the measured frequencies, not NIST's compiled levels; a data module
+New relative to ONE-429: the comparison with the measured frequencies, not NIST's compiled levels; a data module
 for them; and the lens's binding read without the cancellation that cost run 2704 nothing at cm^-1 but costs here
 (mu (sech y_2 - sech y_1) loses about mu x 1e-16 = 5e-11 eV = 12 kHz to the rounding of two numbers near 1; the
 binding is written mu u^2/(1 + sqrt(1 - u^2)), u = tanh y, the same law).

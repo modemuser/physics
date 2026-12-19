@@ -93,7 +93,7 @@ def test_deuterium_survives_at_a_tenth_of_an_mev_from_the_measured_binding() -> 
 @lru_cache(maxsize=None)
 def _package_deuteron() -> float:
     """The deuteron's binding (MeV) from the package's own scale, kappa = m c^2 / the day (observer.nuclei.few_body.walk_scale,
-    CRY-NEW-174), at run 2371's strength 7/8, in a ball of R2 = 400 (as test_few_body)."""
+    ONE-174), at run 2371's strength 7/8, in a ball of R2 = 400 (as test_few_body)."""
     from physics.observer.nuclei import few_body as F
     kappa, _ = F.walk_scale(F.nucleon_rest_energy())
     return F.gain(2, X_D_AT_THE_SCALE, 400) * kappa

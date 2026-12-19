@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-11
 - **Branch:** `atom-screen`
-- **Placeholder IDs:** `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28` (`kind: "lead"`, `status: "computed"`, `direction: "mixed"`)
+- **Placeholder IDs:** `ONE-026`, `ONE-027`, `ONE-028` (`kind: "lead"`, `status: "computed"`, `direction: "mixed"`)
 
 ## Searched first
 
@@ -10,7 +10,7 @@
 2. `python3 scripts/registry.py find Green BCC Coulomb` -> 37 matches including `CRY-872` (Gauss's law / BCC point Green function in Lean), `STA-029` / `STA-030` (explicit tail `(2/pi)/|x|` and cubic lattice term), `CRY-450` (parked TopDown FCC12 hydrogen), `CRY-1569` (run 1933 net atom).
 3. `python3 scripts/registry.py find helium singlet exchange` -> matches including `CRY-2006` (event of two on two chronons: antisymmetric difference channel gives the singlet and `2n^2` shell capacities, vanishing on parallel one-chronon states).
 4. `python3 scripts/seen.py "Feynman-Kac" "helium" "Wick rotation" "singlet"` -> 0 matches; `python3 scripts/seen.py "Green" "helium"` -> 1 match (`paper/letter.tex` line 320, lattice Green function).
-5. Direct predecessors: Run 2260 (`CRY-NEW-20`, signed BitStream charges `q_e = -1`, `q_p = +1`) and Run 2262 (`CRY-NEW-24`, `CRY-NEW-25`, plain link counting gives Gaussian diffusion, not `1s`).
+5. Direct predecessors: Run 2260 (`ONE-020`, signed BitStream charges `q_e = -1`, `q_p = +1`) and Run 2262 (`ONE-024`, `ONE-025`, plain link counting gives Gaussian diffusion, not `1s`).
 
 ## Goal
 
@@ -147,7 +147,7 @@ From `.venv/bin/python -m physics.config --ledger`:
   - `given`: `2` | `put in`: `17` | `interpretation`: `11` | `borrowed`: `12` | `found`: `0` (`total`: `42`)
 - **After Run 2263:**
   - `given`: `2` | `put in`: `20` | `interpretation`: `12` | `borrowed`: `11` | `found`: `1` (`total`: `46`)
-  - Promoted to `found`: `law_coulomb_1_over_r` (`found_by`: `test_fk.test_CRY_NEW_26_walk_green_function_matches_kernel`).
+  - Promoted to `found`: `law_coulomb_1_over_r` (`found_by`: `test_fk.test_ONE_026_walk_green_function_matches_kernel`).
   - Remaining 11 `borrowed` laws: `law_electric_charges`, `law_schroedinger`, `law_maxent_boltzmann`, `law_feynman_kac`, `law_wick_rotation`, `law_pauli_antisymmetry`, `law_born_rule`, `law_landauer_heat`, `law_reduced_mass`, `law_geodesic_metric`, `law_nuclear_cluster_formula`.
 
 - Driver removed from the package on 15 Dec, last in commit 1facc051: atoms.walkers.feynman_kac's run_all_experiments, format_report, write_summary_svg and _json_clean; run_feynman_kac_1s now takes its dtau and box scans and helium_two_walker its couplings and boxes (this run's: dtau 1, 1/2, 1/4, 1/8, 1/20; boxes 16, 24, 32, 40; helium at fk_alpha and fk_alpha / 2, exact boxes 12 and 16, DMC box 32), the tests run small ones.

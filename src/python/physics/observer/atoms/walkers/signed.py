@@ -1,6 +1,6 @@
 """Many-electron signed walkers on the BCC four-link lattice.
 
-Implements Run 2264 (`CRY-NEW-29`, `CRY-NEW-30`, `CRY-NEW-31`):
+Implements Run 2264 (`ONE-029`, `ONE-030`, `ONE-031`):
   - Two-walker Helium (`1s^2`, `1s2s ^1S_0 / ^3S_1`, `1s2p ^1P_1 / ^3P`) using
     zero-time-step-error continuous-time lattice Green's Function Monte Carlo
     (CT-GFMC) on the discrete BCC links with small-box `L=12` exact-grid check
@@ -768,7 +768,7 @@ def helium_exchange_splittings(
     t_meas_ry: float,
     seed: int = 200,
 ) -> dict[str, Any]:
-    """The alpha -> 0 sweep of run 2264 (CRY-NEW-30): He I's 1s2s and 1s2p singlet-triplet splits from two signed
+    """The alpha -> 0 sweep of run 2264 (ONE-030): He I's 1s2s and 1s2p singlet-triplet splits from two signed
     walkers at each (box L, coupling alpha) of `points`, extrapolated to alpha -> 0 by weighted least squares and set
     beside NIST He I. The run's own grid (L alpha about 24: (128, 0.20), (160, 0.15), (208, 0.12), (256, 0.10),
     (320, 0.08), 1600 walkers) and its box check are in sims/run2264/lab_notes.md."""
@@ -989,7 +989,7 @@ def lithium_three_walker(
     t_meas_ry: float,
     seed: int = 300,
 ) -> dict[str, Any]:
-    """The alpha -> 0 sweep of run 2264 (CRY-NEW-31): three signed walkers for Li I (boson, 2S, 2P, 4S), two for Li II
+    """The alpha -> 0 sweep of run 2264 (ONE-031): three signed walkers for Li I (boson, 2S, 2P, 4S), two for Li II
     and one for Li III at each (box L, coupling alpha) of `points`, the ionization energies and the 2P - 2S gap
     extrapolated to alpha -> 0 beside NIST. The run's own grid ((96, 0.20), (128, 0.15), (192, 0.10), (256, 0.08),
     900 walkers) is in sims/run2264/lab_notes.md; the swap-sign audit is `swap_sign_audit`."""

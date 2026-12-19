@@ -77,7 +77,7 @@ def test_the_proton_mass_is_the_planck_mass_halved_sixty_three_and_a_half_times(
 
 @expected_failure("m_p/(6 pi^5) is 2.31e-5 heavier than CODATA's m_e, 2.1 times the mass's share of G's uncertainty "
                   "(1.1e-5): 6 pi^5 is 1.88e-5 low and m_p 4.3e-6 high; and 6 pi^5 is a count match, not derived "
-                  "(CRY-NEW-171)")
+                  "(ONE-171)")
 def test_the_electron_mass_is_the_protons_over_six_pi_to_the_fifth() -> None:
     """Target (CODATA 2022 m_e = 9.1093837139e-31 kg): m_p from the halvings (read by the proton) over the package's
     count m_p/m_e = 6 pi^5 (modem.demodulation.numbers.proton_electron_ratio), within the mass's share of G's
@@ -88,7 +88,7 @@ def test_the_electron_mass_is_the_protons_over_six_pi_to_the_fifth() -> None:
     assert abs(m / _value("electron mass") - 1) < _sigma_mass(), m / _value("electron mass") - 1
 
 
-@expected_failure("the bare holon weighs every root alike (config mass_ratio_mp_me: machine 1, CRY-NEW-178): m_e = m_p, "
+@expected_failure("the bare holon weighs every root alike (config mass_ratio_mp_me: machine 1, ONE-178): m_e = m_p, "
                   "1836 times CODATA's m_e")
 def test_the_electron_mass_is_the_protons_over_the_bare_holons_ratio() -> None:
     """Target (CODATA 2022 m_e): m_p from the halvings over the bare holon's m_p/m_e."""
@@ -141,7 +141,7 @@ def test_the_electrons_flips_per_tick_are_two_to_the_minus_seventy_five() -> Non
 # ---------------------------------------------------------------- 4: the halvings and the weak count, one constraint
 
 def test_the_weak_count_halved_is_two_to_the_minus_the_year() -> None:
-    """Target (run 2796, CRY-NEW-579; the bare alpha_G = 2^-127 of run 2530, exact in fractions):
+    """Target (run 2796, ONE-511; the bare alpha_G = 2^-127 of run 2530, exact in fractions):
     weak_per_day x 2^-gravity_halvings = 2^-ℶ, ℶ = 4ℸ = 120 the year (tick_laws.weak_count_halved, tick_laws.year).
     The two settings enter gravity's coupling only through this one number: for every u,
     alpha_G(u) = (1 - u^2)/(4ℸ) x weak_per_day 2^-gravity_halvings. Either setting changed alone breaks it (run this
@@ -172,7 +172,7 @@ def test_the_weak_count_halved_is_two_to_the_minus_the_year() -> None:
 
 
 def test_the_weak_and_the_electric_coupling_tell_the_points_of_the_relation_apart() -> None:
-    """What breaks the relation's level set back to one point (run 2796, CRY-NEW-579): along
+    """What breaks the relation's level set back to one point (run 2796, ONE-511): along
     weak_per_day x 2^-gravity_halvings = 2^-ℶ gravity's bare coupling does not move, but alpha_W = weak_per_day/ℸ and
     alpha_em(u) = alpha_W (1 - u^2)/4 double with every step, so the measured alpha_W and alpha_em (and through
     1/alpha_em the proton's screening of alpha_G) pin the weak count, and the relation then pins the halvings."""

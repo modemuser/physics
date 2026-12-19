@@ -1,6 +1,6 @@
 # Run 2532: 1920 put in; tested against Planck 2018 VI Table 2 with its errors (cells: area x holons; the cosmos)
 
-Searched first: CRY-NEW-346..349 (alpha_G = 2^-127 put in; Hubble sphere a hole; N alpha_G^2 = 1919.80).
+Searched first: ONE-331..349 (alpha_G = 2^-127 put in; Hubble sphere a hole; N alpha_G^2 = 1919.80).
 Data new: registry/data/planck2018_table2.csv (fetch_planck_table2.py: the paper's source from arXiv 1807.06209,
 14 MB, only ms.tex read, Table 2 parsed: 27 parameters x 6 data combinations, 68 per cent limits).
 Put in (asked for: 1920 into the code): the universe's count is 1920 machine combinations of Dirac's count,

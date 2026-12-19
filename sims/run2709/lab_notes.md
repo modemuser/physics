@@ -12,8 +12,8 @@ it the data's own blur (CODATA's expansion factor, and the rows that measure one
 two plain numbers: order (d) and digits (e).
 
 ## Searched first
-- physics-cloud registry: CRY-NEW-341 (run 2467, leading Lamb shift), CRY-NEW-443 (run 2703, every level, NIST),
-  CRY-NEW-444 (run 2704, NIST, 31 of 66 within), CRY-NEW-448 (run 2708, the 29 measured rows: 6 of 21 H within, 0 of
+- physics-cloud registry: ONE-326 (run 2467, leading Lamb shift), ONE-428 (run 2703, every level, NIST),
+  ONE-429 (run 2704, NIST, 31 of 66 within), ONE-433 (run 2708, the 29 measured rows: 6 of 21 H within, 0 of
   8 D). `grep -ri birge registry/ src/python/physics`: nothing; no Birge ratio anywhere in the package or records.
 - The source re-read from the paper, not recalled: Mohr, Newell, Taylor, Tiesinga, Rev. Mod. Phys. 97, 025002 (2025),
   arXiv:2409.03787v1 (pdftotext):
@@ -30,7 +30,7 @@ two plain numbers: order (d) and digits (e).
     Run 2708's 1.7 checked: right, and it applies to all 29 rows (and to the theory's B rows), to bring every
     residual of the whole adjustment (R_inf, r_p, r_d fitted) to 2 or less.
 
-New relative to CRY-NEW-448: the three fixes, the deuteron's polarizability, and the Birge ratio in three forms
+New relative to ONE-433: the three fixes, the deuteron's polarizability, and the Birge ratio in three forms
 with the data's own.
 
 ## Test list (first, seen red)

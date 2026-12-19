@@ -55,7 +55,7 @@
 | `chart_inner_range=(8, 50)` | `chart_left_out=2` | `observer.matter.test_crust` | 3.938e+08 | - |
 | `chart_inner=2` | `chart_layer=0.0` | `observer.matter.test_crust` | 2.632e+08 | - |
 | `chart_inner=2` | `chart_left_out=2` | `observer.matter.test_crust` | 2.632e+08 | - |
-| `fk_alpha=0.5` | `fk_dtau=0.125` | `observer.atoms.test_feynman_kac` | 2.454e+08 | rescued: physics.tests.observer.atoms.test_feynman_kac::test_CRY_NEW_27_signed_2p_and_u2_comparison |
+| `fk_alpha=0.5` | `fk_dtau=0.125` | `observer.atoms.test_feynman_kac` | 2.454e+08 | rescued: physics.tests.observer.atoms.test_feynman_kac::test_ONE_027_signed_2p_and_u2_comparison |
 | `strong_per_day=4` | `strong_reading=m_W` | `collision.test_collision_labels` | 1.124e+08 | - |
 | `chart_inner_range=(2, 20)` | `chart_left_out=0` | `observer.matter.test_crust` | 8.851e+07 | - |
 | `strong_per_day=2` | `strong_reading=m_W` | `collision.test_collision_labels` | 6.566e+07 | - |

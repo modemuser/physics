@@ -1,9 +1,9 @@
-# Run 2406 Report (records renumbered CRY-NEW-200 to 202 on merge; 194 to 196 were taken): The screen at tick level, E12's two views, and a C4 at every point
+# Run 2406 Report (records renumbered ONE-200 to 202 on merge; 194 to 196 were taken): The screen at tick level, E12's two views, and a C4 at every point
 
 Branch: `screen` (from `cloud` at `3781b570`).  
 Package changes: `src/python/physics/modem/screen.py`, `src/python/physics/tests/test_screen.py`.  
 Run folder: `sims/run2406/lab_notes.md`, `sims/run2406/out.txt`, `sims/run2406/probe_net.py`.  
-Records added: `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202` in `registry/results/crystal.jsonl` (and regenerated `docs/MAP.md`, `docs/SPINE-INDEX.md`).
+Records added: `ONE-200`, `ONE-201`, `ONE-202` in `registry/results/crystal.jsonl` (and regenerated `docs/MAP.md`, `docs/SPINE-INDEX.md`).
 
 ---
 
@@ -47,7 +47,7 @@ Records added: `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202` in `registry/results/
    - Because `s` is a `ring` root (`places = (1, 2)`, `ring = (0, -1, 1, 0, 0)`), `pi5(s) = 0` and `<s, b> = 0`; because `C4 s = s`, `<s, C4^-i b> = <C4^i s, b> = 0` for all `i = 0..3`. Both views annihilate `s`.
    - Comparison against candidates (exact `sympy` rational ranks on all 240 roots):
      - **Reading A (`particles.CSB5`, `CRY-975`, `CRY-978`)**: exact rank-1 match to **`ring[2] - ring[1]`** (difference between ring places 1 and 2).
-     - **`B - L` (`particles.b_minus_l`, `CRY-NEW-50`)**: distinct from every single `b_minus_l(., k0)` (`rank 2` for each `k0 = 0..4`), and an exact rank-1 match to **`(B - L)(1) - (B - L)(2)`**.
+     - **`B - L` (`particles.b_minus_l`, `ONE-050`)**: distinct from every single `b_minus_l(., k0)` (`rank 2` for each `k0 = 0..4`), and an exact rank-1 match to **`(B - L)(1) - (B - L)(2)`**.
      - **Reading B (`CRY-981`, `CRY-1548`)**: orthogonal to the `A3` of copies `span(a_7, a_8, -theta)` (`rank 3 -> 4`) and independent of Reading B's copy label (`rank 2` on the 128 matter roots; takes `{-1: 4, 0: 8, 1: 4}` identically on every copy `1..4, -1..-4`).
      - **`C4` (`machine.tick.generations`)**: fixed by `C4` (`C4 s = s`), constant along every `C4` orbit (`(0,0,0,0)` x126, `(+-1,+-1,+-1,+-1)` x56 each, `(+-2,+-2,+-2,+-2)` x1 each).
      - **20 neutral `ring` roots**: matches `+-s` uniquely (`{-2: 1, -1: 6, 0: 6, 1: 6, 2: 1}` on the 20 ring roots).
@@ -64,7 +64,7 @@ Records added: `CRY-NEW-200`, `CRY-NEW-201`, `CRY-NEW-202` in `registry/results/
 One un-tuned round in `sims/run2406/probe_net.py` (`128` BCC sites, tetrahedral links `S2_TAU`, `12` dictionary space steps):
 - **Probe A1 (retarded four-link window from a local `W` source)**: all 4 neighbour sites receive a single link each, reading strictly `'light'` or `'nothing'` across all 30 ticks (`30/90` at-rest deuteron, `28/92` moving deuteron, `62/58` forward hydrogen, `48/72` proton/electron, `58/62` neutrino, `66/54` `d^c`).
 - **Probe A2 (link-routed `C4` frames with `S4 = J/2 - I4` walk scattering)**: at step 1 (4 sites), all occupied sites are 1-link `'light'` (`4/4` deuterons/proton; `3 light + 1 nothing` hydrogen); at step 2 (10 sites), 2-link overlaps read `'body'` (`4 light, 6 body` for deuterons/proton; `6 light, 3 body, 1 nothing` hydrogen); by step 4 (29 sites), `S4` sign flips make most sites `'space'` (`24/29` at-rest deuteron, `23/29` moving deuteron/proton, `17/29` hydrogen).
-- **Probe B (`CRY-NEW-192`/`193` dictionary carrier field step `Phi(x,t+1) = W Phi(x,t) + sum_c ad(E_c) Phi(x - e_c, t)`)**: over steps 1..3, deuterons (`1->4->6`, `4->4->13` sites), proton (`4->7->15`), neutrino (`4->7->16`), and electron (`4->7->15`) stay `100%` `day_form='body'` while 1-frame `pi5` splits frontier sites into `'light'` and `'body'`; `hydrogen_fwd` gives `5/5` body at step 1, `6` body + `1` space at step 2, `21/21` body at step 3; `quark_dc` starts `6/6` `'space'` at step 1 and mixes (`15` body, `10` space) by step 3.
+- **Probe B (`ONE-192`/`193` dictionary carrier field step `Phi(x,t+1) = W Phi(x,t) + sum_c ad(E_c) Phi(x - e_c, t)`)**: over steps 1..3, deuterons (`1->4->6`, `4->4->13` sites), proton (`4->7->15`), neutrino (`4->7->16`), and electron (`4->7->15`) stay `100%` `day_form='body'` while 1-frame `pi5` splits frontier sites into `'light'` and `'body'`; `hydrogen_fwd` gives `5/5` body at step 1, `6` body + `1` space at step 2, `21/21` body at step 3; `quark_dc` starts `6/6` `'space'` at step 1 and mixes (`15` body, `10` space) by step 3.
 
 ---
 

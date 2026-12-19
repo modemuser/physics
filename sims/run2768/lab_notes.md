@@ -7,14 +7,14 @@ set, and we should include bit. And then the 2 disappears."
 
 Package: `src/python/physics/modem/stack/bit_readings.py` (new); a `reading` switch (an argument, no Setting) on
 `modem.screen.places.Places` and on `modem.stack.size_two.line_excess/link_path/link_excess`; `math.cube.over_bits` and
-`determinant(..., base='bits')`. Tests: `tests/modem/stack/test_bit_readings.py` (level 1, in run_all). Record CRY-NEW-556.
+`determinant(..., base='bits')`. Tests: `tests/modem/stack/test_bit_readings.py` (level 1, in run_all). Record ONE-489.
 
 ## Searched first
 
 `registry.py find`: "half norm bit", "own time square root velocity bit", "sqrt3/2 link body", "half cube side",
 "size two", "faster than light", "own time", "light-like tick", "bit velocity"; `seen.py` "half the bit", "own time sqrt".
 Built on, not redone: CRY-1557 (whole reading, tau = sqrt(1 - g^2), alpha the share of own time), CRY-1558, CRY-1587
-(sum g^2 = Q + 3s), CRY-1651 (Lean, tau^2 = -3), CRY-NEW-555 (run 2767), CRY-656 (two cones; (T/2, x) orthonormal;
+(sum g^2 = Q + 3s), CRY-1651 (Lean, tau^2 = -3), ONE-488 (run 2767), CRY-656 (two cones; (T/2, x) orthonormal;
 link body beta = sqrt3/2), CRY-794/CRY-065 (light at half a cube side). Nothing on the half-norm reading was found.
 
 ## Tested, targets first (seen red: the stub raised; then green or expected failure)
@@ -80,4 +80,4 @@ of the halves: alpha is the share of empty ticks, no longer also the share of ow
 - Standard order of the nine reflections; default link order; lone chronons and a fixed set of eight places.
 - The halves reading is not adopted and not a Setting; if adopted it is an ansatz (reaches: one link a step per tick;
   to_find: what fixes the unit <theta, theta>/2).
-- Record id CRY-NEW-556 taken from the brief; renumber at the train if it collides.
+- Record id ONE-489 taken from the brief; renumber at the train if it collides.

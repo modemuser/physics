@@ -1,4 +1,4 @@
-"""The full tick on E12 (modem.stack.e12_tick; CRY-1057, CRY-NEW-235). Experiments."""
+"""The full tick on E12 (modem.stack.e12_tick; CRY-1057, ONE-235). Experiments."""
 from __future__ import annotations
 
 import sys

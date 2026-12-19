@@ -4,13 +4,13 @@ The owner, 17 Dec: "meetings have a rule, but the rule is just demodulation, and
 
 ## Searched first
 
-- `registry.py find`: "meeting demodulation" (0), "demodulate meeting rewrite" (0), "positronium" (CRY-NEW-108, the
-  reduced mass only), "annihilation two photons" (0), "C parity photons" (0), "two lights back to back" (CRY-NEW-527,
+- `registry.py find`: "meeting demodulation" (0), "demodulate meeting rewrite" (0), "positronium" (ONE-108, the
+  reduced mass only), "annihilation two photons" (0), "C parity photons" (0), "two lights back to back" (ONE-460,
   523, 248, 246, 245), "pair annihilate light" (0), "readout injective lattice" (0), "bits linear root" (0).
-- `seen.py meeting demodulation`: CRY-NEW-546 (the four-way split) and run 2751's notes (root_reading moved into
+- `seen.py meeting demodulation`: ONE-479 (the four-way split) and run 2751's notes (root_reading moved into
   modem/demodulation). Nothing has read a meeting as demodulation, nor tested positronium's C selection or the
   lifetime ratio.
-- Built on: CRY-NEW-548 (the machine only ticks), 527 (the found meeting, switch meeting_rules), 523 (the lights +-u2,
+- Built on: ONE-481 (the machine only ticks), 527 (the found meeting, switch meeting_rules), 523 (the lights +-u2,
   C-odd, the forced Killing energy <v, v>), 535 (the bracket's scatter), 556 (the bit along the reader).
 - New relative to them: no meeting table at all; the outcome set is read off the joined day; the count of roots out
   is fixed by the forced energy; the C selection of positronium; the old rules as selections of demodulated outcomes.
@@ -34,7 +34,7 @@ state to D(G) (all of them, weighted by their ordered assignments to the two chr
 
 1. T1: every outcome keeps lattice sum, Q, T3, Y, colour (the labels are linear). HOLD.
 2. T2: two lights among e- e+'s outcomes at every phase; never one light (size 1 empty by injectivity); 511 keV and
-   back to back as in CRY-NEW-523. HOLD. The two-photon branching (count weights) is 1/120: target RED.
+   back to back as in ONE-456. HOLD. The two-photon branching (count weights) is 1/120: target RED.
 3. T3: para (C-even order sum) to two lights; ortho (C-odd) cancels on EVERY outcome (one joined day for both
    orders): no even lights (green) but no three lights either (red). Three lights impossible anyway: an odd number of
    +-u2 never sums to nought. Lifetime ratio red (ortho's rate nought).
@@ -77,7 +77,7 @@ state to D(G) (all of them, weighted by their ordered assignments to the two chr
 ## Limits
 
 - The rewrite is a function of the modem (rewrite(state, i, j)), not wired into the chronons engine.
-- Outcomes are roots only: Cartan (weight-nought) states, CRY-NEW-548's light H_a, are invisible to the day and would
+- Outcomes are roots only: Cartan (weight-nought) states, ONE-481's light H_a, are invisible to the day and would
   make the demodulation of any day unbounded.
 - The number of roots out is not in the day: 'energy kept' takes it from the forced energy, a law used as a rule
   (Setting meeting_by_demodulation, put in). Count weights are the obvious-or-all choice, not derived.

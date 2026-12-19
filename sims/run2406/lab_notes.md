@@ -10,10 +10,10 @@ Earlier records found and what is new relative to them:
 - `CRY-1550` (computed): over four frames at day level `(f(C4^i r))_{i=0..3}`, the 240 roots sort into 38 at rest, 2 zero, 144 time-like, 56 space-like, and 0 light-like.
 - `CRY-1564` (run 1941, computed): tick-level parallel path `V_t = sum_i g_t(C4^i alpha) n_i` over the 240 roots x 30 ticks (7200 steps): 3596 time-like, 1280 null (exactly the ticks with one active link `(0,0,0,+-1)`), 1020 space-like, 1304 zero; 0/240 roots pure light; matter roots have 3 space-like steps of type `(-1,0,0,1)` per day. What is new here: putting this tick-level window into `physics.modem.screen`, checking agreement with day-level `frames=4` on all day-level bodies, and running the census by `physics.particles.particle(r).name`, hydrogen, deuteron, helium-4, bare proton, and bare neutron.
 - `CRY-1602` (Lean proven): `vLink (C4 r) = linkTurnInv (vLink r)` on E12's links.
-- `CRY-NEW-188`, `CRY-NEW-189`, `CRY-NEW-190` (runs 2399, 2405): `arrives_as(v, frames=4)` reads the day sums over four frames (`frames=1` reads `pi5`, the charge image). Hydrogen as one root (`p(k)+e(l)`, `|k & l|=1`) is a body in 36 of 60 placements (18 forward, 18 backward), space in 18, nothing in 6; deuteron is a body in all 30 placements.
-- `CRY-NEW-191` (run 2405): `screen.two_views()` compares `pi5` (light view) and `v -> (f(C4^i v))_i` (body view): rank 4 each, rank 7 together, sharing hypercharge `Y`, with one unseen direction (0 on force carriers, `-1, 0, +1` inside matter multiplets, `-2..2` on the 20 ring roots). Open: what the unseen direction is among known gradings/charges, and whether tick-level views change the ranks.
-- `CRY-975`, `CRY-978`, `CRY-981`, `CRY-1548`: Reading A (tick's frame, `particles.CSB5` ring of five) vs Reading B (old labels, `COPYLAB` blocks of the joint / `A3` of `a_7, a_8, -theta`), plus `particles.b_minus_l` (`CRY-NEW-50`).
-- `CRY-NEW-192`, `CRY-NEW-193` (run 2405): one E8 field at every point of the 3+1 net and `physics.spacetime.dictionary` mapping the 12 carriers `tau_j - tau_k` onto the 12 space steps `n_(5-j) - n_(5-k)`.
+- `ONE-188`, `ONE-189`, `ONE-190` (runs 2399, 2405): `arrives_as(v, frames=4)` reads the day sums over four frames (`frames=1` reads `pi5`, the charge image). Hydrogen as one root (`p(k)+e(l)`, `|k & l|=1`) is a body in 36 of 60 placements (18 forward, 18 backward), space in 18, nothing in 6; deuteron is a body in all 30 placements.
+- `ONE-191` (run 2405): `screen.two_views()` compares `pi5` (light view) and `v -> (f(C4^i v))_i` (body view): rank 4 each, rank 7 together, sharing hypercharge `Y`, with one unseen direction (0 on force carriers, `-1, 0, +1` inside matter multiplets, `-2..2` on the 20 ring roots). Open: what the unseen direction is among known gradings/charges, and whether tick-level views change the ranks.
+- `CRY-975`, `CRY-978`, `CRY-981`, `CRY-1548`: Reading A (tick's frame, `particles.CSB5` ring of five) vs Reading B (old labels, `COPYLAB` blocks of the joint / `A3` of `a_7, a_8, -theta`), plus `particles.b_minus_l` (`ONE-050`).
+- `ONE-192`, `ONE-193` (run 2405): one E8 field at every point of the 3+1 net and `physics.spacetime.dictionary` mapping the 12 carriers `tau_j - tau_k` onto the 12 space steps `n_(5-j) - n_(5-k)`.
 
 Free run folder checked: `sims/run2406/` (`run2400`, `run2405`, `run249` exist).
 
@@ -29,7 +29,7 @@ Free run folder checked: `sims/run2406/` (`run2400`, `run2405`, `run249` exist).
 3. **Part 3 (Exploration — a C4 at every point on a BCC net, one round, no tuning):**
    - On a periodic `L = 8` BCC net (128 sites, 4 tetrahedral links `S2_TAU`, 12 space steps), test two parameter-free site-to-site rules:
      (A) frame-routed / BCC walk transport vs retarded four-link window;
-     (B) `CRY-NEW-193` dictionary carrier hop along the 12 space steps `Phi(x) -> W Phi(x) + ...` / carrier root hops, read through `screen.arrives_as`.
+     (B) `ONE-193` dictionary carrier hop along the 12 space steps `Phi(x) -> W Phi(x) + ...` / carrier root hops, read through `screen.arrives_as`.
    - `probe_net.py` stays in `sims/run2406/` because it is a one-round exploration probe rather than settled package structure (`CONTRIBUTING.md` section 3).
 
 ## Predicted (before running)
@@ -74,7 +74,7 @@ Free run folder checked: `sims/run2406/` (`run2400`, `run2405`, `run249` exist).
 ### Part 3: BCC net exploration (`sims/run2406/probe_net.py`, one round, no tuning)
 - **Probe A1 (retarded 4-link window from local `W` source):** strictly `'light'` or `'nothing'` at all 4 neighbours over all 30 ticks (`30/90` for `deuteron_rest`, `28/92` for `deuteron_move`, `62/58` for `hydrogen_fwd`, `48/72` for `proton`/`electron`, `58/62` for `neutrino_Lbar`, `66/54` for `quark_dc`).
 - **Probe A2 (link-routed `C4` frames with `S4 = J/2 - I4`):** step 1 frontier is 1-link `'light'` (`4/4` deuterons/proton; `3 light + 1 nothing` hydrogen); step 2 interior overlaps read `'body'` (`4 light, 6 body` for deuterons/proton; `6 light, 3 body, 1 nothing` hydrogen); by step 4 (29 sites), `S4` sign flips make most sites `'space'` (`24/29`, `23/29`, `17/29`).
-- **Probe B (`CRY-NEW-192`/`193` dictionary carrier field step):** deuterons (`1->4->6` and `4->4->13`), proton (`4->7->15`), neutrino (`4->7->16`), electron (`4->7->15`) stay `100%` `day_form='body'` over steps 1..3 while 1-frame `pi5` splits frontier sites into `'light'` and `'body'`; `hydrogen_fwd` is `5/5` body at step 1, `6` body + `1` space at step 2, `21/21` body at step 3; `quark_dc` starts `6/6` space at step 1 and mixes (`15` body, `10` space) by step 3.
+- **Probe B (`ONE-192`/`193` dictionary carrier field step):** deuterons (`1->4->6` and `4->4->13`), proton (`4->7->15`), neutrino (`4->7->16`), electron (`4->7->15`) stay `100%` `day_form='body'` over steps 1..3 while 1-frame `pi5` splits frontier sites into `'light'` and `'body'`; `hydrogen_fwd` is `5/5` body at step 1, `6` body + `1` space at step 2, `21/21` body at step 3; `quark_dc` starts `6/6` space at step 1 and mixes (`15` body, `10` space) by step 3.
 
 ## Slips and failed predictions
 - **S1 confirmed:** Light ticks (`1280` single-active-link `(0,0,0,+-1)`) appear for single roots while `0/240` are pure light.

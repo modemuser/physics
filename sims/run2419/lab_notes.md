@@ -3,7 +3,7 @@
 **Searched first.** CRY-824, CRY-827 (Lean: B - L kept by the sixteen's mass pairing), run 2320
 (`test_b_minus_l_is_a_cartan_charge`: B - L linear on the four families leaving out a ring place k0; B alone, L alone
 not; X roots carry B - L = +-2/3), tests on the plate's kept counts (`test_ring_counts_are_kept`,
-`test_passing_the_bit_keeps_every_additive_count_and_is_reversible`), CRY-NEW-213 (the world on E12's tick).
+`test_passing_the_bit_keeps_every_additive_count_and_is_reversible`), ONE-213 (the world on E12's tick).
 
 **Asked in the session.** Explicit conservation tests for the world; is there a baryon number, and is it kept?
 

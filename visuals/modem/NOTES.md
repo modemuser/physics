@@ -105,7 +105,7 @@ with no controls of their own (visuals/DROPPED.md says what came and what went):
 ## 18 Dec: the depth of the screen (the owner: "put it on the visualization underneath the screen as ... the depth of the holographic quasi-crystal")
 
 A panel of its own right under the screen's, `mp-p-depth` (drawDepth), the sandbox page sandbox/layered-screen.html
-rebuilt in the page's form; record CRY-NEW-525. Its numbers are tools/layers_3d.py's `data(DEPTH_RADIUS)`, from
+rebuilt in the page's form; record ONE-458. Its numbers are tools/layers_3d.py's `data(DEPTH_RADIUS)`, from
 physics.modem.screen.layers (imported, not copied): the points within R = 12 (the sandbox draws 16; 12 keeps the added
 data near 96 KB), each on the sheet of its depth k = Σ n_j mod 5, the edges (each one chronon's shadow, k → k + 1), the
 hidden plane with the four windows P, −φP, φP, −P and every point's hidden part.

@@ -8,7 +8,7 @@ What earlier records already hold:
 - `BOT-269` (proven, textbook): any step collapsing `k` states to one needs at least `log2 k` tape entries; noted in second read that the counting half is on the map while Landauer's `kT ln 2` heat cost per bit is missing without a temperature.
 - `CRY-1376` (by-hand): global dynamics is bijective; `kT ln 2` per mark/bit is a thermodynamic reading, not derived from the model without a thermal bath.
 - `CRY-2045` (computed): fibres of a one-tick snapshot are uniform under equal a priori weight, with bijection on global states.
-- `CRY-NEW-4`, `CRY-NEW-12`, `CRY-NEW-13`, `CRY-NEW-14`: 5-fold split `V_5 = V_(5,1) + V_(5,2)` with `K^2 = 5 P_5`; `Sigma` and `Lambda`; the `D4` 25-holon `C_ref44` bound state (`2T` cyclic triality flow); and the 240-root census (`r51/r52 in {phi^0, phi^(+-1), phi^(+-2)}`).
+- `ONE-004`, `ONE-012`, `ONE-013`, `ONE-014`: 5-fold split `V_5 = V_(5,1) + V_(5,2)` with `K^2 = 5 P_5`; `Sigma` and `Lambda`; the `D4` 25-holon `C_ref44` bound state (`2T` cyclic triality flow); and the 240-root census (`r51/r52 in {phi^0, phi^(+-1), phi^(+-2)}`).
 - What is NEW here: (a) systematic check of the odd half `D = W - W^-1` (eigenvalues `2i sin theta`) and whether `W -> W^-1` alters the `D4` triality flow of run 2254 or the 240-root golden rungs; (b) exact fibre growth on the `E_8` ball (`|x|^2 <= 8`) and zero-parameter Landauer-style bit counts and `kT ln 2` readings across phase/tick windows.
 
 ## Goal

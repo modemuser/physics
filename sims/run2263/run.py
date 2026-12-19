@@ -1,4 +1,4 @@
-"""Run 2263: Feynman-Kac atom on the four links, Wick rotation, signed 2p, and Helium [CRY-NEW-26..28].
+"""Run 2263: Feynman-Kac atom on the four links, Wick rotation, signed 2p, and Helium [ONE-026..28].
 
 Usage:
     PYTHONPATH=src/python .venv/bin/python sims/run2263/run.py

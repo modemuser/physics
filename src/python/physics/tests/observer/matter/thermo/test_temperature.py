@@ -19,7 +19,7 @@ from physics.observer import dictionary
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
-def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
+def test_ONE_260_temperature_in_the_holon_and_waves() -> None:
     """Holds on all 240 roots: the seesaw's ratio E_o/E_e equals (15 E - f s2)/(15 E + f s2) from the waves (steady x
     two), flips under one tick w, and is 1 (1/T = 0) on the 128 rest roots. Tick counts (E_0, Q) give w-invariant
     ratios in 7 classes (21/19 across all 240 roots)."""
@@ -59,7 +59,7 @@ def test_CRY_NEW_260_temperature_in_the_holon_and_waves() -> None:
 
 
 def test_no_linear_combination_of_clock_brightnesses_equals_tick_count_Q() -> None:
-    """Result (CRY-NEW-260): over all 240 E8 roots, no linear combination of the four clock brightnesses
+    """Result (ONE-260): over all 240 E8 roots, no linear combination of the four clock brightnesses
     b_d = |P_d a|^2 equals the tick's bit-carrying count Q. On (W, gluon, ring, e) the 4x4 brightness matrix is
     invertible (det != 0), uniquely fixing weights (1, 15, 10, 6); that unique combination E = b_1 + 15 b_2 + 10 b_3
     + 6 b_5 agrees with Q on 180 roots and differs by E - Q = 3 on all 60 Q and Qbar roots (each has one tick w
@@ -83,7 +83,7 @@ def test_no_linear_combination_of_clock_brightnesses_equals_tick_count_Q() -> No
     assert list(weights) == [1, 15, 10, 6]
 
 
-def test_CRY_NEW_261_temperature_on_the_screen_and_lens() -> None:
+def test_ONE_261_temperature_on_the_screen_and_lens() -> None:
     """Holds. On the screen over 60 ticks in 't mod 4', (c_0 + c_2)/(c_1 + c_3) equals E_o/E_e for every root;
     under the default order over a year (120 ticks) it is 1 (1/T = 0). At the lens of depth y, 1/T = -2y and Tolman's
     local temperature is T_loc = T_inf e^{2y}."""
@@ -119,7 +119,7 @@ def test_CRY_NEW_261_temperature_on_the_screen_and_lens() -> None:
         assert abs(t_loc - information.local_eps(eps=2.5) * (obs.omega / obs.alpha)) < 1e-13
 
 
-def test_CRY_NEW_270_temperature_newtonian() -> None:
+def test_ONE_270_temperature_newtonian() -> None:
     """Holds: in the slow/weak-field limit, 1/T = ln((1-u)/(1+u)) = -2u + O(u^3) and Tolman's
     T = T_inf (2 rho + M)/(2 rho - M) = T_inf (1 + M/rho) + O(M^2)."""
     import sympy as sp
@@ -140,7 +140,7 @@ def test_CRY_NEW_270_temperature_newtonian() -> None:
     assert abs(t_exact - Temp.weak_tolman(3.0, float(M_f), float(rho_f))) < 1e-7
 
 
-def test_CRY_NEW_320_temperature_of_two_holons() -> None:
+def test_ONE_316_temperature_of_two_holons() -> None:
     """Holds. Two holons keep one pair of sides, the sums (E_e^a + E_e^b, E_o^a + E_o^b), so the pair has one
     temperature 1/T = ln((E_o^a + E_o^b)/(E_e^a + E_e^b)): the mediant of the two ratios, so it lies between the two
     holons' temperatures, equal to both when theirs are equal, and 1/T = 0 for a pair of opposites. A recoil keeps both

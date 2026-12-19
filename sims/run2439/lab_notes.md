@@ -2,8 +2,8 @@
 
 **Searched first.** The lead (14 Dec): today a place sums its chronons' bits linearly,
 but the sum becomes one whole step on one link, so a place has one point and no phase; two routes to one screen point
-never add as waves. CRY-NEW-228 / -229 (the link order: one chosen way; 2716 balanced orders, 576 with equal shares,
-the uneven ones a common boost (f/8) N); HL-31 (the four waves of the bits); CRY-NEW-231 (nothing moves at light speed,
+never add as waves. ONE-228 / -229 (the link order: one chosen way; 2716 balanced orders, 576 with equal shares,
+the uneven ones a common boost (f/8) N); HL-31 (the four waves of the bits); ONE-231 (nothing moves at light speed,
 carriers have no range); Feynman's checkerboard (published relative: an i per change of direction on a 1+1 light
 cone gives Dirac's propagator).
 

@@ -18,7 +18,7 @@ The coordinator's search (brief, two sets of words):
 
 Read in the package before writing (what is new is relative to these):
 
-- run 2715 (CRY-NEW-509), tests/collision/test_collision_labels.py: R = N_c sum Q^2 (1 + alpha_s/pi) with the
+- run 2715 (ONE-443), tests/collision/test_collision_labels.py: R = N_c sum Q^2 (1 + alpha_s/pi) with the
   package's alpha_s; below charm +0.147 +- 0.056 (+2.6), above bottom +0.121 +- 0.081 (+1.5), charm to bottom reached.
 - particles.quark_angle.inverse_alpha_s (one loop, b_0 = 11 - 2 n_f/3 counted on the gluon roots, stepping at the
   thresholds m_c(m_c), m_b(m_b), m_t), particles.quark_colour.strong_anchor: 1/alpha_s = day/strong_per_day = 10 at

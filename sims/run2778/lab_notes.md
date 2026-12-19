@@ -9,19 +9,19 @@ on their targets. Fixed to `physics.modem.readout` (bits, counts); every xfail t
 ## Searched first
 
 - `registry.py find`: "gravity halvings", "proton Planck mass", "alpha_G 2^-127": no record. "hierarchy": 69 records,
-  all on the family hierarchy (CRY-NEW-72 to CRY-NEW-425: lens, tilt, rolling triangle), none on the Planck-to-proton
+  all on the family hierarchy (ONE-072 to ONE-410: lens, tilt, rolling triangle), none on the Planck-to-proton
   scale.
-- `seen.py`: "gravity_halvings": runs 2534, 2565, 2760 (the put-in, now an ansatz); "2^-127": CRY-NEW-346, -347 (run
-  2530, alpha_G = 2^-127 at the hinge, a count match on CODATA), CRY-NEW-552, run 2766 (the power-of-two uniqueness:
-  120/(1 - u^2) = 2^k has u = +-1/4, k = 7 and u = +-7/8, k = 9 only); "alpha_G": CRY-NEW-554 (run 2763, S = 2/3 is the
+- `seen.py`: "gravity_halvings": runs 2534, 2565, 2760 (the put-in, now an ansatz); "2^-127": ONE-331, -347 (run
+  2530, alpha_G = 2^-127 at the hinge, a count match on CODATA), ONE-485, run 2766 (the power-of-two uniqueness:
+  120/(1 - u^2) = 2^k has u = +-1/4, k = 7 and u = +-7/8, k = 9 only); "alpha_G": ONE-487 (run 2763, S = 2/3 is the
   proton's screening), run 2760 (the proton's read alpha_G within 0.38 sigma of G).
 - Package: config `gravity_halvings` = 120, kind **ansatz** (since 16 Dec; to_find: "a mechanism from the stack, one
   halving a tick of the year"); `gravity_full_turn` (ansatz, the screening's full turn); `tick_laws.gravitational_coupling`
   (2^-127 at u = -1/4), `screening.gravitational_coupling_read_by_the_proton` (2^-127 x 1.0048879, run 2760). The package's
-  m_p/m_e: config `mass_ratio_mp_me` says the bare holon gives 1 (mirror roots of equal weight, CRY-NEW-178);
-  `modem.demodulation.numbers.proton_electron_ratio` gives 6 pi^5 = 1836.118, "a count match, not derived" (CRY-NEW-171
+  m_p/m_e: config `mass_ratio_mp_me` says the bare holon gives 1 (mirror roots of equal weight, ONE-178);
+  `modem.demodulation.numbers.proton_electron_ratio` gives 6 pi^5 = 1836.118, "a count match, not derived" (ONE-171
   withdrew it from the list). No other m_p/m_e in the package.
-- Run 2777 (CRY-NEW-561): the tick-and-bit table, the hand flip m = (pi/2) flips a tick, the masses as expected failures.
+- Run 2777 (ONE-494): the tick-and-bit table, the hand flip m = (pi/2) flips a tick, the masses as expected failures.
 
 New here: the quantities as a tree grown from the tick (generations); the one-unit line and which picture the package
 forces; the mass scale read as the halvings (m_p/m_P = sqrt(alpha_G)), the flip rate per tick as 2^-n, and run 2777's

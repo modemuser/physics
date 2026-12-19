@@ -1,6 +1,6 @@
 # Run 2450: a body is two lights back to back; the box in space; the seesaw is the quantum numbers
 
-Searched first: CRY-NEW-245 to 247 (light, momentum, the seesaw and recoil). Plan (asked): close Einstein's box in
+Searched first: ONE-245 to 247 (light, momentum, the seesaw and recoil). Plan (asked): close Einstein's box in
 space, then inertial = gravitational mass by putting it in and seeing what breaks (not a heavy run).
 
 Slip in my plan: I called the box in space small. Under 't mod 4' each side is spread over two links and the link

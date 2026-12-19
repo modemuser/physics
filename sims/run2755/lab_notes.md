@@ -2,7 +2,7 @@
 
 Test-driven physics: the chapter is the targets. Every experiment the three evidence files rate S (small) became a
 test in the module of its subject, each stating its target and source, measured values read at source into
-registry/data/published.csv and served by physics.data.published (new). Record CRY-NEW-550. No physics module changed.
+registry/data/published.csv and served by physics.data.published (new). Record ONE-483. No physics module changed.
 
 ## Searched first
 
@@ -12,7 +12,7 @@ states the target: tests/established (Planck's w, test_the_equation_of_state_is_
 atoms/test_alpha_from_the_hinge (1/alpha(0) at one loop within the budget 0.03; the tighter target is new here),
 nuclei/test_few_body (run 2371, the light nuclei at m c^2/24: kept; the no-pin target with the day is new),
 particles/test_pmns_turn and test_mass_law_guesses (the angles and splittings: kept; delta_CP's NuFIT range and the sum
-below DESI are new). `scripts/registry.py find`: "proton decay" gives CRY-NEW-216, CRY-NEW-205, CRY-2091 (the
+below DESI are new). `scripts/registry.py find`: "proton decay" gives ONE-216, ONE-205, CRY-2091 (the
 meeting rule keeps B; no lifetime against Super-K); "shadow photon", "helium nucleosynthesis", "interference third",
 "quasar dipole", "strong CP theta": no record. `scripts/seen.py` with the same words: nothing on these targets.
 Every record id the corrected page cites was checked to exist with a status that allows its mark's letter.

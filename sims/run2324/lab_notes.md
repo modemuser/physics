@@ -6,7 +6,7 @@ registry 'like charges repel' (CRY-859: Coulomb's sign from i^2; CRY-872, Lean: 
 CRY-1373), 'electric force sign' and 'photon exchange attraction' (none), 'coulomb sign spin one' (CRY-1202: Coulomb's
 sign from the tick's bit, E = (3/2) g^2 g_a g_b K, no sign typed in; CRY-1204, run 1888: a source of rank k on the four
 links gives E = -2 g_k^2 c_a c_b <s_a, s_b>^k K(r), like time-like sources repel for odd k and attract for even k; rank
-two attracts all pairs alike; CRY-619 link phases), 'chronon pair charge light' (CRY-NEW-64: the photon's charge
+two attracts all pairs alike; CRY-619 link phases), 'chronon pair charge light' (ONE-064: the photon's charge
 operator sum_i <chi_i, a> = 6Y, <u2, a> = 2 T3, linear in the root). None of it is in the package. New here: the rule as
 a package function on E12's own four null links (spacetime.link_gram), the rank read from the coupling's degree in the
 root, the charges of electron, proton and nucleus from the roots, and the walkers' potential built from them.

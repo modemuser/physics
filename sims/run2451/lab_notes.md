@@ -1,7 +1,7 @@
 # Run 2451: the break: the seesaw of the ring modes (families)
 
-Searched first: CRY-NEW-248 (the seesaw is the quantum numbers: family-blind), particles.masses (field masses as ring
-modes k of the day's tables, run 2311), CRY-NEW-247 (the seesaw).
+Searched first: ONE-248 (the seesaw is the quantum numbers: family-blind), particles.masses (field masses as ring
+modes k of the day's tables, run 2311), ONE-247 (the seesaw).
 
 Tested: a particle is not one chronon; a family is a mode psi_k = sum_j w^{jk} a_j over the five ring places of a name
 (a_j = W^{6j} a_0). The seesaw forms Q_even, Q_odd (squared bits on even / odd ticks of a day) are kept by W^6, so a

@@ -56,7 +56,7 @@ run2257: Settings-driven Shannon/Jaynes entropic attraction, atom.score(), and c
 
 5. Exchange-rate consistency audit (eps = 1.0, M_horizon = 1.0, alpha = 2/3, omega = 1/3):
   H-027            | same_eps=True  | val=1.000000   | eps = k_B T ln 2 (given)
-  CRY-NEW-16       | same_eps=True  | val=1.000000   | eps (given in config)
+  ONE-016       | same_eps=True  | val=1.000000   | eps (given in config)
   WAL-015/H-100    | same_eps=True  | val=0.500000   | eps_inf = eps; eps_loc = eps * (omega/alpha) = eps / N
   WAL-013/Hinge    | same_eps=True  | val=0.500000   | dimensionless multiplier omega/alpha = 1/N
   H-028            | same_eps=False | val=0.027579   | ln(2) / (8 pi M)

@@ -12,7 +12,7 @@ from physics.observer.matter.thermo import information, kinematics as Kin
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
-def test_CRY_NEW_267_momentum_statistical() -> None:
+def test_ONE_267_momentum_statistical() -> None:
     """Holds: on the 240 E8 roots under Jaynes weights p_i propto 2^{-E_i/eps}, <p> = 0 for all eps > 0 and
     <p^2> -> 3 as eps -> inf. In the slow limit E = m + p^2/(2m) of E = m cosh phi, Jaynes gives P(p) propto
     exp(-p^2/(2mT)) with <p> = 0 and <p^2> = mT; boosted E - v p = (m/cosh y) cosh(phi - y)."""
@@ -37,7 +37,7 @@ def test_CRY_NEW_267_momentum_statistical() -> None:
         assert abs(disc["mean_p"]) < 1e-12 and abs(disc["mean_p2"] - m_val * T_val) < 1e-10
 
 
-def test_CRY_NEW_268_mass_statistical() -> None:
+def test_ONE_268_mass_statistical() -> None:
     """Holds: over all 240 roots, (m/B)^2 = 4 sigma_e sigma_o = Var(+-1) exact (the side shares); 1 on 128 rest roots, < 1 on 112 moving
     roots, 0 at u = +-1. In the slow Jaynes ensemble, <E> = m + T/2 and m = <p^2>/T."""
     import sympy as sp
@@ -70,7 +70,7 @@ def test_CRY_NEW_268_mass_statistical() -> None:
         assert abs(disc["mean_p2"] / T_val - m_val) < 1e-10
 
 
-def test_CRY_NEW_269_velocity_statistical() -> None:
+def test_ONE_269_velocity_statistical() -> None:
     """Holds: on a stream of B ticks, Var(u_hat) = (1 - u^2)/B = 4 alpha omega / B exact on all 240 roots and matches
     simulate_stream_window. In the slow Boltzmann ensemble, P(v) propto exp(-m v^2/(2T)) gives <v> = 0, <v^2> = T/m."""
     import sympy as sp
@@ -95,7 +95,7 @@ def test_CRY_NEW_269_velocity_statistical() -> None:
         assert abs(disc["mean_v"]) < 1e-12 and abs(disc["mean_v2"] - T_val / m_val) < 1e-10
 
 
-def test_CRY_NEW_333_distance_statistical() -> None:
+def test_ONE_323_distance_statistical() -> None:
     """Holds (run 2510). The ruler psi = 2 omega read from B ticks, psi_hat = 2 omega_hat with omega_hat a binomial
     share: unbiased, Var(psi_hat) = 4 alpha omega / B = (1 - u^2)/B, and relative to the ruler Var(psi_hat)/psi^2 = N/B
     with N = alpha/omega the clock. Checked by summing the binomial law exactly (B = 6 draws) on all 240 roots, with

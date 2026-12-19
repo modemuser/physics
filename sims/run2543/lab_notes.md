@@ -3,13 +3,13 @@
 ## Searched first
 - `registry.py find` "unification" (18), "GUT" (26), "3/8" (88): the 3/8 at full symmetry is proven (CRY-010, CRY-624:
   hypercharge forced by blindness to the colour and weak nodes, |Y|^2 = 5/6; CRY-436 Lean, k_Y = 5/3 on 16, 48, 64,
-  240 roots; CRY-NEW-64 the 3/8 as five chronon pairs and the W pair). CRY-438 (put-in, wave 6): "beta1, beta2, beta3
+  240 roots; ONE-064 the 3/8 as five chronon pairs and the W pair). CRY-438 (put-in, wave 6): "beta1, beta2, beta3
   read as 1-loop SM running coefficients". CRY-457: "direct E8 root-summed betas" (Lean, identities, no scale).
   CRY-1554: the hinge's alpha omega = 15/64 = 0.2344 against the measured angle; standard one-loop running from 3/8
   with (41/10, -19/6, -7) typed in and measured alpha_em(M_Z), alpha_s gives 0.2076. CRY-837: the desert's failure.
   CRY-840: induced couplings excluded for the framework's content (Dynkin sums 30, 30, 30 over the 248).
-- `registry.py find` "proton decay" (6): CRY-NEW-205 (the tick keeps every root's name, so no proton decays),
-  CRY-NEW-216 (B - L kept by E8, B and L alone only by the meeting rule; a rule making X roots breaks them with
+- `registry.py find` "proton decay" (6): ONE-205 (the tick keeps every root's name, so no proton decays),
+  ONE-216 (B - L kept by E8, B and L alone only by the meeting rule; a rule making X roots breaks them with
   Delta B = Delta L), CRY-467 (orbifold proton stability, Lean, old wave). "X boson": none. "leptoquark" (32): CRY-460
   (open: (B, L) vertex census, 144 leptoquark transitions violating, M_X^4 dimension-six scaling as a shape).
   "M_X": CRY-460, CRY-494 (parked). "proton lifetime": CRY-642 only (thirteen diamonds). "running coupling beta",
@@ -22,7 +22,7 @@
 - The package: run 2539 (`modem/screening.py`: `spin_weight`, `gauge_root_trace`, `colour_t3`,
   `strong_b0_from_roots`: b0 = 11 - (2/3) n_f from the gluon roots); run 2538 (the hinge's 1/128 read at M_Z);
   `modem/tick_laws.py`: alpha_W = 1/30, alpha_s = 3/30 = 1/10 (config weak_per_day, strong_per_day),
-  alpha_em = alpha_W (1 - u^2)/4 = 1/128 at u = -1/4. CRY-NEW-179: 1/alpha_s about 9.2 to 9.3 at the hinge from
+  alpha_em = alpha_W (1 - u^2)/4 = 1/128 at u = -1/4. ONE-179: 1/alpha_s about 9.2 to 9.3 at the hinge from
   the measured run (a guide). Run 2544 (parallel): six Higgs-shaped doublets, both places other than k0.
 - The data: `particles.measured` has no alpha_s(M_Z) and no sin^2 theta_W entry; it has the proton's mean life as a
   limit, S016T "p MEAN LIFE > 9 E29 years" (mode-independent). The p -> e+ pi0 partial limit of H-140 is not in the
@@ -104,7 +104,7 @@ Each 1/alpha_i is a straight line on the Mercator; every meeting is a whole frac
   "not evaded".
 - H-140 (proton lifetime against the X roots): if the X roots sit at the alpha_1 = alpha_2 meeting with the meeting's
   coupling, the proton lives 6.5e22 years, against > 9e29: excluded. At this alpha_X the mode-independent limit
-  needs M_X above 5.95e12 x (9e29/6.5e22)^(1/4) = 3.6e14 GeV, or the quark-lepton vertex forbidden (CRY-NEW-216's meeting
+  needs M_X above 5.95e12 x (9e29/6.5e22)^(1/4) = 3.6e14 GeV, or the quark-lepton vertex forbidden (ONE-216's meeting
   rule): state "not evaded" for the meeting of alpha_1 and alpha_2.
 - H-020: a unification scale and a proton lifetime are now stated; both fail. The running to 0.231 stays missing.
 
@@ -118,7 +118,7 @@ Each 1/alpha_i is a straight line on the Mercator; every meeting is a whole frac
   family and the other Higgs-shaped pairs all absent below the meeting. A two-loop run moves t by a few per cent, not
   4.8 in 1/alpha.
 - The hinge's couplings are taken as the couplings at M_Z (config "alpha_reading", run 2538, for 1/128); alpha_W = 1/30
-  and alpha_s = 1/10 are put-ins (weak_per_day, strong_per_day). With CRY-NEW-179's 9.2 for 1/alpha_3 the miss grows.
+  and alpha_s = 1/10 are put-ins (weak_per_day, strong_per_day). With ONE-179's 9.2 for 1/alpha_3 the miss grows.
 - tau ~ M_X^4/(alpha_X^2 m_p^5) is an order of magnitude: no hadronic matrix element, no mode, no mixing factors.
   The p -> e+ pi0 limit of H-140 is not in `particles.measured`; the mode-independent 9e29 years is the comparison.
 - The Julian year (365.25 days) is a unit written in the module, not a measured value.

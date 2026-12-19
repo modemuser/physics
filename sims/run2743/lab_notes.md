@@ -2,7 +2,7 @@
 
 Test-driven physics: the targets come first, as the chapter (tests/test_sides.py::test_the_machine_only_ticks, written
 by the coordinator and red on 19 meetings in machine/; tests/modem/test_meeting.py, written here first and seen red),
-then the physics in the package. Record CRY-NEW-548.
+then the physics in the package. Record ONE-481.
 
 The owner, 16 Dec: the bracket [E_a, E_b] is math; finding two chronons at one place is the modem's (places are the
 modem's); the event is the observer's; so the machine only ticks.
@@ -10,19 +10,19 @@ modem's); the event is the observer's; so the machine only ticks.
 ## Searched first
 
 The coordinator's search, two sets of words in both registries (`meeting modem places`; `plate world meet light
-vacuum`): CRY-NEW-538 (run 2742: light is the Cartan direction the condensate does not see), CRY-NEW-539 (run 2744:
-the tick's w^6 orbit vacuum, rho = 1 with the whole Cartan, the ring heavy only as an expected failure), CRY-NEW-532
-(the dictionary in layers), CRY-NEW-527 (run 2731: the found meeting wired into the plate, the world and the modem
-behind config.meeting_rules, 55 tests red under 'found', 30 of them 'no fusion, no merge'), CRY-NEW-518 (run 2724:
-meetings from the holon, the pigeonhole), CRY-NEW-523 (run 2728: one rule for light and bodies), CRY-NEW-514 and 515
-(CPT sweep, one arrow), CRY-NEW-516 (the machine holds no state, the chronons carry it), CRY-NEW-213 (the world on
+vacuum`): ONE-471 (run 2742: light is the Cartan direction the condensate does not see), ONE-472 (run 2744:
+the tick's w^6 orbit vacuum, rho = 1 with the whole Cartan, the ring heavy only as an expected failure), ONE-465
+(the dictionary in layers), ONE-460 (run 2731: the found meeting wired into the plate, the world and the modem
+behind config.meeting_rules, 55 tests red under 'found', 30 of them 'no fusion, no merge'), ONE-452 (run 2724:
+meetings from the holon, the pigeonhole), ONE-456 (run 2728: one rule for light and bodies), ONE-448 and 515
+(CPT sweep, one arrow), ONE-450 (the machine holds no state, the chronons carry it), ONE-213 (the world on
 E12's tick). In the package: machine/meetings.py (run 2724, 2725: the candidate pair maps, the Cartan meeting K),
 machine/photon.py (run 2728: the one rule, the found meeting `meet`), machine/plate.py (the plate's modes and the found
 meeting), machine/world.py (World.meet, _meet_two, _meet_found), machine/holons.py (HolonNet._meetings, meet_state),
 modem/places.py (the merge, MeetFrames), modem/meeting_fluid.py (run 2733: the bracket's whole meeting), machine/
 condensate.py (runs 2742, 2744), e8/bracket.py (bracket_of_roots, meeting_step). What is new relative to these: no
 module of physics/machine defines or reads a meeting; the modem's meeting reads its light through the vacuum of
-CRY-NEW-539 instead of H_(u2); the bracket's fusion under the found rule.
+ONE-472 instead of H_(u2); the bracket's fusion under the found rule.
 
 ## What is tested, and predictions (written before any code of the move or the light)
 
@@ -80,7 +80,7 @@ CRY-NEW-539 instead of H_(u2); the bracket's fusion under the found rule.
    sims/run2748/run.py without its reason); the two picture colours moved from machine/plate.py (10 -> 8) to
    modem/meeting_plate.py (0 -> 2) in the baseline.
 3. The meeting's light (tests/modem/test_meeting.py, red first: ImportError on all 10; now 13 ok, 1 expected failure).
-   With the tick's vacuum (CRY-NEW-539) and M_hk = sum_i |c_i|^2 <h, v_i><k, v_i> on the whole Cartan:
+   With the tick's vacuum (ONE-472) and M_hk = sum_i |c_i|^2 <h, v_i><k, v_i> on the whole Cartan:
 
        massless directions = span(A, G3, G8)   (3 of 8; W3 = H_(u2) not among them)
        H_a = e Q(a) A-hat + (g/cos theta_W)(T3 - (3/8) Q) Z-hat + ring,

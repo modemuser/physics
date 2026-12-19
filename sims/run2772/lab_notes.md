@@ -11,8 +11,8 @@ Code: `src/python/physics/observer/spacetime/freeze_out.py`; data:
 
 ## Searched first
 
-- `scripts/registry.py find meeting rate Friedmann` (124 records): checked `CRY-NEW-565`
-  (meeting read as demodulation), `CRY-NEW-550` (Answers page targets, 33 tests), `CRY-1807`,
+- `scripts/registry.py find meeting rate Friedmann` (124 records): checked `ONE-498`
+  (meeting read as demodulation), `ONE-483` (Answers page targets, 33 tests), `CRY-1807`,
   `CRY-1457` (contact process).
 - `scripts/registry.py find freeze-out recombination nucleosynthesis` (2 records): checked
   `CRY-1570` (run 1944, cold start vs measured history: no reading of time and length gives
@@ -20,9 +20,9 @@ Code: `src/python/physics/observer/spacetime/freeze_out.py`; data:
   (parked TopDown Big Bang / Saha target).
 - `scripts/seen.py freeze_out bbn meeting rate`: 1 hit in `registry/results/crystal.jsonl`
   (row 2549).
-- `tools/claim.py` on `CRY-NEW-513` (exact CP in all $W(E_8)$ reflection meetings; CPT of
+- `tools/claim.py` on `ONE-447` (exact CP in all $W(E_8)$ reflection meetings; CPT of
   forced variants; CP breaking needs a choice telling $\alpha$ from $-\alpha$),
-  `CRY-NEW-545` (CP broken only when a pair radiates into two distinct headings on $E_{12}$'s
+  `ONE-478` (CP broken only when a pair radiates into two distinct headings on $E_{12}$'s
   chronons), and `registry/established.json` `H-187` (Fields et al. 2020 $N_\nu$, Planck
   $\Omega_b h^2$, state `hollow`). `H-187` is not a record id in `registry/results/`.
 - Existing code read: `test_freeze_out.py`, `test_bbn_targets.py`, `data/fields2020_bbn.py`,
@@ -46,7 +46,7 @@ Code: `src/python/physics/observer/spacetime/freeze_out.py`; data:
    - package $n/p$ and $Y_p$ using the package's own neutron-proton step ($0.270\text{ MeV}$ in
      `pdg_views`) and deuteron binding ($1.76\text{ MeV}$ in `few_body`),
    - deuterium bottleneck $T_D = B_d / \ln(1/\eta)$,
-   - baryon-to-photon ratio $\eta$ from $W(E_8)$ reflection symmetry (`CRY-NEW-513`),
+   - baryon-to-photon ratio $\eta$ from $W(E_8)$ reflection symmetry (`ONE-447`),
    - Thomson cross section $\sigma_T = (8\pi/3)(\alpha \hbar / (m_e c))^2$ and Saha
      recombination freeze-out $\Gamma_T = H$.
 3. The four target tests in `test_freeze_out.py` against Fields et al. (2020), Weinberg /
@@ -73,7 +73,7 @@ Code: `src/python/physics/observer/spacetime/freeze_out.py`; data:
   conservation will give $n/p \approx 0.14$ (within 10% of $1/7$) and $Y_p \approx 0.245\text{--}0.250$
   (within $2\sigma$ of Fields et al. 2020), confirming the ODE itself.
 - **P4 (Baryon-to-photon ratio $\eta$ and $\mathrm{D/H}$)**: Since CP is exact in $W(E_8)$
-  meetings (`CRY-NEW-513`) and E12 radiation CP breaking (`CRY-NEW-545`) is not yet coupled to
+  meetings (`ONE-447`) and E12 radiation CP breaking (`ONE-478`) is not yet coupled to
   baryon-number violation or out-of-equilibrium freeze-out, `baryons_per_photon()` returns $0$,
   and `deuterium_to_hydrogen()` cannot compute residual deuterium (also lacking $d+d$ fusion
   cross sections). Both `test_the_baryons_per_photon` and
@@ -113,7 +113,7 @@ Young (JCAP 03 (2020) 010), and expanded
      $t_f = 1.704\text{ s}$, $n/p = 0.1408$ (within $1.4\%$ of $1/7$), and $Y_p = 0.2469$
      ($+0.5\sigma$ of Fields et al. 2020 Eq. 4).
    - **Baryons per photon $\eta$ and $\mathrm{D/H}$** (P4 HELD): `baryons_per_photon()`
-     returns $0.0$ from $W(E_8)$ CP exactness (`CRY-NEW-513`); `deuterium_to_hydrogen()`
+     returns $0.0$ from $W(E_8)$ CP exactness (`ONE-447`); `deuterium_to_hydrogen()`
      raises `ValueError` for $\eta = 0$ and missing $d+d$ fusion cross sections. Both targets
      stay `@expected_failure`.
    - **Recombination $z_*$** (P5 HELD): with $\eta = 0$, `decoupling_redshift()` raises
@@ -141,7 +141,7 @@ Young (JCAP 03 (2020) 010), and expanded
 - Missing package derivations keeping all four targets at `@expected_failure`:
   1. $m_n - m_p = 0.270\text{ MeV}$ (`pdg_views`) vs $1.2933\text{ MeV}$ (closes free
      neutron decay and inflates $n/p$ and $Y_p$).
-  2. No baryon-number freeze-out from $E_{12}$ radiation CP breaking (`CRY-NEW-545`) $\implies \eta = 0$.
+  2. No baryon-number freeze-out from $E_{12}$ radiation CP breaking (`ONE-478`) $\implies \eta = 0$.
   3. No $d+d$ nuclear fusion cross sections and $B_d = 1.76\text{ MeV}$ vs $2.2246\text{ MeV}$.
   4. No derived $T_0, \Omega_m, \eta$, and Saha $\Gamma_T = H$ misses Peebles' 3-level atom
      recombination / $\tau = 1$ even with Planck parameters.

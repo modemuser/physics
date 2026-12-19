@@ -1,7 +1,7 @@
 # Run 2330: one coupling read twice: what is left of the nuclear force's strengths and ranges
 ## Searched
 registry 'saturation', 'Yukawa range', 'meson', 'pion mass', 'scalar vector', 'nuclear matter', 'Fermi momentum': only
-CRY-NEW-112 (run 2329) on point; CRY-1993 (the walk's shells 2, 8, 20, 28, 50, 82 need r_v = g_v/g_s in [0.80, 0.85],
+ONE-112 (run 2329) on point; CRY-1993 (the walk's shells 2, 8, 20, 28, 50, 82 need r_v = g_v/g_s in [0.80, 0.85],
 both put in); CRY-2012 (candidates for r_v from alpha, omega; by hand: one field read by two densities with one coupling
 gives V/|S| = rho_B/rho_s > 1, no binding). Spin: CRY-766, CRY-1949, CRY-1950 (spin lives at the place, the sixteen's
 two modes, not in E8's labels; for bulk binding it enters only as the count four a place).

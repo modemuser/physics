@@ -7,13 +7,13 @@ test `physics/tests/particles/test_mixing_broken.py`. Reuses `physics.particles.
 
 `registry.py find CP phase` (5: CRY-157, CRY-350, CRY-351, CRY-837, CRY-848), `find Jarlskog` (16, the old
 top-down archive and target templates; none on the package's day), `find thirds order` (0), `find carrier mixing` (0),
-`find carriers modulation` (CRY-NEW-197: the tick's carriers are the forces, ranks 1 + 1 + 2 + 4; CRY-1757, CRY-1923),
+`find carriers modulation` (ONE-197: the tick's carriers are the forces, ranks 1 + 1 + 2 + 4; CRY-1757, CRY-1923),
 `find fixed order hand` (BOT-339 presumed: the three thirds of a tick in a fixed order; QUA-127, QUA-137: the body's
-cubic and the law of the fixed order under the cube's 48 symmetries), `find CKM third order` (CRY-NEW-395 is the only
+cubic and the law of the fixed order under the cube's 48 symmetries), `find CKM third order` (ONE-380 is the only
 hit on the package's tables), `find odd ticks crossed` (nothing on the Dirac tables); `seen.py CP phase CKM` (0),
 `seen.py fixed order thirds hand` (0).
 
-What stands and is not repeated: CRY-NEW-395 (run 2581): each Dirac table repeats on every even tick, odd ticks carry
+What stands and is not repeated: ONE-380 (run 2581): each Dirac table repeats on every even tick, odd ticks carry
 none on the sector's own-charge block; the ring's reflection keeps up and down alike up to one sign a family, so
 V = 1 + (2 x 2 rotation) and J = 0; the turn 2/9 only scales, the chronon's turn empties every table, X and gluon give
 nothing at second order with one Higgs meeting. CRY-837: a table commuting with the family cycle gives a permutation.

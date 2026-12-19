@@ -6,7 +6,7 @@ at the fused |u|,
 
     delta = (1 - u^2)/4.
 
-The fused vector has two pairs of whole counts over a day (modem.demodulation.two_pairs, CRY-NEW-433):
+The fused vector has two pairs of whole counts over a day (modem.demodulation.two_pairs, ONE-418):
 
     the sides  (E_e, E_o):  u_s = (E_e - E_o)/(E_e + E_o),  delta = sigma_e sigma_o   (the package's rule);
     the ticks  (E, Q):      u = (Q - E)/DAY,                 delta = alpha omega = E Q/DAY^2,

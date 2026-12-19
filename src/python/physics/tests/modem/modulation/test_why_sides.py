@@ -7,7 +7,7 @@
    asserts the miss. It turns green, and its mark goes, when the target is reached.**
 **4. Every brief to an agent opens with these four lines, copied verbatim.**
 
-The chapter (CRY-NEW-433's open lead). A vector v of the lattice has its day of bits g_t = <w^t v, theta>; the tick w
+The chapter (ONE-418's open lead). A vector v of the lattice has its day of bits g_t = <w^t v, theta>; the tick w
 splits the eight directions into the modem's carriers d = 1 (steady), 2, 3, 5 (modem.modulation), so the day is a sum
 of waves, g_t = sum_d <w^t P_d v, theta>. Two pairs of counts read it (modem.demodulation.two_pairs): the ticks (E, Q), how many
 ticks carry a bit, and the sides (E_e, E_o), the squared bits on even and odd ticks. The facts tested here, one block

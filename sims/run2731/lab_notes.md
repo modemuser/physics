@@ -7,14 +7,14 @@ retirements in machine.photon. Queue L (rewire and sweep), L2 (one set of labels
 
 ## Searched first
 
-The coordinator (brief): `meeting plate light rewire` and `labels light W photon`, both registries: CRY-NEW-524 (the
-meetings from E9's bracket, run 2727), CRY-NEW-523 (one rule for light and bodies, run 2728), CRY-NEW-520 (+-u2 is the
-W, not the photon), CRY-NEW-518 (meetings from the holon, run 2724), CRY-NEW-517 (hidden choices), CRY-NEW-516 (the
-machine holds no state), CRY-NEW-515 and CRY-NEW-513 (one arrow), CRY-2093, CRY-1631, CRY-1705, CRY-1697, CRY-1007;
+The coordinator (brief): `meeting plate light rewire` and `labels light W photon`, both registries: ONE-457 (the
+meetings from E9's bracket, run 2727), ONE-456 (one rule for light and bodies, run 2728), ONE-454 (+-u2 is the
+W, not the photon), ONE-452 (meetings from the holon, run 2724), ONE-451 (hidden choices), ONE-450 (the
+machine holds no state), ONE-449 and ONE-447 (one arrow), CRY-2093, CRY-1631, CRY-1705, CRY-1697, CRY-1007;
 in the private tree CRY-1824, CRY-1832, CRY-1833, CRY-1835, CRY-2056.
-Mine: `registry.py find found meeting switch plate world modem`: CRY-NEW-515, CRY-NEW-523, CRY-NEW-518, CRY-NEW-516,
-CRY-NEW-213 (the universe on E12's tick: a meeting the only way back), CRY-NEW-208, CRY-NEW-521, CRY-NEW-520,
-CRY-NEW-514 (the CPT sweep over every rule of motion), CRY-NEW-509. `seen.py ledger light retired put-in`: nothing on
+Mine: `registry.py find found meeting switch plate world modem`: ONE-449, ONE-456, ONE-452, ONE-450,
+ONE-213 (the universe on E12's tick: a meeting the only way back), ONE-208, ONE-455, ONE-454,
+ONE-448 (the CPT sweep over every rule of motion), ONE-443. `seen.py ledger light retired put-in`: nothing on
 retiring the ledger of light (CRY-1394, CRY-409, CRY-188 match on words only).
 Read whole: run 2728's and run 2727's notes, machine/photon.py, machine/plate.py (modes, hidden root, KIND, reverse),
 machine/world.py, modem/places.py (the merge), tests/machine/test_light_lead.py (the knock-out harness and its 25

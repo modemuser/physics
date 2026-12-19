@@ -1,10 +1,10 @@
 # run2354: inside the holon: what a deuteron fold costs on the modem's parts and on the day
 
 ## Searched first
-CRY-NEW-134 (run 2347: a deuteron holon acts as one nucleon in the swap), CRY-NEW-136 (run 2352: the rule that gives
+ONE-134 (run 2347: a deuteron holon acts as one nucleon in the swap), ONE-136 (run 2352: the rule that gives
 all eight closures: a root sits one higher when it would close a deuteron on the new place with a filled root),
-CRY-NEW-137 (run 2353: the swap between holons does not see the fold), CRY-NEW-129 (run 2345: brightness of the
-matter roots on the modem's parts), CRY-NEW-130 (run 2346: the day bits of a root), CRY-1935 (along a tick orbit only
+ONE-137 (run 2353: the swap between holons does not see the fold), ONE-129 (run 2345: brightness of the
+matter roots on the modem's parts), ONE-130 (run 2346: the day bits of a root), CRY-1935 (along a tick orbit only
 the deuteron step binds), CRY-240 (pair cost 1 + pairing).
 
 ## Computed

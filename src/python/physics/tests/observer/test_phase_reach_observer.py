@@ -37,7 +37,7 @@ def test_target_brewer_2019_one_tick_is_a_smaller_part_of_the_period_than_the_cl
 
 
 def test_target_brewer_2019_the_events_of_two_for_the_clocks_precision_fit_in_one_period() -> None:
-    """Target: a phase to the clock's 9.4e-19 of a turn costs l = 3 log_4(1/eps) events of two (CRY-NEW-508; the
+    """Target: a phase to the clock's 9.4e-19 of a turn costs l = 3 log_4(1/eps) events of two (ONE-442; the
     median target, modem.reach.letters_needed), and they fit in one period of the clock, l k t_P <= 1/nu, as long as an
     event of two takes k <= N ticks, N = 1/(nu t_P l). How many ticks an event of two takes is NOT fixed by the
     package (no function, no Setting): the result is the bound N, and it holds for both candidates the package's
@@ -47,7 +47,7 @@ def test_target_brewer_2019_the_events_of_two_for_the_clocks_precision_fit_in_on
     from physics.modem.modulation import tick_laws
     assert not [n for n in config.SETTINGS if "event" in n and "tick" in n], "ticks per event of two would be a put-in"
     l, N = ion_clock.events_needed(), ion_clock.ticks_per_event_bound()
-    assert 80 <= l <= 90, l                                       # 83 at 1e-18 of a turn (CRY-NEW-508)
+    assert 80 <= l <= 90, l                                       # 83 at 1e-18 of a turn (ONE-442)
     assert math.isclose(N * l, ion_clock.ticks_in_a_period())
     assert N > 1e26, N
     cands = ion_clock.candidates()

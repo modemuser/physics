@@ -9,8 +9,8 @@ The coordinator's search (brief: `test_paper appendix ledger`, `test_cache mutab
 lab notes, where test_cache caught a cached function annotated `dict` (now `Mapping`); the line in the diary that
 test_paper failed once before on the letter's count and appendix B. Mine (`scripts/registry.py find letter ledger
 switches`: nothing; `scripts/seen.py cached mutable freeze`: the same run 2728 line; `seen.py labels dictionary
-cheatsheet`: the dictionary's records, CRY-NEW-532, the rename of labels to dictionary). New here: none of it is
-physics; the papers' entries are new for runs 2741 (CRY-NEW-537), 2742 (538), 2744 (539), 2745 (540), 2747 (542),
+cheatsheet`: the dictionary's records, ONE-465, the rename of labels to dictionary). New here: none of it is
+physics; the papers' entries are new for runs 2741 (ONE-470), 2742 (538), 2744 (539), 2745 (540), 2747 (542),
 2748 (543), 2749 (544), 2750 (545), 2751 (546), 2752 (547), and the targets of 16 Dec (dark energy, the first cascade,
 freeze-out, ions and phonons, the white dwarf's core and cooling, the screen in E8's algebra, the three sides).
 
@@ -60,14 +60,14 @@ brought in step:
   quantum mechanics, relativity_bounds in Lorentz invariance, cosmology_bounds in the expanding universe,
   bbn_targets in the early universe, established_reached in the data sets (a whole list, like the scoreboard's).
 - The letter and the article's section 6: 391 not reached, 385 single, six that ask a whole list; each group's new
-  targets in a sentence; the screen's algebra sentence now says what run 2756 reached (CRY-NEW-551) and what is left.
+  targets in a sentence; the screen's algebra sentence now says what run 2756 reached (ONE-484) and what is left.
 - Appendix B: 17 rows added, the three reached rows of screen_algebra removed, counts and regenerate lines updated.
 - Four references added (aver2021, secrest2021, nagel2015, tang2018), each checked at Crossref.
 test_paper 46 passed; the letter and the article compile.
 
-HEAD's registry/results/crystal.jsonl has two records on one line (CRY-NEW-546 and CRY-NEW-551, run 2756), so
+HEAD's registry/results/crystal.jsonl has two records on one line (ONE-479 and ONE-484, run 2756), so
 test_marks stops at a JSON error; with the line split in a scratch copy, test_marks fails only on the nine typed
-standings (not this run's) and on paper/answers.tex's marks of CRY-NEW-549, the record run 2753 brings. The split is
+standings (not this run's) and on paper/answers.tex's marks of ONE-482, the record run 2753 brings. The split is
 not in this commit: the shared checkout holds uncommitted work on crystal.jsonl.
 
 The commit was refused once on test_turn: run 2755's test_relativity_bounds computes the laser's wave number

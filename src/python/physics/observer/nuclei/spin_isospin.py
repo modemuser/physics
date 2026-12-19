@@ -13,7 +13,7 @@ product with spin through the event of two (observer.nuclei.force.day_product.pa
                         by the isospin mirror. The loops over every choice stay as checks (*_by_choices, run 2588)
     SpinIsospin(A, Z)   the spin-isospin states of A nucleons with Z protons and the pair operators on them, built once:
                         both ground_pull and touching diagonalise its hamiltonian(relations)
-    crystal(k)          k deuterons on mutually touching pixels: spins 1, 0, 1, 0 (run 2398, CRY-NEW-186)
+    crystal(k)          k deuterons on mutually touching pixels: spins 1, 0, 1, 0 (run 2398, ONE-186)
 
 Put in: the spin split's share s (config). eigsh in touching: the lowest state of a Hamiltonian (law_the_thread).
 """
@@ -166,7 +166,7 @@ def pull_per_pair(A: int, Z: int) -> float:
 
 
 def cross_pull(A: int = 4, Z: int = 2) -> tuple[float, float]:
-    """(best, worst) pull per touching pair between two closed units, units of w (run 2397, CRY-NEW-185).
+    """(best, worst) pull per touching pair between two closed units, units of w (run 2397, ONE-185).
     A nucleon of one unit and one of another are distinguishable, and a closed unit holds each of the four
     spin-isospin states once, so a cross pair feels the pair operator traced over its 16 spin-isospin states:
     Tr(2 day exchange)/16 with day = (6b - 9/2) + 30 t.t', exchange = 1/2 + 2 s.s' leaves the scalar part only,

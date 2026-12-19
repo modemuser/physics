@@ -1,7 +1,7 @@
 # Run 2431: places as nested blocks (overlapping 2 x 2 squares; Margolus; blocks of blocks)
 
 **Searched first.** registry find (Margolus block; block renormalization Kadanoff; 2x2 block): see the search output
-in the chat; relatives: CRY-NEW-221 to 223 (places; nothing leaves; neighbour exchange thrown out: binding is sharing a
+in the chat; relatives: ONE-221 to 223 (places; nothing leaves; neighbour exchange thrown out: binding is sharing a
 place). The year is a 2 x 2 block of half-days on the four links (tests/test_universe: each link gets one half of the
 day over sixty ticks, the same half twice a year).
 

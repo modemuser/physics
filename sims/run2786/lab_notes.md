@@ -13,11 +13,11 @@ position inside any calculation; one step, synchronized.
 - CRY-1511 to CRY-1515, CRY-1564, CRY-1611 to CRY-1614, CRY-1721, CRY-1734 to CRY-1738 (modem.stack.frame): ONE root
   read four times, frame (f(C4^i a)), i = 0..3, under the turn of four; ladder F..F+3, <v, v> = -(3/4) T^2 + 5.
   CRY-1738: several roots' ladders added link by link (each root on all four links).
-- CRY-NEW-189, 190 (hydrogen over four frames of the turn of four), CRY-NEW-209 (the screen: four bits on the null
-  links give a point of R^(3,1)), CRY-NEW-191, 192.
+- ONE-189, 190 (hydrogen over four frames of the turn of four), ONE-209 (the screen: four bits on the null
+  links give a point of R^(3,1)), ONE-191, 192.
 - CRY-1619: four chronons that ALL meet (every product -1) do not exist in E8; at E12 four perpendicular roots do.
 - CRY-1724: four perpendicular electron roots: none.
-- CRY-NEW-567 (run 2783, modem.stack.headings): E12's form on the links Q(d) = |d|^2 - (sum d)^2.
+- ONE-500 (run 2783, modem.stack.headings): E12's form on the links Q(d) = |d|^2 - (sum d)^2.
 - Runs 2781, 2782 (modem.demodulation.meeting): the meeting is demodulation of the joined day; two-root sets with
   the sum a + b number 120, 28, 7, 1, 1 for <a, b> = -2, -1, 0, 1, 2.
 - modem.screen.meeting_rule (run 2728): the raster hop's rule (a walk, one link a tick): not used here (the brief: no

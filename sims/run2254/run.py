@@ -259,7 +259,7 @@ def main() -> None:
     # A nine-cell S_a has p0=0 + 8 mutually +1 roots, split into 5 still/day places {h1..h5} + 3 added {a1,a2,a3}.
     # Identify a nine-cell directly from PR == +1:
     p0_cands = [i for i in range(240) if PR[0, i] == 1]
-    # Actually find one of the two nine-cells containing the day's five chi (CRY-NEW-1):
+    # Actually find one of the two nine-cells containing the day's five chi (ONE-001):
     # First find the 5 chi whose sum is -b:
     five_sum_idx = [i for i in range(240) if P5 * col(R[i]) != sp.zeros(8, 1)]
     # Or construct the exact tick's five places from CRY-1834 / run2246:

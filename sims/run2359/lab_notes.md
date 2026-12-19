@@ -4,7 +4,7 @@
 registry: 'nucleus kinetic confinement', 'walk nucleon motion', 'zero point nucleus', 'deuteron hop walk', 'uncertainty
 confined nucleon', 'Schrodinger lattice', 'nonrelativistic walk', 'Laplacian raster', 'bound state walk': nothing on
 motion in a nucleus. Nearest: CRY-090 (Lean): the walk's slow envelope obeys i d_t psi = -(1/(8 nu)) Laplace psi, mass
-4 nu; QUA-007 (the step's kinetic term). New relative to CRY-NEW-141 (run 2357, static nucleons): nucleons move.
+4 nu; QUA-007 (the step's kinetic term). New relative to ONE-141 (run 2357, static nucleons): nucleons move.
 
 ## Built
 Each nucleon keeps its root (its day V) and walks over the holons of a region of the raster (fcc points with |x|^2 <= R2:

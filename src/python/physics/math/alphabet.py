@@ -19,7 +19,7 @@ The shares' formulas, for any two shares of one whole, written in alpha and omeg
     4 alpha omega = N psi^2 = 1 - u^2,  1/T = ln(alpha/omega)
 
 A root has two pairs of whole counts over a day (modem.demodulation.two_pairs, tests/modem/demodulation/test_two_pairs.py), and alpha, omega
-name only the first (the owner's rule, 15 Dec, CRY-NEW-433): its ticks (E, Q), alpha = E/(E+Q) the empty ticks,
+name only the first (the owner's rule, 15 Dec, ONE-418): its ticks (E, Q), alpha = E/(E+Q) the empty ticks,
 omega = Q/(E+Q) the ticks with a bit (alpha(), omega(), tick_shares(); E + Q = DAY on a root), alpha omega the
 observer's angle per tick. Its sides (E_e, E_o), B = E_e + E_o, have the side shares sigma_e = E_e/B,
 sigma_o = E_o/B (sigma_e(), sigma_o(), side_shares(); side_shares_from_u() the way down), u_s = sigma_e - sigma_o;

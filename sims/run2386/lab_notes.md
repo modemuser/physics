@@ -1,8 +1,8 @@
 # run2386: the Tjon line of the walk's pull
 
 ## Searched first
-CRY-NEW-172 (He-4 converged near 30.4 MeV without light at R2 = 16; about 5 per cent over-bound), CRY-NEW-169 (the
-ratios t/d, He-4/d), CRY-NEW-170 (one pull per pair for A = 3, 4), CRY-NEW-171 (x_d = 7/8 read off the deuteron).
+ONE-172 (He-4 converged near 30.4 MeV without light at R2 = 16; about 5 per cent over-bound), ONE-169 (the
+ratios t/d, He-4/d), ONE-170 (one pull per pair for A = 3, 4), ONE-171 (x_d = 7/8 read off the deuteron).
 The Tjon line (published, from memory): any short-range two-body pull puts B(t) and B(He-4) on one curve as its
 strength varies; measured point B(t) = 8.482, B(He-4) = 28.296 MeV.
 

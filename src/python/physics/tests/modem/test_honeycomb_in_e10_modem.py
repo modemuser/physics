@@ -1,4 +1,4 @@
-"""The icosahedral honeycomb {3,5,3} in E10's lattice (run 2734, CRY-NEW-530).
+"""The icosahedral honeycomb {3,5,3} in E10's lattice (run 2734, ONE-463).
 
 The modem's part of tests/math/e8/test_honeycomb_in_e10.py (18 Dec: math reads nothing of physics, and a test that reads
 the modem stands under tests/modem); the math stays in tests/math/e8/test_honeycomb_in_e10.py."""

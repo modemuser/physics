@@ -1,7 +1,7 @@
 # run2365: the seesaws written out: they close into one SU(4) (A3)
 
 ## Searched first
-CRY-NEW-144 (the tower p + e_L = 0, n + nu = 0, e_L + nu = e_R), CRY-NEW-145 (the W seesaw), CRY-NEW-148 (the W layer).
+ONE-144 (the tower p + e_L = 0, n + nu = 0, e_L + nu = e_R), ONE-145 (the W seesaw), ONE-148 (the W layer).
 Asked (the picture of 13 Dec): the four seesaws (p, e_L), (n, nu), (h, e_R), W in mathematics; is one combination
 missing?
 

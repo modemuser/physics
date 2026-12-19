@@ -1,6 +1,6 @@
 """The ring's scale, a vacuum without lepton number, one doublet, the Goldstones (run 2752).
 
-Run 2744 (test_ring_heavy, CRY-NEW-539) found the tick's orbit vacuum (a neutral Higgs root carried by w^6 through five
+Run 2744 (test_ring_heavy, ONE-472) found the tick's orbit vacuum (a neutral Higgs root carried by w^6 through five
 roots, ring parts summing to zero) with rho = 1 exactly and the whole Cartan of E8, the ring's four directions at the
 weak scale; the ring's own orbit (an A4, SU(5)') makes the ring heavy at a scale u it does not read, with
 rho - 1 -> 4 v^2/u^2 when one Higgs root mixes the Z with the ring. The targets, each a test with its source (written

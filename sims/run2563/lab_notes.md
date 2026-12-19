@@ -1,6 +1,6 @@
 # Run 2563: the machine sheet, concepts at their birth storeys
 
-The answer to the review of run 2559's machine sheet (record CRY-NEW-374). Four points: the core storeys E0..E9 on one
+The answer to the review of run 2559's machine sheet (record ONE-359). Four points: the core storeys E0..E9 on one
 page and E10..E16 as the extended storeys on a second; only three storey names (chronon E1, holon E8, the modem E9);
 rows as concepts in the order they are built, each at its birth storey as a formula, instead of values sorted by where
 they are counted (which crammed everything into E8); and rule 10 of the procedure: a number only as the output of a
@@ -10,11 +10,11 @@ Module `physics/machine_sheet.py`; tool `tools/machine_sheet.py` (writes `sheets
 `sheets/machine.pdf`); tests `tests/test_machine_sheet.py` (12 tests).
 
 ## Searched first
-- `registry.py find machine sheet`: the sheets' records CRY-NEW-251 (concepts by layers), CRY-NEW-365 (time as the
-  fourth link), CRY-NEW-370 (the audit of the big sheet), CRY-NEW-372 (the views sheet), CRY-NEW-374 (run 2559, the
+- `registry.py find machine sheet`: the sheets' records ONE-251 (concepts by layers), ONE-350 (time as the
+  fourth link), ONE-355 (the audit of the big sheet), ONE-357 (the views sheet), ONE-359 (run 2559, the
   machine sheet as it stood); the rest are old-map records that share the words only. `seen.py machine sheet`: the
-  same five lines in the map. `registry.py find concept birth`: CRY-NEW-370 and old-map records on other subjects.
-- New here relative to CRY-NEW-374: the rows are concepts with a birth storey each (`CONCEPTS`), tested against the
+  same five lines in the map. `registry.py find concept birth`: ONE-355 and old-map records on other subjects.
+- New here relative to ONE-359: the rows are concepts with a birth storey each (`CONCEPTS`), tested against the
   storeys themselves (series, first_numbers, the tick); the sheet is split into core and extended; the exploring
   names are gone; the numbers are a mark of their own (`\val`), each the output of the formula it stands in, once on
   the sheet, at most two an entry; lists of values are tested out.

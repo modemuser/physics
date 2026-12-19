@@ -20,7 +20,7 @@ question), CRY-1824 (a resting pair reaches the light pair in two sum-keeping re
 reversible assignment of the 63 resting pairs to pure pairs with one root a chronon), CRY-1832 (the ninth reflection's
 root made where two chronons combine), COS-122, CRY-647, CRY-1131.
 Mine: `registry.py find merge places fusion one point`: nothing on the merge as fusion.
-Read whole: runs 2719 (CRY-NEW-513: passing at the boundary forced, v0 = theta + w^-1 theta), 2720 (CRY-NEW-514: the
+Read whole: runs 2719 (ONE-447: passing at the boundary forced, v0 = theta + w^-1 theta), 2720 (ONE-448: the
 sweep; five CPT breaks), 2722 (the light meeting reads _SIGN only on sigma = 0 roots), 2723 (the clock is t mod 60);
 machine.plate (the meetings 'light', 'fuse', 'pass', BothWaysPlate), machine.world (annihilate, fuse), machine.reflect
 (hand-overs; E = E_even + E_odd, the seesaw's momentum E_even - E_odd), modem.places (the merge), modem.momentum (the

@@ -3,7 +3,7 @@
 ## Searched first
 8 Dec scratch bracket.py and fuse.py (not records): two roots add to one root iff a . b = -1; smallest squared length
 of a bare nucleus by (Z, N), only p, n and the deuteron are one E8; ways to nest u d, u u d, hydrogen. Records:
-CRY-062 (Lean: a meeting of two chi gives one chi), CRY-1888 (the bracket and Jacobi on the raster), CRY-NEW-134
+CRY-062 (Lean: a meeting of two chi gives one chi), CRY-1888 (the bracket and Jacobi on the raster), ONE-134
 (a deuteron holon acts as one nucleon in the swap).
 
 ## Asked

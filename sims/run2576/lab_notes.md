@@ -10,16 +10,16 @@ electron two hands` (0), `find family pairing ring place` (0), `find two hands f
 `find Yukawa` (52), `find leptoquark` (33); `seen.py Koide hands pairing`, `seen.py Yukawa root sum`. What stands and
 is not repeated:
 
-- CRY-NEW-384 (run 2570): u is fixed by the kind of root (Q 1/19, L 1/5, X 1/3, singlets and gauge 0); the leptons'
+- ONE-369 (run 2570): u is fixed by the kind of root (Q 1/19, L 1/5, X 1/3, singlets and gauge 0); the leptons'
   delta = 2/9 is X's alpha omega; the doublet's own u (6/25) and the summed-sides mediant (1/7) miss; no holon
   candidate gives a quark triple's delta; the measured triples and the one-loop running to one scale.
-- CRY-NEW-387 (run 2575): the sides are quadratic forms; summed sides are free parts, the sides of the summed vector
+- ONE-372 (run 2575): the sides are quadratic forms; summed sides are free parts, the sides of the summed vector
   are the parts fused; an electron's two hands fused, e_L (charge -1 root of L) + e_R (the root e), sit at |u| = 1/3 on
   the 30 pairs on different ring places and 3/5 on the 20 sharing a place; L + e^c gives 1/5 or 1/9. Open: which
   pairing is a family's own.
-- CRY-NEW-42, CRY-NEW-69 (runs 2282, 2313): the lifted day's Dirac block e|L(-1) on the standing doublet; the first
+- ONE-042, ONE-069 (runs 2282, 2313): the lifted day's Dirac block e|L(-1) on the standing doublet; the first
   order entries are 0 whenever the singlet's place is in the doublet's pair.
-- CRY-NEW-388 (run 2573): the families' spin 1/2 is the hypercharge chronon f = -6Y on the links.
+- ONE-373 (run 2573): the families' spin 1/2 is the hypercharge chronon f = -6Y on the links.
 - CRY-664, CRY-1214 (Lean): three events of two round a triangle give 1 + sqrt2 cos(2 pi k/3 + c), Q = 2/3 for every
   phase. CRY-1171: on the ring of nine the phase between generations is three hops; 2/9 needs one tick a step.
   CRY-1257 (guide, after the fact): shares (1/3, 2/3) give Q = 2/3 and delta = 2/9 if r^2 = omega/(2 alpha) in this
@@ -48,7 +48,7 @@ and every one of them fuses to |u| = 1/3.
    the package's mass table (e|L(-1), u|Q(2/3), d|Q(-1/3)), whenever the lifted day's Dirac block joins them (a
    non-zero entry): the Yukawa vertex as a root sum, b = a + h with h a standing root. No family convention enters:
    the rule takes every joined pair, whatever the ring places.
-2. The angle. The pair is fused into one vector (CRY-NEW-387's whole rule) and read by its sides: u = (E_e - E_o)/
+2. The angle. The pair is fused into one vector (ONE-372's whole rule) and read by its sides: u = (E_e - E_o)/
    (E_e + E_o) of a + b, and Koide's delta = alpha omega = (1 - u^2)/4: one tick of the observer's angle (the multiple
    1 of run 2570's three; a hop, 2/27, and the ring of nine, 2/3, miss the leptons). If the joined pairs of a sector
    carry more than one |u|, each value is a candidate and is counted.
@@ -104,7 +104,7 @@ corner can join a to b only if b - a is a standing root, <a, b> = 1, and for the
 one ring place. So the question of run 2575 (which pairing is a family's own) has this answer: in the convention C1
 (a family's L and e^c on a shared place) the day's Dirac mass never joins one family's two hands; it joins a left hand
 on the pair {a, b} to a right hand on a third place c, and the masses are ring modes over all 30 such pairs
-(CRY-NEW-42). Every one of them fuses to |u| = 1/3, so every mode carries delta = 2/9: no convention enters.
+(ONE-042). Every one of them fuses to |u| = 1/3, so every mode carries delta = 2/9: no convention enters.
 
 ### The same rule on the quarks (computed exactly; compared at both scales)
 

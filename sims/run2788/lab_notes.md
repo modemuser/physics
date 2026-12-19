@@ -1,6 +1,6 @@
 # Run 2788: a body as four chronons that travel together, and boosts from E12
 
-Builds on run 2786 (modem.body, CRY-NEW-570). The owner, after 2786: good science needs no permission; probe both leads.
+Builds on run 2786 (modem.body, ONE-503). The owner, after 2786: good science needs no permission; probe both leads.
 
 ## Searched first (registry.py find, seen.py; twice, different words)
 
@@ -8,10 +8,10 @@ Builds on run 2786 (modem.body, CRY-NEW-570). The owner, after 2786: good scienc
 "lorentz group E12", "boost four links", "automorphism of the form", "body never meets", "body positive products",
 "isometries form links", "velocity addition". What exists:
 
-- CRY-NEW-570 (run 2786, modem.body): the body of four, d = (f(a_1), .., f(a_4)), Q(d) = |d|^2 - (sum d)^2; the
+- ONE-503 (run 2786, modem.body): the body of four, d = (f(a_1), .., f(a_4)), Q(d) = |d|^2 - (sum d)^2; the
   connected-meeting reading gives 35.5 % time-like; no reflection of E8 keeps m^2 (only the 14 in the 28 roots of
   day sum nought).
-- CRY-NEW-567 (run 2783, modem.stack.headings): E12's form on the links, null headings counted.
+- ONE-500 (run 2783, modem.stack.headings): E12's form on the links, null headings counted.
 - BOT-070 (old map, proven, the older static chi): chi boosted alike keep their meetings; one boosted alone changes its
   meeting by cosh phi. The old chi, not today's chronon.
 - CRY-1352, CRY-1353, CRY-762 (old map): velocities add as rapidities add, on the walk's shell (continuous boosts).

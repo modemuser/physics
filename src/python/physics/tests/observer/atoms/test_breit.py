@@ -1,4 +1,4 @@
-"""Run 2745: two-body Breit-Pauli, two of the package's Dirac walkers exchanging one light (record CRY-NEW-540).
+"""Run 2745: two-body Breit-Pauli, two of the package's Dirac walkers exchanging one light (record ONE-473).
 
 The targets come first, each a test that states it:
   the current of the package's Dirac between its positive-energy spinors is Gordon's (convection 1/2, spin 1/2, g = 2;

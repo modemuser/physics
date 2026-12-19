@@ -1,4 +1,4 @@
-"""The bulk and its boundary quasicrystal (run 2730, CRY-NEW-526).
+"""The bulk and its boundary quasicrystal (run 2730, ONE-459).
 
 The observer's part of tests/math/e8/test_bulk_boundary.py (18 Dec: math reads nothing of physics, and a test that reads
 the observer stands under tests/observer); the math stays in tests/math/e8/test_bulk_boundary.py."""

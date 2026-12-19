@@ -1,7 +1,7 @@
 # Run 2408: the hour's pair, mu and xi (13 Dec 2026)
 
 **Searched first.** `physics.modem.modulation` (run 2297): a root's parts on the carriers d = 1 (steady), 2, 3, 5 of the
-tick, brightness |P_d a|^2 adding to 2; the lowest harmonic of a carrier (run 2299). Run 2407 (CRY-NEW-195, 196):
+tick, brightness |P_d a|^2 adding to 2; the lowest harmonic of a carrier (run 2299). Run 2407 (ONE-195, 196):
 labels ride on the rings of 3 and 5; the hour (gimel = 10 ticks) averages 2 and 5 and keeps 3; the three hours of a day
 show a quark's three colours in turn. Registry search 'carrier' with 'colour': CRY-212 to CRY-249 place colour among
 the copies (old labels); no record ties the carrier of three to colour in the tick's frame.

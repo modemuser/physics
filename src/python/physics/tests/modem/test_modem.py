@@ -110,7 +110,7 @@ def test_focus_limits() -> None:
 
 
 def test_the_observers_masses_are_the_focused_days_singular_values() -> None:
-    """run 2300 (CRY-NEW-91): the masses an observer at depth y sees are the singular values of the focused day,
+    """run 2300 (ONE-091): the masses an observer at depth y sees are the singular values of the focused day,
     heaviest first; at the configured depth (observer_depth) by default, and deep in (y = 40) those of the day D_1."""
     standing = [p.root for p in particles.all_particles() if dictionary.name(p) in ("L", "Lbar") and p.charge == 0]
     M = feynman.standing_corners(standing)
@@ -122,7 +122,7 @@ def test_the_observers_masses_are_the_focused_days_singular_values() -> None:
 
 
 def test_the_light_state_is_read_off_the_days_zero_modes() -> None:
-    """run 2301 (CRY-NEW-92): light_state reads the day's right and left zero modes exactly (Fractions) and
+    """run 2301 (ONE-092): light_state reads the day's right and left zero modes exactly (Fractions) and
     c^2 = (w^T D_2 v)^2 / (|w|^2 |v|^2); on D_1 = [[1, 1], [1, 1]], D_2 = diag(2, 0) the zero modes are (1, -1) up to
     scale and c^2 = 1. A day with no single zero mode is refused."""
     v, w, c2 = lens.light_state(np.array([[1, 1], [1, 1]]), np.array([[2, 0], [0, 0]]))
@@ -209,7 +209,7 @@ def test_the_nexus_with_the_lifted_tick() -> None:
 def test_the_fine_structure_constant_through_the_modem() -> None:
     """runs 2372, 2373: alpha_em = alpha_W sin^2 theta_W with sin^2 theta_W = alpha omega and alpha_W = 1/30 is
     (1 - u^2)/120 = cos^2 theta/120 = 1/(120 cosh^2 phi); the hinge u = -1/4 gives 1/128, the thirds 1/135, u = 0 gives
-    1/120, and hinge_of_fine_structure inverts alpha_em(u). Measured read-back (CRY-NEW-158): the MS-bar 1/alpha(M_Z)
+    1/120, and hinge_of_fine_structure inverts alpha_em(u). Measured read-back (ONE-158): the MS-bar 1/alpha(M_Z)
     of the 2022 edition (PDG 2024 GUT review, (93.4)) and CODATA alpha(0) sit at u^2 = 0.062141 and 0.124318. Target
     for 1/alpha(M_Z) and 1/alpha(0) lives in tests/modem/projection/test_reading_point.py."""
     import math
@@ -257,7 +257,7 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
 
 
 def _where_the_machines_coupling_is_seen() -> tuple[float, float, float]:
-    """run 2374 (CRY-NEW-160): the energy at which the coupling seen is the machine's 1/128 (modem.projection at the
+    """run 2374 (ONE-160): the energy at which the coupling seen is the machine's 1/128 (modem.projection at the
     hinge u = -1/4), on-shell at one loop: the leptons and the top screened in full (the PDG table's masses), the
     hadrons' delta_alpha_had5_mz at M_Z (data.pdg) run on as free quarks u d s c b (sum N_c Q^2 = 11/3) with the PDG's
     alpha_s(M_Z). Returns (the machine's 1/alpha, the energy in GeV, the 1/alpha seen there)."""
@@ -290,7 +290,7 @@ def _higgs_scale_today() -> str:
     gf, _, _ = codata.value("Fermi coupling constant")
     v_half = (2 * math.sqrt(2) * gf) ** -0.5
     pct = 100 * (E / v_half - 1)
-    return (f"run 2374 (CRY-NEW-160, CRY-NEW-591): on-shell with PDG's delta_alpha_had5_mz the coupling seen is "
+    return (f"run 2374 (ONE-160, ONE-523): on-shell with PDG's delta_alpha_had5_mz the coupling seen is "
             f"1/128 at {E:.1f} GeV at one loop, {pct:.1f} per cent above v/sqrt2 = {v_half:.1f} GeV, and at 88 GeV "
             "in MS-bar: the scale is scheme-bound")
 
@@ -332,14 +332,14 @@ def _hadrons_one_place_today() -> str:
     m_n_3 = si.convert(m_n, "MeV", "GeV") / 3
     scr_mn3 = S.pair_screening(MZ ** 2, m_n_3, 11 / 3, a0)
     sigma = (scr_mn3 - had_row.value) / had_row.error_positive
-    return (f"run 2376 (CRY-NEW-162, CRY-NEW-590): with PDG delta_alpha_had5_mz = {had_row.value:.5f}"
+    return (f"run 2376 (ONE-162, ONE-522): with PDG delta_alpha_had5_mz = {had_row.value:.5f}"
             f"({had_row.error_positive * 1e5:.0f}), all five quarks screen from {m_one * 1000:.1f} MeV "
             f"({100 * (m_one / m_n_3 - 1):+.1f}% from m_N/3 = {m_n_3 * 1000:.1f} MeV); m_N/3 screens "
             f"{scr_mn3:.6f}, {sigma:.1f} sigma from PDG")
 
 
 def test_the_hadrons_screening_read_backwards() -> None:
-    """run 2376 (CRY-NEW-162, CRY-NEW-590): the hadrons' screening at M_Z (delta_alpha_had5_mz, physics.data.pdg) read
+    """run 2376 (ONE-162, ONE-522): the hadrons' screening at M_Z (delta_alpha_had5_mz, physics.data.pdg) read
     backwards with the quark weights counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place
     294.7 MeV (vs m_N/3 = 313.0 MeV, -5.8%; m_N/3 screens 0.027488, -5.7 sigma vs PDG 0.02783(6)); with c and b at
     their PDG masses (Q004, Q005) the light three screen from 71.3 MeV (vs m_pi/2 = 69.8 MeV, +2.2%)."""
@@ -421,7 +421,7 @@ def test_the_proton_is_a_ball_over_the_ten_slots() -> None:
 
 
 def test_the_strong_reads_a_third_of_a_day() -> None:
-    """alpha_s = 3/ℸ = 3 alpha_W = 1/10 at the machine: the hour (CRY-NEW-182)"""
+    """alpha_s = 3/ℸ = 3 alpha_W = 1/10 at the machine: the hour (ONE-182)"""
     from fractions import Fraction
     from physics.machine.tick import DAY
     from physics.math.counts import HOUR
@@ -444,7 +444,7 @@ def test_the_strong_running_is_straight_on_the_mercator() -> None:
 
 
 
-def test_CRY_NEW_322_time_of_two_holons() -> None:
+def test_ONE_318_time_of_two_holons() -> None:
     """Holds. Two holons keep one clock: they are both back after k ticks exactly when k is a multiple of
     lcm(period a, period b), the pair's period (a divisor of the day, 30), and for a bonded pair a + b = c, a root, c is
     back whenever both are, so its period divides the pair's. Opposites share a period. Checked over all 240 x 240
@@ -480,7 +480,7 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
 
 
 def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
-    """Run 2530 (CRY-NEW-346). Facts of the machine's gravitational coupling alpha_G(u) = alpha(u) 2^-beth
+    """Run 2530 (ONE-331). Facts of the machine's gravitational coupling alpha_G(u) = alpha(u) 2^-beth
     (beth = 4 x 30 = 120, projection.body): at the hinge 2^-7 x 2^-120 = 2^-127, M_P/m_p = 2^63.5 = 1.3044e19
     (CODATA's 1.3012e19), and alpha_G / alpha_em = 2^-120 (measured targets in test_reading_point and
     test_layers_sheet)."""

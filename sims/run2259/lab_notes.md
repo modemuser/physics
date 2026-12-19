@@ -1,8 +1,8 @@
 # Run 2259: Base-layer two sides, stream Shannon temperature, and radial 1/r scaling
 
 ## Search and prior records
-- Searched `src/python/physics/` (`info.py`, `config.py`, `hinge.py`, `gravity.py`, `dictionary.py`) for `WAL-015`, `CRY-858`, `CRY-870`, `CRY-1326`, `CRY-1397`, `CRY-NEW-16`, and `CRY-NEW-17`.
-- `CRY-NEW-17` (run 2258) tested `alpha + omega = 1`, `N = alpha/omega`, and observer-side `eps_loc = eps * omega/alpha`, noting that `WAL-015/CRY-870` gave `1/T_c = ln(alpha/omega) = ln N`.
+- Searched `src/python/physics/` (`info.py`, `config.py`, `hinge.py`, `gravity.py`, `dictionary.py`) for `WAL-015`, `CRY-858`, `CRY-870`, `CRY-1326`, `CRY-1397`, `ONE-016`, and `ONE-017`.
+- `ONE-017` (run 2258) tested `alpha + omega = 1`, `N = alpha/omega`, and observer-side `eps_loc = eps * omega/alpha`, noting that `WAL-015/CRY-870` gave `1/T_c = ln(alpha/omega) = ln N`.
 - What is new here: separating the two sides cleanly (`machine` sharp 0/1 stream vs `observer` window statistics with unit `eps`), testing the exact Shannon-slope identity `1/T_stream = dh_nat/domega = ln(alpha/omega) = ln N = -2 phi`, checking negative `T_stream` near a body (`N < 1`, `omega > alpha`, inverted population; noted as a lead, not a result), and measuring radial scaling of `N(r)`, `phi(r)`, `1/T_stream(r)`, `T_stream(r)`, and `eps_loc(r)`.
 
 ## Goal
@@ -50,5 +50,5 @@ Reproduced identically (`diff sims/run2259/out.txt sims/run2259/out.rerun.txt` e
 
 ## Limits
 - Negative `T_stream < 0` near a body (`N < 1`, `omega > alpha`, inverted population) is recorded strictly as a lead/interpretation of `config.py`, not as a derived thermal result.
-- Radial field `u(r)` uses the harmonic scalar profile from `CRY-NEW-17` as an interpretation in `config.py`; full Einstein field equations for `u(r)` remain outside this check.
+- Radial field `u(r)` uses the harmonic scalar profile from `ONE-017` as an interpretation in `config.py`; full Einstein field equations for `u(r)` remain outside this check.
 

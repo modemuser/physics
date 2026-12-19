@@ -1,6 +1,6 @@
 # Run 2448: light, completely: its heading, its reflection, its emission, and Einstein's box
 
-Searched first: CRY-NEW-242 to 244 (reflection as a hand-over, bouncing pairs, the energy-momentum shape as tests),
+Searched first: ONE-242 to 244 (reflection as a hand-over, bouncing pairs, the energy-momentum shape as tests),
 run 2440 (light on one link), the earlier picture (a single frame is light-like, four frames a body).
 
 Geometry (by hand, checked in the tests): on E12's four null links (form eta = 1 - J) parity is P = J/2 - I,

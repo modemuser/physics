@@ -13,7 +13,7 @@ from physics.tests.targets import run_module
 
 
 def test_alpha_and_omega_are_the_tick_shares() -> None:
-    """The owner's rule (15 Dec, CRY-NEW-433): alpha and omega are the TICK shares only. On every one of the 240 roots,
+    """The owner's rule (15 Dec, ONE-418): alpha and omega are the TICK shares only. On every one of the 240 roots,
     of its day's E empty ticks and Q ticks with a bit (modem.demodulation.two_pairs.ticks), the alphabet's alpha = E/(E+Q),
     omega = Q/(E+Q); its side shares, of the squared bits E_e, E_o on even and odd ticks (modem.demodulation.two_pairs.sides),
     are sigma_e = E_e/B, sigma_o = E_o/B, B = E_e + E_o, under their own names; side_shares_from_u inverts the side u."""

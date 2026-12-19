@@ -1,9 +1,9 @@
 # run2392: the strong coupling run from the hinge to where it is strong
 
 ## Searched first
-CRY-NEW-178 (proton and electron mirror roots, machine ratio 1; the 1836 is binding), CRY-NEW-162 (quark screening from
-one place, m_N/3 = 313 MeV: a reading of the confinement scale), CRY-NEW-163 (the hinge E_h = 197 m_N = 185 GeV, put in;
-m_p/m_e needs its own route), CRY-NEW-158 (alpha_W = 1/ℸ at the hinge), CRY-345 (alpha_s as a target, open), MAT-111.
+ONE-178 (proton and electron mirror roots, machine ratio 1; the 1836 is binding), ONE-162 (quark screening from
+one place, m_N/3 = 313 MeV: a reading of the confinement scale), ONE-163 (the hinge E_h = 197 m_N = 185 GeV, put in;
+m_p/m_e needs its own route), ONE-158 (alpha_W = 1/ℸ at the hinge), CRY-345 (alpha_s as a target, open), MAT-111.
 New in the package: modem.screening.strong_inverse_coupling (one loop, b0 = 11 - 2 n_f/3, thresholds as arguments).
 ## What is tested
 1/alpha_s is a straight line on the modem's Mercator (ln mu), bent at each quark. From the hinge down, where does it
@@ -43,7 +43,7 @@ At the hinge (185 GeV) 1/alpha_s = 10 is 7 per cent off the window 9.27 to 9.40 
 falls at 208 GeV (one loop, SM b = 19/6), where 1/alpha_s = 9.46: the weak's ℸ and the strong's ℸ/3 do not hold at
 one energy. alpha_s = 3 alpha_W at 368 GeV, with 1/alpha_W = 30.29 there. The two places stand 337/208 = 1.62 apart
 (1.53 to 1.72 within one sigma): phi is inside, a loose guide only.
-In the code a 10 that is a third of the day: observer.py (run 2309, CRY-NEW-100): in the old labels the day vector is
+In the code a 10 that is a third of the day: observer.py (run 2309, ONE-100): in the old labels the day vector is
 b = -3 h_T3 - 3 h_Y - 2 h_c1 - 2 h_c2 + b_rest with <b_rest, b_rest> = 10 of <b, b> = 30. Other tens: the ten proton
 and ten neutron roots, the ten slots (pairs of five places), the 10 + 10 W roots between nucleons (slots.carrier_kinds),
 a family's 10 in 248 = (24,1) + (1,24) + (10,5) + (5b,10) + (10b,5b) + (5,10b).

@@ -1,9 +1,9 @@
 # Lab Notes — Run 2264
 
 ## Search (before writing or running)
-- `python3 scripts/registry.py find helium exchange splitting` -> matched 16 records (`CRY-202`, `CRY-473`, plus Run 2263 `CRY-NEW-26..28` in `registry/results/crystal.jsonl` covering two-walker Helium singlet/triplet ground state `1s^2` on `L=12` and `L=32`). None yet computed Helium `1s2s` or `1s2p` exchange splittings in the `alpha -> 0` continuum limit or Lithium three-walker shell structure against NIST `Li I/II/III`.
+- `python3 scripts/registry.py find helium exchange splitting` -> matched 16 records (`CRY-202`, `CRY-473`, plus Run 2263 `ONE-026..28` in `registry/results/crystal.jsonl` covering two-walker Helium singlet/triplet ground state `1s^2` on `L=12` and `L=32`). None yet computed Helium `1s2s` or `1s2p` exchange splittings in the `alpha -> 0` continuum limit or Lithium three-walker shell structure against NIST `Li I/II/III`.
 - `python3 scripts/seen.py lithium pauli swap` -> matched `CRY-772` / `CRY-785` (spin-vs-spatial exchange sign across two factors), `CRY-240` (two like particles in the web), `QUA-102` / `QUA-103` (exclusion rule and half-turn sign). None tested three-walker Lithium (`Z=3`, `1s^2 2s` vs `1s^2 2p`, `^4S`, and bosonic `1s^3` collapse) or audited whether spatial swap antisymmetry follows from `{a, -a}` spatial inversion in presence of `G(x_1 - x_2)`.
-- Prior related records: `CRY-NEW-26`, `CRY-NEW-27`, `CRY-NEW-28` (Run 2263). New relative to Run 2263:
+- Prior related records: `ONE-026`, `ONE-027`, `ONE-028` (Run 2263). New relative to Run 2263:
   1. Unification of `physics.fk` deterministic propagation onto `physics.thread.step`, plus ledger cleanup (`law_the_thread`, `kind="numerics"` with `cut_and_project_radius` restored to `'put in'`, and `law_coulomb_1_over_r` identity note).
   2. Discrete signed BCC walkers (zero-time-step-error continuous-time lattice GFMC, never a multi-electron 3D/6D/9D grid) for Helium `1s2s` (`1S0 - 3S1`) and `1s2p` (`1P1 - 3P`) splittings across multiple boxes and alphas extrapolated to `alpha -> 0` vs NIST `He I`.
   3. Three signed BCC walkers for Lithium (`Z=3`: bosonic `[3]`, `2S`, `2P`, `4S`, plus `Li II` 2-walker and `Li III` 1-walker) vs NIST `Li I/II/III`, plus explicit commutator audit showing swap antisymmetry is imposed by hand rather than derived from `{a, -a}`.

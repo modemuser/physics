@@ -5,7 +5,7 @@
 
 Earlier records:
 - `CRY-188` & `CRY-736` (`gravity.py`, `hinge.py`): at every place `u(rho) = M / (2 rho)` splits the local tick shares `alpha = (1 - u)/2`, `omega = (1 + u)/2` (`alpha + omega = 1`), giving clock `N = alpha / omega = (1 - u)/(1 + u)` and Newton acceleration `-grad N ~ M / rho^2`.
-- `CRY-858`, `CRY-111` (`H-100`), `CRY-NEW-16`: the single exchange rate surviving the audit is the Tolman-redshifted local bit price `eps_loc = eps * (omega / alpha) = eps / N`.
+- `CRY-858`, `CRY-111` (`H-100`), `ONE-016`: the single exchange rate surviving the audit is the Tolman-redshifted local bit price `eps_loc = eps * (omega / alpha) = eps / N`.
 - What is NEW here: putting `(alpha, omega)` directly into `config` as the base layer below the balls (`flat`, `harmonic_continuum`, `harmonic_bcc`), computing `eps_loc(r) = eps * omega(r)/alpha(r)` around a source (a proton writing bits), checking whether `-H * grad(eps_loc)` yields a `1/r` potential without putting in `-g K(r)`, and examining where signs, second-order corrections, and particle universality differ from Coulomb attraction.
 
 ## Goal

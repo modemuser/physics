@@ -14,7 +14,7 @@ ROWS	information	einstein	$S\le2\pi k_BRE/\hbar c$; horizon saturates $S/k_B=4\p
 ROWS	information	quantum	$S_{\mathrm{vN}}(\rho_A)=-\mathrm{Tr}(\rho_A\log_2\rho_A)=H_2(\frac{1+|\cos(\Delta/2)|}{2})\le1$ bit	test:thermo/test_surface_bits.py::test_information_in_quantum_von_neumann_entropy_of_reduced_state
 ROWS	information	newton	$H=\log_2 W$ bits; slow $H_2(\frac{1+u}{2})=1-\frac{u^2}{2\ln2}+O(u^4)$; $2\pi RE/\hbar c\to\infty$	test:thermo/test_surface_bits.py::test_information_in_newton_classical_shannon_and_slow_limit
 CONSTANTS	$c$	holons	$c=1$: opposites $a,-a$ radiate two null lights, $E=mc^2$	test:modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back
-CONSTANTS	$c$	waves	$c=1$: $|u|\le\tfrac13<1$ on clocks; a heading moves at $|dx|=dt$	test:modem/test_light.py::test_CRY_NEW_334_light_on_the_waves
+CONSTANTS	$c$	waves	$c=1$: $|u|\le\tfrac13<1$ on clocks; a heading moves at $|dx|=dt$	test:modem/test_light.py::test_ONE_324_light_on_the_waves
 CONSTANTS	$c$	lens	$c=1$: boost keeps $dt^2-|dx|^2=0$; proper $d\ell/d\tau=1$, coord $N/\psi^2=e^{-4y}\cosh^2y$	test:thermo/test_surface_bits.py::test_c_at_the_lens_keeps_null_cone_and_local_speed_one
 CONSTANTS	$c$	quantum	$c=h/(m\lambda_C)$	test:laws/test_views_of_the_basics.py::test_c_in_quantum_is_h_over_mass_times_compton_wavelength
 CONSTANTS	$c$	statistical	$\sigma=2\pi^5k_B^4/(15h^3c^2)$	test:laws/test_views_of_the_basics.py::test_c_in_statistical_is_in_the_stefan_boltzmann_constant

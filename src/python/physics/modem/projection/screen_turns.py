@@ -1,4 +1,4 @@
-"""The screen's turns (run 2734, CRY-NEW-530): which turns keep the layered screen's module, and Sigma on its plane.
+"""The screen's turns (run 2734, ONE-463): which turns keep the layered screen's module, and Sigma on its plane.
 
 The layered screen (physics.modem.screen.layers, run 2729) is sum_j n_j s_j, s_j the screen shadows of the day's five
 chronons; in the basis (s_0, s_1) its points have coordinates in Q(phi) (layers._grams, exact). A turn R by turn/m is

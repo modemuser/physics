@@ -3,7 +3,7 @@
 ## Search summary (before predictions)
 
 - `CRY-1888`: paths of two chronons close a triangle on $\Lambda_{E_8}$ exactly where the $E_8$ bracket $[e_\alpha, e_\beta]$ is nonzero ($2240$ triangles per holon; $6720$ directed/unordered pairs around $0$, three vertices per triangle).
-- `CRY-1056`, `CRY-644`, `WAL-161`, `CRY-095`: discrete quantum walks and bound edge states appear on 4-link $M$ and 1D horizons, while `CRY-NEW-9` (`run2251`) tested the **classical** bilinear bracket map $p_{t+1}(\gamma) \propto \sum_{\alpha+\beta=\gamma} p_t(\alpha) p_t(\beta)$ and found winner-take-all collapse on off-center clouds (caps die in 2 steps, hemispheres collapse to a single root $\alpha_0$) and closure on the $72$-edge $A_8$ nine-cell.
+- `CRY-1056`, `CRY-644`, `WAL-161`, `CRY-095`: discrete quantum walks and bound edge states appear on 4-link $M$ and 1D horizons, while `ONE-009` (`run2251`) tested the **classical** bilinear bracket map $p_{t+1}(\gamma) \propto \sum_{\alpha+\beta=\gamma} p_t(\alpha) p_t(\beta)$ and found winner-take-all collapse on off-center clouds (caps die in 2 steps, hemispheres collapse to a single root $\alpha_0$) and closure on the $72$-edge $A_8$ nine-cell.
 
 What is new: building **unitary** bracket-coin quantum walks $U = S C$ on the directed edge Hilbert space $\ell^2(\Lambda_{E_8}) \otimes \mathbb{C}^{240}$ (plus the bipartite `(holon, triangle)` Szegedy walk), computing their Bloch band structure across $\mathbb{T}^8$, infinite-lattice bound fractions $P_{\text{bound}}$ and spreading $\langle r^2(t) \rangle$, and finding the exact nullspace dimensions and real-space evolution of compactly supported bound eigenstates trapped on closed cells inside $\Lambda_{E_8}$.
 

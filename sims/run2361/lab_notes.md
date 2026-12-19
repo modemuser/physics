@@ -2,8 +2,8 @@
 
 ## Searched first
 registry: 'nucleon spin', 'spin doublet root', 'spin singlet triplet', 'exchange like pair', 'isospin nucleon': nothing
-for nucleons; spin on the map is the walk's (two chi at E12, BOT-102 to BOT-112). Run 2358 (CRY-NEW-142): the carriers
-between nucleon roots are 120 ring movers and the W root's 20 links. Run 2360 (CRY-NEW-144): the seesaw tower
+for nucleons; spin on the map is the walk's (two chi at E12, BOT-102 to BOT-112). Run 2358 (ONE-142): the carriers
+between nucleon roots are 120 ring movers and the W root's 20 links. Run 2360 (ONE-144): the seesaw tower
 p + e_L = 0, n + nu = 0, e_L + nu = e_R on all 30 links. Scratch table2.py of 8 Dec: like pairs pull X = 3 + 6 (a . b).
 
 ## Asked (exact)
@@ -48,6 +48,6 @@ root spin 1/2 (0, 4 or 6 of ten slots). S2 here repeats it (6 doublets of 10). A
 in across the modem as root x two-component spinor: nuclear J classes right, 10 of 14 J-parities), CRY-2006 (two
 chronons' event of two: the difference channel is the singlet, weight sin^2(Theta/2) = (1 - h1.h2)/2 with h = chi i
 conj(chi) the chronon's spin direction; Pauli's 2 per orbital), CRY-2037 (Bell from that singlet), CRY-005 (spin in
-E12's A3, orthogonal to E8). The record CRY-NEW-145 now says what is new and what is not.
+E12's A3, orthogonal to E8). The record ONE-145 now says what is new and what is not.
 
 Ported 13 Dec: the w root, the doublets and the exchange's loop sign now live in physics.matter.seesaws (w, loop_sign; tests in tests/test_seesaws.py). The best spin root (6 of 10) repeats CRY-1949 and is not ported.

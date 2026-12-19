@@ -5,12 +5,12 @@ One of three sheets that replace the skewed big sheet (with the machine sheet an
 `tools/views_sheet.py` (writes and compiles `sheets/views.tex`).
 
 ## Searched first
-- `registry.py find`: "cube of physics" 1 record (CRY-NEW-362, the cube in code, run 2545); "corner law" 2
-  (CRY-NEW-362, CRY-NEW-363 the rotated cube on the links); "kinematical algebras" 1 (CRY-NEW-364, run 2546: the c
+- `registry.py find`: "cube of physics" 1 record (ONE-347, the cube in code, run 2545); "corner law" 2
+  (ONE-347, ONE-348 the rotated cube on the links); "kinematical algebras" 1 (ONE-349, run 2546: the c
   axis as P1(F2), Carroll, Lorentz, Galilei, x = c^2, x -> 1/x as u -> -u); "Bronstein", "views sheet", "Okun cube":
   0 records. The plain word "cube" hits 193 records, nearly all old-map gate and lattice cubes, none a sheet.
 - `seen.py` "cube corner": old-map lines (the screw of period 3, the cube of neighbours), nothing on a sheet of views.
-- CRY-NEW-370 (run 2557, `unskew.py`) places the big sheet's view columns at cube corners and names "the views in u"
+- ONE-355 (run 2557, `unskew.py`) places the big sheet's view columns at cube corners and names "the views in u"
   as one of the unskewed sheets to build: this run is that sheet.
 - New here: the four axes in u on one page; every law of `cube.LAWS` placed on all four axes, c included; the named
   theories placed by laws or by algebras; the in-between laws on their edges; a check of `unskew.column_place`.

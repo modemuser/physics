@@ -1,6 +1,6 @@
 """Where the universe's 1920 comes from (run 2762): the structural counts that are 1920, and the target that the
 universe's count N alpha_G^2 is one of them for a reason, not read from Planck's H0 (config universe_combinations,
-put in by run 2532, CRY-NEW-352).
+put in by run 2532, ONE-337).
 
 Facts (guards, maths of the package's own objects):
   |W(E5)| = |W(D5)| = 2^4 5! = 16 x |W(E4)| = 16 beth;

@@ -1,4 +1,4 @@
-"""The full tick on E12 = E8 + L4 (CRY-1057 in Lean; CRY-NEW-235): what the tick does to a root and to the links.
+"""The full tick on E12 = E8 + L4 (CRY-1057 in Lean; ONE-235): what the tick does to a root and to the links.
 
 One tick, three forms on the same vectors (run 2443): the machine's w keeps E8's form; the modem's tick (restricted)
 keeps E8 with four mutually orthogonal null links (four E9 stacks); the full T_j keeps E12's form, where the links

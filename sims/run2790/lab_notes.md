@@ -18,9 +18,9 @@ Package: `physics.modem.coincidence` (new; imports `modem.interaction` and `mode
   meetings` (49), `find chronon density early` (24), `find baryon photon ratio` (78), `find four chronons meet body`,
   `find thirds fixed order hand CP`, `find CP exact reflections eta`; `seen.py coincidence chance chronons`,
   `seen.py space grows meetings density`. Nothing on chance coincidences of k chronons or on space made by meetings.
-  Relevant: CRY-NEW-573 (run 2789, closeness), CRY-1619 (Gram 3I - J), CRY-NEW-570 (the body of four), CRY-NEW-535 and
-  CRY-NEW-529 (meetings in a gas of walkers / chronons, two at a place), CRY-1579 (events cause events, a doubling
-  tree: an exploration, not space), CRY-357 (eta open), CRY-NEW-513 (CP exact for E8's reflections), BOT-339 and
+  Relevant: ONE-505 (run 2789, closeness), CRY-1619 (Gram 3I - J), ONE-503 (the body of four), ONE-468 and
+  ONE-462 (meetings in a gas of walkers / chronons, two at a place), CRY-1579 (events cause events, a doubling
+  tree: an exploration, not space), CRY-357 (eta open), ONE-447 (CP exact for E8's reflections), BOT-339 and
   QUA-127 on the old map (the thirds in a fixed order and the hand).
 - In the package: no density of chronons per place, no age in ticks, no map from a density to a temperature;
   observer.cosmos counts the universe's mass in proton masses (ansatz universe_combinations), not chronons.
@@ -69,7 +69,7 @@ exact in the census, so bodies alone need a reading that selects the forward set
 Red first (no module): 14 FAIL, 1 xfail. After the correction the target set was rewritten (equal numbers became a
 stated fact; seven targets added); green: 16 ok, 7 expected failures (26 s).
 
-## Results (record CRY-NEW-574)
+## Results (record ONE-506)
 
 - C1 the ladder (exact counts): all-meeting k-sets of the soup 56064, 229136, 221760, 34560, 5760 for k = 2..6, none
   for k = 7. The E12 norm of every sum is k(3 - k) = 2, 0, -4, -10, -18: the coordinator's ladder holds for the norm,

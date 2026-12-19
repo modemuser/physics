@@ -5,10 +5,10 @@ The owner (16 Dec): "put everything that makes sense into an ansatz, like the co
 ## Searched first
 
 - `scripts/registry.py find cosine reader`, `find half-norm bit velocity`, `seen.py cosine reading`, `seen.py bit reading ansatz`:
-  the reading is CRY-NEW-556 (run 2768: the bit read in the unit of a root's half-norm, h = g/2, there called
-  'halves'), with CRY-NEW-555 (run 2767: one link a step red under the whole reading), CRY-1557 (the whole reading,
+  the reading is ONE-489 (run 2768: the bit read in the unit of a root's half-norm, h = g/2, there called
+  'halves'), with ONE-488 (run 2767: one link a step red under the whole reading), CRY-1557 (the whole reading,
   alpha the share of own time), CRY-1651 (tau^2 = -3 on the 60, Lean). No earlier Setting for the reading of the bit.
-- What is new here relative to CRY-NEW-556: the reading becomes the ledger's ansatz `bit_reading` (value "cosine"), the
+- What is new here relative to ONE-489: the reading becomes the ledger's ansatz `bit_reading` (value "cosine"), the
   default of `Places` and of the readers comes from config, and the switch of the default is measured on every test
   that uses `Places` or the bit as a step.
 
@@ -26,7 +26,7 @@ reading="whole" passed explicitly.
 
 ## Prediction (before the switch)
 
-Under the cosine reading every place's path is half the whole path started at twice the place (linearity, CRY-NEW-556),
+Under the cosine reading every place's path is half the whole path started at twice the place (linearity, ONE-489),
 and a place's energy is sum h^2 = (sum g^2)/4. So: (a) the one-link-a-step targets turn green under the default;
 (b) tests that read places' coordinates or energies as whole numbers, or start two bodies one link apart to make them
 meet, may turn red; (c) the counts E, Q, alpha, omega, N and every law resting on them do not move (v = 0 iff g = 0).

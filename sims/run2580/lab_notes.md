@@ -2,7 +2,7 @@
 
 ## Searched first
 
-- Run 2574 (`particles/measured.py`, CRY-NEW-389): the PDG's REST service and its summary tables carry only |V_cb|
+- Run 2574 (`particles/measured.py`, ONE-374): the PDG's REST service and its summary tables carry only |V_cb|
   (S052, one channel) and |V_tb| (Q007A02); the other seven magnitudes, the Wolfenstein parameters, J, alpha_s(M_Z)
   and alpha(M_Z) are in the review, which the service does not serve.
 - Run 2568 (`particles/pdg_views.py`, `no_pdg_value()`): alpha_s(M_Z) and alpha(M_Z) are predicted but have no row.

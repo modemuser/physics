@@ -3,7 +3,7 @@
 A way is a choice of link at each of n ticks (4^n ways). A chronon starts as a root at place 0 and after a way is
 v_w = T_(j_n) ... T_(j_1) v_0, with the full tick of modem.stack.e12_tick (or the modem's restricted tick, as a control).
 The observer's clock is the full tick over one period of the default link order, P; its eigenvalues on the unit circle
-are the observer's phases (CRY-NEW-238). The amplitude of a way is the phase of its projection on a left eigenvector of
+are the observer's phases (ONE-238). The amplitude of a way is the phase of its projection on a left eigenvector of
 P for one circle eigenvalue: the projection removes the stretch's directions, keeping only the phase removes growth on
 the circle. Ways are grouped by place (the link part of v_w): at a place S = sum of the amplitudes, I = |S|^2 / n.
 Readings, not forced: the clock's period, which circle eigenvalue, phase only.

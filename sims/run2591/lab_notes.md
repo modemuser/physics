@@ -5,10 +5,10 @@ Code: `physics.particles.anomalous_moment` (wraps `physics.particles.feynman`, n
 
 ## Searched first
 
-`registry.py find anomalous moment` (1: CRY-NEW-341, the Lamb shift, where the 3/8 of the anomalous moment is put in),
+`registry.py find anomalous moment` (1: ONE-326, the Lamb shift, where the 3/8 of the anomalous moment is put in),
 `find g-2` (4 hits on the words, none on the moment: CRY-647, CRY-709, CRY-2024, CRY-2025), `find Schwinger` (2:
 CRY-448, a parked top-down archive; CRY-666, the walk's pair creation in a field, the Schwinger exponent; neither the
-moment), `find histories corners` (0), `find magnetic moment` (0); `seen.py anomalous moment` (only CRY-NEW-341 and run
+moment), `find histories corners` (0), `find magnetic moment` (0); `seen.py anomalous moment` (only ONE-326 and run
 2467), `seen.py Schwinger alpha 2 pi` (0), `seen.py signed histories photon` (0). In the package: `modem.walk_spin`
 (run 2573) has the walk's Gordon split, sum x x j = 2 S/tan m, g = 2 (`gordon_ratio`); `modem.angular_momentum` (run
 2571) the screen's turn of a root (`screen_spin`); `light` (run 2275) the photon as six pairs of a root with its

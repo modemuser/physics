@@ -16,7 +16,7 @@ angle. Nothing in E8, E9 or the tick says yet why a share of the projection shou
 lead is run 2742's light: W3 = sin theta_W A + cos theta_W Z has shares 3/8 photon, 5/8 Z, the same pair (omega, alpha).
 A Fraction in its place reads at that omega instead (the take-a-put-in-out probe).
 
-The slide (CRY-NEW-158's open, what moves u with the energy scale): read at M_Z, carried down by the package's one-loop
+The slide (ONE-158's open, what moves u with the energy scale): read at M_Z, carried down by the package's one-loop
 screening (modem.translation.screening, the modem's way), and read back, u(mu) = -sqrt(1 - ℶ alpha(mu)). It is QED's running
 re-read; steady_slide is the probe of a slide with a law of its own (phi = atanh u straight in ln mu).
 """

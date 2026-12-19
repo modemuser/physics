@@ -115,7 +115,7 @@ Targets (test_collision_targets, 6 expected failures): charmonium levels, bottom
 
 Searched first (the coordinator's brief, two sets of words): `registry.py find plate fuse hidden` (CRY-1821, CRY-1829,
 CRY-1835, CRY-2045, CRY-2049 among 11) and `registry.py find unstep reversible plate` (CRY-1811, CRY-1812, CRY-1815,
-CRY-1816 among 14), with `seen.py` on both; the defect itself is this run's failed prediction above (CRY-NEW-509).
+CRY-1816 among 14), with `seen.py` on both; the defect itself is this run's failed prediction above (ONE-443).
 New here relative to those: the plate's fuse rule made reversible through any number of fusions of one chronon.
 
 Seen red first: `test_target_every_fusion_on_the_plate_wakes_whole` xfail (26 second fusions in 60 ticks; the visible

@@ -1,6 +1,6 @@
 """Where E_n's turn stretches: its forward and backward directions written on the null links (run 2412).
 
-Above the stack the turn of all n reflections has a largest eigenvalue lambda_n > 1 (CRY-NEW-58): one null direction
+Above the stack the turn of all n reflections has a largest eigenvalue lambda_n > 1 (ONE-058): one null direction
 v+ grows by lambda each step forward, another v- grows by lambda each step back. Written on the n - 8 null links
 (spacetime.null_links, n_1 = -delta), after projecting away E8's part, they are mirror images falling by exactly 1/lambda
 a link. Which end of the chain of links the forward direction sits on depends on the order of the reflections above the

@@ -76,7 +76,7 @@ def electron_and_proton_charges() -> tuple[Any, Any]:
 def electric_bohr_length(m: float | None = None, g_em: float | None = None) -> float:
     """a_B = pi/(tan m g_em): the Bohr length (links) at which the kernel potential IS the electric potential.
 
-    The relation (run 2796, CRY-NEW-580; found by a scan of the ledger, not derived): the electric potential is
+    The relation (run 2796, ONE-512; found by a scan of the ledger, not derived): the electric potential is
     g_em Q_e Q_p K(r) with Q_e Q_p = -1 (electron_and_proton_charges), the kernel potential -g K(r) with
     g = pi/(tan m a_B) (kernel_strength); they are one potential when g = g_em, that is
 
@@ -96,7 +96,7 @@ def electric_bohr_length_exact(mass_part: Any = None, coupling_part: Any = None)
     """electric_bohr_length as an exact number (sympy): the settings as parts of the turn, m = mass_part x turn and
     g_em = coupling_part x turn (the ledger's OfTurn parts unless given), a_B = (turn/2)/(tan m g_em), so
     a_B x tan m x coupling_part = 1/2: 4 at an eighth and an eighth, 4 sqrt3 and 4/sqrt3 at a mass angle of a twelfth
-    and a sixth (CRY-NEW-580)."""
+    and a sixth (ONE-512)."""
     import sympy as sp
     turn = alphabet.turn_exact()
 
@@ -379,7 +379,7 @@ def net_atom_states(
     potential: str | None = None,
     Z: int = 1,
 ) -> dict[str, Any]:
-    """Normalized 1s, 2s, and three 2p eigenstates on the BCC net links [CRY-NEW-22]."""
+    """Normalized 1s, 2s, and three 2p eigenstates on the BCC net links [ONE-022]."""
     import scipy.sparse.linalg as spla
     k_use = max(int(k), 5)
     L_val, m_val, _k, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, k_use, g, potential)

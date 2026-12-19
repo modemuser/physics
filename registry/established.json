@@ -144,12 +144,12 @@
       "CRY-832",
       "CRY-836",
       "CRY-856",
-      "CRY-NEW-571"
+      "ONE-504"
     ],
     "runs": [
       1789
     ],
-    "note": "Tested in part, both ways. For: every reflection of E8 fixes each null link and the boosts act on the complement only (CRY-832), so internal labels and space-time are apart, as the theorem requires. Against: the day on E10's lattice, (x, L, f) -> (x + L T, L, f + x.T + 15 L), is a light-front boost that mixes E8 coordinates with level and frame (CRY-831 computed, CRY-836 Lean). Whether that is a space-time symmetry acting on internal labels or a change of viewpoint (CRY-831's reading) is not decided, and the framework has no S-matrix. (10 Dec, hostile read and Questions and answers: dissolves at E12, not decided at E10; was escaped.) 18 Dec: E12's integral boost group on the four links is computed explicitly as O(L) = W[6, 3, 3] x {+-1}, acting on the complement orthogonal to E8, keeping m^2 and adding collinear velocities relativistically (CRY-NEW-571, tests/modem/stack/test_boosts.py green on L1/L3; L2 expected failure: only 11 of 380 time-like four-vectors reached from rest). The state stays undecided: E10's day mixing and an S-matrix remain open."
+    "note": "Tested in part, both ways. For: every reflection of E8 fixes each null link and the boosts act on the complement only (CRY-832), so internal labels and space-time are apart, as the theorem requires. Against: the day on E10's lattice, (x, L, f) -> (x + L T, L, f + x.T + 15 L), is a light-front boost that mixes E8 coordinates with level and frame (CRY-831 computed, CRY-836 Lean). Whether that is a space-time symmetry acting on internal labels or a change of viewpoint (CRY-831's reading) is not decided, and the framework has no S-matrix. (10 Dec, hostile read and Questions and answers: dissolves at E12, not decided at E10; was escaped.) 18 Dec: E12's integral boost group on the four links is computed explicitly as O(L) = W[6, 3, 3] x {+-1}, acting on the complement orthogonal to E8, keeping m^2 and adding collinear velocities relativistically (ONE-504, tests/modem/stack/test_boosts.py green on L1/L3; L2 expected failure: only 11 of 380 time-like four-vectors reached from rest). The state stays undecided: E10's day mixing and an S-matrix remain open."
   },
   {
     "id": "H-007",
@@ -245,8 +245,8 @@
       "CRY-740",
       "CRY-2037",
       "CRY-2038",
-      "CRY-NEW-19",
-      "CRY-NEW-429"
+      "ONE-019",
+      "ONE-414"
     ],
     "runs": [
       1676,
@@ -255,7 +255,7 @@
       1749,
       1755
     ],
-    "note": "Reached: S = 2 sqrt2 against the local bound 2, in Lean on the eight links (CRY-735, CRY-740), the pair's state selected by J_z = 0 and parity in a run (CRY-650). Missing: settings chosen by processes that do not meet the source, the loopholes and superdeterminism; the source state is put in. 18 Dec: Bell's correlation E(a, b) = -a.b, P(x, y | a, b) = (1 - x y a.b)/4, and CHSH = 2 sqrt 2 are now green across all 3D directions on the package's chronon difference channel and Hopf square (CRY-2037, CRY-2038, CRY-NEW-429, tests/observer/quantum/test_singlet.py; also through the E8/E9/E12 pipeline, CRY-NEW-19, tests/observer/test_pipeline.py). The state stays part: two put-ins carry the chain (one shared i and the reading direction as the Hopf image at both ends), and loopholes, independent setting processes, and superdeterminism remain open."
+    "note": "Reached: S = 2 sqrt2 against the local bound 2, in Lean on the eight links (CRY-735, CRY-740), the pair's state selected by J_z = 0 and parity in a run (CRY-650). Missing: settings chosen by processes that do not meet the source, the loopholes and superdeterminism; the source state is put in. 18 Dec: Bell's correlation E(a, b) = -a.b, P(x, y | a, b) = (1 - x y a.b)/4, and CHSH = 2 sqrt 2 are now green across all 3D directions on the package's chronon difference channel and Hopf square (CRY-2037, CRY-2038, ONE-414, tests/observer/quantum/test_singlet.py; also through the E8/E9/E12 pipeline, ONE-019, tests/observer/test_pipeline.py). The state stays part: two put-ins carry the chain (one shared i and the reading direction as the Hopf image at both ends), and loopholes, independent setting processes, and superdeterminism remain open."
   },
   {
     "id": "H-011",
@@ -279,7 +279,7 @@
       "CRY-724",
       "CRY-2037",
       "CRY-2038",
-      "CRY-NEW-429"
+      "ONE-414"
     ],
     "runs": [
       1669,
@@ -289,7 +289,7 @@
       1749,
       1755
     ],
-    "note": "Reached: Tsirelson's bound, as an upper bound for every symmetric involution on the links and saturated (CRY-740, Lean). Missing: information causality, not touched. 18 Dec: Tsirelson's 2 sqrt 2 is also reached on the package's chronon singlet across 3D directions and E12's axes plus A3 roots (CRY-2037, CRY-2038, CRY-NEW-429, tests/observer/quantum/test_singlet.py). The state stays part: information causality remains untouched."
+    "note": "Reached: Tsirelson's bound, as an upper bound for every symmetric involution on the links and saturated (CRY-740, Lean). Missing: information causality, not touched. 18 Dec: Tsirelson's 2 sqrt 2 is also reached on the package's chronon singlet across 3D directions and E12's axes plus A3 roots (CRY-2037, CRY-2038, ONE-414, tests/observer/quantum/test_singlet.py). The state stays part: information causality remains untouched."
   },
   {
     "id": "H-012",
@@ -317,14 +317,14 @@
       "CRY-875",
       "CRY-866",
       "CRY-2094",
-      "CRY-NEW-435"
+      "ONE-420"
     ],
     "runs": [
       1741,
       1790,
       2244
     ],
-    "note": "Run 1790's 6 sqrt2 used the charge's phase (CRY-860). With the one i as the quarter turn of time the present Bell instance is not a Bell test; the light band supplies a qubit on which 6 sqrt2 holds with a pair state put in. Owed: the Bell instance re-based there. After batch 4 (2 Dec): Reached: 6 sqrt2, the complex value, on the light band with the one i (computed on three axes; the two-party part in Lean). Assumptions written on it: the one i for all walkers is adopted (CRY-857), not derived; the pair state is put in. 10 Dec (evening), run 2244 and its hostile read: state kept. Without the one i (one per pair, or one per chronon) independent sources combine over the reals and T <= 7.6605, against Chen et al.'s 8.09(1): the one i is fixed against real quantum theory with the real tensor product; Hoffreumon and Woods' composition, the tick's own i (CRY-1090, CRY-1095) and the experiments' loopholes not treated. The one i stays a put-in that observation selects. 18 Dec: the package's own computation is CRY-NEW-435 (observer.quantum.test_real_vs_complex): two pairs with the one shared i score 6 sqrt2 and over the reals 4 sqrt2; Renou's real bound 7.6605 is borrowed; the measured 8.09(1) below the ideal is an expected failure (CRY-NEW-550). CRY-854 is superseded by it."
+    "note": "Run 1790's 6 sqrt2 used the charge's phase (CRY-860). With the one i as the quarter turn of time the present Bell instance is not a Bell test; the light band supplies a qubit on which 6 sqrt2 holds with a pair state put in. Owed: the Bell instance re-based there. After batch 4 (2 Dec): Reached: 6 sqrt2, the complex value, on the light band with the one i (computed on three axes; the two-party part in Lean). Assumptions written on it: the one i for all walkers is adopted (CRY-857), not derived; the pair state is put in. 10 Dec (evening), run 2244 and its hostile read: state kept. Without the one i (one per pair, or one per chronon) independent sources combine over the reals and T <= 7.6605, against Chen et al.'s 8.09(1): the one i is fixed against real quantum theory with the real tensor product; Hoffreumon and Woods' composition, the tick's own i (CRY-1090, CRY-1095) and the experiments' loopholes not treated. The one i stays a put-in that observation selects. 18 Dec: the package's own computation is ONE-420 (observer.quantum.test_real_vs_complex): two pairs with the one shared i score 6 sqrt2 and over the reals 4 sqrt2; Renou's real bound 7.6605 is borrowed; the measured 8.09(1) below the ideal is an expected failure (ONE-483). CRY-854 is superseded by it."
   },
   {
     "id": "H-013",
@@ -529,18 +529,18 @@
       "CRY-624",
       "CRY-837",
       "CRY-840",
-      "CRY-NEW-64",
-      "CRY-NEW-360",
-      "CRY-NEW-520",
-      "CRY-NEW-538",
-      "CRY-NEW-549",
-      "CRY-NEW-550"
+      "ONE-064",
+      "ONE-345",
+      "ONE-454",
+      "ONE-471",
+      "ONE-482",
+      "ONE-483"
     ],
     "runs": [
       1669,
       2275
     ],
-    "note": "Reached: sin^2 theta_W = 3/8 and k_Y = 5/3 at unification (CRY-436, CRY-624, Lean; a coupling read as a length). Missing: the running to 0.231 (with the standard model's fields alone it is 0.2076 at one loop, the desert's failure, CRY-837; an induced coupling is excluded, CRY-840), a unification scale and the proton lifetime. 13 Dec: the 3/8 comes again from the charge written as five chronon pairs and the W pair, squared parts 5/6 and 1/2 (CRY-NEW-64, exact on all 240 roots; the labelling written as pairs of roots). The state stays in part: the running to 0.231, a unification scale and a proton lifetime are still missing. 18 Dec: sin^2 theta_W = 3/8 is computed from E8's Cartan norms, the condensate's unseen photon direction, and the reading point (CRY-NEW-520, CRY-NEW-538, CRY-NEW-549, tests/modem/translation/test_condensate.py, tests/modem/projection/test_reading_point.py), and the one-loop slopes b = (41/10, -19/6, -7) with k = 3/5 are counted on E8's roots (CRY-NEW-360, tests/modem/translation/test_unification.py). At the alpha_2 = alpha_3 meeting (1.6e16 GeV) the proton lifetime 3.8e36 yr passes Super-K's limit (CRY-NEW-550, tests/observer/particles/test_particle_bounds.py), while the three couplings still miss unification (alpha_1 = alpha_2 at 6e12 GeV gives 7e22 yr, expected failure) and one-loop running from 3/8 to M_Z gives 0.2076/0.2140 against 0.23122 (expected failures). The state stays part."
+    "note": "Reached: sin^2 theta_W = 3/8 and k_Y = 5/3 at unification (CRY-436, CRY-624, Lean; a coupling read as a length). Missing: the running to 0.231 (with the standard model's fields alone it is 0.2076 at one loop, the desert's failure, CRY-837; an induced coupling is excluded, CRY-840), a unification scale and the proton lifetime. 13 Dec: the 3/8 comes again from the charge written as five chronon pairs and the W pair, squared parts 5/6 and 1/2 (ONE-064, exact on all 240 roots; the labelling written as pairs of roots). The state stays in part: the running to 0.231, a unification scale and a proton lifetime are still missing. 18 Dec: sin^2 theta_W = 3/8 is computed from E8's Cartan norms, the condensate's unseen photon direction, and the reading point (ONE-454, ONE-471, ONE-482, tests/modem/translation/test_condensate.py, tests/modem/projection/test_reading_point.py), and the one-loop slopes b = (41/10, -19/6, -7) with k = 3/5 are counted on E8's roots (ONE-345, tests/modem/translation/test_unification.py). At the alpha_2 = alpha_3 meeting (1.6e16 GeV) the proton lifetime 3.8e36 yr passes Super-K's limit (ONE-483, tests/observer/particles/test_particle_bounds.py), while the three couplings still miss unification (alpha_1 = alpha_2 at 6e12 GeV gives 7e22 yr, expected failure) and one-loop running from 3/8 to M_Z gives 0.2076/0.2140 against 0.23122 (expected failures). The state stays part."
   },
   {
     "id": "H-021",
@@ -571,7 +571,7 @@
       "CRY-216",
       "CRY-838",
       "CRY-837",
-      "CRY-NEW-438"
+      "ONE-423"
     ],
     "runs": [
       1669,
@@ -585,7 +585,7 @@
       1702,
       1703
     ],
-    "note": "Reached: three copies alike and a fourth apart, one chiral set of four sixteens (CRY-216, CRY-838, Lean). Missing: that the fourth is heavy or sterile; it is put in (CRY-837). 18 Dec: the PDG invisible-Z target N_nu = 2.9963 +- 0.0074 is now a test of the package and stays an expected failure (CRY-NEW-438, tests/observer/particles/test_particles_observer.py): the Z couples alike to every neutral L root (g_Z = 1/2) and to no ring root, and under the modem's mass all 4 family neutral doublets (10 in the ring) lie below m_Z/2; the ring seesaw produces even plateaus (2, 4, 8) plus the two ring-mode-0 states, never 3 without two tuned put-ins. The state stays part."
+    "note": "Reached: three copies alike and a fourth apart, one chiral set of four sixteens (CRY-216, CRY-838, Lean). Missing: that the fourth is heavy or sterile; it is put in (CRY-837). 18 Dec: the PDG invisible-Z target N_nu = 2.9963 +- 0.0074 is now a test of the package and stays an expected failure (ONE-423, tests/observer/particles/test_particles_observer.py): the Z couples alike to every neutral L root (g_Z = 1/2) and to no ring root, and under the modem's mass all 4 family neutral doublets (10 in the ring) lie below m_Z/2; the ring seesaw produces even plateaus (2, 4, 8) plus the two ring-mode-0 states, never 3 without two tuned put-ins. The state stays part."
   },
   {
     "id": "H-022",
@@ -632,11 +632,11 @@
       "CRY-728",
       "CRY-784",
       "CRY-843",
-      "CRY-NEW-161",
-      "CRY-NEW-163",
+      "ONE-161",
+      "ONE-163",
       "CRY-1288",
-      "CRY-NEW-390",
-      "CRY-NEW-427"
+      "ONE-375",
+      "ONE-412"
     ],
     "runs": [
       1665,
@@ -666,7 +666,7 @@
       2375,
       2377
     ],
-    "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (CRY-NEW-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged. 18 Dec: the phase is computed now and no longer put in: the Dirac mass joins pairs of lepton roots whose side shares are 1/3 and 2/3, and the phase is their product, 2/9 (CRY-1288 Lean, CRY-NEW-390); with two interpretations of the ledger (the families' table as three events of two, the phase in radians) the ratios are 206.770 and 16.818 against 206.768 and 16.8177, within 1e-4 and outside the PDG's errors (CRY-NEW-427). The departure below 2/9 at the measured precision stands, so the state is kept. 18 Dec, the state set to part: the tests carry a part and say what is missing. Reached: the phase as a computed number, delta = 2/9, the product of the side shares 1/3 and 2/3 of the lepton roots the Dirac mass joins (CRY-NEW-390, tests/observer/particles/test_hand_pairing.py; alpha omega = 2/9 iff u = +-1/3 in Lean, CRY-1288), and the three lepton targets of the families' table green (Koide's 2/3, Brannen's phase, the mass ratios to 1e-4: m_mu/m_e = 206.770 against 206.768; CRY-NEW-427, tests/observer/particles/test_koide_table.py, tests/modem/translation/test_family_wheel.py). Missing: the ratios stand outside the PDG's errors, the masses putting the phase a relative 7.9e-7 below 2/9 (CRY-709, CRY-843); two interpretations carry the reading; the same table fails on the quarks (expected failures)."
+    "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (ONE-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged. 18 Dec: the phase is computed now and no longer put in: the Dirac mass joins pairs of lepton roots whose side shares are 1/3 and 2/3, and the phase is their product, 2/9 (CRY-1288 Lean, ONE-375); with two interpretations of the ledger (the families' table as three events of two, the phase in radians) the ratios are 206.770 and 16.818 against 206.768 and 16.8177, within 1e-4 and outside the PDG's errors (ONE-412). The departure below 2/9 at the measured precision stands, so the state is kept. 18 Dec, the state set to part: the tests carry a part and say what is missing. Reached: the phase as a computed number, delta = 2/9, the product of the side shares 1/3 and 2/3 of the lepton roots the Dirac mass joins (ONE-375, tests/observer/particles/test_hand_pairing.py; alpha omega = 2/9 iff u = +-1/3 in Lean, CRY-1288), and the three lepton targets of the families' table green (Koide's 2/3, Brannen's phase, the mass ratios to 1e-4: m_mu/m_e = 206.770 against 206.768; ONE-412, tests/observer/particles/test_koide_table.py, tests/modem/translation/test_family_wheel.py). Missing: the ratios stand outside the PDG's errors, the masses putting the phase a relative 7.9e-7 below 2/9 (CRY-709, CRY-843); two interpretations carry the reading; the same table fails on the quarks (expected failures)."
   },
   {
     "id": "H-023",
@@ -720,12 +720,12 @@
       "CRY-642",
       "CRY-627",
       "CRY-2026",
-      "CRY-NEW-111"
+      "ONE-111"
     ],
     "runs": [
       1669
     ],
-    "note": "Reached: Gleason's quadratic form on the 120 lines, a unique symmetric M of trace 1 (CRY-627, Lean). Missing: positivity of M (an indefinite M that is nonnegative on all 120 lines exists, CRY-642); the Born rule is put in (CRY-777). 18 Dec: tests/observer/quantum/test_born.py (CRY-NEW-111) confirms the tick keeps only the sum of squares, frame readings on the 2025 frames of 120 root lines have rank 85 and dimension 36 (quadratic forms), and the basis-free operator-norm certainty gap narrows across lattice shells (1/2, 1/(2 sqrt 3), 1/(2 sqrt 7)), closing only with the observer's continuum of directions (put in; see also swap-symmetry envariance on the singlet, CRY-2026). The state stays part: positivity on finite root lines fails and the continuum of directions remains put in."
+    "note": "Reached: Gleason's quadratic form on the 120 lines, a unique symmetric M of trace 1 (CRY-627, Lean). Missing: positivity of M (an indefinite M that is nonnegative on all 120 lines exists, CRY-642); the Born rule is put in (CRY-777). 18 Dec: tests/observer/quantum/test_born.py (ONE-111) confirms the tick keeps only the sum of squares, frame readings on the 2025 frames of 120 root lines have rank 85 and dimension 36 (quadratic forms), and the basis-free operator-norm certainty gap narrows across lattice shells (1/2, 1/(2 sqrt 3), 1/(2 sqrt 7)), closing only with the observer's continuum of directions (put in; see also swap-symmetry envariance on the singlet, CRY-2026). The state stays part: positivity on finite root lines fails and the continuum of directions remains put in."
   },
   {
     "id": "H-026",
@@ -765,14 +765,14 @@
     "state": "undecided",
     "records": [
       "CRY-642",
-      "CRY-NEW-16",
-      "CRY-NEW-502",
-      "CRY-NEW-557"
+      "ONE-016",
+      "ONE-436",
+      "ONE-490"
     ],
     "runs": [
       1669
     ],
-    "note": "18 Dec: in the bit-as-base-unit frame temperature is defined as energy per bit eps = k_B T ln 2, so erasing n bits costs n eps = n k_B T ln 2 (CRY-NEW-557, tests/established/test_est_thermodynamics.py::test_target_landauer_bound_in_bits green; observer-side exchange-rate consistency in CRY-NEW-16, CRY-NEW-502). The state stays undecided: test_target_H_027_landauer_bound remains an expected failure because there is no closed heat-bath bit-erasure dynamics proving Q >= k_B T ln 2, and law_landauer_heat stays in the borrowed-law ledger."
+    "note": "18 Dec: in the bit-as-base-unit frame temperature is defined as energy per bit eps = k_B T ln 2, so erasing n bits costs n eps = n k_B T ln 2 (ONE-490, tests/established/test_est_thermodynamics.py::test_target_landauer_bound_in_bits green; observer-side exchange-rate consistency in ONE-016, ONE-436). The state stays undecided: test_target_H_027_landauer_bound remains an expected failure because there is no closed heat-bath bit-erasure dynamics proving Q >= k_B T ln 2, and law_landauer_heat stays in the borrowed-law ledger."
   },
   {
     "id": "H-028",
@@ -796,8 +796,8 @@
       "WAL-051",
       "CRY-642",
       "CRY-646",
-      "CRY-NEW-424",
-      "CRY-NEW-503"
+      "ONE-409",
+      "ONE-437"
     ],
     "runs": [
       1669,
@@ -805,7 +805,7 @@
       2606,
       2710
     ],
-    "note": "Reached (runs 2606, 2710; CRY-NEW-424, CRY-NEW-503; tests/spacetime/test_horizons.py, test_evaporation.py): read from outside the stop alone without continuing through it, an infaller's ticks run out as exp(-kappa t) at kappa = 1/(4M) and a count steady in its own ticks up to the freeze weighs -E and +E by exp(-TURN E/kappa), giving T_H = kappa/TURN = 1/(8 pi M) and S = A/4 with the first law on the shell counts. Assumption written on it: the arriving count stays steady in its own ticks up to the stop; Page 1976's per-species greybody rates remain an expected failure."
+    "note": "Reached (runs 2606, 2710; ONE-409, ONE-437; tests/spacetime/test_horizons.py, test_evaporation.py): read from outside the stop alone without continuing through it, an infaller's ticks run out as exp(-kappa t) at kappa = 1/(4M) and a count steady in its own ticks up to the freeze weighs -E and +E by exp(-TURN E/kappa), giving T_H = kappa/TURN = 1/(8 pi M) and S = A/4 with the first law on the shell counts. Assumption written on it: the arriving count stays steady in its own ticks up to the stop; Page 1976's per-species greybody rates remain an expected failure."
   },
   {
     "id": "H-029",
@@ -1256,14 +1256,14 @@
       "CRY-847",
       "CRY-848",
       "CRY-849",
-      "CRY-NEW-395",
-      "CRY-NEW-409",
-      "CRY-NEW-410",
-      "CRY-NEW-432",
-      "CRY-NEW-550"
+      "ONE-380",
+      "ONE-394",
+      "ONE-395",
+      "ONE-417",
+      "ONE-483"
     ],
     "runs": [],
-    "note": "Stays hollow; tried, not reached. As long as the family cycle keeps every charge the mixing is a permutation (CRY-837). The lepton angles: no shared amount gives them (CRY-846). Tribimaximal, quark-lepton complementarity, Gatto-Sartori-Tonin and the neutrino mass sum are not computed. The quark side is H-097. 18 Dec: the package's Dirac tables give 0 of 24 PMNS angles within 3 sigma (CRY-NEW-395, tests/observer/particles/test_mixing.py, expected failures); the bare charged-lepton square forces the charged-lepton half of tribimaximal and cobimaximal sin^2 theta_23 = 1/2, delta = 3 pi/2 against any real neutrino table, while the neutrinos' Klein half and the 1/30 turn remain put in (CRY-NEW-409, CRY-NEW-410, tests/observer/particles/test_pmns_turn.py, test_pmns_tick.py). With the scale borrowed from Delta m^2_31, sum m_nu = 0.054 eV sits below DESI DR2's 0.064 eV (CRY-NEW-550, tests/observer/particles/test_particle_bounds.py), but the neutrino table and Routes A-C all miss the PDG splitting ratio 0.0311 and absolute mass bounds (CRY-NEW-432, tests/observer/particles/test_neutrino_table.py T1-T5 expected failures; test_target_H_208_pmns_neutrino_oscillations_table expected failure). The state stays hollow."
+    "note": "Stays hollow; tried, not reached. As long as the family cycle keeps every charge the mixing is a permutation (CRY-837). The lepton angles: no shared amount gives them (CRY-846). Tribimaximal, quark-lepton complementarity, Gatto-Sartori-Tonin and the neutrino mass sum are not computed. The quark side is H-097. 18 Dec: the package's Dirac tables give 0 of 24 PMNS angles within 3 sigma (ONE-380, tests/observer/particles/test_mixing.py, expected failures); the bare charged-lepton square forces the charged-lepton half of tribimaximal and cobimaximal sin^2 theta_23 = 1/2, delta = 3 pi/2 against any real neutrino table, while the neutrinos' Klein half and the 1/30 turn remain put in (ONE-394, ONE-395, tests/observer/particles/test_pmns_turn.py, test_pmns_tick.py). With the scale borrowed from Delta m^2_31, sum m_nu = 0.054 eV sits below DESI DR2's 0.064 eV (ONE-483, tests/observer/particles/test_particle_bounds.py), but the neutrino table and Routes A-C all miss the PDG splitting ratio 0.0311 and absolute mass bounds (ONE-417, tests/observer/particles/test_neutrino_table.py T1-T5 expected failures; test_target_H_208_pmns_neutrino_oscillations_table expected failure). The state stays hollow."
   },
   {
     "id": "H-050",
@@ -1299,11 +1299,11 @@
     ],
     "state": "part",
     "records": [
-      "CRY-NEW-414",
-      "CRY-NEW-426"
+      "ONE-399",
+      "ONE-411"
     ],
     "runs": [],
-    "note": "18 Dec: moved to part (CRY-NEW-414, CRY-NEW-426, tests/observer/spacetime/test_jacobson.py, test_horizons.py). Reached (16 green tests): S = A/4 from Chebyshev shell counts, Unruh T = kappa/(2 pi) from the outside reader, Raychaudhuri focusing on the package's clock N and ruler psi^2, delta Q = T dS forcing R_kk = 8 pi T_kk for every null k, Bianchi fixing f up to Lambda, exact Schwarzschild vacuum, and first-order dust (borrowing Jacobson's local Clausius principle and metric form). Missing (3 expected failures): one universal eta for every flat patch of the net (link density per area is 1, sqrt 2/2, sqrt 3/2 by normal — H-051's fail criterion), a uniform perfect-fluid ball (anisotropic stress from N psi^2 = 1 - u^2), and vacuum between two static bodies."
+    "note": "18 Dec: moved to part (ONE-399, ONE-411, tests/observer/spacetime/test_jacobson.py, test_horizons.py). Reached (16 green tests): S = A/4 from Chebyshev shell counts, Unruh T = kappa/(2 pi) from the outside reader, Raychaudhuri focusing on the package's clock N and ruler psi^2, delta Q = T dS forcing R_kk = 8 pi T_kk for every null k, Bianchi fixing f up to Lambda, exact Schwarzschild vacuum, and first-order dust (borrowing Jacobson's local Clausius principle and metric form). Missing (3 expected failures): one universal eta for every flat patch of the net (link density per area is 1, sqrt 2/2, sqrt 3/2 by normal — H-051's fail criterion), a uniform perfect-fluid ball (anisotropic stress from N psi^2 = 1 - u^2), and vacuum between two static bodies."
   },
   {
     "id": "H-052",
@@ -1407,11 +1407,11 @@
     ],
     "state": "part",
     "records": [
-      "CRY-NEW-424",
-      "CRY-NEW-503"
+      "ONE-409",
+      "ONE-437"
     ],
     "runs": [],
-    "note": "18 Dec: moved to part (CRY-NEW-424, CRY-NEW-503, tests/observer/spacetime/test_evaporation.py). Reached (23 green tests): Hawking T_H = 1/(8 pi M) from the outside freeze rate kappa = 1/(4M) with no continuation past the clock's stop, Stefan-Boltzmann sigma = pi^2/60 from whole counts, photon-only luminosity P = 1/(15360 pi M^2), exact cubic lifetime t = 5120 pi M_0^3 (verified analytically, by RK4, and in SI), capture cross-section 27 pi M^2, and Page curve with t_Page/t_evap = 1 - 2^(-3/2). Missing: Page 1976 per-species rates and greybody factors (expected failure), a microscopic swap-emission rule at saturation, and T_H rests on the arriving count staying steady in its own ticks up to the stop."
+    "note": "18 Dec: moved to part (ONE-409, ONE-437, tests/observer/spacetime/test_evaporation.py). Reached (23 green tests): Hawking T_H = 1/(8 pi M) from the outside freeze rate kappa = 1/(4M) with no continuation past the clock's stop, Stefan-Boltzmann sigma = pi^2/60 from whole counts, photon-only luminosity P = 1/(15360 pi M^2), exact cubic lifetime t = 5120 pi M_0^3 (verified analytically, by RK4, and in SI), capture cross-section 27 pi M^2, and Page curve with t_Page/t_evap = 1 - 2^(-3/2). Missing: Page 1976 per-species rates and greybody factors (expected failure), a microscopic swap-emission rule at saturation, and T_H rests on the arriving count staying steady in its own ticks up to the stop."
   },
   {
     "id": "H-058",
@@ -1941,9 +1941,9 @@
       "CRY-687",
       "CRY-843",
       "CRY-846",
-      "CRY-NEW-390",
-      "CRY-NEW-427",
-      "CRY-NEW-428"
+      "ONE-375",
+      "ONE-412",
+      "ONE-413"
     ],
     "runs": [
       1670,
@@ -1964,7 +1964,7 @@
       1702,
       1704
     ],
-    "note": "Reached: three different charged-lepton masses, with the phase 2/9 put in (CRY-843). Missing: the quarks. Three distinct up and down masses come only with amounts solved from the data (CRY-846); nothing fixes them. 18 Dec: the charged-lepton phase 2/9 is now computed from the side shares of joined lepton pairs (CRY-NEW-390, test_hand_pairing) and the families' circulant table gives the three distinct lepton mass ratios to 1e-4 (CRY-NEW-427, test_koide_table, test_family_wheel; two interpretations in the ledger). Missing: the quarks; colour-singlet tables keep Q = 2/3 and fused pairs satisfy delta >= 4/25, so the up and down quark mass-ratio targets stay expected failures (CRY-NEW-390, CRY-NEW-427, CRY-NEW-428, test_colour_table). State kept at part."
+    "note": "Reached: three different charged-lepton masses, with the phase 2/9 put in (CRY-843). Missing: the quarks. Three distinct up and down masses come only with amounts solved from the data (CRY-846); nothing fixes them. 18 Dec: the charged-lepton phase 2/9 is now computed from the side shares of joined lepton pairs (ONE-375, test_hand_pairing) and the families' circulant table gives the three distinct lepton mass ratios to 1e-4 (ONE-412, test_koide_table, test_family_wheel; two interpretations in the ledger). Missing: the quarks; colour-singlet tables keep Q = 2/3 and fused pairs satisfy delta >= 4/25, so the up and down quark mass-ratio targets stay expected failures (ONE-375, ONE-412, ONE-413, test_colour_table). State kept at part."
   },
   {
     "id": "H-083",
@@ -2368,9 +2368,9 @@
       "CRY-849",
       "CRY-850",
       "CRY-851",
-      "CRY-NEW-393",
-      "CRY-NEW-395",
-      "CRY-NEW-399"
+      "ONE-378",
+      "ONE-380",
+      "ONE-384"
     ],
     "runs": [
       1782,
@@ -2380,7 +2380,7 @@
       1786,
       1787
     ],
-    "note": "18 Dec: the PDG 2024 CKM fit is in physics.data (CRY-NEW-393). The bare Dirac tables give V = 1 mode by mode and J = 0 because every even tick repeats and every family triple keeps a ring reflection (CRY-NEW-395, test_mixing; target xfail). Adding an X-root corner turned by 2/9 breaks the reflection and gives non-zero J (0.004 to 0.055, 130 to 1300 times measured), with 0 of 60 constructions within 2 sigma of lambda (CRY-NEW-399, test_mixing_broken; target xfail). State kept at hollow."
+    "note": "18 Dec: the PDG 2024 CKM fit is in physics.data (ONE-378). The bare Dirac tables give V = 1 mode by mode and J = 0 because every even tick repeats and every family triple keeps a ring reflection (ONE-380, test_mixing; target xfail). Adding an X-root corner turned by 2/9 breaks the reflection and gives non-zero J (0.004 to 0.055, 130 to 1300 times measured), with 0 of 60 constructions within 2 sigma of lambda (ONE-384, test_mixing_broken; target xfail). State kept at hollow."
   },
   {
     "id": "H-098",
@@ -2519,7 +2519,7 @@
       "CRY-1800",
       "CRY-1802",
       "CRY-1803",
-      "CRY-NEW-431"
+      "ONE-416"
     ],
     "runs": [
       2123,
@@ -2532,7 +2532,7 @@
       2130,
       2132
     ],
-    "note": "Listed on 7 Dec after the first test (run 2123), not before. In part: reached with a rule of motion that is put in (CRY-1798). Runs 2129 to 2132: the force law is EIH term by term, momentum kept, no preferred frame; still a rule of motion put in. 18 Dec: ported into the package as symbolic 1PN tests (CRY-NEW-431, observer.spacetime.test_two_bodies, 10 ok): all twelve Einstein-Infeld-Hoffmann acceleration coefficients hold term by term and conserved momentum uniquely forces the source factor 1 - 2u and Blanchet's 2014 momentum. Still rests on two config put-ins (body_reads_own_field = False, moving_source_reading = 'boosted rest field'). State kept at part."
+    "note": "Listed on 7 Dec after the first test (run 2123), not before. In part: reached with a rule of motion that is put in (CRY-1798). Runs 2129 to 2132: the force law is EIH term by term, momentum kept, no preferred frame; still a rule of motion put in. 18 Dec: ported into the package as symbolic 1PN tests (ONE-416, observer.spacetime.test_two_bodies, 10 ok): all twelve Einstein-Infeld-Hoffmann acceleration coefficients hold term by term and conserved momentum uniquely forces the source factor 1 - 2u and Blanchet's 2014 momentum. Still rests on two config put-ins (body_reads_own_field = False, moving_source_reading = 'boosted rest field'). State kept at part."
   },
   {
     "id": "H-104",
@@ -2554,7 +2554,7 @@
       "CRY-1978",
       "CRY-1993",
       "CRY-1994",
-      "CRY-NEW-131"
+      "ONE-131"
     ],
     "runs": [
       2157,
@@ -2562,7 +2562,7 @@
       2188,
       2194
     ],
-    "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before. 9 Dec, evening: in part. All three ingredients of the spin-orbit shell model now stand on the tower, separately: the oscillator row 2, 8, 20, 40, ... and the spin-orbit row 2, 6, 14, 28, 50, 82, 126, 184 are exact counts on E8 (CRY-1868; the note's table), the closures 8 and 20 a kind also come from counting frames (run 2188, CRY-1977), and the walk itself splits a level by spin with the nuclear sign (j = l + 1/2 lowest) when the binding enters as a change of the mass angle, a scalar potential (run 2187, CRY-1978). Not reached: one rule that takes the first row up to 20 and the second from 28 on; for that the walk's split must be as large as the spacing between shells (it is a few per cent of the binding); the textbook way is a scalar and a vector potential together, not yet run. Run 2194 (CRY-1993, CRY-1994): on a short-range (Woods-Saxon) well, put in, the walk bound by an attractive scalar and a repulsive vector gives 2, 8, 20, 40 at g_v/g_s = 0 and, at g_v/g_s = 0.85, the five largest gaps at 2, 8, 20, 28, 50 (the 1f7/2 and 1g9/2 leave their shells); at 0.8 in a deeper well the level order is Mayer and Jensen's through 82, with 2, 8, 20, 50, 82 above the threshold and 28 just below it. Still in part: the well's shape, size and depth and the ratio g_v/g_s are put in (the window 0.8 to 0.85 is found, not forced), and no single setting clears all of 2 ... 82 at one threshold. 18 Dec: in the package, the closures 2, 8, 20 arise as disjointness layers of the ten nucleon slots on five places (CRY-NEW-131, observer.nuclei.test_slots, 10 ok), while neither pair cost nor bracket hops fill by them. One rule giving both 2, 8, 20 and 28..126 remains open (closures remain put in config). State kept at part."
+    "note": "Listed 9 Dec 2026. The discussion of 7 to 9 Dec had already looked at the measured table (notes/NUCLEUS.md), so this is listed after a first look, not before. 9 Dec, evening: in part. All three ingredients of the spin-orbit shell model now stand on the tower, separately: the oscillator row 2, 8, 20, 40, ... and the spin-orbit row 2, 6, 14, 28, 50, 82, 126, 184 are exact counts on E8 (CRY-1868; the note's table), the closures 8 and 20 a kind also come from counting frames (run 2188, CRY-1977), and the walk itself splits a level by spin with the nuclear sign (j = l + 1/2 lowest) when the binding enters as a change of the mass angle, a scalar potential (run 2187, CRY-1978). Not reached: one rule that takes the first row up to 20 and the second from 28 on; for that the walk's split must be as large as the spacing between shells (it is a few per cent of the binding); the textbook way is a scalar and a vector potential together, not yet run. Run 2194 (CRY-1993, CRY-1994): on a short-range (Woods-Saxon) well, put in, the walk bound by an attractive scalar and a repulsive vector gives 2, 8, 20, 40 at g_v/g_s = 0 and, at g_v/g_s = 0.85, the five largest gaps at 2, 8, 20, 28, 50 (the 1f7/2 and 1g9/2 leave their shells); at 0.8 in a deeper well the level order is Mayer and Jensen's through 82, with 2, 8, 20, 50, 82 above the threshold and 28 just below it. Still in part: the well's shape, size and depth and the ratio g_v/g_s are put in (the window 0.8 to 0.85 is found, not forced), and no single setting clears all of 2 ... 82 at one threshold. 18 Dec: in the package, the closures 2, 8, 20 arise as disjointness layers of the ten nucleon slots on five places (ONE-131, observer.nuclei.test_slots, 10 ok), while neither pair cost nor bracket hops fill by them. One rule giving both 2, 8, 20 and 28..126 remains open (closures remain put in config). State kept at part."
   },
   {
     "id": "H-105",
@@ -2579,7 +2579,7 @@
     ],
     "state": "undecided",
     "records": [
-      "CRY-NEW-382"
+      "ONE-367"
     ],
     "runs": [
       2567
@@ -2601,7 +2601,7 @@
     ],
     "state": "part",
     "records": [
-      "CRY-NEW-382"
+      "ONE-367"
     ],
     "runs": [
       2567
@@ -2626,13 +2626,13 @@
       "CRY-1869",
       "CRY-1870",
       "CRY-1871",
-      "CRY-NEW-371",
-      "CRY-NEW-442"
+      "ONE-356",
+      "ONE-427"
     ],
     "runs": [
       2158
     ],
-    "note": "Listed on 9 Dec after the first test (the discussion of 7 to 9 Dec and run 2158), not before. In part: a formula from helium-4 units on a net with twelve neighbours reaches 1.69 MeV mean miss with two fitted numbers, two measured inputs, about seven things set with the table in view and the closures read off the table; the textbook's five fitted terms reach 2.51 on the same nuclei. Nothing in it is forced yet; it is a flashlight. 18 Dec: in the package, the cluster chart reaches a median relative deviation of 0.13 per cent on 2539 IAEA nuclides (rms 2.21 MeV) against 0.18 per cent (rms 3.54 MeV) for Weizsaecker's five fitted terms (CRY-NEW-442, test_scoreboard, test_chart); shaking the ratios in config shows closures carry 8 MeV rms and day fractions fail (CRY-NEW-371). Within IAEA errors stays an expected failure (21 of 2540 within error). State kept at part."
+    "note": "Listed on 9 Dec after the first test (the discussion of 7 to 9 Dec and run 2158), not before. In part: a formula from helium-4 units on a net with twelve neighbours reaches 1.69 MeV mean miss with two fitted numbers, two measured inputs, about seven things set with the table in view and the closures read off the table; the textbook's five fitted terms reach 2.51 on the same nuclei. Nothing in it is forced yet; it is a flashlight. 18 Dec: in the package, the cluster chart reaches a median relative deviation of 0.13 per cent on 2539 IAEA nuclides (rms 2.21 MeV) against 0.18 per cent (rms 3.54 MeV) for Weizsaecker's five fitted terms (ONE-427, test_scoreboard, test_chart); shaking the ratios in config shows closures carry 8 MeV rms and day fractions fail (ONE-356). Within IAEA errors stays an expected failure (21 of 2540 within error). State kept at part."
   },
   {
     "id": "H-108",
@@ -2652,12 +2652,12 @@
       "CRY-1869",
       "CRY-1870",
       "CRY-1871",
-      "CRY-NEW-442"
+      "ONE-427"
     ],
     "runs": [
       2158
     ],
-    "note": "The published yardstick. In part: the asymmetry number is met to 0.2 to 3.5 per cent by 10 B(d) = 22.24 MeV with nothing fitted for it (a post hoc hit: the 20 and the sharing are a reading; with a surface part beside it the fitted number is 27.5). Volume, surface and push are carried by two fitted numbers; pairing by a put-in count. 18 Dec: the five-term Weizsaecker least-squares fit on the same 2539 IAEA nuclides and its comparison beside the cluster chart are now green tests in the package (CRY-NEW-442, observer.nuclei.test_chart: test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides, test_the_chart_beside_weizsaecker_on_the_same_nuclides), while deriving the five coefficients from counts stays open. State kept at part."
+    "note": "The published yardstick. In part: the asymmetry number is met to 0.2 to 3.5 per cent by 10 B(d) = 22.24 MeV with nothing fitted for it (a post hoc hit: the 20 and the sharing are a reading; with a surface part beside it the fitted number is 27.5). Volume, surface and push are carried by two fitted numbers; pairing by a put-in count. 18 Dec: the five-term Weizsaecker least-squares fit on the same 2539 IAEA nuclides and its comparison beside the cluster chart are now green tests in the package (ONE-427, observer.nuclei.test_chart: test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides, test_the_chart_beside_weizsaecker_on_the_same_nuclides), while deriving the five coefficients from counts stays open. State kept at part."
   },
   {
     "id": "H-109",
@@ -2699,7 +2699,7 @@
     ],
     "state": "different",
     "records": [
-      "CRY-NEW-382"
+      "ONE-367"
     ],
     "runs": [
       2567
@@ -2716,9 +2716,9 @@
     "state": "part",
     "records": [
       "CRY-1931",
-      "CRY-NEW-582"
+      "ONE-514"
     ],
-    "note": "By charges: the charged pion on left-handed quarks (u dbar) is the changer, one of the 32 roots that can join nucleon roots in two pixels (CRY-1927), joining a proton and a neutron root of one slot; the neutral pion is the changer's Cartan direction. Not reached: the range (a mass), the potential e^(-m r)/r, spin and parity of the pion, the tensor part. The other 30 joining roots (movers, places) are not pions by charge. 18 Dec: as a pair of root vectors in g (x) g, E8's bracket sign eps(w, w) = -1 forces the neutral partner of pi+ to be u ubar - d dbar (forming the pion isotriplet) and u ubar + d dbar to be the singlet in every cocycle representative (CRY-NEW-582, observer.particles.test_neutral_partner, 14 ok, 2 xfail). Mass, Yukawa range, spin and parity stay open. State kept at part.",
+    "note": "By charges: the charged pion on left-handed quarks (u dbar) is the changer, one of the 32 roots that can join nucleon roots in two pixels (CRY-1927), joining a proton and a neutron root of one slot; the neutral pion is the changer's Cartan direction. Not reached: the range (a mass), the potential e^(-m r)/r, spin and parity of the pion, the tensor part. The other 30 joining roots (movers, places) are not pions by charge. 18 Dec: as a pair of root vectors in g (x) g, E8's bracket sign eps(w, w) = -1 forces the neutral partner of pi+ to be u ubar - d dbar (forming the pion isotriplet) and u ubar + d dbar to be the singlet in every cocycle representative (ONE-514, observer.particles.test_neutral_partner, 14 ok, 2 xfail). Mass, Yukawa range, spin and parity stay open. State kept at part.",
     "cost": "a day",
     "source_status": "checked",
     "cites": [
@@ -2737,10 +2737,10 @@
     "test": "Charges and sums of roots in the tick's labels (run 2177).",
     "state": "part",
     "records": [
-      "CRY-NEW-49",
-      "CRY-NEW-582"
+      "ONE-049",
+      "ONE-514"
     ],
-    "note": "Only the count behind it holds on the tick's labels: sum over colours of 2 T3 Q^2 on (u_L, d_L) = 3 (4/9 - 1/9) = 1, and <h_c, Qdir> = 1. Both the pi0 direction and the photon are weight-0 directions; no rate, no vertex. 12 Dec 2026 (run 2319, the one label set): tested in tests/test_established.py; charges and counts only, no spin, masses or rates. 18 Dec: E8's bracket sign eps(w, w) = -1 now forces pi0 = u ubar - d dbar as the neutral partner of pi+ in g (x) g, and its two-photon count is 1 (CRY-NEW-582, observer.particles.test_neutral_partner: test_target_the_neutral_partners_two_photon_count_is_one ok; mass target xfail). Spin, mass, vertex and decay rate stay open. State kept at part.",
+    "note": "Only the count behind it holds on the tick's labels: sum over colours of 2 T3 Q^2 on (u_L, d_L) = 3 (4/9 - 1/9) = 1, and <h_c, Qdir> = 1. Both the pi0 direction and the photon are weight-0 directions; no rate, no vertex. 12 Dec 2026 (run 2319, the one label set): tested in tests/test_established.py; charges and counts only, no spin, masses or rates. 18 Dec: E8's bracket sign eps(w, w) = -1 now forces pi0 = u ubar - d dbar as the neutral partner of pi+ in g (x) g, and its two-photon count is 1 (ONE-514, observer.particles.test_neutral_partner: test_target_the_neutral_partners_two_photon_count_is_one ok; mass target xfail). Spin, mass, vertex and decay rate stay open. State kept at part.",
     "cost": "a day",
     "source_status": "checked",
     "cites": [
@@ -2813,7 +2813,7 @@
     "test": "Sums of three quark roots of three colours (run 2180).",
     "state": "part",
     "records": [
-      "CRY-NEW-49"
+      "ONE-049"
     ],
     "runs": [
       2180,
@@ -2835,7 +2835,7 @@
     "test": "Sums of three quark roots (run 2180).",
     "state": "part",
     "records": [
-      "CRY-NEW-49"
+      "ONE-049"
     ],
     "runs": [
       2180,
@@ -2857,7 +2857,7 @@
     "test": "Sums of roots (run 2180).",
     "state": "part",
     "records": [
-      "CRY-NEW-382"
+      "ONE-367"
     ],
     "runs": [
       2180,
@@ -2879,7 +2879,7 @@
     "test": "Recount of the file; sums of like nucleon roots (run 2180).",
     "state": "part",
     "records": [
-      "CRY-NEW-382"
+      "ONE-367"
     ],
     "runs": [
       2180,
@@ -2903,9 +2903,9 @@
     "state": "part",
     "records": [
       "CRY-1943",
-      "CRY-NEW-382",
-      "CRY-NEW-386",
-      "CRY-NEW-391"
+      "ONE-367",
+      "ONE-371",
+      "ONE-376"
     ],
     "runs": [
       2181,
@@ -2914,7 +2914,7 @@
       2577
     ],
     "cost": "a day",
-    "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin. 14 Dec, run 2567: no nuclear excitation with angular momentum and no quadrupole operator in the package. Run 2577 (CRY-NEW-391): E(2+) = E_rig(A)/X~ with the chart's open-layer impurity, within a factor 2 for 82 per cent of 675 nuclides, R42 = 2 + (4/3)X; B(E2) owed (no reader)."
+    "note": "Measured in the repo's table (run 2181): median E(2+_1) 3973 keV doubly magic, 1333 one magic, 252 mid-shell; median B(E2) 4.3, 8.5, 78.7 W.u.; R42 1.26, 1.64, 2.66; higher at a closure than two away in 212 of 227 chains. The structure on five places: the least pair-breaking change of |S|^2 is 0 or 2 and does not follow the trend for Z, N <= 10 (rank correlation -0.16); the closures are not in the pair count; no energy, no spin. 14 Dec, run 2567: no nuclear excitation with angular momentum and no quadrupole operator in the package. Run 2577 (ONE-376): E(2+) = E_rig(A)/X~ with the chart's open-layer impurity, within a factor 2 for 82 per cent of 675 nuclides, R42 = 2 + (4/3)X; B(E2) owed (no reader)."
   },
   {
     "id": "H-120",
@@ -2982,9 +2982,9 @@
       "CRY-1949",
       "CRY-1950",
       "CRY-1982",
-      "CRY-NEW-146",
-      "CRY-NEW-186",
-      "CRY-NEW-187"
+      "ONE-146",
+      "ONE-186",
+      "ONE-187"
     ],
     "runs": [
       2183,
@@ -2993,7 +2993,7 @@
       2398
     ],
     "cost": "a day",
-    "note": "Run 2183. Inside E8 (any sl(2) commuting with the standard model): not reached, the measured J is the only J for 0 of 14 and whole / half-whole is wrong somewhere in every class. With two put-ins (spin 1/2 per nucleon root across the modem; the pairing rule): whole / half-whole 14 of 14, J and parity 10 of 14; missing Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+). If two put-ins are too many for \"part\", the state is hollow. Run 2190 (9 Dec): with the scalar sign of spin-orbit from the walk (CRY-1978: j = l + 1/2 below j = l - 1/2) and the l-shells s, p, d put in, J-parity 13 of 14 (was 10): Li-7 3/2-, Be-9 3/2-, O-17 5/2+ now right, nothing lost; the opposite order gives 11. B-10 (3+) is still missed; a coupling rule fitted to B-10 alone gives 14 of 14 and is not counted as reached. 13 Dec: with spin brought in through the event of two (put in) the day's pull gives the deuteron, triton, helium-3 and helium-4 their measured ground spins 1, 1/2, 1/2, 0 (CRY-NEW-146); the deuteron crystal gives 1, 0, 1, 0 for d, He-4, Li-6, Be-8 and 1/2 for lithium-7 against its measured 3/2- (orbital motion is not in the machine) (CRY-NEW-186, 187). State unchanged."
+    "note": "Run 2183. Inside E8 (any sl(2) commuting with the standard model): not reached, the measured J is the only J for 0 of 14 and whole / half-whole is wrong somewhere in every class. With two put-ins (spin 1/2 per nucleon root across the modem; the pairing rule): whole / half-whole 14 of 14, J and parity 10 of 14; missing Li-7, Be-9 (3/2-), B-10 (3+), O-17 (5/2+). If two put-ins are too many for \"part\", the state is hollow. Run 2190 (9 Dec): with the scalar sign of spin-orbit from the walk (CRY-1978: j = l + 1/2 below j = l - 1/2) and the l-shells s, p, d put in, J-parity 13 of 14 (was 10): Li-7 3/2-, Be-9 3/2-, O-17 5/2+ now right, nothing lost; the opposite order gives 11. B-10 (3+) is still missed; a coupling rule fitted to B-10 alone gives 14 of 14 and is not counted as reached. 13 Dec: with spin brought in through the event of two (put in) the day's pull gives the deuteron, triton, helium-3 and helium-4 their measured ground spins 1, 1/2, 1/2, 0 (ONE-146); the deuteron crystal gives 1, 0, 1, 0 for d, He-4, Li-6, Be-8 and 1/2 for lithium-7 against its measured 3/2- (orbital motion is not in the machine) (ONE-186, 187). State unchanged."
   },
   {
     "id": "H-123",
@@ -3009,7 +3009,7 @@
     "state": "broken",
     "records": [
       "CRY-1951",
-      "CRY-NEW-382"
+      "ONE-367"
     ],
     "runs": [
       2183,
@@ -3057,16 +3057,16 @@
     "state": "part",
     "records": [
       "CRY-1975",
-      "CRY-NEW-411",
-      "CRY-NEW-412",
-      "CRY-NEW-447",
-      "CRY-NEW-540"
+      "ONE-396",
+      "ONE-397",
+      "ONE-432",
+      "ONE-473"
     ],
     "runs": [
       2186
     ],
     "cost": "a day",
-    "note": "Run 2186: the 16-component pair step's link current gives sum x x j = 2S/tan m against L/tan m, g = 2 exactly, the only lattice change the inertial weight tan m in place of m. Part, not filled: that this current is the one light couples to is a reading; the radiative excess is not reached. 18 Dec: tree-level g = 2 now holds in three package tests: the walk's link current and Kerr-Newman moment (CRY-NEW-447, test_kerr_newman, 11 ok), the Dirac table (CRY-NEW-411, test_anomalous_moment), and the Gordon current of the walk's Dirac pocket to 8e-9, which also gives the Breit-Pauli two-body coefficients (CRY-NEW-540, test_breit, 8 ok, 4 xfail). The radiative excess stays open: one-loop read-out gives 8.46/(2 pi) against Schwinger's 1/(2 pi) (CRY-NEW-412, test_anomalous_moment targets xfail). State kept at part."
+    "note": "Run 2186: the 16-component pair step's link current gives sum x x j = 2S/tan m against L/tan m, g = 2 exactly, the only lattice change the inertial weight tan m in place of m. Part, not filled: that this current is the one light couples to is a reading; the radiative excess is not reached. 18 Dec: tree-level g = 2 now holds in three package tests: the walk's link current and Kerr-Newman moment (ONE-432, test_kerr_newman, 11 ok), the Dirac table (ONE-396, test_anomalous_moment), and the Gordon current of the walk's Dirac pocket to 8e-9, which also gives the Breit-Pauli two-body coefficients (ONE-473, test_breit, 8 ok, 4 xfail). The radiative excess stays open: one-loop read-out gives 8.46/(2 pi) against Schwinger's 1/(2 pi) (ONE-397, test_anomalous_moment targets xfail). State kept at part."
   },
   {
     "id": "H-126",
@@ -3084,8 +3084,8 @@
     "state": "filled",
     "records": [
       "CRY-1975",
-      "CRY-NEW-447",
-      "CRY-NEW-503"
+      "ONE-432",
+      "ONE-437"
     ],
     "runs": [
       2186,
@@ -3216,12 +3216,12 @@
     "state": "part",
     "records": [
       "CRY-2043",
-      "CRY-NEW-106"
+      "ONE-106"
     ],
     "runs": [
       2224
     ],
-    "note": "Listed 10 Dec 2026, before run 2224. Run 2224: in part: P_c = (1 + |<1|2>|^2)/2 exact with Pauli's sign carried to all states; CRY-785's own sign covers only spin singlets, which bunch 18 Dec: the sixteen's two fermion modes per place with Jordan-Wigner parity give the full Slater determinant and swap sign for every spin, same-spin pairs included, closing the singlet-only gap of CRY-2043 (CRY-NEW-106, observer.quantum.test_fermions, 7 ok; machine counting order put in). A dynamical beam-splitter coincidence test and tying the modes' su(2) to spatial spin stay open. State kept at part."
+    "note": "Listed 10 Dec 2026, before run 2224. Run 2224: in part: P_c = (1 + |<1|2>|^2)/2 exact with Pauli's sign carried to all states; CRY-785's own sign covers only spin singlets, which bunch 18 Dec: the sixteen's two fermion modes per place with Jordan-Wigner parity give the full Slater determinant and swap sign for every spin, same-spin pairs included, closing the singlet-only gap of CRY-2043 (ONE-106, observer.quantum.test_fermions, 7 ok; machine counting order put in). A dynamical beam-splitter coincidence test and tying the modes' su(2) to spatial spin stay open. State kept at part."
   },
   {
     "id": "H-132",
@@ -3289,16 +3289,16 @@
     "state": "part",
     "records": [
       "CRY-2072",
-      "CRY-NEW-32",
-      "CRY-NEW-258",
-      "CRY-NEW-357",
-      "CRY-NEW-444",
-      "CRY-NEW-537"
+      "ONE-032",
+      "ONE-258",
+      "ONE-342",
+      "ONE-429",
+      "ONE-470"
     ],
     "runs": [
       2230
     ],
-    "note": "Listed 10 Dec 2026, before run 2230. different: Dirac's order and alpha^2 scaling held, but the 2p split is 2.2 times Dirac's at m = pi/4 (about 1.1 sec^2 m), 2s_1/2 is not degenerate with 2p_1/2 at fixed mass angle, and 1/n^3 was not tested 18 Dec: state moved from different to part. As m -> 0 the walk's 2p split approaches Dirac's via sec^2 m (CRY-NEW-32, test_spin ok); Foldy-Wouthuysen reduction of the walk's Dirac pocket gives Darwin 1/8, spin-orbit 1/4 and mass-velocity 1/8 to 3e-8, recovering Dirac's alpha^4 levels (1/n^3 scaling and 2s_1/2 = 2p_1/2 degeneracy) for all n <= 4 to 6.5e-8 (CRY-NEW-537, test_spin_orbit ok); and the lens plus Lamb shift matches NIST's 2P3/2 - 2P1/2 within error (CRY-NEW-258, CRY-NEW-444, test_spin_orbit ok). Missing: at finite mass angle m on the discrete walk itself the sec^2 m and no-pair Brown-Ravenhall departures remain (CRY-2072, CRY-NEW-357), and Coulomb plus alpha are put in for the continuum reduction."
+    "note": "Listed 10 Dec 2026, before run 2230. different: Dirac's order and alpha^2 scaling held, but the 2p split is 2.2 times Dirac's at m = pi/4 (about 1.1 sec^2 m), 2s_1/2 is not degenerate with 2p_1/2 at fixed mass angle, and 1/n^3 was not tested 18 Dec: state moved from different to part. As m -> 0 the walk's 2p split approaches Dirac's via sec^2 m (ONE-032, test_spin ok); Foldy-Wouthuysen reduction of the walk's Dirac pocket gives Darwin 1/8, spin-orbit 1/4 and mass-velocity 1/8 to 3e-8, recovering Dirac's alpha^4 levels (1/n^3 scaling and 2s_1/2 = 2p_1/2 degeneracy) for all n <= 4 to 6.5e-8 (ONE-470, test_spin_orbit ok); and the lens plus Lamb shift matches NIST's 2P3/2 - 2P1/2 within error (ONE-258, ONE-429, test_spin_orbit ok). Missing: at finite mass angle m on the discrete walk itself the sec^2 m and no-pair Brown-Ravenhall departures remain (CRY-2072, ONE-342), and Coulomb plus alpha are put in for the continuum reduction."
   },
   {
     "id": "H-135",
@@ -3319,14 +3319,14 @@
       "CRY-1576",
       "CRY-2090",
       "CRY-2091",
-      "CRY-NEW-361",
-      "CRY-NEW-438",
-      "CRY-NEW-440"
+      "ONE-346",
+      "ONE-423",
+      "ONE-425"
     ],
     "runs": [
       2241
     ],
-    "note": "Proposed by the challenges read of 10 Dec 2026 (notes/open-source/CHALLENGES.md, C-01). Stronger than the Z count already on file: no mass for the fourth's neutrino rescues a chiral fourth. 10 Dec (evening), run 2241 and its hostile read: stays not evaded. In both readings every neutral Higgs-shaped amount reaches the fourth sixteen and its ten-part has no partner that is not an antiparticle (CRY-2090, computed from root incidence). The one way out found, Bars and Guenaydin's E6 x SU(3) split with the fourth in E6's adjoint (CRY-2091), is a lead: the only cubic invariant of (27,3) is d_abc eps_ijk, so masses are not shown (signed check owed); mirror families removed only by a put-in; proton decay and FCNC unaddressed. The 5.3 sigma is SM4's with one doublet; the structure has six neutral Higgs-shaped pairs. 18 Dec: one-loop running of alpha(0) bounds a sequential fourth family only below 0.99 M_Z and is blind above M_Z (CRY-NEW-361, test_goldstones ok); in the package both family readings still carry four generations and no mass law lifts the fourth above M_Z/2 (CRY-NEW-438, CRY-NEW-440, test_particles_observer target xfail). State kept at not_evaded."
+    "note": "Proposed by the challenges read of 10 Dec 2026 (notes/open-source/CHALLENGES.md, C-01). Stronger than the Z count already on file: no mass for the fourth's neutrino rescues a chiral fourth. 10 Dec (evening), run 2241 and its hostile read: stays not evaded. In both readings every neutral Higgs-shaped amount reaches the fourth sixteen and its ten-part has no partner that is not an antiparticle (CRY-2090, computed from root incidence). The one way out found, Bars and Guenaydin's E6 x SU(3) split with the fourth in E6's adjoint (CRY-2091), is a lead: the only cubic invariant of (27,3) is d_abc eps_ijk, so masses are not shown (signed check owed); mirror families removed only by a put-in; proton decay and FCNC unaddressed. The 5.3 sigma is SM4's with one doublet; the structure has six neutral Higgs-shaped pairs. 18 Dec: one-loop running of alpha(0) bounds a sequential fourth family only below 0.99 M_Z and is blind above M_Z (ONE-346, test_goldstones ok); in the package both family readings still carry four generations and no mass law lifts the fourth above M_Z/2 (ONE-423, ONE-425, test_particles_observer target xfail). State kept at not_evaded."
   },
   {
     "id": "H-136",
@@ -3352,13 +3352,13 @@
       "CRY-2059",
       "CRY-2092",
       "CRY-2094",
-      "CRY-NEW-429"
+      "ONE-414"
     ],
     "runs": [
       2242,
       2244
     ],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-02). The article concedes the law is put in (L677, L705); the note (L97) and letter (L39) read as a derivation. 10 Dec (evening), run 2242 and its hostile read: stays not evaded (the proposal 'evaded' withdrawn); C-02 narrowed. With one i the difference channel is the singlet for any inputs (choosing that channel is choosing the singlet); with Born on the joint lines E = -a.b, and the machine violates Bell as quantum mechanics does, through outcome independence on the assumption that the reading is irreducibly random (with deterministic ticks: PI, MI or single outcomes, undecided). Born and the channel are put in. Without the one i: CHSH 2 sqrt2 under one i per pair; 2 sqrt(s1^2 + s2^2) in [sqrt2, 2 sqrt2] under one i per chronon with Hopf readings (CRY-2092, CRY-2094). 18 Dec: the package now computes P(x, y | a, b) = (1 - x y a.b)/4, E = -a.b and CHSH = 2 sqrt2 on whole-number chronon tables using the difference channel and Hopf square (CRY-NEW-429, observer.quantum.test_singlet, 8 ok). Both put-ins (one_i and reading_direction_is_hopf_image, plus Born's rule) remain, so Bell's no-go stands. State kept at not_evaded."
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-02). The article concedes the law is put in (L677, L705); the note (L97) and letter (L39) read as a derivation. 10 Dec (evening), run 2242 and its hostile read: stays not evaded (the proposal 'evaded' withdrawn); C-02 narrowed. With one i the difference channel is the singlet for any inputs (choosing that channel is choosing the singlet); with Born on the joint lines E = -a.b, and the machine violates Bell as quantum mechanics does, through outcome independence on the assumption that the reading is irreducibly random (with deterministic ticks: PI, MI or single outcomes, undecided). Born and the channel are put in. Without the one i: CHSH 2 sqrt2 under one i per pair; 2 sqrt(s1^2 + s2^2) in [sqrt2, 2 sqrt2] under one i per chronon with Hopf readings (CRY-2092, CRY-2094). 18 Dec: the package now computes P(x, y | a, b) = (1 - x y a.b)/4, E = -a.b and CHSH = 2 sqrt2 on whole-number chronon tables using the difference channel and Hopf square (ONE-414, observer.quantum.test_singlet, 8 ok). Both put-ins (one_i and reading_direction_is_hopf_image, plus Born's rule) remain, so Bell's no-go stands. State kept at not_evaded."
   },
   {
     "id": "H-137",
@@ -3377,11 +3377,11 @@
     "records": [
       "CRY-617",
       "CRY-820",
-      "CRY-NEW-538",
-      "CRY-NEW-539"
+      "ONE-471",
+      "ONE-472"
     ],
     "runs": [],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-04). With the full coupling light takes the walker's mass angle, some 23 orders above the bound for an electron-like walker; spine/light.md L55 names the choice, the letter and article do not. 18 Dec: in E8's algebra, a condensed neutral Higgs root leaves the photon Cartan direction A = sin(theta_W) W3 + cos(theta_W) B exactly massless while W and Z take mass, both on the Standard Model's 12 generators and with the whole Cartan under the tick's period-5 orbit (CRY-NEW-538, test_condensate 13 ok, 6 xfail; CRY-NEW-539, test_ring_heavy 14 ok, 10 xfail). Still open: the photon's two helicities (xfail) and tying this massless Cartan direction to the walk's step and spin-one band (CRY-617, CRY-820). State kept at undecided."
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-04). With the full coupling light takes the walker's mass angle, some 23 orders above the bound for an electron-like walker; spine/light.md L55 names the choice, the letter and article do not. 18 Dec: in E8's algebra, a condensed neutral Higgs root leaves the photon Cartan direction A = sin(theta_W) W3 + cos(theta_W) B exactly massless while W and Z take mass, both on the Standard Model's 12 generators and with the whole Cartan under the tick's period-5 orbit (ONE-471, test_condensate 13 ok, 6 xfail; ONE-472, test_ring_heavy 14 ok, 10 xfail). Still open: the photon's two helicities (xfail) and tying this massless Cartan direction to the walk's step and spin-one band (CRY-617, CRY-820). State kept at undecided."
   },
   {
     "id": "H-138",
@@ -3405,13 +3405,13 @@
       "CRY-1264",
       "CRY-1306",
       "CRY-1593",
-      "CRY-NEW-445",
-      "CRY-NEW-446",
-      "CRY-NEW-503",
-      "CRY-NEW-550"
+      "ONE-430",
+      "ONE-431",
+      "ONE-437",
+      "ONE-483"
     ],
     "runs": [],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-05). Leaning not_evaded: the published constraints rest on matter not coming back, and this object returns it. The surface sits at mu ~ m^2 in lattice units, below every radius bound; the energy of returned matter is the open point. spine/dark-holes.md L45 cites the observations from memory. 18 Dec: the light circle's shadow gives Sgr A* 53.3 muas within EHT 2022's shadow and ring bounds (CRY-NEW-550, test_relativity_bounds ok), and waves freeze at the clock's stop with no reflection or echoes (CRY-NEW-445, CRY-NEW-446, CRY-NEW-503, test_freeze 8 ok). Still open: a walker with mass is still turned back before the stop (CRY-NEW-503), and steady-state accretion energy balance and TDE emission remain uncomputed. State kept at undecided."
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-05). Leaning not_evaded: the published constraints rest on matter not coming back, and this object returns it. The surface sits at mu ~ m^2 in lattice units, below every radius bound; the energy of returned matter is the open point. spine/dark-holes.md L45 cites the observations from memory. 18 Dec: the light circle's shadow gives Sgr A* 53.3 muas within EHT 2022's shadow and ring bounds (ONE-483, test_relativity_bounds ok), and waves freeze at the clock's stop with no reflection or echoes (ONE-430, ONE-431, ONE-437, test_freeze 8 ok). Still open: a walker with mass is still turned back before the stop (ONE-437), and steady-state accretion energy balance and TDE emission remain uncomputed. State kept at undecided."
   },
   {
     "id": "H-139",
@@ -3427,7 +3427,7 @@
     ],
     "state": "not_evaded",
     "records": [
-      "CRY-NEW-360",
+      "ONE-345",
       "CRY-009",
       "CRY-010"
     ],
@@ -3450,16 +3450,16 @@
     ],
     "state": "undecided",
     "records": [
-      "CRY-NEW-360",
+      "ONE-345",
       "CRY-1588",
       "CRY-1940",
-      "CRY-NEW-392",
-      "CRY-NEW-550"
+      "ONE-377",
+      "ONE-483"
     ],
     "runs": [
       2543
     ],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-08). 14 Dec (run 2543): X at the alpha_1 = alpha_2 meeting (6e12 GeV) gives about 6.5e22 years, far short; at the alpha_2 = alpha_3 meeting (1.6e16 GeV) 3.8e36 years, clear. The X mass is not set: undecided. 18 Dec: the X roots are confirmed as vectors joining quark-lepton or diquark pairs (CRY-NEW-392, test_x_spin 12 ok), and Super-K's 2.4e34 yr limit is now tested directly in observer.particles.test_particle_bounds (CRY-NEW-550: ok at alpha_2 = alpha_3, xfail across all meetings because alpha_1 = alpha_2 gives ~7e22 yr). The X mass remains unfixed. State kept at undecided."
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-08). 14 Dec (run 2543): X at the alpha_1 = alpha_2 meeting (6e12 GeV) gives about 6.5e22 years, far short; at the alpha_2 = alpha_3 meeting (1.6e16 GeV) 3.8e36 years, clear. The X mass is not set: undecided. 18 Dec: the X roots are confirmed as vectors joining quark-lepton or diquark pairs (ONE-377, test_x_spin 12 ok), and Super-K's 2.4e34 yr limit is now tested directly in observer.particles.test_particle_bounds (ONE-483: ok at alpha_2 = alpha_3, xfail across all meetings because alpha_1 = alpha_2 gives ~7e22 yr). The X mass remains unfixed. State kept at undecided."
   },
   {
     "id": "H-141",
@@ -3500,12 +3500,12 @@
     "records": [
       "CRY-1254",
       "CRY-1306",
-      "CRY-NEW-445",
-      "CRY-NEW-446",
-      "CRY-NEW-503"
+      "ONE-430",
+      "ONE-431",
+      "ONE-437"
     ],
     "runs": [],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-10). 18 Dec: the far field is derived and the near field is borrowed. A ring of the package's moving sources has Lense and Thirring's g_t phi = -2J sin^2(theta)/r, and Gravity Probe B's frame dragging is 39.17 against 37.2 +- 7.2 mas/yr (CRY-NEW-446). Close in, Kerr's exterior is put in as published (the ledger's borrowed setting spinning_exterior): the clock stops at its outer horizon and the l = m = 2 ringdown at spin 0.69 is Kerr's within half a per cent (CRY-NEW-445, CRY-NEW-446). The dark sphere reflects nothing at the stop, where a wave freezes, so the modes computed decay (the ergoregion instability of a reflecting object does not arise) and there are no echoes; the delay of Abedi, Dykaar and Afshordi is an expected failure. A walker with mass is still turned back before the stop (CRY-NEW-503; non-rotating: CRY-1254, CRY-1306). Not decided: Kerr's exterior from the package itself. (The earlier note, 'No rotating solution exists in the framework', is withdrawn.)"
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-10). 18 Dec: the far field is derived and the near field is borrowed. A ring of the package's moving sources has Lense and Thirring's g_t phi = -2J sin^2(theta)/r, and Gravity Probe B's frame dragging is 39.17 against 37.2 +- 7.2 mas/yr (ONE-431). Close in, Kerr's exterior is put in as published (the ledger's borrowed setting spinning_exterior): the clock stops at its outer horizon and the l = m = 2 ringdown at spin 0.69 is Kerr's within half a per cent (ONE-430, ONE-431). The dark sphere reflects nothing at the stop, where a wave freezes, so the modes computed decay (the ergoregion instability of a reflecting object does not arise) and there are no echoes; the delay of Abedi, Dykaar and Afshordi is an expected failure. A walker with mass is still turned back before the stop (ONE-437; non-rotating: CRY-1254, CRY-1306). Not decided: Kerr's exterior from the package itself. (The earlier note, 'No rotating solution exists in the framework', is withdrawn.)"
   },
   {
     "id": "H-143",
@@ -3568,10 +3568,10 @@
       "CRY-636",
       "CRY-1576",
       "CRY-1940",
-      "CRY-NEW-440"
+      "ONE-425"
     ],
     "runs": [],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-13). 18 Dec: run 2701 (CRY-NEW-440; observer.particles.test_particles_observer) checks the Z-weighted count of light neutral states: Z sees every neutral doublet member alike (g_Z = 1/2) and none of the 20 ring roots (g_Z = 0); under the modem mass m^2 = 4 E_e E_o all neutral doublet members fit under m_Z/2 (4 families, 10 on the ring), and the ring seesaw lowers conjugate pairs together (steps 2, 4, 6, 8, 9, 10, never 3 without two tuned put-ins; test_target_the_number_of_light_neutrinos_is_the_pdgs stays xfail). Recombination masses and doublers stay open; state kept undecided."
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-13). 18 Dec: run 2701 (ONE-425; observer.particles.test_particles_observer) checks the Z-weighted count of light neutral states: Z sees every neutral doublet member alike (g_Z = 1/2) and none of the 20 ring roots (g_Z = 0); under the modem mass m^2 = 4 E_e E_o all neutral doublet members fit under m_Z/2 (4 families, 10 on the ring), and the ring seesaw lowers conjugate pairs together (steps 2, 4, 6, 8, 9, 10, never 3 without two tuned put-ins; test_target_the_number_of_light_neutrinos_is_the_pdgs stays xfail). Recombination masses and doublers stay open; state kept undecided."
   },
   {
     "id": "H-146",
@@ -3610,14 +3610,14 @@
       "CRY-2095",
       "CRY-1518",
       "CRY-930",
-      "CRY-NEW-439",
-      "CRY-NEW-441"
+      "ONE-424",
+      "ONE-426"
     ],
     "runs": [
       2245,
       1927
     ],
-    "note": "Listed 11 Dec 2026 with the lead CRY-2095: the overlap of the other 69 stages gives 16/3 = 5.33, 0.5 sigma from the measured ratio, with a weight chosen after others had missed (CRY-1518) and the earlier failures of other worlds as dark matter (CRY-930, CRY-931, CRY-936, CRY-941) partly unanswered. Not filled: the weight and the reading are not forced. 18 Dec: run 2702 (CRY-NEW-441; observer.spacetime.test_higher) tests candidate weight laws at E16: the package mass law m^2 = -<v, v> read on whole other link sets gives 46.7 to 80.7 (78.5 for projected bodies at rest), while the whole-set four-volume overlap |det G_AB|/|det G_AA| gives 16/3 (+0.21 sigma from Planck 5.3225 +- 0.0525), requiring one put-in rule that sets collapsing below four independent directions weigh nothing, plus equal content (test_target_the_dark_to_ordinary_ratio_is_plancks stays xfail). State kept undecided."
+    "note": "Listed 11 Dec 2026 with the lead CRY-2095: the overlap of the other 69 stages gives 16/3 = 5.33, 0.5 sigma from the measured ratio, with a weight chosen after others had missed (CRY-1518) and the earlier failures of other worlds as dark matter (CRY-930, CRY-931, CRY-936, CRY-941) partly unanswered. Not filled: the weight and the reading are not forced. 18 Dec: run 2702 (ONE-426; observer.spacetime.test_higher) tests candidate weight laws at E16: the package mass law m^2 = -<v, v> read on whole other link sets gives 46.7 to 80.7 (78.5 for projected bodies at rest), while the whole-set four-volume overlap |det G_AB|/|det G_AA| gives 16/3 (+0.21 sigma from Planck 5.3225 +- 0.0525), requiring one put-in rule that sets collapsing below four independent directions weigh nothing, plus equal content (test_target_the_dark_to_ordinary_ratio_is_plancks stays xfail). State kept undecided."
   },
   {
     "id": "H-148",
@@ -3630,16 +3630,16 @@
     "source_status": "memory",
     "cites": [],
     "state": "part",
-    "note": "Listed 13 Dec, after the test. In part: on the model's touching pull, exactly, the spins 1, 0, 1, 0 of the deuteron, helium-4, lithium-6 and beryllium-8 and 1/2 for lithium-7, with mirrors equal (CRY-NEW-186, 187); the day's pull is SU(4) symmetric in the mean of its s-wave channels (30 w for every slot relation) and exactly on one slot, the deuteron's disjoint triplet being stronger (54 w) (CRY-NEW-148); a linked deuteron and the W span an A3, the shape of SU(4), whose third SU(2) is not spin (a reading, CRY-NEW-149); in the direct term two closed helium-4 units pull 3/4 w a touching pair against 30.1 inside (CRY-NEW-185); helium-4 closes as a drop, a fifth nucleon gaining 12.4 w against 91.6 for the fourth (CRY-NEW-187). Written on it: spin enters through the event of two, put in (CRY-2006); the exchange's sign by unitarity, by hand. Missing: the unbinding at mass five (the walk's kinetic cost), the exchange term between closed units, lithium-6's isospin, lithium-7's measured 3/2- (orbital motion).",
+    "note": "Listed 13 Dec, after the test. In part: on the model's touching pull, exactly, the spins 1, 0, 1, 0 of the deuteron, helium-4, lithium-6 and beryllium-8 and 1/2 for lithium-7, with mirrors equal (ONE-186, 187); the day's pull is SU(4) symmetric in the mean of its s-wave channels (30 w for every slot relation) and exactly on one slot, the deuteron's disjoint triplet being stronger (54 w) (ONE-148); a linked deuteron and the W span an A3, the shape of SU(4), whose third SU(2) is not spin (a reading, ONE-149); in the direct term two closed helium-4 units pull 3/4 w a touching pair against 30.1 inside (ONE-185); helium-4 closes as a drop, a fifth nucleon gaining 12.4 w against 91.6 for the fourth (ONE-187). Written on it: spin enters through the event of two, put in (CRY-2006); the exchange's sign by unitarity, by hand. Missing: the unbinding at mass five (the walk's kinetic cost), the exchange term between closed units, lithium-6's isospin, lithium-7's measured 3/2- (orbital motion).",
     "records": [
-      "CRY-NEW-145",
-      "CRY-NEW-146",
-      "CRY-NEW-148",
-      "CRY-NEW-149",
-      "CRY-NEW-150",
-      "CRY-NEW-185",
-      "CRY-NEW-186",
-      "CRY-NEW-187"
+      "ONE-145",
+      "ONE-146",
+      "ONE-148",
+      "ONE-149",
+      "ONE-150",
+      "ONE-185",
+      "ONE-186",
+      "ONE-187"
     ],
     "runs": [
       2361,
@@ -3662,11 +3662,11 @@
     "source_status": "memory",
     "cites": [],
     "state": "part",
-    "note": "Listed 13 Dec, after the test. In part: varying the strength alone, the walk's nuclei move on one line, B(He-4) = 2.6 B(t) + 8 MeV near the triton, giving helium-4 30.1 MeV (+6 per cent) at the measured triton (CRY-NEW-173); rescaled, the line meets the measured triton and helium-4 at kappa = m c^2/30.72, which was then read as m c^2/30 (CRY-NEW-174, 175), so helium-4 became an input. The published line's slope and offset are not compared (the source was not opened).",
+    "note": "Listed 13 Dec, after the test. In part: varying the strength alone, the walk's nuclei move on one line, B(He-4) = 2.6 B(t) + 8 MeV near the triton, giving helium-4 30.1 MeV (+6 per cent) at the measured triton (ONE-173); rescaled, the line meets the measured triton and helium-4 at kappa = m c^2/30.72, which was then read as m c^2/30 (ONE-174, 175), so helium-4 became an input. The published line's slope and offset are not compared (the source was not opened).",
     "records": [
-      "CRY-NEW-173",
-      "CRY-NEW-174",
-      "CRY-NEW-175"
+      "ONE-173",
+      "ONE-174",
+      "ONE-175"
     ],
     "runs": [
       2386,
@@ -3688,13 +3688,13 @@
       "peskin1995"
     ],
     "state": "part",
-    "note": "Listed 13 Dec, after the test. In part: the standard one-loop running is carried in the package (borrowed, not derived) and gives 1/alpha(M_Z) = 128.956 on-shell from measured masses (CRY-NEW-160); its weights are counted on the roots, sum Q^2 = 16/3 a family (CRY-NEW-161); with the leptons at Koide's places with Brannen's 2/9, the five lighter quarks at m_N/3 (a reading tuned against Delta alpha_had = 0.0276) and the top measured, 1/128 reaches 137.036 at E_h = 185 GeV (CRY-NEW-162, 163). E_h is solved from 137.036, so this is a consistency, not a prediction; the route cannot do better than about 1e-4. 18 Dec: run 2753 (CRY-NEW-549; modem.projection.test_reading_point, test_screening_targets) computes the reading point u = -1/4 from the full-symmetry weak angle omega = 3/8 (ansatz reading_share) and carries 1/alpha_em(M_Z) = 128 down by borrowed one-loop QED screening to 1/alpha(0) = 137.058 (+0.022 above CODATA, 2.7x PDG M_Z error; test_the_screened_alpha_at_zero_is_codatas_within_the_measured_runnings_error stays xfail); a steady Mercator slide misses QED running by -3.67 at 0.31 GeV (xfail). State kept part.",
+    "note": "Listed 13 Dec, after the test. In part: the standard one-loop running is carried in the package (borrowed, not derived) and gives 1/alpha(M_Z) = 128.956 on-shell from measured masses (ONE-160); its weights are counted on the roots, sum Q^2 = 16/3 a family (ONE-161); with the leptons at Koide's places with Brannen's 2/9, the five lighter quarks at m_N/3 (a reading tuned against Delta alpha_had = 0.0276) and the top measured, 1/128 reaches 137.036 at E_h = 185 GeV (ONE-162, 163). E_h is solved from 137.036, so this is a consistency, not a prediction; the route cannot do better than about 1e-4. 18 Dec: run 2753 (ONE-482; modem.projection.test_reading_point, test_screening_targets) computes the reading point u = -1/4 from the full-symmetry weak angle omega = 3/8 (ansatz reading_share) and carries 1/alpha_em(M_Z) = 128 down by borrowed one-loop QED screening to 1/alpha(0) = 137.058 (+0.022 above CODATA, 2.7x PDG M_Z error; test_the_screened_alpha_at_zero_is_codatas_within_the_measured_runnings_error stays xfail); a steady Mercator slide misses QED running by -3.67 at 0.31 GeV (xfail). State kept part.",
     "records": [
-      "CRY-NEW-160",
-      "CRY-NEW-161",
-      "CRY-NEW-162",
-      "CRY-NEW-163",
-      "CRY-NEW-549"
+      "ONE-160",
+      "ONE-161",
+      "ONE-162",
+      "ONE-163",
+      "ONE-482"
     ],
     "runs": [
       2374,
@@ -3716,13 +3716,13 @@
       "mcmullen2002"
     ],
     "state": "filled",
-    "note": "Listed 13 Dec, after the test. Filled: E10's matrix satisfies Lehmer's polynomial with its real root in (1.17628, 1.17629) (Lean, CRY-265); for n = 9 to 16 the turn's characteristic polynomial is P_n, governed by x^3 - x - 1 (Lean, CRY-1211); the radii 1.1762808, 1.2303914, 1.2612310, ... to 1.3084090 at E16 and their rise towards the plastic number (CRY-330, CRY-1170, CRY-NEW-58, computed). Written on it: the Salem property of each radius is not checked here.",
+    "note": "Listed 13 Dec, after the test. Filled: E10's matrix satisfies Lehmer's polynomial with its real root in (1.17628, 1.17629) (Lean, CRY-265); for n = 9 to 16 the turn's characteristic polynomial is P_n, governed by x^3 - x - 1 (Lean, CRY-1211); the radii 1.1762808, 1.2303914, 1.2612310, ... to 1.3084090 at E16 and their rise towards the plastic number (CRY-330, CRY-1170, ONE-058, computed). Written on it: the Salem property of each radius is not checked here.",
     "records": [
       "CRY-265",
       "CRY-1211",
       "CRY-330",
       "CRY-1170",
-      "CRY-NEW-58"
+      "ONE-058"
     ],
     "runs": [
       1404,
@@ -3745,15 +3745,15 @@
       "moody1993"
     ],
     "state": "part",
-    "note": "Listed 13 Dec, after the test. In part: on the tick's 72-degree plane E8 splits over A4 + A4 and the cut is an aperiodic ten-fold pattern with inflation by phi, sharp rings in ratio phi and the golden cat map I + W + W^-1 (eigenvalues phi^(+-2)) (CRY-NEW-5, CRY-NEW-9, computed with spherical windows, a lead); the window the A4 Voronoi cell casts is a regular decagon (CRY-NEW-56); E8 as the icosians from the tick's clocks of five (CRY-NEW-125). Missing: the identity of the point set with the published construction (canonical window, the four-dimensional icosahedral projection) is not checked. 18 Dec: runs 2729, 2747, 2737 (CRY-NEW-525, CRY-NEW-542, CRY-NEW-533; machine.test_screen_layers 12 ok, modem.screen.test_screen_depth 15 ok / 3 xfail, modem.screen.test_tick_screen 20 ok / 6 xfail) reach the A4 canonical Delone-cell pentagonal windows by depth (6Y mod 5), point-for-point equality with de Bruijn pentagrid Penrose rhombus vertices and Mazac Table 1 frequencies exact in Q(phi), lossless local inflation by Sigma = I + w + w^-1, pure-point 10mm diffraction with phi-scaled strong peaks, and the 30-fold fused-tick model set. Missing: Elser-Sloane four-dimensional icosahedral projection from E8 and measured decagonal Al-Ni-Co intensities (xfail); state kept part.",
+    "note": "Listed 13 Dec, after the test. In part: on the tick's 72-degree plane E8 splits over A4 + A4 and the cut is an aperiodic ten-fold pattern with inflation by phi, sharp rings in ratio phi and the golden cat map I + W + W^-1 (eigenvalues phi^(+-2)) (ONE-005, ONE-009, computed with spherical windows, a lead); the window the A4 Voronoi cell casts is a regular decagon (ONE-056); E8 as the icosians from the tick's clocks of five (ONE-125). Missing: the identity of the point set with the published construction (canonical window, the four-dimensional icosahedral projection) is not checked. 18 Dec: runs 2729, 2747, 2737 (ONE-458, ONE-475, ONE-466; machine.test_screen_layers 12 ok, modem.screen.test_screen_depth 15 ok / 3 xfail, modem.screen.test_tick_screen 20 ok / 6 xfail) reach the A4 canonical Delone-cell pentagonal windows by depth (6Y mod 5), point-for-point equality with de Bruijn pentagrid Penrose rhombus vertices and Mazac Table 1 frequencies exact in Q(phi), lossless local inflation by Sigma = I + w + w^-1, pure-point 10mm diffraction with phi-scaled strong peaks, and the 30-fold fused-tick model set. Missing: Elser-Sloane four-dimensional icosahedral projection from E8 and measured decagonal Al-Ni-Co intensities (xfail); state kept part.",
     "records": [
-      "CRY-NEW-5",
-      "CRY-NEW-9",
-      "CRY-NEW-56",
-      "CRY-NEW-125",
-      "CRY-NEW-525",
-      "CRY-NEW-542",
-      "CRY-NEW-533"
+      "ONE-005",
+      "ONE-009",
+      "ONE-056",
+      "ONE-125",
+      "ONE-458",
+      "ONE-475",
+      "ONE-466"
     ],
     "runs": [
       2247,
@@ -3776,7 +3776,7 @@
     ],
     "state": "filled",
     "records": [
-      "CRY-NEW-507"
+      "ONE-441"
     ],
     "runs": [
       2713
@@ -3798,7 +3798,7 @@
     ],
     "state": "filled",
     "records": [
-      "CRY-NEW-507"
+      "ONE-441"
     ],
     "runs": [
       2713
@@ -3819,7 +3819,7 @@
     ],
     "state": "filled",
     "records": [
-      "CRY-NEW-507"
+      "ONE-441"
     ],
     "runs": [
       2713
@@ -3843,8 +3843,8 @@
     ],
     "state": "different",
     "records": [
-      "CRY-NEW-506",
-      "CRY-NEW-507"
+      "ONE-440",
+      "ONE-441"
     ],
     "runs": [
       2712,
@@ -3867,7 +3867,7 @@
     ],
     "state": "different",
     "records": [
-      "CRY-NEW-507"
+      "ONE-441"
     ],
     "runs": [
       2713
@@ -3888,13 +3888,13 @@
     ],
     "state": "part",
     "records": [
-      "CRY-NEW-507",
-      "CRY-NEW-543"
+      "ONE-441",
+      "ONE-476"
     ],
     "runs": [
       2713
     ],
-    "note": "Expected failure (run 2713; tests/nuclei/test_star.py): electrons and Coulomb lattice at zero temperature give 0.007569 solar radii (6.5 per cent small against HST's 0.008098 +- 0.000046); heat (25 369 K) and the hydrogen atmosphere layer are omitted. 18 Dec, state set to part: run 2748 (CRY-NEW-543; observer.matter.test_white_dwarf::test_target_sirius_b_hot green) gives the carbon white dwarf heat (25 369 K), helium and hydrogen layers (put-in q_He = 1e-2, q_H = 1e-4) and a borrowed radiative/convective envelope (Kramers and Thomson opacity, Schwarzschild convection, Mestel boundary), reaching 0.008048 solar radii against HST 0.008098 +- 0.000046 (-0.6 per cent; Procyon B and Montreal 20 000 K mass-radius relation also green). Missing: the cold star stays xfail (observer.matter.test_star), the envelope laws are borrowed and layer masses put in, and core temperature, cooling ages (39 vs 126 Myr) and 40 Eri B stay xfail."
+    "note": "Expected failure (run 2713; tests/nuclei/test_star.py): electrons and Coulomb lattice at zero temperature give 0.007569 solar radii (6.5 per cent small against HST's 0.008098 +- 0.000046); heat (25 369 K) and the hydrogen atmosphere layer are omitted. 18 Dec, state set to part: run 2748 (ONE-476; observer.matter.test_white_dwarf::test_target_sirius_b_hot green) gives the carbon white dwarf heat (25 369 K), helium and hydrogen layers (put-in q_He = 1e-2, q_H = 1e-4) and a borrowed radiative/convective envelope (Kramers and Thomson opacity, Schwarzschild convection, Mestel boundary), reaching 0.008048 solar radii against HST 0.008098 +- 0.000046 (-0.6 per cent; Procyon B and Montreal 20 000 K mass-radius relation also green). Missing: the cold star stays xfail (observer.matter.test_star), the envelope laws are borrowed and layer masses put in, and core temperature, cooling ages (39 vs 126 Myr) and 40 Eri B stay xfail."
   },
   {
     "id": "H-159",
@@ -3911,7 +3911,7 @@
     ],
     "state": "different",
     "records": [
-      "CRY-NEW-507"
+      "ONE-441"
     ],
     "runs": [
       2713
@@ -3933,7 +3933,7 @@
     ],
     "state": "filled",
     "records": [
-      "CRY-NEW-506"
+      "ONE-440"
     ],
     "runs": [
       2712
@@ -3957,7 +3957,7 @@
     ],
     "state": "filled",
     "records": [
-      "CRY-NEW-505"
+      "ONE-439"
     ],
     "runs": [
       2711
@@ -3982,8 +3982,8 @@
     ],
     "state": "part",
     "records": [
-      "CRY-NEW-448",
-      "CRY-NEW-504"
+      "ONE-433",
+      "ONE-438"
     ],
     "runs": [
       2708,
@@ -4007,10 +4007,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-571"
+      "ONE-504"
     ],
     "runs": [],
-    "note": "Expected failure: collinear boosts along one axis exist in Physics/SpaceTime/KinematicsOnTheWalk, but 3+1 rotations and full SO+(3,1) on the walk states remain open. 18 Dec, state set to part: run 2788 (CRY-NEW-571; modem.stack.test_boosts 10 ok / 1 xfail) reaches E12 discrete 3+1 link isometries O(L) = W[6, 3, 3] x {+-1} (signature (3, 1), tetrahedral rest-frame stabiliser S4) that keep rest mass m^2 and add collinear velocities relativistically (ok test_target_rest_mass_is_invariant_under_e12s_boosts, ok test_target_velocities_add_relativistically_along_a_line). Missing: W[6, 3, 3] reaches only 11 of 380 census time-like four-vectors from rest (xfail), and continuous 3+1 SO+(3,1) with rotations on walk states stays xfail (established.test_est_spacetime::test_target_H_163_full_lorentz_group)."
+    "note": "Expected failure: collinear boosts along one axis exist in Physics/SpaceTime/KinematicsOnTheWalk, but 3+1 rotations and full SO+(3,1) on the walk states remain open. 18 Dec, state set to part: run 2788 (ONE-504; modem.stack.test_boosts 10 ok / 1 xfail) reaches E12 discrete 3+1 link isometries O(L) = W[6, 3, 3] x {+-1} (signature (3, 1), tetrahedral rest-frame stabiliser S4) that keep rest mass m^2 and add collinear velocities relativistically (ok test_target_rest_mass_is_invariant_under_e12s_boosts, ok test_target_velocities_add_relativistically_along_a_line). Missing: W[6, 3, 3] reaches only 11 of 380 census time-like four-vectors from rest (xfail), and continuous 3+1 SO+(3,1) with rotations on walk states stays xfail (established.test_est_spacetime::test_target_H_163_full_lorentz_group)."
   },
   {
     "id": "H-164",
@@ -4069,13 +4069,13 @@
     "cites": [],
     "state": "hollow",
     "records": [
-      "CRY-NEW-512",
-      "CRY-NEW-513",
-      "CRY-NEW-514",
-      "CRY-NEW-545"
+      "ONE-446",
+      "ONE-447",
+      "ONE-448",
+      "ONE-478"
     ],
     "runs": [],
-    "note": "Expected failure: no local Lorentz-invariant interacting QFT on the walk (rests on SO+(3,1), H-163). 18 Dec, state set to part: runs 2718-2720, 2750 (CRY-NEW-512, CRY-NEW-513, CRY-NEW-514, CRY-NEW-545; machine.test_cpt 13 ok / 5 xfail, test_arrow 10 ok / 3 xfail, test_cpt_sweep 40 ok / 5 xfail, test_cpt_findings 11 ok / 2 xfail) reach discrete CPT reversal (c0, reversed link order, t -> -t) on the bare tick, pipeline, elastic/recoiling chronon meetings, free places, reversible two-way fusion and boundary passing, the splitting place merge, thread, and Dirac/pair/mass walks, with particle and antiparticle running alike. Missing: continuum Lueders local Lorentz-invariant QFT stays xfail (established.test_est_matter::test_target_H_166_cpt_theorem), five one-way rules break CPT (xfail), and c0 does not negate Q on weak doublets."
+    "note": "Expected failure: no local Lorentz-invariant interacting QFT on the walk (rests on SO+(3,1), H-163). 18 Dec, state set to part: runs 2718-2720, 2750 (ONE-446, ONE-447, ONE-448, ONE-478; machine.test_cpt 13 ok / 5 xfail, test_arrow 10 ok / 3 xfail, test_cpt_sweep 40 ok / 5 xfail, test_cpt_findings 11 ok / 2 xfail) reach discrete CPT reversal (c0, reversed link order, t -> -t) on the bare tick, pipeline, elastic/recoiling chronon meetings, free places, reversible two-way fusion and boundary passing, the splitting place merge, thread, and Dirac/pair/mass walks, with particle and antiparticle running alike. Missing: continuum Lueders local Lorentz-invariant QFT stays xfail (established.test_est_matter::test_target_H_166_cpt_theorem), five one-way rules break CPT (xfail), and c0 does not negate Q on weak doublets."
   },
   {
     "id": "H-167",
@@ -4130,13 +4130,13 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-538",
-      "CRY-NEW-539",
-      "CRY-NEW-547",
-      "CRY-NEW-583"
+      "ONE-471",
+      "ONE-472",
+      "ONE-480",
+      "ONE-515"
     ],
     "runs": [],
-    "note": "Expected failure: weak-doublet and hypercharge charges sit on E8 roots, but no Higgs VEV or W/Z mass scale predicts G_F. 18 Dec, state set to part: runs 2742, 2744, 2752 (CRY-NEW-538, CRY-NEW-539, CRY-NEW-547, CRY-NEW-583; modem.translation.test_condensate 13 ok / 6 xfail, test_ring_heavy 14 ok / 10 xfail, test_ring_scale 12 ok / 14 xfail) reach algebraic electroweak breaking on the E8 bracket: a condensed neutral Higgs root leaves the photon massless at sin^2 theta_W = 3/8 with textbook gauge mass matrix, m_W = m_Z cos theta_W, and rho = 1 on the 12 SM generators and (via the tick period-5 orbit) on the full E8 Cartan; a heavy ring orbit at u/v = 120 clears Z-prime bounds and keeps rho within PDG (1 + 1/3600 or 1 + 1/7200). Missing: no Higgs potential, VEV scale v, or predicted G_F (established.test_est_gauge::test_target_H_169_electroweak_symmetry_breaking stays xfail), unrun m_W/m_Z = sqrt(5/8) misses PDG 0.8813, 20 roots condense alike, and the ring scale is unforced."
+    "note": "Expected failure: weak-doublet and hypercharge charges sit on E8 roots, but no Higgs VEV or W/Z mass scale predicts G_F. 18 Dec, state set to part: runs 2742, 2744, 2752 (ONE-471, ONE-472, ONE-480, ONE-515; modem.translation.test_condensate 13 ok / 6 xfail, test_ring_heavy 14 ok / 10 xfail, test_ring_scale 12 ok / 14 xfail) reach algebraic electroweak breaking on the E8 bracket: a condensed neutral Higgs root leaves the photon massless at sin^2 theta_W = 3/8 with textbook gauge mass matrix, m_W = m_Z cos theta_W, and rho = 1 on the 12 SM generators and (via the tick period-5 orbit) on the full E8 Cartan; a heavy ring orbit at u/v = 120 clears Z-prime bounds and keeps rho within PDG (1 + 1/3600 or 1 + 1/7200). Missing: no Higgs potential, VEV scale v, or predicted G_F (established.test_est_gauge::test_target_H_169_electroweak_symmetry_breaking stays xfail), unrun m_W/m_Z = sqrt(5/8) misses PDG 0.8813, 20 roots condense alike, and the ring scale is unforced."
   },
   {
     "id": "H-170",
@@ -4155,10 +4155,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-510"
+      "ONE-444"
     ],
     "runs": [],
-    "note": "Expected failure: SU(3) colour triplets appear in the E8 root decomposition, but no QCD beta function or running strong coupling alpha_s(M_Z) is derived. 18 Dec: run 2717 (CRY-NEW-510) and run 2765 (collision.test_collision_labels 12 ok / 5 xfail) test the package strong coupling alpha_s(M_Z) = 1/10 (put-in strong_per_day = 3) with borrowed QCD running and R-ratio series to a^3: alpha_s(M_Z) sits 20 sigma below PDG 0.1180 +- 0.0009 (xfail test_the_package_alpha_s_at_the_z_is_the_pdgs), and no forced E8/E9/modem scale closes the gap (xfail test_a_forced_structural_scale_with_one_tenth_gives_pdg_alpha_s). QCD beta function remains borrowed; state kept hollow."
+    "note": "Expected failure: SU(3) colour triplets appear in the E8 root decomposition, but no QCD beta function or running strong coupling alpha_s(M_Z) is derived. 18 Dec: run 2717 (ONE-444) and run 2765 (collision.test_collision_labels 12 ok / 5 xfail) test the package strong coupling alpha_s(M_Z) = 1/10 (put-in strong_per_day = 3) with borrowed QCD running and R-ratio series to a^3: alpha_s(M_Z) sits 20 sigma below PDG 0.1180 +- 0.0009 (xfail test_the_package_alpha_s_at_the_z_is_the_pdgs), and no forced E8/E9/modem scale closes the gap (xfail test_a_forced_structural_scale_with_one_tenth_gives_pdg_alpha_s). QCD beta function remains borrowed; state kept hollow."
   },
   {
     "id": "H-171",
@@ -4212,10 +4212,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-426"
+      "ONE-411"
     ],
     "runs": [],
-    "note": "Expected failure: static spherical Schwarzschild lapse and ruler follow from the two put-in working rules (clock and ruler), but full dynamical nonlinear Einstein equations are not derived. 18 Dec, state set to part: run 2605 (CRY-NEW-426; observer.spacetime.test_jacobson 16 ok / 3 xfail) reaches Jacobson local-horizon Clausius relation delta Q = T dS -> R_kk / T_kk = 8 pi G and Einstein equations in Schwarzschild vacuum and first-order dust ball on the package clock and ruler forms, with Bianchi fixing f up to Lambda. Missing: flat-patch area coefficient has cubic anisotropy, uniform ball fails equation of state at O(rho^2) because clock is tied to ruler, two static bodies fail vacuum (3 xfails), and dynamical nonlinear Einstein equations from discrete counts stay xfail (established.test_est_gravitation::test_target_H_173_einstein_field_equations)."
+    "note": "Expected failure: static spherical Schwarzschild lapse and ruler follow from the two put-in working rules (clock and ruler), but full dynamical nonlinear Einstein equations are not derived. 18 Dec, state set to part: run 2605 (ONE-411; observer.spacetime.test_jacobson 16 ok / 3 xfail) reaches Jacobson local-horizon Clausius relation delta Q = T dS -> R_kk / T_kk = 8 pi G and Einstein equations in Schwarzschild vacuum and first-order dust ball on the package clock and ruler forms, with Bianchi fixing f up to Lambda. Missing: flat-patch area coefficient has cubic anisotropy, uniform ball fails equation of state at O(rho^2) because clock is tied to ruler, two static bodies fail vacuum (3 xfails), and dynamical nonlinear Einstein equations from discrete counts stay xfail (established.test_est_gravitation::test_target_H_173_einstein_field_equations)."
   },
   {
     "id": "H-174",
@@ -4317,10 +4317,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-515"
+      "ONE-449"
     ],
     "runs": [],
-    "note": "Expected failure: no dynamical equilibration or macroscopic work-heat split derived from walk counting. 18 Dec: run 2721 (CRY-NEW-515; modem.modulation.test_one_arrow 11 ok / 4 xfail) shows reversible raster coarse-grained counts grow from a low-entropy start both ways, obey Loschmidt reversal and Poincare recurrence at 60 ticks, and obey the generalised second law on evaporation, while approach to equilibrium stays xfail (test_target_boltzmann_the_count_approaches_equilibrium) and Clausius dS >= dQ/T and dE = T dS - P dV stay xfail (established.test_est_thermodynamics::test_target_H_178_thermodynamic_laws). State kept hollow."
+    "note": "Expected failure: no dynamical equilibration or macroscopic work-heat split derived from walk counting. 18 Dec: run 2721 (ONE-449; modem.modulation.test_one_arrow 11 ok / 4 xfail) shows reversible raster coarse-grained counts grow from a low-entropy start both ways, obey Loschmidt reversal and Poincare recurrence at 60 ticks, and obey the generalised second law on evaporation, while approach to equilibrium stays xfail (test_target_boltzmann_the_count_approaches_equilibrium) and Clausius dS >= dQ/T and dE = T dS - P dV stay xfail (established.test_est_thermodynamics::test_target_H_178_thermodynamic_laws). State kept hollow."
   },
   {
     "id": "H-179",
@@ -4432,11 +4432,11 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-552",
-      "CRY-NEW-553"
+      "ONE-485",
+      "ONE-486"
     ],
     "runs": [],
-    "note": "Expected failure: depends on derived Friedmann expansion (H-183) to predict H0 without putting in cosmic age/rate. 18 Dec: runs 2761-2762 (CRY-NEW-552, CRY-NEW-553; observer.test_cosmos 4 ok, observer.test_universe_count_observer 2 ok / 1 xfail) turn test_target_the_hubble_constant_from_the_package_is_plancks green: H0 = 67.654 km/s/Mpc against Planck 67.66 +- 0.42 (-0.01 sigma) using screened alpha_G (ansatz gravity_full_turn) and N = 1920/alpha_G^2 (ansatz universe_combinations = |W(E5)| = 1920). However 1920 was read from Planck H0 with CODATA alpha_G (not an independent prediction; test_target_the_universe_count_is_a_count_of_the_structure stays xfail) and no Friedmann expansion law v = H0 d exists (established.test_est_cosmology::test_target_H_184_hubble_lemaitre_law_limit stays xfail); state kept hollow."
+    "note": "Expected failure: depends on derived Friedmann expansion (H-183) to predict H0 without putting in cosmic age/rate. 18 Dec: runs 2761-2762 (ONE-485, ONE-486; observer.test_cosmos 4 ok, observer.test_universe_count_observer 2 ok / 1 xfail) turn test_target_the_hubble_constant_from_the_package_is_plancks green: H0 = 67.654 km/s/Mpc against Planck 67.66 +- 0.42 (-0.01 sigma) using screened alpha_G (ansatz gravity_full_turn) and N = 1920/alpha_G^2 (ansatz universe_combinations = |W(E5)| = 1920). However 1920 was read from Planck H0 with CODATA alpha_G (not an independent prediction; test_target_the_universe_count_is_a_count_of_the_structure stays xfail) and no Friedmann expansion law v = H0 d exists (established.test_est_cosmology::test_target_H_184_hubble_lemaitre_law_limit stays xfail); state kept hollow."
   },
   {
     "id": "H-185",
@@ -4475,11 +4475,11 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-515",
-      "CRY-NEW-575"
+      "ONE-449",
+      "ONE-507"
     ],
     "runs": [],
-    "note": "Expected failure: no dynamical baryogenesis mechanism exists. 18 Dec: runs 2721 and 2791 (CRY-NEW-515, CRY-NEW-575; modem.modulation.test_one_arrow 11 ok / 4 xfail, observer.spacetime.test_freeze_out 6 ok / 4 xfail) confirm B violation and departure from equilibrium on the raster, but CP holds for every W(E8) reflection meeting so eta_B = 0 by construction (xfail test_target_the_matter_excess, now at modem.modulation.test_one_arrow; xfail test_the_baryons_per_photon), and the cold start is a fixed point making no bodies. State kept hollow."
+    "note": "Expected failure: no dynamical baryogenesis mechanism exists. 18 Dec: runs 2721 and 2791 (ONE-449, ONE-507; modem.modulation.test_one_arrow 11 ok / 4 xfail, observer.spacetime.test_freeze_out 6 ok / 4 xfail) confirm B violation and departure from equilibrium on the raster, but CP holds for every W(E8) reflection meeting so eta_B = 0 by construction (xfail test_target_the_matter_excess, now at modem.modulation.test_one_arrow; xfail test_the_baryons_per_photon), and the cold start is a fixed point making no bodies. State kept hollow."
   },
   {
     "id": "H-187",
@@ -4497,10 +4497,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-569"
+      "ONE-502"
     ],
     "runs": [],
-    "note": "Expected failure: no dynamical early-universe weak freeze-out or nuclear reaction network exists. 18 Dec: observer.spacetime.test_freeze_out (6 ok / 4 xfail) and run 2787 (CRY-NEW-569) compute weak freeze-out at 1.07 s (T_f = 0.836 MeV) from package couplings (alpha_W = 1/30, alpha_G = 2^-127) with borrowed Weinberg/Friedmann equations, but the package neutron-proton step (0.270 MeV vs CODATA 1.2933 MeV) closes free neutron decay and leaves Y_p = 0.851 vs 0.2449 +- 0.004, while eta = 0 leaves no D/H (all four freeze-out targets and established.test_est_cosmology::test_target_H_187_bbn_abundances_table stay xfail). State kept hollow."
+    "note": "Expected failure: no dynamical early-universe weak freeze-out or nuclear reaction network exists. 18 Dec: observer.spacetime.test_freeze_out (6 ok / 4 xfail) and run 2787 (ONE-502) compute weak freeze-out at 1.07 s (T_f = 0.836 MeV) from package couplings (alpha_W = 1/30, alpha_G = 2^-127) with borrowed Weinberg/Friedmann equations, but the package neutron-proton step (0.270 MeV vs CODATA 1.2933 MeV) closes free neutron decay and leaves Y_p = 0.851 vs 0.2449 +- 0.004, while eta = 0 leaves no D/H (all four freeze-out targets and established.test_est_cosmology::test_target_H_187_bbn_abundances_table stay xfail). State kept hollow."
   },
   {
     "id": "H-188",
@@ -4596,10 +4596,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-577"
+      "ONE-509"
     ],
     "runs": [],
-    "note": "Expected failure: atoms.walkers uses lattice Feynman-Kac imaginary time for hydrogen, not real-time continuum Feynman path integral. 18 Dec, state set to part: CRY-NEW-577 (modem.screen.test_feynman 6 ok / 0 xfail) reaches the discrete transfer-matrix sum over histories on E8 root walks: every history walked one by one sums order by order and end root by end root to <b|((1 + g C) S)^N|a> (Feynman 1948 transfer-matrix form), with exact binomial history counts and linear cost in the order. Missing: continuum real-time action limit exp(i S / hbar) stays xfail (established.test_est_quantum::test_target_H_192_feynman_path_integral), and anomalous-moment coefficients miss Schwinger and Petermann (xfail in test_anomalous_moment)."
+    "note": "Expected failure: atoms.walkers uses lattice Feynman-Kac imaginary time for hydrogen, not real-time continuum Feynman path integral. 18 Dec, state set to part: ONE-509 (modem.screen.test_feynman 6 ok / 0 xfail) reaches the discrete transfer-matrix sum over histories on E8 root walks: every history walked one by one sums order by order and end root by end root to <b|((1 + g C) S)^N|a> (Feynman 1948 transfer-matrix form), with exact binomial history counts and linear cost in the order. Missing: continuum real-time action limit exp(i S / hbar) stays xfail (established.test_est_quantum::test_target_H_192_feynman_path_integral), and anomalous-moment coefficients miss Schwinger and Petermann (xfail in test_anomalous_moment)."
   },
   {
     "id": "H-193",
@@ -4676,10 +4676,10 @@
     ],
     "state": "hollow",
     "records": [
-      "CRY-NEW-573"
+      "ONE-505"
     ],
     "runs": [],
-    "note": "Expected failure: no QED electron-photon scattering amplitude exists. 18 Dec, state set to part: run 2789 (CRY-NEW-573; modem.test_interaction 11 ok / 2 xfail) reaches exact Compton wavelength shift kinematics Delta lambda / lambda_C = 1 - cos theta across all 402 discrete link-to-link light-body exchanges (ok test_target_compton_shift). Missing: no light-body vertex normalisation, Klein-Nishina differential cross section, or Thomson cross section in units of r_e^2 (xfail test_target_thomson_cross_section and established.test_est_electromagnetism::test_target_H_196_compton_klein_nishina)."
+    "note": "Expected failure: no QED electron-photon scattering amplitude exists. 18 Dec, state set to part: run 2789 (ONE-505; modem.test_interaction 11 ok / 2 xfail) reaches exact Compton wavelength shift kinematics Delta lambda / lambda_C = 1 - cos theta across all 402 discrete link-to-link light-body exchanges (ok test_target_compton_shift). Missing: no light-body vertex normalisation, Klein-Nishina differential cross section, or Thomson cross section in units of r_e^2 (xfail test_target_thomson_cross_section and established.test_est_electromagnetism::test_target_H_196_compton_klein_nishina)."
   },
   {
     "id": "H-197",

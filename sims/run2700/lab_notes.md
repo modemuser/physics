@@ -5,7 +5,7 @@ Package module: `physics/thermo/surface_bits.py`; tests: `physics/tests/thermo/t
 
 ## Searched first
 
-- `scripts/registry.py find area bekenstein` (154 hits: `WAL-198`..`WAL-206` Bekenstein bound and generalised second law, `CRY-651`, `CRY-1233`, `CRY-1369`, `CRY-1399`), `find information landauer shannon` (includes `CRY-NEW-16`, `CRY-NEW-17`, `CRY-NEW-18`), `find boltzmann k_B`, `find "speed of light" "c = 1"`.
+- `scripts/registry.py find area bekenstein` (154 hits: `WAL-198`..`WAL-206` Bekenstein bound and generalised second law, `CRY-651`, `CRY-1233`, `CRY-1369`, `CRY-1399`), `find information landauer shannon` (includes `ONE-016`, `ONE-017`, `ONE-018`), `find boltzmann k_B`, `find "speed of light" "c = 1"`.
 - `scripts/seen.py bekenstein`, `landauer`, `"area law"` (hits `CRY-114`, `CRY-182`, `H-028`, `H-029`, `CRY-178`, `CRY-179`, `sims/run1894/lab_notes.md` on shell counts and `c = sqrt(3)/4` on BCC cubes, `sims/run1669/lab_notes.md` on `S = 3.7289 T/W nats`).
 - Package modules already present:
   - `thermo/modem_information.py` (`tests/thermo/test_modem_information.py`, run 2534): `holon_ruler_squared`, `carrier_cell`, `carrier_index`, `shell_places` (`6 r^2 + 2`), `ball_places`, `ball_outflux`, `sphere_area_at_depth`, `told_apart`, `wave_bits`, `projection_classes`, `projection_bits`, `depth_fisher`, `eight_bits`, `holons_nats`, `hole_nats`, `holons_hole_crossing`.

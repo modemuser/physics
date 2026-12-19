@@ -10,7 +10,7 @@ tests/modem/test_interaction.py).
 
 Closeness read as the meeting's energy: two lights make a pair only above s = (2 m)^2 (modem.interaction.creation_open),
 so in a bath of temperature T the pairs are held at their equilibrium number n_eq ~ (m T)^(3/2) exp(-m/T) while the
-meetings outrun the expansion; with CP exact (observer.spacetime.freeze_out.baryons_per_photon = 0, CRY-NEW-513) no excess
+meetings outrun the expansion; with CP exact (observer.spacetime.freeze_out.baryons_per_photon = 0, ONE-447) no excess
 is left over, and the pairs freeze as a symmetric relic. The package's part: the threshold, the freeze-out rule
 (Gamma > H goes on), M_Pl from alpha_G = 2^-127 and eta = 0. Borrowed: Friedmann's H in radiation, the Boltzmann equation
 for a pair that annihilates, Dirac's (1930) slow annihilation sigma v = pi alpha^2 / m_e^2.

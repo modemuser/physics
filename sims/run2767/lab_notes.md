@@ -4,7 +4,7 @@ The owner (16 Dec), seeing a -2 on the modem page: "We have a 30-bit ternary chr
 physics in my understanding."
 
 Package: `src/python/physics/modem/stack/size_two.py`; tests: `src/python/physics/tests/modem/stack/test_size_two.py`
-(level 1, registered in run_all). Record: CRY-NEW-555 (section ticks-and-events).
+(level 1, registered in run_all). Record: ONE-488 (section ticks-and-events).
 
 ## Searched first
 
@@ -92,7 +92,7 @@ ticks: if a lone Q could stand on the screen, that would be faster than one link
 
 - First probe of the hadron labels (dictionary.HADRONS) showed sums of 3 and 4: not the size two; recorded as its own
   target (5). The coordinator's expectation that the window form is green on the links did not hold (only on the line).
-- The record id CRY-NEW-555 was taken without a number from the coordinator; renumber at the train if it collides.
+- The record id ONE-488 was taken without a number from the coordinator; renumber at the train if it collides.
 
 ## Limits
 

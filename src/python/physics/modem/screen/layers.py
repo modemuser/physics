@@ -1,7 +1,7 @@
 """The screen's layers (run 2729): the depth of a holon, the classes of A4*, and Penrose's vertices.
 
 E8 holds A4 = E8 cap V_5 and A4' = E8 cap V_4 (the tick's five-fold part and its rest) with index 5, glued by Z/5
-(modem.screen, CRY-NEW-4). So E8's shadow on V_5 is not A4 but its weight lattice A4*, which falls into five classes
+(modem.screen, ONE-004). So E8's shadow on V_5 is not A4 but its weight lattice A4*, which falls into five classes
 k = 0..4, A4*/A4 = Z/5; the class of a holon's V_5 part is fixed by the class of its V_4 part, where it sits in
 space-time. The class is the holon's DEPTH on the screen.
 

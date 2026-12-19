@@ -3,7 +3,7 @@ Run 2333 read each level's S^2 off the modes by building the level's whole space
 level (52 s) and 16^7 for an f level (out of reach). The rule below makes any level free.
 ## Searched
 registry 'lanthanide f block', 'particle hole half filled', 'highest spin level', 'Hund maximum spin': none.
-Before: CRY-NEW-116 (run 2333, the modes, H to Kr), CRY-NEW-119 (run 2336, the built order, misses Cr, Nb, Mo, Pd to
+Before: ONE-116 (run 2333, the modes, H to Kr), ONE-119 (run 2336, the built order, misses Cr, Nb, Mo, Pd to
 Z = 56).
 ## The rule, by induction on the number k of electrons in a level of n places (open modes of one spin first, Hund)
     S(k) = (1/2) min(k, 2n - k),     S^2 = S (S + 1).

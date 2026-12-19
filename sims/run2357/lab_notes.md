@@ -1,9 +1,9 @@
 # run2357: the four lightest from the bottom's pieces alone (step 3 of notes/NUCLEUS-BOTTOM.md)
 
 ## Searched first
-CRY-NEW-140 (run 2356: a holon holds a nucleon or a linked deuteron), matter.day_split (step 1), 8 Dec scratch
+ONE-140 (run 2356: a holon holds a nucleon or a linked deuteron), matter.day_split (step 1), 8 Dec scratch
 piles.py (deuteron 1.26 / 3.16, triton 1.57 / 4.25, helium-3 1.10 / 3.85, helium-4 2.04 / 6.15 counts, measured 1.65,
-6.31, 5.74, 21.04; one nucleon a pixel only), CRY-NEW-134 (the swap's gain), CRY-NEW-138 (the fold binds inside).
+6.31, 5.74, 21.04; one nucleon a pixel only), ONE-134 (the swap's gain), ONE-138 (the fold binds inside).
 
 ## Built
 Holons on mutually neighbouring raster sites (a pair, a triangle, a tetrahedron; all at the neighbour distance).

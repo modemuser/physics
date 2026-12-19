@@ -28,7 +28,7 @@
 | `6bfc8907` | 0 | 0.0% | 0.0% | Every level takes the abstract up in its body: % abstract: ties beside each pass |
 | `4fe756ac` | 17 | 0.7% | 0.2% | The tree grows from 0 and 1: the 0 the root, the 1 the first distinction with it |
 | `fc6630a1` | 2622 | 100.0% | 30.2% | Math reads nothing of physics: names to the dictionary, reach to the modem, gold |
-| `719e0adf` | 437 | 16.7% | 5.0% | Run 2785 landed: its record renumbered CRY-NEW-576; the eight settings added sin |
+| `719e0adf` | 437 | 16.7% | 5.0% | Run 2785 landed: its record renumbered ONE-508; the eight settings added sin |
 | `06572add` | 642 | 24.5% | 7.4% | The forbidden-word scan green before the merge into main: 198 forbidden and 77 s |
 | `3c8ede9d` | 4 | 0.1% | 0.1% | README: the old heading back, Physics, Generated |
 | `e8ec5c48` | 4 | 0.1% | 0.1% | README: GitHub's front door again in its old structure, updated: the package's f |

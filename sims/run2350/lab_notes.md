@@ -4,7 +4,7 @@
 CRY-1883: on n of the eight places, the named roots with the movers number osc(n) = n(n+1)(n+2)/3 = 2, 8, 20, 40,
 70, ... (the oscillator closures); CRY-1868: the names alone number 2[C(n,1)+C(n,2)+C(n,3)] = 2, 6, 14, 28, 50, 82,
 126, 184; CRY-1883's second form: series(n) = osc(n-1) + 2n. CRY-1884 (closed fours 8, 14, 20, 28 of a kind),
-CRY-1993 (the swap point needs r_v in [0.80, 0.85], scanned), runs 2348 and 2349 (CRY-NEW-131, 132: the ten slots of
+CRY-1993 (the swap point needs r_v in [0.80, 0.85], scanned), runs 2348 and 2349 (ONE-131, 132: the ten slots of
 the five places; the core's field gives 8 and 20). Nothing on which roots of the next shell drop down, or why from 28 on.
 
 ## The picture (13 Dec, in plain words)

@@ -129,7 +129,7 @@ def _proton_triples() -> list[tuple[tuple[int, ...], ...]]:
 
 
 def test_on_the_holons_the_left_handed_proton_moves_as_one() -> None:
-    """Run 2409 (CRY-NEW-199): chronons crossing their own edges on E8's lattice (modem.screen.quasicrystal.Holons). Of the 90 quark
+    """Run 2409 (ONE-199): chronons crossing their own edges on E8's lattice (modem.screen.quasicrystal.Holons). Of the 90 quark
     triples summing to the proton root, exactly the 18 Q Q Q (three left-handed quarks, Y = 1/6 each) are back
     together at the end of every day, under each of the three crossing rules; the 72 others (Q d u, X u u) part. With
     crossing on every tick a day's move is 30 P_1 alpha, the steady part (hypercharge)."""
@@ -173,7 +173,7 @@ def test_target_meetings_on_the_holons_hold_mixed_proton_triples() -> None:
 
 
 def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon() -> None:
-    """Run 2272 (CRY-NEW-56): the five chi project onto V(5,2) to a regular pentagon of radius sqrt(2/5). The 30
+    """Run 2272 (ONE-056): the five chi project onto V(5,2) to a regular pentagon of radius sqrt(2/5). The 30
     Voronoi corners are sums of 1..4 of them; the outer 10 vertices are sums of two adjacent (and complementary three
     consecutive) chi, giving a regular decagon of circumradius R = 2 cos(pi/5) sqrt(2/5) = phi sqrt(2/5) and area
     5 R^2 sin(pi/5) = 2 phi^2 sin(pi/5) (no radius put in). Shown holons (Monte Carlo n = 20_000, seed = 0): every one
@@ -198,7 +198,7 @@ def test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_show
 
 
 def test_the_electrons_mass_loops_are_shown_on_a_share_of_order_one() -> None:
-    """Run 2272 (CRY-NEW-57): the electron's shortest mass loops (run 2271), x -> x + e_L -> ... -> x, 30 of one link
+    """Run 2272 (ONE-057): the electron's shortest mass loops (run 2271), x -> x + e_L -> ... -> x, 30 of one link
     and 240 of two, are shown (every holon they pass shown) on exact golden-ratio shares of order one:
     L = 1 spans [3/(5 phi), 1 - 2/(5 phi)], L = 2 spans [3/(5 phi) - 1/5, 1 - 2/(5 phi)]. Two holons whose hidden
     parts lie further apart than the window is wide are never shown together."""

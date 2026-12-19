@@ -50,7 +50,7 @@ def test_four_momentum_is_kept_in_radiation() -> None:
 
 
 def test_no_elastic_single_chronon_reflection_keeps_four_momentum_and_mass() -> None:
-    """Result (CRY-NEW-246): Over all 240 x 238 = 57 120 ordered pairs (a, b) with b != +-a (the 1434 orbits under
+    """Result (ONE-246): Over all 240 x 238 = 57 120 ordered pairs (a, b) with b != +-a (the 1434 orbits under
     (a, b) -> (+-w^t a, +-w^t b), w the tick), 14 888 have a unique elastic reflection keeping each chronon's day
     energy (E_a, E_b in [6, 30]). Conserving four-momentum leaves the body with
     c_b' = (E_b - 2 E_a)(1, 1, 1, 1) + 8 E_a e_j and m2 = 12 E_b^2 - 48 E_a^2 < 12 E_b^2: its mass must drop in all

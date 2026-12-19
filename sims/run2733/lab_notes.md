@@ -5,24 +5,24 @@ textbook law with its source, seen red, then the physics goes into the package (
 physics.modem.meeting_fluid). e8.bracket, modem.fluid, modem.screen, machine.tick are read, not edited. No scripts
 here; the tests are the run.
 
-Run 2732 (CRY-NEW-528) found the holon net's free hop gives on the screen a free gas: count and momentum kept in the
+Run 2732 (ONE-461) found the holon net's free hop gives on the screen a free gas: count and momentum kept in the
 far view, the null energy condition reached, but no pressure (Pi/rho eigenvalues 23/9000 and 30/9000), no sound, no
 Euler closure, no viscosity, because the hop has no meetings. Its lead: the bracket's two-body meeting (run 2727,
 e8.bracket: Omega the split Casimir, U = exp(i theta Omega), unitary, CPT-whole, keeps the weight, period a day).
 
 ## Searched first
 
-The coordinator (brief): `fluid pressure sound viscosity` (CRY-NEW-528 run 2732; CRY-NEW-507 the compact star's
-perfect fluid put in as the textbook's form; CRY-930; CRY-NEW-524 run 2727's meetings from the bracket; archive
-CRY-454, 445, 442) and `meeting collision equilibrium Boltzmann` (CRY-NEW-515 one arrow from the beginning; CRY-NEW-516;
-CRY-NEW-509; CRY-2054 firings mix a crowded plate back to equal weight; CRY-2055; CRY-2050; CRY-2045 equal weight the
+The coordinator (brief): `fluid pressure sound viscosity` (ONE-461 run 2732; ONE-441 the compact star's
+perfect fluid put in as the textbook's form; CRY-930; ONE-457 run 2727's meetings from the bracket; archive
+CRY-454, 445, 442) and `meeting collision equilibrium Boltzmann` (ONE-449 one arrow from the beginning; ONE-450;
+ONE-443; CRY-2054 firings mix a crowded plate back to equal weight; CRY-2055; CRY-2050; CRY-2045 equal weight the
 plate's invariant measure (Liouville); CRY-1832; CRY-1207 an arrow from a record that only gains; CRY-858 one
 temperature 1/T = ln(alpha/omega)).
 Mine, other words: `registry.py find kinetic H-theorem entropy relaxation`: CRY-175 and CRY-142 (H-theorems for a
 put-in FCC12 Markov chain and a Kac ensemble, archived as top-down targets, not on the package's objects), CRY-479,
 CRY-133 (archive). `registry.py find Boltzmann molecular chaos lattice gas`: CRY-1375 (radiation pressure P = rho/3
 exact on the four tetrahedral null links, 0.316 to 0.331 for the BCC walk: the radiation equation of state on E12's
-net, not on the screen), CRY-111 (Tolman). `seen.py split Casimir two-body`: CRY-NEW-524 and the nucleus records
+net, not on the screen), CRY-111 (Tolman). `seen.py split Casimir two-body`: ONE-457 and the nucleus records
 (pair steps), nothing on a gas.
 
 What is new relative to them: run 2727 built the meeting on the weight-nought pairs only (304 states) and asked what it

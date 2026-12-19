@@ -7,7 +7,7 @@
   (CRY-105, a top-down target).
 - In the package: `atoms.on_the_net` (run 1933, CRY-1569) already binds a walker of mass angle m to a heavy place by
   -g K(r), K the net's own Green function (-> 1/(pi r)); shells 1; 1 + 3; 2p within 4 % of 1/4; the 1s is deepened by
-  half (1.5013 E1c) at a_B = 4 steps, the net's core. Run 2534 (CRY-NEW-353): Gauss on the net, pi/2 through every shell.
+  half (1.5013 E1c) at a_B = 4 steps, the net's core. Run 2534 (ONE-338): Gauss on the net, pi/2 through every shell.
 - So the 1/r is the net's own; what this run adds is how the core's correction scales, and what it costs at the real alpha.
 
 ## Tested, and why
@@ -27,7 +27,7 @@ a_B = 1/(M alpha c) = lambda_C/alpha.
    core and its anisotropy: predicted about 6.
 3. C depends on m only through C_rel: at m = pi/8 the same C_net.
 4. At the real alpha the net's own shift of 1s is delta_net = C_net alpha^2 m tan m of the Rydberg. NIST's s levels
-   agree with the lens plus Lamb to half a per cent of the 1s Lamb shift (CRY-NEW-259), so m tan m is bounded; predicted
+   agree with the lens plus Lamb to half a per cent of the 1s Lamb shift (ONE-259), so m tan m is bounded; predicted
    bound: m below about 5e-3, a step below about a two-hundredth of the electron's reduced Compton length (about 2 fm).
 5. The excited levels are not scaled here: on L <= 128 their box shift dominates (2p at a_B = 6 is 0.18, not 0.25).
 

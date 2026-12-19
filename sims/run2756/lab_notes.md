@@ -1,4 +1,4 @@
-# Run 2756: the screen in E8's algebra (record CRY-NEW-551)
+# Run 2756: the screen in E8's algebra (record ONE-484)
 
 The owner (16 Dec): "I wonder if that screen somehow lives in E8 in the algebra, because then it would be literally true how
 the whole net comes from E8, like the part is the whole and the whole is the part. Can we find it?"
@@ -6,13 +6,13 @@ the whole net comes from E8, like the part is the whole and the whole is the par
 ## Searched first
 
 `registry.py find` and `seen.py`, twice, in this repository and the private tree (the brief's search):
-"Penrose screen depth" and "basic module affine E8 grading". Found: CRY-NEW-525 (the layered screen = E8 cut and
-projected on the tick's five-fold plane, Penrose's rhombus vertices, depth = class in A4*/A4), CRY-NEW-542 (screen and
+"Penrose screen depth" and "basic module affine E8 grading". Found: ONE-458 (the layered screen = E8 cut and
+projected on the tick's five-fold plane, Penrose's rhombus vertices, depth = class in A4*/A4), ONE-475 (screen and
 window Galois conjugates swapped by a Weyl element; 40 roots at depth 0, 50 at each other depth; expected failure (a):
-the whole screen is not the layered screen times a lattice of V_4), CRY-NEW-533 (the order-30 cyclotomic screen),
-CRY-NEW-524 (E8's bracket in e8/bracket.py, E9's level-one grade dimensions as a total, Theta_E8/eta^8). Nothing on the
-depth as an automorphism of the algebra, nor on the basic module's weights point by point. New relative to CRY-NEW-524:
-the module's multiplicities from Freudenthal's formula and the weights' shadow; relative to CRY-NEW-542: the depth as a
+the whole screen is not the layered screen times a lattice of V_4), ONE-466 (the order-30 cyclotomic screen),
+ONE-457 (E8's bracket in e8/bracket.py, E9's level-one grade dimensions as a total, Theta_E8/eta^8). Nothing on the
+depth as an automorphism of the algebra, nor on the basic module's weights point by point. New relative to ONE-457:
+the module's multiplicities from Freudenthal's formula and the weights' shadow; relative to ONE-475: the depth as a
 grading of the 248.
 
 ## Tested
@@ -40,7 +40,7 @@ The targets (written first, red: 1 ok, 3 xfail), `src/python/physics/tests/modem
   multiplicity (how many module states sit on it), a function of the point's full five-fold norm |s|^2 + |h|^2 and its
   depth only. The module does not make the pentagons: without the window the shadow is all of A4*'s (dense) shadow.
   So the target can turn green, but the windows stay the lattice's Delone cells, not the module's.
-- P4. CRY-NEW-542's expected failure (a) in the module's language: restricted to su(5) + su(5) the basic module is not
+- P4. ONE-475's expected failure (a) in the module's language: restricted to su(5) + su(5) the basic module is not
   one product but five, sum_k L(Lambda_k) (x) L'(Lambda_sigma(k)) (the conformal embedding SU(5)_1 x SU(5)_1 in
   (E8)_1): the depth k of a screen point names which level-one module of the screen's su(5) it carries, tied by the
   glue to one module of the other su(5).
@@ -77,7 +77,7 @@ targets reached, their marks removed; six guards and one new target added, nothi
    |s|^2 + |h|^2 (the full five-fold norm) and the depth: at D = 18 about 5.9e9 at the centre down to 5 at the rim (the
    five least vectors of the fibre's coset), log w ~ -0.58 (|s|^2 + |h|^2) roughly (rms 0.94): a soft radial taper,
    the same in the screen plane and in the window plane. It is kept by the star map sigma_2, which swaps the planes.
-4. **CRY-NEW-542's (a) in the module's language:** the glue pairs the depth k with one coset of A4'; Theta_E8 =
+4. **ONE-475's (a) in the module's language:** the glue pairs the depth k with one coset of A4'; Theta_E8 =
    sum_k Theta_(A4+k) Theta_(A4'+sigma(k)) (checked to norm 6), i.e. the conformal embedding SU(5)_1 x SU(5)_1 in
    (E8)_1: five glued products of level-one modules, not one product. P4 holds.
 

@@ -5,8 +5,8 @@ registry 'average four links body rest', 'observer time sum links', 'permutation
 speed', 'body at rest time direction' (none); seen 'average four links source': CRY-1238 (Lean,
 Physics/Tick/RankKSignRule: Gram 1 - J_4, signature (3,1), the four-tick average has norm -3/4, sign rule (-1)^(k+1));
 HL-39 (old map: a vertex sum a_j n_j has lattice time T = sum a_j and place x = sum a_j s_j, s_j half-diagonals of the
-cube); HL-50 (one day on one link is null, four days time-like); CRY-NEW-84 (S4 = W(A3) permutes the four copies);
-CRY-853 (the four copies and the four links are one tetrahedron); CRY-NEW-104 (run 2321: one link light, more body).
+cube); HL-50 (one day on one link is null, four days time-like); ONE-084 (S4 = W(A3) permutes the four copies);
+CRY-853 (the four copies and the four links are one tetrahedron); ONE-104 (run 2321: one link light, more body).
 New here: the question asked of the framework, with the source written as shares of a body's steps over its links.
 ## Put in for this run
 - A body's source is the shares p_j of its steps taken along each link: p_j >= 0, sum p_j = 1 (counts are not below

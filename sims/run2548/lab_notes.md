@@ -1,7 +1,7 @@
 # Run 2548: SI's seven defining constants on the cube, and the electrical laws
 
 ## Searched first
-Run 2547 (CRY-NEW-365) placed c, hbar, G, k_B, charge (alpha) and the mole. Coulomb had been missing from the cube
+Run 2547 (ONE-350) placed c, hbar, G, k_B, charge (alpha) and the mole. Coulomb had been missing from the cube
 because its SI constant eps_0 had no corner. Question: what else of the SI is missing?
 `registry.py find` / `seen.py` for "caesium hyperfine", "candela luminous efficacy", "von Klitzing", "Josephson",
 "Faraday constant": no record; seen.py finds run 1945 (a caesium hyperfine line carries m_e/m_p to the first power, an optical line does not). Nothing else.

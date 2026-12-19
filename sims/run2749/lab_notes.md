@@ -4,7 +4,7 @@ Test-driven physics: the targets are the chapter, src/python/physics/tests/therm
 its source, DOIs checked at Crossref), written first and seen red; then the physics in the package
 (physics/thermo/superconductivity.py; there is no physics/matter/ folder, so the module sits in thermo/ as the brief
 says; where it should live for good is a question for the coordinator). The measured gaps in physics.data
-(data/superconductor_gaps.py, registry/data/superconductor_gaps.csv). Record CRY-NEW-544.
+(data/superconductor_gaps.py, registry/data/superconductor_gaps.csv). Record ONE-477.
 
 ## Searched first
 

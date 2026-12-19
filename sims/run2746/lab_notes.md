@@ -2,21 +2,21 @@
 
 Test-driven physics: the targets come first as tests (src/python/physics/tests/atoms/test_nist_levels.py), seen red,
 then the physics goes into the package (physics.atoms.levels, new). Data: physics.data.nist, extended. Record
-CRY-NEW-541.
+ONE-474.
 
 ## Searched first
 
 The coordinator searched (registry.py find and seen.py, this repository and the private tree) with "NIST levels
 atoms" and "ionization energy table". I read the hits and the package:
 
-- CRY-NEW-534 (run 2738, atoms.many_electron): ground terms H to Ca are NIST's; first ionization H to Ca to 1 per cent
+- ONE-467 (run 2738, atoms.many_electron): ground terms H to Ca are NIST's; first ionization H to Ca to 1 per cent
   an expected failure (14 outside); helium and lithium from correlated Gaussians.
-- CRY-NEW-537 (run 2741, atoms.spin_orbit): the one-body spin-orbit term from the package's Dirac; every ground level
+- ONE-470 (run 2741, atoms.spin_orbit): the one-body spin-orbit term from the package's Dirac; every ground level
   H to Ca is NIST's; carbon's interval ratio 1.986 against 1.645 and the sodium D doublet 12.62 against 17.196 cm^-1
   expected failures. One open subshell only.
-- CRY-NEW-258, 259, 443, 444, 504: hydrogen-like levels (H I, D I, He II, Li III) from the lens with the QED orders.
+- ONE-258, 259, 443, 444, 504: hydrogen-like levels (H I, D I, He II, Li III) from the lens with the QED orders.
   Not redone here.
-- CRY-NEW-442: the nuclear chart against IAEA (the mirror for nuclei).
+- ONE-427: the nuclear chart against IAEA (the mirror for nuclei).
 - Private tree: CRY-1986 (hydrogen's SO(4) inside one E8), CRY-1992 (oscillator closures): structure leads, not
   levels.
 

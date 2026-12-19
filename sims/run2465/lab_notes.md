@@ -18,8 +18,8 @@ Predictions written before running:
    - Straight-line eikonal integral of the transverse gradient gives `2M/b`, and Gauss-Legendre ray quadrature (`gravity.bending_clock_only`) gives `2M/b` (half of `gravity.bending_isotropic` = `4M/b`).
 
 Results (all 3 Newtonian tests passed after initial `AttributeError`s):
-- `test_CRY_NEW_270_temperature_newtonian`: `sympy` series `ln((1-u)/(1+u)) = -2u + O(u^3)` and Tolman `T_inf(2 rho + M)/(2 rho - M) = T_inf(1 + M/rho) + O(M^2)`, verified numerically against `dictionary.inverse_temperature` and `gravity.clock`.
-- `test_CRY_NEW_271_entropy_newtonian`: `sympy` series `h((1+u)/2) = ln 2 - u^2/2 + O(u^4)` and `h(y) = ln 2 - y^2/2 + O(y^4)`, verified numerically against `information.binary_entropy` and `information.first_law` + `implied_temperature`.
-- `test_CRY_NEW_272_light_newtonian`: `sympy` series `1/N = 1 + M/rho + O(M^2)` vs `psi^2/N = 1 + 2M/rho + O(M^2)`, straight-line eikonal integral `2M/b`, exact `Fraction` `clock_index = 1/clock`, and Gauss-Legendre ray quadrature `bending_clock_only(1.0, 500.0)` matching `2M/b` (half of `bending_isotropic` = `4M/b`).
+- `test_ONE_270_temperature_newtonian`: `sympy` series `ln((1-u)/(1+u)) = -2u + O(u^3)` and Tolman `T_inf(2 rho + M)/(2 rho - M) = T_inf(1 + M/rho) + O(M^2)`, verified numerically against `dictionary.inverse_temperature` and `gravity.clock`.
+- `test_ONE_271_entropy_newtonian`: `sympy` series `h((1+u)/2) = ln 2 - u^2/2 + O(u^4)` and `h(y) = ln 2 - y^2/2 + O(y^4)`, verified numerically against `information.binary_entropy` and `information.first_law` + `implied_temperature`.
+- `test_ONE_272_light_newtonian`: `sympy` series `1/N = 1 + M/rho + O(M^2)` vs `psi^2/N = 1 + 2M/rho + O(M^2)`, straight-line eikonal integral `2M/b`, exact `Fraction` `clock_index = 1/clock`, and Gauss-Legendre ray quadrature `bending_clock_only(1.0, 500.0)` matching `2M/b` (half of `bending_isotropic` = `4M/b`).
 - `tests/test_sides.py` and `tests/laws/test_laws.py` (39 passed, 0 failed): ok.
 - Classification: all three cells are derived series/eikonal limits of the column to their left (and for `light/newton`, `law_geodesic_metric`).

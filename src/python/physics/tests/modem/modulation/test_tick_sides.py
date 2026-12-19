@@ -1,9 +1,9 @@
-"""The two sides of the tick: E8's Coxeter element and E9's, bits and waves (run 2740, CRY-NEW-536).
+"""The two sides of the tick: E8's Coxeter element and E9's, bits and waves (run 2740, ONE-469).
 
 The tick w = s_0 s_1 ... s_8 (config tick_element 'nine reflections', the default) is E9's Coxeter element read on E8:
 (x - 1)(x + 1) Phi_3 Phi_5, a still line and the clocks of two, three and five side by side. E8's own Coxeter element in
 the tick's order, c' = s_theta w ('eight reflections'), is Phi_30: one turn of order 30. They differ by one reflection,
-s_theta, the finite part of E9's node s_0 (run 2597, CRY-NEW-416). The reading tested here: c' is the machine's side of
+s_theta, the finite part of E9's node s_0 (run 2597, ONE-401). The reading tested here: c' is the machine's side of
 the tick (one clean 30-cycle, the bits), w the modem's side (the same thirty ticks as a steady part and carriers of
 period 2, 3, 5, the waves), and the modem's modulation is the passage from c' to w.
 

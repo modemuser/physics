@@ -1,18 +1,18 @@
 # Run 2782: demodulation's weights and the third light
 
-Budget two hours, one round. Built on run 2781 (CRY-NEW-565, modem.demodulation.meeting).
+Budget two hours, one round. Built on run 2781 (ONE-498, modem.demodulation.meeting).
 
 ## Searched first
 
 - `registry.py find`: "two photon share" (0), "interference demodulation" (0), "ortho three photons" (0), "meeting
-  entropy" (0), "positronium" (CRY-NEW-565, CRY-NEW-108), "photon pair branching" (0), "arrow of time" (11: CRY-080
+  entropy" (0), "positronium" (ONE-498, ONE-108), "photon pair branching" (0), "arrow of time" (11: CRY-080
   and CRY-626, recurrence of the E8 turn and its absence on E9; CRY-567, a classical count walk irreversible; CRY-142,
   CRY-512 parked Kac-ring targets; none reads a meeting's lost information), "carrier phase" (0).
 - `seen.py`: "two photon share", "interference demodulation", "ortho three photons", "meeting entropy", "branching
-  photons", "irreversible annihilation": 0 lines each; "positronium": CRY-NEW-565, CRY-NEW-108, run 2781's notes.
-- Beside it: CRY-NEW-524 (E8's bracket; the split Casimir Omega on the 304 weight-nought pairs, U = exp(i theta Omega)
-  unitary, period one day; an electron pair's largest share in the Cartan pairs 0.072), CRY-NEW-548 (H_a's light, Z
-  and ring parts through the tick's vacuum; the photon A with e^2 = 3/4), CRY-NEW-523 (only +-u2 move null).
+  photons", "irreversible annihilation": 0 lines each; "positronium": ONE-498, ONE-108, run 2781's notes.
+- Beside it: ONE-457 (E8's bracket; the split Casimir Omega on the 304 weight-nought pairs, U = exp(i theta Omega)
+  unitary, period one day; an electron pair's largest share in the Cartan pairs 0.072), ONE-481 (H_a's light, Z
+  and ring parts through the tick's vacuum; the photon A with e^2 = 3/4), ONE-456 (only +-u2 move null).
 - New relative to them: weights on demodulated outcomes; the observation that the zero day's outcomes are exactly the
   root part of Omega's block; C and exchange selection read on that block with the lights along the unbroken direction;
   the information a meeting loses, per class of <a, b>.
@@ -32,7 +32,7 @@ Budget two hours, one round. Built on run 2781 (CRY-NEW-565, modem.demodulation.
    the only outcomes of e- e+ are the pair's own ring {w^k e, -w^k e}: 5 sets, no lights. RED. This is the machine
    closed in another dress.
 3. (a3) The algebra's wave on the zero day's outcomes, U = exp(i theta Omega) averaged over its period (one day): the
-   two-light share is small (< 0.1; CRY-NEW-524's best Cartan share 0.072). RED.
+   two-light share is small (< 0.1; ONE-457's best Cartan share 0.072). RED.
 4. (b) Exchange parity is kept by Omega (it is symmetric in its two factors): ortho (exchange-odd) reaches only
    odd outcomes; along one light direction A, A (x) A - A (x) A = 0: ortho never reaches two lights along the photon
    (Landau-Yang-like, green); para does (share > 0, green). Ortho to three lights: Omega keeps two bodies: RED.
@@ -51,10 +51,10 @@ module's functions missing: 15 FAIL) before a line of the weights was written. T
 The pair state is e(1) e+(2) + c e+(1) e(2) (c = +1 para, -1 ortho, as in run 2781), for both of the dictionary's
 electron roots: left-handed (T3 = -1/2, index 133) and right-handed (T3 = 0, index 152; run 2781's
 M.electron_roots()[0] is of this class). Lights are read two ways: the null roots +-u2, and the Cartan pair A (x) A
-along the photon (CRY-NEW-548; the test passes A, the modem reads no name).
+along the photon (ONE-481; the test passes A, the modem reads no name).
 
 The wave: the zero day's two-root outcomes are exactly the root part (E_a, E_-a) of E8's weight-nought block of
-g (x) g, the 304-dimensional space on which the bracket's two-body meeting Omega acts (CRY-NEW-524). So the obvious wave
+g (x) g, the 304-dimensional space on which the bracket's two-body meeting Omega acts (ONE-457). So the obvious wave
 on the demodulated outcomes is U(theta) = exp(i theta Omega), and with its period one day the day's average of a share
 is exact:
 
@@ -81,7 +81,7 @@ Wave shares averaged over the day:
 | para, either e | 4713/7688 = 0.6130 | rest | 484/6727 = 0.07195 | 0.005743 | 0.003257 (L), 0.002105 (R) |
 | ortho, either e | 197/225 = 0.8756 | rest | 0 | 0 | 1/450 (L), 0 (R) |
 
-(484/6727 is CRY-NEW-524's "best share over a period" of the ordered pair: para's average is the ordered pair's
+(484/6727 is ONE-457's "best share over a period" of the ordered pair: para's average is the ordered pair's
 maximum.)
 
 - W2 (no lone light): GREEN under every weighting (no one-root outcome of the zero day; the wave keeps two bodies).
@@ -122,6 +122,6 @@ maximum.)
 - Shares are floats from the eigen-decomposition; stays and Cartan shares read as exact fractions (residual 1e-16),
   the light shares do not at denominators below 1e5 (they are rational in principle: Omega and the form are).
 - The wave is the bracket's two-body meeting only: no three-body term; a third light needs one, or lights of other
-  headings than +-u2 (CRY-NEW-523's open item).
+  headings than +-u2 (ONE-456's open item).
 - The reading point u = -1/4 entered no share; the projection was not used.
 - Positronium's para/ortho are read as the pair's exchange parity (no spin in the machine), as in run 2781.

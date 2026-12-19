@@ -1,7 +1,7 @@
-"""Run 2741: spin-orbit coupling from the package's Dirac; Hund's third rule; the fine structure (record CRY-NEW-537).
+"""Run 2741: spin-orbit coupling from the package's Dirac; Hund's third rule; the fine structure (record ONE-470).
 
 The targets come first, each a test that states it:
-  hydrogen's 2P3/2 - 2P1/2 (NIST ASD, H I), already reached by the package's levels (CRY-NEW-444: the lens is Dirac's
+  hydrogen's 2P3/2 - 2P1/2 (NIST ASD, H I), already reached by the package's levels (ONE-429: the lens is Dirac's
   levels to all orders, tests/observer/atoms/test_binding.py), read here as the one row the run names;
   the Foldy-Wouthuysen reduction of the package's Dirac to Pauli's two components with the Breit-Pauli coefficients
   (Bjorken and Drell 1964, sec. 4.3; Bethe and Salpeter 1957, sec. 12 and 13), and with them Dirac's alpha^4 levels;
@@ -40,7 +40,7 @@ def _have(spectrum: str) -> None:
 def test_hydrogens_2p_fine_structure_is_nists() -> None:
     """Target (NIST ASD, H I): 2P3/2 - 2P1/2 = 0.365871 cm^-1 (10.969 GHz), from the package's levels (the lens, Dirac's
     levels through the projection, and what the lens leaves out: observer.atoms.transitions.level_energy), within NIST's error
-    of the two levels added in quadrature. The lens is Dirac's E(n, j) to every order (test_binding, CRY-NEW-444)."""
+    of the two levels added in quadrature. The lens is Dirac's E(n, j) to every order (test_binding, ONE-429)."""
     from physics.observer.atoms import transitions
     a, b = nist.level("H I", "2p", "3/2"), nist.level("H I", "2p", "1/2")
     measured, err = a.x - b.x, float(np.hypot(a.s, b.s))

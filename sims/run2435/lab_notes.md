@@ -1,7 +1,7 @@
 # Run 2435: the link order, the synchronization between the clock of two and the four links
 
-**Searched first.** CRY-NEW-227 (run 2434: alone, p and n part (-15, 15, -15, 15) a period, space-like; every
-interaction of range one outrun); CRY-NEW-221's flag (every lone doublet drifts space-like over a period); config
+**Searched first.** ONE-227 (run 2434: alone, p and n part (-15, 15, -15, 15) a period, space-like; every
+interaction of range one outrun); ONE-221's flag (every lone doublet drifts space-like over a period); config
 `link_order` (put in, 't mod 4', listed as used by machine.world.World); tests/test_universe (over sixty ticks
 c_j = (f - 15 sigma (-1)^j)/2: the clock of two's part piles on alternate links because link parity = tick parity).
 

@@ -1,8 +1,8 @@
 # run2370: the two nucleons' scattering lengths, with nothing new put in
 
 ## Searched first
-registry "scattering length", "effective range": checked below. CRY-NEW-151 (s = 1/4, deuteron at x_d = 0.88, spin-zero
-pair at 3/4 of its pull), CRY-NEW-152 (kappa = 38.73 MeV, raster unit u = 1.267 fm).
+registry "scattering length", "effective range": checked below. ONE-151 (s = 1/4, deuteron at x_d = 0.88, spin-zero
+pair at 3/4 of its pull), ONE-152 (kappa = 38.73 MeV, raster unit u = 1.267 fm).
 
 ## What is tested
 Two nucleons in relative coordinates: 2 kappa (1 - Hop/12) (both walk) and a pull x on neighbouring places; no two on

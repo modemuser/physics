@@ -4,13 +4,13 @@
 - Coordinator (rule 20): H-126 "spin gravitates like orbital motion: J = L + S" (Belinfante 1940; Lense-Thirring; MTW),
   state part, tied to CRY-1975; EIN-083 (failed: spin counted twice) and EIN-079 (drag 2J/r^3) the same miss; nothing
   on modes continued through the clock's stop.
-- Mine: `registry.py find Belinfante`: CRY-NEW-447 only. `find continued through`: CRY-NEW-424 only (the continuation
+- Mine: `registry.py find Belinfante`: ONE-432 only. `find continued through`: ONE-409 only (the continuation
   this run removes). `find spin orbit conserved`, `find Unruh state`, `find redshift exponential Hawking`: 0.
   `seen.py Kobzarev`, `seen.py gravitomagnetic moment`, `seen.py frame dragging spin`: 0.
 - Reference checked (OSTI record; a 2001 arXiv citation): I. Yu. Kobzarev and L. B. Okun, Zh. Eksp. Teor. Fiz. 43,
   1904 (1962) [Sov. Phys. JETP 16, 1343 (1963)], "On the gravitational interaction of fermions": the fermion-graviton
   vertex at zero momentum transfer is fixed by the conserved generators (no anomalous gravitomagnetic moment).
-- New relative to: CRY-NEW-424 (run 2606), CRY-NEW-445 (2705), CRY-NEW-446 (2706), CRY-NEW-447 (2707), CRY-1975 (2186).
+- New relative to: ONE-409 (run 2606), ONE-430 (2705), ONE-431 (2706), ONE-432 (2707), CRY-1975 (2186).
 - (run2709 was taken by the hydrogen agent at the same minute; this is run 2710.)
 
 ## Tested

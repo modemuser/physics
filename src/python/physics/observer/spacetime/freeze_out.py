@@ -9,8 +9,8 @@ What comes from the package (math / modem / space-time):
   - alpha_em = 1/128 at the reading point (modem.modulation.tick_laws.fine_structure)
   - alpha_G = 2^-127 at the reading point (modem.modulation.tick_laws.gravitational_coupling)
   - 3 generations of light neutrinos (modem.translation.unification.families) -> exact g_* = 43/4 before e+e-
-  - exact CP symmetry in W(E8) reflection meetings (CRY-NEW-513) -> eta = 0 until E12 radiation CP breaking
-    (CRY-NEW-545) is coupled to baryon-number-violating freeze-out
+  - exact CP symmetry in W(E8) reflection meetings (ONE-447) -> eta = 0 until E12 radiation CP breaking
+    (ONE-478) is coupled to baryon-number-violating freeze-out
 
 What is borrowed (not yet derived in the package):
   - radiation-era Friedmann expansion rate H(T) = sqrt(4 pi^3 g_*(T) / 45) T^2 / M_Pl and time-temperature
@@ -349,8 +349,8 @@ def helium_mass_fraction(n_over_p: float) -> float:
 def baryons_per_photon() -> float:
     """Baryon-to-photon ratio eta = n_b / n_gamma from the package's meetings.
 
-    Returns 0.0: CP is exact for every meeting built from W(E8) reflections (CRY-NEW-513), and no calculation in the
-    package yet ties E12 radiation CP breaking (CRY-NEW-545) to baryon-number-violating freeze-out.
+    Returns 0.0: CP is exact for every meeting built from W(E8) reflections (ONE-447), and no calculation in the
+    package yet ties E12 radiation CP breaking (ONE-478) to baryon-number-violating freeze-out.
     """
     return 0.0
 

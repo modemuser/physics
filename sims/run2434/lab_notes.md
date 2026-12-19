@@ -1,7 +1,7 @@
 # Run 2434: the body-level seesaw (two places in one block hand their difference across)
 
-**Searched first.** CRY-NEW-226 (run 2433: chronon-level swap inside blocks changes nothing; what crosses: a ring root
-between like charges, the W between p and n); CRY-NEW-225 (blocks held by the bond's sum face); the colour seesaw runs
+**Searched first.** ONE-226 (run 2433: chronon-level swap inside blocks changes nothing; what crosses: a ring root
+between like charges, the W between p and n); ONE-225 (blocks held by the bond's sum face); the colour seesaw runs
 by itself (colour goes round a QQQ proton's triangle each tick, run 2427's checks). Checked before: the one-wave roots
 of the tick's three clocks are exactly W+- (clock of two, 2 roots), the gluons (three, 6) and the ring (five, 20);
 every like-charge crossing is a ring root (clock of five), p - n is the W (clock of two).
@@ -32,7 +32,7 @@ along time only. So:
 - 'any' and 'clock' give the same numbers (every crossing here is a clock root). Running back exact.
 Why the deuteron cannot be held by anything of range one: alone, p moves (-9, 6, -9, 6) a period and n (6, -9, 6, -9)
 (sigma +1 and -1); their relative step (-15, 15, -15, 15) is purely spatial, sum c^2 - (sum c)^2 = 900 > 0: they part
-faster than light. CRY-NEW-221's flag (every lone doublet drifts space-like over a period) is what defeats every
+faster than light. ONE-221's flag (every lone doublet drifts space-like over a period) is what defeats every
 interaction of range one tried (runs 2430, 2433, 2434).
 
 **Predictions.** 1 FAILED (space not bounded: the pair leaves the block before a period); 2 held trivially (positrons

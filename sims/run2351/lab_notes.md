@@ -2,7 +2,7 @@
 
 ## Searched first
 registry find "vector scalar ratio switch", "r_v intruder", "spin-orbit carrier mover weight": 0 records. Read:
-CRY-NEW-133 (run 2350: shell n's new place with its movers, 2n roots, has C(n,2) links to the filled, the fillers
+ONE-133 (run 2350: shell n's new place with its movers, 2n roots, has C(n,2) links to the filled, the fillers
 C(n,2) + C(n-3,3); tie up to five places; with fewer links lower: 82, 126, 184, not 28, 50); CRY-1993/1994 (the switch
 from oscillator to spin-orbit numbers on one dial r_v = g_v/g_s, needs [0.80, 0.85], scanned); CRY-2012 (candidates
 for r_v from the framework: 1/3, sqrt2/4, 2/3, 8/9, 2sqrt2/3; none forced).

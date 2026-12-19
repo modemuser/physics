@@ -5,8 +5,8 @@ CRY-1888 (the bracket is the raster's connection; its open question: a coupling 
 along edges), CRY-1927 (only places, movers and +-changer close a triangle with two nucleon roots in adjacent
 pixels), CRY-1904 (two-body Casimir summed over all pairs inside one E8: 1 : 1.4 : 1.93, bounded by 30 A),
 CRY-1905 (inside one E8 every invariant sees d, t, closed four as one root times sqrt A), CRY-1900, CRY-1928 (counts
-across holons, pairwise), CRY-NEW-129 (the carriers between nucleon roots: 20 movers, the changer pair),
-CRY-NEW-130 (pair kernels: helium-4 1.28 of 21 counts). No record of a swap operator on clusters of holons.
+across holons, pairwise), ONE-129 (the carriers between nucleon roots: 20 movers, the changer pair),
+ONE-130 (pair kernels: helium-4 1.28 of 21 counts). No record of a swap operator on clusters of holons.
 
 ## The operator (put in: one nucleon root a holon; what passes along an edge is the edge's own step)
 Holons sit at points of E8's root lattice; a cluster is A mutually adjacent holons (all differences roots). Holon i

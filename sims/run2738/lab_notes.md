@@ -1,24 +1,24 @@
 # Run 2738: many-electron atoms, helium and lithium against NIST
 
 Test-driven physics: the targets come first as tests (src/python/physics/tests/atoms/test_many_electron.py), seen red,
-then the physics goes into the package. No scripts here; the tests are the run. Record CRY-NEW-534.
+then the physics goes into the package. No scripts here; the tests are the run. Record ONE-467.
 
 ## Searched first
 
 The coordinator's brief: `registry.py find` and `seen.py` with `helium lithium ionization` and `many electron walker
 exchange Hund`, this repository and the private tree. Found, and what each reached:
 
-- CRY-NEW-30, CRY-NEW-31 (run 2264, atoms.walkers.signed): signed walkers on the BCC net with the net's Green function
+- ONE-030, ONE-031 (run 2264, atoms.walkers.signed): signed walkers on the BCC net with the net's Green function
   as Coulomb. Signs and order right (1s2s singlet above triplet; lithium's third electron in 2s, 2S < 2P < 4S); the
   alpha -> 0 extrapolation over alpha = 0.20 .. 0.08 gives the 1s2s split 0.0689 +- 0.0026 Ry against NIST's
   0.05855 Ry (the quantity: E(1s2s 1S0) - E(1s2s 3S1) = 6421.4659 cm^-1, in units of hydrogen's R_H), IE(Li I) 6.05 +-
   0.26 eV against 5.3917. Both stay expected failures in tests/atoms/test_manybody.py. The core of the net at the
   nucleus (Z alpha = 0.24 at alpha = 0.08 for lithium) keeps IE(Li III) 10 per cent off: the walkers' reachable alpha
   is too coarse for per-mille targets.
-- CRY-NEW-122 (run 2338): the local-exchange engine, He -2.724 Ha.
-- CRY-NEW-128 (run 2344, atoms.field.correlation): exact exchange plus second order: He ionization 24.45 eV (0.6 per
+- ONE-122 (run 2338): the local-exchange engine, He -2.724 Ha.
+- ONE-128 (run 2344, atoms.field.correlation): exact exchange plus second order: He ionization 24.45 eV (0.6 per
   cent low), Li 5.383 (0.2 per cent low).
-- CRY-NEW-106 (run 2323, quantum.fermions): the swap sign of many electrons from the sixteen's fermion modes.
+- ONE-106 (run 2323, quantum.fermions): the swap sign of many electrons from the sixteen's fermion modes.
 - atoms.valence (run 2333 to 2337): 2S + 1 from the modes with Hund's first rule PUT IN as a reading; the fill order
   built by the screened field (run 2336).
 - No record has helium's ground energy at Drake's value, the 1s2s split or lithium's ionization at per mille, the
@@ -135,7 +135,7 @@ above its published value (basis), which pushes the split 5.6e-6 above the nonre
 
 - What is solved is the walkers' limit H_inf, not the net at finite alpha: the walkers' own alpha -> 0 extrapolation
   (run 2264) stays an expected failure in test_manybody. The step from the net to H_inf rests on the walk's
-  dispersion and the net's Green function (records on coulomb_from_the_net, CRY-NEW-356; law_coulomb_1_over_r).
+  dispersion and the net's Green function (records on coulomb_from_the_net, ONE-341; law_coulomb_1_over_r).
 - No recoil (the nucleus is fixed), no relativity, no QED: below the 1e-3 tolerance for He and Li.
 - Beyond lithium the method is second order, not exact: the table's misses are the method's, not H_inf's.
 - The terms use one configuration and the field's average orbital (F^k): enough for the order of terms, not their

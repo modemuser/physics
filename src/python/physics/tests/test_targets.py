@@ -909,7 +909,7 @@ def test_quark_rule_misses() -> None:
 ''',
     "observer/atoms/test_hydrogen": '''
 from physics.observer.atoms import hydrogen
-def test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling() -> None:
+def test_ONE_023_scale_ratio_audit_miss_and_triangle_scaling() -> None:
     """Neither alpha^-1 nor m_p/m_e is hit within 1% by single-k Lambda/Sigma spectral ratios."""
     sa = hydrogen.scale_ratio_audit()
     assert sa["alpha_inv_comparison"]["lambda_plus_sigma_best"]["hit_1pct"] is False
@@ -945,7 +945,7 @@ def test_the_guard_follows_the_calls() -> None:
     modules reach the data only further down; alphabet.turn, which reads config's turn, a given, not a measured value)."""
     assert misses_written_as_passes(FOLLOWED_CALLS["observer/particles/test_hand_pairing"]) == ["test_quark_rule_misses"]
     assert misses_written_as_passes(FOLLOWED_CALLS["observer/atoms/test_hydrogen"]) == [
-        "test_CRY_NEW_23_scale_ratio_audit_miss_and_triangle_scaling", "test_scale_ratio_audit_pins_alpha_and_mass_ratio"]
+        "test_ONE_023_scale_ratio_audit_miss_and_triangle_scaling", "test_scale_ratio_audit_pins_alpha_and_mass_ratio"]
     assert misses_written_as_passes(CALLS_LEFT_ALONE) == []
 
 

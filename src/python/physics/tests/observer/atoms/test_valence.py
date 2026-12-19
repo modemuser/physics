@@ -27,7 +27,7 @@ def test_hydrogens_charge_reaches_out_only_over_its_cloud() -> None:
 
 
 def test_open_modes_read_the_ground_multiplicities() -> None:
-    """Result (run 2333, CRY-NEW-116): S^2 from the modes is 0, 3/4, 0 for one place and 0, 3/4, 2, 15/4, 2, 3/4, 0
+    """Result (run 2333, ONE-116): S^2 from the modes is 0, 3/4, 0 for one place and 0, 3/4, 2, 15/4, 2, 3/4, 0
     for a p level. Filled in the order the atom's screened field builds, with Hund's rule, 2S + 1 equals NIST's
     ground-level multiplicity for all 35 elements from H to Kr outside SEVEN (Cr at Z = 24); the whole table
     including Cr is the target test_every_ground_multiplicity_comes_from_the_package."""

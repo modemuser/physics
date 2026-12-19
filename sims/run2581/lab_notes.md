@@ -21,13 +21,13 @@ CRY-851). What stands and is not repeated:
 - CRY-997 (run 1831, old labels): the family cycle and the half-day exchange give the tetrahedron's 24 symmetries;
   the mismatch of their eigenbases is tri-bimaximal, zero on the wrong row.
 - CRY-1193 (reading A): M_down a sign diagonal, M_up skew 3 x 3, singular values (0, R, R): |V_0j| = 1/sqrt3.
-- CRY-NEW-42, run 2313/2314: with the lifted tick the electron's day masses by ring mode are 15 sqrt10 (k = 0),
+- ONE-042, run 2313/2314: with the lifted tick the electron's day masses by ring mode are 15 sqrt10 (k = 0),
   15 tan(pi/5) (|k| = 1), 15 tan(2 pi/5) (|k| = 2); down = electron mode by mode, once per colour; up the same
   |k| = 1, 2 and massless at k = 0.
-- CRY-NEW-390 (run 2576): the day's Dirac mass joins a doublet root a to a singlet root b exactly when b - a is a
+- ONE-375 (run 2576): the day's Dirac mass joins a doublet root a to a singlet root b exactly when b - a is a
   standing root; every non-zero entry is +-15; leptons 30 of 50, up 60 of 225 (same colour, different places), down
   90 of 450 (same colour, the doublet's place not in the singlet's pair).
-- CRY-NEW-393 (run 2580): the 2024 review's CKM fit and direct values, Wolfenstein parameters, J.
+- ONE-378 (run 2580): the 2024 review's CKM fit and direct values, Wolfenstein parameters, J.
 
 New here: the 3 x 3 (and 4 x 4, 5 x 5) family mass matrices of the package's own day, in both of the package's two
 family conventions, their singular value decompositions and V = U_L,u^dagger U_L,d, compared with the 2024 fit; what
@@ -53,7 +53,7 @@ The package has two family conventions; both are its own and both are carried:
 ## Predictions for (1) (written before the family matrices were computed)
 
 F1. Places, 3 x 3, one colour: both M_u and M_d are 15 times a sign matrix with a zero diagonal (a family's two hands
-    are never joined, CRY-NEW-390); the three colours give the same matrix up to signs.
+    are never joined, ONE-375); the three colours give the same matrix up to signs.
 F2. Each such matrix has a degenerate pair of singular values: (2, 1, 1) x 15 if the two 3-cycles of signs agree,
     (sqrt3, sqrt3, 0) x 15 if they differ. So V is fixed only up to a U(2) in the degenerate block; the singled-out
     state's overlaps are fixed, of size 1/sqrt3 or 1/3 to 2/3: no hierarchy. Miss of lambda by hundreds of errors.

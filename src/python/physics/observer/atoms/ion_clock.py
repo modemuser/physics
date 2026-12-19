@@ -4,7 +4,7 @@ The clock reads its own line to a fractional uncertainty f = 9.4e-19; over one p
 are compared inside one period 1/nu of the line (nu = c/lambda from the wavelength the paper prints):
 
     one tick             t_P nu of a turn (the tick is the Planck time, si.tick_seconds(), no Setting)
-    the phase's cost     l(f) = 3 log_4(1/f) events of two for the median target (modem.reach.letters_needed, CRY-NEW-508)
+    the phase's cost     l(f) = 3 log_4(1/f) events of two for the median target (modem.reach.letters_needed, ONE-442)
 
 The package does not fix how many ticks an event of two takes: there is no function and no Setting for it. So the
 result is a bound: the events for the clock's precision fit in one period as long as an event of two takes
@@ -13,7 +13,7 @@ result is a bound: the events for the clock's precision fit in one period as lon
 
 ticks. Two candidates for k, computed both and neither adopted (candidates()): the year, what a body lives
 (modem.projection.body), if an event of two is of bodies; and one, a halving a tick, as gravity's coupling is halved
-once per tick of the body's year (config gravity_halvings; CRY-NEW-579).
+once per tick of the body's year (config gravity_halvings; ONE-511).
 """
 from __future__ import annotations
 

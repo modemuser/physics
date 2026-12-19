@@ -1,4 +1,4 @@
-"""The tick's own screen: E8 projected on the plane where the day turns, a 30-fold screen (run 2737, CRY-NEW-533).
+"""The tick's own screen: E8 projected on the plane where the day turns, a 30-fold screen (run 2737, ONE-466).
 
 Which element turns E8 by a thirtieth. The package's tick w (E9's Coxeter element, config tick_element = 'nine
 reflections', the default) acts on E8 as 1 + w_2 + w_3 + w_5: a still line and the clocks of two, three and five side

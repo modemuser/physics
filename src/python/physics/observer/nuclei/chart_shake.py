@@ -6,7 +6,7 @@ fractions of the nucleon.
     take_out_table()      the chart with one number or term at its neutral value (0 for an energy or a ratio, no pair
                           left out, no closures, the rule of no loss switched off), nothing refitted, measured on the IAEA
                           table: rms, max, rms by region, five nuclei singly, where B/A tops
-    day_fractions()       PAIR = kappa/6 and UNIT = kappa/DAY with kappa = m_N c^2/DAY, the walk's scale (CRY-NEW-174):
+    day_fractions()       PAIR = kappa/6 and UNIT = kappa/DAY with kappa = m_N c^2/DAY, the walk's scale (ONE-174):
                           DAY is the alphabet's daleth, 6 is half the raster's twelve neighbours, the touching pairs a unit
                           holds in the bulk (the chart's own pile has 6u pairs less the rim)
     day_fraction_result() the chart at the day's fractions against the two-number least-squares fit and against a

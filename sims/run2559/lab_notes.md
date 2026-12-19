@@ -9,12 +9,12 @@ Module `physics/machine_sheet.py`; tool `tools/machine_sheet.py` (writes `sheets
 `sheets/machine.pdf` with tectonic); tests `tests/test_machine_sheet.py` (10 tests).
 
 ## Searched first
-- `registry.py find`: "machine sheet" 0 records; "no units" 0; "cheat sheet" 4 (CRY-NEW-251 the concepts by layers,
-  CRY-NEW-350 the constants page, CRY-NEW-351 the E series page, CRY-NEW-365 time as the fourth link); "overview"
-  7, of which only CRY-NEW-351 (the E series E0..E16) is about the sheets.
-- `seen.py`: "machine sheet" nothing; "cheat sheet" the same four records; "big sheet" and "unskew" CRY-NEW-370
+- `registry.py find`: "machine sheet" 0 records; "no units" 0; "cheat sheet" 4 (ONE-251 the concepts by layers,
+  ONE-335 the constants page, ONE-336 the E series page, ONE-350 time as the fourth link); "overview"
+  7, of which only ONE-336 (the E series E0..E16) is about the sheets.
+- `seen.py`: "machine sheet" nothing; "cheat sheet" the same four records; "big sheet" and "unskew" ONE-355
   (run 2557, the audit); "pure numbers" HL-96 on the old map (sixteen pure numbers against measured values).
-- New here relative to CRY-NEW-351 (the series page, one row a storey, typed by hand) and CRY-NEW-370 (the audit):
+- New here relative to ONE-336 (the series page, one row a storey, typed by hand) and ONE-355 (the audit):
   the storeys as columns with each thing once at its first storey, every number marked as born or returning and
   checked against `first_numbers`, the holon's numbers gathered at E8 and the logarithms at E9, no unit anywhere,
   and the audit's no-anchor numbers kept off and counted by row.

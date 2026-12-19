@@ -1,6 +1,6 @@
 # Run 2452: the cheat sheet of holon theory (concepts by layers, one landscape table)
 
-Searched first: CRY-NEW-244 to 250 (energy, momentum, mass, the seesaw, the families), the old map's equivalence
+Searched first: ONE-244 to 250 (energy, momentum, mass, the seesaw, the families), the old map's equivalence
 principle (CRY-160 weight equals inertia, CRY-174), the dictionary (modem.dictionary), thermo.information, quantum.
 
 Asked: one big table, rows energy, momentum, mass, velocity, charge, time, temperature, entropy, light (gravity added),
@@ -35,7 +35,7 @@ test_the_charges_are_the_day_sums_and_momentum_their_cross_term, written first a
 machine.tick.alternating_sum, then green; tests/modem/test_views.py: the projection's clock, ruler, depth and
 temperature, the owed interval at u = -1, Einstein and Newton); the sheet only points at tests.
 Sign slip: my probe counted ticks from 1, tick.bits from 0, which flips the alternating sum. In the package's convention
-s2 = sum_t (-1)^t g_t = +30 T3 and p = f s2 / 15 (not -30 T3 and -f s2/15). CRY-NEW-251 corrected the same day.
+s2 = sum_t (-1)^t g_t = +30 T3 and p = f s2 / 15 (not -30 T3 and -f s2/15). ONE-251 corrected the same day.
 
 Second page (asked the same day): the cheat sheet of things, from the whole down to its parts (water, molecule, the
 elements, atom, nucleus, nucleon, quark and electron, chronon) by the same layers. 36 of 72 cells filled, each pointing

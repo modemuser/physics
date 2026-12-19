@@ -7,7 +7,7 @@ here; the tests are the run.
 
 The owner, 16 Dec: "could it be that what we called the W is just mislabeled, and it's the photon? A photon is 2 halves
 meeting. And the W is the 2-tick loop. It makes stuff tick." The plate calls +-u2 'light' (|sigma| = 2, the fastest
-move); the labels name u2 the W (labels.py, Multiplet "W"); run 2724 (CRY-NEW-518, 519) showed that no reversible
+move); the labels name u2 the W (labels.py, Multiplet "W"); run 2724 (ONE-452, 519) showed that no reversible
 sum-keeping meeting on two roots annihilates every electron pair (pigeonhole: 120 opposite pairs, one light pair), and
 left as a lead a state off the root shell.
 
@@ -28,7 +28,7 @@ What is new relative to them: MAT-143 put T3 in as half a root and read the scal
 charges on all 240 roots (no put-in), and T3 comes out as the period-2 clock of q, P_2 q = u2/2, on the plate's own u2
 (the W); H_020 got 3/8 from traces over a family, here it is the angle between two vectors of the plate. New
 altogether: the meeting (a, -a) -> two zero-weight states carrying +-H_a, its uniqueness under W(E8), and what it does
-for run 2724's targets (CRY-NEW-518).
+for run 2724's targets (ONE-452).
 
 ## Predictions (by hand, written before any computation of this run)
 

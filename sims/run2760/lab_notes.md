@@ -63,11 +63,11 @@ number, the Hubble constant being the same one) and replaced by this derivation 
 - Package: tick_laws.gravitational_coupling(u) = fine_structure(u) / 2^gravity_halvings (a Fraction; 2^-127 at u = -1/4);
   modem.projection.gravitational_coupling wraps it; config gravity_halvings = 120 (put in, price "120 = the body");
   tick_laws.universe_count = 1920/alpha_G^2.
-- CRY-NEW-345: alpha_G sits at 2^-126.993; "the modem moves it 0.49 per cent"; open: why the 0.49 per cent.
-- CRY-NEW-346: the 120 halvings put in; open: "The modem's 0.49 per cent on gravity is owed."
-- CRY-NEW-352: H0 = 66.99 (1.6 sigma low) with 2^-127, 67.653 with CODATA's alpha_G.
-- CRY-NEW-375, CRY-NEW-408: ratio 1.0049 (-0.486 per cent). CRY-354: alpha_G open on the clean crystal.
-- CRY-NEW-290 / 294: the nucleon's EM self-energy appears only as the quark-root n-p lift (+1/(3 sqrt 2) alpha hbar c/u),
+- ONE-330: alpha_G sits at 2^-126.993; "the modem moves it 0.49 per cent"; open: why the 0.49 per cent.
+- ONE-331: the 120 halvings put in; open: "The modem's 0.49 per cent on gravity is owed."
+- ONE-337: H0 = 66.99 (1.6 sigma low) with 2^-127, 67.653 with CODATA's alpha_G.
+- ONE-360, ONE-393: ratio 1.0049 (-0.486 per cent). CRY-354: alpha_G open on the clean crystal.
+- ONE-286 / 294: the nucleon's EM self-energy appears only as the quark-root n-p lift (+1/(3 sqrt 2) alpha hbar c/u),
   splitting owed. No record names 2 alpha/3 or 1 + alpha/3 on alpha_G or m_p: new.
 - The package's alpha(0): screening.inverse_alpha_at_zero_read_by_the_modem(128, M_Z, PDG pairs, M_W) = 137.05779
   (run 2538; a float: logs of PDG masses from physics.data; no package function assembles the pairs, the test

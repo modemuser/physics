@@ -162,7 +162,7 @@ def test_the_down_up_step_in_the_machine() -> None:
     at0 = lambda D, key: sorted(round(m.m, 9) for m in M.masses_by_mode(D, *tabs[key]) if m.k_left == 0 and m.k_right == 0)
     e, d, u = at0(Dd, "e|L"), at0(Dd, "d|Qd"), at0(Du, "u|Qu")
     assert len(e) == 1 and d == e * 3 and len(u) == 3 and max(u) < 1e-9
-    assert abs(H.neutron_proton_step(1.0, 1.0) - (1 - 1 / (3 * math.sqrt(2)))) < 1e-12  # one quark changes (CRY-NEW-171)
+    assert abs(H.neutron_proton_step(1.0, 1.0) - (1 - 1 / (3 * math.sqrt(2)))) < 1e-12  # one quark changes (ONE-171)
 
 
 # ---- the number of light neutrinos (the Z's invisible width) ----------------------------------------------------------
@@ -265,8 +265,8 @@ def test_target_the_number_of_light_neutrinos_is_the_pdgs() -> None:
     assert abs(n_light - m.value) <= max(m.error_positive, m.error_negative), n_light
 
 
-def test_CRY_NEW_73_a_free_line_climbs_the_stack_at_its_hypercharge_rate() -> None:
-    """Target: the hypercharge Y of the Standard Model. Run 2286 (CRY-NEW-73): a line with no corners, followed on E9's
+def test_ONE_073_a_free_line_climbs_the_stack_at_its_hypercharge_rate() -> None:
+    """Target: the hypercharge Y of the Standard Model. Run 2286 (ONE-073): a line with no corners, followed on E9's
     stack for a day (feynman.histories_stack), ends one level per -6Y lower: e_L (Y = -1/2) drops 3 levels a day, and
     every root ends where its hypercharge puts it, with its whole amplitude on one level."""
     import numpy as np

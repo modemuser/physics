@@ -1,6 +1,6 @@
 # Run 2531: the first cosmological data; the universe's counts against 2^254 (cells: area x holons, gravity x einstein)
 
-Searched first: CRY-NEW-344..347 (alpha_G = 2^-127 put in; the horizon where the inversion meets itself; S = A/4).
+Searched first: ONE-329..347 (alpha_G = 2^-127 put in; the horizon where the inversion meets itself; S = A/4).
 New data: Planck 2018 (Paper VI, Table 2, TT,TE,EE+lowE+lensing+BAO): registry/data/planck2018.csv, fetched by
 fetch_cosmology.py (one GET of astropy's 12-parameter table), read by physics.spacetime.measured.
 Units: the megaparsec from the exact au (149597870700 m) and the parsec's definition (648000/pi au).

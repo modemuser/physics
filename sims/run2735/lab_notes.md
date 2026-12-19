@@ -1,4 +1,4 @@
-# Run 2735: the dictionary audit, what is missing and what is wrong (CRY-NEW-531)
+# Run 2735: the dictionary audit, what is missing and what is wrong (ONE-464)
 
 Tests and a report only: `src/python/physics/tests/test_dictionary.py`. Nothing in `physics/labels.py` is changed
 (run 2731 is editing it); the fixes are the next run.
@@ -9,7 +9,7 @@ The brief's search (this repository's registry and the private tree, two sets of
 for the roots, readings A and B), CRY-1559 (charges as counts of bits), CRY-1567 and CRY-1580 (one table, two
 dictionaries, carried by an element of W(E8)), CRY-1625 (a root's kind by the five), CRY-1885 (a dictionary between the
 nucleus picture and the particle names on the same roots), CRY-1940 (E8's 248 against the observed particles),
-CRY-NEW-197 (the carriers are the forces). In the package: `physics.labels` (MULTIPLET, the four RootLabels, the
+ONE-197 (the carriers are the forces). In the package: `physics.labels` (MULTIPLET, the four RootLabels, the
 carriers, units, storeys, readings), `physics.particles` (the one label set, `_name`), `physics.particles.invariants`
 (baryon and lepton number by name), `physics.particles.composites.HADRONS` (hadrons as quark roots),
 `physics.machine.photon` (light by the one rule), `physics.modem.dictionary` (a second module called the dictionary:

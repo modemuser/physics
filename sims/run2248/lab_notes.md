@@ -3,8 +3,8 @@
 Forward comparison of candidate 2D/4D $E_8$ grids run through holons and the projections ($\Pi_5 = \Phi_5^{-1} \circ P_{V_4}$ and $v_{C_4}$) against hydrogen's 3D radial densities $P_{1s}(r)$ and $P_{2s}(r)$ and spherical symmetry.
 
 ## Searched first
-Prior searches in `run2246` and `run2247` (`CRY-1835`, `CRY-1836`, `CRY-1492`, `CRY-1706`, `CRY-2087`, `CRY-NEW-4`, `CRY-NEW-5`).
-- On file: `CRY-2087` tests hydrogen 1s, 2s, 2p on the BCC net at $a_B = 8$ links; `CRY-NEW-4` (`run2246`) computed $\Pi_5$ and $v_{C_4}$ on the 9-cell $S_a$ and showed $V_3$ projects onto $A_2^*$ while $\ker \Pi_5 = V_5$; `CRY-NEW-5` (`run2247`) built the 5-fold quasicrystal on $V_{5,1}$ inside $V_5$.
+Prior searches in `run2246` and `run2247` (`CRY-1835`, `CRY-1836`, `CRY-1492`, `CRY-1706`, `CRY-2087`, `ONE-004`, `ONE-005`).
+- On file: `CRY-2087` tests hydrogen 1s, 2s, 2p on the BCC net at $a_B = 8$ links; `ONE-004` (`run2246`) computed $\Pi_5$ and $v_{C_4}$ on the 9-cell $S_a$ and showed $V_3$ projects onto $A_2^*$ while $\ker \Pi_5 = V_5$; `ONE-005` (`run2247`) built the 5-fold quasicrystal on $V_{5,1}$ inside $V_5$.
 - Not on file: running either the $V_3$ hexagonal grid (Reading 5) or the $V_{5,1}$ quasicrystal screen (Addendum 2) forward through holons and $\Pi_5 / v_{C_4}$ into 3D space and comparing inertia ratios and radial densities against hydrogen 1s and 2s.
 
 ## Tested

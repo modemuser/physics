@@ -1,4 +1,4 @@
-"""One screen, seen by depth (run 2747, CRY-NEW-542): the two planes of the clock of five as each other's Galois
+"""One screen, seen by depth (run 2747, ONE-475): the two planes of the clock of five as each other's Galois
 conjugates, each depth's share, the whole of E8 on all of the tick's clocks, and the layered screen's diffraction.
 
 The layered screen (run 2729, modem.screen.layers): E8's shadow on the clock of five's 4-space V_5 is A4*, five classes

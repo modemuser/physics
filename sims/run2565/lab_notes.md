@@ -7,8 +7,8 @@ things in link units, pure numbers, the numbers the machine has to explain. Modu
 
 ## Searched first
 - `registry.py find Planck units hierarchy`: CRY-356 (open: the dimensionless cosmological constant Lambda l_P^2),
-  CRY-353 (open: v_EW / M_Pl), CRY-582 and CRY-597 (Newton's constant in steps), CRY-NEW-346 (put in: alpha_G = alpha(u)
-  2^-120, 2^-127 at the hinge), CRY-NEW-348 (Planck 2018's parameters in the data), CRY-NEW-349 and CRY-NEW-352 (the
+  CRY-353 (open: v_EW / M_Pl), CRY-582 and CRY-597 (Newton's constant in steps), ONE-331 (put in: alpha_G = alpha(u)
+  2^-120, 2^-127 at the hinge), ONE-333 (Planck 2018's parameters in the data), ONE-334 and ONE-337 (the
   universe's count, N alpha_G^2 = 1920 = 16 beth), BOD-055 and QUA-132 (old map: the heaviest body in Planck lengths,
   hbar as the unit of turn).
 - `seen.py world in links Planck hierarchy`: CRY-445 and CRY-1572 (unrelated showcases); nothing on measured values
@@ -18,7 +18,7 @@ things in link units, pure numbers, the numbers the machine has to explain. Modu
   `tests/modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_body` (alpha_G against CODATA,
   1.0049). E8's roots: `physics.e8.ROOTS`, coefficients on the simple roots (Bourbaki); no orthonormal form in the
   package until now (`e8.lattice.theta_series` enumerates E8 = D8 + glue directly, not the package's roots).
-- New relative to run 2561 and CRY-NEW-346/349: the measured values over their Planck sizes gathered on the rotation
+- New relative to run 2561 and ONE-331/349: the measured values over their Planck sizes gathered on the rotation
   sheet with their formulas and tests, the machine's law beside the four that have one; the Hubble time in Planck
   times read as 2 N alpha_G^(1/2), so that with N alpha_G^2 = 16 beth and alpha_G = 2^-127 it is the machine's
   2 x 16 beth x 2^(3 x 127/2); the package's E8 roots put in orthonormal coordinates and counted by form.

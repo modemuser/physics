@@ -9,7 +9,7 @@ from physics.observer.nuclei import nucleus_views as NUV
 from physics.tests.targets import expected_failure, run_module
 
 
-def test_CRY_NEW_295_nucleus_projection() -> None:
+def test_ONE_291_nucleus_projection() -> None:
     """Holds: from Z protons (6,9) and N neutrons (9,6), E_e = 6Z + 9N, E_o = 9Z + 6N, B = 15A, Bu = 3(N - Z),
     u = (N - Z)/(5A), m^2 = B^2 - (Bu)^2; a 1-root deuteron place(k, l) has sides (3, 3), B = 6, u = 0, m = 6."""
     he4 = NUV.nucleus_projection(2, 2)
@@ -24,7 +24,7 @@ def test_CRY_NEW_295_nucleus_projection() -> None:
     assert he4["deuteron_one_root_m2"] == 36
 
 
-def test_CRY_NEW_296_nucleus_screen() -> None:
+def test_ONE_292_nucleus_screen() -> None:
     """Holds: at-rest deuteron places move along time only over a year in Places, and spin_isospin.touching(4, 2)
     has spin 0. (Deuteron 4-frame counts are checked in test_seesaws.py::test_hydrogen_is_a_body_over_four_frames;
     Chronons.bonds is tested in test_target_helium4_binds_from_the_projection_and_screen below.)"""
@@ -33,7 +33,7 @@ def test_CRY_NEW_296_nucleus_screen() -> None:
     assert sc["he4_touching_spin"] == 0.0
 
 
-def test_CRY_NEW_297_nucleus_lens() -> None:
+def test_ONE_293_nucleus_lens() -> None:
     """Holds: depth y = artanh((N - Z)/(5A)) (y = 0 on N = Z), sech^2 y = 1 - u^2, and 1-root deuterons have
     vanishing weak and colour brightnesses (b_2 = 0, b_3 = 0; only steady b_1 and clock-5 b_5 nonzero)."""
     ln_he = NUV.nucleus_lens(2, 2)
@@ -47,7 +47,7 @@ def test_CRY_NEW_297_nucleus_lens() -> None:
     assert abs(ln_pb["sech2_y"] - (1.0 - float(u_pb) ** 2)) < 1e-14
 
 
-def test_CRY_NEW_298_nucleus_relativistic() -> None:
+def test_ONE_294_nucleus_relativistic() -> None:
     """Holds: across all 2540 measured IAEA ground states (data.iaea) and PDG nucleon masses (data.pdg),
     every nuclide has positive mass defect B > 0, peak B/A lies near A = 56..62 (< 0.01 m_N), beta-minus Q-values
     match observer.nuclei.chart signs (> 95.8%), and alpha decay is exothermic in U-238 and endothermic in Fe-56."""
@@ -60,7 +60,7 @@ def test_CRY_NEW_298_nucleus_relativistic() -> None:
     assert rel["alpha_Q_u238_mev"] > 0.0 and rel["alpha_Q_fe56_mev"] < 0.0
 
 
-def test_CRY_NEW_299_nucleus_newtonian() -> None:
+def test_ONE_295_nucleus_newtonian() -> None:
     """Holds: along IAEA isobars, the minimum-mass valley tilts from N/Z = 1.0 (O-16, Ca-40) to N/Z > 1.5 (Pb-208, U-238)
     as classical raster Coulomb chart.push(Z, N) grows; push(Z, N) correlates > 0.999 with Z(Z-1)/A^(1/3)."""
     nw = NUV.nucleus_newtonian_valley()

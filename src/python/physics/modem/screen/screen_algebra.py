@@ -1,4 +1,4 @@
-"""The screen in E8's algebra (run 2756, CRY-NEW-551): the layered screen's depth as a grading of the 248, the screen's
+"""The screen in E8's algebra (run 2756, ONE-484): the layered screen's depth as a grading of the 248, the screen's
 points as the weights of E9's basic module, each with its multiplicity.
 
 1. The depth as an automorphism. A holon's depth is the class of P_5 x in A4*/A4 = Z/5 (modem.screen.layers). Read on the

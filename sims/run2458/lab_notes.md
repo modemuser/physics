@@ -4,7 +4,7 @@ Excluded so far: one root (runs 2454), the projection of the four holons (run 24
 its two rest masses). Searched: modem/lens.py (carrier d dimmed by sech(y)^(2d)), modem/projection.py (interval(u) =
 N psi^2 = 1 - u^2 = cos^2 theta; fine_structure(u) = (1 - u^2)/120, 1/128 at the hinge u = -1/4),
 quantum/spin.py::dirac_level (exact Dirac Coulomb levels), atoms.measured (NIST H I ionization 13.598434599702 eV),
-CRY-NEW-266 (p = E tanh y = m sinh y at the lens).
+ONE-266 (p = E tanh y = m sinh y at the lens).
 
 By hand, before running: Dirac's E_{n kappa}/m = (1 + x^2)^(-1/2), x = alpha/(n - delta), delta = |kappa| - gamma,
 gamma = sqrt(kappa^2 - alpha^2), is cos theta = sech y with

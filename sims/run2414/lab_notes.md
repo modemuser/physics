@@ -3,7 +3,7 @@
 **Asked.** The observer sees no whole numbers: it sees 3 + 1 reals and a C4, through its lens; the modem's inside is
 what physicists built from what the screen shows.
 
-**Searched first.** Run 2413 (CRY-NEW-208) handed the observer the four bits a tick and a place in whole counts.
+**Searched first.** Run 2413 (ONE-208) handed the observer the four bits a tick and a place in whole counts.
 `spacetime.link_reading` reads four link counts by E12's form; `observer.boost_plane` (run 2303, CRY-781) has E_12's
 Coxeter boost plane; the depth y acted nowhere.
 
@@ -49,7 +49,7 @@ is an i on one plane of space ($L^2 = -1$ there; $+1$ on time and on the axis). 
 $C W C^{-1}$ is another element of order 30, no power of $W$ (test `test_the_four_links_tick_by_four_conjugate_ticks`).
 So link $i$ carries the root ticked by the conjugate tick $C^{-i} W C^{i}$: one tick seen from four turned frames.
 The i of quantum theory commutes with time ($e^{-iHt}$) and acts on amplitudes, not on a plane of space; neither holds
-here. CRY-NEW-207 stays open; one tick for every place holds in the code by construction (one World, one W).
+here. ONE-207 stays open; one tick for every place holds in the code by construction (one World, one W).
 
 **Asked next: are the two ticks not one tick, turned through the modem? What does the C4 do both ways?** Computed
 (test `test_time_on_the_screen_is_the_four_the_turn_fixes_carried_into_view_by_the_tick`, all 240 roots, a day):

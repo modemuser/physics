@@ -3,7 +3,7 @@
 ## Searched first
 Multi-word searches ("Pauli blocked", "blocked channel filled", "second order exchange filled") 0 records; single
 words: 'intruder' 4 (CRY-2016: spin-orbit closures as symmetric states of N - 1 holons plus the stretched top
-j = N + 1/2 of N holons, by hand; CRY-NEW-133), 'exclusion' 37 (CRY-240: the cost of a pair of roots is 1 + their
+j = N + 1/2 of N holons, by hand; ONE-133), 'exclusion' 37 (CRY-240: the cost of a pair of roots is 1 + their
 pairing, a meeting 0; CRY-238 the Pauli hunch), CRY-1935 (along a tick orbit only the deuteron step binds). None splits
 a link by whether its carrier is filled. Slip noted: my filter on the search output was broken (it matched nothing);
 the multi-word searches of runs 2348 and 2351 were rerun properly and do return 0.
@@ -40,7 +40,7 @@ the six-fillers through it, which have no filled partner.
 ## Reading
 Not derived. The rule is now one exact statement about the deuteron bond, not a choice among 30: being able to close a
 deuteron on the new place with a filled nucleon raises a root. Why it raises rather than lowers is open. Candidate,
-from run 2347 (CRY-NEW-134): a deuteron in one holon acts as one nucleon, so folding a new nucleon with a filled one
+from run 2347 (ONE-134): a deuteron in one holon acts as one nucleon, so folding a new nucleon with a filled one
 loses one holon's worth of the swap's gain. To test: the swap gain with and without the fold, shell by shell.
 Note the kinds are not symmetric here: three-fillers through the new place can pair with filled six-fillers, six-fillers
 through it cannot pair with filled three-fillers. Which kind is the proton is label-dependent (tick's frame).

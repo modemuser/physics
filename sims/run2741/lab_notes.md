@@ -2,25 +2,25 @@
 
 Test-driven physics: the targets come first as tests (src/python/physics/tests/atoms/test_spin_orbit.py), seen red,
 then the physics goes into the package (physics.atoms.spin_orbit). No scripts here; the tests are the run. Record
-CRY-NEW-537.
+ONE-470.
 
 ## Searched first
 
 The coordinator searched (registry.py find and seen.py, this repository and the private tree) with "spin orbit fine
 structure" and "Dirac hydrogen level Lande"; I read the hits and the package:
 
-- CRY-NEW-444 (run 2704, 2709): hydrogen's 66 NIST levels from the lens (Dirac's levels through the projection,
+- ONE-429 (run 2704, 2709): hydrogen's 66 NIST levels from the lens (Dirac's levels through the projection,
   modem.lens.level_speed, atoms.transitions.lens_binding) with the QED orders (atoms.lamb, atoms.lamb_orders): median
   relative deviation 1.28e-11. Hydrogen's fine structure E(n, j) to all orders in alpha is therefore REACHED already:
   tests/atoms/test_binding.py test_hydrogen_levels_are_the_electron_through_the_lens_at_bohr_speed (the lens equals
   quantum.spin.dirac_level for n <= 6, every j, to 1e-14) and test_bohr_is_the_slow_limit_of_the_lens (the alpha^4
   term mu alpha^4/8); the level rows in test_target_every_hydrogen_level_is_nists_within_its_error. Not redone here;
   the one row the brief names (2P3/2 - 2P1/2 = 10.969 GHz) is read off the same package levels as one test.
-- CRY-2072, CRY-NEW-32 (run 2265, quantum.spin.solve_walk_fine_structure): the two-chirality walk's own 2p split
+- CRY-2072, ONE-032 (run 2265, quantum.spin.solve_walk_fine_structure): the two-chirality walk's own 2p split
   approaches Dirac's as sec^2 m with m -> 0 (a lead at alpha = 0.3 .. 0.1).
-- CRY-NEW-126 (run 2342): Dirac's equation in the atom engine, spin-free (X2C, atoms.field.hartree_fock
+- ONE-126 (run 2342): Dirac's equation in the atom engine, spin-free (X2C, atoms.field.hartree_fock
   .dirac_one_electron): no spin-orbit there.
-- CRY-NEW-534 (run 2738): many-electron atoms; ground terms H to Ca are NIST's (Hund's first and second rules out of
+- ONE-467 (run 2738): many-electron atoms; ground terms H to Ca are NIST's (Hund's first and second rules out of
   the repulsion and the modes' swap sign); Hund's third rule left red: many_electron.ground_level raises (no
   spin-orbit coupling in the package).
 - No record derives the Breit-Pauli spin-orbit term from the package's Dirac, gives any J of a many-electron level,
@@ -34,7 +34,7 @@ those two targets are written against data.nist and stay expected failures until
 script lists them.
 
 1. Hydrogen: 2P3/2 - 2P1/2 from the package's levels (lens + what the lens leaves out, atoms.transitions) is NIST's
-   (H I levels), within NIST's error. Already reached by CRY-NEW-444's machinery; one row read.
+   (H I levels), within NIST's error. Already reached by ONE-429's machinery; one row read.
 2. The Foldy-Wouthuysen reduction of the package's Dirac (the walk's Weyl step and its mirror coupled by the mass
    meeting; generators read off the walk): the positive-energy vertex u(p')^+ u(p) = 1 - c^2 q^2/(8 m^2)
    + i c^2 sigma.(p' x p)/(4 m^2) + O(p^4) (Bjorken and Drell 1964, sec. 4.3; Berestetskii, Lifshitz, Pitaevskii
@@ -78,14 +78,14 @@ subshells and on s electrons.
 ## Red first
 
 tests/atoms/test_spin_orbit.py before any physics (11 tests): 10 FAIL (ImportError: no physics.atoms.spin_orbit),
-1 ok: hydrogen's 2P3/2 - 2P1/2, already reached by the package's levels (CRY-NEW-444), as predicted.
+1 ok: hydrogen's 2P3/2 - 2P1/2, already reached by the package's levels (ONE-429), as predicted.
 
 ## Results
 
 Green now: 8 ok, 3 expected failures. tests/atoms/test_many_electron.py: Hund's third rule's mark removed (reached).
 
 1. Hydrogen 2P3/2 - 2P1/2: the package's levels (lens plus atoms.lamb) give 0.3658878 cm^-1 (10.9691 GHz) against
-   NIST's 0.3658881 +- 5e-7 cm^-1: -2.7e-7 cm^-1 (-8 kHz), within. REACHED (CRY-NEW-444's levels). Dirac alone (the
+   NIST's 0.3658881 +- 5e-7 cm^-1: -2.7e-7 cm^-1 (-8 kHz), within. REACHED (ONE-429's levels). Dirac alone (the
    lens) gives 0.3650421 cm^-1 (10.944 GHz); the Lamb parts of the two 2p levels add 0.000846 cm^-1 (25.4 MHz).
 2. The package's Dirac (physics.atoms.spin_orbit.dirac_generators). The pocket step U(q, m) = (cos m - i sin m beta)
    diag(W(q), W(q)^+), W the walk's Weyl step; H = i log U, A_a = dH/dq_a and B = dH/dm at 0 (central differences):

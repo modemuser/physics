@@ -3,7 +3,7 @@
 A storey E_n is n reflections with whole numbers only: its Cartan matrix has 2 on the diagonal and -1 or 0 off it, its
 diagram ones on its links. The rule: a number is born at the storey that first builds it, each storey read alone,
 from its own clocks and its own diagram (birth, the one function every sheet reads). Counted with its parts (E_n holds
-the storeys below as sub-diagrams) a number comes at the same storey or earlier (with_parts, CRY-NEW-369): sqrt3 is
+the storeys below as sub-diagrams) a number comes at the same storey or earlier (with_parts, ONE-354): sqrt3 is
 born at E6, its own clock of twelve, while E5 with its parts already holds it as i times E3's sqrt-3. The count with
 parts is kept beside the rule, never read as the birth.
 
@@ -93,14 +93,14 @@ def birth_of_conductor(m: int, top: int = LAST_STOREY) -> int | None:
 
 def birth(q: int, top: int = LAST_STOREY) -> int | None:
     """the storey where sqrt q (q squarefree, either sign) is born, each storey alone: sqrt-3 at E3, sqrt5 at E4, i and
-    sqrt2 at E5, sqrt3 (its clock of twelve, CRY-NEW-351) and sqrt6 (its diagram) at E6, sqrt15 at E8 (its diagram,
+    sqrt2 at E5, sqrt3 (its clock of twelve, ONE-336) and sqrt6 (its diagram) at E6, sqrt15 at E8 (its diagram,
     2 cos(pi/30)); sqrt10 and sqrt7 at no storey up to E16"""
     return birth_of_conductor(conductor(q), top)
 
 
 def with_parts(q: int, top: int = RANK) -> int | None:
     """the first E_n whose algebra with its parts (the sub-storeys) holds sqrt q (None up to E_top): the count of
-    CRY-NEW-369, kept beside the rule, not the birth (sqrt3 at E5 here, born at E6)"""
+    ONE-354, kept beside the rule, not the birth (sqrt3 at E5 here, born at E6)"""
     for n in range(1, top + 1):
         if clock_lcm(n) % conductor(q) == 0:
             return n

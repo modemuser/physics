@@ -7,10 +7,10 @@ layers were too crude."
 ## Searched first (the brief's search, two sets of words)
 
 `registry.py find penrose window layer` and `find screen depth layers`, `seen.py` the same: no record on the screen's
-classes or on Penrose's vertex set beyond run 2727 (CRY-NEW-524, its expected failure "the shown holons are the
+classes or on Penrose's vertex set beyond run 2727 (ONE-457, its expected failure "the shown holons are the
 vertices of a Penrose tiling": one decagon window, stars of 3 or 4 edges). The package already has the glue
-(modem.screen: e8_glue_generator, glue_class_m, glue_class_s, CRY-NEW-4, CRY-NEW-15) and the decagon window
-(machine.holons.window, CRY-NEW-56). New here: the classes as the screen's depth, one window per class.
+(modem.screen: e8_glue_generator, glue_class_m, glue_class_s, ONE-004, ONE-015) and the decagon window
+(machine.holons.window, ONE-056). New here: the classes as the screen's depth, one window per class.
 
 ## Tested, and why
 
@@ -22,7 +22,7 @@ one decagon (the crude layering); the depth is the class.
 ## Predictions (written before running)
 
 1. E8 = A4 + A4' glued by [1, 2] (SPLAG): c5 = m c4 with m^2 = -1 mod 5 (m = 2 or 3). Expect it to hold.
-2. P5(E8) = A4*, all five classes. Expect it to hold (it is CRY-NEW-4 read again).
+2. P5(E8) = A4*, all five classes. Expect it to hold (it is ONE-004 read again).
 3. Windows: the forced one per class is the hidden shadow of the Delone cell of the coset A4 + k around the origin
    (the hull of the class's least vectors): pentagons for k = 1..4, radii sqrt(2/5) and phi sqrt(2/5), W_2 = -phi W_1,
    W_3 = phi W_1, W_4 = -W_1, and a point for k = 0. Their hull is the decagon already in the package. Expect hold.

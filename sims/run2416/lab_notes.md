@@ -3,7 +3,7 @@
 **Searched first.** CRY-1057 (Lean: E12's four ticks T_j = s_(beta_j) s8 s7 s6 s1 s5 s3 s2 s4, T_j alpha = W alpha +
 <W alpha, theta> n_j on all 240 roots), CRY-1656, CRY-1657 (E12 = E8 plus the links; node 9's reflection moves a root
 along a link by its bit), CRY-1812 (the plate's hop, run 2139), CRY-1829 (a root's bits: steady part f/30, period-2
-part from sigma = <alpha, u2>, carriers of period 3 and 5), CRY-1814 (parallax by sigma), CRY-973 (fuse), CRY-NEW-212
+part from sigma = <alpha, u2>, carriers of period 3 and 5), CRY-1814 (parallax by sigma), CRY-973 (fuse), ONE-212
 (run 2415, hydrogen on the plate), runs 2413, 2414 (the four-frame screen).
 
 **Why.** Two engines read the same chronons differently: the plate (one bit a tick onto one link, E12's tick) and the

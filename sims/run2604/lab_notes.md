@@ -19,12 +19,12 @@ checked free with ls). Imports `particles.mixing` (the family convention C1 and 
 - `registry.py find family hand mirror` (310 records hold half): CRY-644 (run 1670: under hypothesis H "three different
   family masses never occur (the copy block is skew)"), CRY-680 (the meeting reverses the family cycle, old labels),
   CRY-054 (nothing in the roots picks three, or a hand).
-- `find set aside place ring`: CRY-NEW-50 (B - L a Cartan charge once k0 is set aside), CRY-1519, CRY-1703.
+- `find set aside place ring`: ONE-050 (B - L a Cartan charge once k0 is set aside), CRY-1519, CRY-1703.
 - `find generation order`: MAT-089, MAT-149/150 (old map: which 16 is left out), CRY-122.
 - `find thirds fixed order hand`: BOT-339 (presumed: thirds in a fixed order), QUA-127, QUA-129, QUA-138, MAT-158
   (the order of the thirds labels a tetrahedron, not a hand), BOT-354.
 - `seen.py family hand mirror tick direction`: CRY-996 (run 1830: ring-of-five tables give three masses with
-  multiplicities 1, 2, 2), CRY-NEW-80 (the lens: "the ring's degeneracy survives, no hierarchy"; its open lead: "the
+  multiplicities 1, 2, 2), ONE-080 (the lens: "the ring's degeneracy survives, no hierarchy"; its open lead: "the
   hand of the thirds in a fixed order").
 - `seen.py generation set aside place signed tick`: CRY-1716 (batch 29: with one joining root the tick's direction
   <a, W b> - <b, W a> = -1, 0, +1 over three generations, undirected quantities two values; open: "a label, not a

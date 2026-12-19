@@ -1,4 +1,4 @@
-"""Tests for physics.observer.atoms.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, CRY-NEW-22..23).
+"""Tests for physics.observer.atoms.hydrogen (minimal viable hydrogen top-down carry-down and scale-ratio audit, ONE-022..23).
 
 Run: .venv/bin/python -m physics.tests.observer.atoms.test_hydrogen
 """
@@ -29,7 +29,7 @@ def _mva() -> hydrogen.MinimalAtom:
     return _MVA_CACHE[0]
 
 
-def test_CRY_NEW_22_proton_singlet_tick_and_gluon_exchange() -> None:
+def test_ONE_022_proton_singlet_tick_and_gluon_exchange() -> None:
     """Proton three-quark colour singlets close on the lepton axis and stay singlets under tick w and gluon bracket exchange."""
     counts = hydrogen.Proton.all_singlet_counts()
     assert counts["ubar(u)+ubar(u)+Q(-1/3)"]["ordered_count"] == 750
@@ -73,7 +73,7 @@ def test_CRY_NEW_22_proton_singlet_tick_and_gluon_exchange() -> None:
         assert c_new[i] == c_old[j] and c_new[j] == c_old[i]
 
 
-def test_CRY_NEW_22_minimal_atom_states_and_config_list() -> None:
+def test_ONE_022_minimal_atom_states_and_config_list() -> None:
     """Minimal viable hydrogen reads alpha_em, m_p/m_e, a_B, and textbook Coulomb from config; 1s, 2s, 3x 2p normalized."""
     assert config.setting("alpha_em").kind == "given"            # measured, read from physics.data.codata (16 Dec)
     assert config.setting("mass_ratio_mp_me").kind == "given"
@@ -111,7 +111,7 @@ def test_CRY_NEW_22_minimal_atom_states_and_config_list() -> None:
     assert abs(e_def - e_heavy_e) > 1e-3
 
 
-def test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip() -> None:
+def test_ONE_022_top_down_carry_down_breaks_and_roundtrip() -> None:
     """Carry-down stops first at lens^-1 for 1s/2p states while discrete 4-holon core holds; check 1-day round-trip."""
     mva = _mva()
     audit: dict[str, Any] = hydrogen.carry_down_audit(mva)
@@ -147,7 +147,7 @@ def test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip() -> None:
     assert float(q_rt["free_walk_overlap_1s"]) < 0.99
 
 
-def test_CRY_NEW_23_scale_ratio_audit_counts_and_triangle_scaling() -> None:
+def test_ONE_023_scale_ratio_audit_counts_and_triangle_scaling() -> None:
     """Exact look-elsewhere regression counts for single-k Lambda/Sigma spectral ratios (how many whole numbers
     1..10000 lie within 1 per cent of a candidate for k in -30..30: 878 of 10000 for Lambda, 1655 of 10000 for
     Lambda+Sigma) and the exact triangle scaling over the lens steps (facts of the package; whether a candidate is
@@ -179,7 +179,7 @@ def _lens_step_today() -> str:
 
 @expected_failure(_lens_step_today())
 def test_target_alpha_inverse_and_the_mass_ratio_come_from_one_lens_step() -> None:
-    """Target (CODATA 2022, CRY-NEW-23): alpha^-1 and m_p/m_e each come from a single-k ratio of the Lambda and Sigma
+    """Target (CODATA 2022, ONE-023): alpha^-1 and m_p/m_e each come from a single-k ratio of the Lambda and Sigma
     spectra (one lens step, no rounded exponent) within CODATA's standard uncertainty."""
     sa = hydrogen.scale_ratio_audit()
     for key, name in _CODATA.items():

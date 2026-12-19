@@ -9,7 +9,7 @@ Explore mode, one round. Question: can the fine-structure constant `alpha` be ex
 - `python3 scripts/seen.py coupling meeting rate alpha`
 
 On file:
-- `CRY-NEW-23` (run 2261, `physics.hydrogen.scale_ratio_audit`): powers of `Lambda` and `Sigma` eigenvalues checked against `alpha^-1` and `m_p/m_e` with look-elsewhere rates; no unique match.
+- `ONE-023` (run 2261, `physics.hydrogen.scale_ratio_audit`): powers of `Lambda` and `Sigma` eigenvalues checked against `alpha^-1` and `m_p/m_e` with look-elsewhere rates; no unique match.
 - `run 1938` (`sims/run1938/lab_notes.md`): machine-side meeting counts over a day noted as a guide, with no coupling constant derived.
 - `run 2273`: E12's Coxeter stretch `lambda_12 = 1.2612309611` and the lead `m_e / m_P = lambda_12^{-(240 - 18)}` (0.43% with `c = G = hbar = 1`).
 - `run 2275` (`physics.light`): exact root-pair charge weights `1/6` on the five chronons `chi_i` and `1/2` on `u2`, giving `sin^2 theta_W = 3/8`.

@@ -6,8 +6,8 @@
 - Run 2760 (commit 8468b8ec): modem.translation.screening.gravitational_coupling_read_by_the_proton(u, mu, pairs, w)
   = 2^-127 x inv0/(inv0 - 2/3), the span config Setting gravity_full_turn (kind ansatz), reaches CODATA's alpha_G at
   +0.38 sigma. Its lab notes saw H0 = 67.65 read-only.
-- CRY-NEW-352 (run 2532): 1920 put in; H0 = 67.653 with CODATA's alpha_G, 66.99 (1.6 sigma low) with 2^-127;
-  open: "1920 was read from H0: a fit; H0 from it is circular". CRY-NEW-345, -346, -348: the 0.49 per cent gap.
+- ONE-337 (run 2532): 1920 put in; H0 = 67.653 with CODATA's alpha_G, 66.99 (1.6 sigma low) with 2^-127;
+  open: "1920 was read from H0: a fit; H0 from it is circular". ONE-330, -346, -348: the 0.49 per cent gap.
 - Run 2760 left no registry record; this run's record is the first to carry the screened coupling.
 
 ## Tested
@@ -17,7 +17,7 @@ reading point, M_Z, the PDG pairs of test_alpha_from_the_hinge, M_W) also reach 
 ## Predicted (before the change)
 H = c^3/(2 G m_p N) with N = 1920/alpha_G^2, so H goes as alpha_G^2: 66.99 x 1.0048879^2 = 67.65, about -0.02 sigma.
 Reached. But said before running: this is not an independent second target. 1920 was read from Planck's H0 with
-CODATA's alpha_G (CRY-NEW-352), and the read coupling equals CODATA's within 2.2e-5, so H0 follows from the alpha_G
+CODATA's alpha_G (ONE-337), and the read coupling equals CODATA's within 2.2e-5, so H0 follows from the alpha_G
 hit and from 1920 together; the ansatz cannot be told from a one-number fit by this test.
 
 ## Done
@@ -38,14 +38,14 @@ hit and from 1920 together; the ansatz cannot be told from a one-number fit by t
 H0 = 67.654 km/s/Mpc against Planck 2018's 67.66 +- 0.42: -0.014 sigma. Before (bare 2^-127): 66.998, -1.58 sigma.
 Shift: +1.56 sigma, the factor 1.0048879^2 = 1.00980. Prediction held (67.65, about -0.02 sigma).
 Tests: observer.test_cosmos 3 ok 1 xfail -> 4 ok; test_ansatze 4 ok; test_config 5 ok; test_paper 48 passed;
-test_targets 10 ok. registry.py check --branch: 0 problems (record CRY-NEW-552, placeholder id).
+test_targets 10 ok. registry.py check --branch: 0 problems (record ONE-485, placeholder id).
 
 ## Slips
 - The brief's "add H0 to reaches" needed a type change: `reaches` was one string. Made it a tuple.
 - The paper's group count would have gone to 0 with a macro still used in four texts; the group was removed whole.
 
 ## Limits (said plainly)
-- Not an independent second target. 1920 was read from Planck's H0 with CODATA's alpha_G (CRY-NEW-352); the read
+- Not an independent second target. 1920 was read from Planck's H0 with CODATA's alpha_G (ONE-337); the read
   coupling equals CODATA's alpha_G within 2.2e-5, so H0 = 67.653 x (1 +- 4e-5) follows. The ansatz holds the second
   target only because the first put-in (1920) was fitted to it. A derivation of 1920 would make it a test.
 - G cannot tell the resummed form (+0.38 sigma on alpha_G) from the first order 1 + 2 alpha(0)/3 (-0.68 sigma); on H0

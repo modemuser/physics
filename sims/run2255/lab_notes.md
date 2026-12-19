@@ -7,8 +7,8 @@
 What earlier records already hold:
 - `CRY-1509` & `CRY-1561`: in the tick's frame (`labels.tick_frame_label`), the 240 roots sort into 7 count classes (`2, 6, 60, 52, 60, 50, 10`) that are functions of the day sum `f = <alpha, b>` (except at `f = 0` where three classes meet: gluons, `W`, and neutral singlets); steady part encodes `-6 Y`, period-2 (`u_2`) encodes `T_3`, period-3 (`V_3`) encodes colour, and period-5 (`V_5`) encodes the generation ripple (`0` ripple on colourless `W`, `e^c`, `nu^c`, etc.? wait: colourless `L`, `e^c`, `nu^c` have zero `V_3` ripple).
 - `CRY-1614` & `CRY-1623`: under the four-frame map `frame` (`f(C_4^i alpha)`), 32 of the 128 matter roots are space-like (`|T| = 2`, interval `+2`, all coloured quarks in old labels) and 96 time-like; in `labels.old_label`, the empty link steps with the generation.
-- `CRY-1676` & `CRY-NEW-1`: the five chi roots (`five_chi`) sum to `-b` and form 5 of the 8 edges of the tick's nine-cell; under `Pi_5` all five collapse to one point.
-- `CRY-NEW-5` & `CRY-NEW-12`: `round = Pi_5 o Lambda` (`Lambda = W^2 + W^-2 - I`) maps E8 lattice points into link lattice `M` with isotropic Frame (T) covariance `{4, 4, 4}`.
+- `CRY-1676` & `ONE-001`: the five chi roots (`five_chi`) sum to `-b` and form 5 of the 8 edges of the tick's nine-cell; under `Pi_5` all five collapse to one point.
+- `ONE-005` & `ONE-012`: `round = Pi_5 o Lambda` (`Lambda = W^2 + W^-2 - I`) maps E8 lattice points into link lattice `M` with isotropic Frame (T) covariance `{4, 4, 4}`.
 - What is NEW here: placing all 240 roots simultaneously under `round` (Minkowski norm, causal kind, own time `T`, spatial direction `space_tau`), on the 72-degree screen `V_(5,1)`, and in the complementary window `(V_(5,2), V_4)`, cross-tabulated by BOTH `labels.old_label` and `labels.tick_frame_label` (`kind`, `charge`, `generation`).
 
 ## Goal

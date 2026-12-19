@@ -746,8 +746,8 @@ def test_the_brief_search_ranks_all_words_and_newest_first() -> None:
         hits = [line for line in block.splitlines() if line.strip().startswith("[")]
         assert len(hits) == 8, (query, hits)
         assert all(line.strip().startswith(f"[{n_words}/{n_words}]") for line in hits), (query, hits)
-        assert any("CRY-NEW-506" in line for line in hits), (query, hits)
-        assert any("CRY-NEW-507" in line for line in hits), (query, hits)
+        assert any("ONE-440" in line for line in hits), (query, hits)
+        assert any("ONE-441" in line for line in hits), (query, hits)
 
 
 def test_the_record_search_ranks_all_words_and_newest_first() -> None:

@@ -2,9 +2,9 @@
 
 Test-driven physics: the targets come first as tests (src/python/physics/tests/e8/test_honeycomb_in_e10.py), seen
 red, then the physics goes into the package (a new module physics.e8.honeycomb). No scripts here; the tests are the
-run. Record CRY-NEW-530.
+run. Record ONE-463.
 
-Run 2730 (CRY-NEW-526, physics.e8.bulk) left one door open: the group [3,5,3] of the {3,5,3} honeycomb (compact
+Run 2730 (ONE-459, physics.e8.bulk) left one door open: the group [3,5,3] of the {3,5,3} honeycomb (compact
 hyperbolic, icosahedral cells, Gram signature (3,1) over Q(sqrt5), Galois conjugate (4,0)) restricts from Q(sqrt5) to
 Q with signature (7,1) in eight dimensions; no storey has that, but a (7,1) sublattice of E10's lattice II_(9,1) was not
 looked for.
@@ -12,10 +12,10 @@ looked for.
 ## Searched first
 
 The coordinator's brief: `registry.py find` and `seen.py` with `353 honeycomb icosahedral E10` and `Lorentzian lattice
-embedding II91`, this repository and the private tree. Found: CRY-NEW-526 (run 2730: {3,5,3} rings 92, 4412, 207362,
-ratio to phi^8; the (7,1) restriction; the expected failure "[3,5,3] acts on a storey as H4 on E8"), CRY-NEW-525
+embedding II91`, this repository and the private tree. Found: ONE-459 (run 2730: {3,5,3} rings 92, 4412, 207362,
+ratio to phi^8; the (7,1) restriction; the expected failure "[3,5,3] acts on a storey as H4 on E8"), ONE-458
 (run 2729: the layered screen is Penrose's vertex set, Sigma the inflation with unit phi), CRY-1914..1916 (the
-complements of E_k in E_n, Lorentzian from n >= 10), CRY-NEW-19, CRY-1413 (E12's indefinite forms). None embeds a
+complements of E_k in E_n, Lorentzian from n >= 10), ONE-019, CRY-1413 (E12's indefinite forms). None embeds a
 Q(sqrt5)-form's restriction in E10's lattice. New here: the restricted lattice of [3,5,3], its discriminant form, its
 primitive embedding in II_(9,1) = E10's root lattice, [3,5,3] inside W(E10), and the boundary pattern against the
 screen.

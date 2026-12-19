@@ -14,11 +14,11 @@ quartic on the Higgs-shaped roots has its minimum at 1/4 in both readings, neith
 `seen.py Higgs` (the docs list CRY-156, CRY-352, CRY-353 open), `seen.py neutrino mass` (CRY-349 open, H-049 hollow),
 `seen.py leptoquark mass` (0). And the run notes of runs 2570, 2575, 2576. What stands and is not repeated:
 
-- Run 2570 (CRY-NEW-384): sides by kind, m = 2 sqrt(E_e E_o) a root; the W root (15, 15) the heaviest kind, so no
+- Run 2570 (ONE-369): sides by kind, m = 2 sqrt(E_e E_o) a root; the W root (15, 15) the heaviest kind, so no
   single root stands above it; the Higgs guides m_H = v/2 (-1.6 per cent), m_W^2 + m_Z^2 + m_H^2 = v^2/2 (+0.39 per
   cent, measured masses on both sides), with the top = v^2 (-0.66 per cent); the quark triples' (r, delta) at the
   quoted scales and at one scale (one-loop running, the package's alpha_s = 1/10 read at m_Z).
-- Run 2575 (CRY-NEW-387): sides are quadratic forms, m^2 = E^2 - D^2; parts (free) and whole (fused) rules; fusing
+- Run 2575 (ONE-372): sides are quadratic forms, m^2 = E^2 - D^2; parts (free) and whole (fused) rules; fusing
   binds on every root sum; the proton whole (24, 27), parts (28, 29).
 - Run 2576: the Dirac table's joined pairs fused: leptons (9, 18), |u| = 1/3, delta = 2/9 (hit); up (21, 26), down
   (25, 26), delta near 1/4 (misses by 2.4 and 4.1 times); no pair of two roots reaches the quarks' small angles.

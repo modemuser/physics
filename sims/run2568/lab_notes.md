@@ -1,6 +1,6 @@
 # Run 2568: where the package stands on the PDG quantities that had no row (`physics.particles.pdg_views`)
 
-Run 2566 (CRY-NEW-380) gathered the package's comparisons with the PDG into one list, 15 rows, covering 10 of the 22
+Run 2566 (ONE-365) gathered the package's comparisons with the PDG into one list, 15 rows, covering 10 of the 22
 headline ids (5 by a row not off). Missing were $m_e$, $m_s$, $m_c$, $m_b$, $m_Z$, $m_H$, $m_{\pi^\pm}$, $m_{\pi^0}$ and
 the three $\sin^2\theta_{ij}$ of the neutrinos; the CKM matrix and $\alpha(M_Z)$ had no row in the table; $m_n - m_p$ had
 only the bare row. This run asks the package, with the current settings and no new put-in and no fit, which of them it
@@ -14,7 +14,7 @@ can compute, and writes the answer into the list: a row where a law computes it,
   tables and ladders tried in runs; the last word, CRY-1751, "measured, all fail"); "CKM" 24 (CRY-350 open; CRY-1007
   reading B gives the tri-bimaximal pattern; CRY-1193 one zero-mass row with $|V_{0j}| = 1/\sqrt3$; CRY-1770 to
   CRY-1787 multi-storey scans, fits of many choices by their own second read, CRY-1837). `seen.py` on "neutron proton
-  step" and "Z mass Fermi": CRY-NEW-166 to CRY-NEW-171, CRY-NEW-183, CRY-NEW-184, CRY-NEW-290, CRY-NEW-294 (the neutron
+  step" and "Z mass Fermi": ONE-166 to ONE-171, ONE-183, ONE-184, ONE-286, ONE-290 (the neutron
   step), nothing on $m_Z$ from Fermi's constant.
 - In the package (`particles/`, `modem/`, `nuclei/`, `quantum/`, `light/`): no function gives a Higgs mass (the doublet
   is a pair of roots, `unification.higgs_doublet`, `masses.standing_higgs`; no potential, no quartic), a pion mass
@@ -26,7 +26,7 @@ can compute, and writes the answer into the list: a row where a law computes it,
 - What the package does have for the rest: $m_W$ from Fermi's constant with $\alpha_W = 1/30$ (row `w_mass_from_fermi`)
   and $\cos\theta_W = 7/8$ at the hinge (row `w_z_mass_ratio`): together $m_Z$, with no measured mass on the predicted
   side, only CODATA's $G_F$. For the neutron step, `hadrons.neutron_proton_step` (run 2382, its factor of three withdrawn
-  in CRY-NEW-171), the down-up step of the standing doublets at ring mode 0 (`masses`, test
+  in ONE-171), the down-up step of the standing doublets at ring mode 0 (`masses`, test
   `test_particles::test_the_down_up_step_in_the_machine`) and the raster's unit $u = 3\sqrt5\,\hbar/(m_N c)$
   (`tick_laws.walk_scale`, the current setting; run 2382 used $6\hbar/(m c)$).
 - $\alpha(M_Z)$ at the PDG's REST service: `summaries/S043` (W) and `summaries/S044` (Z) carry the masses, widths,
@@ -34,7 +34,7 @@ can compute, and writes the answer into the list: a row where a law computes it,
   (S141 to S160, Q131 to Q140) and the other first letters (A, C, D, E, F, G, H, K, L, N, P, R, T, U, V, W, X, Z at 001)
   answer 500. The table `registry/data/pdg_summaries.csv` has no $\alpha_s$ or $\alpha(M_Z)$ row either; for the CKM it
   has only S052 ($|V_{cb}|$ from three channels).
-- New here relative to CRY-NEW-380: the $m_Z$ row, the neutron step through the machine as a row, the reasons for what
+- New here relative to ONE-365: the $m_Z$ row, the neutron step through the machine as a row, the reasons for what
   stays missing in `sheets/pdg.json`.
 
 ## Predictions (before the code ran; the two values estimated by hand from the existing rows' numbers)
@@ -60,7 +60,7 @@ The $m_Z$ row needs one measured input on the predicted side, Fermi's constant (
 no measured mass enters. Its miss is the $m_W$ row's ($-0.85$ per cent) less the $m_W/m_Z$ row's ($-0.72$ per cent).
 The neutron step reads the PDG's $m_e$ as the unit of the machine's down-up step (the package works in ratios), CODATA's
 $\alpha(0)$ and CODATA's nucleon mean $m_N$: $m_e - \alpha m_N/(3\sqrt2\cdot3\sqrt5) = 0.51100 - 0.24074 = 0.27026$ MeV.
-With run 2382's unit $u = 6\hbar/(m c)$ it was 0.242 MeV (CRY-NEW-171); the current setting $u = 3\sqrt5\,\hbar/(m_N c)$
+With run 2382's unit $u = 6\hbar/(m c)$ it was 0.242 MeV (ONE-171); the current setting $u = 3\sqrt5\,\hbar/(m_N c)$
 moves it to 0.270: still a fifth of the measured step.
 
 A fix found on the way: since 6 pi^5 was taken off (run 2566, coordinator), no row covered the proton's mass S016M; the
@@ -111,6 +111,6 @@ the prediction missed that $m_p$ had no covering row (above).
 - The $m_Z$ row is tree level: no running from the hinge to the Z, like the $m_W$ and $m_W/m_Z$ rows; its miss is far
   outside the PDG's error and inside 1 per cent.
 - The neutron step takes the nucleon's quarks at ring mode 0 and the light at one raster step; neither is seen through
-  the modem here (CRY-NEW-169 found the modem's angle moves the light).
+  the modem here (ONE-169 found the modem's angle moves the light).
 - `tools/build_status.py` still returns the empty PDG slot and does not read `sheets/pdg.json`; `run_all.py` does not list
   `test_pdg_views` (both outside this run's files).

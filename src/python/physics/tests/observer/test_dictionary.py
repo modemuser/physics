@@ -1,4 +1,4 @@
-"""The dictionary audit (run 2735, CRY-NEW-531): what is missing from the dictionary, and what is wrong in it.
+"""The dictionary audit (run 2735, ONE-464): what is missing from the dictionary, and what is wrong in it.
 
 Three sides (16 Dec): the machine (E8, the tick) names nothing; the modem translates; the observer names what it sees.
 Between them the dictionary, physics.observer.dictionary (to be renamed 'the dictionary'), maps the observer's names onto roots,

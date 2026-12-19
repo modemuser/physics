@@ -1,7 +1,7 @@
 # Run 2437: do meetings move bodies in space, now that the link order gives no drift?
 
-**Searched first.** CRY-NEW-229 (run 2436: under the balanced order every lone root moves along time only; relative
-motion in space must come from meetings); CRY-NEW-223, -226, -227 (runs 2430, 2433, 2434: neighbour exchange,
+**Searched first.** ONE-229 (run 2436: under the balanced order every lone root moves along time only; relative
+motion in space must come from meetings); ONE-223, -226, -227 (runs 2430, 2433, 2434: neighbour exchange,
 transport, the body-level seesaw, thrown out under 't mod 4', where the space-like drift outran them; kept as
 patches). Registry search for kicks at meetings: nothing on the places.
 

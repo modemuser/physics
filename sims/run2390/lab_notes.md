@@ -1,9 +1,9 @@
 # run2390: the pull's unit as the neutron step through phi, nothing fitted
 
 ## Searched first
-CRY-NEW-176 (run 2389: with s = 1/4 and kappa = m c^2/ℸ the light nuclei hang on w; the data want w = kappa/39.37 =
-0.795 MeV; (m_n - m_p)/phi = 0.7993 MeV is 0.5 per cent away: a guide formed after the number), CRY-NEW-148 (the w
-root turns a proton into a neutron), CRY-NEW-171 (the neutron step's structural reading withdrawn: the step itself is
+ONE-176 (run 2389: with s = 1/4 and kappa = m c^2/ℸ the light nuclei hang on w; the data want w = kappa/39.37 =
+0.795 MeV; (m_n - m_p)/phi = 0.7993 MeV is 0.5 per cent away: a guide formed after the number), ONE-148 (the w
+root turns a proton into a neutron), ONE-171 (the neutron step's structural reading withdrawn: the step itself is
 a measured input here).
 ## What is tested
 w = (m_n - m_p)/phi with m_n - m_p = 1.29333 MeV (measured), s = 1/4, kappa = m c^2/ℸ (m = 938.92 MeV), light at the

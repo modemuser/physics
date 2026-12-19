@@ -274,7 +274,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="place_merge",
             value="for ever",
-            meaning="What the modem does with two places at one point that the chronons' meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, CRY-NEW-514) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
+            meaning="What the modem does with two places at one point that the chronons' meeting leaves as they are (run 2750): 'for ever' (they become one place for ever, moving by the summed bit; one-way: run back, the merged place never parts, so T and CPT fail on it, ONE-448) or 'splits' (forced by the reversal, symmetric in the two: two places alone at a point become one, moving by the summed bit, each keeping its own track out of sight; the merged place splits back into the two when it is alone at its point and both tracks are there with it; three or more at a point pass). Fusion is the same map on the roots (machine.meetings), so 'splits' is fusion run both ways on E12's tick",
             kind="put in",
             used_by=("modem.screen.places.Places",),
             to_find="Why the merge of the package's runs is one-way: no structure of E8, the tick or the screen found that ends a meeting for ever",
@@ -323,7 +323,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="mass_ratio_mp_me",
             value=_codata("proton-electron mass ratio"),
-            meaning="Proton-to-electron mass ratio m_p/m_e, measured (1836.15267343). In the machine the proton and the electron are mirror roots of equal weight, ratio 1 (CRY-NEW-178); the 1836 is binding, a scale reached by running through the modem, not yet derived. 6 pi^5 (Lenz 1951, 1.9e-5 off) withdrawn as a count match with no structure (CRY-NEW-171). Reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
+            meaning="Proton-to-electron mass ratio m_p/m_e, measured (1836.15267343). In the machine the proton and the electron are mirror roots of equal weight, ratio 1 (ONE-178); the 1836 is binding, a scale reached by running through the modem, not yet derived. 6 pi^5 (Lenz 1951, 1.9e-5 off) withdrawn as a count match with no structure (ONE-171). Reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
             kind="given",
             used_by=("observer.atoms.on_the_net.net_atom", "observer.atoms.on_the_net.net_atom_states", "observer.atoms.hydrogen.MinimalAtom", "observer.atoms.hydrogen.scale_ratio_audit"),
         ),
@@ -630,7 +630,7 @@ def _make_defaults() -> dict[str, Setting]:
             name="strong_reading",
             value="m_Z",
             meaning="The package's alpha_s = strong_per_day/day is the coupling at the Z mass, where alpha_reading reads the "
-                    "hinge's 1/128 (runs 2570, 2579); where the package reads alpha_s is open (CRY-NEW-180)",
+                    "hinge's 1/128 (runs 2570, 2579); where the package reads alpha_s is open (ONE-180)",
             kind="interpretation",
             used_by=("observer.particles.quark_colour.strong_anchor",),
             alternatives=("m_W", "2 m_t"),
@@ -641,7 +641,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The proton's lifetime from one X exchange (dimension six), order of magnitude",
             kind="borrowed",
             used_by=("modem.translation.unification.proton_lifetime_years",),
-            to_find="the quark-lepton vertex on the roots and its rate (CRY-460, CRY-NEW-216)",
+            to_find="the quark-lepton vertex on the roots and its rate (CRY-460, ONE-216)",
         ),
         Setting(
             name="textbook_law_groups",
@@ -656,7 +656,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="events",
             meaning="The families' sqrt-mass table is the sum of the three events of two round the family cycle (the event "
                     "of two, an involution, at each pair of the cycle; CRY-664), equal to the triangle's centre-and-arm table "
-                    "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609, CRY-NEW-427). Of the triangle's tables only this one has Q = 2/3; "
+                    "|x| 1 + |lambda| (u P + conj(u) P^-1) (run 2609, ONE-412). Of the triangle's tables only this one has Q = 2/3; "
                     "its Gram tables give 1/2 and 5/9. 'centre_and_arm' builds the same table from the lengths",
             kind="interpretation",
             used_by=("observer.particles.koide_table.table",),
@@ -693,7 +693,7 @@ def _make_defaults() -> dict[str, Setting]:
             value="radian",
             meaning="The families' phase sigma_e sigma_o (the side product, hand_pairing) is read as an angle in "
                     "radians, not as a part of the turn: with it the leptons' table gives m_mu/m_e and m_tau/m_mu within "
-                    "1e-4 (run 2609, CRY-NEW-427). 'turn' reads the same sigma_e sigma_o as sigma_e sigma_o turns",
+                    "1e-4 (run 2609, ONE-412). 'turn' reads the same sigma_e sigma_o as sigma_e sigma_o turns",
             kind="interpretation",
             used_by=("observer.particles.koide_table.table",),
             alternatives=("turn",),
@@ -1159,7 +1159,7 @@ def _make_defaults() -> dict[str, Setting]:
                 "observer.light.fock.residual",
             ),
             to_find="The walk on the four links summed over steps (extending run 2262's day sum; atom.kernel_table was already this Green's function; strength alpha remains put in)",
-            found_by="observer.atoms.test_feynman_kac.test_CRY_NEW_26_walk_green_function_matches_kernel",
+            found_by="observer.atoms.test_feynman_kac.test_ONE_026_walk_green_function_matches_kernel",
         ),
         Setting(
             name="law_electric_charges",
@@ -1621,7 +1621,7 @@ def _make_defaults() -> dict[str, Setting]:
             to_find="alpha_W from the structure the way the reading point's 3/8 comes from E8's roots (a share of the "
                     "structure set equal to an angle of E8); 1/alpha_2(M_Z) = 29.585 asks for more than one per tick "
                     "(test_alpha_w_at_mz_is_the_pdgs, an expected failure). One constraint with gravity_halvings "
-                    "(run 2796, CRY-NEW-579, found by a scan, in code as tick_laws.weak_count_halved): "
+                    "(run 2796, ONE-511, found by a scan, in code as tick_laws.weak_count_halved): "
                     "weak_per_day 2^-gravity_halvings = 2^-120; to find: why gravity reads the weak count halved "
                     "once per tick of the year, so that the relation is derived and one of the two settings goes",
             alternatives=(0, 2, 3),
@@ -1629,7 +1629,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="strong_per_day",
             value=3,
-            meaning="alpha_s = strong_per_day/day = 3/30 = 1/10, a third of a day, the hour (CRY-NEW-182, a working assumption)",
+            meaning="alpha_s = strong_per_day/day = 3/30 = 1/10, a third of a day, the hour (ONE-182, a working assumption)",
             kind="put in",
             used_by=("modem.modulation.tick_laws.strong_coupling", "modem.projection.strong_coupling"),
             alternatives=(1, 2, 4, 5),
@@ -1637,7 +1637,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="gravity_halvings",
             value=120,
-            meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, CRY-NEW-346; a count match on CODATA's alpha_G, no mechanism yet; an ansatz since 16 Dec, the other half of gravity with gravity_full_turn)",
+            meaning="alpha_G = alpha(u) 2^-gravity_halvings: the charge's coupling halved once per tick of the body (120); 2^-127 at the hinge (run 2530, ONE-331; a count match on CODATA's alpha_G, no mechanism yet; an ansatz since 16 Dec, the other half of gravity with gravity_full_turn)",
             kind="ansatz",
             used_by=("modem.modulation.tick_laws.gravitational_coupling", "modem.projection.gravitational_coupling",
                      "modem.modulation.mass_scale.halvings_exponent",
@@ -1652,7 +1652,7 @@ def _make_defaults() -> dict[str, Setting]:
                      "test_the_proton_mass_is_the_planck_mass_times_the_root_of_the_coupling_the_proton_reads"),
             to_find="why the charge's coupling is halved once per tick of the body, 120 times, to give gravity's: a "
                     "mechanism from the stack (one halving a tick of the year), not the count match on CODATA's alpha_G. "
-                    "One constraint with weak_per_day (run 2796, CRY-NEW-579, found by a scan, in code as "
+                    "One constraint with weak_per_day (run 2796, ONE-511, found by a scan, in code as "
                     "tick_laws.weak_count_halved): weak_per_day 2^-gravity_halvings = 2^-120, the bare alpha_G the "
                     "same on the line (120 + k, 2^k); to find: why the halvings are 120 = 4 x 30, the year's ticks "
                     "(four frames of a day of thirty), and why they halve the weak count, which would turn the "
@@ -1662,7 +1662,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="reading_share",
             value="unified weak angle",
-            meaning="Ansatz (run 2753, CRY-NEW-549; a put-in until 16 Dec): the modem reads the couplings at the point of the projection where "
+            meaning="Ansatz (run 2753, ONE-482; a put-in until 16 Dec): the modem reads the couplings at the point of the projection where "
                     "the bit share omega equals sin^2 theta_W at full symmetry, 3/8 (computed on E8's roots, "
                     "modem.projection.reading_point.unified_weak_angle), so u = 2 omega - 1 = -1/4: alpha_em = 1/128, sin^2 = 15/64, "
                     "alpha_G = 2^-127. The angle is derived; that a share of the projection equals it is not. A Fraction "
@@ -1682,7 +1682,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "is |W(E5)| = 16 x beth = 1920, built from E8 (math.e8.weyl_order(5): the W(E5)-orbit of omega_5, "
                     "the units hypercube's 16 corners, times |W(E4)| = 5! = beth, a year). The same D5 reflection group "
                     "as the tick's mixed clocks <w^15, H^6> (run 2762), so one fact, not two. The count was chosen "
-                    "because Planck's H0 gives N alpha_G^2 = 1919.8 +- 11.9 (run 2532, CRY-NEW-352): H0 is reached "
+                    "because Planck's H0 gives N alpha_G^2 = 1919.8 +- 11.9 (run 2532, ONE-337): H0 is reached "
                     "with it, not independently predicted. Other readings of 1920: 4^3 daleth (E8's Coxeter element "
                     "cuts E12's light roots into 64 free days), and E12's light roots 2 (n - 8) 240; none forced "
                     "(tests/math/test_universe_count.py, tests/machine/test_universe_count_machine.py, "
@@ -1711,7 +1711,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="bit_reading",
             value="whole",
-            meaning="How the bit g_t = <w^t alpha, theta> is read as a step on the links (run 2768, CRY-NEW-556; a setting since "
+            meaning="How the bit g_t = <w^t alpha, theta> is read as a step on the links (run 2768, ONE-489; a setting since "
                     "run 2770): 'whole', v = g (tau^2 = 1 - g^2 = -3 on the 60's size-two tick; one link a step red on the 60, "
                     "run 2767); 'cosine', the cosine of the angle between the chronon and the reader theta, h = <w^t alpha, "
                     "theta>/<theta, theta> = g/2 in {0, +-1/2, +-1} (every root has norm 2), so 1 = <alpha, alpha>/2 = h^2 + "
@@ -1925,9 +1925,9 @@ def _prices() -> dict[str, NumberClass]:
         "a_B": NumberClass("whole", 4, "4"),
         "g": NumberClass("modem", math.pi / 4, "pi/4 = turn/8"),
         "alpha_em": NumberClass("measured", machine=Fr(1, 128), form="the fine-structure constant (CODATA 2022)",
-                                record="CRY-NEW-158, CRY-NEW-159 (1/128 = alpha*omega/30 at the hinge; the modem's 9.036)"),
-        "helium4_binding": NumberClass("measured", form="the He-4 binding energy (IAEA)", record="CRY-NEW-176 (the light nuclei: He-4 28.38 at kappa = m c^2/ℸ)"),
-        "deuteron_binding": NumberClass("measured", form="the deuteron binding energy (IAEA)", record="CRY-NEW-175 (sets x_d at kappa = m c^2/ℸ)"),
+                                record="ONE-158, ONE-159 (1/128 = alpha*omega/30 at the hinge; the modem's 9.036)"),
+        "helium4_binding": NumberClass("measured", form="the He-4 binding energy (IAEA)", record="ONE-176 (the light nuclei: He-4 28.38 at kappa = m c^2/ℸ)"),
+        "deuteron_binding": NumberClass("measured", form="the deuteron binding energy (IAEA)", record="ONE-175 (sets x_d at kappa = m c^2/ℸ)"),
         "chart_pair": NumberClass("measured", form="5.2800 MeV, fitted", record="observer.nuclei.chart (cluster chart, 2457 nuclides)"),
         "chart_count": NumberClass("measured", form="1.0309 MeV, fitted", record="observer.nuclei.chart (cluster chart, 2457 nuclides)"),
         "chart_push": NumberClass("whole", 1, "1"),
@@ -1940,7 +1940,7 @@ def _prices() -> dict[str, NumberClass]:
                                       "2 (T_(k-1) + k) and the tetrahedra 8, 20"),
         "chart_bit_positions": NumberClass("whole", 20, "20 = two rings of ten"),
         "mass_ratio_mp_me": NumberClass("measured", machine=1, form="1836.152673426 (CODATA 2022); machine: mirror roots of equal weight",
-                                        record="CRY-NEW-178"),
+                                        record="ONE-178"),
         "electric_coupling": NumberClass("modem", math.pi / 4, "pi/4 = turn/8"),
         "shell_drop": NumberClass("rational", Fr(1, 2), "1/2"),
         "reflection_order": NumberClass("whole", (4, 2, 3, 5, 1, 6, 7, 8, 0), "the nine reflections' order"),

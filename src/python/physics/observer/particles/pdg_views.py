@@ -176,7 +176,7 @@ def _z_mass_from_fermi() -> float:
 
 def _neutron_step() -> float:
     """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u) in MeV (observer.particles.neutron_proton_step; one quark
-    changes, CRY-NEW-171): the down-up step at ring mode 0 in electron masses, the light from the quark roots"""
+    changes, ONE-171): the down-up step at ring mode 0 in electron masses, the light from the quark roots"""
     return neutron_proton_step.step()
 
 
@@ -285,17 +285,17 @@ COMPARISONS: tuple[Comparison, ...] = (
     Comparison("up_electron_bare", "u-quark to electron mass ratio, bare holon seesaw",
                r"\frac{m_u}{m_e}=2\ \ \text{(bare seesaw)}", lambda: kinematics.pdg_matter_ratio_gaps()["u/e"][0],
                ("Q002M", "S003M"), _ratio, target("bare seesaw masses are of order one; the modem's spread is owed"),
-               ("observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios",), ("Q002M",)),
+               ("observer/particles/test_kinematics.py::test_ONE_283_bare_seesaw_mass_ratios",), ("Q002M",)),
     Comparison("down_electron_bare", "d-quark to electron mass ratio, bare holon seesaw",
                r"\frac{m_d}{m_e}=\tfrac73\ \ \text{(bare seesaw)}",
                lambda: kinematics.pdg_matter_ratio_gaps()["d/e"][0],
                ("Q001M", "S003M"), _ratio, target("bare seesaw masses are of order one; the modem's spread is owed"),
-               ("observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios",), ("Q001M",)),
+               ("observer/particles/test_kinematics.py::test_ONE_283_bare_seesaw_mass_ratios",), ("Q001M",)),
     Comparison("top_electron_bare", "t-quark to electron mass ratio, bare holon seesaw",
                r"\frac{m_t}{m_e}=\sqrt{10}\ \ \text{(bare seesaw)}",
                lambda: kinematics.pdg_matter_ratio_gaps()["Q/e"][0],
                ("Q007TP", "S003M"), _ratio, target("bare seesaw masses are of order one; the modem's spread is owed"),
-               ("observer/particles/test_kinematics.py::test_CRY_NEW_287_bare_seesaw_mass_ratios",), ("Q007TP",)),
+               ("observer/particles/test_kinematics.py::test_ONE_283_bare_seesaw_mass_ratios",), ("Q007TP",)),
     Comparison("neutron_proton_bare", "neutron minus proton mass, bare holon",
                r"m_n-m_p=0\ \ \text{(both } m=6\sqrt6\text{)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mn_minus_mp"],
@@ -312,7 +312,7 @@ COMPARISONS: tuple[Comparison, ...] = (
                r"\frac{m_p}{m_e}=\frac{E_p}{E_e}=1\ \ \text{(bare holon)}",
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mp_over_meL"],
                ("S016M", "S003M"), _ratio, target("in the bare holon every root weighs alike (6 pi^5 is a count "
-                                                  "match, kept off the list: CRY-NEW-164, CRY-NEW-165)"),
+                                                  "match, kept off the list: ONE-164, ONE-165)"),
                (_SELF,), ("S016M",)),
     Comparison("proton_lifetime_x12", "proton lifetime with the X roots where alpha_1 = alpha_2 meet",
                r"\tau_p\sim\frac{M_X^4}{\alpha_X^2\,m_p^5},\quad M_X:\ \alpha_1=\alpha_2",

@@ -16,7 +16,7 @@ Physics in `physics/nuclei/chart_shake.py`; tests `physics/tests/nuclei/test_cha
   LAYER 0.257, inner 0.23 to 0.24 and its end 28, odd 0.86; its open item: "what the formula scores with everything
   set in view of the table taken out"); CRY-1870 (10 B(d) (N - Z)^2/A against the fitted asymmetry 22.2; the top of
   B/A at Z = 28, N = 34); CRY-1892 (2.80 MeV a link, B(t)/3); CRY-2024 (run 2211: the closest pile of 10 units has 25
-  pairs, the chart's table says 24); CRY-NEW-185 (two closed helium-4 units barely pull on each other).
+  pairs, the chart's table says 24); ONE-185 (two closed helium-4 units barely pull on each other).
 - `seen.py`: "cluster chart" and "chart_pair" in `notes/inputs-2026-12-13.md` (the inputs ledger: B(He-4) measured,
   PAIR fitted, the formula borrowed) and run 2397's notes; "PAIR UNIT" nothing; "helium-4 units" the map's HL-75,
   HL-96, HL-102 lines.

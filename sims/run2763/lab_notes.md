@@ -7,7 +7,7 @@ new choice, put the electron's anomaly on CODATA's a_e? A hit would be the full 
 ## Searched first
 - Module physics.observer.particles.anomalous_moment (runs 2591, 2592); tests tests/observer/particles/test_anomalous_moment.py.
 - Run 2760 (sims/run2760/lab_notes.md), modem.translation.screening.gravitational_coupling_read_by_the_proton.
-- Records CRY-NEW-291, 341, 411, 412, 540, 550, 552; older CRY-081/082/296/302/448/587/647/666 (as listed in the brief).
+- Records ONE-287, 341, 411, 412, 540, 550, 552; older CRY-081/082/296/302/448/587/647/666 (as listed in the brief).
 - The data module's a_e: physics.data.codata "electron mag. mom. anomaly" = 0.00115965218046(18) (the 2018 adjustment's
   value; the brief quotes 2022's 0.00115965218059(13): the two differ by 0.7 of the older sigma; measured values come
   only from the data module, so its value is used).
@@ -83,7 +83,7 @@ Tests: observer.particles.test_anomalous_moment 21 ok, 4 xfail -> 22 ok, 5 xfail
 test_gravitys_full_turn_on_the_electrons_line_moves_only_the_coupling green; the new target xfail); test_ansatze ok
 (after the 'ansatz: gravity_full_turn' mark in full_turn_shift's docstring); test_config ok; test_targets ok;
 test_paper 48 ok; tools/paper_counts.py: 393 targets (387 single), magnetic anomalies 5; appendix B row added.
-Record CRY-NEW-554 (section tests-of-gravity, as CRY-NEW-550); registry.py check --branch: 0 problems.
+Record ONE-487 (section tests-of-gravity, as ONE-483); registry.py check --branch: 0 problems.
 
 ## Slips, limits
 - Slip: the numbers were computed by a scratch script before this file was written; the predictions above were formed

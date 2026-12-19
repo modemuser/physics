@@ -1,9 +1,9 @@
 # Run 2454: the atom, binding is emission (cell: atom x projection)
 
 Cells: things sheet, atom x projection (grey) and atom x one holon (open); concepts, energy x holons.
-Searched first: CRY-NEW-212 (hydrogen as its seesaw pair: p + e a ring root when the slots share one index),
-CRY-NEW-221 to 223 (places; "binding and emission are one rule, to be found"), CRY-NEW-247 (the four corners),
-CRY-NEW-248 (energies per name; the ring root E = 12), tests/modem/test_places.py (fuse merges 12 of 60 pairs at tick 1).
+Searched first: ONE-212 (hydrogen as its seesaw pair: p + e a ring root when the slots share one index),
+ONE-221 to 223 (places; "binding and emission are one rule, to be found"), ONE-247 (the four corners),
+ONE-248 (energies per name; the ring root E = 12), tests/modem/test_places.py (fuse merges 12 of 60 pairs at tick 1).
 
 The law, as tests written before any run (tests/atoms/test_binding.py):
 1. Hydrogen weighs less than its parts: for every proton and electron whose slots share one index,
@@ -23,7 +23,7 @@ Results (tests/atoms/test_binding.py, five tests, all pass; the second asserts i
   never a capture; two lights with H a ring root: none in any pair.
 - So the atom is not one root: summing p and e loses 60 per cent of the energy, where hydrogen's binding is
   alpha^2 m_e / 2. The atom is two holons held together (atom x holons): the next law is the exchange between two
-  places whose energy falls as -1/r (the carrier in flight of CRY-NEW-231, with range and sign open).
+  places whose energy falls as -1/r (the carrier in flight of ONE-231, with range and sign open).
 Sheet: atom x one holon filled with this; the things sheet now reads from the chronon up to water.
 
 Correction, the same day. The first framing ("summed into one root, hydrogen weighs less than its parts") was wrong

@@ -1,6 +1,6 @@
-"""The tick's own screen: E8 projected on the plane where the day turns, a 30-fold screen (run 2737, CRY-NEW-533).
+"""The tick's own screen: E8 projected on the plane where the day turns, a 30-fold screen (run 2737, ONE-466).
 
-Run 2734 (CRY-NEW-530) found that the {3,5,3} honeycomb's boundary has twenty three-fold centres, which run 2729's
+Run 2734 (ONE-463) found that the {3,5,3} honeycomb's boundary has twenty three-fold centres, which run 2729's
 layered screen (the tick's five-fold plane, Penrose) cannot have (zeta_3 is not in Q(zeta_5)); its lead: a flat
 pattern with five- and three-fold centres needs a Z[zeta_15]-module of rank 8, E8 projected on a plane where an element
 of order 15 or 30 turns. The day is such an order. Which element turns E8 that way is the first target: the package's
@@ -23,10 +23,10 @@ The targets, each with its source (checked at Crossref):
        sets): Lambda = {x in Z[zeta_n] : x* in W}, * the Minkowski embedding into the other conjugate planes, W a
        window; n-fold symmetric for an n-fold symmetric window; inflated by a Pisot-Vijayaraghavan (PV) unit lambda of
        the real subfield (here Q(cos(pi/15)), degree 4) when lambda* W is inside W.
-    4. Run 2734 (CRY-NEW-530, math.e8.honeycomb.icosahedral_axes): the {3,5,3} boundary's seed has 12 five-fold, 20
+    4. Run 2734 (ONE-463, math.e8.honeycomb.icosahedral_axes): the {3,5,3} boundary's seed has 12 five-fold, 20
        three-fold, 30 two-fold centres; target: the tick screen has centres of each order, and the seed's local
        group is the screen's.
-    5. Run 2729 (CRY-NEW-525, modem.screen.layers): the layered screen; how the two screens are related: the same plane, a
+    5. Run 2729 (ONE-458, modem.screen.layers): the layered screen; how the two screens are related: the same plane, a
        sub-pattern, a projection.
     6. Washington, Introduction to Cyclotomic Fields (GTM 83, 2nd ed. 1997), doi 10.1007/978-1-4612-1934-7, Thm 2.13:
        in Q(zeta_30) the primes above 5, 3, 2 have (e, f, g) = (4, 2, 1), (2, 4, 1), (1, 4, 2); 1 - zeta_30 is a unit.

@@ -3,10 +3,10 @@ if that screen somehow lives in E8 in the algebra, because then it would be lite
 E8, like the part is the whole and the whole is the part").
 
 What stands (records): the layered screen is E8's lattice cut and projected onto the tick's five-fold plane, point for
-point the vertex set of a Penrose rhombus tiling, a holon's depth its class in A4*/A4 = Z/5 (CRY-NEW-525); screen and
+point the vertex set of a Penrose rhombus tiling, a holon's depth its class in A4*/A4 = Z/5 (ONE-458); screen and
 window are Galois conjugates swapped by a Weyl element, and the depths carry 40 roots at depth 0 and 50 at each of
-depths 1 to 4, as Georgi and Glashow's 10, 5bar, 5, 10bar (CRY-NEW-542); E8's algebra is built in the package, with E9's
-level-one module (math.e8.bracket, CRY-NEW-524). The targets below state the screen as the algebra's own objects: the depth as
+depths 1 to 4, as Georgi and Glashow's 10, 5bar, 5, 10bar (ONE-475); E8's algebra is built in the package, with E9's
+level-one module (math.e8.bracket, ONE-457). The targets below state the screen as the algebra's own objects: the depth as
 a grading of the 248, the screen's points as the weights of E9's basic module, each with its multiplicity. Awaited
 module: physics.modem.screen.screen_algebra.
 """
@@ -49,13 +49,13 @@ def test_the_screen_points_are_the_basic_modules_weights() -> None:
 
 
 def test_the_layered_screen_is_the_modules_shadow() -> None:
-    """The layered Penrose screen of CRY-NEW-525 (de Bruijn's pentagrid set, point for point) equals the cut-and-project
+    """The layered Penrose screen of ONE-458 (de Bruijn's pentagrid set, point for point) equals the cut-and-project
     shadow of the basic module's weights at one grade, each point's depth its weight's class in A4*/A4, inside a disc of
     radius 6 on the screen."""
     assert _sa().screen_from_module_equals_layered_screen(radius=6)
 
 
-# ------------------------------------------------------------------------------------- added by run 2756 (CRY-NEW-551)
+# ------------------------------------------------------------------------------------- added by run 2756 (ONE-484)
 def test_the_grading_is_an_automorphism_of_order_five() -> None:
     """Kac ch. 8: theta = exp(2 pi i ad h) keeps the bracket: on every nonzero structure constant [b_i, b_j] -> b_k the
     grades add mod 5; its fixed roots are two orthogonal A4 of 20 roots each, E8's roots in V_5 and in V_4."""

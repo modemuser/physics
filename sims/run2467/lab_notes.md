@@ -1,7 +1,7 @@
 # Run 2467: the lens's missing piece, hydrogen's 1s Lamb shift (cell: atom x lens)
 
 Searched first: registry find "lamb shift self energy", seen.py "lamb bethe", grep bethe/lamb/uehling/self-energy
-in src: nothing but run 2458's residual (CRY-NEW-258/259: NIST's 1s lies 3.37e-5 eV = 8.15 GHz above the lens).
+in src: nothing but run 2458's residual (ONE-258/259: NIST's 1s lies 3.37e-5 eV = 8.15 GHz above the lens).
 What is new: the residual as the electron's two meetings the lens leaves out.
 
 The lens (Dirac's levels, mu sech y) is whole for one electron and a point charge: a series in alpha^2. The Lamb

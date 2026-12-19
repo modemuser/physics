@@ -8,16 +8,16 @@ Exploring (a guess is a guide and is said to be one). Code: `physics.modem.x_spi
 `registry.py find leptoquark spin` (CRY-460 only: the (B, L) vertex census, 144 leptoquark transitions violate B;
 no record of the X's spin), `find X boson` and `find X boson spin` (nothing on spin), `find both hands spin vector`
 (0), `find year amplitude chronon` (0 beyond run 2573), `find hypercharge amplitude` (old BOT records only),
-`find Z5 grading` (CRY-NEW-45: the hand from E8's Z5 grading by SU(5) x SU(5), left on Q, u^c, e^c, d^c, L, right on
+`find Z5 grading` (ONE-045: the hand from E8's Z5 grading by SU(5) x SU(5), left on Q, u^c, e^c, d^c, L, right on
 their conjugates, none on gluon, W, X, ring; package `Particle.grade`, `Particle.hand`), `find chirality families`
-(CRY-NEW-105: no Z2 grading makes the fermions odd), `seen.py leptoquark spin` (CRY-460 again).
+(ONE-105: no Z2 grading makes the fermions odd), `seen.py leptoquark spin` (CRY-460 again).
 
 What stands and is not repeated:
-- CRY-NEW-388 (run 2573): the year's link amplitude u(a) = sum_t g_t e_l(t) = f(a)(1, 1, 1, 1) = 2 f w,
+- ONE-373 (run 2573): the year's link amplitude u(a) = sum_t g_t e_l(t) = f(a)(1, 1, 1, 1) = 2 f w,
   f = -6 Y, non-zero on the 200 family roots and the 12 X; under the LEFT turn alone it spans spin 1/2. The X is the
   miss. The two hands' walk spins S^L, S^R (bilinear in the root) and sigma = (S~L + S~R)/2.
-- CRY-NEW-387 (run 2575): X = Q + e | L + d | Q + u (and conjugates, and W + X, gluon + X); E(X) = E(L) = 15.
-- CRY-NEW-45: the hand from the Z5 grade.
+- ONE-372 (run 2575): X = Q + e | L + d | Q + u (and conjugates, and W + X, gluon + X); E(X) = E(L) = 15.
+- ONE-045: the hand from the Z5 grade.
 
 New here: (1) the so(4) = su(2)_L + su(2)_R content, both turns, of the year amplitude u (linear) and of the
 year's density rho = sum_t psi_t psi_t^dag, psi_t = x_t + i p_t (quadratic), by kind; (2) the hands of the parts in
@@ -151,7 +151,7 @@ The family pairs with a + b an X are (left part first)
 
     Q + e,  L + d,  Q + u,  e^c + Qbar,  d^c + Lbar,  u^c + Qbar,
 
-and in every one the hands (Particle.hand, the Z5 grade, CRY-NEW-45) are +1 and -1. The same holds for every pair
+and in every one the hands (Particle.hand, the Z5 grade, ONE-045) are +1 and -1. The same holds for every pair
 making a W or a gluon. Two family roots of one hand never sum to a gauge or ring root: their grades add to +-2 or
 +-4 mod 5, so the sum, when a root, is a family root. The reason is structural: X, W and the gluons have grade 0, the
 families have grades +-1, +-2, and 5 is prime, so a + b of grade 0 has grades k and -k. So the X joins
@@ -199,5 +199,5 @@ large ratio. The spin does not bear on the suppression.
   one: it is the only one in which the loop closes.
 - The (j_L, j_R) rule on the density reads every root (1/2, 1/2) (P2). It is the parts' hands (P5) that separate a
   vector from a scalar, and the rest loop's size (P7) that separates the gauge bosons' unit.
-- Hands come from the Z5 grade (CRY-NEW-45). That the grade's sign is the walk's hand is the package's labelling,
+- Hands come from the Z5 grade (ONE-045). That the grade's sign is the walk's hand is the package's labelling,
   adopted there.

@@ -151,7 +151,7 @@ def check(allow_branch_placeholders=False):
         if i in seen: err(r, f'id also at {seen[i]}')
         seen[i] = r['_where']
         code = dict((b, a) for a, b, _ in ALL_ROPES).get(r.get('rope'))
-        id_ok = bool(re.fullmatch('(' + '|'.join(c for c, _, _ in ALL_ROPES) + r'|BOD)-\d{3,4}', i))
+        id_ok = bool(re.fullmatch('(' + '|'.join(c for c, _, _ in ALL_ROPES) + r'|BOD|ONE)-\d{3,4}', i))
         is_placeholder = bool(re.fullmatch(r'(?:[A-Z]+-NEW-\d+|DRAFT-[A-Za-z0-9_-]+|N\d+-\d+(?:-\d+)?)', i))
         if not code: err(r, 'unknown rope')
         elif not id_ok and not (allow_branch_placeholders and is_placeholder):
@@ -288,9 +288,9 @@ def find(words, limit=25):
         src = ' '.join(lean[:3] + [f'run {n}' for n in runs[:4]])
         print(f"  [{hit}/{len(ws)}] {r['id']} {MARK.get(r['status'], '?')} {r['status']}: {r['title']}. {r['statement']}" + (f"  ({src})" if src else '') + (f"  OPEN: {r['open']}" if r.get('open') else ''))
 def next_id(rope):
-    code = dict((b, a) for a, b, _ in ALL_ROPES).get(rope) or rope.upper()
-    nums = [int(r['id'][4:]) for r in load('all') if r['id'].startswith(code)]
-    print(f'{code}-{max(nums, default=0) + 1:03d}')
+    # since the ONE series (19 Dec) a new record of any rope takes the next ONE-nnn; earlier series keep their ids
+    nums = [int(r['id'][4:]) for r in load('all') if re.fullmatch(r'ONE-\d{3,4}', r['id'])]
+    print(f'ONE-{max(nums, default=0) + 1:03d}')
 def make_map():
     cols, recs, _ = placed(); by = collections.defaultdict(list)
     for r in recs: by[r['_col']].append(r)

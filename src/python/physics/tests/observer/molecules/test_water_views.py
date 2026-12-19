@@ -18,7 +18,7 @@ _EA0_DEBYE = (
 )
 
 
-def test_CRY_NEW_314_water_waves() -> None:
+def test_ONE_310_water_waves() -> None:
     """Holds: n water molecules (10p + 8n + 10e = 28n holons) have Q = 0, f = -24 n, s2 = -120 n."""
     for n in (1, 2):
         w = WV.water_waves_and_projection(n)
@@ -27,7 +27,7 @@ def test_CRY_NEW_314_water_waves() -> None:
         assert w["s2"] == -120 * n
 
 
-def test_CRY_NEW_315_water_projection() -> None:
+def test_ONE_311_water_projection() -> None:
     """Holds: n water molecules (10p + 8n + 10e) have E_e = 192 n, E_o = 228 n, B = 420 n, Bu = -36 n,
     u = -3/35, m^2 = 175104 n^2."""
     for n in (1, 2):
@@ -38,7 +38,7 @@ def test_CRY_NEW_315_water_projection() -> None:
 
 
 def test_water_single_root_lens_weight() -> None:
-    """Holds (CRY-NEW-317): single-root lens weight at y = artanh(-3/35) equals sech^2 y = 1216/1225."""
+    """Holds (ONE-313): single-root lens weight at y = artanh(-3/35) equals sech^2 y = 1216/1225."""
     w = WV.water_waves_and_projection(1)
     assert abs(w["lens_sech2"] - 1216.0 / 1225.0) < 1e-14
 
@@ -47,7 +47,7 @@ def _monomer_dipole_today() -> str:
     dip = WV.water_monomer_dipole()
     mu_debye = dip["dipole_over_a"] * _EA0_DEBYE
     return (
-        f"run 2477 (CRY-NEW-316): on the L = 64, a_B = 4 BCC net, oxygen 1s collapses onto the origin "
+        f"run 2477 (ONE-312): on the L = 64, a_B = 4 BCC net, oxygen 1s collapses onto the origin "
         f"(rho(0) = {dip['rho_origin']:.3f}) and over-screens 2p, collapsing the monomer dipole to "
         f"|d|/a = {dip['dipole_over_a']:.4f} ({mu_debye:.3f} D vs measured 1.8546 +- 0.0006 D)"
     )
@@ -62,7 +62,7 @@ def test_water_monomer_dipole_is_measured() -> None:
     assert abs(mu_debye - 1.8546) <= 0.0006, f"monomer dipole {mu_debye:.4f} D"
 
 
-def test_CRY_NEW_318_water_relativistic() -> None:
+def test_ONE_314_water_relativistic() -> None:
     """Holds: from PDG (data.pdg) and IAEA (data.iaea), O-16 nuclear mass defect
     B_IAEA(8,8)/M_H2O_bare is ~7.55e-3, and oxygen 1s Dirac shift from hartree_fock.one_electron_1s(8)
     matches (8 alpha)^2 / 4 to O((Z alpha)^2) and radial grid discretization."""

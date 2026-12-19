@@ -10,7 +10,7 @@ from physics.observer.particles import kinematics as PK
 from physics.observer.quantum import walk
 
 
-def test_CRY_NEW_285_quark_electron_relativistic() -> None:
+def test_ONE_281_quark_electron_relativistic() -> None:
     """Holds: over all 200 matter roots, E^2 - p^2 = m^2 = 4 E_e E_o exact (rest singlets e: 6, u: 12, d: 14;
     moving doublets L: 6 sqrt(6) at |u|=1/5, Q: 6 sqrt(10) at |u|=1/19; antiparticles equal mass, opposite u),
     and the walk dispersion cos(omega) = cos(m) cos(phi) satisfies the relativistic mass shell.
@@ -40,7 +40,7 @@ def test_CRY_NEW_285_quark_electron_relativistic() -> None:
     assert r2 < r1 / 12
 
 
-def test_CRY_NEW_286_quark_electron_newtonian() -> None:
+def test_ONE_282_quark_electron_newtonian() -> None:
     """Holds: SymPy slow limit of E = m cosh phi gives E = m + m v^2/2 + O(v^4), and the walk dispersion
     arccos(cos m cos(k/2)) - m = k^2/(8 tan m) + O(k^4) (inertia m_walk = tan m); on the screen, every electron root
     is colourless (b_3 = 0, passes check_confined) while every single quark root has b_3 = 2/3 and fails check_confined."""
@@ -60,7 +60,7 @@ def test_CRY_NEW_286_quark_electron_newtonian() -> None:
     assert {M.brightness(r)[3] for r in res["quark_roots"]} == {Fraction(2, 3)}
 
 
-def test_CRY_NEW_287_bare_seesaw_mass_ratios() -> None:
+def test_ONE_283_bare_seesaw_mass_ratios() -> None:
     """The bare holon seesaw's mass ratios are of order one: m_u/m_e = 2, m_d/m_e = 7/3, m_Q/m_e = sqrt(10), from the
     rest masses m^2 = 4 E_e E_o of the matter roots (facts of the package). That they are the PDG's ratios is the target
     row up_electron_bare, down_electron_bare, top_electron_bare of observer.particles.pdg_views, stated by

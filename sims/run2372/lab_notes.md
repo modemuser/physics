@@ -1,8 +1,8 @@
 # run2372: read the fine-structure constant off the light nuclei
 
 ## Searched first
-CRY-152 (open), CRY-1882, CRY-NEW-23, CRY-NEW-35 (failed: 1/137 not found in the structure), CRY-1554 (the hinge
-(alpha, omega) = (5/8, 3/8): alpha omega = 15/64 against sin^2 theta_W 0.23122), CRY-NEW-156 (no pin: x_d = 7/8).
+CRY-152 (open), CRY-1882, ONE-023, ONE-035 (failed: 1/137 not found in the structure), CRY-1554 (the hinge
+(alpha, omega) = (5/8, 3/8): alpha omega = 15/64 against sin^2 theta_W 0.23122), ONE-156 (no pin: x_d = 7/8).
 
 ## What is tested
 Name: alpha_em for the fine-structure constant (our alpha is the share of empty ticks). With kappa = m c^2/24 the light

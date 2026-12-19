@@ -230,14 +230,14 @@ def _baryon_excess_miss() -> str:
     v, _, _ = F.bbn("eta_10")
     return (f"no eta (baryons_per_photon = {eta_pkg:.1f}): nearly every pair annihilated to light leaves "
             f"{v * 1e-10:.2e} baryons per photon; the remainder needs CP violation: CP is exact for every meeting "
-            "built from E8's reflections (CRY-NEW-513) and breaks only where a pair radiates on E12's chronons "
-            "(CRY-NEW-545), which no test yet ties to baryon number (the thirds' hand is parity, not CP)")
+            "built from E8's reflections (ONE-447) and breaks only where a pair radiates on E12's chronons "
+            "(ONE-478), which no test yet ties to baryon number (the thirds' hand is parity, not CP)")
 
 
 @expected_failure(_baryon_excess_miss)
 def test_the_baryons_per_photon() -> None:
     """eta = n_b/n_gamma = 6.1e-10 (Fields et al. 2020, Table IV, eta_10 = 6.104 +- 0.058, from Planck's omega_b); the package's eta
-    from meetings that freeze on E12's chronons, where radiation breaks CP (CRY-NEW-545), within two sigma."""
+    from meetings that freeze on E12's chronons, where radiation breaks CP (ONE-478), within two sigma."""
     eta = _fo().baryons_per_photon()
     v, sp, sm = F.bbn("eta_10")
     assert abs(eta * 1e10 - v) <= 2 * max(sp, sm)

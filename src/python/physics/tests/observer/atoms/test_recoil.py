@@ -26,7 +26,7 @@ def test_the_recoil_factor_comes_from_the_rates() -> None:
     mu = mp * 1.0 / (mp + 1.0)  # the reduced mass in units of m_e, from the textbook definition, not from the rates
     assert abs(T.recoil_factor(mp) - 1.0 / mu) < 1e-14
     assert T.recoil_factor(1.0) == 2.0
-    # Pinned to CODATA 2022 proton-electron mass ratio (back in the ledger since 13 Dec, CRY-NEW-178).
+    # Pinned to CODATA 2022 proton-electron mass ratio (back in the ledger since 13 Dec, ONE-178).
     # tolerance: 1e-14 covers IEEE-754 rounding against CODATA 2022 proton-electron mass ratio.
     mp_codata = codata.value("proton-electron mass ratio")[0]
     assert abs(T.recoil_factor(mp) - (1.0 + 1.0 / mp_codata)) < 1e-14

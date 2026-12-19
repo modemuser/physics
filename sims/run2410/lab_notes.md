@@ -1,6 +1,6 @@
 # Run 2410: meetings on the holon net: do the mixed-hand proton triples hold? (13 Dec 2026)
 
-**Searched first.** Run 2409 (CRY-NEW-198: meetings on one plate pixel bind nothing; CRY-NEW-199: on the holon net the
+**Searched first.** Run 2409 (ONE-198: meetings on one plate pixel bind nothing; ONE-199: on the holon net the
 18 Q Q Q triples move as one, the 72 with right-handed quarks part). The plate's meeting rules (machine.plate, put-ins):
 reflect (<a,b> = -1: (a, b) -> (-b, -a); +1: (a, b) -> (b, a); CRY-1579) and pass (opposite bits, <a,theta> = -<b,theta>
 = +-1: both reflected in theta, a + b kept).
@@ -29,7 +29,7 @@ Meetings summed over the 72 triples and four years: holon reflect 60, 62, 0; hol
 - N3: true by construction (pass removes g theta from one and adds it to the other; reflect at +1 swaps, at -1 negates
   the sum); not a finding. The run script's own check of it was a placeholder (`or True`): a slip, nothing rests on it.
 
-**Reading.** The triples part within the first day (different hypercharge, different steady drift, CRY-NEW-199), and
+**Reading.** The triples part within the first day (different hypercharge, different steady drift, ONE-199), and
 a meeting needs two chronons on one holon or one edge apart: after the first day they are too far apart to meet. A rule
 that holds a mixed-hand proton has to act before they part, or between holons more than one edge apart.
 **Limits.** Meetings only between pairs with exactly one partner; the plate's two rules only; started on one holon.

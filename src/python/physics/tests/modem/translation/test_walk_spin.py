@@ -130,7 +130,7 @@ def test_the_two_halves_are_equal_only_on_the_clocks_roots_and_four_up_quarks() 
 # ---- 4. E9's theta and the families --------------------------------------------------------------------------------
 
 def test_the_theta_doublets_are_not_the_families() -> None:
-    """Result (CRY-NEW-388, run 2573): enumerated over all 240 roots of E8 with <b, theta> odd (WS.theta_doublets) and
+    """Result (ONE-373, run 2573): enumerated over all 240 roots of E8 with <b, theta> odd (WS.theta_doublets) and
     all 56 doublets {b, b - theta} (WS.theta_partner_names). theta is itself a family root (Qbar); the 112 roots with
     <b, theta> = +-1 (j = 1/2 under E9's node) hold 92 family roots and 20 force and ring roots (ring 8, X 6, gluon 4,
     W 2), differing from the families' 200 in 128 roots (best class mismatch 88). The 56 doublets pair two family
@@ -160,7 +160,7 @@ def test_no_involution_of_e8_has_the_families_as_its_minus_space() -> None:
 # ---- 5. E12's so(3) on the screen, and the chronon's half -------------------------------------------------------------
 
 def test_e12s_rotations_give_a_roots_loop_spin_one_or_zero_only() -> None:
-    """Result (CRY-NEW-388, run 2573): enumerated over the 4D link representation of E12's spatial so(3) and all 240
+    """Result (ONE-373, run 2573): enumerated over the 4D link representation of E12's spatial so(3) and all 240
     roots of E8 (WS.loop_spins). The rotations of E12's three space axes keep E12's link Gram and the observer's time
     w = sum n_i, and have Casimir {0, 2, 2, 2} on the link space: j = 0 (time) + 1 (space). Every root's year loop in
     that space carries j = 0 and j = 1 only, family or force; no root carries j = 1/2."""

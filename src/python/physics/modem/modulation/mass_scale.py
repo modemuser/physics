@@ -18,8 +18,8 @@ the same q^2, the same sides (E_e, E_o) and so the same m^2 = 4 E_e E_o and the 
 even under r -> -r, so each gives the electron the proton's alpha_G:
 
     coupling_read_by(root, u, ...)   alpha_G read by a root (its q^2) at u
-    own_swing(root)                  u = (E_e - E_o)/(E_e + E_o), the root's own swing (CRY-NEW-285, CRY-NEW-342)
-    seesaw_mass_squared(root)        m^2 = 4 E_e E_o (CRY-NEW-285)
+    own_swing(root)                  u = (E_e - E_o)/(E_e + E_o), the root's own swing (ONE-281, ONE-327)
+    seesaw_mass_squared(root)        m^2 = 4 E_e E_o (ONE-281)
     pivot_exponent(a, b)             n with a b = 2^-n (masses in Planck masses): the pivot P^2 = m_a m_b
     reading_for_coupling(alpha_G)    the u >= 0 where the bare alpha_em(u) 2^-gravity_halvings equals alpha_G
 
@@ -80,14 +80,14 @@ def coupling_read_by(root, u, mu: float, pairs, w_mass: float) -> float:
 
 
 def own_swing(root) -> Fraction:
-    """u = (E_e - E_o)/(E_e + E_o): the root's own swing from its two sides (CRY-NEW-342; |u| = 1/5 on the doublets L)"""
+    """u = (E_e - E_o)/(E_e + E_o): the root's own swing from its two sides (ONE-327; |u| = 1/5 on the doublets L)"""
     from physics.modem.screen import reflect
     ev, od = reflect.sides(root)
     return Fraction(ev - od, ev + od)
 
 
 def seesaw_mass_squared(root) -> Fraction:
-    """m^2 = 4 E_e E_o = E^2 - p^2 with E = E_e + E_o, p = E_e - E_o (CRY-NEW-285): the root's seesaw mass squared"""
+    """m^2 = 4 E_e E_o = E^2 - p^2 with E = E_e + E_o, p = E_e - E_o (ONE-281): the root's seesaw mass squared"""
     from physics.modem.screen import reflect
     ev, od = reflect.sides(root)
     return Fraction(4 * ev * od)

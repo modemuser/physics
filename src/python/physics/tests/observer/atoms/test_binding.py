@@ -1,5 +1,5 @@
 """The atom is not one root (run 2454; one holon holds a nucleon or a deuteron, nothing larger). A proton and an electron are roots (observer.nuclei.seesaws); hydrogen is their
-sum when their slots share one index (CRY-NEW-212). Laws are tests."""
+sum when their slots share one index (ONE-212). Laws are tests."""
 from __future__ import annotations
 
 import sys
@@ -370,9 +370,9 @@ def test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift() -> None:
 
 
 def test_on_shell_screening_from_the_hinge_sets_185_gev_for_hydrogens_alpha() -> None:
-    """Run 2459 (CRY-NEW-340): the holon's coupling 1/128 (projection.fine_structure at the hinge u = -1/4), carried
+    """Run 2459 (ONE-325): the holon's coupling 1/128 (projection.fine_structure at the hinge u = -1/4), carried
     down to zero energy by one-loop on-shell screening (modem.translation.screening.alpha_at_zero) with the charged
-    pairs (e, mu, tau, top from PDG; five light quarks at m_N/3 with weight 11/3, CRY-NEW-162), gives
+    pairs (e, mu, tau, top from PDG; five light quarks at m_N/3 with weight 11/3, ONE-162), gives
     1/alpha(0) = 136.064 at M_Z, 136.943 at m_t, and reaches alpha_em (hydrogen's binding through the lens) at
     E_m = 185.0 GeV = 1.072 m_t = 2.029 M_Z. (The target 1/alpha(0) = 137.036 from the hinge without a fitted scale is
     covered by test_screening_targets and test_reading_point.)"""

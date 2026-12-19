@@ -1,8 +1,8 @@
 # run2353: does the bracket's swap give a nucleon less binding next to its would-be deuteron partner?
 
 ## Searched first
-CRY-NEW-136 (run 2352: the rule that gives all eight closures is 'a root sits one higher when it would close a
-deuteron on the new place with a root already filled'), CRY-NEW-134 (run 2347: the swap's gain depends only on the
+ONE-136 (run 2352: the rule that gives all eight closures is 'a root sits one higher when it would close a
+deuteron on the new place with a root already filled'), ONE-134 (run 2347: the swap's gain depends only on the
 number of holons; a deuteron holon acts as one nucleon), CRY-240 (pair cost 1 + pairing), CRY-1935 (along a tick
 orbit only the deuteron step binds). Nothing computes the swap gain of a new root against the filled shells.
 
@@ -43,7 +43,7 @@ H3 FAILED: closures, most bound first: 2, 6, 8, 20, 40, 50, 70, 82, 112, 126, 16
 ## Reading
 - Sentence (2) is not true in this operator: a deuteron partner is bound to a nucleon as strongly as any other
   neighbour it meets. So the swap between neighbouring holons cannot be why sentence (1) holds. Sentence (1) stays an
-  exact rule that gives all eight closures (CRY-NEW-135/136), not derived.
+  exact rule that gives all eight closures (ONE-135/136), not derived.
 - What the swap does give, with no sign put in: from five places on the new place with its movers is bound more than
   the fillers, so 50, 82, 126 come out by binding alone; at four places the shell ties (no 28), and at eight places the
   order reverses (no 184; at eight places filled carriers appear, run 2352).

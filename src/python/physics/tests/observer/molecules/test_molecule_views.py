@@ -10,7 +10,7 @@ from physics.observer.molecules import molecule_views as MV
 from physics.tests.targets import run_module
 
 
-def test_CRY_NEW_308_molecule_waves() -> None:
+def test_ONE_304_molecule_waves() -> None:
     """Holds: H2 (2p + 2e) has Q = 0, f = 0, s2 = 0; H2+ (2p + 1e) has Q = +1, f = -3, s2 = +15;
     two 4-holon H quartets cancel all waves Q = 0, f = 0, s2 = 0."""
     h2 = MV.molecule_waves_and_projection(2, 0, 2, four_holon_pairs=0)
@@ -21,7 +21,7 @@ def test_CRY_NEW_308_molecule_waves() -> None:
     assert (h2_4h["Q"], h2_4h["f"], h2_4h["s2"]) == (0, 0, 0)
 
 
-def test_CRY_NEW_309_molecule_projection() -> None:
+def test_ONE_305_molecule_projection() -> None:
     """Holds: H2 (2p + 2e) has (E_e, E_o) = (24, 36), B = 60, u = -1/5, m^2 = 3456; H2+ has (18, 27), B = 45,
     u = -1/5, m^2 = 1944; two 4-holon H quartets sit at rest B = 120, u = 0, m = 120."""
     h2 = MV.molecule_waves_and_projection(2, 0, 2, four_holon_pairs=0)
@@ -32,7 +32,7 @@ def test_CRY_NEW_309_molecule_projection() -> None:
     assert (h2_4h["B"], h2_4h["u"], h2_4h["m2"]) == (120, 0, 14400)
 
 
-def test_CRY_NEW_311_molecule_relativistic() -> None:
+def test_ONE_307_molecule_relativistic() -> None:
     """Package regression pin (run 2334 H2 singlet curve, D_0 = 2.39 eV; measured H2 D_0 ~ 4.48 eV gives ~2.4e-9,
     not yet in physics.data): with PDG m_p, m_e (data.pdg) and alpha_em, the package's fractional dissociation defect
     D_0 / (2 m_H) is ~1.27e-9, and the Dirac 1-electron shift from hartree_fock.one_electron_1s(1) is alpha^2 / 4 to
@@ -45,7 +45,7 @@ def test_CRY_NEW_311_molecule_relativistic() -> None:
     assert abs(rel["dirac_shift_over_alpha2_quarter"] - 1.0) < 1e-4  # tolerance: 1e-4 covers O(alpha^2) ~ 1.3e-5 Dirac series remainder and radial grid discretization in one_electron_1s(1)
 
 
-def test_CRY_NEW_312_molecule_statistical() -> None:
+def test_ONE_308_molecule_statistical() -> None:
     """Holds (with e^{-E/T} put in): Jaynes ensemble over the 9 bound vibrational levels of H2 from let_go
     gives ground occupation p_0 > 0.999 at T = 1e-4 Ha, thermal excitation with C_v > 0 and H > 1.5 bits
     at T = 0.02 Ha, and 3:1 ortho:para proton spin weights from fermions.space_sign."""

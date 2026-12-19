@@ -1,7 +1,7 @@
 # run2349: a deuteron core, and how the other nucleons fill the slots around it
 
 ## Searched first
-Run 2348 (CRY-NEW-131): the layers of disjointness 1, 3, 6 among the ten slots (2, 8, 20 with two a slot) are the
+Run 2348 (ONE-131): the layers of disjointness 1, 3, 6 among the ten slots (2, 8, 20 with two a slot) are the
 roots' own structure; the pair form fills every five, the bracket's hop closes at 2, 12, 20; a centre is missing.
 CRY-1898 (a linked deuteron p + n = a place: p and n on disjoint slots), CRY-1904 (a fifth nucleon at the place raises
 the lowest Casimir value), run 2347 (deuteron holons; still running). the picture of 13 Dec: a core of crystallised

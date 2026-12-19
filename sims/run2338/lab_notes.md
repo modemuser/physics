@@ -1,8 +1,8 @@
 # Run 2338: the outlier pattern as code, and the energy engine on hydrogen, helium and lithium
 ## Searched
 registry 'self-consistent field exchange', 'Hartree Fock', 'local density exchange', 'configuration energy', 'helium
-singlet triplet splitting': none. Before: CRY-2000 and CRY-NEW-119 (matter.screened: the Thomas-Fermi field, the
-thresholds Z_c), CRY-NEW-120 (the spin rule; misses Cr, Nb, Mo, Pd, Ce, Gd, Cm), CRY-NEW-30, 31 (the net's signed
+singlet triplet splitting': none. Before: CRY-2000 and ONE-119 (matter.screened: the Thomas-Fermi field, the
+thresholds Z_c), ONE-120 (the spin rule; misses Cr, Nb, Mo, Pd, Ce, Gd, Cm), ONE-030, 31 (the net's signed
 walkers: helium's singlet above its triplet, lithium's 2s). Local data: nist_levels_He_I.csv, nist_levels_Li_I.csv,
 nist_ionization_energies.csv (with each atom's measured ground configuration).
 ## Part A: the outlier pattern (a lead, seen before it was written: not a prediction)

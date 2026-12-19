@@ -1,4 +1,4 @@
-"""Tests for physics.observer.atoms.walkers.feynman_kac (Run 2263) [CRY-NEW-26, CRY-NEW-27, CRY-NEW-28].
+"""Tests for physics.observer.atoms.walkers.feynman_kac (Run 2263) [ONE-026, ONE-027, ONE-028].
 
 Run directly: .venv/bin/python -m physics.tests.observer.atoms.test_feynman_kac
 """
@@ -21,7 +21,7 @@ ALPHA = float(config.get("fk_alpha"))
 DTAU = float(config.get("fk_dtau"))
 
 
-def test_CRY_NEW_26_walk_green_function_matches_kernel() -> None:
+def test_ONE_026_walk_green_function_matches_kernel() -> None:
     """Four-link walk summed over steps converges to G(x) = pi K(r) ~ 1/r with q_e * q_p = -1."""
     res: dict[str, Any] = feynman_kac.analyze_potential_from_structure(L=32, alpha=ALPHA)
     charges: dict[str, Any] = res["charges"]
@@ -49,7 +49,7 @@ def _fk_1s() -> dict[str, Any]:
     return feynman_kac.run_feynman_kac_1s(L=16, alpha=ALPHA, dtau=DTAU, dtaus=(1.0, 0.5), boxes=(12, 16))
 
 
-def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
+def test_ONE_026_feynman_kac_1s_and_dmc() -> None:
     """Feynman-Kac on four links converges to the walk's own 1s (independent of dtau -> 0, of the start and of the box)
     and matches DMC."""
     res = _fk_1s()
@@ -76,7 +76,7 @@ def test_CRY_NEW_26_feynman_kac_1s_and_dmc() -> None:
     assert float(dmc["overlap_exact_fk"]) > 0.95
 
 
-@expected_failure("run 2263 (CRY-NEW-26) at alpha = 0.25: E_1s / (-alpha^2 / 2) = 1.50, 1.23, 1.17, 1.165 in boxes of "
+@expected_failure("run 2263 (ONE-026) at alpha = 0.25: E_1s / (-alpha^2 / 2) = 1.50, 1.23, 1.17, 1.165 in boxes of "
                   "16, 24, 32, 40 links; the lattice core at this coupling deepens the 1s")
 def test_the_walks_1s_is_bohrs_ground_energy() -> None:
     """Target: Bohr's ground energy E_1s = -alpha^2 / 2 (in units of the mass), reached by the Feynman-Kac 1s on the
@@ -86,7 +86,7 @@ def test_the_walks_1s_is_bohrs_ground_energy() -> None:
         assert abs(float(row["E_fk_over_E1c"]) - 1.0) < 0.02, row
 
 
-def test_CRY_NEW_26_wick_rotation_quarter_turn() -> None:
+def test_ONE_026_wick_rotation_quarter_turn() -> None:
     """Unitary real-time walk U(dt) matches Step 2's imaginary-time 1s and 5 bound-state energies."""
     res: dict[str, Any] = feynman_kac.wick_rotation_check(L=24, alpha=ALPHA, dt=0.25, n_steps=160)
     assert float(res["max_norm_drift"]) < 1e-12
@@ -99,7 +99,7 @@ def test_CRY_NEW_26_wick_rotation_quarter_turn() -> None:
         assert float(row["eigenstate_residual"]) < 2e-4
 
 
-def test_CRY_NEW_27_signed_2p_and_u2_comparison() -> None:
+def test_ONE_027_signed_2p_and_u2_comparison() -> None:
     """Chronon pair {a, -a} (-1 in W(E8)) produces 3-fold 2p dumbbells; period-2 u2 flip gives 1s, not 2p."""
     # alpha, dtau, and box side are all left to the ledger's defaults (fk_alpha, fk_dtau, fk_box_L=40)
     res: dict[str, Any] = feynman_kac.signed_2p_and_u2_test()
@@ -130,7 +130,7 @@ def test_CRY_NEW_27_signed_2p_and_u2_comparison() -> None:
     assert float(u2p["per_hop"]["max_overlap_2p"]) < 1e-6
 
 
-def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
+def test_ONE_028_helium_singlet_only_1s2() -> None:
     """Helium binds 1s^2 only in the symmetric singlet; antisymmetrized 1s^2 vanishes identically.
     NIST ASD ver. 5.12 (physics.data.nist) reference values match feynman_kac.nist_helium_reference().
     tolerance: 1e-12 verifies exact float identity with physics.data.nist."""
@@ -162,7 +162,7 @@ def _he_two_walker() -> dict[str, Any]:
                                          n_walkers=600, n_burn=100, n_meas=100)
 
 
-def test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion() -> None:
+def test_ONE_028_two_walkers_bind_helium_below_its_ion() -> None:
     """Run 2263's step 5 (`helium_two_walker`) on small boxes: at each coupling the two signed walkers (exact grid and
     branching DMC) bind helium below He+ and the ion below hydrogen, as in NIST's He I, He II and H I."""
     he = _he_two_walker()
@@ -174,7 +174,7 @@ def test_CRY_NEW_28_two_walkers_bind_helium_below_its_ion() -> None:
         assert float(d["IE_He_II"]) > float(d["IE_He_I"])
 
 
-@expected_failure("run 2263 (CRY-NEW-28): branching DMC in a box of 32 links gives B_tot / B_1(H) = 8.25 and "
+@expected_failure("run 2263 (ONE-028): branching DMC in a box of 32 links gives B_tot / B_1(H) = 8.25 and "
                   "IE(He I) / IE(He II) = 0.084 at alpha = 0.25, and 5.41 and 0.558 at alpha = 0.125, against NIST's "
                   "5.810 and 0.4518: the lattice core at Z = 2")
 def test_two_walkers_reach_nists_helium_ratios() -> None:

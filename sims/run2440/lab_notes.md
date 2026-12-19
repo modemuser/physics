@@ -1,8 +1,8 @@
 # Run 2440: the sum over ways on four links: what moves at light speed, bodies, two slits
 
-**Searched first.** CRY-NEW-232 (run 2439: on a 1+1 toy, adding the ways before squaring gives fringes only with a
-phase that depends on the way, an i per change of link; the four waves at arrival give none); CRY-NEW-228 (the four
-orders that put every tick on one link make all 212 moving roots light-like); CRY-NEW-231 (carriers with f = 0 return
+**Searched first.** ONE-232 (run 2439: on a 1+1 toy, adding the ways before squaring gives fringes only with a
+phase that depends on the way, an i per change of link; the four waves at arrival give none); ONE-228 (the four
+orders that put every tick on one link make all 212 moving roots light-like); ONE-231 (carriers with f = 0 return
 each year: no range). The picture to test: one link is light, a body is four frames; mass is turning.
 
 **Two versions (probe.py; ways = a link for each tick; psi = sum of amplitudes over the ways to a point).**

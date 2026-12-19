@@ -6,8 +6,8 @@ per bit, eps = k_B T ln 2 (Landauer's energy of one bit; the package's config "e
 ## Searched first
 - `git grep` for Theta / kelvin / k_B / base unit over src, tools, paper, sheets; for users of physics.math.units and
   physics.math.cube (rotation_sheet, unskew, views_sheet, hypercube tool, si, data.pdg/planck).
-- Records CRY-NEW-362 (cube, det 2 over (M, L, T, Theta)), CRY-NEW-363 (rotated cube, k_B = M/Theta a root of D3),
-  CRY-NEW-365 (D4 and triality), CRY-NEW-366 (SI's defining constants: k_B a root).
+- Records ONE-347 (cube, det 2 over (M, L, T, Theta)), ONE-348 (rotated cube, k_B = M/Theta a root of D3),
+  ONE-350 (D4 and triality), ONE-351 (SI's defining constants: k_B a root).
 - Machine and modem: no k_B in machine/; in modem/ only phase_window_bits (Landauer heat, "heat_kT_units") and one
   error message in meeting_fluid. Run 2768 (branch run/2768) tests h = g/2 for "every bit of every root at most one
   bit": cross-referenced, not duplicated.

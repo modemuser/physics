@@ -14,7 +14,7 @@ from physics.modem.translation import momentum as Mm
 ROOTS = [e8.Root(r) for r in e8.ROOTS]
 
 
-def test_CRY_NEW_266_momentum_at_the_lens() -> None:
+def test_ONE_266_momentum_at_the_lens() -> None:
     """Holds. At a chronon's own depth y = (1/2) ln(E_e/E_o), p = E tanh y = m sinh y; boosting the seesaw by
     rapidity dy gives p' = p cosh dy + E sinh dy = m sinh(y + dy) and keeps E'^2 - p'^2 = m^2. On E12's screen,
     observer.boost_four_momentum(p4, y) boosts (E_pl, p_par) in the (1,1) boost plane by (cosh y, sinh y), fixes
@@ -69,7 +69,7 @@ def test_CRY_NEW_266_momentum_at_the_lens() -> None:
         assert np.max(np.abs(comp - direct)) < 1e-12
 
 
-def test_CRY_NEW_330_energy_at_the_lens() -> None:
+def test_ONE_320_energy_at_the_lens() -> None:
     """Holds (run 2510). A chronon at its own depth phi = (1/2) ln(E_e/E_o) has E = m cosh phi (m = 2 sqrt(E_e E_o)); an
     observer at depth y reads it through the screen boost (observer.screen_boost, on E12's (1,1) boost plane) as
     E' = E cosh y + p sinh y = m cosh(phi + y), the mass kept, and E' - E = (m cosh phi)(cosh y - 1) + p sinh y. All 240
@@ -94,7 +94,7 @@ def test_CRY_NEW_330_energy_at_the_lens() -> None:
             assert E_seen >= mass - 1e-10
 
 
-def test_CRY_NEW_331_distance_at_the_lens() -> None:
+def test_ONE_321_distance_at_the_lens() -> None:
     """Holds (run 2510). The ruler at the observer's depth y: psi = e^y sech y = 1 + tanh y, so psi^2 = (2 omega)^2 of
     the projection's counts, for all 240 roots at their own depth. A displacement on the screen (a root's move over a
     window, modem.point of its link move) boosts by the lens as dx' = dx cosh y + dt sinh y, dt' = dt cosh y + dx sinh y

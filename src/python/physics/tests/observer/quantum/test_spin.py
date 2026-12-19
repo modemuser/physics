@@ -28,7 +28,7 @@ def test_dirac_and_brown_ravenhall_reference() -> None:
     assert br["e_1s"] < br["e_2s"] < 0.0
 
 
-def test_CRY_NEW_33_quarter_turn_sign_and_eigenvalues() -> None:
+def test_ONE_033_quarter_turn_sign_and_eigenvalues() -> None:
     """C4y uniquely commutes with walk steps; R_hop^4 = -1 (spinor) while D_8^4 = D_16^4 = +1 (with S8)."""
     aud = spin.quarter_turn_audit()
     assert aud["commuting_axis_walk"] == "C4y"
@@ -68,7 +68,7 @@ def test_CRY_NEW_33_quarter_turn_sign_and_eigenvalues() -> None:
     assert "law_pauli_antisymmetry" in aud["records_affected_if_shown"]
 
 
-def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
+def test_ONE_032_small_m_fine_structure_and_way_s() -> None:
     """Target: Dirac's 2p_3/2 - 2p_1/2 split, reached by the walk as the mass angle closes (walk/Dirac follows sec^2 m
     down to 1). The sweep of run 2265 on a small grid: way V walk/Dirac drops toward 1 from m = pi/4 to m = 0.2, each
     box 22 Bohr radii wide; way S flips the sign."""
@@ -88,7 +88,7 @@ def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
 
 def test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball() -> None:
     """Target: Dirac's 2p_3/2 - 2p_1/2 split. The 4-component Dirac control, in the same momentum ball and the same
-    spherical-cutoff kernel as the walk (run 2265's control B, CRY-NEW-32), reaches it to a few per cent, so the ball and
+    spherical-cutoff kernel as the walk (run 2265's control B, ONE-032), reaches it to a few per cent, so the ball and
     the kernel do not make the walk's sec^2 m."""
     ctrl = spin.solve_control_fine_structure(0.3, 0.2, 362, n_max=10)
     assert abs(ctrl["ratio_ctrl_dirac"] - 1.0) < 0.05, ctrl["ratio_ctrl_dirac"]  # tolerance: 5% covers finite n_max=10 momentum-ball and R=L/2 spherical-cutoff kernel residual (+1.45%)
@@ -97,7 +97,7 @@ def test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball() -> 
 
 def test_every_mirror_sector_puts_the_2p_pair_in_diracs_order() -> None:
     """Target: Dirac's order of the 2p pair, 2p_1/2 (J^2 = 3/4) below 2p_3/2 (J^2 = 15/4). Solved in each of the eight
-    mirror sectors (run 2265's sector check, CRY-NEW-32) on the n_max = 10 ball, every odd sector keeps Dirac's order
+    mirror sectors (run 2265's sector check, ONE-032) on the n_max = 10 ball, every odd sector keeps Dirac's order
     with <J^2> ~ 0.59..0.66 for 2p_1/2 and ~ 2.94..3.01 for 2p_3/2 (reduced from 3/4 and 15/4 by the ball boundary),
     and every even sector has e_1s < e_2s."""
     m = alphabet.turn() / 8

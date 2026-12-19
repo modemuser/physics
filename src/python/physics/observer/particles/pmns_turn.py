@@ -1,6 +1,6 @@
 """The neutrino mixing guess of run 2584 turned into a construction, one round (run 2586).
 
-The guess (observer.particles.pmns_guesses, CRY-NEW-397): U = SWAP_mu,tau R_12(1/DAY, -1/5)^dagger U_TBM, tribimaximal turned on
+The guess (observer.particles.pmns_guesses, ONE-382): U = SWAP_mu,tau R_12(1/DAY, -1/5)^dagger U_TBM, tribimaximal turned on
 the charged leptons' side by the Coxeter element's smallest turn with the clock of five's phase. Here each piece is
 looked for in the package, and what is not found is counted as put in.
 

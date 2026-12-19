@@ -65,7 +65,7 @@ function Link(el)
     local pos = 1
     local body = ''
     while true do
-      local a, b = s:find('%u%u?%u?%u?%-[NEW%-]*%d+', pos)  -- CRY-NEW-171, CRY-642, H-020, BOT-091 whole
+      local a, b = s:find('%u%u?%u?%u?%-[NEW%-]*%d+', pos)  -- ONE-171, CRY-642, H-020, BOT-091 whole
       if not a then body = body .. esc(s:sub(pos)); break end
       body = body .. esc(s:sub(pos, a - 1))
       local id = s:sub(a, b)

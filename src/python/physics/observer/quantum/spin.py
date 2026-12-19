@@ -1099,7 +1099,7 @@ def run_fine_structure_sweep(
     box_mult: float,
     way: str = "V",
 ) -> list[FineStructurePoint]:
-    """The small-m sweep of run 2265 (CRY-NEW-32): the walk's 2p_3/2 - 2p_1/2 split against Dirac's at each coupling
+    """The small-m sweep of run 2265 (ONE-032): the walk's 2p_3/2 - 2p_1/2 split against Dirac's at each coupling
     alpha and mass angle m, each in a box `box_mult` Bohr radii a_B = 1 / (alpha tan m) wide (`_choose_box`).
 
     The run's own grid (alpha = 0.3, 0.2, 0.1; m = pi/4, 0.5, 0.3, 0.2, 0.1; box_mult = 22, n_max = 22) and its checks

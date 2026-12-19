@@ -21,7 +21,7 @@ C4 (proton): not predicted; to be computed if C2 shows the standing roots carry 
 - C3 HELD.
 - C4: every standing set the tick keeps (unions of S^6 orbits, which run round all five places) holds L roots of both
   kinds, so the standing roots break B - L by one unit per corner, and the X roots change B. Proton stability is a
-  real calculation (H-140), not an easy test: recorded as the open question CRY-NEW-51.
+  real calculation (H-140), not an easy test: recorded as the open question ONE-051.
 ## The registry pass (runs 2310 to 2320)
-Records CRY-NEW-38 to CRY-NEW-52 (provisional ids of this branch; real ids on the merge). H-112, H-115, H-116 set to
-'part' with record CRY-NEW-49.
+Records ONE-038 to ONE-052 (provisional ids of this branch; real ids on the merge). H-112, H-115, H-116 set to
+'part' with record ONE-049.

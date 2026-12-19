@@ -10,15 +10,15 @@ The owner, 16 Dec: "is our machine now fully functional and stateless?"
 ## Searched first
 
 The coordinator's search (brief, two sets of words): `stateless machine state` (498 records hold half; none on
-statelessness beyond CRY-NEW-516) and `unstep reverse world` (CRY-1826, the machine's order fixed and cause never
-reversed; CRY-1047; CRY-1837: none on the world's undo). The record this run builds on: CRY-NEW-516 (run 2723), which
+statelessness beyond ONE-450) and `unstep reverse world` (CRY-1826, the machine's order fixed and cause never
+reversed; CRY-1047; CRY-1837: none on the world's undo). The record this run builds on: ONE-450 (run 2723), which
 found three pieces of machine state (off_t, FullHop.past, World.events) and proposed the fixes. Read whole:
 machine/plate.py (Plate.step/unstep/_meeting/_unfuse/_count, reverse, BothWaysPlate._fuse_both, FullHop),
 machine/world.py, tests/machine/test_stateless.py, and the tests that read the three fields (test_plate:
 off_t.max() and f.past; collision/test_plate_guards: p.mate[p.off_t == p.t]; test_world, test_conservation,
 test_universe, modem tests, test_cpt_sweep: World.events as a log).
 
-What is new relative to CRY-NEW-516: the fixes are made in the package; the three targets are reached or not.
+What is new relative to ONE-450: the fixes are made in the package; the three targets are reached or not.
 
 ## The changes planned
 

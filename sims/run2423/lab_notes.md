@@ -4,8 +4,8 @@
 
 **Searched first.** nuclei.force.day_product (runs 2361 to 2369: the force is the product of two days,
 6 shared - 9/2 + 30 t3 t3'), nuclei.spin_isospin (ground pulls, s = 1/4, run 2367), nuclei.few_body (bindings;
-kappa = m c^2/ℸ, CRY-NEW-174; runs 2368, 2371, 2388), nuclei.day_split (E, O; frequency overlaps, run 2346),
-CRY-NEW-215 (the observer's durations; only a period cancels the clocks of three and five), CRY-1829.
+kappa = m c^2/ℸ, ONE-174; runs 2368, 2371, 2388), nuclei.day_split (E, O; frequency overlaps, run 2346),
+ONE-215 (the observer's durations; only a period cancels the clocks of three and five), CRY-1829.
 
 **Where levels used machine durations.** The nuclear pair force (a sum over the machine day) and the walk's scale
 kappa = m c^2/30 (a day's share of the rest energy). The particle mass tables and the stack's body levels also sum over

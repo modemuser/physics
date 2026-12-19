@@ -12,7 +12,7 @@ How to write:
 - "We" voice, standard nomenclature, plain sentences with the equations beside them (LaTeX, display where it helps).
 - Say what each claim is: proven in Lean, computed exactly, computed in digits, a reading, or put in. Never upgrade a
   status. A put-in is named as one. Mark claims with \mk{...} pointers in the form your file already uses
-  (e.g. \mk{C CRY-NEW-175}, \mk{L CRY-1925}).
+  (e.g. \mk{C ONE-175}, \mk{L CRY-1925}).
 - Failed and withdrawn records: state briefly what was tried and why it was withdrawn, where it teaches something; do
   not present them as results. Where a later record supersedes an earlier one, state the later one.
 - Fold related records into one paragraph; do not write one paragraph per record. Place new material where it belongs

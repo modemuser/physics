@@ -127,7 +127,7 @@ def test_the_electron_mass_is_read_at_the_opposite_end_of_the_projection() -> No
                   "electron's (the sides of r and -r are equal): alpha_em = 1/125 for both, m_e = m_p, 1858 times CODATA's m_e "
                   "(and the proton read there is 1.2 per cent heavy)")
 def test_the_electron_mass_is_read_at_its_roots_own_swing() -> None:
-    """Target (CODATA 2022 m_e): the electron's root read at its own swing u (CRY-NEW-285, CRY-NEW-342) through the
+    """Target (CODATA 2022 m_e): the electron's root read at its own swing u (ONE-281, ONE-327) through the
     proton's function."""
     from physics.modem.modulation import mass_scale
     e = _electron()
@@ -172,7 +172,7 @@ def test_the_pivot_carries_the_ratio_it_is_meant_to_explain() -> None:
 
 
 @expected_failure("m^2 = 4 E_e E_o is even on the seesaw: the proton's root and the electron's root -proton(k) both "
-                  "have sides (6, 9), m^2 = 216: m_p/m_e = 1, not 1836.15 (CRY-NEW-178, CRY-NEW-285)")
+                  "have sides (6, 9), m^2 = 216: m_p/m_e = 1, not 1836.15 (ONE-178, ONE-281)")
 def test_the_seesaw_masses_of_the_two_ends_give_the_ratio() -> None:
     """Target (CODATA 2022 m_p/m_e = 1836.15267343): sqrt(m^2(proton root)/m^2(electron root)), the seesaw masses of the
     two ends of one seesaw (each read through the same halvings, which cancel), at CODATA's precision."""
@@ -182,7 +182,7 @@ def test_the_seesaw_masses_of_the_two_ends_give_the_ratio() -> None:
 
 
 @expected_failure("the dictionary's e (a singlet, sides (3, 3)) has m^2 = 36 against the proton root's 216: "
-                  "m_p/m_e = sqrt 6 = 2.449, not 1836.15 (CRY-NEW-287: bare seesaw ratios are of order one)")
+                  "m_p/m_e = sqrt 6 = 2.449, not 1836.15 (ONE-283: bare seesaw ratios are of order one)")
 def test_the_seesaw_masses_of_the_proton_root_and_the_dictionarys_electron_give_the_ratio() -> None:
     """Target (CODATA 2022 m_p/m_e): sqrt(m^2(proton root)/m^2(the dictionary's e)) at CODATA's precision."""
     from physics.modem.modulation import mass_scale
@@ -204,7 +204,7 @@ def test_the_two_ends_read_at_u_and_minus_u_give_the_ratio() -> None:
 # ---------------------------------------------------------------- 3: the ratio
 
 @expected_failure("6 pi^5 = 1836.118 is 1.88e-5 below CODATA's 1836.15267343 (110 000 times its uncertainty 1.7e-10), "
-                  "and a count match, not derived (CRY-NEW-164, CRY-NEW-171)")
+                  "and a count match, not derived (ONE-164, ONE-171)")
 def test_the_proton_electron_mass_ratio_is_codatas() -> None:
     """Target (CODATA 2022 m_p/m_e = 1836.15267343(11)): the package's m_p/m_e, at CODATA's precision. The package's only
     value is modem.demodulation.numbers.proton_electron_ratio, 6 pi^5."""

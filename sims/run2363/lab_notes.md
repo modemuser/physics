@@ -1,8 +1,8 @@
 # run2363: what pair force do the four lightest need? (the table turned into a target for the force)
 
 ## Searched first
-registry: 'Wigner SU(4)', 'Tjon', 'threshold deuteron', 'inverse force nuclei': nothing. Builds on CRY-NEW-146 (run
-2362: spins right, sizes short), CRY-NEW-145 (V.V' = 6 a.b - 3/2 + 18 t3 t3').
+registry: 'Wigner SU(4)', 'Tjon', 'threshold deuteron', 'inverse force nuclei': nothing. Builds on ONE-146 (run
+2362: spins right, sizes short), ONE-145 (V.V' = 6 a.b - 3/2 + 18 t3 t3').
 
 ## Built
 Nucleons on the raster with no region squeezing the whole: positions relative to nucleon 0 (the total momentum zero

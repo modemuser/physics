@@ -1,4 +1,4 @@
-"""The families' phase rule read in each of a root's two pairs of counts (CRY-NEW-433; exploring).
+"""The families' phase rule read in each of a root's two pairs of counts (ONE-418; exploring).
 
 **TEST-DRIVEN PHYSICS. Every run, every brief, every agent, no exception:**
 **1. The test list comes FIRST, as the chapter: the published and measured TARGETS, each a test that states the target.**
@@ -138,7 +138,7 @@ def test_the_colour_singlet_keeps_the_events_tables_q() -> None:
 
 
 # The targets read in the ticks (the neutrinos' splitting ratio, the quarks' r, phase, ratios and Q) were run once on
-# 15 Dec and none is reached: the ticks' reading is not the package's, so they are recorded (CRY-NEW-434), not kept as targets.
+# 15 Dec and none is reached: the ticks' reading is not the package's, so they are recorded (ONE-419), not kept as targets.
 def main() -> int:
     return run_module(globals())
 

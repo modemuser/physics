@@ -1,4 +1,4 @@
-"""The two sides of the tick: E8's Coxeter element and E9's, bits and waves (run 2740, CRY-NEW-536).
+"""The two sides of the tick: E8's Coxeter element and E9's, bits and waves (run 2740, ONE-469).
 
 The tick w = s_0 s_1 ... s_8 is E9's Coxeter element read on E8; E8's own Coxeter element in the tick's order is
 c' = s_theta w (run 2597): they differ by s_theta, the finite part of E9's node s_0 = t(theta) s_theta (Humphreys 4.3).

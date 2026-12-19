@@ -9,16 +9,16 @@
 cocycle sign convention; pion; isospin; meson; Frenkel-Kac; nonet. Grep of the package for pi0, isospin, eps, jacobi.
 
 What exists:
-- CRY-NEW-532 (the dictionary in layers): hadrons from quark entries; pi0 = (u, ubar), omega = (u, ubar), code 111;
+- ONE-465 (the dictionary in layers): hadrons from quark entries; pi0 = (u, ubar), omega = (u, ubar), code 111;
   the expected failure `test_target_every_named_hadrons_quark_content_is_the_schemes` (test_one_dictionary).
-- CRY-NEW-387 (composites on the sides, run 2575): five compositions; pi0, omega, phi sum to the zero vector under the
+- ONE-372 (composites on the sides, run 2575): five compositions; pi0, omega, phi sum to the zero vector under the
   whole rule; `test_spin_and_strangeness_are_not_on_the_sides` asserts omega's mass = pi0's under every composition.
-- CRY-NEW-524 (run 2727, `physics.math.e8.bracket`): E8's algebra with the cocycle, Jacobi, the 2^28 representatives a
+- ONE-457 (run 2727, `physics.math.e8.bracket`): E8's algebra with the cocycle, Jacobi, the 2^28 representatives a
   gauge, the two-body meeting Omega (split Casimir) on the weight-nought pairs with spectrum -1, -1/2, -1/5, 1/30, 0,
   the tick lifted to the algebra (order 30).
 - CRY-1938, CRY-1953 (runs 2180, old labels): quark-antiquark SUMS; "pi0 = 3 h_c" as a Cartan direction; corrected:
   no meson identification is made. Those are sums of roots, never a combination of two pairs.
-- CRY-NEW-49, CRY-NEW-291, test H_112: pi0_count = N_c sum 2 T3 Q^2 = 1 (green).
+- ONE-049, ONE-287, test H_112: pi0_count = N_c sum 2 T3 Q^2 = 1 (green).
 - observer.particles.mixing aligns a doublet's lower member by eps(W, a_upper) (the same sign used here, on one root).
 
 New relative to these: the step of a root acting on a PAIR of root vectors (E_a (x) E_b in g (x) g), the neutral member
@@ -85,7 +85,7 @@ All in `physics.observer.particles.neutral_partner`, held by `tests/observer/par
    green): pdg_mc.quarks(111) = d dbar and pdg_mc.quarks(223) = u ubar are each one of the two pairs of both
    combinations, with coefficients of one size.
 8. Rules that read the sum (`test_the_rules_on_the_summed_vector_see_nought_for_both_pairs`): the whole rule, the
-   summed kind: u + (-u) = d + (-d) = 0, sides (0, 0); the joined day too, by its linearity (CRY-NEW-565; not
+   summed kind: u + (-u) = d + (-d) = 0, sides (0, 0); the joined day too, by its linearity (ONE-498; not
    re-tested here). Rules that are a number on each pair
    (`test_the_rules_on_the_single_roots_are_numbers_on_each_pair`): the four parts rules; sides (u ubar, d dbar) =
    left ((18, 20), (20, 18)); left+gluons ((28, 30), (30, 28)); right ((12, 12), (14, 14)); dirac ((30, 32), (34, 32));
@@ -156,8 +156,8 @@ representative of the cocycle; u ubar + d dbar is the multiplet of one; the tick
 apart, no rule on roots does.
 
 Statement: Computed, exact (run 2797; physics.observer.particles.neutral_partner; tests/observer/particles/
-test_neutral_partner.py, 14 ok and 2 expected failures). NEW relative to CRY-NEW-532 (the dictionary's pi0 and omega
-are one label, u ubar), CRY-NEW-387 (omega at the pi0's mass under every composition), CRY-NEW-524 (the algebra, the
+test_neutral_partner.py, 14 ok and 2 expected failures). NEW relative to ONE-465 (the dictionary's pi0 and omega
+are one label, u ubar), ONE-372 (omega at the pi0's mass under every composition), ONE-457 (the algebra, the
 cocycle a gauge, the meeting Omega, the tick's lift) and CRY-1938/1953 (sums of roots, no meson named): a meson as a
 vector of pairs of root vectors, and a root's step on it. With w = d - u (a W root),
 T_w (E_u (x) E_(-d)) = eps(w, u) E_d (x) E_(-d) + eps(w, -d) E_u (x) E_(-u) and eps(w, u) eps(w, -d) = eps(w, w) = -1:

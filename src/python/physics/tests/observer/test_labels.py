@@ -31,7 +31,7 @@ def test_nucleus_labels_name_the_machines_outputs() -> None:
 
 
 def test_the_deuteron_grain_is_a_body() -> None:
-    """the nucleus picture's place (a proton slot's root plus a neutron slot's, CRY-NEW-188) is one root and arrives
+    """the nucleus picture's place (a proton slot's root plus a neutron slot's, ONE-188) is one root and arrives
     through the screen as a body; the dictionary names that root by its field, e^c, and the deuteron by its layer: two
     nucleons, a proton and a neutron (run 2736)"""
     from physics.modem import screen
@@ -42,7 +42,7 @@ def test_the_deuteron_grain_is_a_body() -> None:
 
 RUN2795 = Path(__file__).resolve().parents[5] / "sims" / "run2795"
 # the outputs the dials watched, each pinned by the test that states it
-WALK_SCALE = "physics.tests.observer.nuclei.test_nucleon_views::test_CRY_NEW_291_nucleon_quantum"   # kappa = m_N/30
+WALK_SCALE = "physics.tests.observer.nuclei.test_nucleon_views::test_ONE_287_nucleon_quantum"   # kappa = m_N/30
 TRITON_PAIR = "physics.tests.observer.nuclei.test_few_body::test_the_scale_without_the_deuterons_pin"   # pull_per_pair(3, 1)
 CHART_NAMED = "physics.tests.observer.nuclei.test_chart::test_the_bindings_of_six_named_nuclides"   # the chart's bindings
 # the dials' chart settings that moved carbon-12's binding (helium4_binding is measured: the fuzz has no alternative)
@@ -128,7 +128,7 @@ def test_the_units_and_their_letters() -> None:
 
 
 def test_the_carriers_carry_the_charges() -> None:
-    """Run 2408 (CRY-NEW-197): the tick's four carriers, ranks 1, 1, 2, 4, carry hypercharge, weak isospin, colour and
+    """Run 2408 (ONE-197): the tick's four carriers, ranks 1, 1, 2, 4, carry hypercharge, weak isospin, colour and
     the ring of five; on all 240 roots each carrier's label reads the charge squared exactly."""
     from fractions import Fraction as F
     from physics.math import kind as P

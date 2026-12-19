@@ -17,7 +17,7 @@ Q1. d/dtau ||exp(-tau e^{i theta} H) psi||^2 = -2 cos(theta) <psi|H|psi> at tau 
 Q2. The machine's own step keeps the total too: the lifted tick S (240 x 240, order 30) is orthogonal, so on its
     modes it is exp(Omega) with Omega real and skew; Omega = J |Omega| with J^2 = -1 off the modes S fixes or reverses;
     with H = i Omega/(one tick) Hermitian, S = exp(-i H): the tick is read at the quarter turn, and J is CRY-1043's.
-Q3. The two signs, +pi/2 and -pi/2, are the tick and its inverse (time's direction, the T flip of CRY-NEW-20).
+Q3. The two signs, +pi/2 and -pi/2, are the tick and its inverse (time's direction, the T flip of ONE-020).
 ## Results (quantum.thread: total_rate, angles_that_keep_the_total, tick_generator; tests in test_thread.py)
 - Q1 HELD: on the atom's net (test_thread's own) of 24 angles only theta = pi/2 and 3 pi/2 keep the total of a random
   state (to 1e-9); the rate -2 cos(theta) <H> is -12604.6 at 0 (the count settles), 0 at pi/2, +12604.6 at pi.

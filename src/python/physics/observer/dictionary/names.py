@@ -20,7 +20,7 @@ Levels, each with its own signature:
 
 The durations (13 Dec): the tick aleph (1 tick; the shares alpha, omega and the chronon chi), the hour gimel (10; colour,
 its pair mu, xi), the day daleth (30; the holon rho), the year beth (120, four days, one frame on each link; the body,
-delta). The carriers (run 2408, CRY-NEW-197): the tick's four carriers (modem.modulation) carry the four charges, on all
+delta). The carriers (run 2408, ONE-197): the tick's four carriers (modem.modulation) carry the four charges, on all
 240 roots |P_d a|^2 = weight x charge^2 (numbers.charge_squared): steady = hypercharge (6/5), two = weak isospin (2),
 three = colour (1), five = the ring of five (rank 4). The hour's pair mu, xi are a root's coordinates on the carrier of
 three (numbers.hour_pair).
@@ -109,7 +109,7 @@ _SPECIAL = {
     (1, 1): "proton",
     (2, 1): "deuteron",
     (3, 1): "triton",
-    (386, 146): "Maxium",  # number: Maxium, the table's last nucleus (Z = 146, N = 240, A = 386; CRY-NEW-506)
+    (386, 146): "Maxium",  # number: Maxium, the table's last nucleus (Z = 146, N = 240, A = 386; ONE-440)
 }
 
 

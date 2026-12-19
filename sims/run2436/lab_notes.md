@@ -1,6 +1,6 @@
 # Run 2436: the balanced link order made the default
 
-**Searched first.** CRY-NEW-228 (run 2435: over all link orders of period dividing 8, tying tick parity to links
+**Searched first.** ONE-228 (run 2435: over all link orders of period dividing 8, tying tick parity to links
 always gives roots faster than light; every other order is one common boost; equal shares the rest frame).
 
 **Done.** `modem.links.DEFAULT = 'forward then mirror'` (0 1 2 3 1 0 3 2); config `link_order` set to it. The plate

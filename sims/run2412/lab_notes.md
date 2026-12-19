@@ -4,7 +4,7 @@
 overlaps into the other stages (other worlds) of E16.
 **Searched.** CRY-2095 (run 2245: E16's eight null links, Gram 1 - J; 70 stages of four links; two stages share
 exactly the span of their common links, a 1+1 plane when they share two), CRY-1922, CRY-1909, CRY-899 (stages
-counted), CRY-NEW-58 and CRY-NEW-94 (E16's turn stretches by lambda_16 = 1.3084; the boost plane). In the package:
+counted), ONE-058 and ONE-094 (E16's turn stretches by lambda_16 = 1.3084; the boost plane). In the package:
 `spacetime.null_links`, `link_gram`, `stages_of_our_kind`; the overlaps only in run 2245's script; nothing runs time
 across stages.
 **Slip of procedure:** run as a quick look before predictions were written. Exploration, not a result.
@@ -32,4 +32,4 @@ elsewhere (tick, then s10..s16) it is the reverse. The hunch would fix a choice 
 
 ## In the package (after the restructure)
 `spacetime.stretch` (`turn`, `stretch_on_links`, `share_on_stage`), test `tests/spacetime/test_stretch.py`: the mirror
-(lambda^-7 .. 1 and back) and the four shares are asserted. Record CRY-NEW-206 (a lead).
+(lambda^-7 .. 1 and back) and the four shares are asserted. Record ONE-206 (a lead).

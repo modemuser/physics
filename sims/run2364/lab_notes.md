@@ -1,9 +1,9 @@
 # run2364: the W layer: a proton and a neutron trade places through the W root
 
 ## Searched first
-CRY-NEW-147 (run 2363: the table needs a bound triplet, x_t = 1.25 x_c, an unbound singlet, x_s = 0.85 x_c,
-g_s/g_t = 0.68; the day pushes on the p-n singlet), CRY-NEW-145 (the W root pairs every proton with the neutron on its
-slot; the exchange sign on W doublets uniform), CRY-NEW-146 (spin through the event of two).
+ONE-147 (run 2363: the table needs a bound triplet, x_t = 1.25 x_c, an unbound singlet, x_s = 0.85 x_c,
+g_s/g_t = 0.68; the day pushes on the p-n singlet), ONE-145 (the W root pairs every proton with the neutron on its
+slot; the exchange sign on W doublets uniform), ONE-146 (spin through the event of two).
 New today, exact on all 190 pairs: V.V' = 6 b - 9/2 + (15/2) tau3 tau3', b = 2 same slot, 1 sharing a place, 0 disjoint.
 
 ## The rule
@@ -35,7 +35,7 @@ W2 HELD. Two nucleons, pull in units of w by channel (s-wave channels):
   The mean of the two channels is 30 w for every slot relation: SU(4) in the mean, exactly.
 W3 FAILED. Static spin-isospin ground states (all pairs neighbours, distinct slots, every slot choice): t, He-3,
 He-4 pull 30.52 w a pair; the deuteron alone picks the disjoint triplet, 54 w. Ratio 0.565 against the 0.84 the
-table needs (CRY-NEW-147). From run 2363's curves with one scale: t/d at most 1.59, He-4/d at most 3.46.
+table needs (ONE-147). From run 2363's curves with one scale: t/d at most 1.59, He-4/d at most 3.46.
 
 ## Reading
 - With the W layer the day's force has nature's form: isospin exact, the p-n singlet pulling, Wigner's SU(4) in the

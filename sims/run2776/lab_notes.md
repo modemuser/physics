@@ -8,12 +8,12 @@ Code: `src/python/physics/modem/stack/order_tick.py`; tests `src/python/physics/
 ## Searched first
 
 `scripts/registry.py find`: "orientation joins orders" (0), "256 ticks" (CRY-1560, CRY-1643), "source sink" (0),
-"Gray code" (CRY-1435: the latch's four flips are a Gray code on W(E2)), "2^256" (CRY-NEW-348), "orders conjugate
+"Gray code" (CRY-1435: the latch's four flips are a Gray code on W(E2)), "2^256" (ONE-333), "orders conjugate
 theta" (0); `scripts/seen.py orders tick`, `acyclic orientation`: CRY-1525, CRY-1487, CRY-1472, CRY-1435.
 Read: CRY-258 (Lean: moving a first mirror to the end is a conjugation w -> s w s; orders agreeing at every join give
 one turn), CRY-246 (the 256 day vectors are the corners of a box, b = 1/2 sum_j eps_j v_j, v_j orthogonal, |v_j|^2 the
 product of the two marks at join j, sum 120), CRY-1560 / CRY-1643 (all 256 conjugate by an element fixing theta),
-CRY-1100, CRY-NEW-348 (Hubble sphere 2^264.89 protons, baryons 2^260.54, horizon 2^406.97 bits, Dirac 2^254).
+CRY-1100, ONE-333 (Hubble sphere 2^264.89 protons, baryons 2^260.54, horizon 2^406.97 bits, Dirac 2^254).
 None of them asks how the 256 are WALKED: the orbit structure of the source-to-sink moves, a closed walk through all
 256, and what a round of them composes to are new here.
 

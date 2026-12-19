@@ -123,7 +123,7 @@ def test_the_neutron_has_one_way_out() -> None:
 
 
 @expected_failure("a guide not yet coded: no function gives the energy of the window where colour first averages to "
-                  "zero (colour shows over a tick and an hour, never over a day, CRY-NEW-196)")
+                  "zero (colour shows over a tick and an hour, never over a day, ONE-196)")
 def test_colour_averages_out_at_the_strong_scale() -> None:
     """Target (a guide, a consistency check: the nucleon's rest energy is read in): the energy of the shortest window
     in which a quark's colour averages to zero is the strong scale, Lambda_MSbar = 332 +- 17 MeV for three flavours

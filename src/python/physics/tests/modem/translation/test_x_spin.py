@@ -49,7 +49,7 @@ def test_every_root_reads_one_half_one_half_by_its_density() -> None:
 
 
 def test_with_drift_the_plane_test_holds_on_clocks_and_36_singlets_only() -> None:
-    """Result (CRY-NEW-392, run 2578): enumerated over all 240 roots of E8 (XS.plane_table). With the drift left in
+    """Result (ONE-377, run 2578): enumerated over all 240 roots of E8 (XS.plane_table). With the drift left in
     (the loop from x_0 = 0), |S^L|^2 = |S^R|^2 (the year's area turns one plane) holds on the 28 roots of the tick's
     clocks and on 36 family roots, all weak singlets (d, d^c 10 each, u, u^c 6, e, e^c 2), and never on a Q, an L or
     an X: the with-drift plane test does not separate the X from the families."""
@@ -107,7 +107,7 @@ def test_the_x_decompositions_are_quark_with_lepton_or_two_quarks() -> None:
 
 
 def test_every_x_decomposition_has_a_nonzero_spin_cross_term() -> None:
-    """Result (CRY-NEW-392, run 2578): enumerated over every unordered pair (a, b) of the 200 family roots with a + b an
+    """Result (ONE-377, run 2578): enumerated over every unordered pair (a, b) of the 200 family roots with a + b an
     X root (XS.part_pairs('X')). The spin is quadratic, so S(a + b) = S(a) + S(b) + C(a, b) has C != 0 on every
     decomposition, and the X's year spin is neither the sum nor the difference of its parts' year spins: a root sum
     adds amplitudes (a superposition), not two spins (a product)."""
@@ -157,7 +157,7 @@ def test_the_rest_spin_per_hand_by_kind() -> None:
 
 @expected_failure("in the drift's rest frame only W (-1/2) and gluon (+1/2) carry |sigma~| = 1/2 per hand (+-1 "
                   "together); X carries 1/24 per hand (a twelfth of W) and the ring roots -2/5 and -1/10 "
-                  "(CRY-NEW-392, run 2578)")
+                  "(ONE-377, run 2578)")
 def test_every_gauge_boson_carries_the_spin_one_unit_in_the_rest_frame() -> None:
     """Target (Standard Model and SU(5) gauge bosons, spin 1): in the drift's rest frame every gauge root
     (W, gluon, X) carries |sigma~| = 1/2 in each hand (spin 1 together)."""

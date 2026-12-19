@@ -5,7 +5,7 @@ Code: `src/python/physics/modem/angular_momentum.py`; tests: `src/python/physics
 
 ## The question
 
-Three gaps across the package (run 2567, CRY-NEW-382; run 2568, CRY-NEW-381): no mixing law, no meson masses, no Higgs
+Three gaps across the package (run 2567, ONE-367; run 2568, ONE-366): no mixing law, no meson masses, no Higgs
 potential; no 2+ excitations, no J = 1 photon operator, no orbital part or parity on clusters. All three are rotations:
 angular momentum generates rotations, a mixing matrix is a rotation between families, the first 2+ states of even-even
 nuclei are a rotor band E_J = J(J+1)/(2I). Build angular momentum on the holon first, then read it through the modem.

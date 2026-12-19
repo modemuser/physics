@@ -47,7 +47,7 @@ def _allclose(a: Any, b: Any, atol: float = 1e-12) -> bool:
     return bool((np.abs(aa - bb) <= atol).all())
 
 
-def test_CRY_NEW_4_projectors_and_K_squared():
+def test_ONE_004_projectors_and_K_squared():
     """K = (2(w + w^-1) + I)P5 satisfies K^2 = 5 P5 in exact rationals; P1..P5 partition I and P5+- split V5."""
     p1, p2, p3, p5 = screen.P1(), screen.P2(), screen.P3(), screen.P5()
     pv4 = screen.PV4()
@@ -80,7 +80,7 @@ def test_CRY_NEW_4_projectors_and_K_squared():
     assert round(float(P5m.diagonal().sum())) == 2
 
 
-def test_CRY_NEW_4_sigma_unimodular_and_eigenvalue_phi():
+def test_ONE_004_sigma_unimodular_and_eigenvalue_phi():
     """Sigma = I + w + w^-1 is unimodular (det 1) on A4 with eigenvalues phi, phi, -1/phi, -1/phi."""
     S_a4 = screen.sigma_on_a4()
     assert len(S_a4) == 4 and len(S_a4[0]) == 4
@@ -106,7 +106,7 @@ def test_CRY_NEW_4_sigma_unimodular_and_eigenvalue_phi():
     assert abs(parts["V(5,2)"]["sigma"] + 1.0 / phi) < 1e-14
 
 
-def test_CRY_NEW_5_lambda_integer_det4_snf_and_eigenvalues():
+def test_ONE_005_lambda_integer_det4_snf_and_eigenvalues():
     """Lambda = w^2 + w^-2 - I = Sigma^2 - 2 Sigma - 2 I is integer with det 4 and SNF (1,1,1,1,1,1,2,2)."""
     Lam = screen.lambda_matrix()
     Sig = screen.sigma_matrix()
@@ -133,7 +133,7 @@ def test_CRY_NEW_5_lambda_integer_det4_snf_and_eigenvalues():
     assert screen.matrix_det(screen.A_ROUND) == Fraction(4)
 
 
-def test_CRY_NEW_5_covariance_round_444_and_pi5_114():
+def test_ONE_005_covariance_round_444_and_pi5_114():
     """Frame (T) covariance of E8 ball is 4 I_3 ({4,4,4}) under round and diag/matrix with eigenvalues {1,1,4} under pi5."""
     cov_round = screen.covariance_matrix(screen.round_matrix())
     assert cov_round == (
@@ -152,7 +152,7 @@ def test_CRY_NEW_5_covariance_round_444_and_pi5_114():
     assert all(abs(a - b) < 1e-12 for a, b in zip(evals, [1.0, 1.0, 4.0]))
 
 
-def test_CRY_NEW_1_nine_cell_under_pi5():
+def test_ONE_001_nine_cell_under_pi5():
     """Nine-cell S_a under pi5: 5 points, 5 regular tetrahedra, 36 edges -> 12 space steps, 80 signed triangles -> null links, 20 movers -> 0."""
     chi = screen.five_chi()
     assert len(chi) == 5
@@ -222,7 +222,7 @@ def test_CRY_NEW_1_nine_cell_under_pi5():
     assert all(screen.pi5(r) != (0, 0, 0, 0) for r in non_mv)
 
 
-def test_CRY_NEW_12_tetrahedron_corners_four_classes():
+def test_ONE_012_tetrahedron_corners_four_classes():
     """Tetrahedron corners (h1, a1, a2, a3) lie in all 4 distinct cosets of E8 / Lambda E8 = Z/2 x Z/2."""
     corners = screen.tetrahedron_corners()
     assert len(corners) == 4
@@ -238,7 +238,7 @@ def test_CRY_NEW_12_tetrahedron_corners_four_classes():
             assert any(x.denominator != 1 for x in pre)
 
 
-def test_CRY_NEW_4_pisano_periods():
+def test_ONE_004_pisano_periods():
     """Exact Pisano periods of Sigma_A4 on (1/N)A4 / A4 for N = 2..8, 10."""
     expected = {
         2: 3,
@@ -266,7 +266,7 @@ def test_cut_and_project_reads_the_ledger_window_and_radius():
     assert len(smaller) < len(default)
 
 
-def test_CRY_NEW_4_cut_and_project_and_inflation():
+def test_ONE_004_cut_and_project_and_inflation():
     """Cut-and-project on the 72-degree screen V_(5,1) is 10-fold symmetric and inflated by phi under Sigma."""
     qc = screen.cut_and_project(window=config.get("cut_and_project_window"), radius=4.0, only_a4=True)
     xy = qc["xy"]
@@ -291,7 +291,7 @@ def test_CRY_NEW_4_cut_and_project_and_inflation():
 
 
 def test_the_full_cut_holds_the_a4_cut_and_its_cosets_mirror():
-    """Cut and project of all of E8 (not only A4 = E8 cap V_5) on the 72-degree screen [CRY-NEW-4]: the points of glue
+    """Cut and project of all of E8 (not only A4 = E8 cap V_5) on the 72-degree screen [ONE-004]: the points of glue
     class 0 are the A4 cut, and inversion x -> -x sends class 1 onto class 4."""
     full = screen.cut_and_project(window=1.0, radius=2.0)
     a4 = screen.cut_and_project(window=1.0, radius=2.0, only_a4=True)
@@ -308,7 +308,7 @@ def test_the_full_cut_holds_the_a4_cut_and_its_cosets_mirror():
 def test_the_exact_maps_take_fractions_as_they_take_whole_numbers():
     """Pi_5, round, the link form, the own time and the day's windows are linear (the form quadratic): on half a root
     the exact Fraction paths give half (a quarter) of the integer paths. Edge cases: the period of Sigma mod 1 is 1, the
-    Smith form of no rows is empty, a float radius counts the coset ball as the exact one does [CRY-NEW-4, CRY-NEW-15]."""
+    Smith form of no rows is empty, a float radius counts the coset ball as the exact one does [ONE-004, ONE-015]."""
     for r in e8.ROOTS[:12]:
         h = [Fraction(x, 2) for x in r]
         assert screen.pi5(h) == tuple(Fraction(x, 2) for x in screen.pi5(r))
@@ -324,7 +324,7 @@ def test_the_exact_maps_take_fractions_as_they_take_whole_numbers():
     assert screen.a4_coset_ball_count(1, 2.0) == screen.a4_coset_ball_count(1, 2) > 0
 
 
-def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
+def test_ONE_015_two_way_modem_bijection_and_glue():
     """split/lift is a bijection on E8 (240 roots and |x|^2 <= 8 ball) with m fixing the Z/5 glue class of s."""
     # All 240 roots
     for r in e8.ROOTS:
@@ -379,7 +379,7 @@ def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
             pass
 
 
-def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
+def test_ONE_015_fibres_five_chi_and_neutrino_singlets():
     """Fibre sizes grow as A4, match five chi (1 point, 5 phases) and 20 neutrino singlets (all phase)."""
     fc2 = screen.fibre_counts(2)
     assert len(fc2) == 51
@@ -426,7 +426,7 @@ def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
     assert "reading" in pw["reading"].lower()
 
 
-def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
+def test_ONE_015_odd_half_D_and_sigma_lambda_blindness():
     """D = w - w^-1 has eigenvalues 2i sin(theta) while Sigma, Lambda, and projectors are invariant under w <-> w^-1."""
     oe = screen.odd_eigenvalues_on_parts()
     assert oe["b"]["eigenvalues"] == (0.0j,)

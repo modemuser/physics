@@ -1,18 +1,18 @@
 # Run 2783: the meeting's lights with headings at E12, and one coupling per light
 
-Budget two hours, one round. Built on runs 2781 and 2782 (CRY-NEW-565, CRY-NEW-566, modem.demodulation.meeting).
+Budget two hours, one round. Built on runs 2781 and 2782 (ONE-498, ONE-499, modem.demodulation.meeting).
 
 ## Searched first
 
 - `registry.py find`: "null roots E12" (0), "three photons heading" (0), "coupling per photon" (0), "positronium rate"
-  (0), "null heading" (1: CRY-NEW-245, run 2448: a light steps along a null heading d of the links, reflected to
+  (0), "null heading" (1: ONE-245, run 2448: a light steps along a null heading d of the links, reflected to
   P d = (sum d / 2)(1, 1, 1, 1) - d; opposites radiate two lights back to back, e_j and P e_j), "fine structure
-  reading point" (0), "three lights" (CRY-NEW-566), "fine structure" (CRY-NEW-32, CRY-2072, CRY-1985, CRY-1569: the
+  reading point" (0), "three lights" (ONE-499), "fine structure" (ONE-032, CRY-2072, CRY-1985, CRY-1569: the
   walk's fine structure, not alpha's reading).
-- `seen.py`: "null E12" (0), "three lights" (CRY-NEW-566, run 2782's notes), "positronium" (CRY-NEW-565, 566, 108),
+- `seen.py`: "null E12" (0), "three lights" (ONE-499, run 2782's notes), "positronium" (ONE-498, 566, 108),
   "alpha per light" (0), "ortho para" (0).
-- Beside it: CRY-NEW-523 (only +-u2 travel without ticking, i.e. T = 0 over the hop's period on 't mod 4'),
-  CRY-NEW-545 (radiation's two lights take headings e_j and P e_j from the roots), CRY-NEW-524 (the bracket's
+- Beside it: ONE-456 (only +-u2 travel without ticking, i.e. T = 0 over the hop's period on 't mod 4'),
+  ONE-478 (radiation's two lights take headings e_j and P e_j from the roots), ONE-457 (the bracket's
   C: E_a -> E_-a, H -> -H), modem.stack.e12_tick (E12's form G12 = E8 + (1 - J) on the four null links), links.py
   (heading, parity; the default order 'forward then mirror' moves no lone root in space, run 2435/2436).
 - New relative to them: the null list read in E12's form (not the observer's T = 0); a light's E8 content from E12's

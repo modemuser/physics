@@ -31,7 +31,7 @@ C_F = (N^2 - 1)/(2N) with N^2 - 1 the gluon roots plus the colour rank; the top'
 the borrowed one-loop step m(m) = M/(1 + C_F alpha_s/pi). The flavour-blind running scales all six by one factor
 between any two scales, so the ratios at "one scale" do not depend on which scale. The anchor is the package's
 alpha_s = strong_per_day/day = 1/10 (config), read at the Z mass: where the package reads its alpha_s is open
-(CRY-NEW-180), so this is the run's choice. The PDG table holds no alpha_s.
+(ONE-180), so this is the run's choice. The PDG table holds no alpha_s.
 
 The module stands on the machine's side (physics.math.kind): it reads the roots, their labels, the sides, the PDG
 table and config only. The comparison with modem.translation.screening is in its test.

@@ -15,10 +15,10 @@ new; names checked free with ls). One line added to `physics/sides.py`. No other
   tables give masses with multiplicities 1, 2, 2; "nothing singles out three of the ring's five places").
 - `seen.py triangle rolling pentagon clock`: BOT-066, BOT-214, BOT-215 (the old gate loops: triangle, pentagon, latch;
   gates are off the map), CRY-1154 (batch 14: the tick's five places see only the pentagon average of a static link
-  set; up (0.3804 x2, 0.2351 x2, 0) for a triangle of links), CRY-NEW-420 (run 2602: the two triangles from the side),
+  set; up (0.3804 x2, 0.2351 x2, 0) for a triangle of links), ONE-405 (run 2602: the two triangles from the side),
   CRY-1114, CRY-1168, CRY-1169.
-- `seen.py Coxeter element fused clock colour family product`: CRY-NEW-417 (run 2599: no power c^k keeps hypercharge),
-  CRY-NEW-419 (run 2600: c*^10 = W^10 t_family t_right t_weak).
+- `seen.py Coxeter element fused clock colour family product`: ONE-402 (run 2599: no power c^k keeps hypercharge),
+  ONE-404 (run 2600: c*^10 = W^10 t_family t_right t_weak).
 - Read: runs 2602, 2603, 2604 lab notes; `modem/families_from_the_side.py`, `modem/family_wheel.py`,
   `particles/family_ladder.py`, `machine/trinification.py`, `machine/two_ticks.py`, `particles/mixing.py`
   (`family_matrix`, `tick_profile`, `turn_factor`).

@@ -4,8 +4,8 @@ The TARGETS, each with its source (physics.data.published):
   1. space is flat: Omega_K = 0.0007 +- 0.0019 (Planck 2018 VI, Eq. 47b), from the package's expansion law;
   2. the matter dipole: the quasars' number-count dipole, 0.01554 (Secrest et al. 2021), against ~0.007 expected
      from the CMB's motion through Ellis and Baldwin's formula; the package reads the CMB dipole as motion
-     (observer.matter.thermo.moving, CRY-NEW-505) and must give the quasars' amplitude;
-  3. Sakharov's first step on the chronons: from the CP-even source, the CP-breaking radiation of a pair (CRY-NEW-545)
+     (observer.matter.thermo.moving, ONE-439) and must give the quasars' amplitude;
+  3. Sakharov's first step on the chronons: from the CP-even source, the CP-breaking radiation of a pair (ONE-478)
      moves baryon number (a guard for the matter excess, eta_10 = 6.104 +- 0.058, Fields et al. 2020);
   4. the rows the cosmology tests wait for are in physics.data (Planck's w0 and Omega_K, BICEP/Keck's r, de Salas's
      reheating bound, SH0ES's H0, DESI DR2's w0 wa and sum of masses, the observed abundances): a guard.
@@ -42,7 +42,7 @@ def test_the_quasar_dipole_is_the_packages() -> None:
                   "from the CP-even source when radiation breaks CP is not computed")
 def test_radiation_moves_baryon_number_from_the_even_source() -> None:
     """Target (Sakharov 1967, the first step toward eta_10 = 6.104 +- 0.058, Fields et al. 2020, Table IV): from the
-    CP-even source, with the meeting that radiates a pair into two headings (CP broken, CRY-NEW-545), baryon number
+    CP-even source, with the meeting that radiates a pair into two headings (CP broken, ONE-478), baryon number
     leaves zero."""
     from physics.modem.screen import chronons as chronons
     assert chronons.baryon_number_after_radiation(ticks=60) != 0

@@ -161,10 +161,10 @@ def standing(names: Iterable[str]) -> list[Root]:
     return [p.root for p in P.all_particles() if (dictionary.name(p) in names) or ("L0" in names and dictionary.name(p) in ("L", "Lbar") and p.charge == 0)]
 
 
-# ---- two standing doublets and the seesaw (runs 2315 to 2317; records CRY-NEW-44, CRY-NEW-47, CRY-NEW-52) -------------
+# ---- two standing doublets and the seesaw (runs 2315 to 2317; records ONE-044, ONE-047, ONE-052) -------------
 
 def standing_doublets() -> dict[str, list[Root]]:
-    """The two standing doublets (run 2315, CRY-NEW-44): the neutral L roots (both S^6 orbits of five, amplitudes carried
+    """The two standing doublets (run 2315, ONE-044): the neutral L roots (both S^6 orbits of five, amplitudes carried
     by the lifted tick) are H_d, the neutral Lbar roots H_u. Each stands still alone (no two of its roots add to a root).
     Put in: that the Q = 0 colourless L (resp. Lbar) roots stand; nothing selects them yet."""
     out: dict[str, list[Root]] = {}
@@ -221,7 +221,7 @@ def seesaw_day(G: float, orbit: int = 0) -> NDArray[np.float64]:
 
 
 def seesaw_kernel(orbit: int = 0, tol: float = 1e-8) -> int:
-    """Dimension of the kernel of the ring orbit's day on the neutral table: 8 (run 2317, CRY-NEW-47). Charged tables
+    """Dimension of the kernel of the ring orbit's day on the neutral table: 8 (run 2317, ONE-047). Charged tables
     have none, so only the neutral sector gets light states."""
     T = seesaw_table()
     return len(T) - int(np.linalg.matrix_rank(block(standing_day(ring_orbits()[orbit]), T, T), tol))

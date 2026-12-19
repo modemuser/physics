@@ -1,7 +1,7 @@
 # run2379: the ten-ball read as a rule: are other mass ratios balls too?
 
 ## Searched first
-CRY-NEW-164 (6 pi^5 = 6! V_10, chance 1.7 per cent in the full alphabet), config m_p/m_e = 6 pi^5. Package counts with
+ONE-164 (6 pi^5 = 6! V_10, chance 1.7 per cent in the full alphabet), config m_p/m_e = 6 pi^5. Package counts with
 ten: slots.all_slots() (ten slots, pairs of the five places), E10's rank, SO(10)'s vector (a family of sixteen is its
 spinor).
 

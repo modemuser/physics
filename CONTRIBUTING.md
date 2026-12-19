@@ -93,9 +93,11 @@ them there.
 
 ## 6. Branches and registry ids
 
-- Lines of work live on branches, one a line. On a branch, new records use placeholder ids (`CRY-NEW-1`, `DRAFT-...`),
+- Lines of work live on branches, one a line. On a branch, new records use placeholder ids (`ONE-NEW-1`, `DRAFT-...`),
   checked with `python3 scripts/registry.py check --branch`. At the merge, final ids are assigned
-  (`python3 scripts/registry.py next <rope>`) and `python3 scripts/registry.py check` must pass.
+  in the ONE series, `ONE-001`, `ONE-002`, ... with no gap (`python3 scripts/registry.py next <rope>` prints the next);
+  the series before it, `CRY-nnn` and the others, keep their ids, and `registry/one-ids.json` keeps the placeholder
+  each of the first ONE ids was written under and `python3 scripts/registry.py check` must pass.
 - Before a merge into `main`, the registry's open records (leads, questions, debts, open results) are read against
   the package as it stands. A record is settled only when a later record and a passing test, or a Lean theorem, carry
   the answer; one answered in part keeps its status and its open text is rewritten to what is still open; one that

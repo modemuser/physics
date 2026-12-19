@@ -21,9 +21,9 @@ The coordinator's search (brief, two sets of words, registry.py find and seen.py
   machine/world.py (World, Chronon), machine/loop.py (Loop, Roots, readers), machine/holons.py (HolonNet),
   modem/links.py (the link order: 't mod 4' "realigns with the day after 60 ticks"; the default 'forward then mirror'
   after 120), machine/reflect.py (sides: a chronon's day of squared bits, E = E_even + E_odd, "its energy"),
-  runs 2718, 2719, 2721 (CRY-NEW-512, 513; the CPT and arrow tests, read for the plates they build).
+  runs 2718, 2719, 2721 (ONE-446, 513; the CPT and arrow tests, read for the plates they build).
 
-What is new relative to them: no record asks which of the machine's fields are state; CRY-NEW-512/513 ask whether the
+What is new relative to them: no record asks which of the machine's fields are state; ONE-446/513 ask whether the
 step runs back under a reversal, not what the step needs to run at all.
 
 ## The rule tested, and the targets

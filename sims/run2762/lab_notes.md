@@ -1,8 +1,8 @@
 # Run 2762: where the universe's 1920 comes from
 
 ## Searched first
-- `registry/results/crystal.jsonl`: CRY-NEW-349 (1920 = 8 x 240 = 16 x 120 = |W(D5)|, a count match within H0's
-  0.6 per cent), CRY-NEW-352 (the put-in, read from Planck's H0: 1919.8 +- 11.9), CRY-NEW-552 (run 2761: H0 reached
+- `registry/results/crystal.jsonl`: ONE-334 (1920 = 8 x 240 = 16 x 120 = |W(D5)|, a count match within H0's
+  0.6 per cent), ONE-337 (the put-in, read from Planck's H0: 1919.8 +- 11.9), ONE-485 (run 2761: H0 reached
   with gravity_full_turn, not independent), CRY-576 (the walk on the 1920 light roots +-(n_j + e) of E12; the choice of
   steps is put in there), CRY-1102 and CRY-1135 (<W^15, H^6> of order 1920, explicitly W(D5)), CRY-645 (the last three
   simple roots of E12 permute the four links, S4).

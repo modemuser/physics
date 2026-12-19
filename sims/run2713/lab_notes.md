@@ -4,7 +4,7 @@
 
 - registry.py find: chandrasekhar, neutron star, tidal, degeneracy, magnetar, Tolman Oppenheimer, mass radius,
   white dwarf; seen.py: neutron star radius, white dwarf degeneracy.
-- Found: CRY-NEW-506 (run 2712: the end of the table, Maxium (146, 240), the bcc crystal at contact, a uniform
+- Found: ONE-440 (run 2712: the end of the table, Maxium (146, 240), the bcc crystal at contact, a uniform
   Newtonian ball of 16.4 km at 1.44 suns); CRY-140 (open, old map: the uniform-sphere energy argument for M_Ch in
   Lean, demoted to a top-down template); CRY-445/446/447 (parked archives of the same); COS-014, COS-015 (parked: a
   star at rest, the heaviest star the push can hold); QUA-110 (parked: the push of like bodies that cannot share a
@@ -14,7 +14,7 @@
 - Nothing on: the Fermi counting of a gas of electrons as a pressure, white dwarfs, Sirius B, the interior equation
   with pressure, a mass-radius curve, J0740+6620, tidal deformability, the crust's shear modulus, magnetar QPOs.
 
-New relative to CRY-NEW-506: pressure (electrons counted by the sixteen's two modes; the Coulomb lattice by Ewald's
+New relative to ONE-440: pressure (electrons counted by the sixteen's two modes; the Coulomb lattice by Ewald's
 sum), the interior equation derived from the package's Einstein tensor with a perfect-fluid source, the white dwarf
 check, the full mass-radius curve with the count's hard core at contact, the tidal Love number, the stability of
 Maxium against electron capture in the electron sea, and the torsional modes of a whole-solid star.
@@ -23,7 +23,7 @@ dispersion's far view), not a uniform-sphere energy estimate.
 
 ## What is tested, and why
 
-The idea (CRY-NEW-506): a compact star is a solid of Maxium nuclei in a sea of electrons, squeezed by its own gravity.
+The idea (ONE-440): a compact star is a solid of Maxium nuclei in a sea of electrons, squeezed by its own gravity.
 To test it the package needs a pressure, an interior equation and the star's numbers against what is measured.
 The machinery is checked first on white dwarfs, where the same equations with electrons are textbook and measured.
 

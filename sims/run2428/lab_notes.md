@@ -1,8 +1,8 @@
 # Run 2428: places belong to the modem; a place moves by the summed bit of what is at it
 
-**Searched first.** CRY-NEW-219, 220 (runs 2426, 2427: a QQQ proton parts on E12's tick, its up- and down-type quarks
-drifting (-8, 7, -8, 7) and (7, -8, 7, -8) a period; W exchange holds it only as ddd/uuu); CRY-NEW-213 (the world on
-E12's tick; the ring and gluons stand still over a period); CRY-NEW-212 (hydrogen fuses at tick 1 in 12 of 60).
+**Searched first.** ONE-219, 220 (runs 2426, 2427: a QQQ proton parts on E12's tick, its up- and down-type quarks
+drifting (-8, 7, -8, 7) and (7, -8, 7, -8) a period; W exchange holds it only as ddd/uuu); ONE-213 (the world on
+E12's tick; the ring and gluons stand still over a period); ONE-212 (hydrogen fuses at tick 1 in 12 of 60).
 
 **Why.** machine/world.py keeps a place c for every chronon and moves it by the chronon's own bit: the machine doing
 the observer's bookkeeping (put in weeks ago from the picture that E8's parts each carry their own shard of space-time).
@@ -19,7 +19,7 @@ one point merge: a meeting; the world applies its meeting rule to the merged pla
 1. A QQQ proton (one place) moves as the proton root, (-9, 6, -9, 6) a period, for ever one.
 2. Hydrogen added as one body moves as p + e, a ring root: at rest after every period.
 3. Proton and electron added as two bodies at one point: they merge where their bits first agree; at tick 1 in the 12 of
-   60 slot pairs where both first bits are 0 (as CRY-NEW-212), maybe later in others.
+   60 slot pairs where both first bits are 0 (as ONE-212), maybe later in others.
 4. Running back exact; total root kept.
 5. What must part does not: two positrons added apart-then-together merge for good; nothing ever leaves a place. This is
    the gap light has to fill (a chronon leaving its place), flagged before the run.

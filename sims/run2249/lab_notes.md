@@ -5,8 +5,8 @@ $\Pi_5 = \Phi_5^{-1} \circ P_{V_4}$) onto the 5-fold quasicrystal screen $V_{5,1
 and the 240 roots of $E_8$ to see what pattern of $\chi$ they ask for.
 
 ## Searched first
-Prior searches in `run2246` to `run2248` (`CRY-2077`, `CRY-2079`, `CRY-2087`, `CRY-NEW-4`, `CRY-NEW-5`, `CRY-NEW-6`).
-- On file: forward 3D shapes and overlaps (`run2248`, `CRY-NEW-6`); hydrogen 1s, 2s, 2p on Fock's sphere (`CRY-2077`).
+Prior searches in `run2246` to `run2248` (`CRY-2077`, `CRY-2079`, `CRY-2087`, `ONE-004`, `ONE-005`, `ONE-006`).
+- On file: forward 3D shapes and overlaps (`run2248`, `ONE-006`); hydrogen 1s, 2s, 2p on Fock's sphere (`CRY-2077`).
 - Not on file: pulling 3D $\rho_{1s}, \rho_{2s}, \psi_{2s}$ backward through $v_{C_4}$ and $\Pi_5$ onto $V_{5,1}$,
   $V_3$, the 5 glue cosets, and the 7 standard-model root classes of $E_8$.
 

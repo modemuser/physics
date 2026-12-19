@@ -1,6 +1,6 @@
 # Run 2427: exchange as a chronon; does a QQQ proton hold on E12's tick?
 
-**Searched first.** CRY-NEW-219 (run 2426: a QQQ proton parts on E12's tick, up-types (-8, 7, -8, 7) a period, the
+**Searched first.** ONE-219 (run 2426: a QQQ proton parts on E12's tick, up-types (-8, 7, -8, 7) a period, the
 down-type (7, -8, 7, -8)); run 2425 (emission of theta withdrawn: theta is a Qbar); seesaws.w() (isospin is one seesaw);
 the fuse meeting (CRY-973). Checked today: colour goes round the proton's triangle on every tick (a 3-cycle, period 3);
 the quarks share Y and differ in T3; q_u + w = q_d and q_d - w = q_u with <q, +-w> = -1, colour kept.

@@ -1,7 +1,7 @@
 # run2391: what the machine says of the proton against the electron
 
 ## Searched first
-CRY-NEW-165 (m_p/m_e = 6 pi^5 as the ten-ball: a count match, chance 0.23 at size 8 by the hostile read, CRY-NEW-171),
+ONE-165 (m_p/m_e = 6 pi^5 as the ten-ball: a count match, chance 0.23 at size 8 by the hostile read, ONE-171),
 matter.seesaws (proton(k), electron(k), neutron(k) on the slots), few_body._own (a root's own day: sum of its day bits
 squared).
 ## Question (asked 13 Dec): should m_p/m_e be a machine number? Asked of the machine before arguing.

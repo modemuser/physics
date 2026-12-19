@@ -267,14 +267,14 @@ def test_target_e10s_root_multiplicities_at_level_one_are_the_partitions_in_eigh
                   "shifts it, CRY-053), but nothing reads its growth as the observer's arrow (physics.modem.stack has no arrow)")
 def test_target_the_stacks_growth_is_the_observers_arrow() -> None:
     """The modem's arrow (the owner's reading, 16 Dec): the stack only grows along delta, and its growth is the
-    arrow the observer reads: the second law's count, which rises from the start both ways on the raster (CRY-NEW-515),
+    arrow the observer reads: the second law's count, which rises from the start both ways on the raster (ONE-449),
     is the level the stack has reached."""
     from physics.modem import stack
     arrow = getattr(stack, "arrow_of_levels")
     assert arrow(30) > arrow(0)
 
 
-@expected_failure("the package counts no orbit in hyperbolic space: E10's chamber has finite volume (CRY-NEW-526), "
+@expected_failure("the package counts no orbit in hyperbolic space: E10's chamber has finite volume (ONE-459), "
                   "but no function measures the observer's volume")
 def test_target_the_observers_measure_is_hyperbolic_volume() -> None:
     """The observer's measure is the volume of hyperbolic space (n - 1 dimensions at E_n): a ball of radius r holds

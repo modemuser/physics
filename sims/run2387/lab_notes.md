@@ -1,8 +1,8 @@
 # run2387: does the slot exclusion give a three-body term?
 
 ## Searched first
-CRY-NEW-173 (the Tjon line misses: something must cost He-4 more than the triton beyond pairs; a repulsive three-body
-term would, 4 triples against 1), CRY-NEW-170 (no three disjoint slots; one pair splits 54, 42, 30 w at b = 0, 1, 2),
+ONE-173 (the Tjon line misses: something must cost He-4 more than the triton beyond pairs; a repulsive three-body
+term would, 4 triples against 1), ONE-170 (no three disjoint slots; one pair splits 54, 42, 30 w at b = 0, 1, 2),
 matter.seesaws.ground_pull. The day product is quadratic (pairs only) and E8 has no cubic invariant, so a three-body
 term can come only from the exclusion or the walk.
 ## What is tested

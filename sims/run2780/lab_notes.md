@@ -3,7 +3,7 @@
 Branch run/2780 from cloud (aebf03fc) with run/2779 (1f46de33) merged in (cloud did not hold it yet). Budget 90 min, one
 round.
 
-The owner, 17 Dec: "try the odd reading for the electron". Run 2779 (CRY-NEW-563) found every reading the package has
+The owner, 17 Dec: "try the odd reading for the electron". Run 2779 (ONE-496) found every reading the package has
 even under the seesaw's flip r -> -r (q^2, alpha(u) = (1 - u^2)/120, 4 E_e E_o, the swing, gravity's E(a) = E(-a)), so
 the electron came out with the proton's mass. The 1836 needs a reading odd under the flip.
 
@@ -11,10 +11,10 @@ the electron came out with the proton's mass. The 1836 needs a reading odd under
 
 - `registry.py find`: "odd reading" (4 records, all on the tick's other side and orders: CRY-1003, CRY-968, CRY-967,
   CRY-961; none a mass reading), "shares swap" (0), "electron proton ratio" (0), "atanh electron" (0), "omega over alpha
-  electron" (0), "day sum electron" (0), "1836" (29: CRY-NEW-563 run 2779, CRY-NEW-562 the mass scale, CRY-NEW-178 the
-  mirror roots of equal weight, CRY-NEW-165 withdrawn ten-ball, CRY-NEW-163, -164, -171 the 6 pi^5 count match,
-  CRY-NEW-23 single-k eigenvalue ratios miss), "muon electron ratio" (0), "lepton masses" (CRY-NEW-101 open: the muon
-  and tau gaps 22.97 and 12.16 ticks of E12's stretch; the Koide records CRY-NEW-422 to -434).
+  electron" (0), "day sum electron" (0), "1836" (29: ONE-496 run 2779, ONE-495 the mass scale, ONE-178 the
+  mirror roots of equal weight, ONE-165 withdrawn ten-ball, ONE-163, -164, -171 the 6 pi^5 count match,
+  ONE-023 single-k eigenvalue ratios miss), "muon electron ratio" (0), "lepton masses" (ONE-101 open: the muon
+  and tau gaps 22.97 and 12.16 ticks of E12's stretch; the Koide records ONE-407 to -434).
 - `seen.py`: "odd seesaw" (0), "shares swap" (2: run 1291's Doppler shares, and the Lean PairOfChi line "read along the
   other way, the shares swap", a change of sign of amount and direction; neither a mass), "N = alpha/omega electron" (0),
   "electron proton mass ratio" (1, run 2325, the Bohr radius scaling), "mercator electron" (0).
@@ -119,7 +119,7 @@ u = -1/4.
 What this says: the odd readings the package can form on one seesaw are of three kinds, the shares (powers of N, which
 the swap inverts), the day sum (whole numbers +-3, counted in halvings), and the hand (even). None of them carries
 log 1836 = 7.515 without a free exponent. With run 2779 (no even reading tells the ends apart) the seesaw alone does not
-give m_p/m_e; the lead stays the proton read off the seesaw, as three quarks (CRY-NEW-178: the 1836 is binding).
+give m_p/m_e; the lead stays the proton read off the seesaw, as three quarks (ONE-178: the 1836 is binding).
 
 ## Slips
 

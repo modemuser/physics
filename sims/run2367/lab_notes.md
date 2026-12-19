@@ -1,9 +1,9 @@
 # run2367: what pushes the spin-zero pair loose: the size of the spin split
 
 ## Searched first
-registry: "dineutron singlet", "spin split triplet": nothing on the nucleon pair's split. CRY-NEW-147 (the table needs
-g_s/g_t = 0.68 and the triton's pull about 0.84 of the deuteron's), CRY-NEW-148 (the day's channels: around the mean
-30 w a split of +/-(24 - 12 b)), CRY-NEW-150 (SU(4) exact: t/d 3.85, He-4/d 8.98, but the spin-zero pair binds).
+registry: "dineutron singlet", "spin split triplet": nothing on the nucleon pair's split. ONE-147 (the table needs
+g_s/g_t = 0.68 and the triton's pull about 0.84 of the deuteron's), ONE-148 (the day's channels: around the mean
+30 w a split of +/-(24 - 12 b)), ONE-150 (SU(4) exact: t/d 3.85, He-4/d 8.98, but the spin-zero pair binds).
 
 ## Not charge
 The dineutron has no charge and is still loose; in helium-4 the protons' light costs about 0.8 MeV of 28.3. So the push

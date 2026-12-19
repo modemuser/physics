@@ -5,19 +5,19 @@ Code: `physics.particles.pmns_tick`, test `physics/tests/particles/test_pmns_tic
 
 ## Searched first
 
-`registry.py find tick neutrino` (0), `find lonely chronon` (3: CRY-1832, CRY-2044, CRY-NEW-34; none on mixing),
-`find tribimaximal` (4: MAT-090, CRY-1193, CRY-1227, CRY-NEW-409), `find tick mixing` (0), `find half-day exchange` (4:
+`registry.py find tick neutrino` (0), `find lonely chronon` (3: CRY-1832, CRY-2044, ONE-034; none on mixing),
+`find tribimaximal` (4: MAT-090, CRY-1193, CRY-1227, ONE-394), `find tick mixing` (0), `find half-day exchange` (4:
 CRY-966, CRY-968, CRY-971, CRY-997), `find neutrino tick evolution` (0), `find weak isospin tick swap` (0), `find photon
-one frame meets` (0), `find PMNS` (18: CRY-351, CRY-NEW-395, CRY-1007, CRY-1783, CRY-1785, ...); `seen.py tick PMNS`
-(19 lines: MAP rows of CRY-NEW-395, CRY-1007, CRY-351). What stands and is not repeated:
+one frame meets` (0), `find PMNS` (18: CRY-351, ONE-380, CRY-1007, CRY-1783, CRY-1785, ...); `seen.py tick PMNS`
+(19 lines: MAP rows of ONE-380, CRY-1007, CRY-351). What stands and is not repeated:
 
-- CRY-NEW-409 (run 2586, `particles.pmns_turn`): the charged leptons' half of TBM is forced (signed circulant, one S3);
+- ONE-394 (run 2586, `particles.pmns_turn`): the charged leptons' half of TBM is forced (signed circulant, one S3);
   the neutrinos' Klein split, the 1/DAY turn and the phase are put in; exact no-go: no element of W(E8) keeping the
   family roots turns them by 1/DAY (signed permutations: quarters and sixths). The mu row (1/6, 1/3, 1/2) gives
   delta = 1.573 pi +- 0.039 pi at the measured angles. This run reuses its Fourier basis F, the exchange E, the Klein
   basis and the type-I table.
-- CRY-NEW-395 (run 2581, `particles.mixing`): each Dirac table repeats on every even tick of the day (tick_profile).
-- CRY-NEW-397 (run 2584, `particles.pmns_guesses`): the guess and its angle helpers (angles, pull, chi2, jarlskog).
+- ONE-380 (run 2581, `particles.mixing`): each Dirac table repeats on every even tick of the day (tick_profile).
+- ONE-382 (run 2584, `particles.pmns_guesses`): the guess and its angle helpers (angles, pull, chi2, jarlskog).
 - CRY-1832: a lonely chronon's root has period DAY under E8's Coxeter element.
 
 New here: the tick itself (the lifted tick of `particles.feynman`, the day's element) used as time evolution on the

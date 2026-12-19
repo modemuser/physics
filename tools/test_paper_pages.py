@@ -76,8 +76,7 @@ def test_no_level_line_in_the_text() -> str | None:
         checked += 1
         t = open(path, encoding="utf-8").read()
         bad += [f"{name}: {s[:40]}" for s in sentences if s in t]
-    if checked == 0:
-        return "skip: no built paper pages in site/"
+    assert checked > 0, "no built paper pages in site/"
     assert not missing, f"partial site/ build, missing: {missing}"
     assert not bad, bad
     return None
@@ -100,8 +99,7 @@ def test_a_sized_bracket_with_a_power_stretches() -> str | None:
     # and every sized bracket keeps its form: without it a closing bracket is spaced as an opening one ("space in them")
     formless = re.compile(r"<mo(?![^>]*\bform=)[^>]*\bminsize=")
     paths, missing = _paper_and_book_paths()
-    if not paths:
-        return "skip: no built paper pages in site/"
+    assert paths, "no built paper pages in site/"
     assert not missing, f"partial site/ build, missing: {missing}"
     bad = []
     for path in paths:
@@ -134,8 +132,7 @@ def _wide_spaces_at_top(math_inner: str) -> int:
 
 def test_no_display_formula_is_set_side_by_side_in_one_piece() -> str | None:
     paths, missing = _paper_and_book_paths()
-    if not paths:
-        return "skip: no built paper pages in site/"
+    assert paths, "no built paper pages in site/"
     assert not missing, f"partial site/ build, missing: {missing}"
     bad = []
     for path in paths:
@@ -152,8 +149,7 @@ def test_no_display_formula_is_set_side_by_side_in_one_piece() -> str | None:
 def test_bars_have_no_space_inside() -> str | None:
     pat = re.compile(r"<mo(?![^>]*\blspace=\"0\")[^>]*>(?:\||\u2225|\u2016)</mo>")
     paths, missing = _paper_and_book_paths()
-    if not paths:
-        return "skip: no built paper pages in site/"
+    assert paths, "no built paper pages in site/"
     assert not missing, f"partial site/ build, missing: {missing}"
     bad = []
     for path in paths:
@@ -181,8 +177,7 @@ def test_the_pdfs_link_the_site() -> str | None:
         text = data + b"".join(_inflate(m.group(1)) for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S))
         assert b"physics.misera.org" in text, f"{level}.pdf does not link the site (stale build?)"
         assert not re.search(rb"github\.com/modemuser/physics(?![/\w])", text), f"{level}.pdf links the repository as its home"
-    if checked == 0:
-        return "skip: paper/*.pdf not built (levels.tex checked)"
+    assert checked > 0, "paper/*.pdf not built (levels.tex checked)"
     assert not missing, f"partial PDF build, missing: {missing}"
     return None
 

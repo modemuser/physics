@@ -308,7 +308,7 @@ def test_page_curve_over_the_evaporation() -> None:
     assert all(a < b for a, b in zip(times, times[1:]))
     k_turn = max(range(n + 1), key=lambda k: S[k])
     assert k_turn == n // 2 and abs(times[k_turn] / ev.lifetime(M0) - ev.page_time_share()) < 1e-12
-    assert S[-1] == 0 and all(a < b for a, b in zip(S[: k_turn + 1], S[1: k_turn + 1]))
+    assert S[0] == 0 and S[-1] == 0 and all(a < b for a, b in zip(S[: k_turn + 1], S[1: k_turn + 1]))
     assert all(a > b for a, b in zip(S[k_turn:], S[k_turn + 1:]))
 
 

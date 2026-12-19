@@ -57,6 +57,7 @@ from physics.modem.translation.angular_momentum import screen_spin
 from physics.modem.screen import U2, five_chi
 from physics.modem.screen import feynman
 from physics.observer import dictionary
+from physics.observer.spacetime import higher
 
 N_ROOTS = len(ROOTS)
 CARTAN_SCALE = 6          # 6 Q is whole on every root (the photon's weights 1/6 and 1/2)
@@ -264,7 +265,8 @@ def coupling_readings() -> dict[str, tuple[Fraction, int]]:
                        the walk's own Green function summed over its four poles;
     heaviside-lorentz  e^2 = 4 pi alpha: the vertex of 1/q^2 at one pole, QED's convention.
     None is forced: no computation passes a corner of the photon's roots (root space, E8) into K_walk (space, E12)."""
-    return {"gaussian": (Fraction(1), 0), "walk kernel": (Fraction(1), 1), "heaviside-lorentz": (Fraction(4), 1)}
+    return {"gaussian": (Fraction(1), 0), "walk kernel": (Fraction(1), 1),
+            "heaviside-lorentz": higher.sphere_area_coeff(higher.space_dim(12))}
 
 
 def one_loop_per_alpha(a2: Fraction | float, reading: str) -> float:

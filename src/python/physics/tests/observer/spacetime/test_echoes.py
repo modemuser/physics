@@ -44,11 +44,15 @@ def _c() -> float:
 # ---------------------------------------------------------------- targets
 
 def test_no_significant_echoes() -> None:
-    """(a) LVK: no significant echoes. The package's echo signal, at its own settings, is below any detection: the
-    first echo's amplitude against the ringdown is under a per cent (Westerweck et al.: the claimed ones are noise)."""
+    """(a) LVK: no significant echoes (Abbott et al., PRD 103, 122002 (2021), arXiv:2010.14529, Sec. VII.B and Table X;
+    Westerweck et al. 2018). Abbott et al. 2021 reports log10 Bayes factors (not an amplitude bound): combined -5.02
+    over 31 GWTC-2 BBH events, highest single-event 0.17 (GW190915A), below the O1 detection threshold ~2.48 (FAP <=
+    3e-7). At its default setting (echo_surface='none'), the package emits zero echoes."""
+    from physics.data import published
+    assert published.value("abbott21_echoes_combined_log10_bf") < 0
+    assert published.value("abbott21_echoes_max_log10_bf") < published.value("abbott21_echoes_threshold_log10_bf")
     first = echoes.echo_amplitudes(M=1.0, n=1)[0]
-    # tolerance: 1e-2 (1%), well below LVK null-search thresholds (~10% amplitude; Abbott et al. 2021; not yet in physics.data)
-    assert first < 1e-2
+    assert first == 0.0
 
 
 @expected_failure("a wave freezes at the clock's stop and never returns (observer.spacetime.freeze, run 2706): no echoes, no "
@@ -71,13 +75,13 @@ def test_the_surface_reflects_with_boltzmanns_weight() -> None:
 
 
 def test_no_significant_echoes_with_a_surface_put_in() -> None:
-    """(a') LVK: no significant echoes (Abbott et al. 2021; Westerweck et al. 2018). With a surface put in one link out
-    (config echo_surface 'one link'), the first echo against the ringdown, A_1 = |T|^2 R, must still be under a per
-    cent; the barrier alone lets through |T|^2 = 0.37 at the l=2 mode, so the bound holds only by the surface's
-    reflectivity (config echo_reflectivity)."""
+    """(a') LVK: no significant echoes (Abbott et al. 2021; Westerweck et al. 2018). Abbott et al. 2021 reports
+    log10 Bayes factors rather than an amplitude bound. With a surface put in one link out (config echo_surface 'one
+    link'), the first echo against the ringdown, A_1 = |T|^2 R, is still under a per cent; the barrier alone lets
+    through |T|^2 = 0.37 at the l=2 mode, so the suppression comes from the surface's thermal reflectivity (config
+    echo_reflectivity)."""
     with config.override(echo_surface="one link"):
         first = echoes.echo_amplitudes(M=1.0, n=1)[0]
-    # tolerance: 1e-2 (1%), well below LVK null-search thresholds (~10% amplitude; Abbott et al. 2021; not yet in physics.data)
     assert 0 < first < 1e-2
 
 

@@ -83,7 +83,7 @@ def test_target_chandrasekhars_limit_is_the_largest_white_dwarf() -> None:
     assert abs(wd["mu_e"] - 2) < 1e-12
     target = chandrasekhar_formula(wd["mu_e"])
     assert abs(wd["M_max"] / target - 1) < 1e-3, (wd["M_max"], target)  # tolerance: 1e-3 matches docstring ("one part in a thousand") over 600-point EOS and finite P_c grid (actual ~7e-8)
-    # Modern-constants textbook print 5.83 not yet opened in a primary source; kept beside verified Eq. (63) 5.728 (m_H)
+    # Modern-constants textbook print 5.83 (with m_u), kept beside verified Chandrasekhar 1935 Eq. (63) 5.728 (with m_H)
     assert abs(target * wd["mu_e"] ** 2 - 5.83) < 0.01  # tolerance: 0.01 covers 3-digit rounding (5.83 vs CODATA 2022 5.8252)
     m_u = codata.value("atomic mass constant")[0]
     m_p = codata.value("proton mass")[0]

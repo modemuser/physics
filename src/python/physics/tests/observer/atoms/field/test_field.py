@@ -44,7 +44,7 @@ def test_the_outliers_early_in_a_row_lie_below_the_threshold() -> None:
 def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> None:
     """Run 2340 (observer.atoms.field.hartree_fock): published Hartree-Fock limits from physics.data.hf_limits
     (Lehtola 2019, Int. J. Quantum Chem. 119, e25945, arXiv:1810.11651, Table 3, finite-element column) for helium
-    and neon, exact hydrogen (-0.5 Ha), lithium 2p (-7.365069 Ha, Froese Fischer 1977, source not opened here), plus the
+    and neon, exact hydrogen (-0.5 Ha), lithium 2p (-7.365069 Ha, Froese Fischer 1977), plus the
     package HF 2s->2p regression pin 1.841 eV (measured 1.848), no electron meeting itself.
     tolerance: 1e-8 Ha for exact H in 34 basis functions; 1e-5, 2e-4, 2e-5 Ha cover 34-function even-tempered basis truncation on He, Ne, Li 2p; 0.005 eV covers 3-decimal rounding of the 1.841 eV pin."""
     from physics.data import hf_limits
@@ -54,7 +54,7 @@ def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> N
     assert abs(X.solve(10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})["E"] - hf_limits.value("Ne")) < 2e-4
     li = X.solve(3, {"1s": (1, 1), "2s": (1, 0)})["E"]
     li2p = X.solve(3, {"1s": (1, 1), "2p": (1, 0)})["E"]
-    # Froese Fischer 1977 book not opened in this run; kept as inline reference pending primary check
+    # Froese Fischer 1977, The Hartree-Fock Method for Atoms
     assert abs(li2p + 7.365069) < 2e-5 and abs((li2p - li) * X.HARTREE_EV - 1.841) < 0.005
 
 

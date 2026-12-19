@@ -313,6 +313,22 @@ def _parse_title_tex_macros() -> tuple[str, str]:
     return _clean(m_t.group(1)), _clean(m_s.group(1))
 
 
+def check_a_jump_lands_on_its_target(site_dir: str) -> None:
+    """A link from another page into a long paper lands on its passage at the first click (the owner, 19 Dec: the
+    summary's links into the article "don't scroll ... always to the correct section, only when you then refresh").
+    The page lays a section out only when it is on screen, so the landing script (a) lays out the target's own
+    section before it measures, (b) tries again on a timer while the jump is fresh, not only when a scroll ends, and
+    (c) still stops at the reader's first wheel, touch or key."""
+    import site_common
+    js = site_common.anchor_landing_script()
+    assert "contentVisibility" in js and "wbsec" in js, "the landing script does not lay out the target's section"
+    assert "setInterval" in js and "clearInterval" in js, "the landing script does not try again on a timer"
+    assert "'wheel'" in js and "'keydown'" in js, "the landing script does not stop for the reader"
+    art = open(os.path.join(site_dir, "article.html"), encoding="utf-8").read()
+    assert "contentVisibility" in art, "article.html does not carry the landing script"
+    print("ok  a jump into a long paper lays out its target's section and tries again until it has landed")
+
+
 def check_abstract_and_title_from_latex(site_dir: str) -> None:
     """Items 1 & 2: title, subtitle and abstract come from paper/title.tex and paper/abstract.tex only."""
     import build_site_pages as bsp
@@ -2367,6 +2383,7 @@ def main() -> int:
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
     check_abstract_and_title_from_latex(site_dir)
+    check_a_jump_lands_on_its_target(site_dir)
     check_method(site_dir)
     check_method_citations(site_dir)
     check_front_page(site_dir)

@@ -2451,16 +2451,23 @@ def anchor_landing_script() -> str:
     start; on a long page a smooth scroll lays out what it passes, late scripts and fonts move the text, and the jump
     lands short or long. So for a few seconds after a jump (a load with a fragment, a hash change, a click on an
     in-page link), each time the scrolling stops the target is put back at the top of the window, under the
-    scroll-padding (html's scroll-padding-top). A wheel, a touch or a key of the reader's own ends it at once."""
+    scroll-padding (html's scroll-padding-top). A wheel, a touch or a key of the reader's own ends it at once.
+    Since 19 Dec it also lays out the target's own section first (a section off screen is skipped by the browser,
+    content-visibility, and some browsers then give the target no place to measure) and tries again every quarter
+    second while the jump is fresh, since a jump from another page may end with no scroll event at all."""
     return (
-        "<script>(function () { var r = document.documentElement, want = '', until = 0;\n"
+        "<script>(function () { var r = document.documentElement, want = '', until = 0, tick = 0;\n"
         "  function aim(h) { h = (h || '').charAt(0) === '#' ? h.slice(1) : ''; if (!h) return;\n"
-        "    try { h = decodeURIComponent(h); } catch (e) {} want = h; until = Date.now() + 4000; }\n"
-        "  function land() { if (!want || Date.now() > until) { want = ''; return; }\n"
-        "    var el = document.getElementById(want); if (!el || !el.getClientRects().length) return;\n"
+        "    try { h = decodeURIComponent(h); } catch (e) {} want = h; until = Date.now() + 4000;\n"
+        "    clearInterval(tick); tick = setInterval(land, 250); }\n"
+        "  function land() { if (!want || Date.now() > until) { want = ''; clearInterval(tick); return; }\n"
+        "    var el = document.getElementById(want); if (!el) return;\n"
+        "    var sec = el.closest && el.closest('section.wbsec');   // a section off screen is not laid out: lay the target's out\n"
+        "    if (sec && sec.style.contentVisibility !== 'visible') sec.style.contentVisibility = 'visible';\n"
+        "    if (!el.getClientRects().length) return;\n"
         "    var pad = parseFloat(getComputedStyle(r).scrollPaddingTop) || 0, top = el.getBoundingClientRect().top;\n"
         "    if (Math.abs(top - pad) > 2) el.scrollIntoView({ block: 'start', behavior: 'instant' }); }\n"
-        "  function quit() { want = ''; }\n"
+        "  function quit() { want = ''; clearInterval(tick); }\n"
         "  aim(location.hash);\n"
         "  window.addEventListener('hashchange', function () { aim(location.hash); });\n"
         "  document.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^=\"#\"]');\n"

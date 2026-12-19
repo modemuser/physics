@@ -114,7 +114,7 @@ def test_the_machine_has_a_compton_channel() -> None:
             if (a2, b2) not in elastic and energy(a2) + energy(b2) == energy(a) + energy(b):
                 moved[energy(a2) - energy(a)] += size
     assert moved and all(moved[k] == moved[-k] for k in moved)
-    assert max(moved) == 15 and min(moved) == -15 and sum(v for k, v in moved.items() if k) > 0
+    assert max(moved) == 15 and min(moved) == -15 and moved[0] == 20640 and sum(v for k, v in moved.items() if k) == 79360
 
 
 def test_through_the_modem_momentum_is_a_cross_term_of_two_clocks() -> None:

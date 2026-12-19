@@ -4895,5 +4895,26 @@
     "records": [],
     "runs": [],
     "note": "Expected failure: cf. H-049; no derived PMNS mixing angles or neutrino mass-squared splittings."
+  },
+  {
+    "id": "H-209",
+    "name": "Antihydrogen falls towards the Earth (ALPHA-g)",
+    "kind": "value",
+    "module": "physics.observer.spacetime.antimatter",
+    "test": "src/python/physics/tests/observer/spacetime/test_antimatter.py::test_antihydrogen_falls_as_alpha_g_measured",
+    "tier": 1,
+    "source": "ALPHA Collaboration (E. K. Anderson et al.), Nature 621, 716-722 (2023), doi:10.1038/s41586-023-06527-1 (read in the open-access full text, 20 Dec 2026).",
+    "statement": "The local gravitational acceleration of antihydrogen is directed towards the Earth, (0.75 +- 0.13 (statistical + systematic) +- 0.16 (simulation)) g; repulsive gravity of 1 g is ruled out.",
+    "cost": "days",
+    "source_status": "checked",
+    "cites": [],
+    "state": "filled",
+    "records": [
+      "ONE-NEW-1"
+    ],
+    "runs": [
+      2800
+    ],
+    "note": "Reached for one body on one line of the net: the walk's antiparticle branch falls as its particle branch does. The bound atom was not built."
   }
 ]

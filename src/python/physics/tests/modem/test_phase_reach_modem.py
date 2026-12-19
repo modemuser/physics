@@ -17,6 +17,18 @@ from physics.tests.targets import expected_failure, run_module
 LEVELS = range(2, 7)           # l = 2 .. 6 letters of the event of two (|S(2^6)| = 655 320 icosians)
 
 
+def test_projective_nonbacktracking_words_are_distinct_without_dedup() -> None:
+    """LPS Bruhat-Tits tree: non-backtracking words starting from the 60 projective units U / {+-1} are already
+    distinct in PU(2) with |S~(2^l)| = 60 (4^(l+1) - 1)/3; checked explicitly with np.unique on l = 0..3."""
+    for l in range(4):
+        dirs = reach.directions(l)
+        want = 60 * (4 ** (l + 1) - 1) // 3
+        assert len(dirs) == want, (l, len(dirs), want)
+        assert len(np.unique(np.round(dirs, 12), axis=0)) == want, l
+    assert len(reach.projective_units()) == 60
+    assert reach.median_constant() == reach.median_constant()
+
+
 def test_target_PS_1_1_the_golden_gates_lie_in_the_ring_and_their_circuits_are_distinct() -> None:
     """PS (1.1): with C the 60 units of the ring modulo +-1 and T60 = (2 + phi) i + j + k, an icosian of norm 7 + 5 phi
     (prime, N = 59), the circuits c0 T c1 T ... T ct (interior c_j != 1) are N(t) = |C|^2 (|C| - 1)^(t - 1) distinct

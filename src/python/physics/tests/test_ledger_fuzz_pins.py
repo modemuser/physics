@@ -16,6 +16,7 @@ Run: PYTHONPATH=src/python .venv/bin/python -m physics.tests.test_ledger_fuzz_pi
 from __future__ import annotations
 
 import ast
+from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,10 @@ PINS_OF = "test_ledger_fuzz"  # full 79-setting fuzzing sweep lives at level 2 i
 ROOT = Path(__file__).resolve().parents[4]
 FUZZ_TOOL = ROOT / "tools" / "fuzz_ledger.py"
 PIN_SETTING = "family_phase_unit"
+PIN_MODULES: tuple[str, ...] = (
+    "physics.tests.observer.particles.test_koide_table",
+    "physics.tests.observer.particles.test_neutrino_table",
+)
 
 
 def _load_fuzz_tool() -> Any:
@@ -76,6 +81,32 @@ def test_family_phase_unit_turn_moves_koide_and_neutrino_tables() -> None:
     cmp_red = fl._compare_module(base, broken, "synthetic")
     assert not cmp_delta["red"] and len(cmp_delta["deltas"]) == 1, cmp_delta
     assert cmp_red["red"] == ["synthetic::test_probe (ok -> FAIL)"], cmp_red
+
+    pset = f"{PIN_SETTING}={config.format_setting_value('turn')}"  # type: ignore[attr-defined]
+    jobs: list[tuple[str, str | None]] = []
+    for mod in PIN_MODULES:
+        jobs.append((mod, None))
+        jobs.append((mod, pset))
+    results: dict[tuple[str, str | None], dict[str, Any]] = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futs = {pool.submit(fl.run_module_subprocess, mod, ps, 60): (mod, ps) for mod, ps in jobs}
+        for fut, key in futs.items():
+            results[key] = fut.result()
+
+    total_red = 0
+    total_deltas = 0
+    for mod in PIN_MODULES:
+        base_m = results[(mod, None)]
+        alt_m = results[(mod, pset)]
+        assert base_m.get("rc", 1) == 0, f"{mod} baseline failed: {base_m.get('error')}"
+        assert base_m.get("assertions"), f"{mod} captured no AST assertions"
+        cmp_res = fl._compare_module(base_m, alt_m, mod)
+        total_red += len(cmp_res["red"])
+        total_deltas += len(cmp_res["deltas"])
+        assert cmp_res["red"] or cmp_res["deltas"], (
+            f"{mod}: switching {PIN_SETTING} to 'turn' moved neither marks nor assertions"
+        )
+    assert total_red > 0 or total_deltas > 0
 
     rad_masses = KT.masses("leptons")
     rad_ratio = float(rad_masses[1] / rad_masses[0])

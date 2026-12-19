@@ -64,7 +64,10 @@ Tested: Hub: a charge on the five slots that sums to 0 and is blind to nodes 1, 
     w = (-2, -2, -2, 3, 3)
     assert sum(w) == 0 and w[0] == w[1] == w[2] and w[3] == w[4]
     for cp in _families():
-        assert len(cp) == 15 and sum(l.T3 ** 2 for l in cp) / sum(l.charge ** 2 for l in cp) == F(3, 8)
+        assert len(cp) == 15
+        tr_t3 = sum(l.T3 ** 2 for l in cp)
+        tr_q = sum(l.charge ** 2 for l in cp)
+        assert (tr_t3, tr_q) == (2, F(16, 3)) and tr_t3 / tr_q == F(3, 8)
 
 
 def test_CRY_013_charges_of_one_generation():
@@ -435,7 +438,7 @@ Tested: For psi = (e0 x e0 + e1 x e1)/sqrt 2 on the rebit pair: |<psi, (AB + AB'
     _assert_tsirelson_chsh()
     for d in (2, 4):
         # tolerance: +1e-9 covers float eigvalsh rounding above 2*sqrt(2) on random involutions
-        assert quantum.max_chsh_random(d, trials=500, seed=40 + d) <= 2 * math.sqrt(2) + 1e-9
+        assert quantum.max_chsh_random(d, trials=600, seed=40 + d) <= 2 * math.sqrt(2) + 1e-9
 
 
 def test_CRY_098_no_signalling():

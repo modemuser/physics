@@ -214,7 +214,16 @@ def test_the_four_at_rest_boosted_is_no_longer_four_chronons() -> None:
     no four chronons read a moving (6, 6, 6, 6)."""
     import sympy as sp
     y = sp.symbols("y0:4")
-    assert sp.expand(4 * sum(t ** 2 for t in y) - sum(y) ** 2 - sum((y[i] - y[j]) ** 2 for i in range(4) for j in range(i + 1, 4))) == 0
+    basis = [tuple(int(i == j) for j in range(4)) for i in range(4)]
+    G = sp.Matrix(4, 4, lambda i, j: (
+        L.form(basis[i]) if i == j else sp.Rational(
+            L.form(tuple(basis[i][k] + basis[j][k] for k in range(4)))
+            - L.form(basis[i]) - L.form(basis[j]), 2
+        )
+    ))
+    y_vec = sp.Matrix(y)
+    assert L.form((1, 1, 1, 1)) == -12
+    assert sp.expand(4 * (y_vec.T * G * y_vec)[0] + 3 * sum(y) ** 2 - sum((y[i] - y[j]) ** 2 for i in range(4) for j in range(i + 1, 4))) == 0
     six = np.array((6, 6, 6, 6))
     for g in L.isometries(tmax=6):
         x = g @ six

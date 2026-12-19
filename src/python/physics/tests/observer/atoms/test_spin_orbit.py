@@ -147,6 +147,7 @@ def test_the_ground_levels_h_to_ca_are_nists() -> None:
     O 3P2; single-open-subshell solver spin_orbit.ground_level, also called by many_electron.ground_level; the
     multi-configuration H to Kr sweep is in test_nist_levels.py)."""
     from physics.observer.atoms import spin_orbit as so
+    assert [nist.ground_level(z) for z in (6, 7, 8)] == [("3P", "0"), ("4S", "3/2"), ("3P", "2")]
     assert {z: so.ground_level(z) for z in UP_TO_CA} == {z: nist.ground_level(z) for z in UP_TO_CA}
 
 

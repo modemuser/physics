@@ -7,15 +7,15 @@ TARGETS (the timings on an idle machine, load average under 4; tools/build_site.
   - a cold --fast build (no .cache/) takes under 90 s.
 On a busy machine (load 4 or more) a timing is measured and printed, and not judged.
 
-THE GUARD (check_fast_pages_are_the_full_pages): the fast build changes how the pages are made (side by side, each
+THE GUARD (test_fast_pages_are_the_full_pages): the fast build changes how the pages are made (side by side, each
 generator skipped when nothing it reads has changed, each pandoc pass kept), never what they contain. The full build's
 pages (BUILD_NO_TEX=1: no PDFs, no caches) are compared, file by file, with the pages of a --fast build from an empty
 site/ on warm caches; both on the same commit, so the version stamps agree too. Ignored, each for its reason: the
 seconds a page reports it took (feynman.html); site/progress.html, whose packed data scripts/one_map.py does not make byte for byte alike twice
 (a gzip stream and the day; it is made the same way in both builds).
 
-    python tools/check_fast_build.py                 the guard, then the two timings (about 5 minutes)
-    python tools/check_fast_build.py guard|section|cold
+    python tools/test_fast_build.py                 the guard, then the two timings (about 5 minutes)
+    python tools/test_fast_build.py guard|section|cold
 
 The site/ folder is rebuilt by this tool; docs/MAP.md, docs/MAP-old.md, docs/SPINE-INDEX.md and docs/ESTABLISHED.md
 (which the build rewrites) are put back as they were, and so is the touched section.
@@ -104,7 +104,7 @@ def compare(a: str, b: str) -> list[str]:
     return bad
 
 
-def check_fast_pages_are_the_full_pages() -> None:
+def test_fast_pages_are_the_full_pages() -> None:
     with _Kept(*TRACKED_OUTPUTS), tempfile.TemporaryDirectory(prefix="fastbuild-") as tmp:
         _build("--fast")                                        # the caches warm
         _build("--skip-url-check", BUILD_NO_TEX="1", WEBBOOK_NO_CACHE="1", WEBBOOK_WORKERS="1")   # the full build
@@ -115,7 +115,7 @@ def check_fast_pages_are_the_full_pages() -> None:
         bad = compare(os.path.join(tmp, "fast"), os.path.join(tmp, "full"))
         n = sum(len(fs) for _, _, fs in os.walk(os.path.join(tmp, "full")))
         assert not bad, f"{len(bad)} of {n} files differ:\n  " + "\n  ".join(bad[:40])
-        print(f"ok check_fast_pages_are_the_full_pages: {n} files alike (the fast build from an empty site/: {secs:.1f} s, load {_load():.1f})")
+        print(f"ok test_fast_pages_are_the_full_pages: {n} files alike (the fast build from an empty site/: {secs:.1f} s, load {_load():.1f})")
 
 
 def _judge(name: str, secs: float, budget: float, load: float) -> None:
@@ -131,7 +131,7 @@ def bench_one_section_rebuild_is_under_30_s() -> None:
     with _Kept(*TRACKED_OUTPUTS, SECTION):
         _build("--fast")                                        # everything current first
         with open(os.path.join(ROOT, SECTION), "a", encoding="utf-8") as f:
-            f.write("\n% a probe of tools/check_fast_build.py\n")
+            f.write("\n% a probe of tools/test_fast_build.py\n")
         load = _load()
         secs = _build("--fast")
     _judge("bench_one_section_rebuild_is_under_30_s", secs, SECTION_BUDGET, max(load, _load()))
@@ -146,7 +146,7 @@ def bench_cold_fast_build_is_under_90_s() -> None:
     _judge("bench_cold_fast_build_is_under_90_s", secs, COLD_BUDGET, max(load, _load()))
 
 
-CHECKS = {"guard": check_fast_pages_are_the_full_pages, "section": bench_one_section_rebuild_is_under_30_s,
+CHECKS = {"guard": test_fast_pages_are_the_full_pages, "section": bench_one_section_rebuild_is_under_30_s,
           "cold": bench_cold_fast_build_is_under_90_s}
 
 if __name__ == "__main__":

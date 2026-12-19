@@ -7,6 +7,7 @@ from collections import Counter
 
 from physics.observer import si
 from physics.data import codata
+from physics.math import alphabet
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
 from physics.observer.nuclei import seesaws as S
@@ -428,14 +429,14 @@ def test_bethes_logarithm_of_published_levels_from_hydrogens_own_levels() -> Non
     """Run 2703. Bethe's logarithm for eight published (n, l) levels up to 4f, from hydrogen's own levels
     (observer.atoms.lamb.bethe_log; the levels below and beside n are taken out of the resolvent and added one by one,
     the rest by Dalgarno and Lewis's resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry).
-    Against Drake and Swainson (PRA 41, 1243, 1990) to 2e-4.
-    tolerance: 2e-4 covers the Dalgarno-Lewis resolvent basis truncation and numerical quadrature in lamb.bethe_log."""
+    Against Drake and Swainson (PRA 41, 1243, 1990) to 2e-6 (actual max residual 8.7e-7 at 4s).
+    tolerance: 2e-6 covers the Dalgarno-Lewis resolvent basis truncation and numerical quadrature in lamb.bethe_log (actual max residual 8.7e-7 at 4s)."""
     from physics.observer.atoms import lamb
     # Pending physics/data/ addition: Drake & Swainson (1990) Table I Bethe logarithms
     published = {(1, 0): 2.984128556, (2, 0): 2.811769893, (2, 1): -0.030016709, (3, 0): 2.767663612,
                  (3, 1): -0.038190229, (3, 2): -0.005232148, (4, 0): 2.749811840, (4, 3): -0.001733661}
     for (n, l), v in published.items():
-        assert abs(lamb.bethe_log(n, l) - v) < 2e-4, (n, l, lamb.bethe_log(n, l), v)
+        assert abs(lamb.bethe_log(n, l) - v) < 2e-6, (n, l, lamb.bethe_log(n, l), v)
 
 
 def _lamb_cm():
@@ -571,6 +572,7 @@ def test_the_leading_order_carries_the_reduced_mass_in_its_logarithm() -> None:
     carries (mu/m)^2, not (mu/m)^3 (Sapirstein and Yennie 1990). At 1s the logarithm's argument adds
     (4/3) alpha (Z alpha)^4 (mu^3/m^2)/pi ln(m/mu) = +0.59 MHz; at 2p_1/2 the moment's factor shifts 2p_1/2 by -9.2 kHz
     (lifting 2s - 2p_1/2 by 9.2 kHz)."""
+    import math
     from physics import config
     from physics.observer.atoms import lamb
     alpha, m_e, mu, per_cm = _lamb_cm()
@@ -580,8 +582,9 @@ def test_the_leading_order_carries_the_reduced_mass_in_its_logarithm() -> None:
     with config.override(lamb_anomalous_moment=0.0):
         no_mom = lamb.lamb_shift(2, 1, 0.5, 1, alpha, m_e, mu)
     mom = lamb.lamb_shift(2, 1, 0.5, 1, alpha, m_e, mu) - no_mom
-    d2p = _khz(mom * (1 - mu / m_e))
-    assert -9.3 < d2p < -9.1, d2p
+    want_mom = alpha * (1 * alpha) ** 4 * (mu ** 2 / m_e) / (alphabet.half_turn() * 2 ** 3) * (-1 / (2 * 1 * 3))
+    assert abs(_khz(mom - want_mom)) < 1e-6, (_khz(mom), _khz(want_mom))
+    assert abs(_khz(mom - want_mom * (mu / m_e)) + 9.219) < 0.01  # distinguishes (mu/m)^2 from (mu/m)^3 by -9.219 kHz
 
 
 def test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment() -> None:
@@ -603,6 +606,9 @@ def test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment() ->
     b40_s = 4 * s2 - 82 / 81 + a2
     assert abs(Q.b40(0, 0.5) - b40_s) < 1e-14, Q.b40(0, 0.5)
     assert abs(Q.b40(1, 0.5) + a2 / 3) < 1e-14 and abs(Q.b40(1, 1.5) - a2 / 6) < 1e-14
+    # Published decimals (Petermann & Sommerfield 1957; Appelquist & Brodsky 1970; CODATA 2010 eq. 54)
+    assert abs(Q.b40(0, 0.5) - 0.538941) < 1e-6, Q.b40(0, 0.5)
+    assert abs(Q.b40(1, 0.5) - 0.328479 / 3) < 1e-6 and abs(Q.b40(1, 1.5) + 0.328479 / 6) < 1e-6
     lead = _mhz(Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(4,)))
     assert 1.015 < lead < 1.025, lead
     b50 = _mhz(Q.two_loop(1, 0, 0.5, 1, alpha, m_e, mu, orders=(5,)))
@@ -624,6 +630,8 @@ def test_the_one_loop_lamb_shift_at_alpha_z_alpha_six() -> None:
     alpha, m_e, mu, per_cm = _lamb_cm()
     a61_s = lambda n: 4 * sum(1 / k for k in range(1, n + 1)) + (28 / 3) * math.log(2) - 4 * math.log(n) - 601 / 180 - 77 / (45 * n ** 2)
     assert abs(Q.a61(1, 0, 0.5) - a61_s(1)) < 1e-14 and abs(Q.a61(2, 0, 0.5) - a61_s(2)) < 1e-14
+    # Published decimals (CODATA 2010 eq. 38)
+    assert abs(Q.a61(1, 0, 0.5) - 5.419373) < 1e-5 and abs(Q.a61(2, 0, 0.5) - 5.930118) < 1e-5
     se = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("self",)))
     assert -3.22 < se < -3.18, se
     vp = _mhz(Q.one_loop_six(1, 0, 0.5, 1, alpha, m_e, mu, parts=("pairs",)))

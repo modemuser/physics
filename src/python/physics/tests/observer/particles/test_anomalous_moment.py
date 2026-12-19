@@ -162,6 +162,7 @@ def test_against_petermann_the_sign_holds() -> None:
     is negative on all five families: the sign holds. (Its size is the target at the end of this module.)
     tolerance: rel_tol=1e-12 is floating-point equivalence between the closed form _petermann() and config.get("lamb_two_loop_moment") / pi^2 (pending a physics.data.published entry so _petermann() can be retired)."""
     from physics import config
+    assert math.isclose(_petermann(), -0.033282, abs_tol=10 ** -6)
     assert math.isclose(_petermann(), config.get("lamb_two_loop_moment") / alphabet.half_turn() ** 2, rel_tol=1e-12)
     assert config.get("lamb_two_loop_moment") < 0
     assert all(float(s[4]) < 0 for s in _series("e", DAY, A.theta_turn))
@@ -298,10 +299,12 @@ def test_gravitys_full_turn_on_the_electrons_line_moves_only_the_coupling() -> N
     comparison is the target below)."""
     from physics import config
     S = A.full_turn_shift()
+    assert math.isclose(S, 2 / 3)
+    third = Fraction(2, 3)
     expected_s = Fraction(config.get("gravity_full_turn") / (3 * alphabet.half_turn())).limit_denominator(10 ** 6)
     assert math.isclose(S, float(expected_s), rel_tol=1e-12)
     shift = Fraction(S).limit_denominator(10 ** 6)
-    assert shift == expected_s
+    assert shift == expected_s == third
     for s in _series("e", DAY, A.theta_turn):
         c = A.screened_series(s, shift)
         assert c[:4] == s[:4] and c[4] == s[4] + shift * s[2]

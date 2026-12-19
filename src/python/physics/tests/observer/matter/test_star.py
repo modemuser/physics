@@ -73,15 +73,22 @@ def _within(value: float, target: tuple[float, float, float]) -> bool:
 # ================================================================================================ the targets
 
 def test_target_chandrasekhars_limit_is_the_largest_white_dwarf() -> None:
-    """Target (Chandrasekhar 1931, ApJ 74, 81; 1935, MNRAS 95, 207): the largest mass of an ideal white dwarf, held by
-    its electrons' degeneracy and its own Newtonian gravity, is M_Ch = (sqrt(3 pi)/2) omega_3 (hbar c/G)^(3/2) /
-    (mu_e m_u)^2, 5.83 / mu_e^2 suns. The package's carbon-12 white dwarfs (mu_e = A / Z = 2), counted by the sixteen's
-    two modes on the net, reach it within one part in a thousand."""
+    """Target (Chandrasekhar 1931, ApJ 74, 81; 1935, MNRAS 95, 207, Eq. (63)): the largest mass of an ideal white dwarf,
+    held by its electrons' degeneracy and its own Newtonian gravity, is M_Ch = (sqrt(3 pi)/2) omega_3 (hbar c/G)^(3/2) /
+    (mu_e m_u)^2, 5.83 / mu_e^2 suns with modern m_u (Chandrasekhar 1935 Eq. (63) prints 5.728 mu_e^-2 M_sun with 1935
+    constants and m_H). The package's carbon-12 white dwarfs (mu_e = A / Z = 2), counted by the sixteen's two modes on
+    the net, reach it within one part in a thousand."""
+    from physics.data import published
     wd = S.white_dwarf_limit(newton=True)
     assert abs(wd["mu_e"] - 2) < 1e-12
     target = chandrasekhar_formula(wd["mu_e"])
     assert abs(wd["M_max"] / target - 1) < 1e-3, (wd["M_max"], target)  # tolerance: 1e-3 matches docstring ("one part in a thousand") over 600-point EOS and finite P_c grid (actual ~7e-8)
-    assert abs(target * wd["mu_e"] ** 2 - 5.83) < 0.01  # tolerance: 0.01 covers 1935 constants / 3-digit rounding (5.83 vs CODATA 2022 5.8252); 5.83 not yet in physics.data
+    # Modern-constants textbook print 5.83 not yet opened in a primary source; kept beside verified Eq. (63) 5.728 (m_H)
+    assert abs(target * wd["mu_e"] ** 2 - 5.83) < 0.01  # tolerance: 0.01 covers 3-digit rounding (5.83 vs CODATA 2022 5.8252)
+    m_u = codata.value("atomic mass constant")[0]
+    m_p = codata.value("proton mass")[0]
+    c35 = target * wd["mu_e"] ** 2 * (m_u / m_p) ** 2
+    assert abs(c35 - published.value("chandrasekhar35_m3_coeff")) < 0.02, c35  # tolerance: 0.02 covers 1935 vs CODATA 2022 constants (5.7413 vs 5.728)
 
 
 def test_the_package_gravity_turns_the_white_dwarfs_unstable_before_the_limit() -> None:
@@ -258,11 +265,13 @@ def test_the_gas_from_the_count() -> None:
 
 
 def test_madelung_constants_by_ewald() -> None:
-    """The Coulomb lattice in its uniform sea, Ewald's sum: energy per ion C Z^2 e^2 / a (a the Wigner-Seitz radius),
-    C = -0.895929 body-centred, -0.895874 face-centred (Fuchs 1935; Baiko et al. 2001), and the body-centred is the
-    lower."""
-    assert abs(S.madelung("bcc") + 0.895929) < 5e-7  # tolerance: half-ULP (5e-7) of 6-digit Fuchs (1935) / Baiko et al. (2001) constant; not yet in physics.data
-    assert abs(S.madelung("fcc") + 0.895874) < 5e-7  # tolerance: half-ULP (5e-7) of 6-digit Fuchs (1935) / Baiko et al. (2001) constant; not yet in physics.data
+    """The Coulomb lattice in its uniform sea, Ewald's sum: energy per ion K_M Z^2 e^2 / a (a the Wigner-Seitz radius),
+    against physics.data.baiko2001 (Baiko, Potekhin & Yakovlev 2001, PRE 64, 057402, arXiv:physics/0109018, Table I),
+    body-centred and face-centred, with the body-centred lower.
+    tolerance: 1e-9 covers Ewald summation convergence (actual residuals 2.3e-13 bcc, 1.1e-13 fcc)."""
+    from physics.data import baiko2001
+    assert abs(S.madelung("bcc") - baiko2001.madelung("bcc")) < 1e-9
+    assert abs(S.madelung("fcc") - baiko2001.madelung("fcc")) < 1e-9
     assert S.madelung("bcc") < S.madelung("fcc")
 
 

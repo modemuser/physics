@@ -10,6 +10,7 @@ Every measured number the package compares with comes from a module here, one mo
     hydrogen_molecule     Hölsch et al. 2019 & NIST WebBook (Huber & Herzberg 1979): H2 and H2+ D_0, R_e, omega_e
     hf_limits             Lehtola 2019 (Table 3, finite-element): nonrelativistic Hartree-Fock limits for He, Be, Ne, Ar
     bethe_logs            Jentschura & Mohr 2005 / CODATA 2022 Table V: hydrogenic Bethe logarithms ln k_0(n, l)
+    baiko2001             Baiko, Potekhin & Yakovlev 2001 Table I: Madelung constants K_M of bcc, fcc, hcp Coulomb crystals
     iaea                  the IAEA's LiveChart: ground states and levels of the nuclides
     planck                Planck 2018 VI: the cosmological parameters; the microwave sky's dipole (Planck 2018 I,
                           Planck 2013 XXVII) and its monopole T0 (FIRAS, Fixsen 2009)

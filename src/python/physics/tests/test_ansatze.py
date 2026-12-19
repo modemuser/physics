@@ -6,6 +6,7 @@ pull it (force it from the structure)."""
 from __future__ import annotations
 
 import ast
+import functools
 import importlib
 import pathlib
 
@@ -15,12 +16,32 @@ from physics.tests.targets import run_module
 TESTS = pathlib.Path(__file__).resolve().parent
 
 
+@functools.lru_cache(maxsize=1)
+def _test_functions() -> dict[str, tuple[pathlib.Path, ast.FunctionDef]]:
+    """Index every FunctionDef across TESTS/test_*.py in one pass."""
+    out: dict[str, tuple[pathlib.Path, ast.FunctionDef]] = {}
+    for f in sorted(TESTS.rglob("test_*.py")):
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name not in out:
+                out[node.name] = (f, node)
+    return out
+
+
 def _test_function(name: str) -> tuple[pathlib.Path, ast.FunctionDef]:
-    for f in TESTS.rglob("test_*.py"):
-        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
-            if isinstance(node, ast.FunctionDef) and node.name == name:
-                return f, node
-    raise AssertionError(f"no test named {name}")
+    hit = _test_functions().get(name)
+    if hit is None:
+        raise AssertionError(f"no test named {name}")
+    return hit
+
+
+def test_the_test_index_covers_every_test_file_once() -> None:
+    """_test_functions() parses every test_*.py file once and indexes every ansatz target."""
+    idx = _test_functions()
+    for t in ansatze():
+        for target in t.reaches:
+            assert target in idx, (t.name, target)
+    assert len(idx) > 100
 
 
 def ansatze() -> list:

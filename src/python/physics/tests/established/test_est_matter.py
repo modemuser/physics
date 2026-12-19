@@ -30,7 +30,7 @@ def test_target_H_166_cpt_theorem() -> None:
     import numpy as np
     ham = np.asarray(qft.interacting_hamiltonian(), dtype=complex)
     cpt = np.asarray(qft.cpt_operator(), dtype=complex)
-    assert float(np.max(np.abs(cpt @ ham - ham.conj() @ cpt))) < 1e-12
+    assert float(np.max(np.abs(cpt @ ham.conj() - ham @ cpt))) < 1e-12
     assert qft.cpt_invariant(ham)
     for p, pbar in (("e-", "e+"), ("mu-", "mu+"), ("pi+", "pi-"), ("p", "pbar")):
         assert abs(qft.particle_mass(p) - qft.particle_mass(pbar)) < 1e-12, (p, pbar)

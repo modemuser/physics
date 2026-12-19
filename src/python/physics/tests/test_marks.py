@@ -418,12 +418,7 @@ def test_mark_links_open_their_records() -> None:
 def test_mark_links_show_the_records_tests() -> None:
     """Target 4, whole: the page a mark opens shows the record with its runs and the package's tests that hold it."""
     data = _map_data()
-    if data is None:
-        one_map_src = open(os.path.join(ROOT, "scripts", "one_map.py"), encoding="utf-8").read()
-        assert re.search(r"""['"]ts['"]""", one_map_src), (
-            "the map generator (scripts/one_map.py) emits no 'ts' field (package tests) on record entries"
-        )
-        return
+    assert data is not None, "the site is not built"
     have = dict(zip(data["ids"], data["R"]))
     without = sorted(i for i in _mark_ids() if i in have and "ts" not in have[i])
     assert not without, f"records opened by a mark whose page names no tests, {_say(without)}"

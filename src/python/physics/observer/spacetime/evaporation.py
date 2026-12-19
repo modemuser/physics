@@ -188,10 +188,17 @@ def luminosity_times_turn(M: Fraction) -> Fraction:
     return stefan_boltzmann_over_turn_squared() * horizons.area_over_pi(M) * _HALF * kappa_of(M) ** 4
 
 
+@alphabet.turn_cache()
+def unit_luminosity() -> float:
+    """P(M = 1) = sigma A(1) T_H(1)^4 from the crowd's T_H and the area at the stop (for Schwarzschild scaling P(M) = P(1)/M^2)."""
+    one = Fraction(1)
+    return stefan_boltzmann() * float(horizons.area_over_pi(one)) * alphabet.half_turn() * crowd_hawking_temperature(one) ** 4
+
+
 def luminosity(M: Fraction | float) -> float:
-    """P = sigma A T_H^4 in floats, from the crowd's T_H and the area at the stop."""
-    M = Fraction(M)
-    return stefan_boltzmann() * float(horizons.area_over_pi(M)) * alphabet.half_turn() * crowd_hawking_temperature(M) ** 4
+    """P = sigma A T_H^4 = P(1)/M^2, using A = 16 pi M^2 and T_H = 1/(8 pi M) (crowd's T_H at unit mass)."""
+    mf = float(M)
+    return unit_luminosity() / (mf * mf)
 
 
 def lifetime_over_turn(M0: Fraction) -> Fraction:

@@ -255,14 +255,14 @@ def test_target_the_creation_window_closes_on_both_sides() -> None:
 
 @expected_failure("the window is in chronons per place per tick (lambda) and in ticks; read as a temperature (run 2791, "
                   "physics.observer.spacetime.reheating) its end is at about 16 Planck temperatures through the shares "
-                  "and at 2.6 MeV through the ruler, neither at the e+e- freeze-out's 13.5 keV nor at the "
-                  "baryon-antibaryon freeze-out (~20 MeV, Kolb and Turner 1990, ch. 5); neither coincidence nor "
-                  "pair_freeze_out computes a window end in keV or a baryon-antibaryon freeze-out (run 2790)")
+                  "and at 2.6 MeV through the ruler, not at the e+e- freeze-out's 13.5 keV, and coincidence does not "
+                  "compute a window end in keV (the baryon-antibaryon freeze-out ~20 MeV, Kolb and Turner 1990, ch. 5, "
+                  "is not yet a target in physics.data) (run 2790)")
 def test_target_the_creation_window_is_at_the_measured_epochs() -> None:
     """Target (Kolb and Turner 1990, ch. 5; the package's own e+e- freeze-out, observer.spacetime.pair_freeze_out,
     T_f = m_e / x_f): the creation window's end, read as a temperature, falls within 10 per cent (epoch-scale match,
-    the freeze-out temperature being an approximate Y ~ Y_eq criterion) of the e+e- freeze-out for light bodies and
-    the baryon-antibaryon freeze-out for heavy ones."""
+    the freeze-out temperature being an approximate Y ~ Y_eq criterion) of the e+e- freeze-out for light bodies.
+    (The baryon-antibaryon freeze-out half, ~20 MeV in Kolb and Turner ch. 5, is not yet a target in physics.data.)"""
     from physics.observer.spacetime import pair_freeze_out
     C = _C()
     m = codata.value("electron mass energy equivalent in MeV")[0]
@@ -271,9 +271,6 @@ def test_target_the_creation_window_is_at_the_measured_epochs() -> None:
     want_ee = pair_freeze_out.pair_freeze_out(m, alpha, m_p)["T_f_kev"]
     got_ee = C.window_end_temperature_kev()
     assert abs(got_ee / want_ee - 1) < 0.1  # tolerance: 10% epoch-scale match against Kolb & Turner freeze-out T_f
-    want_baryon = pair_freeze_out.baryon_freeze_out_mev(m_p)
-    got_baryon = C.baryon_window_end_temperature_mev()
-    assert abs(got_baryon / want_baryon - 1) < 0.1  # tolerance: 10% epoch-scale match against Kolb & Turner ch. 5 (~20 MeV)
 
 
 # ================================================================================================ C5 space grows, eta

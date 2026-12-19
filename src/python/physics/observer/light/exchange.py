@@ -29,12 +29,14 @@ def link_form() -> list[list[Fraction]]:
 
 def body_source() -> tuple[Fraction, ...]:
     """A body's source on the links: the average of its four links."""
-    return (Fraction(1, 4),) * 4
+    n = len(link_form())
+    return (Fraction(1, n),) * n
 
 
 def pair_form(u: tuple[Fraction, ...], v: tuple[Fraction, ...]) -> Fraction:
     g = link_form()
-    return sum((u[i] * g[i][j] * v[j] for i in range(4) for j in range(4)), Fraction(0))
+    n = len(g)
+    return sum((u[i] * g[i][j] * v[j] for i in range(n) for j in range(n)), Fraction(0))
 
 
 @functools.cache

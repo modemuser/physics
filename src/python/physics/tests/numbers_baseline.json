@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 522,
+ "total": 521,
  "modules": {
   "math/cube.py": 4,
   "math/e8/__init__.py": 1,
@@ -44,7 +44,7 @@
   "observer/dictionary/numbers.py": 1,
   "observer/light/__init__.py": 1,
   "observer/light/coupling.py": 4,
-  "observer/light/exchange.py": 2,
+  "observer/light/exchange.py": 1,
   "observer/light/kernel.py": 10,
   "observer/light/views.py": 3,
   "observer/matter/thermo/boltzmann.py": 15,

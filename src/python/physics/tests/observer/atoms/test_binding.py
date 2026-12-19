@@ -429,14 +429,14 @@ def test_bethes_logarithm_of_published_levels_from_hydrogens_own_levels() -> Non
     """Run 2703. Bethe's logarithm for eight published (n, l) levels up to 4f, from hydrogen's own levels
     (observer.atoms.lamb.bethe_log; the levels below and beside n are taken out of the resolvent and added one by one,
     the rest by Dalgarno and Lewis's resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry).
-    Against physics.data.bethe_logs (Jentschura & Mohr 2005, PRA 72, 012110; CODATA 2022 Table V) to 2e-6 (actual max
+    Against physics.data.bethe_logs (Jentschura & Mohr 2005, PRA 72, 012110; CODATA 2022 Table V) within 1e-6 (actual max
     residual 8.7e-7 at 4s).
-    tolerance: 2e-6 covers the Dalgarno-Lewis resolvent basis truncation and numerical quadrature in lamb.bethe_log (actual max residual 8.7e-7 at 4s)."""
+    tolerance: 1e-6 covers the Dalgarno-Lewis resolvent basis truncation and numerical quadrature in lamb.bethe_log (actual max residual 8.7e-7 at 4s)."""
     from physics.data import bethe_logs
     from physics.observer.atoms import lamb
     for n, l in bethe_logs.keys():
         v = bethe_logs.value(n, l)
-        assert abs(lamb.bethe_log(n, l) - v) < 2e-6, (n, l, lamb.bethe_log(n, l), v)
+        assert abs(lamb.bethe_log(n, l) - v) < 1e-6, (n, l, lamb.bethe_log(n, l), v)
 
 
 def _lamb_cm():

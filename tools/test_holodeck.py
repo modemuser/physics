@@ -19,7 +19,7 @@ NOTE (Part 2d audit): The holodeck is parked and excluded from SITE_SECTIONS['to
 tools/test_visuals.py::test_the_holodeck_is_parked and tools/test_site_data.py::check_tools_section);
 test_d_site_nav_compliance was updated accordingly. Remaining failures are stale holodeck code/output:
   - holodeck/build.py lines 952, 1004, 1314 call removed physics.machine.tick.bits (breaks test_a and test_f);
-  - site/holodeck/data/sheet.json carries stale source names from math/e8/ -> observer/ and CRY_NEW -> ONE renames (breaks test_b);
+  - site/holodeck/data/sheet.json carries stale source names from the math/e8/ -> observer/ and legacy-placeholder -> ONE renames (breaks test_b);
   - site/holodeck/index.html carries stale site menu/breadcrumb (fails check_page in test_d).
 Do not delete any tests in this file.
 """

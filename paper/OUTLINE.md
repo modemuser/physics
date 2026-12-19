@@ -5,8 +5,8 @@ One outline for the note, the letter, the article and the book. Its sections are
 only in depth. The note says each section in one paragraph and points to the letter; the letter carries the equations;
 the article the derivations; the book everything, with the Lean statements of the old map beside the package's tests.
 
-**Title.** *Generating the Effective Theories of Physics from Counts and Reflections*;
-subtitle *Einstein, Dirac, Schrödinger and Bell on one ladder, from quarks to water*.
+**Title.** *A Theory of Physics in Git*;
+subtitle *Counts and reflections, from quarks to water: Einstein, Dirac, Schrödinger and Bell on one ladder*.
 
 **How to read the claims.**
 

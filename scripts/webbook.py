@@ -165,6 +165,8 @@ def pre(tex):
             if m_fb:
                 title_macros[macro] = m_fb.group(1).strip()
     tex = re.sub(r'^\\newcommand\{\\(?:worktitle|worksubtitle)\}.*$', '', tex, flags=re.M)
+    # the PDF sets the subtitle in a narrow centred box so it breaks evenly; a page breaks its own lines
+    tex = re.sub(r'\\parbox\{[^{}]*\}\{\\centering\\worksubtitle\}', lambda m: '\\worksubtitle', tex)
     for macro, val in title_macros.items():
         tex = re.sub(rf'\\{macro}(?![a-zA-Z])', lambda _m, v=val: v, tex)
     tex = re.sub(r'^\\newcommand\{\\(mk|blank)\}.*$', '', tex, flags=re.M)

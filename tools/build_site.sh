@@ -100,7 +100,7 @@ cp -f paper/figures/*.svg "$SITE/paper/figures/"
 # The holodeck is parked (16 Dec): its source stays in holodeck/, it is not built and not on the menu.
 
 # The PDFs, if built: tectonic's paper/<level>.pdf (the pages link these), and the download names and their
-# listing (paper/Counts-and-Reflections-*.pdf, paper/index.html), which CI's job papers makes.
+# listing (paper/Physics-in-Git-*.pdf, paper/index.html), which CI's job papers makes.
 shopt -s nullglob
 pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf paper/answers.pdf)
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
@@ -109,7 +109,7 @@ if [ "${#sheet_pdfs[@]}" -gt 0 ]; then
   mkdir -p "$SITE/tables"
   cp -f "${sheet_pdfs[@]}" "$SITE/tables/"
 fi
-named=(paper/Counts-and-Reflections-*.pdf)
+named=(paper/Physics-in-Git-*.pdf)
 if [ "${#named[@]}" -gt 0 ]; then
   cp -f "${named[@]}" "$SITE/paper/"
   [ -f paper/index.html ] && cp -f paper/index.html "$SITE/paper/"

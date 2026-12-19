@@ -711,13 +711,15 @@ def test_no_ladder_of_scales_leftovers() -> None:
     assert not bad_keys, f"leftover ladder keys in build_scoreboard.py: {bad_keys}"
 
 
-# The first title, retired 10 Dec for "Generating the Effective Theories of Physics from Counts and Reflections";
-# the PDFs are named for the new one (16 Dec). The whole repository is searched: records and old runs feed public pages
+# The first title, retired 10 Dec; the second, of 10 to 19 Dec, gave the PDFs the stem of its last words. Since 19 Dec
+# the title names the method and the result in one, and the PDFs are named for it (the owner, 19 Dec: "the papers then
+# is physics in Git ... the file name"). The whole repository is searched: records and old runs feed public pages
 # (a claim page is built from its record), and the old download names are not kept (the owner, 16 Dec: only the addresses given
 # in correspondence stay alive while we build). The two guards that name it are the only exceptions.
 FIRST_TITLE = re.compile(r"exceptional[ _-]?universe", re.I)
 FIRST_TITLE_GUARDS = ("src/python/physics/tests/test_one_text.py", "tools/test_site_data.py")
-PDF_STEM = "Counts-and-Reflections"
+PDF_STEM = "Physics-in-Git"
+SECOND_STEM = re.compile(r"Counts-and-Reflections")
 
 
 def test_the_first_title_is_retired() -> None:
@@ -740,6 +742,27 @@ def test_the_first_title_is_retired() -> None:
     assert not hits, f"the first title still in ({len(hits)}):\n" + "\n".join(hits[:40])
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert f"{PDF_STEM}-$L-$v.pdf" in ci and f"{PDF_STEM}-$L.pdf" in ci, "CI does not name the PDFs by the new stem"
+
+
+def test_the_pdfs_are_named_for_the_title() -> None:
+    """The PDFs' stem is the title's last words, and no file keeps the stem of the second title: not the papers'
+    levels line, the site's builders, CI, the README or the guide for agents."""
+    import subprocess
+    assert PDF_STEM.replace("-", " ") in _macro("worktitle"), "the PDFs' stem is not in the title"
+    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    hits = []
+    for rel in files:
+        if rel in FIRST_TITLE_GUARDS or rel.endswith((".pdf", ".png", ".jpg", ".npz")):
+            continue
+        try:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+        except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
+            continue
+        if SECOND_STEM.search(text):
+            hits.append(rel)
+    assert not hits, f"the second title's stem still in: {hits}"
+    levels = (PAPER / "levels.tex").read_text(encoding="utf-8")
+    assert f"{PDF_STEM}-#1-" in levels, "the levels line does not link the PDFs by the stem"
 
 
 # The article keeps the cadence in its body (procedure rule 10; the owner, 18 Dec: "don't forget the article. The book can be

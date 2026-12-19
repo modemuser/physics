@@ -60,14 +60,14 @@ The web pages at <https://physics.misera.org/> are the same text as the PDFs, wi
 one thing at four lengths:
 
 1. **The note**, the shortest, read on its own: [the page](https://physics.misera.org/note.html) or
-   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Note.pdf).
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-Note.pdf).
 2. **The letter**, the whole line in short, with its equations: [the page](https://physics.misera.org/letter.html) or
-   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Letter.pdf).
+   [the PDF](https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-Letter.pdf).
 3. **The article**, the full journal paper with its derivations: [the page](https://physics.misera.org/article.html)
-   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Article.pdf). Its
+   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-Article.pdf). Its
    section 6 and its two appendices list what is put in and every target not reached.
 4. **The book**, the same line at full length, the text we keep writing: [the page](https://physics.misera.org/book.html)
-   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Counts-and-Reflections-Book.pdf).
+   or [the PDF](https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-Book.pdf).
 
 Beside them:
 

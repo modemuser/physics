@@ -1,10 +1,10 @@
 % The four levels, one line under each title (10 Dec): the same line in note, letter, article and book, the
 % present one in bold, the others linked. \levels{note|letter|article|book}, or \levels{questions} or \levels{answers} for the companions.
 % The web pages carry no such line: the section bar has the levels (scripts/webbook.py, 16 Dec).
-% The PDFs are named for a download folder (10 Dec): Counts-and-Reflections-<Level>-<version>.pdf, as CI names them;
+% The PDFs are named for a download folder (10 Dec): Physics-in-Git-<Level>-<version>.pdf, as CI names them;
 % a PDF links to the other levels of its own version.
 \newcommand{\levelurl}{https://physics.misera.org/paper/}
-\newcommand{\lvlfile}[1]{Counts-and-Reflections-#1-\paperversion.pdf}
+\newcommand{\lvlfile}[1]{Physics-in-Git-#1-\paperversion.pdf}
 \newcommand{\lvl}[2]{\def\lvlthis{#1}\ifx\lvlthis\lvlnow\textbf{#2}\else\href{\levelurl\lvlfile{#2}}{#2}\fi}
 \newcommand{\levels}[1]{\def\lvlnow{#1}\def\lvlq{questions}\def\lvla{answers}%
   \begin{center}\small

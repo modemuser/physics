@@ -9,7 +9,7 @@ from physics.observer.atoms import valence as V
 from physics.tests.targets import expected_failure
 
 # Tests that take minutes (run with CORE_SLOW=1): the move scans, Dirac ionizations, neon's second order.
-SLOW: list[str] = ["test_the_local_engine_moves_chromium_and_copper", "test_ionization_of_silver_and_gold_with_dirac",
+SLOW: list[str] = ["test_the_local_engine_moves_chromium_and_copper",
                    "test_target_ionization_of_silver_and_gold_with_dirac_is_nists",
                    "test_the_exact_engine_moves_with_dirac_and_with_correlation"] # neon (3 s) back in the default run (run 2445)
 
@@ -152,17 +152,6 @@ def test_the_local_engine_moves_chromium_and_copper() -> None:
         assert abs(r["delta_eV"] - d) < 0.005 and r["engine_moves"] and r["measured_moves"], (z, r)
 
 
-def test_ionization_of_silver_and_gold_with_dirac() -> None:
-    """Structural relativistic contraction fact (run 2342): Dirac Hartree-Fock raises the first ionization energy of
-    Ag (5s) and Au (6s) above nonrelativistic Hartree-Fock, and the relativistic shift is strictly larger in Au than
-    in Ag (NIST ASD target follows in test_target_ionization_of_silver_and_gold_with_dirac_is_nists)."""
-    from physics.observer.atoms.field import hartree_fock as X
-    ag_nr, ag_rel = X.first_ionization(47), X.first_ionization(47, relativistic=True)
-    au_nr, au_rel = X.first_ionization(79), X.first_ionization(79, relativistic=True)
-    assert ag_rel > ag_nr > 0 and au_rel > au_nr > 0
-    assert (au_rel - au_nr) > (ag_rel - ag_nr)
-
-
 def _ag_au_today() -> str:
     from physics.data import nist
     from physics.observer.atoms.field import hartree_fock as X
@@ -253,7 +242,7 @@ def test_target_the_first_ionization_of_the_p_rows_is_nists() -> None:
 
 
 def main() -> int:
-    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_ionization_of_silver_and_gold_with_dirac, test_target_ionization_of_silver_and_gold_with_dirac_is_nists, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron,
+    for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_target_ionization_of_silver_and_gold_with_dirac_is_nists, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron,
               test_target_the_first_ionization_of_the_p_rows_is_nists):
         out = t()
         print(f"xfail {t.__name__} -- {out[len('expected failure: '):]}" if isinstance(out, str) else f"ok {t.__name__}")

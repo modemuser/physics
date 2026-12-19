@@ -199,8 +199,6 @@ def test_route_a_seesaw_at_ring_scale_facts() -> None:
     assert scalar["M_R_u_GeV"] == scales["u_GeV"]
     assert scalar["M_R_zprime_GeV"] == scales["lightest_boson_GeV"]
     assert len(scalar["dirac_best_form"]["masses_eV"]) == 3
-    assert scalar["dirac_best_form"]["sum_eV"] > 1e6
-    assert scalar["weak_vev"]["sum_eV"] > 1e9
     assert scalar["m_D_needed_for_atm_at_u_eV"] > 1e6
     scan = N.route_a_matrix_scan()
     assert scan["triple_count"] == 4

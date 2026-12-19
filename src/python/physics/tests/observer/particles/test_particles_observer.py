@@ -219,17 +219,20 @@ def test_the_seesaws_light_states_come_in_pairs_and_ring_mode_zero_keeps_its_dir
     come in pairs. So at large G (here 10^6), for every set of standing orbits, N steps by 2 below k0[0] (to 4 with one
     orbit, 8 with two or more), then by 1 at each k = 0 mass, to 10."""
     import itertools
+    import math
+    from physics.math import counts as C
     from physics.observer.particles import neutrino_table as N
     k0 = N.ring_mode_zero_masses()
-    assert len(k0) == 2 and k0[0] < k0[1]
+    want = [C.HALF_DAY * (2 - math.sqrt(2)), C.HALF_DAY * (2 + math.sqrt(2))]
+    assert len(k0) == 2 and all(abs(a - b) < 1e-9 for a, b in zip(k0, want))
     for r in range(1, len(N.Ms.ring_orbits()) + 1):
         for orbits in itertools.combinations(range(len(N.Ms.ring_orbits())), r):
             levels = N.seesaw_levels(1e6, orbits)
-            below = [round(n, 6) for x, n in levels if x < k0[0] * (1 - 1e-6)]
+            below = [round(n, 6) for x, n in levels if x < want[0] * (1 - 1e-6)]
             assert all(n % 2 == 0 for n in below), (orbits, below)
             assert max(below) == (4 if r == 1 else 8), (orbits, below)
             at = {round(x, 6): round(n, 6) for x, n in levels}
-            assert at[round(k0[0], 6)] == max(below) + 1 and at[round(k0[1], 6)] == 10, (orbits, at)
+            assert at[round(want[0], 6)] == max(below) + 1 and at[round(want[1], 6)] == 10, (orbits, at)
             assert round(levels[-1][1], 6) == 10
 
 

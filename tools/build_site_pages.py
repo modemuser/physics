@@ -307,7 +307,7 @@ def load_registry_counts(root: str) -> dict[str, int]:
         "open_other": open_other,
         "sections": len(headlines),
         "established": len(est),
-        "est_filled": est_st["filled"],
+        "est_filled": est_st["filled"] + est_st["escaped"],      # reached, as Status counts it
         "est_part": est_st["part"],
     }
 

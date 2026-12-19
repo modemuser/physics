@@ -53,7 +53,10 @@ from site_common import (  # noqa: E402
 )
 from site_words import sw, sw_html  # noqa: E402
 
-UNREACHED_STATES = ("hollow", "undecided", "not_evaded", "broken")
+# One count of the observations (the owner, 19 Dec: "Status is the count"): reached is filled or escaped, in part is
+# part, and every other state is not reached. tools/paper_counts.py and the home page count the same way.
+REACHED_STATES = ("filled", "escaped")
+UNREACHED_STATES = ("hollow", "undecided", "not_evaded", "broken", "different", "evaded")
 _BANNED_TEXT_CI_RE = re.compile(
     r"\b(?:tower|gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b",
     re.I,
@@ -536,7 +539,7 @@ def build_open_problems_data(root: str) -> dict:
         "open_debts_count": open_debts_count,
         "open_debts_all": open_debts_all,
         "established_total": len(est),
-        "established_filled": est_by_state["filled"],
+        "established_filled": sum(est_by_state[s] for s in REACHED_STATES),
         "established_part": est_by_state["part"],
         "established_unreached_count": est_unreached_count,
         "established_by_state": dict(sorted(est_by_state.items())),
@@ -618,7 +621,7 @@ def _tag_snapshot(root: str, tag: str) -> dict:
         if r.get("status") == "open" and r.get("kind") == "debt"
         and (source_file.get(rid) == "crystal.jsonl" or rid in cited_in_spine)
     )
-    est_filled = sum(1 for d in est if d.get("state") == "filled")
+    est_filled = sum(1 for d in est if d.get("state") in REACHED_STATES)
     est_part = sum(1 for d in est if d.get("state") == "part")
     est_unreached = sum(1 for d in est if (d.get("state") or "hollow") in UNREACHED_STATES)
     est_total = len(est)

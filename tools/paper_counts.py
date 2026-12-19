@@ -124,7 +124,7 @@ def compute_counts() -> dict[str, str]:
     established = json.loads((ROOT / "registry" / "established.json").read_text(encoding="utf-8"))
     est_counts = {
         "nEstablishedTotal": str(len(established)),
-        "nEstablishedFilled": str(sum(1 for r in established if r.get("state") == "filled")),
+        "nEstablishedFilled": str(sum(1 for r in established if r.get("state") in ("filled", "escaped")))    # reached, as Status counts it,
     }
     for k, v in est_counts.items():
         assert re.fullmatch(r"[A-Za-z]+", k), f"invalid macro name {k!r}"

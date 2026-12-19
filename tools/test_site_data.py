@@ -224,7 +224,7 @@ def check_pdg_open_history(site_dir: str) -> None:
         for line in open(os.path.join(ROOT, "registry", "results", "crystal.jsonl"), encoding="utf-8")
         if line.strip()
     }
-    allowed_states = {"hollow", "undecided", "not_evaded", "broken"}
+    allowed_states = {"hollow", "undecided", "not_evaded", "broken", "different", "evaded"}   # not reached, as Status counts it (19 Dec)
     seen_debt_ids: set[str] = set()
     for sec in op["sections"]:
         assert "open_other" not in sec
@@ -2384,6 +2384,27 @@ def check_ledger_page(site_dir: str) -> None:
     print("ok  the ledger page lists every setting of physics.config once, with the package's counts and values")
 
 
+def check_one_count_of_observations(site_dir: str) -> None:
+    """The owner, 19 Dec ("Use 47 everywhere, Status is the count"): the observations reached are counted one way, as
+    the status page counts them (reached = filled or escaped; not reached = every other state but in part). The
+    papers' count, the home page's line of counts and status/open.json say the same numbers."""
+    summ = json.load(open(os.path.join(site_dir, "status", "observations.json"), encoding="utf-8"))["summary"]
+    reached, part, not_reached = summ["reached"], summ["in_part"], summ["open"]
+    assert reached + part + not_reached == summ["total"], summ
+    op = json.load(open(os.path.join(site_dir, "status", "open.json"), encoding="utf-8"))
+    op = op.get("summary", op)
+    assert (op["established_filled"], op["established_part"], op["established_unreached_count"]) == (reached, part, not_reached), (
+        f"status/open.json {op['established_filled']}, {op['established_part']}, {op['established_unreached_count']}"
+        f" against Status {reached}, {part}, {not_reached}")
+    tex = open(os.path.join(ROOT, "paper", "counts.tex"), encoding="utf-8").read()
+    m = re.search(r"\\newcommand\{\\nEstablishedFilled\}\{(\d+)\}", tex)
+    assert m and int(m.group(1)) == reached, f"paper/counts.tex says {m and m.group(1)} reached, Status {reached}"
+    idx = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    foot = idx.split('id="counts"', 1)[1].split("</section>", 1)[0]
+    assert f"({reached} reached, {part} partly reached)" in html.unescape(re.sub(r"<[^>]+>", "", foot)), "the home page's count line"
+    print(f"ok one count of observations: {reached} reached, {part} in part, {not_reached} not reached")
+
+
 def check_loading_physics_bars(site_dir: str) -> None:
     """Part 1: 'Loading physics' horizontal bars on the home page, built solely from existing Status data."""
     from site_common import DATASETS
@@ -2554,6 +2575,7 @@ def main() -> int:
     check_method_citations(site_dir)
     check_front_page(site_dir)
     check_loading_physics_bars(site_dir)
+    check_one_count_of_observations(site_dir)
     check_start_here_card(site_dir)
     check_status_menu_order(site_dir)
     check_status_overview_once(site_dir)

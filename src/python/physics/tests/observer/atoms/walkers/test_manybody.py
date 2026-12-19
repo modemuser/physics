@@ -28,6 +28,10 @@ def test_nist_helium_and_lithium_tables() -> None:
                + 5 * _nist_lv(he_rows, "1s.2p", "3P*", "2")) / 9.0
     d1s2p = _nist_lv(he_rows, "1s.2p", "1P*", "1") - p3_cent
     he = manybody.nist_helium_splittings()
+    # NIST ASD ver. 5.12 (Kramida et al. 2024): independent published decimals
+    assert abs(float(he["d1s2s_cm"]) - 6421.465859) < 1e-4
+    assert abs(float(he["d1s2p_cm"]) - 2047.986795) < 1e-4
+    assert abs(float(he["ratio"]) - 3.1355016) < 1e-5
     assert abs(float(he["d1s2s_cm"]) - d1s2s) < 1e-12
     assert abs(float(he["d1s2p_cm"]) - d1s2p) < 1e-12
     assert abs(float(he["ratio"]) - d1s2s / d1s2p) < 1e-12
@@ -36,6 +40,11 @@ def test_nist_helium_and_lithium_tables() -> None:
     li_rows = atom.nist_levels("Li I")
     p_cent = (2 * _nist_lv(li_rows, "1s2.2p", "2P*", "1/2") + 4 * _nist_lv(li_rows, "1s2.2p", "2P*", "3/2")) / 6.0
     li = manybody.nist_lithium_reference()
+    # NIST ASD ver. 5.12 (Kramida et al. 2024): independent published decimals
+    assert abs(float(li["IE_Li_I_eV"]) - 5.391714996) < 1e-6
+    assert abs(float(li["IE_Li_II_eV"]) - 75.640097) < 1e-4
+    assert abs(float(li["IE_Li_III_eV"]) - 122.454359) < 1e-4
+    assert abs(float(li["Li_I_2P_2S_eV"]) - 1.847846) < 1e-4
     assert abs(float(li["IE_Li_I_eV"]) - atom.limit("Li I").x * cm_to_ev) < 1e-12
     assert abs(float(li["IE_Li_II_eV"]) - atom.limit("Li II").x * cm_to_ev) < 1e-12
     assert abs(float(li["IE_Li_III_eV"]) - atom.limit("Li III").x * cm_to_ev) < 1e-12

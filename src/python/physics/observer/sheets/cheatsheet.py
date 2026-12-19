@@ -446,7 +446,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "projection": (r"H$_2$: $B=60,u=-\tfrac15$; two 4-holons: $B=120,u=0,m=120$",
                        T + "observer/molecules/test_molecule_views.py::test_CRY_NEW_309_molecule_projection"),
         "screen": (r"two hydrogens close one place as the even singlet",
-                   T + "observer/atoms/test_correlated.py::test_the_swap_sign_comes_from_the_modes"),
+                   T + "observer/atoms/test_valence.py::test_two_hydrogens_close_one_place_as_the_even_singlet"),
         "lens": None,
         "einstein": (r"H$_2$ $D_0/2m_H\approx 1.3\times 10^{-9}$; Dirac shift $\alpha_{em}^2/4$ ($\alpha_{em}$ put in)",
                      T + "observer/molecules/test_molecule_views.py::test_CRY_NEW_311_molecule_relativistic"),
@@ -971,7 +971,7 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "observer": (r"isotropic, statistical", _BR + "test_the_screens_far_view_is_isotropic_for_tensors_of_rank_two_and_four")},
     "holography": {
         "machine": (r"each holon carries the whole: its $\fn{math.counts.ROOT_COUNT}$ chronons are its edges", _BR + "test_each_holon_touches_240_others_along_its_chronons"),
-        "modem": (r"the screen: the area bound holds only up to a finite crossover ball, each leg of the bracket an isometry, Cardy's growth",
+        "modem": (r"the screen: the area bound holds to $n = 159$ (fails from $160$), each leg of the bracket an isometry, Cardy's growth",
                   _BR + "test_target_the_states_of_a_region_are_bounded_by_its_boundary"),
         "observer": (r"the bulk, hyperbolic, its boundary the screen", _BB + "test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell_inflation")},
     "projection": {

@@ -291,6 +291,23 @@ def test_target_para_positronium_goes_to_two_lights_closed() -> None:
 # ================================================================================================ T4 the old rules
 
 
+def test_meet_equals_demodulate_of_joined_day_on_all_inner_product_classes() -> None:
+    """Linearity and lattice injectivity of the readout: invert(day(v1) + day(v2)) == v1 + v2, so D.meet(v1, v2)
+    equals demodulate(day(v1) + day(v2)) on representatives of all five E8 inner-product classes {-2, -1, 0, 1, 2}."""
+    seen: dict[int, int] = {}
+    for b in range(N):
+        ip = e8.inner(ROOTS[0], ROOTS[b])
+        if ip not in seen:
+            seen[ip] = b
+    assert set(seen) == {-2, -1, 0, 1, 2}
+    for ip, b in sorted(seen.items()):
+        ra, rb = ROOTS[0], ROOTS[b]
+        g = tuple(x + y for x, y in zip(D.day(ra), D.day(rb)))
+        want = {k: D.demodulate(g, k) for k in (1, 2)}
+        assert D.meet(ra, rb, sizes=(1, 2)) == want, ip
+        assert D.meet_from_sum(tuple(x + y for x, y in zip(ra, rb)), sizes=(1, 2)) == want, ip
+
+
 def test_every_outcome_of_the_found_rule_is_demodulated() -> None:
     """The owner's question, the found rule (meeting_rules 'found', modem.screen.meeting_rule.meet, chronon_meetings):
     opposites to the two lights +-u2, the lights to the pair back, a + b a root to the fusion, every other pair passing:

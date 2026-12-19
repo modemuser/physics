@@ -156,11 +156,17 @@ def _sizes() -> tuple[int, ...]:
     return SIZES[config.get("meeting_by_demodulation")]
 
 
+def meet_from_sum(s: Sequence[int], sizes: Sequence[int] | None = None) -> dict[int, list[Outcome]]:
+    """Demodulated outcomes of a lattice sum s = v1 + v2 (by readout linearity and injectivity: invert(g(v1)+g(v2))=v1+v2)."""
+    ss = tuple(int(x) for x in s)
+    return {k: _sets(ss, k) for k in (sizes if sizes is not None else _sizes())}
+
+
 def meet(v1: Sequence[int], v2: Sequence[int], sizes: Sequence[int] | None = None) -> dict[int, list[Outcome]]:
     """The meeting of two chronons read as demodulation: the outcomes of the joined day g(v1) + g(v2) by size
-    (default: config meeting_by_demodulation's sizes)."""
-    g = tuple(a + b for a, b in zip(day(v1), day(v2)))
-    return {k: demodulate(g, k) for k in (sizes if sizes is not None else _sizes())}
+    (default: config meeting_by_demodulation's sizes). Uses readout linearity and lattice injectivity (invert(g(v1)+g(v2))=v1+v2)."""
+    s = tuple(int(a) + int(b) for a, b in zip(v1, v2))
+    return meet_from_sum(s, sizes)
 
 
 def _orderings(m: Outcome) -> list[tuple[int, ...]]:

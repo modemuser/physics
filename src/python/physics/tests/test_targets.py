@@ -974,16 +974,19 @@ def test_no_miss_is_pinned_in_the_package() -> None:
 
 
 def test_the_method_is_named_everywhere() -> None:
-    """The method's name stands in every front-door document, and its rules in one: METHOD.md (generated from
+    """The method's name (physics in Git) stands in every front-door document, and its rules in one: METHOD.md (generated from
     procedure/rules.toml) states the method and its expected failures; README, CONTRIBUTING and AGENTS name it
     (16 Dec: one source; test_procedure::test_the_front_door_restates_no_principle owns the link to METHOD.md and
     checks they restate no rule)."""
     root = HERE.parents[3]
     method = (root / "METHOD.md").read_text().lower()
-    assert "test-driven physics" in method and "expected failure" in method, "METHOD.md"
+    assert "physics in git" in method and "test-driven physics" in method and "expected failure" in method, "METHOD.md"
+    # the method's name is physics in Git; test-driven physics is its first tool (the owner, 19 Dec)
     for name in ("CONTRIBUTING.md", "README.md", "AGENTS.md"):
         text = (root / name).read_text()
-        assert "test-driven physics" in text.lower(), name
+        assert "physics in git" in text.lower(), name
+    for name in ("CONTRIBUTING.md", "AGENTS.md"):
+        assert "test-driven physics" in (root / name).read_text().lower(), name
 
 
 def test_every_target_is_watched() -> None:

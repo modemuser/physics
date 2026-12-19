@@ -1,6 +1,6 @@
 # Contributing to `physics`
 
-The method is **test-driven physics**, and it holds for people and for automated agents alike. It is set out in one
+The method is **physics in Git**, with **test-driven physics** as its first tool, and it holds for people and for automated agents alike. It is set out in one
 place, [`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`), with the checks that hold each principle; this
 file says only how the work is organised: how to set up, which commands to run, where things go and how a change lands. [`AGENTS.md`](AGENTS.md) gives the
 registry's vocabulary and a protocol for reviewing a claim.

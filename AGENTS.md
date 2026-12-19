@@ -11,7 +11,7 @@ built so that its claims can be checked mechanically, and its weak points are ke
 
 ## The method, and what is claimed
 
-Whether reviewing or contributing, know the method first: **test-driven physics**. It is set out in one place,
+Whether reviewing or contributing, know the method first: **physics in Git**, with **test-driven physics** as its first tool. It is set out in one place,
 [`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`; `python3 tools/procedure.py --short` prints its
 principles one line each), with the checks that hold each principle; a part no code holds yet says so and why. Those checks are what a
 reviewer can run: every target not reached is a test marked as an expected failure, with its reason.

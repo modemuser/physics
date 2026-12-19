@@ -344,6 +344,16 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
     assert m_lead, "index.html missing <div class='home-lead'>...</div> for rendered abstract"
     assert m_lead.group(1).strip() == rendered_abs.strip(), "index.html intro does not equal rendered paper/abstract.tex"
 
+    # the home page shows the pyramid's top in order: title, subtitle, abstract, summary, then the rest (19 Dec)
+    rendered_sum = bsp._summary_html(ROOT)
+    assert rendered_sum.strip() and "% claim:" not in rendered_sum, "homepage summary rendered empty or with ties"
+    m_sum = re.search(r"<div class=[\"']home-summary[\"']>(.*?)</div>", idx_txt, re.S)
+    assert m_sum, "index.html missing <div class='home-summary'>...</div> for rendered paper/summary.tex"
+    assert m_sum.group(1).strip() == rendered_sum.strip(), "index.html summary does not equal rendered paper/summary.tex"
+    order = [idx_txt.index(html.escape(tex_title)), idx_txt.index("hero-subtitle"), m_lead.start(), m_sum.start(),
+             idx_txt.index("start-card")]
+    assert order == sorted(order), f"home page order (title, subtitle, abstract, summary, rest): {order}"
+
     first_title = re.compile(r"exceptional[ _-]?universe", re.I)   # retired 10 Dec: no built page names it (16 Dec)
     stale = []
     for dirpath, _dirs, names in os.walk(site_dir):

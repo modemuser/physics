@@ -358,9 +358,14 @@ def _tex_prose_to_html(tex: str) -> str:
     return "".join(out).replace("&lt;em&gt;", "<em>").replace("&lt;/em&gt;", "</em>")
 
 
-def _note_opening_html(root: str) -> str:
+def _summary_html(root: str) -> str:
+    """Read paper/summary.tex (the abstract's long form), drop % comment lines, and render paragraphs to HTML."""
+    return _note_opening_html(root, "summary.tex")
+
+
+def _note_opening_html(root: str, name: str = "abstract.tex") -> str:
     """Read paper/abstract.tex (the one abstract), drop % comment lines, and render paragraphs to HTML."""
-    abs_path = os.path.join(root, "paper", "abstract.tex")
+    abs_path = os.path.join(root, "paper", name)
     if not os.path.isfile(abs_path):
         return ""
     raw = open(abs_path, encoding="utf-8").read()
@@ -736,6 +741,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
 
     return {
         "note_opening_html": _note_opening_html(root),
+        "summary_html": _summary_html(root),
         "scoreboard": sb_data,
         "reaches_measured": reaches_measured,
         "reaches_lean": reaches_lean,
@@ -927,6 +933,11 @@ def build_index(root: str, site_dir: str) -> None:
   <div class="home-lead">{data['note_opening_html']}</div>
   <p class="meta-line">Version <code>{html.escape(ver)}</code> · {sw_html('home.meta_unreviewed')}</p>
 </header>
+
+<section class="home-summary-wrap" id="summary">
+  <h2>{sw_html('home.summary')}</h2>
+  <div class="home-summary">{data['summary_html']}</div>
+</section>
 
 <section class="start-card" id="start-here">
   <p class="start-kicker">{sw_html('home.start_kicker')}</p>

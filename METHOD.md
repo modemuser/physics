@@ -1,10 +1,14 @@
-# Method
+# Method: physics in Git
 
 <!-- generated from procedure/rules.toml by tools/procedure.py --method; do not edit -->
 
-This page sets out the method by which the claims of this project are made, checked and given their standing. It is written for a reader of scientific method and of knowledge engineering, and it describes only what is particular to this work. Much of what we do is ordinary scientific practice, which needs no page of its own: we read what is known before starting, write predictions down before the results come in, and cite what we use.
+We keep a theory of physics the way software is kept: in one repository, under version control, with a program that checks it. That is the method, and its name is physics in Git. The theory is a Python package. What it must reach is written beside it as tests. What it assumes stands in one ledger. The papers are built from the same sources, and every change to any of them is one entry in one history, the wrong turns included.
 
-What is particular is how a body of physics, its assumptions and its texts are kept together in one repository, so that each claim can be checked by running something and none can quietly drift from what supports it. Five principles carry this. A sixth section sets out the methods borrowed from software engineering that measure how the package depends on its assumptions, and the page closes with a table of the checks that hold each one.
+The work has two halves. The first is mapping: established physics is written down as targets, each published law and each measured table with its source, before anything of our own is tried against it. This half is useful to anyone, whatever theory they hold. The second is building: physics is generated from the counts and the reflections until a target is reached. A target not yet reached stays in the list as a check that fails and says what it wants. The list of those is the roadmap.
+
+Why this works is not particular to physics. A claim that a program checks cannot quietly drift from what supports it. An assumption that stands in one place can be swapped, and the checks say what breaks. A miss that is kept as a failing check cannot be reworded into a success. And a history that keeps every step lets a reader ask what was known when, which is the question a fit cannot survive: the targets were fixed before the physics was tried against them.
+
+Much of what we do besides is ordinary scientific practice and needs no page: we read what is known before starting, write predictions down before the results come in, and cite what we use. This page describes what is particular. Section 1 is the first tool, test-driven physics: targets first. Section 2 is the ledger of assumptions. Sections 3 to 5 say how structure is found, how each fact has one source, and how the rules themselves are held by code. Section 6 sets out the tools we took from software engineering to measure how the package depends on what is put in. The page closes with a table of the checks that hold each principle.
 
 <a id="rule-1"></a>
 

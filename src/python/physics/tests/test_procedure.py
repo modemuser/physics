@@ -278,10 +278,11 @@ def test_the_public_method_names_no_workflow() -> None:
 
 
 # The organisation of the work, which is CONTRIBUTING.md's (17 Dec, the owner: "how you open a pull request ... that's
-# procedural. That's not the core of what we developed with the methodology").
+# procedural. That's not the core of what we developed with the methodology"). The interpreter's command, python in
+# small letters, is organisation; the language's name is not (19 Dec: the method says the theory is a Python package).
 ORGANISATION_WORDS = (r"\bcommit\w*", r"\bsignatures?\b", r"\bsign(?:ed|ing)\b", r"\bpull requests?\b", r"\bbranch\w*",
                       r"\bmerg\w*", r"\bpush\w*", r"\bbefore main\b", r"\bto main\b", r"\bnavigation\b", r"\bmenus?\b",
-                      r"\bfolders?\b", r"\btouched\b", r"\bcommands?\b", r"\bpython\b", r"\blake\b", r"\btools/",
+                      r"\bfolders?\b", r"\btouched\b", r"\bcommands?\b", r"(?-i:\bpython3?\b)", r"\blake\b", r"\btools/",
                       r"\bscripts/", r"(?<![\w-])--[a-z]", r"\bpre-push\b", r"\bhooks?\b", r"\btrain\b")
 
 
@@ -482,6 +483,19 @@ def test_the_method_does_not_shout() -> None:
     own = _method().split("\n## References\n", 1)[0]
     found = {"METHOD.md": _shouting(own), "home": _shouting(_home_method())}
     assert found == {"METHOD.md": [], "home": []}, found
+
+
+def test_the_method_is_physics_in_git() -> None:
+    """Target (the owner, 19 Dec: "It's not test-driven physics. It's physics in Git ... test-driven physics is but one
+    part of the method"; the page says "what it is, what it does, why it works, what tools we found on the way"): the
+    page's heading and its opening name the method physics in Git, the opening says its two halves, mapping and
+    building, and why it works; test-driven physics is the first tool, named in the opening and in section 1."""
+    page = _method()
+    assert page.startswith("# Method: physics in Git\n"), page[:40]
+    opening = page.split('<a id="rule-1">', 1)[0]
+    for phrase in ("its name is physics in Git", "mapping", "building", "Why this works", "the first tool, test-driven physics"):
+        assert phrase in opening, f"the opening does not say: {phrase}"
+    assert "roadmap" in opening and "ledger" in opening and "history" in opening
 
 
 def test_the_methods_name_is_said_once() -> None:

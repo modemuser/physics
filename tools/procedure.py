@@ -150,7 +150,7 @@ def render_method(site: bool = False) -> str:
     same; test_procedure.py holds it."""
     d = data()
     keys = cite_keys()
-    out = ["# Method", "", METHOD_HEADER, ""]
+    out = ["# Method: physics in Git", "", METHOD_HEADER, ""]
     for p in _paragraphs(d["preface"]):
         out += [p, ""]
     for s in sections():

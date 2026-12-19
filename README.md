@@ -26,7 +26,7 @@ The physics, its targets and its papers in one history. Three things are held he
   figures. What is claimed, how far it reaches and what is not reached is said only there, each claim marked with the
   record, test or theorem behind it.
 
-The method is a short essay in [`METHOD.md`](METHOD.md) (generated from
+The method, physics in Git, is a short essay in [`METHOD.md`](METHOD.md) (generated from
 [`procedure/rules.toml`](procedure/rules.toml); on the site, [the method page](https://physics.misera.org/method.html)).
 What is put in stands once, in [the ledger](https://physics.misera.org/ledger.html) (`physics.config`).
 

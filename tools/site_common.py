@@ -578,6 +578,9 @@ p.meta-line { margin: 0.5rem 0; }
 }
 .home-lead p { margin: 0 0 0.65rem; }
 .home-lead p:last-child { margin-bottom: 0; }
+.home-summary { line-height: 1.62; max-width: 56rem; margin: 0.4rem 0 1.4rem; }
+.home-summary p { margin: 0 0 0.65rem; }
+.home-summary-wrap h2 { margin-bottom: 0.3rem; }
 .sec-note {
   font: 14.5px/1.55 var(--font-body);
   color: var(--muted);

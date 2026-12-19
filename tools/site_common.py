@@ -1198,17 +1198,66 @@ ul.rp-alts code.alt { white-space: normal; overflow-wrap: anywhere; color: var(-
 details.dep-other summary { cursor: pointer; font: 14px/1.4 var(--font-ui); color: var(--link); margin: 0.4rem 0; }
 ul.dep-untested { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 .dep-red { font: 13px/1.4 var(--font-ui); color: var(--muted); }
-/* Ledger page: every setting of physics.config, a table a kind (tools/build_ledger_page.py) */
-.led-kind-sec h2::first-letter { text-transform: uppercase; }
-table.led-t td.led-name { white-space: nowrap; }
-table.led-t td.led-what { min-width: 17rem; }
-table.led-t td.led-val, table.led-t td.led-alts { min-width: 9.5rem; max-width: 20rem; }
-table.led-t td.led-dep { white-space: nowrap; }
-table.led-t tr:target { background: var(--surface-hover); }
-table.led-counts, table.led-prices { max-width: 44rem; }
+/* Ledger page: every setting of physics.config, sorted by what rests on it: tiles, then rows that open
+   (tools/build_ledger_page.py) */
+.led-abstract p { max-width: 46rem; }
+.led-filter { margin: 0.4rem 0 1.3rem; }
+.led-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; margin: 0.4rem 0 0.7rem; }
+.led-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.led-chip { font: 13px/1.5 var(--font-ui); color: var(--fg); background: transparent; border: 1px solid var(--rule-mid); border-radius: 11px; padding: 0.05rem 0.6rem; display: inline-flex; align-items: center; }
+.led-chip b { font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 0.35rem; color: var(--muted); }
+.led-js .led-chip { cursor: pointer; }
+.led-js .led-chip:hover { background: var(--surface-hover); }
+.led-js .led-chip[aria-pressed='true'] { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); background: var(--surface-hover); }
+.led-search { font: 14px/1.4 var(--font-ui); color: var(--fg); background: var(--bg); border: 1px solid var(--rule-mid); border-radius: 6px; padding: 0.25rem 0.55rem; width: 15rem; max-width: 100%; min-width: 0; box-sizing: border-box; }
+dl.led-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.1rem 1.6rem; margin: 0; font: 13px/1.5 var(--font-ui); color: var(--muted); }
+dl.led-kinds > div { display: flex; gap: 0.5rem; align-items: baseline; }
+dl.led-kinds dt { flex: 0 0 6.8rem; }
+dl.led-kinds dd, dl.led-facts dd { margin: 0; }
+.led-tag { font: 12px/1.5 var(--font-ui); color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; }
+svg.led-k * { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.led-none { color: var(--muted); }
+.led-set[hidden], .led-group[hidden] { display: none; }
+.led-set code { white-space: normal; overflow-wrap: anywhere; }
+.led-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.8rem; margin: 0.8rem 0 1.6rem; }
+.led-tile { border: 1px solid var(--rule-mid); border-radius: 8px; padding: 0.65rem 0.85rem 0.6rem; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.led-tile:target { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+.led-tile > p { margin: 0; }
+.led-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.2rem 0.6rem; flex-wrap: wrap; }
+.led-tile .led-name code.nm { font-size: 15px; font-weight: 600; }
+.led-big { font: 13px/1.35 var(--font-ui); color: var(--muted); }
+.led-big a { color: inherit; text-decoration: none; }
+.led-big a:hover { text-decoration: underline; }
+.led-n { font: 600 1.7rem/1.1 var(--font-ui); color: var(--sb-pos-full); font-variant-numeric: tabular-nums; margin-right: 0.2rem; }
+.led-what { font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+dl.led-facts { margin: 0.1rem 0 0; font-size: 13px; line-height: 1.5; display: grid; gap: 0.25rem; }
+dl.led-facts dt { color: var(--muted); font: 12px/1.5 var(--font-ui); }
+dl.led-facts dd { overflow-wrap: anywhere; }
+details.led-more { margin-top: auto; padding-top: 0.3rem; }
+details.led-more > summary, details.led-fold > summary { cursor: pointer; font: 13px/1.4 var(--font-ui); color: var(--link); }
+.led-rows { border-top: 1px solid var(--line); margin: 0.6rem 0 1.6rem; }
+details.led-row { border-bottom: 1px solid var(--line); }
+details.led-row:target, details.led-row[open] { background: var(--surface-hover); }
+details.led-row > summary { display: grid; grid-template-columns: 0.8rem minmax(9rem, 17rem) 7.6rem minmax(0, 1fr) auto; gap: 0.1rem 0.8rem; align-items: baseline; padding: 0.28rem 0.4rem; cursor: pointer; list-style: none; font-size: 14px; }
+details.led-row > summary::-webkit-details-marker { display: none; }
+details.led-row > summary::before { content: '▸'; color: var(--muted); font: 11px/1.4 var(--font-ui); }
+details.led-row[open] > summary::before { content: '▾'; }
+details.led-row > summary .led-name { min-width: 0; overflow-wrap: anywhere; }
+details.led-row > summary .led-val { min-width: 0; color: var(--muted); }
+details.led-row > summary .led-reach { font: 13px/1.5 var(--font-ui); color: var(--muted); text-align: right; white-space: nowrap; }
+.led-entry { padding: 0.1rem 0.4rem 0.7rem 2rem; max-width: 54rem; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.led-more .led-entry { padding: 0.3rem 0 0; }
+.led-entry p.led-mean { margin: 0.15rem 0 0.3rem; }
+table.led-prices { max-width: 44rem; }
 .led-note { display: block; margin-top: 0.25rem; font-size: 13px; line-height: 1.45; color: var(--muted); }
+details.led-long { display: inline-block; vertical-align: top; }
 details.led-long summary { cursor: pointer; }
 details.led-long[open] summary { color: var(--muted); }
+@media (max-width: 720px) {
+  details.led-row > summary { grid-template-columns: 0.8rem minmax(0, 1fr) auto; }
+  details.led-row > summary .led-val { grid-column: 2; }
+  .led-entry { padding-left: 1.6rem; }
+}
 table.dep-score { max-width: 40rem; }
 @media (max-width: 520px) { ul.rp-alts { margin-left: 0.4rem; } }
 

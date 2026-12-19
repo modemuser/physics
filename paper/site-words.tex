@@ -717,17 +717,20 @@
 
 % ---- Ledger page (tools/build_ledger_page.py): every setting of physics.config, a table a kind ----
 \sideword{led.title}{The ledger}
-\sideword{led.lead}{The ledger is the one list of what we take as given rather than derive: each number, choice or borrowed law is one named setting.}
-\sideword{led.lead_once}{Every setting stands here once, with its kind, its value now and what it is; nothing else is put in.}
+\sideword{led.abs_what_1}{The ledger is the one list of what we take as given rather than derive.}
+\sideword{led.abs_what_2}{Each number, choice and borrowed law is one named setting, with its value, its kind and its meaning, and stands here once.}
 \sideword{led.lead_measured}{Measured values are never typed: a setting that holds one reads it from a data module, from the table as published.}
-\sideword{led.lead_change}{The package reads each setting by name, so any of them can be changed and the tests run again.}
-\sideword{led.lead_dep}{Which tests then turn red is drawn on the {dependence} page.}
+\sideword{led.abs_why_1}{We keep it so that no assumption can hide as a constant typed into some module.}
+\sideword{led.abs_why_2}{Every assumption is counted once and named, and nothing is put in anywhere else.}
+\sideword{led.abs_why_3}{Change one and run the tests again: those that turn red say what rests on it.}
+\sideword{led.lead_dep}{Which tests turn red is drawn on the {dependence} page.}
+\sideword{led.abs_read_1}{The page is sorted by how much rests on each setting: the number of tests that turn red when it is swapped, from run {run}.}
+\sideword{led.abs_read_2}{The settings with the largest count stand first as tiles; the others follow as rows that open to the full entry.}
+\sideword{led.abs_read_3}{A setting with no alternative to swap in has no count; these stand in a group of their own at the end.}
 \sideword{led.meta}{{n} settings of {n_kinds} kinds, read from the package each time this page is built.}
-\sideword{led.sec_counts}{Counts by kind}
-\sideword{led.th_kind}{Kind}
-\sideword{led.th_kind_what}{What the kind is}
-\sideword{led.th_n}{Settings}
-\sideword{led.total}{all kinds}
+\sideword{led.f_all}{all}
+\sideword{led.f_search}{Filter by name or text}
+\sideword{led.f_none}{No setting matches the filter.}
 \sideword{led.kind_given}{a scale taken as input}
 \sideword{led.kind_put_in}{a choice the structure has not yet forced}
 \sideword{led.kind_interpretation}{an object read as a physical thing}
@@ -735,16 +738,24 @@
 \sideword{led.kind_borrowed}{a textbook law the code uses before the structure produces it}
 \sideword{led.kind_found}{a borrowed law since derived, with the test that shows it}
 \sideword{led.kind_ansatz}{a step chosen rather than forced that reaches a green target}
-\sideword{led.cap_price}{{n_priced} settings also carry a price, the class of number they are; {n_measured} are measured reals, the count to drive to nothing.}
-\sideword{led.th_class}{Class of number}
-\sideword{led.th_storey}{Lowest side that may use it}
-\sideword{led.cap_dep}{In the tables below, the last column counts the tests that turn red when the setting is swapped for its alternatives, from run {run}.}
-\sideword{led.cap_kind}{{n} settings, each {what}.}
-\sideword{led.th_setting}{Setting}
-\sideword{led.th_value}{Value now}
-\sideword{led.th_what}{What it is}
-\sideword{led.th_alts}{Alternatives}
-\sideword{led.th_dep}{Dependence}
+\sideword{led.sec_reach}{The settings that carry the most}
+\sideword{led.cap_reach}{{n} settings turn at least {min} tests red when swapped. Each has a tile, the largest count first.}
+\sideword{led.sec_rest}{The other settings that can be swapped}
+\sideword{led.cap_rest}{{n} more, in the same order. A row opens to the full entry.}
+\sideword{led.sec_fixed}{Settings with nothing to swap in}
+\sideword{led.cap_fixed_1}{A scale taken as input has no alternative, a borrowed law stays until the structure produces it, and a found law is already derived.}
+\sideword{led.cap_fixed_2}{The run swaps none of these {n} settings; they are ordered by how many places in the package use them.}
+\sideword{led.tile_red}{tests turn red when it is swapped}
+\sideword{led.tile_red_one}{test turns red when it is swapped}
+\sideword{led.dep_red}{{n} tests turn red}
+\sideword{led.dep_red_one}{{n} test turns red}
+\sideword{led.dep_quiet}{no test turns red}
+\sideword{led.dep_new}{added after run {run}, not swapped yet}
+\sideword{led.users}{used in {n} places}
+\sideword{led.users_one}{used in {n} place}
+\sideword{led.entry}{The full entry}
+\sideword{led.value}{Value now:}
+\sideword{led.alts}{Alternatives:}
 \sideword{led.of_turn}{{part} of a turn}
 \sideword{led.to_find}{What would remove it:}
 \sideword{led.found_by}{Found by}
@@ -752,11 +763,12 @@
 \sideword{led.price}{Price:}
 \sideword{led.price_machine}{read as {machine} on the machine's side}
 \sideword{led.used_by}{Used by}
-\sideword{led.dep_red}{{n} tests red}
-\sideword{led.dep_red_one}{{n} test red}
-\sideword{led.dep_quiet}{no test red}
-\sideword{led.dep_new}{not yet in the run}
-\sideword{led.dep_out}{not in the run}
+\sideword{led.source}{In the code:}
+\sideword{led.sec_price}{The price list}
+\sideword{led.cap_price}{{n_priced} settings also carry a price, the class of number they are; {n_measured} are measured reals, the count to drive to nothing.}
+\sideword{led.th_class}{Class of number}
+\sideword{led.th_storey}{Lowest side that may use it}
+\sideword{led.th_n}{Settings}
 \sideword{led.sec_code}{The code}
 \sideword{led.code_src}{The ledger is}
 \sideword{led.code_gen}{This page is drawn by}

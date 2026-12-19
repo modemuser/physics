@@ -5,9 +5,10 @@ import math
 import sys
 from fractions import Fraction
 
-from physics.data import pdg as PM
+from physics.data import hydrogen_molecule as HM_DATA, pdg as PM
+from physics.observer import si
 from physics.observer.molecules import molecule_views as MV
-from physics.tests.targets import run_module
+from physics.tests.targets import expected_failure, run_module
 
 
 def test_ONE_304_molecule_waves() -> None:
@@ -33,16 +34,35 @@ def test_ONE_305_molecule_projection() -> None:
 
 
 def test_ONE_307_molecule_relativistic() -> None:
-    """Package regression pin (run 2334 H2 singlet curve, D_0 = 2.39 eV; measured H2 D_0 ~ 4.48 eV gives ~2.4e-9,
-    not yet in physics.data): with PDG m_p, m_e (data.pdg) and alpha_em, the package's fractional dissociation defect
-    D_0 / (2 m_H) is ~1.27e-9, and the Dirac 1-electron shift from hartree_fock.one_electron_1s(1) is alpha^2 / 4 to
-    O(alpha^2)."""
+    """Exact identity and Dirac shift (run 2476): with PDG m_p, m_e (data.pdg) and alpha_em, the fractional
+    dissociation defect equals D_0 / (2 m_H) exactly, and the Dirac 1-electron shift from
+    hartree_fock.one_electron_1s(1) is alpha^2 / 4 to O(alpha^2)."""
     rel = MV.h2_relativistic_defect()
     m_h2_bare = 2.0 * (PM.mass("S016").value + PM.mass("S003").value)
     assert math.isclose(rel["dissociation_mass_defect_frac"], rel["D_0_mev"] / m_h2_bare, rel_tol=1e-12)
-    # Package regression pin for run 2334 D_0 = 2.39 eV (not a measured target; measured H2 D_0 ~ 4.48 eV is not yet in physics.data)
-    assert abs(rel["dissociation_mass_defect_frac"] - 1.27e-9) < 0.01e-9  # tolerance: 0.01e-9 covers 3-digit rounding of 1.2728e-9 from run 2334 D_0
     assert abs(rel["dirac_shift_over_alpha2_quarter"] - 1.0) < 1e-4  # tolerance: 1e-4 covers O(alpha^2) ~ 1.3e-5 Dirac series remainder and radial grid discretization in one_electron_1s(1)
+
+
+def _h2_mass_defect_today() -> str:
+    rel = MV.h2_relativistic_defect()
+    measured_d0_mev = si.convert(HM_DATA.value("H2", "D_0_para"), "cm^-1", "eV") * 1e-6
+    m_h2_bare = 2.0 * (PM.mass("S016").value + PM.mass("S003").value)
+    want = measured_d0_mev / m_h2_bare
+    got = rel["dissociation_mass_defect_frac"]
+    return (f"run 2334's two-configuration H2 curve gives D_0/(2 m_H) = {got:.4e} vs measured "
+            f"{want:.4e} ({100 * (got / want - 1):+.1f} per cent; D_0 = {rel['D_0_mev'] * 1e6:.4f} eV "
+            f"vs {measured_d0_mev * 1e6:.4f} eV)")
+
+
+@expected_failure(_h2_mass_defect_today)
+def test_target_h2_dissociation_mass_defect_is_measured() -> None:
+    """Target (Hölsch et al. 2019, PRL 122, 103002, Table II footnote a; physics.data.hydrogen_molecule; PDG m_p, m_e):
+    the fractional dissociation mass defect D_0 / (2 m_H) of H2 matches the measured value to 1e-6 relative."""
+    rel = MV.h2_relativistic_defect()
+    measured_d0_mev = si.convert(HM_DATA.value("H2", "D_0_para"), "cm^-1", "eV") * 1e-6
+    m_h2_bare = 2.0 * (PM.mass("S016").value + PM.mass("S003").value)
+    want = measured_d0_mev / m_h2_bare
+    assert abs(rel["dissociation_mass_defect_frac"] / want - 1.0) < 1e-6
 
 
 def test_ONE_308_molecule_statistical() -> None:

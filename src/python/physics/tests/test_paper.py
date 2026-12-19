@@ -454,7 +454,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                     "mass_law_guesses",
                                     "particles_observer", "paper", "neutron_proton_step", "angle_guesses"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
-    "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
+    "The couplings": ("two_ticks", "layers_sheet", "seesaw", "atoms/hydrogen", "modem", "alpha_from_the_hinge",
                       "screening_targets", "reading_point", "unification"),
     "The gauge fields": ("est_gauge", "condensate", "ring_heavy", "ring_scale", "x_spin"),
     "The magnetic anomalies": ("anomalous_moment",),
@@ -487,7 +487,8 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                    "nucleus_views", "est_atomic_nuclear"),
     "Compact stars": ("star", "crust", "white_dwarf", "white_dwarf_cooling"),
     "The atoms": ("valence", "field", "binding", "atom", "manybody", "feynman_kac", "transitions",
-                  "many_electron", "spin_orbit", "breit", "nist_levels", "water", "water_views"),
+                  "many_electron", "spin_orbit", "breit", "nist_levels", "water", "water_views",
+                  "molecules/hydrogen", "molecule_views"),
     "Solids and superconductivity": ("superconductivity", "ions_and_phonons"),
     "The dictionary": ("dictionary", "one_dictionary"),
     "The data sets": ("scoreboard", "established_reached"),
@@ -532,6 +533,7 @@ def expected_failures_by_module() -> Counter:
     here = pathlib.Path(__file__).resolve().parent
     out: Counter = Counter()
     names: dict[str, pathlib.Path] = {}
+    found: list[tuple[pathlib.Path, int]] = []
     for f in sorted(here.rglob("test_*.py")):
         if f.name == "test_targets.py":
             continue
@@ -540,10 +542,14 @@ def expected_failures_by_module() -> Counter:
         n = sum(1 for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
                 and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list))
         if n:
-            key = f.stem[len("test_"):]
-            assert key not in names, (key, names.get(key), f)          # one module a name
-            names[key] = f
-            out[key] = n
+            found.append((f, n))
+    stem_counts = Counter(f.stem[len("test_"):] for f, _ in found)
+    for f, n in found:
+        stem = f.stem[len("test_"):]
+        key = f"{f.parent.name}/{stem}" if stem_counts[stem] > 1 else stem
+        assert key not in names, (key, names.get(key), f)          # one module a name
+        names[key] = f
+        out[key] = n
     return out
 
 

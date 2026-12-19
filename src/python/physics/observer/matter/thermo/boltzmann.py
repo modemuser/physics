@@ -351,12 +351,13 @@ def _link_walk_counts_uncached(L: int, n_day: int, ab_val: float) -> dict[str, A
         "sym_day_raw_counts": _stats(f"sym_raw_1_to_{n_day}", sym["p_day_raw_counts"]),
     }
 
+    n_fwd = len(_FWD_STEPS)
     return {
         "L": L,
         "n_steps": n_day,
         "a_B": ab_val,
         "exact_fwd_return_n4": float(fwd["return_origin_4"]),
-        "exact_fwd_return_n4_expected": 24.0 / 256.0,
+        "exact_fwd_return_n4_expected": math.factorial(n_fwd) / (n_fwd ** n_fwd),
         "sym_binomial_n6_exact_match": bin_ok,
         "p_1s_reference": {
             "mean_r": float((p_1s * r).sum()),

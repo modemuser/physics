@@ -44,6 +44,8 @@ def test_which_end_is_ours_depends_on_the_order_above_the_stack() -> None:
     assert abs(fwd["tick, then s10..s16"] - bwd["s16..s10, then tick"]) < 1e-9
     assert abs(fwd["tick, then s16..s10"] - bwd["s10..s16, then tick"]) < 1e-9
     assert abs(bwd["tick, then s16..s10"] - fwd["s10..s16, then tick"]) < 1e-9
+    assert round(fwd["tick, then s16..s10"], 3) == 0.667
+    assert round(fwd["s10..s16, then tick"], 3) == 0.43
     assert fwd["tick, then s10..s16"] < fwd["s10..s16, then tick"] < 0.5 < fwd["tick, then s16..s10"] < fwd["s16..s10, then tick"]
 
 

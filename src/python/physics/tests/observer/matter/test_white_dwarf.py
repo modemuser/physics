@@ -206,11 +206,11 @@ def _kramers_today() -> str:
 
 @expected_failure(_kramers_today)
 def test_target_kramers_free_free_rosseland_mean_is_the_textbooks() -> None:
-    """Target (Schwarzschild 1958; Clayton 1968, chapter 3; Carroll and Ostlie, section 9.2): Kramers' free-free
+    """Target (Kramers' opacity law, the textbook coefficient; no source opened yet for the printed value): free-free
     absorption (Gaunt factor one) averaged over the black body by Rosseland's weight is kappa_ff = K (X + Y)(1 + X)
     rho T^(-7/2) with K = 3.68e22 in cgs units, within half a per cent."""
     K = WD.free_free_coefficient_cgs()
-    assert abs(K / 3.68e22 - 1) < 5e-3, K  # tolerance: 5e-3 covers 3-digit printing (+-1.4e-3) and historical constant rounding; Schwarzschild 1958, Clayton 1968 ch. 3, Carroll & Ostlie sec. 9.2
+    assert abs(K / 3.68e22 - 1) < 5e-3, K  # tolerance: 5e-3 covers 3-digit printing (+-1.4e-3) and historical constant rounding
 
 
 def test_the_rosseland_average_of_kramers_law() -> None:

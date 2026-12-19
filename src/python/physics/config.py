@@ -853,7 +853,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="The observer's depth y on the lens (the Mercator row, tanh y = u): carrier d reaches the observer "
             "with sech(y)^(2d); y = 0 sees the machine's own corner, y -> infinity only the day (run 2299). Like the "
             "energy at which a probe looks: a living room is shallow, a collider deep. Default: the thirds, u = 1/3, "
-            "y = ln sqrt2 (sech^2 y = 8/9 = 4 alpha omega), a marked value, not derived",
+            "y = ln sqrt2 (sech^2 y = 8/9 = 4 alpha omega), a marked value, not forced",
             kind="given",
             used_by=("modem.projection.lens.observer_masses", "modem.projection.lens.focus_weight"),
             to_find="What fixes the depth, or whether it is the probe's scale (swept, run 2300)",
@@ -1018,7 +1018,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="nucleon_spin_split",
             value=0.25,
-            meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not derived. An ansatz on 16 Dec, a put-in again the same day: the light nuclei with it miss IAEA by 4.2 per cent (He-4/d 13.25). To find: why a nucleon pair feels a quarter of the day's spin-isospin split around the SU(4) mean, the share from how two E8s join (a pair's seesaws), not from the light nuclei's table",
+            meaning="Share of the day's spin-isospin split that a nucleon pair feels around the seesaws' SU(4) mean (30 w a pair): pull = 30 (1 - s) + s (the day's own ground pull). s = 0 is SU(4) exact (spin-zero pair bound), s = 1 the full day (deuteron 54 w, light nuclei too loose). s = 1/4 (run 2367): t/d 3.76, He-4/d 12.61, spin-zero pair loose. Chosen from the table's need, not forced. An ansatz on 16 Dec, a put-in again the same day: the light nuclei with it miss IAEA by 4.2 per cent (He-4/d 13.25). To find: why a nucleon pair feels a quarter of the day's spin-isospin split around the SU(4) mean, the share from how two E8s join (a pair's seesaws), not from the light nuclei's table",
             kind="put in",
             used_by=("observer.nuclei.spin_isospin.pull_per_pair", "observer.nuclei.few_body.light_nuclei"),
             alternatives=(0.0, 0.5, 1.0),
@@ -1607,12 +1607,12 @@ def _make_defaults() -> dict[str, Setting]:
             kind="borrowed",
             used_by=("observer.spacetime.reheating.ruler_kelvin", "observer.spacetime.reheating.lights_per_place"),
             to_find="the lights' temperature from the package's own count: a bath of chronons at a place read as "
-                    "a black body (the walk's modes filled by Bose's count at the crowd's temperature)",
+                    "a black body (the walk's modes occupied by Bose's count at the crowd's temperature)",
         ),
         Setting(
             name="weak_per_day",
             value=1,
-            meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not derived; an ansatz since 16 Dec)",
+            meaning="alpha_W = weak_per_day/day: one per tick of a day, 1/30 (run 2372, a count match, not forced; an ansatz since 16 Dec)",
             kind="ansatz",
             used_by=("modem.modulation.tick_laws.weak_coupling", "modem.projection.weak_coupling",
                      "modem.modulation.tick_laws.weak_count_halved"),

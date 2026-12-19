@@ -194,6 +194,7 @@ def test_the_coxeter_plane_is_honest() -> None:
     c = lattice.coxeter_element()
     assert not np.array_equal(c, T.tick_matrix())
     cox, turn = d["stack"]["cox"], d["stack"]["cox_turn"]
+    assert turn in (1, -1), turn
     idx = {tuple(r): i for i, r in enumerate(ROOTS)}
     a = 2 * math.pi / 30 * turn
     for i, rt in enumerate(ROOTS):           # c turns the plane by a thirtieth of a turn, in the drawn direction

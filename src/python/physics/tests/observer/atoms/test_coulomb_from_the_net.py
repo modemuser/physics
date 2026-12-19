@@ -35,9 +35,8 @@ def test_the_1s_needs_one_place_an_orbit_of_the_cube() -> None:
 
 
 def test_the_nets_ground_lies_deeper_by_c_over_a_B_squared() -> None:
-    """delta_1s = E_1s/E1c - 1: deeper at a_B = 4 (pinned in test_atom.py::test_net_atom_core_deepens_the_ground_by_half);
-    a_B^2 delta settles near 4 at m = pi/4 (a_B = 8, 12, 16)."""
-    assert 16.0 * CN.core_shift(4.0, QUARTER) > 4.4
+    """delta_1s = E_1s/E1c - 1: 0.50 at a_B = 4 (run 1933's core); a_B^2 delta settles near 4 at m = pi/4 (a_B = 8, 12, 16)."""
+    assert abs(CN.core_shift(4.0, QUARTER) - 0.5014) < 2e-3
     for a in (8.0, 12.0, 16.0):
         assert 3.9 < a * a * CN.core_shift(a, QUARTER) < 4.4
 
@@ -91,15 +90,17 @@ def test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons()
 
 
 def test_on_a_small_ball_the_spin_walks_1s_reaches_brown_and_ravenhalls() -> None:
-    """Target: Brown and Ravenhall's no-pair Dirac 1s at alpha = 0.3 (delta_0 = 0.0317). Fast level-1 pin of SLOW
-    test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons: the cutoff removed from n_max = 10, 12
-    (in place of 19, 22) at m = 0.2 and 0.1, then m -> 0, reaches it within five per cent.
+    """Target: Brown and Ravenhall's no-pair Dirac 1s at alpha = 0.3 (delta_0 = 0.0317; Dirac's 0.0236, Klein and
+    Gordon's 0.140). Fast level-1 pin of SLOW test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons:
+    the cutoff removed from n_max = 10, 12 (in place of 19, 22) at m = 0.2 and 0.1, then m -> 0, reaches it within five
+    per cent.
     tolerance: 0.05 (5 per cent) covers the coarser n_max = (10, 12) momentum-cutoff extrapolation and linear m -> 0 extrapolation in the fast level-1 pin."""
     a = 0.3
     d2, d1 = CN.cutoff_limit(a, 0.2, n_maxs=(10, 12)), CN.cutoff_limit(a, 0.1, n_maxs=(10, 12))
     t2, t1 = math.tan(0.2) ** 2, math.tan(0.1) ** 2
     d0 = d1 - (d2 - d1) / (t2 - t1) * t1
-    br = CN.brown_ravenhall_1s(a)
+    br, dirac, kg = CN.brown_ravenhall_1s(a), CN.dirac_1s(a), CN.klein_gordon_1s(a)
+    assert dirac < br < kg and abs(kg - 0.140) < 0.002 and abs(dirac - 0.0236) < 2e-4
     assert abs(d0 / br - 1) < 0.05, (d0, br)
 
 

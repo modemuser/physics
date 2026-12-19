@@ -271,8 +271,8 @@ def test_shear_modulus_of_the_coulomb_crystal() -> None:
     c' = (c11 - c12)/2 = 0.0245 in n Z^2 e^2 / a (Fuchs 1936), and their angle average (2 c' + 3 c44)/5 = 0.1194 the
     effective shear modulus of Ogata and Ichimaru 1990 (Phys. Rev. A 42, 4867)."""
     el = S.shear_constants("bcc")
-    assert abs(el["c44"] - 0.1827) < 1e-4 and abs(el["c_prime"] - 0.0245) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers truncation in Fuchs (1936) (0.18277 vs 0.1827); not yet in physics.data
-    assert abs(el["mu_eff"] - 0.1194) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers truncation in Ogata & Ichimaru (1990) (0.11946 vs 0.1194); not yet in physics.data
+    assert abs(el["c44"] - 0.1827) < 1e-4 and abs(el["c_prime"] - 0.0245) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers 4-decimal printing in Fuchs (1936); not yet in physics.data
+    assert abs(el["mu_eff"] - 0.1194) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers 4-decimal printing in Ogata & Ichimaru (1990); not yet in physics.data
 
 
 def test_love_number_of_a_uniform_ball_newtonian() -> None:

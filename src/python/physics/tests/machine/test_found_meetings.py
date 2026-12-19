@@ -121,7 +121,7 @@ def test_target_dirac_on_the_raster_two_lights_back_to_back_at_511_kev() -> None
             assert T == 0 and (x != 0).any()
             assert p.hid is not None
             kev = float(P.energy(E.R[int(p.hid[k])]) / P.energy(E.R[e])) * m_e_kev
-            assert abs(kev - m_e_kev) < 1e-9  # tolerance: float rounding on exact equality P.energy(hid[k]) == P.energy(e)
+            assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01  # tolerance: float rounding on P.energy equality; Dirac 1930 511 keV line
 
 
 def test_target_breit_wheeler_on_the_raster_two_lights_make_the_pair_back() -> None:
@@ -443,10 +443,26 @@ def test_the_found_rule_changes_chronons_and_modem_meetings_and_keeps_non_meetin
     assert _same_pair_live() == 1
     base_proj = NUV.nucleus_projection(2, 2)
     base_sc = NUV.nucleus_screen()
+    from physics import config
+    assert config.parse_setting_value('meeting_rules', 'found') == 'found'
+    assert config.format_setting_value('found') == 'found'
+    from physics.tests.machine import test_chronon
+    from physics.tests.modem.screen import test_meetings
+    from physics.tests.observer.nuclei import test_nucleus_views
     with _found():
         assert _same_pair_live() == 2
         assert NUV.nucleus_projection(2, 2) == base_proj
         assert NUV.nucleus_screen() == base_sc
+        for fn in (test_chronon.test_a_chronon_and_its_opposite_annihilate_where_they_meet,
+                   test_meetings.test_the_merge_is_fusion):
+            failed = False
+            try:
+                fn()
+            except AssertionError:
+                failed = True
+            assert failed, f"{fn.__name__} did not fail under meeting_rules='found'"
+        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
+        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
 
 
 def main() -> int:

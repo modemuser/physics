@@ -146,7 +146,7 @@ def test_target_conservation_holds_in_the_closed_machine_too() -> None:
                 ra, rb = ROOTS[a], ROOTS[b]
                 (w, after), = D.rewrite((ra, rb), 0, 1)
                 assert w == 1 and after == (ra, rb)
-                want = tuple(chronon.step(ra) + chronon.step(rb))
+                want = tuple(chronon.step(ra + rb))
                 assert tuple(np.sum([chronon.step(r) for r in after], axis=0)) == want
 
 

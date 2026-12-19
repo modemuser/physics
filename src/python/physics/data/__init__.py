@@ -7,6 +7,7 @@ Every measured number the package compares with comes from a module here, one mo
     pdg                   the Particle Data Group: the API's summary values and the 2024 Review's tables
     nist                  the NIST Atomic Spectra Database: levels and ionization energies
     aznabaev2018          Aznabaev, Bekbaev and Korobov 2018: helium's nonrelativistic levels (published, computed)
+    hydrogen_molecule     Hölsch et al. 2019 & NIST WebBook (Huber & Herzberg 1979): H2 and H2+ D_0, R_e, omega_e
     iaea                  the IAEA's LiveChart: ground states and levels of the nuclides
     planck                Planck 2018 VI: the cosmological parameters; the microwave sky's dipole (Planck 2018 I,
                           Planck 2013 XXVII) and its monopole T0 (FIRAS, Fixsen 2009)

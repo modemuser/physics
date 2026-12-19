@@ -57,10 +57,10 @@ def test_one_coupling_read_twice_forces_the_core_and_leaves_one_ratio() -> None:
             assert abs(NF.potential(r0, ms, mv)) < 1e-12 and abs(r0 - math.log(4 / 3) / (mv - ms)) < 1e-12
     t = 2 / math.sqrt(3)
     assert NF.binds_in_bulk(1.0, t + 1e-9) and not NF.binds_in_bulk(1.0, t - 1e-9)
-    assert NF.vector_over_scalar_depth(1.0, 1.252) > 0.85 > NF.vector_over_scalar_depth(1.0, 1.253)
-    assert NF.vector_over_scalar_depth(1.0, 1.290) > 0.80 > NF.vector_over_scalar_depth(1.0, 1.291)
-    assert all(0.80 <= NF.vector_over_scalar_depth(1.0, mv) <= 0.85 and NF.binds_in_bulk(1.0, mv)
-               for mv in (1.2525, 1.27, 1.2909))
+    for rv in (0.80, 0.85):
+        mv = math.sqrt((4 / 3) / rv)
+        assert abs(NF.vector_over_scalar_depth(1.0, mv) - rv) < 1e-12
+        assert NF.binds_in_bulk(1.0, mv)
 
 
 def test_what_passes_rides_the_carriers_and_what_arrives_is_a_body_only_with_both_kinds() -> None:

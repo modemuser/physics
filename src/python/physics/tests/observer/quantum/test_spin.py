@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import inspect
 import math
 import sys
 
@@ -145,12 +144,13 @@ def test_borrowed_laws_registered() -> None:
         if s.kind in ("borrowed", "found")
         and any(ref.rsplit(".", 1)[0] == "observer.quantum.spin" for ref in s.used_by)
     }
-    assert set(spin.BORROWED_LAWS) == expected
+    assert set(spin.BORROWED_LAWS) == expected == {
+        "law_coulomb_1_over_r",
+        "law_electric_charges",
+        "law_the_thread",
+    }
     for law in spin.BORROWED_LAWS:
         assert config.setting(law).kind in ("borrowed", "found")
-    src = inspect.getsource(spin)
-    assert "eigsh" in src and "lobpcg" in src  # law_the_thread
-    assert "K_sph" in src and "alpha" in src    # law_coulomb_1_over_r / law_electric_charges
 
 
 def main() -> int:

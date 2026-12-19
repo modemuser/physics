@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: >-
   If you use this work, please cite it as below. For a fixed version, cite a release
   (a tag v...); its PDFs are attached to the release and carry the same version under their titles.
-title: "A Theory of Physics in Git: counts and reflections, from quarks to water; Einstein, Dirac, Schrödinger and Bell on one ladder"
+title: "A Theory of Physics in Git: From Quarks to Water. Counts and reflections put Einstein, Dirac, Schrödinger and Bell on one ladder"
 type: software
 authors:
   - family-names: Misera

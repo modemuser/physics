@@ -1,7 +1,7 @@
 <!-- front: written by tools/readme_front.py from paper/title.tex and paper/abstract.tex -->
-# A Theory of Physics in Git
+# A Theory of Physics in Git: From Quarks to Water
 
-*Counts and reflections, from quarks to water: Einstein, Dirac, Schrödinger and Bell on one ladder*
+*Counts and reflections put Einstein, Dirac, Schrödinger and Bell on one ladder*
 
 > How much of established physics can be reached from whole numbers? We put physics in Git: every established law and measured table is first written down as a target, with its source, and a program then checks whether the physics generated from counts and reflections reaches it. The counts are ticks, each empty or carrying a bit; the reflections are the nine of affine $E_8$, one turn of which is a tick. At the ninth node counting becomes measuring: shares of counts turn into velocity, angle and rapidity, $u=\sin\theta=\tanh\eta$, a step we call the modem.
 >

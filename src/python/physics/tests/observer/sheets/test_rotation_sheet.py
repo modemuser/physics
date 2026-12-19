@@ -202,8 +202,8 @@ def _measured(name: str) -> R.MeasuredRow:
 
 def test_the_measured_in_planck_units_is_measured_over_planck_sizes() -> None:
     """A handful of rows, each a measured value over its Planck size (si.in_si, the rows of the rotation table), a
-    pure number; each names a test of this module that checks it, and the machine's law where the package has one
-    (machine-vs-measured targets live in test_layers_sheet.py and test_cosmos.py)."""
+    pure number; each names a test of this module that checks it. Where a row carries a machine value, only positivity
+    and the formula label are checked here (bare vs screened targets live in test_layers_sheet.py and test_cosmos.py)."""
     rows = R.universe()
     assert 6 <= len(rows) <= 10
     tests = {n for n in globals() if n.startswith("test_")}

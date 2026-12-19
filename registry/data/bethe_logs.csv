@@ -1,0 +1,9 @@
+n,l,value,unit,reference
+1,0,2.984128556,dimensionless,"Jentschura & Mohr, Phys. Rev. A 72, 012110 (2005), arXiv:quant-ph/0504002 (tex.full.num: 0.298 412 856e1); CODATA 2022, Rev. Mod. Phys. 97, 025002 (2025), arXiv:2409.03787, Table V: 2.984 128 556 (read 19 Dec 2026)"
+2,0,2.811769893,dimensionless,"CODATA 2022, Rev. Mod. Phys. 97, 025002 (2025), arXiv:2409.03787, Table V: 2.811 769 893; Jentschura & Mohr 2005 (tex.full.num: 0.281 176 989e1) (read 19 Dec 2026)"
+2,1,-0.0300167086,dimensionless,"Jentschura & Mohr, Phys. Rev. A 72, 012110 (2005), arXiv:quant-ph/0504002 (tex.full.num: -0.300 167 086e-1); CODATA 2022 Table V rounds to -0.030 016 709 (read 19 Dec 2026)"
+3,0,2.767663612,dimensionless,"CODATA 2022, Rev. Mod. Phys. 97, 025002 (2025), arXiv:2409.03787, Table V: 2.767 663 612; Jentschura & Mohr 2005 (tex.full.num: 0.276 766 361e1) (read 19 Dec 2026)"
+3,1,-0.0381902294,dimensionless,"Jentschura & Mohr, Phys. Rev. A 72, 012110 (2005), arXiv:quant-ph/0504002 (tex.full.num: -0.381 902 294e-1) (read 19 Dec 2026)"
+3,2,-0.00523214814,dimensionless,"Jentschura & Mohr, Phys. Rev. A 72, 012110 (2005), arXiv:quant-ph/0504002 (tex.full.num: -0.523 214 814e-2) (read 19 Dec 2026)"
+4,0,2.749811840,dimensionless,"CODATA 2022, Rev. Mod. Phys. 97, 025002 (2025), arXiv:2409.03787, Table V: 2.749 811 840; Jentschura & Mohr 2005 (tex.full.num: 0.274 981 184e1) (read 19 Dec 2026)"
+4,3,-0.00173366148,dimensionless,"Jentschura & Mohr, Phys. Rev. A 72, 012110 (2005), arXiv:quant-ph/0504002 (tex.full.num: -0.173 366 148e-2) (read 19 Dec 2026)"

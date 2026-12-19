@@ -176,6 +176,7 @@ def check_sigma(d: dict) -> None:
             assert d["k"][j] == -3 * d["k"][i] % FIVE
             image[j] = True
     assert g["image"] == image and g["images"] == sum(image) == inside
+    # tolerance: finite-patch boundary remainder O(1/R) at R = 16 (~0.0041 actual)
     assert abs(sum(image) / len(pts) - 1 / phi ** 2) < 0.012                 # 1/phi^2 of the points
     assert [1, 3, 4, 2] == [pow(3, e, FIVE) for e in range(4)]               # 1 -> 3 -> 4 -> 2 -> 1
 

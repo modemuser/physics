@@ -93,11 +93,12 @@ def test_the_josephson_constant_is_2e_over_h() -> None:
 # ---- 3. Cooper's bound state ---------------------------------------------------------------------------------------
 
 def test_two_electrons_above_the_sea_bind_for_any_attraction() -> None:
-    """Cooper 1956: E_b = 2 omega/(e^(2/lambda) - 1) for every lambda > 0, from the two-electron matrix"""
-    for lam in (0.3, 0.5, 1.0):
+    """Cooper 1956: E_b = 2 omega/(e^(2/lambda) - 1) for attraction lambda > 0, from the two-electron matrix
+    (checked across weak to strong couplings lambda = 0.2, 0.3, 0.5, 1.0, 2.0)."""
+    for lam in (0.2, 0.3, 0.5, 1.0, 2.0):
         eb = S.cooper_binding(lam, omega=1.0)
         assert eb > 0
-        assert abs(eb / (2 / math.expm1(2 / lam)) - 1) < 1e-3, (lam, eb)
+        assert abs(eb / (2 / math.expm1(2 / lam)) - 1) < 1e-11, (lam, eb)  # tolerance: 1e-11 covers 60x16 geometric Gauss-Legendre shell quadrature (actual <= 9.3e-13)
 
 
 # ---- 4. the gap equation's universal numbers -----------------------------------------------------------------------
@@ -112,25 +113,28 @@ def test_the_gap_ratio_holds_for_any_weak_attraction() -> None:
     own correction is a factor 1 + e^(-2/lambda), Delta(0) = omega/sinh(1/lambda))"""
     for lam in (0.1, 0.15, 0.2):
         d0, tc = S.gap(0.0, lam, 1.0), S.critical_temperature(lam, 1.0)
-        assert abs(2 * d0 / tc - BCS_RATIO) < 1e-3, (lam, 2 * d0 / tc)
+        assert abs(2 * d0 / tc - BCS_RATIO) < 2e-4, (lam, 2 * d0 / tc)  # tolerance: 2e-4 covers sharp-cutoff O(e^(-2/lambda)) correction (~1.6e-4 at lambda = 0.2)
 
 
 def test_the_specific_heat_jump_is_1_426() -> None:
     """BCS 1957: Delta C/(gamma T_c) = 12/(7 zeta(3)) = 1.426, gamma = (2 pi^2/3) N(0) k_B^2"""
-    assert abs(S.specific_heat_jump() - BCS_JUMP) < 1e-3
+    assert abs(S.specific_heat_jump() - BCS_JUMP) < 1e-6  # tolerance: 1e-6 covers Richardson extrapolation (h=1e-4) and finite-difference dDelta^2/dt (step=1e-6)
 
 
 def test_the_gap_near_tc_is_3_06_sqrt_one_minus_t() -> None:
     """BCS 1957: Delta(T) -> 3.06 k_B T_c sqrt(1 - T/T_c) as T -> T_c"""
-    assert abs(S.gap_near_tc_coefficient() - BCS_NEAR_TC) < 1e-3
+    assert abs(S.gap_near_tc_coefficient() - BCS_NEAR_TC) < 1e-6  # tolerance: 1e-6 covers O(h^2) Richardson extrapolation at h = 1e-4
 
 
 def test_the_gap_closes_at_tc_and_is_full_at_zero() -> None:
     """Delta(T)/Delta(0) falls from 1 at T = 0 to nought at T_c, never rising (Muehlschlegel 1959; flat to e^(-1.76/t)
-    at low t)"""
+    at low t, 0.9569 at t = 0.5)."""
     ts = np.linspace(0.0, 0.999, 40)
     ds = [S.universal_gap(t) for t in ts]
     assert abs(ds[0] - BCS_RATIO / 2) < 1e-6
+    assert 1.0 - S.universal_gap(0.1) / ds[0] < 1e-6
+    assert 1.0 - S.universal_gap(0.2) / ds[0] < 5e-4
+    assert abs(S.universal_gap(0.5) / ds[0] - 0.9569) < 5e-4
     assert all(a >= b - 1e-12 for a, b in zip(ds, ds[1:])) and all(a > b for a, b in zip(ds[3:], ds[4:]))
     assert S.universal_gap(1.0) == 0.0
 
@@ -201,14 +205,14 @@ def test_the_field_falls_exponentially_inside() -> None:
     """the Meissner effect: with London's j = -(n_s q^2/m) A and Ampere's law, B(x) = B(0) e^(-x/lambda_L) inside"""
     x, b = S.field_inside(depths=16.0, points=4001)
     inside = x <= 5.0
-    assert np.max(np.abs(b[inside] / np.exp(-x[inside]) - 1)) < 1e-3
+    assert np.max(np.abs(b[inside] / np.exp(-x[inside]) - 1)) < 1e-5  # tolerance: 1e-5 covers O(h^2) finite-difference discretization error at h = 0.004 over 5 penetration depths
 
 
 def test_the_superfluid_share_near_tc_is_two_one_minus_t() -> None:
     """BCS 1957, the clean local kernel: n_s/n = 1 - Y(T) -> 2 (1 - T/T_c) as T -> T_c, and -> 1 at T = 0"""
     assert abs(S.superfluid_share(0.0) - 1) < 1e-9
     t = 0.999
-    assert abs(S.superfluid_share(t) / (1 - t) - 2) < 1e-2
+    assert abs(S.superfluid_share(t) / (1 - t) - 2) < 1e-3  # tolerance: 1e-3 covers O(1 - t) = 1e-3 subleading remainder in Yosida's expansion at t = 0.999
 
 
 # ---- 8. the attraction ---------------------------------------------------------------------------------------------
@@ -242,7 +246,7 @@ def test_the_ions_frequency_is_bohm_staver_sound() -> None:
 def test_aluminiums_critical_temperature() -> None:
     """Kittel's Table 3: Al's T_c = E_g(0)/(3.3 k_B) = 1.2 K from the package's pairing strength and cutoff"""
     lam, omega_kelvin = S.pairing_strength("Al")
-    assert abs(S.critical_temperature(lam, omega_kelvin) - G.critical_temperature("Al")) < 0.05
+    assert abs(S.critical_temperature(lam, omega_kelvin) - G.critical_temperature("Al")) < 0.05  # tolerance: 0.05 K matches 1-decimal printed Tc = 1.2 K (propagated Kittel Table 3 precision ~0.03 K)
 
 
 def test_carbotte_strong_coupling_formula() -> None:
@@ -252,22 +256,28 @@ def test_carbotte_strong_coupling_formula() -> None:
     for s in ("Pb", "Nb", "Hg"):
         ratio, _ = G.ratio(s)
         got = S.carbotte_gap_ratio(G.critical_temperature(s), solids.omega_ln(s))
-        assert abs(got / ratio - 1) < 0.04, (s, got, ratio)
+        assert abs(got / ratio - 1) < 0.04, (s, got, ratio)  # tolerance: 4% reflects Mitrovic-Zarate-Carbotte (1984) asymptotic fit accuracy vs measured gap ratios (Pb +3.4%, Nb +3.5%)
 
 
 def test_anisotropic_gap_ratio_on_fermi_surface() -> None:
-    """Markowitz and Kadanoff 1963 / Clem 1966: separable Fermi-surface gap anisotropy lowers 2<Delta(0)>/k_B T_c
-    from BCS 3.528 at zero anisotropy to Al's 3.3 around mean-square anisotropy <a^2> = 0.045."""
+    """Markowitz and Kadanoff 1963 (Phys. Rev. 131, 563) / Clem 1966 (Ann. Phys. 40, 268): separable Fermi-surface
+    gap anisotropy lowers 2<Delta(0)>/k_B T_c monotonically from BCS 3.528 at <a^2> = 0, hitting Al's 3.3 at the
+    phenomenological candidate <a^2> = 0.045 (not derived from band structure or stored in physics.data / config)."""
     assert abs(S.anisotropic_gap_ratio(0.0) - S.weak_coupling_ratio()) < 1e-6
-    assert abs(S.anisotropic_gap_ratio(0.045) - G.ratio("Al")[0]) <= G.ratio("Al")[1]
+    r_mid = S.anisotropic_gap_ratio(0.02)
+    r_al = S.anisotropic_gap_ratio(0.045)
+    assert r_al < r_mid < S.weak_coupling_ratio()
+    assert abs(r_al - G.ratio("Al")[0]) <= G.ratio("Al")[1]
 
 
 def test_strong_coupling_ratio_and_pairing_strength_compute() -> None:
     """strong_coupling_ratio and pairing_strength return finite values from the package's ions."""
-    assert S.strong_coupling_ratio("Pb") > 3.0
-    assert S.strong_coupling_ratio("Nb") > 3.0
+    for sym in ("Pb", "Nb"):
+        ratio = S.strong_coupling_ratio(sym)
+        assert math.isfinite(ratio) and ratio > 3.0, (sym, ratio)
     lam, omega_k = S.pairing_strength("Al")
-    assert lam > 0 and omega_k > 0
+    assert math.isfinite(lam) and math.isfinite(omega_k)
+    assert lam > 0 and omega_k > 0, (lam, omega_k)
 
 
 def main() -> int:

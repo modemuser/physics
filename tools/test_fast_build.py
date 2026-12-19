@@ -17,7 +17,7 @@ seconds a page reports it took (feynman.html); site/progress.html, whose packed 
     python tools/test_fast_build.py                 the guard, then the two timings (about 5 minutes)
     python tools/test_fast_build.py guard|section|cold
 
-The site/ folder is rebuilt by this test; docs/MAP.md, docs/MAP-old.md, docs/SPINE-INDEX.md and docs/ESTABLISHED.md
+The site/ folder is rebuilt by this tool; docs/MAP.md, docs/MAP-old.md, docs/SPINE-INDEX.md and docs/ESTABLISHED.md
 (which the build rewrites) are put back as they were, and so is the touched section.
 """
 from __future__ import annotations
@@ -126,7 +126,7 @@ def _judge(name: str, secs: float, budget: float, load: float) -> None:
     print(f"ok {name}: {secs:.1f} s at load {load:.1f} (target under {budget:.0f} s)")
 
 
-def test_one_section_rebuild_is_under_30_s() -> None:
+def bench_one_section_rebuild_is_under_30_s() -> None:
     """TARGET: one book section edited, a --fast rebuild in under 30 s on an idle machine."""
     with _Kept(*TRACKED_OUTPUTS, SECTION):
         _build("--fast")                                        # everything current first
@@ -134,22 +134,22 @@ def test_one_section_rebuild_is_under_30_s() -> None:
             f.write("\n% a probe of tools/test_fast_build.py\n")
         load = _load()
         secs = _build("--fast")
-    _judge("test_one_section_rebuild_is_under_30_s", secs, SECTION_BUDGET, max(load, _load()))
+    _judge("bench_one_section_rebuild_is_under_30_s", secs, SECTION_BUDGET, max(load, _load()))
 
 
-def test_cold_fast_build_is_under_90_s() -> None:
+def bench_cold_fast_build_is_under_90_s() -> None:
     """TARGET: a --fast build with no .cache/ in under 90 s on an idle machine."""
     with _Kept(*TRACKED_OUTPUTS):
         shutil.rmtree(os.path.join(ROOT, ".cache"), ignore_errors=True)
         load = _load()
         secs = _build("--fast")
-    _judge("test_cold_fast_build_is_under_90_s", secs, COLD_BUDGET, max(load, _load()))
+    _judge("bench_cold_fast_build_is_under_90_s", secs, COLD_BUDGET, max(load, _load()))
 
 
-TESTS = {"guard": test_fast_pages_are_the_full_pages, "section": test_one_section_rebuild_is_under_30_s,
-         "cold": test_cold_fast_build_is_under_90_s}
+CHECKS = {"guard": test_fast_pages_are_the_full_pages, "section": bench_one_section_rebuild_is_under_30_s,
+          "cold": bench_cold_fast_build_is_under_90_s}
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(TESTS)
+    names = sys.argv[1:] or list(CHECKS)
     for nm in names:
-        TESTS[nm]()
+        CHECKS[nm]()

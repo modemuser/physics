@@ -180,9 +180,9 @@ def test_one_hbar_for_energy_and_momentum() -> None:
 # ---- the Newton view: many quanta --------------------------------------------------------------------------------------------
 
 def test_the_newtonian_limit_is_many_quanta() -> None:
-    """Over D days, ticked out one tick at a time (no use of w^DALETH = 1), a root's action is D (E_e + E_o) exactly; the
-    share of one quantum in it, 1/(D (E_e + E_o)), falls as 1/D: hbar/S -> 0, the classical limit."""
-    for r in e8.ROOTS[::24]:
+    """Over D days, ticked out one tick at a time (no use of w^DALETH = 1), every root's action is D (E_e + E_o)
+    exactly; the share of one quantum in it, 1/(D (E_e + E_o)), falls as 1/D: hbar/S -> 0, the classical limit."""
+    for r in e8.ROOTS:
         root = e8.Root(r)
         S1 = A.day_action(root)
         for D in (1, 2, 4):

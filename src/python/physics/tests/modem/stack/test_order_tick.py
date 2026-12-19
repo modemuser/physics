@@ -25,6 +25,7 @@ import numpy as np
 from physics.data import codata
 from physics.data import planck as C
 from physics.machine import tick
+from physics.math.counts import REFLECTIONS
 from physics.math.e8 import coxeter
 from physics.modem import day_sums
 from physics.modem.stack import order_tick as O
@@ -33,18 +34,36 @@ from physics.observer import si
 from physics.tests.targets import expected_failure, refused, run_module
 
 
+def _dirac_log2() -> tuple[float, float]:
+    """(value, standard uncertainty) of log2((1/alpha_G)^2) from CODATA G/(hbar c) and m_p."""
+    g_over, s_g_over, _ = codata.value("Newtonian constant of gravitation over h-bar c")
+    mp_mev, s_mp_mev, _ = codata.value("proton mass energy equivalent in MeV")
+    alpha_G = g_over * si.convert(mp_mev, "MeV", "GeV") ** 2
+    err = (2 / math.log(2)) * math.hypot(s_g_over / g_over, 2 * s_mp_mev / mp_mev)
+    return 2 * math.log2(1 / alpha_G), err
+
+
 def _log2_dirac() -> float:
     """log2 of Dirac's (1/alpha_G)^2, alpha_G = G m_p^2/(hbar c) from CODATA."""
-    alpha_G = (codata.value("Newtonian constant of gravitation over h-bar c")[0]
-               * si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV") ** 2)
-    return 2 * math.log2(1 / alpha_G)
+    return _dirac_log2()[0]
+
+
+def _baryons_log2() -> tuple[float, float]:
+    """(value, standard uncertainty) of log2 of the baryons in a flat universe's Hubble sphere, Omega_b c^3/(2 G H0 m_p),
+    propagating Planck 2018 (omega_b, H0) and CODATA (G, m_p) uncertainties."""
+    G, s_G, _ = codata.value("Newtonian constant of gravitation")
+    c = codata.value("speed of light in vacuum")[0]
+    mp, s_mp, _ = codata.value("proton mass")
+    ob, ob_p, ob_m = C.table2("omega_b")
+    h0, h0_p, h0_m = C.table2("H0")
+    val = math.log2(C.value("Ob0")[0] * c ** 3 / (2 * G * C.hubble() * mp))
+    err = math.hypot(max(ob_p, ob_m) / ob, 3 * max(h0_p, h0_m) / h0, s_G / G, s_mp / mp) / math.log(2)
+    return val, err
 
 
 def _log2_baryons() -> float:
     """log2 of the baryons in a flat universe's Hubble sphere, Omega_b c^3/(2 G H0 m_p), Planck 2018 and CODATA."""
-    G, c, mp = (codata.value(q)[0] for q in ("Newtonian constant of gravitation", "speed of light in vacuum",
-                                                "proton mass"))
-    return math.log2(C.value("Ob0")[0] * c ** 3 / (2 * G * C.hubble() * mp))
+    return _baryons_log2()[0]
 
 
 # ---- guards: the orders and the structure's own move ---------------------------------------------------------------
@@ -59,7 +78,7 @@ def test_the_256_orientations_are_the_256_orders() -> None:
 
 def test_a_source_to_sink_move_is_a_conjugation() -> None:
     """w -> s w s: flipping a source s of the orientation is conjugating its tick by s_s (CRY-258), on the stack."""
-    for x in O.ORIENTATIONS[::17]:
+    for x in O.ORIENTATIONS:
         for s in O.sources(x) + O.sinks(x):
             A = O.AFFINE[s]
             assert np.array_equal(O.tick_on_stack(O.flip(x, s)), A @ O.tick_on_stack(x) @ A)
@@ -71,14 +90,32 @@ def test_the_moves_join_all_256_in_one_class() -> None:
 
 
 def test_flipping_all_sources_at_once_ends_in_the_bipartite_two_cycle() -> None:
-    """The all-sources map: its cycles and how many orders fall into each (computed, run 2776)."""
+    """The all-sources map: every one of the 256 orders falls into the one bipartite 2-cycle (every node a source or
+    a sink, all joins reversed each step) (computed, run 2776)."""
     cyc = O.all_sources_cycles()
-    assert sorted(len(c) for c in cyc) == O.ALL_SOURCES_CYCLE_LENGTHS
+    assert [len(c) for c in cyc] == [2]
+    assert O.all_sources_basins() == {0: len(O.ORIENTATIONS)}
+    c0, c1 = cyc[0]
+    assert set(O.sources(c0)) | set(O.sinks(c0)) == set(range(REFLECTIONS))
+    assert c1 == tuple(1 - d for d in c0) and O.all_sources(c0) == c1 and O.all_sources(c1) == c0
 
 
 def test_moving_the_first_mirror_to_the_end_has_its_cycles() -> None:
-    """The first-to-end map on the canonical order (smallest source first): its cycle lengths (computed, run 2776)."""
-    assert sorted(len(c) for c in O.first_to_end_cycles()) == O.FIRST_TO_END_CYCLE_LENGTHS
+    """The first-to-end map on the canonical order (smallest source first): all 256 fall into one 9-cycle, the nine
+    rotations of one order (computed, run 2776)."""
+    cyc = O.first_to_end_cycles()
+    assert [len(c) for c in cyc] == [REFLECTIONS]
+    in_cyc = set(cyc[0])
+    for x in cyc[0]:
+        nxt = O.first_to_end(x)
+        assert O.canonical_order(nxt) == O.canonical_order(x)[1:] + O.canonical_order(x)[:1]
+    for x in O.ORIENTATIONS:
+        y = x
+        for _ in range(len(O.ORIENTATIONS)):
+            if y in in_cyc:
+                break
+            y = O.first_to_end(y)
+        assert y in in_cyc, x
 
 
 def test_a_day_of_each_order_composes_to_nothing() -> None:
@@ -150,16 +187,20 @@ def test_a_round_of_the_orders_doubles_a_count_each_step() -> None:
                           f"order is 2^256, Dirac's (1/alpha_G)^2 is 2^{_log2_dirac():.3f} (CODATA): 2^"
                           f"{256 - _log2_dirac():.2f} apart (run 2776)")
 def test_the_count_after_a_round_of_the_orders_is_diracs_number() -> None:
-    """Target: the package's count after one round of the orders is Dirac's (1/alpha_G)^2 (CODATA), 2^254."""
-    assert abs(math.log2(O.round_count()) - _log2_dirac()) < 0.01
+    """Target: the package's count after one round of the orders is Dirac's (1/alpha_G)^2 (CODATA), within CODATA's
+    propagated uncertainty."""
+    want, err = _dirac_log2()
+    assert abs(math.log2(O.round_count()) - want) <= err
 
 
 @expected_failure(lambda: f"a round's own count is 2^{math.log2(max(O.round_largest_level(), 1)):.2f}; one bit an "
                           f"order is 2^256, the Hubble sphere's baryons are 2^{_log2_baryons():.2f} (Planck 2018): 2^"
                           f"{_log2_baryons() - 256:.2f} apart (run 2776)")
 def test_the_count_after_a_round_of_the_orders_is_the_baryons_of_the_hubble_sphere() -> None:
-    """Target: the package's count after one round of the orders is the Hubble sphere's baryons (Planck 2018)."""
-    assert abs(math.log2(O.round_count()) - _log2_baryons()) < 0.01
+    """Target: the package's count after one round of the orders is the Hubble sphere's baryons (Planck 2018), within
+    Planck 2018 and CODATA propagated uncertainties."""
+    want, err = _baryons_log2()
+    assert abs(math.log2(O.round_count()) - want) <= err
 
 
 def main() -> int:

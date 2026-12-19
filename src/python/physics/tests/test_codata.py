@@ -1,6 +1,7 @@
 """CODATA's constants as data: the table reads, the exact ones are exact, and it agrees with the other data sets."""
 from __future__ import annotations
 
+import math
 import sys
 
 from physics.data import codata
@@ -16,11 +17,14 @@ def test_the_codata_table_reads() -> None:
 
 
 def test_codata_agrees_with_the_pdg_table() -> None:
-    """The proton's mass in MeV from CODATA and from PDG's summaries agree within their errors."""
+    """The proton's mass in MeV from CODATA and from PDG's summaries agree within their combined uncertainties."""
     from physics.data import pdg as M
     c, dc, _ = codata.value("proton mass energy equivalent in MeV")
     p = M.mass("S016")
-    assert abs(c - p.value) < 3 * max(dc, 1e-6), (c, p.value)
+    dp = max(p.error_positive or 0.0, p.error_negative or 0.0)
+    sigma = math.hypot(dc, dp)
+    # tolerance: 3-sigma combined CODATA (dc) and PDG (dp) proton mass uncertainties
+    assert abs(c - p.value) < 3 * sigma, (c, p.value, dc, dp)
 
 
 def main() -> int:

@@ -28,11 +28,11 @@ from physics.modem.translation import family_wheel as FW
 from physics.observer.particles import rolling_triangle as RT
 from physics.observer.particles import koide_table as KT
 from physics.observer.particles import mixing as X
+from physics.observer.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
 
 TOL = 10 ** -9
 REL = 10 ** -2                        # T5: one per cent
-PHASE_TOL = 10 ** -3                  # T4
 
 
 # ---- TARGETS -----------------------------------------------------------------------------------------------------------
@@ -52,24 +52,28 @@ def test_target_the_order_e_mu_tau() -> None:
 
 @expected_failure("a table with entries of one size has Q <= 1/2 for every cycle phase (F4, the law of the table)")
 def test_target_koide_from_the_rolling() -> None:
-    """T3: Koide's Q = sum m/(sum sqrt m)^2 = 2/3 for the charged leptons' masses from the rolling."""
-    two_thirds = Fraction(2, 3)
-    assert any(abs(RT.koide_q(RT.rolling_masses("leptons", rule)) - two_thirds) < PHASE_TOL for rule in RT.RULES)
+    """T3: Koide's Q = sum m/(sum sqrt m)^2 for the charged leptons' masses (data.pdg via quark_angle.triple) from the rolling.
+    tolerance: 2 sigma propagated from PDG charged-lepton mass uncertainties via quark_angle.triple("leptons")."""
+    t = QA.triple("leptons")
+    q_err = 2 * t.r * t.r_err / 3
+    assert any(abs(RT.koide_q(RT.rolling_masses("leptons", rule)) - t.Q) <= 2 * q_err for rule in RT.RULES)
 
 
 @expected_failure("the rolling's phases are fractions of the turn; its lepton masses have no Brannen phase near 2/9 rad")
 def test_target_brannen_phase_from_the_rolling() -> None:
     """T4: the rolling's lepton phase is Brannen's measured phase (data.pdg), the side product
-    sigma_e sigma_o = 2/9 of the leptons' joined pair."""
-    measured = FW.measured_wheel("charged leptons").delta
-    assert abs(measured - float(KT.phase("leptons"))) < PHASE_TOL      # the measured phase is the side product
+    sigma_e sigma_o = 2/9 of the leptons' joined pair.
+    tolerance: 1 sigma propagated from PDG charged-lepton mass uncertainties via quark_angle.triple("leptons")."""
+    t = QA.triple("leptons")
+    assert abs(t.delta - float(KT.phase("leptons"))) <= t.delta_err      # the measured phase is the side product
     assert any(RT.three_different(m := RT.rolling_masses("leptons", rule))
-               and abs(RT.brannen_phase(m) - measured) < PHASE_TOL for rule in RT.RULES)
+               and abs(RT.brannen_phase(m) - t.delta) <= t.delta_err for rule in RT.RULES)
 
 
 @expected_failure("a table with entries of one size has heaviest/middle <= 2; m_tau/m_mu is about 16.8 (F4)")
 def test_target_lepton_mass_ratios() -> None:
-    """T5: m_mu/m_e and m_tau/m_mu from the rolling within 1%."""
+    """T5: m_mu/m_e and m_tau/m_mu from the rolling within 1%.
+    tolerance: 1e-2 (1% tree-level comparison tolerance, matching test_family_wheel; PDG mass-ratio uncertainties are 2.2e-8 for m_mu/m_e and 4.9e-5 for m_tau/m_mu)."""
     meas = FW.measured_wheel("charged leptons").ratios
     assert any(all(abs(x / y - 1) < REL for x, y in zip(RT.ratios(RT.rolling_masses("leptons", rule)), meas))
                for rule in RT.RULES)

@@ -10,8 +10,7 @@ Targets (each a test below), at 1280 and at 390 wide, for a reader who asks for 
 
     python tools/test_status_chart.py [--site site]
 
-Without a built site (site/status/iaea.html) or without Chrome the tests look at nothing and pass, as
-tools/test_site_meta.py's browser tests do.
+Without a built site (site/status/iaea.html) the tests fail; without Chrome they return an expected failure notice.
 """
 from __future__ import annotations
 
@@ -111,9 +110,10 @@ def _overlaps(boxes: list[list[float]]) -> list[tuple]:
     return bad
 
 
-def _check(width: int) -> None:
-    if not (os.path.isfile(PAGE) and os.path.isfile(CHROME)):
-        return                                   # no built site or no browser here: as test_site_meta, nothing to look at
+def _check(width: int) -> str | None:
+    assert os.path.isfile(PAGE), f"{os.path.relpath(PAGE, ROOT)} not built (run tools/build_site.sh --fast)"
+    if not os.path.isfile(CHROME):
+        return "expected failure: Chrome not installed"
     p = _probe(width)
     assert p["scroll"] <= p["inner"], f"{width}: the page scrolls sideways ({p['scroll']} > {p['inner']})"
     charts = [c for c in p["canvases"] if c["id"] == "iaeaCanvas"]
@@ -131,14 +131,15 @@ def _check(width: int) -> None:
     ins = p["inspector"]
     for word in ("U-238", "Package", "IAEA", "Q", "half-life", "→"):
         assert word in ins, (width, word, ins[:300])
+    return None
 
 
-def test_the_chart_at_1280() -> None:
-    _check(1280)
+def test_the_chart_at_1280() -> str | None:
+    return _check(1280)
 
 
-def test_the_chart_at_390() -> None:
-    _check(390)
+def test_the_chart_at_390() -> str | None:
+    return _check(390)
 
 
 def main() -> int:

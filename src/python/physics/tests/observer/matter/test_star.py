@@ -80,8 +80,8 @@ def test_target_chandrasekhars_limit_is_the_largest_white_dwarf() -> None:
     wd = S.white_dwarf_limit(newton=True)
     assert abs(wd["mu_e"] - 2) < 1e-12
     target = chandrasekhar_formula(wd["mu_e"])
-    assert abs(wd["M_max"] / target - 1) < 1e-3, (wd["M_max"], target)
-    assert abs(target * wd["mu_e"] ** 2 - 5.83) < 0.01
+    assert abs(wd["M_max"] / target - 1) < 1e-3, (wd["M_max"], target)  # tolerance: 1e-3 matches docstring ("one part in a thousand") over 600-point EOS and finite P_c grid (actual ~7e-8)
+    assert abs(target * wd["mu_e"] ** 2 - 5.83) < 0.01  # tolerance: 0.01 covers 1935 constants / 3-digit rounding (5.83 vs CODATA 2022 5.8252); 5.83 not yet in physics.data
 
 
 def test_the_package_gravity_turns_the_white_dwarfs_unstable_before_the_limit() -> None:
@@ -190,7 +190,7 @@ def test_target_sgr_1806_lowest_oscillation_is_the_fundamental_torsional_mode() 
     oscillation in the tail of SGR 1806-20's giant flare, 18 Hz in both, is the star's fundamental torsional mode
     (l = 2, n = 0), within ten per cent, for a 1.4-sun star of end nuclei with the Coulomb crystal's shear modulus."""
     f = S.end_star_torsion(1.4)["f_inf"]
-    assert abs(f / min(sgr1806.frequencies()) - 1) < 0.1
+    assert abs(f / min(sgr1806.frequencies()) - 1) < 0.1  # tolerance: 10% covers integer-Hz QPO precision (18 Hz) and crust/core + surface-redshift modelling
 
 
 def _capture_today() -> str:
@@ -261,8 +261,8 @@ def test_madelung_constants_by_ewald() -> None:
     """The Coulomb lattice in its uniform sea, Ewald's sum: energy per ion C Z^2 e^2 / a (a the Wigner-Seitz radius),
     C = -0.895929 body-centred, -0.895874 face-centred (Fuchs 1935; Baiko et al. 2001), and the body-centred is the
     lower."""
-    assert abs(S.madelung("bcc") + 0.895929) < 1e-6
-    assert abs(S.madelung("fcc") + 0.895874) < 1e-6
+    assert abs(S.madelung("bcc") + 0.895929) < 5e-7  # tolerance: half-ULP (5e-7) of 6-digit Fuchs (1935) / Baiko et al. (2001) constant; not yet in physics.data
+    assert abs(S.madelung("fcc") + 0.895874) < 5e-7  # tolerance: half-ULP (5e-7) of 6-digit Fuchs (1935) / Baiko et al. (2001) constant; not yet in physics.data
     assert S.madelung("bcc") < S.madelung("fcc")
 
 
@@ -271,8 +271,8 @@ def test_shear_modulus_of_the_coulomb_crystal() -> None:
     c' = (c11 - c12)/2 = 0.0245 in n Z^2 e^2 / a (Fuchs 1936), and their angle average (2 c' + 3 c44)/5 = 0.1194 the
     effective shear modulus of Ogata and Ichimaru 1990 (Phys. Rev. A 42, 4867)."""
     el = S.shear_constants("bcc")
-    assert abs(el["c44"] - 0.1827) < 5e-4 and abs(el["c_prime"] - 0.0245) < 5e-4, el
-    assert abs(el["mu_eff"] - 0.1194) < 5e-4, el
+    assert abs(el["c44"] - 0.1827) < 1e-4 and abs(el["c_prime"] - 0.0245) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers 4-decimal printing in Fuchs (1936); not yet in physics.data
+    assert abs(el["mu_eff"] - 0.1194) < 1e-4, el  # tolerance: 1e-4 (1 ULP of 4th digit) covers 4-decimal printing in Ogata & Ichimaru (1990); not yet in physics.data
 
 
 def test_love_number_of_a_uniform_ball_newtonian() -> None:
@@ -296,11 +296,19 @@ def test_torsional_modes_of_a_uniform_sphere_are_lambs() -> None:
 
 
 def test_the_end_star_is_a_hard_core_in_an_electron_envelope() -> None:
-    """Facts of the star of end nuclei (run 2713): the electrons alone hold at most the Chandrasekhar mass of
-    mu_e = 386/146 with the lattice; at 1.4 suns the core is at the contact density (the count's hard core)."""
+    """Facts of the star of end nuclei (run 2713): without the hard core, electrons with the Z = 146 bcc lattice hold
+    at most 0.664 suns, below the Chandrasekhar limit M_Ch(mu_e = 386/146) = 0.833 suns (lowered by the lattice and
+    gravity); at 1.4 suns the core sits at the contact density (the count's hard core)."""
+    z, n = S._end()
+    mu_e = (z + n) / z
     s = S.end_star(1.4)
     assert s["core_radius_km"] > 0
-    assert S.end_star_electrons_only()["M_max"] < 1.0
+    assert math.isclose(S.end_star_centre(1.4)["x"], S.contact_x(), rel_tol=1e-12)
+    contact_rho = S.matter(S.contact_x(), z, n, "bcc")["rho_rest"]
+    assert math.isclose(S.end_eos().rho_of(s["P_c"]), contact_rho, rel_tol=1e-12)
+    m_max = S.end_star_electrons_only()["M_max"]
+    m_ch = chandrasekhar_formula(mu_e)
+    assert 0.6 < m_max < m_ch < 1.0, (m_max, m_ch)
 
 
 def test_the_chart_never_chooses_the_end_nucleus_and_drips_at_tens_of_mev() -> None:

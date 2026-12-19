@@ -116,17 +116,19 @@ def _branching(how: str, e: int) -> float:
                   f"{_branching('day overlap', _electrons()[0]):.4f} for the left-handed")
 def test_target_two_light_branching_is_one_by_day_overlap() -> None:
     """Target W1 (QED; Pirenne 1946, Wheeler 1946): of what the meeting of e- e+ at rest changes, two lights carry all;
-    read with the day-overlap weights, both electrons, within 1e-3."""
+    read with the day-overlap weights, both electrons, within 2e-6.
+    tolerance: 2e-6 matches W1's QED four-photon branch (~1.4e-6)."""
     for e in _electrons():
-        assert abs(_branching("day overlap", e) - 1) < 1e-3
+        assert abs(_branching("day overlap", e) - 1) < 2e-6
 
 
 @expected_failure("carrier kept: the lights' carriers (d = 1, 2, 3, 5) add to (0, 4, 0, 0), the pair's to (3/5, 1, 0, "
                   "12/5) (left electron) and (12/5, 0, 0, 8/5) (right): the lights change every carrier, weight nought")
 def test_target_two_light_branching_is_one_with_every_carrier_kept() -> None:
-    """Target W1 read with energy kept carrier by carrier."""
+    """Target W1 read with energy kept carrier by carrier.
+    tolerance: 2e-6 matches W1's QED four-photon branch (~1.4e-6)."""
     for e in _electrons():
-        assert abs(_branching("carrier kept", e) - 1) < 1e-3
+        assert abs(_branching("carrier kept", e) - 1) < 2e-6
 
 
 @expected_failure(lambda: "the wave: averaged over a day the pair stays with 0.613 (para) and goes to other pairs "
@@ -135,9 +137,10 @@ def test_target_two_light_branching_is_one_with_every_carrier_kept() -> None:
                   "(right), lights read as +-u2 and as A (x) A")
 def test_target_two_light_branching_is_one_by_the_wave() -> None:
     """Target W1 read with the bracket's wave, averaged over its period; lights: the +-u2 pair and the Cartan pair
-    along the photon A."""
+    along the photon A.
+    tolerance: 2e-6 matches W1's QED four-photon branch (~1.4e-6)."""
     for e in _electrons():
-        assert abs(_branching("wave", e) - 1) < 1e-3
+        assert abs(_branching("wave", e) - 1) < 2e-6
 
 
 # ================================================================================================ W2 no lone light
@@ -210,16 +213,20 @@ def _ratio(e: int) -> float:
                   f"{_ratio(_electrons()[0]):.3f} (left electron), {_ratio(_electrons()[1])} (right): the alpha "
                   "suppression of a third light is not in a two-body wave")
 def test_target_the_positronium_rate_ratio() -> None:
-    """Target W4: lambda_p/lambda_o = 7990.9 / 7.0404 = 1135.0 (physics.data.published), within one per cent."""
-    want = published.value("positronium_para_decay_rate") / published.value("positronium_ortho_decay_rate")
-    assert abs(want - 1135.0) < 1
-    assert all(abs(_ratio(e) / want - 1) < 0.01 for e in _electrons())
+    """Target W4: lambda_p/lambda_o = 7990.9 / 7.0404 = 1135.0 (physics.data.published), within one error.
+    tolerance: 1 sigma propagated from physics.data.published rate uncertainties."""
+    rp = published.row("positronium_para_decay_rate")
+    ro = published.row("positronium_ortho_decay_rate")
+    want = rp.value / ro.value
+    rel_err = math.hypot(rp.err_plus / rp.value, ro.err_plus / ro.value)
+    assert all(abs(_ratio(e) / want - 1) <= rel_err for e in _electrons())
 
 
 @expected_failure(lambda: f"as above: {_ratio(_electrons()[0]):.3f} and {_ratio(_electrons()[1])}")
 def test_target_the_positronium_rate_ratio_at_leading_order() -> None:
     """Target W4 at QED's leading order: lambda_p/lambda_o = 9 pi / (4 (pi^2 - 9)) alpha^-1 = 1114 (alpha CODATA 2022),
-    within one per cent."""
+    within one per cent.
+    tolerance: 0.01 allows O(alpha) radiative corrections omitted by leading-order QED (~2%; CODATA alpha rel error is ~1.5e-10)."""
     alpha = codata.value("fine-structure constant")[0]
     want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / alpha     # the paper's pi
     assert abs(want - 1114) < 1

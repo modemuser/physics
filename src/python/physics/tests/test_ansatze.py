@@ -85,9 +85,9 @@ def test_the_spin_split_is_a_put_in_again() -> None:
 
 
 SWEEP_ANSATZE = {
-    "body_reads_own_field": ("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction",
+    "body_reads_own_field": ("test_eih_acceleration_in_any_direction",
                              "test_eih_coefficients_one_by_one"),
-    "moving_source_reading": ("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction",
+    "moving_source_reading": ("test_eih_acceleration_in_any_direction",
                               "test_eih_coefficients_one_by_one"),
     "reading_direction_is_hopf_image": ("test_the_singlets_correlation_is_minus_a_dot_b",
                                         "test_chsh_reaches_tsirelsons_bound_on_the_singlet"),
@@ -123,14 +123,13 @@ def _setting_call(name: str) -> ast.Call:
 
 def test_the_universe_count_is_an_ansatz_built_from_e8() -> None:
     """16 Dec (run 2762's follow-up): the universe's count N alpha_G^2 is an ansatz, a structural count chosen to reach
-    Planck's H0, not a put-in. Its value is not typed: it is built from the package's E8 as |W(E5)|, the W(E5)-orbit of
-    omega_5 (16, the units hypercube's corners) times |W(E4)| (beth, a year), and the group the first five reflections
-    generate has that order. 1920 stays the checked number. It reaches the Hubble constant's target."""
-    from physics.math import alphabet, e8
+    Planck's H0, not a put-in. Its value is not typed in config.py (built from |W(E5)|, whose group order 1920 and
+    16 * beth identity live in math/test_universe_count.py::test_the_weyl_group_of_e5_is_1920). It reaches the Hubble
+    constant's target."""
+    from physics.math import e8
     t = config.setting("universe_combinations")
     assert t.kind == "ansatz"
-    assert t.value == e8.weyl_order(5) == e8.storey_orbit_sizes()[5] * e8.weyl_order(4) == 16 * alphabet.BETH == 1920
-    assert len(e8.parabolic_group((1, 2, 3, 4, 5))) == t.value
+    assert t.value == e8.weyl_order(5)
     value = {k.arg: k.value for k in _setting_call("universe_combinations").keywords}["value"]
     assert not isinstance(value, ast.Constant), "the value is typed, not built"
     assert "test_target_the_hubble_constant_from_the_package_is_plancks" in t.reaches

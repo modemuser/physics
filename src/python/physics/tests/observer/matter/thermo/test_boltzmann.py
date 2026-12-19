@@ -115,14 +115,21 @@ def test_CRY_NEW_25_2p_candidates() -> None:
 
 
 def test_CRY_NEW_25_claims_table() -> None:
-    """Claims table distinguishes computed claims from readings and tracks put-ins."""
+    """Claims table distinguishes 9 computed claims from 1 reading and maps every cited put-in to physics.config."""
     tbl = boltzmann.claims_table()
-    assert len(tbl) >= 8
-    kinds = {row["status"] for row in tbl}
-    assert kinds == {"computed", "reading"}
+    assert len(tbl) == 10
+    statuses = [row["status"] for row in tbl]
+    assert statuses.count("computed") == 9 and statuses.count("reading") == 1
     for row in tbl:
         assert isinstance(row["claim"], str) and len(row["claim"]) > 10
-        assert isinstance(row["put_ins"], list)
+        assert isinstance(row["put_ins"], list) and len(row["put_ins"]) >= 3
+        for p in row["put_ins"]:
+            assert p in config.DEFAULTS, f"unknown config put-in {p!r}"
+    reading = [row for row in tbl if row["status"] == "reading"][0]
+    assert "observer-side ensembles" in reading["claim"]
+    assert {"boltzmann_measure", "jaynes_1s_target", "jaynes_2p_constraint"} <= set(reading["put_ins"])
+    assert any("not normalizable" in row["claim"].lower() for row in tbl if row["status"] == "computed")
+    assert any("reflection_order" in row["put_ins"] for row in tbl if row["status"] == "computed")
 
 
 if __name__ == "__main__":

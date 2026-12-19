@@ -2,9 +2,9 @@
 
 The targets come first, each a test that states it: lithium's first ionization (NIST ASD), the first ionization
 energies and the shell closures H to Ca (NIST), the ground configurations and ground terms H to Ca (NIST's Ground
-Shells and Ground Level), Hund's rules on carbon, nitrogen and oxygen. Helium's targets (the published ground-state
-eigenvalue, the first ionization, the 1s2s split and levels) are the correlated solver's own chapter,
-test_correlated.
+Shells and Ground Level). Ground-level J is tested at its source in test_spin_orbit.py::test_the_ground_levels_h_to_ca_are_nists.
+Helium's targets (the published ground-state eigenvalue, the first ionization, the 1s2s split and levels) are the
+correlated solver's own chapter, test_correlated.
 
 The package's answer: the net's walkers in the limit alpha -> 0 (H_inf, observer.atoms.correlated) solved with explicitly
 correlated Gaussians antisymmetrized by the modes' swap sign; heavier atoms by the exact-exchange field with
@@ -72,25 +72,12 @@ def test_the_ground_configurations_h_to_ca_are_nists() -> None:
 
 # ------------------------------------------------------------------------------------------------ Hund's rules
 
-def test_hunds_rules_give_carbon_nitrogen_and_oxygen_their_ground_terms() -> None:
-    """Target (NIST ASD, Ground Level): carbon 3P, nitrogen 4S, oxygen 3P, from the electrons' repulsion and the
-    modes' swap sign (Hund's first and second rules as output)."""
-    from physics.observer.atoms import many_electron
-    assert [nist.ground_level(z)[0] for z in (6, 7, 8)] == ["3P", "4S", "3P"]
-    assert [many_electron.ground_term(z) for z in (6, 7, 8)] == ["3P", "4S", "3P"]
-
-
 def test_the_ground_terms_h_to_ca_are_nists() -> None:
-    """Target (NIST ASD, Ground Level): the ground term 2S+1 L of every element H to Ca."""
-    from physics.observer.atoms import many_electron
+    """Target (NIST ASD, Ground Level): the ground term 2S+1 L of every element H to Ca (including C 3P, N 4S, O 3P)."""
+    from physics.observer.atoms import many_electron, spin_orbit as so
+    assert [nist.ground_level(z)[0] for z in (6, 7, 8)] == ["3P", "4S", "3P"]
     assert {z: many_electron.ground_term(z) for z in UP_TO_CA} == {z: nist.ground_level(z)[0] for z in UP_TO_CA}
-
-
-def test_hunds_third_rule_gives_the_ground_levels_j() -> None:
-    """Target (NIST ASD, Ground Level): carbon 3P0, nitrogen 4S3/2, oxygen 3P2: the least J below half filling, the
-    largest above. Reached in run 2741 (observer.atoms.spin_orbit: the spin-orbit term from the package's Dirac)."""
-    from physics.observer.atoms import many_electron
-    assert [many_electron.ground_level(z) for z in (6, 7, 8)] == [nist.ground_level(z) for z in (6, 7, 8)]
+    assert all(many_electron.ground_level(z) == so.ground_level(z) for z in (6, 7, 8))
 
 
 # ------------------------------------------------------------------------------------------------ guards

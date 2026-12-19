@@ -89,7 +89,7 @@ def test_conjugating_by_the_labels_stabiliser_changes_no_count() -> None:
     cp = T.fused_in_tick_order()
     w = T.tick()
     assert T.kept_labels(w)["names"] == 240
-    movers = [w] + [reflection(r) for r in ROOTS if dictionary.name(P.particle(r)) in ("gluon", "ring")][:6]
+    movers = [w] + [reflection(r) for r in ROOTS if dictionary.name(P.particle(r)) in ("gluon", "ring")]
     for g in movers:
         gi = np.rint(np.linalg.inv(g)).astype(np.int64)
         assert T.kept_labels(g)["names"] == 240

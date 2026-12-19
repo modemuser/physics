@@ -648,28 +648,30 @@ def test_the_sis_frame_cube_of_switches_carries_the_cheat_sheets_corners() -> No
     assert "triality" in _caption(html, "SI").lower() and "SI's frame" in _caption(html, "SI")
 
 
-def test_the_page_is_self_contained_and_its_script_parses() -> None:
+def test_the_page_is_self_contained_and_its_script_parses() -> str | None:
     html, _ = _page()
     assert "http://" not in html and "https://" not in html and "<link" not in html
     assert "prefers-color-scheme" in html and "standard view" in html
     low = html.lower()
     assert not [p for p in PHRASES if p.lower() in low]
     node = shutil.which("node")
-    if node:
-        script = re.findall(r"<script>(.*?)</script>", html, re.S)[0]
-        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
-            f.write(script)
-        try:
-            subprocess.run([node, "--check", f.name], check=True, capture_output=True)
-        finally:
-            pathlib.Path(f.name).unlink()
+    if not node:
+        return "skip"
+    script = re.findall(r"<script>(.*?)</script>", html, re.S)[0]
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+        f.write(script)
+    try:
+        subprocess.run([node, "--check", f.name], check=True, capture_output=True)
+    finally:
+        pathlib.Path(f.name).unlink()
+    return None
 
 
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
+            res = fn()
+            print("skip" if res == "skip" else "ok", name, flush=True)
     return 0
 
 

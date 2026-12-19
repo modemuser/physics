@@ -90,17 +90,36 @@ def test_epistasis_residual_and_mark_interactions() -> None:
     assert "synergy_reached: m::t2" in inter["mark_interactions"]
 
 
+def _verify_design_invariants(des: dict[str, Any]) -> None:
+    assert des["design_coverage"] == 1.0
+    assert des["connected_setting_pairs"] < des["total_possible_setting_pairs"]
+    assert len(des["rows"]) == des["n_rows"] == des["n_tier1_rows"] + des["n_tier2_rows"] > 0
+    tiers = [r["tier"] for r in des["rows"]]
+    assert tiers == ["tier1_non_hub"] * des["n_tier1_rows"] + ["tier2_hub"] * des["n_tier2_rows"]
+    covered = {tuple(p) for r in des["rows"] for p in r["covered_pairs"]}
+    if "required_value_pairs" in des:
+        assert covered == {tuple(p) for p in des["required_value_pairs"]}
+    else:
+        assert len(covered) == des["n_required_value_pairs"]
+
+
 def test_covering_array_data_pinned() -> None:
-    """sims/run2795/covering_array.json exists, proves 100% design coverage, and records executed findings."""
+    """Live `build_covering_array` and pinned `sims/run2795/covering_array.json` cover 100% of connected pairs."""
+    ca = _load_tool()
+    alts, smods, _base, _scmp, _r2785, _smeta, _sside = ca._load_inputs()
+    live_des = ca.build_covering_array(alts, smods, max_per_module=6)
+    _verify_design_invariants(live_des)
+
     assert COVERING_JSON.is_file(), f"missing {COVERING_JSON}"
     data = json.loads(COVERING_JSON.read_text(encoding="utf-8"))
     des = data["design"]
-    assert des["design_coverage"] == 1.0
-    assert des["connected_setting_pairs"] < des["total_possible_setting_pairs"]
-    assert len(des["rows"]) > 0
-    assert data["execution"]["rows_executed"] > 0
-    assert "epistatic_pairs" in data
-    assert "new_epistatic_missed_by_run2785" in data
+    _verify_design_invariants(des)
+    assert des["n_settings"] == live_des["n_settings"]
+    assert des["total_possible_setting_pairs"] == live_des["total_possible_setting_pairs"]
+    ex = data["execution"]
+    assert ex["rows_executed"] == len(data["row_results"]) > 0
+    assert ex["stage2_pairs_localized"] == len(data["stage2_results"]) > 0
+    assert len(data["new_epistatic_missed_by_run2785"]) <= len(data["epistatic_pairs"])
 
 
 def test_covering_array_resumes_skips_done_jobs_and_localizations() -> None:
@@ -280,14 +299,30 @@ def test_classify_pair_kind_and_rescue_counts() -> None:
 
 
 def test_covering_array_run2796_pinned() -> None:
-    """sims/run2796/covering_array.json executes all 130 rows, prioritizes Stage 2, and has no <module> rescue artifacts."""
+    """sims/run2796/covering_array.json executes all design rows, prioritizes Stage 2 (`a_rescued > b_cross_side > c_rest`),
+    and has no `<module>` rescue artifacts."""
+    ca = _load_tool()
+    alts, smods, _base, _scmp, _r2785, _smeta, _sside = ca._load_inputs()
+    live_des = ca.build_covering_array(alts, smods, max_per_module=6)
+
     assert COVERING_2796_JSON.is_file(), f"missing {COVERING_2796_JSON}"
     data = json.loads(COVERING_2796_JSON.read_text(encoding="utf-8"))
     des = data["design"]
     ex = data["execution"]
-    assert des["design_coverage"] == 1.0
-    assert ex["rows_executed"] == des["n_rows"] == 130, ex
-    assert ex["stage2_pairs_localized"] > 0
+    _verify_design_invariants(des)
+    assert des["n_settings"] == live_des["n_settings"]
+    assert ex["rows_executed"] == des["n_rows"] == len(data["row_results"]) > 0, ex
+    assert ex["stage2_pairs_localized"] == len(data["stage2_results"]) > 0
+
+    prio = ex["stage2_priority_counts"]
+    q, loc = prio["queued"], prio["localized"]
+    assert sum(loc.values()) == ex["stage2_pairs_localized"]
+    assert (
+        loc["a_rescued"] / q["a_rescued"]
+        > loc["b_cross_side"] / q["b_cross_side"]
+        > loc["c_rest"] / q["c_rest"]
+    ), prio
+
     assert "rescues_summary" in data and data["rescues_summary"]["distinct_setting_pairs"] > 0
     for ep in data["epistatic_pairs"]:
         for mi in ep.get("mark_interactions", ()):

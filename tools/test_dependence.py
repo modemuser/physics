@@ -189,10 +189,11 @@ def _red_alts(data: dict) -> set[tuple[str, str]]:
 def test_the_page_is_drawn_from_run_2795s_corrected_table() -> None:
     matrix, _r, _q = _expected()
     page = _page()
-    assert len(matrix) == 70, len(matrix)                     # 70 of 87 load-bearing, not run 2785's 68
+    expected_lb = len({r["setting"] for r in _run()["singles"] if r["red"]})
+    before = {r["setting"] for r in json.loads(PREV.read_text(encoding="utf-8"))["singles"] if r["red"]}
+    assert len(matrix) == expected_lb == 70 and len(matrix) > len(before), (len(matrix), expected_lb, len(before))
     assert len(re.findall(r"<g class='row' data-setting=", page)) == len(matrix)
     m = re.search(r"data-lb='(\d+)' data-lb-before='(\d+)'", page)
-    before = {r["setting"] for r in json.loads(PREV.read_text(encoding="utf-8"))["singles"] if r["red"]}
     assert m and (int(m.group(1)), int(m.group(2))) == (len(matrix), len(before)), (m and m.groups(), len(before))
 
 
@@ -215,11 +216,13 @@ def test_the_read_column_is_the_traced_read_graph() -> None:
     assert set(got) == set(matrix), sorted(set(matrix) ^ set(got))[:5]
     bad = {s: (n, len(reads.get(s, ()))) for s, n in got.items() if n != len(reads.get(s, ()))}
     assert not bad, bad
-    # the reach the static list hid (16 listed) was 188 test modules through the dictionary until it computed lazily
-    # (18 Dec): now only the chart's own readers (physics.tests.observer.test_one_dictionary)
-    assert 16 <= got["chart_layer"] < 30, got["chart_layer"]
-    cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
     cmp_ = _json("read_graph.json")["comparison_run2785"]
+    # the reach the static list hid (16 listed) was 188 test modules through the dictionary until it computed lazily
+    # (18 Dec): now only the chart's own readers (21 in read_graph.json)
+    chart_cmp = cmp_["per_setting"]["chart_layer"]
+    # tolerance: upper bound 30 catches any regression back to the 188-module eager-dictionary fanout (exact traced count is 21)
+    assert chart_cmp["static_used_by"] <= got["chart_layer"] == chart_cmp["traced_modules"] < 30, (got["chart_layer"], chart_cmp)
+    cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
     assert cap and (int(cap.group(1)), int(cap.group(2))) == (cmp_["total_traced_module_pairs"],
                                                               cmp_["total_static_union_pairs"]), cap and cap.groups()
 
@@ -272,7 +275,12 @@ def test_the_rescues_come_right_after_the_heatmap() -> None:
 
 def test_the_rescues_are_the_covering_arrays_sorted_by_count() -> None:
     want = _rescues()
-    assert len(want) == 25 and sum(g["alts"] for g in want) == 38, (len(want), sum(g["alts"] for g in want))
+    cov_rescues = [e for e in _json("covering_array.json")["epistatic_pairs"]
+                   if any(m.startswith("rescued: ") for m in e["mark_interactions"])]
+    distinct_pairs = {tuple(sorted((e["s1"], e["s2"]))) for e in cov_rescues}
+    assert len(want) == len(distinct_pairs) == 25 and sum(g["alts"] for g in want) == len(cov_rescues) == 38, (
+        len(want), len(distinct_pairs), sum(g["alts"] for g in want), len(cov_rescues)
+    )
     page = _page()
     got = [(html.unescape(p), int(n), int(k), t.split()) for p, n, k, t in re.findall(
         r"<li class='rescue' data-pair='([^']+)' data-n='(\d+)' data-alts='(\d+)' data-tags='([^']*)'", page)]
@@ -368,6 +376,8 @@ def test_the_header_names_both_runs_and_lists_no_commands() -> None:
 # ---- the site -------------------------------------------------------------------------------------------------------
 
 def test_the_page_is_under_tools() -> None:
+    """Dependence sits under Tools, is marked aria-current='page', and is wired into build_site.sh / build_fast.py.
+    (Full Tools submenu order and docs/SITE-NAV.md row are checked in tools/test_site_data.py::check_tools_section.)"""
     from site_common import SITE_SECTIONS, nav_section_for, section_line
     tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
     keys = [k for k, _lab, _a in tools[3]]
@@ -375,8 +385,6 @@ def test_the_page_is_under_tools() -> None:
     assert dict((k, a) for k, _l, a in tools[3])["dependence"] == "dependence.html"
     assert nav_section_for("dependence.html") == "tools"
     assert "aria-current='page'" in section_line("tools", "dependence")
-    nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
-    assert "Feynman diagrams · Dependence`" in nav, "docs/SITE-NAV.md's Tools row"
     assert "build_dependence_page.py" in (TOOLS / "build_site.sh").read_text() and \
         "build_dependence_page.py" in (TOOLS / "build_fast.py").read_text()
 
@@ -404,8 +412,12 @@ def test_the_words_come_from_site_words() -> None:
 
 def test_the_built_page_is_the_rendered_one() -> None:
     assert PAGE.is_file(), "build the site first (tools/build_site.sh --fast)"
+    import site_meta
     built = PAGE.read_text(encoding="utf-8")
-    assert _cells(built) == _cells(_page())
+    rendered = _page()
+    assert built in (rendered, site_meta.decorate("dependence.html", rendered)), (
+        "site/dependence.html differs from rendered build_dependence_page output"
+    )
     assert "<p class='subnav'>" in built and "aria-current='page'" in built
 
 
@@ -447,12 +459,11 @@ def _probe(page: pathlib.Path, width: int, height: int, js: str, query: str = ""
     return json.loads(html.unescape(m.group(1)))
 
 
-def _have_site() -> bool:
-    if not os.path.exists(CHROME):
-        print("skip: no Chrome")
-        return False
+def _browser_skip_reason() -> str | None:
     assert PAGE.is_file() and (SITE / "site.css").is_file(), "build the site first (tools/build_site.sh --fast)"
-    return True
+    if not os.path.exists(CHROME):
+        return "expected failure: Chrome not installed"
+    return None
 
 
 INSIDE = ("var W=document.documentElement.clientWidth,bad=[];"
@@ -472,16 +483,17 @@ def _overlap(a: dict, b: dict) -> float:
     return max(w, 0) * max(h, 0) / min(a["w"] * a["h"], b["w"] * b["h"])
 
 
-def test_nothing_runs_past_the_right_edge_at_390() -> None:
-    if not _have_site():
-        return
+def test_nothing_runs_past_the_right_edge_at_390() -> str | None:
+    if skip := _browser_skip_reason():
+        return skip
     r = _probe(PAGE, 390, 900, INSIDE)
     assert r["sw"] <= r["W"] and not r["bad"], r
+    return None
 
 
-def test_no_two_labels_overlap() -> None:
-    if not _have_site():
-        return
+def test_no_two_labels_overlap() -> str | None:
+    if skip := _browser_skip_reason():
+        return skip
     bad = []
     for w in (1280, 390):
         boxes = _probe(PAGE, w, 900, LABELS)
@@ -491,16 +503,16 @@ def test_no_two_labels_overlap() -> None:
                 if _overlap(a, b) > MAX_SHARE:
                     bad.append(f"at {w}: {a['t']!r} over {b['t']!r}")
     assert not bad, f"{len(bad)} overlaps: " + "; ".join(bad[:10])
+    return None
 
 
-def test_axe_finds_no_serious_or_critical_violation() -> None:
-    if not _have_site():
-        return
+def test_axe_finds_no_serious_or_critical_violation() -> str | None:
+    if skip := _browser_skip_reason():
+        return skip
     import axe_check
     js_path = axe_check.find_axe()
     if not js_path:
-        print("skip: axe-core is not on this machine (set AXE_JS)")
-        return
+        return "expected failure: axe-core is not on this machine (set AXE_JS)"
     src = pathlib.Path(js_path).read_text(encoding="utf-8").replace("</script", "<\\/script")
     run = ("var r=await axe.run(document,{resultTypes:['violations']});"
            "return r.violations.filter(function(v){return v.impact==='serious'||v.impact==='critical';})"
@@ -508,19 +520,12 @@ def test_axe_finds_no_serious_or_critical_violation() -> None:
     for query in ("?theme=light", "?theme=dark"):
         got = _probe(PAGE, 1280, 900, run, query, wait_ms=600, head=f"<script>{src}</script>")
         assert got == [], (query, got)
+    return None
 
 
 def main() -> int:
-    failed = 0
-    for k, t in list(globals().items()):
-        if k.startswith("test_"):
-            try:
-                t()
-                print("ok", k)
-            except Exception as e:  # noqa: BLE001
-                failed += 1
-                print("FAIL", k, f"{type(e).__name__}: {str(e)[:300]}")
-    return 1 if failed else 0
+    from physics.tests.targets import run_module
+    return run_module(globals())
 
 
 if __name__ == "__main__":

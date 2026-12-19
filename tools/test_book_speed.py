@@ -30,8 +30,38 @@ def test_no_formula_is_typeset_in_the_browser() -> None:
         assert not re.search(r"\\\(|\\\[", s), f"{p.name} still carries TeX for the browser to typeset"
 
 
+def _expected_chapter_count() -> int:
+    """Count chapters (including unnumbered ones, appendix sections via \\let\\section\\chapter, and bibliography)
+    defined in paper/book.tex and its \\input files."""
+    tex_dir = pathlib.Path(__file__).resolve().parents[1] / "paper"
+
+    def inline(path: pathlib.Path) -> str:
+        txt = re.sub(r"(?<!\\)%.*", "", path.read_text(encoding="utf-8"))
+        return re.sub(
+            r"\\input\{([^}]+)\}",
+            lambda m: inline(tex_dir / (m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex"))
+            if (tex_dir / (m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")).is_file()
+            else "",
+            txt,
+        )
+
+    full = inline(tex_dir / "book.tex")
+    app = re.search(r"\\let\\section\\chapter(.*?)\\endgroup", full, re.S)
+    app_secs = len(re.findall(r"\\section\*?\{", app.group(1))) if app else 0
+    chaps = len(re.findall(r"\\chapter\*?\{", full))
+    has_bib = 1 if re.search(r"\\bibliography\{", full) else 0
+    return chaps + app_secs + has_bib
+
+
 def test_a_page_per_chapter() -> None:
-    assert (SITE / "book").is_dir() and len(list((SITE / "book").glob("*.html"))) >= 10, "one page per chapter"
+    book_dir = SITE / "book"
+    assert book_dir.is_dir(), "missing site/book/"
+    generated = {p.name for p in book_dir.glob("*.html")}
+    book_html = (SITE / "book.html").read_text(encoding="utf-8")
+    linked = set(re.findall(r'href=["\']book/([^"\'#]+\.html)', book_html))
+    assert generated == linked, f"chapter pages differ from book.html: extra={sorted(generated - linked)}, missing={sorted(linked - generated)}"
+    expected = _expected_chapter_count()
+    assert len(generated) == expected, f"expected {expected} chapter pages from paper/book.tex, found {len(generated)}"
     for p in _book_pages():
         assert p.stat().st_size <= PAGE_BUDGET, f"{p.name} is {p.stat().st_size} bytes"
 

@@ -148,9 +148,10 @@ def test_CRY_NEW_22_top_down_carry_down_breaks_and_roundtrip() -> None:
 
 
 def test_CRY_NEW_23_scale_ratio_audit_counts_and_triangle_scaling() -> None:
-    """The look-elsewhere count of the single-k Lambda/Sigma spectral ratios (how many whole numbers 1..10000 lie within
-    1 per cent of a candidate) and the exact triangle scaling over the lens steps (facts of the package; whether a
-    candidate is alpha^-1 or m_p/m_e is the target below)."""
+    """Exact look-elsewhere regression counts for single-k Lambda/Sigma spectral ratios (how many whole numbers
+    1..10000 lie within 1 per cent of a candidate for k in -30..30: 878 of 10000 for Lambda, 1655 of 10000 for
+    Lambda+Sigma) and the exact triangle scaling over the lens steps (facts of the package; whether a candidate is
+    alpha^-1 or m_p/m_e is the target below)."""
     sa: dict[str, Any] = hydrogen.scale_ratio_audit()
     le = sa["look_elsewhere_1_to_10000_within_1pct"]
     assert le["lambda_only"]["hits"] == 878

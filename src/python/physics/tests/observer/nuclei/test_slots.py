@@ -8,6 +8,7 @@ import numpy as np
 
 from physics.math import e8
 from physics.observer.nuclei import slots as S
+from physics.tests.targets import run_module
 
 
 def test_slots_disjointness_and_layers() -> None:
@@ -130,17 +131,6 @@ def test_the_higgs_type_relation_sits_on_every_linked_deuteron() -> None:
     assert not S.higgs_relation_holds(p, p)
 
 
-def main() -> int:
-    for t in (test_slots_disjointness_and_layers, test_lowest_pair_cost_closes_every_five,
-              test_links_single_out_the_place_and_its_movers, test_carrier_rules_that_give_all_eight,
-              test_the_bracket_hop_between_disjoint_slots, test_a_linked_deuteron_core_orders_the_slots,
-              test_the_table_of_rules_for_links, test_the_swap_gain_along_a_chain,
-              test_the_higgs_type_relation_sits_on_every_linked_deuteron):
-        t()
-        print(f"ok {t.__name__}")
-    return 0
-
-
 def test_the_machine_is_charge_symmetric() -> None:
     """the changer's reflection carries the ten protons onto the ten neutrons, slot by slot, keeping every inner product;
     through the screen they differ by T3 alone: own time -1 (p), -2 (n) (run 2396)"""
@@ -154,6 +144,10 @@ def test_the_machine_is_charge_symmetric() -> None:
     nn = Counter(e8.inner(a, b) for i, a in enumerate(N) for b in N[i + 1:])
     assert pp == nn == Counter({1: 30, 0: 15})
     assert {screen.own_time(screen.pi5(p)) for p in P} == {-1} and {screen.own_time(screen.pi5(n)) for n in N} == {-2}
+
+
+def main() -> int:
+    return run_module(globals())
 
 
 if __name__ == "__main__":

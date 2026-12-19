@@ -22,11 +22,13 @@ Run: python -m physics.tests.modem.translation.test_family_wheel
 """
 from __future__ import annotations
 
+import math
 import sys
 
 import numpy as np
 import sympy as sp
 
+from physics.data import pdg as PM
 from physics.observer import dictionary
 from physics.machine.tick import DAY
 from physics.modem.translation import family_wheel as FW
@@ -237,14 +239,32 @@ def test_every_phase_is_algebraic() -> None:
 
 # ---- 4. the phase and the measured masses ----------------------------------------------------------------------------
 
+def _measured_wheel_errors(sector: str) -> tuple[float, float]:
+    """1-sigma uncertainties on (r^2, delta) propagated from PDG mass errors in quadrature."""
+    ms = [PM.mass(i) for i in FW.SECTORS[sector]]
+    vals = [m.value for m in ms]
+    errs = [max(m.error_positive or 0.0, m.error_negative or 0.0) for m in ms]
+    dr2_sq, dd_sq = 0.0, 0.0
+    for idx in range(len(vals)):
+        vp, vm = list(vals), list(vals)
+        vp[idx] += errs[idx]
+        vm[idx] -= errs[idx]
+        wp = FW.wheel([math.sqrt(v) for v in vp])
+        wm = FW.wheel([math.sqrt(v) for v in vm])
+        dr2_sq += ((float(wp.r2) - float(wm.r2)) / 2) ** 2
+        dd_sq += ((FW.folded_phase(wp) - FW.folded_phase(wm)) / 2) ** 2
+    return math.sqrt(dr2_sq), math.sqrt(dd_sq)
+
+
 def test_the_measured_wheels() -> None:
-    """The measured charged leptons (data.pdg): r^2 = 2 to the masses' precision and the folded phase within
-    a hundred-thousandth of the leptons' side product sigma_e sigma_o (hand_pairing's delta, an existing law). The three sectors' |cos 3 delta| differ, so one axis (one |cos 3 delta| for every kind) cannot carry all
-    three."""
+    """The measured charged leptons (data.pdg): r^2 = 2 to the masses' precision (Brannen's phase is tested in
+    test_target_brannens_phase_from_the_triangle). The three sectors' |cos 3 delta| differ, so one axis (one
+    |cos 3 delta| for every kind) cannot carry all three.
+    tolerance: 1 sigma propagated from PDG charged-lepton mass uncertainties on r^2; 1e-2 separates the three sectors' |cos 3 delta| (gaps > 0.028)."""
     m = {s: FW.measured_wheel(s) for s in FW.SECTORS}
     lep = m["charged leptons"]
-    assert abs(lep.r2 - 2) < 1e-4
-    assert abs(lep.delta - float(KT.phase("leptons"))) < 1e-5
+    dr2, _ = _measured_wheel_errors("charged leptons")
+    assert abs(lep.r2 - 2) <= dr2, (lep.r2, dr2)
     c = sorted(abs(w.cos3delta) for w in m.values())
     assert c[1] - c[0] > 1e-2 and c[2] - c[1] > 1e-2, c
 
@@ -263,13 +283,16 @@ def test_target_koides_two_thirds_from_the_triangle() -> None:
 def test_target_brannens_phase_from_the_triangle() -> None:
     """Target: Brannen's phase of the charged leptons (measured, data.pdg: delta = 0.22222 rad) from the
     family triangle. Reached (run 2609): the centre-and-arm table's phase is hand_pairing's sigma_e sigma_o = 2/9 rad,
-    the side product of the leptons' joined pair, in radians. (Every phase of a projection along one axis is algebraic, never 2/9 rad.)"""
+    the side product of the leptons' joined pair, in radians. (Every phase of a projection along one axis is algebraic, never 2/9 rad.)
+    tolerance: 1 sigma propagated from PDG charged-lepton mass uncertainties (~6.1e-6)."""
     from physics.observer.particles import koide_table as KT
     lep = FW.measured_wheel("charged leptons")
-    assert abs(float(KT.phase("leptons")) - lep.delta) < 1e-4
+    _, dd = _measured_wheel_errors("charged leptons")
+    assert abs(float(KT.phase("leptons")) - lep.delta) <= dd, (lep.delta, dd)
 
 
 def _ratio_target(sector: str, kinds: tuple[str, ...]) -> None:
+    """tolerance: 1e-2 is a 1% tree-level comparison tolerance (ignoring radiative corrections and running; PDG errors are <= 5e-5 for leptons and up to 3.3% for light quarks)."""
     meas = FW.measured_wheel(sector).ratios
     assert any(all(abs(x / y - 1) < 1e-2 for x, y in zip(FW.predicted_ratios(w), meas))
                for _, kind, w in FW.candidate_wheels() if kind in kinds), meas
@@ -278,7 +301,8 @@ def _ratio_target(sector: str, kinds: tuple[str, ...]) -> None:
 def test_target_lepton_mass_ratios_from_the_wheel() -> None:
     """Target: m_mu/m_e and m_tau/m_mu (data.pdg) from the wheel of the package's family triangle, read as
     sqrt m, to a per cent. Reached (run 2609) by the triangle's centre-and-arm table at hand_pairing's phase. (The
-    readings along one axis give none: (7.11, massless), (1, 4), (6.85, 10.47), ...)"""
+    readings along one axis give none: (7.11, massless), (1, 4), (6.85, 10.47), ...)
+    tolerance: 1e-2 is a 1% tree-level comparison tolerance (ignoring radiative corrections; PDG errors are <= 5e-5)."""
     from physics.observer.particles import koide_table as KT
     phase = KT.phase("leptons")
     T = KT.centre_and_arm_table(sp.Rational(phase.numerator, phase.denominator))
@@ -289,13 +313,15 @@ def test_target_lepton_mass_ratios_from_the_wheel() -> None:
 
 @expected_failure("no candidate wheel is near the up-type steps (589, 136; quoted scales, running ignored)")
 def test_target_up_type_mass_ratios_from_the_wheel() -> None:
-    """Target: m_c/m_u and m_t/m_c (data.pdg) from the wheel of the package's family triangle."""
+    """Target: m_c/m_u and m_t/m_c (data.pdg) from the wheel of the package's family triangle.
+    tolerance: 1e-2 is a 1% tree-level comparison tolerance (ignoring running; PDG errors up to 3.3% on m_c/m_u)."""
     _ratio_target("up type", ("Q", "u^c"))
 
 
 @expected_failure("no candidate wheel is near the down-type steps (19.8, 45.1; quoted scales, running ignored)")
 def test_target_down_type_mass_ratios_from_the_wheel() -> None:
-    """Target: m_s/m_d and m_b/m_s (data.pdg) from the wheel of the package's family triangle."""
+    """Target: m_s/m_d and m_b/m_s (data.pdg) from the wheel of the package's family triangle.
+    tolerance: 1e-2 is a 1% tree-level comparison tolerance (ignoring running; PDG errors up to 1.7% on m_s/m_d)."""
     _ratio_target("down type", ("Q", "d^c"))
 
 

@@ -34,6 +34,7 @@ def test_the_quasar_dipole_is_the_packages() -> None:
     formula with the sample's mean spectral index 1.26."""
     from physics.observer.matter.thermo import moving
     d = moving.number_count_dipole(PB.value("secrest21_alpha_mean"))
+    # tolerance: 0.1 (10%, ~1 sigma: Secrest et al. 2021 find 0.01554 at 4.9 sigma above ~0.007; published.csv has no err_plus)
     assert abs(d / PB.value("secrest21_quasar_dipole") - 1) < 0.1, d
 
 

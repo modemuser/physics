@@ -297,13 +297,15 @@ def test_T1_koides_q_for_the_charged_leptons() -> None:
 
 
 def test_T2_brannens_phase_for_the_charged_leptons() -> None:
-    """Target (PDG): Brannen's phase of the measured charged leptons, to 1e-4, from the same table."""
+    """Target (PDG): Brannen's phase of the measured charged leptons, within 1 PDG error (t.delta_err), from the same table."""
     _, _, delta = K.brannen(s="leptons")
-    assert abs(delta - QA.triple("leptons").delta) < 1e-4
+    t = QA.triple("leptons")
+    assert abs(delta - t.delta) <= t.delta_err, (delta, t.delta, t.delta_err)
 
 
 def test_T3_the_lepton_mass_ratios() -> None:
-    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4 (relative) of measured, from the same table."""
+    """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4 (relative) of measured, from the same table.
+    tolerance: 1e-4 (~2x the 4.9e-5 PDG m_tau relative error; tree-level Koide at delta = 2/9 sits at +9.8e-6 (+452 PDG sigma) on m_mu/m_e and +2.0e-5 (0.40 sigma) on m_tau/m_mu, ignoring QED radiative corrections; the strict PDG-error target is test_pdg_views.py::test_target_every_row_within_one_per_cent_is_within_the_pdgs_error)."""
     e, mu, tau = K.masses("leptons")
     for p, m in zip((mu / e, tau / mu), _measured_lepton_ratios()):
         assert abs(p / m - 1) < 1e-4

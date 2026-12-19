@@ -133,12 +133,16 @@ def test_colour_shows_below_the_day_and_never_in_a_nucleon() -> None:
 
 def test_the_windows_of_resolution() -> None:
     """Run 2407 (CRY-NEW-196): the four windows, body, frame, hour, tick, and the rings each leaves unaveraged."""
+    from physics.data import codata
     from physics.modem.modulation import windows as Wn
+    from physics.observer import si
     assert [r.ticks for r in Wn.RUNGS] == [120, 30, 10, 1]
     assert Wn.window_shows(30) == {"ring of three": False, "ring of five": False}
     assert Wn.window_shows(10) == {"ring of three": True, "ring of five": False}
     assert Wn.window_shows(1) == {"ring of three": True, "ring of five": True}
-    assert abs(Wn.energy_gev(1, 0.939) - 28.17) < 1e-9
+    m_p = si.convert(codata.value("proton mass energy equivalent in MeV")[0], "MeV", "GeV")
+    assert Wn.energy_gev(1, m_p) == Wn.DAY * m_p
+    assert Wn.energy_gev(Wn.DAY, m_p) == m_p
     from physics.math import kind as P
     u = next(tuple(p.root) for p in P.all_particles() if dictionary.name(p) == "u")
     assert Wn.colour_seen(u, 10) and not Wn.colour_seen(u, 30)

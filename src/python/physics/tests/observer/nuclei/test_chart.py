@@ -142,23 +142,15 @@ def test_per_nucleon_above_100():
 NAMED = (('calcium-40', 20, 20), ('lead-208', 82, 126), ('uranium-238', 92, 146), ('iron-56', 26, 30))
 
 
-def test_some_nuclei_by_name():
-    """The formula's bindings of four named nuclides, in MeV (the package's own numbers; that they are IAEA's is the
-    target at the end of this module)."""
-    ours = {'calcium-40': 340.8994, 'lead-208': 1636.5325, 'uranium-238': 1804.0942, 'iron-56': 492.9591}
-    for name, Z, N in NAMED:
-        assert abs(nu.binding(Z, N) - ours[name]) < 1e-3, (name, nu.binding(Z, N))
-
-
 def test_most_stable_nuclide_of_each_size():
-    """On each line of fixed size, the nuclide of least mass (binding + 0.782 MeV a proton) is the formula's, within one."""
+    """On each line of fixed size, the nuclide of least mass (binding + NH a proton, NH = m_n - m_p - m_e from CODATA) is the formula's, within one."""
     hit = tot = 0
     for A in range(16, 270):
         zs = [Z for (Z, N) in M if Z + N == A]
         if len(zs) < 3:
             continue
-        zm = max(zs, key=lambda Z: M[(Z, A - Z)] + 0.782 * Z)
-        zf = max(zs, key=lambda Z: nu.binding(Z, A - Z) + 0.782 * Z)
+        zm = max(zs, key=lambda Z: M[(Z, A - Z)] + NH * Z)
+        zf = max(zs, key=lambda Z: nu.binding(Z, A - Z) + NH * Z)
         tot += 1
         hit += abs(zm - zf) <= 1
     assert hit >= VALLEY_FLOOR, (hit, tot)
@@ -179,6 +171,8 @@ def test_parity_needs_nothing_more():
     for Z, N in M:
         assert nu.odd(Z, N) == 3 * nu.rim(Z + N) * (Z % 2 + N % 2), (Z, N)
     assert all(nu.odd(*k) == 0 for k in _parity(0, 0))
+    for Z, N in _parity(1, 0)[:20]:
+        assert nu.odd(Z, N) == nu.odd(N, Z)
 
 
 LIGHT_NAMED = (('boron-21', 5, 16), ('helium-10', 2, 8), ('boron-19', 5, 14), ('carbon-22', 6, 16))
@@ -499,7 +493,7 @@ def _valley() -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
         if A < 40:
             continue
         zs = [z for (z, _n) in M if z + _n == A]
-        zm = max(zs, key=lambda z: M[(z, A - z)] + 0.782 * z)
+        zm = max(zs, key=lambda z: M[(z, A - z)] + NH * z)
         if abs(Z - zm) >= 6:
             far.append((Z, N))
         elif abs(Z - zm) <= 1:

@@ -52,6 +52,11 @@ FLAVOUR = {1: H.DOWN, 2: H.UP, 3: H.STRANGE}             # the PDG's quark codes
 MEV_PER_GEV = 1000
 
 
+def _alpha_s_anchor() -> float:
+    """the package's anchor coupling strong_per_day / day (1/10 from QC.strong_anchor())"""
+    return 1 / float(QC.strong_anchor()[1])
+
+
 def _alpha_s(sqrt_s_gev: float) -> float:
     """the package's alpha_s at sqrt(s): 1/10 at the Z mass (config strong_per_day), run at one loop"""
     return 1 / K.inverse_alpha_s(sqrt_s_gev * MEV_PER_GEV, QC.thresholds(), QC.strong_anchor())
@@ -148,6 +153,7 @@ def test_the_r_series_is_the_published_one() -> None:
     eq. (15) prints c_2 = 1.40902 for n_f = 5, where its own eq. (13) and the PDG's (9.9a) give 1.4092 (365/24 - 11
     zeta_3 - 5 (11/12 - 2/3 zeta_3) = 1.40923): a misprint in the source, so n_f = 5's c_2 is held by (9.9a) above."""
     last_digit = lambda printed: 10 ** -len(printed.split(".")[1])
+    # tolerance: one unit of the last printed decimal in PDG RPP 2024 eq. (9.9) and Baikov et al. (2012) eqs. (13)-(15)
     pdg = {2: ("1.9857", "-0.1152", "0"), 3: ("-6.63694", "-1.20013", "-0.00518")}
     for n, printed in pdg.items():
         for got, want in zip(RS.coefficient_in_n_f(n), printed):
@@ -182,17 +188,19 @@ def test_the_r_series_has_the_parton_count_and_the_textbook_first_order() -> Non
 def test_the_running_is_the_pdgs_and_at_one_loop_the_packages() -> None:
     """Established (the PDG's QCD review, eq. (9.3)): mu^2 d alpha_s/d mu^2 = -(b_0 alpha^2 + b_1 alpha^3 + b_2 alpha^4)
     with b_0 = (33 - 2 n_f)/(12 pi), b_1 = (153 - 19 n_f)/(24 pi^2), b_2 = (2857 - 5033 n_f/9 + 325 n_f^2/27)/(128 pi^3);
-    b_0 is the package's, counted on the gluon roots (quark_angle.strong_b0); at one loop the established running is
-    the package's (quark_angle.inverse_alpha_s) at every scale from 1 GeV to the top's mass."""
+    b_0 is the package's, counted on the gluon roots (quark_angle.strong_b0); at one loop the established ODE
+    integration agrees with the package's exact closed form (quark_angle.inverse_alpha_s) within 1e-9 ODE solver
+    precision at every scale from 1 GeV to the top's mass."""
     pi = alphabet.half_turn()
     for nf in range(len(P.COLOUR) * 2 + 1):
         b0, b1, b2 = RS.beta(nf)
-        assert abs(b0 - (33 - 2 * nf) / (12 * pi)) < 1e-12
-        assert abs(b1 - (153 - 19 * nf) / (24 * pi ** 2)) < 1e-12
-        assert abs(b2 - (2857 - 5033 * nf / 9 + 325 * nf ** 2 / 27) / (128 * pi ** 3)) < 1e-12
+        assert abs(b0 - (33 - 2 * nf) / (12 * pi)) < 1e-12  # tolerance: float rounding
+        assert abs(b1 - (153 - 19 * nf) / (24 * pi ** 2)) < 1e-12  # tolerance: float rounding
+        assert abs(b2 - (2857 - 5033 * nf / 9 + 325 * nf ** 2 / 27) / (128 * pi ** 3)) < 1e-12  # tolerance: float rounding
     anchor = QC.strong_anchor()
     for gev in (1.0, 2.0, 3.0, 5.0, 10.0, 30.0, 91.0, 170.0):
         mu = gev * MEV_PER_GEV
+        # tolerance: 1e-9 ODE solver precision (solve_ivp) vs exact 1-loop closed form quark_angle.inverse_alpha_s
         assert abs(RS.alpha_s(mu, (anchor[0], 1 / float(anchor[1])), QC.thresholds(), 1) - _alpha_s(gev)) < 1e-9, gev
 
 
@@ -219,9 +227,10 @@ def test_the_heavy_quark_decoupling_matching_is_the_pdgs() -> None:
             up = RS.alpha_s(350.0 * MEV_PER_GEV, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
             back = RS.alpha_s(pdg_anchor[0], (350.0 * MEV_PER_GEV, up), th, loops=loops, matching_loops=loops, scheme=scheme)
             assert abs(back - pdg_anchor[1]) < 1e-12, (loops, scheme, back, pdg_anchor[1])
-            mu_star = RS.scale_for_alpha_s(0.1, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
+            anchor_alpha = _alpha_s_anchor()
+            mu_star = RS.scale_for_alpha_s(anchor_alpha, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
             check = RS.alpha_s(mu_star, pdg_anchor, th, loops=loops, matching_loops=loops, scheme=scheme)
-            assert abs(check - 0.1) < 1e-10, (loops, scheme, mu_star, check)
+            assert abs(check - anchor_alpha) < 1e-10, (loops, scheme, mu_star, check)
 
 
 def test_the_inversion_of_pdg_alpha_s_to_one_tenth() -> None:
@@ -230,12 +239,13 @@ def test_the_inversion_of_pdg_alpha_s_to_one_tenth() -> None:
     pdg = M.review("alpha_s_mz")
     mz = M.mass("S044").value
     th = QC.thresholds()
+    anchor_alpha = _alpha_s_anchor()
     for loops in (1, 2, 3):
-        lo_mu = RS.scale_for_alpha_s(0.1, (mz, pdg.value - pdg.error_negative), th, loops=loops, matching_loops=loops)
-        mid_mu = RS.scale_for_alpha_s(0.1, (mz, pdg.value), th, loops=loops, matching_loops=loops)
-        hi_mu = RS.scale_for_alpha_s(0.1, (mz, pdg.value + pdg.error_positive), th, loops=loops, matching_loops=loops)
+        lo_mu = RS.scale_for_alpha_s(anchor_alpha, (mz, pdg.value - pdg.error_negative), th, loops=loops, matching_loops=loops)
+        mid_mu = RS.scale_for_alpha_s(anchor_alpha, (mz, pdg.value), th, loops=loops, matching_loops=loops)
+        hi_mu = RS.scale_for_alpha_s(anchor_alpha, (mz, pdg.value + pdg.error_positive), th, loops=loops, matching_loops=loops)
         assert lo_mu < mid_mu < hi_mu
-        assert abs(RS.alpha_s(mid_mu, (mz, pdg.value), th, loops=loops, matching_loops=loops) - 0.1) < 1e-10
+        assert abs(RS.alpha_s(mid_mu, (mz, pdg.value), th, loops=loops, matching_loops=loops) - anchor_alpha) < 1e-10
 
 
 def test_the_ansatz_scale_two_mt_msbar_gives_pdg_alpha_s_and_closes_r_above_bottom() -> None:
@@ -248,7 +258,7 @@ def test_the_ansatz_scale_two_mt_msbar_gives_pdg_alpha_s_and_closes_r_above_bott
     mc, mb, _ = QC.thresholds()
     mt_msbar = M.value("Q007TP2").value * MEV_PER_GEV
     th_msbar = (mc, mb, mt_msbar)
-    a_mz = RS.alpha_s(mz, (2 * mt_msbar, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+    a_mz = RS.alpha_s(mz, (2 * mt_msbar, _alpha_s_anchor()), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
     assert abs(a_mz - pdg.value) <= pdg.error_positive, (a_mz, pdg.value, (a_mz - pdg.value) / pdg.error_positive)
     alpha_run = lambda e: RS.alpha_s(e * MEV_PER_GEV, (mz, a_mz), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER)
     assert _within("above bottom", RS.ORDER, alpha_run)
@@ -266,7 +276,7 @@ def test_the_ansatz_scale_ring_fifth_turn_gives_pdg_alpha_s_and_closes_r_above_b
     mt_msbar = M.value("Q007TP2").value * MEV_PER_GEV
     th_msbar = (mc, mb, mt_msbar)
     mu_fifth = mz * math.exp(alphabet.turn() / 5)
-    a_mz = RS.alpha_s(mz, (mu_fifth, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+    a_mz = RS.alpha_s(mz, (mu_fifth, _alpha_s_anchor()), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
     assert abs(a_mz - pdg.value) <= pdg.error_positive, (a_mz, pdg.value, (a_mz - pdg.value) / pdg.error_positive)
     alpha_run = lambda e: RS.alpha_s(e * MEV_PER_GEV, (mz, a_mz), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER)
     assert _within("above bottom", RS.ORDER, alpha_run)
@@ -281,7 +291,7 @@ def _forced_scales_today() -> str:
     scales = (("M_Z", mz), ("4 M_Z", mz * (YEAR / DAY)), ("M_Z phi", mz * alphabet.phi()), ("DAY M_Z", mz * DAY))
     parts = []
     for name, s in scales:
-        a = RS.alpha_s(mz, (s, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+        a = RS.alpha_s(mz, (s, _alpha_s_anchor()), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
         parts.append(f"{name}: {a:.5f} ({(a - pdg.value) / pdg.error_positive:+.1f} sigma)")
     return ("run 2765: no scale forced by E8, E9 or the modem gives alpha_s^(5)(M_Z) within 1 sigma of PDG 0.1180 +- "
             "0.0009 (strong_reading = 'm_Z' is an interpretation, -20.0 sigma); " + "; ".join(parts)
@@ -298,10 +308,11 @@ def test_a_forced_structural_scale_with_one_tenth_gives_pdg_alpha_s() -> None:
     th_msbar = (mc, mb, M.value("Q007TP2").value * MEV_PER_GEV)
     from physics import config
     from physics.math.counts import DAY, YEAR
-    assert config.setting("strong_reading").kind == "found"
     forced_scales = (mz, mz * (YEAR / DAY), mz * DAY, mz * YEAR, mz * alphabet.phi())
-    assert any(abs(RS.alpha_s(mz, (s, 0.1), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
-                   - pdg.value) <= pdg.error_positive for s in forced_scales)
+    anchor_alpha = _alpha_s_anchor()
+    hit = any(abs(RS.alpha_s(mz, (s, anchor_alpha), th_msbar, loops=RS.ORDER, matching_loops=RS.ORDER, scheme="msbar")
+                  - pdg.value) <= pdg.error_positive for s in forced_scales)
+    assert config.setting("strong_reading").kind == "found" and hit
 
 
 @expected_failure(lambda: f"run 2717: the package's alpha_s(M_Z) = strong_per_day/day = {_alpha_s(_gev('S044')):.4f} "

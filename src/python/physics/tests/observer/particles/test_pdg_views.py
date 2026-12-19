@@ -86,12 +86,9 @@ def test_the_neutron_step_is_the_machines_down_up_step_less_the_light() -> None:
     (tick_laws.walk_scale); one quark changes (CRY-NEW-171). A target row: its agreement with the PDG is the expected
     failure test_target_every_target_row_is_the_pdgs."""
     from physics.observer.nuclei import few_body
-    from physics.observer.particles import masses as M
-    dbl, tabs = M.standing_doublets(), M.mass_tables()
-    Dd, Du = M.standing_day(dbl["H_d"]), M.standing_day(dbl["H_u"])
-    at0 = lambda D, key: max((m.m for m in M.masses_by_mode(D, *tabs[key]) if m.k_left == 0 and m.k_right == 0),
-                             default=0)
-    step = (at0(Dd, "d|Qd") - at0(Du, "u|Qu")) / at0(Dd, "e|L")
+    from physics.observer.particles import neutron_proton_step as NPS
+    mm = NPS.mode_masses()
+    step = (mm["d"][0] - mm["u"][0]) / mm["e"][0]
     assert abs(step - 1) < 1e-9                                   # the down-up step is one electron mass
     m_n = few_body.nucleon_rest_energy()
     _, u_over_compton = few_body.walk_scale(m_n)

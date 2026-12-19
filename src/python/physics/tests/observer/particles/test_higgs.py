@@ -66,11 +66,14 @@ def test_icosian_products_of_the_doublet_roots() -> None:
                     handless += 1
     assert handless == 0
     assert sum(kinds.values()) == 800
-    assert kinds[("root", "Q", 1)] == 140 and kinds[("root", "Qbar", -1)] == 68 and kinds[("root", "d", -1)] == 64
-    assert kinds[("root", "u^c", 1)] == 62 and kinds[("root", "ring", 0)] == 48 and kinds[("root", "L", 1)] == 44
-    assert kinds[("root", "W", 0)] == 8 and kinds[("root", "e", -1)] == 8
-    assert sum(v for k, v in kinds.items() if k[0] == "not a root") == 72 + 4 * 32
-    assert {k[1] for k in kinds if k[0] == "not a root"} == {(5, -3)}
+    assert dict(kinds) == {
+        ("root", "Q", 1): 140, ("root", "Qbar", -1): 68, ("root", "d", -1): 64, ("root", "u^c", 1): 62,
+        ("root", "d^c", 1): 52, ("root", "ring", 0): 48, ("root", "L", 1): 44, ("root", "Lbar", -1): 32,
+        ("root", "X", 0): 26, ("root", "u", -1): 20, ("root", "e^c", 1): 14, ("root", "gluon", 0): 14,
+        ("root", "W", 0): 8, ("root", "e", -1): 8,
+        ("not a root", (5, -3), -2): 32, ("not a root", (5, -3), -1): 72,
+        ("not a root", (5, -3), 0): 32, ("not a root", (5, -3), 1): 32, ("not a root", (5, -3), 2): 32,
+    }
     sums = collections.Counter(dictionary.name(P[tuple(x + y for x, y in zip(a, b))]) if tuple(x + y for x, y in zip(a, b)) in RS
                                else ("zero" if not any(x + y for x, y in zip(a, b)) else "not a root") for a in L for b in Lb)
     assert dict(sums) == {"not a root": 240, "ring": 120, "W": 20, "zero": 20}

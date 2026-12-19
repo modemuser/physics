@@ -17,15 +17,15 @@ The chapter:
                                                                               test_hawking_reader_weight_gives_the_turn
                                                                               test_hawking_thermal_spectrum_is_the_crowds_share
                                                                               test_the_clocks_stop_is_the_crowds_heat_death
-                                                                              test_hawking_from_the_crowds_temperature
+       (crowd temperature from outside ticks: test_evaporation.py::test_hawking_temperature_from_the_crowds_count)
     3. Unruh 1976: T = a/(2 pi)                                               test_unruh_reader_weight
                                                                               test_unruh_tolman_at_the_clocks_stop
     4. Gibbons and Hawking 1977: T = H/(2 pi), S = pi/(G H^2)                  test_gibbons_hawking_de_sitter_against_the_count
     5. Jacobson 1995: delta Q = T dS                                          test_jacobson_first_law_with_the_readers_temperature
-                                                                              test_jacobson_einsteins_equations
+       (Einstein's equations from delta Q = T dS: test_jacobson.py::test_einstein_from_horizons)
     6. Page 1993: what goes in comes out                                      test_page_demodulation_is_lossless_on_the_roots
                                                                               test_page_projection_keeps_the_shares_and_needs_the_count
-                                                                              test_page_curve_from_the_spheres_bits
+       (Page curve over evaporation bits: test_evaporation.py::test_page_curve_over_the_evaporation)
     the shared turn (the owner, 15 Dec)                                       test_the_turn_is_one_shared_object_in_every_horizon_law
 """
 from __future__ import annotations
@@ -41,6 +41,7 @@ from physics import config
 from physics.data import codata
 from physics.math.e8 import ROOTS
 from physics.modem import translation, projection
+from physics.modem.modulation import tick_laws
 from physics.observer import cosmos
 from physics.observer.spacetime import gravity, horizons
 from physics.data import planck
@@ -135,21 +136,6 @@ def test_the_clocks_stop_is_the_crowds_heat_death() -> None:
         assert all(abs(x + y) < 1e-9 for x, y in zip(near, mirror))
 
 
-def test_hawking_from_the_crowds_temperature() -> None:
-    """Target: T_H = kappa/TURN = 1/(8 pi M) (Hawking 1975) from the crowd's count. Reached (runs 2606, 2710) from the
-    outside alone: an infaller's ticks left to the stop run out as e^(-kappa t) in the outside's ticks (kappa = dN/dl
-    at the stop); a count steady in its own ticks, read in the outside's, weighs its pitches -E and +E by
-    exp(-TURN E/kappa), and the crowd takes that as its omega/alpha, so 1/T = TURN E/kappa for every E. Nothing is
-    continued through the stop (observer.spacetime.freeze). The static shares alone give T -> 0 at the stop (CRY-858): a fact,
-    not this route."""
-    from physics.observer.spacetime import evaporation
-    for M in MASSES:
-        T_H = horizons.hawking_temperature(M)
-        assert abs(evaporation.crowd_hawking_temperature(M) / T_H - 1) < 1e-12
-        kappa = float(translation.surface_gravity(M))
-        for E in (kappa / 3, 4 * kappa):
-            assert abs(evaporation.crowd_temperature_of_mode(E, M) / T_H - 1) < 1e-12
-
 # ---------------------------------------------------------------- 3. Unruh 1976
 
 def test_unruh_reader_weight() -> None:
@@ -201,7 +187,7 @@ def test_gibbons_hawking_de_sitter_against_the_count() -> None:
     assert 42 < math.log10(S / N) < 43                       # nats per proton mass of the count: not one
     # the machine's alpha_G = 2^-127: S = 4 pi 1920^2 2^381 nats
     aG_m = projection.gravitational_coupling(reading_point())
-    assert aG_m == Fraction(1, 2 ** 127)
+    assert aG_m == Fraction(1, 2**127) and aG_m == tick_laws.gravitational_coupling(reading_point())
     bits_m = horizons.sphere_entropy_of_count(aG_m) / math.log(2)
     assert abs(math.log2(bits_m) - (math.log2(2 * alphabet.turn() * 1920 ** 2 / math.log(2)) + 381)) < 1e-9
     assert 406 < math.log2(bits_m) < 408 and 264 < math.log2(cosmos.count(aG_m)) < 266
@@ -221,17 +207,6 @@ def test_jacobson_first_law_with_the_readers_temperature() -> None:
         S = lambda m: horizons.area_coefficient(Fraction(1)) * half * float(horizons.area_over_pi(Fraction(m)))
         dS = (S(float(M) + h) - S(float(M) - h)) / (2 * h)
         assert abs(T * dS - 1) < 1e-6, (M, T * dS)
-
-
-def test_jacobson_einsteins_equations() -> None:
-    """Target: imposing delta Q = T dS on every local horizon gives Einstein's equations G_ab + Lambda g_ab = 8 pi G T_ab
-    (Jacobson 1995). Reached (run 2605): the package's local horizon (Unruh's temperature from the reader), its focusing
-    (Raychaudhuri on the package's clock and ruler) and the flux across it force R_kk/T_kk = TURN/eta = 4 TURN = 8 pi for
-    every null k; all null k give X_ab = f g_ab, Bianchi fixes f up to Lambda. Borrowed: Jacobson's principle and the
-    metric form (config). Two bodies at rest and a uniform ball stay expected failures in test_jacobson."""
-    from physics.observer.spacetime import jacobson
-    coeff, residual = jacobson.einstein_from_horizons(Fraction(1))
-    assert abs(coeff - 4 * alphabet.turn()) < 1e-8 and residual == 0
 
 
 # ---------------------------------------------------------------- 6. Page 1993
@@ -256,23 +231,6 @@ def test_page_projection_keeps_the_shares_and_needs_the_count() -> None:
             h = projection.from_counts(B - Q, Q)
             assert horizons.counts_from_read_out(h.u, B) == (B - Q, Q)
 
-
-def test_page_curve_from_the_spheres_bits() -> None:
-    """Target: the Page curve (D. N. Page, Phys. Rev. Lett. 71, 1291 and 3743 (1993)): the radiation's entropy after k
-    of n bits have left rises and falls, turning at half; Page's average for a part of dimension m of a pure state on
-    m n' is sum_{j = n'+1}^{m n'} 1/j - (m - 1)/(2 n'). Reached (run 2606) over the dark sphere's own bits S_BH/ln 2 and the
-    evaporation's times; Page's typical pure state is the assumption named there. (The crowd's ways ln C(n, k) rise
-    and fall too, as n H(k/n), about twice Page's at half: a different count.)"""
-    from physics.observer.spacetime import evaporation
-    n = 10
-    def page(k: int) -> float:
-        m, n2 = 2 ** min(k, n - k), 2 ** max(k, n - k)
-        return sum(1 / j for j in range(n2 + 1, m * n2 + 1)) - (m - 1) / (2 * n2)
-    S = evaporation.page_curve(n)
-    assert all(abs(float(S[k]) - page(k)) < 1e-12 for k in range(n + 1))
-    assert max(range(n + 1), key=lambda k: S[k]) == n // 2
-    M0, steps = evaporation.bit_times(n)
-    assert abs(evaporation.sphere_bits(M0) - n) < 1e-9 and steps[0][1] == 0 and steps[-1][1] == 0
 
 # ---------------------------------------------------------------- the shared turn
 

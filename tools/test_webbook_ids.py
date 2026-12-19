@@ -151,14 +151,16 @@ def test_counts_do_not_change_ids() -> None:
     assert 'the-atoms.' in al_a, al_a
 
 
-def test_alias_targets_exist(require: bool = False) -> None:
+def test_alias_targets_exist(require: bool = False) -> tuple[int, int]:
     """an alias whose target id is gone inserts nothing (apply_anchor_aliases finds no match): the retired address then
     dies silently. Each target must be an id of the built page, and the alias must stand there."""
     built = 0
+    skipped_aliases = 0
     for page, pairs in webbook.ANCHOR_ALIASES.items():
         path = os.path.join(ROOT, 'site', page + '.html')
         if not os.path.isfile(path):
-            print(f'test_webbook_ids: site/{page}.html not built, its {len(pairs)} aliases not checked')
+            skipped_aliases += len(pairs)
+            print(f'test_webbook_ids: skip site/{page}.html (not built, {len(pairs)} aliases not checked)')
             continue
         built += 1
         # the book is a page per chapter (site/book/<chapter>.html): the alias stands beside its target on the page that holds it
@@ -168,12 +170,14 @@ def test_alias_targets_exist(require: bool = False) -> None:
             assert holds, f'{page}: alias {old_id!r} points at {target_id!r}, which the page does not have'
             assert any(f'id="{old_id}"' in t for t in holds), f'{page}: alias {old_id!r} missing from the built page'
     assert built or not require, 'no page of ANCHOR_ALIASES is built (run tools/build_site.sh)'
+    return built, skipped_aliases
 
 
 if __name__ == '__main__':
     if '--aliases' in sys.argv:
-        test_alias_targets_exist(require=True)
-        print('test_webbook_ids: every anchor alias stands at its target.')
+        built, skipped = test_alias_targets_exist(require=True)
+        suffix = f' ({skipped} aliases on unbuilt optional pages skipped)' if skipped else ''
+        print(f'test_webbook_ids: {built} pages checked, every anchor alias stands at its target{suffix}.')
         sys.exit(0)
     test_later_ids_do_not_move()
     test_scheme()
@@ -182,5 +186,10 @@ if __name__ == '__main__':
     if '--ids' in sys.argv:   # the ids only (tools/build_fast.py: the pages there may be an earlier build's; --aliases follows the build)
         print('test_webbook_ids: the ids checked.')
         sys.exit(0)
-    test_alias_targets_exist()
-    print('test_webbook_ids: all checks passed.')
+    built, skipped = test_alias_targets_exist()
+    if built == 0:
+        print(f'test_webbook_ids: id checks passed; alias check skipped ({skipped} aliases: site/ pages not built).')
+    elif skipped:
+        print(f'test_webbook_ids: all built checks passed ({skipped} aliases on unbuilt optional pages skipped).')
+    else:
+        print('test_webbook_ids: all checks passed.')

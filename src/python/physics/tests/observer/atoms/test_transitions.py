@@ -212,11 +212,12 @@ def test_the_shape_divides_the_scale_out() -> None:
     from physics import config
     from physics.observer.atoms import transitions as X
     h = X.birge_shape("H")
+    d = X.birge_shape("D")
     assert [k for k, _ in X.shape_pulls("H")] == [k for k, *_ in X.pulls("H") if k != X.REFERENCE]
     assert len(X.shape_pulls("D")) == 8
     with config.override(hydrogen_scale="Rydberg constant"):
         assert abs(X.birge_shape("H") / h - 1) < 1e-4
-        assert abs(X.birge_shape("D") / X.birge_shape("D") - 1) < 1e-4
+        assert abs(X.birge_shape("D") / d - 1) < 1e-4
     assert abs(X.birge_fitted("H") / h - 1) < 0.01, (X.birge_fitted("H"), h)
 
 
@@ -268,6 +269,7 @@ def test_the_order_and_the_digits_are_read_from_the_same_rows() -> None:
     rel = {k: abs(dk) / T.row(k).value for k, dk, _ in X.pulls("H")}
     assert d["1S-2S"] == -math.log10(rel["A7"])
     assert d["median H"] == statistics.median(-math.log10(x) for x in rel.values())
+    assert d["median NIST"] == statistics.median(abs(p - v) / v for _, v, _, p in rows)
 
 
 def _birge_today() -> str:

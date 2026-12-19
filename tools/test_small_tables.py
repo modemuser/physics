@@ -76,8 +76,7 @@ def test_every_old_sheet_row_is_in_a_small_table() -> None:
 
 def test_the_tables_page_draws_every_table() -> None:
     page = os.path.join(ROOT, "site", "tables", "index.html")
-    if not os.path.isfile(page):
-        return
+    assert os.path.isfile(page), "site/tables/index.html not built (run tools/build_site.sh --fast)"
     txt = open(page, encoding="utf-8").read()
     for t in _tables():
         assert f"id='t-{t.key}'" in txt, f"tables/index.html lacks the table {t.key}"

@@ -28,16 +28,13 @@ makes all three meet by the found rule instead. The targets, each with its sourc
        Lyman alpha; the Lamb shift (CODATA A29); hydrogen's 21 cm line (Fermi 1930, from CODATA's constants); a light
        is absorbed by a body it meets.
 
-The sweep (`sweep`, slow): every module that reads a meeting (test_knock_sweeps.KNOCK_MODULES) run with the put-in modes
-and with the found rule, each in a subprocess (PHYSICS_SET="meeting_rules=found"); the table says which expected
-failures are reached and which passing tests go red.
+The whole sweep (`tools/knock_sweeps.py`, sims/run2799/) runs every module that reads a meeting with the put-in modes and
+with the found rule (PHYSICS_SET="meeting_rules=found") and records which tests change.
 
 Run:  PYTHONPATH=src/python python -m physics.tests.machine.test_found_meetings
 """
 from __future__ import annotations
 
-import os
-import subprocess
 import sys
 from fractions import Fraction as F
 from typing import Any
@@ -109,7 +106,7 @@ def test_the_rasters_found_meeting_is_the_photon_meeting() -> None:
 def test_target_dirac_on_the_raster_two_lights_back_to_back_at_511_kev() -> None:
     """Dirac 1930 on the raster: an electron and a positron alone on one pixel go to two lights at their first tick; each
     shows +-u2 (|sigma| = 2), the two move opposite with proper time nought (T = links forward minus back = 0, null for
-    E12's form) and space moved, and each carries in the forced form the energy of one electron, m_e c^2 = 511 keV."""
+    E12's form) and space moved, and each carries in the forced form the energy of one electron, m_e c^2 (PDG S003)."""
     m_e_kev = pdg.mass("S003").value * 1000
     with _found():
         p, e = _pair_raster()
@@ -124,7 +121,7 @@ def test_target_dirac_on_the_raster_two_lights_back_to_back_at_511_kev() -> None
             assert T == 0 and (x != 0).any()
             assert p.hid is not None
             kev = float(P.energy(E.R[int(p.hid[k])]) / P.energy(E.R[e])) * m_e_kev
-            assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01
+            assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01  # tolerance: float rounding on P.energy equality; Dirac 1930 511 keV line
 
 
 def test_target_breit_wheeler_on_the_raster_two_lights_make_the_pair_back() -> None:
@@ -416,49 +413,56 @@ def test_target_a_light_is_absorbed_by_a_body_it_meets() -> None:
         assert not (np.abs(E.SIGMA[E.at_tick_zero_arr(q.root, q.t)]) == 2).any()
 
 
-# ------------------------------------------------------------------------------------------------ the sweep
-def run_module_with(module: str, rules: str) -> dict[str, str]:
-    """One test module in a subprocess under `rules` ('put in' or 'found'): {test: 'ok' | 'xfail' | 'FAIL' | 'reached'};
-    the disk cache off, so nothing computed under the other rule is read back."""
-    from physics.tests.machine import test_light_lead as LL
-    env = dict(os.environ, PHYSICS_NO_DISK_CACHE='1')
-    env.pop('PHYSICS_SET', None)
-    if rules != 'put in':
-        env['PHYSICS_SET'] = f'meeting_rules={rules}'
-    src = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    env['PYTHONPATH'] = os.pathsep.join(p for p in (src, env.get('PYTHONPATH', '')) if p)
-    args = [sys.executable, '-m', 'physics.tests.machine.test_light_lead', '--knock', 'none', 'physics.tests.' + module]
-    return LL.run_child(args, env, module, rules)
+# ------------------------------------------------------------------------------------------------ in-process switch checks
+def test_the_found_rule_changes_chronons_and_modem_meetings_and_keeps_non_meeting_views() -> None:
+    """In-process guard (replacing the subprocess pins): under config.override(meeting_rules='found'), Chronons pair
+    annihilation makes lights instead of ending, Places.step lets two identical chronons pass instead of merging, and
+    non-meeting views (nucleus_views) stay unchanged."""
+    from physics.math import e8
+    from physics.modem.screen import chronons as chronons_mod, places as PL
+    from physics.observer.nuclei import nucleus_views as NUV
 
+    pl_put = _chronons_pair()
+    pl_put.step(10)
+    assert len(pl_put.ended) == 2 and pl_put.chronons.events[0][1] == 'annihilate'
 
-def sweep(modules: tuple[str, ...] | None = None) -> dict[str, dict[str, list[str]]]:
-    """Module by module, the tests whose mark changes from the put-in modes to the found rule: 'reached' (an expected
-    failure whose target the found rule reaches), 'red' (ok or xfail before, FAIL after), 'stopped' (no mark after: the
-    module stopped at a failure before or at it, its own main not reaching it), 'other'."""
-    if modules is None:
-        from physics.tests.machine.test_knock_sweeps import KNOCK_MODULES as modules
-    out: dict[str, dict[str, list[str]]] = {}
-    for mod in modules:
-        base, after = run_module_with(mod, 'put in'), run_module_with(mod, 'found')
-        rows: dict[str, list[str]] = {'reached': [], 'red': [], 'stopped': [], 'other': []}
-        for k in sorted(set(base) | set(after)):
-            b, a = base.get(k), after.get(k)
-            if a == b:
-                continue
-            kind = 'reached' if a == 'reached' else 'red' if a == 'FAIL' else 'stopped' if a is None else 'other'
-            rows[kind].append(f"{k}: {b} -> {a}")
-        out[mod] = rows
-        print(mod, rows, flush=True)
-    return out
+    with _found():
+        pl_found = _chronons_pair()
+        pl_found.step(10)
+        assert not pl_found.ended and pl_found.chronons.events[0][1] == 'light'
 
+    e_root = e8.ROOTS[int(E.roots_of('e', (0,))[0])]
 
-def check_sweep(table: dict[str, dict[str, list[str]]]) -> None:
-    """What the sweep claims: the switch changes some test's mark (the found rule is read) and leaves some module
-    unchanged. No child was stopped at its timeout."""
-    from physics.tests.machine import test_light_lead as LL
-    assert not LL.timed_out(table), LL.timed_out(table)
-    assert any(r['reached'] or r['red'] or r['stopped'] for r in table.values()), table
-    assert any(not any(r.values()) for r in table.values()), table
+    def _same_pair_live() -> int:
+        pl = PL.Places(chronons_mod.Chronons(meeting='annihilate'))
+        pl.add([e_root], tag='e1')
+        pl.add([e_root], tag='e2')
+        pl.step(1)
+        return len(pl.live)
+
+    assert _same_pair_live() == 1
+    base_proj = NUV.nucleus_projection(2, 2)
+    base_sc = NUV.nucleus_screen()
+    from physics import config
+    assert config.parse_setting_value('meeting_rules', 'found') == 'found'
+    assert config.format_setting_value('found') == 'found'
+    from physics.tests.machine import test_chronon
+    from physics.tests.modem.screen import test_meetings
+    from physics.tests.observer.nuclei import test_nucleus_views
+    with _found():
+        assert _same_pair_live() == 2
+        assert NUV.nucleus_projection(2, 2) == base_proj
+        assert NUV.nucleus_screen() == base_sc
+        for fn in (test_chronon.test_a_chronon_and_its_opposite_annihilate_where_they_meet,
+                   test_meetings.test_the_merge_is_fusion):
+            failed = False
+            try:
+                fn()
+            except AssertionError:
+                failed = True
+            assert failed, f"{fn.__name__} did not fail under meeting_rules='found'"
+        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
+        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
 
 
 def main() -> int:

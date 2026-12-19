@@ -137,6 +137,7 @@ def test_target_the_package_gives_the_actinides_above_the_rotor_their_r42() -> N
     is the measured, above the rigid rotor's 10/3, to one per cent."""
     from physics.observer.nuclei import deformation as D
     rows = D.table("c")
+    # tolerance: 0.01 (1%), matching R.EDGE_TOL and Pu-244's ~1% IAEA level uncertainty (E(2+) = 44.2 +- 0.4 keV)
     assert all(abs(rows[k].r_pred / rows[k].r_meas - 1) < 0.01 for k in ABOVE_THE_ROTOR)
 
 
@@ -198,8 +199,11 @@ def test_the_deformation_is_in_the_package() -> None:
     """Holds (owed until run 2577). The share of the pile that rotates is the chart's open-layer impurity: E(2+) =
     E_rig(A)/X~ and R42 = 2 + (4/3)X, in observer.nuclei.deformation (tests/observer/nuclei/test_deformation.py)."""
     from physics.observer.nuclei import deformation
-    assert deformation.r42_interpolated(0) == 2
-    assert deformation.two_plus(68, 98, "c") > 0
+    for Z, N in ((68, 98), (92, 146), (82, 126)):
+        X = deformation.impurity(Z, N)
+        Xl = deformation.lifted(Z, N)
+        assert abs(deformation.two_plus(Z, N, "c") - R.rigid_two_plus(Z + N) / Xl) < 1e-12
+        assert deformation.r42(Z, N, "c") == 2 + Fraction(4, 3) * Fraction(X).limit_denominator()
 
 
 def main() -> int:

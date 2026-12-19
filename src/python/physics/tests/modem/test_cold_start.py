@@ -43,6 +43,11 @@ def _eta() -> float:
     return v * 1e-10                                   # the row's unit, 1e-10
 
 
+def _eta_error() -> float:
+    _, ep, em = fields2020_bbn.bbn("eta_10")
+    return max(ep, em) * 1e-10                         # published 68% error from Fields et al. (2020), Table IV
+
+
 # ================================================================================================ S1 the cold start
 
 
@@ -123,11 +128,11 @@ def test_the_cold_start_is_a_fixed_point_of_the_meetings() -> None:
                       e=_S().bodies_from_the_cold_start(), eta=_eta(), need=_eta(),
                       lam=_S().start_density_for_eta(_eta())))
 def test_target_the_baryon_to_photon_ratio_from_the_cold_start() -> None:
-    """Target (Fields, Olive, Yeh and Young 2020, Table IV, CMB alone from Planck 2018: eta = 6.104e-10, read from
-    physics.data): the bodies per light left when creation has frozen, with the starting density fixed by the cold
-    start rather than chosen."""
+    """Target (Fields, Olive, Yeh and Young 2020, Table IV, CMB alone from Planck 2018, read from physics.data): the
+    bodies per light left when creation has frozen, with the starting density fixed by the cold start rather than
+    chosen, within published error."""
     got = _S().bodies_from_the_cold_start()
-    assert abs(got / _eta() - 1) < 0.05
+    assert abs(got - _eta()) <= _eta_error()
 
 
 def main() -> int:

@@ -368,6 +368,7 @@ def test_a_velocity_wave_travels_at_the_gases_sound_speed() -> None:
     c_s the gas's own (dp/d eps at fixed s/n), within 3 per cent."""
     w = waves()
     cs = FL.sound_speed(w.T, 0.0)
+    # tolerance: 3e-2 (3%), run 2739 pre-run prediction for finite-amplitude (U=0.1), finite-Knudsen (k1 l ~ 0.1) and ~1.2-cycle wave-fit uncertainty (actual diff ~0.9%)
     assert abs(w.sound_speed / cs - 1) < 3e-2, (w.sound_speed, cs)
 
 

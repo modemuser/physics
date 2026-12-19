@@ -14,9 +14,14 @@ Checks:
   (h) No physics in holodeck.js: Math.cos/Math.sin/Math.sqrt may only draw (rotate a view or draw a circle), each
       listed with its reason in a comment and checked against the allowlist.
   (i) Every formula is typeset (MathJax head present; no raw sum, sqrt, ^, \\ outside math, and clean rendered HTML).
+
+NOTE (Outcome 4 UNDECIDED): tools/test_holodeck.py asserts the holodeck is built and in SITE_SECTIONS['tools'],
+which contradicts tools/test_visuals.py::test_the_holodeck_is_parked and tools/test_site_data.py::check_tools_section
+("holodeck parked vs unparked"). Keep this file intact until the parking decision is resolved.
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import os
@@ -97,11 +102,15 @@ def _load_json(site_dir: str, rel: str) -> dict:
         return json.load(f)
 
 
-def test_a_package_recomputation(site_dir: str) -> None:
+@functools.lru_cache(maxsize=1)
+def _all_data() -> tuple[dict, dict]:
     import holodeck.build as hb  # noqa: E402
+    return hb.compute_all_data()
 
-    # 1. Every written data file must match a fresh call to holodeck.build
-    fresh_sheet, fresh_views = hb.compute_all_data()
+
+def test_a_package_recomputation(site_dir: str) -> None:
+    # 1. Every written data file must match a fresh call to holodeck.build (cached via _all_data)
+    fresh_sheet, fresh_views = _all_data()
     disk_sheet = _load_json(site_dir, "sheet.json")
     assert disk_sheet == fresh_sheet, "sheet.json differs from fresh holodeck.build recomputation"
     for row, col, fname in FIVE_VIEWS:
@@ -337,10 +346,9 @@ def test_e_screenshot_tool_helpers() -> None:
 
 
 def test_f_all_picture_data_recomputation(site_dir: str) -> None:
-    import holodeck.build as hb  # noqa: E402
-
-    _, fresh_views = hb.compute_all_data()
-    for row, col, fname in ALL_PRIMARY_VIEWS:
+    # FIVE_VIEWS are already compared against _all_data() in test_a_package_recomputation
+    _, fresh_views = _all_data()
+    for row, col, fname in ALL_PRIMARY_VIEWS[len(FIVE_VIEWS):]:
         addr = f"{row}/{col}"
         assert addr in fresh_views, f"missing {addr} in compute_all_data()"
         disk = _load_json(site_dir, fname)
@@ -398,7 +406,7 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     assert abs(kw["moving_weight"] - move_exp) < 1e-12
     assert abs(stay_exp - move_exp) < 1e-12
     assert abs(kw["Q"] - float(KT.koide_q(T_lep).evalf())) < 1e-12
-    assert abs(kw["Q"] - 2.0 / 3.0) < 1e-12
+    assert abs(kw["Q"] - float(Fraction(2, 3))) < 1e-12
     assert kw["heaviest_mode"] == KT.heaviest_mode("leptons")
     shares_exp = KT.mass_state_shares("leptons")
     assert np.max(np.abs(np.array(kw["state_shares"]) - shares_exp)) < 1e-12
@@ -428,7 +436,7 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
         T_d = KT.events_table(st["delta"])
         ev = sorted(np.linalg.eigvalsh(np.array(T_d.evalf().tolist(), dtype=complex)) ** 2)
         assert max(abs(a - b) for a, b in zip(st["masses"], ev)) < 1e-9
-        assert abs(st["Q"] - 2.0 / 3.0) < 1e-12
+        assert abs(st["Q"] - float(Fraction(2, 3))) < 1e-12
         assert abs(st["mu_over_e"] - (st["masses"][1] / st["masses"][0])) < 1e-12
         assert abs(st["tau_over_mu"] - (st["masses"][2] / st["masses"][1])) < 1e-12
     hd_js = open(os.path.join(ROOT, "holodeck", "holodeck.js"), encoding="utf-8").read()
@@ -571,17 +579,24 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     per_cm = si.convert(1, "eV", "cm^-1")
     alpha_val = config.get("alpha_em")
     total_levels = 0
+    expected_total_levels = 0
     for ion in hl["ions"]:
         Z, N = ion["Z"], ion["N"]
         nucleus = m_p if N == 0 else Z * m_p + N * m_n - NM.binding(Z, N)
         mu = si.convert(m_e * nucleus / (m_e + nucleus), "MeV", "eV")
         za = Z * alpha_val
         ground = 1.0 / math.cosh(math.atanh(lens.level_speed(1, 0.5, za)))
+        exp_count = sum(
+            1 for r in AM.nist_levels(ion["spectrum"])
+            if re.fullmatch(r"(\d+)[spdfghik]", r["config"]) and r["J"] and not math.isnan(r["level"].x)
+        )
+        assert ion["total_count"] == exp_count
         total_levels += ion["total_count"]
+        expected_total_levels += exp_count
         for lv in ion["levels"]:
             exp_lens = mu * (1.0 / math.cosh(math.atanh(lens.level_speed(lv["n"], lv["j"], za))) - ground) * per_cm
             assert abs(lv["lens_cm1"] - exp_lens) < 1e-6
-    assert total_levels == 386
+    assert total_levels == expected_total_levels == 386
 
     # 12b. Centre-and-arm & events table quantities in Koide view
     x2_exp, l2_exp = KT.triangle_lengths()
@@ -648,7 +663,8 @@ def test_f_all_picture_data_recomputation(site_dir: str) -> None:
     assert 0.8 in [p["M_over_R"] for p in gs["presets"]]
     for preset in gs["presets"]:
         k = preset["M_over_R"]
-        assert abs(preset["own_u"] - 0.75 * k) < 1e-12
+        exp_own_u = float(Fraction(3, 2) * G.u_of(Fraction(k).limit_denominator(10**4), Fraction(1)))
+        assert abs(preset["own_u"] - exp_own_u) < 1e-12
         assert abs(preset["merged_limit_rho"] - k) < 1e-12
         for fr in preset["frames"]:
             d = fr["d_over_R"]

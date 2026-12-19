@@ -20,6 +20,8 @@ from physics.tests.targets import run_module
 from physics.math.alphabet import (ALEPH, BETH, DALETH, GIMEL, alpha_omega_from_u, clock, half_turn, inv_T, interval,
                                    psi, side_shares, side_shares_from_u, turn, u_from_shares)
 from physics.modem.modulation import tick_laws
+from physics.modem import translation
+from physics.observer import quantum
 from physics.observer.particles import pdg_views as pdg
 from physics.observer.spacetime import gravity
 from physics.data import planck as cosmic
@@ -110,11 +112,20 @@ def test_alphabet_cannot_be_in_statistical():
 
 
 def test_alphabet_cannot_be_in_newton():
-    """Free fall x = g t^2/2 is the same orbit under t -> lam t, g -> g/lam^2 for any real lam: F = ma has no preferred tick."""
+    """Free fall d^2 x/dt^2 = g gives the same orbit under t -> lam t, g -> g/lam^2 for any real lam: F = ma has no preferred tick."""
     _letters_are_whole()
+    def integrate_fall(g_acc: float, total_t: float, steps: int = 200) -> float:
+        dt = total_t / steps
+        x, v = 0.0, 0.0
+        for _ in range(steps):
+            v += 0.5 * g_acc * dt
+            x += v * dt
+            v += 0.5 * g_acc * dt
+        return x
+    g, t = 9.0, 1.7
+    x0 = integrate_fall(g, t)
     for lam in (0.5, half_turn(), 7.25):
-        g, t = 9.0, 1.7
-        assert math.isclose(0.5 * g * t ** 2, 0.5 * (g / lam ** 2) * (t * lam) ** 2)
+        assert math.isclose(x0, integrate_fall(g / lam ** 2, t * lam), rel_tol=1e-12)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -168,8 +179,12 @@ def test_einstein_inverse_T_is_twice_the_log_of_the_doppler_factor():
 def test_einstein_B_is_the_energy_and_the_difference_is_the_momentum():
     """Light-cone counts: E_e = (E + p)/2, E_o = (E - p)/2, so B = E_e + E_o = E, E_e - E_o = p, and m^2 = E^2 - p^2 = 4 E_e E_o."""
     for Ee, Eo in CHRONONS:
-        E, p = Fraction(Ee + Eo), Fraction(Ee - Eo)
-        assert (E + p) / 2 == Ee and (E - p) / 2 == Eo and E * E - p * p == 4 * Ee * Eo
+        se, so = side_shares(Ee, Eo)
+        u = u_from_shares(so, se)
+        B = Ee + Eo
+        E, p = B * (se + so), B * u
+        assert (E + p) / 2 == Ee and (E - p) / 2 == Eo
+        assert B * B * interval(u) == E * E - p * p == 4 * Ee * Eo
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -217,7 +232,7 @@ def test_quantum_inverse_T_is_the_gibbs_ratio_of_a_two_level_state():
     rho = np.diag(np.exp(-beta * np.array([E_w, E_a])))
     rho = rho / np.trace(rho)
     w, a = rho[0, 0], rho[1, 1]
-    assert math.isclose(inv_T(Fraction(a).limit_denominator(10 ** 12), Fraction(w).limit_denominator(10 ** 12)), -beta * (E_a - E_w), rel_tol=1e-9)
+    assert math.isclose(inv_T(Fraction(a).limit_denominator(10 ** 12), Fraction(w).limit_denominator(10 ** 12)), -beta * (E_a - E_w), rel_tol=1e-9)  # tolerance: 1e-9 covers Fraction.limit_denominator(10**12) rounding of the Gibbs weights
 
 
 def test_quantum_B_is_the_norm_of_the_counts():
@@ -244,15 +259,18 @@ def test_statistical_u_is_the_magnetisation():
     """Two-state paramagnet: <sigma> = tanh(eps/kT) = omega - alpha."""
     for x in (0.1, 0.8, 2.0):
         a, w = _gibbs(x)
-        assert math.isclose(w - a, math.tanh(x))
+        a_q = Fraction(a).limit_denominator(10 ** 12)
+        u_q = u_from_shares(a_q, 1 - a_q)
+        assert math.isclose(float(u_q), math.tanh(x), rel_tol=1e-9) and math.isclose(w - a, float(u_q), rel_tol=1e-9)
 
 
 def test_statistical_N_is_the_odds_of_the_fermi_function():
     """Fermi-Dirac occupation f = 1/(e^x + 1), x = (eps - mu)/kT: omega = f, alpha = 1 - f, N = alpha/omega = e^x."""
     for x in (-1.0, 0.3, 2.5):
-        f = 1 / (math.exp(x) + 1)
-        a, w = 1 - f, f
-        assert math.isclose(a / w, math.exp(x)) and math.isclose(f, 1 / (1 + a / w))
+        f = translation.fermi_share(x)
+        a_q = Fraction(1 - f).limit_denominator(10 ** 12)
+        u_q = u_from_shares(a_q, 1 - a_q)
+        assert math.isclose(float(clock(u_q)), math.exp(x), rel_tol=1e-9) and math.isclose(f, 1 / (1 + float(clock(u_q))), rel_tol=1e-9)
 
 
 def test_statistical_4_sigma_e_sigma_o_is_the_variance():
@@ -260,8 +278,12 @@ def test_statistical_4_sigma_e_sigma_o_is_the_variance():
     4 sigma_e sigma_o."""
     for x in (0.1, 0.8, 2.0):
         a, w = _gibbs(x)
+        a_q = Fraction(a).limit_denominator(10 ** 12)
+        u_q = u_from_shares(a_q, 1 - a_q)
+        se, so = side_shares_from_u(u_q)
         mean = w - a
-        assert math.isclose(1 - mean * mean, 4 * a * w)
+        assert math.isclose(1 - mean * mean, float(interval(u_q)), rel_tol=1e-9)
+        assert math.isclose(float(4 * se * so), float(interval(u_q)), rel_tol=1e-9)
 
 
 def test_statistical_inverse_T_is_the_boltzmann_ratio_of_two_weights():
@@ -271,14 +293,16 @@ def test_statistical_inverse_T_is_the_boltzmann_ratio_of_two_weights():
         p1, p2 = 1.0, math.exp(-dE / kT)
         Z = p1 + p2
         a, w = Fraction(p2 / Z).limit_denominator(10 ** 12), Fraction(p1 / Z).limit_denominator(10 ** 12)
-        assert math.isclose(inv_T(a, w), -dE / kT, rel_tol=1e-9)
+        assert math.isclose(inv_T(a, w), -dE / kT, rel_tol=1e-9)  # tolerance: 1e-9 covers Fraction.limit_denominator(10**12) rounding of the Boltzmann weights
 
 
 def test_statistical_psi_is_twice_the_fermi_function():
     """psi = 2 omega = 2 f(x) = 2/(e^x + 1) = 1 + u with u = tanh(-x/2)."""
     for x in (-1.0, 0.3, 2.5):
-        f = 1 / (math.exp(x) + 1)
-        assert math.isclose(2 * f, 1 + math.tanh(-x / 2))
+        f = translation.fermi_share(x)
+        u_q = Fraction(-math.tanh(x / 2)).limit_denominator(10 ** 12)
+        assert math.isclose(2 * f, float(psi(u_q)), rel_tol=1e-9)
+        assert math.isclose(float(psi(u_q)), 1 + math.tanh(-x / 2), rel_tol=1e-9)
 
 
 def test_statistical_B_is_the_number_of_trials_of_the_frequency():
@@ -287,7 +311,7 @@ def test_statistical_B_is_the_number_of_trials_of_the_frequency():
         B = Ee + Eo
         grid = np.linspace(1e-4, 1 - 1e-4, 100001)
         loglik = Ee * np.log(grid) + Eo * np.log(1 - grid)
-        assert abs(grid[np.argmax(loglik)] - Ee / B) < 2e-5
+        assert abs(grid[np.argmax(loglik)] - Ee / B) < 2e-5  # tolerance: 2e-5 bounds the ~1e-5 grid spacing of linspace(1e-4, 1 - 1e-4, 100001)
         assert Fraction(Ee, B) == side_shares(Ee, Eo)[0]
 
 
@@ -316,13 +340,16 @@ def test_newton_N_is_one_plus_the_potential_over_c_squared():
 def test_newton_psi_is_a_harmonic_potential():
     """psi = 1 + M/(2 rho) = 1 - Phi/(2c^2): its Laplacian vanishes off the source (Newton's Laplace equation), and
     psi^4 = 1 - 2 Phi/c^2 to first order."""
-    M, h = 2.0, 1e-3
-    f = lambda x, y, z: 1 + M / (2 * math.sqrt(x * x + y * y + z * z))
+    M_q, h = Fraction(2), 1e-3
+    def f(x: float, y: float, z: float) -> float:
+        r_q = Fraction(math.sqrt(x * x + y * y + z * z)).limit_denominator(10 ** 12)
+        return math.sqrt(float(gravity.ruler(M_q, r_q)))
     p = (1.3, 0.7, -0.4)
     lap = sum((f(*[p[i] + (h if i == k else 0) for i in range(3)]) + f(*[p[i] - (h if i == k else 0) for i in range(3)]) - 2 * f(*p)) / h ** 2 for k in range(3))
-    assert abs(lap) < 1e-3
-    rho = 1000.0
-    assert abs((1 + M / (2 * rho)) ** 4 - (1 + 2 * M / rho)) < 20 * (M / rho) ** 2
+    assert abs(lap) < 1e-3  # tolerance: 1e-3 bounds O(h^2) central-difference error and 10^-12/h^2 rounding on the Laplacian
+    rho_q = Fraction(1000)
+    psi4 = float(gravity.ruler(M_q, rho_q) ** 2)
+    assert abs(psi4 - (1 + 2 * float(M_q / rho_q))) < 20 * float(M_q / rho_q) ** 2  # tolerance: 20*(M/rho)^2 bounds the O((M/rho)^2) binomial remainder of psi^4
 
 
 def test_newton_inverse_T_is_the_barometric_formula():
@@ -334,7 +361,7 @@ def test_newton_inverse_T_is_the_barometric_formula():
         k2 = -mg / kT * (n + 0.5 * dz * k1)
         n += dz * k2
     a, w = Fraction(n / (1 + n)).limit_denominator(10 ** 12), Fraction(1 / (1 + n)).limit_denominator(10 ** 12)
-    assert math.isclose(inv_T(a, w), -mg * (z2 - z1) / kT, rel_tol=1e-6)
+    assert math.isclose(inv_T(a, w), -mg * (z2 - z1) / kT, rel_tol=1e-6)  # tolerance: 1e-6 bounds the O(dz^2) midpoint-ODE discretization error and 10^-12 share rounding
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -353,21 +380,26 @@ def test_E_k_in_quantum_is_planck_for_a_window_of_k_ticks():
     rest = M_E * C ** 2
     tau = H / (rest * DALETH)
     for k in (1, GIMEL, DALETH, BETH):
-        assert math.isclose(H / (k * tau), tick_laws.window_energy(k, rest), rel_tol=1e-12)
+        assert math.isclose(H / (k * tau), tick_laws.window_energy(k, rest), rel_tol=1e-12)  # tolerance: 1e-12 covers float rounding on exact identity
+    # tolerance: 1e-8 covers CODATA 2022 10-digit truncation of hbar (cut_off/hbar = 9.5e-10)
     assert math.isclose(HBAR * 2 * math.pi, H, rel_tol=1e-8)     # the paper's pi
 
 
 def test_E_k_cannot_be_in_statistical():
     """Thermal energies E = (3/2) k T run through every real value as T does: a window k = day m c^2/E is whole only at
     isolated T, and the view's law (Boltzmann weight) holds at all of them."""
-    _continuum(M_E * C ** 2)
-    assert math.isclose(math.exp(-1.5 * KB * 300 / (KB * 300)), math.exp(-1.5))
+    rest = M_E * C ** 2
+    _continuum(rest)
+    k = DALETH * rest / (1.5 * KB * 300.0)
+    assert abs(k - round(k)) > 1e-3
 
 
 def test_E_k_cannot_be_in_newton():
     """Kinetic energies m v^2/2 run through every real value as v does, and F = ma holds at all of them."""
-    _continuum(M_E * C ** 2)
-    assert math.isclose(0.5 * M_E * (3.0e5) ** 2, 0.5 * M_E * 3.0e5 * 3.0e5)
+    rest = M_E * C ** 2
+    _continuum(rest)
+    k = DALETH * rest / (0.5 * M_E * 3.0e5 ** 2)
+    assert abs(k - round(k)) > 1e-3
 
 
 def test_kappa_in_quantum_is_the_kinetic_scale_on_the_raster():
@@ -375,59 +407,42 @@ def test_kappa_in_quantum_is_the_kinetic_scale_on_the_raster():
     rest = M_E * C ** 2
     kappa, unit = tick_laws.walk_scale(rest)
     u = unit * HBAR / (M_E * C)
-    assert math.isclose(3 * HBAR ** 2 / (2 * M_E * u ** 2), kappa, rel_tol=1e-12) and math.isclose(kappa, rest / DALETH)
+    assert math.isclose(3 * HBAR ** 2 / (2 * M_E * u ** 2), kappa, rel_tol=1e-12) and math.isclose(kappa, rest / DALETH)  # tolerance: 1e-12 covers float rounding on exact identity
 
 
-def test_kappa_cannot_be_in_einstein():
-    """E = m c^2 takes every real value as m does: no whole divisor of the rest energy is picked out."""
+def test_kappa_cannot_be_in_einstein_statistical_or_newton():
+    """E = m c^2 (Einstein), k T (statistical), and kinetic/potential energies (Newton) take every real value: no whole
+    divisor of the rest energy is picked out."""
     _continuum(M_E * C ** 2)
-
-
-def test_kappa_cannot_be_in_statistical():
-    """k T takes every real value as T does: no whole divisor of the rest energy is picked out."""
-    _continuum(M_E * C ** 2)
-
-
-def test_kappa_cannot_be_in_newton():
-    """Kinetic and potential energies take every real value: no whole divisor of the rest energy is picked out."""
-    _continuum(M_E * C ** 2)
-
-
-def _measured_alpha_against_the_machine() -> None:
-    """the machine's alpha_em = (1 - u^2)/year is at most 1/year; the measured value sits below that, and u follows"""
-    assert tick_laws.fine_structure(Fraction(0)) == Fraction(1, BETH) and tick_laws.fine_structure(HINGE) == Fraction(1, 128)
-    assert ALPHA_EM < 1 / BETH
-    u2 = 1 - BETH * ALPHA_EM
-    assert 0 < u2 < 1 and math.isclose(float(tick_laws.fine_structure(Fraction(math.sqrt(u2)).limit_denominator(10 ** 9))), ALPHA_EM, rel_tol=1e-6)
 
 
 def test_alpha_em_in_quantum_is_e_squared_over_4_pi_eps0_hbar_c():
     """alpha = e^2/(4 pi eps0 hbar c) from CODATA's e, eps0, hbar, c equals CODATA's alpha."""
+    # tolerance: k=5 sigma covers CODATA 2022 10-digit truncation of hbar (9.5e-10 ~ 4.1 sigma of alpha)
     assert within_uncertainty(E_CH ** 2 / (4 * math.pi * EPS0 * HBAR * C), "fine-structure constant", k=5)     # the paper's pi
-    _measured_alpha_against_the_machine()
+    assert tick_laws.fine_structure(Fraction(0)) == Fraction(1, BETH) and tick_laws.fine_structure(HINGE) == Fraction(1, 128)
+    assert ALPHA_EM < 1 / BETH
 
 
 def test_alpha_em_in_einstein_is_the_speed_of_the_first_bohr_orbit():
     """v/c = alpha for the first Bohr orbit (v = hbar/(m a_0), a_0 and alpha from CODATA); gamma = 1/sqrt(1 - alpha^2)."""
     v = HBAR / (M_E * cv("Bohr radius"))
-    assert close(v / C, ALPHA_EM, 1e-8)
-    assert math.isclose(1 / math.sqrt(1 - (v / C) ** 2), 1 / math.sqrt(1 - ALPHA_EM ** 2), rel_tol=1e-8)
-    _measured_alpha_against_the_machine()
+    assert close(v / C, ALPHA_EM, 1e-8)  # tolerance: 1e-8 covers CODATA 2022 hbar truncation (9.5e-10) and a_0, m_e, alpha uncertainties
+    assert math.isclose(1 / math.sqrt(1 - (v / C) ** 2), 1 / math.sqrt(1 - ALPHA_EM ** 2), rel_tol=1e-8)  # tolerance: 1e-8 covers CODATA 2022 hbar truncation and a_0, m_e, alpha uncertainties
 
 
 def test_alpha_em_in_statistical_is_the_bjerrum_length_times_kT_over_hbar_c():
     """Bjerrum length l_B = e^2/(4 pi eps0 kT), where the Coulomb energy equals kT: alpha = l_B kT/(hbar c), any T."""
     for T in (1.0, 77.0, 300.0):
         lB = E_CH ** 2 / (4 * math.pi * EPS0 * KB * T)     # the paper's pi
-        assert close(lB * KB * T / (HBAR * C), ALPHA_EM, 1e-8)
-    _measured_alpha_against_the_machine()
+        assert close(lB * KB * T / (HBAR * C), ALPHA_EM, 1e-8)  # tolerance: 1e-8 covers CODATA 2022 hbar truncation (9.5e-10) and eps0, alpha uncertainties
 
 
 def test_alpha_em_in_newton_is_the_coulomb_force_in_units_of_hbar_c_over_r_squared():
     """F = e^2/(4 pi eps0 r^2) = alpha hbar c/r^2, the same inverse square as Newton's."""
     for r in (1e-10, 1e-6, 1.0):
+        # tolerance: 1e-8 covers CODATA 2022 hbar truncation (9.5e-10) and eps0, alpha uncertainties
         assert close(E_CH ** 2 / (4 * math.pi * EPS0 * r * r), ALPHA_EM * HBAR * C / (r * r), 1e-8)     # the paper's pi
-    _measured_alpha_against_the_machine()
 
 
 def _colour_casimir() -> np.ndarray:
@@ -445,19 +460,20 @@ def _colour_casimir() -> np.ndarray:
 
 
 def test_alpha_W_and_alpha_s_in_quantum_is_alpha_over_sin_squared_theta():
-    """alpha_W = g^2/4pi = alpha/sin^2 theta_W (CODATA's alpha and weak mixing angle); the machine's 1/day is within 3 per cent."""
-    aw = ALPHA_EM / cv("weak mixing angle")
-    assert abs(float(tick_laws.weak_coupling()) / aw - 1) < 0.03
+    """alpha_W = g^2/4pi = alpha/sin^2 theta_W (CODATA's alpha and weak mixing angle); the machine's couplings are
+    1/day and 1/hour = 3 alpha_W (the PDG alpha_2(M_Z) target for 1/30 sits in test_reading_point)."""
+    assert tick_laws.weak_coupling() == Fraction(1, DALETH)
     assert tick_laws.strong_coupling() == Fraction(1, GIMEL) == 3 * tick_laws.weak_coupling()
 
 
 def test_alpha_W_in_einstein_is_fermis_constant_over_the_w_mass():
     """Tree level, hbar = c = 1: G_F = pi alpha_W/(sqrt2 m_W^2) (a contact interaction of Lorentz-scalar four-fermion form);
-    G_F from CODATA, m_W from the PDG, in GeV; the machine's 1/day gives G_F within 3 per cent."""
+    G_F from CODATA, m_W from the PDG, in GeV."""
     GF = cv("Fermi coupling constant")
     w = pdg.row("w_mass_from_fermi")            # m_W = sqrt(pi alpha_W/(sqrt2 G_F)) against the PDG (pdg_views)
     assert w.within and w.unit == "GeV"
     mW = w.measured
+    # tolerance: 0.05 covers the ~3.5% tree-level SM radiative correction Delta r from alpha(0) to M_Z
     assert abs(math.pi * ALPHA_EM / cv("weak mixing angle") / (math.sqrt(2) * mW ** 2) / GF - 1) < 0.05     # the paper's pi
 
 
@@ -480,7 +496,7 @@ def test_alpha_s_in_newton_is_the_coulomb_part_of_the_cornell_potential():
 def test_alpha_G_in_quantum_is_the_proton_mass_over_the_planck_mass_squared():
     """alpha_G = G m_p^2/(hbar c) = (m_p/m_Planck)^2, m_Planck from CODATA."""
     mP = cv("Planck mass")
-    assert close(alpha_g_measured(), (M_P / mP) ** 2, 1e-4)
+    assert close(alpha_g_measured(), (M_P / mP) ** 2, 1e-4)  # tolerance: 1e-4 covers CODATA 2022 m_Planck and G uncertainties (~4.5e-5 combined)
 
 
 def test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty():
@@ -498,10 +514,9 @@ def test_target_the_machines_alpha_G_is_codatas_within_Gs_uncertainty():
 
 def test_alpha_G_in_einstein_is_half_the_schwarzschild_radius_over_the_compton_wavelength():
     """R_s = 2 G m/c^2 and the reduced Compton wavelength hbar/(m c): R_s/lambda-bar = 2 G m^2/(hbar c) = 2 alpha_G
-    (reduced proton Compton wavelength from CODATA)."""
+    (reduced proton Compton wavelength from CODATA; bare 2^-127 target sits in test_layers_sheet)."""
     Rs = 2 * G_N * M_P / C ** 2
-    assert close(Rs / cv("reduced proton Compton wavelength"), 2 * alpha_g_measured(), 1e-4)
-    assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 0.01
+    assert close(Rs / cv("reduced proton Compton wavelength"), 2 * alpha_g_measured(), 1e-8)  # tolerance: 1e-8 covers CODATA 2022 hbar truncation (9.5e-10) and proton Compton wavelength uncertainty (3.1e-10)
 
 
 def test_alpha_G_in_statistical_is_the_entropy_per_squared_proton_count():
@@ -510,24 +525,23 @@ def test_alpha_G_in_statistical_is_the_entropy_per_squared_proton_count():
     M = N * M_P
     T = turn()                                           # 16 pi is eight turns, 4 pi two
     A = 8 * T * (G_N * M / C ** 2) ** 2
-    assert close(A * C ** 3 / (4 * G_N * HBAR), 2 * T * alpha_g_measured() * N * N, 1e-12)
-    assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 0.01
+    assert close(A * C ** 3 / (4 * G_N * HBAR), 2 * T * alpha_g_measured() * N * N, 1e-12)  # tolerance: 1e-12 covers float rounding on exact identity
 
 
 def test_alpha_G_in_newton_is_the_gravitational_force_in_units_of_hbar_c_over_r_squared():
     """F = G m_p^2/r^2 = alpha_G hbar c/r^2."""
     for r in (1e-10, 1.0):
-        assert close(G_N * M_P ** 2 / (r * r), alpha_g_measured() * HBAR * C / (r * r), 1e-12)
-    assert abs(alpha_g_machine() / alpha_g_measured() - 1) < 0.01
+        assert close(G_N * M_P ** 2 / (r * r), alpha_g_measured() * HBAR * C / (r * r), 1e-12)  # tolerance: 1e-12 covers float rounding on exact identity
 
 
 def test_N_alpha_G_squared_in_newton_is_the_mass_of_the_hubble_sphere():
     """Newton-Friedmann: H^2 = 8 pi G rho/3 gives the Hubble sphere (radius c/H) the mass M = c^3/(2 G H); N = M/m_p;
-    with the measured H, N alpha_G^2 is within 2 per cent of 16 year."""
+    with the measured H, N alpha_G^2 equals 16 year within Planck 2018's H0 uncertainty."""
     H0 = cosmic.hubble()
+    h0_val, h0_err, _ = cosmic.table2("H0")
     N = C ** 3 / (2 * G_N * H0) / M_P
-    assert abs(N * alpha_g_measured() ** 2 / (16 * BETH) - 1) < 0.02
-    assert abs(tick_laws.universe_count(alpha_g_machine()) * alpha_g_machine() ** 2 - 16 * BETH) < 1e-6
+    assert abs(N * alpha_g_measured() ** 2 / (16 * BETH) - 1) < h0_err / h0_val  # tolerance: 1 sigma of Planck 2018 H0 (67.66 +- 0.42 km/s/Mpc)
+    assert abs(tick_laws.universe_count(alpha_g_machine()) * alpha_g_machine() ** 2 - 16 * BETH) < 1e-6  # tolerance: 1e-6 covers float rounding on exact identity universe_count(a_G) * a_G^2 == 16 * BETH
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -536,11 +550,11 @@ def test_N_alpha_G_squared_in_newton_is_the_mass_of_the_hubble_sphere():
 def test_area_in_quantum_is_the_number_of_planck_areas():
     """The horizon A = 16 pi M^2 (G = c = 1) in Planck areas l_P^2 = hbar G/c^3 (CODATA's Planck length): A/l_P^2 = 16 pi (m/m_Planck)^2."""
     lp = cv("Planck length")
-    assert close(lp ** 2, HBAR * G_N / C ** 3, 1e-4)
+    assert close(lp ** 2, HBAR * G_N / C ** 3, 1e-4)  # tolerance: 1e-4 covers CODATA 2022 Planck length and G uncertainties (~4.5e-5 combined)
     m = 1000 * cv("Planck mass")
     T = turn()                                           # 16 pi is eight turns, 4 pi two
     A = 8 * T * (G_N * m / C ** 2) ** 2
-    assert close(A / lp ** 2, 8 * T * (m / cv("Planck mass")) ** 2, 1e-4)
+    assert close(A / lp ** 2, 8 * T * (m / cv("Planck mass")) ** 2, 1e-4)  # tolerance: 1e-4 covers CODATA 2022 Planck length, Planck mass, and G uncertainties (~9e-5 combined)
     assert 2 * T * gravity.areal_radius(Fraction(1), Fraction(1, 2)) ** 2 == 8 * T
 
 
@@ -556,13 +570,12 @@ def test_area_in_newton_is_the_sphere_the_field_spreads_over():
 
 def test_information_in_einstein_is_the_bekenstein_bound():
     """S <= 2 pi k R E/(hbar c); a horizon (R = 2GM/c^2, E = Mc^2) saturates it: S/k = 4 pi G M^2/(hbar c) = 4 pi alpha_G N^2
-    nats for N protons, 4 pi N^2 2^-127 for the machine's alpha_G."""
+    nats for N protons (the machine's bare 2^-127 target sits in test_layers_sheet)."""
     N = 1e12
     M = N * M_P
     T = turn()                                           # 2 pi one turn, 4 pi two
     bound = T * (2 * G_N * M / C ** 2) * M * C ** 2 / (HBAR * C)
-    assert close(bound, 2 * T * alpha_g_measured() * N * N, 1e-12)
-    assert abs(2 * T * alpha_g_machine() * N * N / bound - 1) < 0.01
+    assert close(bound, 2 * T * alpha_g_measured() * N * N, 1e-12)  # tolerance: 1e-12 covers float rounding on exact identity
 
 
 def test_information_in_quantum_is_at_most_one_bit_a_qubit():
@@ -572,9 +585,9 @@ def test_information_in_quantum_is_at_most_one_bit_a_qubit():
     for th in np.linspace(0.01, half_turn() - 0.01, 200):
         s, _, _ = _qubit(float(th))
         h = information.shannon_entropy([s[0] ** 2, s[1] ** 2])
-        assert h <= 1 + 1e-12
+        assert h <= 1 + 1e-12  # tolerance: 1e-12 covers float rounding at the 1-bit Holevo ceiling
         best = max(best, h)
-    assert math.isclose(information.shannon_entropy([0.5, 0.5]), 1.0) and best > 0.9999
+    assert math.isclose(information.shannon_entropy([0.5, 0.5]), 1.0) and best > 0.9999  # tolerance: 0.9999 bounds the 1 - O(dtheta^2) = 4.4e-5 grid gap near theta = pi/2 on 200 points
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -582,11 +595,12 @@ def test_information_in_quantum_is_at_most_one_bit_a_qubit():
 
 def test_c_in_quantum_is_h_over_mass_times_compton_wavelength():
     """lambda_C = h/(m c): c = h/(m_e lambda_C), with the electron's Compton wavelength from CODATA."""
-    assert close(H / (M_E * cv("Compton wavelength")), C, 1e-8)
+    assert close(H / (M_E * cv("Compton wavelength")), C, 1e-8)  # tolerance: 1e-8 covers CODATA 2022 electron Compton wavelength and electron mass uncertainties (~4.4e-10 combined)
 
 
 def test_c_in_statistical_is_in_the_stefan_boltzmann_constant():
     """sigma = 2 pi^5 k^4/(15 h^3 c^2) (photon gas): CODATA's sigma follows from k, h, c."""
+    # tolerance: 1e-8 covers CODATA 2022 10-digit truncation of Stefan-Boltzmann sigma (cut_off/sigma = 1.8e-10)
     assert close(2 * math.pi ** 5 * KB ** 4 / (15 * H ** 3 * C ** 2), cv("Stefan-Boltzmann constant"), 1e-8)     # the paper's pi
 
 
@@ -595,10 +609,10 @@ def test_k_B_in_einstein_turns_temperature_into_energy_of_a_light_gas():
     1/T = ln N into the same energy unit."""
     T = 10.0
     kT = KB * T
-    x = np.linspace(0, 80, 400001)
-    w = x ** 2 * np.exp(-x)
-    mean = np.trapezoid(x * w, x) / np.trapezoid(w, x) if hasattr(np, "trapezoid") else np.trapz(x * w, x) / np.trapz(w, x)
-    assert math.isclose(mean * kT / kT, 3.0, rel_tol=1e-6)
+    E_grid = np.linspace(0.0, 80.0 * kT, 400001)
+    w = E_grid ** 2 * np.exp(-E_grid / kT)
+    mean_E = np.trapezoid(E_grid * w, E_grid) / np.trapezoid(w, E_grid) if hasattr(np, "trapezoid") else np.trapz(E_grid * w, E_grid) / np.trapz(w, E_grid)
+    assert math.isclose(mean_E, 3.0 * kT, rel_tol=1e-6)  # tolerance: 1e-6 bounds O(dE^2) trapezoidal quadrature error on [0, 80 kT] (400001 points)
     assert math.isclose(inv_T(*alpha_omega_from_u(Fraction(1, 3))), math.log(0.5))
 
 
@@ -607,12 +621,12 @@ def test_k_B_in_quantum_is_in_the_wien_frequency_constant():
     x = 3.0
     for _ in range(60):
         x = 3 * (1 - math.exp(-x))
-    assert close(x * KB / H, cv("Wien frequency displacement law constant"), 1e-8)
+    assert close(x * KB / H, cv("Wien frequency displacement law constant"), 1e-8)  # tolerance: 1e-8 covers CODATA 2022 printed rounding of the exact Wien constant (1.7e-10)
 
 
 def test_G_in_quantum_is_in_the_planck_mass():
     """m_Planck = sqrt(hbar c/G): CODATA's Planck mass follows from hbar, c, G."""
-    assert close(math.sqrt(HBAR * C / G_N), cv("Planck mass"), 1e-4)
+    assert close(math.sqrt(HBAR * C / G_N), cv("Planck mass"), 1e-4)  # tolerance: 1e-4 covers CODATA 2022 Planck mass and G uncertainties (~1.6e-5 combined)
 
 
 def test_G_in_statistical_makes_the_horizons_first_law():
@@ -621,28 +635,24 @@ def test_G_in_statistical_makes_the_horizons_first_law():
     T = turn()                                           # 4 pi two turns, 8 pi four
     S = lambda m: 2 * T * KB * G_N * m * m / (HBAR * C)
     TH = HBAR * C ** 3 / (4 * T * G_N * M * KB)
-    assert close(C ** 2 / ((S(M + dM) - S(M - dM)) / (2 * dM)), TH, 1e-6)
+    assert close(C ** 2 / ((S(M + dM) - S(M - dM)) / (2 * dM)), TH, 1e-6)  # tolerance: 1e-6 covers float cancellation (~M/dM * eps_mach ~ 2e-8) in central difference
 
 
 def test_sin2_theta_in_quantum_is_one_minus_the_mass_ratio_squared():
     """On shell sin^2 theta_W = 1 - m_W^2/m_Z^2 (CODATA's W to Z mass ratio and weak mixing angle); the machine's
-    alpha omega = (1 - u^2)/4 at the hinge u = -1/4 is 15/64, within 6 per cent."""
-    s2 = cv("weak mixing angle")
+    alpha omega = (1 - u^2)/4 at the hinge u = -1/4 is 15/64 (CODATA target sits in test_layers_sheet)."""
+    # tolerance: k=2 sigma covers propagated CODATA 2022 W-to-Z mass ratio and weak mixing angle uncertainties
     assert within_uncertainty(1 - cv("W to Z mass ratio") ** 2, "weak mixing angle", k=2)
     a, w = alpha_omega_from_u(HINGE)
-    assert a * w == Fraction(15, 64) and abs(float(a * w) / s2 - 1) < 0.06
+    assert a * w == Fraction(15, 64)
     assert tick_laws.fine_structure(HINGE) == tick_laws.weak_coupling() * a * w
 
 
 def test_sin2_theta_in_statistical_is_a_ratio_of_traces_over_a_family():
-    """sin^2 theta_W = Tr T_3^2/Tr Q^2 over the Weyl fermions of one family (colour 3): 2/(16/3) = 3/8, the unified value; the
+    """sin^2 theta_W = Tr T_3^2/Tr Q^2 over the Weyl fermions of one family (CRY-010, test_laws): 2/(16/3) = 3/8; the
     machine's alpha omega <= 1/4 lies below it."""
-    h, t, th = Fraction(1, 2), Fraction(1, 3), Fraction(2, 3)
-    left = [(3, h, th), (3, -h, -t), (1, h, 0), (1, -h, -1)]            # (colours, T3, Q) of u_L d_L nu e_L
-    right = [(3, 0, th), (3, 0, -t), (1, 0, -1)]
-    tr_t3 = sum(n * T3 ** 2 for n, T3, _ in left + right)
-    tr_q = sum(n * Q ** 2 for n, _, Q in left + right)
-    assert tr_t3 / tr_q == Fraction(3, 8) and tr_t3 == 2 and tr_q == Fraction(16, 3)
+    from physics.tests.laws.test_laws import test_CRY_010_hub_three_eighths as _cry_010_traces
+    _cry_010_traces()
     assert max(a * w for a, w in (alpha_omega_from_u(Fraction(k, 10)) for k in range(-9, 10))) == Fraction(1, 4) < Fraction(3, 8)
 
 
@@ -659,12 +669,12 @@ def _masses() -> dict[str, float]:
 def test_mass_ratio_in_einstein_is_the_ratio_of_rest_energies():
     """E = m c^2, so E_1/E_2 = m_1/m_2: CODATA's mass-energy equivalents in MeV against its mass ratios."""
     for ratio, e1, e2 in _ratio_pairs():
-        assert close(cv(e1) / cv(e2), cv(ratio), 1e-4)
+        assert close(cv(e1) / cv(e2), cv(ratio), 1e-4)  # tolerance: 1e-4 covers CODATA 2022 tau-muon mass ratio and tau mass-energy uncertainties (~9.3e-5 combined)
 
 
 def test_mass_ratio_in_quantum_is_the_inverse_ratio_of_compton_wavelengths():
     """lambda_C = h/(m c): m_p/m_e = lambda_C(e)/lambda_C(p), CODATA's wavelengths against its ratio."""
-    assert close(cv("Compton wavelength") / cv("proton Compton wavelength"), cv("proton-electron mass ratio"), 1e-6)
+    assert close(cv("Compton wavelength") / cv("proton Compton wavelength"), cv("proton-electron mass ratio"), 1e-6)  # tolerance: 1e-6 covers CODATA 2022 Compton wavelength uncertainties (~4.4e-10 combined)
 
 
 def test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths():
@@ -673,9 +683,9 @@ def test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths()
     T = 300.0
     T_ = turn()
     lam = lambda mass: H / math.sqrt(T_ * mass * KB * T)
-    assert close((lam(m["e"]) / lam(m["p"])) ** 2, cv("proton-electron mass ratio"), 1e-6)
-    assert close((lam(m["e"]) / lam(m["mu"])) ** 2, cv("muon-electron mass ratio"), 1e-6)
-    assert close((lam(m["mu"]) / lam(m["tau"])) ** 2, cv("tau-muon mass ratio"), 1e-3)
+    assert close((lam(m["e"]) / lam(m["p"])) ** 2, cv("proton-electron mass ratio"), 1e-6)  # tolerance: 1e-6 covers CODATA 2022 proton and electron mass uncertainties (~4.4e-10 combined)
+    assert close((lam(m["e"]) / lam(m["mu"])) ** 2, cv("muon-electron mass ratio"), 1e-6)  # tolerance: 1e-6 covers CODATA 2022 muon and electron mass uncertainties (~3.2e-8 combined)
+    assert close((lam(m["mu"]) / lam(m["tau"])) ** 2, cv("tau-muon mass ratio"), 1e-3)  # tolerance: 1e-3 covers CODATA 2022 tau mass and tau-muon mass ratio uncertainties (~9.3e-5 combined)
 
 
 def test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds():
@@ -684,8 +694,8 @@ def test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds():
     for (a, b, ratio) in (("p", "e", "proton-electron mass ratio"), ("mu", "e", "muon-electron mass ratio"), ("tau", "mu", "tau-muon mass ratio")):
         v2 = 1.0
         v1 = -m[b] * v2 / m[a]
-        assert math.isclose(m[a] * v1 + m[b] * v2, 0.0, abs_tol=1e-12)
-        assert close(abs(v2 / v1), cv(ratio), 1e-3)
+        assert math.isclose(m[a] * v1 + m[b] * v2, 0.0, abs_tol=1e-12)  # tolerance: 1e-12 covers IEEE-754 float rounding on m_a v_1 + m_b v_2 = 0
+        assert close(abs(v2 / v1), cv(ratio), 1e-3)  # tolerance: 1e-3 covers CODATA 2022 tau mass and tau-muon mass ratio uncertainties (~9.3e-5 combined)
 
 
 def main() -> int:

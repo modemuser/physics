@@ -166,7 +166,7 @@ def test_the_symmetry_group_is_finite_then_affine() -> None:
     assert S.group_order(8) == 696729600 and S.group_order(9) is None
     Cm = sp.Matrix(en.cartan(9))
     d = sp.Matrix(S.delta(9))
-    roots = [sp.Matrix(list(r) + [0]) for r in e8.ROOTS[::23]]
+    roots = [sp.Matrix(list(r) + [0]) for r in e8.ROOTS]
 
     def t(a: sp.Matrix) -> sp.Matrix:
         return _reflection(Cm, d - a) * _reflection(Cm, a)
@@ -259,6 +259,8 @@ def test_target_e10s_root_multiplicities_at_level_one_are_the_partitions_in_eigh
     v = tuple(2 * x for x in d)
     v = tuple(x + (1 if i == 9 else 0) for i, x in enumerate(v))
     assert mult(10, v) == 44
+    w = tuple(3 * x + (1 if i == 9 else 0) for i, x in enumerate(d))
+    assert mult(10, w) == 192
 
 
 @expected_failure("the package ties no arrow to the stack: the level n of a frame a + n delta is counted (the tick "

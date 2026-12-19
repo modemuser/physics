@@ -287,12 +287,11 @@ its radiation follows Page's curve.
   (`law_clausius_local_horizon`). `spacetime.test_jacobson::test_clausius_on_a_local_horizon_gives_eight_pi_G`,
   `spacetime.test_jacobson::test_einstein_from_horizons`, `spacetime.test_jacobson::test_bekenstein_quarter_from_the_shell_counts`,
   `spacetime.test_jacobson::test_null_directions_force_a_multiple_of_the_metric`, `spacetime.test_jacobson::test_bianchi_fixes_f_up_to_lambda`,
-  `spacetime.test_jacobson::test_lambda_is_de_sitters_horizon`, `spacetime.test_jacobson::test_dust_ball_to_first_order`,
-  `spacetime.test_horizons::test_jacobson_einsteins_equations`.
+  `spacetime.test_jacobson::test_lambda_is_de_sitters_horizon`, `spacetime.test_jacobson::test_dust_ball_to_first_order`.
 - Hawking's temperature $T_H = \kappa/2\pi = 1/(8\pi M)$ from the crowd's count along outgoing light; the spectrum is
   thermal; Unruh's reader and Tolman at the stop. Computed CRY-NEW-424.
   `spacetime.test_evaporation::test_hawking_temperature_from_the_crowds_count`,
-  `spacetime.test_horizons::test_hawking_from_the_crowds_temperature`, `spacetime.test_horizons::test_hawking_thermal_spectrum_is_the_crowds_share`,
+  `spacetime.test_horizons::test_hawking_thermal_spectrum_is_the_crowds_share`,
   `spacetime.test_horizons::test_unruh_reader_weight`, `spacetime.test_horizons::test_unruh_tolman_at_the_clocks_stop`.
 - Bekenstein–Hawking $S = A/4$; Gibbons–Hawking for de Sitter. Computed CRY-NEW-426.
   `spacetime.test_horizons::test_bekenstein_hawking_area_over_four`, `spacetime.test_horizons::test_gibbons_hawking_de_sitter_against_the_count`.
@@ -305,7 +304,7 @@ its radiation follows Page's curve.
 - Page's curve: the radiation's entropy rises, turns when half the bits have left (Page time $M = M_0/\sqrt2$) and falls
   to nought; Page's average entropy exact on small counts; demodulation is lossless on the roots. Computed CRY-NEW-424.
   `spacetime.test_evaporation::test_page_curve_over_the_evaporation`, `spacetime.test_evaporation::test_page_curve_turns_at_half_the_bits`,
-  `spacetime.test_evaporation::test_page_average_entropy_exact_on_small_counts`, `spacetime.test_horizons::test_page_curve_from_the_spheres_bits`,
+  `spacetime.test_evaporation::test_page_average_entropy_exact_on_small_counts`,
   `spacetime.test_horizons::test_page_demodulation_is_lossless_on_the_roots`.
 - One shared turn: every $2\pi$ of the horizon laws is the one Setting `turn`. Computed CRY-NEW-415.
   `spacetime.test_horizons::test_the_turn_is_one_shared_object_in_every_horizon_law`.

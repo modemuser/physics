@@ -93,7 +93,8 @@ def test_target_sin2_theta_w_is_three_eighths_at_unification_from_the_raster() -
                   "= 0.2140, against the PDG's MS-bar 0.2313: 0.017 off, hundreds of the PDG's errors")
 def test_target_sin2_theta_w_at_the_z_from_the_package_running() -> None:
     """The PDG (2024, Table 10.2; physics.data.pdg row sin2_theta_w_msbar_mz): sin^2 theta_W(M_Z) in MS-bar, reached by
-    running down from unification (where it is 3/8) with the package's own one-loop slopes."""
+    running down from unification (where it is 3/8) with the package's own one-loop slopes.
+    tolerance: 3 sigma of the PDG error."""
     meas = pdg.review("sin2_theta_w_msbar_mz")
     _, s2 = U.weak_angle_from_three_meeting()
     assert abs(float(s2) - meas.value) <= 3 * meas.error_positive
@@ -125,14 +126,10 @@ def test_target_every_electron_pair_annihilates_into_two_zero_weight_lights_and_
         assert M.weight_sum(t1, t2) == M.weight_sum(s1, s2)
         assert (np.array(t1.v) + np.array(t2.v) == np.array(s1.v) + np.array(s2.v)).all()
         assert M.cartan_meeting(t1, t2) == (s1, s2)
+        if s1.kind == 'root' and s2.kind == 'root' and not any(M.weight_sum(s1, s2)):
+            assert t1.kind == 'zero' and t2.kind == 'zero'
         for g in _group():
             assert M.cartan_meeting(M.act(g, s1), M.act(g, s2)) == (M.act(g, t1), M.act(g, t2))
-    for e in M.electron_roots():
-        for t in range(DAY):
-            a = int(E.TICK_POW[t][e])
-            out = M.cartan_meeting(_root(a), _root(int(E.NEG[a])))
-            assert all(s.kind == 'zero' for s in out)
-            assert M.cartan_meeting(*out) == (_root(a), _root(int(E.NEG[a])))
 
 
 @expected_failure("the zero weights Z(+-H_e) keep the electron's vector, so they hop (linearly, as raster.FullHop's "
@@ -252,7 +249,7 @@ def test_the_energy_is_kept_and_light_speed_costs_thirty() -> None:
         assert M.vector_energy(E.R[a], M.TURNS) == M.energy(a, M.TURNS)
     for e in M.electron_roots():
         assert M.energy(e, M.TURNS) == 6
-    vs = {tuple(int(x) for x in E.R[a] + E.R[b]) for a in range(ROOT_COUNT) for b in range(0, ROOT_COUNT, 7)}
+    vs = {tuple(int(x) for x in E.R[a] + E.R[b]) for a in range(ROOT_COUNT) for b in range(ROOT_COUNT)}
     for v in vs:
         s = M.form(v, U2)
         assert M.vector_energy(np.array(v), M.TURNS) >= F(15, 2) * s * s

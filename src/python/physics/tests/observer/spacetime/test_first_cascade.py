@@ -14,7 +14,11 @@ places must be a different growth: places made by meetings, not frames stacked.
 """
 from __future__ import annotations
 
+import math
+
 from physics.data import planck
+from physics.math import alphabet
+from physics.observer import si
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -27,6 +31,7 @@ def _cascade():
 def test_about_sixty_e_folds() -> None:
     """Flatness and the horizon need N >= ~ 60 e-folds (Guth 1981; Liddle and Lyth 2000 ch. 3); the package's count of
     doublings from the first distinction, as e-folds, between 50 and 70."""
+    # tolerance: [50, 70] e-folds, standard horizon/flatness range across allowed reheating histories (Liddle & Lyth 2000 ch. 3; not yet in physics.data)
     assert 50 <= _cascade().e_folds() <= 70
 
 
@@ -58,16 +63,30 @@ def test_one_ladder_two_rungs() -> None:
     """Inflation's e0 and today's dark energy per place come from the same ladder at two rungs the structure counts,
     each against its target (e0 from n_s and the amplitude A_s, Planck 2018; today's from rho_Lambda)."""
     c = _cascade()
-    assert c.early_rung() != c.late_rung() and c.ladder_is_the_dark_energy_ladder()
+    ns, sns_p, sns_m = planck.table2("n_s")
+    as9, sas_p, sas_m = planck.table2("10^9A_s")
+    ol, _, _ = planck.table2("Omega_Lambda")
+    G, cl, hbar = si.value("G"), si.value("c"), si.value("hbar")
+    rho_lambda = ol * 3 * planck.hubble() ** 2 * cl ** 2 / (4 * alphabet.turn() * G)
+    rho_planck = cl ** 7 / (hbar * G ** 2)
+    rho_target = rho_lambda / rho_planck
+    assert c.early_rung() != c.late_rung()
+    assert abs(c.spectral_index() - ns) <= 2 * max(sns_p, sns_m)
+    assert abs(c.scalar_amplitude() - as9 * 1e-9) <= 2 * max(sas_p, sas_m) * 1e-9
+    assert abs(math.log(c.late_density_in_planck_units() / rho_target)) < math.log(1.1)
 
 
 @expected_failure("the heat death: whether the count of states grows with the places or is capped by the horizon is "
-                  "not computed; target the de Sitter entropy S = pi c^3/(G hbar Lambda)")
+                  "not computed; target the de Sitter entropy S = 3 pi c^3/(G hbar Lambda)")
 def test_the_late_entropy_is_de_sitters() -> None:
     """Gibbons and Hawking (1977): a chronons dominated by a constant energy per place ends with the horizon's entropy
-    S = pi c^3/(G hbar Lambda) ~ 2.9e122 k_B; the package's cap within 10 per cent. (Constant energy per place gives
-    w = -1 exactly, so no Big Rip, which needs w < -1.)"""
-    assert _cascade().entropy_cap_matches_de_sitter()
+    S = 3 pi c^3/(G hbar Lambda) = pi c^5/(G hbar Omega_Lambda H0^2) ~ 3.3e122 k_B; the package's cap within 10 per cent.
+    (Constant energy per place gives w = -1 exactly, so no Big Rip, which needs w < -1.)"""
+    ol, _, _ = planck.table2("Omega_Lambda")
+    G, cl, hbar = si.value("G"), si.value("c"), si.value("hbar")
+    lam = 3 * ol * planck.hubble() ** 2 / cl ** 2
+    s_ds = 3 * alphabet.half_turn() * cl ** 3 / (G * hbar * lam)
+    assert abs(_cascade().entropy_cap() / s_ds - 1) < 0.1
 
 
 def main() -> int:

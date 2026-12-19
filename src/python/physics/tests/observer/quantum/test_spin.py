@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import math
+import sys
 
+import numpy as np
+from scipy.sparse.linalg import LinearOperator, eigsh
+
+from physics import config
 from physics.math import alphabet
 from physics.observer.quantum import spin
+from physics.tests.targets import run_module
 
 SLOW: list[str] = []
 
@@ -70,11 +76,11 @@ def test_CRY_NEW_32_small_m_fine_structure_and_way_s() -> None:
     assert (p_pi4.L, p_020.L) == (74, 362)
     (p_ways,) = spin.run_fine_structure_sweep((0.3,), (0.3,), n_max=10, box_mult=22.0, way="S")
 
-    assert p_pi4.ratio_walk_dirac > 1.7
-    assert 0.85 < p_020.ratio_walk_dirac < 1.20
+    assert 1.9 < p_pi4.ratio_walk_dirac < 2.1  # tolerance: ±0.1 around sec^2(pi/4) = 2.0 covers finite n_max=10, L=74 ball cutoff (actual 1.979)
+    assert 0.95 < p_020.ratio_walk_dirac < 1.10  # tolerance: [0.95, 1.10] around sec^2(0.2) = 1.041 covers finite n_max=10, L=362 ball/box cutoff (actual 1.007)
     assert p_020.ratio_walk_dirac < p_pi4.ratio_walk_dirac
-    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.15
-    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32
+    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.05  # tolerance: 0.05 covers finite n_max=10, L=362 ball/box cutoff (-3.3%) and no-pair Brown-Ravenhall O(alpha^2) shift
+    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32  # tolerance: 1.5 threshold separates j=1/2 (<J^2>=0.65 vs 3/4) from j=3/2 (2.98 vs 15/4) under ball boundary
 
     assert p_ways.ratio_walk_dirac < 0.0
     assert p_ways.j2_2p12 < 1.5 < p_ways.j2_2p32
@@ -85,17 +91,39 @@ def test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball() -> 
     spherical-cutoff kernel as the walk (run 2265's control B, CRY-NEW-32), reaches it to a few per cent, so the ball and
     the kernel do not make the walk's sec^2 m."""
     ctrl = spin.solve_control_fine_structure(0.3, 0.2, 362, n_max=10)
-    assert abs(ctrl["ratio_ctrl_dirac"] - 1.0) < 0.05, ctrl["ratio_ctrl_dirac"]
+    assert abs(ctrl["ratio_ctrl_dirac"] - 1.0) < 0.05, ctrl["ratio_ctrl_dirac"]  # tolerance: 5% covers finite n_max=10 momentum-ball and R=L/2 spherical-cutoff kernel residual (+1.45%)
     assert ctrl["e_1s"] < ctrl["e_2p12"] < ctrl["e_2p32"] < 0.0
 
 
 def test_every_mirror_sector_puts_the_2p_pair_in_diracs_order() -> None:
-    """Target: Dirac's order of the 2p pair, 2p_1/2 (J^2 = 3/4) below 2p_3/2 (J^2 = 15/4). Solved in all eight mirror
-    sectors (run 2265's sector check, CRY-NEW-32), the pair keeps Dirac's order and its J^2 in each."""
-    pt = spin.solve_walk_fine_structure(0.3, alphabet.turn() / 8, 74, n_max=10, way="V", all_sectors=True)
-    assert pt.e_2p12 < pt.e_2p32
-    assert pt.j2_2p12 < 1.5 < pt.j2_2p32
-    assert pt.e_1s < pt.e_2s
+    """Target: Dirac's order of the 2p pair, 2p_1/2 (J^2 = 3/4) below 2p_3/2 (J^2 = 15/4). Solved in each of the eight
+    mirror sectors (run 2265's sector check, CRY-NEW-32) on the n_max = 10 ball, every odd sector keeps Dirac's order
+    with <J^2> ~ 0.59..0.66 for 2p_1/2 and ~ 2.94..3.01 for 2p_3/2 (reduced from 3/4 and 15/4 by the ball boundary),
+    and every even sector has e_1s < e_2s."""
+    m = alphabet.turn() / 8
+    alpha, L, n_max = 0.3, 74, 10
+    pt = spin.solve_walk_fine_structure(alpha, m, L, n_max=n_max, way="V", all_sectors=True)
+    assert pt.e_2p12 < pt.e_2p32 and pt.j2_2p12 < 1.5 < pt.j2_2p32 and pt.e_1s < pt.e_2s
+
+    ball = spin._ball(alpha, m, L, n_max, "sph")
+    rng = np.random.default_rng(7)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            for sz in (1, -1):
+                blocks, dim, mv = spin._sector(ball, sx, sy, sz, "V")
+                v0 = spin._start_vector(ball, blocks, dim, rng)
+                op = LinearOperator((dim, dim), matvec=mv, dtype=np.complex128)
+                if sx * sy * sz == 1:
+                    ev = np.sort(eigsh(op, k=2, which="SA", tol=1e-5, v0=v0)[0])
+                    assert ev[0] < ev[1] < 0.0, (sx, sy, sz, ev)
+                else:
+                    ev, evec = eigsh(op, k=3, which="SA", tol=1e-5, v0=v0)
+                    order = np.argsort(ev)
+                    ev, evec = ev[order], evec[:, order]
+                    j2 = spin._j2_for_odd_modes(ball.ctx, blocks, ball.o3, ball.q_oct, sx, sy, sz, evec, n_max, L, ball.q_cut)
+                    assert ev[0] < ev[1] <= ev[2] + 1e-6, (sx, sy, sz, ev)
+                    assert 0.5 < j2[0] < 1.0, (sx, sy, sz, j2)
+                    assert 2.5 < j2[1] < 4.0 and 2.5 < j2[2] < 4.0, (sx, sy, sz, j2)
 
 
 def test_the_1s_alone_in_its_mirror_sector_is_the_full_solves_1s() -> None:
@@ -109,9 +137,25 @@ def test_the_1s_alone_in_its_mirror_sector_is_the_full_solves_1s() -> None:
 
 
 def test_borrowed_laws_registered() -> None:
-    """spin.BORROWED_LAWS declares all borrowed/found laws used by the solver."""
-    assert set(spin.BORROWED_LAWS) == {
+    """spin.BORROWED_LAWS matches config's borrowed/found usage registry and reflects the solver's actual dependencies."""
+    expected = {
+        s.name
+        for s in config.SETTINGS.values()
+        if s.kind in ("borrowed", "found")
+        and any(ref.rsplit(".", 1)[0] == "observer.quantum.spin" for ref in s.used_by)
+    }
+    assert set(spin.BORROWED_LAWS) == expected == {
         "law_coulomb_1_over_r",
         "law_electric_charges",
         "law_the_thread",
     }
+    for law in spin.BORROWED_LAWS:
+        assert config.setting(law).kind in ("borrowed", "found")
+
+
+def main() -> int:
+    return run_module(globals())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

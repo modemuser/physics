@@ -48,6 +48,7 @@ def test_light_nuclei_with_su4_exact() -> None:
 # one step past light_nuclei's defaults (98, 32, 8), because the defaults have not settled: the next ball raises the
 # deuteron 1.2, the triton 2.1 and helium-4 6.4 per cent, more than the tolerance (helium-4 a further 4.1 per cent at
 # R2 = 18), so an agreement in the default balls is the small balls', not the solver's answer.
+# tolerance: 0.02 (2%), matching test_bbn_targets and smaller than the finite-ball step (2.1% to 6.4%; IAEA error < 2e-7)
 LIGHT_TOLERANCE = 0.02
 BALLS_PAST_THE_DEFAULTS = {"deuteron": (2, 162), "helium-4": (4, 12), "triton": (3, 50)}
 
@@ -131,10 +132,13 @@ def test_the_scale_without_the_deuterons_pin() -> None:
 
 def test_electrons_cannot_merge() -> None:
     """run 2360: deuterium (a place and an electron) on 13 places, kernels free: B by kappa 3.0759, 2.8495, 2.6283;
-    with mu = 1/2 on the neutrino part and the rest and the electron 1836 times lighter: 1.0984, 0.7454"""
+    with mu = 1/2 on the neutrino part and the rest and the measured proton-electron mass ratio (CODATA): 1.0984, 0.7454"""
+    from physics.data import codata
     s = F.region(2)
+    r_mp_me = codata.value("proton-electron mass ratio")[0]
+    mu_run2360 = (0, 0.5, 0.5)   # floated 8 Dec parameter probed in run 2360 (few_body.binding takes mu explicitly)
     assert [round(F.binding(s, "he", k, 1, (0, 0, 0)), 4) for k in (0, 1, 4)] == [3.0759, 2.8495, 2.6283]
-    assert [round(F.binding(s, "he", k, 1836, (0, 0.5, 0.5)), 4) for k in (0, 1)] == [1.0984, 0.7454]
+    assert [round(F.binding(s, "he", k, r_mp_me, mu_run2360), 4) for k in (0, 1)] == [1.0984, 0.7454]
 
 
 def main() -> int:

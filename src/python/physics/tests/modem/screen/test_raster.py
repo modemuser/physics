@@ -324,17 +324,23 @@ def test_three_that_hold_under_the_full_hop():
     tri = (11, 180, 186)
     assert bool((E.R[list(tri)].sum(0) == 0).all()) and all(E.PROD[a, b] == -1 for a in tri for b in tri if a != b)
     best: tuple[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None
-    for second in ((0, 1, -1, 0), (0, -1, 1, 0), (1, 0, -1, 1), (-1, 0, 1, -1), (1, -1, 0, 1), (-1, 1, 0, -1)):
-        for third in ((0, 1, -1, 0), (0, -1, 1, 0), (1, 0, -1, 1), (-1, 0, 1, -1), (1, -1, 0, 1), (-1, 1, 0, -1)):
+    best_seps: list[tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]] = []
+    offs = ((0, 1, -1, 0), (0, -1, 1, 0), (1, 0, -1, 1), (-1, 0, 1, -1), (1, -1, 0, 1), (-1, 1, 0, -1))
+    for second in offs:
+        for third in offs:
             f = E.FullHop()
             f.add(tri[0]); f.add(tri[1], second); f.add(tri[2], third)
-            seen: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
+            seen: list[tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]] = []
             for _ in range(48):
-                seen.append((tuple(int(v) for v in f.x[1] - f.x[0]), tuple(int(v) for v in f.x[2] - f.x[0])))
+                seen.append((tuple(int(v) for v in f.x[1] - f.x[0]),
+                             tuple(int(v) for v in f.x[2] - f.x[0]),
+                             tuple(int(v) for v in f.x[2] - f.x[1])))
                 f.step()
             if all(seen[t] == seen[t % 12] for t in range(48)):
-                best = (second, third)
-    assert best is not None
+                best, best_seps = (second, third), seen
+    assert best == ((1, 0, -1, 1), (1, -1, 0, 1))
+    assert all(len(set(s[i] for s in best_seps[:12])) == 12 for i in range(3))
+    assert max(abs(v) for s in best_seps for sep in s for v in sep) == 1
 
 
 def test_the_sheet_that_holds():
@@ -442,23 +448,6 @@ def test_a_modem_and_its_four():
             assert (ev, od) == (-15, 15)
 
 
-if __name__ == '__main__':
-    n = 0
-    for name, fn in list(globals().items()):
-        if name.startswith('test_'):
-            t0 = time.time()
-            fn()
-            n += 1
-            print(f'ok  {name}  ({time.time() - t0:.2f} s)')
-    p = MP.Raster(1024, 'ii')
-    p.add_gas(2_000_000, seed=1)
-    t0 = time.time(); p.step(20); dt = (time.time() - t0) / 20
-    t1 = time.time(); p.jump(1); dj = time.time() - t1
-    t2 = time.time(); E.picture(p.class_counts()); dp = time.time() - t2
-    print(f'{n} tests pass.  2,000,000 chronons on 1024 x 1024: a tick {dt * 1e3:.0f} ms, a period {dj * 1e3:.0f} ms, '
-          f'a picture {dp * 1e3:.0f} ms')
-
-
 def test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves() -> None:
     """Run 2415. The proton root and the electron root of two slots sharing one index, started on one pixel with the
     meeting 'fuse': in 12 of the 60 placements they share a pixel after the first hop and become one ring root, which
@@ -484,3 +473,20 @@ def test_hydrogen_on_the_raster_fuses_at_the_first_tick_or_leaves() -> None:
             p.unstep(400)
             assert bool(p.on.all()) and bool((p.c == c0).all()) and bool((p.root == r0).all())
     assert out == Counter({(1, 1): 12, (0, -1): 48})
+
+
+if __name__ == '__main__':
+    n = 0
+    for name, fn in list(globals().items()):
+        if name.startswith('test_'):
+            t0 = time.time()
+            fn()
+            n += 1
+            print(f'ok  {name}  ({time.time() - t0:.2f} s)')
+    p = MP.Raster(1024, 'ii')
+    p.add_gas(2_000_000, seed=1)
+    t0 = time.time(); p.step(20); dt = (time.time() - t0) / 20
+    t1 = time.time(); p.jump(1); dj = time.time() - t1
+    t2 = time.time(); E.picture(p.class_counts()); dp = time.time() - t2
+    print(f'{n} tests pass.  2,000,000 chronons on 1024 x 1024: a tick {dt * 1e3:.0f} ms, a period {dj * 1e3:.0f} ms, '
+          f'a picture {dp * 1e3:.0f} ms')

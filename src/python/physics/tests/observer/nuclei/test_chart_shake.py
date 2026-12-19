@@ -34,7 +34,13 @@ def test_every_number_of_the_chart_lives_in_config() -> None:
         s = config.setting(name)
         assert s.kind == "put in" and name in config.PRICES, name
         assert config.PRICES[name].number in ("whole", "rational"), name
-    assert config.get("chart_closures") == (0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258)
+    closures = config.get("chart_closures")
+    assert closures == (0, 2, 6, 8, 14, 20, 28, 50, 82, 126, 184, 258)
+    assert closures == config.PRICES["chart_closures"].exact          # config pin against ledger entry
+    assert closures[0] == 0 and all(a < b for a, b in zip(closures, closures[1:]))
+    assert all(nu.layers(c, c) == 0.0 for c in closures)
+    with config.override(chart_closures=(0,)):
+        assert nu.layers(26, 30) == 0.0
     with config.override(chart_bit_positions=0):
         assert nu.bit() == 0.0
     with config.override(chart_left_out=0):
@@ -68,20 +74,13 @@ def _traced_import() -> tuple[tuple[str, ...], tuple[tuple[str, tuple[str, ...]]
     return tuple(t["reads"]), tuple((k, tuple(v)) for k, v in t["by"].items())
 
 
-def test_importing_the_chart_the_chart_reads_no_setting() -> None:
-    """Importing a module reads no setting, the chart's part: while the chart is imported no chart_* setting (none of
-    CHART_SETTINGS) is read by anything and the chart's own module reads nothing; its numbers are read from config
-    when a function of the chart is called. Until 18 Dec: LAYER = chart_layer, read at import."""
-    reads, by = _traced_import()
-    assert not [s for s in reads if s in nu.CHART_SETTINGS or s.startswith("chart_")], reads
-    assert not [m for m, _ in by if m.startswith("physics.observer.nuclei")], by
-
-
 def test_importing_the_chart_reads_no_setting_when_traced() -> None:
     """Target: importing a module reads no setting (as tests/observer/test_one_dictionary.py::
     test_importing_the_dictionary_reads_no_setting_when_traced): while the chart is imported, with everything it
-    imports, the tracer sees no read of any setting."""
-    assert not _traced_import()[0], _traced_import()[0]
+    imports, the tracer sees no read of any setting and the chart's own module reads nothing."""
+    reads, by = _traced_import()
+    assert not reads, reads
+    assert not [m for m, _ in by if m.startswith("physics.observer.nuclei")], by
 
 
 def test_the_charts_numbers_are_read_when_asked() -> None:

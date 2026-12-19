@@ -57,7 +57,7 @@ def test_the_mixed_clock_group_is_a_d5_reflection_group() -> None:
     assert fixed == 3 and sum(1 for o in _root_orbits(G) if len(o) == 1) == 12
 
 
-def test_no_group_of_1920_has_one_orbit_on_the_light_roots() -> None:
+def test_neither_group_of_1920_has_one_orbit_on_the_light_roots() -> None:
     """Both groups of order 1920 turn E8's part only (the links are orthogonal to E8): their orbits on the 1920 light
     roots are eight copies of their orbits on the 240, the longest 40. A count of the same size, not one orbit."""
     for G in (_parabolic_d5(), _mixed_clocks()):

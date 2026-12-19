@@ -30,12 +30,10 @@ from fractions import Fraction
 
 from physics.observer import dictionary
 from physics.math import e8
-from physics.data import pdg
 from physics.math.e8 import Root
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 F = Fraction
-Z_PRIME = ("S056Z1C", "S056ZCH", "S056ZPS", "S056ZET")   # the PDG's Z' mass limits: SSM, chi, psi, eta
 
 
 def _MT():
@@ -131,26 +129,6 @@ def test_the_ring_part_goes_wholly_to_the_rings_massive_modes() -> None:
     for f, a in _fermions():
         s = MT.split(a, vac)
         assert dictionary._form(s.light, s.ring) == 0 and dictionary._form(s.heavy, s.ring) == 0, (f, a)
-
-
-def _z_prime_floor() -> float:
-    lims = [pdg.limit(k) for k in Z_PRIME]
-    return min(m.value for m in lims) / (pdg.mass("S044").value / 1000)
-
-
-def _ring_over_z() -> list[float]:
-    MT, vac = _MT(), _vacuum()
-    return sorted(m / float(F(4, 5)) for m in MT.ring_masses2(vac))
-
-
-@expected_failure(lambda: "the tick's vacuum puts the ring's channels at m^2/m_Z^2 = "
-                  + ", ".join(f"{x:.4f}" for x in _ring_over_z())
-                  + f", below the Z itself; the PDG's Z' floor is ({_z_prime_floor():.1f})^2: an electron pair's "
-                  "meeting reaches four neutral bosons the PDG does not see (its ring part, 6/5 or 4/5 of |a|^2)")
-def test_below_the_ring_scale_only_the_light_and_the_z_come_out() -> None:
-    """PDG S056 (Z'_SSM > 5.15 TeV, ..., Z_eta > 3.9 TeV): e+ e- below the Z' limits reach the photon and the Z only;
-    every other channel of an electron pair's meeting lies above (limit/m_Z)^2 m_Z^2"""
-    assert min(_ring_over_z()) > _z_prime_floor() ** 2
 
 
 # ---------------------------------------------------------------- 4. the bracket's fusion

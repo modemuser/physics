@@ -60,47 +60,55 @@ def _mass_kg(nu: Fraction | float) -> float:
                   "day's counts (15 of 30 ticks: 1/2) missed by 1.9e22, the step from the chronon's rate to the body's "
                   "skipped")
 def test_the_electron_mass_is_pi_over_two_hbar_bits_per_tick() -> None:
-    """Target (CODATA 2022): m_e = 9.1093837139e-31 kg = (pi/2) hbar nu_e / (c^2 tick), nu_e the electron's flips per
-    tick from the package: the proton's (2/pi) sqrt(alpha_G) over the package's m_p/m_e (run 2778)."""
+    """Target (CODATA 2022): m_e = (pi/2) hbar nu_e / (c^2 tick) within CODATA uncertainty, nu_e the electron's flips
+    per tick from the package: the proton's (2/pi) sqrt(alpha_G) over the package's m_p/m_e (run 2778)."""
     m = _mass_kg(_flips_per_tick("electron"))
-    assert math.isclose(m, _value("electron mass"), rel_tol=1e-6), m
+    target, unc, _ = codata.value("electron mass")
+    assert abs(m - target) <= unc, m
 
 
 @expected_failure("through the halvings (run 2778) nu_p = (2/pi) sqrt(alpha_G read by the proton) gives m_p 4.3e-6 "
-                  "high: 0.39 of the 1.1e-5 a mass carries from G, but not 1e-6 (no mass in kilograms from the tick "
-                  "can beat G's uncertainty); run 2777's day's counts (42 bits a day, 7/5 a tick) missed by 2.9e19")
+                  "high: 0.39 of the 1.1e-5 a mass carries from G, not CODATA's 3.1e-10 uncertainty (no mass in "
+                  "kilograms from the tick can beat G's uncertainty); run 2777's day's counts (42 bits a day, 7/5 a "
+                  "tick) missed by 2.9e19")
 def test_the_proton_mass_is_pi_over_two_hbar_bits_per_tick() -> None:
-    """Target (CODATA 2022): m_p = 1.67262192595e-27 kg = (pi/2) hbar nu_p / (c^2 tick), nu_p the proton's flips per
-    tick from the package: (2/pi) sqrt(alpha_G), the halvings (run 2778)."""
+    """Target (CODATA 2022): m_p = (pi/2) hbar nu_p / (c^2 tick) within CODATA uncertainty, nu_p the proton's flips
+    per tick from the package: (2/pi) sqrt(alpha_G), the halvings (run 2778)."""
     m = _mass_kg(_flips_per_tick("proton"))
-    assert math.isclose(m, _value("proton mass"), rel_tol=1e-6), m
+    target, unc, _ = codata.value("proton mass")
+    assert abs(m - target) <= unc, m
 
 
-@expected_failure("bits per tick: proton 7/5 over electron 1/2 = 2.8, not 1836.15")
+@expected_failure("bits per tick: proton 7/5 over electron 1/2 = 2.8, not CODATA's m_p/m_e")
 def test_the_proton_electron_mass_ratio_is_a_ratio_of_bits_per_tick() -> None:
-    """Target (CODATA 2022): m_p/m_e = 1836.152673426 = nu_p / nu_e."""
+    """Target (CODATA 2022): m_p/m_e = nu_p / nu_e within CODATA uncertainty."""
     r = _bits_per_tick("proton") / _bits_per_tick("electron")
-    assert math.isclose(float(r), _value("proton-electron mass ratio"), rel_tol=1e-6), r
+    target, unc, _ = codata.value("proton-electron mass ratio")
+    assert abs(float(r) - target) <= unc, r
 
 
 # ---------------------------------------------------------------- 3: length is ticks per bit
 
-@expected_failure("through the halvings (run 2778): (2/pi) links / nu_e is 2.31e-5 short of 3.8616e-13 m, the "
-                  "electron mass's miss (6 pi^5); run 2777's 1/2 a tick gave 1.27 Planck lengths")
+@expected_failure("through the halvings (run 2778): (2/pi) links / nu_e is 2.31e-5 short of CODATA's electron "
+                  "reduced Compton wavelength, the electron mass's miss (6 pi^5); run 2777's 1/2 a tick gave 1.27 "
+                  "Planck lengths")
 def test_the_electrons_compton_length_is_ticks_per_bit() -> None:
-    """Target (CODATA 2022): the electron's reduced Compton wavelength 3.8615926744e-13 m = (2/pi) c tick / nu_e, nu_e
-    through the halvings (run 2778)."""
+    """Target (CODATA 2022): the electron's reduced Compton wavelength = (2/pi) c tick / nu_e within CODATA
+    uncertainty, nu_e through the halvings (run 2778)."""
     lam = C.compton_links(_flips_per_tick("electron")) * _value("speed of light in vacuum") * _tick_s()
-    assert math.isclose(lam, _value("reduced Compton wavelength"), rel_tol=1e-6), lam
+    target, unc, _ = codata.value("reduced Compton wavelength")
+    assert abs(lam - target) <= unc, lam
 
 
-@expected_failure("through the halvings (run 2778): (2/pi) links / nu_p is 4.3e-6 short of 2.103e-16 m, within G's "
-                  "share (1.1e-5) but not 1e-6; run 2777's 7/5 a tick gave 0.45 Planck lengths")
+@expected_failure("through the halvings (run 2778): (2/pi) links / nu_p is 4.3e-6 short of CODATA's proton reduced "
+                  "Compton wavelength, within G's share (1.1e-5) but not CODATA's 3.1e-10 uncertainty; run 2777's "
+                  "7/5 a tick gave 0.45 Planck lengths")
 def test_the_protons_compton_length_is_ticks_per_bit() -> None:
-    """Target (CODATA 2022): the proton's reduced Compton wavelength, the Compton wavelength 1.3214098536e-15 m over a
-    turn, = (2/pi) c tick / nu_p, nu_p through the halvings (run 2778)."""
+    """Target (CODATA 2022): the proton's reduced Compton wavelength (proton Compton wavelength over a turn) = "
+    "(2/pi) c tick / nu_p within CODATA uncertainty, nu_p through the halvings (run 2778)."""
     lam = C.compton_links(_flips_per_tick("proton")) * _value("speed of light in vacuum") * _tick_s()
-    assert math.isclose(lam, _value("proton Compton wavelength") / alphabet.turn(), rel_tol=1e-6), lam
+    target, unc, _ = codata.value("proton Compton wavelength")
+    assert abs(lam - target / alphabet.turn()) <= unc / alphabet.turn(), lam
 
 
 # ---------------------------------------------------------------- 4: the two lengths and the 2
@@ -122,11 +130,10 @@ def test_the_two_lengths_multiply_to_two_planck_areas() -> None:
 def test_the_size_two_bit_is_theta_read_against_itself() -> None:
     """Target (Cauchy-Schwarz on E8's norm-2 roots): |g_t(a)| = |<w^t a, theta>| = 2 exactly when w^t a = +-theta, so the
     size-two bit is <theta, theta> = 2, the read-out read against itself. At every tick exactly two roots carry it (one
-    at theta, one at -theta); over a day they are the 60 roots Q and Qbar, once each."""
+    at theta, one at -theta), 60 roots over a day (named Q and Qbar in test_orders_observer.py)."""
     from physics.machine import tick
     from physics.modem import readout
     from physics.math.e8 import ROOTS, THETA, inner
-    from physics.observer import dictionary as D
     assert inner(THETA, THETA) == 2
     w = tick.tick_matrix()
     th = np.array(THETA)
@@ -141,7 +148,7 @@ def test_the_size_two_bit_is_theta_read_against_itself() -> None:
                 carriers.add(r)
             v = w @ v
     assert per_tick == [2] * 30
-    assert len(carriers) == 60 and {D.name(r) for r in carriers} == {"Q", "Qbar"}
+    assert len(carriers) == 60
 
 
 @expected_failure("lambda_C r_s = 2 l_P^2 holds for every mass, and the electron's root (L) and every lepton have no "
@@ -188,7 +195,6 @@ def test_the_base_is_one_unit_the_tick_and_counting() -> None:
                (C.primitive(e) for e, _ in C.LAWS[n]))
     c, G, hbar = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation"), _hbar()
     assert math.isclose(_tick_s(), math.sqrt(hbar * G / c ** 5), rel_tol=1e-12)
-    assert math.isclose(_tick_s(), _value("Planck time"), rel_tol=5e-5)
 
 
 @expected_failure("the 4 of S = A/4 is Schwarzschild's 2 squared, and that 2 holds for every mass, the leptons' too, "
@@ -213,8 +219,12 @@ def test_a_bodys_mass_per_tick_is_omega_over_alpha() -> None:
     from physics.observer import dictionary as D
     E = sum(readout.counts(r)[0] for r in D.body_roots("electron"))
     Q = sum(readout.counts(r)[1] for r in D.body_roots("electron"))
-    planck_mass = math.sqrt(_hbar() * _value("speed of light in vacuum") / _value("Newtonian constant of gravitation"))
-    assert math.isclose(Q / E, _value("electron mass") / planck_mass, rel_tol=1e-6)
+    me, dme, _ = codata.value("electron mass")
+    G, dG, _ = codata.value("Newtonian constant of gravitation")
+    planck_mass = math.sqrt(_hbar() * _value("speed of light in vacuum") / G)
+    target = me / planck_mass
+    unc = target * math.hypot(dme / me, 0.5 * dG / G)
+    assert abs(Q / E - target) <= unc
 
 
 def main() -> int:

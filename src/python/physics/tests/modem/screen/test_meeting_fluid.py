@@ -206,7 +206,8 @@ def test_target_a_flowing_gas_keeps_its_screen_momentum() -> None:
                   "{:.4f}), not one pressure".format(*MF.rest_stress_eigenvalues("bit"),
                                                      np.divide(*MF.rest_stress_eigenvalues("bit"))))
 def test_target_at_rest_the_stress_is_one_pressure() -> None:
-    """TARGET (Pascal; LL sec. 2): at rest Pi = p 1, p > 0, for the meetings' equilibrium under the machine's hop."""
+    """TARGET (Pascal; LL sec. 2): at rest Pi = p 1, p > 0, for the meetings' equilibrium under the machine's hop.
+    tolerance: 1e-2 is a 1% isotropy criterion on the rest stress eigenvalues."""
     rho, j, Pi = MF.far_view(MF.uniform(), "bit")
     ev = np.linalg.eigvalsh(Pi / rho)
     assert ev.min() > 0 and ev.max() / ev.min() - 1 < 1e-2, ev
@@ -216,7 +217,8 @@ def test_target_at_rest_the_stress_is_one_pressure() -> None:
                   "under the machine's rule".format(*MF.euler_closure("bit")))
 def test_target_eulers_closure_holds_in_a_flowing_gas() -> None:
     """TARGET (LL secs. 2, 7): Pi = p 1 + rho u u, u = j/rho, in the flowing equilibrium (Gibbs in the weight, a fixed
-    point of the meetings), under the machine's hop."""
+    point of the meetings), under the machine's hop.
+    tolerance: 1e-2 is a 1% isotropy criterion on Pi/rho - u u at Mach 0.5."""
     ev = MF.euler_closure("bit")
     assert ev[0] > 0 and ev[1] / ev[0] - 1 < 1e-2, ev
 
@@ -230,7 +232,8 @@ def test_target_eulers_closure_holds_in_a_flowing_gas() -> None:
 def test_target_a_density_wave_travels_at_the_speed_of_sound() -> None:
     """TARGET (LL sec. 64): the far view has a pair of modes lambda = exp(-+ i c_s kappa - Gamma kappa^2), underdamped,
     c_s^2 = dp/drho from the equilibrium's counts (p = n.Pi.n), within five per cent, at long waves kappa and kappa/2,
-    along both of the stress's axes and at every theta."""
+    along both of the stress's axes and at every theta.
+    tolerance: 0.05 on phase speed allows O(kappa^2) dispersion; 1 - |lambda| < c_s kappa / 3 requires the mode to be underdamped."""
     _assert_sound_travels()
 
 
@@ -247,7 +250,8 @@ def _assert_sound_travels() -> None:
 @expected_failure(lambda: "c_s/c = {:.4f} and {:.4f} (c the front, the fastest hop, {:.4f} a tick), not 1/sqrt2: and "
                   "no sound wave travels".format(*MF.sound_over_front("bit"), MF.front_speed("bit")))
 def test_target_sound_is_the_radiation_fluids() -> None:
-    """TARGET (LL sec. 134): c_s = c/sqrt(d), d = 2 on the screen, c the front speed of the gas."""
+    """TARGET (LL sec. 134): c_s = c/sqrt(d), d = 2 on the screen, c the front speed of the gas.
+    tolerance: 2e-2 is a 2% criterion on c_s / (c / sqrt 2)."""
     for r in MF.sound_over_front("bit"):
         assert abs(r * math.sqrt(2) - 1) < 2e-2, r
     _assert_sound_travels()
@@ -259,7 +263,8 @@ def test_target_sound_is_the_radiation_fluids() -> None:
                       KAPPA, MF.slow_mode_summary(KAPPA)))
 def test_target_an_in_plane_shear_wave_decays_by_viscosity() -> None:
     """TARGET (LL sec. 15): the screen momentum transverse to kappa decays as exp(-nu kappa^2 t), one nu at kappa and
-    kappa/2 (within ten per cent), at every theta: a mode whose eigenvector carries the in-plane transverse momentum."""
+    kappa/2 (within ten per cent), at every theta: a mode whose eigenvector carries the in-plane transverse momentum.
+    tolerance: 0.1 allows O(kappa^2) Burnett corrections between kappa and kappa/2."""
     for th in THETAS:
         nus = [MF.in_plane_shear_nu(k, th, "bit") for k in (kappa_long(th), kappa_long(th) / 2)]
         assert None not in nus and abs(nus[1] / nus[0] - 1) < 0.1, (th, nus)
@@ -275,7 +280,8 @@ def test_target_the_momentum_along_the_still_line_decays_by_viscosity() -> None:
     """TARGET (LL sec. 15): transverse momentum decays as exp(-nu kappa^2 t) and does not travel, one nu for every long
     wave: the momentum along the tick's still line P1 (kept by the meetings and by the tick; transverse to every kappa
     on the screen) has a mode with 1 - |lambda| = nu kappa^2, its phase under a hundredth of its decay, nu the same at
-    kappa and kappa/2 within ten per cent, at every theta, along both stress axes."""
+    kappa and kappa/2 within ten per cent, at every theta, along both stress axes.
+    tolerance: 0.1 allows O(kappa^2) Burnett corrections between kappa and kappa/2."""
     for th in THETAS:
         for axis in (0, 1):
             nus = []
@@ -291,7 +297,8 @@ def test_across_the_axis_the_still_lines_momentum_diffuses() -> None:
     """Across the gas's axis (kappa along the smaller stress axis) the momentum along the still line decays as
     exp(-nu kappa^2 t) without travelling (phase under a hundredth of the decay), one nu at kappa and kappa/2 within ten
     per cent, at theta 1.7, one turn and seven turns: a shear viscosity, in that direction only (nu rises with theta;
-    lab notes). At theta = 0.3 the long wave's decay a tick, nu kappa^2 ~ 4e-14, is at the float's resolution."""
+    lab notes). At theta = 0.3 the long wave's decay a tick, nu kappa^2 ~ 4e-14, is at the float's resolution.
+    tolerance: 0.1 allows O(kappa^2) Burnett corrections between kappa and kappa/2 (0.01 phase-to-decay for non-travelling)."""
     for th in THETAS[1:]:
         nus = []
         for k in (kappa_long(th), kappa_long(th) / 2):
@@ -324,7 +331,7 @@ def test_the_density_rides_on_the_still_lines_momentum() -> None:
                   "tick read in the package's units): not built; the kinematic nu is computed")
 def test_target_eta_over_s_is_above_the_kss_bound() -> None:
     """TARGET (Kovtun, Son, Starinets 2005): eta/s >= 1/(4 pi) for the gas's shear viscosity and entropy density."""
-    MF.eta_over_s("bit")
+    assert MF.eta_over_s("bit") >= 1 / (4 * alphabet.half_turn())
 
 
 # ---------------------------------------------------------------------------------------------- 6. the H-theorem

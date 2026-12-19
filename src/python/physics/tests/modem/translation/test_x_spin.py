@@ -66,9 +66,26 @@ def test_by_kind_the_two_halves_sizes() -> None:
     """Holds (the table of the report). (|S^L|^2, |S^R|^2, |T|^2, N) by kind as Counters over all 240 roots."""
     table = XS.halves_by_kind()
     assert sum(sum(c.values()) for c in table.values()) == len(ROOTS)
-    assert {(sl, sr) for sl, sr, _, _ in table["X"]} == {(200, 100), (500, 600), (600, 500)}
-    assert {(sl, sr) for sl, sr, _, _ in table["W"]} == {(3600, 3600)}
-    assert {(sl, sr) for sl, sr, _, _ in table["gluon"]} == {(3600, 3600)}
+    want_sl_sr = {
+        "X": {(200, 100), (500, 600), (600, 500)},
+        "W": {(3600, 3600)},
+        "gluon": {(3600, 3600)},
+        "ring": {(144, 144), (2304, 2304)},
+        "e": {(432, 432), (576, 1152), (1152, 576)},
+        "u": {(64, 64), (128, 384), (320, 320), (576, 64), (576, 576), (640, 896), (896, 640)},
+        "d": {(176, 816), (208, 464), (288, 288), (320, 640), (384, 704), (400, 656), (416, 416),
+              (464, 208), (544, 544), (560, 560), (576, 256), (640, 320), (656, 400), (816, 176)},
+        "L": {(72, 612), (216, 756), (360, 180), (504, 324), (612, 72),
+              (2484, 3096), (2772, 3384), (3096, 2484), (3528, 2916)},
+        "Q": {(36, 120), (40, 68), (56, 84), (68, 152), (84, 56), (104, 20), (104, 132),
+              (116, 88), (120, 36), (132, 104)},
+    }
+    for base, conj in (("e", "e^c"), ("u", "u^c"), ("d", "d^c"), ("L", "Lbar"), ("Q", "Qbar")):
+        assert table[base] == table[conj]
+        want_sl_sr[conj] = want_sl_sr[base]
+    assert set(table) == set(want_sl_sr)
+    for kind, expected in want_sl_sr.items():
+        assert {(sl, sr) for sl, sr, _, _ in table[kind]} == expected, kind
 
 
 # ---- 3. the parts -------------------------------------------------------------------------------------------------

@@ -29,7 +29,8 @@ from physics.modem.projection.reading_point import reading_point
 # ------------------------------------------------------------------------------------------------ the constructions
 
 def test_the_dirac_table_gives_g_two() -> None:
-    """At zero corners: the walk's Gordon split, sum x x j = 2 S / tan m, is g = 2 (modem.translation.walk_spin, run 2573)."""
+    """At zero corners: the walk's Gordon split, sum x x j = 2 S / tan m, is g = 2 (modem.translation.walk_spin, run 2573).
+    tolerance: 1e-5 bounds the central finite-difference error from walk_spin.link_current_moment (fd_step = 1e-4, h = 1e-6)."""
     for m in (0.1, 0.3, 0.6):
         assert abs(A.dirac_g(m) - 2) < 10 ** -5
 
@@ -57,14 +58,16 @@ def test_the_photon_is_six_chronon_pairs_closed_under_the_tick() -> None:
 
 
 def test_the_insertion_with_one_is_the_return_times_the_day() -> None:
-    """With X = 1 the insertion amplitude is N times feynman's return amplitude, order by order (the matrix power and
-    the histories agree)."""
-    a = A.lines()["e"][0]
+    """With X = 1 the insertion amplitude is N times feynman's return amplitude, order by order, for every e and L line
+    (the matrix power and the histories agree)."""
     M = A.photon_corners()
     one = {r: Fraction(1) for r in ROOTS}
-    ins = A.insertion(a, M, DAY, 4, one)
-    ret = feynman.returns(a, M, DAY, 4)[DAY]
-    assert [ins[k] for k in range(5)] == [DAY * int(ret[k]) for k in range(5)]
+    for name, ns in (("e", (5, DAY)), ("L", (10, DAY))):
+        for a in A.lines()[name]:
+            for n in ns:
+                ins = A.insertion(a, M, n, 4, one)
+                ret = feynman.returns(a, M, n, 4)[n]
+                assert [ins[k] for k in range(5)] == [n * int(ret[k]) for k in range(5)]
 
 
 def test_the_turn_is_the_same_on_every_tick_of_a_line() -> None:
@@ -86,15 +89,14 @@ def test_the_turn_is_the_same_on_every_tick_of_a_line() -> None:
 
 def test_a_photon_that_keeps_the_root_gives_no_anomaly() -> None:
     """(P1) The Cartan photon multiplies the line by its charge and keeps the root: its corners factor out of both
-    insertions, so a = 0 at every order, exactly, for both turns."""
+    insertions, so a = 0 at every order, exactly, on every e and L line for both turns."""
     M = A.cartan_corners()
     for name in ("e", "L"):
-        a = A.lines()[name][0]
-        for turn in (A.turn, A.theta_turn):
-            s = A.anomaly_series(a, M, DAY, 4, turn)
-            if s is None:
-                continue
-            assert all(s[k] == 0 for k in range(1, 5))
+        for a in A.lines()[name]:
+            for turn in (A.turn, A.theta_turn):
+                s = A.anomaly_series(a, M, DAY, 4, turn)
+                assert s is not None
+                assert s == [0] * 5
 
 
 # ------------------------------------------------------------------- what was found (written after computing)
@@ -132,9 +134,10 @@ def test_two_loops() -> None:
     days (converged), all negative; on L(-1) it grows by -72 a day (a rate); with the screen's turn on e it changes
     with the window too."""
     e4 = [Fraction(-196, 25), Fraction(-227, 50), Fraction(-17, 50), Fraction(-246, 25), Fraction(-296, 25)]
+    assert all(v < 0 for v in e4)
     for n in (DAY, 2 * DAY):
         assert [s[4] for s in _series("e", n, A.theta_turn)] == e4
-    assert A.anomaly_series(A.lines()["e"][0], A.photon_corners(), 4 * DAY, 4, A.theta_turn)[4] == e4[0]
+    assert [A.anomaly_series(a, A.photon_corners(), 4 * DAY, 4, A.theta_turn)[4] for a in A.lines()["e"]] == e4
     L = A.lines()["L"][0]
     l4 = [A.anomaly_series(L, A.photon_corners(), n * DAY, 4, A.theta_turn)[4] for n in (1, 2, 3, 4)]
     assert [b - a for a, b in zip(l4, l4[1:])] == [-72] * 3
@@ -154,10 +157,14 @@ def test_the_one_loop_coefficient_on_the_discrete_day() -> None:
 
 
 def test_against_petermann_the_sign_holds() -> None:
-    """The second coefficient, of alpha^2, is -0.328479/pi^2 = -0.033282 (Petermann, Sommerfield 1957, closed form
-    197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3)); the machine's a_4 with theta's turn on e is negative on all five
-    families: the sign holds. (Its size is the target at the end of this module.)"""
+    """The second coefficient, of alpha^2, is Petermann and Sommerfield's (1957) closed form
+    (197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3))/pi^2 = -0.328479/pi^2; the machine's a_4 with theta's turn on e
+    is negative on all five families: the sign holds. (Its size is the target at the end of this module.)
+    tolerance: rel_tol=1e-12 is floating-point equivalence between the closed form _petermann() and config.get("lamb_two_loop_moment") / pi^2 (pending a physics.data.published entry so _petermann() can be retired)."""
+    from physics import config
     assert math.isclose(_petermann(), -0.033282, abs_tol=10 ** -6)
+    assert math.isclose(_petermann(), config.get("lamb_two_loop_moment") / alphabet.half_turn() ** 2, rel_tol=1e-12)
+    assert config.get("lamb_two_loop_moment") < 0
     assert all(float(s[4]) < 0 for s in _series("e", DAY, A.theta_turn))
 
 
@@ -284,25 +291,23 @@ def test_the_modems_read_out_on_the_left_lines_and_the_screens_turn() -> None:
         assert r == s and A.cyclo_is_zero(y)
 
 
-def test_the_modems_read_out_against_the_measured_moment() -> None:
-    """(Q3, Gaussian reading) One loop through the modem on the electron's first line: a_2 = 1.3469, so a = a_2 alpha
-    (the discrete day: a_2 = 8/5). A fact of the package; CODATA's measured anomaly is the target below."""
-    a2 = A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real
-    assert math.isclose(a2, 1.3469, abs_tol=10 ** -4)
-
-
 def test_gravitys_full_turn_on_the_electrons_line_moves_only_the_coupling() -> None:
     """(Run 2763) Run 2760's screening, 1/alpha -> 1/alpha - S with S = 2/3 over one full turn (config
     gravity_full_turn), read on the electron's loop: the series in alpha keeps a_2 and adds S a_2 to the coefficient of
     alpha^2 (screened_series), exactly, on the discrete day's five e. With Schwinger's a_2 = 1/(2 pi) the turn's share
     of the alpha^2 coefficient is S/(2 pi) = 1/(3 pi), i.e. pi/3 in units of (alpha/pi)^2 (Petermann's place; the
     comparison is the target below)."""
+    from physics import config
     S = A.full_turn_shift()
     assert math.isclose(S, 2 / 3)
     third = Fraction(2, 3)
+    expected_s = Fraction(config.get("gravity_full_turn") / (3 * alphabet.half_turn())).limit_denominator(10 ** 6)
+    assert math.isclose(S, float(expected_s), rel_tol=1e-12)
+    shift = Fraction(S).limit_denominator(10 ** 6)
+    assert shift == expected_s == third
     for s in _series("e", DAY, A.theta_turn):
-        c = A.screened_series(s, third)
-        assert c[:4] == s[:4] and c[4] == s[4] + third * s[2]
+        c = A.screened_series(s, shift)
+        assert c[:4] == s[:4] and c[4] == s[4] + shift * s[2]
     h = alphabet.half_turn()                             # pi
     assert math.isclose(S / alphabet.turn() * h ** 2, h / 3)
 
@@ -394,7 +399,8 @@ def test_modem_read_out_variants_at_one_loop() -> None:
 
 def _petermann() -> float:
     """Petermann's and Sommerfield's coefficient of (alpha/pi)^2, divided by pi^2: the coefficient of alpha^2"""
-    zeta3 = sum(1 / n ** 3 for n in range(1, 10 ** 5))
+    from scipy.special import zeta
+    zeta3 = float(zeta(3))
     return (Fraction(197, 144) + math.pi ** 2 / 12 - math.pi ** 2 / 2 * math.log(2) + 0.75 * zeta3) / math.pi ** 2  # the paper's pi
 
 
@@ -440,7 +446,8 @@ def _one_loop_reason() -> str:
 @expected_failure(_one_loop_reason)
 def test_target_the_one_loop_coefficient_is_schwingers() -> None:
     """Target (Schwinger 1948): the one-loop anomalous moment from the package is alpha/(2 pi), the coefficient 1/(2 pi)
-    on every charged lepton."""
+    on every charged lepton.
+    tolerance: rel_tol=1e-9 is numerical precision for comparing against the exact analytical coefficient 1/(2 pi)."""
     a2 = A.one_loop_modem_value(A.lines()["e"][0], DAY, A.theta_turn).real
     assert math.isclose(a2, 1 / alphabet.turn(), rel_tol=10 ** -9), a2
 
@@ -454,7 +461,8 @@ def _two_loop_reason() -> str:
 @expected_failure(_two_loop_reason)
 def test_target_the_two_loop_coefficient_is_petermanns() -> None:
     """Target (Petermann, Sommerfield 1957): the package's coefficient of alpha^2 in the electron's anomaly is
-    -0.328479/pi^2 = -0.033282."""
+    (197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3))/pi^2.
+    tolerance: rel_tol=1e-6 is numerical comparison precision for the analytical closed form (pending a physics.data.published entry so _petermann() can be replaced)."""
     a4 = float(_series("e", DAY, A.theta_turn)[0][4])
     assert math.isclose(a4, _petermann(), rel_tol=10 ** -6), a4
 

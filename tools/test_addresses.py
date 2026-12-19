@@ -215,6 +215,7 @@ def test_the_papers_link_a_section_only_by_its_key() -> None:
 
 def test_the_rule_says_which_addresses_are_promised() -> None:
     """(b) and (e) are promised, everything else is free; book.html#bell and claims/CRY-2094.html are instances."""
+    assert not hasattr(CU, "GIVEN_IN_CORRESPONDENCE")
     rule = CU.AddressRule.read(ROOT)
     assert "bell" in rule.keys
     promised = {
@@ -264,19 +265,43 @@ def test_a_promised_address_that_fails_fails_the_build() -> None:
 
 
 def test_the_promised_addresses_resolve_on_the_built_site() -> None:
-    """Every promised address in registry/urls.json resolves; so do every key's two forms and the two instances."""
+    """Every promised address in registry/urls.json resolves; so do every key's two forms and the two instances, and
+    check_promised_addresses detects missing claim pages or section anchors."""
+    from check_site_nav import check_promised_addresses, promised_keys_and_ids
+
     _need_site()
+    keys, ids = promised_keys_and_ids()
     rule = CU.AddressRule.read(ROOT)
-    total, failures = CU.run_check(SITE, os.path.join(ROOT, "registry", "urls.json"),
-                                   os.path.join(ROOT, "registry", "redirects.json"))
+    assert "bell" in keys and rule.kind(f"{SITE_BASE_URL}/book.html#bell") == "section"
+    assert "CRY-2094" in ids and rule.kind(f"{SITE_BASE_URL}/claims/CRY-2094.html") == "result"
+    urls_path = os.path.join(ROOT, "registry", "urls.json")
+    urls_set = set(json.load(open(urls_path, encoding="utf-8")).get("urls") or [])
+    for u, kind in ((f"{SITE_BASE_URL}/book.html#bell", "section"), (f"{SITE_BASE_URL}/claims/CRY-2094.html", "result")):
+        assert u in urls_set and rule.kind(u) == kind, u
+    total, failures = CU.run_check(SITE, urls_path, os.path.join(ROOT, "registry", "redirects.json"))
+    assert total > 0, "urls.json is empty"
     holy, _ = CU.split_failures(failures, rule)
     assert holy == [], holy[:10]
+    assert check_promised_addresses(SITE) == []
     redirects = json.load(open(os.path.join(ROOT, "registry", "redirects.json"), encoding="utf-8"))
     checker = CU.UrlChecker(SITE, redirects)
     bad = [(u, e) for u in ["/book.html#bell", "/claims/CRY-2094.html"]
            + [f"/s/{k}.html" for k in sorted(rule.keys)] + [f"/s/{k}.html#{k}" for k in sorted(rule.keys)]
            for e in [checker.check(u)] if e]
     assert bad == [], bad[:10]
+
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "claims"), exist_ok=True)
+        _write(os.path.join(td, "book.html"), "<html><body><h3 id='bell'>Bell</h3></body></html>")
+        _write(os.path.join(td, "claims", "CRY-2094.html"), "<html><body>CRY-2094</body></html>")
+        assert check_promised_addresses(td, ["bell"], ["CRY-2094"]) == []
+
+        os.remove(os.path.join(td, "claims", "CRY-2094.html"))
+        assert any("claims/CRY-2094.html" in p for p in check_promised_addresses(td, ["bell"], ["CRY-2094"]))
+
+        _write(os.path.join(td, "claims", "CRY-2094.html"), "<html><body>CRY-2094</body></html>")
+        _write(os.path.join(td, "book.html"), "<html><body><h3>Bell</h3></body></html>")
+        assert any("book.html#bell" in p for p in check_promised_addresses(td, ["bell"], ["CRY-2094"]))
 
 
 if __name__ == "__main__":

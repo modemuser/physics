@@ -10,8 +10,8 @@ its own (so the limits here are a second or two):
      no Python thread and no Python signal handler can run);
   d. a level-2 module (`LEVEL = 2`, as tools/commit.py's module_level reads it) is not run by default, is listed in one
      line at the end, and is run with `--level 2` (the flag of tools/levels.py);
-  e. a knock sweep's child (test_light_lead.run_child, which run_knocked and test_found_meetings.run_module_with start
-     their children through) that outlives its timeout is stopped and reported as a failure naming it.
+  e. a knock sweep's child (tools/knock_sweeps.py's run_child) that outlives its timeout is stopped and reported as a
+     failure naming it.
   f. a test that leaves the ledger changed (a setting set and not put back) is a FAIL naming the setting, and the run
      puts the ledger back, so the next test starts from the settings the run started with (the stall of 18 Dec: one
      override that did not give back what it took switched the disk cache off for every test after it).
@@ -133,19 +133,26 @@ def test_a_level_two_module_is_left_out_by_default_listed_and_run_when_asked() -
 def test_a_knock_child_past_its_timeout_is_stopped_and_reported_by_name() -> None:
     """e. A child that sleeps a minute under a timeout of one second: run_child is back at once, its marks hold one FAIL
     whose name says the module, the knock-out and the timeout, and both sweeps' checks refuse a table holding it."""
-    from physics.tests.machine import test_found_meetings as FM
-    from physics.tests.machine import test_light_lead as LL
-    assert LL.CHILD_TIMEOUT == 600
+    import importlib.util
+    import pathlib
+
+    tool_path = pathlib.Path(__file__).resolve().parents[4] / "tools" / "knock_sweeps.py"
+    spec = importlib.util.spec_from_file_location("tools_knock_sweeps", tool_path)
+    assert spec is not None and spec.loader is not None
+    KS = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(KS)
+
+    assert KS.CHILD_TIMEOUT == 600
     t0 = time.monotonic()
-    got = LL.run_child([sys.executable, "-c", "import time; time.sleep(60)"], dict(os.environ), "throwaway.sleeps",
+    got = KS.run_child([sys.executable, "-c", "import time; time.sleep(60)"], dict(os.environ), "throwaway.sleeps",
                        "raster", timeout=1)
     assert time.monotonic() - t0 < 10
     assert got == {"<timeout:throwaway.sleeps:raster:1s>": "FAIL"}, got
-    ok = LL.run_child([sys.executable, "-c", "print('ok test_x')"], dict(os.environ), "throwaway.ok", "none", timeout=20)
+    ok = KS.run_child([sys.executable, "-c", "print('ok test_x')"], dict(os.environ), "throwaway.ok", "none", timeout=20)
     assert ok == {"test_x": "ok"}, ok
     table = {"all": {"a": ["test_y: ok -> FAIL"], "b": []}, "raster": {"a": [f"{k}: None -> FAIL" for k in got], "b": []}}
-    for check, t in ((LL.check_knock_out_table, table),
-                     (FM.check_sweep, {"a": {"reached": [], "red": [f"{k}: None -> FAIL" for k in got], "stopped": [],
+    for check, t in ((KS.check_knock_out_table, table),
+                     (KS.check_sweep, {"a": {"reached": [], "red": [f"{k}: None -> FAIL" for k in got], "stopped": [],
                                              "other": []}, "b": {"reached": [], "red": [], "stopped": [], "other": []}})):
         try:
             check(t)                                    # type: ignore[arg-type]

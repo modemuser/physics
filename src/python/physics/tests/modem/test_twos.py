@@ -23,6 +23,7 @@ from physics import config
 from physics.data import codata
 from physics.math import alphabet
 from physics.math import cube as C
+from physics.math.counts import DAY
 from physics.math.e8 import CARTAN, ROOTS, THETA, inner, reflection
 from physics.tests.targets import expected_failure, run_module
 
@@ -31,6 +32,10 @@ NORMS = (1, 2, 3, 4, 6)
 
 def _value(name: str) -> float:
     return codata.value(name)[0]
+
+
+def _unc(name: str) -> float:
+    return codata.value(name)[1]
 
 
 def _hbar() -> float:
@@ -99,8 +104,8 @@ def test_the_stacks_jump_keeps_its_two_for_every_norm() -> None:
     theta^vee>, the Cartan matrix's diagonal. The whole bit is N-free; its 2 is the reflection's."""
     from physics.modem import readout
     from physics.modem import twos
-    for n in (2, 4):
-        assert all(twos.weight_bits(r, n) == readout.bits(r) for r in ROOTS[::7]), n
+    for n in NORMS:
+        assert all(twos.weight_bits(r, n) == readout.bits(r) for r in ROOTS), n
         assert twos.size_two_weight(n) == 2
     assert _row("the stack's jump at the size-two tick").source == "the reflection's 2"
 
@@ -129,7 +134,7 @@ def test_the_one_is_the_norm_in_thetas_unit() -> None:
     tau^2 = <x_perp, x_perp>_N / <theta, theta>_N."""
     from physics.modem import twos
     for n in NORMS:
-        for r in ROOTS[::11]:
+        for r in ROOTS:
             assert twos.norm_in_thetas_unit(r, n) == 1
             assert twos.half_norm(r, n) == Fraction(n, 2)
             h, tau2 = twos.along_and_across_at(r, n)
@@ -185,15 +190,18 @@ def test_the_two_of_u_is_the_two_shares() -> None:
     counts of g != 0, the same under every reading of the bit and every N."""
     from physics.modem import readout
     from physics.modem import twos
+    from physics.modem.stack import bit_readings as BR
     assert alphabet.u_from_shares(Fraction(5, 8), Fraction(3, 8)) == Fraction(-1, 4)
     assert twos.u_slope() == 2
-    for r in ROOTS[::13]:
+    for r in ROOTS:
         e, q = readout.counts(r)
-        for reading in ("whole", "cosine"):
+        for reading in BR.READINGS:
             with config.override(bit_reading=reading):
-                from physics.modem.stack import bit_readings as BR
                 assert sum(1 for g in readout.bits(r) if BR.velocity(g) != 0) == q
-        assert e + q == 30
+        for n in NORMS:
+            assert sum(1 for g in twos.raw_bits(r, n) if g != 0) == q
+            assert sum(1 for g in twos.weight_bits(r, n) if g != 0) == q
+        assert e + q == DAY
     assert _row("u = 2 omega - 1").source == "the count of two"
     assert _row("Landauer's ln 2").source == "the count of two"
 
@@ -238,8 +246,11 @@ def test_lambda_c_r_s_is_two_planck_areas_under_both_readings() -> None:
         nu = sum(abs(Fraction(BR.velocity(g))) for r in roots for g in readout.bits(r)) / 30
         assert math.isclose(C.compton_links(nu) * C.schwarzschild_links(nu), 2, rel_tol=1e-14)
         c, G = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation")
-        r_s = 2 * G * _value("electron mass") / c ** 2
-        assert math.isclose(_value("reduced Compton wavelength") * r_s / _value("Planck length") ** 2, 2, rel_tol=5e-5)
+        lc, me, lp = _value("reduced Compton wavelength"), _value("electron mass"), _value("Planck length")
+        r_s = 2 * G * me / c ** 2
+        rel_err = math.hypot(_unc("reduced Compton wavelength") / lc, _unc("Newtonian constant of gravitation") / G,
+                             _unc("electron mass") / me, 2 * _unc("Planck length") / lp)
+        assert math.isclose(lc * r_s / lp ** 2, 2, rel_tol=rel_err)
     _both_readings(check)
 
 
@@ -250,10 +261,11 @@ def test_bekenstein_hawking_is_a_quarter_area_under_both_readings() -> None:
 
     def check():
         m = 2.0e30
-        c, G = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation")
+        c, G, lp = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation"), _value("Planck length")
         area = 4 * alphabet.half_turn() * (2 * G * m / c ** 2) ** 2
         nats = bits.bekenstein_hawking_entropy(m) * math.log(2)
-        assert math.isclose(nats, area / (4 * _value("Planck length") ** 2), rel_tol=5e-5)
+        rel_err = math.hypot(2 * _unc("Newtonian constant of gravitation") / G, 2 * _unc("Planck length") / lp)
+        assert math.isclose(nats, area / (4 * lp ** 2), rel_tol=rel_err)
     _both_readings(check)
 
 
@@ -286,8 +298,11 @@ def test_the_proton_mass_is_planck_mass_times_root_alpha_g_under_both_readings()
 
     def check():
         c, G, m_p = _value("speed of light in vacuum"), _value("Newtonian constant of gravitation"), _value("proton mass")
+        m_P = _value("Planck mass")
         alpha_g = G * m_p ** 2 / (_hbar() * c)
-        assert math.isclose(mass_scale.body_over_planck(alpha_g) * _value("Planck mass"), m_p, rel_tol=5e-5)
+        rel_err = math.hypot(0.5 * _unc("Newtonian constant of gravitation") / G,
+                             _unc("proton mass") / m_p, _unc("Planck mass") / m_P)
+        assert math.isclose(mass_scale.body_over_planck(alpha_g) * m_P, m_p, rel_tol=rel_err)
     _both_readings(check)
 
 

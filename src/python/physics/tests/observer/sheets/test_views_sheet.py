@@ -181,28 +181,31 @@ def test_the_outer_pair_is_one_over_c_and_hbar() -> None:
     assert scores[("1/c", "hbar")] == 5 and sorted(scores.values())[-2] == 4
 
 
-def test_the_render_compiles_to_one_page() -> None:
+def test_the_render_compiles_to_one_page() -> str | None:
+    """render() includes the machine statement and every law in FORM_TEX; compiles to one page when tectonic and
+    pdfinfo are installed, else returns 'skip' (full PDF build lives in tools/views_sheet.py)."""
     tex = V.render()
     assert r"the machine: $c = \hbar = G = k_B = 1$" in tex
     for n in cube.LAWS:
         assert V.FORM_TEX[n] in tex, n
     if shutil.which("tectonic") is None:
-        print("  tectonic not found: compile skipped")
-        return
+        return "skip"
     with tempfile.TemporaryDirectory() as d:
         Path(d, "views.tex").write_text(tex)
         subprocess.run(["tectonic", "-X", "compile", "views.tex"], cwd=d, check=True, capture_output=True)
         assert Path(d, "views.pdf").stat().st_size > 0
-        if shutil.which("pdfinfo"):
-            info = subprocess.run(["pdfinfo", "views.pdf"], cwd=d, check=True, capture_output=True, text=True).stdout
-            assert re.search(r"^Pages:\s+1$", info, re.M), info
+        if not shutil.which("pdfinfo"):
+            return "skip"
+        info = subprocess.run(["pdfinfo", "views.pdf"], cwd=d, check=True, capture_output=True, text=True).stdout
+        assert re.search(r"^Pages:\s+1$", info, re.M), info
+    return None
 
 
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
-            fn()
-            print("ok", name, flush=True)
+            mark = "skip" if fn() == "skip" else "ok"
+            print(mark, name, flush=True)
     return 0
 
 

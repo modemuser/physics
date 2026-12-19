@@ -5,13 +5,15 @@ import sys
 from fractions import Fraction
 
 from physics.observer.atoms import element_views as EV
+from physics.observer.atoms import targets as atom_targets
 from physics.tests.targets import run_module
 
 
 def test_CRY_NEW_302_elements_waves() -> None:
-    """Holds: for Z protons, N neutrons and Z electrons across all elements, charges cancel Q = -f/6 + s2/30 = 0
-    with steady wave f = -3N and period-2 wave s2 = -15N."""
-    for Z, N in ((1, 0), (2, 2), (6, 6), (26, 30), (79, 118)):
+    """Holds: for Z protons, N neutrons and Z electrons across all elements Z = 1..118, charges cancel
+    Q = -f/6 + s2/30 = 0 with steady wave f = -3N and period-2 wave s2 = -15N."""
+    for Z in range(1, 119):
+        N = 0 if Z == 1 else round(1.5 * Z)
         el = EV.element_waves_and_projection(Z, N)
         assert el["Q"] == 0
         assert el["f"] == -3 * N
@@ -31,9 +33,10 @@ def test_CRY_NEW_303_elements_projection() -> None:
 
 def test_CRY_NEW_305_elements_statistical() -> None:
     """Holds: Thomas-Fermi statistical atom E_TF(Z) = (3/(7 B0)) chi'(0) Z^(7/3) tracks Hartree-Fock energies
-    (He, Be, Ne, Ar) from above with relative excess narrowing as Z grows; NIST closed shells are [2, 10, 18, 36, 54, 86]."""
+    (He, Be, Ne, Ar) from above with relative excess narrowing as Z grows; NIST noble-gas closures are
+    [2, 10, 18, 36, 54, 86] (atom_targets.MEASURED_CLOSURES)."""
     cmp = EV.compare_tf_with_hf()
-    assert cmp["closed_shells"] == [2, 10, 18, 36, 54, 86]
+    assert tuple(cmp["closed_shells"]) == atom_targets.MEASURED_CLOSURES == (2, 10, 18, 36, 54, 86)
     ratios = [cmp["by_Z"][z]["E_TF"] / cmp["by_Z"][z]["E_HF"] for z in (2, 4, 10, 18)]
     assert all(r > 1.0 for r in ratios)
     assert ratios[0] > ratios[1] > ratios[2] > ratios[3]

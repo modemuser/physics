@@ -5,6 +5,8 @@ import math
 import sys
 
 from physics.math import alphabet
+from physics.modem.modulation import tick_laws
+from physics.modem.projection.reading_point import reading_point
 from physics.observer import si
 from physics.data import codata
 from physics.data import planck as C
@@ -16,6 +18,9 @@ def test_the_planck_2018_table_reads() -> None:
     assert len(C.table()) == 12 and "Paper VI" in C.reference()
     assert abs(C.value("Om0")[0] - C.value("Ob0")[0] - C.value("Oc0")[0]) < 2e-5
     assert abs(C.hubble() / 2.1927e-18 - 1) < 1e-4
+    mpc_from_au = 1e6 * (648000 / alphabet.half_turn() * C.AU)
+    assert abs(C.mpc() / mpc_from_au - 1) < 1e-15
+    assert C.hubble() == C.value("H0")[0] * 1000 / C.mpc()
 
 
 def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
@@ -26,10 +31,14 @@ def test_a_flat_universes_hubble_sphere_is_a_hole() -> None:
     (1/alpha_G)^2 = 2^254 (Dirac's large number; 2^-127 the machine's alpha_G, run 2530): the total count is 2^10.91
     above it, the baryons 2^6.55 above."""
     import sympy as sp
-    H, G, c = sp.symbols("H G c", positive=True)
+    H, G, c, hbar, mp_s = sp.symbols("H G c hbar m_p", positive=True)
     h = alphabet.half_turn_exact()                       # pi, the half turn
     M = 3 * H**2 / (8 * h * G) * sp.Rational(4, 3) * h * (c / H) ** 3
     assert sp.simplify(2 * G * M / c**2 - c / H) == 0
+    S_sym = 4 * h * (c / H) ** 2 / (4 * hbar * G / c**3)
+    N_sym = M / mp_s
+    alpha_G_sym = G * mp_s**2 / (hbar * c)
+    assert sp.simplify(S_sym - 4 * h * N_sym**2 * alpha_G_sym) == 0
     G_, c_, mp = (codata.value(q)[0] for q in ("Newtonian constant of gravitation", "speed of light in vacuum",
                                                   "proton mass"))
     H0 = C.hubble()
@@ -59,6 +68,9 @@ def test_the_universes_count_is_diracs_times_a_round_number() -> None:
     H0 = C.hubble()
     N = c_**3 / (2 * G_ * H0 * mp)
     alpha_G = G_ * mp * mp / (hbar * c_)
+    from fractions import Fraction
+    alpha_G_m = tick_laws.gravitational_coupling(reading_point())
+    assert alpha_G_m == Fraction(1, 2**127)
     assert abs(N * alpha_G**2 / (G_ * mp**3 * c_ / (2 * H0 * hbar**2)) - 1) < 1e-12
     assert abs(N * alpha_G**2 - 1919.80) < 0.01
     assert abs(N / 2**254 - 1901.20) < 0.01

@@ -89,10 +89,12 @@ def test_every_hop_is_along_one_link() -> None:
 
 def test_a_root_at_e12_is_a_body() -> None:
     """H1 in the twelve-form reading: a state (A, p) null in G12 with A a root has Q(p) = -<A, A> = -2 < 0, timelike:
-    a body; no root rides a null heading."""
-    for p in H.null_headings(4):
-        for a in (E.U2POS, E.U2NEG, 0, 133):
-            assert H.twelve_form(e8.ROOTS[a], tuple(int(x) for x in p)) == 2
+    a body; no root rides any null heading (checked on all 240 roots and null headings up to T = 4)."""
+    for T in (1, 2, 3, 4):
+        for p in H.null_headings(T):
+            pt = tuple(int(x) for x in p)
+            for r in e8.ROOTS:
+                assert H.twelve_form(r, pt) == 2
     assert all(e8.inner(r, r) == 2 for r in e8.ROOTS)
 
 
@@ -121,14 +123,14 @@ def test_the_eight_place_headings_never_make_three_lights() -> None:
 
 
 def test_target_no_one_light() -> None:
-    """Target H2 (a pair at rest cannot make one photon): no null heading is K (1, 1, 1, 1), at any K."""
+    """Target H2 (a pair at rest cannot make one photon): no null heading is K (1, 1, 1, 1), checked for K = 1..12."""
     for K in range(1, K_NET + 1):
         assert H.lights_at_rest(1, K) == 0
 
 
 def test_target_para_goes_to_two_lights_with_headings() -> None:
     """Target H2 (Pirenne 1946, Wheeler 1946): para (C = +1) goes to two lights back to back: two null headings add to
-    K (1, 1, 1, 1) at every K, and two C-odd lights are C-even."""
+    K (1, 1, 1, 1) for K = 1..12, and two C-odd lights are C-even."""
     assert all(H.lights_at_rest(2, K) > 0 for K in range(1, K_NET + 1))
     assert D.lights_c_parity(2) == D.PARA
 
@@ -153,7 +155,8 @@ def test_target_ortho_goes_to_three_lights_with_headings() -> None:
                   "some K (28: 24.8, 25.5, 25.8; sims/run2783)")
 def test_target_three_lights_fill_the_dalitz_plot_uniformly() -> None:
     """Target H3 (Dalitz 1953; massless three-body phase space is flat in (E_1, E_2)): the count of three null headings
-    by (T_1, T_2), averaged over each third of the plot in T_1, is the same within ten per cent."""
+    by (T_1, T_2), averaged over each third of the plot in T_1, is the same within ten per cent.
+    tolerance: 0.10 allows finite-K (K = 12) lattice binning variance across the three Dalitz bands."""
     bands = H.dalitz_bands(K_NET, 3)
     mean = sum(bands) / len(bands)
     assert all(abs(b / mean - 1) < 0.10 for b in bands), bands
@@ -165,7 +168,8 @@ def test_target_three_lights_fill_the_dalitz_plot_uniformly() -> None:
 def test_target_three_light_phase_space_volume() -> None:
     """Target H3: R_3 = pi^2 M^2 / 8 (invariant three-body volume, massless): on the net, where Q = 0 is one value of an
     even form and the links' lattice has covolume sqrt 3 in (E, p), N_3(K) = (8/3) R_3 with M = 2 sqrt 3 K, i.e.
-    4 pi^2 K^2; within five per cent."""
+    4 pi^2 K^2; within five per cent.
+    tolerance: 0.05 allows finite-K (K = 12) lattice-shell discretization error against the continuum R_3."""
     r = _volume_ratio()
     assert abs(r - 1) < 0.05, r
 
@@ -178,9 +182,10 @@ def test_target_three_light_phase_space_volume() -> None:
                   "other root pairs {c, -c} carry no light and no coupling: over everything the meeting changes "
                   f"{D.para_two_light_share(_alpha_package(), K_NET):.2e}")
 def test_target_para_two_light_share_is_one() -> None:
-    """Target H4 (QED): of what para's meeting at rest changes, two lights carry all, within 1e-3; alpha the package's
-    1/128 at the reading point."""
-    assert abs(D.para_two_light_share(_alpha_package(), K_NET) - 1) < 1e-3
+    """Target H4 (QED): of what para's meeting at rest changes, two lights carry all, within 2e-6; alpha the package's
+    1/128 at the reading point.
+    tolerance: 2e-6 matches H4's QED four-photon branch (~1.4e-6)."""
+    assert abs(D.para_two_light_share(_alpha_package(), K_NET) - 1) < 2e-6
 
 
 # ================================================================================================ H5, H6 the rate ratio
@@ -192,18 +197,22 @@ def test_target_para_two_light_share_is_one() -> None:
                   "4/(pi M^2) = 1/(pi m^2); QED's squared amplitudes and spin counting, 9 pi^2/(4 (pi^2 - 9)) = 25.5 "
                   "of the leading order, are not in the package")
 def test_target_the_positronium_rate_ratio_with_headings() -> None:
-    """Target H5: lambda_p/lambda_o = 7990.9 / 7.0404 = 1135.0 (physics.data.published), within one per cent, with
-    one coupling per light read at the reading point (1/alpha = 128)."""
-    want = published.value("positronium_para_decay_rate") / published.value("positronium_ortho_decay_rate")
-    assert abs(want - 1135.0) < 1
-    assert abs(D.rate_ratio(_alpha_package(), K_NET) / want - 1) < 0.01
+    """Target H5: lambda_p/lambda_o = 7990.9 / 7.0404 = 1135.0 (physics.data.published), within one error, with
+    one coupling per light read at the reading point (1/alpha = 128).
+    tolerance: 1 sigma propagated from physics.data.published rate uncertainties."""
+    rp = published.row("positronium_para_decay_rate")
+    ro = published.row("positronium_ortho_decay_rate")
+    want = rp.value / ro.value
+    rel_err = math.hypot(rp.err_plus / rp.value, ro.err_plus / ro.value)
+    assert abs(D.rate_ratio(_alpha_package(), K_NET) / want - 1) <= rel_err
 
 
 @expected_failure(lambda: f"{D.rate_ratio(_alpha_codata(), K_NET):.1f} with CODATA's alpha (phase space and one "
                   "coupling per light only)")
 def test_target_the_rate_ratio_at_leading_order_with_headings() -> None:
     """Target H6: lambda_p/lambda_o = 9 pi / (4 (pi^2 - 9)) alpha^-1 = 1114 at QED's leading order (alpha CODATA
-    2022), within one per cent, from the net's headings and one coupling per light."""
+    2022), within one per cent, from the net's headings and one coupling per light.
+    tolerance: 0.01 allows O(alpha) radiative corrections omitted by leading-order QED (~2%) and finite-K discretization (CODATA alpha rel error is ~1.5e-10)."""
     want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / _alpha_codata()     # the paper's pi
     assert abs(want - 1114) < 1
     assert abs(D.rate_ratio(_alpha_codata(), K_NET) / want - 1) < 0.01

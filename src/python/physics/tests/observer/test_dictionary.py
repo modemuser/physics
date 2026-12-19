@@ -174,8 +174,12 @@ def test_entry_the_first_familys_antiparticles() -> None:
 
 
 def test_entry_antiproton() -> None:
-    """PDG -2212, the antiproton"""
+    """PDG -2212, the antiproton (pdg_mc.states lists particles; antiparticles take -mcid, opposite charge and B)"""
     assert _pdg(2212).name == "p" and _has("antiproton", "pbar", "p bar")
+    anti = dictionary.HADRON["antiproton"]
+    assert anti.mcid == -2212
+    assert dictionary.charge(anti) == -_pdg(2212).charge
+    assert dictionary.baryon_number(anti) == pdg_mc.baryon_number(-2212) == -1
 
 
 def test_entry_proton_neutron_deuteron() -> None:
@@ -356,17 +360,6 @@ def _lepton(r, k0: int) -> Fraction:
     return invariants.lepton([P.particle(tuple(int(x) for x in r))], k0)
 
 
-def test_the_proton_has_the_proton_baryon_number() -> None:
-    """PDG 2212: the proton is a baryon, B = 1 (pdg_mc.baryon_number); the dictionary's proton (three quark entries)
-    has it"""
-    assert dictionary.baryon_number(dictionary.HADRON["proton"]) == pdg_mc.baryon_number(2212)
-
-
-def test_the_neutron_has_the_neutron_baryon_number() -> None:
-    """PDG 2112: B = 1 on the dictionary's neutron"""
-    assert dictionary.baryon_number(dictionary.HADRON["neutron"]) == pdg_mc.baryon_number(2112)
-
-
 def test_the_deuteron_has_baryon_number_two() -> None:
     """the deuteron is two nucleons, B = 2 pdg_mc.baryon_number(2212): the dictionary's deuteron (layer 3)"""
     d = dictionary.nucleus("deuteron")
@@ -392,12 +385,12 @@ def test_every_neutrino_root_has_lepton_number_one() -> None:
 
 
 def test_the_conjugate_of_the_electron_is_the_positron() -> None:
-    """PDG: the antiparticle of the electron (11) is the positron (-11): Q = +1, B = 0, L = -1; it is a lepton, never
-    a root of the dictionary's proton"""
+    """the antiparticle of the electron is the positron: L = -1 and never a root of the dictionary's proton
+    (charge and baryon number against PDG are checked in test_one_dictionary.py)"""
     proton = {tuple(r) for r in dictionary.roots(dictionary.HADRON["proton"])}
     for r in dictionary.fermion_roots("e"):
         c = dictionary.cp(r)
-        assert (dictionary.reading(c).charge, dictionary.baryon_number(c), dictionary.lepton_number(c)) == (-_pdg(11).charge, 0, -1)
+        assert dictionary.lepton_number(c) == -1
         assert tuple(c) not in proton
 
 
@@ -703,12 +696,12 @@ def _gauge_numbers(fam: dict) -> list:
 
 
 def test_the_generations_carry_the_first_ones_numbers_reading_a() -> None:
-    """PDG: mu and tau carry the electron's charges, c and t the up quark's, s and b the down quark's; reading A
-    (CRY-1548: the ring's places) gives every family the first family's (Q, T3, Y, colour) on its sixteen, and its
-    flavour entries PDG's charges"""
+    """PDG: c and t carry the up quark's charge, s and b the down quark's (lepton charges are in test_one_dictionary.py);
+    reading A (CRY-1548: the ring's places) gives every family the first family's (Q, T3, Y, colour) on its sixteen"""
     gs = dictionary.generations_reading_a()
     assert all(_gauge_numbers(g) == _gauge_numbers(gs[1]) for g in gs.values())
-    for f, mc in dictionary.PDG_FERMION.items():
+    for f in dictionary.QUARK_FLAVOURS:
+        mc = dictionary.PDG_FERMION[f]
         assert {dictionary.reading(r).charge for r in dictionary.fermion_roots(f)} == {_pdg(mc).charge}, f
 
 
@@ -745,15 +738,14 @@ def _quark_code(q: str) -> int:
 
 def test_every_hadron_is_built_from_quark_entries() -> None:
     """layer 2: a baryon is three quark entries, a meson a quark and an antiquark (layer 1), colourless by triality;
-    its Q and B are its quarks' sums and PDG's (pdg_mc: charge, baryon_number, the numbering scheme's quark content;
-    a flavourless neutral meson is a superposition, so only its flavourlessness is compared)"""
+    its quark content is the numbering scheme's (a flavourless neutral meson is a superposition, so only its
+    flavourlessness is compared; PDG charge and baryon number on every hadron are in test_one_dictionary.py)"""
     from physics.math.kind import invariants
     for h in dictionary.HADRONS:
         assert all(q.removesuffix("bar") in dictionary.QUARK_FLAVOURS for q in h.quarks), h.name
         assert len(h.quarks) == (3 if h.kind == "baryon" else 2)
         ps = [P.particle(r) for r in dictionary.roots(h)]
         assert invariants.is_colourless(ps) and sum(p.triality for p in ps) % 3 == 0, h.name
-        assert dictionary.charge(h) == (1 if h.mcid > 0 else -1) * _pdg(abs(h.mcid)).charge and dictionary.baryon_number(h) == pdg_mc.baryon_number(h.mcid), h.name
         got, want = sorted(_quark_code(q) for q in h.quarks), sorted(pdg_mc.quarks(h.mcid))
         flavourless = lambda c: len(c) == 2 and c[0] == -c[1]
         assert got == want or (flavourless(got) and flavourless(want)), (h.name, got, want)
@@ -801,6 +793,12 @@ def test_every_reading_entry_points_at_the_package() -> None:
     """energy, momentum, angular momentum, mass, frequency, polarisation, phase, distance, own time, spin, parity, C,
     B, L, B - L, generation: each entry names a function or module of the package that reads it"""
     import importlib
+    expected = {
+        "energy", "momentum", "angular momentum", "mass", "frequency", "polarisation", "phase",
+        "distance", "own time", "spin", "parity", "charge conjugation", "baryon number",
+        "lepton number", "B - L", "generation",
+    }
+    assert expected <= set(dictionary.OBSERVABLES), sorted(expected - set(dictionary.OBSERVABLES))
     for n, (path, _) in dictionary.OBSERVABLES.items():
         parts = path.split(".")
         for i in range(len(parts), 0, -1):

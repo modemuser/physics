@@ -33,13 +33,14 @@ def test_e8s_golden_multiplication_squared_is_bdfs_inflation_of_e10s_tiling() ->
 def test_the_353_rings_grow_by_phi_to_the_eighth() -> None:
     """Target (BDF sec. VIII; Nemeth 2017): vertex completion in the {3,5,3} honeycomb from one icosahedron grows by
     N_(k+1)/N_k -> phi^8 (phi^8 + phi^-8 = 47), a power of the golden ratio, a Pisot number. Computed on the Coxeter
-    group [3,5,3] over Z[phi]; phi^8 is the eigenvalue of E8's Phi^8."""
+    group [3,5,3] over Z[phi] at layers=3 (asymptotic subleading transient O(phi^-16) ~ 4.5e-4, within 1e-3); phi^8 is
+    the eigenvalue of E8's Phi^8."""
     from physics.machine import tick
     rings = B.honeycomb_rings((3, 5, 3), layers=3)
     n = [sum(r.values()) for r in rings]
     target = alphabet.phi() ** 8
-    assert abs(n[-1] / n[-2] - target) / target < 1e-3, n
-    assert abs(B.largest_eigenvalue(B.golden_line_inflation(8, tick.applied())) - target) < 1e-9
+    assert abs(n[-1] / n[-2] - target) / target < 1e-3, n  # tolerance: finite layers=3 transient O(phi^-16) ~ 4.5e-4
+    assert abs(B.largest_eigenvalue(B.golden_line_inflation(8, tick.applied())) - target) < 1e-9  # tolerance: eigensolver float rounding
 
 
 def main() -> int:

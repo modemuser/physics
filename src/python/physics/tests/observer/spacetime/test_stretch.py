@@ -7,6 +7,7 @@ import os
 
 import numpy as np
 
+from physics.math.e8 import series
 from physics.modem import modulation
 from physics.observer.spacetime import stretch as St
 
@@ -18,24 +19,34 @@ ORDERS = {"tick, then s10..s16": TICK + UP, "tick, then s16..s10": TICK + UP[::-
 
 
 def test_forward_and_backward_sit_at_the_two_ends_of_the_links() -> None:
-    """Run 2412 (CRY-NEW-206): E16's turn stretches by lambda_16 = 1.3084090 (CRY-NEW-58); with the tick then s10..s16,
-    the forward-growing direction on the eight links is (lambda^-7, .., lambda^-1, 1) and the backward-growing one its
-    mirror (1, lambda^-1, .., lambda^-7): forward growth piles on the far links, backward growth on ours (n_1 = -delta to
-    n_4, E12's)."""
+    """Run 2412 (CRY-NEW-206): E16's turn stretches by lambda_16 = series.stretch_exact(16) (CRY-NEW-58); with the tick
+    then s10..s16, the forward-growing direction on the eight links is (lambda^-7, .., lambda^-1, 1) and the
+    backward-growing one its mirror (1, lambda^-1, .., lambda^-7): forward growth piles on the far links, backward growth
+    on ours (n_1 = -delta to n_4, E12's)."""
     lam, vp, vm = St.stretch_on_links(16, ORDERS["tick, then s10..s16"])
-    assert abs(lam - 1.3084090) < 1e-6
+    assert abs(lam - series.stretch_exact(16)) < 1e-12
     expect = np.array([lam ** (k - 7) for k in range(8)])
     assert np.allclose(np.abs(vp), expect, atol=1e-9) and np.allclose(np.abs(vm), expect[::-1], atol=1e-9)
 
 
 def test_which_end_is_ours_depends_on_the_order_above_the_stack() -> None:
     """The share of the forward-growing direction on our four links, by the order of the reflections above E9:
-    0.254, 0.667, 0.430, 0.746. With s16..s10 then the tick, three quarters of forward growth stays on our stage and
-    three quarters of backward growth goes to the other links (the hunch of run 2412); with the tick then s10..s16, the
-    reverse. The machine fixes the tick's order, not this one."""
-    shares = {k: round(St.share_on_stage(St.stretch_on_links(16, o)[1]), 3) for k, o in ORDERS.items()}
-    assert shares == {"tick, then s10..s16": 0.254, "tick, then s16..s10": 0.667,
-                      "s10..s16, then tick": 0.43, "s16..s10, then tick": 0.746}
+    1/(1 + lambda_16^4) with the tick then s10..s16, and its mirror lambda_16^4/(1 + lambda_16^4) with s16..s10 then
+    the tick (about three quarters of forward growth stays on our stage, three quarters of backward growth goes to the
+    other links, the hunch of run 2412). Reversed orders swap forward and backward shares. The machine fixes the tick's
+    order, not this one."""
+    lam = series.stretch_exact(16)
+    results = {k: St.stretch_on_links(16, o) for k, o in ORDERS.items()}
+    fwd = {k: St.share_on_stage(v[1]) for k, v in results.items()}
+    bwd = {k: St.share_on_stage(v[2]) for k, v in results.items()}
+    assert abs(fwd["tick, then s10..s16"] - 1 / (1 + lam ** 4)) < 1e-9
+    assert abs(fwd["s16..s10, then tick"] - lam ** 4 / (1 + lam ** 4)) < 1e-9
+    assert abs(fwd["tick, then s10..s16"] - bwd["s16..s10, then tick"]) < 1e-9
+    assert abs(fwd["tick, then s16..s10"] - bwd["s10..s16, then tick"]) < 1e-9
+    assert abs(bwd["tick, then s16..s10"] - fwd["s10..s16, then tick"]) < 1e-9
+    assert round(fwd["tick, then s16..s10"], 3) == 0.667
+    assert round(fwd["s10..s16, then tick"], 3) == 0.43
+    assert fwd["tick, then s10..s16"] < fwd["s10..s16, then tick"] < 0.5 < fwd["tick, then s16..s10"] < fwd["s16..s10, then tick"]
 
 
 def test_space_time_takes_its_tick_through_the_modem() -> None:

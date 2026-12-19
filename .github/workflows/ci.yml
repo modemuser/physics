@@ -133,7 +133,7 @@ jobs:
           to=$(( n * (${{ matrix.slice }} + 1) / 6 ))
           python3 -m physics.tests.run_all --from "$from" --first "$(( to - from ))"
 
-  # Level 2 (every measured table whole, the knock sweeps): nightly and by hand, never on a pull request.
+  # Level 2 (every measured table whole): nightly and by hand, never on a pull request.
   experiments-level-2:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

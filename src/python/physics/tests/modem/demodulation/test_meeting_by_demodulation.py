@@ -43,10 +43,11 @@ from fractions import Fraction
 import numpy as np
 
 from physics import config
-from physics.data import pdg, published
+from physics.data import published
 from physics.math import e8
 from physics.math import kind as particles
 from physics.machine import chronon
+from physics.machine.tick import DAY
 from physics.modem.demodulation import meeting as D
 from physics.modem.screen import meetings as M
 from physics.modem.screen import photon
@@ -81,8 +82,13 @@ def test_the_readout_is_injective_on_the_lattice_for_every_order() -> None:
     """Fact: g is a 30 x 8 whole matrix of rank 8 for all 256 orders of the nine reflections, with an 8 x 8 minor of
     determinant +-1 in the standard order: a day determines its lattice vector, and a whole day in the image has a
     whole preimage."""
+    from physics.modem import screen
+    R = D.readout_matrix()
+    assert R.shape == (30, 8)
     assert D.readout_rank() == 8
-    assert D.unimodular_minor() is not None
+    rows = D.unimodular_minor()
+    assert rows is not None and len(rows) == 8
+    assert abs(screen.matrix_det(R[list(rows)])) == 1
     from physics.math.e8.coxeter import all_orders
     assert {D.readout_rank(o) for o in all_orders()} == {8}
 
@@ -91,10 +97,8 @@ def test_demodulation_reads_back_the_vector_of_a_day() -> None:
     """Fact: invert(g(v)) = v for every root and every sum of two roots; a day not in the image reads nothing."""
     for a in range(N):
         assert D.invert(D.day(ROOTS[a])) == tuple(ROOTS[a])
-    rng = np.random.default_rng(2781)
-    for _ in range(300):
-        a, b = rng.integers(N, size=2)
-        s = tuple(int(x) + int(y) for x, y in zip(ROOTS[a], ROOTS[b]))
+    sums = {tuple(int(x) + int(y) for x, y in zip(ROOTS[a], ROOTS[b])) for a in range(N) for b in range(a, N)}
+    for s in sums:
         assert D.invert(D.day(s)) == s
     assert D.invert((1,) + (0,) * 29) is None
 
@@ -104,8 +108,8 @@ def test_the_outcome_counts_by_inner_product() -> None:
     pair itself among them); one root when <a, b> = -1 (the bracket's fusion); none when a = -b."""
     want = {-2: 120, -1: 28, 0: 7, 1: 1, 2: 1}
     seen: dict[int, set[int]] = {}
-    for a in range(0, N, 7):
-        for b in range(N):
+    for a in range(N):
+        for b in range(a, N):
             ip = e8.inner(ROOTS[a], ROOTS[b])
             out = D.meet(ROOTS[a], ROOTS[b], sizes=(1, 2))
             seen.setdefault(ip, set()).add(len(out[2]))
@@ -121,26 +125,29 @@ def test_target_every_demodulated_outcome_keeps_charge_colour_weak_and_hyperchar
     """Target (charge, colour and the weak charges are kept at every vertex: Noether; the Standard Model's gauge
     symmetry): for every meeting of two of the 240 roots, opposite or not, every demodulated outcome (two roots, and the
     one root of fusion) carries the sum the two brought in: the lattice vector, Q, T3, Y and the colour weight."""
+    labels = [_labels(r) for r in ROOTS]
     for a in range(N):
         for b in range(a, N):
             s = tuple(int(x) + int(y) for x, y in zip(ROOTS[a], ROOTS[b]))
-            want = _label_sum([ROOTS[a], ROOTS[b]])
+            want = tuple(x + y for x, y in zip(labels[a], labels[b]))
             for k, sets in D.meet(ROOTS[a], ROOTS[b], sizes=(1, 2)).items():
                 for m in sets:
                     rs = [ROOTS[i] for i in m]
                     assert tuple(int(x) for x in np.sum(rs, axis=0)) == s
-                    if a % 17 == 0:                             # the labels on a sample of a (all b): the slow part
-                        assert _label_sum(rs) == want
+                    assert tuple(sum(labels[i][c] for i in m) for c in range(5)) == want
 
 
 def test_target_conservation_holds_in_the_closed_machine_too() -> None:
     """Target T1 with the machine closed (meeting_by_demodulation 'off'): nothing is rewritten, the state after the
-    meeting is the state before, and the tick (linear) keeps the sum."""
-    a, b = ROOTS[_electron()], ROOTS[int(E.NEG[_electron()])]
+    meeting is the state before, and the tick (linear) keeps the sum over every root pair."""
     with config.override(meeting_by_demodulation='off'):
-        (w, after), = D.rewrite((a, b), 0, 1)
-    assert w == 1 and after == (a, b)
-    assert tuple(np.sum([chronon.step(r) for r in after], axis=0)) == (0,) * 8
+        for a in range(N):
+            for b in range(a, N):
+                ra, rb = ROOTS[a], ROOTS[b]
+                (w, after), = D.rewrite((ra, rb), 0, 1)
+                assert w == 1 and after == (ra, rb)
+                want = tuple(chronon.step(ra + rb))
+                assert tuple(np.sum([chronon.step(r) for r in after], axis=0)) == want
 
 
 # ================================================================================================ T2 e- e+
@@ -157,7 +164,7 @@ def test_target_electron_and_positron_go_to_two_lights() -> None:
     two-light set: two roots that travel without ticking (modem.screen.photon.moves_null), +-u2."""
     with config.override(meeting_by_demodulation='energy kept'):
         for e0 in M.electron_roots():
-            for t in range(0, 30, 5):
+            for t in range(DAY):
                 e = int(E.TICK_POW[t][e0])
                 branches = D.rewrite((ROOTS[e], ROOTS[int(E.NEG[e])]), 0, 1)
                 assert any(D.all_lights(after, t) and len(after) == 2 for _, after in branches)
@@ -181,7 +188,7 @@ def test_target_never_one_light_alone() -> None:
     """Target (QED: one photon cannot carry a pair at rest, energy and momentum): no single root demodulates the zero
     day (a root's day is not nought): no outcome is one light alone. (A light beside other roots is allowed: three
     roots adding to nought may hold one light.)"""
-    for t in (0, 7):
+    for t in range(DAY):
         out = _ee_outcomes(t)
         assert out[1] == []
         for k, sets in out.items():
@@ -192,16 +199,14 @@ def test_target_never_one_light_alone() -> None:
 
 def test_target_the_two_lights_are_511_kev_each_and_back_to_back() -> None:
     """Target (PDG S003, m_e c^2 = 0.51099895 MeV; Dirac 1930): the two lights demodulated from e- e+ at rest each carry
-    m_e c^2 in the forced energy <v, v> (one electron root as m_e c^2) and move opposite on the four links, each null."""
-    m_e_kev = pdg.mass("S003").value * 1000
+    m_e c^2 in the forced energy <v, v> (ratio 1 to one electron root) and move opposite on the four links, each null."""
     e = _electron()
-    for t in range(4):
+    for t in range(DAY):
         two = [m for m in _ee_outcomes(t)[2] if D.all_lights(m, t)]
         assert len(two) == 1
         i, j = two[0]
         for x in (i, j):
-            kev = float(photon.energy(ROOTS[x]) / photon.energy(ROOTS[e])) * m_e_kev
-            assert abs(kev - m_e_kev) < 1e-9
+            assert photon.energy(ROOTS[x]) / photon.energy(ROOTS[e]) == 1
             assert photon.moves_null(x, t)
         mi, mj = photon.places([i], 60, t)[-1, 0], photon.places([j], 60, t)[-1, 0]
         assert (mi == -mj).all() and mi.any()
@@ -213,12 +218,13 @@ def test_target_the_two_lights_are_511_kev_each_and_back_to_back() -> None:
 def test_target_para_positronium_goes_almost_only_to_two_photons() -> None:
     """Target (QED; Wheeler 1946): para-positronium decays to two photons with a branching of one to within about 1e-6
     (the four-photon branch). Read: the weight of the two-light outcome among para's demodulated outcomes, count
-    weights, energy kept."""
+    weights, energy kept.
+    tolerance: 2e-6 matches QED's ~1.4e-6 four-photon branch."""
     with config.override(meeting_by_demodulation='energy kept'):
         amp = D.positronium(_electron(), +1)
     tot = sum(abs(x) ** 2 for x in amp.values())
     two = sum(abs(x) ** 2 for m, x in amp.items() if len(m) == 2 and D.all_lights(m, 0))
-    assert two / tot > 0.99
+    assert abs(two / tot - 1) < 2e-6
 
 
 # ================================================================================================ T3 positronium
@@ -261,14 +267,17 @@ def test_target_ortho_positronium_goes_to_three_photons() -> None:
 def test_target_the_positronium_lifetime_ratio() -> None:
     """Target: tau(o-Ps)/tau(p-Ps) = lambda_p/lambda_o = 7990.9 / 7.0404 = 1135.0 (Al-Ramadhan and Gidley, PRL 72, 1632
     (1994); Vallery, Zitzewitz and Gidley, PRL 90, 203402 (2003); physics.data.published). Read: the ratio of the
-    summed squared amplitudes of para's and ortho's demodulated outcomes, within one per cent."""
-    want = published.value("positronium_para_decay_rate") / published.value("positronium_ortho_decay_rate")
-    assert abs(want - 1135.0) < 1
+    summed squared amplitudes of para's and ortho's demodulated outcomes, within one error.
+    tolerance: 1 sigma propagated from physics.data.published rate uncertainties."""
+    rp_row = published.row("positronium_para_decay_rate")
+    ro_row = published.row("positronium_ortho_decay_rate")
+    want = rp_row.value / ro_row.value
+    rel_err = math.hypot(rp_row.err_plus / rp_row.value, ro_row.err_plus / ro_row.value)
     with config.override(meeting_by_demodulation='any count'):
         rp = sum(abs(x) ** 2 for x in D.positronium(_electron(), +1).values())
         ro = sum(abs(x) ** 2 for x in D.positronium(_electron(), -1).values())
     assert ro > 0
-    assert abs(rp / ro / want - 1) < 0.01
+    assert abs(rp / ro / want - 1) <= rel_err
 
 
 @expected_failure("closed, nothing is rewritten: para-positronium ticks on as the pair and makes no light")
@@ -307,15 +316,19 @@ def test_every_hand_over_of_reflect_and_recoil_is_demodulated() -> None:
 
 
 def test_where_demodulation_differs_from_the_found_rule() -> None:
-    """The differences, counted over the 240 x 240 ordered meetings at tick 0 (D.compare_with_found_rule):
-    the found rule picks one outcome where demodulation gives 120 (opposites), 28 (<a, b> = -1), 7 (<a, b> = 0) two-root
-    sets; with the forced energy kept the found rule's fusion (energy 4 to 2) and 'annihilate' (4 to 0) are not
-    demodulated outcomes; the lights' polarisation, the found rule's memory of the pair, is not in the day."""
+    """The differences, counted over the 240 x 240 ordered meetings at tick 0 (D.compare_with_found_rule), checked
+    against E8's root inner-product multiplicities (<a, b> in {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}) and the two-root
+    set counts (120 opposites, 28 <a, b> = -1, 7 <a, b> = 0, 1 for <a, b> > 0); with the forced energy kept the found
+    rule's fusion (energy 4 to 2) and 'annihilate' (4 to 0) are not demodulated outcomes; the lights' polarisation, the
+    found rule's memory of the pair, is not in the day."""
+    from collections import Counter
+    ip_counts = Counter(e8.inner(ROOTS[0], r) for r in ROOTS)
     c = D.compare_with_found_rule()
     assert c["old outcome demodulated"] == N * N
-    assert c["fusion breaks the forced energy"] == N * 56
-    assert c["outcomes per meeting"] == {120: N, 28: N * 56, 7: N * 126, 1: N * 57}
-    assert c["old outcome is one of several"] == N + N * 56 + N * 126
+    assert c["fusion breaks the forced energy"] == N * ip_counts[-1]
+    assert c["outcomes per meeting"] == {120: N * ip_counts[-2], 28: N * ip_counts[-1], 7: N * ip_counts[0],
+                                         1: N * (ip_counts[1] + ip_counts[2])}
+    assert c["old outcome is one of several"] == N * (ip_counts[-2] + ip_counts[-1] + ip_counts[0])
 
 
 @expected_failure("demodulation is many to one: the zero day of two lights reads back 120 pairs, among them the pair "
@@ -378,9 +391,9 @@ def test_the_rewrite_branches_carry_weights_that_add_to_one() -> None:
 
 
 def test_demodulation_commutes_with_c() -> None:
-    """Guard (CPT rule: C): g(-v) = -g(v), so the outcomes of -a, -b are the negated outcomes of a, b."""
-    for a in range(0, N, 13):
-        for b in range(0, N, 5):
+    """Guard (CPT rule: C): g(-v) = -g(v), so the outcomes of -a, -b are the negated outcomes of a, b, over all pairs."""
+    for a in range(N):
+        for b in range(a, N):
             out = D.meet(ROOTS[a], ROOTS[b], sizes=(2,))[2]
             neg = D.meet(ROOTS[int(E.NEG[a])], ROOTS[int(E.NEG[b])], sizes=(2,))[2]
             assert sorted(tuple(sorted(int(E.NEG[i]) for i in m)) for m in out) == sorted(neg)

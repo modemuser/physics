@@ -57,23 +57,29 @@ def test_the_walks_kinetic_energy_only_crosses_between_the_sublattices() -> None
 
 
 def test_hydrogen_levels_and_lines_from_light_kernel() -> None:
+    """Target (Bohr 1913; run 2276): exact Bohr ratios E_n/E_1 = 1/n^2 (2p -> 1/4, 3p/3d -> 1/9), Lyman-alpha
+    (1 - 1/4 = 3/4), and Balmer-alpha ((1/4 - 1/9)/(1/4) = 5/9) from the walk with light's kernel on boxes
+    (a_B, L) = (3, 192), (4, 256) and 1/a_B^2 continuum extrapolation (SLOW, ~2+ min).
+    tolerance: 0.005/0.0025/0.0015/0.006 on a_B=4 cover O(1/a_B^2) lattice-core and box-truncation residuals; 0.002/0.001/0.002 on extrapolated 2p/3d/Balmer cover O(1/a_B^4) residuals; 0.02 on Lyman-alpha covers the 1s lattice-core shift."""
     res = kernel.run_hydrogen_from_light(cases=((3.0, 192), (4.0, 256)))
     row4 = res["rows"][1]
-    assert abs(float(row4["E_2p_over_E1"]) - 0.25) < 0.005
-    assert abs(float(row4["E_3p_over_E1"]) - 1.0 / 9.0) < 0.0025
-    assert abs(float(row4["E_3d_over_E1"]) - 1.0 / 9.0) < 0.0015
-    assert abs(float(row4["balmer_alpha_over_limit"]) - 5.0 / 9.0) < 0.006
+    assert abs(float(row4["E_2p_over_E1"]) - 1 / 4) < 0.005
+    assert abs(float(row4["E_3p_over_E1"]) - 1 / 9) < 0.0025
+    assert abs(float(row4["E_3d_over_E1"]) - 1 / 9) < 0.0015
+    assert abs(float(row4["balmer_alpha_over_limit"]) - 5 / 9) < 0.006
     ex = res["extrapolated_1_over_aB2"]
-    assert abs(float(ex["E_2p_over_E1"]) - 0.25) < 0.002
-    assert abs(float(ex["E_3d_over_E1"]) - 1.0 / 9.0) < 0.001
-    assert abs(float(ex["lyman_alpha_over_limit"]) - 0.75) < 0.02
-    assert abs(float(ex["balmer_alpha_over_limit"]) - 5.0 / 9.0) < 0.002
+    assert abs(float(ex["E_2p_over_E1"]) - 1 / 4) < 0.002
+    assert abs(float(ex["E_3d_over_E1"]) - 1 / 9) < 0.001
+    assert abs(float(ex["lyman_alpha_over_limit"]) - 3 / 4) < 0.02
+    assert abs(float(ex["balmer_alpha_over_limit"]) - 5 / 9) < 0.002
 
 
 def test_bohrs_2p_3d_and_balmer_from_the_light_kernel_on_small_boxes() -> None:
-    """Target: Bohr's levels E_2p/E_1 = 1/4, E_3d/E_1 = 1/9 and the Balmer line (E_3 - E_2)/E_2 = 5/9, reached by the
+    """Target (Bohr 1913): E_2p/E_1 = 1/4, E_3d/E_1 = 1/9 and the Balmer line (E_3 - E_2)/E_2 = 5/9, reached by the
     walk with light's kernel and charges (run 2276), extrapolated in 1/a_B^2 from a_B = 2 and 3 (boxes 96, 128), within
-    one per cent. The fast form of the slow test above (a_B = 3, 4); the 1s and the Lyman line sit in the lattice core."""
+    one per cent. Fast level-1 pin of SLOW test_hydrogen_levels_and_lines_from_light_kernel (a_B = 3, 4); the 1s and
+    Lyman line sit in the lattice core.
+    tolerance: 0.01 (1 per cent) covers O(1/a_B^4) and finite-box residuals on the small-box (a_B = 2, 3) extrapolation."""
     ex = kernel.run_hydrogen_from_light(cases=((2.0, 96), (3.0, 128)))["extrapolated_1_over_aB2"]
     for key, bohr in (("E_2p_over_E1", 1 / 4), ("E_3d_over_E1", 1 / 9), ("balmer_alpha_over_limit", 5 / 9)):
         assert abs(float(ex[key]) / bohr - 1) < 0.01, (key, ex[key], bohr)

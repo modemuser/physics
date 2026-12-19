@@ -11,6 +11,10 @@ SLOW: list[str] = []
 
 
 def test_alpha_candidates_exact_values() -> None:
+    """Exact candidate meeting rates (run 2277): lambda_12 is the largest eigenvalue modulus of the E12 = T(2, 3, 9)
+    Coxeter element from e12_coxeter_stretch() (computed from the 12x12 Cartan matrix in float64, hence the 1e-8
+    tolerance); C1, C2 and k_meet_chi0 are exact Fraction counts over the 10 left electrons (e_L) and 5 right
+    electrons (-chi)."""
     res = coupling.run_alpha_candidates()
     assert abs(float(res["lambda_12"]) - 1.2612309611) < 1e-8
     e_l = res["left_electron_eL"]

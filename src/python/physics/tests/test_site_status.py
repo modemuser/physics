@@ -43,9 +43,10 @@ def test_iaea_status_matches_package() -> None:
 
 
 def test_nist_status_matches_package() -> None:
+    """Verify build_nist_data() matches physics.data.nist, valence configurations, Dirac hydrogen ratios, and Rydberg scale.
+    tolerance: HF.first_ionization(1) vs CODATA Rydberg (< 1e-8 eV) covers finite 34-exponent radial grid discretization (~1.4e-10 eV)."""
     import math
     from physics import config
-    from physics.modem.projection import lens
     bs: Any = _load_status_builder()
     nist: dict[str, Any] = bs.build_nist_data(str(ROOT), include_hf=False)
     ie = AM.ionization_energies(0)
@@ -57,27 +58,36 @@ def test_nist_status_matches_package() -> None:
         == {k: v for k, v in AV.measured_configuration(z).items() if v}
     )
     assert nist["config_exact_count"] == exact
-    assert abs(float(HF.first_ionization(1)) - codata.value("Rydberg constant times hc in eV")[0]) < 1e-6
+    # tolerance: finite 34-exponent basis / radial grid discretization (~1.4e-10 eV) against CODATA Rydberg
+    assert abs(float(HF.first_ionization(1)) - codata.value("Rydberg constant times hc in eV")[0]) < 1e-8
     alpha = float(config.get("alpha_em"))
     lim = AM.limit("H I").x
     b1_meas = lim - AM.level("H I", "1s", "1/2").x
-    b1_lens = lens.seen_binding(1.0, math.atanh(lens.level_speed(1, 0.5, alpha)))
+    # Independent analytic Dirac Coulomb binding energy at j = 1/2 (kappa = 1):
+    # E_{n,1/2} / m = (1 + alpha^2 / (n - 1 + sqrt(1 - alpha^2))^2)^(-1/2), B = m - E
+    gamma = math.sqrt(1.0 - alpha * alpha)
+    b1_dirac = 1.0 - gamma
     cfg_by_n = {1: "1s", 2: "2p", 3: "3p", 4: "4p", 5: "5p", 6: "6p"}
     for row in nist["hydrogen_shells"]:
         n = int(row["n"])
         cfg = cfg_by_n[n]
         assert row["config"] == cfg and row["J"] == "1/2"
         expected_meas = (lim - AM.level("H I", cfg, "1/2").x) / b1_meas
-        expected_pkg = lens.seen_binding(1.0, math.atanh(lens.level_speed(n, 0.5, alpha))) / b1_lens
+        bn_dirac = 1.0 - (1.0 + (alpha / (n - 1 + gamma)) ** 2) ** -0.5
+        expected_dirac_ratio = bn_dirac / b1_dirac
         assert abs(float(row["ratio_to_B1"]) - expected_meas) < 1e-12
-        assert abs(float(row["package_ratio"]) - expected_pkg) < 1e-12
+        assert abs(float(row["package_ratio"]) - expected_dirac_ratio) < 1e-10
+        assert abs(float(row["package_ratio"]) - 1.0 / (n * n)) < alpha * alpha
 
 
 def test_pdg_and_open_problems_match_registry() -> None:
     import json
     import re
+    from physics.observer.particles import pdg_views
     bs: Any = _load_status_builder()
     pdg_disk = cast(dict[str, Any], json.loads((ROOT / "sheets" / "pdg.json").read_text(encoding="utf-8")))
+    pdg_live = pdg_views.to_json()
+    assert pdg_live == pdg_disk
     pdg: dict[str, Any] = bs.build_pdg_data(str(ROOT))
     assert pdg == pdg_disk
     assert pdg["chart"] == "pdg" and pdg["status"] == "computed"

@@ -46,10 +46,15 @@ _ALL = list(O.orientations())
 def test_the_split_by_the_sign_of_the_signed_day_vector() -> None:
     """Batch 12's 96 / 160 (CRY-1100) is the sign of b_T against an orientation of the tick's objects; the split the
     order itself carries is the stack's sign, 128 / 128, an order against its reverse. Under either sign the names
-    carried by g do not change: theta and its ring keep their names in all 256."""
+    carried by g do not change: theta and its rings (and -theta's ring) keep their carried kinds in all 256."""
     assert Counter(O.stack_sign(o) for o in _ALL)[1] == 128
+    k_theta = kind.particle(Root(THETA)).kind
+    k_neg = kind.particle(Root(-x for x in THETA)).kind
     for o in _ALL:
-        assert O.carried_kind(Root(THETA), o) == kind.particle(Root(THETA)).kind
+        p_ring, m_ring = O.theta_rings(o)
+        assert len(p_ring) == 30 and len(m_ring) == 30
+        assert all(O.carried_kind(r, o) == k_theta for r in p_ring)
+        assert all(O.carried_kind(r, o) == k_neg for r in m_ring)
 
 
 def main() -> int:

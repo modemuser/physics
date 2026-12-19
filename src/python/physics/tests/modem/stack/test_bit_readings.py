@@ -61,7 +61,7 @@ def test_the_own_time_of_a_tick_is_the_part_across_the_reader() -> None:
     s_theta moves the chronon by g theta = 2 h theta, twice its distance h theta to the mirror). Computed from the vector
     itself: <x_perp, x_perp>/2 = 1 - h^2, on every tick of every root. So tau^2 is not chosen: it is the half-norm of the
     part of the chronon across the reader, and it is never negative."""
-    for r in ROOTS[::7] + _SIXTY[:4]:
+    for r in ROOTS:
         g = readout.bits(r)
         for t in range(tick.DAY):
             h, across = B.along_and_across(r, t)
@@ -197,9 +197,9 @@ def test_the_cosine_tick_is_the_link_body_with_speed_and_own_time_swapped() -> N
 
 def test_every_step_on_the_screen_is_null_and_zigzags_are_space_like_for_all() -> None:
     """On the screen (modem.point) each tick's step g n_j is null for every g (0 and 2 included): per tick the screen's
-    form sees no tick faster than light. Over two ticks a zigzag u = n_a - n_b is space-like (<u, u> = 2) for the 180 as
-    well: the space-like windows of run 2767 are not the 60's alone; every reading scales <u, u> by v^2/g^2 and keeps
-    its sign."""
+    form sees no tick faster than light. Over two ticks a zigzag u = n_a - n_b is space-like (<u, u> = 2) for 160 of
+    the 180 ordinary roots as well: the space-like windows of run 2767 are not the 60's alone; every reading scales
+    <u, u> on the 180 by v^2/g^2 and keeps its sign on all 240."""
     import numpy as np
     from physics.modem import modem as M
     eta = np.diag([-1.0, 1.0, 1.0, 1.0])
@@ -207,14 +207,29 @@ def test_every_step_on_the_screen_is_null_and_zigzags_are_space_like_for_all() -
         for j in range(4):
             p = M.point(tuple(g * int(k == j) for k in range(4)))
             assert abs(p @ eta @ p) < 1e-12
+    whole_ivs = {}
     ordinary_space_like = 0
     for r in ROOTS:
-        if r in _SIXTY:
-            continue
-        path = Z.link_path(r, 2 * tick.DAY)
-        if any(Z.interval(tuple(a - b for a, b in zip(path[t + 2], path[t]))) > 0 for t in range(2 * tick.DAY - 1)):
+        path = Z.link_path(r, 2 * tick.DAY, reading="whole")
+        ivs = [Z.interval(tuple(a - b for a, b in zip(path[t + 2], path[t]))) for t in range(2 * tick.DAY - 1)]
+        whole_ivs[r] = ivs
+        if r not in _SIXTY and any(iv == 2 for iv in ivs):
             ordinary_space_like += 1
-    assert ordinary_space_like > 0
+    assert ordinary_space_like == 160
+    for reading in B.READINGS:
+        scale = B.velocity(1, reading) ** 2
+        seen_sl = set()
+        for r in ROOTS:
+            path = Z.link_path(r, 2 * tick.DAY, reading=reading)
+            for t in range(2 * tick.DAY - 1):
+                iv = Z.interval(tuple(a - b for a, b in zip(path[t + 2], path[t])))
+                w = whole_ivs[r][t]
+                assert (iv > 0) == (w > 0) and (iv < 0) == (w < 0)
+                if r not in _SIXTY:
+                    assert iv == scale * w
+                    if iv > 0:
+                        seen_sl.add(iv)
+        assert seen_sl == {2 * scale}
 
 
 # ---------------------------------------------------------------------------------------------------- 4. both levels

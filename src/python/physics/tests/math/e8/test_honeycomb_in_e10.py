@@ -109,6 +109,7 @@ def test_its_discriminant_form_is_z11_with_a_non_residue() -> None:
     assert u.denominator == 1 and pow(int(u), 5, 11) == 10                 # Euler's criterion: a non-residue
     gauss = sum(np.exp(1j * alphabet.half_turn() * float(q * k * k)) for k in range(11))
     want = 11 ** 0.5 * np.exp(1j * alphabet.turn() * 6 / 8)
+    # tolerance: 1e-9 allows complex float64 np.exp summation rounding across the 11 terms
     assert abs(gauss - want) < 1e-9
 
 
@@ -173,11 +174,28 @@ def test_target_353_acts_on_e10s_hyperbolic_space_inside_w_e10() -> None:
 
 def test_the_seed_icosahedrons_group_keeps_every_ring() -> None:
     """Fact (BDF sec. IV; Coxeter): vertex completion from one icosahedron commutes with the icosahedron's group
-    [3,5] = <s_0, s_1, s_2> (order 120): every ring is kept by it. It holds rotations of order 5 (s_1 s_2), 3 (s_0 s_1)
+    [3,5] = <s_0, s_1, s_2> (order 120): every ring is kept by it. Ring 1 has 20 face-adjacent (type-3) plus
+    12 * (12 - 1 - 5) = 72 vertex-only (type-1) tiles = 92; on B_1's boundary, 30 + 12 * 20 = 270 internal faces
+    leave 92 * 20 - 20 - 2 * 270 = 1280 exposed faces and 240 boundary edges on 2 Ring-1 tiles, giving 240 type-4,
+    800 type-3, and 3372 type-1 Ring-2 tiles = 4412. The seed group holds rotations of order 5 (s_1 s_2), 3 (s_0 s_1)
     and 2 (s_0 s_2); each fixes an axis through the seed's centre whose two ends on the boundary sphere are centres of
     the pattern: twelve five-fold (D5) points, twenty three-fold, thirty two-fold (the icosahedron's axes)."""
+    v_ico, e_ico, f_ico = 12, 30, 20                      # {3,5} icosahedron
+    f_vf, e_vf, v_vf = 12, 30, 20                         # {5,3} dodecahedral vertex figure (12 cells/vertex)
+    r1_type3 = f_ico                                      # 20 face-adjacent tiles
+    r1_type1 = v_ico * (f_vf - 1 - 5)                     # 12 vertices * 6 vertex-only tiles = 72
+    r1_total = r1_type3 + r1_type1                        # 92
+    internal_r1_faces = e_ico + v_ico * (e_vf - 5 - 5)    # 30 (type-3,type-3) + 12*20 touching 1 seed vertex = 270
+    exposed_faces = r1_total * f_ico - f_ico - 2 * internal_r1_faces
+    r2_type4 = v_ico * (e_vf - 5 - 5)                     # 240 boundary edges shared by 2 Ring-1 tiles
+    r2_type3 = exposed_faces - 2 * r2_type4               # 800 remaining exposed faces
+    b1_incidences = r1_type3 * (v_ico - 3) + r1_type1 * (v_ico - 1)
+    b1_boundary_verts = b1_incidences - e_ico * 3 - v_ico * (v_vf - 10) * 2
+    r2_incidences = f_vf * b1_boundary_verts - b1_incidences
+    r2_type1 = r2_incidences - 3 * r2_type3 - 4 * r2_type4
+    r2_total = r2_type4 + r2_type3 + r2_type1             # 4412
     rings = H.ring_tiles(HONEYCOMB, layers=2)
-    assert [len(r) for r in rings] == [92, 4412]
+    assert [len(r) for r in rings] == [r1_total, r2_total]
     for i in range(3):
         assert H.ring_kept_by(HONEYCOMB, rings, (i,))
     assert H.group_word_order(HONEYCOMB, (1, 2)) == 5

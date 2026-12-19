@@ -268,13 +268,9 @@ TRIPLES = {"charged leptons": ("S003", "S004", "S035"), "up type": ("Q002", "Q00
 
 def test_the_modems_family_splits() -> None:
     """One round, no tuning; each reading as it stands (no power chosen to relate it to a mass). The modem's splits are
-    two equal and one apart: the family weights on the screen (9 phi + 8)/5, the pair roots on the screen phi^4 (their
-    squared pieces (2/5) phi^2 at neighbours and (2/5) phi^-2 two apart), the right and the weak A2 taken as the family
+    two equal and one apart: the family weights on the screen (9 phi + 8)/5 (test_the_families_split_two_and_one_on_the_screen),
+    the pair roots on the screen phi^4 (test_family_roots_on_the_screen), and the right and the weak A2 taken as the family
     5/2 on the day (a fact of the package; that the measured triples' steps are among them is the target below)."""
-    n = {j: FS.piece_norms(v)[FS.SCREEN] for j, v in FS.family_weights().items()}
-    assert FS.in_phi(n[1] / n[2]) == (Fraction(8, 5), Fraction(9, 5))
-    near, far = (FS.piece_norms(FS.family_roots(j, (dictionary.kind_of_name("L"),))[0].root)[FS.SCREEN] for j in (1, 2))
-    assert sp.simplify(near / far - PHI ** 4) == 0
     for name in ("right", "weak"):
         e = sorted(set(FS.triangle_energies(name)[0]))
         assert len(e) == 2 and e[1] / e[0] == Fraction(5, 2), (name, e)
@@ -283,7 +279,8 @@ def test_the_modems_family_splits() -> None:
 @expected_failure("the modem splits the families two and one only, and below every measured step (run 2602)")
 def test_the_family_mass_ratios_come_from_the_package() -> None:
     """Target (PDG): each measured triple's two steps ln(m_2/m_1), ln(m_3/m_2) equal two of the modem's family splits
-    (as they stand, no power chosen), to one per cent."""
+    (as they stand, no power chosen), to one per cent.
+    tolerance: rel_tol=0.01 is a 1% tree-level step-ratio criterion (running ignored; PDG errors are at most ~0.5% on ln(m_c/m_u))."""
     logs = [math.log(float((9 * PHI + 8) / 5)), math.log(float(PHI ** 4)), math.log(float(Fraction(5, 2)))]
     for name, ids in TRIPLES.items():
         m = [PM.mass(i).value for i in ids]

@@ -78,7 +78,7 @@ def test_area_on_the_screen_links_crossing_shells_and_spheres() -> None:
     lim = SB.sphere_link_density_limit()
     assert abs(lim - math.sqrt(3.0) / 2.0) < 1e-15
     assert abs(SB.sphere_link_density_per_link_area() - 3.0 * math.sqrt(3.0) / 2.0) < 1e-15
-    assert abs(densities[-1] / lim - 1.0) < 0.02
+    assert abs(densities[-1] / lim - 1.0) < 0.02  # tolerance: 2% covers O(1/R) BCC lattice sphere-boundary discretization error at R = 30 (+1.04%)
 
     assert H.sphere_area_coeff(12 - 9) == (Fraction(4), 1)
     assert H.sphere_area_coeff(16 - 9) == (Fraction(16, 15), 3)
@@ -139,7 +139,7 @@ def test_information_on_the_screen_surface_bits_against_area_over_four() -> None
 
     cross_30, _ = SB.sphere_crossing_links(30.0)
     num_nats_per_link_area = cross_30 * math.log(2.0) / (2.0 * turn() * 30.0 ** 2 / 3.0)
-    assert abs(num_nats_per_link_area / ratios["sphere_nats_per_link_area_at_1bit_per_link"] - 1.0) < 0.02
+    assert abs(num_nats_per_link_area / ratios["sphere_nats_per_link_area_at_1bit_per_link"] - 1.0) < 0.02  # tolerance: 2% covers O(1/R) BCC lattice sphere-boundary discretization error at R = 30 (+1.04%)
 
     assert abs(information.phase_bits((-1, -1, -1, 0)) - math.log2(5.0)) < 1e-12
     assert abs(information.phase_bits((0, 0, 0, 0)) - math.log2(21.0)) < 1e-12
@@ -230,7 +230,7 @@ def test_c_at_the_lens_keeps_null_cone_and_local_speed_one() -> None:
     """At the lens of depth y: screen boosts keep the null cone dt^2 - |dx|^2 = 0 for single-link moves (c = 1),
     local proper light speed d ell / d tau = 1, while coordinate light speed is N/psi^2 = e^{-4y} cosh^2 y."""
     eta = np.diag([-1.0, 1.0, 1.0, 1.0])
-    for a in ROOTS[::12]:
+    for a in ROOTS:
         c_null = Mm.move([a], 1)
         for y in (0.0, 0.35, -0.8):
             d2 = observer.seen_displacement(c_null, y)

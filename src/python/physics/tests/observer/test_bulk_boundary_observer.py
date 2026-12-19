@@ -20,8 +20,14 @@ def test_target_the_lens_step_is_a_discrete_weyl_transformation_of_e12s_boundary
     (a power of lambda_12 then lies in lambda_+'s quadratic field)."""
     from physics import observer
     step = observer.structural_observer(12, k=1).y - observer.structural_observer(12, k=0).y
-    assert abs(math.exp(step) - S.stretch_exact(12)) < 1e-9
-    assert S.salem_degree(12) == B.charpoly(B.letter_inflation_matrix(9, 3)).degree()
+    lam12 = math.exp(step)
+    assert abs(lam12 - S.stretch_exact(12)) < 1e-9
+    M = B.letter_inflation_matrix(9, 3)
+    lam_plus = B.largest_eigenvalue(M)
+    assert B.is_pisot(B.charpoly(M))
+    # If lambda_12^a = lambda_+^b (a, b >= 1), then every conjugate z != lambda_12 of lambda_12 has |z|^a < 1
+    # (lambda_+ is a Pisot unit, so its only other conjugate has modulus < 1), making lambda_12 Pisot too.
+    assert B.is_pisot(S.salem_factor(12))
 
 
 def main() -> int:

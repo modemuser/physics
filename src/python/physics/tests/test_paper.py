@@ -34,7 +34,7 @@ ROOTS = e8.ROOTS
 
 # ---------------------------------------------------------------- Part I: what is counted
 def test_storeys_roots_and_weyl_orders_CRY_1471():
-    assert [len(e8.storey_roots(n)) for n in range(1, 9)] == [2, 4, 8, 20, 40, 72, 126, 240]
+    """Storey Weyl orders and orbit sizes (storey root counts are tested in math/e8/test_series_overview.py::test_roots_finite_to_e8_then_infinite_and_imaginary)."""
     assert [e8.weyl_order(n) for n in range(1, 9)] == [2, 4, 12, 120, 1920, 51840, 2903040, 696729600]
     assert [e8.storey_orbit_sizes()[n] for n in (5, 6, 7, 8)] == [16, 27, 56, 240]
 
@@ -57,14 +57,14 @@ def test_day_vector_and_norm_CRY_056():
 def test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056():
     W30 = np.linalg.matrix_power(tick.tick_matrix(), 30)
     assert (W30 == e8.I8).all()
-    for r in ROOTS[::7]:
+    for r in ROOTS:
         assert levels.stack_level_after(r, 30) == -day_sums.day_sum(r)
         assert levels.level_after(r, 30) == -day_sums.day_sum(r)
 
 
 def test_bits_shift_by_one_under_W_CRY_1480():
     w = tick.tick_matrix()
-    for r in ROOTS[::5]:
+    for r in ROOTS:
         g, g1 = readout.bits(r), readout.bits(e8.act(w, r))
         assert g1 == g[1:] + g[:1]
     assert len({readout.bits(r) for r in ROOTS}) == 240          # the 30 bits differ for all 240 roots
@@ -168,14 +168,15 @@ def test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010():
 
 
 def test_E8_mass_ratios_CRY_563():
-    r = e8.e8_mass_ratios()
-    for a, b in zip(r, [1, 1.618, 1.989, 2.405, 2.956, 3.218, 3.891, 4.783]):
-        assert abs(a - b) < 6e-4
+    """Zamolodchikov (1989) E8 mass ratios: delegates to canonical laws/test_established.py::test_H_042_zamolodchikov_eight_E8_masses."""
+    from physics.tests.laws import test_established
+    test_established.test_H_042_zamolodchikov_eight_E8_masses()
 
 
 def test_koide_two_thirds_for_every_phase_CRY_664():
-    for d in (0.0, 0.1, 2 / 9, 1.0, 2.5):
-        assert abs(projection.koide_ratio(d) - 2 / 3) < 1e-12
+    """Koide Q = 2/3 for every phase: delegates to canonical laws/test_established.py::test_H_089_koide_Q_two_thirds_alone."""
+    from physics.tests.laws import test_established
+    test_established.test_H_089_koide_Q_two_thirds_alone()
 
 
 # ---------------------------------------------------------------- Part II: the map
@@ -231,6 +232,7 @@ def test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508():
 
 # ---------------------------------------------------------------- Part III: what is measured
 def test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511():
+    """Complement U + A_{n-9} across n = 10..14 (E12/E13 pins also in test_established::test_H_067, test_H_086)."""
     for n in range(10, 15):
         assert spacetime.is_U_plus_A(n)
         assert spacetime.signature(n) == (n - 9, 1)
@@ -238,6 +240,7 @@ def test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511():
 
 
 def test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512():
+    """n - 8 null links across n = 9..14 (E12/E13 pins also in test_established::test_H_067, test_H_086)."""
     for n in range(9, 15):
         L = spacetime.null_links(n)
         assert len(L) == n - 8
@@ -281,13 +284,17 @@ def test_light_is_one_link_212_of_the_roots_CRY_1520():
 def test_a_ladder_frame_and_frames_added_have_interval_minus_three_quarters_t_squared_CRY_1515_1520():
     """The 128 matter roots are ladders, frames f = (F, F+1, F+2, F+3) up to order: <v, v> = -(3/4) T^2 + 5 with T
     the frame's own time [C CRY-1515]; m ladder frames added, averaged over their relative cyclic alignments, give
-    -(3/4) T^2 + 5 m with T the total [C CRY-1520]."""
+    -(3/4) T^2 + 5 m with T the total [C CRY-1520] (checked for m = 2..5 and all pairs with lad[0])."""
     lad = [frame.frame(r) for r in ROOTS if sorted(frame.frame(r)) == list(range(min(frame.frame(r)), min(frame.frame(r)) + 4))]
     assert len(lad) == 128
     assert all(frame.interval(f) == F(-3, 4) * frame.own_time(f) ** 2 + 5 for f in lad)
-    for m in (2, 3):
+    for m in (2, 3, 4, 5):
         T = sum(frame.own_time(f) for f in lad[:m])
         assert frame.averaged(lad[:m]) == F(-3, 4) * T * T + 5 * m
+    t0 = frame.own_time(lad[0])
+    for f in lad:
+        T = t0 + frame.own_time(f)
+        assert frame.averaged([lad[0], f]) == F(-3, 4) * T * T + 10
 
 
 def _electron_pairs() -> list[tuple]:
@@ -355,58 +362,69 @@ def test_turns_available_0_1_0_3_0_1_0_7_CRY_1516_908():
 
 
 def test_gravity_clock_ruler_and_schwarzschild_CRY_188():
-    M = F(3)
-    for rho in (F(7), F(10), F(100)):
-        N, R = gravity.clock(M, rho), gravity.areal_radius(M, rho)
-        assert N ** 2 == 1 - 2 * M / R
-        a, w = gravity.shares(M, rho)
-        assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
-        assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
-    assert abs(float(gravity.static_acceleration(F(1), F(10 ** 6))) * 10 ** 12 - 1) < 1e-5          # Newton M/rho^2, CRY-083
-    assert gravity.circular_light_radius(F(1)) == 3 and gravity.last_stable_radius(F(1)) == 6  # CRY-789, CRY-823
-    # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
     f = gravity.circular_angular_momentum_sq
-    assert f(F(1), F(6) + F(1, 10 ** 6)) - f(F(1), F(6) - F(1, 10 ** 6)) < F(1, 10 ** 9)
+    for M in (F(1), F(3), F(5)):
+        for rho in (3 * M, 10 * M, 100 * M):
+            N, R = gravity.clock(M, rho), gravity.areal_radius(M, rho)
+            assert N ** 2 == 1 - 2 * M / R
+            a, w = gravity.shares(M, rho)
+            assert a / w == N and gravity.ruler(M, rho) == (2 * w) ** 2
+            assert gravity.light_speed(M, rho) == N / gravity.ruler(M, rho)
+        # tolerance: 2*M/rho = 2e-6 bounds O(M/rho) asymptotic remainder = 1e-6 at rho = 10^6 M (Newton M/rho^2, CRY-083)
+        assert abs(float(gravity.static_acceleration(M, M * F(10 ** 6))) * 10 ** 12 * float(M) - 1) < 2e-6
+        assert gravity.circular_light_radius(M) == 3 * M and gravity.last_stable_radius(M) == 6 * M  # CRY-789, CRY-823
+        # dL^2/dR vanishes at 6M (exact, by finite difference of a rational function)
+        # tolerance: O(h^3/M^2) symmetric difference remainder (~2.2e-19 at h = 1e-6) around dL^2/dR|_{6M} = 0
+        assert abs(f(M, 6 * M + F(1, 10 ** 6)) - f(M, 6 * M - F(1, 10 ** 6))) < F(1, 10 ** 12)
 
 
 def test_numeric_check_light_bending_4M_over_b_CRY_086_815():
-    b = 1000.0
-    assert abs(gravity.bending_isotropic(1.0, b) * b / 4 - 1) < 0.01
+    """Light bending 4M/b: delegates to canonical laws/test_laws.py::test_CRY_086_light_bending (O(M/b) bound)."""
+    from physics.tests.laws import test_laws
+    test_laws.test_CRY_086_light_bending()
 
 
 def test_numeric_check_perihelion_6_pi_M_over_p_CRY_144():
-    p = 1e4
-    assert abs(gravity.perihelion_shift(1.0, p) / (3 * alphabet.turn() / p) - 1) < 0.01     # 6 pi/p: three turns over p
+    """Perihelion advance 6 pi M/p: delegates to canonical laws/test_laws.py::test_CRY_144_perihelion_advance."""
+    from physics.tests.laws import test_laws
+    test_laws.test_CRY_144_perihelion_advance()
 
 
 def test_dictionary_redshift_velocity_heat_walk_bell():
     # velocities add as heights, clock rates multiply [L CRY-1352, CRY-1356]
-    v1, v2 = F(1, 2), F(2, 5)
     def n_clock(v: F) -> F:
         return projection.clock(v)
-    assert n_clock(translation.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
-    assert translation.redshift(F(1, 2), F(1)) == 2
+    for v1, v2 in ((F(1, 2), F(2, 5)), (F(-1, 3), F(3, 4)), (F(0), F(1, 2))):
+        assert n_clock(translation.add_velocities(v1, v2)) == n_clock(v1) * n_clock(v2)
+    for n1, n2 in ((F(1, 2), F(1)), (F(2, 3), F(5, 4))):
+        assert translation.redshift(n1, n2) == n2 / n1
     # heat: omega = Fermi form of 1/T = ln(alpha/omega); W largest at alpha = omega [L CRY-870; C CRY-858]
-    a, w = F(2, 5), F(3, 5)
-    assert abs(translation.fermi_share(translation.inverse_temperature(a, w)) - 0.6) < 1e-12
-    assert max(range(31), key=lambda q: translation.ways(30, q)) == 15
+    for a, w in ((F(2, 5), F(3, 5)), (F(1, 4), F(3, 4)), (F(7, 10), F(3, 10))):
+        assert abs(translation.fermi_share(translation.inverse_temperature(a, w)) - float(w)) < 1e-12
+    for B in (10, 20, 30):
+        assert max(range(B + 1), key=lambda q: translation.ways(B, q)) == B // 2
     # horizon: kappa = 1/(4M), temperature 1/(8 pi M), area 16 pi M^2 [L CRY-791, CRY-1259]
-    assert translation.surface_gravity(F(3)) == F(1, 12) and translation.temperature(F(3)) == F(1, 24)
-    assert translation.limit_sphere_area_over_pi(F(2)) == 64
-    assert abs(translation.cold_start_clock(0.3, 2.0) - math.exp(-0.6)) < 1e-15
+    for M in (F(1), F(2), F(3)):
+        assert translation.surface_gravity(M) == 1 / (4 * M) and translation.temperature(M) == 1 / (8 * M)
+        assert translation.limit_sphere_area_over_pi(M) == 16 * M * M
+    for c, t in ((0.3, 2.0), (0.5, 1.5)):
+        assert abs(translation.cold_start_clock(c, t) - math.exp(-c * t)) < 1e-15
     # walk: at rest w = m [L CRY-088]; light covers half a cube side a step: w ~ |k|/2 [L CRY-065]
-    assert abs(translation.walk_omega(0.4, 0, 0, 0) - 0.4) < 1e-12
+    for m in (0.1, 0.4, 0.9):
+        assert abs(translation.walk_omega(m, 0, 0, 0) - m) < 1e-12
     k = 1e-3
-    assert abs(translation.walk_omega(0.0, k, 0, 0) / k - 0.5) < 1e-5
-    # Bell: CHSH reaches 2 sqrt 2 [L CRY-097]
+    for vec in ((k, 0, 0), (0, k, 0), (0, 0, k)):
+        assert abs(translation.walk_omega(0.0, *vec) / k - 0.5) < 1e-5
+    # Bell: CHSH reaches 2 sqrt 2 on translation.chsh [L CRY-097; rebit pair state also in test_established::test_H_079]
     eighth = alphabet.turn() / 8                         # Tsirelson's settings in eighths of the turn
-    assert abs(translation.chsh(0, eighth, eighth / 2, 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
+    for phi0 in (0.0, 0.3, 1.1):
+        assert abs(translation.chsh(phi0, phi0 + eighth, phi0 + eighth / 2, phi0 + 3 * eighth / 2) - 2 * math.sqrt(2)) < 1e-12
 
 
 def test_paper_level_is_one_tick_off_the_stack_action_inside_a_day():
     """Paper: level_(t+1) = level_t - g_t with g_t = <w^t a, theta>.  The E9 action (s_0 last) moves the level by -g_(t+1) at tick t,
     so the two differ by g_0 - g_t inside a day and agree at 0 and 30.  Recorded as a convention note, not a failure."""
-    for r in ROOTS[::9]:
+    for r in ROOTS:
         g = readout.bits(r)
         for t in range(0, 31):
             assert levels.stack_level_after(r, t) - levels.level_after(r, t) == g[0] - g[t % 30]
@@ -437,7 +455,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
                                     "particles_observer", "paper", "neutron_proton_step", "angle_guesses"),
     "The mixing": ("angular_momentum", "pmns_guesses", "mixing", "mixing_broken", "pmns_tick", "est_generations"),
     "The couplings": ("two_ticks", "layers_sheet", "seesaw", "hydrogen", "modem", "alpha_from_the_hinge",
-                      "screening_targets", "reading_point"),
+                      "screening_targets", "reading_point", "unification"),
     "The gauge fields": ("est_gauge", "condensate", "ring_heavy", "ring_scale", "x_spin"),
     "The magnetic anomalies": ("anomalous_moment",),
     "The strong force and collisions": ("collision_labels", "collision_targets", "est_particles",
@@ -453,7 +471,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "Time translation, state and hidden choices": ("stateless", "hidden_choices", "orders_machine", "orders_observer",
                                                    "order_tick"),
     "The three sides: machine, modem and observer": ("sides", "labels", "order_in_use", "order_sweep"),
-    "Meetings: annihilation, pair creation and binding": ("meetings", "meeting", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
+    "Meetings: annihilation, pair creation and binding": ("meetings", "found_meetings", "light_lead", "photon", "meeting_by_demodulation", "meeting_weights", "meeting_headings",
                                                           "bracket", "coincidence", "chronon", "places", "loop"),
     "Thermodynamics": ("surface_bits", "est_thermodynamics"),
     "Gravity beyond the vacuum, the greybody factors and the echoes": ("jacobson", "evaporation", "echoes", "spinning",

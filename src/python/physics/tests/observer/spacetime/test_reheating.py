@@ -164,16 +164,19 @@ def test_target_the_vacuum_today_makes_no_bodies_at_the_density_the_meetings_lea
 
 
 @expected_failure(lambda: "the crowd's temperature is logarithmic in the density, the ruler's a cube root: from today's "
-                  "T_0 (1/T = {L:.3g} in the unit) the density raised by (1 + z)^3 = 1090^3 raises the crowd's T by a "
-                  "factor 1 + {d:.3g}, not 1090".format(
+                  "T_0 (1/T = {L:.3g} in the unit) the density raised by (1 + z)^3 = {opz:.4g}^3 raises the crowd's T by a "
+                  "factor 1 + {d:.3g}, not {opz:.4g}".format(
                       L=1 / (_t0() / _unit_kelvin()),
-                      d=_R().crowd_rise_excess(_t0(), _unit_kelvin(), 1089.0)))
+                      opz=1 + planck.table2("z_star")[0],
+                      d=_R().crowd_rise_excess(_t0(), _unit_kelvin(), planck.table2("z_star")[0])))
 def test_target_the_crowd_temperature_is_t0_one_plus_z() -> None:
     """Target (CRY-1570; Fixsen 2009 and the CMB's T(z) = T_0 (1 + z), Planck 2018): as the density of lights rises by
-    (1 + z)^3 into the past, the package's temperature from the shares rises by 1 + z, at last scattering z = 1089
-    (Planck 2018) and at nucleosynthesis."""
+    (1 + z)^3 into the past, the package's temperature from the shares rises by 1 + z, at last scattering z_*
+    (Planck 2018) and at nucleosynthesis (tolerance: 0.01, 1% scaling-law target band against ~0.02% errors on T_0 and z_*)."""
     R = _R()
-    for z in (1089.0, 1e9):                                          # number: last scattering and nucleosynthesis
+    z_star = planck.table2("z_star")[0]
+    for z in (z_star, 1e9):                                          # number: last scattering and nucleosynthesis
+        # tolerance: 0.01 (1%), target scaling-law band across z_* and BBN
         assert abs(R.crowd_rise(_t0(), _unit_kelvin(), z) / (1 + z) - 1) < 0.01
 
 

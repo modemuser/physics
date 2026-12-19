@@ -118,15 +118,8 @@ def test_visuals_is_the_one_page() -> None:
 
 
 def test_visuals_first_in_the_tools_menu() -> None:
-    from site_common import SITE_SECTIONS, section_line
-    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    assert [lab for _k, lab, _a in tools[3]] == ["Visuals", "Tables", "Hypercube", "Feynman diagrams", "Dependence"], tools[3]
-    assert tools[2] == "visuals/index.html", ("Tools in the menu opens the visuals, the first of its submenu", tools[2])
-    nav = (ROOT / "docs" / "SITE-NAV.md").read_text(encoding="utf-8")
-    assert "| `Tools` | `Visuals · Tables · Hypercube · Feynman diagrams · Dependence`" in nav, "docs/SITE-NAV.md"
-    for key in ("visuals", "tables", "hypercube", "feynman", "dependence"):       # every Tools page's second bar
-        labels = re.findall(r"<a\b[^>]*>(.*?)</a>", section_line("tools", key))
-        assert [re.sub(r"<[^>]+>", "", x).strip() for x in labels][0] == "Visuals", (key, labels)
+    """Visuals sits first in the built visuals/index.html subnav (full Tools submenu order and docs/SITE-NAV.md row are
+    checked in tools/test_site_data.py::check_tools_section)."""
     sub = re.search(r"<p class='subnav'>(.*?)</p>", _page(), re.S)
     assert sub and re.sub(r"<[^>]+>", "", re.findall(r"<a\b[^>]*>(.*?)</a>", sub.group(1))[0]).strip() == "Visuals"
 
@@ -158,7 +151,7 @@ def test_projection_draws_the_day_as_a_wave() -> None:
             continue
         ph = r["wave_phi"]
         assert len(ph) == N + 1 and abs(ph[0] - ph[N]) < 1e-6, i
-        for k in range(0, N + 1, 7):          # the chart's height of the drawn latitude, from the package's projection
+        for k in range(N + 1):                # the chart's height of the drawn latitude, from the package's projection
             assert abs(ph[k] - P.phi_of_u(math.sin(lat[k]))) < 1e-5, (i, k)
     assert poles < len(d["machine"]["roots"])
     body = _fn("drawProjection")
@@ -183,8 +176,7 @@ def test_new_panels_are_the_pages_own() -> None:
     for name in ("coxeter", "coil"):
         body = _fn("draw" + name.capitalize())
         assert "st.root" in body and ("st.mult" in body or "M.roots[st.root]" in body), f"{name} ignores the chosen chronon"
-    js = _js()
-    assert js.count("requestAnimationFrame(frame)") == 2, "one clock loop"
+    # one clock loop count is checked in tools/test_modem_page.py::check_route
     # the Coxeter plane right after the console of 240 roots; the coil after it
     canvases = re.findall(r"<canvas id='([^']+)'", _layer("layer-machine"))
     k = canvases.index("mp-machine")
@@ -202,6 +194,7 @@ def test_the_coxeter_plane_is_honest() -> None:
     c = lattice.coxeter_element()
     assert not np.array_equal(c, T.tick_matrix())
     cox, turn = d["stack"]["cox"], d["stack"]["cox_turn"]
+    assert turn in (1, -1), turn
     idx = {tuple(r): i for i, r in enumerate(ROOTS)}
     a = 2 * math.pi / 30 * turn
     for i, rt in enumerate(ROOTS):           # c turns the plane by a thirtieth of a turn, in the drawn direction
@@ -344,7 +337,14 @@ def _by_kind() -> dict[int, list[int]]:
     return out
 
 
-def test_the_stages_flip_through_the_five_kinds() -> None:
+def _skip_no_chrome() -> str:
+    if "pytest" in sys.modules:
+        import pytest
+        pytest.skip("Chrome not installed")
+    return "skip: no Chrome"
+
+
+def test_the_stages_flip_through_the_five_kinds() -> str | None:
     """One stage of each kind in turn, in the order 4 shared (ours itself), 3 (a sheet), 2 (a line), 1 (a point), 0
     (none), and again; each time round the next stage of each kind, so every stage shows in time."""
     sg = _data()["stages"]
@@ -354,13 +354,14 @@ def test_the_stages_flip_through_the_five_kinds() -> None:
     assert "stageAt(" in fn and "function stageAt(" in _js()
     seq = _stages_probe(1280, 900, "return [...Array(5 * 40).keys()].map(function(t){return window.__mpStages.at(t);});")
     if seq is None:
-        return
+        return _skip_no_chrome()
     kinds = [sg["stages"][i]["shared"] for i in seq]
     assert kinds == KIND_ORDER * 40, kinds[:12]
     for k, members in _by_kind().items():
         shown = [seq[5 * c + KIND_ORDER.index(k)] for c in range(40)]
         assert all(sg["stages"][i]["shared"] == k for i in shown)
         assert set(shown[:len(members)]) == set(members), (k, "each stage of the kind shows in turn")
+    return None
 
 
 def test_the_stages_keep_the_pages_pace() -> None:
@@ -380,7 +381,7 @@ def test_the_stages_keep_the_pages_pace() -> None:
     assert TURN_DEG_PER_S[0] <= deg <= TURN_DEG_PER_S[1], f"the 3D view turns {deg:.1f} degrees a second"
 
 
-def test_the_table_of_stages_is_back() -> None:
+def test_the_table_of_stages_is_back() -> str | None:
     """The old scene's table: the seventy grouped by kind with their counts (1, 16, 36, 16, 1, from the package), each
     stage a chip of little dots (its links: shared with ours, B's own, ours not in B), the current kind's group and the
     current stage highlighted."""
@@ -391,13 +392,14 @@ def test_the_table_of_stages_is_back() -> None:
     assert not re.search(r"\b36\b", build_src), "the counts are computed, not typed"
     drawn = _stages_probe(1280, 900, "return window.__mpStages.drawn;")
     if drawn is None:
-        return
+        return _skip_no_chrome()
     assert [g["kind"] for g in drawn["groups"]] == KIND_ORDER
     assert [g["count"] for g in drawn["groups"]] == [len(_by_kind()[k]) for k in KIND_ORDER] == [1, 16, 36, 16, 1]
     assert sum(g["chips"] for g in drawn["groups"]) == sg["count"] == 70
     cur = sg["stages"][drawn["stage"]]["shared"]
     assert [g["kind"] for g in drawn["groups"] if g["current"]] == [cur], drawn["groups"]
     assert drawn["chip_dots"] == 8, "a chip has a dot for each of the eight links"
+    return None
 
 
 # The owner, 18 Dec, on sandbox/layered-screen.html: "put it on the visualization underneath the screen as ... the depth
@@ -426,7 +428,6 @@ def test_the_depth_panel_follows_the_screen() -> None:
     assert "speed" not in body and "addEventListener" not in body and "requestAnimationFrame" not in body
     assert not re.search(r"setTimeout|setInterval|Date\.|performance\.", body)
     assert "depth: drawDepth" in _js(), "the depth panel is not on the page's one loop"
-    assert _js().count("requestAnimationFrame(frame)") == 2, "one clock loop"
     cap = html.unescape(re.sub(r"<[^>]+>", " ", fig))
     cap = re.sub(r"\s+", " ", cap)
     for token in ("quasicrystal", "depth", "sheet", "k = Σ j n j mod 5", "P, −φP, φP, −P", "k → k + 1"):
@@ -503,7 +504,7 @@ def test_the_depth_panel_is_the_packages() -> None:
     assert not re.search(r"Math\.(?:sqrt\(5\)|PI \* 2 / 5|PI / 5)|0\.618|1\.618", body), "a number of the screen typed in the script"
 
 
-def test_the_depth_panel_turns_by_drag() -> None:
+def test_the_depth_panel_turns_by_drag() -> str | None:
     """The one named exception to "no control of its own" (DEPTH_DRAG): the canvas of the depth panel listens to the
     pointer, mouse and touch alike, and a drag turns the view (across) and tips it (up and down). Nothing else in the
     panel is a control."""
@@ -529,7 +530,7 @@ def test_the_depth_panel_turns_by_drag() -> None:
              "return {out:out,drawn:window.__mpDepth.drawn};")
     r = _stages_probe(1280, 900, probe)
     if r is None:
-        return
+        return _skip_no_chrome()
     assert "error" not in r, r
     for v0, v1, v2, v3 in r["out"]:
         assert abs(v1["yaw"] - v0["yaw"]) > 0.1 and abs(v1["pitch"] - v0["pitch"]) < 1e-9, ("a drag across turns the view", v0, v1)
@@ -537,6 +538,7 @@ def test_the_depth_panel_turns_by_drag() -> None:
         assert v3 == v2, "after the pointer is lifted the view stays"
     d = _data()["depth"]
     assert r["drawn"]["points"] == d["count"] and r["drawn"]["edges"] == len(d["edges"]) and r["drawn"]["sheets"] == 4, r["drawn"]
+    return None
 
 
 def test_the_depth_panel_keeps_the_page_light() -> None:
@@ -562,18 +564,19 @@ BAR_PROBE = ("var c=document.getElementById('mp-machine');window.scrollTo({top:c
              "hit:e?(e.tagName+'.'+e.className):null,vh:innerHeight,y:scrollY};")
 
 
-def test_the_play_bar_shows_below_the_sub_menu() -> None:
+def test_the_play_bar_shows_below_the_sub_menu() -> str | None:
     """The owner, 18 Dec: "the sticky play bar is not sticky anymore. Oh, I see it is, but behind the sub menu, so you
     don't see it." Scrolled past the console, at 1280 and 390 wide, the play bar lies wholly below the sub-menu and
     nothing covers it."""
     for w in (1280, 390):
         r = _stages_probe(w, 900, BAR_PROBE)
         if r is None:
-            return
+            return _skip_no_chrome()
         assert r["y"] > 0, r
         assert r["top"] >= r["sub"] - 0.5 and r["top"] >= r["head"] - 0.5, (w, "the bar is under the menus", r)
         assert r["top"] <= r["sub"] + 16 and r["bottom"] <= r["vh"], (w, "the bar does not stick in sight", r)
         assert r["inside"], (w, "something covers the bar", r)
+    return None
 
 
 def test_the_dropped_scenes_are_listed_and_gone() -> None:
@@ -588,10 +591,8 @@ def test_the_dropped_scenes_are_listed_and_gone() -> None:
 
 
 def test_the_holodeck_is_parked() -> None:
-    from site_common import SITE_SECTIONS
-    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
-    assert not tools[2].startswith("holodeck/"), "the Tools bar opens the holodeck"
-    assert "Holodeck" not in [lab for _k, lab, _a in tools[3]]
+    """build_site.sh and visuals/index.html do not build or link holodeck/ (Tools menu / site/holodeck absence checked in
+    tools/test_site_data.py::check_tools_section; Outcome 4 UNDECIDED contradiction logged against tools/test_holodeck.py)."""
     sh = (ROOT / "tools" / "build_site.sh").read_text(encoding="utf-8")
     assert "holodeck/build.py" not in sh, "build_site.sh still builds the holodeck"
     assert not re.search(r"""(?:href|src)\s*=\s*["'][^"']*holodeck/""", _page())
@@ -631,12 +632,19 @@ def test_no_retired_word() -> None:
 
 if __name__ == "__main__":
     fails = 0
+    skipped = 0
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             try:
-                fn()
-                print(f"PASS {name}")
+                res = fn()
+                if isinstance(res, str) and res.startswith(("skip:", "expected failure:")):
+                    skipped += 1
+                    print(f"SKIP {name}: {res}")
+                else:
+                    print(f"PASS {name}")
             except Exception as exc:  # noqa: BLE001
                 fails += 1
                 print(f"FAIL {name}: {type(exc).__name__}: {str(exc)[:400]}")
+    if skipped:
+        print(f"test_visuals: {skipped} browser checks skipped.")
     sys.exit(1 if fails else 0)

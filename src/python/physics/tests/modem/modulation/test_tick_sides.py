@@ -169,7 +169,7 @@ def test_demodulation_inverts_both_sides_from_any_eight_ticks() -> None:
             assert T.window_rank(g, t0) == 8
         for a in ROOTS:
             word = T.bits(g, a)
-            for t0 in (0, 7, 22):
+            for t0 in range(DAY):
                 assert T.demodulate(g, word, t0) == tuple(a)
 
 

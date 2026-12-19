@@ -31,10 +31,14 @@ def test_pi_and_ln2_are_irregular_plain_and_regular_with_squares() -> None:
     and fast as ln 2 = 2 artanh(1/3), the Mercator at u = 1/3, by Gauss's continued fraction with squares."""
     assert D.plain(alphabet.half_turn_exact(), 5) == [3, 7, 15, 1, 292]           # pi, the half turn
     assert D.plain(sp.log(2), 10) == [0, 1, 2, 3, 1, 6, 3, 1, 1, 2]
+    # tolerance: 1e-9 covers O(n^-3) truncation of Lange's odd-squares continued fraction at n=3000 (actual ~9.2e-12)
     assert abs(D.pi_odd_squares(3000) - alphabet.half_turn()) < 1e-9
     n = 3000
+    # tolerance: 0.01 covers O(1/n) subleading correction to 1/(2n) at n=3000 (actual ~5e-4)
     assert abs((D.ln2_squares(n) - log(2)) * 2 * n - 1) < 0.01      # as slow as the series: error 1/2n
+    # tolerance: 1e-15 allows IEEE-754 float64 rounding (20-level Gauss fraction at 1/3 converges far below float64)
     assert abs(2 * D.artanh_squares(1 / 3, 20) - log(2)) < 1e-15     # ln 2 = 2 artanh(1/3): the Mercator at the thirds
+    # tolerance: 1e-12 allows continued-fraction truncation and float64 rounding at 30 terms (actual ~4.4e-16)
     assert abs(D.e_value(D.e_pattern(30)) - e) < 1e-12 and sqrt(5) < 3
 
 

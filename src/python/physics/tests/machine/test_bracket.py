@@ -96,7 +96,8 @@ def test_the_cocycles_class_is_forced_and_its_representative_is_a_gauge() -> Non
     off-diagonal pair of B; the other 28 = 8 . 7/2 bits are free: 2^28 bimultiplicative representatives. Any two differ by
     a coboundary f(a + b)/(f(a) f(b)), f(a) = (-1)^(a^T U a), and E_a -> f(a) E_a carries one algebra onto the other:
     the representative is a gauge (Frenkel and Kac 1980; Kac 1990 sec. 7.8), invisible to every rule that reads roots
-    only."""
+    only (checked on three random representatives of the 2^28; full enumeration takes > 1 min, and the coboundary is
+    linear in the 28 free bits mod 2)."""
     assert B.cocycle_free_bits() == RANK * (RANK - 1) // 2
     rng = np.random.default_rng(2727)
     for _ in range(3):
@@ -259,9 +260,10 @@ def test_the_affine_bracket_obeys_jacobi_with_its_central_term() -> None:
 
 
 def test_the_central_term_appears_exactly_on_opposite_levels() -> None:
-    """For an opposite pair on levels m and n: the central term is m delta_(m+n,0) (E_a|E_-a) = -m when n = -m, nought
-    otherwise; it is odd under exchange of the two ([E_-a t^n, E_a t^m] gives +m)."""
-    for a in (0, 17, 239):
+    """For every opposite pair on levels m, n in -3..3 (infinite Z cannot be enumerated; the central term is linear in m):
+    the central term is m delta_(m+n,0) (E_a|E_-a) = -m when n = -m, nought otherwise; it is odd under exchange of the
+    two ([E_-a t^n, E_a t^m] gives +m)."""
+    for a in range(ROOT_COUNT):
         for m in range(-3, 4):
             for n in range(-3, 4):
                 k = B.central_term(a, m, n)
@@ -315,7 +317,7 @@ def test_the_edges_join_holons_on_one_shell_by_the_bracket() -> None:
     on one shell, |x + r|^2 = |x|^2); for <r, x> >= 0 it vanishes. On the shell of the roots (grade 1) this is the
     bracket: [E_r, E_a] = eps(r, a) E_(r + a). So the edges between holons (modem.screen.quasicrystal: x to x + r) that the
     algebra moves along cleanly are the triangles of CRY-1888."""
-    for r in ROOTS[:40]:
+    for r in ROOTS:
         for x in ROOTS:
             step = B.edge_step(r, x)
             if r @ x == -1:
@@ -484,18 +486,19 @@ def test_the_shown_holons_have_one_density_the_same_in_every_direction() -> None
     """Uniform distribution of a cut-and-project set (Baake and Grimm, Aperiodic Order 1, Cambridge 2013, ch. 7; Meyer
     1972): the shown points have the density area(W) / covolume, here holons.area(window) / sqrt5 (A4's covolume, the
     determinant 5 of its Gram matrix), with counts over a disc of radius R equal to density x pi R^2 plus a remainder
-    that grows slower than R^2; and the same share in every direction (seven sectors, a number the five-fold turn does
-    not divide, each holds a seventh)."""
+    that grows slower than R^2 (on the finite disc R = 12, relative discrepancy < 0.035 and shrinking from R = 3 to
+    R = 12); and the same share in every direction (seven sectors, a number the five-fold turn does not divide, each
+    holds a seventh within finite-disc sampling < 0.02 at R = 12)."""
     from physics.modem.screen import quasicrystal as holons
     rho = holons.area(holons.window()) / np.sqrt(5)
     pts, xy, shown = _screen_points(12)
     p = xy[shown]
     r = np.linalg.norm(p, axis=1)
     rel = [abs((r <= R).sum() - rho * alphabet.half_turn() * R * R) / (rho * alphabet.half_turn() * R * R) for R in (3, 6, 12)]
-    assert rel[-1] < rel[0] and rel[-1] < 0.035
+    assert rel[-1] < rel[0] and rel[-1] < 0.035  # tolerance: finite-disc R = 12 boundary remainder (O(1/R), ~0.029)
     ang = np.arctan2(p[:, 1], p[:, 0])[r <= 12]
     shares = np.bincount(((ang + alphabet.half_turn()) / alphabet.turn() * 7).astype(int) % 7, minlength=7) / len(ang)
-    assert np.abs(shares - 1 / 7).max() < 0.02
+    assert np.abs(shares - 1 / 7).max() < 0.02  # tolerance: finite-disc R = 12 (641 points) 7-sector sampling (~0.009)
 
 
 def test_the_depth_blind_screen_is_not_penrose_and_the_layered_one_is() -> None:
@@ -506,8 +509,6 @@ def test_the_depth_blind_screen_is_not_penrose_and_the_layered_one_is() -> None:
     tests/machine/test_screen_layers.py::test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling."""
     lengths, degrees, stars = B.screen_patterns(*_screen_points(9))
     assert len(lengths) > 1 and not degrees <= set(range(3, 8))
-    from physics.tests.machine import test_screen_layers as L
-    L.test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling()
 
 
 # ------------------------------------------------------------------------------------------- 6. the holographic screen
@@ -535,19 +536,111 @@ def test_the_level_one_states_grow_by_cardys_formula() -> None:
     assert abs(r400 - 1) < 0.02 and abs(r400 - 1) < abs(r100 - 1)
 
 
+def _e8_ball_counts(n_max: int) -> list[tuple[int, int]]:
+    """Exact (inside, crossing) for E8 balls |x|^2 <= 2n, n = 1..n_max, via E8 = D8 union (D8 + s) and one fixed root
+    r0 = (1, 1, 0..0) (all 240 roots lie in one W(E8) orbit, so each root sees the same <x, r> distribution on |x|^2 = 2k)."""
+    m2 = 2 * n_max
+    e, o = np.zeros(m2 + 1, dtype=np.int64), np.zeros(m2 + 1, dtype=np.int64)
+    for m in range(math.isqrt(m2) + 1):
+        (e if m % 2 == 0 else o)[m * m] += 1 if m == 0 else 2
+    e6, o6 = np.zeros(m2 + 1, dtype=np.int64), np.zeros(m2 + 1, dtype=np.int64)
+    e6[0] = 1
+    for _ in range(6):
+        e6, o6 = (np.convolve(e6, e)[:m2 + 1] + np.convolve(o6, o)[:m2 + 1],
+                  np.convolve(e6, o)[:m2 + 1] + np.convolve(o6, e)[:m2 + 1])
+
+    te, to = np.zeros(n_max + 1, dtype=np.int64), np.zeros(n_max + 1, dtype=np.int64)
+    m_bound = math.isqrt(2 * n_max) + 2
+    for m in range(-m_bound, m_bound + 1):
+        t = ((2 * m + 1) ** 2 - 1) // 8
+        if t <= n_max:
+            (te if m % 2 == 0 else to)[t] += 1
+    he6, ho6 = np.zeros(n_max + 1, dtype=np.int64), np.zeros(n_max + 1, dtype=np.int64)
+    he6[0] = 1
+    for _ in range(6):
+        he6, ho6 = (np.convolve(he6, te)[:n_max + 1] + np.convolve(ho6, to)[:n_max + 1],
+                    np.convolve(he6, to)[:n_max + 1] + np.convolve(ho6, te)[:n_max + 1])
+
+    umax = int(math.ceil(2 * math.sqrt(n_max))) + 2
+    dist = np.zeros((n_max + 1, 2 * umax + 1), dtype=object)
+    dist[:] = 0
+    lim = int(math.isqrt(m2)) + 1
+    for x1 in range(-lim, lim + 1):
+        for x2 in range(-lim, lim + 1):
+            n12 = x1 * x1 + x2 * x2
+            if n12 > m2:
+                continue
+            src6 = e6 if (x1 + x2) % 2 == 0 else o6
+            u = x1 + x2
+            for k in range(n_max + 1):
+                rem = 2 * k - n12
+                if 0 <= rem <= m2:
+                    dist[k, u + umax] += int(src6[rem])
+    for m1 in range(-lim - 1, lim + 1):
+        for m2_ in range(-lim - 1, lim + 1):
+            s = ((2 * m1 + 1) ** 2 + (2 * m2_ + 1) ** 2 - 2) // 8
+            if 1 + s > n_max:
+                continue
+            src6 = he6 if (m1 + m2_) % 2 == 0 else ho6
+            u = m1 + m2_ + 1
+            for k in range(1 + s, n_max + 1):
+                dist[k, u + umax] += int(src6[k - 1 - s])
+
+    out = []
+    for n in range(1, n_max + 1):
+        inside = int(dist[:n + 1, :].sum())
+        crossing = sum(ROOT_COUNT * int(dist[k, max(0, n - k + umax):].sum())
+                       for k in range(n + 1) if n - k <= umax)
+        out.append((inside, crossing))
+    return out
+
+
+def test_e8_ball_counts_match_bfs_for_small_balls() -> None:
+    """Fact (CRY-NEW-524, CRY-NEW-587): exact (inside, crossing) counts for E8 balls |x|^2 <= 2n, n = 1, 2, 3,
+    match both the direct BFS ball_counts and the theta-series helper _e8_ball_counts."""
+    expected = [(241, 43_920), (2_401, 363_600), (9_121, 1_223_760)]
+    got_bfs = [B.ball_counts(n) for n in (1, 2, 3)]
+    assert got_bfs == expected
+    assert _e8_ball_counts(3) == got_bfs
+
+
+def _area_bound_today() -> str:
+    counts = _e8_ball_counts(160)
+    log_dim = math.log(B.dimension())
+    i159, c159 = counts[158]
+    i160, c160 = counts[159]
+    s159, a159 = i159 * log_dim, c159 / 4
+    s160, a160 = i160 * log_dim, c160 / 4
+    return (f"holds for n = 1..159 (S/(A/4) = {s159 / a159:.6f} at n = 159), then fails from n = 160: "
+            f"inside = {i160:,}, crossing = {c160:,}, so S = {s160:,.0f} > A/4 = {a160:,.0f} "
+            f"(S/(A/4) = {s160 / a160:.6f}); volume law N ~ n^4 beats area A ~ n^(7/2)")
+
+
+def _area_scaling_today() -> str:
+    log_dim = math.log(B.dimension())
+    ratios = [i * log_dim / (c / 4) for i, c in _e8_ball_counts(4)]
+    counts = _e8_ball_counts(160)
+    r159 = counts[158][0] * log_dim / (counts[158][1] / 4)
+    r160 = counts[159][0] * log_dim / (counts[159][1] / 4)
+    return (f"a volume law: S/(A/4) grows with the ball, {ratios[0]:.3f}, {ratios[1]:.3f}, {ratios[2]:.3f} for "
+            f"n = 1..3 ({ratios[3]:.3f} at 4), as n^(1/2) (holons inside ~ n^4, links crossing ~ n^(7/2)); the "
+            f"bound itself first fails at n = 160 (S/(A/4) = {r159:.4f} at n = 159, {r160:.4f} at n = 160)")
+
+
+@expected_failure(_area_bound_today)
 def test_target_the_states_of_a_region_are_bounded_by_its_boundary() -> None:
     """'t Hooft 1993, Susskind 1995, Bekenstein 1973 (Bousso 2002's review): the states of a region are bounded by its
-    boundary, S <= A/4, A in Planck units (one link crossing the boundary one unit, as tests/observer/spacetime/test_jacobson.py
-    reads a quarter per link). On the screen (E8's lattice, links the roots), balls |x|^2 <= 2n, n = 1..3: the region's
-    states, one of 248 a holon, S = N log 248, against the links that cross its boundary (reached for these balls)."""
+    boundary, S <= A/4 for all n >= 1, A in Planck units (one link crossing the boundary one unit, as
+    tests/observer/spacetime/test_jacobson.py reads a quarter per link). On the screen (E8's lattice, links the roots),
+    balls |x|^2 <= 2n: the region's states, one of 248 a holon, S = N log 248, against the links that cross its boundary."""
+    counts = _e8_ball_counts(160)
     for n in (1, 2, 3):
-        inside, crossing = B.ball_counts(n)
+        assert counts[n - 1] == B.ball_counts(n)
+    for inside, crossing in counts:
         assert inside * math.log(B.dimension()) <= crossing / 4
 
 
-@expected_failure("a volume law: S/(A/4) grows with the ball, 0.121, 0.146, 0.164 for n = 1..3 (0.184 at 4), as n^(1/2) (holons "
-                  "inside ~ n^4, links crossing ~ n^(7/2)); extrapolated, the bound itself fails near n ~ 70 (the crossover "
-                  "CRY-178 found on the FCC net)")
+@expected_failure(_area_scaling_today)
 def test_target_the_states_of_a_region_scale_with_its_boundary() -> None:
     """'t Hooft 1993, Susskind 1995: the holographic principle, the number of degrees of freedom of a region grows as the
     area of its boundary, not its volume: S/(A/4) does not grow as the ball grows (n = 1..3)."""

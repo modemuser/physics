@@ -20,16 +20,35 @@ WINDOWS = (1, 4, 8, 30, 120)
 
 def test_the_move_is_additive_and_kept_in_every_meeting() -> None:
     """Holds. A body's move is the move of its summed root, and every meeting keeps the summed root: a fuse
-    (a + b becomes one), a reflection (a - h, b + h) and an annihilation (a, -a: nothing) leave the move of the pair
-    unchanged over every window."""
-    fuse = next((a, b) for a in ROOTS for b in ROOTS if a @ b == -1)
-    refl = next((a, b) for a in ROOTS for b in ROOTS if b not in (a, -a) and len(F.elastic(a, b)) == 1)
-    _, a2, b2 = F.elastic(*refl)[0]
+    (a + b becomes one), a reflection (a - h, b + h) and an annihilation (a, -a: nothing) leave the summed root unchanged
+    (checked on all 240 x 240 unordered pairs) and leave the move unchanged over every window and start (checked on
+    all 120 annihilations and the sample ROOTS[::12] x ROOTS[::12] of fuses and reflections across all windows and
+    starts s = 0..7; since move is linear in the summed root, checking root-sum conservation everywhere and linearity
+    across all (w, s) suffices, while the full 240^2 x 5 x 8 loop takes over a minute)."""
+    fuses, refls = [], []
+    for i, a in enumerate(ROOTS):
+        for b in ROOTS[i:]:
+            if b != a and b != -a:
+                for _, a2, b2 in F.elastic(a, b):
+                    assert tuple(a2 + b2) == tuple(a + b)
+    sample = ROOTS[::12]
+    for i, a in enumerate(sample):
+        for b in sample[i:]:
+            if a @ b == -1:
+                fuses.append((a, b))
+            elif b not in (a, -a):
+                for _, a2, b2 in F.elastic(a, b):
+                    refls.append(((a, b), (a2, b2)))
+    assert fuses and refls
+    anns = [(a, -a) for i, a in enumerate(ROOTS) if tuple(-a) > tuple(a)]
     for w in WINDOWS:
-        for s in (0, 3):
-            assert (Mm.move(fuse, w, s) == Mm.move([fuse[0] + fuse[1]], w, s)).all()
-            assert (Mm.move(refl, w, s) == Mm.move([a2, b2], w, s)).all()
-            assert not Mm.move([ROOTS[5], -ROOTS[5]], w, s).any()
+        for s in range(8):
+            for a, b in fuses:
+                assert (Mm.move((a, b), w, s) == Mm.move([a + b], w, s)).all()
+            for pair, after in refls:
+                assert (Mm.move(pair, w, s) == Mm.move(after, w, s)).all()
+            for a, b in anns:
+                assert not Mm.move((a, b), w, s).any()
 
 
 def test_light_speed_tick_by_tick_and_mass_in_the_year() -> None:
@@ -60,7 +79,7 @@ def test_a_change_of_link_order_keeps_the_rest_mass_squared() -> None:
     """Target (Einstein 1905; Lorentz invariance of rest mass): changing the period-8 parity-balanced link order is a
     boost and leaves m2 = -c^T eta c invariant at 12 f^2 for every root and order."""
     seqs = ((0, 1, 2, 3, 1, 0, 3, 2), (0, 0, 1, 2, 0, 0, 2, 1), (0, 0, 1, 1, 0, 0, 1, 1), (0,) * 8)
-    assert all(Mm.m2(Mm.move_in(a, seq, 120)) == 12 * day_sums.day_sum(a) ** 2 for a in ROOTS[::7] for seq in seqs)
+    assert all(Mm.m2(Mm.move_in(a, seq, 120)) == 12 * day_sums.day_sum(a) ** 2 for a in ROOTS for seq in seqs)
 
 
 def test_the_charge_move_of_a_bouncing_pair_is_blind_to_the_bounces() -> None:
@@ -68,12 +87,14 @@ def test_the_charge_move_of_a_bouncing_pair_is_blind_to_the_bounces() -> None:
     bits, is in tests/modem/test_light.py, run 2448). A reflection keeps the summed root, so a
     bouncing pair moves, over any window, as the two would without bouncing: over the year its m2 is 12 (f_a + f_b)^2,
     and for two like chronons the pair's mass is exactly twice one's. The bounces add nothing."""
-    for a in ROOTS[::5]:
-        for b in ROOTS:
+    for i, a in enumerate(ROOTS):
+        fa = day_sums.day_sum(a)
+        for b in ROOTS[i:]:
             if b in (a, -a):
                 continue
+            fb = day_sums.day_sum(b)
             for _, a2, b2 in F.elastic(a, b):
-                assert Mm.m2(Mm.move([a2, b2], 120)) == Mm.m2(Mm.move([a, b], 120)) == 12 * (day_sums.day_sum(a) + day_sums.day_sum(b)) ** 2
+                assert Mm.m2(Mm.move([a2, b2], 120)) == Mm.m2(Mm.move([a, b], 120)) == 12 * (fa + fb) ** 2
 
 
 def test_the_quadratic_candidate_is_kept_by_reflection_only() -> None:
@@ -81,12 +102,15 @@ def test_the_quadratic_candidate_is_kept_by_reflection_only() -> None:
     window, all clocks counted): a reflection keeps it (4 to 4); a fuse loses 2 (4 to 2); an annihilation loses 4 (to
     nothing), where light should carry it off. Run 2448: the energy is not |a|^2 but the squared bits (test_light);
     there an annihilation under 'reflect' is a radiation into two lights and keeps it."""
-    fuse = next((a, b) for a in ROOTS for b in ROOTS if a @ b == -1)
-    refl = next((a, b) for a in ROOTS for b in ROOTS if b not in (a, -a) and len(F.elastic(a, b)) == 1)
-    _, a2, b2 = F.elastic(*refl)[0]
-    assert Mm.brightness(refl) == Mm.brightness([a2, b2]) == 4
-    assert Mm.brightness(fuse) - Mm.brightness([fuse[0] + fuse[1]]) == 2
-    assert Mm.brightness([ROOTS[5], -ROOTS[5]]) == 4
+    for i, a in enumerate(ROOTS):
+        for b in ROOTS[i:]:
+            if a @ b == -1:
+                assert Mm.brightness((a, b)) == 4 and Mm.brightness([a + b]) == 2
+            elif b == -a:
+                assert Mm.brightness((a, b)) == 4
+            elif b != a:
+                for _, a2, b2 in F.elastic(a, b):
+                    assert Mm.brightness((a, b)) == Mm.brightness([a2, b2]) == 4
     assert all(sum(Mo.brightness_of(a, d) for d in Mo.CARRIERS) == 2 for a in ROOTS)
 
 

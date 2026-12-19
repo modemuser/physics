@@ -82,7 +82,7 @@ def test_a_boost_rocks_the_seesaw_and_keeps_the_mass() -> None:
     l = 2, 3, 1/2 (exact; the sides become fractions)."""
     from physics.modem import projection
     import math
-    for a in ROOTS[::5]:
+    for a in ROOTS:
         ev, od = F.sides(a)
         for l in (Fraction(2), Fraction(3), Fraction(1, 2)):
             e2, o2 = ev * l, od / l

@@ -139,12 +139,22 @@ def test_every_blue_constant_is_read_or_listed() -> None:
 
 
 def test_the_audit_headline_counts() -> None:
-    """Discovery numbers (run 2557), written after the first run, not predicted: see the lab notes. 37 out of order:
-    13 at E2, 4 at E1, 7 at E4, 2 each at E5 and E6, 3 at E15 (1/sqrt7, built by no storey), 6 in the holon layer
-    (since 15 Dec, births read each storey alone, first_numbers.birth: the holon's 6 sqrt10 too, as sqrt10 is built by
-    no storey's clocks or diagram; the sqrt3 row's E5 cell cannot be, sqrt3 being born at E6); 100 with no anchor, 36
-    of them standing again in the holon's cell of their row."""
+    """Regression pin on the discovery counts of unskew.audit() (run 2557) plus structural invariants:
+    rows * columns == filled + cannot be + open; numbers == per-row and per-column sums; 37 out of order (13 at E2,
+    4 at E1, 7 at E4, 2 each at E5 and E6, 3 at E15, 6 in the holon layer); 100 with no anchor, 36 standing again in
+    the holon's cell of their row."""
     a = U.audit()
+    # Structural invariants of the audit
+    assert a.counts["rows"] == len(U.big_rows())
+    assert a.counts["columns"] == len(U.C.BIG_COLUMNS)
+    assert a.counts["filled"] == len(a.cells)
+    assert a.counts["filled"] + a.counts["cannot be"] + a.counts["open"] == a.counts["rows"] * a.counts["columns"]
+    assert a.counts["numbers"] == sum(v["numbers"] for v in a.per_row.values())
+    assert a.counts["numbers"] == sum(v["numbers"] for v in a.per_column.values())
+    assert a.counts["out of order"] == len(a.out_of_order)
+    assert a.counts["no anchor"] == len(a.no_anchor)
+    assert a.counts["unread"] == len(a.unread)
+    # Regression pin (run 2557 discovery counts)
     assert a.counts == {"rows": 44, "columns": 24, "filled": 647, "cannot be": 268, "open": 141,
                         "numbers": 517, "out of order": 37, "no anchor": 100, "unread": 3}, a.counts
     by_col: dict[str, int] = {}

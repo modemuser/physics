@@ -669,7 +669,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "post-Newtonian order GR's regularisation says the same, Infeld; Blanchet 2014). True: the excess at "
                     "the body diverges and observer.spacetime.two_bodies computes nothing",
             kind="ansatz",
-            reaches=("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction", "test_eih_coefficients_one_by_one"),
+            reaches=("test_eih_acceleration_in_any_direction", "test_eih_coefficients_one_by_one"),
             to_find="why a body does not read its own excess from the structure (the self part dropped by the meeting, not by GR's regularisation put in)",
             used_by=("observer.spacetime.two_bodies.acceleration", "observer.spacetime.two_bodies.family_coefficients"),
             alternatives=(True,),
@@ -682,7 +682,7 @@ def _make_defaults() -> dict[str, Setting]:
                     "links, growing with the arrivals, read at the retarded place, k = 4 forced by a conserved momentum. "
                     "Both give the EIH law with the source factor 1 - 2u",
             kind="ansatz",
-            reaches=("test_eih_acceleration_term_by_term", "test_eih_acceleration_in_any_direction", "test_eih_coefficients_one_by_one"),
+            reaches=("test_eih_acceleration_in_any_direction", "test_eih_coefficients_one_by_one"),
             to_find="which reading of a moving source the modem forces: both readings give EIH at first post-Newtonian order, so the order beyond (or a structure of the modem) must choose",
             used_by=("observer.spacetime.two_bodies.reading", "observer.spacetime.two_bodies.acceleration",
                      "observer.spacetime.two_bodies.forced_source_factor"),

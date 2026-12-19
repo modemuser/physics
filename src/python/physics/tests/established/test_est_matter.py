@@ -27,7 +27,14 @@ def test_target_H_166_cpt_theorem() -> None:
     """Target (Lueders 1957, doi:10.1016/0003-4916(57)90032-5): CPT invariance of any local, Lorentz-invariant
     interacting dynamics built from the walk (equal particle-antiparticle mass and lifetime)."""
     from physics.observer.quantum import qft  # type: ignore[attr-defined]
-    assert qft.cpt_invariant(qft.interacting_hamiltonian())
+    import numpy as np
+    ham = np.asarray(qft.interacting_hamiltonian(), dtype=complex)
+    cpt = np.asarray(qft.cpt_operator(), dtype=complex)
+    assert float(np.max(np.abs(cpt @ ham.conj() - ham @ cpt))) < 1e-12
+    assert qft.cpt_invariant(ham)
+    for p, pbar in (("e-", "e+"), ("mu-", "mu+"), ("pi+", "pi-"), ("p", "pbar")):
+        assert abs(qft.particle_mass(p) - qft.particle_mass(pbar)) < 1e-12, (p, pbar)
+        assert abs(qft.particle_lifetime(p) - qft.particle_lifetime(pbar)) < 1e-12, (p, pbar)
 
 
 @expected_failure(_absent("physics.observer.quantum.qft", "exchange sign on identical chronons is assumed in observer.quantum.exchange, not derived from microcausality and SO+(3,1)"))
@@ -35,8 +42,10 @@ def test_target_H_167_spin_statistics_theorem() -> None:
     """Target (Pauli 1940, doi:10.1103/PhysRev.58.716): spin-statistics connection forced by Lorentz invariance and
     microcausality (integer spin commutes at space-like separation, half-integer spin anticommutes)."""
     from physics.observer.quantum import qft  # type: ignore[attr-defined]
-    assert qft.commutator_at_spacelike(spin=0.0) == 0
-    assert qft.anticommutator_at_spacelike(spin=0.5) == 0
+    for s in (0.0, 1.0, 2.0):
+        assert qft.commutator_at_spacelike(spin=s) == 0, s
+    for s in (0.5, 1.5, 2.5):
+        assert qft.anticommutator_at_spacelike(spin=s) == 0, s
 
 
 def main() -> int:

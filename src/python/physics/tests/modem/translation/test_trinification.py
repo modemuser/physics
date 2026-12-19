@@ -105,15 +105,21 @@ def test_e9s_node_on_the_fused_clock_turns_quarks_not_colour() -> None:
 
 def test_the_failure_holds_for_every_fused_clock_with_that_hour() -> None:
     """Conjugating c* by an element h commuting with w* gives another c with c^10 = w* (all of them are such conjugates:
-    both counts are |C(w*)|/|C(c*)|); its neighbour hours turn h of c*'s A2, still not invariant under w*. Checked for
-    the family turn and for an element cycling colour -> weak -> right."""
+    both counts are |C(w*)|/|C(c*)|); its neighbour hours turn h of c*'s A2, still not invariant under w*. Checked across
+    all four hour turns and all elements of C(w*) cycling colour -> weak -> right (28 distinct clocks)."""
     cs, w = TR.fused_clock(), TR.fused_hour()
-    cyc = TR.quad_symmetries(TR.CYCLE_COLOUR_WEAK_RIGHT, commuting_with=w)[0]
-    for h in (TR.turn_in_hour("family"), cyc):
+    hs = [TR.turn_in_hour(n) for n in TR.NAMES] + list(TR.quad_symmetries(TR.CYCLE_COLOUR_WEAK_RIGHT, commuting_with=w))
+    seen = set()
+    for h in hs:
         hi = np.rint(np.linalg.inv(h)).astype(np.int64)
         c2 = h @ cs @ hi
+        key = tuple(c2.ravel().tolist())
+        if key in seen:
+            continue
+        seen.add(key)
         assert (np.linalg.matrix_power(c2, HOUR) == w).all()
         assert TR.quad_hit_by_one_reflection(c2) == {}
+    assert len(seen) >= 28
 
 
 def test_the_ticks_own_pair_shows_the_same() -> None:

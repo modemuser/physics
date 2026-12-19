@@ -8,6 +8,7 @@ Ralchenko, Reader and NIST ASD Team 2024, DOI 10.18434/T4W30F; physics.data.nist
 nist_ionization_energies.csv, each file's source URL and query date in nist_sources.csv). The checks and the tolerance
 (1 per cent) are the whole table's; a pin not reached is an expected failure with the whole table's reason, word for
 word (test_nist_levels.WHY_*), and the pins it misses.
+tolerance: 0.01 (1 per cent) across all pins inherits test_nist_levels.TOL (single-configuration HF+MP2 and one-body spin-orbit target band rather than NIST experimental error v.s).
 """
 from __future__ import annotations
 
@@ -67,14 +68,16 @@ def test_the_pins_ground_levels_are_nists() -> None:
 @expected_failure(lambda: WHY_IONIZATION + _misses(ionization_rows(PINS), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4f}"))
 def test_the_pins_first_ionization_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD, ionization energies): H I 13.598434599702 eV, O I 13.618055 eV, Fe I 7.9024681 eV, each to 1
-    per cent."""
+    per cent.
+    tolerance: inherits test_nist_levels.TOL = 0.01 (HF+MP2 target band vs NIST v.s)."""
     rows = ionization_rows(PINS)
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4f}")
 
 
 def test_guard_the_pins_reached_today_stay_reached() -> None:
     """Guard: the pins the package reaches today keep it: hydrogen's and oxygen's first ionization energies (13.598434599702
-    and 13.618055 eV) and hydrogen's 2p 2P1/2 at 82258.9191133 cm^-1, each to 1 per cent."""
+    and 13.618055 eV) and hydrogen's 2p 2P1/2 at 82258.9191133 cm^-1, each to 1 per cent.
+    tolerance: inherits test_nist_levels.TOL = 0.01 (HF+MP2 target band vs NIST v.s)."""
     ion = {r[0]: r for r in ionization_rows((1, 8))}
     assert ion["H I"][-1] and ion["O I"][-1], (ion["H I"], ion["O I"])
     ex = {(r[0], r[1]): r for r in excited_rows((1,))}
@@ -85,7 +88,8 @@ def test_guard_the_pins_reached_today_stay_reached() -> None:
 def test_the_pins_first_level_of_each_multiplicity_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD): the lowest level of each multiplicity outside the ground term, its term and its energy to 1 per
     cent: H I 2P1/2 82258.9191133; O I 1D2 15867.862, 3S1 76794.978, 5S2 73768.2; Fe I 1G4 24574.655, 3F4 11976.239,
-    5F5 6928.268, 7D5 19350.891 cm^-1."""
+    5F5 6928.268, 7D5 19350.891 cm^-1.
+    tolerance: inherits test_nist_levels.TOL = 0.01 (HF+MP2 target band vs NIST v.s)."""
     rows = excited_rows(PINS)
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]}: {r[2]} vs {r[3][:3]}")
 
@@ -93,14 +97,16 @@ def test_the_pins_first_level_of_each_multiplicity_is_nists_to_1_per_cent() -> N
 @expected_failure(lambda: WHY_INTERVAL + _misses(interval_rows(PINS), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
 def test_the_pins_ground_multiplets_first_interval_is_nists_to_1_per_cent() -> None:
     """Target (NIST ASD): the first fine-structure interval of the ground term, O I 158.265 and Fe I 415.933 cm^-1, to 1
-    per cent (hydrogen's ground term has one level)."""
+    per cent (hydrogen's ground term has one level).
+    tolerance: inherits test_nist_levels.TOL = 0.01 (one-body spin-orbit target band vs NIST lv[1].s)."""
     rows = interval_rows(PINS)
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}")
 
 
 @expected_failure(lambda: WHY_RATIO + _misses(ratio_rows(PINS), lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}"))
 def test_the_pins_landes_interval_ratio_is_nists_to_1_per_cent() -> None:
-    """Target (NIST ASD): the ground term's (E_2 - E_1)/(E_1 - E_0), O I 0.4342 and Fe I 0.6926, to 1 per cent."""
+    """Target (NIST ASD): the ground term's (E_2 - E_1)/(E_1 - E_0), O I 0.4342 and Fe I 0.6926, to 1 per cent.
+    tolerance: inherits test_nist_levels.TOL = 0.01 (one-body spin-orbit target band vs NIST propagated error)."""
     rows = ratio_rows(PINS)
     assert all(r[-1] for r in rows), _misses(rows, lambda r: f"{r[0]} {r[1]} vs {r[2]:.4g}")
 

@@ -165,16 +165,6 @@ def test_the_half_life_laws_carry_their_numbers_in_config() -> None:
     assert D.borrowed_numbers() == ["beta_log_ft"]
 
 
-def test_the_package_mode_count_is_printed() -> None:
-    """A fact, printed for the status page and the report: how many measured nuclei the package sends the measured
-    way (the scene of 9 Dec claimed 1838 of 1863 for the beta direction on the old chart)."""
-    c = D.mode_counts()
-    print(f"  modes: {c['matched']}/{c['compared']}; beta direction: {c['beta_matched']}/{c['beta_compared']}")
-    for kind in ("alpha", "beta"):
-        print("  half-lives,", _half_lives_today(kind))
-    assert 0 < c["matched"] <= c["compared"]
-
-
 def main() -> int:
     return run_module(globals())
 

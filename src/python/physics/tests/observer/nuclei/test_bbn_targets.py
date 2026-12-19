@@ -116,6 +116,7 @@ def test_deuterium_survives_where_the_packages_deuteron_says() -> None:
 def test_the_light_nuclei_come_from_the_package_with_no_measured_pin() -> None:
     """Target: the bindings of the deuteron, the triton and helium-3 (IAEA: 2.2246, 8.4818, 7.7180 MeV) from the
     package's own scale with no measured value pinned, each within 2 per cent (the deuteron first: fails fast)."""
+    # tolerance: 0.02 (2%), matching finite-ball discretization step (~1-2% at R2=400, 50; IAEA error < 2e-7)
     assert abs(_package_deuteron() / iaea.binding(1, 1) - 1) < 0.02, _package_deuteron()
     from physics import config
     from physics.observer.nuclei import few_body as F
@@ -125,6 +126,7 @@ def test_the_light_nuclei_come_from_the_package_with_no_measured_pin() -> None:
     x3 = X_D_AT_THE_SCALE * spin_isospin.pull_per_pair(3, 1) / spin_isospin.pull_per_pair(2, 1)
     bt = F.gain(3, x3, 50) * kappa
     light = F.light_per_unit(float(config.get("alpha_em")), m_n / kappa) * F.mean_inverse_distance(3, x3, 50) * kappa
+    # tolerance: 0.02 (2%), matching finite-ball discretization step above
     assert abs(bt / iaea.binding(1, 2) - 1) < 0.02 and abs((bt - light) / iaea.binding(2, 1) - 1) < 0.02
 
 

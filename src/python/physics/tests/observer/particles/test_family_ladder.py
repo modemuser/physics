@@ -210,7 +210,7 @@ def test_the_hand_in_time_splits_the_down_quarks_and_not_the_up() -> None:
     set-aside place (1, 2, 3); the up quarks keep (0, x, x), their table antisymmetric in the two families."""
     for reading in ("three", "one and three"):
         md, fam = FL.time_ordered("down", reading)
-        assert md[0] > 10 ** -2 and len({round(v, 6) for v in md}) == 3, (reading, md)
+        assert md[0] > 1e-2 and md[0] < md[1] < md[2] and math.isclose(md[2], 1.0, rel_tol=1e-12), (reading, md)
         assert fam == tuple(sorted(FL.FAMILIES, key=FL.forward_distance)), (reading, fam)
         mu, _ = FL.time_ordered("up", reading)
         assert mu[0] < 10 ** -7 and abs(mu[1] - mu[2]) < 10 ** -7, (reading, mu)
@@ -222,7 +222,11 @@ def test_the_place_and_the_weights_label_three_families() -> None:
     pairs, the weight singling out family 2 and the pair root family 1."""
     lab = FL.family_labels()
     assert len(set(lab.values())) == 3
-    assert lab[1][0] == lab[3][0] != lab[2][0] and lab[2][1] == lab[3][1] != lab[1][1]
+    w_13 = (Fraction(14, 45), Fraction(2, 45))           # (2/45)(6 + phi^2) = (2/45)(7 + phi)
+    w_2 = (Fraction(4, 9), Fraction(-2, 9))              # (2/9) phi^-2 = (2/9)(2 - phi)
+    p_1 = (Fraction(2, 5), Fraction(2, 5))               # (2/5) phi^2 = (2/5)(1 + phi)
+    p_23 = (Fraction(4, 5), Fraction(-2, 5))             # (2/5) phi^-2 = (2/5)(2 - phi)
+    assert lab == {1: (w_13, p_1), 2: (w_2, p_23), 3: (w_13, p_23)}
 
 
 @expected_failure("the package's law gives 15 (0, sqrt3, sqrt3) in every sector: the table is antisymmetric up to signs, "
@@ -241,7 +245,8 @@ def test_three_family_masses_from_the_package() -> None:
                   "steps (1.96, 0.78) against (2.98, 3.89) measured and leave the up quarks (0, x, x)")
 def test_family_mass_ratios_from_the_package() -> None:
     """Target: the two steps ln(m_2/m_1), ln(m_3/m_2) of every sector (data.pdg; quarks at one scale,
-    mass_law_guesses.measured_masses) from the package's family masses, within a tenth."""
+    mass_law_guesses.measured_masses) from the package's family masses, within a tenth.
+    tolerance: 0.1 (~3x the largest PDG quark log-step uncertainty 0.033 on ln(m_c/m_u), covering tree-level running spread; PDG lepton log-step errors are <= 4.9e-5)."""
     for sector in FL.SECTORS:
         meas = FL.measured_log_steps(sector)
         m = FL.package_masses(sector)

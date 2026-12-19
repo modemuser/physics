@@ -73,16 +73,30 @@ def test_gravity_probe_b_frame_dragging() -> None:
 
 
 def test_kerr_modes_reduce_to_leaver() -> None:
-    """a = 0: Leaver's Schwarzschild l=2 mode M w = 0.37367 - 0.08896 i."""
+    """a = 0: Leaver's Schwarzschild l=2 mode M w = 0.37367 - 0.08896 i (Leaver, Proc. R. Soc. A 402, 285 (1985)),
+    and echoes.ringdown(2) (WKB 3rd order) agrees with it to half a per cent."""
+    from physics.observer.spacetime import echoes
+    # source: Leaver 1985, Proc. R. Soc. A 402, 285, Table 1 (0.37367 - 0.08896 i; not yet in physics.data)
+    leaver_r, leaver_i = 0.37367, -0.08896
     w = spinning.kerr_ringdown(0.0)
-    assert abs(w.real - 0.37367) < 1e-4 and abs(w.imag + 0.08896) < 1e-4
+    # tolerance: 1e-4, within Leaver's 5-decimal table precision (+-5e-6; solver matches to < 3e-6)
+    assert abs(w.real - leaver_r) < 1e-4 and abs(w.imag - leaver_i) < 1e-4
+    w_wkb = echoes.ringdown(l=2)
+    # tolerance: 5e-3 (0.5%), 3rd-order WKB truncation error on Schwarzschild l=2 (0.14% real, 0.29% imag)
+    assert abs(w_wkb.real / leaver_r - 1) < 5e-3 and abs(w_wkb.imag / leaver_i - 1) < 5e-3
 
 
 def test_kerr_ringdown_at_gw150914_spin() -> None:
-    """(c), (d) the package's l=m=2 mode at GWTC-1's a_f equals Berti, Cardoso, Will's fit to a per cent."""
+    """(c), (d) the package's l=m=2 mode (real and imaginary parts) at GWTC-1's a_f equals Berti, Cardoso, Will's fit
+    (Phys. Rev. D 73, 064030 (2006), Table VIII) to a per cent."""
     a, _, _ = gwtc.gw("GW150914", "final_spin")
-    kerr = 1.5251 - 1.1568 * (1 - a) ** 0.1292
-    assert abs(spinning.kerr_ringdown(a).real / kerr - 1) < 1e-2
+    # source: Berti, Cardoso, Will 2006, PRD 73, 064030, Table VIII fit for l=m=2, n=0 (not yet in physics.data)
+    kerr_r = 1.5251 - 1.1568 * (1 - a) ** 0.1292
+    kerr_q = 0.7000 + 1.4187 * (1 - a) ** (-0.4990)
+    kerr_i = -kerr_r / (2 * kerr_q)
+    w = spinning.kerr_ringdown(a)
+    # tolerance: 1e-2 (1%), accuracy of Berti et al. 2006 analytic fit across spin (0.48% real, 0.75% imag at a=0.69)
+    assert abs(w.real / kerr_r - 1) < 1e-2 and abs(w.imag / kerr_i - 1) < 1e-2
 
 
 @expected_failure("a wave freezes at the clock's stop and never returns (observer.spacetime.freeze): no echoes, no delay; only a "

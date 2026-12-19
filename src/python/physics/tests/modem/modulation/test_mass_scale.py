@@ -102,16 +102,20 @@ def test_the_electron_mass_is_the_protons_over_the_bare_holons_ratio() -> None:
 # ---------------------------------------------------------------- 3: the flip rate per tick as a power of two
 
 def test_the_halvings_make_the_proton_two_to_the_minus_sixty_three_and_a_half_planck_masses() -> None:
-    """Target (the package's counts): sqrt(alpha_G) = 2^-n at the hinge with n = (gravity_halvings + log2(1/alpha_em))/2
+    """Fact (the package's counts): sqrt(alpha_G) = 2^-n at the hinge with n = (gravity_halvings + log2(1/alpha_em))/2
     = (120 + 7)/2 = 127/2 exactly: the year ℶ = 120 of halvings and 1/alpha_em = 128 = 2^7 at u = -1/4 (the only
-    rational u with a power of two, run 2766, besides u = 7/8). CODATA's m_p/m_P is 2^-63.4965."""
+    rational u with a power of two, run 2766, besides u = 7/8). Comparison against CODATA's m_p/m_P is the expected
+    failure test_the_proton_mass_is_the_planck_mass_halved_sixty_three_and_a_half_times above."""
     from physics import config
     from physics.math.alphabet import BETH
-    from physics.modem.modulation import mass_scale
+    from physics.modem.modulation import mass_scale, tick_laws
     from physics.modem.projection.reading_point import reading_point
-    n = mass_scale.halvings_exponent(reading_point())
-    assert n == Fraction(127, 2) == Fraction(config.get("gravity_halvings") + 7, 2) == Fraction(BETH + 7, 2)
-    assert math.isclose(-math.log2(_value("proton mass") / _planck_mass()), float(n), abs_tol=4e-3)
+    u = reading_point()
+    inv_alpha = 1 / tick_laws.fine_structure(u)
+    assert inv_alpha.denominator == 1 and not (inv_alpha.numerator & (inv_alpha.numerator - 1))
+    log2_inv_alpha = inv_alpha.numerator.bit_length() - 1
+    n = mass_scale.halvings_exponent(u)
+    assert n == Fraction(127, 2) == Fraction(config.get("gravity_halvings") + log2_inv_alpha, 2) == Fraction(BETH + log2_inv_alpha, 2)
 
 
 @expected_failure("nu_p = (2/pi) 2^-127/2 = 2^-64.1515: the walk's quarter turn pi/2 puts log2(pi/2) = 0.6515 into the "

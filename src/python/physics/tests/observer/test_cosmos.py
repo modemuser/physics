@@ -54,15 +54,17 @@ def test_how_tightly_the_data_pin_1920() -> None:
 def test_the_hubble_constant_from_1920() -> None:
     """With CODATA's alpha_G, 1920 gives H0 = 67.653, 0.02 sigma from Planck (circular: 1920 came from it); with the
     machine's bare 2^-127 the count gives H = 66.99 km/s/Mpc, and H goes as alpha_G^2 (Planck's H0 from the package is the
-    target below, reached since run 2761 through the screened coupling). Across the six data combinations N alpha_G^2 runs 1898 (TE+lowE) to 1942 (TT+lowE), each within its
-    own one sigma of 1920 (0.55 to 0.9 sigma)."""
+    target below, reached since run 2761 through the screened coupling). Across the six data combinations N alpha_G^2
+    stays within each combination's own one sigma of 1920."""
     G, mp, c, hbar = _consts()
     H, s, _ = C.table2("H0")
     h_measured = cosmos.hubble(_alpha_G(), G, mp, c) / KMS_MPC
     assert abs(h_measured - 67.653) < 0.001 and abs((h_measured - H) / s) < 0.05
-    h_bare = cosmos.hubble(P.gravitational_coupling(reading_point()), G, mp, c) / KMS_MPC
+    a_g_bare = float(P.gravitational_coupling(reading_point()))
+    h_bare = cosmos.hubble(a_g_bare, G, mp, c) / KMS_MPC
     assert abs(h_bare - 66.99) < 0.01
-    assert math.isclose(_h_machine() / h_bare, (_alpha_G_read() / float(P.gravitational_coupling(reading_point()))) ** 2)
+    assert math.isclose(h_measured / h_bare, (_alpha_G() / a_g_bare) ** 2)
+    assert math.isclose(_h_machine() / h_bare, (_alpha_G_read() / a_g_bare) ** 2)
     for d in C.table2_data():
         h, up, lo = C.table2("H0", d)
         n = c ** 3 / (2 * G * h * KMS_MPC * mp) * _alpha_G() ** 2

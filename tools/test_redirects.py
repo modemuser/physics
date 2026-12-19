@@ -6,7 +6,7 @@ Verifies:
 2) None of the removed redirect stubs (map.html, map/index.html, one-map.html,
    crystal.html, crystal-old.html, or index.html#<old> hash-redirect JS) exist
    when the site is built with build_site_pages.py.
-3) No promised address of registry/urls.json fails on the built site (a free address may: it is listed, not a failure).
+3) Promised-address checks on the built site run in tools/test_addresses.py and tools/test_check_urls.py.
 """
 from __future__ import annotations
 
@@ -73,24 +73,8 @@ def test_no_removed_redirect_stubs() -> None:
             assert "location.replace(m[h])" not in idx_html, "site/index.html still contains hash_redirects script"
 
 
-def test_no_promised_address_fails() -> None:
-    """The rule (the owner, 18 Dec): a section's address by its key, a result's by its id, an observation's and a
-    rule's must resolve; every other address is free and a broken one is listed, not a failure."""
-    site_dir = os.path.join(ROOT, "site")
-    urls_path = os.path.join(ROOT, "registry", "urls.json")
-    redirects_path = os.path.join(ROOT, "registry", "redirects.json")
-    assert os.path.isdir(site_dir), f"site/ directory not built: {site_dir}"
-    rule = CU.AddressRule.read(ROOT)
-    urls_set = set(json.load(open(urls_path, encoding="utf-8")).get("urls") or [])
-    for u, kind in ((f"{SITE_BASE_URL}/book.html#bell", "section"), (f"{SITE_BASE_URL}/claims/CRY-2094.html", "result")):
-        assert u in urls_set and rule.kind(u) == kind, u
-    total, failures = CU.run_check(site_dir, urls_path, redirects_path)
-    assert total > 0, "urls.json is empty"
-    promised, _free = CU.split_failures(failures, rule)
-    assert not promised, f"{len(promised)} promised addresses fail; first 5: {promised[:5]}"
-
-
 def main() -> int:
+    """Checks removed redirect stubs; promised-address resolution is checked in tools/test_addresses.py and tools/test_check_urls.py."""
     bad = 0
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):

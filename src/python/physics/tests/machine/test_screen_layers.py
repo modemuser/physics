@@ -228,7 +228,8 @@ def test_the_hidden_coordinate_decides_the_local_pattern_and_its_frequency() -> 
     region's share of the window's area. The owner's sentence, 'you see different things at different depths', as a
     target: the depth k picks the window, the place in it the pattern. Exact in Q(phi): the eight configurations'
     shares are Mazac 2023's Table 1 (tau^-2, ..., phi^-7/sqrt5); pointwise on the patch every vertex's configuration is
-    the one its hidden coordinate's region carries; the counts on the patch follow the areas."""
+    the one its hidden coordinate's region carries; the counts on the finite patch (RADIUS = 13, inner R < 11) follow
+    the areas within boundary discrepancy < 0.012."""
     L = _L()
     freq = L.frequencies()
     assert sum(freq.values(), L.Golden(0)) == L.Golden(1)
@@ -238,6 +239,7 @@ def test_the_hidden_coordinate_decides_the_local_pattern_and_its_frequency() -> 
     inner = [n for n in pts if L.screen_norm(n) < (RADIUS - 2) ** 2]
     assert all(L.configuration(n, s) == L.configuration_of_region(n) for n in inner)
     conf = Counter(L.configuration(n, s) for n in inner)
+    # tolerance: finite-patch (RADIUS = 13, inner R < 11) boundary discrepancy O(1/R) (~0.009)
     assert all(abs(conf[c] / len(inner) - float(v)) < 0.012 for c, v in freq.items())
 
 
@@ -300,8 +302,9 @@ def test_the_layered_screen_is_self_same_under_the_inflation() -> None:
     """Boyle, Dickens and Flicker 2020: the quasicrystal is self-same under its inflation, the window carried into
     itself by the Galois-conjugate scaling. Here: -W_(2k)/phi lies in W_k for every depth (equal for k = 1, 4), so
     Sigma carries the shown set into itself: the closed set into itself, the limit toward a chronon's shadow into the
-    limit toward its opposite (Sigma turns the hidden plane by a half turn); and the images are 1/phi^2 of the shown
-    points (Penrose's vertex count per inflation, BDF's phi^2)."""
+    limit toward its opposite (Sigma turns the hidden plane by a half turn); and on the finite patch (RADIUS = 13) the
+    images are 1/phi^2 of the shown points (Penrose's vertex count per inflation, BDF's phi^2) within boundary
+    discrepancy < 0.012."""
     L = _L()
     G = L.Golden
     for k in range(1, FIVE):
@@ -312,6 +315,7 @@ def test_the_layered_screen_is_self_same_under_the_inflation() -> None:
     fine = set(_patch((0, -1)))
     imgs = {m for m in (L.normal(L.inflate(n)) for n in _patch((0, 1))) if L.screen_norm(m) < RADIUS ** 2}
     assert imgs <= fine
+    # tolerance: finite-patch (RADIUS = 13) boundary discrepancy O(1/R) (~0.003)
     assert abs(len(imgs) / len(fine) - 1 / float(G(0, 1)) ** 2) < 0.012
 
 

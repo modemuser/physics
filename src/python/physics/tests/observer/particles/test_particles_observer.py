@@ -214,9 +214,10 @@ def test_under_the_modems_projection_every_neutral_member_is_light() -> None:
 def test_the_seesaws_light_states_come_in_pairs_and_ring_mode_zero_keeps_its_dirac_masses() -> None:
     """Run 2701. The ring seesaw (standing doublet + ring orbits at weight G, hand rule), the Z-weighted count
     N(mu) = |V_l^T P_L V_l|^2 of the states below mu. Ring mode k = 0 gets no Majorana mass from any orbit: its two
-    neutral members keep the Dirac masses HALF_DAY (2 -+ sqrt2) of the neutrinos' table, whatever G. The modes +-1, +-2
-    are conjugate and their masses come in pairs. So at large G (here 10^6), for every set of standing orbits, N steps
-    by 2 below HALF_DAY (2 - sqrt2) (to 4 with one orbit, 8 with two or more), then by 1 at each k = 0 mass, to 10."""
+    neutral members keep the Dirac masses of the neutrinos' table (15 (2 -+ sqrt2), checked in
+    test_masses.py::test_one_doublet_gives_every_mass), whatever G. The modes +-1, +-2 are conjugate and their masses
+    come in pairs. So at large G (here 10^6), for every set of standing orbits, N steps by 2 below k0[0] (to 4 with one
+    orbit, 8 with two or more), then by 1 at each k = 0 mass, to 10."""
     import itertools
     import math
     from physics.math import counts as C

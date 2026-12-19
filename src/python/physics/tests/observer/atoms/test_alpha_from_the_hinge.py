@@ -37,7 +37,8 @@ def test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero() -> None:
 
 def test_the_modem_reading_is_the_standard_conversion_from_on_shell() -> None:
     """The difference to the on-shell chain at M_Z is the textbook conversion (1/pi)(100/27 - 1/6 - (7/4) ln(M_Z^2/M_W^2)),
-    100/27 = (5/9)(20/3) the light pairs' process constants; the top's below-threshold on-shell term is the rest."""
+    100/27 = (5/9)(20/3) the light pairs' process constants; the top's below-threshold on-shell term is the rest.
+    tolerance: 0.01 covers the top quark's below-threshold on-shell vacuum-polarization term (~0.0084) omitted from the light-pair conversion."""
     pairs, m = _pairs_and_scales()
     inv128 = 128.0
     modem = SC.inverse_alpha_at_zero_read_by_the_modem(inv128, m["Z"], pairs, m["W"])

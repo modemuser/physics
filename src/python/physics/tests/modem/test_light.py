@@ -13,6 +13,7 @@ from physics.math import e8, kind as P
 from physics.math.e8 import Root
 from physics.modem.screen import reflect as F
 from physics.machine import tick
+from physics.math.counts import YEAR
 from physics.modem import day_sums
 from physics.modem.screen.chronons import Chronons
 from physics.modem.stack import links as L
@@ -75,18 +76,19 @@ def test_energy_is_the_squared_bits_c_even_with_each_clock_weighted_by_its_turns
 def test_a_body_at_rest_and_a_free_light_carry_the_same_energy() -> None:
     """A lone body moves its energy along the links' time: over a year E(1, 1, 1, 1), m2 = 12 E^2. The same chronon
     as a light along link j moves 4 E e_j, along P e_j 4 E P e_j: null, with the same time part E."""
-    for a in ROOTS[::9]:
+    for a in ROOTS:
         E = energy(a)
         m = Places()
         b = m.add([a])
-        m.step(120)
+        m.step(YEAR)
         assert m.places[b].energy == [E] * 4 and m2(m.places[b].energy) == 12 * E * E
-        for d in (L.heading(1), L.parity(L.heading(1))):
-            m = Places()
-            p = m.add([a], heading=d)
-            m.step(120)
-            e = m.places[p].energy
-            assert e == [4 * E * x for x in d] and m2(e) == 0 and sum(e) / 4 == E
+        for j in range(4):
+            for d in (L.heading(j), L.parity(L.heading(j))):
+                m = Places()
+                p = m.add([a], heading=d)
+                m.step(YEAR)
+                e = m.places[p].energy
+                assert e == [4 * E * x for x in d] and m2(e) == 0 and sum(e) / 4 == E
 
 
 def _orbit_symmetry_holds() -> bool:

@@ -632,10 +632,12 @@ def test_no_module_reads_a_roots_kind_off_the_root_itself() -> None:
     assert not found, "a root's kind read off the root itself (the written frames):\n" + "\n".join(found)
 
 
-def test_the_walk_covers_every_reader_it_can() -> None:
-    """every module of the walk is a module of the package, and its functions take no argument"""
+def test_the_walk_entries_exist_and_take_no_required_args() -> None:
+    """every module of the walk is a module of the package, and its functions take no required argument"""
     import importlib
     import inspect
+    pkg_mods = set(sides.modules())
+    assert set(WALK) <= pkg_mods, sorted(set(WALK) - pkg_mods)
     for m, fns in WALK.items():
         mod = importlib.import_module(m)
         for fn in fns:

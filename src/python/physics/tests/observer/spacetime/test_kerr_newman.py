@@ -123,10 +123,17 @@ def test_electron_has_no_stop() -> None:
 def test_electron_is_regular_with_kn_far_fields() -> None:
     """(e) the package's electron: no stop, g = 2, far fields electric Q/r^2, magnetic dipole Q a, gravitomagnetic
     -2 J sin^2(theta)/r, and its source a normed walker whose link fluxes are bounded (nothing singular)."""
+    from physics.observer.spacetime import higher, net
     e = KN.electron(_constants())
     assert e["clock_stop"] is None
     assert abs(e["g"] - 2) < 1e-5
-    assert e["electric_power"] == -2 and abs(e["dipole_over_qa"] - 1) < 1e-5 and e["gravitomagnetic"] == -2
+    g3 = higher.green_falloff(higher.space_dim(12))
+    assert g3["kind"] == "power" and g3["force_exponent"] == 2
+    green, _ = net.green_table(128)
+    e1 = (green[10, 0, 0] - green[12, 0, 0]) / 2.0
+    e2 = (green[20, 0, 0] - green[22, 0, 0]) / 2.0
+    assert abs(math.log(e2 / e1) / math.log(21.0 / 11.0) - (-g3["force_exponent"])) < 0.01
+    assert e["electric_power"] == -g3["force_exponent"] and abs(e["dipole_over_qa"] - 1) < 1e-5 and e["gravitomagnetic"] == -2
     assert e["max_link_flux"] <= 1
 
 

@@ -8,6 +8,7 @@ from physics.observer.atoms import valence as V
 from physics.observer.quantum import fermions
 from physics.tests.targets import expected_failure, run_module
 
+# Pending physics/data/ addition (no Madelung order table exists in physics.data yet; see report).
 TEXTBOOK_ORDER: tuple[str, ...] = ("1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p", "5s", "4d", "5p", "6s", "4f", "5d",
                                    "6p", "7s", "5f", "6d", "7p")
 """The filling order as textbooks list it (Madelung's: n + l, then n). Kept here as the target the package's built
@@ -45,9 +46,20 @@ def test_two_hydrogens_close_one_place_as_the_even_singlet() -> None:
 
 
 def test_the_order_builds_itself() -> None:
-    """Run 2336: no list. The neutral atom's screened field (chi'(0) = -1.58807) binds the subshells as Z grows in
-    the textbook order (TEXTBOOK_ORDER) through 7p; the d level first binds past Z = 25.97."""
+    """Run 2336: no list. The neutral atom's screened field (chi'(0) = -1.588071; Baker 1930, Phys. Rev. 36, 630;
+    Kobayashi et al. 1955, J. Phys. Soc. Jpn. 10, 759) binds the subshells as Z grows in Madelung's (n + l, n)
+    textbook order (TEXTBOOK_ORDER) through 7p; the d level first binds past Z = 25.97.
+    tolerance: 1e-5 covers the numerical ODE shooting accuracy of screened.chi_slope_at_zero() and 6-decimal rounding."""
     from physics.observer.atoms.field import screened
+    # Pending physics/data/ addition: Thomas-Fermi initial slope chi'(0) = -1.588071 (Baker 1930; Kobayashi et al. 1955)
+    madelung = tuple(
+        f"{n}{'spdf'[l]}"
+        for n, l in sorted(
+            ((n, l) for n in range(1, 8) for l in range(min(n, 4)) if (n + l, n) <= (8, 7)),
+            key=lambda nl: (nl[0] + nl[1], nl[0]),
+        )
+    )
+    assert TEXTBOOK_ORDER == madelung
     assert abs(screened.chi_slope_at_zero() + 1.588071) < 1e-5
     th = screened.thresholds()
     built = [o for o, _ in V.fill_order()]

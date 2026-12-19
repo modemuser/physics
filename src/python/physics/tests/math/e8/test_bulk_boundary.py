@@ -81,8 +81,10 @@ def test_bdf_letter_inflation_has_det_one_and_a_pisot_eigenvalue() -> None:
         assert round(np.linalg.det(np.array(M, dtype=float))) == 1
         assert M[0][0] + M[1][1] == 2 * bdf_gamma(p, q)
         lam = B.largest_eigenvalue(M)
+        # tolerance: 1e-12 allows float64 eigensolver (np.linalg.eigvals) rounding
         assert abs(lam - bdf_lambda(p, q)) < 1e-12, (p, q, lam)
         assert B.is_pisot(B.charpoly(M)), (p, q)
+    # tolerance: 1e-12 allows float64 eigensolver (np.linalg.eigvals) rounding
     assert abs(B.largest_eigenvalue(B.letter_inflation_matrix(7, 3)) - alphabet.phi() ** 2) < 1e-12
     assert abs(B.largest_eigenvalue(B.letter_inflation_matrix(5, 4)) - (2 + math.sqrt(3))) < 1e-12
 
@@ -91,7 +93,9 @@ def test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell
     """Target (BDF secs. III to V, eqs. 8, 9, 10): the tessellation {p, q} built from its Coxeter group [p, q] (tiles
     the cosets of <s0, s1>, vertices the cosets of <s1, s2>, exact arithmetic in Z[2 cos(pi/p), 2 cos(pi/q)]); from
     one tile, each layer of vertex completion adds a ring of tiles, each of type n = its vertices on the patch; the
-    ring's type counts are the previous ring's times BDF's cell matrix, and the rings grow by lambda_+."""
+    ring's type counts are the previous ring's times BDF's cell matrix, and the rings grow by lambda_+. For {7, 3},
+    ring 1 is the 7 edge-adjacent type-2 heptagons around the seed, and M = [[2, 1], [1, 1]] iterates (7, 0) ->
+    (14, 7) -> (35, 21) -> (91, 56), giving ring sums 7, 21, 56, 147."""
     for p, q in TILINGS:
         rings = B.vertex_completion_rings(p, q, layers=7)
         M = np.array(bdf_cell_matrix(p, q), dtype=np.int64)
@@ -101,8 +105,15 @@ def test_vertex_completion_on_the_coxeter_groups_tessellation_grows_by_bdfs_cell
         for a, b in zip(vecs, vecs[1:]):
             assert (M @ a == b).all(), (p, q, a, b)
         ratio = sum(vecs[-1]) / sum(vecs[-2])
+        # tolerance: 1e-3 covers O(lambda_+^(-12)) subleading eigenvalue decay after 7 completion layers (actual ~2.2e-5 for {7,3})
         assert abs(ratio - bdf_lambda(p, q)) < 1e-3, (p, q, ratio)
-    assert [sum(r.values()) for r in B.vertex_completion_rings(7, 3, layers=4)] == [7, 21, 56, 147]
+    m73 = np.array(bdf_cell_matrix(7, 3), dtype=np.int64)
+    v = np.array([7, 0], dtype=np.int64)
+    expected_73 = []
+    for _ in range(4):
+        expected_73.append(int(v.sum()))
+        v = m73 @ v
+    assert [sum(r.values()) for r in B.vertex_completion_rings(7, 3, layers=4)] == expected_73
 
 
 # ------------------------------------------------------------------------------ 2. the hyperbolic Coxeter groups
@@ -121,13 +132,18 @@ def test_bdfs_tessellation_groups_are_hyperbolic_and_353_is_compact() -> None:
 def test_e10s_chamber_has_finite_volume_with_one_ideal_vertex_and_e11s_does_not() -> None:
     """Target (Kac 1990, ch. 4, 5; Vinberg's criterion): E10 = T(2,3,7) is hyperbolic: its Weyl group acts on H^9
     with a simplex chamber of finite volume, one vertex ideal (removing the last node leaves E9, affine), nine
-    finite. From E11 the chamber has a vertex beyond the boundary (removing the last node leaves E10): infinite
-    volume. Up to E8 the group is finite; E9 acts on flat space."""
+    finite. From E11 (checked up to E14) the chamber has a vertex beyond the boundary (removing a node > 10 leaves
+    an indefinite subdiagram containing E10): infinite volume. Up to E8 (E1..E8) the group is finite (positive form);
+    E9 acts on flat space (degenerate)."""
+    for n in range(1, 9):
+        assert S.kind_of_form(n) == "positive"
+        assert B.chamber_vertices(n) == {"finite": n, "ideal": 0, "beyond": 0}
+    assert S.kind_of_form(9) == "degenerate"
     assert B.chamber_vertices(10) == {"finite": 9, "ideal": 1, "beyond": 0}
     for n in range(11, 15):
         v = B.chamber_vertices(n)
-        assert v["beyond"] >= 1, (n, v)
-    assert [n for n in range(3, 15) if B.chamber_has_finite_volume(n)] == [10]
+        assert v["beyond"] == n - 10 >= 1, (n, v)
+    assert [n for n in range(1, 15) if B.chamber_has_finite_volume(n)] == [10]
 
 
 @expected_failure("every label of E_n's diagram is 3 (simply laced) and the diagram is a T, never a path: no storey's "
@@ -148,6 +164,7 @@ def test_the_storeys_stretch_is_the_growth_of_the_triangle_group_with_its_arms()
     Checked as rational functions for m = 7..13 and as an identity in xm = t^m for every m."""
     for n in range(10, 17):
         m = n - 3
+        # tolerance: 1e-12 allows float64 polynomial root-finding (sympy nroots) precision
         assert abs(B.triangle_growth_rate(2, 3, m) - S.stretch_exact(n)) < 1e-12, n
         assert B.triangle_growth_denominator_matches_storey(m), n
     assert B.triangle_identity_for_every_m()
@@ -157,6 +174,7 @@ def test_the_cusped_limit_grows_by_the_plastic_number() -> None:
     """Target (Floyd 1992: a cusped planar Coxeter group grows by a Pisot number, the limit of the Salem growths of
     its cocompact neighbours): Delta(2, 3, oo), the group of the Farey tiling {oo, 3}, grows by the plastic number
     x^3 = x + 1, the limit of the storeys' stretches (math.e8.series.stretch_limit), the smallest Pisot number."""
+    # tolerance: 1e-12 allows float64 polynomial root-finding (sympy nroots) precision
     assert abs(B.triangle_growth_rate(2, 3, None) - S.stretch_limit()) < 1e-12
     t = sp.Symbol("t")
     assert B.is_pisot(sp.Poly(t ** 3 - t - 1, t))
@@ -174,6 +192,7 @@ def test_the_storeys_stretch_is_salem_and_bdfs_inflation_is_pisot() -> None:
         M = B.letter_inflation_matrix(n - 3, 3)
         assert bdf_gamma(n - 3, 3) == Fraction(n - 7, 2)
         assert B.is_pisot(B.charpoly(M)), n
+    # tolerance: 1e-12 allows float64 eigensolver (np.linalg.eigvals) rounding
     assert abs(B.largest_eigenvalue(B.letter_inflation_matrix(9, 3)) - (5 + math.sqrt(21)) / 2) < 1e-12
 
 

@@ -13,15 +13,13 @@ from physics.tests.targets import run_module
 
 
 def test_the_letters_and_their_relations() -> None:
-    """ℵ = 1, ℷ = ℸ/3 = 10, ℸ = 30, ℶ = 4ℸ = 120; the machine's DAY, YEAR, HOUR are the letters, and the unit labels
-    carry the letters' tick counts."""
-    from physics.observer import dictionary
+    """ℵ = 1, ℷ = ℸ/3 = 10, ℸ = 30, ℶ = 4ℸ = 120; the machine's DAY, YEAR, HOUR are the letters (the unit labels
+    carrying them are checked in test_labels.py::test_the_units_and_their_letters)."""
     from physics.machine import tick
     from physics.math import counts
     assert (A.ALEPH, A.GIMEL, A.DALETH, A.BETH) == (1, 10, 30, 120)
     assert A.GIMEL * 3 == A.DALETH and 4 * A.DALETH == A.BETH
     assert tick.DAY is A.DALETH and counts.YEAR is A.BETH and counts.HOUR is A.GIMEL
-    assert {u.hebrew: u.ticks for u in dictionary.UNITS} == A.LETTERS
 
 
 def test_the_laws_with_the_ticks_are_one_module() -> None:

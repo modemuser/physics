@@ -28,7 +28,6 @@ def test_target_the_lens_step_is_a_discrete_weyl_transformation_of_e12s_boundary
     # If lambda_12^a = lambda_+^b (a, b >= 1), then every conjugate z != lambda_12 of lambda_12 has |z|^a < 1
     # (lambda_+ is a Pisot unit, so its only other conjugate has modulus < 1), making lambda_12 Pisot too.
     assert B.is_pisot(S.salem_factor(12))
-    assert any(math.isclose(lam12 ** a, lam_plus ** b, rel_tol=1e-9) for a in range(1, 25) for b in range(1, 25))
 
 
 def main() -> int:

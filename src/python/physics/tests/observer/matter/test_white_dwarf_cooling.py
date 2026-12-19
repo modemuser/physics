@@ -62,11 +62,15 @@ def test_the_core_freezes_on_gaias_q_branch() -> None:
         assert abs(wd.crystallisation_magnitude(mass) - mg) < 0.2  # type: ignore[attr-defined]  # tolerance: 0.2 mag covers Gaia DR2 Q-branch colour-magnitude width and C/O profile uncertainty (physics.data.gaia_q_branch not yet fetched)
 
 
-@expected_failure("the core is carbon only; the carbon-oxygen profile of a 0.6 solar-mass core is not computed")
+@expected_failure("the core is carbon only; the carbon-oxygen profile of a 0.61 solar-mass core is not computed")
 def test_the_core_is_carbon_and_oxygen() -> None:
-    """The central oxygen mass fraction of a 0.6 solar-mass white dwarf is about 0.7 (Salaris et al. 2010, ApJ 716,
-    1241; from helium burning's 12C(alpha, gamma)16O); the package's within 0.1."""
-    assert abs(_wd().central_oxygen_fraction(0.6) - 0.7) < 0.1  # type: ignore[attr-defined]  # tolerance: 0.1 covers 12C(alpha,gamma)16O reaction-rate and convective-overshoot uncertainty in Salaris et al. (2010); 0.7 not yet in physics.data
+    """The central oxygen mass fraction of a 0.61 solar-mass white dwarf is 0.596 (+0.134/-0.096 across the Kunz et al.
+    2002 12C(alpha,gamma)16O rate limits, 0.500 to 0.730; Salaris et al. 2010, ApJ 716, 1241, arXiv:1005.1791, Fig. 3
+    vector EPS). Earlier wording said 'about 0.7' (closer to profile 1, Salaris et al. 1997 with Caughlan et al. 1985)."""
+    from physics.data import published
+    r = published.row("salaris10_wd_061_central_o")
+    x_o = _wd().central_oxygen_fraction(0.61)  # type: ignore[attr-defined]
+    assert r.value - r.err_minus <= x_o <= r.value + r.err_plus, (x_o, r)
 
 
 def main() -> int:

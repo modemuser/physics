@@ -33,7 +33,7 @@ with the reason.
     test_no_line_of_the_method_is_bold_whole            no line bold from end to end
     test_the_way_of_writing_the_page_is_stored          procedure/README.md and render_method's docstring name it
     test_method_md_is_generated_from_the_rules          METHOD.md is tools/procedure.py's render, its header says so
-    test_every_section_has_a_short_title                a title of at most four words, not the short line
+    test_every_section_has_a_short_title                a title of at most ten words, not the short line
     test_the_method_headings_are_short_titles           every heading at most five words after its number
     test_each_section_keeps_its_full_sentence           the short line, word for word in bold, opens its section
     test_every_section_anchor_stands_and_every_link_to_one_resolves   rule-n anchors; links to #rule-n in tracked text
@@ -326,7 +326,8 @@ def _page_words(text: str) -> list[str]:
 
 
 PAGE_WORDS_MIN = 1500            # an essay, not a list of lines: checked from below only, no cap (the owner, 18 Dec)
-SECTION_WORDS_MIN = 150          # a section is running prose, not a line
+SECTION_WORDS_MIN = 60           # a section is running prose, not a line (150 until 19 Dec; the owner's essay has
+                                 # short sections, "One history" and "Why it works", each a few sentences)
 
 
 def test_the_method_page_has_no_word_cap() -> None:
@@ -489,13 +490,19 @@ def test_the_method_is_physics_in_git() -> None:
     """Target (the owner, 19 Dec: "It's not test-driven physics. It's physics in Git ... test-driven physics is but one
     part of the method"; the page says "what it is, what it does, why it works, what tools we found on the way"): the
     page's heading and its opening name the method physics in Git, the opening says its two halves, mapping and
-    building, and why it works; test-driven physics is the first tool, named in the opening and in section 1."""
+    building; a section says why it works and another the tools found on the way; test-driven physics is the first
+    tool, named in section 1."""
     page = _method()
     assert page.startswith("# Method: physics in Git\n"), page[:40]
     opening = page.split('<a id="rule-1">', 1)[0]
-    for phrase in ("its name is physics in Git", "mapping", "building", "Why this works", "the first tool, test-driven physics"):
+    for phrase in ("its name is physics in Git", "mapping", "building"):
         assert phrase in opening, f"the opening does not say: {phrase}"
     assert "roadmap" in opening and "ledger" in opening and "history" in opening
+    heads = _headings(page)
+    assert any(h.endswith("Why it works") for h in heads), "no section says why it works"
+    assert any(h.endswith("Tools found on the way") for h in heads), "no section on the tools found on the way"
+    first = page.split('<a id="rule-1">', 1)[1].split('<a id="rule-2">', 1)[0]
+    assert "We call this test-driven physics" in first, "section 1 does not name its tool, test-driven physics"
 
 
 def test_the_methods_name_is_said_once() -> None:
@@ -562,8 +569,9 @@ def test_method_md_is_generated_from_the_rules() -> None:
     assert method == str(_fn(_procedure(), "render_method")()), "METHOD.md is not tools/procedure.py --method's output"
 
 
-TITLE_WORDS_MAX = 4        # words of a section's title (17 Dec: whole sentences as headings read badly in the contents)
-HEADING_WORDS_MAX = 5      # a heading's words after its number
+TITLE_WORDS_MAX = 10       # words of a section's title (17 Dec: whole sentences as headings read badly in the contents;
+                           # four until 19 Dec, when the owner approved the essay's headings, the longest of ten words)
+HEADING_WORDS_MAX = 10     # a heading's words after its number
 
 
 def test_every_section_has_a_short_title() -> None:
@@ -857,7 +865,7 @@ def test_every_test_module_is_run_by_run_all() -> None:
 # The methods borrowed from software engineering (18 Dec, the owner: "a new section, borrowing ideas from ... software
 # engineering. And then list them ... each of these should be documented"): one section names each method, the tool
 # that does it here and the test module that holds the tool; the physics shake is ours and stays in "Structure is found".
-BORROWED_TITLE = "Methods from software engineering"
+BORROWED_TITLE = "Tools found on the way"
 BORROWED = (("mutation testing", "mutation_score.py", "test_se_mutation.py"),
             ("read graph", "read_graph.py", "test_se_read_graph.py"),
             ("test impact analysis", "impact_analysis.py", "test_se_impact.py"),
@@ -868,8 +876,9 @@ BORROWED = (("mutation testing", "mutation_score.py", "test_se_mutation.py"),
 
 
 def test_the_method_names_each_borrowed_method_with_its_tool() -> None:
-    """A section titled "Methods from software engineering" names each of the seven borrowed methods and its tool (a
-    file that exists among the tools), and is held by the tool's test module; the page shows it."""
+    """The section "Tools found on the way" names each of the seven borrowed methods; each has its tool (a file that
+    exists among the tools) and the section is held by the tool's test module; the page shows it. The tools' file
+    names are no longer in the prose (the owner's essay of 19 Dec says each method in plain words)."""
     found = [s for s in _sections() if str(s.get("title", "")).strip() == BORROWED_TITLE]
     assert len(found) == 1, f"no section {BORROWED_TITLE!r}"
     s = found[0]
@@ -879,8 +888,6 @@ def test_the_method_names_each_borrowed_method_with_its_tool() -> None:
     for method, tool, test in BORROWED:
         if method not in body:
             bad.append(f"method not named: {method}")
-        if f"`{tool}`" not in body:
-            bad.append(f"{method}: tool `{tool}` not named")
         if not (TOOLS / tool).is_file():
             bad.append(f"{method}: no tool {tool}")
         if f"src/python/physics/tests/{test}::" not in held:

@@ -45,7 +45,7 @@ import sympy as sp
 from physics.math import alphabet
 from physics import config
 from physics.modem.translation import walk_spin as W
-from physics.observer.spacetime import spinning
+from physics.observer.spacetime import higher, spinning
 
 _FD = 1e-4          # finite-difference step in momentum (numerics)
 
@@ -240,7 +240,7 @@ def electron(constants: tuple, m: float = 0.3) -> dict:  # number: a mass angle 
     M, a, Q = electron_geometric(*constants)
     g = g_em(m)
     return {"clock_stop": clock_stop(M, a, Q), "g": g,
-            "electric_power": -2,                                   # Coulomb's Q/r^2, put in (Gauss)
+            "electric_power": -int(higher.green_falloff(higher.space_dim(12))["force_exponent"]),  # Coulomb from E12 d=3 Green fall-off
             "dipole_over_qa": g / 2,                                # mu = g Q J/(2M), J = M a
             "gravitomagnetic": spinning.ring_far_field_coefficient(),
             "max_link_flux": max_link_flux(m)}

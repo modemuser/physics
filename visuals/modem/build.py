@@ -64,7 +64,8 @@ WALK_GRID = 32                    # momenta a direction for the walk (twelve ste
 # The stages on the page's one clock. The owner, 18 Dec: "there are basically ... 5 categories that it should flip
 # through ... But actually now it's a bit too slow. So maybe it should be the same speed as everything on the page, so
 # you can use the speed slider." One kind a tick; the page's Speed sets the pace.
-STAGE_TURN_PER_TICK = 0.2         # the 3D view turns 0.2 rad (about 11 degrees) a tick about time's axis
+STAGE_TURN_PER_TICK = 0.05        # the 3D view turns 0.05 rad (about 3 degrees) a tick about time's axis (0.2 until 20 Dec)
+STAGE_TICKS = 4                   # a stage holds four ticks of the page's one clock (one until 20 Dec: "far too fast")
 STAGE_KIND_ORDER = (4, 3, 2, 1, 0)   # the kinds in turn by links shared with ours: all (ours itself), a sheet, a line,
                                      # a point, none; each time round the next stage of each kind
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
@@ -269,7 +270,7 @@ def _stages() -> dict:
     return {"n_links": HI.E16 - counts.RANK, "ours": list(A), "count": spacetime.stages_of_our_kind(), "stages": out,
             "signature": {str(k): list(HI.shared_signature(k)) for k in range(2, counts.LINKS + 1)},
             "space": space, "kind_order": list(STAGE_KIND_ORDER), "by_kind": by_kind,
-            "turn_per_tick": STAGE_TURN_PER_TICK}
+            "turn_per_tick": STAGE_TURN_PER_TICK, "ticks_per_stage": STAGE_TICKS}
 
 
 def _depth() -> dict:

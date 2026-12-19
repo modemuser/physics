@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2591 records on the new map; 2591 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2594 records on the new map; 2594 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -954,7 +954,7 @@ Claims cite: `CRY-1556`, `CRY-1649`, `CRY-1650`, `CRY-1653`, `CRY-1566`, `CRY-16
 - ■ `CRY-1653` 2026-12-06 In Lean: the level after t ticks, minus the sum of the first t bits, is -(f/30) t plus a part of period 30, for every integer vector and eve
 - ■ `CRY-1854` 2026-12-09 In Lean: the tick number is its three residues modulo 2, 3, 5, and on that block of 2 x 3 x 5 a root thirty bits are a steady part plus one  (not cited by the section)
 
-**Computed** (6)
+**Computed** (7)
 
 - ▣ `CRY-1556` 2026-12-07 Bits in, a wave out, exactly: a root's thirty bits are a steady part plus ripples of period 2, 3 and 5 and nothing else; read through the ma
 - ▣ `CRY-1566` 2026-12-07 Thirty through the map: a day is the grid u = k/15 of which the roots use seven values; the line at 1/30 of a tick exists only for the 60 qu
@@ -962,6 +962,7 @@ Claims cite: `CRY-1556`, `CRY-1649`, `CRY-1650`, `CRY-1653`, `CRY-1566`, `CRY-16
 - ▣ `CRY-1743` 2026-12-06 The ring of two as a second frame: v2 = sum f2(C4^i a) n_i with f2 = S_even - S_odd = 30 T3 is colour-free, +-15 (n_i + n_(i+2)) for matter, (not cited by the section)
 - ▣ `CRY-1745` 2026-12-06 The ring of five in the frame separates the three places a joining root leaves, for the lepton and the down type, left and right; the ring o (not cited by the section)
 - ▣ `ONE-469` 2026-12-16 The two sides of the tick: E8's Coxeter element c' = s_theta w is the bits side (Phi_30, every root's word of thirty bits one ring on the ei (not cited by the section) [also: coxeter-above-e8, the-hinge, tick-taken-apart]
+- ▣ `ONE-526` 2026-12-19 The published relatives of the day's closed wave: the principal vertex operator construction of affine E8 is on E8's Coxeter element c' = s_ (not cited by the section) [also: coxeter-above-e8, tick-taken-apart]
 
 Old map: 1 records; none cited by the spine.
 
@@ -2957,14 +2958,13 @@ Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264
 - ◇ `CRY-465` 2026-11-29 Knot-Breaker Gems #3, #4, #5 structural definitions: quaternionic E_1 PG horizon/walk blocks, E_{10} real-root lift & Shell-2/complex-densit (not cited by the section)
 - ◇ `CRY-813` 2026-12-02 Thermal equilibrium in a static field means one weight as a function of the frequency seen far away (not cited by the section) [also: tests-of-gravity]
 
-**Open questions and leads** (16)
+**Open questions and leads** (15)
 
 - ◉ `CRY-082` 2026-11-29 Isotropic near-horizon Rindler limit (kappa = 1/(4GM)), Tolman-Unruh Hawking temperature T_H = 1/(8 pi G M), KMS/SU(1,1) Planck occupation,  (not cited by the section) [also: crowd-temperature]
 - ◉ `CRY-112` 2026-11-29 Schwarzschild Smarr relations, HasDerivAt geometric and thermodynamic First Law (dA/dM = 8 pi G / kappa, dS/dM = 1/T_H), and binary-merger a (not cited by the section)
 - ◉ `CRY-113` 2026-11-29 Rindler SO^+(1,3)/E_{10} boost orbit, minimal KMS period 2 pi / a, SU(1,1) Bogoliubov Planck spectrum, and E_{12} detector Gibbs steady stat (not cited by the section)
 - ◉ `CRY-114` 2026-11-29 Thermodynamic uniqueness S = A / (4 G) from Hawking T_H, Clausius First Law, and S(0) = 0, paired with FCC boundary-bond obstruction (c_FCC  (not cited by the section)
 - ◉ `CRY-176` 2026-11-30 3+1D Stefan-Boltzmann Hawking evaporation C_SB = 1/(15360 pi G^2) from (1/4) A_H uRad(T_H), exact M(t) cubic decay (t_evap = 5120 pi G^2 M_0 (not cited by the section)
-- ◉ `CRY-178` 2026-11-30 Three-count holographic audit: FCC bulk volume vs cut crossover (R >= 73), Casini + 2 G E <= R ceiling A/(4G) & A^{3/4} radiation, and FCC12 (not cited by the section)
 - ◉ `CRY-179` 2026-11-30 Unitary U_Cayley PG Peschel Page curve (S_tot = 0, S_int = S_ext <= min(|alpha|,|beta|) log 2, S_ext = 0 at complete evaporation) and uncond (not cited by the section)
 - ◉ `CRY-180` 2026-11-30 Interior Schwarzschild K = 48 G^2 M^2 / R^6 & regular PG infall, inhomogeneous U_Cayley (siteDensityPG <= 1, P_WH, Bloch vs WAL-125), and 86 (not cited by the section)
 - ◉ `CRY-182` 2026-11-30 Non-circular finite-dimensional Hermitian Klein inequality, Casini modular Bekenstein bound (Delta S <= 2 pi R Delta E), H_PG/Even32/FCC864  (not cited by the section)
@@ -2975,6 +2975,10 @@ Claims cite: `CRY-739`, `CRY-1175`, `CRY-1259`, `CRY-1262`, `CRY-791`, `CRY-1264
 - ◌ `CRY-478` 2026-11-30 [Target Spec Put-In Archive] Knot-Breaker Gem #11 physics readings: spherical Koszul-Ricci-Einstein, Reissner-Nordstrom/Kerr/Lense-Thirring, (not cited by the section)
 - ◌ `CRY-479` 2026-11-30 [Top-Down Target Archive] Physics/Physics Knot-Breaker Gem #14 Showcase: Casini Modular Bekenstein (Promoting CRY-182), Four-Way Second Law  (not cited by the section)
 - ○ `CRY-1280` 2026-12-05 A lead (5 Dec): the wall and the angle are one map: the machine's straight counts and the observer's wrapped view are the two sides of any s (not cited by the section)
+
+**Failed, withdrawn, superseded or corrected** (1)
+
+- ◉ `CRY-178` 2026-11-30 Three-count holographic audit: FCC bulk volume vs cut crossover (R >= 73), Casini + 2 G E <= R ceiling A/(4G) & A^{3/4} radiation, and FCC12 (not cited by the section) [corrected by ONE-519]
 
 Old map: 151 records; cited by the spine: `WAL-050`, `WAL-051`.
 
@@ -3048,7 +3052,7 @@ Old map: 3 records; none cited by the spine.
 
 Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-1875`, `CRY-1834`, `CRY-1869`, `CRY-1870`, `CRY-1871`, `CRY-1883`, `CRY-1884`, `CRY-1885`, `CRY-1886`, `CRY-1887`, `CRY-1888`, `CRY-1889`, `CRY-1890`, `CRY-1891`, `CRY-1892`, `CRY-1893`, `CRY-1894`, `CRY-1895`, `CRY-1896`, `CRY-1897`, `CRY-1898`, `CRY-1899`, `CRY-1900`, `CRY-1903`, `CRY-1904`, `CRY-1905`, `CRY-1906`, `CRY-1909`, `CRY-1910`, `CRY-1911`, `CRY-1912`, `CRY-1919`, `CRY-1920`, `CRY-1921`, `CRY-1925`, `CRY-1926`, `CRY-1927`, `CRY-1928`, `CRY-1929`, `CRY-1930`, `CRY-1931`, `CRY-1934`, `CRY-1935`, `CRY-1936`, `CRY-1937`, `CRY-1941`, `CRY-1942`, `CRY-1943`, `CRY-1944`, `CRY-1945`, `CRY-1946`, `CRY-1947`, `CRY-1948`, `CRY-1949`, `CRY-1950`, `CRY-1951`, `CRY-1993`, `CRY-1994`, `CRY-2012`, `CRY-2013`, `CRY-1973`, `CRY-1974`, `CRY-1984`, `CRY-2019`, `CRY-2021`, `CRY-1976`, `CRY-1977`, `ONE-001`, `ONE-003`, `ONE-004`, `ONE-037`, `ONE-112`, `ONE-113`, `ONE-114`, `ONE-115`, `ONE-129`, `ONE-130`, `ONE-131`, `ONE-132`, `ONE-133`, `ONE-134`, `ONE-135`, `ONE-136`, `ONE-137`, `ONE-138`, `ONE-139`, `ONE-140`, `ONE-141`, `ONE-142`, `ONE-143`, `ONE-144`, `ONE-145`, `ONE-146`, `ONE-147`, `ONE-148`, `ONE-149`, `ONE-150`, `ONE-151`, `ONE-152`, `ONE-153`, `ONE-154`, `ONE-155`, `ONE-156`, `ONE-157`, `ONE-166`, `ONE-167`, `ONE-169`, `ONE-170`, `ONE-171`, `ONE-172`, `ONE-173`, `ONE-174`, `ONE-175`, `ONE-176`, `ONE-177`, `ONE-181`, `ONE-183`, `ONE-184`, `ONE-185`, `ONE-186`, `ONE-187`, `ONE-188`, `ONE-010`, `ONE-011`, `ONE-013`, `ONE-189`, `ONE-190`, `ONE-191`, `ONE-192`, `ONE-193`, `ONE-194`, `ONE-195`, `ONE-196`, `ONE-197`, `ONE-198`, `ONE-199`, `ONE-200`, `ONE-201`, `ONE-202`, `ONE-203`, `ONE-204`, `ONE-205`, `ONE-212`, `ONE-213`, `ONE-214`, `ONE-215`, `ONE-216`, `ONE-217`, `ONE-218`, `ONE-219`, `ONE-220`, `ONE-221`, `ONE-222`, `ONE-223`, `ONE-224`, `ONE-225`, `ONE-226`, `ONE-227`, `ONE-228`, `ONE-229`, `ONE-230`, `ONE-231`, `ONE-232`, `ONE-233`, `ONE-234`, `ONE-235`, `ONE-236`, `ONE-237`, `ONE-238`, `ONE-239`, `ONE-240`, `ONE-241`, `ONE-242`, `ONE-243`, `ONE-244`, `ONE-245`, `ONE-246`, `ONE-247`, `ONE-248`, `ONE-249`, `ONE-250`, `ONE-251`, `ONE-252`, `ONE-253`, `ONE-254`, `ONE-255`, `ONE-260`, `ONE-261`, `ONE-262`, `ONE-263`, `ONE-264`, `ONE-265`, `ONE-266`, `ONE-267`, `ONE-268`, `ONE-269`, `ONE-270`, `ONE-271`, `ONE-272`, `ONE-273`, `ONE-274`, `ONE-275`, `ONE-256`, `ONE-257`, `ONE-258`, `ONE-316`, `ONE-317`, `ONE-318`, `ONE-319`, `ONE-320`, `ONE-321`, `ONE-322`, `ONE-323`, `ONE-324`, `ONE-259`, `ONE-325`, `ONE-326`, `ONE-327`, `ONE-335`, `ONE-276`, `ONE-277`, `ONE-278`, `ONE-279`, `ONE-280`, `ONE-281`, `ONE-282`, `ONE-283`, `ONE-284`, `ONE-285`, `ONE-286`, `ONE-287`, `ONE-288`, `ONE-289`, `ONE-290`, `ONE-291`, `ONE-292`, `ONE-293`, `ONE-294`, `ONE-295`, `ONE-296`, `ONE-297`, `ONE-298`, `ONE-299`, `ONE-300`, `ONE-301`, `ONE-302`, `ONE-303`, `ONE-304`, `ONE-305`, `ONE-306`, `ONE-307`, `ONE-308`, `ONE-309`, `ONE-310`, `ONE-311`, `ONE-312`, `ONE-313`, `ONE-314`, `ONE-315`, `ONE-338`, `ONE-340`, `ONE-341`, `ONE-342`, `ONE-343`, `ONE-344`, `ONE-345`, `ONE-346`, `ONE-356`, `ONE-363`, `ONE-365`, `ONE-366`, `ONE-367`, `ONE-368`, `ONE-369`, `ONE-370`, `ONE-371`, `ONE-372`, `ONE-373`, `ONE-374`, `ONE-375`, `ONE-376`, `ONE-377`, `ONE-378`, `ONE-379`, `ONE-380`, `ONE-381`, `ONE-382`, `ONE-383`, `ONE-384`, `ONE-394`, `ONE-395`, `ONE-434`, `ONE-435`, `ONE-436`, `ONE-427`.
 
-**Computed** (323)
+**Computed** (322)
 
 - ▣ `CRY-1867` 2026-12-09 Eight places inside E8, recomputed whole: three-fillers 20, 20, 35, 56 (none on the three sevens with no eighth), brackets reach E6, E7, E8;
 - ▣ `CRY-1868` 2026-12-09 The closure series 2, 6, 14, 28, 50, 82, 126, 184 is the textbook's spin-orbit count (Haxel's guess) and an exact count on E8: roots named b
@@ -3323,7 +3327,6 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ▣ `ONE-302` 2026-12-14 The elements, Newtonian view: SymPy coordinate scaling r -> lam r proves classical bare Coulomb V -> V/lam -> -oo (no classical ground state
 - ▣ `ONE-304` 2026-12-14 Molecule in the waves: H2 (2p + 2e) has Q = 0, f = 0, s2 = 0; H2+ (2p + 1e) has Q = +1, f = -3, s2 = +15; two 4-holon H quartets cancel all 
 - ▣ `ONE-305` 2026-12-14 Molecule in projection: H2 (2p + 2e) has (E_e, E_o) = (24, 36), B = 60, u = -1/5, m^2 = 3456; H2+ has (18, 27), B = 45, u = -1/5, m^2 = 1944
-- ▣ `ONE-307` 2026-12-14 Molecule, relativistic view: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (particles.measured) and alpha_em, fractional diss
 - ▣ `ONE-308` 2026-12-14 Molecule, statistical view: Jaynes ensemble (e^{-E/T} put in) over the 9 bound vibrational levels of H2 from let_go gives p_0 > 0.999 at T =
 - ▣ `ONE-310` 2026-12-14 Water in the waves: n water molecules (10p + 8n + 10e = 28n holons) have exact Q = 0, f = -24 n, s2 = -120 n
 - ▣ `ONE-311` 2026-12-14 Water in projection: n water molecules (10p + 8n + 10e) have E_e = 192 n, E_o = 228 n, B = 420 n, Bu = -36 n, u = -3/35, m^2 = 175104 n^2
@@ -3383,7 +3386,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 
 - ◇ `ONE-182` 2026-12-13 A working assumption: the strong coupling's machine value is a third of a day, 1/alpha_s = ℸ/3 = 10, the hour (three times the weak's 1/ℸ);  (not cited by the section)
 
-**Open questions and leads** (19)
+**Open questions and leads** (21)
 
 - ○ `CRY-1871` 2026-12-09 No closure at 184 (9 Dec): the measured masses end at 160 neutrons and the alpha energies at 177; within the formula they ask for an end of 
 - ○ `ONE-159` 2026-12-13 Question: the machine holds alpha_em = alpha omega / 30 = 1/128 exactly; the modem must carry it to the observed 1/137.035999 at zero energy (not cited by the section)
@@ -3404,8 +3407,10 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ◉ `ONE-313` 2026-12-14 OPEN: Water at the lens owed (compute-heavy): single-root lens weight at y = artanh(-3/35) (sech^2 y = 1216/1225) carries no multi-centre di
 - ◉ `ONE-315` 2026-12-14 OPEN: Water statistical and Newtonian views owed (compute-heavy): at L = 64, a_B = 4 (2 molecules, 20 electrons), monomer bends (E_93 < E_18
 - ○ `ONE-520` 2026-12-18 Lead: on the 100 proton-neutron slot pairs, all 70 overlapping pairs never bond while all 30 disjoint pairs (seesaws.deuterons) sum to a roo (not cited by the section)
+- ◉ `ONE-524` 2026-12-19 H2 and H2+ measured D_0, R_e, and omega_e targets (physics.data.hydrogen_molecule) as expected failures (not cited by the section)
+- ◉ `ONE-525` 2026-12-19 H2 fractional dissociation mass defect D_0 / (2 m_H) target (expected failure) replacing ONE-307 1.27e-9 regression pin (not cited by the section)
 
-**Failed, withdrawn, superseded or corrected** (24)
+**Failed, withdrawn, superseded or corrected** (25)
 
 - ▣ `CRY-1903` 2026-12-09 A root in the 70 stages, by the pairing of places with links: a place is null in 35 stages and at rest in 35 (m^2 = 4/3); a three-filler res [corrected by CRY-1960]
 - ▣ `CRY-1904` 2026-12-09 The two-body Casimir of E8 summed over pairs on A adjoints: lowest values -30, -42, -58 on the weights of deuteron, triton and closed four ( [corrected by CRY-1961]
@@ -3431,6 +3436,7 @@ Claims cite: `CRY-1867`, `CRY-1868`, `CRY-1872`, `CRY-1873`, `CRY-1874`, `CRY-18
 - ⌀ `ONE-168` 2026-12-13 The down-up step is in the machine: under the standing doublets, at ring mode k = 0 the up quark is massless and the down quark has the elec (not cited by the section)
 - ✗ `ONE-177` 2026-12-13 The pull's unit as the neutron step through phi fails: w = (m_n - m_p)/phi = kappa/39.155 over-binds d +7.9%, t +2.9%, He-3 +5.4%, He-4 +2.5
 - ▣ `ONE-225` 2026-12-14 Blocks held by E8's bond: places within one block of side 2^K move together when their summed roots add to a root or to zero; hydrogen is he [corrected by ONE-520]
+- ▣ `ONE-307` 2026-12-14 Molecule, relativistic view: from let_go on run 2334's H2 singlet curve with PDG m_p, m_e (particles.measured) and alpha_em, fractional diss [corrected by ONE-525]
 
 Old map: 1 records; none cited by the spine.
 

@@ -185,6 +185,17 @@ def test_the_textbooks_coefficients_of_pi_are_the_packages() -> None:
         assert ev.lifetime_over_turn(M) * 2 == ev.lifetime_pi_coefficient() * M ** 3
 
 
+def test_luminosity_scales_as_inverse_mass_squared() -> None:
+    """Schwarzschild scaling (A = 16 pi M^2, T_H = 1/(8 pi M) => P(M) = P(1)/M^2): ev.luminosity(M) equals
+    ev.unit_luminosity()/M^2 and matches the full crowd formula directly on every M in MASSES."""
+    p1 = ev.unit_luminosity()
+    for M in MASSES:
+        direct = (ev.stefan_boltzmann() * float(horizons.area_over_pi(M)) * alphabet.half_turn()
+                  * ev.crowd_hawking_temperature(M) ** 4)
+        assert abs(ev.luminosity(M) / (p1 / float(M) ** 2) - 1) < 1e-14
+        assert abs(ev.luminosity(M) / direct - 1) < 1e-14
+
+
 def test_hawking_lifetime_is_the_cube_of_the_mass() -> None:
     """Target: t = 5120 pi G^2 M0^3/(hbar c^4) (photons only, geometric optics; Page 1976 for the rates). Exactly:
     t/TURN = 2560 M0^3; doubling M0 multiplies t by eight; M(t)^3 = M0^3 - 3 C t with C = P M^2; RK4 of dM/dt = -P(M)

@@ -256,10 +256,12 @@ def scheme_angle(branch: str, scheme: str) -> tuple[float, float]:
 # ------------------------------------------------------------------------------------------------ colour
 
 def colour_invariants() -> dict[str, Fraction]:
-    """SU(3)'s invariants counted on E8's roots: 1, T_F = 1/2, C_F = (N^2 - 1)/(2N), C_A = N, d_A = N^2 - 1"""
+    """SU(3)'s invariants counted on E8's roots: 1, T_F = N C_F / d_A, C_F = (N^2 - 1)/(2N), C_A = N, d_A = N^2 - 1"""
     n = len(COLOUR)
-    return {"1": Fraction(1), "T_F": Fraction(1, 2), "C_F": K.casimir_fundamental(), "C_A": Fraction(n),
-            "d_A": Fraction(len(of("gluon")) + n - 1)}
+    c_f = K.casimir_fundamental()
+    d_a = Fraction(len(of("gluon")) + n - 1)
+    t_f = Fraction(n) * c_f / d_a
+    return {"1": Fraction(n, n), "T_F": t_f, "C_F": c_f, "C_A": Fraction(n), "d_A": d_a}
 
 
 def colour_factors() -> dict[str, Fraction]:

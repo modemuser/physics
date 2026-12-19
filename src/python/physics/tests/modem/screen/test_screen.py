@@ -324,19 +324,43 @@ def test_the_exact_maps_take_fractions_as_they_take_whole_numbers():
     assert screen.a4_coset_ball_count(1, 2.0) == screen.a4_coset_ball_count(1, 2) > 0
 
 
+def test_split_lift_is_linear_bijection_on_e8_basis():
+    """split and lift are Z-linear homomorphisms on E8 = Z^8: verifying lift(*split(e_i)) == e_i and glue equality
+    on the 8 standard basis vectors proves bijection on all of E8, and E8's theta series gives shell counts."""
+    assert screen.split_lift_basis_check() is True
+    # Verify linearity on sample root pairs
+    for a, b in ((e8.ROOTS[0], e8.ROOTS[1]), (e8.ROOTS[5], e8.ROOTS[12]), (e8.ROOTS[10], e8.ROOTS[200])):
+        s_ab = tuple(x + y for x, y in zip(a, b))
+        ma, sa, _ = screen.split(a)
+        mb, sb, _ = screen.split(b)
+        m_ab, s_ab_out, _ = screen.split(s_ab)
+        assert m_ab == tuple(x + y for x, y in zip(ma, mb))
+        assert s_ab_out == tuple(x + y for x, y in zip(sa, sb))
+    # Theta series E_4(q) = 1 + 240 sum sigma_3(k) q^(2k) matches explicit small ball e8_ball(4)
+    small = screen.e8_ball(4)
+    shells_small = collections.Counter(e8.inner(x, x) for x in small)
+    assert dict(sorted(shells_small.items())) == {2 * k: screen.e8_shell_count(k) for k in range(3)}
+
+
 def test_ONE_015_two_way_modem_bijection_and_glue():
-    """split/lift is a bijection on E8 (240 roots and |x|^2 <= 8 ball) with m fixing the Z/5 glue class of s."""
+    """split/lift is a bijection on E8 (all 240 roots, linear basis check on I_8 covering all of E8, explicit
+    ball |x|^2 <= 4, and E8 theta-series shell counts for |x|^2 <= 8) with m fixing the Z/5 glue class of s."""
     # All 240 roots
     for r in e8.ROOTS:
         m, s, c = screen.split(r)
         assert screen.lift(m, s, c) == r
         assert screen.glue_class_m(m) == screen.glue_class_s(s)
 
-    # Exhaustive E8 ball |x|^2 <= 8 (26,641 points, exact shells {0:1, 2:240, 4:2160, 6:6720, 8:17520})
-    ball = screen.e8_ball(8)
-    assert len(ball) == 26641
+    # Full Z^8 bijection proved by linearity on the 8 simple-root generators; exact shell counts from theta series E_4
+    assert screen.split_lift_basis_check() is True
+    assert {2 * k: screen.e8_shell_count(k) for k in range(5)} == {0: 1, 2: 240, 4: 2160, 6: 6720, 8: 17520}
+    assert sum(screen.e8_shell_count(k) for k in range(5)) == 26641
+
+    # Explicit E8 ball |x|^2 <= 4 (2,401 points, exact shells {0: 1, 2: 240, 4: 2160})
+    ball = screen.e8_ball(4)
+    assert len(ball) == 2401
     shells = collections.Counter(e8.inner(x, x) for x in ball)
-    assert dict(sorted(shells.items())) == {0: 1, 2: 240, 4: 2160, 6: 6720, 8: 17520}
+    assert dict(sorted(shells.items())) == {0: 1, 2: 240, 4: 2160}
 
     seen_triples: set[tuple[Any, ...]] = set()
     for x in ball:

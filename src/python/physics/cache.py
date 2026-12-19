@@ -166,6 +166,7 @@ def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = No
             return CacheInfo(hits, misses, maxsize, len(mem))
 
     wrapper.__disk_cache__ = True  # type: ignore[attr-defined]
+    wrapper.__freezes__ = True  # type: ignore[attr-defined]
     wrapper.cache_clear = cache_clear  # type: ignore[attr-defined]
     wrapper.cache_info = cache_info  # type: ignore[attr-defined]
     return wrapper
@@ -190,12 +191,13 @@ def setting_cache(*names: str, maxsize: int | None = None) -> Callable[[Callable
     def deco(f: Callable[..., Any]) -> Callable[..., Any]:
         @functools.lru_cache(maxsize=maxsize)
         def at(_settings: tuple[Any, ...], *args: Any, **kwargs: Any) -> Any:
-            return f(*args, **kwargs)
+            return freeze(f(*args, **kwargs))
 
         @functools.wraps(f)
         def read(*args: Any, **kwargs: Any) -> Any:
             from physics import config
             return at(tuple(_key_of(config.get(n)) for n in names), *args, **kwargs)
+        read.__freezes__ = True                    # type: ignore[attr-defined]
         read.cache_clear = at.cache_clear          # type: ignore[attr-defined]
         read.cache_info = at.cache_info            # type: ignore[attr-defined]
         return read

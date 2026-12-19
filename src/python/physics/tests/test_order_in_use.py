@@ -521,6 +521,31 @@ def test_every_name_read_off_the_names_part_is_given_the_order() -> None:
     assert not offenders, f"{len(offenders)} modules name roots in the written order: " + json.dumps(offenders, indent=1)
 
 
+def _order_extractor(fn):
+    """Precompute (order_pos, order_default) once per spied function to avoid inspect.signature.bind per call."""
+    import inspect
+    params = list(inspect.signature(fn).parameters.values())
+    for i, p in enumerate(params):
+        if p.name == "order":
+            return i, p.default
+    raise ValueError(f"{fn} has no 'order' parameter")
+
+
+def test_fast_order_extractor_matches_signature_bind() -> None:
+    """Guard: precomputed (pos, default) extractor matches inspect.signature.bind for positional, keyword, and default calls."""
+    import inspect
+    from physics.math import kind
+    fn = kind.particle
+    sig = inspect.signature(fn)
+    pos, default = _order_extractor(fn)
+    samples = [((None,), {}), ((None, (0, 1, 2, 3, 4, 5, 6, 7, 8)), {}), ((None,), {"order": (8, 7, 6, 5, 4, 3, 2, 1, 0)})]
+    for a, k in samples:
+        b = sig.bind(*a, **k)
+        b.apply_defaults()
+        got = k["order"] if "order" in k else (a[pos] if pos < len(a) else default)
+        assert got == b.arguments["order"]
+
+
 _WALK = r"""
 import importlib, inspect, json, sys
 from physics import config
@@ -530,9 +555,11 @@ walk, order = json.loads(sys.argv[1]), tuple(json.loads(sys.argv[2]))
 asked, now = [], [None]
 def spy(name):
     orig = getattr(kind, name)
+    params = list(inspect.signature(orig).parameters.values())
+    pos, default = next((i, p.default) for i, p in enumerate(params) if p.name == "order")
     def f(*a, **k):
-        b = inspect.signature(orig).bind(*a, **k); b.apply_defaults()
-        if orders.join_signs(tuple(b.arguments["order"])) != orders.join_signs(tuple(config.get("reflection_order"))):
+        ord_arg = k["order"] if "order" in k else (a[pos] if pos < len(a) else default)
+        if orders.join_signs(tuple(ord_arg)) != orders.join_signs(tuple(config.get("reflection_order"))):
             fr, who = sys._getframe(1), None
             while fr is not None and who is None:
                 n = fr.f_globals.get("__name__", "")

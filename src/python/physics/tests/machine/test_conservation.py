@@ -69,7 +69,7 @@ def _gas(meeting: str, n: int = 200, seed: int = 7, ticks: int = 7) -> Places:
 
 
 def _frame0(w: chronons.Chronons, r: Root) -> np.ndarray:
-    return np.linalg.matrix_power(w.w_inv, w.t) @ np.array(r, dtype=np.int64)
+    return w.frame0_matrix() @ np.array(r, dtype=np.int64)
 
 
 def _total(w: chronons.Chronons) -> tuple[int, ...]:
@@ -204,14 +204,25 @@ def test_the_meetings_allowed_keep_baryon_and_lepton_number_and_any_sum_would_no
                              (Fraction(-2, 3), Fraction(-2, 3)): 180})
 
 
+def test_frame0_matrix_has_period_day() -> None:
+    """The tick w has order DAY: w_inv^t equals w_inv^(t % DAY) for every tick t."""
+    from physics.machine.tick import DAY
+    w = chronons.Chronons()
+    for t in (0, 1, 7, 29, 30, 31, 67, 120):
+        assert np.array_equal(w.frame0_matrix(t), np.linalg.matrix_power(w.w_inv, t))
+        assert np.array_equal(w.frame0_matrix(t), w.frame0_matrix(t % DAY))
+
+
 def test_a_gas_keeps_baryon_and_lepton_number_through_its_meetings() -> None:
     """A gas with 'fuse', read by name at every tick of a year: the baryon number, the lepton number and B - L of the
     living (for each ring place k0) never change, while both kinds of meeting happen."""
     g = _gas("fuse")
     w = g.chronons
     names = lambda: [P.particle(Root(int(v) for v in _frame0(w, c.root))) for c in w.alive]
-    count = lambda: (I.baryon(names()), tuple(I.lepton(names(), k0) for k0 in range(5)),
-                     tuple(sum(P.b_minus_l(p, k0) for p in names()) for k0 in range(5)))
+    def count() -> tuple:
+        ps = names()
+        return (I.baryon(ps), tuple(I.lepton(ps, k0) for k0 in range(5)),
+                tuple(sum(P.b_minus_l(p, k0) for p in ps) for k0 in range(5)))
     start = count()
     for _ in range(YEAR):
         g.step()

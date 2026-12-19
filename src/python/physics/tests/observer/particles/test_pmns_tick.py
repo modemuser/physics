@@ -28,6 +28,15 @@ SEEN: dict = {}
 
 # -- (a) the charged-lepton table tick by tick --------------------------------------------------------------------------
 
+def test_signed_permutation_conjugation_matches_matrix_product() -> None:
+    """S is a signed permutation of the 240 roots, so S^-t M S^t equals exact signed-permutation indexing."""
+    M = Ms.standing_higgs_corners().astype(float)
+    w = Ms._w()
+    for t in (0, 1, 2, 5, 13):
+        ref = np.linalg.matrix_power(w.T, t) @ M @ np.linalg.matrix_power(w, t)
+        assert np.allclose(K._conjugate_by_tick(M, t), ref, atol=1e-14, rtol=1e-14), t
+
+
 def test_the_charged_lepton_table_alternates_its_doublet_component_and_its_sign() -> None:
     """M_e(t) = (-1)^t M_e(0) in the aligned doublet basis: at even ticks the e meet L(-1), at odd ticks L(0) (one tick
     turns the charged doublet into the neutrino doublet); the table never meets both components at one tick."""

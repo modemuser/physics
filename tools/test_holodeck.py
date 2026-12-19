@@ -15,9 +15,13 @@ Checks:
       listed with its reason in a comment and checked against the allowlist.
   (i) Every formula is typeset (MathJax head present; no raw sum, sqrt, ^, \\ outside math, and clean rendered HTML).
 
-NOTE (Outcome 4 UNDECIDED): tools/test_holodeck.py asserts the holodeck is built and in SITE_SECTIONS['tools'],
-which contradicts tools/test_visuals.py::test_the_holodeck_is_parked and tools/test_site_data.py::check_tools_section
-("holodeck parked vs unparked"). Keep this file intact until the parking decision is resolved.
+NOTE (Part 2d audit): The holodeck is parked and excluded from SITE_SECTIONS['tools'] (consistent with
+tools/test_visuals.py::test_the_holodeck_is_parked and tools/test_site_data.py::check_tools_section);
+test_d_site_nav_compliance was updated accordingly. Remaining failures are stale holodeck code/output:
+  - holodeck/build.py lines 952, 1004, 1314 call removed physics.machine.tick.bits (breaks test_a and test_f);
+  - site/holodeck/data/sheet.json carries stale source names from the math/e8/ -> observer/ and legacy-placeholder -> ONE renames (breaks test_b);
+  - site/holodeck/index.html carries stale site menu/breadcrumb (fails check_page in test_d).
+Do not delete any tests in this file.
 """
 from __future__ import annotations
 
@@ -319,7 +323,9 @@ def test_d_site_nav_compliance(site_dir: str) -> None:
 
     tools = section_by_key("tools")
     assert tools is not None
-    assert ("holodeck", "Holodeck", "holodeck/index.html") in tools[3], f"Holodeck missing from tools: {tools[3]}"
+    assert ("holodeck", "Holodeck", "holodeck/index.html") not in tools[3], (
+        f"Holodeck is parked and should not be in tools: {tools[3]}"
+    )
     assert all(href != "two_stars.html" for _, _, href in tools[3]), f"two_stars.html still in tools: {tools[3]}"
     assert not os.path.exists(os.path.join(site_dir, "two_stars.html")), "site/two_stars.html must not exist"
     assert not os.path.exists(os.path.join(site_dir, "sims", "run1893", "two_stars.html")), (

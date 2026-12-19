@@ -429,13 +429,13 @@ def test_bethes_logarithm_of_published_levels_from_hydrogens_own_levels() -> Non
     """Run 2703. Bethe's logarithm for eight published (n, l) levels up to 4f, from hydrogen's own levels
     (observer.atoms.lamb.bethe_log; the levels below and beside n are taken out of the resolvent and added one by one,
     the rest by Dalgarno and Lewis's resolvent): ln k0(n, l) = (n^3/2) sum_m |p_nm|^2 (E_m - E_n) ln(|E_m - E_n|/Ry).
-    Against Drake and Swainson (PRA 41, 1243, 1990) to 2e-6 (actual max residual 8.7e-7 at 4s).
+    Against physics.data.bethe_logs (Jentschura & Mohr 2005, PRA 72, 012110; CODATA 2022 Table V) to 2e-6 (actual max
+    residual 8.7e-7 at 4s).
     tolerance: 2e-6 covers the Dalgarno-Lewis resolvent basis truncation and numerical quadrature in lamb.bethe_log (actual max residual 8.7e-7 at 4s)."""
+    from physics.data import bethe_logs
     from physics.observer.atoms import lamb
-    # Pending physics/data/ addition: Drake & Swainson (1990) Table I Bethe logarithms
-    published = {(1, 0): 2.984128556, (2, 0): 2.811769893, (2, 1): -0.030016709, (3, 0): 2.767663612,
-                 (3, 1): -0.038190229, (3, 2): -0.005232148, (4, 0): 2.749811840, (4, 3): -0.001733661}
-    for (n, l), v in published.items():
+    for n, l in bethe_logs.keys():
+        v = bethe_logs.value(n, l)
         assert abs(lamb.bethe_log(n, l) - v) < 2e-6, (n, l, lamb.bethe_log(n, l), v)
 
 
@@ -530,10 +530,10 @@ def test_the_deuterons_polarizability_codata_2022_eq_55() -> None:
     and nothing for the proton (its alpha^5 nuclear term, eq. (51), the Friar radius, is about 0.1 kHz at 1S and not in
     the package).
     tolerance: 1e-8 kHz covers the 10-digit cutoff in CODATA's Planck constant in eV/Hz (2.2e-10 relative * 21.78 ~ 4.9e-9); 1e-12 checks floating-point 1/n^3 scaling."""
+    from physics.data import published
     from physics.observer.atoms import lamb_orders as Q
-    # Pending physics/data/ addition: CODATA 2022 eq. (55) deuteron polarizability (-21.78(22) kHz)
     d1 = _khz(Q.polarizability(1, 0, "deuteron"))
-    assert abs(d1 + 21.78) < 1e-8, d1
+    assert abs(d1 - published.value("codata22_deuteron_pol_1s")) < 1e-8, d1
     assert abs(_khz(Q.polarizability(2, 0, "deuteron")) * 8 / d1 - 1) < 1e-12
     assert Q.polarizability(2, 1, "deuteron") == 0 and Q.polarizability(1, 0, "proton") == 0
 

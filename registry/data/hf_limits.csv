@@ -1,0 +1,5 @@
+atom,state,value,uncertainty,unit,reference
+He,1s^2,-2.861679996,,Ha,"Lehtola, Fully numerical Hartree-Fock and density functional calculations, I. Atoms, Int. J. Quantum Chem. 119, e25945 (2019), arXiv:1810.11651, Table 3, finite-element column (agrees with Saito 2009 to all printed digits) (read 19 Dec 2026)"
+Be,1s^2 2s^2,-14.573023168,,Ha,"Lehtola, Int. J. Quantum Chem. 119, e25945 (2019), arXiv:1810.11651, Table 3, finite-element column (read 19 Dec 2026)"
+Ne,1s^2 2s^2 2p^6,-128.547098109,,Ha,"Lehtola, Int. J. Quantum Chem. 119, e25945 (2019), arXiv:1810.11651, Table 3, finite-element column (read 19 Dec 2026)"
+Ar,1s^2 2s^2 2p^6 3s^2 3p^6,-526.817512803,,Ha,"Lehtola, Int. J. Quantum Chem. 119, e25945 (2019), arXiv:1810.11651, Table 3, finite-element column (read 19 Dec 2026)"

@@ -73,7 +73,9 @@ DATA_MODULES = ("physics.data.codata", "physics.data.codata_transitions", "physi
                 "physics.data.bgs2005", "physics.data.ccfr1998",
                 "physics.data.ruester2006", "physics.data.bps1971", "physics.data.apr1998",
                 "physics.data.fields2020_bbn", "physics.data.white_dwarfs", "physics.data.bedard2020",
-                "physics.data.solids", "physics.data.superconductor_gaps")
+                "physics.data.solids", "physics.data.superconductor_gaps",
+                "physics.data.hydrogen_molecule", "physics.data.hf_limits", "physics.data.bethe_logs",
+                "physics.data.baiko2001")
 # words of a miss, read in a test's name, docstring and comments, only where the test sets the package against a
 # measured value
 OFF = re.compile(r"\bmiss(?:es|ed)?\b|\bmean miss\b|per ?cent off|%\s*off|\boff (?:CODATA|PDG|NIST|IAEA|Planck|the measured)"
@@ -1007,8 +1009,13 @@ def test_every_target_is_watched() -> None:
     assert len(listed) == len(set(listed)), "a target listed twice"
     assert set(watch.SLOW) <= set(listed), sorted(set(watch.SLOW) - set(listed))       # --fast skips targets only
     pins = {f.stem[len("test_"):] for f in HERE.rglob("test_*.py") if test_paper._pins_of(ast.parse(f.read_text()))}
-    by_module = Counter(m.rsplit(".", 1)[1][len("test_"):] for m, _ in listed)
-    papers = +Counter({k: v for k, v in by_module.items() if k not in pins})    # a pin module is watched, counted with its table
+    non_pin_mods = sorted({m for m, _ in listed if m.rsplit(".", 1)[1][len("test_"):] not in pins})
+    stem_counts = Counter(m.rsplit(".", 1)[1][len("test_"):] for m in non_pin_mods)
+    def _mod_key(m: str) -> str:
+        parts = m.split(".")
+        stem = parts[-1][len("test_"):]
+        return f"{parts[-2]}/{stem}" if stem_counts[stem] > 1 else stem
+    papers = +Counter(_mod_key(m) for m, _ in listed if m.rsplit(".", 1)[1][len("test_"):] not in pins)    # a pin module is watched, counted with its table
     assert papers == test_paper.expected_failures_by_module(), (papers, test_paper.expected_failures_by_module())
     appendix_b = set()                                         # the reading of test_the_articles_appendices_cover_the_package
     for f in HERE.rglob("test_*.py"):

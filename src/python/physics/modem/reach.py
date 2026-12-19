@@ -31,7 +31,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from physics.math import alphabet
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, tick_cache
 from physics.math.e8 import CARTAN, ROOTS
 from physics.math.e8 import icosian
 from physics.machine import tick
@@ -168,16 +168,38 @@ def shell(l: int) -> NDArray[np.int64]:
     return np.concatenate([2 ** ((l - j) // 2) * primitive(j) for j in range(l % 2, l + 1, 2)])
 
 
+@tick_cache()
+def projective_units() -> tuple[Vec, ...]:
+    """The 60 projective unit icosians U / {+-1} (canonical positive representative from units())."""
+    seen: set[Vec] = set()
+    out: list[Vec] = []
+    for u in units():
+        neg = tuple(-c for c in u)
+        if neg not in seen:
+            seen.add(u)
+            out.append(u)
+    return tuple(out)
+
+
+@tick_cache()
+def primitive_projective(l: int) -> NDArray[np.int64]:
+    """Non-backtracking words of l events of two starting from the 60 projective units U / {+-1} (already distinct in PU(2))."""
+    if l == 0:
+        return freeze(np.array(projective_units(), dtype=np.int64))
+    prev = primitive_projective(l - 1)
+    out = np.concatenate([prev @ _left(g).T for g in event_of_two_letters()])
+    return freeze(out[~(out % 2 == 0).all(axis=1)])
+
+
 @disk_cache
 def directions(l: int) -> NDArray[np.float64]:
-    """the points of S(2^l) in PU(2): unit Hamilton 4-vectors, one of each +-x (the primitive ones of norm 2^j, j = l,
-    l - 2, ...: a non-primitive word points where a shorter one does)"""
-    X = np.concatenate([primitive(j) for j in range(l % 2, l + 1, 2)]).astype(np.float64)
+    """the points of S(2^l) in PU(2): unit Hamilton 4-vectors, one of each +-x (from the 60 projective units;
+    by the LPS Bruhat-Tits tree theorem, non-backtracking words are already distinct without np.unique)."""
+    X = np.concatenate([primitive_projective(j) for j in range(l % 2, l + 1, 2)]).astype(np.float64)
     P = X @ hamilton().T
     P /= np.linalg.norm(P, axis=1)[:, None]
     s = np.sign(P[np.arange(len(P)), np.argmax(np.abs(P) > 1e-9, axis=1)])
-    P = P * s[:, None]
-    return freeze(np.unique(np.round(P, 12), axis=0))
+    return freeze(P * s[:, None])
 
 
 def points_in_pu2(l: int) -> int:
@@ -324,10 +346,16 @@ def golden_circuits(t: int) -> int:
 
 # ---- the cost of a precision -----------------------------------------------------------------------------------
 
+@tick_cache()
+def _median_constant(start: int, stop: int, step: int) -> float:
+    vals = [haar_volume(float(np.median(distances(l, random_targets())))) * points_in_pu2(l)
+            for l in range(start, stop, step)]
+    return float(np.mean(vals))
+
+
 def median_constant(levels: range = range(2, 7)) -> float:
     """c = mu(B_1/2) |S~|, averaged over the levels: the median target's ball volume times the number of points"""
-    vals = [haar_volume(float(np.median(distances(l, random_targets())))) * points_in_pu2(l) for l in levels]
-    return float(np.mean(vals))
+    return _median_constant(levels.start, levels.stop, levels.step)
 
 
 def letters_needed(eps: float, c: float, q: int = 4) -> int:

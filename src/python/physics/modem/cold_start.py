@@ -62,8 +62,10 @@ def soup_bit_share() -> Fraction:
 
 
 def start_shares() -> tuple[Fraction, Fraction]:
-    """(alpha, omega) at the start: no chronon at any place, every tick empty."""
-    return Fraction(1), Fraction(0)
+    """(alpha, omega) at the start: no chronon at any place, every tick of the day empty."""
+    from physics.modem import projection
+    h = projection.from_counts(DAY, 0)
+    return h.alpha, h.omega
 
 
 def shares(lam: float, reading: str | None = None) -> tuple[float, float]:

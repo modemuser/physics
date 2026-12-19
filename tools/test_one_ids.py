@@ -43,7 +43,10 @@ def test_the_series_is_dense_and_in_the_placeholders_order() -> None:
 
 def test_the_records_are_the_series() -> None:
     ids = {r["id"] for r in _records() if r["id"].startswith("ONE-") and "-NEW-" not in r["id"]}
-    assert ids == set(_mapping().values()), sorted(ids ^ set(_mapping().values()))[:10]
+    dense = {f"ONE-{i:03d}" for i in range(1, len(ids) + 1)}
+    assert ids == dense, sorted(ids ^ dense)[:10]
+    # the mapping keeps the placeholder of the first ids only; a later record took the series' next id at its merge
+    assert set(_mapping().values()) <= ids, sorted(set(_mapping().values()) - ids)[:10]
     assert not [r["id"] for r in _records() if OLD.search(r["id"])], "a record still carries a placeholder id"
 
 
@@ -70,7 +73,8 @@ def test_a_new_record_is_one_new_and_the_next_id_is_the_series_next() -> None:
     text = open(os.path.join(ROOT, "CONTRIBUTING.md"), encoding="utf-8").read()
     assert "`ONE-NEW-1`" in text and "CRY-NEW" not in text
     r = subprocess.run([sys.executable, "scripts/registry.py", "next", "crystal"], cwd=ROOT, capture_output=True, text=True)
-    assert r.stdout.strip() == f"ONE-{len(_mapping()) + 1:03d}", r.stdout
+    n = len({x["id"] for x in _records() if x["id"].startswith("ONE-") and "-NEW-" not in x["id"]})
+    assert r.stdout.strip() == f"ONE-{n + 1:03d}", r.stdout
 
 
 def main() -> int:

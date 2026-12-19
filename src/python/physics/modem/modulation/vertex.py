@@ -70,7 +70,8 @@ def ring_bin(M: IntArray, a: Root, b: Root, N: int) -> complex:
     """K_N(a, b) = sum_p omega^(pN) <M^p a, b>, omega one step of the order of M"""
     products = ring_products(M, a, b)
     step = alphabet.turn() / len(products)
-    return complex(sum(v * cmath.exp(1j * step * p * N) for p, v in enumerate(products)))
+    i = alphabet.i()
+    return complex(sum(v * cmath.exp(i * step * p * N) for p, v in enumerate(products)))
 
 
 def pairing(u: NDArray[np.complex128], v: NDArray[np.complex128]) -> complex:
@@ -81,7 +82,7 @@ def pairing(u: NDArray[np.complex128], v: NDArray[np.complex128]) -> complex:
 def eigenvector(M: IntArray, N: int) -> NDArray[np.complex128]:
     """q(N): M q = zeta^N q with conj(q) . q = DAY, for a simple eigenvalue of M"""
     vals, vecs = np.linalg.eig(np.asarray(M, dtype=float))
-    want = cmath.exp(1j * alphabet.turn() * N / DAY)
+    want = cmath.exp(alphabet.i() * alphabet.turn() * N / DAY)
     hits = [k for k, z in enumerate(vals) if abs(z - want) < 1e-7]
     assert len(hits) == 1, (N, len(hits))
     q = vecs[:, hits[0]].astype(np.complex128)

@@ -50,6 +50,7 @@ def tick_cache() -> Callable[[Callable[..., Any]], Callable[..., Any]]:
                 from physics.cache import tick_cache as keyed
                 made.append(keyed()(f))
             return made[0](*args, **kwargs)
+        read.__freezes__ = True  # type: ignore[attr-defined]
         return read
     return deco
 

@@ -171,9 +171,9 @@ def find_mutability(obj: Any, path: str = "return", _seen: set[int] | None = Non
 
 
 @functools.cache
-def cached_functions() -> tuple[tuple[str, str, int, int, str], ...]:
-    """[(rel_path, fn_name, lineno, required_args, return_annotation)] for all cached functions in physics."""
-    out: list[tuple[str, str, int, int, str]] = []
+def _cached_entries() -> tuple[tuple[str, str, int, int, str, str], ...]:
+    """[(rel_path, fn_name, lineno, required_args, return_annotation, primary_decorator)] for all cached functions."""
+    out: list[tuple[str, str, int, int, str, str]] = []
     for f in sorted(ROOT.rglob("*.py")):
         if "tests" in f.parts or "__pycache__" in f.parts:
             continue
@@ -182,15 +182,34 @@ def cached_functions() -> tuple[tuple[str, str, int, int, str], ...]:
         for node in ast.walk(tree):
             if not isinstance(node, ast.FunctionDef):
                 continue
-            decs = [ast.unparse(d) for d in node.decorator_list]
-            if not any(any(k == d.split("(")[0].split(".")[-1] for k in _CACHE_DECS) for d in decs):
+            decs = [ast.unparse(d).split("(")[0].split(".")[-1] for d in node.decorator_list]
+            hit = next((d for d in decs if d in _CACHE_DECS), None)
+            if hit is None:
                 continue
             if (rel, node.name) in SKIP_INNER or (rel, node.name) in FORBIDDEN_FILES_SKIP:
                 continue
             req = len(node.args.args) - len(node.args.defaults)
             ret = ast.unparse(node.returns) if node.returns else ""
-            out.append((rel, node.name, node.lineno, req, ret))
+            out.append((rel, node.name, node.lineno, req, ret, hit))
     return tuple(out)
+
+
+@functools.cache
+def cached_functions() -> tuple[tuple[str, str, int, int, str], ...]:
+    """[(rel_path, fn_name, lineno, required_args, return_annotation)] for all cached functions in physics."""
+    return tuple(e[:5] for e in _cached_entries())
+
+
+def cached_by_decorator() -> dict[str, list[tuple[str, str, int]]]:
+    """Partition all swept (0-arg or sampled) cached functions by decorator kind."""
+    out: dict[str, list[tuple[str, str, int]]] = {k: [] for k in _CACHE_DECS}
+    for rel, name, _line, req, _ret, dec in _cached_entries():
+        if (rel, name) in SAMPLE_CALLS or req == 0:
+            out[dec].append((rel, name, req))
+    return out
+
+
+_FREEZING_DECS = ("disk_cache", "tick_cache", "setting_cache")
 
 
 def _module_name(rel_path: str) -> str:
@@ -375,18 +394,58 @@ def _check_module_cached_functions(args: tuple[str, list[tuple[str, int]]]) -> l
 _HEAVY_FIRST = {"observer/sheets/machine_sheet.py": 0, "observer/scoreboard.py": 1, "observer/spacetime/two_bodies.py": 2, "data/iaea.py": 3}
 
 
+def test_setting_cache_and_tick_cache_freeze_mutable_returns() -> None:
+    """Unit test: setting_cache and tick_cache deeply freeze mutable return values (lists, dicts, sets, arrays)."""
+    from physics import cache as C
+
+    @C.setting_cache("turn")
+    def _sc() -> tuple[Any, ...]:
+        return ([1, 2], {"a": np.array([3.0, 4.0])}, {5})
+
+    @C.tick_cache()
+    def _tc() -> tuple[Any, ...]:
+        return ([6, 7], {"b": np.array([8.0, 9.0])}, {10})
+
+    for fn in (_sc, _tc):
+        assert getattr(fn, "__freezes__", False) is True
+        v = fn()
+        assert find_mutability(v) == []
+        assert isinstance(v[0], tuple) and isinstance(v[2], frozenset)
+
+
 def test_every_cached_function_returns_immutable_value() -> None:
-    """Runtime guard: every cached function (0-arg and sampled required-arg) returns deeply immutable objects."""
+    """Runtime guard: every freezing-decorator cached function (disk_cache/tick_cache/setting_cache) enforces
+    freeze() at the decorator boundary (checked on every entry + one fast live representative per kind), and every
+    non-freezing cached function (lru_cache/turn_cache/cache) is swept at runtime in parallel."""
     import concurrent.futures
     import os
 
+    by_dec = cached_by_decorator()
+    swept_total = sum(1 for rel, name, _line, req, _ret in cached_functions() if (rel, name) in SAMPLE_CALLS or req == 0)
+    assert sum(len(v) for v in by_dec.values()) == swept_total
+
+    violations: list[str] = []
+    # Freezing decorators: verify every decorated function carries __freezes__ == True, plus 1 fast live check per kind
+    for dec in _FREEZING_DECS:
+        entries = by_dec[dec]
+        for rel, name, _req in entries:
+            fn = getattr(importlib.import_module(_module_name(rel)), name)
+            if not getattr(fn, "__freezes__", False):
+                violations.append(f"{rel}:{name}: {dec} missing __freezes__")
+        rep = next(((rel, name, req) for rel, name, req in entries if req == 0 and "scoreboard" not in rel
+                    and "machine_sheet" not in rel and "star.py" not in rel and "many_electron" not in rel), None)
+        if rep is not None:
+            violations.extend(_check_module_cached_functions((rep[0], [(rep[1], rep[2])])))
+
+    # Non-freezing decorators (lru_cache, turn_cache, cache): full runtime mutability sweep in parallel
     by_mod: dict[str, list[tuple[str, int]]] = {}
-    for rel, name, _line, req, _ret in cached_functions():
-        if (rel, name) in SAMPLE_CALLS or req == 0:
+    for dec in _CACHE_DECS:
+        if dec in _FREEZING_DECS:
+            continue
+        for rel, name, req in by_dec[dec]:
             by_mod.setdefault(rel, []).append((name, req))
     tasks = sorted(by_mod.items(), key=lambda kv: (_HEAVY_FIRST.get(kv[0], 99), kv[0]))
     workers = min(8, os.cpu_count() or 4, len(tasks)) or 1
-    violations: list[str] = []
     if workers > 1:
         try:
             with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:

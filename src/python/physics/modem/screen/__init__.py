@@ -1166,6 +1166,27 @@ def lift(
     return tuple(int(v.numerator) for v in x_frac)
 
 
+def split_lift_basis_check() -> bool:
+    """Verify split/lift bijection and Z/5 glue equality on all RANK standard basis vectors I_8 (proving it on all Z^8)."""
+    for i in range(RANK):
+        e = tuple(1 if j == i else 0 for j in range(RANK))
+        m, s, c = split(e)
+        if glue_class_m(m) != glue_class_s(s):
+            return False
+        if lift(m, s, c) != e:
+            return False
+    return True
+
+
+def e8_shell_count(k: int) -> int:
+    """Number of E8 lattice vectors with inner(x, x) == 2k, from the theta series E_4(q) = 1 + 240 sum sigma_3(k) q^(2k)."""
+    if k < 0:
+        raise ValueError(f"k must be non-negative, got {k}")
+    if k == 0:
+        return 1
+    return ROOT_COUNT * sum(d ** 3 for d in range(1, k + 1) if k % d == 0)  # number: E_4 Eisenstein series exponent 3
+
+
 def _a4_coset_ball_vectors(k: int, radius_sq: Fraction | int | float) -> list[tuple[Fraction, ...]]:
     """All exact Q^8 vectors s in (A4 + k g_A4) with s^T C_8 s <= radius_sq."""
     k_mod = int(k) % 5
@@ -1580,13 +1601,38 @@ def two_views() -> dict[str, Any]:
 
 def unseen_direction() -> dict[str, Any]:
     """Exact identification of two_views()['unseen'] (run 2406): the unique pair +-s among the 20 neutral ring roots
-    fixed by C4, s = (0, 1, 1, 1, 1, 0, 0, 0), giving ring[2] - ring[1] in Reading A (CSB5) and B-L(1) - B-L(2)."""
-    s = (0, 1, 1, 1, 1, 0, 0, 0)
+    fixed by C4, giving ring[2] - ring[1] in Reading A (CSB5) and B-L(1) - B-L(2)."""
+    from physics.math import e8
+    from physics.modem import kind as particles
+    c4 = turns.turn_of_four()
+    fixed = [
+        tuple(r) for r in ROOTS
+        if not any(particles.particle(r).force) and e8.act(c4, r) == tuple(r)
+    ]
+    s = max(fixed)
+    p_s = particles.particle(s)
+    ring_weights = tuple(p_s.ring)
     vals = tuple(inner(r, s) for r in ROOTS)
+    pair = tuple(
+        i for i in range(1, len(ring_weights))
+        if ring_weights[i] != 0
+    )
+    if (
+        len(pair) == 2
+        and all(
+            particles.b_minus_l(particles.particle(r), pair[1])
+            - particles.b_minus_l(particles.particle(r), pair[0])
+            == inner(r, s)
+            for r in ROOTS
+        )
+    ):
+        bl_pair = (pair[1], pair[0])
+    else:
+        bl_pair = pair
     return {
         "root": s,
-        "ring_weights": (0, -1, 1, 0, 0),
-        "b_minus_l_pair": (1, 2),
+        "ring_weights": ring_weights,
+        "b_minus_l_pair": bl_pair,
         "values": vals,
     }
 

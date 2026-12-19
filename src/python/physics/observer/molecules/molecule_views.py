@@ -122,10 +122,17 @@ def h2_vibrational_ensemble(temps_ha: tuple[float, ...] = (1e-4, 0.01, 0.02)) ->
             "C_v": var_e / (float(t_val) ** 2),
         }
 
-    # Two spin-1/2 protons: triplet (symmetric spin, ortho) has 3 states, singlet (antisymmetric, para) has 1
-    assert fermions.space_sign("singlet") == 1 and fermions.space_sign("triplet") == -1
+    # Two spin-1/2 protons: eigenvalues of the 4x4 spin-swap operator P |a, b> = |b, a>
+    # paired with fermion antisymmetry (fermions.space_sign): +1 (triplet/ortho, 3 states), -1 (singlet/para, 1 state)
+    swap = np.zeros((4, 4), dtype=np.float64)
+    for a in range(2):
+        for b in range(2):
+            swap[2 * b + a, 2 * a + b] = 1.0
+    eigs = np.rint(np.linalg.eigvalsh(swap)).astype(int)
+    n_ortho = int((eigs == -fermions.space_sign("triplet")).sum())
+    n_para = int((eigs == -fermions.space_sign("singlet")).sum())
     return {
         "levels_count": len(levels),
         "by_T": by_t,
-        "ortho_para_ratio": (3, 1),
+        "ortho_para_ratio": (n_ortho, n_para),
     }

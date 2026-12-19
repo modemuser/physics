@@ -10,7 +10,7 @@
   // closing (0..1) is the day's close, a short hold on the whole day before the next begins.
   // a reader who asks for less motion gets the page standing still; play starts it
   const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const st = { T: 0, Y: 0, t: 0, closing: -1, yaw: 0.55, yawStages: 0, yawDepth: 0.45, pitchDepth: 1.05, run: !still };
+  const st = { T: 0, Y: 0, t: 0, closing: -1, yaw: 0.55, yawStages: 0, yawDepth: 0.45, pitchDepth: 1.05, depthSpin: false, run: !still };
   const tickNow = () => st.T % DAY;
   const frac = (s) => { const p = String(s).split("/"); return p.length === 2 ? +p[0] / +p[1] : +p[0]; };
   const css = (n, fb) => (getComputedStyle(document.body).getPropertyValue(n) || "").trim() || fb;
@@ -504,8 +504,13 @@
     // a point (px, py) of the screen on the sheet of depth k: across, up, and how near the eye
     const at = (px, py, k) => { const x1 = px * cyaw - py * syaw, y1 = px * syaw + py * cyaw, z = (k - mid) * gap;
       return [cx + sc * x1, cy - sc * (y1 * cp + z * sp), -y1 * sp + z * cp]; };
+    // the other view of the tick (the toggle): every sheet turns in itself by the tick's angle, one sheet after the
+    // other so that each can be followed; after the tick the net lies on itself and no point has changed its depth
+    const spin = st.depthSpin, LAG = 0.12, sm = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+    const cs = [], sn = [];
+    for (let k = 0; k < FIVE; k++) { const a = spin ? DP.tick.angle * ((T % FIVE) + sm(st.within * (1 + 4 * LAG) - k * LAG)) : 0; cs.push(Math.cos(a)); sn.push(Math.sin(a)); }
     const sx = new Float32Array(N), sy = new Float32Array(N);
-    for (let i = 0; i < N; i++) { const q = at(DP.xy[i][0], DP.xy[i][1], DP.k[i]); sx[i] = q[0]; sy[i] = q[1]; }
+    for (let i = 0; i < N; i++) { const k = DP.k[i], px = DP.xy[i][0], py = DP.xy[i][1], q = at(px * cs[k] - py * sn[k], px * sn[k] + py * cs[k], k); sx[i] = q[0]; sy[i] = q[1]; }
     x.save(); x.beginPath(); x.rect(VX0, VY0, VX1 - VX0, VY1 - VY0); x.clip();
     // the sheets' rims, the far one first
     const order = [...Array(FIVE).keys()].sort((a, b) => at(0, 0, a)[2] - at(0, 0, b)[2]);
@@ -518,10 +523,10 @@
     // the edges: each is the shadow f_j of one chronon and goes from depth k to depth k + 1; this tick's are lit
     const lit = DP.tick.lit[T % FIVE], glow = 0.3 + 0.5 * Math.min(1, st.within * 2.5);
     x.lineWidth = Math.max(0.6, Math.min(1.3, sc * 0.05)); x.strokeStyle = K.muted; x.globalAlpha = 0.4; x.beginPath();
-    DP.edges.forEach((e) => { if (e[1] === lit) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
+    DP.edges.forEach((e) => { if (e[1] === lit && !spin) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
     x.stroke();
     x.lineWidth = Math.max(1, Math.min(1.5, sc * 0.06)); x.strokeStyle = K.fg; x.globalAlpha = glow; x.beginPath();
-    DP.edges.forEach((e) => { if (e[1] !== lit) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
+    DP.edges.forEach((e) => { if (e[1] !== lit || spin) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
     x.stroke(); x.globalAlpha = 1;
     // the points, sheet by sheet from the far one; the place of depth 0, which holds no point, a ring
     const rad = Math.max(1.3, Math.min(3.2, sc * 0.13));
@@ -920,6 +925,9 @@
   });
   dpc.addEventListener("pointerup", () => { ddrag = null; });
   dpc.addEventListener("pointercancel", () => { ddrag = null; });
+  // the depth's one button: the tick seen as the sheets turning, or (off) as the lit edges passing on
+  const dpb = document.getElementById("mp-b-depth");
+  dpb.addEventListener("click", () => { st.depthSpin = !st.depthSpin; dpb.setAttribute("aria-pressed", String(st.depthSpin)); drawDepth(); });
   function drawAll() { drawMachine(); drawPanels(true); drawSt(); }
   // the one clock: every layer reads st.T (and st.t, its tick of the day) and st.root
   let last = 0, acc = 0;

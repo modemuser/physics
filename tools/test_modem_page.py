@@ -203,7 +203,8 @@ def check_route(d: dict, page: str) -> None:
     the spacetime step all carry g_t of that root."""
     js = page.split("<script id='modem-js'>", 1)[1]
     wrap = page.split("<div class='site-wrap mp-wrap'>", 1)[1].split("<script", 1)[0]
-    assert len(re.findall(r"<button\b", wrap)) == 1 and "id='mp-play'" in wrap, "one play/pause for the page"
+    # two buttons: the page's play/pause and the depth panel's toggle of its view (20 Dec)
+    assert len(re.findall(r"<button\b", wrap)) == 2 and "id='mp-play'" in wrap and "id='mp-b-depth'" in wrap, "one play/pause for the page"
     assert len(re.findall(r"<input\b", wrap)) == 1 and len(re.findall(r"<select\b", wrap)) == 1
     assert "mp-stage" not in page and "st.yt" not in js and "st.pick" not in js and ".mp-play" not in js
     for fn in ("drawRings", "drawProjection", "drawSt"):

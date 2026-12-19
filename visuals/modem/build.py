@@ -439,12 +439,12 @@ def _claim(*keys: str) -> str:
     return " ".join(marks)
 
 
-def _fig(name: str, title: str, sub: str, alt: str, formula: str, cap: str, claim: str = "") -> str:
+def _fig(name: str, title: str, sub: str, alt: str, formula: str, cap: str, claim: str = "", control: str = "") -> str:
     """A panel of the page: one canvas on the page's one clock and chosen particle, a formula and a caption; no button,
     input, select or link of its own: its claim mark (a link to the claim) stands just under the panel."""
     return f"""    <figure class='mp-panel' id='mp-p-{name}'>
       <h3>{title} <span class='mp-sub'>{sub}</span></h3>
-      <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{alt}'></canvas>
+      <canvas id='mp-c-{name}' class='mp-canvas mp-c-{name}' role='img' aria-label='{alt}'></canvas>{control}
       <figcaption><p class='mp-formula'>{formula}</p><p>{cap}</p><p class='mp-read' id='mp-read-{name}'></p></figcaption>
     </figure>
     <p class='mp-small mp-marks'>{claim}</p>"""
@@ -511,7 +511,8 @@ def _panels(d: dict) -> str:
                           sw_html("mp.depth_cap3", zero=dp["counts"].index(0), sheets=sheets, count=dp["count"],
                                   radius=f"{dp['radius']:g}"),
                           sw_html("mp.depth_cap4"), sw_html("mp.depth_cap5"), sw_html("mp.depth_cap6"))),
-                _claim("depth")))
+                _claim("depth"),
+                control=f"\n      <p class='mp-toggle'><button type='button' id='mp-b-depth' aria-pressed='false'>{sw_html('mp.depth_spin')}</button></p>"))
     return "\n".join(out)
 
 

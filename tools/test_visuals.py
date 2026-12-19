@@ -406,6 +406,25 @@ def test_the_table_of_stages_is_back() -> str | None:
 # of the holographic quasi-crystal, something like that".
 DEPTH_DATA_MAX = 200_000      # bytes of JSON the panel may add to the page (the sandbox page is 313 KB)
 DEPTH_DRAG = "drag on the canvas mp-c-depth turns the view"     # the one named exception to "no control of its own"
+# The second named exception (the owner, 20 Dec: the sandbox page had "one particular view where the tick actually spun
+# the layers ... you would need a switch it on or off button"): one toggle, off at first (the links stepping), on:
+# every sheet turns in itself by the tick's angle, on the page's one clock.
+DEPTH_TOGGLE = "<button type='button' id='mp-b-depth' aria-pressed='false'>"
+
+
+def _depth_fig_without_toggle(fig: str) -> str:
+    assert fig.count("<button") == 1 and DEPTH_TOGGLE in fig, "the depth panel's one control is its toggle"
+    return fig.replace(DEPTH_TOGGLE, "")
+
+
+def test_the_depth_panel_can_turn_its_sheets() -> None:
+    """The toggle switches the tick's view: off, the lit edges pass on; on, each sheet turns by the package's angle of
+    the tick (DP.tick.angle, never typed), read on the page's one clock; the toggle is wired in the page's controls."""
+    fig, body, js = _figure("depth"), _fn("drawDepth"), _js()
+    assert DEPTH_TOGGLE in fig
+    assert "st.depthSpin" in body and "DP.tick.angle" in body and "st.within" in body
+    ctl = js.split("// ---------- controls ----------", 1)[1]
+    assert 'getElementById("mp-b-depth")' in ctl and "st.depthSpin = !st.depthSpin" in ctl and "aria-pressed" in ctl
 
 
 def test_the_depth_panel_follows_the_screen() -> None:
@@ -420,7 +439,7 @@ def test_the_depth_panel_follows_the_screen() -> None:
     assert figs[figs.index("screen") + 1] == "depth", figs
     canvases = re.findall(r"<canvas id='([^']+)'", layer)
     assert canvases[canvases.index("mp-c-screen") + 1] == "mp-c-depth", canvases
-    assert not re.search(r"<(?:button|input|select|a|iframe)\b", fig), "the depth panel has a control or link of its own"
+    assert not re.search(r"<(?:button|input|select|a|iframe)\b", _depth_fig_without_toggle(fig)), "the depth panel has a control or link of its own beside its toggle"
     cv = re.search(r"<canvas id='mp-c-depth'([^>]*)>", fig)
     assert cv and "role='img'" in cv.group(1) and "aria-label='" in cv.group(1)
     body = _fn("drawDepth")
@@ -509,7 +528,7 @@ def test_the_depth_panel_turns_by_drag() -> str | None:
     pointer, mouse and touch alike, and a drag turns the view (across) and tips it (up and down). Nothing else in the
     panel is a control."""
     js, fig = _js(), _figure("depth")
-    assert DEPTH_DRAG and not re.search(r"<(?:button|input|select|a)\b", fig)
+    assert DEPTH_DRAG and not re.search(r"<(?:button|input|select|a)\b", _depth_fig_without_toggle(fig))
     m = re.search(r'const (\w+) = document\.getElementById\("mp-c-depth"\);', js.split("// ---------- controls ----------", 1)[1])
     assert m, "the depth canvas is not wired in the page's controls"
     cv = m.group(1)

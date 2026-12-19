@@ -52,3 +52,5 @@
   .mp-c-modulation{height:700px}.mp-c-projection{height:640px}.mp-c-stack{height:700px}.mp-c-screen{height:800px}.mp-c-demodulation{height:500px}
   .mp-c-depth{height:760px}.mp-c-coxeter{height:390px}.mp-c-coil{height:600px}.mp-c-walk{height:390px}.mp-c-stages{height:920px}.mp-panel{padding:10px 8px 4px}
 }
+
+.mp-toggle{margin:6px 0 0}.mp-toggle button[aria-pressed='true']{outline:2px solid var(--acc);outline-offset:1px}

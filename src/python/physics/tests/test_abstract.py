@@ -48,6 +48,7 @@ from physics.tests.targets import run_module
 ROOT = Path(__file__).resolve().parents[4]          # the repository (this file is src/python/physics/tests/)
 PAPER = ROOT / "paper"
 ABSTRACT = PAPER / "abstract.tex"
+SUMMARY = PAPER / "summary.tex"      # the long form: the note opens its body with it
 LEVELS = ("note", "letter", "article", "book")
 
 # The claims every sentence that states a result carries, by name only (each must have a '% claim:' line).
@@ -103,7 +104,10 @@ LINE = re.compile(r"^\s*%\s*(claim|number|not yet):\s*(.*?)\s*\|\s*(.*?)\s*$")
 
 def _read() -> str:
     assert ABSTRACT.is_file(), f"{ABSTRACT.relative_to(ROOT)} is missing: the one abstract of the four levels"
-    return ABSTRACT.read_text(encoding="utf-8")
+    assert SUMMARY.is_file(), f"{SUMMARY.relative_to(ROOT)} is missing: the abstract's long form, which the note carries"
+    # the short abstract, then its long form: the ties (claim, number, not yet) stand in the summary, and a number the
+    # abstract shows is held by the summary's '% number:' line for it
+    return ABSTRACT.read_text(encoding="utf-8") + "\n\n" + SUMMARY.read_text(encoding="utf-8")
 
 
 def tagged(kind: str) -> list[tuple[str, str]]:
@@ -241,6 +245,31 @@ def test_what_is_not_yet_reached_is_still_not_reached() -> None:
         fns = _test_functions(module)
         assert name in fns, f"'{target}': no test {name} in {module}"
         assert fns[name], f"target {target} reached: rewrite the abstract ({module}::{name} is no longer marked)"
+
+
+def test_the_abstract_is_short_and_the_summary_carries_the_rest() -> None:
+    """Target (the owner, 19 Dec): the abstract is a paper's abstract, a short box: it opens with the question and the
+    method (physics in Git: targets written first, with their sources), in at most 250 words; the long form is the summary (paper/summary.tex), which the note alone opens its body
+    with. The abstract's "more than five hundred" targets not yet reached is the package's count."""
+    shown = " ".join(ln for ln in ABSTRACT.read_text(encoding="utf-8").splitlines() if not ln.lstrip().startswith("%"))
+    words = re.sub(r"\$[^$]*\$", " x ", shown).split()
+    assert len(words) <= 250, f"the abstract has {len(words)} words"
+    assert shown.lstrip().startswith("How much of established physics can be reached from whole numbers?"), shown[:80]
+    assert "We put physics in Git" in shown and "counts and reflections" in shown, "the title's words"
+    assert "effective theory" in shown and "a step we call the modem" in shown
+    assert SUMMARY.is_file(), "paper/summary.tex is missing"
+    assert len(" ".join(ln for ln in SUMMARY.read_text(encoding="utf-8").splitlines()
+                        if not ln.lstrip().startswith("%")).split()) > len(words), "the summary is the longer form"
+    # the summary is read on its own (the owner, 19 Dec: "the summary starts with at 12 ... what at 12? There's a
+    # sentence missing"): its opening says what is continued, what is counted and what the modem does
+    first = " ".join(ln for ln in "\n".join(SUMMARY.read_text(encoding="utf-8").split("\n\n")[:2]).splitlines()
+                     if not ln.lstrip().startswith("%"))
+    assert first.startswith("We continue the Dynkin diagram") and "ticks" in first and "the modem" in first, first[:80]
+    for level in LEVELS:
+        n = (PAPER / f"{level}.tex").read_text(encoding="utf-8").count("\\input{summary}")
+        assert n == (1 if level == "note" else 0), f"{level}.tex inputs the summary {n} times"
+    total = int(re.search(r"\\newcommand\{\\nTargetsTotal\}\{(\d+)\}", (PAPER / "counts.tex").read_text()).group(1))
+    assert "More than five hundred targets" in shown and total > 500, total
 
 
 def test_all_four_levels_open_with_it() -> None:

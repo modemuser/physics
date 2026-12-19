@@ -162,7 +162,8 @@ def _holders(text: str) -> list[str]:
     me = Path(__file__).resolve()
     out = []
     for p in _sources():
-        if p.resolve() == me:
+        # the README's front block is written from the sources by tools/readme_front.py and held by its own test
+        if p.resolve() == me or p.name == "README.md" and p.parent == ROOT:
             continue
         try:
             body = re.sub(r"\s+", " ", p.read_text(encoding="utf-8", errors="ignore"))
@@ -815,11 +816,12 @@ def test_the_article_keeps_its_cadence_6() -> None:
     _article_section_cadence(ARTICLE_BODY[5])
 
 
-# The README is the front door (the owner, 18 Dec, before the merge into main: "just as we updated ... the papers, to update
-# the README"). It may not copy the title (rule 16); its heading is the repository's own, "Physics, Generated" (18 Dec:
-# "if I see this repo called physics and then this heading [Counts and Reflections], what?"). It is GitHub's front door, not physics (18 Dec: "this is GitHub. This is not physics"): what the
-# repository is, how to use it, how to contribute. Its example code runs, its links resolve, and it points to every
-# way in that the home page offers.
+# The README is the front door (the owner, 18 Dec: "this is GitHub. This is not physics"): what the repository is, how
+# to use it, how to extend it, how to collaborate. Since 19 Dec its heading is the work's title ("a title that is so
+# universal that can be in the README"), with the subtitle and the abstract under it, all three written from their one
+# source by tools/readme_front.py, never typed; the summary is not in it: it points to the papers for the rest
+# (19 Dec: "the whole pyramid needs to be reflected everywhere"). Its example code runs, its links resolve, and it
+# points to every way in that the home page offers.
 README_WAYS_IN = ("note.html", "letter.html", "article.html", "book.html", "answers.html", "questions.html",
                   "visuals/index.html", "tables/index.html", "method.html")
 
@@ -850,6 +852,35 @@ def test_the_readmes_links_resolve() -> None:
     assert not missing, missing
     site = set(re.findall(re.escape("https://physics.misera.org/") + r"([^)\s>#]*)", _readme()))
     assert set(README_WAYS_IN) <= site, sorted(set(README_WAYS_IN) - site)
+
+
+def test_the_readme_opens_with_the_title_and_the_abstract() -> None:
+    """The README's first lines are the title, the subtitle and the abstract as their sources give them (the tool's
+    check passes), nothing stands above them, and no sentence of the summary is copied into it."""
+    import subprocess
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "readme_front.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    text = _readme()
+    assert text.startswith("<!-- front:"), "something stands above the README's front block"
+    assert f"# {_macro('worktitle')}\n\n*{_macro('worksubtitle')}*" in text
+    assert text.count("\n# ") == 1, "the README has one top heading, the title"
+    summary = (PAPER / "summary.tex").read_text(encoding="utf-8")
+    body = "\n".join(l for l in summary.splitlines() if not l.lstrip().startswith("%"))
+    flat = re.sub(r"\s+", " ", text)
+    copied = [s[:60] for s in re.split(r"(?<=\.)\s+", _plain(body)) if len(s) > 60 and s in flat]
+    assert not copied, f"the summary is copied into the README: {copied}"
+
+
+def test_the_readme_says_what_the_repository_is_for() -> None:
+    """After the front: what the repository holds, how to use it, how to extend it, how to collaborate, in that order,
+    and the pyramid's levels (abstract, summary, note, letter, article, book) are each named and linked."""
+    text = _readme()
+    heads = re.findall(r"^## (.+)$", text, re.M)
+    want = ["What this repository is", "Use it", "Read it", "Extend it", "Collaborate"]
+    assert [h for h in heads if h in want] == want, heads
+    read = text.split("## Read it", 1)[1].split("\n## ", 1)[0]
+    for word in ("summary", "note", "letter", "article", "book"):
+        assert word in read, f"the README's reading list does not name the {word}"
 
 
 def main() -> int:

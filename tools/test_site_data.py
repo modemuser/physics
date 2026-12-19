@@ -329,7 +329,7 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
     abs_raw = open(os.path.join(ROOT, "paper", "abstract.tex"), encoding="utf-8").read()
     abs_lines = [ln for ln in abs_raw.splitlines() if not ln.lstrip().startswith("%")]
     abs_paras = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(abs_lines).strip()) if p.strip()]
-    assert len(abs_paras) >= 5, f"expected multiple paragraphs in paper/abstract.tex, got {len(abs_paras)}"
+    assert len(abs_paras) >= 3, f"expected multiple paragraphs in paper/abstract.tex, got {len(abs_paras)}"
 
     rendered_abs = bsp._note_opening_html(ROOT)
     assert rendered_abs.strip(), "homepage abstract rendered empty"
@@ -368,7 +368,7 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
         assert "\\input{abstract}" not in q_body, f"{lvl}.html has unresolved \\input{{abstract}}"
         assert "% claim:" not in q_body and "% number:" not in q_body and "% not yet:" not in q_body
         plain_q = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", q_body))
-        assert "We continue the Dynkin diagram" in plain_q and "What we put in is counted once." in plain_q, f"{lvl}.html abstract incomplete"
+        assert "How much of established physics" in plain_q and "They are the roadmap" in plain_q, f"{lvl}.html abstract incomplete"
 
 
 def check_front_page(site_dir: str) -> None:

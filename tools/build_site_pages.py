@@ -14,6 +14,7 @@ import json
 import os
 import posixpath
 import re
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -890,10 +891,277 @@ def _qa_column(page: str) -> str:
             f'{sub}{"".join(folds)}</div>')
 
 
+_FIELD_DATASETS: dict[str, tuple[str, ...]] = {
+    "atomic-and-nuclear-physics": ("nist", "iaea"),
+    "particle-physics-the-masses": ("pdg",),
+    "cosmology-the-universe-as-a-whole": ("planck",),
+    "the-constants": ("codata",),
+}
+
+
+def _lp_slug(chapter: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", chapter.lower()).strip("-") or "chapter"
+
+
+def build_loading_physics_data(root: str, sb_data: dict) -> dict:
+    """Build per-field Loading physics bar counts solely from existing Status data."""
+    laws_obs = sb_data.get("laws_observations") or {}
+    laws_data = laws_obs.get("laws") or {"summary": {}, "chapters": []}
+    obs_data = laws_obs.get("observations") or {"summary": {}, "chapters": []}
+    datasets = sb_data.get("datasets") or {}
+
+    headlines = json.load(open(os.path.join(root, "registry", "headlines.json"), encoding="utf-8"))
+    chapter_order = list(dict.fromkeys(_public_text(str(h.get("group") or "")) for h in headlines if h.get("group")))
+
+    obs_by_ch: dict[str, dict] = {}
+    for ch in obs_data.get("chapters") or []:
+        c = collections.Counter(e.get("state") for e in ch.get("entries") or [])
+        reached = int(c["filled"] + c["escaped"])
+        in_part = int(c["part"])
+        total = len(ch.get("entries") or [])
+        obs_by_ch[ch["chapter"]] = {
+            "reached": reached,
+            "in_part": in_part,
+            "not_yet": total - reached - in_part,
+            "total": total,
+        }
+
+    laws_by_ch: dict[str, dict] = {}
+    for ch in laws_data.get("chapters") or []:
+        c = collections.Counter(e.get("fill") for e in ch.get("entries") or [])
+        reached = int(c[3])
+        in_part = int(c[2] + c[1])
+        not_yet = int(c[0])
+        total = len(ch.get("entries") or [])
+        laws_by_ch[ch["chapter"]] = {
+            "reached": reached,
+            "in_part": in_part,
+            "not_yet": not_yet,
+            "total": total,
+        }
+
+    tables_by_ds: dict[str, dict] = {}
+    for ds_key in build_scoreboard.DATASETS:
+        ds = datasets.get(ds_key) or {}
+        s = ds.get("summary") or {}
+        w = int(s.get("within error", 0))
+        cl = int(s.get("close", 0))
+        mi = int(s.get("missed", 0))
+        inp = int(s.get("input", 0))
+        ny = int(s.get("not yet", 0))
+        tot = int(s.get("total", w + cl + mi + inp + ny))
+        tables_by_ds[ds_key] = {
+            "key": ds_key,
+            "label": str(ds.get("label") or ds_key.upper()),
+            "reached": w,
+            "in_part": cl + mi,
+            "input": inp,
+            "not_yet": inp + ny,
+            "not_yet_raw": ny,
+            "total": tot,
+        }
+
+    seen_ch: set[str] = set()
+    ordered_ch: list[str] = []
+    all_ch = set(obs_by_ch) | set(laws_by_ch)
+    for ch in chapter_order:
+        if ch in all_ch and ch not in seen_ch:
+            ordered_ch.append(ch)
+            seen_ch.add(ch)
+    for ch in sorted(all_ch):
+        if ch not in seen_ch:
+            ordered_ch.append(ch)
+            seen_ch.add(ch)
+
+    fields: list[dict] = []
+    for ch in ordered_ch:
+        slug = _lp_slug(ch)
+        item: dict = {"field": ch, "slug": slug}
+        if ch in obs_by_ch:
+            item["observations"] = obs_by_ch[ch]
+        if ch in laws_by_ch:
+            item["laws"] = laws_by_ch[ch]
+        ds_keys = _FIELD_DATASETS.get(slug) or ()
+        if ds_keys:
+            item["tables"] = [tables_by_ds[k] for k in ds_keys if k in tables_by_ds]
+        fields.append(item)
+
+    totals = {
+        "observations": {
+            "reached": sum(v["reached"] for v in obs_by_ch.values()),
+            "in_part": sum(v["in_part"] for v in obs_by_ch.values()),
+            "not_yet": sum(v["not_yet"] for v in obs_by_ch.values()),
+            "total": sum(v["total"] for v in obs_by_ch.values()),
+        },
+        "laws": {
+            "reached": sum(v["reached"] for v in laws_by_ch.values()),
+            "in_part": sum(v["in_part"] for v in laws_by_ch.values()),
+            "not_yet": sum(v["not_yet"] for v in laws_by_ch.values()),
+            "total": sum(v["total"] for v in laws_by_ch.values()),
+        },
+        "tables": {
+            "reached": sum(v["reached"] for v in tables_by_ds.values()),
+            "in_part": sum(v["in_part"] for v in tables_by_ds.values()),
+            "input": sum(v["input"] for v in tables_by_ds.values()),
+            "not_yet": sum(v["not_yet"] for v in tables_by_ds.values()),
+            "total": sum(v["total"] for v in tables_by_ds.values()),
+        },
+    }
+    return {"totals": totals, "fields": fields}
+
+
+def record_loading_history(root: str, lp_data: dict) -> str:
+    """Append the current git-describe snapshot to registry/loading-history.json only if counts changed."""
+    hist_path = os.path.join(root, "registry", "loading-history.json")
+    try:
+        ver = subprocess.run(
+            ["git", "-C", root, "describe", "--tags", "--always"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except Exception:
+        ver = site_version(root)
+
+    hist: list[dict] = []
+    if os.path.isfile(hist_path):
+        try:
+            loaded = json.load(open(hist_path, encoding="utf-8"))
+            if isinstance(loaded, list):
+                hist = loaded
+        except ValueError:
+            hist = []
+
+    snap = {"version": ver, "totals": lp_data["totals"], "fields": lp_data["fields"]}
+    if hist and hist[-1].get("totals") == snap["totals"] and hist[-1].get("fields") == snap["fields"]:
+        return ver
+    hist.append(snap)
+    with open(hist_path, "w", encoding="utf-8") as f:
+        json.dump(hist, f, indent=2)
+        f.write("\n")
+    return ver
+
+
+def _lp_bar_link(
+    *,
+    kind: str,
+    field_key: str,
+    tag: str,
+    href: str,
+    reached: int,
+    in_part: int,
+    not_yet: int,
+    total: int,
+    max_total: int,
+    aria: str,
+    inp: int = 0,
+    not_yet_raw: int | None = None,
+) -> str:
+    track_pct = (total / max_total * 100.0) if max_total > 0 else 0.0
+    segs: list[str] = []
+    if total > 0:
+        if reached > 0:
+            segs.append(f"<span class='lp-seg-reached' style='width:{reached / total * 100.0:.3f}%'></span>")
+        if in_part > 0:
+            segs.append(f"<span class='lp-seg-part' style='width:{in_part / total * 100.0:.3f}%'></span>")
+        if inp > 0:
+            segs.append(f"<span class='lp-seg-input' style='width:{inp / total * 100.0:.3f}%'></span>")
+        rem = not_yet if not_yet_raw is None else not_yet_raw
+        if rem > 0:
+            segs.append(f"<span class='lp-seg-notyet' style='width:{rem / total * 100.0:.3f}%'></span>")
+    aria_e = html.escape(aria, quote=True)
+    return (
+        f"<a class='lp-bar-item' data-lp-bar='1' data-kind='{html.escape(kind)}' "
+        f"data-field='{html.escape(field_key, quote=True)}' "
+        f"data-reached='{reached}' data-in-part='{in_part}' data-not-yet='{not_yet}' data-total='{total}' "
+        f"href='{html.escape(href, quote=True)}' aria-label='{aria_e}' title='{aria_e}'>"
+        f"<span class='lp-tag'>{html.escape(tag)}</span>"
+        f"<span class='lp-track-wrap'><span class='lp-track' style='width:{track_pct:.3f}%'>{''.join(segs)}</span></span>"
+        f"<span class='lp-digits'>{reached} / {total}</span>"
+        f"</a>"
+    )
+
+
+def render_loading_physics_section(lp_data: dict) -> str:
+    """Render the plain-HTML/CSS 'Loading physics' horizontal bar chart for the homepage."""
+    fields = lp_data["fields"]
+    max_obs = max((f["observations"]["total"] for f in fields if "observations" in f), default=1)
+    max_laws = max((f["laws"]["total"] for f in fields if "laws" in f), default=1)
+    max_tbl = max((t["total"] for f in fields for t in f.get("tables") or []), default=1)
+
+    obs_lbl = sw("home.loading_kind_obs")
+    laws_lbl = sw("home.loading_kind_laws")
+    rows_html: list[str] = []
+    for f in fields:
+        ch = f["field"]
+        slug = f["slug"]
+        if "observations" in f:
+            field_href = f"status/observations.html#chap-{slug}"
+        elif "laws" in f:
+            field_href = f"status/laws.html#chap-{slug}"
+        else:
+            field_href = f"status/{f['tables'][0]['key']}.html"
+
+        bars: list[str] = []
+        if "observations" in f:
+            o = f["observations"]
+            bars.append(_lp_bar_link(
+                kind="observations", field_key=ch, tag=obs_lbl,
+                href=f"status/observations.html#chap-{slug}",
+                reached=o["reached"], in_part=o["in_part"], not_yet=o["not_yet"],
+                total=o["total"], max_total=max_obs,
+                aria=sw("home.loading_bar_aria", field=ch, kind=obs_lbl, **o),
+            ))
+        if "laws" in f:
+            lw = f["laws"]
+            bars.append(_lp_bar_link(
+                kind="laws", field_key=ch, tag=laws_lbl,
+                href=f"status/laws.html#chap-{slug}",
+                reached=lw["reached"], in_part=lw["in_part"], not_yet=lw["not_yet"],
+                total=lw["total"], max_total=max_laws,
+                aria=sw("home.loading_bar_aria", field=ch, kind=laws_lbl, **lw),
+            ))
+        for t in f.get("tables") or []:
+            bars.append(_lp_bar_link(
+                kind="table", field_key=t["key"], tag=t["label"],
+                href=f"status/{t['key']}.html",
+                reached=t["reached"], in_part=t["in_part"], not_yet=t["not_yet"],
+                inp=t["input"], not_yet_raw=t["not_yet_raw"],
+                total=t["total"], max_total=max_tbl,
+                aria=sw("home.loading_table_aria", dataset=t["label"],
+                        reached=t["reached"], in_part=t["in_part"],
+                        input=t["input"], not_yet=t["not_yet_raw"], total=t["total"]),
+            ))
+        rows_html.append(
+            f"<div class='lp-row'>"
+            f"<a class='lp-field' href='{html.escape(field_href, quote=True)}'>{html.escape(ch)}</a>"
+            f"<div class='lp-bars'>{''.join(bars)}</div>"
+            f"</div>"
+        )
+
+    legend = (
+        "<div class='lp-legend'>"
+        f"<span class='lp-leg-item'><span class='lp-sw lp-sw-reached' aria-hidden='true'></span>{sw_html('home.loading_leg_reached')}</span>"
+        f"<span class='lp-leg-item'><span class='lp-sw lp-sw-part' aria-hidden='true'></span>{sw_html('home.loading_leg_part')}</span>"
+        f"<span class='lp-leg-item'><span class='lp-sw lp-sw-input' aria-hidden='true'></span>{sw_html('home.loading_leg_input')}</span>"
+        f"<span class='lp-leg-item'><span class='lp-sw lp-sw-notyet' aria-hidden='true'></span>{sw_html('home.loading_leg_notyet')}</span>"
+        "</div>"
+    )
+    return (
+        f"<section class='loading-physics' id='loading-physics' aria-label='{sw_html('home.loading_aria')}'>\n"
+        f"  <h2>{sw_html('home.loading_title')}</h2>\n"
+        f"  <p class='sec-note'>{sw_html('home.loading_caption')}</p>\n"
+        f"  {legend}\n"
+        f"  <div class='lp-rows'>{''.join(rows_html)}</div>\n"
+        f"</section>\n"
+    )
+
+
 def build_index(root: str, site_dir: str) -> None:
     data = build_homepage_data(root, site_dir)
     counts = data["counts"]
     ver = site_version(root)
+    lp_data = build_loading_physics_data(root, data["scoreboard"])
+    record_loading_history(root, lp_data)
+    loading_physics_html = render_loading_physics_section(lp_data)
 
     hash_redirects: dict[str, str] = {}
     rp = os.path.join(root, "registry", "redirects.json")
@@ -967,6 +1235,7 @@ def build_index(root: str, site_dir: str) -> None:
   <div class="home-summary">{data['summary_html']}</div>
 </section>
 
+{loading_physics_html}
 <section class="start-card" id="start-here">
   <p class="start-kicker">{sw_html('home.start_kicker')}</p>
   <h2>{sw_html('home.start_title')}</h2>

@@ -18,6 +18,7 @@ once per tick of the body's year (config gravity_halvings; ONE-511).
 from __future__ import annotations
 
 from physics.data import clocks
+from physics.math import alphabet
 from physics.modem import reach
 from physics.modem.modulation import tick_laws
 from physics.observer import si
@@ -54,7 +55,7 @@ def candidates() -> dict[str, int]:
     """Two candidate numbers of ticks for one event of two, neither adopted and neither a Setting: "year", the year
     (tick_laws.year, four days, what a body lives), if an event of two is of bodies; "tick", one a tick, a halving a
     tick as in gravity's halvings over a year."""
-    return {"year": tick_laws.year(), "tick": 1}
+    return {"year": tick_laws.year(), "tick": alphabet.ALEPH}
 
 
 def seconds_for_the_precision(ticks_per_event: float) -> float:

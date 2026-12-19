@@ -288,6 +288,15 @@ def test_no_new_bare_numbers() -> None:
     assert not msg, "\n".join(msg)
 
 
+def test_scan_stays_under_five_seconds() -> None:
+    """The whole bare-number scan stays under five seconds of CPU."""
+    scan.cache_clear()
+    t0 = time.process_time()   # CPU time: a wall clock fails under a loaded train (5.8 s, 6.0 s seen at load 20)
+    scan()
+    dt = time.process_time() - t0
+    assert dt < 5.0, dt
+
+
 def print_top_modules() -> None:
     """Print the fifteen modules with the most bare numbers and check scan CPU stays under five seconds."""
     scan.cache_clear()

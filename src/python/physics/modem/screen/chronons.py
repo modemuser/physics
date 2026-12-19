@@ -42,9 +42,10 @@ from numpy.typing import NDArray
 
 from physics.math import e8
 from physics.bus import BondFrame, TickFrame
+from physics.cache import freeze
 from physics.math.e8 import Root
 from physics.machine import tick
-from physics.math.counts import RANK
+from physics.math.counts import DAY, RANK
 
 
 
@@ -64,6 +65,20 @@ def _ring_tables(w_bytes: bytes) -> tuple[NDArray[np.int64], Mapping[Root, Root]
     roots = [Root(r) for r in e8.ROOTS]
     return (w_inv, MappingProxyType({r: Root(v) for r, v in zip(roots, wR)}),
             MappingProxyType({r: Root(v) for r, v in zip(roots, wiR)}), MappingProxyType({r: int(b) for r, b in zip(roots, bits)}))
+
+
+@lru_cache(maxsize=8)
+def _inv_powers(w_bytes: bytes) -> tuple[NDArray[np.int64], ...]:
+    """The DAY frozen powers w_inv^0 .. w_inv^(DAY-1) of the tick inverse (order DAY)."""
+    w_inv, _, _, _ = _ring_tables(w_bytes)
+    eye = np.eye(RANK, dtype=np.int64)
+    pows = [freeze(eye.copy())]
+    cur = eye.copy()
+    for _ in range(DAY - 1):
+        cur = cur @ w_inv
+        pows.append(freeze(cur.copy()))
+    assert np.array_equal(cur @ w_inv, eye)
+    return tuple(pows)
 
 
 @dataclass
@@ -110,6 +125,11 @@ class Chronons:
     @property
     def alive(self) -> list[Chronon]:
         return [c for c in self.chronons if c.died is None]
+
+    def frame0_matrix(self, t: int | None = None) -> NDArray[np.int64]:
+        """w_inv^t using the tick's period DAY (default: current tick self.t)."""
+        tk = self.t if t is None else t
+        return _inv_powers(np.asarray(self.w, dtype=np.int64).tobytes())[tk % DAY]
 
     # ------------------------------------------------------------------ the tick
     def bit(self, root: Root) -> int:

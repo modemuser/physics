@@ -137,6 +137,10 @@ def test_CRY_NEW_28_helium_singlet_only_1s2() -> None:
     from physics.data import nist as nist_data
     ie0, ie1 = nist_data.ionization_energies(0), nist_data.ionization_energies(1)
     nist = feynman_kac.nist_helium_reference()
+    # NIST ASD ver. 5.12 (Kramida et al. 2024): independent published values
+    assert abs(float(nist["IE_He_I_eV"]) - 24.587389011) < 1e-6
+    assert abs(float(nist["IE_He_II_eV"]) - 54.4177655282) < 1e-6
+    assert abs(float(nist["ratio_Btot_to_H1"]) - 5.8098713) < 1e-4
     assert abs(float(nist["IE_He_I_eV"]) - ie0[2][1].x) < 1e-12
     assert abs(float(nist["IE_He_II_eV"]) - ie1[2][1].x) < 1e-12
     assert abs(float(nist["ratio_Btot_to_H1"]) - (ie0[2][1].x + ie1[2][1].x) / ie0[1][1].x) < 1e-12

@@ -53,6 +53,8 @@ def test_lepton_rule_against_measured() -> None:
     p = H.prediction("leptons", "triangle")
     assert abs(t.delta - p["delta"]) < t.delta_err
     assert abs(t.r - p["r"]) < t.r_err
+    for got, want in zip(p["ratios"], H.measured_ratios("leptons", "quoted")):
+        assert abs(got / want - 1) < 10 ** -4, (got, want)
 
 
 def test_rules_tried_on_the_leptons() -> None:

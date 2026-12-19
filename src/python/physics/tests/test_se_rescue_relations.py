@@ -60,6 +60,16 @@ def test_gravity_halvings_weak_per_day_bare_alpha_g_invariant() -> None:
     assert read_passing == {(120, 1)}, read_passing
 
 
+def test_mass_angle_net_potential_electric_kernel_equivalence() -> None:
+    """net_atom(potential='electric', m) == net_atom(potential='kernel', a_B=pi/(tan(m)*electric_coupling), m)."""
+    rr = _load_tool()
+    res = rr.scan_mass_angle_net_potential()
+    assert len(res["rows"]) == 3
+    for row in res["rows"]:
+        assert row["n_levels_electric"] == row["n_levels_kernel"], row
+        assert row["max_abs_diff"] < 1e-12, row
+
+
 def test_reading_share_weak_per_day_em_level_set_and_breaking() -> None:
     """weak_per_day * omega * (1 - omega) preserves default alpha_em along its level set, while sin^2 theta_W breaks degeneracy."""
     from physics import config
@@ -111,6 +121,9 @@ def test_strong_per_day_weak_per_day_ring_scale_reciprocal_threshold() -> None:
     assert passing_diffs and failing_diffs
     floor = min(passing_diffs)
     assert max(failing_diffs) < floor
+    passing = {(r["strong_per_day"], r["weak_per_day"]) for r in res["rows"] if r["ring_scale_passes"]}
+    assert (4, 3) in passing and (5, 3) in passing, passing
+    assert (3, 3) not in passing and (5, 4) not in passing, passing
     for row in res["rows"]:
         diff = Fraction(1, row["weak_per_day"]) - Fraction(1, row["strong_per_day"])
         assert row["ring_scale_passes"] == (diff >= floor), row

@@ -358,6 +358,25 @@ def _tex_prose_to_html(tex: str) -> str:
     return "".join(out).replace("&lt;em&gt;", "<em>").replace("&lt;/em&gt;", "</em>")
 
 
+# The home page's abstract: each promise a link to the page that keeps it. The words are paper/abstract.tex's; only
+# the first standing of each phrase is linked; the table is the abstract's own '% link:' lines (tools/test_site_data.py
+# holds the phrases and the pages).
+def home_abstract_links(root: str) -> tuple[tuple[str, str], ...]:
+    """The '% link: phrase | page' lines of paper/abstract.tex, in order."""
+    raw = open(os.path.join(root, "paper", "abstract.tex"), encoding="utf-8").read()
+    return tuple((m.group(1).strip(), m.group(2).strip())
+                 for m in re.finditer(r"^%\s*link:\s*(.*?)\s*\|\s*(\S+)\s*$", raw, re.M))
+
+
+def _home_abstract_html(root: str) -> str:
+    out = _note_opening_html(root)
+    for phrase, href in home_abstract_links(root):
+        if out.count(phrase) < 1:
+            raise ValueError(f"the abstract no longer says '{phrase}' (its link line)")
+        out = out.replace(phrase, f"<a class='lead-link' href='{href}'>{phrase}</a>", 1)
+    return out
+
+
 def _summary_html(root: str) -> str:
     """Read paper/summary.tex (the abstract's long form), drop % comment lines, and render paragraphs to HTML."""
     return _note_opening_html(root, "summary.tex")
@@ -740,7 +759,7 @@ def build_homepage_data(root: str, site_dir: str) -> dict:
         sb_data = build_scoreboard.build_scoreboard_data(root)
 
     return {
-        "note_opening_html": _note_opening_html(root),
+        "note_opening_html": _home_abstract_html(root),
         "summary_html": _summary_html(root),
         "scoreboard": sb_data,
         "reaches_measured": reaches_measured,

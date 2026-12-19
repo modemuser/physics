@@ -537,10 +537,14 @@ pre code {
   max-width: 54rem;
 }
 .hero {
-  padding: 0.9rem 0 1.4rem;
+  padding: 3.2rem 0 2rem;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 1.8rem;
+  margin-bottom: 2.6rem;
 }
+/* the home page breathes: wider margins at the sides and more room between its blocks */
+.site-wrap:has(> header.hero) { padding-left: clamp(1.35rem, 4vw, 3.5rem); padding-right: clamp(1.35rem, 4vw, 3.5rem); }
+.site-wrap:has(> header.hero) > section { margin-bottom: 3.4rem; }
+.site-wrap:has(> header.hero) > section > h2 { margin-top: 0; margin-bottom: 1rem; }
 .hero h1 {
   font-size: 2.15rem;
   line-height: 1.18;
@@ -561,7 +565,7 @@ pre code {
   line-height: 1.35;
   color: var(--muted);
   max-width: 52rem;
-  margin: 0.3rem 0 1.4rem;
+  margin: 0.3rem 0 1.6rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--line);
 }
@@ -572,14 +576,15 @@ pre code {
 p.meta-line { margin: 0.5rem 0; }
 .home-lead {
   font-size: 1.03rem;
-  line-height: 1.62;
+  line-height: 1.7;
   max-width: 56rem;
-  margin: 0.7rem 0 0.9rem;
+  margin: 0.7rem 0 1.5rem;
 }
-.home-lead p { margin: 0 0 0.65rem; }
+.home-lead p { margin: 0 0 1rem; }
 .home-lead p:last-child { margin-bottom: 0; }
-.home-summary { line-height: 1.62; max-width: 56rem; margin: 0.4rem 0 1.4rem; }
-.home-summary p { margin: 0 0 0.65rem; }
+.home-lead a.lead-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.home-summary { line-height: 1.7; max-width: 56rem; margin: 0.4rem 0 0; }
+.home-summary p { margin: 0 0 1rem; }
 .home-summary-wrap h2 { margin-bottom: 0.3rem; }
 .sec-note {
   font: 14.5px/1.55 var(--font-body);

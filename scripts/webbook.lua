@@ -200,6 +200,7 @@ end
 local SECIDS = {}   -- ids of real headings; a run-in head with the same id gets its own (\label on a section, \paragraph of the same words)
 local function rid(id) if id ~= '' and SECIDS[id] then return id .. '-p' end return id end
 
+local UNNUM = {}   -- run-in heads set with a star (\paragraph*): no number, as the summary of the note
 local function runin(blocks, plevel)
   local out, i = pandoc.List(), 1
   while i <= #blocks do
@@ -207,6 +208,7 @@ local function runin(blocks, plevel)
     if b.t == 'Header' and b.level >= plevel then
       local nxt = blocks[i + 1]
       local head = pandoc.Strong(b.content)
+      if b.classes:includes('unnumbered') then UNNUM[rid(b.identifier)] = true end
       local ins = pandoc.List({ pandoc.Span({ head }, { id = rid(b.identifier), class = 'runin' }) })
       local a = alias_of(b)
       if a then ins:insert(1, pandoc.Span({}, { id = a, ['aria-hidden'] = 'true' })) end
@@ -286,10 +288,15 @@ function Pandoc(doc)
     local n = 0
     doc = doc:walk({ Span = function(sp)
       if sp.classes:includes('runin') and sp.identifier ~= '' then
-        n = n + 1
+        local un = UNNUM[sp.identifier]
+        if not un then n = n + 1 end
         local c = sp.content
         if #c == 1 and c[1].t == 'Strong' then c = c[1].content end
         local inner = pandoc.write(pandoc.Pandoc({ pandoc.Plain(c) }), 'html', { html_math_method = 'mathml' }):gsub('%s+$', ''):gsub('%.$', '')
+        if un then
+          toc[#toc + 1] = '<li class="t1 k-section"><a href="#' .. sp.identifier .. '">' .. inner .. '</a></li>'
+          return sp
+        end
         local numspan = pandoc.Span({ pandoc.Str(tostring(n)) }, { class = 'num' })
         toc[#toc + 1] = '<li class="t1 k-section"><a href="#' .. sp.identifier .. '"><span class="num">' .. n .. '</span> ' .. inner .. '</a></li>'
         sp.content = pandoc.List({ numspan, pandoc.Space() }) .. sp.content

@@ -344,6 +344,11 @@ $body$
     if md and md_title:
         cmd.extend(['-M', f'title={md_title}'])
     t = _pandoc_cached(cmd, d, d + '/out.html')   # pandoc writes beside its input: a page in site/ is only ever whole
+    # the contents end with the references, where the page has them (the book's contents list theirs on their own)
+    if page != 'book' and 'id="bibliography"' in t and 'href="#bibliography"' not in t.split('</details>', 1)[0]:
+        t = re.sub(r'(<details class="wbtoc" id="wbtoc">.*?)</ul></details>',
+                   lambda m: m.group(1) + '<li class="t1 k-section"><a href="#bibliography">References</a></li></ul></details>',
+                   t, count=1, flags=re.S)
     badge = answer_badge
     t = re.sub(r'(<span id="[^"]*" class="runin">)(<strong>.*?</strong></span>) WBASTATE(\w+)WB ?',
                lambda m: f'{m.group(1)}{badge(m.group(3))} {m.group(2)} ', t)   # the badge inline in the heading, before the question

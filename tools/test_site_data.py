@@ -342,7 +342,39 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     m_lead = re.search(r"<div class=[\"']home-lead[\"']>(.*?)</div>", idx_txt, re.S)
     assert m_lead, "index.html missing <div class='home-lead'>...</div> for rendered abstract"
-    assert m_lead.group(1).strip() == rendered_abs.strip(), "index.html intro does not equal rendered paper/abstract.tex"
+    # on the home page the abstract's promises are links to the pages that keep them (the owner, 19 Dec: "the name
+    # ledger could be underlined and linked to the ledger"): the words are the abstract's, unchanged, each linked
+    # phrase stands in it, and each page exists
+    lead = m_lead.group(1).strip()
+    assert re.sub(r"<a class='lead-link' href='[^']*'>(.*?)</a>", r"\1", lead) == rendered_abs.strip(), \
+        "index.html intro, its links taken out, does not equal rendered paper/abstract.tex"
+    want = {"target": "status/index.html", "the modem": "visuals/index.html", "66 hydrogen levels": "status/nist.html",
+            "2539 nuclear bindings": "status/iaea.html", "ledger": "ledger.html",
+            "swapped to see what breaks": "dependence.html", "not yet reached": "status/observations.html",
+            "the history": bsp.REPO_URL + "/commits/main"}
+    assert dict(bsp.home_abstract_links(ROOT)) == want, dict(bsp.home_abstract_links(ROOT))
+    for phrase, href in want.items():
+        assert lead.count(f"<a class='lead-link' href='{href}'>{phrase}</a>") == 1, f"home abstract: no link on '{phrase}'"
+        if href.startswith("https://"):      # the history is the repository's own, on GitHub
+            continue
+        page, _, anchor = href.partition("#")
+        assert os.path.isfile(os.path.join(site_dir, page)), f"home abstract links a missing page: {page}"
+        if anchor:
+            assert f'id="{anchor}"' in open(os.path.join(site_dir, page), encoding="utf-8").read(), href
+
+    # on the note's page the summary carries no number, like the abstract: it stands before the argument, and the
+    # numbering starts at the first paragraph of the body (the owner, 19 Dec: "we start then with 1, the sky")
+    note_txt = open(os.path.join(site_dir, "note.html"), encoding="utf-8").read()
+    m_s = re.search(r'<span id="summary\."[^>]*>(.*?)</span>\s', note_txt, re.S)
+    assert m_s and 'class="num"' not in m_s.group(1), "note.html: the summary is numbered"
+    assert re.search(r'<span id="the-sky\."[^>]*><span class="num">1</span>', note_txt), "note.html: the sky is not 1"
+    m_toc = re.search(r'<details class="wbtoc" id="wbtoc">(.*?)</details>', note_txt, re.S)
+    assert m_toc and '<a href="#summary.">Summary</a>' in m_toc.group(1), "note.html contents: the summary is numbered"
+    # the contents beside a paper end with its references, so a reader sees at a glance that it has them (19 Dec)
+    for lvl in ("note", "letter", "article"):
+        t = open(os.path.join(site_dir, f"{lvl}.html"), encoding="utf-8").read()
+        toc_l = re.search(r'<details class="wbtoc" id="wbtoc">(.*?)</details>', t, re.S).group(1)
+        assert re.findall(r'<a href="#([^"]+)"', toc_l)[-1] == "bibliography", f"{lvl}.html contents do not end with the references"
 
     # the home page shows the pyramid's top in order: title, subtitle, abstract, summary, then the rest (19 Dec)
     rendered_sum = bsp._summary_html(ROOT)

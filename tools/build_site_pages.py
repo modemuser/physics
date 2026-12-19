@@ -1406,8 +1406,7 @@ def build_paper_index_fallback(root: str, site_dir: str) -> None:
     pdir = os.path.join(site_dir, "paper")
     os.makedirs(pdir, exist_ok=True)
     idx = os.path.join(pdir, "index.html")
-    if os.path.isfile(idx) and site_nav(active="read", prefix="../") in open(idx, encoding="utf-8").read():
-        return
+    # written at every build (19 Dec: a page kept from an earlier build still showed the old title)
     # CI's job papers writes a bare listing (no menu) as paper/index.html; it is replaced here by the site's page,
     # which lists the same named PDFs, so every page of the site carries the one menu.
     ver = site_version(root)

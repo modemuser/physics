@@ -118,24 +118,27 @@ def _rel(a: float, b: float) -> float:
 
 def test_target_boltzmann_entropy_in_bits() -> None:
     """Target (Boltzmann 1877; Planck 1901: S = k_B ln W): in bits S = log2 W for explicit microstate counts
-    W = 2^k, W = 6, W = 10^23."""
+    W = 2^k, W = 6, W = 10^23, and k_B ln 2 S_bits = k_B ln W."""
+    from physics.data import codata
     from physics.observer.matter.thermo import bits
+    kb = codata.value("Boltzmann constant")[0]
     for k in (0, 1, 8, 20, 76):
         assert bits.boltzmann_entropy(2 ** k) == float(k), k
     for w in (6.0, 1e23):
-        assert _rel(2.0 ** bits.boltzmann_entropy(w), w) < 1e-14, w
+        assert bits.boltzmann_entropy(w) == math.log2(w), w
+        assert _rel(kb * math.log(2.0) * bits.boltzmann_entropy(w), kb * math.log(w)) < 1e-15, w
     assert abs(bits.boltzmann_entropy(6.0) - (bits.boltzmann_entropy(2.0) + bits.boltzmann_entropy(3.0))) < 1e-15
 
 
 def test_target_landauer_bound_in_bits() -> None:
     """Target (Landauer 1961, doi:10.1147/rd.53.0183): erasing one bit costs at least k_B T ln 2; in bits the energy
-    per bit IS the temperature, eps, so erasing n bits costs n eps (checked at 300 K against CODATA k_B)."""
+    per bit IS the temperature, eps, so erasing n bits costs n eps (at 300 K eps = 2.87e-21 J, checked against CODATA k_B)."""
     from physics.data import codata
     from physics.observer.matter.thermo import bits
     eps_codata = codata.value("Boltzmann constant")[0] * 300.0 * math.log(2.0)
     eps = bits.energy_per_bit(300.0)
     # tolerance: 1e-15 allows IEEE-754 float64 rounding (k_B is exact in CODATA 2022)
-    assert _rel(eps, eps_codata) < 1e-15
+    assert _rel(eps, eps_codata) < 1e-15 and 2.87e-21 < eps < 2.88e-21
     assert bits.landauer_heat(1, eps_codata) == eps_codata and bits.landauer_heat(5, eps_codata) == 5 * eps_codata
     # tolerance: 1e-15 allows IEEE-754 float64 rounding in kelvin conversion
     assert _rel(bits.kelvin(eps_codata), 300.0) < 1e-15
@@ -156,29 +159,41 @@ def test_target_stefan_boltzmann_in_bits() -> None:
 
 def test_target_bekenstein_hawking_entropy_in_bits() -> None:
     """Target (Bekenstein 1973, doi:10.1103/PhysRevD.7.2333; Hawking 1975): S = k_B A / (4 l_P^2) = 4 pi k_B (M / m_P)^2.
-    In bits S = 4 pi (M / m_P)^2 / ln 2, checked at a 2e30 kg probe against CODATA Planck mass and M^2 scaling."""
+    In bits S = S_SI / (k_B ln 2), for 2e30 kg (about the Sun) 1.5e77 bits, checked against CODATA h, G, c, k_B,
+    CODATA Planck mass, and M^2 scaling."""
     from physics.data import codata
     from physics.observer.matter.thermo import bits
     m = 2e30                                                           # about a solar mass in kg, only a probe value
-    m_p, dm_p, _ = codata.value("Planck mass")
-    s_ref_bits = 4.0 * alphabet.half_turn() * (m / m_p) ** 2 / math.log(2.0)
+    g = codata.value("Newtonian constant of gravitation")[0]
+    c = codata.value("speed of light in vacuum")[0]
+    hbar = codata.value("Planck constant")[0] / alphabet.turn()
+    kb = codata.value("Boltzmann constant")[0]
+    r_s = 2 * g * m / c ** 2
+    s_si = kb * 4 * math.pi * r_s ** 2 * c ** 3 / (4 * g * hbar)     # the paper's pi
     s_pred = bits.bekenstein_hawking_entropy(m)
+    assert _rel(s_pred, s_si / (kb * math.log(2.0))) < 1e-12
+    assert 1.4e77 < s_pred < 1.6e77
+    m_p, dm_p, _ = codata.value("Planck mass")
+    s_ref_mp = 4.0 * alphabet.half_turn() * (m / m_p) ** 2 / math.log(2.0)
     # tolerance: 3 sigma propagated from CODATA Planck mass uncertainty
-    assert _rel(s_pred, s_ref_bits) <= 3.0 * (2.0 * dm_p / m_p)
+    assert _rel(s_pred, s_ref_mp) <= 3.0 * (2.0 * dm_p / m_p)
     # tolerance: 1e-15 allows IEEE-754 float64 rounding on exact M^2 scaling
     assert _rel(bits.bekenstein_hawking_entropy(2.0 * m), 4.0 * s_pred) < 1e-15
 
 
 def test_target_hawking_temperature_in_bits() -> None:
-    """Target (Hawking 1974, doi:10.1038/248030a0): T_H = (m_P / (8 pi M)) T_P. In bits eps_H = k_B T_H ln 2,
+    """Target (Hawking 1974, doi:10.1038/248030a0): T_H = hbar c^3 / (8 pi G M k_B). In bits eps_H = k_B T_H ln 2,
     and Smarr's eps_H S_bits = M c^2 / 2, the ln 2 cancelling."""
     from physics.data import codata
     from physics.observer.matter.thermo import bits
     m = 2e30                                                           # about a solar mass in kg, only a probe value
+    g = codata.value("Newtonian constant of gravitation")[0]
+    c = codata.value("speed of light in vacuum")[0]
+    hbar = codata.value("Planck constant")[0] / alphabet.turn()
+    kb = codata.value("Boltzmann constant")[0]
+    assert _rel(bits.kelvin(bits.hawking_energy_per_bit(m)), hbar * c ** 3 / (8 * math.pi * g * m * kb)) < 1e-12     # the paper's pi
     m_p, dm_p, _ = codata.value("Planck mass")
     t_p, dt_p, _ = codata.value("Planck temperature")
-    kb, _, _ = codata.value("Boltzmann constant")
-    c, _, _ = codata.value("speed of light in vacuum")
     t_h_ref = m_p * t_p / (8.0 * alphabet.half_turn() * m)
     eps_ref = kb * math.log(2.0) * t_h_ref
     rel_unc = math.hypot(dm_p / m_p, dt_p / t_p)
@@ -190,14 +205,16 @@ def test_target_hawking_temperature_in_bits() -> None:
 
 
 def test_target_ideal_gas_in_bits() -> None:
-    """Target (Clapeyron 1834; CODATA 2022: molar volume 22.41396954 L at 273.15 K and 101.325 kPa): p V = N k_B T.
-    In bits p V = N eps / ln 2: one mole at 273.15 K in CODATA's molar volume is at 101.325 kPa (to ten digits)."""
+    """Target (Clapeyron 1834; CODATA 2022: R = N_A k_B = 8.314462618 J mol^-1 K^-1, molar volume 22.41396954 L at
+    273.15 K and 101.325 kPa): p V = N k_B T. In bits p V = N eps / ln 2: one mole at 273.15 K in CODATA's molar
+    volume is at 101.325 kPa (to ten digits)."""
     from physics.data import codata
     from physics.observer.matter.thermo import bits
     n_a = codata.value("Avogadro constant")[0]
+    r = codata.value("molar gas constant")[0]
     v_m = codata.value("molar volume of ideal gas (273.15 K, 101.325 kPa)")[0]
     p = bits.ideal_gas_pressure(n_a, v_m, bits.energy_per_bit(273.15))
-    assert _rel(p, 101325.0) < 1e-9, p
+    assert _rel(p, 101325.0) < 1e-9 and _rel(p, r * 273.15 / v_m) < 1e-9, p
 
 def main() -> int:
     return run_module(globals())

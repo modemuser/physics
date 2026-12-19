@@ -37,7 +37,7 @@ from numpy.typing import NDArray
 from physics.math import alphabet
 from physics.modem import kind as P
 from physics.math.alphabet import DALETH as DAY
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, tick_cache
 from physics.math.e8 import INDEX
 from physics.modem.screen import feynman
 from physics.observer.particles import masses as Ms
@@ -77,10 +77,17 @@ def _power(t: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
     return img, sg
 
 
-@disk_cache
+def _conjugate_by_tick(M: NDArray[np.float64], t: int) -> NDArray[np.float64]:
+    """S^-t M S^t via exact signed-permutation indexing (S E_i = sign_i E_{perm[i]})."""
+    img, sg = _power(t)
+    return (sg[:, None] * sg[None, :]) * M[np.ix_(img, img)]
+
+
+@tick_cache()
 def _terms() -> tuple[NDArray[np.float64], ...]:
-    """S^-t M S^t for t = 0 .. DAY - 1, M the standing neutral L, Lbar corners (mixing._orbit_terms)"""
-    return freeze(tuple(X._orbit_terms(Ms.standing_higgs_corners().astype(float))))
+    """S^-t M S^t for t = 0 .. DAY - 1, M the standing neutral L, Lbar corners."""
+    M = Ms.standing_higgs_corners().astype(float)
+    return freeze(tuple(_conjugate_by_tick(M, t) for t in range(DAY)))
 
 
 def _e_roots() -> list[tuple[P.Particle, int]]:
@@ -100,24 +107,54 @@ def _ring() -> list[tuple[P.Particle, int]]:
     return [(p, 1) for p in P.all_particles() if dictionary.name(p) == "ring"]
 
 
+@tick_cache()
+def _e_indices() -> tuple[tuple[int, ...], tuple[int, ...]]:
+    rows = _e_roots()
+    return tuple(INDEX[r.root] for r, _ in rows), tuple(u for _, u in rows)
+
+
+@tick_cache()
+def _doublet_indices(component: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    rows = doublets(component)
+    return tuple(INDEX[r.root] for r, _ in rows), tuple(u for _, u in rows)
+
+
+@tick_cache()
+def _ring_indices() -> tuple[tuple[int, ...], tuple[int, ...]]:
+    rows = _ring()
+    return tuple(INDEX[r.root] for r, _ in rows), tuple(u for _, u in rows)
+
+
 def _block(D: NDArray, rows: list[tuple[P.Particle, int]], cols: list[tuple[P.Particle, int]]) -> NDArray[np.float64]:
     return np.array([[D[INDEX[r.root], INDEX[a.root]] * u * s for a, s in cols] for r, u in rows])
 
 
-def _met(D: NDArray, rows: list[tuple[P.Particle, int]]) -> tuple[str, NDArray[np.float64]]:
+def _block_idx(D: NDArray, rows: tuple[tuple[int, ...], tuple[int, ...]],
+               cols: tuple[tuple[int, ...], tuple[int, ...]]) -> NDArray[np.float64]:
+    ri, ru = rows
+    ci, cs = cols
+    return D[np.ix_(ri, ci)] * np.outer(ru, cs)
+
+
+def _met_idx(D: NDArray, rows: tuple[tuple[int, ...], tuple[int, ...]]) -> tuple[str, NDArray[np.float64]]:
     """(the doublet component the rows meet in D, the block): exactly one component may be met"""
-    blocks = {c: _block(D, rows, doublets(c)) for c in COMPONENTS}
+    blocks = {c: _block_idx(D, rows, _doublet_indices(c)) for c in COMPONENTS}
     met = [c for c, B in blocks.items() if np.abs(B).max() > ZERO_TOL]
     if len(met) != 1:
         raise ValueError(f"the rows meet {met}")
     return met[0], blocks[met[0]]
 
 
+def _met(D: NDArray, rows: list[tuple[P.Particle, int]]) -> tuple[str, NDArray[np.float64]]:
+    """(the doublet component the rows meet in D, the block): exactly one component may be met"""
+    return _met_idx(D, (tuple(INDEX[r.root] for r, _ in rows), tuple(u for _, u in rows)))
+
+
 # -- (a) the charged-lepton table tick by tick -------------------------------------------------------------------------
 
 def lepton_tick_table(t: int) -> tuple[str, NDArray[np.float64]]:
     """(component, M_e(t)): the families' e against the families' doublets at tick t"""
-    return _met(_terms()[t % DAY], _e_roots())
+    return _met_idx(_terms()[t % DAY], _e_indices())
 
 
 def tick_signs() -> tuple[int, ...]:
@@ -224,12 +261,13 @@ def mismatches(a: str, b: str) -> set[Fraction]:
 
 def neutrino_tick_table(t: int) -> tuple[str, NDArray[np.float64]]:
     """(component, the ring|L block): every ring root against the families' doublets at tick t"""
-    return _met(_terms()[t % DAY], _ring())
+    return _met_idx(_terms()[t % DAY], _ring_indices())
 
 
-@disk_cache
+@tick_cache()
 def _ring_terms(orbit: int) -> tuple[NDArray[np.float64], ...]:
-    return freeze(tuple(X._orbit_terms(feynman.standing_corners(Ms.ring_orbits()[orbit]).astype(float))))
+    M = feynman.standing_corners(Ms.ring_orbits()[orbit]).astype(float)
+    return freeze(tuple(_conjugate_by_tick(M, t) for t in range(DAY)))
 
 
 @disk_cache
@@ -242,9 +280,9 @@ def type_one_tick(t: int, orbit: int = 0, ring_at: int | None = None) -> NDArray
     orbit's day (ring_at None, as mixing.neutrino_matrix) or the orbit's corners at tick ring_at"""
     comp, _ = neutrino_tick_table(t)
     D = _terms()[t % DAY]
-    nus, ring = doublets(comp), _ring()
-    A, B, C = _block(D, nus, nus), _block(D, nus, ring), _block(D, ring, nus)
-    MR = _block(_ring_day(orbit) if ring_at is None else _ring_terms(orbit)[ring_at % DAY], ring, ring)
+    nus, ring = _doublet_indices(comp), _ring_indices()
+    A, B, C = _block_idx(D, nus, nus), _block_idx(D, nus, ring), _block_idx(D, ring, nus)
+    MR = _block_idx(_ring_day(orbit) if ring_at is None else _ring_terms(orbit)[ring_at % DAY], ring, ring)
     return A - B @ np.linalg.pinv(MR) @ C
 
 

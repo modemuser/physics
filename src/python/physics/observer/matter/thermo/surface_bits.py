@@ -10,6 +10,7 @@ Surface counts on the four-link BCC screen compared with Bekenstein-Hawking S = 
 """
 from __future__ import annotations
 
+import itertools
 import math
 from fractions import Fraction
 from typing import Any
@@ -23,7 +24,7 @@ from physics.math.alphabet import DALETH, turn
 from physics.modem.screen import reflect as F
 from physics.modem.translation import momentum as Mm
 from physics.observer.quantum import gravity_entangles as GE
-from physics.observer.spacetime import gravity, horizons, net
+from physics.observer.spacetime import gravity, higher, horizons, net
 from physics.observer.matter.thermo import information, modem_information as MI
 
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -40,10 +41,11 @@ def holon_area_obstruction() -> dict[str, Any]:
     roots = [e8.Root(r) for r in e8.ROOTS]
     ranks = {int(np.linalg.matrix_rank(np.asarray([list(a)], dtype=np.float64))) for a in roots}
     min_n = min(Fraction(od, ev) for ev, od in (F.sides(a) for a in roots))
+    first_sphere_storey = next(n for n in itertools.count(10) if higher.space_dim(n) >= 3)
     return {
         "e8_signature": (pos, neg),
         "e8_root_span_dim": next(iter(ranks)) if len(ranks) == 1 else max(ranks),
-        "first_sphere_storey": 12,
+        "first_sphere_storey": first_sphere_storey,
         "min_clock": min_n,
         "has_horizon": bool(min_n <= 0),
     }
@@ -101,13 +103,17 @@ def sphere_crossing_links(radius: float) -> tuple[int, int]:
 
 
 def sphere_link_density_limit() -> float:
-    """Continuum limit L_sph(R)/(4 pi R^2) of BCC crossing links per unit coordinate area: sqrt(3)/2."""
-    return math.sqrt(3) / 2.0
+    """Continuum limit L_sph(R)/(4 pi R^2) of BCC crossing links per unit coordinate area, via Cauchy-Crofton:
+    site density n_sites = 1/4 (two sublattices of Z^3, spacing 2) times sum_{v in net.LINKS} <|v| cos+ theta> = |v|/4."""
+    bcc_sublattices = 2
+    site_density = bcc_sublattices / (2 ** higher.space_dim(12))
+    return site_density * sum(math.sqrt(sum(c * c for c in v)) / 4.0 for v in net.LINKS)
 
 
 def sphere_link_density_per_link_area() -> float:
-    """Continuum limit L_sph(R)/(4 pi R^2 / ell^2) per link-squared area ell^2 = 3: 3 sqrt(3)/2."""
-    return 3.0 * math.sqrt(3) / 2.0
+    """Continuum limit L_sph(R)/(4 pi R^2 / ell^2) per link-squared area ell^2 = |v|^2 of net.LINKS."""
+    link_sq = sum(c * c for c in net.LINKS[0])
+    return link_sq * sphere_link_density_limit()
 
 
 def surface_entropy_ratios() -> dict[str, float]:

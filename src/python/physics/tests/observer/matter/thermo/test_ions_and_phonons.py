@@ -106,6 +106,12 @@ def test_ion_mass_is_iaea_nuclear_plus_core_electrons() -> None:
     assert abs(ions.ion_mass("Pb") - (207.2 * u - 4 * m_e)) < 0.05 * u  # tolerance: half-ULP (0.05 u) of 1-decimal IUPAC atomic weight 207.2 (natural isotopic spread); not yet in physics.data
 
 
+def test_bohm_staver_reaches_sodium_sound_speed() -> None:
+    """Bohm-Staver sound speed from the package's Na ion and Kittel's density agrees with CRC's 3200 m/s within 15 per cent."""
+    ions, solids = _ions(), _solids()
+    assert abs(ions.sound_speed("Na") / solids.sound_speed("Na") - 1) < 0.15
+
+
 def test_allen_dynes_and_mcmillan_formulas_on_published_parameters() -> None:
     """Allen-Dynes T_c and McMillan isotope exponent formulas evaluated on published (lambda, omega_ln, omega_2, mu*)
     reproduce T_c of Pb, Sn, Hg, Al within 20 per cent and the isotope exponents of Hg and Sn within their errors."""

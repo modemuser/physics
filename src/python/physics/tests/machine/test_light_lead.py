@@ -207,7 +207,7 @@ def test_target_dirac_two_lights_back_to_back_at_511_kev_each() -> None:
             for L in (L1, L2):
                 assert abs(P.light_sigma(L, t)) == 2
                 kev = float(P.light_energy(L) / P.energy(E.R[a])) * m_e_kev
-                assert abs(kev - m_e_kev) < 1e-9  # tolerance: float rounding on exact equality P.light_energy(L) == P.energy(E.R[a])
+                assert abs(kev - m_e_kev) < 1e-9 and abs(kev - 511) < 0.01  # tolerance: float rounding on P.light_energy equality; Dirac 1930 511 keV line
 
 
 def test_target_breit_wheeler_two_lights_make_the_pair_back() -> None:
@@ -466,13 +466,41 @@ def test_knocked_out_the_raster_meets_nothing() -> None:
     assert on['met'] > 0 and on['hidden'] > 0
 
 
+def test_every_knock_module_imports_and_exposes_tests() -> None:
+    """In-process integrity guard for tools/knock_sweeps.py::KNOCK_MODULES: all 25 entries are unique, importable,
+    and expose at least one test_* callable."""
+    import importlib
+    import pathlib
+    import sys
+    tools_dir = str(pathlib.Path(__file__).resolve().parents[5] / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    import knock_sweeps
+    mods = knock_sweeps.KNOCK_MODULES
+    assert len(mods) == 25 and len(set(mods)) == 25
+    for name in mods:
+        mod = importlib.import_module(f"physics.tests.{name}")
+        assert any(k.startswith("test_") and callable(v) for k, v in vars(mod).items()), name
+
+
 def test_knocked_out_the_chronons_and_modem_meet_nothing_and_nucleus_views_is_unchanged() -> None:
-    """In-process guard (replacing the subprocess pins): knocking out 'chronons' stops Chronons pair annihilation,
-    knocking out 'modem' stops Places.step from merging places, knocking out 'all' stops raster, chronons and modem
-    meetings together, while non-meeting views (nucleus_views) stay unchanged under every knock-out."""
+    """In-process guard (replacing the subprocess pins): knocking out 'raster', 'chronons', 'modem', or 'all' breaks
+    the corresponding real meeting tests from KNOCK_MODULES, stops micro-calls directly, and leaves non-meeting views
+    (nucleus_views) wholly unchanged under all four knock-outs."""
     from physics.math import e8
     from physics.modem.screen import chronons as chronons_mod, places as PL
     from physics.observer.nuclei import nucleus_views as NUV, seesaws as S
+    from physics.tests.machine import test_chronon, test_stateless
+    from physics.tests.modem.screen import test_meetings
+    from physics.tests.observer.nuclei import test_nucleus_views
+
+    def _expect_fail(fn: Any, label: str) -> None:
+        failed = False
+        try:
+            fn()
+        except AssertionError:
+            failed = True
+        assert failed, f"{fn.__name__} did not fail under knocked_out({label!r})"
 
     e_root = e8.ROOTS[int(E.roots_of('e', (0,))[0])]
 
@@ -500,12 +528,26 @@ def test_knocked_out_the_chronons_and_modem_meet_nothing_and_nucleus_views_is_un
     base_proj = NUV.nucleus_projection(2, 2)
     base_sc = NUV.nucleus_screen()
 
+    with knocked_out('raster'):
+        _expect_fail(test_stateless.test_the_window_has_meetings, 'raster')
+        assert NUV.nucleus_projection(2, 2) == base_proj
+        assert NUV.nucleus_screen() == base_sc
+        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
+        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
     with knocked_out('chronons'):
         assert _annihilate_pair() == (0, 2)
+        _expect_fail(test_chronon.test_a_chronon_and_its_opposite_annihilate_where_they_meet, 'chronons')
         assert NUV.nucleus_projection(2, 2) == base_proj
+        assert NUV.nucleus_screen() == base_sc
+        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
+        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
     with knocked_out('modem'):
         assert _merge_pair(*pair_slots) == 2
+        _expect_fail(test_meetings.test_the_merge_is_fusion, 'modem')
         assert NUV.nucleus_projection(2, 2) == base_proj
+        assert NUV.nucleus_screen() == base_sc
+        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
+        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
     with knocked_out('all'):
         c = raster_counts('fuse')
         assert c['met'] == 0 and c['hidden'] == 0 and c['lights at end'] == c['lights at start']
@@ -513,6 +555,8 @@ def test_knocked_out_the_chronons_and_modem_meet_nothing_and_nucleus_views_is_un
         assert _merge_pair(*pair_slots) == 2
         assert NUV.nucleus_projection(2, 2) == base_proj
         assert NUV.nucleus_screen() == base_sc
+        test_nucleus_views.test_CRY_NEW_295_nucleus_projection()
+        test_nucleus_views.test_CRY_NEW_296_nucleus_screen()
 
 
 def test_light_carries_a_bit_every_tick_so_its_own_clock_stands_still() -> None:

@@ -119,6 +119,7 @@ def test_measured_lambda() -> None:
     m_h = PM.mass(G.SINGLES["H"]).value / G.GEV
     g_f = codata.value("Fermi coupling constant")[0]
     want = g_f * m_h ** 2 / math.sqrt(2)
+    assert 0.129 < G.measured_lambda() < 0.1292
     assert math.isclose(G.measured_lambda(), want, rel_tol=1e-12)
 
 
@@ -225,6 +226,8 @@ def test_count() -> None:
     """Candidate counts returned by G.count(): matches higgs_table() and candidate lengths (4 sum rules, 5 ratios each
     to W, Z, t; roots, radial and uniform forms counts checked in test_the_four_higgs_families and test_the_uniform_forms)."""
     c = G.count()
+    assert c == {"roots": 5, "radial": 30, "sums": 4, "ratios m_H/m_W": 5, "ratios m_H/m_Z": 5,
+                 "ratios m_H/m_t": 5, "uniform forms": 12}
     t = G.higgs_table()
     assert c == {k: v["count"] for k, v in t.items()} | {"uniform forms": len(G.all_forms())}
     assert c["sums"] == len(G.sum_rule_candidates()) == 4

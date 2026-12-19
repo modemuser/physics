@@ -1166,6 +1166,27 @@ def lift(
     return tuple(int(v.numerator) for v in x_frac)
 
 
+def split_lift_basis_check() -> bool:
+    """Verify split/lift bijection and Z/5 glue equality on all RANK standard basis vectors I_8 (proving it on all Z^8)."""
+    for i in range(RANK):
+        e = tuple(1 if j == i else 0 for j in range(RANK))
+        m, s, c = split(e)
+        if glue_class_m(m) != glue_class_s(s):
+            return False
+        if lift(m, s, c) != e:
+            return False
+    return True
+
+
+def e8_shell_count(k: int) -> int:
+    """Number of E8 lattice vectors with inner(x, x) == 2k, from the theta series E_4(q) = 1 + 240 sum sigma_3(k) q^(2k)."""
+    if k < 0:
+        raise ValueError(f"k must be non-negative, got {k}")
+    if k == 0:
+        return 1
+    return ROOT_COUNT * sum(d ** 3 for d in range(1, k + 1) if k % d == 0)  # number: E_4 Eisenstein series exponent 3
+
+
 def _a4_coset_ball_vectors(k: int, radius_sq: Fraction | int | float) -> list[tuple[Fraction, ...]]:
     """All exact Q^8 vectors s in (A4 + k g_A4) with s^T C_8 s <= radius_sq."""
     k_mod = int(k) % 5

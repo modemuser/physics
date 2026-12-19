@@ -166,14 +166,13 @@ def _parity(pz: int, pn: int) -> list[tuple[int, int]]:
 
 def test_parity_needs_nothing_more():
     """Parity enters the formula once: an odd nucleon of a kind costs three counts a rim (nu.odd), nothing for an even
-    kind, so an odd-odd nucleus pays twice per rim what an odd-even one pays (a fact of the package; that each
+    kind, so an odd-odd nucleus pays twice what an odd-even one of its size pays (a fact of the package; that each
     parity class is IAEA's is the target at the end of this module)."""
+    for Z, N in M:
+        assert nu.odd(Z, N) == 3 * nu.rim(Z + N) * (Z % 2 + N % 2), (Z, N)
     assert all(nu.odd(*k) == 0 for k in _parity(0, 0))
-    assert all(math.isclose(nu.odd(Z, N) / nu.rim(Z + N), 3.0) for Z, N in _parity(1, 0) + _parity(0, 1))
-    assert all(math.isclose(nu.odd(Z, N) / nu.rim(Z + N), 6.0) for Z, N in _parity(1, 1))
     for Z, N in _parity(1, 0)[:20]:
         assert nu.odd(Z, N) == nu.odd(N, Z)
-        assert math.isclose(nu.odd(Z, N + 1) / nu.rim(Z + N + 1), 2 * (nu.odd(Z, N) / nu.rim(Z + N)))
 
 
 LIGHT_NAMED = (('boron-21', 5, 16), ('helium-10', 2, 8), ('boron-19', 5, 14), ('carbon-22', 6, 16))

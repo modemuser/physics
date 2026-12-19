@@ -191,7 +191,7 @@ def test_the_page_is_drawn_from_run_2795s_corrected_table() -> None:
     page = _page()
     expected_lb = len({r["setting"] for r in _run()["singles"] if r["red"]})
     before = {r["setting"] for r in json.loads(PREV.read_text(encoding="utf-8"))["singles"] if r["red"]}
-    assert len(matrix) == expected_lb and len(matrix) > len(before), (len(matrix), expected_lb, len(before))
+    assert len(matrix) == expected_lb == 70 and len(matrix) > len(before), (len(matrix), expected_lb, len(before))
     assert len(re.findall(r"<g class='row' data-setting=", page)) == len(matrix)
     m = re.search(r"data-lb='(\d+)' data-lb-before='(\d+)'", page)
     assert m and (int(m.group(1)), int(m.group(2))) == (len(matrix), len(before)), (m and m.groups(), len(before))
@@ -278,7 +278,7 @@ def test_the_rescues_are_the_covering_arrays_sorted_by_count() -> None:
     cov_rescues = [e for e in _json("covering_array.json")["epistatic_pairs"]
                    if any(m.startswith("rescued: ") for m in e["mark_interactions"])]
     distinct_pairs = {tuple(sorted((e["s1"], e["s2"]))) for e in cov_rescues}
-    assert len(want) == len(distinct_pairs) and sum(g["alts"] for g in want) == len(cov_rescues), (
+    assert len(want) == len(distinct_pairs) == 25 and sum(g["alts"] for g in want) == len(cov_rescues) == 38, (
         len(want), len(distinct_pairs), sum(g["alts"] for g in want), len(cov_rescues)
     )
     page = _page()
@@ -335,7 +335,7 @@ def test_the_mutation_score_by_side_is_the_corrected_tables() -> None:
         alts[side[r["setting"]]] += 1
         killed[side[r["setting"]]] += bool(r["red"])
     corrected = _json("mutation_score.json")["corrected_including_crash_kills"]["overall"]
-    assert (sum(killed.values()), sum(alts.values())) == (corrected["killed_alts"], corrected["total_alts"])
+    assert (sum(killed.values()), sum(alts.values())) == (corrected["killed_alts"], corrected["total_alts"]) == (137, 176)
     got = {s: (int(k), int(a)) for s, k, a in re.findall(
         r"<tr class='side' data-side='([^']+)' data-killed='(\d+)' data-alts='(\d+)'", _page())}
     assert got == {s: (killed[s], alts[s]) for s in alts}, got
@@ -378,7 +378,11 @@ def test_the_header_names_both_runs_and_the_commands_to_repeat() -> None:
 def test_the_page_is_under_tools() -> None:
     """Dependence sits under Tools, is marked aria-current='page', and is wired into build_site.sh / build_fast.py.
     (Full Tools submenu order and docs/SITE-NAV.md row are checked in tools/test_site_data.py::check_tools_section.)"""
-    from site_common import nav_section_for, section_line
+    from site_common import SITE_SECTIONS, nav_section_for, section_line
+    tools = next(s for s in SITE_SECTIONS if s[0] == "tools")
+    keys = [k for k, _lab, _a in tools[3]]
+    assert "dependence" in keys and keys.index("dependence") == keys.index("feynman") + 1, keys
+    assert dict((k, a) for k, _l, a in tools[3])["dependence"] == "dependence.html"
     assert nav_section_for("dependence.html") == "tools"
     assert "aria-current='page'" in section_line("tools", "dependence")
     assert "build_dependence_page.py" in (TOOLS / "build_site.sh").read_text() and \
@@ -456,10 +460,9 @@ def _probe(page: pathlib.Path, width: int, height: int, js: str, query: str = ""
 
 
 def _browser_skip_reason() -> str | None:
+    assert PAGE.is_file() and (SITE / "site.css").is_file(), "build the site first (tools/build_site.sh --fast)"
     if not os.path.exists(CHROME):
         return "expected failure: Chrome not installed"
-    if not (PAGE.is_file() and (SITE / "site.css").is_file()):
-        return "expected failure: site/dependence.html not built (run tools/build_site.sh --fast)"
     return None
 
 

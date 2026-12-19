@@ -90,7 +90,7 @@ def test_H_011_tsirelson_bound():
     r"""H-011 Tsirelson bound and information causality   [state: part]
 Source: Pawlowski, Paterek, Kaszlikowski, Scarani, Winter, Zukowski, Nature 461, 1101 (2009), arXiv:0905.2292 (page).
 Statement: Tsirelson bound 2 sqrt 2. Information causality: Bob's information gain about Alice's data from m classical bits is at most m bits (m = 0 is no-signalling); violated by all no-signalling theories with correlations beyond Tsirelson; quantum theory satisfies it.
-Tested: Only the part reached: |CHSH| <= 2 sqrt 2 is checked on 500 random draws each of symmetric involutions A, A', B, B' on R^2 and R^4 via CRY-097 (best state each; the proof for all involutions is Lean CRY-097), and 2 sqrt 2 is exceeded up to > 2.82 in 12000 random draws on R^2. Information causality is NOT tested.
+Tested: Only the part reached: |CHSH| <= 2 sqrt 2 is checked on 600 random draws each of symmetric involutions A, A', B, B' on R^2 and R^4 via CRY-097 (best state each; the proof for all involutions is Lean CRY-097), and 2 sqrt 2 is approached (> 2.82) in 12000 random draws on R^2. Information causality is NOT tested.
     """
     test_laws.test_CRY_097_bells_value_two_sqrt_two()
     # 2 sqrt 2 = 2.8284 is reached by random draws; with 12000 draws every seed tried (1 to 12) lies above 2.8244, so the
@@ -357,6 +357,9 @@ Tested: The Perron-Frobenius eigenvector of E8's Cartan matrix, over its smalles
             4 * c(math.pi / 5) * c(math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(7 * math.pi / 30), 8 * c(math.pi / 5) ** 2 * c(2 * math.pi / 15)]     # the paper's pi
     got = e8.e8_mass_ratios()
     assert len(got) == 8 and all(abs(a - b) < 1e-12 for a, b in zip(got, want))
+    # Zamolodchikov (1989), Int. J. Mod. Phys. A 4, 4235: published 3-decimal ratios (tolerance 6e-4 covers rounding)
+    published = [1.0, 1.618, 1.989, 2.405, 2.956, 3.218, 3.891, 4.783]
+    assert all(abs(a - b) < 6e-4 for a, b in zip(got, published))
 
 
 def test_H_044_e8_root_counts_theta_weyl_order():
@@ -441,10 +444,10 @@ Tested: The forward block of the tick is the published Weyl walk: its four eigen
         A, _B = walk.blocks(k)
         ph = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(A))), dtype=np.float64)
         E = walk.weyl_E(k)
-        assert _allclose(ph, [-E, -E, E, E], atol=1e-9)  # tolerance: float eigensolver rounding (~3e-16)
+        assert _allclose(ph, [-E, -E, E, E], atol=1e-10)  # tolerance: float eigensolver rounding (~3e-16)
         Wk = walk.weyl_step(k)
         ph_w = np.array(sorted(float(x) for x in np.angle(np.linalg.eigvals(Wk))), dtype=np.float64)
-        assert _allclose(ph_w, [-E, E], atol=1e-9)  # tolerance: float eigensolver rounding (~3e-16)
+        assert _allclose(ph_w, [-E, E], atol=1e-10)  # tolerance: float eigensolver rounding (~3e-16)
     k = np.array([1e-4, -2e-4, 3e-4])
     sig = walk.pauli()
     # tolerance: 1e-7 covers O(|k|^2) truncation (~1.8e-8 at |k| ~ 3.7e-4) in W(k) = I + (i/2) k.sigma + O(|k|^2)
@@ -512,9 +515,10 @@ Tested: GR has PPN beta = 1: the perihelion advance per orbit of the shares' geo
     """
     test_laws.test_CRY_144_perihelion_advance()
     M, p = 1.0, 1000.0
-    d = gravity.perihelion_shift(M, p, e=0.6, h=4e-3)
-    r = d / (3 * alphabet.turn() * M / p)            # 6 pi M/p: three turns M/p
-    assert 1.0 <= r < 1.01 and abs(r - 7 / 6) > 0.1
+    for e in (0.1, 0.3, 0.6):
+        d = gravity.perihelion_shift(M, p, e=e, h=4e-3)
+        r = d / (3 * alphabet.turn() * M / p)            # 6 pi M/p: three turns M/p
+        assert 1.0 <= r < 1.01 and abs(r - 7 / 6) > 0.1
 
 
 def test_H_082_three_different_lepton_masses_with_two_ninths():
@@ -523,10 +527,12 @@ Source: Measured charged-lepton and quark masses: three distinct values per type
 Statement: Each of the charged leptons, the up-type and the down-type quarks has three generations with three distinct masses.
 Tested: Only the part reached: with the phase delta = 2/9 put in, sqrt(m_k) = mu (1 + sqrt 2 cos(delta + 2 pi k/3)) gives three different masses whose ratios are 206.770 (mu/e) and 16.818 (tau/mu), against measured 206.768 and 16.8177 (to 3e-5). The quarks are NOT tested.
     """
-    delta = float(koide_table.phase("leptons"))
-    r = sorted(x * x for x in projection.koide_sqrt_masses(delta))
+    phase = koide_table.phase("leptons")
+    assert phase == F(2, 9)
+    r = sorted(x * x for x in projection.koide_sqrt_masses(float(phase)))
     assert r[0] < r[1] < r[2]
     mu_e, tau_mu = pdg_views.row("muon_electron_ratio"), pdg_views.row("tau_muon_ratio")    # the PDG comparisons
+    assert abs(mu_e.predicted - r[1] / r[0]) < 1e-12 and abs(tau_mu.predicted - r[2] / r[1]) < 1e-12
     assert mu_e.within and tau_mu.within
 
 
@@ -620,7 +626,8 @@ Statement: Koide's relation Q = (m_e + m_mu + m_tau)/(sqrt m_e + sqrt m_mu + sqr
 Tested: Koide's Q = 2/3 solved for the tau mass with m_e and m_mu from PDG satisfies Q = 2/3 and lies within one sigma (0.09 MeV) of the 2026 measured value (pdg_views row koide_tau).
     """
     mt = quantum.koide_tau_from(M_E, M_MU)
-    assert pdg_views.row("koide_tau").within                  # one sigma (pdg_views)
+    assert abs(mt - 1776.969) < 2e-3
+    assert pdg_views.row("koide_tau").predicted == mt and pdg_views.row("koide_tau").within      # one sigma (pdg_views)
     assert abs(quantum.koide_Q(M_E, M_MU, mt) - 2 / 3) < 1e-12  # tolerance: float sqrt rounding in quadratic root koide_tau_from
 
 

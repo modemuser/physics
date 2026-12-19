@@ -23,8 +23,7 @@ diagonal (d = 0); the missing piece is each family's own entry, d, of size sqrt2
   F4   CRY-664's object, the three events of two round the family cycle, built and compared;
   F5   the masses that follow, leptons and quarks, one round.
 
-The targets (data.pdg through quark_angle): T1 Koide's Q, T2 Brannen's phase (canonical test in
-modem/translation/test_family_wheel.py::test_target_brannens_phase_from_the_triangle), T3 the lepton ratios, T4 the
+The targets (data.pdg through quark_angle): T1 Koide's Q, T2 Brannen's phase, T3 the lepton ratios, T4 the
 order with the states on the families, T5 the down quarks, T6 the up quarks, T7 Foot's angle.
 
 Run: python -m physics.tests.observer.particles.test_koide_table
@@ -295,6 +294,13 @@ def test_T1_koides_q_for_the_charged_leptons() -> None:
     t = QA.triple("leptons")
     q_err = 2 * t.r * t.r_err / 3
     assert abs(float(K.koide_q(K.table("leptons"))) - t.Q) <= N_SIGMA * q_err
+
+
+def test_T2_brannens_phase_for_the_charged_leptons() -> None:
+    """Target (PDG): Brannen's phase of the measured charged leptons, within 1 PDG error (t.delta_err), from the same table."""
+    _, _, delta = K.brannen(s="leptons")
+    t = QA.triple("leptons")
+    assert abs(delta - t.delta) <= t.delta_err, (delta, t.delta, t.delta_err)
 
 
 def test_T3_the_lepton_mass_ratios() -> None:

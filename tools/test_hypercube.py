@@ -212,10 +212,9 @@ INSIDE = ("var W=document.documentElement.clientWidth,bad=[];"
 
 
 def _site_skip_reason() -> str | None:
+    assert HC.is_file() and (SITE / "index.html").is_file() and (SITE / "method.html").is_file(), "build the site first"
     if not os.path.exists(CHROME):
         return "expected failure: Chrome not installed"
-    if not (HC.is_file() and (SITE / "index.html").is_file() and (SITE / "method.html").is_file()):
-        return "expected failure: site/ not built (build the site first)"
     return None
 
 

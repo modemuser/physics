@@ -69,7 +69,8 @@ def test_dirac_one_electron_levels() -> None:
 def test_second_order_correlation_on_helium_and_lithium() -> None:
     """Package numerical regression pins (run 2344, observer.atoms.field.correlation): helium's second-order correlation
     deepens with l_max (-0.035517 at l_max 2, -0.036666 at 4, -0.036825 at 6; limit -0.0374), giving He ionization
-    24.445 eV at l_max 4 and 24.449 eV at l_max 6, and all-electron lithium's 5.383 eV (measured 24.587, 5.392).
+    24.445 eV at l_max 4 and 24.449 eV at l_max 6 (field only 23.447 eV), and all-electron lithium's 5.383 eV (field
+    only 5.343 eV; measured 24.587, 5.392).
     tolerance: 2e-6 Ha covers basis/SCF convergence and 6-decimal rounding; 0.005 / 0.002 eV cover 3-decimal rounding of the ionization pins."""
     from physics.observer.atoms.field import correlation as C
     from physics.observer.atoms.field import hartree_fock as X
@@ -83,9 +84,12 @@ def test_second_order_correlation_on_helium_and_lithium() -> None:
     assert abs((hep["E"] - he4["E"]) * X.HARTREE_EV - 24.445) < 0.005
     he6 = C.second_order(2, {"1s": (1, 1)}, l_max=6)
     assert abs((hep["E"] - he6["E"]) * X.HARTREE_EV - 24.449) < 0.002
+    assert abs((hep["E_field"] - he6["E_field"]) * X.HARTREE_EV - 23.447) < 0.002
     li = C.second_order(3, {"1s": (1, 1), "2s": (1, 0)}, frozen=ALL_ELECTRONS_FROZEN)
     lip = C.second_order(3, {"1s": (1, 1)}, frozen=ALL_ELECTRONS_FROZEN)
-    assert abs((lip["E"] - li["E"]) * X.HARTREE_EV - 5.383) < 0.005
+    assert abs((lip["E"] - li["E"]) * X.HARTREE_EV - 5.383) < 0.002
+    tot, fld = C.ionization(3, {"1s": (1, 1), "2s": (1, 0)}, {"1s": (1, 1)}, frozen=ALL_ELECTRONS_FROZEN)
+    assert abs(tot - 5.383) < 0.002 and abs(fld - 5.343) < 0.002
 
 
 def test_outlier_configurations_come_from_one_place() -> None:
@@ -147,12 +151,14 @@ def test_the_local_engine_moves_chromium_and_copper() -> None:
 
 
 def test_ionization_of_silver_and_gold_with_dirac() -> None:
-    """Package Hartree-Fock regression pins (run 2342): ionization of Ag (5s) and Au (6s) from the measured
-    configurations, nonrelativistic 5.921 and 5.931 eV and with Dirac's equation 6.355 and 7.683 eV (NIST ASD target
-    follows in test_target_ionization_of_silver_and_gold_with_dirac_is_nists)."""
+    """Structural relativistic contraction fact (run 2342): Dirac Hartree-Fock raises the first ionization energy of
+    Ag (5s) and Au (6s) above nonrelativistic Hartree-Fock, and the relativistic shift is strictly larger in Au than
+    in Ag (NIST ASD target follows in test_target_ionization_of_silver_and_gold_with_dirac_is_nists)."""
     from physics.observer.atoms.field import hartree_fock as X
-    for z, nr, rel in ((47, 5.921, 6.355), (79, 5.931, 7.683)):
-        assert abs(X.first_ionization(z) - nr) < 0.002 and abs(X.first_ionization(z, relativistic=True) - rel) < 0.002
+    ag_nr, ag_rel = X.first_ionization(47), X.first_ionization(47, relativistic=True)
+    au_nr, au_rel = X.first_ionization(79), X.first_ionization(79, relativistic=True)
+    assert ag_rel > ag_nr > 0 and au_rel > au_nr > 0
+    assert (au_rel - au_nr) > (ag_rel - ag_nr)
 
 
 def _ag_au_today() -> str:

@@ -180,14 +180,15 @@ def n_red(name: str, d: dict) -> int:
 
 def order(d: dict) -> tuple[list, list, list]:
     """The page's order: the tiles (swappable, at least TILE_MIN tests red), the other swappable settings, the
-    settings with nothing to swap in. Swappable: most red tests first, one the run has not swapped last; the others
-    by the number of places that use them; ties in the ledger's own order."""
+    settings with nothing to swap in. Swappable: most red tests first, one the run has not swapped last; the others:
+    found first, then given, then borrowed, each by the number of places that use it; ties in the ledger's own order."""
     from physics import config
     place = {n: i for i, n in enumerate(config.SETTINGS)}
     swap = sorted((s for s in config.SETTINGS.values() if s.kind in dep.KINDS),
                   key=lambda s: (-n_red(s.name, d), place[s.name]))
+    rank = {"found": 0, "given": 1, "borrowed": 2}   # a law since found in the structure stands first
     fixed = sorted((s for s in config.SETTINGS.values() if s.kind not in dep.KINDS),
-                   key=lambda s: (-len(s.used_by), place[s.name]))
+                   key=lambda s: (rank[s.kind], -len(s.used_by), place[s.name]))
     tiles = [s for s in swap if n_red(s.name, d) >= TILE_MIN]
     return tiles, swap[len(tiles):], fixed
 

@@ -107,7 +107,9 @@ def _want_order() -> tuple[list[str], list[str]]:
     swap = [s for s in config.SETTINGS.values() if s.kind in dep.KINDS]
     fixed = [s for s in config.SETTINGS.values() if s.kind not in dep.KINDS]
     swap.sort(key=lambda s: (-red.get(s.name, -1), place[s.name]))
-    fixed.sort(key=lambda s: (-len(s.used_by), place[s.name]))
+    # found first (the owner, 19 Dec: a law since found in the structure is the remarkable one), then given, borrowed
+    rank = {"found": 0, "given": 1, "borrowed": 2}
+    fixed.sort(key=lambda s: (rank[s.kind], -len(s.used_by), place[s.name]))
     return [s.name for s in swap], [s.name for s in fixed]
 
 
@@ -196,8 +198,11 @@ def test_the_order_is_the_dependence_runs() -> None:
     assert {e["kind"] for e in fixed} == {"given", "borrowed", "found"}, {e["kind"] for e in fixed}
     counts = [red.get(e["name"], -1) for e in swap]
     assert counts == sorted(counts, reverse=True), "the swappable settings are not in non-increasing order of red tests"
-    users = [len(config.SETTINGS[e["name"]].used_by) for e in fixed]
-    assert users == sorted(users, reverse=True), "the settings with nothing to swap in are not ordered by their users"
+    assert [e["kind"] for e in fixed] == sorted((e["kind"] for e in fixed), key=["found", "given", "borrowed"].index), \
+        "found comes first, then given, then borrowed"
+    for kind in ("found", "given", "borrowed"):
+        users = [len(config.SETTINGS[e["name"]].used_by) for e in fixed if e["kind"] == kind]
+        assert users == sorted(users, reverse=True), f"the {kind} settings are not ordered by their users"
     want_swap, want_fixed = _want_order()
     assert [e["name"] for e in swap] == want_swap, "ties among the swappable settings are not in the ledger's order"
     assert [e["name"] for e in fixed] == want_fixed, "ties among the other settings are not in the ledger's order"

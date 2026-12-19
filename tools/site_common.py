@@ -582,7 +582,10 @@ p.meta-line { margin: 0.5rem 0; }
 }
 .home-lead p { margin: 0 0 1rem; }
 .home-lead p:last-child { margin-bottom: 0; }
-.home-lead a.lead-link, .home-summary a.lead-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.home-lead a.lead-link, .home-summary a.lead-link, .home-lead a.lead-link:visited, .home-summary a.lead-link:visited {
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--link) 60%, transparent); }
+.home-lead a.lead-link:hover, .home-summary a.lead-link:hover { color: var(--link); text-decoration-color: var(--link); }
 .home-summary { line-height: 1.7; max-width: 56rem; margin: 0.4rem 0 0; }
 .home-summary p { margin: 0 0 1rem; }
 .home-summary-wrap h2 { margin-bottom: 0.3rem; }

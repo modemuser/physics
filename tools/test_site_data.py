@@ -817,7 +817,7 @@ def check_method(site_dir: str) -> None:
 
 def check_method_titles(site_dir: str, txt: str) -> None:
     """The method page's headings are short titles (17 Dec: "the titles of the method sections are whole sentences,
-    and it doesn't look good in the contents sidebar"): every heading at most five words after its number, the
+    and it doesn't look good in the contents sidebar"): every heading at most ten words after its number, the
     contents sidebar lists "n. title" for each section of the essay and the closing table, each section's full
     sentence still stands in it, every rule-n anchor stands, and every link to #rule-n anywhere in the built site
     resolves."""
@@ -828,8 +828,9 @@ def check_method_titles(site_dir: str, txt: str) -> None:
     plain = lambda h: " ".join(html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u2019", "'").split())   # noqa: E731
     art = txt.split('<article class="wb">', 1)[1].split("</article>", 1)[0]
     heads = [plain(h) for h in re.findall(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", art, re.S)]
-    long = [h for h in heads if len(re.sub(r"^\d+\.\s+", "", h).split()) > 5]
-    assert long == [], f"method.html headings over five words: {long}"
+    # ten words since 19 Dec: the owner approved the essay's headings, the longest of ten words (five before)
+    long = [h for h in heads if len(re.sub(r"^\d+\.\s+", "", h).split()) > 10]
+    assert long == [], f"method.html headings over ten words: {long}"
     toc = re.search(r'<details class="wbtoc" id="wbtoc">(.*?)</details>', txt, re.S)
     assert toc, "method.html has no contents sidebar"
     listed = [plain(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", toc.group(1), re.S)]

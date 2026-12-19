@@ -42,18 +42,19 @@ def test_the_outliers_early_in_a_row_lie_below_the_threshold() -> None:
 
 
 def test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p() -> None:
-    """Run 2340 (observer.atoms.field.hartree_fock): published Hartree-Fock limits (Clementi & Roetti 1974, At. Data
-    Nucl. Data Tables 14, 177; Froese Fischer 1977) for hydrogen (-0.5), helium (-2.86168), neon (-128.54710), and
-    lithium 2p (-7.365069 Ha), plus the package HF 2s->2p regression pin 1.841 eV (measured 1.848), no electron meeting
-    itself.
-    tolerance: 1e-8 Ha for exact H in 34 basis functions; 1e-5, 2e-4, 2e-5 Ha cover 34-function even-tempered basis truncation plus 5-6 decimal rounding on He, Ne, Li 2p; 0.005 eV covers 3-decimal rounding of the 1.841 eV pin."""
+    """Run 2340 (observer.atoms.field.hartree_fock): published Hartree-Fock limits from physics.data.hf_limits
+    (Lehtola 2019, Int. J. Quantum Chem. 119, e25945, arXiv:1810.11651, Table 3, finite-element column) for helium
+    and neon, exact hydrogen (-0.5 Ha), lithium 2p (-7.365069 Ha, Froese Fischer 1977, source not opened here), plus the
+    package HF 2s->2p regression pin 1.841 eV (measured 1.848), no electron meeting itself.
+    tolerance: 1e-8 Ha for exact H in 34 basis functions; 1e-5, 2e-4, 2e-5 Ha cover 34-function even-tempered basis truncation on He, Ne, Li 2p; 0.005 eV covers 3-decimal rounding of the 1.841 eV pin."""
+    from physics.data import hf_limits
     from physics.observer.atoms.field import hartree_fock as X
-    # Pending physics/data/ addition: published HF limits (Clementi & Roetti 1974; Froese Fischer 1977)
     assert abs(X.solve(1, {"1s": (1, 0)})["E"] + 0.5) < 1e-8
-    assert abs(X.solve(2, {"1s": (1, 1)})["E"] + 2.86168) < 1e-5
-    assert abs(X.solve(10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})["E"] + 128.54710) < 2e-4
+    assert abs(X.solve(2, {"1s": (1, 1)})["E"] - hf_limits.value("He")) < 1e-5
+    assert abs(X.solve(10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})["E"] - hf_limits.value("Ne")) < 2e-4
     li = X.solve(3, {"1s": (1, 1), "2s": (1, 0)})["E"]
     li2p = X.solve(3, {"1s": (1, 1), "2p": (1, 0)})["E"]
+    # Froese Fischer 1977 book not opened in this run; kept as inline reference pending primary check
     assert abs(li2p + 7.365069) < 2e-5 and abs((li2p - li) * X.HARTREE_EV - 1.841) < 0.005
 
 
@@ -119,14 +120,15 @@ def test_the_exact_engine_moves_chromium() -> None:
 
 
 def test_exact_exchange_reaches_beryllium_and_argon() -> None:
-    """Run 2340: beryllium and argon within 1e-5 and 3e-4 Ha of the published Hartree-Fock limits -14.5730232 and
-    -526.817513 (Clementi & Roetti 1974, At. Data Nucl. Data Tables 14, 177; Koga et al. 1993).
+    """Run 2340: beryllium and argon within 1e-5 and 3e-4 Ha of the published Hartree-Fock limits in
+    physics.data.hf_limits (Lehtola 2019, Int. J. Quantum Chem. 119, e25945, arXiv:1810.11651, Table 3,
+    finite-element column).
     tolerance: 1e-5 and 3e-4 Ha cover the 34-function even-tempered basis truncation errors (+7.9e-6 and +2.6e-4 Ha)."""
+    from physics.data import hf_limits
     from physics.observer.atoms.field import hartree_fock as X
-    # Pending physics/data/ addition: published HF limits for Be and Ar (Clementi & Roetti 1974; Koga et al. 1993)
     be = X.solve(4, {"1s": (1, 1), "2s": (1, 1)})["E"]
     ar = X.solve(18, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3), "3s": (1, 1), "3p": (3, 3)})["E"]
-    assert abs(be + 14.5730232) < 1e-5 and abs(ar + 526.817513) < 3e-4
+    assert abs(be - hf_limits.value("Be")) < 1e-5 and abs(ar - hf_limits.value("Ar")) < 3e-4
 
 
 def test_helium_and_lithium_ionization_with_exact_exchange() -> None:

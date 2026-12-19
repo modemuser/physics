@@ -207,10 +207,11 @@ def test_the_nexus_with_the_lifted_tick() -> None:
 
 
 def test_the_fine_structure_constant_through_the_modem() -> None:
-    """runs 2372, 2373: package facts of alpha_em = alpha_W sin^2 theta_W = (1 - u^2)/120 = 1/(120 cosh^2 phi) with
-    sin^2 theta_W = alpha omega and alpha_W = 1/30: the hinge u = -1/4 gives 1/128, the thirds 1/135, u = 0 gives
-    1/120, and hinge_of_fine_structure inverts alpha_em(u). Measured targets for 1/alpha(M_Z) and 1/alpha(0) live in
-    tests/modem/projection/test_reading_point.py::test_one_reading_point_holds_every_coupling_target."""
+    """runs 2372, 2373: alpha_em = alpha_W sin^2 theta_W with sin^2 theta_W = alpha omega and alpha_W = 1/30 is
+    (1 - u^2)/120 = cos^2 theta/120 = 1/(120 cosh^2 phi); the hinge u = -1/4 gives 1/128, the thirds 1/135, u = 0 gives
+    1/120, and hinge_of_fine_structure inverts alpha_em(u). Measured read-back (CRY-NEW-158): the MS-bar 1/alpha(M_Z)
+    of the 2022 edition (PDG 2024 GUT review, (93.4)) and CODATA alpha(0) sit at u^2 = 0.062141 and 0.124318. Target
+    for 1/alpha(M_Z) and 1/alpha(0) lives in tests/modem/projection/test_reading_point.py."""
     import math
     from fractions import Fraction as F
     from physics.modem import projection as P
@@ -223,6 +224,13 @@ def test_the_fine_structure_constant_through_the_modem() -> None:
     assert abs(1 / float(P.fine_structure(reading_point())) - 120 * math.cosh(h.phi) ** 2) < 1e-9  # tolerance: float rounding on exact identity
     z = P.hinge_of_fine_structure(P.fine_structure(reading_point()))
     assert abs(z.u2 - float(reading_point() ** 2)) < 1e-12  # tolerance: float rounding on exact inverse
+    alpha_0 = codata.value("fine-structure constant")[0]
+    from physics.data import pdg
+    inverse_alpha_z = pdg.review("inverse_alpha_msbar_mz_2022").value
+    z_meas = P.hinge_of_fine_structure(1 / inverse_alpha_z)
+    zero_meas = P.hinge_of_fine_structure(alpha_0)
+    assert abs(z_meas.u2 - (1 - 120 / inverse_alpha_z)) < 1e-12 and abs(z_meas.u2 - 0.062141) < 1e-6
+    assert abs(zero_meas.u2 - (1 - 120 * alpha_0)) < 1e-12 and abs(zero_meas.u2 - 0.124318) < 1e-6
 
 
 def test_the_screening_of_the_charge_by_pairs() -> None:
@@ -244,6 +252,7 @@ def test_the_screening_of_the_charge_by_pairs() -> None:
     had = M.review("delta_alpha_had5_mz").value
     seen = S.coupling_seen(gev("S044"), a0, leptons, had)
     lep = M.review("inverse_alpha_onshell_mz_lep")
+    assert abs(seen - 128.925) < 0.001
     assert abs(seen - lep.value) <= lep.error_positive
 
 
@@ -275,9 +284,18 @@ def test_the_coupling_seen_is_the_machines_at_one_energy() -> None:
     assert abs(seen - machine) < 1e-9
 
 
-@expected_failure("run 2374 (CRY-NEW-160): on-shell with PDG's delta_alpha_had5_mz the coupling seen is 1/128 at "
-                  "176.1 GeV at one loop, 1.1 per cent above v/sqrt2 = 174.1 GeV, and at 88 GeV in MS-bar: the scale "
-                  "is scheme-bound")
+def _higgs_scale_today() -> str:
+    import math
+    _, E, _ = _where_the_machines_coupling_is_seen()
+    gf, _, _ = codata.value("Fermi coupling constant")
+    v_half = (2 * math.sqrt(2) * gf) ** -0.5
+    pct = 100 * (E / v_half - 1)
+    return (f"run 2374 (CRY-NEW-160, CRY-NEW-591): on-shell with PDG's delta_alpha_had5_mz the coupling seen is "
+            f"1/128 at {E:.1f} GeV at one loop, {pct:.1f} per cent above v/sqrt2 = {v_half:.1f} GeV, and at 88 GeV "
+            "in MS-bar: the scale is scheme-bound")
+
+
+@expected_failure(_higgs_scale_today)
 def test_the_machines_coupling_is_seen_at_the_higgs_scale() -> None:
     """Target: the Higgs field's scale v/sqrt2 = (2 sqrt2 G_F)^(-1/2) (G_F from CODATA), where the machine's coupling
     1/128 is predicted to be the one seen, within CODATA's propagated G_F uncertainty."""
@@ -304,11 +322,27 @@ def test_the_screenings_weights_and_the_leptons_places() -> None:
     assert mu_e.within and tau_mu.within
 
 
+def _hadrons_one_place_today() -> str:
+    from physics.modem.translation import screening as S
+    from physics.data import pdg as M
+    a0, MZ = codata.value("fine-structure constant")[0], si.convert(M.mass("S044").value, "MeV", "GeV")
+    had_row = M.review("delta_alpha_had5_mz")
+    m_one = S.place_for_screening(had_row.value, MZ, 11 / 3, a0)
+    m_n = (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
+    m_n_3 = si.convert(m_n, "MeV", "GeV") / 3
+    scr_mn3 = S.pair_screening(MZ ** 2, m_n_3, 11 / 3, a0)
+    sigma = (scr_mn3 - had_row.value) / had_row.error_positive
+    return (f"run 2376 (CRY-NEW-162, CRY-NEW-590): with PDG delta_alpha_had5_mz = {had_row.value:.5f}"
+            f"({had_row.error_positive * 1e5:.0f}), all five quarks screen from {m_one * 1000:.1f} MeV "
+            f"({100 * (m_one / m_n_3 - 1):+.1f}% from m_N/3 = {m_n_3 * 1000:.1f} MeV); m_N/3 screens "
+            f"{scr_mn3:.6f}, {sigma:.1f} sigma from PDG")
+
+
 def test_the_hadrons_screening_read_backwards() -> None:
-    """run 2376: the hadrons' screening at M_Z (delta_alpha_had5_mz, physics.data.pdg) read backwards with the quark
-    weights counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place near m_N/3 (within 10 per
-    cent: ~5.8% below); with c and b at their PDG masses (Q004, Q005) the light three screen from near m_pi/2 (S008,
-    within 5 per cent: ~2.2% above, ~1.1 sigma of delta_alpha_had5_mz)."""
+    """run 2376 (CRY-NEW-162, CRY-NEW-590): the hadrons' screening at M_Z (delta_alpha_had5_mz, physics.data.pdg) read
+    backwards with the quark weights counted on the roots (sum N_c Q^2 = 11/3): all five quarks screen from one place
+    294.7 MeV (vs m_N/3 = 313.0 MeV, -5.8%; m_N/3 screens 0.027488, -5.7 sigma vs PDG 0.02783(6)); with c and b at
+    their PDG masses (Q004, Q005) the light three screen from 71.3 MeV (vs m_pi/2 = 69.8 MeV, +2.2%)."""
     from physics.modem.translation import screening as S
     from physics.data import pdg as M
     a0, MZ = codata.value("fine-structure constant")[0], si.convert(M.mass("S044").value, "MeV", "GeV")
@@ -323,8 +357,23 @@ def test_the_hadrons_screening_read_backwards() -> None:
                   + S.pair_screening(MZ ** 2, mb, 1 / 3, a0))
     assert abs(seen_light - had) < 1e-12  # tolerance: root-solver inversion precision
     m_n = (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
-    assert abs(m_one / (si.convert(m_n, "MeV", "GeV") / 3) - 1) < 0.1  # tolerance: descriptive "near m_N/3" bound (~5.8% below)
-    assert abs(m_light / (si.convert(M.mass("S008").value, "MeV", "GeV") / 2) - 1) < 0.05  # tolerance: descriptive "near m_pi/2" bound (~2.2% above, ~1.1 sigma of had5)
+    m_n_3 = si.convert(m_n, "MeV", "GeV") / 3
+    assert abs(m_one - 0.29470) < 1e-4, m_one
+    assert abs(m_light - 0.07130) < 1e-4, m_light
+    assert abs(S.pair_screening(MZ ** 2, m_n_3, 11 / 3, a0) - 0.027488) < 2e-6
+
+
+@expected_failure(_hadrons_one_place_today)
+def test_target_the_hadrons_one_place_is_a_third_of_the_nucleon() -> None:
+    """Target (PDG delta_alpha_had5_mz): all five quarks (sum N_c Q^2 = 11/3) placed at a third of the nucleon,
+    m_N/3, reproduce PDG's hadronic vacuum polarisation at M_Z within PDG's error."""
+    from physics.modem.translation import screening as S
+    from physics.data import pdg as M
+    a0, MZ = codata.value("fine-structure constant")[0], si.convert(M.mass("S044").value, "MeV", "GeV")
+    had_row = M.review("delta_alpha_had5_mz")
+    m_n = (codata.value("proton mass energy equivalent in MeV")[0] + codata.value("neutron mass energy equivalent in MeV")[0]) / 2
+    m_n_3 = si.convert(m_n, "MeV", "GeV") / 3
+    assert abs(S.pair_screening(MZ ** 2, m_n_3, 11 / 3, a0) - had_row.value) <= had_row.error_positive
 
 
 def test_the_modems_numbers_and_their_chance() -> None:
@@ -350,7 +399,7 @@ def test_the_modems_numbers_and_their_chance() -> None:
                 merged.append((l, r))
     p_exact = sum(r - l for l, r in merged) / (b - a)
     se = math.sqrt(p_exact * (1 - p_exact) / 20000)
-    assert p_exact > 0.01 and abs(N.chance(mp_me, tol, 5) - p_exact) <= 3 * se
+    assert abs(p_exact - 0.015776) < 1e-5 and abs(N.chance(mp_me, tol, 5) - p_exact) <= 3 * se
     assert N.hits(1 / codata.value("fine-structure constant")[0], 1e-6) == []
 
 
@@ -432,14 +481,15 @@ def test_CRY_NEW_322_time_of_two_holons() -> None:
 
 def test_gravity_is_the_charge_halved_once_per_tick_of_the_year() -> None:
     """Run 2530 (CRY-NEW-346). Facts of the machine's gravitational coupling alpha_G(u) = alpha(u) 2^-beth
-    (beth = 4 x 30 = 120, projection.body): at the hinge 2^-7 x 2^-120 = 2^-127, M_P/m_p = 2^63.5, and
-    alpha_G / alpha_em = 2^-120 (measured targets in test_reading_point and test_layers_sheet)."""
-    import math
+    (beth = 4 x 30 = 120, projection.body): at the hinge 2^-7 x 2^-120 = 2^-127, M_P/m_p = 2^63.5 = 1.3044e19
+    (CODATA's 1.3012e19), and alpha_G / alpha_em = 2^-120 (measured targets in test_reading_point and
+    test_layers_sheet)."""
     from physics.modem import projection as P
     hinge = reading_point()
     aG = P.gravitational_coupling(hinge)
     assert aG == P.fine_structure(hinge) / 2 ** P.body() == Fraction(1, 2 ** 127)
-    assert math.isclose(float(aG) ** -0.5, math.ldexp(math.sqrt(2), 63), rel_tol=1e-12)
+    planck_over_proton = codata.value("Planck mass")[0] / codata.value("proton mass")[0]
+    assert abs(float(aG) ** -0.5 / 1.3044e19 - 1) < 1e-4 and abs(planck_over_proton / 1.3012e19 - 1) < 1e-4
     ratio_machine = aG / P.fine_structure(hinge)
     assert ratio_machine == Fraction(1, 2 ** 120)
 

@@ -62,9 +62,9 @@ walking was mine.
 
 The second is the zoom. The machines can work through every detail, and that is a strength, but again and again
 someone has to step back and ask what we actually want, and there are several levels of stepping back. They had to be
-told to zoom out. They also brought a habit, picked up from all they had read, and I pushed back on it regularly: reach
-for a number, try a fit, look for the physics too eagerly, instead of thinking it through with the pieces we already
-had.
+told to zoom out. They also brought what I imagine is a physicist's reflex, picked up from all they had read, and I
+pushed back on it regularly: reach for a number, try a fit, look for the physics too eagerly, instead of thinking it
+through with the pieces we already had.
 
 The third, the steering wheel, was something else again: a geometric view. I see shapes, literally, in my mind, and
 often I cannot say where they come from. Some are simple: triangles, squares, rings that click round. Some are less

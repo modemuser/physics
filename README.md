@@ -127,6 +127,10 @@ Beside them:
 
 ## Extend it
 
+The map is laid: the whole of physics as far as we can see it, from quarks to water, law by law and measured table
+by measured table, each a target with its source. What is reached stands green; the blind spots are visible, each a
+failing test that says what is missing. It is ready to be built on.
+
 A new piece of physics starts as a target; the steps are in [`METHOD.md`](METHOD.md#rule-1), section 1.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) says how the work is organised: setting
 up, the commands, what a run adds, the records and their numbers, the two Lean trees, building on a laptop. Where

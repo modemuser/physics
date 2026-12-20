@@ -638,14 +638,18 @@ def refresh() -> None:
     _CALLS.clear()
 
 
+def dataset_summary(dataset: str) -> dict[str, int]:
+    """{class: count, ..., 'total': count} for one data set, from _rows(dataset) alone."""
+    out = {k: 0 for k in CLASSES}
+    for r in _rows(dataset):
+        out[r.klass] += 1
+    out["total"] = sum(out[k] for k in CLASSES)
+    return out
+
+
 def summary() -> dict[str, dict[str, int]]:
     """{data set: {class: count, ..., 'total': count}}"""
-    out = {ds: {k: 0 for k in CLASSES} for ds in DATASETS}
-    for r in _table():
-        out[r.dataset][r.klass] += 1
-    for ds in DATASETS:
-        out[ds]["total"] = sum(out[ds][k] for k in CLASSES)
-    return out
+    return {ds: dataset_summary(ds) for ds in DATASETS}
 
 
 def recall(row: Row) -> float:

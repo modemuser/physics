@@ -209,13 +209,16 @@ def lambda_hyperon() -> dict[str, Any]:
 
 def even_even_spins() -> dict[tuple[int, int], tuple[float, int]]:
     """{(Z, N): (S, degeneracy)} of the ground state for every even Z, N >= 2 with Z + N at most what the touching
-    pixels hold (four pixels of a deuteron each)."""
+    pixels hold (four pixels of a deuteron each). Uses exact proton-neutron exchange symmetry (Z <= N)."""
     most = TOUCHING_PIXELS * PIXEL_HOLDS
-    out = {}
+    out: dict[tuple[int, int], tuple[float, int]] = {}
     for Z in range(PIXEL_HOLDS, most, 2):
-        for N in range(PIXEL_HOLDS, most - Z + 1, 2):
+        for N in range(Z, most - Z + 1, 2):
             r = spin_isospin.touching(Z + N, Z)
-            out[(Z, N)] = (r["spin"], r["degeneracy"])
+            val = (r["spin"], r["degeneracy"])
+            out[(Z, N)] = val
+            if Z != N:
+                out[(N, Z)] = val
     return out
 
 

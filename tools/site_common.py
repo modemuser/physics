@@ -1250,7 +1250,8 @@ table.fd-table td.nowrap { white-space: nowrap; }
 }
 
 /* Dependence page: the ledger's settings against the parts of the package (tools/build_dependence_page.py) */
-.dep-fig { margin: 0.6rem 0 1rem; max-width: var(--dep-w, 600px); }
+/* the heat map takes the column's width (the owner, 20 Dec: it did not go as wide as it should) */
+.dep-fig { margin: 0.6rem 0 1rem; }
 svg.dep { width: 100%; height: auto; display: block; font-family: var(--font-ui); }
 svg.dep .colhead { fill: var(--fg); font-size: 11px; }
 svg.dep .colhead.ex { fill: var(--muted); }

@@ -1161,7 +1161,6 @@ def build_index(root: str, site_dir: str) -> None:
     ver = site_version(root)
     lp_data = build_loading_physics_data(root, data["scoreboard"])
     record_loading_history(root, lp_data)
-    loading_physics_html = render_loading_physics_section(lp_data)
 
     hash_redirects: dict[str, str] = {}
     rp = os.path.join(root, "registry", "redirects.json")
@@ -1246,7 +1245,7 @@ def build_index(root: str, site_dir: str) -> None:
   <p class="start-more">{sw_html('home.start_longer')}, {sw_html('home.start_longer_desc')} {longer_html}.</p>
 </section>
 
-{build_scoreboard.render_glances_section(data['scoreboard'], between=loading_physics_html)}
+{build_scoreboard.render_glances_section(data['scoreboard'])}
 
 {sum_over_histories_html}
 <section id="questions-and-answers">

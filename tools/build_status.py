@@ -1963,7 +1963,7 @@ def render_status_index(iaea: dict, nist: dict, pdg: dict, open_data: dict, hist
         "observations": _file("observations.json"),
     }
     by_field = ""
-    if sb_data:      # the bars by field, as on the home page, between the two boxes and the data sets (the owner, 19 Dec)
+    if sb_data:      # the bars by field, between the two boxes and the data sets; on this page only (the owner, 20 Dec)
         import build_site_pages  # noqa: E402  (here, not at the top: that module imports this one)
         by_field = build_site_pages.render_loading_physics_section(
             build_site_pages.build_loading_physics_data(ROOT, sb_data), href_prefix="")

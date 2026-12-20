@@ -2055,12 +2055,16 @@ def check_datasets_heading(site_dir: str) -> None:
     t_field = sw("home.loading_title")
     ov_txt = open(os.path.join(site_dir, "status", "index.html"), encoding="utf-8").read()
     ov_stands = ov_txt.split('id="where-it-stands"', 1)[1].split("</section>", 1)[0]
-    with_bars = [t_stands, t_reg, t_field, t_ds]     # the home page and the status page: the bars by field between
-    for label, frag in (("site/index.html#where-it-stands", idx_stands), ("site/status/index.html", ov_stands)):
+    # The owner, 20 Dec: the bars by field stand on the status page only; the home page goes from the two boxes
+    # straight to the data sets.
+    with_bars = [t_stands, t_reg, t_field, t_ds]
+    for label, frag, want in (("site/index.html#where-it-stands", idx_stands, [t_stands, t_reg, t_ds]),
+                              ("site/status/index.html", ov_stands, with_bars)):
         got = [html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
                for m in re.finditer(r"<h[23]\b[^>]*>(.*?)</h[23]>", frag, re.S)]
-        assert got == with_bars, f"{label}: headings {got} != {with_bars}"
-        assert 'id="loading-physics"' in frag or "id='loading-physics'" in frag, f"{label}: no bars by field"
+        assert got == want, f"{label}: headings {got} != {want}"
+        has_bars = 'id="loading-physics"' in frag or "id='loading-physics'" in frag
+        assert has_bars == (want is with_bars), f"{label}: bars by field present is {has_bars}"
     for label, frag in (("render_glances_section", glances_html),):
         headings = [
             html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
@@ -2422,18 +2426,25 @@ def check_one_count_of_observations(site_dir: str) -> None:
 
 
 def check_loading_physics_bars(site_dir: str) -> None:
-    """Part 1: 'Loading physics' horizontal bars on the home page, built solely from existing Status data."""
+    """The horizontal bars by field on the status page, built solely from existing Status data."""
     from site_common import DATASETS
     from site_words import sw
 
     idx_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
-    m_sec = re.search(r"<div\b[^>]*id=[\"']loading-physics[\"'][^>]*>(.*?)</div><!--/loading-physics-->", idx_txt, re.S)
-    assert m_sec, "index.html missing the bars by field, id='loading-physics'"
-    # The owner, 19 Dec: abstract, summary, three ways in, then where it stands: the two boxes (laws, observations),
-    # the bars by field, the data sets; then the rest of the page.
+    # The owner, 20 Dec: the bars by field are on the status page only. The home page: abstract, summary, three ways
+    # in, then where it stands: the two boxes (laws, observations) and the data sets; then the rest of the page.
+    assert 'id="loading-physics"' not in idx_txt and "id='loading-physics'" not in idx_txt, \
+        "index.html must not carry the bars by field (status page only)"
     order = [idx_txt.index('id="summary"'), idx_txt.index('id="start-here"'), idx_txt.index('id="where-it-stands"'),
-             idx_txt.index('data-sb-overview="laws"'), m_sec.start(), idx_txt.index('id="data-sets"')]
-    assert order == sorted(order), f"home page order (summary, start, stands, boxes, bars, data sets): {order}"
+             idx_txt.index('data-sb-overview="laws"'), idx_txt.index('id="data-sets"')]
+    assert order == sorted(order), f"home page order (summary, start, stands, boxes, data sets): {order}"
+    site_dir = os.path.join(site_dir, "status")     # the bars' links are relative to the status page
+    st_txt = open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
+    m_sec = re.search(r"<div\b[^>]*id=[\"']loading-physics[\"'][^>]*>(.*?)</div><!--/loading-physics-->", st_txt, re.S)
+    assert m_sec, "status/index.html missing the bars by field, id='loading-physics'"
+    order = [st_txt.index('id="where-it-stands"'), st_txt.index('data-sb-overview="laws"'), m_sec.start(),
+             st_txt.index('id="data-sets"')]
+    assert order == sorted(order), f"status page order (stands, boxes, bars, data sets): {order}"
 
     sec_html = m_sec.group(0)
     sec_inner = m_sec.group(1)
@@ -2441,9 +2452,9 @@ def check_loading_physics_bars(site_dir: str) -> None:
     assert html.escape(sw("home.loading_title")) in sec_inner, "loading-physics missing heading from site-words.tex"
     assert html.escape(sw("home.loading_caption")) in sec_inner, "loading-physics missing caption from site-words.tex"
 
-    obs_data = json.load(open(os.path.join(site_dir, "status", "observations.json"), encoding="utf-8"))
-    laws_data = json.load(open(os.path.join(site_dir, "status", "laws.json"), encoding="utf-8"))
-    sb_data = json.load(open(os.path.join(site_dir, "status", "scoreboard.json"), encoding="utf-8"))
+    obs_data = json.load(open(os.path.join(site_dir, "observations.json"), encoding="utf-8"))
+    laws_data = json.load(open(os.path.join(site_dir, "laws.json"), encoding="utf-8"))
+    sb_data = json.load(open(os.path.join(site_dir, "scoreboard.json"), encoding="utf-8"))
 
     # Parse every bar element
     bars: list[dict[str, str]] = []
@@ -2570,7 +2581,7 @@ def check_loading_physics_bars(site_dir: str) -> None:
     assert latest["totals"]["tables"]["total"] == expected_tbl_tot, latest["totals"]
 
     # CSS rules use existing variables and are responsive
-    site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
+    site_css = open(os.path.join(os.path.dirname(site_dir), "site.css"), encoding="utf-8").read()
     for tok in (".loading-physics", ".lp-row", ".lp-track", ".lp-seg-reached", ".lp-seg-part", ".lp-seg-notyet", "var(--sb-within)", "var(--sb-pos-mid)", "var(--sb-neutral)", "max-width: 640px"):
         assert tok in site_css, f"site.css missing {tok}"
     print("ok  loading physics bars match status data, resolve links, and match loading-history.json")

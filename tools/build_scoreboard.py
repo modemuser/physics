@@ -1853,7 +1853,7 @@ def render_glances_section(sb_data: dict[str, Any], href_prefix: str = "status/"
     """Render 'Where it stands': five dataset glances in scale order, per-dataset diverging legend, and editions.
     extras: {tile key: HTML line} put inside that tile under its link (the status overview's data files and the facts
     only it shows; the owner, 18 Dec: each thing once). between: HTML put between the two boxes (laws, observations)
-    and the data sets: the home page's bars by field (the owner, 19 Dec)."""
+    and the data sets: the status page's bars by field (the owner, 20 Dec)."""
     avail = bool(sb_data.get("available"))
     cards = []
     for ds_key in DATASETS:

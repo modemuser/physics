@@ -274,8 +274,9 @@ def ruler(u: Fraction) -> Fraction:
 
 
 def interval(u: Fraction) -> Fraction:
-    """N psi^2 = 4 alpha omega = 1 - u^2."""
-    return clock(u) * ruler(u)
+    """N psi^2 = 4 alpha omega = 1 - u^2, as the product (1 - u)(1 + u): the clock's N = (1 - u)/(1 + u) has no value
+    for a light running back (u = -1), the interval has: 0, as for u = +1."""
+    return (1 - Fraction(u)) * (1 + Fraction(u))
 
 
 def inv_T(alpha: Fraction, omega: Fraction) -> float:

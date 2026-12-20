@@ -8,7 +8,7 @@ from fractions import Fraction
 
 from physics.math.e8 import ROOTS, Root
 from physics.modem.screen import reflect as F
-from physics.tests.targets import expected_failure, refused, run_module
+from physics.tests.targets import run_module
 
 ROOTS = [Root(r) for r in ROOTS]
 
@@ -36,15 +36,16 @@ def test_the_projection_reads_the_sides_as_clock_ruler_and_depth() -> None:
     assert n == 240
 
 
-@expected_failure("projection.interval computes N psi^2 and divides by zero in N = (1 - u)/(1 + u) at u = -1")
 def test_the_interval_of_a_light_running_back_is_zero() -> None:
-    """Target (light interval 1 - u^2 = 0 at both u = +1 and u = -1): projection.interval gives 0 at both lights."""
+    """Light's interval 1 - u^2 = 0 at both u = +1 and u = -1: projection.interval gives 0 at both lights, and it is
+    the clock times the ruler wherever the clock has a value."""
     from physics.modem import projection as J
     assert J.interval(Fraction(1)) == 0
     h = J.from_counts(9, 0)
     assert h.u == -1 and 1 - h.u ** 2 == 0
-    with refused(ZeroDivisionError):
-        assert J.interval(Fraction(-1)) == 0
+    assert J.interval(Fraction(-1)) == 0
+    for u in (Fraction(0), Fraction(1, 3), Fraction(-2, 5), Fraction(1)):
+        assert J.interval(u) == J.clock(u) * J.ruler(u) == 1 - u ** 2
 
 
 def test_einstein_from_the_two_sides() -> None:

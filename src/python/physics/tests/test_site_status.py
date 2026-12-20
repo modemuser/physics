@@ -140,13 +140,13 @@ def test_pdg_and_open_problems_match_registry() -> None:
     hist = bs.build_history(str(ROOT), snap)
     assert not any("(seed)" in str(e.get("version", "")) for e in hist)
     assert hist[-1]["version"] == "current"
-    if bs._git_v_tags(str(ROOT)):                 # the releases' tags: a shallow checkout (CI's test jobs) has none
+    if "v0.1" in bs._git_v_tags(str(ROOT)):       # the releases' tags: a shallow checkout (CI's test jobs) has none, or only the tag it builds
         assert len(hist) >= 2 and hist[0]["version"] == "v0.1"
         assert abs(float(hist[0]["charts"]["iaea"]["coverage"]) - 1.0) < 1e-12
         assert float(hist[0]["charts"]["nist"]["coverage"]) == 0.0
         assert hist[0]["registry"]["records_total"] > 0
     else:
-        assert [e["version"] for e in hist] == ["current"]
+        assert hist[0]["version"] != "v0.1"
     assert abs(float(hist[-1]["charts"]["pdg"]["coverage"]) - float(pdg["coverage"])) < 1e-12
 
     pdg_html: str = bs.render_pdg_html(pdg, root=str(ROOT))

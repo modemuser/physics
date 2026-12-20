@@ -108,7 +108,7 @@ class Net:
         """the hop as a sparse matrix: the mean over the eight links, P = (1/8) sum over links"""
         if self._hop is None:
             rows = np.repeat(np.arange(self.n, dtype=np.intp), 8)
-            vals = np.full(rows.shape[0], 1.0 / 8.0, dtype=np.float64)
+            vals = np.full(rows.shape[0], 1.0 / 8.0, dtype=np.float64)  # number: one over the eight hops of the net
             hop = sp_sparse.csr_matrix((vals, (rows, self.links.reshape(-1))), shape=(self.n, self.n), dtype=np.float64)
             object.__setattr__(self, "_hop", hop)
         return self._hop
@@ -173,21 +173,21 @@ class Net:
             L = self.L
             m = cols.shape[1]
             out = np.empty_like(cols)
-            for s in range(0, m, 16):
-                b = cols[:, s:s + 16].T
+            for s in range(0, m, 16):  # number: numerics: columns transformed in one batch
+                b = cols[:, s:s + 16].T  # number: numerics: columns transformed in one batch
                 grid = np.zeros((b.shape[0], L, L, L), dtype=np.result_type(cols, np.float64))
                 grid[:, self.xs, self.ys, self.zs] = b
                 u = sfft.irfftn(symbol[None, ...] * sfft.rfftn(grid, axes=(1, 2, 3), workers=workers),
                                 s=(L, L, L), axes=(1, 2, 3), workers=workers)
-                out[:, s:s + 16] = u[:, self.xs, self.ys, self.zs].T
+                out[:, s:s + 16] = u[:, self.xs, self.ys, self.zs].T  # number: numerics: columns transformed in one batch
             return out
         _ref, A, B, w = self._folded(symbol)
         h = self.L // 2
         ev = self._even_order()
         m = cols.shape[1]
         out = np.empty_like(cols)
-        for s in range(0, m, 16):
-            b = cols[:, s:s + 16].T
+        for s in range(0, m, 16):  # number: numerics: columns transformed in one batch
+            b = cols[:, s:s + 16].T  # number: numerics: columns transformed in one batch
             nb = b.shape[0]
             grid = np.empty((nb, 2, h, h, h), dtype=np.float64)
             grid.reshape(nb, -1)[:, ev] = b
@@ -197,7 +197,7 @@ class Net:
             g[:, 0] = A * fe + w * B * fo
             g[:, 1] = np.conj(w) * B * fe + A * fo
             u = sfft.irfftn(g, s=(h, h, h), axes=(2, 3, 4), workers=workers)
-            out[:, s:s + 16] = u.reshape(nb, -1)[:, ev].T / 8.0
+            out[:, s:s + 16] = u.reshape(nb, -1)[:, ev].T / 8.0  # number: numerics: columns in one batch; the folded transform's eight, two to the three directions
         return out
 
     def _apply_full(self, symbol: NDArray[np.float64], p: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -247,7 +247,7 @@ class Net:
         # Prune dead weakrefs and cap cache size
         for dead in [key for key, val in self._splits.items() if val[0]() is None]:
             self._splits.pop(dead, None)
-        if len(self._splits) >= 16:
+        if len(self._splits) >= 16:  # number: numerics: how many folded symbols are kept
             self._splits.pop(next(iter(self._splits)), None)
         self._splits[sid] = out
         return out

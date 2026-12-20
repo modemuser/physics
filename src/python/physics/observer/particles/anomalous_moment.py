@@ -526,7 +526,7 @@ def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
             mv = max_v[k1]
             for k2 in range(k_max + 1 - k1):
                 U = Us[k2]
-                if mv * max_u[k2] * max(1, len(nc_list)) < (1 << 62):
+                if mv * max_u[k2] * max(1, len(nc_list)) < (1 << 62):  # number: numerics: the bound below which a product stays inside a 64-bit integer
                     B[k1 + k2] += (U @ V.T).astype(object)
                 else:
                     B[k1 + k2] += U.astype(object) @ V.T.astype(object)

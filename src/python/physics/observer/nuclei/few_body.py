@@ -134,7 +134,7 @@ def _ball_oh_table(R2: int) -> tuple[list[tuple[int, int, int]], dict[tuple[int,
     to_wedge_ops: list[list[int]] = []
     for i in range(len(pts)):
         # Lowest point index in the O_h orbit is always in the fundamental wedge 0 <= x <= y <= z
-        imgs = [perm_pt[k][i] for k in range(48)]
+        imgs = [perm_pt[k][i] for k in range(48)]  # number: the 48 symmetries of the cube
         c = min(imgs)
         canon_idx.append(c)
         to_wedge_ops.append([k for k, v in enumerate(imgs) if v == c])
@@ -188,9 +188,9 @@ def hamiltonian_reduced(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray, np.
     sizes = np.empty(n_orb, dtype=np.int64)
     for idx_a, rep in enumerate(reps):
         if A == 2:
-            sizes[idx_a] = len({perm_pt[k][rep[0]] for k in range(48)})
+            sizes[idx_a] = len({perm_pt[k][rep[0]] for k in range(48)})  # number: the 48 symmetries of the cube
         else:
-            sizes[idx_a] = len({tuple(sorted(perm_pt[k][i] for i in rep)) for k in range(48)})
+            sizes[idx_a] = len({tuple(sorted(perm_pt[k][i] for i in rep)) for k in range(48)})  # number: the 48 symmetries of the cube
 
     # Precompute neighbour table for fast hopping
     nbr = [[ix.get((p[0] + d[0], p[1] + d[1], p[2] + d[2]), -1) for d in NB] for p in pts]
@@ -233,7 +233,7 @@ def ground_reduced(A: int, x: float, R2: int) -> tuple[float, np.ndarray]:
     """(B / kappa, ground amplitudes in the O_h-reduced basis of hamiltonian_reduced(A, R2))."""
     T, P, _sizes, _reps = hamiltonian_reduced(A, R2)
     H = T - x * sp.diags(P)
-    if H.shape[0] <= 400:
+    if H.shape[0] <= 400:  # number: numerics: below this size the matrix is diagonalised whole
         w, v = np.linalg.eigh(H.toarray())
         return -float(w[0]), freeze(v[:, 0])
     w, v = sla.eigsh(H, k=1, which="SA", tol=1e-10)
@@ -431,7 +431,7 @@ def binding(sites: list, kinds: str, kappa: float, mass_ratio: float, mu: tuple[
 # ---------------------------------------------------------------- two nucleons at zero energy (run 2370)
 
 @disk_cache
-def _scattering_length_full(x: float, R2: int = 900, window: tuple[float, float] = (0.35, 0.7)) -> float:
+def _scattering_length_full(x: float, R2: int = 900, window: tuple[float, float] = (0.35, 0.7)) -> float:  # number: the direct sum's defaults, those of scattering_length below
     """Direct full-ball zero-energy scattering length (reference check for the O_h-reduced solve)."""
     pts = ball(R2)
     ix = {p: i for i, p in enumerate(pts)}

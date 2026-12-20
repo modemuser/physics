@@ -1,6 +1,6 @@
 {
  "rule": "firm rule 10: bare numbers per module; may only fall (tests/test_numbers.py)",
- "total": 521,
+ "total": 518,
  "modules": {
   "math/cube.py": 4,
   "math/e8/__init__.py": 1,
@@ -53,7 +53,7 @@
   "observer/matter/thermo/temperature.py": 3,
   "observer/molecules/hydrogen.py": 8,
   "observer/molecules/molecule_views.py": 2,
-  "observer/molecules/water.py": 8,
+  "observer/molecules/water.py": 6,
   "observer/molecules/water_views.py": 2,
   "observer/nuclei/chart.py": 15,
   "observer/nuclei/chart_shake.py": 12,
@@ -83,7 +83,6 @@
   "observer/sheets/views_sheet.py": 7,
   "observer/spacetime/__init__.py": 1,
   "observer/spacetime/gravity.py": 6,
-  "observer/spacetime/modem_links.py": 5,
-  "observer/spacetime/net.py": 1
+  "observer/spacetime/modem_links.py": 5
  }
 }

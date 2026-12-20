@@ -169,7 +169,7 @@ def _elements_small(a: NDArray[np.float64], b: NDArray[np.float64], z: int, *,
         b00 = b[..., 0, 0]
         c00 = a00 + b00
         i00 = 1.0 / c00
-        s = (pi * i00) ** 1.5
+        s = (pi * i00) ** 1.5  # number: the power 3/2 of a Gaussian's overlap in three directions of space
         kin = 3.0 * a00 * i00 * b00
         pot = c_pot * v_nuc / np.sqrt(i00)
         return s, (kin + pot) * s
@@ -180,7 +180,7 @@ def _elements_small(a: NDArray[np.float64], b: NDArray[np.float64], z: int, *,
         det = c00 * c11 - c01 * c01
         inv_d = 1.0 / det
         i00, i01, i11 = c11 * inv_d, -c01 * inv_d, c00 * inv_d
-        s = (pi * pi * inv_d) ** 1.5
+        s = (pi * pi * inv_d) ** 1.5  # number: the power 3/2 of a Gaussian's overlap in three directions of space
         q00 = i00 * b00 + i01 * b01
         q01 = i00 * b01 + i01 * b11
         q10 = i01 * b00 + i11 * b01
@@ -208,7 +208,7 @@ def _elements_small(a: NDArray[np.float64], b: NDArray[np.float64], z: int, *,
     inv_d = 1.0 / det
     i00, i01, i02 = m00 * inv_d, m01 * inv_d, m02 * inv_d
     i11, i12, i22 = m11 * inv_d, m12 * inv_d, m22 * inv_d
-    s = ((pi * pi * pi) * inv_d) ** 1.5
+    s = ((pi * pi * pi) * inv_d) ** 1.5  # number: the power 3/2 of a Gaussian's overlap in three directions of space
     q00 = i00 * b00 + i01 * b01 + i02 * b02
     q01 = i00 * b01 + i01 * b11 + i02 * b12
     q02 = i00 * b02 + i01 * b12 + i02 * b22
@@ -389,7 +389,7 @@ def _bordered_root(lam: NDArray[np.float64], u: NDArray[np.float64], v: NDArray[
     if not fa > 0.0:
         return math.inf
     e = 0.5 * (a + b)
-    for _ in range(80):
+    for _ in range(80):  # number: numerics: the most Newton steps taken before the bracket has closed
         if b - a <= 1e-15 * (1.0 + abs(b)):
             break
         diff = lam - e

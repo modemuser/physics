@@ -73,17 +73,17 @@ def test_ONE_032_small_m_fine_structure_and_way_s() -> None:
     down to 1). The sweep of run 2265 on a small grid: way V walk/Dirac drops toward 1 from m = pi/4 to m = 0.2, each
     box 22 Bohr radii wide; way S flips the sign."""
     p_pi4, p_020 = spin.run_fine_structure_sweep((0.3,), (alphabet.turn() / 8, 0.2), n_max=10, box_mult=22.0)  # pi/4, an eighth turn
-    assert (p_pi4.L, p_020.L) == (74, 362)
+    assert (p_pi4.L, p_020.L) == (74, 362), (p_pi4.L, p_020.L)
     (p_ways,) = spin.run_fine_structure_sweep((0.3,), (0.3,), n_max=10, box_mult=22.0, way="S")
 
-    assert 1.9 < p_pi4.ratio_walk_dirac < 2.1  # tolerance: ±0.1 around sec^2(pi/4) = 2.0 covers finite n_max=10, L=74 ball cutoff (actual 1.979)
-    assert 0.95 < p_020.ratio_walk_dirac < 1.10  # tolerance: [0.95, 1.10] around sec^2(0.2) = 1.041 covers finite n_max=10, L=362 ball/box cutoff (actual 1.007)
-    assert p_020.ratio_walk_dirac < p_pi4.ratio_walk_dirac
-    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.05  # tolerance: 0.05 covers finite n_max=10, L=362 ball/box cutoff (-3.3%) and no-pair Brown-Ravenhall O(alpha^2) shift
-    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32  # tolerance: 1.5 threshold separates j=1/2 (<J^2>=0.65 vs 3/4) from j=3/2 (2.98 vs 15/4) under ball boundary
+    assert 1.9 < p_pi4.ratio_walk_dirac < 2.1, (p_pi4, p_020, p_ways)  # tolerance: ±0.1 around sec^2(pi/4) = 2.0 covers finite n_max=10, L=74 ball cutoff (actual 1.979)
+    assert 0.95 < p_020.ratio_walk_dirac < 1.10, (p_pi4, p_020, p_ways)  # tolerance: [0.95, 1.10] around sec^2(0.2) = 1.041 covers finite n_max=10, L=362 ball/box cutoff (actual 1.007)
+    assert p_020.ratio_walk_dirac < p_pi4.ratio_walk_dirac, (p_pi4, p_020, p_ways)
+    assert abs(p_020.ratio_times_cos2 - 1.0) < 0.05, (p_pi4, p_020, p_ways)  # tolerance: 0.05 covers finite n_max=10, L=362 ball/box cutoff (-3.3%) and no-pair Brown-Ravenhall O(alpha^2) shift
+    assert p_pi4.j2_2p12 < 1.5 < p_pi4.j2_2p32, (p_pi4, p_020, p_ways)  # tolerance: 1.5 threshold separates j=1/2 (<J^2>=0.65 vs 3/4) from j=3/2 (2.98 vs 15/4) under ball boundary
 
-    assert p_ways.ratio_walk_dirac < 0.0
-    assert p_ways.j2_2p12 < 1.5 < p_ways.j2_2p32
+    assert p_ways.ratio_walk_dirac < 0.0, (p_pi4, p_020, p_ways)
+    assert p_ways.j2_2p12 < 1.5 < p_ways.j2_2p32, (p_pi4, p_020, p_ways)
 
 
 def test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball() -> None:

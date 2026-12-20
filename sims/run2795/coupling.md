@@ -1,6 +1,6 @@
 # Coupling Metrics per Side (`sims/run2795/coupling.json`)
 
-- **Modules analyzed**: 302, **import edges**: 1538, **traced setting reads loaded**: True
+- **Modules analyzed**: 302, **import edges**: 1539, **traced setting reads loaded**: True
 - **Architectural ladder crossings (`math < machine < modem < space-time < observer < universe`)**: 0
 
 ## Per-Side Metrics (Physics Imports vs Combined with Traced Settings)
@@ -10,7 +10,7 @@
 | `bus` | 3 | 150 | 0 | 0.0000 | 0 | 0.0000 |
 | `settings` | 1 | 73 | 3 | 0.0395 | 0 | 0.0395 |
 | `math` | 22 | 193 | 0 | 0.0000 | 1 | 0.0052 |
-| `machine` | 5 | 93 | 3 | 0.0312 | 2 | 0.0510 |
+| `machine` | 5 | 94 | 3 | 0.0309 | 2 | 0.0505 |
 | `modem` | 78 | 75 | 20 | 0.2105 | 30 | 0.4000 |
 | `space-time` | 25 | 25 | 19 | 0.4318 | 9 | 0.5283 |
 | `dictionary` | 3 | 43 | 12 | 0.2182 | 3 | 0.2586 |
@@ -26,7 +26,7 @@
 | `physics.math.e8` | `math` | 126 | 1 | 0.008 | 0 |
 | `physics.cache` | `bus` | 120 | 2 | 0.016 | 0 |
 | `physics.math.counts` | `math` | 83 | 1 | 0.012 | 0 |
-| `physics.machine.tick` | `machine` | 79 | 3 | 0.037 | 2 |
+| `physics.machine.tick` | `machine` | 80 | 3 | 0.036 | 2 |
 | `physics.config` | `settings` | 74 | 3 | 0.039 | 0 |
 | `physics.modem.kind` | `modem` | 56 | 3 | 0.051 | 0 |
 | `physics.observer.dictionary` | `dictionary` | 34 | 2 | 0.056 | 0 |

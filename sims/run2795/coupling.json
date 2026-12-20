@@ -1,8 +1,8 @@
 {
  "version": 1,
- "elapsed_seconds": 4.344,
+ "elapsed_seconds": 4.653,
  "n_modules": 302,
- "n_edges": 1538,
+ "n_edges": 1539,
  "reads_included": true,
  "sides": {
   "all_imports": {
@@ -26,9 +26,9 @@
    },
    "machine": {
     "n_modules": 5,
-    "Ca": 93,
+    "Ca": 94,
     "Ce": 5,
-    "I": 0.05102
+    "I": 0.050505
    },
    "math": {
     "n_modules": 22,
@@ -88,9 +88,9 @@
    },
    "machine": {
     "n_modules": 5,
-    "Ca": 93,
+    "Ca": 94,
     "Ce": 3,
-    "I": 0.03125
+    "I": 0.030928
    },
    "math": {
     "n_modules": 22,
@@ -156,11 +156,11 @@
    },
    "machine": {
     "n_modules": 5,
-    "Ca": 93,
+    "Ca": 94,
     "Ce_modules": 3,
     "Ce_settings": 2,
     "Ce": 5,
-    "I": 0.05102
+    "I": 0.050505
    },
    "math": {
     "n_modules": 22,
@@ -668,13 +668,13 @@
   {
    "module": "physics.machine.tick",
    "side": "machine",
-   "Ca": 79,
+   "Ca": 80,
    "Ce": 3,
-   "I": 0.036585,
-   "Ca_phys": 79,
+   "I": 0.036145,
+   "Ca_phys": 80,
    "Ce_phys": 2,
    "Ce_settings": 2,
-   "I_combined": 0.059524
+   "I_combined": 0.058824
   },
   {
    "module": "physics.math",
@@ -933,12 +933,12 @@
    "module": "physics.modem.body",
    "side": "modem",
    "Ca": 1,
-   "Ce": 9,
-   "I": 0.9,
+   "Ce": 10,
+   "I": 0.909091,
    "Ca_phys": 1,
-   "Ce_phys": 7,
+   "Ce_phys": 8,
    "Ce_settings": 4,
-   "I_combined": 0.928571
+   "I_combined": 0.933333
   },
   {
    "module": "physics.modem.coincidence",
@@ -3585,13 +3585,13 @@
   {
    "module": "physics.machine.tick",
    "side": "machine",
-   "Ca": 79,
+   "Ca": 80,
    "Ce": 3,
-   "I": 0.036585,
-   "Ca_phys": 79,
+   "I": 0.036145,
+   "Ca_phys": 80,
    "Ce_phys": 2,
    "Ce_settings": 2,
-   "I_combined": 0.059524
+   "I_combined": 0.058824
   },
   {
    "module": "physics.config",

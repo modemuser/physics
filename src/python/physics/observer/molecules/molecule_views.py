@@ -67,8 +67,6 @@ def molecule_waves_and_projection(
         "Bu": ev - od,
         "u": h.u,
         "m2": h.B * h.B * (1 - h.u * h.u),
-        "has_bond_length_in_places": False,
-        "lens_has_bond_coordinate": False,
     }
 
 

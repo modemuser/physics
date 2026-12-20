@@ -48,8 +48,6 @@ def water_waves_and_projection(n_mol: int = 1) -> dict[str, Any]:
         "u": h.u,
         "m2": h.B * h.B * (1 - h.u * h.u),
         "lens_sech2": float(lens.focus_weight(2, y_val)),
-        "has_bent_angle_in_places": False,
-        "lens_has_dipole": False,
     }
 
 

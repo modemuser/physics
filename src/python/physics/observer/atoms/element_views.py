@@ -51,7 +51,6 @@ def element_waves_and_projection(Z: int, N: int) -> dict[str, Any]:
         "Bu": ev - od,
         "u": h.u,
         "lens_weights": w_single,
-        "lens_sech2_independent_of_shell": bool(abs(w_single[2] - (1.0 - float(h.u) ** 2)) < 1e-14),
     }
 
 

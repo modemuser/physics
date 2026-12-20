@@ -178,6 +178,21 @@ def test_a_test_that_leaves_a_setting_changed_fails_and_the_ledger_is_put_back()
     assert rc != 0, (rc, out)
 
 
+def test_importing_run_all_does_not_eagerly_import_test_modules() -> None:
+    """g. Importing physics.tests.run_all does not eagerly import test modules (e.g. test_scoreboard); accessing
+    run_all.MODULES loads and returns the full module tuple including test_scoreboard."""
+    code = (
+        "import sys\n"
+        "from physics.tests import run_all\n"
+        "assert 'physics.tests.observer.test_scoreboard' not in sys.modules, 'test_scoreboard imported eagerly'\n"
+        "mods = run_all.MODULES\n"
+        "assert any(m.__name__ == 'physics.tests.observer.test_scoreboard' for _, m in mods)\n"
+    )
+    env = dict(os.environ, PYTHONPATH=SRC)
+    proc = subprocess.run([sys.executable, "-c", code], env=env, text=True, capture_output=True, timeout=SOON)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+
+
 def main() -> int:
     return run_module(globals())
 

@@ -395,6 +395,25 @@ def test_modem_read_out_variants_at_one_loop() -> None:
         Fraction(0), Fraction(0), Fraction(-52, 15), Fraction(34, 5))
 
 
+def test_orbit_block_turning_operator_matches_direct_sum() -> None:
+    """Guard: the tick orbits partition all 240 roots; orbit-reduced insertion_modem (using signed permutations and
+    skipping orbit-constant observables) matches the direct dense matrix-power sum identically (exact Fraction and
+    Cyclo equality) on e[0] (n=5), L[0] (n=10), nyquist in (1, -1), for theta_turn, charge, and turn; and any
+    orbit-constant observable (turn) has identically zero turning part."""
+    orbits = A._tick_orbits()
+    assert sorted(i for o in orbits for i in o) == list(range(len(ROOTS)))
+    M = A.photon_corners()
+    e0, L0 = A.lines()["e"][0], A.lines()["L"][0]
+    for start, n in ((e0, 5), (L0, 10)):
+        for nyq in (1, -1):
+            for obs in (A.theta_turn, A.charge, A.turn):
+                got = A.insertion_modem(start, M, n, 2, obs, nyquist=nyq)
+                ref = A._insertion_modem_direct(start, M, n, 2, obs, nyquist=nyq)
+                assert got == ref, (start, n, nyq, obs.__name__)
+                if obs is A.turn:
+                    assert all(A.cyclo_is_zero(c) for c in got[1])
+
+
 # ---------------------------------------------------------------------------------------------------- the targets
 
 def _petermann() -> float:

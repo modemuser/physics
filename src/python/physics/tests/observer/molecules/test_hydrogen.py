@@ -50,6 +50,24 @@ def test_h2plus_binds_near_two_radii_and_h2_binds_only_in_the_singlet() -> None:
     assert r12["singlet"] < 2 * e1 < r12["triplet"]
 
 
+def test_net_apply_batch_matches_full_grid_for_dispersion_and_kernel() -> None:
+    """Guard: Net.apply_batch and alternating Net.apply calls (eq then kgrid_hat) using the two-sublattice (L/2)^3
+    folding match the full-grid transform Net._apply_full to 1e-12 on L = 8 and L = 16."""
+    for L_box in (8, 16):
+        nt = M.Net(L=L_box, a_B=4.0)
+        rng = np.random.default_rng(L_box)
+        cols = rng.normal(size=(nt.places.n, 5))
+        for sym in (nt.eq, nt.kgrid_hat):
+            got = nt.places.apply_batch(sym, cols, workers=1)
+            ref = np.column_stack([nt.places._apply_full(sym, cols[:, j]) for j in range(cols.shape[1])])
+            assert np.abs(got - ref).max() < 1e-12 * max(1.0, float(np.abs(ref).max())), (L_box, np.abs(got - ref).max())
+        # Alternating symbols stay exact
+        p = cols[:, 0]
+        for sym in (nt.eq, nt.kgrid_hat, nt.eq, nt.kgrid_hat):
+            assert np.abs(nt.places.apply(sym, p) - nt.places._apply_full(sym, p)).max() < 1e-12 * max(
+                1.0, float(np.abs(nt.places._apply_full(sym, p)).max()))
+
+
 def test_let_go_the_protons_swing_and_stay_bound() -> None:
     """Structural bound-state facts (run 2335): released on run 2334's singlet curve with m_p/2, the protons oscillate
     in a bounded interval, at least one vibrational level is bound with positive zero-point energy below D_e, and

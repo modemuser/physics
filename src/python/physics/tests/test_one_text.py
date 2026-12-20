@@ -873,7 +873,7 @@ def test_the_readme_opens_with_the_title_and_the_abstract() -> None:
 
 def test_the_readme_says_where_the_work_stands_from_the_registry() -> None:
     """Under the abstract one line says where the work stands (the owner, 20 Dec): the observations reached and in
-    part as registry/established.json has them and the targets not reached as paper/counts.tex counts them, written by
+    part as registry/established.json has them and the targets still open as paper/counts.tex counts them, written by
     tools/readme_front.py, never typed, with the status page linked."""
     import json
     m = re.search(r"<!-- standing:.*?-->\n(.*?)\n<!-- /standing -->", _readme(), re.S)
@@ -891,12 +891,12 @@ def test_the_readme_says_where_the_work_stands_from_the_registry() -> None:
 def test_the_readme_shows_a_target_checked_and_a_setting_swapped() -> None:
     """The README shows the method at work (the owner, 20 Dec: 'change some parameters ... and just see what happens
     and see what breaks exactly'): a section between 'What this repository is' and 'Use it' runs one module of targets,
-    reached and not reached, and swaps one setting of the ledger with config.override; it follows the install lines."""
+    one reached and one still open, and swaps one setting of the ledger with config.override; it follows the install lines."""
     text = _readme()
     assert "## See it work" in text, "the README has no 'See it work' section"
     see = text.split("## See it work", 1)[1].split("\n## ", 1)[0]
     assert text.index("## Use it") < text.index("## See it work") < text.index("## Read it")
-    assert "python -m physics.tests." in see and "xfail" in see, "it runs targets and shows one not reached"
+    assert "python -m physics.tests." in see and "xfail" in see, "it runs targets and shows one still open"
     assert "config.override(" in see, "it swaps a setting"
 
 

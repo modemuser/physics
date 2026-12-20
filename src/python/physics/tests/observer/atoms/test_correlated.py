@@ -86,6 +86,46 @@ def test_the_swap_sign_comes_from_the_modes() -> None:
     assert correlated.space_sign(2) == fermions.space_sign("triplet") == -1
 
 
+def test_closed_form_small_elements_and_newton_secular_match_direct() -> None:
+    """Guard: closed-form symmetric 1x1/2x2/3x3 Gaussian elements match general _elements to 1e-13; self-element
+    permutation symmetry <a|P a> == <a|P^-1 a> holds for the 3-cycles of S_3; safeguarded Newton-Secular
+    _bordered_root matches _bordered_root_bisection to 1e-14 for k = 0, 1, 2."""
+    import numpy as np
+    from physics.observer.atoms import correlated as C
+    rng = np.random.default_rng(2738)
+    for n in (1, 2, 3):
+        ra = rng.normal(size=(7, n, n))
+        rb = rng.normal(size=(11, n, n))
+        a = np.einsum("aij,akj->aik", ra, ra) + 0.5 * np.eye(n)
+        b = np.einsum("bij,bkj->bik", rb, rb) + 0.5 * np.eye(n)
+        s_ref, h_ref = C._elements(a[:, None], b[None, :], 3)
+        s_new, h_new = C._elements_small(a[:, None], b[None, :], 3)
+        assert np.allclose(s_new, s_ref, rtol=1e-13, atol=1e-14), (n, np.abs(s_new - s_ref).max())
+        assert np.allclose(h_new, h_ref, rtol=1e-13, atol=1e-14), (n, np.abs(h_new - h_ref).max())
+    # Self-element inverse permutation symmetry for S_3 3-cycles (1, 2, 0) and (2, 0, 1)
+    r3 = rng.normal(size=(5, 3, 3))
+    a3 = np.einsum("aij,akj->aik", r3, r3) + 0.5 * np.eye(3)
+    p1 = np.zeros((3, 3))
+    p2 = np.zeros((3, 3))
+    for i, k in enumerate((1, 2, 0)):
+        p1[i, k] = 1.0
+    for i, k in enumerate((2, 0, 1)):
+        p2[i, k] = 1.0
+    s1, h1 = C._elements_small(a3, np.einsum("ji,ajk,kl->ail", p1, a3, p1), 3)
+    s2, h2 = C._elements_small(a3, np.einsum("ji,ajk,kl->ail", p2, a3, p2), 3)
+    assert np.allclose(s1, s2, rtol=1e-13, atol=1e-14)
+    assert np.allclose(h1, h2, rtol=1e-13, atol=1e-14)
+    # Safeguarded Newton-Secular vs bisection
+    lam = np.array([-7.4, -6.2, -5.1, -3.9, -2.5])
+    u = np.array([0.12, -0.08, 0.05, -0.03, 0.02])
+    v = np.array([-0.7, 0.4, -0.25, 0.11, -0.06])
+    s0, h0 = 1.0, -5.8
+    for k in (0, 1, 2):
+        e_bis = C._bordered_root_bisection(lam, u, v, s0, h0, k)
+        e_new = C._bordered_root(lam, u, v, s0, h0, k)
+        assert abs(e_new - e_bis) < 1e-14 * (1 + abs(e_bis)), (k, e_new, e_bis)
+
+
 def main() -> int:
     return run_module(globals())
 

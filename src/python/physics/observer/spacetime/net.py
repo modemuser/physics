@@ -61,7 +61,8 @@ class Net:
         self.origin = int(self.place_at[0, 0, 0])
         self._links: NDArray[np.intp] | None = None
         self._hop: Any = None
-        self._split: tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]] | None = None   # the last symbol's fold, one slot, read only
+        self._splits: dict[int, tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]] = {}   # folded symbols, weakref-keyed
+        self._even: NDArray[np.intp] | None = None
         self._symbol: NDArray[np.float64] | None = None
 
     def __setattr__(self, name: str, value: Any) -> None:
@@ -163,6 +164,42 @@ class Net:
         out: NDArray[np.float64] = np.fft.irfftn(g, s=(h, h, h), axes=(1, 2, 3))
         return out.reshape(-1)[ev] / 8.0
 
+    def apply_batch(self, symbol: NDArray[Any], cols: NDArray[np.float64], workers: int = 1) -> NDArray[np.float64]:
+        """Apply a translation-invariant symbol (on the real-FFT grid) to columns (n_sites, m) via two-sublattice
+        (L/2)^3 folding using scipy.fft (falls back to full grid when L % 4 != 0 or complex)."""
+        import scipy.fft as sfft
+        cols = np.asarray(cols)
+        if np.iscomplexobj(cols) or self.L % 4:
+            L = self.L
+            m = cols.shape[1]
+            out = np.empty_like(cols)
+            for s in range(0, m, 16):
+                b = cols[:, s:s + 16].T
+                grid = np.zeros((b.shape[0], L, L, L), dtype=np.result_type(cols, np.float64))
+                grid[:, self.xs, self.ys, self.zs] = b
+                u = sfft.irfftn(symbol[None, ...] * sfft.rfftn(grid, axes=(1, 2, 3), workers=workers),
+                                s=(L, L, L), axes=(1, 2, 3), workers=workers)
+                out[:, s:s + 16] = u[:, self.xs, self.ys, self.zs].T
+            return out
+        _ref, A, B, w = self._folded(symbol)
+        h = self.L // 2
+        ev = self._even_order()
+        m = cols.shape[1]
+        out = np.empty_like(cols)
+        for s in range(0, m, 16):
+            b = cols[:, s:s + 16].T
+            nb = b.shape[0]
+            grid = np.empty((nb, 2, h, h, h), dtype=np.float64)
+            grid.reshape(nb, -1)[:, ev] = b
+            f = sfft.rfftn(grid, axes=(2, 3, 4), workers=workers)
+            fe, fo = f[:, 0], f[:, 1]
+            g = np.empty_like(f)
+            g[:, 0] = A * fe + w * B * fo
+            g[:, 1] = np.conj(w) * B * fe + A * fo
+            u = sfft.irfftn(g, s=(h, h, h), axes=(2, 3, 4), workers=workers)
+            out[:, s:s + 16] = u.reshape(nb, -1)[:, ev].T / 8.0
+        return out
+
     def _apply_full(self, symbol: NDArray[np.float64], p: NDArray[np.float64]) -> NDArray[np.float64]:
         """apply on the box's full grid of L^3 points (the reference the sublattice form is checked against)"""
         out: NDArray[np.float64] = np.fft.irfftn(symbol * np.fft.rfftn(self.to_grid(p)), s=(self.L,) * 3, axes=(0, 1, 2))
@@ -170,13 +207,18 @@ class Net:
 
     def _even_order(self) -> NDArray[np.intp]:
         """each place's flat index on the (2, L/2, L/2, L/2) grid of the two sublattices (even first, then odd)"""
-        h = self.L // 2
-        par = self.xs % 2
-        return np.asarray(((par * h + self.xs // 2) * h + self.ys // 2) * h + self.zs // 2, dtype=np.intp)
+        if self._even is None:
+            h = self.L // 2
+            par = self.xs % 2
+            arr = np.asarray(((par * h + self.xs // 2) * h + self.ys // 2) * h + self.zs // 2, dtype=np.intp)
+            object.__setattr__(self, "_even", freeze(arr))
+        assert self._even is not None
+        return self._even
 
-    def _folded(self, symbol: NDArray[np.float64]) -> tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]:
-        """(symbol, A, B, w) of apply on the sublattices' real-FFT grid (h, h, h/2 + 1), h = L/2; kept per symbol"""
-        got = self._split
+    def _folded(self, symbol: NDArray[Any]) -> tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]:
+        """(symbol, A, B, w) of apply on the sublattices' real-FFT grid (h, h, h/2 + 1), h = L/2; cached by weakref."""
+        sid = id(symbol)
+        got = self._splits.get(sid)
         if got is not None and got[0]() is symbol:
             return got
         L, h = self.L, self.L // 2
@@ -202,7 +244,12 @@ class Net:
         for a in (A, B, w):
             a.setflags(write=False)
         out = (weakref.ref(symbol), A, B, w)   # the symbol by reference only: the caller's array stays the caller's
-        object.__setattr__(self, "_split", out)   # the one memo slot of an immutable net
+        # Prune dead weakrefs and cap cache size
+        for dead in [key for key, val in self._splits.items() if val[0]() is None]:
+            self._splits.pop(dead, None)
+        if len(self._splits) >= 16:
+            self._splits.pop(next(iter(self._splits)), None)
+        self._splits[sid] = out
         return out
 
 

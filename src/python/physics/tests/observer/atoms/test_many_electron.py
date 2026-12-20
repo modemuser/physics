@@ -57,7 +57,8 @@ def test_the_first_ionization_energies_h_to_ca_are_nists() -> None:
 
 def test_the_shells_close_where_nists_ionizations_drop() -> None:
     """Target (NIST ASD): the shells close at Z = 2, 10, 18 below Ca, read where the measured first ionization drops by
-    more than config's shell_drop (data.nist.closed_shells); the computed ionizations drop at the same Z."""
+    more than config's shell_drop (data.nist.closed_shells); the computed ionizations drop at the same Z.
+    Pure numerics (59.0 s cold): correlated Gaussian solver for Z=1-3 plus HF/MP2 across open-shell Z=4-20 (down from 179.2 s)."""
     from physics.observer.atoms import many_electron
     measured = [z for z in nist.closed_shells() if z + 1 in UP_TO_CA]
     assert measured == [2, 10, 18]

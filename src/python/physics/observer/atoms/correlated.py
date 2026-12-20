@@ -131,15 +131,19 @@ def _directions(n: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     return eye, (np.array(pairs) if pairs else np.zeros((0, n)))
 
 
-def _elements(a: NDArray[np.float64], b: NDArray[np.float64], z: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+def _elements(a: NDArray[np.float64], b: NDArray[np.float64], z: int, *,
+              v_nuc: float | None = None, v_pair: float | None = None, pi: float | None = None
+              ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Overlap and Hamiltonian between the Gaussians a[..., n, n] and b[..., n, n] (broadcast), for H_inf at charge z."""
-    pi = alphabet.half_turn()
+    if pi is None:
+        pi = alphabet.half_turn()
+    if v_nuc is None or v_pair is None:
+        v_nuc, v_pair = _charges(z)
     n = a.shape[-1]
     c = a + b
     cinv = np.linalg.inv(c)
     s = np.sqrt((pi ** n / np.linalg.det(c)) ** 3)
     kin = 3 * np.einsum("...ij,...jk,...ki->...", a, cinv, b) * s
-    v_nuc, v_pair = _charges(z)
     nuc, pairs = _directions(n)
     pot = np.zeros_like(s)
     for w, coef in [(w, v_nuc) for w in nuc] + [(w, v_pair) for w in pairs]:
@@ -148,27 +152,147 @@ def _elements(a: NDArray[np.float64], b: NDArray[np.float64], z: int) -> tuple[N
     return s, kin + pot * s
 
 
+def _elements_small(a: NDArray[np.float64], b: NDArray[np.float64], z: int, *,
+                    v_nuc: float | None = None, v_pair: float | None = None, pi: float | None = None
+                    ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """Closed-form overlap and Hamiltonian for symmetric positive definite n <= 3 Gaussians (no linalg.inv/det/einsum)."""
+    n = a.shape[-1]
+    if n > 3:
+        return _elements(a, b, z, v_nuc=v_nuc, v_pair=v_pair, pi=pi)
+    if pi is None:
+        pi = alphabet.half_turn()
+    if v_nuc is None or v_pair is None:
+        v_nuc, v_pair = _charges(z)
+    c_pot = 2.0 / math.sqrt(pi)
+    if n == 1:
+        a00 = a[..., 0, 0]
+        b00 = b[..., 0, 0]
+        c00 = a00 + b00
+        i00 = 1.0 / c00
+        s = (pi * i00) ** 1.5
+        kin = 3.0 * a00 * i00 * b00
+        pot = c_pot * v_nuc / np.sqrt(i00)
+        return s, (kin + pot) * s
+    if n == 2:
+        a00, a01, a11 = a[..., 0, 0], a[..., 0, 1], a[..., 1, 1]
+        b00, b01, b11 = b[..., 0, 0], b[..., 0, 1], b[..., 1, 1]
+        c00, c01, c11 = a00 + b00, a01 + b01, a11 + b11
+        det = c00 * c11 - c01 * c01
+        inv_d = 1.0 / det
+        i00, i01, i11 = c11 * inv_d, -c01 * inv_d, c00 * inv_d
+        s = (pi * pi * inv_d) ** 1.5
+        q00 = i00 * b00 + i01 * b01
+        q01 = i00 * b01 + i01 * b11
+        q10 = i01 * b00 + i11 * b01
+        q11 = i01 * b01 + i11 * b11
+        kin = 3.0 * (a00 * q00 + a11 * q11 + a01 * (q01 + q10))
+        pot = c_pot * (
+            v_nuc * (1.0 / np.sqrt(i00) + 1.0 / np.sqrt(i11))
+            + v_pair / np.sqrt(i00 + i11 - 2.0 * i01)
+        )
+        return s, (kin + pot) * s
+    # n == 3
+    a00, a01, a02 = a[..., 0, 0], a[..., 0, 1], a[..., 0, 2]
+    a11, a12, a22 = a[..., 1, 1], a[..., 1, 2], a[..., 2, 2]
+    b00, b01, b02 = b[..., 0, 0], b[..., 0, 1], b[..., 0, 2]
+    b11, b12, b22 = b[..., 1, 1], b[..., 1, 2], b[..., 2, 2]
+    c00, c01, c02 = a00 + b00, a01 + b01, a02 + b02
+    c11, c12, c22 = a11 + b11, a12 + b12, a22 + b22
+    m00 = c11 * c22 - c12 * c12
+    m01 = c02 * c12 - c01 * c22
+    m02 = c01 * c12 - c02 * c11
+    m11 = c00 * c22 - c02 * c02
+    m12 = c01 * c02 - c00 * c12
+    m22 = c00 * c11 - c01 * c01
+    det = c00 * m00 + c01 * m01 + c02 * m02
+    inv_d = 1.0 / det
+    i00, i01, i02 = m00 * inv_d, m01 * inv_d, m02 * inv_d
+    i11, i12, i22 = m11 * inv_d, m12 * inv_d, m22 * inv_d
+    s = ((pi * pi * pi) * inv_d) ** 1.5
+    q00 = i00 * b00 + i01 * b01 + i02 * b02
+    q01 = i00 * b01 + i01 * b11 + i02 * b12
+    q02 = i00 * b02 + i01 * b12 + i02 * b22
+    q10 = i01 * b00 + i11 * b01 + i12 * b02
+    q11 = i01 * b01 + i11 * b11 + i12 * b12
+    q12 = i01 * b02 + i11 * b12 + i12 * b22
+    q20 = i02 * b00 + i12 * b01 + i22 * b02
+    q21 = i02 * b01 + i12 * b11 + i22 * b12
+    q22 = i02 * b02 + i12 * b12 + i22 * b22
+    kin = 3.0 * (
+        a00 * q00 + a11 * q11 + a22 * q22
+        + a01 * (q01 + q10) + a02 * (q02 + q20) + a12 * (q12 + q21)
+    )
+    pot = c_pot * (
+        v_nuc * (1.0 / np.sqrt(i00) + 1.0 / np.sqrt(i11) + 1.0 / np.sqrt(i22))
+        + v_pair * (
+            1.0 / np.sqrt(i00 + i11 - 2.0 * i01)
+            + 1.0 / np.sqrt(i00 + i22 - 2.0 * i02)
+            + 1.0 / np.sqrt(i11 + i22 - 2.0 * i12)
+        )
+    )
+    return s, (kin + pot) * s
+
+
+def _self_coefficients(coefs: list[tuple[NDArray[np.float64], float]]) -> list[tuple[NDArray[np.float64], float]]:
+    """Combine inverse permutation pairs (Q, Q^T) using <a | Q^T a Q> == <a | Q a Q^T>."""
+    out: list[tuple[NDArray[np.float64], float]] = []
+    used = [False] * len(coefs)
+    for i, (q, w) in enumerate(coefs):
+        if used[i]:
+            continue
+        used[i] = True
+        w_tot = w
+        for j in range(i + 1, len(coefs)):
+            if not used[j] and np.array_equal(coefs[j][0], q.T):
+                used[j] = True
+                w_tot += coefs[j][1]
+        out.append((q, w_tot))
+    return out
+
+
 def _matrices(mats: NDArray[np.float64], coefs: list[tuple[NDArray[np.float64], float]], z: int,
-              rows: NDArray[np.float64] | None = None) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+              rows: NDArray[np.float64] | None = None, *,
+              permuted: list[NDArray[np.float64]] | None = None,
+              v_nuc: float | None = None, v_pair: float | None = None, pi: float | None = None
+              ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """S and H between the antisymmetrized functions: rows (default: all) against mats, summed over the permutations."""
     rows = mats if rows is None else rows
+    if pi is None:
+        pi = alphabet.half_turn()
+    if v_nuc is None or v_pair is None:
+        v_nuc, v_pair = _charges(z)
     S = np.zeros((len(rows), len(mats)))
     H = np.zeros_like(S)
-    for q, w in coefs:
-        bp = np.einsum("ji,ajk,kl->ail", q, mats, q)            # Q^T B Q: B evaluated at the permuted places
-        s, h = _elements(rows[:, None], bp[None, :], z)
+    for idx, (q, w) in enumerate(coefs):
+        bp = permuted[idx] if permuted is not None else np.einsum("ji,ajk,kl->ail", q, mats, q)
+        s, h = _elements_small(rows[:, None], bp[None, :], z, v_nuc=v_nuc, v_pair=v_pair, pi=pi)
         S += w * s
         H += w * h
     return S, H
 
 
+def _self_elements(mats: NDArray[np.float64], self_coefs: list[tuple[NDArray[np.float64], float]], z: int, *,
+                   v_nuc: float | None = None, v_pair: float | None = None, pi: float | None = None
+                   ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """Diagonal (<k|k>, <k|H|k>) of each antisymmetrized function, exploiting inverse permutation pairing."""
+    if pi is None:
+        pi = alphabet.half_turn()
+    if v_nuc is None or v_pair is None:
+        v_nuc, v_pair = _charges(z)
+    s_tot = np.zeros(len(mats))
+    h_tot = np.zeros(len(mats))
+    for q, w in self_coefs:
+        s, h = _elements_small(mats, np.einsum("ji,ajk,kl->ail", q, mats, q), z,
+                               v_nuc=v_nuc, v_pair=v_pair, pi=pi)
+        s_tot += w * s
+        h_tot += w * h
+    return s_tot, h_tot
+
+
 def _norms(mats: NDArray[np.float64], coefs: list[tuple[NDArray[np.float64], float]], z: int) -> NDArray[np.float64]:
     """sqrt <k|k> of each antisymmetrized function."""
-    out = np.zeros(len(mats))
-    for q, w in coefs:
-        s, _ = _elements(mats, np.einsum("ji,ajk,kl->ail", q, mats, q), z)
-        out += w * s
-    return np.sqrt(out)
+    s_tot, _ = _self_elements(mats, _self_coefficients(coefs), z)
+    return np.sqrt(s_tot)
 
 
 def _root(S: NDArray[np.float64], H: NDArray[np.float64], k: int) -> float:
@@ -211,11 +335,9 @@ def _matrix(logw: NDArray[np.float64], n: int) -> NDArray[np.float64]:
     return a
 
 
-def _bordered_root(lam: NDArray[np.float64], u: NDArray[np.float64], v: NDArray[np.float64], s0: float, h0: float,
-                   k: int) -> float:
-    """The k-th eigenvalue after one function joins a basis with eigenvalues lam (S-orthonormal eigenvectors): u, v its
-    overlap and Hamiltonian with them, s0, h0 its own. Secular equation g - E = sum_i w_i^2 / (lam_i - E) on the part
-    orthogonal to the basis; inf when that part is too small."""
+def _bordered_root_bisection(lam: NDArray[np.float64], u: NDArray[np.float64], v: NDArray[np.float64], s0: float,
+                             h0: float, k: int) -> float:
+    """Reference bisection solver for the secular equation g - E = sum_i w_i^2 / (lam_i - E)."""
     nrm = s0 - float(u @ u)
     if not nrm > config.get("ecg_basis")["independence"] * s0:       # too close to the basis already there
         return math.inf
@@ -241,6 +363,55 @@ def _bordered_root(lam: NDArray[np.float64], u: NDArray[np.float64], v: NDArray[
     return e if fa > 0 and math.isfinite(e) else math.inf
 
 
+def _bordered_root(lam: NDArray[np.float64], u: NDArray[np.float64], v: NDArray[np.float64], s0: float, h0: float,
+                   k: int, independence: float | None = None) -> float:
+    """The k-th eigenvalue after one function joins a basis with eigenvalues lam (S-orthonormal eigenvectors): u, v its
+    overlap and Hamiltonian with them, s0, h0 its own. Secular equation g - E = sum_i w_i^2 / (lam_i - E) solved by
+    safeguarded Newton (f'(E) = -1 - sum_i w_i^2 / (lam_i - E)^2 < -1), falling back to bisection outside (a, b)."""
+    nrm = s0 - float(u @ u)
+    indep = float(config.get("ecg_basis")["independence"]) if independence is None else independence
+    if not nrm > indep * s0:                                         # too close to the basis already there
+        return math.inf
+    w = (v - lam * u) / math.sqrt(nrm)
+    w2 = w * w
+    g = (h0 - 2 * float(u @ v) + float(lam @ (u * u))) / nrm
+    if k > 0 and k - 1 >= len(lam):
+        return math.inf
+    if len(lam) == 0:
+        return g if math.isfinite(g) else math.inf
+    lo = float(lam[k - 1]) if k > 0 else float(min(g, float(lam[0])) - 1.0 - float(np.sum(np.abs(w))))
+    hi = float(lam[k]) if k < len(lam) else float(max(g, float(lam[-1])) + 1.0 + float(np.sum(np.abs(w))))
+    a, b = lo, hi
+    eps = 1e-14 * (1.0 + abs(b))
+    e_lo = a + eps if k > 0 else a
+    d_lo = lam - e_lo
+    fa = g - e_lo - float(np.sum(w2 / d_lo))
+    if not fa > 0.0:
+        return math.inf
+    e = 0.5 * (a + b)
+    for _ in range(80):
+        if b - a <= 1e-15 * (1.0 + abs(b)):
+            break
+        diff = lam - e
+        inv = 1.0 / diff
+        term = w2 * inv
+        fe = g - e - float(np.sum(term))
+        if fe > 0.0:
+            a = e
+        else:
+            b = e
+        df = -1.0 - float(np.sum(term * inv))
+        en = e - fe / df
+        if a < en < b:
+            e = en
+        else:
+            e = 0.5 * (a + b)
+        if e in (a, b):
+            break
+    e = 0.5 * (a + b)
+    return e if math.isfinite(e) else math.inf
+
+
 def _eigen(S: NDArray[np.float64], H: NDArray[np.float64]) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Eigenvalues and S-orthonormal eigenvectors of H c = E S c."""
     if len(S) == 0:
@@ -256,6 +427,10 @@ def _solve(z: int, n: int, spin2: int, root: int) -> dict[str, Any]:
     st = config.get("ecg_basis")
     rng = np.random.default_rng(st["seed"] + 1000 * z + 100 * n + 10 * spin2 + root)
     coefs = _coefficients(n, spin2)
+    self_coefs = _self_coefficients(coefs)
+    v_nuc, v_pair = _charges(z)
+    pi = alphabet.half_turn()
+    indep = float(st["independence"])
     size, trials = st["size"][n], st["trials"]
     logws: list[NDArray[np.float64]] = []
     base_norms = np.zeros(0)
@@ -263,38 +438,64 @@ def _solve(z: int, n: int, spin2: int, root: int) -> dict[str, Any]:
     S = np.zeros((0, 0))
     H = np.zeros((0, 0))
 
-    def trial_energy(lw: NDArray[np.float64], base: NDArray[np.float64], lam: NDArray[np.float64],
-                     vec: NDArray[np.float64], k: int) -> tuple[float, NDArray[np.float64], NDArray[np.float64]]:
-        a = _matrix(lw, n)
-        allm = np.concatenate([base, a[None]])
-        s_row, h_row = _matrices(allm, coefs, z, rows=a[None])
-        s_row, h_row = s_row[0], h_row[0]
-        s_row[:-1], h_row[:-1] = s_row[:-1] / base_norms, h_row[:-1] / base_norms      # the basis normalized
-        sc = 1 / math.sqrt(s_row[-1])                                # the trial normalized
-        s_row, h_row = s_row * sc, h_row * sc
-        s_row[-1], h_row[-1] = s_row[-1] * sc, h_row[-1] * sc
-        e = _bordered_root(lam, vec.T @ s_row[:-1], vec.T @ h_row[:-1], float(s_row[-1]), float(h_row[-1]), k)
-        return (e if math.isfinite(e) else math.inf), s_row, h_row
+    def _eval_batch(lws: list[NDArray[np.float64]], base: NDArray[np.float64],
+                    base_perm: list[NDArray[np.float64]], lam: NDArray[np.float64],
+                    vec: NDArray[np.float64], k: int
+                    ) -> tuple[list[float], NDArray[np.float64], NDArray[np.float64]]:
+        m = len(base)
+        t_mats = np.stack([_matrix(lw, n) for lw in lws])
+        nt = len(t_mats)
+        if m:
+            s_cross, h_cross = _matrices(base, coefs, z, rows=t_mats, permuted=base_perm,
+                                         v_nuc=v_nuc, v_pair=v_pair, pi=pi)
+        else:
+            s_cross = np.zeros((nt, 0))
+            h_cross = np.zeros((nt, 0))
+        s_self, h_self = _self_elements(t_mats, self_coefs, z, v_nuc=v_nuc, v_pair=v_pair, pi=pi)
+        s_rows = np.concatenate([s_cross, s_self[:, None]], axis=1)
+        h_rows = np.concatenate([h_cross, h_self[:, None]], axis=1)
+        if m:
+            s_rows[:, :-1] /= base_norms
+            h_rows[:, :-1] /= base_norms
+        sc = 1.0 / np.sqrt(s_rows[:, -1])
+        s_rows *= sc[:, None]
+        h_rows *= sc[:, None]
+        s_rows[:, -1] *= sc
+        h_rows[:, -1] *= sc
+        us = s_rows[:, :-1] @ vec
+        vs = h_rows[:, :-1] @ vec
+        es: list[float] = []
+        for idx in range(nt):
+            e = _bordered_root(lam, us[idx], vs[idx], float(s_rows[idx, -1]), float(h_rows[idx, -1]),
+                               k, independence=indep)
+            es.append(e if math.isfinite(e) else math.inf)
+        return es, s_rows, h_rows
 
     def best_new(base: NDArray[np.float64], bS: NDArray[np.float64], bH: NDArray[np.float64], k: int,
                  to_beat: float) -> tuple[float, Any, Any, Any]:
         nonlocal base_norms
-        base_norms = _norms(base, coefs, z) if len(base) else np.zeros(0)
+        if len(base):
+            s_b, _ = _self_elements(base, self_coefs, z, v_nuc=v_nuc, v_pair=v_pair, pi=pi)
+            base_norms = np.sqrt(s_b)
+            base_perm = [np.einsum("ji,ajk,kl->ail", q, base, q) for q, _ in coefs]
+        else:
+            base_norms = np.zeros(0)
+            base_perm = [np.zeros((0, n, n)) for _ in coefs]
         lam, vec = _eigen(bS, bH)
         best: tuple[float, Any, Any, Any] = (to_beat, None, None, None)
-        for _ in range(trials):
-            lw = _draw(rng, n, z)
-            e, sr, hr = trial_energy(lw, base, lam, vec, k)
+        lws = [_draw(rng, n, z) for _ in range(trials)]
+        es, s_rows, h_rows = _eval_batch(lws, base, base_perm, lam, vec, k)
+        for idx, e in enumerate(es):
             if e < best[0]:
-                best = (e, lw, sr, hr)
+                best = (e, lws[idx], s_rows[idx], h_rows[idx])
         if best[1] is None:
             return best
         step = st["walk"]
         for _ in range(trials):                                       # walk the best trial's widths
             lw = best[1] + np.where(np.isfinite(best[1]), rng.normal(0, step, len(best[1])), 0.0)
-            e, sr, hr = trial_energy(lw, base, lam, vec, k)
-            if e < best[0]:
-                best = (e, lw, sr, hr)
+            w_es, w_sr, w_hr = _eval_batch([lw], base, base_perm, lam, vec, k)
+            if w_es[0] < best[0]:
+                best = (w_es[0], lw, w_sr[0], w_hr[0])
         return best
 
     def joined(bS: NDArray[np.float64], bH: NDArray[np.float64], sr: NDArray[np.float64],

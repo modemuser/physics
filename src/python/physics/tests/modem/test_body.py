@@ -388,6 +388,27 @@ def test_the_readings_count_what_they_say() -> None:
         assert {k: small[k] for k in by_hand} == by_hand, reading
 
 
+def test_tick_orbit_reduction_matches_direct_census() -> None:
+    """Guard: the 30-tick group <w> partitions the 240 roots into orbits of lengths dividing 30, preserving day sums and
+    Gram inner products. On both uniform-length orbits (two 30-orbits = 60 roots) and mixed-length orbits (40 roots),
+    the orbit-reduced censuses match the direct loops identically."""
+    orbits = B._tick_orbits()
+    assert all(DAY % len(o) == 0 for o in orbits)
+    assert sorted(i for o in orbits for i in o) == list(range(len(e8.ROOTS)))
+    assert len(orbits[0]) == len(orbits[1]) == DAY
+    f_all, M_all = B._roots_data()
+    for o in orbits:
+        assert len({int(f_all[i]) for i in o}) == 1
+    for o1 in orbits:
+        for o2 in orbits:
+            for d in range(DAY):
+                assert len({bool(M_all[o1[t % len(o1)], o2[(t + d) % len(o2)]]) for t in range(DAY)}) == 1
+    for oids in ((0, 1), tuple(i for i, o in enumerate(orbits) if len(o) in (15, 10))[:3]):
+        sub = tuple(sorted(i for oid in oids for i in orbits[oid]))
+        assert B._census_by_orbits(oids) == B._census_direct(sub), oids
+        assert B._readings_census_by_orbits(oids) == B._readings_census_direct(sub), oids
+
+
 def main() -> int:
     return run_module(globals())
 

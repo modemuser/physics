@@ -231,7 +231,7 @@ def _colex_triples(m: int) -> NDArray[np.int64]:
     return np.concatenate(parts).astype(np.int64) if parts else np.zeros((0, 3), dtype=np.int64)
 
 
-def _census(indices: tuple[int, ...]) -> dict[str, Any]:
+def _census_direct(indices: tuple[int, ...]) -> dict[str, Any]:
     f_all, M_all = _roots_data()
     idx = np.array(indices, dtype=np.int64)
     f, M = f_all[idx], M_all[np.ix_(idx, idx)].astype(np.int64)
@@ -271,6 +271,131 @@ def _census(indices: tuple[int, ...]) -> dict[str, Any]:
     out["body types"] = {k: len(v) for k, v in types.items()}
     out["body m^2 range"] = (m2_lo, m2_hi)
     return out
+
+
+@tick_cache()
+def _tick_orbits() -> tuple[tuple[int, ...], ...]:
+    """Partition the 240 roots into orbits of the 30-tick group <w>, sorted largest first (each ordered [r, w r, ...])."""
+    from physics.machine import tick
+    W = np.asarray(tick.tick_matrix(), dtype=np.int64)
+    seen = [False] * len(e8.ROOTS)
+    orbits: list[tuple[int, ...]] = []
+    for i in range(len(e8.ROOTS)):
+        if seen[i]:
+            continue
+        orb: list[int] = []
+        cur = i
+        while not seen[cur]:
+            seen[cur] = True
+            orb.append(cur)
+            nxt = tuple(int(x) for x in (W @ np.asarray(e8.ROOTS[cur], dtype=np.int64)))
+            cur = e8.INDEX[Root(nxt)]
+        orbits.append(tuple(orb))
+    orbits.sort(key=lambda o: (-len(o), o[0]))
+    return tuple(orbits)
+
+
+def _weighted_bincount(code: NDArray[np.int64], sel: NDArray[np.bool_] | slice,
+                       k_in: NDArray[np.int64], p_g: int) -> NDArray[np.int64]:
+    """Exact integer weighted bincount over 4 kinds using weights (12 * p_g) // k for k in {1, 2, 3, 4}."""
+    c = code if isinstance(sel, slice) else code[sel]
+    ks = k_in if isinstance(sel, slice) else k_in[sel]
+    out = np.zeros(4, dtype=np.int64)
+    for k in (1, 2, 3, 4):
+        mask = ks == k
+        if mask.any():
+            out += ((12 * p_g) // k) * np.bincount(c[mask], minlength=4)
+    return out
+
+
+def _multiset_counts(f_vals: Sequence[int], *, one_sign_only: bool = False) -> tuple[np.ndarray, set[tuple[int, ...]], list[int | None]]:
+    """Exact counts over all unordered 4-subsets from a Counter of day-sum values (no quadruple loop)."""
+    from collections import Counter
+    cnt = Counter(int(x) for x in f_vals)
+    keys = sorted(cnt)
+    tally = np.zeros(4, dtype=np.int64)
+    vecs: set[tuple[int, ...]] = set()
+    m2: list[int | None] = [None, None]
+    for d in itertools.combinations_with_replacement(keys, 4):
+        if one_sign_only:
+            nz = sum(1 for x in d if x)
+            if nz < 2 or not (all(x >= 0 for x in d) or all(x <= 0 for x in d)):
+                continue
+        mc = Counter(d)
+        ways = math.prod(math.comb(cnt[v], m) for v, m in mc.items())
+        if ways == 0:
+            continue
+        s1 = sum(d)
+        s2 = sum(x * x for x in d)
+        q = s2 - s1 * s1
+        code = 3 if s2 == 0 else (0 if q < 0 else (1 if q == 0 else 2))
+        tally[code] += ways
+        if code == 0:
+            signed = tuple(sorted(-x for x in d)) if s1 < 0 else d
+            vecs.add(signed)
+            mb = -q
+            m2[0] = mb if m2[0] is None else min(m2[0], mb)
+            m2[1] = mb if m2[1] is None else max(m2[1], mb)
+    return tally, vecs, m2
+
+
+def _census_by_orbits(orbit_ids: tuple[int, ...]) -> dict[str, Any]:
+    """Orbit-reduced quadruple census for a union of full <w>-orbits (30x fewer quadruples than _census_direct)."""
+    orbits = _tick_orbits()
+    chosen = [orbits[o] for o in orbit_ids]
+    order = [i for o in chosen for i in o]
+    orb_of = np.array([g for g, o in enumerate(chosen) for _ in o], dtype=np.int64)
+    f_all, M_all = _roots_data()
+    idx = np.array(order, dtype=np.int64)
+    f, M = f_all[idx], M_all[np.ix_(idx, idx)].astype(np.int64)
+    n = len(idx)
+    conn = _connected_masks()
+    tallies = {p: np.zeros(4, dtype=np.int64) for p in PARTS}
+    types: dict[str, set[int]] = {k: set() for k in KINDS}
+    m2_lo, m2_hi = None, None
+    triples = _colex_triples(n)
+    g_start = 0
+    for g, o in enumerate(chosen):
+        i = g_start
+        m_rem = n - i - 1
+        t = triples[: m_rem * (m_rem - 1) * (m_rem - 2) // 6] + (i + 1)
+        J, K, L = t[:, 0], t[:, 1], t[:, 2]
+        k_in = 1 + (orb_of[J] == g) + (orb_of[K] == g) + (orb_of[L] == g)
+        mask = (M[i, J] | (M[i, K] << 1) | (M[i, L] << 2) | (M[J, K] << 3) | (M[J, L] << 4) | (M[K, L] << 5))
+        body = conn[mask]
+        all6 = mask == (1 << len(_EDGES)) - 1
+        d = np.stack([np.full(len(J), f[i]), f[J], f[K], f[L]], axis=1)
+        s1, s2 = d.sum(axis=1), (d * d).sum(axis=1)
+        q = s2 - s1 * s1
+        code = np.where(s2 == 0, 3, np.where(q < 0, 0, np.where(q == 0, 1, 2)))
+        for part, sel in (("all", slice(None)), ("body", body), ("all six meet", all6), ("apart", ~body)):
+            tallies[part] += _weighted_bincount(code, sel, k_in, len(o))
+        cb, db, mb = code[body], d[body], -q[body]
+        canon = _canonical(db)
+        for k in range(4):
+            if (cb == k).any():
+                types[KINDS[k]].update(np.unique(canon[cb == k]).tolist())
+        pos = mb[mb > 0]
+        if len(pos):
+            lo, hi = int(pos.min()), int(pos.max())
+            m2_lo = lo if m2_lo is None else min(m2_lo, lo)
+            m2_hi = hi if m2_hi is None else max(m2_hi, hi)
+        g_start += len(o)
+    out: dict[str, Any] = {}
+    for p in PARTS:
+        tt = tallies[p]
+        assert (tt % 12 == 0).all(), (p, tt)
+        tt = tt // 12
+        out[p] = {"count": int(tt.sum()), **{KINDS[k]: int(tt[k]) for k in range(4)}}
+    out["body types"] = {k: len(v) for k, v in types.items()}
+    out["body m^2 range"] = (m2_lo, m2_hi)
+    return out
+
+
+def _census(indices: tuple[int, ...]) -> dict[str, Any]:
+    if indices == tuple(range(len(e8.ROOTS))):
+        return _census_by_orbits(tuple(range(len(_tick_orbits()))))
+    return _census_direct(indices)
 
 
 @disk_cache(maxsize=None)
@@ -378,7 +503,7 @@ def _pair_relations() -> Mapping[str, NDArray[np.bool_]]:
     return freeze({"never meet": gram == 1, "not negative": gram >= 0, "co-moving": ray})
 
 
-def _readings_census(indices: tuple[int, ...]) -> dict[str, dict[str, Any]]:
+def _readings_census_direct(indices: tuple[int, ...]) -> dict[str, dict[str, Any]]:
     """All the readings in one pass over the quadruples: the four-vectors and the pair masks are made once."""
     assert config.get("body_one_sign") == "day sums of one sign"
     assert config.get("body_co_moving") == "own frames on one ray"
@@ -426,6 +551,106 @@ def _readings_census(indices: tuple[int, ...]) -> dict[str, dict[str, Any]]:
         out[r] = {"count": int(tally[r].sum()), **{KINDS[k]: int(tally[r][k]) for k in range(4)},
                   "time-like vectors": tuple(sorted(map(tuple, vec.tolist()))), "m^2 range": tuple(m2[r])}
     return out
+
+
+def _readings_census_by_orbits(orbit_ids: tuple[int, ...]) -> dict[str, dict[str, Any]]:
+    """Orbit-reduced readings census: 'joined' and 'one sign' from day-sum multisets, 'co-moving' from positive-ray
+    equivalence classes, and 'connected'/'never meet'/'not negative' from one 30x <w>-orbit-reduced pass."""
+    assert config.get("body_one_sign") == "day sums of one sign"
+    assert config.get("body_co_moving") == "own frames on one ray"
+    orbits = _tick_orbits()
+    chosen = [orbits[o] for o in orbit_ids]
+    order = [i for o in chosen for i in o]
+    orb_of = np.array([g for g, o in enumerate(chosen) for _ in o], dtype=np.int64)
+    f_all, M_all = _roots_data()
+    idx = np.array(order, dtype=np.int64)
+    f = f_all[idx]
+    f_list = [int(x) for x in f.tolist()]
+    out: dict[str, dict[str, Any]] = {}
+    # 1. joined and one sign: exact day-sum multiset counts
+    for r, only in (("joined", False), ("one sign", True)):
+        tt, vecs, m2r = _multiset_counts(f_list, one_sign_only=only)
+        out[r] = {"count": int(tt.sum()), **{KINDS[k]: int(tt[k]) for k in range(4)},
+                  "time-like vectors": tuple(sorted(vecs)), "m^2 range": tuple(m2r)}
+    # 2. co-moving: exact positive-ray equivalence classes of nonzero own frames
+    ray_groups: dict[tuple[int, ...], list[int]] = {}
+    for pos, root_idx in enumerate(order):
+        fr = _own_frame(tuple(int(x) for x in e8.ROOTS[root_idx]))
+        if not any(fr):
+            continue
+        g_div = math.gcd(*fr)
+        rkey = tuple(x // g_div for x in fr)
+        ray_groups.setdefault(rkey, []).append(f_list[pos])
+    cm_tally = np.zeros(4, dtype=np.int64)
+    cm_vecs: set[tuple[int, ...]] = set()
+    cm_m2: list[int | None] = [None, None]
+    for grp_f in ray_groups.values():
+        if len(grp_f) < 4:
+            continue
+        tt, vecs, m2r = _multiset_counts(grp_f)
+        cm_tally += tt
+        cm_vecs.update(vecs)
+        if m2r[0] is not None:
+            cm_m2[0] = m2r[0] if cm_m2[0] is None else min(cm_m2[0], m2r[0])
+        if m2r[1] is not None:
+            cm_m2[1] = m2r[1] if cm_m2[1] is None else max(cm_m2[1], m2r[1])
+    out["co-moving"] = {"count": int(cm_tally.sum()), **{KINDS[k]: int(cm_tally[k]) for k in range(4)},
+                        "time-like vectors": tuple(sorted(cm_vecs)), "m^2 range": tuple(cm_m2)}
+    # 3. connected, never meet, not negative: single 30x orbit-reduced pass
+    rel_all = _pair_relations()
+    rel = {k: rel_all[k][np.ix_(idx, idx)] for k in ("never meet", "not negative")}
+    M = M_all[np.ix_(idx, idx)].astype(np.int64)
+    conn = _connected_masks()
+    n = len(idx)
+    base = 2 * DAY + 1
+    graph_reads = ("connected", "never meet", "not negative")
+    tally = {r: np.zeros(4, dtype=np.int64) for r in graph_reads}
+    seen = {r: np.zeros(base ** 4, dtype=bool) for r in graph_reads}
+    m2: dict[str, list[int | None]] = {r: [None, None] for r in graph_reads}
+    triples = _colex_triples(n)
+    g_start = 0
+    for g, o in enumerate(chosen):
+        i = g_start
+        m_rem = n - i - 1
+        t = triples[: m_rem * (m_rem - 1) * (m_rem - 2) // 6] + (i + 1)
+        J, K, L = t[:, 0], t[:, 1], t[:, 2]
+        k_in = 1 + (orb_of[J] == g) + (orb_of[K] == g) + (orb_of[L] == g)
+        d = np.stack([np.full(len(J), f[i]), f[J], f[K], f[L]], axis=1)
+        s1, s2 = d.sum(axis=1), (d * d).sum(axis=1)
+        q = s2 - s1 * s1
+        code = np.where(s2 == 0, 3, np.where(q < 0, 0, np.where(q == 0, 1, 2)))
+        tl = code == 0
+        signed = np.sort(np.where((s1 < 0)[:, None], -d, d), axis=1) + DAY
+        key = ((signed[:, 0] * base + signed[:, 1]) * base + signed[:, 2]) * base + signed[:, 3]
+        mask = (M[i, J] | (M[i, K] << 1) | (M[i, L] << 2) | (M[J, K] << 3) | (M[J, L] << 4) | (M[K, L] << 5))
+        sel = {"connected": conn[mask]}
+        for r, P in rel.items():
+            sel[r] = P[i, J] & P[i, K] & P[i, L] & P[J, K] & P[J, L] & P[K, L]
+        for r in graph_reads:
+            x = sel[r]
+            tally[r] += _weighted_bincount(code, x, k_in, len(o))
+            y = x & tl
+            if y.any():
+                seen[r][key[y]] = True
+                mb = -q[y]
+                lo, hi = int(mb.min()), int(mb.max())
+                m2[r] = [lo if m2[r][0] is None else min(m2[r][0], lo), hi if m2[r][1] is None else max(m2[r][1], hi)]
+        g_start += len(o)
+    for r in graph_reads:
+        tt = tally[r]
+        assert (tt % 12 == 0).all(), (r, tt)
+        tt = tt // 12
+        keys = np.nonzero(seen[r])[0]
+        vec = np.stack([keys // base ** 3, keys // base ** 2 % base, keys // base % base, keys % base], axis=1) - DAY
+        out[r] = {"count": int(tt.sum()), **{KINDS[k]: int(tt[k]) for k in range(4)},
+                  "time-like vectors": tuple(sorted(map(tuple, vec.tolist()))), "m^2 range": tuple(m2[r])}
+    return {r: out[r] for r in READINGS}
+
+
+def _readings_census(indices: tuple[int, ...]) -> dict[str, dict[str, Any]]:
+    if indices == tuple(range(len(e8.ROOTS))):
+        return _readings_census_by_orbits(tuple(range(len(_tick_orbits()))))
+    return _readings_census_direct(indices)
 
 
 @disk_cache(maxsize=None)

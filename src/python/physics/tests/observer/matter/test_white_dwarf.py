@@ -106,7 +106,8 @@ def _along_today() -> str:
 @expected_failure(_along_today)
 def test_target_the_radius_along_the_cooling_is_the_montreal_models() -> None:
     """Target (Bedard et al. 2020, ApJ 901, 93; data.bedard2020): the radius of a 0.6- and a 1.0-sun white dwarf with
-    a thick hydrogen layer at 40 000, 20 000 and 10 000 K is the Montreal sequences', within one per cent."""
+    a thick hydrogen layer at 40 000, 20 000 and 10 000 K is the Montreal sequences', within one per cent.
+    Pure numerics (12.5 s cold): white-dwarf hydrostatic structure shooting across 40,000, 20,000, and 10,000 K."""
     for M, temps in ALONG:
         for T in temps:
             assert abs(WD.hot_radius_m(M, T, "H") / bedard2020.at_teff(M, "thick", T, "R") - 1) < 0.01, (M, T)  # tolerance: 1% covers pure-C vs Montreal 50/50 C/O core (~0.5%) and Teff interpolation without published errors
@@ -120,7 +121,8 @@ def _mrr_today() -> str:
 
 def test_target_the_mass_radius_relation_at_20000_k_is_the_montreal_models() -> None:
     """Target (Bedard et al. 2020; data.bedard2020): at 20 000 K the radius of the thick-layer white dwarfs of 0.5,
-    0.55, 0.6, 0.7, 0.8, 0.9, 1.0, 1.05 and 1.1 suns is the Montreal sequences', within one per cent."""
+    0.55, 0.6, 0.7, 0.8, 0.9, 1.0, 1.05 and 1.1 suns is the Montreal sequences', within one per cent.
+    Pure numerics (20.6 s cold): white-dwarf hydrostatic structure shooting across nine masses at 20,000 K."""
     for M in bedard2020.masses("thick"):
         assert abs(WD.hot_radius_m(M, 20000.0, "H") / bedard2020.at_teff(M, "thick", 20000.0, "R") - 1) < 0.01, M  # tolerance: 1% covers pure-C vs Montreal 50/50 C/O core (~0.5%) and TOV/spline numerics across 0.5-1.1 M_sun
 
@@ -176,7 +178,8 @@ def _age_today() -> str:
 def test_target_the_cooling_ages() -> None:
     """Target (Bond et al. 2017, ApJ 840, 70: Sirius B cooled for 126 Myr; Bond et al. 2015, ApJ 813, 106: Procyon B
     for 1.37 Gyr; data.white_dwarfs): Mestel's cooling, the ions' heat let out through the package's envelope, gives
-    each within ten per cent."""
+    each within ten per cent.
+    Pure numerics (19.8 s cold): white-dwarf cooling-track ODE integration across mass and luminosity sequences."""
     for obj in ("Sirius B", "Procyon B"):
         m = _measured(obj)
         a = WD.cooling_age_myr(m["M"][0], m["Teff"], m["atmosphere"])

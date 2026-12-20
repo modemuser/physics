@@ -202,7 +202,8 @@ def test_first_ionization_takes_the_p_electron() -> None:
     averaged, no correlation): the first ionization of B to Ne and Al to Ar takes the outer p electron, not the s
     below it, giving the twelve values below in eV (NIST's energies are the target that follows). Taking the s electron
     instead put neon at more than twice its measured value.
-    tolerance: 0.002 eV (~7e-5 Ha) covers SCF/basis convergence and 4-decimal rounding of the HF regression pins."""
+    tolerance: 0.002 eV (~7e-5 Ha) covers SCF/basis convergence and 4-decimal rounding of the HF regression pins.
+    Pure numerics (17.4 s cold): radial Hartree-Fock SCF solves for 12 open-shell p-row neutrals and cations (B-Ne, Al-Ar)."""
     ours = {5: 7.9386, 6: 10.8114, 7: 14.0032, 8: 11.8776, 9: 15.6556, 10: 19.8105,
             13: 5.4977, 14: 7.6593, 15: 10.0486, 16: 9.0386, 17: 11.7827, 18: 14.7661}
     for z, e in ours.items():
@@ -241,8 +242,41 @@ def test_target_the_first_ionization_of_the_p_rows_is_nists() -> None:
         assert abs(ours - nist) <= s, (sym, ours, nist)
 
 
+def test_closed_shell_spin_symmetry_and_mp2_selection_rules_match_direct() -> None:
+    """Guard: spin-paired Hartree-Fock matches _solve_direct on He, Be, Ne (same E within 1e-13 Ha, same eps keys and
+    values within 1e-12, same fock/coef/orbitals shapes/length); selection-rule MP2 matches _second_order_direct on
+    Be, B (open-shell), and Ne within 1e-12 Ha."""
+    import numpy as np
+    from physics.observer.atoms.field import correlation as C
+    from physics.observer.atoms.field import hartree_fock as X
+    for z, cfg in ((2, {"1s": (1, 1)}),
+                   (4, {"1s": (1, 1), "2s": (1, 1)}),
+                   (10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})):
+        res = X.solve(z, cfg)
+        ref = X._solve_direct(z, cfg)
+        assert abs(res["E"] - ref["E"]) < 1e-13, (z, res["E"], ref["E"])
+        assert set(res["eps"]) == set(ref["eps"]), z
+        for k in ref["eps"]:
+            assert abs(res["eps"][k] - ref["eps"][k]) < 1e-12, (z, k, res["eps"][k], ref["eps"][k])
+        assert set(res["fock"]) == set(ref["fock"]) and set(res["coef"]) == set(ref["coef"]), z
+        for k in ref["fock"]:
+            assert res["fock"][k].shape == ref["fock"][k].shape
+            assert res["coef"][k].shape == ref["coef"][k].shape
+            assert np.allclose(res["fock"][k], ref["fock"][k], atol=1e-12)
+        assert len(res["orbitals"]) == len(ref["orbitals"])
+    for z, cfg in ((4, {"1s": (1, 1), "2s": (1, 1)}),
+                   (5, {"1s": (1, 1), "2s": (1, 1), "2p": (1, 0)}),
+                   (10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})):
+        st = X.solve(z, cfg)
+        got = C._second_order_uncached(z, cfg, l_max=4, e_cut=40.0, frozen=5.0, relativistic=False, state=st)
+        want = C._second_order_direct(z, cfg, l_max=4, e_cut=40.0, frozen=5.0, relativistic=False, state=st)
+        assert abs(got["E2"] - want["E2"]) < 1e-12, (z, got["E2"], want["E2"])
+        assert got["n_occ"] == want["n_occ"] and got["n_virtual"] == want["n_virtual"], z
+
+
 def main() -> int:
     for t in (test_the_engine_on_hydrogen_and_helium, test_the_outliers_early_in_a_row_lie_below_the_threshold, test_exact_exchange_reaches_the_hartree_fock_limit_and_the_lithium_2p, test_dirac_one_electron_levels, test_second_order_correlation_on_helium_and_lithium, test_outlier_configurations_come_from_one_place, test_the_exact_engine_moves_chromium, test_exact_exchange_reaches_beryllium_and_argon, test_helium_and_lithium_ionization_with_exact_exchange, test_the_local_engine_moves_chromium_and_copper, test_target_ionization_of_silver_and_gold_with_dirac_is_nists, test_the_exact_engine_moves_with_dirac_and_with_correlation, test_neon_second_order_all_electrons, test_first_ionization_takes_the_p_electron,
+              test_closed_shell_spin_symmetry_and_mp2_selection_rules_match_direct,
               test_target_the_first_ionization_of_the_p_rows_is_nists):
         out = t()
         print(f"xfail {t.__name__} -- {out[len('expected failure: '):]}" if isinstance(out, str) else f"ok {t.__name__}")

@@ -141,6 +141,36 @@ def test_electrons_cannot_merge() -> None:
     assert [round(F.binding(s, "he", k, r_mp_me, mu_run2360), 4) for k in (0, 1)] == [1.0984, 0.7454]
 
 
+def test_octahedral_symmetry_reduces_the_ball_hamiltonian_exactly() -> None:
+    """Guard: the 48-element octahedral group O_h preserves the FCC neighbour list NB and every ball(R2). On (2, 18),
+    (3, 8), (3, 18), and (4, 8), the sum of orbit sizes equals the full state count, T_red is symmetric, and gain,
+    mean_inverse_distance, rms_distance, and scattering_length match the full-space operators to 1e-11."""
+    ops = F._oh_group()
+    assert len(ops) == 48
+    nb_set = set(F.NB)
+    for op in ops:
+        assert {F._apply_oh(op, d) for d in F.NB} == nb_set
+    for A, R2, x in ((2, 18, 0.88), (3, 8, 1.0), (3, 18, 1.0), (4, 8, 1.0)):
+        T_full, _P_full = F.hamiltonian(A, R2)
+        T_red, _P_red, sizes, _reps = F.hamiltonian_reduced(A, R2)
+        assert int(sizes.sum()) == T_full.shape[0], (A, R2)
+        assert abs(T_red - T_red.T).max() < 1e-14, (A, R2)
+        g_full, v_full = F.ground(A, x, R2)
+        g_red, v_red = F.ground_reduced(A, x, R2)
+        assert abs(g_red - g_full) < 1e-11, (A, R2, g_red, g_full)
+        # Compare mean_inverse_distance and rms_distance against full space
+        inv_full = F.inverse_distances(A, R2)
+        mid_full = float((v_full ** 2) @ inv_full.mean(axis=1))
+        rms_full = float(np.sqrt((v_full ** 2) @ (1.0 / inv_full ** 2).mean(axis=1)))
+        inv_red = F.inverse_distances_reduced(A, R2)
+        mid_red = float((v_red ** 2) @ inv_red.mean(axis=1))
+        rms_red = float(np.sqrt((v_red ** 2) @ (1.0 / inv_red ** 2).mean(axis=1)))
+        assert abs(mid_red - mid_full) < 1e-11, (A, R2, mid_red, mid_full)
+        assert abs(rms_red - rms_full) < 1e-11, (A, R2, rms_red, rms_full)
+    # Scattering length: reduced O_h wedge vs full ball at R2 = 100
+    assert abs(F.scattering_length(0.88, 100) - F._scattering_length_full(0.88, 100)) < 1e-11
+
+
 def main() -> int:
     return run_module(globals())
 

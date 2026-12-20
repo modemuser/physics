@@ -497,7 +497,18 @@
     const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-depth")), T = st.T, FIVE = DP.counts.length;
     const wide = w >= 700, R = DP.radius, N = DP.count;
     const SHEET = [K.zero, K.steady, K.c2, K.c3, K.c5];      // depth 0, empty: the neutral grey; depths 1 to 4: the four parts' colours
-    const VX0 = 0, VX1 = wide ? w * 0.63 : w, VY0 = 0, VY1 = wide ? h : Math.min(h * 0.6, w * 0.92);
+    // the legend: beside the net on a wide canvas, a column in its corner; on a narrow one (a phone) a band of its
+    // own above the net, its entries in rows, so that it lies on nothing. LB is its box
+    const LX = wide ? 10 : 8, LEG = [], LB = [LX, 4, 0, 20];
+    x.font = FONT(11.5, true); LB[2] = LX + x.measureText("V₅,₁ · " + WD["mp.screen_word"] + " · R = " + R + ", N = " + N).width;
+    x.font = FONT(10.5);
+    for (let k = 0, X = LX, Y = 36; k < FIVE; k++) {
+      const s = "k = " + k + " · " + (DP.counts[k] ? DP.counts[k] : WD["mp.empty"]), tw = 15 + x.measureText(s).width;
+      if (!wide && X > LX && X + tw > w - 8) { X = LX; Y += 15; }
+      LEG.push([X, Y, s]); LB[2] = Math.max(LB[2], X + tw); LB[3] = Y + 4;
+      if (wide) Y += 15; else X += tw + 12;
+    }
+    const VX0 = 0, VX1 = wide ? w * 0.63 : w, VY0 = wide ? 0 : LB[3] + 2, VY1 = wide ? h : VY0 + Math.min(h * 0.6, w * 0.92);
     const cx = (VX0 + VX1) / 2, cy = (VY0 + VY1) / 2 + 8, sc = Math.min((VX1 - VX0) / 2 - 6, (VY1 - VY0) / 2 - 22) / (R * 1.04);
     const cyaw = Math.cos(st.yawDepth), syaw = Math.sin(st.yawDepth), cp = Math.cos(st.pitchDepth), sp = Math.sin(st.pitchDepth);
     const gap = 0.16 * R, mid = (FIVE - 1) / 2;
@@ -525,7 +536,10 @@
     x.lineWidth = Math.max(0.6, Math.min(1.3, sc * 0.05)); x.strokeStyle = K.muted; x.globalAlpha = 0.4; x.beginPath();
     DP.edges.forEach((e) => { if (e[1] === lit && !spin) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
     x.stroke();
-    x.lineWidth = Math.max(1, Math.min(1.5, sc * 0.06)); x.strokeStyle = K.fg; x.globalAlpha = glow; x.beginPath();
+    // on the light theme the lit edges are the text's near-black: there thinner and fainter, or they weigh the net down
+    const dk = isDark(), LIT = dk ? { width: Math.max(1, Math.min(1.5, sc * 0.06)), alpha: glow, glow: glow, dark: dk }
+      : { width: Math.max(0.7, Math.min(1.05, sc * 0.042)), alpha: glow * 0.65, glow: glow, dark: dk };
+    x.lineWidth = LIT.width; x.strokeStyle = K.fg; x.globalAlpha = LIT.alpha; x.beginPath();
     DP.edges.forEach((e) => { if (e[1] !== lit || spin) return; x.moveTo(sx[e[0]], sy[e[0]]); x.lineTo(sx[e[2]], sy[e[2]]); });
     x.stroke(); x.globalAlpha = 1;
     // the points, sheet by sheet from the far one; the place of depth 0, which holds no point, a ring
@@ -538,18 +552,22 @@
       x.fill();
     });
     x.restore();
-    say(x, "V₅,₁ · " + WD["mp.screen_word"] + " · R = " + R + ", N = " + N, wide ? 10 : 8, 16, K.muted, 11.5, "left", true);
-    for (let k = 0; k < FIVE; k++) {
-      const Y = 36 + k * 15, X = wide ? 10 : 8;
+    say(x, "V₅,₁ · " + WD["mp.screen_word"] + " · R = " + R + ", N = " + N, LX, 16, K.muted, 11.5, "left", true);
+    LEG.forEach(([X, Y, s], k) => {
       x.beginPath(); x.arc(X + 5, Y - 4, 4, 0, 7);
       if (DP.counts[k]) { x.fillStyle = SHEET[k]; x.fill(); } else { x.strokeStyle = SHEET[k]; x.lineWidth = 1.4; x.stroke(); }
-      say(x, "k = " + k + " · " + (DP.counts[k] ? DP.counts[k] : WD["mp.empty"]), X + 15, Y, K.muted, 10.5, "left");
-    }
+      say(x, s, X + 15, Y, K.muted, 10.5, "left");
+    });
     say(x, WD["mp.drag_turn"], VX1 - 10, VY1 - 10, K.muted, 10.5, "right");
-    window.__mpDepth.drawn = { points: N, edges: DP.edges.length, sheets: sheets, lit: lit };
+    let under = 0;                                             // points of the net lying under the legend
+    for (let i = 0; i < N; i++) if (DP.counts[DP.k[i]] && sx[i] + rad > LB[0] && sx[i] - rad < LB[2] && sy[i] + rad > LB[1] && sy[i] - rad < LB[3]
+      && sx[i] > VX0 && sx[i] < VX1 && sy[i] > VY0 && sy[i] < VY1) under++;
+    window.__mpDepth.drawn = { points: N, edges: DP.edges.length, sheets: sheets, lit: lit, legend: LB, under: under,
+      view: [VX0, VY0, VX1, VY1], size: [w, h], litStroke: LIT };
     // the hidden plane: the window of each depth, every point's hidden part in its sheet's colour, the five chronons'
     // hidden shadows with this tick's marked
     const WX0 = wide ? w * 0.64 : 8, WX1 = w - 8, WY0 = wide ? 8 : VY1 + 10, WY1 = h - 8;
+    window.__mpDepth.drawn.plane = [WX0, WY0, WX1, WY1];
     frameBox(x, WX0, WY0, WX1, WY1, K, "V₅,₂ · " + WD["mp.hidden_plane"] + " · " + WD["mp.window"] + " W₁ … W₄");
     const wcx = (WX0 + WX1) / 2, wcy = (WY0 + WY1) / 2 + 8;
     const far = Math.max(...DP.windows.flat().concat(DP.hidden_shadows).map((p) => Math.hypot(p[0], p[1])));

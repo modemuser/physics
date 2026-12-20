@@ -560,6 +560,69 @@ def test_the_depth_panel_turns_by_drag() -> str | None:
     return None
 
 
+DEPTH_LAYOUT_PROBE = (
+    "var c=document.getElementById('mp-c-depth');c.scrollIntoView({block:'center',behavior:'instant'});"
+    "await new Promise(function(r){setTimeout(r,200);});"
+    "var b=c.getBoundingClientRect(),X=b.left+b.width*0.5,Y=b.top+b.height*0.3,out=[];"
+    "function ev(t,x,y){c.dispatchEvent(new PointerEvent(t,{pointerId:7,pointerType:'touch',clientX:x,clientY:y,bubbles:true,isPrimary:true}));}"
+    "function snap(){var d=window.__mpDepth.drawn;return {v:window.__mpDepth.view(),legend:d.legend,under:d.under,view:d.view,plane:d.plane,size:d.size};}"
+    "out.push(snap());"                                          # the view the page opens with
+    "ev('pointerdown',X,Y);ev('pointermove',X,Y-400);ev('pointerup',X,Y-400);out.push(snap());"   # tipped to straight above
+    "ev('pointerdown',X,Y);ev('pointermove',X+150,Y);ev('pointerup',X+150,Y);out.push(snap());"   # and turned
+    "document.getElementById('mp-b-depth').click();out.push(snap());"                             # the sheets turning
+    "return out;")
+
+
+def _apart(a: list[float], b: list[float]) -> bool:
+    """two boxes (x0, y0, x1, y1) that share no point"""
+    return a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1]
+
+
+def test_the_depth_legend_covers_nothing_on_a_phone() -> str | None:
+    """Before release, 20 Dec: at phone width (375) the depth panel's legend lay on the net. There the legend has its
+    own band: its box lies inside the canvas, shares no point with the box the net is drawn (and clipped) in nor with
+    the hidden plane's box, and no point of the net lies under it; in the view the page opens with, from straight
+    above, turned, and with the sheets turning."""
+    r = _stages_probe(375, 900, DEPTH_LAYOUT_PROBE)
+    if r is None:
+        return _skip_no_chrome()
+    assert isinstance(r, list) and len(r) == 4, r
+    assert r[1]["v"]["pitch"] == 0 and r[2]["v"]["yaw"] != r[1]["v"]["yaw"], r
+    for s in r:
+        leg, w, h = s["legend"], *s["size"]
+        assert w < 400, ("the probe is not at phone width", s["size"])
+        assert 0 <= leg[0] < leg[2] <= w and 0 <= leg[1] < leg[3] <= h, ("the legend leaves the canvas", s)
+        assert s["under"] == 0, (f"{s['under']} points of the net lie under the legend", s)
+        assert _apart(leg, s["view"]), ("the legend lies on the net's box", s)
+        assert _apart(leg, s["plane"]) and _apart(s["view"], s["plane"]), ("the boxes of the panel overlap", s)
+    return None
+
+
+DEPTH_LIT_PROBE = (
+    "var c=document.getElementById('mp-c-depth');c.scrollIntoView({block:'center',behavior:'instant'});"
+    "var out={};for(const t of ['dark','light']){document.documentElement.setAttribute('data-theme',t);"
+    "await new Promise(function(r){setTimeout(r,250);});var d=window.__mpDepth.drawn;"
+    "out[t]={lit:d.litStroke,bg:getComputedStyle(document.body).backgroundColor};}return out;")
+
+
+def test_the_depth_panels_lit_edges_are_lighter_on_the_light_theme() -> str | None:
+    """Before release, 20 Dec: on the light theme the lit edges, drawn in the text's own near-black, were too heavy.
+    There they are thinner and fainter than on the dark theme; the dark theme's stroke is as it was (the width
+    max(1, min(1.5, 0.06 sc)), the opacity the glow, 0.3 to 0.8)."""
+    body = _fn("drawDepth")
+    assert "Math.max(1, Math.min(1.5, sc * 0.06))" in body and "0.3 + 0.5 * Math.min(1, st.within * 2.5)" in body, "the dark theme's stroke changed"
+    r = _stages_probe(1280, 900, DEPTH_LIT_PROBE)
+    if r is None:
+        return _skip_no_chrome()
+    assert "error" not in r, r
+    dk, lt = r["dark"]["lit"], r["light"]["lit"]
+    assert dk["dark"] is True and lt["dark"] is False, ("the probe did not switch the theme", r)
+    assert 1 <= dk["width"] <= 1.5 and 0.3 <= dk["glow"] <= 0.8 and dk["alpha"] == dk["glow"], ("the dark theme's stroke changed", dk)
+    assert lt["width"] < dk["width"] and lt["alpha"] < lt["glow"], ("the light theme's lit edges are as heavy as the dark one's", r)
+    assert lt["alpha"] >= 0.5 * lt["glow"] and lt["width"] >= 0.7, ("the light theme's lit edges are too faint to be seen as lit", r)
+    return None
+
+
 def test_the_depth_panel_keeps_the_page_light() -> None:
     """The panel's data stays under DEPTH_DATA_MAX bytes; and its four sheets are told apart by the four colours of the
     modulation's parts (the steady part and the carriers), never by the colours that mean a sign on this page."""

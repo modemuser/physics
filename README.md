@@ -5,7 +5,7 @@
 
 > How much of established physics can be reached from whole numbers? We put physics in Git: every established law and measured table is first written down as a target, with its source, and a program then checks whether the physics generated from counts and reflections reaches it. The counts are ticks, each empty or carrying a bit; the reflections are the nine of affine $E_8$, one turn of which is a tick. At the ninth node counting becomes measuring: shares of counts turn into velocity, angle and rapidity, $u=\sin\theta=\tanh\eta$, a step we call the modem.
 >
-> Generated so far, each as the effective theory at its level: the multiplets and charges of the standard model, Schwarzschild's metric and Einstein's equations, Born's rule and Bell's correlation, Dirac's hydrogen. From one phase, $2/9$, come the muon and tau mass ratios within $10^{-4}$; from one measured constant, all 66 hydrogen levels of NIST's table within $10^{-5}$; from two measured nuclei and two fitted numbers, 2539 nuclear bindings to a median of 0.13%.
+> Generated so far, each as the effective theory at its level: the multiplets and charges of the standard model, Schwarzschild's metric and Einstein's equations, Born's rule and Bell's correlation, Dirac's hydrogen. From one phase, $2/9$, come the muon and tau mass ratios within $10^{-4}$; from the measured fine-structure constant and masses, all 66 hydrogen levels of NIST's table within $10^{-5}$; from two measured nuclei and a fitted cluster formula, 2539 nuclear bindings to a median of 0.13%.
 >
 > What is put in stands once in a ledger, and each entry can be swapped to see what breaks. More than five hundred targets are not yet reached, each a failing check that states its target. They are the roadmap, and every step so far, the wrong ones included, is in the history.
 
@@ -21,7 +21,8 @@ The physics, its targets and its papers in one history. Three things are held he
   the chronon and the holon), `modem` (where counts become measured values) and `observer` (the named laws and the
   measured tables). Its tests are the targets: the published laws and the measured data, each with its source. A
   target not yet reached is a test that fails and says so.
-- **Lean 4 proofs** of the counting below the modem, in six libraries under `src/lean/`.
+- **Lean 4 proofs** of the exact statements, from the counting below the modem to Schwarzschild's metric and
+  Tsirelson's bound, in six libraries under `src/lean/`.
 - **One paper at four lengths** (a note, a letter, an article and a book) and a site that renders them with live
   figures. What is claimed, how far it reaches and what is not reached is said only there, each claim marked with the
   record, test or theorem behind it.

@@ -1,13 +1,13 @@
 # How this was made
 
-The [README](https://github.com/modemuser/physics#how-this-was-made) says it in two paragraphs. This is the longer version, for anyone who wants to know how one person, not a
+This is for anyone who wants to know how one person, not a
 physicist, came to write papers on particles, spacetime, gravity and the quantum in six weeks, and why the result is
 built the way it is.
 
 ## The spark
 
-When I was a teenager I read New Scientist, and I have read it ever since. Add the documentaries, the lectures, books
-like *The Elegant Universe*, and a plain curiosity about everything. One thing never stopped amazing me: when we look
+I have always been curious, always wanting to know more: I watched online lectures and documentaries and read books,
+mostly popular science. One thing never stopped amazing me: when we look
 up at the night sky, the biggest thing we see is the whole sky, and it is also the oldest, and in the Big Bang it is
 the smallest. The largest, the oldest and the smallest are one thing. The papers now open with that picture, because
 it is where this started for me.
@@ -16,7 +16,7 @@ it is where this started for me.
 
 Behind the amazement was a plain wish: I wanted to understand the universe I live in, how it works. The picture I started
 from is simple: count in whole numbers, zeros and ones, one tick after another; add the counts up and take their
-ratios; watch small rings of two, three and five click along. You do not need to be Einstein to follow that. Very
+ratios; watch small rings of two, three and five click along. Very
 early on I saw physics in it, and then I saw gravity in it. That gave me the question: gravity and whole numbers, the
 quantum, are known not to fit together, so what exactly is the holdup with quantizing gravity? I thought I would find
 out what the holdup is. Not in a million years did I think I would end up with a framework that seems to fit what we
@@ -34,8 +34,8 @@ notation of mathematics and physics, at the depth where they either hold or brea
 
 ## What the machines did, and what I did
 
-So I worked with AI agents. They put my thoughts into mathematics, checked whether the mathematics
-holds together, found the logical flaws quickly, and tested whether the result tells the story of the measured universe.
+So I worked with AI agents. At first they put my thoughts into mathematics, as proofs in Lean. Then we moved over
+completely to code: a Python package, with Lean where we need it. They checked whether it holds together, found the logical flaws quickly, and tested whether the result tells the story of the measured universe.
 Then round again. It is the loop a theoretical physicist works in, and I could not have run it on my own.
 
 The machines know far more than I do, in breadth and in the depth of every single subject. So what did I bring? I came

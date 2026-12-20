@@ -1,24 +1,24 @@
 {
  "version": 1,
- "elapsed_seconds": 7.034,
- "n_modules": 296,
- "n_sccs": 282,
+ "elapsed_seconds": 4.86,
+ "n_modules": 302,
+ "n_sccs": 288,
  "n_cycles": 8,
  "n_top_level_cycles": 0,
  "top_level_cycles": [],
- "n_lower_triangular": 1506,
+ "n_lower_triangular": 1523,
  "n_upper_triangular": 15,
  "bands_histogram": {
   "0": 30,
-  "1": 24,
+  "1": 28,
   "2": 3,
   "3": 8,
   "4": 30,
-  "5": 24,
+  "5": 25,
   "6": 15,
   "7": 16,
   "8": 16,
-  "9": 17,
+  "9": 18,
   "10": 20,
   "11": 17,
   "12": 12,
@@ -69,7 +69,9 @@
   "physics.data.gpb",
   "physics.data.gwtc",
   "physics.data.aznabaev2018",
+  "physics.data.baiko2001",
   "physics.data.bedard2020",
+  "physics.data.bethe_logs",
   "physics.data.bgs2005",
   "physics.data.bps1971",
   "physics.data.ccfr1998",
@@ -78,7 +80,9 @@
   "physics.data.codata_transitions",
   "physics.data.fields2020_bbn",
   "physics.data.gw170817",
+  "physics.data.hf_limits",
   "physics.data.hst",
+  "physics.data.hydrogen_molecule",
   "physics.data.iaea",
   "physics.data.nanograv",
   "physics.data.nicer",
@@ -147,6 +151,7 @@
   "physics.observer.spacetime.ways",
   "physics.observer.nuclei.day_split",
   "physics.observer.particles.goldstones",
+  "physics.observer.quantum.antimatter",
   "physics.observer.quantum.exchange",
   "physics.observer.quantum.real_vs_complex",
   "physics.observer.quantum.spin",
@@ -200,6 +205,7 @@
   "physics.observer.nuclei.census",
   "physics.modem.demodulation.meeting",
   "physics.modem.modulation.mass_scale",
+  "physics.modem.modulation.vertex",
   "physics.modem.modulation.why_sides",
   "physics.modem.projection.lens",
   "physics.modem.projection.reading_point",
@@ -367,7 +373,9 @@
   "physics.data.gpb": 1,
   "physics.data.gwtc": 1,
   "physics.data.aznabaev2018": 1,
+  "physics.data.baiko2001": 1,
   "physics.data.bedard2020": 1,
+  "physics.data.bethe_logs": 1,
   "physics.data.bgs2005": 1,
   "physics.data.bps1971": 1,
   "physics.data.ccfr1998": 1,
@@ -376,7 +384,9 @@
   "physics.data.codata_transitions": 1,
   "physics.data.fields2020_bbn": 1,
   "physics.data.gw170817": 1,
+  "physics.data.hf_limits": 1,
   "physics.data.hst": 1,
+  "physics.data.hydrogen_molecule": 1,
   "physics.data.iaea": 1,
   "physics.data.nanograv": 1,
   "physics.data.nicer": 1,
@@ -445,6 +455,7 @@
   "physics.observer.spacetime.ways": 5,
   "physics.observer.nuclei.day_split": 5,
   "physics.observer.particles.goldstones": 5,
+  "physics.observer.quantum.antimatter": 5,
   "physics.observer.quantum.exchange": 5,
   "physics.observer.quantum.real_vs_complex": 5,
   "physics.observer.quantum.spin": 5,
@@ -498,6 +509,7 @@
   "physics.observer.nuclei.census": 8,
   "physics.modem.demodulation.meeting": 9,
   "physics.modem.modulation.mass_scale": 9,
+  "physics.modem.modulation.vertex": 9,
   "physics.modem.modulation.why_sides": 9,
   "physics.modem.projection.lens": 9,
   "physics.modem.projection.reading_point": 9,
@@ -665,7 +677,9 @@
   "physics.data.gpb": "space-time",
   "physics.data.gwtc": "space-time",
   "physics.data.aznabaev2018": "application",
+  "physics.data.baiko2001": "application",
   "physics.data.bedard2020": "application",
+  "physics.data.bethe_logs": "application",
   "physics.data.bgs2005": "application",
   "physics.data.bps1971": "application",
   "physics.data.ccfr1998": "application",
@@ -674,7 +688,9 @@
   "physics.data.codata_transitions": "application",
   "physics.data.fields2020_bbn": "application",
   "physics.data.gw170817": "application",
+  "physics.data.hf_limits": "application",
   "physics.data.hst": "application",
+  "physics.data.hydrogen_molecule": "application",
   "physics.data.iaea": "application",
   "physics.data.nanograv": "application",
   "physics.data.nicer": "application",
@@ -743,6 +759,7 @@
   "physics.observer.spacetime.ways": "space-time",
   "physics.observer.nuclei.day_split": "application",
   "physics.observer.particles.goldstones": "application",
+  "physics.observer.quantum.antimatter": "application",
   "physics.observer.quantum.exchange": "application",
   "physics.observer.quantum.real_vs_complex": "application",
   "physics.observer.quantum.spin": "application",
@@ -796,6 +813,7 @@
   "physics.observer.nuclei.census": "application",
   "physics.modem.demodulation.meeting": "modem",
   "physics.modem.modulation.mass_scale": "modem",
+  "physics.modem.modulation.vertex": "modem",
   "physics.modem.modulation.why_sides": "modem",
   "physics.modem.projection.lens": "modem",
   "physics.modem.projection.reading_point": "modem",
@@ -1183,7 +1201,21 @@
    "band": 1,
    "size": 1,
    "modules": [
+    "physics.data.baiko2001"
+   ]
+  },
+  {
+   "band": 1,
+   "size": 1,
+   "modules": [
     "physics.data.bedard2020"
+   ]
+  },
+  {
+   "band": 1,
+   "size": 1,
+   "modules": [
+    "physics.data.bethe_logs"
    ]
   },
   {
@@ -1246,7 +1278,21 @@
    "band": 1,
    "size": 1,
    "modules": [
+    "physics.data.hf_limits"
+   ]
+  },
+  {
+   "band": 1,
+   "size": 1,
+   "modules": [
     "physics.data.hst"
+   ]
+  },
+  {
+   "band": 1,
+   "size": 1,
+   "modules": [
+    "physics.data.hydrogen_molecule"
    ]
   },
   {
@@ -1729,6 +1775,13 @@
    "band": 5,
    "size": 1,
    "modules": [
+    "physics.observer.quantum.antimatter"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
     "physics.observer.quantum.exchange"
    ]
   },
@@ -2094,6 +2147,13 @@
    "size": 1,
    "modules": [
     "physics.modem.modulation.mass_scale"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
+    "physics.modem.modulation.vertex"
    ]
   },
   {

@@ -1,10 +1,10 @@
 # Design Structure Matrix (`sims/run2795/dsm.json`)
 
-- **Modules**: 296 in 282 SCCs across 21 topological bands
-- **Edges**: 1506 lower-triangular (DAG), 15 upper-triangular (all inside cycles)
+- **Modules**: 302 in 288 SCCs across 21 topological bands
+- **Edges**: 1523 lower-triangular (DAG), 15 upper-triangular (all inside cycles)
 - **Import cycles (full AST)**: 8 (0 remaining under top-level-only imports)
 - **Setting -> module edges**: 360 across 107 settings
-- **Band histogram**: {'0': 30, '1': 24, '2': 3, '3': 8, '4': 30, '5': 24, '6': 15, '7': 16, '8': 16, '9': 17, '10': 20, '11': 17, '12': 12, '13': 12, '14': 13, '15': 11, '16': 8, '17': 8, '18': 7, '19': 4, '20': 1}
+- **Band histogram**: {'0': 30, '1': 28, '2': 3, '3': 8, '4': 30, '5': 25, '6': 15, '7': 16, '8': 16, '9': 18, '10': 20, '11': 17, '12': 12, '13': 12, '14': 13, '15': 11, '16': 8, '17': 8, '18': 7, '19': 4, '20': 1}
 
 ## Import Cycles (Strongly Connected Components of Size > 1)
 

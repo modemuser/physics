@@ -37,6 +37,7 @@
   "physics.tests.machine.test_labels",
   "physics.tests.machine.test_light_lead",
   "physics.tests.machine.test_orders_machine",
+  "physics.tests.machine.test_published_relatives",
   "physics.tests.machine.test_screen_layers",
   "physics.tests.machine.test_series_overview_machine",
   "physics.tests.machine.test_stateless",
@@ -215,6 +216,7 @@
   "physics.tests.observer.particles.test_quark_colour",
   "physics.tests.observer.particles.test_rolling_triangle",
   "physics.tests.observer.particles.test_vertices",
+  "physics.tests.observer.quantum.test_antimatter",
   "physics.tests.observer.quantum.test_born",
   "physics.tests.observer.quantum.test_exchange",
   "physics.tests.observer.quantum.test_fermions",
@@ -15663,7 +15665,49 @@
   "physics.tests.test_touched::test_import_graph_is_ast_only_and_cached": [],
   "physics.tests.test_touched::test_import_line_change_adds_test_sides": [],
   "physics.tests.test_touched::test_leaf_change_selects_direct_and_transitive_tests": [],
-  "physics.tests.test_touched::test_test_change_selects_itself": []
+  "physics.tests.test_touched::test_test_change_selects_itself": [],
+  "physics.tests.machine.test_published_relatives::test_a_the_oscillators_sit_on_the_exponents": [
+   "reflection_order",
+   "turn"
+  ],
+  "physics.tests.machine.test_published_relatives::test_b_eight_rings_of_thirty_each_root_once": [
+   "reflection_order"
+  ],
+  "physics.tests.machine.test_published_relatives::test_c_ring_products_are_small": [
+   "reflection_order"
+  ],
+  "physics.tests.machine.test_published_relatives::test_d_the_two_forms_of_the_ordering_factor_agree": [
+   "reflection_order",
+   "turn"
+  ],
+  "physics.tests.machine.test_published_relatives::test_e_the_masses_are_perron_frobenius": [
+   "reflection_order",
+   "turn"
+  ],
+  "physics.tests.machine.test_published_relatives::test_f_doreys_fusing_rule": [
+   "reflection_order",
+   "turn"
+  ],
+  "physics.tests.machine.test_published_relatives::test_g_the_tick_read_the_same_way": [
+   "reflection_order",
+   "turn"
+  ],
+  "physics.tests.observer.quantum.test_antimatter::test_antihydrogen_falls_as_alpha_g_measured": [
+   "turn"
+  ],
+  "physics.tests.observer.quantum.test_antimatter::test_both_fall_alike_at_every_mass": [
+   "turn"
+  ],
+  "physics.tests.observer.quantum.test_antimatter::test_every_phase_has_its_opposite": [
+   "turn"
+  ],
+  "physics.tests.observer.quantum.test_antimatter::test_no_gravity_and_repulsion_are_not_the_packages": [
+   "turn"
+  ],
+  "physics.tests.observer.quantum.test_antimatter::test_the_conjugate_has_the_same_shell": [],
+  "physics.tests.observer.quantum.test_antimatter::test_the_walks_weight": [
+   "turn"
+  ]
  },
  "test_module_to_settings": {
   "physics.tests.collision.test_collision_labels": [
@@ -17710,7 +17754,14 @@
    "tick_element",
    "turn"
   ],
-  "physics.tests.test_touched": []
+  "physics.tests.test_touched": [],
+  "physics.tests.machine.test_published_relatives": [
+   "reflection_order",
+   "turn"
+  ],
+  "physics.tests.observer.quantum.test_antimatter": [
+   "turn"
+  ]
  },
  "setting_to_tests": {
   "a_B": [
@@ -21729,6 +21780,13 @@
    "physics.tests.machine.test_orders_machine::test_the_obvious_orders_are_named_by_the_diagram_alone",
    "physics.tests.machine.test_orders_machine::test_the_orders_are_the_orientations_of_e9s_diagram",
    "physics.tests.machine.test_orders_machine::test_what_each_obvious_order_changes",
+   "physics.tests.machine.test_published_relatives::test_a_the_oscillators_sit_on_the_exponents",
+   "physics.tests.machine.test_published_relatives::test_b_eight_rings_of_thirty_each_root_once",
+   "physics.tests.machine.test_published_relatives::test_c_ring_products_are_small",
+   "physics.tests.machine.test_published_relatives::test_d_the_two_forms_of_the_ordering_factor_agree",
+   "physics.tests.machine.test_published_relatives::test_e_the_masses_are_perron_frobenius",
+   "physics.tests.machine.test_published_relatives::test_f_doreys_fusing_rule",
+   "physics.tests.machine.test_published_relatives::test_g_the_tick_read_the_same_way",
    "physics.tests.machine.test_screen_layers::test_deflation_is_local_and_lossless",
    "physics.tests.machine.test_screen_layers::test_e8_is_two_a4s_glued_by_the_classes_one_and_two",
    "physics.tests.machine.test_screen_layers::test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling",
@@ -22090,10 +22148,6 @@
    "physics.tests.modem.screen.test_reflect::test_a_quark_off_an_antiquark_comes_back_half_a_turn_on",
    "physics.tests.modem.screen.test_reflect::test_an_elastic_reflection_keeps_both_day_sums_and_turns_the_light",
    "physics.tests.modem.screen.test_reflect::test_the_chronons_reflects_when_one_elastic_hand_over_exists_and_unsteps",
-   "physics.tests.modem.screen.test_screen::test_ONE_012_tetrahedron_corners_four_classes",
-   "physics.tests.modem.screen.test_screen::test_ONE_015_fibres_five_chi_and_neutrino_singlets",
-   "physics.tests.modem.screen.test_screen::test_ONE_015_odd_half_D_and_sigma_lambda_blindness",
-   "physics.tests.modem.screen.test_screen::test_ONE_015_two_way_modem_bijection_and_glue",
    "physics.tests.modem.screen.test_screen::test_ONE_001_nine_cell_under_pi5",
    "physics.tests.modem.screen.test_screen::test_ONE_004_cut_and_project_and_inflation",
    "physics.tests.modem.screen.test_screen::test_ONE_004_pisano_periods",
@@ -22101,6 +22155,10 @@
    "physics.tests.modem.screen.test_screen::test_ONE_004_sigma_unimodular_and_eigenvalue_phi",
    "physics.tests.modem.screen.test_screen::test_ONE_005_covariance_round_444_and_pi5_114",
    "physics.tests.modem.screen.test_screen::test_ONE_005_lambda_integer_det4_snf_and_eigenvalues",
+   "physics.tests.modem.screen.test_screen::test_ONE_012_tetrahedron_corners_four_classes",
+   "physics.tests.modem.screen.test_screen::test_ONE_015_fibres_five_chi_and_neutrino_singlets",
+   "physics.tests.modem.screen.test_screen::test_ONE_015_odd_half_D_and_sigma_lambda_blindness",
+   "physics.tests.modem.screen.test_screen::test_ONE_015_two_way_modem_bijection_and_glue",
    "physics.tests.modem.screen.test_screen::test_cut_and_project_reads_the_ledger_window_and_radius",
    "physics.tests.modem.screen.test_screen::test_the_exact_maps_take_fractions_as_they_take_whole_numbers",
    "physics.tests.modem.screen.test_screen::test_the_full_cut_holds_the_a4_cut_and_its_cosets_mirror",
@@ -26079,6 +26137,11 @@
    "physics.tests.machine.test_cpt_sweep::test_thread_count_mirrors",
    "physics.tests.machine.test_cpt_sweep::test_thread_observer_mirrors",
    "physics.tests.machine.test_knock_sweeps_pins::test_every_knock_module_imports_and_the_pins_are_among_them",
+   "physics.tests.machine.test_published_relatives::test_a_the_oscillators_sit_on_the_exponents",
+   "physics.tests.machine.test_published_relatives::test_d_the_two_forms_of_the_ordering_factor_agree",
+   "physics.tests.machine.test_published_relatives::test_e_the_masses_are_perron_frobenius",
+   "physics.tests.machine.test_published_relatives::test_f_doreys_fusing_rule",
+   "physics.tests.machine.test_published_relatives::test_g_the_tick_read_the_same_way",
    "physics.tests.machine.test_screen_layers::test_the_layered_screen_is_de_bruijns_pentagrid_set",
    "physics.tests.machine.test_turn_machine::test_phi_is_forced_by_the_day",
    "physics.tests.math.e8.test_first_numbers::test_the_diagram_with_ones_on_its_links",
@@ -26768,6 +26831,11 @@
    "physics.tests.observer.particles.test_rolling_triangle::test_the_rollings_day_is_the_package_table",
    "physics.tests.observer.particles.test_rolling_triangle::test_the_rollings_own_phase_keeps_the_cycle_invariant",
    "physics.tests.observer.particles.test_rolling_triangle::test_the_visits_carry_the_cells_phase",
+   "physics.tests.observer.quantum.test_antimatter::test_antihydrogen_falls_as_alpha_g_measured",
+   "physics.tests.observer.quantum.test_antimatter::test_both_fall_alike_at_every_mass",
+   "physics.tests.observer.quantum.test_antimatter::test_every_phase_has_its_opposite",
+   "physics.tests.observer.quantum.test_antimatter::test_no_gravity_and_repulsion_are_not_the_packages",
+   "physics.tests.observer.quantum.test_antimatter::test_the_walks_weight",
    "physics.tests.observer.quantum.test_exchange::test_ONE_036_a_loop_in_momentum_turns_the_hops_band_by_minus_one",
    "physics.tests.observer.quantum.test_exchange::test_half_turn_exchange_hop_vs_full",
    "physics.tests.observer.quantum.test_exchange::test_real_space_fourier_reconstruction",
@@ -28338,6 +28406,7 @@
    "physics.tests.machine.test_labels",
    "physics.tests.machine.test_light_lead",
    "physics.tests.machine.test_orders_machine",
+   "physics.tests.machine.test_published_relatives",
    "physics.tests.machine.test_screen_layers",
    "physics.tests.machine.test_stateless",
    "physics.tests.machine.test_turn_machine",
@@ -28891,6 +28960,7 @@
    "physics.tests.machine.test_cpt",
    "physics.tests.machine.test_cpt_sweep",
    "physics.tests.machine.test_knock_sweeps_pins",
+   "physics.tests.machine.test_published_relatives",
    "physics.tests.machine.test_screen_layers",
    "physics.tests.machine.test_turn_machine",
    "physics.tests.math.e8.test_first_numbers",
@@ -29003,6 +29073,7 @@
    "physics.tests.observer.particles.test_quark_angle",
    "physics.tests.observer.particles.test_quark_colour",
    "physics.tests.observer.particles.test_rolling_triangle",
+   "physics.tests.observer.quantum.test_antimatter",
    "physics.tests.observer.quantum.test_exchange",
    "physics.tests.observer.quantum.test_fermions",
    "physics.tests.observer.quantum.test_gravity_entangles",
@@ -29298,6 +29369,11 @@
    "physics.tests.machine.test_cpt_sweep::test_thread_count_mirrors",
    "physics.tests.machine.test_cpt_sweep::test_thread_observer_mirrors",
    "physics.tests.machine.test_knock_sweeps_pins::test_every_knock_module_imports_and_the_pins_are_among_them",
+   "physics.tests.machine.test_published_relatives::test_a_the_oscillators_sit_on_the_exponents",
+   "physics.tests.machine.test_published_relatives::test_d_the_two_forms_of_the_ordering_factor_agree",
+   "physics.tests.machine.test_published_relatives::test_e_the_masses_are_perron_frobenius",
+   "physics.tests.machine.test_published_relatives::test_f_doreys_fusing_rule",
+   "physics.tests.machine.test_published_relatives::test_g_the_tick_read_the_same_way",
    "physics.tests.machine.test_screen_layers::test_the_layered_screen_is_de_bruijns_pentagrid_set",
    "physics.tests.machine.test_turn_machine::test_phi_is_forced_by_the_day",
    "physics.tests.math.e8.test_first_numbers::test_the_diagram_with_ones_on_its_links",
@@ -29987,6 +30063,11 @@
    "physics.tests.observer.particles.test_rolling_triangle::test_the_rollings_day_is_the_package_table",
    "physics.tests.observer.particles.test_rolling_triangle::test_the_rollings_own_phase_keeps_the_cycle_invariant",
    "physics.tests.observer.particles.test_rolling_triangle::test_the_visits_carry_the_cells_phase",
+   "physics.tests.observer.quantum.test_antimatter::test_antihydrogen_falls_as_alpha_g_measured",
+   "physics.tests.observer.quantum.test_antimatter::test_both_fall_alike_at_every_mass",
+   "physics.tests.observer.quantum.test_antimatter::test_every_phase_has_its_opposite",
+   "physics.tests.observer.quantum.test_antimatter::test_no_gravity_and_repulsion_are_not_the_packages",
+   "physics.tests.observer.quantum.test_antimatter::test_the_walks_weight",
    "physics.tests.observer.quantum.test_exchange::test_ONE_036_a_loop_in_momentum_turns_the_hops_band_by_minus_one",
    "physics.tests.observer.quantum.test_exchange::test_half_turn_exchange_hop_vs_full",
    "physics.tests.observer.quantum.test_exchange::test_real_space_fourier_reconstruction",
@@ -31339,6 +31420,13 @@
    "physics.tests.machine.test_orders_machine::test_the_obvious_orders_are_named_by_the_diagram_alone",
    "physics.tests.machine.test_orders_machine::test_the_orders_are_the_orientations_of_e9s_diagram",
    "physics.tests.machine.test_orders_machine::test_what_each_obvious_order_changes",
+   "physics.tests.machine.test_published_relatives::test_a_the_oscillators_sit_on_the_exponents",
+   "physics.tests.machine.test_published_relatives::test_b_eight_rings_of_thirty_each_root_once",
+   "physics.tests.machine.test_published_relatives::test_c_ring_products_are_small",
+   "physics.tests.machine.test_published_relatives::test_d_the_two_forms_of_the_ordering_factor_agree",
+   "physics.tests.machine.test_published_relatives::test_e_the_masses_are_perron_frobenius",
+   "physics.tests.machine.test_published_relatives::test_f_doreys_fusing_rule",
+   "physics.tests.machine.test_published_relatives::test_g_the_tick_read_the_same_way",
    "physics.tests.machine.test_screen_layers::test_deflation_is_local_and_lossless",
    "physics.tests.machine.test_screen_layers::test_e8_is_two_a4s_glued_by_the_classes_one_and_two",
    "physics.tests.machine.test_screen_layers::test_target_the_layered_screen_is_the_vertex_set_of_a_penrose_tiling",
@@ -31700,10 +31788,6 @@
    "physics.tests.modem.screen.test_reflect::test_a_quark_off_an_antiquark_comes_back_half_a_turn_on",
    "physics.tests.modem.screen.test_reflect::test_an_elastic_reflection_keeps_both_day_sums_and_turns_the_light",
    "physics.tests.modem.screen.test_reflect::test_the_chronons_reflects_when_one_elastic_hand_over_exists_and_unsteps",
-   "physics.tests.modem.screen.test_screen::test_ONE_012_tetrahedron_corners_four_classes",
-   "physics.tests.modem.screen.test_screen::test_ONE_015_fibres_five_chi_and_neutrino_singlets",
-   "physics.tests.modem.screen.test_screen::test_ONE_015_odd_half_D_and_sigma_lambda_blindness",
-   "physics.tests.modem.screen.test_screen::test_ONE_015_two_way_modem_bijection_and_glue",
    "physics.tests.modem.screen.test_screen::test_ONE_001_nine_cell_under_pi5",
    "physics.tests.modem.screen.test_screen::test_ONE_004_cut_and_project_and_inflation",
    "physics.tests.modem.screen.test_screen::test_ONE_004_pisano_periods",
@@ -31711,6 +31795,10 @@
    "physics.tests.modem.screen.test_screen::test_ONE_004_sigma_unimodular_and_eigenvalue_phi",
    "physics.tests.modem.screen.test_screen::test_ONE_005_covariance_round_444_and_pi5_114",
    "physics.tests.modem.screen.test_screen::test_ONE_005_lambda_integer_det4_snf_and_eigenvalues",
+   "physics.tests.modem.screen.test_screen::test_ONE_012_tetrahedron_corners_four_classes",
+   "physics.tests.modem.screen.test_screen::test_ONE_015_fibres_five_chi_and_neutrino_singlets",
+   "physics.tests.modem.screen.test_screen::test_ONE_015_odd_half_D_and_sigma_lambda_blindness",
+   "physics.tests.modem.screen.test_screen::test_ONE_015_two_way_modem_bijection_and_glue",
    "physics.tests.modem.screen.test_screen::test_cut_and_project_reads_the_ledger_window_and_radius",
    "physics.tests.modem.screen.test_screen::test_the_exact_maps_take_fractions_as_they_take_whole_numbers",
    "physics.tests.modem.screen.test_screen::test_the_full_cut_holds_the_a4_cut_and_its_cosets_mirror",
@@ -38450,6 +38538,7 @@
    "physics.tests.machine.test_cpt",
    "physics.tests.machine.test_cpt_sweep",
    "physics.tests.machine.test_knock_sweeps_pins",
+   "physics.tests.machine.test_published_relatives",
    "physics.tests.machine.test_screen_layers",
    "physics.tests.machine.test_turn_machine",
    "physics.tests.math.e8.test_first_numbers",
@@ -38562,6 +38651,7 @@
    "physics.tests.observer.particles.test_quark_angle",
    "physics.tests.observer.particles.test_quark_colour",
    "physics.tests.observer.particles.test_rolling_triangle",
+   "physics.tests.observer.quantum.test_antimatter",
    "physics.tests.observer.quantum.test_exchange",
    "physics.tests.observer.quantum.test_fermions",
    "physics.tests.observer.quantum.test_gravity_entangles",
@@ -38838,6 +38928,7 @@
    "physics.tests.machine.test_labels",
    "physics.tests.machine.test_light_lead",
    "physics.tests.machine.test_orders_machine",
+   "physics.tests.machine.test_published_relatives",
    "physics.tests.machine.test_screen_layers",
    "physics.tests.machine.test_stateless",
    "physics.tests.machine.test_turn_machine",
@@ -94845,6 +94936,180 @@
     "physics.observer.particles.composites": [
      "reflection_order",
      "tick_element"
+    ]
+   },
+   "error": ""
+  },
+  "physics.tests.machine.test_published_relatives": {
+   "module": "physics.tests.machine.test_published_relatives",
+   "rc": 0,
+   "elapsed": 1.6676,
+   "marks": {
+    "test_a_the_oscillators_sit_on_the_exponents": "ok",
+    "test_b_eight_rings_of_thirty_each_root_once": "ok",
+    "test_c_ring_products_are_small": "ok",
+    "test_d_the_two_forms_of_the_ordering_factor_agree": "ok",
+    "test_e_the_masses_are_perron_frobenius": "ok",
+    "test_f_doreys_fusing_rule": "ok",
+    "test_g_the_tick_read_the_same_way": "ok"
+   },
+   "import_reads": [],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_a_the_oscillators_sit_on_the_exponents": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_b_eight_rings_of_thirty_each_root_once": [
+     "reflection_order"
+    ],
+    "test_c_ring_products_are_small": [
+     "reflection_order"
+    ],
+    "test_d_the_two_forms_of_the_ordering_factor_agree": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_e_the_masses_are_perron_frobenius": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_f_doreys_fusing_rule": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_g_the_tick_read_the_same_way": [
+     "reflection_order",
+     "turn"
+    ]
+   },
+   "test_direct_reads": {
+    "test_a_the_oscillators_sit_on_the_exponents": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_b_eight_rings_of_thirty_each_root_once": [
+     "reflection_order"
+    ],
+    "test_c_ring_products_are_small": [
+     "reflection_order"
+    ],
+    "test_d_the_two_forms_of_the_ordering_factor_agree": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_e_the_masses_are_perron_frobenius": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_f_doreys_fusing_rule": [
+     "reflection_order",
+     "turn"
+    ],
+    "test_g_the_tick_read_the_same_way": [
+     "reflection_order",
+     "turn"
+    ]
+   },
+   "test_dict_reads": {
+    "test_a_the_oscillators_sit_on_the_exponents": [],
+    "test_b_eight_rings_of_thirty_each_root_once": [],
+    "test_c_ring_products_are_small": [],
+    "test_d_the_two_forms_of_the_ordering_factor_agree": [],
+    "test_e_the_masses_are_perron_frobenius": [],
+    "test_f_doreys_fusing_rule": [],
+    "test_g_the_tick_read_the_same_way": []
+   },
+   "test_bulk_scan": {
+    "test_a_the_oscillators_sit_on_the_exponents": false,
+    "test_b_eight_rings_of_thirty_each_root_once": false,
+    "test_c_ring_products_are_small": false,
+    "test_d_the_two_forms_of_the_ordering_factor_agree": false,
+    "test_e_the_masses_are_perron_frobenius": false,
+    "test_f_doreys_fusing_rule": false,
+    "test_g_the_tick_read_the_same_way": false
+   },
+   "caller_reads": {
+    "physics.machine.tick": [
+     "reflection_order"
+    ],
+    "physics.math.alphabet": [
+     "turn"
+    ]
+   },
+   "error": ""
+  },
+  "physics.tests.observer.quantum.test_antimatter": {
+   "module": "physics.tests.observer.quantum.test_antimatter",
+   "rc": 0,
+   "elapsed": 13.9804,
+   "marks": {
+    "test_every_phase_has_its_opposite": "ok",
+    "test_the_conjugate_has_the_same_shell": "ok",
+    "test_both_fall_alike_at_every_mass": "ok",
+    "test_the_walks_weight": "ok",
+    "test_antihydrogen_falls_as_alpha_g_measured": "ok",
+    "test_no_gravity_and_repulsion_are_not_the_packages": "ok"
+   },
+   "import_reads": [],
+   "import_dict_reads": [],
+   "import_bulk_scan": false,
+   "test_reads": {
+    "test_antihydrogen_falls_as_alpha_g_measured": [
+     "turn"
+    ],
+    "test_both_fall_alike_at_every_mass": [
+     "turn"
+    ],
+    "test_every_phase_has_its_opposite": [
+     "turn"
+    ],
+    "test_no_gravity_and_repulsion_are_not_the_packages": [
+     "turn"
+    ],
+    "test_the_conjugate_has_the_same_shell": [],
+    "test_the_walks_weight": [
+     "turn"
+    ]
+   },
+   "test_direct_reads": {
+    "test_antihydrogen_falls_as_alpha_g_measured": [
+     "turn"
+    ],
+    "test_both_fall_alike_at_every_mass": [
+     "turn"
+    ],
+    "test_every_phase_has_its_opposite": [
+     "turn"
+    ],
+    "test_no_gravity_and_repulsion_are_not_the_packages": [
+     "turn"
+    ],
+    "test_the_conjugate_has_the_same_shell": [],
+    "test_the_walks_weight": [
+     "turn"
+    ]
+   },
+   "test_dict_reads": {
+    "test_antihydrogen_falls_as_alpha_g_measured": [],
+    "test_both_fall_alike_at_every_mass": [],
+    "test_every_phase_has_its_opposite": [],
+    "test_no_gravity_and_repulsion_are_not_the_packages": [],
+    "test_the_conjugate_has_the_same_shell": [],
+    "test_the_walks_weight": []
+   },
+   "test_bulk_scan": {
+    "test_antihydrogen_falls_as_alpha_g_measured": false,
+    "test_both_fall_alike_at_every_mass": false,
+    "test_every_phase_has_its_opposite": false,
+    "test_no_gravity_and_repulsion_are_not_the_packages": false,
+    "test_the_conjugate_has_the_same_shell": false,
+    "test_the_walks_weight": false
+   },
+   "caller_reads": {
+    "physics.math.alphabet": [
+     "turn"
     ]
    },
    "error": ""

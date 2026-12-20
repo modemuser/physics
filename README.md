@@ -154,10 +154,9 @@ visuals/    the moving pictures of the machine, the modem and spacetime, built f
 sheets/     the cheat sheets (TeX) and the measured tables the site draws
 scripts/    the generators (the map, the web papers) and the searches
 tools/      the checks (tools/check.sh), claim lookup, the commit tool, the site build
-notes/      the glossary, the established results in full, working notes
-docs/       generated Markdown indexes (MAP.md, ESTABLISHED.md, SPINE-INDEX.md, ...) and PREMISES.md
+notes/      the established results in full, working notes that runs cite
+docs/       PREMISES.md and the site's navigation rules; the generated indexes (MAP.md, ...) are written here, not tracked
 holodeck/   parked: an earlier viewer, kept, not built
-sandbox/    one standalone page, the layered screen (tools/layers_3d.py); not on the site
 site/       not tracked: every generated page (tools/build_site.sh)
 ```
 

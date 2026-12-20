@@ -499,24 +499,6 @@ def make_established():
 def lay_head(which):
     """The page's title and opening line, from the layout file ('title', 'intro'); the old map keeps the template's own."""
     lay = json.load(open(layout_of(which))); return {'title': lay.get('title'), 'intro': lay.get('intro')}
-def make_html():
-    import datetime
-    cols, placed_recs, _ = placed()
-    recs = [dict({k: v for k, v in r.items() if not k.startswith('_')}, rope=r['_col'], file=r['rope']) for r in placed_recs]
-    if WHICH == 'new':   # the fill of every named box (see fill_level); a part has none, and is drawn inside its box, not as a box
-        pts = parts_of(recs)
-        for r in recs:
-            if r.get('name') and not r.get('part_of'): r['fill'] = fill_level(r, pts[r['id']])
-    data = {'records': recs, 'ropes': [{'code': c['key'], 'rope': c['key'], 'name': c['name'], 'short': c['short'], 'row': c['row'], 'place': c.get('place')} for c in cols], 'places': places(),
-            'when': datetime.date.today().strftime('%-d %b %Y'), 'sorts': SORTS, 'sortSay': SORT_SAY, 'origins': ORIGINS, 'originSay': ORIGIN_SAY, 'stands': stands(), 'fillSay': FILL_SAY, 'fillLegend': FILL_LEGEND, 'issues': ''}
-    tpl = open(root + '/scripts/map_template.html').read()
-    out = 'map.html' if WHICH == 'new' else 'map-old.html'
-    data['which'] = WHICH; data['other'] = {'href': 'map-old.html', 'label': 'the top-down tree'} if WHICH == 'new' else {'href': 'map.html', 'label': 'the new map (bottom-up crystal)'}
-    data['head'] = lay_head(WHICH)
-    if WHICH == 'new': data['headlines'] = headlines()
-    if WHICH == 'new': data['diamonds'] = established(); data['diamondStates'] = [{'key': k, 'say': say, 'long': long} for k, say, long in ESTABLISHED_STATES]; data['diamondTiers'] = ESTABLISHED_TIERS   # keys read by the retired map_template.html
-    os.makedirs(SITE, exist_ok=True); open(SITE + '/' + out, 'w').write(tpl.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/')))
-    print(f'site/{out} written: {len(recs)} records')
 if __name__ == '__main__':
     argv = sys.argv[1:]
     if '--root' in argv:
@@ -530,7 +512,7 @@ if __name__ == '__main__':
     elif cmd == 'map':
         g = globals()
         for w in ('old', 'new'):
-            g['WHICH'] = w; make_map()   # MAP.md, MAP-old.md; the pages map.html and map-old.html retired 10 Dec: one-map.html is the map
+            g['WHICH'] = w; make_map()   # MAP.md, MAP-old.md
         g['WHICH'] = 'new'; make_established()   # ESTABLISHED.md: everything green, the named laws and the established results (10 Dec 2026)
         import subprocess
         for w in ('old', 'new'):

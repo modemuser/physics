@@ -47,7 +47,6 @@ Each layer leads to the next; every human-readable page is generated from the fi
 | Proofs | `proofs.html` (the Lean tree drawn) | `src/lean/Physics/`, `src/lean/Laws/`, `src/lean/Reached/`, `src/lean/Mixed/`, `src/lean/TopDown/`, `src/lean/Contrib/` (Lean 4, `lakefile.toml`, `lean-toolchain`) |
 | Computations | | `src/python/physics/` (since Dec 2026 the source of truth: a run adds a module and its tests) and `sims/runNNNN/`: `lab_notes.md` (searched first, predictions written before the run, results, failed predictions, limits), and, for most runs, small outputs (`out.txt`, `results.json`) |
 | Names | the labels of physics by level (root, grain, nucleus, reading) | `src/python/physics/observer/dictionary/` (`names.py`, `numbers.py`): a label names an output and moves none |
-| Words | | `notes/GLOSSARY.md` (the project's words against standard terms) |
 
 CI names the built PDFs for a download folder, `Physics-in-Git-<Level>-<version>.pdf` (for example `Physics-in-Git-Article-v0.2.pdf`), and lists the current ones at https://physics.misera.org/paper/; each release keeps its own, and also carries them without the version, so `https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-<Level>.pdf` is always the newest (the README links these).
 
@@ -66,7 +65,7 @@ A record's `lean` and `target_lean` fields cite a file below `src/lean/` without
 (`Physics/SpaceTime/FourNullLinks.links_gram` is in `src/lean/Physics/SpaceTime/FourNullLinks.lean`); the readers
 (`scripts/registry.py`, `tools/claim.py`, `tools/check_axioms.py`) resolve it there.
 
-Only a few notes are in this repository: `notes/GLOSSARY.md`, `notes/HOLLOW-DIAMONDS.md`, `notes/two-trees.md` and four working notes that runs cite. Some
+Only a few notes are in this repository: `notes/HOLLOW-DIAMONDS.md`, `notes/two-trees.md` and `notes/NUCLEUS-BOTTOM.md`. Some
 Lean headers still cite a working note (`notes/...`) or a second read by path: those stay in the project's private archive
 and are not needed to check a claim; the theorem, its header's "what is not shown" and its record are.
 

@@ -38,3 +38,8 @@ paper/*.toc
 # the numbers census (tools/numwatch.py), local output
 .numwatch/
 .targets_watch.pid
+# generated from the registry on every build (scripts/registry.py map, scripts/spine_index.py): not tracked
+/docs/MAP.md
+/docs/MAP-old.md
+/docs/SPINE-INDEX.md
+/docs/ESTABLISHED.md

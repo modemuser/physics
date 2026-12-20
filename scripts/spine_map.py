@@ -1,7 +1,7 @@
 """The map by the spine: one local page, site/spine-map.html (generated; never edit by hand).
     .venv/bin/python scripts/spine_map.py
 Every record of the new map as a small glyph, filed under the spine's chapters and sections (scripts/spine_index.py build()),
-the established results with them (drawn as diamonds), a slider through the registry's commits (the frames are computed as in scripts/map_history.py: git is
+the established results with them (drawn as diamonds), a slider through the registry's commits (the frames: git is
 the store, the working tree is a last step), a sidebar on click, a search box, and rings round what is new.
 Run by `scripts/registry.py map`.  The old map is not on this page."""
 import subprocess, json, os, sys, datetime, collections
@@ -11,7 +11,7 @@ import registry as R, spine_index as S
 FILES = [r for _, r, _ in R.ropes_of('new')]
 git = lambda *a: subprocess.run(['git', '-C', root, *a], capture_output=True, text=True).stdout if os.path.isdir(os.path.join(root, '.git')) else ''
 
-# ---- the frames: the same codes and the same steps as scripts/map_history.py (new map) ----
+# ---- the frames (new map) ----
 def code(r, fill=None):
     s = r.get('status', '?')
     if s == 'open' and r.get('weight') == 'debt': s = 'debt'

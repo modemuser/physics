@@ -10,9 +10,9 @@
 #                                    The pages are the same as a full build's (tools/test_fast_build.py).
 #
 # The generators write their pages into site/ themselves:
-#   scripts/spine_index.py   docs/SPINE-INDEX.md (tracked, not a page; rebuilt so the indexes match the site)
-#   scripts/registry.py map  docs/MAP.md, docs/MAP-old.md, docs/ESTABLISHED.md; site/crystal.html,
-#                            site/crystal-old.html, site/one-map.html
+#   scripts/spine_index.py   docs/SPINE-INDEX.md (not tracked, not a page)
+#   scripts/registry.py map  docs/MAP.md, docs/MAP-old.md, docs/ESTABLISHED.md (not tracked); site/proofs.html,
+#                            site/proofs-old.html, site/progress.html
 #   scripts/webbook.py       site/note.html, letter.html, article.html, article-illustrated.html (the article with the
 #                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
 #                            (needs pandoc)

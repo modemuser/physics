@@ -41,7 +41,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [Spine chapter: Quantum mechanics: the walk](#sp_13) | 53 | 112 | 2 |  |  | 5 |  |  |  |  | 172 | 3 |
 | [Spine chapter: Electromagnetism and light](#sp_14) | 9 | 34 | 2 |  |  | 1 |  |  |  |  | 46 | 2 |
 | [Spine chapter: Gravitation](#sp_15) | 75 | 160 | 10 |  |  | 7 |  | 1 |  |  | 253 | 13 |
-| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 394 | 2 |  | 1 | 21 |  | 1 | 2 |  | 423 | 4 |
+| [Spine chapter: Atomic and nuclear physics](#sp_16) | 2 | 395 | 2 |  | 1 | 21 |  | 1 | 2 |  | 424 | 4 |
 | [Spine chapter: Particle physics: the masses](#sp_17) | 27 | 122 |  |  | 1 | 5 |  | 4 | 1 |  | 160 |  |
 | [Spine chapter: Thermodynamics](#sp_18) | 12 | 19 | 3 |  |  |  |  |  |  |  | 34 |  |
 | [Spine chapter: Cosmology: the universe as a whole](#sp_19) | 4 | 18 | 3 |  |  |  |  |  | 1 |  | 26 | 2 |
@@ -68,7 +68,7 @@ Marks: ■ proven, ▣ computed, ▤ by-hand, ◆ adopted, ◇ put-in, ○ open,
 | [What is put in: E8, the order of nodes, the tower's readings](#putin) | 3 | 7 |  | 2 | 32 | 4 | 59 |  |  | 3 | 110 | 3 |
 | [Pictures, in his words](#pictures) | 2 | 3 |  |  |  | 10 |  | 1 |  | 1 | 17 |  |
 
-Worked cases in all: 193 of 2347 results.
+Worked cases in all: 193 of 2348 results.
 
 ## Headlines
 
@@ -4959,6 +4959,7 @@ b-Gb against the chart by region (mean, signed): N or Z = 50 2.70 (+2.70) -> 2.2
 - ▣ `ONE-523` **Correction to ONE-160: with PDG delta_alpha_had5_mz = 0.02783(6), 1/alpha(M_Z) on-shell is 128.925 and 1/alpha = 128 is seen at 176.05 GeV (+1.12% above v/sqrt2).** Recomputed in tests/modem/test_modem.py::{test_the_screening_of_the_charge_by_pairs, test_the_machines_coupling_is_seen_at_the_higgs_scale} replacing 0.0276 with PDG delta_alpha_had5_mz = 0.02783(6). Old -> new: on-shell 1/alpha(M_Z) 128.956 -> 128.925 (within PDG LEP 128.877 +- 0.09); one-loop energy where 1/alpha = 128 moved from 180.2 GeV (178.4..182.0; +3.5% above v/sqrt2) -> 176.05 GeV (175.0..177.1; +1.12% above v/sqrt2 = 174.10 GeV, +2.00% above m_t = 172.60 GeV). — runs 2374 *Open: The scale where the machine's 1/128 is seen remains scheme-bound (176.05 GeV on-shell at one loop vs 88 GeV in MS-bar).*
 - ◉ `ONE-524` **H2 and H2+ measured D_0, R_e, and omega_e targets (physics.data.hydrogen_molecule) as expected failures.** Open targets in tests/observer/molecules/test_hydrogen.py against Holsch et al. 2019 (PRL 122, 103002, arXiv:1902.09471, Table II) and NIST Chemistry WebBook (Huber & Herzberg 1979) stored in physics.data.hydrogen_molecule (replaces miss-pinning bands in test_hydrogen.py). Run 2334 two-configuration H2 singlet gives D_0 = 19285.87 vs 36118.06962(37) cm^-1 (-46.6%), R_e = 0.78120 vs 0.74144 A (+5.4%), omega_e = 3788.64 vs 4401.213 cm^-1 (-13.9%); H2+ gives D_0 = 22109.35 vs 21379.3502496(6) cm^-1 (+3.4%), R_e = 1.0239 vs 1.052 A (-2.7%), omega_e = 2367.96 vs 2321.7 cm^-1 (+2.0%). — runs 2334, 2335 *Open: Six expected failures: H2 needs two-centre electron correlation; H2+ needs finer BCC net spacing and non-Born-Oppenheimer corrections.*
 - ◉ `ONE-525` **H2 fractional dissociation mass defect D_0 / (2 m_H) target (expected failure) replacing ONE-307 1.27e-9 regression pin.** Open target in tests/observer/molecules/test_molecule_views.py::test_target_h2_dissociation_mass_defect_is_measured against Holsch et al. 2019 (Table II fn. a) and PDG m_p, m_e: measured 2.3850e-9 (D_0 = 4.4781 eV) vs run 2334 two-configuration 1.2728e-9 (D_0 = 2.3898 eV, -46.6%). ONE-307 passing test now asserts only the exact identity D_0/(2 m_H) and Dirac shift alpha^2/4. — runs 2334, 2476 *Open: Needs correlated two-centre H2 dissociation energy D_0.*
+- ▣ `ONE-533` **Water on the net is bent: the arrangement at 93.0 degrees lies below the one at 99.1 degrees, and both lie 0.20 Hartree below the linear one.** Computed in digits (run 2400; observer.molecules.water, closed-shell Hartree-Fock on the first molecule's net, L = 64, a = 2.405, no pseudopotential; test tests/observer/molecules/test_water::test_water_is_bent_at_bond_length). Ten electrons, an oxygen and two protons held on net sites, O-H at |b|^2 = 19 (1.81 a): E(93.0 deg) < E(99.1 deg) < E(180.0 deg), and the linear arrangement lies between 0.18 and 0.22 Hartree above the one at 93.0 deg. Only three angles are compared: the measured angle is not a target reached. Not reached, each an expected failure: the monomer's dipole (oxygen's 1s collapses onto a few sites, ONE-312) and the hydrogen bond, the dimer repelling by +1.190 eV where the measured one is bound by 0.10 to 0.25 eV (run 2401, ONE-315). — runs 2400
 
 <a id="sp_17"></a>
 ## Spine chapter: Particle physics: the masses

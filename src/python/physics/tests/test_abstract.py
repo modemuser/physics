@@ -87,6 +87,7 @@ CLAIMS = (
     "the chart's two fitted numbers",
     "hydrogen's levels in NIST's table",
     "hydrogen's levels with the Lamb shift",
+    "water is bent",
     "what we put in is counted once",
 )
 # The targets the abstract names as not yet reached (each must have a '% not yet:' line).
@@ -346,6 +347,7 @@ CLAIM_WORDS = {
     "the chart's two fitted numbers": r"\bfit",
     "hydrogen's levels in NIST's table": r"NIST",
     "hydrogen's levels with the Lamb shift": r"Lamb",
+    "water is bent": r"\bbent\b",
     "what we put in is counted once": r"ledger",
 }
 NOT_YET_WORDS = {

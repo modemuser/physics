@@ -284,14 +284,64 @@ def _orbit(i: int) -> list[int]:
     return orb
 
 
+@lru_cache(maxsize=1)
+def _tick_orbits() -> tuple[tuple[int, ...], ...]:
+    """Disjoint cycles of the tick permutation partitioning all 240 roots."""
+    perm = feynman.tick_perm()
+    seen = [False] * N_ROOTS
+    orbits: list[tuple[int, ...]] = []
+    for i in range(N_ROOTS):
+        if seen[i]:
+            continue
+        orb: list[int] = []
+        k = i
+        while not seen[k]:
+            seen[k] = True
+            orb.append(k)
+            k = int(perm[k])
+        orbits.append(tuple(orb))
+    return tuple(orbits)
+
+
+@lru_cache(maxsize=1)
+def _tick_perm_powers() -> tuple[NDArray[np.int64], NDArray[np.int64], NDArray[np.int64], NDArray[np.int64]]:
+    """Signed-permutation tables for S^s (s = 0..DAY):
+    (S^s @ v)[i] = col_sgn[s, i] * v[col_src[s, i]],
+    (u @ S^s)[i] = row_sgn[s, i] * u[row_src[s, i]]."""
+    S = feynman.signed_tick(DAY)
+    idx = np.arange(N_ROOTS, dtype=np.int64)
+    p1 = np.argmax(np.abs(S), axis=1).astype(np.int64)
+    s1 = S[idx, p1].astype(np.int64)
+    col_src = np.empty((DAY + 1, N_ROOTS), dtype=np.int64)
+    col_sgn = np.empty((DAY + 1, N_ROOTS), dtype=np.int64)
+    col_src[0] = idx
+    col_sgn[0] = 1
+    for s in range(DAY):
+        col_src[s + 1] = col_src[s][p1]
+        col_sgn[s + 1] = col_sgn[s][p1] * s1
+    # Transpose (row) action: (u @ S^s)[col_src[s, j]] = col_sgn[s, j] * u[j]
+    row_src = np.empty((DAY + 1, N_ROOTS), dtype=np.int64)
+    row_sgn = np.empty((DAY + 1, N_ROOTS), dtype=np.int64)
+    for s in range(DAY + 1):
+        row_src[s, col_src[s]] = idx
+        row_sgn[s, col_src[s]] = col_sgn[s]
+    return col_src, col_sgn, row_src, row_sgn
+
+
+def _steady_vals(vals: Sequence[Fraction]) -> dict[Root, Fraction]:
+    out: dict[Root, Fraction] = {}
+    for orb in _tick_orbits():
+        avg = sum((vals[k] for k in orb), Fraction(0)) / len(orb)
+        for k in orb:
+            out[ROOTS[k]] = avg
+    return out
+
+
 def steady_part(X: Mapping[Root, Fraction] | Callable[[Root], Fraction]) -> dict[Root, Fraction]:
     """D = sum_j P_j X P_j for a diagonal X: X averaged over the tick's orbit of each root."""
     f = X if callable(X) else (lambda r: X[r])
-    out: dict[Root, Fraction] = {}
-    for i, r in enumerate(ROOTS):
-        orb = _orbit(i)
-        out[r] = sum((Fraction(f(ROOTS[k])) for k in orb), Fraction(0)) / len(orb)
-    return out
+    vals = [Fraction(f(r)) for r in ROOTS]
+    return _steady_vals(vals)
 
 
 # -- Q(zeta_60), exactly ---------------------------------------------------------------------------------------------
@@ -409,12 +459,10 @@ def continuous_power(u: float, nyquist: int = 1) -> NDArray[np.complex128]:
     return sum(P[j] * w[j] for j in range(DAY))
 
 
-def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
-                    X: Mapping[Root, Fraction] | Callable[[Root], Fraction], nyquist: int = 1
-                    ) -> tuple[list[Fraction], list[Cyclo]]:
-    """(steady, turning): the insertion read at the modem's continuous phase, order by order,
-    A_modem^(k) = steady[k] + (30/(2 pi)) turning[k], steady the discrete insertion of the steady part D, turning the
-    insertion of Y, exact in Q(zeta_60)."""
+def _insertion_modem_direct(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
+                            X: Mapping[Root, Fraction] | Callable[[Root], Fraction], nyquist: int = 1
+                            ) -> tuple[list[Fraction], list[Cyclo]]:
+    """Direct dense matrix-power reference for insertion_modem."""
     steady = insertion(start, M, n_ticks, k_max, steady_part(X))
     f = X if callable(X) else (lambda r: X[r])
     vals = [Fraction(f(r)) for r in ROOTS]
@@ -432,6 +480,56 @@ def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
             for k2 in range(k_max + 1 - k1):
                 U = np.stack([r[k2] @ Sp[s + 1] for s in range(DAY)])
                 B[k1 + k2] += (U @ V.T).astype(object)
+    W, den = _phase_weights(nyquist)
+    Wo = W.astype(object)
+    turning = []
+    for k in range(k_max + 1):
+        tot = np.tensordot(B[k], Wo, axes=([0, 1], [0, 1]))
+        turning.append(cyclo_reduce([Fraction(int(c), DAY * DAY * den * d) for c in tot]))
+    return steady, turning
+
+
+def insertion_modem(start: Root, M: NDArray[np.int64], n_ticks: int, k_max: int,
+                    X: Mapping[Root, Fraction] | Callable[[Root], Fraction], nyquist: int = 1
+                    ) -> tuple[list[Fraction], list[Cyclo]]:
+    """(steady, turning): the insertion read at the modem's continuous phase, order by order,
+    A_modem^(k) = steady[k] + (30/(2 pi)) turning[k], steady the discrete insertion of the steady part D, turning the
+    insertion of Y, exact in Q(zeta_60). Uses the signed-permutation powers of S and restricts to orbits on which
+    X is not constant (constant orbits commute with S and contribute zero to Y)."""
+    f = X if callable(X) else (lambda r: X[r])
+    vals = [Fraction(f(r)) for r in ROOTS]
+    steady = insertion(start, M, n_ticks, k_max, _steady_vals(vals))
+    nc_list = [i for orb in _tick_orbits() if len({vals[k] for k in orb}) > 1 for i in orb]
+    if not nc_list:
+        zero = (Fraction(0),) * (len(_cyclotomic()) - 1)
+        return steady, [zero] * (k_max + 1)
+    nc = np.array(nc_list, dtype=np.int64)
+    d = lcm(*(vals[i].denominator for i in nc_list))
+    x = np.array([int(vals[i] * d) for i in nc_list], dtype=np.int64)
+    col_src, col_sgn, row_src, row_sgn = _tick_perm_powers()
+    cs = col_src[:DAY, nc]
+    cg = col_sgn[:DAY, nc]
+    rs = row_src[1:DAY + 1, nc]
+    rg = row_sgn[1:DAY + 1, nc]
+    cols, rows = _graded_powers(start, M, n_ticks, k_max)
+    B = np.zeros((k_max + 1, DAY, DAY), dtype=object)
+    for t in range(n_ticks):
+        r0 = rows[n_ticks - t - 1]
+        r = r0.copy()
+        r[1:] += r0[:-1] @ M                         # the corner on the insertion's own tick
+        Vs = [x * cg * cols[t][k1][cs] for k1 in range(k_max + 1)]
+        Us = [rg * r[k2][rs] for k2 in range(k_max + 1)]
+        max_v = [int(np.max(np.abs(V))) for V in Vs]
+        max_u = [int(np.max(np.abs(U))) for U in Us]
+        for k1 in range(k_max + 1):
+            V = Vs[k1]
+            mv = max_v[k1]
+            for k2 in range(k_max + 1 - k1):
+                U = Us[k2]
+                if mv * max_u[k2] * max(1, len(nc_list)) < (1 << 62):
+                    B[k1 + k2] += (U @ V.T).astype(object)
+                else:
+                    B[k1 + k2] += U.astype(object) @ V.T.astype(object)
     W, den = _phase_weights(nyquist)
     Wo = W.astype(object)
     turning = []

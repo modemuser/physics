@@ -15,7 +15,9 @@
 **Where it stands:** of 209 published observations listed as targets, 48 are reached and 49 in part; 562 targets are not reached, each a failing test that states its target. The live counts, law by law and field by field, are on [the status page](https://physics.misera.org/status/).
 <!-- /standing -->
 
-Nothing here has been peer reviewed; it is published so that it can be checked.
+Nothing here has been peer reviewed; it is published so that it can be checked. It was made in six weeks by one
+person, not a physicist, working with AI agents: [how it was made](https://physics.misera.org/how-it-was-made.html)
+tells that story. Everything below is also on the site, with live figures: <https://physics.misera.org/>.
 
 ## What this repository is
 
@@ -160,8 +162,6 @@ site/       not tracked: every generated page (tools/build_site.sh)
 - **Contributing**: [`CONTRIBUTING.md`](CONTRIBUTING.md) also has the gates before a pull request and how a change
   lands. Before a pull request, `tools/check.sh` runs the checks CI runs.
 - **Reviewing**, for people and for programs: [`AGENTS.md`](AGENTS.md).
-- **How it was made**, by one person working with AI agents: [`HOW-IT-WAS-MADE.md`](HOW-IT-WAS-MADE.md), also
-  [on the site](https://physics.misera.org/how-it-was-made.html).
 - **Licences**: code, scripts and Lean under Apache 2.0 ([`LICENSE`](LICENSE)); text and figures under CC BY 4.0
   ([`LICENSE-text`](LICENSE-text)).
 - **Citing**: [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" reads it).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the sandbox page of the layered screen in three dimensions and time (sandbox/layered-screen.html, built by
-tools/layers_3d.py from physics.modem.screen.layers; record ONE-458, run 2729). Tests first: run red first.
+"""Tests for the numbers of the layered screen in three dimensions and time (tools/layers_3d.py, from
+physics.modem.screen.layers, drawn by the depth panel of the visuals page; record ONE-458, run 2729). Tests first: run red first.
 
 Every number the page draws is the package's, recomputed here:
   (a) vertices: the exported set is layers.shown(radius, toward=(0, 1)) point for point (the whole n_j, the screen
@@ -44,7 +44,6 @@ from physics.modem.screen import layers as L  # noqa: E402
 
 FIVE = 5
 TOL = 2e-6                      # the page's numbers are written to six places
-PAGE = os.path.join(ROOT, "sandbox", "layered-screen.html")
 
 
 def _tool():
@@ -53,11 +52,8 @@ def _tool():
 
 
 def _data() -> dict:
-    with open(PAGE, encoding="utf-8") as f:
-        page = f.read()
-    m = re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)
-    assert m, "the page embeds no data"
-    return json.loads(m.group(1))
+    """The tool's numbers as the visuals page embeds them: through JSON."""
+    return json.loads(json.dumps(_tool().data(), separators=(",", ":")))
 
 
 def _pts(d: dict) -> list[tuple[int, ...]]:
@@ -181,42 +177,11 @@ def check_sigma(d: dict) -> None:
     assert [1, 3, 4, 2] == [pow(3, e, FIVE) for e in range(4)]               # 1 -> 3 -> 4 -> 2 -> 1
 
 
-def check_page() -> None:
-    with open(PAGE, encoding="utf-8") as f:
-        page = f.read()
-    assert "tools/layers_3d.py" in page[:400], "the page does not say at its top which tool made it"
-    tool = _tool()
-    assert tool.page(tool.data()) == page, "the page is not the generator's output"
-    urls = re.findall(r"https?://[^\s\"'<>)]+", page)
-    assert all(u.startswith("https://physics.misera.org/claims/") for u in urls) and len(urls) <= 1, urls
-    assert not re.search(r"<(script|link|img|iframe)[^>]*\s(src|href)=", page), "an external request"
-    assert "@import" not in page and "url(" not in page and "fetch(" not in page and "XMLHttpRequest" not in page
-    low = re.sub(r"\s+", " ", page.lower())
-    for word in ("plate", "holon net", "world", "tower", "rendering"):
-        assert word not in low, word
-    for word in ("the layered screen", "depth", "chronon", "tick", "holon", "cry-new-525"):
-        assert word in low, word
-    for control in ('id="gap"', 'id="mode"', 'id="top"', 'id="edges"', 'id="tick"', 'id="inflate"', 'id="hidden"'):
-        assert control in page, control
-    assert all(f'id="d{k}"' in page for k in range(FIVE))
-    node = shutil.which("node")
-    scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
-    assert len(scripts) == 1
-    if node:
-        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
-            f.write(scripts[0])
-        try:
-            r = subprocess.run([node, "--check", f.name], capture_output=True, text=True)
-            assert r.returncode == 0, r.stderr
-        finally:
-            os.unlink(f.name)
-
-
 def main() -> int:
     fails = 0
     for name, fn in (("vertices", lambda: check_vertices(_data())), ("edges", lambda: check_edges(_data())),
                      ("hidden", lambda: check_hidden(_data())), ("tick", lambda: check_tick(_data())),
-                     ("sigma", lambda: check_sigma(_data())), ("page", check_page)):
+                     ("sigma", lambda: check_sigma(_data()))):
         try:
             fn()
             print(f"PASS {name}")

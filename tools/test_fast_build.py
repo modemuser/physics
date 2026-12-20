@@ -18,7 +18,7 @@ seconds a page reports it took (feynman.html); site/progress.html, whose packed 
     python tools/test_fast_build.py guard|section|cold
 
 The site/ folder is rebuilt by this tool; docs/MAP.md, docs/MAP-old.md, docs/SPINE-INDEX.md and docs/ESTABLISHED.md
-(which the build rewrites) are put back as they were, and so is the touched section.
+(generated, not tracked; the build rewrites them) are put back as they were, and so is the touched section.
 """
 from __future__ import annotations
 

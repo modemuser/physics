@@ -105,8 +105,8 @@ them there.
   issue. An issue is never closed silently: the sync first writes one comment naming what settled it (the record's
   `settled_by`), then closes it. A rewritten text gets no comment; the issue's edit history keeps the earlier versions.
 - The generated Markdown indexes in `docs/` (`MAP.md`, `MAP-old.md`, `ESTABLISHED.md`, `SPINE-INDEX.md`) are
-  tracked; rebuild them with `python3 scripts/registry.py map` and `python3 scripts/spine_index.py` before a commit
-  that changes their sources. `METHOD.md` is tracked and generated too: after a change to `procedure/rules.toml`, run
+  not tracked; `python3 scripts/registry.py map` and `python3 scripts/spine_index.py` write them, and so does the
+  site's build. `METHOD.md` is tracked and generated: after a change to `procedure/rules.toml`, run
   `python3 tools/procedure.py --method`. The pages (`progress.html`, the web papers, `claims/`, ...) are not tracked.
 
 ## 7. Building

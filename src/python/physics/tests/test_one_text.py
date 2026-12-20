@@ -548,7 +548,7 @@ def test_no_free_prose_in_site_templates_and_builders() -> None:
     if js_p.is_file():
         hits.extend(_scan_js_strings(js_p))
     # Retired legacy map/crystal HTML templates (outside site-words refactor scope)
-    _retired = {"crystal_template.html", "map_history_template.html", "map_template.html"}
+    _retired = {"crystal_template.html"}
     for tpl in sorted((ROOT / "scripts").glob("*_template.html")):
         if tpl.name in _retired:
             continue

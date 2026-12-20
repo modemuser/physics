@@ -10,9 +10,9 @@
 #                                    The pages are the same as a full build's (tools/test_fast_build.py).
 #
 # The generators write their pages into site/ themselves:
-#   scripts/spine_index.py   docs/SPINE-INDEX.md (tracked, not a page; rebuilt so the indexes match the site)
-#   scripts/registry.py map  docs/MAP.md, docs/MAP-old.md, docs/ESTABLISHED.md; site/crystal.html,
-#                            site/crystal-old.html, site/one-map.html
+#   scripts/spine_index.py   docs/SPINE-INDEX.md (not tracked, not a page)
+#   scripts/registry.py map  docs/MAP.md, docs/MAP-old.md, docs/ESTABLISHED.md (not tracked); site/proofs.html,
+#                            site/proofs-old.html, site/progress.html
 #   scripts/webbook.py       site/note.html, letter.html, article.html, article-illustrated.html (the article with the
 #                            holodeck's scenes beside it, beats in holodeck/article_beats.json; only with a holodeck/), book.html, questions.html
 #                            (needs pandoc)
@@ -104,6 +104,14 @@ cp -f paper/figures/*.svg "$SITE/paper/figures/"
 shopt -s nullglob
 pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf paper/answers.pdf)
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
+# CI's site job has the PDFs under their download names only (the papers job's artifact): the link under each
+# page's title is paper/<level>.pdf, so each gets its copy under that name.
+for f in note letter article book questions answers; do
+  L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
+  if [ ! -f "paper/$f.pdf" ] && [ -f "paper/Physics-in-Git-$L.pdf" ]; then
+    cp -f "paper/Physics-in-Git-$L.pdf" "$SITE/paper/$f.pdf"
+  fi
+done
 sheet_pdfs=(paper/sheets/sheet-*.pdf)
 if [ "${#sheet_pdfs[@]}" -gt 0 ]; then
   mkdir -p "$SITE/tables"

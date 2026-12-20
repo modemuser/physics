@@ -346,10 +346,15 @@ def render_condensed_sheets_html(prefix: str = "") -> str:
                 tds.append(f"<td>{cell_to_html(v[0])}<span class='src'>{tag_html(v[1], prefix)}</span></td>")
         rows2.append(f"<tr><th class='rowhead'>{cell_to_html(q)}</th>{''.join(tds)}</tr>")
 
+    # the condensed sheet's PDF is build output: linked only where this build has it (built already, or tectonic is
+    # here and copy_or_compile_pdfs makes it), never a dead link (CI's site job has neither)
+    cond_pdf = bool(shutil.which("tectonic")) or any(
+        os.path.isfile(os.path.join(ROOT, d, "sheet-condensed.pdf")) for d in ("sheets", os.path.join("paper", "sheets")))
     links = (
         '<p class="paper-sheets-links">'
-        f'<a href="{prefix}tables/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a> · '
-        f'<a href="{prefix}tables/sheet-condensed.pdf">{sw_html("sh.paper_open_cond_pdf")}</a></p>'
+        f'<a href="{prefix}tables/cheatsheet-big.html">{sw_html("sh.paper_open_big")}</a>'
+        + (f' · <a href="{prefix}tables/sheet-condensed.pdf">{sw_html("sh.paper_open_cond_pdf")}</a>' if cond_pdf else "")
+        + "</p>"
     )
     parts = [
         '<section class="paper-sheets">',

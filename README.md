@@ -11,6 +11,10 @@
 
 <!-- /front -->
 
+<!-- standing: written by tools/readme_front.py from registry/established.json and paper/counts.tex -->
+**Where it stands:** of 209 published observations listed as targets, 48 are reached and 49 in part; 562 targets are not reached, each a failing test that states its target. The live counts, law by law and field by field, are on [the status page](https://physics.misera.org/status/).
+<!-- /standing -->
+
 Nothing here has been peer reviewed; it is published so that it can be checked.
 
 ## What this repository is
@@ -29,7 +33,7 @@ The physics, its targets and its papers in one history. Three things are held he
 
 The method, physics in Git, is a short essay in [`METHOD.md`](METHOD.md) (generated from
 [`procedure/rules.toml`](procedure/rules.toml); on the site, [the method page](https://physics.misera.org/method.html)).
-What is put in stands once, in [the ledger](https://physics.misera.org/ledger.html) (`physics.config`).
+What is put in stands once, in `physics.config`.
 
 ## Use it
 
@@ -44,17 +48,6 @@ python -m physics.tests.test_sides          # one module's tests: seconds
 python -m physics.tests.run_all             # the whole suite: several minutes
 ```
 
-A first look at the package:
-
-```python
-from physics.math import e8
-from physics.machine import tick, chronon
-
-w = tick.tick_matrix()        # the tick: the nine reflections of affine E8, each once
-e8.matrix_order(w)            # its order, the day: 30
-chronon.step(e8.ROOTS[0])     # one chronon carried one tick: alpha -> w alpha
-```
-
 Check one claim, with its record, its tests and its Lean theorems, or search the records first:
 
 ```sh
@@ -65,6 +58,41 @@ python3 scripts/registry.py find Koide
 The Lean proofs need [elan](https://github.com/leanprover/elan); `tools/get-build.sh` fetches Mathlib prebuilt (and our
 build of the last release, if it has one attached), then `lake build <Module>` builds one module. Build one module at a
 time on a laptop: [`CONTRIBUTING.md`](CONTRIBUTING.md) section 7 says how long and how much memory.
+
+## See it work
+
+Three things a theory on paper cannot do, each a few seconds from `src/python`.
+
+**A target reached, and a target not reached.** The charged leptons' table states its targets, each with its source,
+and runs them:
+
+```sh
+python -m physics.tests.observer.particles.test_koide_table
+```
+
+```text
+ok test_T1_koides_q_for_the_charged_leptons
+ok test_T3_the_lepton_mass_ratios
+xfail test_T5_the_down_quarks -- the table's Q is 2/3 for every sector (r = 1), the down quarks' at one scale is about 0.74; ...
+```
+
+`ok` is a target reached: the muon and tau mass ratios against the measured ones. `xfail` is a target not reached: it
+stays in the suite as a failing test that says what is missing, until the physics reaches it.
+
+**A setting swapped.** What is put in stands once, in the ledger. Swap an entry and see exactly what breaks:
+
+```python
+from physics import config
+from physics.observer.particles import koide_table
+
+koide_table.lepton_ratios()                        # (206.770, 16.818); measured: (206.768, 16.818)
+with config.override(family_phase_unit="turn"):    # read the phase 2/9 as a part of the turn, not in radians
+    koide_table.lepton_ratios()                    # (14.340, 2.798): the ratios break, Koide's 2/3 still holds
+```
+
+Every entry of [the ledger](https://physics.misera.org/ledger.html) can be swapped this way, the order of the nine
+reflections included, and [the dependence page](https://physics.misera.org/dependence.html) shows for each setting
+which tests turn red when it is swapped.
 
 ## Read it
 

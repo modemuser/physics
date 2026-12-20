@@ -66,11 +66,32 @@ def check_a_function_reached_only_through_a_cache_is_still_seen() -> None:
     assert a["files"] == b["files"] and a["parts"] == b["parts"]
 
 
+def check_the_summarys_claims_are_read_with_their_tests() -> None:
+    """The headline list is the summary's own: every '% claim: <claim> | <module>::<test>' line of paper/summary.tex
+    (the lines test_abstract.py guards), so the count speaks of exactly what a reader is told."""
+    claims = _tool().summary_claims()
+    assert len(claims) >= 30, len(claims)
+    assert ("water is bent", "physics.tests.observer.molecules.test_water", "test_water_is_bent_at_bond_length") in claims
+    assert all(m.startswith("physics.tests.") and t.startswith("test_") for _c, m, t in claims)
+
+
+def check_a_result_without_an_id_in_a_test_name_is_found_through_its_records() -> None:
+    """An established result whose tests do not carry its id is found through the tests its records cite by name;
+    one proven in Lean alone, or computed by a run from before the package, is said to be so."""
+    est = _tool().established_tests()
+    assert est["H-107"]["tests"], "nuclear bindings: its records cite tests of the package"
+    assert est["H-102"]["tests"] == [] and est["H-102"]["evidence"] == "Lean"          # frame dragging: two Lean records
+    assert est["H-084"]["tests"] == [] and est["H-084"]["evidence"] == "a run before the package"
+    assert est["H-001"]["evidence"] == "tests"
+
+
 def main() -> int:
     fails = 0
     for name, fn in (("parts", check_parts_of_a_file), ("class", check_the_class_of_a_test),
                      ("kochen-specker", check_kochen_specker_runs_the_machine),
-                     ("no cache hides a call", check_a_function_reached_only_through_a_cache_is_still_seen)):
+                     ("no cache hides a call", check_a_function_reached_only_through_a_cache_is_still_seen),
+                     ("the summary's claims", check_the_summarys_claims_are_read_with_their_tests),
+                     ("found through its records", check_a_result_without_an_id_in_a_test_name_is_found_through_its_records)):
         try:
             fn()
             print(f"PASS {name}")

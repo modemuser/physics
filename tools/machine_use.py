@@ -17,6 +17,7 @@ made when a module loads (a constant computed from the machine at import) and on
 'modem' are upper bounds: the test runs their code, which is not yet proof that its result needs it.
 
     python3 tools/machine_use.py                       the reached and partly reached established results
+    python3 tools/machine_use.py --claims              the claims of the summary (paper/summary.tex), test by test
     python3 tools/machine_use.py MODULE TEST           one test, as JSON
     python3 tools/machine_use.py --out FILE --jobs 4   where the table goes, how many at once
 """
@@ -138,18 +139,88 @@ def tests_by_id() -> dict[str, set[tuple[str, str]]]:
     return out
 
 
+def tests_by_name() -> dict[str, set[tuple[str, str]]]:
+    """Every test of the package under its own name (a record cites a test by name)."""
+    out: dict[str, set[tuple[str, str]]] = collections.defaultdict(set)
+    base = os.path.join(PKG, "physics", "tests")
+    for dp, _dn, fn in os.walk(base):
+        for n in fn:
+            if not n.endswith(".py"):
+                continue
+            p = os.path.join(dp, n)
+            try:
+                tree = ast.parse(open(p, encoding="utf-8").read())
+            except SyntaxError:
+                continue
+            module = os.path.relpath(p, PKG)[:-3].replace(os.sep, ".")
+            for node in tree.body:
+                if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                    out[node.name].add((module, node.name))
+    return out
+
+
+def _records() -> dict[str, dict]:
+    out = {}
+    base = os.path.join(ROOT, "registry", "results")
+    for n in sorted(os.listdir(base)):
+        if n.endswith(".jsonl"):
+            for line in open(os.path.join(base, n), encoding="utf-8"):
+                line = line.strip()
+                if line:
+                    r = json.loads(line)
+                    out[r["id"]] = r
+    return out
+
+
 def established_tests(states: tuple[str, ...] = REACHED) -> dict[str, dict]:
-    """The established results in the given states, each with the tests that carry its id or one of its records'."""
-    by = tests_by_id()
+    """The established results in the given states, each with its tests: those that carry its id or one of its
+    records' ids, and those its records cite by name. With no test, what its evidence is: Lean alone, or a run from
+    before the package (sims/runNNNN, its own script), or nothing found."""
+    by, names, recs = tests_by_id(), tests_by_name(), _records()
     out = {}
     for item in json.load(open(os.path.join(ROOT, "registry", "established.json"), encoding="utf-8")):
         if item["state"] not in states:
             continue
         ts = set(by.get(item["id"], ()))
-        for rec in item.get("records") or []:
-            ts |= by.get(rec, set())
-        out[item["id"]] = {"name": item["name"], "state": item["state"], "tests": sorted(ts)}
+        lean = runs = False
+        for rid in item.get("records") or []:
+            ts |= by.get(rid, set())
+            rec = recs.get(rid)
+            if rec is None:
+                continue
+            for name in set(re.findall(r"\btest_\w+", json.dumps(rec, ensure_ascii=False))):
+                ts |= names.get(name, set())
+            lean = lean or bool(rec.get("lean"))
+            runs = runs or bool(rec.get("runs"))
+        evidence = "tests" if ts else "Lean" if lean else "a run before the package" if (runs or item.get("runs")) else "nothing found"
+        out[item["id"]] = {"name": item["name"], "state": item["state"], "tests": sorted(ts), "evidence": evidence}
     return out
+
+
+def summary_claims() -> list[tuple[str, str, str]]:
+    """The summary's claims with their tests: every '% claim: <claim> | <module>::<test>' line of paper/summary.tex."""
+    out = []
+    for line in open(os.path.join(ROOT, "paper", "summary.tex"), encoding="utf-8"):
+        m = re.match(r"%\s*claim:\s*(.*?)\s*\|\s*([\w.]+)::(\w+)\s*$", line)
+        if m:
+            out.append((m.group(1), m.group(2), m.group(3)))
+    return out
+
+
+def claims_table(jobs: int = 4, time_limit: int = TIME_LIMIT) -> dict:
+    """Every claim of the summary with the class of each of its tests."""
+    claims = summary_claims()
+    todo = sorted({(m, t) for _c, m, t in claims})
+    traced = {}
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        for mt, got in zip(todo, ex.map(lambda mt: trace(mt[0], mt[1], time_limit), todo)):
+            traced[mt] = got
+            print(f"{class_of(got['parts']) if got['outcome'] == 'passed' else got['outcome']:9s} {mt[0]}.{mt[1]}", flush=True)
+    rows = [{"claim": c, "module": m, "test": t, "outcome": traced[(m, t)]["outcome"],
+             "class": class_of(traced[(m, t)]["parts"]), "parts": traced[(m, t)]["parts"],
+             "machine_files": [f for f in traced[(m, t)]["files"] if part_of(f) == "machine"],
+             "modem_files": [f for f in traced[(m, t)]["files"] if part_of(f) == "modem"]} for c, m, t in claims]
+    return {"rows": rows, "counts": dict(collections.Counter(r["class"] for r in rows if r["outcome"] == "passed"))}
 
 
 def table(jobs: int = 4, time_limit: int = TIME_LIMIT) -> dict:
@@ -166,7 +237,7 @@ def table(jobs: int = 4, time_limit: int = TIME_LIMIT) -> dict:
         ran = [traced[tuple(t)] for t in v["tests"]]
         good = [g for g in ran if g["outcome"] == "passed"]
         if not v["tests"]:
-            cls = "no test carries its id"
+            cls = "no test: " + v["evidence"]
         elif not good:
             cls = "no passing test"
         else:
@@ -184,6 +255,7 @@ def main() -> int:
     ap.add_argument("module", nargs="?")
     ap.add_argument("test", nargs="?")
     ap.add_argument("--out")
+    ap.add_argument("--claims", action="store_true", help="the summary's claims instead of the established results")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--time-limit", type=int, default=TIME_LIMIT)
     a = ap.parse_args()
@@ -192,12 +264,11 @@ def main() -> int:
         got.pop("functions")
         print(json.dumps(dict(got, **{"class": class_of(got["parts"])}), indent=1))
         return 0
-    t = table(a.jobs, a.time_limit)
+    t = claims_table(a.jobs, a.time_limit) if a.claims else table(a.jobs, a.time_limit)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
             json.dump(t, f, indent=1, ensure_ascii=False)
-    for state, c in t["counts"].items():
-        print(state, dict(c))
+    print(json.dumps(t["counts"]))
     return 0
 
 

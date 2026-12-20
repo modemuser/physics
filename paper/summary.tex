@@ -32,6 +32,7 @@
 % link: Birge ratio | status/codata.html
 % link: proven in Lean 4 | proofs.html
 % link: one ledger | ledger.html
+% link: the questions paper | questions.html
 % link: the quark masses | article.html#sec:masses--the-quarks-colour-and-the-clock-of-two
 % link: Not yet reached | article.html#what-is-put-in-and-what-is-not-reached--what-is-not-reached
 We continue the Dynkin diagram of $E_8$ node by node.
@@ -40,13 +41,15 @@ Below nine nodes every turn closes and what is kept is a whole count of ticks, e
 At nine the form is degenerate, and there the modem, a device of modulation and projection, turns that ratio of counts into a velocity $u$, a latitude $\theta$ and a rapidity $\eta$, $u=\omega-\alpha=\sin\theta=\tanh\eta$.
 % claim: the form is degenerate at nine | physics.tests.test_paper::test_det_of_En_is_9_minus_n_CRY_1346_1437
 % claim: the modem's rapidity | physics.tests.test_paper::test_hinge_identities_CRY_1508
-At twelve, what stands perpendicular to $E_8$ has signature $(3,1)$: spacetime, spanned by four null links on which a quantum walk has Dirac's mass shell.
+Twelve is set by the three observed directions of space: there, what stands perpendicular to $E_8$ has signature $(3,1)$: spacetime, spanned by four null links on which a quantum walk has Dirac's mass shell.
+Spacetime is thus not inside $E_8$, and the theorem of Distler and Garibaldi against gravity inside $E_8$ does not apply.
 % claim: signature (3,1) at twelve | physics.tests.test_paper::test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511
 % claim: signature (3,1) at twelve | physics.tests.laws.test_laws::test_CRY_130_three_directions_one_time
 % claim: four null links | physics.tests.test_paper::test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512
 % claim: Dirac's mass shell | physics.tests.laws.test_laws::test_CRY_088_dirac
 
 One turn of the nine reflections of affine $E_8$, the tick, sorts the 240 roots into the multiplets and charges of the standard model.
+The charges are counts of bits, each on one of the tick's clocks.
 % number: 240 | physics.math.e8:len(ROOTS)
 % claim: the tick sorts the 240 roots into multiplets | physics.tests.test_paper::test_who_sits_in_each_class_particles_CRY_1509
 % claim: the tick sorts the 240 roots into multiplets | physics.tests.observer.test_textbook_labels::test_every_root_has_a_textbook_name
@@ -61,12 +64,12 @@ Its clocks of 2, 3 and 5 together give trinification, with $\sin^2\theta_W = 3/8
 % claim: trinification | physics.tests.modem.translation.test_trinification::test_each_family_is_one_weight_and_one_twenty_seven
 % claim: sin^2 theta_W = 3/8 at unification | physics.tests.modem.translation.test_trinification::test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths
 
-Read through the modem as a clock and a ruler, the counts give Schwarzschild's metric, light bending, the perihelion advance and Tolman's law.
+Gravity is the share of ticks that carry a bit, varying from place to place: read through the modem as a clock and a ruler, it gives Schwarzschild's metric, light bending, the perihelion advance and Tolman's law.
 % claim: Schwarzschild's metric | physics.tests.laws.test_laws::test_CRY_188_schwarzschild_from_the_shares
 % claim: light bending | physics.tests.laws.test_laws::test_CRY_086_light_bending
 % claim: the perihelion | physics.tests.laws.test_laws::test_CRY_144_perihelion_advance
 % claim: Tolman's law | physics.tests.laws.test_laws::test_CRY_111_tolmans_law
-Imposing $\delta Q = T\,dS$ on every local horizon gives Einstein's equations with $8\pi G$.
+Imposing $\delta Q = T\,dS$ on every local horizon, as Jacobson did, gives Einstein's equations with $8\pi G$.
 % number: 8\pi | physics.observer.spacetime.jacobson:einstein_coefficient()
 % claim: Einstein's equations from delta Q = T dS | physics.tests.observer.spacetime.test_jacobson::test_einstein_from_horizons
 % claim: 8 pi G | physics.tests.observer.spacetime.test_jacobson::test_clausius_on_a_local_horizon_gives_eight_pi_G
@@ -121,7 +124,12 @@ At the far end stands water: on the same net, ten electrons around an oxygen and
 % claim: water is bent | physics.tests.observer.molecules.test_water::test_water_is_bent_at_bond_length
 
 The exact statements, from the counting below the modem to Schwarzschild's metric and Tsirelson's bound, are proven in Lean 4; the rest is computed and tested in code.
-What we put in is counted once, in one ledger.
+What we put in is counted once, in one ledger of 150 settings: 26 put in, 20 ans\"atze, 23 interpretations, 47 borrowed laws, and the rest given, found or numerical.
+% number: 150 | physics.config:sum(counts_by_kind().values())
+% number: 26 | physics.config:counts_by_kind()["put in"]
+% number: 20 | physics.config:counts_by_kind()["ansatz"]
+% number: 23 | physics.config:counts_by_kind()["interpretation"]
+% number: 47 | physics.config:counts_by_kind()["borrowed"]
 % claim: what we put in is counted once | physics.tests.test_config::test_put_ins_and_constants_live_in_config
 Not yet reached, each a failing test that states its target: the quark masses, Cabibbo's angle, the binding energies of the light nuclei, the electron's anomalous moment, and others listed below.
 % not yet: the quark masses | physics.tests.observer.particles.test_colour_table::test_T1_the_down_quark_ratios
@@ -129,3 +137,6 @@ Not yet reached, each a failing test that states its target: the quark masses, C
 % not yet: Cabibbo's angle | physics.tests.modem.translation.test_angular_momentum::test_the_cabibbo_angle_comes_from_the_package
 % not yet: the binding energies of the light nuclei | physics.tests.observer.nuclei.force.test_force::test_the_swap_gives_the_light_nuclei_bindings
 % not yet: the electron's anomalous moment | physics.tests.observer.particles.test_anomalous_moment::test_target_the_one_loop_coefficient_is_schwingers
+One failure stands against measurement: a fourth generation, which the Higgs data and the count of light neutrinos exclude.
+We predict nothing new yet, beyond what the structure already fixes, such as the dark sphere: the aim is first to reach all that is established.
+The objections a referee raises first are answered in the questions paper.

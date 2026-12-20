@@ -6,7 +6,7 @@ Package: `physics/observer/spacetime/higher.py` (`landing_speed_squared_by_share
 
 ## Why
 
-Tom, 20 Dec: the ratio 16/3 was found and then left; if it is true it says how mass leaks over from the other link
+20 Dec: the ratio 16/3 was found and then left; if it is true it says how mass leaks over from the other link
 sets, so what mass is, and may inform how particles get their masses. Equal content in every set is assumed until an
 outlier such as the Bullet Cluster needs more.
 
@@ -42,5 +42,5 @@ and a sum of j of a set's own links: no hit. The landings have Q = 49/169, 29/98
 
 - The 53 sets sharing two links or fewer: their new links also land cold, and by the mass law they weigh 124/3. That
   they weigh nothing is still the one rule ONE-426 priced and did not add. The target stays an expected failure.
-- Equal content in every set: assumed (Tom, 20 Dec).
+- Equal content in every set: assumed (20 Dec).
 - The families have no place on the links yet: Koide's vector was put on three links by hand, not by the package.

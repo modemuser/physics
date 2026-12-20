@@ -50,4 +50,4 @@ I first said the mean over our places would cut the 53. It does not: over a box 
   compare: a reading, not in the package. The target stays an expected failure.
 - The planes, lines and point pass through the origin all sets share. What a pile-up there is, and whether it is
   seen, is open.
-- Equal content in every set: assumed (Tom, 20 Dec).
+- Equal content in every set: assumed (20 Dec).

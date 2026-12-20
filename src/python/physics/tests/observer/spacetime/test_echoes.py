@@ -45,8 +45,8 @@ def _c() -> float:
 
 def test_no_significant_echoes() -> None:
     """(a) LVK: no significant echoes (Abbott et al., PRD 103, 122002 (2021), arXiv:2010.14529, Sec. VII.B and Table X;
-    Westerweck et al. 2018). Abbott et al. 2021 reports log10 Bayes factors (not an amplitude bound): combined -5.02
-    over 31 GWTC-2 BBH events, highest single-event 0.17 (GW190915A), below the O1 detection threshold ~2.48 (FAP <=
+    Westerweck et al. 2018). Abbott et al. 2021 reports log10 Bayes factors (not an amplitude bound) for
+    31 GWTC-2 BBH events, highest single-event 0.17 (GW190915A), below the O1 detection threshold ~2.48 (FAP <=
     3e-7). At its default setting (echo_surface='none'), the package emits zero echoes."""
     first = echoes.echo_amplitudes(M=1.0, n=1)[0]
     assert first == 0.0

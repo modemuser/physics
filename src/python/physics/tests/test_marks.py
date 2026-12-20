@@ -234,6 +234,31 @@ def disagreements() -> list[str]:
     return out
 
 
+DIGITS = re.compile(r"^Computed,? in digits")
+
+
+def exact_said_of_digits() -> list[str]:
+    """Marks whose letter C (computed exactly) stands on a record whose statement opens 'Computed in digits'."""
+    recs = records()
+    out = []
+    for rel, line, body, _lead in marks():
+        for g in groups(body):
+            if not re.match(r"^C(?:\s|$)", g):
+                continue
+            ids = [i for i in ID.findall(g) if i in recs and DIGITS.match(recs[i].get("statement", ""))]
+            if ids:
+                out.append(f"{rel}:{line}: [{g}] says computed exactly; computed in digits: {', '.join(ids)}")
+    return out
+
+
+def test_no_mark_says_exact_of_a_record_computed_in_digits() -> None:
+    """Target 3, finer (a hostile read of the note, 20 Dec): the registry's status 'computed' holds both the exact and
+    the digits; a record says which in its statement's first words. A mark C on a record computed in digits claims more
+    than the record: it is D."""
+    bad = exact_said_of_digits()
+    assert not bad, "marks that say computed exactly of a record computed in digits, " + _say(bad)
+
+
 def _say(bad: list[str]) -> str:
     return f"{len(bad)}:\n  " + "\n  ".join(bad[:40]) + ("\n  ..." if len(bad) > 40 else "")
 

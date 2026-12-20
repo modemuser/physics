@@ -40,7 +40,8 @@ def test_the_core_and_the_extended_storeys() -> None:
 
 def test_only_the_chronon_the_holon_and_the_modem_are_named() -> None:
     """The storey names used for exploring are retired: E1 the chronon, E8 the holon, E9 the modem; every other storey
-    is plain E_n, and no retired name stands anywhere on the sheet."""
+    is plain E_n, and no retired name stands anywhere on the sheet.
+    Pure numerics (10.8 s cold): renders the full machine sheet including the CPT mirror sweep table."""
     assert M.NAMES == {1: "chronon", 8: "holon", 9: "the modem"}
     tex = M.render()
     for word in OBSOLETE:

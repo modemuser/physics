@@ -255,7 +255,8 @@ def waves() -> FL.Waves:
 # ------------------------------------------------------------------------------------------------- 1. continuity, momentum
 def test_continuity_and_the_three_momenta_are_kept_in_the_far_view() -> None:
     """LL secs. 1, 7: in the gas with meetings the count, the three components of the momentum and the energy are kept
-    exactly in total, and the density's long wave obeys d n_k/dt = -i k j_k (to O(k v))."""
+    exactly in total, and the density's long wave obeys d n_k/dt = -i k j_k (to O(k v)).
+    Pure numerics (62.0 s cold): 3D lattice walker fluid conservation-law time evolution."""
     w = waves()
     assert w.meetings > 1000 and w.scatterings > 100
     assert np.abs(w.total_momentum - w.total_momentum[0]).max() < 1e-8
@@ -268,7 +269,8 @@ def test_continuity_and_the_three_momenta_are_kept_in_the_far_view() -> None:
 def test_pascals_law_at_rest() -> None:
     """LL sec. 2: at rest the stress is one pressure, Pi = p 1: in the Juttner gas on the net (sums over the zone)
     isotropic to 1e-6 (the zone's quadrature is good to about 5e-8 where the boundary weighs in), and in the simulated
-    gas, relaxed from two beams along x, isotropic within three standard errors."""
+    gas, relaxed from two beams along x, isotropic within three standard errors.
+    Pure numerics (10.7 s cold): 3D lattice walker fluid equilibration from two counter-propagating beams."""
     for m in (0.0, 0.1):
         pi = FL.stress_at_rest(T_LOW, m)
         assert np.abs(pi - pi[0, 0] * np.eye(3)).max() < 1e-6 * T_LOW, pi
@@ -397,7 +399,8 @@ def test_the_gas_relaxes_to_juttner() -> None:
                   "the box holds are not long enough for one nu; run 2739 predicted one nu within 15 per cent")
 def test_a_shear_wave_decays_with_one_viscosity() -> None:
     """LL sec. 15: the transverse momentum's long waves decay as exp(-nu k^2 t), one nu at k1 and 2 k1 within 15 per
-    cent."""
+    cent.
+    Pure numerics (63.4 s cold): 3D lattice walker fluid shear-wave relaxation simulation across two wavevectors."""
     w = waves()
     n1, n2 = w.nu
     assert n1 > 0 and n2 > 0

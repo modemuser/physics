@@ -434,7 +434,8 @@ else:
 
 def test_a_changed_order_is_not_answered_from_a_cache() -> None:
     """Target 2: for each pinned cached function, the value under config.override(reflection_order=o), after a call
-    in the written order filled the cache, is the value of a fresh process started in the order o"""
+    in the written order filled the cache, is the value of a fresh process started in the order o.
+    Pure numerics (10.6 s cold): spawns fresh Python subprocesses verifying cache isolation across changed config orders."""
     o = json.dumps(CHANGED[0])
     warm, fresh = _run(_PINS, json.dumps(PINS), o, "override"), _run(_PINS, json.dumps(PINS), o, "fresh")
     stale = sorted(k for k in fresh if warm[k] != fresh[k])

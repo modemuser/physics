@@ -52,7 +52,8 @@ def test_nist_helium_and_lithium_tables() -> None:
 
 
 def test_small_box_walkers_match_exact_grid() -> None:
-    """L=12 alpha=0.25 CT-GFMC walkers reproduce feynman_kac.helium_exact_grid within statistical tolerance."""
+    """L=12 alpha=0.25 CT-GFMC walkers reproduce feynman_kac.helium_exact_grid within statistical tolerance.
+    Pure numerics (10.1 s cold): stochastic Monte Carlo walker sampling matched against exact-grid helium."""
     exact12 = feynman_kac.helium_exact_grid(12, config.get("fk_alpha"))
     w_1s2 = manybody.run_ct_gfmc_walkers(
         12, 2, config.get("fk_alpha"), "1s2", n_e=2, n_walkers=1200, t_burn_ry=2.0, t_meas_ry=4.0, seed=11
@@ -147,7 +148,8 @@ def test_the_helium_exchange_splits_reach_nist_he_i() -> None:
 def test_lithiums_third_electron_goes_to_2s_as_in_nist() -> None:
     """Target: NIST Li I's ground configuration 1s^2 2s. Fast level-1 pin (L = 24 alpha -> 0 sweep) of SLOW
     test_ONE_031_lithium_three_walkers_2s_shell (run 2264, ONE-031): with the swap sign the third walker leaves
-    1s for 2s (2S < 2P < 4S); without it the three collapse into 1s^3 below 2S."""
+    1s for 2s (2S < 2P < 4S); without it the three collapse into 1s^3 below 2S.
+    Pure numerics (13.2 s cold): stochastic Monte Carlo many-body walker runs comparing Li 1s^2 2s, 1s^2 2p, and 1s^3."""
     li = _lithium_sweep()
     assert len(li["sweep"]) == len(_SMALL_LI)
     for pt in li["sweep"]:

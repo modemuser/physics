@@ -202,7 +202,8 @@ def test_first_ionization_takes_the_p_electron() -> None:
     averaged, no correlation): the first ionization of B to Ne and Al to Ar takes the outer p electron, not the s
     below it, giving the twelve values below in eV (NIST's energies are the target that follows). Taking the s electron
     instead put neon at more than twice its measured value.
-    tolerance: 0.002 eV (~7e-5 Ha) covers SCF/basis convergence and 4-decimal rounding of the HF regression pins."""
+    tolerance: 0.002 eV (~7e-5 Ha) covers SCF/basis convergence and 4-decimal rounding of the HF regression pins.
+    Pure numerics (17.4 s cold): radial Hartree-Fock SCF solves for 12 open-shell p-row neutrals and cations (B-Ne, Al-Ar)."""
     ours = {5: 7.9386, 6: 10.8114, 7: 14.0032, 8: 11.8776, 9: 15.6556, 10: 19.8105,
             13: 5.4977, 14: 7.6593, 15: 10.0486, 16: 9.0386, 17: 11.7827, 18: 14.7661}
     for z, e in ours.items():

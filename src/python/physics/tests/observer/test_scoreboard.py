@@ -166,7 +166,8 @@ def test_each_measured_value_is_the_data_modules() -> None:
 
 def test_each_compared_row_names_a_test_that_exists_and_its_call_reproduces_it() -> None:
     """A row of a compared class (HITS_AND_MISSES) names the test that compares it (module::function under physics.tests)
-    and the package function it calls; calling it again gives the row's value."""
+    and the package function it calls; calling it again gives the row's value.
+    Pure numerics (22.2 s cold): cold build of all five scoreboard datasets (CODATA, PDG, NIST, IAEA, Planck) and AST/call replay (down from 33.8 s)."""
     board = _board()
     seen: dict[str, object] = {}
     for r in board.table():
@@ -345,7 +346,8 @@ def test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion() -
     size; the scale alpha^2 m_e/2 from alpha and m_e (config hydrogen_scale). Against the same 66 rows the rms falls
     from the ground's Lamb shift (0.27 cm^-1) to 1.3e-5 cm^-1, the median from 2.5e-6 to 1.28e-11 (the largest
     4.9e-10, 5d), and 33 of 66 come within NIST's error (run 2703: 27; run 2704: 31, before the levels kept their
-    digits, run 2709); the target, every row, stays in test_binding."""
+    digits, run 2709); the target, every row, stays in test_binding.
+    Pure numerics (47.9 s cold): QED Lamb-shift and Bethe-logarithm evaluations across 66 NIST H I levels."""
     board = _board()
     s = board.deviation_summary("NIST", board.HYDROGEN_QED_LAWS, kinds=("H I",))
     lens = board.deviation_summary("NIST", board.HYDROGEN_LAWS, kinds=("H I",))

@@ -87,7 +87,8 @@ def test_net_atom_core_deepens_the_ground_by_half():
 # ------------------------------------------------------------------------------------------------ holds (config cascade, slow)
 
 def test_config_cascade_moves_net_atom_and_score():
-    """Changing eps or net_potential in config cascades cleanly through info.py and atom_targets.score() (SLOW)."""
+    """Changing eps or net_potential in config cascades cleanly through info.py and atom_targets.score() (SLOW).
+    Pure numerics (16.7 s cold): 3D L=64 Grassmann PCG net-atom solves under overridden config potential (down from 20.9 s)."""
     base_a01 = atom_targets.score()[0][4]
     with config.override(eps=0.5):
         half_a01 = atom_targets.score()[0][4]

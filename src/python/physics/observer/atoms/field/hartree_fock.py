@@ -49,6 +49,7 @@ class Basis:
         self.t, self.h, self.r, self.w = self.grid.t, self.grid.h, self.grid.r, self.grid.w
         self.zetas = zeta_min * (zeta_max_per_z * z / zeta_min) ** (np.arange(n_basis) / (n_basis - 1))
         self._per_l: dict[int, dict[str, np.ndarray]] = {}
+        self._rk_cache: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
 
     def l(self, l: int) -> dict[str, np.ndarray]:
         if l not in self._per_l:
@@ -113,26 +114,50 @@ def _hartree(b: Basis, rho: np.ndarray) -> np.ndarray:
 
 def _yk(b: Basis, f: np.ndarray, k: int) -> np.ndarray:
     """Y^k(r) = r^-(k+1) integral_0^r r'^k f + r^k integral_r^inf r'^-(k+1) f, row by row."""
-    r, w = b.r, b.w
-    a = f * (r ** k * w)
+    rk = b._rk_cache.get(k)
+    if rk is None:
+        r, w = b.r, b.w
+        r_k = r ** k
+        r_m = r ** (-(k + 1))
+        rk = (r_k, r_m, r_k * w, r_m * w)
+        b._rk_cache[k] = rk
+    r_k, r_m, rw_k, rw_m = rk
+    a = f * rw_k
     inner = np.cumsum(a, axis=-1) - 0.5 * a
-    c = f * (r ** (-(k + 1)) * w)
+    c = f * rw_m
     outer = np.cumsum(c[..., ::-1], axis=-1)[..., ::-1] - 0.5 * c
-    return inner * r ** (-(k + 1)) + outer * r ** k
+    return inner * r_m + outer * r_k
+
+
+def _solve_direct(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, damp: float = 0.5,
+                  max_iter: int = 300, basis: Basis | None = None, relativistic: bool = False) -> dict[str, Any]:
+    """Reference Hartree-Fock solver without closed-shell spin symmetry."""
+    return _solve_impl(z, config, tol=tol, damp=damp, max_iter=max_iter, basis=basis,
+                       relativistic=relativistic, use_spin_symmetry=False)
 
 
 def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, damp: float = 0.5,
           max_iter: int = 300, basis: Basis | None = None, relativistic: bool = False) -> dict[str, Any]:
     """The Hartree-Fock field of the configuration (spherical ensemble, spin by spin); total energy and orbitals.
     relativistic: the one-electron part is Dirac's equation, spin-free (dirac_one_electron; run 2342)."""
+    return _solve_impl(z, config, tol=tol, damp=damp, max_iter=max_iter, basis=basis,
+                       relativistic=relativistic, use_spin_symmetry=True)
+
+
+def _solve_impl(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, damp: float = 0.5,
+                max_iter: int = 300, basis: Basis | None = None, relativistic: bool = False,
+                use_spin_symmetry: bool = True) -> dict[str, Any]:
     b = basis or (Basis(z, n_basis=46, zeta_max_per_z=30.0, relativistic=True) if relativistic else Basis(z))  # number: the basis's largest exponent per Z, a numerics setting of the Gaussian basis
     shells = parse(config)
     ls = sorted({sh[1] for sh in shells})
     channels = [(l, s) for l in ls for s in (0, 1) if any(sh[1] == l and sh[2 + s] > 0 for sh in shells)]
     occ = {(l, s): [(n, sh[2 + s]) for n, ll, *_ in shells for sh in [next(x for x in shells if x[0] == n and x[1] == ll)]
                     if ll == l and sh[2 + s] > 0] for (l, s) in channels}
+    spin_paired = use_spin_symmetry and all(occ.get((l, 0)) == occ.get((l, 1)) for l in ls)
+    active_channels = [(l, 0) for l in ls if (l, 0) in occ] if spin_paired else channels
+    spin_mult = 2.0 if spin_paired else 1.0
     coef: dict[tuple[int, int], np.ndarray] = {}
-    for (l, s) in channels:                                          # start: the bare nucleus
+    for (l, s) in active_channels:                                   # start: the bare nucleus
         B = b.l(l)
         e, y = np.linalg.eigh(B["X"].T @ B["h"] @ B["X"])
         coef[(l, s)] = B["X"] @ y
@@ -142,11 +167,11 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
     eps: dict[tuple[str, int], float] = {}
     for it in range(max_iter):
         orb: list[tuple[int, int, float, np.ndarray]] = []          # (l, spin, q, P on the grid)
-        for (l, s) in channels:
+        for (l, s) in active_channels:
             chi = b.l(l)["chi"]
             for n, q in occ[(l, s)]:
                 orb.append((l, s, q, coef[(l, s)][:, n - l - 1] @ chi))
-        rho = sum(q * P * P for _, _, q, P in orb)
+        rho = spin_mult * sum(q * P * P for _, _, q, P in orb)
         v_h = _hartree(b, rho)
         energy = 0.5 * float(np.sum(rho * v_h * b.w))
         # Same-spin pairs inside a partly filled subshell (l > 0): the spherical ensemble lets q electrons meet
@@ -159,17 +184,18 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
                 continue
             dens = P * P
             alpha = 0.5 * q * (q - 1) - 0.5 * q * q * (2 * l) / (2 * l + 1)   # the ensemble's F0: Hartree less k = 0 exchange
-            pot = alpha * _yk(b, dens, 0)
-            energy += alpha * float(np.sum(dens * _yk(b, dens, 0) * b.w))
+            yk0 = _yk(b, dens, 0)
+            pot = alpha * yk0
+            energy += spin_mult * alpha * float(np.sum(dens * yk0 * b.w))
             for k in range(2, 2 * l + 1, 2):
                 a = three_j_squared(l, k, l)
                 beta = -0.5 * q * (q - 1) * (2 * l + 1) / (2 * l) * a + 0.5 * q * q * a
                 yk = _yk(b, dens, k)
                 pot = pot + beta * yk
-                energy += beta * float(np.sum(dens * yk * b.w))
+                energy += spin_mult * beta * float(np.sum(dens * yk * b.w))
             v_corr[(l, s)] = v_corr.get((l, s), 0) + (2.0 / q) * pot
         F_new: dict[tuple[int, int], np.ndarray] = {}
-        for (l, s) in channels:
+        for (l, s) in active_channels:
             B = b.l(l)
             chi = B["chi"]
             J = (chi * b.w * v_h) @ chi.T
@@ -185,12 +211,12 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
             K = 0.5 * (K + K.T)
             for n, q in occ[(l, s)]:
                 c = coef[(l, s)][:, n - l - 1]
-                energy += q * float(c @ B["h"] @ c) - 0.5 * q * float(c @ K @ c)
+                energy += spin_mult * (q * float(c @ B["h"] @ c) - 0.5 * q * float(c @ K @ c))
             F = B["h"] + J - K
             if (l, s) in v_corr:
                 F = F + (chi * b.w * v_corr[(l, s)]) @ chi.T
             F_new[(l, s)] = F if (l, s) not in F_old else damp * F + (1 - damp) * F_old[(l, s)]
-        for (l, s) in channels:
+        for (l, s) in active_channels:
             X = b.l(l)["X"]
             e, y = np.linalg.eigh(X.T @ F_new[(l, s)] @ X)
             coef[(l, s)] = X @ y
@@ -202,6 +228,17 @@ def solve(z: int, config: dict[str, tuple[float, float]], tol: float = 1e-9, dam
         e_old = energy
     else:
         raise RuntimeError(f"Z = {z} {config}: the field did not settle")
+    if spin_paired:
+        for l, _ in active_channels:
+            coef[(l, 1)] = coef[(l, 0)]
+            F_new[(l, 1)] = F_new[(l, 0)]
+            for n, _ in occ[(l, 0)]:
+                eps[(f"{n}{'spdf'[l]}", 1)] = eps[(f"{n}{'spdf'[l]}", 0)]
+        orb = []
+        for (l, s) in channels:
+            chi = b.l(l)["chi"]
+            for n, q in occ[(l, s)]:
+                orb.append((l, s, q, coef[(l, s)][:, n - l - 1] @ chi))
     return {"E": energy, "eps": eps, "iterations": it + 1, "basis": b, "coef": coef, "occ": occ, "orbitals": orb,
             "v_h": v_h, "fock": F_new}
 

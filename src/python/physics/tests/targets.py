@@ -120,6 +120,15 @@ def same_up_to_rounding(a: object, b: object, rel: float = 1e-9) -> bool:  # num
     return a == b
 
 
+def shallow_checkout() -> bool:
+    """Whether this checkout lacks the repository's history (CI's test jobs fetch one commit): a test of the history
+    returns 'skip' there and runs wherever the history is."""
+    import subprocess
+    root = pathlib.Path(__file__).resolve().parents[4]
+    got = subprocess.run(["git", "-C", str(root), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+    return got.returncode != 0 or got.stdout.strip() == "true"
+
+
 def run_module(namespace: dict) -> int:
     """Run every test_ function of a module: 'ok', 'xfail' (with the reason) or 'FAIL'; exit 1 on any FAIL."""
     failed = 0

@@ -298,16 +298,24 @@ def _get_mirror_context() -> _MirrorContext:
     qs = rng.uniform(-1.3, 1.3, (8, 3))
     u_ref = _u_batch(qs, 0.5)
 
-    def _mirror_op(diag_xyz: tuple[int, int, int]) -> FloatArray:
+    def _mirror_op(diag_xyz: tuple[int, int, int], sign: int) -> FloatArray:
+        """The mirror on the sixteen components. The intertwiner gives it up to a sign (a mirror of a spinor has
+        none of its own), and the solver's sign differs from one processor to another; a flipped mirror renames the
+        sectors, and on a small grid the sectors differ by per cents. So the sign is fixed here: r.D.r has the sign
+        asked for, r = (1, 2, ..., 16), the convention the runs were made with (run 2265)."""
         rot = np.diag(np.asarray(diag_xyz, dtype=np.float64))
         _, _, d_mat, err = _solve_intertwiner(u_ref, _u_batch(qs @ rot.T, 0.5), 16)
         assert err < 1e-12, err
         phase = (np.trace(d_mat @ d_mat) / 16.0) ** 0.5
-        return np.asarray((d_mat / phase).real, dtype=np.float64)
+        d = np.asarray((d_mat / phase).real, dtype=np.float64)
+        r = np.arange(1.0, d.shape[0] + 1.0)
+        along = float(r @ d @ r)
+        assert abs(along) > 1.0, along                       # far from zero: the sign is read safely
+        return d if along * sign > 0 else -d
 
-    dmx = _mirror_op((-1, 1, 1))
-    dmy = _mirror_op((1, -1, 1))
-    dmz = _mirror_op((1, 1, -1))
+    dmx = _mirror_op((-1, 1, 1), +1)
+    dmy = _mirror_op((1, -1, 1), -1)
+    dmz = _mirror_op((1, 1, -1), +1)                         # its sign is set below, by the product of the three
 
     e_p = np.ones(8, dtype=np.float64) / math.sqrt(8.0)
     e_flat = np.zeros((16, 2), dtype=np.float64)

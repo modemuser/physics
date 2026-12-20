@@ -77,8 +77,11 @@ def test_import_relation_classification_and_unlinked_clusters() -> None:
     assert tc.classify_import_relation("physics.c", "physics.d", fwd) == "unlinked"
 
 
-def test_temporal_coupling_data_pinned() -> None:
+def test_temporal_coupling_data_pinned() -> str | None:
     """Live `temporal_coupling.analyze()` and `sims/run2795/temporal_coupling.json` satisfy Tornhill thresholds and cluster invariants."""
+    from physics.tests.targets import shallow_checkout
+    if shallow_checkout():
+        return "skip"                             # the couplings are counted over the commits of the history
     tc = _load_tool()
     live = tc.analyze()
     assert TEMPORAL_JSON.is_file(), f"missing {TEMPORAL_JSON}"
@@ -101,6 +104,7 @@ def test_temporal_coupling_data_pinned() -> None:
         assert reg["n_records_with_multi_mods"] > 0 and reg["n_pairs"] == len(reg["pairs"]) > 0, label
 
     assert live["git_package"]["n_commits_kept"] >= data["git_package"]["n_commits_kept"]
+    return None
 
 
 def main() -> int:

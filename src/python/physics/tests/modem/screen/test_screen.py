@@ -612,3 +612,9 @@ def test_unseen_direction_and_tick_level_two_views() -> None:
         for t in range(6)
     ])
     assert p4_stack.rank() == 8
+
+
+if __name__ == "__main__":
+    for name in sorted(n for n in globals() if n.startswith("test_")):
+        globals()[name]()
+        print(f"ok  {name}")

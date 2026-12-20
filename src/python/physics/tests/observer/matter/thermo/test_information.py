@@ -278,3 +278,9 @@ def test_jaynes_maxent_at_and_above_the_uniform_mean() -> None:
     inverted = information.maxent_from_mean(levels, 2.5)
     assert abs(inverted["mean_E"] - 2.5) < 1e-9 and inverted["eps_implied"] < 0.0
     assert inverted["probs"][3] > inverted["probs"][0]
+
+
+if __name__ == "__main__":
+    for name in sorted(n for n in globals() if n.startswith("test_")):
+        globals()[name]()
+        print(f"ok  {name}")

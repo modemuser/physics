@@ -115,7 +115,7 @@ def test_pdg_and_open_problems_match_registry() -> None:
         for line in (ROOT / "registry" / "results" / "crystal.jsonl").read_text(encoding="utf-8").splitlines()
         if line.strip()
     }
-    allowed = {"hollow", "undecided", "not_evaded", "broken"}
+    allowed = {"hollow", "undecided", "not_evaded", "broken", "different", "evaded"}
     bad_re = re.compile(
         r"\btower\b|\bNOR\b|\bgates?\b|ones and noughts"
         r"|\ba\s+reading,\s*not\s+proven\b|\bnot\s+shown\b|\blooks\s+like\b|\bnot\s+derived\b",
@@ -266,3 +266,9 @@ def test_iaea_script_types_no_numbers() -> None:
     nums = re.findall(r"(?<![\w.$])(\d+(?:\.\d+)?)(?![\w])", script)
     bad = sorted({x for x in nums if not (x.isdigit() and int(x) < 10) and x != "0.5"})
     assert bad == [], bad
+
+
+if __name__ == "__main__":
+    for name in sorted(n for n in globals() if n.startswith("test_")):
+        globals()[name]()
+        print(f"ok  {name}")

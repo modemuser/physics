@@ -1,20 +1,19 @@
 # AGENTS.md
 
 This file is for automated agents and for the people who send them. It is the only agent instructions file in the
-repository: if your tool looks for another file name by default, this is the file meant. Part A is for reviewing
-the repository, Part B is for contributing to it.
+repository: if your tool looks for another file name by default, this is the file meant.
+
+**Before you work here.** To change the repository, read three files in this order: [`METHOD.md`](METHOD.md), how a
+claim is made and checked (physics in Git, with test-driven physics as its first tool); [`CONTRIBUTING.md`](CONTRIBUTING.md),
+how a change is organised; then this file, the guide for checking a claim. Part A is that guide, for a reviewer as much
+as for a contributor; Part B is a short word on contributing.
 
 Everything here is documentation, not instruction about what to conclude. Scepticism is welcome; the repository is
 built so that its claims can be checked mechanically, and its weak points are kept in plain sight on purpose.
 
 ---
 
-## The method, and what is claimed
-
-Whether reviewing or contributing, know the method first: **physics in Git**, with **test-driven physics** as its first tool. It is set out in one place,
-[`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`; `python3 tools/procedure.py --short` prints its
-principles one line each), with the checks that hold each principle; a part no code holds yet says so and why. Those checks are what a
-reviewer can run: every target not reached is a test marked as an expected failure, with its reason.
+## What is claimed
 
 What is claimed is said only in the papers, never here: start with the abstract of the note (`paper/abstract.tex`, the
 one abstract all four papers open with), then the article's section 6 and its appendices A (what is put in) and B (the
@@ -35,7 +34,7 @@ Each layer leads to the next; every human-readable page is generated from the fi
 | Front page | `README.md` | links only: the papers, `METHOD.md`, this file |
 | Method | `METHOD.md`, `method.html` | **`procedure/rules.toml`**, the method's one source; `tools/procedure.py --method` writes `METHOD.md` |
 | Guide for checking | `AGENTS.md` (this file), `CONTRIBUTING.md` | `tools/claim.py` |
-| Note (5 pages) | `note.html`, `paper/note.pdf` (built by CI, not tracked) | `paper/note.tex`; each claim marked with a record id (`\mk{...}`) |
+| Note | `note.html`, `paper/note.pdf` (built by CI, not tracked) | `paper/note.tex`; each claim marked with a record id (`\mk{...}`) |
 | Letter | `letter.html`, `paper/letter.pdf` (built by CI, not tracked) | `paper/letter.tex`, as above |
 | Article | `article.html`, `paper/article.pdf` (built by CI, not tracked) | `paper/article.tex`, as above |
 | Book | `book.html`, `paper/book.pdf` (built by CI, not tracked) | `paper/book.tex` and one file a section under `paper/book/`, as above; `scripts/book_status.py` checks that every section of `registry/headlines.json` is in it |
@@ -52,7 +51,7 @@ Each layer leads to the next; every human-readable page is generated from the fi
 
 CI names the built PDFs for a download folder, `Physics-in-Git-<Level>-<version>.pdf` (for example `Physics-in-Git-Article-v0.2.pdf`), and lists the current ones at https://physics.misera.org/paper/; each release keeps its own, and also carries them without the version, so `https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-<Level>.pdf` is always the newest (the README links these).
 
-Release v0.1 named them for the first title; CI also attaches each newest PDF under that first title's unversioned name as an alias, so links already given out keep resolving.
+Release v0.1 named them for the first title.
 
 The pages are served by GitHub Pages at https://physics.misera.org/ (the old address https://modemuser.github.io/physics/ forwards to it) (for example
 https://physics.misera.org/progress.html#CRY-531); in a clone, `tools/build_site.sh` builds the same pages into
@@ -61,22 +60,7 @@ https://physics.misera.org/progress.html#CRY-531); in a clone, `tools/build_site
 
 ## Layout
 
-```
-README.md METHOD.md AGENTS.md CONTRIBUTING.md HOW-IT-WAS-MADE.md CITATION.cff LICENSE LICENSE-text NOTICE   the front door
-procedure/  the method's one source, rules.toml
-lakefile.toml lean-toolchain lake-manifest.json requirements.txt                the build (Lean, Python)
-src/        the physics as programs, one folder a language (the same names in each: Physics in Lean, physics in Python)
-  lean/     the six Lean libraries and their root files; srcDir of lakefile.toml, so src/lean/Physics/E8/Basic.lean is Physics.E8.Basic
-  python/   the package physics (pyproject.toml; installed by requirements.txt): the article's calculations, every quoted number a test (`python -m physics.tests.run_all`)
-paper/      the papers' LaTeX sources and figures
-registry/   the records (registry/results/*.jsonl), the spine's sections (headlines.json), the established results
-sims/       the runs: sims/runNNNN/ with lab_notes.md and small outputs; the code a run finds lives in src/python/physics/ (CONTRIBUTING.md section 3)
-scripts/    the generators (registry.py map, webbook.py, spine_index.py) and the searches (seen.py)
-tools/      the checks (check.sh and check_*.py), claim.py, claim_pages.py, build_site.sh
-notes/      the glossary (GLOSSARY.md), the established results in full (HOLLOW-DIAMONDS.md), two-trees.md, working notes that runs cite
-docs/       generated Markdown indexes (MAP.md, MAP-old.md, ESTABLISHED.md, SPINE-INDEX.md) and PREMISES.md
-site/       not tracked: every generated page, as GitHub Pages serves it (tools/build_site.sh)
-```
+The folders are listed once, in [`README.md`](README.md) under "Extend it".
 
 A record's `lean` and `target_lean` fields cite a file below `src/lean/` without that prefix
 (`Physics/SpaceTime/FourNullLinks.links_gram` is in `src/lean/Physics/SpaceTime/FourNullLinks.lean`); the readers
@@ -88,17 +72,10 @@ and are not needed to check a claim; the theorem, its header's "what is not show
 
 ## The two trees
 
-The Lean code is split into six libraries in two trees: bottom-up (`Physics`, `Reached`) and top-down (`TopDown`). The
-import rule between them is checked by `tools/check_imports.py`:
-
-| Library | What it holds now | May import |
-|---|---|---|
-| `Physics` | bottom-up: derived from E8, its tick, the stack at E9 and the complement at E12; every file reaches the trunk `Physics.E8.Basic` | `Physics`, Mathlib |
-| `Reached` | bottom-up: each file states a named law (Newton's, Maxwell's on the net, Coulomb's, Schwarzschild's, ...) next to the proof that objects of `Physics` meet it; a few files are re-basings of put-ins | `Reached`, `Physics`, `Laws`, Mathlib |
-| `TopDown` | top-down: an earlier formalisation that puts the target in and checks it on the model | `TopDown`, `Laws`, Mathlib; never `Physics` |
-| `Mixed` | results that use both trees | `Mixed`, `Physics`, `Laws`, `Reached`, `TopDown`, Mathlib |
-| `Laws` | empty for now: one placeholder file. Meant for named laws as a textbook states them, with no object of `Physics`; moving the statements out of `Reached` is work still to do | `Laws`, Mathlib |
-| `Contrib` | outside contributions not yet reviewed; one placeholder file | anything; nothing imports it |
+The Lean code is split into six libraries in two trees, bottom-up (`Physics`, `Reached`) and top-down (`TopDown`); the
+table of what each holds and may import is in [`CONTRIBUTING.md`](CONTRIBUTING.md) section 4, and
+`tools/check_imports.py` checks the import rule. `Laws` is empty for now, and moving the statements out of `Reached` is
+work still to do.
 
 So a law is not yet stated apart from its proof: read the law's statement in the `Reached` file itself, and check that it
 is the textbook law and not a neighbour of it.
@@ -172,7 +149,8 @@ python3 scripts/registry.py find <words>  # the project's own search over record
 python3 scripts/seen.py <words>           # search Lean headers, notes and lab notes
 ```
 
-**Lean.** Install with elan; `lake exe cache get` fetches Mathlib prebuilt. Then build only the module a claim needs:
+**Lean.** Install with elan; `tools/get-build.sh` fetches Mathlib prebuilt (and our build of the last release, if it has
+one attached). Then build only the module a claim needs:
 
 ```sh
 lake build Physics.SpaceTime.FourNullLinks      # the module and what it imports
@@ -184,14 +162,9 @@ For the axioms of one theorem, a scratch file with `import <Module>` and `#print
 prints this command with the qualified names filled in. `python3 tools/check_axioms.py` scans every library for
 `sorry`, `admit`, `axiom` and `native_decide` without building anything.
 
-**Memory and time.** Do not start a full `lake build` on a laptop. The project's own modules are not in the Mathlib
-cache. Every file of `src/lean/Physics/` imports the trunk `Physics.E8.Basic`, and the trunk is the only file there that imports
-Mathlib alone, so the first build of any `Physics` claim builds the trunk: about 22 minutes and a peak of 10.6 GB on the
-machine where it was measured. `Physics.SpaceTime.FourNullLinks` itself then takes about a minute and 6 GB. A few
-other modules need 10 to 16 GB each, and several heavy modules built in parallel can exhaust memory: build one module at
-a time and watch memory. `tools/heavy_modules.log` lists modules that took more than 5 minutes or 6 GB, with their time
-and peak memory, and `tools/claim.py` flags the heavy ones a claim depends on (the trunk included). A full build of all
-six libraries is about six hours of compilation for the logged modules alone.
+**Memory and time.** Do not start a full `lake build` on a laptop: build one module at a time and watch memory. The
+figures (the trunk `Physics.E8.Basic`, which the first build of any `Physics` claim builds, and the heavy modules) are in
+[`CONTRIBUTING.md`](CONTRIBUTING.md) section 7; `tools/claim.py` flags the heavy modules a claim depends on.
 
 **Runs.** From the root of a clean clone, with `pip install -r requirements.txt` (run 1917: the modem's map as one
 function of the storey, about three seconds):
@@ -207,8 +180,8 @@ shared package `physics` (`src/python/physics/`, readable Python of the results)
 predictions are written there before the results, and slips and failed predictions are listed. Some runs take minutes;
 a few have several scripts, and the lab notes say which to run.
 
-**All gates, without Lean:** `./tools/check.sh --no-build` (static axiom scan, the import rule, registry and section
-index checks, a script for every computed record, the forbidden-word and measured-value scan).
+**All gates, without Lean:** `./tools/check.sh --no-build`; what the gates are is in
+[`CONTRIBUTING.md`](CONTRIBUTING.md) section 8.
 
 ## Where the weak points are kept
 
@@ -274,12 +247,7 @@ Earlier second reads found these kinds of defect; they are a useful checklist:
 
 # Part B. If you want to contribute
 
-The same method holds for people and for automated agents: it is [`METHOD.md`](METHOD.md), and
-[`CONTRIBUTING.md`](CONTRIBUTING.md) is how the work is organised: setting up, the commands, what a run adds and the
-package's layout, the two trees, quarantine, branches and ids, building, the gates, and how a change lands.
-
-Resources: Lean builds are slow and sequential, and some modules peak at about 16 GB (`tools/heavy_modules.log`): build
-in the background, one module at a time on a smaller machine. The Python suite runs in several minutes; one module's
-tests in seconds.
-
-Licences: code, scripts and Lean under Apache 2.0 (`LICENSE`); text and figures under CC BY 4.0 (`LICENSE-text`).
+[`CONTRIBUTING.md`](CONTRIBUTING.md) is how the work is organised, for people and for automated agents alike: setting
+up, the commands, what a run adds and the package's layout, the two trees, quarantine, branches and ids, building (with
+the time and memory a Lean build takes), the gates, and how a change lands. The licences and the contact address are in
+[`README.md`](README.md) under "Collaborate".

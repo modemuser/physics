@@ -1,12 +1,11 @@
 # Contributing to `physics`
 
-The method is **physics in Git**, with **test-driven physics** as its first tool, and it holds for people and for automated agents alike. It is set out in one
-place, [`METHOD.md`](METHOD.md) (generated from `procedure/rules.toml`), with the checks that hold each principle; this
-file says only how the work is organised: how to set up, which commands to run, where things go and how a change lands. [`AGENTS.md`](AGENTS.md) gives the
-registry's vocabulary and a protocol for reviewing a claim.
+The method, **physics in Git** with **test-driven physics** as its first tool, is in [`METHOD.md`](METHOD.md). This
+file says only how the work is organised: how to set up, which commands to run, where things go and how a change lands.
+[`AGENTS.md`](AGENTS.md) gives the registry's vocabulary and a protocol for reviewing a claim.
 
-A question about a claim goes in an issue, a broader one in the Discussions. For what does not fit either, write to
-physics (at) misera (dot) org.
+A question about a claim goes in an issue, a broader one in the Discussions. For what does not fit either, the contact
+address is in [`README.md`](README.md).
 
 ## 1. Set up
 
@@ -37,8 +36,9 @@ A run adds or changes a module of the package, with its tests, and keeps its own
     registry/results/<rope>.jsonl one record a claim (schema in registry/README.md)
 
 Check that a run's number is free before creating its folder. The physics goes into the package with its tests; the
-run folder keeps the notes and small outputs only, and a script stays there only when its notes say why. A target not
-reached is marked with `expected_failure(reason)` from `physics/tests/targets.py`.
+run folder keeps the notes and small outputs only, and a script stays there only when its notes say why. How a
+target not reached is kept is [`METHOD.md`](METHOD.md#rule-1), section 1; its mark is `expected_failure(reason)` from
+`physics/tests/targets.py`.
 
 **The package, by its sides.** `physics/sides.py` says which side each module stands on, by its top folder, and what it
 may read (`test_sides` enforces it): `physics/math` (E8, its lattices and counts; reads nothing of physics),

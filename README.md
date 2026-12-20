@@ -36,7 +36,8 @@ With Python 3.10 or later (CI uses 3.11):
 
 ```sh
 git clone https://github.com/modemuser/physics && cd physics
-pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate   # a virtual environment, suggested
+pip install -r requirements.txt             # from the clone's root
 cd src/python
 python -m physics.tests.test_sides          # one module's tests: seconds
 python -m physics.tests.run_all             # the whole suite: several minutes
@@ -69,8 +70,8 @@ time on a laptop: [`CONTRIBUTING.md`](CONTRIBUTING.md) section 7 says how long a
 The lines above are the abstract. Each longer text says the same with more of the detail; the web pages at
 <https://physics.misera.org/> are the same text as the PDFs, with live figures.
 
-0. **The summary**, the results at a glance, opens [the note](https://physics.misera.org/note.html).
-1. **The note**, the shortest, read on its own: [the page](https://physics.misera.org/note.html) or
+1. **The note**, the shortest, read on its own; it opens with the summary, the results at a glance:
+   [the page](https://physics.misera.org/note.html) or
    [the PDF](https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-Note.pdf).
 2. **The letter**, the whole line in short, with its equations: [the page](https://physics.misera.org/letter.html) or
    [the PDF](https://github.com/modemuser/physics/releases/latest/download/Physics-in-Git-Letter.pdf).
@@ -95,8 +96,8 @@ Beside them:
 
 ## Extend it
 
-A new piece of physics starts as a target: a published law or a measured table, written as a test with its source,
-run and seen to fail, and only then the physics in the package. [`CONTRIBUTING.md`](CONTRIBUTING.md) says how: setting
+A new piece of physics starts as a target; the steps are in [`METHOD.md`](METHOD.md#rule-1), section 1.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) says how the work is organised: setting
 up, the commands, what a run adds, the records and their numbers, the two Lean trees, building on a laptop. Where
 things are:
 
@@ -104,6 +105,8 @@ things are:
 README.md METHOD.md CONTRIBUTING.md AGENTS.md HOW-IT-WAS-MADE.md   the front door
 CITATION.cff LICENSE LICENSE-text NOTICE                           citing and licences
 lakefile.toml lean-toolchain lake-manifest.json requirements.txt   the build (Lean, Python)
+pyrightconfig.json                                                 the type checker's settings
+.github/    the CI workflows (ci.yml, issues.yml)
 procedure/  the method's one source, rules.toml (METHOD.md is generated from it)
 src/        the physics as programs, one folder a language:
   python/   the package physics: math, machine, modem, observer, and its tests (physics/tests)
@@ -119,6 +122,7 @@ tools/      the checks (tools/check.sh), claim lookup, the commit tool, the site
 notes/      the glossary, the established results in full, working notes
 docs/       generated Markdown indexes (MAP.md, ESTABLISHED.md, SPINE-INDEX.md, ...) and PREMISES.md
 holodeck/   parked: an earlier viewer, kept, not built
+sandbox/    one standalone page, the layered screen (tools/layers_3d.py); not on the site
 site/       not tracked: every generated page (tools/build_site.sh)
 ```
 

@@ -3,8 +3,9 @@
 # Installed by tools/install_hooks.sh as .git/hooks/pre-push. Runs before every `git push`:
 #   1. no path under private/ or tools/migrate/, and no CLAUDE.local.md, is tracked;
 #   2. the forbidden-word scan over the tracked files (tools/check_forbidden.py);
-#   3. only main and release tags (v*) on main's line are pushed: older local branches and tags may hold history
-#      that was never meant to leave this machine.
+#   3. main is never pushed: work leaves on a feature or fix branch and reaches main by a pull request. A branch must
+#      grow from main's first commit (older local branches may hold history that was never meant to leave this
+#      machine); a release tag (v*) must be on main's line as the remote has it.
 # To push anyway (never for a public remote): git push --no-verify.
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
@@ -13,17 +14,20 @@ ZERO=0000000000000000000000000000000000000000
 while read -r LREF LSHA RREF RSHA; do
   [ -z "${LREF:-}" ] && continue
   [ "$LSHA" = "$ZERO" ] && continue            # a deletion
+  MAIN="$(git rev-parse --verify -q refs/remotes/origin/main || git rev-parse refs/heads/main)"
   case "$RREF" in
-    refs/heads/main) ;;
+    refs/heads/main)
+      echo "pre-push: refused. main is never pushed: push a branch and open a pull request." >&2; exit 1 ;;
+    refs/heads/*)
+      if ! git merge-base --is-ancestor "$(git rev-list --max-parents=0 "$MAIN" | tail -1)" "$LSHA"; then
+        echo "pre-push: refused. $RREF does not grow from main's first commit." >&2; exit 1
+      fi ;;
     refs/tags/v*)
-      if ! git merge-base --is-ancestor "$(git rev-parse "$LSHA^{commit}")" "$(git rev-parse refs/heads/main)"; then
+      if ! git merge-base --is-ancestor "$(git rev-parse "$LSHA^{commit}")" "$MAIN"; then
         echo "pre-push: refused. Tag $RREF is not on main's line." >&2; exit 1
       fi ;;
-    *) echo "pre-push: refused. Only main and release tags (v*) on main are pushed, not $RREF." >&2; exit 1 ;;
+    *) echo "pre-push: refused. Only branches and release tags (v*) are pushed, not $RREF." >&2; exit 1 ;;
   esac
-  if [ "$RREF" = refs/heads/main ] && ! git merge-base --is-ancestor "$(git rev-list --max-parents=0 refs/heads/main | tail -1)" "$LSHA"; then
-    echo "pre-push: refused. What is pushed as main does not grow from main's first commit." >&2; exit 1
-  fi
 done
 TRACKED="$(git ls-files -- private tools/migrate CLAUDE.local.md)"
 if [ -n "$TRACKED" ]; then

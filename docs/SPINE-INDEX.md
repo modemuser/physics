@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2598 records on the new map; 2598 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2599 records on the new map; 2599 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -2625,7 +2625,7 @@ Claims cite: `CRY-174`, `CRY-786`, `CRY-160`, `CRY-787`, `CRY-745`, `CRY-737`.
 - ■ `CRY-1264` 2026-12-05 In Lean: for 0 < m < pi/2 a body released at rest at lapse N_0 turns back at N_turn = N_0 m/(pi - m), with 0 < N_turn < N_0; released from N (not cited by the section)
 - ■ `CRY-1356` 2026-12-06 In Lean: the clock ratio of two heights is N1/N2 = exp(2(phi2 - phi1)) and chains; with the rest energy defined as E = m N (E = m at phi = 0 (not cited by the section)
 
-**Computed** (13)
+**Computed** (14)
 
 - ▣ `CRY-586` 2026-12-01 Does the walk fall at the rate the counts imply? Passive side a/a_N = nu cot(nu): the equivalence principle at leading order, broken by 1 -  (not cited by the section)
 - ▣ `CRY-1205` 2026-12-05 The fall from rest on the walk with the clock and the ruler, in closed form: v^2 = 1 - sin^2 m / sin^2(m N_0/N); Einstein's 1 - (N/N_0)^2 as (not cited by the section)
@@ -2640,6 +2640,7 @@ Claims cite: `CRY-174`, `CRY-786`, `CRY-160`, `CRY-787`, `CRY-745`, `CRY-737`.
 - ▣ `CRY-1446` 2026-12-07 On the queue chain a holding kick that cancels the fall reads 0.93 to 0.99 of the inertial force, and the weight over geometric inertia foll (not cited by the section)
 - ▣ `CRY-1448` 2026-12-07 At one place a tick on a chain of S psi^2 places per link, light goes at 1/psi^2 with no shift of its frequency, and a massive walker falls  (not cited by the section)
 - ▣ `CRY-1449` 2026-12-07 A pair of walkers bouncing between walls a fixed number of links apart slows as 1/psi^2 (0.771 against 0.778) and drifts inward 1.8 links, w (not cited by the section)
+- ▣ `ONE-531` 2026-12-20 Antimatter falls as matter does: the massive walk's two branches, +omega (the particle) and -omega (its antiparticle), dropped at rest in th (not cited by the section) [also: reversing-the-turn]
 
 **Open questions and leads** (4)
 

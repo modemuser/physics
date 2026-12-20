@@ -344,5 +344,351 @@
         }
       }
     ]
+  },
+  {
+    "version": "v0.1-1795-gaf51b53ab",
+    "totals": {
+      "observations": {
+        "reached": 48,
+        "in_part": 49,
+        "not_yet": 112,
+        "total": 209
+      },
+      "laws": {
+        "reached": 35,
+        "in_part": 25,
+        "not_yet": 64,
+        "total": 124
+      },
+      "tables": {
+        "reached": 58,
+        "in_part": 2583,
+        "input": 30,
+        "not_yet": 6394,
+        "total": 9035
+      }
+    },
+    "fields": [
+      {
+        "field": "The roots of E8: what the chronon passes",
+        "slug": "the-roots-of-e8-what-the-chronon-passes",
+        "observations": {
+          "reached": 1,
+          "in_part": 1,
+          "not_yet": 1,
+          "total": 3
+        },
+        "laws": {
+          "reached": 0,
+          "in_part": 1,
+          "not_yet": 2,
+          "total": 3
+        }
+      },
+      {
+        "field": "The tick: one loop of nine reflections",
+        "slug": "the-tick-one-loop-of-nine-reflections",
+        "observations": {
+          "reached": 0,
+          "in_part": 0,
+          "not_yet": 3,
+          "total": 3
+        }
+      },
+      {
+        "field": "The day: thirty ticks, kinds and charges",
+        "slug": "the-day-thirty-ticks-kinds-and-charges",
+        "observations": {
+          "reached": 0,
+          "in_part": 4,
+          "not_yet": 6,
+          "total": 10
+        },
+        "laws": {
+          "reached": 1,
+          "in_part": 0,
+          "not_yet": 2,
+          "total": 3
+        }
+      },
+      {
+        "field": "Generations",
+        "slug": "generations",
+        "observations": {
+          "reached": 2,
+          "in_part": 1,
+          "not_yet": 2,
+          "total": 5
+        },
+        "laws": {
+          "reached": 1,
+          "in_part": 2,
+          "not_yet": 4,
+          "total": 7
+        }
+      },
+      {
+        "field": "A frame: the holon",
+        "slug": "a-frame-the-holon",
+        "observations": {
+          "reached": 2,
+          "in_part": 1,
+          "not_yet": 1,
+          "total": 4
+        }
+      },
+      {
+        "field": "E9, the modem: from counting to measuring",
+        "slug": "e9-the-modem-from-counting-to-measuring",
+        "observations": {
+          "reached": 0,
+          "in_part": 2,
+          "not_yet": 0,
+          "total": 2
+        },
+        "laws": {
+          "reached": 1,
+          "in_part": 0,
+          "not_yet": 0,
+          "total": 1
+        }
+      },
+      {
+        "field": "Spacetime: E10 to E12",
+        "slug": "spacetime-e10-to-e12",
+        "observations": {
+          "reached": 5,
+          "in_part": 2,
+          "not_yet": 16,
+          "total": 23
+        },
+        "laws": {
+          "reached": 5,
+          "in_part": 3,
+          "not_yet": 1,
+          "total": 9
+        }
+      },
+      {
+        "field": "The storeys above",
+        "slug": "the-storeys-above",
+        "observations": {
+          "reached": 1,
+          "in_part": 0,
+          "not_yet": 0,
+          "total": 1
+        }
+      },
+      {
+        "field": "Matter on the four links",
+        "slug": "matter-on-the-four-links",
+        "observations": {
+          "reached": 4,
+          "in_part": 1,
+          "not_yet": 3,
+          "total": 8
+        },
+        "laws": {
+          "reached": 1,
+          "in_part": 0,
+          "not_yet": 4,
+          "total": 5
+        }
+      },
+      {
+        "field": "Quantum mechanics: the walk",
+        "slug": "quantum-mechanics-the-walk",
+        "observations": {
+          "reached": 7,
+          "in_part": 5,
+          "not_yet": 12,
+          "total": 24
+        },
+        "laws": {
+          "reached": 14,
+          "in_part": 8,
+          "not_yet": 7,
+          "total": 29
+        }
+      },
+      {
+        "field": "Electromagnetism and light",
+        "slug": "electromagnetism-and-light",
+        "observations": {
+          "reached": 0,
+          "in_part": 3,
+          "not_yet": 14,
+          "total": 17
+        },
+        "laws": {
+          "reached": 0,
+          "in_part": 4,
+          "not_yet": 0,
+          "total": 4
+        }
+      },
+      {
+        "field": "Gravitation",
+        "slug": "gravitation",
+        "observations": {
+          "reached": 13,
+          "in_part": 8,
+          "not_yet": 19,
+          "total": 40
+        },
+        "laws": {
+          "reached": 12,
+          "in_part": 5,
+          "not_yet": 18,
+          "total": 35
+        }
+      },
+      {
+        "field": "Atomic and nuclear physics",
+        "slug": "atomic-and-nuclear-physics",
+        "observations": {
+          "reached": 7,
+          "in_part": 18,
+          "not_yet": 13,
+          "total": 38
+        },
+        "tables": [
+          {
+            "key": "nist",
+            "label": "NIST",
+            "reached": 33,
+            "in_part": 46,
+            "input": 1,
+            "not_yet": 135,
+            "not_yet_raw": 134,
+            "total": 214
+          },
+          {
+            "key": "iaea",
+            "label": "IAEA",
+            "reached": 21,
+            "in_part": 2520,
+            "input": 2,
+            "not_yet": 2822,
+            "not_yet_raw": 2820,
+            "total": 5363
+          }
+        ]
+      },
+      {
+        "field": "Particle physics: the masses",
+        "slug": "particle-physics-the-masses",
+        "observations": {
+          "reached": 2,
+          "in_part": 1,
+          "not_yet": 8,
+          "total": 11
+        },
+        "laws": {
+          "reached": 0,
+          "in_part": 1,
+          "not_yet": 2,
+          "total": 3
+        },
+        "tables": [
+          {
+            "key": "pdg",
+            "label": "PDG",
+            "reached": 3,
+            "in_part": 11,
+            "input": 1,
+            "not_yet": 3062,
+            "not_yet_raw": 3061,
+            "total": 3076
+          }
+        ]
+      },
+      {
+        "field": "Thermodynamics",
+        "slug": "thermodynamics",
+        "observations": {
+          "reached": 1,
+          "in_part": 0,
+          "not_yet": 5,
+          "total": 6
+        },
+        "laws": {
+          "reached": 0,
+          "in_part": 1,
+          "not_yet": 6,
+          "total": 7
+        }
+      },
+      {
+        "field": "Cosmology: the universe as a whole",
+        "slug": "cosmology-the-universe-as-a-whole",
+        "observations": {
+          "reached": 2,
+          "in_part": 1,
+          "not_yet": 7,
+          "total": 10
+        },
+        "laws": {
+          "reached": 0,
+          "in_part": 0,
+          "not_yet": 12,
+          "total": 12
+        },
+        "tables": [
+          {
+            "key": "planck",
+            "label": "Planck",
+            "reached": 0,
+            "in_part": 1,
+            "input": 0,
+            "not_yet": 26,
+            "not_yet_raw": 26,
+            "total": 27
+          }
+        ]
+      },
+      {
+        "field": "The constants",
+        "slug": "the-constants",
+        "laws": {
+          "reached": 0,
+          "in_part": 0,
+          "not_yet": 6,
+          "total": 6
+        },
+        "tables": [
+          {
+            "key": "codata",
+            "label": "CODATA",
+            "reached": 1,
+            "in_part": 5,
+            "input": 26,
+            "not_yet": 349,
+            "not_yet_raw": 323,
+            "total": 355
+          }
+        ]
+      },
+      {
+        "field": "Negative results",
+        "slug": "negative-results",
+        "observations": {
+          "reached": 1,
+          "in_part": 1,
+          "not_yet": 0,
+          "total": 2
+        }
+      },
+      {
+        "field": "Relatives in print",
+        "slug": "relatives-in-print",
+        "observations": {
+          "reached": 0,
+          "in_part": 0,
+          "not_yet": 2,
+          "total": 2
+        }
+      }
+    ]
   }
 ]

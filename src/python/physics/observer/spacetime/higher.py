@@ -474,3 +474,71 @@ def landing_speed_squared_by_shared(what: str, k: int = E16 - RANK, m: int = LIN
         if out.setdefault(s, speed2) != speed2:
             raise ValueError(f"sets sharing {s} links land at different speeds")
     return out
+
+
+# -- where another set's places land (run 2803) -----------------------------------------------------------------------
+# A place of a set is a whole-number sum of its links. Landed on ours by the projection, a place of B has coefficients
+# M c on our links, M the landing matrix (a column for each link of B) and c whole numbers.
+
+def landing_matrix(B: Sequence[int], k: int = E16 - RANK, m: int = LINKS) -> list[list[Fraction]]:
+    """M with M[i][j] the coefficient on our link i of the landing of B's link j"""
+    A = tuple(range(m))
+    cols = [_project_k(k, _indicator(k, (j,)), A)[:m] for j in B]
+    return [[cols[j][i] for j in range(len(B))] for i in range(m)]
+
+
+def landing_rank(B: Sequence[int]) -> int:
+    """the number of independent directions of ours that B's places land on (exact, by elimination)"""
+    a = [row[:] for row in landing_matrix(B)]
+    rank = 0
+    for c in range(len(a[0])):
+        p = next((r for r in range(rank, len(a)) if a[r][c] != 0), None)
+        if p is None:
+            continue
+        a[rank], a[p] = a[p], a[rank]
+        for r in range(len(a)):
+            if r != rank and a[r][c] != 0:
+                f = a[r][c] / a[rank][c]
+                a[r] = [x - f * y for x, y in zip(a[r], a[rank])]
+        rank += 1
+    return rank
+
+
+def share_of_its_places_on_ours(B: Sequence[int]) -> Fraction | None:
+    """for a set landing on all four directions: |det M|, the share of its places that land on a place of ours when
+    every place of ours is among the landed ones (the landed places hold ours with index 1/|det M|); None when the
+    landing is many to one"""
+    if landing_rank(B) < LINKS:
+        return None
+    return abs(spacetime.det(landing_matrix(B)))
+
+
+def every_place_of_ours_is_reached(B: Sequence[int]) -> bool:
+    """whether each place of ours is the landing of a place of B: M c = e_i has a whole solution for each link of ours"""
+    M = landing_matrix(B)
+    if landing_rank(B) < LINKS:
+        return False
+    return all(x.denominator == 1
+               for i in range(LINKS) for x in _solve([row[:] for row in M], [Fraction(int(r == i)) for r in range(LINKS)]))
+
+
+def space_dimensions_reached() -> dict[int, int]:
+    """d -> how many of the other sets land on d directions of our space (and on our time): 3 is all of space, 2 a
+    plane, 1 a line, 0 a point"""
+    out: dict[int, int] = {}
+    for B in _others(E16 - RANK, LINKS):
+        d = landing_rank(B) - 1
+        out[d] = out.get(d, 0) + 1
+    return out
+
+
+def landings_on_a_box(B: Sequence[int], reach: int) -> dict[str, int]:
+    """counted, not by the determinant: over the places of B with every coefficient from -reach to reach, how many land
+    on a place of ours, on how many different places of ours, and the most on one"""
+    M = landing_matrix(B)
+    hits: dict[tuple[Fraction, ...], int] = {}
+    for c in itertools.product(range(-reach, reach + 1), repeat=len(B)):
+        p = tuple(sum((M[i][j] * c[j] for j in range(len(B))), Fraction(0)) for i in range(LINKS))
+        if all(x.denominator == 1 for x in p):
+            hits[p] = hits.get(p, 0) + 1
+    return {"on_ours": sum(hits.values()), "places_of_ours": len(hits), "most_on_one": max(hits.values())}

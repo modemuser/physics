@@ -286,6 +286,27 @@ def test_what_is_new_in_another_set_lands_cold_and_its_whole_body_lands_hot() ->
     assert abs(H.projected_mass_of_the_others() - 78.489) < 1e-3
 
 
+def test_only_the_sets_sharing_three_links_land_on_every_place_of_ours() -> None:
+    """Run 2803. A place of a set is a whole-number sum of its four links; it lands in ours by the projection. For a
+    set sharing three links the landing is one to one, the landed places hold ours with index 3 (one in three of its
+    places is a place of ours, the overlap 1/3 counted), and every place of ours is landed on exactly once. For a set
+    sharing two links, one, or none, the landing is many to one onto a plane, a line, a point of our space (with our
+    time): 36 planes, 16 lines, 1 point, and no place of ours off them is reached. So a content that is everywhere
+    in ours comes from the 16 sets alone; the other 53 are not weightless, they are somewhere."""
+    by_s: dict[int, set] = {}
+    for B in H._others(LINKS_E16, 4):
+        s = len(set(range(4)) & set(B))
+        by_s.setdefault(s, set()).add((H.landing_rank(B), H.share_of_its_places_on_ours(B), H.every_place_of_ours_is_reached(B)))
+    assert by_s == {3: {(4, Fraction(1, 3), True)}, 2: {(3, None, False)}, 1: {(2, None, False)}, 0: {(1, None, False)}}
+    assert H.space_dimensions_reached() == {3: 16, 2: 36, 1: 16, 0: 1}
+    assert all(H.share_of_its_places_on_ours(B) == H.set_overlap(B) for B in H._others(LINKS_E16, 4)
+               if H.landing_rank(B) == 4)
+    # counted on a box of places, not only by the determinant: one to one, and each place of ours once
+    assert H.landings_on_a_box((0, 1, 2, 4), 3) == {"on_ours": 1029, "places_of_ours": 1029, "most_on_one": 1}
+    assert H.landings_on_a_box((0, 1, 4, 5), 3)["most_on_one"] == 7
+    assert H.landings_on_a_box((4, 5, 6, 7), 3)["places_of_ours"] == 9
+
+
 def _planck_dark_to_ordinary() -> tuple[float, float]:
     """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (data.planck's default data combination), with its
     error from the two 68 per cent errors (their correlation left out)"""

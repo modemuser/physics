@@ -1302,7 +1302,7 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="GR geodesic motion (light bending, perihelion advance, gravitational redshift) from clock/ruler fields",
             kind="borrowed",
             used_by=("observer.spacetime.gravity.light_bending", "observer.spacetime.gravity.perihelion", "modem.translation.redshift",
-                     "observer.spacetime.jacobson.einstein_from_horizons"),
+                     "observer.spacetime.jacobson.einstein_from_horizons", "observer.quantum.antimatter.drop"),
             to_find="Clock N = alpha/omega and ruler psi^2 = (2 omega)^2 from the E9 hinge with harmonic excess u = M/(2 rho) (CRY-188, STA-034)",
         ),
         Setting(

@@ -188,6 +188,10 @@ PAPERS_PI_MARK = "# the paper's pi"
 
 # "tests/<path>: <the stripped line>" -> why the test keeps the paper's pi: an outside formula compared as written.
 PAPERS_PI: dict[str, str] = {
+    "tests/machine/test_published_relatives.py: assert abs(vals[-1] - 2 * math.cos(math.pi / DAY)) < TOL     # the paper's pi":
+        "the largest eigenvalue of E8's Cartan graph as published, 2 cos(pi/h) with h = 30, compared with the package's",
+    "tests/machine/test_published_relatives.py: steps = math.acos(max(-1.0, min(1.0, cosine))) * DAY / math.pi     # the paper's pi":
+        "the published fusion angles of the E8 mass spectrum in units of pi/h, compared as written",
     "tests/modem/demodulation/test_meeting_weights.py: want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / alpha     # the paper's pi":
         "Pirenne (1946), Ore and Powell (1949): the positronium rate ratio at leading order, 9 pi / (4 (pi^2 - 9)) alpha^-1, as published",
     "tests/modem/demodulation/test_meeting_headings.py: want = 9 * math.pi / (4 * (math.pi ** 2 - 9)) / _alpha_codata()     # the paper's pi":

@@ -283,7 +283,7 @@ def test_shear_modulus_of_the_coulomb_crystal() -> None:
     c' = (c11 - c12)/2 = A/2 = 0.02448861, and angle average mu_eff = (2 c' + 3 c44)/5 = 0.11945723.
     tolerance: 1e-6 covers the finite-difference strain step in S.shear_constants('bcc') (actual residuals 3.6e-7, 4.7e-7, 4.0e-7)."""
     from physics.data import published
-    factor = 0.5 * (3.0 / (8.0 * math.pi)) ** (1.0 / 3.0)
+    factor = 0.5 * (3.0 / (4.0 * alphabet.turn())) ** (1.0 / 3.0)
     c44_ref = published.value("baiko11_bcc_s1212") * factor
     c_prime_ref = 0.5 * published.value("baiko11_bcc_a") * factor
     mu_eff_ref = published.value("baiko11_bcc_mu_eff") * factor

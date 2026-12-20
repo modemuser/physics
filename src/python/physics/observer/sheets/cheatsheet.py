@@ -432,7 +432,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "screen": (r"open modes at a place: the ground multiplicities",
                    T + "observer/atoms/test_valence.py::test_open_modes_read_the_ground_multiplicities"),
         "lens": None,
-        "einstein": (r"Dirac lifts gold's ionization", T + "observer/atoms/field/test_field.py::test_ionization_of_silver_and_gold_with_dirac"),
+        "einstein": (r"Dirac lifts gold's ionization", T + "observer/atoms/field/test_field.py::test_target_ionization_of_silver_and_gold_with_dirac_is_nists"),
         "quantum": (r"the filling order builds itself; Hartree--Fock H to Ar", T + "observer/atoms/test_valence.py::test_the_order_builds_itself"),
         "statistical": (r"Thomas--Fermi $E_{\rm TF}\propto Z^{7/3}$ vs HF (TF borrowed); NIST shells $2,10,18,36,54,86$",
                         T + "observer/atoms/test_element_views.py::test_ONE_301_elements_statistical"),

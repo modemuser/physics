@@ -11,7 +11,7 @@ clock, against ALPHA-g.
 **Tested, and why.** The owner asked whether antimatter falls in the framework. Answered first by reasoning (the fall reads
 the clock at a place, not a charge; counts are never negative); this run does it properly.
 
-**Targets (written first, tests/observer/spacetime/test_antimatter.py).**
+**Targets (written first, tests/observer/quantum/test_antimatter.py).**
 - ALPHA-g: antihydrogen falls towards the Earth with (0.75 +- 0.13 (statistical + systematic) +- 0.16 (simulation)) g;
   no gravity has probability 2.9e-4; repulsive gravity of 1 g is ruled out (less than 1e-15). Anderson et al., Nature
   621, 716-722 (2023), doi:10.1038/s41586-023-06527-1. Read 20 Dec 2026 in the open-access full text (PMC10533407);
@@ -30,7 +30,7 @@ Before running.
    wide falls 6.4 per cent slower. The shortfall is the packet's spread of momenta.
 4. The ratio 1 lies within ALPHA-g's error. HELD: 1 against 0.75 +- 0.21 (errors in quadrature), 1.2 sigma.
 
-**Seen red.** The test module failed on import (no module physics.observer.spacetime.antimatter). Then two of six
+**Seen red.** The test module failed on import (no module physics.observer.quantum.antimatter). Then two of six
 tests failed (the ratio and the walk's weight) until the slip below was mended. Now 6 ok.
 
 **What was done.** One line of the net, the walk's step U(k) = [[cos m e^(-ik), -i sin m], [-i sin m, cos m e^(ik)]]

@@ -21,7 +21,7 @@ import math
 import sys
 
 from physics.data import published
-from physics.observer.spacetime import antimatter as A
+from physics.observer.quantum import antimatter as A
 from physics.tests.targets import run_module
 
 MASSES = (0.2, 0.5, 0.9)          # mass angles a tick; a known particle's is tiny, these show the walk's own correction

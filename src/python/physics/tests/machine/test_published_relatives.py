@@ -99,7 +99,7 @@ def test_e_the_masses_are_perron_frobenius() -> None:
     adjacency = 2 * np.eye(RANK) - np.asarray(e8.CARTAN, dtype=float)
     vals, vecs = np.linalg.eigh(adjacency)
     pf = np.abs(vecs[:, -1])
-    assert abs(vals[-1] - 2 * math.cos(math.pi / DAY)) < TOL
+    assert abs(vals[-1] - 2 * math.cos(math.pi / DAY)) < TOL     # the paper's pi
     assert np.allclose(sorted(pf / pf.min()), published, atol=1e-9)
     assert abs(ratios[1] - (1 + math.sqrt(5)) / 2) < 1e-9          # Zamolodchikov's m2 / m1, the golden ratio
 
@@ -114,7 +114,7 @@ def test_f_doreys_fusing_rule() -> None:
         assert vertex.ring_products(c, a, b)[p] == -1
         ma, mb, mk = mass[a], mass[b], mass[k]
         cosine = (mk * mk - ma * ma - mb * mb) / (2 * ma * mb)
-        steps = math.acos(max(-1.0, min(1.0, cosine))) * DAY / math.pi
+        steps = math.acos(max(-1.0, min(1.0, cosine))) * DAY / math.pi     # the paper's pi
         assert abs(steps - round(steps)) < 1e-6, (ma, mb, mk, steps)
     # every place where the ring product is -1 is a fusing, and nowhere else is the sum a root
     count = sum(1 for a in reps for b in reps for v in vertex.ring_products(c, a, b) if v == -1)

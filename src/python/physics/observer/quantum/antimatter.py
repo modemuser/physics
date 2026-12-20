@@ -1,5 +1,5 @@
 """Does antimatter fall? The walk's two branches dropped in the package's clock (run 2800). Chapter:
-tests/observer/spacetime/test_antimatter.py.
+tests/observer/quantum/test_antimatter.py.
 
 The massive walk has cos(omega) = cos(m) cos(phi) (observer.quantum.walk, CRY-623): at every momentum its phases come
 in pairs +omega and -omega. The branch +omega is the particle, the branch -omega its antiparticle (the root's
@@ -58,8 +58,8 @@ def branch_phases(k: Sequence[float], m: float) -> tuple[list[float], list[float
     """The massive walk's phases at momentum k that move with the mass, split by sign: (+omega's, -omega's)."""
     ph = [float(p) for p in walk.phases(walk.mass_tick(k, m))]
     edge = 1e-9
-    plus = [p for p in ph if edge < p < np.pi - edge]
-    minus = [p for p in ph if -np.pi + edge < p < -edge]
+    plus = [p for p in ph if edge < p < alphabet.half_turn() - edge]
+    minus = [p for p in ph if -alphabet.half_turn() + edge < p < -edge]
     return plus, minus
 
 
@@ -72,7 +72,7 @@ def shell_distance(k: Sequence[float], m: float) -> float:
 
 def _generator(m: float, sites: int) -> NDArray[np.complex128]:
     """H0 = i log U on a ring of places: U(k) = [[cos m e^(-ik), -i sin m], [-i sin m, cos m e^(ik)]]."""
-    ks = 2 * np.pi * np.fft.fftfreq(sites)
+    ks = alphabet.turn() * np.fft.fftfreq(sites)
     h = np.zeros((sites, 2, 2), dtype=np.complex128)
     for n, k in enumerate(ks):
         u = np.array([[np.cos(m) * np.exp(-I * k), -I * np.sin(m)], [-I * np.sin(m), np.cos(m) * np.exp(I * k)]])

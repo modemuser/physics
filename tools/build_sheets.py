@@ -35,10 +35,7 @@ from site_common import (  # noqa: E402
 )
 from site_words import sw, sw_html  # noqa: E402
 
-MATHJAX_HEAD = (
-    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
-    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
-)
+from site_common import MATHJAX_HEAD  # noqa: E402  (one setup of MathJax for every page)
 RECORD_LINK_RE = re.compile(r"^(CRY-\d+)$")
 
 

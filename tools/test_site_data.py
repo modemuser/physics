@@ -1617,13 +1617,31 @@ def check_start_here_card(site_dir: str) -> None:
 def check_book_mobile_overflow(site_dir: str) -> None:
     """Batch 19 (C): inline and display math and every book table stay scrollable within the 390 px viewport."""
     site_css = open(os.path.join(site_dir, "site.css"), encoding="utf-8").read()
-    m_mjx = re.search(r"(?:^|\n)mjx-container\s*\{([^}]*)\}", site_css)
-    assert m_mjx, "site.css missing bare mjx-container rule"
-    rule = m_mjx.group(1)
-    assert "max-width: 100%" in rule and "overflow-x: auto" in rule, (
-        f"bare mjx-container rule must bound and horizontally scroll inline equations: {rule!r}"
+    # The owner, 20 Dec: a formula with an exponent sat below the line. Every inline formula had been made a
+    # scrolling box centred on the line (vertical-align: middle). Now an inline formula sits on the baseline, and only
+    # one wider than its line (marked mjx-wide by the page's script once MathJax has set it) is bounded and scrolls.
+    m_wide = re.search(r"(?:^|\n)mjx-container\.mjx-wide\s*\{([^}]*)\}", site_css)
+    assert m_wide, "site.css missing the rule for an inline formula wider than its line (mjx-container.mjx-wide)"
+    rule = m_wide.group(1)
+    assert "max-width: 100%" in rule and "overflow-x: auto" in rule and "inline-block" in rule, (
+        f"the mjx-wide rule must bound and horizontally scroll a wide inline equation: {rule!r}"
     )
-    assert 'mjx-container:not([display="true"])' in site_css, "site.css missing inline mjx-container display rule"
+    for m in re.finditer(r"(?:^|\n)(mjx-container[^{\n]*)\{([^}]*)\}", site_css):
+        sel, body = m.group(1).strip(), m.group(2)
+        if "mjx-wide" in sel or '[display="true"]' in sel and ":not" not in sel:
+            continue
+        assert "vertical-align" not in body and "overflow" not in body, (
+            f"{sel}: an inline formula must stay on the baseline (no box that scrolls or is centred): {body!r}")
+    n_mathjax = 0     # the papers' pages are MathML, drawn by the browser; the others load MathJax
+    for dirpath, _dirs, files in os.walk(site_dir):
+        for fn in files:
+            if not fn.endswith(".html") or os.path.basename(dirpath) == "claims":
+                continue
+            txt = open(os.path.join(dirpath, fn), encoding="utf-8").read()
+            if "MathJax-script" in txt:
+                n_mathjax += 1
+                assert "mjx-wide" in txt, f"{os.path.join(dirpath, fn)}: loads MathJax without the script that marks a wide inline formula"
+    assert n_mathjax and "MathJax-script" in open(os.path.join(site_dir, "index.html"), encoding="utf-8").read()
     book_txt = open(os.path.join(site_dir, "book.html"), encoding="utf-8").read()
     unwrapped = [
         m.group(0)

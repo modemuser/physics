@@ -103,10 +103,7 @@ def _safe_debt_title(r: dict) -> str:
     return ""
 
 
-MATHJAX_HEAD = (
-    "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
-    "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
-)
+from site_common import MATHJAX_HEAD  # noqa: E402  (one setup of MathJax for every page)
 
 
 def status_subnav(current_key: str) -> str:

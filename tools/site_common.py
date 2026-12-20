@@ -276,10 +276,22 @@ def marks_for_tests(text: str, bare: bool = False) -> str:
     return text
 
 
+# Once MathJax has set the page: an inline formula wider than the block it stands in is marked mjx-wide (site.css
+# makes it a box that scrolls); every other inline formula stays on the baseline. Measured again when the window resizes.
+MATHJAX_WIDE_JS = (
+    "<script>addEventListener('load',function(){"
+    "var B='p,li,td,th,dd,dt,div,figcaption,blockquote,section,h1,h2,h3,h4';"
+    "var go=function(){document.querySelectorAll('mjx-container:not([display=\"true\"])').forEach(function(c){"
+    "c.classList.remove('mjx-wide');var p=c.closest(B);"
+    "if(p&&c.getBoundingClientRect().width>p.clientWidth){c.classList.add('mjx-wide');}});};"
+    "var wait=function(){var m=window.MathJax;"
+    "if(m&&m.startup&&m.startup.promise){m.startup.promise.then(go);}else{setTimeout(wait,200);}};"
+    "wait();addEventListener('resize',go);});</script>\n"
+)
 MATHJAX_HEAD = (
     "<script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] } };</script>\n"
     "<script id='MathJax-script' async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'></script>\n"
-)
+) + MATHJAX_WIDE_JS
 ANALYTICS_HOST = "physics.misera.org"
 ANALYTICS_BEACON_TOKEN = "dafdeb4866864bf490d131c04b0de113"
 ANALYTICS_HEAD = (
@@ -376,9 +388,9 @@ SITE_CSS_BODY = """\
   --sn-acc: #1e4b82;
   --sn-link: #1e4b82;
   --sb-within: #166534;
-  --sb-close: #1e4b82;
+  --sb-close: #2563eb;   /* light theme: a brighter blue than the links', so it stands apart from the dark green (the owner, 20 Dec) */
   --sb-missed: #b91c1c;
-  --sb-compared: #1e4b82;
+  --sb-compared: #2563eb;
   --sb-input: #6b21a8;
   --sb-neg-full: #0a4b84;
   --sb-neg-mid: #4a90c2;
@@ -1436,8 +1448,8 @@ p.author { color: var(--muted); font-style: italic; margin: 0 0 1.4rem; }
 .wb li { margin: .25em 0; }
 .wb .math.display { display: block; margin: .8em 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; padding: .15em 0; max-width: 100%; }
-mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; }
+/* an inline formula sits on the baseline; only one wider than its line (marked by MATHJAX_WIDE_JS) is a box that scrolls */
+mjx-container.mjx-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 .wb table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; border-top: 1.5px solid var(--rule-heavy); border-bottom: 1.5px solid var(--rule-heavy); font: 14.5px/1.45 var(--font-ui); }
 .wb th { font: 600 12px/1.35 var(--font-caps); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: left; border-bottom: 1px solid var(--rule-mid); vertical-align: bottom; padding: .42rem .65rem; }
 .wb td { vertical-align: top; padding: .42rem .65rem; border-bottom: 1px solid var(--line); }

@@ -772,10 +772,9 @@
   window.__mpStages = { at: stageAt, drawn: null };
   function drawStages() {
     const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stages")), SG = D.stages;
-    // a stage holds SG.ticks_per_stage ticks of the one clock, so the page's Speed sets the pace; in the first of them B's
-    // body and the shared slice move out from the origin and our space turns on
-    const tick = st.T + st.Y * D.spacetime.ticks, k0 = stageAt(Math.floor(tick / SG.ticks_per_stage)),
-      hold = Math.min(1, (tick % SG.ticks_per_stage) + st.within);     // out in the stage's first tick, then at rest
+    // one kind a tick of the one clock, so the page's Speed sets the pace; within the tick B's body and the shared
+    // slice move out from the origin and our space turns on
+    const tick = st.T + st.Y * D.spacetime.ticks, k0 = stageAt(tick), hold = st.within;
     const B = SG.stages[k0], A = new Set(SG.ours), Bs = new Set(B.links);
     // one colour for a link's part everywhere: shared with ours green, B's own orange, ours alone blue
     const SH = K.shown, BO = K.pos, AO = K.neg, col = SH;

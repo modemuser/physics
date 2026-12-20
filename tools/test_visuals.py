@@ -263,7 +263,7 @@ def test_the_stages_have_no_time_view() -> None:
 # ... and then just flip through the 5 categories. But actually now it's a bit too slow. So maybe it should be the same
 # speed as everything on the page, so you can use the speed slider."
 KIND_ORDER = [4, 3, 2, 1, 0]   # links shared with ours: all (ours itself), a sheet, a line, a point, none
-TURN_DEG_PER_S = (2, 30)       # the 3D view's turn at the page's default speed: slow enough to read, fast enough to see
+TURN_DEG_PER_S = (3, 30)       # the 3D view's turn at the page's default speed: slow enough to read, fast enough to see
 
 
 def _v2(kin: dict) -> "Fraction":
@@ -365,16 +365,15 @@ def test_the_stages_flip_through_the_five_kinds() -> str | None:
 
 
 def test_the_stages_keep_the_pages_pace() -> None:
-    """The stages run on the page's one clock, so the page's Speed control sets the pace, with no timer of the layer's
-    own. A stage holds four ticks (the owner, 20 Dec: "far too fast. Halve it, or better yet, quarter it"; one kind a
-    tick before), and the 3D view turns a quarter as fast, readable at the page's default speed."""
+    """One kind a tick of the page's one clock, so the page's Speed control sets the pace: no hold of several ticks and
+    no timer of the layer's own. The 3D view turns a little each tick, readable at the page's default speed."""
     js, fn = _js(), _fn("drawStages")
     sg = _data()["stages"]
-    assert sg["ticks_per_stage"] == 4, sg.get("ticks_per_stage")
-    assert "stageAt(Math.floor(tick / SG.ticks_per_stage))" in fn, "a stage holds SG.ticks_per_stage ticks of the one clock"
-    assert not re.search(r"setTimeout|setInterval|Date\.|performance\.", fn)
+    assert "hold_ticks" not in sg and "STAGE_HOLD_TICKS" not in (ROOT / "visuals" / "modem" / "build.py").read_text()
+    assert "hold_ticks" not in fn and not re.search(r"setTimeout|setInterval|Date\.|performance\.", fn)
     assert "const per = 1 / +speed.value;" in js, "the one clock: a tick lasts 1/speed seconds"
-    assert re.search(r"tick = st\.T \+ st\.Y \* D\.spacetime\.ticks\b", fn), "the stage is read from the one clock's tick"
+    assert re.search(r"tick = st\.T \+ st\.Y \* D\.spacetime\.ticks\b", fn) and "stageAt(tick)" in fn, \
+        "the stage is the one clock's tick"
     m = re.search(r"<input type='range' id='mp-speed'([^>]*)>", _page())
     speed = float(re.search(r"value='([^']+)'", m.group(1)).group(1))
     assert "SG.turn_per_tick" in fn and "st.within" in fn, "the 3D view turns smoothly through each tick"

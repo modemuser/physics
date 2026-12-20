@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: The switch
         id: switch
         env:
@@ -122,7 +122,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Install
         run: python3 -m pip install -r requirements.txt
       - name: Run this slice of the experiments
@@ -142,7 +142,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Install
         run: python3 -m pip install -r requirements.txt
       - name: Run every experiment at level 2
@@ -429,7 +429,7 @@ jobs:
           fetch-depth: 0   # the map's history and release status history read git log and tags
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: pandoc for the web book (the version the pages are built with locally; Ubuntu's is too old)
         run: |
           curl -sSfL -o /tmp/pandoc.deb https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-1-amd64.deb

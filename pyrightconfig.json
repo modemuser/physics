@@ -6,7 +6,7 @@
     "src/python",
     "tools"
   ],
-  "pythonVersion": "3.11",
+  "pythonVersion": "3.12",
   "typeCheckingMode": "basic",
   "reportMissingTypeStubs": "none",
   "reportArgumentType": "warning",

@@ -10,7 +10,7 @@ address is in [`README.md`](README.md).
 ## 1. Set up
 
     git clone https://github.com/modemuser/physics && cd physics
-    pip install -r requirements.txt          # the package physics and what it needs (Python 3.10 or later)
+    pip install -r requirements.txt          # the package physics and what it needs (Python 3.12 or later)
     tools/install_hooks.sh                   # the repository's git hooks
     tools/get-build.sh                       # only for Lean: Mathlib prebuilt, and our last release's build if attached
 

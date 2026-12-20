@@ -39,7 +39,7 @@ What is put in stands once, in `physics.config`.
 
 ## Use it
 
-With Python 3.10 or later (CI uses 3.11):
+With Python 3.12 or later (CI uses 3.12):
 
 ```sh
 git clone https://github.com/modemuser/physics && cd physics

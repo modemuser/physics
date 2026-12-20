@@ -1,0 +1,2 @@
+m_e = m_p/(6 pi^5) = 0.511009 MeV; alpha hbar c/u = 1.14194 MeV
+m_n - m_p = 3 m_e - alpha hbar c/(3 sqrt2 u) = 1.53303 - 0.26916 = 1.26387 MeV  (measured 1.29333)

@@ -1,0 +1,301 @@
+"""The pairing of a family's two hands: a rule fixed on the leptons, applied unchanged to the quarks (run 2576;
+exploring: a match is a guide).
+
+The pair. A Dirac mass joins a doublet's root a (left hand) to a singlet's root b (right hand) of the same charge. The
+package's own mass tables (observer.particles.masses.mass_tables) are e|L(-1), u|Q(2/3), d|Q(-1/3), and the day of the standing
+corners (masses.standing_day of the neutral L and Lbar, with the amplitudes the lifted tick carries) is the table's
+entry. A corner takes a line a to a + h when it meets a standing root h with <a, h> = -1 (modem.screen.feynman), so the
+table can join a to b only when b - a is a standing root: the Yukawa vertex as a root sum, a + h = b, <a, b> = 1.
+
+The rule (fixed on the leptons before the quark side was computed):
+    which pair   every (a, b) the lifted day's Dirac block joins (a non-zero entry); no family convention enters;
+    the angle    the pair fused into one vector (composites' whole rule): u = (E_e - E_o)/(E_e + E_o) of a + b, and
+                 Koide's delta = sigma_e sigma_o = (1 - u^2)/4, the product of the fused pair's side shares
+                 (not the tick shares alpha omega, which give 6/25 on the leptons: tests/modem/demodulation/test_two_pairs.py);
+    amplitude    two laws carried, both r = 1 on the leptons:
+                     triangle   r = 1 for every sector (three events of two round the triangle of families);
+                     shares     r^2 = sigma_+/(2 sigma_-) with the fused pair's side shares sigma_+- = (1 +- |u|)/2;
+    the scale    one relation among three masses on one tick: compared first at one scale (quark_angle's running).
+On the leptons the joined pairs are the 30 on different ring places, all at |u| = 1/3: delta = 2/9, r = 1.
+
+The form (quark_angle): sqrt(m_k) = A (1 + r sqrt2 cos(delta + 2 pi k/3)); the ratios to the heaviest mass do not
+depend on A, so (delta, r) predict two mass ratios a sector.
+"""
+from __future__ import annotations
+
+import math
+from collections import Counter
+from fractions import Fraction
+from functools import lru_cache
+
+import numpy as np
+
+from physics.math import alphabet
+from physics.modem import kind as P
+from physics.cache import disk_cache, freeze
+from physics.math.e8 import inner
+from physics.observer.particles import composites as C
+from physics.observer.particles import masses as Ms
+from physics.observer.particles import quark_angle as QA
+from physics.observer import dictionary
+
+SECTORS = {"leptons": "e|L", "up": "u|Qu", "down": "d|Qd"}       # sector -> the package's Dirac table
+BRANCHES = {"leptons": ("leptons",), "up": ("up", "minus_up"), "down": ("down", "minus_down")}
+R_LAWS = ("triangle", "shares")
+SCALES = ("common", "quoted")
+ENTRY_TOL = 10 ** -9                                              # an entry of the day is zero below this
+
+
+# ------------------------------------------------------------------------------------------------ the pairs
+
+@disk_cache
+def _standing() -> frozenset:
+    return frozenset(Ms.standing_higgs())
+
+
+@disk_cache
+def _day() -> np.ndarray:
+    return freeze(Ms.standing_day(Ms.standing_higgs()))
+
+
+def table(sector: str) -> tuple[list[P.Particle], list[P.Particle]]:
+    """(singlet roots, doublet roots of the sector's charge): the rows and columns of the package's Dirac table"""
+    return Ms.mass_tables()[SECTORS[sector]]
+
+
+def _entries(sector: str) -> dict[tuple, float]:
+    rows, cols = table(sector)
+    B = Ms.block(_day(), rows, cols)
+    return {(a.root, b.root): float(B[i, j]) for i, b in enumerate(rows) for j, a in enumerate(cols)}
+
+
+def joined_pairs(sector: str) -> frozenset:
+    """the (doublet root, singlet root) pairs with a non-zero entry in the lifted day's Dirac block"""
+    return frozenset(k for k, v in _entries(sector).items() if abs(v) > ENTRY_TOL)
+
+
+def vertex_pairs(sector: str) -> frozenset:
+    """the pairs whose difference b - a is a standing root: the Yukawa vertex a + h = b"""
+    st = _standing()
+    return frozenset(k for k in _entries(sector) if tuple(y - x for x, y in zip(*k)) in st)
+
+
+def entry_sizes(sector: str) -> set[int]:
+    """the sizes of the non-zero entries of the Dirac block"""
+    return {round(abs(v)) for v in _entries(sector).values() if abs(v) > ENTRY_TOL}
+
+
+def fused_u(a, b) -> Fraction:
+    """|u| of the pair fused into one vector"""
+    return abs(C.u_of(C.sides(C.vsum((a, b)))))
+
+
+def pair_census(sector: str) -> dict[tuple, int]:
+    """every pair of the table: (<a, b>, share a ring place, |u| fused, joined by the day) -> count"""
+    joined = joined_pairs(sector)
+    out = Counter()
+    for (a, b) in _entries(sector):
+        pa, pb = P.particle(a), P.particle(b)
+        out[(inner(a, b), bool(set(pa.places) & set(pb.places)), fused_u(a, b), (a, b) in joined)] += 1
+    return dict(out)
+
+
+# ------------------------------------------------------------------------------------------------ the rule
+
+def rule_u(sector: str) -> frozenset:
+    """the |u| the joined pairs carry"""
+    return frozenset(fused_u(a, b) for a, b in joined_pairs(sector))
+
+
+def rule_delta(sector: str) -> frozenset:
+    """Koide's delta = sigma_e sigma_o = (1 - u^2)/4 at each side |u| of the joined pairs"""
+    return frozenset(QA.side_product(u) for u in rule_u(sector))
+
+
+def side_shares(u: Fraction) -> tuple[Fraction, Fraction]:
+    """(sigma_-, sigma_+) = ((1 - |u|)/2, (1 + |u|)/2): the projection's two shares at |u|, the smaller first. At a
+    fused pair's side u (rule_u) they are the side shares sigma_e, sigma_o, not the tick shares alpha, omega."""
+    return (1 - abs(u)) / 2, (1 + abs(u)) / 2
+
+
+def r_squared(u: Fraction, law: str) -> Fraction:
+    if law == "triangle":
+        return Fraction(1)
+    if law == "shares":
+        lo, hi = side_shares(u)
+        return hi / (2 * lo)
+    raise ValueError(law)
+
+
+def rule_r_squared(sector: str, law: str) -> frozenset:
+    return frozenset(r_squared(u, law) for u in rule_u(sector))
+
+
+def form_ratios(delta: float, r: float) -> tuple[float, float]:
+    """(m_1/m_3, m_2/m_3), lightest and middle to the heaviest, from Koide's form at (delta, r)"""
+    m = sorted(x * x for x in QA.koide_sqrt(1, r, delta))
+    return m[0] / m[2], m[1] / m[2]
+
+
+def prediction(sector: str, law: str, u: Fraction | None = None) -> dict:
+    """the rule's delta, r, Q and mass ratios for a sector at one |u| of its joined pairs (the only one if u is None)"""
+    if u is None:
+        (u,) = rule_u(sector)
+    delta, r2 = QA.side_product(u), r_squared(u, law)
+    r = math.sqrt(r2)
+    return {"u": u, "delta": float(delta), "delta_exact": delta, "r": r, "r_squared": r2, "Q": QA.q_of_r(r),
+            "ratios": form_ratios(float(delta), r)}
+
+
+def measured_ratios(branch: str, scale: str) -> tuple[float, float]:
+    m = sorted(QA.triple(branch, scale).masses)
+    return m[0] / m[2], m[1] / m[2]
+
+
+# ------------------------------------------------------------------------------------------------ against the quarks
+
+def scheme_spread(branch: str) -> tuple[float, float]:
+    """|quoted - one scale| of (delta, r): how far the scheme moves a triple (zero for the leptons)"""
+    if branch == "leptons":
+        return 0.0, 0.0
+    q, c = QA.triple(branch, "quoted"), QA.triple(branch, "common")
+    return abs(q.delta - c.delta), abs(q.r - c.r)
+
+
+def _cover(centre: float, half: float, lo: float, hi: float) -> float:
+    return (min(hi, centre + half) - max(lo, centre - half)) / (hi - lo)
+
+
+def compare(sector: str, law: str, n_sigma: float = 2) -> dict[tuple[str, str, Fraction], dict]:
+    """each branch, scale and |u| of the sector: the rule's (delta, r) against the measured, with the pulls in PDG
+    errors, the miss in units of the scheme spread, the mass ratios, and the chance that a fixed delta lands within
+    the window max(n_sigma errors, scheme spread) of the measured value (delta uniform on [0, pi/3], a sixth of the turn)"""
+    sixth = alphabet.turn() / 6
+    out = {}
+    for branch in BRANCHES[sector]:
+        sd, sr = scheme_spread(branch)
+        for scale in QA.scales_of(branch):
+            t = QA.triple(branch, scale)
+            for u in sorted(rule_u(sector)):
+                p = prediction(sector, law, u)
+                wd, wr = max(n_sigma * t.delta_err, sd), max(n_sigma * t.r_err, sr)
+                out[branch, scale, u] = {
+                    "delta": p["delta"], "delta_measured": t.delta, "delta_ratio": p["delta"] / t.delta,
+                    "delta_pull": (p["delta"] - t.delta) / t.delta_err,
+                    "delta_in_spreads": (p["delta"] - t.delta) / sd if sd else math.inf,
+                    "delta_hit": abs(p["delta"] - t.delta) <= wd,
+                    "delta_chance": _cover(t.delta, wd, 0, sixth),
+                    "r": p["r"], "r_measured": t.r, "r_pull": (p["r"] - t.r) / t.r_err,
+                    "r_hit": abs(p["r"] - t.r) <= wr, "r_chance": _cover(t.r, wr, 0, math.sqrt(2)),
+                    "ratios": p["ratios"], "ratios_measured": measured_ratios(branch, scale),
+                }
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the rules tried
+
+def _sp(us) -> frozenset:
+    return frozenset(QA.side_product(abs(u)) for u in us)
+
+
+def lepton_rules_tried() -> dict[str, frozenset]:
+    """the deltas each rule tried on the leptons gives (runs 2570, 2575 and this run), the day's rule last"""
+    (u_L,) = QA.u_by_kind()["L"]
+    cen = pair_census("leptons")
+    all_le = {k[2] for k in cen}
+    shared = {k[2] for k in cen if k[1]}
+    mass_term = {k[2] for k in C.pair_u("L", "e^c")}
+    (third,) = rule_u("leptons")
+    tick = QA.side_product(third)
+    return {
+        "doublet alone": _sp({u_L}),
+        "summed sides (mediant)": _sp({QA.yukawa_pair_u()["leptons"]}),
+        "all L + e pairs": _sp(all_le),
+        "shared ring place (convention C1)": _sp(shared),
+        "mass term L + e^c": _sp(mass_term),
+        "a hop": frozenset({tick / QA.HOPS_A_TICK}),
+        "the ring of nine": frozenset({tick * QA.HOPS_A_TICK}),
+        "joined by the day": rule_delta("leptons"),
+    }
+
+
+def quark_verdict(law: str = "triangle") -> dict[str, dict]:
+    """the rule on the quarks under one amplitude law: per sector its |u|, delta, r; at one scale (the rule's scale)
+    the ratio delta/measured and the miss in scheme spreads for the all-positive branch; the hits and the number of
+    hits chance gives over every branch and scale"""
+    out = {}
+    for sector in ("up", "down"):
+        cmp = compare(sector, law)
+        (u,) = rule_u(sector)
+        main = cmp[sector, "common", u]
+        out[sector] = {
+            "u": u, "delta": QA.side_product(u), "r_squared": r_squared(u, law),
+            "delta_ratio": main["delta_ratio"], "delta_in_spreads": main["delta_in_spreads"],
+            "delta_hits": sum(v["delta_hit"] for v in cmp.values()), "r_hits": sum(v["r_hit"] for v in cmp.values()),
+            "entries": len(cmp),
+            "delta_chance": sum(v["delta_chance"] for v in cmp.values()),
+            "r_chance": sum(v["r_chance"] for v in cmp.values()),
+        }
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ after the quarks:
+# colour, the gluon, the chronon (computed after the quark side; guides, counted)
+
+def chronon_numerator(sector: str) -> set[tuple[int, int, int]]:
+    """(E, D, f) of every joined pair fused, f = -6 (Y_a + Y_b) the pair's hypercharge chronon (walk_spin)"""
+    out = set()
+    for a, b in joined_pairs(sector):
+        E, D = C.energy_momentum(C.sides(C.vsum((a, b))))
+        out.add((E, D, P.particle(a).drift + P.particle(b).drift))
+    return out
+
+
+def colour_sum_u(sector: str) -> frozenset:
+    """|u| of the joined pairs summed over the three colours on the same ring places (the colourless pair)"""
+    groups: dict[tuple, list] = {}
+    for a, b in joined_pairs(sector):
+        groups.setdefault((P.particle(a).places, P.particle(b).places), []).extend((a, b))
+    return frozenset(abs(C.u_of(C.sides(C.vsum(v)))) for v in groups.values())
+
+
+def with_one_gluon_u(sector: str) -> frozenset:
+    """|u| of a joined pair fused with one gluon root (every gluon)"""
+    return frozenset(abs(C.u_of(C.sides(C.vsum((a, b, g.root))))) for a, b in joined_pairs(sector)
+                     for g in dictionary.of("gluon"))
+
+
+@disk_cache
+def largest_pair_u() -> Fraction:
+    """the largest |u| over every sum of two roots: delta = sigma_e sigma_o cannot fall below its value there"""
+    from physics.math.e8 import ROOTS
+    best = Fraction(0)
+    for i, a in enumerate(ROOTS):
+        for b in ROOTS[i:]:
+            s = C.sides(C.vsum((a, b)))
+            if sum(s):
+                best = max(best, abs(C.u_of(s)))
+    return best
+
+
+def needed_u(delta: float) -> float:
+    """the side |u| at which sigma_e sigma_o = (1 - u^2)/4 equals a measured delta"""
+    return math.sqrt(1 - 4 * delta)
+
+
+def hop_variant(law: str = "triangle") -> dict[tuple[str, str], dict]:
+    """delta = sigma_e sigma_o/3 for the quarks only (a colour factor of one hop a colour, not fixed by the structure):
+    against each branch at both scales, hit within max(2 errors, scheme spread); delta uniform on a sixth of the turn"""
+    sixth = alphabet.turn() / 6
+    out = {}
+    for sector in ("up", "down"):
+        (u,) = rule_u(sector)
+        d = float(QA.side_product(u) / QA.HOPS_A_TICK)
+        for branch in BRANCHES[sector]:
+            sd, _ = scheme_spread(branch)
+            for scale in QA.scales_of(branch):
+                t = QA.triple(branch, scale)
+                w = max(2 * t.delta_err, sd)
+                out[branch, scale] = {"delta": d, "measured": t.delta, "in_spreads": (d - t.delta) / sd,
+                                      "hit": abs(d - t.delta) <= w, "chance": _cover(t.delta, w, 0, sixth)}
+    return out

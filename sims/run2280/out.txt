@@ -1,0 +1,157 @@
+meetings of three: a + b + c = 0; 2240 triples
+
+===== reading tick: 23 rows
+  360 same-family    0  SM, Higgs  L Q d^c                                      down-type mass corner Q d^c H_d (L read as the Higgs); also a leptoquark corner if d^c is 
+  240 same-family    0  beyond     Q Q dbar                                     two quarks meet a colour-triplet: baryon number changes
+  240 same-family    0  SM, Higgs  L Qbar ubar(u)                               up-type mass corner Q u^c H_u (Lbar read as the Higgs)
+  180 same-family    0  beyond     d^c d^c u^c                                  three right quarks: baryon number changes
+  180 same-family    0  beyond     d^c dbar nu^c/singlet                        flavour-changing neutral corner (right down quarks)
+  120 same-family  120  beyond     Q X ubar(u)                                  the X turns a quark into an antiquark: baryon number changes (proton decay)
+  120 same-family    0  beyond     Q Qbar nu^c/singlet                          a neutral family boson turns a left quark of one family into another (flavour-changing neu
+  120 same-family  120  beyond     L X dbar                                     leptoquark
+  120 same-family    0  beyond     d^c ebar ubar(u)                             colour-triplet corner: baryon and lepton number change
+  120 same-family    0  beyond     L Lbar nu^c/singlet                          flavour-changing neutral corner (left leptons)
+   60 same-family   60  SM         Q Qbar gluon                                 a gluon turns the colour of a left quark
+   60 same-family   60  beyond     Q X ebar                                     the X turns a quark into a positron: leptoquark (proton decay)
+   60 same-family   60  SM         d^c dbar gluon                               a gluon turns the colour of a right down quark
+   60 same-family    0  SM, Higgs  L L e^c                                      lepton mass corner L e^c H_d (one L read as the Higgs)
+   60 same-family    0  beyond     nu^c/singlet u^c ubar(u)                     flavour-changing neutral corner (right up quarks)
+   30 same-family   30  SM         Q Qbar W                                     the W turns a left down quark into a left up quark
+   30 same-family   30  SM         gluon u^c ubar(u)                            a gluon turns the colour of a right up quark
+   20 same-family   20  SM         L Lbar W                                     the W turns a left electron into a neutrino
+   20 same-family    0  beyond     e^c ebar nu^c/singlet                        flavour-changing neutral corner (right electrons)
+   20 same-family    0  beyond     nu^c/singlet nu^c/singlet nu^c/singlet       three family bosons meet
+   12 same-family    0  beyond     X X gluon                                    GUT gauge self-coupling
+    6 same-family    0  beyond     W X X                                        the W meets the X (GUT gauge self-coupling)
+    2 same-family    0  SM         gluon gluon gluon                            three gluons meet (the gluon's self-coupling)
+by status: {'SM, Higgs': 660, 'beyond': 1378, 'SM': 202}
+
+===== reading old: 94 rows
+   72 same-family    0  beyond     other_triplet_or_10_6 other_triplet_or_10_6 room_carrier bosons beyond the Standard Model meet
+   72 same-family    0  beyond     d other_triplet_or_10_6 u                    colour-triplet / (10, 6) root (baryon or lepton number changes)
+   72 same-family    0  beyond     d^c other_triplet_or_10_6 u^c                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   72 same-family    0  beyond     -d -u other_triplet_or_10_6                  colour-triplet / (10, 6) root (baryon or lepton number changes)
+   72 same-family    0  beyond     Higgs_10_6 leptoquark_3_2 other_triplet_or_10_6 bosons beyond the Standard Model meet
+   72 same-family    0  beyond     Higgs_10_6 other_triplet_or_10_6 other_triplet_or_10_6 bosons beyond the Standard Model meet
+   72 same-family    0  beyond     -d^c -u^c other_triplet_or_10_6              colour-triplet / (10, 6) root (baryon or lepton number changes)
+   54 same-family    0  beyond     gluon other_triplet_or_10_6 other_triplet_or_10_6 bosons beyond the Standard Model meet
+   48 same-family    0  beyond     Higgs_10_6 Higgs_10_6 room_carrier           bosons beyond the Standard Model meet
+   36 same-family    0  beyond     -d d room_carrier                            neutral family boson (flavour-changing neutral corner)
+   36 same-family    0  beyond     -u room_carrier u                            neutral family boson (flavour-changing neutral corner)
+   36 same-family    0  beyond     -u^c room_carrier u^c                        neutral family boson (flavour-changing neutral corner)
+   36 same-family    0  beyond     -d^c d^c room_carrier                        neutral family boson (flavour-changing neutral corner)
+   36 same-family    0  beyond     d^c nu^c other_triplet_or_10_6               colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  beyond     e^c other_triplet_or_10_6 u^c                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  SM, Higgs  Higgs_10_6 d u^c                             mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  SM, Higgs  Higgs_10_6 d d^c                             mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  beyond     d nu other_triplet_or_10_6                   colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  SM, Higgs  Higgs_10_6 u u^c                             mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  SM, Higgs  Higgs_10_6 d^c u                             mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  beyond     e other_triplet_or_10_6 u                    colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  beyond     -d^c -nu^c other_triplet_or_10_6             colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  beyond     -e^c -u^c other_triplet_or_10_6              colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  beyond     other_triplet_or_10_6 other_triplet_or_10_6 other_triplet_or_10_6 bosons beyond the Standard Model meet
+   36 same-family    0  SM, Higgs  -d -u^c Higgs_10_6                           mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  SM, Higgs  -d -d^c Higgs_10_6                           mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  beyond     -d -nu other_triplet_or_10_6                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  SM, Higgs  -u -u^c Higgs_10_6                           mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  SM, Higgs  -d^c -u Higgs_10_6                           mass corner: a left and a right fermion meet the Higgs
+   36 same-family    0  beyond     -e -u other_triplet_or_10_6                  colour-triplet / (10, 6) root (baryon or lepton number changes)
+   36 same-family    0  beyond     leptoquark_3_2 other_triplet_or_10_6 other_triplet_or_10_6 bosons beyond the Standard Model meet
+   24 same-family   24  SM         -d d gluon                                   a gluon turns a quark's colour
+   24 same-family   24  beyond     -u^c d leptoquark_3_2                        leptoquark (proton decay)
+   24 same-family   24  beyond     -d^c d other_triplet_or_10_6                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   24 same-family   24  SM         -u gluon u                                   a gluon turns a quark's colour
+   24 same-family   24  beyond     -u^c leptoquark_3_2 u                        leptoquark (proton decay)
+   24 same-family   24  beyond     -d^c other_triplet_or_10_6 u                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   24 same-family   24  beyond     -d leptoquark_3_2 u^c                        leptoquark (proton decay)
+   24 same-family   24  beyond     -u leptoquark_3_2 u^c                        leptoquark (proton decay)
+   24 same-family   24  SM         -u^c gluon u^c                               a gluon turns a quark's colour
+   24 same-family   24  beyond     -d d^c other_triplet_or_10_6                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   24 same-family   24  beyond     -u d^c other_triplet_or_10_6                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   24 same-family   24  SM         -d^c d^c gluon                               a gluon turns a quark's colour
+   12 same-family    0  beyond     -nu^c nu^c room_carrier                      neutral family boson (flavour-changing neutral corner)
+   12 same-family    0  beyond     -e^c e^c room_carrier                        neutral family boson (flavour-changing neutral corner)
+   12 same-family    0  beyond     -e e room_carrier                            neutral family boson (flavour-changing neutral corner)
+   12 same-family    0  beyond     -nu nu room_carrier                          neutral family boson (flavour-changing neutral corner)
+   12 same-family   12  beyond     -d nu^c other_triplet_or_10_6                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -u nu^c other_triplet_or_10_6                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -u^c nu^c other_triplet_or_10_6              colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family    0  SM, Higgs  Higgs_10_6 e nu^c                            mass corner: a left and a right fermion meet the Higgs
+   12 same-family    0  SM, Higgs  Higgs_10_6 nu nu^c                           mass corner: a left and a right fermion meet the Higgs
+   12 same-family   12  beyond     -d e^c leptoquark_3_2                        leptoquark (proton decay)
+   12 same-family   12  beyond     -u e^c leptoquark_3_2                        leptoquark (proton decay)
+   12 same-family   12  beyond     -d^c e^c other_triplet_or_10_6               colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family    0  SM, Higgs  Higgs_10_6 e e^c                             mass corner: a left and a right fermion meet the Higgs
+   12 same-family    0  SM, Higgs  Higgs_10_6 e^c nu                            mass corner: a left and a right fermion meet the Higgs
+   12 same-family   12  beyond     -nu^c d other_triplet_or_10_6                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -e^c d leptoquark_3_2                        leptoquark (proton decay)
+   12 same-family   12  SM         -u W_boson d                                 the W turns one left fermion into its partner
+   12 same-family   12  beyond     -e d other_triplet_or_10_6                   colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -nu^c other_triplet_or_10_6 u                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -e^c leptoquark_3_2 u                        leptoquark (proton decay)
+   12 same-family   12  SM         -d W_boson u                                 the W turns one left fermion into its partner
+   12 same-family   12  beyond     -nu other_triplet_or_10_6 u                  colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -nu^c other_triplet_or_10_6 u^c              colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -d^c other_triplet_or_10_6 u^c               colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -e other_triplet_or_10_6 u^c                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -nu other_triplet_or_10_6 u^c                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -e^c d^c other_triplet_or_10_6               colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -u^c d^c other_triplet_or_10_6               colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -e d^c leptoquark_3_2                        leptoquark (proton decay)
+   12 same-family   12  beyond     -nu d^c leptoquark_3_2                       leptoquark (proton decay)
+   12 same-family   12  beyond     -d e other_triplet_or_10_6                   colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -u^c e other_triplet_or_10_6                 colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -d^c e leptoquark_3_2                        leptoquark (proton decay)
+   12 same-family    0  SM, Higgs  -e -nu^c Higgs_10_6                          mass corner: a left and a right fermion meet the Higgs
+   12 same-family    0  beyond     Higgs_10_6 Higgs_10_6 other_triplet_or_10_6  bosons beyond the Standard Model meet
+   12 same-family    0  SM, Higgs  Higgs_10_6 Higgs_10_6 W_boson                the W meets two Higgs roots
+   12 same-family    0  SM, Higgs  -e -e^c Higgs_10_6                           mass corner: a left and a right fermion meet the Higgs
+   12 same-family    0  SM, Higgs  -nu -nu^c Higgs_10_6                         mass corner: a left and a right fermion meet the Higgs
+   12 same-family    0  SM, Higgs  -e^c -nu Higgs_10_6                          mass corner: a left and a right fermion meet the Higgs
+   12 same-family   12  beyond     -u nu other_triplet_or_10_6                  colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -u^c nu other_triplet_or_10_6                colour-triplet / (10, 6) root (baryon or lepton number changes)
+   12 same-family   12  beyond     -d^c leptoquark_3_2 nu                       leptoquark (proton decay)
+   12 same-family    0  beyond     gluon leptoquark_3_2 leptoquark_3_2          bosons beyond the Standard Model meet
+    8 same-family    0  beyond     room_carrier room_carrier room_carrier       bosons beyond the Standard Model meet
+    6 same-family    0  beyond     W_boson other_triplet_or_10_6 other_triplet_or_10_6 bosons beyond the Standard Model meet
+    6 same-family    0  beyond     W_boson leptoquark_3_2 leptoquark_3_2        bosons beyond the Standard Model meet
+    4 same-family    4  beyond     -e^c nu^c other_triplet_or_10_6              colour-triplet / (10, 6) root (baryon or lepton number changes)
+    4 same-family    4  beyond     -nu^c e^c other_triplet_or_10_6              colour-triplet / (10, 6) root (baryon or lepton number changes)
+    4 same-family    4  SM         -nu W_boson e                                the W turns one left fermion into its partner
+    4 same-family    4  SM         -e W_boson nu                                the W turns one left fermion into its partner
+    2 same-family    0  SM         gluon gluon gluon                            three gluons meet
+by status: {'beyond': 1714, 'SM, Higgs': 396, 'SM': 130}
+
+who each boson meets (tick):
+  W {'Q': 30, 'Qbar': 30, 'Lbar': 20, 'L': 20, 'X': 12}
+  gluon {'Q': 60, 'Qbar': 60, 'd^c': 60, 'dbar': 60, 'ubar(u)': 30, 'u^c': 30, 'X': 24}
+  X {'Q': 90, 'ubar(u)': 60, 'ebar': 30, 'd^c': 60, 'Lbar': 60, 'u^c': 60, 'Qbar': 90, 'L': 60, 'dbar': 60, 'gluon': 12, 'W': 6, 'e^c': 30}
+  nu^c/singlet {'Q': 120, 'Qbar': 120, 'd^c': 180, 'dbar': 180, 'Lbar': 120, 'L': 120, 'ubar(u)': 60, 'u^c': 60, 'e^c': 20, 'ebar': 20}
+who the W meets (old): {'d': 12, '-u': 12, 'u': 12, '-d': 12, 'e': 4, '-nu': 4, 'Higgs_10_6': 24, 'nu': 4, '-e': 4, 'other_triplet_or_10_6': 12, 'leptoquark_3_2': 12}
+
+mass corners, families of the two fermions (tick): {'down': {'outside': 360}, 'up': {'different': 240}, 'lepton': {'outside': 120}}
+
+diagonal corners (tick): kind, photon charge Q, Z charge T3 - 3/8 Q
+   L(Q=-1) -1 -1/8
+   L(Q=0) 0 1/2
+   Lbar(Q=0) 0 -1/2
+   Lbar(Q=1) 1 1/8
+   Q(Q=-1/3) -1/3 -3/8
+   Q(Q=2/3) 2/3 1/4
+   Qbar(Q=-2/3) -2/3 -1/4
+   Qbar(Q=1/3) 1/3 3/8
+   W(Q=-1) -1 -5/8
+   W(Q=1) 1 5/8
+   X(Q=-1/3) -1/3 5/8
+   X(Q=-4/3) -4/3 0
+   X(Q=1/3) 1/3 -5/8
+   X(Q=4/3) 4/3 0
+   d^c(Q=1/3) 1/3 -1/8
+   dbar(Q=-1/3) -1/3 1/8
+   e^c(Q=1) 1 -3/8
+   ebar(Q=-1) -1 3/8
+   gluon(Q=0) 0 0
+   nu^c/singlet(Q=0) 0 0
+   u^c(Q=-2/3) -2/3 1/4
+   ubar(u)(Q=2/3) 2/3 -1/4

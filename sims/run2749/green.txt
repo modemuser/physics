@@ -1,0 +1,24 @@
+ok test_a_pair_at_a_place_is_a_spin_singlet
+ok test_the_pair_carries_twice_the_electrons_charge
+ok test_pairs_are_hard_core_bosons
+ok test_the_singlet_pair_is_even_in_space
+ok test_the_flux_quantum_is_h_over_2e
+ok test_the_josephson_constant_is_2e_over_h
+ok test_two_electrons_above_the_sea_bind_for_any_attraction
+ok test_the_gap_ratio_is_3_528
+ok test_the_gap_ratio_holds_for_any_weak_attraction
+ok test_the_specific_heat_jump_is_1_426
+ok test_the_gap_near_tc_is_3_06_sqrt_one_minus_t
+ok test_the_gap_closes_at_tc_and_is_full_at_zero
+ok test_tins_gap_ratio_is_the_bcs_number
+xfail test_aluminiums_gap_ratio_is_reached -- aluminium's 3.3 is below 3.528 by 0.23: the gap's anisotropy (and the measurement's spread) is not in the package, which gives one number for every metal
+xfail test_leads_gap_ratio_is_reached -- lead's 4.38 is strong coupling: it needs the phonon spectrum (omega_ln, Carbotte 1990), not in the package
+xfail test_niobiums_gap_ratio_is_reached -- niobium's 3.80 is intermediate coupling: it needs the phonon spectrum, not in the package
+xfail test_every_measured_gap_ratio_is_reached -- the one weak-coupling number meets Ga, Sn of Kittel's 14 rows at their printed precision; the rest need each metal's coupling
+xfail test_strong_coupling_ratios_of_lead_and_niobium -- the package has no ions, so no phonon spectrum and no omega_ln (Carbotte 1990)
+ok test_the_london_length_from_pairs_is_londons
+ok test_the_field_falls_exponentially_inside
+ok test_the_superfluid_share_near_tc_is_two_one_minus_t
+ok test_like_charges_attract_below_the_ions_frequency
+ok test_the_ions_frequency_is_bohm_staver_sound
+xfail test_aluminiums_critical_temperature -- lambda = N(0) V and the cutoff of a metal are not in the package (it has no ions)

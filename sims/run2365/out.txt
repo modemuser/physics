@@ -1,0 +1,9 @@
+slots k, l: [3, 4] [1, 2] | W = n_k - p_k is ('W', '-1') | W = n_l - p_l too: True
+roots in the span of p_k, n_l, W: 12  -> A3 = SU(4)
+     1 p_k   0 n_l   1 W  =  Lbar  (charge  0)   opposite: L
+     1 p_k   1 n_l   0 W  =  e^c   (charge  1)   opposite: e
+     0 p_k   0 n_l   1 W  =  W     (charge -1)   opposite: W
+     0 p_k   1 n_l   0 W  =  Lbar  (charge  0)   opposite: L
+     1 p_k   0 n_l   0 W  =  Lbar  (charge  1)   opposite: L
+     0 p_k   1 n_l  -1 W  =  Lbar  (charge  1)   opposite: L
+simple roots: ['W', 'Lbar', 'Lbar']  products: [[2, -1, -1], [-1, 2, 0], [-1, 0, 2]]

@@ -1,0 +1,76 @@
+run2253: Unitary bracket quantum walk on E8's lattice and compact bound states
+==================================================================================
+T = A_+1/56 parity decomposition: {'-4': {'T_eig': -0.071429, 'mult': 84, 'even': 84, 'odd': 0}, '-2': {'T_eig': -0.035714, 'mult': 112, 'even': 0, 'odd': 112}, '8': {'T_eig': 0.142857, 'mult': 35, 'even': 35, 'odd': 0}, '28': {'T_eig': 0.5, 'mult': 8, 'even': 0, 'odd': 8}, '56': {'T_eig': 1.0, 'mult': 1, 'even': 1, 'odd': 0}}
+
+--- Part A: Infinite-lattice Bloch spectrum & P_bound (N_k = 64) ---
+  C_cheb_ff   : flat=  0 (+1:  0, -1:  0), disp=240, P_bound(chronon=0.0000, unif=0.0000, tri=0.0000, A4=0.0000, A8=0.0000)
+  C_exp_ff    : flat=  0 (+1:  0, -1:  0), disp=240, P_bound(chronon=0.0000, unif=0.0000, tri=0.0000, A4=0.0000, A8=0.0000)
+  C_ref44_ff  : flat=152 (+1: 76, -1: 76), disp= 88, P_bound(chronon=0.6415, unif=0.0000, tri=0.5946, A4=0.5126, A8=0.3866)
+  C_ref9_ff   : flat=222 (+1:111, -1:111), disp= 18, P_bound(chronon=0.9257, unif=0.0000, tri=0.9027, A4=0.8595, A8=0.7787)
+  C_grov_ff   : flat=238 (+1:119, -1:119), disp=  2, P_bound(chronon=0.9917, unif=0.0000, tri=0.9874, A4=0.9726, A8=0.9623)
+  C_cheb_std  : flat=  0 (+1:  0, -1:  0), disp=240, P_bound(chronon=0.0000, unif=0.0000, tri=0.0000, A4=0.0000, A8=0.0000)
+  C_exp_std   : flat=  0 (+1:  0, -1:  0), disp=240, P_bound(chronon=0.0000, unif=0.0000, tri=0.0000, A4=0.0000, A8=0.0000)
+  C_ref44_std : flat= 56 (+1: 28, -1: 28), disp=184, P_bound(chronon=0.2377, unif=0.3966, tri=0.2465, A4=0.2453, A8=0.2960)
+  C_ref9_std  : flat= 14 (+1:  7, -1:  7), disp=226, P_bound(chronon=0.0597, unif=0.0000, tri=0.0672, A4=0.0873, A8=0.1053)
+  C_grov_std  : flat=  2 (+1:  1, -1:  1), disp=238, P_bound(chronon=0.0136, unif=0.0273, tri=0.0056, A4=0.0128, A8=0.0109)
+
+  Single-chronon spreading <r^2(t)> and origin probability P_0(t) [t=0, 5, 10, 20]:
+    C_cheb_ff  : <r^2>=[0.0, 2.00293, 0.69463, 1.71264], P_0=[1.0, 0.008837, 0.780132, 0.628326]
+    C_exp_ff   : <r^2>=[0.0, 2.01068, 1.30652, 2.59143], P_0=[1.0, 0.009526, 0.680276, 0.454948]
+    C_ref44_ff : <r^2>=[0.0, 3.61183, 6.19953, 17.2918], P_0=[1.0, 0.012659, 0.481443, 0.530747]
+    C_ref9_ff  : <r^2>=[0.0, 2.07571, 0.69699, 1.43895], P_0=[1.0, 0.010203, 0.862448, 0.903483]
+    C_grov_ff  : <r^2>=[0.0, 2.00123, 0.06846, 0.04126], P_0=[1.0, 0.008208, 0.98427, 0.995397]
+
+--- Part B: Exact compactly supported bound eigenstates on closed cells inside E8 ---
+  Coin C_grov:
+    tri_3          (V= 3, E=  6): dim(+1)=  1, dim(-1)=  0
+    A2_hex_6       (V= 6, E= 12): dim(+1)=  1, dim(-1)=  1
+    A2_ball_7      (V= 7, E= 24): dim(+1)=  6, dim(-1)=  5
+    A4_simplex_5   (V= 5, E= 20): dim(+1)=  6, dim(-1)=  5
+    A8_ninecell_9  (V= 9, E= 72): dim(+1)= 28, dim(-1)= 27
+    A4_ball_21     (V=21, E=160): dim(+1)= 60, dim(-1)= 59
+    D4_ball_25     (V=25, E=240): dim(+1)= 96, dim(-1)= 95
+    A8_ball_73     (V=73, E=1152): dim(+1)=504, dim(-1)=503
+  Coin C_ref9:
+    tri_3          (V= 3, E=  6): dim(+1)=  0, dim(-1)=  0
+    A2_hex_6       (V= 6, E= 12): dim(+1)=  0, dim(-1)=  0
+    A2_ball_7      (V= 7, E= 24): dim(+1)=  0, dim(-1)=  0
+    A4_simplex_5   (V= 5, E= 20): dim(+1)=  0, dim(-1)=  0
+    A8_ninecell_9  (V= 9, E= 72): dim(+1)=  0, dim(-1)=  0
+    A4_ball_21     (V=21, E=160): dim(+1)=  4, dim(-1)=  0
+    D4_ball_25     (V=25, E=240): dim(+1)= 22, dim(-1)= 10
+    A8_ball_73     (V=73, E=1152): dim(+1)= 56, dim(-1)= 48
+  Coin C_ref44:
+    tri_3          (V= 3, E=  6): dim(+1)=  0, dim(-1)=  0
+    A2_hex_6       (V= 6, E= 12): dim(+1)=  0, dim(-1)=  0
+    A2_ball_7      (V= 7, E= 24): dim(+1)=  0, dim(-1)=  0
+    A4_simplex_5   (V= 5, E= 20): dim(+1)=  0, dim(-1)=  0
+    A8_ninecell_9  (V= 9, E= 72): dim(+1)=  0, dim(-1)=  0
+    A4_ball_21     (V=21, E=160): dim(+1)=  0, dim(-1)=  0
+    D4_ball_25     (V=25, E=240): dim(+1)=  1, dim(-1)=  0
+    A8_ball_73     (V=73, E=1152): dim(+1)=  0, dim(-1)=  0
+  20-step infinite-lattice real-space evolution of compact bound states:
+    C_grov   on tri_3          (lam=+1): max_leak=0.00e+00, eig_err=1.10e-15
+    C_grov   on A2_hex_6       (lam=+1): max_leak=0.00e+00, eig_err=1.40e-15
+    C_grov   on A2_ball_7      (lam=+1): max_leak=0.00e+00, eig_err=9.86e-16
+    C_grov   on A4_simplex_5   (lam=+1): max_leak=0.00e+00, eig_err=7.20e-16
+    C_grov   on A8_ninecell_9  (lam=+1): max_leak=0.00e+00, eig_err=1.48e-15
+    C_grov   on A4_ball_21     (lam=+1): max_leak=0.00e+00, eig_err=1.34e-15
+    C_grov   on D4_ball_25     (lam=+1): max_leak=0.00e+00, eig_err=1.45e-15
+    C_grov   on A8_ball_73     (lam=+1): max_leak=0.00e+00, eig_err=3.47e-15
+    C_ref9   on A4_ball_21     (lam=+1): max_leak=0.00e+00, eig_err=1.36e-14
+    C_ref9   on D4_ball_25     (lam=+1): max_leak=0.00e+00, eig_err=3.24e-14
+    C_ref9   on A8_ball_73     (lam=+1): max_leak=0.00e+00, eig_err=5.23e-14
+    C_ref44  on D4_ball_25     (lam=+1): max_leak=0.00e+00, eig_err=2.67e-15
+
+--- Part C: Bipartite (holon, triangle) Szegedy count & closed-cell restriction ---
+  Triangles touching origin: 6720 -> 2240 triangles/holon (6720 flags/cell)
+  Szegedy W = (2 P_T - I)(2 P_H - I): rank(P_H)=1, rank(P_T)=2240 => >= 6718 flat bound modes/cell (+1 >= 4479, -1 >= 2239), <= 2 dispersive bands
+  C_cheb_A4_simplex_5   : E=20, sv_range=[0.97054, 0.99538], unit_sv=0
+  C_cheb_A8_ninecell_9  : E=72, sv_range=[0.95116, 0.99538], unit_sv=0
+  C_ref44_A4_simplex_5  : E=20, sv_range=[0.38333, 0.71667], unit_sv=0
+  C_ref44_A8_ninecell_9 : E=72, sv_range=[0.05, 0.71667], unit_sv=0
+  C_ref9_A4_simplex_5   : E=20, sv_range=[0.8, 0.96667], unit_sv=0
+  C_ref9_A8_ninecell_9  : E=72, sv_range=[0.63333, 0.96667], unit_sv=0
+  C_grov_A4_simplex_5   : E=20, sv_range=[0.96667, 1.0], unit_sv=15
+  C_grov_A8_ninecell_9  : E=72, sv_range=[0.93333, 1.0], unit_sv=63

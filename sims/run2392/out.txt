@@ -1,0 +1,9 @@
+A: 1/alpha_s(E_h = 184.97 GeV) = 9.3303;  alpha_s = 1 at 0.2864 GeV (m_N/3 = 0.3130);  Lambda_3 = 0.1425 GeV
+B: 1/alpha_s(E_h) = 30:  alpha_s = 1 at 1.549e-07 GeV;  alpha_s(M_Z) = 0.0343
+C: alpha_s = 1 at m_N/3 needs 1/alpha_s(E_h) = 9.2034  (alpha_s(M_Z) = 0.1198); alpha_s/alpha_W there = 3.2597
+   28/3  9.3333  +1.41%
+   19/2  9.5000  +3.22%
+   ℸ/π   9.5493  +3.76%
+   3π    9.4248  +2.41%
+   9     9.0000  -2.21%
+   10    10.0000  +8.66%

@@ -4,7 +4,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "holodeck"))
 with contextlib.redirect_stdout(io.StringIO()):
-    from physics.tests import test_nucleus as T, nucleus as nu
+    from physics.tests.nuclei import test_chart as T, nucleus as nu
 z = np.load(os.path.join(HERE, "chart.npz")); ks = [tuple(k) for k in z["keys"]]; b2 = z["b2"]; i0 = int(np.argmin(np.abs(b2)))
 C = 41.0 / (0.018 * 100 ** (1 / 3))
 E = C * z["dE"] + z["eld"]; im = np.argmin(E, 1); emic = E[np.arange(len(ks)), im]; bmin = b2[im]

@@ -1,0 +1,13 @@
+mixed triples: 72
+holon reflect bit   : held 0/72 {}  meetings 60
+holon reflect signed: held 0/72 {}  meetings 62
+holon reflect every : held 0/72 {}  meetings 0
+holon pass    bit   : held 0/72 {}  meetings 2
+holon pass    signed: held 0/72 {}  meetings 2
+holon pass    every : held 0/72 {}  meetings 2
+edge  reflect bit   : held 0/72 {}  meetings 32
+edge  reflect signed: held 0/72 {}  meetings 96
+edge  reflect every : held 0/72 {}  meetings 0
+edge  pass    bit   : held 0/72 {}  meetings 89
+edge  pass    signed: held 0/72 {}  meetings 19
+edge  pass    every : held 0/72 {}  meetings 4

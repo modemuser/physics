@@ -1,0 +1,14 @@
+I1 group of 600: 600  D: 120  orbits: [120, 120]
+I2 Phi integral, Phi^2 = Phi + 1: True  symmetric in the E8 form: True
+   products of two roots integral; of two units in the units: True
+   norms (a, b) = a + b phi of the roots: {(1, 0): 120, (2, -1): 120}
+   Tr((4 + 2 phi)/5 S(x y*)) on the basis equals the Cartan form: True
+   one product: (-2, -3, -4, -6, -5, -3, -2, -1) * (-1, -2, -3, -4, -3, -2, -1, -1) = (0, 0, -1, -1, -1, 0, 0, 0)  conj(x) = (0, 0, 0, 0, 0, -1, -1, -1)  x * conj(x) = (-2, -3, -4, -6, -5, -4, -3, -2)  unit = (-2, -3, -4, -6, -5, -4, -3, -2)
+I3 Phi P5 = (1 + W^6 + W^-6) P5 exactly: True  integers: True
+   screen plane in the phi half: True   window plane in the -1/phi half: True
+   halves on the fixed four: ranks 2 2  Phi keeps it: True
+I4 b: share in the phi half 0.872678  (1/2 0.5, 1/phi^2 0.381966, 1/sqrt5 0.447214); Phi keeps it: False
+I4 u2: share in the phi half 0.276393  (1/2 0.5, 1/phi^2 0.381966, 1/sqrt5 0.447214); Phi keeps it: False
+I4 V3: share in the phi half 0.425464  (1/2 0.5, 1/phi^2 0.381966, 1/sqrt5 0.447214); Phi keeps it: False
+   squared lengths of the roots' images in the phi half: [0.552786405, 1.447213595]  ratio 2.618033985  phi^2 = 2.618033989
+   orbit 0 on the phi half: [1.447213595]  orbit 1: [0.552786405]

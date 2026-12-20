@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>the framework: the Lean crystal</title>
+<title>The Lean trees</title>
 <style>
 :root {
   --bg:#12151b; --panel:#1b2029; --pan-a:rgba(27,32,41,.92); --ink:#e7eaf0; --muted:#9aa3b2; --line:#2e3542; --named:#4fdc78; --focus:#ffd84a;
@@ -10,10 +10,13 @@
   --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --lum:62%; --bar:36px; color-scheme:dark;
 }
+/* the light palette: the system's, unless the site's theme button (data-theme on <html>) says otherwise */
 @media (prefers-color-scheme: light) {
-  :root { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
+  :root:not([data-theme="dark"]) { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
     --down:#d9730d; --up:#0a84c6; --edge:rgba(60,70,90,.10); --edge2:rgba(40,50,70,.5); --lum:42%; color-scheme:light; }
 }
+:root[data-theme="light"] { --bg:#f6f7f9; --panel:#ffffff; --pan-a:rgba(255,255,255,.93); --ink:#1b2029; --muted:#5b6575; --line:#d5d9e0; --named:#12994a; --focus:#c28a00;
+    --down:#d9730d; --up:#0a84c6; --edge:rgba(60,70,90,.10); --edge2:rgba(40,50,70,.5); --lum:42%; color-scheme:light; }
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; overflow:hidden; }
 body { background:var(--bg); color:var(--ink); font-family:var(--body); font-size:14px; line-height:1.45; }
@@ -64,7 +67,6 @@ aside .rec { font-family:var(--body); } aside .rec b { font-family:var(--mono); 
 .st { font-size:11px; color:var(--muted); }
 
 /* the crystal's history (registry/crystal-history.json): the two crystallisations growing towards each other */
-nav.pages { font-size:12px; color:var(--muted); flex:none; white-space:nowrap; } nav.pages b { color:var(--ink); font-weight:600; } nav.pages a { color:var(--up); text-decoration:none; } nav.pages a:hover { text-decoration:underline; }
 #hist { position:fixed; left:0; right:0; top:var(--bar); bottom:0; background:var(--bg); z-index:15; display:none; flex-direction:column; }
 body.hist #hist { display:flex; } body.clean #hist { top:0; }
 #hhead { flex:none; padding:5px 12px 3px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
@@ -93,9 +95,8 @@ body.hist #hist { display:flex; } body.clean #hist { top:0; }
 </style></head><body>
 <canvas id="cv"></canvas><div id="tip"></div>
 <div id="topbar">
-<h1>the framework: the Lean crystal</h1>
-<nav class="pages" aria-label="Pages"><a href="one-map.html" title="The map of the results, through time">the map</a> · <b>the Lean crystal</b></nav>
-<button id="histbtn" title="the crystal day by day: the bottom-up and the top-down crystallisation growing towards each other (h)">history</button>
+<h1>The Lean trees</h1>
+<button id="histbtn" title="proofs day by day: bottom-up and top-down proofs growing towards each other (h)">history</button>
 <input type="search" id="q" placeholder="file, theorem or record id">
 <label>base: <select id="basemode"><option value="files" selected>files</option><option value="premises">premises</option></select></label>
 <button data-p="controls">controls</button><button data-p="folders">folders</button><button data-p="legend">legend</button><button data-p="about">about</button>
@@ -103,12 +104,12 @@ body.hist #hist { display:flex; } body.clean #hist { top:0; }
 <span id="mini"></span>
 </div>
 <button id="showbar" title="show the bar (f)">show bar</button>
-<div id="hist" aria-label="The crystal day by day">
+<div id="hist" aria-label="Proofs day by day">
 <div id="hhead">
  <div id="hrow1"><span id="hdate">…</span><button id="hplay" title="play (space)">Play</button><button id="hprev" title="a day back (left arrow)">◂</button><button id="hnext" title="a day on (right arrow)">▸</button>
   <div id="hslider"><input id="hat" type="range" min="0" value="0" aria-label="The days"><div id="hruler"></div></div>
   <canvas id="hchart" width="240" height="46" title="The two fronts over the days: top-down from above, bottom-up from below; the green line counts the bridges. Click to go there."></canvas>
-  <button id="hclose" title="back to the crystal as it stands (h)">close</button></div>
+  <button id="hclose" title="back to the proofs as they stand (h)">close</button></div>
  <div id="hcounts"></div>
  <div id="hevent"></div>
  <div id="hlegend"><span><i class="sw" style="background:var(--up)"></i>bottom-up (Physics), grows from the floor</span><span><i class="sw" style="background:var(--down)"></i>top-down (TopDown), hangs from the ceiling; ◆ a named law stated as a target</span><span><i class="sw" style="background:var(--named)"></i>a bridge (Reached): where the two meet</span><span><i class="sw" style="border:1.5px solid var(--muted)"></i>mixed: imports both, not a meeting</span><label><input type="checkbox" id="hmixed" checked> mixed</label><label><input type="checkbox" id="hedges" checked> imports</label><span>height: the longest chain of imports on its own side</span></div>
@@ -129,7 +130,7 @@ body.hist #hist { display:flex; } body.clean #hist { top:0; }
 <div class="fp" id="p-legend"><button class="x" data-close>x</button><h4>Legend</h4>
 <div id="legend">
 <div><b>Dot</b>: one Lean file; size grows with its theorems.</div>
-<div><span class="dot ring"></span><b>Green ring</b>: a named result of the map cites it.</div>
+<div><span class="dot ring"></span><b>Green ring</b>: a named result cites it.</div>
 <div><b>Coloured line</b>: the deepest import of a file, its trunk. Its other imports show when a file is selected or "show all" is ticked.</div>
 <div><b>Fading</b>: far dots and lines are paler. A dot with a dark core is pinned.</div>
 <div><b>Height</b>: the longest chain of imports below the file, roots at the bottom.</div>
@@ -138,7 +139,7 @@ body.hist #hist { display:flex; } body.clean #hist { top:0; }
 <div id="legP"><b>Diamond</b> (base: premises): one premise tag, at the very bottom, sized by the files that rest on it directly or through imports. <span id="kinds"></span> Presupposed ones sit in the centre. A file that imports nothing hangs on its tags (strong line to its most specific tag, faint lines to the rest); other files show their tags when selected. Click a diamond to light everything that rests on it.</div>
 </div></div>
 <div class="fp wide" id="p-about"><button class="x" data-close>x</button><h4>About</h4>
-<p>Every dot is a Lean file. A line says "rests on": the file at the lower end is imported by the file at the upper end. The bottom-up crystal grows from the floor: a file's height is the longest chain of imports below it, so its roots sit at the bottom. The top-down crystal (the laws put in and the named laws as targets) hangs from the ceiling the same way, its roots at the top. In the gap between them sit the files where the two meet: the named laws reached from the bottom-up side, and the files that state bottom-up objects against top-down targets, each drawn toward what it imports. Each file hangs above the deepest file it imports, branches fan out sideways, and a small force layout keeps the branches apart. Under the files sit the premises (diamonds), which is where the files really stand: the files carry them as tags, not as imports. The control "base" switches between that and the bare files. Click a file to follow what it stands on and what stands on it. Generated from the files on <span id="date"></span>; local only, nothing is published.</p>
+<p>The proofs are drawn as two trees. One is rooted at the bottom and grows up from the structure; the other is rooted at the top, in the laws put in and the named laws as targets, and grows down. Each file hangs on the deepest file it imports; a file may rest on several, and a click shows them all. Every dot is a Lean file. A line says "rests on": the file at the lower end is imported by the file at the upper end. The bottom-up tree grows from the floor: a file's height is the longest chain of imports below it, so its roots sit at the bottom. The top-down tree hangs from the ceiling the same way, its roots at the top. In the gap between them sit the files where the two meet: the named laws reached from the bottom-up side, and the files that state bottom-up objects against top-down targets, each drawn toward what it imports. Each file hangs above the deepest file it imports, branches fan out sideways, and a small force layout keeps the branches apart. Under the files sit the premises (drawn as diamonds), which is where the files really stand: the files carry them as tags, not as imports. The control "base" switches between that and the bare files. Click a file to follow what it stands on and what stands on it. Generated from the files on <span id="date"></span>. <a href="proofs-old.html">Top-down proofs</a>.</p>
 <div id="readout"><div id="r1"></div><div id="r2"></div></div>
 </div>
 <aside id="sidewrap"><button class="x" id="sideclose" title="close (Escape)">x</button><div id="side"></div></aside>
@@ -162,7 +163,7 @@ let C = {};
 function theme(){ C = {bg:css('--bg'), ink:css('--ink'), edge:css('--edge'), edge2:css('--edge2'), named:css('--named'), focus:css('--focus'), down:css('--down'), up:css('--up'), lum:css('--lum')}; folderCol(); }
 let fcol = [];
 function folderCol(){ fcol = F.map((f,i)=>'hsl('+((i*137.508+20)%360).toFixed(0)+',65%,'+C.lum+')'); document.querySelectorAll('.folders i').forEach((e,i)=>e.style.background=fcol[i]); }
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{theme();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{theme();}); document.addEventListener('eu-theme', ()=>{theme();});   // the site's theme button
 const $ = id => document.getElementById(id);
 const follow=$('follow'), spin=$('spin'), showall=$('showall'), names=$('names'), spreadEl=$('spread'), gapEl=$('gap');
 
@@ -295,7 +296,8 @@ layoutBase(); for (let i=0;i<NN;i++){ X[i]=X0[i]; Z[i]=Z0[i]; }
 settle(300, 0.7); ext = extent();
 
 // state
-let yaw = 0.6, pitch = -0.3, zoom = 1, panX = 0, panY = 0, sel = -1, hover = -1, moved = 0, spinning = true;
+let yaw = 0.6, pitch = -0.3, zoom = 1, panX = 0, panY = 0, sel = -1, hover = -1, moved = 0, spinning = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+if (!spinning) document.getElementById('spin').checked = false;   // less motion asked for: the crystal stands still
 let mode = '', dragNode = -1, viewT = null, selP = -1, tagsDown = new Set(), litP = null;
 const visF = new Set(F);
 let downS = new Set(), upS = new Set(), match = null;
@@ -305,7 +307,7 @@ F.forEach((f,i)=>{ const l=document.createElement('label'); l.innerHTML='<input 
 theme();
 let W=0,H=0,dpr=1;
 let TOP = 36;
-function topH(){ return document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight; }
+function topH(){ const m = document.querySelector('header.sitebar'), s = document.querySelector('.subbar'); return (m ? m.offsetHeight : 0) + (s ? s.offsetHeight : 0) + (document.body.classList.contains('clean') ? 0 : $('topbar').offsetHeight); }   // the site's bars above the topbar
 function resize(){ dpr=devicePixelRatio||1; W=innerWidth; H=(window.visualViewport?visualViewport.height:innerHeight); const r=cv.getBoundingClientRect(); if (r.height>0) H=r.height; W=r.width||W;
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); TOP=topH(); }
 // fit: the tree's vertical extent uses most of the height below the bar (side view); top view fits the horizontal extent
@@ -605,6 +607,7 @@ const fps=[...document.querySelectorAll('.fp')], pbtn=[...document.querySelector
 function openP(name){ fps.forEach(p=>p.classList.toggle('open', name!=null && p.id==='p-'+name)); pbtn.forEach(b=>b.classList.toggle('on', b.dataset.p===name)); }
 pbtn.forEach(b=>b.onclick=()=>{ openP(b.classList.contains('on')?null:b.dataset.p); });
 document.querySelectorAll('.fp [data-close]').forEach(b=>b.onclick=()=>openP(null));
+if(!location.hash) openP('about');   // the page says what it is when it opens; an address with an anchor opens its own target
 $('sideclose').onclick=()=>select(-1);
 function setClean(on){ document.body.classList.toggle('clean', on); if(on) openP(null); TOP=topH(); }
 $('hidebar').onclick=()=>setClean(true); $('showbar').onclick=()=>setClean(false);
@@ -638,7 +641,7 @@ requestAnimationFrame(frame);
     } }
   let MU = 1, MD = 1; HF.forEach(f => { MU = Math.max(MU, f.n.depth_up); MD = Math.max(MD, f.n.depth_down); });
   // columns: the bottom-up chapters along the floor, the top-down folders along the ceiling
-  const UPORDER = ['E8','Counts','Particles','Tick','Stack','Billiard','SpaceTime','Nucleus','Matter','Masses','Gravity','Thermo','World','Util','earlier'];
+  const UPORDER = ['E8','Counts','Particles','Tick','Stack','Billiard','SpaceTime','Nucleus','Matter','Masses','Gravity','Thermo','Chronons','Util','earlier'];
   const groups = { up: new Map(), down: new Map() };
   HN.forEach((n, i) => { const s = n[SIDE] === 'up' ? 'up' : n[SIDE] === 'down' ? 'down' : null; if (!s) return;
     if (!groups[s].has(n[GRP])) groups[s].set(n[GRP], []); groups[s].get(n[GRP]).push(i); });

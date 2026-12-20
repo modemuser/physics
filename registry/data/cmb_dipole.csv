@@ -1,0 +1,8 @@
+parameter,value,uncertainty,uncertainty_syst,unit,reference
+dipole_amplitude,3362.08,0.99,,uK_CMB,"Planck Collaboration 2018 I, A&A 641, A1 (2020), Table 2, row Planck 2018 (= HFI 2018; statistical and systematic added linearly; without the 0.02 per cent of T0); doi:10.1051/0004-6361/201833880"
+dipole_l,264.021,0.011,,deg,"Planck Collaboration 2018 I, A&A 641, A1 (2020), Table 2, row Planck 2018 (Galactic longitude); doi:10.1051/0004-6361/201833880"
+dipole_b,48.253,0.005,,deg,"Planck Collaboration 2018 I, A&A 641, A1 (2020), Table 2, row Planck 2018 (Galactic latitude); doi:10.1051/0004-6361/201833880"
+beta_sun,1.23357e-3,0.00036e-3,,,"Planck Collaboration 2018 I, A&A 641, A1 (2020), text after Table 2: beta = v/c from the dipole amplitude; doi:10.1051/0004-6361/201833880"
+v_sun,369.82,0.11,,km/s,"Planck Collaboration 2018 I, A&A 641, A1 (2020), Table 3, row Sun-CMB; doi:10.1051/0004-6361/201833880"
+v_aberration,384,78,115,km/s,"Planck Collaboration 2013 XXVII, Doppler boosting of the CMB: Eppur si muove, A&A 571, A27 (2014), abstract: the component in the dipole direction from aberration and modulation, 384 +- 78 (stat) +- 115 (syst) km/s; doi:10.1051/0004-6361/201321556"
+T0,2.72548,0.00057,,K,"Fixsen 2009, The temperature of the cosmic microwave background, ApJ 707, 916 (2009), abstract (FIRAS with the literature; Planck uses 2.7255 K); doi:10.1088/0004-637X/707/2/916"

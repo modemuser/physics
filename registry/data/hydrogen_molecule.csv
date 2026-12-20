@@ -1,0 +1,11 @@
+species,quantity,value,uncertainty,unit,reference
+H2,D_0_para,36118.06962,0.00037,cm^-1,"Hölsch, Beyer, Salumbides, Eikema, Ubachs, Jungen, Merkt, PRL 122, 103002 (2019), arXiv:1902.09471, Table II footnote a (correcting Altmann et al. 2018, PRL 120, 043204; cf. Liu et al. 2009, JCP 130, 174306: 36118.0696(4) cm^-1) (read 19 Dec 2026)"
+H2,D_0_ortho,35999.582834,0.000011,cm^-1,"Hölsch et al., PRL 122, 103002 (2019), arXiv:1902.09471, Table II row (9): D_0^{N=1}(H2) (read 19 Dec 2026)"
+H2,R_e,0.74144,,Angstrom,"NIST Chemistry WebBook (ID=C1333740), Constants of Diatomic Molecules (Huber & Herzberg 1979), X 1Sigma_g+ ground state (read 19 Dec 2026)"
+H2,omega_e,4401.213,,cm^-1,"NIST Chemistry WebBook (ID=C1333740), Constants of Diatomic Molecules (Huber & Herzberg 1979), X 1Sigma_g+ ground state (read 19 Dec 2026)"
+H2,omega_e_x_e,121.336,,cm^-1,"NIST Chemistry WebBook (ID=C1333740), Constants of Diatomic Molecules (Huber & Herzberg 1979), X 1Sigma_g+ ground state (read 19 Dec 2026)"
+H2+,D_0,21379.3502496,0.0000006,cm^-1,"Hölsch et al., PRL 122, 103002 (2019), arXiv:1902.09471, Table II row (5): D_0^{N+=0}(H2+), citing Korobov, Hilico & Karr, PRL 118, 233001 (2017) (read 19 Dec 2026)"
+H2+,D_0_ortho,21321.1165745,0.0000006,cm^-1,"Hölsch et al., PRL 122, 103002 (2019), arXiv:1902.09471, Table II row (7): D_0^{N+=1}(H2+) (read 19 Dec 2026)"
+H2+,R_e,1.052,,Angstrom,"NIST Chemistry WebBook (ID=C12184906), Constants of Diatomic Molecules (Huber & Herzberg 1979), X 2Sigma_g+ ground state (read 19 Dec 2026)"
+H2+,omega_e,2321.7,,cm^-1,"NIST Chemistry WebBook (ID=C12184906), Constants of Diatomic Molecules (Huber & Herzberg 1979), X 2Sigma_g+ ground state (read 19 Dec 2026)"
+H2+,omega_e_x_e,66.2,,cm^-1,"NIST Chemistry WebBook (ID=C12184906), Constants of Diatomic Molecules (Huber & Herzberg 1979), X 2Sigma_g+ ground state (read 19 Dec 2026)"

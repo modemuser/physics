@@ -12,6 +12,15 @@ node 1, node 4 on node 3, node 2 on node 4, then 5, 6, 7, 8 in a row; this is Ma
 `CartanMatrix.E 8`, index i -> node i + 1). No conversion to Bourbaki is needed: the project's order
 is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physics/E8/Roof.lean`).
 
+## Named whole numbers (13 Dec)
+
+| term | standard meaning | where | status |
+|---|---|---|---|
+| ℵ (aleph), the tick | one step of time: one turn of the nine reflections of affine E8; empty or carrying a bit | `physics.machine.tick` | named; in set theory ℵ is a cardinal, not here |
+| ℸ (daleth), the day | the pure count ℸ = 30 ticks; a day lasts ℸ ℵ and leaves one frame (a holon ρ, one level of the stack) | `machine.tick.DAY` | named; equal to E8's Coxeter number, but the day's element is a different element of the same order |
+| ℶ (beth), the year | the pure count ℶ = 4ℸ = 120 ticks: four days, one frame on each of E12's four links, the links come round once (C4 has order 4); the sum of E9's squared marks. What lives a year is a body, δ: E9's null root, one frame step, ℶ units of the mark-weighted count | `machine.tick.YEAR` (= `BODY`) | named 13 Dec (was 'the body'); δ for the body named 13 Dec |
+| ℷ (gimel), the hour | a third of a day, ℷ = ℸ/3 = 10 ticks; a day is three hours, and the three hours show a quark's three colours in turn (`modem.windows.hour_colours`). Its pair of Greek letters μ and ξ, the middle of the alphabet as α and ω are its ends (ν is left to the neutrino); they are the two coordinates of a root on the tick's carrier of three, which is its colour exactly (ONE-197); `labels.hour_pair`, basis one gluon root and its tick image | `machine.tick.HOUR` | named 13 Dec; μ, ξ named 13 Dec (colour on the carrier of three) |
+
 ## The diagram and its roots
 
 | Project word | Standard term | Support | Status |
@@ -180,3 +189,20 @@ is Bourbaki's. The marks of the highest root are 2, 3, 4, 6, 5, 4, 3, 2 (`Physic
 - The photon band as light (CRY-820), and the BCC lattice Green function at the origin named Watson's integral (a textbook value; the records give the closed form but not the name).
 
 - **the modem** (7 Dec 2026; replaces wall, hinge, membrane in the papers): what stands at E9 between what is counted and what is measured. The one word covers what wall, hinge and membrane each named in part. It is a mathematical device, not a literal one. It has two parts, each read both ways: a *modulation* (the thirty whole bits of a day carried on a steady part and three carriers of period 2, 3 and 5) with its *demodulation* (the bits read back from the wave); and the *projection* of Mercator, $u = \sin\theta = \tanh\varphi$, read up (counts to a rapidity) and down (this projection works in both directions, where a projection usually does not). Older text, records and file names that say wall or hinge (`src/python/physics/hinge.py`, `wall.html`, the key `the-hinge`) mean the modem.
+
+- **the modem's parts, as computed** (12 Dec 2026; `src/python/physics/membrane.py`, runs 2290-2299). The tick's
+  *steady part* (the day vector $b$; a root's share there is $f^2/30$) and its three *sub-screens*, the parts of period
+  2, 3 and 5 (ranks 1, 2, 4), each the day averaged with Ramanujan's sums, $P_d = \tfrac{1}{30}\sum_t c_d(t)W^t$: the
+  demodulation as a Fourier sum. A root's period is the lcm of the sub-screens it lights (shown, all 240). What was
+  called the screen until 12 Dec (`physics.machine.holons`'s screen and hidden planes) is the five-sub-screen. A *beat*: a
+  mixed carrier (6, 10, 15, 30). The *lens*: Maxwell's fish-eye, which is Mercator's projection read through the
+  exponential, $r = R e^{-y}$ (by hand, run 2290); its *focal circle* is the window's edge, $y = 0$. *Depth*: the
+  Mercator row $y$, $\tanh y = u$. Each carrier's lowest wave on the lens has $m_d = 2d$ and fades with depth as
+  $\operatorname{sech}^{m_d} y$ (shown in tests). Pictures for the whole device (a camera, a receiver tuned by depth):
+  readings, kept in run 2299's notes.
+
+## standing roots (12 Dec 2026)
+The roots the tick keeps standing for every meeting to borrow from: a line (a root that ticks) turns into another by
+meeting a standing root h at a corner (a + h = b, <a, h> = -1). Machine side; what they look like through the modem is
+the Higgs field. In the code: the argument of `physics.particles.feynman.corner_matrix`. Replaces "vacuum" in the
+code and notes, which is a word for space, not for the machine.

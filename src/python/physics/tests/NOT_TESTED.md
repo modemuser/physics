@@ -1,6 +1,6 @@
 # What the experiment tests do not cover
 
-Counts: 46 of 102 established results have a test (`src/python/physics/tests/test_established.py`); 39 of the 39 proven named laws have a test (`src/python/physics/tests/test_laws.py`).
+Counts: 46 of 102 established results have a test (`src/python/physics/tests/laws/test_established.py`); 39 of the 39 proven named laws have a test (`src/python/physics/tests/laws/test_laws.py`).
 A test is a check that the package agrees with a statement, not a proof. Everything else is here: first the established results without a test,
 then the named records without a test (all open), then the tests that cover only part of their established result or law.
 The largest groups left: hollow established results (35, nothing yet to test), open named laws (85, nothing proven), qualitative theorems (escaped / evaded: 7).
@@ -15,7 +15,7 @@ The largest groups left: hollow established results (35, nothing yet to test), o
 | H-006 | Coleman-Mandula (and Haag-Lopuszanski-Sohnius) | escaped | state escaped: tested in part both ways in the registry, no S-matrix in the framework; qualitative |
 | H-007 | BCC is the unique lattice for the two-mode walk | undecided | state undecided: uniqueness of BCC needs a classification search over lattices (runs 1669), not a cheap check |
 | H-008 | Collins et al.: Lorentz violation fine-tuning | hollow | state hollow: no result of the framework to test yet |
-| H-012 | Real versus complex quantum theory (Renou et al.), quaternionic tests | filled | needs a measured/published functional: Renou et al.'s T is reconstructed from memory in run 1790 and 6 sqrt 2 comes from a see-saw optimisation over a 16-dimensional three-party state; no cheap exact check in the package |
+| H-012 | Real versus complex quantum theory (Renou et al.), quaternionic tests | filled | not in test_established.py: tested in tests/observer/quantum/test_real_vs_complex.py (Renou's T from the published functional on the package's pairs: 6 sqrt2 with one i for all walkers; the same strategy combined over the reals 4 sqrt2, under the published real bound 7.6605); Peres's quaternionic test not touched |
 | H-017 | Neutrino theory of light: Pryce's objections | hollow | state hollow: no result of the framework to test yet; records exist (CRY-622, CRY-820) but no state filled |
 | H-018 | Marolf: emergent gravity requires kinematic non-locality | hollow | state hollow: no result of the framework to test yet |
 | H-022 | Koide relation and Brannen's angle 2/9 | undecided | state undecided: Koide's Q itself is tested (H-089, H-096); what is left is Brannen's phase 2/9, which is put in, and the pole-against-running mass question is open |
@@ -168,7 +168,7 @@ The largest groups left: hollow established results (35, nothing yet to test), o
 | H-015 | Cavity anisotropy of the speed of light | The 1e-17 cavity bound is NOT tested. |
 | H-019 | Bombelli-Henson-Sorkin: discreteness without symmetry breaki | NOT tested: the boost-covariance of CRY-810 (Lean). |
 | H-020 | sin^2 theta_W = 3/8 and proton decay | The running to 0.231, the unification scale and the proton lifetime are NOT tested. |
-| H-021 | Number of light neutrino types | That the fourth is heavy or sterile is NOT tested (put in). |
+| H-021 | Number of light neutrino types | The old reading's four copies of a sixteen are not a structure of these labels; which families are light, heavy or sterile is NOT tested (put in). |
 | H-025 | Gleason and the Born rule on 120 lines | Positivity of M and the Born rule are NOT tested. |
 | H-028 | Hawking temperature and Bekenstein-Hawking entropy | NOT tested: any thermal spectrum, the entropy rebuilt on the new crystal. |
 | H-033 | Klein step: plateau width | R + T = 1 is NOT recomputed. |
@@ -189,4 +189,4 @@ The largest groups left: hollow established results (35, nothing yet to test), o
 | CRY-096 | Born's rule | Positivity (E10 projections) and the Born rule itself are NOT tested. |
 | CRY-102 | no cloning | Exact Fractions; the tick's pair of ticks being such a U is NOT rebuilt. |
 | CRY-150 | antimatter | The 8D Clifford-walk charge conjugation (+E to -E) is NOT tested. |
-| CRY-154 | the weak force | Part: on each sixteen exactly 8 roots carry weak isospin T3 = +-1/2 (left-handed doublets: 6 quarks, 2 leptons) and 8 carry T3 = 0 (the right-handed singlets), with sum T3 = 0 and sum T3^2 = 2; the su(2)_L algebra and its Casimir 3/4 from the Chevalley-Tits matrices are NOT rebuilt. |
+| CRY-154 | the weak force | Part: on each family (SU(5) family in particles: the 10 at a ring place with the 5b on a pair, every choice) exactly 8 roots carry weak isospin T3 = +-1/2 (left-handed doublets: 6 quarks, 2 leptons) and 7 carry T3 = 0 (the right-handed singlets; no right-handed neutrino in the fifteen), with sum T3 = 0 and sum T3^2 = 2; the su(2)_L algebra and its Casimir 3/4 from the Chevalley-Tits matrices are NOT rebuilt. |

@@ -1,0 +1,5 @@
+triples: 90
+meet=False : spread (day 1, year 1, year 4) of first triples [(15, 60, 240), (15, 60, 240), (15, 60, 240), (15, 60, 240)]; bounded over 4 years: 0/30; total colour 0 every hour: True
+meet=True  : spread (day 1, year 1, year 4) of first triples [(14, 60, 240), (16, 60, 240), (14, 59, 239), (14, 59, 239)]; bounded over 4 years: 0/30; total colour 0 every hour: False
+meet=pass  : spread (day 1, year 1, year 4) of first triples [(15, 60, 240), (15, 60, 240), (13, 58, 238), (15, 60, 240)]; bounded over 4 years: 0/30; total colour 0 every hour: True
+meet=fuse  : spread (day 1, year 1, year 4) of first triples [(15, 60, 240), (15, 60, 240), (15, 60, 240), (15, 60, 240)]; bounded over 4 years: 0/30; total colour 0 every hour: True

@@ -1,0 +1,24 @@
+c = sqrt(242/5) = 6.9570108524; 11 sqrt10/5 = 6.9570108524
+(a) identities over all counts E, Q < 40: failures 0
+(b) in a field, M = 1: rho, u, m/m_inf, 1 - u^2, clock N, (m/m_inf)/N
+   rho=       1e+09  u=5e-10  m/m_inf=1  1-u^2=1  N=1  ratio/N=1.0000
+   rho=        1000  u=0.0005  m/m_inf=0.99999975  1-u^2=0.99999975  N=0.999  ratio/N=1.0010
+   rho=          10  u=0.05  m/m_inf=0.9975  1-u^2=0.9975  N=0.9048  ratio/N=1.1025
+   rho=           2  u=0.25  m/m_inf=0.9375  1-u^2=0.9375  N=0.6  ratio/N=1.5625
+   rho=           1  u=0.5  m/m_inf=0.75  1-u^2=0.75  N=0.3333  ratio/N=2.2500
+   rho=        0.75  u=0.6667  m/m_inf=0.555555555556  1-u^2=0.555555555556  N=0.2  ratio/N=2.7778
+   rho=        0.55  u=0.9091  m/m_inf=0.173553719008  1-u^2=0.173553719008  N=0.04762  ratio/N=3.6446
+   rho=        0.51  u=0.9804  m/m_inf=0.038831218762  1-u^2=0.038831218762  N=0.009901  ratio/N=3.9220
+(c) a boost eta added to the depth y: d ln m / d eta numerically vs -2 tanh y
+   y=0.0000: +0.000000  vs -0.000000
+   y=0.3466: -0.666667  vs -0.666667
+   y=1.0000: -1.523188  vs -1.523188
+   y=3.0000: -1.990110  vs -1.990110
+   y=6.0000: -1.999976  vs -1.999975
+(d) the rare stream: alpha, m / (4 c alpha)
+   alpha=0.5: m=6.95701, m/(4 c alpha) = 0.500000 (= omega)
+   alpha=0.333333: m=6.18401, m/(4 c alpha) = 0.666667 (= omega)
+   alpha=0.1: m=2.50452, m/(4 c alpha) = 0.900000 (= omega)
+   alpha=0.01: m=0.275498, m/(4 c alpha) = 0.990000 (= omega)
+   alpha=1e-06: m=2.7828e-05, m/(4 c alpha) = 0.999999 (= omega)
+(e) thirds: alpha omega = 2/9; m = 6.184010 = (8/9) c = 6.184010

@@ -1,0 +1,74 @@
+=== set of eight 0
+ n=1 shell 2
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 0, 0); partners = (0, 0, 0, 0)
+ n=2 shell 6
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 0, 1); partners = (1, 0, 0, 0)
+   six    (F) x  2: carriers (place,six,three,mover) = (0, 0, 0, 0); partners = (0, 0, 0, 0)
+   mover  (I) x  2: carriers (place,six,three,mover) = (1, 0, 0, 0); partners = (1, 0, 0, 0)
+ n=3 shell 12
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 1, 2); partners = (2, 1, 0, 0)
+   six    (F) x  4: carriers (place,six,three,mover) = (0, 1, 1, 1); partners = (1, 1, 0, 1)
+   three  (F) x  2: carriers (place,six,three,mover) = (1, 2, 0, 0); partners = (2, 1, 0, 0)
+   mover  (I) x  4: carriers (place,six,three,mover) = (1, 1, 0, 1); partners = (1, 1, 0, 1)
+ n=4 shell 20
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 3, 3); partners = (3, 3, 0, 0)
+   six    (F) x  6: carriers (place,six,three,mover) = (0, 2, 2, 2); partners = (2, 2, 0, 2)
+   three  (F) x  6: carriers (place,six,three,mover) = (1, 2, 2, 1); partners = (2, 1, 1, 2)
+   mover  (I) x  6: carriers (place,six,three,mover) = (1, 2, 1, 2); partners = (1, 2, 1, 2)
+ n=5 shell 30
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 6, 4); partners = (4, 6, 0, 0)
+   six    (F) x  8: carriers (place,six,three,mover) = (0, 3, 4, 3); partners = (3, 3, 1, 3)
+   three  (F) x 12: carriers (place,six,three,mover) = (1, 2, 5, 2); partners = (2, 2, 2, 4)
+   mover  (I) x  8: carriers (place,six,three,mover) = (1, 3, 3, 3); partners = (1, 3, 3, 3)
+ n=6 shell 42
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 10, 5); partners = (5, 10, 0, 0)
+   six    (F) x 10: carriers (place,six,three,mover) = (0, 4, 8, 4); partners = (4, 4, 4, 4)
+   three  (F) x 20: carriers (place,six,three,mover) = (1, 3, 9, 3); partners = (2, 4, 4, 6)
+   mover  (I) x 10: carriers (place,six,three,mover) = (1, 4, 6, 4); partners = (1, 4, 6, 4)
+ n=7 shell 56
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 15, 6); partners = (6, 15, 0, 0)
+   six    (F) x 12: carriers (place,six,three,mover) = (0, 5, 15, 5); partners = (5, 5, 10, 5)
+   three  (F) x 30: carriers (place,six,three,mover) = (1, 6, 14, 4); partners = (2, 7, 8, 8)
+   mover  (I) x 12: carriers (place,six,three,mover) = (1, 5, 10, 5); partners = (1, 5, 10, 5)
+ n=8 shell 72
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 21, 7); partners = (7, 21, 0, 0)
+   six    (F) x 14: carriers (place,six,three,mover) = (0, 6, 26, 6); partners = (6, 6, 20, 6)
+   three  (F) x 42: carriers (place,six,three,mover) = (1, 12, 20, 5); partners = (2, 11, 15, 10)
+   mover  (I) x 14: carriers (place,six,three,mover) = (1, 6, 15, 6); partners = (1, 6, 15, 6)
+=== set of eight 1
+ n=1 shell 2
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 0, 0); partners = (0, 0, 0, 0)
+ n=2 shell 6
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 0, 1); partners = (1, 0, 0, 0)
+   six    (F) x  2: carriers (place,six,three,mover) = (0, 0, 0, 0); partners = (0, 0, 0, 0)
+   mover  (I) x  2: carriers (place,six,three,mover) = (1, 0, 0, 0); partners = (1, 0, 0, 0)
+ n=3 shell 12
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 1, 2); partners = (2, 1, 0, 0)
+   six    (F) x  4: carriers (place,six,three,mover) = (0, 1, 1, 1); partners = (1, 1, 0, 1)
+   three  (F) x  2: carriers (place,six,three,mover) = (1, 2, 0, 0); partners = (2, 1, 0, 0)
+   mover  (I) x  4: carriers (place,six,three,mover) = (1, 1, 0, 1); partners = (1, 1, 0, 1)
+ n=4 shell 20
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 3, 3); partners = (3, 3, 0, 0)
+   six    (F) x  6: carriers (place,six,three,mover) = (0, 2, 2, 2); partners = (2, 2, 0, 2)
+   three  (F) x  6: carriers (place,six,three,mover) = (1, 2, 2, 1); partners = (2, 1, 1, 2)
+   mover  (I) x  6: carriers (place,six,three,mover) = (1, 2, 1, 2); partners = (1, 2, 1, 2)
+ n=5 shell 30
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 6, 4); partners = (4, 6, 0, 0)
+   six    (F) x  8: carriers (place,six,three,mover) = (0, 3, 4, 3); partners = (3, 3, 1, 3)
+   three  (F) x 12: carriers (place,six,three,mover) = (1, 2, 5, 2); partners = (2, 2, 2, 4)
+   mover  (I) x  8: carriers (place,six,three,mover) = (1, 3, 3, 3); partners = (1, 3, 3, 3)
+ n=6 shell 42
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 10, 5); partners = (5, 10, 0, 0)
+   six    (F) x 10: carriers (place,six,three,mover) = (0, 4, 8, 4); partners = (4, 4, 4, 4)
+   three  (F) x 20: carriers (place,six,three,mover) = (1, 3, 9, 3); partners = (2, 4, 4, 6)
+   mover  (I) x 10: carriers (place,six,three,mover) = (1, 4, 6, 4); partners = (1, 4, 6, 4)
+ n=7 shell 56
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 15, 6); partners = (6, 15, 0, 0)
+   six    (F) x 12: carriers (place,six,three,mover) = (0, 5, 15, 5); partners = (5, 5, 10, 5)
+   three  (F) x 30: carriers (place,six,three,mover) = (1, 6, 14, 4); partners = (2, 7, 8, 8)
+   mover  (I) x 12: carriers (place,six,three,mover) = (1, 5, 10, 5); partners = (1, 5, 10, 5)
+ n=8 shell 72
+   place  (I) x  2: carriers (place,six,three,mover) = (0, 0, 21, 7); partners = (7, 21, 0, 0)
+   six    (F) x 14: carriers (place,six,three,mover) = (0, 6, 26, 6); partners = (6, 6, 20, 6)
+   three  (F) x 42: carriers (place,six,three,mover) = (1, 12, 20, 5); partners = (2, 11, 15, 10)
+   mover  (I) x 14: carriers (place,six,three,mover) = (1, 6, 15, 6); partners = (1, 6, 15, 6)

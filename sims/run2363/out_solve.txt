@@ -1,0 +1,10 @@
+deuteron threshold x_c = 0.706
+the table needs: x_e = 0.740 (He-4/t = 3.339), x_t = 0.879 (B_d/kappa = 0.0582)
+   x_t / x_c = 1.245 (triplet just above threshold), x_s = 2 x_e - x_t = 0.600, x_s / x_c = 0.849
+   g_s / g_t = 0.682;  check: t/d 3.81, He-4/d 12.72
+the day through the event of two: pull (in units of w) in the triplet / the singlet:
+   like a.b = +0: triplet -6 w, singlet +6 w
+   like a.b = +1: triplet -18 w, singlet +18 w
+   p-n  a.b = -1: triplet +24 w, singlet -24 w
+   p-n  a.b = +0: triplet +12 w, singlet -12 w
+   p-n  a.b = +1: triplet +0 w, singlet +0 w

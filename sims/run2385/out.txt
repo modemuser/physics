@@ -1,0 +1,3 @@
+R2 = 12: He-4 (no light) = 29.3818 MeV  (21 s)
+R2 = 14: He-4 (no light) = 30.3834 MeV  (86 s)
+R2 = 16: He-4 (no light) = 30.4341 MeV  (105 s)

@@ -1,0 +1,70 @@
+\section{The universe's count and Dirac's large number}\label{universe-count}
+% Book part III b (15 Dec). Package: physics.data.planck (Planck 2018, Paper VI, Table 2), physics.observer.cosmos,
+% modem.tick_laws.universe_count; tests/spacetime/test_cosmology.py, tests/spacetime/test_cosmos.py (the Hubble constant's
+% target, reached in run 2761: test_target_the_hubble_constant_from_the_package_is_plancks). Settings: gravity_halvings and
+% universe_combinations, both ansätze since 16 Dec (python -m physics.config --ledger). Records: C ONE-333, ONE-334;
+% P ONE-331, ONE-337; C ONE-399 for de Sitter's entropy.
+
+The first cosmological data in the package are Planck~2018's parameters~\cite{planck2020}. This section counts the universe with them: the mass inside the Hubble sphere of a flat universe, in proton masses, set against Dirac's large number~\cite{dirac1937}, the square of the inverse gravitational coupling between two protons. The count comes out as Dirac's number times a round number. The package puts that round number in as an ansatz, and with the bare gravitational coupling the Hubble constant it gives lies $1.6$ standard errors below Planck's, while with gravity's coupling as the proton reads it it lands within $0.01$ standard errors, though not as an independent second hit.
+
+\paragraph{The data}
+The package reads twelve parameters of Planck~2018, Paper~VI, Table~2, for the combination of the temperature and polarisation spectra with lensing and baryon acoustic oscillations, from its data module; the matter fraction is the sum of the baryons' and the cold dark matter's to the table's rounding, and $H_0$ is converted to inverse seconds with the exact astronomical unit \mk{C ONE-333}. The constants $G$, $\hbar$, $c$ and the proton's mass $m_p$ come from CODATA~2022~\cite{mohr2025}.
+
+\paragraph{The Hubble sphere is a dark sphere}
+A flat universe has the critical density $\rho_c = 3H^2/(8\pi G)$. The mass inside its Hubble sphere, of radius $c/H$, is
+\[
+M = \rho_c\,\frac{4\pi}{3}\Big(\frac cH\Big)^3 = \frac{c^3}{2GH}, \qquad r_s = \frac{2GM}{c^2} = \frac cH ,
+\]
+so the Hubble sphere is at its own Schwarzschild radius, exactly and for every $H$ \mk{C ONE-333}. In proton masses,
+\[
+N = \frac{c^3}{2G H_0 m_p} = 2^{264.89}, \qquad \Omega_b N = 2^{260.54}
+\]
+for all the matter and for the baryons, with Planck's $H_0$ \mk{C ONE-333}. Its horizon holds
+\[
+S = \frac{A}{4\,l_P^2} = 4\pi N^2\alpha_G\ \text{nats} = 2^{406.97}\ \text{bits},
+\]
+which is the entropy of the dark sphere of $N$ protons of section~\ref{newtons-constant}, with $\alpha_G = Gm_p^2/\hbar c$ \mk{C ONE-333}. Gibbons and Hawking's entropy of de Sitter's horizon~\cite{gibbons1977} at Planck's $H_0$ is the same area over four, and equals $4\pi N^2\alpha_G$ by the definition of the Hubble sphere; it is not a count of the universe's contents \mk{C ONE-399}.
+
+\paragraph{Dirac's large number}
+Dirac set the number of protons in the universe beside the square of the ratio of the electric to the gravitational force~\cite{dirac1937}. In the machine the gravitational coupling at the modem is the charge's $2^{-7}$ halved once per tick of the year, $\alpha_G = 2^{-7}\,2^{-\beth} = 2^{-127}$, an ansatz of the ledger (section~\ref{newtons-constant}) \mk{P ONE-331}, so Dirac's number is the machine's count
+\[
+\Big(\frac{1}{\alpha_G}\Big)^2 = 2^{254} .
+\]
+The universe's count is above it: the total by $2^{10.91}$, the baryons by $2^{6.55}$ \mk{C ONE-333}. The quotient is a pure number of the data,
+\[
+N\alpha_G^2 = \frac{G\,m_p^3\,c}{2H_0\hbar^2} = 1919.80
+\]
+with CODATA's $\alpha_G$, and $1901.20$ over the machine's $2^{254}$, the modem's factor $1.0049^2$ on $\alpha_G$ lying between them; for the baryons alone it is $94.0$ \mk{C ONE-334}. The combination $m_p^3 \sim \hbar^2 H/(Gc)$ is the one Weinberg noted~\cite{weinberg1972} between the proton's mass and the Hubble rate. And
+\[
+1920 = 8\times240 = 16\times\beth = 2^4\cdot 5! = |W(D_5)| ,
+\]
+a match of counts within the precision of $H_0$, about $0.6$ per cent \mk{C ONE-334}. Several counts of the machine give it, and which one it is, is open; we keep it as a lead, not as a coincidence.
+
+\paragraph{Where 1920 comes from}
+Several structures of the package carry the count $1920$, and we test whether any of them forces it \mk{C ONE-486}:
+\begin{itemize}
+\item $|W(E_5)| = |W(D_5)| = 2^4\cdot 5! = 16|W(E_4)| = 4^2\beth = 1920$; the $16$ is the orbit of the weight $\omega_5$, $(\pm\tfrac12)^5$ with an even number of minus signs, which maps one-to-one onto the corners $(\pm1)^4$ of the units' hypercube, so $1920 = 16\,\beth$ is corners times a year;
+\item $E_{12}$'s light roots $\pm(n_j + e)$ (with $n_j$ the four null links and $e$ the $240$ roots of $E_8$) number $2\cdot 4\cdot 240 = 1920$, every one of squared length $2$, and at $E_n$ there are $480(n - 8)$ such roots;
+\item the mixed clock group $\langle w^{15}, H^6\rangle$ has order $1920$ and is the reflection group of the $D_5$ formed by its $40$-root orbit (with orbits $(40, 8\times 16, 6\times 10, 12\times 1)$ on the $240$, identical to the parabolic $W(E_5)$, fixing an $A_3$).
+\end{itemize}
+Neither $W(E_5)$ nor $\langle w^{15}, H^6\rangle$ has one orbit on the $1920$ light roots: both turn $E_8$'s part only, with orbits of length at most $40$, so no group action ties the Weyl order to the light roots. $E_8$'s own Coxeter element cuts the light roots into $64 = 2\times 4\times 8$ free rings of a day ($1920 = 4^3\daleth$, not one $4$ per space direction), while the tick is not free on the $240$ and $s_1\cdots s_9$ does not keep the light roots as a set. So nothing forces $1920$ from the structure, and the target that the universe's count is a count of the structure stays an expected failure (test \texttt{test\_target\_the\_universe\_count\_is\_a\_count\_of\_the\_structure}) \mk{C ONE-486}.
+
+\paragraph{What is assumed}
+The package carries the match as one ansatz, \texttt{universe\_combinations}, counted once in our ledger (appendix~\ref{app:ledger}): its value is built from $E_8$ as $|W(E_5)|$, the sixteen corners of the units' hypercube times a year, but the count was chosen with Planck's $H_0$ in view, and nothing yet forces it. The universe is $1920$ combinations of Dirac's machine count,
+\[
+N\alpha_G^2 = 16\,\beth
+\]
+\mk{P ONE-337}. The data alone do not single out $1920$: from Planck's $H_0$ the quotient is $1919.8 \pm 11.9$, and every whole number from $1908$ to $1931$ fits within one standard error; across the six combinations of data in Planck's table it runs from $1898$ to $1942$, each within its own one standard error of $1920$ \mk{C ONE-337}. Since $1920$ was read from $H_0$, the Hubble constant it gives back with CODATA's $\alpha_G$, $67.653$~km\,s$^{-1}$\,Mpc$^{-1}$, is circular \mk{C ONE-337}.
+
+\paragraph{The Hubble constant}
+With the machine's own coupling as the proton reads it, $\alpha_G = 2^{-127}\,\alpha(0)^{-1}/(\alpha(0)^{-1} - 2/3)$, the bare $2^{-127}$ screened by one pair of unit charge over one full turn (an ansatz, appendix~\ref{app:ledger}), the assumed count gives
+\[
+H_0 = \frac{c^3\,\alpha_G^2}{2G\,m_p\cdot 16\beth} = 67.65\ \text{km\,s}^{-1}\,\text{Mpc}^{-1},
+\]
+$0.01$ standard errors below Planck's $67.66 \pm 0.42$; the bare $2^{-127}$ gave $66.99$, $1.6$ standard errors low \mk{C ONE-485}. The same step, unchanged, reaches CODATA's $\alpha_G$; the Hubble constant is not a second independent hit, since $1920$ was read from Planck's $H_0$ with CODATA's $\alpha_G$. Of Planck's other parameters none is yet compared; that every one comes from the package within its error is the same appendix's target for the whole table.
+
+\paragraph{Fractions of 1920}
+The matter fraction is near a fraction of small denominator. Within one standard error of Planck's $\Omega_m$ the fractions with denominator up to twenty are $4/13$, $5/16$ and $6/19$; $5/16$, sixteenths of $1920$ with $600$ of matter, sits a quarter of a standard error high, and with flatness $\Omega_\Lambda = 11/16$ a quarter low \mk{C ONE-337}. The test does not pick one, and none is claimed.
+
+\paragraph{What is open}
+Which count of the machine $1920$ is: $8\times240$, $16\beth$ and $|W(D_5)|$ all give it, and a derivation of it would make $H_0$ a prediction instead of a fit. What in the holon sets the universe at $2^{265}$ protons rather than at Dirac's $2^{254}$ \mk{C ONE-333}. Why gravity reads one more full turn of the proton's screening, the ansatz that carries $\alpha_G$ and with it the Hubble constant. And the other parameters of the table, beginning with the matter fraction.

@@ -439,7 +439,7 @@ def _chart_one(k):
 
 
 def run_chart(which="ee"):
-    import csv                                   # the measured table read as src/python/physics/tests/test_nucleus.py's load() does (kept light here)
+    import csv                                   # the measured table read as src/python/physics/tests/nuclei/test_chart.py's load() does (kept light here)
     M = {}
     for r in csv.DictReader(open(os.path.join(ROOT, "registry", "data", "iaea_ground_states.csv"))):
         try: Z, N = int(r["z"]), int(r["n"])
@@ -464,7 +464,7 @@ def report_chart():
     sys.path.insert(0, os.path.join(ROOT, "holodeck"))
     import io, contextlib
     with contextlib.redirect_stdout(io.StringIO()):
-        from physics.tests import test_nucleus as T, nucleus as nu
+        from physics.tests.nuclei import test_chart as T, nucleus as nu
     z = np.load(os.path.join(HERE, "chart.npz")); ks = [tuple(k) for k in z["keys"]]; dEs = z["dE"]; elds = z["eld"]; b2 = z["b2"]
     i0 = int(np.argmin(np.abs(b2)))
     print(f"\n== chart (even-even measured, Z, N >= 8): {len(ks)} nuclei; b2 grid {list(b2)}, b4 = 0")

@@ -1,0 +1,5 @@
+quantity,value,unit,reference
+neutron drip density,4.3e11,g/cm^3,"Baym, Pethick and Sutherland, ApJ 170, 299 (1971), abstract and first page: the point of neutron drip; doi:10.1086/151216"
+first nucleus,Fe-56,,"Baym, Pethick and Sutherland, ApJ 170, 299 (1971), first page: at very low density matter in its ground state is Fe-56 in a lattice; doi:10.1086/151216"
+first takeover density,8e6,g/cm^3,"Baym, Pethick and Sutherland, ApJ 170, 299 (1971), first page: for mu_e above about 1 MeV, rho above 8e6 g/cm^3, Fe-56 is no longer the lowest; doi:10.1086/151216"
+second nucleus,Ni-62,,"Baym, Pethick and Sutherland, ApJ 170, 299 (1971), first page: beyond that point the lowest energy state is a lattice of Ni-62; doi:10.1086/151216"

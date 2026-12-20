@@ -1,0 +1,7 @@
+proton + electron            {('nothing', (0, 0, 0, 0), 1): 60, ('nothing', (0, 0, 0, 0), 0): 30}
+neutron + neutrino           {('nothing', (0, 0, 0, 0), 1): 60, ('nothing', (0, 0, 0, 0), 0): 30}
+proton + neutrino            {('space', (1, 1, 1, -2), 1): 60, ('space', (1, 1, 1, -2), 0): 30}
+neutron + electron           {('space', (-1, -1, -1, 2), 1): 60, ('space', (-1, -1, -1, 2), 0): 30}
+proton + neutron (deuteron)  {('body', (-1, -1, -1, 0), 1): 60, ('body', (-1, -1, -1, 0), 0): 30}
+same slot, proton + electron: nothing
+keys of arrives_as: ['links', 'form', 'count', 'mixed']

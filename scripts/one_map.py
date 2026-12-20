@@ -1,4 +1,4 @@
-"""The one map: one page, site/one-map.html (generated; never edit by hand).
+"""The one map: one page, site/progress.html (generated; never edit by hand).
     python3 scripts/one_map.py
 The old map and the new map as one picture, through time: every record of registry/results/*.jsonl, and the established results (drawn as diamonds),
 at every commit that touched the registry's records or its structure, plus the working tree as a last step.
@@ -14,8 +14,8 @@ At each step a record sits in the structure that existed then (the eras):
      field, by rung = a section's short title, or (in the earlier history) by registry/sections/crystal.json; old-map records
      stay in the archived old layout under their own line (their `section` is an index only, never a move).
 State codes are those of scripts/spine_map.py (code(), codes()); the layout rule is registry.placed()'s, applied to each commit's layout.
-Four zoom levels, a slider over days, a sidebar on click; one-map.html#CRY-531 opens a record."""
-import subprocess, json, os, sys, datetime, collections, gzip, base64, time, re
+Four zoom levels, a slider over days, a sidebar on click; progress.html#CRY-531 opens a record."""
+import subprocess, json, os, sys, datetime, collections, gzip, base64, time, re, html
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, 'scripts'))
 import registry as R, spine_index as S, spine_map as SM
@@ -47,11 +47,20 @@ class Blobs:
                 try: self.cache[sha] = json.loads(t)
                 except Exception: self.cache[sha] = None
         return self.cache[sha]
+_CF = None
+def public_subject(subj):
+    """a commit subject as the public page may show it: withheld when it holds a word the forbidden check refuses"""
+    global _CF
+    if _CF is None:
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location('cf', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'check_forbidden.py'))
+        _CF = importlib.util.module_from_spec(spec); spec.loader.exec_module(_CF)
+    return '(subject withheld)' if _CF.FORB_CI_RE.search(subj) or _CF.FORB_CS_RE.search(subj) else subj
 def commits():
     out = []; cur = None
     for line in git('log', '--reverse', '--format=%x01%H|%cI|%s', '--raw', '--no-abbrev', '--no-renames', '--', *WATCH).splitlines():
         if line.startswith('\x01'):
-            h, when, subj = line[1:].split('|', 2); cur = {'h': h, 'when': when, 'subj': subj, 'ch': []}; out.append(cur)
+            h, when, subj = line[1:].split('|', 2); cur = {'h': h, 'when': when, 'subj': public_subject(subj), 'ch': []}; out.append(cur)
         elif line.startswith(':') and cur is not None:
             meta, path = line.split('\t', 1); f = meta.split()
             cur['ch'].append((path, f[3], f[4][0]))
@@ -116,17 +125,17 @@ def place_step(files, recs, dias, last_keys):
             for i in ids:
                 if str(dmap[i].get('tier', '')) == t: where[i] = k
             say = R.ESTABLISHED_TIERS.get(int(t)) if t.isdigit() else 'no tier'
-            tiles.append((k, f'tier {t}: {say}' if t else 'no tier', f'Established results, tier {t}: {say}'))
-        return {'k': 'dia', 'name': name, 'kind': 'dia', 'part': 'Established results', 'tiles': tiles}
+            tiles.append((k, f'tier {t}: {say}' if t else 'no tier', f'Observations, tier {t}: {say}'))
+        return {'k': 'dia', 'name': name, 'kind': 'dia', 'part': 'Observations', 'tiles': tiles}
     if era == 2:
-        bands += old_by_layout(old, lay, 'The map')
+        bands += old_by_layout(old, lay, 'Early layout')
         return era, bands, where
     if era == 3:
         cols, col = resolver(lay)
         for r in new: where[r['id']] = 'n:' + col(r)
-        bands += layout_bands(lay, 'n', 'new', 'The new map: the clean crystal')
-        if dias: bands.append(dia_band([d['id'] for d in dias], 'Established results: published results to reach'))
-        bands += old_by_layout(old, lold, 'The old map (archived)')
+        bands += layout_bands(lay, 'n', 'new', 'Current records')
+        if dias: bands.append(dia_band([d['id'] for d in dias], 'Observations: published results to reach'))
+        bands += old_by_layout(old, lold, 'Earlier records (archived)')
         return era, bands, where
     # era 4: the spine
     keyed = [h for h in hl if isinstance(h, dict)]
@@ -175,7 +184,7 @@ def place_step(files, recs, dias, last_keys):
         while b['k'] in seen: b['k'] += "'"
         seen.add(b['k'])
     rest = [d['id'] for d in dias if d['id'] not in where]
-    if rest: bands.append(dia_band(rest, 'Established results in no section'))
+    if rest: bands.append(dia_band(rest, 'Observations in no section'))
     if unsec:
         tiles = []
         for k in dict.fromkeys(unsec):
@@ -186,14 +195,19 @@ def place_step(files, recs, dias, last_keys):
         rs = [x for x in order if x in set(beside[w])]
         if rs: bands.append({'k': 'bs-' + w, 'name': name, 'kind': 'beside', 'part': 'Not yet in a section', 'tiles': [('bs:' + x, x[7:] if x.startswith('names: ') else x, x) for x in rs]})
     # the old map stays archived under its own line, in its own layout: registry/sections/old-map.json is an index, never a move
-    bands += old_by_layout(old, lold, 'The old map (archived)')
+    bands += old_by_layout(old, lold, 'Earlier records (archived)')
     return era, bands, where
+
+OBS_PUB_KEY = {'hollow': 'open', 'filled': 'reached'}
+
+def _pub_obs(st):
+    return OBS_PUB_KEY.get(st, st)
 
 def codes_of(recs, dias):
     new = [r for r in recs if r.get('_file') not in OLD_ROPES]
     out = {r['id']: SM.code(r) for r in recs if r.get('_file') in OLD_ROPES}
     out.update(SM.codes(new))
-    out.update({d['id']: 'dm~' + d.get('state', 'hollow') for d in dias if isinstance(d, dict) and d.get('id')})
+    out.update({d['id']: 'dm~' + _pub_obs(d.get('state', 'hollow')) for d in dias if isinstance(d, dict) and d.get('id')})
     return out
 
 def build(after=None):
@@ -295,7 +309,8 @@ def main():
         ids[:] = fz['ids']; idx.update({x: n for n, x in enumerate(ids)})
         strs[:] = fz['strs']
         for n, x in enumerate(strs): sidx.setdefault(x, n)
-        codes_t[:] = fz['codes']; cidx.update({x: n for n, x in enumerate(codes_t)})
+        codes_t[:] = [('dm~' + _pub_obs(c[3:])) if c.startswith('dm~') else c for c in fz['codes']]
+        cidx.update({x: n for n, x in enumerate(codes_t)})
         tks[:] = fz['tks']
         for n, x in enumerate(tks): tidx.setdefault(x, n)
         structs[:] = fz['structs']
@@ -307,13 +322,13 @@ def main():
     # era 1: before the map, from the first registry commit's records, each on its own date
     first = steps[0]; fc = codes_of(first['recs'], first['dias'])
     ropes = list(dict.fromkeys(r['_file'] for r in first['recs']))
-    pre_bands = [{'k': 'pre', 'name': 'Before the map: the records as they were later filed, by registry file', 'kind': 'pre', 'part': 'Before the map',
+    pre_bands = [{'k': 'pre', 'name': 'Early records: the records as they were later filed, by registry file', 'kind': 'pre', 'part': 'Early records',
                   'tiles': [('pre:' + f, ROPE_TITLE.get(f, f), f'registry/results/{f}.jsonl at the first registry commit (25 Nov)') for f in ropes]}]
     d = START; fday = datetime.date.fromisoformat(first['when'][:10])
     while d < fday and not fz:
         ds = d.isoformat()
         cs = {r['id']: fc[r['id']] for r in first['recs'] if (r.get('date') or '9999')[:10] <= ds}
-        emit(ds + ' 23:59', f'Before the map: {sum(1 for r in first["recs"] if (r.get("date") or "")[:10] == ds)} records dated this day', '', 1, pre_bands, {r['id']: 'pre:' + r['_file'] for r in first['recs']}, cs)
+        emit(ds + ' 23:59', f'Early records: {sum(1 for r in first["recs"] if (r.get("date") or "")[:10] == ds)} records dated this day', '', 1, pre_bands, {r['id']: 'pre:' + r['_file'] for r in first['recs']}, cs)
         d += datetime.timedelta(days=1)
     for s in steps:
         for r in s['recs']: last_rec[r['id']] = r; last_map[r['id']] = 'old' if r['_file'] in OLD_ROPES else 'new'
@@ -331,7 +346,7 @@ def main():
         if i not in last_dia and i not in last_rec:
             o = dict((fz or {}).get('gone', {}).get(i) or {'t': '', 'gone': 1}); o.setdefault('f', ''); o.setdefault('s', ''); o.setdefault('k', ''); o.setdefault('d', ''); o.setdefault('rung', '')
         elif i in last_dia:
-            dd = last_dia[i]; o = {'dm': 1, 't': dd.get('name', ''), 'tier': dd.get('tier', ''), 'src': dd.get('source', ''), 'st': (dd.get('statement') or '')[:700], 'state': dd.get('state', ''), 'note': (dd.get('note') or '')[:500], 'see': dd.get('records', []), 'r': dd.get('runs', [])}
+            dd = last_dia[i]; o = {'dm': 1, 't': dd.get('name', ''), 'tier': dd.get('tier', ''), 'src': dd.get('source', ''), 'st': (dd.get('statement') or '')[:700], 'state': _pub_obs(dd.get('state', 'hollow')), 'note': (dd.get('note') or '')[:500], 'see': dd.get('records', []), 'r': dd.get('runs', [])}
         else:
             r = last_rec[i]; o = {'t': r.get('title', ''), 's': r.get('status', ''), 'k': r.get('kind', ''), 'rung': r.get('rung', ''), 'f': r['_file'], 'd': r.get('date', ''), 'st': (r.get('statement') or '')[:700]}
             if last_map[i] == 'old': o['old'] = 1
@@ -348,9 +363,15 @@ def main():
             if isinstance(h, dict):
                 k = h.get('key') or last_keys.get(h.get('id')) or h.get('id')
                 hl_meta[k] = {'id': h.get('id', ''), 'title': h.get('title', ''), 'long': h.get('long_title', ''), 'says': (h.get('says') or '')[:900], 'standing': (h.get('standing') or '')[:600], 'open': (h.get('open') or '')[:400], 'group': h.get('group', '')}
+    sys.path.insert(0, os.path.join(root, 'tools'))
+    import site_words as SW
+    obs_states = {_pub_obs(k): SW.sw(f'st.obs_{k}') for k, _, _ in R.ESTABLISHED_STATES}
+    fill_say = [SW.sw(f'om.fill{i}') for i in range(4)]
+    om_words = SW.export_words(prefix='om.')
     data = {'when': datetime.date.today().isoformat(), 'start': START.isoformat(), 'ndays': (datetime.date.today() - START).days + 1,
             'ids': ids, 'R': RS, 'codes': codes_t, 'tk': tks, 'S': strs, 'structs': structs, 'F': frames, 'HL': hl_meta,
-            'diaStates': {k: say for k, say, _ in R.ESTABLISHED_STATES}, 'diaTiers': {str(k): v for k, v in R.ESTABLISHED_TIERS.items()}, 'fillSay': R.FILL_SAY,
+            'diaStates': obs_states, 'diaTiers': {str(k): v for k, v in R.ESTABLISHED_TIERS.items()}, 'fillSay': fill_say,
+            'words': om_words,
             'issueBase': 'https://github.com/modemuser/physics/issues'}
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     b64 = base64.b64encode(gzip.compress(raw, 9)).decode('ascii')
@@ -359,8 +380,13 @@ def main():
     sm = open(os.path.join(root, 'scripts/spine_map_template.html'), encoding='utf-8').read().splitlines()
     a = next(n for n, l in enumerate(sm) if l.startswith('.m {')); b = next(n for n, l in enumerate(sm) if l.startswith('.m.k-must::after'))
     tpl = tpl.replace('/*GLYPHCSS*/', '\n'.join(sm[a:b + 1]))
-    out = os.path.join(R.SITE, 'one-map.html'); os.makedirs(R.SITE, exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(tpl.replace('/*DATA*/', b64))
+    out = os.path.join(R.SITE, 'progress.html'); os.makedirs(R.SITE, exist_ok=True)
+    # the site's one menu and second bar on top (tools/site_common.py); the record panel opens below them
+    sys.path.insert(0, os.path.join(root, 'tools')); import site_common
+    tpl = tpl.replace('/*TITLE*/', html.escape(site_common.SITE_TITLE), 1).replace('/*LEAD*/', html.escape(SW.sw('lead.progress')), 1)
+    subbar = site_common.section_line('method', 'progress', prefix='')
+    page = site_common.insert_site_nav(tpl, active='method', prefix='', extra_css='aside{top:calc(var(--sn-h) + var(--sn2-h))}', subbar=subbar)
+    open(out, 'w', encoding='utf-8').write(page.replace('/*DATA*/', b64))
     # ---- checks ----
     state, tile = {}, {}
     for f in frames:
@@ -374,7 +400,7 @@ def main():
     unplaced = [ids[n] for n in state if tile.get(n) not in tiles_now]
     era_first = {}
     for f in frames: era_first.setdefault(f['e'], f['w'])
-    print(f"one-map.html written: {len(frames)} frames ({sum(1 for f in frames if f['e'] == 1)} days before the map), {len(structs)} structures, {len(tks)} tile keys; "
+    print(f"progress.html written: {len(frames)} frames ({sum(1 for f in frames if f['e'] == 1)} days before the map), {len(structs)} structures, {len(tks)} tile keys; "
           f"{len(ids)} ids ever drawn; {os.path.getsize(out) / 1e6:.2f} MB ({len(raw) / 1e6:.1f} MB of data before gzip); git {t_git:.0f} s, all {time.time() - T0:.0f} s")
     print(f"check: records at the last frame {nrec}, in the working tree {len(wt)} ({len(wt_ids)} ids): {'OK' if nrec == len(wt_ids) else 'MISMATCH'}; established results {ndia} of {len(steps[-1]['dias'])}")
     print(f"check: drawn in no tile of the last structure: {len(unplaced)}" + (f" ({', '.join(unplaced[:10])})" if unplaced else ' OK'))

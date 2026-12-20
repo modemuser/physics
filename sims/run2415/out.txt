@@ -1,0 +1,13 @@
+A. the world: names and readings
+alternates (p,e) / (n,nu) every tick: {('one index', True): 60, ('disjoint', True): 30}
+  even ticks  {('disjoint', 'body'): 278, ('disjoint', 'light'): 16, ('disjoint', 'nothing'): 12, ('disjoint', 'space'): 144, ('one index', 'body'): 468, ('one index', 'light'): 156, ('one index', 'nothing'): 150, ('one index', 'space'): 126}
+  odd ticks   {('disjoint', 'body'): 280, ('disjoint', 'light'): 8, ('disjoint', 'nothing'): 20, ('disjoint', 'space'): 142, ('one index', 'body'): 492, ('one index', 'light'): 180, ('one index', 'nothing'): 138, ('one index', 'space'): 90}
+  even + odd  {('disjoint', 'body'): 238, ('disjoint', 'light'): 24, ('disjoint', 'nothing'): 44, ('disjoint', 'space'): 144, ('one index', 'body'): 468, ('one index', 'light'): 156, ('one index', 'nothing'): 102, ('one index', 'space'): 174}
+  a day       {('disjoint', 'body'): 18, ('disjoint', 'space'): 12, ('one index', 'body'): 36, ('one index', 'nothing'): 6, ('one index', 'space'): 18}
+B. the plate
+  the pair's sum, by its one wave (0: none): {('one index', 5): 60, ('disjoint', 'no root'): 30}
+  meet=False: ticks on one pixel in 600: {('disjoint', 0): 6, ('disjoint', 1): 24, ('one index', 0): 40, ('one index', 1): 14, ('one index', 2): 6}
+            far apart at the end: {('one index', 'apart'): 60, ('disjoint', 'apart'): 30}
+  meet=fuse: ticks on one pixel in 600: {('disjoint', 0): 6, ('disjoint', 1): 24, ('one index', 0): 60}
+            far apart at the end: {('one index', 'apart'): 40, ('one index', 'one'): 20, ('disjoint', 'apart'): 30}
+            fused (kind, in the empty pixel, tick of fusion): {('one index', 0, -1): 40, ('one index', 1, 511): 4, ('disjoint', 0, -1): 30, ('one index', 1, 515): 2, ('one index', 1, 1): 12, ('one index', 1, 514): 2}  a step back restores: 90 of 90

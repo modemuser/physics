@@ -1,0 +1,135 @@
+{
+  "kernel_audit": {
+    "L": 64,
+    "bz_poles": 4,
+    "diffusive_vs_2K_max_err": 0.0,
+    "time_step_sum_400_vs_exact_err_L32": 1.6096683645994148e-05,
+    "unitary_omega_born_green_vs_K_max_err": 1.3322676295501878e-15,
+    "unitary_first_order_real_part_max_err_from_half": 1.1102230246251565e-15,
+    "theta_vs_omega_ratio_small_q": [
+      1.0000250014159613,
+      1.0006258857608956,
+      1.0025142223404357,
+      1.0102308065503112
+    ],
+    "theta_vs_omega_ratio_range_random_q": [
+      1.012861051437764,
+      3.3718159879250336
+    ],
+    "K_walk_0": 0.6966026638821103,
+    "G0_half": 0.6966019648428388,
+    "K_walk_0_err": 6.990392715788829e-07,
+    "K_walk_vs_atom_kernel_table_max_err": 0.0016640264223403895,
+    "pi_r_K_walk_r30_50_min_max": [
+      0.9995157100233285,
+      1.000380280639727
+    ],
+    "normalisation_factors": {
+      "unitary_born_omega_to_K": "1",
+      "diffusive_sum_to_K": "1/2",
+      "K_to_1_over_r": "pi",
+      "diffusive_sum_to_1_over_r": "pi/2",
+      "bz_pole_count": 4
+    }
+  },
+  "hydrogen": {
+    "charges": {
+      "q_e_right": "-1",
+      "q_e_left": [
+        "-1"
+      ],
+      "nucleon_total": 20,
+      "eo_groups": {
+        "(-9, 6)": {
+          "count": 10,
+          "Y": [
+            "1/2"
+          ],
+          "T3": [
+            "1/2"
+          ],
+          "Q": [
+            "1"
+          ],
+          "tick_frame_kinds": [
+            "Lbar"
+          ]
+        },
+        "(6, -9)": {
+          "count": 10,
+          "Y": [
+            "1/2"
+          ],
+          "T3": [
+            "-1/2"
+          ],
+          "Q": [
+            "0"
+          ],
+          "tick_frame_kinds": [
+            "Lbar"
+          ]
+        }
+      },
+      "proton_like_count": 10,
+      "neutron_like_count": 10,
+      "q_p": "1",
+      "q_n": "0",
+      "q_e_times_q_p": -1,
+      "changer_is_U2": true,
+      "changer_is_neg_U2": false,
+      "changer_count": 1
+    },
+    "coupling_note": "alpha = 1/(tan(m) * a_B) is put in; kernel shape and charges are derived",
+    "rows": [
+      {
+        "a_B": 3.0,
+        "L": 192,
+        "alpha_put_in": 0.33333333333333337,
+        "E1_continuum": -0.05555555555555556,
+        "E_1s_over_E1": 2.2697356035296803,
+        "E_2s_over_E1": 0.4199337904107227,
+        "E_2p_over_E1": 0.2566999986977798,
+        "E_3p_over_E1": 0.11396110299272066,
+        "E_3d_over_E1": 0.11221090872767023,
+        "lyman_alpha_over_limit": 0.8869031272635526,
+        "balmer_alpha_over_limit": 0.562871409049833
+      },
+      {
+        "a_B": 4.0,
+        "L": 256,
+        "alpha_put_in": 0.25000000000000006,
+        "E1_continuum": -0.03125000000000001,
+        "E_1s_over_E1": 1.5013129995656562,
+        "E_2s_over_E1": 0.31899119126248865,
+        "E_2p_over_E1": 0.2537245230654488,
+        "E_3p_over_E1": 0.11267971610096669,
+        "E_3d_over_E1": 0.11171680278362023,
+        "lyman_alpha_over_limit": 0.8309982507719219,
+        "balmer_alpha_over_limit": 0.5596925301745365
+      },
+      {
+        "a_B": 5.0,
+        "L": 320,
+        "alpha_put_in": 0.20000000000000004,
+        "E1_continuum": -0.020000000000000004,
+        "E_1s_over_E1": 1.2368923240832017,
+        "E_2s_over_E1": 0.28310863054076507,
+        "E_2p_over_E1": 0.2523736165492383,
+        "E_3p_over_E1": 0.11210161632474551,
+        "E_3d_over_E1": 0.11148869749552527,
+        "lyman_alpha_over_limit": 0.795961530656033,
+        "balmer_alpha_over_limit": 0.5582394902449174
+      }
+    ],
+    "extrapolated_1_over_aB2": {
+      "E_1s_over_E1": 0.7668111232255047,
+      "E_2p_over_E1": 0.24997200496486405,
+      "E_3p_over_E1": 0.11107388338924118,
+      "E_3d_over_E1": 0.11108317698335646,
+      "lyman_alpha_over_limit": 0.7336740282277862,
+      "balmer_alpha_over_limit": 0.5556563081478167
+    }
+  },
+  "elapsed_s": 439.5234054168686
+}

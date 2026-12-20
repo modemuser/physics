@@ -1,0 +1,30 @@
+neighbour weights (charge, nu, rest): {'A all free': (0.2563, 0.2563, 0.2563), 'B 8 Dec (nu, rest mu=1/2)': (0.2563, 0.0523, 0.0523), 'C nu mu=1/2, rest inside': (0.2563, 0.0523, 0.0), 'D only charge crosses': (0.2563, 0.0, 0.0)}
+=== A all free
+   deuteron  gain by holding: [('pn', np.float64(6.1518)), ('d', np.float64(24.0))]
+   triton    gain by holding: [('pnn', np.float64(7.6897)), ('dn', np.float64(25.5379))]
+   helium-3  gain by holding: [('ppn', np.float64(7.6897)), ('dp', np.float64(25.5379))]
+   helium-4  gain by holding: [('ppnn', np.float64(12.3035)), ('dpn', np.float64(30.1518)), ('dd', np.float64(48.0))]
+   singles: ratios t, He-3, He-4 to d = [np.float64(1.25), np.float64(1.25), np.float64(2.0)]  (measured 3.81, 3.47, 12.72)
+   best   : ratios t, He-3, He-4 to d = [np.float64(1.06), np.float64(1.06), np.float64(2.0)]  (measured 3.81, 3.47, 12.72)
+=== B 8 Dec (nu, rest mu=1/2)
+   deuteron  gain by holding: [('pn', np.float64(1.255)), ('d', np.float64(24.0))]
+   triton    gain by holding: [('pnn', np.float64(1.5688)), ('dn', np.float64(24.3138))]
+   helium-3  gain by holding: [('ppn', np.float64(1.098)), ('dp', np.float64(23.8429))]
+   helium-4  gain by holding: [('ppnn', np.float64(2.0392)), ('dpn', np.float64(24.7842)), ('dd', np.float64(47.5292))]
+   singles: ratios t, He-3, He-4 to d = [np.float64(1.25), np.float64(0.87), np.float64(1.62)]  (measured 3.81, 3.47, 12.72)
+   best   : ratios t, He-3, He-4 to d = [np.float64(1.01), np.float64(0.99), np.float64(1.98)]  (measured 3.81, 3.47, 12.72)
+=== C nu mu=1/2, rest inside
+   deuteron  gain by holding: [('pn', np.float64(0.753)), ('d', np.float64(24.0))]
+   triton    gain by holding: [('pnn', np.float64(0.6903)), ('dn', np.float64(23.9372))]
+   helium-3  gain by holding: [('ppn', np.float64(0.2194)), ('dp', np.float64(23.4664))]
+   helium-4  gain by holding: [('ppnn', np.float64(0.9097)), ('dpn', np.float64(24.1567)), ('dd', np.float64(47.4037))]
+   singles: ratios t, He-3, He-4 to d = [np.float64(0.92), np.float64(0.29), np.float64(1.21)]  (measured 3.81, 3.47, 12.72)
+   best   : ratios t, He-3, He-4 to d = [np.float64(1.0), np.float64(0.98), np.float64(1.98)]  (measured 3.81, 3.47, 12.72)
+=== D only charge crosses
+   deuteron  gain by holding: [('pn', np.float64(0.0)), ('d', np.float64(24.0))]
+   triton    gain by holding: [('pnn', np.float64(0.0)), ('dn', np.float64(24.0))]
+   helium-3  gain by holding: [('ppn', np.float64(-0.5915)), ('dp', np.float64(23.4085))]
+   helium-4  gain by holding: [('ppnn', np.float64(-0.5915)), ('dpn', np.float64(23.4085)), ('dd', np.float64(47.4085))]
+   singles: ratios t, He-3, He-4 to d = [nan, nan, nan]  (measured 3.81, 3.47, 12.72)
+   best   : ratios t, He-3, He-4 to d = [np.float64(1.0), np.float64(0.98), np.float64(1.98)]  (measured 3.81, 3.47, 12.72)
+done 1s

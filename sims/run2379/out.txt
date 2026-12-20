@@ -1,0 +1,11 @@
+ball grammar: 3768 expressions (a/b) V_d, d = 1..24
+p     m/m_e =   1836.15268 within 2e-05: (720/1) V_10 = 1836.11811 (-1.9e-05), size 1, 1 hits; chance 0.000
+n     m/m_e =   1838.68366 within 2e-05: no ball hit
+mu    m/m_e =    206.76828 within 2e-05: no ball hit
+tau   m/m_e =   3477.22828 within 0.0001: no ball hit
+pi+-  m/m_e =    273.13244 within 2e-05: no ball hit
+pi0   m/m_e =    264.14301 within 5e-05: no ball hit
+K+-   m/m_e =    966.10179 within 5e-05: no ball hit
+W     m/m_e = 157293.86528 within 0.0003: no ball hit
+Z     m/m_e = 178449.68175 within 5e-05: no ball hit
+H     m/m_e = 245108.13574 within 0.002: no ball hit

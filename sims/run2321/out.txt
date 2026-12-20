@@ -1,0 +1,20 @@
+[2, 0, 0, 0, 0, 0, 0, 0, -1]
+[2, 0, 0, 0, 0, 0, 0, 0, -1]
+[2, 0, 0, 0, 0, 0, 0, 0, -1]
+[2, 0, 0, 0, 0, 0, 0, 0, -1]
+(0, 0, 0, 0) ('light', Fraction(0, 1))
+(0, 0, 0, 1) ('light', Fraction(0, 1))
+(0, 0, 1, 0) ('light', Fraction(0, 1))
+(0, 0, 1, 1) ('body', Fraction(-2, 1))
+(0, 1, 0, 0) ('light', Fraction(0, 1))
+(0, 1, 0, 1) ('body', Fraction(-2, 1))
+(0, 1, 1, 0) ('body', Fraction(-2, 1))
+(0, 1, 1, 1) ('body', Fraction(-6, 1))
+(1, 0, 0, 0) ('light', Fraction(0, 1))
+(1, 0, 0, 1) ('body', Fraction(-2, 1))
+(1, 0, 1, 0) ('body', Fraction(-2, 1))
+(1, 0, 1, 1) ('body', Fraction(-6, 1))
+(1, 1, 0, 0) ('body', Fraction(-2, 1))
+(1, 1, 0, 1) ('body', Fraction(-6, 1))
+(1, 1, 1, 0) ('body', Fraction(-6, 1))
+(1, 1, 1, 1) ('body', Fraction(-12, 1))

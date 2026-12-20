@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+<rect width="920" height="440" fill="#fcfbf8"/>
+<text x="460.0" y="25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#1a1a1a">Entropic potential V_eff(r) = -eps H(r) and atom.score() across eps</text>
+<text x="460.0" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.8" fill="#555555">Left: log10(-V_eff) vs log10(r) showing 1/r (slope -1.0) vs 1/r^2 (slope -2.0); Right: A-01, A-02 vs Bohr limits</text>
+<rect x="68.0" y="75.0" width="360.0" height="290.0" fill="#ffffff" stroke="#dcd6ca"/>
+<text x="248.0" y="67.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#222">Radial scaling log10(-V_eff) vs log10(r)</text>
+<line x1="68.0" y1="336.0" x2="428.0" y2="336.0" stroke="#eee8dc"/>
+<text x="61.0" y="340.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">-5</text>
+<line x1="68.0" y1="278.0" x2="428.0" y2="278.0" stroke="#eee8dc"/>
+<text x="61.0" y="282.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">-4</text>
+<line x1="68.0" y1="220.0" x2="428.0" y2="220.0" stroke="#eee8dc"/>
+<text x="61.0" y="224.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">-3</text>
+<line x1="68.0" y1="162.0" x2="428.0" y2="162.0" stroke="#eee8dc"/>
+<text x="61.0" y="166.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">-2</text>
+<line x1="68.0" y1="104.0" x2="428.0" y2="104.0" stroke="#eee8dc"/>
+<text x="61.0" y="108.0" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">-1</text>
+<line x1="137.2" y1="75.0" x2="137.2" y2="365.0" stroke="#f3efe6"/>
+<text x="137.2" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">0.5</text>
+<line x1="275.7" y1="75.0" x2="275.7" y2="365.0" stroke="#f3efe6"/>
+<text x="275.7" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">1.0</text>
+<line x1="414.2" y1="75.0" x2="414.2" y2="365.0" stroke="#f3efe6"/>
+<text x="414.2" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#555">1.5</text>
+<polyline fill="none" stroke="#1d3557" stroke-width="2.2" points="165.5,105.8 214.3,115.6 248.9,122.8 275.7,128.3 297.6,132.9 316.2,136.8 332.2,140.1 346.4,143.1 359.1,145.7 370.5,148.1 381.0,150.3 390.6,152.3 399.5,154.1"/>
+<line x1="80.0" y1="97.0" x2="102.0" y2="97.0" stroke="#1d3557" stroke-width="2.2"/>
+<text x="108.0" y="101.0" font-family="system-ui, sans-serif" font-size="10.5" fill="#222">e8_inner_K (slope -1.0, g_eff=1.2 eps)</text>
+<polyline fill="none" stroke="#e63946" stroke-width="2.2" points="165.5,247.5 214.3,267.3 248.9,281.5 275.7,292.7 297.6,301.8 316.2,309.5 332.2,316.2 346.4,322.1 359.1,327.4 370.5,332.2 381.0,336.6 390.6,340.6 399.5,344.3"/>
+<line x1="80.0" y1="115.0" x2="102.0" y2="115.0" stroke="#e63946" stroke-width="2.2"/>
+<text x="108.0" y="119.0" font-family="system-ui, sans-serif" font-size="10.5" fill="#222">phase_only_K (slope -2.0)</text>
+<rect x="490.0" y="75.0" width="385.0" height="290.0" fill="#ffffff" stroke="#dcd6ca"/>
+<text x="682.5" y="67.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#222">atom.score() shell ratios vs eps (L=64)</text>
+<line x1="490.0" y1="106.1" x2="875.0" y2="106.1" stroke="#bbb" stroke-dasharray="4,3"/>
+<text x="869.0" y="102.1" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#666">Bohr B2/B1 = 0.25</text>
+<line x1="490.0" y1="249.9" x2="875.0" y2="249.9" stroke="#bbb" stroke-dasharray="4,3"/>
+<text x="869.0" y="245.9" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#666">Bohr B3/B1 = 0.1111</text>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="2.2" points="518.0,463.0 627.7,162.4 670.3,192.8 737.3,254.8 847.0,258.4"/>
+<circle cx="518.0" cy="463.0" r="4" fill="#2a9d8f"/>
+<circle cx="627.7" cy="162.4" r="4" fill="#2a9d8f"/>
+<circle cx="670.3" cy="192.8" r="4" fill="#2a9d8f"/>
+<circle cx="737.3" cy="254.8" r="4" fill="#2a9d8f"/>
+<circle cx="847.0" cy="258.4" r="4" fill="#2a9d8f"/>
+<polyline fill="none" stroke="#f4a261" stroke-width="2.2" points="518.0,1347.7 627.7,398.7 670.3,334.3 737.3,327.7 847.0,326.0"/>
+<circle cx="518.0" cy="1347.7" r="4" fill="#f4a261"/>
+<circle cx="627.7" cy="398.7" r="4" fill="#f4a261"/>
+<circle cx="670.3" cy="334.3" r="4" fill="#f4a261"/>
+<circle cx="737.3" cy="327.7" r="4" fill="#f4a261"/>
+<circle cx="847.0" cy="326.0" r="4" fill="#f4a261"/>
+<text x="518.0" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#444">0.25</text>
+<text x="627.7" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#444">0.5</text>
+<text x="670.3" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#444">0.6545</text>
+<text x="737.3" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#444">1.0</text>
+<text x="847.0" y="381.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#444">2.0</text>
+<text x="682.5" y="399.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#444">eps (log scale)</text>
+</svg>

@@ -1,0 +1,5 @@
+(a) sum Q^2 per family of sixteen (left-handed roots): {3: '16/3', 4: '16/3', 1: '16/3', 2: '16/3'}
+(b) Koide at delta = 2/9: ln(mu/e) = 5.3316 (measured 5.3316), ln(tau/mu) = 2.8225 (measured 2.8224)
+    Koide masses with m_tau as the unit: 0.5110 MeV, 105.6520 MeV, 1776.8600 MeV (0.5110, 105.658, 1776.86)
+(c) 1/alpha = 128 at 178.7 GeV = 100.6 m_tau (run 2374: 178.7 GeV)
+    share of the 9.036: leptons 4.734, hadrons and top 4.302; distances e 12.765 mu 7.433 tau 4.611

@@ -1,0 +1,4 @@
+angles keeping the total (units of pi): [0.5, 1.5]
+rate of the total at 0, pi/2, pi: [-12604.6229, -0.0, 12604.6229]
+tick = exp(-iH): 2.8470524930572233e-15  inverse = exp(+iH): 2.888204429202378e-15
+eigenvalues of H in units of 2pi/30, off integers by 5.684341886080802e-14

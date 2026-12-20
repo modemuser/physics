@@ -1,0 +1,5 @@
+C1 swap maps protons onto neutrons: True | and back: True
+   pp inner products {1: 30, 0: 15} | nn {1: 30, 0: 15} | pn {1: 10, 0: 60, -1: 30}
+   each proton swapped to the neutron of its own slot: True
+C2 own time through the screen: protons {-1} neutrons {-2}
+   images: proton {(0, 0, 0, -1)} neutron {(-1, -1, -1, 1)}

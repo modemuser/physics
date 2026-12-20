@@ -1,0 +1,4 @@
+<s,s> = -3/4
+-2 <s,s>^k, k = 0..3: ['-2', '3/2', '-9/8', '27/32']
+rank of light's coupling: 1
+e-e: 1.0  e-p: -1.0  rank 2, any pair: -0.75

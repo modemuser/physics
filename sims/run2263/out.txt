@@ -1,0 +1,84 @@
+=== RUN 2263: FEYNMAN-KAC ATOM ON THE FOUR LINKS ===
+alpha=0.25, dtau=0.25, L=40, sign_source=chronon_pair
+
+--- 1. POTENTIAL FROM THE STRUCTURE [wall time: 0.65s] ---
+BitStream charges: q_e=-1.0, q_p=1.0, q_e*q_p=-1.0
+Real-space vs spectral walk sum diff (N=30): 3.109e-15
+Converged walk G(0)=2.188451 vs pi*K(0)=2.188451 (Watson pi/2=2.188440)
+Max diff vs pi*K across L=40: abs=4.441e-16, rel=2.126e-15
+Symmetric 8-link inversion: G(1,1,1)=0.617655, G(-1,-1,-1)=0.617655
+Forward 4-link inversion:   G(1,1,1)=0.748983, G(-1,-1,-1)=0.445575 (breaks=True)
+  Walk sum convergence (anchored to 1/r on r in [8, 12]):
+    N=  30: G(0)=2.135427, max_rel_diff=2.1787e+00, mean(r*G)_far=1.008407
+    N= 100: G(0)=2.176335, max_rel_diff=1.3487e+00, mean(r*G)_far=1.002614
+    N= 300: G(0)=2.184468, max_rel_diff=7.1354e-01, mean(r*G)_far=1.000971
+    N=1000: G(0)=2.184932, max_rel_diff=6.4929e-01, mean(r*G)_far=1.000870
+    N=4000: G(0)=2.184932, max_rel_diff=6.4928e-01, mean(r*G)_far=1.000870
+  Far-field r * G(x):
+    r~ 4.0: r*G=0.999652, r*pi*K=0.999652
+    r~ 8.0: r*G=0.999316, r*pi*K=0.999316
+    r~12.0: r*G=1.000211, r*pi*K=1.000211
+    r~16.0: r*G=1.000193, r*pi*K=1.000193
+
+--- 2. FEYNMAN-KAC 1s ON THE FOUR LINKS [wall time: 29.17s] ---
+Exact H_FK E_0=-0.03837998 (1.2282 E1c) | net_atom 1s=-0.04684462 (1.4990 E1c)
+FK uniform: E=-0.03640621, l1_diff=2.059e-07, ov(H_FK)=0.998310, ov(net_1s)=0.964893
+FK origin:  E=-0.03640695, l1_diff=2.981e-08, ov(origin,unif)=1.000000
+FK Poisson: E=-0.03840486, ov(H_FK)=1.000000
+  dtau independence:
+    dtau=1.000: E_lazy=-0.0324426 (err=5.94e-03), E_pois=-0.0387882 (err=4.08e-04)
+    dtau=0.500: E_lazy=-0.0348538 (err=3.53e-03), E_pois=-0.0384817 (err=1.02e-04)
+    dtau=0.250: E_lazy=-0.0364080 (err=1.97e-03), E_pois=-0.0384058 (err=2.58e-05)
+    dtau=0.125: E_lazy=-0.0373329 (err=1.05e-03), E_pois=-0.0383869 (err=6.93e-06)
+    dtau=0.050: E_lazy=-0.0379455 (err=4.35e-04), E_pois=-0.0383816 (err=1.64e-06)
+  Box-size L independence:
+    L=16 (N= 1024): E_fk=-0.0468551 (1.4994 E1c), ov(net_1s)=0.974639
+    L=24 (N= 3456): E_fk=-0.0383229 (1.2263 E1c), ov(net_1s)=0.957705
+    L=32 (N= 8192): E_fk=-0.0366503 (1.1728 E1c), ov(net_1s)=0.962294
+    L=40 (N=16000): E_fk=-0.0364062 (1.1650 E1c), ov(net_1s)=0.964893
+  Stochastic DMC (L=32): E_dmc=-0.039981 +- 0.001827 vs exact=-0.038570 (z=0.77), ov(H_FK)=0.98894, ov(net_1s)=0.96124
+
+--- 3. QUARTER TURN / WICK ROTATION CHECK [wall time: 12.72s] ---
+1s stationary evolution (L=40, dt=0.25, steps=400): max_norm_drift=1.645e-13, max_density_l1_drift=2.350e-03
+1s phase-rate E_rt=-0.03835481 vs FK E_0=-0.03840525 (diff=5.044e-05)
+  All 5 bound states (real-time U(dt) eigenphase vs imaginary-time H_FK):
+    1s  : E_imag=-0.0383800, E_real=-0.0383547, diff=2.53e-05, eig_res=6.40e-05
+    2s  : E_imag=-0.0119326, E_real=-0.0119297, diff=2.84e-06, eig_res=2.14e-05
+    2p_a: E_imag=-0.0048285, E_real=-0.0048285, diff=3.69e-08, eig_res=1.16e-06
+    2p_b: E_imag=-0.0048285, E_real=-0.0048285, diff=3.69e-08, eig_res=1.16e-06
+    2p_c: E_imag=-0.0048285, E_real=-0.0048285, diff=3.69e-08, eig_res=1.16e-06
+  Real-time packet spectroscopy: even_peaks=[-0.037767, -0.012017] vs exact=[-0.03838, -0.011933]; odd_peak=[-0.004665] vs exact=-0.004829
+
+--- 4. SIGN FROM {a, -a} VS PERIOD-2 u2 FLIP [wall time: 10.02s] ---
+Structural checks: -1 in W(E8)=True, Pi5(-a)=-Pi5(a)=True, W*u2=-u2=True, BCC(-x)%2==x%2=True
+Chronon pair {a, -a} 2p: E_2p=-0.0047861 (split=2.91e-14), orth_err=7.77e-16
+  SVD overlaps with H_FK 2p=[0.999993, 0.999993, 0.999993], with net_atom 2p=[0.999804, 0.999804, 0.999804]
+  2s:2p ratio (no exact degeneracy at finite core): E_2s/E_2p=2.4713 (L=40) -> 1.2797 (L=64: 2s=0.3056 E1c, 2p=0.2388 E1c)
+    axis x: E=-0.0047861, parity=-1.000000, psi(0)=-4.73e-14, <x^2/r^2>=0.4887, ov(net_2p)=0.999804
+    axis y: E=-0.0047861, parity=-1.000000, psi(0)=5.37e-12, <x^2/r^2>=0.4887, ov(net_2p)=0.999804
+    axis z: E=-0.0047861, parity=-1.000000, psi(0)=-1.39e-18, <x^2/r^2>=0.4887, ov(net_2p)=0.999804
+  Stochastic signed DMC (L=40): paired E_2p=-0.005057 (exact=-0.004829, ov_2p=0.9575) | uncoupled drift parity=+0.7873 (ov_1s=0.9353)
+Period-2 u2 global flip:  parity=+1.000000, psi(0)=0.20679, ov_1s=0.998311, max_ov_2p=3.49e-09 -> gives_2p=False
+Period-2 u2 per-hop flip: parity=+1.000000, psi(0)=0.20679, ov_stag1s=0.998311, max_ov_2p=4.13e-14 -> gives_2p=False
+
+--- 5. HELIUM (TWO SIGNED WALKERS) VS NIST He I [wall time: 28.39s] ---
+NIST He I present (nist_levels_He_I.csv=False; using nist_ionization_energies.csv):
+  IE(He I)=24.587389011 eV, IE(He II)=54.4177655282 eV, B_tot=79.005154539 eV
+  NIST ratios: B_tot/B_1(H)=5.809871, IE(He I)/IE(He II)=0.451827, IE(He I)/B_1(H)=1.808104
+  Exact 2e (L=12, alpha=0.250): E_sing=-0.377763, E_trip=-0.316912, antisym_1s2=0.00e+00, trip_diag=0.00e+00, hole=0.4507, B_tot/B_H=6.3407, HeI/HeII=0.2856
+  Exact 2e (L=16, alpha=0.250): E_sing=-0.368197, E_trip=-0.313798, antisym_1s2=0.00e+00, trip_diag=0.00e+00, hole=0.5028, B_tot/B_H=7.6568, HeI/HeII=0.2544
+  Exact 2e (L=16, alpha=0.125): E_sing=-0.074734, E_trip=-0.023104, antisym_1s2=0.00e+00, trip_diag=0.00e+00, hole=0.5343, B_tot/B_H=3.7211, HeI/HeII=0.5541
+  DMC alpha=0.25   (L=32): E_He=-0.318060 +- 0.004814 (-5.0890 Ha), B_tot/B_H=8.2463, HeI/HeII=0.0837, same_site=0.0023
+  DMC alpha=0.125  (L=32): E_He=-0.060084 +- 0.007953 (-3.8454 Ha), B_tot/B_H=5.4120, HeI/HeII=0.5578, same_site=0.0002
+
+--- 6. CLAIMS TABLE & LEDGER ---
+  [computed] Summing the symmetric 8-link walk over steps (normalized by pi/2) converges to G(x) = pi K(r) ~ 1/r far out, while the forward 4-link walk breaks x -> -x inversion near the origin. (put-ins: reflection_order)
+  [computed] Signed BitStream carrier modes (run 2260) give q_e = -1, q_p = +1 (q_e q_p = -1); pairing with G(x) and put-in alpha reproduces atom.py's Coulomb potential V(x) = alpha q_e q_p G(x). (put-ins: fk_alpha, reflection_order, electron_screen, proton_screen)
+  [computed] Feynman-Kac reweighting exp(-dtau V(x)) at every four-link step converges to a stationary 1s amplitude overlapping H_FK 1s (>0.998 lazy, 1.0000 Poisson) and net 1s (>0.96), with growth-rate E_0 converging as dtau -> 0 and stabilizing across L; stochastic branching DMC agrees within Monte Carlo error. (put-ins: fk_alpha, fk_dtau, fk_box_L)
+  [computed] Quarter turn (Wick rotation tau = i t): real-time unitary walk U(dt) with the same T and V keeps Step 2's 1s stationary and gives eigenphase energies matching Step 2 across 1s, 2s, and 2p, plus packet spectroscopy peaks. (put-ins: fk_alpha)
+  [computed] Sign from chronon pair {a, -a} (-1 in W(E8), inversion x -> -x) with cancellation where + and - meet converges from odd seeds to three orthogonal degenerate 2p dumbbells (1:3 multiplicity with 2s); lattice core splits 2s deeper than 2p (ratio 1.28 at L=64, alpha=0.25). (put-ins: fk_alpha, fk_dtau, fk_box_L, fk_sign_source, reflection_order)
+  [computed] Period-2 flip of u2 (W u2 = -u2, tested both per tick and per hop) preserves spatial inversion parity on BCC and yields even 1s or staggered 1s (zero overlap with 2p), not 2p. (put-ins: fk_alpha, fk_dtau, reflection_order)
+  [computed] Two signed walkers for Helium (Z=2, repulsion +alpha G(x1-x2)) bind as a spatial-symmetric singlet with a Coulomb hole; antisymmetrizing 1s^2 vanishes identically so 1s^2 exists only as the singlet. At alpha=0.25 lattice-core Z=2 deepening shifts ratios off NIST He I; lowering alpha (0.125) moves ratios toward NIST (5.810, 0.4518). (put-ins: fk_alpha, fk_dtau)
+  [reading ] Path reweighting exp(-dtau V) along four-link steps represents the machine's local branching / clock rate along a trajectory, while Wick rotation tau = i t and Pauli antisymmetry map to the modem's quarter turn and chronon pair {a, -a}. (put-ins: fk_sign_source, electron_screen, proton_screen)
+Config ledger counts: {'given': 2, 'put in': 20, 'interpretation': 12, 'borrowed': 11, 'found': 1}
+Total wall time: 80.96s

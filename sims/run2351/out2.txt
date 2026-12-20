@@ -1,0 +1,40 @@
+by carrier c = a + b, weights >= 0: best margin +0.5000 at w(place, six, three, mover) = [0.  0.5 0.5 0. ]
+    n=2: place 0.000, six 0.000, mover 0.000
+    n=3: place 0.500, six 1.000, three 1.000, mover 0.500
+    n=4: place 1.500, six 2.000, three 2.000, mover 1.500
+    n=5: place 3.000, six 3.500, three 3.500, mover 3.000
+    n=6: place 5.000, six 6.000, three 6.000, mover 5.000
+    n=7: place 7.500, six 10.000, three 10.000, mover 7.500
+    n=8: place 10.500, six 16.000, three 16.000, mover 10.500
+by carrier c = a + b, weights free sign: best margin +1.5000 at w(place, six, three, mover) = [-0.5  1.   1.  -0.5]
+    n=2: place -0.500, six 0.000, mover -0.500
+    n=3: place 0.000, six 1.500, three 1.500, mover 0.000
+    n=4: place 1.500, six 3.000, three 3.000, mover 1.500
+    n=5: place 4.000, six 5.500, three 5.500, mover 4.000
+    n=6: place 7.500, six 10.000, three 10.000, mover 7.500
+    n=7: place 12.000, six 17.500, three 17.500, mover 12.000
+    n=8: place 17.500, six 29.000, three 29.000, mover 17.500
+  one dial on place (carrier c = a + b): allowed r in nothing
+  one dial on six (carrier c = a + b): allowed r in nothing
+  one dial on three (carrier c = a + b): allowed r in nothing
+  one dial on mover (carrier c = a + b): allowed r in nothing
+by partner b, weights >= 0: best margin +0.5000 at w(place, six, three, mover) = [0.5 0.  0.  0.5]
+    n=2: place 0.500, six 0.000, mover 0.500
+    n=3: place 1.000, six 1.000, three 1.000, mover 1.000
+    n=4: place 1.500, six 2.000, three 2.000, mover 1.500
+    n=5: place 2.000, six 3.000, three 3.000, mover 2.000
+    n=6: place 2.500, six 4.000, three 4.000, mover 2.500
+    n=7: place 3.000, six 5.000, three 5.000, mover 3.000
+    n=8: place 3.500, six 6.000, three 6.000, mover 3.500
+by partner b, weights free sign: best margin +1.5000 at w(place, six, three, mover) = [ 1.  -0.5 -0.5  1. ]
+    n=2: place 1.000, six 0.000, mover 1.000
+    n=3: place 1.500, six 1.500, three 1.500, mover 1.500
+    n=4: place 1.500, six 3.000, three 3.000, mover 1.500
+    n=5: place 1.000, six 4.000, three 4.000, mover 1.000
+    n=6: place 0.000, six 4.000, three 4.000, mover 0.000
+    n=7: place -1.500, six 2.500, three 2.500, mover -1.500
+    n=8: place -3.500, six -1.000, three -1.000, mover -3.500
+  one dial on place (partner b): allowed r in nothing
+  one dial on six (partner b): allowed r in nothing
+  one dial on three (partner b): allowed r in nothing
+  one dial on mover (partner b): allowed r in nothing

@@ -261,3 +261,5 @@ Mine:
 ## Files
 `run.py`, `run.out`, `run_more.py`, `run_more.out`, `results.json`, `progress.json`, `dashboard.html`,
 `predictions_before_run.md`.
+
+- Driver removed from the package on 15 Dec, last in commit 1facc051: machine.plate.lifted_picture.

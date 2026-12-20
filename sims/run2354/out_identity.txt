@@ -1,0 +1,5 @@
+  60/240 roots, 12630 pairs, mismatches 9537, 18s
+  120/240 roots, 21660 pairs, mismatches 16907, 31s
+  180/240 roots, 27090 pairs, mismatches 21252, 39s
+  240/240 roots, 28920 pairs, mismatches 22578, 41s
+day cross term == sum_d (30/d) <P_d a, P_d b> on all 28920 pairs: False

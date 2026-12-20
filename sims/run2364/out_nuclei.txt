@@ -1,0 +1,16 @@
+deuteron: best pull per pair 54.000 w (pair slot relations b [0])
+triton: best pull per pair 30.524 w (pair slot relations b [1, 0, 1])
+helium-3: best pull per pair 30.524 w (pair slot relations b [0, 1, 1])
+helium-4: best pull per pair 30.524 w (pair slot relations b [1, 1, 0, 0, 1, 1])
+pull ratios to the deuteron's: t 0.565, He-4 0.565 (the table needs about 0.84 in Wigner's limit)
+ x_t   B_d/k   t/d    He-4/d
+ 0.75   0.011  -16.73   -54.65
+ 0.80   0.026   -5.96   -18.49
+ 0.90   0.067   -1.54    -4.08
+ 1.00   0.119   -0.33    -0.40
+ 1.20   0.249    0.48     1.79
+ 1.50   0.472    0.91     2.76
+ 2.00   0.898    1.21     3.25
+ 3.00   1.822    1.43     3.43
+ 4.00   2.783    1.51     3.46
+ 6.00   4.745    1.59     3.45

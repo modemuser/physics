@@ -1,0 +1,30 @@
+{
+  "include": [
+    "src/python/physics"
+  ],
+  "extraPaths": [
+    "src/python",
+    "tools"
+  ],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic",
+  "reportMissingTypeStubs": "none",
+  "reportArgumentType": "warning",
+  "reportAttributeAccessIssue": "warning",
+  "reportOperatorIssue": "warning",
+  "reportOptionalMemberAccess": "warning",
+  "reportReturnType": "warning",
+  "reportCallIssue": "warning",
+  "reportOptionalSubscript": "warning",
+  "reportGeneralTypeIssues": "warning",
+  "reportOptionalOperand": "warning",
+  "reportAssignmentType": "warning",
+  "reportIndexIssue": "warning",
+  "reportUnhashable": "warning",
+  "reportInvalidTypeForm": "warning",
+  "reportOptionalIterable": "warning",
+  "reportOptionalCall": "warning",
+  "reportTypedDictNotRequiredAccess": "warning",
+  "reportPossiblyUnbound": "warning",
+  "reportRedeclaration": "warning"
+}

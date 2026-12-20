@@ -1,0 +1,208 @@
+{
+  "knob_count": 4,
+  "knobs": [
+    "g",
+    "eps",
+    "s_r",
+    "sigma"
+  ],
+  "models": [
+    {
+      "name": "Model A (3D v_C4 QC)",
+      "dim": 3,
+      "n_vertices": 301,
+      "n_vertices_raw": 301,
+      "n_components_raw": 1,
+      "frozen_knobs": {
+        "g": 1.6606,
+        "eps": 0.39112,
+        "s_r": 0.54824,
+        "sigma": 1.16193
+      },
+      "fit_1s_2s": {
+        "E1s": -0.85682,
+        "E2s_over_E1s": 0.2497,
+        "mean_r_1s": 1.4634,
+        "mean_r_2s": 5.2322,
+        "cos_1s": 0.8999,
+        "cos_2s": 0.9749
+      },
+      "frozen_pred_2p": {
+        "E2p_ratios_over_E1s": [
+          0.3445,
+          0.2657,
+          0.0394
+        ],
+        "mean_E2p_over_E1s": 0.2165,
+        "mean_r_2p": 5.2914,
+        "cos_2p": 0.942
+      },
+      "frozen_pred_3d": {
+        "E3d_ratios_over_E1s": [
+          -0.1842,
+          -0.4842,
+          -0.1023,
+          -0.209,
+          -0.2096
+        ],
+        "mean_E3d_over_E1s": -0.2379,
+        "mean_r_3d": 5.7977,
+        "cos_3d": 0.6468
+      },
+      "frozen_pred_helium": {
+        "E_He_over_abs_E1s": -6.0643,
+        "mean_r_He": 0.6293,
+        "target_exact_E_ratio": -5.8074,
+        "target_HF_E_ratio": -5.7234,
+        "target_exact_mean_r": 0.9295
+      },
+      "low_eigenvalues_over_abs_E1s": [
+        -1.0,
+        -0.3445,
+        -0.2657,
+        -0.2497,
+        -0.0394,
+        -0.0388,
+        0.1023,
+        0.1842,
+        0.209,
+        0.2096,
+        0.3334,
+        0.4842,
+        0.4922,
+        0.7358,
+        0.7381
+      ]
+    },
+    {
+      "name": "Model B (3D Pi5 A3 net)",
+      "dim": 3,
+      "n_vertices": 459,
+      "n_vertices_raw": 459,
+      "n_components_raw": 1,
+      "frozen_knobs": {
+        "g": 1.99376,
+        "eps": 0.35217,
+        "s_r": 1.22254,
+        "sigma": 1.51323
+      },
+      "fit_1s_2s": {
+        "E1s": -0.92423,
+        "E2s_over_E1s": 0.2633,
+        "mean_r_1s": 1.3411,
+        "mean_r_2s": 5.1954,
+        "cos_1s": 0.8844,
+        "cos_2s": 0.9658
+      },
+      "frozen_pred_2p": {
+        "E2p_ratios_over_E1s": [
+          0.159,
+          0.159,
+          0.159
+        ],
+        "mean_E2p_over_E1s": 0.159,
+        "mean_r_2p": 5.7934,
+        "cos_2p": 0.8754
+      },
+      "frozen_pred_3d": {
+        "E3d_ratios_over_E1s": [
+          -0.4675,
+          -0.5866,
+          -0.2342,
+          -0.1662,
+          -0.1662
+        ],
+        "mean_E3d_over_E1s": -0.3241,
+        "mean_r_3d": 6.3356,
+        "cos_3d": 0.6584
+      },
+      "frozen_pred_helium": {
+        "E_He_over_abs_E1s": -7.5555,
+        "mean_r_He": 0.5192,
+        "target_exact_E_ratio": -5.8074,
+        "target_HF_E_ratio": -5.7234,
+        "target_exact_mean_r": 0.9295
+      },
+      "low_eigenvalues_over_abs_E1s": [
+        -1.0,
+        -0.2633,
+        -0.159,
+        -0.159,
+        -0.159,
+        0.1662,
+        0.1662,
+        0.1662,
+        0.2342,
+        0.2342,
+        0.4675,
+        0.5866,
+        0.5866,
+        0.5866,
+        0.6166
+      ]
+    },
+    {
+      "name": "Model C (2D V_{5,1} QC)",
+      "dim": 2,
+      "n_vertices": 301,
+      "n_vertices_raw": 301,
+      "n_components_raw": 1,
+      "frozen_knobs": {
+        "g": 1.75912,
+        "eps": 0.4228,
+        "s_r": 1.06276,
+        "sigma": 1.25123
+      },
+      "fit_1s_2s": {
+        "E1s": -0.9065,
+        "E2s_over_E1s": 0.2583,
+        "mean_r_1s": 1.437,
+        "mean_r_2s": 5.1695,
+        "cos_1s": 0.9035,
+        "cos_2s": 0.9672
+      },
+      "frozen_pred_2p": {
+        "E2p_ratios_over_E1s": [
+          0.3375,
+          0.3375
+        ],
+        "mean_E2p_over_E1s": 0.3375,
+        "mean_r_2p": 4.402,
+        "cos_2p": 0.9783
+      },
+      "frozen_pred_3d": {
+        "E3d_ratios_over_E1s": [
+          -0.6769,
+          -0.4316
+        ],
+        "mean_E3d_over_E1s": -0.5543,
+        "mean_r_3d": 6.5103,
+        "cos_3d": 0.6309
+      },
+      "frozen_pred_helium": {
+        "E_He_over_abs_E1s": -5.678,
+        "mean_r_He": 0.6435,
+        "target_exact_E_ratio": -5.8074,
+        "target_HF_E_ratio": -5.7234,
+        "target_exact_mean_r": 0.9295
+      },
+      "low_eigenvalues_over_abs_E1s": [
+        -1.0,
+        -0.3375,
+        -0.3375,
+        -0.2583,
+        -0.0731,
+        -0.0731,
+        0.079,
+        0.079,
+        0.1643,
+        0.1643,
+        0.3,
+        0.4316,
+        0.4316,
+        0.6345,
+        0.6345
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+day ground pulls {2: 54.0, 3: 30.524174696, 4: 30.524174696}, spin-zero pair 18.0, threshold 0.7072
+lam = 0.500: deuteron 42.00 w, spin-zero 24.00 w (ratio 0.571), three/four 30.262 w (ratio 0.721)
+   x_d 1.2: t/d  1.88  He-4/d   5.66   spin-zero pair x_s 0.686 loose
+   x_d 1.5: t/d  2.03  He-4/d   5.55   spin-zero pair x_s 0.857 BOUND
+   x_d 2.0: t/d  2.11  He-4/d   5.28   spin-zero pair x_s 1.143 BOUND
+   x_d 2.5: t/d  2.14  He-4/d   5.09   spin-zero pair x_s 1.429 BOUND
+   x_d 3.0: t/d  2.15  He-4/d   4.95   spin-zero pair x_s 1.714 BOUND
+lam = 0.333: deuteron 38.00 w, spin-zero 26.00 w (ratio 0.684), three/four 30.175 w (ratio 0.794)
+   x_d 1.2: t/d  2.66  He-4/d   7.66   spin-zero pair x_s 0.821 BOUND
+   x_d 1.5: t/d  2.61  He-4/d   6.91   spin-zero pair x_s 1.026 BOUND
+   x_d 2.0: t/d  2.56  He-4/d   6.25   spin-zero pair x_s 1.368 BOUND
+   x_d 2.5: t/d  2.53  He-4/d   5.90   spin-zero pair x_s 1.711 BOUND
+   x_d 3.0: t/d  2.51  He-4/d   5.68   spin-zero pair x_s 2.053 BOUND
+lam = 0.250: deuteron 36.00 w, spin-zero 27.00 w (ratio 0.750), three/four 30.131 w (ratio 0.837)
+   x_d 1.2: t/d  3.15  He-4/d   8.85   spin-zero pair x_s 0.900 BOUND
+   x_d 1.5: t/d  2.96  He-4/d   7.71   spin-zero pair x_s 1.125 BOUND
+   x_d 2.0: t/d  2.82  He-4/d   6.82   spin-zero pair x_s 1.500 BOUND
+   x_d 2.5: t/d  2.75  He-4/d   6.37   spin-zero pair x_s 1.875 BOUND
+   x_d 3.0: t/d  2.71  He-4/d   6.10   spin-zero pair x_s 2.250 BOUND
+near threshold
+lam 0.333 x_d 0.80 (= 1.131 x_c): B_d 0.0245  t/d  2.14  He-4/d  10.19   spin-zero x_s 0.547 loose
+lam 0.333 x_d 0.85 (= 1.202 x_c): B_d 0.0443  t/d  2.54  He-4/d   9.71   spin-zero x_s 0.582 loose
+lam 0.333 x_d 0.88 (= 1.244 x_c): B_d 0.0574  t/d  2.63  He-4/d   9.42   spin-zero x_s 0.602 loose
+lam 0.333 x_d 0.92 (= 1.301 x_c): B_d 0.0765  t/d  2.68  He-4/d   9.08   spin-zero x_s 0.629 loose
+lam 0.333 x_d 0.97 (= 1.372 x_c): B_d 0.1024  t/d  2.70  He-4/d   8.72   spin-zero x_s 0.664 loose
+lam 0.333 x_d 1.05 (= 1.485 x_c): B_d 0.1484  t/d  2.70  He-4/d   8.27   spin-zero x_s 0.718 BOUND
+lam 0.250 x_d 0.80 (= 1.131 x_c): B_d 0.0245  t/d  4.24  He-4/d  16.52   spin-zero x_s 0.600 loose
+lam 0.250 x_d 0.85 (= 1.202 x_c): B_d 0.0443  t/d  3.89  He-4/d  13.59   spin-zero x_s 0.637 loose
+lam 0.250 x_d 0.88 (= 1.244 x_c): B_d 0.0574  t/d  3.76  He-4/d  12.61   spin-zero x_s 0.660 loose
+lam 0.250 x_d 0.92 (= 1.301 x_c): B_d 0.0765  t/d  3.62  He-4/d  11.67   spin-zero x_s 0.690 loose
+lam 0.250 x_d 0.97 (= 1.372 x_c): B_d 0.1024  t/d  3.48  He-4/d  10.83   spin-zero x_s 0.728 BOUND
+lam 0.250 x_d 1.05 (= 1.485 x_c): B_d 0.1484  t/d  3.33  He-4/d   9.92   spin-zero x_s 0.788 BOUND
+lam 0.200 x_d 0.80 (= 1.131 x_c): B_d 0.0245  t/d  5.71  He-4/d  20.79   spin-zero x_s 0.634 loose
+lam 0.200 x_d 0.85 (= 1.202 x_c): B_d 0.0443  t/d  4.82  He-4/d  16.22   spin-zero x_s 0.674 loose
+lam 0.200 x_d 0.88 (= 1.244 x_c): B_d 0.0574  t/d  4.53  He-4/d  14.76   spin-zero x_s 0.698 loose
+lam 0.200 x_d 0.92 (= 1.301 x_c): B_d 0.0765  t/d  4.26  He-4/d  13.42   spin-zero x_s 0.730 BOUND
+lam 0.200 x_d 0.97 (= 1.372 x_c): B_d 0.1024  t/d  4.02  He-4/d  12.26   spin-zero x_s 0.769 BOUND
+lam 0.200 x_d 1.05 (= 1.485 x_c): B_d 0.1484  t/d  3.76  He-4/d  11.02   spin-zero x_s 0.833 BOUND

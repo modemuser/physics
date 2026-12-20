@@ -1,0 +1,6 @@
+carriers acting between nucleon roots: 22
+deuteron pairs that fit one holon: 30
+deuteron  : gain by number of deuteron holons k: k=0: 1.0000, k=1: 0.0000
+triton    : gain by number of deuteron holons k: k=0: 1.7321, k=1: 1.0000
+helium-3  : gain by number of deuteron holons k: k=0: 1.7321, k=1: 1.0000
+helium-4  : gain by number of deuteron holons k: k=0: 2.8284, k=1: 1.7321, k=2: 1.0000

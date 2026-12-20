@@ -1,0 +1,13 @@
+{
+ "base_rev": "d756d71b",
+ "cloud_tip": "228d29c2",
+ "invalidated_modules_count": 255,
+ "invalidated_epistatic_cells": 2871,
+ "invalidated_rescue_cells": 163,
+ "jobs_run": 365,
+ "wall_seconds": 762.27,
+ "exact_rescue_match_cells": 163,
+ "still_rescued_cells": 163,
+ "changed_cells_count": 0,
+ "changed_cells": []
+}

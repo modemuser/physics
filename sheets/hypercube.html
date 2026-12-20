@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cube of physics as a hypercube</title>
+<style>
+:root {
+  --bg: #fbfbf9; --fg: #222; --muted: #777; --faint: #c8c8c4; --panel: #f1f1ed; --edge: #8a8a86;
+  --even: #2f6fb0; --odd: #c7672a; --axis: #2e8b57; --root: #6b4fa0; --law: #444; --between: #9a9a9a;
+  --alpha: #c0392b; --switch: #b08a1e; --mid: #b9b9b4; --cap: #d8d4c8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a; --fg: #e4e4e0; --muted: #9a9a96; --faint: #444; --panel: #222326; --edge: #8c8c88;
+    --even: #6fa8e0; --odd: #e8935a; --axis: #5cc488; --root: #b29be0; --law: #d6d6d2; --between: #8a8a8a;
+    --alpha: #ff7b6b; --switch: #e0bd4f; --mid: #555; --cap: #3d3b35;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 12px; padding: 12px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+h1 { font-size: 18px; font-weight: 600; margin: 4px 0 8px; }
+#stage { position: relative; background: var(--panel); border-radius: 6px; min-height: 520px; }
+canvas { width: 100%; height: 72vh; min-height: 520px; display: block; cursor: grab; }
+#tip { position: absolute; pointer-events: none; background: var(--bg); color: var(--fg); border: 1px solid var(--faint);
+  border-radius: 4px; padding: 6px 8px; font-size: 12px; max-width: 340px; display: none; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+#tip b { font-weight: 600; }
+aside { font-size: 13px; }
+fieldset { border: 1px solid var(--faint); border-radius: 6px; margin: 0 0 10px; padding: 6px 10px 8px; }
+legend { color: var(--muted); padding: 0 4px; }
+label { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.sl { display: grid; grid-template-columns: 34px 1fr 44px; align-items: center; gap: 6px; }
+.sl span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+input[type=range] { width: 100%; }
+button { font: inherit; background: var(--bg); color: var(--fg); border: 1px solid var(--edge); border-radius: 4px;
+  padding: 3px 10px; cursor: pointer; margin: 2px 4px 2px 0; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+.cap { grid-column: 1 / -1; max-width: 980px; color: var(--fg); }
+.cap p { margin: 6px 0; }
+.eq { font-family: "STIX Two Math", "Cambria Math", serif; font-size: 15px; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>The cube of physics as a hypercube over time, length, mass and temperature</h1>
+<div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
+</section>
+<aside>
+<fieldset><legend>motion</legend>
+<button id="play">pause</button><button id="std">standard view</button><button id="reset">reset</button>
+<div class="sl"><span>4D</span><input id="p4" type="range" min="0" max="0.4" step="0.01" value="0.22"><span id="p4v"></span></div>
+</fieldset>
+<fieldset><legend>rotation planes (radians)</legend><div id="angles"></div></fieldset>
+<fieldset><legend>layers</legend><div id="layers"></div></fieldset>
+<fieldset><legend>key</legend><div id="key"></div>
+<p class="muted" style="margin:6px 0 0">Drag to turn the 3D view, wheel to zoom, hover a point for its place, names and laws.</p>
+</fieldset>
+</aside>
+<div class="cap">
+<p>The four axes are time T, length L, mass M and temperature Θ, each of length one, the centres of the
+tesseract [−1, 1]<sup>4</sup>'s eight cubic cells. The constants, each with the power of
+c that makes it so, are roots ±e<sub>i</sub> ± e<sub>j</sub> of D<sub>4</sub> over them:</p>
+<p class="eq">c = L/T, &nbsp; ħ/c = L M, &nbsp; G/c² = L/M, &nbsp; k<sub>B</sub>/c² = M/Θ</p>
+<p>They sit at the centres of the 24 square faces of the tesseract [−1, 1]<sup>4</sup>. Its 16 corners
+(±1, ±1, ±1, ±1) are twice the corners (±½)<sup>4</sup> of D<sub>4</sub>'s dual: two classes of eight, an even and an
+odd number of minus signs.
+The axes, doubled, sit at ±2e<sub>i</sub>, the apexes of caps over the eight cubic cells; with the 16 corners they are
+the 24 vertices of a 24-cell, whose 24 octahedral cells are centred on the roots. Triality carries the axes to the even
+corners, the even to the odd, the odd back to the axes.</p>
+<p>A law sits at the vector of its dimensionless group. A group ħ<sup>a</sup> G<sup>b</sup> k<sub>B</sub><sup>d</sup> of the
+three-dimensional cube (c = 1) is taken here with the power of c that makes each constant a root, c<sup>−a−2b−2d</sup>;
+the three roots have no T, so every law lands in the hyperplane T = 0, at the cube's own place over (L, M, Θ). The group
+is taken primitive with its first exponent positive, so a law and its inverse share a place. Squared Planck groups
+(Planck length and mass, COW, α<sub>G</sub>, Chandrasekhar) sit on doubled axes; the in-between laws (Stefan–Boltzmann,
+Hawking's luminosity and lifetime, the thermal wavelength) and Jeans sit off the lattice, grey, at their own coordinates.
+Coulomb, Ampère and von Klitzing sit on ħ's root with α in between: e²/(4π ε<sub>0</sub>) = α ħ c.</p>
+<p>The standard view looks along T, with all six angles at zero: the hyperplane T = 0 is then the cube of the switches
+ħ, G, k<sub>B</sub> with c = 1, drawn as the image of {0, 1}<sup>3</sup> (a parallelepiped: k<sub>B</sub> is not at right
+angles to ħ and G). The axes rotated into the standard view, written over the constants, are the Planck units:</p>
+<p class="eq">T = √(ħ G/c⁵), &nbsp; L = √(ħ G/c³), &nbsp; M = √(ħ c/G), &nbsp; Θ = √(ħ c⁵/(G k<sub>B</sub>²))</p>
+<p class="muted">Generated from the package (units, cube, cheatsheet); every coordinate is exact.</p>
+</div>
+</main>
+<script type="application/json" id="data">{"axes": ["T", "L", "M", "Θ"], "points": [{"id": 0, "kind": "corner-even", "v": [1, 1, 1, 1], "units": "T L M Θ", "product": "ħ²/(k_B c)", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 1, "kind": "corner-even", "v": [1, 1, -1, -1], "units": "T L/(M Θ)", "product": "G² k_B/c⁷", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 2, "kind": "corner-even", "v": [1, -1, 1, -1], "units": "T M/(L Θ)", "product": "k_B/c³", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 3, "kind": "corner-even", "v": [1, -1, -1, 1], "units": "T Θ/(L M)", "product": "c/k_B", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 4, "kind": "corner-even", "v": [-1, 1, 1, -1], "units": "L M/(T Θ)", "product": "k_B/c", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 5, "kind": "corner-even", "v": [-1, 1, -1, 1], "units": "L Θ/(T M)", "product": "c³/k_B", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 6, "kind": "corner-even", "v": [-1, -1, 1, 1], "units": "M Θ/(T L)", "product": "c⁷/(G² k_B)", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 7, "kind": "corner-even", "v": [-1, -1, -1, -1], "units": "1/(T L M Θ)", "product": "k_B c/ħ²", "label": "", "names": ["corner (+-1/2)^4, doubled (even class of triality)"], "laws": []}, {"id": 8, "kind": "corner-odd", "v": [1, 1, 1, -1], "units": "T L M/Θ", "product": "ħ G k_B/c⁶", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 9, "kind": "corner-odd", "v": [1, 1, -1, 1], "units": "T L Θ/M", "product": "ħ G/(k_B c²)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 10, "kind": "corner-odd", "v": [1, -1, 1, 1], "units": "T M Θ/L", "product": "ħ c²/(G k_B)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 11, "kind": "corner-odd", "v": [1, -1, -1, -1], "units": "T/(L M Θ)", "product": "G k_B/(ħ c⁴)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 12, "kind": "corner-odd", "v": [-1, 1, 1, 1], "units": "L M Θ/T", "product": "ħ c⁴/(G k_B)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 13, "kind": "corner-odd", "v": [-1, 1, -1, -1], "units": "L/(T M Θ)", "product": "G k_B/(ħ c²)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 14, "kind": "corner-odd", "v": [-1, -1, 1, -1], "units": "M/(T L Θ)", "product": "k_B c²/(ħ G)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 15, "kind": "corner-odd", "v": [-1, -1, -1, 1], "units": "Θ/(T L M)", "product": "c⁶/(ħ G k_B)", "label": "", "names": ["corner (+-1/2)^4, doubled (odd class of triality)"], "laws": []}, {"id": 16, "kind": "axis", "v": [2, 0, 0, 0], "units": "T²", "product": "ħ G/c⁵", "label": "+T", "names": ["axis +T, doubled; the axis itself, +T = √(ħ G/c⁵), is the centre of the cubic cell at +e_T"], "laws": []}, {"id": 17, "kind": "axis", "v": [0, 2, 0, 0], "units": "L²", "product": "ħ G/c³", "label": "+L", "names": ["axis +L, doubled; the axis itself, +L = √(ħ G/c³), is the centre of the cubic cell at +e_L"], "laws": ["Planck length"]}, {"id": 18, "kind": "axis", "v": [0, 0, 2, 0], "units": "M²", "product": "ħ c/G", "label": "+M", "names": ["axis +M, doubled; the axis itself, +M = √(ħ c/G), is the centre of the cubic cell at +e_M"], "laws": ["COW", "alpha_G", "Planck mass", "Chandrasekhar"]}, {"id": 19, "kind": "axis", "v": [0, 0, 0, 2], "units": "Θ²", "product": "ħ c⁵/(G k_B²)", "label": "+Θ", "names": ["axis +Θ, doubled; the axis itself, +Θ = √(ħ c⁵/(G k_B²)), is the centre of the cubic cell at +e_Θ"], "laws": []}, {"id": 20, "kind": "axis", "v": [0, 0, 0, -2], "units": "1/Θ²", "product": "G k_B²/(ħ c⁵)", "label": "−Θ", "names": ["axis −Θ, doubled; the axis itself, −Θ = √(G k_B²/(ħ c⁵)), is the centre of the cubic cell at −e_Θ"], "laws": []}, {"id": 21, "kind": "axis", "v": [0, 0, -2, 0], "units": "1/M²", "product": "G/(ħ c)", "label": "−M", "names": ["axis −M, doubled; the axis itself, −M = √(G/(ħ c)), is the centre of the cubic cell at −e_M"], "laws": []}, {"id": 22, "kind": "axis", "v": [0, -2, 0, 0], "units": "1/L²", "product": "c³/(ħ G)", "label": "−L", "names": ["axis −L, doubled; the axis itself, −L = √(c³/(ħ G)), is the centre of the cubic cell at −e_L"], "laws": []}, {"id": 23, "kind": "axis", "v": [-2, 0, 0, 0], "units": "1/T²", "product": "c⁵/(ħ G)", "label": "−T", "names": ["axis −T, doubled; the axis itself, −T = √(c⁵/(ħ G)), is the centre of the cubic cell at −e_T"], "laws": []}, {"id": 24, "kind": "root", "v": [1, 1, 0, 0], "units": "T L", "product": "ħ G/c⁴", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 25, "kind": "root", "v": [1, 0, 1, 0], "units": "T M", "product": "ħ/c²", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 26, "kind": "root", "v": [1, 0, 0, 1], "units": "T Θ", "product": "ħ/k_B", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 27, "kind": "root", "v": [1, 0, 0, -1], "units": "T/Θ", "product": "G k_B/c⁵", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 28, "kind": "root", "v": [1, 0, -1, 0], "units": "T/M", "product": "G/c³", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 29, "kind": "root", "v": [1, -1, 0, 0], "units": "T/L", "product": "1/c", "label": "1/c", "names": ["root of D4: a constant with its power of c"], "laws": [], "constant": true}, {"id": 30, "kind": "root", "v": [0, 1, 1, 0], "units": "L M", "product": "ħ/c", "label": "ħ/c", "names": ["root of D4: a constant with its power of c", "e²/ε₀ sits here too (charge squared, with its power of c): e²/(4π ε₀) = α ħ c"], "laws": ["Compton", "de Broglie", "Heisenberg", "Dirac", "Schroedinger", "Coulomb", "Ampere", "von Klitzing", "Fermi energy", "Planck's law"], "constant": true, "alpha": "α"}, {"id": 31, "kind": "root", "v": [0, 1, 0, 1], "units": "L Θ", "product": "ħ c/k_B", "label": "", "names": ["root of D4"], "laws": ["Unruh", "Wien", "Planck's law", "Bekenstein bound"], "constant": false}, {"id": 32, "kind": "root", "v": [0, 1, 0, -1], "units": "L/Θ", "product": "G k_B/c⁴", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 33, "kind": "root", "v": [0, 1, -1, 0], "units": "L/M", "product": "G/c²", "label": "G/c²", "names": ["root of D4: a constant with its power of c"], "laws": ["Newton", "Schwarzschild", "Einstein", "Tolman"], "constant": true}, {"id": 34, "kind": "root", "v": [0, 0, 1, 1], "units": "M Θ", "product": "ħ c³/(G k_B)", "label": "", "names": ["root of D4"], "laws": ["Hawking temperature", "Bekenstein-Hawking"], "constant": false}, {"id": 35, "kind": "root", "v": [0, 0, 1, -1], "units": "M/Θ", "product": "k_B/c²", "label": "k_B/c²", "names": ["root of D4: a constant with its power of c"], "laws": ["ideal gas", "Boltzmann factor", "equipartition"], "constant": true}, {"id": 36, "kind": "root", "v": [0, 0, -1, 1], "units": "Θ/M", "product": "c²/k_B", "label": "c²/k_B", "names": ["root of D4: a constant with its power of c"], "laws": [], "constant": true}, {"id": 37, "kind": "root", "v": [0, 0, -1, -1], "units": "1/(M Θ)", "product": "G k_B/(ħ c³)", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 38, "kind": "root", "v": [0, -1, 1, 0], "units": "M/L", "product": "c²/G", "label": "c²/G", "names": ["root of D4: a constant with its power of c"], "laws": [], "constant": true}, {"id": 39, "kind": "root", "v": [0, -1, 0, 1], "units": "Θ/L", "product": "c⁴/(G k_B)", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 40, "kind": "root", "v": [0, -1, 0, -1], "units": "1/(L Θ)", "product": "k_B/(ħ c)", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 41, "kind": "root", "v": [0, -1, -1, 0], "units": "1/(L M)", "product": "c/ħ", "label": "c/ħ", "names": ["root of D4: a constant with its power of c"], "laws": [], "constant": true}, {"id": 42, "kind": "root", "v": [-1, 1, 0, 0], "units": "L/T", "product": "c", "label": "c", "names": ["root of D4: a constant with its power of c"], "laws": [], "constant": true}, {"id": 43, "kind": "root", "v": [-1, 0, 1, 0], "units": "M/T", "product": "c³/G", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 44, "kind": "root", "v": [-1, 0, 0, 1], "units": "Θ/T", "product": "c⁵/(G k_B)", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 45, "kind": "root", "v": [-1, 0, 0, -1], "units": "1/(T Θ)", "product": "k_B/ħ", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 46, "kind": "root", "v": [-1, 0, -1, 0], "units": "1/(T M)", "product": "c²/ħ", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 47, "kind": "root", "v": [-1, -1, 0, 0], "units": "1/(T L)", "product": "c⁴/(ħ G)", "label": "", "names": ["root of D4"], "laws": [], "constant": false}, {"id": 48, "kind": "mid", "v": [-1, -1, -1, 0], "units": "1/(T L M)", "product": "√(c⁷/(ħ³ G))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 49, "kind": "mid", "v": [-1, -1, 0, -1], "units": "1/(T L Θ)", "product": "√(k_B² c³/(ħ³ G))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 50, "kind": "mid", "v": [-1, -1, 0, 1], "units": "Θ/(T L)", "product": "√(c¹³/(ħ G³ k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 51, "kind": "mid", "v": [-1, -1, 1, 0], "units": "M/(T L)", "product": "√(c⁹/(ħ G³))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 52, "kind": "mid", "v": [-1, 0, -1, -1], "units": "1/(T M Θ)", "product": "√(G k_B²/(ħ³ c))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 53, "kind": "mid", "v": [-1, 0, -1, 1], "units": "Θ/(T M)", "product": "√(c⁹/(ħ G k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 54, "kind": "mid", "v": [-1, 0, 1, -1], "units": "M/(T Θ)", "product": "√(k_B² c/(ħ G))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 55, "kind": "mid", "v": [-1, 0, 1, 1], "units": "M Θ/T", "product": "√(ħ c¹¹/(G³ k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 56, "kind": "mid", "v": [-1, 1, -1, 0], "units": "L/(T M)", "product": "√(G c/ħ)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 57, "kind": "mid", "v": [-1, 1, 0, -1], "units": "L/(T Θ)", "product": "√(G k_B²/(ħ c³))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 58, "kind": "mid", "v": [-1, 1, 0, 1], "units": "L Θ/T", "product": "√(ħ c⁷/(G k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 59, "kind": "mid", "v": [-1, 1, 1, 0], "units": "L M/T", "product": "√(ħ c³/G)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 60, "kind": "mid", "v": [0, -1, -1, -1], "units": "1/(L M Θ)", "product": "√(G k_B²/(ħ³ c³))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 61, "kind": "mid", "v": [0, -1, -1, 1], "units": "Θ/(L M)", "product": "√(c⁷/(ħ G k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 62, "kind": "mid", "v": [0, -1, 1, -1], "units": "M/(L Θ)", "product": "√(k_B²/(ħ G c))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 63, "kind": "mid", "v": [0, -1, 1, 1], "units": "M Θ/L", "product": "√(ħ c⁹/(G³ k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 64, "kind": "mid", "v": [0, 1, -1, -1], "units": "L/(M Θ)", "product": "√(G³ k_B²/(ħ c⁹))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 65, "kind": "mid", "v": [0, 1, -1, 1], "units": "L Θ/M", "product": "√(ħ G c/k_B²)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 66, "kind": "mid", "v": [0, 1, 1, -1], "units": "L M/Θ", "product": "√(ħ G k_B²/c⁷)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 67, "kind": "mid", "v": [0, 1, 1, 1], "units": "L M Θ", "product": "√(ħ³ c³/(G k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 68, "kind": "mid", "v": [1, -1, -1, 0], "units": "T/(L M)", "product": "√(G/(ħ c³))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 69, "kind": "mid", "v": [1, -1, 0, -1], "units": "T/(L Θ)", "product": "√(G k_B²/(ħ c⁷))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 70, "kind": "mid", "v": [1, -1, 0, 1], "units": "T Θ/L", "product": "√(ħ c³/(G k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 71, "kind": "mid", "v": [1, -1, 1, 0], "units": "T M/L", "product": "√(ħ/(G c))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 72, "kind": "mid", "v": [1, 0, -1, -1], "units": "T/(M Θ)", "product": "√(G³ k_B²/(ħ c¹¹))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 73, "kind": "mid", "v": [1, 0, -1, 1], "units": "T Θ/M", "product": "√(ħ G/(k_B² c))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 74, "kind": "mid", "v": [1, 0, 1, -1], "units": "T M/Θ", "product": "√(ħ G k_B²/c⁹)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 75, "kind": "mid", "v": [1, 0, 1, 1], "units": "T M Θ", "product": "√(ħ³ c/(G k_B²))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 76, "kind": "mid", "v": [1, 1, -1, 0], "units": "T L/M", "product": "√(ħ G³/c⁹)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 77, "kind": "mid", "v": [1, 1, 0, -1], "units": "T L/Θ", "product": "√(ħ G³ k_B²/c¹³)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 78, "kind": "mid", "v": [1, 1, 0, 1], "units": "T L Θ", "product": "√(ħ³ G/(k_B² c³))", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 79, "kind": "mid", "v": [1, 1, 1, 0], "units": "T L M", "product": "√(ħ³ G/c⁷)", "label": "", "names": ["edge midpoint of the tesseract"], "laws": []}, {"id": 80, "kind": "between", "v": [0, 1, -2, 1], "units": "L Θ/M²", "product": "G/k_B", "label": "", "names": ["corner law on no root and no doubled axis"], "laws": ["Jeans"]}, {"id": 81, "kind": "between", "v": [0, 3, -1, 4], "units": "L³ Θ⁴/M", "product": "ħ³ c⁵/k_B⁴", "label": "", "names": ["in-between law: a group with an exponent beyond 1"], "laws": ["Stefan-Boltzmann"]}, {"id": 82, "kind": "between", "v": [0, -1, 3, 0], "units": "M³/L", "product": "ħ c³/G²", "label": "", "names": ["in-between law: a group with an exponent beyond 1"], "laws": ["Hawking luminosity", "Hawking lifetime"]}, {"id": 83, "kind": "between", "v": [0, 2, 1, 1], "units": "L² M Θ", "product": "ħ²/k_B", "label": "", "names": ["in-between law: a group with an exponent beyond 1"], "laws": ["thermal wavelength"]}, {"id": 84, "kind": "switch", "v": [0, 0, 0, 0], "units": "1", "product": "1", "label": "c = 1", "names": ["corner of the cube of switches: relativistic", "the image of the switches under cube.over_axes"], "laws": [], "key": "c", "word": "relativistic", "s": [0, 0, 0]}, {"id": 85, "kind": "switch", "v": [0, 1, 1, 0], "units": "L M", "product": "ħ/c", "label": "ħ", "names": ["corner of the cube of switches: quantum", "the image of the switches under cube.over_axes"], "laws": [], "key": "hbar", "word": "quantum", "s": [1, 0, 0]}, {"id": 86, "kind": "switch", "v": [0, 1, -1, 0], "units": "L/M", "product": "G/c²", "label": "G", "names": ["corner of the cube of switches: gravity", "the image of the switches under cube.over_axes"], "laws": [], "key": "G", "word": "gravity", "s": [0, 1, 0]}, {"id": 87, "kind": "switch", "v": [0, 2, 0, 0], "units": "L²", "product": "ħ G/c³", "label": "ħ G", "names": ["corner of the cube of switches: quantum in gravity", "the image of the switches under cube.over_axes"], "laws": [], "key": "hbar G", "word": "quantum in gravity", "s": [1, 1, 0]}, {"id": 88, "kind": "switch", "v": [0, 0, 1, -1], "units": "M/Θ", "product": "k_B/c²", "label": "k_B", "names": ["corner of the cube of switches: statistical", "the image of the switches under cube.over_axes"], "laws": [], "key": "k_B", "word": "statistical", "s": [0, 0, 1]}, {"id": 89, "kind": "switch", "v": [0, 1, 2, -1], "units": "L M²/Θ", "product": "ħ k_B/c³", "label": "ħ k_B", "names": ["corner of the cube of switches: quantum statistical", "the image of the switches under cube.over_axes"], "laws": [], "key": "hbar k_B", "word": "quantum statistical", "s": [1, 0, 1]}, {"id": 90, "kind": "switch", "v": [0, 1, 0, -1], "units": "L/Θ", "product": "G k_B/c⁴", "label": "G k_B", "names": ["corner of the cube of switches: heat in gravity", "the image of the switches under cube.over_axes"], "laws": [], "key": "G k_B", "word": "heat in gravity", "s": [0, 1, 1]}, {"id": 91, "kind": "switch", "v": [0, 2, 1, -1], "units": "L² M/Θ", "product": "ħ G k_B/c⁵", "label": "ħ G k_B", "names": ["corner of the cube of switches: horizons", "the image of the switches under cube.over_axes"], "laws": [], "key": "hbar G k_B", "word": "horizons", "s": [1, 1, 1]}], "edges": [[0, 8], [0, 9], [0, 10], [0, 12], [1, 8], [1, 9], [1, 11], [1, 13], [2, 8], [2, 10], [2, 11], [2, 14], [3, 9], [3, 10], [3, 11], [3, 15], [4, 8], [4, 12], [4, 13], [4, 14], [5, 9], [5, 12], [5, 13], [5, 15], [6, 10], [6, 12], [6, 14], [6, 15], [7, 11], [7, 13], [7, 14], [7, 15]], "caps": [[16, 0], [16, 1], [16, 2], [16, 3], [16, 8], [16, 9], [16, 10], [16, 11], [17, 0], [17, 1], [17, 4], [17, 5], [17, 8], [17, 9], [17, 12], [17, 13], [18, 0], [18, 2], [18, 4], [18, 6], [18, 8], [18, 10], [18, 12], [18, 14], [19, 0], [19, 3], [19, 5], [19, 6], [19, 9], [19, 10], [19, 12], [19, 15], [20, 1], [20, 2], [20, 4], [20, 7], [20, 8], [20, 11], [20, 13], [20, 14], [21, 1], [21, 3], [21, 5], [21, 7], [21, 9], [21, 11], [21, 13], [21, 15], [22, 2], [22, 3], [22, 6], [22, 7], [22, 10], [22, 11], [22, 14], [22, 15], [23, 4], [23, 5], [23, 6], [23, 7], [23, 12], [23, 13], [23, 14], [23, 15]], "switch_edges": [[84, 85], [84, 86], [84, 88], [85, 87], [85, 89], [86, 87], [86, 90], [87, 91], [88, 89], [88, 90], [89, 91], [90, 91]], "equations": ["c = L/T", "ħ/c = L M", "G/c² = L/M", "k_B/c² = M/Θ"], "planck": ["T = √(ħ G/c⁵)", "L = √(ħ G/c³)", "M = √(ħ c/G)", "Θ = √(ħ c⁵/(G k_B²))"], "law_display": {"Schroedinger": "Schrödinger", "Ampere": "Ampère", "alpha_G": "α_G"}, "between": ["Jeans", "Stefan-Boltzmann", "Hawking luminosity", "Hawking lifetime", "thermal wavelength"], "counts": {"corner-even": 8, "corner-odd": 8, "axis": 8, "root": 24, "mid": 32, "between": 4, "switch": 8}}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const P = D.points;
+const PLANES = [["TL", 0, 1], ["TM", 0, 2], ["TΘ", 0, 3], ["LM", 1, 2], ["LΘ", 1, 3], ["MΘ", 2, 3]];
+const ang = [0, 0, 0, 0, 0, 0];
+const SPIN = 0.15;   // play: the view turns about the vertical axis; the 4D angles stay
+const LAYERS = [
+  ["corner-even", "corners, even class", false, "--even"], ["corner-odd", "corners, odd class", false, "--odd"],
+  ["axis", "axes (doubled)", false, "--axis"], ["root", "constants on the roots", true, "--root"],
+  ["laws", "laws", false, "--law"], ["between", "in-between laws", false, "--between"],
+  ["mid", "edge midpoints", false, "--mid"], ["caps", "24-cell caps", false, "--cap"],
+  ["switch", "cube of switches", true, "--switch"], ["edges", "tesseract edges", true, "--edge"]];
+const on = {};
+let playing = true, yaw = 0.5, pitch = 0.28, zoom = 1, persp4 = 0.22, tween = null, drag = null, hover = -1;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const lawName = n => D.law_display[n] || n;
+const html = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/k_B/g, "k<sub>B</sub>");
+
+function buildControls() {
+  const a = document.getElementById("angles");
+  PLANES.forEach(([n], i) => {
+    const row = document.createElement("div"); row.className = "sl";
+    row.innerHTML = `<span>${n}</span><input type="range" min="${-Math.PI}" max="${Math.PI}" step="0.001" value="0"><span>0.00</span>`;
+    const inp = row.querySelector("input");
+    inp.addEventListener("input", () => { ang[i] = +inp.value; tween = null; });
+    a.appendChild(row);
+  });
+  const l = document.getElementById("layers"), k = document.getElementById("key");
+  LAYERS.forEach(([id, text, dflt, col]) => {
+    on[id] = dflt;
+    const row = document.createElement("label");
+    row.innerHTML = `<input type="checkbox" ${dflt ? "checked" : ""}> <span class="sw" style="background:var(${col})"></span> ${text}`;
+    row.querySelector("input").addEventListener("change", e => { on[id] = e.target.checked; });
+    l.appendChild(row);
+  });
+  const c = D.counts;
+  k.innerHTML = [
+    ["--even", `${c["corner-even"]} corners (±1,±1,±1,±1), even number of minus signs`],
+    ["--odd", `${c["corner-odd"]} corners, odd number of minus signs`],
+    ["--axis", `${c.axis} axes, doubled, at ±2e<sub>i</sub>`],
+    ["--root", `${c.root} roots ±e<sub>i</sub>±e<sub>j</sub>: the square faces; the constants labelled`],
+    ["--law", "a ring: laws sit there (names beside)"],
+    ["--alpha", "α: charge on ħ's root"],
+    ["--between", `${c.between} in-between places, off the lattice`],
+    ["--mid", `${c.mid} edge midpoints`],
+    ["--switch", `${c.switch} corners of the cube of switches (standard view)`]]
+    .map(([v, t]) => `<div><span class="sw" style="background:var(${v})"></span> ${t}</div>`).join("");
+  document.getElementById("play").onclick = () => { playing = !playing; tween = null; syncPlay(); };
+  document.getElementById("std").onclick = standardView;
+  document.getElementById("reset").onclick = () => { tween = { to: [0.6, 0.25, 0, 0, 0, 0.4], yaw: 0.55, pitch: 0.32, t: 0 }; };
+  const p4 = document.getElementById("p4");
+  p4.addEventListener("input", () => { persp4 = +p4.value; });
+}
+function syncPlay() { document.getElementById("play").textContent = playing ? "pause" : "play"; }
+function syncSliders() {
+  document.querySelectorAll("#angles .sl").forEach((row, i) => {
+    let v = ((ang[i] + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    ang[i] = v;
+    row.querySelector("input").value = v;
+    row.querySelector("span:last-child").textContent = v.toFixed(2);
+  });
+  document.getElementById("p4v").textContent = persp4.toFixed(2);
+}
+function standardView() {
+  on.switch = true;
+  document.querySelectorAll("#layers input")[LAYERS.findIndex(l => l[0] === "switch")].checked = true;
+  tween = { to: [0, 0, 0, 0, 0, 0], yaw: 0.5, pitch: 0.28, t: 0 };
+}
+function rot4() {
+  let m = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+  PLANES.forEach(([, i, j], k) => {
+    const c = Math.cos(ang[k]), s = Math.sin(ang[k]);
+    const ri = m[i].slice(), rj = m[j].slice();
+    for (let q = 0; q < 4; q++) { m[i][q] = c * ri[q] - s * rj[q]; m[j][q] = s * ri[q] + c * rj[q]; }
+  });
+  return m;
+}
+function project(m, v, W, H) {
+  const q = [0, 1, 2, 3].map(i => m[i][0]*v[0] + m[i][1]*v[1] + m[i][2]*v[2] + m[i][3]*v[3]);
+  const f4 = 1 / Math.max(0.25, 1 - persp4 * q[0]);          // perspective from 4D along the T slot
+  let x = q[1] * f4, y = q[2] * f4, z = q[3] * f4;             // (L, M, Θ) slots
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  let x1 = cy * x + sy * z, z1 = -sy * x + cy * z;
+  let y1 = cp * y - sp * z1, z2 = sp * y + cp * z1;
+  const f3 = 16 / (16 - z2);
+  const s = zoom * Math.min(W, H) / 7.5;
+  return { x: W / 2 + s * f3 * x1, y: H / 2 - s * f3 * y1, z: z2, f: f3 * f4 };
+}
+function text(t, x, y) {                                       // "k_B" drawn with a lowered B
+  const parts = t.split(/_(\w)/);
+  for (let i = 0; i < parts.length; i++) {
+    if (!parts[i]) continue;
+    const sub = i % 2 === 1, font = ctx.font;
+    if (sub) ctx.font = font.replace(/(\d+)px/, (m, n) => Math.round(n * 0.75) + "px");
+    ctx.fillText(parts[i], x, y + (sub ? 3 : 0));
+    x += ctx.measureText(parts[i]).width;
+    ctx.font = font;
+  }
+}
+function visible(p) {
+  if (p.kind === "root") return on.root || (on.laws && p.laws.length > 0);
+  if (p.kind === "axis") return on.axis || (on.laws && p.laws.length > 0);
+  return !!on[p.kind];
+}
+let scr = [];
+function draw() {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const m = rot4();
+  scr = P.map(p => project(m, p.v, W, H));
+  const line = (a, b, col, w, alpha) => {
+    ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(scr[a].x, scr[a].y); ctx.lineTo(scr[b].x, scr[b].y); ctx.stroke(); ctx.globalAlpha = 1;
+  };
+  if (on.caps) D.caps.forEach(([a, b]) => line(a, b, css("--cap"), 1, 0.9));
+  if (on.edges) D.edges.forEach(([a, b]) => line(a, b, css("--edge"), 1.2, 0.75));
+  if (on.switch) D.switch_edges.forEach(([a, b]) => line(a, b, css("--switch"), 1.6, 0.9));
+  const order = P.map((p, i) => i).filter(i => visible(P[i])).sort((a, b) => scr[a].z - scr[b].z);
+  const colour = { "corner-even": "--even", "corner-odd": "--odd", axis: "--axis", root: "--root", mid: "--mid",
+                   between: "--between", switch: "--switch" };
+  ctx.textBaseline = "middle";
+  for (const i of order) {
+    const p = P[i], s = scr[i];
+    const r = { "corner-even": 4.5, "corner-odd": 4.5, axis: 5, root: 3.6, mid: 2, between: 2.6, switch: 3.2 }[p.kind] * Math.sqrt(s.f);
+    const showDot = p.kind === "root" ? on.root : p.kind === "axis" ? on.axis : true;
+    if (showDot) {
+      ctx.fillStyle = css(colour[p.kind]);
+      ctx.globalAlpha = p.kind === "mid" ? 0.8 : 1;
+      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    if (on.laws && p.laws.length && p.kind !== "between") {
+      ctx.strokeStyle = css("--law"); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(s.x, s.y, r + 3, 0, 2 * Math.PI); ctx.stroke();
+    }
+    ctx.font = "12px system-ui, sans-serif";
+    let dy = 0;
+    if (p.label && ((p.kind === "root" && on.root) || (p.kind === "axis" && on.axis) || p.kind === "switch")) {
+      ctx.fillStyle = css(colour[p.kind]);
+      ctx.font = p.kind === "switch" ? "bold 12px system-ui, sans-serif" : "12px system-ui, sans-serif";
+      text(p.label, s.x + r + 4, s.y + (p.kind === "switch" ? 12 : 0)); dy = 13;
+    }
+    if (p.alpha && (on.root || on.laws)) {
+      ctx.fillStyle = css("--alpha"); ctx.font = "bold 13px serif";
+      ctx.fillText("α", s.x - r - 12, s.y);
+    }
+    if (on.laws && p.laws.length && (p.kind !== "between" || on.between)) {
+      const names = p.laws.map(lawName);
+      const t = names.length > 3 ? names.slice(0, 3).join(", ") + ` +${names.length - 3}` : names.join(", ");
+      ctx.fillStyle = css(p.kind === "between" ? "--between" : "--law"); ctx.font = "11px system-ui, sans-serif";
+      text(t, s.x + r + 4, s.y + dy);
+    }
+  }
+  if (hover >= 0 && visible(P[hover])) {
+    const s = scr[hover];
+    ctx.strokeStyle = css("--fg"); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(s.x, s.y, 9, 0, 2 * Math.PI); ctx.stroke();
+  }
+}
+function frac(x) { return x < 0 ? "−" + (-x) : String(x); }
+function showTip(i, mx, my) {
+  if (i < 0) { tip.style.display = "none"; return; }
+  const p = P[i];
+  const rows = [`<b>(${p.v.map(frac).join(", ")})</b> over (${D.axes.join(", ")})`];
+  if (p.label) rows.push(`<b>${html(p.label)}</b>`);
+  rows.push(`unit ${html(p.units)} &nbsp;=&nbsp; ${html(p.product)}`);
+  p.names.forEach(n => rows.push(html(n)));
+  if (p.laws.length) rows.push("laws: " + p.laws.map(lawName).map(html).join(", "));
+  tip.innerHTML = rows.join("<br>");
+  tip.style.display = "block";
+  const st = document.getElementById("stage").getBoundingClientRect();
+  tip.style.left = Math.min(mx + 14, st.width - 350) + "px";
+  tip.style.top = (my + 14) + "px";
+}
+cv.addEventListener("mousemove", e => {
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (drag) {
+    yaw += (e.clientX - drag.x) * 0.008; pitch += (e.clientY - drag.y) * 0.008;
+    pitch = Math.max(-1.5, Math.min(1.5, pitch)); drag = { x: e.clientX, y: e.clientY }; return;
+  }
+  let best = -1, bd = 12 * 12;
+  P.forEach((p, i) => {
+    if (!visible(p) || !scr[i]) return;
+    const d = (scr[i].x - mx) ** 2 + (scr[i].y - my) ** 2;
+    if (d < bd || (d === bd && best >= 0 && scr[i].z > scr[best].z)) { bd = d; best = i; }
+  });
+  hover = best; showTip(best, mx, my);
+});
+cv.addEventListener("mouseleave", () => { hover = -1; showTip(-1); drag = null; });
+cv.addEventListener("mousedown", e => { drag = { x: e.clientX, y: e.clientY }; cv.style.cursor = "grabbing"; });
+window.addEventListener("mouseup", () => { drag = null; cv.style.cursor = "grab"; });
+cv.addEventListener("wheel", e => { e.preventDefault(); zoom *= Math.exp(-e.deltaY * 0.001); zoom = Math.max(0.3, Math.min(5, zoom)); }, { passive: false });
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (tween) {
+    if (!tween.from) tween.from = { ang: ang.slice(), yaw, pitch };
+    tween.t = Math.min(1, tween.t + dt / 1.2);
+    const k = 1 - Math.pow(1 - tween.t, 3), f = tween.from;
+    for (let i = 0; i < 6; i++) {
+      let d = tween.to[i] - f.ang[i]; d = Math.atan2(Math.sin(d), Math.cos(d));
+      ang[i] = f.ang[i] + d * k;
+    }
+    yaw = f.yaw + (tween.yaw - f.yaw) * k; pitch = f.pitch + (tween.pitch - f.pitch) * k;
+    if (tween.t >= 1) tween = null;
+  } else if (playing) {
+    yaw += SPIN * dt;
+  }
+  syncSliders();
+  draw();
+  requestAnimationFrame(tick);
+}
+buildControls();
+if (location.hash === "#standard") { standardView(); tween = null; ang.fill(0); yaw = 0.5; pitch = 0.28; }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

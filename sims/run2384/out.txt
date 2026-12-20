@@ -1,0 +1,9 @@
+A=2 Z=1: day's split per pair 54.000000 w, slot relations (0,); pull per pair 36.000000
+A=3 Z=1: day's split per pair 30.524175 w, slot relations (1, 1, 0); pull per pair 30.131044
+A=3 Z=2: day's split per pair 30.524175 w, slot relations (1, 1, 0); pull per pair 30.131044
+A=4 Z=2: day's split per pair 30.524175 w, slot relations (1, 1, 0, 0, 1, 1); pull per pair 30.131044
+if A=3,4 pairs are half deuteron-channel: singlet channel's split = 2*30.5242 - 54.0000 = 7.0483
+slots: 10 sizes [2] ; mutually disjoint triples: 0
+b = 0: pair's split 54.0000 w (levels [54. 54. 54.  6.])
+b = 1: pair's split 42.0000 w (levels [42. 42. 42. 18.])
+b = 2: pair's split 30.0000 w (levels [30. 30. 30. 30.])

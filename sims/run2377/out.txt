@@ -1,0 +1,8 @@
+m_p/m_e = config 1836.15: m_tau = 1776.98 MeV; 1/alpha = 128 at E_h = 185.0 GeV = 197.02 m_N = 104.10 m_tau; shares leptons 4.756, quarks 4.317, top -0.037
+m_p/m_e = 6 pi^5: m_tau = 1777.01 MeV; 1/alpha = 128 at E_h = 185.0 GeV = 197.02 m_N = 104.10 m_tau; shares leptons 4.756, quarks 4.317, top -0.037
+budget in 1/alpha(0):
+  leptons' higher loops (8e-5 in Delta alpha): 0.0110
+  hadrons as one place (0.4 per cent of 0.0276): 0.0151
+  the scale E_h by 1 per cent: 0.0141
+  the top's share at 180 GeV: -0.0351
+  target precision 0.1 ppb of 137.036: 1.4e-08

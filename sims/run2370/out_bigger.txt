@@ -1,0 +1,8 @@
+[   23s] built A = 3 in R2 = 50: 585990 states
+[   45s] built A = 4 in R2 = 12: 614040 states
+[   48s] s 0.250 x_d 0.88: B_d 0.0583  t/d  3.78  He-4/d  13.21   spin-zero x_s 0.660 (open threshold 0.650; a_s = -23.7 fm at 0.618)
+[   52s] s 0.250 x_d 0.95: B_d 0.0921  t/d  3.55  He-4/d  11.44   spin-zero x_s 0.712 (open threshold 0.650; a_s = -23.7 fm at 0.618)
+[   55s] s 0.300 x_d 0.88: B_d 0.0583  t/d  3.11  He-4/d  11.39   spin-zero x_s 0.625 (open threshold 0.650; a_s = -23.7 fm at 0.618)
+[   58s] s 0.300 x_d 0.95: B_d 0.0921  t/d  3.04  He-4/d  10.10   spin-zero x_s 0.674 (open threshold 0.650; a_s = -23.7 fm at 0.618)
+[   61s] s 0.333 x_d 0.88: B_d 0.0583  t/d  2.70  He-4/d  10.27   spin-zero x_s 0.602 (open threshold 0.650; a_s = -23.7 fm at 0.618)
+[   65s] s 0.333 x_d 0.95: B_d 0.0921  t/d  2.73  He-4/d   9.28   spin-zero x_s 0.650 (open threshold 0.650; a_s = -23.7 fm at 0.618)

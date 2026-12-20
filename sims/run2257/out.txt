@@ -1,0 +1,64 @@
+run2257: Settings-driven Shannon/Jaynes entropic attraction, atom.score(), and consistency
+
+1. Config entries (19): {'given': 2, 'put in': 11, 'interpretation': 6}
+
+2. Entropic potential V_eff(r) = -eps H_tot(r) on BCC kernel (eps = 1.0):
+  local_fibre  : g_eff/eps=0.000  slope=None  V(4,10,20)=[0.0, 0.0, 0.0]
+  phase_only_K : g_eff/eps=0.000  slope=-1.99114  V(4,10,20)=[-0.000336, -5.6e-05, -1.4e-05]
+  e8_inner_K   : g_eff/eps=1.200  slope=-0.99508  V(4,10,20)=[-0.09322, -0.038071, -0.019096]
+
+3. atom.net_atom switch at L=64:
+  kernel   (E/E1c): [(1.5014, 1), (0.3357, 1), (0.2416, 3), (0.1453, 1), (0.1253, 2)]
+  entropic (E/E1c): [(2.9841, 1), (0.492, 1), (0.2595, 3), (0.1871, 1), (0.127, 2)]
+  entropic (raw E): [(-0.217692, 1), (-0.035889, 1), (-0.018929, 3), (-0.013651, 1), (-0.009268, 2)]
+
+4. atom.score() under entropic potential across eps:
+  eps = 0.25:
+    A-01: 0.249999278 +- 9.1e-08 | pred=-0.0946129736 (-3779664.8 sigma)
+    A-02: 0.1111105417 +- 4.6e-08 | pred=-0.948829157 (-23250576.8 sigma)
+    A-03: 3.335997424e-06 +- 4.6e-12 | open
+    A-04: 3.217211639e-07 +- 2.7e-12 | pred=-0.412971079 (-150979814437.6 sigma)
+    A-05: 4.001766904 +- 7.3e-11 | pred=4.63855464 (+8719360081.6 sigma)
+    A-06: 1.000272093 +- 1.3e-12 | open
+    A-07: 13.5984346 +- 1.2e-11 | open
+  eps = 0.5:
+    A-01: 0.249999278 +- 9.1e-08 | pred=0.195657454 (-596014.5 sigma)
+    A-02: 0.1111105417 +- 4.6e-08 | pred=-0.032523546 (-3150722.1 sigma)
+    A-03: 3.335997424e-06 +- 4.6e-12 | open
+    A-04: 3.217211639e-07 +- 2.7e-12 | pred=-0.112569489 (-41154833277.1 sigma)
+    A-05: 4.001766904 +- 7.3e-11 | pred=10.6700883 (+91307498649.6 sigma)
+    A-06: 1.000272093 +- 1.3e-12 | open
+    A-07: 13.5984346 +- 1.2e-11 | open
+  eps = 0.6545:
+    A-01: 0.249999278 +- 9.1e-08 | pred=0.166228122 (-918791.8 sigma)
+    A-02: 0.1111105417 +- 4.6e-08 | pred=0.029646754 (-1786969.6 sigma)
+    A-03: 3.335997424e-06 +- 4.6e-12 | open
+    A-04: 3.217211639e-07 +- 2.7e-12 | pred=-0.064359805 (-23529668114.6 sigma)
+    A-05: 4.001766904 +- 7.3e-11 | pred=9.54229677 (+75864958120.9 sigma)
+    A-06: 1.000272093 +- 1.3e-12 | open
+    A-07: 13.5984346 +- 1.2e-11 | open
+  eps = 1.0:
+    A-01: 0.249999278 +- 9.1e-08 | pred=0.106431381 (-1574635.1 sigma)
+    A-02: 0.1111105417 +- 4.6e-08 | pred=0.0359828228 (-1647983.2 sigma)
+    A-03: 3.335997424e-06 +- 4.6e-12 | open
+    A-04: 3.217211639e-07 +- 2.7e-12 | pred=-0.0779083463 (-28482931826.4 sigma)
+    A-05: 4.001766904 +- 7.3e-11 | pred=4.90741099 (+12400736413.9 sigma)
+    A-06: 1.000272093 +- 1.3e-12 | open
+    A-07: 13.5984346 +- 1.2e-11 | open
+  eps = 2.0:
+    A-01: 0.249999278 +- 9.1e-08 | pred=0.102895657 (-1613414.4 sigma)
+    A-02: 0.1111105417 +- 4.6e-08 | pred=0.0376524919 (-1611357.7 sigma)
+    A-03: 3.335997424e-06 +- 4.6e-12 | open
+    A-04: 3.217211639e-07 +- 2.7e-12 | pred=-0.0740802529 (-27083404317.0 sigma)
+    A-05: 4.001766904 +- 7.3e-11 | pred=2.83221982 (-16014287967.8 sigma)
+    A-06: 1.000272093 +- 1.3e-12 | open
+    A-07: 13.5984346 +- 1.2e-11 | open
+
+5. Exchange-rate consistency audit (eps = 1.0, M_horizon = 1.0, alpha = 2/3, omega = 1/3):
+  H-027            | same_eps=True  | val=1.000000   | eps = k_B T ln 2 (given)
+  ONE-016       | same_eps=True  | val=1.000000   | eps (given in config)
+  WAL-015/H-100    | same_eps=True  | val=0.500000   | eps_inf = eps; eps_loc = eps * (omega/alpha) = eps / N
+  WAL-013/Hinge    | same_eps=True  | val=0.500000   | dimensionless multiplier omega/alpha = 1/N
+  H-028            | same_eps=False | val=0.027579   | ln(2) / (8 pi M)
+  WAL-015/CRY-870  | same_eps=False | val=1.000000   | ln(2) / ln(alpha/omega) = 1 / log2(N)
+  CRY-1370/1376    | same_eps=True  | val=1.000000   | E_in (if set equal to eps, matches)

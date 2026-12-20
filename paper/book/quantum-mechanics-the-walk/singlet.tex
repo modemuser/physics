@@ -1,0 +1,129 @@
+% The singlet's correlation on the package's own chronons (15 Dec). Records: C ONE-414 (quantum.singlet), C
+% ONE-420 (quantum.real_vs_complex); put in CRY-857 (config one_i), CRY-2037 (config
+% reading_direction_is_hopf_image), QUA-089 (the reading at the meeting); borrowed: Born's rule as found in
+% quantum.born (config law_born_rule) and Renou's real bound (config renou_real_bound).
+% Tests: cd src/python && python -m physics.tests.observer.quantum.test_singlet; python -m physics.tests.observer.quantum.test_real_vs_complex
+\section{The singlet's correlation on the chronon's own tables, and real against complex}\label{singlet}
+
+The section on Bell built the singlet's law twice, on the eight links and through the chain from the event of two, as polynomial identities of one run. This section states it once more, on the package's own objects: four-by-four tables of whole numbers that act on a chronon, a pair made by the event of two, and Born's rule as the quadratic form of the section on the quantum equations. Every equation below is one that \texttt{physics.observer.quantum.singlet} computes and \texttt{tests/quantum/test\_singlet.py} checks. The law is Bell's correlation for the singlet~\cite{bell1964},
+\[
+E(a, b) = -\,a\cdot b ,
+\]
+for every pair of directions of space \mk{C ONE-414}. The second half of the section takes two such pairs into the network in which real and complex quantum theory give different scores~\cite{renou2021}: with one $i$ shared by the chronons the package's pairs score $6\sqrt2$, combined over the real numbers $4\sqrt2$ \mk{C ONE-420}. Three things are put in on the way, each named where it enters and counted once in our ledger.
+
+\paragraph{The chronon's tables}
+A chronon is a quaternion $q = q_0 + q_1e_x + q_2e_y + q_3e_z$ with Hamilton's product (the chapter on the chronon). Its left and right products,
+\[
+L(p)\,q = pq, \qquad R(p)\,q = qp ,
+\]
+are $4 \times 4$ tables of whole numbers for the units $p = 1, e_x, e_y, e_z$. For a unit $p$ both tables are orthogonal; for a unit pure $p$ both are antisymmetric and square to $-1$; and every $L(p)$ commutes with every $R(p')$, because the product is associative, $(pq)p' = p(qp')$. Nothing here is typed in but the product.
+
+\paragraph{The Hopf square is the reading direction}
+Hopf's square~\cite{hopf1931} takes a chronon to a direction of space,
+\[
+h(q) = \operatorname{Im}\big(\bar q\, e_x\, q\big), \qquad |h(q)| = |q|^2, \qquad h_x = (q_0^2 + q_1^2) - (q_2^2 + q_3^2) = \omega - \alpha = u .
+\]
+Written as $q = (q_0 + q_1e_x) + (q_2 + q_3e_x)\,e_y$, a chronon is two complex numbers with the chronon's own $i = e_x$, and their squared sizes are the tick shares $\omega$ and $\alpha$; the $e_x$ part of the Hopf square is the modem's $u = \sin\theta = \tanh\eta$ of the chapter on the modem. On whole numbers the square is exact, $h(1) = e_x$ and $h(e_y) = -e_x$: the two parts of the complex form read the two ends of the modem's axis. The reading along a unit direction $n$ of space is the table
+\[
+A_n = -\,L(e_x)\,R(n) .
+\]
+Since $L(e_x)$ and $R(n)$ are antisymmetric and commute, $A_n^{\mathsf T} = -R(n)^{\mathsf T}L(e_x)^{\mathsf T} = -R(n)L(e_x) = A_n$, and $A_n^2 = L(e_x)^2R(n)^2 = 1$: a reading with the two outcomes $\pm1$. Its mean on a chronon is the Hopf square along $n$. With $\langle q, p\rangle = \operatorname{Re}(\bar q p)$ and $v = \bar q e_xq$, which is pure,
+\[
+\langle q, A_nq\rangle = -\operatorname{Re}\big(\bar q\,e_x\,q\,n\big) = -\operatorname{Re}(v\,n) = v\cdot n = h(q)\cdot n ,
+\]
+so the reading chronon for the direction $n$ is one whose Hopf square is $n$ \mk{C ONE-414} (test \texttt{test\_the\_reading\_chronon\_has\_the\_direction\_as\_its\_hopf\_square}). A turn $q \mapsto q\bar g$ by a unit chronon $g$ turns the square by $h \mapsto g\,h\,\bar g$, and the reading with it, $R(\bar g)^{\mathsf T}A_nR(\bar g) = A_{\bar g n g}$. The map from turns of the chronon to turns of space is two to one: a turn of the sphere by an angle is a turn of the chronon by half of it, the double cover of spin one half met in the section on the quantum equations.
+
+A direction of space at $E_{12}$ is the Hopf image of the reading chronon, by the same turn of axes at both ends of a pair \mk{P CRY-2037} (config \texttt{reading\_direction\_is\_hopf\_image}). With a mirror at the far end the law below would read $E = -\,a_xb_x + a_yb_y - a_zb_z$ (test \texttt{test\_a\_mirror\_at\_the\_far\_end\_turns\_the\_sign\_of\_e\_y}).
+
+\paragraph{The pair at a meeting}
+Two chronons meet in an event of two, whose difference channel is
+\[
+D(q_1, q_2) = \tfrac{1}{\sqrt2}\,\big(q_1\otimes q_2 - q_2\otimes q_1\big) .
+\]
+We take it on the chronons $1$ and $e_y$, the two parts of the complex form. The second put-in is one $i$ for all chronons \mk{P CRY-857} (config \texttt{one\_i}): the two chronons of a pair share the chronon's $i = e_x$, so the pair is kept on
+\[
+\big(L(e_x)\otimes 1\big)\,D = \big(1\otimes L(e_x)\big)\,D ,
+\]
+equivalently $\big(L(e_x)\otimes L(e_x)\big)D = -D$, the image of $1\otimes e_y - e_y\otimes 1$ under the projection $\tfrac12\big(1 - L(e_x)\otimes L(e_x)\big)$. In whole halves,
+\[
+D = \tfrac12\,\big(1\otimes e_y - e_y\otimes 1 + e_z\otimes e_x - e_x\otimes e_z\big), \qquad |D| = 1 .
+\]
+It is antisymmetric under the swap of the two chronons, and it is left as it is when both are turned by one unit chronon $g$, $\big(R(\bar g)\otimes R(\bar g)\big)D = D$ \mk{C ONE-414} (test \texttt{test\_the\_difference\_channel\_is\_the\_singlet\_and\_turns\_with\_no\_direction}). It singles out no direction of space. Nothing of the pair is typed in: it is the event's difference channel, cut down by the one $i$.
+
+% abstract: the correlation -a.b
+\paragraph{The correlation}
+Read the pair along $a$ at one end and $b$ at the other, by Born's rule as a quadratic form (the section on the quantum equations), with
+\[
+\Pi_n^{x} = \tfrac12\,(1 + x A_n), \qquad x = \pm1 ,
+\]
+the projections on the two outcomes. Then
+\[
+P(x, y\,|\,a, b) = \big\langle D,\ (\Pi_a^{x}\otimes\Pi_b^{y})\,D\big\rangle = \tfrac14\Big(1 + x\,\langle A_a\otimes 1\rangle + y\,\langle 1\otimes A_b\rangle + xy\,\langle A_a\otimes A_b\rangle\Big),
+\]
+the means taken in $D$. Each term is fixed by the symmetry of the pair. Since $D$ is unchanged by every common turn and each reading turns with it, $\langle A_a\otimes 1\rangle$ is a linear function of $a$ unchanged by every rotation of space, hence nought; and $\langle A_a\otimes A_b\rangle$ is a bilinear form in $a$ and $b$ unchanged by every rotation, hence $c\,a\cdot b$. On $D$ itself $(A_a\otimes A_a)\,D = -D$ for every $a$: each outcome comes with its opposite, and $c = -1$. So
+\[
+P(x, y\,|\,a, b) = \frac{1 - xy\,a\cdot b}{4}, \qquad P(x\,|\,a) = \tfrac12, \qquad E(a, b) = \sum_{x,y} xy\,P(x, y\,|\,a, b) = -\,a\cdot b ,
+\]
+for every pair of directions \mk{C ONE-414} (test \texttt{test\_\allowbreak{}the\_\allowbreak{}singlets\_\allowbreak{}correlation\_\allowbreak{}is\_\allowbreak{}minus\_\allowbreak{}a\_\allowbreak{}dot\_\allowbreak{}b}). The share of an outcome at one end is a half whatever is read at the other: no signalling, as the section on Bell states in general.
+
+The same law holds chronon by chronon, as an exact polynomial identity. For any two chronons read as they are,
+\[
+\big|\langle q_A\otimes q_B,\ D\rangle\big|^2 = \tfrac14\Big(|q_A|^2|q_B|^2 - h(q_A)\cdot h(q_B)\Big),
+\]
+the overlap taken in the complex form; for unit chronons with $h(q_A) = x\,a$ and $h(q_B) = y\,b$ it is $(1 - xy\,a\cdot b)/4$ \mk{C ONE-414} (test \texttt{test\_\allowbreak{}the\_\allowbreak{}meeting\_\allowbreak{}share\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}hopf\_\allowbreak{}squares\_\allowbreak{}dot\_\allowbreak{}product}). What is read at the meeting is the dot product of the two Hopf squares. That both outcomes are read where the two chronons meet, while the far ends only turn what passes, is the third thing put in, adopted \mk{P QUA-089}.
+
+\paragraph{CHSH and Tsirelson's bound}
+With $a = e_x$, $a' = e_z$ and $b, b' = -(e_x \pm e_z)/\sqrt2$,
+\[
+S = E(a, b) + E(a, b') + E(a', b) - E(a', b') = 4\cdot\tfrac{1}{\sqrt2} = 2\sqrt2
+\]
+\mk{C ONE-414} (test \texttt{test\_chsh\_reaches\_tsirelsons\_bound\_on\_the\_singlet}). No four readings that square to one do better on any pair: with $\mathcal S = A\otimes(B + B') + A'\otimes(B - B')$, $\mathcal S^2 = 4 - [A, A']\otimes[B, B']$, whose norm is at most $8$, so $|S| \le 2\sqrt2$, Tsirelson's bound~\cite{tsirelson1980} \mk{L CRY-097}; outcomes fixed in advance give at most $2$, Bell's local bound~\cite{clauser1969}, which the pair exceeds \mk{L CRY-740}.
+
+\paragraph{The rebit pair is the same law at twice the angle}
+The pair of the first construction in the section on Bell, with its correlation $\cos 2(a - b)$ in polarisation angles \mk{L CRY-100}, is this law on the chronons $1$ and $e_y$ alone. Its reading at the angle $a$, $A(a) = \cos 2a\,Z + \sin 2a\,JZ$ with $J = R(e_y)$ on that plane, is the reading $A_n$ along
+\[
+n(a) = \cos 2a\, e_x + \sin 2a\, e_z ,
+\]
+so a polarisation angle $a$ is a spin direction at $2a$: the Hopf square doubles the angle. Its pair is the difference channel with the first chronon turned by the half turn $J$. With $n'$ the half turn of $n(a)$ about $e_y$, $(x, y, z) \mapsto (-x, y, -z)$,
+\[
+\cos 2(a - b) = \cos 2a\cos 2b + \sin 2a\sin 2b = -\,n'\cdot n(b),
+\]
+the law $-\,a\cdot b$ read at the doubled angles \mk{C ONE-414} (test \texttt{test\_\allowbreak{}the\_\allowbreak{}rebits\_\allowbreak{}cos\_\allowbreak{}2\_\allowbreak{}a\_\allowbreak{}minus\_\allowbreak{}b\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}singlet\_\allowbreak{}at\_\allowbreak{}twice\_\allowbreak{}the\_\allowbreak{}angle}). Tsirelson's settings $(0, \tfrac\pi4, \tfrac\pi8, -\tfrac\pi8)$ give $2\sqrt2$ there too \mk{L CRY-097}.
+
+\paragraph{What the one $i$ does}
+Without the one $i$ the pair is the real difference channel $(1\otimes e_y - e_y\otimes 1)/\sqrt2$, and
+\[
+E(a, b) = -\,a_xb_x - a_zb_z :
+\]
+the direction $e_y$, the one off the real circle of $1$ and $e_y$, reads nothing \mk{C ONE-414} (test \texttt{test\_without\_the\_one\_i\_the\_direction\_e\_y\_is\_dead}). On the plane of $e_x$ and $e_z$ the two pairs agree, so a test whose settings lie in one plane, like the rebit's, cannot tell them apart. A test that can is the next one.
+
+\paragraph{Real against complex: the network of two pairs}
+Renou and his co-authors proposed a test that tells complex quantum theory from quantum theory over the real numbers~\cite{renou2021}. Two independent sources each send out a pair: the first to Alice and Bob, the second to Bob and Charlie. Bob holds two chronons, one of each pair, and reads them by a four-outcome Bell-state measurement $b = (b_1, b_2)$; Alice reads her chronon along one of three directions $x$, Charlie his along one of six $z$, each outcome $\pm1$. With $S^b_{xz} = \sum_{a,c} ac\,P(a, b, c\,|\,x, z)$ the score is
+\[
+\begin{aligned}
+T_b ={}& (-1)^{b_2}\big(S^b_{11} + S^b_{12}\big) + (-1)^{b_1}\big(S^b_{21} - S^b_{22}\big) + (-1)^{b_2}\big(S^b_{13} + S^b_{14}\big) \\
+&- (-1)^{b_1+b_2}\big(S^b_{33} - S^b_{34}\big) + (-1)^{b_1}\big(S^b_{25} + S^b_{26}\big) - (-1)^{b_1+b_2}\big(S^b_{35} - S^b_{36}\big), \qquad T = \sum_b T_b .
+\end{aligned}
+\]
+Complex quantum theory reaches $T = 6\sqrt2$, which is the maximum for every quantum state \mk{C CRY-866}; any real model, with real states and real readings and the two sources combined over the real numbers, stays at or below the bound $7.6605$ of their Theorem~3, which we borrow and do not rederive (config \texttt{renou\_real\_bound}).
+
+Everything in the package's run is its own. Each source sends the package's pair $D$ above. Alice reads along the chronon's three units: $e_x$, the modem's $u$; $e_z$, the rebit's second reading; and $e_y$, the direction only the one $i$ reads. Charlie reads along $(n_i \pm n_j)/\sqrt2$ for the three pairs of those directions. Bob's measurement is the joint reading of $Z\otimes Z$ and $X\otimes X$ on his two chronons, which commute, with $(-1)^{b_2} = Z\otimes Z$ and $(-1)^{b_1} = X\otimes X$:
+\[
+M_b = \tfrac14\big(1 + (-1)^{b_2}\,Z\otimes Z\big)\big(1 + (-1)^{b_1}\,X\otimes X\big),
+\]
+real projectors adding to one, the same in both runs. Where Bob's two chronons share one $i$, each $M_b$ is the complex line of one Bell state, and the four Bell states are the package's pair turned by Alice's readings on its first chronon. No angle is typed in.
+
+The two runs differ only in the field over which the two pairs are combined. Combined with one $i$ shared by Bob's two chronons, that is the product of the pairs kept by $\tfrac12(1 - L_{B_1}L_{B_2})$ and normalised, the complex tensor product written over the reals,
+\[
+T = 6\sqrt2
+\]
+to $10^{-12}$, each of Bob's four outcomes seen a quarter of the time, as in the paper \mk{C ONE-420} (\texttt{quantum.test\_real\_vs\_complex}: \texttt{test\_the\_network\_score\_is\_six\_root\_two}). Combined over the real numbers, the same pairs, readings and measurement score
+\[
+T = 4\sqrt2 ,
+\]
+below the real bound and below $6\sqrt2$ \mk{C ONE-420} (test \texttt{test\_\allowbreak{}real\_\allowbreak{}pairs\_\allowbreak{}stay\_\allowbreak{}below\_\allowbreak{}the\_\allowbreak{}real\_\allowbreak{}bound}); this is one real strategy, and the best real score is not computed. That the real run's state is the plain product of the two pairs, and the complex run's that product kept where the two share one $i$, is checked as well (test \texttt{test\_\allowbreak{}the\_\allowbreak{}shared\_\allowbreak{}i\_\allowbreak{}is\_\allowbreak{}what\_\allowbreak{}separates\_\allowbreak{}them}). So the published target $6\sqrt2$ is reached by the package's own pair, and what reaches it is the one $i$ \mk{P CRY-857}: two chronons that each kept an $i$ of their own would be quantum theory over the reals, whose score Renou's bound caps.
+
+An earlier pass at this test, on the walk's light band and with the functional rebuilt from memory, gave $6\sqrt2$ on the cube axes and real values $4 + 2\sqrt2$ and $4\sqrt3$ (the section on Bell \mk{C CRY-854, CRY-866}); the run above uses the paper's own functional on the package's objects, and for the real side its numbers replace those.
+
+\paragraph{What this section puts in}
+Counted once in our ledger: one $i$ for all chronons \mk{P CRY-857}; a direction of space as the Hopf image of the reading chronon, the same at both ends \mk{P CRY-2037}; both outcomes read where the two meet \mk{P QUA-089}. Borrowed: Renou's real bound. Used as found: Born's rule as a quadratic form, which the section on the quantum equations finds on $E_8$'s frames given the observer's continuum. Found here: the pair (the event's difference channel), the reading tables (the chronon's products), the correlation $-\,a\cdot b$ with $2\sqrt2$, and the network score $6\sqrt2$. Open: a derivation of the one $i$ and of the Hopf image as the reading direction; the best real score of the network; any of this in Lean.

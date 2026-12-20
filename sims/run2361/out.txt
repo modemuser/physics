@@ -1,0 +1,21 @@
+S1 isospin: roots pairing nucleons across kinds, by number of doublets:
+    [(10, 'W'), (10, 'W'), (0, 'u^c'), (0, 'u^c')]
+   W used: W pairs 10 proton -> neutron
+S2 spin: roots orthogonal to W pairing nucleons within their kind:
+    ring   doublets  6 of 10 possible; r . s over the 20 nucleons {1: 6, 0: 8, -1: 6}
+    ring   doublets  6 of 10 possible; r . s over the 20 nucleons {1: 6, 0: 8, -1: 6}
+    ring   doublets  6 of 10 possible; r . s over the 20 nucleons {1: 6, 0: 8, -1: 6}
+    ring   doublets  6 of 10 possible; r . s over the 20 nucleons {1: 6, 0: 8, -1: 6}
+    ring   doublets  6 of 10 possible; r . s over the 20 nucleons {1: 6, 0: 8, -1: 6}
+    ring   doublets  6 of 10 possible; r . s over the 20 nucleons {1: 6, -1: 6, 0: 8}
+    roots orthogonal to W with every nucleon at r . s = +-1: 0
+S3 like pairs: neighbour gain -2[cc w_c + aa w_a + rr w_r] (negative = push)
+   form A: like (root product, gain): {(1, -4.6138): 60, (0, -1.5379): 30}
+           unlike: {(1, -0.0): 10, (0, 3.0759): 60, (-1, 6.1518): 30}
+           doublet partners of the best spin root (ring): gains [-4.6138]
+   form B: like (root product, gain): {(1, -1.4121): 30, (0, -0.7846): 15, (1, -0.9413): 30, (0, -0.3138): 15}
+           unlike: {(1, -0.0): 10, (0, 0.6275): 60, (-1, 1.255): 30}
+           doublet partners of the best spin root (ring): gains [-1.4121, -0.9413]
+S4 exchange sign eps(-s, r+s) eps(s, r) over the doublets:
+   best spin root:  Counter({-1: 6})
+   W (isospin):  Counter({-1: 10})

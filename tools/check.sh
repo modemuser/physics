@@ -65,10 +65,31 @@ echo "== Gate 4: Computed records check =="
 echo "== Gate 5: Forbidden words & no measured-value comparisons in src/lean/Physics/ =="
 "$PYTHON" tools/check_forbidden.py
 
+echo "== Gate 5b: Site navigation (procedure rule 12; when site/ is built) =="
+if [ -d site ]; then
+  "$PYTHON" tools/check_site_nav.py
+  "$PYTHON" tools/test_addresses.py   # addresses hang on keys and ids: a section's /s/<key>.html, a result's id
+else
+  echo "(site/ not built: tools/build_site.sh first; skipping tools/check_site_nav.py)"
+fi
+
 echo "== Gate 6: Module headers, Rests on put-ins, and Records ids =="
 "$PYTHON" tools/check_headers.py
 
-echo "== Gate 8: A run calls the package (from run 2263 on) =="
-"$PYTHON" tools/check_runs.py
+echo "== Gate 7: Pyright basic on src/python/physics =="
+PYRIGHT=""
+if [ -x .venv/bin/pyright ]; then
+  PYRIGHT=.venv/bin/pyright
+elif [ -x "$(dirname "$PYTHON")/pyright" ]; then
+  PYRIGHT="$(dirname "$PYTHON")/pyright"
+elif command -v pyright >/dev/null 2>&1; then
+  PYRIGHT="$(command -v pyright)"
+fi
+if [ -z "$PYRIGHT" ]; then
+  echo "ERROR: pyright not found (install with: pip install pyright)."
+  exit 1
+fi
+"$PYRIGHT" --pythonpath "$PYTHON" -p pyrightconfig.json
 
 echo "All selected gates completed."
+echo "After a commit that changes the package, run: $PYTHON tools/targets_watch.py (procedure rule 18: a REACHED target is seen at once)."

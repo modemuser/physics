@@ -1,0 +1,17 @@
+=== RUN 2277: ALPHA AS A MEETING RATE (ONE EXPLORATORY ROUND) ===
+lambda_12 = 1.2612309611
+guide (not fitted): alpha_em = 0.0072973526 (1/alpha = 137.035999)
+
+[e_L] (10 roots)
+  all equal? C1=True ['3/16'], C2=True ['0'], C3=True
+  sample counts: +chi=[18, 18, 18, 18, 18], -chi=[0, 0, 0, 0, 0], +u2=15, -u2=15
+  C1 = 3/16 = 0.18750000 (1/C1 = 5.3333, C1/guide = 25.694)
+  C2 = 0 = 0 (C2/guide = 0)
+  C3 = lambda_12^-12 = 0.06172549 (1/C3 = 16.2008, C3/guide = 8.459; k_meet=18, pair0=18)
+
+[-chi] (5 roots)
+  all equal? C1=True ['0'], C2=True ['0'], C3=True
+  sample counts: +chi=[24, 24, 24, 24, 24], -chi=[0, 0, 0, 0, 0], +u2=0, -u2=0
+  C1 = 0 = 0 (C1/guide = 0)
+  C2 = 0 = 0 (C2/guide = 0)
+  C3 = lambda_12^-6 = 0.24844614 (1/C3 = 4.0250, C3/guide = 34.046; k_meet=24, pair0=24)

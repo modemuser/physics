@@ -1,0 +1,8 @@
+at M_Z: Delta alpha leptons (one loop) 0.03142 (0.03150 with higher loops), hadrons 0.0276, top -0.00006
+1/alpha(M_Z) on-shell: 128.956 (128.95 quoted)
+1/alpha = 128 at sqrt(s) = 180.2 GeV (on-shell, one loop leptons; v/sqrt2 = 174.1, m_t = 172.6, M_Z = 91.19)
+   with hadrons 0.0275: 182.0 GeV
+   with hadrons 0.0277: 178.4 GeV
+   leptons' higher loops added (+0.00008): 178.7 GeV
+Mercator distances from the energy found to each charged pair's mass: e 12.773, mu 7.441, tau 4.619, t 0.043
+MS-bar: 1/alpha = 128 at 88.1 GeV (slope 1.415 per e-fold; W loops left out)

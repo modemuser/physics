@@ -1,0 +1,8 @@
+signed=True: aim (1, 2) -> (2, 3): max |dm| = 4.17e+00
+signed=True: aim (0, 2) -> (1, 3): max |dm| = 5.43e+00
+signed=True: aim (2, 4) -> (0, 3): max |dm| = 5.31e+00
+   W6 M_h0 W6^T vs M_(W6 h0): equal False, equal up to sign True
+signed=False: aim (1, 2) -> (2, 3): max |dm| = 2.13e-14
+signed=False: aim (0, 2) -> (1, 3): max |dm| = 4.26e-14
+signed=False: aim (2, 4) -> (0, 3): max |dm| = 2.84e-14
+   W6 M_h0 W6^T vs M_(W6 h0): equal True, equal up to sign True

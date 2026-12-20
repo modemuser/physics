@@ -1,0 +1,91 @@
+% 5-masses: the letter's section 5 (15 Dec), from paper/OUTLINE.md section 5. Records ONE-412 (koide_table),
+% ONE-413 (colour_table), ONE-410 (rolling triangle), ONE-407 (family triangle), ONE-375 (the phase),
+% CRY-664, CRY-731 (Lean), CRY-843. Numbers: physics.observer.particles.koide_table.lepton_ratios(), measured_lepton_ratios(),
+% lepton_ratio_deviation(), phase(); the quarks' asks from colour_table.asks() and quark_angle.triple(..., "common").
+% The last paragraph (15 Dec): ONE-427 (with CRY-1869, ONE-356, ONE-258, ONE-259); numbers from
+% physics.observer.scoreboard.deviation_summary("IAEA", (CHART_LAW,)), deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",))
+% and physics.observer.nuclei.weizsaecker.side_by_side(); tests test_scoreboard::test_the_chart_gives_iaeas_bindings_..., 
+% test_scoreboard::test_the_lens_gives_nists_hydrogen_levels_..., test_chart::test_the_chart_beside_weizsaecker_...
+% The Lamb shift of every level (15 Dec): ONE-428 (run 2703); numbers from physics.observer.scoreboard.deviation_summary(
+% "NIST", HYDROGEN_QED_LAWS, kinds=("H I",)), physics.observer.atoms.lamb (bethe_log, lamb_shift, level_shift) and the reasons of
+% atoms/test_binding.py's two hydrogen targets; tests test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_
+% to_parts_in_ten_billion, atoms/test_binding.py (Bethe's logarithms, the Lamb shift of every level, the proton's size,
+% the recoil, the next order).
+% Put back in cadence 18 Dec (procedure rule 10): the formulas of the chart and of the Lamb shift are in the article.
+\section{The masses}\label{sec:masses}
+
+% abstract: Koide's form forced by the family cycle
+\paragraph{The form is forced.} The fused hour of section~2 carries the three family weights round: on the families it is a turn of three, $P$, with $P^3 = 1$ \mk{C ONE-412}. Every Hermitian table of the three families that commutes with it is a circulant, and its eigenvalues on the cycle's three modes are \mk{C ONE-412}
+\[
+\sqrt{m_k} = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big), \qquad k = 0, 1, 2,
+\]
+with $d$ the table's diagonal, $c$ its step round the cycle and $\delta$ the step's phase. This is Koide's form with Brannen's phase~\cite{koide1982,koide1983,foot1994,brannen2006}; here it follows from the cycle.
+
+\paragraph{Koide's ratio.} Koide's ratio, the sum of the masses over the square of the sum of their roots, is a third of one plus the moving part's weight over the staying part's \mk{C ONE-412},
+\[
+Q_K = \frac{1 + 2|c|^2/d^2}{3} ,
+\]
+with the subscript K, for Koide, to keep it apart from the count of ticks with a bit. Koide's two thirds is staying weighing as much as moving. This is Foot's geometric reading~\cite{foot1994}: the roots of the masses make half a right angle with the diagonal, and equal parts make that angle \mk{C ONE-412}.
+
+% abstract: the sum of the events of two
+\paragraph{The table: three events of two.} An event of two on a pair of families is a Hermitian involution: done twice it gives back what went in, and with staying and swapping weighed alike its share is one over root two. Summed round the cycle, with the idle family carrying the identity, the three give the circulant with that share for every phase \mk{L CRY-664, CRY-731; C ONE-412},
+\[
+H_{12} + H_{23} + H_{31} = 1 + \tfrac{1}{\sqrt2}\big(e^{i\delta}P + e^{-i\delta}P^{-1}\big),
+\]
+so Koide's ratio is two thirds whatever the phase.
+
+\paragraph{The family triangle.} The same table is the family triangle's: each left-handed kind is a triangle whose centre stands off the family plane \mk{C ONE-407}, and its ratio of arm to centre is the event's share, one over root two \mk{C ONE-412}. Foot's angle is the event of two's own angle, and the same share caps the quarks below.
+
+% abstract: the phase sigma_e sigma_o = 2/9
+\paragraph{The phase.} A Dirac mass joins a doublet root to a singlet root of the same charge exactly when their difference is a standing root. Every joined lepton pair, fused into one vector, has its sides, the squared bits of its day on even and on odd ticks, in the ratio one to two, so that its side shares $\sigma_e$ and $\sigma_o$ differ by a third. The phase is their product \mk{C ONE-375, ONE-412},
+\[
+\delta = \sigma_e\sigma_o = \frac29 .
+\]
+These are the sides' shares, not the tick shares of section~1, which put two ninths on other roots \mk{C ONE-418}. The phase is taken in radians, a count read as an arc, and the ratio of staying to moving comes with the table: of the triangle's tables only the events' table has Koide's two thirds \mk{R ONE-412}.
+
+% abstract: the lepton mass ratios
+\paragraph{The lepton ratios.} With nothing more, the table at this phase gives
+\[
+\frac{m_\mu}{m_e} = 206.770, \qquad \frac{m_\tau}{m_\mu} = 16.818,
+\]
+against the measured 206.768 and 16.8177~\cite{pdg2026}, within $10^{-4}$ \mk{D ONE-412}. Koide's ratio of the measured charged leptons is met within two standard errors and Brannen's phase within $10^{-4}$ \mk{D ONE-412}; Koide's two thirds with the electron and the muon gives the tau's mass within one standard error of its measured value \mk{D CRY-843}.
+
+\paragraph{Mass states are the cycle's modes.} Every eigenvector of a circulant is a mode of the cycle, with an equal share on each family; at this phase the heaviest, the tau, is the symmetric mode \mk{C ONE-412}. The table gives the three masses but sets no state on a family; the order with each charged lepton on its own family stays a target, a failing test \mk{C ONE-412}.
+
+\paragraph{Phases alone cannot split the families.} The package's Dirac table is the circulant without its diagonal \mk{C ONE-412}. Any table with an empty diagonal and entries of one size has Koide's ratio at most a half and its heaviest mass at most twice the middle one, for every phase \mk{C ONE-410}. The triangle rolling in the pentagon, the tick with its clock of two silenced, gives the families three phases of one size, but its masses stay two equal and one nought \mk{C ONE-410}. Koide's two thirds and the measured steps need the staying part, the diagonal, and that is what the events of two supply.
+
+\paragraph{The quarks.} The rule fixed on the leptons, applied unchanged, gives the down and the up quarks phases near a quarter \mk{C ONE-375}, and the table keeps Koide's two thirds in every sector \mk{C ONE-412}. Measured and run to one scale, the quark triples ask for more motion and a smaller phase, a Koide ratio near 0.74 for the down quarks and 0.87 for the up quarks \mk{D ONE-412}. Colour was tried as the extra motion: on the colour singlet, the view the mass law reads, every table that keeps colour triplets is again a circulant, a mean over the family-moving steps whose motion the half share caps \mk{C ONE-413},
+\[
+\frac{|c|}{d} \le \frac{1}{\sqrt2} ,
+\]
+with equality only when the three phases agree.
+
+% abstract: the quark masses
+\paragraph{Up and down.} The clock of two was tried to tell up from down: it is the reflection in the $W^\pm$ root, with up and down as its two modes \mk{C ONE-413}. But the hand on every Dirac entry lies wholly on the clock of five, and up and down sit at one phase and one ratio \mk{C ONE-413}. The quark masses are not reached: no table the package builds gives the quarks' mass ratios or their Koide ratio within two errors at one scale; each is a failing test that states its target (section~6) \mk{C ONE-412, ONE-413}. What raises moving over staying beyond the half share, and what separates up from down, are open.
+
+% abstract: the chart's two fitted numbers
+\paragraph{The nuclear chart.} Two tables of measured masses are reached to a fraction of a per cent and less, though not within their errors, which are keV and less; within error stays the target (section~6). The nuclear chart builds a nucleus from units of helium-4 piled on a net of twelve neighbours, with the protons' push, the open layers and the odd nucleons counted on the net. Its form is borrowed, a cluster formula; the measured bindings of helium-4 and the deuteron are its units, two energies are fitted by least squares, and eight ratios and the closures are set, several with the measured table in view \mk{D CRY-1869; C ONE-356}.
+
+% abstract: the chart's bindings
+\paragraph{Against the measured bindings.} Against the IAEA's 2539 measured bindings~\cite{iaea2026} the chart has a median relative deviation of 0.13 per cent, 2387 of them within one per cent; Weizs\"acker's five terms~\cite{weizsacker1935,bethe1936}, fitted to the same nuclides, give 0.18 per cent and 2308 \mk{D ONE-427}.
+
+% number: 146 | physics.observer.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.observer.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.observer.nuclei.end_of_table:end()["A_max"]
+\paragraph{The end of the table.} The table ends where the count and the chart meet: each kind of nucleon fills at most the 240 roots of one $E_8$, so the neutrons stop at 240 and the chart's push stops the protons at 146. The last nucleus, of 386 nucleons, which we name Maxium, holds a proton, a neutron and a deuteron but not an alpha particle, with oganesson-294 inside the end \mk{D ONE-440}.
+
+% abstract: hydrogen's levels in NIST's table
+\paragraph{Hydrogen's levels.} Hydrogen's levels are Dirac's read through the projection, with Coulomb's law and the measured fine-structure constant \mk{C ONE-258}. All 66 levels of NIST's table~\cite{kramida2024} come out to a median of $2.5\times10^{-6}$, and what remains is the ground's Lamb shift~\cite{lamb1947}, no term of the lens \mk{D ONE-427, ONE-259}.
+
+% abstract: hydrogen's levels with the Lamb shift
+\paragraph{The Lamb shift.} The package adds, level by level, the Lamb shift with Bethe's logarithm~\cite{bethe1947} from hydrogen's own levels, the proton's size, the recoil and the next order. Then the 66 levels come out to a median of $1.3\times10^{-10}$, 27 of them within NIST's error \mk{D ONE-428}. The higher orders of quantum electrodynamics, two loops and Salpeter's recoil~\cite{salpeter1952}, with their coefficients read from CODATA 2010's tables~\cite{mohr2012,eides2001}, account for what remained at the ground: the median is then $1.3\times10^{-11}$, 33 of the 66 within NIST's error \mk{D ONE-429}. What stops the rest is the inputs and the table, not a missing term (section~6).
+
+\paragraph{The measured transitions.} CODATA 2022 takes 29 measured transitions of hydrogen and deuterium as input~\cite{mohr2025}, among them 1S--2S~\cite{parthey2011}, 1S--3S~\cite{grinin2020} and the Lamb shift~\cite{bezginov2019}. With the deuteron's size, recoil and polarizability borrowed from CODATA's equations, 7 of hydrogen's 21 rows and 2 of deuterium's 8 lie within their errors \mk{D ONE-433}. To set the scale aside we divide every row by 1S--2S, so that nothing is fitted, and measure the misses by the Birge ratio~\cite{birge1932}, the root mean square of the misses in units of their errors,
+\[
+R_B = \Big(\frac1N\sum_{i=1}^N \Big(\frac{\nu_i^{\rm package} - \nu_i^{\rm measured}}{\sigma_i}\Big)^2\Big)^{1/2}.
+\]
+
+\paragraph{As close as the measurements.} Over hydrogen's 20 rows the package's Birge ratio is 1.72. The rows that measure one interval twice scatter about their weighted means by 1.71, and CODATA expanded the errors of all 29 rows by 1.7: the package's shape is as close to the measurements as they are to each other \mk{D ONE-438}.
+
+% abstract: water is bent
+\paragraph{Molecules, and water.} Molecules are computed on the same net. The first, H$_2^+$, binds near two Bohr radii, and H$_2$ binds only in the singlet \mk{D ONE-117}. Water, with ten electrons, comes out bent: the bent arrangements lie 0.20 Hartree below the linear one \mk{D ONE-533}. The measured binding energies, water's dipole and the hydrogen bond between two water molecules are not reached \mk{O ONE-312, ONE-315}.

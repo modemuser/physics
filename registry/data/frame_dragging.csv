@@ -1,0 +1,11 @@
+parameter,value,err_plus,err_minus,unit,reference
+gpb_frame_dragging,37.2,7.2,7.2,mas/yr,"Everitt et al., Phys. Rev. Lett. 106, 221101 (2011); doi:10.1103/PhysRevLett.106.221101 (checked, arXiv:1105.3456)"
+gpb_frame_dragging_gr,39.2,0,0,mas/yr,"Everitt et al., Phys. Rev. Lett. 106, 221101 (2011), GR prediction (checked, arXiv:1105.3456)"
+gpb_altitude,642000,0,0,m,"Everitt et al. 2011: the 642 km polar orbit (checked)"
+guide_star_declination,16.8412,0,0,deg,"IM Pegasi, SIMBAD (J2000 +16 50 28); not checked online, from memory"
+earth_GM,3.986004418e14,0,0,m^3 s^-2,"IERS Conventions (2010), Table 1.1 (from memory)"
+earth_equatorial_radius,6378137,0,0,m,"WGS84 / IERS Conventions (2010) (from memory)"
+earth_inertia_factor,0.3307,0,0,1,"C/(M a^2) of the Earth, Yoder (1995), AGU Reference Shelf 1 (from memory)"
+earth_rotation_rate,7.292115e-5,0,0,rad/s,"IERS Conventions (2010), nominal mean angular velocity (from memory)"
+julian_year,31557600,0,0,s,"IAU: 365.25 days of 86400 s (definition)"
+mas_per_rad,206264806.247,0,0,mas,"180 x 3600 x 1000 / pi (definition)"

@@ -1,0 +1,734 @@
+{
+  "T_bracket_parity": {
+    "-4": {
+      "T_eig": -0.071429,
+      "mult": 84,
+      "even": 84,
+      "odd": 0
+    },
+    "-2": {
+      "T_eig": -0.035714,
+      "mult": 112,
+      "even": 0,
+      "odd": 112
+    },
+    "8": {
+      "T_eig": 0.142857,
+      "mult": 35,
+      "even": 35,
+      "odd": 0
+    },
+    "28": {
+      "T_eig": 0.5,
+      "mult": 8,
+      "even": 0,
+      "odd": 8
+    },
+    "56": {
+      "T_eig": 1.0,
+      "mult": 1,
+      "even": 1,
+      "odd": 0
+    }
+  },
+  "bloch_walks": {
+    "C_cheb_ff": {
+      "coin": "C_cheb",
+      "shift": "ff",
+      "n_flat_total": 0,
+      "n_flat_plus1": 0,
+      "n_flat_minus1": 0,
+      "n_dispersive": 240,
+      "disp_angle_min_rad": 0.49472,
+      "disp_angle_max_rad": 2.36511,
+      "P_bound": {
+        "single_chronon": 0.0,
+        "uniform_holon": 0.0,
+        "triangle": 0.0,
+        "A4_simplex": 0.0,
+        "A8_ninecell": 0.0
+      },
+      "mean_r2_t0_20": [
+        0.0,
+        2.0,
+        0.04904,
+        1.99986,
+        0.17486,
+        2.00293,
+        0.33683,
+        2.01341,
+        0.5099,
+        2.03219,
+        0.69463,
+        2.05852,
+        0.89976,
+        2.09584,
+        1.12204,
+        2.15183,
+        1.34297,
+        2.22998,
+        1.54212,
+        2.32461,
+        1.71264
+      ],
+      "P0_origin_t0_20": [
+        1.0,
+        0.00824,
+        0.978532,
+        0.008549,
+        0.934107,
+        0.008837,
+        0.88886,
+        0.009196,
+        0.837777,
+        0.009678,
+        0.780132,
+        0.010091,
+        0.734882,
+        0.010404,
+        0.709084,
+        0.010788,
+        0.686615,
+        0.011184,
+        0.657366,
+        0.011492,
+        0.628326
+      ]
+    },
+    "C_cheb_std": {
+      "coin": "C_cheb",
+      "shift": "std",
+      "n_flat_total": 0,
+      "n_flat_plus1": 0,
+      "n_flat_minus1": 0,
+      "n_dispersive": 240,
+      "disp_angle_min_rad": 0.00217,
+      "disp_angle_max_rad": 3.13984,
+      "P_bound": {
+        "single_chronon": 0.0,
+        "uniform_holon": 0.0,
+        "triangle": 0.0,
+        "A4_simplex": 0.0,
+        "A8_ninecell": 0.0
+      }
+    },
+    "C_exp_ff": {
+      "coin": "C_exp",
+      "shift": "ff",
+      "n_flat_total": 0,
+      "n_flat_plus1": 0,
+      "n_flat_minus1": 0,
+      "n_dispersive": 240,
+      "disp_angle_min_rad": 0.00012,
+      "disp_angle_max_rad": 3.14159,
+      "P_bound": {
+        "single_chronon": 0.0,
+        "uniform_holon": 0.0,
+        "triangle": 0.0,
+        "A4_simplex": 0.0,
+        "A8_ninecell": 0.0
+      },
+      "mean_r2_t0_20": [
+        0.0,
+        2.0,
+        0.08489,
+        2.00033,
+        0.31468,
+        2.01068,
+        0.63224,
+        2.0472,
+        0.977,
+        2.12188,
+        1.30652,
+        2.23547,
+        1.60277,
+        2.37981,
+        1.86771,
+        2.54394,
+        2.11387,
+        2.71867,
+        2.35346,
+        2.89982,
+        2.59143
+      ],
+      "P0_origin_t0_20": [
+        1.0,
+        0.00835,
+        0.961394,
+        0.008937,
+        0.878882,
+        0.009526,
+        0.799139,
+        0.010105,
+        0.733496,
+        0.010599,
+        0.680276,
+        0.010937,
+        0.640674,
+        0.011432,
+        0.602736,
+        0.012206,
+        0.550483,
+        0.01269,
+        0.493175,
+        0.01268,
+        0.454948
+      ]
+    },
+    "C_exp_std": {
+      "coin": "C_exp",
+      "shift": "std",
+      "n_flat_total": 0,
+      "n_flat_plus1": 0,
+      "n_flat_minus1": 0,
+      "n_dispersive": 240,
+      "disp_angle_min_rad": 0.00056,
+      "disp_angle_max_rad": 3.14112,
+      "P_bound": {
+        "single_chronon": 0.0,
+        "uniform_holon": 0.0,
+        "triangle": 0.0,
+        "A4_simplex": 0.0,
+        "A8_ninecell": 0.0
+      }
+    },
+    "C_ref44_ff": {
+      "coin": "C_ref44",
+      "shift": "ff",
+      "n_flat_total": 152,
+      "n_flat_plus1": 76,
+      "n_flat_minus1": 76,
+      "n_dispersive": 88,
+      "disp_angle_min_rad": 0.01792,
+      "disp_angle_max_rad": 2.86071,
+      "P_bound": {
+        "single_chronon": 0.641532,
+        "uniform_holon": 0.0,
+        "triangle": 0.594594,
+        "A4_simplex": 0.512619,
+        "A8_ninecell": 0.386601
+      },
+      "mean_r2_t0_20": [
+        0.0,
+        2.0,
+        1.82624,
+        2.81843,
+        1.99134,
+        3.61183,
+        3.3906,
+        4.75887,
+        4.31769,
+        6.1737,
+        6.19953,
+        7.88078,
+        7.80984,
+        9.7947,
+        9.91011,
+        11.86309,
+        12.13533,
+        14.34625,
+        14.70899,
+        16.89346,
+        17.2918
+      ],
+      "P0_origin_t0_20": [
+        1.0,
+        0.011379,
+        0.440608,
+        0.013157,
+        0.619409,
+        0.012659,
+        0.449682,
+        0.010825,
+        0.612746,
+        0.013408,
+        0.481443,
+        0.014985,
+        0.533812,
+        0.014967,
+        0.487498,
+        0.013931,
+        0.536618,
+        0.013676,
+        0.499683,
+        0.012741,
+        0.530747
+      ]
+    },
+    "C_ref44_std": {
+      "coin": "C_ref44",
+      "shift": "std",
+      "n_flat_total": 56,
+      "n_flat_plus1": 28,
+      "n_flat_minus1": 28,
+      "n_dispersive": 184,
+      "disp_angle_min_rad": 0.09801,
+      "disp_angle_max_rad": 3.02869,
+      "P_bound": {
+        "single_chronon": 0.237721,
+        "uniform_holon": 0.396567,
+        "triangle": 0.246465,
+        "A4_simplex": 0.245291,
+        "A8_ninecell": 0.295973
+      }
+    },
+    "C_ref9_ff": {
+      "coin": "C_ref9",
+      "shift": "ff",
+      "n_flat_total": 222,
+      "n_flat_plus1": 111,
+      "n_flat_minus1": 111,
+      "n_dispersive": 18,
+      "disp_angle_min_rad": 0.41451,
+      "disp_angle_max_rad": 1.94237,
+      "P_bound": {
+        "single_chronon": 0.925694,
+        "uniform_holon": 0.0,
+        "triangle": 0.902702,
+        "A4_simplex": 0.859464,
+        "A8_ninecell": 0.778716
+      },
+      "mean_r2_t0_20": [
+        0.0,
+        2.0,
+        0.46086,
+        2.06046,
+        0.13372,
+        2.07571,
+        0.52152,
+        2.18224,
+        0.34092,
+        2.26511,
+        0.69699,
+        2.41465,
+        0.63804,
+        2.54559,
+        0.95534,
+        2.71199,
+        0.98284,
+        2.88956,
+        1.31398,
+        3.11076,
+        1.43895
+      ],
+      "P0_origin_t0_20": [
+        1.0,
+        0.008959,
+        0.863304,
+        0.008338,
+        0.970543,
+        0.010203,
+        0.865938,
+        0.010298,
+        0.948372,
+        0.012874,
+        0.862448,
+        0.012953,
+        0.927536,
+        0.015059,
+        0.872213,
+        0.013383,
+        0.919395,
+        0.014457,
+        0.875702,
+        0.013877,
+        0.903483
+      ]
+    },
+    "C_ref9_std": {
+      "coin": "C_ref9",
+      "shift": "std",
+      "n_flat_total": 14,
+      "n_flat_plus1": 7,
+      "n_flat_minus1": 7,
+      "n_dispersive": 226,
+      "disp_angle_min_rad": 0.02261,
+      "disp_angle_max_rad": 3.134,
+      "P_bound": {
+        "single_chronon": 0.059742,
+        "uniform_holon": 0.0,
+        "triangle": 0.067153,
+        "A4_simplex": 0.087263,
+        "A8_ninecell": 0.105298
+      }
+    },
+    "C_grov_ff": {
+      "coin": "C_grov",
+      "shift": "ff",
+      "n_flat_total": 238,
+      "n_flat_plus1": 119,
+      "n_flat_minus1": 119,
+      "n_dispersive": 2,
+      "disp_angle_min_rad": 1.31397,
+      "disp_angle_max_rad": 1.61618,
+      "P_bound": {
+        "single_chronon": 0.991732,
+        "uniform_holon": 0.0,
+        "triangle": 0.987433,
+        "A4_simplex": 0.972605,
+        "A8_ninecell": 0.962272
+      },
+      "mean_r2_t0_20": [
+        0.0,
+        2.0,
+        0.06565,
+        2.00187,
+        0.00246,
+        2.00123,
+        0.06604,
+        2.00485,
+        0.0093,
+        2.00516,
+        0.06846,
+        2.00962,
+        0.01852,
+        2.01244,
+        0.07328,
+        2.01706,
+        0.02907,
+        2.02242,
+        0.08138,
+        2.02721,
+        0.04126
+      ],
+      "P0_origin_t0_20": [
+        1.0,
+        0.008203,
+        0.984154,
+        0.008082,
+        0.999501,
+        0.008208,
+        0.984388,
+        0.00805,
+        0.998269,
+        0.008227,
+        0.98427,
+        0.008043,
+        0.996927,
+        0.008281,
+        0.983968,
+        0.008121,
+        0.995953,
+        0.008419,
+        0.983701,
+        0.008323,
+        0.995397
+      ]
+    },
+    "C_grov_std": {
+      "coin": "C_grov",
+      "shift": "std",
+      "n_flat_total": 2,
+      "n_flat_plus1": 1,
+      "n_flat_minus1": 1,
+      "n_dispersive": 238,
+      "disp_angle_min_rad": 0.001,
+      "disp_angle_max_rad": 3.13626,
+      "P_bound": {
+        "single_chronon": 0.013628,
+        "uniform_holon": 0.02732,
+        "triangle": 0.005605,
+        "A4_simplex": 0.012756,
+        "A8_ninecell": 0.010855
+      }
+    }
+  },
+  "compact_bound_states": {
+    "C_grov": {
+      "tri_3": {
+        "verts": 3,
+        "directed_edges": 6,
+        "dim_plus1": 1,
+        "dim_minus1": 0
+      },
+      "A2_hex_6": {
+        "verts": 6,
+        "directed_edges": 12,
+        "dim_plus1": 1,
+        "dim_minus1": 1
+      },
+      "A2_ball_7": {
+        "verts": 7,
+        "directed_edges": 24,
+        "dim_plus1": 6,
+        "dim_minus1": 5
+      },
+      "A4_simplex_5": {
+        "verts": 5,
+        "directed_edges": 20,
+        "dim_plus1": 6,
+        "dim_minus1": 5
+      },
+      "A8_ninecell_9": {
+        "verts": 9,
+        "directed_edges": 72,
+        "dim_plus1": 28,
+        "dim_minus1": 27
+      },
+      "A4_ball_21": {
+        "verts": 21,
+        "directed_edges": 160,
+        "dim_plus1": 60,
+        "dim_minus1": 59
+      },
+      "D4_ball_25": {
+        "verts": 25,
+        "directed_edges": 240,
+        "dim_plus1": 96,
+        "dim_minus1": 95
+      },
+      "A8_ball_73": {
+        "verts": 73,
+        "directed_edges": 1152,
+        "dim_plus1": 504,
+        "dim_minus1": 503
+      }
+    },
+    "C_ref9": {
+      "tri_3": {
+        "verts": 3,
+        "directed_edges": 6,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A2_hex_6": {
+        "verts": 6,
+        "directed_edges": 12,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A2_ball_7": {
+        "verts": 7,
+        "directed_edges": 24,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A4_simplex_5": {
+        "verts": 5,
+        "directed_edges": 20,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A8_ninecell_9": {
+        "verts": 9,
+        "directed_edges": 72,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A4_ball_21": {
+        "verts": 21,
+        "directed_edges": 160,
+        "dim_plus1": 4,
+        "dim_minus1": 0
+      },
+      "D4_ball_25": {
+        "verts": 25,
+        "directed_edges": 240,
+        "dim_plus1": 22,
+        "dim_minus1": 10
+      },
+      "A8_ball_73": {
+        "verts": 73,
+        "directed_edges": 1152,
+        "dim_plus1": 56,
+        "dim_minus1": 48
+      }
+    },
+    "C_ref44": {
+      "tri_3": {
+        "verts": 3,
+        "directed_edges": 6,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A2_hex_6": {
+        "verts": 6,
+        "directed_edges": 12,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A2_ball_7": {
+        "verts": 7,
+        "directed_edges": 24,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A4_simplex_5": {
+        "verts": 5,
+        "directed_edges": 20,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A8_ninecell_9": {
+        "verts": 9,
+        "directed_edges": 72,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "A4_ball_21": {
+        "verts": 21,
+        "directed_edges": 160,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      },
+      "D4_ball_25": {
+        "verts": 25,
+        "directed_edges": 240,
+        "dim_plus1": 1,
+        "dim_minus1": 0
+      },
+      "A8_ball_73": {
+        "verts": 73,
+        "directed_edges": 1152,
+        "dim_plus1": 0,
+        "dim_minus1": 0
+      }
+    }
+  },
+  "realspace_infinite_lattice_checks": [
+    {
+      "coin": "C_grov",
+      "cell": "tri_3",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 1.1e-15
+    },
+    {
+      "coin": "C_grov",
+      "cell": "A2_hex_6",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 1.4e-15
+    },
+    {
+      "coin": "C_grov",
+      "cell": "A2_ball_7",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 9.86e-16
+    },
+    {
+      "coin": "C_grov",
+      "cell": "A4_simplex_5",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 7.2e-16
+    },
+    {
+      "coin": "C_grov",
+      "cell": "A8_ninecell_9",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 1.48e-15
+    },
+    {
+      "coin": "C_grov",
+      "cell": "A4_ball_21",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 1.34e-15
+    },
+    {
+      "coin": "C_grov",
+      "cell": "D4_ball_25",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 1.45e-15
+    },
+    {
+      "coin": "C_grov",
+      "cell": "A8_ball_73",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 3.47e-15
+    },
+    {
+      "coin": "C_ref9",
+      "cell": "A4_ball_21",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 1.36e-14
+    },
+    {
+      "coin": "C_ref9",
+      "cell": "D4_ball_25",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 3.24e-14
+    },
+    {
+      "coin": "C_ref9",
+      "cell": "A8_ball_73",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 5.23e-14
+    },
+    {
+      "coin": "C_ref44",
+      "cell": "D4_ball_25",
+      "lambda": 1.0,
+      "max_leak_20_steps": 0.0,
+      "max_eig_err_20_steps": 2.67e-15
+    }
+  ],
+  "szegedy_holon_triangle": {
+    "triangles_touching_origin": 6720,
+    "triangles_per_holon_unit_cell": 2240,
+    "flags_per_unit_cell": 6720,
+    "holon_rank_per_cell": 1,
+    "triangle_rank_per_cell": 2240,
+    "flat_bound_min_plus1": 4479,
+    "flat_bound_min_minus1": 2239,
+    "max_dispersive_bands": 2
+  },
+  "closed_cell_restriction_svs": {
+    "C_cheb_A4_simplex_5": {
+      "edges": 20,
+      "sv_min_on_cell": 0.97054,
+      "sv_max_on_cell": 0.99538,
+      "count_unit_sv": 0
+    },
+    "C_cheb_A8_ninecell_9": {
+      "edges": 72,
+      "sv_min_on_cell": 0.95116,
+      "sv_max_on_cell": 0.99538,
+      "count_unit_sv": 0
+    },
+    "C_ref44_A4_simplex_5": {
+      "edges": 20,
+      "sv_min_on_cell": 0.38333,
+      "sv_max_on_cell": 0.71667,
+      "count_unit_sv": 0
+    },
+    "C_ref44_A8_ninecell_9": {
+      "edges": 72,
+      "sv_min_on_cell": 0.05,
+      "sv_max_on_cell": 0.71667,
+      "count_unit_sv": 0
+    },
+    "C_ref9_A4_simplex_5": {
+      "edges": 20,
+      "sv_min_on_cell": 0.8,
+      "sv_max_on_cell": 0.96667,
+      "count_unit_sv": 0
+    },
+    "C_ref9_A8_ninecell_9": {
+      "edges": 72,
+      "sv_min_on_cell": 0.63333,
+      "sv_max_on_cell": 0.96667,
+      "count_unit_sv": 0
+    },
+    "C_grov_A4_simplex_5": {
+      "edges": 20,
+      "sv_min_on_cell": 0.96667,
+      "sv_max_on_cell": 1.0,
+      "count_unit_sv": 15
+    },
+    "C_grov_A8_ninecell_9": {
+      "edges": 72,
+      "sv_min_on_cell": 0.93333,
+      "sv_max_on_cell": 1.0,
+      "count_unit_sv": 63
+    }
+  }
+}

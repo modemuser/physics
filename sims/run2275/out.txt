@@ -1,0 +1,62 @@
+triangles a + b + chi = 0 (chi_0): 28
+     12 ('dbar(-1/3)', 'u^c(-2/3)')
+     6 ('L(-1)', 'L(0)')
+     4 ('ebar(-1)', 'nu^c/singlet(0)')
+     3 ('Qbar(1/3)', 'X(-4/3)')
+     3 ('Qbar(-2/3)', 'X(-1/3)')
+triangles a + b + -chi = 0 (chi_0): 28
+     12 ('d^c(1/3)', 'ubar(u)(2/3)')
+     6 ('Lbar(0)', 'Lbar(1)')
+     4 ('e^c(1)', 'nu^c/singlet(0)')
+     3 ('Q(-1/3)', 'X(4/3)')
+     3 ('Q(2/3)', 'X(1/3)')
+
+glued: a left electron takes in chi_i, gives out chi_j: a -> a + chi_i -> a + chi_i - chi_j
+   same chi: False  ends as L(-1)  same place: False  cases 60
+   same chi: True  ends as L(-1)  same place: True  cases 30
+
+what the light pair is: chi_i - chi_j projected to space-time (Pi_5): {(0, 0, 0, 0)}  chi_i alone: (-1, -1, -1, 0)
+left electron's place labels: Counter({"('2', (3, 4), -1)": 1, "('2', (0, 3), -1)": 1, "('2', (0, 4), -1)": 1, "('2', (1, 3), -1)": 1, "('2', (1, 4), -1)": 1, "('2', (2, 3), -1)": 1, "('2', (0, 1), -1)": 1, "('2', (2, 4), -1)": 1, "('2', (0, 2), -1)": 1, "('2', (1, 2), -1)": 1})
+
+every kind: take in chi_i, give out chi_j (i != j), through a root in between
+    L(-1) -> Lbar(0) -> L(-1) : 60
+    L(0) -> Lbar(1) -> L(0) : 60
+    Qbar(-2/3) -> X(1/3) -> Qbar(-2/3) : 60
+    Qbar(1/3) -> X(4/3) -> Qbar(1/3) : 60
+    dbar(-1/3) -> ubar(u)(2/3) -> dbar(-1/3) : 180
+    nu^c/singlet(0) -> e^c(1) -> nu^c/singlet(0) : 60
+    u^c(-2/3) -> d^c(1/3) -> u^c(-2/3) : 60
+kinds that never take part: ['Lbar(0)', 'Lbar(1)', 'Q(-1/3)', 'Q(2/3)', 'W(-1)', 'W(1)', 'X(-1/3)', 'X(-4/3)', 'X(1/3)', 'X(4/3)', 'd^c(1/3)', 'e^c(1)', 'ebar(-1)', 'gluon(0)', 'ubar(u)(2/3)']
+
+(chi_i, -chi_i) pairs: [E_chi, E_-chi] = h_chi acts on a root a by <chi, a>
+    ('ebar', '-1', '-1', -6) 5
+    ('X', '-5/6', '-4/3', -5) 3
+    ('X', '-5/6', '-1/3', -5) 3
+    ('u^c', '-2/3', '-2/3', -4) 15
+    ('L', '-1/2', '-1', -3) 10
+    ('L', '-1/2', '0', -3) 10
+    ('dbar', '-1/3', '-1/3', -2) 30
+    ('Qbar', '-1/6', '-2/3', -1) 15
+    ('Qbar', '-1/6', '1/3', -1) 15
+    ('gluon', '0', '0', 0) 6
+    ('nu^c/singlet', '0', '0', 0) 20
+    ('W', '0', '-1', 0) 1
+    ('W', '0', '1', 0) 1
+    ('Q', '1/6', '-1/3', 1) 15
+    ('Q', '1/6', '2/3', 1) 15
+    ('d^c', '1/3', '1/3', 2) 30
+    ('Lbar', '1/2', '0', 3) 10
+    ('Lbar', '1/2', '1', 3) 10
+    ('ubar(u)', '2/3', '2/3', 4) 15
+    ('X', '5/6', '1/3', 5) 3
+    ('X', '5/6', '4/3', 5) 3
+    ('e^c', '1', '1', 6) 5
+sum over the five of <chi_i, a> divided by Y: {Fraction(6, 1)}  zero where Y = 0: True
+charge linear on roots: residual 1.11e-15
+   squared length of its parts: {'P1(steady)': 0.833333, 'P2(ring of two)': 0.5, 'P3(ring of three)': 0.0, 'P5(ring of five)': 0.0}
+T3 linear on roots: residual 1.78e-15
+   squared length of its parts: {'P1(steady)': 0.0, 'P2(ring of two)': 0.5, 'P3(ring of three)': 0.0, 'P5(ring of five)': 0.0}
+u2 = (1, 2, 2, 3, 2, 2, 1, 1)  is a root: True  label: W 1
+T3 = sign * <u2, a>/2 for all 240 roots, sign = 1
+Q = (1/6) sum_i <chi_i, a> + sign (1/2) <u2, a> for all 240 roots: True
+on a neutrino: chronon pairs give -3 /6, the W pair 1 /2

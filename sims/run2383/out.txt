@@ -1,0 +1,21 @@
+hinge u = -1/4 (no perspective)
+   d             2.19566  observed      2.22460   -1.301%
+   t             8.33435  observed      8.48200   -1.741%
+   He-3          7.64195  observed      7.71800   -0.985%
+   He-4         28.59462  observed     28.29600   +1.055%
+   a_t           5.50513  observed      5.42000   +1.571%
+   m_p/m_e    1836.11811  observed   1836.15267   -0.002%
+   m_n-m_p       1.24487  observed      1.29333   -3.747%
+   1/alpha     128.00000  observed    137.03600   -6.594%
+one angle u = -0.35259 (alpha exact)
+   d             2.19566  observed      2.22460   -1.301%
+   t             8.33435  observed      8.48200   -1.741%
+   He-3          7.68761  observed      7.71800   -0.394%
+   He-4         28.64652  observed     28.29600   +1.239%
+   a_t           5.50513  observed      5.42000   +1.571%
+   m_p/m_e    1836.11811  observed   1836.15267   -0.002%
+   m_n-m_p       1.26387  observed      1.29333   -2.278%
+   1/alpha     137.03600  observed    137.03600   +0.000%
+
+best single factor on all energies: lam = 1.00559; residuals after it: {'d': '-0.75%', 't': '-1.19%', 'He-3': '+0.16%', 'He-4': '+1.80%'}
+ratios (blind to any single factor): {'t/d': 'model 3.7958 observed 3.8128', 'He-3/d': 'model 3.5013 observed 3.4694', 'He-4/d': 'model 13.0469 observed 12.7196'}

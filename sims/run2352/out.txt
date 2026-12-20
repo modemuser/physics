@@ -1,0 +1,32 @@
+=== set of eight 0: per shell, per type of a: links by (carrier type, carrier filled)
+ n=1: place: [()]
+ n=2: place: [((('mover', False), 1),)]; mover: [((('place', False), 1),)]; six: [()]
+ n=3: three: [((('place', False), 1), (('six', False), 2))]; place: [((('mover', False), 2), (('three', False), 1))]; mover: [((('mover', False), 1), (('place', False), 1), (('six', False), 1))]; six: [((('mover', False), 1), (('six', False), 1), (('three', False), 1))]
+ n=4: six: [((('mover', False), 2), (('six', False), 2), (('three', False), 2))]; mover: [((('mover', False), 2), (('place', False), 1), (('six', False), 2), (('three', False), 1))]; three: [((('mover', False), 1), (('place', False), 1), (('six', False), 2), (('three', False), 2))]; place: [((('mover', False), 3), (('three', False), 3))]
+ n=5: six: [((('mover', False), 3), (('six', False), 3), (('three', False), 4))]; mover: [((('mover', False), 3), (('place', False), 1), (('six', False), 3), (('three', False), 3))]; three: [((('mover', False), 2), (('place', False), 1), (('six', False), 2), (('three', False), 5))]; place: [((('mover', False), 4), (('three', False), 6))]
+ n=6: three: [((('mover', False), 3), (('place', False), 1), (('six', False), 3), (('three', False), 9))]; place: [((('mover', False), 5), (('three', False), 10))]; mover: [((('mover', False), 4), (('place', False), 1), (('six', False), 4), (('three', False), 6))]; six: [((('mover', False), 4), (('six', False), 4), (('three', False), 8))]
+ n=7: three: [((('mover', False), 4), (('place', False), 1), (('six', False), 6), (('three', False), 14))]; six: [((('mover', False), 5), (('six', False), 5), (('three', False), 15))]; place: [((('mover', False), 6), (('three', False), 15))]; mover: [((('mover', False), 5), (('place', False), 1), (('six', False), 5), (('three', False), 10))]
+ n=8: six: [((('mover', False), 6), (('six', False), 6), (('three', False), 6), (('three', True), 20))]; three: [((('mover', False), 5), (('place', False), 1), (('six', False), 2), (('six', True), 10), (('three', False), 10), (('three', True), 10))]; mover: [((('mover', False), 6), (('place', False), 1), (('six', False), 6), (('three', False), 15))]; place: [((('mover', False), 7), (('three', False), 21))]
+  into a filled root (Pauli)      : [2, 8, 20, 40, 70, 112, 168, 184, 240]  hit 4/8
+  into an open root               : [2, 4, 8, 20, 40, 70, 82, 112, 126, 168, 224, 240]  hit 5/8
+  carried by a place (run 2351)   : [2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]  hit 8/8
+  into a filled place             : [2, 8, 20, 40, 70, 112, 168, 240]  hit 3/8
+  into the open (new) place       : [2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]  hit 8/8
+  into a filled filler            : [2, 8, 20, 40, 70, 112, 168, 184, 240]  hit 4/8
+  into a filled place or filler   : [2, 8, 20, 40, 70, 112, 168, 184, 240]  hit 4/8
+=== set of eight 1: per shell, per type of a: links by (carrier type, carrier filled)
+ n=1: place: [()]
+ n=2: place: [((('mover', False), 1),)]; six: [()]; mover: [((('place', False), 1),)]
+ n=3: three: [((('place', False), 1), (('six', False), 2))]; place: [((('mover', False), 2), (('three', False), 1))]; six: [((('mover', False), 1), (('six', False), 1), (('three', False), 1))]; mover: [((('mover', False), 1), (('place', False), 1), (('six', False), 1))]
+ n=4: three: [((('mover', False), 1), (('place', False), 1), (('six', False), 2), (('three', False), 2))]; mover: [((('mover', False), 2), (('place', False), 1), (('six', False), 2), (('three', False), 1))]; place: [((('mover', False), 3), (('three', False), 3))]; six: [((('mover', False), 2), (('six', False), 2), (('three', False), 2))]
+ n=5: mover: [((('mover', False), 3), (('place', False), 1), (('six', False), 3), (('three', False), 3))]; three: [((('mover', False), 2), (('place', False), 1), (('six', False), 2), (('three', False), 5))]; six: [((('mover', False), 3), (('six', False), 3), (('three', False), 4))]; place: [((('mover', False), 4), (('three', False), 6))]
+ n=6: three: [((('mover', False), 3), (('place', False), 1), (('six', False), 3), (('three', False), 9))]; place: [((('mover', False), 5), (('three', False), 10))]; six: [((('mover', False), 4), (('six', False), 4), (('three', False), 8))]; mover: [((('mover', False), 4), (('place', False), 1), (('six', False), 4), (('three', False), 6))]
+ n=7: mover: [((('mover', False), 5), (('place', False), 1), (('six', False), 5), (('three', False), 10))]; six: [((('mover', False), 5), (('six', False), 5), (('three', False), 15))]; three: [((('mover', False), 4), (('place', False), 1), (('six', False), 6), (('three', False), 14))]; place: [((('mover', False), 6), (('three', False), 15))]
+ n=8: mover: [((('mover', False), 6), (('place', False), 1), (('six', False), 6), (('three', False), 15))]; six: [((('mover', False), 6), (('six', False), 6), (('three', False), 6), (('three', True), 20))]; three: [((('mover', False), 5), (('place', False), 1), (('six', False), 2), (('six', True), 10), (('three', False), 10), (('three', True), 10))]; place: [((('mover', False), 7), (('three', False), 21))]
+  into a filled root (Pauli)      : [2, 8, 20, 40, 70, 112, 168, 184, 240]  hit 4/8
+  into an open root               : [2, 4, 8, 20, 40, 70, 82, 112, 126, 168, 224, 240]  hit 5/8
+  carried by a place (run 2351)   : [2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]  hit 8/8
+  into a filled place             : [2, 8, 20, 40, 70, 112, 168, 240]  hit 3/8
+  into the open (new) place       : [2, 6, 8, 14, 20, 28, 40, 50, 70, 82, 112, 126, 168, 184, 240]  hit 8/8
+  into a filled filler            : [2, 8, 20, 40, 70, 112, 168, 184, 240]  hit 4/8
+  into a filled place or filler   : [2, 8, 20, 40, 70, 112, 168, 184, 240]  hit 4/8

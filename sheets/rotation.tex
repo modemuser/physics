@@ -1,0 +1,345 @@
+\documentclass[10pt]{article}
+\usepackage[a3paper,margin=1.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tikz}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\begin{document}
+{\LARGE\bfseries The rotation sheet: the axes and SI}\par\medskip
+The axes are time $T$, length $L$, mass $M$ and temperature $\Theta$, each of length one (twice the centres of the tesseract's eight cubic cells). The constants, with the powers of $c$ that make them so, are roots of $D_4$ over them: $c=L/T$, $\hbar/c=LM$, $G/c^2=L/M$, $k_B/c^2=M/\Theta$ (determinant 2, Gram determinant 4).\par\smallskip
+\begin{minipage}[c]{0.56\textwidth}\centering
+\begin{tikzpicture}
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (5.944,1.593);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (5.944,-1.593);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (2.759,1.593);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (2.759,-1.593);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (1.593,5.944);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (1.593,2.759);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (-1.593,5.944);
+\draw[black!14, line width=0.3pt] (4.352,4.352) -- (-1.593,2.759);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (5.944,-1.593);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (2.759,1.593);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (4.352,-4.352);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (1.593,5.944);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (3.186,-0.000);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (0.000,3.186);
+\draw[black!14, line width=0.3pt] (5.944,1.593) -- (1.593,-2.759);
+\draw[black!14, line width=0.3pt] (5.944,-1.593) -- (2.759,-1.593);
+\draw[black!14, line width=0.3pt] (5.944,-1.593) -- (4.352,-4.352);
+\draw[black!14, line width=0.3pt] (5.944,-1.593) -- (1.593,2.759);
+\draw[black!14, line width=0.3pt] (5.944,-1.593) -- (3.186,-0.000);
+\draw[black!14, line width=0.3pt] (5.944,-1.593) -- (-0.000,-3.186);
+\draw[black!14, line width=0.3pt] (5.944,-1.593) -- (1.593,-5.944);
+\draw[black!14, line width=0.3pt] (2.759,1.593) -- (2.759,-1.593);
+\draw[black!14, line width=0.3pt] (2.759,1.593) -- (4.352,-4.352);
+\draw[black!14, line width=0.3pt] (2.759,1.593) -- (-1.593,5.944);
+\draw[black!14, line width=0.3pt] (2.759,1.593) -- (0.000,3.186);
+\draw[black!14, line width=0.3pt] (2.759,1.593) -- (-3.186,0.000);
+\draw[black!14, line width=0.3pt] (2.759,1.593) -- (-1.593,-2.759);
+\draw[black!14, line width=0.3pt] (2.759,-1.593) -- (4.352,-4.352);
+\draw[black!14, line width=0.3pt] (2.759,-1.593) -- (-1.593,2.759);
+\draw[black!14, line width=0.3pt] (2.759,-1.593) -- (-0.000,-3.186);
+\draw[black!14, line width=0.3pt] (2.759,-1.593) -- (-3.186,0.000);
+\draw[black!14, line width=0.3pt] (2.759,-1.593) -- (-1.593,-5.944);
+\draw[black!14, line width=0.3pt] (4.352,-4.352) -- (1.593,-2.759);
+\draw[black!14, line width=0.3pt] (4.352,-4.352) -- (1.593,-5.944);
+\draw[black!14, line width=0.3pt] (4.352,-4.352) -- (-1.593,-2.759);
+\draw[black!14, line width=0.3pt] (4.352,-4.352) -- (-1.593,-5.944);
+\draw[black!14, line width=0.3pt] (1.593,5.944) -- (1.593,2.759);
+\draw[black!14, line width=0.3pt] (1.593,5.944) -- (-1.593,5.944);
+\draw[black!14, line width=0.3pt] (1.593,5.944) -- (3.186,-0.000);
+\draw[black!14, line width=0.3pt] (1.593,5.944) -- (0.000,3.186);
+\draw[black!14, line width=0.3pt] (1.593,5.944) -- (-4.352,4.352);
+\draw[black!14, line width=0.3pt] (1.593,5.944) -- (-2.759,1.593);
+\draw[black!14, line width=0.3pt] (1.593,2.759) -- (-1.593,2.759);
+\draw[black!14, line width=0.3pt] (1.593,2.759) -- (3.186,-0.000);
+\draw[black!14, line width=0.3pt] (1.593,2.759) -- (-0.000,-3.186);
+\draw[black!14, line width=0.3pt] (1.593,2.759) -- (-4.352,4.352);
+\draw[black!14, line width=0.3pt] (1.593,2.759) -- (-2.759,-1.593);
+\draw[black!14, line width=0.3pt] (-1.593,5.944) -- (-1.593,2.759);
+\draw[black!14, line width=0.3pt] (-1.593,5.944) -- (0.000,3.186);
+\draw[black!14, line width=0.3pt] (-1.593,5.944) -- (-3.186,0.000);
+\draw[black!14, line width=0.3pt] (-1.593,5.944) -- (-4.352,4.352);
+\draw[black!14, line width=0.3pt] (-1.593,5.944) -- (-5.944,1.593);
+\draw[black!14, line width=0.3pt] (-1.593,2.759) -- (-0.000,-3.186);
+\draw[black!14, line width=0.3pt] (-1.593,2.759) -- (-3.186,0.000);
+\draw[black!14, line width=0.3pt] (-1.593,2.759) -- (-4.352,4.352);
+\draw[black!14, line width=0.3pt] (-1.593,2.759) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (3.186,-0.000) -- (1.593,-2.759);
+\draw[black!14, line width=0.3pt] (3.186,-0.000) -- (1.593,-5.944);
+\draw[black!14, line width=0.3pt] (3.186,-0.000) -- (-2.759,1.593);
+\draw[black!14, line width=0.3pt] (3.186,-0.000) -- (-2.759,-1.593);
+\draw[black!14, line width=0.3pt] (0.000,3.186) -- (1.593,-2.759);
+\draw[black!14, line width=0.3pt] (0.000,3.186) -- (-1.593,-2.759);
+\draw[black!14, line width=0.3pt] (0.000,3.186) -- (-2.759,1.593);
+\draw[black!14, line width=0.3pt] (0.000,3.186) -- (-5.944,1.593);
+\draw[black!14, line width=0.3pt] (-0.000,-3.186) -- (1.593,-5.944);
+\draw[black!14, line width=0.3pt] (-0.000,-3.186) -- (-1.593,-5.944);
+\draw[black!14, line width=0.3pt] (-0.000,-3.186) -- (-2.759,-1.593);
+\draw[black!14, line width=0.3pt] (-0.000,-3.186) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (-3.186,0.000) -- (-1.593,-2.759);
+\draw[black!14, line width=0.3pt] (-3.186,0.000) -- (-1.593,-5.944);
+\draw[black!14, line width=0.3pt] (-3.186,0.000) -- (-5.944,1.593);
+\draw[black!14, line width=0.3pt] (-3.186,0.000) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (1.593,-2.759) -- (1.593,-5.944);
+\draw[black!14, line width=0.3pt] (1.593,-2.759) -- (-1.593,-2.759);
+\draw[black!14, line width=0.3pt] (1.593,-2.759) -- (-2.759,1.593);
+\draw[black!14, line width=0.3pt] (1.593,-2.759) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (1.593,-5.944) -- (-1.593,-5.944);
+\draw[black!14, line width=0.3pt] (1.593,-5.944) -- (-2.759,-1.593);
+\draw[black!14, line width=0.3pt] (1.593,-5.944) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (-1.593,-2.759) -- (-1.593,-5.944);
+\draw[black!14, line width=0.3pt] (-1.593,-2.759) -- (-5.944,1.593);
+\draw[black!14, line width=0.3pt] (-1.593,-2.759) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (-1.593,-5.944) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (-1.593,-5.944) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (-4.352,4.352) -- (-2.759,1.593);
+\draw[black!14, line width=0.3pt] (-4.352,4.352) -- (-2.759,-1.593);
+\draw[black!14, line width=0.3pt] (-4.352,4.352) -- (-5.944,1.593);
+\draw[black!14, line width=0.3pt] (-4.352,4.352) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (-2.759,1.593) -- (-2.759,-1.593);
+\draw[black!14, line width=0.3pt] (-2.759,1.593) -- (-5.944,1.593);
+\draw[black!14, line width=0.3pt] (-2.759,1.593) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (-2.759,-1.593) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (-2.759,-1.593) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (-5.944,1.593) -- (-5.944,-1.593);
+\draw[black!14, line width=0.3pt] (-5.944,1.593) -- (-4.352,-4.352);
+\draw[black!14, line width=0.3pt] (-5.944,-1.593) -- (-4.352,-4.352);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (3.769,2.176);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (0.583,2.176);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (4.352,-0.000) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (3.769,2.176);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (0.583,2.176);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (-2.176,3.769);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (-2.176,0.583);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (0.000,4.352) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (3.769,2.176);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (-2.176,3.769);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (-0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (1.593,1.593) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (3.769,2.176);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (-2.176,0.583);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (-0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (1.593,-1.593) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (0.583,2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (-2.176,3.769);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (-3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,1.593) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (0.583,2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (-2.176,0.583);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (-3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (-1.593,-1.593) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (-0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (-3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-0.000,-4.352) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-2.176,3.769);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-2.176,0.583);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-4.352,0.000) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (3.769,2.176) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (3.769,2.176) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (3.769,2.176) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (3.769,2.176) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (0.583,2.176) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (0.583,2.176) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (0.583,2.176) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (0.583,2.176) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (2.176,-0.583) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (2.176,-0.583) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (2.176,-0.583) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (2.176,-0.583) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (2.176,-3.769) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (2.176,-3.769) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (2.176,-3.769) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (2.176,-3.769) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-2.176,3.769) -- (2.176,3.769);
+\draw[orange!30, line width=0.3pt] (-2.176,3.769) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (-2.176,3.769) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (-2.176,3.769) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-2.176,0.583) -- (2.176,0.583);
+\draw[orange!30, line width=0.3pt] (-2.176,0.583) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (-2.176,0.583) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (-2.176,0.583) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-0.583,-2.176) -- (3.769,-2.176);
+\draw[orange!30, line width=0.3pt] (-0.583,-2.176) -- (-0.583,2.176);
+\draw[orange!30, line width=0.3pt] (-0.583,-2.176) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-0.583,-2.176) -- (-2.176,-3.769);
+\draw[orange!30, line width=0.3pt] (-3.769,-2.176) -- (0.583,-2.176);
+\draw[orange!30, line width=0.3pt] (-3.769,-2.176) -- (-3.769,2.176);
+\draw[orange!30, line width=0.3pt] (-3.769,-2.176) -- (-2.176,-0.583);
+\draw[orange!30, line width=0.3pt] (-3.769,-2.176) -- (-2.176,-3.769);
+\draw[black!10, dashed] (0,0) circle (2.253);
+\draw[black!10, dashed] (0,0) circle (3.186);
+\draw[black!10, dashed] (0,0) circle (4.352);
+\draw[black!10, dashed] (0,0) circle (6.154);
+\fill[black] (0,0) circle (1.6pt);
+\node[below right=1pt, font=\scriptsize] at (0,0) {centre: $c=\hbar=G=k_B=1$};
+\fill[black!70] (4.352,4.352) circle (2.6pt);
+\fill[black!70] (5.944,1.593) circle (2.6pt);
+\fill[black!70] (5.944,-1.593) circle (2.6pt);
+\fill[black!70] (2.759,1.593) circle (2.6pt);
+\fill[black!70] (2.759,-1.593) circle (2.6pt);
+\fill[black!70] (4.352,-4.352) circle (2.6pt);
+\fill[black!70] (1.593,5.944) circle (2.6pt);
+\node[anchor=south, inner sep=1pt, font=\large, text=black!70] at (1.682,6.276) {$\hbar/c$};
+\fill[black!70] (1.593,2.759) circle (2.6pt);
+\fill[black!70] (-1.593,5.944) circle (2.6pt);
+\fill[black!70] (-1.593,2.759) circle (2.6pt);
+\node[anchor=south east, inner sep=1pt, font=\large, text=black!70] at (-1.764,3.056) {$G/c^2$};
+\fill[black!70] (3.186,-0.000) circle (2.6pt);
+\fill[black!70] (0.000,3.186) circle (2.6pt);
+\node[anchor=south, inner sep=1pt, font=\large, text=black!70] at (0.000,3.529) {$k_B/c^2$};
+\fill[black!70] (-0.000,-3.186) circle (2.6pt);
+\fill[black!70] (-3.186,0.000) circle (2.6pt);
+\fill[black!70] (1.593,-2.759) circle (2.6pt);
+\fill[black!70] (1.593,-5.944) circle (2.6pt);
+\fill[black!70] (-1.593,-2.759) circle (2.6pt);
+\fill[black!70] (-1.593,-5.944) circle (2.6pt);
+\fill[black!70] (-4.352,4.352) circle (2.6pt);
+\node[anchor=south east, inner sep=1pt, font=\large, text=black!70] at (-4.594,4.594) {$c$};
+\fill[black!70] (-2.759,1.593) circle (2.6pt);
+\fill[black!70] (-2.759,-1.593) circle (2.6pt);
+\fill[black!70] (-5.944,1.593) circle (2.6pt);
+\fill[black!70] (-5.944,-1.593) circle (2.6pt);
+\fill[black!70] (-4.352,-4.352) circle (2.6pt);
+\fill[red!75!black] (4.352,-0.000) circle (2.2pt);
+\node[anchor=west, inner sep=1pt, font=\large\bfseries, text=red!75!black] at (4.695,-0.000) {$T$};
+\fill[red!75!black] (0.000,4.352) circle (2.2pt);
+\node[anchor=south, inner sep=1pt, font=\large\bfseries, text=red!75!black] at (0.000,4.695) {$L$};
+\fill[red!75!black] (1.593,1.593) circle (2.2pt);
+\node[anchor=south west, inner sep=1pt, font=\large\bfseries, text=red!75!black] at (1.835,1.835) {$M$};
+\fill[red!75!black] (1.593,-1.593) circle (2.2pt);
+\node[anchor=north west, inner sep=1pt, font=\large\bfseries, text=red!75!black] at (1.835,-1.835) {$\Theta$};
+\fill[red!75!black] (-1.593,1.593) circle (2.2pt);
+\fill[red!75!black] (-1.593,-1.593) circle (2.2pt);
+\fill[red!75!black] (-0.000,-4.352) circle (2.2pt);
+\fill[red!75!black] (-4.352,0.000) circle (2.2pt);
+\fill[blue!75!black] (3.769,2.176) circle (2.2pt);
+\fill[blue!75!black] (0.583,2.176) circle (2.2pt);
+\fill[blue!75!black] (2.176,-0.583) circle (2.2pt);
+\fill[blue!75!black] (2.176,-3.769) circle (2.2pt);
+\fill[blue!75!black] (-2.176,3.769) circle (2.2pt);
+\fill[blue!75!black] (-2.176,0.583) circle (2.2pt);
+\fill[blue!75!black] (-0.583,-2.176) circle (2.2pt);
+\fill[blue!75!black] (-3.769,-2.176) circle (2.2pt);
+\fill[green!50!black] (2.176,3.769) circle (2.2pt);
+\fill[green!50!black] (2.176,0.583) circle (2.2pt);
+\fill[green!50!black] (3.769,-2.176) circle (2.2pt);
+\fill[green!50!black] (0.583,-2.176) circle (2.2pt);
+\fill[green!50!black] (-0.583,2.176) circle (2.2pt);
+\fill[green!50!black] (-3.769,2.176) circle (2.2pt);
+\fill[green!50!black] (-2.176,-0.583) circle (2.2pt);
+\fill[green!50!black] (-2.176,-3.769) circle (2.2pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}\small
+\textcolor{black!70}{$\bullet$}~the 24 roots of $D_4$, the vertices of a 24-cell\\
+\textcolor{red!75!black}{$\bullet$}~the 8 axes $\pm T,\pm L,\pm M,\pm\Theta$\\
+\textcolor{blue!75!black}{$\bullet$}~8 corners $\frac12(\pm1,\pm1,\pm1,\pm1)$, an even number of minus signs\\
+\textcolor{green!50!black}{$\bullet$}~8 corners, an odd number of minus signs\par\medskip
+The projection is on the Coxeter plane of $F_4$, whose roots are these 48: $D_4$'s roots the long ones, the axes and the tesseract's 16 corners (together the dual 24-cell) the short ones. $F_4$'s Coxeter element, of order 12, turns the plane by a twelfth of a full turn and carries the axes to the even corners, these to the odd and these back to the axes: on this plane triality is a turn of the picture, and the three colours alternate round each ring. $D_4$'s own Coxeter plane would lay the three classes on one hexagon, one over another. Faint lines: the edges of the two 24-cells.\par\smallskip
+The 16 corners $(\pm\frac12)^4$ are the vertices of a 4-cube, the tesseract, and $D_4$'s roots are $\pm e_i\pm e_j$. $E_8$'s 240 roots are built the same way one level up: 112 of the form $\pm e_i\pm e_j$ and 128 corners $(\pm\frac12)^8$ of the 8-cube with an even number of minus signs, there as long as the roots. That is why the pictures rhyme.\par\medskip
+{\large\bfseries Reading it}\par\smallskip
+\begin{itemize}\setlength\itemsep{2pt}\setlength\leftmargin{1em}
+\item \textbf{The machine is the centre.} With $c=\hbar=G=k_B=1$ every axis has its own length, one, and every quantity is a pure number: the centre of the figure, all four constants at 1.
+\item \textbf{A quantity is a point}: its vector over the axes. Its squared length is its shell: the axes on shell 1, the constants' roots on 2, momentum on 3, energy on 9. A whole combination of the roots lies in $D_4$; an axis is a half sum of roots, in $D_4$'s dual.
+\item \textbf{SI is the rotation.} Written over the roots, the same vector is a product of the constants; an axis rotated into the standard view is a Planck unit, and a quantity's size in SI is the product of the Planck units to its exponents (CODATA 2022, $\hbar=h/2\pi$ from the exact $h$).
+\item \textbf{Charge.} $q^2/\varepsilon_0$ is an energy times a length, so a charge is half of $\hbar c$'s vector, and a unit with $n$ amperes carries $\varepsilon_0^{n/2}$ in SI. Read in elementary charges it carries $\alpha^{n/2}$: $e=(4\pi\alpha)^{1/2}\,q$ with $q=\sqrt{\varepsilon_0\hbar c}$; $\alpha$ is the one pure number charge brings. Resistance is an inverse velocity, and its Planck size $1/\varepsilon_0 c$ is the impedance of the vacuum; capacitance is $\varepsilon_0$ times a length.
+\item \textbf{The tesseract} $[-\frac12,\frac12]^4$, part by part: twice its 8 cell centres are the axes, twice its 24 face centres the constants' roots, twice its 32 edge midpoints the shell $|v|^2=3$ (momentum $(-1,1,1,0)$), and its 16 vertices the corners.
+\item \textbf{Not axes}: the mole (a count); the candela (the observer: the eye's weighting); the degree Celsius (the observer: the kelvin moved by a chosen offset). None of them adds a direction to the frame.
+\end{itemize}
+\end{minipage}\par\medskip
+\begin{center}\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}l l c l l c l r@{}}
+\toprule
+quantity & over the axes $(T,L,M,\Theta)$ & $|v|^2$ & over the roots $(c,\frac{\hbar}{c},\frac{G}{c^2},\frac{k_B}{c^2})$ & over the constants & $\alpha$ & SI form & Planck size \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{the axes}} \\
+time & $(1,0,0,0)$ & $1$ & $(-1,\tfrac{1}{2},\tfrac{1}{2},0)$ & $\sqrt{\hbar G/c^{5}}$ &  & $\mathrm{s}$ & $5.39\times10^{-44}\,\mathrm{s}$ \\
+length & $(0,1,0,0)$ & $1$ & $(0,\tfrac{1}{2},\tfrac{1}{2},0)$ & $\sqrt{\hbar G/c^{3}}$ &  & $\mathrm{m}$ & $1.62\times10^{-35}\,\mathrm{m}$ \\
+mass & $(0,0,1,0)$ & $1$ & $(0,\tfrac{1}{2},\tfrac{-1}{2},0)$ & $\sqrt{\hbar c/G}$ &  & $\mathrm{kg}$ & $2.18\times10^{-8}\,\mathrm{kg}$ \\
+temperature & $(0,0,0,1)$ & $1$ & $(0,\tfrac{1}{2},\tfrac{-1}{2},-1)$ & $\sqrt{\hbar c^{5}/G}/k_B$ &  & $\mathrm{K}$ & $1.42\times10^{32}\,\mathrm{K}$ \\
+\addlinespace[2pt]
+\multicolumn{8}{@{}l}{\textit{the roots}} \\
+velocity ($c$) & $(-1,1,0,0)$ & $2$ & $(1,0,0,0)$ & $c$ &  & $\mathrm{m\,s^{-1}}$ & $3.00\times10^{8}\,\mathrm{m\,s^{-1}}$ \\
+mass times length ($\hbar/c$) & $(0,1,1,0)$ & $2$ & $(0,1,0,0)$ & $\hbar/c$ &  & $\mathrm{kg\,m}$ & $3.52\times10^{-43}\,\mathrm{kg\,m}$ \\
+length per mass ($G/c^2$) & $(0,1,-1,0)$ & $2$ & $(0,0,1,0)$ & $G/c^{2}$ &  & $\mathrm{kg^{-1}\,m}$ & $7.43\times10^{-28}\,\mathrm{kg^{-1}\,m}$ \\
+mass per temperature ($k_B/c^2$) & $(0,0,1,-1)$ & $2$ & $(0,0,0,1)$ & $k_B/c^{2}$ &  & $\mathrm{kg\,K^{-1}}$ & $1.54\times10^{-40}\,\mathrm{kg\,K^{-1}}$ \\
+\addlinespace[2pt]
+\multicolumn{8}{@{}l}{\textit{mechanics}} \\
+frequency & $(-1,0,0,0)$ & $1$ & $(1,\tfrac{-1}{2},\tfrac{-1}{2},0)$ & $\sqrt{c^{5}/(\hbar G)}$ &  & $\mathrm{Hz}=\mathrm{s^{-1}}$ & $1.85\times10^{43}\,\mathrm{Hz}$ \\
+momentum & $(-1,1,1,0)$ & $3$ & $(1,\tfrac{1}{2},\tfrac{-1}{2},0)$ & $\sqrt{\hbar c^{3}/G}$ &  & $\mathrm{kg\,m\,s^{-1}}$ & $6.52\,\mathrm{kg\,m\,s^{-1}}$ \\
+energy & $(-2,2,1,0)$ & $9$ & $(2,\tfrac{1}{2},\tfrac{-1}{2},0)$ & $\sqrt{\hbar c^{5}/G}$ &  & $\mathrm{J}=\mathrm{kg\,m^{2}\,s^{-2}}$ & $1.96\times10^{9}\,\mathrm{J}$ \\
+action ($\hbar$) & $(-1,2,1,0)$ & $6$ & $(1,1,0,0)$ & $\hbar$ &  & $\mathrm{kg\,m^{2}\,s^{-1}}$ & $1.05\times10^{-34}\,\mathrm{kg\,m^{2}\,s^{-1}}$ \\
+force & $(-2,1,1,0)$ & $6$ & $(2,0,-1,0)$ & $c^{4}/G$ &  & $\mathrm{N}=\mathrm{kg\,m\,s^{-2}}$ & $1.21\times10^{44}\,\mathrm{N}$ \\
+power & $(-3,2,1,0)$ & $14$ & $(3,0,-1,0)$ & $c^{5}/G$ &  & $\mathrm{W}=\mathrm{kg\,m^{2}\,s^{-3}}$ & $3.63\times10^{52}\,\mathrm{W}$ \\
+pressure & $(-2,-1,1,0)$ & $6$ & $(2,-1,-2,0)$ & $c^{7}/(\hbar\,G^{2})$ &  & $\mathrm{Pa}=\mathrm{kg\,m^{-1}\,s^{-2}}$ & $4.63\times10^{113}\,\mathrm{Pa}$ \\
+area & $(0,2,0,0)$ & $4$ & $(0,1,1,0)$ & $\hbar\,G/c^{3}$ &  & $\mathrm{m^{2}}$ & $2.61\times10^{-70}\,\mathrm{m^{2}}$ \\
+volume & $(0,3,0,0)$ & $9$ & $(0,\tfrac{3}{2},\tfrac{3}{2},0)$ & $\sqrt{\hbar^{3} G^{3}/c^{9}}$ &  & $\mathrm{m^{3}}$ & $4.22\times10^{-105}\,\mathrm{m^{3}}$ \\
+\addlinespace[2pt]
+\multicolumn{8}{@{}l}{\textit{heat}} \\
+entropy ($k_B$; in $k_B$ a count of nats) & $(-2,2,1,-1)$ & $10$ & $(2,0,0,1)$ & $k_B$ &  & $\mathrm{kg\,m^{2}\,s^{-2}\,K^{-1}}$ & $1.38\times10^{-23}\,\mathrm{kg\,m^{2}\,s^{-2}\,K^{-1}}$ \\
+\addlinespace[2pt]
+\multicolumn{8}{@{}l}{\textit{charge}} \\
+charge ($e=(4\pi\alpha)^{1/2}q$) & $(-1,\tfrac{3}{2},\tfrac{1}{2},0)$ & $\frac{7}{2}$ & $(1,\tfrac{1}{2},0,0)$ & $\sqrt{\hbar \varepsilon_0 c}$ & $\alpha^{\frac{1}{2}}$ & $\mathrm{C}=\mathrm{s\,A}$ & $5.29\times10^{-19}\,\mathrm{C}$ \\
+current & $(-2,\tfrac{3}{2},\tfrac{1}{2},0)$ & $\frac{13}{2}$ & $(2,0,\tfrac{-1}{2},0)$ & $c^{3}\,\sqrt{\varepsilon_0/G}$ & $\alpha^{\frac{1}{2}}$ & $\mathrm{A}$ & $9.81\times10^{24}\,\mathrm{A}$ \\
+voltage & $(-1,\tfrac{1}{2},\tfrac{1}{2},0)$ & $\frac{3}{2}$ & $(1,0,\tfrac{-1}{2},0)$ & $c^{2}/\sqrt{G \varepsilon_0}$ & $\alpha^{-\frac{1}{2}}$ & $\mathrm{V}=\mathrm{kg\,m^{2}\,s^{-3}\,A^{-1}}$ & $3.70\times10^{27}\,\mathrm{V}$ \\
+resistance & $(1,-1,0,0)$ & $2$ & $(-1,0,0,0)$ & $1/(\varepsilon_0\,c)$ & $\alpha^{-1}$ & $\mathrm{\Omega}=\mathrm{kg\,m^{2}\,s^{-3}\,A^{-2}}$ & $3.77\times10^{2}\,\mathrm{\Omega}$ \\
+conductance & $(-1,1,0,0)$ & $2$ & $(1,0,0,0)$ & $\varepsilon_0\,c$ & $\alpha$ & $\mathrm{S}=\mathrm{kg^{-1}\,m^{-2}\,s^{3}\,A^{2}}$ & $2.65\times10^{-3}\,\mathrm{S}$ \\
+capacitance & $(0,1,0,0)$ & $1$ & $(0,\tfrac{1}{2},\tfrac{1}{2},0)$ & $\varepsilon_0\,\sqrt{\hbar G/c^{3}}$ & $\alpha$ & $\mathrm{F}=\mathrm{kg^{-1}\,m^{-2}\,s^{4}\,A^{2}}$ & $1.43\times10^{-46}\,\mathrm{F}$ \\
+inductance & $(2,-1,0,0)$ & $5$ & $(-2,\tfrac{1}{2},\tfrac{1}{2},0)$ & $\sqrt{\hbar G/c^{7}}/\varepsilon_0$ & $\alpha^{-1}$ & $\mathrm{H}=\mathrm{kg\,m^{2}\,s^{-2}\,A^{-2}}$ & $2.03\times10^{-41}\,\mathrm{H}$ \\
+magnetic flux & $(0,\tfrac{1}{2},\tfrac{1}{2},0)$ & $\frac{1}{2}$ & $(0,\tfrac{1}{2},0,0)$ & $\sqrt{\hbar/(\varepsilon_0 c)}$ & $\alpha^{-\frac{1}{2}}$ & $\mathrm{Wb}=\mathrm{kg\,m^{2}\,s^{-2}\,A^{-1}}$ & $1.99\times10^{-16}\,\mathrm{Wb}$ \\
+magnetic field & $(0,\tfrac{-3}{2},\tfrac{1}{2},0)$ & $\frac{5}{2}$ & $(0,\tfrac{-1}{2},-1,0)$ & $\sqrt{c^{5}/(\hbar \varepsilon_0)}/G$ & $\alpha^{-\frac{1}{2}}$ & $\mathrm{T}=\mathrm{kg\,s^{-2}\,A^{-1}}$ & $7.63\times10^{53}\,\mathrm{T}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\large\bfseries The world in Planck units}\par\smallskip
+A Planck size is what an observer measures for one axis. The other direction: a measured thing over its Planck size is a pure number, the number the machine has to explain (CODATA 2022, Planck 2018). Beside it the machine's law where there is one, at the hinge $u=-\frac{1}{4}$.\par
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l l r l r r l@{}}
+\toprule
+in Planck units & the pure number & measured & the machine's law & machine & measured/machine & checked by \\
+\midrule
+electron mass & $m_e/m_P=m_e\sqrt{G/\hbar c}$ & $4.19\times10^{-23}$ &  &  &  & \texttt{\scriptsize test\_masses\_in\_planck\_units} \\
+proton mass & $m_p/m_P=m_p\sqrt{G/\hbar c}$ & $7.69\times10^{-20}$ & $\alpha_G^{1/2}=2^{-127/2}$ & $7.67\times10^{-20}$ & $1.0024$ & \texttt{\scriptsize test\_masses\_in\_planck\_units} \\
+gravity & $\alpha_G=Gm_p^2/\hbar c=(m_p/m_P)^2$ & $5.91\times10^{-39}$ & $\alpha_{em}2^{-\beth}=2^{-127}$ (halvings put in) & $5.88\times10^{-39}$ & $1.0049$ & \texttt{\scriptsize test\_gravity\_in\_planck\_units} \\
+charge & $e/\sqrt{\varepsilon_0\hbar c}=\sqrt{4\pi\alpha}$ & $0.303$ & $\sqrt{4\pi\alpha_{em}}$, $\alpha_{em}=(1-u^2)/\beth=2^{-7}$ & $0.313$ & $0.9665$ & \texttt{\scriptsize test\_charge\_in\_planck\_units} \\
+CMB temperature & $T_{CMB}/T_P=T_{CMB}\,k_B\sqrt{G/\hbar c^5}$ & $1.92\times10^{-32}$ &  &  &  & \texttt{\scriptsize test\_cosmos\_in\_planck\_units} \\
+Hubble time & $1/H_0t_P$ & $8.46\times10^{60}$ & $2N\alpha_G^{1/2}$, $N\alpha_G^2=16\beth$ (put in) & $8.52\times10^{60}$ & $0.9926$ & \texttt{\scriptsize test\_cosmos\_in\_planck\_units} \\
+age & $t_0/t_P$ & $8.07\times10^{60}$ &  &  &  & \texttt{\scriptsize test\_cosmos\_in\_planck\_units} \\
+cosmological constant & $\Lambda l_P^2=3\Omega_\Lambda(H_0t_P)^2$ & $2.89\times10^{-122}$ &  &  &  & \texttt{\scriptsize test\_cosmos\_in\_planck\_units} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

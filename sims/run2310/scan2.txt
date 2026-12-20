@@ -1,0 +1,15 @@
+Higgs-like L/Lbar(0): D_1 15 x 15 rank 10; singular values [13.9014 13.9014 13.9014 13.9014 10.6184 10.6184 10.6184 10.6184  4.2426
+  4.2426  0.      0.      0.      0.      0.    ]
+   carrier 2 on the 5 zero modes: [0. 0. 0. 0. 0.]
+   carrier 3 on the 5 zero modes: [0. 0. 0. 0. 0.]
+   carrier 5 on the 5 zero modes: [0. 0. 0. 0. 0.]
+ring roots: D_1 15 x 15 rank 12; singular values [41.2915 41.2915 22.8254 22.8254 18.4661 18.4661 14.1068 14.1068  9.7476
+  9.7476  4.3593  4.3593  0.      0.      0.    ]
+   carrier 2 on the 3 zero modes: [0. 0. 0.]
+   carrier 3 on the 3 zero modes: [0. 0. 0.]
+   carrier 5 on the 3 zero modes: [0. 0. 0.]
+both: D_1 15 x 15 rank 14; singular values [43.2148 43.2148 24.416  24.416  18.1334 18.1334 17.8887 17.8887 16.8772
+ 16.8772  9.73    9.73    4.2426  4.2426  0.    ]
+   carrier 2 on the 1 zero modes: [0.]
+   carrier 3 on the 1 zero modes: [0.]
+   carrier 5 on the 1 zero modes: [0.]

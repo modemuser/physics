@@ -1,0 +1,588 @@
+{
+  "part_1": {
+    "singlet_counts": {
+      "ubar(u)+ubar(u)+Q(-1/3)": {
+        "ordered_count": 750,
+        "unordered_count": 375,
+        "round_m": [
+          [
+            -2,
+            -2,
+            -2,
+            1
+          ]
+        ],
+        "all_on_lepton_axis": true
+      },
+      "ubar(u)+ubar(u)+dbar": {
+        "ordered_count": 1500,
+        "unordered_count": 750,
+        "round_m": [
+          [
+            -1,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        "all_on_lepton_axis": true
+      },
+      "Q(2/3)+Q(2/3)+Q(-1/3)": {
+        "ordered_count": 750,
+        "unordered_count": 375,
+        "round_m": [
+          [
+            0,
+            0,
+            0,
+            -1
+          ]
+        ],
+        "all_on_lepton_axis": true
+      },
+      "Q(2/3)+Q(2/3)+dbar": {
+        "ordered_count": 1500,
+        "unordered_count": 750,
+        "round_m": [
+          [
+            1,
+            1,
+            1,
+            -2
+          ]
+        ],
+        "all_on_lepton_axis": true
+      }
+    },
+    "canonical_proton": {
+      "kinds": [
+        "Q",
+        "ubar(u)",
+        "ubar(u)"
+      ],
+      "charges": [
+        "-1/3",
+        "2/3",
+        "2/3"
+      ],
+      "total_charge": "1",
+      "round_m": [
+        -2,
+        -2,
+        -2,
+        1
+      ],
+      "s_perp": 0.0,
+      "tick_1_singlet": true,
+      "num_gluon_exchanges": 3
+    },
+    "states_summary": {
+      "L": 40,
+      "a_B": 4.0,
+      "alpha_em": 0.0072973525692838015,
+      "mass_ratio_mp_me": 1836.15267343,
+      "energies_E1c": [
+        1.500661118001373,
+        0.41638027697179547,
+        0.16008755709057593,
+        0.1600875570905719,
+        0.16008755709056888
+      ],
+      "config_used": [
+        "alpha_em",
+        "mass_ratio_mp_me",
+        "coulomb_attraction",
+        "a_B",
+        "g",
+        "mass_angle",
+        "net_box_L",
+        "net_levels_k",
+        "net_potential",
+        "reflection_order",
+        "electron_screen",
+        "proton_screen",
+        "phase_window_radius_sq",
+        "cut_and_project_window",
+        "cut_and_project_radius",
+        "eps"
+      ]
+    }
+  },
+  "part_2_and_4": {
+    "first_break_layer": "lens^-1",
+    "layers": [
+      {
+        "layer": "lens^-1",
+        "invariant": "T=0 constant-time lattice AND m in Lambda E8 (coset (0,0), A_ROUND^-1 m in Z^4)",
+        "quantum_1s_2p": "breaks",
+        "discrete_4holon": "holds",
+        "details": {
+          "t0_break_site": [
+            1,
+            1,
+            1
+          ],
+          "t0_break_m_frac": [
+            "3/4",
+            "-1/4",
+            "-1/4",
+            "-1/4"
+          ],
+          "coset_counts": {
+            "(0, 0)": 4000,
+            "(0, 1)": 4000,
+            "(1, 0)": 4000,
+            "(1, 1)": 4000
+          },
+          "coset_weight_1s": {
+            "(0, 0)": 0.341978,
+            "(0, 1)": 0.219341,
+            "(1, 0)": 0.219341,
+            "(1, 1)": 0.219341
+          },
+          "coset_weight_2p": {
+            "(0, 0)": 0.24999,
+            "(0, 1)": 0.250003,
+            "(1, 0)": 0.250003,
+            "(1, 1)": 0.250003
+          },
+          "core_cosets": {
+            "electron": [
+              0,
+              0
+            ],
+            "proton": [
+              0,
+              0
+            ],
+            "both_zero_coset": true
+          }
+        },
+        "smallest_example": {
+          "bcc_site": [
+            1,
+            1,
+            1
+          ],
+          "minimal_T_m": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "coset": [
+            1,
+            0
+          ],
+          "A_ROUND_inv_m": [
+            "0",
+            "1/2",
+            "1/2",
+            "0"
+          ]
+        },
+        "lead": "Asks for the modem coset/time-gluing rule combining all four Z/2 x Z/2 classes (since any full BCC Bohr cloud occupies all 4 cosets equally, while single-coset E8 = Lambda^-1 fails on (1,1,1))."
+      },
+      {
+        "layer": "screen",
+        "invariant": "Non-empty phase fibre inside cut-and-project window (|v4(m)|^2 <= 1.0) and root ball (|x|^2 <= 2)",
+        "quantum_1s_2p": "breaks",
+        "discrete_4holon": "holds",
+        "details": {
+          "window_radius_sq": 1.0,
+          "sites_in_window": 10,
+          "total_sites": 16000,
+          "prob_1s_in_window": 0.31575011599178104,
+          "prob_2p_in_window": 0.0008169785021710542,
+          "sites_in_root_ball": 36,
+          "prob_1s_in_root_ball": 0.5025267309749156,
+          "prob_2p_in_root_ball": 0.004553428541840458,
+          "core_v4_norm2": [
+            1.2,
+            3.2,
+            3.2,
+            3.2
+          ],
+          "core_in_root_ball": false
+        },
+        "smallest_example": {
+          "outside_window_site": [
+            0,
+            0,
+            2
+          ],
+          "outside_window_m": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "outside_window_v4_sq": "2",
+          "outside_root_site": [
+            1,
+            1,
+            3
+          ],
+          "outside_root_m": [
+            1,
+            -1,
+            -1,
+            0
+          ],
+          "outside_root_min_x_sq": 4.000000000000003
+        },
+        "lead": "Asks for multi-chronon composite states and bound proton internal structure: a single-root phase fibre covers only 36 spacetime points (50.25% of the 1s probability on L=40), whereas an extended Bohr cloud needs arbitrary E8 displacements."
+      },
+      {
+        "layer": "projection^-1",
+        "invariant": "Integer E8 vector x = lift(m, s, c) with matching Z/5 glue class and coset c",
+        "quantum_1s_2p": "holds (pointwise lattice)",
+        "discrete_4holon": "holds",
+        "details": {
+          "sample_sites_checked": 40,
+          "all_lifted_integer_E8": true,
+          "mismatched_glue_allowed": 0,
+          "core_bijection_ok": true
+        },
+        "smallest_example": {
+          "note": "Exact pointwise lattice lift holds once a valid (s, c) is supplied for integer m",
+          "example_site": [
+            1,
+            1,
+            1
+          ],
+          "m": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "glue_k": 4,
+          "min_lifted_norm2": 2.0000000000000013
+        },
+        "lead": "Projection^-1 itself is an exact lattice bijection whenever (s, c) matches m; the obstruction is choosing the single/multi-chronon phase s rather than integer lift."
+      },
+      {
+        "layer": "demodulation",
+        "invariant": "Single-chronon day g_t in {-2..2} matching an E8 root (|x|^2 == 2, decodable from (bits, signs))",
+        "quantum_1s_2p": "breaks",
+        "discrete_4holon": "holds",
+        "details": {
+          "prob_1s_single_root": 0.5025267309749156,
+          "prob_2p_single_root": 0.004553428541840458,
+          "prob_1s_non_root": 0.49747326902508426,
+          "prob_2p_non_root": 0.9954465714581597,
+          "core_all_roots": true
+        },
+        "smallest_example": {
+          "bcc_site": [
+            1,
+            1,
+            3
+          ],
+          "m": [
+            1,
+            -1,
+            -1,
+            0
+          ],
+          "lifted_x": [
+            2,
+            2,
+            3,
+            3,
+            2,
+            1,
+            1,
+            0
+          ],
+          "lifted_norm2": 4,
+          "in_e8_roots": false,
+          "max_abs_day_bit": 2,
+          "first_bit_gt2_example": {
+            "bcc_site": [
+              0,
+              -2,
+              4
+            ],
+            "m": [
+              1,
+              0,
+              -1,
+              2
+            ],
+            "lifted_x": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              -1,
+              0,
+              -1
+            ],
+            "lifted_norm2": 6,
+            "max_abs_day_bit": 3
+          }
+        },
+        "lead": "Asks for the signed electric attraction rule and multi-chronon BitStream decomposition: beyond the |x|^2 <= 2 shell a spatial offset lifts only to multi-chronon lattice vectors (|x|^2 >= 4, max|g_t| >= 3), not one root."
+      },
+      {
+        "layer": "machine",
+        "invariant": "Non-negative integer chronon counts (>= 0), 0/1 stream shares alpha + omega = 1 per holon",
+        "quantum_1s_2p": "breaks",
+        "discrete_4holon": "holds",
+        "details": {
+          "psi_1s_origin_amp": 0.38129724434454926,
+          "psi_1s_origin_prob": 0.1453875885447469,
+          "psi_1s_max_prob": 0.1453875885447469,
+          "psi_1s_fractional_sites": 16000,
+          "psi_2p0_negative_sites": 7996,
+          "psi_2p0_min_amp": -0.02692720267457714,
+          "psi_2p0_max_amp": 0.02692720267457719,
+          "core_chronon_counts": 4
+        },
+        "smallest_example": {
+          "1s_fractional_site": [
+            0,
+            0,
+            0
+          ],
+          "1s_prob_at_origin": 0.1453875885447469,
+          "2p_negative_site": [
+            1,
+            1,
+            1
+          ],
+          "2p_amp_negative": -0.012839682069081416,
+          "2p_positive_site": [
+            1,
+            -1,
+            1
+          ],
+          "2p_amp_positive": 0.003739293952599599
+        },
+        "lead": "Asks for (1) Born-amplitude derivation from non-negative counts/phases (why psi_1s has fractional weight and psi_2p carries negative lobes), (2) proton binding mechanism beyond static colour singlets, and (3) the two put-in ratios alpha and m_p/m_e."
+      }
+    ],
+    "discrete_4holon_holds_all_the_way": true
+  },
+  "part_3": {
+    "ticks": 30,
+    "discrete_4holon_core": {
+      "roots_preserved": true,
+      "singlet_preserved": true,
+      "electron_day_drift_f": 6,
+      "proton_u_u_Q_day_drift_f": -9,
+      "proton_u_u_dbar_day_drift_f": -6,
+      "atom_u_u_Q_net_drift_f": -3,
+      "atom_u_u_dbar_net_drift_f": 0
+    },
+    "quantum_1s_2p": {
+      "note": "Quantum 1s/2p states broke at lens^-1 on carry-down; below are 30-tick overlaps under put-in Coulomb vs free walk.",
+      "E_1s_raw": -0.046844621286831645,
+      "E_2p_raw": -0.004997291456867885,
+      "coulomb_overlap_1s": 0.9999999999999999,
+      "coulomb_overlap_2p": 0.9999999999999999,
+      "free_walk_overlap_1s": 0.4950086355401087,
+      "free_walk_overlap_2p": [
+        0.964552666661702,
+        0.9645526666618434,
+        0.9645526666617017
+      ],
+      "free_walk_T_1s": 0.10161521201404665
+    }
+  },
+  "part_5": {
+    "lambda_eigenvalue_magnitudes": {
+      "b": 1.0,
+      "u2": 1.0,
+      "V3": 2.0,
+      "V(5,1)": 2.618033988749895,
+      "V(5,2)": 0.38196601125010515
+    },
+    "sigma_eigenvalue_magnitudes": {
+      "b": 3.0,
+      "u2": 1.0,
+      "V3": 0.0,
+      "V(5,1)": 1.618033988749895,
+      "V(5,2)": 0.6180339887498948
+    },
+    "lambda_only_forms": [
+      "2^k",
+      "phi^(2k)",
+      "phi^(4k)",
+      "(2*phi^2)^k",
+      "(2/phi^2)^k"
+    ],
+    "lambda_plus_sigma_forms": [
+      "2^k",
+      "phi^(2k)",
+      "phi^(4k)",
+      "(2*phi^2)^k",
+      "(2/phi^2)^k",
+      "3^k",
+      "phi^k",
+      "(3*phi)^k",
+      "(3/phi)^k"
+    ],
+    "look_elsewhere_1_to_10000_within_1pct": {
+      "lambda_only": {
+        "candidate_values": 66,
+        "hits": 878,
+        "fraction": 0.0878
+      },
+      "lambda_plus_sigma": {
+        "candidate_values": 116,
+        "hits": 1655,
+        "fraction": 0.1655
+      },
+      "two_param_2a_phib_reference": {
+        "candidate_values": 383,
+        "hits": 5891,
+        "fraction": 0.5891
+      }
+    },
+    "targets": {
+      "alpha_inv": 137.035999084,
+      "mp_me": 1836.15267343
+    },
+    "continuous_exponents_unrounded": {
+      "alpha_inv_log_phi": 10.224693995701337,
+      "alpha_inv_log_2": 7.098411125863179,
+      "alpha_inv_log_2phi2": 2.971931835939037,
+      "mp_me_log_phi": 15.61771205904033,
+      "mp_me_log_2": 10.842470306400127,
+      "mp_me_log_2phi2": 4.539478217373024
+    },
+    "alpha_inv_comparison": {
+      "lambda_only_best": {
+        "form": "(2*phi^2)^k",
+        "k": 3,
+        "value": 143.55417527999327,
+        "rel_error": 0.04756542981087605,
+        "abs_rel_error": 0.04756542981087605,
+        "hit_1pct": false
+      },
+      "lambda_plus_sigma_best": {
+        "form": "(3/phi)^k",
+        "k": 8,
+        "value": 139.6589960507379,
+        "rel_error": 0.01914093365444844,
+        "abs_rel_error": 0.01914093365444844,
+        "hit_1pct": false
+      }
+    },
+    "mp_me_comparison": {
+      "lambda_only_best": {
+        "form": "(2/phi^2)^k",
+        "k": -28,
+        "value": 1881.3429720960555,
+        "rel_error": 0.024611405859643658,
+        "abs_rel_error": 0.024611405859643658,
+        "hit_1pct": false
+      },
+      "lambda_plus_sigma_best": {
+        "form": "(2/phi^2)^k",
+        "k": -28,
+        "value": 1881.3429720960555,
+        "rel_error": 0.024611405859643658,
+        "abs_rel_error": 0.024611405859643658,
+        "hit_1pct": false
+      }
+    },
+    "shared_k_best": {
+      "k": 7,
+      "alpha_form": "2^k",
+      "alpha_val": 128.0,
+      "alpha_rel_error": -0.06593887113167345,
+      "mp_me_form": "3^k",
+      "mp_me_val": 2187.0,
+      "mp_me_rel_error": 0.19107742599345204,
+      "abs_rel_error": 0.19107742599345204,
+      "hit_1pct": false
+    },
+    "triangle_vs_electron_axis_by_k": [
+      {
+        "lens_steps": -16.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 1.2458749098628632e-05,
+        "triangle_side": 2.1579186437577746e-05,
+        "radius_over_electron": 1.1373229866026762e-05,
+        "side_over_electron": 1.969901197411813e-05
+      },
+      {
+        "lens_steps": -10.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 0.0007973599423122325,
+        "triangle_side": 0.0013810679320049757,
+        "radius_over_electron": 0.0007278867114257128,
+        "side_over_electron": 0.0012607367663435604
+      },
+      {
+        "lens_steps": -5.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 0.02551551815399144,
+        "triangle_side": 0.04419417382415922,
+        "radius_over_electron": 0.02329237476562281,
+        "side_over_electron": 0.04034357652299393
+      },
+      {
+        "lens_steps": -2.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 0.2041241452319315,
+        "triangle_side": 0.3535533905932738,
+        "radius_over_electron": 0.18633899812498247,
+        "side_over_electron": 0.32274861218395146
+      },
+      {
+        "lens_steps": -1.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 0.408248290463863,
+        "triangle_side": 0.7071067811865476,
+        "radius_over_electron": 0.37267799624996495,
+        "side_over_electron": 0.6454972243679029
+      },
+      {
+        "lens_steps": 0.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 0.816496580927726,
+        "triangle_side": 1.4142135623730951,
+        "radius_over_electron": 0.7453559924999299,
+        "side_over_electron": 1.2909944487358058
+      },
+      {
+        "lens_steps": 1.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 1.632993161855452,
+        "triangle_side": 2.8284271247461903,
+        "radius_over_electron": 1.4907119849998598,
+        "side_over_electron": 2.5819888974716116
+      },
+      {
+        "lens_steps": 2.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 3.265986323710904,
+        "triangle_side": 5.656854249492381,
+        "radius_over_electron": 2.9814239699997196,
+        "side_over_electron": 5.163977794943223
+      },
+      {
+        "lens_steps": 3.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 6.531972647421808,
+        "triangle_side": 11.313708498984761,
+        "radius_over_electron": 5.962847939999439,
+        "side_over_electron": 10.327955589886447
+      },
+      {
+        "lens_steps": 4.0,
+        "electron_axis_len": 1.0954451150103321,
+        "triangle_radius": 13.063945294843617,
+        "triangle_side": 22.627416997969522,
+        "radius_over_electron": 11.925695879998878,
+        "side_over_electron": 20.655911179772893
+      }
+    ]
+  }
+}

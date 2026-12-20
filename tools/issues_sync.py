@@ -12,7 +12,9 @@ people can comment on. For each record the sync
     (tools/claim_pages.py: one data function, two layouts), with the hidden marker `<!-- claim:<ID> -->` on the
     first line and `<!-- sync:<hash> -->` (the hash of the body) on the last;
   - sets title, body, labels and open or closed from the record, overwriting edits made on GitHub;
-  - never touches comments, and never touches an issue without its marker (issues opened by readers).
+  - writes one comment, and only one kind: before it closes a record's issue that was open before this run, a line
+    saying what the record's status now is and what settled it (`settled_by`); a rewritten body gets none;
+  - never touches anyone's comments, and never touches an issue without its marker (issues opened by readers).
 It keeps `registry/issue-numbers.json` (id -> issue number), the file the papers' marks link through.
 
 Resumable and idempotent: existing issues are found by their marker (and checked against the numbers file),
@@ -125,6 +127,15 @@ def label_spec(name, C, reg):
             "kind": f"a record of kind {value}", "importance": "a major result",
             "section": ((reg.by_key.get(value) or {}).get("short") or value)}.get(group, "")
     return {"name": name, "color": color, "description": desc[:100]}
+
+
+def closing_comment(r):
+    """The one comment of the sync: said once, when the registry closes an issue."""
+    st = r.get("status")
+    by = (r.get("settled_by") or "").strip()
+    first = {"settled": "Settled", "failed": "Answered no", "withdrawn": "Withdrawn"}.get(st, f"Closed: the record is now `{st}`")
+    return (f"{first} in the registry" + (f" by {by}." if by else ".")
+            + " The text above is the record as it stands; its earlier versions are in this issue's edit history.")
 
 
 def title_for(r):
@@ -294,6 +305,10 @@ class GitHub:
         out, _ = self.request("PATCH", f"/issues/{number}", fields)
         return out
 
+    def comment(self, number, body):
+        out, _ = self.request("POST", f"/issues/{number}/comments", {"body": body}, retry_unsafe=False)
+        return out
+
 
 def _message(text):
     try:
@@ -436,7 +451,7 @@ def main(argv=None):
                 continue
             numbers[rid] = it["number"]
             have[rid] = {"number": it["number"], "state": "open", "state_reason": None, "title": w["title"],
-                         "labels": sorted(x.lower() for x in w["labels"]), "hash": h}
+                         "labels": sorted(x.lower() for x in w["labels"]), "hash": h, "new": True}
             n["created"] += 1
             if a.verbose:
                 log(f"created #{it['number']} {rid}")
@@ -468,6 +483,9 @@ def main(argv=None):
             if not patch:
                 continue
             try:
+                if patch.get("state") == "closed" and not x.get("new"):
+                    gh.comment(x["number"], closing_comment(r))      # the comment first: no issue closes silently
+                    n["closing comments"] += 1
                 gh.update_issue(x["number"], patch)
             except ApiError as e:
                 if e.status == 0 or e.status >= 500:
@@ -487,7 +505,7 @@ def main(argv=None):
 
     log(f"issues: {states[('open', None)]} records open, {sum(v for k, v in states.items() if k[0] == 'closed')} closed")
     log(f"this run: {n['created']} created, {n['updated']} updated ({n['closed']} closed, {n['reopened']} reopened), "
-        f"{n['labels created']} labels created; {gh.writes} writes, {gh.reads} reads, {time.time() - t0:.0f} s")
+        f"{n['labels created']} labels created, {n['closing comments']} closing comments; {gh.writes} writes, {gh.reads} reads, {time.time() - t0:.0f} s")
     log(f"numbers file: {len(numbers)} ids" + (" (written)" if changed else " (unchanged)"))
     missing = sum(1 for rid in want if rid not in numbers)
     if stop:

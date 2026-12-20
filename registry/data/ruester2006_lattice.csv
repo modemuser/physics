@@ -1,0 +1,2 @@
+quantity,value,reference
+bcc lattice energy coefficient,-1.81962,"Ruester, Hempel and Schaffner-Bielich, PRC 73, 035804 (2006), eq. (4): W_L = -1.81962 Z^2 e^2 / (4 pi eps0 a), a the bcc lattice constant, n_N a^3 = 2 (eq. 5); doi:10.1103/PhysRevC.73.035804; arXiv:astro-ph/0509325"

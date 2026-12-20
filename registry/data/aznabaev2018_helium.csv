@@ -1,0 +1,6 @@
+state,energy_hartree,basis_functions,reference
+1 1S,-2.90372437703411959831115924519440443,22000,"Aznabaev, Bekbaev, Korobov 2018, arXiv:1810.11288, Table II (nonrelativistic, infinite nuclear mass, atomic units)"
+2 1S,-2.145974046054417415805028975461921,22000,"Aznabaev, Bekbaev, Korobov 2018, arXiv:1810.11288, Table II (nonrelativistic, infinite nuclear mass, atomic units)"
+2 3S,-2.17522937823679130573897827820681125,16000,"Aznabaev, Bekbaev, Korobov 2018, arXiv:1810.11288, Table II (nonrelativistic, infinite nuclear mass, atomic units)"
+2 1P,-2.123843086498101359247333142374,22000,"Aznabaev, Bekbaev, Korobov 2018, arXiv:1810.11288, Table II (nonrelativistic, infinite nuclear mass, atomic units)"
+2 3P,-2.133164190779283205146992763806,18000,"Aznabaev, Bekbaev, Korobov 2018, arXiv:1810.11288, Table II (nonrelativistic, infinite nuclear mass, atomic units)"

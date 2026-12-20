@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+<rect width="100%" height="100%" fill="#0f1419"/>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", monospace; fill: #e6edf3; }
+.title { font-size: 18px; font-weight: 700; }
+.sub { font-size: 13px; font-weight: 600; fill: #9ecbff; }
+.lbl { font-size: 11px; fill: #c9d1d9; }
+.muted { font-size: 10px; fill: #8b949e; }
+.axis { stroke: #444c56; stroke-width: 1; }
+.grid { stroke: #22272e; stroke-width: 1; stroke-dasharray: 2,3; }
+</style>
+<text x="24" y="30" class="title">Run 2262: Atom as Discrete Constructions Seen as an Average (L=40, a_B=4.0)</text>
+<rect x="24" y="50" width="520" height="320" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="40" y="72" class="sub">1. Radial profile per site (first 12 shells, log10 p)</text>
+<line x1="65" y1="316.5" x2="525" y2="316.5" class="grid"/>
+<text x="57" y="320.5" text-anchor="end" class="muted">1e-4</text>
+<line x1="65" y1="248.9" x2="525" y2="248.9" class="grid"/>
+<text x="57" y="252.9" text-anchor="end" class="muted">1e-3</text>
+<line x1="65" y1="181.4" x2="525" y2="181.4" class="grid"/>
+<text x="57" y="185.4" text-anchor="end" class="muted">1e-2</text>
+<line x1="65" y1="113.8" x2="525" y2="113.8" class="grid"/>
+<text x="57" y="117.8" text-anchor="end" class="muted">1e-1</text>
+<line x1="65.0" y1="80" x2="65.0" y2="330" class="grid"/>
+<text x="65.0" y="346" text-anchor="middle" class="muted">0</text>
+<line x1="227.6" y1="80" x2="227.6" y2="330" class="grid"/>
+<text x="227.6" y="346" text-anchor="middle" class="muted">2</text>
+<line x1="390.3" y1="80" x2="390.3" y2="330" class="grid"/>
+<text x="390.3" y="346" text-anchor="middle" class="muted">4</text>
+<line x1="552.9" y1="80" x2="552.9" y2="330" class="grid"/>
+<text x="552.9" y="346" text-anchor="middle" class="muted">6</text>
+<line x1="65" y1="80" x2="65" y2="330" class="axis"/>
+<line x1="65" y1="330" x2="525" y2="330" class="axis"/>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="65.0,102.8 205.8,159.9 227.6,174.9 295.0,192.0 334.7,205.6 346.7,206.1 390.3,222.1 419.5,227.3 428.7,231.1 463.4,239.5 487.5,246.5 525.0,255.1"/>
+<polyline fill="none" stroke="#f78166" stroke-width="2.2" stroke-dasharray="6,3" points="65.0,120.4 205.8,161.1 227.6,167.4 295.0,186.9 334.7,198.4 346.7,201.9 390.3,214.4 419.5,222.9 428.7,225.5 463.4,235.6 487.5,242.6 525.0,253.4"/>
+<circle cx="65.0" cy="102.8" r="3.2" fill="#58a6ff"/>
+<circle cx="65.0" cy="120.4" r="3.0" fill="#f78166"/>
+<circle cx="205.8" cy="159.9" r="3.2" fill="#58a6ff"/>
+<circle cx="205.8" cy="161.1" r="3.0" fill="#f78166"/>
+<circle cx="227.6" cy="174.9" r="3.2" fill="#58a6ff"/>
+<circle cx="227.6" cy="167.4" r="3.0" fill="#f78166"/>
+<circle cx="295.0" cy="192.0" r="3.2" fill="#58a6ff"/>
+<circle cx="295.0" cy="186.9" r="3.0" fill="#f78166"/>
+<circle cx="334.7" cy="205.6" r="3.2" fill="#58a6ff"/>
+<circle cx="334.7" cy="198.4" r="3.0" fill="#f78166"/>
+<circle cx="346.7" cy="206.1" r="3.2" fill="#58a6ff"/>
+<circle cx="346.7" cy="201.9" r="3.0" fill="#f78166"/>
+<circle cx="390.3" cy="222.1" r="3.2" fill="#58a6ff"/>
+<circle cx="390.3" cy="214.4" r="3.0" fill="#f78166"/>
+<circle cx="419.5" cy="227.3" r="3.2" fill="#58a6ff"/>
+<circle cx="419.5" cy="222.9" r="3.0" fill="#f78166"/>
+<circle cx="428.7" cy="231.1" r="3.2" fill="#58a6ff"/>
+<circle cx="428.7" cy="225.5" r="3.0" fill="#f78166"/>
+<circle cx="463.4" cy="239.5" r="3.2" fill="#58a6ff"/>
+<circle cx="463.4" cy="235.6" r="3.0" fill="#f78166"/>
+<circle cx="487.5" cy="246.5" r="3.2" fill="#58a6ff"/>
+<circle cx="487.5" cy="242.6" r="3.0" fill="#f78166"/>
+<circle cx="525.0" cy="255.1" r="3.2" fill="#58a6ff"/>
+<circle cx="525.0" cy="253.4" r="3.0" fill="#f78166"/>
+<rect x="330" y="92" width="180" height="44" rx="4" fill="#0f1419" stroke="#30363d"/>
+<line x1="340" y1="108" x2="365" y2="108" stroke="#58a6ff" stroke-width="2.5"/>
+<text x="372" y="112" class="lbl">net Coulomb 1s</text>
+<line x1="340" y1="126" x2="365" y2="126" stroke="#f78166" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="372" y="130" class="lbl">Jaynes exp(-lam r)</text>
+<rect x="564" y="50" width="532" height="320" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="580" y="72" class="sub">2. Amplitude overlap F = sum sqrt(p * p_1s)</text>
+<text x="747" y="109" text-anchor="end" class="lbl">walk_30_fwd (plain)</text>
+<rect x="755" y="97" width="101.7" height="16" rx="3" fill="#8b949e"/>
+<text x="862.7" y="109" class="lbl">0.3506</text>
+<text x="747" y="141" text-anchor="end" class="lbl">walk_30_sym (plain)</text>
+<rect x="755" y="129" width="147.8" height="16" rx="3" fill="#8b949e"/>
+<text x="908.8" y="141" class="lbl">0.5097</text>
+<text x="747" y="173" text-anchor="end" class="lbl">walk_day_fwd (plain)</text>
+<rect x="755" y="161" width="260.9" height="16" rx="3" fill="#a371f7"/>
+<text x="1021.9" y="173" class="lbl">0.8997</text>
+<text x="747" y="205" text-anchor="end" class="lbl">walk_day_sym (plain)</text>
+<rect x="755" y="193" width="264.4" height="16" rx="3" fill="#a371f7"/>
+<text x="1025.4" y="205" class="lbl">0.9117</text>
+<text x="747" y="237" text-anchor="end" class="lbl">Jaynes uniform <r></text>
+<rect x="755" y="225" width="287.1" height="16" rx="3" fill="#58a6ff"/>
+<text x="1048.1" y="237" class="lbl">0.9900</text>
+<text x="747" y="269" text-anchor="end" class="lbl">Jaynes + walk_day_fwd</text>
+<rect x="755" y="257" width="279.8" height="16" rx="3" fill="#3fb950"/>
+<text x="1040.8" y="269" class="lbl">0.9649</text>
+<text x="747" y="301" text-anchor="end" class="lbl">Jaynes + walk_day_sym</text>
+<rect x="755" y="289" width="284.1" height="16" rx="3" fill="#3fb950"/>
+<text x="1045.1" y="301" class="lbl">0.9797</text>
+<text x="747" y="333" text-anchor="end" class="lbl">Quantum T_walk + lam r</text>
+<rect x="755" y="321" width="275.7" height="16" rx="3" fill="#f0883e"/>
+<text x="1036.7" y="333" class="lbl">0.9505</text>
+<rect x="24" y="390" width="520" height="346" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="40" y="412" class="sub">3. Lens coset (0,0) vs others across a_B (explains 0.342 / 0.219)</text>
+<line x1="65" y1="435" x2="65" y2="685" class="axis"/>
+<line x1="65" y1="685" x2="520" y2="685" class="axis"/>
+<line x1="65" y1="629.4" x2="520" y2="629.4" class="grid"/>
+<text x="57" y="633.4" text-anchor="end" class="muted">0.20</text>
+<line x1="65" y1="601.7" x2="520" y2="601.7" class="grid"/>
+<text x="57" y="605.7" text-anchor="end" class="muted">0.25</text>
+<line x1="65" y1="546.1" x2="520" y2="546.1" class="grid"/>
+<text x="57" y="550.1" text-anchor="end" class="muted">0.35</text>
+<line x1="65" y1="490.6" x2="520" y2="490.6" class="grid"/>
+<text x="57" y="494.6" text-anchor="end" class="muted">0.45</text>
+<polyline fill="none" stroke="#f78166" stroke-width="2.5" points="97.5,255.5 227.5,550.6 357.5,597.5 487.5,600.9"/>
+<polyline fill="none" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="5,3" points="97.5,619.5 227.5,612.8 357.5,604.2 487.5,602.4"/>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.2" points="97.5,717.1 227.5,618.7 357.5,603.0 487.5,601.9"/>
+<text x="97.5" y="703" text-anchor="middle" class="muted">a_B=2</text>
+<circle cx="97.5" cy="255.5" r="3.5" fill="#f78166"/>
+<circle cx="97.5" cy="619.5" r="3.2" fill="#3fb950"/>
+<circle cx="97.5" cy="717.1" r="3.2" fill="#58a6ff"/>
+<text x="227.5" y="703" text-anchor="middle" class="muted">a_B=4</text>
+<circle cx="227.5" cy="550.6" r="3.5" fill="#f78166"/>
+<circle cx="227.5" cy="612.8" r="3.2" fill="#3fb950"/>
+<circle cx="227.5" cy="618.7" r="3.2" fill="#58a6ff"/>
+<text x="357.5" y="703" text-anchor="middle" class="muted">a_B=6</text>
+<circle cx="357.5" cy="597.5" r="3.5" fill="#f78166"/>
+<circle cx="357.5" cy="604.2" r="3.2" fill="#3fb950"/>
+<circle cx="357.5" cy="603.0" r="3.2" fill="#58a6ff"/>
+<text x="487.5" y="703" text-anchor="middle" class="muted">a_B=8</text>
+<circle cx="487.5" cy="600.9" r="3.5" fill="#f78166"/>
+<circle cx="487.5" cy="602.4" r="3.2" fill="#3fb950"/>
+<circle cx="487.5" cy="601.9" r="3.2" fill="#58a6ff"/>
+<rect x="295" y="445" width="220" height="62" rx="4" fill="#0f1419" stroke="#30363d"/>
+<line x1="305" y1="461" x2="330" y2="461" stroke="#f78166" stroke-width="2.5"/><text x="336" y="465" class="lbl">1s coset (0,0) full</text>
+<line x1="305" y1="479" x2="330" y2="479" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="5,3"/><text x="336" y="483" class="lbl">1s (0,0) without r=0</text>
+<line x1="305" y1="497" x2="330" y2="497" stroke="#58a6ff" stroke-width="2.2"/><text x="336" y="501" class="lbl">1s coset (0,1)/(1,0)/(1,1)</text>
+<rect x="564" y="390" width="532" height="346" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="580" y="412" class="sub">4. Second constraint candidates for 2p shapes and 1:3</text>
+<text x="580" y="446" class="muted">Candidate</text>
+<text x="735" y="446" class="muted">Deg</text>
+<text x="780" y="446" class="muted">2p</text>
+<text x="835" y="446" class="muted">Sign</text>
+<text x="885" y="446" class="muted">1:3</text>
+<text x="925" y="446" class="muted">Outcome</text>
+<line x1="580" y1="454" x2="1080" y2="454" class="axis"/>
+<text x="580" y="482" class="lbl">dipole <x_a></text>
+<text x="735" y="482" class="lbl">6</text>
+<text x="780" y="482" class="lbl">NO</text>
+<text x="835" y="482" class="lbl">NO</text>
+<text x="885" y="482" class="lbl">NO</text>
+<text x="925" y="482" class="lbl">fails (single side)</text>
+<line x1="580" y1="496" x2="1080" y2="496" class="grid"/>
+<text x="580" y="528" class="lbl">quadrupole + <ln r></text>
+<text x="735" y="528" class="lbl">3</text>
+<text x="780" y="528" class="lbl">density</text>
+<text x="835" y="528" class="lbl">NO</text>
+<text x="885" y="528" class="lbl">NO</text>
+<text x="925" y="528" class="lbl">partial (F=0.942)</text>
+<line x1="580" y1="542" x2="1080" y2="542" class="grid"/>
+<text x="580" y="574" class="lbl">screen V5 phase</text>
+<text x="735" y="574" class="lbl">5</text>
+<text x="780" y="574" class="lbl">NO</text>
+<text x="835" y="574" class="lbl">NO</text>
+<text x="885" y="574" class="lbl">NO</text>
+<text x="925" y="574" class="lbl">fails (Z_5 at m=(1,1,1,0))</text>
+<line x1="580" y1="588" x2="1080" y2="588" class="grid"/>
+<text x="580" y="620" class="lbl">tick odd half D</text>
+<text x="735" y="620" class="lbl">2</text>
+<text x="780" y="620" class="lbl">NO</text>
+<text x="835" y="620" class="lbl">NO</text>
+<text x="885" y="620" class="lbl">NO</text>
+<text x="925" y="620" class="lbl">fails (0 on lepton axis)</text>
+<line x1="580" y1="634" x2="1080" y2="634" class="grid"/>
+<text x="580" y="666" class="lbl">quantum L^2 / parity</text>
+<text x="735" y="666" class="lbl">3</text>
+<text x="780" y="666" class="lbl">YES</text>
+<text x="835" y="666" class="lbl">YES</text>
+<text x="885" y="666" class="lbl">NO</text>
+<text x="925" y="666" class="lbl">2p OK (F=0.995)</text>
+<line x1="580" y1="680" x2="1080" y2="680" class="grid"/>
+</svg>

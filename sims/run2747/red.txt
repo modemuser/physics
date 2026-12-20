@@ -1,0 +1,17 @@
+FAIL test_target_the_star_map_is_galois_conjugation
+FAIL test_the_galois_swap_is_an_element_of_e8s_weyl_group
+FAIL test_target_the_two_planes_are_each_others_window
+FAIL test_target_each_depths_density_is_its_windows_area
+FAIL test_target_the_density_is_penroses_rhombus_tiling
+ok test_target_an_edge_changes_the_index_by_one
+FAIL test_target_the_depths_carry_georgi_glashows_multiplets
+FAIL test_target_the_three_fold_plane_is_a_hexagonal_crystal
+FAIL test_target_the_two_lines_are_one_dimensional_crystals
+FAIL test_target_the_four_clocks_are_glued_by_a_group_of_order_thirty
+FAIL test_target_the_whole_screen_is_one_model_set
+xfail test_target_the_whole_screen_is_a_product -- the glue Z/5 ties the depth to the V_4 coset: a shown point's screen part with another shown point's V_4 part is not in E8 (run 2747)
+FAIL test_target_the_peaks_are_the_windows_fourier_transforms
+FAIL test_target_the_peaks_sit_on_a_decagonal_module
+FAIL test_target_the_laue_symmetry_is_ten_fold_with_mirrors
+FAIL test_target_the_strong_peaks_scale_by_phi
+xfail test_target_the_intensities_are_decagonal_al_ni_cos -- no public table of decagonal Al-Ni-Co's measured reflections in physics.data (one search found Weber et al. 2008, 835 unique reflections, not as a public table); positions and symmetry are tested above (run 2747)

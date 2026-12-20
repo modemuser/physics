@@ -1,6 +1,6 @@
 """The registry: check it, search it, draw the map.  See registry/README.md."""
 import sys, os, re, json, glob, collections
-root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+root = os.environ.get('REGISTRY_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN = root + '/src/lean'   # the Lean libraries; records cite their files as Physics/..., relative to this folder (lakefile.toml: srcDir)
 DOCS = root + '/docs'   # the generated Markdown indexes (MAP.md, MAP-old.md, ESTABLISHED.md, SPINE-INDEX.md) and PREMISES.md
 SITE = root + '/site'   # the generated pages, as GitHub Pages serves them (not tracked; tools/build_site.sh)
@@ -10,7 +10,7 @@ def lean_path(ref):
 ROPES = [('BOT', 'bottom', 'The bottom: bits, ticks, the event of two, the net'), ('STA', 'statics', 'Gravity at rest'),
          ('EIN', 'einstein', 'Einstein in time'),
          ('QUA', 'quantum', 'Quantum'), ('WAL', 'wall', 'The wall and the region'), ('MAT', 'matter', 'Matter, charge, the tower'),
-         ('COS', 'cosmology', 'Cosmology: the world as a whole, its beginning and its end (no comparison with measurements yet)'),
+         ('COS', 'cosmology', 'Cosmology: the universe as a whole, its beginning and its end (no comparison with measurements yet)'),
          ('PRJ', 'project', 'Papers, cleanup, tooling'),
          # The bridges from the clean crystal to the old one (27 to 28 Nov), archived on the old map; ids stay CRY-nnn.
          ('REB', 'rebase', 'Bridges from the clean crystal to the old one (archived 28 Nov; ids CRY-nnn)')]
@@ -151,7 +151,7 @@ def check(allow_branch_placeholders=False):
         if i in seen: err(r, f'id also at {seen[i]}')
         seen[i] = r['_where']
         code = dict((b, a) for a, b, _ in ALL_ROPES).get(r.get('rope'))
-        id_ok = bool(re.fullmatch('(' + '|'.join(c for c, _, _ in ALL_ROPES) + r'|BOD)-\d{3,4}', i))
+        id_ok = bool(re.fullmatch('(' + '|'.join(c for c, _, _ in ALL_ROPES) + r'|BOD|ONE)-\d{3,4}', i))
         is_placeholder = bool(re.fullmatch(r'(?:[A-Z]+-NEW-\d+|DRAFT-[A-Za-z0-9_-]+|N\d+-\d+(?:-\d+)?)', i))
         if not code: err(r, 'unknown rope')
         elif not id_ok and not (allow_branch_placeholders and is_placeholder):
@@ -276,19 +276,21 @@ def check(allow_branch_placeholders=False):
     print(f'{len(recs)} records checked; {bad} problems'); return bad
 def find(words, limit=25):
     ws = [w.lower() for w in words]; out = []
-    for r in load('all'):
+    for idx, r in enumerate(load('all')):
         text = json.dumps({k: v for k, v in r.items() if k != '_where'}, ensure_ascii=False).lower()
         hit = sum(w in text for w in ws)
-        if hit * 2 >= len(ws): out.append((hit, r))
-    out.sort(key=lambda x: -x[0])
+        if hit * 2 >= len(ws): out.append((hit, r.get('date') or '', idx, r))
+    out.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
     print(f'{len(out)} records hold at least half of: {", ".join(ws)}')
-    for hit, r in out[:limit]:
-        src = ' '.join(r.get('lean', [])[:3] + [f'run {n}' for n in r.get('runs', [])[:4]])
+    for hit, _date, _idx, r in out[:limit]:
+        lean, runs = r.get('lean') or [], r.get('runs') or []
+        lean, runs = ([lean] if isinstance(lean, str) else list(lean)), ([runs] if isinstance(runs, (str, int)) else list(runs))
+        src = ' '.join(lean[:3] + [f'run {n}' for n in runs[:4]])
         print(f"  [{hit}/{len(ws)}] {r['id']} {MARK.get(r['status'], '?')} {r['status']}: {r['title']}. {r['statement']}" + (f"  ({src})" if src else '') + (f"  OPEN: {r['open']}" if r.get('open') else ''))
 def next_id(rope):
-    code = dict((b, a) for a, b, _ in ALL_ROPES).get(rope) or rope.upper()
-    nums = [int(r['id'][4:]) for r in load('all') if r['id'].startswith(code)]
-    print(f'{code}-{max(nums, default=0) + 1:03d}')
+    # since the ONE series (19 Dec) a new record of any rope takes the next ONE-nnn; earlier series keep their ids
+    nums = [int(r['id'][4:]) for r in load('all') if re.fullmatch(r'ONE-\d{3,4}', r['id'])]
+    print(f'ONE-{max(nums, default=0) + 1:03d}')
 def make_map():
     cols, recs, _ = placed(); by = collections.defaultdict(list)
     for r in recs: by[r['_col']].append(r)
@@ -516,8 +518,15 @@ def make_html():
     os.makedirs(SITE, exist_ok=True); open(SITE + '/' + out, 'w').write(tpl.replace('/*DATA*/', json.dumps(data, ensure_ascii=False).replace('</', '<\\/')))
     print(f'site/{out} written: {len(recs)} records')
 if __name__ == '__main__':
-    cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
-    if cmd == 'check': sys.exit(1 if check(allow_branch_placeholders=('--branch' in sys.argv[2:])) else 0)
+    argv = sys.argv[1:]
+    if '--root' in argv:
+        ri = argv.index('--root')
+        root = os.path.abspath(argv[ri + 1])
+        LEAN, DOCS, SITE = root + '/src/lean', root + '/docs', root + '/site'
+        argv = argv[:ri] + argv[ri + 2:]
+    cmd = argv[0] if argv else 'check'
+    rest = argv[1:]
+    if cmd == 'check': sys.exit(1 if check(allow_branch_placeholders=('--branch' in rest)) else 0)
     elif cmd == 'map':
         g = globals()
         for w in ('old', 'new'):
@@ -525,7 +534,7 @@ if __name__ == '__main__':
         g['WHICH'] = 'new'; make_established()   # ESTABLISHED.md: everything green, the named laws and the established results (10 Dec 2026)
         import subprocess
         for w in ('old', 'new'):
-            subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/crystal.html written' if w == 'new' else 'site/crystal-old.html written')
-        subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/one-map.html: old and new maps through time, four zooms, the structure as drawn each day
-    elif cmd == 'find': find(sys.argv[2:])
-    elif cmd == 'next': next_id(sys.argv[2])
+            subprocess.run([sys.executable, root + '/scripts/crystal.py', w], stdout=subprocess.DEVNULL); print('site/proofs.html written' if w == 'new' else 'site/proofs-old.html written')
+        subprocess.run([sys.executable, root + '/scripts/one_map.py'])    # site/progress.html: earlier and current records through time, four zooms, the structure as drawn each day
+    elif cmd == 'find': find(rest)
+    elif cmd == 'next': next_id(rest[0])

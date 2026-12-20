@@ -1,0 +1,11 @@
+RED  test_the_machine_is_three_things -- AssertionError 
+RED  test_the_holon_is_a_thin_wrapper_of_the_algebra -- ModuleNotFoundError No module named 'physics.machine.holon'
+RED  test_one_name_for_the_screen -- AssertionError 
+RED  test_no_retired_name_in_code_or_text -- AssertionError 114 files, 1474 uses: ['HOW-IT-WAS-MADE.md', 'paper/answers.tex', 'paper/book.tex', 'paper/book/a-frame-the-holon/one-e8-at-every-place.tex', 'paper/book/atomic-and-nuclear-physics/nucleus-in-units-of-e8.tex', 'paper/book/cosmology-the-world-as-a-whole/billiard-and-the-beginning.tex', 'paper/book/cosmology-the-world-as-a-whole/cosmology-targets.tex', 'paper/book/cosmology-the-world-as-a-whole/open
+RED  test_no_retired_name_in_a_file_name -- AssertionError 8 paths: ['src/python/physics/machine/world.py', 'src/python/physics/machine/plate.py', 'src/python/physics/modem/world_meetings.py', 'src/python/physics/modem/meeting_plate.py', 'src/python/physics/tests/machine/test_world.py', 'src/python/physics/tests/machine/test_plate.py', 'src/python/physics/tests/collision/test_plate_guards.py', 'paper/book/cosmology-the-world-as-a-whole']
+RED  test_the_package_root_is_split_four_ways -- AssertionError 
+Traceback (most recent call last):
+  File "<scratch>/wt_move2/sims/run2759/probe.py", line 7, in <module>
+    for k, f in vars(m).items():
+                ~~~~~~~~~~~~~^^
+RuntimeError: dictionary changed size during iteration

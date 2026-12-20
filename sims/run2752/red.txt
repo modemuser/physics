@@ -1,0 +1,75 @@
+FAIL test_the_frame_scale_puts_the_ring_above_the_z_prime_limits
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_the_frame_scale_keeps_rho_within_the_pdg
+AttributeError: module 'physics.machine.condensate' has no attribute 'with_ring'
+FAIL test_the_day_scale_puts_the_ring_above_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_frame_over_day_puts_the_ring_above_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_the_frame_as_u_squared_puts_the_ring_above_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_the_hinge_puts_the_ring_above_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_the_stretch_puts_the_ring_above_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_phi_per_level_puts_the_ring_above_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+FAIL test_the_coxeter_ratio_puts_the_ring_above_the_floor
+TypeError: unsupported operand type(s) for /: 'NoneType' and 'int'
+FAIL test_the_meetings_put_the_ring_above_the_floor_and_keep_rho
+AttributeError: module 'physics.machine.condensate' has no attribute 'lightest_ring_mass'
+xfail test_the_structure_forces_one_scale -- two readings pass, the frame (u/v = 120) and the meetings of the hinge's couplings (m/m_Z = 6.5e10 to 1.7e14), and the frame passes as u/v but not as u^2/v^2: the structure does not force one
+FAIL test_some_tick_orbit_carries_no_lepton_number
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbits'. Did you mean: 'orbit'?
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbits'. Did you mean: 'orbit'?
+xfail test_a_vacuum_of_higgs_shaped_roots_does_not_mix_the_z_with_the_ring -- the Z-ring block of a root v is p_v r_v^T, the same for v and -v; the six Higgs-shaped roots' ring parts all have a positive product with their mean, so no weights >= 0 on the twelve Higgs-shaped roots (and their opposites) make it vanish
+FAIL test_b_minus_l_is_unseen_by_every_root_that_keeps_b_and_l
+AttributeError: module 'physics.machine.condensate' has no attribute 'rank_of'
+xfail test_a_heavy_ring_keeps_lepton_number -- a vacuum keeping L (every root L = 0, and B = 0) leaves B - L unseen: 4 massless Cartan directions, the photon, two gluons and B - L: L kept and every other neutral direction heavy exclude each other
+FAIL test_the_rings_lepton_number
+AttributeError: module 'physics.machine.condensate' has no attribute 'orbits'. Did you mean: 'orbit'?
+FAIL test_the_five_roots_are_one_doublet_at_five_places
+AttributeError: module 'physics.machine.condensate' has no attribute 'fixes'
+FAIL test_the_orbit_vacuum_is_one_doublets_neutral_member
+AttributeError: module 'physics.machine.condensate' has no attribute 'raised'
+FAIL test_every_broken_ring_generator_is_eaten
+AttributeError: module 'physics.machine.condensate' has no attribute 'with_ring'
+FAIL test_the_ring_gauged_whole_leaves_no_extra_massless_boson
+AttributeError: module 'physics.machine.condensate' has no attribute 'with_ring'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'with_ring'
+FAIL test_one_doublet_and_the_ring_gauged_whole_clear_the_floor
+AttributeError: module 'physics.machine.condensate' has no attribute 'with_ring'
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: module 'physics.machine.condensate' has no attribute 'with_ring'

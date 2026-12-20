@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="370" viewBox="0 0 1110 370">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1b222c; }
+  .title { font-size: 14px; font-weight: 700; }
+  .sub { font-size: 11px; fill: #4a5568; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+</style>
+<rect x="0" y="0" width="1110" height="370" fill="#fbfcfe"/>
+<rect x="16" y="16" width="346" height="338" rx="8" fill="#ffffff" stroke="#d9e2ec"/>
+<text x="32" y="40" class="title">1. Proton Colour Singlet on V3</text>
+<text x="32" y="57" class="sub">sum(P3) = 0 -> lepton axis; 3 pairwise gluon brackets</text>
+<circle cx="189.0" cy="175.0" r="82.0" fill="none" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+<line x1="189.0" y1="93.0" x2="260.0" y2="216.0" stroke="#475569" stroke-width="2.2"/>
+<text x="224.5" y="149.5" text-anchor="middle" style="font-size:10px;fill:#64748b">+/-g</text>
+<line x1="260.0" y1="216.0" x2="118.0" y2="216.0" stroke="#475569" stroke-width="2.2"/>
+<text x="189.0" y="211.0" text-anchor="middle" style="font-size:10px;fill:#64748b">+/-g</text>
+<line x1="118.0" y1="216.0" x2="189.0" y2="93.0" stroke="#475569" stroke-width="2.2"/>
+<text x="153.5" y="149.5" text-anchor="middle" style="font-size:10px;fill:#64748b">+/-g</text>
+<circle cx="189.0" cy="175.0" r="5" fill="#0f172a"/>
+<text x="197.0" y="179.0" class="sub">P3=0</text>
+<circle cx="189.0" cy="93.0" r="12" fill="#dc2626"/>
+<text x="189.0" y="75.0" text-anchor="middle" class="mono">q0: Q(-1/3)</text>
+<circle cx="260.0" cy="216.0" r="12" fill="#16a34a"/>
+<text x="260.0" y="240.0" text-anchor="middle" class="mono">q1: ubar(2/3)</text>
+<circle cx="118.0" cy="216.0" r="12" fill="#2563eb"/>
+<text x="118.0" y="240.0" text-anchor="middle" class="mono">q2: ubar(2/3)</text>
+<text x="32" y="315" class="mono">round(sum) = (-2, -2, -2, 1), s_perp = 0.0</text>
+<text x="32" y="333" class="mono">R0 = sqrt(2/3), side = sqrt(2); tick W turns 120 deg</text>
+<rect x="382" y="16" width="346" height="338" rx="8" fill="#ffffff" stroke="#d9e2ec"/>
+<text x="398" y="40" class="title">2. Top-Down Carry-Down Audit</text>
+<text x="398" y="57" class="sub">Quantum 1s/2p (left) vs Discrete 4-holon core (right)</text>
+<rect x="398" y="74" width="110" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="453" y="94" text-anchor="middle" class="mono">lens^-1</text>
+<rect x="520" y="74" width="92" height="32" rx="4" fill="#dc2626" opacity="0.88"/>
+<text x="566" y="94" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">BREAKS</text>
+<rect x="622" y="74" width="90" height="32" rx="4" fill="#16a34a" opacity="0.88"/>
+<text x="667" y="94" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">4-HOLON OK</text>
+<rect x="398" y="122" width="110" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="453" y="142" text-anchor="middle" class="mono">screen</text>
+<rect x="520" y="122" width="92" height="32" rx="4" fill="#dc2626" opacity="0.88"/>
+<text x="566" y="142" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">BREAKS</text>
+<rect x="622" y="122" width="90" height="32" rx="4" fill="#16a34a" opacity="0.88"/>
+<text x="667" y="142" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">4-HOLON OK</text>
+<rect x="398" y="170" width="110" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="453" y="190" text-anchor="middle" class="mono">projection^-1</text>
+<rect x="520" y="170" width="92" height="32" rx="4" fill="#16a34a" opacity="0.88"/>
+<text x="566" y="190" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">HOLDS*</text>
+<rect x="622" y="170" width="90" height="32" rx="4" fill="#16a34a" opacity="0.88"/>
+<text x="667" y="190" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">4-HOLON OK</text>
+<rect x="398" y="218" width="110" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="453" y="238" text-anchor="middle" class="mono">demodulation</text>
+<rect x="520" y="218" width="92" height="32" rx="4" fill="#dc2626" opacity="0.88"/>
+<text x="566" y="238" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">BREAKS</text>
+<rect x="622" y="218" width="90" height="32" rx="4" fill="#16a34a" opacity="0.88"/>
+<text x="667" y="238" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">4-HOLON OK</text>
+<rect x="398" y="266" width="110" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="453" y="286" text-anchor="middle" class="mono">machine</text>
+<rect x="520" y="266" width="92" height="32" rx="4" fill="#dc2626" opacity="0.88"/>
+<text x="566" y="286" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">BREAKS</text>
+<rect x="622" y="266" width="90" height="32" rx="4" fill="#16a34a" opacity="0.88"/>
+<text x="667" y="286" text-anchor="middle" style="fill:#ffffff;font-size:11px;font-weight:700">4-HOLON OK</text>
+<text x="398" y="330" class="sub">*First break for 1s/2p: lens^-1 (4 cosets needed); *projection^-1</text>
+<text x="398" y="344" class="sub">holds pointwise for integer m, then breaks at demod/machine.</text>
+<rect x="748" y="16" width="346" height="338" rx="8" fill="#ffffff" stroke="#d9e2ec"/>
+<text x="764" y="40" class="title">3. One-Scale Test: Single-k Ratio Misses</text>
+<text x="764" y="57" class="sub">Lambda (8.78% cov) &amp; Lambda+Sigma (16.55% cov in 1..10^4)</text>
+<text x="764" y="95" class="mono">Target alpha^-1</text>
+<text x="764" y="110" class="mono" style="fill:#0f172a;font-weight:700">137.0360</text>
+<text x="764" y="131" class="mono">  L-only k=3 ((2phi^2)^k)</text>
+<text x="764" y="146" class="mono" style="fill:#dc2626;font-weight:700">143.55 (+4.76%) MISS</text>
+<text x="764" y="167" class="mono">  L+S k=8 ((3/phi)^k)</text>
+<text x="764" y="182" class="mono" style="fill:#dc2626;font-weight:700">139.66 (+1.91%) MISS</text>
+<text x="764" y="203" class="mono">Target m_p/m_e</text>
+<text x="764" y="218" class="mono" style="fill:#0f172a;font-weight:700">1836.1527</text>
+<text x="764" y="239" class="mono">  L-only/L+S k=-28 ((2/phi^2)^k)</text>
+<text x="764" y="254" class="mono" style="fill:#dc2626;font-weight:700">1881.34 (+2.46%) MISS</text>
+<text x="764" y="275" class="mono">Best shared k=7</text>
+<text x="764" y="290" class="mono" style="fill:#b45309;font-weight:700">2^k=128.0, 3^k=2187.0 MISS</text>
+<text x="764" y="325" class="sub">Triangle R(k)/L_e = (sqrt(5)/3)*2^k (exact -2 vs 1 lens step)</text>
+</svg>

@@ -1,0 +1,13 @@
+passing roots: {'keep_kind': 20, 'change_kind': 2}
+carriers of a mover: {1: Fraction(0, 1), 2: Fraction(0, 1), 3: Fraction(0, 1), 5: Fraction(2, 1)}  of W: {1: Fraction(0, 1), 2: Fraction(2, 1), 3: Fraction(0, 1), 5: Fraction(0, 1)}
+carriers of H: {1: Fraction(30, 1), 2: Fraction(0, 1), 3: Fraction(0, 1), 5: Fraction(0, 1)}
+movers on the links: {(0, 0, 0, 0)}
+pp {'null'}
+nn {'null'}
+pn {'time-like'}
+d (-1, -1, -1, 0) norm -6 = -6ZN -6
+t (-2, -2, -2, 1) norm -12 = -6ZN -12
+He3 (-1, -1, -1, -1) norm -12 = -6ZN -12
+He4 (-2, -2, -2, 0) norm -24 = -6ZN -24
+Li6 (-3, -3, -3, 0) norm -54 = -6ZN -54
+O16 (-8, -8, -8, 0) norm -384 = -6ZN -384

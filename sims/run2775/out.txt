@@ -1,0 +1,33 @@
+obvious table
+  out from the hub {'order': (4, 2, 3, 1, 5, 6, 7, 8, 0), 'same classes': True, 'day vector': (3, 6, 8, 15, 10, 6, 3, 1), 'written names wrong': 0, 'hypercharge misses': 0, 'stack sign': 1, 'sources': (4,), 'sinks': (0, 1, 2)}
+  bipartite {'order': (0, 2, 3, 1, 5, 4, 7, 6, 8), 'same classes': False, 'day vector': (1, 0, 0, 3, 0, 2, 0, 1), 'written names wrong': 210, 'hypercharge misses': 210, 'stack sign': -1, 'sources': (0, 2, 3, 5, 7), 'sinks': (1, 4, 6, 8)}
+  literal (out from node 8) {'order': (8, 0, 7, 6, 5, 4, 2, 3, 1), 'same classes': False, 'day vector': (-5, -6, -8, -9, -5, -2, 0, 1), 'written names wrong': 216, 'hypercharge misses': 216, 'stack sign': 1, 'sources': (8,), 'sinks': (0, 1, 2)}
+  in to the closing node {'order': (1, 2, 3, 4, 5, 6, 7, 8, 0), 'same classes': False, 'day vector': (7, 9, 12, 15, 10, 6, 3, 1), 'written names wrong': 180, 'hypercharge misses': 180, 'stack sign': 1, 'sources': (1, 2), 'sinks': (0,)}
+per kind (same / other roots / other count / conjugate's roots), out of 256
+  L      n= 20 2 254 0 0
+  Lbar   n= 20 2 254 0 0
+  Q      n= 30 2 254 0 0
+  Qbar   n= 30 2 254 0 0
+  W      n=  2 32 224 0 0
+  X      n= 12 2 254 0 0
+  d      n= 30 2 254 0 0
+  d^c    n= 30 2 254 0 0
+  e      n=  5 2 254 0 0
+  e^c    n=  5 2 254 0 0
+  gluon  n=  6 8 248 0 0
+  ring   n= 20 2 254 0 0
+  u      n= 15 2 254 0 0
+  u^c    n= 15 2 254 0 0
+written kinds split across classes [(0, 2), (9, 2), (12, 12), (13, 240)] std: 0
+rings inside one written kind [(0, 220), (1, 28), (2, 4), (5, 2), (23, 2)] std: 23
+written names wrong [(0, 2), (114, 8), (166, 6), (168, 4), (180, 10), (188, 2), (194, 4), (198, 14), (200, 8), (202, 4), (208, 20), (210, 16), (212, 12), (214, 16), (216, 22), (218, 18), (220, 40), (222, 16), (224, 22), (226, 12)] std: 0
+fewest split: (0, 1, 2, 3, 8, 7, 6, 5, 4) 0
+most rings in one kind: (0, 1, 2, 3, 8, 7, 6, 5, 4) 23 [(0, 1, 2, 3, 8, 7, 6, 5, 4), (4, 2, 3, 1, 5, 6, 7, 8, 0)]
+partitions 128
+written -> order-own, root-orders, top 20: [(('Q', 'Qbar'), 1148), (('Qbar', 'Q'), 1148), (('d^c', 'd'), 1138), (('d', 'd^c'), 1138), (('d', 'Qbar'), 864), (('d^c', 'Q'), 864), (('d^c', 'Qbar'), 844), (('d', 'Q'), 844), (('Qbar', 'd^c'), 798), (('Q', 'd'), 798), (('Qbar', 'd'), 720), (('Q', 'd^c'), 720), (('ring', 'Q'), 644), (('ring', 'Qbar'), 644), (('ring', 'd^c'), 614), (('ring', 'd'), 614), (('Lbar', 'L'), 610), (('L', 'Lbar'), 610), (('Q', 'Lbar'), 598), (('Qbar', 'L'), 598)]
+conjugate swaps root-orders: 6616 of 52868
+<b,b_std> sign {-1: 122, 1: 128, 0: 6}
+<b,rho> sign {-1: 72, 1: 184}
+b all >=0 {False: 116, True: 140}
+stack*sign<b,b_std> {1: 125, -1: 125, 0: 6}
+closing root node0? sources has 0 {True: 128, False: 128}

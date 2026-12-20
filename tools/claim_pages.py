@@ -27,6 +27,7 @@ one page is built and written at a time. No JavaScript, no network.
 from __future__ import annotations
 
 import argparse
+import ast
 import collections
 import glob
 import html
@@ -36,31 +37,154 @@ import re
 import sys
 
 sys.dont_write_bytecode = True  # never leave __pycache__ in the tree it reads
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from book_pages import book_href  # noqa: E402  (the book is a page per chapter: links go to the page holding the anchor)
 
+try:
+    import site_common as _SC  # type: ignore[import-not-found]
+    PAGES_URL = _SC.SITE_BASE_URL
+except ImportError:
+    _SC = None  # type: ignore[assignment]
+    PAGES_URL = "https://physics.misera.org"
+try:
+    import site_words as _SW  # type: ignore[import-not-found]
+except ImportError:
+    _SW = None  # type: ignore[assignment]
+try:
+    import site_meta as _META  # type: ignore[import-not-found]
+except ImportError:
+    _META = None  # type: ignore[assignment]
 BASE_URL = "https://github.com/modemuser/physics/blob/main"
-PAGES_URL = "https://modemuser.github.io/physics"
 ID_RE = re.compile(r"\b([A-Z]{2,4}-\d+)\b")
+PLACEHOLDER_RE = re.compile(r"\b([A-Z]{2,4}-NEW-\d+)\b")
+LINK_ID_RE = re.compile(r"\b([A-Z]{2,4}-NEW-\d+|H-\d{3}|[A-Z]{2,4}-\d+)\b")
+
+
+def _map_tower(m):
+    w = m.group(0)
+    if w.isupper():
+        return "SERIES"
+    if w[0].isupper():
+        return "Series"
+    return "series"
+
+
+def _map_spine(m):
+    w = m.group(0)
+    pl = "s" if w.lower().endswith("s") else ""
+    if w.isupper():
+        return "BOOK" + ("S" if pl else "")
+    if w[0].isupper():
+        return "Book" + pl
+    return "book" + pl
+
+
+def _map_rope(m):
+    w = m.group(0)
+    pl = w.lower().endswith("s")
+    if w.isupper():
+        return "LINES OF WORK" if pl else "LINE OF WORK"
+    if w[0].isupper():
+        return "Lines of work" if pl else "Line of work"
+    return "lines of work" if pl else "line of work"
+
+
+PUBLIC_DROP_CI_RE = re.compile(r"\b(?:gates?|a\s+reading,\s*not\s+proven|not\s+shown|looks\s+like|not\s+derived)\b", re.I)
+PUBLIC_DROP_CS_RE = re.compile(r"\bNOR\b")
+PUBLIC_TOWER_RE = re.compile(r"\btower\b", re.I)
+PUBLIC_SPINE_RE = re.compile(r"\bspines?\b", re.I)
+PUBLIC_ROPE_RE = re.compile(r"\bropes?\b", re.I)
+PUBLIC_PROVEN_LEAN_RE = re.compile(r"\bproven\s+(?:whole\s+)?in\s+Lean\b(?!\s*4\b)", re.I)
+PUBLIC_EST_RES_RE = re.compile(r"\bestablished\s+(?:results?|targets?|observations?|diamonds?)\b", re.I)
+PUBLIC_THE_EST_RE = re.compile(r"\bthe\s+established\b", re.I)
+PUBLIC_EST_STATE_RE = re.compile(
+    r"\bestablished\s+(hollow|filled|open|reached|broken|different|evaded|undecided|in\s+part)\b",
+    re.I,
+)
+PUBLIC_DIAMOND_RE = re.compile(r"\bdiamonds?\b", re.I)
+PUBLIC_HOLLOW_RE = re.compile(r"\bhollow\b", re.I)
+PUBLIC_FILLED_RE = re.compile(
+    r"\bfilled\b(?!\s+(?:ball|balls|shell|shells|subshell|subshells|orbital|orbitals|band|bands)\b)",
+    re.I,
+)
+PUBLIC_SQUARE_MARK_RE = re.compile(r"\b(?:hollow|filled|rounded|small|empty|open|green)\s+squares?\b", re.I)
+_EST_STATE_FALLBACK = {
+    "filled": "reached",
+    "escaped": "escaped",
+    "part": "partly reached",
+    "in part": "partly reached",
+    "different": "differs",
+    "evaded": "no-go evaded",
+    "not_evaded": "no-go holds",
+    "not evaded": "no-go holds",
+    "undecided": "undecided",
+    "not decided": "undecided",
+    "broken": "contradicted",
+    "hollow": "open",
+}
+
+
+def est_state_label(st):
+    key = str(st or "hollow").strip()
+    if _SW is not None:
+        try:
+            return _SW.sw(f"st.obs_{key}")
+        except KeyError:
+            pass
+    return _EST_STATE_FALLBACK.get(key, key.replace("_", " "))
+
+
+def _cap_like(src, dst):
+    if src and src[0].isupper():
+        return dst[0].upper() + dst[1:]
+    return dst
+HTML_STATUS_MEANING = {
+    "proven": "a Lean theorem is cited; check that the theorem states what the title says, and read its limits below",
+    "adopted": "an assumption taken on as part of the model",
+    "put-in": "an assumption put in and counted in the ledger",
+    "open": "open; a debt, question or lead",
+}
+
+
+def is_new_map(r):
+    fn = r.get("_file")
+    if fn:
+        return os.path.basename(fn) == "crystal.jsonl"
+    return str(r.get("id", "")).startswith("CRY-")
 REST_RE = re.compile(r"\*\*Rests on:\*\* ([A-Z, ]+)\.")  # as scripts/premises.py reads it
 SLIM_KEYS = ("id", "title", "status", "direction", "date", "section", "also_in_sections", "cluster", "rung",
              "corrected_by", "superseded", "see", "importance", "weight", "kind", "open_class")
 STATUS_LABEL = {
-    "proven": "proven in Lean", "computed": "computed", "by-hand": "by hand", "adopted": "adopted",
+    "proven": (_SW.sw("om.proven") if _SW is not None else "proven"),
+    "computed": "computed", "by-hand": "by hand", "adopted": "adopted",
     "put-in": "put in", "open": "open", "parked": "parked", "failed": "failed", "withdrawn": "withdrawn",
     "settled": "settled",
 }
 CSS = """\
-:root { --ink: #1d1d1f; --mute: #5f6368; --rule: #dcdcdc; --bg: #fdfdfb; --code: #f3f3ef; --link: #1a4f8b;
-  --warn: #9a3412; --warnbg: #fff4ec; --ok: #166534; }
+:root { --ink: #1c1b19; --mute: #6b675f; --rule: #dcd8cf; --bg: #fbfaf7; --panel: #f3f0e9;
+  --code: #f0ede5; --link: #8f4f12; --warn: #9a3412; --warnbg: #fff4ec; --ok: #166534;
+  --okbg: #dcfce7; --comp: #1e3a8a; --compbg: #e0ecff; --put: #6b21a8; --putbg: #f3e8ff;
+  --statbg: #ececec; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e8e6e1; --mute: #9a968d; --rule: #33333b; --bg: #16161a; --panel: #1e1e24;
+    --code: #23232b; --link: #e6ad72; --warn: #f0946d; --warnbg: #2a1d17; --ok: #6ee7b7;
+    --okbg: #142a1f; --comp: #93c5fd; --compbg: #172554; --put: #d8b4fe; --putbg: #2e1065;
+    --statbg: #2a2a33;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e8e6e1; --mute: #9a968d; --rule: #33333b; --bg: #16161a; --panel: #1e1e24;
+  --code: #23232b; --link: #e6ad72; --warn: #f0946d; --warnbg: #2a1d17; --ok: #6ee7b7;
+  --okbg: #142a1f; --comp: #93c5fd; --compbg: #172554; --put: #d8b4fe; --putbg: #2e1065;
+  --statbg: #2a2a33;
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.55 Georgia, "Times New Roman", serif; }
 main { max-width: 52rem; margin: 0 auto; padding: 0 1.2rem 4rem; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-nav.top { border-bottom: 1px solid var(--rule); font: 14px/1.4 system-ui, sans-serif; padding: .6rem 1.2rem;
-  background: #f6f6f2; }
-nav.top a { margin-right: 1.1rem; }
-nav.top .here { color: var(--mute); float: right; }
 h1 { font-size: 1.35rem; line-height: 1.35; margin: 1.4rem 0 .6rem; font-weight: normal; }
 h1 .id { font: bold 1.1rem system-ui, sans-serif; display: block; color: var(--mute); margin-bottom: .2rem; }
 h2 { font: 600 1.02rem system-ui, sans-serif; margin: 2rem 0 .5rem; padding-bottom: .2rem;
@@ -71,13 +195,14 @@ dl.facts { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem 1rem; mar
 dl.facts dt { color: var(--mute); }
 dl.facts dd { margin: 0; }
 .status { font: 600 13px system-ui, sans-serif; padding: .05rem .45rem; border-radius: .25rem;
-  background: #ececec; white-space: nowrap; }
-.s-proven { background: #dcfce7; color: var(--ok); }
-.s-computed { background: #e0ecff; color: #1e3a8a; }
+  background: var(--statbg); white-space: nowrap; }
+.s-proven { background: var(--okbg); color: var(--ok); }
+.s-computed { background: var(--compbg); color: var(--comp); }
 .s-open, .s-failed, .s-withdrawn { background: var(--warnbg); color: var(--warn); }
-.s-put-in, .s-adopted { background: #f3e8ff; color: #6b21a8; }
-p.notshown { border-left: 3px solid var(--rule); padding-left: .8rem; color: #333; }
+.s-put-in, .s-adopted { background: var(--putbg); color: var(--put); }
+p.notshown { border-left: 3px solid var(--rule); padding-left: .8rem; color: var(--ink); }
 .warn { background: var(--warnbg); border-left: 3px solid var(--warn); padding: .5rem .8rem; margin: 1rem 0; }
+.cite-box { background: var(--panel); border-left: 3px solid var(--link); padding: .5rem .8rem; margin: 1rem 0; }
 ul.plain { padding-left: 1.1rem; }
 ul.plain li { margin: .25rem 0; }
 code, pre { font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; }
@@ -86,7 +211,7 @@ pre { background: var(--code); padding: .6rem .8rem; overflow-x: auto; border-ra
 .mute { color: var(--mute); }
 .flag { color: var(--warn); font: 600 13px system-ui, sans-serif; }
 table.idx { border-collapse: collapse; width: 100%; font: 14px/1.4 system-ui, sans-serif; }
-table.idx td { border-top: 1px solid #eee; padding: .25rem .5rem .25rem 0; vertical-align: top; }
+table.idx td { border-top: 1px solid var(--rule); padding: .25rem .5rem .25rem 0; vertical-align: top; }
 table.idx td.id { white-space: nowrap; width: 6.5rem; }
 table.idx td.st { white-space: nowrap; width: 8rem; }
 footer { margin-top: 3rem; color: var(--mute); font: 13px system-ui, sans-serif; }
@@ -154,6 +279,24 @@ def build_registry(root, lean_dirs=None, heavy_log=None, claim_dir=None):
     return C, reg
 
 
+def load_placeholders(path):
+    """placeholder ONE-NEW-n -> final id (registry/placeholder-ids.json); {} if absent."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(d, dict):
+        return {}
+    out = {}
+    for k, v in d.items():
+        ks = str(k).strip().upper()
+        vs = str(v).strip().upper()
+        if PLACEHOLDER_RE.fullmatch(ks) and ID_RE.fullmatch(vs):
+            out[ks] = vs
+    return out
+
+
 def load_numbers(path):
     """id -> issue number (registry/issue-numbers.json); {} if absent."""
     try:
@@ -218,12 +361,54 @@ def shorten(t, n):
 # collected, so a claim page says which paper marks it (10 Dec: note, letter, article, book).
 PAPER_LEVELS = (
     ("the note", "note.html", ("paper/note.tex",)),
-    ("the letter", "letter.html", ("paper/letter.tex",)),
-    ("the article", "article.html", ("paper/article.tex",)),
+    ("the letter", "letter.html", ("paper/letter.tex", "paper/letter/*.tex")),
+    ("the article", "article.html", ("paper/article.tex", "paper/article/*.tex")),
     ("the book", "book.html", ("paper/book.tex", "paper/book/**/*.tex")),
 )
 MK_RE = re.compile(r"\\mk\{([^{}]*)\}")
-MK_ID_RE = re.compile(r"\b(?:[A-Z]{3}-\d{3,4}|H-\d{3})\b")
+MK_ID_RE = re.compile(r"\b(?:[A-Z]{2,4}-NEW-\d+|[A-Z]{3}-\d{3,4}|H-\d{3})\b")
+
+
+def index_holding_tests(root):
+    """{record id: [(rel_path, label, lineno)]}: tests under src/python/physics/tests referencing each record id."""
+    tests_root = os.path.join(root, "src", "python", "physics", "tests")
+    if not os.path.isdir(tests_root):
+        return {}
+    by_id = collections.defaultdict(list)
+    seen_pair = set()
+    for fp in sorted(glob.glob(os.path.join(tests_root, "**", "test_*.py"), recursive=True)):
+        try:
+            src = open(fp, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        if not LINK_ID_RE.search(src):
+            continue
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+        rel = os.path.relpath(fp, root).replace(os.sep, "/")
+        lines = src.splitlines()
+        fn_ids_in_file = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                start = node.decorator_list[0].lineno if node.decorator_list else node.lineno
+                seg = "\n".join(lines[max(0, start - 1) : (node.end_lineno or node.lineno)])
+                for rid in LINK_ID_RE.findall(seg):
+                    fn_ids_in_file.add(rid)
+                    key = (rid, rel, node.name)
+                    if key not in seen_pair:
+                        seen_pair.add(key)
+                        by_id[rid].append((rel, node.name, node.lineno))
+        mdoc = ast.get_docstring(tree) or ""
+        for rid in LINK_ID_RE.findall(mdoc):
+            if rid in fn_ids_in_file:
+                continue
+            key = (rid, rel, "(module)")
+            if key not in seen_pair:
+                seen_pair.add(key)
+                by_id[rid].append((rel, "(module)", 1))
+    return by_id
 
 
 def paper_marks(root):
@@ -246,24 +431,56 @@ def paper_marks(root):
 
 
 class Pages:
-    def __init__(self, C, reg, out, base_url, tags, numbers=None, pages_url=PAGES_URL):
+    def __init__(self, C, reg, out, base_url, tags, numbers=None, pages_url=PAGES_URL, placeholders=None, version="draft"):
         self.C, self.reg, self.out, self.tags = C, reg, out, tags
         self.blob = base_url.rstrip("/")
         self.tree = self.blob.replace("/blob/", "/tree/", 1)
         self.repo = self.blob.split("/blob/")[0]
         self.pages_url = pages_url.rstrip("/")
         self.numbers = numbers if numbers is not None else {}
+        self.placeholders = placeholders if placeholders is not None else {}
+        self.version = version
         self.marks = paper_marks(reg.root)
+        self.established = list(getattr(reg, "established", []) or [])
+        self.est_by_id = {d["id"]: d for d in self.established if d.get("id")}
+        self.published_ids = {
+            rid for rid, rec in reg.recs.items()
+            if is_new_map(rec) or rid in self.marks
+        } | set(self.est_by_id)
+        self.tests_by_id = index_holding_tests(reg.root)
         self.seen_by = collections.defaultdict(list)
+        self.rested_on_by = collections.defaultdict(list)
         for r in reg.recs.values():
+            rid = r["id"]
             for s in r.get("see") or []:
-                if r["id"] not in self.seen_by[s]:
-                    self.seen_by[s].append(r["id"])
+                if rid not in self.seen_by[s]:
+                    self.seen_by[s].append(rid)
+            if rid in self.published_ids:
+                deps = []
+                ass = r.get("assumes") or []
+                for x in ([ass] if isinstance(ass, str) else ass):
+                    if x not in deps:
+                        deps.append(x)
+                cited = list(deps)
+                for k in ("part_of", "see"):
+                    v = r.get(k)
+                    for x in ([v] if isinstance(v, str) else (v or [])):
+                        if x not in cited:
+                            cited.append(x)
+                for x in LINK_ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
+                    if x not in cited:
+                        cited.append(x)
+                for x in cited:
+                    if x not in deps and (reg.recs.get(x) or {}).get("status") in ("put-in", "adopted"):
+                        deps.append(x)
+                for dep in deps:
+                    if dep != rid and rid not in self.rested_on_by[dep]:
+                        self.rested_on_by[dep].append(rid)
         self._imports = {}
         self._rests = {}
         self._decl = {}
         orig_imports, orig_decl = reg.imports, reg.find_decl
-        reg.imports = lambda p: self._imports.setdefault(p, orig_imports(p))
+        reg.imports = lambda p: self._imports[p] if p in self._imports else self._imports.setdefault(p, orig_imports(p))
         reg.find_decl = lambda p, d: self._decl[(p, d)] if (p, d) in self._decl else self._decl.setdefault((p, d), orig_decl(p, d))
         orig_sections = reg.sections_of
 
@@ -274,8 +491,77 @@ class Pages:
             return orig_sections(r)
         reg.sections_of = sections_of
         self.stats = collections.Counter()
+        self._public_memo = {}
+        self.written = set()      # the pages written (or found unchanged) by this run
+        self._page_dropped = 0
         self.unresolved = []
         self.no_folder = []
+
+    def write(self, name, text):
+        """Write a page of claims/ only when it differs from the file there (a rebuild leaves unchanged pages alone)."""
+        self.written.add(name)
+        path = os.path.join(self.out, name)
+        if name.endswith(".html") and _META is not None:   # the head block and skip link (tools/site_meta.py), so a
+            text = _META.decorate("claims/" + name, text)    # page is written once, whole, and left alone after
+        try:
+            with open(path, encoding="utf-8", newline="") as f:
+                if f.read() == text:
+                    return
+        except OSError:
+            pass
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+
+    def public_words(self, text, track=True):
+        """Filter sentences with banned public-page phrases and map tower->series, spine->book, rope->line of work."""
+        if not text:
+            return ""
+        hit = self._public_memo.get(text)   # the same text gives the same words (a record is shown on many pages)
+        if hit is None:
+            before = self._page_dropped
+            out = self._public_words(text)
+            hit = self._public_memo[text] = (out, self._page_dropped - before)
+            self._page_dropped = before
+        if track:
+            self._page_dropped += hit[1]
+        return hit[0]
+
+    def _public_words(self, text):
+        track = True
+        parts = re.split(r"(?<=[.!?])\s+", str(text).strip())
+        kept = []
+        for s in parts:
+            if not s:
+                continue
+            if PUBLIC_DROP_CI_RE.search(s) or PUBLIC_DROP_CS_RE.search(s):
+                if track:
+                    self._page_dropped += 1
+            else:
+                s = PUBLIC_TOWER_RE.sub(_map_tower, s)
+                s = PUBLIC_SPINE_RE.sub(_map_spine, s)
+                s = PUBLIC_ROPE_RE.sub(_map_rope, s)
+                hd_tok = "__HOLLOW_DIAMONDS_MD__"
+                s = s.replace("HOLLOW-DIAMONDS.md", hd_tok)
+                s = PUBLIC_PROVEN_LEAN_RE.sub(lambda m: _cap_like(m.group(0), "proven"), s)
+                s = PUBLIC_EST_RES_RE.sub(
+                    lambda m: _cap_like(m.group(0), "observations" if m.group(0).lower().endswith("s") else "observation"),
+                    s,
+                )
+                s = PUBLIC_EST_STATE_RE.sub(lambda m: "observation " + est_state_label(m.group(1).lower()), s)
+                s = PUBLIC_THE_EST_RE.sub(lambda m: _cap_like(m.group(0), "the observations"), s)
+                s = PUBLIC_SQUARE_MARK_RE.sub(
+                    lambda m: _cap_like(m.group(0), "marks" if m.group(0).lower().endswith("s") else "mark"),
+                    s,
+                )
+                s = PUBLIC_DIAMOND_RE.sub(
+                    lambda m: _cap_like(m.group(0), "observations" if m.group(0).lower().endswith("s") else "observation"),
+                    s,
+                )
+                s = PUBLIC_HOLLOW_RE.sub(lambda m: _cap_like(m.group(0), "open"), s)
+                s = PUBLIC_FILLED_RE.sub(lambda m: _cap_like(m.group(0), "reached"), s)
+                s = s.replace(hd_tok, "HOLLOW-DIAMONDS.md")
+                kept.append(s)
+        return " ".join(kept)
 
     # ---- small pieces -----------------------------------------------------------------------
     def file_rests(self, relpath):
@@ -343,6 +629,7 @@ class Pages:
         d["corrected_by"] = [x["id"] for x in c["corrected_by"]]
         d["lean"] = self._lean_data(c, count)
         d["runs"] = self._runs_data(c, count)
+        d["tests"] = self.tests_by_id.get(rid, [])
         d["rests"] = self._rests_data(r, c)
         d["headlines"] = c["headlines"]
         d["established"] = c["established"]
@@ -425,7 +712,7 @@ class Pages:
             for x in ([v] if isinstance(v, str) else (v or [])):
                 if x not in cited:
                     cited.append(x)
-        for x in ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
+        for x in LINK_ID_RE.findall(" ".join(str(r.get(k) or "") for k in ("statement", "open"))):
             if x not in cited:
                 cited.append(x)
         putins = [x for x in cited if (self.reg.recs.get(x) or {}).get("status") in ("put-in", "adopted")]
@@ -437,56 +724,110 @@ class Pages:
                 if t not in lean_tags and t not in rests:
                     lean_tags.append(t)
         tag = lambda ts: [(t, self.tags.get(t, "not in the table of PREMISES.md")) for t in ts]  # noqa: E731
+        rested_on_by = sorted((x for x in self.rested_on_by.get(r["id"], []) if x != r["id"]), key=id_key)
         return {"record_tags": tag(rests), "lean_tags": tag(lean_tags), "assumes": assumes,
                 "putins": [x for x in putins if x not in assumes],
+                "rested_on_by": rested_on_by,
                 "empty": not (rests or putins or assumes or lean_tags)}
 
     # ================================================================================================
     # HTML
     # ================================================================================================
-    def rec_link(self, rid, with_title=True):
-        r = self.reg.recs.get(rid)
+    def rec_link(self, rid, with_title=True, track=True):
+        target_id = self.placeholders.get(rid, rid)
+        if target_id in self.est_by_id:
+            d = self.est_by_id[target_id]
+            a = f"<a href='{html.escape(target_id)}.html'>{html.escape(rid)}</a>"
+            if not with_title:
+                return a
+            st = str(d.get("state") or "hollow")
+            t = self.public_words(str(d.get("name") or ""), track=track)
+            t = t if len(t) <= 220 else t[:217].rsplit(" ", 1)[0] + " ..."
+            tail = f" {html.escape(t)}" if t else ""
+            return f"{a} <span class='status'>{html.escape(est_state_label(st))}</span>{tail}"
+        r = self.reg.recs.get(target_id) or self.reg.recs.get(rid)
         if r is None:
             return f"{html.escape(rid)} <span class='mute'>(not in this repository)</span>"
-        a = f"<a href='{html.escape(rid)}.html'>{html.escape(rid)}</a>"
+        if target_id in self.published_ids:
+            a = f"<a href='{html.escape(target_id)}.html'>{html.escape(rid)}</a>"
+        else:
+            a = f"<a href='../progress.html#{html.escape(target_id)}'>{html.escape(rid)}</a>"
         if not with_title:
             return a
         st = r.get("status", "")
-        t = r.get("title", "")
+        t = self.public_words(r.get("title", ""), track=track)
         t = t if len(t) <= 220 else t[:217].rsplit(" ", 1)[0] + " ..."
-        return f"{a} <span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span> {html.escape(t)}"
+        tail = f" {html.escape(t)}" if t else ""
+        return f"{a} <span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span>{tail}"
+
+    @staticmethod
+    def tmarks(h):
+        """Tests named in a record's words as [T] marks (site_common.marks_for_tests), never their long names."""
+        return _SC.marks_for_tests(h, bare=True) if _SC is not None else h
 
     def linkify(self, text):
         out, pos = [], 0
-        for m in ID_RE.finditer(text):
+        for m in LINK_ID_RE.finditer(text):
             out.append(md_inline(text[pos:m.start()]))
             rid = m.group(1)
-            out.append(f"<a href='{rid}.html'>{rid}</a>" if rid in self.reg.recs else html.escape(rid))
+            target_id = self.placeholders.get(rid, rid)
+            if target_id in self.published_ids:
+                out.append(f"<a href='{target_id}.html'>{rid}</a>")
+            elif target_id in self.reg.recs or rid in self.reg.recs:
+                out.append(f"<a href='../progress.html#{target_id}'>{html.escape(rid)}</a>")
+            else:
+                out.append(html.escape(rid))
             pos = m.end()
         out.append(md_inline(text[pos:]))
         return "".join(out)
 
     def header(self, here):
-        return ("<nav class='top'><a href='../note.html'>Note</a><a href='../letter.html'>Letter</a>"
-                "<a href='../article.html'>Article</a><a href='../book.html'>Book</a><a href='../one-map.html'>Map</a>"
-                "<a href='index.html'>All claims</a>" f"<span class='here'>{here}</span></nav>")
+        """The site's one menu (site_common.site_nav), Claims marked."""
+        return _SC.site_nav(active="claims", prefix="../")
+
+    @staticmethod
+    def with_subnav(body, here):
+        """Item pages show the breadcrumb 'Claims > <ID>'; claims/index.html has no second line."""
+        if here == "all claims":
+            return body
+        label = html.unescape(here)
+        line = _SC.breadcrumb([("Claims", "index.html")], label) if _SC is not None else (
+            f"<p class='breadcrumb' aria-label='Breadcrumb'><a href='index.html'>Claims</a> &#8250; <span>{html.escape(label)}</span></p>"
+        )
+        k = body.find("</h1>")
+        return body[:k + 5] + line + body[k + 5:] if k >= 0 else line + body
 
     def page(self, title, here, body):
+        init_js = _SC.site_head_scripts() if _SC is not None else (
+            "<script>try{var t=localStorage.getItem('eu-theme');"
+            "if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>"
+        )
+        toggle_js = _SC.theme_toggle_script() if _SC is not None else (
+            "<script>(function(){var b=document.getElementById('wbtheme'),r=document.documentElement;if(!b)return;"
+            "function now(){return r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}"
+            "function say(){b.textContent=now()==='dark'?'\\u2600 light':'\\u263E dark';}"
+            "b.onclick=function(){var t=now()==='dark'?'light':'dark';r.setAttribute('data-theme',t);"
+            "try{localStorage.setItem('eu-theme',t);}catch(e){}say();};say();})();</script>"
+        )
         return ("<!DOCTYPE html>\n<html lang='en'><head><meta charset='utf-8'>"
                 "<meta name='viewport' content='width=device-width, initial-scale=1'>"
-                f"<title>{html.escape(title)}</title><link rel='stylesheet' href='claims.css'></head><body>"
-                f"{self.header(here)}<main>{body}</main></body></html>\n")
+                f"<title>{html.escape(title)}</title>{init_js}<link rel='stylesheet' href='claims.css'></head><body>"
+                f"{self.header(here)}<main>{self.with_subnav(body, here)}</main>{toggle_js}</body></html>\n")
 
     def section_html(self, s):
         if not s["key"]:
-            cl = s.get("cluster")
+            cl = self.public_words(s.get("cluster") or "")
             return "no section yet" + (f": {html.escape(cl)}" if cl else "")
         key = s["key"]
-        out = f"<a href='../book.html#{html.escape(key)}'>{html.escape(s['short'])}</a>"
+        short_clean = self.public_words(s["short"]) or key
+        out = f"<a href='{html.escape(book_href(key, '../'))}'>{html.escape(short_clean)}</a>"
         if s["hid"]:
-            out += f" <span class='mute'>({html.escape(s['hid'])}, {html.escape(s['part'])})</span>"
+            part_clean = self.public_words(s["part"])
+            part_str = f", {html.escape(part_clean)}" if part_clean else ""
+            out += f" <span class='mute'>({html.escape(s['hid'])}{part_str})</span>"
         for k, short in s["also"]:
-            out += f"; also <a href='../book.html#{html.escape(k)}'>{html.escape(short)}</a>"
+            also_clean = self.public_words(short) or k
+            out += f"; also <a href='{html.escape(book_href(k, '../'))}'>{html.escape(also_clean)}</a>"
         return out
 
     def lean_html(self, L):
@@ -527,6 +868,19 @@ class Pages:
                        "proof, not that the theorem says what the record says.</p>")
         return "".join(out)
 
+    @staticmethod
+    def _has_banned_token(s):
+        return bool(PUBLIC_DROP_CI_RE.search(s) or PUBLIC_DROP_CS_RE.search(s) or PUBLIC_TOWER_RE.search(s))
+
+    def _clean_cmd_line(self, cmd):
+        if not self._has_banned_token(cmd):
+            return cmd
+        m = re.match(r"^(#\s*sims/run\S+:\s*several scripts\s*\()([^)]*)(\).*)$", cmd)
+        if m:
+            kept = [x.strip() for x in m.group(2).split(",") if x.strip() and not self._has_banned_token(x)]
+            return f"{m.group(1)}{', '.join(kept)}{m.group(3)}"
+        return ""
+
     def runs_html(self, R):
         if not R:
             return ""
@@ -540,17 +894,22 @@ class Pages:
             parts = [f"<a href='{ru['folder_url']}'><code>{html.escape(d)}</code></a>"]
             parts.append(f"<a href='{ru['lab_notes_url']}'>lab notes</a>" if ru["lab_notes_url"]
                          else "<span class='mute'>no lab_notes.md</span>")
-            if ru["main"]:
+            if ru["main"] and not self._has_banned_token(ru["main"]):
                 parts.append(f"script <a href='{self.blob}/{d}/{ru['main']}'><code>{html.escape(ru['main'])}</code></a>")
             elif ru["scripts"]:
-                parts.append("scripts " + ", ".join(f"<a href='{self.blob}/{d}/{s}'><code>{html.escape(s)}</code></a>"
-                                                    for s in ru["scripts"][:12])
-                             + (" ..." if len(ru["scripts"]) > 12 else ""))
+                safe_scripts = [s for s in ru["scripts"] if not self._has_banned_token(s)]
+                if safe_scripts:
+                    parts.append("scripts " + ", ".join(f"<a href='{self.blob}/{d}/{s}'><code>{html.escape(s)}</code></a>"
+                                                        for s in safe_scripts[:12])
+                                 + (" ..." if len(safe_scripts) > 12 else ""))
             for label, url in ru["outputs"]:
                 parts.append(f"<a href='{url}'>{label}</a>")
-            out.append("<li>" + " · ".join(parts) + "</li>")
-            if ru["cmds"]:
-                out.append("<pre>" + html.escape("\n".join(ru["cmds"])) + "</pre>")
+            item = "<li>" + " · ".join(parts)
+            if ru["cmds"]:   # inside the item (a list holds only items), and reachable by keyboard when it scrolls
+                cleaned_cmds = [c for c in (self._clean_cmd_line(x) for x in ru["cmds"]) if c]
+                if cleaned_cmds:
+                    item += "<pre tabindex='0'>" + html.escape("\n".join(cleaned_cmds)) + "</pre>"
+            out.append(item + "</li>")
         out.append("</ul>")
         if R["rerun_note"]:
             out.append("<p class='mute'>Re-run from the root of a clean clone with the packages of "
@@ -558,43 +917,66 @@ class Pages:
                        "notes for what was predicted and what failed.</p>")
         return "".join(out)
 
+    def tests_html(self, T):
+        if not T:
+            return ""
+        out = ["<h2>Tests</h2><ul class='plain'>"]
+        for rel, fn, line in T:
+            label = rel if fn == "(module)" else f"{rel}::{fn}"
+            out.append(f"<li><a href='{self.blob}/{html.escape(rel)}#L{line}'><code>{html.escape(label)}</code></a></li>")
+        out.append("</ul>")
+        return "".join(out)
+
     def putins_html(self, P):
-        if P["empty"]:
-            return ("<h2>What it rests on</h2><p class='mute'>The record names no premise tags and cites no "
-                    "put-in or adopted record.</p>")
         out = ["<h2>What it rests on</h2>"]
-        for label, ts in (("Premise tags of the record", P["record_tags"]),
-                          ("Premise tags of its Lean files (their <code>Rests on</code> line)", P["lean_tags"])):
-            if not ts:
-                continue
-            out.append(f"<p>{label}, as named in <a href='{self.blob}/docs/PREMISES.md'>PREMISES.md</a>:</p><ul class='plain'>")
-            for t, desc in ts:
-                out.append(f"<li><code>{html.escape(t)}</code>: {md_inline(desc)}</li>")
-            out.append("</ul>")
-        if P["assumes"]:
-            out.append("<p>Assumes, as given:</p><ul class='plain'>"
-                       + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["assumes"]) + "</ul>")
-        if P["putins"]:
-            out.append("<p>Put-in or adopted records it cites (not derived; each counted once in the ledger):</p>"
-                       "<ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["putins"]) + "</ul>")
+        if P["empty"]:
+            out.append("<p class='mute'>The record names no premise tags and cites no "
+                       "put-in or adopted record.</p>")
+        else:
+            for label, ts in (("Premise tags of the record", P["record_tags"]),
+                              ("Premise tags of its Lean files (their <code>Rests on</code> line)", P["lean_tags"])):
+                if not ts:
+                    continue
+                out.append(f"<p>{label}, as named in <a href='{self.blob}/docs/PREMISES.md'>PREMISES.md</a>:</p><ul class='plain'>")
+                for t, desc in ts:
+                    t_clean = PUBLIC_TOWER_RE.sub(_map_tower, t)
+                    desc_clean = self.public_words(desc)
+                    if desc_clean:
+                        out.append(f"<li><code>{html.escape(t_clean)}</code>: {md_inline(desc_clean)}</li>")
+                    else:
+                        out.append(f"<li><code>{html.escape(t_clean)}</code></li>")
+                out.append("</ul>")
+            if P["assumes"]:
+                out.append("<p>Assumes, as given:</p><ul class='plain'>"
+                           + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["assumes"]) + "</ul>")
+            if P["putins"]:
+                out.append("<p>Put-in or adopted records it cites (assumed; each counted once in the ledger):</p>"
+                           "<ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["putins"]) + "</ul>")
+        if P.get("rested_on_by"):
+            out.append("<h3>Records that rest on it</h3><ul class='plain'>"
+                       + "".join(f"<li>{self.rec_link(x)}</li>" for x in P["rested_on_by"]) + "</ul>")
         return "".join(out)
 
     def html_page(self, d):
         c, rid, st = d["c"], d["id"], d["status"]
+        title_clean = self.public_words(d["title"])
+        status_meaning = HTML_STATUS_MEANING.get(st, d["status_meaning"])
         b = []
-        b.append(f"<h1><span class='id'>{html.escape(rid)}</span>{html.escape(d['title'])}</h1>")
+        b.append(f"<h1><span class='id'>{html.escape(rid)}</span>{self.tmarks(html.escape(title_clean))}</h1>")
         b.append("<dl class='facts'>")
         b.append(f"<dt>Status</dt><dd><span class='status s-{st}'>{html.escape(d['status_label'])}</span> "
-                 f"{md_inline(d['status_meaning'])}</dd>")
+                 f"{md_inline(status_meaning)}</dd>")
         if d.get("direction"):
             b.append(f"<dt>Direction</dt><dd>{html.escape(d['direction'])}: {html.escape(d['direction_meaning'])}</dd>")
-        b.append(f"<dt>Spine section</dt><dd>{self.section_html(d['section'])}</dd>")
+        b.append(f"<dt>Book section</dt><dd>{self.section_html(d['section'])}</dd>")
         if c.get("date"):
             b.append(f"<dt>Date</dt><dd>{html.escape(str(c['date']))}</dd>")
         if d["importance"]:
             b.append(f"<dt>Importance</dt><dd>{html.escape(str(d['importance']))}</dd>")
         if c.get("name"):
-            b.append(f"<dt>Named law</dt><dd>{html.escape(str(c['name']))}</dd>")
+            name_clean = self.public_words(str(c["name"]))
+            if name_clean:
+                b.append(f"<dt>Named law</dt><dd>{html.escape(name_clean)}</dd>")
         if c.get("part_of"):
             b.append(f"<dt>Part of</dt><dd>{self.rec_link(c['part_of'])}</dd>")
         b.append(f"<dt>Record</dt><dd><a href='{d['registry_url']}'><code>{html.escape(d['registry_file'])}</code></a>"
@@ -611,23 +993,34 @@ class Pages:
                          f"(<a href='{self.issue_search_url(rid)}'>search</a>).</p>")
         if d.get("superseded"):
             sup = d["superseded"]
-            b.append("<p class='warn'>Superseded" + ("" if sup is True else " by " + self.linkify(str(sup))) + ".</p>")
+            if sup is True:
+                b.append("<p class='warn'>Superseded.</p>")
+            else:
+                sup_clean = self.public_words(str(sup))
+                b.append("<p class='warn'>Superseded" + (" by " + self.linkify(sup_clean) if sup_clean else "") + ".</p>")
         if d["corrected_by"]:
             b.append("<div class='warn'><b>Corrected by a later record:</b><ul class='plain'>"
                      + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrected_by"]) + "</ul></div>")
         b.append("<h2>Statement</h2>")
-        b.append(f"<p>{self.linkify(d['statement'])}</p>")
+        stmt_clean = self.public_words(d["statement"])
+        if stmt_clean:
+            b.append(f"<p>{self.tmarks(self.linkify(stmt_clean))}</p>")
+        else:
+            b.append("<p class='mute'>See the registry record for the original wording.</p>")
         if d.get("open"):
             o = d["open"]
-            lab = f" <span class='mute'>({html.escape(o['class'])}: {html.escape(o['meaning'])})</span>" if o["class"] else ""
-            b.append(f"<h3>What it does not show{lab}</h3><p class='notshown'>{self.linkify(o['text'])}</p>")
+            open_clean = self.public_words(o["text"])
+            if open_clean:
+                lab = f" <span class='mute'>({html.escape(o['class'])}: {html.escape(o['meaning'])})</span>" if o["class"] else ""
+                b.append(f"<h3>What it does not show{lab}</h3><p class='notshown'>{self.tmarks(self.linkify(open_clean))}</p>")
         if d.get("target_hit"):
-            b.append("<h3>A published result reached</h3><ul class='plain'>")
+            th_items = []
             for k, v in d["target_hit"]:
-                b.append(f"<li><b>{k}</b>: {self.linkify(v)}</li>")
-            b.append("</ul>")
-        b.append(self.lean_html(d["lean"]))
-        b.append(self.runs_html(d["runs"]))
+                v_clean = self.public_words(v)
+                if v_clean:
+                    th_items.append(f"<li><b>{k}</b>: {self.tmarks(self.linkify(v_clean))}</li>")
+            if th_items:
+                b.append("<h3>A published result reached</h3><ul class='plain'>" + "".join(th_items) + "</ul>")
         b.append(self.putins_html(d["rests"]))
         if d["headlines"] or d["established"] or d["papers"]:
             b.append("<h2>Where the papers use it</h2><ul class='plain'>")
@@ -635,11 +1028,16 @@ class Pages:
                 b.append(f"<li>marked in <a href='../{html.escape(page)}'>{html.escape(label)}</a></li>")
             for h in d["headlines"]:
                 lv = f" (levels: {', '.join(h['levels'])})" if h["levels"] else ""
-                b.append(f"<li><a href='../book.html#{html.escape(h['key'] or '')}'>{html.escape(h['short'] or h['key'] or '')}</a>"
-                         f" <span class='mute'>{html.escape(h['headline'] or '')}</span>, as {html.escape(h['role'])}{html.escape(lv)}</li>")
+                h_short = self.public_words(h["short"] or h["key"] or "")
+                h_line = self.public_words(h["headline"] or "")
+                b.append(f"<li><a href='{html.escape(book_href(h['key'] or '', '../'))}'>{html.escape(h_short or h['key'] or '')}</a>"
+                         f" <span class='mute'>{html.escape(h_line)}</span>, as {html.escape(h['role'])}{html.escape(lv)}</li>")
             for x in d["established"]:
-                b.append(f"<li>established result {html.escape(str(x['id']))} {html.escape(str(x['name']))} "
-                         f"<span class='mute'>[{html.escape(str(x['state']))}]</span></li>")
+                eid = html.escape(str(x["id"]))
+                st_label = html.escape(est_state_label(x["state"]))
+                ename = self.public_words(str(x["name"]))
+                b.append(f"<li>observation <a href='{eid}.html'>{eid}</a> {html.escape(ename)} "
+                         f"<span class='mute'>[{st_label}]</span></li>")
             b.append("</ul>")
         if d["see"] or d["seen_by"] or d["corrects"]:
             b.append("<h2>Related records</h2>")
@@ -649,15 +1047,137 @@ class Pages:
                 b.append("<h3>Seen by</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["seen_by"]) + "</ul>")
             if d["corrects"]:
                 b.append("<h3>It corrects</h3><ul class='plain'>" + "".join(f"<li>{self.rec_link(x)}</li>" for x in d["corrects"]) + "</ul>")
+        # the record's code and tests: the page's foot, where long names and paths may stand (the owner, 18 Dec:
+        # "the footer can have long names and lists of stuff and tests and whatnot, but just not in the prose")
+        foot = self.lean_html(d["lean"]) + self.runs_html(d["runs"]) + self.tests_html(d["tests"])
+        if foot:
+            b.append(f"<div class='page-foot'>{foot}</div>")
+        b.append("<div class='cite-box'>"
+                 "<b>Cite as:</b> <code>" + html.escape(d["claim_page"]) + "</code>"
+                 f" · version <code>{html.escape(self.version)}</code>"
+                 f" · <a href='{self.repo}/releases'>release archive</a>"
+                 "</div>")
         b.append("<footer>Generated from the registry by <code>tools/claim_pages.py</code>. "
                  "The record is the source; this page only lays it out.</footer>")
-        return self.page(f"{rid}: {d['title'][:90]}", html.escape(rid), "".join(b))
+        page_title = f"{rid}: {title_clean[:90]}" if title_clean else rid
+        return self.page(page_title, html.escape(rid), "".join(b))
 
     def claim_page(self, r):
+        if r["id"] not in self.published_ids:
+            self.old_map_stub(r["id"])
+            return
+        self._page_dropped = 0
         d = self.claim_data(r)
-        with open(os.path.join(self.out, f"{d['id']}.html"), "w", encoding="utf-8") as f:
-            f.write(self.html_page(d))
+        self.write(f"{d['id']}.html", self.html_page(d))
         self.stats["pages"] += 1
+        if self._page_dropped:
+            self.stats["dropped_sentences"] += self._page_dropped
+            self.stats["dropped_pages"] += 1
+
+    def old_map_stub(self, rid):
+        """An old-map record gets no page, but its published address stays alive: a stub forwarding to the record on
+        the map (one-map.html#<ID>), with no text of the record."""
+        target = f"../progress.html#{rid}"
+        canon = f"{self.pages_url}/progress.html#{rid}"
+        if _SC is not None:
+            body = _SC.redirect_stub_html(target, canon, rid, f"{rid} on Progress")
+        else:
+            body = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>{html.escape(rid)}</title>"
+                    f"<meta http-equiv='refresh' content='0; url={html.escape(target)}'></head>"
+                    f"<body><p>Moved to <a href='{html.escape(target)}'>{html.escape(rid)} on Progress</a>.</p></body></html>\n")
+        self.write(f"{rid}.html", body)
+        self.stats["old_map_stubs"] += 1
+
+    def established_html(self, d):
+        eid = d["id"]
+        name = self.public_words(str(d.get("name") or ""))
+        st = str(d.get("state") or "hollow")
+        st_label = est_state_label(st)
+        st_cls = "s-proven" if st == "filled" else ("s-open" if st in ("hollow", "undecided", "not_evaded", "broken") else "")
+        secs = [
+            h for h in getattr(self.reg, "headlines", []) or []
+            if eid in (h.get("established") or []) and h.get("key")
+        ]
+        b = [f"<h1><span class='id'>{html.escape(eid)}</span>{self.tmarks(html.escape(name))}</h1>"]
+        b.append("<dl class='facts'>")
+        b.append(f"<dt>State</dt><dd><span class='status {st_cls}'>{html.escape(st_label)}</span></dd>")
+        if d.get("tier") is not None:
+            b.append(f"<dt>Tier</dt><dd>{html.escape(str(d['tier']))}</dd>")
+        if d.get("source_status"):
+            b.append(f"<dt>Source check</dt><dd>{html.escape(str(d['source_status']))}</dd>")
+        if secs:
+            sec_links = ", ".join(
+                f"<a href='{html.escape(book_href(h['key'], '../'))}'>{html.escape(self.public_words(h.get('short') or h['key']) or h['key'])}</a>"
+                for h in secs
+            )
+            b.append(f"<dt>Book section</dt><dd>{sec_links}</dd>")
+        b.append(f"<dt>Record</dt><dd><a href='{self.blob}/registry/established.json'><code>registry/established.json</code></a></dd>")
+        b.append("</dl>")
+        for field, heading in (("statement", "Statement"), ("test", "Test"), ("source", "Source"), ("note", "Note")):
+            if d.get(field):
+                cleaned = self.public_words(str(d[field]))
+                if cleaned:
+                    b.append(f"<h2>{heading}</h2>")
+                    b.append(f"<p>{self.tmarks(self.linkify(cleaned))}</p>")
+        if isinstance(d.get("target_hit"), dict):
+            th = d["target_hit"]
+            items = []
+            for k in ("source", "match", "adds", "checked"):
+                if th.get(k):
+                    v_clean = self.public_words(str(th[k]))
+                    if v_clean:
+                        items.append((k, v_clean))
+            if items:
+                b.append("<h3>A published result reached</h3><ul class='plain'>")
+                for k, v in items:
+                    b.append(f"<li><b>{html.escape(k)}</b>: {self.tmarks(self.linkify(v))}</li>")
+                b.append("</ul>")
+        recs = d.get("records") or []
+        if recs:
+            b.append("<h2>Linked records</h2><ul class='plain'>"
+                     + "".join(f"<li>{self.rec_link(x)}</li>" for x in recs) + "</ul>")
+        runs = [self.reg.run_entry(n) for n in (d.get("runs") or [])]
+        if runs:   # the page's foot (see claim pages)
+            b.append("<div class='page-foot'>" + self.runs_html(self._runs_data({"id": eid, "runs": runs}, count=False)) + "</div>")
+        cite_url = f"{self.pages_url}/claims/{eid}.html"
+        b.append("<div class='cite-box'>"
+                 "<b>Cite as:</b> <code>" + html.escape(cite_url) + "</code>"
+                 f" · version <code>{html.escape(self.version)}</code>"
+                 f" · <a href='{self.repo}/releases'>release archive</a>"
+                 "</div>")
+        b.append("<footer>Generated from the registry by <code>tools/claim_pages.py</code>. "
+                 "<code>registry/established.json</code> is the source; this page only lays it out.</footer>")
+        page_title = f"{eid}: {name[:90]}" if name else eid
+        return self.page(page_title, html.escape(eid), "".join(b))
+
+    def established_page(self, d):
+        eid = d["id"]
+        self._page_dropped = 0
+        self.write(f"{eid}.html", self.established_html(d))
+        self.stats["established_pages"] += 1
+        self.stats["pages"] += 1
+        if self._page_dropped:
+            self.stats["dropped_sentences"] += self._page_dropped
+            self.stats["dropped_pages"] += 1
+
+    def write_placeholder_stubs(self):
+        with open(os.path.join(self.out, "placeholder-ids.json"), "w", encoding="utf-8") as f:
+            json.dump(self.placeholders, f, indent=2, sort_keys=True)
+            f.write("\n")
+        for ph, target_id in sorted(self.placeholders.items()):
+            if ph == target_id or ph in self.published_ids:
+                continue
+            canon = f"{self.pages_url}/claims/{target_id}.html"
+            if _SC is not None:
+                body = _SC.redirect_stub_html(f"{target_id}.html", canon, f"{ph} -> {target_id}", f"{ph} -> {target_id}")
+            else:
+                body = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
+                        f"<title>{html.escape(ph)} -&gt; {html.escape(target_id)}</title>"
+                        f"<link rel='canonical' href='{html.escape(canon)}'>"
+                        f"<meta http-equiv='refresh' content='0; url={html.escape(target_id)}.html'>"
+                        f"<script>location.replace({json.dumps(target_id + '.html')} + (location.hash || ''));</script>"
+                        f"</head><body><p>Moved to <a href='{html.escape(target_id)}.html'>{html.escape(target_id)}</a>.</p></body></html>\n")
+            self.write(f"{ph}.html", body)
 
     # ================================================================================================
     # GitHub Markdown (the issue body)
@@ -676,10 +1196,11 @@ class Pages:
 
     def gh_linkify(self, text, numbers):
         out, pos = [], 0
-        for m in ID_RE.finditer(text):
+        for m in LINK_ID_RE.finditer(text):
             out.append(gh_text(text[pos:m.start()]))
             rid = m.group(1)
-            n = numbers.get(rid) if rid in self.reg.recs else None
+            target_id = self.placeholders.get(rid, rid)
+            n = numbers.get(target_id) if (target_id in self.reg.recs or rid in self.reg.recs) else None
             out.append(f"[{rid}]({self.repo}/issues/{n})" if n else rid)
             pos = m.end()
         out.append(gh_text(text[pos:]))
@@ -706,14 +1227,14 @@ class Pages:
             b.append(f"- **Direction:** {d['direction']}: {gh_text(d['direction_meaning'])}\n")
         s = d["section"]
         if s["key"]:
-            sec = f"[{gh_text(s['short'])}]({self.pages_url}/book.html#{s['key']})"
+            sec = f"[{gh_text(s['short'])}]({self.pages_url}/{book_href(s['key'])})"
             if s["hid"]:
                 sec += f" ({gh_text(s['hid'])}, {gh_text(s['part'])})"
             for k, short in s["also"]:
-                sec += f"; also [{gh_text(short)}]({self.pages_url}/book.html#{k})"
+                sec += f"; also [{gh_text(short)}]({self.pages_url}/{book_href(k)})"
         else:
             sec = "no section yet" + (f": {gh_text(s['cluster'])}" if s.get("cluster") else "")
-        b.append(f"- **Spine section:** {sec}\n")
+        b.append(f"- **Book section:** {sec}\n")
         if c.get("date"):
             b.append(f"- **Date:** {gh_text(c['date'])}\n")
         if d["importance"]:
@@ -804,7 +1325,7 @@ class Pages:
             if P["assumes"]:
                 b.append("Assumes, as given:\n\n" + capped(P["assumes"]) + "\n")
             if P["putins"]:
-                b.append("Put-in or adopted records it cites (not derived; each counted once in the ledger):\n\n"
+                b.append("Put-in or adopted records it cites (assumed; each counted once in the ledger):\n\n"
                          + capped(P["putins"]) + "\n")
         if d["headlines"] or d["established"] or d["papers"]:
             b.append("### Where the papers use it\n\n")
@@ -812,7 +1333,7 @@ class Pages:
                 b.append(f"- marked in [{gh_text(label)}]({self.pages_url}/{page})\n")
             for h in d["headlines"]:
                 lv = f" (levels: {', '.join(h['levels'])})" if h["levels"] else ""
-                b.append(f"- [{gh_text(h['short'] or h['key'] or '')}]({self.pages_url}/book.html#{h['key'] or ''}) "
+                b.append(f"- [{gh_text(h['short'] or h['key'] or '')}]({self.pages_url}/{book_href(h['key'] or '')}) "
                          f"{gh_text(h['headline'] or '')}, as {gh_text(h['role'])}{gh_text(lv)}\n")
             for x in d["established"]:
                 b.append(f"- established result {gh_text(x['id'])} {gh_text(x['name'])} \\[{gh_text(x['state'])}\\]\n")
@@ -830,45 +1351,107 @@ class Pages:
     # ---- index -------------------------------------------------------------------------------
     def index_page(self):
         reg = self.reg
+        new_recs = [r for r in reg.recs.values() if is_new_map(r)]
         by_sec = collections.defaultdict(list)
         status = collections.Counter()
-        for r in reg.recs.values():
+        for r in new_recs:
             sec, also, cluster = reg.sections_of(r)
             by_sec[sec].append(r)
             status[r.get("status")] += 1
-        b = ["<h1><span class='id'>Claims</span>Every record of the registry, by spine section</h1>",
-             f"<p>{len(reg.recs)} records: " + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}"
-                                                         for s, n in status.most_common()) + ". "
-             "Each links to a page that says how to check it.</p>"]
-        toc, body, part = [], [], None
+        b = ["<h1><span class='id'>Claims</span>Records and observations</h1>",
+             f"<p class='lead'>{html.escape(_SW.sw('lead.claims')) if _SW is not None else ''}</p>",
+             f"<p>{len(new_recs)} current records (<code>crystal.jsonl</code>): "
+             + ", ".join(f"{n} {html.escape(STATUS_LABEL.get(s, str(s)))}" for s, n in status.most_common())
+             + f"; plus {len(self.established)} observations. Earlier records remain listed on "
+             "<a href='../progress.html'>Progress</a>.</p>"]
+        jump, body, part = [], [], None      # jump: the side contents, one entry a part, its sections folded under it
+        part_idx = 0
+        part_counts = collections.Counter()
+        sec_parts = []
         for h in reg.headlines:
             rs = by_sec.pop(h.get("key"), [])
-            if h.get("part") != part:
-                part = h.get("part")
-                body.append(f"<h2>{html.escape(part or '')}</h2>")
-                toc.append(f"</ul><h3>{html.escape(part or '')}</h3><ul class='plain'>")
+            part_clean = self.public_words(h.get("part") or "", track=False)
+            sec_parts.append((h, rs, part_clean))
+            part_counts[part_clean] += len(rs)
+        for h, rs, part_clean in sec_parts:
+            if part_clean != part:
+                part = part_clean
+                part_idx += 1
+                pid = f"part-{part_idx}"
+                short_part = part.split(":", 1)[0].strip() if ":" in part else part
+                jump.append([f"<a href='#{pid}'><span class='num'>{part_idx}</span> {html.escape(short_part)}</a>", []])
+                body.append(f"<h2 id='{pid}'><span class='num'>{part_idx}</span> {html.escape(part)}</h2>")
             anchor = html.escape(h.get("key") or "")
-            toc.append(f"<li><a href='#{anchor}'>{html.escape(h.get('short') or '')}</a> <span class='mute'>({len(rs)})</span></li>")
-            body.append(f"<h3 id='{anchor}'>{html.escape(h.get('id') or '')} <a href='../book.html#{anchor}'>"
-                        f"{html.escape(h.get('short') or '')}</a> <span class='mute'>({len(rs)})</span></h3>")
+            short_clean = self.public_words(h.get("short") or "", track=False)
+            hid = html.escape(h.get("id") or "")
+            num_h = f"<span class='num'>{hid}</span> " if hid else ""
+            if rs:
+                jump[-1][1].append(f"<a href='#{anchor}'>{html.escape(short_clean)}</a>")
+            body.append(f"<h3 id='{anchor}'>{num_h}<a href='{html.escape(book_href(h.get('key') or '', '../'))}'>"
+                        f"{html.escape(short_clean)}</a> <span class='mute'>({len(rs)})</span></h3>")
             body.append(self.rows(rs))
         rest = [r for k, rs in by_sec.items() for r in rs]
         if rest:
-            body.append("<h2 id='no-section'>No section yet</h2>")
-            toc.append(f"</ul><h3><a href='#no-section'>No section yet</a> <span class='mute'>({len(rest)})</span></h3><ul>")
+            part_idx += 1
+            body.append(f"<h2 id='no-section'><span class='num'>{part_idx}</span> No section yet</h2>")
+            jump.append([f"<a href='#no-section'><span class='num'>{part_idx}</span> No section yet</a>", []])
             body.append(self.rows(rest))
-        b.append("<ul class='plain'>" + "".join(toc) + "</ul>")
-        b.extend(body)
-        with open(os.path.join(self.out, "index.html"), "w", encoding="utf-8") as f:
-            f.write(self.page("Claims: every record by spine section", "all claims", "".join(b)))
+        if self.established:
+            part_idx += 1
+            body.append(f"<h2 id='established'><span class='num'>{part_idx}</span> Observations</h2>")
+            jump.append([f"<a href='#established'><span class='num'>{part_idx}</span> Observations</a>", []])
+            est_rows = ["<table class='idx'>"]
+            for d in sorted(self.established, key=lambda x: id_key(x["id"])):
+                eid = html.escape(d["id"])
+                st = str(d.get("state") or "hollow")
+                st_cls = "s-proven" if st == "filled" else ("s-open" if st in ("hollow", "undecided", "not_evaded", "broken") else "")
+                ename = self.public_words(str(d.get("name") or ""), track=False)
+                est_rows.append(
+                    f"<tr><td class='id'><a href='{eid}.html'>{eid}</a></td>"
+                    f"<td class='st'><span class='status {st_cls}'>{html.escape(est_state_label(st))}</span></td>"
+                    f"<td>{html.escape(ename)}</td></tr>"
+                )
+            est_rows.append("</table>")
+            body.append("".join(est_rows))
+        items = []
+        for top, subs in jump:
+            if subs:
+                items.append(f"<li class='t1'><details class='wbch'><summary>{top}</summary><ul>"
+                             + "".join(f"<li class='t2'>{s}</li>" for s in subs) + "</ul></details></li>")
+            else:
+                items.append(f"<li class='t1'>{top}</li>")
+        toc = ("<details class='wbtoc' id='wbtoc' open><summary>Contents</summary><ul>" + "".join(items) + "</ul></details>")
+        # open at the side when wide, a fold when narrow; the heading in view is marked and its part opened
+        toc_js = (
+            "<script>(function(){var t=document.getElementById('wbtoc');if(!t)return;"
+            "var wide=matchMedia('(min-width: 1100px)');function fit(){t.open=wide.matches;}fit();wide.addEventListener('change',fit);"
+            "var links=[].slice.call(t.querySelectorAll('a')),heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});"
+            "var cur=null,auto=null;function spy(){var i,best=-1,bt=-Infinity,y;for(i=0;i<heads.length;i++)if(heads[i]){y=heads[i].getBoundingClientRect().top;if(y<140&&y>=bt){bt=y;best=i;}}"
+            "if(best===cur)return;if(cur!==null&&links[cur])links[cur].classList.remove('here');cur=best;if(best<0)return;"
+            "links[best].classList.add('here');var ch=links[best].closest('details.wbch');"
+            "if(ch!==auto){if(auto)auto.open=false;if(ch&&!ch.open){ch.open=true;auto=ch;}else auto=null;}}"
+            "addEventListener('scroll',spy,{passive:true});spy();})();</script>"
+        )
+        b = ["<div class='claims-page'>", toc, "<div class='claims-body'>"] + b + body + ["</div></div>", toc_js]
+        resolver = (
+            "<script>(function(){var m=" + json.dumps(self.placeholders, separators=(",", ":")) + ";"
+            "var q=new URLSearchParams(location.search).get('id')||(location.hash||'').replace(/^#/,'');"
+            "if(q){var k=q.toUpperCase(),t=m[k];if(t)location.replace(t+'.html');}"
+            "})();</script>"
+        )
+        idx_title = f"Claims — {_SC.SITE_TITLE}" if _SC is not None else "Claims: every record by book section"
+        self.write("index.html", self.page(idx_title, "all claims", "".join(b) + resolver))
 
     def rows(self, rs):
         out = ["<table class='idx'>"]
         for r in sorted(rs, key=lambda r: id_key(r["id"])):
+            rid = r["id"]
             st = r.get("status", "")
-            t = r.get("title", "")
+            t = self.public_words(r.get("title", ""), track=False)
             t = t if len(t) <= 200 else t[:197].rsplit(" ", 1)[0] + " ..."
-            out.append(f"<tr><td class='id'><a href='{r['id']}.html'>{r['id']}</a></td>"
+            target_id = self.placeholders.get(rid, rid)
+            cell = f"<a href='{target_id}.html'>{rid}</a>" if target_id in self.published_ids else f"<a href='../progress.html#{target_id}'>{rid}</a>"
+            out.append(f"<tr><td class='id'>{cell}</td>"
                        f"<td class='st'><span class='status s-{st}'>{html.escape(STATUS_LABEL.get(st, st))}</span></td>"
                        f"<td>{html.escape(t)}</td></tr>")
         out.append("</table>")
@@ -876,6 +1459,9 @@ class Pages:
 
 
 def id_key(rid):
+    if "-NEW-" in rid:                               # a branch placeholder, e.g. ONE-NEW-3
+        p, _, n = rid.rpartition("-")
+        return (p, int(n) if n.isdigit() else 0)
     p, _, n = rid.partition("-")
     return (p, int(n) if n.isdigit() else 0)
 
@@ -891,6 +1477,7 @@ def main(argv=None):
     ap.add_argument("--claim-dir")
     ap.add_argument("--only", nargs="+")
     ap.add_argument("--numbers")
+    ap.add_argument("--placeholders")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     if not os.path.isdir(os.path.join(root, "registry", "results")):
@@ -900,18 +1487,28 @@ def main(argv=None):
 
     C, reg = build_registry(root, a.lean_dir, a.heavy_log, a.claim_dir)
     numbers = load_numbers(a.numbers or os.path.join(root, "registry", "issue-numbers.json"))
-    P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers)
+    placeholders = load_placeholders(a.placeholders or os.path.join(root, "registry", "placeholder-ids.json"))
+    version = _SC.site_version(root) if _SC is not None else "draft"
+    P = Pages(C, reg, out, a.base_url, premise_tags(root), numbers, placeholders=placeholders, version=version)
     with open(os.path.join(out, "claims.css"), "w", encoding="utf-8") as f:
-        f.write(CSS)
+        f.write(_SC.site_css(font_prefix="../fonts/") if _SC is not None else CSS)
 
     only = {x.upper() for x in a.only} if a.only else None
     for r in latest_records(root, only):
         P.claim_page(r)
+    for d in getattr(reg, "established", []) or []:
+        if only is None or d["id"].upper() in only:
+            P.established_page(d)
     if only is None:
+        P.write_placeholder_stubs()
         P.index_page()
+        for fn in os.listdir(out):   # a page no record makes any more goes
+            if fn.endswith(".html") and fn not in P.written:
+                os.remove(os.path.join(out, fn))
 
     s = P.stats
     print(f"pages: {s['pages']}  (in {out})")
+    print(f"public-words pass: dropped {s['dropped_sentences']} sentences from {s['dropped_pages']} claim pages")
     print(f"Lean names: {s['lean names']}, not resolved to a line: {s['lean unresolved']}")
     print(f"runs cited: {s['runs']}, without a folder: {s['runs without folder']}")
     for rid, ref, why in P.unresolved[:40]:

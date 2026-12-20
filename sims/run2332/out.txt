@@ -1,0 +1,20 @@
+L      {('light', 'light', False): 10, ('light', 'body', True): 10}
+Lbar   {('light', 'body', True): 10, ('light', 'light', False): 10}
+Q      {('space', 'body', True): 30}
+Qbar   {('space', 'body', True): 30}
+W      {('space', 'body', True): 2}
+X      {('body', 'body', True): 6, ('body', 'body', False): 6}
+d      {('light', 'light', False): 30}
+d^c    {('light', 'light', False): 30}
+e      {('body', 'body', False): 5}
+e^c    {('body', 'body', False): 5}
+gluon  {('space', 'body', True): 6}
+ring   {('nothing', 'nothing', False): 20}
+u      {('body', 'body', False): 15}
+u^c    {('body', 'body', False): 15}
+image = charges on all 240: True
+5 protons {'links': (0, 0, 0, -5), 'form': 'light', 'count': 'light', 'mixed': False}
+5 neutrons {'links': (-5, -5, -5, 5), 'form': 'light', 'count': 'body', 'mixed': True}
+deuteron {'links': (-1, -1, -1, 0), 'form': 'body', 'count': 'body', 'mixed': False}
+helium-4 {'links': (-2, -2, -2, 0), 'form': 'body', 'count': 'body', 'mixed': False}
+hydrogen (proton root + electron root): {'links': (0, 0, 0, 0), 'form': 'nothing', 'count': 'nothing', 'mixed': False}

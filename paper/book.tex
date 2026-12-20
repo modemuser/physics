@@ -24,32 +24,94 @@
 \newcommand{\blank}[2]{{\color{blankc}\rule[-0.2ex]{2.2em}{0.6pt}\,\textsf{\footnotesize B\,#1}\ifx\relax#2\relax\else\textsf{\footnotesize: #2}\fi}}
 % a section or opening copied from the spine and not yet rewritten
 \setlist{itemsep=0.15em,topsep=0.2em}
-\title{The Exceptional Universe\\[0.4em]\large Particles from E8, spacetime from E12, and gravity and the quantum from E9, the modem between them}
-\author{Thomas Misera\\[0.2em]
-  \small Independent researcher\\
-  \small\href{mailto:physics@misera.org}{physics@misera.org}\\
-  \small\url{https://github.com/modemuser/physics}}
+\input{title}
+\title{\worktitle\\[0.6em]{\normalsize\itshape\mdseries \parbox{0.66\textwidth}{\centering\worksubtitle}}}
+\author{Thomas Misera, independent researcher\\[0.2em]
+  \small\href{mailto:physics@misera.org}{physics@misera.org} \quad \url{https://physics.misera.org}}
 % The version: written by CI from the git tag (paper/version.tex, not tracked); "draft" in a local build.
 \input{levels}
+\input{counts}
 \IfFileExists{version.tex}{\input{version.tex}}{\newcommand{\paperversion}{draft}}
 \date{Unreviewed work in progress, version \paperversion, \today}
 \begin{document}
 \maketitle
 \levels{book}
+\begin{quote}\small
+\input{abstract}
+\end{quote}
 \input{book/front}
+\input{book/how-it-is-built}
 \tableofcontents
+\input{book/theories-on-one-map}
+\input{book/three-sides}
 
-\part{What is counted: E8}
+% The parts (15 Dec): one \part for each of the six sections of paper/OUTLINE.md, in the abstract's order, with the
+% outline's titles; under each part the chapters that serve it. A chapter whose files the outline spreads over two
+% sections stands where most of its files belong. Files marked "new" in a comment are stubs: comment lines only, so
+% they print nothing until a writer fills them; each is \input here already, so no writer needs to edit this file.
+% The writers' plan (which files each part's writer owns) is kept outside the repository.
+
+\part{From \texorpdfstring{$E_8$}{E8} to spacetime}\label{part:e8-to-spacetime}
+\input{book/parts/1-e8-to-spacetime}% new
 
 \chapter{The two counts}\label{ch:the-two-counts}
 \input{book/the-two-counts/opening}
 \input{book/the-two-counts/two-counts}
+
+\chapter{One diagram, node by node}\label{ch:one-diagram}
+\input{book/one-diagram/opening}% new
+\input{book/one-diagram/e-series}% new
+\input{book/one-diagram/storeys-below-the-holon}% new
 
 \chapter{The chronon}\label{ch:the-chronon}
 \input{book/the-chronon/opening}
 \input{book/the-chronon/chi}
 \input{book/the-chronon/chi-and-its-opposite}
 \input{book/the-chronon/storeys-under-chi}
+
+\chapter{A frame: the holon}\label{ch:a-frame-the-holon}
+\input{book/a-frame-the-holon/opening}
+\input{book/a-frame-the-holon/frames-stack}
+\input{book/a-frame-the-holon/eight-masses}
+\input{book/a-frame-the-holon/one-e8-at-every-place}
+
+\chapter{E9, the modem: from counting to measuring}\label{ch:e9-the-modem-from-counting-to-measuring}
+\input{book/e9-the-modem-from-counting-to-measuring/opening}
+\input{book/e9-the-modem-from-counting-to-measuring/the-hinge}
+\input{book/e9-the-modem-from-counting-to-measuring/observer-angle}
+\input{book/e9-the-modem-from-counting-to-measuring/observer-depth}
+\input{book/e9-the-modem-from-counting-to-measuring/windows-of-resolution}
+\input{book/e9-the-modem-from-counting-to-measuring/fine-structure-through-the-modem}
+\input{book/e9-the-modem-from-counting-to-measuring/coxeter-above-e8}
+
+\chapter{Spacetime: E10 to E12}\label{ch:spacetime-e10-to-e12}
+\input{book/spacetime-e10-to-e12/opening}
+\input{book/spacetime-e10-to-e12/space-time}
+\input{book/spacetime-e10-to-e12/null-links}
+\input{book/spacetime-e10-to-e12/chi-that-all-meet}
+\input{book/spacetime-e10-to-e12/storeys-with-a-step}
+\input{book/spacetime-e10-to-e12/eight-links}
+\input{book/spacetime-e10-to-e12/other-link-sets}
+\input{book/spacetime-e10-to-e12/lorentz}
+
+\chapter{The storeys above}\label{ch:the-storeys-above}
+\input{book/the-storeys-above/opening}
+\input{book/the-storeys-above/turn-above-e8}
+\input{book/the-storeys-above/arm-ring-above-e8}
+\input{book/the-storeys-above/row-of-seven}
+\input{book/the-storeys-above/stretch-above-the-stack}
+\input{book/the-storeys-above/kinematics-above-e12}% new
+\input{book/the-storeys-above/growth-of-the-group}
+
+\chapter{Matter on the four links}\label{ch:matter-on-the-four-links}
+\input{book/matter-on-the-four-links/opening}
+\input{book/matter-on-the-four-links/frames-on-the-links}
+\input{book/matter-on-the-four-links/mass-shell}
+\input{book/matter-on-the-four-links/two-chiralities-forced}
+\input{book/matter-on-the-four-links/what-a-mass-keeps}
+
+\part{The tick and the standard model}\label{part:tick-and-standard-model}
+\input{book/parts/2-tick-and-standard-model}% new
 
 \chapter{The roots of E8: what the chronon passes}\label{ch:the-roots-of-e8-what-the-chronon-passes}
 \input{book/the-roots-of-e8-what-the-chronon-passes/opening}
@@ -75,12 +137,19 @@
 \input{book/the-day-thirty-ticks-kinds-and-charges/opening}
 \input{book/the-day-thirty-ticks-kinds-and-charges/day-of-thirty}
 \input{book/the-day-thirty-ticks-kinds-and-charges/turn-three-clocks}
+\input{book/the-day-thirty-ticks-kinds-and-charges/fused-clock}% new
 \input{book/the-day-thirty-ticks-kinds-and-charges/classes-of-counts}
 \input{book/the-day-thirty-ticks-kinds-and-charges/five-chi}
 \input{book/the-day-thirty-ticks-kinds-and-charges/kind-of-a-root}
 \input{book/the-day-thirty-ticks-kinds-and-charges/charges-as-counts}
+\input{book/the-day-thirty-ticks-kinds-and-charges/forces-are-the-clocks}% new
 \input{book/the-day-thirty-ticks-kinds-and-charges/w-hand-over}
 \input{book/the-day-thirty-ticks-kinds-and-charges/hypercharge}
+\input{book/the-day-thirty-ticks-kinds-and-charges/trinification}% new
+
+\chapter{Modulation: bits in, a wave out}\label{ch:modulation-bits-in-a-wave-out}
+\input{book/modulation-bits-in-a-wave-out/opening}
+\input{book/modulation-bits-in-a-wave-out/four-waves}
 
 \chapter{Generations}\label{ch:generations}
 \input{book/generations/opening}
@@ -88,64 +157,9 @@
 \input{book/generations/three-and-a-fourth}
 \input{book/generations/generations-on-a-ring}
 \input{book/generations/fourth-and-the-z}
-\part{The modem: E9}
 
-\chapter{Modulation: bits in, a wave out}\label{ch:modulation-bits-in-a-wave-out}
-\input{book/modulation-bits-in-a-wave-out/opening}
-\input{book/modulation-bits-in-a-wave-out/four-waves}
-
-\chapter{A frame: the holon}\label{ch:a-frame-the-holon}
-\input{book/a-frame-the-holon/opening}
-\input{book/a-frame-the-holon/frames-stack}
-\input{book/a-frame-the-holon/eight-masses}
-\input{book/a-frame-the-holon/one-e8-at-every-place}
-
-\chapter{E9, the modem: from counting to measuring}\label{ch:e9-the-modem-from-counting-to-measuring}
-\input{book/e9-the-modem-from-counting-to-measuring/opening}
-\input{book/e9-the-modem-from-counting-to-measuring/the-hinge}
-\input{book/e9-the-modem-from-counting-to-measuring/observer-angle}
-\input{book/e9-the-modem-from-counting-to-measuring/coxeter-above-e8}
-\part{What is measured: E10 to E12}
-
-\chapter{Spacetime: E10 to E12}\label{ch:spacetime-e10-to-e12}
-\input{book/spacetime-e10-to-e12/opening}
-\input{book/spacetime-e10-to-e12/space-time}
-\input{book/spacetime-e10-to-e12/null-links}
-\input{book/spacetime-e10-to-e12/chi-that-all-meet}
-\input{book/spacetime-e10-to-e12/storeys-with-a-step}
-\input{book/spacetime-e10-to-e12/eight-links}
-\input{book/spacetime-e10-to-e12/other-link-sets}
-\input{book/spacetime-e10-to-e12/lorentz}
-
-\chapter{The storeys above}\label{ch:the-storeys-above}
-\input{book/the-storeys-above/opening}
-\input{book/the-storeys-above/turn-above-e8}
-\input{book/the-storeys-above/arm-ring-above-e8}
-\input{book/the-storeys-above/row-of-seven}
-\input{book/the-storeys-above/stretch-above-the-stack}
-\input{book/the-storeys-above/growth-of-the-group}
-
-\chapter{Matter on the four links}\label{ch:matter-on-the-four-links}
-\input{book/matter-on-the-four-links/opening}
-\input{book/matter-on-the-four-links/frames-on-the-links}
-\input{book/matter-on-the-four-links/mass-shell}
-\input{book/matter-on-the-four-links/two-chiralities-forced}
-\input{book/matter-on-the-four-links/what-a-mass-keeps}
-
-\chapter{Quantum mechanics: the walk}\label{ch:quantum-mechanics-the-walk}
-\input{book/quantum-mechanics-the-walk/opening}
-\input{book/quantum-mechanics-the-walk/two-walks}
-\input{book/quantum-mechanics-the-walk/rule-at-a-place}
-\input{book/quantum-mechanics-the-walk/quantum-equations}
-\input{book/quantum-mechanics-the-walk/kochen-specker}
-\input{book/quantum-mechanics-the-walk/bell}
-\input{book/quantum-mechanics-the-walk/pauli-and-charge}
-
-\chapter{Electromagnetism and light}\label{ch:electromagnetism-and-light}
-\input{book/electromagnetism-and-light/opening}
-\input{book/electromagnetism-and-light/light}
-\input{book/electromagnetism-and-light/body-and-light}
-\input{book/electromagnetism-and-light/interactions}
+\part{Gravity}\label{part:gravity}
+\input{book/parts/3-gravity}% new
 
 \chapter{Gravitation}\label{ch:gravitation}
 \input{book/gravitation/opening}
@@ -160,22 +174,8 @@
 \input{book/gravitation/einstein-beyond-rest}
 \input{book/gravitation/charged-body}
 \input{book/gravitation/dark-holes}
-
-\chapter{Atomic and nuclear physics}\label{ch:atomic-and-nuclear-physics}
-\input{book/atomic-and-nuclear-physics/opening}
-\input{book/atomic-and-nuclear-physics/first-atom}
-\input{book/atomic-and-nuclear-physics/nucleus-in-units-of-e8}
-
-\chapter{Particle physics: the masses}\label{ch:particle-physics-the-masses}
-\input{book/particle-physics-the-masses/opening}
-\input{book/particle-physics-the-masses/lepton-masses}
-\input{book/particle-physics-the-masses/day-end-counts}
-\input{book/particle-physics-the-masses/mass-joins-two}
-\input{book/particle-physics-the-masses/five-minus-two}
-\input{book/particle-physics-the-masses/higgs-and-neutrinos}
-\input{book/particle-physics-the-masses/up-type}
-\input{book/particle-physics-the-masses/two-places-as-one}
-\input{book/particle-physics-the-masses/mixing}
+\input{book/gravitation/local-horizons}% new
+\input{book/gravitation/hawking-and-page}% new
 
 \chapter{Thermodynamics}\label{ch:thermodynamics}
 \input{book/thermodynamics/opening}
@@ -185,36 +185,86 @@
 \input{book/thermodynamics/no-return}
 \input{book/thermodynamics/two-counts-called-entropy}
 
-\chapter{Cosmology: the world as a whole}\label{ch:cosmology-the-world-as-a-whole}
-\input{book/cosmology-the-world-as-a-whole/opening}
-\input{book/cosmology-the-world-as-a-whole/stack-as-time}
-\input{book/cosmology-the-world-as-a-whole/e10-billiard}
-\input{book/cosmology-the-world-as-a-whole/billiard-and-the-beginning}
-\input{book/cosmology-the-world-as-a-whole/cold-start}
-\input{book/cosmology-the-world-as-a-whole/readings-count-a-window}
-\input{book/cosmology-the-world-as-a-whole/what-the-stretch-is-not}
-\input{book/cosmology-the-world-as-a-whole/cosmology-targets}
-\part{Summary: the numbers, what nobody has measured, what failed, relatives in print}
+\chapter{Cosmology: the universe as a whole}\label{ch:cosmology-the-universe-as-a-whole}
+\input{book/cosmology-the-universe-as-a-whole/opening}
+\input{book/cosmology-the-universe-as-a-whole/stack-as-time}
+\input{book/cosmology-the-universe-as-a-whole/e10-billiard}
+\input{book/cosmology-the-universe-as-a-whole/billiard-and-the-beginning}
+\input{book/cosmology-the-universe-as-a-whole/cold-start}
+\input{book/cosmology-the-universe-as-a-whole/readings-count-a-window}
+\input{book/cosmology-the-universe-as-a-whole/what-the-stretch-is-not}
+\input{book/cosmology-the-universe-as-a-whole/universe-count}% new
+\input{book/cosmology-the-universe-as-a-whole/cosmology-targets}
 
-\chapter{The constants}\label{ch:the-constants}
-\input{book/the-constants/opening}
-\input{book/the-constants/constants}
+\part{Quantum}\label{part:quantum}
+\input{book/parts/4-quantum}% new
+
+\chapter{Quantum mechanics: the walk}\label{ch:quantum-mechanics-the-walk}
+\input{book/quantum-mechanics-the-walk/opening}
+\input{book/quantum-mechanics-the-walk/two-walks}
+\input{book/quantum-mechanics-the-walk/rule-at-a-place}
+\input{book/quantum-mechanics-the-walk/quantum-equations}
+\input{book/quantum-mechanics-the-walk/kochen-specker}
+\input{book/quantum-mechanics-the-walk/bell}
+\input{book/quantum-mechanics-the-walk/singlet}% new
+\input{book/quantum-mechanics-the-walk/pauli-and-charge}
+\input{book/quantum-mechanics-the-walk/two-bodies-in-gravity}% new
+
+\chapter{Electromagnetism and light}\label{ch:electromagnetism-and-light}
+\input{book/electromagnetism-and-light/opening}
+\input{book/electromagnetism-and-light/light}
+\input{book/electromagnetism-and-light/body-and-light}
+\input{book/electromagnetism-and-light/interactions}
+\input{book/electromagnetism-and-light/magnetic-moment}% new
+
+\chapter{Atomic and nuclear physics}\label{ch:atomic-and-nuclear-physics}
+\input{book/atomic-and-nuclear-physics/opening}
+\input{book/atomic-and-nuclear-physics/first-atom}
+\input{book/atomic-and-nuclear-physics/fock-sphere}% new
+\input{book/atomic-and-nuclear-physics/many-electron-atom}
+\input{book/atomic-and-nuclear-physics/nucleus-in-units-of-e8}
+
+\part{The masses}\label{part:masses}
+\input{book/parts/5-masses}% new
+
+\chapter{Particle physics: the masses}\label{ch:particle-physics-the-masses}
+\input{book/particle-physics-the-masses/opening}
+\input{book/particle-physics-the-masses/koide-form}% new
+\input{book/particle-physics-the-masses/lepton-masses}
+\input{book/particle-physics-the-masses/routes-to-the-diagonal}% new
+\input{book/particle-physics-the-masses/day-end-counts}
+\input{book/particle-physics-the-masses/mass-joins-two}
+\input{book/particle-physics-the-masses/five-minus-two}
+\input{book/particle-physics-the-masses/higgs-and-neutrinos}
+\input{book/particle-physics-the-masses/up-type}
+\input{book/particle-physics-the-masses/colour-table}% new
+\input{book/particle-physics-the-masses/two-places-as-one}
+\input{book/particle-physics-the-masses/mixing}
+
+\part{What is put in and what is not reached}\label{part:put-in-and-not-reached}
+\input{book/parts/6-put-in-and-not-reached}% new
 
 \chapter{What is put in}\label{ch:what-is-put-in}
 \input{book/what-is-put-in/opening}
 \input{book/what-is-put-in/put-ins}
-\input{book/what-is-put-in/crystal-kept}
 \input{book/what-is-put-in/standard-model-inputs}
+\input{book/what-is-put-in/crystal-kept}
+\input{book/what-is-put-in/how-to-check}% new
+
+\chapter{The constants}\label{ch:the-constants}
+\input{book/the-constants/opening}
+\input{book/the-constants/constants}
+\input{book/the-constants/cube-of-physics}% new
+
+\chapter{Negative results}\label{ch:negative-results}
+\input{book/negative-results/opening}
+\input{book/negative-results/negative-results}
 
 \chapter{What nobody has measured}\label{ch:what-nobody-has-measured}
 \input{book/what-nobody-has-measured/opening}
 \input{book/what-nobody-has-measured/predictions-firm}
 \input{book/what-nobody-has-measured/predictions-conditional}
 \input{book/what-nobody-has-measured/predictions-weakened}
-
-\chapter{Negative results}\label{ch:negative-results}
-\input{book/negative-results/opening}
-\input{book/negative-results/negative-results}
 
 \chapter{Relatives in print}\label{ch:relatives-in-print}
 \input{book/relatives-in-print/opening}
@@ -223,6 +273,21 @@
 \section*{Questions, and credit}
 The questions a referee will ask first, with our answers, are collected in the companion note \emph{Questions and answers}. We have tried to credit every prior result; we will gladly add any we have missed.
 
+% The appendices: the article's own (the ledger, the targets not reached), one source for both levels. Their \section
+% becomes a chapter here; their text says "section 6" for the article's section 6, which is part 6 of the book.
+\appendix
+\addcontentsline{toc}{part}{Appendices}
+\begingroup\let\section\chapter
+\input{article/A-the-ledger}
+\input{article/B-not-reached}
+\endgroup
+
 \bibliographystyle{unsrturl}
 \bibliography{refs}
+
+\clearpage
+\chapter*{The sheets}\addcontentsline{toc}{chapter}{The sheets}
+The cheat sheets of the package, generated from it and never typed: every cell points at the test that holds it. Grey is open, nothing in the package yet; a dash cannot be, and its test says why.
+\input{sheets/pages-full}
+
 \end{document}

@@ -1,0 +1,20 @@
+atom: e_1s = -0.008323, own a = 7.478 sites
+b (4, 0, 0) R_a 0.5349 h2plus 1.0685 h2plus_u 3.6590 singlet 0.7752 triplet 1.9815 one_config 0.7778
+b (6, 0, 0) R_a 0.8023 h2plus 0.2863 h2plus_u 2.4241 singlet 0.0974 triplet 1.1528 one_config 0.1039
+b (8, 0, 0) R_a 1.0698 h2plus -0.0172 h2plus_u 1.7484 singlet -0.1226 triplet 0.7803 one_config -0.1088
+b (10, 0, 0) R_a 1.3372 h2plus -0.1452 h2plus_u 1.3081 singlet -0.1860 triplet 0.5643 one_config -0.1614
+b (12, 0, 0) R_a 1.6047 h2plus -0.1967 h2plus_u 0.9960 singlet -0.1885 triplet 0.4174 one_config -0.1501
+b (14, 0, 0) R_a 1.8721 h2plus -0.2116 h2plus_u 0.7664 singlet -0.1666 triplet 0.3107 one_config -0.1125
+b (16, 0, 0) R_a 2.1395 h2plus -0.2083 h2plus_u 0.5942 singlet -0.1363 triplet 0.2317 one_config -0.0648
+b (18, 0, 0) R_a 2.4070 h2plus -0.1958 h2plus_u 0.4634 singlet -0.1053 triplet 0.1734 one_config -0.0146
+b (20, 0, 0) R_a 2.6744 h2plus -0.1791 h2plus_u 0.3633 singlet -0.0771 triplet 0.1304 one_config 0.0345
+b (22, 0, 0) R_a 2.9419 h2plus -0.1607 h2plus_u 0.2861 singlet -0.0532 triplet 0.0988 one_config 0.0808
+b (24, 0, 0) R_a 3.2093 h2plus -0.1423 h2plus_u 0.2261 singlet -0.0341 triplet 0.0756 one_config 0.1238
+b (26, 0, 0) R_a 3.4768 h2plus -0.1246 h2plus_u 0.1792 singlet -0.0195 triplet 0.0586 one_config 0.1630
+b (28, 0, 0) R_a 3.7442 h2plus -0.1082 h2plus_u 0.1424 singlet -0.0090 triplet 0.0460 one_config 0.1986
+b (30, 0, 0) R_a 4.0116 h2plus -0.0933 h2plus_u 0.1134 singlet -0.0019 triplet 0.0367 one_config 0.2306
+b (32, 0, 0) R_a 4.2791 h2plus -0.0801 h2plus_u 0.0905 singlet 0.0026 triplet 0.0297 one_config 0.2591
+b (3, 3, 3) R_a 0.6948 h2plus 0.5966 h2plus_u 2.9124 singlet 0.3666 triplet 1.4847 one_config 0.3711
+b (5, 5, 5) R_a 1.1581 h2plus -0.0565 h2plus_u 1.6035 singlet -0.1395 triplet 0.7136 one_config -0.1224
+b (7, 7, 7) R_a 1.6213 h2plus -0.1939 h2plus_u 0.9866 singlet -0.1835 triplet 0.4145 one_config -0.1442
+b (40, 0, 0) R_a 5.3489 h2plus -0.0469 h2plus_u 0.0352 singlet 0.0041 triplet 0.0128 one_config 0.3377

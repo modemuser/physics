@@ -1,0 +1,20 @@
+l=1 |S~|=300 mu_med*N=0.274 phase mu_med*N=0.314 uncovered(k=1,2,4)=0.092,0.012,0.000 maxrand mu*N=2.93 maxunit mu*N=3.61 worst mu=1.203e-02 W=8.000e-01 maxcoord=9 /2^(l/2)=6.36  t=1s
+l=2 |S~|=1260 mu_med*N=0.252 phase mu_med*N=0.451 uncovered(k=1,2,4)=0.013,0.000,0.000 maxrand mu*N=1.65 maxunit mu*N=0.00 worst mu=1.309e-03 W=5.714e-01 maxcoord=14 /2^(l/2)=7.00  t=1s
+l=3 |S~|=5100 mu_med*N=0.297 phase mu_med*N=0.553 uncovered(k=1,2,4)=0.053,0.001,0.000 maxrand mu*N=2.10 maxunit mu*N=1.73 worst mu=4.119e-04 W=3.765e-01 maxcoord=20 /2^(l/2)=7.07  t=1s
+l=4 |S~|=20460 mu_med*N=0.308 phase mu_med*N=0.787 uncovered(k=1,2,4)=0.125,0.043,0.002 maxrand mu*N=5.35 maxunit mu*N=0.00 worst mu=2.616e-04 W=2.346e-01 maxcoord=29 /2^(l/2)=7.25  t=3s
+l=5 |S~|=81900 mu_med*N=0.340 phase mu_med*N=0.974 uncovered(k=1,2,4)=0.137,0.023,0.006 maxrand mu*N=12.90 maxunit mu*N=27.81 worst mu=3.396e-04 W=1.407e-01 maxcoord=42 /2^(l/2)=7.42  t=8s
+l=6 |S~|=327660 mu_med*N=0.356 phase mu_med*N=0.601 uncovered(k=1,2,4)=0.152,0.027,0.004 maxrand mu*N=7.15 maxunit mu*N=0.01 worst mu=2.181e-05 W=8.204e-02 maxcoord=59 /2^(l/2)=7.38  t=30s
+l=7 |S~|=1310700 mu_med*N=0.369 phase mu_med*N=0.567 uncovered(k=1,2,4)=0.134,0.025,0.000 maxrand mu*N=4.26 maxunit mu*N=6.54 worst mu=4.988e-06 W=4.688e-02 maxcoord=84 /2^(l/2)=7.42  t=116s
+l=8 |S~|=5242860 mu_med*N=0.348 phase mu_med*N=1.210 uncovered(k=1,2,4)=0.149,0.028,0.002 maxrand mu*N=5.27 maxunit mu*N=0.13 worst mu=1.006e-06 W=2.637e-02 maxcoord=120 /2^(l/2)=7.50  t=454s
+median random slope over l>=2: -0.9603
+median random slope over l>=4: -0.9768
+median random slope over l>=6: -1.0088
+median phase slope over l>=2: -0.9295
+median phase slope over l>=4: -0.977
+median phase slope over l>=6: -0.7478
+worst volume exponent over l>= 2 -0.8443
+worst volume exponent over l>= 4 -1.1065
+worst volume exponent over l>= 6 -1.1095
+median constant (l = 4..8): 0.35713096077529055
+1e-18 turn: letters (event of two) 83  3 log_4(1/eps) = 85.71481436775032  T60 count 29  3 log_59(1/eps) = 29.141599668213352  size 2^(l/2) = 3109888511975.475
+letters for the clock's phase in one second: 9 reached 0.0006864889935833795 turn, need 0.0010554491030711612

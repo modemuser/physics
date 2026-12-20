@@ -1,0 +1,32 @@
+E10: lambda 1.176281, the observer (four frames when n = 12): y0 = +0.340008, <w,w> = -2
+   frame n_1: <n,n> = 0  Q = +0.952720  E = +0.410324  QE = +0.390924  depth +0.421187
+   frame n_2: <n,n> = 0  Q = +0.809943  E = +0.482656  QE = +0.390924  depth +0.258829
+   window now (-1,0,+1)     : depth +0.340008  shift +0.000000  formula +0.000000  <x,x>/|counts| = -26
+   window ahead (0,1,2)     : depth +0.502366  shift +0.162358  formula +0.162358  <x,x>/|counts| = -26
+   window behind (-2,-1,0)  : depth +0.177650  shift -0.162358  formula -0.162358  <x,x>/|counts| = -26
+   window the next day      : depth +2.694193  shift +2.354185  formula +2.354185  <x,x>/|counts| = -1.53e+04
+   window the past day      : depth -2.014177  shift -2.354185  formula -2.354185  <x,x>/|counts| = -1.53e+04
+   window a day around now  : depth +0.258829  shift -0.081179  formula -0.081179  <x,x>/|counts| = -1.53e+04
+E12: lambda 1.261231, the observer (four frames when n = 12): y0 = +0.440680, <w,w> = -12
+   frame n_1: <n,n> = 0  Q = +1.525728  E = +0.501086  QE = +0.764521  depth +0.556724
+   frame n_2: <n,n> = 0  Q = +1.443687  E = +0.555143  QE = +0.801452  depth +0.477865
+   frame n_3: <n,n> = 0  Q = +1.340215  E = +0.598003  QE = +0.801452  depth +0.403495
+   frame n_4: <n,n> = 0  Q = +1.209713  E = +0.631985  QE = +0.764521  depth +0.324636
+   window now (-1,0,+1)     : depth +0.440680  shift +0.000000  formula +0.000000  <x,x>/|counts| = -180
+   window ahead (0,1,2)     : depth +0.672768  shift +0.232088  formula +0.232088  <x,x>/|counts| = -180
+   window behind (-2,-1,0)  : depth +0.208592  shift -0.232088  formula -0.232088  <x,x>/|counts| = -180
+   window the next day      : depth +3.805959  shift +3.365279  formula +3.365279  <x,x>/|counts| = -4.918e+05
+   window the past day      : depth -2.924599  shift -3.365279  formula -3.365279  <x,x>/|counts| = -4.918e+05
+   window a day around now  : depth +0.324636  shift -0.116044  formula -0.116044  <x,x>/|counts| = -4.918e+05
+E13: lambda 1.280638, the observer (four frames when n = 12): y0 = +0.447354, <w,w> = -20
+   frame n_1: <n,n> = 0  Q = +1.630894  E = +0.520515  QE = +0.848904  depth +0.571033
+   frame n_2: <n,n> = 0  Q = +1.571535  E = +0.571470  QE = +0.898086  depth +0.505798
+   frame n_3: <n,n> = 0  Q = +1.495519  E = +0.611260  QE = +0.914150  depth +0.447354
+   frame n_4: <n,n> = 0  Q = +1.398170  E = +0.642329  QE = +0.898086  depth +0.388909
+   frame n_5: <n,n> = 0  Q = +1.273501  E = +0.666591  QE = +0.848904  depth +0.323674
+   window now (-1,0,+1)     : depth +0.447354  shift -0.000000  formula +0.000000  <x,x>/|counts| = -308
+   window ahead (0,1,2)     : depth +0.694712  shift +0.247359  formula +0.247359  <x,x>/|counts| = -308
+   window behind (-2,-1,0)  : depth +0.199995  shift -0.247359  formula -0.247359  <x,x>/|counts| = -308
+   window the next day      : depth +4.034052  shift +3.586698  formula +3.586698  <x,x>/|counts| = -1.204e+06
+   window the past day      : depth -3.139345  shift -3.586698  formula -3.586698  <x,x>/|counts| = -1.204e+06
+   window a day around now  : depth +0.323674  shift -0.123679  formula -0.123679  <x,x>/|counts| = -1.204e+06

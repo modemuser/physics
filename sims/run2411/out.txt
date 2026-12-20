@@ -1,0 +1,35 @@
+proton triples 90 Counter({('Q', 'd', 'u'): 66, ('Q', 'Q', 'Q'): 18, ('X', 'u', 'u'): 6})
+neutron triples 84 Counter({('Q', 'd', 'u'): 66, ('Q', 'Q', 'Q'): 18})
+
+== rung 0
+0a World: a year forward and back returns every chronon: True
+0a W^-1 is the tick with its reflections in reverse order: True
+0b a day of -a forward moves as a day of a backward, on all 240: 240
+0c a's year backward = -W^-1 a's year forward with the reflections reversed, on all 240: 240
+
+== rung 1: a chronon and its opposite, placed to meet at tick 7
+first meeting tick over the 240 pairs: {7: 212, 1: 8, 2: 20}
+the positron's root is proton(k): Lbar 1 ; the electron's L -1
+
+== rung 2
+proton triples x electrons with a quark opposite to the electron: 0 of 900
+one proton and one electron on one holon, four years: annihilations 0
+
+== rung 3: a proton triple and an antiproton triple on one holon
+pairs annihilated (0..3) over 8100 proton-antiproton choices: {0: 6300, 1: 1710, 3: 90}
+left over: q + qbar' sums (root = a meson as one root): {(0, (('no', 6), ('root', 3))): 3600, (0, (('no', 7), ('root', 2))): 1800, (1, (('no', 2), ('root', 2))): 1620, (0, (('no', 5), ('root', 4))): 900, (1, (('root', 4),)): 90}
+
+== rung 4
+roots whose name the tick keeps: 240 of 240
+a proton's quarks turned into a lepton in a day, summed over 90 triples x 3 x 30 ticks: 0
+
+== rung 5: bodies over four years (spread of the nucleus, nucleus-electron separation, what the screen shows)
+hydrogen's slots [0, 1] [0, 2] ; p + e is ring
+Q Q Q triples: proton 18  neutron 18
+hydrogen                 [(0, 69120, 'space', 'space', 'space'), (0, 276480, 'space', 'space', 'space'), (0, 622080, 'space', 'space', 'space'), (0, 1105920, 'space', 'space', 'space')]
+deuterium                [(0, 276480, 'space', 'space', 'space'), (0, 1105920, 'space', 'space', 'space'), (0, 2488320, 'space', 'space', 'space'), (0, 4423680, 'space', 'space', 'space')]
+hydrogen, mixed proton   [(17280, 69120, 'space', 'space', 'space'), (69120, 276480, 'space', 'space', 'space'), (155520, 622080, 'space', 'space', 'space'), (276480, 1105920, 'space', 'space', 'space')]
+
+== rung 6: a proton and its exact antiproton two edges apart, four years
+annihilated pairs (30 triples x 60 offsets): {0: 1723, 1: 77}
+a lepton-like single chronon and its opposite, same offsets (240 x 60): annihilations {0: 14224, 1: 176}

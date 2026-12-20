@@ -1,0 +1,6 @@
+alpha 0.007297; b_d 0.05743 kappa -> kappa = 38.73 MeV; raster unit u = 1.267 fm, neighbours at 1.792 fm
+light between two protons one unit apart: 0.02934 kappa = 1.1362 MeV (check e^2/u = 1.1362)
+triton/helium-3: B = 8.355 MeV, <1/r> = 0.5764/u (<r> ~ 2.20 fm), light of one proton pair 0.655 MeV
+   triton 8.355 MeV (8.482), helium-3 7.700 MeV (7.718); He-3/d 3.461 (3.469), t/d 3.756 (3.813)
+helium-4: B = 28.045 MeV, <1/r> = 0.6592/u (<r> ~ 1.92 fm), light of one proton pair 0.749 MeV
+   helium-4 27.296 MeV (28.296); He-4/d 12.270 (12.720)

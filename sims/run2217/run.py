@@ -100,7 +100,7 @@ OFFS = ((1, -1), (-1, 1), (-2, -2), (0, -1), (0, -2), (-1, 0), (-2, 0))    # nei
 
 
 def measured_keys():
-    """The measured table read as src/python/physics/tests/test_nucleus.py does (checked against it in 'fit')."""
+    """The measured table read as src/python/physics/tests/nuclei/test_chart.py does (checked against it in 'fit')."""
     M = set()
     for r in csv.DictReader(open(os.path.join(ROOT, "registry", "data", "iaea_ground_states.csv"))):
         try: Z, N = int(r["z"]), int(r["n"])

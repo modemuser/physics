@@ -1,0 +1,175 @@
+=== PART 1: TICK-LEVEL SCREEN CENSUS (physics.modem.screen.arrives_as(..., frames='ticks')) ===
+7200 root-ticks: {'body': 3596, 'light': 1280, 'space': 1020, 'nothing': 1304}
+Day-level body roots disagreeing with tick-level plurality: 16
+
+By particle(r).name:
+  L      ( 20): day={'body': 19, 'space': 1} tick_form={'mixed': 2, 'body': 17, 'space': 1} means={'body': 14.6, 'light': 6.4, 'space': 4.2, 'nothing': 4.8} top_patterns=[((15, 10, 3, 2), 8), ((15, 0, 0, 15), 3), ((12, 12, 3, 3), 2), ((14, 12, 3, 1), 2)]
+  Lbar   ( 20): day={'space': 1, 'body': 19} tick_form={'space': 1, 'body': 17, 'mixed': 2} means={'body': 14.6, 'light': 6.4, 'space': 4.2, 'nothing': 4.8} top_patterns=[((15, 10, 3, 2), 8), ((15, 0, 0, 15), 3), ((18, 0, 6, 6), 2), ((14, 12, 3, 1), 2)]
+  Q      ( 30): day={'space': 13, 'body': 17} tick_form={'space': 3, 'body': 27} means={'body': 15.5, 'light': 4.8, 'space': 5.233, 'nothing': 4.467} top_patterns=[((15, 10, 3, 2), 8), ((16, 8, 3, 3), 4), ((18, 8, 3, 1), 4), ((16, 0, 0, 14), 4)]
+  Qbar   ( 30): day={'body': 17, 'space': 13} tick_form={'body': 27, 'space': 3} means={'body': 15.5, 'light': 4.8, 'space': 5.233, 'nothing': 4.467} top_patterns=[((15, 10, 3, 2), 8), ((18, 8, 3, 1), 4), ((16, 0, 0, 14), 4), ((16, 8, 3, 3), 4)]
+  W      (  2): day={'body': 2} tick_form={'body': 2} means={'body': 23.0, 'light': 0.0, 'space': 7.0, 'nothing': 0.0} top_patterns=[((23, 0, 7, 0), 2)]
+  X      ( 12): day={'body': 12} tick_form={'body': 8, 'mixed': 4} means={'body': 13.833, 'light': 8.0, 'space': 3.167, 'nothing': 5.0} top_patterns=[((14, 12, 3, 1), 4), ((12, 12, 3, 3), 4), ((16, 0, 7, 7), 2), ((15, 0, 0, 15), 2)]
+  d      ( 30): day={'body': 22, 'space': 8} tick_form={'body': 28, 'space': 2} means={'body': 15.033, 'light': 4.533, 'space': 4.5, 'nothing': 5.933} top_patterns=[((15, 10, 3, 2), 8), ((14, 0, 0, 16), 6), ((18, 0, 6, 6), 4), ((14, 12, 3, 1), 2)]
+  d^c    ( 30): day={'space': 8, 'body': 22} tick_form={'space': 2, 'body': 28} means={'body': 15.033, 'light': 4.533, 'space': 4.5, 'nothing': 5.933} top_patterns=[((15, 10, 3, 2), 8), ((14, 0, 0, 16), 6), ((18, 0, 6, 6), 4), ((0, 0, 22, 8), 2)]
+  e      (  5): day={'body': 5} tick_form={'body': 3, 'mixed': 2} means={'body': 10.4, 'light': 4.8, 'space': 2.4, 'nothing': 12.4} top_patterns=[((6, 0, 0, 24), 2), ((12, 12, 3, 3), 2), ((16, 0, 6, 8), 1)]
+  e^c    (  5): day={'body': 5} tick_form={'mixed': 2, 'body': 3} means={'body': 10.4, 'light': 4.8, 'space': 2.4, 'nothing': 12.4} top_patterns=[((12, 12, 3, 3), 2), ((6, 0, 0, 24), 2), ((16, 0, 6, 8), 1)]
+  gluon  (  6): day={'space': 6} tick_form={'body': 6} means={'body': 18.667, 'light': 5.333, 'space': 4.0, 'nothing': 2.0} top_patterns=[((18, 8, 3, 1), 4), ((20, 0, 6, 4), 2)]
+  ring   ( 20): day={'body': 12, 'space': 6, 'nothing': 2} tick_form={'body': 20} means={'body': 16.0, 'light': 5.6, 'space': 3.6, 'nothing': 4.8} top_patterns=[((15, 10, 3, 2), 8), ((18, 0, 6, 6), 4), ((16, 8, 3, 3), 4), ((20, 0, 6, 4), 2)]
+  u      ( 15): day={'body': 15} tick_form={'body': 13, 'mixed': 2} means={'body': 14.4, 'light': 5.867, 'space': 3.2, 'nothing': 6.533} top_patterns=[((15, 10, 3, 2), 4), ((12, 0, 0, 18), 3), ((18, 0, 6, 6), 2), ((16, 0, 6, 8), 2)]
+  u^c    ( 15): day={'body': 15} tick_form={'body': 13, 'mixed': 2} means={'body': 14.4, 'light': 5.867, 'space': 3.2, 'nothing': 6.533} top_patterns=[((15, 10, 3, 2), 4), ((12, 0, 0, 18), 3), ((16, 0, 6, 8), 2), ((12, 12, 3, 3), 2)]
+
+Hydrogen one-root (|k&l|=1, 60):
+  day=body: {(18, 0, 6, 6, 'body'): 12, (15, 10, 3, 2, 'body'): 24}
+  day=nothing: {(12, 0, 0, 18, 'body'): 6}
+  day=space: {(16, 8, 3, 3, 'body'): 12, (20, 0, 6, 4, 'body'): 6}
+
+Hydrogen disjoint (|k&l|=0, 30):
+  day=body: {(14, 0, 14, 2, 'mixed'): 8, (11, 0, 18, 1, 'space'): 4, (23, 0, 6, 1, 'body'): 4, (15, 0, 15, 0, 'mixed'): 2}
+  day=space: {(23, 3, 3, 1, 'body'): 8, (24, 0, 6, 0, 'body'): 4}
+
+Hydrogen same-slot (k=l, 10):
+  day=nothing: {(0, 0, 0, 30, 'nothing'): 10}
+  Hydrogen fwd-18 sum: {'body': 11, 'light': 0, 'space': 19, 'nothing': 0} day_form= body
+
+Deuteron (30):
+  {('body', 6, 0, 0, 24, 'body'): 12, ('body', 12, 12, 3, 3, 'mixed'): 12, ('body', 16, 0, 6, 8, 'body'): 6}
+  Deuteron all-30 sum: {'body': 17, 'light': 0, 'space': 13, 'nothing': 0} day_form= body
+
+Helium-4 (300 pairs of deuterons on 4 distinct slots):
+   96 ('body', 16, 9, 3, 2, 'body')
+   48 ('body', 18, 0, 6, 6, 'body')
+   48 ('body', 13, 0, 14, 3, 'space')
+   24 ('body', 6, 0, 0, 24, 'body')
+   24 ('body', 12, 0, 0, 18, 'body')
+   24 ('body', 12, 12, 3, 3, 'mixed')
+   24 ('body', 15, 0, 13, 2, 'body')
+   12 ('body', 16, 0, 6, 8, 'body')
+
+Bare proton (10): {('body', 12, 12, 3, 3, 'mixed'): 2, ('body', 16, 0, 7, 7, 'body'): 1, ('body', 15, 10, 3, 2, 'body'): 4, ('body', 15, 0, 0, 15, 'body'): 2, ('body', 23, 0, 3, 4, 'body'): 1}
+
+Bare neutron (10): {('body', 14, 12, 3, 1, 'body'): 2, ('body', 15, 0, 0, 15, 'body'): 1, ('body', 15, 10, 3, 2, 'body'): 4, ('body', 18, 0, 6, 6, 'body'): 2, ('space', 0, 0, 26, 4, 'space'): 1}
+
+=== PART 2: UNSEEN DIRECTION & TICK-LEVEL TWO VIEWS ===
+unseen_direction: {'root': (0, 1, 1, 1, 1, 0, 0, 0), 'ring_weights': (0, -1, 1, 0, 0), 'b_minus_l_pair': (1, 2)}
+two_views_at_tick(t) for t = 0..29:
+  t= 0: light=4 body_t=3 both=7 inter=1 Y=False unseen=1
+  t= 1: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t= 2: light=4 body_t=1 both=5 inter=3 Y=False unseen=3
+  t= 3: light=4 body_t=1 both=5 inter=3 Y=False unseen=3
+  t= 4: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t= 5: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t= 6: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t= 7: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t= 8: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t= 9: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t=10: light=4 body_t=2 both=6 inter=2 Y=False unseen=2
+  t=11: light=4 body_t=2 both=6 inter=2 Y=False unseen=2
+  t=12: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t=13: light=4 body_t=3 both=7 inter=1 Y=False unseen=1
+  t=14: light=4 body_t=3 both=7 inter=1 Y=False unseen=1
+  t=15: light=4 body_t=3 both=7 inter=1 Y=False unseen=1
+  t=16: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t=17: light=4 body_t=2 both=6 inter=2 Y=False unseen=2
+  t=18: light=4 body_t=2 both=6 inter=2 Y=False unseen=2
+  t=19: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t=20: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t=21: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t=22: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t=23: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t=24: light=4 body_t=4 both=7 inter=1 Y=False unseen=1
+  t=25: light=4 body_t=1 both=5 inter=3 Y=False unseen=3
+  t=26: light=4 body_t=1 both=5 inter=3 Y=False unseen=3
+  t=27: light=4 body_t=4 both=8 inter=0 Y=False unseen=0
+  t=28: light=4 body_t=3 both=7 inter=1 Y=False unseen=1
+  t=29: light=4 body_t=3 both=7 inter=1 Y=False unseen=1
+cumulative rank([P4_0..P4_t]) t=0..29: [3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+=== PROBE A: Link-routed C4 frames on periodic BCC net (L=8, 128 sites) ===
+
+-- A1: Local Phi(0,t)=W^t v0, retarded window V_ret(x,t) = (g_t(C4^i Phi(x-e_i,t))) --
+  deuteron_rest  : 4 neighbours x 30 ticks = {'nothing': 90, 'light': 30}
+  deuteron_move  : 4 neighbours x 30 ticks = {'nothing': 92, 'light': 28}
+  hydrogen_fwd   : 4 neighbours x 30 ticks = {'nothing': 58, 'light': 62}
+  proton         : 4 neighbours x 30 ticks = {'light': 48, 'nothing': 72}
+  neutrino_Lbar  : 4 neighbours x 30 ticks = {'nothing': 62, 'light': 58}
+  quark_dc       : 4 neighbours x 30 ticks = {'light': 66, 'nothing': 54}
+  electron       : 4 neighbours x 30 ticks = {'light': 48, 'nothing': 72}
+
+-- A2: Four C4 frames routed along e_0..e_3 with S4 = J/2 - I4 scattering at each site (T=1..4) --
+  [deuteron_rest] init(0,0,0) day_form=body
+    step 1: sites=  4  tick@1={'nothing': 4}  day_form={'light': 4}
+    step 2: sites= 10  tick@2={'nothing': 10}  day_form={'light': 4, 'body': 6}
+    step 3: sites= 20  tick@3={'light': 16, 'body': 4}  day_form={'light': 16, 'body': 4}
+    step 4: sites= 29  tick@4={'nothing': 29}  day_form={'body': 5, 'space': 24}
+  [deuteron_move] init(0,0,0) day_form=body
+    step 1: sites=  4  tick@1={'nothing': 4}  day_form={'light': 4}
+    step 2: sites= 10  tick@2={'nothing': 1, 'light': 6, 'body': 3}  day_form={'light': 4, 'body': 6}
+    step 3: sites= 20  tick@3={'nothing': 10, 'light': 4, 'body': 3, 'space': 3}  day_form={'light': 4, 'space': 6, 'body': 10}
+    step 4: sites= 29  tick@4={'light': 13, 'space': 6, 'body': 1, 'nothing': 9}  day_form={'body': 5, 'space': 23, 'light': 1}
+  [hydrogen_fwd] init(0,0,0) day_form=body
+    step 1: sites=  4  tick@1={'light': 4}  day_form={'nothing': 1, 'light': 3}
+    step 2: sites= 10  tick@2={'light': 6, 'body': 1, 'nothing': 3}  day_form={'nothing': 1, 'light': 6, 'body': 3}
+    step 3: sites= 20  tick@3={'nothing': 4, 'light': 8, 'body': 4, 'space': 4}  day_form={'nothing': 1, 'light': 8, 'space': 5, 'body': 6}
+    step 4: sites= 29  tick@4={'body': 5, 'nothing': 2, 'light': 10, 'space': 12}  day_form={'body': 7, 'light': 5, 'space': 17}
+  [proton] init(0,0,0) day_form=body
+    step 1: sites=  4  tick@1={'nothing': 4}  day_form={'light': 4}
+    step 2: sites= 10  tick@2={'light': 6, 'body': 3, 'nothing': 1}  day_form={'light': 4, 'body': 6}
+    step 3: sites= 20  tick@3={'nothing': 10, 'light': 4, 'space': 3, 'body': 3}  day_form={'light': 4, 'body': 10, 'space': 6}
+    step 4: sites= 29  tick@4={'light': 13, 'nothing': 9, 'space': 6, 'body': 1}  day_form={'body': 5, 'space': 23, 'light': 1}
+
+=== PROBE B: Dictionary carrier field step Phi(x,t+1) = W Phi(x,t) + sum_c ad(E_c) Phi(x - e_c, t) ===
+
+  [deuteron_rest] start root: 1-frame=body, day=body, ticks={'body': 6, 'light': 0, 'space': 0, 'nothing': 24}
+    step 1: occupied=  1 (nz_lat=  1)  1-frame={'body': 1}  day={'body': 1}  ticks={'mixed': 1}
+      origin=('body', 'body', 'mixed', 1)  sample_nbrs=[]
+    step 2: occupied=  4 (nz_lat=  4)  1-frame={'body': 3, 'light': 1}  day={'body': 4}  ticks={'body': 1, 'mixed': 3}
+      origin=('body', 'body', 'body', 1)  sample_nbrs=[((6, 6, 0), 'light', 'body', 'mixed', 1), ((6, 0, 6), 'body', 'body', 'mixed', 1), ((0, 6, 6), 'body', 'body', 'mixed', 1)]
+    step 3: occupied=  6 (nz_lat=  6)  1-frame={'body': 5, 'space': 1}  day={'body': 6}  ticks={'body': 5, 'space': 1}
+      origin=('body', 'body', 'body', 2)  sample_nbrs=[((6, 0, 2), 'body', 'body', 'body', 1), ((6, 6, 0), 'space', 'body', 'space', 2), ((6, 2, 0), 'body', 'body', 'body', 1)]
+
+  [deuteron_move] start root: 1-frame=body, day=body, ticks={'body': 12, 'light': 12, 'space': 3, 'nothing': 3}
+    step 1: occupied=  4 (nz_lat=  4)  1-frame={'body': 3, 'light': 1}  day={'body': 4}  ticks={'body': 1, 'mixed': 3}
+      origin=('body', 'body', 'body', 1)  sample_nbrs=[((0, 6, 2), 'body', 'body', 'mixed', 1), ((6, 0, 2), 'body', 'body', 'mixed', 1), ((6, 6, 0), 'light', 'body', 'mixed', 1)]
+    step 2: occupied=  4 (nz_lat=  4)  1-frame={'body': 3, 'light': 1}  day={'body': 4}  ticks={'body': 4}
+      origin=('body', 'body', 'body', 2)  sample_nbrs=[((0, 6, 2), 'body', 'body', 'body', 1), ((6, 0, 2), 'body', 'body', 'body', 1), ((6, 6, 0), 'light', 'body', 'body', 1)]
+    step 3: occupied= 13 (nz_lat= 13)  1-frame={'body': 7, 'light': 6}  day={'body': 13}  ticks={'body': 13}
+      origin=('body', 'body', 'body', 2)  sample_nbrs=[((0, 6, 2), 'body', 'body', 'body', 2), ((6, 0, 2), 'body', 'body', 'body', 2), ((6, 6, 0), 'light', 'body', 'body', 2)]
+
+  [hydrogen_fwd] start root: 1-frame=nothing, day=body, ticks={'body': 18, 'light': 0, 'space': 6, 'nothing': 6}
+    step 1: occupied=  5 (nz_lat=  5)  1-frame={'nothing': 1, 'light': 3, 'space': 1}  day={'body': 5}  ticks={'body': 5}
+      origin=('nothing', 'body', 'body', 1)  sample_nbrs=[((2, 0, 6), 'light', 'body', 'body', 1), ((2, 6, 0), 'space', 'body', 'body', 1), ((2, 2, 0), 'light', 'body', 'body', 1)]
+    step 2: occupied=  7 (nz_lat=  7)  1-frame={'nothing': 1, 'space': 3, 'body': 3}  day={'body': 6, 'space': 1}  ticks={'body': 6, 'space': 1}
+      origin=('nothing', 'body', 'body', 2)  sample_nbrs=[((0, 2, 6), 'space', 'body', 'body', 1), ((2, 0, 6), 'space', 'space', 'space', 3), ((2, 2, 0), 'body', 'body', 'body', 3)]
+    step 3: occupied= 21 (nz_lat= 21)  1-frame={'nothing': 2, 'light': 6, 'body': 7, 'space': 6}  day={'body': 21}  ticks={'body': 21}
+      origin=('nothing', 'body', 'body', 2)  sample_nbrs=[((6, 6, 0), 'light', 'body', 'body', 1), ((6, 0, 6), 'light', 'body', 'body', 1), ((2, 0, 6), 'body', 'body', 'body', 4)]
+
+  [proton] start root: 1-frame=light, day=body, ticks={'body': 12, 'light': 12, 'space': 3, 'nothing': 3}
+    step 1: occupied=  4 (nz_lat=  4)  1-frame={'light': 1, 'body': 3}  day={'body': 4}  ticks={'body': 1, 'mixed': 3}
+      origin=('light', 'body', 'body', 1)  sample_nbrs=[((2, 2, 0), 'body', 'body', 'mixed', 1), ((2, 0, 2), 'body', 'body', 'mixed', 1), ((0, 2, 2), 'body', 'body', 'mixed', 1)]
+    step 2: occupied=  7 (nz_lat=  7)  1-frame={'light': 2, 'body': 5}  day={'body': 7}  ticks={'body': 7}
+      origin=('light', 'body', 'body', 2)  sample_nbrs=[((2, 0, 6), 'body', 'body', 'body', 1), ((2, 6, 0), 'body', 'body', 'body', 1), ((0, 6, 6), 'light', 'body', 'body', 1)]
+    step 3: occupied= 15 (nz_lat= 15)  1-frame={'light': 5, 'body': 9, 'space': 1}  day={'body': 15}  ticks={'space': 1, 'body': 14}
+      origin=('light', 'body', 'space', 2)  sample_nbrs=[((0, 2, 6), 'body', 'body', 'body', 1), ((6, 2, 0), 'body', 'body', 'body', 2), ((6, 0, 6), 'space', 'body', 'body', 1)]
+
+  [neutrino_Lbar] start root: 1-frame=light, day=body, ticks={'body': 14, 'light': 12, 'space': 3, 'nothing': 1}
+    step 1: occupied=  4 (nz_lat=  4)  1-frame={'light': 2, 'body': 2}  day={'body': 4}  ticks={'mixed': 1, 'body': 3}
+      origin=('light', 'body', 'mixed', 1)  sample_nbrs=[((0, 2, 6), 'light', 'body', 'body', 1), ((6, 2, 0), 'body', 'body', 'body', 1), ((6, 0, 6), 'body', 'body', 'body', 1)]
+    step 2: occupied=  7 (nz_lat=  7)  1-frame={'light': 2, 'body': 5}  day={'body': 7}  ticks={'body': 2, 'mixed': 5}
+      origin=('light', 'body', 'body', 2)  sample_nbrs=[((0, 6, 2), 'body', 'body', 'mixed', 1), ((6, 0, 2), 'body', 'body', 'mixed', 1), ((6, 6, 0), 'body', 'body', 'mixed', 1)]
+    step 3: occupied= 16 (nz_lat= 16)  1-frame={'light': 4, 'body': 10, 'nothing': 1, 'space': 1}  day={'body': 16}  ticks={'body': 10, 'mixed': 6}
+      origin=('light', 'body', 'body', 2)  sample_nbrs=[((0, 2, 6), 'body', 'body', 'body', 2), ((6, 2, 0), 'body', 'body', 'body', 2), ((6, 0, 6), 'body', 'body', 'body', 2)]
+
+  [quark_dc] start root: 1-frame=light, day=space, ticks={'body': 0, 'light': 0, 'space': 22, 'nothing': 8}
+    step 1: occupied=  6 (nz_lat=  6)  1-frame={'light': 3, 'space': 3}  day={'space': 6}  ticks={'space': 6}
+      origin=('light', 'space', 'space', 1)  sample_nbrs=[((6, 6, 0), 'space', 'space', 'space', 1), ((0, 2, 6), 'light', 'space', 'space', 1), ((6, 2, 0), 'space', 'space', 'space', 1)]
+    step 2: occupied= 12 (nz_lat= 12)  1-frame={'body': 2, 'space': 4, 'light': 6}  day={'body': 3, 'space': 9}  ticks={'space': 12}
+      origin=('body', 'body', 'space', 2)  sample_nbrs=[((0, 6, 2), 'space', 'space', 'space', 1), ((6, 0, 2), 'light', 'space', 'space', 0), ((6, 6, 0), 'space', 'body', 'space', 3)]
+    step 3: occupied= 25 (nz_lat= 25)  1-frame={'space': 14, 'body': 7, 'light': 4}  day={'space': 10, 'body': 15}  ticks={'space': 20, 'body': 5}
+      origin=('space', 'space', 'space', 2)  sample_nbrs=[((0, 6, 2), 'space', 'body', 'space', 3), ((6, 6, 0), 'space', 'body', 'body', 4), ((0, 2, 6), 'space', 'body', 'space', 3)]
+
+  [electron] start root: 1-frame=light, day=body, ticks={'body': 12, 'light': 12, 'space': 3, 'nothing': 3}
+    step 1: occupied=  4 (nz_lat=  4)  1-frame={'light': 1, 'body': 3}  day={'body': 4}  ticks={'body': 1, 'mixed': 3}
+      origin=('light', 'body', 'body', 1)  sample_nbrs=[((6, 6, 0), 'body', 'body', 'mixed', 1), ((6, 0, 6), 'body', 'body', 'mixed', 1), ((0, 6, 6), 'body', 'body', 'mixed', 1)]
+    step 2: occupied=  7 (nz_lat=  7)  1-frame={'light': 2, 'body': 5}  day={'body': 7}  ticks={'body': 7}
+      origin=('light', 'body', 'body', 2)  sample_nbrs=[((6, 0, 2), 'body', 'body', 'body', 1), ((6, 2, 0), 'body', 'body', 'body', 1), ((0, 2, 2), 'light', 'body', 'body', 1)]
+    step 3: occupied= 15 (nz_lat= 15)  1-frame={'light': 5, 'body': 9, 'space': 1}  day={'body': 15}  ticks={'space': 1, 'body': 14}
+      origin=('light', 'body', 'space', 2)  sample_nbrs=[((0, 6, 2), 'body', 'body', 'body', 1), ((6, 6, 0), 'body', 'body', 'body', 2), ((6, 0, 6), 'body', 'body', 'body', 2)]

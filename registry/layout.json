@@ -249,6 +249,18 @@
     ]
    },
    {
+    "key": "sp_01b",
+    "place": "stack",
+    "short": "One diagram, node by node",
+    "name": "Spine chapter: One diagram, node by node",
+    "rungs": [
+     [
+      "crystal",
+      "The series from E0 to E16"
+     ]
+    ]
+   },
+   {
     "key": "sp_02",
     "place": "stack",
     "short": "The chronon",
@@ -538,6 +550,14 @@
      ],
      [
       "crystal",
+      "Creation close, exchange far"
+     ],
+     [
+      "crystal",
+      "Bodies by chance"
+     ],
+     [
+      "crystal",
       "The mass shell"
      ],
      [
@@ -601,6 +621,10 @@
      [
       "crystal",
       "Interactions"
+     ],
+     [
+      "crystal",
+      "The magnetic moment"
      ]
     ]
    },
@@ -747,8 +771,8 @@
    {
     "key": "sp_19",
     "place": "stack",
-    "short": "Cosmology: the world as a whole",
-    "name": "Spine chapter: Cosmology: the world as a whole",
+    "short": "Cosmology: the universe as a whole",
+    "name": "Spine chapter: Cosmology: the universe as a whole",
     "rungs": [
      [
       "crystal",
@@ -789,6 +813,10 @@
      [
       "crystal",
       "The constants"
+     ],
+     [
+      "crystal",
+      "The cube of physics"
      ]
     ]
    },

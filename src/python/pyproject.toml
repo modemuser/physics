@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "physics"
 version = "0.1.0"
-description = "The Exceptional Universe in Python: the calculations of the papers, every quoted number a test"
+description = "Generating the effective theories of physics from counts and reflections, in Python: the calculations of the papers, every quoted number a test"
 readme = "physics/README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 dependencies = ["numpy"]
 

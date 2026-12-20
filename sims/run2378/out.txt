@@ -1,0 +1,27 @@
+alphabet: 938401 expressions of size <= 8 (2 s)
+m_p/m_e = 1836.15267343 within 2e-05:
+   size 5: 6 pi^5 = 1836.1181 (-1.88e-05); chance of a hit this small: 0.0168
+   size 6: 12 phi e^4 sqrt3 = 1836.147 (-3.10e-06); chance of a hit this small: 0.0500
+   size 7: 10 pi phi^-1 e^4 sqrt3 = 1836.1188 (-1.84e-05); chance of a hit this small: 0.1237
+   size 7: 3 pi^5 sqrt2^2 = 1836.1181 (-1.88e-05); chance of a hit this small: 0.1237
+   size 7: 12 pi^5 sqrt2^-2 = 1836.1181 (-1.88e-05); chance of a hit this small: 0.1237
+1/alpha(0) = 137.035999 within 1e-06:
+   no hit
+1/alpha(0) = 137.035999 within 0.0001:
+   size 6: 9 pi phi^4 sqrt2^-1 = 137.03388 (-1.55e-05); chance of a hit this small: 0.6820
+   size 7: 9/2 pi phi^4 sqrt2 = 137.03388 (-1.55e-05); chance of a hit this small: 0.9044
+   size 8: 3 pi phi^4 sqrt2^-1 sqrt3^2 = 137.03388 (-1.55e-05); chance of a hit this small: 0.9859
+   size 8: 12/11 pi^2 sqrt2 sqrt3^4 = 137.03952 (+2.57e-05); chance of a hit this small: 0.9859
+   size 8: 5/4 pi^2 phi^2 sqrt2 sqrt3^2 = 137.03178 (-3.08e-05); chance of a hit this small: 0.9859
+1/alpha(M_Z) MS-bar = 127.951 within 0.0001:
+   size 4: 11 pi phi^2 sqrt2 = 127.9478 (-2.50e-05); chance of a hit this small: 0.1496
+   size 6: 24 pi^2 phi^-2 sqrt2 = 127.95307 (+1.62e-05); chance of a hit this small: 0.6973
+   size 6: 240/7 pi phi^-1 e sqrt2^-1 = 127.95431 (+2.59e-05); chance of a hit this small: 0.6973
+   size 6: 120/7 pi phi^-1 e sqrt2 = 127.95431 (+2.59e-05); chance of a hit this small: 0.6973
+   size 7: 8 pi^2 phi^-2 sqrt2 sqrt3^2 = 127.95307 (+1.62e-05); chance of a hit this small: 0.9115
+sin^2 theta_W(M_Z) = 0.23122 within 0.0002:
+   size 3: 8/9 e^-1 sqrt2^-1 = 0.23122671 (+2.90e-05); chance of a hit this small: 0.2710
+   size 3: 4/9 e^-1 sqrt2 = 0.23122671 (+2.90e-05); chance of a hit this small: 0.2710
+   size 5: 2/9 e^-1 sqrt2^3 = 0.23122671 (+2.90e-05); chance of a hit this small: 0.8856
+   size 5: 4/3 e^-1 sqrt2 sqrt3^-2 = 0.23122671 (+2.90e-05); chance of a hit this small: 0.8856
+   size 5: 8/3 e^-1 sqrt2^-1 sqrt3^-2 = 0.23122671 (+2.90e-05); chance of a hit this small: 0.8856

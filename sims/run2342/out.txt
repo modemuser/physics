@@ -1,0 +1,71 @@
+one electron Z 20: 1s -201.07651  Dirac -201.07652
+one electron Z 80: 1s -3532.00355  Dirac -3532.19209
+Ag ionization: nonrelativistic 5.921  Dirac 6.355  (measured 7.576)
+Au ionization: nonrelativistic 5.931  Dirac 7.683  (measured 9.226)
+23 0 -948.1348658415651 33 5.5
+23 1 -948.1422886551338 34 5.5
+24 0 -1049.6395631518537 33 5.6
+24 1 -1049.6766809014068 34 3.4
+25 0 -1157.4103558705742 34 3.6
+25 1 -1157.2814504398923 35 4.7
+28 0 -1519.109389178407 30 4.4
+28 1 -1519.0727920208737 35 4.7
+29 0 -1653.2012920222437 29 4.3
+29 1 -1653.1987946928598 36 4.9
+41 0 -3817.278751510501 34 6.7
+41 1 -3817.3216942856343 31 6.0
+42 0 -4046.2089363336877 36 7.1
+42 1 -4046.294945528169 32 6.1
+43 0 -4283.161761624208 36 7.0
+43 1 -4283.13011282257 40 8.1
+46 0 -5042.796336776061 27 5.7
+46 1 -5042.893954344574 25 4.8
+47 0 -5312.840040174187 28 5.9
+47 1 -5312.982083722367 35 7.1
+74 0 -16140.675158194095 35 14.7
+74 1 -16140.722372765053 27 11.1
+78 0 -18413.784683537193 29 12.7
+78 1 -18413.813848324335 30 13.0
+79 0 -19012.779489049215 30 13.4
+79 1 -19012.847848688234 32 13.9
+57 0 -8489.558794652534 31 10.4
+57 1 -8489.660003140736 40 10.9
+58 0 -8856.675839221922 32 10.6
+58 1 -8856.735711349056 40 14.1
+63 0 -10840.389435877616 31 10.2
+63 1 -10840.296174658217 39 13.6
+64 0 -11267.46523338804 31 12.2
+64 1 -11267.632064442036 39 13.3
+65 0 -11705.062445989315 31 11.9
+65 1 -11705.19264797109 39 16.0
+90 0 -26460.858429616877 37 18.8
+90 1 -26461.051021503405 30 15.1
+92 0 -27995.711159407394 38 19.3
+92 1 -27995.761728059082 36 18.8
+96 0 -31250.546457620574 73 38.5
+96 1 -31250.649003930423 52 27.4
+97 0 -32104.380049005424 73 37.2
+97 1 -32104.431913395278 60 29.3
+Z  23 4s->3d  Dirac -0.202  nonrel -0.376  shift +0.174  engine moves  measured stays  MISS
+Z  24 4s->3d  Dirac -1.010  nonrel -1.217  shift +0.207  engine moves  measured moves  
+Z  25 4s->3d  Dirac +3.508  nonrel +3.298  shift +0.210  engine stays  measured stays  
+Z  28 4s->3d  Dirac +0.996  nonrel +0.626  shift +0.370  engine stays  measured stays  
+Z  29 4s->3d  Dirac +0.068  nonrel -0.362  shift +0.430  engine stays  measured moves  MISS
+Z  41 5s->4d  Dirac -1.169  nonrel -1.623  shift +0.455  engine moves  measured moves  
+Z  42 5s->4d  Dirac -2.340  nonrel -2.861  shift +0.521  engine moves  measured moves  
+Z  43 5s->4d  Dirac +0.861  nonrel +0.288  shift +0.573  engine stays  measured stays  
+Z  46 5s->4d  Dirac -2.656  nonrel -4.235  shift +1.578  engine moves  measured moves  
+Z  47 5s->4d  Dirac -3.865  nonrel -4.915  shift +1.050  engine moves  measured moves  
+Z  57 4f->5d  Dirac -2.754  nonrel -0.084  shift -2.670  engine moves  measured moves  
+Z  58 4f->5d  Dirac -1.629  nonrel +1.176  shift -2.806  engine moves  measured moves  
+Z  63 4f->5d  Dirac +2.538  nonrel +6.253  shift -3.715  engine stays  measured stays  
+Z  64 4f->5d  Dirac -4.540  nonrel -1.076  shift -3.464  engine moves  measured moves  
+Z  65 4f->5d  Dirac -3.543  nonrel +0.106  shift -3.649  engine moves  measured stays  MISS
+Z  74 6s->5d  Dirac -1.285  nonrel -2.943  shift +1.659  engine moves  measured stays  MISS
+Z  78 6s->5d  Dirac -0.794  nonrel -3.706  shift +2.912  engine moves  measured moves  
+Z  79 6s->5d  Dirac -1.860  nonrel -5.131  shift +3.271  engine moves  measured moves  
+Z  90 5f->6d  Dirac -5.241  nonrel +4.206  shift -9.447  engine moves  measured moves  
+Z  92 5f->6d  Dirac -1.376  nonrel +3.956  shift -5.332  engine moves  measured moves  
+Z  96 5f->6d  Dirac -2.790  nonrel +3.597  shift -6.387  engine moves  measured moves  
+Z  97 5f->6d  Dirac -1.411  nonrel +5.398  shift -6.810  engine moves  measured stays  MISS
+right: 17 of 22

@@ -1,0 +1,536 @@
+% 5-masses: the article's section 5 (15 Dec), the letter's section 5 (paper/letter/5-masses.tex) with the derivations.
+% Records: ONE-412 (koide_table), ONE-413 (colour_table), ONE-417 (neutrino_table), ONE-375 (the phase,
+% hand_pairing), ONE-407 (the family triangle seen from the side), ONE-410 (the rolling), CRY-664, CRY-731
+% (Lean), CRY-725, CRY-843, CRY-1288.
+% Tests that hold the claims (src/python/physics/tests/):
+%   particles/test_koide_table.py: the cycle, the circulant, the modes, the circulant law, equipartition, Foot's angle
+%     (test_foots_angle_is_the_event_of_twos_angle, target T7), the triangle's four tables, the phase in radians and
+%     its Setting (test_the_phase_unit_is_a_setting), the event of two, the three events, the masses; targets T1, T2,
+%     T3, T7 pass; T4, T5, T6 expected failures.
+%   particles/test_neutrino_table.py: F1 to F7; target T1 (the splitting ratio) an expected failure.
+%   particles/test_colour_table.py: F0 to F6; targets T1, T2, T3 expected failures, T4 passes.
+%   particles/test_quark_angle.py::test_the_form_round_trips (any triple has its circulant).
+%   modem/test_rolling_triangle.py (the law of a table with entries of one size; the loop of families);
+%   modem/test_family_wheel.py (every phase of a reading along an axis is algebraic).
+%   laws/test_established.py::test_H_096_koide_tau_prediction_2026; test_paper.py::test_koide_two_thirds_for_every_phase_CRY_664,
+%   test_paper.py::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508.
+% Numbers: physics.observer.particles.koide_table.lepton_ratios(), measured_lepton_ratios(), lepton_ratio_deviation(),
+% phase(), event_angle(), foot_angle(); neutrino_table.phase(), splitting_ratio(masses()), measured_ratio("normal"),
+% phases_reaching(...), brannen_phase(); colour_table.phase(sector, rule), asks(); quark_angle.triple("leptons").
+% The last subsection (15 Dec), how close the nuclei and hydrogen come: ONE-427 (with CRY-1869, ONE-356,
+% ONE-112, ONE-258, ONE-259, ONE-415). Numbers: physics.observer.scoreboard.deviation_summary("IAEA",
+% (CHART_LAW,)), deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",)), physics.observer.nuclei.weizsaecker.side_by_side();
+% tests: test_scoreboard.py::test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent,
+% ::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million; nuclei/test_chart.py::
+% test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides, ::test_the_chart_beside_weizsaecker_on_the_same_nuclides.
+% The Lamb shift of every level (15 Dec): ONE-428 (run 2703); numbers from physics.observer.scoreboard.deviation_summary(
+% "NIST", HYDROGEN_QED_LAWS, kinds=("H I",)), physics.observer.atoms.lamb (bethe_log, lamb_shift, level_shift) and the reasons of
+% atoms/test_binding.py's two hydrogen targets; tests test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_
+% to_parts_in_ten_billion, atoms/test_binding.py (Bethe's logarithms, the Lamb shift of every level, the proton's size,
+% the recoil, the next order).
+\section{The masses}\label{sec:masses}
+
+The masses of the three families are where the standard model keeps most of its free numbers: nine charged masses, and the neutrinos' beside them. In this section we derive what the family structure of section~2 forces on them and what it does not. There are four steps. The cycle of the three families forces any family table to be a circulant, which is Koide's form~\cite{koide1982,koide1983} with Brannen's phase~\cite{brannen2006}; the form alone carries no content, since any three masses can be written in it. Koide's ratio of two thirds is the statement that the table's staying part weighs as much as its moving part, which is Foot's angle~\cite{foot1994}, a quarter of the half turn. The sum of the three events of two round the cycle is such a table, and with the phase read from the pairs that the Dirac mass joins, it gives the charged-lepton ratios. The same rule, applied unchanged to the neutrinos and the quarks, does not reach their measured values, and we say by how much.
+
+We state the weight of the claim at the outset. The form is forced, and empty. Koide's two thirds rests on the choice of the events' table among the tables the family triangle offers: an interpretation, counted once. The phase rests on reading a ratio of counts as an angle in radians: a second interpretation. And the same table gives two thirds in every sector, which the quarks contradict.
+
+\subsection{The family cycle forces Koide's form}
+
+\paragraph{The cycle.} The fused hour of section~2 carries the three family weights round, $\lambda_1 \to \lambda_2 \to \lambda_3 \to \lambda_1$. On the three families it is a permutation $P$, a turn of three:
+\[
+P e_j = e_{P(j)}, \qquad P^3 = 1, \qquad P \neq 1, \qquad P^{-1} = P^{\mathsf T}
+\]
+\mk{C ONE-412}. A family table is a three-by-three table $T$ on the families that the cycle leaves alone.
+
+% abstract: Koide's form forced by the family cycle
+\paragraph{The commutant is the circulants.} Left alone by the cycle, a table is constant along the cycle's orbits on pairs of families. There are three such orbits, the diagonal and the two senses of the cycle, so the table is a sum of the identity, the cycle and its square; if it is Hermitian, the identity's weight is real and the two senses carry conjugate weights, since $P^\dagger = P^{-1} = P^2$:
+\begin{align*}
+PTP^{-1} = T &\iff T_{P(i)P(j)} = T_{ij} \iff T = a_0\,1 + a_1 P + a_2 P^2,\\
+T = T^\dagger &\iff a_0 \in \mathbb R,\ a_2 = \bar a_1 .
+\end{align*}
+So every Hermitian family table is a circulant,
+\begin{equation}
+T = d\,1 + c\,P + \bar c\,P^{-1}, \qquad d \in \mathbb R,\ c \in \mathbb C,
+\label{eq:circulant}
+\end{equation}
+solved exactly on a table of free entries \mk{C ONE-412}.
+
+\paragraph{The modes.} Its eigenvectors are the cycle's three modes. Take the families in the order the cycle visits them, and let $\zeta_3 = e^{2\pi i/3}$ be the turn of three as a number:
+\begin{equation}
+\begin{aligned}
+v_k &= (\zeta_3^{-jk})_{j=0,1,2}, \qquad P v_k = \zeta_3^k v_k, \qquad
+T v_k = \big(d + c\,\zeta_3^k + \bar c\,\zeta_3^{-k}\big) v_k = t_k v_k,\\
+t_k &= d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big), \qquad \delta = \arg c,\quad k = 0, 1, 2
+\end{aligned}
+\label{eq:koideform}
+\end{equation}
+\mk{C ONE-412}. With a mass the square of an eigenvalue, $\sqrt{m_k} = t_k$, this is Koide's form with Brannen's phase $\delta$~\cite{koide1982,koide1983,brannen2006}, here a phase and not the null root of section~1; see also~\cite{rivero2005,zenczykowski2012}. Here the form is not assumed: it follows from the cycle and from Hermiticity.
+
+\paragraph{The form alone is empty.} Equation~\eqref{eq:koideform} has three real parameters, the staying weight $d$, the moving weight $|c|$ and the phase, for three eigenvalues, and the map between them is the discrete Fourier transform on three points, which is invertible: any three real numbers are the spectrum of one circulant, up to the labelling of the modes, and the package reads the three parameters back from any triple \mk{D ONE-412}. So the form is no prediction. The content is in the ratio $|c|/d$ and in the phase, and those must come from something other than the cycle.
+
+\subsection{Koide's two thirds is staying equal to moving}
+
+\paragraph{The circulant law.} Take the signed square roots of the masses to be the eigenvalues of $T$. The cycle and its inverse have no trace and their product is the identity, so the sum of the roots and the sum of the masses are
+\begin{align*}
+\operatorname{tr} P = \operatorname{tr} P^{-1} = \operatorname{tr} P^2 &= 0, \qquad \operatorname{tr}(PP^{-1}) = 3,\\
+\sum_k \sqrt{m_k} = \operatorname{tr} T = 3d, \qquad \sum_k m_k &= \operatorname{tr} T^2 = 3d^2 + 6|c|^2,
+\end{align*}
+and Koide's ratio, $Q_K$ (K for Koide; $Q$ alone is the count of ticks with a bit), is
+\begin{equation}
+Q_K \equiv \frac{\sum_k m_k}{\big(\sum_k\sqrt{m_k}\big)^2} = \frac{\operatorname{tr}T^2}{(\operatorname{tr}T)^2} = \frac{1 + 2|c|^2/d^2}{3}
+\label{eq:Q}
+\end{equation}
+\mk{C ONE-412}, whatever the phase.
+
+\paragraph{Staying and moving.} The two terms have a meaning. The staying part keeps each family where it is; the moving part moves each family to the next. Their squared Frobenius norms are the two terms of Koide's ratio:
+\[
+\|d\,1\|^2 = 3d^2\ \ (\text{staying}), \qquad \|cP + \bar cP^{-1}\|^2 = 6|c|^2\ \ (\text{moving}), \qquad
+Q_K = \frac{1 + \text{moving}/\text{staying}}{3} .
+\]
+So Koide's two thirds is $|c|/d = 1/\sqrt2$: the staying part weighs exactly as much as the moving part \mk{C ONE-412}. The ratio runs from one third, all staying (three equal masses), upward with the share of moving.
+
+\paragraph{Signed and unsigned roots.} Koide's relation is stated with the positive roots of the masses. Equation~\eqref{eq:Q} with the signed eigenvalues agrees with it exactly when all three are non-negative. At equal weights the eigenvalues and the window where one turns negative are
+\[
+t_k = d\,\Big(1 + \sqrt2\cos\Big(\delta + \frac{2\pi k}{3}\Big)\Big), \qquad 1 + \sqrt2\cos x < 0 \iff |x - \pi| < \frac{\pi}{4},
+\]
+and the three angles avoid that window exactly when $|\delta| \le \pi/12$ modulo a third of a turn. So with signed roots Koide's relation holds at every phase, and with positive roots for every phase up to $\pi/12$ \mk{L CRY-664, CRY-731}.
+
+\paragraph{Foot's angle.} Foot read Koide's relation as an angle~\cite{foot1994}. Let $\theta$ be the angle between the vector of roots and the symmetric vector:
+\begin{equation}
+\cos^2\theta = \frac{\big(\sum_k\sqrt{m_k}\big)^2}{3\sum_k m_k} = \frac{1}{3Q_K}, \qquad
+\theta = \angle\big((\sqrt{m_1}, \sqrt{m_2}, \sqrt{m_3}),\ (1, 1, 1)\big),
+\label{eq:foot}
+\end{equation}
+for every circulant, so Koide's two thirds is $\cos^2\theta = 1/2$, an angle of $\pi/4$ \mk{C ONE-412}. In the table's terms the component along the symmetric vector is the staying part and the component across it the moving part; equal weights make the angle $\pi/4$. The event of two below weighs staying and swapping by the same weight $s$, and its own angle is
+\[
+\theta_{\rm event} = \arccos s = \arccos\frac{1}{\sqrt2} = \frac{\pi}{4},
+\]
+a quarter of the half turn \mk{C ONE-412}: Foot's angle is the event of two's angle. Measured, the charged leptons' roots~\cite{pdg2026} make Foot's angle with the symmetric vector a quarter of the half turn within two standard errors, the error carried from Koide's ratio \mk{D ONE-412}.
+
+\subsection{The table: three events of two}
+
+\paragraph{One event of two.} An event of two on a pair of lines takes their sum and their difference, weighing staying and swapping alike. On a pair of families, with a unit phase $u$ on the swap (in this subsection $u$ is that unit phase, not the modem's velocity), it is the Hermitian table
+\[
+H = s\begin{pmatrix} 1 & \bar u \\ u & -1 \end{pmatrix}, \qquad
+H^2 = s^2\begin{pmatrix} 1 + |u|^2 & \bar u - \bar u \\ u - u & |u|^2 + 1 \end{pmatrix} = 2s^2\,1 .
+\]
+Done twice an event gives back what went in, and that fixes $s^2 = 1/2$, the half share \mk{C ONE-412}. The half share is the equal weighing: an involution $\cos t\,\sigma_z + \sin t\,\sigma_x$ with unequal weights is an involution for every angle $t$, and three such events give
+\[
+Q_K = \frac{1 + 2\sin^2 t}{3},
+\]
+equal to two thirds exactly at the hop share $\sin^2 t = 1/2$ \mk{L CRY-731; C CRY-725, ONE-412}. At $u = 1$ the event is $s(\sigma_z + \sigma_x)$, the half-share mean of staying and the swap.
+
+% abstract: the sum of the events of two
+\paragraph{Three events round the cycle.} Place the event on each pair of the cycle, a family and the next, with the identity on the family that sits out, and add the three. Each family takes part in two events, once as the first member and once as the second, and sits out of the third, so the diagonal is $1 + s - s = 1$ in every row. The swap of each event puts $su$ on an entry of $P$ and $s\bar u$ on an entry of $P^{-1}$. Hence
+\begin{equation}
+\begin{gathered}
+H_{12} + H_{23} + H_{31} = 1 + s\,\big(uP + \bar uP^{-1}\big),\\
+d = 1,\quad |c| = s = \frac{1}{\sqrt2} \quad\Longrightarrow\quad Q_K = \frac23 \ \text{for every phase}
+\end{gathered}
+\label{eq:events}
+\end{equation}
+\mk{L CRY-664, CRY-731; C ONE-412}, with the square roots of the masses
+\[
+\sqrt{m_k} \propto 1 + \sqrt2\cos\Big(\delta + \frac{2\pi k}{3}\Big), \qquad u = e^{i\delta} .
+\]
+The construction belongs to three: round any cycle $g$ of length $n$ the same count gives
+\[
+(n-2)\,1 + s\,\big(ug + \bar u g^{-1}\big),
+\]
+whose staying part is one only for a cycle of three \mk{L CRY-664}.
+
+\paragraph{The same table from the family triangle.} Each left-handed kind of section~2 sits on the three families as a triangle, its centre $x$ off the family plane and its arms $\lambda_j$ the family weights \mk{C ONE-407}. The lengths follow from the roots. For the weights of the $n$ of $A_{n-1}$ on roots of squared length two, with the centre perpendicular to the arms,
+\begin{align*}
+|\lambda_j|^2 &= \frac{n-1}{n}, \qquad |x + \lambda_j|^2 = 2 \ \Longrightarrow\ |x|^2 = \frac{n+1}{n}, \qquad \frac{|\lambda_j|^2}{|x|^2} = \frac{n-1}{n+1},\\
+n = 3:&\quad |x|^2 = \tfrac43,\quad |\lambda_j|^2 = \tfrac23,\quad \frac{|\lambda_j|}{|x|} = \frac{1}{\sqrt2},
+\end{align*}
+one half only for three \mk{C ONE-407, ONE-412}. The centre's length on the diagonal and the arm's on each hand give the events' table~\eqref{eq:events} times the centre's length,
+\[
+|x|\,1 + |\lambda_j|\,\big(uP + \bar uP^{-1}\big)
+\]
+\mk{C ONE-412}. The event's half share and the triangle's ratio of arm to centre are one number, $1/\sqrt2$, from two counts: two families in a pair, three in the cycle. The staying part is the centre the three families share.
+
+\paragraph{The choice of table, counted once.} The triangle offers other tables, with other Koide ratios. The arms add to zero, so two different arms have the product $-1/3$, and the tables are these:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+table on the families & $d$ & $|c|^2$ & eigenvalues & $Q_K$ \\
+\midrule
+the events' table~\eqref{eq:events} & $1$ & $\tfrac12$ & by the phase & $\tfrac23$ \\
+real Gram table $\langle x + \lambda_j, x + \lambda_k\rangle$ & $2$ & $1$ & $(4, 1, 1)$ & $\tfrac12$ \\
+Hermitian Gram table & $2$ & $\tfrac43$ & $(4, 2, 0)$ & $\tfrac59$ \\
+Gram table with the tick's hand & \multicolumn{3}{c}{no circulant} & $\tfrac{11}{18}$ on every kind \\
+\bottomrule
+\end{tabular}
+\end{center}
+The Hermitian Gram table reads the family plane as one complex line with the oriented area as imaginary part; it is the event of two whose axis is a corner of the triangle, at hop share one third \mk{C ONE-412}. Only the events' table has two thirds. We take it, and the choice is an interpretation, the Setting \texttt{family\_root\_table}, counted once in the ledger \mk{R ONE-412}. What selects the events' table over the Gram tables is open.
+
+\subsection{The phase}
+
+\paragraph{The pairs the Dirac mass joins.} A Dirac mass joins a doublet root $a$ to a singlet root $b$ of the same charge. The package's mass table has as its entry the day of the standing roots, the twenty neutral roots of $L$ and $\bar L$ that stand for the Higgs field, with the amplitudes the lifted tick carries: the tick acting on $E_8$'s root vectors with their signs. A standing root takes a line one root further when their product is minus one, so the table can join a doublet root to a singlet root only when they differ by a standing root:
+\[
+S E_a = \pm E_{wa},\quad S^{\daleth} = 1; \qquad \langle a, h\rangle = -1:\ a \mapsto a + h; \qquad
+b - a = h \ \text{a standing root}, \quad \langle a, b\rangle = 1,
+\]
+the Yukawa vertex as a sum of roots \mk{C ONE-375}.
+
+\paragraph{The leptons' pairs.} For the charged leptons the lifted day joins thirty pairs, each on two different seats of the ring. Fused into one vector, every one has its two sides, the squared bits of its day on even and odd ticks, in the ratio one to two, so its side velocity has size one third:
+\[
+(E_e, E_o) \propto (1, 2), \qquad u_s = \frac{E_e - E_o}{E_e + E_o}, \qquad |u_s| = \tfrac13;
+\]
+no family convention enters \mk{C ONE-375}.
+
+% abstract: the phase sigma_e sigma_o = 2/9
+\paragraph{The side shares.} The side shares add to one and their difference is the side velocity, so their product is fixed by it:
+\begin{equation}
+\begin{aligned}
+\sigma_{e,o} &= \frac{E_{e,o}}{E_e + E_o} = \frac{1 \pm u_s}{2}, \qquad \sigma_e + \sigma_o = 1, \qquad u_s = \sigma_e - \sigma_o,\\
+\sigma_e\sigma_o &= \frac{(\sigma_e+\sigma_o)^2 - (\sigma_e-\sigma_o)^2}{4} = \frac{1 - u_s^2}{4}, \quad |u_s| = \tfrac13 \ \Longleftrightarrow\ \sigma_e\sigma_o = \tfrac13\cdot\tfrac23 = \tfrac29
+\end{aligned}
+\label{eq:phase}
+\end{equation}
+\mk{L CRY-1288; C ONE-375}, the identity of section~1 applied to the sides. It is the table's phase,
+\[
+\delta = \arg c = \sigma_e\sigma_o = \frac29 \qquad \text{(charged leptons)}
+\]
+\mk{C ONE-375, ONE-412}.
+
+\paragraph{Sides, not ticks.} These are not the tick shares of section~1. The fused pair's ticks are twelve empty and eighteen with a bit, so $\alpha\omega = 6/25$; no tick reading of the pair or its parts gives two ninths. Over the 240 roots the two pairs of counts differ on every root, and each puts two ninths on its own roots: the ticks on the six gluons, ten empty and twenty with a bit, whose sides are equal; the sides on the twelve $X$ roots, five and ten, whose ticks are fifteen and fifteen. The charges tie them,
+\[
+E_e + E_o = Q + 3n_2, \qquad E_e - E_o = -12\,YT_3, \qquad u_s = -\frac{12\,YT_3}{Q + 3n_2},
+\]
+with $n_2$ the ticks of $|g| = 2$: the charges split what the ticks do not see \mk{C ONE-421} (\texttt{modem.\allowbreak{}two\_\allowbreak{}pairs}). The phase is the sides' product; the tick shares' product, the observer's angle, is another count that shares the value two ninths at the thirds.
+
+\paragraph{Radians: the second interpretation.} The phase enters as $u = e^{i\delta}$ with two ninths read in radians, a count read as an arc on a circle of radius one, so that $\delta/2\pi$ is no ratio of whole numbers: the phase is not a part of the turn \mk{C ONE-412}. The reading is a Setting, \texttt{family\_phase\_unit}; read as two ninths of a turn, the same product of the side shares gives another table. It is an interpretation counted once \mk{R ONE-412}. Nothing cheaper would serve. Every reading of the family triangle along an axis of the package has
+\[
+\cos^2 3\delta \in \big\{1, \tfrac{5}{32}\big\},
+\]
+an algebraic number, while $\cos(2/3)$ is transcendental by the Lindemann--Weierstrass theorem~\cite{lindemann1882}; so no such reading has the phase two ninths of a radian, nor two ninths of a turn \mk{C ONE-407}. The phase has to come as an angle read off a count, not as a projection of the package's vectors.
+
+\subsection{The charged leptons}
+
+% abstract: the lepton mass ratios
+\paragraph{The ratios.} With the two interpretations, and no amplitude put in, the table~\eqref{eq:events} at the phase two ninths gives roots that are all three positive, since two ninths lies below $\pi/12$:
+\[
+\sqrt{m_k} \propto 1 + \sqrt2\cos\Big(\frac29 + \frac{2\pi k}{3}\Big) .
+\]
+The scale is not fixed; the two ratios, against the measured~\cite{pdg2026}, are
+\[
+\frac{m_\mu}{m_e} = 206.770 \quad\text{against}\quad 206.768, \qquad \frac{m_\tau}{m_\mu} = 16.818 \quad\text{against}\quad 16.8177,
+\]
+the larger relative deviation $2.0\times10^{-5}$, within $10^{-4}$ \mk{D ONE-412}. The targets set beside them are met too: Koide's ratio of the measured charged leptons is two thirds within two standard errors, Brannen's phase of the measured masses is two ninths within $10^{-4}$, and Foot's angle is a quarter of the half turn within two errors \mk{D ONE-412}. Koide's relation alone, solved with the measured electron and muon, gives the tau's mass within one standard error of its measured value \mk{D CRY-843}.
+
+\paragraph{What the result weighs.} We count what went in. The form~\eqref{eq:koideform} is forced and alone carries nothing. Koide's two thirds comes from the events' table, the first interpretation. The phase two ninths comes from the pairs the Dirac mass joins, by a rule fixed on the leptons, and reaches the masses through the second interpretation, radians. Two measured ratios are met from two interpretations and one rule, with no continuous parameter tuned. That is the claim, and no more; the same table, applied to the other sectors below, fails.
+
+\paragraph{Mass states are the cycle's modes.} Every eigenvector of a circulant is a mode $v_k$ of the cycle, with an equal share, a third, on each family; at the phase two ninths the heaviest state, the tau, is the symmetric mode $v_0 = (1, 1, 1)/\sqrt3$ \mk{C ONE-412}. The table gives the three masses but sets no mass state on a family. The order with each charged lepton on its own family, more than half its share there, is a target not reached: a failing test \mk{C ONE-412}.
+
+\subsection{Routes that did not give the diagonal}
+
+\paragraph{Phases alone cannot split the families.} The package's Dirac table, built from the day of the standing roots, is the circulant~\eqref{eq:circulant} without its diagonal, all entries of one size $a$, with cycle invariant minus one:
+\[
+d = 0, \qquad \frac{c^3}{\bar c^3} = -1, \qquad \arg c = \frac{2\pi}{12}
+\]
+\mk{C ONE-412}. For any table with zero diagonal, entries of one size and cycle invariant $e^{2\pi i\phi_c}$, with $\phi_c$ its phase, the masses are its singular values. Since six times the argument of $c$ is $2\pi\phi_c$, equation~\eqref{eq:koideform} with no staying part gives, the shifts of a third of a turn falling on three points modulo the half turn,
+\begin{align*}
+d = 0:\quad 2a\,\Big|\cos\frac{2\pi(\phi_c + 2k)}{6}\Big|, \qquad \frac{2k\pi}{3} &\equiv 0,\ \frac{\pi}{3},\ \frac{2\pi}{3} \pmod \pi,\\
+m_k = 2a\,\Big|\cos\frac{2\pi(\phi_c + k)}{6}\Big|, \qquad Q_K \le \tfrac12, \qquad \frac{m_{\rm heaviest}}{m_{\rm middle}} &\le 2 \qquad\text{for every } \phi_c
+\end{align*}
+\mk{C ONE-410}. At the package's $\phi_c = 1/2$ the masses are $(0, r, r)$ in every sector \mk{C ONE-412}. Koide's two thirds and the measured steps between families need the staying part, the diagonal, and phases on the moving part cannot supply it.
+
+\paragraph{The rolling.} The tick with its clock of two silenced, $R = w^{\daleth/2 + 1}$, is the colour turn times the ring's step; it has order $\daleth/2 = 15$ and rolls the family triangle round the pentagon of the ring \mk{C ONE-410}. Its steps tell forward from backward and give the three families three phases of one size. But the loop of families, from the first round the three and back to the first, is exactly one whole roll, so the cycle invariant stays minus one and the masses $(0, r, r)$ \mk{C ONE-410}. The rolling's targets (three masses, the order, Koide's ratio, Brannen's phase, the lepton ratios) are failing tests \mk{C ONE-410}.
+
+\paragraph{The wheel along an axis.} Read along one axis $a$, the family triangle gives a wheel,
+\[
+g_j = A\,\Big(1 + r\cos\Big(\delta + \frac{2\pi j}{3}\Big)\Big), \qquad A = \langle x, a\rangle, \qquad r^2 = \frac{|\lambda_j|^2\,|P_F a|^2}{A^2},
+\]
+with $P_F$ the projection on the family plane. Koide's $r^2 = 2$ asks for an axis leaning at $\arctan 2$ from the centre towards the family plane; none of the package's axes does, and every phase they give is algebraic, as above \mk{C ONE-407}. One axis also gives one phase to every kind, where leptons, up and down quarks have three \mk{C ONE-407}.
+
+\subsection{The neutrinos}
+
+\paragraph{Their Dirac table and their phase.} The labels pair each charged doublet with a singlet and have none for the neutrino. The package's own mass tables name the neutrinos' Dirac table: the twenty roots of the ring as the right-handed rows, the ten neutral roots of $L$ as the columns \mk{C ONE-417}. We apply the rule fixed on the leptons without change. The lifted day joins sixty of the two hundred pairs; each is a Yukawa vertex, each has the leptons' entry size, each shares a ring seat (no joined lepton pair does), and all fuse to one side rapidity, $|u_s| = 1/13$ \mk{C ONE-417}. By~\eqref{eq:phase},
+\[
+\delta_\nu = \sigma_e\sigma_o = \frac{1 - 1/169}{4} = \frac{42}{169}\ \text{rad}, \qquad \delta_\nu - \frac29 = \frac{40}{1521}
+\]
+\mk{C ONE-417}.
+
+\paragraph{The table's answer.} The events' table at the neutrinos' phase has Koide's two thirds exactly, and its masses
+\[
+m_k \propto \Big(1 + \sqrt2\cos\!\Big(\delta + \frac{2\pi k}{3}\Big)\Big)^2
+\]
+are a function of the phase alone, the scale not fixed \mk{C ONE-417}. Their lightest root vanishes at $\delta = \pi/12$, the edge of the range of positive roots, and $\delta_\nu$ lies just below it. The measured splittings are fitted in either ordering; the table chooses: the smaller splitting is the lower pair, normal ordering \mk{C ONE-417}. That is the package's answer for the ordering.
+
+\paragraph{The splitting ratio is not reached.} At the neutrinos' phase the ratio of the splittings is
+\[
+\frac{\Delta m^2_{21}}{|\Delta m^2_{32}|} = 0.00457 \qquad\text{against}\qquad 0.0311 \pm 0.0008 \ \text{(normal ordering~\cite{pdg2026})},
+\]
+missed by about a factor of seven. The target, the measured ratio within two errors from the package's neutrino table with no phase, shift or scale put in, is a failing test \mk{D ONE-417}. The bound on the sum of the masses is not tested, since the table fixes no scale.
+
+\paragraph{Where the target lies.} On the fundamental domain, the phases from nought to $\pi/3$, the ordering is normal below one phase and inverted above it, and the ratio is monotone on each branch; the measured normal ratio is reached at exactly one phase, above $\delta_\nu$ \mk{D ONE-417}. That phase lies near Brannen's, who wrote the neutrinos in Koide's form with the leptons' phase shifted by $\pi/12$~\cite{brannen2006}, where the table's ordering is normal too \mk{D ONE-417}:
+\[
+\delta \approx 0.481\ \text{rad} \qquad\text{against Brannen's}\qquad \frac29 + \frac{\pi}{12} \approx 0.484\ \text{rad}.
+\]
+Nothing in the package gives that shift: its own, $40/1521$, lies between a tenth and a ninth of it \mk{C ONE-417}. The neutrinos' splitting ratio is not reached; what would shift their phase by $\pi/12$ is open.
+
+\subsection{The quarks: colour and the clock of two}
+
+\paragraph{The rule applied unchanged.} For the down quarks the joined pairs fuse to $|u| = 1/51$, for the up quarks to $|u| = 5/47$, and~\eqref{eq:phase} gives phases both just below a quarter,
+\[
+\delta_d = \frac{650}{2601}, \qquad \delta_u = \frac{546}{2209}
+\]
+\mk{C ONE-375}. The events' table keeps Koide's two thirds, moving equal to staying, in every sector \mk{C ONE-412}. Measured and run to one scale, the quark triples ask for more moving and a smaller phase. Their circulants, read off as above, ask
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & $|c|/d$ & phase $\delta$ & $Q_K$ by~\eqref{eq:Q} \\
+\midrule
+the events' table, every sector & $1/\sqrt2 \approx 0.71$ & $\delta_d$, $\delta_u$, near $0.25$ & $2/3$ \\
+down quarks, asked & $\approx 0.78$ & $\approx 0.105$ & $\approx 0.74$ \\
+up quarks, asked & $\approx 0.90$ & $\approx 0.061$ & $\approx 0.87$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{D ONE-412}. These asks are a guide that no table reads. The quarks need the moving part to outweigh the staying part, and the half share forbids it. Two parts of the package were tried as the extra motion and as what tells up from down: colour, and the clock of two.
+
+\paragraph{Nine cells.} A quark of one charge has nine cells $(j, c)$, family and colour. The hour $w^{\gimel}$ turns colour alone, $c \to c + 1$ at every family seat: a turn of three $C$ on the colour slots, the same at every family \mk{C ONE-413}. Where the rolling's triangle clicks onto the three family seats, its corners are the orbits of the joint step $P \otimes C$; the rolling's first return to the family cells is one cycle through all nine, whose cube is a turn of colour alone \mk{C ONE-413}:
+\[
+\text{corners}\ (1, c),\ (2, c+1),\ (3, c+2), \qquad (\text{the nine-cycle})^3 = 1 \otimes C^2 .
+\]
+
+\paragraph{Tables on nine cells.} The tables on the nine cells that commute with the family step and with the colour step form a space of dimension nine spanned by the words $P^aC^b$, the argument of~\eqref{eq:circulant} for two commuting cycles \mk{C ONE-413}. On the joint modes, with $y_l$ the colour modes,
+\[
+C y_l = \zeta_3^l y_l, \qquad \sum_{a,b} c_{ab}\,P^aC^b\,(v_k \otimes y_l) = \Big(\sum_{a,b} c_{ab}\,\zeta_3^{ak + bl}\Big)\,v_k \otimes y_l .
+\]
+On the colour singlet, the view the mass law reads, the colour step acts as one, and every Hermitian table is again a circulant~\eqref{eq:circulant},
+\[
+l = 0: \qquad d = \sum_b c_{0b}, \qquad c = \sum_b c_{1b}, \qquad Q_K = \frac{1 + 2|c|^2/d^2}{3}
+\]
+\mk{C ONE-413}.
+
+\paragraph{The half share caps the motion.} The count of~\eqref{eq:events} on an orbit of length $n$ of a step $g$ gives the table $(n-2)\,1 + s(ug + \bar u g^{-1})$ \mk{C ONE-413}. We built four tables: the events round the family step, round the joint step, their mean, and round the rolling's nine-cycle. On the colour singlet the first three are all the leptons' table; the nine-cycle has staying part seven \mk{C ONE-413}. The colour average, a partial trace and no spectrum, lowers the moving part further \mk{C ONE-413}:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+events round & \multicolumn{2}{c}{on the colour singlet} & \multicolumn{2}{c}{colour average} \\
+ & $|c|/d$ & $Q_K$ & $|c|/d$ & $Q_K$ \\
+\midrule
+the family step $P \otimes 1$ & $s = 1/\sqrt2$ & $2/3$ & & \\
+the joint step $P \otimes C$ & $s$ & $2/3$ & $0$ & $1/3$ \\
+their mean & $s$ & $2/3$ & $s/2$ & $5/12$ \\
+the nine-cycle & $s/7$ & $50/147$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why colour adds no motion.} The reason is general. A mean of the events round the three family-moving steps $PC^b$ at phases $u_b$ has, on the singlet, a moving part no larger than the leptons', with equality only when the three phases agree; and a step of colour alone at phase $v$ adds to the staying part and nothing to the moving part:
+\[
+d = 1, \qquad c = s\,\frac{u_0 + u_1 + u_2}{3}, \qquad \frac{|c|}{d} \le s = \frac{1}{\sqrt2}; \qquad
+1 \otimes C \ \text{at}\ v:\quad d \mapsto d + 1 + 2s\operatorname{Re} v,\quad c \mapsto c
+\]
+\mk{C ONE-413}. Moving through colour adds nothing to moving; the half share caps it. A joint phase $u_fu_c$ shows on the singlet whole, as a family phase \mk{C ONE-413}.
+
+\paragraph{Three phase rules.} Three phase rules were tried: the side product at the sector's own side velocity, that product shared over the two clocks the joint step advances, and that product scaled by the rolling's steps. They give the down quarks
+\[
+\frac{650}{2601}, \qquad \frac{325}{2601}, \qquad \frac{650}{7803} \qquad\text{against an ask of about } 0.105
+\]
+\mk{C ONE-413}. Without colour every construction and every rule gives the lepton table back, the lepton ratios unchanged \mk{C ONE-413}.
+
+\paragraph{The clock of two.} Half a day is the clock of two alone, $w^{\daleth/2} = s_W$, the reflection in the $W^\pm$ root (section~2). It negates exactly the two $W^\pm$ roots and fixes 126, every right-handed root among them, and it exchanges the two members of each quark doublet, $Q_u(j, c) \leftrightarrow Q_d(j, c)$, keeping family and colour \mk{C ONE-413}. Lifted to the 240 root vectors it is an involution whose two modes are the up quarks and the down quarks,
+\[
++1 \ \text{on every}\ u,\ u^c; \qquad -1 \ \text{on every}\ d,\ d^c,\ e,\ e^c
+\]
+\mk{C ONE-413}. The day is unchanged by it, its odd ticks are its image of the even ticks, the Dirac tables sit on the even ticks, and each right-handed row joins the doublet pair's mode of its own sign \mk{C ONE-413}. This is why the table is one of the square roots of the masses.
+
+\paragraph{The swap and the event.} On the doublet pair the clock of two acts as $\sigma_x$, and the event of two at $u = 1$ is $s(\sigma_z + \sigma_x)$, the half-share mean of staying and that swap. The events' table squared has Koide's two thirds, the Dirac table's masses have one half, so the events' table is not $\sqrt{MM^\dagger}$ \mk{C ONE-413}.
+
+\paragraph{The clock of two does not part up from down.} Split the hand by the tick's clocks, with the projectors from Ramanujan's sums, which add to one:
+\[
+h(a, b) = \langle a, (w - w^{-1})\,b\rangle, \qquad \frac{1}{\daleth}\sum_t c_d(t)\,w^t, \quad d = 1, 2, 3, 5 .
+\]
+On every entry of the three Dirac tables the clock of two gives nothing, since $w = w^{-1} = -1$ there, and the steady line and the clock of three give nothing either: the whole hand, the up quarks' antisymmetry with it, is the clock of five's \mk{C ONE-413}. The Dirac tables' cycle invariant is minus one in all three sectors whatever the clock of two's sign on their rows: it is unchanged by signs on rows and columns, and on the doublet's mode each table is $\sqrt2$ times itself \mk{C ONE-413}. The package puts up and down on different modes of the clock of two at one phase and one ratio of moving to staying.
+
+% abstract: the quark masses
+\paragraph{Not reached.} The quark masses are not reached. No table the package builds, on three cells or on nine, under any of the three phase rules, gives the down quarks' ratios $m_s/m_d$ and $m_b/m_s$, or the up quarks' $m_c/m_u$ and $m_t/m_c$, within two errors at one scale, nor the down or the up quarks' Koide ratio: the singlet keeps two thirds ($50/147$ for the nine-cycle) against about 0.74 and 0.87, and the phases near a quarter stand against asks of about 0.105 and 0.061. Each is a failing test that states its target (section~6 and appendix~B) \mk{C ONE-412, ONE-413}. What raises moving above the half share, and what gives up and down different phases, are open.
+
+\subsection{How close the nuclei and hydrogen come}\label{sec:masses-how-close}
+
+Two tables of measured masses are reached to a fraction of a per cent and less, though not within their measured errors, which are keV and less: every nuclear binding and every level of hydrogen within its error stays a target, a failing test (section~6 and appendix~B). We give the comparison whole, with what is put in, and with the fair benchmark beside it.
+
+% abstract: the chart's two fitted numbers
+\paragraph{The nuclear chart.} Take helium-4 as the unit and pile $U = A/4$ units on a net of twelve neighbours. With $B_\alpha$ and $B_d$ the measured bindings of helium-4 and the deuteron,
+\[
+B(Z, N) = U B_\alpha + a_P\big[P(U) - 1\big] - a_U\big[K(Z, N) - U K(2, 2)\big] - 20\ln 2\; B_d\,\Big[\log_2\tbinom{A}{A/2} - \log_2\tbinom{A}{Z}\Big],
+\]
+\[
+K(Z, N) = Z^2\,\Gamma(\tfrac{A}{2}) - Z + \tfrac14\big(L + L_{\rm in}\big) + 3\,\epsilon\,o, \qquad \epsilon = 1 - \frac{P(U)}{6U},
+\]
+with the pile's counts
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+$P(U)$ & the touching pairs of the closest pile \\
+$\Gamma(k)$ & the net's lattice Green function averaged over the pairs of the $k$ points nearest a centre (the protons' push) \\
+$L$, $L_{\rm in}$ & the open layers \\
+$o$ & the odd kinds \\
+last bracket & the bits short of the most it could take to say which nucleons are protons, $(N - Z)^2/(2A\ln 2)$ to second order \\
+\bottomrule
+\end{tabular}
+\end{center}
+No nucleon is held at a loss: the binding is the largest value on the way down, and helium-4 comes out exactly. What is borrowed and what is put in, each a setting of the package \mk{D CRY-1869; C ONE-356}:
+\begin{itemize}
+\item borrowed: the formula's form, a semi-empirical cluster formula (\texttt{law\_\allowbreak{}nuclear\_\allowbreak{}cluster\_\allowbreak{}formula}); the signs and pair forms of its volume, kind and push terms are found from the nucleon roots \mk{C ONE-112}, their sizes are not;
+\item measured: $B_\alpha$ and $B_d$, the units;
+\item fitted: $a_P$ a touching pair and $a_U$ a count, by least squares on the nuclides with $Z, N \ge 8$;
+\item put in: the weights of push, layers and odd, the inner layer and its range, the pair left out, the twenty positions of a bit and the closures; several were set with the measured table in view.
+\end{itemize}
+
+% abstract: the chart's bindings
+\paragraph{The benchmark.} Weizs\"acker's semi-empirical formula~\cite{weizsacker1935,bethe1936},
+\begin{gather*}
+B(Z, N) = a_V A - a_S A^{2/3} - a_C\,\frac{Z(Z - 1)}{A^{1/3}} - a_A\,\frac{(N - Z)^2}{A} + a_p\,\frac{\delta}{A^{1/2}},\\
+\delta = +1,\ -1,\ 0 \ \text{for even--even, odd--odd, odd}\ A,
+\end{gather*}
+is fitted by least squares, five coefficients, to the same measured bindings the chart is compared with; it is a borrowed yardstick in the package (\texttt{nuclei.weizsaecker}), not our physics. On the IAEA's 2539 measured bindings with $Z, N \ge 2$, helium-4 left out as the unit~\cite{iaea2026}:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & cluster chart & Weizs\"acker \\
+\midrule
+fitted numbers & 2 & 5 \\
+measured inputs & $B_\alpha$, $B_d$ & none \\
+median $|\Delta B|/B$ & $0.13\%$ & $0.18\%$ \\
+within $1\%$ & 2387 & 2308 \\
+within $0.1\%$ & 1059 & 851 \\
+rms of $\Delta B$ & $2.21$ MeV & $3.54$ MeV \\
+mean $|\Delta B|$ & $1.69$ MeV & $2.51$ MeV \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{D ONE-427, CRY-1869}. The chart is closer on every measure, with fewer fitted numbers and more put in; its two measured units and its ratios set in view of the table are the price. The comparison with the published mass formulas that carry full shell corrections is open. The chart holds too little along the closures at 50 and 82, of protons or of neutrons, and too much above lead \mk{D CRY-1869}: these are the shapes its failing tests state.
+
+% number: 146 | physics.observer.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.observer.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.observer.nuclei.end_of_table:end()["A_max"]
+% number: 0.83 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_p"]
+% number: 6.86 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_n"]
+% number: 5.08 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_d"]
+% number: -16.16 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_alpha"]
+% number: 2035 | physics.observer.nuclei.end_of_table:-fusion(146, 240)["chart_gain"]
+% number: 1521 | physics.observer.nuclei.end_of_table:touching(146, 240)["push"]
+% number: 127 | physics.observer.nuclei.end_of_table:touching(146, 240)["pull"]
+% number: 0.79 | physics.observer.nuclei.end_of_table:alpha_jump(116, 184)
+\paragraph{The end of the table.} By the count each kind of nucleon fills at most one $E_8$: the closures of the count end at 184, and the 56 central roots named by no place close the root system at 240, beyond which no root of the kind is left. By the chart a nuclide holds together when no proton, neutron or deuteron falls off it,
+\begin{gather*}
+S_p = B(Z, N) - B(Z - 1, N) > 0, \qquad S_n = B(Z, N) - B(Z, N - 1) > 0,\\
+S_d = B(Z, N) - B(Z - 1, N - 1) - B_d > 0 .
+\end{gather*}
+
+\paragraph{Maxium.} The two meet at one last nucleus, which we name Maxium. The count stops the neutrons at 240, where the chart's own border would run on to 304 at 130 protons, and the chart's push stops the protons at that neutron number, at 146:
+\[
+Z = 146, \qquad N = 240, \qquad A = 386
+\]
+\mk{D ONE-440}. Oganesson-294, the heaviest nuclide made~\cite{iaea2026}, lies inside the end. At Maxium a proton, a neutron and a deuteron stick, an alpha particle does not:
+\[
+S_p = 0.83, \qquad S_n = 6.86, \qquad S_d = 5.08, \qquad S_\alpha = -16.2 \quad \text{MeV}.
+\]
+
+\paragraph{No body of Maxium alone.} Two Maxium nuclei cannot fuse, for the count forbids 480 neutrons in one nucleus, and the chart, asked anyway, binds the fused pair 2035~MeV less than the two apart. Touching with no root in common they push apart, 1521~MeV of push against 127~MeV of pull from 24 touching pairs of helium-4 units, so a body of them needs something else to hold it, an electron sea and gravity: the star of section~\ref{sec:compact-star} \mk{D ONE-440}.
+
+\paragraph{Across the closure at 184.} The package predicts, where nothing is measured, that for the even elements from 110 to 122 the alpha energy rises from 184 neutrons to 186 by 0.42 to 2.66~MeV, growing with the proton number, the largest two-neutron step between 176 and 192 neutrons, as polonium's across 126 (3.17~MeV on the chart, 3.55 measured).
+
+\paragraph{Predictions that failed.} Our predictions written before the run failed in part: the end at 150 to 200 protons and a mass number of 400 to 440; the jump of 1.5 to 3~MeV for the elements 114 to 120, and a first form of it, above 1~MeV for each of them, which fails at element 116 with 0.79~MeV; and a pull of tens of MeV between two touching nuclei. The light elements' drip lines, the alpha energies of the heaviest chains to 0.1~MeV and polonium's jump are failing tests (section~6).
+
+\paragraph{Hydrogen's levels.} Dirac's Coulomb levels~\cite{dirac1928} are the electron's mass read through the projection:
+\begin{align*}
+\kappa_D &= j + \tfrac12, \qquad \gamma = \sqrt{\kappa_D^2 - \alpha_{\rm em}^2}, \qquad n_r = n - \kappa_D,\\
+E_{nj} &= \mu\,\mathrm{sech}\,\eta_{nj} = \mu\sqrt{1 - u_{nj}^2}, \qquad u_{nj} = \tanh\eta_{nj} = \frac{\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa_D^2}},
+\end{align*}
+which is Bohr's speed $\alpha_{\rm em}/n$ on the circular levels \mk{C ONE-258}; Fock's sphere gives the same levels' degeneracy, its fourth coordinate the modem's $u$ \mk{C ONE-415}. Put in: the measured fine-structure constant and Coulomb's law; the reduced mass $\mu$ is the PDG's~\cite{pdg2026}.
+
+% abstract: hydrogen's levels in NIST's table
+\paragraph{The lens against NIST.} We set the lens, Dirac's levels read through the projection, against all 66 levels of hydrogen in NIST's table that it names, the ionization limit with them~\cite{kramida2024}. The levels above the ground,
+\[
+\mu\,\big(\mathrm{sech}\,\eta_{nj} - \mathrm{sech}\,\eta_{1,1/2}\big),
+\]
+have a median relative deviation of $2.5\times10^{-6}$ and a largest of $3.3\times10^{-6}$. Their rms, 0.27~cm$^{-1}$, is the ground's Lamb shift~\cite{lamb1947}: every level lies below the lens's by $L(nl) - L(1s)$, a difference of Lamb shifts \mk{D ONE-427, ONE-259}. The Lamb shift carries the logarithm of the fine-structure constant and is no term of the lens, a series in its square; the package adds it at leading order, from Bethe's logarithm~\cite{bethe1947} and the screening pairs \mk{C ONE-326}.
+
+% abstract: hydrogen's levels with the Lamb shift
+\paragraph{The Lamb shift of every level.} The package adds what the lens leaves out, level by level \mk{D ONE-428}. The electron meeting its own light gives Bethe's logarithm~\cite{bethe1947}, the mean logarithm of the energies the light reaches, weighted over hydrogen's own levels,
+\[
+\ln k_0(n, l) = \frac{n^3}{2}\sum_{m}\big|\langle nl|\mathbf p|m\rangle\big|^2 (E_m - E_n)\ln\frac{|E_m - E_n|}{\mathrm{Ry}} ,
+\]
+in atomic units, computed for every level: the levels at or below $n$ one by one, the rest by Dalgarno and Lewis's resolvent; it agrees with Drake and Swainson's published values~\cite{drake1990}, as Jentschura and Mohr tabulate them~\cite{jentschura2005}, for 1s to 4f within $10^{-6}$ ($8.7\times10^{-7}$ at 4s).
+
+\paragraph{The leading shift.} With $m_e$ the electron's mass, the leading Lamb shift of a level is then
+\begin{gather*}
+\Delta E_{nlj} = \frac{4\alpha_{\rm em}(Z\alpha_{\rm em})^4\mu^3}{3\pi n^3m_e^2}\Big[\delta_{l0}\Big(\ln(Z\alpha_{\rm em})^{-2} + \tfrac{11}{24} - \tfrac15\Big) - \ln k_0(n, l) \pm \frac{3}{8(2l + 1)\kappa_D}\Big],\\
+j = l \pm \tfrac12,\quad Z = 1 :
+\end{gather*}
+the logarithm, the form factor's slope $\tfrac{11}{24}$ and the screening pairs' $-\tfrac15$, the slope at zero of the package's own screening, on the s levels, which need the electron at the proton; Bethe's logarithm on every level; and the anomalous moment as the spin--orbit term it turns, $+\tfrac38$ on the s levels. Its splitting of 2s and $2p_{1/2}$ is Lamb and Retherford's~\cite{lamb1947} within one per cent.
+
+\paragraph{Three terms more.} Three terms join it: the proton's size on the s levels, with the measured radius $r_p$~\cite{mohr2025}; the two-body recoil beyond the reduced mass, with $f = \mathrm{sech}\,\eta$ the lens's level and $M$ the proton's mass~\cite{barker1955}; and the next order on the s levels~\cite{karplus1951,baranger1953,baranger1952}:
+\begin{align*}
+\Delta E_{\rm size} &= \tfrac23\,(Z\alpha_{\rm em})^4\,\frac{\mu^3r_p^2}{n^3}\,\delta_{l0}, \qquad
+\Delta E_{\rm recoil} = -\frac{\mu^2(f - 1)^2}{2(m_e + M)},\\
+\Delta E_{\rm next} &= \alpha_{\rm em}(Z\alpha_{\rm em})^5\, \frac{m_e(\mu/m_e)^3}{n^3}\,\Big[4\big(1 + \tfrac{11}{128} - \tfrac12\ln 2\big) + \tfrac{5}{48}\Big]\,\delta_{l0} .
+\end{align*}
+Against the same 66 rows:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & median & largest & within NIST's error \\
+\midrule
+the lens & $2.5\times10^{-6}$ & $3.3\times10^{-6}$ & 0 \\
+with every term above & $1.3\times10^{-10}$ & $6.3\times10^{-10}$ & 27 \\
+with the higher orders & $1.3\times10^{-11}$ & $4.9\times10^{-10}$ & 33 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The higher orders.} The next order is the step that counts: with the leading shift, the size and the recoil alone the median is $1.8\times10^{-8}$ and none is within error. What it leaves, 0.39~MHz on every level, is the ground's, and the higher orders of quantum electrodynamics account for it \mk{D ONE-429}: two loops, $B_{40}$ from K\"all\'en and Sabry's screening pairs~\cite{kallen1955}, the two-loop slope and the two-loop moment~\cite{eides2001}, and beyond it $B_{50}$ and the logarithmic terms; the one-loop term of order $\alpha_{\rm em}(Z\alpha_{\rm em})^6$ with its logarithms and the remainders $G_{\rm SE}$ and $G_{\rm VP}$; Salpeter's recoil, of order $(Z\alpha_{\rm em})^5m_e^2/M$~\cite{salpeter1952}, with its next order and the radiative recoil; and the reduced mass in the leading logarithm. Their coefficients are read from CODATA 2010's tables~\cite{mohr2012}. At 1s they give, in MHz:
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+the reduced mass in the leading logarithm & $+0.590$ \\
+$B_{40}$ & $+1.017$ \\
+$B_{50}$ & $-0.297$ \\
+the one-loop $\alpha_{\rm em}(Z\alpha_{\rm em})^6$ & $-3.193$ \\
+Salpeter's recoil & $+2.410$ \\
+the rest & $-0.10$ \\
+\midrule
+together & $+0.428$ \\
+left by the next order & $0.39$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With them the median is $1.3\times10^{-11}$, 33 of the 66 rows within NIST's error. What stops the rest is the inputs and the table, not a missing term.
+
+\paragraph{The inputs and the table.} The Rydberg constant formed from the measured fine-structure constant and electron mass, $\alpha_{\rm em}^2m_e/2$, lies $5.6\times10^{-12}$ below CODATA's; NIST's 2s row is the measured 1S--2S, ninety times finer than the Rydberg constant's own uncertainty on it; and NIST's finest rows, 5f to 6h and the limit, imply a Rydberg constant $2.7\times10^{-11}$ above CODATA 2022's and a proton radius of 0.867~fm, an older adjustment. In the package's order NIST's 66 levels are NIST's but for three pairs, each two levels Dirac's form leaves degenerate and the Lamb shift splits by about $10^{-5}$~cm$^{-1}$, within NIST's own uncertainty of the split \mk{D ONE-438}. Put in: $\tfrac{11}{24}$, $\tfrac38$, the next order's coefficient and the three two-loop coefficients; borrowed: the two-body recoil, the one- and two-loop binding coefficients and Salpeter's recoil. Every level within NIST's error stays the target, a failing test (appendix~\ref{app:not-reached}).
+
+\paragraph{The measured transitions.} CODATA 2022 takes 29 measured transitions of hydrogen and deuterium as input, from sixteen experiments~\cite{mohr2025}: 1S--2S~\cite{parthey2011}, 1S--3S~\cite{grinin2020}, 2S--4P, the 2S--8S, 8D and 12D lines, differences with a quarter of 1S--2S or 1S--3S, the Lamb shift~\cite{bezginov2019}, and deuterium's lines with the isotope shift of 1S--2S. Against them the package carries the nucleus's own size, CODATA 2022's recoil of the nucleus beyond Barker and Glover's, and the deuteron's polarizability, both borrowed:
+\[
+\Delta E_{\rm rec} = c\,\frac{(Z\alpha_{\rm em})^4m_r^3}{2n^3m_N^2\kappa_D(2l+1)}, \quad c = \begin{cases} 1 - \delta_{l0} & \text{proton},\\ 1 & \text{deuteron},\end{cases} \qquad
+\Delta E_{\rm pol} = -21.78\,\frac{\delta_{l0}}{n^3}\ \text{kHz}.
+\]
+Its binding is written in a form that keeps its digits, where the difference of the two secants loses 10 to 19~kHz to rounding:
+\[
+\mu\,\frac{u^2}{1 + \sqrt{1 - u^2}} \qquad\text{in place of}\qquad \mu\,\big(\operatorname{sech}\eta_2 - \operatorname{sech}\eta_1\big).
+\]
+With the scale from the measured fine-structure constant and electron mass, 7 of hydrogen's 21 rows and 2 of deuterium's 8 lie within their experimental errors \mk{D ONE-433}.
+
+\paragraph{The shape, with the scale set aside.} 1S--2S comes out to 11.4 digits, 10.0~kHz low against an error of 11~Hz, and the scale alone accounts for 13.9~kHz of it; the Lamb shift lies 1.9~kHz off, within its error. To set the scale aside, every row is divided by 1S--2S, with its error carried through, so that nothing is fitted, and the misses are measured by Birge's ratio~\cite{birge1932},
+\[
+r_i = \frac{\nu_i}{\nu_{1S2S}}, \qquad
+R_B = \Big(\frac1N\sum_{i=1}^N\Big(\frac{r_i^{\rm package} - r_i^{\rm measured}}{\sigma_{r_i}}\Big)^2\Big)^{1/2},
+\]
+with $N$ the rows and $\sigma_{r_i}$ each ratio's error; $R_B = 1$ is a fit as close as the errors allow. Over hydrogen's 20 rows the package's
+\[
+R_B = 1.72 ,
+\]
+8 of them within error, the largest misses at three to four errors on $2S$--$8D_{5/2}$ and on differences with 1S--3S; with one scale fitted instead, 1.72 again.
+
+\paragraph{The data's own scatter.} Four pairs of rows measure one interval twice, and the rows of one interval scatter about their weighted means with a sum of squared misses, in units of their errors, of 14.5 over five degrees of freedom, $R_B = 1.71$; CODATA 2022 expanded the errors of all 29 rows, of its 25 corrections to theory and of the six muonic Lamb shifts by 1.7. So the package's shape of hydrogen is as close to the measurements as they are to each other \mk{D ONE-438}. As the lines are, the scale $\alpha_{\rm em}^2m_e/2$ sets $R_B = 296$; deuterium's shape has $R_B = 42$, set by the isotope shift, measured to 15~Hz, which needs the nuclear terms at $\alpha_{\rm em}^5$ and beyond that the package leaves out. Every measured row within its error and a Birge ratio no larger than the data's own stay the targets (appendix~\ref{app:not-reached}).
+
+\paragraph{Molecules.} Molecules are computed on the same net. The first, H$_2^+$, binds near two Bohr radii, and H$_2$ binds only in the singlet \mk{D ONE-117}; the measured binding energies are not reached.
+
+% abstract: water is bent
+\paragraph{Water.} Water is ten electrons, an oxygen and two protons on the same net, in closed-shell Hartree--Fock with the kernel found from the four links' walks and no pseudopotential. The molecule is bent: the arrangement at $93.0^\circ$ lies below the one at $99.1^\circ$, and both lie 0.20 Hartree below the linear one \mk{D ONE-533}. Only three angles are compared, so the measured angle is not a target reached. Not reached either are the dipole of the single molecule, because oxygen's innermost state collapses onto a few sites of the net \mk{O ONE-312}, and the hydrogen bond: two molecules repel by 1.19~eV where the measured pair is bound by 0.10 to 0.25~eV \mk{O ONE-315}. Both need a finer net.

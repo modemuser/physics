@@ -267,6 +267,25 @@ def check_pdg_open_history(site_dir: str) -> None:
     assert not os.path.exists(os.path.join(ROOT, "registry", "status-history.json"))
 
 
+def check_every_pdf_link_opens(site_dir: str) -> None:
+    """Every link to a PDF of the site's own, on the pages at the site's top, leads to a file of the built site. (On
+    the day of v0.2 the six links under the papers' titles and the letter's sheet were dead on the live site: CI's
+    site job has the PDFs under their download names only. Only where the PDFs were built: a fast local build has none.)"""
+    import glob
+    if not glob.glob(os.path.join(site_dir, "paper", "*.pdf")):
+        return
+    bad = []
+    for fp in sorted(glob.glob(os.path.join(site_dir, "*.html"))):
+        txt = open(fp, encoding="utf-8").read()
+        for m in re.finditer(r"""href=["']([^"'#?]+\.pdf)["']""", txt):
+            href = m.group(1)
+            if "://" in href:
+                continue
+            if not os.path.isfile(os.path.join(site_dir, href)):
+                bad.append(f"{os.path.basename(fp)}: {href}")
+    assert not bad, f"links to PDFs that are not in the site: {bad}"
+
+
 def check_titles(site_dir: str) -> None:
     pages = [
         "index.html",
@@ -2614,6 +2633,7 @@ def main() -> int:
     check_nist(site_dir)
     check_pdg_open_history(site_dir)
     check_titles(site_dir)
+    check_every_pdf_link_opens(site_dir)
     check_abstract_and_title_from_latex(site_dir)
     check_a_jump_lands_on_its_target(site_dir)
     check_method(site_dir)

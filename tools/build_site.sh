@@ -104,6 +104,14 @@ cp -f paper/figures/*.svg "$SITE/paper/figures/"
 shopt -s nullglob
 pdfs=(paper/note.pdf paper/letter.pdf paper/article.pdf paper/book.pdf paper/questions.pdf paper/answers.pdf)
 for f in "${pdfs[@]}"; do [ -f "$f" ] && cp -f "$f" "$SITE/paper/"; done
+# CI's site job has the PDFs under their download names only (the papers job's artifact): the link under each
+# page's title is paper/<level>.pdf, so each gets its copy under that name.
+for f in note letter article book questions answers; do
+  L="$(echo "${f:0:1}" | tr a-z A-Z)${f:1}"
+  if [ ! -f "paper/$f.pdf" ] && [ -f "paper/Physics-in-Git-$L.pdf" ]; then
+    cp -f "paper/Physics-in-Git-$L.pdf" "$SITE/paper/$f.pdf"
+  fi
+done
 sheet_pdfs=(paper/sheets/sheet-*.pdf)
 if [ "${#sheet_pdfs[@]}" -gt 0 ]; then
   mkdir -p "$SITE/tables"

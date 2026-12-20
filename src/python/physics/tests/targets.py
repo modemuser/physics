@@ -106,6 +106,20 @@ def expected_failure(reason: str | Callable[[], str]) -> Callable[[Callable[[], 
     return wrap
 
 
+def same_up_to_rounding(a: object, b: object, rel: float = 1e-9) -> bool:  # number: numerics: stored floats against live ones across processors
+    """a and b alike in shape, keys, strings and whole numbers, their floats equal to rel: a stored table against the
+    package's live one, which differ in the last digits from one processor to another."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same_up_to_rounding(a[k], b[k], rel) for k in a)
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return len(a) == len(b) and all(same_up_to_rounding(x, y, rel) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        if isinstance(a, bool) or isinstance(b, bool) or not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            return False
+        return a == b or abs(a - b) <= rel * max(abs(a), abs(b))
+    return a == b
+
+
 def run_module(namespace: dict) -> int:
     """Run every test_ function of a module: 'ok', 'xfail' (with the reason) or 'FAIL'; exit 1 on any FAIL."""
     failed = 0

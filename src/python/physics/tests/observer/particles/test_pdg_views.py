@@ -19,7 +19,7 @@ from physics.modem.translation import unification
 from physics.observer.particles import hadrons, kinematics, koide_table, pdg_views as V
 from physics.data import pdg as PM
 from physics.observer import quantum
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import expected_failure, run_module, same_up_to_rounding
 
 TARGET_ROWS = ("sin2_theta_eff", "up_electron_bare", "down_electron_bare", "top_electron_bare",
                "neutron_proton_bare", "neutron_proton_step", "proton_electron_bare", "proton_lifetime_x12")
@@ -214,7 +214,7 @@ def test_the_json_is_in_step_with_the_rows() -> None:
     with open(V.JSON_PATH, encoding="utf-8") as f:
         on_disk = json.load(f)
     now = V.to_json()
-    assert on_disk == json.loads(json.dumps(now))
+    assert same_up_to_rounding(on_disk, json.loads(json.dumps(now)))
     assert now["chart"] == "pdg"
     for k in ("title", "measured_count", "covered_count", "coverage", "median_rel_err", "rows", "missing"):
         assert k in now, k

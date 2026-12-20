@@ -344,18 +344,14 @@ def screen_spin_weights() -> Mapping:
 
 def screen_spin_from_clocks(a: Root) -> float:
     """sum_c kappa_c |a_c|^2 / |a|^2 with a_c the part of a in clock c's plane (projectors orthogonal in the form)."""
+    import scipy.linalg as sla
     G = np.asarray(CARTAN, dtype=float)
-    M = np.linalg.solve(G, _screen_form().astype(float))
-    lam, V = np.linalg.eig(M)
-    lam, V = np.real(lam), np.real(V)
+    # the screen form is symmetric and G positive: Q u = lam G u has real lam and vectors orthonormal in G, also inside
+    # a plane of equal lam, so each vector's share |u.G a|^2 adds up to its plane's with no grouping of eigenvalues
+    lam, U = sla.eigh(_screen_form().astype(float), G)
     v = np.asarray(a, dtype=float)
-    total = 0.0
-    for ev in sorted(set(np.round(lam, 9))):
-        cols = V[:, np.isclose(lam, ev)]
-        P = cols @ np.linalg.solve(cols.T @ G @ cols, cols.T @ G)
-        pa = P @ v
-        total += ev / (2 * 2 * BETH) * float(pa @ G @ pa) / float(v @ G @ v)
-    return total
+    shares = (U.T @ G @ v) ** 2 / float(v @ G @ v)
+    return float(lam @ shares) / (2 * 2 * BETH)
 
 
 # ---- the rotor -----------------------------------------------------------------------------------------------------

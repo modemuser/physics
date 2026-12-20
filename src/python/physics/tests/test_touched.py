@@ -90,7 +90,15 @@ def test_import_line_change_adds_test_sides() -> None:
         assert got_without == ["physics.tests.test_unrelated"], got_without
 
 
-def test_import_graph_is_ast_only_and_cached() -> None:
+_A_COMMIT = "88142648"  # a commit of the history that touched physics.machine: the tool is run on it
+
+
+def _has_the_commit() -> bool:
+    """Whether this checkout holds _A_COMMIT (a shallow one, as CI's, does not)."""
+    return subprocess.run(["git", "cat-file", "-e", _A_COMMIT + "^{commit}"], cwd=ROOT, capture_output=True).returncode == 0
+
+
+def test_import_graph_is_ast_only_and_cached() -> str | None:
     tool = _load_tool()
     with tempfile.TemporaryDirectory() as td:
         tmp = _make_tree(pathlib.Path(td))
@@ -99,12 +107,14 @@ def test_import_graph_is_ast_only_and_cached() -> None:
         assert "physics.boom" not in graph or isinstance(graph, dict)
 
     # Real repo caching via physics.cache._cache_dir() and PHYSICS_NO_DISK_CACHE=1
+    if not _has_the_commit():
+        return "skip"                        # a shallow checkout: the history the tool is run on is not here
     with tempfile.TemporaryDirectory() as cache_td:
         env = dict(os.environ)
         env["PHYSICS_CACHE_DIR"] = cache_td
         env.pop("PHYSICS_NO_DISK_CACHE", None)
         p1 = subprocess.run(
-            [sys.executable, str(TOOL), "--commit", "88142648"],
+            [sys.executable, str(TOOL), "--commit", _A_COMMIT],
             cwd=ROOT,
             env=env,
             capture_output=True,
@@ -114,7 +124,7 @@ def test_import_graph_is_ast_only_and_cached() -> None:
         cached = list(pathlib.Path(cache_td).rglob("import_graph_*.json"))
         assert len(cached) == 1, cached
         p2 = subprocess.run(
-            [sys.executable, str(TOOL), "--commit", "88142648"],
+            [sys.executable, str(TOOL), "--commit", _A_COMMIT],
             cwd=ROOT,
             env=env,
             capture_output=True,
@@ -128,7 +138,7 @@ def test_import_graph_is_ast_only_and_cached() -> None:
         env2["PHYSICS_CACHE_DIR"] = nocache_td
         env2["PHYSICS_NO_DISK_CACHE"] = "1"
         subprocess.run(
-            [sys.executable, str(TOOL), "--commit", "88142648"],
+            [sys.executable, str(TOOL), "--commit", _A_COMMIT],
             cwd=ROOT,
             env=env2,
             capture_output=True,
@@ -136,6 +146,7 @@ def test_import_graph_is_ast_only_and_cached() -> None:
             check=True,
         )
         assert list(pathlib.Path(nocache_td).rglob("import_graph_*.json")) == []
+    return None
 
 
 def _make_git_repo(tmp: pathlib.Path) -> pathlib.Path:

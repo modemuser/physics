@@ -173,7 +173,7 @@ def test_the_swap_on_clusters_of_nucleon_roots() -> None:
     for z, n, g in ((1, 1, 1.0), (2, 0, 1.0), (0, 2, 1.0), (1, 2, math.sqrt(3)), (2, 1, math.sqrt(3))):
         assert abs(NF.cluster_gain(z, n) - g) < 1e-9, (z, n)
     top, bot, asym = NF.swap_spectrum(NF.swap_operator(NF.clusters(4)[0], 2))
-    assert asym == 0 and top == -bot and abs(top - 2 * math.sqrt(2)) < 1e-9
+    assert asym == 0 and abs(top + bot) < 1e-9 and abs(top - 2 * math.sqrt(2)) < 1e-9
 
 
 @expected_failure("the swap's largest eigenvalues against the deuteron's are 1.73, 1.73 and 2.83 for triton, helium-3 "

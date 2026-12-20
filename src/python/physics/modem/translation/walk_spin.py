@@ -237,7 +237,7 @@ def spin_up_at_rest(m: float, split_eps: float = 0.05) -> np.ndarray:
     basis, _ = np.linalg.qr(v[:, sel])
     jz = basis.conj().T @ spin_generators()[2] @ basis
     ev, ef = np.linalg.eigh((jz + jz.conj().T) / 2)
-    up = basis @ ef[:, ev > 0]
+    up = basis @ ef[:, ev > 1 / 4]   # number: halfway between S_z = 0 and 1/2: the selection holds -1/2, -1/2, 0, 1/2, 1/2, and its 0 comes out of the solver with either sign
     direction = np.array([1, 2, 3])
     qg = split_eps * direction / np.linalg.norm(direction)
     ph_q, v_q = _eig_unitary(pair_step(qg, m))

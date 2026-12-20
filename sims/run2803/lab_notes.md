@@ -51,3 +51,16 @@ I first said the mean over our places would cut the 53. It does not: over a box 
 - The planes, lines and point pass through the origin all sets share. What a pile-up there is, and whether it is
   seen, is open.
 - Equal content in every set: assumed (20 Dec).
+
+## Added: are the 53 the rest of the budget? (a guide, not a result)
+
+Planck's Omega_Lambda / Omega_m = 2.214 (data.planck, Table 2). With the smooth matter 1 + 16/3 = 19/3 in units of
+ours, the rest would have to weigh 14.0 +- 0.3. Thirteen natural weights of the 53 sets (what is new by the mass law
+124/3, body mass, body mass squared, energy 190/3, one each 53, directions reached, shared and unshared links, a
+third each 53/3, speed squared, ...) give 2.8 to 72; none gives 14. Tried once, not chased.
+
+## A weakness to keep in view
+
+The counting takes each link set as ONE stage through the origin all sets share. If instead every place of the
+eight-link lattice carries a parallel stage of every kind, the landings of the 53 fill our places like the 16 do,
+nothing tells the kinds apart, and the mass law gives 140/3. So 16/3 rests on: one stage per set, one common origin.

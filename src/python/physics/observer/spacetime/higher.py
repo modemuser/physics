@@ -454,3 +454,23 @@ def unshared_mass_by_shared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fr
             raise ValueError(f"mass ratio squared {r} is not a square")
         out[s] = Fraction(num, den)
     return out
+
+
+def landing_speed_squared_by_shared(what: str, k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> the squared speed, in units of light's, at which a part of another set B (sharing s links with ours, A)
+    lands in ours (run 2802): with p = P_A(v), its time part is c T_A, c = <p, T_A>/<T_A, T_A>, and
+    speed^2 = 1 - <p, p>/<c T_A, c T_A>, the space part over the time part. `what` is "new" (v = the sum of B's links
+    outside ours) or "body" (v = T_B, B's body at rest, shared links and all); one value for every set sharing s."""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    q_a = _form_k(k, t_a, t_a)
+    out: dict[int, Fraction] = {}
+    for B in _others(k, m):
+        s = len(set(A) & set(B))
+        v = _indicator(k, B if what == "body" else tuple(set(B) - set(A)))
+        p = _project_k(k, v, A)
+        c = _form_k(k, p, t_a) / q_a
+        speed2 = 1 - _form_k(k, p, p) / (c * c * q_a)
+        if out.setdefault(s, speed2) != speed2:
+            raise ValueError(f"sets sharing {s} links land at different speeds")
+    return out

@@ -1,0 +1,652 @@
+{
+ "machines": {
+  "the reflections in the diagram's order": "reflection_order=(0, 1, 2, 3, 4, 5, 6, 7, 8)",
+  "E8's own Coxeter element as the tick": "tick_element=eight reflections"
+ },
+ "rows": [
+  {
+   "claim": "the form is degenerate at nine",
+   "module": "physics.tests.test_paper",
+   "test": "test_det_of_En_is_9_minus_n_CRY_1346_1437",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the modem's rapidity",
+   "module": "physics.tests.test_paper",
+   "test": "test_hinge_identities_CRY_1508",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "signature (3,1) at twelve",
+   "module": "physics.tests.test_paper",
+   "test": "test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "signature (3,1) at twelve",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_130_three_directions_one_time",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "four null links",
+   "module": "physics.tests.test_paper",
+   "test": "test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Dirac's mass shell",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_088_dirac",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the tick sorts the 240 roots into multiplets",
+   "module": "physics.tests.test_paper",
+   "test": "test_who_sits_in_each_class_particles_CRY_1509",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "KeyError: (0, 30)"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the tick sorts the 240 roots into multiplets",
+   "module": "physics.tests.observer.test_textbook_labels",
+   "test": "test_every_root_has_a_textbook_name",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the standard model's charges",
+   "module": "physics.tests.test_paper",
+   "test": "test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the clocks of 2, 3 and 5 fused",
+   "module": "physics.tests.machine.test_two_coxeter_elements",
+   "test": "test_e_c_is_the_tensor_product_of_the_ticks_three_clocks",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "trinification",
+   "module": "physics.tests.modem.translation.test_trinification",
+   "test": "test_the_fused_hour_is_the_ticks_hour_times_three_turns",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "trinification",
+   "module": "physics.tests.modem.translation.test_trinification",
+   "test": "test_each_family_is_one_weight_and_one_twenty_seven",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "sin^2 theta_W = 3/8 at unification",
+   "module": "physics.tests.modem.translation.test_trinification",
+   "test": "test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Schwarzschild's metric",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_188_schwarzschild_from_the_shares",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "light bending",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_086_light_bending",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the perihelion",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_144_perihelion_advance",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Tolman's law",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_111_tolmans_law",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Einstein's equations from delta Q = T dS",
+   "module": "physics.tests.observer.spacetime.test_jacobson",
+   "test": "test_einstein_from_horizons",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "8 pi G",
+   "module": "physics.tests.observer.spacetime.test_jacobson",
+   "test": "test_clausius_on_a_local_horizon_gives_eight_pi_G",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Hawking's temperature",
+   "module": "physics.tests.observer.spacetime.test_evaporation",
+   "test": "test_hawking_temperature_from_the_crowds_count",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the lifetime 5120 pi M^3",
+   "module": "physics.tests.observer.spacetime.test_evaporation",
+   "test": "test_hawking_lifetime_is_the_cube_of_the_mass",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Page's curve",
+   "module": "physics.tests.observer.spacetime.test_evaporation",
+   "test": "test_page_curve_over_the_evaporation",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Born's rule",
+   "module": "physics.tests.observer.quantum.test_born",
+   "test": "test_every_frame_reading_is_a_quadratic_form",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the correlation -a.b",
+   "module": "physics.tests.observer.quantum.test_singlet",
+   "test": "test_the_singlets_correlation_is_minus_a_dot_b",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "Fock's sphere",
+   "module": "physics.tests.observer.light.test_fock",
+   "test": "test_stereographic_projection_sends_the_coulomb_equation_to_the_spheres_laplacian",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "hydrogen's levels",
+   "module": "physics.tests.observer.light.test_kernel",
+   "test": "test_hydrogen_levels_and_lines_from_light_kernel",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "IndexError: list index out of range"
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the sum over histories is a matrix power",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_feynmans_sum_over_histories_is_the_matrix_power",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "QED's diagrams grow factorially",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the matrix power's work grows linearly",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_the_matrix_power_collapses_the_cost",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the matrix power's work grows linearly",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "AssertionError: "
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "Koide's form forced by the family cycle",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the sum of the events of two",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_three_events_of_two_are_the_centre_and_arm_table",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "the phase sigma_e sigma_o = 2/9",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_the_phase_is_the_side_share_product_in_radians",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "ValueError: the standing set is not closed under the tick's power"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the lepton mass ratios",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_T3_the_lepton_mass_ratios",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "ValueError: the standing set is not closed under the tick's power"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the chart's bindings",
+   "module": "physics.tests.observer.test_scoreboard",
+   "test": "test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "the chart's two fitted numbers",
+   "module": "physics.tests.observer.nuclei.test_chart",
+   "test": "test_the_chart_beside_weizsaecker_on_the_same_nuclides",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "hydrogen's levels in NIST's table",
+   "module": "physics.tests.observer.test_scoreboard",
+   "test": "test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "hydrogen's levels with the Lamb shift",
+   "module": "physics.tests.observer.test_scoreboard",
+   "test": "test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  },
+  {
+   "claim": "water is bent",
+   "module": "physics.tests.observer.molecules.test_water",
+   "test": "test_water_is_bent_at_bond_length",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not construct integer Pi5 intertwiner for reflection_order=(0, 1, 2, 3, 4, 5, 6, 7, 8)"
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "failed",
+     "said": "RuntimeError: Could not locate five_chi in ROOTS"
+    }
+   },
+   "verdict": "moves"
+  },
+  {
+   "claim": "what we put in is counted once",
+   "module": "physics.tests.test_config",
+   "test": "test_put_ins_and_constants_live_in_config",
+   "under": {
+    "the reflections in the diagram's order": {
+     "outcome": "passed",
+     "said": ""
+    },
+    "E8's own Coxeter element as the tick": {
+     "outcome": "passed",
+     "said": ""
+    }
+   },
+   "verdict": "stays"
+  }
+ ],
+ "counts": {
+  "stays": 27,
+  "moves": 13
+ }
+}

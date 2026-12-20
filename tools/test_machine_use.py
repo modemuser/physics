@@ -85,13 +85,29 @@ def check_a_result_without_an_id_in_a_test_name_is_found_through_its_records() -
     assert est["H-001"]["evidence"] == "tests"
 
 
+def check_a_wrong_tick_moves_the_multiplets_and_leaves_schwarzschild_and_the_weak_angle() -> None:
+    """The sharp form: the same test under a machine that is not ours (the nine reflections in the diagram's own
+    order, a setting of the process). The sorting of the 240 roots into multiplets turns red; Schwarzschild's metric
+    stays green, and so does 3/8 at unification, which no order of the reflections moves (a failed prediction of
+    run 2801: it was expected to turn red)."""
+    tool = _tool()
+    wrong = tool.WRONG_MACHINES["the reflections in the diagram's order"]
+    sort = tool.trace("physics.tests.test_paper", "test_who_sits_in_each_class_particles_CRY_1509", setting=wrong)
+    weak = tool.trace("physics.tests.modem.translation.test_trinification",
+                      "test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths", setting=wrong)
+    grav = tool.trace("physics.tests.laws.test_laws", "test_CRY_188_schwarzschild_from_the_shares", setting=wrong)
+    assert sort["outcome"] == "failed", sort["outcome"]
+    assert weak["outcome"] == "passed" and grav["outcome"] == "passed", (weak["outcome"], grav["outcome"])
+
+
 def main() -> int:
     fails = 0
     for name, fn in (("parts", check_parts_of_a_file), ("class", check_the_class_of_a_test),
                      ("kochen-specker", check_kochen_specker_runs_the_machine),
                      ("no cache hides a call", check_a_function_reached_only_through_a_cache_is_still_seen),
                      ("the summary's claims", check_the_summarys_claims_are_read_with_their_tests),
-                     ("found through its records", check_a_result_without_an_id_in_a_test_name_is_found_through_its_records)):
+                     ("found through its records", check_a_result_without_an_id_in_a_test_name_is_found_through_its_records),
+                     ("a wrong tick", check_a_wrong_tick_moves_the_multiplets_and_leaves_schwarzschild_and_the_weak_angle)):
         try:
             fn()
             print(f"PASS {name}")

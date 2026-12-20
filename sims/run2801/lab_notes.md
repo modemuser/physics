@@ -62,3 +62,21 @@ nothing was found (H-040).
   result. The sharp test is to change the machine and see whether the number moves (not done).
 - 'Neither' does not see a value made when a module loads and only read by the test.
 - 29 results rest on runs from before the package and are not classed.
+
+## Added the same night: the sharp form, a machine that is not ours (`wrong_machines.json`)
+
+The 40 claims' tests under two settings of the process: the nine reflections in the diagram's own order, and E8's
+own Coxeter element as the tick. 27 stay green under both; 13 turn red under at least one.
+
+- Stay: all of gravity, the modem's six, Born, the singlet, Fock, Dirac's mass shell, the signature; and of the
+  claims that run E8: degenerate at nine, four null links, the charges, the fused clocks, 3/8, Koide's form, the
+  events of two, the chart's two fitted numbers.
+- Turn red: the sorting into multiplets (both tests), trinification's families, hydrogen's levels from the light
+  kernel, the sum over histories and its three counts, the phase 2/9 and the lepton ratios (under E8's own element
+  only), the chart's bindings, hydrogen in NIST's table, water.
+
+Failed prediction: 3/8 was expected to turn red; no order of the reflections moves it.
+
+Limit: red is not 'the number moved'. The chart, hydrogen in NIST's table and water stop in the construction of the
+screen ('Could not locate five_chi', 'Could not construct integer Pi5 intertwiner'): the package cannot build its
+screen on a wrong tick. Whether their numbers would differ on a screen that could be built is not shown.

@@ -97,9 +97,21 @@ print("MACHINE_USE " + json.dumps({"outcome": outcome, "said": said, "functions"
 """
 
 
-def trace(module: str, test: str, time_limit: int = TIME_LIMIT) -> dict:
-    """Run one test in a process of its own, cold (no disk cache), and say which of the package's functions started."""
+# Machines that are not ours, each a setting of the process (config's PHYSICS_SET): the sharp form of the count. A
+# result whose test stays green under them does not need our tick; one that turns red does.
+WRONG_MACHINES = {
+    "the reflections in the diagram's order": "reflection_order=(0, 1, 2, 3, 4, 5, 6, 7, 8)",
+    "E8's own Coxeter element as the tick": "tick_element=eight reflections",
+}
+
+
+def trace(module: str, test: str, time_limit: int = TIME_LIMIT, setting: str | None = None) -> dict:
+    """Run one test in a process of its own, cold (no disk cache), and say which of the package's functions started;
+    with `setting` (PHYSICS_SET's form, name=value), under that setting."""
     env = dict(os.environ, PHYSICS_NO_DISK_CACHE="1", PYTHONPATH=PKG)
+    env.pop("PHYSICS_SET", None)
+    if setting:
+        env["PHYSICS_SET"] = setting
     try:
         r = subprocess.run([sys.executable, "-c", _DRIVER, PKG, module, test], capture_output=True, text=True,
                            env=env, cwd=PKG, timeout=time_limit)
@@ -223,6 +235,23 @@ def claims_table(jobs: int = 4, time_limit: int = TIME_LIMIT) -> dict:
     return {"rows": rows, "counts": dict(collections.Counter(r["class"] for r in rows if r["outcome"] == "passed"))}
 
 
+def wrong_machine_table(jobs: int = 4, time_limit: int = TIME_LIMIT) -> dict:
+    """Every claim of the summary under each wrong machine: 'moves' when its test no longer passes under at least one,
+    'stays' when it passes under all."""
+    claims = summary_claims()
+    todo = sorted({(m, t) for _c, m, t in claims})
+    got: dict = {mt: {} for mt in todo}
+    for name, setting in WRONG_MACHINES.items():
+        with cf.ThreadPoolExecutor(jobs) as ex:
+            for mt, g in zip(todo, ex.map(lambda mt: trace(mt[0], mt[1], time_limit, setting), todo)):
+                got[mt][name] = {"outcome": g["outcome"], "said": g["said"][:200]}
+                print(f"{g['outcome']:16s} {name[:20]:20s} {mt[0]}.{mt[1]}", flush=True)
+    rows = [{"claim": c, "module": m, "test": t, "under": got[(m, t)],
+             "verdict": "stays" if all(v["outcome"] == "passed" for v in got[(m, t)].values()) else "moves"}
+            for c, m, t in claims]
+    return {"machines": WRONG_MACHINES, "rows": rows, "counts": dict(collections.Counter(r["verdict"] for r in rows))}
+
+
 def table(jobs: int = 4, time_limit: int = TIME_LIMIT) -> dict:
     """Every reached or partly reached established result with its tests' classes, and the counts."""
     est = established_tests()
@@ -255,6 +284,7 @@ def main() -> int:
     ap.add_argument("module", nargs="?")
     ap.add_argument("test", nargs="?")
     ap.add_argument("--out")
+    ap.add_argument("--wrong", action="store_true", help="the summary's claims under machines that are not ours")
     ap.add_argument("--claims", action="store_true", help="the summary's claims instead of the established results")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--time-limit", type=int, default=TIME_LIMIT)
@@ -264,7 +294,8 @@ def main() -> int:
         got.pop("functions")
         print(json.dumps(dict(got, **{"class": class_of(got["parts"])}), indent=1))
         return 0
-    t = claims_table(a.jobs, a.time_limit) if a.claims else table(a.jobs, a.time_limit)
+    t = (wrong_machine_table(a.jobs, a.time_limit) if a.wrong else claims_table(a.jobs, a.time_limit) if a.claims
+         else table(a.jobs, a.time_limit))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
             json.dump(t, f, indent=1, ensure_ascii=False)

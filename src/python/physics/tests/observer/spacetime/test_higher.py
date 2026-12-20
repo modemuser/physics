@@ -271,6 +271,21 @@ def test_the_overlap_of_sets_by_storey_and_size() -> None:
     assert H.blade_overlap_sum(4, 4) == 0
 
 
+def test_what_is_new_in_another_set_lands_cold_and_its_whole_body_lands_hot() -> None:
+    """Run 2802. Two readings of another set in ours, each with its weight and its speed here (speed^2 = the space
+    part over the time part of what lands, in units of light's). What is new in the set (its links outside ours)
+    lands along our time alone, at rest, for every one of the 69 sets: cold; on the 16 sets sharing three links it
+    weighs 16/3. The set's whole body at rest, shared links and all, lands moving: at 3/13 of light's speed from a
+    set sharing three links (CRY-1518), and that reading weighs 78.5. So the one reading that gives the measured
+    ratio is the one that gives cold matter, and counting the shared links again gives hot matter and 78."""
+    new, body = H.landing_speed_squared_by_shared("new"), H.landing_speed_squared_by_shared("body")
+    assert new == {3: 0, 2: 0, 1: 0, 0: 0}
+    assert body[3] == Fraction(9, 169) and all(v > 0 for s, v in body.items() if s > 0) and body[0] == 0
+    counts = {s: len(v) for s, v in H.overlaps_by_shared_links().items()}
+    assert counts[3] * H.unshared_mass_by_shared()[3] == H.overlap_of_the_others() == Fraction(16, 3)
+    assert abs(H.projected_mass_of_the_others() - 78.489) < 1e-3
+
+
 def _planck_dark_to_ordinary() -> tuple[float, float]:
     """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (data.planck's default data combination), with its
     error from the two 68 per cent errors (their correlation left out)"""

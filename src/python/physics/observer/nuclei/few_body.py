@@ -39,7 +39,9 @@ kappa, an argument; nothing measured selects it here. One nucleon a holon; the b
 from __future__ import annotations
 
 import itertools
+from collections.abc import Mapping
 from functools import lru_cache
+from types import MappingProxyType
 
 import numpy as np
 import scipy.sparse as sp
@@ -123,8 +125,8 @@ def _ball_sorted(R2: int) -> list[tuple[int, int, int]]:
 
 
 @lru_cache(maxsize=8)
-def _ball_oh_table(R2: int) -> tuple[list[tuple[int, int, int]], dict[tuple[int, int, int], int],
-                                       list[list[int]], list[int], list[list[int]]]:
+def _ball_oh_table(R2: int) -> tuple[tuple[tuple[int, int, int], ...], Mapping[tuple[int, int, int], int],
+                                       tuple[tuple[int, ...], ...], tuple[int, ...], tuple[tuple[int, ...], ...]]:
     """(pts, ix, perm_pt, canon_idx, to_wedge_ops) for ball(R2) under O_h."""
     pts = _ball_sorted(R2)
     ix = {p: i for i, p in enumerate(pts)}
@@ -138,12 +140,13 @@ def _ball_oh_table(R2: int) -> tuple[list[tuple[int, int, int]], dict[tuple[int,
         c = min(imgs)
         canon_idx.append(c)
         to_wedge_ops.append([k for k, v in enumerate(imgs) if v == c])
-    return pts, ix, perm_pt, canon_idx, to_wedge_ops
+    return (tuple(pts), MappingProxyType(ix), tuple(tuple(row) for row in perm_pt), tuple(canon_idx),
+            tuple(tuple(row) for row in to_wedge_ops))
 
 
 @lru_cache(maxsize=8)
 def hamiltonian_reduced(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray, np.ndarray,
-                                                  list[tuple[int, ...]]]:
+                                                  tuple[tuple[int, ...], ...]]:
     """O_h-reduced (T_red, P_red, orbit_sizes, orbit_reps) of hamiltonian(A, R2): symmetric matrix on the normalized
     O_h-orbit basis |alpha> = n_alpha^(-1/2) sum_{s in O_alpha} |s> (up to 48x smaller than the full space)."""
     pts, ix, perm_pt, canon_idx, to_wedge_ops = _ball_oh_table(R2)
@@ -225,7 +228,7 @@ def hamiltonian_reduced(A: int, R2: int) -> tuple[sp.csr_matrix, np.ndarray, np.
             cols.append(alpha)
             vals.append(-inv_12 * cnt * sa / sqrt_sizes[beta])
     T_red = sp.identity(n_orb, format="csr") * A + sp.csr_matrix((vals, (rows, cols)), shape=(n_orb, n_orb))
-    return T_red.tocsr(), freeze(pull), freeze(sizes), reps
+    return T_red.tocsr(), freeze(pull), freeze(sizes), tuple(reps)
 
 
 @disk_cache(maxsize=32)

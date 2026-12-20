@@ -61,7 +61,7 @@ class Net:
         self.origin = int(self.place_at[0, 0, 0])
         self._links: NDArray[np.intp] | None = None
         self._hop: Any = None
-        self._splits: dict[int, tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]] = {}   # folded symbols, weakref-keyed
+        self._splits: tuple[tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]], ...] = ()   # the last symbols' folds, read only
         self._even: NDArray[np.intp] | None = None
         self._symbol: NDArray[np.float64] | None = None
 
@@ -217,10 +217,9 @@ class Net:
 
     def _folded(self, symbol: NDArray[Any]) -> tuple[Any, NDArray[Any], NDArray[Any], NDArray[Any]]:
         """(symbol, A, B, w) of apply on the sublattices' real-FFT grid (h, h, h/2 + 1), h = L/2; cached by weakref."""
-        sid = id(symbol)
-        got = self._splits.get(sid)
-        if got is not None and got[0]() is symbol:
-            return got
+        for got in self._splits:
+            if got[0]() is symbol:
+                return got
         L, h = self.L, self.L // 2
         S = np.asarray(symbol)
         full = np.empty((L, L, L), dtype=S.dtype)            # the symbol on the whole grid: S(-k) = conj S(k), the kernel real
@@ -244,12 +243,9 @@ class Net:
         for a in (A, B, w):
             a.setflags(write=False)
         out = (weakref.ref(symbol), A, B, w)   # the symbol by reference only: the caller's array stays the caller's
-        # Prune dead weakrefs and cap cache size
-        for dead in [key for key, val in self._splits.items() if val[0]() is None]:
-            self._splits.pop(dead, None)
-        if len(self._splits) >= 16:  # number: numerics: how many folded symbols are kept
-            self._splits.pop(next(iter(self._splits)), None)
-        self._splits[sid] = out
+        alive = tuple(val for val in self._splits if val[0]() is not None)   # the dead symbols' folds go
+        keep = 15  # number: numerics: how many folded symbols are kept beside the new one
+        object.__setattr__(self, "_splits", alive[-keep:] + (out,))   # the memo slot of an immutable net, replaced whole
         return out
 
 

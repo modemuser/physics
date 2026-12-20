@@ -89,7 +89,7 @@ Beside them:
   [visuals](https://physics.misera.org/visuals/index.html).
 - **The tables**, the numbers at a glance, with the measured comparisons beside them:
   [tables](https://physics.misera.org/tables/index.html).
-- **The evidence**: the map [`one-map.html`](https://physics.misera.org/one-map.html) (every record, its state and its
+- **The evidence**: the map [`progress.html`](https://physics.misera.org/progress.html) (every record, its state and its
   history), the records in [`registry/`](registry/) (schema in [`registry/README.md`](registry/README.md)), the Lean
   libraries in [`src/lean/`](src/lean/) and the runs in [`sims/`](sims/).
 

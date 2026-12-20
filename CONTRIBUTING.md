@@ -107,7 +107,7 @@ them there.
 - The generated Markdown indexes in `docs/` (`MAP.md`, `MAP-old.md`, `ESTABLISHED.md`, `SPINE-INDEX.md`) are
   tracked; rebuild them with `python3 scripts/registry.py map` and `python3 scripts/spine_index.py` before a commit
   that changes their sources. `METHOD.md` is tracked and generated too: after a change to `procedure/rules.toml`, run
-  `python3 tools/procedure.py --method`. The pages (`one-map.html`, the web papers, `claims/`, ...) are not tracked.
+  `python3 tools/procedure.py --method`. The pages (`progress.html`, the web papers, `claims/`, ...) are not tracked.
 
 ## 7. Building
 
@@ -121,7 +121,7 @@ Build one module at a time on a laptop (`lake build <Module>`): the trunk alone 
 some modules need up to 16 GB (`tools/heavy_modules.log`; `tools/claim.py` flags the heavy modules a claim depends on).
 `tools/build_site.sh` runs the generators (`scripts/spine_index.py`, `scripts/registry.py map`, `scripts/webbook.py`,
 `tools/claim_pages.py`), which write the pages into `site/` and the indexes into `docs/`. `site/` is not tracked; open
-`site/note.html` or `site/one-map.html` in a browser. The site's menus, section lines and each page's place change only
+`site/note.html` or `site/progress.html` in a browser. The site's menus, section lines and each page's place change only
 through the one table in `docs/SITE-NAV.md` and its check (`tools/check_site_nav.py`); every page has a light and a
 dark theme.
 

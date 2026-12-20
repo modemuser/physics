@@ -243,7 +243,7 @@ def test_target_the_first_ionization_of_the_p_rows_is_nists() -> None:
 
 
 def test_closed_shell_spin_symmetry_and_mp2_selection_rules_match_direct() -> None:
-    """Guard: spin-paired Hartree-Fock matches _solve_direct on He, Be, Ne (same E within 1e-13 Ha, same eps keys and
+    """Guard: spin-paired Hartree-Fock matches _solve_direct on He, Be, Ne (same E to a part in 1e12, same eps keys and
     values within 1e-12, same fock/coef/orbitals shapes/length); selection-rule MP2 matches _second_order_direct on
     Be, B (open-shell), and Ne within 1e-12 Ha."""
     import numpy as np
@@ -254,7 +254,7 @@ def test_closed_shell_spin_symmetry_and_mp2_selection_rules_match_direct() -> No
                    (10, {"1s": (1, 1), "2s": (1, 1), "2p": (3, 3)})):
         res = X.solve(z, cfg)
         ref = X._solve_direct(z, cfg)
-        assert abs(res["E"] - ref["E"]) < 1e-13, (z, res["E"], ref["E"])
+        assert abs(res["E"] - ref["E"]) < 1e-12 * max(1.0, abs(ref["E"])), (z, res["E"], ref["E"])   # tolerance: rounding; neon's -128.5 E_h holds 13 digits after the point at most, and the two sums differ in order
         assert set(res["eps"]) == set(ref["eps"]), z
         for k in ref["eps"]:
             assert abs(res["eps"][k] - ref["eps"][k]) < 1e-12, (z, k, res["eps"][k], ref["eps"][k])

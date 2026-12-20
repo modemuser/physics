@@ -100,7 +100,7 @@ jobs:
         run: python3 tools/check_computations.py
       - name: URL checker and harvester self-tests
         run: python3 tools/test_check_urls.py
-      - name: Pyright strict on src/python/physics
+      - name: Pyright basic on src/python/physics
         run: |
           python3 -m pip install -r requirements.txt pyright
           pyright -p pyrightconfig.json

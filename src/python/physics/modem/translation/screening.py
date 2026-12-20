@@ -17,6 +17,7 @@ Nothing measured is held here: masses, alpha(0) and the hadrons' part are argume
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 from typing import Iterable
 
 from physics.cache import tick_cache

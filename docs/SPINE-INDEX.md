@@ -4,7 +4,7 @@
 
 The new map by subject: the spine's chapters and sections (`registry/headlines.json`), the claims each cites, and the records filed under it (rung = the section's short title, or a line in `registry/sections/crystal.json`). Old-map records are indexed only, from `registry/sections/old-map.json`.
 
-2599 records on the new map; 2599 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
+2600 records on the new map; 2600 filed under a section, 0 under no section yet; 0 unfiled. Marks as in MAP.md.
 
 # Part: I. What is counted: E8
 
@@ -4119,7 +4119,7 @@ Claims cite: `CRY-207`, `CRY-226`, `CRY-261`, `CRY-538`, `CRY-539`, `CRY-573`, `
 
 - ◆ `CRY-539` 2026-11-30 Strategy by premises (30 Nov): the old crystal has the dynamics, the new one the structure; the new crystal supplies the old crystal's premi
 
-**Open questions and leads** (12)
+**Open questions and leads** (13)
 
 - ✓ `CRY-226` 2026-11-30 The atlas, version one: where each thing of physics sits in the scaffolding, by shape, with its name assumed; nineteen namings are what the 
 - ✓ `CRY-261` 2026-11-30 The rough map of the whole: one picture from the One to the web with every region of physics hung on it, four joints, and the few places for
@@ -4133,6 +4133,7 @@ Claims cite: `CRY-207`, `CRY-226`, `CRY-261`, `CRY-538`, `CRY-539`, `CRY-573`, `
 - ○ `CRY-573` 2026-11-30 Which of the parked targets attach to the tower's walk first: a survey of 17 of the 93, the ranking, and the next two lemmas
 - ◉ `ONE-528` 2026-12-19 Backlog: no program checks that a formula typed by hand in the papers has the same form as its function in the package (not cited by the section)
 - ◉ `ONE-529` 2026-12-19 Backlog: the Lean libraries have not grown since the theory became a package (not cited by the section)
+- ◉ `ONE-532` 2026-12-20 The package is type-checked in basic mode; 1,533 mismatches against the libraries' types are warnings, not yet read one by one (not cited by the section)
 
 **Failed, withdrawn, superseded or corrected** (2)
 

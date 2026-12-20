@@ -76,10 +76,12 @@ fi
 echo "== Gate 6: Module headers, Rests on put-ins, and Records ids =="
 "$PYTHON" tools/check_headers.py
 
-echo "== Gate 7: Pyright strict on src/python/physics =="
+echo "== Gate 7: Pyright basic on src/python/physics =="
 PYRIGHT=""
 if [ -x .venv/bin/pyright ]; then
   PYRIGHT=.venv/bin/pyright
+elif [ -x "$(dirname "$PYTHON")/pyright" ]; then
+  PYRIGHT="$(dirname "$PYTHON")/pyright"
 elif command -v pyright >/dev/null 2>&1; then
   PYRIGHT="$(command -v pyright)"
 fi

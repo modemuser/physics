@@ -31,24 +31,12 @@ _FFT_WORKERS = 4
 
 def _conv(nt: molecule.Net, f: np.ndarray) -> np.ndarray:
     """K * f on the net's sites (unweighted)"""
-    u = sfft.irfftn(nt.kgrid_hat * sfft.rfftn(nt.to_grid(f), workers=_FFT_WORKERS),
-                    s=(nt.L,) * 3, workers=_FFT_WORKERS)
-    return u[nt.xs, nt.ys, nt.zs]
+    return nt.places.apply(nt.kgrid_hat, f)
 
 
 def _fourier_batch(nt: molecule.Net, op_hat: np.ndarray, cols: np.ndarray) -> np.ndarray:
-    """Apply a diagonal Fourier multiplier op_hat to columns of shape (n_sites, m)."""
-    L = nt.L
-    m = cols.shape[1]
-    out = np.empty_like(cols)
-    for s in range(0, m, 16):
-        b = cols[:, s:s + 16].T
-        grid = np.zeros((b.shape[0], L, L, L), dtype=np.float64)
-        grid[:, nt.xs, nt.ys, nt.zs] = b
-        u = sfft.irfftn(op_hat[None, ...] * sfft.rfftn(grid, axes=(1, 2, 3), workers=_FFT_WORKERS),
-                        s=(L, L, L), axes=(1, 2, 3), workers=_FFT_WORKERS)
-        out[:, s:s + 16] = u[:, nt.xs, nt.ys, nt.zs].T
-    return out
+    """Apply a diagonal Fourier multiplier op_hat to columns of shape (n_sites, m) via (L/2)^3 folding."""
+    return nt.places.apply_batch(op_hat, cols, workers=_FFT_WORKERS)
 
 
 def _polar(y: np.ndarray) -> np.ndarray:
@@ -106,9 +94,7 @@ def _hartree_fock_uncached(nuclei: tuple[tuple[int, tuple[int, int, int]], ...],
     jj_p = np.array([p[1] for p in pairs])
 
     def kinetic(p: np.ndarray) -> np.ndarray:
-        out = sfft.irfftn(nt.eq * sfft.rfftn(nt.to_grid(p), workers=_FFT_WORKERS),
-                          s=(nt.L,) * 3, workers=_FFT_WORKERS)
-        return out[nt.xs, nt.ys, nt.zs]
+        return nt.places.apply(nt.eq, p)
 
     def h(p: np.ndarray) -> np.ndarray:
         return kinetic(p) + v_nuc * p
@@ -132,16 +118,33 @@ def _hartree_fock_uncached(nuclei: tuple[tuple[int, tuple[int, int, int]], ...],
         return energy, grad, lam, h_orb, f_orb
 
     def precondition(orb: np.ndarray, grad: np.ndarray, lam: np.ndarray) -> np.ndarray:
-        L_box = nt.L
         pg = np.empty_like(grad)
-        grid = np.zeros((n_orb, L_box, L_box, L_box), dtype=np.float64)
-        grid[:, nt.xs, nt.ys, nt.zs] = grad.T
-        g_hat = sfft.rfftn(grid, axes=(1, 2, 3), workers=_FFT_WORKERS)
-        for i in range(n_orb):
-            shift = max(0.08, -float(lam[i, i]))
-            g_hat[i] /= (nt.eq + shift)
-        u = sfft.irfftn(g_hat, s=(L_box, L_box, L_box), axes=(1, 2, 3), workers=_FFT_WORKERS)
-        pg[:] = u[:, nt.xs, nt.ys, nt.zs].T
+        places = nt.places
+        if places.L % 4:
+            L_box = nt.L
+            grid = np.zeros((n_orb, L_box, L_box, L_box), dtype=np.float64)
+            grid[:, nt.xs, nt.ys, nt.zs] = grad.T
+            g_hat = sfft.rfftn(grid, axes=(1, 2, 3), workers=_FFT_WORKERS)
+            for i in range(n_orb):
+                shift = max(0.08, -float(lam[i, i]))
+                g_hat[i] /= (nt.eq + shift)
+            u = sfft.irfftn(g_hat, s=(L_box, L_box, L_box), axes=(1, 2, 3), workers=_FFT_WORKERS)
+            pg[:] = u[:, nt.xs, nt.ys, nt.zs].T
+        else:
+            h = places.L // 2
+            ev = places._even_order()
+            grid = np.empty((n_orb, 2, h, h, h), dtype=np.float64)
+            grid.reshape(n_orb, -1)[:, ev] = grad.T
+            f = sfft.rfftn(grid, axes=(2, 3, 4), workers=_FFT_WORKERS)
+            g = np.empty_like(f)
+            for i in range(n_orb):
+                shift = max(0.08, -float(lam[i, i]))
+                _, A, B, w = places._folded(1.0 / (nt.eq + shift))
+                fe, fo = f[i, 0], f[i, 1]
+                g[i, 0] = A * fe + w * B * fo
+                g[i, 1] = np.conj(w) * B * fe + A * fo
+            u = sfft.irfftn(g, s=(h, h, h), axes=(2, 3, 4), workers=_FFT_WORKERS)
+            pg[:] = u.reshape(n_orb, -1)[:, ev].T / 8.0
         pg -= orb @ (orb.T @ pg)
         return pg
 

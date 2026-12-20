@@ -81,8 +81,7 @@ class Net:
 
         def mv(p: np.ndarray) -> np.ndarray:
             p = np.ravel(p)
-            out = np.fft.irfftn(self.eq * np.fft.rfftn(self.to_grid(p)), s=(self.L,) * 3)
-            return out[self.xs, self.ys, self.zs] + v * p
+            return self.places.apply(self.eq, p) + v * p
 
         op = spla.LinearOperator((len(v), len(v)), matvec=mv, dtype=np.float64)
         e, s = spla.eigsh(op, k=k, which="SA", tol=1e-10)
@@ -91,8 +90,8 @@ class Net:
 
     def coulomb(self, rho_a: np.ndarray, rho_b: np.ndarray) -> float:
         """sum_{x, y} rho_a(x) c_ee alpha K(x - y) rho_b(y)."""
-        u = np.fft.irfftn(self.kgrid_hat * np.fft.rfftn(self.to_grid(rho_b)), s=(self.L,) * 3)
-        return float(self.c_ee * self.g * np.dot(rho_a, u[self.xs, self.ys, self.zs]))
+        u = self.places.apply(self.kgrid_hat, rho_b)
+        return float(self.c_ee * self.g * np.dot(rho_a, u))
 
 
 @disk_cache(maxsize=4)

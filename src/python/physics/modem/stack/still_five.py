@@ -1,0 +1,124 @@
+"""E8's roots on the four links by the tick's own still part (run 2816; the map is CRY-1836's, run 2155).
+
+The tick w keeps one vector of E8's space, the day vector b (<b, b> = 30), reverses one, u2 (<u2, u2> = 2), and turns
+one plane by a third of a turn, the plane of thirds (six roots, an A2). These four dimensions are the still space V4.
+On it the tick keeps every form c1 |P1 x|^2 + c2 |P2 x|^2 + c3 |P3 x|^2 (P1, P2, P3 the parts along b, u2 and in the
+plane). The five weights
+
+    c_k = b/15 - w_k (k = 1, 2, 3; w_k the plane's three weights, turned into each other),   c_4, c_5 = -b/10 +- u2/2
+
+are all light-like for exactly one such form up to scale, q5 = -5 |P1|^2 + 3 |P2|^2 + |P3|^2, and c_1, c_2, c_3, -c_4
+then have the products of the four null links (0 with themselves, -1 with each other). So n_k -> c_k, n_4 -> -c_4
+carries the links onto the still space, and a root's part there is a sum of links:
+
+    P_V4(r) = x_1 c_1 + x_2 c_2 + x_3 c_3 - x_4 c_4,        links_of(r) = (x_1, x_2, x_3, x_4).
+
+The tick then acts on the links as n_1 -> n_2 -> n_3 -> n_1, n_4 -> n_1 + n_2 + n_3 - n_4 (turned).
+
+Conventions: b and u2 with positive coordinates on the simple roots; the three weights in the order the tick turns
+them. Nothing is put in: the tick and E8's form are the package's.
+
+Side: the modem (reads the machine's tick and E8; no names).
+"""
+from __future__ import annotations
+
+from fractions import Fraction
+from functools import lru_cache
+from typing import Sequence
+
+from physics.machine import tick
+from physics.math import e8
+
+Vec = tuple[Fraction, ...]
+Q5 = (Fraction(-5), Fraction(3), Fraction(1))     # the form's three weights on the parts along b, u2, the plane
+
+
+def _inner(u: Sequence, v: Sequence) -> Fraction:
+    c = e8.CARTAN
+    return sum((Fraction(u[i]) * int(c[i][j]) * Fraction(v[j]) for i in range(8) for j in range(8)), Fraction(0))
+
+
+def _apply(m, v: Sequence) -> Vec:
+    return tuple(sum((int(m[i][j]) * Fraction(v[j]) for j in range(8)), Fraction(0)) for i in range(8))
+
+
+@lru_cache(maxsize=None)
+def _still() -> tuple[Vec, Vec, tuple[Vec, Vec, Vec]]:
+    """(b, u2, the three weights of the plane of thirds in the order the tick turns them)"""
+    import sympy as sp
+    w = sp.Matrix(tick.tick_matrix().tolist())
+    out = []
+    for sign, norm in ((1, 30), (-1, 2)):
+        (v,) = (w - sign * sp.eye(8)).nullspace()
+        v = tuple(Fraction(int(sp.Rational(x).p), int(sp.Rational(x).q)) for x in v)
+        scale = Fraction(norm) / _inner(v, v)
+        root = Fraction(int(sp.sqrt(sp.Rational(scale.numerator, scale.denominator))))
+        assert root * root == scale
+        v = tuple(root * x for x in v)
+        out.append(v if next(x for x in v if x) > 0 else tuple(-x for x in v))
+    m = tick.tick_matrix()
+    plane = [tuple(int(x) for x in r) for r in e8.ROOTS
+             if all(a + b + c == 0 for a, b, c in zip(_apply(m, _apply(m, r)), _apply(m, r), r))]
+    assert len(plane) == 6
+    r1 = plane[0]
+    r2 = _apply(m, r1)
+    if _inner(r1, r2) != -1:
+        r2 = tuple(-x for x in r2)
+    w1 = tuple((2 * Fraction(a) + b) / 3 for a, b in zip(r1, r2))
+    ws = (w1, _apply(m, w1), _apply(m, _apply(m, w1)))
+    assert all(sum(x) == 0 for x in zip(*ws)) and _inner(w1, w1) == Fraction(2, 3)
+    return out[0], out[1], ws
+
+
+def day_vector() -> Vec:
+    return _still()[0]
+
+
+def reversed_vector() -> Vec:
+    return _still()[1]
+
+
+def parts(x: Sequence) -> tuple[Vec, Vec, Vec]:
+    """(the part along b, the part along u2, the part in the plane of thirds) of a vector of the still space or of
+    any vector of E8's space (its part outside the still space is dropped)"""
+    b, u2, ws = _still()
+    p1 = tuple(_inner(x, b) / 30 * y for y in b)
+    p2 = tuple(_inner(x, u2) / 2 * y for y in u2)
+    # the plane: dual basis of the weights' span; <w_i, w_j> = 2/3 (i = j), -1/3 (else); w_1 + w_2 + w_3 = 0
+    a1, a2 = _inner(x, ws[0]), _inner(x, ws[1])
+    p3 = tuple((2 * a1 + a2) * y1 + (a1 + 2 * a2) * y2 for y1, y2 in zip(ws[0], ws[1]))
+    return p1, p2, p3
+
+
+def form(x: Sequence, y: Sequence) -> Fraction:
+    """q5 = -5 <P1 x, P1 y> + 3 <P2 x, P2 y> + <P3 x, P3 y>"""
+    px, py = parts(x), parts(y)
+    return sum((c * _inner(a, b) for c, a, b in zip(Q5, px, py)), Fraction(0))
+
+
+def weights() -> tuple[Vec, Vec, Vec, Vec, Vec]:
+    """the five weights of the still space: b/15 - w_k (k = 1, 2, 3) and -b/10 + u2/2, -b/10 - u2/2"""
+    b, u2, ws = _still()
+    three = tuple(tuple(x / 15 - y for x, y in zip(b, w)) for w in ws)
+    return (*three, tuple(-x / 10 + y / 2 for x, y in zip(b, u2)), tuple(-x / 10 - y / 2 for x, y in zip(b, u2)))
+
+
+def links_of(r: Sequence) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """(x_1, x_2, x_3, x_4) with P_V4(r) = x_1 c_1 + x_2 c_2 + x_3 c_3 - x_4 c_4: x_4 = -<r, u2>,
+    x_1 + x_2 + x_3 = <r, b>/2 + 3 <r, u2>/2, and x_k = (x_1 + x_2 + x_3)/3 - <r, w_k>"""
+    b, u2, ws = _still()
+    x4 = -_inner(r, u2)
+    s = _inner(r, b) / 2 - Fraction(3, 2) * x4
+    x = [s / 3 - _inner(r, w) for w in ws]
+    return x[0], x[1], x[2], x4
+
+
+def turned(c: Sequence) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """the tick on link coordinates: n_1 -> n_2 -> n_3 -> n_1, n_4 -> n_1 + n_2 + n_3 - n_4"""
+    x1, x2, x3, x4 = (Fraction(x) for x in c)
+    return x3 + x4, x1 + x4, x2 + x4, -x4
+
+
+def link_form(c: Sequence, d: Sequence) -> Fraction:
+    """the links' form 1 - J: sum c_i d_i - (sum c)(sum d)"""
+    return sum((Fraction(x) * Fraction(y) for x, y in zip(c, d)), Fraction(0)) - Fraction(sum(c)) * Fraction(sum(d))

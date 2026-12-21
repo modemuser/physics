@@ -630,3 +630,22 @@ def turning_a_tick(label: str) -> dict[int, int]:
         for frames in triples:
             out[int(sum(still_five.change_size(still_five.links_of(q)) for q in frames))] += 1
     return dict(out)
+
+
+def bodies_at_rest() -> dict[str, list[tuple]]:
+    """the colourless bodies of runs 2816 to 2824 that are at rest against the day's time, as vectors of E8 (the sum
+    of their frames), every combination (run 2828)"""
+    add = lambda *vs: tuple(sum(x) for x in zip(*vs))
+    neg = lambda v: tuple(-x for x in v)
+    pairs = sorted(joined_pairs("leptons"))
+    left, right = sorted({a for a, _ in pairs}), sorted({b for _, b in pairs})
+    neutrinos = sorted(neutral_doublet_roots())
+    protons, neutrons = sorted(nucleon_sums("proton")), sorted(nucleon_sums("neutron"))
+    return {
+        "right-handed charged lepton": right,
+        "lepton pair with a neutrino": [add(a, b, n) for a, b in pairs for n in neutrinos],
+        "proton with an antineutrino": [add(p, neg(n)) for p in protons for n in neutrinos],
+        "deuteron": [add(p, n) for p in protons for n in neutrons],
+        "proton with both electron roots": [add(p, a, b) for p in protons for a, b in pairs],
+        "neutron with a left-handed positron": [add(n, neg(a)) for n in neutrons for a in left],
+    }

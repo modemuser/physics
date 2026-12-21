@@ -154,6 +154,58 @@ def test_the_energy_counts_corners_and_does_not_see_which() -> None:
     assert steps == {(1, 12): 5, (2, 12): 5, (3, 12): 5, (4, 12): 5}
 
 
+# ------------------------------------------------------------------------------------------------ run 2828
+# the two readings side by side: the links' mass and the clocks' energy
+
+def test_both_readings_are_forms_on_the_ticks_four_parts() -> None:
+    """The links' mass squared is 5 |day part|^2 - 3 |two's part|^2 - |three's part|^2 and nothing of the ring; the
+    clocks' energy is 1, 15, 10 and 6 times the same four lengths. On every root."""
+    for r in ROOTS:
+        two = RF.two_readings(r)
+        p1, p2, p3 = (S._inner(x, x) for x in S.parts(r))
+        assert two["mass squared on the links"] == 5 * p1 - 3 * p2 - p3
+        assert two["energy by the clocks"] == p1 + 15 * p2 + 10 * p3 + 6 * RF.ring_length_squared(r)
+
+
+def test_at_rest_the_readings_agree_exactly_when_the_ring_holds_four_fifths() -> None:
+    """Every body here is at rest on the links (no weak isospin, no colour) and at rest by the clocks (momentum 0).
+    For such a body E - m^2 = 6 (|v|^2 - 2 Y^2): the clocks' energy is the links' mass squared exactly when the ring
+    holds four fifths of the energy, the day's clock one fifth; otherwise the ring holds more or less and the energy
+    is off by whole twelves. Every kind of body has cases that agree: all right-handed charged leptons; 90 of 300
+    lepton pairs with a neutrino; 30 of 100 protons with an antineutrino; 30 of 100 deuterons; 30 of 300 protons with
+    both electron roots; 30 of 100 neutrons with a left-handed positron."""
+    agree = {}
+    for name, vectors in H.bodies_at_rest().items():
+        n = 0
+        for v in vectors:
+            two = RF.two_readings(v)
+            assert two["at rest on the links"] and two["momentum by the clocks"] == 0, name
+            gap = two["energy by the clocks"] - two["mass squared on the links"]
+            assert gap == 6 * (e8.inner(v, v) - 2 * two["hypercharge"] ** 2) and gap % 12 == 0
+            assert (gap == 0) == (two["ring share"] == Fraction(4, 5))
+            n += gap == 0
+        agree[name] = (n, len(vectors))
+    assert agree == {"right-handed charged lepton": (5, 5), "lepton pair with a neutrino": (90, 300),
+                     "proton with an antineutrino": (30, 100), "deuteron": (30, 100),
+                     "proton with both electron roots": (30, 300), "neutron with a left-handed positron": (30, 100)}
+
+
+def test_where_they_agree_the_body_is_one_corner_of_the_pentagon() -> None:
+    """With hypercharge +-1 the readings agree exactly when the body's whole vector is a right-handed charged
+    lepton's root or its opposite: one corner of the pentagon (or the other four). So the deuteron, the proton with
+    its antineutrino and the neutron with a positron agree when their frames add to one corner."""
+    corner = {(0, 0, 0, 0, 1), (0, 1, 1, 1, 1)}
+    for name, vectors in H.bodies_at_rest().items():
+        for v in vectors:
+            two = RF.two_readings(v)
+            if abs(two["hypercharge"]) == 1:
+                agrees = two["energy by the clocks"] == two["mass squared on the links"]
+                is_root = e8.inner(v, v) == 2
+                assert agrees == is_root
+                if is_root:
+                    assert tuple(sorted(RF.ring_of(v))) in corner and P.particle(v).kind in ((-2, 0, 2), (2, 0, 2))
+
+
 def main() -> int:
     return run_module(globals())
 

@@ -90,3 +90,20 @@ def energy_shares(v: Sequence) -> dict[str, Fraction]:
 def energy_by_clocks(v: Sequence) -> Fraction:
     """E = |day part|^2 + 15 |two's part|^2 + 10 |three's part|^2 + 6 |ring part|^2"""
     return sum(energy_shares(v).values(), Fraction(0))
+
+
+# ---- the two readings side by side (run 2828) -------------------------------------------------------------------------
+
+def two_readings(v: Sequence) -> dict:
+    """a vector read both ways: on the links (still_five.day_frame: hypercharge as the time part, mass squared,
+    whether at rest against the day's time) and by the clocks (energy_shares: the energy, the ring's share of it;
+    the momentum -12 Y T_3 with T_3 = -x_4/2)"""
+    c = still_five.links_of(v)
+    frame = still_five.day_frame(c)
+    shares = energy_shares(v)
+    energy = sum(shares.values(), Fraction(0))
+    y = -frame["time"]
+    return {"hypercharge": y, "at rest on the links": frame["speed squared"] == 0,
+            "mass squared on the links": frame["mass squared"], "energy by the clocks": energy,
+            "momentum by the clocks": -12 * y * (-Fraction(c[3]) / 2),
+            "ring share": shares["five"] / energy if energy else None}

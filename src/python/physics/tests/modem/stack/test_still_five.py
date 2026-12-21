@@ -304,6 +304,43 @@ def test_baryon_number_belongs_to_the_brackets_and_not_to_the_vector() -> None:
     assert H.baryon_number_of_frames(list(p) + list(n)) == 2
 
 
+# ------------------------------------------------------------------------------------------------ run 2821
+# can a proton collapse: which frames may join
+
+def test_two_quarks_of_a_nucleon_join_to_an_antiquark_or_to_one_of_the_twelve() -> None:
+    """In every nucleon the three quarks' products are (-1, -1, 0): two pairs can join (their sum is a root), one
+    cannot. The join is an antiquark's root, which has a hand, in two cases of three, and one of the twelve X-like
+    roots, which has none, in one of three; either then has product -1 with the third quark."""
+    for label, pairs in (("proton", 1800), ("neutron", 1680)):
+        joins = H.nucleon_joins(label)
+        assert sum(joins.values()) == pairs
+        assert {k[0] for k in joins} == {(-1, 1, 0), (-2, 1, 1), (0, 1, 1)}
+        assert all((hand == 0) == (kind == (0, 1, 1)) for kind, hand in joins)
+        assert sum(n for (kind, hand), n in joins.items() if hand == 0) == 300
+
+
+def test_a_join_of_two_frames_with_a_hand_into_a_frame_with_a_hand_is_half_a_turn_short() -> None:
+    """A frame with a hand carries half a turn (the 200 roots with a hand are the matter; the 40 without are what
+    passes between). Two halves make a whole or nothing, never a half: so a join of two frames with a hand may only
+    be a frame without one. Among all pairs of roots with a hand and product -1, the joins without a hand are exactly
+    the 40 roots without a hand, each reached; in a nucleon that leaves only the joins through the twelve."""
+    reached = H.joins_without_a_hand()
+    assert reached == {r for r in ROOTS if P.particle(r).hand == 0} and len(reached) == 40
+    for label in ("proton", "neutron"):
+        allowed = {kind for (kind, hand), n in H.nucleon_joins(label).items() if hand == 0}
+        assert allowed == {(0, 1, 1)}
+
+
+@expected_failure("run 2821: by the half turn alone, 300 of the 900 proton triples and 300 of the 840 neutron triples "
+                  "can still join two quarks into one of the twelve X-like roots (no hand, on a colour link), which "
+                  "joins the third into a lepton's root; nothing in the package forbids a frame on those twelve")
+def test_target_the_proton_does_not_collapse() -> None:
+    """Target (PDG: no proton decay seen; lower bounds on its lifetime far above the universe's age): no chain of
+    allowed joins takes the three quarks of a nucleon to one root."""
+    for label in ("proton", "neutron"):
+        assert H.nucleons_that_can_collapse(label) == 0
+
+
 def main() -> int:
     return run_module(globals())
 

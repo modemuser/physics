@@ -463,3 +463,56 @@ def nucleon_with_a_fourth(label: str) -> dict[tuple, dict]:
         if frame["mass squared"] > 0:
             out[c] = {"landing": total, "charge": charge, **frame}
     return out
+
+
+# ---- which frames may join (run 2821) ---------------------------------------------------------------------------------
+
+@_lru_cache(maxsize=None)
+def _nucleon_join_list(label: str) -> tuple:
+    """(triple index, kind of the join, hand of the join) for every pair of quark roots of every nucleon whose sum
+    is a root (product -1)"""
+    from physics.math import e8
+    from physics.modem import kind
+    out, index = [], 0
+    for triples in nucleon_sums(label).values():
+        for frames in triples:
+            products = sorted(int(e8.inner(frames[i], frames[j])) for i in range(3) for j in range(i))
+            assert products == [-1, -1, 0], products
+            for i in range(3):
+                for j in range(i):
+                    if e8.inner(frames[i], frames[j]) == -1:
+                        p = kind.particle(tuple(a + b for a, b in zip(frames[i], frames[j])))
+                        assert e8.inner(p.root, frames[3 - i - j]) == -1
+                        out.append((index, p.kind, p.hand))
+            index += 1
+    return tuple(out)
+
+
+def nucleon_joins(label: str) -> dict[tuple, int]:
+    """(kind of the join, its hand) -> how many joinable pairs of quarks, over all nucleons of the label"""
+    from collections import Counter
+    return dict(Counter((k, h) for _, k, h in _nucleon_join_list(label)))
+
+
+def joins_without_a_hand() -> set:
+    """the roots that are a sum of two roots with a hand (product -1) and have no hand themselves"""
+    from physics.math import e8
+    from physics.modem import kind
+    roots = [tuple(int(x) for x in r) for r in e8.ROOTS]
+    hand = {r: kind.particle(r).hand for r in roots}
+    out = set()
+    for a in roots:
+        if hand[a]:
+            for b in roots:
+                if hand[b] and e8.inner(a, b) == -1:
+                    s = tuple(x + y for x, y in zip(a, b))
+                    if hand[s] == 0:
+                        out.add(s)
+    return out
+
+
+def nucleons_that_can_collapse(label: str) -> int:
+    """how many nucleons have a chain of joins to one root in which two frames with a hand join only into a frame
+    without one (the half turn): the first join must be a frame without a hand; the second, that frame with the
+    third quark, gives the lepton's root"""
+    return len({i for i, _, h in _nucleon_join_list(label) if h == 0})

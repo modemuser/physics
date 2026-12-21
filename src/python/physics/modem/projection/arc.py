@@ -40,3 +40,41 @@ def measured_phase() -> tuple[float, float]:
     error = max(abs(phase(m[2].value + m[2].error_positive) - delta),
                 abs(phase(m[2].value - m[2].error_negative) - delta))
     return delta, error
+
+
+# -- Koide's phase and modulus from the shares at one point (run 2811) -----------------------------------------------
+
+def a_day_of_the_coupling(u: Fraction) -> Fraction:
+    """thirty ticks of the electric coupling at the point u: the day times tick_laws.fine_structure(u), which is the
+    product of the shares alpha omega = (1 - u^2)/4"""
+    from physics.math.alphabet import DALETH
+    from physics.modem.modulation import tick_laws
+    return DALETH * tick_laws.fine_structure(Fraction(u))
+
+
+def clock(u: Fraction) -> Fraction:
+    """N = alpha/omega at the point u = omega - alpha: (1 - u)/(1 + u)"""
+    u = Fraction(u)
+    return (1 - u) / (1 + u)
+
+
+def measured_modulus_squared() -> tuple[float, float]:
+    """|c/d|^2 = r^2/4 of the charged leptons' wheel from the three measured masses (family_wheel, data.pdg), and its
+    error from the tau's mass"""
+    from physics.data import pdg
+    from physics.modem.translation import family_wheel as FW
+    m = [pdg.mass(i) for i in FW.SECTORS["charged leptons"]]
+
+    def modulus2(tau: float) -> float:
+        return float(FW.wheel([math.sqrt(m[0].value), math.sqrt(m[1].value), math.sqrt(tau)]).r2) / 4
+
+    got = modulus2(m[2].value)
+    return got, max(abs(modulus2(m[2].value + m[2].error_positive) - got),
+                    abs(modulus2(m[2].value - m[2].error_negative) - got))
+
+
+def ratios_of(modulus_squared: Fraction | float, phase: Fraction | float) -> tuple[float, float]:
+    """(second/first, third/second) of the masses (1 + 2 |c/d| cos(phase + k turn/3))^2, lightest first"""
+    r = 2 * math.sqrt(float(modulus_squared))
+    m = sorted((1 + r * math.cos(float(phase) + math.tau * k / 3)) ** 2 for k in range(3))
+    return m[1] / m[0], m[2] / m[1]

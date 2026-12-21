@@ -40,6 +40,44 @@ def test_the_measured_phase_is_two_ninths_of_a_radian_within_the_taus_error() ->
     assert abs(delta - math.tau * float(TWO_NINTHS)) > 1000 * error
 
 
+def test_koides_phase_is_a_day_of_the_electric_coupling_at_the_familys_shares() -> None:
+    """Run 2811. The package's electric coupling is the product of the shares over a day, alpha_em(u) = alpha omega/30
+    (tick_laws.fine_structure): a phase a tick, as the fine-structure constant is everywhere (the energy e^2/r of two
+    charges, times light's time r/c across them, over hbar: a rate times a time, in radians). Thirty ticks of it are
+    alpha omega: 15/64 at the modem's reading point (alpha_em = 1/128), and 2/9 at the family step's shares 1/3 and
+    2/3 (Lean, CRY-708), where alpha_em = 1/135. The measured phase is that, within the tau's error."""
+    assert ARC.a_day_of_the_coupling(Fraction(-1, 4)) == Fraction(15, 64)
+    assert ARC.a_day_of_the_coupling(Fraction(1, 3)) == ARC.a_day_of_the_coupling(Fraction(-1, 3)) == TWO_NINTHS
+    for u in (Fraction(0), Fraction(1, 5), Fraction(-2, 7)):
+        alpha, omega = (1 - u) / 2, (1 + u) / 2
+        assert ARC.a_day_of_the_coupling(u) == alpha * omega
+    delta, error = ARC.measured_phase()
+    assert abs(delta - float(ARC.a_day_of_the_coupling(Fraction(1, 3)))) < error
+
+
+def test_koides_modulus_is_the_clock_at_the_same_shares() -> None:
+    """Koide's form is the table d + c P + conj(c) P^-1 (ONE-412) with |c/d|^2 = 1/2 and arg c = 2/9. At the shares
+    (alpha, omega) = (1/3, 2/3) the clock is N = alpha/omega = 1/2: the measured |c/d|^2 = r^2/4 is that within the
+    tau's error. So c/d = sqrt(N) e^(i 30 alpha_em), both read at u = omega - alpha = 1/3."""
+    assert ARC.clock(Fraction(1, 3)) == Fraction(1, 2)
+    modulus2, error = ARC.measured_modulus_squared()
+    assert abs(modulus2 - float(ARC.clock(Fraction(1, 3)))) < error
+    mu_e, tau_mu = ARC.ratios_of(ARC.clock(Fraction(1, 3)), ARC.a_day_of_the_coupling(Fraction(1, 3)))
+    assert abs(mu_e - 206.7703) < 1e-3 and abs(tau_mu - 16.8180) < 1e-3          # numbers of the form, not measured
+
+
+def test_the_measured_modulus_and_phase_point_at_one_u_and_it_is_a_third() -> None:
+    """read backwards: the measured |c/d|^2 = N gives u = (1 - N)/(1 + N), the measured phase alpha omega gives
+    u = sqrt(1 - 4 delta); the two agree within their errors, and each is 1/3 within its own"""
+    n, dn = ARC.measured_modulus_squared()
+    d, dd = ARC.measured_phase()
+    u_modulus, du_modulus = (1 - n) / (1 + n), 2 * dn / (1 + n) ** 2
+    u_phase = math.sqrt(1 - 4 * d)
+    du_phase = 2 * dd / u_phase
+    assert abs(u_modulus - 1 / 3) < du_modulus and abs(u_phase - 1 / 3) < du_phase
+    assert abs(u_modulus - u_phase) < du_modulus + du_phase
+
+
 @expected_failure("run 2810: every 2/9 the machine has is a squared length (the family helix's squared radius, "
                   "CRY-706; a vector at E12, CRY-1513; the product of the shares 1/3 and 2/3), none a length along "
                   "the map; laid along the equator a length of 2/9 would be 2/9 radian with no factor, but nothing "

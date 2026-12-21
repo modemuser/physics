@@ -476,6 +476,66 @@ def landing_speed_squared_by_shared(what: str, k: int = E16 - RANK, m: int = LIN
     return out
 
 
+# -- the window two sets share, and the law both ways (run 2804) -------------------------------------------------------
+# Two sets sharing s links share the span of those links, the window. Everything here is in fractions on E16's links.
+
+def new_in(B: Sequence[int], A: Sequence[int], k: int = E16 - RANK) -> tuple[int, ...]:
+    """the sum of B's links outside A: what is new in B for A"""
+    return _indicator(k, tuple(sorted(set(B) - set(A))))
+
+
+def speed_squared_of(v: Sequence[Fraction | int], A: Sequence[int], k: int = E16 - RANK) -> Fraction:
+    """the squared speed, in units of light's, at which v lands in the set A: p = P_A(v), time part c T_A,
+    speed^2 = 1 - <p, p>/<c T_A, c T_A>"""
+    A = tuple(A)
+    t_a = _indicator(k, A)
+    q_a = _form_k(k, t_a, t_a)
+    p = _project_k(k, v, A)
+    c = _form_k(k, p, t_a) / q_a
+    return 1 - _form_k(k, p, p) / (c * c * q_a)
+
+
+def window_speed_squared_by_shared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> the squared speed in ours of the window's own rest frame, the sum of the s shared links (s >= 1)"""
+    A = tuple(range(m))
+    return {s: speed_squared_of(_indicator(k, A[:s]), A, k) for s in range(m - 1, 0, -1)}
+
+
+def new_through_the_window_speed_squared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> the squared speed in ours of what is new in a set sharing s links (s >= 2), landed on the window alone
+    (the span of the shared links) and not on the whole of ours: it moves with the window"""
+    A = tuple(range(m))
+    out: dict[int, Fraction] = {}
+    for s in range(m - 1, 1, -1):
+        B = A[:s] + tuple(range(m, 2 * m - s))
+        out[s] = speed_squared_of(_project_k(k, new_in(B, A, k), A[:s]), A, k)
+    return out
+
+
+def principal_cosines_squared(B: Sequence[int], A: Sequence[int] | None = None) -> tuple[Fraction, ...]:
+    """the squared principal cosines between link sets A (ours by default) and B, sorted: the eigenvalues of
+    G_AA^-1 G_AB G_BB^-1 G_BA, exact (sympy on fractions); their product is set_overlap squared"""
+    import sympy as sp
+    A = _ours() if A is None else tuple(A)
+    B = tuple(B)
+    r = lambda rows: sp.Matrix([[sp.Rational(x.numerator, x.denominator) for x in row] for row in rows])
+    mat = r(_gram(A)).inv() * r(_gram(A, B)) * r(_gram(B)).inv() * r(_gram(B, A))
+    out: list[Fraction] = []
+    for ev, mult in mat.eigenvals().items():
+        out += [Fraction(int(ev.p), int(ev.q))] * mult
+    return tuple(sorted(out))
+
+
+def window_drift(B: Sequence[int], k: int = E16 - RANK, m: int = LINKS) -> tuple[Fraction, ...]:
+    """the velocity in ours of the window shared with B, as coefficients on the links: with w the sum of the shared
+    links and c T_A its time part, (w - c T_A)/c, the space part for one unit of our time T_A"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    w = _indicator(k, tuple(sorted(set(A) & set(B))))
+    c = _form_k(k, w, t_a) / _form_k(k, t_a, t_a)
+    return tuple((Fraction(x) - c * y) / c for x, y in zip(w, t_a))
+
+
 # -- where another set's places land (run 2803) -----------------------------------------------------------------------
 # A place of a set is a whole-number sum of its links. Landed on ours by the projection, a place of B has coefficients
 # M c on our links, M the landing matrix (a column for each link of B) and c whole numbers.

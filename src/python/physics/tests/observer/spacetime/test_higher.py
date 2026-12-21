@@ -307,6 +307,27 @@ def test_only_the_sets_sharing_three_links_land_on_every_place_of_ours() -> None
     assert H.landings_on_a_box((4, 5, 6, 7), 3)["places_of_ours"] == 9
 
 
+def test_the_shared_window_drifts_and_what_lands_through_the_whole_set_does_not() -> None:
+    """Run 2804. Two sets sharing s links share a span, the window (CRY-2095, Lean CRY-902). (1) The window's own rest
+    frame, the sum of the shared links, moves through ours at speed^2 1/9, 1/3, 1 for s = 3, 2, 1. (2) Between ours
+    and a set sharing three links the squared principal cosines are 1, 1, 1, 1/9: three directions are the same, the
+    fourth is tilted, and the overlap 1/3 is that one cosine. (3) What is new in the other set, landed by the whole
+    projection, is at rest (run 2802); landed on the window alone it would drift with the window. (4) The law is the
+    same both ways: ours lands on the other as the other lands on ours. (5) The sixteen windows' drifts add to zero."""
+    assert H.window_speed_squared_by_shared() == {3: Fraction(1, 9), 2: Fraction(1, 3), 1: Fraction(1)}
+    assert H.principal_cosines_squared((0, 1, 2, 4)) == (Fraction(1, 9), Fraction(1), Fraction(1), Fraction(1))
+    assert H.landing_speed_squared_by_shared("new")[3] == 0
+    assert H.new_through_the_window_speed_squared() == {3: Fraction(1, 9), 2: Fraction(1, 3)}
+    ours = (0, 1, 2, 3)
+    for B in H._others(LINKS_E16, 4):
+        assert H.set_overlap(B, ours) == H.set_overlap(ours, B)
+        assert H.speed_squared_of(H.new_in(ours, B), B) == H.speed_squared_of(H.new_in(B, ours), ours)
+    assert H.speed_squared_of(H.new_in(ours, (0, 1, 2, 4)), (0, 1, 2, 4)) == 0
+    drifts = [H.window_drift(B) for B in H._others(LINKS_E16, 4) if len(set(B) & set(ours)) == 3]
+    assert len(drifts) == 16 and len(set(drifts)) == 4
+    assert all(sum(d[i] for d in drifts) == 0 for i in range(LINKS_E16))
+
+
 def _planck_dark_to_ordinary() -> tuple[float, float]:
     """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (data.planck's default data combination), with its
     error from the two 68 per cent errors (their correlation left out)"""

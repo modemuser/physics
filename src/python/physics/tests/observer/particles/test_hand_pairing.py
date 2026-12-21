@@ -207,6 +207,68 @@ def test_target_the_doppler_law_gives_the_down_types_amplitude() -> None:
     assert H.quark_verdict("doppler")["down"]["r_hits"]
 
 
+# ------------------------------------------------------------------------------------------------ run 2813
+# the thirds of the day as three links, and the neutrino as the fourth
+
+def test_each_third_of_the_day_carries_a_third_of_the_charged_leptons_pair() -> None:
+    """Split by the tick's place in the clock of three (t mod 3), each third of the day carries 9 of the fused pair's
+    27, 3 on its even ticks and 6 on its odd: three alike parts, each with the whole's 1 : 2, as each of three null
+    links carries a third of their sum (higher.link_sum_reading). The left hand carries (2, 3) a third, the right
+    (1, 1), where both carry a bit (0, 2). So every third is a mix of both hands; no third is one hand."""
+    from physics.observer.particles import composites as C
+    for a, b in H.joined_pairs("leptons"):
+        assert H.thirds(C.vsum((a, b))) == ((3, 6),) * 3
+        assert H.thirds(a) == ((2, 3),) * 3 and H.thirds(b) == ((1, 1),) * 3
+
+
+def test_the_quark_pairs_thirds_are_two_alike_and_one_heavy() -> None:
+    """A fact of the package: the up type's fused pair carries (7, 2), (7, 2), (7, 22) on its thirds (9, 9, 29) and the
+    down type's (3, 10), (3, 10), (19, 6) (13, 13, 25); which third is the heavy one goes round with the colour
+    (20 and 30 pairs each)."""
+    from collections import Counter
+    from physics.observer.particles import composites as C
+    want = {"up": ((7, 2), (7, 2), (7, 22)), "down": ((3, 10), (3, 10), (19, 6))}
+    for sector, parts in want.items():
+        got = [H.thirds(C.vsum(pair)) for pair in H.joined_pairs(sector)]
+        assert all(tuple(sorted(t)) == parts for t in got), sector
+        heavy = Counter(t.index(parts[2]) for t in got)
+        assert len(heavy) == 3 and len(set(heavy.values())) == 1, heavy
+
+
+def test_the_momentum_of_a_sum_of_roots_is_hypercharge_times_weak_isospin() -> None:
+    """D = E_e - E_o = -12 Y T_3 with Y and T_3 the sums over the roots (ONE-418 has it on single roots): on every
+    joined pair of the three sectors, and on every pair with any of the 240 roots added. So a sum of roots is at rest
+    exactly when it has no weak isospin or no hypercharge. The charged leptons' pair has Y = -3/2, T_3 = -1/2: D = -9."""
+    from physics.math import e8
+    from physics.modem import kind as P
+    from physics.observer.particles import composites as C
+    charges = {tuple(r): (P.particle(tuple(r)).Y, P.particle(tuple(r)).T3) for r in e8.ROOTS}
+    for sector in ("leptons", "up", "down"):
+        for a, b in H.joined_pairs(sector):
+            y, t3 = charges[a][0] + charges[b][0], charges[a][1] + charges[b][1]
+            assert C.energy_momentum(C.sides(C.vsum((a, b))))[1] == -12 * y * t3
+            for r, (yr, tr) in charges.items():
+                assert C.energy_momentum(C.sides(C.vsum((a, b, r))))[1] == -12 * (y + yr) * (t3 + tr)
+    (lepton,) = {(charges[a][0] + charges[b][0], charges[a][1] + charges[b][1]) for a, b in H.joined_pairs("leptons")}
+    assert lepton == (Fraction(-3, 2), Fraction(-1, 2))
+
+
+def test_a_neutrino_brings_the_charged_leptons_pair_to_rest_as_the_fourth_link() -> None:
+    """The fourth link. Added to a charged lepton's fused pair (left a, right b), every one of the ten neutral members
+    of the lepton doublet brings it to rest: sides equal. Its energy is 12, 24, 36 or 48 by the two inner products
+    (<a, nu>, <b, nu>). For the four a pair with (0, 1) the three have sides (18, 18): energy 36 = 4 x 9, the pair's
+    27 = 3 x 9 plus one more ninth all on the even ticks (light-like, as the dropped link), and each third of the day
+    carries (6, 6). That is the body of all four links (higher.link_sum_reading(4): at rest, clock 1) against the sum
+    of three (speed 1/3, clock 1/2), the energies as 4 : 3."""
+    from physics.observer.spacetime import higher as HI
+    census = H.neutrino_census()
+    assert census == {(-1, 0, 12): 60, (-1, 1, 24): 30, (0, 0, 24): 60, (0, 1, 36): 120, (1, 1, 48): 30}, census
+    assert all(len(v) == 4 and all(t == ((6, 6),) * 3 for t in v) for v in H.fourth_link_thirds().values())
+    assert len(H.fourth_link_thirds()) == 30
+    assert HI.link_sum_reading(4)["speed squared"] == 0 and HI.link_sum_reading(4)["clock"] == 1
+    assert Fraction(27, 36) == HI.energy_of_link_sum(3) / HI.energy_of_link_sum(4)
+
+
 # ------------------------------------------------------------------------------------------------ after the quarks
 # (computed after the quark side: guides, counted in the lab notes)
 

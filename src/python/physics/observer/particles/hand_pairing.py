@@ -304,3 +304,41 @@ def hop_variant(law: str = "triangle") -> dict[tuple[str, str], dict]:
                 out[branch, scale] = {"delta": d, "measured": t.delta, "in_spreads": (d - t.delta) / sd,
                                       "hit": abs(d - t.delta) <= w, "chance": _cover(t.delta, w, 0, sixth)}
     return out
+
+
+# ------------------------------------------------------------------------------------------------ run 2813:
+# the thirds of the day, and the neutrino that brings a charged lepton's pair to rest
+
+def thirds(v) -> tuple[tuple[int, int], ...]:
+    """the squared bits of v over a day, split by the tick's place in the clock of three (t mod 3), each as
+    (on even ticks, on odd ticks); the three add to the sides"""
+    from physics.modem.demodulation import two_pairs
+    g = two_pairs._bits(tuple(v))
+    return tuple((sum(x * x for t, x in enumerate(g) if t % 3 == k and t % 2 == 0),
+                  sum(x * x for t, x in enumerate(g) if t % 3 == k and t % 2 == 1)) for k in range(3))
+
+
+@lru_cache(maxsize=None)
+def neutral_doublet_roots() -> tuple:
+    """the roots of the charged leptons' left hand's kind with no electric charge: the doublet's neutral members"""
+    from physics.math import e8
+    (kind,) = {P.particle(a).kind for a, _ in joined_pairs("leptons")}
+    return tuple(r for r in map(tuple, e8.ROOTS) if P.particle(r).kind == kind and P.particle(r).charge == 0)
+
+
+def neutrino_census() -> dict[tuple[int, int, int], int]:
+    """(<a, nu>, <b, nu>, E) -> how many (pair, neutral member) of the charged leptons have it, E the energy of
+    a + b + nu; every one has equal sides (asserted): at rest"""
+    out: Counter = Counter()
+    for a, b in joined_pairs("leptons"):
+        for nu in neutral_doublet_roots():
+            e, d = C.energy_momentum(C.sides(C.vsum((a, b, nu))))
+            assert d == 0
+            out[int(inner(a, nu)), int(inner(b, nu)), e] += 1
+    return dict(out)
+
+
+def fourth_link_thirds() -> dict[tuple, list]:
+    """pair -> the thirds of a + b + nu for the neutral members with <a, nu> = 0 and <b, nu> = 1 (energy 36)"""
+    return {(a, b): [thirds(C.vsum((a, b, nu))) for nu in neutral_doublet_roots()
+                     if inner(a, nu) == 0 and inner(b, nu) == 1] for a, b in joined_pairs("leptons")}

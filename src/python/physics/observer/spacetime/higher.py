@@ -726,3 +726,10 @@ def light_like_parts_of_three_links(k: int = E16 - RANK, m: int = LINKS) -> tupl
     assert tuple(a + 2 * b for a, b in zip(other, n)) == _indicator(k, A)
     low = min(parts)
     return tuple(sorted(x / low for x in parts))  # type: ignore[return-value]
+
+def energy_of_link_sum(s: int, k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """the energy of the sum of s of our m links along our time T_A, in units of <T_A, T_A>: <v, T_A>/<T_A, T_A>
+    (s/m: each link carries the same)"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    return _form_k(k, _indicator(k, A[:s]), t_a) / _form_k(k, t_a, t_a)

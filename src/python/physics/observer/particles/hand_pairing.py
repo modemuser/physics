@@ -342,3 +342,35 @@ def fourth_link_thirds() -> dict[tuple, list]:
     """pair -> the thirds of a + b + nu for the neutral members with <a, nu> = 0 and <b, nu> = 1 (energy 36)"""
     return {(a, b): [thirds(C.vsum((a, b, nu))) for nu in neutral_doublet_roots()
                      if inner(a, nu) == 0 and inner(b, nu) == 1] for a, b in joined_pairs("leptons")}
+
+
+# ------------------------------------------------------------------------------------------------ run 2814:
+# a pair's squared bits laid on the four links
+
+PAIRING_ORDERS: tuple[tuple[int, ...], ...] = ((0, 1, 2, 3), (0, 2, 1, 3), (0, 1, 3, 2))
+"""the three orders of period four that lay the even ticks on two links and the odd ticks on the other two, one for
+each pairing of the four links: {0, 2}|{1, 3} (the raster's 't mod 4'), {0, 1}|{2, 3}, {0, 3}|{1, 2}"""
+
+
+def squares_on_links(v, order) -> tuple[int, int, int, int]:
+    """the squared bits of v summed on each of the four links over one period of the order (a tuple of links, tick t on
+    order[t mod len(order)]; modem.stack.links.ORDERS holds the package's): lcm(day, len(order)) ticks"""
+    from physics.modem.demodulation import two_pairs
+    g = two_pairs._bits(tuple(v))
+    out = [0, 0, 0, 0]
+    for t in range(math.lcm(len(g), len(order))):
+        out[order[t % len(order)]] += g[t % len(g)] ** 2
+    return out[0], out[1], out[2], out[3]
+
+
+def link_speed_squared(c) -> Fraction:
+    """the squared speed of sum_j c_j n_j on four null links with the form 1 - J, time along their sum:
+    (4 sum c^2 - S^2)/(3 S^2), S = sum c"""
+    s = sum(c)
+    return Fraction(4 * sum(x * x for x in c) - s * s, 3 * s * s)
+
+
+def link_velocity(c) -> tuple[Fraction, ...]:
+    """the space part of sum_j c_j n_j as coefficients on the links: c_j - S/4"""
+    s = Fraction(sum(c), 4)
+    return tuple(Fraction(x) - s for x in c)

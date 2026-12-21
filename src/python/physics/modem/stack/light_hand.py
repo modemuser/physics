@@ -117,3 +117,13 @@ def senses(g) -> tuple[int, int]:
     """(what g does to the pentagon's five places, what it does to the three colour weights): +1 a turn, -1 a
     reflection"""
     return _sense(g, ring_five.places()), _sense(g, still_five._still()[2])
+
+
+def times(a: Five, b: Five) -> Five:
+    """the product of two numbers of the fifth roots of one, each as five whole coefficients"""
+    return _times(a, b)
+
+
+def sign_of_imaginary(a: Five) -> int:
+    """the sign of the imaginary part of a number of the fifth roots of one"""
+    return _sign_of_imaginary(a)

@@ -13,7 +13,7 @@ from collections import Counter
 from physics.modem.stack import both_hands as BH
 from physics.modem.stack import ring_five as RF
 from physics.modem.readout import bits
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 
 def test_every_count_that_does_not_depend_on_the_start_is_the_same_for_all_thirty() -> None:
@@ -61,17 +61,10 @@ def test_the_roles_sort_into_the_two_shapes_two_and_one() -> None:
         assert sorted(BH.ticks_ahead(a, b) for b in BH.partners(a)) in ([2, 4, 4], [2, 2, 4])
 
 
-def _two_and_one() -> str:
-    return ("every count the machine keeps splits a left electron's three switches two and one (the right hand "
-            "ahead 4 or 2 ticks of its left hand's 10), never three ways; first and last in a row are the same")
-
-
-@expected_failure(_two_and_one)
-def test_target_a_left_electron_s_three_switches_differ_three_ways() -> None:
-    """Target (established: the three generations of charged leptons have three different masses): the three
-    switches of a left electron differ three ways in what the machine counts."""
-    for a in BH.left():
-        assert len({BH.ticks_ahead(a, b) for b in BH.partners(a)}) == 3, _two_and_one()
+# The target "a left electron's three switches differ three ways in what the machine counts" stood here as an
+# expected failure (run 2848): every count the mirrors leave alone splits them two and one. It is reached in
+# test_switch_hand.py (run 2849) with a count the mirrors turn round, the partner's hand; its mark is gone with it.
+# Three different masses stay an expected failure there.
 
 
 def main() -> int:

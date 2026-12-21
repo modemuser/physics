@@ -117,3 +117,21 @@ def ticks_ahead(a: Sequence[int], b: Sequence[int]) -> int:
     w = _wiggle(a, b)
     base = min(w)
     return sum(1 for x in w if x - base >= period)
+
+
+# ---- the shape twice: the mirrors that fix a left electron, and the partner's hand (run 2849) --------------------------
+
+def fixing_mirrors(a: Sequence[int]) -> tuple:
+    """the mirrors (the day read backwards, keeping every kind) that leave the left frame as it is"""
+    from physics.modem.stack import halves_mirror
+    a = tuple(a)
+    return tuple(g for g in halves_mirror.keeping() if halves_mirror.apply(g, a) == a)
+
+
+def partner_hand(a: Sequence[int], b: Sequence[int]) -> int:
+    """which way round the partner's corner sits from the left frame's centre in the tick's order: the sign of
+    Im[z(b) conj z(a)], z(r) = sum_j c_j zeta^j (light_hand.harmonic)"""
+    from physics.modem.stack import light_hand
+    za, zb = light_hand.harmonic(a, 1), light_hand.harmonic(b, 1)
+    conjugate = (za[0], za[4], za[3], za[2], za[1])
+    return light_hand.sign_of_imaginary(light_hand.times(zb, conjugate))

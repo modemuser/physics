@@ -162,3 +162,11 @@ def day_frame(c: Sequence) -> dict:
             u = Fraction(math.isqrt(u2.numerator), math.isqrt(u2.denominator))
             out["clock"] = (1 - u) / (1 + u) if u * u == u2 else None
     return out
+
+
+def threes(c: Sequence) -> int:
+    """a frame's count on the three links read in threes (run 2820): x_1 + x_2 + x_3 mod 3 as 0, +1 or -1. It is 0
+    exactly when the three coordinates of a root are alike or differ as one link less another."""
+    s = Fraction(sum(c[:3]))
+    assert s.denominator == 1
+    return (int(s) + 1) % 3 - 1

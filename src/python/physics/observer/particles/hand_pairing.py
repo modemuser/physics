@@ -406,19 +406,40 @@ def turns_a_year(order) -> int:
 
 # ---- the nucleons on the links (run 2818) -----------------------------------------------------------------------------
 
-def nucleon_landings(label: str) -> dict[tuple, int]:
-    """where the three quark roots of every proton or neutron the dictionary sends (all slots, all quark triples) add
-    to on the four links (modem.stack.still_five.links_of): landing -> how many triples"""
-    from collections import Counter
-    from physics.modem.stack import still_five
+from functools import lru_cache as _lru_cache
+
+
+@_lru_cache(maxsize=None)
+def nucleon_sums(label: str) -> dict[tuple, tuple]:
+    """the three quark roots of every proton or neutron the dictionary sends (all slots, all quark triples), by what
+    they add to as a vector of E8: sum -> the triples (run 2820)"""
     from physics.observer.dictionary import numbers
     from physics.observer.nuclei import seesaws
-    out: Counter = Counter()
+    out: dict[tuple, list] = {}
     for i, k in enumerate(seesaws.all_slots()):
         for choice in range(len(seesaws.quark_triples(k, label[0]))):
-            cs = [still_five.links_of(tuple(int(x) for x in r)) for r in numbers.body_roots(label, i, choice)]
-            out[tuple(int(sum(x)) for x in zip(*cs))] += 1
+            frames = tuple(tuple(int(x) for x in r) for r in numbers.body_roots(label, i, choice))
+            out.setdefault(tuple(sum(x) for x in zip(*frames)), []).append(frames)
+    return {total: tuple(triples) for total, triples in out.items()}
+
+
+def nucleon_landings(label: str) -> dict[tuple, int]:
+    """where the three quark roots of every proton or neutron the dictionary sends add to on the four links
+    (modem.stack.still_five.links_of): landing -> how many triples (run 2818)"""
+    from collections import Counter
+    from physics.modem.stack import still_five
+    out: Counter = Counter()
+    for total, triples in nucleon_sums(label).items():
+        out[tuple(int(x) for x in still_five.links_of(total))] += len(triples)
     return dict(out)
+
+
+def baryon_number_of_frames(frames) -> Fraction:
+    """baryon number as a count of frames (run 2820): a third for every frame whose root sits on a colour link,
+    signed by the frame's count on the three links read in threes (still_five.threes); frames without colour count
+    nothing"""
+    from physics.modem.stack import still_five
+    return Fraction(sum(still_five.threes(still_five.links_of(r)) for r in frames), 3)
 
 
 def nucleon_with_a_fourth(label: str) -> dict[tuple, dict]:

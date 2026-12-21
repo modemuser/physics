@@ -17,6 +17,7 @@ from physics.modem import kind as P
 from physics.modem.stack import still_five as S
 from physics.observer.particles import hand_pairing as H
 from physics.observer.spacetime import higher as HI
+from physics.observer.dictionary import numbers as N
 from physics.observer.particles import composites as C
 from physics.observer.particles import quark_angle as QA
 from physics.tests.targets import expected_failure, run_module
@@ -257,6 +258,50 @@ def test_a_neutron_bound_to_a_proton_is_at_rest() -> None:
     assert -(d[0] + d[1] + d[2]) / 3 - d[3] == 1
     for c in (p, n):
         assert S.link_form(tuple(2 * x for x in c), tuple(2 * x for x in c)) == 0
+
+
+# ------------------------------------------------------------------------------------------------ run 2820
+# baryon number: how a vector is spread over frames
+
+def test_the_three_quarks_of_a_proton_add_to_one_positron_root() -> None:
+    """As vectors of E8, not only on the links: every proton's three quark roots add to a left-handed positron's
+    root, every neutron's to an antineutrino's root, and every one of the ten of each is reached. Nothing in the sum
+    tells the nucleon from the lepton."""
+    positrons = {r for r in ROOTS if P.particle(r).colour == (0, 0, 0) and S.links_of(r) == _neg(FOURTH)}
+    antineutrinos = {tuple(-x for x in nu) for nu in H.neutral_doublet_roots()}
+    assert len(positrons) == 10 == len(antineutrinos)
+    assert set(H.nucleon_sums("proton")) == positrons
+    assert set(H.nucleon_sums("neutron")) == antineutrinos
+
+
+def test_baryon_number_is_a_third_for_every_frame_on_a_colour_link() -> None:
+    """A frame's count on the three links, x_1 + x_2 + x_3, read in threes: 0 when the three are alike (no colour),
+    +1 or -1 otherwise. On every root with a hand it is three times the dictionary's baryon number: a quark's frame
+    is a third, an antiquark's minus a third, a lepton's nothing. (The six gluons read 0; the twelve X-like roots,
+    which have no hand and change the number, read +-1.)"""
+    for r in ROOTS:
+        p, t = P.particle(r), S.threes(S.links_of(r))
+        assert (t == 0) == (p.colour == (0, 0, 0) or p.kind == (0, 2, 0)), (r, t)
+        if p.hand:
+            assert N.baryon_number(r) == Fraction(t, 3), (r, t)
+    assert Counter(S.threes(S.links_of(r)) for r in ROOTS if P.particle(r).kind == (0, 1, 1)) == {1: 6, -1: 6}
+
+
+def test_baryon_number_belongs_to_the_brackets_and_not_to_the_vector() -> None:
+    """The same vector of E8 in one frame is a positron, baryon number 0; spread over three frames, one a colour
+    link, it is a proton, baryon number 1. So the number is no linear reading of the vector: it counts frames. What
+    the three frames have and the one has not is their products among themselves, which add to -2 (the lengths 6
+    against 2). A proton and a neutron on six frames: 2."""
+    for label, sums in (("proton", H.nucleon_sums("proton")), ("neutron", H.nucleon_sums("neutron"))):
+        for total, triples in sums.items():
+            assert H.baryon_number_of_frames([total]) == 0
+            for frames in triples[:3]:
+                assert tuple(sum(x) for x in zip(*frames)) == total
+                assert H.baryon_number_of_frames(frames) == 1
+                assert sum(e8.inner(a, b) for i, a in enumerate(frames) for b in frames[:i]) == -2
+    p = next(iter(H.nucleon_sums("proton").values()))[0]
+    n = next(iter(H.nucleon_sums("neutron").values()))[0]
+    assert H.baryon_number_of_frames(list(p) + list(n)) == 2
 
 
 def main() -> int:

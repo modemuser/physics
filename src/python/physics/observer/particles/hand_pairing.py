@@ -12,9 +12,11 @@ The rule (fixed on the leptons before the quark side was computed):
     the angle    the pair fused into one vector (composites' whole rule): u = (E_e - E_o)/(E_e + E_o) of a + b, and
                  Koide's delta = sigma_e sigma_o = (1 - u^2)/4, the product of the fused pair's side shares
                  (not the tick shares alpha omega, which give 6/25 on the leptons: tests/modem/demodulation/test_two_pairs.py);
-    amplitude    two laws carried, both r = 1 on the leptons:
+    amplitude    three laws carried, all r = 1 on the leptons:
                      triangle   r = 1 for every sector (three events of two round the triangle of families);
                      shares     r^2 = sigma_+/(2 sigma_-) with the fused pair's side shares sigma_+- = (1 +- |u|)/2;
+                     doppler    r^2 = 2 sigma_-/sigma_+ (run 2812): |c/d|^2 = r^2/2 is the pair's clock
+                                (E - |D|)/(E + |D|), the Doppler factor squared at the speed |u| = |D|/E;
     the scale    one relation among three masses on one tick: compared first at one scale (quark_angle's running).
 On the leptons the joined pairs are the 30 on different ring places, all at |u| = 1/3: delta = 2/9, r = 1.
 
@@ -41,7 +43,7 @@ from physics.observer import dictionary
 
 SECTORS = {"leptons": "e|L", "up": "u|Qu", "down": "d|Qd"}       # sector -> the package's Dirac table
 BRANCHES = {"leptons": ("leptons",), "up": ("up", "minus_up"), "down": ("down", "minus_down")}
-R_LAWS = ("triangle", "shares")
+R_LAWS = ("triangle", "shares", "doppler")
 SCALES = ("common", "quoted")
 ENTRY_TOL = 10 ** -9                                              # an entry of the day is zero below this
 
@@ -124,6 +126,9 @@ def r_squared(u: Fraction, law: str) -> Fraction:
     if law == "shares":
         lo, hi = side_shares(u)
         return hi / (2 * lo)
+    if law == "doppler":                       # run 2812: |c/d|^2 = r^2/2 = sigma_-/sigma_+ = (E - |D|)/(E + |D|)
+        lo, hi = side_shares(u)
+        return 2 * lo / hi
     raise ValueError(law)
 
 

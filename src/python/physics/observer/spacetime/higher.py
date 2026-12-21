@@ -696,3 +696,33 @@ def whole_points_on_koides_cone(reach: int) -> tuple[tuple[int, int, int], ...]:
     """the whole-number amounts (a, b, c), not all zero, from -reach to reach, on Koide's cone"""
     r = range(-reach, reach + 1)
     return tuple((a, b, c) for a in r for b in r for c in r if (a, b, c) != (0, 0, 0) and koide_cone((a, b, c)) == 0)
+
+# -- a sum of our own links read as energy, momentum and mass (run 2812) ---------------------------------------------
+
+def link_sum_reading(s: int, k: int = E16 - RANK, m: int = LINKS) -> dict[str, Fraction | None]:
+    """the sum v of s of our m links in our rest frame (time along T_A): E^2 = <v, T_A>^2/|<T_A, T_A>|,
+    m^2 = |<v, v>|; its speed^2 = 1 - m^2/E^2, m^2/(4 E^2), and the clock (E - p)/(E + p) = (1 - u)/(1 + u) when the
+    speed u is a fraction (None when it is not)"""
+    A = tuple(range(m))
+    t_a, v = _indicator(k, A), _indicator(k, A[:s])
+    e2 = _form_k(k, v, t_a) ** 2 / abs(_form_k(k, t_a, t_a))
+    m2 = abs(_form_k(k, v, v))
+    speed2 = 1 - m2 / e2
+    root = Fraction(math.isqrt(speed2.numerator), math.isqrt(speed2.denominator))
+    clock = (1 - root) / (1 + root) if root * root == speed2 else None
+    return {"speed squared": speed2, "mass over twice the energy, squared": m2 / (4 * e2), "clock": clock}
+
+
+def light_like_parts_of_three_links(k: int = E16 - RANK, m: int = LINKS) -> tuple[Fraction, Fraction]:
+    """the two light-like directions in the plane of v = n_1 + n_2 + n_3 and T_A are the dropped link n_4 and
+    v - n_4 (both null for the Gram 1 - J); v = (v - n_4) + n_4 and T_A = (v - n_4) + 2 n_4: v's parts over T_A's,
+    the smaller scaled to 1"""
+    A = tuple(range(m))
+    v, n = _indicator(k, A[:m - 1]), _indicator(k, A[m - 1:])
+    other = tuple(a - b for a, b in zip(v, n))
+    assert _form_k(k, n, n) == 0 and _form_k(k, other, other) == 0
+    parts = (Fraction(1, 1), Fraction(1, 2))                 # v's coefficients (1, 1) over T_A's (1, 2)
+    assert tuple(a + b for a, b in zip(other, n)) == v
+    assert tuple(a + 2 * b for a, b in zip(other, n)) == _indicator(k, A)
+    low = min(parts)
+    return tuple(sorted(x / low for x in parts))  # type: ignore[return-value]

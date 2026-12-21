@@ -145,6 +145,68 @@ def test_target_the_quark_mass_ratios_come_from_the_rule() -> None:
         assert abs(t.delta - p["delta"]) <= 3 * t.delta_err and abs(t.r - p["r"]) <= 3 * t.r_err, sector
 
 
+# ------------------------------------------------------------------------------------------------ run 2812
+# energy and mass on the fused pair: the phase is (m/2E)^2, the amplitude the Doppler factor
+
+def test_the_phase_is_the_mass_over_twice_the_energy_squared_and_the_doppler_law_the_clock() -> None:
+    """On every sector's fused pair, with the package's own (E, D) = (E_e + E_o, E_e - E_o) and m^2 = 4 E_e E_o
+    (composites): the rule's delta = sigma_e sigma_o is m^2/(4 E^2), and the Doppler law's r^2/2 is the clock
+    (E - |D|)/(E + |D|) = sigma_-/sigma_+, the Doppler factor squared at the speed |u| = |D|/E. On the leptons
+    (E, D, m^2) = (27, -9, 648): speed 1/3, delta = 2/9, r = 1 as under the two older laws."""
+    from physics.observer.particles import composites as C
+    assert "doppler" in H.R_LAWS
+    for sector in ("leptons", "up", "down"):
+        (sides,) = {C.sides(C.vsum(pair)) for pair in H.joined_pairs(sector)}
+        E, D = C.energy_momentum(sides)
+        (u,) = H.rule_u(sector)
+        assert abs(u) == Fraction(abs(D), E)
+        assert QA.side_product(u) == Fraction(C.mass_squared(sides), 4 * E * E)
+        assert H.r_squared(u, "doppler") / 2 == Fraction(E - abs(D), E + abs(D)) == Fraction(min(sides), max(sides))
+    assert H.r_squared(THIRD, "doppler") == 1
+    assert {C.energy_momentum(C.sides(C.vsum(pair))) for pair in H.joined_pairs("leptons")} == {(27, -9)}
+
+
+def test_one_tick_swaps_the_sides_and_keeps_the_phase() -> None:
+    """The view from the other side is one tick later: the tick carries a fused pair with sides (E_e, E_o) to one with
+    (E_o, E_e) (a day has an even number of ticks). Energy, mass and the phase are kept; the momentum changes sign and
+    the clock E_e/E_o is inverted: 1/2 becomes 2 on the leptons."""
+    from physics.machine import tick
+    from physics.observer.particles import composites as C
+    w = tick.tick_matrix()
+    for sector in ("leptons", "up", "down"):
+        for pair in H.joined_pairs(sector):
+            v = C.vsum(pair)
+            e, o = C.sides(v)
+            assert C.sides(tuple(int(x) for x in w @ [int(x) for x in v])) == (o, e)
+
+
+def test_the_doppler_law_gives_the_up_types_amplitude_at_one_scale() -> None:
+    """Target (PDG, the up, charm and top masses run to one scale, the Z mass, all three roots positive): the amplitude
+    r of the up type's wheel is the Doppler law's on its fused pair, sides (21, 26): r^2 = 2 x 21/26, r = 1.27098,
+    within 2 of its PDG errors (measured 1.27065 +- 0.00029). The law was fixed on the leptons before this was
+    computed; a guide, one hit of eight entries (two sectors, two branches, two scales)."""
+    (u,) = H.rule_u("up")
+    assert H.r_squared(u, "doppler") == Fraction(2 * 21, 26)
+    t = QA.triple("up", "common")
+    assert abs(math.sqrt(H.r_squared(u, "doppler")) - t.r) <= 2 * t.r_err, (t.r, t.r_err)
+
+
+def _down_doppler_today() -> str:
+    (u,) = H.rule_u("down")
+    r = math.sqrt(H.r_squared(u, "doppler"))
+    parts = [f"{s}: measured r {QA.triple('down', s).r:.4f}, asking |u| = "
+             f"{(1 - QA.triple('down', s).r ** 2 / 2) / (1 + QA.triple('down', s).r ** 2 / 2):.4f}" for s in SCALES]
+    return (f"run 2812: the down type's fused pair has sides (25, 26), |u| = {u}, and the Doppler law gives r = {r:.4f}; "
+            + "; ".join(parts) + "; and the rule's phase is off for both quark sectors as before (ONE-419)")
+
+
+@expected_failure(_down_doppler_today)
+def test_target_the_doppler_law_gives_the_down_types_amplitude() -> None:
+    """Target (PDG, the down, strange and bottom masses, quoted or run to one scale): the down type's amplitude r is
+    the Doppler law's on its fused pair, within max(2 PDG errors, the scheme spread)."""
+    assert H.quark_verdict("doppler")["down"]["r_hits"]
+
+
 # ------------------------------------------------------------------------------------------------ after the quarks
 # (computed after the quark side: guides, counted in the lab notes)
 

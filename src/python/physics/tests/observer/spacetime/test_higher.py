@@ -466,6 +466,33 @@ def test_target_the_dark_to_ordinary_ratio_is_plancks() -> None:
     assert abs(float(H.dark_to_ordinary()) - r) <= e
 
 
+def test_three_of_our_four_links_carry_the_charged_leptons_energy_momentum_and_mass() -> None:
+    """Run 2812. The sum of s of our four null links, read in our rest frame (time along T_A): its speed^2, its mass
+    over twice its energy squared, and its clock (E - p)/(E + p). For s = 3 they are 1/9, 2/9 and 1/2: the speed, the
+    phase and the squared amplitude |c/d|^2 of the charged leptons' fused pair, whose sides are (9, 18) (hand_pairing).
+    Its two light-like parts in the plane of the sum and T_A are the dropped link and the sum less the dropped link,
+    in the ratio 1 : 2 once T_A's own parts are made equal. For s = 2: 1/3, 1/6, and a clock that is no fraction
+    (2 - sqrt 3); for s = 1: light, mass 0; for s = 4: at rest, 1/4, clock 1."""
+    from physics.observer.particles import composites as C
+    from physics.observer.particles import hand_pairing as HP
+    from physics.observer.spacetime import higher as HI
+    assert HI.link_sum_reading(3) == {"speed squared": Fraction(1, 9), "mass over twice the energy, squared":
+                                      Fraction(2, 9), "clock": Fraction(1, 2)}
+    assert HI.link_sum_reading(4) == {"speed squared": Fraction(0), "mass over twice the energy, squared":
+                                      Fraction(1, 4), "clock": Fraction(1)}
+    two, one = HI.link_sum_reading(2), HI.link_sum_reading(1)
+    assert (two["speed squared"], two["mass over twice the energy, squared"], two["clock"]) == \
+        (Fraction(1, 3), Fraction(1, 6), None)
+    assert (one["speed squared"], one["mass over twice the energy, squared"], one["clock"]) == (1, 0, 0)
+    assert HI.light_like_parts_of_three_links() == (Fraction(1), Fraction(2))
+    (sides,) = {C.sides(C.vsum(pair)) for pair in HP.joined_pairs("leptons")}
+    E, D = C.energy_momentum(sides)
+    three = HI.link_sum_reading(3)
+    assert Fraction(D * D, E * E) == three["speed squared"]
+    assert Fraction(C.mass_squared(sides), 4 * E * E) == three["mass over twice the energy, squared"]
+    assert Fraction(min(sides), max(sides)) == three["clock"]
+
+
 def main() -> int:
     return run_module(globals())
 

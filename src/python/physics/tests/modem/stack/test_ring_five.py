@@ -206,6 +206,16 @@ def test_where_they_agree_the_body_is_one_corner_of_the_pentagon() -> None:
                     assert tuple(sorted(RF.ring_of(v))) in corner and P.particle(v).kind in ((-2, 0, 2), (2, 0, 2))
 
 
+def test_how_many_right_roots_a_left_root_joins_three_four_six() -> None:
+    """Counted from the shapes (run 2829): the right root's corners lie inside the left root's, so a left-handed
+    charged lepton on three corners joins exactly three right-handed ones, one a corner; a left-handed up-type
+    quark on four corners joins four; a down-type, whose right root takes two of the four, six. The pentagon gives
+    three for the charged leptons and not for the quarks."""
+    for sector, n in (("leptons", 3), ("up", 4), ("down", 6)):
+        partners = Counter(a for a, _ in H.joined_pairs(sector))
+        assert set(partners.values()) == {n}, sector
+
+
 def main() -> int:
     return run_module(globals())
 

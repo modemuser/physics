@@ -107,3 +107,42 @@ def two_readings(v: Sequence) -> dict:
             "mass squared on the links": frame["mass squared"], "energy by the clocks": energy,
             "momentum by the clocks": -12 * y * (-Fraction(c[3]) / 2),
             "ring share": shares["five"] / energy if energy else None}
+
+
+# ---- every bracket's sum (run 2829) -----------------------------------------------------------------------------------
+
+@lru_cache(maxsize=None)
+def lattice_vectors(max_length_squared: int) -> tuple[tuple[int, ...], ...]:
+    """every vector of E8's lattice (whole sums of roots) of length^2 up to the bound, the zero vector first"""
+    import numpy as np
+    gram = np.array(e8.CARTAN, dtype=np.int64)
+    roots = np.array([[int(x) for x in r] for r in e8.ROOTS], dtype=np.int64)
+    zero = (0,) * 8
+    seen, frontier = {zero}, [zero]
+    while frontier:
+        new = set()
+        for v in frontier:
+            cand = roots + np.array(v, dtype=np.int64)
+            norms = np.einsum("ij,jk,ik->i", cand, gram, cand)
+            for c in cand[norms <= max_length_squared]:
+                t = tuple(int(x) for x in c)
+                if t not in seen:
+                    new.add(t)
+        seen |= new
+        frontier = list(new)
+    return tuple(sorted(seen, key=lambda v: (sum(abs(x) for x in v) != 0, v)))
+
+
+@lru_cache(maxsize=None)
+def ladders_at_rest(max_length_squared: int) -> dict[int, dict[tuple, int]]:
+    """the colourless vectors without weak isospin, by |hypercharge|: (mass^2 on the links, energy by the clocks)
+    -> how many"""
+    from collections import Counter
+    out: dict[int, Counter] = {}
+    for v in lattice_vectors(max_length_squared):
+        c = still_five.links_of(v)
+        if c[0] == c[1] == c[2] and c[3] == 0:
+            two = two_readings(v)
+            out.setdefault(int(abs(two["hypercharge"])), Counter())[
+                int(two["mass squared on the links"]), int(two["energy by the clocks"])] += 1
+    return {y: dict(c) for y, c in out.items()}

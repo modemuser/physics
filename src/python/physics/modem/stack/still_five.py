@@ -55,7 +55,12 @@ def _still() -> tuple[Vec, Vec, tuple[Vec, Vec, Vec]]:
         root = Fraction(int(sp.sqrt(sp.Rational(scale.numerator, scale.denominator))))
         assert root * root == scale
         v = tuple(root * x for x in v)
-        out.append(v if next(x for x in v if x) > 0 else tuple(-x for x in v))
+        # the sign from the reader theta, which every change of the reflections' order keeps (not from the
+        # coordinates, which do not follow such a change: in 88 of 256 orders that read charge as neither +3Q nor -3Q)
+        toward = _inner(v, e8.THETA)
+        if toward == 0:
+            raise ValueError("the reader theta is at right angles to a still direction of the tick")
+        out.append(v if toward > 0 else tuple(-x for x in v))
     m = tick.tick_matrix()
     plane = [tuple(int(x) for x in r) for r in e8.ROOTS
              if all(a + b + c == 0 for a, b, c in zip(_apply(m, _apply(m, r)), _apply(m, r), r))]

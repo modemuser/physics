@@ -189,3 +189,23 @@ def light_like_without_colour() -> tuple[tuple, tuple]:
     assert all(link_form((a, a, a, d), (a, a, a, d)) != 0 or a == 0 or d == -a
                for a in range(-3, 4) for d in range(-3, 4))
     return tuple(found)
+
+
+# ---- what one tick changes in a frame (run 2825) ----------------------------------------------------------------------
+
+def colour_turn(c: Sequence) -> tuple:
+    """the part of the tick's change that turns the three links: (x_3 - x_1, x_1 - x_2, x_2 - x_3, 0), a sum of
+    places of one link less another"""
+    x1, x2, x3, _ = (Fraction(x) for x in c)
+    return x3 - x1, x1 - x2, x2 - x3, Fraction(0)
+
+
+def weak_flip(c: Sequence) -> Fraction:
+    """the part of the tick's change along n_1 + n_2 + n_3 - 2 n_4: its coefficient x_4"""
+    return Fraction(c[3])
+
+
+def change_size(c: Sequence) -> Fraction:
+    """the length^2, by the links' form, of what one tick changes in a frame: turned(c) - c"""
+    d = tuple(a - b for a, b in zip(turned(c), c))
+    return link_form(d, d)

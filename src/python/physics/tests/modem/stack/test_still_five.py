@@ -493,6 +493,74 @@ def test_frames_of_neutral_light_on_the_charged_body_make_a_ladder() -> None:
     assert p == _neg(FOURTH)
 
 
+# ------------------------------------------------------------------------------------------------ run 2825
+# the forces as what the tick changes in a frame
+
+W_PLACE = (1, 1, 1, -2)
+
+
+def test_the_ticks_change_of_a_frame_is_a_turn_of_colour_and_a_flip_of_the_weak_side() -> None:
+    """One tick changes a frame's links by (x_3 - x_1, x_1 - x_2, x_2 - x_3, 0) + x_4 (1, 1, 1, -2): a sum of
+    gluon places (one colour link less another), nothing exactly when the frame has no colour, and x_4 = -2 T_3 times
+    the W's place, nothing exactly when it has no weak isospin. The two parts are at right angles. Checked against
+    the tick itself on all 240 roots."""
+    from physics.machine import tick
+    w = tick.tick_matrix()
+    for r in ROOTS:
+        p, c = P.particle(r), S.links_of(r)
+        moved = S.links_of(tuple(int(x) for x in w @ list(r)))
+        colour, weak = S.colour_turn(c), S.weak_flip(c)
+        assert tuple(a - b for a, b in zip(moved, c)) == tuple(a + weak * b for a, b in zip(colour, W_PLACE))
+        assert (not any(colour)) == (c[0] == c[1] == c[2]) and sum(colour) == 0 and colour[3] == 0
+        assert weak == -2 * p.T3
+        assert S.link_form(colour, W_PLACE) == 0
+
+
+def test_which_force_a_frame_feels_each_tick() -> None:
+    """By kind: right-handed quarks (90) and gluons turn in colour only, a quark by exactly one gluon's place;
+    left-handed leptons (40) and the W flip on the weak side only; left-handed quarks (60) and the twelve do both;
+    the right-handed charged leptons (10) and the twenty neutral ring roots change on no link. Hypercharge, the part
+    along the day's time, is not changed by any tick: the tick has no carrier for it."""
+    census = Counter()
+    gluon_places = {S.links_of(r) for r in ROOTS if P.particle(r).kind == (0, 2, 0)}
+    for r in ROOTS:
+        p, c = P.particle(r), S.links_of(r)
+        colour, weak = any(S.colour_turn(c)), S.weak_flip(c) != 0
+        census[colour, weak] += 1
+        if p.hand and p.T3 == 0 and p.colour != (0, 0, 0):
+            assert S.colour_turn(c) in gluon_places
+        assert S.day_frame(S.turned(c))["time"] == S.day_frame(c)["time"]
+    assert census == {(True, False): 96, (False, True): 42, (True, True): 72, (False, False): 30}
+
+
+def test_a_nucleons_turning_is_closed_and_an_electrons_is_not_there() -> None:
+    """The three quarks of a nucleon turn in colour every tick and the three turns add to nothing: the turning
+    stays inside the bracket. Its size, the sum of the changes' lengths^2 by the links' form (a gluon's place 2, the
+    W's place 6 a unit of x_4^2), is 12 or 24 a tick for a proton; a charged lepton's two frames change by 6 (the
+    left-handed one's flip; the right-handed one by nothing)."""
+    sizes = H.turning_a_tick("proton")
+    assert set(sizes) == {12, 24} and sum(sizes.values()) == 900
+    for total, triples in H.nucleon_sums("proton").items():
+        turns = [S.colour_turn(S.links_of(q)) for q in triples[0]]
+        assert tuple(sum(x) for x in zip(*turns)) == (0, 0, 0, 0)
+    for a, b in H.joined_pairs("leptons"):
+        assert S.change_size(S.links_of(a)) == 6 and S.change_size(S.links_of(b)) == 0
+
+
+def _turning_ratio() -> str:
+    ratio = codata.value("proton-electron mass ratio")[0]
+    return (f"run 2825: the turning of a proton's three frames is 12 or 24 a tick, of an electron's two frames 6: a "
+            f"ratio of 2 or 4 against the measured {ratio:.2f} (CODATA)")
+
+
+@expected_failure(_turning_ratio)
+def test_target_the_turning_of_a_proton_over_an_electrons_is_their_mass_ratio() -> None:
+    """Target (CODATA: the proton-electron mass ratio): the size of what a tick changes in a proton's frames over
+    what it changes in an electron's is the mass ratio, within a part in a thousand."""
+    ratio = codata.value("proton-electron mass ratio")[0]
+    assert all(abs(size / 6 - ratio) <= 1e-3 * ratio for size in H.turning_a_tick("proton"))
+
+
 def main() -> int:
     return run_module(globals())
 

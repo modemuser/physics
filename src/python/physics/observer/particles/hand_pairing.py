@@ -618,3 +618,15 @@ def atom_with_light(electron: str, frames: int) -> dict:
     landing = tuple(a + frames * b for a, b in zip(base, still_five.NEUTRAL_LIGHT))
     charge = -Fraction(landing[0] + landing[1] + landing[2], 3) - landing[3]
     return {"landing": landing, "charge": charge, **still_five.day_frame(landing)}
+
+
+def turning_a_tick(label: str) -> dict[int, int]:
+    """the size of what one tick changes in the three quark frames of a nucleon (still_five.change_size, added over
+    the three): size -> how many triples (run 2825)"""
+    from collections import Counter
+    from physics.modem.stack import still_five
+    out: Counter = Counter()
+    for triples in nucleon_sums(label).values():
+        for frames in triples:
+            out[int(sum(still_five.change_size(still_five.links_of(q)) for q in frames))] += 1
+    return dict(out)

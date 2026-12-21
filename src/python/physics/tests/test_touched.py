@@ -65,6 +65,15 @@ def test_test_change_selects_itself() -> None:
         assert got == ["physics.tests.test_unrelated"], got
 
 
+def test_a_deleted_test_module_is_not_run() -> None:
+    """A test file removed by the change (moved elsewhere) is no test to run; what imported it still is."""
+    tool = _load_tool()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = _make_tree(pathlib.Path(td))
+        got = tool.touched_for_files(["src/python/physics/tests/test_gone.py"], root=tmp)
+        assert got == [], got
+
+
 def test_import_line_change_adds_test_sides() -> None:
     tool = _load_tool()
     with tempfile.TemporaryDirectory() as td:

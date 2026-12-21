@@ -216,3 +216,53 @@ def spread(v: Sequence) -> tuple[int, ...]:
         out.append(int(e8.inner(r, v)))
         r = tuple(int(x) for x in still_five._apply(w, r))
     return tuple(out)
+
+
+# ---- every bracket's address: links and corners (run 2831) ------------------------------------------------------------
+
+@lru_cache(maxsize=None)
+def corners() -> tuple[tuple[int, ...], ...]:
+    """the five right-handed charged leptons' roots (hypercharge -1), in the order the tick turns them"""
+    w = tick.tick_matrix()
+    r = min(c for c in bodies_on_one_charge(2) if _link_numbers(c)[0] > 0)
+    out = []
+    for _ in range(5):
+        out.append(r)
+        r = tuple(int(x) for x in still_five._apply(w, r))
+    return tuple(out)
+
+
+def address(v: Sequence) -> tuple[int, ...]:
+    """(x_1, x_2, x_3, x_4; c_1 .. c_5): the vector on the four links and its products with the five corners"""
+    return (tuple(int(x) for x in still_five.links_of(v)) + tuple(int(e8.inner(c, v)) for c in corners()))
+
+
+def complete_address(links: Sequence[int], first_four_corners: Sequence[int]) -> tuple[int, ...]:
+    """the address with the fifth corner set by the sum rule c_1 + .. + c_5 = 2 (x_1 + x_2 + x_3) + 3 x_4"""
+    x, c = tuple(links), tuple(first_four_corners)
+    return x + c + (2 * (x[0] + x[1] + x[2]) + 3 * x[3] - sum(c),)
+
+
+@lru_cache(maxsize=None)
+def _address_inverse():
+    import sympy as sp
+    rows = [address(tuple(int(i == j) for j in range(8)))[:8] for i in range(8)]
+    return sp.Matrix(rows).inv()
+
+
+def from_address(a: Sequence[int]) -> tuple:
+    """the vector of E8 (coordinates on the simple roots) with this address; whole for every whole address that
+    keeps the sum rule"""
+    import sympy as sp
+    if sum(a[4:]) != 2 * (a[0] + a[1] + a[2]) + 3 * a[3]:
+        raise ValueError("the address breaks the sum rule")
+    v = sp.Matrix([list(a[:8])]) * _address_inverse()
+    return tuple(int(e) if e == int(e) else Fraction(int(e.p), int(e.q)) for e in v)
+
+
+def address_length_squared(a: Sequence[int]) -> Fraction:
+    """|v|^2 from the nine numbers"""
+    x, c = a[:3], a[4:]
+    mean = Fraction(sum(x), 3)
+    return (sum(k * k for k in c) - Fraction(sum(c) ** 2, 6) + Fraction(a[3] ** 2, 2)
+            + sum((k - mean) ** 2 for k in x))

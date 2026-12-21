@@ -266,3 +266,12 @@ def address_length_squared(a: Sequence[int]) -> Fraction:
     mean = Fraction(sum(x), 3)
     return (sum(k * k for k in c) - Fraction(sum(c) ** 2, 6) + Fraction(a[3] ** 2, 2)
             + sum((k - mean) ** 2 for k in x))
+
+
+# ---- the map's four sections (run 2832) -------------------------------------------------------------------------------
+
+def section(v: Sequence) -> tuple[str, str]:
+    """two questions to an address: colourless (x_1 = x_2 = x_3) or coloured; a time part (the corners do not add to
+    nothing: a hypercharge) or none"""
+    a = address(v)
+    return ("colourless" if a[0] == a[1] == a[2] else "coloured", "time" if sum(a[4:]) else "no time")

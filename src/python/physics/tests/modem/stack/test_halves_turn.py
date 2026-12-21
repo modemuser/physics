@@ -143,21 +143,9 @@ def test_a_left_handed_charged_lepton_with_the_opposite_of_a_right_handed_one_is
     assert found == {((1, 0, 1), 0): 30, ((-1, 0, 1), 0): 30}
 
 
-def _one_line_not_two() -> str:
-    return ("no pair of states in the map is two that both push on charge alone: the clock of two's partner reads "
-            "the charge of the weak partner (it pushes on 20 neutral roots); the direction that pushes on charge "
-            "alone is one line of the eight (the neutral roots span the other seven), so a second state cannot "
-            "differ in what it pushes on; the two orders of the halves are exactly two and a mirror exchanges them, "
-            "but as sums they push on nothing and as lower less upper they are the one line with two signs. Missing: "
-            "what tells the two orders apart for a root they meet, with the same push on charge in both")
-
-
-@expected_failure(_one_line_not_two)
-def test_target_light_has_exactly_two_states_exchanged_by_a_mirror_both_pushing_on_charge_alone() -> None:
-    """Target (established: light has two polarisations, turned into each other by a mirror, and couples to
-    electric charge and nothing else): among the pairs of states found in the map there is one whose two states
-    are not one line and both push on every root in proportion to its charge."""
-    assert any(HT.is_two_states_of_light(pair) for pair in HT.candidates().values()), _one_line_not_two()
+# The target "light has exactly two states exchanged by a mirror, both pushing on charge alone" stood here as an
+# expected failure (run 2839). It is reached in test_halves_mirror.py (run 2840), with light's least sets of five
+# half-lights and the mirrors that read the day backwards; its mark is gone with it.
 
 
 def main() -> int:

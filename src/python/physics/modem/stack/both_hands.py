@@ -65,3 +65,55 @@ def quantum_a_level(r: Sequence[int]) -> int:
 def levels_a_day_switching(right_share: Fraction) -> Fraction:
     """an electron right-handed for that share of its days"""
     return own_turn.levels_a_day(left()[0]) * (1 - right_share) + own_turn.levels_a_day(right()[0]) * right_share
+
+
+# ---- a left electron's three switches (run 2848) ----------------------------------------------------------------------
+
+def role(a: Sequence[int], b: Sequence[int]) -> tuple[str, str]:
+    """the right partner's corner relative to the left frame's three, in the tick's order of the corners"""
+    corners, j = set(corners_of(a)), min(corners_of(b))
+    for s in range(5):
+        if corners == {s, (s + 1) % 5, (s + 2) % 5}:
+            return "row", {s: "first", (s + 1) % 5: "middle", (s + 2) % 5: "last"}[j]
+        if corners == {s, (s + 1) % 5, (s + 3) % 5}:
+            return "split", {s: "pair first", (s + 1) % 5: "pair second", (s + 3) % 5: "lone"}[j]
+    raise ValueError("not a left frame's partner")
+
+
+def _wiggle(a: Sequence[int], b: Sequence[int]) -> list[int]:
+    """ten times the gap (right less left, both from level 0) plus the ticks: the gap with its drift taken out,
+    over the left hand's own period"""
+    from physics.modem.stack import halves_apart
+    period = own_turn.period(a)
+    gaps = halves_apart.gaps(tuple(a), tuple(b), 0, 2 * period)
+    out = [period * gaps[t] + t for t in range(period)]
+    if any(period * gaps[t + period] + t + period != out[t] for t in range(period)):
+        raise ValueError("the gap does not come back after the left hand's period")
+    return out
+
+
+def _canonical(w: Sequence[int]) -> tuple[int, ...]:
+    n = len(w)
+    shifts = []
+    for k in range(n):
+        r = [w[(i + k) % n] for i in range(n)]
+        shifts.append(tuple(x - min(r) for x in r))
+    return min(shifts)
+
+
+def wiggle_shape(a: Sequence[int], b: Sequence[int]) -> tuple[int, ...]:
+    """the gap's shape over a period, up to where one starts"""
+    return _canonical(_wiggle(a, b))
+
+
+def mirrored_shape(a: Sequence[int], b: Sequence[int]) -> tuple[int, ...]:
+    """the same read backwards in time and turned round"""
+    return _canonical([-x for x in reversed(_wiggle(a, b))])
+
+
+def ticks_ahead(a: Sequence[int], b: Sequence[int]) -> int:
+    """of the left hand's own period, the ticks in which the right hand is a level ahead (the gap above its drift)"""
+    period = own_turn.period(a)
+    w = _wiggle(a, b)
+    base = min(w)
+    return sum(1 for x in w if x - base >= period)

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from functools import lru_cache
+from collections import Counter
 from typing import Sequence
 
 from physics.modem.stack import halves_charge, own_turn, ring_five
@@ -182,3 +183,52 @@ def mean_lead(a: Sequence[int], b: Sequence[int]) -> Fraction:
 def switch_class(a: Sequence[int], b: Sequence[int]) -> tuple:
     """(the left frame's shape, the mean lead, the size of the partner's hand)"""
     return role(a, b)[0], mean_lead(a, b), abs(partner_hand(a, b))
+
+
+# ---- the one arrow at the switch (run 2852) ----------------------------------------------------------------------------
+
+def _raster():
+    from physics.modem.screen import raster
+    return raster
+
+
+def _index(r: Sequence[int]) -> int:
+    from physics.math import e8
+    return int(e8.INDEX[tuple(int(x) for x in r)])
+
+
+def product(a: Sequence[int], b: Sequence[int]) -> int:
+    return int(_raster().PROD[_index(a), _index(b)])
+
+
+def pure(r: Sequence[int]) -> bool:
+    """a root of the clocks the tick turns (W pair, gluons, ring; CRY-973): its bits add to nought over the day and
+    repeat with period 2, 3 or 5"""
+    return bool(_raster().PURE[_index(r)])
+
+
+def bit_pairs(a: Sequence[int], b: Sequence[int]) -> Counter:
+    """the pairs (bit of a, bit of b) read on theta at ticks 0 .. 29"""
+    ra = _raster()
+    i, j = _index(a), _index(b)
+    return Counter((int(ra.BIT[ra.TICK_POW[t][i]]), int(ra.BIT[ra.TICK_POW[t][j]])) for t in range(30))
+
+
+def meetings_in_a_day(a: Sequence[int], b: Sequence[int], rule: str) -> int:
+    """the ticks of the day at which the meeting rule acts on (w^t a, w^t b): 'pass' (opposite bits on theta),
+    'pass_both' (opposite bits on the boundary's root), 'fuse' (<a, b> = -1 and a + b pure)"""
+    ra = _raster()
+    i, j = _index(a), _index(b)
+    n = 0
+    for t in range(30):
+        x, y = int(ra.TICK_POW[t][i]), int(ra.TICK_POW[t][j])
+        if rule == 'fuse':
+            if int(ra.PROD[x, y]) == -1:
+                from physics.math import e8
+                s = tuple(int(u) + int(v) for u, v in zip(e8.ROOTS[x], e8.ROOTS[y]))
+                n += bool(ra.PURE[_index(s)])
+        else:
+            v = ra.THETA if rule == 'pass' else ra.BOUNDARY
+            ga, gb = int(ra.PROD[x, v]), int(ra.PROD[y, v])
+            n += ga + gb == 0 and abs(ga) == 1
+    return n

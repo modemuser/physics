@@ -414,14 +414,17 @@ def test_a_proton_and_a_right_handed_electron_are_a_neutrino() -> None:
     assert all(v in neutrinos for v in H.hydrogen_vectors("right") if e8.inner(v, v) == 2)
 
 
-def test_hydrogen_with_the_whole_electron_is_at_rest_by_both_readings() -> None:
-    """The proton with a charged lepton's left and right roots, five frames: on the links n_1 + n_2 + n_3, at rest
+def test_the_proton_with_both_roots_of_an_electron_is_at_rest_by_both_readings_and_charged() -> None:
+    """Corrected in run 2824: this is not the atom. A charged lepton's left and right roots each carry charge -1, so
+    the proton with both has charge -1 (the neutral atom is the proton with one of them, the two tests above).
+    The proton with a charged lepton's left and right roots, five frames: on the links n_1 + n_2 + n_3, at rest
     against the day's time; by the sides momentum 0. Its energy by the sides (and so its mass, at rest) is
     42 + 12 (<p, a> + <p, b>): 42 = 27 + 15, the electron pair's and the proton's own, when nothing is shared; each
     unit of product with the proton takes 12 off: 30, 18, and 6 when the proton is the left root's opposite."""
     census = H.hydrogen_census("pair")
     assert {k[2] for k in census} == {THREE} and {k[3][1] for k in census} == {0}
     assert S.day_frame(THREE)["speed squared"] == 0
+    assert -Fraction(sum(THREE[:3]), 3) - THREE[3] == -1
     for (products, norm, landing, (energy, momentum)), n in census.items():
         assert energy == 42 + 12 * sum(products)
     by_energy = Counter()
@@ -447,6 +450,47 @@ def test_target_hydrogens_binding_over_the_electrons_mass_is_half_alpha_squared(
     step = energies[-1] - energies[-2]
     (pair,) = {C.energy_momentum(C.sides(C.vsum((a, b))))[0] for a, b in H.joined_pairs("leptons")}
     assert abs(step / pair - alpha ** 2 / 2) <= 1e-3 * alpha ** 2 / 2
+
+
+# ------------------------------------------------------------------------------------------------ run 2824
+# frames of light between the proton and the electron
+
+def test_the_links_have_one_neutral_frame_of_light_and_one_charged() -> None:
+    """A frame of light is a lone frame along a light-like direction of the links (CRY-1705). Without colour
+    (x_1 = x_2 = x_3) there are two such directions: n_4, which carries charge -1 (where the left-handed electron
+    lands), and n_1 + n_2 + n_3 - n_4, which carries none (where the neutrino lands). A Cartan direction of E8, the
+    photon's label (CRY-1932), is no root and adds nothing to a sum of roots."""
+    assert S.light_like_without_colour() == (FOURTH, THREE_LESS_FOURTH)
+    charge = lambda c: -Fraction(c[0] + c[1] + c[2], 3) - c[3]
+    assert charge(FOURTH) == -1 and charge(THREE_LESS_FOURTH) == 0
+    assert S.NEUTRAL_LIGHT == THREE_LESS_FOURTH
+
+
+def test_the_neutral_atom_on_the_links_is_nothing_or_neutral_light_whatever_light_is_between() -> None:
+    """The neutral atom is the proton with one electron root. With the left-handed one it lands on no link; with the
+    right-handed one on n_1 + n_2 + n_3 - n_4, the neutral frame of light itself. Any number of frames of neutral
+    light beside it leaves a multiple of that one direction: light-like, no charge, no mass. So the links, which read
+    hypercharge, weak isospin and colour, hold no mass and no scale for the neutral atom."""
+    for hand, base in (("left", (0, 0, 0, 0)), ("right", THREE_LESS_FOURTH)):
+        assert {k[2] for k in H.hydrogen_census(hand)} == {base}
+        for c in range(-2, 5):
+            f = H.atom_with_light(hand, c)
+            assert f["charge"] == 0 and f["mass squared"] == 0
+            assert f["landing"] == tuple(x + c * y for x, y in zip(base, S.NEUTRAL_LIGHT))
+
+
+def test_frames_of_neutral_light_on_the_charged_body_make_a_ladder() -> None:
+    """The proton with both roots of an electron (charge -1, n_1 + n_2 + n_3, mass^2 6) and c frames of neutral
+    light: mass^2 = 6 + 6 c (CRY-1705's recoil relation), speed against the day's time c/(c + 2), charge -1. One
+    frame: speed 1/3, 2/9 and 1/2, the charged lepton pair's numbers (ONE-550). A charged frame along n_4 gives
+    n_1 + n_2 + n_3 + n_4, where the lepton pair lands with no proton: the proton is minus one frame along n_4."""
+    for c in range(0, 6):
+        f = H.atom_with_light("pair", c)
+        assert f["mass squared"] == 6 + 6 * c and f["speed squared"] == Fraction(c, c + 2) ** 2 and f["charge"] == -1
+    one = H.atom_with_light("pair", 1)
+    assert (one["mass over twice the energy, squared"], one["clock"]) == (Fraction(2, 9), Fraction(1, 2))
+    (p,) = H.nucleon_landings("proton")
+    assert p == _neg(FOURTH)
 
 
 def main() -> int:

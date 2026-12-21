@@ -170,3 +170,22 @@ def threes(c: Sequence) -> int:
     s = Fraction(sum(c[:3]))
     assert s.denominator == 1
     return (int(s) + 1) % 3 - 1
+
+
+# ---- frames of light on the links (run 2824) --------------------------------------------------------------------------
+
+NEUTRAL_LIGHT = (1, 1, 1, -1)       # n_1 + n_2 + n_3 - n_4: light-like, no colour, no electric charge
+
+
+def light_like_without_colour() -> tuple[tuple, tuple]:
+    """the light-like directions of the links with x_1 = x_2 = x_3 = a, x_4 = d, least whole, first coordinate not
+    negative: 3 a^2 + d^2 = (3 a + d)^2 gives a = 0 or d = -a"""
+    found = []
+    for a in range(0, 3):
+        for d in range(-3, 4):
+            c = (a, a, a, d)
+            if any(c) and link_form(c, c) == 0 and (a, d) in ((0, 1), (1, -1)):
+                found.append(c)
+    assert all(link_form((a, a, a, d), (a, a, a, d)) != 0 or a == 0 or d == -a
+               for a in range(-3, 4) for d in range(-3, 4))
+    return tuple(found)

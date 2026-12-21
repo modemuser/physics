@@ -607,3 +607,14 @@ def hydrogen_census(electron: str) -> dict[tuple, int]:
             out[tuple(int(e8.inner(p, r)) for r in e), int(e8.inner(v, v)),
                 tuple(int(x) for x in still_five.links_of(v)), em] += 1
     return dict(out)
+
+
+def atom_with_light(electron: str, frames: int) -> dict:
+    """the proton's three quarks with an electron's root or roots ('left', 'right': the neutral atom; 'pair': both
+    roots, charge -1) and `frames` lone frames of neutral light (still_five.NEUTRAL_LIGHT) on the links (run 2824):
+    the landing, its electric charge and its reading against the day's time (still_five.day_frame)"""
+    from physics.modem.stack import still_five
+    base = {"left": (0, 0, 0, 0), "right": still_five.NEUTRAL_LIGHT, "pair": (1, 1, 1, 0)}[electron]
+    landing = tuple(a + frames * b for a, b in zip(base, still_five.NEUTRAL_LIGHT))
+    charge = -Fraction(landing[0] + landing[1] + landing[2], 3) - landing[3]
+    return {"landing": landing, "charge": charge, **still_five.day_frame(landing)}

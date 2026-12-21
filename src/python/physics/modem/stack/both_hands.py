@@ -166,3 +166,19 @@ def first_tick_apart(a: Sequence[int], b: Sequence[int]) -> tuple[int, int]:
     g = anchored_gaps(a, b)
     t = next(t for t in range(1, 31) if g[t])
     return t, 1 if g[t] > 0 else -1
+
+
+# ---- four classes kept in time and in a mirror (run 2851) --------------------------------------------------------------
+
+def mean_lead(a: Sequence[int], b: Sequence[int]) -> Fraction:
+    """the mean over the left hand's own period of the gap above its floor, the drift taken out: the right hand's
+    mean phase lead, in levels"""
+    period = own_turn.period(a)
+    w = _wiggle(a, b)
+    floor = min(w)
+    return Fraction(sum((x - floor) // period for x in w), period)
+
+
+def switch_class(a: Sequence[int], b: Sequence[int]) -> tuple:
+    """(the left frame's shape, the mean lead, the size of the partner's hand)"""
+    return role(a, b)[0], mean_lead(a, b), abs(partner_hand(a, b))

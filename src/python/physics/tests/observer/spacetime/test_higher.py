@@ -17,6 +17,7 @@ from physics.math.e8 import series as S
 from physics.observer.spacetime import higher as H
 from physics.data import planck as PL
 from physics.data import published as P
+from physics.data import pdg as PDG
 from physics.tests.targets import expected_failure, run_module
 
 HIGHER = (10, 11, 13, 14, 15, 16)
@@ -327,6 +328,56 @@ def test_the_shared_window_drifts_and_what_lands_through_the_whole_set_does_not(
     drifts = [H.window_drift(B) for B in H._others(LINKS_E16, 4) if len(set(B) & set(ours)) == 3]
     assert len(drifts) == 16 and len(set(drifts)) == 4
     assert all(sum(d[i] for d in drifts) == 0 for i in range(LINKS_E16))
+
+
+def test_the_sets_sharing_two_links_are_three_alike_groups_of_twelve() -> None:
+    """Run 2807. A set sharing two links with ours keeps a pair of our links, and the pair with the pair left over is
+    one of the three pairings of four (CRY-1620, Lean CRY-1692: the three directions of space). The 36 sets are three
+    groups of twelve, a group a pairing. A permutation of our four links keeps the links' Gram and carries the groups
+    into each other, so every reading of the landing (overlap, rank, cosines, the body's landed mass and speed) has
+    one value on all three: by the links alone the three groups weigh the same."""
+    groups = H.sets_by_pairing()
+    assert sorted(groups) == [((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2))]
+    assert [len(v) for v in groups.values()] == [12, 12, 12]
+    readings = {pairing: sorted(H.landing_readings(B) for B in sets) for pairing, sets in groups.items()}
+    assert len({tuple(v) for v in readings.values()}) == 1
+    assert len(set(readings[((0, 1), (2, 3))])) == 1                     # and one value inside a group
+    turn = (1, 2, 0, 3, 4, 5, 6, 7)                                       # our first three links turned
+    g = spacetime.link_gram(H.E16)
+    assert all(g[turn[i]][turn[j]] == g[i][j] for i in range(8) for j in range(8))
+    assert {tuple(sorted(turn[i] for i in B)) for B in groups[((0, 1), (2, 3))]} == set(groups[((0, 3), (1, 2))])
+
+
+def test_koides_two_thirds_has_no_place_in_fractions_on_three_links() -> None:
+    """Run 2807. For amounts a on three links (the links two sets sharing three have in common), with
+    Q = sum a^2/(sum a)^2: speed^2 = (3 Q - 1)/2 (run 2802), so Koide's Q = 2/3 is speed^2 = 1/2, the cone
+    3 sum a^2 = 2 (sum a)^2. No whole numbers but 0, 0, 0 lie on it, so no fractions do: 3 sum a^2 - 2 (sum a)^2 is
+    odd or twice an odd number unless a, b, c are all even, and then a/2, b/2, c/2 lie on it too. The measured
+    leptons do sit on the cone (data.pdg), so their amounts on three links are not counts."""
+    three = (0, 1, 2)
+    for a in ((1, 2, 3), (0, 1, 4), (5, -1, 2), (7, 7, 1)):
+        v = tuple(a) + (0,) * 5
+        q = Fraction(sum(x * x for x in a), sum(a) ** 2)
+        assert H.speed_squared_of(v, three) == (3 * q - 1) / 2
+        assert (H.koide_cone(a) == 0) == (H.speed_squared_of(v, three) == Fraction(1, 2))
+    assert H.whole_points_on_koides_cone(40) == ()
+    assert all(H.koide_cone((a, b, c)) % 4 != 0 for a in range(4) for b in range(4) for c in range(4)
+               if (a % 2, b % 2, c % 2) != (0, 0, 0))
+    roots = [math.sqrt(PDG.mass(x).value) for x in ("S003", "S004", "S035")]
+    q = sum(r * r for r in roots) / sum(roots) ** 2
+    assert abs((3 * q - 1) / 2 - 0.5) < 1e-4
+
+
+@expected_failure("run 2807: by the links alone the three groups of twelve are carried into each other by permutations "
+                  "of our links, so the landing gives the three one mass; what tells the generations apart in the "
+                  "package is the day sums F, F + 1, F + 2, F + 3 under the turn of four, on E8's side, and nothing "
+                  "ties a generation to a link or a pairing")
+def test_target_the_charged_leptons_mass_ratios_come_from_the_landing_on_the_pairings() -> None:
+    """Target (PDG, data.pdg): the masses of the muon and the tau over the electron's come from the landing of the
+    three groups of sets sharing two links, one group a family."""
+    m = H.family_masses_from_the_pairings()
+    assert abs(m[1] / m[0] - PDG.mass("S004").value / PDG.mass("S003").value) < 1e-3 * PDG.mass("S004").value / PDG.mass("S003").value
+    assert abs(m[2] / m[0] - PDG.mass("S035").value / PDG.mass("S003").value) < 1e-3 * PDG.mass("S035").value / PDG.mass("S003").value
 
 
 def test_content_along_the_one_new_link_is_light_there_and_cold_mass_here_and_meets_nothing() -> None:

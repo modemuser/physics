@@ -661,3 +661,38 @@ def weight_of_the_new_link_content(count: str, k: int = E16 - RANK, m: int = LIN
     if count == "by link":
         return (k - m) * landing_share(k, m)
     raise ValueError(count)
+
+
+# -- the sets sharing two links, by pairing; Koide's cone on three links (run 2807) -----------------------------------
+
+def sets_by_pairing(k: int = E16 - RANK, m: int = LINKS) -> dict[tuple[tuple[int, ...], tuple[int, ...]], list[tuple[int, ...]]]:
+    """the sets sharing two links with ours, by the pairing of our four links they keep: (the pair kept, the pair left
+    over), written with the smaller pair first"""
+    A = tuple(range(m))
+    out: dict[tuple[tuple[int, ...], tuple[int, ...]], list[tuple[int, ...]]] = {}
+    for B in _others(k, m):
+        kept = tuple(sorted(set(B) & set(A)))
+        if len(kept) == 2:
+            rest = tuple(sorted(set(A) - set(kept)))
+            out.setdefault((min(kept, rest), max(kept, rest)), []).append(tuple(B))
+    return dict(sorted(out.items()))
+
+
+def landing_readings(B: Sequence[int]) -> tuple[Fraction, ...]:
+    """what the landing says of a set B: its overlap with ours, the rank of its landing, its squared principal
+    cosines, and its body's landed mass squared (-<p, p>, p = P_A(T_B)) and squared speed"""
+    k = E16 - RANK
+    p = _project_k(k, _indicator(k, B), _ours())
+    return ((set_overlap(B), Fraction(landing_rank(B))) + principal_cosines_squared(B)
+            + (-_form_k(k, p, p), speed_squared_of(_indicator(k, B), _ours())))
+
+
+def koide_cone(a: Sequence[int | Fraction]) -> Fraction:
+    """3 sum a^2 - 2 (sum a)^2: zero exactly when Q = sum a^2/(sum a)^2 is 2/3"""
+    return 3 * sum((Fraction(x) * x for x in a), Fraction(0)) - 2 * sum((Fraction(x) for x in a), Fraction(0)) ** 2
+
+
+def whole_points_on_koides_cone(reach: int) -> tuple[tuple[int, int, int], ...]:
+    """the whole-number amounts (a, b, c), not all zero, from -reach to reach, on Koide's cone"""
+    r = range(-reach, reach + 1)
+    return tuple((a, b, c) for a in r for b in r for c in r if (a, b, c) != (0, 0, 0) and koide_cone((a, b, c)) == 0)

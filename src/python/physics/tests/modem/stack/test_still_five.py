@@ -12,6 +12,7 @@ import sys
 from collections import Counter
 from fractions import Fraction
 
+from physics import config
 from physics.math import e8
 from physics.modem import kind as P
 from physics.modem.stack import still_five as S
@@ -331,14 +332,62 @@ def test_a_join_of_two_frames_with_a_hand_into_a_frame_with_a_hand_is_half_a_tur
         assert allowed == {(0, 1, 1)}
 
 
-@expected_failure("run 2821: by the half turn alone, 300 of the 900 proton triples and 300 of the 840 neutron triples "
-                  "can still join two quarks into one of the twelve X-like roots (no hand, on a colour link), which "
-                  "joins the third into a lepton's root; nothing in the package forbids a frame on those twelve")
 def test_target_the_proton_does_not_collapse() -> None:
     """Target (PDG: no proton decay seen; lower bounds on its lifetime far above the universe's age): no chain of
-    allowed joins takes the three quarks of a nucleon to one root."""
+    allowed joins takes the three quarks of a nucleon to one root. Reached since run 2822 by a law put in, not
+    derived: joins keep the count of frames on colour links (config `joins_keep`). By the half turn alone 300 protons
+    and 300 neutrons collapse through the twelve X-like roots."""
     for label in ("proton", "neutron"):
         assert H.nucleons_that_can_collapse(label) == 0
+        with config.override(joins_keep="half turn"):
+            assert H.nucleons_that_can_collapse(label) == 300
+
+
+# ------------------------------------------------------------------------------------------------ run 2822
+# what a join keeps: the laws of the brackets
+
+def test_the_law_of_the_brackets_is_one_counted_put_in() -> None:
+    """Joins keep the vector (E8's bracket), the half turn (a frame with a hand is half a turn) and, put in as a law
+    as charge's conservation is, the count of frames on colour links: baryon number."""
+    assert config.get("joins_keep") == "baryon count"
+    assert config.setting("joins_keep").kind == "put in"
+    assert config.setting("joins_keep").alternatives == ("half turn",)
+
+
+def test_what_the_law_forbids_is_only_the_twelves_joins_with_two_quarks() -> None:
+    """All 6720 pairs of roots with product -1 (their sum a root). The half turn allows 3120. Of those, 360 change
+    the count of frames on colour links by one whole baryon, and every one of the 360 has one of the twelve X-like
+    roots in it, with two quarks or two antiquarks of the up type. The law forbids those and nothing else: 2760
+    joins stay, among them every join of a quark and an antiquark, every join that makes a gluon, the W or a ring
+    root, and the twelve's joins of an antiquark with a lepton."""
+    census = H.joins_census()
+    assert census["pairs"] == 6720 and census["half turn"] == 3120
+    assert census["count changed"] == 360 and census["count changed, none of the twelve in it"] == 0
+    assert census["allowed"] == 2760
+    with config.override(joins_keep="half turn"):
+        assert H.joins_census()["allowed"] == 3120
+    a, b = next(iter(H.joined_pairs("leptons")))
+    quark = next(r for r in ROOTS if P.particle(r).kind == (1, 1, 0))
+    anti = tuple(-x for x in quark)
+    gluon_partner = next(r for r in ROOTS if P.particle(r).kind == (-1, 1, 0) and e8.inner(quark, r) == -1)
+    assert H.join_allowed(quark, gluon_partner)
+    assert not H.join_allowed(quark, anti)                    # opposites: not a join into a root (they annihilate)
+
+
+def test_the_laws_keep_what_nature_keeps_in_the_neutrons_decay() -> None:
+    """Falling apart is a join read backwards. The neutron's decay keeps all three: a quark's frame becomes a
+    quark's, an electron's and an antineutrino's (the count +1 before and after), through the W (no hand, count 0)."""
+    w = next(r for r in ROOTS if S.links_of(r) == (-1, -1, -1, 2))          # the W of charge -1
+    electron = next(a for a, _ in H.joined_pairs("leptons"))
+    antinu = next(tuple(-x for x in nu) for nu in H.neutral_doublet_roots()
+                  if e8.inner(electron, tuple(-x for x in nu)) == -1
+                  and tuple(a + b for a, b in zip(electron, tuple(-x for x in nu))) == w)
+    assert H.join_allowed(electron, antinu)
+    down = next(r for r in ROOTS if P.particle(r).charge == Fraction(-1, 3) and P.particle(r).T3
+                and tuple(a - b for a, b in zip(r, w)) in set(ROOTS))
+    up = tuple(a - b for a, b in zip(down, w))
+    assert P.particle(up).charge == Fraction(2, 3) and H.join_allowed(up, w)
+    assert S.threes(S.links_of(down)) == S.threes(S.links_of(up)) + S.threes(S.links_of(w))
 
 
 def main() -> int:

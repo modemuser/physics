@@ -511,8 +511,62 @@ def joins_without_a_hand() -> set:
     return out
 
 
+def join_allowed(a, b) -> bool:
+    """whether two frames may join into one (run 2822): their sum is a root (product -1, E8's bracket keeps the
+    vector); the half turn (the hands of the two and of the join are not one or three in number); and, under config
+    `joins_keep` = 'baryon count', the count of frames on colour links is kept: threes(a) + threes(b) = threes(a + b)
+    as whole numbers"""
+    from physics import config
+    from physics.math import e8
+    from physics.modem import kind
+    from physics.modem.stack import still_five
+    a, b = tuple(int(x) for x in a), tuple(int(x) for x in b)
+    if e8.inner(a, b) != -1:
+        return False
+    s = tuple(x + y for x, y in zip(a, b))
+    if sum(abs(kind.particle(r).hand) for r in (a, b, s)) % 2:
+        return False
+    if config.get("joins_keep") == "baryon count":
+        t = [still_five.threes(still_five.links_of(r)) for r in (a, b, s)]
+        return t[0] + t[1] == t[2]
+    return True
+
+
+def joins_census() -> dict[str, int]:
+    """all pairs of roots with product -1, counted by the laws of the brackets"""
+    from physics import config
+    from physics.math import e8
+    from physics.modem import kind
+    from physics.modem.stack import still_five
+    roots = [tuple(int(x) for x in r) for r in e8.ROOTS]
+    hand = {r: abs(kind.particle(r).hand) for r in roots}
+    count = {r: still_five.threes(still_five.links_of(r)) for r in roots}
+    twelve = {r for r in roots if kind.particle(r).kind == (0, 1, 1)}
+    out = {"pairs": 0, "half turn": 0, "count changed": 0, "count changed, none of the twelve in it": 0, "allowed": 0}
+    law = config.get("joins_keep") == "baryon count"
+    for i, a in enumerate(roots):
+        for b in roots[:i]:
+            if e8.inner(a, b) != -1:
+                continue
+            s = tuple(x + y for x, y in zip(a, b))
+            out["pairs"] += 1
+            if (hand[a] + hand[b] + hand[s]) % 2:
+                continue
+            out["half turn"] += 1
+            changed = count[a] + count[b] != count[s]
+            out["count changed"] += changed
+            out["count changed, none of the twelve in it"] += changed and not ({a, b, s} & twelve)
+            out["allowed"] += not (law and changed)
+    return out
+
+
 def nucleons_that_can_collapse(label: str) -> int:
-    """how many nucleons have a chain of joins to one root in which two frames with a hand join only into a frame
-    without one (the half turn): the first join must be a frame without a hand; the second, that frame with the
-    third quark, gives the lepton's root"""
-    return len({i for i, _, h in _nucleon_join_list(label) if h == 0})
+    """how many nucleons have a chain of two allowed joins (join_allowed) to one root: two of the quarks into a
+    root, that root with the third"""
+    n = 0
+    for triples in nucleon_sums(label).values():
+        for f in triples:
+            n += any(join_allowed(f[i], f[j]) and
+                     join_allowed(tuple(x + y for x, y in zip(f[i], f[j])), f[3 - i - j])
+                     for i in range(3) for j in range(i))
+    return n

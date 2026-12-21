@@ -1,6 +1,8 @@
 # Run 2839: light's two states looked for in the map
 
-**Searched first.** The registry five times (polarisation, helicity, spin of light, two states of light, photon;
+## Searched first
+
+The registry five times (polarisation, helicity, spin of light, two states of light, photon;
 the third and fourth found nothing). Read in full: CRY-650 (run 1676: the helicity state of two lights is forced
 by J_z = 0 and a source of definite parity, on E12's walkers; a light there is a left-handed walker with the
 antiparticle of a right-handed one or the reverse, the two kinds exchanged by parity; the superposition of the
@@ -17,10 +19,14 @@ cosine 1/4. NEW relative to CRY-1930: the eight directions sorted by what they p
 alone; two on nothing of colour or the corners). NEW relative to ONE-569: the two orders of the halves and their
 opening and closing along the stack. NEW relative to CRY-650: its pair of walkers put on the map.
 
-**Tested, and why.** The owner: light has exactly two states, exchanged by a mirror; find what in the map could
+## Tested, and why
+
+The owner: light has exactly two states, exchanged by a mirror; find what in the map could
 be the two. Three lines: the clock of two, the eight directions, the two halves; then the target as a test.
 
-**Predicted before running** (by hand, before the probe).
+## Predicted before running
+
+(by hand, before the probe).
 (1) The clock of two's pair q, q' is not light's two states: the two span the plane of the day vector and u2,
 products 12, 3, 12 for 3q (from |q|^2 = 4/3 and the parts 5/6 and 1/2 of ONE-454), sum along the day vector,
 difference along u2, and q' pushes on neutral roots. HELD, exactly.
@@ -34,7 +40,9 @@ independent states. HELD. Not predicted: that one order opens and the other clos
 (5) A guess made on the way: the tick's fifteenth power is the mirror a -> -a. FAILED: it is not (the tick keeps
 the day vector); a -> -a is no power of the tick.
 
-**Results.** Eight tests ok, one expected failure (tests/modem/stack/test_halves_turn.py; modem.stack.halves_turn).
+## Results
+
+Eight tests ok, one expected failure (tests/modem/stack/test_halves_turn.py; modem.stack.halves_turn).
 1. The clock of two. 3q' = tick on 3q, back after two ticks. <3q,3q> = <3q',3q'> = 12, <3q,3q'> = 3: cosine 1/4
    = 1 - 2 (3/8). 3q + 3q' = -b, 3q - 3q' = 3 u2. Lengths^2 by clock for both: 15/2 (kept), 9/2 (reversed), 0, 0.
    <q', r> = <q, s r>, s the reflection in u2: q' reads the charge of a root's weak partner. Equal to the charge
@@ -55,11 +63,15 @@ the day vector); a -> -a is no power of the tick.
    there: exactly two orders and a mirror. What is missing: something that tells the two orders apart for a root
    they meet while both push as the charge with one sign. A second direction cannot do it (one line only).
 
-**Slips.** The tests were written after a probe script had shown the numbers, so apart from the missing module
+## Slips
+
+The tests were written after a probe script had shown the numbers, so apart from the missing module
 none was seen red for its content; the predictions above were made by hand before the probe. The count in
 result 4 was probed for one sign pairing at a time (30 and 30) and asserted for both together (60).
 
-**Limits.** "Push" is the product with a root; for a pair of halves two readings were tried (the sum; lower less
+## Limits
+
+"Push" is the product with a root; for a pair of halves two readings were tried (the sum; lower less
 upper) and the second is this run's own choice of reading, not forced. The eight directions of the null
 direction are taken as the eight of E8's space (CRY-1930, by hand); the stack's own mirror (k steps up against k
 steps down) was not coded: it would give two states with the same push, but whether that is two states of one

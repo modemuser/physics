@@ -1,6 +1,8 @@
 # Run 2837: which pairs of halves carry the direction that reads charge
 
-**Searched first.** `registry.py find charge direction light halves` and `find photon quadratic pairs weights
+## Searched first
+
+`registry.py find charge direction light halves` and `find photon quadratic pairs weights
 charge squared`. Found: ONE-569 (run 2836: two halves are a day of nothing; its expected failure "the map does not
 say which pairs carry the direction that reads charge" is the question here); ONE-064 (6Q as five chronon pairs
 and the W three times); ONE-454 (the charge vector q = T3 + Y, the W on the clock of two); ONE-566 (a neutral ring
@@ -10,13 +12,16 @@ direction with whole weights sort by sort (which sorts hold 3q alone, the least 
 alone without the W); new relative to ONE-560: the squares sort by sort and the fifth form, which appears only
 when the lepton doublet is split. No record has the squares of a sort of pairs.
 
-**Tested, and why.** The owner: light must push on electric charge alone; a pair of halves {a, -a} pushes on a
+## Tested, and why
+
+The owner: light must push on electric charge alone; a pair of halves {a, -a} pushes on a
 root r by <a, r>. Which sets of pairs, with which whole weights, carry the direction that reads charge? Two
 counts: by squares F_K(r) = sum over the pairs of the sort K of <a, r>^2 (a pair has no sense), and as a
 direction (each pair in one sense). Ten sorts: the nine kinds, the lepton doublets split into charged and
 neutrino. Code: `modem/stack/halves_charge.py`; tests `tests/modem/stack/test_halves_charge.py`.
 
-**Predicted before running.**
+## Predicted before running
+
 (a) With weights that are not negative no combination of squares is the charge squared (a sum of squares that is
     nothing on the chargeless roots needs every pair along q, and q is not a root). Held.
 (b) The squares of the sorts are a few forms only, and the charge squared needs the lepton doublet split; with
@@ -28,7 +33,9 @@ neutrino. Code: `modem/stack/halves_charge.py`; tests `tests/modem/stack/test_ha
 No prediction was made for the halves with one sign (result 3) or for the count of the half-lights (five); the
 predictions were made in the head before the probes, not written down first.
 
-**Results.** All exact, whole numbers (fractions only in the weights).
+## Results
+
+All exact, whole numbers (fractions only in the weights).
 1. The squares. F_K(r) is one number on each sort of r (table in the test). All ten add to 60 on every root.
    The left-handed charged leptons' and the neutrinos' squares differ on the lepton doublets (10 and 4), the quark
    doublets (4 and 6, by charge) and the twelve (0 and 10, by charge).
@@ -61,13 +68,17 @@ predictions were made in the head before the probes, not written down first.
 
 Tests: 8 ok, 2 expected failures; 7 seconds.
 
-**Slips.** The probes were run before the tests were written, and the module before the test file; the tests
+## Slips
+
+The probes were run before the tests were written, and the module before the test file; the tests
 were then seen red only with the module set aside (import fails), and one more time on a misnamed variable in the
 test. A first probe pruned its search by the order of the frames and could have missed sums; the module's search
 does not prune. Probe files in a shared scratch folder were overwritten by another run; they were redone in a
 folder of their own.
 
-**Limits.** "In one sense" is taken as given: nothing here says what gives a pair its sense (which half is at the
+## Limits
+
+"In one sense" is taken as given: nothing here says what gives a pair its sense (which half is at the
 lower level is the natural candidate, not tested) or which set of pairs light is. The fifteen for the quark
 doublets is a lower bound by four whole numbers and one set found; the sets were not counted. The eight sets of
 four sorts are the least ones; larger sets were not listed. Sorts were not split further (the quark doublets by

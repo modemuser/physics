@@ -38,6 +38,10 @@ speed^2 = (m Q - 1)/(m - 1), Q = sum a^2/(sum a)^2. On three links Q = 2/3 is sp
 the mass. First try: does any landing move at that speed? The whole body of a set sharing s of m links (m up to 39),
 and a sum of j of a set's own links: no hit. The landings have Q = 49/169, 29/98, 7/25 on four links.
 
+## Slips
+
+None recorded at the time.
+
 ## Limits and what is still put in
 
 - The 53 sets sharing two links or fewer: their new links also land cold, and by the mass law they weigh 124/3. That

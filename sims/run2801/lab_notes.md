@@ -1,4 +1,4 @@
-# Run 2801: which side's code a result really runs
+# Run 2801: which side's code a finding really runs
 
 Tool `tools/machine_use.py`, tests `tools/test_machine_use.py` (written first, seen red, then green). Branch `machine-use`.
 

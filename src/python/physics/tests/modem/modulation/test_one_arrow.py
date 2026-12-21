@@ -178,12 +178,18 @@ def test_target_boltzmann_the_count_approaches_equilibrium() -> None:
 
 
 def test_a_high_start_has_no_arrow() -> None:
-    """From a high start (240 chronons at random on the 64 x 64 raster) the counts stay within five per cent of the
-    start's in both directions: the same rules, no arrow; the arrow of the source is the start's."""
+    """From a high start (240 chronons at random on the 64 x 64 raster) the counts run alike in both directions: the
+    means of K forward and backward lie within two per cent of the start's of each other (0.9 per cent passing both
+    ways, 0.6 fusing both ways) and every K within six per cent of the start's (fusing both ways, since run 2853 on any
+    root, falls 232 to 223 forward and to 219 backward, as many fuse): the same rules, no arrow; the arrow of the
+    source is the start's."""
     for meet in BOTH:
         c = _counts(lambda: _high(meet))
         k0 = c[0][0]
-        assert all(abs(c[t][0] - k0) <= 0.05 * k0 for t in c), meet
+        forward = [c[t][0] for t in c if t > 0]
+        backward = [c[t][0] for t in c if t < 0]
+        assert abs(sum(forward) / len(forward) - sum(backward) / len(backward)) <= 0.02 * k0, meet
+        assert all(abs(c[t][0] - k0) <= 0.06 * k0 for t in c), meet
 
 
 def test_the_counts_on_the_start() -> None:
@@ -351,8 +357,9 @@ def test_a_cp_even_start_makes_no_excess() -> None:
 def test_which_meetings_break_baryon_number() -> None:
     """Sakharov's first condition is met by a meeting: B is not linear in the roots (math.kind.invariants), and on a
     gas of 400 (3000 for light) over 24 ticks it changes under the turning meeting, as (a, b) -> (-b, -a) does for a
-    quark meeting a lepton (1/3 -> -1/3; predicted), and under both passings (not predicted); fusion, fusion both ways
-    and annihilation to light keep it."""
+    quark meeting a lepton (1/3 -> -1/3; predicted), under both passings (not predicted) and, since fusion makes any
+    root (run 2853), under fusion and fusion both ways: a quark and a lepton become one root; annihilation to light
+    keeps it."""
     broken = set()
     for meet in EVERY:
         p = MP.BothWaysRaster(32, 'ii')
@@ -363,7 +370,7 @@ def test_which_meetings_break_baryon_number() -> None:
             p.step()
             if MP.baryon_number(p) != b0:
                 broken.add(meet)
-    assert broken == {True, 'pass', 'pass_both'}
+    assert broken == {True, 'pass', 'pass_both', 'fuse', 'fuse_both'}
 
 
 def test_c_alone_is_broken_by_the_hop_and_cp_is_kept() -> None:

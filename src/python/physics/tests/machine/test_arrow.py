@@ -286,7 +286,8 @@ def test_the_forced_meetings_do_something() -> None:
 def test_hydrogen_fusing_both_ways_splits_at_the_next_tick() -> None:
     """The cost of fusing both ways: hydrogen fuses at its first tick, its fused root does not hop on the next (its bit
     is 0), so it is alone on its partner's pixel and splits back; then the two part and do not meet again in 24 ticks.
-    On the fusing gas two fifths of the splits in 60 ticks come one tick after the fusion (87 of 218)."""
+    On the fusing gas about two thirds of the splits in 60 ticks come one tick after the fusion (620 of 912; two fifths,
+    87 of 218, while fusion made only roots of one wave, until run 2853)."""
     h = _hydrogen(MP.BothWaysRaster, 'fuse_both')()
     seen = []
     for _ in range(N):
@@ -305,7 +306,7 @@ def test_hydrogen_fusing_both_ways_splits_at_the_next_tick() -> None:
         for j in np.nonzero(~was & p.on)[0]:
             total += 1
             first += p.t - born.pop(int(j)) == 1
-    assert (first, total) == (87, 218)
+    assert (first, total) == (620, 912)
 
 
 def test_the_old_rules_are_kept() -> None:

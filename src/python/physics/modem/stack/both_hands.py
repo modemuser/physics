@@ -236,8 +236,8 @@ def meetings_in_a_day(a: Sequence[int], b: Sequence[int], rule: str) -> int:
 
 def first_fusion(a: Sequence[int], b: Sequence[int], phase: int, ticks: int = 150, size: int = 256):
     """A left electron a and its joining frame h = b - a alone on one pixel of a raster (size pixels a side) at tick
-    `phase` of the day, stepped forward with the fusion meeting (what it may make: config.fusion_makes): (the tick
-    after the start at which they fuse, the root shown, read at tick zero), or None if they do not within `ticks`."""
+    `phase` of the day, stepped forward with the fusion meeting (any root, run 2853): (the tick after the start at
+    which they fuse, the root shown, read at tick zero), or None if they do not within `ticks`."""
     import numpy as np
     from physics.modem.screen import raster_meetings
     ra = _raster()

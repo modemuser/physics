@@ -141,11 +141,13 @@ def test_the_visible_roots_add_to_one_root_at_every_tick() -> None:
 
 def test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing() -> None:
     """At every tick of the gas, for every hidden chronon j and its mate i fused at that tick: the two hidden roots
-    (tick-0 frame) and minus the root i shows add to the zero vector, a + b + (-c) = 0, the closed vertex; the root
-    made is of one wave (a W, a gluon or a ring root). A seesaw closes the same way, r + (-r) = 0: p + e and n + nu
-    on every slot."""
+    (tick-0 frame) and minus the root i shows add to the zero vector, a + b + (-c) = 0, the closed vertex. Since run
+    2853 fusion makes any root (<a, b> = -1), not only one of one wave (a W, a gluon or a ring root): on the gas some
+    roots made carry a steady part, a day that does not add to nought. A seesaw closes the same way, r + (-r) = 0:
+    p + e and n + nu on every slot."""
     p = _gas()
     fused = 0
+    steady = 0
     for _ in range(60):
         p.step()
         assert p.off_t is not None and p.mate is not None and p.hid is not None
@@ -153,9 +155,9 @@ def test_a_hidden_pair_and_the_opposite_of_what_it_made_add_to_nothing() -> None
         i = p.mate[j]
         c0 = E.at_tick_zero_arr(p.root[i], p.t)
         assert bool((E.R[p.hid[i]] + E.R[p.hid[j]] - E.R[c0] == 0).all())
-        assert {L.name(P.particle(e8.ROOTS[int(c)])) for c in c0} <= {"W", "gluon", "ring"}
+        steady += int((E.PURE[c0] == 0).sum())
         fused += len(j)
-    assert fused > 200
+    assert fused > 200 and steady > 0
     for k in S.all_slots():
         assert S.proton(k) + S.electron(k) == e8.Root((0,) * len(e8.ROOTS[0]))
         assert S.neutron(k) + S.neutrino(k) == e8.Root((0,) * len(e8.ROOTS[0]))

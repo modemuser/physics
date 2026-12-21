@@ -213,14 +213,6 @@ def _make_defaults() -> dict[str, Setting]:
             alternatives=("found",),
         ),
         Setting(
-            name="fusion_makes",
-            value="one wave only",
-            meaning="What the raster's fusion may make (modem.screen.raster_meetings.Raster, meet = 'fuse'; run 2852): 'one wave only' (two become one when a + b is a root of one wave only, the 28 roots with no steady part: the W pair, the gluons, the ring; CRY-973, run 2715) or 'any root' (two become one whenever <a, b> = -1, so a + b is a root; steady parts add, and the arrow of fusion reaches the steady part: an electron's switch e_L + h -> e_R)",
-            kind="put in",
-            used_by=("modem.screen.raster_meetings.Raster",),
-            alternatives=("any root",),
-        ),
-        Setting(
             name="meeting_by_demodulation",
             value="off",
             meaning="The meeting read as demodulation (run 2781, modem.demodulation.meeting): where two chronons v1, v2 meet, the modem reads their joined day g(v1) + g(v2) = g(v1 + v2) back into sets of roots with that day and sets the machine's state to every one of them, each with the weight of its ordered assignments to the two chronons (the obvious or all: no outcome chosen). 'off' (the machine closed: nothing rewritten, the state after is the state before; the engines keep meeting_rules), 'energy kept' (sets of two roots: the forced energy <v, v> = 2 a root kept, 2k = 4) or 'any count' (sets of 0 to 3 roots: the day alone, which reads only the sum). The price: the number of roots out is not in the day; 'energy kept' takes it from the forced energy, a law used as a rule",
@@ -1991,7 +1983,7 @@ def _prices() -> dict[str, NumberClass]:
         "hydrogen_scale": NumberClass("switch"),
         "gravity_full_turn": NumberClass("modem", 2 * math.pi, "2 pi (one full turn)"),
         "ring_place_set_aside": NumberClass("whole", 0, "0: one of the ring's five places"),
-        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "joins_keep", "chronons_meeting", "meeting_rules", "fusion_makes", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "body_one_sign", "body_co_moving", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order", "meeting_adds_place", "first_creation_reading", "density_to_shares",
+        **{n: NumberClass("switch") for n in ("body_reads_own_field", "moving_source_reading", "lens_plane", "link_order", "joins_keep", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "coupling_per_light", "light_heading", "chronon_placement", "antibody_reading", "one_exchange_amplitude", "body_one_sign", "body_co_moving", "place_merge", "modem_placement", "net_potential", "coulomb_attraction", "jaynes_1s_target", "place_order", "meeting_adds_place", "first_creation_reading", "density_to_shares",
                                                "observer_directions_continuous", "walk_turn_in_clock",
                                                "turn_inside_each_possibility", "tick_element", "one_i", "echo_surface", "echo_reflectivity", "spinning_exterior",
                                                "reading_direction_is_hopf_image")},

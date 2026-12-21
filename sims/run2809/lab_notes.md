@@ -28,3 +28,12 @@ muon the wrong way round. At a quarter a tick that would be 16 and 256 against 1
 with the patterns kept.
 
 **Limits.** Five rules only. Reading A's order of the generations on the ring is a put-in.
+
+**Added the same day: the ladder against Koide (scratch, by hand and in digits; a guide).** Square roots of the
+masses 1 : y : y^3 (steps of one and two units). Koide's Q = 2/3 fixes y = 0.24657: tau/muon 16.45 (measured 16.82),
+muon/electron 270.6 (measured 206.77). With y = 1/4, a halving of the amplitude a tick: Q = 0.6635, ratios 16 and
+256. With y from the measured tau/muon: Q = 0.6692, muon/electron 282.8. So the ladder has Koide's value to half a
+per cent at y = 1/4 and misses muon/electron by a quarter: the measured steps are in ratio 1.889, not 2. Equal steps
+give 22.96 and 22.96. Brannen's form with 2/9 radian gives 206.770 and 16.818. By hand: Q = <a^2>/(3 <a>^2), so
+Q = 2/3 is <a^2> = 2 <a>^2, the spread equal to the mean; for a bit carried on a share p of ticks <a^2>/<a>^2 = 1/p,
+so it is p = 1/2, and the read-out's mean square bit over the 240 roots and thirty ticks is 1/2.

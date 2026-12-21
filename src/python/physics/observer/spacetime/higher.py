@@ -602,3 +602,27 @@ def landings_on_a_box(B: Sequence[int], reach: int) -> dict[str, int]:
         if all(x.denominator == 1 for x in p):
             hits[p] = hits.get(p, 0) + 1
     return {"on_ours": sum(hits.values()), "places_of_ours": len(hits), "most_on_one": max(hits.values())}
+
+
+# -- where two sets can meet (run 2805) -------------------------------------------------------------------------------
+# A place of the eight-link lattice is a whole-number sum of the eight links; the links are independent, so it has one
+# writing. A place of a set is one whose coefficients sit on the set's links.
+
+def _places_on_a_box(S: Sequence[int], reach: int, k: int = E16 - RANK) -> set[tuple[int, ...]]:
+    out: set[tuple[int, ...]] = set()
+    for c in itertools.product(range(-reach, reach + 1), repeat=len(S)):
+        p = [0] * k
+        for i, x in zip(S, c):
+            p[i] = x
+        out.add(tuple(p))
+    return out
+
+
+def common_places_on_a_box(A: Sequence[int], B: Sequence[int], reach: int) -> int:
+    """counted: the places of A with every coefficient from -reach to reach that are also places of B"""
+    return len(_places_on_a_box(A, reach) & _places_on_a_box(B, reach))
+
+
+def share_of_common_places(A: Sequence[int], B: Sequence[int], reach: int) -> Fraction:
+    """common_places_on_a_box over the places of A on the box"""
+    return Fraction(common_places_on_a_box(A, B, reach), len(_places_on_a_box(A, reach)))

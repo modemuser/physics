@@ -16,6 +16,7 @@ from physics.math.alphabet import BETH, DALETH
 from physics.math.e8 import series as S
 from physics.observer.spacetime import higher as H
 from physics.data import planck as PL
+from physics.data import published as P
 from physics.tests.targets import expected_failure, run_module
 
 HIGHER = (10, 11, 13, 14, 15, 16)
@@ -326,6 +327,39 @@ def test_the_shared_window_drifts_and_what_lands_through_the_whole_set_does_not(
     drifts = [H.window_drift(B) for B in H._others(LINKS_E16, 4) if len(set(B) & set(ours)) == 3]
     assert len(drifts) == 16 and len(set(drifts)) == 4
     assert all(sum(d[i] for d in drifts) == 0 for i in range(LINKS_E16))
+
+
+def test_two_link_sets_have_places_in_common_only_on_their_window() -> None:
+    """Run 2805. The eight links are independent (their Gram has an inverse), so a place of the eight-link lattice has
+    one writing, and a place of two sets at once is a whole sum of the links they share. Counted on a box (every
+    coefficient from -3 to 3): of a set's 7^4 places, 7^s are also places of a set sharing s links. Any two of the
+    sixteen sets sharing three links with ours share two or three links with each other. The share of common places
+    falls as the box grows. So bodies of two different sets have no place to meet, outside a sheet."""
+    assert spacetime.det(spacetime.link_gram(H.E16)) != 0
+    ours = (0, 1, 2, 3)
+    assert {s: H.common_places_on_a_box(ours, B, 3) for s, B in
+            ((3, (0, 1, 2, 4)), (2, (0, 1, 4, 5)), (1, (0, 4, 5, 6)), (0, (4, 5, 6, 7)))} == {3: 343, 2: 49, 1: 7, 0: 1}
+    sixteen = [B for B in H._others(LINKS_E16, 4) if len(set(B) & set(ours)) == 3]
+    shared = sorted({len(set(B) & set(C)) for B in sixteen for C in sixteen if B != C})
+    assert shared == [2, 3]
+    assert all(H.common_places_on_a_box(B, C, 2) == 5 ** len(set(B) & set(C)) for B in sixteen[:4] for C in sixteen[4:8])
+    assert H.share_of_common_places(ours, (0, 1, 2, 4), 3) == Fraction(1, 7)
+    assert H.share_of_common_places(ours, (0, 1, 2, 4), 5) == Fraction(1, 11)
+    assert H.share_of_common_places((0, 1, 2, 4), (0, 1, 2, 4), 3) == 1          # a set meets itself everywhere
+
+
+@expected_failure("run 2805: two different sets have no common places outside a sheet, so another set's content passes "
+                  "through ours and through the other sets'; but each set has every one of its own places in common "
+                  "with itself, and with equal content in every set and the law the same both ways (run 2804) its own "
+                  "gas stops on its own gas as ours does. Nothing in the package makes another set's content pass "
+                  "through itself, so most of the dark mass would stay with the gas (CRY-931 found the same for "
+                  "shadows of our matter)")
+def test_target_in_colliding_clusters_the_mass_goes_with_the_galaxies_not_the_gas() -> None:
+    """Target (Clowe et al. 2006, data.published: bullet_cluster_mass_gas_offset_significance): in the merging cluster
+    1E0657-558 the centre of the total mass is displaced from the gas, where most of the ordinary matter is. The
+    package's dark matter passes through itself as well as through ours."""
+    assert P.value("bullet_cluster_mass_gas_offset_significance") > 5
+    assert H.share_of_a_sets_content_that_stops_on_itself() == 0
 
 
 def _planck_dark_to_ordinary() -> tuple[float, float]:

@@ -17,7 +17,9 @@ from physics.modem import kind as P
 from physics.modem.stack import still_five as S
 from physics.observer.particles import hand_pairing as H
 from physics.observer.spacetime import higher as HI
-from physics.tests.targets import run_module
+from physics.observer.particles import composites as C
+from physics.observer.particles import quark_angle as QA
+from physics.tests.targets import expected_failure, run_module
 
 ROOTS = [tuple(int(x) for x in r) for r in e8.ROOTS]
 THREE, FOURTH, THREE_LESS_FOURTH = (1, 1, 1, 0), (0, 0, 0, 1), (1, 1, 1, -1)
@@ -100,6 +102,96 @@ def test_a_joined_pair_is_our_time_and_with_its_neutrino_twice_three_links() -> 
             three = tuple(x + y for x, y in zip(pair, S.links_of(nu)))
             assert three == (2, 2, 2, 0) and H.link_speed_squared(three) == Fraction(1, 9)
             assert tuple(x + y for x, y in zip(later, S.turned(S.links_of(nu)))) == (2, 2, 2, 0)
+
+
+# ------------------------------------------------------------------------------------------------ run 2817
+# the whole table, and the day's own time
+
+def test_the_whole_table_of_roots_on_links() -> None:
+    """All 240 roots: x_4 = -2 T_3 and x_1 + x_2 + x_3 = 3 (T_3 - Y), the three sharing that sum by colour. By what
+    they land on (the first three sorted): 22 rows; nothing is left over."""
+    for r in ROOTS:
+        p, c = P.particle(r), S.links_of(r)
+        assert c[3] == -2 * p.T3 and c[0] + c[1] + c[2] == 3 * (p.T3 - p.Y), (r, c)
+    table = S.table()
+    assert sum(table.values()) == 240 and len(table) == 22
+    by_landing = Counter()
+    for (kind, charge, landing), n in table.items():
+        by_landing[landing] += n
+    assert by_landing[(0, 0, 0, 0)] == 20                      # the neutral ring roots: on no link
+    assert by_landing[(0, 0, 1, 0)] == 30 == by_landing[(-1, 0, 0, 0)]      # one of the three links: charge -+1/3
+    assert by_landing[(0, 1, 1, 0)] == 15 == by_landing[(-1, -1, 0, 0)]     # two of the three: charge -+2/3
+    assert by_landing[(-1, 0, 1, 0)] == 6                      # the gluons: one link less another
+    assert by_landing[(1, 1, 1, 0)] == 5 == by_landing[(-1, -1, -1, 0)]     # the right-handed charged leptons
+    assert by_landing[(0, 0, 0, 1)] == 10 == by_landing[(1, 1, 1, -1)]      # the left-handed leptons
+
+
+def test_in_the_days_frame_energy_is_hypercharge_and_momentum_is_weak_isospin() -> None:
+    """The day vector, the one direction the tick keeps, lands on 5 (n_1 + n_2 + n_3): the machine's own time is the
+    sum of three links, not of four. Read against it a root has time part -Y (on all 240), and a root without colour
+    is -Y (n_1 + n_2 + n_3) + T_3 (n_1 + n_2 + n_3 - 2 n_4): its space part is its weak isospin, reversed by every
+    tick, its speed |T_3/Y| and its mass squared 6 (Y^2 - T_3^2) = 6 Q (Y - T_3)."""
+    assert S.links_of(S.day_vector()) == (5, 5, 5, 0)
+    for r in ROOTS:
+        p, c = P.particle(r), S.links_of(r)
+        f = S.day_frame(c)
+        assert f["time"] == -p.Y
+        if p.colour == (0, 0, 0):
+            assert c == tuple(-p.Y * a + p.T3 * b for a, b in zip((1, 1, 1, 0), (1, 1, 1, -2)))
+            assert f["space"] == tuple(p.T3 * b for b in (1, 1, 1, -2))
+            assert S.day_frame(S.turned(c))["space"] == tuple(-x for x in f["space"])
+            assert f["mass squared"] == 6 * (p.Y ** 2 - p.T3 ** 2) == 6 * p.charge * (p.Y - p.T3)
+            if p.Y:
+                assert f["speed squared"] == (p.T3 / p.Y) ** 2
+
+
+def test_in_the_days_frame_the_neutrino_brings_the_pair_to_rest_as_by_the_sides() -> None:
+    """Against the day's time the links say what the sides say (ONE-545, ONE-546). The right-handed charged lepton
+    is at rest; the left-handed one and the neutrino are light; left plus right moves at a third of light's speed,
+    with mass over twice the energy squared 2/9 and clock 1/2, there and back with the tick; with any neutral member
+    of the doublet added it is at rest. The sides' speed^2 (D/E)^2 is the same number on the pair, the right hand
+    alone and the three."""
+    add = lambda *cs: tuple(sum(x) for x in zip(*cs))
+    for a, b in H.joined_pairs("leptons"):
+        la, lb = S.links_of(a), S.links_of(b)
+        assert S.day_frame(lb)["speed squared"] == 0 and S.day_frame(la)["speed squared"] == 1
+        pair = S.day_frame(add(la, lb))
+        assert (pair["speed squared"], pair["mass over twice the energy, squared"], pair["clock"]) == \
+            (Fraction(1, 9), Fraction(2, 9), Fraction(1, 2))
+        assert S.day_frame(S.turned(add(la, lb)))["space"] == tuple(-x for x in pair["space"])
+        e, d = C.energy_momentum(C.sides(C.vsum((a, b))))
+        assert Fraction(d * d, e * e) == pair["speed squared"]
+        assert C.energy_momentum(C.sides(b))[1] == 0
+        for nu in H.neutral_doublet_roots():
+            assert S.day_frame(S.links_of(nu))["speed squared"] == 1
+            assert S.day_frame(add(la, lb, S.links_of(nu)))["speed squared"] == 0
+            assert C.energy_momentum(C.sides(C.vsum((a, b, nu))))[1] == 0
+
+
+def _quarks_in_the_days_frame() -> str:
+    add = lambda *cs: tuple(sum(x) for x in zip(*cs))
+    parts = []
+    for sector in ("up", "down"):
+        (f,) = {(("speed squared", d["speed squared"]), ("mass squared", d["mass squared"]))
+                for d in (S.day_frame(add(S.links_of(a), S.links_of(b))) for a, b in H.joined_pairs(sector))}
+        f = dict(f)
+        parts.append(f"{sector}: speed^2 {f['speed squared']}, mass^2 {f['mass squared']} against measured "
+                     f"r^2/2 = {QA.triple(sector, 'common').r ** 2 / 2:.4f}")
+    return ("run 2817: against the day's time a quark's left and right roots of one colour add to a light-like "
+            "(up) or space-like (down) sum of links: " + "; ".join(parts))
+
+
+@expected_failure(_quarks_in_the_days_frame)
+def test_target_the_quark_pairs_amplitudes_come_from_the_links_in_the_days_frame() -> None:
+    """Target (PDG, the quark masses run to one scale): the clock (E - p)/(E + p) of a quark pair on the links, read
+    against the day's time, is the squared amplitude r^2/2 of its sector's wheel, within 3 of its PDG errors, as the
+    charged leptons' 1/2 is."""
+    add = lambda *cs: tuple(sum(x) for x in zip(*cs))
+    for sector in ("up", "down"):
+        t = QA.triple(sector, "common")
+        for a, b in H.joined_pairs(sector):
+            clock = S.day_frame(add(S.links_of(a), S.links_of(b)))["clock"]
+            assert clock is not None and abs(float(clock) - t.r ** 2 / 2) <= 3 * t.r * t.r_err, sector
 
 
 def main() -> int:

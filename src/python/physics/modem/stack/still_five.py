@@ -122,3 +122,43 @@ def turned(c: Sequence) -> tuple[Fraction, Fraction, Fraction, Fraction]:
 def link_form(c: Sequence, d: Sequence) -> Fraction:
     """the links' form 1 - J: sum c_i d_i - (sum c)(sum d)"""
     return sum((Fraction(x) * Fraction(y) for x, y in zip(c, d)), Fraction(0)) - Fraction(sum(c)) * Fraction(sum(d))
+
+
+# ---- the whole table, and the day's own time (run 2817) ---------------------------------------------------------------
+
+THREE_LINKS = (Fraction(1), Fraction(1), Fraction(1), Fraction(0))     # n_1 + n_2 + n_3: a fifth of the day vector
+
+
+def table() -> dict[tuple, int]:
+    """(kind, electric charge, landing) -> how many of the 240 roots, the landing with its first three coordinates
+    sorted (which of the three links is the colour's)"""
+    from collections import Counter
+    from physics.modem import kind as K
+    out: Counter = Counter()
+    for r in e8.ROOTS:
+        r = tuple(int(x) for x in r)
+        p, c = K.particle(r), links_of(r)
+        out[p.kind, p.charge, tuple(int(x) for x in sorted(c[:3])) + (int(c[3]),)] += 1
+    return dict(out)
+
+
+def day_frame(c: Sequence) -> dict:
+    """a sum of links read against the day's time, n_1 + n_2 + n_3: its time part tau (c = tau (n_1 + n_2 + n_3) +
+    space), the space part, speed^2 = <space, space>/(6 tau^2), mass^2 = -<c, c>, mass^2/(4 E^2) with E^2 = 6 tau^2,
+    and the clock (1 - u)/(1 + u) when the speed u is a fraction below one (else None)"""
+    import math
+    c = tuple(Fraction(x) for x in c)
+    norm = link_form(THREE_LINKS, THREE_LINKS)                      # -6
+    tau = link_form(c, THREE_LINKS) / norm
+    space = tuple(x - tau * y for x, y in zip(c, THREE_LINKS))
+    m2 = -link_form(c, c)
+    out = {"time": tau, "space": space, "mass squared": m2, "speed squared": None,
+           "mass over twice the energy, squared": None, "clock": None}
+    if tau:
+        e2 = -norm * tau * tau
+        u2 = link_form(space, space) / e2
+        out["speed squared"], out["mass over twice the energy, squared"] = u2, m2 / (4 * e2)
+        if 0 <= u2 < 1:
+            u = Fraction(math.isqrt(u2.numerator), math.isqrt(u2.denominator))
+            out["clock"] = (1 - u) / (1 + u) if u * u == u2 else None
+    return out

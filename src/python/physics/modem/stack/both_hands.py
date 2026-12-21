@@ -135,3 +135,34 @@ def partner_hand(a: Sequence[int], b: Sequence[int]) -> int:
     za, zb = light_hand.harmonic(a, 1), light_hand.harmonic(b, 1)
     conjugate = (za[0], za[4], za[3], za[2], za[1])
     return light_hand.sign_of_imaginary(light_hand.times(zb, conjugate))
+
+
+# ---- the start of the day as an arrow (run 2850) -----------------------------------------------------------------------
+
+def reversal_point(g) -> int:
+    """the tick s about which a mirror reads the day backwards: bit t of g(r) is bit s - t of r, on every root"""
+    from physics.math import e8
+    from physics.modem.readout import bits
+    from physics.modem.stack import halves_mirror
+    points = set(range(30))
+    for r in e8.ROOTS:
+        x, y = bits(tuple(int(v) for v in r)), bits(halves_mirror.apply(g, r))
+        points = {s for s in points if all(y[t] == x[(s - t) % 30] for t in range(30))}
+        if len(points) <= 1:
+            break
+    (s,) = points
+    return s
+
+
+def anchored_gaps(a: Sequence[int], b: Sequence[int]) -> tuple[int, ...]:
+    """the right hand's level less the left hand's at ticks 0 .. 30, both at level 0 at the day's start"""
+    from physics.modem.stack import halves_apart
+    return halves_apart.gaps(tuple(a), tuple(b), 0, 30)
+
+
+def first_tick_apart(a: Sequence[int], b: Sequence[int]) -> tuple[int, int]:
+    """counted forward from the day's start: the first tick at which the two hands are at different levels, and
+    the sign of the gap then"""
+    g = anchored_gaps(a, b)
+    t = next(t for t in range(1, 31) if g[t])
+    return t, 1 if g[t] > 0 else -1

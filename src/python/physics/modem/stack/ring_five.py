@@ -283,3 +283,16 @@ def corner_thirds(v: Sequence) -> int:
     """the corners' total modulo three as 0, +1 or -1, signed as the count of frames on colour links
     (still_five.threes): the baryon count read on the pentagon"""
     return {0: 0, 1: 1, 2: -1}[(-sum(address(v)[4:])) % 3]
+
+
+# ---- a ring root passed from one body to another (run 2835) -----------------------------------------------------------
+
+def passed(a: Sequence[int], b: Sequence[int], h: Sequence[int]) -> tuple[tuple, tuple, Fraction]:
+    """h leaves a and joins b: (a - h, b + h, the change of the two's energy by the clocks)"""
+    after_a = tuple(x - y for x, y in zip(a, h))
+    after_b = tuple(x + y for x, y in zip(b, h))
+    before = 6 * (e8.inner(a, a) + e8.inner(b, b))
+    after = 6 * (e8.inner(after_a, after_a) + e8.inner(after_b, after_b))
+    if not on_no_link(h):
+        raise ValueError("only a vector on no link leaves the links' part of the energy alone")
+    return after_a, after_b, Fraction(after - before)

@@ -2,7 +2,7 @@
 
 A D5 of E8 is the set of roots perpendicular to an A3 (40 roots); its span is the A3's perpendicular space. It holds the
 standard model, the gluons and the W's (the eight roots meeting none of the five chronons, CRY-1675) and the hypercharge
-Y = (1/6) sum chi_i (observer.light), exactly when its A3 lies among the roots perpendicular to all of them. So: every
+Y = (1/6) sum chi_i (the hypercharge of math.kind), exactly when its A3 lies among the roots perpendicular to all of them. So: every
 A3 in that pool, its D5, the D5's orbits on the 240 (by its reflections), the copies carried by the A3's reflections.
 Put in: nothing here.
 """
@@ -123,8 +123,8 @@ def sixteens(pair) -> list[frozenset]:
 
 
 def charges(orbit) -> list[Fraction]:
-    from physics.observer import light
-    return [Fraction(light.light_charge(r)) for r in orbit]
+    from physics.math import kind
+    return [Fraction(kind.particle(r).charge) for r in orbit]
 
 
 def copy_sets(pair) -> list[list[frozenset]]:

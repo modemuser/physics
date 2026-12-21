@@ -50,8 +50,8 @@ def sixteens() -> list[frozenset]:
 
 
 def charges(orbit) -> list[Fraction]:
-    from physics.observer import light
-    return [Fraction(light.light_charge(r)) for r in orbit]
+    from physics.math import kind
+    return [Fraction(kind.particle(r).charge) for r in orbit]
 
 
 def opposite_pairs() -> int:
@@ -142,8 +142,8 @@ def mean_charges_of_copies() -> list[tuple[Fraction, ...]]:
 
 def storey_sixteens_mean_charges() -> list[Fraction]:
     """the mean electric charges of the sixteens of the tower's own E5 storey (the parabolic W(E5), nodes 1 to 5)"""
-    from physics.tests.math.test_universe_count import _parabolic_d5
-    g = _parabolic_d5()
+    from physics.math import e8
+    g = e8.parabolic_group(range(1, 6))
     seen: set = set()
     out = []
     for r in ROOTS:

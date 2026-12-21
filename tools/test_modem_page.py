@@ -31,6 +31,10 @@ Every number the page shows is the package's, recomputed here:
                      physics.modem.screen.quasicrystal, and each chronon's part on the screen and in the window;
         demodulation the counts read back: (E, Q) = 30 (alpha, omega), u = tanh phi;
   (s) the screen's figure lives on the modem page, not on the named laws (the owner, 17 Dec: "it should go on the modem page");
+  (p) the pair (21 Dec): beside the one root's day, a root and its opposite shown together, each ticking its own day, and
+      a third row for their sum: the second half's root is the first's negated (a root of E8 again), its bits are the
+      package's readout.bits of that root and are the first half's negated at every tick, and the sum is zero at all
+      thirty ticks; the three rows are drawn by the strip's own drawing, on the page's one clock, with no control;
   (i) with a browser: every canvas carries ink for a reader who asks for less motion (a still, full picture).
 
     python3 tools/test_modem_page.py            builds into a temporary site and checks it
@@ -220,6 +224,51 @@ def check_route(d: dict, page: str) -> None:
             g = r["bits"][d["machine"]["strip_cell_tick"][t]]
             assert abs(Fraction(r["f"], 30) + r["coil"]["re"][t * pt] - g) < 1e-5
             assert sum(b - a for a, b in zip(r["places"][T], r["places"][T + 1])) == g
+
+
+PAIR_ROWS = ("a frame", "its opposite", "their sum")
+
+
+def check_pair(d: dict, page: str) -> None:
+    """The pair view: a root and its opposite, each ticking its own day, and their sum, thirty zeros.
+    The second half's bits are the package's (readout.bits of the negated root), the first half's negated at every
+    tick; the page draws the three rows with the strip's own drawing, on the one clock, and adds no control."""
+    assert "pair" in d, "the page's data carries the pair"
+    pr, roots = d["pair"], d["machine"]["roots"]
+    idx = {tuple(r): i for i, r in enumerate(ROOTS)}
+    assert len(pr["opposite"]) == len(pr["sum"]) == len(ROOTS) == 240
+    for i, rt in enumerate(ROOTS):
+        j = pr["opposite"][i]
+        neg = tuple(-int(x) for x in rt)
+        assert j == idx[neg] and j != i and pr["opposite"][j] == i, i          # the opposite is a root, and its opposite is the root
+        a, b = readout.bits(tuple(rt)), readout.bits(neg)
+        assert tuple(roots[i]["bits"]) == a and tuple(roots[j]["bits"]) == b, i  # each half's day is the package's
+        assert len(a) == len(b) == tick.DAY == 30
+        assert all(b[t] == -a[t] for t in range(30)), i                          # negated at every tick
+        assert pr["sum"][i] == [a[t] + b[t] for t in range(30)] == [0] * 30, i   # thirty zeros
+        assert roots[i]["f"] + roots[j]["f"] == 0 and (roots[j]["E"], roots[j]["Q"]) == (roots[i]["E"], roots[i]["Q"]), i   # day sums opposite, the same ticks empty
+    assert any(any(roots[i]["bits"]) for i in range(240)), "the halves turn while the sum stands at zero"
+    assert pr["rows"] == list(PAIR_ROWS)
+    # the page: one canvas for the pair, right under the one root's strip, labelled, with no control of its own
+    body = re.search(r"<section[^>]*id='layer-machine'.*?</section>", page, re.S).group(0)
+    canvases = re.findall(r"<canvas id='([^']+)'", body)
+    assert "mp-pair" in canvases, "the page offers a pair view"
+    assert canvases[canvases.index("mp-strip") + 1] == "mp-pair", canvases
+    cv = re.search(r"<canvas id='mp-pair'([^>]*)>", body).group(1)
+    assert "role='img'" in cv and all(w in cv for w in PAIR_ROWS), "the pair's canvas is labelled with its three rows"
+    # the script: the three rows by the strip's own drawing, from the data, inside the rings' drawing (the one clock)
+    js = page.split("<script id='modem-js'>", 1)[1]
+    assert "function drawDay(" in js, "one drawing for one day"
+    rings = js.split("function drawRings()", 1)[1].split("\n  function ", 1)[0]
+    assert rings.count("drawDay(") == 2 and "days.forEach(" in rings, "the strip and the pair's rows are drawn by the same code"
+    assert js.count("function drawDay(") == 1 and js.count(".strip_cell_tick[") == 1, "one drawing of a day, not a copy"
+    assert '"mp-pair"' in rings and "D.pair.opposite[st.root]" in rings and "D.pair.sum[st.root]" in rings
+    assert "D.pair.rows" in rings, "the rows' names come with the data"
+    assert not re.search(r"\.map\(\s*\(?\w+\)?\s*=>\s*-", rings), "the script negates nothing: the opposite's bits come in"
+    # the one root's view is as it was: the strip reads its cells through the exported indexing, one clock loop
+    assert "r.bits[m.strip_cell_tick[tt]]" in js and js.count("requestAnimationFrame(frame)") == 2
+    css = open(os.path.join(ROOT, "visuals", "modem", "modem.css"), encoding="utf-8").read()
+    assert re.search(r"\.mp-pair\{[^}]*height:", css), "the pair's canvas has its height"
 
 
 def check_marks(page: str) -> None:
@@ -558,7 +607,8 @@ def main() -> int:
                      ("rings", lambda: check_rings(d, page)),
                      ("beta", lambda: check_beta(d, page)),
                      ("first bit", lambda: check_first_bit(d, page)),
-                     ("route", lambda: check_route(d, page)), ("marks", lambda: check_marks(page)),
+                     ("route", lambda: check_route(d, page)), ("pair", lambda: check_pair(d, page)),
+                     ("marks", lambda: check_marks(page)),
                      ("two", lambda: check_two(d)), ("bar", lambda: check_bar(page)),
                      ("panels", lambda: check_panels(page)),
                      ("modulation panel", lambda: check_modulation_panel(d)),

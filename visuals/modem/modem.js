@@ -107,16 +107,27 @@
       x.fillText(WD[g > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"], narrow ? 4 : bx, narrow ? by + 34 : by + 62); x.textAlign = "center";
     }
     // the day's strip: the bits so far
-    const [y, w2, h2] = fit(document.getElementById("mp-strip")), cell = w2 / DAY;
-    const m = D.machine;
+    const [y, w2, h2] = fit(document.getElementById("mp-strip"));
+    drawDay(y, r, t, C, 0, w2, h2);
+    // the pair: this root, its opposite and their sum, each a day drawn as the strip is, on the same tick
+    const [z, w3, h3] = fit(document.getElementById("mp-pair")), rows = D.pair.rows, band = h3 / rows.length, lab = 16;
+    const days = [r, M.roots[D.pair.opposite[st.root]], { bits: D.pair.sum[st.root] }];
+    days.forEach((day, k) => {
+      z.fillStyle = C.fg; z.font = "12px sans-serif"; z.textAlign = "left"; z.fillText(rows[k], 2, k * band + 12);
+      drawDay(z, day, t, C, k * band + lab, w3, band - lab);
+    });
+  }
+  // one day of bits up to tick t: a cell a tick, its bit under it, the tick's cell framed; top and h2 place the band
+  function drawDay(y, r, t, C, top, w2, h2) {
+    const m = D.machine, cell = w2 / DAY;
     r.bits.forEach((_, tt) => {
       const gg = r.bits[m.strip_cell_tick[tt]];
       y.fillStyle = bitCol(gg, C); y.globalAlpha = tt <= t ? (gg === 0 ? 0.35 : 1) : 0.08;
-      y.fillRect(tt * cell + 1, 4, cell - 2, h2 - 24); y.globalAlpha = 1;
-      if (tt <= t) { y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "center"; y.fillText(gg > 0 ? "+" + gg : String(gg), tt * cell + cell / 2, h2 - 6); }
-      if (tt <= t && Math.abs(gg) === 2) { y.fillStyle = C.fg; y.beginPath(); y.moveTo(tt * cell + cell / 2 - 4, 0); y.lineTo(tt * cell + cell / 2 + 4, 0); y.lineTo(tt * cell + cell / 2, 6); y.fill(); }
+      y.fillRect(tt * cell + 1, top + 4, cell - 2, h2 - 24); y.globalAlpha = 1;
+      if (tt <= t) { y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "center"; y.fillText(gg > 0 ? "+" + gg : String(gg), tt * cell + cell / 2, top + h2 - 6); }
+      if (tt <= t && Math.abs(gg) === 2) { y.fillStyle = C.fg; y.beginPath(); y.moveTo(tt * cell + cell / 2 - 4, top); y.lineTo(tt * cell + cell / 2 + 4, top); y.lineTo(tt * cell + cell / 2, top + 6); y.fill(); }
     });
-    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 2, cell - 1, h2 - 20);
+    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, top + 2, cell - 1, h2 - 20);
   }
 
   // ---------- turning a point of space for the pictures ----------

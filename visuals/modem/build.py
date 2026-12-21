@@ -67,6 +67,8 @@ WALK_GRID = 32                    # momenta a direction for the walk (twelve ste
 STAGE_TURN_PER_TICK = 0.2         # the 3D view turns 0.2 rad (about 11 degrees) a tick about time's axis
 STAGE_KIND_ORDER = (4, 3, 2, 1, 0)   # the kinds in turn by links shared with ours: all (ours itself), a sheet, a line,
                                      # a point, none; each time round the next stage of each kind
+PAIR_ROWS = ("a frame", "its opposite", "their sum")   # the pair's three rows (21 Dec); labels only, kept here beside
+                                                      # the data they name (paper/site-words.tex has no key for them yet)
 NAME_PREFERENCE = ("e^c", "L", "Q", "u^c", "d^c", "W", "gluon", "ring")
 CLAIMS = {"bits": "CRY-1508", "parts": "CRY-1893", "classes": "CRY-1588", "projection": "CRY-1583",
           "links": "CRY-1620", "e12": "CRY-1656", "tick12": "CRY-1057", "coxeter": "CRY-053", "coil": "CRY-830",
@@ -291,6 +293,15 @@ def _depth() -> dict:
             "tick": {"angle": src["tick"]["angle"], "hidden_angle": src["tick"]["hidden_angle"], "next": nxt, "lit": lit}}
 
 
+def _pair(roots: list[tuple]) -> dict:
+    """A root and its opposite: for each root the index of its negative (a root again), and the sum of the two days,
+    tick by tick, from the package's readout.bits of each half: thirty zeros while both halves turn."""
+    idx = {r: i for i, r in enumerate(roots)}
+    opposite = [idx[tuple(-x for x in r)] for r in roots]
+    total = [[a + b for a, b in zip(readout.bits(r), readout.bits(roots[opposite[i]]))] for i, r in enumerate(roots)]
+    return {"opposite": opposite, "sum": total, "rows": list(PAIR_ROWS)}
+
+
 def compute() -> dict:
     roots = [tuple(r) for r in ROOTS]
     rings = _tick_rings()
@@ -386,7 +397,7 @@ def compute() -> dict:
     for u in (u_read, Fraction(1, 3), Fraction(-3, 5)):
         ident.append({"u": str(u), "theta": _r(P.theta_of_u(float(u))), "phi": _r(P.phi_of_u(float(u)))})
     return {
-        "screen": screen_d, "depth": _depth(), "stack": stack_d, "walk": _walk(), "stages": _stages(),
+        "pair": _pair(roots), "screen": screen_d, "depth": _depth(), "stack": stack_d, "walk": _walk(), "stages": _stages(),
         "machine": {"next": nxt, "day": tick.DAY, "tick_order": int(tick.tick_order()), "rings_meet": math.lcm(2, 3, 5), "per_tick": PER_TICK, "beta": beta, "strip_cell_tick": list(range(tick.DAY)), "beta_ring": beta_ring,
                     "shapes": [{"carrier": q, "corners": len(mach_roots[0]["rings"][str(q)]),
                                 "step_degrees": str(Fraction(360, len(mach_roots[0]["rings"][str(q)]))),
@@ -577,6 +588,7 @@ def render(d: dict) -> str:
     <p class='mp-read' id='mp-read-machine'></p>
     <canvas id='mp-rings' class='mp-canvas mp-rings'></canvas>
     <canvas id='mp-strip' class='mp-strip'></canvas>
+    <canvas id='mp-pair' class='mp-pair' role='img' aria-label='{html.escape(", ".join(PAIR_ROWS), quote=True)}'></canvas>
     <p>{sw_html('mp.beta_p', n_roots=len(m['roots']))} <span class='mp-formula'>g<sub>t</sub>(α) = ⟨α, β<sub>t</sub>⟩,
        β<sub>t</sub> = w<sup>−t</sup>θ.</span> {sw_html('mp.beta_ring', n=m['beta_ring'])}</p>
     <p>{sw_html('mp.console_p', n_roots=len(m['roots']))}</p>

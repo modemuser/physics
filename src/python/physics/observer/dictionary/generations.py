@@ -152,3 +152,59 @@ def joining_roots(right: str, left: str) -> dict:
 def down_doublet() -> tuple:
     """the neutral doublet root on the set-aside pair"""
     return ("L", "0", tuple(sorted(set_aside())))
+
+
+def in_generation(p) -> bool:
+    """a root with a hand of one of the three generations: one place in G, or a pair inside G"""
+    G = set(places())
+    return p.hand != 0 and ((len(p.places) == 1 and p.places[0] in G) or (len(p.places) == 2 and set(p.places) <= G))
+
+
+def b_minus_l_misfit(member) -> float:
+    """the largest miss of the best Cartan direction for B - L = (4Y - X)/5 (math.kind) on the roots `member` picks;
+    0 when B - L is a Cartan charge on them"""
+    import numpy as np
+    from physics.math import kind as P
+    fam = [p for p in P.all_particles() if member(p)]
+    A = np.array([p.root for p in fam], dtype=float)
+    w = np.array([float(P._bl_on_family(p)) for p in fam])
+    lam = np.linalg.lstsq(A, w, rcond=None)[0]
+    return float(np.abs(A @ lam - w).max())
+
+
+def lepton_coupling(lefts, rights) -> dict:
+    """{name of the doublet root h: the matrix eps(L_i, h) where e_j - L_i = h} with E8's bracket signs"""
+    import numpy as np
+    from physics.math import kind as P
+    from physics.observer import dictionary as D
+    from physics.modem.screen.feynman import eps
+    out: dict = {}
+    for a, l in enumerate(lefts):
+        for b, r in enumerate(rights):
+            h = tuple(y - x for x, y in zip(l, r))
+            if _colourless_root(h):
+                q = P.particle(h)
+                out.setdefault((D.name(q), str(q.charge), q.places), np.zeros((len(lefts), len(rights)), int))[a, b] = eps(l, h)
+    return out
+
+
+def _left_electron(pair) -> Root:
+    (p,) = [p for p in _left_electrons() if p.places == tuple(sorted(pair))]
+    return p.root
+
+
+def old_families_coupling() -> dict:
+    """reading A's four families (k0 = 0): L({j, 0}) against e(k), j, k = 1..4"""
+    return lepton_coupling([_left_electron((0, j)) for j in (1, 2, 3, 4)], [_right_electron(k) for k in (1, 2, 3, 4)])
+
+
+def generations_coupling() -> dict:
+    return lepton_coupling([_left_electron(pair_of(g)) for g in places()], [_right_electron(g) for g in places()])
+
+
+def old_families_masses(values) -> list:
+    """singular values of sum_h v_h M_h over reading A's six doublet roots, the values in the order of the dict"""
+    import numpy as np
+    Ms = list(old_families_coupling().values())
+    M = sum(v * m for v, m in zip(values, Ms))
+    return sorted(np.linalg.svd(M.astype(float), compute_uv=False))

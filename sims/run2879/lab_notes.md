@@ -31,3 +31,10 @@ one entry each; the assertion was fixed, nothing in the physics moved.
 
 Not switched over: the dictionary's fermion_roots and the old neutrino target still use reading A. The count of three
 neutrinos rests on naming the other seven neutral doublet roots apart (an expected failure says they are light).
+
+## Results, second part: the switchover held (ONE-614)
+
+Before switching math.kind.in_family over, B - L was probed: linear on reading A's four families, on no direction on
+the three generations (miss 1/3). Read with the bracket signs: reading A's doublet roots couple two different families
+(masses in equal pairs for any values); the generations' one root gives three equal masses. The switchover is held;
+the owner is told.

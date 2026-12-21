@@ -100,6 +100,47 @@ def test_target_the_seven_other_neutral_doublet_roots_are_heavier_than_half_the_
     assert not m.other_light_neutral_doublets(), _seven()
 
 
+def test_old_families_masses_come_in_equal_pairs_for_any_doublet_values() -> None:
+    """Found (run 2879): in reading A every doublet root joins one family's left electron to ANOTHER family's right
+    electron, never its own (six roots, one for each pair of the four families: the 6 of SU(4), SO(10) x SU(4) of E8);
+    so for any values on the six roots the four masses come in two equal pairs. The bracket's own antisymmetry: the
+    root of the paired shapes (1 + 2 + 2, 2 + 1) met since run 2851."""
+    import random
+    m = _g()
+    Ms = m.old_families_coupling()
+    assert len(Ms) == 6 and all(int(abs(M).trace()) == 0 for M in Ms.values())
+    rnd = random.Random(2879)
+    for _ in range(20):
+        s = m.old_families_masses([rnd.uniform(-1, 1) for _ in range(6)])
+        assert abs(s[0] - s[1]) < 1e-9 and abs(s[2] - s[3]) < 1e-9
+
+
+def test_the_generations_masses_from_their_one_doublet_root_are_equal() -> None:
+    """Found (run 2879): in the generations one doublet root joins every left electron to its own right electron,
+    with bracket signs -1, 1, -1: three equal masses; a ladder needs more than the bracket with one root."""
+    import numpy as np
+    m = _g()
+    (M,) = m.generations_coupling().values()
+    assert np.array_equal(abs(M), np.eye(3, dtype=int))
+
+
+def _bl() -> str:
+    m = _g()
+    return (f"B - L = (4Y - X)/5 is a Cartan charge on reading A's four families (miss "
+            f"{m.b_minus_l_misfit(lambda p: __import__('physics.math.kind', fromlist=['x']).in_family(p, 0)):.0e}) and on "
+            f"no direction on the three generations (miss {m.b_minus_l_misfit(m.in_generation):.3f}): by hand, the ring "
+            "part of X would need x_g = 1/5 on each generation place for the 10s and x_i + x_j = -3/5 on their pairs for "
+            "the 5bars; the up joining through the antineutrino roots is where lepton number would change")
+
+
+@expected_failure(_bl)
+def test_target_b_minus_l_is_a_cartan_charge_on_the_generations() -> None:
+    """Target (established: B - L is kept at every vertex of the Standard Model): on the three generations B - L is
+    linear in the root, so every bracket keeps it."""
+    m = _g()
+    assert m.b_minus_l_misfit(m.in_generation) < 1e-9, _bl()
+
+
 def main() -> int:
     return run_module(globals())
 

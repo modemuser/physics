@@ -157,7 +157,11 @@ class Raster(E.Raster):
             # what they were, and the one hidden counts the ticks since, so a step back splits the sum again.  What hid held before
             # (an earlier fusion of either, not yet woken) goes under, kept by the one hidden (run 2715).
             c = REFL[rb, ra]                                                 # a + b where <a,b> = -1
-            minus = (pr == -1) & (PURE[c] > 0)
+            from physics import config
+            if config.get("fusion_makes") == "any root":
+                minus = pr == -1                                             # any root: steady parts add (run 2852)
+            else:
+                minus = (pr == -1) & (PURE[c] > 0)
             pr = _where_mask_i32(minus, -1, 0)
             i1, i2 = ia[minus], ib[minus]
             assert self.hid is not None and self.on is not None and self.age is not None and self.mate is not None

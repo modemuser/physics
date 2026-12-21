@@ -69,20 +69,37 @@ def test_target_the_composition_gives_the_lepton_ratios() -> None:
     assert m.composed_ratio_miss() < 1e-4
 
 
-def _square() -> str:
-    return _m().why_not_the_square()
-
-
 def _phase() -> str:
     return _m().why_not_the_partners_phase()
 
 
-@expected_failure(_square)
-def test_target_the_square_is_the_two_hands() -> None:
-    """Target: the square from the machine: the mass the product of the left hand's wheel and the right hand's,
-    each read on the switches (M = T_L T_R), not Koide's square put in."""
+def test_two_halves_in_one_sense_give_the_square() -> None:
+    """The square read as the electron's two halves (the owner's picture; a guess at what the square means): each half
+    turns the wheel T, the mass is M = T_1 T_2^dagger. Same sense: T T^dagger, the masses |lambda_k|^2, Koide's
+    square."""
     m = _m()
-    assert m.square_from_the_hands(), _square()
+    same = m.halves_mass(Fraction(2, 9), -1, -1)
+    assert all(abs(x - y * y) < 1e-12 for x, y in zip(same, m.wheel(Fraction(2, 9))))
+
+
+def test_a_mirrored_half_gives_two_plus_one() -> None:
+    """Opposite senses: T T-bar, the masses lambda_k lambda_-k: one equal pair, the bracket's shape again."""
+    m = _m()
+    assert m.equal_pairs(m.halves_mass(Fraction(2, 9), 1, -1)) == 1
+
+
+def test_the_conjugate_half_runs_in_the_same_sense() -> None:
+    """The second half (the CP images of the partners) goes round in the first half's sense, P^-1, for all ten: the
+    tick is linear (W(-x) = -W(x)), so CP keeps the sense; a parity mirror would reverse it."""
+    m = _m()
+    assert {m.half_senses(a) for a in m.electrons()} == {(-1, -1)}
+
+
+def test_target_the_square_is_the_two_halves() -> None:
+    """Target: the square from the machine: the masses of the two halves, each half's sense read on the switches,
+    equal the wheel's squares, and give PDG's m_mu/m_e and m_tau/m_mu within 1e-4."""
+    m = _m()
+    assert m.square_from_the_hands() and m.halves_ratio_miss() < 1e-4
 
 
 @expected_failure(_phase)

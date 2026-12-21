@@ -29,3 +29,10 @@ amplitude was called open in chat before the run; koide_table already derives it
 
 The square is put in (Koide's form). The composition reproduces the table's numbers; its news is the source of each
 piece.
+
+## Results, second part: the square as two halves (ONE-616)
+
+The owner: write the square as a guess at what it means. Probed first: the tick's sense on the partners, on the
+switch roots (no clean first return) and on the negated partners (P^-1, as the partners). The square read as M = T_1
+T_2^dagger: same sense gives the squares, opposite gives the 2 + 1. The expected failure of the square was restated as
+the two halves and reached. Predicted: same sense on the CP images (linearity): held.

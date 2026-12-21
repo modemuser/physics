@@ -570,3 +570,40 @@ def nucleons_that_can_collapse(label: str) -> int:
                      join_allowed(tuple(x + y for x, y in zip(f[i], f[j])), f[3 - i - j])
                      for i in range(3) for j in range(i))
     return n
+
+
+# ---- the hydrogen atom as frames on the stack (run 2823) ---------------------------------------------------------------
+
+def _hydrogen_parts(electron: str) -> list[tuple]:
+    """(the electron's roots, ...) for 'left' (the left-handed root), 'right' (the right-handed one) or 'pair'
+    (a charged lepton's left and right roots, joined_pairs)"""
+    pairs = sorted(joined_pairs("leptons"))
+    if electron == "left":
+        return [(a,) for a in sorted({a for a, _ in pairs})]
+    if electron == "right":
+        return [(b,) for b in sorted({b for _, b in pairs})]
+    assert electron == "pair", electron
+    return [tuple(p) for p in pairs]
+
+
+def hydrogen_vectors(electron: str) -> list[tuple]:
+    """the proton's three quarks (their sum, nucleon_sums) with the electron's frames, with nothing between: the
+    vectors of E8 they add to, over every proton and every electron"""
+    return [tuple(sum(x) for x in zip(p, *e)) for p in sorted(nucleon_sums("proton")) for e in _hydrogen_parts(electron)]
+
+
+def hydrogen_census(electron: str) -> dict[tuple, int]:
+    """(products of the proton's sum with the electron's roots, length^2 of the total, its landing on the links, its
+    (energy, momentum) by the sides) -> how many"""
+    from collections import Counter
+    from physics.math import e8
+    from physics.modem.stack import still_five
+    from physics.observer.particles import composites
+    out: Counter = Counter()
+    for p in sorted(nucleon_sums("proton")):
+        for e in _hydrogen_parts(electron):
+            v = tuple(sum(x) for x in zip(p, *e))
+            em = tuple(int(x) for x in composites.energy_momentum(composites.sides(v))) if any(v) else (0, 0)
+            out[tuple(int(e8.inner(p, r)) for r in e), int(e8.inner(v, v)),
+                tuple(int(x) for x in still_five.links_of(v)), em] += 1
+    return dict(out)

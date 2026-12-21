@@ -13,6 +13,7 @@ from collections import Counter
 from fractions import Fraction
 
 from physics import config
+from physics.data import codata
 from physics.math import e8
 from physics.modem import kind as P
 from physics.modem.stack import still_five as S
@@ -388,6 +389,64 @@ def test_the_laws_keep_what_nature_keeps_in_the_neutrons_decay() -> None:
     up = tuple(a - b for a, b in zip(down, w))
     assert P.particle(up).charge == Fraction(2, 3) and H.join_allowed(up, w)
     assert S.threes(S.links_of(down)) == S.threes(S.links_of(up)) + S.threes(S.links_of(w))
+
+
+# ------------------------------------------------------------------------------------------------ run 2823
+# the hydrogen atom as frames on the stack
+
+def test_a_proton_and_a_left_handed_electron_leave_the_links() -> None:
+    """The proton's three quarks and a left-handed electron land on no link (neutral, no colour): all that is left
+    lies in the ring. As a vector of E8 it is nothing (the two on the same pair of ring places, 10 of 100), a neutral
+    ring root that moves one ring place to another (sharing one place, 60), or of length^2 4 (no place shared, 30).
+    By the sides it never moves."""
+    census = H.hydrogen_census("left")
+    assert {k[2] for k in census} == {(0, 0, 0, 0)} and {k[3][1] for k in census} == {0}
+    assert {(k[0], k[1]): n for k, n in census.items()} == {((-2,), 0): 10, ((-1,), 2): 60, ((0,), 4): 30}
+
+
+def test_a_proton_and_a_right_handed_electron_are_a_neutrino() -> None:
+    """With the right-handed electron the proton lands on n_1 + n_2 + n_3 - n_4, where the neutrino lands, and in 30
+    of the 50 cases the four frames add to a neutrino's root of E8: electron capture's shape."""
+    census = H.hydrogen_census("right")
+    assert {k[2] for k in census} == {THREE_LESS_FOURTH}
+    assert {(k[0], k[1]): n for k, n in census.items()} == {((-1,), 2): 30, ((0,), 4): 20}
+    neutrinos = set(H.neutral_doublet_roots())
+    assert all(v in neutrinos for v in H.hydrogen_vectors("right") if e8.inner(v, v) == 2)
+
+
+def test_hydrogen_with_the_whole_electron_is_at_rest_by_both_readings() -> None:
+    """The proton with a charged lepton's left and right roots, five frames: on the links n_1 + n_2 + n_3, at rest
+    against the day's time; by the sides momentum 0. Its energy by the sides (and so its mass, at rest) is
+    42 + 12 (<p, a> + <p, b>): 42 = 27 + 15, the electron pair's and the proton's own, when nothing is shared; each
+    unit of product with the proton takes 12 off: 30, 18, and 6 when the proton is the left root's opposite."""
+    census = H.hydrogen_census("pair")
+    assert {k[2] for k in census} == {THREE} and {k[3][1] for k in census} == {0}
+    assert S.day_frame(THREE)["speed squared"] == 0
+    for (products, norm, landing, (energy, momentum)), n in census.items():
+        assert energy == 42 + 12 * sum(products)
+    by_energy = Counter()
+    for k, n in census.items():
+        by_energy[k[3][0]] += n
+    assert by_energy == {42: 60, 30: 90, 18: 120, 6: 30}
+
+
+def _hydrogen_scale() -> str:
+    alpha = codata.value("fine-structure constant")[0]
+    return (f"run 2823: on the stack a shared ring place lowers hydrogen's energy by 12 of the free 42, the electron "
+            f"pair's own being 27: 12/27 = 0.444, against alpha^2/2 = {alpha ** 2 / 2:.3e} (CODATA): the stack's steps "
+            f"are whole products of roots, of the size of the masses themselves, not the atom's binding")
+
+
+@expected_failure(_hydrogen_scale)
+def test_target_hydrogens_binding_over_the_electrons_mass_is_half_alpha_squared() -> None:
+    """Target (CODATA: the Rydberg energy over the electron's rest energy is alpha^2/2): the least step by which
+    hydrogen's energy on the stack falls below the free proton's and electron's, over the electron pair's own
+    energy, is alpha^2/2 within a part in a thousand."""
+    alpha = codata.value("fine-structure constant")[0]
+    energies = sorted({k[3][0] for k in H.hydrogen_census("pair")})
+    step = energies[-1] - energies[-2]
+    (pair,) = {C.energy_momentum(C.sides(C.vsum((a, b))))[0] for a, b in H.joined_pairs("leptons")}
+    assert abs(step / pair - alpha ** 2 / 2) <= 1e-3 * alpha ** 2 / 2
 
 
 def main() -> int:

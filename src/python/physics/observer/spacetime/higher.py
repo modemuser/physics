@@ -626,3 +626,38 @@ def common_places_on_a_box(A: Sequence[int], B: Sequence[int], reach: int) -> in
 def share_of_common_places(A: Sequence[int], B: Sequence[int], reach: int) -> Fraction:
     """common_places_on_a_box over the places of A on the box"""
     return Fraction(common_places_on_a_box(A, B, reach), len(_places_on_a_box(A, reach)))
+
+
+# -- content that runs along the one link outside ours (run 2806) -----------------------------------------------------
+
+def run_along(start: Sequence[int], link: int, steps: int) -> tuple[int, ...]:
+    """the place reached from `start` (coefficients on the eight links) after `steps` steps along one link"""
+    return tuple(x + steps * int(i == link) for i, x in enumerate(start))
+
+
+def place_in_our_space(x: Sequence[Fraction | int], k: int = E16 - RANK, m: int = LINKS) -> tuple[Fraction, ...]:
+    """where a place of the eight-link lattice lands in our space: p = P_A(x) less its part along our time,
+    p - c T_A with c = <p, T_A>/<T_A, T_A>, as coefficients on the links"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    p = _project_k(k, x, A)
+    c = _form_k(k, p, t_a) / _form_k(k, t_a, t_a)
+    return tuple(Fraction(a) - c * b for a, b in zip(p, t_a))
+
+
+def steps_at_which_runs_meet(start1: Sequence[int], link1: int, start2: Sequence[int], link2: int,
+                             steps: int) -> tuple[int, ...]:
+    """the steps t from 0 to `steps` at which two runs, one link a step each, are on one place"""
+    return tuple(t for t in range(steps + 1) if run_along(start1, link1, t) == run_along(start2, link2, t))
+
+
+def weight_of_the_new_link_content(count: str, k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """the weight here, in units of ours, of content along the one link outside ours, each landing as landing_share
+    T_A: counted "by set" (once for every set sharing m - 1 links with ours) or "by link" (once for every outside
+    link, whatever sets hold it)"""
+    A = set(range(m))
+    if count == "by set":
+        return sum(1 for B in _others(k, m) if len(set(B) & A) == m - 1) * landing_share(k, m)
+    if count == "by link":
+        return (k - m) * landing_share(k, m)
+    raise ValueError(count)

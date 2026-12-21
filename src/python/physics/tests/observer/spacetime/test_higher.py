@@ -329,6 +329,28 @@ def test_the_shared_window_drifts_and_what_lands_through_the_whole_set_does_not(
     assert all(sum(d[i] for d in drifts) == 0 for i in range(LINKS_E16))
 
 
+def test_content_along_the_one_new_link_is_light_there_and_cold_mass_here_and_meets_nothing() -> None:
+    """Run 2806. What is new in a set B sharing three links with ours is its one link n_j outside ours. Content that
+    runs along that link alone: (1) is light in B (the link is null); (2) lands in ours at rest, as (1/3) T_A a step,
+    m^2 = 4/3, and stays at one place of our space however long it runs; (3) meets nothing of its own kind: two such
+    runs along the same link never share a place unless they start on one, and along two different outside links they
+    cross at most once; (4) a body of B, which also steps along the shared links, moves in our space. Counted by set
+    (sixteen, a third each) it weighs 16/3; counted by link (four outside links, a third each) it weighs 4/3."""
+    B = (0, 1, 2, 4)
+    assert H._form_k(LINKS_E16, H._link(4), H._link(4)) == 0
+    assert H.speed_squared_of(H._link(4), (0, 1, 2, 3)) == 0
+    start = (2, -1, 3, 0, 5, 0, 0, 0)                                    # a place of B
+    assert len({H.place_in_our_space(H.run_along(start, 4, t)) for t in range(12)}) == 1
+    assert len({H.place_in_our_space(H.run_along(start, 0, t)) for t in range(12)}) == 12       # a shared link moves
+    other = (2, -1, 3, 0, 4, 0, 0, 0)                                    # one step behind on the same link
+    assert H.steps_at_which_runs_meet(start, 4, other, 4, 50) == ()
+    assert H.steps_at_which_runs_meet(start, 4, start, 4, 5) == (0, 1, 2, 3, 4, 5)
+    crossing = (2, -1, 3, 0, 8, -3, 0, 0)                                # start + 3 n_4 - 3 n_5
+    assert H.steps_at_which_runs_meet(start, 4, crossing, 5, 50) == (3,)
+    assert H.weight_of_the_new_link_content("by set") == Fraction(16, 3)
+    assert H.weight_of_the_new_link_content("by link") == Fraction(4, 3)
+
+
 def test_two_link_sets_have_places_in_common_only_on_their_window() -> None:
     """Run 2805. The eight links are independent (their Gram has an inverse), so a place of the eight-link lattice has
     one writing, and a place of two sets at once is a whole sum of the links they share. Counted on a box (every

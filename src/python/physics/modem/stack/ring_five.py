@@ -146,3 +146,73 @@ def ladders_at_rest(max_length_squared: int) -> dict[int, dict[tuple, int]]:
             out.setdefault(int(abs(two["hypercharge"])), Counter())[
                 int(two["mass squared on the links"]), int(two["energy by the clocks"])] += 1
     return {y: dict(c) for y, c in out.items()}
+
+
+# ---- what a rung is (run 2830) ----------------------------------------------------------------------------------------
+
+@lru_cache(maxsize=None)
+def _link_readers():
+    """whole-number rows reading a vector's day part, two's part and the three weights of the plane of thirds"""
+    import numpy as np
+    import sympy as sp
+    gram = sp.Matrix(e8.CARTAN)
+    b, u2, weights = still_five._still()
+    rows = []
+    for x in (b, u2, *weights):
+        row = (sp.Matrix([list(x)]) * gram)
+        scale = sp.ilcm(*[sp.Rational(e).q for e in row])
+        rows.append(([int(e * scale) for e in row], int(scale)))
+    return np.array([r for r, _ in rows], dtype=np.int64), [s for _, s in rows]
+
+
+def _link_numbers(v: Sequence) -> tuple[Fraction, ...]:
+    import numpy as np
+    rows, scales = _link_readers()
+    return tuple(Fraction(int(n), s) for n, s in zip(rows @ np.array(v, dtype=np.int64), scales))
+
+
+def on_no_link(v: Sequence) -> bool:
+    """no hypercharge, no weak isospin, no colour: the vector lies in the ring alone"""
+    return not any(_link_numbers(v))
+
+
+@lru_cache(maxsize=None)
+def bodies_on_one_charge(max_length_squared: int) -> tuple[tuple[int, ...], ...]:
+    """the colourless vectors without weak isospin and with hypercharge +-1 (<v, day vector> = +-6)"""
+    out = []
+    for v in lattice_vectors(max_length_squared):
+        day, two, *thirds = _link_numbers(v)
+        if abs(day) == 6 and two == 0 and not any(thirds):
+            out.append(v)
+    return tuple(out)
+
+
+def rung(v: Sequence) -> int:
+    """the rung of a body with hypercharge +-1: (|v|^2 - 2) / 2, the count of ring roots' energy above the lowest"""
+    return (int(e8.inner(v, v)) - 2) // 2
+
+
+def corner_and_rest(v: Sequence) -> list[tuple[tuple[int, ...], tuple[int, ...]]]:
+    """every way to read a body with hypercharge +-1 as a right-handed charged lepton's root r (or its opposite, by
+    the sign of the hypercharge) and a rest w at right angles to it"""
+    out = []
+    sign = _link_numbers(v)[0]
+    for r in bodies_on_one_charge(2):
+        if _link_numbers(r)[0] == sign:
+            w = tuple(int(a - b) for a, b in zip(v, r))
+            if e8.inner(r, w) == 0:
+                out.append((r, w))
+    return out
+
+
+def spread(v: Sequence) -> tuple[int, ...]:
+    """a body with hypercharge +-1 on the five corners: its product with each right-handed charged lepton's root of
+    its own sign, the corners in the order the tick turns them"""
+    sign = _link_numbers(v)[0]
+    w = tick.tick_matrix()
+    r = min(c for c in bodies_on_one_charge(2) if _link_numbers(c)[0] == sign)
+    out = []
+    for _ in range(5):
+        out.append(int(e8.inner(r, v)))
+        r = tuple(int(x) for x in still_five._apply(w, r))
+    return tuple(out)

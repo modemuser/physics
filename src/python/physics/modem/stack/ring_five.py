@@ -275,3 +275,11 @@ def section(v: Sequence) -> tuple[str, str]:
     nothing: a hypercharge) or none"""
     a = address(v)
     return ("colourless" if a[0] == a[1] == a[2] else "coloured", "time" if sum(a[4:]) else "no time")
+
+
+# ---- the corners' total (run 2833) ------------------------------------------------------------------------------------
+
+def corner_thirds(v: Sequence) -> int:
+    """the corners' total modulo three as 0, +1 or -1, signed as the count of frames on colour links
+    (still_five.threes): the baryon count read on the pentagon"""
+    return {0: 0, 1: 1, 2: -1}[(-sum(address(v)[4:])) % 3]

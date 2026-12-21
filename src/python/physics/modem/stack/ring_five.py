@@ -296,3 +296,26 @@ def passed(a: Sequence[int], b: Sequence[int], h: Sequence[int]) -> tuple[tuple,
     if not on_no_link(h):
         raise ValueError("only a vector on no link leaves the links' part of the energy alone")
     return after_a, after_b, Fraction(after - before)
+
+
+# ---- the address as the day read through its clocks (run 2836) --------------------------------------------------------
+
+def day_sums(day: Sequence[int], period: int) -> tuple[int, ...]:
+    """the thirty bits of a day summed over the ticks t = k modulo the period"""
+    return tuple(sum(day[t] for t in range(len(day)) if t % period == k) for k in range(period))
+
+
+def address_from_day(day: Sequence[int]) -> tuple[int, ...]:
+    """the nine numbers from thirty bits: the corners from the carrier of five and the total, the colour links
+    from the carrier of three, the fourth link from the carrier of two; the sum rule gives the links' own total"""
+    total = sum(day)
+    five, three, two = day_sums(day, 5), day_sums(day, 3), day_sums(day, 2)
+    corners = [Fraction(five[(1 - j) % 5] + total, 6) for j in range(5)]
+    x4 = Fraction(two[1] - two[0], 15)
+    link_total = (total - 3 * x4) / 2                     # the sum rule: corners' total = 2 (x1 + x2 + x3) + 3 x4
+    spread = {i: Fraction(total - 3 * three[k], 30) for k, i in enumerate((1, 0, 2))}    # x_i - mean
+    links = [spread[i] + link_total / 3 for i in range(3)]
+    out = links + [x4] + corners
+    if any(v.denominator != 1 for v in out):
+        raise ValueError("not the day of a whole address")
+    return tuple(int(v) for v in out)

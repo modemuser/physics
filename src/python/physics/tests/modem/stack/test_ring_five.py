@@ -16,6 +16,7 @@ from physics.math import e8
 from physics.modem import kind as P
 from physics.modem.stack import ring_five as RF
 from physics.modem.stack import still_five as S
+from physics.observer.particles import composites as C
 from physics.observer.particles import hand_pairing as H
 from physics.tests.targets import run_module
 
@@ -92,6 +93,65 @@ def test_the_three_sectors_are_three_shapes_on_the_pentagon() -> None:
             ya, yb = RF.ring_of(a), RF.ring_of(b)
             assert (sum(ya), sum(yb)) == counts and all(u >= v for u, v in zip(ya, yb))
             assert tuple(sorted(u + v for u, v in zip(ya, yb))) == total
+
+
+# ------------------------------------------------------------------------------------------------ run 2827
+# what the observer reads of the clocks: the energy
+
+def test_the_energy_is_every_clocks_turns_a_day_times_the_length_on_it() -> None:
+    """The energy the package reads off a vector (composites.energy_momentum: the day's squared bits) is, on every
+    root and on every sum tried, E = 1 |part on the day vector|^2 + 15 |part on the reversed vector|^2
+    + 10 |part in the plane of thirds|^2 + 6 |part in the ring|^2: each clock's part weighed by how often the clock
+    turns in a day of thirty ticks (30/2, 30/3, 30/5; the day itself once)."""
+    assert RF.TURNS_A_DAY == {"day": 1, "two": 15, "three": 10, "five": 6}
+    assert all(n == 30 // period for n, period in ((15, 2), (10, 3), (6, 5)))
+    for r in ROOTS:
+        assert RF.energy_by_clocks(r) == C.energy_momentum(C.sides(r))[0], r
+    for sector in ("leptons", "up", "down"):
+        for a, b in H.joined_pairs(sector):
+            v = C.vsum((a, b))
+            assert RF.energy_by_clocks(v) == C.energy_momentum(C.sides(v))[0]
+
+
+def test_the_energy_in_the_observers_numbers() -> None:
+    """The same in what the observer reads: E = (6/5) Y^2 + 30 T_3^2 + 10 |colour|^2 + (6/5) n (5 - n) for a root on
+    n corners of the pentagon (n counted up to 4; the twenty neutral ring roots have 12, all of it the ring's).
+    A right-handed charged lepton: 6/5 + 24/5 = 6; a left-handed lepton: 3/10 + 15/2 + 36/5 = 15; the W: 30, all of
+    it the clock of two; a gluon: 20, all of it the clock of three."""
+    for r in ROOTS:
+        p, y = P.particle(r), RF.ring_of(r)
+        colour = S.parts(r)[2]
+        n = sum(y) if max(y) <= 1 else None
+        ring = Fraction(6 * n * (5 - n), 5) if n is not None else 6 * RF.ring_length_squared(r)
+        assert RF.energy_by_clocks(r) == Fraction(6, 5) * p.Y ** 2 + 30 * p.T3 ** 2 + 10 * S._inner(colour, colour) + ring
+    shares = {kind: RF.energy_shares(next(r for r in ROOTS if P.particle(r).kind == kind))
+              for kind in ((-2, 0, 2), (0, 0, 2), (0, 2, 0), (0, 0, 0))}
+    assert shares[(-2, 0, 2)] == {"day": Fraction(6, 5), "two": 0, "three": 0, "five": Fraction(24, 5)}
+    assert shares[(0, 0, 2)] == {"day": 0, "two": 30, "three": 0, "five": 0}
+    assert shares[(0, 2, 0)] == {"day": 0, "two": 0, "three": 20, "five": 0}
+    assert shares[(0, 0, 0)] == {"day": 0, "two": 0, "three": 0, "five": 12}
+
+
+def test_the_energy_counts_corners_and_does_not_see_which() -> None:
+    """The ring is two planes, in one the five places are a pentagon's corners in order, in the other a pentagram's;
+    the tick turns the one by a fifth and the other by two fifths, and the energy weighs both alike (6). So two
+    corners side by side and two corners across weigh the same: the energy reads how many corners a frame is on, not
+    which. What the tick keeps and the energy does not see: whether two corners are neighbours (5 pairs) or across
+    (5 pairs), and for a move between corners whether it is one step or two."""
+    pairs = Counter()
+    for r in ROOTS:
+        y = RF.ring_of(r)
+        if tuple(sorted(y)) == (0, 0, 0, 1, 1):
+            i, j = (k for k in range(5) if y[k])
+            pairs[(P.particle(r).kind, "neighbours" if (j - i) % 5 in (1, 4) else "across", RF.energy_by_clocks(r))] += 1
+    assert pairs == {((1, 0, 1), "neighbours", 15): 10, ((1, 0, 1), "across", 15): 10,
+                     ((1, 1, 0), "neighbours", 14): 15, ((1, 1, 0), "across", 14): 15}
+    steps = Counter()
+    for r in ROOTS:
+        y = RF.ring_of(r)
+        if tuple(sorted(y)) == (0, 1, 1, 1, 2):
+            steps[(y.index(2) - y.index(0)) % 5, RF.energy_by_clocks(r)] += 1
+    assert steps == {(1, 12): 5, (2, 12): 5, (3, 12): 5, (4, 12): 5}
 
 
 def main() -> int:

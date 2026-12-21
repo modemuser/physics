@@ -70,3 +70,23 @@ def ring_of(r: Sequence) -> tuple[int, ...]:
 def ring_length_squared(r: Sequence) -> Fraction:
     part = ring_part(r)
     return still_five._inner(part, part)
+
+
+# ---- the energy as the clocks' turns a day (run 2827) -----------------------------------------------------------------
+
+TURNS_A_DAY = {"day": 1, "two": 15, "three": 10, "five": 6}      # the day itself once; 30/2, 30/3, 30/5
+
+
+def energy_shares(v: Sequence) -> dict[str, Fraction]:
+    """the four shares of a vector's energy: each clock's turns a day times the vector's length^2 on that clock's
+    part (the day vector, the reversed vector, the plane of thirds, the ring)"""
+    p1, p2, p3 = still_five.parts(v)
+    ring = ring_part(v)
+    lengths = {"day": still_five._inner(p1, p1), "two": still_five._inner(p2, p2),
+               "three": still_five._inner(p3, p3), "five": still_five._inner(ring, ring)}
+    return {k: TURNS_A_DAY[k] * lengths[k] for k in TURNS_A_DAY}
+
+
+def energy_by_clocks(v: Sequence) -> Fraction:
+    """E = |day part|^2 + 15 |two's part|^2 + 10 |three's part|^2 + 6 |ring part|^2"""
+    return sum(energy_shares(v).values(), Fraction(0))

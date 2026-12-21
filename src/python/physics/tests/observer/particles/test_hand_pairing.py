@@ -330,6 +330,76 @@ def test_the_packages_link_order_hides_the_motion_over_a_year() -> None:
     assert [seq[t] % 2 for t in range(4)] == [0, 1, 0, 1] and [seq[t] % 2 for t in range(4, 8)] == [1, 0, 1, 0]
 
 
+# ------------------------------------------------------------------------------------------------ run 2815
+# two on three: the ring of five; a generation takes a fifth of the day, not a pairing; the turns are not the mass
+
+def test_a_lepton_doublet_root_is_two_fifths_one_way_and_three_the_other() -> None:
+    """Split the day by the ring of five (t mod 5; the tick carries a root from place to place, and fifth k is the
+    place (3 - k) mod 5). Each of the 40 roots of the lepton doublet and its conjugate carries 3 squared bits on every
+    fifth, all on one side of that fifth: on its own two ring places one side, on the other three places the other. So
+    its sides are 2 x 3 and 3 x 3, (6, 9) or (9, 6) by the sign of T_3: two against three. Each of the 10 charged
+    singlets sits on one fifth, its own place, with both sides (3, 3): at rest."""
+    from physics.math import e8
+    from physics.modem import kind as P
+    doublets = singlets = 0
+    kinds = {P.particle(a).kind for a, _ in H.joined_pairs("leptons")}
+    right = {P.particle(b).kind for _, b in H.joined_pairs("leptons")}
+    for r in map(tuple, e8.ROOTS):
+        p, f = P.particle(r), H.fifths(r)
+        if p.kind in kinds or tuple(-x for x in p.kind[:1]) + p.kind[1:] in kinds:
+            doublets += 1
+            assert all(sorted(x) == [0, 3] for x in f), f
+            own = {k for k in range(5) if H.place_of_fifth(k) in p.places}
+            assert len(own) == 2 and len({f[k] for k in own}) == 1 and len({f[k] for k in set(range(5)) - own}) == 1
+            assert f[min(own)] != f[min(set(range(5)) - own)]
+        if p.kind in right or tuple(-x for x in p.kind[:1]) + p.kind[1:] in right:
+            singlets += 1
+            (place,) = p.places
+            assert all(f[k] == ((3, 3) if H.place_of_fifth(k) == place else (0, 0)) for k in range(5)), f
+    assert (doublets, singlets) == (40, 10)
+
+
+def test_a_joined_pair_splits_the_five_places_two_one_two() -> None:
+    """The algebra's own answer to two roots on the ring: a left root a (two places) and a right root b (one place)
+    with <a, b> = 1 span a hexagon, a, b and h = b - a; h is a neutral member of the doublet standing on the two
+    places left. The five places are a's two, b's one and h's two, on all 30 pairs."""
+    from physics.modem import kind as P
+    for a, b in H.joined_pairs("leptons"):
+        h = tuple(y - x for x, y in zip(a, b))
+        assert h in H.neutral_doublet_roots()
+        assert sorted(P.particle(a).places + P.particle(b).places + P.particle(h).places) == [0, 1, 2, 3, 4]
+
+
+def test_a_generation_takes_a_fifth_of_the_day_and_not_a_pairing_of_the_links() -> None:
+    """The first sharp question of run 2814. A charged lepton's fused pair carries (3, 12) on the fifth of its right
+    hand's place and 3 on each other fifth, one-sided: the pairs on different places differ by which fifth is the
+    heavy one. On the links they do not differ: under each of the three pairing orders all 30 pairs lie the same way."""
+    from physics.modem import kind as P
+    from physics.observer.particles import composites as C
+    laid = {order: set() for order in H.PAIRING_ORDERS}
+    for a, b in H.joined_pairs("leptons"):
+        v = C.vsum((a, b))
+        f = H.fifths(v)
+        (place,) = P.particle(b).places
+        assert sorted(f) == sorted([(3, 12), (0, 3), (0, 3), (3, 0), (3, 0)])
+        assert f[[H.place_of_fifth(k) for k in range(5)].index(place)] == (3, 12)
+        for order in H.PAIRING_ORDERS:
+            laid[order].add(H.squares_on_links(v, order))
+    assert all(len(x) == 1 for x in laid.values())
+
+
+def test_the_turns_under_the_packages_order_are_the_same_for_every_root() -> None:
+    """The second sharp question of run 2814. Under the package's order the sides change links 30 times a year, once
+    every four ticks, for every root alike: the turns are the order's, not the root's, so they cannot be what makes
+    one mass differ from another. The same reason gives the two 1/sqrt 3: the fastest along an axis and the drift of a
+    window of two shared links (run 2804) are both the sum of two links."""
+    from physics.modem.stack import links as L
+    from physics.observer.spacetime import higher as HI
+    assert H.turns_a_year(L.ORDERS[L.DEFAULT]) == 30
+    assert all(H.turns_a_year(order) == 0 for order in H.PAIRING_ORDERS)
+    assert HI.window_speed_squared_by_shared()[2] == HI.link_sum_reading(2)["speed squared"] == Fraction(1, 3)
+
+
 # ------------------------------------------------------------------------------------------------ after the quarks
 # (computed after the quark side: guides, counted in the lab notes)
 

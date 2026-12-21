@@ -374,3 +374,31 @@ def link_velocity(c) -> tuple[Fraction, ...]:
     """the space part of sum_j c_j n_j as coefficients on the links: c_j - S/4"""
     s = Fraction(sum(c), 4)
     return tuple(Fraction(x) - s for x in c)
+
+
+# ------------------------------------------------------------------------------------------------ run 2815:
+# the ring of five: fifths of the day
+
+def fifths(v) -> tuple[tuple[int, int], ...]:
+    """the squared bits of v over a day, split by t mod 5, each as (on even ticks, on odd ticks)"""
+    from physics.modem.demodulation import two_pairs
+    g = two_pairs._bits(tuple(v))
+    return tuple((sum(x * x for t, x in enumerate(g) if t % 5 == k and t % 2 == 0),
+                  sum(x * x for t, x in enumerate(g) if t % 5 == k and t % 2 == 1)) for k in range(5))
+
+
+def place_of_fifth(k: int) -> int:
+    """the ring place whose roots carry their bits on the fifth k of the day: (3 - k) mod 5 (read off the charged
+    singlets, which carry bits on one fifth only; tests/observer/particles/test_hand_pairing)"""
+    return (3 - k) % 5
+
+
+def turns_a_year(order) -> int:
+    """how many times in a year (lcm of the day and the order's period, at least 120 ticks) the links that take the
+    even ticks change, counted round the year: the order's own, the same for every root"""
+    n = math.lcm(120, len(order))
+    pairs = []
+    for t in range(0, n, 4):
+        block = [order[(t + s) % len(order)] for s in range(4)]
+        pairs.append(frozenset((block[0], block[2])))
+    return sum(pairs[i] != pairs[i - 1] for i in range(len(pairs)))

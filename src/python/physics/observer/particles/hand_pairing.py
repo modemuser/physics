@@ -402,3 +402,43 @@ def turns_a_year(order) -> int:
         block = [order[(t + s) % len(order)] for s in range(4)]
         pairs.append(frozenset((block[0], block[2])))
     return sum(pairs[i] != pairs[i - 1] for i in range(len(pairs)))
+
+
+# ---- the nucleons on the links (run 2818) -----------------------------------------------------------------------------
+
+def nucleon_landings(label: str) -> dict[tuple, int]:
+    """where the three quark roots of every proton or neutron the dictionary sends (all slots, all quark triples) add
+    to on the four links (modem.stack.still_five.links_of): landing -> how many triples"""
+    from collections import Counter
+    from physics.modem.stack import still_five
+    from physics.observer.dictionary import numbers
+    from physics.observer.nuclei import seesaws
+    out: Counter = Counter()
+    for i, k in enumerate(seesaws.all_slots()):
+        for choice in range(len(seesaws.quark_triples(k, label[0]))):
+            cs = [still_five.links_of(tuple(int(x) for x in r)) for r in numbers.body_roots(label, i, choice)]
+            out[tuple(int(sum(x)) for x in zip(*cs))] += 1
+    return dict(out)
+
+
+def nucleon_with_a_fourth(label: str) -> dict[tuple, dict]:
+    """the nucleon's three quarks with one root more, a root without colour and without electric charge, as a fourth
+    frame: for each landing of such a root that leaves a mass (mass^2 > 0 against the links' form), the sum's landing,
+    its electric charge and its reading against the day's time (still_five.day_frame)"""
+    from physics.math import e8
+    from physics.modem import kind
+    from physics.modem.stack import still_five
+    (base,) = nucleon_landings(label)
+    charge = {"proton": 1, "neutron": 0}[label]
+    out = {}
+    for r in e8.ROOTS:
+        r = tuple(int(x) for x in r)
+        p = kind.particle(r)
+        if p.colour != (0, 0, 0) or p.charge != 0:
+            continue
+        c = tuple(int(x) for x in still_five.links_of(r))
+        total = tuple(a + b for a, b in zip(base, c))
+        frame = still_five.day_frame(total)
+        if frame["mass squared"] > 0:
+            out[c] = {"landing": total, "charge": charge, **frame}
+    return out

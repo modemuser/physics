@@ -194,6 +194,42 @@ def test_target_the_quark_pairs_amplitudes_come_from_the_links_in_the_days_frame
             assert clock is not None and abs(float(clock) - t.r ** 2 / 2) <= 3 * t.r * t.r_err, sector
 
 
+# ------------------------------------------------------------------------------------------------ run 2818
+# the nucleons: three quarks, and a fourth frame
+
+def test_the_three_quarks_of_a_nucleon_land_where_a_lepton_does() -> None:
+    """Every quark triple the package sends as a proton (900) adds on the links to -n_4, where the left-handed
+    positron lands; every neutron's (840) to -(n_1 + n_2 + n_3 - n_4), where the antineutrino lands. The single
+    quarks are light-like, space-like or massive; their three together have no colour and are light-like."""
+    assert H.nucleon_landings("proton") == {(0, 0, 0, -1): 900}
+    assert H.nucleon_landings("neutron") == {(-1, -1, -1, 1): 840}
+    for c in ((0, 0, 0, -1), (-1, -1, -1, 1)):
+        assert S.link_form(c, c) == 0
+
+
+def test_a_neutral_fourth_frame_brings_the_proton_to_rest() -> None:
+    """Three quarks and one frame more. With an antineutrino as the fourth the proton is -(n_1 + n_2 + n_3): at rest
+    against the day's time, charge +1, mass squared 6, the conjugate of where the right-handed electron lands. It is
+    the only root without colour and without charge that gives the proton a mass. Against the sum of four links the
+    same body moves at a third of light's speed."""
+    massive = H.nucleon_with_a_fourth("proton")
+    assert set(massive) == {(-1, -1, -1, 1)}
+    f = massive[(-1, -1, -1, 1)]
+    assert f["landing"] == (-1, -1, -1, 0) and f["charge"] == 1
+    assert f["speed squared"] == 0 and f["mass squared"] == 6
+    assert H.link_speed_squared(f["landing"]) == Fraction(1, 9)
+
+
+@expected_failure("run 2818: the neutron's three quarks land on the antineutrino's light-like direction; no root without "
+                  "colour and without charge added as a fourth frame gives a mass (the sums are light-like or nothing); "
+                  "with a positron's left-handed root it rests, but then carries charge +1")
+def test_target_a_neutral_fourth_frame_brings_the_neutron_to_rest() -> None:
+    """Target: the neutron is a body at rest without charge (PDG: mass 939.565 MeV, charge 0): its three quarks and
+    one neutral frame more are at rest against the day's time, as the proton's are."""
+    massive = H.nucleon_with_a_fourth("neutron")
+    assert any(f["speed squared"] == 0 and f["charge"] == 0 for f in massive.values())
+
+
 def main() -> int:
     return run_module(globals())
 

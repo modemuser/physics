@@ -13,12 +13,11 @@ from fractions import Fraction
 
 from physics.math import e8
 from physics.modem import kind as P
-from physics.modem.stack import halves_charge as HC
 from physics.modem.stack import halves_mirror as HM
 from physics.modem.stack import light_in_space as LS
 from physics.modem.stack import ring_five as RF
 from physics.modem.stack import still_five as S
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 ROOTS = [tuple(int(x) for x in r) for r in e8.ROOTS]
 
@@ -91,18 +90,9 @@ def test_the_mirrors_keep_the_ray_and_reflect_the_plane_across() -> None:
         assert S.link_form(LS.ray(), _links(tuple(-x for x in r))) == -S.link_form(LS.ray(), _links(r))
 
 
-def _halves_have_nothing_across() -> str:
-    return ("light's half-lights are colourless: not one of their frames has a part in the plane across the ray, "
-            "so the map gives a set of halves no direction across; the two states of run 2840 are a reflection of "
-            "the pentagon and are not yet joined to the plane across")
-
-
-@expected_failure(_halves_have_nothing_across)
-def test_target_a_set_of_lights_halves_has_a_direction_across_the_ray() -> None:
-    """Target (established: a photon has one of the two polarisations): a least set of light's halves has a frame
-    with a part in the plane across the ray."""
-    five = HC.half_light_fives()[0]
-    assert any(len(set(_links(r)[:3])) > 1 for r in five), _halves_have_nothing_across()
+# The target "a set of light's halves has a direction across the ray" stood here as an expected failure (run 2841).
+# It is reached as a sense of turning across the ray in test_light_hand.py (run 2842) and test_photon.py (run 2843);
+# its mark is gone with it.
 
 
 def main() -> int:

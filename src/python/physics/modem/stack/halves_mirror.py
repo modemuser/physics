@@ -27,12 +27,12 @@ def apply(g, v: Sequence[int]) -> Root:
 
 
 @lru_cache(maxsize=None)
-def mirrors() -> tuple:
-    """every symmetry of the roots g with g (tick) = (tick reversed) g"""
+def carrying_the_tick_to(power: int) -> tuple:
+    """every symmetry of the roots g with g (tick) = (tick to the power) g"""
     roots = [tuple(int(x) for x in r) for r in e8.ROOTS]
     have = set(roots)
     w = np.array(tick.tick_matrix(), dtype=np.int64)
-    back = np.rint(np.linalg.inv(w)).astype(np.int64)
+    to = np.rint(np.linalg.matrix_power(w.astype(float), power % 30)).astype(np.int64)
     gram = np.array(e8.CARTAN, dtype=np.int64)
 
     def orbit(m, a):
@@ -45,13 +45,18 @@ def mirrors() -> tuple:
     inverse = np.linalg.pinv(start.astype(float))
     out = []
     for a in roots:
-        image = orbit(back, a)
+        image = orbit(to, a)
         g = image @ inverse
         whole = np.rint(g).astype(np.int64)
         if (np.abs(g - whole).max() < 1e-8 and (whole @ start == image).all()
                 and (whole.T @ gram @ whole == gram).all() and all(apply(whole, r) in have for r in roots)):
             out.append(whole)
     return tuple(out)
+
+
+def mirrors() -> tuple:
+    """every symmetry of the roots g with g (tick) = (tick reversed) g"""
+    return carrying_the_tick_to(-1)
 
 
 def keeps(g) -> tuple[bool, bool]:
@@ -62,9 +67,10 @@ def keeps(g) -> tuple[bool, bool]:
 
 
 @lru_cache(maxsize=None)
-def keeping() -> tuple:
-    """the fifteen mirrors that keep both the day vector and u2"""
-    return tuple(g for g in mirrors() if keeps(g) == (True, True))
+def keeping(power: int = -1) -> tuple:
+    """the symmetries that carry the tick to its power and keep both the day vector and u2; for the tick
+    reversed (the default) the fifteen mirrors"""
+    return tuple(g for g in carrying_the_tick_to(power) if keeps(g) == (True, True))
 
 
 def mirror_set(g, frames: Sequence[Sequence[int]]) -> tuple[Root, ...]:

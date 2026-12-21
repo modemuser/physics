@@ -16,7 +16,7 @@ from physics.machine import tick
 from physics.modem.stack import halves_charge as HC
 from physics.modem.stack import halves_mirror as HM
 from physics.modem.stack import light_hand as LH
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 RINGS = HM.rings_of_fives()
 
@@ -77,17 +77,9 @@ def test_target_a_set_of_halves_has_a_sense_of_turning_across_the_ray() -> None:
     assert handed == 60
 
 
-def _two_planes() -> str:
-    split = Counter(LH.hand(ring[0], 1) * LH.hand(ring[0], 2) for ring in RINGS if LH.hand(ring[0], 1))
-    return ("the hand in the plane turned by a fifth and the hand in the plane turned by two fifths agree on %d of "
-            "the twelve handed rings and are opposite on %d: two labels, not one" % (split[1], split[-1]))
-
-
-@expected_failure(_two_planes)
-def test_target_light_has_one_label_for_its_hand() -> None:
-    """Target (established: polarisation is one two-valued thing): the hand of a set is the same in both planes of
-    the pentagon."""
-    assert all(LH.hand(ring[0], 1) == LH.hand(ring[0], 2) for ring in RINGS), _two_planes()
+# The target "light has one label for its hand" stood here as an expected failure (run 2842): the two planes of the
+# pentagon give two hands. It is reached in test_photon.py (run 2843): the second plane is the first of the machine
+# stepped seven ticks at a time, and a photon's second hand is nothing; its mark is gone with it.
 
 
 def test_the_two_hands_split_the_handed_rings_six_and_six() -> None:

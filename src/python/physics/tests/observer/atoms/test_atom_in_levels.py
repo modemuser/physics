@@ -50,16 +50,37 @@ def test_every_link_of_the_chain_holds_exactly() -> None:
                          "the tick's phases add": True, "projection": True, "the sphere's eigenvalue": True}
 
 
-def _spin() -> str:
-    return ("the electron's two states at each place (2 n^2) have no source in the package that holds for the whole "
-            "day: its bit on theta, whose string would give j = 1/2, is 0 on some ticks of the day")
+def test_each_massive_branch_of_the_walk_is_one_spin_half_doublet() -> None:
+    """The walk's own two states (CRY-617, CRY-1975): on the massive walk (both hands met by the mass) each of the two
+    branches that reach the mass at rest, omega (cos phi = prod cos(k_a/2)) and theta (cos 2 phi = prod cos k_a),
+    holds two states at positive energy and two at negative, and on each positive pair the walk's spin generators
+    have J^2 = 3/4: spin one half."""
+    m = _module()
+    for branch in ("omega", "theta"):
+        assert m.branch_states(branch) == (2, 2)
+        assert m.branch_spin_squared(branch) == Fraction(3, 4)
 
 
-@expected_failure(_spin)
+def test_the_two_doublets_meet_at_rest_and_part_as_the_fourth_power() -> None:
+    """The two doublets have the same phase at rest and part as k^4 (Omega - Theta falls about 81-fold when k falls
+    threefold): in the far view, where the atom's levels are, they are one level: the doubling (Nielsen and
+    Ninomiya 1981; CRY-636, CRY-2093) lands on the atom."""
+    m = _module()
+    assert 75 < m.doublet_parting_ratio(3) < 87
+
+
+def _doubled() -> str:
+    from physics.observer.atoms import in_levels
+    got = [in_levels.states(n, with_spin=True) for n in range(1, 5)]
+    return (f"the walk gives {got}: each orbital state holds the walk's two spin-one-half doublets (omega and theta "
+            "branches), one level at rest, parting only as k^4: 4 n^2, twice hydrogen's; the doubling")
+
+
+@expected_failure(_doubled)
 def test_target_two_n_squared_with_the_electrons_two_states() -> None:
     """Pauli 1925, Uhlenbeck and Goudsmit 1925: with the electron's two states 2 n^2: shells of 2, 8, 18, 32."""
     m = _module()
-    assert [m.states(n, with_spin=True) for n in range(1, 5)] == [2, 8, 18, 32], _spin()
+    assert [m.states(n, with_spin=True) for n in range(1, 5)] == [2, 8, 18, 32], _doubled()
 
 
 def test_target_the_lines_are_differences_of_levels() -> None:

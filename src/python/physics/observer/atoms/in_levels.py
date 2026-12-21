@@ -23,7 +23,14 @@ So p0 = g M / n with n = k + 1, E_n = -g^2 M / (2 n^2): the level n holds the (k
 and E_n / E_1 = 1/n^2 whatever g and m. Leading order in the far view (the atom large against a link): the next orders
 are the walk's p^4 and light's O(1), the fine structure (observer.atoms.hydrogen, through the lens).
 
-Nothing is read from config: m and g stay symbols and cancel. The electron's two states (2 n^2) are not here.
+Nothing is read from config: m and g stay symbols and cancel.
+
+The electron's two states (run 2855). On the massive walk (observer.quantum.walk.mass_tick: both hands met by the mass,
+CRY-617) each of the two branches that reach the mass at rest, omega (cos phi = prod cos(k_a/2)) and theta
+(cos 2 phi = prod cos k_a), holds two states at positive energy and two at negative, and on each positive pair the
+walk's spin generators (observer.quantum.spin) have J^2 = 3/4: spin one half, the electron's two states. But the two
+doublets have one phase at rest and part only as k^4, so in the far view each orbital state holds both: 4 n^2, twice
+hydrogen's 2 n^2. The doubling (Nielsen and Ninomiya 1981; CRY-636, CRY-2093) lands on the atom.
 Tests: tests/observer/atoms/test_atom_in_levels.py.
 """
 from __future__ import annotations
@@ -165,13 +172,74 @@ def level(n: int) -> Fraction:
     return Fraction(int(r.p), int(r.q))
 
 
+_DIRECTION = (0.3, 0.5, 0.81)
+_MASS_ANGLE = 0.7                    # a sample mass angle for the counts below (any in (0, pi/2) gives the same counts)
+
+
+def _branch(branch: str, size: float, m: float = _MASS_ANGLE):
+    """the massive walk's eigenvalues and eigenvectors at momentum `size` along _DIRECTION, and the indices of the
+    branch's positive and negative phases"""
+    import math
+    import numpy as np
+    from physics.observer.quantum import walk
+    d = np.asarray(_DIRECTION) / np.linalg.norm(_DIRECTION)
+    k = size * d
+    values, vectors = np.linalg.eig(walk.mass_tick(k, m))
+    phase = np.angle(values)
+    inner = walk.cos_omega(k) if branch == "omega" else math.cos(walk.theta_of(k))
+    target = math.acos(math.cos(m) * inner)
+    return vectors, np.where(abs(phase - target) < 1e-11)[0], np.where(abs(phase + target) < 1e-11)[0]
+
+
+def branch_states(branch: str) -> tuple[int, int]:
+    """(states at positive energy, at negative) on a massive branch, the same at every sampled momentum and mass"""
+    counts = set()
+    for size in (0.1, 0.4, 0.9):
+        for m in (0.3, _MASS_ANGLE, 1.2):
+            _, plus, minus = _branch(branch, size, m)
+            counts.add((len(plus), len(minus)))
+    (only,) = counts
+    return only
+
+
+def branch_spin_squared(branch: str) -> Fraction:
+    """J^2 of the walk's spin generators on the branch's positive pair (near rest), read as a fraction"""
+    import numpy as np
+    from physics.observer.quantum import spin
+    vectors, plus, _ = _branch(branch, 0.1)
+    q, _ = np.linalg.qr(vectors[:, plus])
+    j = spin._spin_generators_16()
+    values = np.linalg.eigvals(q.conj().T @ sum(g @ g for g in j) @ q).real
+    (value,) = {Fraction(round(float(v) * 4), 4) for v in values}
+    assert np.abs(values - float(value)).max() < 1e-3
+    return value
+
+
+def doublet_parting_ratio(factor: int) -> float:
+    """(Omega - Theta) at momentum 0.3 over the same at 0.3 / factor: factor^4 if they part as the fourth power"""
+    import math
+    from physics.observer.quantum import walk
+
+    def gap(size: float) -> float:
+        import numpy as np
+        k = size * np.asarray(_DIRECTION) / np.linalg.norm(_DIRECTION)
+        c = math.cos(_MASS_ANGLE)
+        return math.acos(c * walk.cos_omega(k)) - math.acos(c * math.cos(walk.theta_of(k)))
+    return gap(0.3) / gap(0.3 / factor)
+
+
+def states_at_rest() -> int:
+    """the walk's positive-energy spin-one-half states that reach the mass at rest: both branches' pairs"""
+    return sum(branch_states(b)[0] for b in ("omega", "theta"))
+
+
 def states(n: int, with_spin: bool = False) -> int:
-    """the harmonics of degree n - 1 on the sphere: the states at level n"""
-    if with_spin:
-        raise NotImplementedError("the electron's two states have no source in the package yet")
+    """the harmonics of degree n - 1 on the sphere: the states at level n; with_spin: times the walk's positive-energy
+    states at rest, which the far view does not tell apart"""
     from physics.observer.light import fock
     assert sphere_eigenvalue(n - 1) == Fraction(1, n)
-    return fock.harmonic_count(n)
+    orbital = fock.harmonic_count(n)
+    return orbital * states_at_rest() if with_spin else orbital
 
 
 def line(hi: int, lo: int) -> Fraction:

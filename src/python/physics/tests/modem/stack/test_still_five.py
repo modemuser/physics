@@ -230,6 +230,35 @@ def test_target_a_neutral_fourth_frame_brings_the_neutron_to_rest() -> None:
     assert any(f["speed squared"] == 0 and f["charge"] == 0 for f in massive.values())
 
 
+# ------------------------------------------------------------------------------------------------ run 2819
+# the neutron's decay, and the neutron bound to a proton
+
+def test_the_neutron_is_the_resting_proton_and_a_left_handed_electron_leaving_as_light() -> None:
+    """Beta decay on the links, n -> p + e + antineutrino: the neutron's three quarks land exactly on the proton's
+    three, the antineutrino and the left-handed electron together. The proton with the antineutrino is the body at
+    rest against the day's time (run 2818); what is left over is n_4, the left-handed electron, light-like."""
+    (n,), (p,) = H.nucleon_landings("neutron"), H.nucleon_landings("proton")
+    antineutrino, electron = _neg(THREE_LESS_FOURTH), FOURTH
+    assert n == tuple(a + b + c for a, b, c in zip(p, antineutrino, electron))
+    rest = tuple(a + b for a, b in zip(p, antineutrino))
+    assert S.day_frame(rest)["speed squared"] == 0 and S.day_frame(rest)["mass squared"] == 6
+    assert tuple(a - b for a, b in zip(n, rest)) == electron and S.link_form(electron, electron) == 0
+
+
+def test_a_neutron_bound_to_a_proton_is_at_rest() -> None:
+    """The deuteron: the six quarks of a proton and a neutron add to -(n_1 + n_2 + n_3), at rest against the day's
+    time with charge +1 and mass squared 6, with no fourth frame added: each is the other's. Two protons or two
+    neutrons add to twice a light-like direction and stay light-like."""
+    (n,), (p,) = H.nucleon_landings("neutron"), H.nucleon_landings("proton")
+    d = tuple(a + b for a, b in zip(p, n))
+    assert d == _neg(THREE)
+    f = S.day_frame(d)
+    assert f["speed squared"] == 0 and f["mass squared"] == 6
+    assert -(d[0] + d[1] + d[2]) / 3 - d[3] == 1
+    for c in (p, n):
+        assert S.link_form(tuple(2 * x for x in c), tuple(2 * x for x in c)) == 0
+
+
 def main() -> int:
     return run_module(globals())
 

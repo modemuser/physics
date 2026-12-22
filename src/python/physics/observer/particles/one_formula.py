@@ -31,8 +31,8 @@ with hypercharge. T, one whole turn by the charge, commutes with all twenty mirr
 the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn on, 16/9. The W allows no other angle
 (charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
 and changes no mass of matter. The charges give delta; A is not given. delta is a turn in radians because it is made at
-E9: a step of the generations shifts a state one way by its body's even share alpha and the other way by the odd share
-omega, and the order of the two leaves the turn alpha omega = delta, the step back -delta (shift_order.py, run 2919).
+E9: a step of the generations shifts a state through its body's matrix, and the order of two directions at right angles
+leaves the turn alpha omega = delta, the step back -delta (shift_order.py, run 2919).
 
 Where a mass lands is one rule for charged and neutral, the textbook's: C S C x counts on the opposite hand, among the
 three observed generations, their opposites and the steps between them (fewer_put_ins.py, run 2920). For an electron or
@@ -70,10 +70,13 @@ The ticks (hub_ticks.py, run 2927). g(t) = <v, a(t)> is the tick's value, on a r
 the mirror in a(t) leaves the state, moves it by one a(t), or turns it over. E is the sum of g^2 over the day, p its even
 ticks minus its odd ones, and the shares alpha, omega of a body are the two kinds' sums over E: counted, not put in.
 
+The body matrix (body_matrix.py, run 2928). On the states half a day is a quarter turn J between the two ends e of the
+weak bracket, and the doublets come back after two days. M = sum g^2 (J^t e)(J^t e)^T = diag(even, odd) has tr M = E,
+4 det M = m^2, and delta = det M/(tr M)^2: the area rho = M/tr M makes of the unit square. No way and no order is named.
+
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
-no stretch does; a state stands shifted by its own root, one way by the squares
-its body meets on the one kind of tick, then the other way by those on the other.
+no stretch does; a state stands shifted by its own root, through its body's matrix.
 """
 from __future__ import annotations
 
@@ -84,8 +87,7 @@ from fractions import Fraction
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; every turn that spares that direction and colour acts, no stretch",
-                           "a state stands shifted by its own root, one way by the squares its body meets on the one kind "
-                           "of tick, then the other way by those on the other")
+                           "a state stands shifted by its own root, through its body's matrix")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
 

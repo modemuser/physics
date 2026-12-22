@@ -4,18 +4,18 @@ No product or sum of E8's mirrors turns by a fraction in radians: they make alge
 fraction delta is none (Lindemann 1882). E9's bracket has a centre, [x t^m, y t^n] = [x, y] t^(m+n) + m (x, y) c, and for
 the still directions of E8 one frame up and one frame down that is Heisenberg's relation, [q_a, p_b] = i <a, b>.
 
-A state of root a stands shifted by a: by alpha a in q and by omega a in p, alpha and omega the even and the odd side's
-shares of its body's energy. A step of the generations takes a to P a, so it shifts by r = P a - a, first the one way,
-then the other, and the order leaves the turn
+A state of root a stands shifted by a through its body's matrix rho = diag(alpha, omega), the squares its ticks put on
+the two ends of the weak bracket over their sum (body_matrix.py, run 2928). A step of the generations takes a to P a, so
+it shifts by r = P a - a, and the turn is the area rho makes of the unit square in (q, p),
 
-    alpha omega <r, r>/2 = (m^2/4E^2) <r, r>/2.
+    det rho <r, r>/2 = alpha omega <r, r>/2 = (m^2/4E^2) <r, r>/2.
 
 For matter <r, r> = 2 and the turn is delta; the step back turns by -delta; the neutrinos' partners have <r, r> = 6 and
 turn by three delta; what the three generations share does not step. The right half steps with the left in the leptons and the down quarks,
 against it in the up quarks; the turn is the same. The centre is seen by a state (a root and the frames' shifts), not by
 the bracket of two of E8's elements. Every mirror carries a shifted state to a shifted
-state, and once round the generations the shifts add to nought. Put in: that a state stands shifted by its own root, by
-the shares of its body; one frame, not several.
+state, and once round the generations the shifts add to nought. Put in: that a state stands shifted by its own root,
+through its body's matrix; one frame, not several.
 """
 from __future__ import annotations
 
@@ -25,8 +25,7 @@ from fractions import Fraction
 
 import numpy as np
 
-PUT_IN: tuple[str, ...] = ("a state stands shifted by its own root, one way by the squares its body meets on the one kind "
-                           "of tick, then the other way by those on the other",)
+PUT_IN: tuple[str, ...] = ("a state stands shifted by its own root, through its body's matrix",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 Shift = tuple[tuple[Fraction, ...], tuple[Fraction, ...], Fraction]        # in q, in p, and the turn in radians
@@ -100,16 +99,10 @@ def _nought(r) -> tuple[Fraction, ...]:
     return tuple(Fraction(0) for _ in r)
 
 
-def _shares(sector: str) -> tuple[Fraction, Fraction]:
-    """the two kinds of tick's shares of the body's energy, counted from the ticks' values (hub_ticks.py, run 2927)"""
-    from physics.observer.particles import hub_ticks as HT
-    return HT.shares(sector)
-
-
-def step(r, shares: tuple[Fraction, Fraction]) -> Shift:
-    """the shift by r: in q by the one share, then in p by the other"""
-    one, other = shares
-    return then((_nought(r), _scaled(other, r), Fraction(0)), (_scaled(one, r), _nought(r), Fraction(0)))
+def step(r, sector: str) -> Shift:
+    """the shift by r through the matrix of the sector's bodies (body_matrix.py, run 2928)"""
+    from physics.observer.particles import body_matrix as BM
+    return BM.step(r, BM.rho(sector))
 
 
 def undone(s: Shift) -> Shift:
@@ -168,7 +161,7 @@ def right_half_steps(sector: str) -> str:
 
 def step_angle(sector: str, back: bool = False) -> Fraction:
     """the turn of one step, one value for the three generations and both halves"""
-    ss = [step(r, _shares(sector)) for h in (0, 1) for r in steps(sector, h)]
+    ss = [step(r, sector) for h in (0, 1) for r in steps(sector, h)]
     (turn,) = {(undone(s) if back else s)[2] for s in ss}
     return turn
 
@@ -177,7 +170,7 @@ def once_round(sector: str) -> tuple[bool, Fraction]:
     """(do the shifts close, the turn) after the three steps from the first generation"""
     a, total = _halves(sector)[0][0], None
     for _ in range(3):                                                      # number: generations
-        s = step(_step_root(a), _shares(sector))
+        s = step(_step_root(a), sector)
         total, a = s if total is None else then(s, total), _cycle(a)
     return not any(total[0]) and not any(total[1]), total[2]
 

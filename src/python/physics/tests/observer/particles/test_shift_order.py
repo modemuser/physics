@@ -1,7 +1,8 @@
 """The generations' angle delta as the order of two shifts (run 2919). An EQUATION chapter, written first.
 
 E9 has a centre: a shift up a frame and a shift down do not commute, and their order leaves a turn, in radians, the
-product of their sizes. A state stands shifted by its own root, one way by its even share, the other way by its odd one.
+product of their sizes. A state stands shifted by its own root, through its body's matrix
+(test_body_matrix).
 
 Targets, established physics: Heisenberg's and Weyl's relation (Weyl 1927); photon and gluons take no part; every
 charged fermion and every neutrino has a mass; a particle and its antiparticle have one.

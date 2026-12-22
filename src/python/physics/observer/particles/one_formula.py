@@ -40,8 +40,12 @@ a quark that is its own other half, and the left and the right half have one mas
 the two steps, its partners (neutrino_mirror.py, run 2914). That the mirrors' counts add is no choice: the twenty close
 to so(5) + so(5), and sum n_S^2 is its one invariant.
 
-Put in: half a mirror and one step, there and back, count once each; every mirror that spares photon and gluons acts;
-one whole turn by the charge; a state stands shifted by its own root, by its body's two shares.
+No mirror is named: in E8 with whole numbers a direction is a turn or a stretch, the turns are the 120 mirrors', and those
+that commute with the charge and the gluons are the twenty (only_turns.py, run 2921). T is colour's own centre, the order
+of two colour turns; it has an i and is none of the 120.
+
+Put in: half a mirror and one step, there and back, count once each; every turn that spares photon and gluons acts, no
+stretch does; one whole turn by the charge; a state stands shifted by its own root, by its body's two shares.
 """
 from __future__ import annotations
 
@@ -50,8 +54,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
-                           "every mirror that spares photon and gluons acts",
-                           "beside them one whole turn by the charge",
+                           "every turn that spares photon and gluons acts, no stretch",
+                           "beside them one whole turn by the charge, colour's centre",
                            "a state stands shifted by its own root, by its body's two shares")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")

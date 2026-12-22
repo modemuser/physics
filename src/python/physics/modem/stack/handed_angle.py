@@ -1,6 +1,6 @@
 """The handed angle (run 2867).
 
-The clock of five A = W^6 splits E8 into a still part and two turning planes (modem.stack.fifth_rung): on plane k it
+The clock of five A = w^6 splits E8 into a still part and two turning planes (modem.stack.fifth_rung): on plane k it
 turns by theta_k = 2 pi k / 5, k = 1, 2, so A x = cos theta_k x + sin theta_k J x there, and J = (A - cos theta_k)/
 sin theta_k is the quarter turn in A's own sense. The signed angle from u to v in plane k: cos = <u, v>/(|u||v|),
 sin = <J u, v>/(|u||v|), E8's form. A switch a -> b is read by the signed angles from P_k a to P_k b, k = 1, 2.
@@ -33,7 +33,7 @@ def _setup():
     from physics.modem.stack import fifth_rung as F5
     A = np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), 6).astype(float)
     C = np.asarray(e8.CARTAN, dtype=float)
-    P = [np.array(q.evalf(30).tolist(), dtype=float) for q in F5.projectors()]
+    P = [np.array(q.evalf(40).tolist(), dtype=float) for q in F5.projectors()]
     J = {k: (A - math.cos(2 * math.pi * k / 5) * np.eye(8)) / math.sin(2 * math.pi * k / 5) for k in (1, 2)}
     return A, C, P, J
 

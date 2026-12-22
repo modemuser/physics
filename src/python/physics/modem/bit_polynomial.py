@@ -16,6 +16,7 @@ import math
 from fractions import Fraction
 from typing import Callable, Sequence
 
+from physics.math import alphabet
 from physics.machine.tick import DAY
 from physics.modem.readout import bits
 
@@ -52,5 +53,5 @@ def machine_z() -> dict[str, complex]:
     turn = 2 * math.pi
     angles = {"0": 0.0, "half turn": turn / 2, "third": turn / 3, "fifth": turn / 5, "tick": turn / DAY,
               "2/9 turn": turn * 2 / 9, "2/9 radian": 2 / 9}
-    return {f"{size} at {name}": float(size) * cmath.exp(1j * a)
+    return {f"{size} at {name}": float(size) * cmath.exp(alphabet.i() * a)
             for size in (Fraction(1, 2), 1) for name, a in angles.items()}

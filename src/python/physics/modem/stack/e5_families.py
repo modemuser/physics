@@ -1,6 +1,6 @@
 """E5 and the families (run 2863).
 
-D = <W^15, H^6>, the tick's clock of two and the hub-less turn's clock of five (math.e8.icosian.hubless_turn), is the
+D = <w^15, H^6>, the tick's clock of two and the hub-less turn's clock of five (math.e8.icosian.hubless_turn), is the
 reflection group of a D5 inside E8, order 1920 = |W(E5)| (ONE-486). Its orbits on the 240 roots: the D5 (40), eight of
 16, six of 10 and twelve fixed roots, an A3. The reflections in the twelve fixed roots commute with D (g s_r g^-1 =
 s_(g r) = s_r) and generate W(A3) = S4, the Weyl group of the SU(4) beside SO(10) in E8 (E8 > SO(10) x SU(4)).

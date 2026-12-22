@@ -15,6 +15,7 @@ from typing import Sequence
 
 import numpy as np
 
+from physics.math import counts
 from physics.machine import tick
 from physics.math import e8
 from physics.modem.stack import halves_charge, still_five
@@ -32,7 +33,7 @@ def carrying_the_tick_to(power: int) -> tuple:
     roots = [tuple(int(x) for x in r) for r in e8.ROOTS]
     have = set(roots)
     w = np.array(tick.tick_matrix(), dtype=np.int64)
-    to = np.rint(np.linalg.matrix_power(w.astype(float), power % 30)).astype(np.int64)
+    to = np.rint(np.linalg.matrix_power(w.astype(float), power % counts.DAY)).astype(np.int64)
     gram = np.array(e8.CARTAN, dtype=np.int64)
 
     def orbit(m, a):

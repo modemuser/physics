@@ -3,7 +3,7 @@
 The clock of five splits E8 into a still part (rank 4) and two turning planes (modem.stack.fifth_rung). On the planes
 the tick has order 5 and an electron's three switches close six times a day each, at different delays (ONE-605). Here
 every part is read the same way, and the whole: a switch a -> b closes at the ticks s of a day (0..29) with
-W^s (part of a) = (part of b), the part being the still part, plane 1, plane 2, or all of E8 (W^s a = b). Targets:
+w^s (part of a) = (part of b), the part being the still part, plane 1, plane 2, or all of E8 (w^s a = b). Targets:
 three masses (measured), so three different closing rates for an electron's three switches in some part, in one order
 for every electron.
 """
@@ -20,7 +20,7 @@ def _module():
 
 
 def test_the_tick_on_the_still_part_is_the_clocks_of_two_and_three() -> None:
-    """On the still part W^6 is the identity and W has order 6: only the clocks of two and three move it."""
+    """On the still part w^6 is the identity and W has order 6: only the clocks of two and three move it."""
     m = _module()
     assert m.order_on("still") == 6
 

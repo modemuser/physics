@@ -13,6 +13,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -24,7 +26,7 @@ def _doublet_spin() -> tuple:
     from physics.observer.atoms import seesaw_on_walk as SW
     _, jb, u = SW._spin_space()
     up = u[:, 0]
-    down = (jb[0] - 1j * jb[1]) @ up
+    down = (jb[0] - alphabet.i() * jb[1]) @ up
     down = down / np.linalg.norm(down)
     D = np.stack([up, down], axis=1)
     return tuple(D.conj().T @ g @ D for g in jb)

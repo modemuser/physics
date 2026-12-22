@@ -1,6 +1,6 @@
 """Kramers on the day's electron (run 2875).
 
-The machine's time reversal: a mirror g of the fifteen (modem.stack.halves_mirror.keeping: g W = W^-1 g, the day vector
+The machine's time reversal: a mirror g of the fifteen (modem.stack.halves_mirror.keeping: g w = w^-1 g, the day vector
 and u2 kept) lifted to E8's signs, sigma(E_a) = eta(a) E_(ga) with eta(a + b) = eta(a) eta(b) eps(ga, gb) eps(a, b)
 (modem.screen.feynman.eps), simple roots +1; with complex conjugation K, T = sigma K and T^2 = diag(eta(a) eta(ga)).
 Other lifts: eta (-1)^(a . y), squares chi_0(a) (-1)^((a + ga) . y), y in (Z/2)^8 (a in simple-root coordinates). The
@@ -13,6 +13,8 @@ import itertools
 from functools import lru_cache
 
 import numpy as np
+
+from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -68,7 +70,7 @@ def lift_is_an_automorphism(i: int) -> bool:
     from physics.modem.screen.feynman import eps
     eta, img = _eta0(i), _image(i)
     roots = set(tuple(r) for r in ROOTS)
-    if len(eta) != 240:
+    if len(eta) != counts.ROOT_COUNT:
         return False
     for a in eta:
         for b in eta:
@@ -87,7 +89,7 @@ def _eta(i: int, y) -> dict:
 def _sigma(i: int, y) -> np.ndarray:
     from physics.math.e8 import INDEX, ROOTS
     eta, img = _eta(i, y), _image(i)
-    S = np.zeros((240, 240))
+    S = np.zeros((counts.ROOT_COUNT, counts.ROOT_COUNT))
     for a in ROOTS:
         S[INDEX[img[tuple(a)]], INDEX[a]] = eta[tuple(a)]
     return S

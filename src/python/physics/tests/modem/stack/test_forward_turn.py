@@ -1,8 +1,8 @@
 """The forward turn (run 2868): the chapter, written first.
 
-The tick W commutes with the clock of five A = W^6, so it keeps A's two turning planes and turns each by its own angle
+The tick w commutes with the clock of five A = w^6, so it keeps A's two turning planes and turns each by its own angle
 psi_k (modem.stack.handed_angle). Time runs one way: a switch a -> b is read as the least number of ticks t (0 to 29)
-with W^t carrying the left electron's turning parts onto its partner's in both planes at once. Targets: the three
+with w^t carrying the left electron's turning parts onto its partner's in both planes at once. Targets: the three
 generations (measured) have three different masses in one order, lightest to heaviest, for the electron, the muon and
 the tau; so every left electron's three switches read three different forward turns, and the order of its odd, ahead
 and behind switches by forward turn is the same for every electron.

@@ -22,6 +22,8 @@ from typing import Sequence
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ("the walk's step keeps step in parity with the machine's tick",)
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -90,7 +92,7 @@ def pi_sector_spin() -> list[float]:
         e = [0.0, 0.0, 0.0]
         e[a] = h
         dv = (np.asarray(walk.tick(e), dtype=float) - np.asarray(walk.tick([-x for x in e]), dtype=float)) / (2 * h)
-        g = q.T @ dv @ q / (-1j)
+        g = q.T @ dv @ q / (-alphabet.i())
         gens.append((g + g.conj().T) / 2)
     cas = sum(g @ g for g in gens)
     return sorted(round(float(x), 2) + 0.0 for x in np.linalg.eigvalsh(cas))

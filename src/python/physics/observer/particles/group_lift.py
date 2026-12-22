@@ -16,6 +16,8 @@ import math
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -101,7 +103,7 @@ def _wheel(sector: str):
 
 def masses(sector: str, delta: float = 2 / 9) -> list[float]:
     PL, PLi, amp = _wheel(sector)
-    c = amp * cmath.exp(1j * delta)
+    c = amp * cmath.exp(alphabet.i() * delta)
     M = mass_block(sector) @ (np.eye(3) + c * PL + np.conj(c) * PLi)
     return sorted(float(s) ** 2 for s in np.linalg.svd(M, compute_uv=False))
 

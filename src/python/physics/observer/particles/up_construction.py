@@ -24,6 +24,8 @@ import math
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982)",)
 JOIN = {"leptons": ("e", "L"), "down": ("d", "Q"), "up": ("u", "Q")}
@@ -38,7 +40,7 @@ def phase(sector: str) -> float:
 
 def _c(sector: str) -> complex:
     from physics.observer.particles import compound_masses as CM
-    return math.sqrt(float(CM.amplitude_squared())) * cmath.exp(1j * phase(sector))
+    return math.sqrt(float(CM.amplitude_squared())) * cmath.exp(alphabet.i() * phase(sector))
 
 
 def joining(sector: str) -> np.ndarray:

@@ -1,9 +1,9 @@
 """Time's direction as the hand (run 2871).
 
-The fifteen mirrors g (modem.stack.halves_mirror.keeping: g W = W^-1 g, keeping the day vector and u2) read on the
+The fifteen mirrors g (modem.stack.halves_mirror.keeping: g w = w^-1 g, keeping the day vector and u2) read on the
 clock of five, on the pentagon of family SO(10)s (modem.stack.axes_and_clocks) and on an electron's three switches
 (odd, ahead, behind: modem.stack.handed_angle.place). Then the switches read forward only: the ticks s of a day
-(0..29) at which W^s carries the left electron's turning part onto its partner's in the switch's whole plane
+(0..29) at which w^s carries the left electron's turning part onto its partner's in the switch's whole plane
 (modem.stack.forward_turn), counted.
 Put in: nothing here.
 """
@@ -13,6 +13,8 @@ from fractions import Fraction
 from functools import lru_cache
 
 import numpy as np
+
+from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -75,12 +77,12 @@ def fixing_mirror_swaps_the_pair() -> bool:
 
 
 def closing_ticks(a, b) -> tuple[int, ...]:
-    """the ticks s in 0..29 at which W^s carries P_k a onto P_k b, k the switch's whole plane"""
+    """the ticks s in 0..29 at which w^s carries P_k a onto P_k b, k the switch's whole plane"""
     from physics.modem.stack import forward_turn as FT
     from physics.modem.stack import handed_angle as HA
     (k,) = FT.whole_planes(a, b)
-    th = Fraction(HA.signed_angle(k, a, b)).limit_denominator(30)
-    return tuple(s for s in range(30) if (Fraction(s * FT.tick_turn(k), 15) - th) % 2 == 0)
+    th = Fraction(HA.signed_angle(k, a, b)).limit_denominator(counts.DAY)
+    return tuple(s for s in range(counts.DAY) if (Fraction(s * FT.tick_turn(k), 15) - th) % 2 == 0)
 
 
 @lru_cache(maxsize=None)

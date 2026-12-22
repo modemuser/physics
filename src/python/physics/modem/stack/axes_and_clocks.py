@@ -1,8 +1,8 @@
 """The three axes and the tick's clocks (run 2866).
 
 The five family SO(10)s (modem.stack.family_d5, ONE-598), their four electron copies each, and an electron's three
-switches (to the three other copies; on the links the three perpendicular axes, ONE-599) read under the tick W and its
-powers W^p (physics.machine.tick.tick_matrix): which families W^p keeps, how it moves a kept family's copies, the left
+switches (to the three other copies; on the links the three perpendicular axes, ONE-599) read under the tick w and its
+powers w^p (physics.machine.tick.tick_matrix): which families w^p keeps, how it moves a kept family's copies, the left
 electrons and their switches.
 Put in: nothing here.
 """
@@ -11,6 +11,8 @@ from __future__ import annotations
 from functools import lru_cache
 
 import numpy as np
+
+from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -25,7 +27,7 @@ def _t(r) -> Root:
 @lru_cache(maxsize=None)
 def _w(p: int) -> np.ndarray:
     from physics.machine.tick import tick_matrix
-    return np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), p % 30)
+    return np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), p % counts.DAY)
 
 
 def move(p: int, r) -> Root:
@@ -40,7 +42,7 @@ def tick_keeps_the_standard_model() -> bool:
 
 
 def family_permutation(p: int) -> tuple[int, ...]:
-    """where W^p sends each of the five family SO(10)s (by index), read from their A3s"""
+    """where w^p sends each of the five family SO(10)s (by index), read from their A3s"""
     from physics.modem.stack import family_d5 as F
     fams = F.family_d5s()
     a3s = [a for a, _ in fams]
@@ -58,7 +60,7 @@ def _all_sixteens(n: int) -> list[frozenset]:
 
 
 def copy_permutation(p: int, n: int) -> tuple:
-    """for a family n kept by W^p: where each electron copy goes (index among the electron copies, or 'bar k' when it
+    """for a family n kept by w^p: where each electron copy goes (index among the electron copies, or 'bar k' when it
     lands on the opposite of copy k)"""
     q = _copies(n)
     out = []
@@ -73,7 +75,7 @@ def copy_permutation(p: int, n: int) -> tuple:
 
 
 def switch_map(p: int, n: int) -> list[tuple]:
-    """for each left electron a in a copy of family n: (a's copy, its partners' copies, and where W^p sends a and its
+    """for each left electron a in a copy of family n: (a's copy, its partners' copies, and where w^p sends a and its
     partners: the image electron's copy in family n, the images' partner copies)"""
     from physics.modem.stack import both_hands as BH
     from physics.observer.spacetime import family_links as FL
@@ -99,7 +101,7 @@ def switch_map(p: int, n: int) -> list[tuple]:
 
 
 def switch_cycle(p: int, n: int) -> dict:
-    """for each left electron in family n kept by W^p with its copy kept: the permutation W^p makes of its three
+    """for each left electron in family n kept by w^p with its copy kept: the permutation w^p makes of its three
     switches' targets (other copies), as {target copy: image target copy}"""
     from physics.modem.stack import both_hands as BH
     q = _copies(n)
@@ -116,7 +118,7 @@ def switch_cycle(p: int, n: int) -> dict:
 
 
 def clock_cycles_the_switches(p: int) -> bool:
-    """W^p keeps some family, and in it keeps each electron's copy and cycles the three others in one cycle of three"""
+    """w^p keeps some family, and in it keeps each electron's copy and cycles the three others in one cycle of three"""
     kept = [n for n, m in enumerate(family_permutation(p)) if n == m]
     for n in kept:
         cyc = switch_cycle(p, n)
@@ -141,7 +143,7 @@ def summary() -> str:
     for p in (1, 2, 3, 5, 6, 10, 15):
         fp = family_permutation(p)
         kept = [n for n in range(5) if fp[n] == n]
-        parts = [f"W^{p}: families {fp}"]
+        parts = [f"w^{p}: families {fp}"]
         for n in kept:
             parts.append(f"family {n} copies {copy_permutation(p, n)}")
         lines.append("; ".join(parts))
@@ -149,7 +151,7 @@ def summary() -> str:
 
 
 def clocks_keep_every_copy(p: int) -> bool:
-    """W^p keeps all five families and every copy of each"""
+    """w^p keeps all five families and every copy of each"""
     if family_permutation(p) != tuple(range(5)):
         return False
     return all(copy_permutation(p, n) == (0, 1, 2, 3) for n in range(5))
@@ -222,6 +224,6 @@ def rows_are_edges() -> bool:
 
 
 def why_not_cycled() -> str:
-    return ("the clocks of two and three (W^15, W^10, W^5) keep all five families and every copy of each: they act "
+    return ("the clocks of two and three (w^15, w^10, w^5) keep all five families and every copy of each: they act "
             "inside the copies (colour, weak), never on the four copies, so they cannot cycle an electron's switches; "
             f"only the clock of five moves copies, carrying the five family SO(10)s round the pentagon {pentagon()}")

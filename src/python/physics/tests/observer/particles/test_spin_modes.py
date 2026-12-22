@@ -24,7 +24,7 @@ def test_the_walks_antiunitary_reversing_its_spin_is_one_and_squares_to_minus_on
 
 
 def test_the_machines_time_reversal_keeps_each_ring_mode() -> None:
-    """sigma K reverses the tick (T W T^-1 = W^-1), so it keeps W^6's eigenvalue: k -> k, for every keeping lift."""
+    """sigma K reverses the tick (T W T^-1 = w^-1), so it keeps w^6's eigenvalue: k -> k, for every keeping lift."""
     m = _module()
     assert m.machine_reversal_keeps_the_mode()
 

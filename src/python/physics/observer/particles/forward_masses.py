@@ -14,6 +14,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.math import counts
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -50,7 +52,7 @@ def _sides():
 def _day(j: int) -> np.ndarray:
     from physics.math import alphabet
     from physics.observer.particles import masses as MS
-    return MS.day(_corners(), alphabet.turn() * j / 30)
+    return MS.day(_corners(), alphabet.turn() * j / counts.DAY)
 
 
 def by_mode(j: int) -> list:
@@ -62,7 +64,7 @@ def by_mode(j: int) -> list:
 def living_frequencies() -> tuple[int, ...]:
     from physics.observer.particles import masses as MS
     e, L = _sides()
-    return tuple(j for j in range(30) if np.linalg.norm(MS.block(_day(j), e, L)) > TOL)
+    return tuple(j for j in range(counts.DAY) if np.linalg.norm(MS.block(_day(j), e, L)) > TOL)
 
 
 def masses(j: int) -> list[float]:

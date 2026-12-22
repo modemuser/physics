@@ -37,7 +37,7 @@ def test_target_each_grouping_moves_one_clock_alone() -> None:
 
 
 def test_target_each_clock_keeps_a_storey_and_with_its_turn_makes_a_maximal_subalgebra() -> None:
-    """The roots kept still by the clocks of 2, 3, 5 (W^15, W^10, W^6) are E7, E6 and A4 = E4 (126 rank 7, 72 rank 6,
+    """The roots kept still by the clocks of 2, 3, 5 (w^15, w^10, w^6) are E7, E6 and A4 = E4 (126 rank 7, 72 rank 6,
     20 rank 4); the roots at right angles to all a clock keeps are its turning part, A1, A2, A4 (2 rank 1, 6 rank 2,
     20 rank 4), and the clock moves every one of them, with order p: E7 x A1, E6 x A2, A4 x A4, Dynkin's three
     maximal subalgebras of E8 of these kinds."""

@@ -24,16 +24,35 @@ import math
 import numpy as np
 from numpy.typing import NDArray
 
-DEGREES = {6: (2, 5, 6, 8, 9, 12), 7: (2, 6, 8, 10, 12, 14, 18), 8: (2, 8, 12, 14, 18, 20, 24, 30)}
+from physics.math import counts
+
+TRIES = 200000  # number: words drawn at most in a seeded search; a day turns up within some hundreds
 
 
 def _phi(n: int) -> int:
     return sum(1 for k in range(1, n + 1) if math.gcd(k, n) == 1)
 
 
+def _coxeter(n: int) -> NDArray[np.int64]:
+    from physics.math import e8
+    W = np.eye(counts.RANK, dtype=np.int64)
+    for k in range(1, n + 1):
+        W = e8.S[k] @ W
+    return W
+
+
+@functools.lru_cache(maxsize=None)
+def degrees(n: int) -> tuple[int, ...]:
+    """the degrees of E_n's invariants: m + 1 for the exponents m, the Coxeter element's eigenvalues being
+    e^(2 pi i m / h), h its order (Coxeter 1951)"""
+    h = order(_coxeter(n))
+    return tuple(sorted(m + 1 for d, k in coxeter_factors(n) for m in range(1, h) if h // math.gcd(m, h) == d
+                        for _ in range(k)))
+
+
 def day_lengths(n: int = 8) -> tuple[int, ...]:
-    return tuple(d for d in range(1, max(DEGREES[n]) + 1)
-                 if _phi(d) == n and any(g % d == 0 for g in DEGREES[n]))
+    return tuple(d for d in range(1, max(degrees(n)) + 1)
+                 if _phi(d) == n and any(g % d == 0 for g in degrees(n)))
 
 
 def _charpoly(M: NDArray[np.int64]) -> tuple[int, ...]:
@@ -57,7 +76,7 @@ def _found(n: int) -> dict[int, NDArray[np.int64]]:
     targets = {d: _cyclotomic(d) for d in day_lengths(n)}
     rng = np.random.default_rng(1)
     out: dict[int, NDArray[np.int64]] = {}
-    for _ in range(200000):
+    for _ in range(TRIES):
         if len(out) == len(targets):
             break
         W = np.eye(8, dtype=np.int64)
@@ -86,7 +105,7 @@ def factors(M: NDArray[np.int64]) -> tuple[tuple[int, int], ...]:
     out = []
     for f, k in sp.factor_list(sp.Matrix(M.tolist()).charpoly(x).as_expr())[1]:
         c = tuple(int(v) for v in sp.Poly(f, x).all_coeffs())
-        (d,) = [d for d in range(1, 61) if _cyclotomic(d) == c]
+        (d,) = [d for d in range(1, counts.DAY + 1) if _cyclotomic(d) == c]   # phi(d) <= 8 only for d <= the day
         out.append((d, k))
     return tuple(sorted(out))
 
@@ -101,8 +120,4 @@ def powers(d: int) -> dict[int, tuple[tuple[int, int], ...]]:
 
 def coxeter_factors(n: int) -> tuple[tuple[int, int], ...]:
     """the Coxeter element of E_n (its n simple reflections once each) on E_n's own n directions"""
-    from physics.math import e8
-    W = np.eye(8, dtype=np.int64)
-    for k in range(1, n + 1):
-        W = e8.S[k] @ W
-    return factors(W[:n, :n])
+    return factors(_coxeter(n)[:n, :n])

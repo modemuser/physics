@@ -16,6 +16,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
@@ -82,7 +84,7 @@ def masses(sector: str) -> list[float]:
     Y = LW.yukawa(sector)
     lefts, _ = LW._basis(sector)
     PL = LW._restricted(list(lefts))
-    c = math.sqrt(float(CM.amplitude_squared())) * cmath.exp(1j * float(rule_phases()[sector][1]))
+    c = math.sqrt(float(CM.amplitude_squared())) * cmath.exp(alphabet.i() * float(rule_phases()[sector][1]))
     M = Y @ (np.eye(3) + c * PL + np.conj(c) * np.linalg.inv(PL))
     return sorted(float(s) ** 2 for s in np.linalg.svd(M, compute_uv=False))
 

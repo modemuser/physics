@@ -15,6 +15,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -119,7 +121,7 @@ def _herm_basis() -> list[np.ndarray]:
                 m[i, j] = m[j, i] = 1
                 out.append(m)
                 m = np.zeros((4, 4), dtype=complex)
-                m[i, j], m[j, i] = -1j, 1j
+                m[i, j], m[j, i] = -alphabet.i(), alphabet.i()
                 out.append(m)
     return out
 
@@ -132,7 +134,7 @@ def _solve(i: int):
     basis = _herm_basis()
     rows, rhs = [], []
     for j in range(3):
-        target = sum(1j * _EPS.get((i, j, k), 0) * _x(k) for k in range(3))
+        target = sum(alphabet.i() * _EPS.get((i, j, k), 0) * _x(k) for k in range(3))
         cols = [(b @ _x(j) - _x(j) @ b).ravel() for b in basis]
         A = np.array(cols).T
         rows.append(np.vstack([A.real, A.imag]))
@@ -157,7 +159,7 @@ def rotation_solution_dimension(a=None) -> int:
 
 def rotations_close(a=None) -> bool:
     J = rotations()
-    return all(np.allclose(J[i] @ J[j] - J[j] @ J[i], 1j * J[k] * e, atol=1e-9) for (i, j, k), e in _EPS.items())
+    return all(np.allclose(J[i] @ J[j] - J[j] @ J[i], alphabet.i() * J[k] * e, atol=1e-9) for (i, j, k), e in _EPS.items())
 
 
 def casimir() -> np.ndarray:

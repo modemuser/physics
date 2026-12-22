@@ -21,6 +21,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Sequence
 
+from physics.math import counts
 from physics.machine import tick
 from physics.math import e8
 from physics.modem.stack import still_five
@@ -313,7 +314,7 @@ def address_from_day(day: Sequence[int]) -> tuple[int, ...]:
     corners = [Fraction(five[(1 - j) % 5] + total, 6) for j in range(5)]
     x4 = Fraction(two[1] - two[0], 15)
     link_total = (total - 3 * x4) / 2                     # the sum rule: corners' total = 2 (x1 + x2 + x3) + 3 x4
-    spread = {i: Fraction(total - 3 * three[k], 30) for k, i in enumerate((1, 0, 2))}    # x_i - mean
+    spread = {i: Fraction(total - 3 * three[k], counts.DAY) for k, i in enumerate((1, 0, 2))}    # x_i - mean
     links = [spread[i] + link_total / 3 for i in range(3)]
     out = links + [x4] + corners
     if any(v.denominator != 1 for v in out):

@@ -11,17 +11,19 @@ from __future__ import annotations
 import math
 from typing import NamedTuple
 
+from physics.math import counts
 from physics import config
 from physics.data import codata, pdg
 from physics.data import planck as PL
 from physics.machine.tick import DAY
 from physics.math import units
+from physics.observer import si
 
 LINKS = 4
 COUNTS = {"hinge": 7,                                   # 1/alpha = 128 = 2^7 at the hinge
           "rank": 8, "links": LINKS, "day": DAY,
           "frame": int(config.get("gravity_halvings")),  # four chronons' days: 120
-          "roots": 240}
+          "roots": counts.ROOT_COUNT}
 NEAR = 0.05
 
 
@@ -44,7 +46,7 @@ def table() -> tuple[Row, ...]:
     m_planck = codata.value("Planck mass energy equivalent in GeV")[0] * 1000            # MeV
     g_over_hbar_c = codata.value("Newtonian constant of gravitation over h-bar c")[0]     # (GeV/c^2)^-2
     fermi = codata.value("Fermi coupling constant")[0]                                    # GeV^-2
-    t_planck = codata.value("Planck time")[0]
+    t_planck = si.tick_seconds()                                    # the tick is the Planck time
     m = {name: pdg.mass(i).value for name, i in
          (("electron", "S003"), ("muon", "S004"), ("tau", "S035"), ("proton", "S016"), ("charm", "Q004"),
           ("bottom", "Q005"), ("top", "Q007"), ("W", "S043"), ("Z", "S044"), ("Higgs", "S126"))}

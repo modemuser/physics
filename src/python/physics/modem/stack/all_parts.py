@@ -1,8 +1,8 @@
 """All the parts (run 2872).
 
 The clock of five's split of E8 (modem.stack.fifth_rung: P_0 still, rank 4; P_1, P_2 the turning planes) and the whole.
-A switch a -> b (modem.stack.both_hands) closes on a part at the ticks s of a day with W^s (P a) = P b (P commutes with
-W), on the whole at the ticks with W^s a = b; its rate is the number of such ticks in 0..29. Places (odd, ahead,
+A switch a -> b (modem.stack.both_hands) closes on a part at the ticks s of a day with w^s (P a) = P b (P commutes with
+W), on the whole at the ticks with w^s a = b; its rate is the number of such ticks in 0..29. Places (odd, ahead,
 behind) from modem.stack.handed_angle. Projectors in floating point, equality to 1e-9; the whole is exact integers.
 Put in: nothing here.
 """
@@ -11,6 +11,8 @@ from __future__ import annotations
 from functools import lru_cache
 
 import numpy as np
+
+from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -47,7 +49,7 @@ def _projector(part: str) -> np.ndarray:
 def order_on(part: str) -> int:
     p = _projector(part)
     for n in range(1, 31):
-        if np.allclose(_powers()[n % 30] @ p, p, atol=1e-9):
+        if np.allclose(_powers()[n % counts.DAY] @ p, p, atol=1e-9):
             return n
     raise AssertionError("no order")
 
@@ -55,10 +57,10 @@ def order_on(part: str) -> int:
 def closing_ticks(part: str, a, b) -> tuple[int, ...]:
     a, b = np.array(a), np.array(b)
     if part == "whole":
-        return tuple(s for s in range(30) if np.array_equal(_powers()[s] @ a, b))
+        return tuple(s for s in range(counts.DAY) if np.array_equal(_powers()[s] @ a, b))
     p = _projector(part)
     pb = p @ b
-    return tuple(s for s in range(30) if np.allclose(p @ (_powers()[s] @ a), pb, atol=1e-9))
+    return tuple(s for s in range(counts.DAY) if np.allclose(p @ (_powers()[s] @ a), pb, atol=1e-9))
 
 
 @lru_cache(maxsize=None)
@@ -108,7 +110,7 @@ def alignments(part: str, a, b) -> tuple[int, float]:
     P = _projector(part)
     pa, pb = P @ np.array(a, float), P @ np.array(b, float)
     na, nb = np.sqrt(pa @ C @ pa), np.sqrt(pb @ C @ pb)
-    cos = [float((_powers()[s] @ pa) @ C @ pb / (na * nb)) for s in range(30)]
+    cos = [float((_powers()[s] @ pa) @ C @ pb / (na * nb)) for s in range(counts.DAY)]
     return sum(1 for c in cos if c > 1 - 1e-9), round(max(cos), 9)
 
 

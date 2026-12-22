@@ -13,6 +13,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Sequence
 
+from physics.math import counts
 from physics.modem.stack import halves_apart, halves_charge, photon_passed
 from physics.observer.particles import hand_pairing
 
@@ -51,8 +52,8 @@ def gaps(p: Sequence[int], e: Sequence[int], ticks: int) -> tuple[int, ...]:
 
 def held_a_day(p: Sequence[int], e: Sequence[int]) -> tuple:
     """both frames a day on, then a photon of the proton's levels a day passed from the proton to the electron"""
-    after_p = halves_apart.frame_after(tuple(p), 0, 30)
-    after_e = halves_apart.frame_after(tuple(e), 0, 30)
+    after_p = halves_apart.frame_after(tuple(p), 0, counts.DAY)
+    after_e = halves_apart.frame_after(tuple(e), 0, counts.DAY)
     return photon_passed.passed(after_p, after_e, after_p[1])
 
 

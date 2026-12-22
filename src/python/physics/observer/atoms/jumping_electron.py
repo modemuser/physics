@@ -3,7 +3,7 @@
 The electron is never in one place; it jumps back and forth between itself and the neutrino. Three readings:
 
   on the walk (observer.quantum.walk.mass_tick): at rest W = (cos m - sin m K) U(0), U(0) symmetric, so K keeps U(0)'s
-      states with eigenvalue 1 and, with K^2 = -1, W^t psi = cos(m t) psi - sin(m t) K psi: begun in the left hand, the
+      states with eigenvalue 1 and, with K^2 = -1, w^t psi = cos(m t) psi - sin(m t) K psi: begun in the left hand, the
       right-hand weight is sin^2(m t), the trembling between hands at the rate of the mass;
   on the machine (modem.stack.both_hands): every left electron and each of its three right partners differ by a
       neutrino frame, and both hands have charge -1 (ONE-580): the jump goes through a neutrino and keeps the charge;
@@ -21,11 +21,13 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.math import counts
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
 
-def hand_jumping_residual(masses=(0.3, 0.7, 1.2), ticks: int = 30) -> float:
+def hand_jumping_residual(masses=(0.3, 0.7, 1.2), ticks: int = counts.DAY) -> float:
     """the largest |right-hand weight - sin^2(m t)| for a rest state begun in the left hand"""
     from physics.observer.quantum import walk
     v0 = np.asarray(walk.tick([0.0, 0.0, 0.0], walk.L), dtype=float)

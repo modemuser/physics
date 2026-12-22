@@ -1,6 +1,6 @@
 """The handed angle (run 2867): the chapter, written first.
 
-The clock of five A = W^6 turns each of its two planes (frequency 1 and 2, modem.stack.fifth_rung) one way: by 2 pi/5
+The clock of five A = w^6 turns each of its two planes (frequency 1 and 2, modem.stack.fifth_rung) one way: by 2 pi/5
 and 4 pi/5. That orientation gives a signed angle in each plane, from a left electron's turning part to its right
 partner's. On the pentagon of family SO(10)s (ONE-600) a switch is a triangle: the odd one of its electron's three
 (apex of an edge, corner between of a diagonal), or one of the two alike ones, ahead of the electron in the tick's turn

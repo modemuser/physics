@@ -1,6 +1,6 @@
 """The forward turn (run 2868).
 
-The tick W commutes with the clock of five A = W^6 (modem.stack.fifth_rung, handed_angle), keeps its two turning
+The tick w commutes with the clock of five A = w^6 (modem.stack.fifth_rung, handed_angle), keeps its two turning
 planes and turns plane k by c_k thirtieths of a full turn, measured in A's sense (cos = <u, W u>/|u|^2,
 sin = <J u, W u>/|u|^2). A switch a -> b turns P_k a onto P_k b by theta_k (handed_angle.signed_angle, in units of pi);
 its forward turn is the least t in 0..29 with t c_k / 15 = theta_k (mod 2) for k = 1 and 2 at once: the ticks of the
@@ -15,6 +15,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.math import counts
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -27,7 +29,7 @@ def _t(r) -> Root:
 
 @lru_cache(maxsize=None)
 def tick_turn(k: int) -> int:
-    """W's turn on plane k in thirtieths of a full turn, A's sense"""
+    """w's turn on plane k in thirtieths of a full turn, A's sense"""
     from physics.machine.tick import tick_matrix
     from physics.modem.stack import handed_angle as HA
     _, C, P, J = HA._setup()
@@ -38,16 +40,16 @@ def tick_turn(k: int) -> int:
         if n > 1e-9:
             c = (u @ C @ (W @ u)) / n
             s = ((J[k] @ u) @ C @ (W @ u)) / n
-            x = math.atan2(s, c) / (2 * math.pi) * 30
+            x = math.atan2(s, c) / (2 * math.pi) * counts.DAY
             assert abs(x - round(x)) < 1e-9
-            return round(x) % 30
+            return round(x) % counts.DAY
     raise AssertionError("empty plane")
 
 
 def forward_ticks(a, b) -> int | None:
     from physics.modem.stack import handed_angle as HA
-    th = [Fraction(HA.signed_angle(k, a, b)).limit_denominator(30) for k in (1, 2)]
-    for t in range(30):
+    th = [Fraction(HA.signed_angle(k, a, b)).limit_denominator(counts.DAY) for k in (1, 2)]
+    for t in range(counts.DAY):
         if all((Fraction(t * tick_turn(k), 15) - th[k - 1]) % 2 == 0 for k in (1, 2)):
             return t
     return None
@@ -88,7 +90,7 @@ def by_shape() -> dict:
 def forward_in_plane(k: int, a, b) -> int | None:
     """the least t in 0..4 with t c_k / 15 = theta_k (mod 2) on plane k alone; None if no whole number of ticks does it"""
     from physics.modem.stack import handed_angle as HA
-    th = Fraction(HA.signed_angle(k, a, b)).limit_denominator(30)
+    th = Fraction(HA.signed_angle(k, a, b)).limit_denominator(counts.DAY)
     for t in range(5):
         if (Fraction(t * tick_turn(k), 15) - th) % 2 == 0:
             return t

@@ -18,7 +18,7 @@ def _module():
 
 
 def test_the_clock_of_five_splits_e8_into_still_and_two_frequencies() -> None:
-    """The projectors P_0, P_1, P_2 built from W^6 add to the identity, are orthogonal in E8's form, and have ranks 4,
+    """The projectors P_0, P_1, P_2 built from w^6 add to the identity, are orthogonal in E8's form, and have ranks 4,
     2, 2 (the still A4's span; the turning A4's two planes)."""
     m = _module()
     assert m.projectors_add_up()

@@ -15,6 +15,7 @@ from functools import lru_cache
 from collections import Counter
 from typing import Sequence
 
+from physics.math import counts
 from physics.modem.stack import halves_charge, own_turn, ring_five
 
 Root = tuple
@@ -60,7 +61,7 @@ def partners(a: Sequence[int]) -> tuple[Root, ...]:
 
 def quantum_a_level(r: Sequence[int]) -> int:
     """the frequency of one level given off, in turns a day: thirty over the frame's own period"""
-    return 30 // own_turn.period(r)
+    return counts.DAY // own_turn.period(r)
 
 
 def levels_a_day_switching(right_share: Fraction) -> Fraction:
@@ -158,7 +159,7 @@ def reversal_point(g) -> int:
 def anchored_gaps(a: Sequence[int], b: Sequence[int]) -> tuple[int, ...]:
     """the right hand's level less the left hand's at ticks 0 .. 30, both at level 0 at the day's start"""
     from physics.modem.stack import halves_apart
-    return halves_apart.gaps(tuple(a), tuple(b), 0, 30)
+    return halves_apart.gaps(tuple(a), tuple(b), 0, counts.DAY)
 
 
 def first_tick_apart(a: Sequence[int], b: Sequence[int]) -> tuple[int, int]:
@@ -211,7 +212,7 @@ def bit_pairs(a: Sequence[int], b: Sequence[int]) -> Counter:
     """the pairs (bit of a, bit of b) read on theta at ticks 0 .. 29"""
     ra = _raster()
     i, j = _index(a), _index(b)
-    return Counter((int(ra.BIT[ra.TICK_POW[t][i]]), int(ra.BIT[ra.TICK_POW[t][j]])) for t in range(30))
+    return Counter((int(ra.BIT[ra.TICK_POW[t][i]]), int(ra.BIT[ra.TICK_POW[t][j]])) for t in range(counts.DAY))
 
 
 def meetings_in_a_day(a: Sequence[int], b: Sequence[int], rule: str) -> int:
@@ -220,7 +221,7 @@ def meetings_in_a_day(a: Sequence[int], b: Sequence[int], rule: str) -> int:
     ra = _raster()
     i, j = _index(a), _index(b)
     n = 0
-    for t in range(30):
+    for t in range(counts.DAY):
         x, y = int(ra.TICK_POW[t][i]), int(ra.TICK_POW[t][j])
         if rule == 'fuse':
             if int(ra.PROD[x, y]) == -1:

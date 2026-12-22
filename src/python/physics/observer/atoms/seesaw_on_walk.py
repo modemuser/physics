@@ -23,6 +23,8 @@ from typing import Sequence
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -112,7 +114,7 @@ def rest_spin_commutator(branch: str, direction: Sequence[float]) -> float:
 def _index_embedding():
     """1 x t on the eight states for t a 4 x 4 operator on the index, in the basis |up, i>, |down, i> = J_- |up, i>"""
     _, jb, u = _spin_space()
-    jm = jb[0] - 1j * jb[1]
+    jm = jb[0] - alphabet.i() * jb[1]
     d = np.hstack([u, jm @ u])
     return d, np.linalg.inv(d)
 

@@ -1,6 +1,6 @@
 """The fifth rung (run 2862): a left electron's three switches read by the clock of five.
 
-The clock of five is A = W^6 (physics.machine.tick.tick_matrix; order 5, CRY-1014). On E8 it splits every vector,
+The clock of five is A = w^6 (physics.machine.tick.tick_matrix; order 5, CRY-1014). On E8 it splits every vector,
 exactly over Q(sqrt 5), into
     P_0 = (1/5) sum_j A^j                       the still part (rank 4: the still A4's span, CRY-1078)
     P_k = (1/5) sum_j 2 cos(2 pi k j / 5) A^j   k = 1, 2: the turning planes, one or two corners per six ticks

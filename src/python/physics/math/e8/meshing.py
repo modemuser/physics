@@ -11,17 +11,20 @@ Put in: nothing.
 from __future__ import annotations
 
 import functools
+import itertools
 import math
 
 import numpy as np
 from numpy.typing import NDArray
+from sympy import factorint
 
 from physics.math import counts, e8
 from physics.math.e8 import days
 
 Matrix = NDArray[np.int64]
-LENGTHS = (counts.DAY, 24, 20)
-SHARED = {(counts.DAY, 24): 3, (24, 20): 4, (counts.DAY, 20): 5}
+LENGTHS = tuple(sorted((d for d in days.day_lengths() if d % 2 == 0), reverse=True))      # 30, 24, 20
+SHARED = {(a, b): max(q for q in range(2, b) if math.gcd(a, b) % q == 0 and len(factorint(q)) == 1)
+          for a, b in itertools.combinations(LENGTHS, 2)}                                 # the largest prime power
 
 
 def order(M: Matrix) -> int:
@@ -69,7 +72,7 @@ def meshed(a: int, b: int) -> tuple[Matrix, Matrix]:
     gens = _turns_that_commute(np.linalg.matrix_power(u, a // q), q)
     target = days._cyclotomic(b)
     rng = np.random.default_rng(1)
-    for _ in range(200000):
+    for _ in range(days.TRIES):
         v = np.eye(8, dtype=np.int64)
         for i in rng.integers(0, len(gens), int(rng.integers(2, 7))):
             v = gens[i] @ v
@@ -82,7 +85,7 @@ def commutant_dimension(d: int) -> int:
     """the dimension of the matrices X with X w = w X, w the day of length d"""
     w = days.day(d)
     one = np.eye(8, dtype=np.int64)
-    return 64 - int(np.linalg.matrix_rank((np.kron(one, w) - np.kron(w.T, one)).astype(float)))
+    return counts.RANK ** 2 - int(np.linalg.matrix_rank((np.kron(one, w) - np.kron(w.T, one)).astype(float)))
 
 
 def roots_of_unity_in_field(d: int) -> int:
@@ -110,7 +113,7 @@ def dropping_the_shift_keeps_products() -> bool:
     ok = all(np.array_equal(_affine(k)[:8, :8], e8.S[k]) and not _affine(k)[:8, 8].any() and _affine(k)[8, 8] == 1
              and np.array_equal(_affine(k) @ _affine(k), np.eye(9, dtype=np.int64)) for k in range(9))
     rng = np.random.default_rng(1)
-    for _ in range(20):
+    for _ in range(counts.DAY):
         A, B = np.eye(9, dtype=np.int64), np.eye(8, dtype=np.int64)
         for k in rng.integers(0, 9, 12):
             A, B = _affine(int(k)) @ A, e8.S[int(k)] @ B

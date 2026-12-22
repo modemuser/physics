@@ -2,7 +2,7 @@
 
 Koide's wheel sits on an electron's three switches with a name-keeping three-cycle P made of two ring reflections
 (ONE-611); the tick's day sees the families only as a pentagon. Here the machine is searched for what selects P: the
-tick's own order by first return (the ring step W^6 carries every right electron one ring place on; from one partner,
+tick's own order by first return (the ring step w^6 carries every right electron one ring place on; from one partner,
 step until the next partner), and the other turn H (math.e8.icosian.hubless_turn). Koide's wheel needs a circulant:
 three equal hops round the cycle. Target: the lepton masses (PDG) through Koide's form, so a selected cycle with equal
 hops.

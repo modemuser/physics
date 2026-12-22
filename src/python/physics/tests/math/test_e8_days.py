@@ -19,6 +19,13 @@ def _m():
     return importlib.import_module("physics.math.e8.days")
 
 
+def test_the_degrees_come_from_the_coxeter_element() -> None:
+    m = _m()
+    assert m.degrees(6) == (2, 5, 6, 8, 9, 12)
+    assert m.degrees(7) == (2, 6, 8, 10, 12, 14, 18)
+    assert m.degrees(8) == (2, 8, 12, 14, 18, 20, 24, 30)
+
+
 def test_the_day_lengths_of_the_layers() -> None:
     m = _m()
     assert m.day_lengths(6) == (9,)

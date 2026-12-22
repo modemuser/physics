@@ -18,6 +18,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 NAMES = {"leptons": ("L", "e"), "down": ("Q_down", "d"), "up": ("Q_up", "u")}
@@ -124,7 +126,7 @@ def masses_at(delta: float) -> list[float]:
     Y = LW.yukawa("down")
     lefts, _ = LW._basis("down")
     PL = LW._restricted(list(lefts))
-    c = math.sqrt(float(CM.amplitude_squared())) * cmath.exp(1j * delta)
+    c = math.sqrt(float(CM.amplitude_squared())) * cmath.exp(alphabet.i() * delta)
     M = Y @ (np.eye(3) + c * PL + np.conj(c) * np.linalg.inv(PL))
     return sorted(float(s) ** 2 for s in np.linalg.svd(M, compute_uv=False))
 

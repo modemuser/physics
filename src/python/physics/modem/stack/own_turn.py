@@ -9,12 +9,13 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Sequence
 
+from physics.math import counts
 from physics.modem.stack import halves_apart
 
 
 @lru_cache(maxsize=None)
 def _period(root: tuple) -> int:
-    for t in (1, 2, 3, 5, 6, 10, 15, 30):
+    for t in (1, 2, 3, 5, 6, 10, 15, counts.DAY):
         if halves_apart.frame_after(root, 0, t)[0] == root:
             return t
     raise ValueError("the tick has period thirty")
@@ -26,7 +27,7 @@ def period(root: Sequence[int]) -> int:
 
 
 def levels_a_day(root: Sequence[int]) -> int:
-    return halves_apart.frame_after(tuple(root), 0, 30)[1]
+    return halves_apart.frame_after(tuple(root), 0, counts.DAY)[1]
 
 
 def ticks_for(root: Sequence[int], turns: int) -> int:
@@ -34,7 +35,7 @@ def ticks_for(root: Sequence[int], turns: int) -> int:
     a_day = abs(levels_a_day(root))
     if not a_day:
         raise ValueError("a frame without a time part gains no level")
-    ticks, rest = divmod(30 * turns, a_day)
+    ticks, rest = divmod(counts.DAY * turns, a_day)
     if rest:
         raise ValueError("not a whole number of ticks")
     return ticks

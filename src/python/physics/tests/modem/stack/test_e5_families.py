@@ -1,6 +1,6 @@
 """E5 and the families (run 2863): the chapter, written first.
 
-The mixed clock group <W^15, H^6> (the tick's clock of two, the hub-less turn's clock of five) is W(D5), order 1920,
+The mixed clock group <w^15, H^6> (the tick's clock of two, the hub-less turn's clock of five) is W(D5), order 1920,
 with orbits on the 240 roots 40, 8 x 16, 6 x 10, 12 x 1 (ONE-486). Targets: one family of the standard model is the 16
 of SO(10) (Georgi 1975; Fritzsch and Minkowski 1975); E8 contains SO(10) x SU(4) with the matter as (16, 4) plus its
 conjugate, four copies of the family; and, for the generations, a left electron's three switches (ONE-580) in three
@@ -25,7 +25,7 @@ FAMILY_CHARGES = sorted([Fraction(2, 3)] * 3 + [Fraction(-1, 3)] * 3 + [Fraction
 
 def _not_families() -> str:
     m = _module()
-    return (f"the sixteens of <W^15, H^6> have mean electric charges {m.mean_charges_of_copies()} set by set (a family's is "
+    return (f"the sixteens of <w^15, H^6> have mean electric charges {m.mean_charges_of_copies()} set by set (a family's is "
             f"0), those of the tower's own E5 storey {m.storey_sixteens_mean_charges()}: in the machine's labels the "
             "electric charge is not inside either SO(10); part of it lies along the SU(4) beside, so the copies differ in "
             "charge; the family SO(10) is another D5 of E8")

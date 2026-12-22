@@ -33,6 +33,7 @@ def test_the_common_period_is_a_hundred_and_twenty() -> None:
 
 def test_any_two_days_share_a_power() -> None:
     m = _m()
+    assert m.SHARED == {(30, 24): 3, (24, 20): 4, (30, 20): 5}
     for (a, b), q in {(30, 24): 3, (24, 20): 4, (30, 20): 5}.items():
         u, v = m.meshed(a, b)
         assert (m.day_length(u), m.day_length(v)) == (a, b)

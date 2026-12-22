@@ -2,7 +2,7 @@
 
 The day's electron masses (ONE-042, ONE-608) pair ring mode k with -k. Kramers (1930): an antiunitary T commuting with
 the masses with T^2 = -1 pairs every level with an orthogonal partner T psi; for half-integer spin T^2 = -1 (Wigner
-1932). The machine's time reversal: a mirror g of the fifteen (g W = W^-1 g, kinds and charge kept; ONE-573) lifted to
+1932). The machine's time reversal: a mirror g of the fifteen (g w = w^-1 g, kinds and charge kept; ONE-573) lifted to
 E8's signs, sigma(E_a) = eta(a) E_(ga), with complex conjugation K: T = sigma K, T^2 E_a = eta(a) eta(ga) E_a. Every
 choice of signs on the simple roots gives a lift; the lifts' squares are chi_0(a) (-1)^((a + ga) . y), y in (Z/2)^8.
 """

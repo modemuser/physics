@@ -23,6 +23,8 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("Tits's lift of a Weyl reflection (Tits 1966)",)
 CHARGE = {"L": -1, "e": -1, "Q_up": "2/3", "Q_down": "-1/3", "u": "2/3", "d": "-1/3"}
@@ -250,7 +252,7 @@ def up_null_is_the_kept_mode() -> bool:
 def _c(sector: str) -> complex:
     from physics.observer.particles import compound_masses as CM
     from physics.observer.particles import up_construction as UC
-    return math.sqrt(float(CM.amplitude_squared())) * cmath.exp(1j * UC.phase(sector))
+    return math.sqrt(float(CM.amplitude_squared())) * cmath.exp(alphabet.i() * UC.phase(sector))
 
 
 def mass_matrix(sector: str) -> np.ndarray | None:

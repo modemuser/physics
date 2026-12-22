@@ -1,6 +1,6 @@
 """What selects the switches' three-cycle (run 2878).
 
-The ring step W^6 (W the tick, machine.tick.tick_matrix) on the five right electrons e (dictionary name 'e'); the first
+The ring step w^6 (w the tick, machine.tick.tick_matrix) on the five right electrons e (dictionary name 'e'); the first
 return of the ring step to an electron's three partners; the switches' name-keeping cycle from
 observer.particles.switch_wheel; the other turn H (math.e8.icosian.hubless_turn) and its powers, read for whether
 they keep every root's name and charge and how they move the five ring places. Exact integers. Put in: nothing here.
@@ -10,6 +10,8 @@ from __future__ import annotations
 from functools import lru_cache
 
 import numpy as np
+
+from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -87,7 +89,7 @@ def _other_turn_powers() -> tuple:
     from physics.math.e8.icosian import hubless_turn
     H = np.asarray(hubless_turn(), dtype=np.int64)
     out, M = [], np.eye(8, dtype=np.int64)
-    for _ in range(120):
+    for _ in range(counts.YEAR):
         M = H @ M
         if np.array_equal(M, np.eye(8, dtype=np.int64)):
             break

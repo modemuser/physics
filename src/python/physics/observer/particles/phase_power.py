@@ -9,7 +9,8 @@ phase:
 kappa = triality^2 (observer.particles.square_and_cube.cube_weight). The cube's phase is counted from three ideas:
 the phase goes with the power (a phase per factor: delta_3 = (3/2) delta_2), the cube turns the other way (the down
 three runs P where the electron's runs P^-1, ONE-617), and the colour triple's turn shifts the cube by a third of a
-turn. A single wheel cannot see a sense: delta -> -delta only renames the generations (masses_one_wheel). Only A is
+turn. A negative value is a Dirac mass with a sign, which rotates away: the mass is |m_k| (since run 2885; run
+2884 first counted it as a miss). A single wheel cannot see a sense: delta -> -delta only renames the generations (masses_one_wheel). Only A is
 free: each variant predicts both mass ratios of both quark sectors. Compared with PDG (leptons) and the quark triples
 of quark_angle, the window running from the quoted to the one-scale ratio, widened by two errors. Put in: nothing.
 """
@@ -81,7 +82,7 @@ def masses(variant: str, sector: str, wheel: str = "electron", r: float | None =
     r = amplitude() if r is None else r
     kappa = SC.cube_weight(sector)
     d3 = _variants(sector, wheel)[variant][1]
-    return sorted(a * a + kappa * b ** 3 for a, b in zip(_lam(r, square_phase(sector, wheel)), _lam(r, d3)))
+    return sorted(abs(a * a + kappa * b ** 3) for a, b in zip(_lam(r, square_phase(sector, wheel)), _lam(r, d3)))
 
 
 def ratios(ms) -> tuple[float, float]:
@@ -149,10 +150,9 @@ def report(family: str, wheel: str = "electron") -> str:
             d3 = _variants(s, wheel)[v][1]
             ms = masses(v, s, wheel)
             a, b = ratios(ms)
-            neg = " (the lightest mass below zero)" if ms[0] <= 0 else ""
             g = r_guide(v, s, wheel)
             gs = f"; at r {g[0]:.3f} (a guide) {g[1]:.1f}, {g[2]:.1f}" if g else ""
-            parts.append(f"{s} (delta_3 {d3:+.4f}) {a:.1f}, {b:.1f}{neg}{gs}")
+            parts.append(f"{s} (delta_3 {d3:+.4f}) {a:.1f}, {b:.1f}{gs}")
         rows.append(f"{v}: " + "; ".join(parts))
     meas = "; ".join(f"{s} m2/m1 {w[0][0]:.1f}-{w[0][1]:.1f}, m3/m2 {w[1][0]:.1f}-{w[1][1]:.1f}"
                      for s in SECTORS for w in (window(s),))

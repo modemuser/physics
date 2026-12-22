@@ -74,6 +74,10 @@ The body matrix (body_matrix.py, run 2928). On the states half a day is a quarte
 weak bracket, and the doublets come back after two days. M = sum g^2 (J^t e)(J^t e)^T = diag(even, odd) has tr M = E,
 4 det M = m^2, and delta = det M/(tr M)^2: the area rho = M/tr M makes of the unit square. No way and no order is named.
 
+That this matrix acts on the coil's plane (q, p) is no choice (one_plane.py, run 2929). A state that is back is back with
+its shift, (alpha + omega R)(1 + R^2) = 0 for half a day R on the coil, and that leaves only R^2 = -1; one map, up to a
+size and a turn, takes J to R, and delta sees neither. A tick is the mirrors and a step along the coil.
+
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
 no stretch does; a state stands shifted by its own root, through its body's matrix.

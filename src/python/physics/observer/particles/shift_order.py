@@ -25,7 +25,8 @@ from fractions import Fraction
 
 import numpy as np
 
-PUT_IN: tuple[str, ...] = ("a state stands shifted by its own root, its body's even share one way, the odd the other",)
+PUT_IN: tuple[str, ...] = ("a state stands shifted by its own root, one way by the squares its body meets on the one kind "
+                           "of tick, then the other way by those on the other",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 Shift = tuple[tuple[Fraction, ...], tuple[Fraction, ...], Fraction]        # in q, in p, and the turn in radians
@@ -100,10 +101,9 @@ def _nought(r) -> tuple[Fraction, ...]:
 
 
 def _shares(sector: str) -> tuple[Fraction, Fraction]:
-    """the even and the odd side's shares of the body's energy"""
-    from physics.observer.particles import one_formula as F
-    E, p = F.energy_momentum(sector)
-    return (E - p) / (2 * E), (E + p) / (2 * E)
+    """the two kinds of tick's shares of the body's energy, counted from the ticks' values (hub_ticks.py, run 2927)"""
+    from physics.observer.particles import hub_ticks as HT
+    return HT.shares(sector)
 
 
 def step(r, shares: tuple[Fraction, Fraction]) -> Shift:

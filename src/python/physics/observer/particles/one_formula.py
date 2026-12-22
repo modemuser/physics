@@ -66,9 +66,14 @@ mirrors of E8 are brackets: the forces have two opposite ends, a(0) - a(k), weak
 others are filled over one to six ticks, and h = a(0) + a(1) + a(2). Half a day is s_W, so L = s_h H^16. Any mirror beside
 any number of the day's ticks, one direction still and colour's turn kept: only the day and this loop.
 
+The ticks (hub_ticks.py, run 2927). g(t) = <v, a(t)> is the tick's value, on a root 0, +-1 or +-2, the package's own bit:
+the mirror in a(t) leaves the state, moves it by one a(t), or turns it over. E is the sum of g^2 over the day, p its even
+ticks minus its odd ones, and the shares alpha, omega of a body are the two kinds' sums over E: counted, not put in.
+
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
-no stretch does; a state stands shifted by its own root, by its body's two shares.
+no stretch does; a state stands shifted by its own root, one way by the squares
+its body meets on the one kind of tick, then the other way by those on the other.
 """
 from __future__ import annotations
 
@@ -79,7 +84,8 @@ from fractions import Fraction
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; every turn that spares that direction and colour acts, no stretch",
-                           "a state stands shifted by its own root, by its body's two shares")
+                           "a state stands shifted by its own root, one way by the squares its body meets on the one kind "
+                           "of tick, then the other way by those on the other")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
 

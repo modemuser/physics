@@ -148,4 +148,4 @@ def lepton_round_trip_error() -> float:
     V, R = TB._halves("leptons")
     C = generations(TB._delta("leptons"))
     M = TB._onto(R, C @ (TB._higgs() @ (C @ V)))
-    return float(np.abs(np.sort(np.linalg.eigvalsh(M.conj().T @ M)) - np.square(F.masses("leptons"))).max())
+    return float(np.abs(np.sort(np.linalg.eigvalsh(M.conj().T @ M)) - np.square(F.masses_as_element("leptons"))).max())

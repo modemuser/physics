@@ -97,7 +97,7 @@ def matter_error(sector: str) -> float:
     from physics.observer.particles import one_formula as F
     M = one_way(sector)
     got = np.sort(np.linalg.eigvalsh(M.conj().T @ M))
-    return float(np.abs(got - np.square(F.masses(sector))).max())
+    return float(np.abs(got - np.square(F.masses_as_element(sector))).max())
 
 
 def ladder_error(sector: str) -> float:

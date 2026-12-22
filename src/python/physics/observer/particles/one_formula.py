@@ -9,21 +9,18 @@ its left and right halves fused where E8 joins them (ONE-624). The phase of its 
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
-    m^2 = |M x|^2,    M = A C [Higgs, .] C,    C = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J),
+    m^2 = A^2 sum over the Higgs's mirrors S of |C S C x|^2,
+    C = 1 + (e^(i delta) P + e^(-i delta) P^-1)/sqrt2 = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J),
 
-u = p/E = tanh phi the modem's Mercator. The mass is there and back through the Higgs (there_and_back.py, run 2910). C,
-the generations' part, stands once on each half of a state that has two, so on matter
-
-    sqrt(m) = A' sqrt(H) C,    A' = sqrt(A),
-
-H the strength |[Higgs, x]| onto the state's own other half: 1, 1, 1 on the leptons and the down quarks, 0, 1, 1 on the
-up quarks, sqrt2, 1, 1 on the neutrinos (H is nought or one on the three charged sectors, so there sqrt(H) = H). A carrier
-has no halves: m^2 = |[Higgs, x]|^2, nought on the photon and the gluons, 2 on the W, 16/5 on the Z. K = P + P^-1 and
-J = (P - P^-1)/(i sqrt3) are the generation cycle's, 2, -1, -1 and 0, 1, -1 on its modes, so C = 1 + sqrt2 cos(delta +
-2 pi k/3) (run 2907). C is a turn and
-not a field of E8: a field would give the antiparticle another mass (one_vacuum.py, run 2912). The charges give delta, E8 the K, J and H; A is not given. delta is read in radians (ONE-615). A
-state with no charge that has energy has besides a mass N by itself, and then m (m - N) = (the mass above)^2
-(neutral_mass.py, run 2909). Put in: C stands on halves only; both Higgses have one strength.
+u = p/E = tanh phi the modem's Mercator. Everything that acts is a mirror or a turn (runs 2912, 2913). P, the generation
+cycle, is two mirrors in roots without charge; K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are 2, -1, -1 and 0, 1, -1 on
+its modes. The Higgs is four mirrors: one takes every left lepton and down quark to its own right half, three, one a
+generation, take each left up quark to two right ones (higgs_mirror.py). On matter the part of C S C x on the state's
+own other half counts; on the leptons and the down quarks that is sqrt(m) = A' (1 + sqrt2 cos(delta + 2 pi k/3)). A
+carrier has no halves, no C, and m^2 is its quarter turns squared: nought on the photon and the gluons, 1 on the W and
+8/5 on the Z for each mirror. The charges give delta; A is not given. delta is read in radians (ONE-615). A state with
+no charge that has energy has besides a mass N by itself, and then m (m - N) = (the mass above)^2 (neutral_mass.py, run
+2909). Put in: C stands on halves only; the 1/sqrt2; the four mirrors and that their counts add.
 """
 from __future__ import annotations
 
@@ -31,7 +28,8 @@ import functools
 import math
 from fractions import Fraction
 
-PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "both Higgses have one strength")
+PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "the turn's two halves at 1/sqrt2",
+                           "the Higgs's four mirrors, their counts added")
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
 
@@ -223,9 +221,15 @@ def operator_error(sector: str) -> float:
     return max(abs(a - b) for a, b in zip(sorted(bracket(sector)), sorted(EK.lam(float(phase(sector))))))
 
 
-def masses(sector: str, field: bool = False) -> list[float]:
-    """the three masses at A = 1, sorted"""
-    return sorted(h * b * b for h, b in zip(higgs_squared(sector), bracket(sector, field)))
+def masses_as_element(sector: str) -> list[float]:
+    """the three masses at A = 1 with the Higgs an element of E8 (ONE-646), sorted: the up quarks' first is nought"""
+    return sorted(h * b * b for h, b in zip(higgs_squared(sector), bracket(sector)))
+
+
+def masses(sector: str) -> list[float]:
+    """the three masses at A = 1, the Higgs four mirrors, sorted"""
+    from physics.observer.particles import higgs_mirror as HM
+    return [math.sqrt(x) for x in HM.masses_squared(sector, float(phase(sector)))]
 
 
 def ratios(sector: str) -> tuple[float, float]:
@@ -275,10 +279,10 @@ def report_scales() -> str:
 
 
 def carrier_masses() -> dict[str, float]:
-    """the carriers' m at A = 1, there and back through the Higgs"""
-    from physics.observer.particles import there_and_back as TB
-    return {n: math.sqrt(x) for n, x in TB.carriers_squared().items()}
+    """the carriers' m at A = 1, their quarter turns under the four mirrors"""
+    from physics.observer.particles import higgs_mirror as HM
+    return {n: math.sqrt(x) for n, x in HM.carriers_total().items()}
 
 
 def report_carriers() -> str:
-    return ", ".join(f"{n} {m:.4g}" for n, m in sorted(carrier_masses().items())) + " in the Higgs's strength"
+    return ", ".join(f"{n} {m:.4g}" for n, m in sorted(carrier_masses().items())) + " in quarter turns"

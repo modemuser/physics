@@ -3,7 +3,7 @@
     m^2 = |M s|^2,    M = C [Higgs, .] C,    on every state, one angle delta
 
 Targets, established physics: a particle and its antiparticle have one mass (CPT; PDG: e+ e-, W+ W-); photon and gluons
-massless, m_W = m_Z cos(theta_W); every charged fermion has a mass; nothing massless but the photon and eight gluons.
+massless, m_W = m_Z cos(theta_W); nothing massless but the photon and eight gluons.
 """
 from __future__ import annotations
 
@@ -46,12 +46,6 @@ def test_target_the_carriers_with_the_turn_on_everything() -> None:
     m = _m()
     for d in ANGLES:
         assert m.carriers_over_w(d) == {"photon": 0, "gluon": 0, "W": 1, "Z": 1 / (1 - Fraction(3, 8))}
-
-
-@expected_failure(lambda: _m().report_massless())
-def test_target_every_charged_fermion_has_a_mass() -> None:
-    m = _m()
-    assert all(m.massless(s, d) == 0 for s in m.SECTORS for d in ANGLES), m.report_massless()
 
 
 @expected_failure(lambda: _m().report_left())

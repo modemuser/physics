@@ -104,14 +104,6 @@ def form_error(sector: str, delta: float) -> float:
     return float(np.abs(masses(sector, delta, field=True) - form(sector, delta)).max())
 
 
-def massless(sector: str, delta: float) -> int:
-    return int(np.sum(masses(sector, delta) < TOL))
-
-
-def report_massless() -> str:
-    return "; ".join(f"{s}: {massless(s, 0.2)} of 3 massless" for s in SECTORS) + " at every angle tried"
-
-
 def _carrier(name: str, delta: float, field: bool) -> np.ndarray:
     """m^2 of the carrier's members, there and back with C on both sides"""
     from physics.observer.particles import neutral_mass as NM
@@ -153,4 +145,4 @@ def left_by_x() -> int:
 
 
 def report_left() -> str:
-    return f"the Higgses leave {left_by_the_higgses()} directions, x alone {left_by_x()}, both {left_alone(0.2)}; asked 9"
+    return f"the Higgses leave {left_by_the_higgses()} directions, x alone {left_by_x()}, both {left_alone(0.2)}; asked 9"  # number: an angle

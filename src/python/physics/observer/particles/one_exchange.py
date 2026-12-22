@@ -25,7 +25,8 @@ from fractions import Fraction
 
 import numpy as np
 
-PUT_IN: tuple[str, ...] = ("the day's weak mirror is exchanged for another, and colour's turn of three survives",)
+PUT_IN: tuple[str, ...] = ("the day's mirror without a place in the order is exchanged for one that leaves colour alone "
+                           "and joins two neighbours of the ring's walk",)     # the order's part: mirror_order.py
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 TOL = 1e-9

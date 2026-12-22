@@ -1,11 +1,11 @@
-"""E8's days (run 2894): the chapter, written first.
+"""E8's days and the layers' (run 2894; corrected the same day): the chapter.
 
-A day of E8 here: an element of its Weyl group whose eight eigenvalues are all primitive d-th roots of one (a full
-turn cut in d with nothing standing still), so its characteristic polynomial is the cyclotomic Phi_d of degree 8:
-phi(d) = 8 and d a degree of E8 (2, 8, 12, 14, 18, 20, 24, 30). Facts: those d are exactly 20, 24 and 30; an element
-of each is found (exact integer reflections); their powers: 30 holds a third (w^10, Phi_3^4) and a fifth (w^6,
-Phi_5^2), 24 a third (w^8), a quarter turn (w^6, Phi_4^4) and an eighth turn (w^3, Phi_8^2), 20 a quarter turn (w^5)
-and a fifth (w^4); half of each day is -1. The three days are the three pairings of triangle, square and pentagon.
+A day here: an element of the Weyl group whose characteristic polynomial is one cyclotomic Phi_d, so its eigenvalues
+are all the primitive d-th roots of one, each once. This needs phi(d) = the rank and d a divisor of a degree. E8
+(degrees 2, 8, 12, 14, 18, 20, 24, 30): d = 15, 20, 24, 30, an element of each found (exact integer reflections); 15 is
+the square of the day of 30. Powers: 30 holds a third, a fifth and -1; 15 a third and a fifth; 24 a third, an eighth
+turn (whose square is a quarter turn) and -1; 20 a quarter turn, a fifth and -1. The layers below: E6 has one, d = 9;
+E7 has none (its rank is odd, phi is even above 2), its Coxeter element flips one direction and turns six by Phi_18.
 """
 from __future__ import annotations
 
@@ -19,14 +19,24 @@ def _m():
     return importlib.import_module("physics.math.e8.days")
 
 
-def test_the_days_are_twenty_twentyfour_thirty() -> None:
-    assert _m().day_lengths() == (20, 24, 30)
+def test_the_day_lengths_of_the_layers() -> None:
+    m = _m()
+    assert m.day_lengths(6) == (9,)
+    assert m.day_lengths(7) == ()
+    assert m.day_lengths(8) == (15, 20, 24, 30)
 
 
 def test_each_day_is_found() -> None:
     m = _m()
-    for d in (20, 24, 30):
+    for d in (15, 20, 24, 30):
         assert m.order(m.day(d)) == d
+    assert m.order(m.day(9, 6)) == 9
+
+
+def test_the_square_of_thirty_is_fifteen() -> None:
+    m = _m()
+    w = m.day(30)
+    assert m.factors(w @ w) == ((15, 1),)
 
 
 def test_the_powers_of_each_day() -> None:
@@ -34,6 +44,14 @@ def test_the_powers_of_each_day() -> None:
     assert m.powers(30) == {10: ((3, 4),), 6: ((5, 2),), 15: ((2, 8),)}
     assert m.powers(24) == {8: ((3, 4),), 6: ((4, 4),), 3: ((8, 2),), 12: ((2, 8),)}
     assert m.powers(20) == {5: ((4, 4),), 4: ((5, 2),), 10: ((2, 8),)}
+    assert m.powers(15) == {5: ((3, 4),), 3: ((5, 2),)}
+
+
+def test_the_layers_coxeter_elements() -> None:
+    m = _m()
+    assert m.coxeter_factors(6) == ((3, 1), (12, 1))
+    assert m.coxeter_factors(7) == ((2, 1), (18, 1))
+    assert m.coxeter_factors(8) == ((30, 1),)
 
 
 def main() -> int:

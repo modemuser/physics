@@ -16,7 +16,7 @@ degree), and their powers.
 
 ## Predicted before running
 
-Said in chat: the days are 20, 24 and 30; 24 holds a third and an eighth turn, 20 a quarter turn and a fifth. Held.
+Said in chat: the days are 20, 24 and 30; 24 holds a third and an eighth turn, 20 a quarter turn and a fifth. The powers held; the list did not: 15 is a day too.
 The first search used the Euclidean reflection on roots written in simple-root coordinates (orders came out
 undefined); redone with physics.math.e8.reflection.
 
@@ -26,7 +26,16 @@ In the record (ONE-630).
 
 ## Slips
 
+The first version (committed) said the days are 20, 24 and 30 only: it asked d to be a degree of E8 where it need only
+divide one. The search's own output showed Phi_15 for the square of the day of 30 and it was overlooked. Test, module
+and record corrected the same day.
+
 The Euclidean reflection on simple-root coordinates (above), seen and redone in the same step.
+
+## The layers (added on the owner's idea)
+
+The owner: E6, E7, E8 read 2 3 3, 2 3 4, 2 3 5; the extended Koide formula may be the three layers pressed into one.
+Read: the days of E6 (9 alone) and E7 (none), and the three Coxeter elements. No link to the masses is built.
 
 ## Limits
 

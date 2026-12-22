@@ -49,9 +49,13 @@ hypercharge still. Of the eight directions between weak and hypercharge that a l
 colour's turn of three: Q = T3 + Y, under a loop of twenty-four, the twenty mirrors' D5 x colour. The two loops share
 colour's turn and meet after 120 ticks; cos^2(theta_W) = |Y|^2/|Q|^2 = (30/36)/(12/9) = 5/8.
 
-Put in: half a mirror and one step, there and back, count once each; beside the day's loop a second one, which mixes
-weak and hypercharge only and keeps colour's turn of three, and every turn that spares what it leaves still and colour
-acts, no stretch does; one whole turn by the charge; a state stands shifted by its own root, by its body's two shares.
+T is not put in either (second_screw.py, run 2923). On E9 the second loop is a screw, as the day is: after the eight
+ticks in which only colour has turned it has climbed along Q, its axis stands off the middle of colour's plane, and the
+turn S and the turn by the axis, C, leave S C S^-1 C^-1 = T or its reverse.
+
+Put in: half a mirror and one step, there and back, count once each; beside the day a second screw turns, the nearest
+that keeps colour's turn of three, and every turn that spares what it leaves still and colour acts, no stretch does; a
+state stands shifted by its own root, by its body's two shares.
 """
 from __future__ import annotations
 
@@ -60,9 +64,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
-                           "beside the day's loop a second one, mixing weak and hypercharge only and keeping colour's "
-                           "turn; every turn that spares its still direction and colour acts, no stretch",
-                           "beside them one whole turn by the charge, colour's centre",
+                           "beside the day a second screw turns, the nearest that keeps colour's turn of three; every "
+                           "turn that spares its still direction and colour acts, no stretch",
                            "a state stands shifted by its own root, by its body's two shares")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")

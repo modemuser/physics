@@ -7,7 +7,8 @@ gluons (all_mirrors, ONE-651), and it commutes with all of them. A carrier's m^2
 
 m_W = m_Z cos(theta_W) holds only if the W, charge one, comes back: t is whole. t = 3 does nothing. So t = 1: the charges
 one and nought are where they were, the thirds are a third of a turn on; T is the centre of colour. On matter T changes
-no mass: it takes no state to its other half. Put in: that the turn is made at all; its angle is not.
+no mass: it takes no state to its other half. Put in here: that the turn is made at all; its
+angle is not. The second loop on E9 makes it (second_screw.py, run 2923).
 """
 from __future__ import annotations
 

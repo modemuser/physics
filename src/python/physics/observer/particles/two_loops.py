@@ -12,8 +12,9 @@ are 6Y, length squared 30, and 3Q, length squared 12, and
 
     cos^2(theta_W) = |Y|^2 / |Q|^2 = (30/36)/(12/9) = 5/8.
 
-The loops meet after 120 ticks, a year. They do not make the whole turn by the charge: lifted to the 248 a mirror has
-whole numbers only, and so has every product of mirrors; that turn has an i.
+The loops meet after 120 ticks, a year. Inside E8 they do not make the whole turn by the charge: lifted to the 248 a
+mirror has whole numbers only, and so has every product of mirrors; that turn has an i. On E9, where a loop also climbs,
+the second does (second_screw.py, run 2923).
 """
 from __future__ import annotations
 

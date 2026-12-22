@@ -14,7 +14,7 @@ the order of two colour turns, S taking the three colours round and C giving eac
 
 T has an i and is none of the 120. It is not made as the generations' delta is (shift_order): there the shifts are
 shares, so the turn is a fraction in radians, and no fraction but nought is a third of a full turn, pi being no
-fraction. So T stays put in, beside the turns.
+fraction. It is made by the second loop on E9, whose axis is C (second_screw.py, run 2923).
 
 A mirror's strength over all ring places is counted on the ring of five: a left lepton or a right down quark sits on a
 pair of places, the others on one, and a pair joins the places outside it.

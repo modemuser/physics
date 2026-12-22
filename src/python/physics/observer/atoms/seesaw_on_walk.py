@@ -168,7 +168,7 @@ def branch_split() -> float:
     out = 0.0
     for row in vh[np.argsort(sv)[:count]]:
         t = row.conj().reshape(4, 4)
-        for h in ((t + t.conj().T) / 2, (t - t.conj().T) / 2j):
+        for h in ((t + t.conj().T) / 2, (t - t.conj().T) / (2 * alphabet.i())):
             norm = np.linalg.norm(h)
             if norm < 1e-9:
                 continue

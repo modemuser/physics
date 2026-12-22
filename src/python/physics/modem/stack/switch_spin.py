@@ -180,7 +180,7 @@ def spin_of_the_electron(a=None) -> float:
 
 def full_turn_on_the_electron(a=None) -> int:
     from scipy.linalg import expm
-    u = expm(2j * np.pi * rotations()[2])
+    u = expm(alphabet.i() * alphabet.turn() * rotations()[2])
     return int(round(float(np.real(u[0, 0]))))
 
 

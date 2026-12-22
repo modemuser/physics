@@ -49,7 +49,9 @@ def _diagonal(turns: Fraction, value) -> np.ndarray:
 
 
 def _phase(q: Fraction, turns: Fraction) -> complex:
-    return complex(np.exp(2j * np.pi * float(q * turns)))
+    """q times the turns, as a phase: the shared turn and the chronon's i (alphabet.spiral)"""
+    from physics.math import alphabet
+    return complex(alphabet.spiral(float(q * turns)))
 
 
 def commutes_with_the_mirrors() -> bool:

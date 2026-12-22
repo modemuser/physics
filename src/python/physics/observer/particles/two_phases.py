@@ -16,7 +16,6 @@ errors). Put in: nothing.
 """
 from __future__ import annotations
 
-import cmath
 import math
 from functools import lru_cache
 
@@ -36,10 +35,11 @@ def joining(sector: str) -> tuple:
 
 def mode_values(sector: str) -> tuple[int, ...]:
     """the joining's values on the modes v_k = (1, w^k, w^2k), k = 0, 1, 2 (it is a wheel: checked)"""
+    from physics.math import alphabet
     M = np.array(joining(sector), dtype=float)
     out = []
     for k in range(3):
-        v = np.array([cmath.exp(2j * math.pi * k * n / 3) for n in range(3)])
+        v = np.array([alphabet.spiral(k * n / 3) for n in range(3)])
         mv = M @ v
         mu = mv[0] / v[0]
         assert np.allclose(mv, mu * v), "the joining is not a wheel"

@@ -16,7 +16,7 @@ colour alone is the second loop's own mark (two_loops), and any other but the fo
 
 The twenty-four is no choice: of E8's eight loops with one still direction only it and the thirty have a power that is a
 third of a turn in one plane. With colour's turn kept it can stand in 27 places; the charge is the nearest to the
-hypercharge, cos^2 = 5/8. The loop itself is the day with its weak mirror exchanged (one_exchange.py, run 2924).
+hypercharge, cos^2 = 5/8. The loop itself is one bracket of three ticks beside sixteen ticks of the day (tick_brackets.py, run 2926).
 """
 from __future__ import annotations
 
@@ -41,8 +41,8 @@ def _tl():
 
 @functools.lru_cache(maxsize=None)
 def _turn_of(which: str) -> np.ndarray:
-    from physics.observer.particles import one_exchange as OE
-    return _tl()._day() if which == "day" else OE.second_loop()
+    from physics.observer.particles import tick_brackets as TB
+    return _tl()._day() if which == "day" else TB.second_loop()
 
 
 @functools.lru_cache(maxsize=None)

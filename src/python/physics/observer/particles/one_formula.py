@@ -61,9 +61,14 @@ The order of the mirrors (mirror_order.py, run 2925): the weak mirror alone comm
 in it; the ring's four are a walk round five places, and h leaves colour alone and joins two neighbours of the walk. The
 order picks h and drops out: Q, the mirrors and the ticks at which colour turns alone are the same in all eight orders.
 
-Put in: half a mirror and one step, there and back, count once each; the day's mirror without a place in the order is
-exchanged for one that leaves colour alone and joins two neighbours, and every turn that spares what this loop leaves still
-and colour acts, no stretch does; a state stands shifted by its own root, by its body's two shares.
+Mirrors are brackets around ticks (tick_brackets.py, run 2926). With a(t) the hub's root after t ticks of the day all 120
+mirrors of E8 are brackets: the forces have two opposite ends, a(0) - a(k), weak 15 ticks apart, colour 10, ring 6; the
+others are filled over one to six ticks, and h = a(0) + a(1) + a(2). Half a day is s_W, so L = s_h H^16. Any mirror beside
+any number of the day's ticks, one direction still and colour's turn kept: only the day and this loop.
+
+Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
+direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
+no stretch does; a state stands shifted by its own root, by its body's two shares.
 """
 from __future__ import annotations
 
@@ -72,9 +77,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
-                           "the day's mirror without a place in the order is exchanged for one that leaves colour alone "
-                           "and joins two neighbours; every turn that spares that loop's still direction and colour "
-                           "acts, no stretch",
+                           "one mirror acts once more beside the day, one direction stays still and colour's turn of "
+                           "three survives; every turn that spares that direction and colour acts, no stretch",
                            "a state stands shifted by its own root, by its body's two shares")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")

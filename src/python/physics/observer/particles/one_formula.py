@@ -12,10 +12,12 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
     sqrt(m) = A H (1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J)),
 
 u = p/E = tanh phi the modem's Mercator. K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are the generation cycle's, 2, -1, -1
-and 0, 1, -1 on its modes, so the bracket is 1 + sqrt2 cos(delta + 2 pi k/3) (run 2907). H is nought or
-one: whether a Higgs joins a state's left half with its own right half, read alike from both. It is nought on the
-gluons and the photon, 1, 1, 1 on the leptons and the down quarks, 0, 1, 1 on the up quarks. The charges give delta, E8 the K, J and H; A is not given. delta is read in
-radians (ONE-615). Put in: a state no Higgs moves has no mass; the square is the mass.
+and 0, 1, -1 on its modes, so the bracket is 1 + sqrt2 cos(delta + 2 pi k/3) (run 2907). H is nought or one: whether a
+Higgs joins a state's left half with its own right half, read alike from both. It is nought on the gluons and the
+photon, 1, 1, 1 on the leptons and the down quarks, 0, 1, 1 on the up quarks. The charges give delta, E8 the K, J and
+H; A is not given. delta is read in radians (ONE-615). A state with no charge of any kind has besides a mass N by
+itself, and then m (m - N) = (the mass above)^2 (neutral_mass.py, run 2909); N = 0 for all three sectors here. Put in: a
+charged state no Higgs moves has no mass; the square is the mass.
 """
 from __future__ import annotations
 
@@ -23,7 +25,7 @@ import functools
 import math
 from fractions import Fraction
 
-PUT_IN: tuple[str, ...] = ("a state no Higgs moves has no mass",)
+PUT_IN: tuple[str, ...] = ("a charged state no Higgs moves has no mass",)
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
 

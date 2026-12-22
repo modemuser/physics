@@ -81,10 +81,11 @@ size and a turn, takes J to R, and delta sees neither. A tick is the mirrors and
 The shift itself is E9's bracket (day_of_sixty.py, run 2930): a state at the place z of the coil shifts every still
 direction by its own root. Names since that run: thirty ticks are a frame, sixty a day, when every state is back; above,
 'day' is still the thirty. Over the sixty the shares alpha/2, i omega/2, -alpha/2, -i omega/2 close and turn by delta.
+It steps one frame at a time (one_frame.py, run 2931): a tick reaches two at most, and with two it does not come back.
 
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
-no stretch does; a body counts at each place of its day by its ticks' squares, and steps one frame at a time.
+no stretch does; a body counts at each place of its day by its ticks' squares.
 """
 from __future__ import annotations
 
@@ -95,7 +96,7 @@ from fractions import Fraction
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; every turn that spares that direction and colour acts, no stretch",
-                           "a body counts at each place of its day by its ticks' squares, and steps one frame at a time")
+                           "a body counts at each place of its day by its ticks' squares")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
 

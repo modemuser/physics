@@ -27,8 +27,8 @@ In a day a body stands at the four quarters of the coil, one_plane, with its tic
 They add up to nought, and the turn is alpha omega <r, r>/2: delta for matter. Each frame adds half of it, and the second
 frame's shift is minus the first's, there and back. One frame alone leaves the state shifted.
 
-Put in: that a body counts at each place by its ticks' squares; that it steps one frame at a time along the stack. An even
-number of frames at a time does not come back; three or five do, with another turn.
+Put in: that a body counts at each place by its ticks' squares. One frame at a time along the stack is what is left when a
+tick's reach, two frames, meets the return: an even number of frames at a time does not come back (one_frame.py, run 2931).
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ from fractions import Fraction
 
 import numpy as np
 
-PUT_IN: tuple[str, ...] = ("a body counts at each place of its day by its ticks' squares, and steps one frame at a time",)
+PUT_IN: tuple[str, ...] = ("a body counts at each place of its day by its ticks' squares",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Left = tuple[Fraction, Fraction]                                           # what is left of the shift, in q and in p
 

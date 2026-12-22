@@ -153,6 +153,8 @@ def cycle_eigenspaces() -> tuple[int, ...]:
 
 
 def _null(M: np.ndarray) -> np.ndarray:
+    if M.shape[0] > M.shape[1]:
+        M = np.linalg.qr(M, mode="r")            # the same singular values and right vectors, no large left ones
     _, s, vh = np.linalg.svd(M)
     rank = int(np.sum(s > TOL * max(1.0, float(s[0]) if len(s) else 1.0)))
     return vh[rank:].conj().T

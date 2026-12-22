@@ -12,7 +12,12 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
     m^2 = A^2 (sum over the twenty mirrors S of n_S(x)^2 + n_T(x)^2),
     n_S(x) = |C S C x| on matter, onto its own other half; the quarter turns S makes on a carrier,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
-    C = 1 + (e^(i delta) P + e^(-i delta) P^-1)/sqrt2 = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J),
+    sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
+
+C is half the state's own mirror and one step of the generations, each there and back, each counted once (half_mirror.py,
+run 2918). Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
+C = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J). On the W and the Z it is not one number and would break
+m_W = m_Z cos(theta_W): C stands on matter only.
 
 u = p/E = tanh phi the modem's Mercator. Everything that acts is a mirror or a turn (runs 2912, 2913). P, the generation
 cycle, is two mirrors in roots without charge; K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are 2, -1, -1 and 0, 1, -1 on
@@ -27,8 +32,9 @@ the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn
 (charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
 and changes no mass of matter. The charges give delta; A is not given. delta is read in radians (ONE-615). The neutrinos take the
 same rule: two mirrors take each to its partners, the one in its own root to its own antiparticle, which counts as its
-own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: C stands on halves only; the 1/sqrt2; every
-mirror that spares photon and gluons acts, and the counts add; a neutrino's antiparticle counts as its own.
+own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: half a mirror
+and one step, there and back, count once each; every mirror that spares photon and gluons acts, and the counts add; one
+whole turn by the charge; a neutrino's antiparticle counts as its own.
 """
 from __future__ import annotations
 
@@ -36,7 +42,7 @@ import functools
 import math
 from fractions import Fraction
 
-PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "the turn's two halves at 1/sqrt2",
+PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "every mirror that spares photon and gluons acts, and the counts add",
                            "beside them one whole turn by the charge",
                            "a neutrino's antiparticle counts as its own")

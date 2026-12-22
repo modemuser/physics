@@ -178,9 +178,10 @@ def partner_ways() -> tuple[tuple[int, int], ...]:
 
 def _heaviest_and_electron() -> tuple[float, float]:
     """m^2 at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
+    from physics.observer.particles import half_mirror as H
     from physics.observer.particles import one_formula as F
     angles = np.linspace(0, 2 * np.pi, 121)                                 # number: a grid over the full turn
-    return min(masses_squared(float(d))[-1] for d in angles), F.masses("leptons")[0] ** 2
+    return min(H.neutrinos_squared(float(d))[-1] for d in angles), F.masses("leptons")[0] ** 2
 
 
 def lighter_than_the_electron() -> bool:

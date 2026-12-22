@@ -94,6 +94,10 @@ no stretch does; a body counts at each place of its day by its ticks' squares.
 First and second count (whole_body.py, run 2933). The ticks added up are the charges: -6 Y over the day, -30 T3 even less odd,
 -12 Q over the second loop; squared they are how far the day moves the body (hub_ticks.py). Up, up, down in three colours, both
 halves of each, are minus the electron's body: E, p and delta = 2/9 are the whole proton's, not its quarks'.
+
+The fourth charge (four_clocks.py, run 2934). The day's ticks added up one by one, by twos, threes and fives read Y, T3, colour
+and the generation's place, all of E8. Blind to colour and weak, alike for the generations and nought on the own mirror of
+electron and down quark is one charge on matter: lepton number, but for -1 on the right up quark, whose join is a neutrino.
 """
 from __future__ import annotations
 

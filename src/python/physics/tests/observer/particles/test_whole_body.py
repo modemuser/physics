@@ -44,6 +44,14 @@ def test_three_down_quarks_are_an_electron_where_no_mirror_sees() -> None:
     assert _m().three_downs_are_an_electron_unseen()
 
 
+def test_target_a_neutrons_body_can_be_an_antineutrinos() -> None:
+    """E8 joins an up quark's halves only across two generations, through a neutrino. With the two down quarks of the
+    generations other than the left half's, the neutron is minus that same neutrino, for all generations and colours;
+    these are twelve in fifty-four of the neutrons whose quarks E8 joins"""
+    m = _m()
+    assert m.neutron_is_the_neutrino_of_its_up_quark() and m.neutrons_joined() == {"all": 54, "a neutrino turned over": 12}
+
+
 @expected_failure(lambda: _m().report())
 def test_target_the_neutron_weighs_what_the_proton_does() -> None:
     m = _m()

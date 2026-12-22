@@ -13,7 +13,10 @@ generation's part g_i and its five-bar G_k: the left halves give g_i + g_j + g_k
 g_k - G_k, the lepton body of the down quark's generation turned over. That the quark roots of a proton add up to a positron's
 is ONE-553; here both halves do.
 
-The neutron's body is not the proton's with isospin turned.
+An up quark's halves are joined by E8 across two generations only, Q_i - u_j = nu_k (four_clocks.py, run 2934); the proton's
+two up quarks cross, Q_i u_j and Q_j u_i, and the sum is the same. A neutron of Q_i u_j and the down quarks of the two
+generations other than i is minus that neutrino: E = 15, |p| = 3. Its other forty-two in fifty-four are longer or shorter sums
+with no such name. Run 2933 paired the up quark within one generation, which E8 does not join.
 """
 from __future__ import annotations
 
@@ -28,7 +31,7 @@ PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 QUARKS = {"up": ("Q_up", "u"), "down": ("Q_down", "d")}
-FLAVOURS = {"proton": ("up", "up", "down"), "neutron": ("up", "down", "down")}
+PROTON = ("up", "up", "down")
 
 
 def _tt():
@@ -54,6 +57,7 @@ def _loop(name: str) -> tuple[Vec, ...]:
     return tuple(_tt()._plain(a) for a in out)
 
 
+@functools.lru_cache(maxsize=None)
 def _values(name: str, v: Vec) -> tuple[int, ...]:
     return tuple(_tt()._ip(v, a) for a in _loop(name))
 
@@ -98,40 +102,35 @@ def _quarks(flavour: str) -> tuple[dict[Vec, Vec], ...]:
 
 
 @functools.lru_cache(maxsize=None)
-def _wholes(name: str) -> tuple[tuple[tuple[int, ...], Vec], ...]:
+def _protons() -> tuple[tuple[tuple[int, ...], Vec], ...]:
     """(generations, body) for three quarks in three colours; the two alike in one order only"""
-    fs = FLAVOURS[name]
     colours = sorted(_quarks("up")[0])
     out = {}
     for order in itertools.permutations(colours):
         for gens in itertools.product(range(3), repeat=3):                  # number: generations, colours
-            key = frozenset(zip(fs, gens, order))
-            out[key] = (gens, _add(*(_quarks(f)[g][c] for f, g, c in zip(fs, gens, order))))
+            key = frozenset(zip(PROTON, gens, order))
+            out[key] = (gens, _add(*(_quarks(f)[g][c] for f, g, c in zip(PROTON, gens, order))))
     return tuple(out.values())
 
 
 def protons() -> int:
-    return len(_wholes("proton"))
+    return len(_protons())
 
 
 def proton_is_the_electron_turned_over() -> bool:
     turned = {_tt()._opp(v) for v in _leptons()}
-    return all(v in turned for _, v in _wholes("proton"))
+    return all(v in turned for _, v in _protons())
 
 
 def generation_of_a_proton_is_its_downs() -> bool:
-    return all(v == _tt()._opp(_leptons()[gens[-1]]) for gens, v in _wholes("proton"))
-
-
-def _one_generation(name: str) -> tuple[Vec, ...]:
-    return tuple(v for gens, v in _wholes(name) if len(set(gens)) == 1)
+    return all(v == _tt()._opp(_leptons()[gens[-1]]) for gens, v in _protons())
 
 
 @functools.lru_cache(maxsize=None)
 def read(name: str) -> tuple[Fraction, Fraction, Fraction]:
-    """E, |p| and delta = (E^2 - p^2)/(4 E^2), one value for all of the name's bodies of one generation"""
+    """E, |p| and delta = (E^2 - p^2)/(4 E^2), one value for all of the name's bodies"""
     from physics.observer.particles import one_formula as F
-    bodies = _leptons() if name == "electron" else _one_generation(name)
+    bodies = {"electron": _leptons, "proton": lambda: [v for _, v in _protons()], "neutron": _neutrons}[name]()
     ((E, p),) = {(F.energy(v), abs(F.momentum(v))) for v in bodies}
     return E, p, Fraction(E * E - p * p, 4 * E * E)
 
@@ -145,6 +144,44 @@ def three_downs_are_an_electron_unseen() -> bool:
 
 
 # ------------------------------------------------------------------------------------------------ the neutron
+
+@functools.lru_cache(maxsize=None)
+def _joined() -> tuple[tuple[tuple[int, ...], tuple[int, int], Vec], ...]:
+    """(which colour the up quark has and which the downs, (i, j), the body) for every neutron whose quarks E8 joins: the up
+    quark's halves of generations i and j, each down quark's of one"""
+    TT = _tt()
+    left, right = ([{_colour(r): r for r in g} for g in TT._halves(n)] for n in QUARKS["up"])
+    out = []
+    for c, first, second in itertools.permutations(sorted(left[0])):
+        if first > second:
+            continue
+        for (i, q), (j, u) in itertools.product(enumerate(left), enumerate(right)):
+            if TT._minus(q[c], u[c]) in TT._tb()._roots():
+                for a, b in itertools.product(range(len(left)), repeat=2):
+                    out.append(((*c, a, b), (i, j), _add(q[c], u[c], _quarks("down")[a][first], _quarks("down")[b][second])))
+    return tuple(out)
+
+
+def _neutrons() -> tuple[Vec, ...]:
+    """those with the down quarks of the two generations other than the up quark's left half's"""
+    return tuple(v for (*_, a, b), (i, _j), v in _joined() if len({a, b, i}) == 3)                # number: generations
+
+
+def neutron_is_the_neutrino_of_its_up_quark() -> bool:
+    from physics.observer.particles import four_clocks as FC
+    joins, nus = FC.up_joins(), FC.neutrinos()
+    return all(v == _tt()._opp(nus[joins[ij]]) for (*_, a, b), ij, v in _joined() if len({a, b, ij[0]}) == 3)   # number: same
+
+
+def neutrons_joined() -> dict[str, int]:
+    """for one laying of the colours, the same for all"""
+    from physics.observer.particles import four_clocks as FC
+    turned = {_tt()._opp(v) for v in FC.neutrinos()}
+    colours = len(_quarks("up")[0])
+    every, some = len(_joined()), sum(v in turned for *_, v in _joined())
+    assert every % colours == some % colours == 0
+    return {"all": every // colours, "a neutrino turned over": some // colours}
+
 
 def neutron_over_proton() -> float:
     def m2(name: str) -> Fraction:

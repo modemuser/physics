@@ -17,7 +17,7 @@ wheels (the electron's for every sector; each sector's own square phase). Only t
 
 ## Predicted before running
 
-Said to the owner before running: probably not, because the quark sectors' wheels are nearly the same and a phase
+Thought before running but not said in chat (a slip): probably not, because the quark sectors' wheels are nearly the same and a phase
 cannot make up and down differ by a factor of 28 in m_2/m_1. Held: on the electron's wheel up and down get one
 prediction (kappa = 1 on both); on their own wheels they differ by under one per cent (0.2499 against 0.2472).
 Not predicted: the power variant's m_2/m_1 = 561 inside the up quarks' window.

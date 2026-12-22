@@ -83,6 +83,10 @@ direction by its own root. Names since that run: thirty ticks are a frame, sixty
 'day' is still the thirty. Over the sixty the shares alpha/2, i omega/2, -alpha/2, -i omega/2 close and turn by delta.
 It steps one frame at a time (one_frame.py, run 2931): a tick reaches two at most, and with two it does not come back.
 
+What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute with all twenty mirrors and with P, and an X
+takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
+positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
+
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
 no stretch does; a body counts at each place of its day by its ticks' squares.

@@ -9,15 +9,20 @@ its left and right halves fused where E8 joins them (ONE-624). The phase of its 
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
-    sqrt(m) = A H (1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J)),
+    m^2 = |M x|^2,    M = A C [Higgs, .] C,    C = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J),
 
-u = p/E = tanh phi the modem's Mercator. K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are the generation cycle's, 2, -1, -1
-and 0, 1, -1 on its modes, so the bracket is 1 + sqrt2 cos(delta + 2 pi k/3) (run 2907). H is nought or one: whether a
-Higgs joins a state's left half with its own right half, read alike from both. It is nought on the gluons and the
-photon, 1, 1, 1 on the leptons and the down quarks, 0, 1, 1 on the up quarks. The charges give delta, E8 the K, J and
-H; A is not given. delta is read in radians (ONE-615). A state with no charge of any kind has besides a mass N by
-itself, and then m (m - N) = (the mass above)^2 (neutral_mass.py, run 2909); N = 0 for all three sectors here. Put in: a
-charged state no Higgs moves has no mass; the square is the mass.
+u = p/E = tanh phi the modem's Mercator. The mass is there and back through the Higgs (there_and_back.py, run 2910). C,
+the generations' part, stands once on each half of a state that has two, so on matter
+
+    sqrt(m) = A' sqrt(H) C,    A' = sqrt(A),
+
+H the strength |[Higgs, x]| onto the state's own other half: 1, 1, 1 on the leptons and the down quarks, 0, 1, 1 on the
+up quarks, sqrt2, 1, 1 on the neutrinos (H is nought or one on the three charged sectors, so there sqrt(H) = H). A carrier
+has no halves: m^2 = |[Higgs, x]|^2, nought on the photon and the gluons, 2 on the W, 16/5 on the Z. K = P + P^-1 and
+J = (P - P^-1)/(i sqrt3) are the generation cycle's, 2, -1, -1 and 0, 1, -1 on its modes, so C = 1 + sqrt2 cos(delta +
+2 pi k/3) (run 2907). The charges give delta, E8 the K, J and H; A is not given. delta is read in radians (ONE-615). A
+state with no charge that has energy has besides a mass N by itself, and then m (m - N) = (the mass above)^2
+(neutral_mass.py, run 2909). Put in: C stands on halves only; both Higgses have one strength.
 """
 from __future__ import annotations
 
@@ -25,7 +30,7 @@ import functools
 import math
 from fractions import Fraction
 
-PUT_IN: tuple[str, ...] = ("a charged state no Higgs moves has no mass",)
+PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "both Higgses have one strength")
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
 
@@ -278,18 +283,10 @@ def report_scales() -> str:
 
 
 def carrier_masses() -> dict[str, float]:
-    """H m of the force carriers that are roots, one value a name: m from the charges, nought if no Higgs moves it"""
-    from physics.math import e8
-    from physics.modem import kind as P
-    from physics.observer import dictionary as D
-    out: dict[str, set] = {}
-    for r in e8.ROOTS:
-        n = D.name(P.particle(r))
-        if n in ("g", "W", "gluon"):
-            out.setdefault(n, set()).add(math.sqrt(energy(r) ** 2 - momentum(r) ** 2))
-    moved = higgs_on_carriers()
-    return {n: v.pop() * moved[n] for n, v in out.items() if len(v) == 1}
+    """the carriers' m at A = 1, there and back through the Higgs"""
+    from physics.observer.particles import there_and_back as TB
+    return {n: math.sqrt(x) for n, x in TB.carriers_squared().items()}
 
 
 def report_carriers() -> str:
-    return ", ".join(f"{n} {m:.4g}" for n, m in sorted(carrier_masses().items())) + " in the machine's counts"
+    return ", ".join(f"{n} {m:.4g}" for n, m in sorted(carrier_masses().items())) + " in the Higgs's strength"

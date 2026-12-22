@@ -139,10 +139,9 @@ def roots(D: float, N: float) -> tuple[float, float]:
 
 
 def carrier(name: str) -> float:
-    """a carrier's mass: the larger root with D from a Higgs or nought; N = 0, charged or without energy"""
+    """a carrier's mass: the larger root with D there and back through the Higgs; N = 0, charged or without energy"""
     from physics.observer.particles import one_formula as F
-    D = F.carrier_masses().get(name, 0.0) if F.higgs_on_carriers()[name] else 0.0
-    return roots(D, 0)[0]
+    return roots(F.carrier_masses()[name], 0)[0]
 
 
 def unchanged(sector: str) -> float:
@@ -168,9 +167,10 @@ def neutrino_phases() -> dict[str, Fraction]:
 
 
 def neutrino_d() -> list[float]:
-    """D on the three neutrinos at A = 1 and H one on each, at both phases"""
+    """D on the three neutrinos at A = 1, H the strengths there_and_back reads, at both phases"""
     from physics.observer.particles import extended_koide as EK
-    return sorted(x * x for d in neutrino_phases().values() for x in EK.lam(float(d)))
+    H = [math.sqrt(x) for x in strengths_squared()]
+    return sorted(h * x * x for d in neutrino_phases().values() for h, x in zip(H, EK.lam(float(d))))
 
 
 def table_error() -> float:

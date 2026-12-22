@@ -102,7 +102,7 @@ def test_target_the_charged_leptons() -> None:
 
 
 def test_target_the_gluon_is_massless() -> None:
-    """the charges alone give a gluon root 20; H is nought on it (put in: a state no Higgs moves has no mass)"""
+    """no Higgs moves it, there or back"""
     m = _m()
     assert m.carrier_masses()["gluon"] == 0, m.report_carriers()
 

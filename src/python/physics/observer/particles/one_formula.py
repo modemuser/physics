@@ -8,11 +8,14 @@ For every vector v of E8's lattice, a root or a body fused from several,
 its left and right halves fused where E8 joins them (ONE-624). The phase of its generation wheel is the body's own
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
-    delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),    sqrt(m_k) = A f_k (1 + sqrt2 cos(delta + 2 pi k / 3)),
+    delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
+    sqrt(m) = A H (1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J)),
 
-with u = p/E = tanh phi the modem's Mercator. So the ratios of three generations are read from Y, T3, colour and the
-fusion; delta is read in radians (ONE-615). f (1 for the leptons) and A are not given by the first line. Put in:
-nothing.
+u = p/E = tanh phi the modem's Mercator. K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are the generation cycle's, 2, -1, -1
+and 0, 1, -1 on its modes, so the bracket is 1 + sqrt2 cos(delta + 2 pi k/3) (run 2907). H is nought or
+one: whether a Higgs joins a state's left half with its own right half, read alike from both. It is nought on the
+gluons and the photon, 1, 1, 1 on the leptons and the down quarks, 0, 1, 1 on the up quarks. The charges give delta, E8 the K, J and H; A is not given. delta is read in
+radians (ONE-615). Put in: a state no Higgs moves has no mass; the square is the mass.
 """
 from __future__ import annotations
 
@@ -20,7 +23,7 @@ import functools
 import math
 from fractions import Fraction
 
-PUT_IN: tuple[str, ...] = ()
+PUT_IN: tuple[str, ...] = ("a state no Higgs moves has no mass",)
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
 
@@ -123,10 +126,112 @@ def modem_error() -> float:
     return out
 
 
-def ratios(sector: str) -> tuple[float, float]:
-    """the wheel at the charges' phase; f as built so far (extended_koide.machine: 1, down ONE-627, up 0)"""
+def _half_modes(sector: str, half: int = 0):
+    """the three modes of a sector's left (0) or right (1) half, one colour"""
+    from physics.observer.particles import lifted_wheel as LW
+    from physics.observer.particles import mode_apart as M
+    return M._modes(next(iter(M._by_colour(LW.SECTORS[sector][half]).values())))
+
+
+def _whole(xs) -> tuple[int, ...]:
+    out = tuple(int(round(float(x))) for x in xs)
+    assert all(abs(a - float(b)) < 1e-8 for a, b in zip(out, xs))
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def turn(sector: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """(K, J) on the sector's three left modes, from the generation cycle P as a turn of the 248"""
+    from physics.observer.particles import mode_apart as M
+    P, V = M._cycle()[0], _half_modes(sector)
+    G = V.conj().T @ P @ V
+    p = G.diagonal()
+    assert abs(G - (V.conj().T @ V) * p).max() < 1e-8
+    return _whole(2 * p.real), _whole(2 * p.imag / math.sqrt(3))
+
+
+@functools.lru_cache(maxsize=None)
+def higgs_lands(sector: str, half: int = 0) -> tuple[tuple[str, tuple[int, ...]], ...]:
+    """for each of the two Higgses and their reverses that moves this half: the name it lands on, and its strength
+    squared on the three modes, one where it is not nought"""
+    import numpy as np
+    from physics.math import e8
+    from physics.modem import kind as P
+    from physics.observer import dictionary as D
+    from physics.observer.particles import massless as ML
+    out = []
+    for H in ML._joins():
+        Y = H @ _half_modes(sector, half)
+        s = np.linalg.norm(Y, axis=0) ** 2
+        if s.max() < 1e-8:
+            continue
+        hit = np.flatnonzero(np.abs(Y).max(axis=1) > 1e-8)
+        assert hit.max() < len(e8.ROOTS)
+        (name,) = {D.name(P.particle(e8.ROOTS[i])) for i in hit}
+        out.append((name, _whole(s / s.max())))
+    return tuple(out)
+
+
+def from_one_half(sector: str, half: int) -> tuple[int, ...]:
+    """the strengths squared on one half's three modes, added over what lands on the particle's other half; a join that
+    lands on another particle is no mass"""
+    from physics.observer.particles import lifted_wheel as LW
+    name = LW.SECTORS[sector][1 - half].split("_")[0]
+    return tuple(sum(x) for x in zip(*(s for n, s in higgs_lands(sector, half) if n == name)))
+
+
+def higgs_squared(sector: str) -> tuple[int, ...]:
+    """H^2 on the three modes: what both halves have, a mass being one number for the two"""
+    return tuple(min(a, b) for a, b in zip(from_one_half(sector, 0), from_one_half(sector, 1)))
+
+
+def higgs_on_carriers() -> dict[str, bool]:
+    """does a Higgs move it (massless.py, ONE-638)"""
+    from physics.observer.particles import massless as ML
+    roots, neutral = ML.roots_kept(), ML.neutral_kept()
+    return {"gluon": roots["gluon"][0] != roots["gluon"][1] or not (neutral["gluon 3"] and neutral["gluon 8"]),
+            "photon": not neutral["photon"], "W": roots["W"][0] == 0, "Z": not neutral["Z"]}
+
+
+def field_sign(sector: str) -> int:
+    """K as an element of E8 (a field) against K as a turn, on the sector's left modes"""
+    from physics.observer.particles import colour_shield as CS
+    from physics.observer.particles import lifted_wheel as LW
+    read = CS.wheel_direction()[LW.SECTORS[sector][0]]
+    K = turn(sector)[0]
+    assert read in (K, tuple(-x for x in K))
+    return 1 if read == K else -1
+
+
+def bracket(sector: str, field: bool = False) -> list[float]:
+    """1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J) on the three modes"""
+    d = float(phase(sector))
+    k = field_sign(sector) if field else 1
+    return [1 + math.sqrt(2) * (k * math.cos(d) * K / 2 - math.sin(d) * math.sqrt(3) / 2 * J) for K, J in zip(*turn(sector))]
+
+
+def operator_error(sector: str) -> float:
     from physics.observer.particles import extended_koide as EK
-    return EK._ratios(EK.masses(float(phase(sector)), EK.machine(sector)[1]))
+    return max(abs(a - b) for a, b in zip(sorted(bracket(sector)), sorted(EK.lam(float(phase(sector))))))
+
+
+def masses(sector: str, field: bool = False) -> list[float]:
+    """the three masses at A = 1, sorted"""
+    return sorted(h * b * b for h, b in zip(higgs_squared(sector), bracket(sector, field)))
+
+
+def ratios(sector: str) -> tuple[float, float]:
+    from physics.observer.particles import extended_koide as EK
+    return EK._ratios(masses(sector))
+
+
+def top_over_charm_miss(field: bool) -> float:
+    """the factor by which m_t/m_c is outside its window"""
+    from physics.observer.particles import phase_power as PP
+    m = masses("up", field)
+    lo, hi = PP.window("up")[1]
+    r = m[2] / m[1]
+    return max(lo / r, r / hi, 1.0)
 
 
 def miss(sector: str) -> float:
@@ -171,7 +276,7 @@ def report_scales() -> str:
 
 
 def carrier_masses() -> dict[str, float]:
-    """m of the force carriers that are roots, one value a name"""
+    """H m of the force carriers that are roots, one value a name: m from the charges, nought if no Higgs moves it"""
     from physics.math import e8
     from physics.modem import kind as P
     from physics.observer import dictionary as D
@@ -180,8 +285,9 @@ def carrier_masses() -> dict[str, float]:
         n = D.name(P.particle(r))
         if n in ("g", "W", "gluon"):
             out.setdefault(n, set()).add(math.sqrt(energy(r) ** 2 - momentum(r) ** 2))
-    return {n: v.pop() for n, v in out.items() if len(v) == 1}
+    moved = higgs_on_carriers()
+    return {n: v.pop() * moved[n] for n, v in out.items() if len(v) == 1}
 
 
 def report_carriers() -> str:
-    return ", ".join(f"{n} {m:.4g}" for n, m in sorted(carrier_masses().items())) + " in the machine's counts; the gluon is massless"
+    return ", ".join(f"{n} {m:.4g}" for n, m in sorted(carrier_masses().items())) + " in the machine's counts"

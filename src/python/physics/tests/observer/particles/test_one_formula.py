@@ -54,15 +54,55 @@ def test_the_modem_is_inside() -> None:
     assert _m().modem_error() < 1e-12
 
 
+def test_the_circle_and_the_wheel_stand_in_the_equation() -> None:
+    """sqrt(m) = A H (1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J)), K and J read off the generation cycle in E8:
+    2, -1, -1 and 0, 1, -1 on every family; one angle sets both amounts"""
+    m = _m()
+    for s in m.SECTORS:
+        assert m.turn(s) == ((2, -1, -1), (0, 1, -1)), s
+        assert m.operator_error(s) < 1e-12, s
+
+
+def test_the_higgs_factor_is_nought_or_one() -> None:
+    """H^2 on (kept, omega, conj omega), what both halves have"""
+    m = _m()
+    assert {s: m.higgs_squared(s) for s in m.SECTORS} == {"leptons": (1, 1, 1), "down": (1, 1, 1), "up": (0, 1, 1)}
+
+
+def test_the_second_higgs_reaches_only_states_outside_the_three_generations() -> None:
+    """on the kept mode the other Higgs adds one from one half only: for the leptons from the right (a fourth L), for
+    the down quarks from the left (a fourth right-handed d); from the other half it lands on a W and on an X"""
+    m = _m()
+    assert (m.from_one_half("leptons", 0), m.from_one_half("leptons", 1)) == ((1, 1, 1), (2, 1, 1))
+    assert (m.from_one_half("down", 0), m.from_one_half("down", 1)) == ((2, 1, 1), (1, 1, 1))
+    assert m.higgs_lands("leptons", 0)[1][0] == "W" and m.higgs_lands("down", 1)[1][0] == "X"
+
+
+def test_target_no_higgs_no_mass() -> None:
+    """H = 0: the gluons and the photon; H not 0: the W and the Z"""
+    m = _m()
+    assert m.higgs_on_carriers() == {"gluon": False, "photon": False, "W": True, "Z": True}
+
+
+def test_a_field_of_e8_would_turn_the_wheel_round_on_the_down_and_the_up_doublet() -> None:
+    m = _m()
+    assert {s: m.field_sign(s) for s in m.SECTORS} == {"leptons": 1, "down": -1, "up": -1}
+
+
+def test_target_the_top_over_the_charm_chooses_the_turn() -> None:
+    """the turn within a twentieth of the measured window, the field off by more than a factor fifty"""
+    m = _m()
+    assert m.top_over_charm_miss(field=False) < 1.05 and m.top_over_charm_miss(field=True) > 50, m.report()
+
+
 def test_target_the_charged_leptons() -> None:
     """m_mu/m_e and m_tau/m_mu from Y and T3 alone, within 1e-4"""
     m = _m()
     assert m.miss("leptons") < 1e-4, m.report()
 
 
-@expected_failure(lambda: _m().report_carriers())
 def test_target_the_gluon_is_massless() -> None:
-    """the photon is no root; the gluon is, and carries colour, so the first line gives it a mass"""
+    """the charges alone give a gluon root 20; H is nought on it (put in: a state no Higgs moves has no mass)"""
     m = _m()
     assert m.carrier_masses()["gluon"] == 0, m.report_carriers()
 

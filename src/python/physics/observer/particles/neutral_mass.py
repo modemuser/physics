@@ -1,5 +1,8 @@
 """N: the mass a state has by itself (run 2909).
 
+Not in the central equation since run 2914: the Higgs's mirrors turn the neutrino into its antiparticle and no partner
+into its own (neutrino_mirror.py). Kept for its forms and as the record of ONE-645.
+
 The Higgs factor asks whether a state's left half is joined to its right half. N asks whether the right half is joined
 to itself. E8's invariant form joins a root only to its opposite, so a state with any charge has N = 0. The neutral
 member of L is joined, by the up quarks' Higgs alone, to a state with no charge of any kind; that partner is made of

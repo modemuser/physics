@@ -37,6 +37,13 @@ def test_target_the_sectors_scales() -> None:
     assert m.scales_hit(), m.report_scales()
 
 
+@expected_failure(lambda: importlib.import_module("physics.observer.particles.neutrino_mirror").report_light())
+def test_target_every_neutrino_is_lighter_than_the_electron() -> None:
+    """PDG, neutrino masses; with one A for all leptons, at every angle tried"""
+    n = importlib.import_module("physics.observer.particles.neutrino_mirror")
+    assert n.lighter_than_the_electron(), n.report_light()
+
+
 def main() -> int:
     return run_module(globals())
 

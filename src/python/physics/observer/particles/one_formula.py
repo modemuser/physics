@@ -18,9 +18,9 @@ its modes. The Higgs is four mirrors: one takes every left lepton and down quark
 generation, take each left up quark to two right ones (higgs_mirror.py). On matter the part of C S C x on the state's
 own other half counts; on the leptons and the down quarks that is sqrt(m) = A' (1 + sqrt2 cos(delta + 2 pi k/3)). A
 carrier has no halves, no C, and m^2 is its quarter turns squared: nought on the photon and the gluons, 1 on the W and
-8/5 on the Z for each mirror. The charges give delta; A is not given. delta is read in radians (ONE-615). A state with
-no charge that has energy has besides a mass N by itself, and then m (m - N) = (the mass above)^2 (neutral_mass.py, run
-2909). Put in: C stands on halves only; the 1/sqrt2; the four mirrors and that their counts add.
+8/5 on the Z for each mirror. The charges give delta; A is not given. delta is read in radians (ONE-615). The
+neutrinos take the same rule: two of the four mirrors take each to its partners, the one in its own root to its own
+antiparticle, which counts as its own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: C stands on halves only; the 1/sqrt2; the four mirrors and that their counts add.
 """
 from __future__ import annotations
 
@@ -29,7 +29,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "the turn's two halves at 1/sqrt2",
-                           "the Higgs's four mirrors, their counts added")
+                           "the Higgs's four mirrors, their counts added",
+                           "a neutrino's antiparticle counts as its own")
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
 

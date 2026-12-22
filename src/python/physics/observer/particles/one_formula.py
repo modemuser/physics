@@ -90,6 +90,10 @@ positron and three down quarks are the corners of a regular tetrahedron, the cha
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
 no stretch does; a body counts at each place of its day by its ticks' squares.
+
+First and second count (whole_body.py, run 2933). The ticks added up are the charges: -6 Y over the day, -30 T3 even less odd,
+-12 Q over the second loop; squared they are how far the day moves the body (hub_ticks.py). Up, up, down in three colours, both
+halves of each, are minus the electron's body: E, p and delta = 2/9 are the whole proton's, not its quarks'.
 """
 from __future__ import annotations
 
@@ -100,7 +104,7 @@ from fractions import Fraction
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; every turn that spares that direction and colour acts, no stretch",
-                           "a body counts at each place of its day by its ticks' squares")
+                           "a tick counts by how far it moves the body (half the length squared)")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
 

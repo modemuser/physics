@@ -30,11 +30,14 @@ turns squared: nought on the photon and the gluons; 1 on the W and 8/5 on the Z 
 with hypercharge. T, one whole turn by the charge, commutes with all twenty mirrors and brings every whole charge back;
 the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn on, 16/9. The W allows no other angle
 (charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
-and changes no mass of matter. The charges give delta; A is not given. delta is read in radians (ONE-615). The neutrinos take the
+and changes no mass of matter. The charges give delta; A is not given. delta is a turn in radians because it is made at
+E9: a step of the generations shifts a state one way by its body's even share alpha and the other way by the odd share
+omega, and the order of the two leaves the turn alpha omega = delta, the step back -delta (shift_order.py, run 2919). The neutrinos take the
 same rule: two mirrors take each to its partners, the one in its own root to its own antiparticle, which counts as its
 own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: half a mirror
 and one step, there and back, count once each; every mirror that spares photon and gluons acts, and the counts add; one
-whole turn by the charge; a neutrino's antiparticle counts as its own.
+whole turn by the charge; a neutrino's antiparticle counts as its own; a state stands shifted by its own root,
+by its body's two shares.
 """
 from __future__ import annotations
 
@@ -45,7 +48,8 @@ from fractions import Fraction
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "every mirror that spares photon and gluons acts, and the counts add",
                            "beside them one whole turn by the charge",
-                           "a neutrino's antiparticle counts as its own")
+                           "a neutrino's antiparticle counts as its own",
+                           "a state stands shifted by its own root, by its body's two shares")
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
 
@@ -244,8 +248,8 @@ def masses_as_element(sector: str) -> list[float]:
 
 def masses(sector: str) -> list[float]:
     """the three masses at A = 1, the Higgs four mirrors, sorted"""
-    from physics.observer.particles import higgs_mirror as HM
-    return [math.sqrt(x) for x in HM.masses_squared(sector, float(phase(sector)))]
+    from physics.observer.particles import shift_order as SO
+    return [math.sqrt(x) for x in SO.masses_squared(sector)]
 
 
 def ratios(sector: str) -> tuple[float, float]:

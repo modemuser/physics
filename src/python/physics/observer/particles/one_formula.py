@@ -10,7 +10,7 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
     m^2 = A^2 (sum over the twenty mirrors S of n_S(x)^2 + n_T(x)^2),
-    n_S(x) = |C S C x| on matter, onto its own other half; the quarter turns S makes on a carrier,
+    n_S(x) = |C S C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
     sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
 
@@ -32,12 +32,16 @@ the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn
 (charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
 and changes no mass of matter. The charges give delta; A is not given. delta is a turn in radians because it is made at
 E9: a step of the generations shifts a state one way by its body's even share alpha and the other way by the odd share
-omega, and the order of the two leaves the turn alpha omega = delta, the step back -delta (shift_order.py, run 2919). The neutrinos take the
-same rule: two mirrors take each to its partners, the one in its own root to its own antiparticle, which counts as its
-own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: half a mirror
-and one step, there and back, count once each; every mirror that spares photon and gluons acts, and the counts add; one
-whole turn by the charge; a neutrino's antiparticle counts as its own; a state stands shifted by its own root,
-by its body's two shares.
+omega, and the order of the two leaves the turn alpha omega = delta, the step back -delta (shift_order.py, run 2919).
+
+Where a mass lands is one rule for charged and neutral, the textbook's: C S C x counts on the opposite hand, among the
+three observed generations, their opposites and the steps between them (fewer_put_ins.py, run 2920). For an electron or
+a quark that is its own other half, and the left and the right half have one mass; for a neutrino its antineutrino and
+the two steps, its partners (neutrino_mirror.py, run 2914). That the mirrors' counts add is no choice: the twenty close
+to so(5) + so(5), and sum n_S^2 is its one invariant.
+
+Put in: half a mirror and one step, there and back, count once each; every mirror that spares photon and gluons acts;
+one whole turn by the charge; a state stands shifted by its own root, by its body's two shares.
 """
 from __future__ import annotations
 
@@ -46,11 +50,10 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
-                           "every mirror that spares photon and gluons acts, and the counts add",
+                           "every mirror that spares photon and gluons acts",
                            "beside them one whole turn by the charge",
-                           "a neutrino's antiparticle counts as its own",
                            "a state stands shifted by its own root, by its body's two shares")
-BORROWED_LAWS: tuple[str, ...] = ()
+BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
 
 
@@ -248,8 +251,8 @@ def masses_as_element(sector: str) -> list[float]:
 
 def masses(sector: str) -> list[float]:
     """the three masses at A = 1, the Higgs four mirrors, sorted"""
-    from physics.observer.particles import shift_order as SO
-    return [math.sqrt(x) for x in SO.masses_squared(sector)]
+    from physics.observer.particles import fewer_put_ins as FP
+    return [math.sqrt(x) for x in FP.masses_squared(sector)]
 
 
 def ratios(sector: str) -> tuple[float, float]:

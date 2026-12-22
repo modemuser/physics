@@ -53,8 +53,12 @@ T is not put in either (second_screw.py, run 2923). On E9 the second loop is a s
 ticks in which only colour has turned it has climbed along Q, its axis stands off the middle of colour's plane, and the
 turn S and the turn by the axis, C, leave S C S^-1 C^-1 = T or its reverse.
 
-Put in: half a mirror and one step, there and back, count once each; beside the day a second screw turns, the nearest
-that keeps colour's turn of three, and every turn that spares what it leaves still and colour acts, no stretch does; a
+The second loop is the day with one bracket (one_exchange.py, run 2924): the day is seven mirrors, one weak, two of
+colour, four of the ring; the weak one is exchanged for another, h, and colour's turn survives. Of 107 mirrors ten do it,
+all with 24 ticks, five with Q still, neutral weak doublets without colour, the Higgs's charges. L = (s_h s_W) H.
+
+Put in: half a mirror and one step, there and back, count once each; the day's weak mirror is exchanged for another and
+colour's turn of three survives, and every turn that spares what this loop leaves still and colour acts, no stretch does; a
 state stands shifted by its own root, by its body's two shares.
 """
 from __future__ import annotations
@@ -64,8 +68,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
-                           "beside the day a second screw turns, the nearest that keeps colour's turn of three; every "
-                           "turn that spares its still direction and colour acts, no stretch",
+                           "the day's weak mirror is exchanged for another and colour's turn of three survives; every "
+                           "turn that spares that loop's still direction and colour acts, no stretch",
                            "a state stands shifted by its own root, by its body's two shares")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")

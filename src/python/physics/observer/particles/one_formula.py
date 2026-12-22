@@ -20,7 +20,8 @@ H the strength |[Higgs, x]| onto the state's own other half: 1, 1, 1 on the lept
 up quarks, sqrt2, 1, 1 on the neutrinos (H is nought or one on the three charged sectors, so there sqrt(H) = H). A carrier
 has no halves: m^2 = |[Higgs, x]|^2, nought on the photon and the gluons, 2 on the W, 16/5 on the Z. K = P + P^-1 and
 J = (P - P^-1)/(i sqrt3) are the generation cycle's, 2, -1, -1 and 0, 1, -1 on its modes, so C = 1 + sqrt2 cos(delta +
-2 pi k/3) (run 2907). The charges give delta, E8 the K, J and H; A is not given. delta is read in radians (ONE-615). A
+2 pi k/3) (run 2907). C is a turn and
+not a field of E8: a field would give the antiparticle another mass (one_vacuum.py, run 2912). The charges give delta, E8 the K, J and H; A is not given. delta is read in radians (ONE-615). A
 state with no charge that has energy has besides a mass N by itself, and then m (m - N) = (the mass above)^2
 (neutral_mass.py, run 2909). Put in: C stands on halves only; both Higgses have one strength.
 """
@@ -230,15 +231,6 @@ def masses(sector: str, field: bool = False) -> list[float]:
 def ratios(sector: str) -> tuple[float, float]:
     from physics.observer.particles import extended_koide as EK
     return EK._ratios(masses(sector))
-
-
-def top_over_charm_miss(field: bool) -> float:
-    """the factor by which m_t/m_c is outside its window"""
-    from physics.observer.particles import phase_power as PP
-    m = masses("up", field)
-    lo, hi = PP.window("up")[1]
-    r = m[2] / m[1]
-    return max(lo / r, r / hi, 1.0)
 
 
 def miss(sector: str) -> float:

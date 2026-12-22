@@ -6,7 +6,7 @@ The owner: make them one. Joined through the body, left and right halves fused i
     delta = m^2 / (4 E^2),   sqrt(m_k) = A (1 + sqrt2 cos(delta + 2 pi k / 3)).
 Facts: the first line for every vector of the lattice, not the roots alone; the phases of ONE-624 are the last line's;
 the modem's Mercator is inside (u = p/E = tanh phi); what the first line cannot see.
-Targets: each sector's mass ratios from its charges (PDG), and the sectors' scales A^2 from the body's m.
+The measured ratios and scales are in test_one_formula_ratios.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import importlib
 import sys
 from fractions import Fraction
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 
 def _m():
@@ -89,41 +89,10 @@ def test_a_field_of_e8_would_turn_the_wheel_round_on_the_down_and_the_up_doublet
     assert {s: m.field_sign(s) for s in m.SECTORS} == {"leptons": 1, "down": -1, "up": -1}
 
 
-def test_target_the_top_over_the_charm_chooses_the_turn() -> None:
-    """the turn within a twentieth of the measured window, the field off by more than a factor fifty"""
-    m = _m()
-    assert m.top_over_charm_miss(field=False) < 1.05 and m.top_over_charm_miss(field=True) > 50, m.report()
-
-
-def test_target_the_charged_leptons() -> None:
-    """m_mu/m_e and m_tau/m_mu from Y and T3 alone, within 1e-4"""
-    m = _m()
-    assert m.miss("leptons") < 1e-4, m.report()
-
-
 def test_target_the_gluon_is_massless() -> None:
     """no Higgs moves it, there or back"""
     m = _m()
     assert m.carrier_masses()["gluon"] == 0, m.report_carriers()
-
-
-@expected_failure(lambda: _m().report())
-def test_target_the_up_quarks() -> None:
-    m = _m()
-    assert m.hits("up"), m.report()
-
-
-@expected_failure(lambda: _m().report())
-def test_target_the_down_quarks() -> None:
-    m = _m()
-    assert m.hits("down"), m.report()
-
-
-@expected_failure(lambda: _m().report_scales())
-def test_target_the_sectors_scales() -> None:
-    """A^2 of the down and of the up quarks over the leptons' as the bodies' m"""
-    m = _m()
-    assert m.scales_hit(), m.report_scales()
 
 
 def main() -> int:

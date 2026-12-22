@@ -14,8 +14,8 @@ For matter <r, r> = 2 and the turn is delta; the step back turns by -delta; the 
 turn by three delta; what the three generations share does not step. The right half steps with the left in the leptons and the down quarks,
 against it in the up quarks; the turn is the same. The centre is seen by a state (a root and the frames' shifts), not by
 the bracket of two of E8's elements. Every mirror carries a shifted state to a shifted
-state, and once round the generations the shifts add to nought. Put in: that a state stands shifted by its own root,
-through its body's matrix; one frame, not several.
+state, and once round the generations the shifts add to nought. That a state is shifted by its own root is E9's bracket;
+in a day of sixty ticks its shifts close and the turn stands (day_of_sixty.py, run 2930, and what is put in there).
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from fractions import Fraction
 
 import numpy as np
 
-PUT_IN: tuple[str, ...] = ("a state stands shifted by its own root, through its body's matrix",)
+PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 Shift = tuple[tuple[Fraction, ...], tuple[Fraction, ...], Fraction]        # in q, in p, and the turn in radians
@@ -100,9 +100,9 @@ def _nought(r) -> tuple[Fraction, ...]:
 
 
 def step(r, sector: str) -> Shift:
-    """the shift by r through the matrix of the sector's bodies (body_matrix.py, run 2928)"""
-    from physics.observer.particles import body_matrix as BM
-    return BM.step(r, BM.rho(sector))
+    """the shift by r in a day of sixty ticks, E9's own (day_of_sixty.py, run 2930)"""
+    from physics.observer.particles import day_of_sixty as DS
+    return DS.step(r, sector)
 
 
 def undone(s: Shift) -> Shift:

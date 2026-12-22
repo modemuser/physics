@@ -66,7 +66,7 @@ def test_one_map_fits_between_the_planes() -> None:
 
 
 def test_the_equation_uses_this_map() -> None:
-    """the shift as run 2928 has it, on the coil, is the body matrix carried over by one of these maps"""
+    """the places and shares of a day on the coil are the body matrix carried over by one of these maps"""
     assert all(_m().is_the_equations_shift(s) for s in SECTORS)
 
 

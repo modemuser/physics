@@ -31,8 +31,8 @@ with hypercharge. T, one whole turn by the charge, commutes with all twenty mirr
 the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn on, 16/9. The W allows no other angle
 (charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
 and changes no mass of matter. The charges give delta; A is not given. delta is a turn in radians because it is made at
-E9: a step of the generations shifts a state through its body's matrix, and the order of two directions at right angles
-leaves the turn alpha omega = delta, the step back -delta (shift_order.py, run 2919).
+E9: a step of the generations shifts a state along the coil, and in sixty ticks the shifts close and leave the turn
+alpha omega = delta, the step back -delta (shift_order.py, run 2919).
 
 Where a mass lands is one rule for charged and neutral, the textbook's: C S C x counts on the opposite hand, among the
 three observed generations, their opposites and the steps between them (fewer_put_ins.py, run 2920). For an electron or
@@ -78,9 +78,13 @@ That this matrix acts on the coil's plane (q, p) is no choice (one_plane.py, run
 its shift, (alpha + omega R)(1 + R^2) = 0 for half a day R on the coil, and that leaves only R^2 = -1; one map, up to a
 size and a turn, takes J to R, and delta sees neither. A tick is the mirrors and a step along the coil.
 
+The shift itself is E9's bracket (day_of_sixty.py, run 2930): a state at the place z of the coil shifts every still
+direction by its own root. Names since that run: thirty ticks are a frame, sixty a day, when every state is back; above,
+'day' is still the thirty. Over the sixty the shares alpha/2, i omega/2, -alpha/2, -i omega/2 close and turn by delta.
+
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
-no stretch does; a state stands shifted by its own root, through its body's matrix.
+no stretch does; a body counts at each place of its day by its ticks' squares, and steps one frame at a time.
 """
 from __future__ import annotations
 
@@ -91,7 +95,7 @@ from fractions import Fraction
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; every turn that spares that direction and colour acts, no stretch",
-                           "a state stands shifted by its own root, through its body's matrix")
+                           "a body counts at each place of its day by its ticks' squares, and steps one frame at a time")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
 

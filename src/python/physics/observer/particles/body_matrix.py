@@ -17,6 +17,8 @@ With equal ends, no weak charge or a whole one, one day closes at x = -1.
 The shift by a root r is made through rho: rho takes the unit square on the coil's plane (q, p) to a figure of area
 det rho, whichever two directions at right angles span the square, and Weyl's relation turns the state by that area,
 <r, r>/2 det rho. No way and no order of the ticks is named; the sign is the hand of J, the way the day goes round.
+E9's own size of the shift, over the sixty ticks after which all states are back, is in day_of_sixty.py (run 2930); here
+'day' is the thirty ticks of a frame.
 """
 from __future__ import annotations
 

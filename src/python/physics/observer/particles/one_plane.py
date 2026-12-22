@@ -224,6 +224,9 @@ def turns_through_every_map(sector: str, hand: int = 1) -> set[Fraction]:
 
 
 def is_the_equations_shift(sector: str) -> bool:
-    from physics.observer.particles import shift_order as SO
-    used = SO.step(_bm()._ht()._step(sector), sector)
-    return fits(sp.eye(2)) and _carried(sp.eye(2), sector) == used
+    """the four places of a day (day_of_sixty): the matrix, carried over, on the two ends and on the two ends back"""
+    from physics.observer.particles import day_of_sixty as DS
+    rho = sp.Matrix(2, 2, [_exact(x) for row in _bm().rho(sector) for x in row])
+    end = sp.Matrix([1, 0])
+    used = [_exact(u) * sp.Matrix(at) for u, at in zip(DS.places(sector), DS._directions(4, 1))]    # number: quarters
+    return fits(sp.eye(2)) and used == [rho * _R() ** k * end / 2 for k in range(4)]        # number: quarters in a round

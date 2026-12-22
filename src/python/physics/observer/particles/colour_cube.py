@@ -19,6 +19,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 NAMES = {"down": ("Q_down", "d", True), "up": ("Q_up", "u", False)}
@@ -118,7 +120,8 @@ def kept_loop(sector: str) -> np.ndarray:
 
 @functools.lru_cache(maxsize=None)
 def _kept_loop(sector: str) -> np.ndarray:
-    """the loop of the coloured field the lifted cycle keeps (one unit vector per colour), on the generations"""
+    """the loop of the coloured field the lifted cycle keeps (one unit vector per colour), on the left quarks of one
+    colour (the basis signs differ from colour to colour, so colours are not added up; corrected in run 2896)"""
     from physics.modem import kind as P
     from physics.observer.particles import lifted_wheel as LW
     ks = coloured(sector)
@@ -135,7 +138,15 @@ def _kept_loop(sector: str) -> np.ndarray:
         w = w / np.linalg.norm(w)
         S = sum(w[n] * Ks[i] for n, i in enumerate(idx))
         G += S.T @ S
-    return _on_generations(sector, G)
+    lefts, _ = LW._basis(sector)
+    at = [[r for _, r in L].index(l) for l in lefts]
+    return G[np.ix_(at, at)]
+
+
+def kept_loop_commutes_with_the_cycle(sector: str) -> bool:
+    _, PL, PLi, _ = _wheel(sector)
+    G = kept_loop(sector)
+    return bool(np.allclose(PL @ G @ PLi, G))
 
 
 def kept_loop_eigenvalues(sector: str) -> tuple[Fraction, ...]:
@@ -155,13 +166,15 @@ def _wheel(sector: str):
     return LW.yukawa(sector), PL, np.linalg.inv(PL), math.sqrt(float(CM.amplitude_squared()))
 
 
-def _form(sector: str, form: str) -> np.ndarray:
+def _form(sector: str, form: str) -> np.ndarray | None:
     """the cube's loop as built (G), with its flavour part's sign flipped (2 G_0 - G, G_0 its mean on the
     diagonal; the owner's proposal, 22 Dec), or dividing (G^-1)"""
     G = kept_loop(sector)
     if form == "flipped":
         return 2 * np.mean(np.diag(G)) * np.eye(3) - G
     if form == "divided":
+        if abs(np.linalg.det(G)) < 1e-12:
+            return None                                   # a mode the loop does not reach: nothing to divide by
         return np.linalg.inv(G)
     return G
 
@@ -169,7 +182,7 @@ def _form(sector: str, form: str) -> np.ndarray:
 def masses(sector: str, delta: float = 2 / 9, form: str = "built") -> list[float]:
     """the cube on the lifted wheel: M G at the phase delta (the leptons: G = 1, no coloured joins)"""
     Y, PL, PLi, amp = _wheel(sector)
-    c = amp * cmath.exp(1j * delta)
+    c = amp * cmath.exp(alphabet.i() * delta)
     M = Y @ (np.eye(3) + c * PL + np.conj(c) * PLi)
     G = np.eye(3) if sector == "leptons" else _form(sector, form)
     return sorted(float(s) ** 2 for s in np.linalg.svd(M @ G, compute_uv=False))
@@ -195,6 +208,8 @@ def reachable(form: str, both: bool, steps: int = 1201) -> bool:
     """a reading: is m_b/m_s (both: and m_s/m_d) in its window at any phase in [0, 0.6] with the cube's form"""
     from physics.observer.particles import phase_power as PP
     (a0, a1), (b0, b1) = PP.window("down")
+    if _form("down", form) is None:
+        return False
     for d in np.linspace(0.0, 0.6, steps):
         m = masses("down", float(d), form)
         if b0 <= m[2] / m[1] <= b1 and (not both or a0 <= m[1] / m[0] <= a1):
@@ -211,13 +226,17 @@ def report(sector: str) -> str:
     m = masses(sector)
     if sector == "up":
         lo, hi = PP.window("up")[1]
-        return (f"up with the cube at 2/9: the loop is 6 on every generation, m_t/m_c = {m[2] / m[1]:.2f} as without it, "
+        return (f"up with the cube at 2/9: the loop is 2 on every generation, m_t/m_c = {m[2] / m[1]:.2f} as without it, "
                 f"against {lo:.1f}-{hi:.1f}")
     (a0, a1), (b0, b1) = PP.window("down")
     rows = []
     for f in FORMS:
+        if _form("down", f) is None:
+            rows.append(f"{f}: the loop leaves the mode apart at 0, nothing to divide by")
+            continue
         x = masses("down", 2 / 9, f)
-        rows.append(f"{f} {x[1] / x[0]:.2f}, {x[2] / x[1]:.2f} (m_b/m_s reachable at some phase "
+        light = f"{x[1] / x[0]:.2f}" if x[0] > 1e-12 * x[2] else "inf"
+        rows.append(f"{f} {light}, {x[2] / x[1]:.2f} (m_b/m_s reachable at some phase "
                     f"{reachable(f, False)}, both {reachable(f, True)})")
     return (f"down with the cube at 2/9 (without it 206.77, 16.82) against m_s/m_d {a0:.1f}-{a1:.1f}, m_b/m_s "
             f"{b0:.1f}-{b1:.1f}: " + "; ".join(rows))

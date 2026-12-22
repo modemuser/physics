@@ -23,6 +23,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
@@ -184,21 +186,57 @@ def _mass_matrix(sector: str) -> np.ndarray:
     d, _ = machine(sector)
     lefts, _ = LW._basis(sector)
     PL = LW._restricted(list(lefts))
-    c = math.sqrt(float(CM.amplitude_squared())) * cmath.exp(1j * d)
+    c = math.sqrt(float(CM.amplitude_squared())) * cmath.exp(alphabet.i() * d)
     B = LW.yukawa("up") if sector == "up" else GL.mass_block("down")
     return B @ (np.eye(3) + c * PL + np.conj(c) * np.linalg.inv(PL))
 
 
 def ckm() -> np.ndarray:
-    """|V_ij| = |<left eigenvector of the up mass i, of the down mass j>|, each ordered by mass (rows u c t, columns
-    d s b), from E8's blocks on the wheel at the machine's phases"""
+    """|V_ij| = |<left eigenvector of the up mass i, W's bracket on that of the down mass j>|, each ordered by mass
+    (rows u c t, columns d s b), from E8's blocks on the wheel at the machine's phases. The W's bracket carries signs
+    of its own (corrected in run 2896: the first version compared bare basis vectors)"""
     out = []
     for s in ("up", "down"):
         _, sv, vh = np.linalg.svd(_mass_matrix(s))
         order = np.argsort(sv)
-        out.append(vh[order].conj())
+        out.append(vh[order])
     vu, vd = out
-    return np.abs(vu.conj() @ vd.T)
+    return np.abs(vu @ w_bracket() @ vd.conj().T)
+
+
+def w_bracket() -> np.ndarray:
+    """ad E_W from the left down quarks to the left up quarks of the same colour, one row a generation"""
+    from physics.observer.particles import lifted_wheel as LW
+    ups, downs = LW._basis("up")[0], LW._basis("down")[0]
+    (w,) = {tuple(int(x) for x in np.array(u) - d) for u, d in zip(ups, downs)}
+    ad = LW._ad(w)
+    return np.array([[ad[LW._idx(u), LW._idx(d)] for d in downs] for u in ups])
+
+
+def w_commutes_with_the_cycle() -> bool:
+    from physics.observer.particles import lifted_wheel as LW
+    pu, pd = (LW._restricted(list(LW._basis(s)[0])) for s in ("up", "down"))
+    return bool(np.allclose(pu @ w_bracket(), w_bracket() @ pd))
+
+
+def mixing_is_a_permutation() -> bool:
+    v = ckm()
+    return bool(np.allclose(np.sort(v, axis=1), [[0, 0, 1]] * 3, atol=1e-6) and np.allclose(v.sum(axis=0), 1, atol=1e-6))
+
+
+def pairing() -> tuple[str, ...]:
+    """the down quark each of u, c, t is paired with most by the W"""
+    return tuple("dsb"[int(k)] for k in np.argmax(ckm(), axis=1))
+
+
+def measured_pairing() -> tuple[str, ...]:
+    from physics.data import pdg
+    return tuple("dsb"[max(range(3), key=lambda j: row[j].value)] for row in pdg.ckm_review("fit"))
+
+
+def report_pairing() -> str:
+    return (f"u, c, t paired with {', '.join(pairing())} against {', '.join(measured_pairing())}: the up quarks' mode "
+            f"the cycle keeps is the lightest (f about 0), the down quarks' the heaviest, and the W joins the two")
 
 
 def cabibbo_target() -> tuple[float, float, float]:

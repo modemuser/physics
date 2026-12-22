@@ -27,6 +27,9 @@ In the record (ONE-629).
 
 None seen beyond the failed CKM prediction.
 
+Corrected in run 2896: the mixing of 1/3 and 2/3 compared bare basis vectors; through the W's own bracket it is a
+permutation (u, c, t with b, d, s).
+
 ## Limits
 
 The fit has three numbers for three masses (a guide). The neutrinos' doublet values (2/9, 1) are the only built

@@ -38,6 +38,14 @@ def test_the_fit_returns_each_triple() -> None:
         assert m.fit_miss(sector) < 1e-6, sector
 
 
+def test_the_w_pairs_whole_modes() -> None:
+    """corrected 22 Dec (run 2896): the up and the down generations are compared through the W's own bracket, which the
+    cycle keeps; the first version compared bare basis signs and gave 1/3 and 2/3"""
+    m = _m()
+    assert m.w_commutes_with_the_cycle()
+    assert m.mixing_is_a_permutation()
+
+
 def test_the_walk_tends_to_a_over_one_plus_q() -> None:
     m = _m()
     sums = m.walk(2 / 9, math.sqrt(2) - 1, 60)
@@ -67,6 +75,13 @@ def test_target_the_neutrinos_splittings_ratio() -> None:
 def test_target_the_cabibbo_element() -> None:
     m = _m()
     assert m.cabibbo_hits(), m.report_cabibbo()
+
+
+@expected_failure(lambda: _m().report_pairing())
+def test_target_the_w_pairs_the_generations_in_order() -> None:
+    """|V_ud|, |V_cs| and |V_tb| are the largest of their rows (PDG CKM review, global fit)"""
+    m = _m()
+    assert m.pairing() == m.measured_pairing(), m.report_pairing()
 
 
 def main() -> int:

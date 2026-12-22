@@ -38,9 +38,12 @@ def test_three_coloured_joins_of_three_colours_do_not_bracket() -> None:
 
 
 def test_the_cycle_kept_loop() -> None:
+    """corrected 22 Dec (run 2896): read on left quarks of one colour; the first version added the three colours up in
+    bare basis signs that differ from colour to colour and gave 10/3, 10/3, 16/3"""
     m = _m()
-    assert m.kept_loop_eigenvalues("down") == (Fraction(10, 3), Fraction(10, 3), Fraction(16, 3))
-    assert m.kept_loop_eigenvalues("up") == (Fraction(6), Fraction(6), Fraction(6))
+    assert m.kept_loop_eigenvalues("down") == (Fraction(0), Fraction(2), Fraction(2))
+    assert m.kept_loop_eigenvalues("up") == (Fraction(2), Fraction(2), Fraction(2))
+    assert m.kept_loop_commutes_with_the_cycle("down") and m.kept_loop_commutes_with_the_cycle("up")
 
 
 def test_guard_the_cube_leaves_the_leptons() -> None:

@@ -30,6 +30,9 @@ In the record (ONE-626).
 The objects were read in a scratch script before the chapter was written (as in run 2888). The first test run
 recomputed the Yukawa at each of 1201 phases (minutes); the wheel's pieces and the loop are now built once (10 s).
 
+Corrected in run 2896: the kept loop added the three colours in basis signs that differ from colour to colour; on one
+colour its eigenvalues are 0, 2, 2 (down) and 2, 2, 2 (up).
+
 ## Limits
 
 Only the loop on the incoming left quark; a loop on the right quark or on the Higgs join is not built. The cube's

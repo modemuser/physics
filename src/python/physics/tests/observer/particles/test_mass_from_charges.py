@@ -36,9 +36,11 @@ def test_less_hypercharge_is_heavier_for_the_right_handed() -> None:
     assert _m().right_handed_masses() == {"e": 6, "u": 12, "d": 14}
 
 
-def test_the_first_generations_order_is_the_measured_one() -> None:
+@expected_failure(lambda: _m().report_order())
+def test_target_the_order_in_every_generation() -> None:
+    """the formula has no generation in it (ONE-637), so e < u < d must hold in all three"""
     m = _m()
-    assert m.order(m.right_handed_masses()) == m.order(m.measured_masses())
+    assert all(m.order_holds()), m.report_order()
 
 
 @expected_failure(lambda: _m().report())

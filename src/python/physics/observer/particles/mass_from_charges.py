@@ -100,3 +100,15 @@ def report() -> str:
     a, b = _ratios(right_handed_masses()), _ratios(measured_masses())
     return (f"right-handed e, u, d at 6, 12, 14 in the machine's counts: m_u/m_e = {a[0]:.2f} against {b[0]:.2f}, "
             f"m_d/m_u = {a[1]:.2f} against {b[1]:.2f} (PDG)")
+
+
+def order_holds() -> tuple[bool, ...]:
+    """generation by generation: is the measured order of the charged lepton, the up and the down type e < u < d's?"""
+    from physics.data import pdg
+    from physics.observer.particles import charge_on_the_wheel as W
+    ours = order(right_handed_masses())
+    return tuple(order(dict(zip(("e", "u", "d"), (pdg.mass(i).value for i in ids)))) == ours for ids in W.GENERATIONS)
+
+
+def report_order() -> str:
+    return f"the machine's order {' < '.join(order(right_handed_masses()))}, generation by generation: {order_holds()}"

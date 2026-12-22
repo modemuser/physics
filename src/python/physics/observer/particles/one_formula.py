@@ -44,8 +44,14 @@ No mirror is named: in E8 with whole numbers a direction is a turn or a stretch,
 that commute with the charge and the gluons are the twenty (only_turns.py, run 2921). T is colour's own centre, the order
 of two colour turns; it has an i and is none of the 120.
 
-Put in: half a mirror and one step, there and back, count once each; every turn that spares photon and gluons acts, no
-stretch does; one whole turn by the charge; a state stands shifted by its own root, by its body's two shares.
+Nor is the photon named (two_loops.py, run 2922). The day's loop of thirty ticks, weak x colour x ring, leaves the
+hypercharge still. Of the eight directions between weak and hypercharge that a loop leaves still alone, one more keeps
+colour's turn of three: Q = T3 + Y, under a loop of twenty-four, the twenty mirrors' D5 x colour. The two loops share
+colour's turn and meet after 120 ticks; cos^2(theta_W) = |Y|^2/|Q|^2 = (30/36)/(12/9) = 5/8.
+
+Put in: half a mirror and one step, there and back, count once each; beside the day's loop a second one, which mixes
+weak and hypercharge only and keeps colour's turn of three, and every turn that spares what it leaves still and colour
+acts, no stretch does; one whole turn by the charge; a state stands shifted by its own root, by its body's two shares.
 """
 from __future__ import annotations
 
@@ -54,7 +60,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
-                           "every turn that spares photon and gluons acts, no stretch",
+                           "beside the day's loop a second one, mixing weak and hypercharge only and keeping colour's "
+                           "turn; every turn that spares its still direction and colour acts, no stretch",
                            "beside them one whole turn by the charge, colour's centre",
                            "a state stands shifted by its own root, by its body's two shares")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)

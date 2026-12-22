@@ -9,18 +9,26 @@ its left and right halves fused where E8 joins them (ONE-624). The phase of its 
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
-    m^2 = A^2 sum over the Higgs's mirrors S of |C S C x|^2,
+    m^2 = A^2 (sum over the twenty mirrors S of n_S(x)^2 + n_T(x)^2),
+    n_S(x) = |C S C x| on matter, onto its own other half; the quarter turns S makes on a carrier,
+    n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
     C = 1 + (e^(i delta) P + e^(-i delta) P^-1)/sqrt2 = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J),
 
 u = p/E = tanh phi the modem's Mercator. Everything that acts is a mirror or a turn (runs 2912, 2913). P, the generation
 cycle, is two mirrors in roots without charge; K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are 2, -1, -1 and 0, 1, -1 on
-its modes. The Higgs is four mirrors: one takes every left lepton and down quark to its own right half, three, one a
-generation, take each left up quark to two right ones (higgs_mirror.py). On matter the part of C S C x on the state's
-own other half counts; on the leptons and the down quarks that is sqrt(m) = A' (1 + sqrt2 cos(delta + 2 pi k/3)). A
-carrier has no halves, no C, and m^2 is its quarter turns squared: nought on the photon and the gluons, 1 on the W and
-8/5 on the Z for each mirror. The charges give delta; A is not given. delta is read in radians (ONE-615). The
-neutrinos take the same rule: two of the four mirrors take each to its partners, the one in its own root to its own
-antiparticle, which counts as its own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: C stands on halves only; the 1/sqrt2; the four mirrors and that their counts add.
+its modes. The mirrors S are all of E8's that spare the photon and the gluons, twenty of 120
+(all_mirrors.py, run 2915). Four of them, the Higgs's, join a charged state to its own other half: one takes every left
+lepton and down quark to its own right half, three, one a generation, take each left up quark to two right ones
+(higgs_mirror.py). On matter the part of C S C x on the state's own other half counts; on the leptons and the down
+quarks that is sqrt(m) = A' (1 + sqrt2 cos(delta + 2 pi k/3)). A carrier has no halves, no C, and m^2 is its quarter
+turns squared: nought on the photon and the gluons; 1 on the W and 8/5 on the Z for each of the ten mirrors in roots
+with hypercharge. T, one whole turn by the charge, commutes with all twenty mirrors and brings every whole charge back;
+the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn on, 16/9. The W allows no other angle
+(charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
+and changes no mass of matter. The charges give delta; A is not given. delta is read in radians (ONE-615). The neutrinos take the
+same rule: two mirrors take each to its partners, the one in its own root to its own antiparticle, which counts as its
+own (neutrino_mirror.py, run 2914; it replaces the N of run 2909). Put in: C stands on halves only; the 1/sqrt2; every
+mirror that spares photon and gluons acts, and the counts add; a neutrino's antiparticle counts as its own.
 """
 from __future__ import annotations
 
@@ -29,7 +37,8 @@ import math
 from fractions import Fraction
 
 PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "the turn's two halves at 1/sqrt2",
-                           "the Higgs's four mirrors, their counts added",
+                           "every mirror that spares photon and gluons acts, and the counts add",
+                           "beside them one whole turn by the charge",
                            "a neutrino's antiparticle counts as its own")
 BORROWED_LAWS: tuple[str, ...] = ()
 SECTORS = ("leptons", "down", "up")
@@ -280,9 +289,9 @@ def report_scales() -> str:
 
 
 def carrier_masses() -> dict[str, float]:
-    """the carriers' m at A = 1, their quarter turns under the four mirrors"""
-    from physics.observer.particles import higgs_mirror as HM
-    return {n: math.sqrt(x) for n, x in HM.carriers_total().items()}
+    """the carriers' m at A = 1, their quarter turns under all twenty mirrors and the turn by the charge"""
+    from physics.observer.particles import charge_turn as CT
+    return {n: math.sqrt(x) for n, x in CT.carriers_squared().items()}
 
 
 def report_carriers() -> str:

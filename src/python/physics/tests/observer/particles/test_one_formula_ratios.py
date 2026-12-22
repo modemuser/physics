@@ -44,6 +44,13 @@ def test_target_every_neutrino_is_lighter_than_the_electron() -> None:
     assert n.lighter_than_the_electron(), n.report_light()
 
 
+@expected_failure(lambda: importlib.import_module("physics.observer.particles.charge_turn").report())
+def test_target_x_is_heavier_than_the_w() -> None:
+    """PDG, leptoquark searches and the proton's life: no such carrier near the W"""
+    c = importlib.import_module("physics.observer.particles.charge_turn")
+    assert c.carriers_squared()["X"] > c.carriers_squared()["W"], c.report()
+
+
 def main() -> int:
     return run_module(globals())
 

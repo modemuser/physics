@@ -33,7 +33,8 @@ Since run 2962 (quark_and_its_gluon.py) both are said by the whole a quark is in
 quark's generation stands, and h is the quark's share of the proton's sum, its charge.
 
 The power -J is no choice (boost_of_the_wheel.py, run 2964): E8 has one direction that nothing in the equation sees, on
-matter it is J, and a stretch along it, a boost, can do nothing else. Put in is its size.
+matter it is J, and a stretch along it, a boost, can do nothing else. Put in is its size: that it is a share. Which share
+is no choice either, and that the middle generation has it is one sign (part_of_a_whole.py, run 2965).
 
 Both rules were found after the measured masses had been seen (diary, 23 Dec). What in E8 makes them is not known.
 """
@@ -47,8 +48,8 @@ import numpy as np
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("a mass is boosted along the one direction nothing sees by its share of the whole's second loop, "
-                           "the middle generation having the share",)
+PUT_IN: tuple[str, ...] = ("a mass is boosted along the one direction nothing sees by its share of the whole, "
+                           "the way round that makes the three add up to less",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 TOL = 1e-9

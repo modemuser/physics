@@ -15,9 +15,9 @@ A BOOST. Two numbers with a fixed product, one times k and one over k, and what 
 of the speed (k^2 - 1)/(k^2 + 1) (Einstein 1905), ahead, and 1/k behind. The machine turns and never stretches
 (one_formula's second put-in); boosts are the modem's.
 
-THE SIZE is put in, once, in day_and_height.py: 1/k is the share h of the whole's second loop, 1 for an electron, which is
-its own whole, 1/3 and 2/3 for the quarks in a proton (quark_and_its_gluon.py); and it is the middle generation that has
-the share.
+THE SIZE is put in, once, in day_and_height.py: 1/k is the share h of the whole's second loop, 1 for an electron, which
+is its own whole, 1/3 and 2/3 for the quarks in a proton (quark_and_its_gluon.py); and it is the middle generation that
+has the share. Since run 2965 (part_of_a_whole.py): no other share is open, and which generation has it is one sign.
 
 WHAT THE MEASURED MASSES ASK. Each ratio asks for a height. The two of the down quarks ask for one, 0.31, and so say that
 the shape and the angle are right; the two of the up quarks, 0.63 and 0.65, are a little over two errors apart. Both are 2

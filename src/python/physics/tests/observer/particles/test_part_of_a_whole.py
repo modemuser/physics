@@ -53,7 +53,7 @@ def test_target_the_parts_of_the_larger_light_like_part() -> None:
 
 def test_a_light_generation_is_all_in_the_down_quark() -> None:
     """(larger, smaller) part along the proton for the heaviest and each light way round the three generations: the light
-    ones have equal parts, the down quark has them whole and the up quark none, so no share of a part is the boost's factor"""
+    ones have equal parts, the down quark has them whole and the up quark none, so no share of a part is the factor"""
     assert _m().parts_round_the_generations() == {"proton": ((30, 3), (12, 12)), "down": ((-18, -3), (12, 12)),
                                                   "up": ((24, 3), (0, 0))}
 

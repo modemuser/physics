@@ -194,6 +194,20 @@ def errors_apart(sector: str) -> float:
     return abs(a - b) / math.hypot(da, db)
 
 
+def heights_asked_down_over_up() -> tuple[float, float]:
+    """(ln k of the down quarks over the up quarks', its error), each the mean of what its two ratios ask for"""
+    def mean(sector: str) -> tuple[float, float]:
+        rows = [(-math.log(h), (h / e) ** 2) for h, e in _two(sector)]
+        weight = sum(w for _, w in rows)
+        return sum(x * w for x, w in rows) / weight, 1 / math.sqrt(weight)
+    (d, dd), (u, du) = mean("down"), mean("up")
+    return d / u, d / u * math.hypot(dd / d, du / u)
+
+
+def heights_by_share_down_over_up() -> float:
+    return math.log(share("down")) / math.log(share("up"))
+
+
 def share_hits(sector: str) -> bool:
     return all(abs(h - float(share(sector))) <= 2 * e for h, e in _two(sector))
 

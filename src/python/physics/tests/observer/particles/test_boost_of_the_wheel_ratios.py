@@ -42,6 +42,13 @@ def test_target_the_up_quarks_height_is_their_share() -> None:
     assert m.share_hits("up"), m.report("up")
 
 
+def test_target_the_down_quarks_boost_against_the_up_quarks() -> None:
+    """the two heights ln k against each other, each the mean of its two ratios: a share says ln 3 over ln 3/2"""
+    m = _m()
+    value, error = m.heights_asked_down_over_up()
+    assert abs(value - m.heights_by_share_down_over_up()) <= 2 * error, (value, error)
+
+
 def main() -> int:
     return run_module(globals())
 

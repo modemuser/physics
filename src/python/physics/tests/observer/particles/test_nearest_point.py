@@ -80,10 +80,10 @@ def test_target_the_nine_masses_from_nearest_points() -> None:
         assert all(abs(a / b - 1) < 1e-8 for a, b in zip(m.masses(s), f.masses(s))), s
 
 
-def test_two_put_in_and_two_asked() -> None:
-    f = _f()
-    assert len(f.PUT_IN) == 2 and "told" in f.PUT_IN[0] and "least is moved" in f.PUT_IN[1]
-    assert len(f.ASKED) == 2 and "other half" in f.ASKED[0] and "generations" in f.ASKED[1]
+def test_two_are_put_in() -> None:
+    """two conditions stood beside them in this run; they went in run 2959 (test_two_halves, test_beside_the_mirror)"""
+    put_in = _f().PUT_IN
+    assert len(put_in) == 2 and "told" in put_in[0] and "least is moved" in put_in[1]
 
 
 def main() -> int:

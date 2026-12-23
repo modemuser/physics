@@ -131,14 +131,15 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in, two (run 2958, nearest_point.py): nothing is told apart that the machine does not tell apart, no place, mirror, way,
-sense or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The
-first says what must read alike, the second takes the nearest that does. So a tick is its nine nearest mirrors once each; a
-turn is shared evenly between the halves and is the nearest that reads the same both ways, a bracket (shared_turns.py); a
-body goes to its other half by the fewest turns, and of those by the mirror that moves the day least, which leaves the
-gluons and Q still (least_moved.py, fewest_turns.py); the ticks share a step's side by their size. Asked beside the two and
-not explained: every body has its other half; the generations' step stays still under what acts, turns and no stretch, and
-stands between the halves beside the mirror. What energy, momentum, mass and the charges are is no put-in but a dictionary
+Put in, two (runs 2958 and 2959): nothing is told apart that the machine does not tell apart, no place, mirror, way, sense
+or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The first
+says what must read alike, the second takes the nearest that does (nearest_point.py). So a tick is its nine nearest mirrors
+once each; a turn is shared evenly between the halves and is the nearest that reads the same both ways, a bracket
+(shared_turns.py); a body's halves are told apart by the day, so a mirror must take one to the other, by the fewest turns
+and the one that moves the day least, which leaves the gluons and Q still (two_halves.py, least_moved.py, fewest_turns.py);
+the generations' step is as near as the mirror and stands beside it, and no generation being told from another it stays
+still under what acts (beside_the_mirror.py); the ticks share a step's side by their size. Light has two halves too, at
+distance nought. Loose: LOOSE below. What energy, momentum, mass and the charges are is no put-in but a dictionary
 (ticks_and_charges.py).
 
 Each tick stands at its own place on the coil, and the day makes of a body one state of E9, whose size is E
@@ -179,10 +180,10 @@ from physics.cache import tick_cache
 PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does not tell apart: no place in use, no mirror, no way, "
                            "no sense of a turn, no tick, neither of a body's two halves",
                            "the least is moved, by the square of the distance in E9's own form")
-# asked beside them and not explained
-ASKED: tuple[str, ...] = ("every body has its other half",
-                          "the generations' step stays still under what acts, turns and no stretch, and stands between the "
-                          "halves beside the mirror")
+# what the equation leans on and the two do not settle (beside_the_mirror.py, nearest_point.py)
+LOOSE: tuple[str, ...] = ("the four ways count alike, not the three neighbours",
+                          "round the three generations the step comes back to 1 and not to -1",
+                          "a side of the step is taken tick by tick first and as one for all ticks second")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
                                   "a mass joins two states of one spin (Wigner 1939)",
                                   "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")
@@ -402,7 +403,7 @@ def report() -> str:
              else ", ".join(f"{lo:.4g}-{hi:.4g}" for lo, hi in PP.window(s)))
         out.append(f"{s}: E {E}, p {p}, delta {phase(s)} = {float(phase(s)):.4f}, "
                    f"ratios {ratios(s)[0]:.5g}, {ratios(s)[1]:.5g} ({w})")
-    return "; ".join(out) + f". Put in: {'; '.join(PUT_IN)}. Asked beside: {'; '.join(ASKED)}"
+    return "; ".join(out) + f". Put in: {'; '.join(PUT_IN)}. Loose: {'; '.join(LOOSE)}"
 
 
 def scales() -> dict[str, tuple[float, float, float]]:

@@ -32,8 +32,8 @@ alpha omega.
 First the tick, then the mean: both nearest at once would give 0.1 for the leptons and not 2/9. So there and back are
 two ways.
 
-ASKED, beside the two sentences, and not explained: that every body has its other half, and that the generations' step
-stays still under what acts and stands between the halves beside the mirror.
+Two conditions stood beside the two sentences in this run, that every body has its other half and that the generations' step
+stays still and stands beside the mirror. Both follow since run 2959 (two_halves.py, beside_the_mirror.py).
 """
 from __future__ import annotations
 

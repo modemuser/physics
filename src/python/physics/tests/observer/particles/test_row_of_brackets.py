@@ -79,6 +79,19 @@ def test_the_half_mirrors_angles() -> None:
     assert [m.half_mirror_in_turns(n) for n in (1, 2)] == [m.Fraction(1, 8), m.Fraction(1, 6)]
 
 
+def test_a_bracket_is_a_turn_done_or_not() -> None:
+    """(R + R^-1)/2 is R^-1 (1 + R^2)/2, and R^2 is one whole step with half the mirror"""
+    m = _m()
+    assert all(m.off_done_or_not(s) < 1e-12 for s in CHARGED)
+
+
+def test_target_two_ticks_are_no_step_one_or_two() -> None:
+    """(1 + stay x + x^2)/4 with x the step and its turn, stay sqrt2 for one mirror and 1 for two: the equation's masses"""
+    m, f = _m(), _f()
+    for s in CHARGED:
+        assert all(abs(a / b - 1) < 1e-9 for a, b in zip(sorted(m.masses_by_steps(s)), f.masses(s))), s
+
+
 def main() -> int:
     return run_module(globals())
 

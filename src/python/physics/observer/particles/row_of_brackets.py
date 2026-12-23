@@ -26,6 +26,11 @@ turns differently, so there the row is not the sum; the two brackets may still s
 run 2954), and the row is the equation's form for all matter. For two mirrors in one go the sixth is the angle of what
 they leave, no turn of E8 of its own.
 
+DONE OR NOT. (R + R^-1)/2 = R^-1 (1 + R^2)/2: up to a turn back, which no mass sees, a bracket is a tick with nothing in
+it or with one whole step and half the mirror, one half each. The two ticks before the mirror, the mirror forward in one
+and back in the other, make no step, one or two: 4 C is 1 + sqrt2 x + x^2, x the step with its turn, and 1 + x + x^2 for
+the top.
+
 WHAT EACH LAYER DOES. The middle mirror is one number on the leptons and one on the down quarks: there it is a part of
 the scale. The top alone has two mirrors and needs it. The generations stand in the two brackets of the step, and
 nowhere else.
@@ -105,6 +110,20 @@ def rows(delta: Fraction, mirror: int = 1, step: int = 1) -> tuple[np.ndarray, .
     return tuple(out)
 
 
+def off_done_or_not(sector: str) -> float:
+    """each bracket against a turn back after "nothing, or the whole turn", one half each; and on the states that whole turn
+    against one step with half the mirror"""
+    from physics.observer.particles import mirror_both_ways as MB
+    X, d, joined = _acting(sector)
+    V, U, off = _half_a_step(d), _half_a_step(d, -1), []
+    for i, landed in joined:
+        for s, r in (_quarter_mirrors(i, MB._acts(d)[i][1]), _quarter_mirrors(i, MB._acts(d)[i][1])[::-1]):
+            there, back = V @ s, r @ U
+            off += [(there + back) / 2 - back @ (np.eye(len(V)) + there @ there) / 2]
+            off += [(there @ there - V @ V @ s @ s) @ x for x in (X, landed)]
+    return max(float(np.abs(x).max()) for x in off)
+
+
 def _sum_of_ways(delta: Fraction) -> tuple[np.ndarray, ...]:
     from physics.observer.particles import mirror_both_ways as MB
     from physics.observer.particles import shift_order as SO
@@ -172,6 +191,20 @@ def row(sector: str, delta: float | None = None) -> tuple[tuple[int, float, floa
 def masses(sector: str, delta: float | None = None) -> tuple[float, ...]:
     """at A = 1, on the places k = 0, 1, 2: the heaviest, the lightest, the middle one"""
     return tuple(n * math.sqrt(bracket(mirror)) * bracket(on) * bracket(off) for n, mirror, on, off in row(sector, delta))
+
+
+def masses_by_steps(sector: str) -> tuple[float, ...]:
+    """the same by what is done or not: two ticks make no step, one or two, 1 + stay x + x^2 with x a step and its turn,
+    before and after the mirror; the mirror across, and once more there and on or not"""
+    from physics.math import alphabet
+    from physics.observer.particles import keeps_hand as KH
+    from physics.observer.particles import shift_order as SO
+    out, one_turn = [], alphabet.i()
+    for k, (n, mirror, _, _) in enumerate(row(sector)):
+        x = np.exp(one_turn * (float(SO.step_angle(sector)) + _turn() * k / PLACES))
+        two_ticks = (1 + KH.stays(n) * x + x * x) / 4
+        out.append(n * abs((1 + np.exp(one_turn * mirror)) / 2) * abs(two_ticks) ** 2)
+    return tuple(float(m) for m in out)
 
 
 def middle(sector: str) -> tuple[float, ...]:

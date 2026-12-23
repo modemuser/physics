@@ -15,6 +15,9 @@ rule has 2 phi, so the logarithm and the power are the rule's and not chosen: on
 1/3, a square of 1/9, a stretch of 3. Colour and generation are not told, and of a body's three parts only the steady
 one is alike tick by tick in all of them.
 
+NO LOOP IS NEEDED for the second (charge_part.py, run 2971): the steady part is the part along the charge's direction,
+lengths squared 3, 1/3, 4/3 in E8's own form, and the stretch is read from these. Any loop has their ratio.
+
 LEFT PUT IN, in day_and_height.py: that a body is compared with the electron (electron_as_yardstick.py), and one sign,
 which way round. The rule was read off after the 3 was known. The size stays 2 to 7 per cent above what the masses ask.
 """
@@ -44,8 +47,14 @@ def _second_loops(sector: str) -> Pair:
     return SAT.split("leptons")[0], SAT.split(sector)[0]
 
 
+def _charge_parts(sector: str) -> Pair:
+    """the electron's charge part and the body's own, squared, in E8's form (charge_part.py)"""
+    from physics.observer.particles import charge_part as CP
+    return CP.charge_part("leptons"), CP.charge_part(sector)
+
+
 def counts(loop: str, sector: str) -> Pair:
-    return {"day": _days, "second loop": _second_loops}[loop](sector)
+    return {"day": _days, "second loop": _second_loops, "charge": _charge_parts}[loop](sector)
 
 
 def _read(loop: str, sector: str) -> projection.Hinge:
@@ -69,8 +78,8 @@ def angle(sector: str) -> Fraction:
 
 
 def stretch(sector: str) -> Fraction:
-    """k = e^phi by the second loop, exact: the projection's clock N is e^(-2 phi)"""
-    clock = _read("second loop", sector).N
+    """k = e^phi by the charge parts, exact: the projection's clock N is e^(-2 phi)"""
+    clock = _read("charge", sector).N
     root = Fraction(math.isqrt(clock.denominator), math.isqrt(clock.numerator))
     assert root ** 2 == 1 / clock
     return root

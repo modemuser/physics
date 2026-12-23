@@ -51,8 +51,8 @@ import numpy as np
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("on the second loop a body is compared with the electron, by the modem's rule for two counts, "
-                           "and boosted the way round that makes the three add up to less",)
+PUT_IN: tuple[str, ...] = ("the part of a body along the charge's direction is compared with the electron's, by the modem's "
+                           "rule for two counts, and the body is boosted the way round that makes the three add up to less",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 TOL = 1e-9

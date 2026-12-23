@@ -9,12 +9,16 @@ Two sides made alike draw delta = (even)(odd)/E^2 towards a quarter. Let colour'
     delta(k) = (even_0 + k c)(odd_0 + k c)/E^2.
 
 k = 1 is the equation. The electron has no colour and keeps 2/9 at every k. PUT IN here: k = 1/3, one over the number of
-colours. It was seen after the measured angles were, so what it meets is no prediction. It gives 0.1060 for the down
-quark and 0.0554 for the up. In the equation as it stands, sqrt2 of staying, the down quarks' ratios come nearer and the up quarks'
-go further off.
+colours. It was seen after the measured angles were, so what it meets is no prediction.
 
-THE REASON is asked of the ticks. A rule for colour lets so much count of the pairs with one tick of colour and so much of those
-with two; a third needs 1/3 and 1/9. Of the rules tried, colour's ones on the ticks of the two other colours are a third
+WHAT THE MASSES ASK FOR (asked): the angle, and the staying part over the equation's own, that give a triple's measured
+ratios with the equation's own mirrors, two for the top. The down quarks ask for 0.103 at one scale and 0.110 quoted, and
+k = 1/3 gives 0.1060. The up quarks ask for 0.224 and 0.276, about the equation's own 0.245, with a staying part within two
+per cent of its own; k = 1/3 gives 0.0554. No one share serves both. The up quarks were first read with one mirror each,
+0.057 to 0.075, and the third seemed to serve them too: that was wrong.
+
+THE REASON is asked of the ticks. A rule for colour lets so much count of the pairs with one tick of colour and so much of
+those with two; a third needs 1/3 and 1/9. Of the rules tried, colour's ones on the ticks of the two other colours are a third
 of all, but which ticks those are hangs on the way the tick goes through the colours, and nothing in the equation sees that
 way (what_it_sees.py). No reason is found.
 """
@@ -29,6 +33,9 @@ PUT_IN: tuple[str, ...] = ("colour's ones count one over the number of colours i
 BORROWED_LAWS: tuple[str, ...] = ()
 COLOURS = 3                                                                 # number: the clock of three
 SHARE = Fraction(1, COLOURS)
+SCALES = ("quoted", "common")                                               # quark_angle's two ways to give a triple
+STARTS = tuple(0.02 * i for i in range(1, 16))                              # number: where the search for an angle begins
+TOL = 1e-9
 Values = tuple[Fraction, ...]
 
 
@@ -93,10 +100,68 @@ def miss(sector: str, share: Fraction = SHARE) -> float:
     return max(abs(x / y - 1) for x, y in zip(ratios(sector, share), EK._ratios(EK.measured(sector))))
 
 
-def _measured_angles(sector: str) -> tuple[float, float]:
+def measured_ratios(sector: str, scale: str) -> tuple[float, float]:
+    from physics.observer.particles import extended_koide as EK
     from physics.observer.particles import quark_angle as QA
-    a, b = (QA.triple(sector, k).delta for k in ("quoted", "common"))
+    return EK._ratios(EK.measured(sector) if sector == "leptons" else QA.triple(sector, scale).masses)
+
+
+@tick_cache()
+def _mirrors(sector: str) -> tuple[tuple[int, int, float, float, float], ...]:
+    """(mirrors n, place on the wheel, their turn in units of delta, their strength, the staying part) of the three"""
+    from physics.observer.particles import flipping_step as FS
+    from physics.observer.particles import keeps_hand as KH
+    from physics.observer.particles import mass_in_ticks as MT
+    turns = FS.mass_step_in_delta(sector)
+    return tuple((n, k, float(turns[n]), math.sqrt(n * (1 if n == 1 else MT._empty_places())), KH.stays(n))
+                 for n, k in MT._ways(sector))
+
+
+def ratios_with(sector: str, delta: float, staying: float) -> tuple[float, float]:
+    """the equation's ratios with this angle, and staying times its own staying part at every mirror (mass_in_ticks)"""
+    from physics.observer.particles import extended_koide as EK
+    from physics.observer.particles import mass_in_ticks as MT
+    turn = MT._turn()
+    return EK._ratios(sorted(strong * abs(math.cos(n * turn / 4 + by * delta))              # number: a mirror's quarter
+                             * (stay * staying ** n + 2 * math.cos(delta + turn * k / COLOURS)) ** 2
+                             for n, k, by, strong, stay in _mirrors(sector)))
+
+
+@tick_cache()
+def asked(sector: str, scale: str) -> tuple[float, float]:
+    """(angle, staying) that give the measured ratios; of several the one whose staying is nearest the equation's own"""
+    from scipy.optimize import root
+    want, found = measured_ratios(sector, scale), []
+
+    def off(x):
+        return [math.log(a / b) for a, b in zip(ratios_with(sector, *x), want)]
+
+    for d in STARTS:
+        x = root(off, (d, 1.0), tol=TOL)
+        if max(map(abs, off(x.x))) < TOL and 0 < x.x[0] < max(STARTS):
+            found.append((float(x.x[0]), float(x.x[1])))
+    return min(found, key=lambda x: abs(x[1] - 1))
+
+
+def _measured_angles(sector: str) -> tuple[float, float]:
+    a, b = (asked(sector, k)[0] for k in SCALES)
     return min(a, b), max(a, b)
+
+
+def share_asked(sector: str) -> tuple[float, float]:
+    """the shares k that give the angles the measured masses ask for"""
+    a, b, c = map(float, ones(sector))
+    whole = a + b + 2 * c
+    out = [(-(a + b) + math.sqrt((a - b) ** 2 + 4 * d * whole ** 2)) / (2 * c) for d in _measured_angles(sector)]
+    return min(out), max(out)
+
+
+def report_share() -> str:
+    out = []
+    for s in ("down", "up"):
+        (lo, hi), stay = share_asked(s), [round(asked(s, k)[1], 3) for k in SCALES]
+        out.append(f"{s}: colour's weight asked {lo:.3f}-{hi:.3f}, staying over the equation's own {stay}")
+    return "; ".join(out)
 
 
 def angle_hits(sector: str) -> bool:

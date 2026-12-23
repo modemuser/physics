@@ -22,12 +22,14 @@ The electron unchanged: held. Both kinds of quark much nearer in their ratios, n
 
 In the record (ONE-687).
 
-Checks: test_a_third_of_colour five green and three expected failures, all eight red before the module was there. test_what_it_sees, test_one_formula, test_quark_angle green. Of the guards test_config, test_numbers, test_one_text and
+Checks: test_a_third_of_colour six green and four expected failures; the first eight red before the module was there, the two added on 23 Dec red before the correction. test_what_it_sees, test_one_formula, test_quark_angle green. Of the guards test_config, test_numbers, test_one_text and
 test_order_in_use are red as before the run, and none names the new module. Full suite not run.
 
 ## Slips
 
 The third was picked after the window of k had been seen (down 0.316 to 0.354, up 0.344 to 0.428); it is a put-in and said so in the module. The up quarks' ratios were not worked out by hand before the third was called a lead.
+
+CORRECTED the same day: the up quarks' measured angle was read with one mirror for each mass, 0.0574 to 0.0745, while the equation has two for the top. Read with the equation's own mirrors (asked) it is 0.2239 at one scale and 0.2764 quoted, with a staying part of 0.986 and 0.988 of the equation's own. The window of k for the up quarks, 0.344 to 0.428, was wrong with it; it is 0.94 to 1.08. So the third never served the up quarks.
 
 ## Limits
 

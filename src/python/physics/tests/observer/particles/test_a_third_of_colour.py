@@ -52,10 +52,34 @@ def test_target_the_down_quarks_angle() -> None:
     assert m.angle_hits("down"), m.report()
 
 
+def test_what_the_measured_masses_ask_of_the_equation() -> None:
+    """(angle, staying over the equation's own), with its own mirrors, two for the top: they give the measured ratios back;
+    the leptons ask for 2/9 and 1; the down quarks, one mirror each, for Brannen's reading of the triple"""
+    from physics.observer.particles import quark_angle as QA
+    m = _m()
+    for s in _f().SECTORS:
+        for scale in m.SCALES:
+            got = m.ratios_with(s, *m.asked(s, scale))
+            assert all(abs(a / b - 1) < 1e-6 for a, b in zip(got, m.measured_ratios(s, scale))), s
+    d, staying = m.asked("leptons", "common")
+    assert abs(d - 2 / 9) < 1e-4 and abs(staying - 1) < 1e-4
+    for scale in m.SCALES:
+        (d, staying), t = m.asked("down", scale), QA.triple("down", scale)
+        assert abs(d - t.delta) < 1e-6 and abs(staying * t.r - 1) < 1e-6
+
+
 @expected_failure(lambda: _m().report())
 def test_target_the_up_quarks_angle() -> None:
     m = _m()
     assert m.angle_hits("up"), m.report()
+
+
+@expected_failure(lambda: _m().report_share())
+def test_target_one_share_for_both_kinds_of_quark() -> None:
+    """colour's weight in the area that the measured masses ask for, down and up: the two windows meet"""
+    m = _m()
+    (a, b), (c, d) = (m.share_asked(s) for s in QUARKS)
+    assert max(a, c) <= min(b, d), m.report_share()
 
 
 @expected_failure(lambda: _m().report())

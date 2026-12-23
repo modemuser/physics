@@ -36,7 +36,8 @@ The power -J is no choice (boost_of_the_wheel.py, run 2964): E8 has one directio
 matter it is J, and a stretch along it, a boost, can do nothing else. Put in is its size: that it is a share. Which share
 is no choice either, and that the middle generation has it is one sign (part_of_a_whole.py, run 2965). The share is
 that of the second loop's steady part, the mean of three ticks: 1 1 1 and 1 1 -1 (steady_and_turning.py, run 2966). The rule
-that makes a stretch of it is the angle's own (one_rule_two_loops.py, run 2967).
+that makes a stretch of it is the angle's own (one_rule_two_loops.py, run 2967). The whole is the electron for all
+three, since a proton's body is an electron's turned over (electron_as_yardstick.py, run 2970).
 
 Both rules were found after the measured masses had been seen (diary, 23 Dec). What in E8 makes them is not known.
 """
@@ -50,7 +51,7 @@ import numpy as np
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("on the second loop a body is compared with the whole it is in, by the modem's rule for two counts, "
+PUT_IN: tuple[str, ...] = ("on the second loop a body is compared with the electron, by the modem's rule for two counts, "
                            "and boosted the way round that makes the three add up to less",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]

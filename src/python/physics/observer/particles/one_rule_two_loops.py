@@ -9,14 +9,14 @@ THE DAY, thirty ticks, has its even and its odd ticks as the two, each by its sq
 the proton a down quark is counted with, 20 and 15 for an up quark. They give the equation's angle, delta = (1 - u^2)/4
 (one_formula.py): 2/9, 2/9, 12/49.
 
-THE SECOND LOOP, twenty-four ticks, has the whole's steady part and the body's own (steady_and_turning.py): 24 and 24,
+THE SECOND LOOP, twenty-four ticks, has the electron's steady part and the body's own (steady_and_turning.py): 24 and 24,
 24 and 8/3, 24 and 32/3. They give the boost (boost_of_the_wheel.py), k = e^phi: 1, 3, 3/2. Counts are squares and the
 rule has 2 phi, so the logarithm and the power are the rule's and not chosen: one tick of three turned over is a mean of
 1/3, a square of 1/9, a stretch of 3. Colour and generation are not told, and of a body's three parts only the steady
 one is alike tick by tick in all of them.
 
-LEFT PUT IN, in day_and_height.py: that a quark is compared with its whole, and one sign, which way round. The rule was
-read off after the 3 was known. The size stays 2 to 7 per cent above what the masses ask.
+LEFT PUT IN, in day_and_height.py: that a body is compared with the electron (electron_as_yardstick.py), and one sign,
+which way round. The rule was read off after the 3 was known. The size stays 2 to 7 per cent above what the masses ask.
 """
 from __future__ import annotations
 
@@ -40,8 +40,8 @@ def _days(sector: str) -> Pair:
 
 
 def _second_loops(sector: str) -> Pair:
-    whole = sector if sector == "leptons" else "proton"                     # an electron is its own whole
-    return SAT.split(whole)[0], SAT.split(sector)[0]
+    """the electron's steady part and the body's own (electron_as_yardstick.py)"""
+    return SAT.split("leptons")[0], SAT.split(sector)[0]
 
 
 def counts(loop: str, sector: str) -> Pair:

@@ -202,9 +202,11 @@ def shares(sector: str) -> tuple[int, ...]:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
-def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: float = 1 / math.sqrt(2), cs=None) -> tuple[float, ...]:
+def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: float = 1 / math.sqrt(2), cs=None,
+           left=None) -> tuple[float, ...]:
     """sum over the eight, or the turns given, of |C_S S C_S x|^2 on the opposite hand (fewer_put_ins); way, what each
-    way in C counts; or cs, a C for each turn (row_of_brackets.py)"""
+    way in C counts; or cs, a C for each turn (row_of_brackets.py); left, the part of
+    the modes on which two in one go act, those after the eight (fewest_turns.py), or all"""
     from physics.modem import kind as P
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import masses as MS
@@ -216,6 +218,8 @@ def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: flo
     for i, (S, both_ways) in enumerate(acts or _acts()):
         C = way * (both_ways + SO._generation_step(delta)) if cs is None else cs[i]
         one = own.T @ (C @ (S @ (C @ V)))
+        if left is not None and i >= len(turns()):
+            one = one @ left
         out += one.conj().T @ one
     return tuple(np.maximum(np.sort(np.linalg.eigvalsh(out)), 0.0))
 

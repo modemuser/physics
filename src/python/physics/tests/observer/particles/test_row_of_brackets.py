@@ -79,12 +79,6 @@ def test_the_half_mirrors_angles() -> None:
     assert [m.half_mirror_in_turns(n) for n in (1, 2)] == [m.Fraction(1, 8), m.Fraction(1, 6)]
 
 
-def test_on_a_neutrino_the_order_would_count() -> None:
-    """its mirrors join states of two lengths, which delta turns differently; so there the sum stays, which has no order"""
-    on, off = _m().neutrinos_by_order()
-    assert max(abs(a / b - 1) for a, b in zip(on, off)) > 0.05
-
-
 def main() -> int:
     return run_module(globals())
 

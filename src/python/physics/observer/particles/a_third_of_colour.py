@@ -82,12 +82,10 @@ def angle(sector: str, share: Fraction = SHARE) -> Fraction:
 @tick_cache()
 def masses(sector: str, share: Fraction = SHARE) -> tuple[float, ...]:
     """the central equation's three masses at A = 1, with this angle in place of its own"""
-    from physics.observer.particles import each_way_half as EH
     from physics.observer.particles import fewer_put_ins as FP
+    from physics.observer.particles import fewest_turns as FT
     from physics.observer.particles import mode_apart as M
-    from physics.observer.particles import still_turns as ST
-    roots, d = FP._halves(sector)[0], angle(sector, share)
-    return tuple(math.sqrt(x) for x in ST._table(roots, M._modes(roots), d, EH._mb()._acts(d), float(EH._way_in_c())))
+    return tuple(math.sqrt(x) for x in FT.table(sector, M._modes(FP._halves(sector)[0]), angle(sector, share)))
 
 
 def ratios(sector: str, share: Fraction = SHARE) -> tuple[float, float]:

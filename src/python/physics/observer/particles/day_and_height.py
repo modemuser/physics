@@ -184,15 +184,12 @@ def masses(sector: str) -> tuple[float, ...]:
 
 def masses_by_matrix(sector: str) -> tuple[float, ...]:
     """sorted: the central equation's matrices at this angle, with h^(-J) as an element beside them"""
-    from physics.observer.particles import each_way_half as EH
     from physics.observer.particles import fewer_put_ins as FP
+    from physics.observer.particles import fewest_turns as FT
     from physics.observer.particles import mode_apart as M
-    from physics.observer.particles import row_of_brackets as RB
-    from physics.observer.particles import still_turns as ST
-    J, h, roots = _direction(), float(height(sector)), FP._halves(sector)[0]
+    J, h = _direction(), float(height(sector))
     D = np.eye(len(J)) + (1 / h - 1) * (J @ J + J) / 2 + (h - 1) * (J @ J - J) / 2
-    d = angle(sector)
-    return tuple(math.sqrt(x) for x in ST._table(roots, D @ M._modes(roots), d, EH._mb()._acts(d), cs=RB.rows(d)))
+    return tuple(math.sqrt(x) for x in FT.table(sector, D @ M._modes(FP._halves(sector)[0]), angle(sector)))
 
 
 # ------------------------------------------------------------------------------------------------ Koide's relation, extended

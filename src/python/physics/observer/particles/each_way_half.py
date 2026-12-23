@@ -93,18 +93,21 @@ def _way_in_c() -> Fraction:
 def masses_squared(sector: str, half: int = 0, way: Fraction | None = None) -> tuple[float, ...]:
     """C as two brackets (row_of_brackets.py, run 2953); with a way given, as four ways added, each counting that"""
     from physics.observer.particles import fewer_put_ins as FP
+    from physics.observer.particles import fewest_turns as FT
     from physics.observer.particles import mode_apart as M
     from physics.observer.particles import row_of_brackets as RB
     from physics.observer.particles import shift_order as SO
     from physics.observer.particles import still_turns as ST
     roots, d = FP._halves(sector)[half], SO.step_angle(sector)
     if way is None:
-        return ST._table(roots, M._modes(roots), d, _mb()._acts(d), cs=RB.rows(d))
+        return FT.table(sector, M._modes(roots), d) if half == 0 else ST._table(roots, M._modes(roots), d, _mb()._acts(d),
+                                                                                cs=RB.rows(d))
     return ST._table(roots, M._modes(roots), d, _mb()._acts(d), float(way))
 
 
 @tick_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
+    """by the fewest turns, one each, and C as two brackets, in whichever order (fewest_turns.py, run 2954)"""
+    from physics.observer.particles import fewest_turns as FT
     from physics.observer.particles import neutrino_mirror as N
-    from physics.observer.particles import still_turns as ST
-    return ST._table(list(N.neutrinos()), N._columns(N.neutrinos()), delta, _mb()._acts(delta), float(_way_in_c()))
+    return FT.table("neutrinos", N._columns(N.neutrinos()), delta)

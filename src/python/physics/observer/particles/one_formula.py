@@ -42,7 +42,8 @@ generation modes, so from the eight their masses are b_1^2, b_2^2 and nought, b 
 one of which leads onto the electron and the neutrino and does not count, a mass joining two states of one spin (one_spin.py,
 run 2948): W 3, Z 24/5.
 
-Two of the eight that commute act as one (two_in_one_go.py, run 2939), but for the generation step's own, which stands in C.
+A state goes to its other half by the fewest turns, and one mode of the up quarks needs two of the eight (two_in_one_go.py, run
+2939; that they commute, and that the generation step's own is not among them, are results since run 2954, fewest_turns.py).
 A step to an empty place and the weak turn on the same places do, for either empty place, and take a left up quark to its own
 right half on the mode that was nought: J is a cross product with the direction the step leaves still, and has nothing there.
 So every charged fermion has a mass. Electron and down quark would need two that do not commute, and gain nothing.
@@ -58,7 +59,7 @@ T, Koide's form.
 C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918). What
 is split over N ways and joined again counts 1/N a way (split_and_join.py, run 2946): one half in M, one quarter in C,
 which is so the mean of two cosines and leaves what nothing turns as it is; the mean of two cosines is a product, two brackets of
-one half a way, and so C is computed on charged matter; on the neutrinos, where their order would count, it stays the sum. Half a mirror there and back is sqrt2 on
+one half a way, and so C is computed on all matter. Half a mirror there and back is sqrt2 on
 what the mirror moves, so on all charged matter with one mirror 2 sqrt2 C = 1 + sqrt2 (cos(delta) K/2 - sin(delta)
 (sqrt3/2) J). On the W and the Z it is not one number and would break m_W = m_Z cos(theta_W): C stands on matter only.
 
@@ -130,9 +131,14 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in: a bracket is one half a way, the mirror's and the step's; one mirror acts once more beside the day, one
+Put in: nothing is told apart that the machine does not tell apart, no place, way or sense, so a bracket is one half a way; half a
+step with a quarter mirror stands before and after the mirror; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
-step: that mirror, and every such turn, no stretch; a tick counts by its length squared, two ticks by their area squared.
+step: that mirror, and every such turn, no stretch, a state going to its other half by the fewest that do it (fewest_turns.py, run
+2954); a tick counts by its length squared, two ticks by their area squared.
+
+Each tick stands at a right angle to the last (right_angles.py, run 2954): E is the diagonal squared of the rectangle of even
+and odd ticks, m/2 its area, delta two brackets of the diagonal's angle.
 
 Delta (pairs_of_ticks.py, run 2949): the ticks one by one give E, two by two m^2/4, both in x^2 - E x + m^2/4, and delta is the
 second over E^2. No order of the ticks, no gathering; the path round the coil (day_of_sixty.py) is not used any more.
@@ -164,16 +170,16 @@ from fractions import Fraction
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("a turn is read there and back, each way one half, a bracket: the mirror, and before and after it half "
-                           "a step of the generations with a quarter of the mirror on it and with it taken back, each with its "
-                           "own turn",
+PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does not tell apart: no place in use, no way, no "
+                           "sense of a turn; so a turn is read there and back, each way one half, a bracket",
+                           "half a step of the generations with a quarter of the mirror on it, and with it taken back, stands "
+                           "before and after the mirror, each with its own turn",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
-                           "mirror, and every such turn, no stretch",
+                           "mirror, and every such turn, no stretch; a state goes to its other half by the fewest that do "
+                           "it, and every such way counts",
                            "a tick, of the day or of the second loop, counts by how far it moves the state, squared, and two "
-                           "ticks by the area they span, squared",
-                           "no place in use is told from another (it stands where 'the three observed generations' stood)",
-                           "two turns that commute act as one; the generation step's own is counted in C")
+                           "ticks by the area they span, squared")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
                                   "a mass joins two states of one spin (Wigner 1939)",
                                   "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")

@@ -21,9 +21,10 @@ sixth for n = 2, where 2 cos(an eighth)^2 is 1 and so 2 cos(a sixth). "Each way 
 half, once a bracket.
 
 WHERE IT HOLDS. On E8's own turns for every turn that joins the two halves of a charged particle, and the other turns
-leave nothing there, so all nine masses are the sum's. A neutrino's mirrors join states of two lengths, which delta
-turns differently; there R and Q do not commute and their order would count. The sum has no order, and it stays there.
-For two mirrors in one go the sixth is the angle of what they leave, no turn of E8 of its own.
+leave nothing there, so all nine masses are the sum's. A neutrino's mirror joins states of two lengths, which delta
+turns differently, so there the row is not the sum; the two brackets may still stand in either order (fewest_turns.py,
+run 2954), and the row is the equation's form for all matter. For two mirrors in one go the sixth is the angle of what
+they leave, no turn of E8 of its own.
 
 WHAT EACH LAYER DOES. The middle mirror is one number on the leptons and one on the down quarks: there it is a part of
 the scale. The top alone has two mirrors and needs it. The generations stand in the two brackets of the step, and
@@ -93,12 +94,13 @@ def _quarter_mirrors(i: int, both_ways: np.ndarray) -> tuple[np.ndarray, np.ndar
 
 
 @tick_cache()
-def rows(delta: Fraction) -> tuple[np.ndarray, ...]:
-    """C as two brackets, for each of the eight and each two in one go"""
+def rows(delta: Fraction, mirror: int = 1, step: int = 1) -> tuple[np.ndarray, ...]:
+    """C as two brackets, for each of the eight and each two in one go; -1 turns the half mirror or the step round, the
+    first of which is the two brackets in the other order"""
     from physics.observer.particles import mirror_both_ways as MB
-    V, U, out = _half_a_step(delta), _half_a_step(delta, -1), []
+    V, U, out = _half_a_step(delta, step), _half_a_step(delta, -step), []
     for i, (_, both_ways) in enumerate(MB._acts(delta)):
-        s, r = _quarter_mirrors(i, both_ways)
+        s, r = _quarter_mirrors(i, both_ways)[::mirror]
         out.append((V @ s + r @ U) / 2 @ (V @ r + s @ U) / 2)
     return tuple(out)
 
@@ -138,22 +140,6 @@ def off_the_equation_of_before(sector: str) -> float:
     from physics.observer.particles import split_and_join as SJ
     now, before = EH.masses_squared(sector), EH.masses_squared(sector, 0, SJ.way(SJ.ways_in_c()))
     return max(abs(math.sqrt(a) - math.sqrt(b)) for a, b in zip(now, before))
-
-
-def neutrinos_by_order() -> tuple[tuple[float, ...], tuple[float, ...]]:
-    """the three light masses at the leptons' delta, with the two brackets in one order and in the other"""
-    from physics.observer.particles import mirror_both_ways as MB
-    from physics.observer.particles import neutrino_mirror as N
-    from physics.observer.particles import shift_order as SO
-    d = SO.step_angle("leptons")
-    other = []
-    for i, (_, both_ways) in enumerate(MB._acts(d)):
-        s, r = _quarter_mirrors(i, both_ways)
-        V, U = _half_a_step(d), _half_a_step(d, -1)
-        other.append((V @ r + s @ U) / 2 @ (V @ s + r @ U) / 2)
-    roots, X = list(N.neutrinos()), N._columns(N.neutrinos())
-    return tuple(tuple(math.sqrt(x) for x in _st()._table(roots, X, d, MB._acts(d), cs=cs))
-                 for cs in (rows(d), tuple(other)))
 
 
 # ------------------------------------------------------------------------------------------------ by the angles

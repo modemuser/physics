@@ -17,6 +17,8 @@ day stands at the body's own corner (day_and_height.py), is this: the proton of 
 An up quark's generation turns no whole: its two halves cancel on the ring of five and its body is one vector for all three
 generations. Its angle is its own, 12/49.
 
+The central equation counts so since run 2963: counted_bodies is what it takes from here.
+
 THE HEIGHT of run 2952 is the quark's share of the proton's second loop, which is its charge, 2/3 and -1/3. That a mass has
 it to the power -J is still put in there.
 
@@ -33,6 +35,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.observer.particles import four_polygons as FP
 from physics.observer.particles import one_dictionary as OD
 from physics.observer.particles import one_formula as OF
@@ -171,7 +174,17 @@ def wholes_an_up_quarks_generation_changes() -> tuple[str, ...]:
 def angle_in_the_whole(sector: str) -> Fraction:
     """of the least whole that the generations turn and that counts them alike; with none, and for an electron, its own"""
     wholes = wholes_with_one_angle(sector) if sector in QUARKS else {}
-    return min(wholes.values())[1] if wholes else OF.phase(sector)
+    return min(wholes.values())[1] if wholes else OF.body_phase(sector)
+
+
+@tick_cache()
+def counted_bodies(sector: str) -> tuple[Vec, ...]:
+    """what the day counts for the equation: that least whole, in all colours and generations; else a particle's own body"""
+    wholes = wholes_with_one_angle(sector) if sector in QUARKS else {}
+    if not wholes:
+        return tuple(OD._bodies(sector))
+    least = min(wholes, key=wholes.__getitem__)
+    return tuple(sorted({v for whole in _turned(sector)[least] for v in whole}))
 
 
 def shares_of_the_proton() -> dict[str, Fraction]:

@@ -236,9 +236,10 @@ def energy_by_forces_error() -> float:
 # ------------------------------------------------------------------------------------------------ the shares
 
 def _bodies(sector: str) -> tuple[Vec, ...]:
-    """a particle's own two halves, fused (own_halves.py, run 2943)"""
-    from physics.observer.particles import own_halves as OH
-    return OH.fused(sector)
+    """what the day counts: a particle's own two halves, fused (own_halves.py, run 2943), and for a down quark the proton
+    it is in (quark_and_its_gluon.py, run 2963)"""
+    from physics.observer.particles import quark_and_its_gluon as QG
+    return QG.counted_bodies(sector)
 
 
 def counted(sector: str) -> tuple[int, int]:

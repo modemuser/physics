@@ -93,7 +93,7 @@ def down_ratios(b: float) -> tuple[float, float]:
     """(m_2/m_1, m_3/m_2) of (E_h + b S)(1 + c P + conj(c) P^-1) at the down's own phase"""
     from physics.math import alphabet
     from physics.observer.particles import one_formula as F
-    d = float(F.phase("down"))
+    d = float(F.body_phase("down"))
     lam = np.array([1 + 2 * (cmath.exp(alphabet.i() * d) / math.sqrt(2) * cmath.exp(alphabet.i() * math.tau * k / 3)).real
                     for k in range(3)])
     A, B = _landings()

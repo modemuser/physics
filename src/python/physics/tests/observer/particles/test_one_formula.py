@@ -42,12 +42,20 @@ def test_left_and_right_have_different_masses_alone() -> None:
     assert m.generation_values("L") == {(15, 216)} and m.generation_values("e") == {(6, 36)}
 
 
-def test_the_phase_is_the_bodys_mass_over_twice_its_energy_squared() -> None:
+def test_the_phase_is_the_counted_bodys_mass_over_twice_its_energy_squared() -> None:
+    """the body the day counts is a particle's own two halves, for a down quark the proton it is in (run 2963; until then its
+    own, 650/2601: quark_and_its_gluon.py says why)"""
     m = _m()
     assert {s: m.phase(s) for s in ("leptons", "down", "up")} == {
+        "leptons": Fraction(2, 9), "down": Fraction(2, 9), "up": Fraction(12, 49)}
+
+
+def test_the_phase_of_a_particles_own_body() -> None:
+    m = _m()
+    assert {s: m.body_phase(s) for s in ("leptons", "down", "up")} == {
         "leptons": Fraction(2, 9), "down": Fraction(650, 2601), "up": Fraction(12, 49)}
     # the up quarks' earlier 2/9 was the body of two up quarks of unlike colour (test_own_halves, run 2943)
-    assert all(m.phase(s) == m.earlier_phase(s) for s in ("leptons", "down"))
+    assert all(m.body_phase(s) == m.earlier_phase(s) for s in ("leptons", "down"))
 
 
 def test_the_modem_is_inside() -> None:

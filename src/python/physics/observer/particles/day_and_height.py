@@ -10,12 +10,12 @@ THE SET, for a charged particle with n mirrors between its halves, on the k-th p
 b(x) = cos^2(x/2) a turn there and back, theta = delta + k/3 of a turn, sigma half the mirrors (row_of_brackets.py).
 
 J is the wheel's own direction, 0, 1, -1 on k = 0, 1, 2. All but h^(-J) and the corner below is the central equation,
-which is unchanged.
+which has the corner since run 2963 and has no height.
 
 THE CORNER. Gluons and X, an SU(4), commute with every part of the equation but delta (tetrahedron.py). Turn the day by
 them and an electron and a down quark have the very same counts, 18 : 9 at one place and 26 : 25 at three; an up quark
-has 20 : 15 at all six. The equation's 26 : 25 for a down quark says that the day stands where the positron does. PUT
-IN: the day stands at the body's own corner, where it counts least; so 2/9 for both.
+has 20 : 15 at all six. The equation's 26 : 25 for a down quark says that the day stands where the positron does. Put
+in until run 2963: the day stands at the body's own corner, where it counts least; so 2/9 for both.
 
 THE HEIGHT is what tells them apart. The second loop's ticks add up to -12 Q (whole_body.py): 1, 2/3, 1/3 for electron,
 up and down. PUT IN: a mass has the factor h^(-J). J adds up to nought over the generations, so the three factors 1,
@@ -44,8 +44,7 @@ import numpy as np
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("the day stands at the body's own corner of the four gluons and X join, where it counts least",
-                           "a mass has its height, the second loop's plain sum, to the power -J, J the wheel's own")
+PUT_IN: tuple[str, ...] = ("a mass has its height, the second loop's plain sum, to the power -J, J the wheel's own",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 TOL = 1e-9

@@ -60,8 +60,8 @@ def test_mass_is_the_pairs_energy_the_single_ticks() -> None:
 def test_one_polynomial_holds_both() -> None:
     """x^2 - E x + pairs, nought at the even and at the odd ticks' squares"""
     m = _m()
-    assert {s: m.polynomial(s) for s in SECTORS} == {"leptons": (1, -27, 162), "down": (1, -51, 650), "up": (1, -35, 300)}
-    assert {s: m.its_roots(s) for s in SECTORS} == {"leptons": {18, 9}, "down": {26, 25}, "up": {20, 15}}
+    assert {s: m.polynomial(s) for s in SECTORS} == {"leptons": (1, -27, 162), "down": (1, -27, 162), "up": (1, -35, 300)}
+    assert {s: m.its_roots(s) for s in SECTORS} == {"leptons": {18, 9}, "down": {18, 9}, "up": {20, 15}}
 
 
 def test_target_e9s_own_shifts_close_after_sixty_ticks() -> None:

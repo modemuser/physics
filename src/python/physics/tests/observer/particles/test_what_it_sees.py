@@ -50,7 +50,7 @@ def test_a_count_that_follows_colour_would_hang_on_it() -> None:
     """412/2601 for a down quark whose ticks go through the colours, 650/2601 when colour is turned back at every tick"""
     m = _m()
     assert m.following_colour("down", turned_back=False) == Fraction(412, 2601)
-    assert m.following_colour("down", turned_back=True) == _f().phase("down")
+    assert m.following_colour("down", turned_back=True) == _f().body_phase("down")
 
 
 # ---- a pair of ticks ----------------------------------------------------------------------------------------------------

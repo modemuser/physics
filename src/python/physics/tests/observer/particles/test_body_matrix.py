@@ -49,8 +49,8 @@ def test_only_a_quarter_brings_the_shift_back() -> None:
 
 def test_the_ticks_make_the_matrix() -> None:
     m = _m()
-    assert {s: m.matrix_of(s) for s in SECTORS} == {"leptons": ((18, 0), (0, 9)), "down": ((26, 0), (0, 25)),
-                                                    "up": ((20, 0), (0, 15))}                    # own halves, run 2943
+    assert {s: m.matrix_of(s) for s in SECTORS} == {"leptons": ((18, 0), (0, 9)), "down": ((18, 0), (0, 9)),
+                                                    "up": ((20, 0), (0, 15))}      # the down's is the proton's, run 2963
     assert m.half_a_day_is_the_weak_partner()
 
 

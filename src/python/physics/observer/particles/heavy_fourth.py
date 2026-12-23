@@ -144,7 +144,7 @@ def fourth_phases() -> set[Fraction]:
 
 def down_phase() -> Fraction:
     from physics.observer.particles import one_formula as F
-    return F.phase("down")
+    return F.body_phase("down")
 
 
 def heavy_generations() -> tuple[float, ...]:

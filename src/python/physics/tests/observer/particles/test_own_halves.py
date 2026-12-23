@@ -50,9 +50,9 @@ def test_energy_and_momentum_of_the_three_bodies() -> None:
 
 
 def test_delta_of_the_three() -> None:
-    from physics.observer.particles import mass_in_ticks as MT
+    """of a particle's own body"""
     f, want = _f(), {"leptons": Fraction(2, 9), "down": Fraction(650, 2601), "up": Fraction(12, 49)}
-    assert {s: f.phase(s) for s in SECTORS} == want == {s: MT.delta(s) for s in SECTORS}
+    assert {s: f.body_phase(s) for s in SECTORS} == want
 
 
 def test_the_clock_of_three_is_in_delta() -> None:
@@ -60,7 +60,7 @@ def test_the_clock_of_three_is_in_delta() -> None:
     m = _m()
     assert m.delta_without_the_clock_of_three("leptons") == Fraction(2, 9)
     for s in ("down", "up"):
-        assert m.delta_without_the_clock_of_three(s) < _f().phase(s) < Fraction(1, 4), s
+        assert m.delta_without_the_clock_of_three(s) < _f().body_phase(s) < Fraction(1, 4), s
 
 
 def test_target_the_gluons_turn_both_halves_alike() -> None:

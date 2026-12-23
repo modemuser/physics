@@ -25,8 +25,10 @@ In an observer's words, for every vector v of E8's lattice, a root or a body fus
     E = 6 |v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3,    p = -12 Y T3,    m^2 = E^2 - p^2,
 
 |v|^2 the number of roots' worth of length, b_3 colour (ONE-636 is the case |v|^2 = 2). A charged fermion's body is its
-own left and right halves, equal in charge and colour, fused (own_halves.py, run 2943). The phase of its generation
-wheel is the body's own mass over its energy, and the three masses are the wheel's (ONE-629):
+own left and right halves, equal in charge and colour, fused (own_halves.py, run 2943). The body that is counted is that
+one, and for a down quark, which is never seen alone, the least colourless whole that counts its three generations alike,
+the proton (quark_and_its_gluon.py, run 2963); so electron and down quark have one delta, 2/9. The phase of its generation
+wheel is the counted body's mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
     m^2 = A^2 (sum over the eight still turns S, and two that commute as one, of n_S(x)^2 + n_T(x)^2),
@@ -141,9 +143,6 @@ Every quantity in every language, ticks, polygons and charges, is in one_diction
 charge times hypercharge, so a right half has none; delta = (1 - v^2)/4 with v = p/E; and a body is the least state of its
 number and roots of the day's own beside it: electron a swap of generations, up quark a gluon, down quark both.
 
-Not in the equation yet: a down quark is never seen alone, and the least colourless whole that counts its three generations
-alike is the proton, with 2/9 and not 650/2601 (quark_and_its_gluon.py, run 2962).
-
 Put in, two (runs 2958 and 2959): nothing is told apart that the machine does not tell apart, no place, mirror, way, sense
 or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The first
 says what must read alike, the second takes the nearest that does (nearest_point.py). So a tick is its nine nearest mirrors
@@ -199,7 +198,8 @@ LOOSE: tuple[str, ...] = ("the four ways count alike, not the three neighbours",
                           "a side of the step is taken tick by tick first and as one for all ticks second")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
                                   "a mass joins two states of one spin (Wigner 1939)",
-                                  "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")
+                                  "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)",
+                                  "colour is never seen: a quark is counted with a colourless whole (Gell-Mann 1964)")
 SECTORS = ("leptons", "down", "up")
 
 
@@ -271,9 +271,24 @@ def energy_momentum(sector: str) -> tuple[Fraction, Fraction]:
     return E, p
 
 
-def phase(sector: str) -> Fraction:
+def body_phase(sector: str) -> Fraction:
+    """of the particle's own body"""
     E, p = energy_momentum(sector)
     return (E * E - p * p) / (4 * E * E)
+
+
+@tick_cache()
+def counted(sector: str) -> tuple[int, int]:
+    """(E, |p|) of the body the day counts: a particle's own, and for a down quark the proton it is in (run 2963)"""
+    from physics.observer.particles import quark_and_its_gluon as QG
+    ((E, p),) = {(energy(v), abs(momentum(v))) for v in QG.counted_bodies(sector)}
+    return E, p
+
+
+def phase(sector: str) -> Fraction:
+    """the turn of one step of the generations, by the counted body"""
+    E, p = counted(sector)
+    return Fraction(E * E - p * p, 4 * E * E)
 
 
 def earlier_phase(sector: str) -> Fraction:
@@ -287,7 +302,7 @@ def modem_error() -> float:
         E, p = map(float, energy_momentum(s))
         m, phi = math.sqrt(E * E - p * p), math.atanh(p / E)
         out = max(out, abs(m * math.cosh(phi) - E), abs(m * math.sinh(phi) - p),
-                  abs(1 / (4 * math.cosh(phi) ** 2) - float(phase(s))))
+                  abs(1 / (4 * math.cosh(phi) ** 2) - float(body_phase(s))))
     return out
 
 
@@ -411,7 +426,7 @@ def report() -> str:
     from physics.observer.particles import phase_power as PP
     out = []
     for s in SECTORS:
-        E, p = energy_momentum(s)
+        E, p = counted(s)
         w = (f"measured to {miss(s):.1e}" if s == "leptons"
              else ", ".join(f"{lo:.4g}-{hi:.4g}" for lo, hi in PP.window(s)))
         out.append(f"{s}: E {E}, p {p}, delta {phase(s)} = {float(phase(s)):.4f}, "
@@ -422,7 +437,7 @@ def report() -> str:
 def scales() -> dict[str, tuple[float, float, float]]:
     """sector -> (the body's m over the leptons', the measured A^2 over the leptons', quoted and at one scale)"""
     from physics.observer.particles import quark_angle as QA
-    m = {s: math.sqrt(float(4 * phase(s))) * float(energy_momentum(s)[0]) for s in SECTORS}
+    m = {s: math.sqrt(float(4 * body_phase(s))) * float(energy_momentum(s)[0]) for s in SECTORS}
     A = {(s, k): QA.triple(s, k).A ** 2 for s in SECTORS[1:] for k in ("quoted", "common")}
     l2 = QA.triple("leptons").A ** 2
     return {s: (m[s] / m["leptons"], A[s, "quoted"] / l2, A[s, "common"] / l2) for s in SECTORS[1:]}

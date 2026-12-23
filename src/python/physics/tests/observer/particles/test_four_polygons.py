@@ -59,7 +59,7 @@ def test_target_the_three_bodies() -> None:
     """(n, E, p) and delta = (E^2 - p^2)/4 E^2"""
     m, f = _m(), _f()
     assert {s: m.body(s) for s in ("leptons", "down", "up")} == {"leptons": (9, 27, 9), "down": (1, 51, 1), "up": (5, 35, 5)}
-    assert all(m.delta(s) == f.phase(s) for s in ("leptons", "down", "up"))
+    assert all(m.delta(s) == f.body_phase(s) for s in ("leptons", "down", "up"))
 
 
 def test_target_three_generations_are_five_corners_less_the_mirrors_two() -> None:

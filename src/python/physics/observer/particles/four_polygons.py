@@ -152,7 +152,7 @@ def momentum_off() -> int:
 def body(sector: str) -> tuple[int, int, int]:
     """(n, E, the momentum's size)"""
     from physics.observer.particles import pairs_of_ticks as PT
-    v = tuple(int(x) for x in PT.bodies(sector)[0])
+    v = tuple(int(x) for x in PT.own_bodies(sector)[0])
     E, p2 = energy(v), momentum_squared(v)
     assert E.denominator == p2.denominator == 1
     return abs(_number(v)), int(E), math.isqrt(int(p2))

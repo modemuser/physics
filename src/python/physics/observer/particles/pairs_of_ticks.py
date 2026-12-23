@@ -42,9 +42,15 @@ def bodies(sector: str) -> list:
     return list(_bm()._ht()._bodies(sector))
 
 
+def own_bodies(sector: str) -> list:
+    """a particle's own two halves, fused"""
+    from physics.observer.particles import own_halves as OH
+    return list(OH.fused(sector))
+
+
 def tried() -> list:
-    """all roots and every body"""
-    return _bm()._roots() + [v for s in _bm()._sectors() for v in bodies(s)]
+    """all roots and every particle's own body"""
+    return _bm()._roots() + [v for s in _bm()._sectors() for v in own_bodies(s)]
 
 
 def steps(v, ticks: int | None = None) -> list[Step]:

@@ -65,7 +65,7 @@ def test_what_steps_leave_there_and_back() -> None:
 def test_delta_is_the_two_kinds_of_tick() -> None:
     """the squares on even and on odd ticks, multiplied, over the square of their sum"""
     m = _m()
-    assert [m.delta(s) for s in SECTORS] == [Fraction(2, 9), Fraction(650, 2601), Fraction(12, 49)]
+    assert [m.delta(s) for s in SECTORS] == [Fraction(2, 9), Fraction(2, 9), Fraction(12, 49)]
 
 
 # ---- the formula --------------------------------------------------------------------------------------------------------

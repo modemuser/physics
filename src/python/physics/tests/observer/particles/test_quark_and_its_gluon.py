@@ -73,6 +73,15 @@ def test_the_whole_gives_the_corner_and_the_height_of_run_2952() -> None:
     assert {s: abs(x) for s, x in m.shares_of_the_proton().items()} == {s: dh.height(s) for s in ("up", "down")}
 
 
+def test_the_equation_counts_the_whole() -> None:
+    """the ticks of the body the day counts: the proton's for a down quark, a particle's own for the others"""
+    m, f = _m(), importlib.import_module("physics.observer.particles.one_formula")
+    ht = importlib.import_module("physics.observer.particles.hub_ticks")
+    for s in ("leptons", "down", "up"):
+        assert f.phase(s) == ht.delta(s) == m.angle_in_the_whole(s), s
+    assert {s: sum(ht.counted(s)) for s in ("leptons", "down", "up")} == {"leptons": 27, "down": 27, "up": 35}
+
+
 def main() -> int:
     return run_module(globals())
 

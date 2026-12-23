@@ -62,7 +62,7 @@ def ones(sector: str) -> tuple[Fraction, Fraction, Fraction]:
     """(the more, the fewer) without colour, on the even and the odd ticks, and what colour adds to each"""
     from physics.observer.particles import pairs_of_ticks as PT
     out = set()
-    for v in PT.bodies(sector):
+    for v in PT.own_bodies(sector):
         plain, own = _split(v)
         (colour,) = {_squares(own, 0), _squares(own, 1)}
         assert all(sum(a * b for a, b in zip(plain[i::2], own[i::2])) == 0 for i in (0, 1))
@@ -81,7 +81,8 @@ def angle(sector: str, share: Fraction = SHARE) -> Fraction:
 
 @tick_cache()
 def masses(sector: str, share: Fraction = SHARE) -> tuple[float, ...]:
-    """the central equation's three masses at A = 1, with this angle in place of its own"""
+    """the central equation's three masses at A = 1, with this angle in place of its own; with all of colour counted,
+    share one, it is the quark's own body's, the equation's until run 2963"""
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import fewest_turns as FT
     from physics.observer.particles import mode_apart as M
@@ -182,7 +183,7 @@ def report() -> str:
         (a, b), (lo, hi), w = ratios(s), _measured_angles(s), _window(s)
         c, d = ratios(s, Fraction(1))
         out.append(f"{s}: delta {float(angle(s)):.4f} (measured {lo:.4f}-{hi:.4f}; "
-                   f"the equation {float(_f().phase(s)):.4f}), "
+                   f"its own body's {float(_f().body_phase(s)):.4f}), "
                    f"ratios {a:.4g}, {b:.4g} (measured {w[0][0]:.4g}-{w[0][1]:.4g}, {w[1][0]:.4g}-{w[1][1]:.4g}; "
                    f"the equation {c:.4g}, {d:.4g})")
     return "; ".join(out)
@@ -193,7 +194,7 @@ def report() -> str:
 def _colour_states() -> list[Values]:
     """colour's own values on the ticks for the three colours of one quark"""
     from physics.observer.particles import pairs_of_ticks as PT
-    return sorted({_split(v)[1] for v in PT.bodies("up")})
+    return sorted({_split(v)[1] for v in PT.own_bodies("up")})
 
 
 def _alike(i: int, j: int, turned_back: bool) -> bool:

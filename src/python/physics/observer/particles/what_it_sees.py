@@ -117,7 +117,7 @@ def following_colour(sector: str, turned_back: bool) -> Fraction:
     """two ticks at right angles count whole on one colour, half on two"""
     from physics.observer.particles import pairs_of_ticks as PT
     out = set()
-    for v in PT.bodies(sector):
+    for v in PT.own_bodies(sector):
         ss = PT.steps(v)
         two = sum(PT._area(a, b) ** 2 * (2 if turned_back or (i - j) % 3 == 0 else 1)   # number: colours
                   for i, a in enumerate(ss) for j, b in enumerate(ss[:i]))

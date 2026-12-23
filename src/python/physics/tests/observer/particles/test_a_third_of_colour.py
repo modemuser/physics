@@ -33,11 +33,13 @@ def test_the_ones_by_colour() -> None:
     assert m.ones("down") == (F(38, 3), F(35, 3), F(40, 3)) and m.ones("up") == (F(20, 3), F(5, 3), F(40, 3))
 
 
-def test_switched_off_it_is_the_equation() -> None:
+def test_switched_off_it_is_the_equation_at_the_bodys_own_angle() -> None:
+    from physics.observer.particles import row_of_brackets as RB
     m, f = _m(), _f()
     for s in f.SECTORS:
-        assert m.angle(s, Fraction(1)) == f.phase(s), s
-        assert all(abs(a / b - 1) < 1e-9 for a, b in zip(m.ratios(s, Fraction(1)), f.ratios(s))), s
+        assert m.angle(s, Fraction(1)) == f.body_phase(s), s
+        own = sorted(RB.masses(s, float(f.body_phase(s))))
+        assert all(abs(a / b - 1) < 1e-7 for a, b in zip(sorted(m.masses(s, Fraction(1))), own)), s
 
 
 def test_target_the_charged_leptons_are_untouched() -> None:

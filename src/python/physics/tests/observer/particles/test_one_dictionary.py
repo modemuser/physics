@@ -52,7 +52,7 @@ def test_target_delta_is_a_quarter_of_the_moving_clocks_rate_squared() -> None:
     """delta = (1 - v^2)/4 with v = p/E"""
     m, f = _m(), importlib.import_module("physics.observer.particles.one_formula")
     assert [m.speed(s) for s in SECTORS] == [F(1, 3), F(1, 51), F(1, 7)]
-    assert all((1 - m.speed(s) ** 2) / 4 == f.phase(s) for s in SECTORS)
+    assert all((1 - m.speed(s) ** 2) / 4 == f.body_phase(s) for s in SECTORS)
 
 
 def test_target_a_bodys_number_from_pdgs_charges() -> None:

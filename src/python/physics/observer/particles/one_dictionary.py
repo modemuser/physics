@@ -157,7 +157,7 @@ def speed(sector: str) -> Fraction:
 
 
 def _bodies(sector: str) -> list[Vec]:
-    return [tuple(int(x) for x in b) for b in TC._pt().bodies(sector)]
+    return [tuple(int(x) for x in b) for b in TC._pt().own_bodies(sector)]
 
 
 def _least_energy(n: int) -> Fraction:

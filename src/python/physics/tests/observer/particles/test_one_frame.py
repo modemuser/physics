@@ -60,8 +60,9 @@ def test_steps_beyond_reach_would_come_back_too() -> None:
 
 def test_it_is_no_longer_put_in() -> None:
     put_in = _f().PUT_IN
-    # four since run 2938, which counts what stood uncounted in the text: that the generations are three (test_three_places)
-    assert len(put_in) == 4 and not any("one frame" in p for p in put_in)
+    # a fourth since run 2938, which counts what stood uncounted in the text: that the generations are three (test_three_places);
+    # a fifth in run 2939: two turns that commute act as one (test_two_in_one_go)
+    assert len(put_in) == 5 and not any("one frame" in p for p in put_in)
 
 
 def main() -> int:

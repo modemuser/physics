@@ -92,12 +92,12 @@ def test_the_equation_lands_on_these_and_no_others() -> None:
 
 
 def test_the_masses_stay_as_they_were() -> None:
-    """against the wheel on leptons and down quarks, b_1^2, b_2^2 and nought on the up quarks"""
+    """from the eight still turns: the wheel on leptons and down quarks, b_1^2, b_2^2 and nought on the up quarks"""
     from physics.observer.particles import one_formula as F
     from physics.observer.particles import still_turns as ST
-    for s in SECTORS:
-        squares = ST.masses_squared(s)
-        assert max(abs(x ** 0.5 - y) for x, y in zip(sorted(squares), sorted(F.masses(s)))) < 1e-6
+    for s, share in zip(SECTORS, ((1, 1, 1), (1, 1, 1), (0, 1, 1))):
+        want = sorted(h * b * b for h, b in zip(share, F.bracket(s)))
+        assert max(abs(x ** 0.5 - y) for x, y in zip(sorted(ST.masses_squared(s)), want)) < 1e-6
 
 
 def main() -> int:

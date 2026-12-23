@@ -13,7 +13,7 @@ from __future__ import annotations
 import importlib
 import sys
 
-from physics.tests.targets import expected_failure, run_module
+from physics.tests.targets import run_module
 
 SECTORS = ("leptons", "down", "up")
 
@@ -74,9 +74,8 @@ def test_after_sixty_ticks_the_day_is_home_and_the_loop_at_its_half() -> None:
     assert m.after_sixty() == {"day": 0, "second": 12}
 
 
-@expected_failure("the equation does not say how a turn counts that comes once in a loop, so the lightest up quark has no "
-                  "mass in it; measured 2.16 MeV")
 def test_target_every_up_quark_has_a_mass() -> None:
+    """an expected failure until run 2939: two turns that commute act as one (test_two_in_one_go)"""
     from physics.observer.particles import one_formula as F
     assert min(F.masses("up")) > 1e-9
 

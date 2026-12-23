@@ -18,7 +18,7 @@ charge outside the three generations.
 After sixty ticks the day is home and the second loop at its half.
 
 NOT SAID. How the equation counts a turn that comes once in a loop. Until that is said the half loop is no term of the
-equation and the lightest up quark has no mass in it.
+equation. (Since run 2939 the lightest up quark has its mass from two turns in one go, two_in_one_go.py.)
 """
 from __future__ import annotations
 

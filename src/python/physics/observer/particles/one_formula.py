@@ -9,7 +9,7 @@ its left and right halves fused where E8 joins them (ONE-624). The phase of its 
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
-    m^2 = A^2 (sum over the eight still turns S of n_S(x)^2 + n_T(x)^2),
+    m^2 = A^2 (sum over the eight still turns S, and two that commute as one, of n_S(x)^2 + n_T(x)^2),
     n_S(x) = |C S C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
     sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
@@ -17,7 +17,12 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
 S is what the twenty mirrors that spare photon and gluons make and the generation step P leaves still: two of them,
 and six sums of three, k = (k_1 + k_2 + k_3)/sqrt3, each a mirror again (still_turns.py, run 2935). One of the eight
 joins a left state to its one right state; the up quarks' is the sum of the three left neutrinos', J on their three
-generation modes, so their masses are b_1^2, b_2^2 and nought, b the wheel's. W and Z have 1 and 8/5 from four.
+generation modes, so from the eight their masses are b_1^2, b_2^2 and nought, b the wheel's. W and Z have 1 and 8/5 from four.
+
+Two of the eight that commute act as one (two_in_one_go.py, run 2939), but for the generation step's own, which stands in C.
+A step to an empty place and the weak turn on the same places do, for either empty place, and take a left up quark to its own
+right half on the mode that was nought: J is a cross product with the direction the step leaves still, and has nothing there.
+So every charged fermion has a mass. Electron and down quark would need two that do not commute, and gain nothing.
 
 C is half the state's own mirror and one step of the generations, each there and back, each counted once (half_mirror.py,
 run 2918). Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
@@ -98,7 +103,7 @@ step: that mirror, and every such turn, no stretch; a body counts at each place 
 
 That mirror (half_loop.py, run 2936): of the five alike one leaves the generations' step still, the electron's own,
 on the ring's two places without a generation. Half this loop, twelve ticks, takes every left up quark to its own right half,
-the still mode too. How a turn counts that comes once in a loop is not said, so it is no term here and m_u is nought.
+the still mode too. How a turn counts that comes once in a loop is not said, so it is no term here.
 
 Between two swaps a body is light (flight.py, run 2937). On E9 one mirror takes a left electron or down quark to its own right
 half n frames on, for every n; no frame is told from another, so every wait counts alike, and the sum over all of them
@@ -128,7 +133,8 @@ PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the gene
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",
                            "a tick counts by how far it moves the body (half the length squared)",
-                           "no place in use is told from another (it stands where 'the three observed generations' stood)")
+                           "no place in use is told from another (it stands where 'the three observed generations' stood)",
+                           "two turns that commute act as one; the generation step's own is counted in C")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
                                   "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")
 SECTORS = ("leptons", "down", "up")
@@ -327,9 +333,9 @@ def masses_as_element(sector: str) -> list[float]:
 
 
 def masses(sector: str) -> list[float]:
-    """the three masses at A = 1, over the eight still turns, sorted"""
-    from physics.observer.particles import still_turns as ST
-    return [math.sqrt(x) for x in ST.masses_squared(sector)]
+    """the three masses at A = 1, over the eight still turns and two that commute as one, sorted"""
+    from physics.observer.particles import two_in_one_go as TG
+    return [math.sqrt(x) for x in TG.masses_squared(sector)]
 
 
 def ratios(sector: str) -> tuple[float, float]:
@@ -388,10 +394,10 @@ def carrier_masses() -> dict[str, float]:
 def _heaviest_neutrino_and_electron() -> tuple[float, float]:
     """m at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
     from physics.math import alphabet
-    from physics.observer.particles import still_turns as ST
+    from physics.observer.particles import two_in_one_go as TG
     steps = 60                                                              # number: a grid over the full turn
     angles = [float(alphabet.turn()) * k / steps for k in range(steps)]
-    return math.sqrt(min(ST.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
+    return math.sqrt(min(TG.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
 
 
 def neutrinos_lighter_than_the_electron() -> bool:

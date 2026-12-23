@@ -202,8 +202,8 @@ def shares(sector: str) -> tuple[int, ...]:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
-def _table(roots: list[Vec], V: np.ndarray, delta: Fraction) -> tuple[float, ...]:
-    """sum over the eight of |C_S S C_S x|^2 on the opposite hand (fewer_put_ins)"""
+def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None) -> tuple[float, ...]:
+    """sum over the eight, or the turns given, of |C_S S C_S x|^2 on the opposite hand (fewer_put_ins)"""
     from physics.modem import kind as P
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import masses as MS
@@ -212,7 +212,7 @@ def _table(roots: list[Vec], V: np.ndarray, delta: Fraction) -> tuple[float, ...
     own = N._columns(sorted(t for t in FP._three_generations()
                             if all(MS.is_mass(P.particle(r), P.particle(t)) for r in roots)))
     out = np.zeros((V.shape[1],) * 2, dtype=complex)
-    for S, both_ways in _acts():
+    for S, both_ways in acts or _acts():
         C = (both_ways + SO._generation_step(delta)) / math.sqrt(2)
         one = own.T @ (C @ (S @ (C @ V)))
         out += one.conj().T @ one

@@ -13,6 +13,8 @@ commute, k k' = k' k, so there is no order to say, and together they are one tur
 
     S = e^(pi/2 (k + k')),    sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),    m^2 += A^2 |C S C x|^2,
 
+of S^1/2 + S^-1/2 = 1 + k k' only the 1, since C keeps the hand and k k' swaps it (keeps_hand.py, run 2945; until then both),
+
 of S the part both turns take a share in, since what one takes alone is counted with the eight (still_turns.py).
 
 WHICH. Of the 28 pairs of the eight 16 commute. The generation step's own turn is already in C, there and back, and is not
@@ -108,19 +110,16 @@ def _is_the_step(i: int) -> bool:
 
 @tick_cache()
 def _acts() -> tuple[tuple[Pair, np.ndarray, np.ndarray], ...]:
-    """for each pair in one go: S on what both turns move, and S^1/2 + S^-1/2 of the one turn k + k'"""
-    from physics.math import alphabet
-    from scipy.linalg import expm
-    ST, quarter = _st(), float(alphabet.turn()) / 4                          # number: a quarter of a turn
-    out = []
+    """for each pair in one go: S on what both turns move, and of S^1/2 + S^-1/2 what keeps the hand"""
+    from physics.observer.particles import keeps_hand as KH
+    ST, out = _st(), []
     for i, j in commuting():
         if _is_the_step(i) or _is_the_step(j):
             continue
         both = np.eye(len(ST.turns()[i].k))
         for t in (i, j):
             both = both @ (ST._acts()[t][0] - ST._parts(ST.turns()[t])[0])
-        k = ST.turns()[i].k + ST.turns()[j].k
-        out.append(((i, j), both, expm(quarter / 2 * k) + expm(-quarter / 2 * k)))
+        out.append(((i, j), both, KH.half_of_two(i, j)))
     return tuple(out)
 
 

@@ -9,7 +9,7 @@ and matter's (mass_in_ticks.py, run 2942), n = N(left half - right half)/16 mirr
 T = 2 cos(delta + k/3) the generations' step on place k of the wheel, delta the squares on even and on odd ticks
 multiplied over E^2,
 
-    m = A |cos(n quarter + (n - 1/2) delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,    n = 1; for n = 2 sqrt2 times that.
+    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/2)^2,    h_1 = sqrt2, h_2 = 1;    for n = 2 sqrt2 times that.
 
 In an observer's words, for every vector v of E8's lattice, a root or a body fused from several,
 
@@ -39,6 +39,9 @@ So every charged fermion has a mass. Electron and down quark would need two that
 The mirror goes there and back as C does (mirror_both_ways.py, run 2940). A single quarter turn is odd, and only the turn leaves
 something of it: sin(delta/2) of every mass above, the ratios inside a kind as they were. Two quarter turns in one go are even
 and keep cos(3 delta/2) (flipping_step.py, run 2944); a carrier's quarter turns squared stay whole.
+
+C stands between two swaps, where a body is light, and keeps the hand (keeps_hand.py, run 2945): of the half mirror it has what
+stays, h_n = 2 cos(half a quarter)^n, without a turn, and C M C = M C^2, so the root of every mass is linear in T, Koide's form.
 
 C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918), and each way
 counts one half, in C as in M (each_way_half.py, run 2941): so a state keeps its size, half of it stays, a quarter goes a

@@ -12,17 +12,18 @@ and right halves that is so just where charge and colour agree. A mirror has N =
 is a whole number of mirrors, one after the other: one from an electron's or a down quark's left half to its right one, two
 from an up quark's. To another generation's right half it is the other way about.
 
-THERE AND BACK. A mirror is a quarter turn, and a step of n of them turns the state by (n - 1/2) delta, its part on the clock
-of two being over half a frame on (flipping_step.py, run 2944). There and back that leaves |cos(n quarter + (n - 1/2) delta)|:
-sin(delta/2) for one, cos(3 delta/2) for two. The state's own half of n mirrors, there and back,
-stays by 2 cos(half a quarter)^n, sqrt2 for one, one for two, and the step of the generations gives T = 2 cos(delta + a third k). With each way one half:
+THERE AND BACK. A mirror is a quarter turn, and a step of n of them turns the state by (n - 1/2) delta, its part on the
+clock of two being over half a frame on (flipping_step.py, run 2944). There and back that leaves |cos(n quarter + (n -
+1/2) delta)|: sin(delta/2) for one, cos(3 delta/2) for two. The state's own half of n mirrors, there and back, stays by
+2 cos(half a quarter)^n, sqrt2 for one, one for two, and the step of the generations gives T = 2 cos(delta + a third k).
+With each way one half:
 
-    m = A |cos(n quarter + (n - 1/2) delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,
+    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/2)^2,    h_n = 2 cos(half a quarter)^n,
 
-which for one mirror has ((sqrt2 + T)/2)^2 for the wheel,
-
-and for two mirrors sqrt2 times that, the way leading over either of the ring's two empty places. delta is ticks: the squares
-on even and on odd ticks of the body's day, multiplied, over the square of their sum.
+a square for every n, since what stands between two swaps keeps the hand (keeps_hand.py, run 2945; for two mirrors it
+had been (2 + 2 T + T^2)/4), and for two mirrors sqrt2 times that, the way leading over either of the ring's two empty
+places. delta is ticks: the squares on even and on odd ticks of the body's day, multiplied, over the square of their
+sum.
 
 WHICH. Electrons and down quarks have n = 1 on all three places k of the wheel; the up quarks n = 2 on the still place and,
 their one-mirror ways going to the two other generations, n = 1 on the two others.
@@ -140,8 +141,9 @@ def left_there_and_back(sector: str, n: int) -> float:
 
 def _wheel(sector: str, n: int, k: int) -> float:
     """the generation step and half of n mirrors, there and back, each way one half, on the way over"""
+    from physics.observer.particles import keeps_hand as KH
     T = 2 * math.cos(float(delta(sector)) + _turn() * k / 3)
-    return (2 + 4 * T * math.cos(_turn() / 8) ** n + T * T) / 4
+    return ((KH.stays(n) + T) / 2) ** 2
 
 
 def _empty_places() -> int:

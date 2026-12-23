@@ -26,8 +26,8 @@ add up tick by tick, (-2 0 0) + (0 -2 0) + (1 1 -1), and are the electron turned
 
 THE BOOST. Its size (boost_of_the_wheel.py, day_and_height.py) is a body's steady amplitude over its whole's: 1, 1/3,
 2/3, the means of the three numbers. The steady part is one for all generations, so it gives the size and cannot tell
-the light two apart. Why the steady amplitude is e to the minus height is not known; the modem's own projection, the
-cosine as 1/cosh, does not do it.
+the light two apart. The stretch is one over it by the modem's rule for two counts, the whole's steady squares and the
+body's (one_rule_two_loops.py, run 2967).
 """
 from __future__ import annotations
 

@@ -147,14 +147,15 @@ def stretched(sector: str, k: float) -> tuple[float, float, float]:
 # ------------------------------------------------------------------------------------------------ the size
 
 def share(sector: str) -> Fraction:
-    """a quark's part of the proton's second loop, by size; an electron is its own whole"""
-    from physics.observer.particles import quark_and_its_gluon as QG
-    return abs(QG.shares_of_the_proton()[sector]) if sector in QG.QUARKS else Fraction(1)
+    """1/k: a quark's part of the proton's second loop, by size; an electron is its own whole. By the modem's rule on the two
+    steady counts, the whole's and the body's (one_rule_two_loops.py, run 2967)"""
+    from physics.observer.particles import one_rule_two_loops as OR
+    return 1 / OR.stretch(sector)
 
 
 def speed(sector: str) -> Fraction:
-    k = 1 / share(sector)
-    return (k * k - 1) / (k * k + 1)
+    from physics.observer.particles import one_rule_two_loops as OR
+    return OR.speed("second loop", sector)
 
 
 def off_dopplers_law() -> float:

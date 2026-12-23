@@ -141,6 +141,9 @@ Every quantity in every language, ticks, polygons and charges, is in one_diction
 charge times hypercharge, so a right half has none; delta = (1 - v^2)/4 with v = p/E; and a body is the least state of its
 number and roots of the day's own beside it: electron a swap of generations, up quark a gluon, down quark both.
 
+Not in the equation yet: a down quark is never seen alone, and the least colourless whole that counts its three generations
+alike is the proton, with 2/9 and not 650/2601 (quark_and_its_gluon.py, run 2962).
+
 Put in, two (runs 2958 and 2959): nothing is told apart that the machine does not tell apart, no place, mirror, way, sense
 or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The first
 says what must read alike, the second takes the nearest that does (nearest_point.py). So a tick is its nine nearest mirrors

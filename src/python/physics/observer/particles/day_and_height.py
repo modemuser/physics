@@ -29,6 +29,9 @@ the root of a mass without its height and its mirrors' factor, x_k = a (stay_k +
 With one mirror each and height one stay_k is sqrt2 and this is Koide's 2/3. For the down quarks it is Koide's relation
 on m_d/3, 3 m_s, m_b; for the up quarks the top stays by 1, with two mirrors.
 
+Since run 2962 (quark_and_its_gluon.py) both are said by the whole a quark is in: the corner is where the proton of the down
+quark's generation stands, and h is the quark's share of the proton's sum, its charge.
+
 Both rules were found after the measured masses had been seen (diary, 23 Dec). What in E8 makes them is not known.
 """
 from __future__ import annotations

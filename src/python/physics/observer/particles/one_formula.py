@@ -9,7 +9,11 @@ and matter's (mass_in_ticks.py, run 2942), n = N(left half - right half)/16 mirr
 T = 2 cos(delta + k/3) the generations' step on place k of the wheel, delta the squares on even and on odd ticks
 multiplied over E^2,
 
-    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/4)^2,    h_1 = sqrt2, h_2 = 1;    for n = 2 sqrt2 times that.
+    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/4)^2,    h_1 = sqrt2, h_2 = 1;    for n = 2 twice that,
+
+in one line, polynomials inside polynomials but for the one cosine of delta (nested_polynomial.py, run 2947),
+
+    m^2 = A^2/128 (1 + cos(n half turns + (2n - 1) delta)) (1 + sqrt2^n cos(delta + k/3 of a turn))^4.
 
 In an observer's words, for every vector v of E8's lattice, a root or a body fused from several,
 
@@ -400,6 +404,11 @@ def carrier_masses() -> dict[str, float]:
     """the carriers' m at A = 1, their quarter turns under the eight still turns and the turn by the charge"""
     from physics.observer.particles import still_turns as ST
     return {n: math.sqrt(x) for n, x in ST.carriers_squared().items()}
+
+
+def report_top() -> str:
+    return (f"at A = 1 the top {masses('up')[-1]:.3f}, the W {carrier_masses()['W']:.0f}; twice cos(3 delta/2) C^2, and neither "
+            "is above one, so no delta lifts the top over the W")
 
 
 @tick_cache()

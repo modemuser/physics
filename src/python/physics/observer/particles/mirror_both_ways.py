@@ -111,9 +111,11 @@ def _two(i: int, j: int, delta: Fraction) -> np.ndarray:
 
 @tick_cache()
 def _acts(delta: Fraction) -> tuple[tuple[np.ndarray, np.ndarray], ...]:
-    """for the eight and the pairs in one go: the mirror there and back, and the half mirror there and back"""
-    one = [(_one(i, delta), half) for i, (_, half) in enumerate(_st()._acts())]
-    return tuple(one + [(_two(i, j, delta), half) for (i, j), _, half in _tg()._acts()])
+    """for the eight and the pairs in one go: the mirror there and back, counted by its quarter turns as a carrier is
+    (swap_count.py, run 2947), and the half mirror there and back"""
+    from physics.observer.particles import swap_count as SC
+    one = [(_one(i, delta) @ SC.root_of_quarter_turns(i), half) for i, (_, half) in enumerate(_st()._acts())]
+    return tuple(one + [(_two(i, j, delta) @ SC.root_of_quarter_turns(i, j), half) for (i, j), _, half in _tg()._acts()])
 
 
 def back_undoes_there() -> bool:

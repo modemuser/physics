@@ -51,6 +51,13 @@ def test_target_x_is_heavier_than_the_w() -> None:
     assert c["X"] > c["W"], _m().report_carriers()
 
 
+@expected_failure(lambda: _m().report_top())
+def test_target_the_top_is_heavier_than_the_w() -> None:
+    """PDG: 172.6 against 80.4 GeV, and heavier at every scale"""
+    m = _m()
+    assert m.masses("up")[-1] > m.carrier_masses()["W"], m.report_top()
+
+
 def main() -> int:
     return run_module(globals())
 

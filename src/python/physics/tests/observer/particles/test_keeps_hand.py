@@ -56,7 +56,7 @@ def test_target_the_root_of_every_mass_is_linear_in_the_wheel() -> None:
         mine = []
         for n, k in MT._ways(s):
             T = 2 * math.cos(d + 2 * math.pi * k / 3)
-            mine.append(math.sqrt(n) * MT.left_there_and_back(s, n) * ((m.stays(n) + T) / 4) ** 2)
+            mine.append(n * MT.left_there_and_back(s, n) * ((m.stays(n) + T) / 4) ** 2)
         assert max(abs(x - y) for x, y in zip(sorted(mine), F.masses(s))) < TOL, s
 
 

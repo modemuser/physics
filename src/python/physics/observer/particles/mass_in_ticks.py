@@ -21,9 +21,9 @@ Split over four ways and joined, each way counts one quarter (split_and_join.py,
     m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/4)^2,    h_n = 2 cos(half a quarter)^n,
 
 a square for every n, since what stands between two swaps keeps the hand (keeps_hand.py, run 2945; for two mirrors it
-had been (2 + 2 T + T^2)/4), and for two mirrors sqrt2 times that, the way leading over either of the ring's two empty
-places. delta is ticks: the squares on even and on odd ticks of the body's day, multiplied, over the square of their
-sum.
+had been (2 + 2 T + T^2)/4), and for two mirrors twice that: sqrt2 for their count, quarter turns squared as a carrier's
+(swap_count.py, run 2947), and sqrt2 as the way leads over either of the ring's two empty places. delta is ticks: the
+squares on even and on odd ticks of the body's day, multiplied, over the square of their sum.
 
 WHICH. Electrons and down quarks have n = 1 on all three places k of the wheel; the up quarks n = 2 on the still place and,
 their one-mirror ways going to the two other generations, n = 1 on the two others.
@@ -166,7 +166,7 @@ def what_a_mass_hangs_on(sector: str, which: int) -> tuple[int, Fraction, int]:
 
 def _mass(sector: str, n: int, k: int) -> float:
     ways = 1 if n == 1 else _empty_places()
-    return math.sqrt(ways) * left_there_and_back(sector, n) * _wheel(sector, n, k)
+    return math.sqrt(ways * n) * left_there_and_back(sector, n) * _wheel(sector, n, k)   # n quarter turns squared, swap_count.py
 
 
 def masses(sector: str) -> list[float]:

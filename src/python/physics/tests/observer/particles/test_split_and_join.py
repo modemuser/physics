@@ -71,7 +71,7 @@ def test_c_is_the_mean_of_two_cosines() -> None:
         d, mine = float(MT.delta(s)), []
         for n, k in MT._ways(s):
             c = (math.cos(math.pi / 4) ** n + math.cos(d + 2 * math.pi * k / 3)) / 2
-            mine.append(math.sqrt(n) * MT.left_there_and_back(s, n) * c * c)
+            mine.append(n * MT.left_there_and_back(s, n) * c * c)
         assert max(abs(x - y) for x, y in zip(sorted(mine), F.masses(s))) < TOL, s
 
 

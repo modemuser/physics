@@ -209,7 +209,10 @@ def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
 
 
 def _with_the_eight() -> tuple[tuple[np.ndarray, np.ndarray], ...]:
-    return _st()._acts() + tuple((S, both_ways) for _, S, both_ways in _acts())
+    """each swap counted by its quarter turns (swap_count.py, run 2947)"""
+    from physics.observer.particles import swap_count as SC
+    one = tuple((S @ SC.root_of_quarter_turns(i), both_ways) for i, (S, both_ways) in enumerate(_st()._acts()))
+    return one + tuple((S @ SC.root_of_quarter_turns(*p), both_ways) for p, S, both_ways in _acts())
 
 
 def carriers_moved_by_both() -> set[str]:

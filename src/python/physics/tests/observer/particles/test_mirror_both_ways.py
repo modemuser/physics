@@ -58,7 +58,7 @@ def test_turns_add_step_by_step() -> None:
 
 def test_without_the_turn_only_the_double_step_is_left() -> None:
     """there and back in equal parts a single mirror's join is nought, a double step's is whole"""
-    assert _m().left_without_the_turn() == {"leptons": (0, 0, 0), "down": (0, 0, 0), "up": (2, 0, 0)}
+    assert _m().left_without_the_turn() == {"leptons": (0, 0, 0), "down": (0, 0, 0), "up": (4, 0, 0)}   # two places, counted two each (run 2947)
 
 
 def test_leptons_and_down_quarks_keep_one_sine_of_every_mass() -> None:

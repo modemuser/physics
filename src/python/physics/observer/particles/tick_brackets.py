@@ -274,10 +274,10 @@ def loops_with_one_bracket() -> dict[tuple[int, Fraction], set[str | int]]:
     return dict(out)
 
 
-@functools.lru_cache(maxsize=None)
 def second_loop() -> np.ndarray:
-    """L = s_[0,2] H^16, from the first start that leaves the charge still; the other half leave its weak mirror image"""
-    three = _three(_starts_with_the_charge_still()[0])
+    """L = s_h H^16, h three ticks in a row, from the first start whose three are the mirror the generation step leaves
+    still (one_exchange._picked)"""
+    three = next(x for x in map(_three, _starts_with_the_charge_still()) if _mirror_name(x) == _mirror_name(_oe()._picked()))
     return _tl()._mirror(np.array(three)) @ _days_ticks()[len(_round()) // 2 + 1]
 
 
@@ -289,4 +289,4 @@ def second_loop_leaves_the_charge_still() -> bool:
 
 
 def is_one_of_the_exchanges() -> bool:
-    return any(np.array_equal(second_loop(), _oe()._with(0, h)) for h in _oe()._five())
+    return np.array_equal(second_loop(), _oe().second_loop())

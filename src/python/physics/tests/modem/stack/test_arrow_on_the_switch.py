@@ -1,6 +1,6 @@
 """The one arrow at an electron's switch (run 2852; modem.stack.both_hands).
 
-Run 2719 (ONE-447): on the plate fusion and passing the bit break time reversal; passing reflects two roots in theta
+Run 2719 (ONE-447): on the screen fusion and passing the bit break time reversal; passing reflects two roots in theta
 when their bits are opposite, <a, theta> = -<b, theta> = +-1; fusion makes a + b when <a, b> = -1 and a + b is pure (a
 root of the clocks the tick turns: the W pair, the gluons, the ring; CRY-973). Run 2849 (ONE-582): three mirrors fix a
 left electron and swap two of its partners; the mirrors read the day backwards, as a reversal does. The target is

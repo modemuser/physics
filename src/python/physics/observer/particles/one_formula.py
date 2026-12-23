@@ -93,8 +93,12 @@ takes an electron to its generation's down quark. So the two have one C but for 
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
-direction stays still and colour's turn survives, and every turn that spares what this loop leaves still, colour and the
-generations' step acts, no stretch does; a body counts at each place of its day by its ticks' squares.
+direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
+step: that mirror, and every such turn, no stretch; a body counts at each place of its day by its ticks' squares.
+
+That mirror (half_loop.py, run 2936): of the five alike one leaves the generations' step still, the electron's own,
+on the ring's two places without a generation. Half this loop, twelve ticks, takes every left up quark to its own right half,
+the still mode too. How a turn counts that comes once in a loop is not said, so it is no term here and m_u is nought.
 
 First and second count (whole_body.py, run 2933). The ticks added up are the charges: -6 Y over the day, -30 T3 even less odd,
 -12 Q over the second loop; squared they are how far the day moves the body (hub_ticks.py). Up, up, down in three colours, both
@@ -114,8 +118,8 @@ from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
-                           "three survives; every turn that spares that direction, colour and the generations' step "
-                           "acts, no stretch",
+                           "three survives; what acts spares that direction, colour and the generations' step: that "
+                           "mirror, and every such turn, no stretch",
                            "a tick counts by how far it moves the body (half the length squared)")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")

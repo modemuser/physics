@@ -14,6 +14,9 @@ That it is the weak mirror is said, not found: a ring mirror exchanged also give
 other still directions, one of them nearer to the hypercharge than Q. The weak clock is the day's only one of a single
 mirror.
 
+Which of the five is no choice either (half_loop.py, run 2936): what acts leaves the generation step still, and one of the
+five does, the mirror that joins an electron's own halves. It is the loop's.
+
 A year of 120 ticks is four days and five times 24: 24 ticks of the day bring weak and colour home and move the ring one
 place. But the second loop is not the day's ticks regrouped: the two do not commute, and their order is two mirrors.
 """
@@ -24,6 +27,8 @@ import functools
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()          # that a mirror acts once more is put in in tick_brackets.py (run 2926)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -128,9 +133,22 @@ def the_five_are_in_the_equation() -> bool:
     return set(_five()) <= set(AM.allowed())
 
 
+@tick_cache()
+def left_still_by_the_step() -> tuple[Vec, ...]:
+    """those of the five whose turn commutes with the step of the generations"""
+    from physics.observer.particles import fewer_put_ins as FP
+    from physics.observer.particles import still_turns as ST
+    return tuple(h for h in _five() if ST._still(FP._ad(h) + FP._ad(FP._opp(h))))
+
+
+def _picked() -> Vec:
+    (h,) = left_still_by_the_step()
+    return h
+
+
 def second_loop() -> np.ndarray:
-    """the day with the weak mirror exchanged, the first of the five; they are alike (same_loop_as_before)"""
-    return _with(0, _five()[0])
+    """the day with the weak mirror exchanged for the one of the five that leaves the generation step still"""
+    return _with(0, _picked())
 
 
 # ------------------------------------------------------------------------------------------------ the bracket
@@ -224,12 +242,12 @@ def order_of_day_and_second() -> set[tuple[int, int]]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _lifted() -> dict[str, np.ndarray]:
     from physics.observer.particles import higgs_mirror as HM
     rest = [r for _, r in _seven()[1:]]
     return {k: functools.reduce(np.matmul, [HM._lift(r) for r in [first, *rest]])
-            for k, first in (("day", _weak()), ("second", _five()[0]))}
+            for k, first in (("day", _weak()), ("second", _picked()))}
 
 
 def lifted_ticks() -> dict[str, int]:

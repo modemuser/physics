@@ -26,7 +26,7 @@ The still up mode: 2 + 2T + T^2 = (1 + T)^2 + 1 becomes (1 + T)^2.
 
 In the record (ONE-681).
 
-Checks: test_keeps_hand 9 of 9, seven of them red before the module was there; of the 67 dependent modules and guards 63 pass, and the four red are those red before the run (test_config, test_numbers, test_one_text,
+Checks: test_keeps_hand 9 of 9, eight of them red before the module was there; of the 67 dependent modules and guards 63 pass, and the four red are those red before the run (test_config, test_numbers, test_one_text,
 test_order_in_use with 166 cached functions); none names the new module. Full suite not run.
 
 ## Slips

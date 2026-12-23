@@ -19,6 +19,8 @@ THE SIZE is put in, once, in day_and_height.py: 1/k is the share h of the whole'
 is its own whole, 1/3 and 2/3 for the quarks in a proton (quark_and_its_gluon.py); and it is the middle generation that
 has the share. Since run 2965 (part_of_a_whole.py): no other share is open, and which generation has it is one sign.
 Since run 2972 the sign is no put-in: that way moves the three less (nearer_way.py).
+The direction is one of three that make a chronon of their own beside an E7, and the angle's own spread of the middle and the
+lightest generation is a boost along it too (two_boosts.py, run 2973).
 
 WHAT THE MEASURED MASSES ASK. Each ratio asks for a height. The two of the down quarks ask for one, 0.31, and so say that
 the shape and the angle are right; the two of the up quarks, 0.63 and 0.65, are a little over two errors apart. Both are 2

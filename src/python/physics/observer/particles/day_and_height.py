@@ -38,7 +38,8 @@ is no choice either, and that the middle generation has it is one sign (part_of_
 that of the second loop's steady part, the mean of three ticks: 1 1 1 and 1 1 -1 (steady_and_turning.py, run 2966). The rule
 that makes a stretch of it is the angle's own (one_rule_two_loops.py, run 2967). The whole is the electron for all
 three, since a proton's body is an electron's turned over (electron_as_yardstick.py, run 2970). The sign is that of the nearer way
-(nearer_way.py, run 2972).
+(nearer_way.py, run 2972). That the two are read by the modem's rule is the first sentence of the equation: after one boost
+and no other they read alike (two_boosts.py, run 2973). Put in is which two.
 
 Both rules were found after the measured masses had been seen (diary, 23 Dec). What in E8 makes them is not known.
 """
@@ -52,8 +53,7 @@ import numpy as np
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("the part of a body along the charge's direction is compared with the electron's, by the modem's "
-                           "rule for two counts",)
+PUT_IN: tuple[str, ...] = ("the part of a body along the charge's direction is compared with the electron's",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 TOL = 1e-9

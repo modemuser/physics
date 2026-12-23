@@ -18,6 +18,7 @@ of the speed (k^2 - 1)/(k^2 + 1) (Einstein 1905), ahead, and 1/k behind. The mac
 THE SIZE is put in, once, in day_and_height.py: 1/k is the share h of the whole's second loop, 1 for an electron, which
 is its own whole, 1/3 and 2/3 for the quarks in a proton (quark_and_its_gluon.py); and it is the middle generation that
 has the share. Since run 2965 (part_of_a_whole.py): no other share is open, and which generation has it is one sign.
+Since run 2972 the sign is no put-in: that way moves the three less (nearer_way.py).
 
 WHAT THE MEASURED MASSES ASK. Each ratio asks for a height. The two of the down quarks ask for one, 0.31, and so say that
 the shape and the angle are right; the two of the up quarks, 0.63 and 0.65, are a little over two errors apart. Both are 2
@@ -164,11 +165,9 @@ def off_dopplers_law() -> float:
 
 
 def masses(sector: str) -> tuple[float, ...]:
-    """at A = 1 on the places k = 0, 1, 2: the central equation's, boosted by the share"""
-    from physics.observer.particles import one_formula as F
-    from physics.observer.particles import row_of_brackets as RB
-    k = 1 / float(share(sector))
-    return tuple(m * k ** g for m, g in zip(RB.masses(sector, float(F.phase(sector))), on_the_wheel(sector)))
+    """at A = 1 on the places k = 0, 1, 2: the central equation's, boosted by the share the nearer way round"""
+    from physics.observer.particles import nearer_way as NW
+    return NW.boosted(sector, NW.way(sector))
 
 
 # ------------------------------------------------------------------------------------------------ against the measured

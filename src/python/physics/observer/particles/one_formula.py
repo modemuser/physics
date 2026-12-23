@@ -1,6 +1,11 @@
 """One formula for mass, energy, charge and the generations (run 2901).
 
-For every vector v of E8's lattice, a root or a body fused from several,
+In the machine's own parts (by_the_clocks.py, run 2941), w on the clock of two, c of three, r of five (the ring), s steady:
+
+    over the day's ticks           E = 15 w^2 + 10 c^2 + 6 r^2 + s^2,    p = 2 sqrt15 w s,
+    over the second loop's ticks   N = 8 r^2 + (sqrt5 w + sqrt3 s)^2,    a carrier's m^2 = A^2 8/20 N.
+
+In an observer's words, for every vector v of E8's lattice, a root or a body fused from several,
 
     E = 6 |v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3,    p = -12 Y T3,    m^2 = E^2 - p^2,
 
@@ -13,7 +18,7 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
     n_S(x) = |C M C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
     M = (S there + S back)/2, e^(+-i delta) for every quarter turn,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
-    sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
+    2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
 
 S is what the twenty mirrors that spare photon and gluons make and the generation step P leaves still: two of them,
 and six sums of three, k = (k_1 + k_2 + k_3)/sqrt3, each a mirror again (still_turns.py, run 2935). One of the eight
@@ -29,9 +34,10 @@ The mirror goes there and back as C does (mirror_both_ways.py, run 2940). A sing
 something of it: sin(delta) of every mass above, the ratios inside a kind as they were. Two quarter turns in one go are even
 and keep cos(2 delta); a carrier's quarter turns squared stay whole.
 
-C is half the state's own mirror and one step of the generations, each there and back, each counted once (half_mirror.py,
-run 2918). Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
-C = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J). On the W and the Z it is not one number and would break
+C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918), and each way
+counts one half, in C as in M (each_way_half.py, run 2941): so a state keeps its size, half of it stays, a quarter goes a
+generation on and a quarter back. Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
+sqrt2 C = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J). On the W and the Z it is not one number and would break
 m_W = m_Z cos(theta_W): C stands on matter only.
 
 u = p/E = tanh phi the modem's Mercator. Everything that acts is a mirror or a turn (runs 2912, 2913). P, the generation
@@ -102,7 +108,7 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
+Put in: half a mirror and one step, there and back, each way one half; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
 step: that mirror, and every such turn, no stretch; a body counts at each place of its day by its ticks' squares.
 
@@ -133,12 +139,12 @@ from fractions import Fraction
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each, and "
-                           "the mirror itself goes there and back too, one turn delta a step",
+PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, and the mirror itself, go there and "
+                           "back, each way counts one half, so that a state keeps its size, one turn delta a step",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",
-                           "a tick counts by how far it moves the body (half the length squared)",
+                           "a tick, of the day or of the second loop, counts by how far it moves the state, squared",
                            "no place in use is told from another (it stands where 'the three observed generations' stood)",
                            "two turns that commute act as one; the generation step's own is counted in C")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
@@ -340,8 +346,8 @@ def masses_as_element(sector: str) -> list[float]:
 
 def masses(sector: str) -> list[float]:
     """the three masses at A = 1, over the eight still turns and two that commute as one, there and back, sorted"""
-    from physics.observer.particles import mirror_both_ways as MB
-    return [math.sqrt(x) for x in MB.masses_squared(sector)]
+    from physics.observer.particles import each_way_half as EH
+    return [math.sqrt(x) for x in EH.masses_squared(sector)]
 
 
 def ratios(sector: str) -> tuple[float, float]:
@@ -400,10 +406,10 @@ def carrier_masses() -> dict[str, float]:
 def _heaviest_neutrino_and_electron() -> tuple[float, float]:
     """m at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
     from physics.math import alphabet
-    from physics.observer.particles import mirror_both_ways as MB
+    from physics.observer.particles import each_way_half as EH
     steps = 60                                                              # number: a grid over the full turn
     angles = [float(alphabet.turn()) * k / steps for k in range(steps)]
-    return math.sqrt(min(MB.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
+    return math.sqrt(min(EH.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
 
 
 def neutrinos_lighter_than_the_electron() -> bool:

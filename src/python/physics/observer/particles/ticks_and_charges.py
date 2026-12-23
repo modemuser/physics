@@ -11,6 +11,8 @@ One row of whole numbers, a body's value g(t) = <v, a(t)> at each tick, and ever
     mass              m^2 = E^2 - p^2 = 4 (even g^2)(odd g^2), pairs of ticks at right angles,
     generations       delta = (m/2E)^2, the chance of an even and then an odd tick (shared_turns.py).
 
+The whole table, with the polygons, is in one_dictionary.py (run 2961).
+
 The charges are sums of the ticks, energy and mass sums of their squares. None of these lines is a put-in: each names a
 quantity, and that the names of one quantity agree is what is tested, on all roots and every body. E is in tick units;
 the masses in GeV need the scale A, which is not given.

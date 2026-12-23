@@ -137,6 +137,10 @@ corners being its rests by 2, 3 and 5. E = 30 (two-gon/2 + triangle/3 + pentagon
 gon and nought off it, m^2 = E^2 - p^2. The mirror that makes mass stands on two of the pentagon's five corners and leaves
 three generations.
 
+Every quantity in every language, ticks, polygons and charges, is in one_dictionary.py (run 2961). Read there: p is weak
+charge times hypercharge, so a right half has none; delta = (1 - v^2)/4 with v = p/E; and a body is the least state of its
+number and roots of the day's own beside it: electron a swap of generations, up quark a gluon, down quark both.
+
 Put in, two (runs 2958 and 2959): nothing is told apart that the machine does not tell apart, no place, mirror, way, sense
 or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The first
 says what must read alike, the second takes the nearest that does (nearest_point.py). So a tick is its nine nearest mirrors

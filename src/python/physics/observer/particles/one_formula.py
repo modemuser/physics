@@ -131,12 +131,13 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in, three (run 2956): nothing is told apart that the machine does not tell apart, no place, way or sense and neither of a
-body's halves, so a turn is shared evenly between the halves (shared_turns.py); one mirror acts once more beside the day, one
-direction stays still and colour's turn survives, and what acts spares what this loop leaves still, colour and the
-generations' step: that mirror, and every such turn, no stretch, one on each half and across by the fewest (fewest_turns.py);
-the ticks share a step's side by their size. What energy, momentum, mass and the charges are is no put-in but a dictionary
-(ticks_and_charges.py).
+Put in, three (run 2957): nothing is told apart that the machine does not tell apart, no place, way or sense and neither of
+a body's halves, so a turn is shared evenly between the halves (shared_turns.py); every body goes to its other half by the
+fewest turns, and of those by one that moves the least, and with it acts every turn, no stretch, that leaves still what it
+does and the generations' step, one on each half (least_moved.py, fewest_turns.py); the ticks share a step's side by their
+size. That a mirror acts beside the day, that one direction stays still and colour's turn survives all follow: the day's own
+mirrors join no halves, one more is the fewest, and the least moved leaves the gluons and Q still. What energy, momentum,
+mass and the charges are is no put-in but a dictionary (ticks_and_charges.py).
 
 Each tick stands at its own place on the coil, and the day makes of a body one state of E9, whose size is E
 (ticks_on_the_coil.py, run 2955): the four clocks are the frames it reaches. Each tick stands at a right angle to the last
@@ -176,9 +177,9 @@ from physics.cache import tick_cache
 PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does not tell apart: no place in use, no way, no "
                            "sense of a turn, neither of a body's two halves; so a turn is shared evenly between the "
                            "halves and read there and back, each way alike, a bracket",
-                           "one mirror acts once more beside the day, one direction stays still and colour's turn of "
-                           "three survives; what acts spares that direction, colour and the generations' step: that "
-                           "mirror, and every such turn, no stretch; one on each half, and across by the fewest that do it",
+                           "every body goes to its other half by the fewest turns, and of those by one that moves the least; "
+                           "with it acts every turn, no stretch, that leaves still what it does and the generations' step, "
+                           "one on each half",
                            "a side of a generations' step is shared over the day's ticks by their size, each along itself")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
                                   "a mass joins two states of one spin (Wigner 1939)",

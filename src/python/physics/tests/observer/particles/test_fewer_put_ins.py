@@ -1,7 +1,7 @@
 """The central equation with fewer put-ins (run 2920). An EQUATION chapter, written first.
 
 Two sentences less: the mirrors' counts add because their symmetry has one invariant; where a mass lands is the
-textbook's rule, opposite hands, among the three observed generations.
+textbook's rule, opposite hands, among the three generations.
 
 Targets, established physics: a Dirac particle's left and right half have one mass (Dirac 1928), for every charged
 fermion; a mass joins opposite hands, or a neutral particle to its own antiparticle (Majorana 1937); photon and gluons

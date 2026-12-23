@@ -40,7 +40,7 @@ E9: a step of the generations shifts a state along the coil, and in sixty ticks 
 alpha omega = delta, the step back -delta (shift_order.py, run 2919).
 
 Where a mass lands is one rule for charged and neutral, the textbook's: C S C x counts on the opposite hand, among the
-three observed generations, their opposites and the steps between them (fewer_put_ins.py, run 2920). For an electron or
+three generations, their opposites and the steps between them (fewer_put_ins.py, run 2920). For an electron or
 a quark that is its own other half, and the left and the right half have one mass; for a neutrino its antineutrino and
 the two steps, its partners (neutrino_mirror.py, run 2914). The twenty close to so(5) + so(5), the eight to so(4) and two
 turns that commute with all, the generation step's own and the up quarks' join.
@@ -104,6 +104,9 @@ Between two swaps a body is light (flight.py, run 2937). On E9 one mirror takes 
 half n frames on, for every n; no frame is told from another, so every wait counts alike, and the sum over all of them
 is Dirac's walk. The turn a step, mu, stays the scale A: the stack prefers no wait.
 
+Three generations (three_places.py, run 2938): matter stands on a ring of five places and on their pairs, and if no place in use
+is told from another its anomalies add up to nought on three places only. The three had been read off nature.
+
 First and second count (whole_body.py, run 2933). The ticks added up are the charges: -6 Y over the day, -30 T3 even less odd,
 -12 Q over the second loop; squared they are how far the day moves the body (hub_ticks.py). Up, up, down in three colours, both
 halves of each, are minus the electron's body: E, p and delta = 2/9 are the whole proton's, not its quarks'.
@@ -124,8 +127,10 @@ PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the gene
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",
-                           "a tick counts by how far it moves the body (half the length squared)")
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
+                           "a tick counts by how far it moves the body (half the length squared)",
+                           "no place in use is told from another (it stands where 'the three observed generations' stood)")
+BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
+                                  "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")
 SECTORS = ("leptons", "down", "up")
 
 

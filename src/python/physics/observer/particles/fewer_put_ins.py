@@ -4,7 +4,8 @@ THE COUNTS ADD. The twenty mirrors' generators k_S = E_h + E_-h close, so(5) + s
 keeps one, equal weights: the sum of the counts n_S^2 is the group's invariant, -sum k_S^2. Nothing is chosen.
 
 WHERE A MASS LANDS. One rule for every sector, the textbook's (masses.is_mass): a mass joins opposite hands. It runs over
-the three observed generations: their roots, the opposites, and the steps from one generation to another. For an
+the three generations: their roots, the opposites, and the steps from one generation to another. That they are three was
+read off nature until run 2938; now it is that three like places alone are consistent (three_places.py). For an
 electron or a quark that leaves its own other half; for a neutrino its antineutrino and the two steps. Over all five
 ring places the two halves of an electron would weigh differently, 3 against 6.
 
@@ -163,15 +164,10 @@ def _steps() -> frozenset:
     return frozenset(one) | frozenset(map(_opp, one))
 
 
-@functools.lru_cache(maxsize=None)
 def _three_generations() -> frozenset:
-    """the three generations' roots, the opposites, and the steps between generations"""
-    from physics.observer.particles import higgs_mirror as HM
-    from physics.observer.particles import lifted_wheel as LW
-    from physics.observer.particles import neutrino_mirror as N
-    named = {HM._root(r) for pair in LW.SECTORS.values() for n in pair for g in LW.generation_roots(n) for r in g}
-    named |= set(N.neutrinos())
-    return frozenset(named) | frozenset(map(_opp, named)) | _steps()
+    """matter on three like places, the one number that is consistent, the opposites, and the steps between places"""
+    from physics.observer.particles import three_places as T
+    return T.states()
 
 
 def _matter() -> frozenset:

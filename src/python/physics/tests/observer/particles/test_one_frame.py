@@ -60,7 +60,8 @@ def test_steps_beyond_reach_would_come_back_too() -> None:
 
 def test_it_is_no_longer_put_in() -> None:
     put_in = _f().PUT_IN
-    assert len(put_in) == 3 and not any("one frame" in p for p in put_in)
+    # four since run 2938, which counts what stood uncounted in the text: that the generations are three (test_three_places)
+    assert len(put_in) == 4 and not any("one frame" in p for p in put_in)
 
 
 def main() -> int:

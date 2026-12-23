@@ -176,7 +176,7 @@ def _z_mass_from_fermi() -> float:
 
 def _neutron_step() -> float:
     """m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u) in MeV (observer.particles.neutron_proton_step; one quark
-    changes, ONE-171): the down-up step at ring mode 0 in electron masses, the light from the quark roots"""
+    changes, ONE-171): the down-up step by the central equation, the light from the quark roots"""
     return neutron_proton_step.step()
 
 
@@ -301,11 +301,11 @@ COMPARISONS: tuple[Comparison, ...] = (
                lambda: nucleon_views.nucleon_relativistic_vs_pdg()["holon_mn_minus_mp"],
                ("S017M", "S016M"), _difference, target("the bare holon does not split the nucleons; owed"),
                (_SELF,), ("S017M",), "MeV"),
-    Comparison("neutron_proton_step", "neutron minus proton mass, the machine's down-up step less the quarks' light",
-               r"m_n-m_p=(m_d-m_u)-\frac{\alpha\hbar c}{3\sqrt2\,u},\ m_d-m_u=m_e\ (k=0),\ u=\frac{3\sqrt5\,\hbar}{m_N c}",
+    Comparison("neutron_proton_step", "neutron minus proton mass, the equation's down-up step less the quarks' light",
+               r"m_n-m_p=(m_d-m_u)-\frac{\alpha\hbar c}{3\sqrt2\,u},\ m_d=m_b\,(d/b),\ m_u=m_t\,(u/t),\ u=\frac{3\sqrt5\,\hbar}{m_N c}",
                _neutron_step, ("S017M", "S016M"), _difference,
-               target("one electron mass of down-up step less a third of a like pair's light at one raster step; the "
-                      "step and the light are not seen through the modem here"),
+               target("the equation's down-up step, the measured bottom and top put in for its scale, less a third of a "
+                      "like pair's light at one raster step; that light is about four times too small"),
                (_SELF, "observer/particles/test_pdg_views.py::test_the_neutron_step_is_the_machines_down_up_step_less_the_light",
                 "observer/particles/test_particles_observer.py::test_the_down_up_step_in_the_machine"), ("S017M",), "MeV"),
     Comparison("proton_electron_bare", "proton to electron mass ratio, bare holon",

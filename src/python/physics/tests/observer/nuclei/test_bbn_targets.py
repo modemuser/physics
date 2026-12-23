@@ -53,9 +53,8 @@ def _the_miss_in_the_textbooks_freeze_out() -> str:
             f"{q:.3f}/ln {1 / PB.value('pdg24_bbn_np_freezeout'):.0f} = {t_fr:.3f} MeV, n/p = exp(-step/T_fr) = "
             f"{x_fr:.3f} at freeze-out, times the PDG's decay factor {decay:.3f} is n/p = {x:.3f} when nuclei form, so "
             f"Y_p = 2 (n/p)/(1 + n/p) = {_helium_share(step):.3f} against {r.value} +- {r.err_plus}. The same step in "
-            "the PACKAGE's own freeze-out (the n <-> p rates integrated, the free neutron not decaying since the step "
-            "is below m_e) is the other helium target, observer/spacetime/test_freeze_out.py::"
-            "test_nucleosynthesis_gives_the_light_elements: its n/p is larger, and so is its Y_p")
+            "the PACKAGE's own freeze-out (the n <-> p rates integrated) is the other helium target, "
+            "observer/spacetime/test_freeze_out.py::test_nucleosynthesis_gives_the_light_elements")
 
 
 def test_the_textbook_freeze_out_gives_the_measured_helium_share_from_the_measured_step() -> None:

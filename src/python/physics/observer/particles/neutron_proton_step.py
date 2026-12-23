@@ -2,33 +2,37 @@
 
     m_n - m_p = (m_d - m_u) - alpha hbar c/(3 sqrt2 u),   u = 3 sqrt5 hbar/(m_N c)       (hadrons.neutron_proton_step)
 
-The quark piece is read on the ring of five (observer.particles.masses): under the standing doublets the day's mass
-tables e|L, d|Qd (H_d) and u|Qu (H_u) have one mass per ring mode k = 0, +-1, +-2, the same for e, d and u except
-that u has none at k = 0. The light piece is the like quark pairs one raster step apart (ONE-167).
+The quark piece is the central equation's since run 2974: its ratios, boosted (observer.particles.boost_of_the_wheel),
+times the two heaviest masses as measured. The equation gives no scale, so the bottom's and the top's are put in, and they
+are carried to 2 GeV like with like, by the lattice's own ratio of bottom to strange (physics.data.quark_masses), since a
+running by colour alone leaves ratios as they are; the package's one loop runs too little below the Z (1.52 against the
+lattice's 1.75). Until then the piece was read on the ring of five (observer.particles.masses): under the standing
+doublets the day's mass tables e|L, d|Qd (H_d) and u|Qu (H_u) have one mass per ring mode k = 0, +-1, +-2, the same for e, d
+and u except that u has none at k = 0, a step of one electron (ONE-168). The light piece is the like quark pairs one
+raster step apart (ONE-167).
 
     mode_masses()                    {'e', 'd', 'u'}: {k: mass in day units}, the largest singular value at each mode
-    down_up_step_in_electrons(...)   (m_d(k_d) - m_u(k_u))/m_e(k_e); the package's reading is k = 0 for all three
-    mode_readings()                  every (k_e, k_d, k_u) and its step in electrons: the census of mode readings
+    down_up_step_in_electrons(...)   (m_d(k_d) - m_u(k_u))/m_e(k_e) in that older table
+    heaviest_at_two_gev(sector)      the measured bottom or top, MS-bar, carried to 2 GeV, in MeV
+    light_quark(sector)              m_d or m_u at 2 GeV in MeV: that times the equation's lightest over heaviest
+    scale_up_over_down()             the up family's scale A over the down family's, from the two measured masses
+    scale_at_which_the_sign_turns()  how large that would have to be for the up quark to be the heavier one
     light_unit()                     alpha hbar c/u in MeV (alpha(0) from CODATA, m_N CODATA's mean)
     quark_part(), light_part()       the two pieces of m_n - m_p in MeV (light_part is negative: the proton's own
                                      light is the larger)
     step()                           their sum, the package's m_n - m_p in MeV
     beta_q(step)                     Q_beta = m_n - m_p - m_e: the free neutron decays only when it is positive
-    running_factor(scale)            m(2 GeV)/m(scale) for a quark mass at the package's one loop (quark_angle.run_mass,
-                                     the measured alpha_s); a lepton is taken not to run
-    quark_part_run_from(scale)       the machine's down-up step read as an MS-bar mass at a package scale (one of
-                                     quark_colour.package_scales()) and run to 2 GeV, in MeV
 
 Measured values are not held here; the tests compare (tests/observer/particles/test_neutron_proton_step.py).
 """
 from __future__ import annotations
 
 from collections.abc import Mapping
-from itertools import product
 
 from physics.cache import freeze, tick_cache
 from physics.data import codata
 from physics.data import pdg as PM
+from physics.data import quark_masses as QM
 from physics.observer.nuclei import few_body
 from physics.observer.particles import hadrons, masses
 
@@ -49,16 +53,9 @@ def mode_masses() -> Mapping[str, Mapping[int, float]]:
 
 
 def down_up_step_in_electrons(k_e: int = 0, k_d: int = 0, k_u: int = 0) -> float:
-    """(m_d - m_u)/m_e with each read at its ring mode; the package's reading is k = 0 for all three (run 2382)"""
+    """(m_d - m_u)/m_e with each read at its ring mode in the older table; k = 0 for all three gives one (run 2382)"""
     mm = mode_masses()
     return (mm["d"][k_d] - mm["u"][k_u]) / mm["e"][k_e]
-
-
-def mode_readings() -> dict[tuple[int, int, int], float]:
-    """{(k_e, k_d, k_u): the down-up step in electrons} over every mode of each, the electron's mode nonzero"""
-    mm = mode_masses()
-    return {(ke, kd, ku): down_up_step_in_electrons(ke, kd, ku)
-            for ke, kd, ku in product(MODES, repeat=3) if mm["e"][ke] > 0}
 
 
 def electron_mev() -> float:
@@ -72,9 +69,36 @@ def light_unit() -> float:
     return codata.value("fine-structure constant")[0] * m_n / u_over_compton
 
 
+def heaviest_at_two_gev(sector: str) -> float:
+    """the bottom by the lattice's b/s and s at 2 GeV; the top by its ratio to the bottom at the Z's mass, in MeV"""
+    b = QM.entry("b/s").value * QM.entry("s at 2 GeV").value
+    return {"down": b, "up": b * QM.entry("t").value / QM.entry("b").value}[sector]
+
+
+def _by_the_equation(sector: str) -> tuple[float, float]:
+    """(the heaviest, the lightest) at A = 1"""
+    from physics.observer.particles import boost_of_the_wheel as BW
+    heaviest, lightest, _ = BW.masses(sector)
+    return heaviest, lightest
+
+
+def light_quark(sector: str) -> float:
+    heaviest, lightest = _by_the_equation(sector)
+    return heaviest_at_two_gev(sector) * lightest / heaviest
+
+
+def scale_up_over_down() -> float:
+    up, down = (heaviest_at_two_gev(s) / _by_the_equation(s)[0] for s in ("up", "down"))
+    return up / down
+
+
+def scale_at_which_the_sign_turns() -> float:
+    return _by_the_equation("down")[1] / _by_the_equation("up")[1]
+
+
 def quark_part() -> float:
-    """m_d - m_u at ring mode 0 in MeV: one electron mass (the PDG's m_e as the unit)"""
-    return down_up_step_in_electrons() * electron_mev()
+    """m_d - m_u at 2 GeV in MeV"""
+    return light_quark("down") - light_quark("up")
 
 
 def light_part() -> float:
@@ -90,16 +114,3 @@ def step() -> float:
 def beta_q(step_mev: float) -> float:
     """Q_beta = m_n - m_p - m_e in MeV"""
     return step_mev - electron_mev()
-
-
-def running_factor(scale_mev: float) -> float:
-    """m(2 GeV)/m(scale) for a quark mass at the package's one loop (quark_angle.run_mass, the measured alpha_s)"""
-    from physics.observer.particles import quark_angle as K, quark_colour as C
-    return K.run_mass(1.0, scale_mev, K.LIGHT_SCALE, C.thresholds())
-
-
-def quark_part_run_from(scale_name: str) -> float:
-    """the machine's down-up step taken as an MS-bar mass difference at the package scale scale_name, run to 2 GeV,
-    in MeV (the electron, its unit, taken not to run)"""
-    from physics.observer.particles import quark_colour as C
-    return quark_part() * running_factor(C.package_scales()[scale_name])

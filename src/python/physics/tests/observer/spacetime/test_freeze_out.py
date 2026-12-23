@@ -142,6 +142,12 @@ def test_fields2020_table_has_target_rows() -> None:
 
 # ---- targets ---------------------------------------------------------------------------------------------------------
 
+def _decay(inp: dict[str, float]) -> str:
+    opened = inp["Q_mev"] > inp["m_e_mev"]
+    return (f"{'opens' if opened else 'closes'} free neutron decay (step {'above' if opened else 'below'} m_e = "
+            f"{inp['m_e_mev']:.3f} MeV)")
+
+
 def _weak_freeze_out_miss() -> str:
     """Compute the weak freeze-out miss reason directly from the package's freeze_out and data modules."""
     fo = _fo()
@@ -163,8 +169,8 @@ def _weak_freeze_out_miss() -> str:
         f"weak freeze-out time is {w['t_f_s']:.2f} s at T_f = {w['T_f_mev']:.3f} MeV "
         f"(alpha_W = {alpha_w}, alpha_G = {ag_str}, borrowed Weinberg/Friedmann), "
         f"but the package's neutron-proton step is {inp['Q_mev']:.3f} MeV (pdg_views, against CODATA "
-        f"{q_codata:.4f} MeV), which gives exp(-Q/T_f) = {w['np_at_freeze']:.3f} at freeze-out and closes "
-        f"free neutron decay (Q < m_e = {inp['m_e_mev']:.3f} MeV), leaving n/p = {np_bbn:.3f} at T_bbn = "
+        f"{q_codata:.4f} MeV), which gives exp(-Q/T_f) = {w['np_at_freeze']:.3f} at freeze-out and "
+        f"{_decay(inp)}, leaving n/p = {np_bbn:.3f} at T_bbn = "
         f"{t_bbn:.3f} MeV (and Y_p = {yp_pkg:.3f}) instead of ~ {at_bbn:.3f} (1/7)"
     )
 
@@ -198,8 +204,8 @@ def _the_miss_in_the_packages_freeze_out() -> str:
     x_tb = math.exp(-inp["Q_mev"] / t_fr) * published.value("pdg24_bbn_np_at_bbn") / at_freeze
     eta_pkg = fo.baryons_per_photon()
     return (f"with the package's neutron-proton step ({inp['Q_mev']:.3f} MeV against {q:.3f}) in the PACKAGE's own "
-            f"freeze-out (the n <-> p rates integrated down to the package's deuterium temperature {t_bbn:.3f} MeV; the "
-            f"free neutron does not decay, the step being below m_e = {inp['m_e_mev']:.3f} MeV) n/p = {x:.3f}, so "
+            f"freeze-out (the n <-> p rates integrated down to the package's deuterium temperature {t_bbn:.3f} MeV; "
+            f"the step {_decay(inp)}) n/p = {x:.3f}, so "
             f"Y_p = 2 (n/p)/(1 + n/p) = {fo.helium_mass_fraction(x):.3f} against {v} +- {max(sp, sm)}. The same step "
             f"in the TEXTBOOK's freeze-out (T_fr = {q:.3f}/ln {1 / at_freeze:.0f} = {t_fr:.3f} MeV and the PDG's decay "
             "factor) is the other helium target, "

@@ -3,7 +3,13 @@
 In the machine's own parts (by_the_clocks.py, run 2941), w on the clock of two, c of three, r of five (the ring), s steady:
 
     over the day's ticks           E = 15 w^2 + 10 c^2 + 6 r^2 + s^2,    p = 2 sqrt15 w s,
-    over the second loop's ticks   N = 8 r^2 + (sqrt5 w + sqrt3 s)^2,    a carrier's m^2 = A^2 8/20 N.
+    over the second loop's ticks   N = 8 r^2 + (sqrt5 w + sqrt3 s)^2,    a carrier's m^2 = A^2 8/20 N,
+
+and matter's (mass_in_ticks.py, run 2942), n = N(left half - right half)/16 mirrors from one half to the other,
+T = 2 cos(delta + k/3) the generations' step on place k of the wheel, delta the squares on even and on odd ticks
+multiplied over E^2,
+
+    m = A |cos n(quarter + delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,    n = 1; for n = 2 sqrt2 times that.
 
 In an observer's words, for every vector v of E8's lattice, a root or a body fused from several,
 

@@ -28,6 +28,8 @@ Checks: nine red before, eight green and that one mended, nine green after. 71 o
 
 Fifteen ticks of the day were taken for minus one; that is E8's own Coxeter element and not the day. The test of the sums asked for 12 without the boost, a number from the hand working in another unit (sqrt m = sqrt2 + 2 cos); the package measures against the top. Nothing hangs on the 12 and it was taken out; the ratios of the three sums are the hand's (0.963 and 1.112 for down). In the hand note the larger part had been called the even one.
 
+Corrected the same day, after the commit: the share squared of the larger light-like part was given as a lead for the factor h. It holds for a down quark in the proton of its own generation only. Round all three generations the light parts are 12 and 12 for the proton, all of them the down quark's and none the up quark's. The test of the factor is replaced by one of this.
+
 ## Limits
 
 The size as a share, and the sign, are put in. The neutron's quarks do not carry their charges squared.

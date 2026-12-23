@@ -5,11 +5,12 @@ colours. Two directions of E8's eight pass. The second is nought on electron, do
 reads 1, 1/3 and 2/3 in size, and the same in all generations, which was not asked for. The number of quarks is no
 charge of E8. So once the boost's size is a share, boost_of_the_wheel.py has no other it could take.
 
-THE FACTOR. The proton has the light-like parts 18 and 9, as the electron has. Of the larger an up quark carries 4/9 and
-a down quark 1/9, along the whole: the share squared. m^2 is four times one part times the other, so the share x of ONE
-part gives the mass the factor sqrt x = h. That is the size of the boost with its power. It is a lead and no proof: the
-smaller part is shared 1/9, 1/9, 7/9 and nothing uses it, ninths of 18 are few, and the neutron's parts are not its
-charges squared.
+NOT THE FACTOR. The proton has the light-like parts 18 and 9, as the electron has. Of the larger an up quark carries 4/9
+and a down quark 1/9, along the whole, the share squared; of the smaller 1/9 and 7/9, which is what is left when each
+quark has a third of the energy. That looked like the boost's factor, since m^2 is four times one part times the other.
+It is not (corrected the same day): it holds for a down quark in the proton of its own generation, and the light masses
+belong to ways round all three. There the proton has 12 and 12, the down quark all of it and the up quark none. Why a
+share h acts as the factor h is open.
 
 WHICH WAY ROUND. Five ticks swap even and odd ticks and bring the wheel back as it was, so it is the larger part and not
 the even one that is meant, and a tick does not tell the middle generation from the lightest. An exchange of two
@@ -124,6 +125,24 @@ def parts_of_the_larger() -> dict[str, set[Fraction]]:
         larger = whole[from_tick::2]
         for quark, v in zip(QG.BARYONS["proton"], parts):
             out[quark].add(Fraction(int(_day(v)[from_tick::2] @ larger), int(larger @ larger)))
+    return out
+
+
+def parts_round_the_generations() -> dict[str, tuple[tuple[int, int], tuple[int, int]]]:
+    """(larger, smaller) part along the proton: for the heaviest way round the three generations, the one part in its own
+    generation's proton and twice the part in another's; for each light one the first less the second"""
+    from physics.observer.particles import quark_and_its_gluon as QG
+    days = {tuple(int(x) for x in _whole(parts)): parts[QG.BARYONS["proton"].index("down")] for parts in _protons()}
+    wholes = [np.array(d) for d in days]
+    bodies = {"proton": wholes, "down": [_day(v) for v in days.values()], "up": [_day(_protons()[0][0])] * len(wholes)}
+    start, out = int(np.argmax(_in_two(wholes[0]))), {}
+    for name, rows in bodies.items():
+        both = []
+        for first in (start, 1 - start):
+            table = np.array([[int(b[first::2] @ w[first::2]) for w in wholes] for b in rows])
+            (own,), (other,) = set(table.diagonal()), {table[i, j] for i, j in np.argwhere(~np.eye(len(table), dtype=bool))}
+            both.append((int(own + 2 * other), int(own - other)))
+        out[name] = ((both[0][0], both[1][0]), (both[0][1], both[1][1]))
     return out
 
 

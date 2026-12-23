@@ -51,9 +51,11 @@ def test_target_the_parts_of_the_larger_light_like_part() -> None:
     assert m.parts_of_the_larger() == {"up": {F(4, 9)}, "down": {F(1, 9)}}
 
 
-def test_a_share_of_one_light_like_part_is_the_boosts_factor() -> None:
-    """m^2 is four times one part times the other: the share x of one gives the mass a factor sqrt x, and that is h"""
-    assert all(_m().parts_of_the_larger()[q] == {_boost().share(q) ** 2} for q in QUARKS)
+def test_a_light_generation_is_all_in_the_down_quark() -> None:
+    """(larger, smaller) part along the proton for the heaviest and each light way round the three generations: the light
+    ones have equal parts, the down quark has them whole and the up quark none, so no share of a part is the boost's factor"""
+    assert _m().parts_round_the_generations() == {"proton": ((30, 3), (12, 12)), "down": ((-18, -3), (12, 12)),
+                                                  "up": ((24, 3), (0, 0))}
 
 
 def test_five_ticks_swap_the_parts_and_not_the_generations() -> None:

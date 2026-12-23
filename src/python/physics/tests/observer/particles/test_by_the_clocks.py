@@ -100,8 +100,9 @@ def test_a_state_in_a_ticks_own_mirror_is_turned_right_over() -> None:
 
 # ---- each way counts half -----------------------------------------------------------------------------------------------
 
-def test_target_a_state_keeps_its_size() -> None:
-    """half of it stays with half the mirror, a quarter goes a generation on and a quarter back"""
+def test_a_state_of_one_generation_keeps_its_size_at_one_half() -> None:
+    """the splitting alone; joined again a way counts a quarter in C (test_split_and_join, run 2946). Half of it stays
+    with half the mirror, a quarter goes a generation on and a quarter back"""
     h = _h()
     for s in ("leptons", "down"):
         assert h.stays_and_goes(s) == (Fraction(1, 2), Fraction(1, 2)), s
@@ -112,11 +113,11 @@ def test_only_the_weight_one_half_does_that_and_the_mirror_has_it() -> None:
     assert h.weight_that_keeps_a_state() == Fraction(1, 2) == h.weight_in_the_mirror()
 
 
-def test_matter_is_half_as_heavy_and_no_ratio_among_it_moves() -> None:
+def test_matter_is_an_eighth_as_heavy_as_with_one_over_root_two_a_way() -> None:
     from physics.observer.particles import mirror_both_ways as MB
     h = _h()
     for s in SECTORS:
-        assert max(abs(4 * x - y) for x, y in zip(h.masses_squared(s), MB.masses_squared(s))) < TOL, s
+        assert max(abs(64 * x - y) for x, y in zip(h.masses_squared(s), MB.masses_squared(s))) < TOL, s
 
 
 def test_target_left_and_right_half_have_one_mass() -> None:

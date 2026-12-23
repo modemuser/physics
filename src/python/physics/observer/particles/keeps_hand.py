@@ -15,7 +15,7 @@ and k k' is the swap itself. It had stood in C since run 2939, and the part 2 a 
 counting on the opposite hand only. What keeps the hand is what is even in each of the two, half of each one's own there
 and back multiplied: 1. So with n mirrors a state stays by
 
-    h_n = 2 cos(half a quarter)^n,    sqrt2 for one, 1 for two,    C = (h_n + T)/2,    C M C = M C^2,
+    h_n = 2 cos(half a quarter)^n,    sqrt2 for one, 1 for two,    C = (h_n + T)/4,    C M C = M C^2,
 
 and the root of a mass is linear in the wheel's T = 2 cos(delta + k/3), which is Koide's form (1982), for all nine.
 
@@ -77,16 +77,17 @@ def _joins(sector: str, whole: bool = False) -> tuple[tuple[np.ndarray, np.ndarr
     """for each turn, or two in one go, that joins the halves: the swap there and back, and C, both on the two halves"""
     from physics.observer.particles import mirror_both_ways as MB
     from physics.observer.particles import shift_order as SO
+    from physics.observer.particles import split_and_join as SJ
     from physics.observer.particles import two_in_one_go as TG
     ST, d, (B, _) = _st(), SO.step_angle(sector), _halves(sector)
-    step, out = SO._generation_step(d), []
+    step, way, out = SO._generation_step(d), float(SJ.way(SJ.ways_in_c())), []
     for i, t in enumerate(ST.turns()):
         if t.mirrors in ST._joining(sector):
             M = sum(MB._one_way(i, d, way, True) for way in (1, -1)) / 2
-            out.append((B.T @ M @ B, B.T @ (ST._acts()[i][1] + step) @ B / 2))
+            out.append((B.T @ M @ B, way * B.T @ (ST._acts()[i][1] + step) @ B))
     for i, j in TG._joining(sector):
         half = _whole_half(i, j) if whole else half_of_two(i, j)
-        out.append((B.T @ MB._two(i, j, d) @ B, B.T @ (half + step) @ B / 2))
+        out.append((B.T @ MB._two(i, j, d) @ B, way * B.T @ (half + step) @ B))
     return tuple(out)
 
 
@@ -118,6 +119,7 @@ def split_with_a_turn_on_the_half(sector: str) -> float:
     from physics.math import alphabet
     from physics.observer.particles import flipping_step as FS
     from physics.observer.particles import shift_order as SO
+    from physics.observer.particles import split_and_join as SJ
     ST, d, (B, _) = _st(), SO.step_angle(sector), _halves(sector)
     (i,) = [i for i, t in enumerate(ST.turns()) if t.mirrors in ST._joining(sector)]
     ((M, _),) = _joins(sector)
@@ -125,7 +127,7 @@ def split_with_a_turn_on_the_half(sector: str) -> float:
     k = B.T @ ST.turns()[i].k @ B
     one = np.eye(len(k))
     half = (z * (one + k) + z.conjugate() * (one - k)) / math.sqrt(2)
-    return _split(M, (half + B.T @ SO._generation_step(d) @ B) / 2)
+    return _split(M, float(SJ.way(SJ.ways_in_c())) * (half + B.T @ SO._generation_step(d) @ B))
 
 
 def is_the_part_that_keeps_the_hand() -> bool:

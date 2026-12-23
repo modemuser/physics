@@ -1,4 +1,8 @@
-"""Each way counts one half (run 2941).
+"""Each way counts one half (run 2941); in C one quarter since run 2946.
+
+SINCE RUN 2946 (split_and_join.py): the one half below is the splitting alone. It keeps the size of a state of one generation and
+not of a particle of definite mass, which is spread over three. Split and joined again a way counts one over the number of ways:
+one half in M, as below, one quarter in C. The equation's masses at the foot of this module use that.
 
 What goes there and back in the central equation was a sum in one place and a mean in another: C added its four ways over
 sqrt2, the middle mirror M took the mean of its two. A state keeps its size, and that settles it. On an electron or a down
@@ -80,18 +84,23 @@ def weight_in_the_mirror() -> Fraction:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
+def _way_in_c() -> Fraction:
+    from physics.observer.particles import split_and_join as SJ
+    return SJ.way(SJ.ways_in_c())
+
+
 @tick_cache()
-def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
+def masses_squared(sector: str, half: int = 0, way: Fraction | None = None) -> tuple[float, ...]:
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import mode_apart as M
     from physics.observer.particles import shift_order as SO
     from physics.observer.particles import still_turns as ST
     roots, d = FP._halves(sector)[half], SO.step_angle(sector)
-    return ST._table(roots, M._modes(roots), d, _mb()._acts(d), float(WAY))
+    return ST._table(roots, M._modes(roots), d, _mb()._acts(d), float(way or _way_in_c()))
 
 
 @tick_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
     from physics.observer.particles import neutrino_mirror as N
     from physics.observer.particles import still_turns as ST
-    return ST._table(list(N.neutrinos()), N._columns(N.neutrinos()), delta, _mb()._acts(delta), float(WAY))
+    return ST._table(list(N.neutrinos()), N._columns(N.neutrinos()), delta, _mb()._acts(delta), float(_way_in_c()))

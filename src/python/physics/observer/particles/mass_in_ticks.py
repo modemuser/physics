@@ -16,9 +16,9 @@ THERE AND BACK. A mirror is a quarter turn, and a step of n of them turns the st
 clock of two being over half a frame on (flipping_step.py, run 2944). There and back that leaves |cos(n quarter + (n -
 1/2) delta)|: sin(delta/2) for one, cos(3 delta/2) for two. The state's own half of n mirrors, there and back, stays by
 2 cos(half a quarter)^n, sqrt2 for one, one for two, and the step of the generations gives T = 2 cos(delta + a third k).
-With each way one half:
+Split over four ways and joined, each way counts one quarter (split_and_join.py, run 2946), so C is the mean of two cosines:
 
-    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/2)^2,    h_n = 2 cos(half a quarter)^n,
+    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/4)^2,    h_n = 2 cos(half a quarter)^n,
 
 a square for every n, since what stands between two swaps keeps the hand (keeps_hand.py, run 2945; for two mirrors it
 had been (2 + 2 T + T^2)/4), and for two mirrors sqrt2 times that, the way leading over either of the ring's two empty
@@ -140,10 +140,11 @@ def left_there_and_back(sector: str, n: int) -> float:
 
 
 def _wheel(sector: str, n: int, k: int) -> float:
-    """the generation step and half of n mirrors, there and back, each way one half, on the way over"""
+    """the generation step and half of n mirrors, there and back, split and joined, on the way over"""
     from physics.observer.particles import keeps_hand as KH
+    from physics.observer.particles import split_and_join as SJ
     T = 2 * math.cos(float(delta(sector)) + _turn() * k / 3)
-    return ((KH.stays(n) + T) / 2) ** 2
+    return (float(SJ.way(SJ.ways_in_c())) * (KH.stays(n) + T)) ** 2
 
 
 def _empty_places() -> int:

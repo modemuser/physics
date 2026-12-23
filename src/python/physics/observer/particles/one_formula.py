@@ -9,22 +9,22 @@ and matter's (mass_in_ticks.py, run 2942), n = N(left half - right half)/16 mirr
 T = 2 cos(delta + k/3) the generations' step on place k of the wheel, delta the squares on even and on odd ticks
 multiplied over E^2,
 
-    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/2)^2,    h_1 = sqrt2, h_2 = 1;    for n = 2 sqrt2 times that.
+    m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/4)^2,    h_1 = sqrt2, h_2 = 1;    for n = 2 sqrt2 times that.
 
 In an observer's words, for every vector v of E8's lattice, a root or a body fused from several,
 
     E = 6 |v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3,    p = -12 Y T3,    m^2 = E^2 - p^2,
 
-|v|^2 the number of roots' worth of length, b_3 colour (ONE-636 is the case |v|^2 = 2). A charged fermion's body is
-its own left and right halves, equal in charge and colour, fused (own_halves.py, run 2943). The phase of its generation wheel is the body's own
-mass over its energy, and the three masses are the wheel's (ONE-629):
+|v|^2 the number of roots' worth of length, b_3 colour (ONE-636 is the case |v|^2 = 2). A charged fermion's body is its
+own left and right halves, equal in charge and colour, fused (own_halves.py, run 2943). The phase of its generation
+wheel is the body's own mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
     m^2 = A^2 (sum over the eight still turns S, and two that commute as one, of n_S(x)^2 + n_T(x)^2),
     n_S(x) = |C M C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
     M = (S there + S back)/2, e^(+-i t) for every quarter turn, t = delta/2 for a mirror with a weak part, else delta,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
-    2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
+    4 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
 
 S is what the twenty mirrors that spare photon and gluons make and the generation step P leaves still: two of them,
 and six sums of three, k = (k_1 + k_2 + k_3)/sqrt3, each a mirror again (still_turns.py, run 2935). One of the eight
@@ -40,14 +40,15 @@ The mirror goes there and back as C does (mirror_both_ways.py, run 2940). A sing
 something of it: sin(delta/2) of every mass above, the ratios inside a kind as they were. Two quarter turns in one go are even
 and keep cos(3 delta/2) (flipping_step.py, run 2944); a carrier's quarter turns squared stay whole.
 
-C stands between two swaps, where a body is light, and keeps the hand (keeps_hand.py, run 2945): of the half mirror it has what
-stays, h_n = 2 cos(half a quarter)^n, without a turn, and C M C = M C^2, so the root of every mass is linear in T, Koide's form.
+C stands between two swaps, where a body is light, and keeps the hand (keeps_hand.py, run 2945): of the half mirror it
+has what stays, h_n = 2 cos(half a quarter)^n, without a turn, and C M C = M C^2, so the root of every mass is linear in
+T, Koide's form.
 
-C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918), and each way
-counts one half, in C as in M (each_way_half.py, run 2941): so a state keeps its size, half of it stays, a quarter goes a
-generation on and a quarter back. Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
-sqrt2 C = 1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J). On the W and the Z it is not one number and would break
-m_W = m_Z cos(theta_W): C stands on matter only.
+C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918). What
+is split over N ways and joined again counts 1/N a way (split_and_join.py, run 2946): one half in M, one quarter in C,
+which is so the mean of two cosines and leaves what nothing turns as it is. Half a mirror there and back is sqrt2 on
+what the mirror moves, so on all charged matter with one mirror 2 sqrt2 C = 1 + sqrt2 (cos(delta) K/2 - sin(delta)
+(sqrt3/2) J). On the W and the Z it is not one number and would break m_W = m_Z cos(theta_W): C stands on matter only.
 
 u = p/E = tanh phi the modem's Mercator. Everything that acts is a mirror or a turn (runs 2912, 2913). P, the generation
 cycle, is two mirrors in roots without charge; K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are 2, -1, -1 and 0, 1, -1 on
@@ -117,7 +118,7 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in: half a mirror and one step, there and back, each way one half; one mirror acts once more beside the day, one
+Put in: half a mirror and one step, there and back, a way one over the number of ways; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
 step: that mirror, and every such turn, no stretch; a body counts at each place of its day by its ticks' squares.
 
@@ -149,7 +150,7 @@ from fractions import Fraction
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, and the mirror itself, go there and "
-                           "back, each way counts one half, so that a state keeps its size, each with its step's own turn",
+                           "back, each way counts one over the number of ways, each with its step's own turn",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",

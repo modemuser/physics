@@ -47,7 +47,7 @@ def test_target_left_and_right_half_have_one_mass() -> None:
 
 
 def test_target_the_root_of_every_mass_is_linear_in_the_wheel() -> None:
-    """m = A |what the swap leaves| C^2, C = (h + T)/2, on the equation's own nine masses"""
+    """m = A |what the swap leaves| C^2, C = (h + T)/4, on the equation's own nine masses"""
     from physics.observer.particles import mass_in_ticks as MT
     from physics.observer.particles import one_formula as F
     m = _m()
@@ -56,7 +56,7 @@ def test_target_the_root_of_every_mass_is_linear_in_the_wheel() -> None:
         mine = []
         for n, k in MT._ways(s):
             T = 2 * math.cos(d + 2 * math.pi * k / 3)
-            mine.append(math.sqrt(n) * MT.left_there_and_back(s, n) * ((m.stays(n) + T) / 2) ** 2)
+            mine.append(math.sqrt(n) * MT.left_there_and_back(s, n) * ((m.stays(n) + T) / 4) ** 2)
         assert max(abs(x - y) for x, y in zip(sorted(mine), F.masses(s))) < TOL, s
 
 
@@ -76,7 +76,8 @@ def test_it_is_the_part_that_keeps_the_hand() -> None:
 def test_the_whole_half_of_two_mirrors_would_swap() -> None:
     """S^1/2 + S^-1/2 of two in one go is 1 + k k': the k k' is a swap, and particle and antiparticle would part"""
     m = _m()
-    assert m.swapped_by_the_whole_half("up") > 0.1 and m.split("up", whole=True) > 0.1
+    assert abs(m.swapped_by_the_whole_half("up") - 1 / 12) < TOL            # a quarter a way, over three generations
+    assert m.split("up", whole=True) > 0.1
 
 
 def test_staying_has_no_turn() -> None:

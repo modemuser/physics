@@ -109,10 +109,10 @@ def test_target_the_carriers_stay_as_they_were() -> None:
 
 
 def test_the_equation_uses_it() -> None:
-    """with each way one half since run 2941 (test_by_the_clocks), so half as heavy"""
+    """with one quarter for each way in C (test_split_and_join, run 2946), so an eighth as heavy"""
     m, f = _m(), _f()
     for s in SECTORS:
-        assert max(abs(4 * x * x - y) for x, y in zip(f.masses(s), m.masses_squared(s))) < TOL, s
+        assert max(abs(64 * x * x - y) for x, y in zip(f.masses(s), m.masses_squared(s))) < TOL, s
 
 
 def main() -> int:

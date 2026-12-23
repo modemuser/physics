@@ -53,12 +53,13 @@ def test_steps_between_the_halves() -> None:
 
 # ---- what a step leaves there and back ----------------------------------------------------------------------------------
 
-def test_a_step_is_a_quarter_turn_and_delta() -> None:
-    """n of them there and back leave |cos n(quarter + delta)|: sin(delta) for one, cos(2 delta) for two"""
+def test_what_steps_leave_there_and_back() -> None:
+    """n of them there and back leave |cos(n quarter + (n - 1/2) delta)|: sin(delta/2) for one, cos(3 delta/2) for two"""
     m = _m()
     for s in SECTORS:
         d = float(m.delta(s))
-        assert abs(m.left_there_and_back(s, 1) - math.sin(d)) < TOL and abs(m.left_there_and_back(s, 2) - math.cos(2 * d)) < TOL
+        assert abs(m.left_there_and_back(s, 1) - math.sin(d / 2)) < TOL
+        assert abs(m.left_there_and_back(s, 2) - math.cos(3 * d / 2)) < TOL
 
 
 def test_delta_is_the_two_kinds_of_tick() -> None:

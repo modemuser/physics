@@ -97,13 +97,13 @@ def test_target_the_carriers_stay_as_they_were() -> None:
 
 
 def test_the_equation_uses_them() -> None:
-    """there and back since run 2940 (test_mirror_both_ways): each mass is here times what the turn leaves, sin(delta) of a single
-    mirror's, cos(2 delta) of the pairs', and one half since run 2941 (test_by_the_clocks)"""
+    """there and back since run 2940 (test_mirror_both_ways): each mass is here times what the turn leaves, sin(delta/2) of a
+    single mirror's, cos(3 delta/2) of the pairs', and one half since run 2941 (test_by_the_clocks)"""
     import math
     m, f = _m(), _f()
     for s in SECTORS:
         d = float(f.phase(s))
-        left = [math.sin(d)] * 2 + [math.cos(2 * d) if m.shares(s)[0] else math.sin(d)]
+        left = [math.sin(d / 2)] * 2 + [math.cos(3 * d / 2) if m.shares(s)[0] else math.sin(d / 2)]
         assert max(abs(4 * x * x - k * k * y) for x, k, y in zip(f.masses(s), left, m.masses_squared(s))) < TOL, s
 
 

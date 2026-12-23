@@ -9,7 +9,7 @@ and matter's (mass_in_ticks.py, run 2942), n = N(left half - right half)/16 mirr
 T = 2 cos(delta + k/3) the generations' step on place k of the wheel, delta the squares on even and on odd ticks
 multiplied over E^2,
 
-    m = A |cos n(quarter + delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,    n = 1; for n = 2 sqrt2 times that.
+    m = A |cos(n quarter + (n - 1/2) delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,    n = 1; for n = 2 sqrt2 times that.
 
 In an observer's words, for every vector v of E8's lattice, a root or a body fused from several,
 
@@ -22,7 +22,7 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
     m^2 = A^2 (sum over the eight still turns S, and two that commute as one, of n_S(x)^2 + n_T(x)^2),
     n_S(x) = |C M C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
-    M = (S there + S back)/2, e^(+-i delta) for every quarter turn,
+    M = (S there + S back)/2, e^(+-i t) for every quarter turn, t = delta/2 for a mirror with a weak part, else delta,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
     2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
 
@@ -37,8 +37,8 @@ right half on the mode that was nought: J is a cross product with the direction 
 So every charged fermion has a mass. Electron and down quark would need two that do not commute, and gain nothing.
 
 The mirror goes there and back as C does (mirror_both_ways.py, run 2940). A single quarter turn is odd, and only the turn leaves
-something of it: sin(delta) of every mass above, the ratios inside a kind as they were. Two quarter turns in one go are even
-and keep cos(2 delta); a carrier's quarter turns squared stay whole.
+something of it: sin(delta/2) of every mass above, the ratios inside a kind as they were. Two quarter turns in one go are even
+and keep cos(3 delta/2) (flipping_step.py, run 2944); a carrier's quarter turns squared stay whole.
 
 C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918), and each way
 counts one half, in C as in M (each_way_half.py, run 2941): so a state keeps its size, half of it stays, a quarter goes a
@@ -146,7 +146,7 @@ from fractions import Fraction
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, and the mirror itself, go there and "
-                           "back, each way counts one half, so that a state keeps its size, one turn delta a step",
+                           "back, each way counts one half, so that a state keeps its size, each with its step's own turn",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",

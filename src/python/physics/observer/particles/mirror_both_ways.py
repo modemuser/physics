@@ -3,16 +3,17 @@
 In the central equation half a mirror and one step of the generations went there and back, each way with its own turn; the
 mirror S that takes a left half to its right half went one way. Now it goes both,
 
-    M = (S_d + S_d^-1)/2,    S_d = S with e^(i delta) for every quarter turn,    m^2 = A^2 sum |C M C x|^2.
+    M = (S_d + S_d^-1)/2,    S_d = S with its own turn for every quarter,    m^2 = A^2 sum |C M C x|^2.
 
 WHAT TELLS THERE FROM BACK. Not the momentum p, even less odd ticks: backwards an even tick is even. The turn delta is what
-changes sign. E9's rule for it (shift_order.py) speaks of any step r of a state, alpha omega |r|^2/2, and a mirror's step
-from the left to the right half has |r|^2 = 2 as a step of the generations has: delta. Turns add step by step.
+changes sign. E9's rule for it (shift_order.py) speaks of any step r of a state. A mirror's step was given delta here, being as
+long as a step of the generations; but its part on the clock of two turns over half a frame on, and that leaves delta/2, and
+delta for a mirror without such a part (flipping_step.py, run 2944). Turns add step by step.
 
 WHAT IS LEFT. A quarter turn is odd: S and S^-1 take a left half to the right one with opposite signs, so in equal parts
-there and back a single mirror joins nothing. With the turn sin(delta) is left, on every mode alike: leptons 0.220, down
-quarks 0.247, the up quarks' two smaller ones 0.220, and the ratios inside a kind stay. The up quarks' double step
-(two_in_one_go.py) is two quarter turns, half a turn, and that is even: it keeps cos(2 delta) = 0.903. A carrier's m^2 is a
+there and back a single mirror joins nothing. With the turn sin(delta/2) is left, on every mode alike: leptons 0.111, down
+quarks 0.125, the up quarks' two smaller ones 0.122, and the ratios inside a kind stay. The up quarks' double step
+(two_in_one_go.py) is two quarter turns, half a turn, and that is even: it keeps cos(3 delta/2) = 0.933. A carrier's m^2 is a
 quarter turn squared, even too, and stays whole. So what stands there and back is W, Z and the heaviest up quark; the eight
 others have what the turn leaves.
 
@@ -89,11 +90,13 @@ def turns_of_a_double_step(sector: str) -> set[Fraction]:
 # ------------------------------------------------------------------------------------------------ there and back
 
 def _one_way(i: int, delta: Fraction, way: int, moved_only: bool = False) -> np.ndarray:
-    """the i-th still turn there (1) or back (-1), e^(i delta) or its reverse for each quarter; on what it moves, or on all"""
+    """the i-th still turn there (1) or back (-1), with its own turn or the reverse for each quarter; on what it moves, or on
+    all"""
     from physics.math import alphabet
+    from physics.observer.particles import flipping_step as FS
     t = _st().turns()[i]
     kept, moved, over = _st()._parts(t)
-    z = np.exp(alphabet.i() * way * float(delta))
+    z = np.exp(alphabet.i() * way * float(delta * FS.of_a_mirror(i)))
     out = way * z * (moved @ t.k) - z * z * over
     return out if moved_only else kept + out
 

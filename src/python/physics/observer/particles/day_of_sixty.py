@@ -204,9 +204,11 @@ def two_frames(sector: str) -> tuple[tuple[Left, Fraction], tuple[Left, Fraction
 
 
 def step(r, sector: str):
-    """a day's shift by r, as shift_order writes it"""
+    """a day's shift by r, as shift_order writes it; half a frame on the part of r on the clock of two is turned over
+    (flipping_step.py, run 2944)"""
+    from physics.observer.particles import flipping_step as FS
     from physics.observer.particles import shift_order as SO
-    (q, p), turn = day(sector, length=SO._inner(r, r))
+    (q, p), turn = day(sector, length=SO._inner(r, FS.partner(r)))
     return SO._scaled(q, r), SO._scaled(p, r), turn
 
 

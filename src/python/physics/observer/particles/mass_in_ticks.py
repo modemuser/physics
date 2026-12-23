@@ -12,11 +12,12 @@ and right halves that is so just where charge and colour agree. A mirror has N =
 is a whole number of mirrors, one after the other: one from an electron's or a down quark's left half to its right one, two
 from an up quark's. To another generation's right half it is the other way about.
 
-THERE AND BACK. A mirror is a quarter turn and turns the state by delta. n of them, there and back, leave
-|cos n(quarter + delta)|: sin(delta) for one, cos(2 delta) for two. The state's own half of n mirrors, there and back,
+THERE AND BACK. A mirror is a quarter turn, and a step of n of them turns the state by (n - 1/2) delta, its part on the clock
+of two being over half a frame on (flipping_step.py, run 2944). There and back that leaves |cos(n quarter + (n - 1/2) delta)|:
+sin(delta/2) for one, cos(3 delta/2) for two. The state's own half of n mirrors, there and back,
 stays by 2 cos(half a quarter)^n, sqrt2 for one, one for two, and the step of the generations gives T = 2 cos(delta + a third k). With each way one half:
 
-    m = A |cos n(quarter + delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,
+    m = A |cos(n quarter + (n - 1/2) delta)| (2 + 4 T cos(half a quarter)^n + T^2)/4,
 
 which for one mirror has ((sqrt2 + T)/2)^2 for the wheel,
 
@@ -133,7 +134,8 @@ def _turn() -> float:
 
 
 def left_there_and_back(sector: str, n: int) -> float:
-    return abs(math.cos(n * (_turn() / 4 + float(delta(sector)))))
+    from physics.observer.particles import flipping_step as FS
+    return abs(math.cos(n * _turn() / 4 + float(FS.mass_step_in_delta(sector)[n] * delta(sector))))
 
 
 def _wheel(sector: str, n: int, k: int) -> float:

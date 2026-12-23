@@ -43,13 +43,14 @@ def test_the_turn_of_a_step_does() -> None:
 
 
 def test_turns_add_step_by_step() -> None:
-    """a mirror's step is as long as a generation's and turns by delta; two turn by twice delta whichever two they are, and
-    once round the generations by three, though the state is back"""
+    """a mirror's step turns by half of delta, its part on the clock of two being over half a frame on (test_flipping_step, run
+    2944; delta when this was first written); two in one go by three halves whichever two they are, and once round the
+    generations by three, though the state is back"""
     from physics.observer.particles import shift_order as SO
     m = _m()
     for s in SECTORS:
         delta = SO.step_angle(s)
-        assert m.turns_of_a_mirrors_step(s) == {delta} and m.turns_of_a_double_step(s) == {2 * delta}
+        assert m.turns_of_a_mirrors_step(s) == {delta / 2} and m.turns_of_a_double_step(s) == {3 * delta / 2}
         assert SO.once_round(s)[1] == 3 * delta
 
 
@@ -60,21 +61,21 @@ def test_without_the_turn_only_the_double_step_is_left() -> None:
     assert _m().left_without_the_turn() == {"leptons": (0, 0, 0), "down": (0, 0, 0), "up": (2, 0, 0)}
 
 
-def test_leptons_and_down_quarks_keep_sin_delta_of_every_mass() -> None:
+def test_leptons_and_down_quarks_keep_one_sine_of_every_mass() -> None:
     """so the ratios inside a kind stay as they were"""
     from physics.observer.particles import two_in_one_go as TG
     m, f = _m(), _f()
     for s in ("leptons", "down"):
-        sine = math.sin(float(f.phase(s)))
+        sine = math.sin(float(f.phase(s)) / 2)
         assert max(abs(x - sine ** 2 * y) for x, y in zip(m.masses_squared(s), TG.masses_squared(s))) < TOL, s
 
 
 def test_the_up_quarks_keep_sine_and_cosine() -> None:
-    """what one mirror joins keeps sin(delta), what two in one go join cos(2 delta)"""
+    """what one mirror joins keeps sin(delta/2), what two in one go join cos(3 delta/2)"""
     from physics.observer.particles import two_in_one_go as TG
     m, f = _m(), _f()
     d = float(f.phase("up"))
-    want = [x * y * y for x, y in zip(TG.masses_squared("up"), (math.sin(d), math.sin(d), math.cos(2 * d)))]
+    want = [x * y * y for x, y in zip(TG.masses_squared("up"), (math.sin(d / 2), math.sin(d / 2), math.cos(3 * d / 2)))]
     assert max(abs(x - y) for x, y in zip(m.masses_squared("up"), want)) < TOL
 
 

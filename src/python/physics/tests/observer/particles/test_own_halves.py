@@ -78,7 +78,7 @@ def test_the_equation_uses_it() -> None:
     f = _f()
     for s in SECTORS:
         assert max(abs(x - y) for x, y in zip(f.masses(s), MT.masses(s))) < TOL, s
-    assert abs(MT.left_there_and_back("up", 2) - math.cos(24 / 49)) < TOL   # number: twice delta
+    assert abs(MT.left_there_and_back("up", 2) - math.cos(18 / 49)) < TOL   # number: three halves of delta
 
 
 def main() -> int:

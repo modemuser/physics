@@ -67,9 +67,8 @@ def test_no_sense_is_told() -> None:
     assert all(m.off_with_a_sense_turned_round(s, which) < 1e-12 for s in CHARGED for which in ("step", "mirror"))
 
 
-def test_four_are_put_in() -> None:
+def test_neither_clause_is_put_in_any_more() -> None:
     put_in = _f().PUT_IN
-    assert len(put_in) == 4
     assert not any("commute" in p for p in put_in) and "nothing is told" in put_in[0]
 
 

@@ -78,7 +78,7 @@ def test_the_equation_uses_it_and_no_mass_moves() -> None:
         assert m.turn(s) == so.step_angle(s) == f.phase(s), s
         assert max(abs(x - y) for x, y in zip(_mod("nested_polynomial").masses(s), f.masses(s))) < TOL, s
     assert m.turn("leptons", length=6) == 3 * Fraction(2, 9)
-    assert not any("together" in p for p in f.PUT_IN) and any("area" in p for p in f.PUT_IN)
+    assert not any("together" in p for p in f.PUT_IN) and any("side" in p for p in f.PUT_IN)
 
 
 def main() -> int:

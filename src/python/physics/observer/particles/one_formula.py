@@ -131,15 +131,17 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in: nothing is told apart that the machine does not tell apart, no place, way or sense, so a bracket is one half a way; before
-and after the mirror a step with half the mirror is done or not, twice (row_of_brackets.py); one mirror acts once more beside the day, one
-direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
-step: that mirror, and every such turn, no stretch, a state going to its other half by the fewest that do it (fewest_turns.py, run
-2954); a body counts by the size of what a loop's ticks make of it.
+Put in, three (run 2956): nothing is told apart that the machine does not tell apart, no place, way or sense and neither of a
+body's halves, so a turn is shared evenly between the halves (shared_turns.py); one mirror acts once more beside the day, one
+direction stays still and colour's turn survives, and what acts spares what this loop leaves still, colour and the
+generations' step: that mirror, and every such turn, no stretch, one on each half and across by the fewest (fewest_turns.py);
+the ticks share a step's side by their size. What energy, momentum, mass and the charges are is no put-in but a dictionary
+(ticks_and_charges.py).
 
-Each tick stands at its own place on the coil, and the day makes of a body one state of E9, whose size is E (ticks_on_the_coil.py,
-run 2955): the four clocks are the frames it reaches. Each tick stands at a right angle to the last (right_angles.py, run 2954): E is the diagonal squared of the rectangle of even
-and odd ticks, m/2 its area, delta two brackets of the diagonal's angle.
+Each tick stands at its own place on the coil, and the day makes of a body one state of E9, whose size is E
+(ticks_on_the_coil.py, run 2955): the four clocks are the frames it reaches. Each tick stands at a right angle to the last
+(right_angles.py, run 2954): E is the diagonal squared of the rectangle of even and odd ticks, m/2 its area, delta two
+brackets of the diagonal's angle.
 
 Delta (pairs_of_ticks.py, run 2949): the ticks one by one give E, two by two m^2/4, both in x^2 - E x + m^2/4, and delta is the
 second over E^2. No order of the ticks, no gathering; the path round the coil (day_of_sixty.py) is not used any more.
@@ -172,16 +174,12 @@ from fractions import Fraction
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does not tell apart: no place in use, no way, no "
-                           "sense of a turn; so a turn is read there and back, each way one half, a bracket",
-                           "before the mirror and again after it a step of the generations is done or not, twice, with half "
-                           "the mirror forward the one time and back the other, each with its own turn",
+                           "sense of a turn, neither of a body's two halves; so a turn is shared evenly between the "
+                           "halves and read there and back, each way alike, a bracket",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
-                           "mirror, and every such turn, no stretch; a state goes to its other half by the fewest that do "
-                           "it, and every such way counts",
-                           "a body counts by the size, in E9's own form, of what a loop's ticks, each at its own place on the "
-                           "coil, make of it, and the generations' step turns by the area that state's matrix makes of the "
-                           "unit square")
+                           "mirror, and every such turn, no stretch; one on each half, and across by the fewest that do it",
+                           "a side of a generations' step is shared over the day's ticks by their size, each along itself")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
                                   "a mass joins two states of one spin (Wigner 1939)",
                                   "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")

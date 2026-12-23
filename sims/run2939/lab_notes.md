@@ -47,4 +47,4 @@ single mirrors of a lepton's kind commute in 12 cases, with a generation changed
 
 Ratios, not judged here (test_one_formula_ratios, expected failures): at one strength for all, charm to up 206.8 (measured 507 to 577), top to charm
 20.4 (222 to 225; before the run this ratio came out as 206.8, nearer). The heaviest up is 1.21 times the tau. The heaviest neutrino at one A is
-heavier than before, 4.72 at least. What strength the pair has against one turn is open.
+as before, 0.53 at least (put right in run 2940; first noted as 4.72, see that run's slips). What strength the pair has against one turn is open.

@@ -91,10 +91,13 @@ def test_every_mass_is_the_bracket_squared_times_the_share() -> None:
 
 
 def test_the_equation_uses_them() -> None:
-    """leptons and down quarks; the up quarks have two turns in one go besides (test_two_in_one_go, run 2939)"""
+    """leptons and down quarks; the up quarks have two turns in one go besides (test_two_in_one_go, run 2939). The mirror goes there
+    and back since run 2940 (test_mirror_both_ways), which leaves sin(delta) of every mass"""
+    import math
     m, f = _m(), _f()
     for s in ("leptons", "down"):
-        assert max(abs(x * x - y) for x, y in zip(f.masses(s), m.masses_squared(s))) < TOL, s
+        left = math.sin(float(f.phase(s))) ** 2
+        assert max(abs(x * x - left * y) for x, y in zip(f.masses(s), m.masses_squared(s))) < TOL, s
     c = f.carrier_masses()
     assert abs(c["W"] ** 2 / c["Z"] ** 2 - 5 / 8) < TOL and c["photon"] == c["gluon"] == 0
     assert abs(c["W"] ** 2 - float(m.carriers_squared()["W"])) < TOL

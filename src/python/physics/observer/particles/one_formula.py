@@ -10,7 +10,8 @@ mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
     m^2 = A^2 (sum over the eight still turns S, and two that commute as one, of n_S(x)^2 + n_T(x)^2),
-    n_S(x) = |C S C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
+    n_S(x) = |C M C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
+    M = (S there + S back)/2, e^(+-i delta) for every quarter turn,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
     sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
 
@@ -23,6 +24,10 @@ Two of the eight that commute act as one (two_in_one_go.py, run 2939), but for t
 A step to an empty place and the weak turn on the same places do, for either empty place, and take a left up quark to its own
 right half on the mode that was nought: J is a cross product with the direction the step leaves still, and has nothing there.
 So every charged fermion has a mass. Electron and down quark would need two that do not commute, and gain nothing.
+
+The mirror goes there and back as C does (mirror_both_ways.py, run 2940). A single quarter turn is odd, and only the turn leaves
+something of it: sin(delta) of every mass above, the ratios inside a kind as they were. Two quarter turns in one go are even
+and keep cos(2 delta); a carrier's quarter turns squared stay whole.
 
 C is half the state's own mirror and one step of the generations, each there and back, each counted once (half_mirror.py,
 run 2918). Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
@@ -128,7 +133,8 @@ from fractions import Fraction
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
+PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each, and "
+                           "the mirror itself goes there and back too, one turn delta a step",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",
@@ -333,9 +339,9 @@ def masses_as_element(sector: str) -> list[float]:
 
 
 def masses(sector: str) -> list[float]:
-    """the three masses at A = 1, over the eight still turns and two that commute as one, sorted"""
-    from physics.observer.particles import two_in_one_go as TG
-    return [math.sqrt(x) for x in TG.masses_squared(sector)]
+    """the three masses at A = 1, over the eight still turns and two that commute as one, there and back, sorted"""
+    from physics.observer.particles import mirror_both_ways as MB
+    return [math.sqrt(x) for x in MB.masses_squared(sector)]
 
 
 def ratios(sector: str) -> tuple[float, float]:
@@ -394,10 +400,10 @@ def carrier_masses() -> dict[str, float]:
 def _heaviest_neutrino_and_electron() -> tuple[float, float]:
     """m at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
     from physics.math import alphabet
-    from physics.observer.particles import two_in_one_go as TG
+    from physics.observer.particles import mirror_both_ways as MB
     steps = 60                                                              # number: a grid over the full turn
     angles = [float(alphabet.turn()) * k / steps for k in range(steps)]
-    return math.sqrt(min(TG.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
+    return math.sqrt(min(MB.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
 
 
 def neutrinos_lighter_than_the_electron() -> bool:

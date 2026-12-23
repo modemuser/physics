@@ -119,8 +119,8 @@ def _acts() -> tuple[tuple[Pair, np.ndarray, np.ndarray], ...]:
         both = np.eye(len(ST.turns()[i].k))
         for t in (i, j):
             both = both @ (ST._acts()[t][0] - ST._parts(ST.turns()[t])[0])
-        half = expm(quarter / 2 * (ST.turns()[i].k + ST.turns()[j].k))
-        out.append(((i, j), both, half + half.T))
+        k = ST.turns()[i].k + ST.turns()[j].k
+        out.append(((i, j), both, expm(quarter / 2 * k) + expm(-quarter / 2 * k)))
     return tuple(out)
 
 

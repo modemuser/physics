@@ -11,6 +11,11 @@ multiplied over E^2,
 
     m = A |cos(n quarter + (n - 1/2) delta)| ((h_n + T)/4)^2,    h_1 = sqrt2, h_2 = 1;    for n = 2 twice that,
 
+which is a row of brackets of one kind (row_of_brackets.py, run 2953), b(x) = cos^2(x/2) a turn x there and back, theta = delta +
+k/3 of a turn, sigma half the mirrors, an eighth of a turn for one and a sixth for two,
+
+    m = A n sqrt(b(n half turns + (2n - 1) delta)) b(theta + sigma) b(theta - sigma);
+
 in one line, polynomials inside polynomials but for the one cosine of delta (nested_polynomial.py, run 2947),
 
     m^2 = A^2/128 (1 + cos(n half turns + (2n - 1) delta)) (1 + sqrt2^n cos(delta + k/3 of a turn))^4.
@@ -52,7 +57,8 @@ T, Koide's form.
 
 C is half the state's own mirror and one step of the generations, each there and back (half_mirror.py, run 2918). What
 is split over N ways and joined again counts 1/N a way (split_and_join.py, run 2946): one half in M, one quarter in C,
-which is so the mean of two cosines and leaves what nothing turns as it is. Half a mirror there and back is sqrt2 on
+which is so the mean of two cosines and leaves what nothing turns as it is; the mean of two cosines is a product, two brackets of
+one half a way, and so C is computed on charged matter; on the neutrinos, where their order would count, it stays the sum. Half a mirror there and back is sqrt2 on
 what the mirror moves, so on all charged matter with one mirror 2 sqrt2 C = 1 + sqrt2 (cos(delta) K/2 - sin(delta)
 (sqrt3/2) J). On the W and the Z it is not one number and would break m_W = m_Z cos(theta_W): C stands on matter only.
 
@@ -124,7 +130,7 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
-Put in: half a mirror and one step, there and back, a way one over the number of ways; one mirror acts once more beside the day, one
+Put in: a bracket is one half a way, the mirror's and the step's; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
 step: that mirror, and every such turn, no stretch; a tick counts by its length squared, two ticks by their area squared.
 
@@ -158,8 +164,9 @@ from fractions import Fraction
 
 from physics.cache import tick_cache
 
-PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, and the mirror itself, go there and "
-                           "back, each way counts one over the number of ways, each with its step's own turn",
+PUT_IN: tuple[str, ...] = ("a turn is read there and back, each way one half, a bracket: the mirror, and before and after it half "
+                           "a step of the generations with a quarter of the mirror on it and with it taken back, each with its "
+                           "own turn",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",

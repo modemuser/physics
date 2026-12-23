@@ -5,7 +5,9 @@ THE SET, for a charged particle with n mirrors between its halves, on the k-th p
     energy   E = 15 w^2 + 10 c^2 + 6 r^2 + s^2, the squares of the day's ticks; by the charges 6|v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3,
     angle    delta = (even)(odd)/E^2, the same squares on the even and on the odd ticks,
     height   h = |sum of the second loop's ticks|, the electron's as one,
-    mass     m = A n/16 |cos(n quarter + (n - 1/2) delta)| (2 cos(half a quarter)^n + 2 cos(delta + k/3 turn))^2 h^(-J).
+    mass     m = A n sqrt(b(n half turns + (2n - 1) delta)) b(theta + sigma) b(theta - sigma) h^(-J),
+
+b(x) = cos^2(x/2) a turn there and back, theta = delta + k/3 of a turn, sigma half the mirrors (row_of_brackets.py).
 
 J is the wheel's own direction, 0, 1, -1 on k = 0, 1, 2. All but h^(-J) and the corner below is the central equation,
 which is unchanged.
@@ -173,18 +175,11 @@ def _mirrors_factor(sector: str) -> tuple[tuple[float, float], ...]:
                  for n, _, by, strong, stay in _third()._mirrors(sector))
 
 
-def _wheel(sector: str) -> tuple[float, ...]:
-    from physics.math import alphabet
-    return tuple(2 * math.cos(float(angle(sector)) + float(alphabet.turn()) * k / PLACES) for k in range(PLACES))
-
-
 @tick_cache()
 def masses(sector: str) -> tuple[float, ...]:
     """at A = 1, on the places k = 0, 1, 2: the heaviest, the lightest, the middle one"""
-    from physics.observer.particles import split_and_join as SJ
-    way = float(SJ.way(SJ.ways_in_c()))
-    return tuple(there * (way * (stay + t)) ** 2 * float(f)
-                 for (there, stay), t, f in zip(_mirrors_factor(sector), _wheel(sector), factors(sector)))
+    from physics.observer.particles import row_of_brackets as RB
+    return tuple(m * float(f) for m, f in zip(RB.masses(sector, float(angle(sector))), factors(sector)))
 
 
 def masses_by_matrix(sector: str) -> tuple[float, ...]:
@@ -192,11 +187,12 @@ def masses_by_matrix(sector: str) -> tuple[float, ...]:
     from physics.observer.particles import each_way_half as EH
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import mode_apart as M
+    from physics.observer.particles import row_of_brackets as RB
     from physics.observer.particles import still_turns as ST
     J, h, roots = _direction(), float(height(sector)), FP._halves(sector)[0]
     D = np.eye(len(J)) + (1 / h - 1) * (J @ J + J) / 2 + (h - 1) * (J @ J - J) / 2
     d = angle(sector)
-    return tuple(math.sqrt(x) for x in ST._table(roots, D @ M._modes(roots), d, EH._mb()._acts(d), float(EH._way_in_c())))
+    return tuple(math.sqrt(x) for x in ST._table(roots, D @ M._modes(roots), d, EH._mb()._acts(d), cs=RB.rows(d)))
 
 
 # ------------------------------------------------------------------------------------------------ Koide's relation, extended

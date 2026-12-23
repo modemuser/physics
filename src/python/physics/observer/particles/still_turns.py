@@ -202,9 +202,9 @@ def shares(sector: str) -> tuple[int, ...]:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
-def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: float = 1 / math.sqrt(2)) -> tuple[float, ...]:
+def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: float = 1 / math.sqrt(2), cs=None) -> tuple[float, ...]:
     """sum over the eight, or the turns given, of |C_S S C_S x|^2 on the opposite hand (fewer_put_ins); way, what each
-    way in C counts"""
+    way in C counts; or cs, a C for each turn (row_of_brackets.py)"""
     from physics.modem import kind as P
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import masses as MS
@@ -213,8 +213,8 @@ def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: flo
     own = N._columns(sorted(t for t in FP._three_generations()
                             if all(MS.is_mass(P.particle(r), P.particle(t)) for r in roots)))
     out = np.zeros((V.shape[1],) * 2, dtype=complex)
-    for S, both_ways in acts or _acts():
-        C = way * (both_ways + SO._generation_step(delta))
+    for i, (S, both_ways) in enumerate(acts or _acts()):
+        C = way * (both_ways + SO._generation_step(delta)) if cs is None else cs[i]
         one = own.T @ (C @ (S @ (C @ V)))
         out += one.conj().T @ one
     return tuple(np.maximum(np.sort(np.linalg.eigvalsh(out)), 0.0))

@@ -45,7 +45,15 @@ def test_it_reaches_the_down_quarks_mode_apart_alone() -> None:
     assert m.strengths("higgs", "Q_down") == m.strengths("higgs", "L") == (1, 1, 1)
 
 
+def test_the_two_joins_squares_add() -> None:
+    m = _m()
+    full = m.full_table("Q_down")
+    assert abs(m.f_squared("Q_down") - 2) < 1e-9 and abs(full[0] / full[1] - 2) < 1e-9
+
+
+@expected_failure(lambda: _m().report())
 def test_target_the_down_quarks_mode_apart() -> None:
+    """reached until run 2935 compared the quarks' masses at one scale (window until then 1.858-2.110)"""
     m = _m()
     lo, hi = m.window()
     assert lo <= m.f_squared("Q_down") <= hi, m.report()

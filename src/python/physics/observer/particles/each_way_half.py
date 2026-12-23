@@ -91,12 +91,16 @@ def _way_in_c() -> Fraction:
 
 @tick_cache()
 def masses_squared(sector: str, half: int = 0, way: Fraction | None = None) -> tuple[float, ...]:
+    """C as two brackets (row_of_brackets.py, run 2953); with a way given, as four ways added, each counting that"""
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import mode_apart as M
+    from physics.observer.particles import row_of_brackets as RB
     from physics.observer.particles import shift_order as SO
     from physics.observer.particles import still_turns as ST
     roots, d = FP._halves(sector)[half], SO.step_angle(sector)
-    return ST._table(roots, M._modes(roots), d, _mb()._acts(d), float(way or _way_in_c()))
+    if way is None:
+        return ST._table(roots, M._modes(roots), d, _mb()._acts(d), cs=RB.rows(d))
+    return ST._table(roots, M._modes(roots), d, _mb()._acts(d), float(way))
 
 
 @tick_cache()

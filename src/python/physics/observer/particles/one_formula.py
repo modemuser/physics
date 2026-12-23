@@ -16,7 +16,7 @@ In an observer's words, for every vector v of E8's lattice, a root or a body fus
     E = 6 |v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3,    p = -12 Y T3,    m^2 = E^2 - p^2,
 
 |v|^2 the number of roots' worth of length, b_3 colour (ONE-636 is the case |v|^2 = 2). A charged fermion's body is
-its left and right halves fused where E8 joins them (ONE-624). The phase of its generation wheel is the body's own
+its own left and right halves, equal in charge and colour, fused (own_halves.py, run 2943). The phase of its generation wheel is the body's own
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
@@ -215,19 +215,9 @@ def generation_values(name: str) -> set[tuple[int, int]]:
 
 @functools.lru_cache(maxsize=None)
 def bodies(sector: str) -> frozenset:
-    """(Y, T3, b_3, |v|^2, E, p) from the charges, of every left and right of a generation that E8 joins, fused"""
-    from physics.math import e8
-    from physics.observer.particles import lifted_wheel as LW
-    roots = {tuple(int(x) for x in r) for r in e8.ROOTS}
-    left, right = (LW.generation_roots(n) for n in LW.SECTORS[sector])
-    out = set()
-    for ls, rs in zip(left, right):
-        for a in ls:
-            for b in rs:
-                s, d = (tuple(x + k * y for x, y in zip(a, b)) for k in (1, -1))
-                if s in roots or d in roots:
-                    out.add((*charges(s), energy_from_charges(s), momentum_from_charges(s)))
-    return frozenset(out)
+    """(Y, T3, b_3, |v|^2, E, p) from the charges, of every particle's own two halves, fused (own_halves.py, run 2943)"""
+    from physics.observer.particles import own_halves as OH
+    return frozenset((*charges(s), energy_from_charges(s), momentum_from_charges(s)) for s in OH.fused(sector))
 
 
 def energy_momentum(sector: str) -> tuple[Fraction, Fraction]:

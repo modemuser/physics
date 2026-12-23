@@ -26,9 +26,9 @@ on even and on odd ticks of the body's day, multiplied, over the square of their
 WHICH. Electrons and down quarks have n = 1 on all three places k of the wheel; the up quarks n = 2 on the still place and,
 their one-mirror ways going to the two other generations, n = 1 on the two others.
 
-SO A MASS OF MATTER HANGS ON THREE THINGS: n, delta and k. Muon and charm quark have all three alike and one mass here; the
-clock of three, on which they differ, is nowhere in it. The measured masses differ, so something is missing, and it is
-not in the step.
+SO A MASS OF MATTER HANGS ON THREE THINGS: n, delta and k. Muon and charm quark agree in n and k; the clock of three, on which
+they differ, is in delta alone (own_halves.py, run 2943), and makes the charm quark a fifth heavier. The measured masses
+differ by more, so something is missing, and it is not in the step.
 
 Not said: whether the two empty places count both (two_in_one_go.py; the second loop passes one).
 """

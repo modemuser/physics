@@ -235,14 +235,10 @@ def energy_by_forces_error() -> float:
 
 # ------------------------------------------------------------------------------------------------ the shares
 
-@functools.lru_cache(maxsize=None)
 def _bodies(sector: str) -> tuple[Vec, ...]:
-    """left and right of a generation where E8 joins them, fused"""
-    from physics.observer.particles import lifted_wheel as LW
-    left, right = (LW.generation_roots(n) for n in LW.SECTORS[sector])
-    pairs = [(a, b) for ls, rs in zip(left, right) for a in ls for b in rs]
-    both = [(tuple(int(x + y) for x, y in zip(a, b)), tuple(int(x - y) for x, y in zip(a, b))) for a, b in pairs]
-    return tuple(s for s, d in both if s in _tb()._roots() or d in _tb()._roots())
+    """a particle's own two halves, fused (own_halves.py, run 2943)"""
+    from physics.observer.particles import own_halves as OH
+    return OH.fused(sector)
 
 
 def counted(sector: str) -> tuple[int, int]:

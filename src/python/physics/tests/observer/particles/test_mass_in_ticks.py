@@ -64,7 +64,7 @@ def test_a_step_is_a_quarter_turn_and_delta() -> None:
 def test_delta_is_the_two_kinds_of_tick() -> None:
     """the squares on even and on odd ticks, multiplied, over the square of their sum"""
     m = _m()
-    assert [m.delta(s) for s in SECTORS] == [Fraction(2, 9), Fraction(650, 2601), Fraction(2, 9)]
+    assert [m.delta(s) for s in SECTORS] == [Fraction(2, 9), Fraction(650, 2601), Fraction(12, 49)]
 
 
 # ---- the formula --------------------------------------------------------------------------------------------------------
@@ -84,10 +84,10 @@ def test_target_every_charged_fermion_has_a_mass_and_no_two_of_a_kind_the_same()
 
 
 def test_nothing_else_is_in_it() -> None:
-    """steps, delta and the place on the wheel: where these agree the masses do, muon and charm quark"""
+    """steps, delta and the place on the wheel: muon and charm quark have one mirror and one place, and differ by delta alone"""
     m = _m()
-    assert m.what_a_mass_hangs_on("leptons", 1) == m.what_a_mass_hangs_on("up", 1)
-    assert abs(m.masses("leptons")[1] - m.masses("up")[1]) < TOL
+    (n, d, k), (n_up, d_up, k_up) = (m.what_a_mass_hangs_on(s, 1) for s in ("leptons", "up"))
+    assert (n, k) == (n_up, k_up) and (d, d_up) == (Fraction(2, 9), Fraction(12, 49))
 
 
 def main() -> int:

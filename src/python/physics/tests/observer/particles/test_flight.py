@@ -109,7 +109,8 @@ def test_target_about_m_t_corners_in_a_time_t() -> None:
 def test_the_days_two_kinds_of_ticks_are_flights_out_and_back() -> None:
     """a walker at the body's speed p/E flies out longer than back by its even ticks over its odd ones"""
     m = _m()
-    assert {s: m.out_over_back_by_the_day(s) for s in SECTORS} == {"leptons": 2, "down": Fraction(26, 25), "up": 2}
+    assert {s: m.out_over_back_by_the_day(s) for s in SECTORS} == {"leptons": 2, "down": Fraction(26, 25),
+                                                                "up": Fraction(4, 3)}
     assert all(m.out_over_back_misses(s) < 1e-9 for s in SECTORS)
 
 

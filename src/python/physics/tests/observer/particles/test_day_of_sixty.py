@@ -54,7 +54,7 @@ def test_the_shares_of_a_days_places() -> None:
 
 
 def test_a_day_closes_and_turns_by_delta() -> None:
-    """with E9's own size of the shift, no factor free; also as matrices"""
+    """each quarter's ticks gathered first; with E9's own size of the shift, no factor free; also as matrices"""
     m, f = _m(), _f()
     for s in SECTORS:
         assert m.day(s) == ((0, 0), f.phase(s)) and m.as_matrices_error(s) < 1e-9
@@ -68,7 +68,7 @@ def test_in_the_ticks_own_order_the_day_closes_too() -> None:
 
 @expected_failure(lambda: _m().report_order())
 def test_target_the_ticks_own_order_turns_by_delta() -> None:
-    """then nothing would be put in by gathering a place's ticks"""
+    """Weyl's turn is an area; the central equation has the areas of all pairs, squared (test_pairs_of_ticks)"""
     for s in SECTORS:
         assert {turn for _, turn in _m().in_the_ticks_order(s)} == {_f().phase(s)}, _m().report_order()
 

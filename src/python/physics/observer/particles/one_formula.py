@@ -117,7 +117,7 @@ size and a turn, takes J to R, and delta sees neither. A tick is the mirrors and
 
 The shift itself is E9's bracket (day_of_sixty.py, run 2930): a state at the place z of the coil shifts every still
 direction by its own root. Names since that run: thirty ticks are a frame, sixty a day, when every state is back; above,
-'day' is still the thirty. Over the sixty the shares alpha/2, i omega/2, -alpha/2, -i omega/2 close and turn by delta.
+'day' is still the thirty. Over the sixty its shifts close.
 It steps one frame at a time (one_frame.py, run 2931): a tick reaches two at most, and with two it does not come back.
 
 What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute with all twenty mirrors and with P, and an X
@@ -126,7 +126,10 @@ positron and three down quarks are the corners of a regular tetrahedron, the cha
 
 Put in: half a mirror and one step, there and back, a way one over the number of ways; one mirror acts once more beside the day, one
 direction stays still and colour's turn survives; what acts spares what this loop leaves still, colour and the generations'
-step: that mirror, and every such turn, no stretch; a body counts at each place of its day by its ticks' squares.
+step: that mirror, and every such turn, no stretch; a tick counts by its length squared, two ticks by their area squared.
+
+Delta (pairs_of_ticks.py, run 2949): the ticks one by one give E, two by two m^2/4, both in x^2 - E x + m^2/4, and delta is the
+second over E^2. No order of the ticks, no gathering; the path round the coil (day_of_sixty.py) is not used any more.
 
 That mirror (half_loop.py, run 2936): of the five alike one leaves the generations' step still, the electron's own,
 on the ring's two places without a generation. Half this loop, twelve ticks, takes every left up quark to its own right half,
@@ -160,8 +163,8 @@ PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the gene
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",
-                           "a tick, of the day or of the second loop, counts by how far it moves the state, squared, all ticks at one "
-                           "place of the coil together",
+                           "a tick, of the day or of the second loop, counts by how far it moves the state, squared, and two "
+                           "ticks by the area they span, squared",
                            "no place in use is told from another (it stands where 'the three observed generations' stood)",
                            "two turns that commute act as one; the generation step's own is counted in C")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",

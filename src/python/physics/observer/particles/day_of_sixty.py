@@ -29,12 +29,12 @@ nought, and the turn is alpha omega <r, r>/2: delta for matter. Each frame adds 
 frame's shift is minus the first's, there and back. One frame alone leaves the state shifted.
 
 In the ticks' own order the sixty go round fifteen times: that path closes too, and its turn is not delta, 10/243 or
-2/243 for an electron where delta is 2/9 (in_the_ticks_order, 23 Dec). So the gathering is put in, and with it delta: a
-product of two shares.
+2/243 for an electron where delta is 2/9 (in_the_ticks_order, 23 Dec). The central equation takes neither path: its
+step turns by a count over pairs of ticks, which has no order (pairs_of_ticks.py, run 2949).
 
-Put in: that a body counts at each place by its ticks' squares, all ticks of one place together. One frame at a time
-along the stack is what is left when a tick's reach, two frames, meets the return: an even number of frames at a time
-does not come back (one_frame.py, run 2931).
+Put in, for the path alone: that a body counts at each place by its ticks' squares, all ticks of one place together.
+One frame at a time along the stack is what is left when a tick's reach, two frames, meets the return: an even number
+of frames at a time does not come back (one_frame.py, run 2931).
 """
 from __future__ import annotations
 
@@ -225,12 +225,14 @@ def two_frames(sector: str) -> tuple[tuple[Left, Fraction], tuple[Left, Fraction
 
 
 def step(r, sector: str):
-    """a day's shift by r, as shift_order writes it; half a frame on the part of r on the clock of two is turned over
-    (flipping_step.py, run 2944)"""
+    """a day's shift by r, as shift_order writes it, its turn from the pairs of ticks (pairs_of_ticks.py, run 2949); half a
+    frame on the part of r on the clock of two is turned over (flipping_step.py, run 2944)"""
     from physics.observer.particles import flipping_step as FS
     from physics.observer.particles import shift_order as SO
-    (q, p), turn = day(sector, length=SO._inner(r, FS.partner(r)))
-    return SO._scaled(q, r), SO._scaled(p, r), turn
+    from physics.observer.particles import pairs_of_ticks as PT
+    if not PT.closes(sector):
+        raise ValueError("a day leaves the state shifted")
+    return SO._nought(r), SO._nought(r), PT.turn(sector, length=SO._inner(r, FS.partner(r)))
 
 
 def as_matrices_error(sector: str, levels: int = 40) -> float:              # number: the cut

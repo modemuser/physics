@@ -13,7 +13,8 @@ steady part does not, so each kind of tick is one square, E +- p = 10 c^2 + 6 r^
 N is what the twenty mirrors of the central equation turn; they are the second loop's ticks. It has nothing of the clock of
 three, so gluons have no mass, and nothing where sqrt5 w = -sqrt3 s, which is the photon: 3 parts of 8 on the clock of two.
 The electric charge is not in it; an observer finds it as what N leaves out. Of the twenty eight are still under the
-generations' step, and a carrier's m^2 is 8/20 of N: W 4, Z 32/5, their quotient 5/8.
+generations' step, and a carrier's m^2 was 8/20 of N, W 4, Z 32/5; without the
+quarter turns that lead onto matter (one_spin.py, run 2948) it is 6/20, W 3, Z 24/5, their quotient 5/8.
 
 So the ticks of the day give energy and those of the second loop mass. A gluon has E = 20 and no mass: energy is no part of
 a mass, nor a factor in it, being the same in every generation.
@@ -223,12 +224,13 @@ def _still_share() -> Fraction:
 
 def carriers_by_the_clocks() -> dict[str, Fraction]:
     """m^2 at A = 1; a direction that stays still is moved by both ends of a mirror, 2 N/|q|^2"""
-    out = {}
+    from physics.observer.particles import one_spin as OS
+    share, out = _still_share() * OS.kept_share(), {}
     for n in ("W", "gluon"):
         (x,) = count_of_name(n)
-        out[n] = _still_share() * x
+        out[n] = share * x
     for n, q in _still_directions().items():
-        out[n] = _still_share() * Fraction(float(2 * mass_by_clocks(q)[0] / (q @ _form() @ q))).limit_denominator(1000)
+        out[n] = share * Fraction(float(2 * mass_by_clocks(q)[0] / (q @ _form() @ q))).limit_denominator(1000)
     return out
 
 

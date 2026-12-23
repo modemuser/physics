@@ -37,10 +37,11 @@ def _f():
 # ---- the count ----------------------------------------------------------------------------------------------------------
 
 def test_target_matter_counts_as_the_carriers_do() -> None:
-    """quarter turns squared: one for a swap by one mirror, two for a swap by two, four in all for the W"""
+    """quarter turns squared: one for a swap by one mirror, two for a swap by two, one for each of the W's
+    turns that count, three (test_one_spin, run 2948)"""
     c = _c()
     assert {s: c.of_the_swaps(s) for s in SECTORS} == {"leptons": {1}, "down": {1}, "up": {1, 2}}
-    assert abs(_f().carrier_masses()["W"] ** 2 - 4) < TOL
+    assert abs(_f().carrier_masses()["W"] ** 2 - 3) < TOL
 
 
 def test_the_count_is_the_number_of_mirrors_on_the_way() -> None:

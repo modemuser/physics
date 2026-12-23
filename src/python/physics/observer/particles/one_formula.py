@@ -3,7 +3,7 @@
 In the machine's own parts (by_the_clocks.py, run 2941), w on the clock of two, c of three, r of five (the ring), s steady:
 
     over the day's ticks           E = 15 w^2 + 10 c^2 + 6 r^2 + s^2,    p = 2 sqrt15 w s,
-    over the second loop's ticks   N = 8 r^2 + (sqrt5 w + sqrt3 s)^2,    a carrier's m^2 = A^2 8/20 N,
+    over the second loop's ticks   N = 8 r^2 + (sqrt5 w + sqrt3 s)^2,    a carrier's m^2 = A^2 6/20 N,
 
 and matter's (mass_in_ticks.py, run 2942), n = N(left half - right half)/16 mirrors from one half to the other,
 T = 2 cos(delta + k/3) the generations' step on place k of the wheel, delta the squares on even and on odd ticks
@@ -33,7 +33,9 @@ wheel is the body's own mass over its energy, and the three masses are the wheel
 S is what the twenty mirrors that spare photon and gluons make and the generation step P leaves still: two of them,
 and six sums of three, k = (k_1 + k_2 + k_3)/sqrt3, each a mirror again (still_turns.py, run 2935). One of the eight
 joins a left state to its one right state; the up quarks' is the sum of the three left neutrinos', J on their three
-generation modes, so from the eight their masses are b_1^2, b_2^2 and nought, b the wheel's. W and Z have 1 and 8/5 from four.
+generation modes, so from the eight their masses are b_1^2, b_2^2 and nought, b the wheel's. W and Z have 1 and 8/5 from four,
+one of which leads onto the electron and the neutrino and does not count, a mass joining two states of one spin (one_spin.py,
+run 2948): W 3, Z 24/5.
 
 Two of the eight that commute act as one (two_in_one_go.py, run 2939), but for the generation step's own, which stands in C.
 A step to an empty place and the weak turn on the same places do, for either empty place, and take a left up quark to its own
@@ -162,6 +164,7 @@ PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the gene
                            "no place in use is told from another (it stands where 'the three observed generations' stood)",
                            "two turns that commute act as one; the generation step's own is counted in C")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
+                                  "a mass joins two states of one spin (Wigner 1939)",
                                   "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)")
 SECTORS = ("leptons", "down", "up")
 
@@ -401,14 +404,15 @@ def report_scales() -> str:
 
 
 def carrier_masses() -> dict[str, float]:
-    """the carriers' m at A = 1, their quarter turns under the eight still turns and the turn by the charge"""
-    from physics.observer.particles import still_turns as ST
-    return {n: math.sqrt(x) for n, x in ST.carriers_squared().items()}
+    """the carriers' m at A = 1, their quarter turns under the eight still turns, those that lead onto matter not
+    counted (one_spin.py, run 2948), and the turn by the charge"""
+    from physics.observer.particles import one_spin as OS
+    return {n: math.sqrt(x) for n, x in OS.carriers_squared().items()}
 
 
 def report_top() -> str:
-    return (f"at A = 1 the top {masses('up')[-1]:.3f}, the W {carrier_masses()['W']:.0f}; twice cos(3 delta/2) C^2, and neither "
-            "is above one, so no delta lifts the top over the W")
+    return (f"at A = 1 the top {masses('up')[-1]:.3f}, the W {carrier_masses()['W']:.3f}; the top is twice "
+            "cos(3 delta/2) C^2, so at most 2")
 
 
 @tick_cache()

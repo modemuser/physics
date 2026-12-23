@@ -101,7 +101,7 @@ def test_the_equation_uses_them() -> None:
         assert max(abs(64 * x * x - left * y) for x, y in zip(f.masses(s), m.masses_squared(s))) < TOL, s
     c = f.carrier_masses()
     assert abs(c["W"] ** 2 / c["Z"] ** 2 - 5 / 8) < TOL and c["photon"] == c["gluon"] == 0
-    assert abs(c["W"] ** 2 - float(m.carriers_squared()["W"])) < TOL
+    assert abs(4 * c["W"] ** 2 - 3 * float(m.carriers_squared()["W"])) < TOL   # one of four leads onto matter (test_one_spin)
 
 
 def main() -> int:

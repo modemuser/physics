@@ -82,7 +82,7 @@ def test_matter_is_a_quarter_as_heavy_and_no_ratio_among_it_moves() -> None:
     for s in SECTORS:
         assert max(abs(4 * x - y) for x, y in zip(F.masses(s), m.masses_at(s, Fraction(1, 2)))) < TOL, s
     c = F.carrier_masses()
-    assert c["photon"] == c["gluon"] == 0 and abs(c["W"] - 2) < TOL
+    assert c["photon"] == c["gluon"] == 0 and abs(c["W"] ** 2 - 3) < TOL   # W 3 since run 2948
 
 
 def main() -> int:

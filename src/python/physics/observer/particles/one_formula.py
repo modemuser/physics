@@ -100,6 +100,10 @@ That mirror (half_loop.py, run 2936): of the five alike one leaves the generatio
 on the ring's two places without a generation. Half this loop, twelve ticks, takes every left up quark to its own right half,
 the still mode too. How a turn counts that comes once in a loop is not said, so it is no term here and m_u is nought.
 
+Between two swaps a body is light (flight.py, run 2937). On E9 one mirror takes a left electron or down quark to its own right
+half n frames on, for every n; no frame is told from another, so every wait counts alike, and the sum over all of them
+is Dirac's walk. The turn a step, mu, stays the scale A: the stack prefers no wait.
+
 First and second count (whole_body.py, run 2933). The ticks added up are the charges: -6 Y over the day, -30 T3 even less odd,
 -12 Q over the second loop; squared they are how far the day moves the body (hub_ticks.py). Up, up, down in three colours, both
 halves of each, are minus the electron's body: E, p and delta = 2/9 are the whole proton's, not its quarks'.

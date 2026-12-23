@@ -131,6 +131,12 @@ What C cannot see (tetrahedron.py, run 2932): the gluons and the six X commute w
 takes an electron to its generation's down quark. So the two have one C but for delta, which the ticks give. A generation's
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
+Where E, p and m come from (four_polygons.py, run 2960): a state sits on k corners of a two-gon, a triangle and a pentagon,
+each of the length k (p - k)/p, and has a steady part n^2/30; the whole number n, six times the hypercharge, says all, the
+corners being its rests by 2, 3 and 5. E = 30 (two-gon/2 + triangle/3 + pentagon/5 + n^2/900), p = n on a corner of the two-
+gon and nought off it, m^2 = E^2 - p^2. The mirror that makes mass stands on two of the pentagon's five corners and leaves
+three generations.
+
 Put in, two (runs 2958 and 2959): nothing is told apart that the machine does not tell apart, no place, mirror, way, sense
 or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The first
 says what must read alike, the second takes the nearest that does (nearest_point.py). So a tick is its nine nearest mirrors

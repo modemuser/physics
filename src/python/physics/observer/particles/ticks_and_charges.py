@@ -5,7 +5,8 @@ One row of whole numbers, a body's value g(t) = <v, a(t)> at each tick, and ever
     hypercharge       Y  = -1/6  sum of g over the day's thirty ticks,
     weak charge       T3 = +-1/30 (even ticks less odd ticks),
     electric charge   Q  = -1/12 sum of g over the second loop's twenty-four ticks  =  T3 + Y,
-    energy            E  = sum of g^2 = 6|v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3 = the size of the body's state of E9,
+    energy            E  = 30 (two-gon/2 + triangle/3 + pentagon/5 + n^2/900), n = 6 |Y| (four_polygons.py)
+                         = sum of g^2 = 6|v|^2 - 6 Y^2 + 18 T3^2 + 4 b_3 = the size of the body's state of E9,
     momentum          p  = even g^2 less odd g^2 = -12 Y T3,
     mass              m^2 = E^2 - p^2 = 4 (even g^2)(odd g^2), pairs of ticks at right angles,
     generations       delta = (m/2E)^2, the chance of an even and then an odd tick (shared_turns.py).
@@ -73,21 +74,25 @@ def q_is_t3_and_y() -> bool:
 
 def energies() -> dict[str, np.ndarray]:
     from physics.observer.particles import by_the_clocks as BC
+    from physics.observer.particles import four_polygons as FP
     from physics.observer.particles import ticks_on_the_coil as TC
     BM, F, vs = _pt()._bm(), _f(), _all()
     return {"ticks": np.array([sum(x * x for x in _loop("day", v)) for v in vs], dtype=float),
             "charges": np.array([float(F.energy_from_charges(v)) for v in vs]),
             "clocks": BC.energy_by_clocks(np.array(vs, dtype=float)),
             "frames": (np.abs(TC._on_the_frames(TC._frame())) ** 2).sum(axis=1),
-            "matrix": np.array([float(BM._trace(BM.matrix(v))) for v in vs])}
+            "matrix": np.array([float(BM._trace(BM.matrix(v))) for v in vs]),
+            "polygons": np.array([float(FP.energy(v)) for v in vs])}
 
 
 def masses_squared() -> dict[str, np.ndarray]:
+    from physics.observer.particles import four_polygons as FP
     BM, F, vs = _pt()._bm(), _f(), _all()
     return {"energy and momentum": np.array([F.energy(v) ** 2 - F.momentum(v) ** 2 for v in vs], dtype=float),
             "pairs of ticks": np.array([4 * _pt().pairs(v) for v in vs], dtype=float),
             "charges": np.array([float(F.energy_from_charges(v) ** 2 - F.momentum_from_charges(v) ** 2) for v in vs]),
-            "matrix": np.array([4 * float(BM._det(BM.matrix(v))) for v in vs])}
+            "matrix": np.array([4 * float(BM._det(BM.matrix(v))) for v in vs]),
+            "polygons": np.array([float(FP.energy(v) ** 2 - FP.momentum_squared(v)) for v in vs])}
 
 
 def spread(said: dict[str, np.ndarray]) -> float:

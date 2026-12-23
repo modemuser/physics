@@ -26,16 +26,17 @@ def test_target_electric_charge_is_weak_and_hypercharge() -> None:
     assert _m().q_is_t3_and_y()
 
 
-def test_target_one_energy_said_five_ways() -> None:
-    """ticks squared, charges, clocks, frames of E9, the trace of the body's matrix"""
+def test_target_one_energy_said_six_ways() -> None:
+    """ticks squared, charges, clocks, frames of E9, the trace of the body's matrix; since run 2960 the four polygons"""
     m = _m()
-    assert set(m.energies()) == {"ticks", "charges", "clocks", "frames", "matrix"} and m.spread(m.energies()) < 1e-9
+    assert set(m.energies()) == {"ticks", "charges", "clocks", "frames", "matrix", "polygons"}
+    assert m.spread(m.energies()) < 1e-9
 
 
-def test_target_one_mass_said_four_ways() -> None:
+def test_target_one_mass_said_five_ways() -> None:
     """E^2 - p^2, pairs of ticks at right angles, the charges, the determinant"""
     m = _m()
-    assert set(m.masses_squared()) == {"energy and momentum", "pairs of ticks", "charges", "matrix"}
+    assert set(m.masses_squared()) == {"energy and momentum", "pairs of ticks", "charges", "matrix", "polygons"}
     assert m.spread(m.masses_squared()) < 1e-6
 
 

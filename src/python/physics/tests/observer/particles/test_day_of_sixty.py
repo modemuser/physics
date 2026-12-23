@@ -14,7 +14,7 @@ import importlib
 import sys
 from fractions import Fraction
 
-from physics.tests.targets import run_module
+from physics.tests.targets import expected_failure, run_module
 
 SECTORS = ("leptons", "down", "up")
 
@@ -58,6 +58,19 @@ def test_a_day_closes_and_turns_by_delta() -> None:
     m, f = _m(), _f()
     for s in SECTORS:
         assert m.day(s) == ((0, 0), f.phase(s)) and m.as_matrices_error(s) < 1e-9
+
+
+def test_in_the_ticks_own_order_the_day_closes_too() -> None:
+    """sixty shifts, one a tick, none gathered (23 Dec)"""
+    for s in SECTORS:
+        assert all(closes for closes, _ in _m().in_the_ticks_order(s)), s
+
+
+@expected_failure(lambda: _m().report_order())
+def test_target_the_ticks_own_order_turns_by_delta() -> None:
+    """then nothing would be put in by gathering a place's ticks"""
+    for s in SECTORS:
+        assert {turn for _, turn in _m().in_the_ticks_order(s)} == {_f().phase(s)}, _m().report_order()
 
 
 def test_a_frame_alone_does_not() -> None:

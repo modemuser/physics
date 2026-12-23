@@ -24,11 +24,17 @@ In a day a body stands at the four quarters of the coil, one_plane, with its tic
 
     alpha/2,  i omega/2,  -alpha/2,  -i omega/2.
 
-They add up to nought, and the turn is alpha omega <r, r>/2: delta for matter. Each frame adds half of it, and the second
+All ticks that stand at one quarter are gathered first, and the day goes round the coil once. The shares add up to
+nought, and the turn is alpha omega <r, r>/2: delta for matter. Each frame adds half of it, and the second
 frame's shift is minus the first's, there and back. One frame alone leaves the state shifted.
 
-Put in: that a body counts at each place by its ticks' squares. One frame at a time along the stack is what is left when a
-tick's reach, two frames, meets the return: an even number of frames at a time does not come back (one_frame.py, run 2931).
+In the ticks' own order the sixty go round fifteen times: that path closes too, and its turn is not delta, 10/243 or
+2/243 for an electron where delta is 2/9 (in_the_ticks_order, 23 Dec). So the gathering is put in, and with it delta: a
+product of two shares.
+
+Put in: that a body counts at each place by its ticks' squares, all ticks of one place together. One frame at a time
+along the stack is what is left when a tick's reach, two frames, meets the return: an even number of frames at a time
+does not come back (one_frame.py, run 2931).
 """
 from __future__ import annotations
 
@@ -38,7 +44,7 @@ from fractions import Fraction
 
 import numpy as np
 
-PUT_IN: tuple[str, ...] = ("a body counts at each place of its day by its ticks' squares",)
+PUT_IN: tuple[str, ...] = ("a body counts at each place of its day by its ticks' squares, all ticks of one place together",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Left = tuple[Fraction, Fraction]                                           # what is left of the shift, in q and in p
 
@@ -189,6 +195,21 @@ def _path(shares, frames: int = 1, length: int = 2, start: int = 0) -> tuple[Lef
 
 def day(sector: str, frames: int = 1, length: int = 2) -> tuple[Left, Fraction]:
     return _path(places(sector), frames, length)
+
+
+def in_the_ticks_order(sector: str) -> set[tuple[bool, Fraction]]:
+    """(does it close, the turn), a body each: every tick a shift of its own, one after the other, none gathered"""
+    out, many = set(), names()["day"]
+    for v in _bm()._ht()._bodies(sector):
+        g = _bm()._ht().values(v)
+        squares = [Fraction(g[t % len(g)] ** 2) for t in range(many)]
+        left, turn = _path([x / sum(squares) for x in squares])
+        out.add((not any(left), turn))
+    return out
+
+
+def report_order() -> str:
+    return "; ".join(f"{s} {sorted(str(t) for _, t in in_the_ticks_order(s))}" for s in ("leptons", "down", "up"))
 
 
 def frame_alone(sector: str) -> tuple[Left, Fraction]:

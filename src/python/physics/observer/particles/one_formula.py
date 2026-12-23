@@ -160,7 +160,8 @@ PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the gene
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
                            "three survives; what acts spares that direction, colour and the generations' step: that "
                            "mirror, and every such turn, no stretch",
-                           "a tick, of the day or of the second loop, counts by how far it moves the state, squared",
+                           "a tick, of the day or of the second loop, counts by how far it moves the state, squared, all ticks at one "
+                           "place of the coil together",
                            "no place in use is told from another (it stands where 'the three observed generations' stood)",
                            "two turns that commute act as one; the generation step's own is counted in C")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",

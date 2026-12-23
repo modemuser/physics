@@ -35,6 +35,8 @@ In the record (ONE-666).
 
 ## Slips
 
+Found on 23 Dec: the four shares gather all ticks of one quarter, and neither the notes nor the put-in said so. In the ticks' own order the path closes and turns by 10/243 or 2/243 for an electron, not by 2/9.
+
 Runs 2919 to 2929 had a shift sqrt2 too short in q and in p and one frame instead of a day; the two made up for each other,
 and delta was right. The minus sign after thirty ticks was told as a fact of E8 (ONE-664): it is so for the equation's
 seven mirrors. With all nine the states are back after thirty or after sixty, by the place of the closing mirror on the

@@ -9,10 +9,15 @@ its left and right halves fused where E8 joins them (ONE-624). The phase of its 
 mass over its energy, and the three masses are the wheel's (ONE-629):
 
     delta = m^2 / (4 E^2) = 1 / (4 cosh^2 phi),
-    m^2 = A^2 (sum over the twenty mirrors S of n_S(x)^2 + n_T(x)^2),
+    m^2 = A^2 (sum over the eight still turns S of n_S(x)^2 + n_T(x)^2),
     n_S(x) = |C S C x| on matter, onto the opposite hand; the quarter turns S makes on a carrier,
     n_T(x) = the quarter turns one whole turn by the charge leaves over, on a carrier,
     sqrt2 C = (S^1/2 + S^-1/2) + (e^(i delta) P + e^(-i delta) P^-1),
+
+S is what the twenty mirrors that spare photon and gluons make and the generation step P leaves still: two of them,
+and six sums of three, k = (k_1 + k_2 + k_3)/sqrt3, each a mirror again (still_turns.py, run 2935). One of the eight
+joins a left state to its one right state; the up quarks' is the sum of the three left neutrinos', J on their three
+generation modes, so their masses are b_1^2, b_2^2 and nought, b the wheel's. W and Z have 1 and 8/5 from four.
 
 C is half the state's own mirror and one step of the generations, each there and back, each counted once (half_mirror.py,
 run 2918). Half a mirror there and back is sqrt2 on what the mirror moves, so on all charged matter
@@ -21,13 +26,13 @@ m_W = m_Z cos(theta_W): C stands on matter only.
 
 u = p/E = tanh phi the modem's Mercator. Everything that acts is a mirror or a turn (runs 2912, 2913). P, the generation
 cycle, is two mirrors in roots without charge; K = P + P^-1 and J = (P - P^-1)/(i sqrt3) are 2, -1, -1 and 0, 1, -1 on
-its modes. The mirrors S are all of E8's that spare the photon and the gluons, twenty of 120
+its modes. The mirrors are all of E8's that spare the photon and the gluons, twenty of 120
 (all_mirrors.py, run 2915). Four of them, the Higgs's, join a charged state to its own other half: one takes every left
 lepton and down quark to its own right half, three, one a generation, take each left up quark to two right ones
-(higgs_mirror.py). On matter the part of C S C x on the state's own other half counts; on the leptons and the down
+(higgs_mirror.py); only the three's sum is still. On matter the part of C S C x on the state's own other half counts; on the leptons and the down
 quarks that is sqrt(m) = A' (1 + sqrt2 cos(delta + 2 pi k/3)). A carrier has no halves, no C, and m^2 is its quarter
-turns squared: nought on the photon and the gluons; 1 on the W and 8/5 on the Z for each of the ten mirrors in roots
-with hypercharge. T, one whole turn by the charge, commutes with all twenty mirrors and brings every whole charge back;
+turns squared: nought on the photon and the gluons; 1 on the W and 8/5 on the Z for each of the four turns made of
+mirrors in roots with hypercharge. T, one whole turn by the charge, commutes with all twenty mirrors and brings every whole charge back;
 the carriers X of charge 4/3, which no mirror moves, it leaves a third of a turn on, 16/9. The W allows no other angle
 (charge_turn.py, run 2916). So nothing is massless but the photon and eight gluons. T takes no state to its other half
 and changes no mass of matter. The charges give delta; A is not given. delta is a turn in radians because it is made at
@@ -37,8 +42,8 @@ alpha omega = delta, the step back -delta (shift_order.py, run 2919).
 Where a mass lands is one rule for charged and neutral, the textbook's: C S C x counts on the opposite hand, among the
 three observed generations, their opposites and the steps between them (fewer_put_ins.py, run 2920). For an electron or
 a quark that is its own other half, and the left and the right half have one mass; for a neutrino its antineutrino and
-the two steps, its partners (neutrino_mirror.py, run 2914). That the mirrors' counts add is no choice: the twenty close
-to so(5) + so(5), and sum n_S^2 is its one invariant.
+the two steps, its partners (neutrino_mirror.py, run 2914). The twenty close to so(5) + so(5), the eight to so(4) and two
+turns that commute with all, the generation step's own and the up quarks' join.
 
 No mirror is named: in E8 with whole numbers a direction is a turn or a stretch, the turns are the 120 mirrors', and those
 that commute with the charge and the gluons are the twenty (only_turns.py, run 2921). T is colour's own centre, the order
@@ -88,8 +93,8 @@ takes an electron to its generation's down quark. So the two have one C but for 
 positron and three down quarks are the corners of a regular tetrahedron, the charges their heights.
 
 Put in: half a mirror and one step, there and back, count once each; one mirror acts once more beside the day, one
-direction stays still and colour's turn survives, and every turn that spares what this loop leaves still and colour acts,
-no stretch does; a body counts at each place of its day by its ticks' squares.
+direction stays still and colour's turn survives, and every turn that spares what this loop leaves still, colour and the
+generations' step acts, no stretch does; a body counts at each place of its day by its ticks' squares.
 
 First and second count (whole_body.py, run 2933). The ticks added up are the charges: -6 Y over the day, -30 T3 even less odd,
 -12 Q over the second loop; squared they are how far the day moves the body (hub_ticks.py). Up, up, down in three colours, both
@@ -105,9 +110,12 @@ import functools
 import math
 from fractions import Fraction
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",
                            "one mirror acts once more beside the day, one direction stays still and colour's turn of "
-                           "three survives; every turn that spares that direction and colour acts, no stretch",
+                           "three survives; every turn that spares that direction, colour and the generations' step "
+                           "acts, no stretch",
                            "a tick counts by how far it moves the body (half the length squared)")
 BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
 SECTORS = ("leptons", "down", "up")
@@ -306,9 +314,9 @@ def masses_as_element(sector: str) -> list[float]:
 
 
 def masses(sector: str) -> list[float]:
-    """the three masses at A = 1, the Higgs four mirrors, sorted"""
-    from physics.observer.particles import fewer_put_ins as FP
-    return [math.sqrt(x) for x in FP.masses_squared(sector)]
+    """the three masses at A = 1, over the eight still turns, sorted"""
+    from physics.observer.particles import still_turns as ST
+    return [math.sqrt(x) for x in ST.masses_squared(sector)]
 
 
 def ratios(sector: str) -> tuple[float, float]:
@@ -358,9 +366,29 @@ def report_scales() -> str:
 
 
 def carrier_masses() -> dict[str, float]:
-    """the carriers' m at A = 1, their quarter turns under all twenty mirrors and the turn by the charge"""
-    from physics.observer.particles import charge_turn as CT
-    return {n: math.sqrt(x) for n, x in CT.carriers_squared().items()}
+    """the carriers' m at A = 1, their quarter turns under the eight still turns and the turn by the charge"""
+    from physics.observer.particles import still_turns as ST
+    return {n: math.sqrt(x) for n, x in ST.carriers_squared().items()}
+
+
+@tick_cache()
+def _heaviest_neutrino_and_electron() -> tuple[float, float]:
+    """m at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
+    from physics.math import alphabet
+    from physics.observer.particles import still_turns as ST
+    steps = 60                                                              # number: a grid over the full turn
+    angles = [float(alphabet.turn()) * k / steps for k in range(steps)]
+    return math.sqrt(min(ST.neutrinos_squared(d)[-1] for d in angles)), masses("leptons")[0]
+
+
+def neutrinos_lighter_than_the_electron() -> bool:
+    nu, e = _heaviest_neutrino_and_electron()
+    return nu < e
+
+
+def report_neutrinos() -> str:
+    nu, e = _heaviest_neutrino_and_electron()
+    return f"at one A the heaviest neutrino has m at least {nu:.3g} at any angle, the electron {e:.3g}"
 
 
 def report_carriers() -> str:

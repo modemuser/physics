@@ -89,6 +89,16 @@ def test_one_scale_running_keeps_ratios_for_a_common_scale() -> None:
         assert math.isclose(a[q] / a["t"], b[q] / b["t"], rel_tol=1e-12), q
 
 
+def test_target_measured_quarks_run_with_the_measured_strong_coupling() -> None:
+    """Target (PDG 2024, review 9, eq. 9.25, data.pdg.review('alpha_s_mz')): a measured mass is taken to another scale
+    with the measured alpha_s(M_Z), not with the package's own 1/10 (run 2935)"""
+    from physics.observer.particles import quark_colour as C
+    mz, pdg = M.mass("S044").value, M.review("alpha_s_mz")
+    assert math.isclose(1 / K.inverse_alpha_s(mz, C.thresholds()), pdg.value, rel_tol=1e-12)
+    assert C.masses_at(mz) == K.common_scale_masses()
+    assert float(1 / C.strong_anchor()[1]) != pdg.value                     # the package's own is still a prediction
+
+
 def test_candidates_counted() -> None:
     """12 delta candidates (four u, each times 1/3, 1 and 3: the hop, the tick, the ring of nine) and 7 r candidates
     (r^2 = 2p with p = (1 +- u)/2, a hop share equal to a share of the holon)."""
@@ -100,8 +110,8 @@ def test_candidates_counted() -> None:
 
 def test_the_hits_at_two_standard_deviations() -> None:
     """The verdict at two standard deviations (errors from the PDG errors only), every triple and both scales: 15
-    verdicts. The leptons hit sigma_e sigma_o(1/3) and r = 1 (the control). Of the quark triples, (-s, c, b) at one scale
-    has r within 1.1 sigma of r^2 = 1 + 1/19 (it leaves at the chronons' stronger alpha_s, see lab notes). The ladder's
+    verdicts. The leptons hit sigma_e sigma_o(1/3) and r = 1 (the control). The waterfall (-s, c, b) at one scale
+    had r at r^2 = 1 + 1/19 with the package's own alpha_s = 1/10, before run 2935. The ladder's
     nearest candidates: sigma_e sigma_o(1/3)/3 = 2/27 for the up triple's delta, r(+1/5) (r^2 = 6/5, Q = 11/15, the lepton
     doublet's u) for the down triple's r. The up and down triples on the ladder are the targets
     test_the_quark_angles_come_from_the_ladder and test_the_quark_radii_come_from_the_ladder."""
@@ -109,8 +119,6 @@ def test_the_hits_at_two_standard_deviations() -> None:
     assert len(v) == 15
     assert v["leptons", "quoted"]["delta"] == ["sigma_e sigma_o(1/3)"], v["leptons", "quoted"]
     assert v["leptons", "quoted"]["r"] == ["r(0)"]
-    assert v["minus_strange_charm_bottom", "common"]["r"] == ["r(+1/19)"]
-    assert abs(v["minus_strange_charm_bottom", "common"]["nearest_r"][1]) < 1.1
     for scale in ("quoted", "common"):
         assert v["up", scale]["nearest_delta"][0] == "sigma_e sigma_o(1/3)/3"
         assert v["down", scale]["nearest_r"][0] == "r(+1/5)"
@@ -124,8 +132,8 @@ def _family_triples_hit(what: str) -> dict[str, bool]:
 
 
 @expected_failure("no quark triple's delta is within 2 sigma of a ladder candidate on any branch or scale; nearest, "
-                  "the up triple at the quoted scales 2.7 sigma from (2/9)/3 = 2/27, and 88 sigma at one scale "
-                  "(run 2570)")
+                  "the up triple at the quoted scales 2.7 sigma from (2/9)/3 = 2/27, and 114 sigma at one scale "
+                  "(runs 2570, 2935)")
 def test_the_quark_angles_come_from_the_ladder() -> None:
     """Target (PDG masses): the up triple's and the down triple's Koide angle delta is a candidate of the holon's
     ladder within two standard deviations, on one branch at one scale, as the leptons' is sigma_e sigma_o(1/3)."""
@@ -134,8 +142,8 @@ def test_the_quark_angles_come_from_the_ladder() -> None:
 
 
 @expected_failure("no up or down r within 2 sigma of the ladder: the down triple's Q is 2.2 sigma from 11/15 "
-                  "(r^2 = 6/5) at the quoted scales and 9.7 sigma at one scale; the one quark r on the ladder is the "
-                  "waterfall (-s, c, b) at one scale (run 2570)")
+                  "(r^2 = 6/5) at the quoted scales and 14 sigma at one scale; the waterfall (-s, c, b) is 4 sigma from "
+                  "r^2 = 20/19 at one scale (runs 2570, 2935)")
 def test_the_quark_radii_come_from_the_ladder() -> None:
     """Target (PDG masses): the up triple's and the down triple's Koide radius r is a candidate of the holon's ladder
     within two standard deviations, on one branch at one scale, as the leptons' is r = 1."""

@@ -12,7 +12,8 @@ The angle moves with the scale only where a heavy quark is held at its own mass 
 u, d, s run from 2 GeV to mu; c, b, t at m_q(max(mu, m_q(m_q)))), and that motion ends at the heaviest's own mass.
 The running is the package's one loop (observer.particles.quark_angle: b0 = 11 - (2/3) n_f counted on E8's gluon roots,
 C_F = (N^2 - 1)/(2N), the top's direct mass taken to m_t(m_t) = M/(1 + C_F alpha_s/pi)), anchored at
-1/alpha_s = day/strong_per_day read where config "strong_reading" says (the Z mass).
+the measured alpha_s(m_Z) (PDG, quark_angle.inverse_alpha_s_anchor, since run 2935). The package's own alpha_s,
+strong_per_day/day where config "strong_reading" says, is strong_anchor, a prediction.
 
 The package's own scales: the Z mass (where its couplings are read), the thresholds m_c, m_b, m_t(m_t), the three
 meetings of the couplings run from the hinge (modem.translation.unification) and the Planck mass (CODATA). A crossing of a target
@@ -75,7 +76,7 @@ def thresholds() -> tuple[float, float, float]:
 
 
 def _alpha_s(mu: float) -> float:
-    return 1 / K.inverse_alpha_s(mu, thresholds(), strong_anchor())
+    return 1 / K.inverse_alpha_s(mu, thresholds())
 
 
 @alphabet.turn_cache(maxsize=1)
@@ -95,12 +96,12 @@ def masses_at(mu: float, convention: str = "common") -> dict[str, float]:
     """the six MS-bar masses at the scale mu (MeV): all six run to mu ("common"), or each heavy quark held at its own
     mass below it ("decoupled")"""
     if convention == "common":
-        return K.common_scale_masses(mu, anchor=strong_anchor())
+        return K.common_scale_masses(mu)
     assert convention == "decoupled", convention
     out = {}
     for q, (m, at) in own_masses().items():
         held = q in HEAVY and mu < at
-        out[q] = m if held else K.run_mass(m, at, mu, thresholds(), strong_anchor())
+        out[q] = m if held else K.run_mass(m, at, mu, thresholds())
     return out
 
 

@@ -1,4 +1,4 @@
-"""The central equation as it stands against the measured mass ratios (runs 2901, 2907). A RATIO chapter: it judges no
+"""The central equation as it stands against the measured mass ratios (runs 2901, 2907, 2935). A RATIO chapter: it judges no
 term of the equation (test_one_formula and its neighbours do that)."""
 from __future__ import annotations
 
@@ -37,18 +37,18 @@ def test_target_the_sectors_scales() -> None:
     assert m.scales_hit(), m.report_scales()
 
 
-@expected_failure(lambda: importlib.import_module("physics.observer.particles.neutrino_mirror").report_light())
+@expected_failure(lambda: _m().report_neutrinos())
 def test_target_every_neutrino_is_lighter_than_the_electron() -> None:
     """PDG, neutrino masses; with one A for all leptons, at every angle tried"""
-    n = importlib.import_module("physics.observer.particles.neutrino_mirror")
-    assert n.lighter_than_the_electron(), n.report_light()
+    m = _m()
+    assert m.neutrinos_lighter_than_the_electron(), m.report_neutrinos()
 
 
-@expected_failure(lambda: importlib.import_module("physics.observer.particles.charge_turn").report())
+@expected_failure(lambda: _m().report_carriers())
 def test_target_x_is_heavier_than_the_w() -> None:
     """PDG, leptoquark searches and the proton's life: no such carrier near the W"""
-    c = importlib.import_module("physics.observer.particles.charge_turn")
-    assert c.carriers_squared()["X"] > c.carriers_squared()["W"], c.report()
+    c = _m().carrier_masses()
+    assert c["X"] > c["W"], _m().report_carriers()
 
 
 def main() -> int:

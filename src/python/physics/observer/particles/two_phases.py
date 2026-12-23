@@ -11,7 +11,7 @@ are wheels (circulants), with values on the modes v_k = (1, w^k, w^2k): I gives 
 joining's values, mode by mode: unchanged for the down quarks, the democratic mode doubled and the others turned
 over for the up quarks.
 
-Targets: the quark triples of quark_angle, the windows of observer.particles.phase_power (quoted to one scale, two
+Targets: the quark triples of quark_angle, the windows of observer.particles.phase_power (at one scale, two
 errors). Put in: nothing.
 """
 from __future__ import annotations

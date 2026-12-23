@@ -1,7 +1,7 @@
 """The gluons put in, two ways, on the quarks' Koide angle (run 2579; physics.observer.particles.quark_colour).
 
 (1) The running: the six quarks run with the package's one-loop QCD (b0 = 11 - (2/3) n_f on E8's gluon roots,
-gamma0 = 6 C_F, alpha_s = strong_per_day/day read at m_Z) and delta(mu), r(mu) read from 2 GeV to the Planck mass,
+gamma0 = 6 C_F, the measured alpha_s at m_Z) and delta(mu), r(mu) read from 2 GeV to the Planck mass,
 all six at one scale and with each heavy quark held at its own mass below it; the crossings of the Dirac table's
 angles against the package's own scales. (2) Colour: SU(3)'s invariant ratios on the Dirac table's angle, counted,
 at three schemes. A target the package does not reach is a test that states it, marked an expected failure
@@ -60,8 +60,8 @@ def test_all_six_at_one_scale_the_angle_does_not_run() -> None:
 
 def test_held_at_their_own_mass_the_angle_moves_below_the_top_only() -> None:
     """P2: each heavy quark held at its own mass below it: the angle moves between 2 GeV and its heaviest's own mass,
-    monotonically, and is the one-scale angle above. Up: 0.0737 at 2 GeV to 0.0610; down: the quoted 0.1096 at
-    2 GeV to 0.1048 at m_b(m_b)."""
+    monotonically, and is the one-scale angle above. Up: 0.0729 at 2 GeV to 0.0574; down: the quoted 0.1096 at
+    2 GeV to 0.1031 at m_b(m_b)."""
     own = C.own_masses()
     for branch, heaviest in (("up", "t"), ("minus_up", "t"), ("down", "b"), ("minus_down", "b")):
         t = K.triple(branch, "common")
@@ -71,7 +71,7 @@ def test_held_at_their_own_mass_the_angle_moves_below_the_top_only() -> None:
         assert all(a > b for a, b in zip(below, below[1:])), branch
         assert all(abs(d - t.delta) < 1e-9 for d in above), branch
     assert abs(C.angle_at("down", K.LIGHT_SCALE, "decoupled")[1] - K.triple("down", "quoted").delta) < 1e-12
-    assert abs(C.angle_at("up", K.LIGHT_SCALE, "decoupled")[1] - 0.07367) < 1e-4
+    assert abs(C.angle_at("up", K.LIGHT_SCALE, "decoupled")[1] - 0.07288) < 1e-4
 
 
 def test_above_the_top_the_running_angle_is_the_one_scale_angle() -> None:
@@ -104,14 +104,14 @@ def test_target_the_running_quark_angle_reaches_the_dirac_tables_angle() -> None
                for branch, sector in C.BRANCHES.items())
 
 
-def test_the_minus_down_branch_crosses_the_floor_just_below_the_bottom() -> None:
+def test_the_minus_down_branch_crosses_the_floor_below_the_bottom() -> None:
     """P2's guide, and a slip of its prediction: (-d, s, b), held at their own masses, crosses 4/25 (the floor of any
-    fused pair) once, at 3.8 GeV, 0.09 e-folds below m_b(m_b). The scale is not chosen by the crossing: the curve ends
-    at m_b(m_b) on the one-scale angle, so any crossing falls next to m_b (whether the one-scale angle reaches the floor
+    fused pair) once, at 3.2 GeV, 0.28 e-folds below m_b(m_b). The scale is not chosen by the crossing: the curve ends
+    at m_b(m_b) on the one-scale angle, so any crossing falls near m_b (whether the one-scale angle reaches the floor
     is the target below)."""
     v = C.run_verdict()
     (mu, name, dist), = v["minus_down", "decoupled", "floor"]
-    assert K.LIGHT_SCALE < mu < C.own_masses()["b"][0] and name == "m_b" and -0.1 < dist < -0.08, (mu, name, dist)
+    assert K.LIGHT_SCALE < mu < C.own_masses()["b"][0] and name == "m_b" and abs(dist + 0.278) < 0.001, (mu, name, dist)
 
 
 def _floor_pull(branch: str) -> float:
@@ -182,23 +182,21 @@ def test_colour_factors_of_su3() -> None:
 
 def test_colour_verdict_and_the_count() -> None:
     """(2): every colour candidate against every quark branch at the quoted scales, one scale and the pole masses of c
-    and b. Wide window (the larger of 2 PDG errors and the scheme spread): 6 of 12 entries hit, chance gives 1.47, the
+    and b. Wide window (the larger of 2 PDG errors and the scheme spread): 8 of 12 entries hit, chance gives 1.70, the
     entries are not independent (the minus branches, the schemes). Narrow window (the larger of 2 PDG errors and the
-    next loop's size in that scheme): 1 hit, (u, c, t) with pole c and b at 1.1 PDG errors below
-    (1/C_A) sigma_e sigma_o(15/61); chance gives 0.20. The one-scale narrow and shared-factor targets are below."""
+    next loop's size in that scheme): chance gives 0.24; nearest on (u, c, t) with pole c and b is
+    (1/C_A) sigma_e sigma_o(15/61), inside while the masses ran with the package's own alpha_s (before run 2935).
+    The one-scale narrow and shared-factor targets are below."""
     v = C.colour_verdict()
     assert len(v) == len(QUARK_BRANCHES) * len(C.SCHEMES)
     for key, e in v.items():
         assert 0 < e["chance"] < 1 and 0 < e["narrow"] <= e["window"], key
     n = C.colour_count()
     assert n["entries"] == len(v) and n["candidates"] == 16
-    assert n["hits"] == sum(len(e["hits"]) for e in v.values()) == 16 and n["entries_hit"] == 6
-    assert abs(n["expected"] - 1.47) < 0.01
-    assert n["narrow_hits"] == n["narrow_entries_hit"] == 1 and abs(n["narrow_expected"] - 0.20) < 0.01
-    assert v["up", "pole"]["narrow_hits"] == ["1/C_A x colour sum"]
-    assert abs(v["up", "pole"]["nearest"][2] + 1.14) < 0.01
-    third_of_colour_sum = float(C.colour_factors()["1/C_A"] * C.targets("up")["colour sum"])
-    assert abs(v["up", "pole"]["delta"] - third_of_colour_sum) < C.pole_spread("up")
+    assert n["hits"] == sum(len(e["hits"]) for e in v.values()) == 20 and n["entries_hit"] == 8
+    assert abs(n["expected"] - 1.70) < 0.01
+    assert n["narrow_hits"] == sum(len(e["narrow_hits"]) for e in v.values()) and abs(n["narrow_expected"] - 0.24) < 0.01
+    assert v["up", "pole"]["nearest"][0] == "1/C_A x colour sum"
     assert v["down", "quoted"]["hits"] == ["C_F/C_A x Dirac table", "C_F/C_A x colour sum"]
 
 
@@ -208,8 +206,8 @@ def _colour_today() -> str:
     best_common = min((abs(v[b, "common"]["nearest"][2]), v[b, "common"]["nearest"][0], b) for b in QUARK_BRANCHES)
     return (f"0 of {n['candidates']} colour candidates hit any quark branch at one scale in the narrow window "
             f"(nearest {best_common[1]} on {best_common[2]} at {best_common[0]:.1f} PDG errors); "
-            f"0 shared colour factors hit both up and down in any scheme (wide window: 6 of 12 entries hit, "
-            f"chance {n['expected']:.2f}; narrow: 1 hit up/pole, chance {n['narrow_expected']:.2f})")
+            f"0 shared colour factors hit both up and down in any scheme (wide window: {n['entries_hit']} of 12 entries hit, "
+            f"chance {n['expected']:.2f}; narrow: {n['narrow_hits']}, chance {n['narrow_expected']:.2f})")
 
 
 @expected_failure(_colour_today)

@@ -12,7 +12,7 @@ three runs P where the electron's runs P^-1, ONE-617), and the colour triple's t
 turn. A negative value is a Dirac mass with a sign, which rotates away: the mass is |m_k| (since run 2885; run
 2884 first counted it as a miss). A single wheel cannot see a sense: delta -> -delta only renames the generations (masses_one_wheel). Only A is
 free: each variant predicts both mass ratios of both quark sectors. Compared with PDG (leptons) and the quark triples
-of quark_angle, the window running from the quoted to the one-scale ratio, widened by two errors. Put in: nothing.
+of quark_angle at one scale, widened by two errors (window). Put in: nothing.
 """
 from __future__ import annotations
 
@@ -98,19 +98,18 @@ def lepton_ratio_miss(variant: str, wheel: str = "electron") -> float:
 
 @lru_cache(maxsize=None)
 def window(sector: str) -> tuple[tuple[float, float], tuple[float, float]]:
-    """the measured ratios m_2/m_1 and m_3/m_2: from the quoted to the one-scale value, widened by two errors"""
+    """the measured ratios m_2/m_1 and m_3/m_2 with the three masses at one scale, widened by two PDG errors. Until run
+    2935 it ran from the ratio of the quoted masses, each at its own scale and so no ratio of like with like. The
+    running is one loop; at three loops m_t/m_c is a fifth higher and m_b/m_s six per cent (run 2935's lab notes)"""
     from physics.data import pdg as M
     from physics.observer.particles import quark_angle as QA
     rel = [QA._sigma(p) / M.mass(p).value for p in QA.TRIPLES[sector]]
+    ms = QA.triple(sector, "common").masses
     out = []
     for i in (0, 1):
-        vals, errs = [], []
-        for scale in ("quoted", "common"):
-            ms = QA.triple(sector, scale).masses
-            q = ms[i + 1] / ms[i]
-            vals.append(q)
-            errs.append(q * math.hypot(rel[i], rel[i + 1]))
-        out.append((min(v - N_SIGMA * e for v, e in zip(vals, errs)), max(v + N_SIGMA * e for v, e in zip(vals, errs))))
+        q = ms[i + 1] / ms[i]
+        e = N_SIGMA * q * math.hypot(rel[i], rel[i + 1])
+        out.append((q - e, q + e))
     return tuple(out)
 
 

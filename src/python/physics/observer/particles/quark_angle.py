@@ -29,9 +29,9 @@ scale at one loop: 1/alpha_s runs with b0 = 11 - (2/3) n_f counted on E8's gluon
     m(mu_2)/m(mu_1) = (alpha_s(mu_2)/alpha_s(mu_1))^(gamma0/(2 b0)),  gamma0 = 6 C_F,
 C_F = (N^2 - 1)/(2N) with N^2 - 1 the gluon roots plus the colour rank; the top's pole mass is taken to m_t(m_t) by
 the borrowed one-loop step m(m) = M/(1 + C_F alpha_s/pi). The flavour-blind running scales all six by one factor
-between any two scales, so the ratios at "one scale" do not depend on which scale. The anchor is the package's
-alpha_s = strong_per_day/day = 1/10 (config), read at the Z mass: where the package reads its alpha_s is open
-(ONE-180), so this is the run's choice. The PDG table holds no alpha_s.
+between any two scales, so the ratios at "one scale" do not depend on which scale. A measured mass is taken to
+another scale with measured numbers: the anchor is the 2024 Review's alpha_s at the Z mass (data.pdg.review, since run
+2935; until then it was the package's own strong_per_day/day = 1/10, now only a prediction, quark_colour.strong_anchor).
 
 The module stands on the machine's side (physics.math.kind): it reads the roots, their labels, the sides, the PDG
 table and config only. The comparison with modem.translation.screening is in its test.
@@ -48,7 +48,6 @@ from typing import Callable
 
 from physics.math import alphabet
 from physics import config
-from physics.math.alphabet import DALETH
 from physics.cache import freeze, tick_cache
 from physics.modem.screen import reflect
 from physics.modem.kind import COLOUR, all_particles
@@ -238,9 +237,9 @@ def mass_exponent_numerator() -> Fraction:
     return 6 * casimir_fundamental()
 
 
-def inverse_alpha_s_anchor() -> tuple[float, Fraction]:
-    """(scale in MeV, 1/alpha_s there): the package's alpha_s = strong_per_day/day read at the Z mass (this run's choice)"""
-    return M.mass("S044").value, Fraction(DALETH, config.get("strong_per_day"))
+def inverse_alpha_s_anchor() -> tuple[float, float]:
+    """(scale in MeV, 1/alpha_s there): the measured alpha_s at the Z mass (PDG 2024, review 9, eq. 9.25)"""
+    return M.mass("S044").value, 1 / M.review("alpha_s_mz").value
 
 
 def _segments(lo: float, hi: float, thresholds) -> list[tuple[float, float, int]]:

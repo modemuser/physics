@@ -180,11 +180,19 @@ def test_one_tick_swaps_the_sides_and_keeps_the_phase() -> None:
             assert C.sides(tuple(int(x) for x in w @ [int(x) for x in v])) == (o, e)
 
 
+def _up_doppler_today() -> str:
+    t = QA.triple("up", "common")
+    (u,) = H.rule_u("up")
+    return (f"the Doppler law gives r = {math.sqrt(H.r_squared(u, 'doppler')):.5f} on the sides (21, 26), measured "
+            f"{t.r:.5f} +- {t.r_err:.5f} at one scale; it agreed (1.27065) while the masses ran with the package's own "
+            f"alpha_s = 1/10 in place of the measured one (runs 2812, 2935)")
+
+
+@expected_failure(_up_doppler_today)
 def test_the_doppler_law_gives_the_up_types_amplitude_at_one_scale() -> None:
     """Target (PDG, the up, charm and top masses run to one scale, the Z mass, all three roots positive): the amplitude
     r of the up type's wheel is the Doppler law's on its fused pair, sides (21, 26): r^2 = 2 x 21/26, r = 1.27098,
-    within 2 of its PDG errors (measured 1.27065 +- 0.00029). The law was fixed on the leptons before this was
-    computed; a guide, one hit of eight entries (two sectors, two branches, two scales)."""
+    within 2 of its PDG errors."""
     (u,) = H.rule_u("up")
     assert H.r_squared(u, "doppler") == Fraction(2 * 21, 26)
     t = QA.triple("up", "common")

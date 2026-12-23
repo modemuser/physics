@@ -15,7 +15,7 @@ that u has none at k = 0. The light piece is the like quark pairs one raster ste
     step()                           their sum, the package's m_n - m_p in MeV
     beta_q(step)                     Q_beta = m_n - m_p - m_e: the free neutron decays only when it is positive
     running_factor(scale)            m(2 GeV)/m(scale) for a quark mass at the package's one loop (quark_angle.run_mass,
-                                     anchored where config 'strong_reading' says); a lepton is taken not to run
+                                     the measured alpha_s); a lepton is taken not to run
     quark_part_run_from(scale)       the machine's down-up step read as an MS-bar mass at a package scale (one of
                                      quark_colour.package_scales()) and run to 2 GeV, in MeV
 
@@ -93,9 +93,9 @@ def beta_q(step_mev: float) -> float:
 
 
 def running_factor(scale_mev: float) -> float:
-    """m(2 GeV)/m(scale) for a quark mass at the package's one loop (quark_angle.run_mass with quark_colour's anchor)"""
+    """m(2 GeV)/m(scale) for a quark mass at the package's one loop (quark_angle.run_mass, the measured alpha_s)"""
     from physics.observer.particles import quark_angle as K, quark_colour as C
-    return K.run_mass(1.0, scale_mev, K.LIGHT_SCALE, C.thresholds(), C.strong_anchor())
+    return K.run_mass(1.0, scale_mev, K.LIGHT_SCALE, C.thresholds())
 
 
 def quark_part_run_from(scale_name: str) -> float:

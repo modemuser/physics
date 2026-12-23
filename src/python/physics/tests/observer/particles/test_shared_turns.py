@@ -61,9 +61,9 @@ def test_two_delta_is_the_chance_of_a_right_angle() -> None:
     assert all(m.chance_of_a_right_angle(s) == 2 * f.phase(s) for s in CHARGED)
 
 
-def test_three_are_put_in() -> None:
+def test_neither_is_put_in_any_more() -> None:
     put_in = _f().PUT_IN
-    assert len(put_in) == 3 and sum(len(p.split()) for p in put_in) < 130
+    assert sum(len(p.split()) for p in put_in) < 60
     assert "halves" in put_in[0] and not any("before" in p or "unit square" in p for p in put_in)
 
 

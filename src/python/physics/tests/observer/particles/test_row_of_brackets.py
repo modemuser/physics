@@ -55,7 +55,8 @@ def test_the_equation_is_computed_by_the_row() -> None:
     m = _m()
     for s in CHARGED:
         assert m.off_the_equation_of_before(s) < 1e-12
-    assert "bracket" in _f().PUT_IN[0]
+    # put in until run 2958; since then the nearest that reads the same both ways (test_nearest_point)
+    assert not any("bracket" in p for p in _f().PUT_IN)
 
 
 def test_target_koides_two_thirds_at_every_angle() -> None:

@@ -63,8 +63,8 @@ def test_the_fewest_ticks_would_pick_colour() -> None:
 
 def test_no_mirror_is_put_in() -> None:
     f = importlib.import_module("physics.observer.particles.one_formula")
-    assert len(f.PUT_IN) == 3 and not any("beside the day" in p or "colour's turn" in p for p in f.PUT_IN)
-    assert any("moves the least" in p for p in f.PUT_IN)
+    assert not any("beside the day" in p or "colour's turn" in p for p in f.PUT_IN)
+    assert any("least is moved" in p for p in f.PUT_IN)
 
 
 def main() -> int:

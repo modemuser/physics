@@ -64,8 +64,9 @@ def test_it_is_no_longer_put_in() -> None:
     # (test_three_places);
     # a fifth in run 2939: two turns that commute act as one (test_two_in_one_go); four again since run 2954
     # (test_fewest_turns),
-    # three since run 2956 (test_shared_turns, which counts them)
-    assert len(put_in) == 3 and not any("one frame" in p for p in put_in)
+    # three since run 2956 (test_shared_turns), two and two conditions since run 2958
+    # (test_nearest_point, which counts them)
+    assert len(put_in) == 2 and not any("one frame" in p for p in put_in)
 
 
 def main() -> int:

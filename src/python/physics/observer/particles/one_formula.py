@@ -143,6 +143,10 @@ Every quantity in every language, ticks, polygons and charges, is in one_diction
 charge times hypercharge, so a right half has none; delta = (1 - v^2)/4 with v = p/E; and a body is the least state of its
 number and roots of the day's own beside it: electron a swap of generations, up quark a gluon, down quark both.
 
+Beside the equation stands one rule, a boost along the generations' wheel (boost_of_the_wheel.py, run 2964): E8 has one
+direction that no step, turn, gluon or W sees; a turn along it changes no mass, a stretch takes the lightest up and the
+middle one down by one factor. Its size, the quark's share of the proton's charge, is put in there.
+
 Put in, two (runs 2958 and 2959): nothing is told apart that the machine does not tell apart, no place, mirror, way, sense
 or tick and neither of a body's halves; and the least is moved, by the square of the distance in E9's own form. The first
 says what must read alike, the second takes the nearest that does (nearest_point.py). So a tick is its nine nearest mirrors

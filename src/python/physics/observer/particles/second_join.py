@@ -8,10 +8,11 @@ are read too. Put in: nothing; tan(beta) = 1, one strength for each of two conju
 """
 from __future__ import annotations
 
-import functools
 from collections import Counter, defaultdict
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -33,7 +34,7 @@ def _grade(i: int) -> tuple:
     return tuple(p.colour), p.charge
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def joins() -> dict:
     """(colour, charge) -> the one-way joins outside E6 that give zero on L and e in all three modes (columns)"""
     from physics.math import counts
@@ -68,7 +69,7 @@ def sorted_joins() -> dict[str, int]:
     return dict(n)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def join(which: str) -> np.ndarray:
     """"higgs": E_h of the down quarks and leptons; "second": the neutral colourless one-way join; unit length"""
     from physics.observer.particles import lifted_wheel as LW

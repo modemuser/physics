@@ -31,6 +31,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -67,7 +69,7 @@ def the_reader_is_in_the_round() -> bool:
     return _reader() in _tb()._round() or _tb()._opp(_reader()) in _tb()._round()
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _tick() -> np.ndarray:
     from physics.machine import tick
     return np.array(tick.tick_matrix(), dtype=int)
@@ -80,7 +82,7 @@ def _powers(M: np.ndarray) -> list[np.ndarray]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _renamings() -> tuple[np.ndarray, ...]:
     """the ways to rename the ring's five places that take the equation's day to the package's tick; made of the ring's
     mirrors, so they leave weak, colour and every charge as they are"""

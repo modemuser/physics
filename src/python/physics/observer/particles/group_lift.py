@@ -11,11 +11,11 @@ weights are the lift's).
 from __future__ import annotations
 
 import cmath
-import functools
 import math
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
@@ -44,7 +44,7 @@ def _coloured_field(sector: str) -> list[tuple[tuple, float]]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def group_element(sector: str) -> np.ndarray:
     """exp(ad Phi) on the 248"""
     from scipy.linalg import expm
@@ -92,7 +92,7 @@ def lepton_block_is_the_yukawa() -> bool:
     return np.allclose(mass_block("leptons"), LW.yukawa("leptons"))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _wheel(sector: str):
     from physics.observer.particles import compound_masses as CM
     from physics.observer.particles import lifted_wheel as LW

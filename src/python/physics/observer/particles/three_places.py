@@ -31,8 +31,7 @@ import numpy as np
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("no place in use is told from another",)
-BORROWED_LAWS: tuple[str, ...] = ("the anomalies of a chiral theory add up to nought (Adler 1969; Bell and Jackiw 1969; Bouchiat, "
-                                  "Iliopoulos and Meyer 1972; Witten 1982)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_anomalies_cancel",)
 Vec = tuple[int, ...]
 KINDS = ("Q", "u", "d", "L", "e")
 

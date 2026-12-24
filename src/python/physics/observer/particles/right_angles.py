@@ -11,7 +11,7 @@ side and the odd ticks along the other, with the sides' squares the even and the
 f the diagonal's angle to a side and b(x) = cos^2(x/2) the bracket the masses are made of (row_of_brackets.py): the
 angle of the generations is itself two brackets of the figure's one angle.
 
-THE RIGHT ANGLE IS NOT PUT IN. A state that is back with its shift needs J^2 = -1 (one_plane.py). It is asked here a
+THE RIGHT ANGLE FOLLOWS. A state that is back with its shift needs J^2 = -1 (one_plane.py). It is asked here a
 second time: of the sixtieths of a round a tick might turn, only a quarter round, one way or the other, gives E^2 - p^2
 = m^2 on all vectors.
 

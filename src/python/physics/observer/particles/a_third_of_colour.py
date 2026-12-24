@@ -8,7 +8,7 @@ Two sides made alike draw delta = (even)(odd)/E^2 towards a quarter. Let colour'
 
     delta(k) = (even_0 + k c)(odd_0 + k c)/E^2.
 
-k = 1 is the equation. The electron has no colour and keeps 2/9 at every k. PUT IN here: k = 1/3, one over the number of
+k = 1 is the equation. The electron has no colour and keeps 2/9 at every k. Chosen in this probe, not in the equation: k = 1/3, one over the number of
 colours. It was seen after the measured angles were, so what it meets is no prediction.
 
 WHAT THE MASSES ASK FOR (asked): the angle, and the staying part over the equation's own, that give a triple's measured

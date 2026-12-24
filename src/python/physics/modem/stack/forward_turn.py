@@ -11,10 +11,10 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -27,7 +27,7 @@ def _t(r) -> Root:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def tick_turn(k: int) -> int:
     """w's turn on plane k in thirtieths of a full turn, A's sense"""
     from physics.machine.tick import tick_matrix
@@ -55,7 +55,7 @@ def forward_ticks(a, b) -> int | None:
     return None
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def readings() -> dict:
     """(left, right) -> (place, forward ticks)"""
     from physics.modem.stack import both_hands as BH
@@ -102,7 +102,7 @@ def whole_planes(a, b) -> tuple[int, ...]:
     return tuple(k for k in (1, 2) if forward_in_plane(k, a, b) is not None)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def in_whole_plane() -> dict:
     """(electron's shape, place) -> set of (plane, forward ticks) in the plane where the switch is whole"""
     from physics.modem.stack import axes_and_clocks as AC

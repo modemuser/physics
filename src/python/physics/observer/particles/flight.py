@@ -38,7 +38,7 @@ from physics.cache import tick_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("nothing is lost in a swap (the walk is unitary)",)
+BORROWED_LAWS: tuple[str, ...] = ()        # the walk is unitary: that is the package's own
 Vec = tuple[int, ...]
 TOL = 1e-8
 

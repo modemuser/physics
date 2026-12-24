@@ -13,6 +13,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
@@ -71,7 +72,7 @@ def machine_reversal_keeps_the_mode() -> bool:
     return all(all(v == k for k, v in KR.maps_mode(i, y, True).items()) for i, y in KR.keeping_lifts())
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _parts():
     from physics.observer.particles import kramers as KR
     e, _ = KR._sides()

@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -62,7 +63,7 @@ def switch_side_products() -> set:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _turn_powers() -> tuple:
     from physics.modem.translation import trinification as TR
     w = np.asarray(TR.fused_hour(), dtype=np.int64)
@@ -113,7 +114,7 @@ def ratio_miss_on_the_switches() -> float:
 
 
 def _names(r) -> tuple:
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer import dictionary as D
     p = P.particle(r)
     return D.name(p), p.charge

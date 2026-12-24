@@ -12,10 +12,11 @@ angle is not. The second loop on E9 makes it (second_screw.py, run 2923).
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("the turn by the charge acts beside the mirrors, and the counts add",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -23,7 +24,7 @@ TOL = 1e-8
 ONE_TURN = Fraction(1)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _charges() -> dict[tuple[int, ...], Fraction]:
     from physics.observer.particles import all_mirrors as AM
     return {r: Fraction(AM._particle(r).charge) for r in AM._roots()}

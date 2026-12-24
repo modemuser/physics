@@ -16,6 +16,8 @@ from __future__ import annotations
 from functools import lru_cache
 from itertools import combinations
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -29,9 +31,9 @@ def _t(r) -> Root:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _by_name() -> dict:
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer import dictionary as D
     out: dict = {}
     for p in P.all_particles():
@@ -46,7 +48,7 @@ def _roots() -> frozenset:
 
 
 def _colourless_root(d: Root) -> bool:
-    from physics.math import kind as P
+    from physics.modem import kind as P
     return d in _roots() and not any(P.particle(d).colour)
 
 
@@ -135,7 +137,7 @@ def other_light_neutral_doublets() -> list:
 
 def joining_roots(right: str, left: str) -> dict:
     """{(left generation, right generation): the set of (name, charge, places) of the colourless roots b - a}"""
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer import dictionary as D
     c = _CHARGE[(right, left)]
     out: dict = {}
@@ -164,10 +166,10 @@ def b_minus_l_misfit(member) -> float:
     """the largest miss of the best Cartan direction for B - L = (4Y - X)/5 (math.kind) on the roots `member` picks;
     0 when B - L is a Cartan charge on them"""
     import numpy as np
-    from physics.math import kind as P
+    from physics.modem import kind as P
     fam = [p for p in P.all_particles() if member(p)]
     A = np.array([p.root for p in fam], dtype=float)
-    w = np.array([float(P._bl_on_family(p)) for p in fam])
+    w = np.array([float(P.b_minus_l(p)) for p in fam])
     lam = np.linalg.lstsq(A, w, rcond=None)[0]
     return float(np.abs(A @ lam - w).max())
 
@@ -175,7 +177,7 @@ def b_minus_l_misfit(member) -> float:
 def lepton_coupling(lefts, rights) -> dict:
     """{name of the doublet root h: the matrix eps(L_i, h) where e_j - L_i = h} with E8's bracket signs"""
     import numpy as np
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer import dictionary as D
     from physics.modem.screen.feynman import eps
     out: dict = {}

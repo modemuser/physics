@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982), Brannen's r and delta",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 N_SIGMA = 2
 Root = tuple[int, ...]
 
@@ -25,9 +26,9 @@ def _t(r) -> Root:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _roots(name: str, charge: str) -> tuple[Root, ...]:
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer import dictionary as D
     return tuple(p.root for p in P.all_particles() if (D.name(p), str(p.charge)) == (name, charge))
 

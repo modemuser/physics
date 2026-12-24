@@ -27,7 +27,7 @@ import numpy as np
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()          # the second put-in of one_formula.py, asked of the mirror that comes in
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
 Vec = tuple[int, ...]
 TOL = 1e-8
 

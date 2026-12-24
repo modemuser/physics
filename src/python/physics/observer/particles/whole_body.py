@@ -27,6 +27,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -45,7 +47,7 @@ def _add(*vs: Vec) -> Vec:
 
 # ------------------------------------------------------------------------------------------------ the two counts
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _loop(name: str) -> tuple[Vec, ...]:
     """the hub's root carried round the loop"""
     from physics.observer.particles import one_exchange as OE
@@ -57,7 +59,7 @@ def _loop(name: str) -> tuple[Vec, ...]:
     return tuple(_tt()._plain(a) for a in out)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _values(name: str, v: Vec) -> tuple[int, ...]:
     return tuple(_tt()._ip(v, a) for a in _loop(name))
 
@@ -126,7 +128,7 @@ def generation_of_a_proton_is_its_downs() -> bool:
     return all(v == _tt()._opp(_leptons()[gens[-1]]) for gens, v in _protons())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def read(name: str) -> tuple[Fraction, Fraction, Fraction]:
     """E, |p| and delta = (E^2 - p^2)/(4 E^2), one value for all of the name's bodies"""
     from physics.observer.particles import one_formula as F
@@ -145,7 +147,7 @@ def three_downs_are_an_electron_unseen() -> bool:
 
 # ------------------------------------------------------------------------------------------------ the neutron
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _joined() -> tuple[tuple[tuple[int, ...], tuple[int, int], Vec], ...]:
     """(which colour the up quark has and which the downs, (i, j), the body) for every neutron whose quarks E8 joins: the up
     quark's halves of generations i and j, each down quark's of one"""

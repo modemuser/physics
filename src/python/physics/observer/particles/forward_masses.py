@@ -14,6 +14,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -23,7 +24,7 @@ TOL = 1e-9
 
 
 def switch_neutrinos_are_neutral_l() -> bool:
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.modem.stack import both_hands as BH
     from physics.observer import dictionary
     out = True
@@ -33,13 +34,13 @@ def switch_neutrinos_are_neutral_l() -> bool:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _corners() -> np.ndarray:
     from physics.observer.particles import masses as MS
     return MS.standing_higgs_corners()
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _sides():
     from physics.observer import dictionary
     from physics.observer.particles import masses as MS
@@ -48,7 +49,7 @@ def _sides():
     return e, L
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _day(j: int) -> np.ndarray:
     from physics.math import alphabet
     from physics.observer.particles import masses as MS

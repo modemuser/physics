@@ -23,10 +23,11 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Tits's lift of a Weyl reflection (Tits 1966)",)
+BORROWED_LAWS: tuple[str, ...] = ()        # Tits's lift (Tits 1966) is mathematics, no law
 CHARGE = {"L": -1, "e": -1, "Q_up": "2/3", "Q_down": "-1/3", "u": "2/3", "d": "-1/3"}
 SECTORS = {"leptons": ("L", "e"), "down": ("Q_down", "d"), "up": ("Q_up", "u")}
 
@@ -92,7 +93,7 @@ def lift_carries_roots(a) -> bool:
 
 # ------------------------------------------------------------------------------------------------ the generations
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def generation_roots(name: str) -> tuple:
     """one root per generation (generations in order), one colour for the quarks: the left's first colour, the right's
     the colour that joins it"""
@@ -104,13 +105,13 @@ def generation_roots(name: str) -> tuple:
     return tuple(tuple(x) for x in out)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def cycle_roots() -> tuple:
     (l1,), (l2,), (l3,) = generation_roots("L")
     return _root(np.array(l1) - l2), _root(np.array(l2) - l3)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def cycle_lift() -> np.ndarray:
     a, b = cycle_roots()
     return lift(a) @ lift(b)
@@ -147,7 +148,7 @@ def _restricted(roots: list) -> np.ndarray:
     return P[np.ix_(idx, idx)]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _basis(sector: str) -> tuple[tuple, tuple]:
     """(left roots, right roots), one a generation in order; the quarks' right roots the colour that joins the left"""
     from physics.observer.dictionary import generations as G

@@ -23,9 +23,10 @@ Side: the modem (reads the machine's tick and E8; no names).
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
+from physics.cache import tick_cache
+from physics.math import counts
 from physics.machine import tick
 from physics.math import e8
 
@@ -42,13 +43,13 @@ def _apply(m, v: Sequence) -> Vec:
     return tuple(sum((int(m[i][j]) * Fraction(v[j]) for j in range(8)), Fraction(0)) for i in range(8))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _still() -> tuple[Vec, Vec, tuple[Vec, Vec, Vec]]:
     """(b, u2, the three weights of the plane of thirds in the order the tick turns them)"""
     import sympy as sp
     w = sp.Matrix(tick.tick_matrix().tolist())
     out = []
-    for sign, norm in ((1, 30), (-1, 2)):
+    for sign, norm in ((1, counts.DAY), (-1, 2)):
         (v,) = (w - sign * sp.eye(8)).nullspace()
         v = tuple(Fraction(int(sp.Rational(x).p), int(sp.Rational(x).q)) for x in v)
         scale = Fraction(norm) / _inner(v, v)
@@ -87,7 +88,7 @@ def parts(x: Sequence) -> tuple[Vec, Vec, Vec]:
     """(the part along b, the part along u2, the part in the plane of thirds) of a vector of the still space or of
     any vector of E8's space (its part outside the still space is dropped)"""
     b, u2, ws = _still()
-    p1 = tuple(_inner(x, b) / 30 * y for y in b)
+    p1 = tuple(_inner(x, b) / counts.DAY * y for y in b)
     p2 = tuple(_inner(x, u2) / 2 * y for y in u2)
     # the plane: dual basis of the weights' span; <w_i, w_j> = 2/3 (i = j), -1/3 (else); w_1 + w_2 + w_3 = 0
     a1, a2 = _inner(x, ws[0]), _inner(x, ws[1])

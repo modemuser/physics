@@ -27,7 +27,7 @@ import numpy as np
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 JOIN = {"leptons": ("e", "L"), "down": ("d", "Q"), "up": ("u", "Q")}
 
 

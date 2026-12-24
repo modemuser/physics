@@ -51,7 +51,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics import config
+from physics.cache import TICK_SETTINGS, setting_cache, tick_cache
 
 PUT_IN: tuple[str, ...] = ("the part of a body along the charge's direction is compared with the electron's",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -136,6 +137,9 @@ def _sum_of_the_second_loop(sector: str) -> int:
 
 
 def height(sector: str) -> Fraction:
+    """a quark's part of the electron's charge, 1/3 and 2/3 (ansatz: quark_stretch_by_charge; 'none': no stretch)"""
+    if config.get("quark_stretch_by_charge") == "none":
+        return Fraction(1)
     return Fraction(_sum_of_the_second_loop(sector), _sum_of_the_second_loop("leptons"))
 
 
@@ -186,7 +190,7 @@ def _mirrors_factor(sector: str) -> tuple[tuple[float, float], ...]:
                  for n, _, by, strong, stay in _third()._mirrors(sector))
 
 
-@tick_cache()
+@setting_cache(*TICK_SETTINGS, "quark_stretch_by_charge", "down_quark_in_its_proton")
 def masses(sector: str) -> tuple[float, ...]:
     """at A = 1, on the places k = 0, 1, 2: the heaviest, the lightest, the middle one"""
     from physics.observer.particles import row_of_brackets as RB

@@ -10,11 +10,11 @@ Side: the modem (reads the machine's tick and E8).
 """
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Sequence
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 from physics.machine import tick
 from physics.math import e8
@@ -27,7 +27,7 @@ def apply(g, v: Sequence[int]) -> Root:
     return tuple(int(x) for x in np.asarray(g) @ np.array(v, dtype=np.int64))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def carrying_the_tick_to(power: int) -> tuple:
     """every symmetry of the roots g with g (tick) = (tick to the power) g"""
     roots = [tuple(int(x) for x in r) for r in e8.ROOTS]
@@ -67,7 +67,7 @@ def keeps(g) -> tuple[bool, bool]:
     return apply(g, b) == b, apply(g, u2) == u2
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def keeping(power: int = -1) -> tuple:
     """the symmetries that carry the tick to its power and keep both the day vector and u2; for the tick
     reversed (the default) the fifteen mirrors"""
@@ -78,7 +78,7 @@ def mirror_set(g, frames: Sequence[Sequence[int]]) -> tuple[Root, ...]:
     return tuple(sorted(apply(g, r) for r in frames))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def rings_of_fives() -> tuple[tuple[tuple[Root, ...], ...], ...]:
     """light's least sets of five half-lights in the rings that two ticks carry them round"""
     twice = np.array(tick.tick_matrix(), dtype=np.int64)

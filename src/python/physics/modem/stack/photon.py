@@ -11,14 +11,14 @@ Side: the modem.
 """
 from __future__ import annotations
 
-from functools import lru_cache
 
+from physics.cache import tick_cache
 from physics.modem.stack import halves_charge, light_hand
 
 Root = tuple
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def photon(hand: int) -> tuple[tuple[Root, ...], ...]:
     """every least set of five halves given off whose hand is the given one (+1 or -1)"""
     if hand not in (1, -1):

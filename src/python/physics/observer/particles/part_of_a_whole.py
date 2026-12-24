@@ -18,7 +18,7 @@ generations turns the wheel over, and with it the angle and the boost: (delta, k
 masses. So that the middle one has the share says only that the boost goes one way against the angle, and that is ONE
 SIGN. The sign in use makes the three masses add up to less than without the boost, the other to more.
 
-LEFT PUT IN, in day_and_height.py: that the size is a share, and with it a size 2 to 7 per cent above the measured. The
+STILL A CHOICE (ledger: quark_stretch_by_charge), in day_and_height.py: that the size is a share, and with it a size 2 to 7 per cent above the measured. The
 sign is that of the nearer way (nearer_way.py, run 2972).
 """
 from __future__ import annotations

@@ -23,6 +23,8 @@ import itertools
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -71,14 +73,14 @@ def _share(a: Vec, b: Vec) -> bool:
     return any(tuple(x + s * y for x, y in zip(a, b)) in _ring_roots() for s in (1, -1))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _ten() -> tuple[Vec, ...]:
     """the equation's mirrors beside the ring's: the neutral doublets, one a pair of places"""
     from physics.observer.particles import all_mirrors as AM
     return tuple(h for h in AM.allowed() if h not in _ring_roots() and _oe()._vec(-np.array(h)) not in _ring_roots())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _places() -> tuple[frozenset[Vec], ...]:
     """a place is the four pairs that have it in common"""
     return tuple(frozenset(q) for q in itertools.combinations(_ten(), 4)    # number: the other places
@@ -121,7 +123,7 @@ def every_order_is_one_walk_of_five() -> bool:
     return True
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _sits_on(h: Vec) -> frozenset[int]:
     """the ring's places a mirror sits on, read by the ring roots it does not commute with: a ring root takes place i to
     j, and h meets it when it sits on just one of the two; of a set of places and the rest, the smaller"""
@@ -134,7 +136,7 @@ def _sits_on(h: Vec) -> frozenset[int]:
     raise ValueError("no set of places")
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _between() -> dict[tuple[int, int], Vec]:
     """(i, j) -> the ring root between two places: it meets the pairs with just one of the two"""
     out = {}

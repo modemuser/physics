@@ -12,7 +12,6 @@ A tick makes at most two quarter turns, so the day at most sixty, below twenty t
 """
 from __future__ import annotations
 
-import functools
 import math
 from collections import Counter
 from collections.abc import Iterable
@@ -20,12 +19,14 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _tick() -> np.ndarray:
     from physics.machine import tick
     return np.array(tick.tick_matrix())
@@ -44,7 +45,7 @@ def the_twenty() -> frozenset[Vec]:
     return frozenset(_one_of_two(h) for h in AM.allowed())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def carried(k: int) -> frozenset[Vec]:
     """the twenty mirrors k ticks on"""
     return frozenset(_one_of_two(_carry(h, k)) for h in the_twenty())

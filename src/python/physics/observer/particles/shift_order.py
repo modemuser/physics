@@ -25,6 +25,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -205,7 +207,7 @@ def step_lengths() -> dict[str, set[int]]:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _all_lengths() -> np.ndarray:
     from physics.math import counts
     from physics.math import e8
@@ -216,7 +218,7 @@ def _all_lengths() -> np.ndarray:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _generation_step(delta: Fraction) -> np.ndarray:
     """T + T^-1, T the step with its turn, on the 248"""
     from physics.math import alphabet
@@ -241,7 +243,7 @@ def _table(V: np.ndarray, onto, delta: Fraction) -> tuple[float, ...]:
     return tuple(np.sort(np.linalg.eigvalsh(out)))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def masses_squared(sector: str, opposite: bool = False) -> tuple[float, ...]:
     """the central equation's m^2 at A = 1, its angle from the shifts"""
     from physics.observer.particles import mode_apart as M

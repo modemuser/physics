@@ -38,6 +38,8 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import lru_cache
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -137,7 +139,7 @@ def sphere_eigenvalue(k: int) -> Fraction:
     return Fraction(int(value.p), int(value.q))
 
 
-@lru_cache(maxsize=1)
+@tick_cache(maxsize=1)
 def chain() -> dict[str, bool]:
     """each link of the chain, checked exactly"""
     from physics.observer.light import fock

@@ -16,9 +16,10 @@ The up quarks' masses are not read here: each of their three mirrors joins two o
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("the squares of a body's two halves in its own mirror add, and half the mirror counts, squared, "
                            "as their inverse, a lepton's an eighth of a turn",
@@ -38,7 +39,7 @@ def cosine_of_the_turn() -> dict[str, Fraction]:
     return {s: 1 / x - 1 for s, x in size_squared().items()}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _angle(sector: str) -> Fraction:
     from physics.observer.particles import one_formula as F
     from physics.observer.particles import tetrahedron as TT

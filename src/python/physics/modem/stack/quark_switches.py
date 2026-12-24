@@ -10,7 +10,8 @@ Put in: nothing here.
 from __future__ import annotations
 
 from collections import Counter
-from functools import lru_cache
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -28,7 +29,7 @@ def _frames(sort: str, c: int) -> tuple:
     return tuple(r for r in h.of_sorts(sort) if h.product(q, r) == c)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def joins(kind: str) -> tuple:
     from physics.modem.stack import halves_charge as h
     have = set(h.roots())

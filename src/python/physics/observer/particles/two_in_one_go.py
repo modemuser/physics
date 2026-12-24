@@ -39,7 +39,7 @@ import numpy as np
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("two turns that commute act as one",)
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
 TOL = 1e-7
 Pair = tuple[int, int]
 

@@ -8,10 +8,10 @@ Put in: nothing here.
 """
 from __future__ import annotations
 
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -24,13 +24,13 @@ def _t(r) -> tuple[int, ...]:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _w() -> np.ndarray:
     from physics.machine.tick import tick_matrix
     return np.asarray(tick_matrix(), dtype=np.int64)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _powers() -> tuple:
     w = _w()
     out = [np.eye(8, dtype=np.int64)]
@@ -39,7 +39,7 @@ def _powers() -> tuple:
     return tuple(out)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _projector(part: str) -> np.ndarray:
     from physics.modem.stack import handed_angle as HA
     _, _, P, _ = HA._setup()
@@ -63,7 +63,7 @@ def closing_ticks(part: str, a, b) -> tuple[int, ...]:
     return tuple(s for s in range(counts.DAY) if np.allclose(p @ (_powers()[s] @ a), pb, atol=1e-9))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def rates(part: str) -> dict:
     from physics.modem.stack import both_hands as BH
     from physics.modem.stack import handed_angle as HA

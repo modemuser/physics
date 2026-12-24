@@ -18,7 +18,7 @@ one is alike tick by tick in all of them.
 NO LOOP IS NEEDED for the second (charge_part.py, run 2971): the steady part is the part along the charge's direction,
 lengths squared 3, 1/3, 4/3 in E8's own form, and the stretch is read from these. Any loop has their ratio.
 
-LEFT PUT IN, in day_and_height.py: that a body is compared with the electron (electron_as_yardstick.py). Which way round
+STILL A CHOICE (ledger: quark_stretch_by_charge), in day_and_height.py: that a body is compared with the electron (electron_as_yardstick.py). Which way round
 follows (nearer_way.py), and that it is this rule too: after that boost the two counts read alike (two_boosts.py). The rule was read off after the 3 was known. The size stays 2 to 7 per cent above what the masses ask.
 """
 from __future__ import annotations

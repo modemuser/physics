@@ -11,6 +11,7 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -33,13 +34,13 @@ def _names(r) -> tuple:
     return SW._names(r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _ring_step() -> np.ndarray:
     from physics.machine.tick import tick_matrix
     return np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), 6)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def right_electrons() -> tuple[Root, ...]:
     from physics.math.e8 import ROOTS
     return tuple(_t(r) for r in ROOTS if _names(r) == ("e", -1))
@@ -100,7 +101,7 @@ def _other_turn_powers() -> tuple:
 def other_turn_report() -> list:
     """(power, keeps every name, permutation of the right electrons' ring places or None)"""
     from physics.math.e8 import ROOTS
-    from physics.math import kind as P
+    from physics.modem import kind as P
     es = right_electrons()
     place = {e: P.particle(e).ring for e in es}
     out = []

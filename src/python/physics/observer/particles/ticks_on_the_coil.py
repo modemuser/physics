@@ -29,7 +29,7 @@ of a frame's ticks add up to little, and states come back to frames they have be
 Summed over the places the state leaves the body's matrix on the plane, M = sum of g^2 (J^t e)(J^t e)^T, whose share of
 the unit square is delta (body_matrix.py). So energy, momentum and the generations' angle are read off one state of E9.
 
-STILL PUT IN: that a body counts by the size of what the day's hub makes of it, that the places are all different, and
+STILL A CHOICE (ledger: ticks_gathered): that a body counts by the size of what the day's hub makes of it, that the places are all different, and
 that the generations' step is made through this state's matrix.
 """
 from __future__ import annotations

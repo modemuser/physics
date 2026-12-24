@@ -2,43 +2,43 @@
 
 This section builds the stack and shows what a frame does on it. E9 is E8 with one node more, and the one thing it adds is a direction of length nought, so that E8's 240 roots appear again at every whole level. One level is also called a frame. A tick moves a root round a coil and changes its level by the bit it leaves, and thirty ticks are a pure shift of the level by the root's frame sum: after a frame E8 is as it was, and what stays is on the stack. We then count what a level can hold, how the frame sum reads storey by storey, where the number $120$ comes from, and how four chronons fed to the tick in turn make a set of four independent numbers. The structure is proven. A level carries shares, and one level is handed on each frame.
 
-Four words fix the vocabulary. A \emph{frame} is thirty ticks. A \emph{level} is the 240 roots $a + n\delta$ at one whole number $n$, the \emph{level number}; one frame of ticks leaves one level. The \emph{stack} is all the levels together, the roots of E9. The projection $a + n\delta \mapsto a$ carries a level one to one onto the roots of E8.
+Four words fix the vocabulary. A \emph{frame} is thirty ticks. A \emph{level} is the 240 roots $a + n\delta_0$ at one whole number $n$, the \emph{level number}; one frame of ticks leaves one level. The \emph{stack} is all the levels together, the roots of E9. The projection $a + n\delta_0 \mapsto a$ carries a level one to one onto the roots of E8.
 
-\textbf{Adding a node.} E8 has 240 roots and nothing else: no direction in which anything could go on. Adding one node to its diagram gives E9, and the one thing E9 adds is a direction $\delta$ of length nought, at right angles to everything, itself included. The roots of E9 are
+\textbf{Adding a node.} E8 has 240 roots and nothing else: no direction in which anything could go on. Adding one node to its diagram gives E9, and the one thing E9 adds is a direction $\delta_0$ of length nought, at right angles to everything, itself included. The roots of E9 are
 
-\[a + n\,\delta, \qquad a \text{ one of the 240}, \quad n \in \mathbb{Z}.\]
+\[a + n\,\delta_0, \qquad a \text{ one of the 240}, \quad n \in \mathbb{Z}.\]
 
-\textbf{Levels and the stack.} So E9 is E8 over and over, at every whole number $n$. Each such copy is a \textbf{level}; the projection $a + n\delta \mapsto a$ carries each level one to one onto E8's 240 roots. All the levels are the \textbf{stack}. The vectors of square two in E9 are in exact bijection with pairs of a root of E8 and a whole number \mk{L CRY-034, CRY-1348}.
+\textbf{Levels and the stack.} So E9 is E8 over and over, at every whole number $n$. Each such copy is a \textbf{level}; the projection $a + n\delta_0 \mapsto a$ carries each level one to one onto E8's 240 roots. All the levels are the \textbf{stack}. The vectors of square two in E9 are in exact bijection with pairs of a root of E8 and a whole number \mk{L CRY-034, CRY-1348}.
 
-\textbf{Loops.} In the loop realisation of affine E8 the root $a + n\delta$ belongs to $e_a \otimes t^n$, so level $n$ is the $n$-th Fourier mode of a loop in E8 \cite{kac1990}.
+\textbf{Loops.} In the loop realisation of affine E8 the root $a + n\delta_0$ belongs to $e_a \otimes t^n$, so level $n$ is the $n$-th Fourier mode of a loop in E8 \cite{kac1990}.
 
 \textbf{No level is special.} The form cannot tell two levels apart: every level has the same roots with the same inner products, and the distance between two things does not depend on how many levels lie between them \mk{C CRY-034, CRY-263, CRY-881}.
 
 \textbf{The frame.} A tick moves a root to another root and changes its level by the bit it leaves; thirty ticks bring every root back to itself on E8 and leave on the stack the frame sum; with $\aleph$ the tick,
 
-\[\aleph^{30}a = a \ \text{on E8}, \qquad a + n\delta \;\longmapsto\; a + (n - f)\,\delta \ \text{on the stack}, \qquad f = \langle a, b\rangle, \quad \langle b, b\rangle = 30 .\]
+\[\aleph^{30}a = a \ \text{on E8}, \qquad a + n\delta_0 \;\longmapsto\; a + (n - f)\,\delta_0 \ \text{on the stack}, \qquad f = \langle a, b\rangle, \quad \langle b, b\rangle = 30 .\]
 
 \textbf{A frame leaves a level.} A frame is $30$ ticks; one frame leaves one level. The roots of E9, the tick and the frame on them, the returns and the frame sums at each storey are theorems in Lean. A level carries shares, and one level is handed on each frame.
 
 \paragraph{What a tick does}
 A tick is the nine simple reflections of E9, each once. Only the ninth changes a level number, and it changes it by the bit:
 
-\[a + n\delta \;\longmapsto\; \aleph a + (n - g)\,\delta ,\]
+\[a + n\delta_0 \;\longmapsto\; \aleph a + (n - g)\,\delta_0 ,\]
 
 where $\aleph$ on the right is the tick's projection onto E8, which carries a root to another root, and $g$ is the bit the root leaves on that tick, its product with one fixed root \mk{L CRY-252, CRY-1586}. The sign is that of the standard order of the nine; in the reversed order the level moves by $+g$ \mk{L CRY-1436}. Under a tick nothing keeps its name: a root goes to another root, in orbits of 2, 3, 5, 6, 10, 15 or 30 \mk{L CRY-252}. Projected onto E8, this is the tick of the chapter on the tick, and its counts along the orbit of thirty are those computed in CRY-1198 and CRY-1174. So the level is the running sum of the bits: the stack keeps what E8 forgets.
 
 \paragraph{What a frame does}
 Thirty ticks project onto the identity of E8: $\aleph^{30} = 1$, every root comes back to its own projection, and only its level number has changed, by the frame sum, a whole number that depends only on the root:
 
-\[a + n\delta \;\longmapsto\; a + \big(n - f(a)\big)\,\delta, \qquad f(a) = \sum_{t} g_t = \langle a, b\rangle, \qquad \langle b, b\rangle = 30 .\]
+\[a + n\delta_0 \;\longmapsto\; a + \big(n - f(a)\big)\,\delta_0, \qquad f(a) = \sum_{t} g_t = \langle a, b\rangle, \qquad \langle b, b\rangle = 30 .\]
 
-This is a theorem \mk{L CRY-053, CRY-252, CRY-1586}. After a frame E8 is as it was; what stays is on the stack. One frame leaves one level. Of the 212 roots with $f \ne 0$, 106 go up and 106 down \mk{L CRY-1348}. The frame sum $f$ cannot be the same for all roots: a linear map that sends roots to roots sends $-a$ to minus the image of $a$, so if a root climbs $k$ levels its opposite falls $k$. No such map lifts every root one level \mk{H CRY-830}. A frame therefore does not carry level $n$ to level $n + 1$; it spreads its 240 roots over thirteen levels, onto the set $\{a + (n + f(a))\delta\}$, which is again closed under its own reflections \mk{L CRY-185}.
+This is a theorem \mk{L CRY-053, CRY-252, CRY-1586}. After a frame E8 is as it was; what stays is on the stack. One frame leaves one level. Of the 212 roots with $f \ne 0$, 106 go up and 106 down \mk{L CRY-1348}. The frame sum $f$ cannot be the same for all roots: a linear map that sends roots to roots sends $-a$ to minus the image of $a$, so if a root climbs $k$ levels its opposite falls $k$. No such map lifts every root one level \mk{H CRY-830}. A frame therefore does not carry level $n$ to level $n + 1$; it spreads its 240 roots over thirteen levels, onto the set $\{a + (n + f(a))\delta_0\}$, which is again closed under its own reflections \mk{L CRY-185}.
 
 \paragraph{The loop back as a step along a chronon}
-The affine reflection $s_0$ in the highest root $\vartheta$ acts on roots of affine E8 as $s_0(a + n\delta) = s_\vartheta a + (n + \langle a, \vartheta\rangle)\delta$ and on points of E8's root lattice as $s_0(x) = s_\vartheta x + \vartheta$ (standard~\cite{kac1990,humphreys1990}). In the standard order of the nine reflections, one affine tick on lattice points is $A(x) = \aleph x + \vartheta$ and a frame shifts every holon by the frame vector, $A^{30}(x) = x + b$ \mk{C CRY-1835}. Identifying $a + n\delta$ with the affine functional $L_{a,n}(x) = \langle a, x\rangle + n$, the dual action $(A^{30}\cdot L_{a,n})(x) = L_{a,n}(x - b) = \langle a, x\rangle + (n - f)$ reproduces $n \mapsto n - f$ on the stack. Reading: the stack's level is the holon's position on E8's lattice read through the roots, one level on E9 is one hop on the lattice, and a frame moves the holon across the five chronons of its cell \mk{H ONE-002}.
+The affine reflection $s_0$ in the highest root $\vartheta$ acts on roots of affine E8 as $s_0(a + n\delta_0) = s_\vartheta a + (n + \langle a, \vartheta\rangle)\delta_0$ and on points of E8's root lattice as $s_0(x) = s_\vartheta x + \vartheta$ (standard~\cite{kac1990,humphreys1990}). In the standard order of the nine reflections, one affine tick on lattice points is $A(x) = \aleph x + \vartheta$ and a frame shifts every holon by the frame vector, $A^{30}(x) = x + b$ \mk{C CRY-1835}. Identifying $a + n\delta_0$ with the affine functional $L_{a,n}(x) = \langle a, x\rangle + n$, the dual action $(A^{30}\cdot L_{a,n})(x) = L_{a,n}(x - b) = \langle a, x\rangle + (n - f)$ reproduces $n \mapsto n - f$ on the stack. Reading: the stack's level is the holon's position on E8's lattice read through the roots, one level on E9 is one hop on the lattice, and a frame moves the holon across the five chronons of its cell \mk{H ONE-002}.
 
 \paragraph{The number $120$}
-E9 has a number of its own beside the thirty, a ratio and a count, not a period. Write $m_i$ for the marks, the coefficients of $\delta$ on the nine simple roots.
+E9 has a number of its own beside the thirty, a ratio and a count, not a period. Write $m_i$ for the marks, the coefficients of $\delta_0$ on the nine simple roots.
 
 \begin{itemize}
 \item $\sum_i m_i^2 = 120 = 4\cdot30$. The eight vectors cut at the edges of the diagram are at right angles, with squares the products of the two marks at each edge, adding to $120$; $b$ is half their signed sum, so $\langle b, b\rangle = 120/4 = 30$ in all 256 orientations (a theorem) \mk{L CRY-246, CRY-256}.
@@ -73,7 +73,7 @@ What amounts can sit on a level? Put shares $p(a) \ge 0$ on its roots, adding to
 
 is nought in every direction exactly when all the weight sits on one root. With all 240 alike, $\mu = 0$ and the second moment $\sum_a p(a)\langle a, x\rangle\langle a, y\rangle$ is $\tfrac14\langle x, y\rangle$: no direction is preferred. With the two tick shares of the chapter on the two counts placed on a root $r$ and its opposite, $\omega$ on $r$ and $\alpha$ on $-r$, the mean is $u\,r$ and the spread $4\alpha\omega\,\langle r, x\rangle^2$. These are theorems \mk{L CRY-055}. So at the least a level holds one root, with no spread; at the most it holds all 240 alike, with no direction of its own. A level carries shares on its roots \mk{O CRY-050}.
 
-Even one root is not a point. One level up, at E10, the places are the roots $(x, 1, \tfrac12 x\cdot x - 1)$, one for each vector $x$ of E8's lattice, and the roots of the stack at right angles to the place $x$ are exactly the 240 at levels $\langle a, x\rangle$ (a theorem) \mk{L CRY-241}. Read the other way, the root $a + n\delta$ is the wavefront
+Even one root is not a point. One level up, at E10, the places are the roots $(x, 1, \tfrac12 x\cdot x - 1)$, one for each vector $x$ of E8's lattice, and the roots of the stack at right angles to the place $x$ are exactly the 240 at levels $\langle a, x\rangle$ (a theorem) \mk{L CRY-241}. Read the other way, the root $a + n\delta_0$ is the wavefront
 
 \[\{\, x : \langle a, x\rangle = n \,\},\]
 

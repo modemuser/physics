@@ -13,9 +13,9 @@ Side: the modem (reads the machine's tick and E8; the kinds only to name the cha
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
+from physics.cache import tick_cache
 from physics.math import e8
 from physics.modem import kind
 from physics.modem.stack import still_five
@@ -29,7 +29,7 @@ def _roots() -> list[tuple[int, ...]]:
     return sorted(tuple(int(x) for x in r) for r in e8.ROOTS)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def first_places() -> tuple[Vec, Vec, Vec, Vec, Vec]:
     """the five places of the links' side: q_0 - q_1 and q_1 - q_2 gluons, q_2 - q_3 one of the twelve, q_3 - q_4
     a W; <q, q> = 4/5, <q, q'> = -1/5"""
@@ -58,7 +58,7 @@ def first_of(r: Sequence) -> tuple[int, ...]:
     return tuple(int(k - low) for k in z)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def charge_vector_thrice() -> tuple[int, ...]:
     """the vector whose product with a root is three times its charge: 3 (u2 / 2 - b / 6), b the day vector and u2
     the reversed one (the charge vector of ONE-454, as a whole vector)"""

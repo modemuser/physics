@@ -24,6 +24,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ("beside the day's loop a second one acts, which moves only weak and hypercharge into each "
                            "other and keeps colour's turn of three",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -115,7 +117,7 @@ def day_loop() -> tuple[int, int]:
     return _ticks(_day()), _still(_day())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _charge_vector(which: str) -> tuple[Fraction, ...]:
     """v with <v, r> = Y or T3 of every root r, in the simple roots"""
     from physics.observer.particles import all_mirrors as AM
@@ -145,7 +147,7 @@ def still_under_the_day() -> str:
 
 # ------------------------------------------------------------------------------------------------ the search
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _directions() -> tuple[tuple[Fraction, Fraction], ...]:
     """(a, b) of a Y + b T3 for every direction between weak and hypercharge that has a root of its own at right angles;
     a root's products with Y and T3 are its own charges, so these are all; the sign of a direction does not count"""
@@ -169,7 +171,7 @@ def _at_right_angles(v) -> np.ndarray:
     return _roots()[_roots() @ _form() @ w == 0]
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _found() -> tuple[tuple[tuple[Fraction, Fraction], int, int, bool], ...]:
     """((a, b), ticks, length squared of the shortest whole vector, keeps colour's turn), where the loop leaves one
     direction still"""

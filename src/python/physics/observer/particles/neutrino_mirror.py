@@ -14,14 +14,14 @@ quarter turns on the two mixtures, two in the mean; on every other root the two 
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ("a reversal counts as one step onto the state's own",)
 BORROWED_LAWS: tuple[str, ...] = ()
-TOL = 1e-8
 
 
 def _opp(r) -> tuple[int, ...]:
@@ -61,7 +61,7 @@ def charges_of(roots) -> set[Fraction]:
     return {P.particle(r).charge for r in roots}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def neutrinos() -> tuple[tuple[int, ...], ...]:
     """the neutral member of L, one root a generation"""
     from physics.modem import kind as P
@@ -127,7 +127,7 @@ def _table(V: np.ndarray, own: np.ndarray, delta: float) -> np.ndarray:
     return sum(m.conj().T @ m for m in ways_)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def masses_squared(delta: float, opposite: bool = False) -> tuple[float, ...]:
     """m^2 of the three neutrinos, or of the antineutrinos, at A = 1"""
     n = [_opp(r) for r in neutrinos()] if opposite else list(neutrinos())

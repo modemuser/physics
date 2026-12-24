@@ -27,7 +27,6 @@ from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
-SECTORS = ("leptons", "down", "up")
 TURN_FRACTION_BRANNEN = Fraction(1, 24)          # pi/12 as a fraction of a turn (published relative, Brannen 2006)
 
 

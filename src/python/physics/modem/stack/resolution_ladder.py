@@ -13,10 +13,10 @@ Put in: nothing here.
 """
 from __future__ import annotations
 
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 from physics.math.e8 import ROOTS, act, inner
 
@@ -80,7 +80,7 @@ def what_moves(g: int) -> dict:
     return {"links": name, "pentagon": _pentagon_step(g)}
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _kept_roots(g: int) -> tuple[tuple[int, ...], ...]:
     w = _w(g)
     return tuple(_t(r) for r in ROOTS if _t(act(w, r)) == _t(r))

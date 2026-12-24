@@ -26,7 +26,7 @@ only make a side along its own direction, and the ticks share it by their size i
 
 whichever two directions the sides have.
 
-WHAT IS LEFT PUT IN of the two: that each half takes one turn, and that the ticks share a side by their size.
+WHAT IS LEFT of the two (ledger: least_moved): that each half takes one turn, and that the ticks share a side by their size.
 """
 from __future__ import annotations
 

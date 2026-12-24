@@ -21,6 +21,7 @@ from fractions import Fraction
 from functools import lru_cache
 from typing import Sequence
 
+from physics.cache import tick_cache
 from physics.math import counts
 from physics.machine import tick
 from physics.math import e8
@@ -35,7 +36,7 @@ def ring_part(v: Sequence) -> Vec:
     return tuple(Fraction(x) - a - b - c for x, a, b, c in zip(v, *parts))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def places() -> tuple[Vec, Vec, Vec, Vec, Vec]:
     """p_0, .., p_4: the ring parts of the five roots landing on n_1 + n_2 + n_3, by their place (modem.kind)"""
     from physics.modem import kind
@@ -54,7 +55,7 @@ def stepped(v: Sequence) -> Vec:
     return tuple(sum((int(m[i][j]) * Fraction(v[j]) for j in range(8)), Fraction(0)) for i in range(8))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _ring_of(r: tuple) -> tuple[int, ...]:
     z = [still_five._inner(r, p) for p in places()]          # y_k - (sum y)/5
     low = min(z)
@@ -134,7 +135,7 @@ def lattice_vectors(max_length_squared: int) -> tuple[tuple[int, ...], ...]:
     return tuple(sorted(seen, key=lambda v: (sum(abs(x) for x in v) != 0, v)))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def ladders_at_rest(max_length_squared: int) -> dict[int, dict[tuple, int]]:
     """the colourless vectors without weak isospin, by |hypercharge|: (mass^2 on the links, energy by the clocks)
     -> how many"""
@@ -151,7 +152,7 @@ def ladders_at_rest(max_length_squared: int) -> dict[int, dict[tuple, int]]:
 
 # ---- what a rung is (run 2830) ----------------------------------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _link_readers():
     """whole-number rows reading a vector's day part, two's part and the three weights of the plane of thirds"""
     import numpy as np
@@ -177,7 +178,7 @@ def on_no_link(v: Sequence) -> bool:
     return not any(_link_numbers(v))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def bodies_on_one_charge(max_length_squared: int) -> tuple[tuple[int, ...], ...]:
     """the colourless vectors without weak isospin and with hypercharge +-1 (<v, day vector> = +-6)"""
     out = []
@@ -221,7 +222,7 @@ def spread(v: Sequence) -> tuple[int, ...]:
 
 # ---- every bracket's address: links and corners (run 2831) ------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def corners() -> tuple[tuple[int, ...], ...]:
     """the five right-handed charged leptons' roots (hypercharge -1), in the order the tick turns them"""
     w = tick.tick_matrix()
@@ -244,7 +245,7 @@ def complete_address(links: Sequence[int], first_four_corners: Sequence[int]) ->
     return x + c + (2 * (x[0] + x[1] + x[2]) + 3 * x[3] - sum(c),)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _address_inverse():
     import sympy as sp
     rows = [address(tuple(int(i == j) for j in range(8)))[:8] for i in range(8)]

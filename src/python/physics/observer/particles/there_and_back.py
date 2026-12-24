@@ -11,18 +11,19 @@ one strength.
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("the generations' part stands on halves only", "both Higgses have one strength")
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-8
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _higgs() -> np.ndarray:
     from physics.observer.particles import massless as ML
     return sum(ML._joins())
@@ -40,7 +41,7 @@ def _fraction(x: float) -> Fraction:
     return f
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _halves(sector: str) -> tuple[np.ndarray, np.ndarray]:
     """the three modes of the left half and of the right half that belongs to it, each of size one"""
     from physics.observer.particles import neutral_mass as NM
@@ -72,7 +73,7 @@ def strengths_squared(sector: str) -> tuple[int, ...]:
     return F._whole((np.abs(_onto(R, _higgs() @ V)) ** 2).sum(axis=0))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def generations(delta: float) -> np.ndarray:
     """C on the 248"""
     from physics.observer.particles import mode_apart as M
@@ -111,7 +112,7 @@ def ladder_error(sector: str) -> float:
     return float(max(np.abs(half[on] ** 2 - way[on]).max(), np.abs(way ** 2 - trip).max()))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _still(which: str) -> np.ndarray:
     """the still direction that reads Y or T3 off every root"""
     from physics.modem import kind as P
@@ -126,7 +127,7 @@ def _still(which: str) -> np.ndarray:
     return out / math.sqrt(_norm2(out[:, None])[0])
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def carriers() -> dict[str, np.ndarray]:
     """the carriers of size one: W and gluon the roots, photon and Z the direction in (T3, Y) the Higgs leaves alone and
     the one across it"""

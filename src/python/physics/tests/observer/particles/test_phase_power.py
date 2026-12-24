@@ -37,7 +37,7 @@ def _m():
 def test_target_the_leptons_keep_their_ratios_in_every_variant() -> None:
     """Target (PDG): m_mu/m_e and m_tau/m_mu within 1e-4, the cube off for the leptons."""
     m = _m()
-    for v in m.VARIANTS:
+    for v in m._variants():
         for wheel in ("electron", "own"):
             assert m.lepton_ratio_miss(v, wheel) < 1e-4, (v, wheel)
 

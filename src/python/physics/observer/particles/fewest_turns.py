@@ -15,7 +15,7 @@ On the neutrinos pairs had counted beside the one turn. Without them the two lig
 brackets of C (row_of_brackets.py) may stand in either order, so the row is the form for all matter, and the sum of four
 ways is not needed any more.
 
-WHAT IS PUT IN is "the fewest". Why a longer way does not count beside a shorter one is not shown.
+What is put in is "the fewest" (ledger: least_moved). Why a longer way does not count beside a shorter one is not shown.
 """
 from __future__ import annotations
 
@@ -31,7 +31,6 @@ PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-9
 Pair = tuple[int, int]
-CHARGED = ("leptons", "down", "up")
 
 
 def _st():

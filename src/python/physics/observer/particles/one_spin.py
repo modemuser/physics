@@ -23,7 +23,7 @@ import numpy as np
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins two states of one spin (Wigner 1939)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_one_spin",)
 TOL = 1e-7
 
 

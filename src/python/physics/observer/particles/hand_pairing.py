@@ -32,9 +32,10 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.math import counts
 from physics.math import alphabet
 from physics.modem import kind as P
-from physics.cache import disk_cache, freeze
+from physics.cache import disk_cache, freeze, tick_cache
 from physics.math.e8 import inner
 from physics.observer.particles import composites as C
 from physics.observer.particles import masses as Ms
@@ -318,7 +319,7 @@ def thirds(v) -> tuple[tuple[int, int], ...]:
                   sum(x * x for t, x in enumerate(g) if t % 3 == k and t % 2 == 1)) for k in range(3))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def neutral_doublet_roots() -> tuple:
     """the roots of the charged leptons' left hand's kind with no electric charge: the doublet's neutral members"""
     from physics.math import e8
@@ -396,7 +397,7 @@ def place_of_fifth(k: int) -> int:
 def turns_a_year(order) -> int:
     """how many times in a year (lcm of the day and the order's period, at least 120 ticks) the links that take the
     even ticks change, counted round the year: the order's own, the same for every root"""
-    n = math.lcm(120, len(order))
+    n = math.lcm(counts.YEAR, len(order))
     pairs = []
     for t in range(0, n, 4):
         block = [order[(t + s) % len(order)] for s in range(4)]

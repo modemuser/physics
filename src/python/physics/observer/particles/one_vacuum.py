@@ -12,11 +12,12 @@ the W and the Z. Put in: the turn's two halves at 1/sqrt2; one angle for the car
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("the turn's two halves at 1/sqrt2", "one angle for the carriers", "both Higgses have one strength")
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -28,7 +29,7 @@ def x_values(delta: float) -> tuple[float, ...]:
     return tuple(math.sqrt(2) * math.cos(delta + math.tau * k / 3) for k in range(3))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def signs() -> dict[str, tuple[int, int]]:
     """with the triangle or against it, for a sector's left and right half"""
     from physics.observer.particles import lifted_wheel as LW
@@ -54,7 +55,7 @@ def _opposite(Y: np.ndarray) -> np.ndarray:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def table(sector: str, delta: float, field: bool = False, opposite: bool = False) -> np.ndarray:
     """M from the left half's three modes to its own right half's, or the same for the antiparticles"""
     from physics.observer.particles import there_and_back as TB
@@ -119,7 +120,7 @@ def carriers_over_w(delta: float) -> dict[str, Fraction]:
     return {n: TB._fraction(float(_carrier(n, delta, False).max()) / w) for n in TB.carriers()}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _left(delta: float) -> np.ndarray:
     """a basis of what neither Higgs, there or back, nor x moves"""
     from physics.observer.particles import massless as ML

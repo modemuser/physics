@@ -10,11 +10,12 @@ smallest whole ones with no massless fermion, is a choice made after the factor 
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -23,7 +24,7 @@ RIGHT = {"L": "e", "Q_down": "d"}
 CHOICES = ((2, 1), (1, 2))                       # (a, c)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _tables() -> dict[str, np.ndarray]:
     """name -> |[h, left g] on right g'| for every colourless neutral doublet root h, one colour, generations in order"""
     from physics.math import e8
@@ -50,7 +51,7 @@ def tables_agree() -> bool:
     return bool(np.allclose(t["L"], t["Q_down"], atol=TOL))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _parts() -> tuple[np.ndarray, np.ndarray]:
     """(3 Q - 4 T3, J), Hermitian on the 248"""
     from physics.math import alphabet, counts, e8

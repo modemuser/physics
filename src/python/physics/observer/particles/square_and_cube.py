@@ -14,19 +14,20 @@ counted candidate, not a fit.
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982), Brannen's r and delta",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 N_SIGMA = 2
 LEPTONS = ("L", "e", "Lbar", "e^c")
 QUARKS = ("Q", "u", "d", "Qbar", "u^c", "d^c")
 
 
 def triality_squares() -> dict:
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer import dictionary as D
     out = {"lepton": set(), "quark": set()}
     for p in P.all_particles():
@@ -38,10 +39,10 @@ def triality_squares() -> dict:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def cube_weight(sector: str) -> int:
     """triality^2 of the sector's right fermion (one value per sector, checked by triality_squares)"""
-    from physics.math import kind as P
+    from physics.modem import kind as P
     from physics.observer.particles import quark_wheel as QW
     from physics.observer.particles import switch_wheel as SW
     root = SW.partners(SW.electrons()[0])[0] if sector == "leptons" else (QW.right_downs() if sector == "down" else QW.right_ups())[0]
@@ -61,7 +62,7 @@ def koide_q(ms) -> float:
     return sum(ms) / sum(s) ** 2
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def sector_wheel(sector: str) -> tuple[float, float]:
     """(r, delta) of the sector's wheel: r from the half share, delta the switch's side product"""
     from physics.observer.particles import compound_masses as CM

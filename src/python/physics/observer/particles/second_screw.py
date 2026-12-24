@@ -26,6 +26,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-9
@@ -45,7 +47,7 @@ def _turn_of(which: str) -> np.ndarray:
     return _tl()._day() if which == "day" else TB.second_loop()
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _still_vector(which: str) -> np.ndarray:
     """6Y, 3Q: the shortest whole vector along the still direction"""
     TL = _tl()
@@ -212,7 +214,7 @@ def eight_loops() -> dict[int, bool]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _places() -> dict[tuple[int, ...], Fraction]:
     """every place of the second loop's still vector with the gluons at right angles, reached by the mirrors that spare
     the gluons -> cos^2 of its angle to the hypercharge"""

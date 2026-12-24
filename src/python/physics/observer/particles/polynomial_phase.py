@@ -19,13 +19,14 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from functools import lru_cache
 
 import numpy as np
 from scipy.optimize import least_squares
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982), Brannen's r and delta",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 N_SIGMA = 2
 KAPPA_STEPS = 20                                    # the continuation from kappa = 0 to the sector's weight
 BRANCHES = {"down": ("down", "minus_down"), "up": ("up", "minus_up")}
@@ -84,7 +85,7 @@ def _measured(branch: str, scale: str):
     return ids, [M.mass(p).value for p in ids], QA._params(base, scale)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def wheel_of(branch: str, scale: str = "common", kappa: float | None = None) -> Wheel:
     """the polynomial's (A, r, delta) of a measured quark triple, errors propagated linearly from PDG"""
     from physics.observer.particles import quark_angle as QA
@@ -184,7 +185,7 @@ def _p(sector: str) -> float:
     return min(1.0, sum(2 * window(b, "delta")[1] for b in BRANCHES[sector]) / AG.domain()["delta"])
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _uniform():
     from physics.observer.particles import angle_guesses as AG
     passes, double, single = [], [], []

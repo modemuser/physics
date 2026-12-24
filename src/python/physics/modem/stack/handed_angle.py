@@ -12,9 +12,10 @@ Put in: nothing here.
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -26,7 +27,7 @@ def _t(r) -> Root:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _setup():
     from physics.machine.tick import tick_matrix
     from physics.math import e8
@@ -76,7 +77,7 @@ def places_by_electron() -> dict:
     return {_t(a): [place(a, b) for b in BH.partners(a)] for a in BH.left()}
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def readings() -> dict:
     """(left, right) -> (place, angle in plane 1, angle in plane 2), angles in units of pi"""
     from physics.modem.stack import both_hands as BH

@@ -15,13 +15,14 @@ be 45/64 and not 5/8. So the mirrors act, and the turn by the charge stays a sen
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
 Vec = tuple[int, ...]
 TOL = 1e-7
 
@@ -37,13 +38,13 @@ def _ad(r) -> np.ndarray:
     return np.asarray(LW._ad(tuple(r)), dtype=float)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _generators() -> tuple[np.ndarray, ...]:
     from physics.observer.particles import all_mirrors as AM
     return tuple(_ad(h) + _ad(_opp(h)) for h in AM.allowed())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _invariant() -> np.ndarray:
     return -sum(k @ k for k in _generators())
 
@@ -110,7 +111,7 @@ def the_other_is_the_charge() -> bool:
     return all(P.particle(r).charge == 0 for r in _still_roots())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _every_turn() -> np.ndarray:
     """the invariant of all of D5: root pairs, and its five still directions"""
     from physics.observer.particles import all_mirrors as AM
@@ -156,7 +157,7 @@ def w_to_z(every_turn: bool = False) -> Fraction:
 
 # ------------------------------------------------------------------------------------------------ opposite hands
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _steps() -> frozenset:
     from physics.observer.particles import lifted_wheel as LW
     from physics.observer.particles import shift_order as SO
@@ -234,7 +235,7 @@ def _table(roots: list[Vec], V: np.ndarray, delta: Fraction) -> tuple[float, ...
     return tuple(np.sort(np.linalg.eigvalsh(out)))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     from physics.observer.particles import mode_apart as M
     from physics.observer.particles import shift_order as SO
@@ -242,7 +243,7 @@ def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     return _table(roots, M._modes(roots), SO.step_angle(sector))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
     from physics.observer.particles import neutrino_mirror as N
     return _table(list(N.neutrinos()), N._columns(N.neutrinos()), delta)

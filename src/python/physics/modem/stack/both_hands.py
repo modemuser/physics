@@ -11,10 +11,10 @@ Side: the modem.
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from collections import Counter
 from typing import Sequence
 
+from physics.cache import tick_cache
 from physics.math import counts
 from physics.modem.stack import halves_charge, own_turn, ring_five
 
@@ -26,12 +26,12 @@ def _electrons(sort: str) -> tuple[Root, ...]:
     return tuple(r for r in halves_charge.of_sorts(sort) if halves_charge.product(q, r) == -3)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def left() -> tuple[Root, ...]:
     return _electrons("left-handed charged lepton")
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def right() -> tuple[Root, ...]:
     return _electrons("right-handed charged lepton")
 
@@ -47,7 +47,7 @@ def joining_frame(a: Sequence[int], b: Sequence[int]) -> Root:
     return tuple(y - x for x, y in zip(a, b))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def joins() -> tuple[tuple[Root, Root], ...]:
     """every (left, right) whose difference is a root"""
     have = set(halves_charge.roots())
@@ -146,10 +146,10 @@ def reversal_point(g) -> int:
     from physics.math import e8
     from physics.modem.readout import bits
     from physics.modem.stack import halves_mirror
-    points = set(range(30))
+    points = set(range(counts.DAY))
     for r in e8.ROOTS:
         x, y = bits(tuple(int(v) for v in r)), bits(halves_mirror.apply(g, r))
-        points = {s for s in points if all(y[t] == x[(s - t) % 30] for t in range(30))}
+        points = {s for s in points if all(y[t] == x[(s - t) % counts.DAY] for t in range(counts.DAY))}
         if len(points) <= 1:
             break
     (s,) = points

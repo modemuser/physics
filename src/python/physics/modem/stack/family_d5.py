@@ -9,8 +9,8 @@ Put in: nothing here.
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 
+from physics.cache import tick_cache
 from physics.math.e8 import ROOTS, inner
 
 PUT_IN: tuple[str, ...] = ()
@@ -40,28 +40,28 @@ def _reflect(r: Root, x: Root) -> Root:
     return tuple(a - k * b for a, b in zip(x, r))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def standard_model_roots() -> frozenset:
     from physics.modem.screen import five_chi
     chi = [_t(c) for c in five_chi()]
     return frozenset(r for r in _roots() if all(inner(c, r) == 0 for c in chi))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def hypercharge_six() -> Root:
     """6 Y as a vector: the sum of the five chronons"""
     from physics.modem.screen import five_chi
     return _add(*[_t(c) for c in five_chi()])
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def pool() -> tuple[Root, ...]:
     sm = standard_model_roots()
     y = hypercharge_six()
     return tuple(r for r in _roots() if inner(r, y) == 0 and all(inner(r, s) == 0 for s in sm))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def a3s() -> tuple[frozenset, ...]:
     """every A3 among the pool's roots, as its set of twelve roots"""
     p = pool()
@@ -81,7 +81,7 @@ def d5_of(a3: frozenset) -> frozenset:
     return frozenset(r for r in _roots() if all(inner(r, x) == 0 for x in a3))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def family_d5s() -> tuple[tuple[frozenset, frozenset], ...]:
     """(A3, D5) for every D5 holding the standard model's roots and the hypercharge"""
     out = []
@@ -123,7 +123,7 @@ def sixteens(pair) -> list[frozenset]:
 
 
 def charges(orbit) -> list[Fraction]:
-    from physics.math import kind
+    from physics.modem import kind
     return [Fraction(kind.particle(r).charge) for r in orbit]
 
 

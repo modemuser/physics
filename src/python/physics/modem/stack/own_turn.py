@@ -6,14 +6,14 @@ Side: the modem.
 """
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Sequence
 
+from physics.cache import tick_cache
 from physics.math import counts
 from physics.modem.stack import halves_apart
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _period(root: tuple) -> int:
     for t in (1, 2, 3, 5, 6, 10, 15, counts.DAY):
         if halves_apart.frame_after(root, 0, t)[0] == root:

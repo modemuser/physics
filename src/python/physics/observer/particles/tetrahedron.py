@@ -29,6 +29,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -63,7 +65,7 @@ def _charge(r: Vec) -> Fraction:
     return Y + T3
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _gluons() -> tuple[Vec, ...]:
     from physics.observer.particles import massless as ML
     return tuple(_plain(r) for r in ML._named("gluon"))
@@ -81,7 +83,7 @@ def _commute(a: np.ndarray, b: np.ndarray) -> bool:
     return bool(np.abs(a @ b - b @ a).max() < TOL)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _seen_by_mirrors(r: Vec) -> bool:
     from physics.observer.particles import all_mirrors as AM
     from physics.observer.particles import higgs_mirror as HM
@@ -90,7 +92,7 @@ def _seen_by_mirrors(r: Vec) -> bool:
     return not (all(_commute(HM._lift(h).astype(float), e) for h in AM.allowed()) and _commute(M._cycle()[0], e))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _unseen() -> tuple[Vec, ...]:
     return tuple(r for r in sorted(_tb()._roots()) if not _seen_by_mirrors(r))
 
@@ -101,7 +103,7 @@ def unseen() -> dict[str, object]:
             "charges": dict(Counter(abs(_charge(r)) for r in roots))}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _x() -> tuple[Vec, ...]:
     return tuple(r for r in _unseen() if _charge(r))
 
@@ -142,7 +144,7 @@ def _cosines(corners, along: tuple[Vec, ...]) -> set[Fraction]:
     return {_along(along, a, b) / length for a, b in itertools.combinations(corners, 2)}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _corners() -> tuple[tuple[Vec, ...], ...]:
     """for each generation and hand: the positron, and the three down quarks an X takes it to"""
     out = []
@@ -245,7 +247,7 @@ def _names(sector: str) -> tuple[str, str]:
     return {"leptons": ("L", "e"), "down": ("Q_down", "d"), "up": ("Q_up", "u")}[sector]
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _own_mirrors(sector: str) -> tuple[Vec, ...]:
     from physics.observer.particles import higgs_mirror as HM
     return tuple(_plain(h) for h in HM.mirrors("up" if sector == "up" else "lepton"))
@@ -289,7 +291,7 @@ def _mean(sector: str, half: str, value) -> Fraction:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _squares(sector: str) -> tuple[Fraction, Fraction]:
     left, right = (_mean(sector, n, lambda r, t: _ip(r, _tb()._at(t)) ** 2) for n in _names(sector))
     return left, right

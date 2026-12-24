@@ -19,6 +19,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ("every mirror that spares photon and gluons acts, and the counts add",)
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-8
@@ -55,7 +57,7 @@ def every() -> tuple[Vec, ...]:
     return _half(_roots())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def allowed() -> tuple[Vec, ...]:
     """the mirrors that leave the photon and every gluon"""
     from physics.observer.particles import massless as ML
@@ -63,7 +65,7 @@ def allowed() -> tuple[Vec, ...]:
     return tuple(h for h in every() if _particle(h).charge == 0 and all(_reflect(g, h) == g for g in gluons))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def in_the_equation() -> tuple[Vec, ...]:
     from physics.observer.particles import higgs_mirror as HM
     from physics.observer.particles import neutral_triangle as NT

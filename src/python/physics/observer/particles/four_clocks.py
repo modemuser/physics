@@ -26,11 +26,12 @@ a proton's body is a positron's (whole_body.py), one vector with baryon number a
 from __future__ import annotations
 
 import collections
-import functools
 from fractions import Fraction
 
 import numpy as np
 import sympy as sp
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -123,7 +124,7 @@ def _row(v: Vec) -> list[int]:
     return [_tt()._ip(tuple(int(i == j) for i in range(n)), v) for j in range(n)]
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _conditions() -> tuple[sp.Matrix, ...]:
     """blind to colour and weak; one value for the generations as well; nought on the own mirror as well"""
     TT = _tt()
@@ -149,7 +150,7 @@ def lepton_number(v: Vec) -> Fraction:
     return -_hypercharge(v) + Fraction(sum(at), len(at))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def neutrinos() -> tuple[Vec, ...]:
     """the left electrons' weak partners"""
     TT, w = _tt(), _weak()

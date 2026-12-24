@@ -10,10 +10,10 @@ Put in: nothing here.
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -24,7 +24,7 @@ def _t(r) -> tuple[int, ...]:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _mirrors() -> tuple:
     from physics.modem.stack import halves_mirror as HM
     return tuple(np.asarray(g, dtype=np.int64) for g in HM.keeping())
@@ -85,7 +85,7 @@ def closing_ticks(a, b) -> tuple[int, ...]:
     return tuple(s for s in range(counts.DAY) if (Fraction(s * FT.tick_turn(k), 15) - th) % 2 == 0)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def rates() -> dict:
     """left electron -> {place: closings in a day}"""
     from physics.modem.stack import both_hands as BH

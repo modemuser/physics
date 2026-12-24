@@ -14,6 +14,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-8
@@ -76,7 +78,7 @@ def neutrino_pairs() -> set[Fraction]:
     return {_phase(_add(l, r)) for l in _all("L") for r in singlets if _add(l, r) in _roots() or _add(l, r, -1) in _roots()}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _landings() -> tuple[np.ndarray, np.ndarray]:
     """E_h and S on the down's three modes of one colour, each at unit strength where it is not nought"""
     from physics.observer.particles import mode_apart as M

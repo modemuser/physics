@@ -18,6 +18,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -32,7 +33,7 @@ def _neg(r) -> tuple[int, ...]:
     return tuple(-int(x) for x in r)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _cycle() -> tuple[np.ndarray, np.ndarray]:
     from physics.observer.particles import lifted_wheel as LW
     P = LW.cycle_lift()
@@ -48,7 +49,7 @@ def _omega(k: int) -> complex:
 
 # --------------------------------------------------------------------------------------------- the generation modes
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _by_colour(name: str) -> dict:
     """colour -> the three generations' roots of that colour"""
     from physics.modem import kind as P
@@ -98,7 +99,7 @@ def _orbits() -> list[tuple]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _coloured_turn() -> tuple[tuple, np.ndarray]:
     """(the field's colour, K): the down quarks' coloured field the cycle keeps (run 2890), its first colour"""
     from physics.modem import kind as P
@@ -160,7 +161,7 @@ def _null(M: np.ndarray) -> np.ndarray:
     return vh[rank:].conj().T
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _fixed() -> np.ndarray:
     """a basis (columns) of what the cycle fixes in the 248"""
     P, _ = _cycle()
@@ -173,20 +174,20 @@ def _ads() -> np.ndarray:
     return B.ad_matrices().astype(float)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _fixed_ads() -> np.ndarray:
     """ad of each basis vector of the fixed algebra, on the 248"""
     return np.einsum("ka,kij->aij", _fixed(), _ads())
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _centre() -> np.ndarray:
     F, A = _fixed(), _fixed_ads()
     M = np.concatenate([a @ F for a in A])                  # x with [F_a, F x] = 0 for every a
     return F @ _null(M)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _e7() -> np.ndarray:
     """a basis of the fixed algebra's part orthogonal (E8's Killing form) to its centre"""
     F, A, z = _fixed(), _fixed_ads(), _centre()
@@ -250,7 +251,7 @@ def kept_turns() -> dict[str, int]:
     return dict(n)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def lepton_stabiliser(families: tuple[str, ...], turns: bool) -> dict[str, int]:
     """the elements of the fixed algebra that annihilate the families in all three modes, and how many lie outside E6
     (E6: what commutes with the family SU(3) of the cycle's two roots). turns: their conjugates too, as a turn, which
@@ -283,7 +284,7 @@ def lepton_f2_error() -> float:
     return 2 * max(t.error_positive or 0, t.error_negative or 0) / t.value
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def turns_that_serve_both() -> tuple[float, ...]:
     """the angles in one full turn at which the one field gives the down quarks' f^2 and leaves the leptons' at 1"""
     return tuple(float(t) for t in np.linspace(0, math.tau, SCAN) if _serves(float(t)))

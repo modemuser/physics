@@ -13,11 +13,12 @@ delta does not move: charge and colour fix it (ONE-639). Put in: the heavy mass 
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("a heavy mass is one direction of E8, to first order",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -30,7 +31,7 @@ def _particles():
     return [P.particle(r) for r in e8.ROOTS]
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _hypercharge() -> np.ndarray:
     """Y as an operator on the 248"""
     from physics.math import counts
@@ -38,7 +39,7 @@ def _hypercharge() -> np.ndarray:
     return np.diag(y + [0.0] * (counts.DIMENSION - len(y)))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _neutral() -> tuple[np.ndarray, np.ndarray]:
     """(basis of the directions that commute with colour, the weak force and charge and carry no hypercharge, the unit
     direction of hypercharge itself)"""
@@ -60,7 +61,7 @@ def neutral_directions() -> tuple[int, int]:
     return F.shape[1], y.ndim
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _crossing() -> tuple[np.ndarray, list[int], list[int]]:
     """(ad X, the ten reversed d of one colour, the ten L): X the root that takes the one to the other and leaves both
     Higgses alone"""
@@ -104,7 +105,7 @@ def hypercharge_gap() -> Fraction:
     return b - a
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _tables() -> tuple[np.ndarray, np.ndarray]:
     """(248, Higgs, mode): what the two reversed Higgses make of the reversed left down modes X can take to e, and of the
     right-handed e modes those become"""

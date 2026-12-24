@@ -9,20 +9,21 @@ of a second-order correction.
 """
 from __future__ import annotations
 
-import functools
 import math
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("a second-order correction multiplies the join: Y_d (1 + s Y_u^dagger Y_u)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_second_order_join",)
 TOL = 1e-8
 SENSES = ("the up's wheel in the down's sense", "in the opposite sense", "no wheel")
 SUMS = {"1 + x D": lambda y: 1 + y, "exp(x D)": lambda y: np.exp(np.clip(y, -300, 300)),      # number: no overflow
         "1/(1 - x D)": lambda y: 1 / (1 - y + 1e-300)}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _partner() -> tuple[np.ndarray, int]:
     """(the up's Higgs moved by the W, the charge it carries)"""
     from physics.math import counts, e8
@@ -107,7 +108,7 @@ def hits(r: tuple[float, float], widen: float = 1.0) -> bool:
     return all(lo / widen <= x <= hi * widen for x, (lo, hi) in zip(r, PP.window("down")))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def nearest_any() -> tuple[float, str]:
     """a check of the form, not a fit: the smallest factor by which the windows must be widened for some strength x, of
     either sign, in any sense and any of the sums"""

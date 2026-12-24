@@ -23,7 +23,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982), Brannen's r and delta",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 RIGHT = {"down": "d", "up": "u"}
 SCAN = 13                                            # starts per phase for the two-phase scan
 

@@ -11,12 +11,13 @@ has no mass, the textbook's rule for the force carriers. Put in: that rule as th
 """
 from __future__ import annotations
 
-import functools
 import itertools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("a state the Higgs joins to nothing has no mass",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -83,7 +84,7 @@ def gluon_triangles() -> set[tuple[int, int]]:
     return _energy_and_mass(_sums(3))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def smallest_light() -> tuple[tuple[int, ...], ...]:
     """the shortest lattice vectors with E = |p| > 0: whole combinations of two generators of the plane that has
     neither colour nor ring (the kernel of the two brightnesses)"""
@@ -115,7 +116,7 @@ def smallest_light() -> tuple[tuple[int, ...], ...]:
     return tuple(found)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _joins() -> tuple[np.ndarray, ...]:
     """ad of the Higgs of the down quarks and leptons and of the up quarks' (ONE-623), each with its reverse: the
     adjoint in E8's invariant form, which on the Cartan directions is not the plain transpose"""
@@ -163,7 +164,7 @@ def massless_dimension() -> int:
     return M._null(np.concatenate(_joins())).shape[1]
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def roots_kept() -> dict[str, tuple[int, int]]:
     """name -> (roots the Higgs joins to nothing, roots of the name)"""
     from physics.math import counts, e8

@@ -179,9 +179,11 @@ def spin_of_the_electron(a=None) -> float:
 
 
 def full_turn_on_the_electron(a=None) -> int:
-    from scipy.linalg import expm
-    u = expm(alphabet.i() * alphabet.turn() * rotations()[2])
-    return int(round(float(np.real(u[0, 0]))))
+    """a state of spin j comes back from a full turn with the sign (-1)^(2j): the electron's shares of whole and half spin"""
+    j, v = np.linalg.eigh(rotations()[2])
+    twice = np.rint(2 * j).astype(int)
+    assert np.abs(2 * j - twice).max() < 1e-9
+    return int(round(float(np.sum((-1.0) ** twice * np.abs(v[0]) ** 2))))
 
 
 def full_turn_of_a_switch(a) -> dict:

@@ -7,12 +7,12 @@ SU(3) x SO(10) x U(1). Put in: nothing.
 """
 from __future__ import annotations
 
-import functools
 from collections import Counter
 from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -21,13 +21,13 @@ TOL = 1e-8
 STEPS = 101  # number: amounts tried, a tenth apart
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _grades() -> tuple:
     from physics.observer.particles import second_join as S
     return tuple(S._grade(i) for i in range(counts.DIMENSION))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _neutral() -> np.ndarray:
     """a basis (columns) of the elements that commute with every gluon and with the charge"""
     from physics.math import e8
@@ -43,7 +43,7 @@ def _neutral() -> np.ndarray:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _parts() -> tuple[np.ndarray, np.ndarray]:
     """(the centre, the rest: orthogonal to it in E8's Killing form)"""
     from physics.observer.particles import mode_apart as M
@@ -69,7 +69,7 @@ def algebra() -> dict:
             "killing_ratio": Fraction(r).limit_denominator(counts.DAY) if np.allclose(small, r * big, atol=1e-6) else None}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _states(kind: str) -> tuple[int, ...]:
     """the roots of the down quarks' charge and one colour, or of the charged leptons' charge and no colour"""
     from physics.observer.particles import mode_apart as M
@@ -154,7 +154,7 @@ def _spectrum(phi: np.ndarray, kind: str) -> np.ndarray:
     return np.sort(np.linalg.svd(_table(phi, kind), compute_uv=False))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def largest_difference(sums: int = counts.HOUR) -> float:
     """over a basis of the 45 and random real sums: the largest difference of the squared strengths, 16 against 16"""
     E = _parts()[1]
@@ -163,7 +163,7 @@ def largest_difference(sums: int = counts.HOUR) -> float:
     return float(max(np.abs(_spectrum(p, "down") ** 2 - _spectrum(p, "lepton") ** 2).max() for p in phis))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def f_squared(kind: str, b: float) -> float:
     """f^2 of the mode apart with E_h + S + b x charge: the down quarks read on the left states, the leptons on the
     right-handed ones (where the fourth L comes in), every partner's square added"""

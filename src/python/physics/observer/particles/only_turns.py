@@ -27,6 +27,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -91,7 +93,7 @@ def turns_close(trials: int = 6) -> bool:
 
 # ------------------------------------------------------------------------------------------------ what is spared
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _photon_and_gluons() -> np.ndarray:
     """the charge's still direction and the gluons' roots, as columns of the 248"""
     from physics.math import counts
@@ -111,7 +113,7 @@ def _sparing(directions: np.ndarray) -> np.ndarray:
     return u[:, int((size > TOL).sum()):].T
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _sparing_turns() -> np.ndarray:
     return _sparing(_turns())
 
@@ -215,7 +217,7 @@ def charge_is_colours_count() -> bool:
 # ------------------------------------------------------------------------------------------------ the ring of five
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _joins(sector: str, half: int) -> dict[Vec, frozenset]:
     """for each root of one colour of a half, at every ring place, the roots of the other half the mirrors join it to"""
     from physics.observer.particles import all_mirrors as AM

@@ -8,12 +8,12 @@ We first state the three regimes and what is proved of them. We then follow the 
 
 \[\det(E_n) = 9 - n .\]
 
-\textbf{Rotation, translation, boost.} Up to eight nodes the form is positive and the Coxeter element is a rotation of finite order; at nine the form has one direction of no length, $\delta$, and the Coxeter element is a translation along it that never returns; from ten on the form is Lorentzian and the Coxeter element is a boost. Circle, line, hyperbola:
+\textbf{Rotation, translation, boost.} Up to eight nodes the form is positive and the Coxeter element is a rotation of finite order; at nine the form has one direction of no length, $\delta_0$, and the Coxeter element is a translation along it that never returns; from ten on the form is Lorentzian and the Coxeter element is a boost. Circle, line, hyperbola:
 
 \begin{center}\begin{tabular}{@{}ll>{\raggedright}p{0.36\linewidth}l@{}}\hline
 $n$ & form & the Coxeter element & we read it as \\ \hline
 6, 7, 8 & positive & a rotation: order 12, 18, 30 & what is counted \\
-9 & one null direction $\delta$ & a translation: $x \mapsto x - \langle x, b\rangle\,\delta$ after thirty steps & the modem \\
+9 & one null direction $\delta_0$ & a translation: $x \mapsto x - \langle x, b\rangle\,\delta_0$ after thirty steps & the modem \\
 10, 11, 12 & signature $(n - 1, 1)$ & a boost: eigenvalues $\lambda_n$ and $1/\lambda_n$, $\lambda_n > 1$ & what is measured \\
 \hline\end{tabular}\end{center}
 
@@ -27,7 +27,7 @@ In Lean, for the Cartan matrices of $E_n$ \mk{L CRY-1346, CRY-1437, CRY-1590}:
 \begin{itemize}
 \item $\det = 3, 2, 1, 0, -1, -2, -3$ for $n = 6, \dots, 12$;
 \item for $n = 6, 7, 8$ the form is positive definite and the Coxeter element has order exactly 12, 18, 30; for $n = 1, \dots, 5$ its order is 2, 2, 6, 5, 8;
-\item at $n = 9$ the kernel of the form is spanned by $\delta$, the Coxeter element $T_9$ fixes $\delta$, $(T_9^{30} - 1)^2 = 0$, $(x - 1)^2$ divides its characteristic polynomial, and $T_9^k \ne 1$ for every $k \ge 1$;
+\item at $n = 9$ the kernel of the form is spanned by $\delta_0$, the Coxeter element $T_9$ fixes $\delta_0$, $(T_9^{30} - 1)^2 = 0$, $(x - 1)^2$ divides its characteristic polynomial, and $T_9^k \ne 1$ for every $k \ge 1$;
 \item for $n = 10, 11, 12$ the signature is $(n - 1, 1)$, and the characteristic polynomial has a real root $\lambda_n > 1$ whose inverse is a root too; at $n = 10$, $1.1762 < \lambda_{10} < 1.1764$.
 \end{itemize}
 The determinant $9 - n$ and the signatures are known mathematics, checked here on seven matrices; there is no induction on $n$, so $n \ge 13$ and the general statement are not in Lean.
@@ -57,7 +57,7 @@ One node up, the characteristic polynomial is
 
 with one Jordan block of size two at the eigenvalue 1 \mk{C CRY-552; L CRY-1211}. Its finite factors have orders 2, 3 and 5, those of the three rings of the chapter on the frame, and not $30$. No power of $T_9$ is the identity. On the lattice of E9 the thirtieth power is a translation along the null root,
 
-\[T_9^{30}\,x = x - \langle x, b\rangle\,\delta, \qquad \langle b, b\rangle = 30 ,\]
+\[T_9^{30}\,x = x - \langle x, b\rangle\,\delta_0, \qquad \langle b, b\rangle = 30 ,\]
 
 and on 212 of each level's 240 roots no power of $T_9$ brings a root back to itself; the other 28 are those with $\langle a, b\rangle = 0$ (the non-return is a theorem) \mk{C CRY-080, CRY-552}. Where E8 recurs, E9 does not. The section~\ref{frames-stack} followed each root along the stack through such a frame; this section adds what the frame does off the stack.
 
@@ -67,9 +67,9 @@ The nine reflections also act on the larger lattice $E_8 \oplus U$, which the ch
 
 with $T_d$ in simple-root coordinates and $\tfrac12\,T_d \cdot T_d = 15$. This is a theorem \mk{L CRY-265}, and it keeps the form $x\cdot x - 2Lf$ \mk{L CRY-836}. Without coordinates it is the Eichler transformation
 
-\[x \;\longmapsto\; x - \langle x, b\rangle\,\delta + \langle x, \delta\rangle\, b - 15\,\langle x, \delta\rangle\,\delta ,\]
+\[x \;\longmapsto\; x - \langle x, b\rangle\,\delta_0 + \langle x, \delta_0\rangle\, b - 15\,\langle x, \delta_0\rangle\,\delta_0 ,\]
 
-which reduces to the translation on the stack, where $\langle x, \delta\rangle = 0$ ($b = -T_d$, the sign depending on the order of the reflections) \mk{C CRY-552}. Read with $x$ as transverse momentum, $L$ and $f$ as the two light-front components and $T_d$ as a velocity, it is term by term the light-front Galilean boost, and the $15\,L$ is the kinematic $\tfrac12 |T_d|^2$ of that boost, not a force (not in Lean; `not a force' is a verdict about what the formulas contain, and the frame is not thirty ticks of the walk) \mk{C CRY-831, CRY-559}; the frame is $D = \exp(X)$ with $X^3 = 0$, a null rotation \mk{L CRY-882}. So a frame is a translation of the stack and, off it, a change of viewpoint, a shear of coordinates rather than a motion.
+which reduces to the translation on the stack, where $\langle x, \delta_0\rangle = 0$ ($b = -T_d$, the sign depending on the order of the reflections) \mk{C CRY-552}. Read with $x$ as transverse momentum, $L$ and $f$ as the two light-front components and $T_d$ as a velocity, it is term by term the light-front Galilean boost, and the $15\,L$ is the kinematic $\tfrac12 |T_d|^2$ of that boost, not a force (not in Lean; `not a force' is a verdict about what the formulas contain, and the frame is not thirty ticks of the walk) \mk{C CRY-831, CRY-559}; the frame is $D = \exp(X)$ with $X^3 = 0$, a null rotation \mk{L CRY-882}. So a frame is a translation of the stack and, off it, a change of viewpoint, a shear of coordinates rather than a motion.
 
 \paragraph{E10 and above: a boost times rotations}
 From E10 on the Coxeter element stretches. Its largest eigenvalue is the $\lambda_n$ of the table above. At E10 the matrix satisfies Lehmer's polynomial \cite{lehmer1933}

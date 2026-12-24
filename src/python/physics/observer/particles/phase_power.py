@@ -22,20 +22,18 @@ from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982), Brannen's r and delta",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 N_SIGMA = 2
 POWER = Fraction(3, 2)                              # the cube's power over the square's
-FAMILIES = ("power", "sense", "colour turn")
 SECTORS = ("down", "up")
 
 
 def _third() -> float:
     from physics.math import alphabet
     return float(alphabet.turn()) / 3
-
-
-WHEELS = ("electron", "own")
 
 
 def square_phase(sector: str = "leptons", wheel: str = "electron") -> float:
@@ -52,7 +50,7 @@ def amplitude() -> float:
     return math.sqrt(2 * float(CM.amplitude_squared()))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _variants(sector: str = "leptons", wheel: str = "electron") -> dict[str, tuple[str, float]]:
     d, p, t = square_phase(sector, wheel), float(POWER), _third()
     return {
@@ -64,9 +62,6 @@ def _variants(sector: str = "leptons", wheel: str = "electron") -> dict[str, tup
         "colour turn + with the power": ("colour turn", p * d + t),
         "colour turn - with the power": ("colour turn", p * d - t),
     }
-
-
-VARIANTS = tuple(_variants())
 
 
 def _lam(r: float, delta: float) -> list[float]:

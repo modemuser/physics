@@ -15,7 +15,7 @@ from fractions import Fraction
 import numpy as np
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("Koide's form (Koide 1982): sqrt m_k = d + 2|c| cos(delta + k turn/3)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 
 
 def electrons():

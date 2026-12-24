@@ -18,6 +18,7 @@ from itertools import permutations
 import numpy as np
 import sympy
 
+from physics.cache import tick_cache
 from physics.math import e8
 from physics.math.e8 import ROOTS, inner
 
@@ -99,7 +100,7 @@ def _bfs(x: Root, y: Root, fixed: list[Root]) -> list[Root]:
     raise AssertionError("no path")
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def weyl_element(n: int) -> np.ndarray:
     """w in W(E8) with w(tau'_i - tau'_(i+1)) = the storey's chain, i = 1, 2, 3"""
     pair = _family(n)

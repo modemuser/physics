@@ -12,13 +12,13 @@ incoming left quark; the loop's scale cancels in the ratios. The up quarks' colo
 from __future__ import annotations
 
 import cmath
-import functools
 import itertools
 import math
 from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
@@ -118,7 +118,7 @@ def kept_loop(sector: str) -> np.ndarray:
     return _kept_loop(sector).copy()
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _kept_loop(sector: str) -> np.ndarray:
     """the loop of the coloured field the lifted cycle keeps (one unit vector per colour), on the left quarks of one
     colour (the basis signs differ from colour to colour, so colours are not added up; corrected in run 2896)"""
@@ -156,7 +156,7 @@ def kept_loop_eigenvalues(sector: str) -> tuple[Fraction, ...]:
 FORMS = ("built", "flipped", "divided")
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _wheel(sector: str):
     """the lifted wheel's pieces, built once: the Yukawa, the cycle on the lefts and its inverse, |c|"""
     from physics.observer.particles import compound_masses as CM

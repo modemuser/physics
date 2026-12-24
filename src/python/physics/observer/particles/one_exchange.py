@@ -48,7 +48,7 @@ def _vec(r) -> Vec:
 
 # ------------------------------------------------------------------------------------------------ the day's mirrors
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _seven() -> tuple[tuple[str, Vec], ...]:
     TL = _tl()
     return tuple((k, _vec(r)) for k, name in FORCE.items() for r in TL._simple(TL._named(name)))
@@ -77,7 +77,7 @@ def ticks_of_the_day() -> int:
 
 # ------------------------------------------------------------------------------------------------ the weak one exchanged
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _others() -> tuple[Vec, ...]:
     """one root of each mirror that is neither colour's nor the ring's"""
     TL = _tl()
@@ -99,7 +99,7 @@ def _still_name(M: np.ndarray) -> str:
     return "another"
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _survivors() -> tuple[tuple[Vec, int, str], ...]:
     """(h, ticks, what stands still) for every h in the weak mirror's place that leaves one direction still and keeps
     colour's turn"""
@@ -196,7 +196,7 @@ def same_loop_as_before() -> bool:
 
 # ------------------------------------------------------------------------------------------------ any of the seven
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def exchanged(which: str) -> frozenset[tuple[int, Fraction]]:
     """(ticks, cos^2 of the still direction to the hypercharge) of every loop that keeps colour's turn, with any one
     mirror of this force exchanged for any of the 120"""

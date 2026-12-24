@@ -21,6 +21,7 @@ from functools import lru_cache
 from itertools import combinations
 from typing import Iterable, Sequence
 
+from physics.cache import tick_cache
 from physics.math import e8
 from physics.modem import kind
 from physics.modem.stack import ring_five
@@ -55,13 +56,13 @@ def product(u: Sequence[int], v: Sequence[int]) -> int:
     return int(e8.inner(u, v))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def charge_thrice() -> Root:
     """3q: its product with a root is three times the root's charge"""
     return two_fives.charge_vector_thrice()
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _sorts() -> dict[Root, str]:
     out = {}
     for r in roots():
@@ -120,7 +121,7 @@ def reads_charge(direction: Sequence[int]) -> int:
 # ---- squares: a pair without a sense -------------------------------------------------------------------------------
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def push_squared(sort: str) -> dict[Root, int]:
     """F_K(r) = sum over the pairs of the sort of <a, r>^2, on every root r"""
     ps = pairs(sort)
@@ -192,7 +193,7 @@ def weights_for_charge_squared(sorts: Sequence[str]) -> tuple[Fraction, ...] | N
     return _solve(_rows(columns, charge_squared_nine()))[1]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def least_sets_for_charge_squared() -> dict[tuple[str, ...], tuple[Fraction, ...]]:
     """the least sets of sorts whose squares combine to the charge squared, with their weights; no set of fewer
     sorts does it"""

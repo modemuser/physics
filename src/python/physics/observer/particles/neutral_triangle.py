@@ -12,18 +12,19 @@ which would then have another mass (one_vacuum.py, run 2912).
 from __future__ import annotations
 
 import cmath
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ("the three neutral roots stand in the vacuum, each at size one",)
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-8
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _steps() -> tuple[tuple[int, ...], ...]:
     """the root from each generation of L to the next in the cycle"""
     from physics.observer.particles import borrowed_phase as B
@@ -61,7 +62,7 @@ def partners_roots() -> frozenset:
     return frozenset(B._root(NM._roots()[i]) for i in np.flatnonzero(Y > TOL))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _ups() -> np.ndarray:
     """E_r for the three, as columns, each with the sign that makes it the cycle's step on L"""
     from physics.math import counts
@@ -88,7 +89,7 @@ def _conjugate(Y: np.ndarray) -> np.ndarray:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def element(delta: float) -> np.ndarray:
     """x"""
     E = _ups().astype(complex)
@@ -114,7 +115,7 @@ def length2(delta: float) -> Fraction:
     return _exact(NM._size2(element(delta)[:, None])[0])
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _acting(delta: float) -> np.ndarray:
     from physics.observer.particles import mode_apart as M
     return np.einsum("k,kij->ij", element(delta), M._ads(), optimize=True)

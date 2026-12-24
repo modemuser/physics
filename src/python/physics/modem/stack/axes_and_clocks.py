@@ -8,10 +8,10 @@ Put in: nothing here.
 """
 from __future__ import annotations
 
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -24,7 +24,7 @@ def _t(r) -> Root:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _w(p: int) -> np.ndarray:
     from physics.machine.tick import tick_matrix
     return np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), p % counts.DAY)
@@ -157,7 +157,7 @@ def clocks_keep_every_copy(p: int) -> bool:
     return all(copy_permutation(p, n) == (0, 1, 2, 3) for n in range(5))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def pentagon() -> tuple[int, ...]:
     """the five families in the order the tick carries them round (one cycle of five)"""
     fp = family_permutation(1)

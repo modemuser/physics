@@ -12,10 +12,11 @@ Put in: nothing here.
 from __future__ import annotations
 
 from collections import Counter
-from functools import lru_cache
 
 import numpy as np
 import sympy
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -26,7 +27,7 @@ def _cartan() -> sympy.Matrix:
     return sympy.Matrix(np.asarray(CARTAN, dtype=int).tolist())
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def projectors() -> tuple[sympy.Matrix, sympy.Matrix, sympy.Matrix]:
     from physics.machine.tick import tick_matrix
     w = np.asarray(tick_matrix(), dtype=np.int64)
@@ -60,7 +61,7 @@ def _length(v: sympy.Matrix, q: sympy.Matrix) -> sympy.Expr:
     return sympy.nsimplify(sympy.radsimp(sympy.expand((pv.T * _cartan() * pv)[0, 0])))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def readings() -> dict:
     """(left, right partner) -> (still, frequency 1, frequency 2) of the joining neutrino frame"""
     from physics.modem.stack import both_hands as BH

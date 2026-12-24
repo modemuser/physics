@@ -10,9 +10,9 @@ Side: the observer (the nucleons are the dictionary's).
 """
 from __future__ import annotations
 
-from functools import lru_cache
 from typing import Sequence
 
+from physics.cache import tick_cache
 from physics.math import counts
 from physics.modem.stack import halves_apart, halves_charge, photon_passed
 from physics.observer.particles import hand_pairing
@@ -20,17 +20,17 @@ from physics.observer.particles import hand_pairing
 Root = tuple
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def protons() -> tuple[Root, ...]:
     return tuple(sorted(tuple(int(x) for x in v) for v in hand_pairing.nucleon_sums("proton")))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def neutrons() -> tuple[Root, ...]:
     return tuple(sorted(tuple(int(x) for x in v) for v in hand_pairing.nucleon_sums("neutron")))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def electrons() -> tuple[Root, ...]:
     q = halves_charge.charge_thrice()
     return tuple(r for r in halves_charge.of_sorts("left-handed charged lepton") if halves_charge.product(q, r) == -3)

@@ -187,11 +187,11 @@ electron and down quark is one charge on matter: lepton number, but for -1 on th
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
-from physics.cache import tick_cache
+from physics import config
+from physics.cache import TICK_SETTINGS, setting_cache, tick_cache
 
 PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does not tell apart: no place in use, no mirror, no way, "
                            "no sense of a turn, no tick, neither of a body's two halves",
@@ -200,14 +200,12 @@ PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does n
 LOOSE: tuple[str, ...] = ("the four ways count alike, not the three neighbours",
                           "round the three generations the step comes back to 1 and not to -1",
                           "a side of the step is taken tick by tick first and as one for all ticks second")
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",
-                                  "a mass joins two states of one spin (Wigner 1939)",
-                                  "the anomalies of a chiral theory add up to nought (Bouchiat, Iliopoulos and Meyer 1972)",
-                                  "colour is never seen: a quark is counted with a colourless whole (Gell-Mann 1964)")
+LEDGER = ("nothing_told_apart", "least_moved", "stay_and_step_alike", "three_steps_plus", "ticks_gathered")   # both, in the ledger
+BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands", "law_mass_joins_one_spin", "law_anomalies_cancel", "law_colourless_whole")
 SECTORS = ("leptons", "down", "up")
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _simple_charges() -> tuple[tuple[Fraction, Fraction], ...]:
     """(Y, T3) of the simple roots; both are linear, so this fixes them on the lattice"""
     from physics.modem import kind as P
@@ -262,7 +260,7 @@ def generation_values(name: str) -> set[tuple[int, int]]:
     return {(energy(r), energy(r) ** 2 - momentum(r) ** 2) for g in LW.generation_roots(name) for r in g}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def bodies(sector: str) -> frozenset:
     """(Y, T3, b_3, |v|^2, E, p) from the charges, of every particle's own two halves, fused (own_halves.py, run 2943)"""
     from physics.observer.particles import own_halves as OH
@@ -281,16 +279,21 @@ def body_phase(sector: str) -> Fraction:
     return (E * E - p * p) / (4 * E * E)
 
 
-@tick_cache()
+@setting_cache(*TICK_SETTINGS, "down_quark_in_its_proton")
 def counted(sector: str) -> tuple[int, int]:
-    """(E, |p|) of the body the day counts: a particle's own, and for a down quark the proton it is in (run 2963)"""
+    """(E, |p|) of the body the day counts: a particle's own, and for a down quark the proton it is in (run 2963)
+    (ansatz: down_quark_in_its_proton)"""
+    if config.get("down_quark_in_its_proton") == "itself":
+        E, p = energy_momentum(sector)
+        return int(E), int(p)
     from physics.observer.particles import quark_and_its_gluon as QG
     ((E, p),) = {(energy(v), abs(momentum(v))) for v in QG.counted_bodies(sector)}
     return E, p
 
 
 def phase(sector: str) -> Fraction:
-    """the turn of one step of the generations, by the counted body"""
+    """the turn of one step of the generations, by the counted body
+    (ansatz: ticks_gathered)"""
     E, p = counted(sector)
     return Fraction(E * E - p * p, 4 * E * E)
 
@@ -323,9 +326,10 @@ def _whole(xs) -> tuple[int, ...]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def turn(sector: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
-    """(K, J) on the sector's three left modes, from the generation cycle P as a turn of the 248"""
+    """(K, J) on the sector's three left modes, from the generation cycle P as a turn of the 248
+    (ansatz: nothing_told_apart)"""
     from physics.observer.particles import mode_apart as M
     P, V = M._cycle()[0], _half_modes(sector)
     G = V.conj().T @ P @ V
@@ -334,7 +338,7 @@ def turn(sector: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
     return _whole(2 * p.real), _whole(2 * p.imag / math.sqrt(3))
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def higgs_lands(sector: str, half: int = 0) -> tuple[tuple[str, tuple[int, ...]], ...]:
     """for each of the two Higgses and their reverses that moves this half: the name it lands on, and its strength
     squared on the three modes, one where it is not nought"""
@@ -365,7 +369,8 @@ def from_one_half(sector: str, half: int) -> tuple[int, ...]:
 
 
 def higgs_squared(sector: str) -> tuple[int, ...]:
-    """H^2 on the three modes: what both halves have, a mass being one number for the two"""
+    """H^2 on the three modes: what both halves have, a mass being one number for the two
+    (ansatz: least_moved)"""
     return tuple(min(a, b) for a, b in zip(from_one_half(sector, 0), from_one_half(sector, 1)))
 
 
@@ -388,7 +393,8 @@ def field_sign(sector: str) -> int:
 
 
 def bracket(sector: str, field: bool = False) -> list[float]:
-    """1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J) on the three modes"""
+    """1 + sqrt2 (cos(delta) K/2 - sin(delta) (sqrt3/2) J) on the three modes
+    (ansatz: stay_and_step_alike; ansatz: three_steps_plus)"""
     d = float(phase(sector))
     k = field_sign(sector) if field else 1
     return [1 + math.sqrt(2) * (k * math.cos(d) * K / 2 - math.sin(d) * math.sqrt(3) / 2 * J) for K, J in zip(*turn(sector))]
@@ -435,7 +441,7 @@ def report() -> str:
              else ", ".join(f"{lo:.4g}-{hi:.4g}" for lo, hi in PP.window(s)))
         out.append(f"{s}: E {E}, p {p}, delta {phase(s)} = {float(phase(s)):.4f}, "
                    f"ratios {ratios(s)[0]:.5g}, {ratios(s)[1]:.5g} ({w})")
-    return "; ".join(out) + f". Put in: {'; '.join(PUT_IN)}. Loose: {'; '.join(LOOSE)}"
+    return "; ".join(out) + f". Put in: {'; '.join(config.get(n) for n in LEDGER)}"
 
 
 def scales() -> dict[str, tuple[float, float, float]]:

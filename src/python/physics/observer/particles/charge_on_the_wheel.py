@@ -9,10 +9,11 @@ builds it. Put in: nothing.
 """
 from __future__ import annotations
 
-import functools
 import math
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -20,7 +21,7 @@ TOL = 1e-8
 GENERATIONS = (("S003", "Q002", "Q001"), ("S004", "Q004", "Q003"), ("S035", "Q007", "Q005"))   # e u d, mu c s, tau t b
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _charge() -> np.ndarray:
     """ad of the charge on the 248: diagonal, each root's charge"""
     from physics.math import counts, e8
@@ -30,7 +31,7 @@ def _charge() -> np.ndarray:
     return np.diag(q)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _circle() -> np.ndarray:
     """ad of J, the centre of what the cycle fixes, scaled to 0, 1, 2 in size"""
     from physics.observer.particles import mode_apart as M

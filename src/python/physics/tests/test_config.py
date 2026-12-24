@@ -106,6 +106,24 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
                 )
 
 
+
+def test_every_modules_put_ins_are_plain_sentences() -> None:
+    """24 Dec: a module that says what it puts in (PUT_IN) says it as a tuple of sentences, nothing twice"""
+    pkg = Path(config.__file__).resolve().parent
+    seen = 0
+    for p in sorted(pkg.rglob("*.py")):
+        if "tests" in p.parts or "PUT_IN" not in p.read_text(encoding="utf-8"):
+            continue
+        mod = importlib.import_module("physics." + ".".join(p.relative_to(pkg).with_suffix("").parts))
+        said = getattr(mod, "PUT_IN", None)
+        if said is None:
+            continue
+        seen += 1
+        assert isinstance(said, tuple) and all(isinstance(x, str) and x.strip() for x in said), mod.__name__
+        assert len(set(said)) == len(said), mod.__name__
+    assert seen > 100
+
+
 def test_every_put_in_has_its_price() -> None:
     """13 Dec: every put-in or given number carries a class (whole, rational, algebraic, modem, measured, switch); its
     value matches the closed form claimed; every measured real names its machine number and the record of the modem's

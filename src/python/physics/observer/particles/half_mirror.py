@@ -22,6 +22,8 @@ import math
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
@@ -89,7 +91,7 @@ def generations(h: Vec, delta: float) -> np.ndarray:
     return _both_ways(h) / math.sqrt(2) + _step(delta)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def table(sector: str, delta: float, opposite: bool = False) -> np.ndarray:
     """m^2 on the left half's three modes, over the mirrors that take it to its own right half"""
     from physics.observer.particles import higgs_mirror as HM

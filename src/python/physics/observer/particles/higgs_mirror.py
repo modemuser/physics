@@ -22,6 +22,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.cache import tick_cache
+
 PUT_IN: tuple[str, ...] = ("which four roots the Higgs's mirrors stand in", "m^2 is the quarter turns squared",
                            "mirrors act one at a time and their counts add")
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -33,7 +35,7 @@ def _root(r) -> tuple[int, ...]:
     return tuple(int(x) for x in r)
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def mirrors(which: str) -> tuple[tuple[int, ...], ...]:
     """the roots: lepton (one), up (three), all"""
     from physics.observer.particles import borrowed_phase as B
@@ -62,7 +64,7 @@ def quarter_turns(h: tuple[int, ...]) -> dict[int, int]:
     return {int(k): int(np.sum(turns == k)) for k in sorted(set(turns))}
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _generations(sector: str) -> tuple[list, list]:
     """the left half's three roots of one colour, and the right half's three of the colour the mirrors join it to"""
     from physics.observer.particles import lifted_wheel as LW
@@ -105,7 +107,7 @@ def carriers_squared(h: tuple[int, ...]) -> dict[str, Fraction]:
     return out
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def table(sector: str, delta: float | None, opposite: bool = False) -> np.ndarray:
     """m^2 on the left half's three modes, with the generations' turn at delta, or without it"""
     from physics.observer.particles import mode_apart as M

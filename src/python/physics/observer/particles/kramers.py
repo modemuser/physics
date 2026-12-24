@@ -10,10 +10,10 @@ observer.particles.forward_masses). Put in: nothing here.
 from __future__ import annotations
 
 import itertools
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
@@ -22,13 +22,13 @@ BORROWED_LAWS: tuple[str, ...] = ()
 Root = tuple[int, ...]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def mirrors() -> tuple:
     from physics.modem.stack import halves_mirror as HM
     return HM.keeping()
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _image(i: int) -> dict:
     from physics.math.e8 import ROOTS
     from physics.modem.stack import halves_mirror as HM
@@ -36,7 +36,7 @@ def _image(i: int) -> dict:
     return {tuple(r): tuple(int(x) for x in HM.apply(g, r)) for r in ROOTS}
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _eta0(i: int) -> dict:
     from physics.math.e8 import ROOTS
     from physics.modem.screen.feynman import eps
@@ -95,7 +95,7 @@ def _sigma(i: int, y) -> np.ndarray:
     return S
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _sides():
     from physics.math.e8 import INDEX
     from physics.observer.particles import forward_masses as FM
@@ -103,7 +103,7 @@ def _sides():
     return [INDEX[p.root] for p in e], [INDEX[p.root] for p in L]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _block() -> np.ndarray:
     from physics.observer.particles import forward_masses as FM
     e, L = _sides()
@@ -139,7 +139,7 @@ def square_on_the_electron(i: int, y) -> tuple[int, ...]:
     return tuple(eta[tuple(ROOTS[j])] * eta[img[tuple(ROOTS[j])]] for j in e + L)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def survey() -> tuple:
     """(mirror, y, keeps the masses, T^2 on e, T^2 on L(-1)) for every mirror and lift."""
     e, _ = _sides()
@@ -155,7 +155,7 @@ def kramers_time_reversals() -> list:
     return [(i, y) for i, y, keep, se, sl in survey() if keep and set(se) == {-1} and set(sl) == {-1}]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _e_modes():
     """The lifted tick's sixth power on the e roots and its eigenvectors with their ring modes."""
     from physics.modem.screen import feynman as F

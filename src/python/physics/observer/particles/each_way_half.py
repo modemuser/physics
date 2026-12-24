@@ -30,7 +30,7 @@ import numpy as np
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
-BORROWED_LAWS: tuple[str, ...] = ("a mass joins opposite hands (Dirac 1928, Majorana 1937)",)
+BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
 TOL = 1e-9
 WAY = Fraction(1, 2)                                                        # found by weight_that_keeps_a_state
 

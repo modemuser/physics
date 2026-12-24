@@ -191,7 +191,7 @@ def test_the_page_is_drawn_from_run_2795s_corrected_table() -> None:
     page = _page()
     expected_lb = len({r["setting"] for r in _run()["singles"] if r["red"]})
     before = {r["setting"] for r in json.loads(PREV.read_text(encoding="utf-8"))["singles"] if r["red"]}
-    assert len(matrix) == expected_lb == 70 and len(matrix) > len(before), (len(matrix), expected_lb, len(before))
+    assert len(matrix) == expected_lb == 78 and len(matrix) > len(before), (len(matrix), expected_lb, len(before))
     assert len(re.findall(r"<g class='row' data-setting=", page)) == len(matrix)
     m = re.search(r"data-lb='(\d+)' data-lb-before='(\d+)'", page)
     assert m and (int(m.group(1)), int(m.group(2))) == (len(matrix), len(before)), (m and m.groups(), len(before))
@@ -218,10 +218,12 @@ def test_the_read_column_is_the_traced_read_graph() -> None:
     assert not bad, bad
     cmp_ = _json("read_graph.json")["comparison_run2785"]
     # the reach the static list hid (16 listed) was 188 test modules through the dictionary until it computed lazily
-    # (18 Dec): now only the chart's own readers (21 in read_graph.json)
+    # (18 Dec): now only the chart's own readers (13 in read_graph.json, 24 Dec; fewer than the static list, which
+    # counts imports: the deformation, rotor, white dwarf, ion and superconductor tests import the chart and read no
+    # chart_layer, checked with the disk cache off)
     chart_cmp = cmp_["per_setting"]["chart_layer"]
-    # tolerance: upper bound 30 catches any regression back to the 188-module eager-dictionary fanout (exact traced count is 21)
-    assert chart_cmp["static_used_by"] <= got["chart_layer"] == chart_cmp["traced_modules"] < 30, (got["chart_layer"], chart_cmp)
+    # tolerance: upper bound 30 catches any regression back to the 188-module eager-dictionary fanout (exact traced count is 13)
+    assert 0 < got["chart_layer"] == chart_cmp["traced_modules"] < 30, (got["chart_layer"], chart_cmp)
     cap = re.search(r"<p class='dep-cap' data-traced='(\d+)' data-static='(\d+)'>", page)
     assert cap and (int(cap.group(1)), int(cap.group(2))) == (cmp_["total_traced_module_pairs"],
                                                               cmp_["total_static_union_pairs"]), cap and cap.groups()
@@ -335,7 +337,7 @@ def test_the_mutation_score_by_side_is_the_corrected_tables() -> None:
         alts[side[r["setting"]]] += 1
         killed[side[r["setting"]]] += bool(r["red"])
     corrected = _json("mutation_score.json")["corrected_including_crash_kills"]["overall"]
-    assert (sum(killed.values()), sum(alts.values())) == (corrected["killed_alts"], corrected["total_alts"]) == (137, 176)
+    assert (sum(killed.values()), sum(alts.values())) == (corrected["killed_alts"], corrected["total_alts"]) == (145, 184)
     got = {s: (int(k), int(a)) for s, k, a in re.findall(
         r"<tr class='side' data-side='([^']+)' data-killed='(\d+)' data-alts='(\d+)'", _page())}
     assert got == {s: (killed[s], alts[s]) for s in alts}, got

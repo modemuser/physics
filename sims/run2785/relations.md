@@ -10,18 +10,22 @@
 | `body_reads_own_field` | `moving_source_reading` | 0.857 | 6/7 | observer.spacetime.two_bodies.acceleration |
 | `chart_count` | `chart_push` | 0.826 | 71/86 | observer.nuclei.chart |
 | `chart_count` | `chart_pair` | 0.809 | 72/89 | observer.nuclei.chart |
+| `least_moved` | `nothing_told_apart` | 0.800 | 4/5 | observer.particles.one_formula |
 | `chart_bit_positions` | `chart_push` | 0.755 | 71/94 | observer.nuclei.chart |
 | `chart_pair` | `chart_push` | 0.747 | 65/87 | observer.nuclei.chart |
 | `chart_bit_positions` | `chart_count` | 0.723 | 73/101 | observer.nuclei.chart |
 | `chart_bit_positions` | `chart_pair` | 0.673 | 68/101 | observer.nuclei.chart |
+| `least_moved` | `stay_and_step_alike` | 0.667 | 4/6 | observer.particles.one_formula |
 | `chart_inner_range` | `chart_layer` | 0.644 | 47/73 | observer.nuclei.chart |
 | `chart_bit_positions` | `chart_layer` | 0.639 | 62/97 | observer.nuclei.chart |
 | `entropic_constraint` | `proton_screen` | 0.636 | 7/11 | observer.matter.thermo.information.joint_phase_entropy |
 | `chart_count` | `chart_layer` | 0.590 | 56/95 | observer.nuclei.chart |
 | `chart_layer` | `chart_pair` | 0.587 | 54/92 | observer.nuclei.chart |
+| `three_steps_plus` | `ticks_gathered` | 0.587 | 44/75 | observer.particles.one_formula, observer.particles.shift_order |
 | `chart_layer` | `chart_push` | 0.578 | 52/90 | observer.nuclei.chart.cost |
 | `chart_closures` | `chart_layer` | 0.571 | 60/105 | observer.nuclei.chart |
 | `chart_inner` | `chart_inner_range` | 0.571 | 32/56 | observer.nuclei.chart |
+| `nothing_told_apart` | `stay_and_step_alike` | 0.571 | 4/7 | observer.particles.one_formula |
 | `chart_inner_range` | `chart_odd` | 0.540 | 34/63 | observer.nuclei.chart |
 | `chart_inner` | `chart_left_out` | 0.532 | 25/47 | observer.nuclei.chart |
 | `chart_inner` | `chart_odd` | 0.528 | 28/53 | observer.nuclei.chart.cost |
@@ -30,96 +34,117 @@
 
 ## 2. Setting Clusters (connected components at J > 0.5, plus J >= 0.25)
 
-Clusters at J > 0.5 (57 components, 6 multi-setting):
+Clusters at J > 0.5 (62 components, 8 multi-setting):
 - Cluster 1 (10): `chart_bit_positions`, `chart_closures`, `chart_count`, `chart_inner`, `chart_inner_range`, `chart_layer`, `chart_left_out`, `chart_odd`, `chart_pair`, `chart_push`
-- Cluster 2 (2): `body_co_moving`, `body_one_sign`
-- Cluster 3 (2): `body_reads_own_field`, `moving_source_reading`
-- Cluster 4 (2): `boltzmann_measure`, `jaynes_2p_constraint`
-- Cluster 5 (2): `entropic_constraint`, `proton_screen`
-- Cluster 6 (2): `observer_price_side`, `stream_temperature_side`
+- Cluster 2 (3): `least_moved`, `nothing_told_apart`, `stay_and_step_alike`
+- Cluster 3 (2): `body_co_moving`, `body_one_sign`
+- Cluster 4 (2): `body_reads_own_field`, `moving_source_reading`
+- Cluster 5 (2): `boltzmann_measure`, `jaynes_2p_constraint`
+- Cluster 6 (2): `entropic_constraint`, `proton_screen`
+- Cluster 7 (2): `observer_price_side`, `stream_temperature_side`
+- Cluster 8 (2): `three_steps_plus`, `ticks_gathered`
 
-Coarser clusters at J >= 0.25 (44 components):
+Coarser clusters at J >= 0.25 (47 components):
 - Broad cluster 1 (10): `chart_bit_positions`, `chart_closures`, `chart_count`, `chart_inner`, `chart_inner_range`, `chart_layer`, `chart_left_out`, `chart_odd`, `chart_pair`, `chart_push`
 - Broad cluster 2 (4): `boltzmann_day_period`, `boltzmann_measure`, `jaynes_1s_target`, `jaynes_2p_constraint`
 - Broad cluster 3 (4): `gravity_full_turn`, `gravity_halvings`, `reading_share`, `weak_per_day`
-- Broad cluster 4 (3): `a_B`, `g`, `mass_angle`
-- Broad cluster 5 (3): `entropic_constraint`, `net_box_L`, `proton_screen`
-- Broad cluster 6 (2): `alpha_one_loop_budget`, `alpha_reading`
-- Broad cluster 7 (2): `body_co_moving`, `body_one_sign`
-- Broad cluster 8 (2): `body_reads_own_field`, `moving_source_reading`
-- Broad cluster 9 (2): `cut_and_project_radius`, `cut_and_project_window`
-- Broad cluster 10 (2): `family_phase_unit`, `family_root_table`
-- Broad cluster 11 (2): `observer_price_side`, `stream_temperature_side`
-- Broad cluster 12 (2): `reflection_order`, `tick_element`
-- Broad cluster 13 (2): `turn_inside_each_possibility`, `walk_turn_in_clock`
+- Broad cluster 4 (4): `least_moved`, `nothing_told_apart`, `quark_stretch_by_charge`, `stay_and_step_alike`
+- Broad cluster 5 (3): `a_B`, `g`, `mass_angle`
+- Broad cluster 6 (3): `down_quark_in_its_proton`, `three_steps_plus`, `ticks_gathered`
+- Broad cluster 7 (3): `entropic_constraint`, `net_box_L`, `proton_screen`
+- Broad cluster 8 (2): `alpha_one_loop_budget`, `alpha_reading`
+- Broad cluster 9 (2): `body_co_moving`, `body_one_sign`
+- Broad cluster 10 (2): `body_reads_own_field`, `moving_source_reading`
+- Broad cluster 11 (2): `cut_and_project_radius`, `cut_and_project_window`
+- Broad cluster 12 (2): `family_phase_unit`, `family_root_table`
+- Broad cluster 13 (2): `observer_price_side`, `stream_temperature_side`
+- Broad cluster 14 (2): `reflection_order`, `tick_element`
+- Broad cluster 15 (2): `turn_inside_each_possibility`, `walk_turn_in_clock`
 
 ## 3. Transposed Test Clusters vs Spine Sections
 
-Moved test modules (182 modules; 30 clusters at J > 0.5):
-- Test cluster 1 (116): collision.test_raster_guards, laws.test_edge_cases, laws.test_laws, laws.test_views_of_the_basics, machine.test_arrow, machine.test_bracket, machine.test_chronon, machine.test_conservation (+108 more) [sections: bell, body-and-light, census-of-e8, charges-as-counts, constants...]
-- Test cluster 2 (16): math.e8.test_honeycomb_in_e10, math.test_universe_count, modem.demodulation.test_meeting_by_demodulation, modem.modulation.test_loop, modem.screen.test_screen_algebra, modem.test_momentum_lens, modem.test_views, modem.translation.test_walk_spin (+8 more) [sections: body-and-light, coxeter-above-e8, crowd-temperature, e10-billiard, frames-stack...]
-- Test cluster 3 (8): observer.matter.test_crust, observer.matter.test_star, observer.nuclei.test_chart, observer.nuclei.test_chart_shake, observer.nuclei.test_end_of_table, observer.nuclei.test_established_nuclei, observer.nuclei.test_nucleus_views, test_site_status [sections: dark-holes, first-atom, nucleus-in-units-of-e8, ticks-and-events]
-- Test cluster 4 (7): machine.test_two_coxeter_elements, modem.modulation.test_two_ticks, modem.test_light, modem.translation.test_action, modem.translation.test_trinification, observer.light.test_views, test_config [sections: first-atom, interactions, light, nucleus-in-units-of-e8, one-e8-at-every-place...]
-- Test cluster 5 (4): observer.particles.test_colour_table, observer.particles.test_koide_table, observer.particles.test_neutrino_table, observer.particles.test_phase_pairs [sections: lepton-masses]
-- Test cluster 6 (2): math.kind.test_goldstones, observer.atoms.test_alpha_from_the_hinge [sections: nucleus-in-units-of-e8]
-- Test cluster 7 (2): modem.screen.test_meeting_fluid, modem.screen.test_screen [sections: frames-on-the-links, nucleus-in-units-of-e8, one-e8-at-every-place, reversing-the-turn]
-- Test cluster 8 (2): modem.test_cold_start, observer.spacetime.test_reheating [sections: cold-start, cosmology-targets, crowd-temperature, interactions]
-- Test cluster 9 (2): observer.nuclei.test_deformation, observer.nuclei.test_rotor [sections: nucleus-in-units-of-e8]
-- Test cluster 10 (2): observer.quantum.test_foundation_bounds, observer.quantum.test_real_vs_complex [sections: bell, higgs-and-neutrinos, lorentz, nucleus-in-units-of-e8, other-link-sets...]
-- Test cluster 11 (2): observer.spacetime.test_echoes, observer.spacetime.test_spinning [sections: dark-holes]
-- Test cluster 12 (1): collision.test_collision_labels [sections: interactions]
-- Test cluster 13 (1): modem.test_body [sections: body-and-light, frames-on-the-links]
-- Test cluster 14 (1): modem.test_coincidence [sections: body-and-light, frames-on-the-links, interactions]
-- Test cluster 15 (1): modem.test_interaction [sections: body-and-light, frames-on-the-links, interactions]
-- Test cluster 16 (1): observer.atoms.test_atom [sections: first-atom, one-e8-at-every-place, turn-three-clocks]
-- Test cluster 17 (1): observer.atoms.test_element_views [sections: nucleus-in-units-of-e8]
-- Test cluster 18 (1): observer.light.test_fock [sections: first-atom]
-- Test cluster 19 (1): observer.matter.thermo.test_information [sections: unmapped]
-- Test cluster 20 (1): observer.nuclei.test_bbn_targets [sections: bell, higgs-and-neutrinos, lorentz, nucleus-in-units-of-e8, other-link-sets...]
-- Test cluster 21 (1): observer.nuclei.test_few_body [sections: negative-results, nucleus-in-units-of-e8]
-- Test cluster 22 (1): observer.quantum.test_fermions [sections: first-atom, pauli-and-charge]
-- Test cluster 23 (1): observer.quantum.test_gravity_entangles [sections: bridges-to-gravity]
-- Test cluster 24 (1): observer.quantum.test_singlet [sections: bell]
-- Test cluster 25 (1): observer.sheets.test_storeys_below [sections: nucleus-in-units-of-e8, ticks-and-events]
+Moved test modules (199 modules; 35 clusters at J > 0.5):
+- Test cluster 1 (115): collision.test_raster_guards, laws.test_edge_cases, laws.test_laws, laws.test_views_of_the_basics, machine.test_arrow, machine.test_bracket, machine.test_chronon, machine.test_conservation (+107 more) [sections: bell, billiard-and-the-beginning, body-and-light, bridges-to-gravity, census-of-e8...]
+- Test cluster 2 (17): observer.particles.test_by_the_clocks, observer.particles.test_day_and_height, observer.particles.test_fewest_turns, observer.particles.test_flipping_step, observer.particles.test_half_loop, observer.particles.test_keeps_hand, observer.particles.test_mass_in_ticks, observer.particles.test_mirror_both_ways (+9 more) [sections: constants, cosmology-targets, higgs-and-neutrinos, nucleus-in-units-of-e8, other-link-sets...]
+- Test cluster 3 (14): math.e8.test_honeycomb_in_e10, modem.demodulation.test_meeting_by_demodulation, modem.modulation.test_loop, modem.screen.test_screen_algebra, modem.test_momentum_lens, modem.test_views, modem.translation.test_walk_spin, observer.matter.thermo.test_entropy (+6 more) [sections: body-and-light, coxeter-above-e8, crowd-temperature, e10-billiard, frames-stack...]
+- Test cluster 4 (8): observer.matter.test_crust, observer.matter.test_star, observer.nuclei.test_chart, observer.nuclei.test_chart_shake, observer.nuclei.test_end_of_table, observer.nuclei.test_established_nuclei, observer.nuclei.test_nucleus_views, test_site_status [sections: cosmology-targets, dark-holes, einstein-beyond-rest, first-atom, nucleus-in-units-of-e8...]
+- Test cluster 5 (6): machine.test_two_coxeter_elements, modem.modulation.test_two_ticks, modem.test_light, modem.translation.test_action, modem.translation.test_trinification, observer.light.test_views [sections: charged-body, generations-on-a-ring, interactions, light, lorentz...]
+- Test cluster 6 (4): observer.particles.test_colour_table, observer.particles.test_koide_table, observer.particles.test_neutrino_table, observer.particles.test_phase_pairs [sections: day-end-counts, generations-on-a-ring, higgs-and-neutrinos, interactions, lepton-masses...]
+- Test cluster 7 (2): math.kind.test_goldstones, observer.atoms.test_alpha_from_the_hinge [sections: constants, lepton-masses, nucleus-in-units-of-e8, the-hinge, what-a-mass-keeps]
+- Test cluster 8 (2): modem.screen.test_meeting_fluid, modem.screen.test_screen [sections: crowd-temperature, frames-on-the-links, no-return, nucleus-in-units-of-e8, one-e8-at-every-place...]
+- Test cluster 9 (2): modem.test_cold_start, observer.spacetime.test_reheating [sections: billiard-and-the-beginning, cold-start, constants, cosmology-targets, crowd-temperature...]
+- Test cluster 10 (2): observer.nuclei.test_deformation, observer.nuclei.test_rotor [sections: nucleus-in-units-of-e8]
+- Test cluster 11 (2): observer.quantum.test_foundation_bounds, observer.quantum.test_real_vs_complex [sections: bell, higgs-and-neutrinos, lorentz, nucleus-in-units-of-e8, other-link-sets...]
+- Test cluster 12 (2): observer.spacetime.test_echoes, observer.spacetime.test_spinning [sections: dark-holes, einstein-beyond-rest, predictions-conditional]
+- Test cluster 13 (1): collision.test_collision_labels [sections: census-of-e8, interactions, kind-of-a-root]
+- Test cluster 14 (1): math.e8.test_series_overview [sections: e-series, ticks-and-events]
+- Test cluster 15 (1): modem.stack.test_still_five [sections: other-link-sets]
+- Test cluster 16 (1): modem.test_body [sections: body-and-light, constants, frames-on-the-links, frames-stack]
+- Test cluster 17 (1): modem.test_coincidence [sections: body-and-light, frames-on-the-links, interactions, space-time]
+- Test cluster 18 (1): modem.test_interaction [sections: body-and-light, frames-on-the-links, interactions, pauli-and-charge]
+- Test cluster 19 (1): observer.atoms.test_atom [sections: first-atom, nucleus-in-units-of-e8, one-e8-at-every-place, put-ins, quantum-equations...]
+- Test cluster 20 (1): observer.atoms.test_element_views [sections: nucleus-in-units-of-e8]
+- Test cluster 21 (1): observer.light.test_fock [sections: first-atom, quantum-equations]
+- Test cluster 22 (1): observer.matter.thermo.test_information [sections: crowd-temperature]
+- Test cluster 23 (1): observer.nuclei.test_bbn_targets [sections: bell, higgs-and-neutrinos, lorentz, nucleus-in-units-of-e8, other-link-sets...]
+- Test cluster 24 (1): observer.nuclei.test_few_body [sections: negative-results, nucleus-in-units-of-e8, what-a-mass-keeps]
+- Test cluster 25 (1): observer.particles.test_a_third_of_colour [sections: other-link-sets]
 
 Disagreements between dynamical test clusters and spine chapters:
-- Cross-chapter cluster 1 (116 modules) spans 38 spine sections: bell, body-and-light, census-of-e8, charges-as-counts, constants, cosmology-targets, coxeter-above-e8, dark-holes
-- Cross-chapter cluster 2 (16 modules) spans 10 spine sections: body-and-light, coxeter-above-e8, crowd-temperature, e10-billiard, frames-stack, interactions, nucleus-in-units-of-e8, one-e8-at-every-place
-- Cross-chapter cluster 3 (8 modules) spans 4 spine sections: dark-holes, first-atom, nucleus-in-units-of-e8, ticks-and-events
-- Cross-chapter cluster 4 (7 modules) spans 8 spine sections: first-atom, interactions, light, nucleus-in-units-of-e8, one-e8-at-every-place, pauli-and-charge, ticks-and-events, turn-three-clocks
-- Cross-chapter cluster 7 (2 modules) spans 4 spine sections: frames-on-the-links, nucleus-in-units-of-e8, one-e8-at-every-place, reversing-the-turn
-- Cross-chapter cluster 8 (2 modules) spans 4 spine sections: cold-start, cosmology-targets, crowd-temperature, interactions
-- Cross-chapter cluster 10 (2 modules) spans 7 spine sections: bell, higgs-and-neutrinos, lorentz, nucleus-in-units-of-e8, other-link-sets, tests-of-gravity, the-hinge
-- Split spine section `bell` appears in 4 separate clusters: [1, 10, 20, 24]
-- Split spine section `body-and-light` appears in 6 separate clusters: [1, 2, 13, 14, 15, 30]
-- Split spine section `cosmology-targets` appears in 2 separate clusters: [1, 8]
-- Split spine section `coxeter-above-e8` appears in 2 separate clusters: [1, 2]
-- Split spine section `crowd-temperature` appears in 2 separate clusters: [2, 8]
-- Split spine section `dark-holes` appears in 3 separate clusters: [1, 3, 11]
-- Split spine section `first-atom` appears in 7 separate clusters: [1, 3, 4, 16, 18, 22, 27]
-- Split spine section `frames-on-the-links` appears in 5 separate clusters: [1, 7, 13, 14, 15]
-- Split spine section `frames-stack` appears in 2 separate clusters: [1, 2]
-- Split spine section `higgs-and-neutrinos` appears in 3 separate clusters: [1, 10, 20]
-- Split spine section `hypercharge` appears in 2 separate clusters: [1, 30]
-- Split spine section `interactions` appears in 8 separate clusters: [1, 2, 4, 8, 12, 14, 15, 30]
-- Split spine section `lepton-masses` appears in 2 separate clusters: [1, 5]
-- Split spine section `light` appears in 2 separate clusters: [1, 4]
-- Split spine section `lorentz` appears in 3 separate clusters: [1, 10, 20]
+- Cross-chapter cluster 1 (115 modules) spans 54 spine sections: bell, billiard-and-the-beginning, body-and-light, bridges-to-gravity, census-of-e8, charged-body, charges-as-counts, constants
+- Cross-chapter cluster 2 (17 modules) spans 6 spine sections: constants, cosmology-targets, higgs-and-neutrinos, nucleus-in-units-of-e8, other-link-sets, what-the-stretch-is-not
+- Cross-chapter cluster 3 (14 modules) spans 11 spine sections: body-and-light, coxeter-above-e8, crowd-temperature, e10-billiard, frames-stack, interactions, nucleus-in-units-of-e8, one-e8-at-every-place
+- Cross-chapter cluster 4 (8 modules) spans 8 spine sections: cosmology-targets, dark-holes, einstein-beyond-rest, first-atom, nucleus-in-units-of-e8, pauli-and-charge, ticks-and-events, what-a-mass-keeps
+- Cross-chapter cluster 5 (6 modules) spans 10 spine sections: charged-body, generations-on-a-ring, interactions, light, lorentz, nucleus-in-units-of-e8, pauli-and-charge, three-and-a-fourth
+- Cross-chapter cluster 6 (4 modules) spans 7 spine sections: day-end-counts, generations-on-a-ring, higgs-and-neutrinos, interactions, lepton-masses, negative-results, nucleus-in-units-of-e8
+- Cross-chapter cluster 7 (2 modules) spans 5 spine sections: constants, lepton-masses, nucleus-in-units-of-e8, the-hinge, what-a-mass-keeps
+- Cross-chapter cluster 8 (2 modules) spans 6 spine sections: crowd-temperature, frames-on-the-links, no-return, nucleus-in-units-of-e8, one-e8-at-every-place, reversing-the-turn
+- Cross-chapter cluster 9 (2 modules) spans 8 spine sections: billiard-and-the-beginning, cold-start, constants, cosmology-targets, crowd-temperature, interactions, space-time, what-the-stretch-is-not
+- Cross-chapter cluster 11 (2 modules) spans 8 spine sections: bell, higgs-and-neutrinos, lorentz, nucleus-in-units-of-e8, other-link-sets, predictions-firm, tests-of-gravity, the-hinge
+- Cross-chapter cluster 12 (2 modules) spans 3 spine sections: dark-holes, einstein-beyond-rest, predictions-conditional
+- Split spine section `bell` appears in 5 separate clusters: [1, 11, 23, 27, 28]
+- Split spine section `billiard-and-the-beginning` appears in 2 separate clusters: [1, 9]
+- Split spine section `body-and-light` appears in 6 separate clusters: [1, 3, 16, 17, 18, 35]
+- Split spine section `bridges-to-gravity` appears in 3 separate clusters: [1, 27, 32]
+- Split spine section `census-of-e8` appears in 2 separate clusters: [1, 13]
+- Split spine section `charged-body` appears in 2 separate clusters: [1, 5]
+- Split spine section `constants` appears in 5 separate clusters: [1, 2, 7, 9, 16]
+- Split spine section `cosmology-targets` appears in 5 separate clusters: [1, 2, 4, 9, 31]
+- Split spine section `coxeter-above-e8` appears in 2 separate clusters: [1, 3]
+- Split spine section `crowd-temperature` appears in 5 separate clusters: [1, 3, 8, 9, 22]
+- Split spine section `cube-of-physics` appears in 2 separate clusters: [1, 35]
+- Split spine section `dark-holes` appears in 5 separate clusters: [1, 4, 12, 28, 32]
+- Split spine section `e-series` appears in 4 separate clusters: [1, 14, 29, 30]
+- Split spine section `einstein-beyond-rest` appears in 3 separate clusters: [4, 12, 32]
+- Split spine section `first-atom` appears in 6 separate clusters: [1, 4, 19, 21, 26, 33]
 
 ## 4. Hidden Couplings (Response Outside `used_by`)
 
-- `mass_angle` (put in): 1 modules outside `used_by`: test_cache
+- `mass_angle` (put in): 2 modules outside `used_by`: math.test_turn, test_cache [outside ALL static reach: physics.tests.math.test_turn]
 - `a_B` (numerics): 1 modules outside `used_by`: test_cache
-- `reflection_order` (put in): 1 modules outside `used_by`: test_config
-- `alpha_one_loop_budget` (numerics): 2 modules outside `used_by`: modem.projection.test_reading_point, observer.atoms.test_alpha_from_the_hinge
+- `joins_keep` (put in): 1 modules outside `used_by`: test_config
+- `reflection_order` (put in): 10 modules outside `used_by`: math.e8.test_bulk_boundary, math.e8.test_icosian, math.e8.test_orders, math.e8.test_series_overview, math.kind.test_particle_bounds, math.kind.test_particles, math.test_tick_and_bit, math.test_turn (+2 more) [outside ALL static reach: physics.tests.math.e8.test_bulk_boundary, physics.tests.math.e8.test_icosian, physics.tests.math.e8.test_orders, physics.tests.math.e8.test_series_overview, physics.tests.math.kind.test_particle_bounds, physics.tests.math.kind.test_particles, physics.tests.math.test_tick_and_bit, physics.tests.math.test_turn, physics.tests.observer.test_textbook_labels]
+- `alpha_one_loop_budget` (numerics): 3 modules outside `used_by`: math.kind.test_goldstones, modem.projection.test_reading_point, observer.atoms.test_alpha_from_the_hinge [outside ALL static reach: physics.tests.math.kind.test_goldstones]
 - `boltzmann_day_period` (numerics): 1 modules outside `used_by`: test_cache
 - `boltzmann_measure` (interpretation): 1 modules outside `used_by`: test_cache
 - `jaynes_1s_target` (numerics): 1 modules outside `used_by`: test_cache
 - `jaynes_2p_constraint` (interpretation): 1 modules outside `used_by`: test_cache
 - `chart_pair` (put in): 1 modules outside `used_by`: observer.test_scoreboard
 - `chart_count` (put in): 1 modules outside `used_by`: observer.test_scoreboard
-- `strong_per_day` (put in): 3 modules outside `used_by`: observer.particles.test_angle_guesses, observer.particles.test_hand_pairing, observer.particles.test_quark_angle
-- `universe_combinations` (ansatz): 1 modules outside `used_by`: test_ansatze
+- `weak_per_day` (ansatz): 5 modules outside `used_by`: math.kind.test_goldstones, math.kind.test_particle_bounds, math.kind.test_particles, math.test_tick_and_bit, math.test_turn [outside ALL static reach: physics.tests.math.kind.test_goldstones, physics.tests.math.kind.test_particle_bounds, physics.tests.math.kind.test_particles, physics.tests.math.test_tick_and_bit, physics.tests.math.test_turn]
+- `strong_per_day` (put in): 1 modules outside `used_by`: math.kind.test_particle_bounds [outside ALL static reach: physics.tests.math.kind.test_particle_bounds]
+- `gravity_halvings` (ansatz): 2 modules outside `used_by`: math.e8.test_series_overview, math.test_tick_and_bit [outside ALL static reach: physics.tests.math.e8.test_series_overview, physics.tests.math.test_tick_and_bit]
+- `reading_share` (ansatz): 5 modules outside `used_by`: math.e8.test_series_overview, math.kind.test_goldstones, math.kind.test_particle_bounds, math.kind.test_particles, math.test_tick_and_bit [outside ALL static reach: physics.tests.math.e8.test_series_overview, physics.tests.math.kind.test_goldstones, physics.tests.math.kind.test_particle_bounds, physics.tests.math.kind.test_particles, physics.tests.math.test_tick_and_bit]
+- `universe_combinations` (ansatz): 2 modules outside `used_by`: math.e8.test_series_overview, test_ansatze [outside ALL static reach: physics.tests.math.e8.test_series_overview]
+- `tick_element` (interpretation): 9 modules outside `used_by`: math.e8.test_bulk_boundary, math.e8.test_honeycomb_in_e10, math.e8.test_icosian, math.e8.test_orders, math.kind.test_particle_bounds, math.kind.test_particles, math.test_tick_and_bit, math.test_turn (+1 more) [outside ALL static reach: physics.tests.math.e8.test_bulk_boundary, physics.tests.math.e8.test_icosian, physics.tests.math.e8.test_orders, physics.tests.math.kind.test_particle_bounds, physics.tests.math.kind.test_particles, physics.tests.math.test_tick_and_bit, physics.tests.math.test_turn, physics.tests.observer.test_textbook_labels]
+- `gravity_full_turn` (ansatz): 1 modules outside `used_by`: math.test_tick_and_bit [outside ALL static reach: physics.tests.math.test_tick_and_bit]
+- `nothing_told_apart` (ansatz): 1 modules outside `used_by`: observer.sheets.test_layers_sheet
+- `least_moved` (ansatz): 1 modules outside `used_by`: observer.sheets.test_layers_sheet
+- `stay_and_step_alike` (ansatz): 1 modules outside `used_by`: observer.sheets.test_layers_sheet
+- `three_steps_plus` (ansatz): 2 modules outside `used_by`: observer.particles.test_fewest_turns, observer.sheets.test_layers_sheet
+- `ticks_gathered` (ansatz): 5 modules outside `used_by`: observer.particles.test_fewest_turns, observer.particles.test_pdg_views, observer.sheets.test_layers_sheet, observer.spacetime.test_freeze_out, test_site_status
+- `down_quark_in_its_proton` (ansatz): 4 modules outside `used_by`: observer.particles.test_neutron_proton_step, observer.particles.test_pdg_views, observer.sheets.test_layers_sheet, test_site_status
+- `quark_stretch_by_charge` (ansatz): 2 modules outside `used_by`: observer.particles.test_day_and_height, observer.sheets.test_layers_sheet
 
 Dynamic out-of-union probe (`--probe-hidden` on fast <= 1.5s modules for 10 core settings; filtered at |Delta| >= 0.01):
 
@@ -136,31 +161,34 @@ Dynamic out-of-union probe (`--probe-hidden` on fast <= 1.5s modules for 10 core
 
 ## 5. Slack (Static Reach Without Any Dynamic Response)
 
-- `chronons_meeting` (put in): 33 statically reachable modules, 0 mark/assertion shifts
-- `meeting_by_demodulation` (put in): 14 statically reachable modules, 0 mark/assertion shifts
-- `meeting_weights` (put in): 14 statically reachable modules, 0 mark/assertion shifts
+- `chronons_meeting` (put in): 32 statically reachable modules, 0 mark/assertion shifts
+- `meeting_by_demodulation` (put in): 16 statically reachable modules, 0 mark/assertion shifts
+- `meeting_weights` (put in): 16 statically reachable modules, 0 mark/assertion shifts
 - `link_order` (put in): 38 statically reachable modules, 0 mark/assertion shifts
 - `modem_placement` (put in): 18 statically reachable modules, 0 mark/assertion shifts
-- `lens_plane` (put in): 171 statically reachable modules, 0 mark/assertion shifts
-- `electron_screen` (interpretation): 56 statically reachable modules, 0 mark/assertion shifts
-- `neutrino_screen` (interpretation): 56 statically reachable modules, 0 mark/assertion shifts
-- `photon_screen` (interpretation): 60 statically reachable modules, 0 mark/assertion shifts
-- `ecg_basis` (numerics): 0 statically reachable modules, 0 mark/assertion shifts
+- `lens_plane` (put in): 208 statically reachable modules, 0 mark/assertion shifts
+- `electron_screen` (interpretation): 49 statically reachable modules, 0 mark/assertion shifts
+- `neutrino_screen` (interpretation): 54 statically reachable modules, 0 mark/assertion shifts
+- `photon_screen` (interpretation): 52 statically reachable modules, 0 mark/assertion shifts
+- `ecg_basis` (numerics): 1 statically reachable modules, 0 mark/assertion shifts
 - `fk_box_L` (numerics): 11 statically reachable modules, 0 mark/assertion shifts
 - `fk_sign_source` (interpretation): 11 statically reachable modules, 0 mark/assertion shifts
-- `place_order` (numerics): 21 statically reachable modules, 0 mark/assertion shifts
+- `place_order` (numerics): 22 statically reachable modules, 0 mark/assertion shifts
 - `observer_directions_continuous` (ansatz): 3 statically reachable modules, 0 mark/assertion shifts
 - `echo_surface_links` (put in): 4 statically reachable modules, 0 mark/assertion shifts
 - `echo_reflectivity` (interpretation): 3 statically reachable modules, 0 mark/assertion shifts
 
 ## 6. Rank and Singular Values of Delta (asinh-scaled settings x assertions)
 
-- Active settings with numeric Delta: 55
-- Moved assertion sites: 750
-- Numerical rank: 54 (99% energy rank: 29, 95% energy rank: 17)
-- Top singular values: [277.9599, 195.2517, 133.2689, 113.4691, 96.598, 95.8205, 93.987, 90.1861, 85.4186, 80.2528, 66.4654, 62.6359, 58.4911, 56.6052, 54.8882, 52.6375, 46.4703, 37.2508, 33.7622, 29.7216, 28.9352, 27.9188, 24.6975, 23.2983, 22.861, 22.6967, 20.0344, 19.8995, 19.1881, 16.0785]
+- Active settings with numeric Delta: 63
+- Moved assertion sites: 790
+- Numerical rank: 60 (99% energy rank: 34, 95% energy rank: 20)
+- Top singular values: [277.96, 195.2579, 144.6557, 133.2702, 113.4691, 101.5811, 96.5909, 95.8205, 93.987, 86.1883, 80.2528, 69.477, 66.4654, 62.6359, 58.4911, 56.6052, 54.8882, 52.6375, 46.6623, 43.0569, 40.4816, 37.2508, 33.7622, 29.7216, 28.9352, 27.9188, 27.3407, 24.6975, 23.2983, 22.861]
 - Near-collinear pairs (|cos| > 0.98):
   - `boltzmann_measure` ~ `jaynes_2p_constraint` (cos = 1.0)
+  - `least_moved` ~ `nothing_told_apart` (cos = 1.0)
+  - `least_moved` ~ `quark_stretch_by_charge` (cos = 1.0)
+  - `nothing_told_apart` ~ `quark_stretch_by_charge` (cos = 1.0)
 
 ## 7. Epistatic Pairs eps(s, s') = Delta(s, s') - Delta(s) - Delta(s')
 

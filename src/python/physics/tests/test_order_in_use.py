@@ -38,7 +38,7 @@ from physics.math.e8 import ROOTS
 from physics.math.e8 import orders as O
 from physics.tests.targets import expected_failure, run_module
 
-LEVEL = 1
+LEVEL = 1  # a guard on the tick in use, under a minute: every push
 PKG = pathlib.Path(__file__).resolve().parents[1]
 ROOT = PKG.parents[2]
 WRITTEN_ORDER = (4, 2, 3, 5, 1, 6, 7, 8, 0)

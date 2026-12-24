@@ -1,35 +1,55 @@
 {
  "version": 1,
- "elapsed_seconds": 4.86,
- "n_modules": 302,
- "n_sccs": 288,
- "n_cycles": 8,
+ "elapsed_seconds": 10.868,
+ "n_modules": 446,
+ "n_sccs": 377,
+ "n_cycles": 10,
  "n_top_level_cycles": 0,
  "top_level_cycles": [],
- "n_lower_triangular": 1523,
- "n_upper_triangular": 15,
+ "n_lower_triangular": 2516,
+ "n_upper_triangular": 162,
  "bands_histogram": {
   "0": 30,
-  "1": 28,
+  "1": 29,
   "2": 3,
   "3": 8,
-  "4": 30,
-  "5": 25,
-  "6": 15,
-  "7": 16,
-  "8": 16,
-  "9": 18,
-  "10": 20,
-  "11": 17,
-  "12": 12,
-  "13": 12,
-  "14": 13,
+  "4": 32,
+  "5": 30,
+  "6": 20,
+  "7": 20,
+  "8": 20,
+  "9": 19,
+  "10": 24,
+  "11": 24,
+  "12": 14,
+  "13": 15,
+  "14": 18,
   "15": 11,
   "16": 8,
   "17": 8,
   "18": 7,
-  "19": 4,
-  "20": 1
+  "19": 5,
+  "20": 1,
+  "21": 1,
+  "22": 1,
+  "23": 2,
+  "24": 2,
+  "25": 1,
+  "26": 4,
+  "27": 1,
+  "28": 1,
+  "29": 1,
+  "30": 1,
+  "31": 2,
+  "32": 52,
+  "33": 12,
+  "34": 2,
+  "35": 2,
+  "36": 7,
+  "37": 5,
+  "38": 1,
+  "39": 1,
+  "40": 1
  },
  "order": [
   "physics.bus",
@@ -87,6 +107,7 @@
   "physics.data.nanograv",
   "physics.data.nicer",
   "physics.data.published",
+  "physics.data.quark_masses",
   "physics.data.ruester2006",
   "physics.data.solids",
   "physics.data.white_dwarfs",
@@ -103,6 +124,7 @@
   "physics.observer.light.exchange",
   "physics.math.cube",
   "physics.math.e8.bracket",
+  "physics.math.e8.days",
   "physics.math.e8.icosian",
   "physics.math.e8.lattice",
   "physics.math.e8.series",
@@ -125,6 +147,7 @@
   "physics.observer.light.fock",
   "physics.observer.nuclei.sweep",
   "physics.observer.particles.copies",
+  "physics.observer.particles.mass_choices",
   "physics.observer.quantum",
   "physics.observer.quantum.born",
   "physics.observer.quantum.fermions",
@@ -133,9 +156,11 @@
   "physics.observer.quantum.walk",
   "physics.math.e8.bulk",
   "physics.math.e8.first_numbers",
+  "physics.math.e8.meshing",
   "physics.math.tree",
   "physics.data.pdg",
   "physics.machine.holon",
+  "physics.modem.bit_polynomial",
   "physics.modem.day_sums",
   "physics.modem.demodulation.durations",
   "physics.modem.modem",
@@ -144,11 +169,14 @@
   "physics.modem.screen.chain",
   "physics.modem.screen.feynman",
   "physics.modem.screen.reflect",
+  "physics.modem.stack.halves_apart",
   "physics.modem.stack.levels",
+  "physics.modem.stack.still_five",
   "physics.modem.translation.condensate",
   "physics.data.planck",
   "physics.observer.spacetime.higher",
   "physics.observer.spacetime.ways",
+  "physics.observer.atoms.second_copy",
   "physics.observer.nuclei.day_split",
   "physics.observer.particles.goldstones",
   "physics.observer.quantum.antimatter",
@@ -163,11 +191,16 @@
   "physics.modem.screen.meeting",
   "physics.modem.stack.bit_readings",
   "physics.modem.stack.frame",
+  "physics.modem.stack.light_in_space",
+  "physics.modem.stack.own_turn",
+  "physics.modem.stack.ring_five",
   "physics.modem.stack.signs",
+  "physics.modem.stack.two_fives",
   "physics.modem.translation.angular_momentum",
   "physics.modem.translation.trinification",
   "physics.observer",
   "physics.data.superconductor_gaps",
+  "physics.observer.halvings",
   "physics.observer.matter.thermo.bits",
   "physics.observer.nuclei.chart",
   "physics.observer.sheets.unskew",
@@ -178,6 +211,10 @@
   "physics.modem.screen.raster",
   "physics.modem.screen.tick_screen",
   "physics.modem.stack.bodies",
+  "physics.modem.stack.halves_charge",
+  "physics.modem.stack.halves_turn",
+  "physics.modem.stack.light_hand",
+  "physics.modem.stack.resolution_ladder",
   "physics.modem.stack.size_two",
   "physics.modem.translation.walk_spin",
   "physics.modem.twos",
@@ -196,12 +233,16 @@
   "physics.modem.screen.quasicrystal_meetings",
   "physics.modem.screen.raster_meetings",
   "physics.modem.screen.screen_depth",
+  "physics.modem.stack.halves_mirror",
   "physics.modem.stack.headings",
+  "physics.modem.stack.photon",
+  "physics.modem.stack.photon_passed",
   "physics.modem.translation.hand_flip",
   "physics.modem.translation.momentum",
   "physics.modem.translation.screening",
   "physics.modem.translation.x_spin",
   "physics.observer.spacetime.gravity",
+  "physics.observer.dictionary.sorts",
   "physics.observer.nuclei.census",
   "physics.modem.demodulation.meeting",
   "physics.modem.modulation.mass_scale",
@@ -215,6 +256,7 @@
   "physics.modem.screen.places",
   "physics.modem.screen.screen_algebra",
   "physics.modem.stack.boosts",
+  "physics.modem.stack.both_hands",
   "physics.modem.translation.families_from_the_side",
   "physics.observer.spacetime.freeze",
   "physics.observer.spacetime.horizons",
@@ -224,6 +266,9 @@
   "physics.modem.body",
   "physics.modem.modulation.lepton_power",
   "physics.modem.screen.meeting_rule",
+  "physics.modem.stack.e5_families",
+  "physics.modem.stack.family_d5",
+  "physics.modem.stack.fifth_rung",
   "physics.modem.translation.action",
   "physics.modem.translation.family_wheel",
   "physics.observer.spacetime.echoes",
@@ -238,13 +283,21 @@
   "physics.observer.nuclei.seesaws",
   "physics.observer.nuclei.slots",
   "physics.observer.nuclei.spin_isospin",
+  "physics.observer.atoms.in_levels",
   "physics.observer.atoms.lamb",
   "physics.observer.atoms.lamb_orders",
   "physics.observer.matter.thermo.temperature",
   "physics.modem.interaction",
+  "physics.modem.projection.arc",
+  "physics.modem.stack.switch_spin",
+  "physics.observer.spacetime.family_links",
   "physics.observer.spacetime.kerr_newman",
   "physics.observer.spacetime.pair_freeze_out",
   "physics.observer.universe",
+  "physics.observer.atoms.electron_halves",
+  "physics.observer.atoms.jumping_electron",
+  "physics.observer.atoms.placement",
+  "physics.observer.atoms.seesaw_on_walk",
   "physics.observer.atoms.transitions",
   "physics.observer.light.coupling",
   "physics.observer.matter.thermo.information",
@@ -254,11 +307,12 @@
   "physics.observer.particles.anomalous_moment",
   "physics.observer.particles.hadrons",
   "physics.observer.particles.kinematics",
+  "physics.observer.particles.lepton_patterns",
   "physics.observer.particles.masses",
   "physics.observer.particles.quark_angle",
   "physics.observer.particles.vertices",
-  "physics.observer.sheets.storeys",
   "physics.modem.coincidence",
+  "physics.modem.stack.axes_and_clocks",
   "physics.observer.matter.thermo.entropy",
   "physics.observer.matter.thermo.kinematics",
   "physics.observer.matter.thermo.modem_information",
@@ -268,9 +322,12 @@
   "physics.observer.nuclei.nucleus",
   "physics.observer.nuclei.rotor",
   "physics.observer.particles.composites",
+  "physics.observer.particles.forward_masses",
   "physics.observer.particles.r_series",
   "physics.observer.pipeline",
   "physics.modem.cold_start",
+  "physics.modem.stack.handed_angle",
+  "physics.modem.stack.quark_switches",
   "physics.observer.atoms.on_the_net",
   "physics.observer.atoms.recoil",
   "physics.observer.atoms.walkers.feynman_kac",
@@ -280,11 +337,16 @@
   "physics.observer.nuclei.deformation",
   "physics.observer.nuclei.established",
   "physics.observer.particles.hand_pairing",
+  "physics.observer.particles.kramers",
   "physics.observer.particles.neutral_partner",
   "physics.observer.sheets.rotation_sheet",
+  "physics.modem.stack.all_parts",
+  "physics.modem.stack.chord",
+  "physics.modem.stack.forward_turn",
   "physics.observer.spacetime.reheating",
   "physics.observer.atoms.coulomb_from_the_net",
   "physics.observer.atoms.hydrogen",
+  "physics.observer.atoms.on_the_stack",
   "physics.observer.atoms.targets",
   "physics.observer.atoms.valence",
   "physics.observer.atoms.walkers.signed",
@@ -295,6 +357,8 @@
   "physics.observer.particles.mixing",
   "physics.observer.particles.pmns_guesses",
   "physics.observer.particles.quark_colour",
+  "physics.observer.particles.spin_modes",
+  "physics.modem.stack.time_direction",
   "physics.observer.atoms.correlated",
   "physics.observer.atoms.field.self_consistent",
   "physics.observer.atoms.walkers.cloud",
@@ -304,7 +368,6 @@
   "physics.observer.molecules.hydrogen",
   "physics.observer.nuclei.decays",
   "physics.observer.particles.mixing_broken",
-  "physics.observer.particles.neutron_proton_step",
   "physics.observer.particles.pmns_turn",
   "physics.observer.atoms.field.hartree_fock",
   "physics.observer.matter.crust",
@@ -328,10 +391,111 @@
   "physics.observer.molecules",
   "physics.observer.particles.colour_table",
   "physics.observer.particles.neutrino_table",
-  "physics.observer.particles.pdg_views",
+  "physics.observer.particles.switch_wheel",
+  "physics.observer.dictionary.generations",
   "physics.observer.atoms.breit",
   "physics.observer.atoms.levels",
+  "physics.observer.particles.family_selector",
   "physics.observer.particles.phase_pairs",
+  "physics.observer.particles.compound_masses",
+  "physics.observer.particles.quark_wheel",
+  "physics.observer.particles.square_and_cube",
+  "physics.observer.particles.phase_power",
+  "physics.observer.particles.polynomial_phase",
+  "physics.observer.particles.two_phases",
+  "physics.observer.particles.up_construction",
+  "physics.observer.particles.lifted_wheel",
+  "physics.observer.particles.colour_cube",
+  "physics.observer.particles.down_joins",
+  "physics.observer.particles.quark_phase",
+  "physics.observer.particles.singlet_phase",
+  "physics.observer.particles.group_lift",
+  "physics.observer.particles.extended_koide",
+  "physics.observer.particles.mode_apart",
+  "physics.observer.particles.second_join",
+  "physics.observer.particles.charge_on_the_wheel",
+  "physics.observer.particles.neutral_directions",
+  "physics.observer.particles.a_third_of_colour",
+  "physics.observer.particles.all_mirrors",
+  "physics.observer.particles.body_matrix",
+  "physics.observer.particles.borrowed_phase",
+  "physics.observer.particles.by_the_clocks",
+  "physics.observer.particles.charge_turn",
+  "physics.observer.particles.colour_shield",
+  "physics.observer.particles.day_of_sixty",
+  "physics.observer.particles.each_way_half",
+  "physics.observer.particles.fewer_put_ins",
+  "physics.observer.particles.fewest_turns",
+  "physics.observer.particles.flipping_step",
+  "physics.observer.particles.four_clocks",
+  "physics.observer.particles.four_polygons",
+  "physics.observer.particles.half_mirror",
+  "physics.observer.particles.higgs_mirror",
+  "physics.observer.particles.hub_ticks",
+  "physics.observer.particles.keeps_hand",
+  "physics.observer.particles.least_moved",
+  "physics.observer.particles.mass_in_ticks",
+  "physics.observer.particles.massless",
+  "physics.observer.particles.mirror_both_ways",
+  "physics.observer.particles.mirror_order",
+  "physics.observer.particles.neutral_mass",
+  "physics.observer.particles.neutral_triangle",
+  "physics.observer.particles.neutrino_mirror",
+  "physics.observer.particles.one_dictionary",
+  "physics.observer.particles.one_exchange",
+  "physics.observer.particles.one_formula",
+  "physics.observer.particles.one_plane",
+  "physics.observer.particles.one_spin",
+  "physics.observer.particles.one_vacuum",
+  "physics.observer.particles.only_turns",
+  "physics.observer.particles.own_halves",
+  "physics.observer.particles.pairs_of_ticks",
+  "physics.observer.particles.quark_and_its_gluon",
+  "physics.observer.particles.row_of_brackets",
+  "physics.observer.particles.shift_order",
+  "physics.observer.particles.split_and_join",
+  "physics.observer.particles.still_turns",
+  "physics.observer.particles.swap_count",
+  "physics.observer.particles.tetrahedron",
+  "physics.observer.particles.there_and_back",
+  "physics.observer.particles.three_on_the_middle",
+  "physics.observer.particles.three_places",
+  "physics.observer.particles.tick_brackets",
+  "physics.observer.particles.ticks_and_charges",
+  "physics.observer.particles.ticks_on_the_coil",
+  "physics.observer.particles.two_in_one_go",
+  "physics.observer.particles.two_loops",
+  "physics.observer.particles.whole_body",
+  "physics.observer.particles.mass_from_charges",
+  "physics.observer.particles.day_and_height",
+  "physics.observer.particles.day_count",
+  "physics.observer.particles.half_by_ticks",
+  "physics.observer.particles.heavy_fourth",
+  "physics.observer.particles.nested_polynomial",
+  "physics.observer.particles.one_frame",
+  "physics.observer.particles.right_angles",
+  "physics.observer.particles.round_trip",
+  "physics.observer.particles.second_screw",
+  "physics.observer.particles.shared_turns",
+  "physics.observer.particles.what_it_sees",
+  "physics.observer.sheets.storeys",
+  "physics.observer.particles.half_loop",
+  "physics.observer.particles.nearest_point",
+  "physics.observer.particles.beside_the_mirror",
+  "physics.observer.particles.flight",
+  "physics.observer.particles.boost_of_the_wheel",
+  "physics.observer.particles.charge_part",
+  "physics.observer.particles.nearer_way",
+  "physics.observer.particles.one_rule_two_loops",
+  "physics.observer.particles.part_of_a_whole",
+  "physics.observer.particles.steady_and_turning",
+  "physics.observer.particles.two_halves",
+  "physics.observer.particles.electron_as_yardstick",
+  "physics.observer.particles.neutron_proton_step",
+  "physics.observer.particles.six_quark_join",
+  "physics.observer.particles.three_arms",
+  "physics.observer.particles.two_boosts",
+  "physics.observer.particles.pdg_views",
   "physics.observer.scoreboard",
   "physics.observer.nuclei.weizsaecker"
  ],
@@ -391,6 +555,7 @@
   "physics.data.nanograv": 1,
   "physics.data.nicer": 1,
   "physics.data.published": 1,
+  "physics.data.quark_masses": 1,
   "physics.data.ruester2006": 1,
   "physics.data.solids": 1,
   "physics.data.white_dwarfs": 1,
@@ -407,6 +572,7 @@
   "physics.observer.light.exchange": 3,
   "physics.math.cube": 4,
   "physics.math.e8.bracket": 4,
+  "physics.math.e8.days": 4,
   "physics.math.e8.icosian": 4,
   "physics.math.e8.lattice": 4,
   "physics.math.e8.series": 4,
@@ -429,6 +595,7 @@
   "physics.observer.light.fock": 4,
   "physics.observer.nuclei.sweep": 4,
   "physics.observer.particles.copies": 4,
+  "physics.observer.particles.mass_choices": 4,
   "physics.observer.quantum": 4,
   "physics.observer.quantum.born": 4,
   "physics.observer.quantum.fermions": 4,
@@ -437,9 +604,11 @@
   "physics.observer.quantum.walk": 4,
   "physics.math.e8.bulk": 5,
   "physics.math.e8.first_numbers": 5,
+  "physics.math.e8.meshing": 5,
   "physics.math.tree": 5,
   "physics.data.pdg": 5,
   "physics.machine.holon": 5,
+  "physics.modem.bit_polynomial": 5,
   "physics.modem.day_sums": 5,
   "physics.modem.demodulation.durations": 5,
   "physics.modem.modem": 5,
@@ -448,11 +617,14 @@
   "physics.modem.screen.chain": 5,
   "physics.modem.screen.feynman": 5,
   "physics.modem.screen.reflect": 5,
+  "physics.modem.stack.halves_apart": 5,
   "physics.modem.stack.levels": 5,
+  "physics.modem.stack.still_five": 5,
   "physics.modem.translation.condensate": 5,
   "physics.data.planck": 5,
   "physics.observer.spacetime.higher": 5,
   "physics.observer.spacetime.ways": 5,
+  "physics.observer.atoms.second_copy": 5,
   "physics.observer.nuclei.day_split": 5,
   "physics.observer.particles.goldstones": 5,
   "physics.observer.quantum.antimatter": 5,
@@ -467,11 +639,16 @@
   "physics.modem.screen.meeting": 6,
   "physics.modem.stack.bit_readings": 6,
   "physics.modem.stack.frame": 6,
+  "physics.modem.stack.light_in_space": 6,
+  "physics.modem.stack.own_turn": 6,
+  "physics.modem.stack.ring_five": 6,
   "physics.modem.stack.signs": 6,
+  "physics.modem.stack.two_fives": 6,
   "physics.modem.translation.angular_momentum": 6,
   "physics.modem.translation.trinification": 6,
   "physics.observer": 6,
   "physics.data.superconductor_gaps": 6,
+  "physics.observer.halvings": 6,
   "physics.observer.matter.thermo.bits": 6,
   "physics.observer.nuclei.chart": 6,
   "physics.observer.sheets.unskew": 6,
@@ -482,6 +659,10 @@
   "physics.modem.screen.raster": 7,
   "physics.modem.screen.tick_screen": 7,
   "physics.modem.stack.bodies": 7,
+  "physics.modem.stack.halves_charge": 7,
+  "physics.modem.stack.halves_turn": 7,
+  "physics.modem.stack.light_hand": 7,
+  "physics.modem.stack.resolution_ladder": 7,
   "physics.modem.stack.size_two": 7,
   "physics.modem.translation.walk_spin": 7,
   "physics.modem.twos": 7,
@@ -500,12 +681,16 @@
   "physics.modem.screen.quasicrystal_meetings": 8,
   "physics.modem.screen.raster_meetings": 8,
   "physics.modem.screen.screen_depth": 8,
+  "physics.modem.stack.halves_mirror": 8,
   "physics.modem.stack.headings": 8,
+  "physics.modem.stack.photon": 8,
+  "physics.modem.stack.photon_passed": 8,
   "physics.modem.translation.hand_flip": 8,
   "physics.modem.translation.momentum": 8,
   "physics.modem.translation.screening": 8,
   "physics.modem.translation.x_spin": 8,
   "physics.observer.spacetime.gravity": 8,
+  "physics.observer.dictionary.sorts": 8,
   "physics.observer.nuclei.census": 8,
   "physics.modem.demodulation.meeting": 9,
   "physics.modem.modulation.mass_scale": 9,
@@ -519,6 +704,7 @@
   "physics.modem.screen.places": 9,
   "physics.modem.screen.screen_algebra": 9,
   "physics.modem.stack.boosts": 9,
+  "physics.modem.stack.both_hands": 9,
   "physics.modem.translation.families_from_the_side": 9,
   "physics.observer.spacetime.freeze": 9,
   "physics.observer.spacetime.horizons": 9,
@@ -528,6 +714,9 @@
   "physics.modem.body": 10,
   "physics.modem.modulation.lepton_power": 10,
   "physics.modem.screen.meeting_rule": 10,
+  "physics.modem.stack.e5_families": 10,
+  "physics.modem.stack.family_d5": 10,
+  "physics.modem.stack.fifth_rung": 10,
   "physics.modem.translation.action": 10,
   "physics.modem.translation.family_wheel": 10,
   "physics.observer.spacetime.echoes": 10,
@@ -542,13 +731,21 @@
   "physics.observer.nuclei.seesaws": 10,
   "physics.observer.nuclei.slots": 10,
   "physics.observer.nuclei.spin_isospin": 10,
+  "physics.observer.atoms.in_levels": 10,
   "physics.observer.atoms.lamb": 10,
   "physics.observer.atoms.lamb_orders": 10,
   "physics.observer.matter.thermo.temperature": 10,
   "physics.modem.interaction": 11,
+  "physics.modem.projection.arc": 11,
+  "physics.modem.stack.switch_spin": 11,
+  "physics.observer.spacetime.family_links": 11,
   "physics.observer.spacetime.kerr_newman": 11,
   "physics.observer.spacetime.pair_freeze_out": 11,
   "physics.observer.universe": 11,
+  "physics.observer.atoms.electron_halves": 11,
+  "physics.observer.atoms.jumping_electron": 11,
+  "physics.observer.atoms.placement": 11,
+  "physics.observer.atoms.seesaw_on_walk": 11,
   "physics.observer.atoms.transitions": 11,
   "physics.observer.light.coupling": 11,
   "physics.observer.matter.thermo.information": 11,
@@ -558,11 +755,12 @@
   "physics.observer.particles.anomalous_moment": 11,
   "physics.observer.particles.hadrons": 11,
   "physics.observer.particles.kinematics": 11,
+  "physics.observer.particles.lepton_patterns": 11,
   "physics.observer.particles.masses": 11,
   "physics.observer.particles.quark_angle": 11,
   "physics.observer.particles.vertices": 11,
-  "physics.observer.sheets.storeys": 11,
   "physics.modem.coincidence": 12,
+  "physics.modem.stack.axes_and_clocks": 12,
   "physics.observer.matter.thermo.entropy": 12,
   "physics.observer.matter.thermo.kinematics": 12,
   "physics.observer.matter.thermo.modem_information": 12,
@@ -572,9 +770,12 @@
   "physics.observer.nuclei.nucleus": 12,
   "physics.observer.nuclei.rotor": 12,
   "physics.observer.particles.composites": 12,
+  "physics.observer.particles.forward_masses": 12,
   "physics.observer.particles.r_series": 12,
   "physics.observer.pipeline": 12,
   "physics.modem.cold_start": 13,
+  "physics.modem.stack.handed_angle": 13,
+  "physics.modem.stack.quark_switches": 13,
   "physics.observer.atoms.on_the_net": 13,
   "physics.observer.atoms.recoil": 13,
   "physics.observer.atoms.walkers.feynman_kac": 13,
@@ -584,11 +785,16 @@
   "physics.observer.nuclei.deformation": 13,
   "physics.observer.nuclei.established": 13,
   "physics.observer.particles.hand_pairing": 13,
+  "physics.observer.particles.kramers": 13,
   "physics.observer.particles.neutral_partner": 13,
   "physics.observer.sheets.rotation_sheet": 13,
+  "physics.modem.stack.all_parts": 14,
+  "physics.modem.stack.chord": 14,
+  "physics.modem.stack.forward_turn": 14,
   "physics.observer.spacetime.reheating": 14,
   "physics.observer.atoms.coulomb_from_the_net": 14,
   "physics.observer.atoms.hydrogen": 14,
+  "physics.observer.atoms.on_the_stack": 14,
   "physics.observer.atoms.targets": 14,
   "physics.observer.atoms.valence": 14,
   "physics.observer.atoms.walkers.signed": 14,
@@ -599,6 +805,8 @@
   "physics.observer.particles.mixing": 14,
   "physics.observer.particles.pmns_guesses": 14,
   "physics.observer.particles.quark_colour": 14,
+  "physics.observer.particles.spin_modes": 14,
+  "physics.modem.stack.time_direction": 15,
   "physics.observer.atoms.correlated": 15,
   "physics.observer.atoms.field.self_consistent": 15,
   "physics.observer.atoms.walkers.cloud": 15,
@@ -608,7 +816,6 @@
   "physics.observer.molecules.hydrogen": 15,
   "physics.observer.nuclei.decays": 15,
   "physics.observer.particles.mixing_broken": 15,
-  "physics.observer.particles.neutron_proton_step": 15,
   "physics.observer.particles.pmns_turn": 15,
   "physics.observer.atoms.field.hartree_fock": 16,
   "physics.observer.matter.crust": 16,
@@ -632,12 +839,113 @@
   "physics.observer.molecules": 18,
   "physics.observer.particles.colour_table": 18,
   "physics.observer.particles.neutrino_table": 18,
-  "physics.observer.particles.pdg_views": 18,
+  "physics.observer.particles.switch_wheel": 18,
+  "physics.observer.dictionary.generations": 19,
   "physics.observer.atoms.breit": 19,
   "physics.observer.atoms.levels": 19,
+  "physics.observer.particles.family_selector": 19,
   "physics.observer.particles.phase_pairs": 19,
-  "physics.observer.scoreboard": 19,
-  "physics.observer.nuclei.weizsaecker": 20
+  "physics.observer.particles.compound_masses": 20,
+  "physics.observer.particles.quark_wheel": 21,
+  "physics.observer.particles.square_and_cube": 22,
+  "physics.observer.particles.phase_power": 23,
+  "physics.observer.particles.polynomial_phase": 23,
+  "physics.observer.particles.two_phases": 24,
+  "physics.observer.particles.up_construction": 24,
+  "physics.observer.particles.lifted_wheel": 25,
+  "physics.observer.particles.colour_cube": 26,
+  "physics.observer.particles.down_joins": 26,
+  "physics.observer.particles.quark_phase": 26,
+  "physics.observer.particles.singlet_phase": 26,
+  "physics.observer.particles.group_lift": 27,
+  "physics.observer.particles.extended_koide": 28,
+  "physics.observer.particles.mode_apart": 29,
+  "physics.observer.particles.second_join": 30,
+  "physics.observer.particles.charge_on_the_wheel": 31,
+  "physics.observer.particles.neutral_directions": 31,
+  "physics.observer.particles.a_third_of_colour": 32,
+  "physics.observer.particles.all_mirrors": 32,
+  "physics.observer.particles.body_matrix": 32,
+  "physics.observer.particles.borrowed_phase": 32,
+  "physics.observer.particles.by_the_clocks": 32,
+  "physics.observer.particles.charge_turn": 32,
+  "physics.observer.particles.colour_shield": 32,
+  "physics.observer.particles.day_of_sixty": 32,
+  "physics.observer.particles.each_way_half": 32,
+  "physics.observer.particles.fewer_put_ins": 32,
+  "physics.observer.particles.fewest_turns": 32,
+  "physics.observer.particles.flipping_step": 32,
+  "physics.observer.particles.four_clocks": 32,
+  "physics.observer.particles.four_polygons": 32,
+  "physics.observer.particles.half_mirror": 32,
+  "physics.observer.particles.higgs_mirror": 32,
+  "physics.observer.particles.hub_ticks": 32,
+  "physics.observer.particles.keeps_hand": 32,
+  "physics.observer.particles.least_moved": 32,
+  "physics.observer.particles.mass_in_ticks": 32,
+  "physics.observer.particles.massless": 32,
+  "physics.observer.particles.mirror_both_ways": 32,
+  "physics.observer.particles.mirror_order": 32,
+  "physics.observer.particles.neutral_mass": 32,
+  "physics.observer.particles.neutral_triangle": 32,
+  "physics.observer.particles.neutrino_mirror": 32,
+  "physics.observer.particles.one_dictionary": 32,
+  "physics.observer.particles.one_exchange": 32,
+  "physics.observer.particles.one_formula": 32,
+  "physics.observer.particles.one_plane": 32,
+  "physics.observer.particles.one_spin": 32,
+  "physics.observer.particles.one_vacuum": 32,
+  "physics.observer.particles.only_turns": 32,
+  "physics.observer.particles.own_halves": 32,
+  "physics.observer.particles.pairs_of_ticks": 32,
+  "physics.observer.particles.quark_and_its_gluon": 32,
+  "physics.observer.particles.row_of_brackets": 32,
+  "physics.observer.particles.shift_order": 32,
+  "physics.observer.particles.split_and_join": 32,
+  "physics.observer.particles.still_turns": 32,
+  "physics.observer.particles.swap_count": 32,
+  "physics.observer.particles.tetrahedron": 32,
+  "physics.observer.particles.there_and_back": 32,
+  "physics.observer.particles.three_on_the_middle": 32,
+  "physics.observer.particles.three_places": 32,
+  "physics.observer.particles.tick_brackets": 32,
+  "physics.observer.particles.ticks_and_charges": 32,
+  "physics.observer.particles.ticks_on_the_coil": 32,
+  "physics.observer.particles.two_in_one_go": 32,
+  "physics.observer.particles.two_loops": 32,
+  "physics.observer.particles.whole_body": 32,
+  "physics.observer.particles.mass_from_charges": 32,
+  "physics.observer.particles.day_and_height": 33,
+  "physics.observer.particles.day_count": 33,
+  "physics.observer.particles.half_by_ticks": 33,
+  "physics.observer.particles.heavy_fourth": 33,
+  "physics.observer.particles.nested_polynomial": 33,
+  "physics.observer.particles.one_frame": 33,
+  "physics.observer.particles.right_angles": 33,
+  "physics.observer.particles.round_trip": 33,
+  "physics.observer.particles.second_screw": 33,
+  "physics.observer.particles.shared_turns": 33,
+  "physics.observer.particles.what_it_sees": 33,
+  "physics.observer.sheets.storeys": 33,
+  "physics.observer.particles.half_loop": 34,
+  "physics.observer.particles.nearest_point": 34,
+  "physics.observer.particles.beside_the_mirror": 35,
+  "physics.observer.particles.flight": 35,
+  "physics.observer.particles.boost_of_the_wheel": 36,
+  "physics.observer.particles.charge_part": 36,
+  "physics.observer.particles.nearer_way": 36,
+  "physics.observer.particles.one_rule_two_loops": 36,
+  "physics.observer.particles.part_of_a_whole": 36,
+  "physics.observer.particles.steady_and_turning": 36,
+  "physics.observer.particles.two_halves": 36,
+  "physics.observer.particles.electron_as_yardstick": 37,
+  "physics.observer.particles.neutron_proton_step": 37,
+  "physics.observer.particles.six_quark_join": 37,
+  "physics.observer.particles.three_arms": 37,
+  "physics.observer.particles.two_boosts": 37,
+  "physics.observer.particles.pdg_views": 38,
+  "physics.observer.scoreboard": 39,
+  "physics.observer.nuclei.weizsaecker": 40
  },
  "node_side": {
   "physics.bus": "bus",
@@ -695,6 +1003,7 @@
   "physics.data.nanograv": "application",
   "physics.data.nicer": "application",
   "physics.data.published": "application",
+  "physics.data.quark_masses": "application",
   "physics.data.ruester2006": "application",
   "physics.data.solids": "application",
   "physics.data.white_dwarfs": "application",
@@ -711,6 +1020,7 @@
   "physics.observer.light.exchange": "application",
   "physics.math.cube": "math",
   "physics.math.e8.bracket": "math",
+  "physics.math.e8.days": "math",
   "physics.math.e8.icosian": "math",
   "physics.math.e8.lattice": "math",
   "physics.math.e8.series": "math",
@@ -733,6 +1043,7 @@
   "physics.observer.light.fock": "application",
   "physics.observer.nuclei.sweep": "application",
   "physics.observer.particles.copies": "application",
+  "physics.observer.particles.mass_choices": "application",
   "physics.observer.quantum": "application",
   "physics.observer.quantum.born": "application",
   "physics.observer.quantum.fermions": "application",
@@ -741,9 +1052,11 @@
   "physics.observer.quantum.walk": "application",
   "physics.math.e8.bulk": "math",
   "physics.math.e8.first_numbers": "math",
+  "physics.math.e8.meshing": "math",
   "physics.math.tree": "math",
   "physics.data.pdg": "machine",
   "physics.machine.holon": "machine",
+  "physics.modem.bit_polynomial": "modem",
   "physics.modem.day_sums": "modem",
   "physics.modem.demodulation.durations": "modem",
   "physics.modem.modem": "modem",
@@ -752,11 +1065,14 @@
   "physics.modem.screen.chain": "modem",
   "physics.modem.screen.feynman": "modem",
   "physics.modem.screen.reflect": "modem",
+  "physics.modem.stack.halves_apart": "modem",
   "physics.modem.stack.levels": "modem",
+  "physics.modem.stack.still_five": "modem",
   "physics.modem.translation.condensate": "modem",
   "physics.data.planck": "space-time",
   "physics.observer.spacetime.higher": "space-time",
   "physics.observer.spacetime.ways": "space-time",
+  "physics.observer.atoms.second_copy": "application",
   "physics.observer.nuclei.day_split": "application",
   "physics.observer.particles.goldstones": "application",
   "physics.observer.quantum.antimatter": "application",
@@ -771,11 +1087,16 @@
   "physics.modem.screen.meeting": "modem",
   "physics.modem.stack.bit_readings": "modem",
   "physics.modem.stack.frame": "modem",
+  "physics.modem.stack.light_in_space": "modem",
+  "physics.modem.stack.own_turn": "modem",
+  "physics.modem.stack.ring_five": "modem",
   "physics.modem.stack.signs": "modem",
+  "physics.modem.stack.two_fives": "modem",
   "physics.modem.translation.angular_momentum": "modem",
   "physics.modem.translation.trinification": "modem",
   "physics.observer": "observer",
   "physics.data.superconductor_gaps": "application",
+  "physics.observer.halvings": "application",
   "physics.observer.matter.thermo.bits": "application",
   "physics.observer.nuclei.chart": "application",
   "physics.observer.sheets.unskew": "application",
@@ -786,6 +1107,10 @@
   "physics.modem.screen.raster": "modem",
   "physics.modem.screen.tick_screen": "modem",
   "physics.modem.stack.bodies": "modem",
+  "physics.modem.stack.halves_charge": "modem",
+  "physics.modem.stack.halves_turn": "modem",
+  "physics.modem.stack.light_hand": "modem",
+  "physics.modem.stack.resolution_ladder": "modem",
   "physics.modem.stack.size_two": "modem",
   "physics.modem.translation.walk_spin": "modem",
   "physics.modem.twos": "modem",
@@ -804,12 +1129,16 @@
   "physics.modem.screen.quasicrystal_meetings": "modem",
   "physics.modem.screen.raster_meetings": "modem",
   "physics.modem.screen.screen_depth": "modem",
+  "physics.modem.stack.halves_mirror": "modem",
   "physics.modem.stack.headings": "modem",
+  "physics.modem.stack.photon": "modem",
+  "physics.modem.stack.photon_passed": "modem",
   "physics.modem.translation.hand_flip": "modem",
   "physics.modem.translation.momentum": "modem",
   "physics.modem.translation.screening": "modem",
   "physics.modem.translation.x_spin": "modem",
   "physics.observer.spacetime.gravity": "space-time",
+  "physics.observer.dictionary.sorts": "dictionary",
   "physics.observer.nuclei.census": "application",
   "physics.modem.demodulation.meeting": "modem",
   "physics.modem.modulation.mass_scale": "modem",
@@ -823,6 +1152,7 @@
   "physics.modem.screen.places": "modem",
   "physics.modem.screen.screen_algebra": "modem",
   "physics.modem.stack.boosts": "modem",
+  "physics.modem.stack.both_hands": "modem",
   "physics.modem.translation.families_from_the_side": "modem",
   "physics.observer.spacetime.freeze": "space-time",
   "physics.observer.spacetime.horizons": "space-time",
@@ -832,6 +1162,9 @@
   "physics.modem.body": "modem",
   "physics.modem.modulation.lepton_power": "modem",
   "physics.modem.screen.meeting_rule": "modem",
+  "physics.modem.stack.e5_families": "modem",
+  "physics.modem.stack.family_d5": "modem",
+  "physics.modem.stack.fifth_rung": "modem",
   "physics.modem.translation.action": "modem",
   "physics.modem.translation.family_wheel": "modem",
   "physics.observer.spacetime.echoes": "space-time",
@@ -846,13 +1179,21 @@
   "physics.observer.nuclei.seesaws": "application",
   "physics.observer.nuclei.slots": "application",
   "physics.observer.nuclei.spin_isospin": "application",
+  "physics.observer.atoms.in_levels": "application",
   "physics.observer.atoms.lamb": "application",
   "physics.observer.atoms.lamb_orders": "application",
   "physics.observer.matter.thermo.temperature": "application",
   "physics.modem.interaction": "modem",
+  "physics.modem.projection.arc": "modem",
+  "physics.modem.stack.switch_spin": "modem",
+  "physics.observer.spacetime.family_links": "space-time",
   "physics.observer.spacetime.kerr_newman": "space-time",
   "physics.observer.spacetime.pair_freeze_out": "space-time",
   "physics.observer.universe": "universe",
+  "physics.observer.atoms.electron_halves": "application",
+  "physics.observer.atoms.jumping_electron": "application",
+  "physics.observer.atoms.placement": "application",
+  "physics.observer.atoms.seesaw_on_walk": "application",
   "physics.observer.atoms.transitions": "application",
   "physics.observer.light.coupling": "application",
   "physics.observer.matter.thermo.information": "application",
@@ -862,11 +1203,12 @@
   "physics.observer.particles.anomalous_moment": "application",
   "physics.observer.particles.hadrons": "application",
   "physics.observer.particles.kinematics": "application",
+  "physics.observer.particles.lepton_patterns": "application",
   "physics.observer.particles.masses": "application",
   "physics.observer.particles.quark_angle": "application",
   "physics.observer.particles.vertices": "application",
-  "physics.observer.sheets.storeys": "application",
   "physics.modem.coincidence": "modem",
+  "physics.modem.stack.axes_and_clocks": "modem",
   "physics.observer.matter.thermo.entropy": "application",
   "physics.observer.matter.thermo.kinematics": "application",
   "physics.observer.matter.thermo.modem_information": "application",
@@ -876,9 +1218,12 @@
   "physics.observer.nuclei.nucleus": "application",
   "physics.observer.nuclei.rotor": "application",
   "physics.observer.particles.composites": "application",
+  "physics.observer.particles.forward_masses": "application",
   "physics.observer.particles.r_series": "application",
   "physics.observer.pipeline": "application",
   "physics.modem.cold_start": "modem",
+  "physics.modem.stack.handed_angle": "modem",
+  "physics.modem.stack.quark_switches": "modem",
   "physics.observer.atoms.on_the_net": "application",
   "physics.observer.atoms.recoil": "application",
   "physics.observer.atoms.walkers.feynman_kac": "application",
@@ -888,11 +1233,16 @@
   "physics.observer.nuclei.deformation": "application",
   "physics.observer.nuclei.established": "application",
   "physics.observer.particles.hand_pairing": "application",
+  "physics.observer.particles.kramers": "application",
   "physics.observer.particles.neutral_partner": "application",
   "physics.observer.sheets.rotation_sheet": "application",
+  "physics.modem.stack.all_parts": "modem",
+  "physics.modem.stack.chord": "modem",
+  "physics.modem.stack.forward_turn": "modem",
   "physics.observer.spacetime.reheating": "space-time",
   "physics.observer.atoms.coulomb_from_the_net": "application",
   "physics.observer.atoms.hydrogen": "application",
+  "physics.observer.atoms.on_the_stack": "application",
   "physics.observer.atoms.targets": "application",
   "physics.observer.atoms.valence": "application",
   "physics.observer.atoms.walkers.signed": "application",
@@ -903,6 +1253,8 @@
   "physics.observer.particles.mixing": "application",
   "physics.observer.particles.pmns_guesses": "application",
   "physics.observer.particles.quark_colour": "application",
+  "physics.observer.particles.spin_modes": "application",
+  "physics.modem.stack.time_direction": "modem",
   "physics.observer.atoms.correlated": "application",
   "physics.observer.atoms.field.self_consistent": "application",
   "physics.observer.atoms.walkers.cloud": "application",
@@ -912,7 +1264,6 @@
   "physics.observer.molecules.hydrogen": "application",
   "physics.observer.nuclei.decays": "application",
   "physics.observer.particles.mixing_broken": "application",
-  "physics.observer.particles.neutron_proton_step": "application",
   "physics.observer.particles.pmns_turn": "application",
   "physics.observer.atoms.field.hartree_fock": "application",
   "physics.observer.matter.crust": "application",
@@ -936,10 +1287,111 @@
   "physics.observer.molecules": "application",
   "physics.observer.particles.colour_table": "application",
   "physics.observer.particles.neutrino_table": "application",
-  "physics.observer.particles.pdg_views": "application",
+  "physics.observer.particles.switch_wheel": "application",
+  "physics.observer.dictionary.generations": "dictionary",
   "physics.observer.atoms.breit": "application",
   "physics.observer.atoms.levels": "application",
+  "physics.observer.particles.family_selector": "application",
   "physics.observer.particles.phase_pairs": "application",
+  "physics.observer.particles.compound_masses": "application",
+  "physics.observer.particles.quark_wheel": "application",
+  "physics.observer.particles.square_and_cube": "application",
+  "physics.observer.particles.phase_power": "application",
+  "physics.observer.particles.polynomial_phase": "application",
+  "physics.observer.particles.two_phases": "application",
+  "physics.observer.particles.up_construction": "application",
+  "physics.observer.particles.lifted_wheel": "application",
+  "physics.observer.particles.colour_cube": "application",
+  "physics.observer.particles.down_joins": "application",
+  "physics.observer.particles.quark_phase": "application",
+  "physics.observer.particles.singlet_phase": "application",
+  "physics.observer.particles.group_lift": "application",
+  "physics.observer.particles.extended_koide": "application",
+  "physics.observer.particles.mode_apart": "application",
+  "physics.observer.particles.second_join": "application",
+  "physics.observer.particles.charge_on_the_wheel": "application",
+  "physics.observer.particles.neutral_directions": "application",
+  "physics.observer.particles.a_third_of_colour": "application",
+  "physics.observer.particles.all_mirrors": "application",
+  "physics.observer.particles.body_matrix": "application",
+  "physics.observer.particles.borrowed_phase": "application",
+  "physics.observer.particles.by_the_clocks": "application",
+  "physics.observer.particles.charge_turn": "application",
+  "physics.observer.particles.colour_shield": "application",
+  "physics.observer.particles.day_of_sixty": "application",
+  "physics.observer.particles.each_way_half": "application",
+  "physics.observer.particles.fewer_put_ins": "application",
+  "physics.observer.particles.fewest_turns": "application",
+  "physics.observer.particles.flipping_step": "application",
+  "physics.observer.particles.four_clocks": "application",
+  "physics.observer.particles.four_polygons": "application",
+  "physics.observer.particles.half_mirror": "application",
+  "physics.observer.particles.higgs_mirror": "application",
+  "physics.observer.particles.hub_ticks": "application",
+  "physics.observer.particles.keeps_hand": "application",
+  "physics.observer.particles.least_moved": "application",
+  "physics.observer.particles.mass_in_ticks": "application",
+  "physics.observer.particles.massless": "application",
+  "physics.observer.particles.mirror_both_ways": "application",
+  "physics.observer.particles.mirror_order": "application",
+  "physics.observer.particles.neutral_mass": "application",
+  "physics.observer.particles.neutral_triangle": "application",
+  "physics.observer.particles.neutrino_mirror": "application",
+  "physics.observer.particles.one_dictionary": "application",
+  "physics.observer.particles.one_exchange": "application",
+  "physics.observer.particles.one_formula": "application",
+  "physics.observer.particles.one_plane": "application",
+  "physics.observer.particles.one_spin": "application",
+  "physics.observer.particles.one_vacuum": "application",
+  "physics.observer.particles.only_turns": "application",
+  "physics.observer.particles.own_halves": "application",
+  "physics.observer.particles.pairs_of_ticks": "application",
+  "physics.observer.particles.quark_and_its_gluon": "application",
+  "physics.observer.particles.row_of_brackets": "application",
+  "physics.observer.particles.shift_order": "application",
+  "physics.observer.particles.split_and_join": "application",
+  "physics.observer.particles.still_turns": "application",
+  "physics.observer.particles.swap_count": "application",
+  "physics.observer.particles.tetrahedron": "application",
+  "physics.observer.particles.there_and_back": "application",
+  "physics.observer.particles.three_on_the_middle": "application",
+  "physics.observer.particles.three_places": "application",
+  "physics.observer.particles.tick_brackets": "application",
+  "physics.observer.particles.ticks_and_charges": "application",
+  "physics.observer.particles.ticks_on_the_coil": "application",
+  "physics.observer.particles.two_in_one_go": "application",
+  "physics.observer.particles.two_loops": "application",
+  "physics.observer.particles.whole_body": "application",
+  "physics.observer.particles.mass_from_charges": "application",
+  "physics.observer.particles.day_and_height": "application",
+  "physics.observer.particles.day_count": "application",
+  "physics.observer.particles.half_by_ticks": "application",
+  "physics.observer.particles.heavy_fourth": "application",
+  "physics.observer.particles.nested_polynomial": "application",
+  "physics.observer.particles.one_frame": "application",
+  "physics.observer.particles.right_angles": "application",
+  "physics.observer.particles.round_trip": "application",
+  "physics.observer.particles.second_screw": "application",
+  "physics.observer.particles.shared_turns": "application",
+  "physics.observer.particles.what_it_sees": "application",
+  "physics.observer.sheets.storeys": "application",
+  "physics.observer.particles.half_loop": "application",
+  "physics.observer.particles.nearest_point": "application",
+  "physics.observer.particles.beside_the_mirror": "application",
+  "physics.observer.particles.flight": "application",
+  "physics.observer.particles.boost_of_the_wheel": "application",
+  "physics.observer.particles.charge_part": "application",
+  "physics.observer.particles.nearer_way": "application",
+  "physics.observer.particles.one_rule_two_loops": "application",
+  "physics.observer.particles.part_of_a_whole": "application",
+  "physics.observer.particles.steady_and_turning": "application",
+  "physics.observer.particles.two_halves": "application",
+  "physics.observer.particles.electron_as_yardstick": "application",
+  "physics.observer.particles.neutron_proton_step": "application",
+  "physics.observer.particles.six_quark_join": "application",
+  "physics.observer.particles.three_arms": "application",
+  "physics.observer.particles.two_boosts": "application",
+  "physics.observer.particles.pdg_views": "application",
   "physics.observer.scoreboard": "application",
   "physics.observer.nuclei.weizsaecker": "application"
  },
@@ -1327,6 +1779,13 @@
    "band": 1,
    "size": 1,
    "modules": [
+    "physics.data.quark_masses"
+   ]
+  },
+  {
+   "band": 1,
+   "size": 1,
+   "modules": [
     "physics.data.ruester2006"
    ]
   },
@@ -1433,6 +1892,13 @@
    "size": 1,
    "modules": [
     "physics.math.e8.bracket"
+   ]
+  },
+  {
+   "band": 4,
+   "size": 1,
+   "modules": [
+    "physics.math.e8.days"
    ]
   },
   {
@@ -1593,6 +2059,13 @@
    "band": 4,
    "size": 1,
    "modules": [
+    "physics.observer.particles.mass_choices"
+   ]
+  },
+  {
+   "band": 4,
+   "size": 1,
+   "modules": [
     "physics.observer.quantum"
    ]
   },
@@ -1649,6 +2122,13 @@
    "band": 5,
    "size": 1,
    "modules": [
+    "physics.math.e8.meshing"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
     "physics.math.tree"
    ]
   },
@@ -1664,6 +2144,13 @@
    "size": 1,
    "modules": [
     "physics.machine.holon"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
+    "physics.modem.bit_polynomial"
    ]
   },
   {
@@ -1726,7 +2213,21 @@
    "band": 5,
    "size": 1,
    "modules": [
+    "physics.modem.stack.halves_apart"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
     "physics.modem.stack.levels"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.still_five"
    ]
   },
   {
@@ -1755,6 +2256,13 @@
    "size": 1,
    "modules": [
     "physics.observer.spacetime.ways"
+   ]
+  },
+  {
+   "band": 5,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.second_copy"
    ]
   },
   {
@@ -1859,7 +2367,35 @@
    "band": 6,
    "size": 1,
    "modules": [
+    "physics.modem.stack.light_in_space"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.own_turn"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.ring_five"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
     "physics.modem.stack.signs"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.two_fives"
    ]
   },
   {
@@ -1888,6 +2424,13 @@
    "size": 1,
    "modules": [
     "physics.data.superconductor_gaps"
+   ]
+  },
+  {
+   "band": 6,
+   "size": 1,
+   "modules": [
+    "physics.observer.halvings"
    ]
   },
   {
@@ -1958,6 +2501,34 @@
    "size": 1,
    "modules": [
     "physics.modem.stack.bodies"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.halves_charge"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.halves_turn"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.light_hand"
+   ]
+  },
+  {
+   "band": 7,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.resolution_ladder"
    ]
   },
   {
@@ -2090,7 +2661,28 @@
    "band": 8,
    "size": 1,
    "modules": [
+    "physics.modem.stack.halves_mirror"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
     "physics.modem.stack.headings"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.photon"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.photon_passed"
    ]
   },
   {
@@ -2126,6 +2718,13 @@
    "size": 1,
    "modules": [
     "physics.observer.spacetime.gravity"
+   ]
+  },
+  {
+   "band": 8,
+   "size": 1,
+   "modules": [
+    "physics.observer.dictionary.sorts"
    ]
   },
   {
@@ -2217,6 +2816,13 @@
    "band": 9,
    "size": 1,
    "modules": [
+    "physics.modem.stack.both_hands"
+   ]
+  },
+  {
+   "band": 9,
+   "size": 1,
+   "modules": [
     "physics.modem.translation.families_from_the_side"
    ]
   },
@@ -2274,6 +2880,27 @@
    "size": 1,
    "modules": [
     "physics.modem.screen.meeting_rule"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.e5_families"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.family_d5"
+   ]
+  },
+  {
+   "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.fifth_rung"
    ]
   },
   {
@@ -2340,6 +2967,13 @@
   },
   {
    "band": 10,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.in_levels"
+   ]
+  },
+  {
+   "band": 10,
    "size": 2,
    "modules": [
     "physics.observer.atoms.lamb",
@@ -2364,6 +2998,27 @@
    "band": 11,
    "size": 1,
    "modules": [
+    "physics.modem.projection.arc"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.switch_spin"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.observer.spacetime.family_links"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
     "physics.observer.spacetime.kerr_newman"
    ]
   },
@@ -2379,6 +3034,34 @@
    "size": 1,
    "modules": [
     "physics.observer.universe"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.electron_halves"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.jumping_electron"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.placement"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.seesaw_on_walk"
    ]
   },
   {
@@ -2448,6 +3131,13 @@
    "band": 11,
    "size": 1,
    "modules": [
+    "physics.observer.particles.lepton_patterns"
+   ]
+  },
+  {
+   "band": 11,
+   "size": 1,
+   "modules": [
     "physics.observer.particles.masses"
    ]
   },
@@ -2466,17 +3156,17 @@
    ]
   },
   {
-   "band": 11,
+   "band": 12,
    "size": 1,
    "modules": [
-    "physics.observer.sheets.storeys"
+    "physics.modem.coincidence"
    ]
   },
   {
    "band": 12,
    "size": 1,
    "modules": [
-    "physics.modem.coincidence"
+    "physics.modem.stack.axes_and_clocks"
    ]
   },
   {
@@ -2546,6 +3236,13 @@
    "band": 12,
    "size": 1,
    "modules": [
+    "physics.observer.particles.forward_masses"
+   ]
+  },
+  {
+   "band": 12,
+   "size": 1,
+   "modules": [
     "physics.observer.particles.r_series"
    ]
   },
@@ -2561,6 +3258,20 @@
    "size": 1,
    "modules": [
     "physics.modem.cold_start"
+   ]
+  },
+  {
+   "band": 13,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.handed_angle"
+   ]
+  },
+  {
+   "band": 13,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.quark_switches"
    ]
   },
   {
@@ -2612,6 +3323,13 @@
    "band": 13,
    "size": 1,
    "modules": [
+    "physics.observer.particles.kramers"
+   ]
+  },
+  {
+   "band": 13,
+   "size": 1,
+   "modules": [
     "physics.observer.particles.neutral_partner"
    ]
   },
@@ -2620,6 +3338,27 @@
    "size": 1,
    "modules": [
     "physics.observer.sheets.rotation_sheet"
+   ]
+  },
+  {
+   "band": 14,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.all_parts"
+   ]
+  },
+  {
+   "band": 14,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.chord"
+   ]
+  },
+  {
+   "band": 14,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.forward_turn"
    ]
   },
   {
@@ -2641,6 +3380,13 @@
    "size": 1,
    "modules": [
     "physics.observer.atoms.hydrogen"
+   ]
+  },
+  {
+   "band": 14,
+   "size": 1,
+   "modules": [
+    "physics.observer.atoms.on_the_stack"
    ]
   },
   {
@@ -2714,6 +3460,20 @@
    ]
   },
   {
+   "band": 14,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.spin_modes"
+   ]
+  },
+  {
+   "band": 15,
+   "size": 1,
+   "modules": [
+    "physics.modem.stack.time_direction"
+   ]
+  },
+  {
    "band": 15,
    "size": 1,
    "modules": [
@@ -2774,13 +3534,6 @@
    "size": 1,
    "modules": [
     "physics.observer.particles.mixing_broken"
-   ]
-  },
-  {
-   "band": 15,
-   "size": 1,
-   "modules": [
-    "physics.observer.particles.neutron_proton_step"
    ]
   },
   {
@@ -2936,7 +3689,14 @@
    "band": 18,
    "size": 1,
    "modules": [
-    "physics.observer.particles.pdg_views"
+    "physics.observer.particles.switch_wheel"
+   ]
+  },
+  {
+   "band": 19,
+   "size": 1,
+   "modules": [
+    "physics.observer.dictionary.generations"
    ]
   },
   {
@@ -2957,18 +3717,388 @@
    "band": 19,
    "size": 1,
    "modules": [
-    "physics.observer.particles.phase_pairs"
+    "physics.observer.particles.family_selector"
    ]
   },
   {
    "band": 19,
    "size": 1,
    "modules": [
-    "physics.observer.scoreboard"
+    "physics.observer.particles.phase_pairs"
    ]
   },
   {
    "band": 20,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.compound_masses"
+   ]
+  },
+  {
+   "band": 21,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.quark_wheel"
+   ]
+  },
+  {
+   "band": 22,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.square_and_cube"
+   ]
+  },
+  {
+   "band": 23,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.phase_power"
+   ]
+  },
+  {
+   "band": 23,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.polynomial_phase"
+   ]
+  },
+  {
+   "band": 24,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.two_phases"
+   ]
+  },
+  {
+   "band": 24,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.up_construction"
+   ]
+  },
+  {
+   "band": 25,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.lifted_wheel"
+   ]
+  },
+  {
+   "band": 26,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.colour_cube"
+   ]
+  },
+  {
+   "band": 26,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.down_joins"
+   ]
+  },
+  {
+   "band": 26,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.quark_phase"
+   ]
+  },
+  {
+   "band": 26,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.singlet_phase"
+   ]
+  },
+  {
+   "band": 27,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.group_lift"
+   ]
+  },
+  {
+   "band": 28,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.extended_koide"
+   ]
+  },
+  {
+   "band": 29,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.mode_apart"
+   ]
+  },
+  {
+   "band": 30,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.second_join"
+   ]
+  },
+  {
+   "band": 31,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.charge_on_the_wheel"
+   ]
+  },
+  {
+   "band": 31,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.neutral_directions"
+   ]
+  },
+  {
+   "band": 32,
+   "size": 51,
+   "modules": [
+    "physics.observer.particles.a_third_of_colour",
+    "physics.observer.particles.all_mirrors",
+    "physics.observer.particles.body_matrix",
+    "physics.observer.particles.borrowed_phase",
+    "physics.observer.particles.by_the_clocks",
+    "physics.observer.particles.charge_turn",
+    "physics.observer.particles.colour_shield",
+    "physics.observer.particles.day_of_sixty",
+    "physics.observer.particles.each_way_half",
+    "physics.observer.particles.fewer_put_ins",
+    "physics.observer.particles.fewest_turns",
+    "physics.observer.particles.flipping_step",
+    "physics.observer.particles.four_clocks",
+    "physics.observer.particles.four_polygons",
+    "physics.observer.particles.half_mirror",
+    "physics.observer.particles.higgs_mirror",
+    "physics.observer.particles.hub_ticks",
+    "physics.observer.particles.keeps_hand",
+    "physics.observer.particles.least_moved",
+    "physics.observer.particles.mass_in_ticks",
+    "physics.observer.particles.massless",
+    "physics.observer.particles.mirror_both_ways",
+    "physics.observer.particles.mirror_order",
+    "physics.observer.particles.neutral_mass",
+    "physics.observer.particles.neutral_triangle",
+    "physics.observer.particles.neutrino_mirror",
+    "physics.observer.particles.one_dictionary",
+    "physics.observer.particles.one_exchange",
+    "physics.observer.particles.one_formula",
+    "physics.observer.particles.one_plane",
+    "physics.observer.particles.one_spin",
+    "physics.observer.particles.one_vacuum",
+    "physics.observer.particles.only_turns",
+    "physics.observer.particles.own_halves",
+    "physics.observer.particles.pairs_of_ticks",
+    "physics.observer.particles.quark_and_its_gluon",
+    "physics.observer.particles.row_of_brackets",
+    "physics.observer.particles.shift_order",
+    "physics.observer.particles.split_and_join",
+    "physics.observer.particles.still_turns",
+    "physics.observer.particles.swap_count",
+    "physics.observer.particles.tetrahedron",
+    "physics.observer.particles.there_and_back",
+    "physics.observer.particles.three_on_the_middle",
+    "physics.observer.particles.three_places",
+    "physics.observer.particles.tick_brackets",
+    "physics.observer.particles.ticks_and_charges",
+    "physics.observer.particles.ticks_on_the_coil",
+    "physics.observer.particles.two_in_one_go",
+    "physics.observer.particles.two_loops",
+    "physics.observer.particles.whole_body"
+   ]
+  },
+  {
+   "band": 32,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.mass_from_charges"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.day_and_height"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.day_count"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.half_by_ticks"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.heavy_fourth"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.nested_polynomial"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.one_frame"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.right_angles"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.round_trip"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.second_screw"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.shared_turns"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.what_it_sees"
+   ]
+  },
+  {
+   "band": 33,
+   "size": 1,
+   "modules": [
+    "physics.observer.sheets.storeys"
+   ]
+  },
+  {
+   "band": 34,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.half_loop"
+   ]
+  },
+  {
+   "band": 34,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.nearest_point"
+   ]
+  },
+  {
+   "band": 35,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.beside_the_mirror"
+   ]
+  },
+  {
+   "band": 35,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.flight"
+   ]
+  },
+  {
+   "band": 36,
+   "size": 6,
+   "modules": [
+    "physics.observer.particles.boost_of_the_wheel",
+    "physics.observer.particles.charge_part",
+    "physics.observer.particles.nearer_way",
+    "physics.observer.particles.one_rule_two_loops",
+    "physics.observer.particles.part_of_a_whole",
+    "physics.observer.particles.steady_and_turning"
+   ]
+  },
+  {
+   "band": 36,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.two_halves"
+   ]
+  },
+  {
+   "band": 37,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.electron_as_yardstick"
+   ]
+  },
+  {
+   "band": 37,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.neutron_proton_step"
+   ]
+  },
+  {
+   "band": 37,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.six_quark_join"
+   ]
+  },
+  {
+   "band": 37,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.three_arms"
+   ]
+  },
+  {
+   "band": 37,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.two_boosts"
+   ]
+  },
+  {
+   "band": 38,
+   "size": 1,
+   "modules": [
+    "physics.observer.particles.pdg_views"
+   ]
+  },
+  {
+   "band": 39,
+   "size": 1,
+   "modules": [
+    "physics.observer.scoreboard"
+   ]
+  },
+  {
+   "band": 40,
    "size": 1,
    "modules": [
     "physics.observer.nuclei.weizsaecker"
@@ -3196,6 +4326,1539 @@
      "kind": "lazy"
     }
    ]
+  },
+  {
+   "modules": [
+    "physics.observer.particles.a_third_of_colour",
+    "physics.observer.particles.all_mirrors",
+    "physics.observer.particles.body_matrix",
+    "physics.observer.particles.borrowed_phase",
+    "physics.observer.particles.by_the_clocks",
+    "physics.observer.particles.charge_turn",
+    "physics.observer.particles.colour_shield",
+    "physics.observer.particles.day_of_sixty",
+    "physics.observer.particles.each_way_half",
+    "physics.observer.particles.fewer_put_ins",
+    "physics.observer.particles.fewest_turns",
+    "physics.observer.particles.flipping_step",
+    "physics.observer.particles.four_clocks",
+    "physics.observer.particles.four_polygons",
+    "physics.observer.particles.half_mirror",
+    "physics.observer.particles.higgs_mirror",
+    "physics.observer.particles.hub_ticks",
+    "physics.observer.particles.keeps_hand",
+    "physics.observer.particles.least_moved",
+    "physics.observer.particles.mass_in_ticks",
+    "physics.observer.particles.massless",
+    "physics.observer.particles.mirror_both_ways",
+    "physics.observer.particles.mirror_order",
+    "physics.observer.particles.neutral_mass",
+    "physics.observer.particles.neutral_triangle",
+    "physics.observer.particles.neutrino_mirror",
+    "physics.observer.particles.one_dictionary",
+    "physics.observer.particles.one_exchange",
+    "physics.observer.particles.one_formula",
+    "physics.observer.particles.one_plane",
+    "physics.observer.particles.one_spin",
+    "physics.observer.particles.one_vacuum",
+    "physics.observer.particles.only_turns",
+    "physics.observer.particles.own_halves",
+    "physics.observer.particles.pairs_of_ticks",
+    "physics.observer.particles.quark_and_its_gluon",
+    "physics.observer.particles.row_of_brackets",
+    "physics.observer.particles.shift_order",
+    "physics.observer.particles.split_and_join",
+    "physics.observer.particles.still_turns",
+    "physics.observer.particles.swap_count",
+    "physics.observer.particles.tetrahedron",
+    "physics.observer.particles.there_and_back",
+    "physics.observer.particles.three_on_the_middle",
+    "physics.observer.particles.three_places",
+    "physics.observer.particles.tick_brackets",
+    "physics.observer.particles.ticks_and_charges",
+    "physics.observer.particles.ticks_on_the_coil",
+    "physics.observer.particles.two_in_one_go",
+    "physics.observer.particles.two_loops",
+    "physics.observer.particles.whole_body"
+   ],
+   "size": 51,
+   "reason": "the modules of the mass formula (runs 2884 to 2970): one_formula lazily imports the parts it is made of, and the parts lazily import one_formula, massless and all_mirrors to be held against it",
+   "edges": [
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.body_matrix",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.fewest_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.flipping_step",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.keeps_hand",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.mass_in_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.a_third_of_colour",
+     "to": "physics.observer.particles.pairs_of_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.all_mirrors",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.all_mirrors",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.all_mirrors",
+     "to": "physics.observer.particles.neutral_triangle",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.all_mirrors",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.all_mirrors",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.body_matrix",
+     "to": "physics.observer.particles.hub_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.body_matrix",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.body_matrix",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.body_matrix",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.body_matrix",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.borrowed_phase",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.hub_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.one_spin",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.by_the_clocks",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.charge_turn",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.charge_turn",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.charge_turn",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.charge_turn",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.colour_shield",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.colour_shield",
+     "to": "physics.observer.particles.three_on_the_middle",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.body_matrix",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.flipping_step",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.pairs_of_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.day_of_sixty",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.fewest_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.mirror_both_ways",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.row_of_brackets",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.split_and_join",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.each_way_half",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewer_put_ins",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewer_put_ins",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewer_put_ins",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewer_put_ins",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewer_put_ins",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewer_put_ins",
+     "to": "physics.observer.particles.three_places",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.each_way_half",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.mirror_both_ways",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.row_of_brackets",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.fewest_turns",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.by_the_clocks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.day_of_sixty",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.mass_in_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.flipping_step",
+     "to": "physics.observer.particles.two_in_one_go",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_clocks",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_clocks",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_clocks",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_clocks",
+     "to": "physics.observer.particles.tetrahedron",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_clocks",
+     "to": "physics.observer.particles.whole_body",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_polygons",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_polygons",
+     "to": "physics.observer.particles.least_moved",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_polygons",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_polygons",
+     "to": "physics.observer.particles.pairs_of_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.four_polygons",
+     "to": "physics.observer.particles.ticks_and_charges",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.half_mirror",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.half_mirror",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.half_mirror",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.half_mirror",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.half_mirror",
+     "to": "physics.observer.particles.one_vacuum",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.half_mirror",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.higgs_mirror",
+     "to": "physics.observer.particles.borrowed_phase",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.higgs_mirror",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.higgs_mirror",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.higgs_mirror",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.higgs_mirror",
+     "to": "physics.observer.particles.one_vacuum",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.higgs_mirror",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.hub_ticks",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.hub_ticks",
+     "to": "physics.observer.particles.quark_and_its_gluon",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.hub_ticks",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.hub_ticks",
+     "to": "physics.observer.particles.tick_brackets",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.hub_ticks",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.flipping_step",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.mirror_both_ways",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.split_and_join",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.keeps_hand",
+     "to": "physics.observer.particles.two_in_one_go",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.least_moved",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.least_moved",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.least_moved",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.least_moved",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.least_moved",
+     "to": "physics.observer.particles.tick_brackets",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.least_moved",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.by_the_clocks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.flipping_step",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.hub_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.keeps_hand",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.split_and_join",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.three_places",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mass_in_ticks",
+     "to": "physics.observer.particles.two_in_one_go",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.massless",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.flipping_step",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.swap_count",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_both_ways",
+     "to": "physics.observer.particles.two_in_one_go",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_order",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_order",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_order",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_order",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.mirror_order",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_mass",
+     "to": "physics.observer.particles.borrowed_phase",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_mass",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_mass",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_triangle",
+     "to": "physics.observer.particles.borrowed_phase",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_triangle",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_triangle",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutral_triangle",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutrino_mirror",
+     "to": "physics.observer.particles.borrowed_phase",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutrino_mirror",
+     "to": "physics.observer.particles.half_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutrino_mirror",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutrino_mirror",
+     "to": "physics.observer.particles.neutral_triangle",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutrino_mirror",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.neutrino_mirror",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_dictionary",
+     "to": "physics.observer.particles.four_polygons",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.one_dictionary",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.one_dictionary",
+     "to": "physics.observer.particles.ticks_and_charges",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.one_exchange",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_exchange",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_exchange",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_exchange",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_exchange",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_exchange",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.colour_shield",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.day_of_sixty",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.each_way_half",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.one_spin",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.own_halves",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_formula",
+     "to": "physics.observer.particles.quark_and_its_gluon",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_plane",
+     "to": "physics.observer.particles.body_matrix",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_plane",
+     "to": "physics.observer.particles.day_of_sixty",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_plane",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_spin",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_spin",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_spin",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_spin",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_spin",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_spin",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_vacuum",
+     "to": "physics.observer.particles.borrowed_phase",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_vacuum",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_vacuum",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_vacuum",
+     "to": "physics.observer.particles.neutral_triangle",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_vacuum",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.charge_turn",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.only_turns",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.own_halves",
+     "to": "physics.observer.particles.by_the_clocks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.own_halves",
+     "to": "physics.observer.particles.mass_in_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.own_halves",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.own_halves",
+     "to": "physics.observer.particles.mirror_both_ways",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.own_halves",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.own_halves",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.pairs_of_ticks",
+     "to": "physics.observer.particles.body_matrix",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.pairs_of_ticks",
+     "to": "physics.observer.particles.day_of_sixty",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.pairs_of_ticks",
+     "to": "physics.observer.particles.own_halves",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.quark_and_its_gluon",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.quark_and_its_gluon",
+     "to": "physics.observer.particles.four_polygons",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.quark_and_its_gluon",
+     "to": "physics.observer.particles.one_dictionary",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.quark_and_its_gluon",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.quark_and_its_gluon",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.quark_and_its_gluon",
+     "to": "physics.observer.particles.whole_body",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.a_third_of_colour",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.each_way_half",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.keeps_hand",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.mirror_both_ways",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.split_and_join",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.row_of_brackets",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.day_of_sixty",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.half_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.one_vacuum",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.shift_order",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.split_and_join",
+     "to": "physics.observer.particles.each_way_half",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.split_and_join",
+     "to": "physics.observer.particles.keeps_hand",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.split_and_join",
+     "to": "physics.observer.particles.mirror_both_ways",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.split_and_join",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.split_and_join",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.split_and_join",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.charge_turn",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.still_turns",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.swap_count",
+     "to": "physics.observer.particles.mass_in_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.swap_count",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.swap_count",
+     "to": "physics.observer.particles.two_in_one_go",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.tick_brackets",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tetrahedron",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.there_and_back",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.there_and_back",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.there_and_back",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.three_on_the_middle",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.three_places",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.three_places",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.three_places",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tick_brackets",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tick_brackets",
+     "to": "physics.observer.particles.mirror_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tick_brackets",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tick_brackets",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.tick_brackets",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_and_charges",
+     "to": "physics.observer.particles.by_the_clocks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_and_charges",
+     "to": "physics.observer.particles.four_polygons",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_and_charges",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_and_charges",
+     "to": "physics.observer.particles.pairs_of_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_and_charges",
+     "to": "physics.observer.particles.ticks_on_the_coil",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_and_charges",
+     "to": "physics.observer.particles.whole_body",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_on_the_coil",
+     "to": "physics.observer.particles.by_the_clocks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_on_the_coil",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_on_the_coil",
+     "to": "physics.observer.particles.one_plane",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.ticks_on_the_coil",
+     "to": "physics.observer.particles.pairs_of_ticks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.fewer_put_ins",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.keeps_hand",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.neutral_mass",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.neutrino_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.still_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.swap_count",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.there_and_back",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_in_one_go",
+     "to": "physics.observer.particles.three_places",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_loops",
+     "to": "physics.observer.particles.all_mirrors",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_loops",
+     "to": "physics.observer.particles.higgs_mirror",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_loops",
+     "to": "physics.observer.particles.massless",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_loops",
+     "to": "physics.observer.particles.only_turns",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.two_loops",
+     "to": "physics.observer.particles.shift_order",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.whole_body",
+     "to": "physics.observer.particles.four_clocks",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.whole_body",
+     "to": "physics.observer.particles.one_exchange",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.whole_body",
+     "to": "physics.observer.particles.one_formula",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.whole_body",
+     "to": "physics.observer.particles.tetrahedron",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.whole_body",
+     "to": "physics.observer.particles.two_loops",
+     "kind": "lazy"
+    }
+   ]
+  },
+  {
+   "modules": [
+    "physics.observer.particles.boost_of_the_wheel",
+    "physics.observer.particles.charge_part",
+    "physics.observer.particles.nearer_way",
+    "physics.observer.particles.one_rule_two_loops",
+    "physics.observer.particles.part_of_a_whole",
+    "physics.observer.particles.steady_and_turning"
+   ],
+   "size": 6,
+   "reason": "the wheel's boost and its two loops (runs 2964 to 2967): boost_of_the_wheel and nearer_way lazily import the rule that is built on them",
+   "edges": [
+    {
+     "from": "physics.observer.particles.boost_of_the_wheel",
+     "to": "physics.observer.particles.nearer_way",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.boost_of_the_wheel",
+     "to": "physics.observer.particles.one_rule_two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.charge_part",
+     "to": "physics.observer.particles.part_of_a_whole",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.charge_part",
+     "to": "physics.observer.particles.steady_and_turning",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.nearer_way",
+     "to": "physics.observer.particles.boost_of_the_wheel",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.nearer_way",
+     "to": "physics.observer.particles.one_rule_two_loops",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_rule_two_loops",
+     "to": "physics.observer.particles.charge_part",
+     "kind": "lazy"
+    },
+    {
+     "from": "physics.observer.particles.one_rule_two_loops",
+     "to": "physics.observer.particles.part_of_a_whole",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.one_rule_two_loops",
+     "to": "physics.observer.particles.steady_and_turning",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.part_of_a_whole",
+     "to": "physics.observer.particles.boost_of_the_wheel",
+     "kind": "top_level"
+    },
+    {
+     "from": "physics.observer.particles.steady_and_turning",
+     "to": "physics.observer.particles.part_of_a_whole",
+     "kind": "top_level"
+    }
+   ]
   }
  ],
  "upper_triangular_edges": [
@@ -3258,6 +5921,594 @@
   {
    "from": "physics.observer.atoms.many_electron",
    "to": "physics.observer.atoms.spin_orbit"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.body_matrix"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.fewer_put_ins"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.fewest_turns"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.flipping_step"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.keeps_hand"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.mass_in_ticks"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.a_third_of_colour",
+   "to": "physics.observer.particles.pairs_of_ticks"
+  },
+  {
+   "from": "physics.observer.particles.all_mirrors",
+   "to": "physics.observer.particles.higgs_mirror"
+  },
+  {
+   "from": "physics.observer.particles.all_mirrors",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.all_mirrors",
+   "to": "physics.observer.particles.neutral_triangle"
+  },
+  {
+   "from": "physics.observer.particles.all_mirrors",
+   "to": "physics.observer.particles.neutrino_mirror"
+  },
+  {
+   "from": "physics.observer.particles.all_mirrors",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.body_matrix",
+   "to": "physics.observer.particles.hub_ticks"
+  },
+  {
+   "from": "physics.observer.particles.body_matrix",
+   "to": "physics.observer.particles.one_exchange"
+  },
+  {
+   "from": "physics.observer.particles.body_matrix",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.body_matrix",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.body_matrix",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.borrowed_phase",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.hub_ticks"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.neutral_mass"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.one_exchange"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.one_spin"
+  },
+  {
+   "from": "physics.observer.particles.by_the_clocks",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.charge_turn",
+   "to": "physics.observer.particles.higgs_mirror"
+  },
+  {
+   "from": "physics.observer.particles.charge_turn",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.charge_turn",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.colour_shield",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.colour_shield",
+   "to": "physics.observer.particles.three_on_the_middle"
+  },
+  {
+   "from": "physics.observer.particles.day_of_sixty",
+   "to": "physics.observer.particles.flipping_step"
+  },
+  {
+   "from": "physics.observer.particles.day_of_sixty",
+   "to": "physics.observer.particles.higgs_mirror"
+  },
+  {
+   "from": "physics.observer.particles.day_of_sixty",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.day_of_sixty",
+   "to": "physics.observer.particles.pairs_of_ticks"
+  },
+  {
+   "from": "physics.observer.particles.day_of_sixty",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.day_of_sixty",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.fewer_put_ins"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.fewest_turns"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.mirror_both_ways"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.neutrino_mirror"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.row_of_brackets"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.split_and_join"
+  },
+  {
+   "from": "physics.observer.particles.each_way_half",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.fewer_put_ins",
+   "to": "physics.observer.particles.higgs_mirror"
+  },
+  {
+   "from": "physics.observer.particles.fewer_put_ins",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.fewer_put_ins",
+   "to": "physics.observer.particles.neutrino_mirror"
+  },
+  {
+   "from": "physics.observer.particles.fewer_put_ins",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.fewer_put_ins",
+   "to": "physics.observer.particles.three_places"
+  },
+  {
+   "from": "physics.observer.particles.fewest_turns",
+   "to": "physics.observer.particles.mirror_both_ways"
+  },
+  {
+   "from": "physics.observer.particles.fewest_turns",
+   "to": "physics.observer.particles.neutrino_mirror"
+  },
+  {
+   "from": "physics.observer.particles.fewest_turns",
+   "to": "physics.observer.particles.row_of_brackets"
+  },
+  {
+   "from": "physics.observer.particles.fewest_turns",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.fewest_turns",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.flipping_step",
+   "to": "physics.observer.particles.mass_in_ticks"
+  },
+  {
+   "from": "physics.observer.particles.flipping_step",
+   "to": "physics.observer.particles.one_exchange"
+  },
+  {
+   "from": "physics.observer.particles.flipping_step",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.flipping_step",
+   "to": "physics.observer.particles.two_in_one_go"
+  },
+  {
+   "from": "physics.observer.particles.four_clocks",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.four_clocks",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.four_clocks",
+   "to": "physics.observer.particles.tetrahedron"
+  },
+  {
+   "from": "physics.observer.particles.four_clocks",
+   "to": "physics.observer.particles.whole_body"
+  },
+  {
+   "from": "physics.observer.particles.four_polygons",
+   "to": "physics.observer.particles.least_moved"
+  },
+  {
+   "from": "physics.observer.particles.four_polygons",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.four_polygons",
+   "to": "physics.observer.particles.pairs_of_ticks"
+  },
+  {
+   "from": "physics.observer.particles.four_polygons",
+   "to": "physics.observer.particles.ticks_and_charges"
+  },
+  {
+   "from": "physics.observer.particles.half_mirror",
+   "to": "physics.observer.particles.higgs_mirror"
+  },
+  {
+   "from": "physics.observer.particles.half_mirror",
+   "to": "physics.observer.particles.neutral_mass"
+  },
+  {
+   "from": "physics.observer.particles.half_mirror",
+   "to": "physics.observer.particles.neutrino_mirror"
+  },
+  {
+   "from": "physics.observer.particles.half_mirror",
+   "to": "physics.observer.particles.one_vacuum"
+  },
+  {
+   "from": "physics.observer.particles.half_mirror",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.higgs_mirror",
+   "to": "physics.observer.particles.massless"
+  },
+  {
+   "from": "physics.observer.particles.higgs_mirror",
+   "to": "physics.observer.particles.neutral_mass"
+  },
+  {
+   "from": "physics.observer.particles.higgs_mirror",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.higgs_mirror",
+   "to": "physics.observer.particles.one_vacuum"
+  },
+  {
+   "from": "physics.observer.particles.higgs_mirror",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.hub_ticks",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.hub_ticks",
+   "to": "physics.observer.particles.quark_and_its_gluon"
+  },
+  {
+   "from": "physics.observer.particles.hub_ticks",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.hub_ticks",
+   "to": "physics.observer.particles.tick_brackets"
+  },
+  {
+   "from": "physics.observer.particles.hub_ticks",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.keeps_hand",
+   "to": "physics.observer.particles.mirror_both_ways"
+  },
+  {
+   "from": "physics.observer.particles.keeps_hand",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.keeps_hand",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.keeps_hand",
+   "to": "physics.observer.particles.split_and_join"
+  },
+  {
+   "from": "physics.observer.particles.keeps_hand",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.keeps_hand",
+   "to": "physics.observer.particles.two_in_one_go"
+  },
+  {
+   "from": "physics.observer.particles.least_moved",
+   "to": "physics.observer.particles.one_exchange"
+  },
+  {
+   "from": "physics.observer.particles.least_moved",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.least_moved",
+   "to": "physics.observer.particles.tick_brackets"
+  },
+  {
+   "from": "physics.observer.particles.least_moved",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.mass_in_ticks",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.mass_in_ticks",
+   "to": "physics.observer.particles.split_and_join"
+  },
+  {
+   "from": "physics.observer.particles.mass_in_ticks",
+   "to": "physics.observer.particles.three_places"
+  },
+  {
+   "from": "physics.observer.particles.mass_in_ticks",
+   "to": "physics.observer.particles.two_in_one_go"
+  },
+  {
+   "from": "physics.observer.particles.massless",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.neutral_mass"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.neutrino_mirror"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.one_exchange"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.swap_count"
+  },
+  {
+   "from": "physics.observer.particles.mirror_both_ways",
+   "to": "physics.observer.particles.two_in_one_go"
+  },
+  {
+   "from": "physics.observer.particles.mirror_order",
+   "to": "physics.observer.particles.one_exchange"
+  },
+  {
+   "from": "physics.observer.particles.mirror_order",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.mirror_order",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.neutral_mass",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.neutral_triangle",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.neutral_triangle",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.neutrino_mirror",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.neutrino_mirror",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.one_dictionary",
+   "to": "physics.observer.particles.one_formula"
+  },
+  {
+   "from": "physics.observer.particles.one_dictionary",
+   "to": "physics.observer.particles.ticks_and_charges"
+  },
+  {
+   "from": "physics.observer.particles.one_exchange",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.one_exchange",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.one_formula",
+   "to": "physics.observer.particles.one_spin"
+  },
+  {
+   "from": "physics.observer.particles.one_formula",
+   "to": "physics.observer.particles.own_halves"
+  },
+  {
+   "from": "physics.observer.particles.one_formula",
+   "to": "physics.observer.particles.quark_and_its_gluon"
+  },
+  {
+   "from": "physics.observer.particles.one_plane",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.one_spin",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.one_spin",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.one_vacuum",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.only_turns",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.own_halves",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.quark_and_its_gluon",
+   "to": "physics.observer.particles.whole_body"
+  },
+  {
+   "from": "physics.observer.particles.row_of_brackets",
+   "to": "physics.observer.particles.shift_order"
+  },
+  {
+   "from": "physics.observer.particles.row_of_brackets",
+   "to": "physics.observer.particles.split_and_join"
+  },
+  {
+   "from": "physics.observer.particles.row_of_brackets",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.shift_order",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.split_and_join",
+   "to": "physics.observer.particles.still_turns"
+  },
+  {
+   "from": "physics.observer.particles.split_and_join",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.still_turns",
+   "to": "physics.observer.particles.there_and_back"
+  },
+  {
+   "from": "physics.observer.particles.swap_count",
+   "to": "physics.observer.particles.two_in_one_go"
+  },
+  {
+   "from": "physics.observer.particles.tetrahedron",
+   "to": "physics.observer.particles.tick_brackets"
+  },
+  {
+   "from": "physics.observer.particles.tetrahedron",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.tick_brackets",
+   "to": "physics.observer.particles.two_loops"
+  },
+  {
+   "from": "physics.observer.particles.ticks_and_charges",
+   "to": "physics.observer.particles.ticks_on_the_coil"
+  },
+  {
+   "from": "physics.observer.particles.ticks_and_charges",
+   "to": "physics.observer.particles.whole_body"
+  },
+  {
+   "from": "physics.observer.particles.boost_of_the_wheel",
+   "to": "physics.observer.particles.nearer_way"
+  },
+  {
+   "from": "physics.observer.particles.boost_of_the_wheel",
+   "to": "physics.observer.particles.one_rule_two_loops"
+  },
+  {
+   "from": "physics.observer.particles.charge_part",
+   "to": "physics.observer.particles.part_of_a_whole"
+  },
+  {
+   "from": "physics.observer.particles.charge_part",
+   "to": "physics.observer.particles.steady_and_turning"
+  },
+  {
+   "from": "physics.observer.particles.nearer_way",
+   "to": "physics.observer.particles.one_rule_two_loops"
+  },
+  {
+   "from": "physics.observer.particles.one_rule_two_loops",
+   "to": "physics.observer.particles.part_of_a_whole"
+  },
+  {
+   "from": "physics.observer.particles.one_rule_two_loops",
+   "to": "physics.observer.particles.steady_and_turning"
   }
  ],
  "setting_to_modules": {
@@ -3372,6 +6623,89 @@
    "physics.observer.nuclei.chart",
    "physics.observer.nuclei.end_of_table"
   ],
+  "down_quark_in_its_proton": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
+  ],
   "ecg_basis": [
    "physics.observer.atoms.correlated"
   ],
@@ -3438,6 +6772,7 @@
   "gravity_halvings": [
    "physics.modem.modulation.mass_scale",
    "physics.modem.modulation.tick_laws",
+   "physics.observer.halvings",
    "physics.observer.sheets.storeys"
   ],
   "helium4_binding": [
@@ -3453,6 +6788,9 @@
   ],
   "jaynes_2p_constraint": [
    "physics.observer.matter.thermo.boltzmann"
+  ],
+  "joins_keep": [
+   "physics.observer.particles.hand_pairing"
   ],
   "k_B": [
    "physics.observer.matter.thermo.information",
@@ -3503,6 +6841,89 @@
   "law_two_loop_binding": [
    "physics.observer.atoms.lamb_orders"
   ],
+  "least_moved": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
+  ],
   "light_heading": [
    "physics.modem.demodulation.meeting"
   ],
@@ -3547,6 +6968,89 @@
    "physics.observer.matter.thermo.information",
    "physics.observer.particles.neutrino_table"
   ],
+  "nothing_told_apart": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
+  ],
   "nucleon_spin_split": [
    "physics.observer.nuclei.spin_isospin"
   ],
@@ -3579,6 +7083,89 @@
   "proton_screen": [
    "physics.observer.matter.thermo.information"
   ],
+  "quark_stretch_by_charge": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
+  ],
   "reading_direction_is_hopf_image": [
    "physics.observer.quantum.singlet"
   ],
@@ -3602,6 +7189,7 @@
    "physics.modem.modulation.why_sides",
    "physics.modem.projection.reading_point",
    "physics.modem.projection.screen_turns",
+   "physics.modem.reach",
    "physics.modem.screen",
    "physics.modem.screen.chain",
    "physics.modem.screen.chronon_meetings",
@@ -3617,9 +7205,33 @@
    "physics.modem.screen.screen_algebra",
    "physics.modem.screen.screen_depth",
    "physics.modem.screen.tick_screen",
+   "physics.modem.stack.all_parts",
+   "physics.modem.stack.axes_and_clocks",
    "physics.modem.stack.boosts",
+   "physics.modem.stack.both_hands",
+   "physics.modem.stack.chord",
+   "physics.modem.stack.e5_families",
+   "physics.modem.stack.family_d5",
+   "physics.modem.stack.fifth_rung",
+   "physics.modem.stack.forward_turn",
+   "physics.modem.stack.halves_apart",
+   "physics.modem.stack.halves_charge",
+   "physics.modem.stack.halves_mirror",
+   "physics.modem.stack.halves_turn",
+   "physics.modem.stack.handed_angle",
+   "physics.modem.stack.light_hand",
    "physics.modem.stack.order_tick",
+   "physics.modem.stack.own_turn",
+   "physics.modem.stack.photon",
+   "physics.modem.stack.photon_passed",
+   "physics.modem.stack.quark_switches",
+   "physics.modem.stack.resolution_ladder",
+   "physics.modem.stack.ring_five",
    "physics.modem.stack.size_two",
+   "physics.modem.stack.still_five",
+   "physics.modem.stack.switch_spin",
+   "physics.modem.stack.time_direction",
+   "physics.modem.stack.two_fives",
    "physics.modem.translation.action",
    "physics.modem.translation.angular_momentum",
    "physics.modem.translation.condensate",
@@ -3630,8 +7242,15 @@
    "physics.modem.translation.trinification",
    "physics.modem.translation.walk_spin",
    "physics.observer.atoms.correlated",
+   "physics.observer.atoms.electron_halves",
    "physics.observer.atoms.element_views",
+   "physics.observer.atoms.in_levels",
+   "physics.observer.atoms.jumping_electron",
+   "physics.observer.atoms.on_the_stack",
+   "physics.observer.atoms.placement",
+   "physics.observer.atoms.seesaw_on_walk",
    "physics.observer.atoms.walkers.signed",
+   "physics.observer.dictionary.generations",
    "physics.observer.dictionary.numbers",
    "physics.observer.light.views",
    "physics.observer.matter.thermo.boltzmann",
@@ -3654,28 +7273,129 @@
    "physics.observer.nuclei.seesaws",
    "physics.observer.nuclei.slots",
    "physics.observer.nuclei.spin_isospin",
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
    "physics.observer.particles.angle_guesses",
    "physics.observer.particles.anomalous_moment",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_on_the_wheel",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_cube",
+   "physics.observer.particles.colour_shield",
    "physics.observer.particles.colour_table",
    "physics.observer.particles.composites",
+   "physics.observer.particles.compound_masses",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.down_joins",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.extended_koide",
    "physics.observer.particles.family_ladder",
+   "physics.observer.particles.family_selector",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.forward_masses",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
    "physics.observer.particles.hand_pairing",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
    "physics.observer.particles.kinematics",
    "physics.observer.particles.koide_table",
+   "physics.observer.particles.kramers",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.lifted_wheel",
+   "physics.observer.particles.mass_from_charges",
+   "physics.observer.particles.mass_in_ticks",
    "physics.observer.particles.mass_law_guesses",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
    "physics.observer.particles.mixing",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_directions",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
    "physics.observer.particles.neutrino_table",
    "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
    "physics.observer.particles.pdg_views",
+   "physics.observer.particles.phase_power",
    "physics.observer.particles.pmns_guesses",
+   "physics.observer.particles.pmns_tick",
    "physics.observer.particles.pmns_turn",
+   "physics.observer.particles.polynomial_phase",
+   "physics.observer.particles.quark_and_its_gluon",
    "physics.observer.particles.quark_angle",
    "physics.observer.particles.quark_colour",
+   "physics.observer.particles.quark_phase",
+   "physics.observer.particles.quark_wheel",
    "physics.observer.particles.rolling_triangle",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.singlet_phase",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.spin_modes",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.square_and_cube",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.switch_wheel",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.two_phases",
+   "physics.observer.particles.up_construction",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
    "physics.observer.pipeline",
    "physics.observer.scoreboard",
    "physics.observer.sheets.machine_sheet",
    "physics.observer.sheets.storeys",
+   "physics.observer.spacetime.family_links",
    "physics.observer.spacetime.reheating"
   ],
   "ring_place_set_aside": [
@@ -3697,9 +7417,91 @@
    "physics.observer.spacetime.kerr_newman",
    "physics.observer.spacetime.spinning"
   ],
+  "stay_and_step_alike": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
+  ],
   "strong_per_day": [
    "physics.modem.modulation.tick_laws",
-   "physics.observer.particles.quark_angle",
    "physics.observer.particles.quark_colour"
   ],
   "strong_reading": [
@@ -3709,6 +7511,89 @@
    "physics.observer.atoms.walkers.feynman_kac",
    "physics.observer.atoms.walkers.signed",
    "physics.observer.quantum.thread"
+  ],
+  "three_steps_plus": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
   ],
   "tick_element": [
    "physics.machine.tick",
@@ -3728,6 +7613,7 @@
    "physics.modem.modulation.why_sides",
    "physics.modem.projection.reading_point",
    "physics.modem.projection.screen_turns",
+   "physics.modem.reach",
    "physics.modem.screen.chain",
    "physics.modem.screen.chronon_meetings",
    "physics.modem.screen.feynman",
@@ -3742,9 +7628,33 @@
    "physics.modem.screen.screen_algebra",
    "physics.modem.screen.screen_depth",
    "physics.modem.screen.tick_screen",
+   "physics.modem.stack.all_parts",
+   "physics.modem.stack.axes_and_clocks",
    "physics.modem.stack.boosts",
+   "physics.modem.stack.both_hands",
+   "physics.modem.stack.chord",
+   "physics.modem.stack.e5_families",
+   "physics.modem.stack.family_d5",
+   "physics.modem.stack.fifth_rung",
+   "physics.modem.stack.forward_turn",
+   "physics.modem.stack.halves_apart",
+   "physics.modem.stack.halves_charge",
+   "physics.modem.stack.halves_mirror",
+   "physics.modem.stack.halves_turn",
+   "physics.modem.stack.handed_angle",
+   "physics.modem.stack.light_hand",
    "physics.modem.stack.order_tick",
+   "physics.modem.stack.own_turn",
+   "physics.modem.stack.photon",
+   "physics.modem.stack.photon_passed",
+   "physics.modem.stack.quark_switches",
+   "physics.modem.stack.resolution_ladder",
+   "physics.modem.stack.ring_five",
    "physics.modem.stack.size_two",
+   "physics.modem.stack.still_five",
+   "physics.modem.stack.switch_spin",
+   "physics.modem.stack.time_direction",
+   "physics.modem.stack.two_fives",
    "physics.modem.translation.action",
    "physics.modem.translation.angular_momentum",
    "physics.modem.translation.condensate",
@@ -3755,12 +7665,20 @@
    "physics.modem.translation.trinification",
    "physics.modem.translation.walk_spin",
    "physics.observer.atoms.correlated",
+   "physics.observer.atoms.electron_halves",
    "physics.observer.atoms.element_views",
+   "physics.observer.atoms.in_levels",
+   "physics.observer.atoms.jumping_electron",
+   "physics.observer.atoms.on_the_stack",
+   "physics.observer.atoms.placement",
+   "physics.observer.atoms.seesaw_on_walk",
    "physics.observer.atoms.walkers.signed",
+   "physics.observer.dictionary.generations",
    "physics.observer.dictionary.numbers",
    "physics.observer.light.views",
    "physics.observer.matter.thermo.boltzmann",
    "physics.observer.matter.thermo.entropy",
+   "physics.observer.matter.thermo.information",
    "physics.observer.matter.thermo.kinematics",
    "physics.observer.matter.thermo.modem_information",
    "physics.observer.matter.thermo.surface_bits",
@@ -3778,28 +7696,212 @@
    "physics.observer.nuclei.seesaws",
    "physics.observer.nuclei.slots",
    "physics.observer.nuclei.spin_isospin",
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
    "physics.observer.particles.angle_guesses",
    "physics.observer.particles.anomalous_moment",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_on_the_wheel",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_cube",
+   "physics.observer.particles.colour_shield",
    "physics.observer.particles.colour_table",
    "physics.observer.particles.composites",
+   "physics.observer.particles.compound_masses",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.down_joins",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.extended_koide",
    "physics.observer.particles.family_ladder",
+   "physics.observer.particles.family_selector",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.forward_masses",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
    "physics.observer.particles.hand_pairing",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
    "physics.observer.particles.kinematics",
    "physics.observer.particles.koide_table",
+   "physics.observer.particles.kramers",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.lifted_wheel",
+   "physics.observer.particles.mass_from_charges",
+   "physics.observer.particles.mass_in_ticks",
    "physics.observer.particles.mass_law_guesses",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
    "physics.observer.particles.mixing",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_directions",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
    "physics.observer.particles.neutrino_table",
    "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
    "physics.observer.particles.pdg_views",
+   "physics.observer.particles.phase_power",
    "physics.observer.particles.pmns_guesses",
+   "physics.observer.particles.pmns_tick",
    "physics.observer.particles.pmns_turn",
+   "physics.observer.particles.polynomial_phase",
+   "physics.observer.particles.quark_and_its_gluon",
    "physics.observer.particles.quark_angle",
    "physics.observer.particles.quark_colour",
+   "physics.observer.particles.quark_phase",
+   "physics.observer.particles.quark_wheel",
    "physics.observer.particles.rolling_triangle",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.singlet_phase",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.spin_modes",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.square_and_cube",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.switch_wheel",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.two_phases",
+   "physics.observer.particles.up_construction",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
    "physics.observer.scoreboard",
    "physics.observer.sheets.machine_sheet",
    "physics.observer.sheets.storeys",
+   "physics.observer.spacetime.family_links",
    "physics.observer.spacetime.reheating"
+  ],
+  "ticks_gathered": [
+   "physics.observer.particles.a_third_of_colour",
+   "physics.observer.particles.all_mirrors",
+   "physics.observer.particles.beside_the_mirror",
+   "physics.observer.particles.body_matrix",
+   "physics.observer.particles.boost_of_the_wheel",
+   "physics.observer.particles.borrowed_phase",
+   "physics.observer.particles.by_the_clocks",
+   "physics.observer.particles.charge_part",
+   "physics.observer.particles.charge_turn",
+   "physics.observer.particles.colour_shield",
+   "physics.observer.particles.day_and_height",
+   "physics.observer.particles.day_count",
+   "physics.observer.particles.day_of_sixty",
+   "physics.observer.particles.each_way_half",
+   "physics.observer.particles.electron_as_yardstick",
+   "physics.observer.particles.fewer_put_ins",
+   "physics.observer.particles.fewest_turns",
+   "physics.observer.particles.flight",
+   "physics.observer.particles.flipping_step",
+   "physics.observer.particles.four_clocks",
+   "physics.observer.particles.four_polygons",
+   "physics.observer.particles.group_lift",
+   "physics.observer.particles.half_by_ticks",
+   "physics.observer.particles.half_loop",
+   "physics.observer.particles.half_mirror",
+   "physics.observer.particles.heavy_fourth",
+   "physics.observer.particles.higgs_mirror",
+   "physics.observer.particles.hub_ticks",
+   "physics.observer.particles.keeps_hand",
+   "physics.observer.particles.least_moved",
+   "physics.observer.particles.mass_in_ticks",
+   "physics.observer.particles.massless",
+   "physics.observer.particles.mirror_both_ways",
+   "physics.observer.particles.mirror_order",
+   "physics.observer.particles.mode_apart",
+   "physics.observer.particles.nearest_point",
+   "physics.observer.particles.nested_polynomial",
+   "physics.observer.particles.neutral_mass",
+   "physics.observer.particles.neutral_triangle",
+   "physics.observer.particles.neutrino_mirror",
+   "physics.observer.particles.neutron_proton_step",
+   "physics.observer.particles.one_dictionary",
+   "physics.observer.particles.one_exchange",
+   "physics.observer.particles.one_formula",
+   "physics.observer.particles.one_frame",
+   "physics.observer.particles.one_plane",
+   "physics.observer.particles.one_rule_two_loops",
+   "physics.observer.particles.one_spin",
+   "physics.observer.particles.one_vacuum",
+   "physics.observer.particles.only_turns",
+   "physics.observer.particles.own_halves",
+   "physics.observer.particles.pairs_of_ticks",
+   "physics.observer.particles.part_of_a_whole",
+   "physics.observer.particles.pdg_views",
+   "physics.observer.particles.quark_and_its_gluon",
+   "physics.observer.particles.round_trip",
+   "physics.observer.particles.row_of_brackets",
+   "physics.observer.particles.second_join",
+   "physics.observer.particles.second_screw",
+   "physics.observer.particles.shared_turns",
+   "physics.observer.particles.shift_order",
+   "physics.observer.particles.six_quark_join",
+   "physics.observer.particles.split_and_join",
+   "physics.observer.particles.steady_and_turning",
+   "physics.observer.particles.still_turns",
+   "physics.observer.particles.swap_count",
+   "physics.observer.particles.tetrahedron",
+   "physics.observer.particles.there_and_back",
+   "physics.observer.particles.three_arms",
+   "physics.observer.particles.three_on_the_middle",
+   "physics.observer.particles.three_places",
+   "physics.observer.particles.tick_brackets",
+   "physics.observer.particles.ticks_and_charges",
+   "physics.observer.particles.ticks_on_the_coil",
+   "physics.observer.particles.two_boosts",
+   "physics.observer.particles.two_halves",
+   "physics.observer.particles.two_in_one_go",
+   "physics.observer.particles.two_loops",
+   "physics.observer.particles.what_it_sees",
+   "physics.observer.particles.whole_body",
+   "physics.observer.sheets.storeys"
   ],
   "turn": [
    "physics.math.alphabet",
@@ -3836,5 +7938,5 @@
    "physics.observer.matter.white_dwarf"
   ]
  },
- "n_setting_module_edges": 360
+ "n_setting_module_edges": 1195
 }

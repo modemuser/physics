@@ -78,3 +78,11 @@ since the base got a fresh baseline, older modules keep the base's baseline (a l
 (red 1 to 8); first_creation_reading = both reaches one target at the price of one red test (a lead). Totals now: 87
 fuzzable settings, 68 load-bearing, 19 labels (16 slack), 0 free hits. The record ONE-502 of the run was
 renumbered ONE-508 (569 was taken on cloud meanwhile). The pre-extension table is the merged commit's.
+
+**Extended by the eight settings of the mass formula, and the old cells refreshed (24 Dec, before 0.3).** The settings
+least_moved, nothing_told_apart, quark_stretch_by_charge, joins_keep, stay_and_step_alike, three_steps_plus,
+ticks_gathered and down_quark_in_its_proton have rows now; all eight are load-bearing. Totals: 95 settings with an
+alternative, 76 load-bearing, 19 labels (16 slack), 0 free hits; 145 of 184 swaps turn a test red (with the three
+hidden ones of run 2795). Eight cells still named tests that no longer read the setting, or a module that is gone (the
+knock-out pins, retired in run 2799): `tools/fuzz_ledger.py --refresh-stale` reruns exactly the cells the read graph
+cannot explain. Limit: the other cells of the 87 older settings keep the run of 17 and 18 Dec.

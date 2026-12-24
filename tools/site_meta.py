@@ -270,13 +270,17 @@ def head_block(rel: str, text: str) -> str:
 
 
 # A region that scrolls sideways (a wide equation, a wide table) is reached by the keyboard only when it can take focus:
-# give it tabindex=0 when, and only when, it really overflows (axe: scrollable-region-focusable).
+# give it tabindex=0 when, and only when, it really overflows (axe: scrollable-region-focusable). One pixel is the
+# rounding of the box's width, not an overflow: such a formula is shown whole and does not scroll.
 SCROLL_FOCUS_JS = (
     "<script>(function(){function f(){document.querySelectorAll('math[display=\"block\"], .table-scroll, .sheet-scroll')"
-    ".forEach(function(e){if(e.scrollWidth>e.clientWidth+1){if(!e.hasAttribute('tabindex'))e.setAttribute('tabindex','0');}"
+    ".forEach(function(e){e.style.overflow='';var o=e.scrollWidth-e.clientWidth;if(o===1)e.style.overflow='visible';"
+    "if(o>1){if(!e.hasAttribute('tabindex'))e.setAttribute('tabindex','0');}"
     "else if(e.getAttribute('tabindex')==='0'&&!e.querySelector('a,button,input'))e.removeAttribute('tabindex');});}"
     "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();"
-    "window.addEventListener('load',f);window.addEventListener('resize',f);})();</script>"
+    "window.addEventListener('load',f);window.addEventListener('resize',f);"
+    # once more when the fonts are in: an equation can widen after the page has loaded
+    "if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);})();</script>"
 )
 
 _SKIP_RE = re.compile(r"<a class='skip-link' href='#[\w-]+'>[^<]*</a>\n?")

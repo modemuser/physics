@@ -42,6 +42,7 @@ TOOLS_DIR = ROOT / "tools"
 DEFAULT_OUT = ROOT / "sims" / "run2785" / "ledger_fuzz.json"
 DEFAULT_MD = ROOT / "sims" / "run2785" / "ledger_fuzz.md"
 DEFAULT_REL = ROOT / "sims" / "run2785" / "relations.md"
+READ_GRAPH_JSON = ROOT / "sims" / "run2795" / "read_graph.json"
 HEADLINES_JSON = ROOT / "registry" / "headlines.json"
 
 FUZZABLE_KINDS: tuple[str, ...] = ("put in", "interpretation", "ansatz", "numerics")
@@ -1564,6 +1565,36 @@ def _git_snapshot(rev: str) -> tuple[dict[str, list[str]], Any, tuple[str, dict[
 
 # --------------------------------------------------------------------------- orchestrator
 
+def refresh_stale_cells(data: dict[str, Any], workers: int, timeout: int) -> list[tuple[str, str]]:
+    """Rerun the cells of (setting, test module) whose reds the read graph cannot explain (tools/read_graph.py: the test
+    no longer reads the setting) and put today's answer in their place; a module that is gone leaves the table. Returns
+    the cells."""
+    graph = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))["comparison_run2785"]["red_unexplained"]
+    stale = sorted({(u["setting"], u["test"].split("::")[0]) for u in graph})
+    rows = [(r, m) for r in data["singles"] for s, m in stale if r["setting"] == s and m in r["per_module"]]
+    here = sorted({m for _r, m in rows if (SRC_PYTHON / (m.replace(".", "/") + ".py")).is_file()})
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        base = dict(zip(here, pool.map(lambda m: run_module_subprocess(m, None, timeout), here)))
+        jobs = [(r, m) for r, m in rows if m in base]
+        alts = list(pool.map(lambda j: run_module_subprocess(j[1], f"{j[0]['setting']}={j[0]['alt_str']}", timeout), jobs))
+    data["baseline"].update(base)
+    for r, m in rows:
+        for k in ("red", "reached", "other_marks"):
+            r[k] = [x for x in r[k] if x.split("::")[0] != m]
+        r["deltas"] = {k: v for k, v in r["deltas"].items() if k.split("::")[0] != m}
+        del r["per_module"][m]
+    for (r, m), alt in zip(jobs, alts):
+        c = _compare_module(base[m], alt, m)
+        for k in ("red", "reached", "other_marks"):
+            r[k] = sorted(r[k] + c[k])
+        r["deltas"].update(c["deltas"])
+        r["per_module"][m] = {"elapsed": c["elapsed"], "n_red": len(c["red"]), "n_reached": len(c["reached"]),
+                              "n_deltas": len(c["deltas"])}
+    for r, _m in rows:
+        r["n_modules"] = len(r["per_module"])
+    return stale
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Informed fuzzing of physics.config ledger.")
     ap.add_argument("--worker", help="Internal: run one test module under the AST assertion hook.")
@@ -1577,6 +1608,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-pairs", type=int, default=80, help="Maximum overlapping pairs to test (default 80).")
     ap.add_argument("--probe-hidden", action="store_true", help="Probe fast (<=1.5s) out-of-union modules for 10 core settings.")
     ap.add_argument("--analyze-only", action="store_true", help="Recompute reports from existing JSON.")
+    ap.add_argument("--refresh-stale", action="store_true",
+                    help="Rerun only the cells whose reds the read graph cannot explain, then the reports.")
     ap.add_argument("--incremental", action="store_true", help="Key each cell by content hash and skip unchanged cells.")
     ap.add_argument("--read-graph", type=Path, help="Optional read_graph.json to prune non-reading test modules.")
     ap.add_argument("--prev-json", type=Path, help="Optional prior ledger_fuzz.json to seed incremental cells.")
@@ -1590,8 +1623,11 @@ def main(argv: list[str] | None = None) -> int:
         sys.path.insert(0, str(SRC_PYTHON))
     from physics import config
 
-    if args.analyze_only:
+    if args.analyze_only or args.refresh_stale:
         data = json.loads(args.out.read_text(encoding="utf-8"))
+        if args.refresh_stale:
+            print("Refreshed cells:", refresh_stale_cells(data, args.workers, args.timeout), flush=True)
+            _atomic_write_json(args.out, data)
         summary = analyze_and_write_reports(data, args.out.with_suffix(".md"), args.out.parent / "relations.md")
         print("Analysis complete:", summary, flush=True)
         return 0

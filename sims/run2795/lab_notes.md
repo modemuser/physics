@@ -143,3 +143,13 @@ unwired label). The three `test_target_*` marks in `test_se_mutation` are remove
 - Traced `(setting, test_module)` pairs `1156` -> `1127` (`test_labels` reads `8` settings, was `51` through the dials; `test_one_dictionary` reads `9`; no other test module changed its reads). `chart_layer` `22` test modules / `193` tests -> `21` / `192` (physics-only `19` / `181`, as after the split); on `cloud` before the split `189` / `2309`. `nucleon_spin_split` is read by one package module, `observer.nuclei.spin_isospin`.
 - `physics.observer.dictionary.numbers` reads `ring_place_set_aside` and nothing else of its own; the package's import reads no setting. The dictionary side's Martin `Ce` with reads `1` (was `46` through `properties`), `I_combined` `0.236` (was `0.596`). DSM: the cycle through the dictionary runs `dictionary`, `dictionary.numbers`, `day_product`, `seesaws`, `slots`, `spin_isospin` (`few_body` left it with the dials); still 8 cycles, 0 top-level.
 - Found by the trace of each number: through what they call, 16 numbers read the tick's `reflection_order` and `tick_element` (the day's bits, a carrier's part, the tick's matrix), and `ion` reads `chart_layer`, `shell_drop` and `turn` through `observer.matter.thermo.ions`, whose import reaches `observer.nuclei.chart`, which reads `chart_layer` at import (`LAYER`): the one import-time read left on that path.
+
+## Retraced whole before 0.3 (24 Dec)
+
+- All 457 test modules traced afresh (`tools/read_graph.py`, 14 min on six workers; the suite's own list had left out 157 of them until 24 Dec). Every red test of run 2785 lies in the traced reads (0 unexplained, after the refresh of eight old cells there).
+- `chart_layer`: `21` -> `13` test modules. The deformation, rotor, white dwarf, ion and superconductor tests import the chart and read no `chart_layer` (checked by a spy on `config.get` with the disk cache off).
+- `ledger_fuzz_incremental.json` has the same eight new settings and refreshed cells as run 2785's table: `78` load-bearing settings, `145` of `184` swaps caught; the three swaps only the traced selection finds are the same three.
+- Under the tracer eight modules did not finish green (two read this very file while it was being written, one ran past 180 s, the others test the test runner or the caches the tracer wraps); run plainly all are green.
+- The package: 446 modules, 10 import cycles inside folders, none between top-level parts.
+
+- `tools/read_graph.py` writes no path of the machine it ran on, and `--only` traces the named modules again and keeps the others. Traced alone, three of the eight are green; the five left test the test runner, the caches the tracer wraps or its own wrapper.

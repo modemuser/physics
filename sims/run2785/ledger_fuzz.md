@@ -1,8 +1,8 @@
 # Ledger Fuzzing Summary (`sims/run2785/ledger_fuzz.json`)
 
-- **Baseline modules**: 256
-- **Fuzzable settings**: 87 (176 setting-alternative pairs)
-- **Load-bearing settings**: 68
+- **Baseline modules**: 349
+- **Fuzzable settings**: 95 (184 setting-alternative pairs)
+- **Load-bearing settings**: 76
 - **Only-a-label settings**: 19 (16 slack, 3 moving numeric assertions within passing bounds at |Delta| >= 0.01)
 - **Candidate transitions (0 red, >=1 reached)**: 0 across 0 settings
 - **Noise floor**: `|Delta| >= 0.01`, `|eps| >= 0.01` (excludes `<= 0.00286` unseeded `eigsh` ULP jitter)
@@ -11,19 +11,19 @@
 
 | Setting | Kind | Max red tests | Reached | Moved assertions |
 |---|---|---:|---:|---:|
-| `tick_element` | interpretation | 703 | 5 | 124 |
-| `reflection_order` | put in | 570 | 4 | 262 |
-| `weak_per_day` | ansatz | 117 | 0 | 64 |
+| `tick_element` | interpretation | 699 | 5 | 122 |
+| `reflection_order` | put in | 569 | 4 | 262 |
+| `weak_per_day` | ansatz | 116 | 0 | 64 |
 | `reading_share` | ansatz | 43 | 2 | 68 |
 | `chart_closures` | put in | 39 | 2 | 56 |
 | `meeting_rules` | put in | 38 | 1 | 36 |
 | `chart_bit_positions` | put in | 35 | 0 | 56 |
 | `chart_count` | put in | 31 | 0 | 52 |
-| `strong_per_day` | put in | 31 | 2 | 42 |
 | `chart_push` | put in | 30 | 0 | 44 |
 | `chart_pair` | put in | 28 | 0 | 50 |
+| `ticks_gathered` | ansatz | 28 | 0 | 35 |
 | `chart_layer` | put in | 27 | 0 | 41 |
-| `strong_reading` | interpretation | 26 | 0 | 0 |
+| `strong_per_day` | put in | 27 | 2 | 33 |
 | `mass_angle` | put in | 25 | 0 | 63 |
 | `chart_inner_range` | put in | 21 | 0 | 31 |
 

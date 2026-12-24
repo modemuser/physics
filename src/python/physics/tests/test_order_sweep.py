@@ -35,7 +35,7 @@ import numpy as np
 from physics import sides
 from physics.tests.targets import expected_failure, run_module
 
-LEVEL = 2
+LEVEL = 2  # every cached function under a changed order of the reflections (5 min): before publishing
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 PKG = ROOT / "src" / "python" / "physics"
 ORDER = (0, 1, 2, 3, 4, 5, 6, 7, 8)

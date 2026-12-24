@@ -37,7 +37,8 @@ def _setup():
     A = np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), 6).astype(float)
     C = np.asarray(e8.CARTAN, dtype=float)
     P = [np.array(q.evalf(40).tolist(), dtype=float) for q in F5.projectors()]  # number: digits
-    J = {k: (A - math.cos(alphabet.turn() * k / 5) * np.eye(8)) / math.sin(alphabet.turn() * k / 5) for k in (1, 2)}
+    cos = {k: float(F5.fifths_cosine(k)) for k in (1, 2)}
+    J = {k: (A - cos[k] * np.eye(8)) / math.sqrt(1 - cos[k] ** 2) for k in (1, 2)}
     return A, C, P, J
 
 

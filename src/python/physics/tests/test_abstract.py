@@ -253,7 +253,7 @@ def test_what_is_not_yet_reached_is_still_not_reached() -> None:
 def test_the_abstract_is_short_and_the_summary_carries_the_rest() -> None:
     """Target (the owner, 19 Dec): the abstract is a paper's abstract, a short box: it opens with the question and the
     method (physics in Git: targets written first, with their sources), in at most 250 words; the long form is the summary (paper/summary.tex), which the note alone opens its body
-    with. The abstract's "more than five hundred" targets not yet reached is the package's count."""
+    with. The abstract's "more than seven hundred" targets not yet reached is the package's count."""
     shown = " ".join(ln for ln in ABSTRACT.read_text(encoding="utf-8").splitlines() if not ln.lstrip().startswith("%"))
     words = re.sub(r"\$[^$]*\$", " x ", shown).split()
     assert len(words) <= 250, f"the abstract has {len(words)} words"
@@ -273,7 +273,7 @@ def test_the_abstract_is_short_and_the_summary_carries_the_rest() -> None:
         n = (PAPER / f"{level}.tex").read_text(encoding="utf-8").count("\\input{summary}")
         assert n == (1 if level == "note" else 0), f"{level}.tex inputs the summary {n} times"
     total = int(re.search(r"\\newcommand\{\\nTargetsTotal\}\{(\d+)\}", (PAPER / "counts.tex").read_text()).group(1))
-    assert "More than five hundred targets" in shown and total > 500, total
+    assert "More than seven hundred targets" in shown and total > 700, total
 
 
 def test_all_four_levels_open_with_it() -> None:

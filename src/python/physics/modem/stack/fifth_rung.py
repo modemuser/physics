@@ -29,6 +29,12 @@ def _cartan() -> sympy.Matrix:
     return sympy.Matrix(np.asarray(CARTAN, dtype=int).tolist())
 
 
+def fifths_cosine(m: int):
+    """the cosine of m fifths of a full turn, exact: 1, (phi - 1)/2 or -phi/2 (the golden ratio; no turn is read)"""
+    phi = alphabet.phi_exact()
+    return {0: sympy.Integer(1), 1: (phi - 1) / 2, 2: -phi / 2}[min(m % 5, -m % 5)]
+
+
 @tick_cache()
 def projectors() -> tuple[sympy.ImmutableMatrix, sympy.ImmutableMatrix, sympy.ImmutableMatrix]:
     from physics.machine.tick import tick_matrix
@@ -39,7 +45,7 @@ def projectors() -> tuple[sympy.ImmutableMatrix, sympy.ImmutableMatrix, sympy.Im
     p0 = sum(powers, sympy.zeros(8)) / 5
     out = [p0]
     for k in (1, 2):
-        pk = sum((2 * sympy.cos(alphabet.turn_exact() * k * j / 5) * powers[j] for j in range(5)), sympy.zeros(8)) / 5
+        pk = sum((2 * fifths_cosine(k * j) * powers[j] for j in range(5)), sympy.zeros(8)) / 5
         out.append(pk.applyfunc(sympy.nsimplify).applyfunc(sympy.radsimp))
     return tuple(out)
 

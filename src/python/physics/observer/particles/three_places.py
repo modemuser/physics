@@ -11,7 +11,8 @@ LIKE PLACES. If no place in use is told from another, a kind stands on all k of 
 none. Then as many of every kind is k = k (k - 1)/2, and that is k = 3: any three of the five places, and all five kinds.
 
 WHAT IT TAKES. Like places, and not consistency alone: one generation adds up to nought by itself, and so do five on five of
-the ten pairs, but an exchange of two places in use changes both. Which three places is no choice, the ten sets being alike.
+the ten pairs, but an exchange of two places in use changes both. Asked only that a turn round the
+places leaves matter as it is, four and five do as well as three (24 Dec; the other value of nothing_told_apart). Which three places is no choice, the ten sets being alike.
 The day walks the places round the ring; after each of its ticks matter stands on three like places again.
 
 THE OTHERS are not heavy, they are not there. A mass blind to colour, weak force and charge would have to join two states of
@@ -28,7 +29,9 @@ from typing import Iterable
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics import config
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("no place in use is told from another",)
 BORROWED_LAWS: tuple[str, ...] = ("law_anomalies_cancel",)
@@ -47,8 +50,8 @@ def _particle(r: Vec):
     return P.particle(r)
 
 
-@tick_cache()
-def _matter() -> dict[Vec, tuple[str, frozenset[int]]]:
+@mass_cache()
+def _matter() -> Mapping[Vec, tuple[str, frozenset[int]]]:
     """every matter state by its left-handed root, a right state's reversed: (kind, the places it stands on)"""
     from physics.observer import dictionary as D
     from physics.observer.particles import all_mirrors as AM
@@ -60,8 +63,8 @@ def _matter() -> dict[Vec, tuple[str, frozenset[int]]]:
     return out
 
 
-@tick_cache()
-def _ring() -> dict[frozenset[int], Vec]:
+@mass_cache()
+def _ring() -> Mapping[frozenset[int], Vec]:
     """two places -> the ring root whose mirror exchanges them"""
     from physics.observer import dictionary as D
     from physics.observer.particles import all_mirrors as AM
@@ -88,7 +91,7 @@ def alike(states: frozenset[Vec]) -> bool:
 
 # ------------------------------------------------------------------------------------------------ the anomalies
 
-@tick_cache()
+@mass_cache()
 def _colour() -> tuple[tuple[Vec, ...], Vec]:
     """(the gluons, a direction of colour that tells a colour from an anticolour)"""
     from physics.observer.particles import massless as ML
@@ -103,7 +106,7 @@ def _inner(a: Vec, b: Vec) -> int:
     return int(np.array(a) @ e8.CARTAN @ np.array(b))
 
 
-@tick_cache()
+@mass_cache()
 def _parts(r: Vec) -> tuple[Fraction, ...]:
     """one left-handed state's part of the sums: colour^3, colour^2 Y, weak^2 Y, Y^3, Y"""
     gluons, c = _colour()
@@ -133,9 +136,27 @@ def choices_tried() -> int:
     return len(_choices())
 
 
-@tick_cache()
+def _alike_round_the_places() -> tuple[tuple[frozenset[int], frozenset[str]], ...]:
+    """with less asked, that the places in use look alike to a turn round them and not to an exchange of any two: Q, u and
+    e stand on all, d and L on the pairs so many steps apart"""
+    out = []
+    for n in range(1, len(all_places()) + 1):
+        for on in itertools.combinations(sorted(all_places()), n):
+            for apart in range(1, n // 2 + 1):
+                pairs = {frozenset((on[i], on[(i + apart) % n])) for i in range(n)}
+                some = frozenset(r for r in matter(on) if len(_matter()[r][1]) == 1 or _matter()[r][1] in pairs)
+                if adds_up(some):
+                    out.append((frozenset(on), frozenset(KINDS)))
+                    break
+    return tuple(out)
+
+
+@mass_cache()
 def consistent_and_alike() -> tuple[tuple[frozenset[int], frozenset[str]], ...]:
-    """the sets of places and the kinds of matter, alike on all of them, whose anomalies add up to nought"""
+    """the sets of places and the kinds of matter, alike on all of them, whose anomalies add up to nought
+    (ansatz: nothing_told_apart)"""
+    if config.get("nothing_told_apart") == "a turn round the places only":
+        return _alike_round_the_places()
     return tuple((places, kinds) for places, kinds in _choices() if matter(places, kinds) and adds_up(matter(places, kinds)))
 
 
@@ -194,7 +215,7 @@ def sizes_over_the_day() -> set[int]:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def states() -> frozenset[Vec]:
     """where a mass can land: matter on the three places, the antiparticles, and the steps from one place to another"""
     mine = matter(places())
@@ -208,7 +229,7 @@ def _steps() -> frozenset[Vec]:
 
 # ------------------------------------------------------------------------------------------------ the others
 
-@tick_cache()
+@mass_cache()
 def _under_the_forces(r: Vec) -> tuple:
     """what colour, the weak force and hypercharge see of a state"""
     p = _particle(r)

@@ -49,7 +49,7 @@ def links_follow_the_tick() -> bool:
 
 
 def order_on_links() -> int:
-    for p in range(1, 31):
+    for p in range(1, counts.DAY + 1):
         if all(_turned(u, p) == u for u in _UNITS):
             return p
     raise ValueError("no order up to thirty")

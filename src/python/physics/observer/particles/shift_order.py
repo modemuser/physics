@@ -19,13 +19,14 @@ in a day of sixty ticks its shifts close and the turn stands (day_of_sixty.py, r
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics import config
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -57,7 +58,7 @@ def _signed_form() -> np.ndarray:
     return K
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def jacobi_error(trials: int = 6) -> float:
     """Jacobi for the bracket with the centre, on random x t^a, y t^b, z t^c with a + b + c = 0"""
     from physics.math.e8 import bracket as B
@@ -73,8 +74,8 @@ def jacobi_error(trials: int = 6) -> float:
 
 # ------------------------------------------------------------------------------------------------ shifts
 
-@functools.lru_cache(maxsize=None)
-def _gram() -> dict[tuple[int, int], int]:
+@mass_cache()
+def _gram() -> Mapping[tuple[int, int], int]:
     """the simple roots' inner products that are not nought"""
     from physics.math import counts
     from physics.math import e8
@@ -162,7 +163,10 @@ def right_half_steps(sector: str) -> str:
 
 
 def step_angle(sector: str, back: bool = False) -> Fraction:
-    """the turn of one step, one value for the three generations and both halves"""
+    """the turn of one step, one value for the three generations and both halves (ansatz: ticks_gathered)"""
+    if config.get("ticks_gathered") == "in their own order":
+        from physics.observer.particles import day_of_sixty as DS
+        return DS.own_order_angle(sector) * (-1 if back else 1)
     ss = [step(r, sector) for h in (0, 1) for r in steps(sector, h)]
     (turn,) = {(undone(s) if back else s)[2] for s in ss}
     return turn
@@ -207,7 +211,7 @@ def step_lengths() -> dict[str, set[int]]:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
-@tick_cache()
+@mass_cache()
 def _all_lengths() -> np.ndarray:
     from physics.math import counts
     from physics.math import e8
@@ -218,13 +222,13 @@ def _all_lengths() -> np.ndarray:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def _generation_step(delta: Fraction) -> np.ndarray:
-    """T + T^-1, T the step with its turn, on the 248"""
+    """T + T^-1, T the step with its turn, on the 248 (ansatz: three_steps_plus)"""
     from physics.math import alphabet
     from physics.observer.particles import mode_apart as M
     T = M._cycle()[0] * np.exp(alphabet.i() * float(delta) * _all_lengths() / 2)[None, :]
-    return T + np.linalg.inv(T)
+    return (T + np.linalg.inv(T)) * (-1 if config.get("three_steps_plus") == "to minus one" else 1)
 
 
 def generations(h: Vec, delta: Fraction) -> np.ndarray:
@@ -243,7 +247,7 @@ def _table(V: np.ndarray, onto, delta: Fraction) -> tuple[float, ...]:
     return tuple(np.sort(np.linalg.eigvalsh(out)))
 
 
-@tick_cache()
+@mass_cache()
 def masses_squared(sector: str, opposite: bool = False) -> tuple[float, ...]:
     """the central equation's m^2 at A = 1, its angle from the shifts"""
     from physics.observer.particles import mode_apart as M

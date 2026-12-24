@@ -18,7 +18,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.math import alphabet
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("a heavy mass is one direction of E8, to first order",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -31,7 +32,7 @@ def _particles():
     return [P.particle(r) for r in e8.ROOTS]
 
 
-@tick_cache()
+@mass_cache()
 def _hypercharge() -> np.ndarray:
     """Y as an operator on the 248"""
     from physics.math import counts
@@ -39,7 +40,7 @@ def _hypercharge() -> np.ndarray:
     return np.diag(y + [0.0] * (counts.DIMENSION - len(y)))
 
 
-@tick_cache()
+@mass_cache()
 def _neutral() -> tuple[np.ndarray, np.ndarray]:
     """(basis of the directions that commute with colour, the weak force and charge and carry no hypercharge, the unit
     direction of hypercharge itself)"""
@@ -61,8 +62,8 @@ def neutral_directions() -> tuple[int, int]:
     return F.shape[1], y.ndim
 
 
-@tick_cache()
-def _crossing() -> tuple[np.ndarray, list[int], list[int]]:
+@mass_cache()
+def _crossing() -> tuple[np.ndarray, tuple[int, ...], tuple[int, ...]]:
     """(ad X, the ten reversed d of one colour, the ten L): X the root that takes the one to the other and leaves both
     Higgses alone"""
     from physics.math import e8
@@ -105,7 +106,7 @@ def hypercharge_gap() -> Fraction:
     return b - a
 
 
-@tick_cache()
+@mass_cache()
 def _tables() -> tuple[np.ndarray, np.ndarray]:
     """(248, Higgs, mode): what the two reversed Higgses make of the reversed left down modes X can take to e, and of the
     right-handed e modes those become"""
@@ -166,12 +167,12 @@ def heavy_generations() -> tuple[float, ...]:
 
 
 def angles() -> np.ndarray:
-    return np.linspace(0, math.pi, 1801)                # number: a grid
+    return np.linspace(0, alphabet.half_turn(), 1801)                # number: a grid
 
 
 def lepton_angles() -> tuple[float, float]:
     """the angles that leave H at one: the generations' own state light, or the fourth alone"""
-    return 0.0, math.pi / 2
+    return 0.0, alphabet.half_turn() / 2
 
 
 def _ratios(sector: str, t: float) -> tuple[float, float]:
@@ -197,9 +198,9 @@ def in_window(which: int, x: float) -> bool:
 
 
 def report() -> str:
-    a, b = down_ratios(0.0), down_ratios(math.pi / 4)
+    a, b = down_ratios(0.0), down_ratios(alphabet.half_turn() / 4)
     return (f"leptons kept (H = 1): {a[0]:.1f}, {a[1]:.2f}; the most a fourth state can give (H^2 = 2, which puts "
-            f"m_tau/m_mu at {_ratios('leptons', math.pi / 4)[1]:.1f}): {b[0]:.1f}, {b[1]:.2f}; "
+            f"m_tau/m_mu at {_ratios('leptons', alphabet.half_turn() / 4)[1]:.1f}): {b[0]:.1f}, {b[1]:.2f}; "
             "asked 19.1-20.4, 44.4-49.7")
 
 

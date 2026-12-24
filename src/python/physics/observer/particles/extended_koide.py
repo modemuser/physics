@@ -27,11 +27,11 @@ from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
-TURN_FRACTION_BRANNEN = Fraction(1, 24)          # pi/12 as a fraction of a turn (published relative, Brannen 2006)
+TURN_FRACTION_BRANNEN = Fraction(1, 24)  # number: pi/12 as a fraction of a turn (published relative, Brannen 2006)
 
 
 def lam(delta: float) -> list[float]:
-    return [1 + math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3)]
+    return [1 + math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3) for k in range(3)]
 
 
 def masses(delta: float, f2: float) -> list[float]:
@@ -64,7 +64,7 @@ def fit(sector: str, scale: str = "common") -> tuple[float, float]:
     up = _fixed_is_lightest(sector)
     pair = m[2] / m[1] if up else m[1] / m[0]
     g = lambda d: (lambda l: (max(l[1], l[2]) / min(l[1], l[2])) ** 2)(lam(d)) - pair
-    d = brentq(g, 1e-6, math.pi / 12 - 1e-9)
+    d = brentq(g, 1e-6, alphabet.half_turn() / 12 - 1e-9)
     l = lam(d)
     lo, hi = sorted((l[1] ** 2, l[2] ** 2))
     f2 = (m[0] / m[1]) * lo / l[0] ** 2 if up else (m[2] / m[1]) * hi / l[0] ** 2
@@ -79,7 +79,7 @@ def fit_miss(sector: str) -> float:
 
 
 def lepton_ratio_miss() -> float:
-    a, b = _ratios(masses(2 / 9, 1.0))
+    a, b = _ratios(masses(2 / 9, 1.0))  # number: Brannen's phase, published
     m = measured("leptons")
     return max(abs(a / (m[1] / m[0]) - 1), abs(b / (m[2] / m[1]) - 1))
 
@@ -97,7 +97,7 @@ def walk(a: float, q: float, n: int) -> list[float]:
 def machine(sector: str) -> tuple[float, float]:
     """the (delta, f^2) the machine has built so far"""
     if sector == "leptons":
-        return 2 / 9, 1.0
+        return 2 / 9, 1.0  # number: Brannen's phase, published
     from physics.observer.particles import quark_phase as QP
     if sector == "up":
         return float(QP.rule_phases()["up"][1]), 0.0
@@ -120,7 +120,7 @@ def report(sector: str) -> str:
            f"{a0:.1f}-{a1:.1f}, {b0:.1f}-{b1:.1f}; the fit (a guide): one scale ({fc[0]:.4f}, {fc[1]:.3g}), quoted "
            f"scales ({fq[0]:.4f}, {fq[1]:.3g})")
     if sector == "down":
-        g = _ratios(masses((2 / 9) / math.sqrt(2), 2.0))
+        g = _ratios(masses((2 / 9) / math.sqrt(2), 2.0))  # number: Brannen's phase, published
         out += (f"; guide, the wheel's sqrt2 twice (the walk 2/9 - (2/9)(sqrt2 - 1) + ... = (2/9)/sqrt2, f^2 = 2): "
                 f"{g[0]:.2f}, {g[1]:.2f}, neither sqrt2 built")
     return out
@@ -154,7 +154,7 @@ def neutrinos_hit() -> bool:
 def neutrino_needed(f2: float = 1.0) -> list[tuple[float, float]]:
     """a reading: the phases in [0, 2 pi / 3) where the ratio is in its window at f^2"""
     _, lo, hi = neutrino_target()
-    ds = np.linspace(0, 2 * math.pi / 3, 200001)[:-1]
+    ds = np.linspace(0, alphabet.turn() / 3, 200001)[:-1]  # number: a grid
     ok = np.array([lo <= neutrino_ratio(float(d), f2) <= hi for d in ds])
     runs, start = [], None
     for d, k in zip(ds, ok):
@@ -169,7 +169,7 @@ def neutrino_needed(f2: float = 1.0) -> list[tuple[float, float]]:
 def report_neutrinos() -> str:
     r, lo, hi = neutrino_target()
     d, f2 = machine("leptons")
-    b = 2 / 9 + 2 * math.pi * float(TURN_FRACTION_BRANNEN)
+    b = 2 / 9 + alphabet.turn() * float(TURN_FRACTION_BRANNEN)  # number: Brannen's phase, published
     need = ", ".join(f"[{a:.4f}, {c:.4f}]" for a, c in neutrino_needed())
     return (f"neutrinos: Delta m^2_32 / Delta m^2_21 = {r:.2f} ({lo:.2f}-{hi:.2f}); at the doublet's (2/9, 1) "
             f"{neutrino_ratio(d, f2):.1f}; Brannen's 2/9 + 1/24 turn: {neutrino_ratio(b):.2f}; phases with f = 1 in "

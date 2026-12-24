@@ -14,12 +14,11 @@ charge. Put in: every mirror that spares photon and gluons acts, and the counts 
 from __future__ import annotations
 
 import collections
-import functools
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("every mirror that spares photon and gluons acts, and the counts add",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -52,12 +51,12 @@ def _reflect(r: Vec, h: Vec) -> Vec:
     return HM._root(LW._reflect(r, h))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def every() -> tuple[Vec, ...]:
     return _half(_roots())
 
 
-@tick_cache()
+@mass_cache()
 def allowed() -> tuple[Vec, ...]:
     """the mirrors that leave the photon and every gluon"""
     from physics.observer.particles import massless as ML
@@ -65,7 +64,7 @@ def allowed() -> tuple[Vec, ...]:
     return tuple(h for h in every() if _particle(h).charge == 0 and all(_reflect(g, h) == g for g in gluons))
 
 
-@tick_cache()
+@mass_cache()
 def in_the_equation() -> tuple[Vec, ...]:
     from physics.observer.particles import higgs_mirror as HM
     from physics.observer.particles import neutral_triangle as NT
@@ -93,7 +92,7 @@ def is_d5() -> bool:
     return closed(allowed()) and piece == s and shape(allowed()) == (40, 5)                 # number: D5's
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _gram(mirrors: tuple[Vec, ...]) -> np.ndarray:
     """sum over the mirrors of (S - 1)^T (S - 1): nought exactly on what none of them moves"""
     from physics.observer.particles import higgs_mirror as HM

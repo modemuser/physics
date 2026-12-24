@@ -50,6 +50,14 @@ def test_it_takes_like_places_not_consistency_alone() -> None:
     assert m.adds_up(m.matter(m.places())) and m.alike(m.matter(m.places()))
 
 
+def test_alike_under_a_turn_only_would_allow_four_and_five() -> None:
+    """24 Dec: the choice in the ledger does the work. If the places in use need look alike only to a turn round them, d and L
+    may stand on one ring of pairs, and four and five places add up as well as three"""
+    from physics import config
+    with config.override(nothing_told_apart="a turn round the places only"):
+        assert {len(places) for places, _ in _m().consistent_and_alike()} == {3, 4, 5}
+
+
 def test_target_three_neutrinos_at_the_z() -> None:
     from physics.data import pdg
     v, n = pdg.value("S007NE"), _m().neutrinos()

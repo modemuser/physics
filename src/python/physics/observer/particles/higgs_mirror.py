@@ -17,12 +17,12 @@ the count of quarter turns squared; the mirrors' counts add.
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.math import alphabet
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("which four roots the Higgs's mirrors stand in", "m^2 is the quarter turns squared",
                            "mirrors act one at a time and their counts add")
@@ -35,20 +35,20 @@ def _root(r) -> tuple[int, ...]:
     return tuple(int(x) for x in r)
 
 
-@tick_cache()
+@mass_cache()
 def mirrors(which: str) -> tuple[tuple[int, ...], ...]:
     """the roots: lepton (one), up (three), all"""
     from physics.observer.particles import borrowed_phase as B
     return tuple(h for k in (JOIN if which == "all" else (which,)) for h in B.higgs_roots(JOIN[k]))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _lift(h: tuple[int, ...]) -> np.ndarray:
     from physics.observer.particles import lifted_wheel as LW
     return LW.lift(h)
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _count(h: tuple[int, ...]) -> np.ndarray:
     """n^2"""
     S = _lift(h)
@@ -58,14 +58,14 @@ def _count(h: tuple[int, ...]) -> np.ndarray:
 def quarter_turns(h: tuple[int, ...]) -> dict[int, int]:
     """quarter turns -> how many directions of the 248 make them; and the count n^2 agrees"""
     ev = np.linalg.eigvals(_lift(h))
-    turns = np.abs(np.round(np.angle(ev) / (np.pi / 2))).astype(int)         # number: a quarter turn
+    turns = np.abs(np.round(np.angle(ev) / (alphabet.half_turn() / 2))).astype(int)         # number: a quarter turn
     n2 = np.sort(np.linalg.eigvals(_count(h)).real)
     assert np.abs(np.sort(turns ** 2) - n2).max() < 1e-6                     # number: a tolerance
     return {int(k): int(np.sum(turns == k)) for k in sorted(set(turns))}
 
 
-@tick_cache()
-def _generations(sector: str) -> tuple[list, list]:
+@mass_cache()
+def _generations(sector: str) -> tuple[tuple, tuple]:
     """the left half's three roots of one colour, and the right half's three of the colour the mirrors join it to"""
     from physics.observer.particles import lifted_wheel as LW
     from physics.observer.particles import mode_apart as M
@@ -107,7 +107,7 @@ def carriers_squared(h: tuple[int, ...]) -> dict[str, Fraction]:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def table(sector: str, delta: float | None, opposite: bool = False) -> np.ndarray:
     """m^2 on the left half's three modes, with the generations' turn at delta, or without it"""
     from physics.observer.particles import mode_apart as M

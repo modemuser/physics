@@ -25,10 +25,10 @@ depend on A, so (delta, r) predict two mass ratios a sector.
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import math
 from collections import Counter
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
@@ -407,11 +407,10 @@ def turns_a_year(order) -> int:
 
 # ---- the nucleons on the links (run 2818) -----------------------------------------------------------------------------
 
-from functools import lru_cache as _lru_cache
 
 
-@_lru_cache(maxsize=None)
-def nucleon_sums(label: str) -> dict[tuple, tuple]:
+@tick_cache()
+def nucleon_sums(label: str) -> Mapping[tuple, tuple]:
     """the three quark roots of every proton or neutron the dictionary sends (all slots, all quark triples), by what
     they add to as a vector of E8: sum -> the triples (run 2820)"""
     from physics.observer.dictionary import numbers
@@ -468,7 +467,7 @@ def nucleon_with_a_fourth(label: str) -> dict[tuple, dict]:
 
 # ---- which frames may join (run 2821) ---------------------------------------------------------------------------------
 
-@_lru_cache(maxsize=None)
+@tick_cache()
 def _nucleon_join_list(label: str) -> tuple:
     """(triple index, kind of the join, hand of the join) for every pair of quark roots of every nucleon whose sum
     is a root (product -1)"""

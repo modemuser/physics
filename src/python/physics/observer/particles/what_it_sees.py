@@ -31,7 +31,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -84,8 +85,8 @@ def minus_after_a_frame() -> set[str]:
     return {"weak doublets" if _bm()._is_a_doublets(r) else "others" for r, s in _signs().items() if s < 0}
 
 
-@tick_cache()
-def ticks_of_one_clock() -> dict[str, int]:
+@mass_cache()
+def ticks_of_one_clock() -> Mapping[str, int]:
     """the lifted clocks come back after 4, 3 and 5 ticks: the first number that is one tick for one, none for the others"""
     lifted = {"two": 4, "three": 3, "five": 5}
     day = math.prod(lifted.values())
@@ -101,7 +102,7 @@ def seen_by(name: str) -> tuple[bool, int]:
     return not _same(X @ P, P @ X), sum(not _same(X @ t.k, t.k @ X) for t in _st().turns())
 
 
-@tick_cache()
+@mass_cache()
 def _gluons() -> tuple[np.ndarray, ...]:
     from physics.observer.particles import there_and_back as TB
     return tuple(_ad(x) for x in TB.carriers()["gluon"].T)
@@ -178,7 +179,7 @@ def _charge(r) -> Fraction:
     return abs(Fraction(K.particle(r).charge))
 
 
-@tick_cache()
+@mass_cache()
 def _families() -> tuple[tuple[Fraction, np.ndarray], ...]:
     """(charge, there and back over the three colours) for coloured roots that colour and the generations' step join, with
     their opposites; three generations taken together as the step has them"""

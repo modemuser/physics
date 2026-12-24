@@ -11,19 +11,19 @@ K commutes with the leptons' Higgs, so a turn enters the mass once. Put in: noth
 """
 from __future__ import annotations
 
-import functools
 import math
 from collections import Counter
 from fractions import Fraction
 
 import numpy as np
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 from physics.math import counts
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
-EIGHTH: float = math.tau / 8
 TOL = 1e-8
 SCAN = 7201  # number: angles tried in one full turn, a twentieth of a degree apart
 FAMILIES = ("L", "e", "Q_down", "d", "Q_up", "u")
@@ -44,13 +44,13 @@ def _omega(k: int) -> complex:
     import cmath
 
     from physics.math import alphabet
-    return cmath.exp(alphabet.i() * math.tau * k / 3)
+    return cmath.exp(alphabet.i() * alphabet.turn() * k / 3)
 
 
 # --------------------------------------------------------------------------------------------- the generation modes
 
 @tick_cache()
-def _by_colour(name: str) -> dict:
+def _by_colour(name: str) -> Mapping:
     """colour -> the three generations' roots of that colour"""
     from physics.modem import kind as P
     from physics.observer.particles import lifted_wheel as LW
@@ -168,7 +168,7 @@ def _fixed() -> np.ndarray:
     return _null(P - np.eye(len(P))).real
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _ads() -> np.ndarray:
     from physics.math.e8 import bracket as B
     return B.ad_matrices().astype(float)
@@ -252,7 +252,7 @@ def kept_turns() -> dict[str, int]:
 
 
 @tick_cache()
-def lepton_stabiliser(families: tuple[str, ...], turns: bool) -> dict[str, int]:
+def lepton_stabiliser(families: tuple[str, ...], turns: bool) -> Mapping[str, int]:
     """the elements of the fixed algebra that annihilate the families in all three modes, and how many lie outside E6
     (E6: what commutes with the family SU(3) of the cycle's two roots). turns: their conjugates too, as a turn, which
     holds E_k and E_-k together, requires"""
@@ -277,6 +277,7 @@ def _serves(theta: float) -> bool:
             and abs(factor("L", "none", theta) ** 2 - 1) < lepton_f2_error())
 
 
+@tick_cache()
 def lepton_f2_error() -> float:
     """how far f^2 may sit from 1 for the charged leptons: two sigma of the tau's mass over the muon's"""
     from physics.data import pdg
@@ -287,13 +288,13 @@ def lepton_f2_error() -> float:
 @tick_cache()
 def turns_that_serve_both() -> tuple[float, ...]:
     """the angles in one full turn at which the one field gives the down quarks' f^2 and leaves the leptons' at 1"""
-    return tuple(float(t) for t in np.linspace(0, math.tau, SCAN) if _serves(float(t)))
+    return tuple(float(t) for t in np.linspace(0, alphabet.turn(), SCAN) if _serves(float(t)))
 
 
 def report() -> str:
     from physics.observer.particles import group_lift as GL
     lo, hi = GL.down_needs()["f2"]
-    q, l = (factor(*x, EIGHTH) ** 2 for x in (("Q_down", "other"), ("L", "none")))
+    q, l = (factor(*x, alphabet.turn() / 8) ** 2 for x in (("Q_down", "other"), ("L", "none")))
     return (f"one turn of the coloured field: the down quarks' f^2 = 1/cos^2 = {q:.3f} at an eighth turn (window "
             f"{lo:.3f}-{hi:.3f}), the leptons' f^2 = cos^2 = {l:.3f} where they need 1: the product is 1 at every angle")
 

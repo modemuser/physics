@@ -13,6 +13,8 @@ import itertools
 
 import numpy as np
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 from physics.math import counts
 
@@ -29,7 +31,7 @@ def mirrors() -> tuple:
 
 
 @tick_cache()
-def _image(i: int) -> dict:
+def _image(i: int) -> Mapping:
     from physics.math.e8 import ROOTS
     from physics.modem.stack import halves_mirror as HM
     g = mirrors()[i]
@@ -37,7 +39,7 @@ def _image(i: int) -> dict:
 
 
 @tick_cache()
-def _eta0(i: int) -> dict:
+def _eta0(i: int) -> Mapping:
     from physics.math.e8 import ROOTS
     from physics.modem.screen.feynman import eps
     img = _image(i)
@@ -162,7 +164,7 @@ def _e_modes():
     e, _ = _sides()
     S6 = np.linalg.matrix_power(F.tick().astype(float), 6)[np.ix_(e, e)]
     vals, vecs = np.linalg.eig(S6)
-    ks = [int(round(np.angle(v) / (2 * np.pi / 5))) for v in vals]
+    ks = [int(round(np.angle(v) / (alphabet.turn() / 5))) for v in vals]
     return S6, vecs, ks
 
 
@@ -175,7 +177,7 @@ def maps_mode(i: int, y, antiunitary: bool) -> dict:
     for v, k in zip(vecs.T, ks):
         u = Se @ (v.conj() if antiunitary else v)
         lam = (u.conj() @ S6 @ u) / (u.conj() @ u)
-        out[k] = int(round(np.angle(lam) / (2 * np.pi / 5)))
+        out[k] = int(round(np.angle(lam) / (alphabet.turn() / 5)))
     return out
 
 

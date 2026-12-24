@@ -7,7 +7,6 @@ they keep every root's name and charge and how they move the five ring places. E
 """
 from __future__ import annotations
 
-from functools import lru_cache
 
 import numpy as np
 
@@ -85,7 +84,7 @@ def first_return_is_the_switch_cycle(a) -> bool:
     return forward or backward
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _other_turn_powers() -> tuple:
     from physics.math.e8.icosian import hubless_turn
     H = np.asarray(hubless_turn(), dtype=np.int64)

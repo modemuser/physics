@@ -21,12 +21,12 @@ hypercharge, cos^2 = 5/8. The loop itself is one bracket of three ticks beside s
 from __future__ import annotations
 
 import collections
-import functools
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -41,13 +41,13 @@ def _tl():
     return TL
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _turn_of(which: str) -> np.ndarray:
     from physics.observer.particles import tick_brackets as TB
     return _tl()._day() if which == "day" else TB.second_loop()
 
 
-@tick_cache()
+@mass_cache()
 def _still_vector(which: str) -> np.ndarray:
     """6Y, 3Q: the shortest whole vector along the still direction"""
     TL = _tl()
@@ -214,8 +214,8 @@ def eight_loops() -> dict[int, bool]:
     return out
 
 
-@tick_cache()
-def _places() -> dict[tuple[int, ...], Fraction]:
+@mass_cache()
+def _places() -> Mapping[tuple[int, ...], Fraction]:
     """every place of the second loop's still vector with the gluons at right angles, reached by the mirrors that spare
     the gluons -> cos^2 of its angle to the hypercharge"""
     TL = _tl()

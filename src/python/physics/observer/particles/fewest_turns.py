@@ -25,7 +25,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -58,7 +58,7 @@ def _matter(kind: str) -> tuple[list, np.ndarray]:
     return roots, M._modes(roots)
 
 
-@tick_cache()
+@mass_cache()
 def _both(i: int, j: int) -> np.ndarray:
     """the part of the i-th turn after the j-th in which both have a share"""
     one = [_st()._parts(_st().turns()[n])[1] @ _st().turns()[n].k for n in (i, j)]
@@ -72,7 +72,7 @@ def _left(joined: list[np.ndarray]) -> np.ndarray:
     return U @ U.conj().T
 
 
-@tick_cache()
+@mass_cache()
 def left_by_one(kind: str) -> np.ndarray:
     """on the kind's modes, what no single turn takes to the other half"""
     roots, V = _matter(kind)
@@ -87,7 +87,7 @@ def _on_what_is_left(kind: str) -> dict[Pair, np.ndarray]:
     return {p: m for p, m in found.items() if np.abs(m).max() > TOL}
 
 
-@tick_cache()
+@mass_cache()
 def fewest(kind: str) -> tuple[int, ...]:
     """how many turns each mode needs, sorted"""
     n = _matter(kind)[1].shape[1]

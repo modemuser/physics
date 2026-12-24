@@ -13,6 +13,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from collections.abc import Mapping
 from physics.cache import tick_cache
 from physics.math import counts
 
@@ -34,8 +35,8 @@ def mirrors_reverse_the_clock_of_five() -> bool:
     from physics.machine.tick import tick_matrix
     w = np.asarray(tick_matrix(), dtype=np.int64)
     a = np.linalg.matrix_power(w, 6)
-    a_back = np.linalg.matrix_power(w, 24)
-    return len(_mirrors()) == 15 and all(np.array_equal(g @ a, a_back @ g) for g in _mirrors())
+    a_back = np.linalg.matrix_power(w, 24)  # number: six short of the day, back
+    return len(_mirrors()) == counts.DAY // 2 and all(np.array_equal(g @ a, a_back @ g) for g in _mirrors())
 
 
 def pentagon_permutation(g) -> tuple[int, ...]:
@@ -82,11 +83,11 @@ def closing_ticks(a, b) -> tuple[int, ...]:
     from physics.modem.stack import handed_angle as HA
     (k,) = FT.whole_planes(a, b)
     th = Fraction(HA.signed_angle(k, a, b)).limit_denominator(counts.DAY)
-    return tuple(s for s in range(counts.DAY) if (Fraction(s * FT.tick_turn(k), 15) - th) % 2 == 0)
+    return tuple(s for s in range(counts.DAY) if (Fraction(s * FT.tick_turn(k), counts.DAY // 2) - th) % 2 == 0)
 
 
 @tick_cache()
-def rates() -> dict:
+def rates() -> Mapping:
     """left electron -> {place: closings in a day}"""
     from physics.modem.stack import both_hands as BH
     from physics.modem.stack import handed_angle as HA

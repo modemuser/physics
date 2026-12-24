@@ -28,13 +28,13 @@ right half, the others to other states.
 from __future__ import annotations
 
 import collections
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -48,7 +48,7 @@ def _oe():
     return OE
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _roots() -> np.ndarray:
     from physics.math import e8
     return np.array([tuple(int(x) for x in r) for r in e8.ROOTS])
@@ -61,8 +61,8 @@ def _form() -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------ the parts
 
-@tick_cache()
-def _frame() -> dict[str, np.ndarray]:
+@mass_cache()
+def _frame() -> Mapping[str, np.ndarray]:
     """for each clock an orthonormal set of directions as rows, a state's amplitudes being row . form . state; the steady one's
     sign so that even less odd ticks is + 2 sqrt15 w s"""
     from physics.observer.particles import one_formula as F
@@ -106,14 +106,14 @@ def mass_by_clocks(vs: np.ndarray) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------ the counts
 
-@tick_cache()
+@mass_cache()
 def _day_round() -> tuple[Vec, ...]:
     """the hub's root after every tick of a frame"""
     from physics.observer.particles import hub_ticks as HT
     return tuple(tuple(int(x) for x in r) for r in HT._going_round())
 
 
-@tick_cache()
+@mass_cache()
 def _second_rounds() -> tuple[tuple[Vec, ...], ...]:
     """the forty roots of the twenty mirrors, by the second loop's rounds"""
     from physics.observer.particles import all_mirrors as AM
@@ -150,7 +150,7 @@ def _energy() -> np.ndarray:
     return np.array([F.energy(tuple(r)) for r in _roots()])
 
 
-@tick_cache()
+@mass_cache()
 def _twenty() -> np.ndarray:
     from physics.observer.particles import all_mirrors as AM
     return _count(list(AM.allowed()))
@@ -241,7 +241,7 @@ def photon_on_the_clock_of_two() -> Fraction:
 
 # ------------------------------------------------------------------------------------------------ on a tick's own mirror
 
-@tick_cache()
+@mass_cache()
 def _turns_mean() -> np.ndarray:
     """E's count with the quarter turns squared as the mirror's turn has them, on every root"""
     from physics.observer.particles import lifted_wheel as LW

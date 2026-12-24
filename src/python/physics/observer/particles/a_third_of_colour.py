@@ -27,7 +27,8 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("colour's ones count one over the number of colours in the area, and whole in the energy",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -57,7 +58,7 @@ def _squares(x: Values, odd: int) -> Fraction:
     return sum((y * y for y in x[odd::2]), Fraction(0))
 
 
-@tick_cache()
+@mass_cache()
 def ones(sector: str) -> tuple[Fraction, Fraction, Fraction]:
     """(the more, the fewer) without colour, on the even and the odd ticks, and what colour adds to each"""
     from physics.observer.particles import pairs_of_ticks as PT
@@ -79,7 +80,7 @@ def angle(sector: str, share: Fraction = SHARE) -> Fraction:
 
 # ------------------------------------------------------------------------------------------------ against the measured
 
-@tick_cache()
+@mass_cache()
 def masses(sector: str, share: Fraction = SHARE) -> tuple[float, ...]:
     """the central equation's three masses at A = 1, with this angle in place of its own; with all of colour counted,
     share one, it is the quark's own body's, the equation's until run 2963"""
@@ -105,7 +106,7 @@ def measured_ratios(sector: str, scale: str) -> tuple[float, float]:
     return EK._ratios(EK.measured(sector) if sector == "leptons" else QA.triple(sector, scale).masses)
 
 
-@tick_cache()
+@mass_cache()
 def _mirrors(sector: str) -> tuple[tuple[int, int, float, float, float], ...]:
     """(mirrors n, place on the wheel, their turn in units of delta, their strength, the staying part) of the three"""
     from physics.observer.particles import flipping_step as FS
@@ -126,7 +127,7 @@ def ratios_with(sector: str, delta: float, staying: float) -> tuple[float, float
                              for n, k, by, strong, stay in _mirrors(sector)))
 
 
-@tick_cache()
+@mass_cache()
 def asked(sector: str, scale: str) -> tuple[float, float]:
     """(angle, staying) that give the measured ratios; of several the one whose staying is nearest the equation's own"""
     from scipy.optimize import root
@@ -201,8 +202,8 @@ def _alike(i: int, j: int, turned_back: bool) -> bool:
     return turned_back or (i - j) % COLOURS == 0
 
 
-@tick_cache()
-def rules(turned_back: bool = False) -> dict[str, tuple[Fraction, Fraction]]:
+@mass_cache()
+def rules(turned_back: bool = False) -> Mapping[str, tuple[Fraction, Fraction]]:
     """name -> what counts (of the pairs with one tick of colour, of those with two), the mean over the three colours; turned
     back, every tick is on the colour the body has"""
     states = _colour_states()

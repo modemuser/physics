@@ -29,7 +29,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -72,7 +72,7 @@ def _whole_half(i: int, j: int) -> np.ndarray:
     return expm(k) + expm(-k)
 
 
-@tick_cache()
+@mass_cache()
 def _joins(sector: str, whole: bool = False) -> tuple[tuple[np.ndarray, np.ndarray], ...]:
     """for each turn, or two in one go, that joins the halves: the swap there and back, and C, both on the two halves"""
     from physics.observer.particles import mirror_both_ways as MB

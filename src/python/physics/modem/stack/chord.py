@@ -81,11 +81,11 @@ def alike_pair_in_the_quadrilateral() -> bool:
 def down_baskets() -> set[tuple]:
     from physics.modem.stack import quark_switches as Q
     out = set()
-    lefts = {a for a, _ in Q.joins("down")}
+    lefts = {a for a, _ in Q.joins(-1)}
     for a in lefts:
         m = Q._piece(a)[1]
         chords, edges = Counter(), Counter()
-        for x, b in Q.joins("down"):
+        for x, b in Q.joins(-1):
             if x != a:
                 continue
             kind, pair = Q._piece(b)

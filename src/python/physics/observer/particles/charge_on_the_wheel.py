@@ -13,6 +13,7 @@ import math
 
 import numpy as np
 
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -60,7 +61,7 @@ def _values(A: np.ndarray, name: str) -> tuple[complex, ...] | None:
         G = V.conj().T @ A @ V
         if not np.allclose(A @ V, V @ np.diag(np.diag(G)), atol=TOL):
             return None
-        got.add(tuple(complex(round(x.real, 6) + 0.0, round(x.imag, 6) + 0.0) for x in np.diag(G)))
+        got.add(tuple((round(x.real, 6) + alphabet.i() * round(x.imag, 6)) for x in np.diag(G)))
     return got.pop() if len(got) == 1 else None
 
 
@@ -76,12 +77,12 @@ def circle_on_modes(name: str) -> tuple[int, ...] | None:
 
 
 def _wheel_values(delta: float) -> np.ndarray:
-    return np.array([1 + math.sqrt(2) * math.cos(delta + math.tau * k / 3) for k in range(3)])
+    return np.array([1 + math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3) for k in range(3)])
 
 
 def phase_identity_error() -> float:
     J = np.array([0, 1, -1])
-    C = np.array([math.cos(math.tau * k / 3) for k in range(3)])
+    C = np.array([math.cos(alphabet.turn() * k / 3) for k in range(3)])
     return max(float(np.abs(_wheel_values(d) - (1 + math.sqrt(2) * math.cos(d) * C
                                                 - math.sqrt(2) * math.sin(d) * math.sqrt(3) / 2 * J)).max())
                for d in np.linspace(0, 1, 11))

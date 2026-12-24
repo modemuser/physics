@@ -42,7 +42,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -67,7 +68,7 @@ def _length(d: np.ndarray) -> int:
     return int(d @ _bc()._form() @ d)
 
 
-@tick_cache()
+@mass_cache()
 def _mirror() -> Fraction:
     """what one of the twenty mirrors has itself of the mass count"""
     from physics.observer.particles import all_mirrors as AM
@@ -81,7 +82,7 @@ def _differences(sector: str, same: bool) -> list[np.ndarray]:
     return [np.array(a) - np.array(b) for i, a in enumerate(left) for j, b in enumerate(right) if (i == j) == same]
 
 
-@tick_cache()
+@mass_cache()
 def steps(sector: str, same: bool = True) -> int:
     """mirrors from a left half to the right one of its own or of another generation"""
     (n,) = {_whole(_bc().mass_by_clocks(d)[0]) / _mirror() for d in _differences(sector, same)}
@@ -99,8 +100,8 @@ def step_by_clocks(sector: str, same: bool = True) -> tuple[Fraction, Fraction, 
     return one
 
 
-@tick_cache()
-def whole_steps_and_same_charges() -> dict[str, int]:
+@mass_cache()
+def whole_steps_and_same_charges() -> Mapping[str, int]:
     """over all weak doublets against all weak singlets of the three generations and their opposites, how many differences lie
     wholly in the mass count, how many join equal charge and colour"""
     from physics.observer.particles import one_formula as F

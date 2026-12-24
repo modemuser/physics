@@ -19,13 +19,13 @@ with no charge has the mass its charges give it, without a Higgs.
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("a state with no charge has the mass its charges give it, without a Higgs",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -38,7 +38,7 @@ def _roots():
     return e8.ROOTS
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _forms() -> tuple[np.ndarray, np.ndarray]:
     """(E8's invariant form with a root and its opposite at size one, the positive form that measures a state's size)"""
     from physics.math import counts
@@ -51,7 +51,7 @@ def _forms() -> tuple[np.ndarray, np.ndarray]:
     return K, K @ C
 
 
-@tick_cache()
+@mass_cache()
 def _own_mass() -> np.ndarray:
     """the mass the charges alone give each root, nought on the still directions"""
     from physics.math import counts
@@ -61,7 +61,7 @@ def _own_mass() -> np.ndarray:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def _neutrinos() -> np.ndarray:
     """the neutral member of L on the three modes: the W's turn of the charged one"""
     from physics.observer.particles import mode_apart as M
@@ -157,8 +157,8 @@ def unchanged(sector: str) -> float:
     return max(abs(roots(D, N)[0] - D) for D in F.masses(sector))
 
 
-@tick_cache()
-def neutrino_phases() -> dict[str, Fraction]:
+@mass_cache()
+def neutrino_phases() -> Mapping[str, Fraction]:
     """m^2 / (4 E^2) of a neutral member of L fused with each part of its partner: a neutral root, or a still direction,
     which adds nothing to the neutrino's own root"""
     from physics.modem import kind as P

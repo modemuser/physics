@@ -44,7 +44,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -102,7 +102,7 @@ def ticks_over_all_orders() -> set[tuple[int, int, int]]:
 
 # ------------------------------------------------------------------------------------------------ brackets
 
-@tick_cache()
+@mass_cache()
 def _back() -> np.ndarray:
     return np.linalg.inv(_sh()._form())
 
@@ -202,7 +202,7 @@ def day_moved(kind: int, ring: bool) -> tuple[Fraction, int]:
 
 # ------------------------------------------------------------------------------------------------ delta
 
-@tick_cache()
+@mass_cache()
 def _ticks(sector: str) -> tuple[np.ndarray, np.ndarray]:
     """each tick's value and its direction on the coil's plane"""
     from physics.observer.particles import pairs_of_ticks as PT
@@ -237,7 +237,7 @@ def squared_cosines(sector: str) -> tuple[float, float]:
 
 # ------------------------------------------------------------------------------------------------ the masses
 
-@tick_cache()
+@mass_cache()
 def masses(sector: str) -> tuple[float, ...]:
     """at A = 1, sorted: <C right| M |C left> with every C a nearest point"""
     from physics.observer.particles import mirror_both_ways as MB

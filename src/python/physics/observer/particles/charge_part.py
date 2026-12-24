@@ -22,7 +22,8 @@ from fractions import Fraction
 import numpy as np
 import sympy as sp
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import part_of_a_whole as PW
 from physics.observer.particles import steady_and_turning as SAT
 
@@ -39,8 +40,8 @@ def _fraction(x) -> Fraction:
     return Fraction(int(r.p), int(r.q))
 
 
-@tick_cache()
-def _form() -> sp.Matrix:
+@mass_cache()
+def _form() -> sp.ImmutableMatrix:
     from physics.observer.particles import least_moved as LM
     return sp.Matrix(np.array(LM._tl()._form(), dtype=int).tolist())
 
@@ -57,8 +58,8 @@ def _independent(vectors) -> sp.Matrix:
     return m[:, list(m.rref()[1])]
 
 
-@tick_cache()
-def _spaces() -> dict[str, sp.Matrix]:
+@mass_cache()
+def _spaces() -> Mapping[str, sp.ImmutableMatrix]:
     """a basis of each of the four, as columns"""
     from physics.observer.particles import one_dictionary as OD
     kinds = OD._by_name()
@@ -69,15 +70,15 @@ def _spaces() -> dict[str, sp.Matrix]:
     return out
 
 
-@tick_cache()
-def _projections() -> dict[str, sp.Matrix]:
+@mass_cache()
+def _projections() -> Mapping[str, sp.ImmutableMatrix]:
     out = {name: b * (b.T * _form() * b).inv() * b.T * _form() for name, b in _spaces().items()}
     out["others"] = out["swaps"] + out["last"]
     return out
 
 
-@tick_cache()
-def _loop(name: str) -> sp.Matrix:
+@mass_cache()
+def _loop(name: str) -> sp.ImmutableMatrix:
     """the loop's numbers as a matrix on a vector"""
     read = {"day": PW._day, "second loop": SAT._loop}[name]
     return sp.Matrix([[int(x) for x in read(tuple(int(i == j) for j in range(SIZE)))] for i in range(SIZE)]).T

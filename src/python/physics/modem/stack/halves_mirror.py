@@ -38,7 +38,7 @@ def carrying_the_tick_to(power: int) -> tuple:
 
     def orbit(m, a):
         out = [a]
-        for _ in range(29):
+        for _ in range(counts.DAY - 1):
             out.append(apply(m, out[-1]))
         return np.array(out, dtype=np.int64).T
 

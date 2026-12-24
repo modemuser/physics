@@ -13,6 +13,7 @@ from fractions import Fraction
 
 import sympy as sp
 
+from physics.math import alphabet
 from physics.tests.targets import run_module
 
 SECTORS = ("leptons", "down", "up")
@@ -85,7 +86,7 @@ def test_the_put_in_names_two_counts_and_no_rule() -> None:
 def test_the_angle_alone_is_a_boost_of_the_pair() -> None:
     """exact: sum 2 (sqrt2 - cos d), difference 2 sqrt3 sin d, for every angle d"""
     d = sp.symbols("d", real=True)
-    light, middle = (sp.sqrt(2) + 2 * sp.cos(d + 2 * sp.pi * k / 3) for k in (1, 2))
+    light, middle = (sp.sqrt(2) + 2 * sp.cos(d + alphabet.turn_exact() * k / 3) for k in (1, 2))
     total, apart = _m().sum_and_difference(d)
     assert sp.simplify(sp.expand_trig(light + middle - total)) == 0
     assert sp.simplify(sp.expand_trig(middle - light - apart)) == 0

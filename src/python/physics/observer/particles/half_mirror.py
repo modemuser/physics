@@ -17,19 +17,18 @@ So C stands on matter only. The factor sqrt2 is part of A.
 """
 from __future__ import annotations
 
-import functools
 import math
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("half the state's own mirror and one step of the generations, there and back, count once each",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _half(h: Vec) -> np.ndarray:
     """S^1/2: the eighth turn exp of half the quarter turn, the short way round"""
     from physics.math import alphabet
@@ -49,7 +48,7 @@ def _reversing(h: Vec) -> np.ndarray:
     return (one + S @ S) @ (one - S) / 4                                    # number: the projector on S = -1
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _both_ways(h: Vec) -> np.ndarray:
     half = _half(h)
     return half + np.linalg.inv(half)
@@ -91,7 +90,7 @@ def generations(h: Vec, delta: float) -> np.ndarray:
     return _both_ways(h) / math.sqrt(2) + _step(delta)
 
 
-@tick_cache()
+@mass_cache()
 def table(sector: str, delta: float, opposite: bool = False) -> np.ndarray:
     """m^2 on the left half's three modes, over the mirrors that take it to its own right half"""
     from physics.observer.particles import higgs_mirror as HM

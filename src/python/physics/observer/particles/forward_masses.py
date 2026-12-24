@@ -10,7 +10,6 @@ Put in: nothing here (the standing corners are the package's, with their own put
 from __future__ import annotations
 
 import itertools
-from functools import lru_cache
 
 import numpy as np
 
@@ -93,7 +92,7 @@ def pairs_split(j: int) -> bool:
     return any(sorted(mm.get(k, [])) != sorted(mm.get(-k, [])) for k in (1, 2))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def measured_ratios() -> tuple[float, float]:
     from physics.data import pdg
     me, mmu, mtau = (pdg.mass(x).value for x in ("S003", "S004", "S035"))
@@ -115,9 +114,10 @@ def table() -> dict:
 
 def why_paired() -> str:
     t = table()
+    a, b, c = distinct(masses(next(iter(t))))
     return ("on the electron's block the day's corners w^-t M w^t repeat every two ticks, so only j = 0 and j = 15 live "
             "(phases +1 and +-1, both real) and the forward day stays real: k and -k keep one mass; j = 15 gives "
             "j = 0's spectrum exactly: " + str({j: {k: v[k] for k in sorted(v)} for j, v in t.items()}) +
             "; three distinct values 15 tan(pi/5), 15 tan(2 pi/5), 15 sqrt10 but five masses, ratios "
-            + str([round(x, 4) for x in (46.165253058 / 10.89813792, 47.434164903 / 46.165253058)]) +
+            + str([round(x, 4) for x in (b / a, c / b)]) +
             " against measured " + str([round(x, 2) for x in measured_ratios()]))

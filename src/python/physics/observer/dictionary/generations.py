@@ -13,9 +13,9 @@ order, all alike under the tick, are taken). Put in: nothing beyond ring_place_s
 """
 from __future__ import annotations
 
-from functools import lru_cache
 from itertools import combinations
 
+from collections.abc import Mapping
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -32,7 +32,7 @@ def _t(r) -> Root:
 
 
 @tick_cache()
-def _by_name() -> dict:
+def _by_name() -> Mapping:
     from physics.modem import kind as P
     from physics.observer import dictionary as D
     out: dict = {}
@@ -41,7 +41,7 @@ def _by_name() -> dict:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _roots() -> frozenset:
     from physics.math.e8 import ROOTS
     return frozenset(_t(r) for r in ROOTS)
@@ -169,7 +169,7 @@ def b_minus_l_misfit(member) -> float:
     from physics.modem import kind as P
     fam = [p for p in P.all_particles() if member(p)]
     A = np.array([p.root for p in fam], dtype=float)
-    w = np.array([float(P.b_minus_l(p)) for p in fam])
+    w = np.array([float(P.b_minus_l_by_name(p)) for p in fam])
     lam = np.linalg.lstsq(A, w, rcond=None)[0]
     return float(np.abs(A @ lam - w).max())
 

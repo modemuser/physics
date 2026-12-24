@@ -22,14 +22,13 @@ Another tetrahedron than ONE-598's, whose four corners are four copies of a fami
 """
 from __future__ import annotations
 
-import functools
 import itertools
 from collections import Counter
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -65,7 +64,7 @@ def _charge(r: Vec) -> Fraction:
     return Y + T3
 
 
-@tick_cache()
+@mass_cache()
 def _gluons() -> tuple[Vec, ...]:
     from physics.observer.particles import massless as ML
     return tuple(_plain(r) for r in ML._named("gluon"))
@@ -83,7 +82,7 @@ def _commute(a: np.ndarray, b: np.ndarray) -> bool:
     return bool(np.abs(a @ b - b @ a).max() < TOL)
 
 
-@tick_cache()
+@mass_cache()
 def _seen_by_mirrors(r: Vec) -> bool:
     from physics.observer.particles import all_mirrors as AM
     from physics.observer.particles import higgs_mirror as HM
@@ -92,7 +91,7 @@ def _seen_by_mirrors(r: Vec) -> bool:
     return not (all(_commute(HM._lift(h).astype(float), e) for h in AM.allowed()) and _commute(M._cycle()[0], e))
 
 
-@tick_cache()
+@mass_cache()
 def _unseen() -> tuple[Vec, ...]:
     return tuple(r for r in sorted(_tb()._roots()) if not _seen_by_mirrors(r))
 
@@ -103,7 +102,7 @@ def unseen() -> dict[str, object]:
             "charges": dict(Counter(abs(_charge(r)) for r in roots))}
 
 
-@tick_cache()
+@mass_cache()
 def _x() -> tuple[Vec, ...]:
     return tuple(r for r in _unseen() if _charge(r))
 
@@ -144,7 +143,7 @@ def _cosines(corners, along: tuple[Vec, ...]) -> set[Fraction]:
     return {_along(along, a, b) / length for a, b in itertools.combinations(corners, 2)}
 
 
-@tick_cache()
+@mass_cache()
 def _corners() -> tuple[tuple[Vec, ...], ...]:
     """for each generation and hand: the positron, and the three down quarks an X takes it to"""
     out = []
@@ -247,13 +246,13 @@ def _names(sector: str) -> tuple[str, str]:
     return {"leptons": ("L", "e"), "down": ("Q_down", "d"), "up": ("Q_up", "u")}[sector]
 
 
-@tick_cache()
+@mass_cache()
 def _own_mirrors(sector: str) -> tuple[Vec, ...]:
     from physics.observer.particles import higgs_mirror as HM
     return tuple(_plain(h) for h in HM.mirrors("up" if sector == "up" else "lepton"))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _ways(h: Vec) -> tuple[tuple[int, ...], ...]:
     """the ticks that fill the mirror, one to six of them, in every way (tick_brackets)"""
     TB = _tb()
@@ -291,7 +290,7 @@ def _mean(sector: str, half: str, value) -> Fraction:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def _squares(sector: str) -> tuple[Fraction, Fraction]:
     left, right = (_mean(sector, n, lambda r, t: _ip(r, _tb()._at(t)) ** 2) for n in _names(sector))
     return left, right

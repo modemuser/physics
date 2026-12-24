@@ -29,13 +29,13 @@ not the angle.
 from __future__ import annotations
 
 import collections
-import functools
 import itertools
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import four_polygons as FP
 from physics.observer.particles import one_dictionary as OD
 from physics.observer.particles import one_formula as OF
@@ -64,8 +64,8 @@ def _gluons() -> tuple[Vec, ...]:
     return OD._by_name()["gluon"]
 
 
-@functools.lru_cache(maxsize=None)
-def _by_colour(quark: str) -> dict[Vec, tuple[Vec, ...]]:
+@mass_cache()
+def _by_colour(quark: str) -> Mapping[Vec, tuple[Vec, ...]]:
     """colour -> the three generations' bodies"""
     out: dict[Vec, list[Vec]] = collections.defaultdict(list)
     for b in OD._bodies(quark):
@@ -88,7 +88,7 @@ def gluons_meet_mirror_and_swaps() -> set[int]:
     return {_met(g, r) for g in _gluons() for r in others}
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _own_gluons(body: Vec) -> tuple[Vec, ...]:
     """those at right angles to what is left of the body without them"""
     return tuple(g for g in _gluons() if _met(_add(body, _opp(g)), g) == 0)
@@ -100,7 +100,7 @@ def gluons_in_a_body() -> dict[str, set[int]]:
 
 # ------------------------------------------------------------------------------------------------ three quarks
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _baryons(name: str) -> tuple[tuple[Vec, ...], ...]:
     """three bodies in three colours, in all generations; the order of quarks alike does not count. A generation is told by
     its place and not by its body, the up quark's three being one vector"""
@@ -139,8 +139,8 @@ def _delta(E: int, p: int) -> Fraction:
     return Fraction(E * E - p * p, 4 * E * E)
 
 
-@functools.lru_cache(maxsize=None)
-def _turned(quark: str) -> dict[str, tuple[tuple[Vec, ...], ...]]:
+@mass_cache()
+def _turned(quark: str) -> Mapping[str, tuple[tuple[Vec, ...], ...]]:
     """colourless whole -> for every choice of what is beside the quark, the whole with the quark in its three generations"""
     out = {}
     for name, three in BARYONS.items():
@@ -177,7 +177,7 @@ def angle_in_the_whole(sector: str) -> Fraction:
     return min(wholes.values())[1] if wholes else OF.body_phase(sector)
 
 
-@tick_cache()
+@mass_cache()
 def counted_bodies(sector: str) -> tuple[Vec, ...]:
     """what the day counts for the equation: that least whole, in all colours and generations; else a particle's own body"""
     wholes = wholes_with_one_angle(sector) if sector in QUARKS else {}

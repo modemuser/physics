@@ -44,6 +44,10 @@ from fractions import Fraction
 
 import numpy as np
 
+from collections.abc import Mapping
+
+from physics.observer.particles.mass_choices import mass_cache
+
 PUT_IN: tuple[str, ...] = ("a body counts at each place of its day by its ticks' squares, all ticks of one place together",)
 BORROWED_LAWS: tuple[str, ...] = ()
 Left = tuple[Fraction, Fraction]                                           # what is left of the shift, in q and in p
@@ -56,8 +60,8 @@ def _bm():
 
 # ------------------------------------------------------------------------------------------------ the names
 
-@functools.lru_cache(maxsize=None)
-def names() -> dict[str, int]:
+@mass_cache()
+def names() -> Mapping[str, int]:
     """ticks until every root is back; every state; every state and the second loop"""
     from physics.observer.particles import two_loops as TL
     loops = _bm()._oe().lifted_ticks()
@@ -77,7 +81,7 @@ def frames_to_return(name: str) -> set[int]:
     return {BM._days(tuple(int(x) for x in r)) for r in roots}              # body_matrix counts in thirties
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _arms() -> tuple[int, tuple[tuple[int, ...], ...]]:
     """E8's hub and its three arms, each from the hub outwards, the shortest first"""
     form = _bm()._ht()._form()
@@ -119,14 +123,14 @@ def nine_mirrors(half_a_round_on: bool) -> int:
     return TL._ticks(functools.reduce(np.matmul, [*eight, closing]))
 
 
-@functools.lru_cache(maxsize=None)
-def storeys() -> dict[int, tuple[int, int]]:
+@mass_cache()
+def storeys() -> Mapping[int, tuple[int, int]]:
     """E4 to E8: the two short arms and more and more of the long one"""
     _, (one, two, long) = _arms()
     return {len(one + two) + 1 + n: _back([_simple(i) for i in one + two + long[:n]]) for n in range(len(long) + 1)}
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def along_the_arm() -> tuple[tuple[int, int], ...]:
     """leave out the hub, or the first or the second node of the long arm"""
     hub, (*_, long) = _arms()
@@ -164,7 +168,7 @@ def bracket_shifts_by_the_own_root() -> bool:
 
 # ------------------------------------------------------------------------------------------------ the day
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def places(sector: str) -> tuple[Fraction, ...]:
     """the shares of the coil's quarters, all of a day's ticks counted, each where the quarter turns have got to"""
     BM, day = _bm(), names()["day"]
@@ -206,6 +210,11 @@ def in_the_ticks_order(sector: str) -> set[tuple[bool, Fraction]]:
         left, turn = _path([x / sum(squares) for x in squares])
         out.add((not any(left), turn))
     return out
+
+
+def own_order_angle(sector: str) -> Fraction:
+    """the larger of the turns in the ticks' own order"""
+    return max(abs(turn) for _, turn in in_the_ticks_order(sector))
 
 
 def report_order() -> str:

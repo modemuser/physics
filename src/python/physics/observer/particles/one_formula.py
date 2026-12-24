@@ -191,7 +191,7 @@ import math
 from fractions import Fraction
 
 from physics import config
-from physics.cache import TICK_SETTINGS, setting_cache, tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("nothing is told from another that the machine does not tell apart: no place in use, no mirror, no way, "
                            "no sense of a turn, no tick, neither of a body's two halves",
@@ -205,7 +205,7 @@ BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands", "law_mass_joins_one_sp
 SECTORS = ("leptons", "down", "up")
 
 
-@tick_cache()
+@mass_cache()
 def _simple_charges() -> tuple[tuple[Fraction, Fraction], ...]:
     """(Y, T3) of the simple roots; both are linear, so this fixes them on the lattice"""
     from physics.modem import kind as P
@@ -260,7 +260,7 @@ def generation_values(name: str) -> set[tuple[int, int]]:
     return {(energy(r), energy(r) ** 2 - momentum(r) ** 2) for g in LW.generation_roots(name) for r in g}
 
 
-@tick_cache()
+@mass_cache()
 def bodies(sector: str) -> frozenset:
     """(Y, T3, b_3, |v|^2, E, p) from the charges, of every particle's own two halves, fused (own_halves.py, run 2943)"""
     from physics.observer.particles import own_halves as OH
@@ -279,7 +279,7 @@ def body_phase(sector: str) -> Fraction:
     return (E * E - p * p) / (4 * E * E)
 
 
-@setting_cache(*TICK_SETTINGS, "down_quark_in_its_proton")
+@mass_cache()
 def counted(sector: str) -> tuple[int, int]:
     """(E, |p|) of the body the day counts: a particle's own, and for a down quark the proton it is in (run 2963)
     (ansatz: down_quark_in_its_proton)"""
@@ -294,6 +294,9 @@ def counted(sector: str) -> tuple[int, int]:
 def phase(sector: str) -> Fraction:
     """the turn of one step of the generations, by the counted body
     (ansatz: ticks_gathered)"""
+    if config.get("ticks_gathered") == "in their own order":
+        from physics.observer.particles import day_of_sixty as DS
+        return DS.own_order_angle(sector)
     E, p = counted(sector)
     return Fraction(E * E - p * p, 4 * E * E)
 
@@ -326,7 +329,7 @@ def _whole(xs) -> tuple[int, ...]:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def turn(sector: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
     """(K, J) on the sector's three left modes, from the generation cycle P as a turn of the 248
     (ansatz: nothing_told_apart)"""
@@ -338,7 +341,7 @@ def turn(sector: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
     return _whole(2 * p.real), _whole(2 * p.imag / math.sqrt(3))
 
 
-@tick_cache()
+@mass_cache()
 def higgs_lands(sector: str, half: int = 0) -> tuple[tuple[str, tuple[int, ...]], ...]:
     """for each of the two Higgses and their reverses that moves this half: the name it lands on, and its strength
     squared on the three modes, one where it is not nought"""
@@ -397,7 +400,10 @@ def bracket(sector: str, field: bool = False) -> list[float]:
     (ansatz: stay_and_step_alike; ansatz: three_steps_plus)"""
     d = float(phase(sector))
     k = field_sign(sector) if field else 1
-    return [1 + math.sqrt(2) * (k * math.cos(d) * K / 2 - math.sin(d) * math.sqrt(3) / 2 * J) for K, J in zip(*turn(sector))]
+    step = -1 if config.get("three_steps_plus") == "to minus one" else 1
+    if config.get("stay_and_step_alike") == "the three neighbours alike":
+        step *= 2                                                           # the mirror one of three, the two steps two
+    return [1 + step * math.sqrt(2) * (k * math.cos(d) * K / 2 - math.sin(d) * math.sqrt(3) / 2 * J) for K, J in zip(*turn(sector))]
 
 
 def operator_error(sector: str) -> float:
@@ -474,7 +480,7 @@ def report_top() -> str:
             "cos(3 delta/2) C^2, so at most 2")
 
 
-@tick_cache()
+@mass_cache()
 def _heaviest_neutrino_and_electron() -> tuple[float, float]:
     """m at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
     from physics.math import alphabet

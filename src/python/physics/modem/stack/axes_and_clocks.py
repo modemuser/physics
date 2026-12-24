@@ -140,7 +140,7 @@ def clock_cycles_the_switches(p: int) -> bool:
 
 def summary() -> str:
     lines = []
-    for p in (1, 2, 3, 5, 6, 10, 15):
+    for p in (1, 2, 3, 5, 6, 10, 15):  # number: the divisors of the day of thirty
         fp = family_permutation(p)
         kept = [n for n in range(5) if fp[n] == n]
         parts = [f"w^{p}: families {fp}"]
@@ -213,7 +213,7 @@ def lead_is_the_triangles_shape() -> bool:
     """mean lead 2/5 exactly for consecutive triangles, 1/5 for spread ones (ONE-584)"""
     from fractions import Fraction
     from physics.modem.stack import both_hands as BH
-    return all((BH.mean_lead(a, b) == Fraction(2, 5)) == (switch_triangle(a, b)[1] == "consecutive")
+    return all((BH.mean_lead(a, b) == Fraction(2, 5)) == (switch_triangle(a, b)[1] == "consecutive")  # number: the lead two fifths, compared
                for a, b in BH.joins())
 
 

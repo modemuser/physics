@@ -38,7 +38,8 @@ import math
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.math import alphabet
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -55,7 +56,7 @@ def _round() -> int:
     return _pt()._day()
 
 
-@tick_cache()
+@mass_cache()
 def _values() -> np.ndarray:
     """g(t) over a frame's thirty ticks, on all roots and every body"""
     return np.array([_pt()._bm()._ht().values(v) for v in _pt().tried()], dtype=float)
@@ -142,7 +143,7 @@ def exponents_of_e8() -> tuple[int, ...]:
         s = np.eye(len(C))
         s[i] -= C[i]
         w = w @ s
-    turns = np.angle(np.linalg.eigvals(w)) / (2 * math.pi) * _frame()
+    turns = np.angle(np.linalg.eigvals(w)) / (alphabet.turn()) * _frame()
     return tuple(sorted(round(float(x)) % _frame() for x in turns))
 
 

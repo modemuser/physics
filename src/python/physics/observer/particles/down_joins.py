@@ -133,13 +133,13 @@ def masses_at(delta: float) -> list[float]:
 
 def down_at_two_ninths_hits() -> bool:
     from physics.observer.particles import phase_power as PP
-    m = masses_at(2 / 9)
+    m = masses_at(2 / 9)  # number: the electron's angle
     return all(lo <= x <= hi for x, (lo, hi) in zip((m[1] / m[0], m[2] / m[1]), PP.window("down")))
 
 
 def report() -> str:
     from physics.observer.particles import phase_power as PP
-    m = masses_at(2 / 9)
+    m = masses_at(2 / 9)  # number: the electron's angle
     (a0, a1), (b0, b1) = PP.window("down")
     return (f"the down quarks at 2/9 on the lifted wheel: {m[1] / m[0]:.2f}, {m[2] / m[1]:.2f} (the leptons' ratios: "
             f"same Higgs root, orthogonal Yukawa) against m_s/m_d {a0:.1f}-{a1:.1f}, m_b/m_s {b0:.1f}-{b1:.1f}; the "

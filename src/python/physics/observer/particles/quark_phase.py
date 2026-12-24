@@ -59,8 +59,8 @@ def needed(sector: str) -> dict:
     """a reading, not a result: the phases on the lifted wheel (r = 1, the square) that put each measured ratio in
     its window; the up's lightest is massless there, so only m_t/m_c"""
     from physics.observer.particles import phase_power as PP
-    lam = lambda d: [1 + math.sqrt(2) * math.cos(d + 2 * math.pi * k / 3) for k in range(3)]
-    ds = np.linspace(0, math.pi / 12 - 1e-6, 20001)
+    lam = lambda d: [1 + math.sqrt(2) * math.cos(d + alphabet.turn() * k / 3) for k in range(3)]
+    ds = np.linspace(0, alphabet.half_turn() / 12 - 1e-6, 20001)  # number: a grid
     out = {}
     if sector == "up":
         (lo, hi) = PP.window("up")[1]

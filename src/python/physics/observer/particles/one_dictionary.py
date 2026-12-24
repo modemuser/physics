@@ -37,11 +37,12 @@ The languages name one thing; that they agree is what is tested. The scale in Ge
 from __future__ import annotations
 
 import collections
-import functools
 from fractions import Fraction
 
 import numpy as np
 
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import four_polygons as FP
 from physics.observer.particles import one_formula as OF
 from physics.observer.particles import ticks_and_charges as TC
@@ -120,8 +121,8 @@ def _name(v: Vec) -> str:
     return OF_THE_DAY[on]
 
 
-@functools.lru_cache(maxsize=None)
-def _by_name() -> dict[str, tuple[Vec, ...]]:
+@mass_cache()
+def _by_name() -> Mapping[str, tuple[Vec, ...]]:
     out: dict[str, list[Vec]] = collections.defaultdict(list)
     for r in FP._lm()._roots():
         out[_name(r)].append(r)

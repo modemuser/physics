@@ -13,6 +13,7 @@ import math
 import sys
 from fractions import Fraction
 
+from physics.math import alphabet
 from physics.tests.targets import run_module
 
 SECTORS = ("leptons", "down", "up")
@@ -70,7 +71,7 @@ def test_c_is_the_mean_of_two_cosines() -> None:
     for s in SECTORS:
         d, mine = float(MT.delta(s)), []
         for n, k in MT._ways(s):
-            c = (math.cos(math.pi / 4) ** n + math.cos(d + 2 * math.pi * k / 3)) / 2
+            c = (math.cos(alphabet.half_turn() / 4) ** n + math.cos(d + alphabet.turn() * k / 3)) / 2
             mine.append(n * MT.left_there_and_back(s, n) * c * c)
         assert max(abs(x - y) for x, y in zip(sorted(mine), F.masses(s))) < TOL, s
 

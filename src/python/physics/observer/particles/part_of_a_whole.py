@@ -29,7 +29,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import boost_of_the_wheel as BW
 
 PUT_IN: tuple[str, ...] = ()
@@ -46,7 +46,7 @@ def _halves(sector: str) -> list[tuple[Vec, Vec]]:
     return [(tuple(int(x) for x in a), tuple(int(x) for x in b)) for a, b in OH.halves(sector)]
 
 
-@tick_cache()
+@mass_cache()
 def _passing() -> tuple[tuple[float, ...], ...]:
     """the charges, as rows to multiply a root with, that are nought on every gluon and alike on a mass's two halves"""
     from physics.observer.particles import least_moved as LM
@@ -148,7 +148,7 @@ def parts_round_the_generations() -> dict[str, tuple[tuple[int, int], tuple[int,
 
 # ------------------------------------------------------------------------------------------------ which way round
 
-@tick_cache()
+@mass_cache()
 def _wheel_over_the_ticks() -> tuple[int, ...]:
     """after each tick of the lifted day: 1 if the wheel's direction is as it was, -1 if turned over, 0 if elsewhere"""
     from physics.observer.particles import one_exchange as OE

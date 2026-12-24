@@ -12,6 +12,7 @@ from __future__ import annotations
 import importlib
 import sys
 
+from physics.math import alphabet
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -44,7 +45,7 @@ def test_by_direction_every_part_reads_the_three_switches_alike() -> None:
     import math
     m = _module()
     still = round(math.sqrt(3 / 8), 9)
-    fifth = round(math.cos(math.pi / 5), 9)
+    fifth = round(math.cos(alphabet.half_turn() / 5), 9)
     for place in ("odd", "ahead", "behind"):
         assert {r[1:] for r in m.alignments_by_place() if r[0] == place} == {
             ((0, still), (6, 1.0), (0, fifth)), ((0, still), (0, fifth), (6, 1.0))}

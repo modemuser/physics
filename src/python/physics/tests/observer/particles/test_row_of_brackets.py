@@ -9,6 +9,7 @@ import importlib
 import math
 import sys
 
+from physics.math import alphabet
 from physics.tests.targets import run_module
 
 CHARGED = ("leptons", "down", "up")
@@ -28,7 +29,7 @@ def test_a_bracket_is_a_turn_there_and_back() -> None:
     for i in range(50):
         x = i / 7
         assert abs(m.bracket(x) - (1 + math.cos(x)) / 2) < 1e-12 and 0 <= m.bracket(x) <= 1
-    assert m.bracket(0) == 1 and m.bracket(math.pi) < 1e-12
+    assert m.bracket(0) == 1 and m.bracket(alphabet.half_turn()) < 1e-12
 
 
 def test_target_the_four_ways_are_two_brackets() -> None:

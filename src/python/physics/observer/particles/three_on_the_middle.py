@@ -15,7 +15,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -24,8 +25,8 @@ RIGHT = {"L": "e", "Q_down": "d"}
 CHOICES = ((2, 1), (1, 2))                       # (a, c)
 
 
-@tick_cache()
-def _tables() -> dict[str, np.ndarray]:
+@mass_cache()
+def _tables() -> Mapping[str, np.ndarray]:
     """name -> |[h, left g] on right g'| for every colourless neutral doublet root h, one colour, generations in order"""
     from physics.math import e8
     from physics.modem import kind as P
@@ -51,7 +52,7 @@ def tables_agree() -> bool:
     return bool(np.allclose(t["L"], t["Q_down"], atol=TOL))
 
 
-@tick_cache()
+@mass_cache()
 def _parts() -> tuple[np.ndarray, np.ndarray]:
     """(3 Q - 4 T3, J), Hermitian on the 248"""
     from physics.math import alphabet, counts, e8

@@ -50,8 +50,8 @@ RULES: dict[str, Callable[[Pattern, Pattern, complex], float]] = {
 def machine_z() -> dict[str, complex]:
     """the z the machine has: size 1/2 (a halving a tick) or 1 (the carriers); angle 0, the half turn, a third and a
     fifth of a turn, one tick of the day, 2/9 of a turn, 2/9 radian"""
-    turn = 2 * math.pi
+    turn = alphabet.turn()
     angles = {"0": 0.0, "half turn": turn / 2, "third": turn / 3, "fifth": turn / 5, "tick": turn / DAY,
-              "2/9 turn": turn * 2 / 9, "2/9 radian": 2 / 9}
+              "2/9 turn": turn * 2 / 9, "2/9 radian": 2 / 9}  # number: the published phase 2/9, the reading compared
     return {f"{size} at {name}": float(size) * cmath.exp(alphabet.i() * a)
             for size in (Fraction(1, 2), 1) for name, a in angles.items()}

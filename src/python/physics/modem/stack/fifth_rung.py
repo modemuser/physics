@@ -16,6 +16,8 @@ from collections import Counter
 import numpy as np
 import sympy
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -28,7 +30,7 @@ def _cartan() -> sympy.Matrix:
 
 
 @tick_cache()
-def projectors() -> tuple[sympy.Matrix, sympy.Matrix, sympy.Matrix]:
+def projectors() -> tuple[sympy.ImmutableMatrix, sympy.ImmutableMatrix, sympy.ImmutableMatrix]:
     from physics.machine.tick import tick_matrix
     w = np.asarray(tick_matrix(), dtype=np.int64)
     a = sympy.Matrix(np.linalg.matrix_power(w, 6).tolist())
@@ -37,7 +39,7 @@ def projectors() -> tuple[sympy.Matrix, sympy.Matrix, sympy.Matrix]:
     p0 = sum(powers, sympy.zeros(8)) / 5
     out = [p0]
     for k in (1, 2):
-        pk = sum((2 * sympy.cos(2 * sympy.pi * k * j / 5) * powers[j] for j in range(5)), sympy.zeros(8)) / 5
+        pk = sum((2 * sympy.cos(alphabet.turn_exact() * k * j / 5) * powers[j] for j in range(5)), sympy.zeros(8)) / 5
         out.append(pk.applyfunc(sympy.nsimplify).applyfunc(sympy.radsimp))
     return tuple(out)
 
@@ -62,7 +64,7 @@ def _length(v: sympy.Matrix, q: sympy.Matrix) -> sympy.Expr:
 
 
 @tick_cache()
-def readings() -> dict:
+def readings() -> Mapping:
     """(left, right partner) -> (still, frequency 1, frequency 2) of the joining neutrino frame"""
     from physics.modem.stack import both_hands as BH
     out = {}
@@ -99,7 +101,7 @@ def per_electron_summary() -> str:
     return "; ".join(f"{n} electrons: {list(k)}" for k, n in shapes.items())
 
 
-PHI = (1 + sympy.sqrt(5)) / 2
+PHI = alphabet.phi_exact()
 
 
 def in_phi(reading) -> tuple:
@@ -119,4 +121,4 @@ def heavy_at_one_matches_the_lead() -> bool:
     """every switch is heavy at frequency 1 (2 phi^2/5) exactly when its mean lead (both_hands.mean_lead, ONE-584) is 2/5"""
     from fractions import Fraction
     from physics.modem.stack import both_hands as BH
-    return all((in_phi(r)[1] == "2 phi^2/5") == (BH.mean_lead(a, b) == Fraction(2, 5)) for (a, b), r in readings().items())
+    return all((in_phi(r)[1] == "2 phi^2/5") == (BH.mean_lead(a, b) == Fraction(2, 5)) for (a, b), r in readings().items())  # number: the lead two fifths, compared

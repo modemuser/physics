@@ -34,7 +34,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import day_and_height as DH
 
 PUT_IN: tuple[str, ...] = ()
@@ -59,7 +59,7 @@ def _seen_by() -> tuple[tuple[np.ndarray, ...], ...]:
             tuple(_ad(r) for r in names["gluon"]), tuple(_ad(r) for r in names["W"]))
 
 
-@tick_cache()
+@mass_cache()
 def _left_over() -> tuple[tuple[int, ...], tuple[complex, ...]]:
     """(how many directions are left after each group, the last one's numbers)"""
     size = len(_seen_by()[0][0])
@@ -76,7 +76,7 @@ def unseen_directions() -> tuple[int, ...]:
     return _left_over()[0]
 
 
-@tick_cache()
+@mass_cache()
 def _numbers() -> np.ndarray:
     """the direction as it acts on the 248, its largest number 2, the lightest generation's 1"""
     from physics.observer.particles import mode_apart as M

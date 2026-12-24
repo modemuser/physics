@@ -11,10 +11,10 @@ Put in: nothing here.
 from __future__ import annotations
 
 import itertools
-from functools import lru_cache
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
@@ -27,7 +27,7 @@ def _t(r) -> Root:
     return tuple(int(x) for x in r)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _form() -> np.ndarray:
     from physics.math import e8
     return np.asarray(e8.CARTAN, dtype=np.int64)
@@ -37,7 +37,7 @@ def _ip(x, y) -> int:
     return int(np.array(x) @ _form() @ np.array(y))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _roots() -> frozenset:
     from physics.math import e8
     return frozenset(_t(r) for r in e8.ROOTS)
@@ -138,7 +138,7 @@ def _solve(i: int):
         cols = [(b @ _x(j) - _x(j) @ b).ravel() for b in basis]
         A = np.array(cols).T
         rows.append(np.vstack([A.real, A.imag]))
-        t = np.asarray(target, dtype=complex).ravel() if not np.isscalar(target) else np.zeros(16, complex)
+        t = np.asarray(target, dtype=complex).ravel() if not np.isscalar(target) else np.zeros(16, complex)  # number: the walk's sixteen amplitudes
         rhs.append(np.concatenate([t.real, t.imag]))
     A, y = np.vstack(rows), np.concatenate(rhs)
     c, *_ = np.linalg.lstsq(A, y, rcond=None)
@@ -147,7 +147,7 @@ def _solve(i: int):
     return sum(ci * b for ci, b in zip(c, basis)), int(sum(1 for v in s if v < 1e-9)) + max(0, len(basis) - len(s))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def rotations() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """The same on every electron's four states (a, b_1, b_2, b_3): the X_k do not depend on the roots."""
     return tuple(_solve(i)[0] for i in range(3))
@@ -192,7 +192,7 @@ def full_turn_of_a_switch(a) -> dict:
     out = {}
     for k, n in enumerate(neutrinos(a)):
         sign = lambda r: (-1) ** (_ip(r, n) % 2)
-        out[k] = {"electron": sign(a), "partner": sign(partners(a)[k]), "neutrino": sign(n),
+        out[k] = {"switched": sign(a), "partner": sign(partners(a)[k]), "switch": sign(n),
                   "flipped": sum(1 for r in _roots() if _ip(r, n) % 2)}
     return out
 

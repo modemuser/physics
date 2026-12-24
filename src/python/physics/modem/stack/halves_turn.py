@@ -23,9 +23,9 @@ Side: the modem (reads the machine's tick and E8; the kinds only to count).
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from typing import Iterable, Sequence
 
+from physics.cache import tick_cache
 from physics.math import e8
 from physics.modem import kind
 from physics.modem.stack import levels, ring_five, still_five, two_fives
@@ -36,7 +36,7 @@ Half = tuple[tuple[int, ...], int]                       # (root, level on the s
 GLUON, RING = (0, 2, 0), (0, 0, 0)
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def roots() -> tuple[tuple[int, ...], ...]:
     return tuple(tuple(int(x) for x in r) for r in e8.ROOTS)
 

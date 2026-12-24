@@ -42,7 +42,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics import config
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -68,12 +69,14 @@ def bracket(x: float) -> float:
 # ------------------------------------------------------------------------------------------------ on E8's 248
 
 def _half_a_step(delta: Fraction, way: int = 1) -> np.ndarray:
-    """V (way 1) or V^-1: a step back with half of delta's turn, or its reverse"""
+    """V (way 1) or V^-1: a step back with half of delta's turn, or its reverse (ansatz: three_steps_plus)"""
     from physics.math import alphabet
     from physics.observer.particles import mode_apart as M
     from physics.observer.particles import shift_order as SO
     P = M._cycle()[0]
     half = np.exp(alphabet.i() * way * float(delta) * SO._all_lengths() / 4)
+    if config.get("three_steps_plus") == "to minus one":                     # the square turns over: a quarter turn each half
+        half = half * alphabet.i() ** way
     return (np.linalg.inv(P) if way > 0 else P) * half[None, :]
 
 
@@ -98,7 +101,7 @@ def _quarter_mirrors(i: int, both_ways: np.ndarray) -> tuple[np.ndarray, np.ndar
     return tuple((X * np.exp(alphabet.i() * way * half)[None, :]) @ Y for way in (1, -1))
 
 
-@tick_cache()
+@mass_cache()
 def rows(delta: Fraction, mirror: int = 1, step: int = 1) -> tuple[np.ndarray, ...]:
     """C as two brackets, for each of the eight and each two in one go; -1 turns the half mirror or the step round, the
     first of which is the two brackets in the other order"""
@@ -176,7 +179,7 @@ def half_mirror_in_turns(n: int) -> Fraction:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def row(sector: str, delta: float | None = None) -> tuple[tuple[int, float, float, float], ...]:
     """(n, the middle mirror's turn, step + half mirror, step - half mirror) on the places k = 0, 1, 2"""
     from physics.observer.particles import a_third_of_colour as TC

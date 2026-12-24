@@ -27,7 +27,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import part_of_a_whole as PW
 
 PUT_IN: tuple[str, ...] = ()
@@ -61,7 +61,7 @@ def _less(a: Vec, b: Vec) -> Vec:
     return tuple(int(x) for x in np.subtract(a, b))
 
 
-@tick_cache()
+@mass_cache()
 def _turns(quark: str) -> tuple[Vec, ...]:
     """left half less right half, of one colour and any two generations"""
     halves: dict[tuple[int, ...], tuple[set[Vec], set[Vec]]] = collections.defaultdict(lambda: (set(), set()))
@@ -71,7 +71,7 @@ def _turns(quark: str) -> tuple[Vec, ...]:
     return tuple(sorted({_less(a, b) for lefts, rights in halves.values() for a in lefts for b in rights}))
 
 
-@tick_cache()
+@mass_cache()
 def _ring() -> tuple[tuple[Fraction, ...], ...]:
     """a row for each of the ring's five places, the generations first, to multiply a vector with: the quark doublets that
     differ in their place only, each less the mean of the five"""
@@ -115,7 +115,7 @@ def _sums(quark: str, many: int) -> set[Vec]:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def _joins(ups: int, downs: int) -> tuple[Vec, ...]:
     return tuple(sorted({tuple(int(x) for x in np.add(a, b)) for a in _sums("up", ups) for b in _sums("down", downs)}))
 

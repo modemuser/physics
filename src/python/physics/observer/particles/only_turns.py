@@ -21,13 +21,13 @@ pair of places, the others on one, and a pair joins the places outside it.
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -37,7 +37,7 @@ TOL = 1e-8
 
 # ------------------------------------------------------------------------------------------------ turns and stretches
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _pairs() -> tuple[tuple[np.ndarray, np.ndarray], ...]:
     """(ad E_h, ad E_-h) for each of the 120 mirrors"""
     from physics.observer.particles import all_mirrors as AM
@@ -49,7 +49,7 @@ def whole_numbers() -> bool:
     return all(np.array_equal(x, np.round(x)) for pair in _pairs() for x in pair)
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _turns() -> np.ndarray:
     return np.array([a + b for a, b in _pairs()])
 
@@ -93,7 +93,7 @@ def turns_close(trials: int = 6) -> bool:
 
 # ------------------------------------------------------------------------------------------------ what is spared
 
-@tick_cache()
+@mass_cache()
 def _photon_and_gluons() -> np.ndarray:
     """the charge's still direction and the gluons' roots, as columns of the 248"""
     from physics.math import counts
@@ -113,7 +113,7 @@ def _sparing(directions: np.ndarray) -> np.ndarray:
     return u[:, int((size > TOL).sum()):].T
 
 
-@tick_cache()
+@mass_cache()
 def _sparing_turns() -> np.ndarray:
     return _sparing(_turns())
 
@@ -217,8 +217,8 @@ def charge_is_colours_count() -> bool:
 # ------------------------------------------------------------------------------------------------ the ring of five
 
 
-@tick_cache()
-def _joins(sector: str, half: int) -> dict[Vec, frozenset]:
+@mass_cache()
+def _joins(sector: str, half: int) -> Mapping[Vec, frozenset]:
     """for each root of one colour of a half, at every ring place, the roots of the other half the mirrors join it to"""
     from physics.observer.particles import all_mirrors as AM
     from physics.observer.particles import fewer_put_ins as FP

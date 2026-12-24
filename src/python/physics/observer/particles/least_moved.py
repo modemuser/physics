@@ -33,12 +33,13 @@ the condition that every body has its half; without it kind 6 would leave more, 
 from __future__ import annotations
 
 import collections
-import functools
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics import config
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
@@ -64,13 +65,13 @@ def _reflect(x: Vec, h: Vec) -> Vec:
     return tuple(int(i) for i in np.array(x) - _ip(x, h) * np.array(h))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _roots() -> tuple[Vec, ...]:
     return tuple(_oe()._vec(r) for r in _tl()._roots())
 
 
-@functools.lru_cache(maxsize=None)
-def _kind_of() -> dict[Vec, int]:
+@mass_cache()
+def _kind_of() -> Mapping[Vec, int]:
     """six times the hypercharge, a whole number on every root"""
     Y = _tl()._charge_vector("Y")
     form = _tl()._form()
@@ -79,7 +80,7 @@ def _kind_of() -> dict[Vec, int]:
 
 # ------------------------------------------------------------------------------------------------ the day, and the six kinds
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _forces() -> tuple[Vec, ...]:
     return tuple(_oe()._vec(r) for name in ("W", "gluon") for r in _tl()._named(name))
 
@@ -111,7 +112,7 @@ def kinds_are_whole() -> bool:
 
 # ------------------------------------------------------------------------------------------------ the other half
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _left() -> frozenset[Vec]:
     """left-handed matter: the states on one of the ring's five places or on a pair (three_places.py), not their opposites"""
     left = (1, 2, -3, -4, 6)    # number: quark doublet, anti-down, lepton doublet, anti-up, positron, in sixths
@@ -136,7 +137,7 @@ def _still_parts(h: Vec) -> tuple[np.ndarray, tuple[Vec, ...]]:
     return turned[1:] @ span, tuple(r for r in _forces() if _ip(r, h) == 0)
 
 
-@tick_cache()
+@mass_cache()
 def _acting(h: Vec) -> tuple[Vec, ...]:
     """all mirrors that leave still what h does, one root of each"""
     directions, roots = _still_parts(h)
@@ -169,8 +170,11 @@ def moved_by_size(kind: int) -> Fraction:
 
 
 def picked_kind() -> int:
-    """every body has its half by one turn, and the least is moved, by size and by count alike"""
+    """every body has its half by one turn, and the least is moved, by size and by count alike
+    (ansatz: least_moved)"""
     serve = [k for k in kinds() if joined_by_kind(k) == matter()]
+    if config.get("least_moved") == "the fewest ticks":
+        return min(serve, key=ticks_in_the_bracket)
     by_size, by_count = min(serve, key=moved_by_size), max(serve, key=left_still)
     assert by_size == by_count
     return by_size

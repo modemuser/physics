@@ -14,6 +14,8 @@ from fractions import Fraction
 
 import numpy as np
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 from physics.math import counts
 
@@ -40,7 +42,7 @@ def tick_turn(k: int) -> int:
         if n > 1e-9:
             c = (u @ C @ (W @ u)) / n
             s = ((J[k] @ u) @ C @ (W @ u)) / n
-            x = math.atan2(s, c) / (2 * math.pi) * counts.DAY
+            x = math.atan2(s, c) / (alphabet.turn()) * counts.DAY
             assert abs(x - round(x)) < 1e-9
             return round(x) % counts.DAY
     raise AssertionError("empty plane")
@@ -50,13 +52,13 @@ def forward_ticks(a, b) -> int | None:
     from physics.modem.stack import handed_angle as HA
     th = [Fraction(HA.signed_angle(k, a, b)).limit_denominator(counts.DAY) for k in (1, 2)]
     for t in range(counts.DAY):
-        if all((Fraction(t * tick_turn(k), 15) - th[k - 1]) % 2 == 0 for k in (1, 2)):
+        if all((Fraction(t * tick_turn(k), counts.DAY // 2) - th[k - 1]) % 2 == 0 for k in (1, 2)):
             return t
     return None
 
 
 @tick_cache()
-def readings() -> dict:
+def readings() -> Mapping:
     """(left, right) -> (place, forward ticks)"""
     from physics.modem.stack import both_hands as BH
     from physics.modem.stack import handed_angle as HA
@@ -92,7 +94,7 @@ def forward_in_plane(k: int, a, b) -> int | None:
     from physics.modem.stack import handed_angle as HA
     th = Fraction(HA.signed_angle(k, a, b)).limit_denominator(counts.DAY)
     for t in range(5):
-        if (Fraction(t * tick_turn(k), 15) - th) % 2 == 0:
+        if (Fraction(t * tick_turn(k), counts.DAY // 2) - th) % 2 == 0:
             return t
     return None
 
@@ -103,7 +105,7 @@ def whole_planes(a, b) -> tuple[int, ...]:
 
 
 @tick_cache()
-def in_whole_plane() -> dict:
+def in_whole_plane() -> Mapping:
     """(electron's shape, place) -> set of (plane, forward ticks) in the plane where the switch is whole"""
     from physics.modem.stack import axes_and_clocks as AC
     from physics.modem.stack import both_hands as BH

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from collections.abc import Mapping
 from physics.cache import tick_cache
 from physics.math import counts
 
@@ -34,7 +35,7 @@ def _w() -> np.ndarray:
 def _powers() -> tuple:
     w = _w()
     out = [np.eye(8, dtype=np.int64)]
-    for _ in range(29):
+    for _ in range(counts.DAY - 1):
         out.append(w @ out[-1])
     return tuple(out)
 
@@ -48,7 +49,7 @@ def _projector(part: str) -> np.ndarray:
 
 def order_on(part: str) -> int:
     p = _projector(part)
-    for n in range(1, 31):
+    for n in range(1, counts.DAY + 1):
         if np.allclose(_powers()[n % counts.DAY] @ p, p, atol=1e-9):
             return n
     raise AssertionError("no order")
@@ -64,7 +65,7 @@ def closing_ticks(part: str, a, b) -> tuple[int, ...]:
 
 
 @tick_cache()
-def rates(part: str) -> dict:
+def rates(part: str) -> Mapping:
     from physics.modem.stack import both_hands as BH
     from physics.modem.stack import handed_angle as HA
     out: dict = {}

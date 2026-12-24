@@ -63,7 +63,7 @@ def charge_vector_thrice() -> tuple[int, ...]:
     """the vector whose product with a root is three times its charge: 3 (u2 / 2 - b / 6), b the day vector and u2
     the reversed one (the charge vector of ONE-454, as a whole vector)"""
     b, u2, _ = still_five._still()
-    return tuple(int(Fraction(3, 2) * Fraction(y) - Fraction(x) / 2) for x, y in zip(b, u2))
+    return tuple(int(Fraction(3, 2) * Fraction(y) - Fraction(x) / 2) for x, y in zip(b, u2))  # number: the share of the second five
 
 
 def frames_adding_to(v: Sequence[int], count: int) -> list[tuple[tuple[int, ...], ...]]:

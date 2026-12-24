@@ -87,7 +87,7 @@ def family_d5s() -> tuple[tuple[frozenset, frozenset], ...]:
     out = []
     for a in a3s():
         d = d5_of(a)
-        if len(d) == 40:
+        if len(d) == 40:  # number: D5 has forty roots
             out.append((a, d))
     return tuple(out)
 
@@ -119,7 +119,7 @@ def _orbits_under(gens: frozenset) -> list[frozenset]:
 
 def sixteens(pair) -> list[frozenset]:
     _, d = pair
-    return [o for o in _orbits_under(d) if len(o) == 16]
+    return [o for o in _orbits_under(d) if len(o) == 16]  # number: a family's sixteen states
 
 
 def charges(orbit) -> list[Fraction]:

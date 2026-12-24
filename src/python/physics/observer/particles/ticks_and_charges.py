@@ -19,10 +19,11 @@ the masses in GeV need the scale A, which is not given.
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -39,7 +40,7 @@ def _f():
     return F
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _all() -> tuple[Vec, ...]:
     return tuple(tuple(int(x) for x in v) for v in _pt().tried())
 

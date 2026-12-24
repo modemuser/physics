@@ -34,9 +34,13 @@ Vec = tuple[Fraction, ...]
 Q5 = (Fraction(-5), Fraction(3), Fraction(1))     # the form's three weights on the parts along b, u2, the plane
 
 
+# the Cartan matrix's own entries that are not nought: (i, j, whole number)
+_LINKS = tuple((i, j, int(e8.CARTAN[i][j])) for i in range(8) for j in range(8) if e8.CARTAN[i][j])
+
+
 def _inner(u: Sequence, v: Sequence) -> Fraction:
-    c = e8.CARTAN
-    return sum((Fraction(u[i]) * int(c[i][j]) * Fraction(v[j]) for i in range(8) for j in range(8)), Fraction(0))
+    u, v = [Fraction(x) for x in u], [Fraction(x) for x in v]
+    return sum((u[i] * c * v[j] for i, j, c in _LINKS if u[i] and v[j]), Fraction(0))
 
 
 def _apply(m, v: Sequence) -> Vec:
@@ -72,7 +76,7 @@ def _still() -> tuple[Vec, Vec, tuple[Vec, Vec, Vec]]:
         r2 = tuple(-x for x in r2)
     w1 = tuple((2 * Fraction(a) + b) / 3 for a, b in zip(r1, r2))
     ws = (w1, _apply(m, w1), _apply(m, _apply(m, w1)))
-    assert all(sum(x) == 0 for x in zip(*ws)) and _inner(w1, w1) == Fraction(2, 3)
+    assert all(sum(x) == 0 for x in zip(*ws)) and _inner(w1, w1) == Fraction(2, 3)  # number: a weight of the triangle, 2/3 long
     return out[0], out[1], ws
 
 
@@ -105,7 +109,7 @@ def form(x: Sequence, y: Sequence) -> Fraction:
 def weights() -> tuple[Vec, Vec, Vec, Vec, Vec]:
     """the five weights of the still space: b/15 - w_k (k = 1, 2, 3) and -b/10 + u2/2, -b/10 - u2/2"""
     b, u2, ws = _still()
-    three = tuple(tuple(x / 15 - y for x, y in zip(b, w)) for w in ws)
+    three = tuple(tuple(x / (counts.DAY // 2) - y for x, y in zip(b, w)) for w in ws)
     return (*three, tuple(-x / 10 + y / 2 for x, y in zip(b, u2)), tuple(-x / 10 - y / 2 for x, y in zip(b, u2)))
 
 
@@ -114,7 +118,7 @@ def links_of(r: Sequence) -> tuple[Fraction, Fraction, Fraction, Fraction]:
     x_1 + x_2 + x_3 = <r, b>/2 + 3 <r, u2>/2, and x_k = (x_1 + x_2 + x_3)/3 - <r, w_k>"""
     b, u2, ws = _still()
     x4 = -_inner(r, u2)
-    s = _inner(r, b) / 2 - Fraction(3, 2) * x4
+    s = _inner(r, b) / 2 - Fraction(3, 2) * x4  # number: the share of x4 on a pair
     x = [s / 3 - _inner(r, w) for w in ws]
     return x[0], x[1], x[2], x4
 

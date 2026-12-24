@@ -17,10 +17,11 @@ Side: the modem (reads E8, the kinds and the address).
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from itertools import combinations
 from typing import Iterable, Sequence
 
+from collections.abc import Mapping
+from physics.math import counts
 from physics.cache import tick_cache
 from physics.math import e8
 from physics.modem import kind
@@ -29,25 +30,26 @@ from physics.modem.stack import two_fives
 
 Root = tuple
 
-E_RIGHT = "right-handed charged lepton"
-E_LEFT = "left-handed charged lepton"
-NEUTRINO = "neutrino"
-QUARK_DOUBLET = "quark doublet"
-DOWN_RIGHT = "down-type right-handed quark"
-UP_RIGHT = "up-type right-handed quark"
-GLUON = "gluon"
-W = "W"
-RING = "neutral ring root"
-TWELVE = "X-like twelve"
+# a sort is a kind (s, nc, nw) without its sign; 101 is split by the colour links (what each is: observer.dictionary.sorts)
+S202 = "202"
+S101_OFF = "101 off the colour links"
+S101_ON = "101 on the colour links"
+S211 = "211"
+S110 = "110"
+S220 = "220"
+S020 = "020"
+S002 = "002"
+S000 = "000"
+S011 = "011"
 
-SORTS = (E_RIGHT, E_LEFT, NEUTRINO, QUARK_DOUBLET, DOWN_RIGHT, UP_RIGHT, GLUON, W, RING, TWELVE)
-HALF_LIGHTS = (E_LEFT, NEUTRINO)
+SORTS = (S202, S101_OFF, S101_ON, S211, S110, S220, S020, S002, S000, S011)
+HALF_LIGHTS = (S101_OFF, S101_ON)
 
-_BY_KIND = {(2, 0, 2): E_RIGHT, (2, 1, 1): QUARK_DOUBLET, (1, 1, 0): DOWN_RIGHT, (2, 2, 0): UP_RIGHT,
-            (0, 2, 0): GLUON, (0, 0, 2): W, (0, 0, 0): RING, (0, 1, 1): TWELVE}
+_BY_KIND = {(2, 0, 2): S202, (2, 1, 1): S211, (1, 1, 0): S110, (2, 2, 0): S220,
+            (0, 2, 0): S020, (0, 0, 2): S002, (0, 0, 0): S000, (0, 1, 1): S011}
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def roots() -> tuple[Root, ...]:
     return tuple(sorted(tuple(int(x) for x in r) for r in e8.ROOTS))
 
@@ -63,12 +65,12 @@ def charge_thrice() -> Root:
 
 
 @tick_cache()
-def _sorts() -> dict[Root, str]:
+def _sorts() -> Mapping[Root, str]:
     out = {}
     for r in roots():
         s, nc, nw = kind.particle(r).kind
         if (abs(s), nc, nw) == (1, 0, 1):
-            out[r] = E_LEFT if ring_five.address(r)[:3] == (0, 0, 0) else NEUTRINO
+            out[r] = S101_OFF if ring_five.address(r)[:3] == (0, 0, 0) else S101_ON
         else:
             out[r] = _BY_KIND[(abs(s), nc, nw)]
     return out
@@ -122,7 +124,7 @@ def reads_charge(direction: Sequence[int]) -> int:
 
 
 @tick_cache()
-def push_squared(sort: str) -> dict[Root, int]:
+def push_squared(sort: str) -> Mapping[Root, int]:
     """F_K(r) = sum over the pairs of the sort of <a, r>^2, on every root r"""
     ps = pairs(sort)
     return {r: sum(product(a, r) ** 2 for a in ps) for r in roots()}
@@ -194,7 +196,7 @@ def weights_for_charge_squared(sorts: Sequence[str]) -> tuple[Fraction, ...] | N
 
 
 @tick_cache()
-def least_sets_for_charge_squared() -> dict[tuple[str, ...], tuple[Fraction, ...]]:
+def least_sets_for_charge_squared() -> Mapping[tuple[str, ...], tuple[Fraction, ...]]:
     """the least sets of sorts whose squares combine to the charge squared, with their weights; no set of fewer
     sorts does it"""
     for n in range(1, len(SORTS) + 1):
@@ -251,7 +253,7 @@ def _in_whole_span(basis: list[list[int]], v: Sequence[int]) -> bool:
     return not any(v)
 
 
-def least_multiple_in_whole_span(*sorts: str, upto: int = 60) -> int | None:
+def least_multiple_in_whole_span(*sorts: str, upto: int = 2 * counts.DAY) -> int | None:
     """the least m with m * 3q a whole-number combination of roots of these sorts; None when no multiple is"""
     basis = _whole_basis(of_sorts(*sorts))
     q = charge_thrice()
@@ -300,8 +302,8 @@ def fifteen_quark_doublets() -> tuple[Root, ...] | None:
     """fifteen quark doublet frames that add to 3q: six of charge -1/3 and nine of charge +2/3 (the only counts
     the four numbers allow)"""
     q = charge_thrice()
-    low = [r for r in of_sorts(QUARK_DOUBLET) if product(q, r) == -1]
-    high = [r for r in of_sorts(QUARK_DOUBLET) if product(q, r) == 2]
+    low = [r for r in of_sorts(S211) if product(q, r) == -1]
+    high = [r for r in of_sorts(S211) if product(q, r) == 2]
     six, four, five = sums(low, 6), sums(high, 4), sums(high, 5)
     for s, way in six.items():
         rest = tuple(x - y for x, y in zip(q, s))
@@ -316,8 +318,8 @@ def half_light_fives() -> list[tuple[Root, ...]]:
     """every set of four left-handed charged lepton frames and one neutrino frame that adds to 3q (a frame may
     come more than once)"""
     q = charge_thrice()
-    charged = [r for r in of_sorts(E_LEFT) if product(q, r) > 0]
-    neutrinos = set(of_sorts(NEUTRINO))
+    charged = [r for r in of_sorts(S101_OFF) if product(q, r) > 0]
+    neutrinos = set(of_sorts(S101_ON))
     out = []
     for i, a in enumerate(charged):
         for j in range(i, len(charged)):

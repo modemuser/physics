@@ -35,11 +35,14 @@ the two it joins stand on its own two corners.
 """
 from __future__ import annotations
 
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from collections.abc import Mapping
+
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -92,7 +95,7 @@ def kinds_by_number() -> dict[int, str]:
 
 # ------------------------------------------------------------------------------------------------ on states
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _polygon(name: str) -> tuple[np.ndarray, np.ndarray]:
     """a clock's simple roots, and p times the inverse of their form, whole numbers"""
     roots = np.array([r for k, r in _lm()._oe()._seven() if k == name], dtype=int)
@@ -165,8 +168,8 @@ def delta(sector: str) -> Fraction:
 
 # ------------------------------------------------------------------------------------------------ three generations
 
-@functools.lru_cache(maxsize=None)
-def _corners() -> dict[Vec, frozenset[int]]:
+@mass_cache()
+def _corners() -> Mapping[Vec, frozenset[int]]:
     """which of the pentagon's corners a matter state or a mirror of the picked kind stands on"""
     form, (roots, inverse) = _lm()._tl()._form(), _polygon("ring")
     met = {r: roots @ form @ np.array(r) for r in _lm()._roots()}

@@ -27,7 +27,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
@@ -40,7 +40,7 @@ def _mb():
     return MB
 
 
-@tick_cache()
+@mass_cache()
 def _sizes(sector: str) -> tuple[float, float, float]:
     """|ways of half the mirror|^2, |ways of the step|^2 and |all four|^2 on every state of the kind, one value"""
     from physics.math import counts
@@ -89,7 +89,7 @@ def _way_in_c() -> Fraction:
     return SJ.way(SJ.ways_in_c())
 
 
-@tick_cache()
+@mass_cache()
 def masses_squared(sector: str, half: int = 0, way: Fraction | None = None) -> tuple[float, ...]:
     """C as two brackets (row_of_brackets.py, run 2953); with a way given, as four ways added, each counting that"""
     from physics.observer.particles import fewer_put_ins as FP
@@ -105,7 +105,7 @@ def masses_squared(sector: str, half: int = 0, way: Fraction | None = None) -> t
     return ST._table(roots, M._modes(roots), d, _mb()._acts(d), float(way))
 
 
-@tick_cache()
+@mass_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
     """by the fewest turns, one each, and C as two brackets, in whichever order (fewest_turns.py, run 2954)"""
     from physics.observer.particles import fewest_turns as FT

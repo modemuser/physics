@@ -10,6 +10,8 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
+from physics.math import alphabet
+
 
 def longitude_of_a_length(length: Fraction | float, u: Fraction | float) -> float:
     """the longitude, in radians, covered by a length laid along the circle of latitude at u = sin(latitude) on a
@@ -76,5 +78,5 @@ def measured_modulus_squared() -> tuple[float, float]:
 def ratios_of(modulus_squared: Fraction | float, phase: Fraction | float) -> tuple[float, float]:
     """(second/first, third/second) of the masses (1 + 2 |c/d| cos(phase + k turn/3))^2, lightest first"""
     r = 2 * math.sqrt(float(modulus_squared))
-    m = sorted((1 + r * math.cos(float(phase) + math.tau * k / 3)) ** 2 for k in range(3))
+    m = sorted((1 + r * math.cos(float(phase) + alphabet.turn() * k / 3)) ** 2 for k in range(3))
     return m[1] / m[0], m[2] / m[1]

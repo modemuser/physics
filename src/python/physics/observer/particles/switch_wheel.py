@@ -53,14 +53,15 @@ def switch_cycle_works(a) -> bool:
     return P(a) == a and set(img) == set(b) and all(i != x for i, x in zip(img, b))
 
 
-def switch_side_products() -> set:
+@tick_cache()
+def switch_side_products() -> frozenset:
     from physics.observer.particles import hand_pairing as HP
     out = set()
     for a in electrons():
         for b in partners(a):
             u = HP.fused_u(a, b)
             out.add((1 - u * u) / 4)
-    return out
+    return frozenset(out)
 
 
 @tick_cache()
@@ -139,7 +140,7 @@ def ring_roots_are_the_pool() -> bool:
     from physics.math.e8 import ROOTS
     from physics.modem.stack import family_d5 as FD
     ring = {_t(r) for r in ROOTS if _names(r)[0] == "ring"}
-    return len(ring) == 20 and ring == {_t(r) for r in FD.pool()}
+    return len(ring) == 20 and ring == {_t(r) for r in FD.pool()}  # number: the ring's twenty roots
 
 
 def family_turn_keeps_names() -> int:
@@ -164,7 +165,7 @@ def ratio_miss_on_the_own_cycle() -> float:
     side product, d and |c| the package's lepton table"""
     from physics.data import pdg
     a = electrons()[0]
-    if not (switch_cycle_works(a) and switch_cycle_keeps_every_name(a) and switch_side_products() == {Fraction(2, 9)}):
+    if not (switch_cycle_works(a) and switch_cycle_keeps_every_name(a) and switch_side_products() == {Fraction(2, 9)}):  # number: the electron's angle, compared
         return math.inf
     m = _wheel_masses()
     me, mmu, mtau = (pdg.mass(x).value for x in ("S003", "S004", "S035"))

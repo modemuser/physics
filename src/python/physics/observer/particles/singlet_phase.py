@@ -11,6 +11,8 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -33,7 +35,7 @@ def singlet() -> dict:
 
 
 def lighter_ratio(delta: float) -> float:
-    m = sorted((1 + math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3)) ** 2 for k in range(3))
+    m = sorted((1 + math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3)) ** 2 for k in range(3))
     return m[1] / m[0]
 
 

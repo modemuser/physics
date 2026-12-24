@@ -28,9 +28,9 @@ from physics.math import alphabet
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
-_MASS_ANGLE = 0.7
+_MASS_ANGLE = 0.7  # number: a sample mass angle
 _SIZE = 0.1
-DIRECTIONS = ((1, 1, -1), (1, 1, 1), (1, 1, 0), (0.3, 0.5, 0.81), (1, 2, 3), (2, -1, 0.5), (1, 0, 0.2))
+DIRECTIONS = ((1, 1, -1), (1, 1, 1), (1, 1, 0), (0.3, 0.5, 0.81), (1, 2, 3), (2, -1, 0.5), (1, 0, 0.2))  # number: sample directions
 
 
 def _inner(a, b) -> Fraction:
@@ -62,7 +62,7 @@ def _spin_space():
     j = spin._spin_generators_16()
     j2 = sum(g @ g for g in j)
     values, vectors = np.linalg.eigh((j2 + j2.conj().T) / 2)
-    b = vectors[:, np.abs(values - 0.75) < 1e-6]
+    b = vectors[:, np.abs(values - 0.75) < 1e-6]  # number: spin one half, s (s + 1)
     jb = [b.conj().T @ g @ b for g in j]
     zv, zvec = np.linalg.eigh((jb[2] + jb[2].conj().T) / 2)
     u = zvec[:, np.abs(zv - 0.5) < 1e-6]
@@ -130,7 +130,7 @@ def index_residuals(size: float) -> np.ndarray:
     finally:
         _SIZE = old
     units = []
-    for i in range(16):
+    for i in range(16):  # number: the walk's sixteen bands
         e = np.zeros((4, 4), dtype=complex)
         e[i // 4, i % 4] = 1
         units.append(d @ np.kron(np.eye(2), e) @ di)
@@ -141,7 +141,7 @@ def index_residuals(size: float) -> np.ndarray:
 def far_view_index_operators() -> tuple[int, float, float]:
     """(how many index operators keep both branches in every direction as k -> 0, the ratio of their largest residual at
     k = 0.03 and at 0.01 (3 when it falls as k), the least residual of the rest at 0.01)"""
-    small, smaller = index_residuals(0.03), index_residuals(0.01)
+    small, smaller = index_residuals(0.03), index_residuals(0.01)  # number: two small momenta, for the order of the remainder
     count = int(np.sum(smaller < 0.1))
     return count, float(small[count - 1] / smaller[count - 1]), float(smaller[count])
 
@@ -157,7 +157,7 @@ def branch_split() -> float:
     finally:
         _SIZE = old
     units = []
-    for i in range(16):
+    for i in range(16):  # number: the walk's sixteen bands
         e = np.zeros((4, 4), dtype=complex)
         e[i // 4, i % 4] = 1
         units.append(e)

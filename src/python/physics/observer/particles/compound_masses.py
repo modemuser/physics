@@ -8,11 +8,14 @@ families (observer.dictionary.generations) for the comparison with the phase off
 """
 from __future__ import annotations
 
+import cmath
 import math
 import random
 from fractions import Fraction
 
 import numpy as np
+
+from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
@@ -26,11 +29,11 @@ def electrons():
 def wheel(delta, amplitude_squared=Fraction(1, 2)) -> list[float]:
     """the three sqrt m of the circulant d 1 + c P + conj(c) P^-1, d = 1, |c| = sqrt(amplitude^2), arg c = delta rad"""
     a = math.sqrt(float(amplitude_squared))
-    return sorted(1 + 2 * a * math.cos(float(delta) + 2 * math.pi * k / 3) for k in range(3))
+    return sorted(1 + 2 * a * math.cos(float(delta) + alphabet.turn() * k / 3) for k in range(3))
 
 
 def wheel_turns(fraction_of_a_turn) -> list[float]:
-    return wheel(2 * math.pi * float(fraction_of_a_turn))
+    return wheel(alphabet.turn() * float(fraction_of_a_turn))
 
 
 def equal_pairs(values, tol: float = 1e-9) -> int:
@@ -48,7 +51,7 @@ def bracket_three(seed: int) -> list[float]:
 
 
 def _circulant(delta) -> np.ndarray:
-    c = math.sqrt(0.5) * complex(math.cos(float(delta)), math.sin(float(delta)))
+    c = math.sqrt(0.5) * cmath.exp(alphabet.i() * float(delta))
     P = np.roll(np.eye(3), 1, axis=0)
     return np.eye(3) + c * P + np.conj(c) * P.T
 
@@ -117,7 +120,7 @@ def _sense(items, P) -> int:
     fr = {}
     for x in items:
         y, n = FS._step(x), 1
-        while y not in S and n < 60:
+        while y not in S and n < 60:  # number: a stop
             y, n = FS._step(y), n + 1
         fr[x] = y
     if all(P(x) == fr[x] for x in items):
@@ -143,7 +146,7 @@ def halves_mass(delta, sense_1: int, sense_2: int, amplitude_squared=Fraction(1,
     P = np.roll(np.eye(3), 1, axis=0)
 
     def T(d):
-        c = a * complex(math.cos(d), math.sin(d))
+        c = a * cmath.exp(alphabet.i() * d)
         return np.eye(3) + c * P + np.conj(c) * P.T
 
     M = T(sense_1 * float(delta)) @ T(sense_2 * float(delta)).conj().T

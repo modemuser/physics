@@ -23,6 +23,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import least_squares
 
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -46,7 +47,7 @@ class Wheel:
 
 
 def _lam(r: float, delta: float) -> list[float]:
-    return [1 + r * math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3)]
+    return [1 + r * math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3) for k in range(3)]
 
 
 def _masses(A: float, r: float, delta: float, kappa: float) -> list[float]:
@@ -174,7 +175,7 @@ def side_product(sides: tuple[int, int]) -> float:
 def needed_u(branch: str) -> float | None:
     """the u at which the side product (1 - u^2)/4 would be the polynomial's delta; None above 1/4"""
     d = wheel_of(branch, "common").delta
-    return math.sqrt(1 - 4 * d) if d <= 0.25 else None
+    return math.sqrt(1 - 4 * d) if d <= 0.25 else None  # number: the largest m^2/4E^2
 
 
 # ------------------------------------------------------------------------------------------------ uniform forms

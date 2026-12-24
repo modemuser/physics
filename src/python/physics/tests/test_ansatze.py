@@ -167,6 +167,28 @@ def test_the_central_equations_choices_stand_in_the_ledger() -> None:
 
 
 
+def test_the_formulas_five_choices_can_be_swapped() -> None:
+    """24 Dec: each of the mass formula's choices has another value the package can run, and with it a target is lost: three
+    generations only, the gluons left still, Koide's two thirds, the charged leptons' ratios (twice)"""
+    from fractions import Fraction
+    from physics.observer.particles import beside_the_mirror as BM
+    from physics.observer.particles import least_moved as LM
+    from physics.observer.particles import one_formula as OF
+    from physics.observer.particles import three_places as TP
+
+    def reached() -> dict[str, bool]:
+        return {"nothing_told_apart": {len(on) for on, _ in TP.consistent_and_alike()} == {3},
+                "least_moved": LM.left_still(LM.picked_kind()) == 9,
+                "stay_and_step_alike": abs(BM.koide(1) - 2 / 3) < 1e-12,
+                "three_steps_plus": OF.miss("leptons") < 1e-4,
+                "ticks_gathered": OF.phase("leptons") == Fraction(2, 9)}
+    assert set(reached()) == set(OF.LEDGER) and all(reached().values())
+    for name in OF.LEDGER:
+        with config.override(**{name: config.setting(name).alternatives[0]}):
+            assert not reached()[name], name
+    assert all(reached().values())
+
+
 def test_the_quarks_two_choices_can_be_swapped() -> None:
     """24 Dec: with the down quark counted by itself its angle is 650/2601 and not the electron's 2/9; without the
     stretch the down quarks have the charged leptons' two ratios. Back at the defaults the values are as before."""

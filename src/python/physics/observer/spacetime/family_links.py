@@ -12,7 +12,6 @@ storey's numbering of CRY-948 is put in there too).
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from itertools import permutations
 
 import numpy as np
@@ -134,8 +133,8 @@ def carries_onto_the_storey(n: int) -> bool:
     return all({storey_copy(carry(n, r)) for r in o} == {i + 1} for i, o in enumerate(electron_copies(n)))
 
 
-@lru_cache(maxsize=None)
-def _link_gram_inverse() -> sympy.Matrix:
+@tick_cache()
+def _link_gram_inverse() -> sympy.ImmutableMatrix:
     from physics.observer.spacetime import modem_links as ML
     n = ML.links()
     G = sympy.Matrix(4, 4, lambda i, j: sympy.Rational(ML.ip(n[i], n[j])))

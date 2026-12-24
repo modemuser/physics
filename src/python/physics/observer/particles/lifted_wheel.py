@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import cmath
 import math
-from functools import lru_cache
 
 import numpy as np
 
@@ -41,7 +40,7 @@ def _idx(r) -> int:
     return e8.INDEX[e8.Root(_root(r))]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _ad(r) -> np.ndarray:
     from physics.math.e8 import bracket as B
     return B.ad_matrices()[_idx(r)].astype(float)
@@ -57,7 +56,7 @@ def _exp_nilpotent(N: np.ndarray) -> np.ndarray:
     return out
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def lift(a) -> np.ndarray:
     """Tits's lift of the reflection in the root a, as a matrix on the 248 basis vectors (columns)"""
     ea, fa = _exp_nilpotent(_ad(a)), _exp_nilpotent(_ad(tuple(-x for x in a)))

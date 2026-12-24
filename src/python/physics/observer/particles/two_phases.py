@@ -17,15 +17,17 @@ errors). Put in: nothing.
 from __future__ import annotations
 
 import math
-from functools import lru_cache
 
 import numpy as np
 from scipy.optimize import least_squares
 
+from physics.cache import tick_cache
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 RIGHT = {"down": "d", "up": "u"}
-SCAN = 13                                            # starts per phase for the two-phase scan
+SCAN = 13  # number: starts per phase for the two-phase scan
 
 
 def joining(sector: str) -> tuple:
@@ -48,7 +50,7 @@ def mode_values(sector: str) -> tuple[int, ...]:
 
 
 def _lam(delta: float, r: float = 1.0) -> list[float]:
-    return [1 + r * math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3)]
+    return [1 + r * math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3) for k in range(3)]
 
 
 def masses(d2: float, d3: float, kappa: float = 1.0, modes=(1, 1, 1)) -> list[float]:
@@ -81,7 +83,7 @@ def down_hits() -> bool:
     return _in("down", down_masses())
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def two_phase_solutions(sector: str, modes: tuple = (1, 1, 1)) -> tuple:
     """(delta_2, delta_3) meeting both measured ratios' window middles at r = 1, kappa = 1, from a scan of starts
     (a reading, not a prediction: two phases for two ratios); each pair folded into (-turn/6, turn/6] when the modes
@@ -92,28 +94,28 @@ def two_phase_solutions(sector: str, modes: tuple = (1, 1, 1)) -> tuple:
     def f(p):
         ms = masses(*p, modes=modes)
         if ms[0] <= 0:
-            return [50.0, 50.0]
+            return [50.0, 50.0]  # number: far off, a stop
         a, b = ratios(ms)
         return [math.log(a) - t[0], math.log(b) - t[1]]
     out = set()
-    for a in np.linspace(-math.pi, math.pi, SCAN):
-        for b in np.linspace(-math.pi, math.pi, SCAN):
+    for a in np.linspace(-alphabet.half_turn(), alphabet.half_turn(), SCAN):
+        for b in np.linspace(-alphabet.half_turn(), alphabet.half_turn(), SCAN):
             s = least_squares(f, [a, b], xtol=1e-14, ftol=1e-14)
             if max(abs(x) for x in s.fun) < 1e-9:
-                span = 2 * math.pi / 3 if len(set(modes)) == 1 else 2 * math.pi   # a third of a turn renames k
+                span = alphabet.turn() / 3 if len(set(modes)) == 1 else alphabet.turn()   # a third of a turn renames k
                 fold = lambda x: round(((x + span / 2) % span) - span / 2, 4)          # only when the modes are equal
                 out.add((fold(s.x[0]), fold(s.x[1])))
     return tuple(sorted(out))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def best_two_phase(sector: str) -> tuple[float, float, float, float]:
     """the two phases on a grid that bring the ratios nearest the window middles (log miss), and the ratios there"""
     from physics.observer.particles import phase_power as PP
     t = [math.sqrt(lo * hi) for lo, hi in PP.window(sector)]
     best = None
-    for a in np.linspace(-math.pi / 3, math.pi / 3, 241):
-        for b in np.linspace(-math.pi, math.pi, 721):
+    for a in np.linspace(-alphabet.half_turn() / 3, alphabet.half_turn() / 3, 241):  # number: a grid
+        for b in np.linspace(-alphabet.half_turn(), alphabet.half_turn(), 721):  # number: a grid
             ms = masses(a, b)
             if ms[0] <= 0:
                 continue

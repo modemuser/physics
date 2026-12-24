@@ -23,7 +23,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -35,7 +35,7 @@ def _vec(r) -> Vec:
     return tuple(int(x) for x in r)
 
 
-@tick_cache()
+@mass_cache()
 def _gluons() -> np.ndarray:
     from physics.math import e8
     from physics.observer.particles import massless as ML
@@ -53,7 +53,7 @@ def _one_colour(a: Vec, b: Vec) -> bool:
     return not (_gluons() @ (np.array(a) - np.array(b))).any()
 
 
-@tick_cache()
+@mass_cache()
 def halves(sector: str) -> tuple[tuple[Vec, Vec], ...]:
     """(left, right) of one generation, equal in charge and colour, for every generation and colour"""
     from physics.observer.particles import lifted_wheel as LW

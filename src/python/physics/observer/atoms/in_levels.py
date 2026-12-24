@@ -38,6 +38,8 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import lru_cache
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -69,10 +71,10 @@ def walk_matrices_agree() -> bool:
     phases +-w with cos w = prod cos(k_a/2), and the massive tick's phases are arccos(cos m cos phi), at sample k, m"""
     import numpy as np
     from physics.observer.quantum import walk
-    rng = np.random.default_rng(2854)
+    rng = np.random.default_rng(2854)  # number: a seed, the run's number
     for _ in range(6):
-        k = rng.uniform(-1.5, 1.5, 3)
-        m = float(rng.uniform(0.1, 1.2))
+        k = rng.uniform(-1.5, 1.5, 3)  # number: sample momenta
+        m = float(rng.uniform(0.1, 1.2))  # number: sample mass angles
         if np.abs(walk.phases(walk.tick(k)) - walk.expected_phases(k)).max() > 1e-12:
             return False
         if walk.mass_shell_residual(k, m) > 1e-12:
@@ -90,7 +92,7 @@ def light_static_field() -> bool:
     w, J, psi = sp.symbols("w J psi", real=True)
     v = sp.symbols("v1:4", positive=True)
     x = sp.symbols("x")
-    roots_ok = all(sp.simplify(sp.expand_complex((x ** 2 - 2 * sp.cos(w) * x + 1).subs(x, sp.exp(s * sp.I * w)))) == 0
+    roots_ok = all(sp.simplify(sp.expand_complex((x ** 2 - 2 * sp.cos(w) * x + 1).subs(x, sp.exp(s * alphabet.i_exact() * w)))) == 0
                    for s in (1, -1))
     (static,) = sp.solve(sp.Eq(psi + psi - 2 * sp.cos(w) * psi, J), psi)
     static_ok = sp.simplify(static - J / (2 * (1 - sp.cos(w)))) == 0
@@ -125,7 +127,7 @@ def attraction() -> bool:
     return q * light.light_charge(tuple(-x for x in e)) < 0
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def sphere_eigenvalue(k: int) -> Fraction:
     """K = 1/(2 pi^2 |xi - xi'|^2) on the harmonics of degree k of S^3, by Funk and Hecke, exactly:
     |S^2| / (2 pi^2) int_0^pi U_k(cos chi)/(k + 1) sin^2 chi / (2 (1 - cos chi)) dchi, with
@@ -133,14 +135,14 @@ def sphere_eigenvalue(k: int) -> Fraction:
     sp = _sp()
     chi = sp.symbols("chi")
     integrand = sp.expand((1 + sp.cos(chi)) * sp.chebyshevu(k, sp.cos(chi))) / (2 * (k + 1))
-    value = 4 * sp.pi / (2 * sp.pi ** 2) * sp.integrate(integrand, (chi, 0, sp.pi))
+    value = 4 * alphabet.half_turn_exact() / (2 * alphabet.half_turn_exact() ** 2) * sp.integrate(integrand, (chi, 0, alphabet.half_turn_exact()))
     value = sp.nsimplify(sp.simplify(value))
     assert value.is_Rational, value
     return Fraction(int(value.p), int(value.q))
 
 
 @tick_cache(maxsize=1)
-def chain() -> dict[str, bool]:
+def chain() -> Mapping[str, bool]:
     """each link of the chain, checked exactly"""
     from physics.observer.light import fock
     sp = _sp()
@@ -155,7 +157,7 @@ def chain() -> dict[str, bool]:
     }
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _energy(n: int) -> object:
     """E_n = -p0^2/(2M) with p0 = g M lambda_(n-1), g and m symbols (exact)"""
     sp = _sp()
@@ -174,8 +176,8 @@ def level(n: int) -> Fraction:
     return Fraction(int(r.p), int(r.q))
 
 
-_DIRECTION = (0.3, 0.5, 0.81)
-_MASS_ANGLE = 0.7                    # a sample mass angle for the counts below (any in (0, pi/2) gives the same counts)
+_DIRECTION = (0.3, 0.5, 0.81)  # number: a sample direction
+_MASS_ANGLE = 0.7  # number: a sample mass angle for the counts below (any in (0, pi/2) gives the same counts)
 
 
 def _branch(branch: str, size: float, m: float = _MASS_ANGLE):
@@ -197,7 +199,7 @@ def branch_states(branch: str) -> tuple[int, int]:
     """(states at positive energy, at negative) on a massive branch, the same at every sampled momentum and mass"""
     counts = set()
     for size in (0.1, 0.4, 0.9):
-        for m in (0.3, _MASS_ANGLE, 1.2):
+        for m in (0.3, _MASS_ANGLE, 1.2):  # number: sample mass angles
             _, plus, minus = _branch(branch, size, m)
             counts.add((len(plus), len(minus)))
     (only,) = counts
@@ -227,7 +229,7 @@ def doublet_parting_ratio(factor: int) -> float:
         k = size * np.asarray(_DIRECTION) / np.linalg.norm(_DIRECTION)
         c = math.cos(_MASS_ANGLE)
         return math.acos(c * walk.cos_omega(k)) - math.acos(c * math.cos(walk.theta_of(k)))
-    return gap(0.3) / gap(0.3 / factor)
+    return gap(0.3) / gap(0.3 / factor)  # number: a small sample momentum
 
 
 def states_at_rest() -> int:

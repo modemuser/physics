@@ -15,6 +15,8 @@ import math
 
 import numpy as np
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -34,8 +36,8 @@ def _setup():
     from physics.modem.stack import fifth_rung as F5
     A = np.linalg.matrix_power(np.asarray(tick_matrix(), dtype=np.int64), 6).astype(float)
     C = np.asarray(e8.CARTAN, dtype=float)
-    P = [np.array(q.evalf(40).tolist(), dtype=float) for q in F5.projectors()]
-    J = {k: (A - math.cos(2 * math.pi * k / 5) * np.eye(8)) / math.sin(2 * math.pi * k / 5) for k in (1, 2)}
+    P = [np.array(q.evalf(40).tolist(), dtype=float) for q in F5.projectors()]  # number: digits
+    J = {k: (A - math.cos(alphabet.turn() * k / 5) * np.eye(8)) / math.sin(alphabet.turn() * k / 5) for k in (1, 2)}
     return A, C, P, J
 
 
@@ -49,7 +51,7 @@ def signed_angle(k: int, a, b) -> float | None:
         return None
     c = (u @ C @ v) / (nu * nv)
     s = ((J[k] @ u) @ C @ v) / (nu * nv)
-    x = round(math.atan2(s, c) / math.pi, 9)
+    x = round(math.atan2(s, c) / alphabet.half_turn(), 9)
     if abs(abs(x) - 1) < 1e-9:
         return 1.0
     return 0.0 if abs(x) < 1e-9 else x
@@ -65,9 +67,9 @@ def place(a, b) -> str:
     else:
         mid = y + ((x - y) % 5) / 2
     d = (m - mid) % 5
-    if d > 2.5:
+    if d > 2.5:  # number: half a round of five
         d -= 5
-    if d in (0, 2.5):
+    if d in (0, 2.5):  # number: half a round of five
         return "odd"
     return "ahead" if d > 0 else "behind"
 
@@ -78,7 +80,7 @@ def places_by_electron() -> dict:
 
 
 @tick_cache()
-def readings() -> dict:
+def readings() -> Mapping:
     """(left, right) -> (place, angle in plane 1, angle in plane 2), angles in units of pi"""
     from physics.modem.stack import both_hands as BH
     return {(_t(a), _t(b)): (place(a, b), signed_angle(1, a, b), signed_angle(2, a, b)) for a, b in BH.joins()}

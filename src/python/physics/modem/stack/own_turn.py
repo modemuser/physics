@@ -15,7 +15,7 @@ from physics.modem.stack import halves_apart
 
 @tick_cache()
 def _period(root: tuple) -> int:
-    for t in (1, 2, 3, 5, 6, 10, 15, counts.DAY):
+    for t in (1, 2, 3, 5, 6, 10, 15, counts.DAY):  # number: the divisors of the day of thirty
         if halves_apart.frame_after(root, 0, t)[0] == root:
             return t
     raise ValueError("the tick has period thirty")

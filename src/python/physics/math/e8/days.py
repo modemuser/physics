@@ -24,6 +24,8 @@ import math
 import numpy as np
 from numpy.typing import NDArray
 
+from collections.abc import Mapping
+from physics.cache import setting_cache
 from physics.math import counts
 
 TRIES = 200000  # number: words drawn at most in a seeded search; a day turns up within some hundreds
@@ -68,8 +70,8 @@ def _cyclotomic(d: int) -> tuple[int, ...]:
     return tuple(int(c) for c in sp.Poly(sp.cyclotomic_poly(d, x), x).all_coeffs())
 
 
-@functools.lru_cache(maxsize=None)
-def _found(n: int) -> dict[int, NDArray[np.int64]]:
+@setting_cache()
+def _found(n: int) -> Mapping[int, NDArray[np.int64]]:
     """one element for each day of E_n, as 8 x 8 matrices in simple-root coordinates (E_n: the first n of them)"""
     from physics.math import e8
     refl = [e8.reflection(r) for r in e8.storey_roots(n)]

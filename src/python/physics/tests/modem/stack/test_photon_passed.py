@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 
+from physics.observer.dictionary import sorts
 from physics.modem.stack import halves_apart as HA
 from physics.modem.stack import halves_charge as HC
 from physics.modem.stack import photon as PH
@@ -47,8 +48,8 @@ def test_target_a_pair_given_off_leaves_the_kind_and_takes_k_levels() -> None:
 def test_target_what_one_body_loses_the_other_gains() -> None:
     """Target: the quantum is kept. A photon of k levels passed from (a, n) to (b, m) leaves (a, n - k) and
     (b, m + k): the two levels' total is the same before and after, for every k."""
-    a = next(r for r in ROOTS if HC.sort_of(r) == "right-handed charged lepton")
-    b = next(r for r in ROOTS if HC.sort_of(r) == "left-handed charged lepton")
+    a = next(r for r in ROOTS if HC.sort_of(r) == sorts.sort("right-handed charged lepton"))
+    b = next(r for r in ROOTS if HC.sort_of(r) == sorts.sort("left-handed charged lepton"))
     for k in (1, 4, 60):
         after_a, after_b = PP.passed((a, 7), (b, -2), k)
         assert after_a == (a, 7 - k) and after_b == (b, -2 + k)
@@ -64,7 +65,7 @@ def test_target_only_charged_bodies_take_part_with_their_charge() -> None:
             for a in ROOTS:
                 first, opposite_first = PP.ways(a, s)
                 assert first - opposite_first == _thrice_charge(a) == PP.strength(a)
-    for a in HC.of_sorts("neutrino"):
+    for a in HC.of_sorts(sorts.sort("neutrino")):
         assert PP.strength(a) == 0
 
 
@@ -73,13 +74,13 @@ def test_target_like_charges_one_sign_unlike_the_other() -> None:
     passed between two bodies is the product of their strengths, nine times Q Q'. Two electrons 9, an electron
     and a positron -9, an up and a down quark -2, a neutrino and anything 0."""
     def one(sort, sign):
-        return next(r for r in HC.of_sorts(sort) if _thrice_charge(r) == sign)
+        return next(r for r in HC.of_sorts(sorts.sort(sort)) if _thrice_charge(r) == sign)
     electron, positron = one("right-handed charged lepton", -3), one("right-handed charged lepton", 3)
     assert PP.weight(electron, electron) == 9 and PP.weight(electron, positron) == -9
     up = next(r for r in ROOTS if _thrice_charge(r) == 2 and len(set(RF.address(r)[:3])) > 1)
     down = next(r for r in ROOTS if _thrice_charge(r) == -1 and len(set(RF.address(r)[:3])) > 1)
     assert PP.weight(up, down) == -2
-    for nu in HC.of_sorts("neutrino")[:4]:
+    for nu in HC.of_sorts(sorts.sort("neutrino"))[:4]:
         assert all(PP.weight(nu, r) == 0 for r in ROOTS[::7])
 
 
@@ -87,7 +88,7 @@ def test_the_quantum_is_a_shift_along_the_stack() -> None:
     """What the k levels are to the body: a body with time part T goes T levels a day; k levels less is where it
     will be k / T days on (when T divides k). The one that gave off is put on by that much, the one that took in
     put back: the same frame, the same day, at another level."""
-    a = next(r for r in ROOTS if HC.sort_of(r) == "right-handed charged lepton" and _thrice_charge(r) == -3)
+    a = next(r for r in ROOTS if HC.sort_of(r) == sorts.sort("right-handed charged lepton") and _thrice_charge(r) == -3)
     a_day = HA.frame_after(a, 0, 30)[1]
     assert abs(a_day) == 6
     k = 2 * abs(a_day)
@@ -108,7 +109,7 @@ def _rungs_do_not_move() -> str:
 def test_target_the_one_drops_a_rung_and_the_other_rises_one() -> None:
     """Target (established: an atom that gives off light drops to a lower state, one that takes it in rises):
     passing a photon lowers the giver's rung and raises the taker's."""
-    a = next(r for r in ROOTS if HC.sort_of(r) == "right-handed charged lepton")
+    a = next(r for r in ROOTS if HC.sort_of(r) == sorts.sort("right-handed charged lepton"))
     (after_a, _), (after_b, _) = PP.passed((a, 0), (a, 50), 6)
     assert RF.rung(after_a) != RF.rung(a) or RF.rung(after_b) != RF.rung(a), _rungs_do_not_move()
 

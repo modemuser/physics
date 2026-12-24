@@ -17,14 +17,15 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.math import alphabet
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("the three neutral roots stand in the vacuum, each at size one",)
 BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-8
 
 
-@tick_cache()
+@mass_cache()
 def _steps() -> tuple[tuple[int, ...], ...]:
     """the root from each generation of L to the next in the cycle"""
     from physics.observer.particles import borrowed_phase as B
@@ -62,7 +63,7 @@ def partners_roots() -> frozenset:
     return frozenset(B._root(NM._roots()[i]) for i in np.flatnonzero(Y > TOL))
 
 
-@tick_cache()
+@mass_cache()
 def _ups() -> np.ndarray:
     """E_r for the three, as columns, each with the sign that makes it the cycle's step on L"""
     from physics.math import counts
@@ -89,11 +90,11 @@ def _conjugate(Y: np.ndarray) -> np.ndarray:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def element(delta: float) -> np.ndarray:
     """x"""
     E = _ups().astype(complex)
-    e = cmath.rect(1.0, delta)
+    e = cmath.exp(alphabet.i() * delta)
     return (e * E + e.conjugate() * _conjugate(E)).sum(axis=1) / math.sqrt(2)
 
 
@@ -115,7 +116,7 @@ def length2(delta: float) -> Fraction:
     return _exact(NM._size2(element(delta)[:, None])[0])
 
 
-@tick_cache()
+@mass_cache()
 def _acting(delta: float) -> np.ndarray:
     from physics.observer.particles import mode_apart as M
     return np.einsum("k,kij->ij", element(delta), M._ads(), optimize=True)
@@ -133,7 +134,7 @@ def error(name: str, delta: float, sign: int) -> float:
     worst = 0.0
     for roots in M._by_colour(name).values():
         V = M._modes(roots)
-        want = [1 + sign * math.sqrt(2) * math.cos(delta + sign * math.tau * k / 3) for k in range(3)]
+        want = [1 + sign * math.sqrt(2) * math.cos(delta + sign * alphabet.turn() * k / 3) for k in range(3)]
         worst = max(worst, float(np.abs(generations(delta) @ V - V * want).max()))
     return worst
 

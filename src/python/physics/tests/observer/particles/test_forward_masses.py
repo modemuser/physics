@@ -13,6 +13,7 @@ import importlib
 import math
 import sys
 
+from physics.math import alphabet
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -35,7 +36,7 @@ def test_the_forward_day_lives_on_the_clock_of_two() -> None:
 
 def test_the_unphased_day_is_the_packages() -> None:
     m = _module()
-    want = sorted([15 * math.sqrt(10)] + [15 * math.tan(math.pi / 5)] * 2 + [15 * math.tan(2 * math.pi / 5)] * 2)
+    want = sorted([15 * math.sqrt(10)] + [15 * math.tan(alphabet.half_turn() / 5)] * 2 + [15 * math.tan(alphabet.turn() / 5)] * 2)
     assert all(abs(x - y) < 1e-9 for x, y in zip(m.masses(0), want)) and len(m.masses(0)) == 5
 
 

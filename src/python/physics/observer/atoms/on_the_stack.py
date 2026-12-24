@@ -33,7 +33,7 @@ def neutrons() -> tuple[Root, ...]:
 @tick_cache()
 def electrons() -> tuple[Root, ...]:
     q = halves_charge.charge_thrice()
-    return tuple(r for r in halves_charge.of_sorts("left-handed charged lepton") if halves_charge.product(q, r) == -3)
+    return tuple(r for r in halves_charge.of_sorts(halves_charge.S101_OFF) if halves_charge.product(q, r) == -3)
 
 
 def hydrogen(p: Sequence[int], e: Sequence[int]) -> Root:

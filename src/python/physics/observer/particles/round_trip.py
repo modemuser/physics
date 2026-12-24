@@ -13,7 +13,7 @@ import math
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_second_order_join",)
@@ -23,7 +23,7 @@ SUMS = {"1 + x D": lambda y: 1 + y, "exp(x D)": lambda y: np.exp(np.clip(y, -300
         "1/(1 - x D)": lambda y: 1 / (1 - y + 1e-300)}
 
 
-@tick_cache()
+@mass_cache()
 def _partner() -> tuple[np.ndarray, int]:
     """(the up's Higgs moved by the W, the charge it carries)"""
     from physics.math import counts, e8
@@ -108,7 +108,7 @@ def hits(r: tuple[float, float], widen: float = 1.0) -> bool:
     return all(lo / widen <= x <= hi * widen for x, (lo, hi) in zip(r, PP.window("down")))
 
 
-@tick_cache()
+@mass_cache()
 def nearest_any() -> tuple[float, str]:
     """a check of the form, not a fit: the smallest factor by which the windows must be widened for some strength x, of
     either sign, in any sense and any of the sums"""

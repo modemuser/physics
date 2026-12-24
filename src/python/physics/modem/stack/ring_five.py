@@ -18,9 +18,9 @@ Side: the modem (reads the machine's tick and E8).
 from __future__ import annotations
 
 from fractions import Fraction
-from functools import lru_cache
 from typing import Sequence
 
+from collections.abc import Mapping
 from physics.cache import tick_cache
 from physics.math import counts
 from physics.machine import tick
@@ -76,14 +76,14 @@ def ring_length_squared(r: Sequence) -> Fraction:
 
 # ---- the energy as the clocks' turns a day (run 2827) -----------------------------------------------------------------
 
-TURNS_A_DAY = {"day": 1, "two": 15, "three": 10, "five": 6}      # the day itself once; 30/2, 30/3, 30/5
+TURNS_A_DAY = {"day": 1, "two": counts.DAY // 2, "three": counts.DAY // 3, "five": counts.DAY // 5}      # the day itself once; 30/2, 30/3, 30/5
 
 
 def energy_shares(v: Sequence) -> dict[str, Fraction]:
     """the four shares of a vector's energy: each clock's turns a day times the vector's length^2 on that clock's
     part (the day vector, the reversed vector, the plane of thirds, the ring)"""
     p1, p2, p3 = still_five.parts(v)
-    ring = ring_part(v)
+    ring = tuple(Fraction(x) - a - b - c for x, a, b, c in zip(v, p1, p2, p3))        # ring_part(v)
     lengths = {"day": still_five._inner(p1, p1), "two": still_five._inner(p2, p2),
                "three": still_five._inner(p3, p3), "five": still_five._inner(ring, ring)}
     return {k: TURNS_A_DAY[k] * lengths[k] for k in TURNS_A_DAY}
@@ -113,7 +113,7 @@ def two_readings(v: Sequence) -> dict:
 
 # ---- every bracket's sum (run 2829) -----------------------------------------------------------------------------------
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def lattice_vectors(max_length_squared: int) -> tuple[tuple[int, ...], ...]:
     """every vector of E8's lattice (whole sums of roots) of length^2 up to the bound, the zero vector first"""
     import numpy as np
@@ -136,7 +136,7 @@ def lattice_vectors(max_length_squared: int) -> tuple[tuple[int, ...], ...]:
 
 
 @tick_cache()
-def ladders_at_rest(max_length_squared: int) -> dict[int, dict[tuple, int]]:
+def ladders_at_rest(max_length_squared: int) -> Mapping[int, Mapping[tuple, int]]:
     """the colourless vectors without weak isospin, by |hypercharge|: (mass^2 on the links, energy by the clocks)
     -> how many"""
     from collections import Counter
@@ -313,7 +313,7 @@ def address_from_day(day: Sequence[int]) -> tuple[int, ...]:
     total = sum(day)
     five, three, two = day_sums(day, 5), day_sums(day, 3), day_sums(day, 2)
     corners = [Fraction(five[(1 - j) % 5] + total, 6) for j in range(5)]
-    x4 = Fraction(two[1] - two[0], 15)
+    x4 = Fraction(two[1] - two[0], counts.DAY // 2)
     link_total = (total - 3 * x4) / 2                     # the sum rule: corners' total = 2 (x1 + x2 + x3) + 3 x4
     spread = {i: Fraction(total - 3 * three[k], counts.DAY) for k, i in enumerate((1, 0, 2))}    # x_i - mean
     links = [spread[i] + link_total / 3 for i in range(3)]

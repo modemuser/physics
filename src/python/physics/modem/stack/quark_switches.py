@@ -12,38 +12,33 @@ from __future__ import annotations
 from collections import Counter
 
 from physics.cache import tick_cache
+from physics.modem.stack import halves_charge as h
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
-KINDS = {
-    "electron": (("left-handed charged lepton", -3), ("right-handed charged lepton", -3)),
-    "up": (("quark doublet", 2), ("up-type right-handed quark", 2)),
-    "down": (("quark doublet", -1), ("down-type right-handed quark", -1)),
-}
+# by three times the charge: the sort of the left frames and the sort of the right ones
+SIDES = {-3: (h.S101_OFF, h.S202), 2: (h.S211, h.S220), -1: (h.S211, h.S110)}
 
 
 def _frames(sort: str, c: int) -> tuple:
-    from physics.modem.stack import halves_charge as h
     q = h.charge_thrice()
     return tuple(r for r in h.of_sorts(sort) if h.product(q, r) == c)
 
 
 @tick_cache()
-def joins(kind: str) -> tuple:
-    from physics.modem.stack import halves_charge as h
+def joins(charge: int) -> tuple:
     have = set(h.roots())
-    (ls, lc), (rs, rc) = KINDS[kind]
-    return tuple((a, b) for a in _frames(ls, lc) for b in _frames(rs, rc) if tuple(y - x for x, y in zip(a, b)) in have)
+    left, right = SIDES[charge]
+    return tuple((a, b) for a in _frames(left, charge) for b in _frames(right, charge) if tuple(y - x for x, y in zip(a, b)) in have)
 
 
-def partners_per_left(kind: str) -> set[int]:
-    return set(Counter(a for a, _ in joins(kind)).values())
+def partners_per_left(charge: int) -> set[int]:
+    return set(Counter(a for a, _ in joins(charge)).values())
 
 
-def joining_sorts(kind: str) -> set[str]:
-    from physics.modem.stack import halves_charge as h
-    return {h.sort_of(tuple(y - x for x, y in zip(a, b))) for a, b in joins(kind)}
+def joining_sorts(charge: int) -> set[str]:
+    return {h.sort_of(tuple(y - x for x, y in zip(a, b))) for a, b in joins(charge)}
 
 
 def _piece(r) -> tuple:
@@ -72,13 +67,13 @@ def _relation(a, b) -> str:
     return "other"
 
 
-def shape(kind: str) -> tuple:
+def shape(charge: int) -> tuple:
     """(the left frames' pieces, the right frames' pieces, and per left frame the counted relations of its partners)"""
-    left = Counter(_piece(a)[0] for a in {a for a, _ in joins(kind)})
-    right = Counter(_piece(b)[0] for b in {b for _, b in joins(kind)})
+    left = Counter(_piece(a)[0] for a in {a for a, _ in joins(charge)})
+    right = Counter(_piece(b)[0] for b in {b for _, b in joins(charge)})
     per = Counter()
-    for a in {a for a, _ in joins(kind)}:
-        rel = Counter(_relation(a, b) for x, b in joins(kind) if x == a)
+    for a in {a for a, _ in joins(charge)}:
+        rel = Counter(_relation(a, b) for x, b in joins(charge) if x == a)
         per[tuple(sorted(rel.items()))] += 1
     return (tuple(sorted(left.items())), tuple(sorted(right.items())), tuple(sorted(per)))
 

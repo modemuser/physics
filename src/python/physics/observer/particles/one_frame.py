@@ -15,11 +15,12 @@ too, and no tick reaches them. So one frame at a time is what is left, and not p
 """
 from __future__ import annotations
 
-import functools
 import itertools
 from fractions import Fraction
 
 import numpy as np
+
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -31,7 +32,7 @@ def _ht():
     return HT
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _nine() -> tuple[tuple[Vec, int], ...]:
     """E9's simple roots (E8's part, frames), in the package's numbering: node 0 is delta - theta"""
     theta = _ht()._reader()
@@ -58,7 +59,7 @@ def _tick(order: tuple[int, ...]) -> tuple[np.ndarray, np.ndarray]:
     return turn, moved
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _roots() -> np.ndarray:
     return np.array([r for r, _ in _ht()._table()]).T
 
@@ -77,7 +78,7 @@ def frames_moved_in_a_tick() -> dict[int, int]:
     return _counted(_tick(_in_use())[1])
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _orders() -> tuple[tuple[int, ...], ...]:
     """one for each way the joined mirrors can follow each other; mirrors not joined commute"""
     form, nine = _ht()._form(), [np.array(r) for r, _ in _nine()]

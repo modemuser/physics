@@ -28,12 +28,12 @@ def _electrons(sort: str) -> tuple[Root, ...]:
 
 @tick_cache()
 def left() -> tuple[Root, ...]:
-    return _electrons("left-handed charged lepton")
+    return _electrons(halves_charge.S101_OFF)
 
 
 @tick_cache()
 def right() -> tuple[Root, ...]:
-    return _electrons("right-handed charged lepton")
+    return _electrons(halves_charge.S202)
 
 
 def corners_of(r: Sequence[int]) -> frozenset:
@@ -166,7 +166,7 @@ def first_tick_apart(a: Sequence[int], b: Sequence[int]) -> tuple[int, int]:
     """counted forward from the day's start: the first tick at which the two hands are at different levels, and
     the sign of the gap then"""
     g = anchored_gaps(a, b)
-    t = next(t for t in range(1, 31) if g[t])
+    t = next(t for t in range(1, counts.DAY + 1) if g[t])
     return t, 1 if g[t] > 0 else -1
 
 
@@ -235,7 +235,7 @@ def meetings_in_a_day(a: Sequence[int], b: Sequence[int], rule: str) -> int:
     return n
 
 
-def first_fusion(a: Sequence[int], b: Sequence[int], phase: int, ticks: int = 150, size: int = 256):
+def first_fusion(a: Sequence[int], b: Sequence[int], phase: int, ticks: int = 5 * counts.DAY, size: int = 256):
     """A left electron a and its joining frame h = b - a alone on one pixel of a raster (size pixels a side) at tick
     `phase` of the day, stepped forward with the fusion meeting (any root, run 2853): (the tick after the start at
     which they fuse, the root shown, read at tick zero), or None if they do not within `ticks`."""

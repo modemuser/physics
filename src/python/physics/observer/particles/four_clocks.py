@@ -31,7 +31,7 @@ from fractions import Fraction
 import numpy as np
 import sympy as sp
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -124,8 +124,8 @@ def _row(v: Vec) -> list[int]:
     return [_tt()._ip(tuple(int(i == j) for i in range(n)), v) for j in range(n)]
 
 
-@tick_cache()
-def _conditions() -> tuple[sp.Matrix, ...]:
+@mass_cache()
+def _conditions() -> tuple[sp.ImmutableMatrix, ...]:
     """blind to colour and weak; one value for the generations as well; nought on the own mirror as well"""
     TT = _tt()
     blind = [_row(g) for g in (*TT._gluons(), _weak())]
@@ -150,7 +150,7 @@ def lepton_number(v: Vec) -> Fraction:
     return -_hypercharge(v) + Fraction(sum(at), len(at))
 
 
-@tick_cache()
+@mass_cache()
 def neutrinos() -> tuple[Vec, ...]:
     """the left electrons' weak partners"""
     TT, w = _tt(), _weak()

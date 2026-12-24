@@ -23,11 +23,13 @@ E9's own size of the shift, over the sixty ticks after which all states are back
 from __future__ import annotations
 
 import collections
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from physics.observer.particles.mass_choices import mass_cache
+from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -55,7 +57,7 @@ def _day_ticks() -> int:
 
 # ------------------------------------------------------------------------------------------------ the quarter turn
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _lifted(ticks: int) -> np.ndarray:
     """so many ticks of the lifted day, on the 248"""
     return np.linalg.matrix_power(np.round(_oe()._lifted()["day"]).astype(int), ticks)
@@ -84,13 +86,13 @@ def quarter_turns() -> dict[Table, int]:
     return dict(collections.Counter(_on_two_ends(r) for r in _roots() if _is_a_doublets(r)))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _quarter() -> np.ndarray:
     (J,) = quarter_turns()
     return np.array(J)
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _days(r: Vec) -> int:
     from physics.observer.particles import lifted_wheel as LW
     i = LW._idx(r)
@@ -188,7 +190,7 @@ def quarters_that_close(M: Table, days: int) -> set[int]:
     out = set()
     for x in np.roots(ends[::-1]):
         if abs(abs(x) - 1) < 1e-9:
-            quarters = np.angle(x) / (math.pi / 2)
+            quarters = np.angle(x) / (alphabet.half_turn() / 2)
             if abs(quarters - round(quarters)) > 1e-9:
                 raise ValueError("closes at another angle")
             out.add(round(quarters) % 4)

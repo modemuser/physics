@@ -18,6 +18,7 @@ import importlib
 import sys
 from fractions import Fraction
 
+from physics.math import alphabet
 from physics.tests.targets import expected_failure, run_module
 
 
@@ -48,8 +49,8 @@ def test_the_leptons_the_other_way_round() -> None:
 
 def test_an_eighth_turn_gives_sqrt_two() -> None:
     m = _m()
-    assert abs(m.factor("Q_down", "other", m.EIGHTH) ** 2 - 2) < 1e-12
-    assert abs(m.factor("L", "none", m.EIGHTH) ** 2 - 1 / 2) < 1e-12
+    assert abs(m.factor("Q_down", "other", alphabet.turn() / 8) ** 2 - 2) < 1e-12
+    assert abs(m.factor("L", "none", alphabet.turn() / 8) ** 2 - 1 / 2) < 1e-12
 
 
 def test_the_cycle_fixes_e7_and_a_circle() -> None:

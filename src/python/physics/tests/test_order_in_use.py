@@ -285,7 +285,7 @@ def test_the_carrier_spaces_are_the_ticks_in_use() -> None:
 # -- which functions reach the tick, read off the source: by names, to a fixpoint ----------------------------------
 TICK_SEEDS = {"physics.machine.tick.tick_matrix", "physics.machine.tick.applied", "physics.machine.tick.order_in_use",
               "physics.machine.tick.tick_order", "physics.machine.chronon.step", "physics.machine.holon.step"}
-CACHES = ("cache", "lru_cache", "turn_cache", "disk_cache", "tick_cache", "setting_cache")
+CACHES = ("cache", "lru_cache", "turn_cache", "disk_cache", "tick_cache", "mass_cache", "setting_cache")
 
 
 def _imports(tree: ast.Module) -> dict[str, str]:
@@ -357,7 +357,7 @@ def _cached_reaching_the_tick() -> tuple[tuple[str, str, str, tuple[str, ...]], 
 
 
 def _keyed_by_the_tick(dec: str, args: tuple[str, ...]) -> bool:
-    return dec.startswith("tick_cache(") or (dec.startswith("setting_cache(") and "TICK_SETTINGS" in dec) \
+    return dec.startswith(("tick_cache(", "mass_cache(")) or (dec.startswith("setting_cache(") and "TICK_SETTINGS" in dec) \
         or "disk_cache" in dec or "order" in args
 
 

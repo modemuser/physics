@@ -38,7 +38,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -61,7 +61,7 @@ def _unit(a: np.ndarray) -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------ the chronon
 
-@tick_cache()
+@mass_cache()
 def _basis() -> tuple[np.ndarray, ...]:
     """the 248 as they act on themselves"""
     from physics.observer.particles import mode_apart as M
@@ -76,7 +76,7 @@ def _of_grade(grade: int) -> list[np.ndarray]:
     return [_unit(sum(c * a for c, a in zip(U[:, i].conj(), E))) for i in np.flatnonzero(w < TOL * w.max())]
 
 
-@tick_cache()
+@mass_cache()
 def _triple() -> Triple:
     """(J, up, down)"""
     (up,), (down,) = _of_grade(2), _of_grade(-2)                            # number: a root's reading of itself
@@ -153,7 +153,7 @@ def partner_on_matter(sector: str) -> list[tuple[float, float]]:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def _charge() -> np.ndarray:
     """the electric charge as it acts on the 248, a diagonal on the roots, from the package's dictionary"""
     from physics.math import e8

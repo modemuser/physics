@@ -16,7 +16,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("the turn by the charge acts beside the mirrors, and the counts add",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -24,8 +25,8 @@ TOL = 1e-8
 ONE_TURN = Fraction(1)
 
 
-@tick_cache()
-def _charges() -> dict[tuple[int, ...], Fraction]:
+@mass_cache()
+def _charges() -> Mapping[tuple[int, ...], Fraction]:
     from physics.observer.particles import all_mirrors as AM
     return {r: Fraction(AM._particle(r).charge) for r in AM._roots()}
 

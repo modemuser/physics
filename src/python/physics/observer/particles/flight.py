@@ -27,6 +27,7 @@ there to fly, or are heavy, and nothing here makes them so.
 """
 from __future__ import annotations
 
+import cmath
 import itertools
 import math
 from fractions import Fraction
@@ -34,7 +35,7 @@ from typing import Sequence
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
@@ -151,7 +152,7 @@ def _sum_over_flights(mu: float, k: float, steps: int) -> np.ndarray:
 
 
 def _wave(x: float) -> complex:
-    return complex(math.cos(x), math.sin(x))
+    return cmath.exp(alphabet.i() * x)
 
 
 def _shift(k: float) -> np.ndarray:
@@ -247,7 +248,7 @@ def out_over_back_misses(sector: str, mu: float = 0.2) -> float:      # number: 
 
 # ------------------------------------------------------------------------------------------------ the up quark
 
-@tick_cache()
+@mass_cache()
 def _ups() -> tuple[tuple[Vec, ...], tuple[Vec, ...]]:
     """(left, right) up quarks of one colour, all the twenty mirrors make of the three generations'"""
     all_ups = sorted(_reached(_halves("up")[0][0], _am().allowed()))
@@ -276,7 +277,7 @@ def _still_mode(half: int) -> np.ndarray:
     return ST._modes("up")[half][[LW._idx(r) for side in _ups() for r in side], 0]
 
 
-@tick_cache()
+@mass_cache()
 def _pairs() -> tuple[tuple[np.ndarray, np.ndarray], ...]:
     """the pairs of the eight still turns that commute and, one after the other, join the still mode's halves; first the one
     that changes hands"""

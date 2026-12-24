@@ -20,14 +20,14 @@ with no such name. Run 2933 paired the up quark within one generation, which E8 
 """
 from __future__ import annotations
 
-import functools
 import itertools
 import math
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -47,7 +47,7 @@ def _add(*vs: Vec) -> Vec:
 
 # ------------------------------------------------------------------------------------------------ the two counts
 
-@tick_cache()
+@mass_cache()
 def _loop(name: str) -> tuple[Vec, ...]:
     """the hub's root carried round the loop"""
     from physics.observer.particles import one_exchange as OE
@@ -59,7 +59,7 @@ def _loop(name: str) -> tuple[Vec, ...]:
     return tuple(_tt()._plain(a) for a in out)
 
 
-@tick_cache()
+@mass_cache()
 def _values(name: str, v: Vec) -> tuple[int, ...]:
     return tuple(_tt()._ip(v, a) for a in _loop(name))
 
@@ -86,7 +86,7 @@ def first_counts() -> dict[str, tuple[str, Fraction] | None]:
 
 # ------------------------------------------------------------------------------------------------ the whole body
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _leptons() -> tuple[Vec, ...]:
     """the electron's body in each generation: both halves"""
     return tuple(_add(a[0], b[0]) for a, b in zip(_tt()._halves("L"), _tt()._halves("e")))
@@ -96,14 +96,14 @@ def _colour(r: Vec) -> Vec:
     return tuple(_tt()._ip(r, g) for g in _tt()._gluons())
 
 
-@functools.lru_cache(maxsize=None)
-def _quarks(flavour: str) -> tuple[dict[Vec, Vec], ...]:
+@mass_cache()
+def _quarks(flavour: str) -> tuple[Mapping[Vec, Vec], ...]:
     """for each generation, colour -> the quark's body, both halves of that colour"""
     left, right = (_tt()._halves(n) for n in QUARKS[flavour])
     return tuple({_colour(a): _add(a, b) for a in ls for b in rs if _colour(a) == _colour(b)} for ls, rs in zip(left, right))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _protons() -> tuple[tuple[tuple[int, ...], Vec], ...]:
     """(generations, body) for three quarks in three colours; the two alike in one order only"""
     colours = sorted(_quarks("up")[0])
@@ -128,7 +128,7 @@ def generation_of_a_proton_is_its_downs() -> bool:
     return all(v == _tt()._opp(_leptons()[gens[-1]]) for gens, v in _protons())
 
 
-@tick_cache()
+@mass_cache()
 def read(name: str) -> tuple[Fraction, Fraction, Fraction]:
     """E, |p| and delta = (E^2 - p^2)/(4 E^2), one value for all of the name's bodies"""
     from physics.observer.particles import one_formula as F
@@ -147,7 +147,7 @@ def three_downs_are_an_electron_unseen() -> bool:
 
 # ------------------------------------------------------------------------------------------------ the neutron
 
-@tick_cache()
+@mass_cache()
 def _joined() -> tuple[tuple[tuple[int, ...], tuple[int, int], Vec], ...]:
     """(which colour the up quark has and which the downs, (i, j), the body) for every neutron whose quarks E8 joins: the up
     quark's halves of generations i and j, each down quark's of one"""

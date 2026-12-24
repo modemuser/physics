@@ -24,7 +24,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -41,7 +41,7 @@ def _inner(a, b) -> int:
     return int(np.array(a) @ BC._form() @ np.array(b))
 
 
-@tick_cache()
+@mass_cache()
 def _weak() -> Vec:
     from physics.observer.particles import one_exchange as OE
     (w,) = [r for kind, r in OE._seven() if kind == "weak"]
@@ -125,7 +125,7 @@ def mass_step_in_delta(sector: str) -> dict[int, Fraction]:
     return dict(sorted(found))
 
 
-@tick_cache()
+@mass_cache()
 def of_a_mirror(i: int) -> Fraction:
     """the i-th still turn's own, over delta: one for all the mirrors it is made of"""
     from physics.observer.particles import still_turns as ST

@@ -9,7 +9,6 @@ m^2 x 1 on ten states, T = (sigma_e x V) K. Floating point, 1e-9. Put in: nothin
 from __future__ import annotations
 
 from collections import Counter
-from functools import lru_cache
 
 import numpy as np
 
@@ -22,7 +21,7 @@ BORROWED_LAWS: tuple[str, ...] = ()
 TOL = 1e-9
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _doublet_spin() -> tuple:
     from physics.observer.atoms import seesaw_on_walk as SW
     _, jb, u = SW._spin_space()
@@ -55,7 +54,7 @@ def walk_reversal_solutions() -> int:
     return len(_walk_reversals())
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _v() -> np.ndarray:
     v = _walk_reversals()[0].reshape(2, 2)
     return v / np.sqrt(abs(np.linalg.det(v)))

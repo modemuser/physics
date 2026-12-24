@@ -19,7 +19,7 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("the squares of a body's two halves in its own mirror add, and half the mirror counts, squared, "
                            "as their inverse, a lepton's an eighth of a turn",
@@ -39,7 +39,7 @@ def cosine_of_the_turn() -> dict[str, Fraction]:
     return {s: 1 / x - 1 for s, x in size_squared().items()}
 
 
-@tick_cache()
+@mass_cache()
 def _angle(sector: str) -> Fraction:
     from physics.observer.particles import one_formula as F
     from physics.observer.particles import tetrahedron as TT

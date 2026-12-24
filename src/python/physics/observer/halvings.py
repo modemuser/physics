@@ -24,7 +24,7 @@ COUNTS = {"hinge": 7,                                   # 1/alpha = 128 = 2^7 at
           "rank": 8, "links": LINKS, "day": DAY,
           "frame": int(config.get("gravity_halvings")),  # four chronons' days: 120
           "roots": counts.ROOT_COUNT}
-NEAR = 0.05
+NEAR = 0.05  # number: how near counts as near
 
 
 class Row(NamedTuple):

@@ -45,8 +45,11 @@ def test_the_ladders_of_the_bodies_at_rest() -> None:
     assert ladders[2] == {(24, 12): 20, (24, 24): 50}
     assert ladders[0] == {(0, 0): 1, (0, 12): 20, (0, 24): 30, (0, 36): 60, (0, 48): 60}
     for v in RF.lattice_vectors(8):
+        c = S.links_of(v)
+        if not c[0] == c[1] == c[2]:
+            continue
         two = RF.two_readings(v)
-        if two["at rest on the links"] and S.links_of(v)[0] == S.links_of(v)[1] == S.links_of(v)[2]:
+        if two["at rest on the links"]:
             assert two["energy by the clocks"] + two["mass squared on the links"] == 6 * e8.inner(v, v)
 
 

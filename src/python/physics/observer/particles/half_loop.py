@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()          # the second put-in of one_formula.py, asked of the mirror that comes in
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
@@ -137,7 +137,7 @@ def after_sixty() -> dict[str, int]:
 
 # ------------------------------------------------------------------------------------------------ on the generation modes
 
-@tick_cache()
+@mass_cache()
 def _lifted_half() -> np.ndarray:
     return np.linalg.matrix_power(_oe()._lifted()["second"], _ticks() // 2)
 

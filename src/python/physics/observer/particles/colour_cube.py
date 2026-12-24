@@ -179,7 +179,7 @@ def _form(sector: str, form: str) -> np.ndarray | None:
     return G
 
 
-def masses(sector: str, delta: float = 2 / 9, form: str = "built") -> list[float]:
+def masses(sector: str, delta: float = 2 / 9, form: str = "built") -> list[float]:  # number: the electron's angle, one_formula.phase
     """the cube on the lifted wheel: M G at the phase delta (the leptons: G = 1, no coloured joins)"""
     Y, PL, PLi, amp = _wheel(sector)
     c = amp * cmath.exp(alphabet.i() * delta)
@@ -210,7 +210,7 @@ def reachable(form: str, both: bool, steps: int = 1201) -> bool:
     (a0, a1), (b0, b1) = PP.window("down")
     if _form("down", form) is None:
         return False
-    for d in np.linspace(0.0, 0.6, steps):
+    for d in np.linspace(0.0, 0.6, steps):  # number: the range scanned
         m = masses("down", float(d), form)
         if b0 <= m[2] / m[1] <= b1 and (not both or a0 <= m[1] / m[0] <= a1):
             return True
@@ -234,7 +234,7 @@ def report(sector: str) -> str:
         if _form("down", f) is None:
             rows.append(f"{f}: the loop leaves the mode apart at 0, nothing to divide by")
             continue
-        x = masses("down", 2 / 9, f)
+        x = masses("down", 2 / 9, f)  # number: the electron's angle
         light = f"{x[1] / x[0]:.2f}" if x[0] > 1e-12 * x[2] else "inf"
         rows.append(f"{f} {light}, {x[2] / x[1]:.2f} (m_b/m_s reachable at some phase "
                     f"{reachable(f, False)}, both {reachable(f, True)})")

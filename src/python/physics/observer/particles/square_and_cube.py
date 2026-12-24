@@ -17,6 +17,7 @@ import math
 
 import numpy as np
 
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -50,7 +51,7 @@ def cube_weight(sector: str) -> int:
 
 
 def wheel(r: float, delta: float) -> list[float]:
-    return [1 + r * math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3)]
+    return [1 + r * math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3) for k in range(3)]
 
 
 def masses(r: float, delta: float, kappa: float) -> list[float]:
@@ -109,12 +110,12 @@ def hits(sector: str) -> bool:
 def kappa_for_r(sector: str, target_r: float) -> float | None:
     """a guide, not a result: the cube weight that would bring the predicted r to target_r on the sector's wheel"""
     f = lambda k: parameters(sector_masses(sector, k))[0] - target_r
-    ks = np.linspace(0, 200, 401)
+    ks = np.linspace(0, 200, 401)  # number: a grid
     vals = [f(k) for k in ks]
     for i in range(len(ks) - 1):
         if vals[i] * vals[i + 1] <= 0:
             lo, hi = ks[i], ks[i + 1]
-            for _ in range(50):
+            for _ in range(50):  # number: halvings of the bracket
                 mid = (lo + hi) / 2
                 lo, hi = (lo, mid) if f(lo) * f(mid) <= 0 else (mid, hi)
             return float(lo)

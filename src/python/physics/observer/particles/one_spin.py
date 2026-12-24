@@ -20,7 +20,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_one_spin",)
@@ -32,7 +33,7 @@ def _st():
     return ST
 
 
-@tick_cache()
+@mass_cache()
 def _on_matter() -> np.ndarray:
     """one on the states of the three generations and their opposites, nought elsewhere"""
     from physics.math import counts
@@ -44,7 +45,7 @@ def _on_matter() -> np.ndarray:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def landings(name: str) -> tuple[Fraction, Fraction]:
     """the carrier's quarter turns squared over the eight: those that do not lead onto matter, and those that do"""
     from physics.observer.particles import neutral_mass as NM
@@ -60,8 +61,8 @@ def landings(name: str) -> tuple[Fraction, Fraction]:
     return kept, struck
 
 
-@tick_cache()
-def carriers_squared() -> dict[str, Fraction]:
+@mass_cache()
+def carriers_squared() -> Mapping[str, Fraction]:
     """still_turns.carriers_squared without what leads onto matter; the X has its mass from the charge's turn"""
     return {n: landings(n)[0] if n in ("W", "Z", "photon", "gluon") else x for n, x in _st().carriers_squared().items()}
 

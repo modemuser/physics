@@ -31,7 +31,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics import config
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -81,8 +82,11 @@ def other_halves(sector: str) -> tuple[int, int]:
     return own, others
 
 
-def koide(twelfths: int, by_neighbours: bool = False) -> float:
-    """sum of m over the square of the sum of sqrt m, sqrt m the mode's C with its sign, at an angle in twelfths of a turn"""
+def koide(twelfths: int, by_neighbours: bool | None = None) -> float:
+    """sum of m over the square of the sum of sqrt m, sqrt m the mode's C with its sign, at an angle in twelfths of a turn
+    (ansatz: stay_and_step_alike)"""
+    if by_neighbours is None:
+        by_neighbours = config.get("stay_and_step_alike") == "the three neighbours alike"
     from physics.math import alphabet
     turn = float(alphabet.turn())
     mirror = math.cos(turn / 8)                                             # number: half of a quarter turn
@@ -93,7 +97,7 @@ def koide(twelfths: int, by_neighbours: bool = False) -> float:
 
 # ------------------------------------------------------------------------------------------------ exchanged generations
 
-@tick_cache()
+@mass_cache()
 def _steps() -> tuple[np.ndarray, ...]:
     """the ring's one-turns from generation to generation, one after the other"""
     from physics.observer.particles import fewer_put_ins as FP
@@ -101,7 +105,7 @@ def _steps() -> tuple[np.ndarray, ...]:
     return tuple(FP._ad(tuple(int(a) for a in np.array(left[(i + 1) % 3]) - np.array(left[i]))) for i in range(3))
 
 
-@tick_cache()
+@mass_cache()
 def _exchange(i: int) -> np.ndarray:
     """half a turn that exchanges generation i and the next: s = (e_i + e_j)/sqrt2, l the third: e^(i pi (l l^+ - s s^+))"""
     from physics.math import alphabet

@@ -28,7 +28,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()          # that a mirror acts once more is put in in tick_brackets.py (run 2926)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -48,7 +49,7 @@ def _vec(r) -> Vec:
 
 # ------------------------------------------------------------------------------------------------ the day's mirrors
 
-@tick_cache()
+@mass_cache()
 def _seven() -> tuple[tuple[str, Vec], ...]:
     TL = _tl()
     return tuple((k, _vec(r)) for k, name in FORCE.items() for r in TL._simple(TL._named(name)))
@@ -77,7 +78,7 @@ def ticks_of_the_day() -> int:
 
 # ------------------------------------------------------------------------------------------------ the weak one exchanged
 
-@tick_cache()
+@mass_cache()
 def _others() -> tuple[Vec, ...]:
     """one root of each mirror that is neither colour's nor the ring's"""
     TL = _tl()
@@ -99,7 +100,7 @@ def _still_name(M: np.ndarray) -> str:
     return "another"
 
 
-@tick_cache()
+@mass_cache()
 def _survivors() -> tuple[tuple[Vec, int, str], ...]:
     """(h, ticks, what stands still) for every h in the weak mirror's place that leaves one direction still and keeps
     colour's turn"""
@@ -133,7 +134,7 @@ def the_five_are_in_the_equation() -> bool:
     return set(_five()) <= set(AM.allowed())
 
 
-@tick_cache()
+@mass_cache()
 def left_still_by_the_step() -> tuple[Vec, ...]:
     """those of the five whose turn commutes with the step of the generations"""
     from physics.observer.particles import fewer_put_ins as FP
@@ -196,7 +197,7 @@ def same_loop_as_before() -> bool:
 
 # ------------------------------------------------------------------------------------------------ any of the seven
 
-@tick_cache()
+@mass_cache()
 def exchanged(which: str) -> frozenset[tuple[int, Fraction]]:
     """(ticks, cos^2 of the still direction to the hypercharge) of every loop that keeps colour's turn, with any one
     mirror of this force exchanged for any of the 120"""
@@ -242,8 +243,8 @@ def order_of_day_and_second() -> set[tuple[int, int]]:
     return out
 
 
-@tick_cache()
-def _lifted() -> dict[str, np.ndarray]:
+@mass_cache()
+def _lifted() -> Mapping[str, np.ndarray]:
     from physics.observer.particles import higgs_mirror as HM
     rest = [r for _, r in _seven()[1:]]
     return {k: functools.reduce(np.matmul, [HM._lift(r) for r in [first, *rest]])

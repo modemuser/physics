@@ -8,13 +8,13 @@ joins the left-handed down with the right-handed up, T3 -> -T3, and E and p^2 do
 from __future__ import annotations
 
 import cmath
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.math import alphabet
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -25,7 +25,7 @@ def _root(r) -> tuple[int, ...]:
     return tuple(int(x) for x in r)
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _roots() -> frozenset:
     from physics.math import e8
     return frozenset(_root(r) for r in e8.ROOTS)
@@ -78,7 +78,7 @@ def neutrino_pairs() -> set[Fraction]:
     return {_phase(_add(l, r)) for l in _all("L") for r in singlets if _add(l, r) in _roots() or _add(l, r, -1) in _roots()}
 
 
-@tick_cache()
+@mass_cache()
 def _landings() -> tuple[np.ndarray, np.ndarray]:
     """E_h and S on the down's three modes of one colour, each at unit strength where it is not nought"""
     from physics.observer.particles import mode_apart as M
@@ -96,7 +96,7 @@ def down_ratios(b: float) -> tuple[float, float]:
     from physics.math import alphabet
     from physics.observer.particles import one_formula as F
     d = float(F.body_phase("down"))
-    lam = np.array([1 + 2 * (cmath.exp(alphabet.i() * d) / math.sqrt(2) * cmath.exp(alphabet.i() * math.tau * k / 3)).real
+    lam = np.array([1 + 2 * (cmath.exp(alphabet.i() * d) / math.sqrt(2) * cmath.exp(alphabet.i() * alphabet.turn() * k / 3)).real
                     for k in range(3)])
     A, B = _landings()
     m = np.sort(np.linalg.svd((A + b * B) * lam, compute_uv=False)[:3] ** 2)

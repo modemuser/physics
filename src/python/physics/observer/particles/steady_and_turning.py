@@ -31,10 +31,9 @@ body's (one_rule_two_loops.py, run 2967).
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 from physics.observer.particles import part_of_a_whole as PW
 
 PUT_IN: tuple[str, ...] = ()
@@ -56,7 +55,7 @@ def _kinds() -> dict[str, tuple[Vec, ...]]:
 
 # ------------------------------------------------------------------------------------------------ the three parts
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _parts(ticks: tuple[int, ...]) -> tuple[Ticks, Ticks, Ticks]:
     """(steady, what comes back after three ticks and adds up to nought, the rest)"""
     n = len(ticks)
@@ -85,7 +84,7 @@ def steady_is_the_charge_squared() -> bool:
 
 # ------------------------------------------------------------------------------------------------ the bodies
 
-@tick_cache()
+@mass_cache()
 def _bodies(name: str) -> tuple[tuple[int, ...], ...]:
     """tick by tick: a kind's bodies in all generations and colours, or the protons"""
     wholes = PW._protons() if name == "proton" else PW._halves(name)

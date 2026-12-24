@@ -28,9 +28,10 @@ need not be: that is how far it goes.
 """
 from __future__ import annotations
 
-import functools
 
 import numpy as np
+
+from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -42,7 +43,7 @@ def _lm():
     return LM
 
 
-@functools.lru_cache(maxsize=None)
+@tick_cache()
 def _acting() -> tuple[Vec, ...]:
     return _lm()._acting(_lm()._neutral()[0])
 

@@ -18,7 +18,8 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.math import alphabet
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("a reversal counts as one step onto the state's own",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -61,7 +62,7 @@ def charges_of(roots) -> set[Fraction]:
     return {P.particle(r).charge for r in roots}
 
 
-@tick_cache()
+@mass_cache()
 def neutrinos() -> tuple[tuple[int, ...], ...]:
     """the neutral member of L, one root a generation"""
     from physics.modem import kind as P
@@ -127,7 +128,7 @@ def _table(V: np.ndarray, own: np.ndarray, delta: float) -> np.ndarray:
     return sum(m.conj().T @ m for m in ways_)
 
 
-@tick_cache()
+@mass_cache()
 def masses_squared(delta: float, opposite: bool = False) -> tuple[float, ...]:
     """m^2 of the three neutrinos, or of the antineutrinos, at A = 1"""
     n = [_opp(r) for r in neutrinos()] if opposite else list(neutrinos())
@@ -180,7 +181,7 @@ def _heaviest_and_electron() -> tuple[float, float]:
     """m^2 at one A: the heaviest neutrino at the angle that makes it lightest, and the electron"""
     from physics.observer.particles import half_mirror as H
     from physics.observer.particles import one_formula as F
-    angles = np.linspace(0, 2 * np.pi, 121)                                 # number: a grid over the full turn
+    angles = np.linspace(0, alphabet.turn(), 121)                                 # number: a grid over the full turn
     return min(H.neutrinos_squared(float(d))[-1] for d in angles), F.masses("leptons")[0] ** 2
 
 

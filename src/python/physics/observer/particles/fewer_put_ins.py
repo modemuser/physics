@@ -19,7 +19,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
@@ -38,13 +38,13 @@ def _ad(r) -> np.ndarray:
     return np.asarray(LW._ad(tuple(r)), dtype=float)
 
 
-@tick_cache()
+@mass_cache()
 def _generators() -> tuple[np.ndarray, ...]:
     from physics.observer.particles import all_mirrors as AM
     return tuple(_ad(h) + _ad(_opp(h)) for h in AM.allowed())
 
 
-@tick_cache()
+@mass_cache()
 def _invariant() -> np.ndarray:
     return -sum(k @ k for k in _generators())
 
@@ -111,7 +111,7 @@ def the_other_is_the_charge() -> bool:
     return all(P.particle(r).charge == 0 for r in _still_roots())
 
 
-@tick_cache()
+@mass_cache()
 def _every_turn() -> np.ndarray:
     """the invariant of all of D5: root pairs, and its five still directions"""
     from physics.observer.particles import all_mirrors as AM
@@ -157,7 +157,7 @@ def w_to_z(every_turn: bool = False) -> Fraction:
 
 # ------------------------------------------------------------------------------------------------ opposite hands
 
-@tick_cache()
+@mass_cache()
 def _steps() -> frozenset:
     from physics.observer.particles import lifted_wheel as LW
     from physics.observer.particles import shift_order as SO
@@ -235,7 +235,7 @@ def _table(roots: list[Vec], V: np.ndarray, delta: Fraction) -> tuple[float, ...
     return tuple(np.sort(np.linalg.eigvalsh(out)))
 
 
-@tick_cache()
+@mass_cache()
 def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     from physics.observer.particles import mode_apart as M
     from physics.observer.particles import shift_order as SO
@@ -243,7 +243,7 @@ def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     return _table(roots, M._modes(roots), SO.step_angle(sector))
 
 
-@tick_cache()
+@mass_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
     from physics.observer.particles import neutrino_mirror as N
     return _table(list(N.neutrinos()), N._columns(N.neutrinos()), delta)

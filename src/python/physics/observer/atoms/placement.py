@@ -27,7 +27,7 @@ from physics.math import alphabet
 PUT_IN: tuple[str, ...] = ("the walk's step keeps step in parity with the machine's tick",)
 BORROWED_LAWS: tuple[str, ...] = ()
 
-_MASS_ANGLE = 0.7
+_MASS_ANGLE = 0.7  # number: a sample mass angle
 _SIZE = 0.1
 _DIRECTION = (1, 2, 3)
 
@@ -36,7 +36,7 @@ def _period(x: Sequence) -> int:
     from physics.modem.stack import still_five as F
     start = tuple(x)
     y = F.turned(start)
-    for p in range(1, 13):
+    for p in range(1, 13):  # number: exponents tried
         if tuple(y) == start:
             return p
         y = F.turned(y)
@@ -74,7 +74,7 @@ def mass_keeps_sectors() -> float:
     """the largest entry of [K, P_0], P_0 the projector on both hands' phase-zero sector at rest"""
     from physics.observer.quantum import walk
     u = np.asarray(walk.pair_tick([0.0, 0.0, 0.0]), dtype=float)
-    p0 = (np.eye(16) + u) / 2                     # u is symmetric with eigenvalues +-1
+    p0 = (np.eye(16) + u) / 2  # number: u is symmetric with eigenvalues +-1
     k = np.asarray(walk.K_swap(), dtype=float)
     return float(np.abs(k @ p0 - p0 @ k).max())
 
@@ -104,7 +104,7 @@ def _massive_pi_phases(m: float = _MASS_ANGLE, size: float = _SIZE) -> tuple[np.
     k = size * d / np.linalg.norm(d)
     phases = np.angle(np.linalg.eigvals(walk.mass_tick(k, m)))
     big_theta = math.acos(math.cos(m) * math.cos(walk.theta_of(k)))
-    return phases, math.pi - big_theta
+    return phases, alphabet.half_turn() - big_theta
 
 
 def pi_sector_massive_counts() -> tuple[int, int]:

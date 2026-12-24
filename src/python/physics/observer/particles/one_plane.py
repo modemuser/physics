@@ -22,11 +22,13 @@ what the lifted day does to the weak doublets, and to nothing else. One quarter 
 """
 from __future__ import annotations
 
-import functools
 from fractions import Fraction
 
 import numpy as np
 import sympy as sp
+
+from physics.observer.particles.mass_choices import mass_cache
+from physics.math import alphabet
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -84,23 +86,24 @@ def traces_that_carry_to_the_partner() -> set[Fraction]:
 
 # ------------------------------------------------------------------------------------------------ E9's own motion
 
-@functools.lru_cache(maxsize=None)
-def along_the_coil(angle) -> sp.Matrix:
+@mass_cache()
+def along_the_coil(angle) -> sp.ImmutableMatrix:
     """t to e^(i angle) t on q = t + 1/t, p = (t - 1/t)/i: columns are what q and p become"""
     t, c, s = sp.symbols("t"), sp.cos(angle), sp.sin(angle)
-    up, down = c + sp.I * s, c - sp.I * s
+    i = alphabet.i_exact()
+    up, down = c + i * s, c - i * s
     columns = []
-    for of_t, of_back in ((1, 1), (1 / sp.I, -1 / sp.I)):
+    for of_t, of_back in ((1, 1), (1 / i, -1 / i)):
         x, y = sp.symbols("x y")
         moved = of_t * up * t + of_back * down / t
-        made = x * (t + 1 / t) + y * (t - 1 / t) / sp.I
+        made = x * (t + 1 / t) + y * (t - 1 / t) / i
         out = sp.solve(sp.Poly(sp.expand((moved - made) * t), t).coeffs(), (x, y), dict=True)[0]
         columns.append([sp.simplify(out[x]), sp.simplify(out[y])])
     return sp.Matrix(columns).T
 
 
 def _quarters(k: int) -> sp.Matrix:
-    return along_the_coil(k * sp.pi / 2)
+    return along_the_coil(k * alphabet.half_turn_exact() / 2)
 
 
 def along_the_coil_keeps_areas() -> bool:
@@ -130,7 +133,7 @@ def _round() -> int:
     return _bm()._oe().lifted_ticks()["day"]
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def sixtieths_a_tick(which: str) -> frozenset[int]:
     """the parts j of a round by which one lifted tick turns the parts of these states"""
     from physics.observer.particles import lifted_wheel as LW

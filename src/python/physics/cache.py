@@ -174,6 +174,11 @@ def disk_cache(fn: Callable[..., Any] | None = None, *, maxsize: int | None = No
 
 def _key_of(value: Any) -> Any:
     """a setting's value as a cache key (a list or a set read as a tuple or a frozenset)"""
+    try:
+        hash(value)
+        return value                               # most are: a number, a word, a tuple of numbers
+    except TypeError:
+        pass
     if isinstance(value, (list, tuple)):
         return tuple(_key_of(x) for x in value)
     if isinstance(value, (set, frozenset)):

@@ -1877,7 +1877,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="ansatz",
             reaches=('test_target_like_places_are_three', 'test_target_a_bracket_is_the_nearest_that_reads_the_same_both_ways'),
             to_find='that nothing in the machine could tell them apart, as a theorem on the tick and its mirrors',
-            used_by=('observer.particles.one_formula.turn',),
+            used_by=("observer.particles.three_places.consistent_and_alike", "observer.particles.one_formula.turn"),
+            alternatives=("a turn round the places only",),
         ),
         Setting(
             name="least_moved",
@@ -1886,7 +1887,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="ansatz",
             reaches=('test_target_the_least_moved_leaves_photon_and_gluons', 'test_target_the_equations_twenty_mirrors_and_five_eighths'),
             to_find='the least distance from a sum over all ways, as the least action comes from the sum over histories',
-            used_by=('observer.particles.one_formula.higgs_squared',),
+            used_by=("observer.particles.least_moved.picked_kind", "observer.particles.one_formula.higgs_squared"),
+            alternatives=("the fewest ticks",),
         ),
         Setting(
             name="stay_and_step_alike",
@@ -1895,7 +1897,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="ansatz",
             reaches=('test_target_koide_from_four_ways_alike',),
             to_find='the weight of staying against stepping from the two sentences',
-            used_by=('observer.particles.one_formula.bracket',),
+            used_by=("observer.particles.beside_the_mirror.koide", "observer.particles.one_formula.bracket"),
+            alternatives=("the three neighbours alike",),
         ),
         Setting(
             name="three_steps_plus",
@@ -1904,7 +1907,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="ansatz",
             reaches=('test_target_the_charged_leptons',),
             to_find='the sign of the lifted generation cycle on matter from the machine',
-            used_by=('observer.particles.one_formula.bracket',),
+            used_by=("observer.particles.shift_order._generation_step", "observer.particles.row_of_brackets._half_a_step", "observer.particles.one_formula.bracket"),
+            alternatives=("to minus one",),
         ),
         Setting(
             name="ticks_gathered",
@@ -1913,7 +1917,8 @@ def _make_defaults() -> dict[str, Setting]:
             kind="ansatz",
             reaches=('test_target_weyls_relation', 'test_target_the_charged_leptons'),
             to_find="delta from the shifts in the ticks' own order",
-            used_by=('observer.particles.one_formula.phase',),
+            used_by=("observer.particles.one_formula.phase", "observer.particles.shift_order.step_angle", "observer.particles.day_and_height.angle"),
+            alternatives=("in their own order",),
         ),
         Setting(
             name="down_quark_in_its_proton",

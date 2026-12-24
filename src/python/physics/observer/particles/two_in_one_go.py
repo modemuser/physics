@@ -36,7 +36,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("two turns that commute act as one",)
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
@@ -98,7 +98,7 @@ def _bracket(pair: Pair) -> np.ndarray:
     return a @ b - b @ a
 
 
-@tick_cache()
+@mass_cache()
 def commuting() -> tuple[Pair, ...]:
     return tuple(p for p in _all_pairs() if np.abs(_bracket(p)).max() < TOL)
 
@@ -108,7 +108,7 @@ def _is_the_step(i: int) -> bool:
     return _st()._step_from(_st().turns()[i].k) < TOL
 
 
-@tick_cache()
+@mass_cache()
 def _acts() -> tuple[tuple[Pair, np.ndarray, np.ndarray], ...]:
     """for each pair in one go: S on what both turns move, and of S^1/2 + S^-1/2 what keeps the hand"""
     from physics.observer.particles import keeps_hand as KH
@@ -192,7 +192,7 @@ def exchange_swaps_the_two_pairs() -> bool:
 
 # ------------------------------------------------------------------------------------------------ the equation
 
-@tick_cache()
+@mass_cache()
 def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     """the eight and the pairs"""
     from physics.observer.particles import fewer_put_ins as FP
@@ -202,7 +202,7 @@ def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     return _st()._table(roots, M._modes(roots), SO.step_angle(sector), _with_the_eight())
 
 
-@tick_cache()
+@mass_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
     from physics.observer.particles import neutrino_mirror as N
     return _st()._table(list(N.neutrinos()), N._columns(N.neutrinos()), delta, _with_the_eight())

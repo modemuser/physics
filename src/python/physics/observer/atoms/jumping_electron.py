@@ -27,7 +27,7 @@ PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
 
-def hand_jumping_residual(masses=(0.3, 0.7, 1.2), ticks: int = counts.DAY) -> float:
+def hand_jumping_residual(masses=(0.3, 0.7, 1.2), ticks: int = counts.DAY) -> float:  # number: sample mass angles
     """the largest |right-hand weight - sin^2(m t)| for a rest state begun in the left hand"""
     from physics.observer.quantum import walk
     v0 = np.asarray(walk.tick([0.0, 0.0, 0.0], walk.L), dtype=float)
@@ -74,7 +74,7 @@ def landing_over_ticks(ticks: int) -> tuple[list[int], list[int]]:
     return fixed, turned
 
 
-def weight_moved_between_branches(m: float = 0.7, size: float = 0.3, direction=(1, 2, 3), ticks: int = 1000) -> float:
+def weight_moved_between_branches(m: float = 0.7, size: float = 0.3, direction=(1, 2, 3), ticks: int = 1000) -> float:  # number: a sample mass angle
     """the most weight a state begun on the omega branch's positive doublet ever has on the theta branch's"""
     from physics.observer.quantum import walk
     d = np.asarray(direction, dtype=float)

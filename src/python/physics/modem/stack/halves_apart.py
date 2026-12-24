@@ -23,6 +23,7 @@ from typing import Sequence
 
 import numpy as np
 
+from physics.cache import tick_cache
 from physics.machine.tick import DAY, applied
 from physics.math.e8 import S
 from physics.modem.readout import _THETA_ROW
@@ -30,7 +31,7 @@ from physics.modem.readout import _THETA_ROW
 Frame = tuple[tuple[int, ...], int]
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def _day(root: tuple[int, ...], reflections: tuple[int, ...]) -> tuple[tuple[tuple[int, ...], int], ...]:
     """the root and its level after 0, 1, .., DAY ticks, the level starting at 0"""
     a, n = np.array(root, dtype=np.int64), 0

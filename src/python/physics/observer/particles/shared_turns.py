@@ -35,7 +35,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -60,7 +60,7 @@ def _form() -> np.ndarray:
 
 # ------------------------------------------------------------------------------------------------ the halves
 
-@tick_cache()
+@mass_cache()
 def masses(sector: str) -> tuple[float, ...]:
     """at A = 1, sorted, from <C right| M |C left> over the turns that join the halves"""
     from physics.observer.particles import mirror_both_ways as MB

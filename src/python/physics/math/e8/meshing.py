@@ -10,7 +10,6 @@ Put in: nothing.
 """
 from __future__ import annotations
 
-import functools
 import itertools
 import math
 
@@ -18,6 +17,7 @@ import numpy as np
 from numpy.typing import NDArray
 from sympy import factorint
 
+from physics.cache import setting_cache
 from physics.math import counts, e8
 from physics.math.e8 import days
 
@@ -64,8 +64,8 @@ def _turns_that_commute(s: Matrix, q: int) -> list[Matrix]:
     return list(out.values())
 
 
-@functools.lru_cache(maxsize=None)
-def meshed(a: int, b: int) -> tuple[Matrix, Matrix]:
+@setting_cache()
+def meshed(a: int, b: int) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
     """(day of length a, day of length b) with the power of order SHARED[a, b] in common"""
     q = SHARED[a, b]
     u = days.day(a)

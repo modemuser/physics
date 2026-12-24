@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
+from collections.abc import Mapping
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
@@ -35,7 +36,7 @@ def _grade(i: int) -> tuple:
 
 
 @tick_cache()
-def joins() -> dict:
+def joins() -> Mapping:
     """(colour, charge) -> the one-way joins outside E6 that give zero on L and e in all three modes (columns)"""
     from physics.math import counts
     from physics.observer.particles import lifted_wheel as LW

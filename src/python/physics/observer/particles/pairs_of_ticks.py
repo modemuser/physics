@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -112,13 +112,13 @@ def its_roots(sector: str) -> set[int]:
     return {x for x in range(-b + 1) if x * x + b * x + c == 0}
 
 
-@tick_cache()
+@mass_cache()
 def turn(sector: str, length: int = 2) -> Fraction:
     """one step of the generations by a root of this length squared: delta for matter, 2"""
     (delta,) = {angle_of(steps(v)) for v in bodies(sector)}
     return delta * Fraction(length, 2)
 
 
-@tick_cache()
+@mass_cache()
 def closes(sector: str) -> bool:
     return all(not any(left_over(v, _day())) for v in bodies(sector))

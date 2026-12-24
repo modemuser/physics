@@ -18,6 +18,7 @@ import os
 import re
 from fractions import Fraction
 
+from physics.math import alphabet
 from physics.tests.targets import run_module
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
@@ -99,7 +100,7 @@ def test_the_cubic_has_the_three_generations() -> None:
     for sector in ("leptons", "up"):
         d = float(F.phase(sector))
         for k in range(3):
-            y = 1 + math.sqrt(2) * math.cos(d + 2 * math.pi * k / 3)
+            y = 1 + math.sqrt(2) * math.cos(d + alphabet.turn() * k / 3)
             assert abs(y ** 3 - 3 * y ** 2 + 1.5 * y + 0.5 - math.cos(3 * d) / math.sqrt(2)) < 1e-12
 
 
@@ -111,8 +112,8 @@ def test_the_one_line_for_all_charged_matter() -> None:
         d, out = float(F.phase(sector)), []
         for k in range(3):
             j = 2 if sector == "up" and k == 0 else 1
-            out.append(math.sqrt((1 + math.cos(j * math.pi + (2 * j - 1) * d)) / 128)
-                       * (1 + math.sqrt(2) ** j * math.cos(d + 2 * math.pi * k / 3)) ** 2)
+            out.append(math.sqrt((1 + math.cos(j * alphabet.half_turn() + (2 * j - 1) * d)) / 128)
+                       * (1 + math.sqrt(2) ** j * math.cos(d + alphabet.turn() * k / 3)) ** 2)
         assert max(abs(a / b - 1) for a, b in zip(sorted(out), F.masses(sector))) < 1e-9
 
 

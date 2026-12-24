@@ -19,14 +19,14 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 Vec = tuple[int, ...]
 
 
-@tick_cache()
+@mass_cache()
 def _tick() -> np.ndarray:
     from physics.machine import tick
     return np.array(tick.tick_matrix())
@@ -45,7 +45,7 @@ def the_twenty() -> frozenset[Vec]:
     return frozenset(_one_of_two(h) for h in AM.allowed())
 
 
-@tick_cache()
+@mass_cache()
 def carried(k: int) -> frozenset[Vec]:
     """the twenty mirrors k ticks on"""
     return frozenset(_one_of_two(_carry(h, k)) for h in the_twenty())

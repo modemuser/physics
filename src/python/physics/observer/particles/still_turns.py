@@ -30,7 +30,8 @@ from typing import NamedTuple
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("what acts leaves the generation step still",)
 BORROWED_LAWS: tuple[str, ...] = ("law_mass_joins_hands",)
@@ -55,7 +56,7 @@ def _still(k: np.ndarray) -> bool:
     return bool(np.abs(P @ k - k @ P).max() < TOL)
 
 
-@tick_cache()
+@mass_cache()
 def turns() -> tuple[Turn, ...]:
     """the mirrors as the step moves them round, each round's sum at a mirror's length"""
     from physics.observer.particles import all_mirrors as AM
@@ -91,7 +92,7 @@ def _parts(t: Turn) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return one - moved - over, moved, over
 
 
-@tick_cache()
+@mass_cache()
 def _acts() -> tuple[tuple[np.ndarray, np.ndarray], ...]:
     """for each of the eight: S, the quarter turn, and S^1/2 + S^-1/2"""
     out = []
@@ -224,7 +225,7 @@ def _table(roots: list[Vec], V: np.ndarray, delta: Fraction, acts=None, way: flo
     return tuple(np.maximum(np.sort(np.linalg.eigvalsh(out)), 0.0))
 
 
-@tick_cache()
+@mass_cache()
 def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     from physics.observer.particles import fewer_put_ins as FP
     from physics.observer.particles import mode_apart as M
@@ -233,7 +234,7 @@ def masses_squared(sector: str, half: int = 0) -> tuple[float, ...]:
     return _table(roots, M._modes(roots), SO.step_angle(sector))
 
 
-@tick_cache()
+@mass_cache()
 def neutrinos_squared(delta: Fraction) -> tuple[float, ...]:
     from physics.observer.particles import neutrino_mirror as N
     return _table(list(N.neutrinos()), N._columns(N.neutrinos()), delta)
@@ -257,8 +258,8 @@ def _carriers_under(k: np.ndarray) -> dict[str, Fraction]:
     return out
 
 
-@tick_cache()
-def _carriers() -> tuple[dict[str, Fraction], ...]:
+@mass_cache()
+def _carriers() -> tuple[Mapping[str, Fraction], ...]:
     return tuple(_carriers_under(t.k) for t in turns())
 
 

@@ -20,7 +20,7 @@ import math
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -32,9 +32,10 @@ def _st():
     return ST
 
 
-@tick_cache()
-def root_of_quarter_turns(*which: int) -> np.ndarray:
+@mass_cache()
+def root_of_quarter_turns(first: int, *others: int) -> np.ndarray:
     """sqrt(sum over the turns of -k^2), turns that commute"""
+    which = (first, *others)
     parts = [_st()._parts(_st().turns()[i]) for i in which]
     out = np.zeros_like(parts[0][0])
     for quarters in itertools.product(range(len(parts[0])), repeat=len(which)):

@@ -17,6 +17,8 @@ from typing import Sequence
 
 import numpy as np
 
+from physics.math import alphabet
+
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
@@ -27,7 +29,7 @@ def _nearest_phase(matrix, target: float) -> float:
 
 
 def _wrap(x: float) -> float:
-    return math.remainder(x, 2 * math.pi)
+    return math.remainder(x, alphabet.turn())
 
 
 def _samples(n: int = 12, seed: int = 2859):
@@ -63,16 +65,16 @@ def _massive_pair(k: np.ndarray, m: float) -> tuple[float, float, float]:
 def massive_identity_residual() -> float:
     """the largest |cos 2 Theta(k) - cos Omega_2m(2 k) + 2 sin^2 m sin^2 theta(k)| over sampled k and m"""
     worst = 0.0
-    rng = np.random.default_rng(28590)
+    rng = np.random.default_rng(28590)  # number: a seed
     for k in _samples():
-        m = float(rng.uniform(0.2, 0.7))
+        m = float(rng.uniform(0.2, 0.7))  # number: sample mass angles
         big_theta, big_omega, theta = _massive_pair(k, m)
         lhs = math.cos(2 * big_theta) - math.cos(big_omega)
         worst = max(worst, abs(lhs + 2 * math.sin(m) ** 2 * math.sin(theta) ** 2))
     return worst
 
 
-def massive_gap(m: float = 0.7, size: float = 0.3, direction=(1, 2, 3)) -> float:
+def massive_gap(m: float = 0.7, size: float = 0.3, direction=(1, 2, 3)) -> float:  # number: a sample mass angle
     """|cos 2 Theta(k) - cos Omega_2m(2 k)| at one sample point"""
     d = np.asarray(direction, dtype=float)
     k = size * d / np.linalg.norm(d)

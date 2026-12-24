@@ -13,6 +13,7 @@ from collections import Counter
 import numpy as np
 
 from physics.machine import tick
+from physics.observer.dictionary import sorts
 from physics.modem.stack import both_hands as BH
 from physics.modem.stack import halves_charge as HC
 from physics.modem.stack import halves_mirror as HM
@@ -47,7 +48,7 @@ def test_target_what_joins_the_hands_has_the_lepton_doublet_s_charges() -> None:
     assert len(joins) == 30
     for a, b in joins:
         h = BH.joining_frame(a, b)
-        assert h in ROOTS and HC.sort_of(h) == "neutrino" and HC.product(HC.charge_thrice(), h) == 0
+        assert h in ROOTS and HC.sort_of(h) == sorts.sort("neutrino") and HC.product(HC.charge_thrice(), h) == 0
         assert OT.levels_a_day(h) == -3 and OT.period(h) == 10
         assert OT.levels_a_day(b) == OT.levels_a_day(a) + OT.levels_a_day(h)
 

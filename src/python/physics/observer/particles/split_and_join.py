@@ -25,7 +25,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -60,7 +60,7 @@ def _biggest(X: np.ndarray) -> float:
     return float(np.linalg.svd(X, compute_uv=False)[0])
 
 
-@tick_cache()
+@mass_cache()
 def biggest_through_c(sector: str, weight: Fraction | None = None) -> float:
     """the longest a state of size one of this kind comes out, over all states and all turns that join its halves"""
     from physics.observer.particles import keeps_hand as KH
@@ -68,7 +68,7 @@ def biggest_through_c(sector: str, weight: Fraction | None = None) -> float:
     return max(_biggest(C) for _, C in KH._joins(sector)) * float((weight or own) / own)
 
 
-@tick_cache()
+@mass_cache()
 def biggest_through_m(sector: str) -> float:
     from physics.observer.particles import keeps_hand as KH
     return max(_biggest(M) for M, _ in KH._joins(sector))

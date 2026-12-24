@@ -849,17 +849,11 @@ def test_a_run_folder_holds_no_script_without_its_reason() -> None:
 def test_every_test_module_is_run_by_run_all() -> None:
     """Principle 5: the full suite (tests/run_all.py) runs every test module of the package: a module it does not import is a
     set of targets nobody runs (16 Dec: sixteen were missing, among them the day's CPT tests)."""
-    import ast
+    from physics.tests import run_all
     here = Path(__file__).resolve().parent
-    tree = ast.parse((here / "run_all.py").read_text())
-    imported = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.level == 1:
-            pkg = (node.module or "").replace(".", "/")
-            for a in node.names:
-                imported.add(f"{pkg}/{a.name}" if pkg else a.name)
+    run = {str(Path(str(m.__file__)).resolve().relative_to(here).with_suffix("")) for _, m in run_all.MODULES}
     files = {str(f.relative_to(here).with_suffix("")) for f in here.rglob("test_*.py")}
-    assert sorted(files - imported) == [], sorted(files - imported)
+    assert sorted(files ^ run) == [], sorted(files ^ run)
 
 
 # The methods borrowed from software engineering (18 Dec, the owner: "a new section, borrowing ideas from ... software

@@ -12,6 +12,7 @@ from fractions import Fraction
 
 import numpy as np
 
+from physics.math import counts
 from physics.cache import tick_cache
 from physics.math import e8
 from physics.math.e8 import ROOTS, act
@@ -29,7 +30,7 @@ def group() -> tuple:
     from physics.machine.tick import tick_matrix
     from physics.math.e8 import icosian
     w, h = tick_matrix(), icosian.hubless_turn()
-    return tuple(e8.generated_group([np.linalg.matrix_power(w, 15), np.linalg.matrix_power(h, 6)]))
+    return tuple(e8.generated_group([np.linalg.matrix_power(w, counts.DAY // 2), np.linalg.matrix_power(h, 6)]))
 
 
 @tick_cache()
@@ -46,7 +47,7 @@ def orbits() -> tuple[frozenset, ...]:
 
 
 def sixteens() -> list[frozenset]:
-    return [o for o in orbits() if len(o) == 16]
+    return [o for o in orbits() if len(o) == 16]  # number: a family's sixteen states
 
 
 def charges(orbit) -> list[Fraction]:
@@ -136,7 +137,7 @@ def mean_charges_of_copies() -> list[tuple[Fraction, ...]]:
                 if image in p and p not in found:
                     found.append(p)
         seen |= set(found)
-        sets.append(tuple(sorted(sum(charges(p)) / 16 for p in found)))
+        sets.append(tuple(sorted(sum(charges(p)) / 16 for p in found)))  # number: a family's sixteen states
     return sorted(sets)
 
 
@@ -152,8 +153,8 @@ def storey_sixteens_mean_charges() -> list[Fraction]:
             continue
         o = frozenset(_t(act(x, r)) for x in g)
         seen |= o
-        if len(o) == 16:
-            out.append(sum(charges(o)) / 16)
+        if len(o) == 16:  # number: a family's sixteen states
+            out.append(sum(charges(o)) / 16)  # number: a family's sixteen states
     return sorted(out)
 
 

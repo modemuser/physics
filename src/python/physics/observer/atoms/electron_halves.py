@@ -34,7 +34,7 @@ import sympy
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
 
-_MASS_ANGLE = 0.7            # a sample mass angle for the walk's doublets (as in observer.atoms.in_levels)
+_MASS_ANGLE = 0.7  # number: a sample mass angle for the walk's doublets (as in observer.atoms.in_levels)
 
 
 def _net_forward() -> tuple[tuple[int, int, int], ...]:

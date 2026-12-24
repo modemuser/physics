@@ -14,6 +14,7 @@ from collections import Counter
 from physics.observer.atoms import on_the_stack as A
 from physics.modem.stack import halves_apart as HA
 from physics.modem.stack import halves_charge as HC
+from physics.observer.dictionary import sorts
 from physics.modem.stack import own_turn as OT
 from physics.modem.stack import photon_passed as PP
 from physics.modem.stack import ring_five as RF
@@ -32,10 +33,10 @@ def test_the_nucleons_are_frames_of_light_s_kinds() -> None:
     assert len(protons) == len(neutrons) == len(electrons) == 10
     assert sorted(protons) == sorted(tuple(-x for x in e) for e in electrons)
     for p in protons:
-        assert HC.sort_of(p) == "left-handed charged lepton" and HC.product(HC.charge_thrice(), p) == 3
+        assert sorts.NAMES[HC.sort_of(p)] == "left-handed charged lepton" and HC.product(HC.charge_thrice(), p) == 3
         assert OT.levels_a_day(p) == 3
     for n in neutrons:
-        assert HC.sort_of(n) == "neutrino" and OT.levels_a_day(n) == 3
+        assert sorts.NAMES[HC.sort_of(n)] == "neutrino" and OT.levels_a_day(n) == 3
     assert {OT.levels_a_day(e) for e in electrons} == {-3}
 
 
@@ -50,7 +51,7 @@ def test_target_the_free_neutron_decays_to_a_proton_an_electron_and_a_neutrino()
             for e in A.electrons():
                 x = A.decay_rest(n, p, e)
                 if x in ROOTS:
-                    rests[(HC.sort_of(x), OT.levels_a_day(x), HC.product(HC.charge_thrice(), x))] += 1
+                    rests[(sorts.NAMES[HC.sort_of(x)], OT.levels_a_day(x), HC.product(HC.charge_thrice(), x))] += 1
                     found += 1
         assert found
     assert rests == {("neutrino", 3, 0): 310}
@@ -66,7 +67,7 @@ def test_target_hydrogen_is_neutral_and_one_tenth_of_it_is_a_half_of_light() -> 
         for e in A.electrons():
             h = A.hydrogen(p, e)
             assert HC.product(HC.charge_thrice(), h) == 0 and len(set(RF.address(h)[:3])) == 1
-            kinds["nothing" if h == ZERO else (HC.sort_of(h) if h in ROOTS else HC.product(h, h))] += 1
+            kinds["nothing" if h == ZERO else (sorts.NAMES[HC.sort_of(h)] if h in ROOTS else HC.product(h, h))] += 1
     assert kinds == {"nothing": 10, "neutral ring root": 60, 4: 30}
 
 

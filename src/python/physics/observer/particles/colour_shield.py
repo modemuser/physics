@@ -16,7 +16,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("colour's strength times the circle J stands in the mass",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -25,7 +25,7 @@ FORMS = {"on the mass, 1 + y J": lambda x: 1 + x, "on each half, (1 + y J)^2": l
          "to all orders, exp(y J)": np.exp}
 
 
-@tick_cache()
+@mass_cache()
 def _colour() -> tuple[np.ndarray, ...]:
     """ad of the six gluon roots"""
     from physics.observer.particles import lifted_wheel as LW
@@ -34,7 +34,7 @@ def _colour() -> tuple[np.ndarray, ...]:
     return tuple(M._ads()[LW._idx(r)] for r in ML._named("gluon"))
 
 
-@tick_cache()
+@mass_cache()
 def _kept() -> np.ndarray:
     """a basis of what the cycle fixes and colour and the electric charge commute with"""
     from physics.observer.particles import charge_on_the_wheel as W
@@ -139,7 +139,7 @@ def hits(r: tuple[float, float]) -> bool:
     return all(lo <= x <= hi for x, (lo, hi) in zip(r, PP.window("down")))
 
 
-@tick_cache()
+@mass_cache()
 def _windows(form: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """a grid of y, and where m_s/m_d and where m_b/m_s is in its window, the generations in their order"""
     from physics.observer.particles import phase_power as PP

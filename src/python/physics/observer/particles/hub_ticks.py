@@ -26,12 +26,12 @@ delta; shifted tick after tick, in time, the two kinds take turns and the turn i
 from __future__ import annotations
 
 import collections
-import functools
 from fractions import Fraction
 
 import numpy as np
 
-from physics.cache import tick_cache
+from collections.abc import Mapping
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -48,7 +48,7 @@ def _form() -> np.ndarray:
     return TL._form()
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _going_round() -> np.ndarray:
     return np.array(_tb()._round())
 
@@ -69,7 +69,7 @@ def the_reader_is_in_the_round() -> bool:
     return _reader() in _tb()._round() or _tb()._opp(_reader()) in _tb()._round()
 
 
-@tick_cache()
+@mass_cache()
 def _tick() -> np.ndarray:
     from physics.machine import tick
     return np.array(tick.tick_matrix(), dtype=int)
@@ -82,7 +82,7 @@ def _powers(M: np.ndarray) -> list[np.ndarray]:
     return out
 
 
-@tick_cache()
+@mass_cache()
 def _renamings() -> tuple[np.ndarray, ...]:
     """the ways to rename the ring's five places that take the equation's day to the package's tick; made of the ring's
     mirrors, so they leave weak, colour and every charge as they are"""
@@ -121,7 +121,7 @@ def same_bits_tick_by_tick() -> bool:
 
 # ------------------------------------------------------------------------------------------------ what a value says
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _table() -> tuple[tuple[Vec, tuple[int, ...]], ...]:
     return tuple((r, values(r)) for r in sorted(_tb()._roots()))
 
@@ -184,7 +184,7 @@ def _even_odd(v) -> tuple[int, int]:
     return sum(x * x for x in g[::2]), sum(x * x for x in g[1::2])
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _tried() -> tuple[Vec, ...]:
     """the roots and sums of two of them"""
     rs = [r for r, _ in _table()]
@@ -213,8 +213,8 @@ def momentum_is_even_minus_odd() -> bool:
     return any(all(p == s * (ev - od) for p, (ev, od) in pairs) for s in (1, -1))
 
 
-@functools.lru_cache(maxsize=None)
-def weights() -> dict[str, int]:
+@mass_cache()
+def weights() -> Mapping[str, int]:
     """the shortest distance between the ends of each force's bracket"""
     return {k: min(s) for k, s in _tb().spans().items()}
 

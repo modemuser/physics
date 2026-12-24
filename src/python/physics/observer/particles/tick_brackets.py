@@ -23,11 +23,14 @@ are two loops, the day itself and this one. Nothing need be said of weak, of nei
 from __future__ import annotations
 
 import collections
-import functools
 import math
 from fractions import Fraction
 
 import numpy as np
+
+from collections.abc import Mapping
+
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("one mirror acts once more beside the day, one direction stays still, and colour's turn of "
                            "three survives",)
@@ -59,14 +62,14 @@ def _inner(a, b) -> int:
     return int(np.array(a) @ _tl()._form() @ np.array(b))
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _roots() -> frozenset[Vec]:
     return frozenset(map(_vec, _tl()._roots()))
 
 
 # ------------------------------------------------------------------------------------------------ the root that goes round
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _completing() -> tuple[Vec, ...]:
     """the roots that join each of the three chains once and with it make E8's diagram: weak, an end of colour's two, an
     end of the ring's four"""
@@ -86,7 +89,7 @@ def roots_that_complete_the_day() -> int:
     return len(_completing())
 
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _round() -> tuple[Vec, ...]:
     """a(0), a(1), ...: the hub's root after each tick of the day"""
     H, out = _oe()._day(), [_completing()[0]]
@@ -113,8 +116,8 @@ def _two_ends(t: int, span: int) -> Vec:
     return tuple(x - y for x, y in zip(_at(t), _at(t + span)))
 
 
-@functools.lru_cache(maxsize=None)
-def _with_two_ends() -> dict[Vec, int]:
+@mass_cache()
+def _with_two_ends() -> Mapping[Vec, int]:
     """root -> the span of its bracket, for every start and span"""
     n = len(_round())
     return {r: k for k in range(1, n) for t in range(n) if (r := _two_ends(t, k)) in _roots()}
@@ -181,8 +184,8 @@ def filled_is_a_root(ticks: int) -> bool:
     return any(_filled(t, ticks, s) in _roots() for s in _steps() for t in range(len(_round())))
 
 
-@functools.lru_cache(maxsize=None)
-def _brackets() -> dict[Vec, str | int]:
+@mass_cache()
+def _brackets() -> Mapping[Vec, str | int]:
     """root -> its bracket: a force, by its two ends, or the number of ticks filled; every root and its opposite"""
     out: dict[Vec, str | int] = {r: _force_of(r) for r in _with_two_ends()}
     ticks = 1
@@ -250,7 +253,7 @@ def brackets_land_on_their_roots() -> bool:
 
 # ------------------------------------------------------------------------------------------------ one bracket beside the day
 
-@functools.lru_cache(maxsize=None)
+@mass_cache()
 def _days_ticks() -> tuple[np.ndarray, ...]:
     return tuple(np.linalg.matrix_power(_oe()._day(), n) for n in range(len(_round())))
 

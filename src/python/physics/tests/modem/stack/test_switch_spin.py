@@ -39,7 +39,7 @@ def test_each_switch_lifted_and_done_twice_is_minus_one_on_both_hands_plus_one_o
     m = _module()
     for a in m.electrons():
         for v in m.full_turn_of_a_switch(a).values():
-            assert v == {"electron": -1, "partner": -1, "neutrino": 1, "flipped": 112}
+            assert v == {"switched": -1, "partner": -1, "switch": 1, "flipped": 112}
 
 
 def test_the_rotations_of_the_switches_are_one_so3() -> None:

@@ -52,7 +52,7 @@ from fractions import Fraction
 import numpy as np
 
 from physics import config
-from physics.cache import TICK_SETTINGS, setting_cache, tick_cache
+from physics.observer.particles.mass_choices import mass_cache
 
 PUT_IN: tuple[str, ...] = ("the part of a body along the charge's direction is compared with the electron's",)
 BORROWED_LAWS: tuple[str, ...] = ()
@@ -79,7 +79,7 @@ def _bodies(sector: str) -> tuple[Vec, ...]:
     return OH.fused(sector)
 
 
-@tick_cache()
+@mass_cache()
 def _places(v: Vec) -> tuple[Vec, ...]:
     """where the mirrors of the gluons and the X take a body"""
     T, seen, todo = _tt(), {v}, [v]
@@ -120,15 +120,19 @@ def down_meets_its_own_positron() -> bool:
     return all(len(x) == 1 for x in met) and set(own.values()) == {len(met) // len(positrons)} and len(own) == PLACES
 
 
-@tick_cache()
+@mass_cache()
 def angle(sector: str) -> Fraction:
+    """(ansatz: ticks_gathered)"""
+    if config.get("ticks_gathered") == "in their own order":
+        from physics.observer.particles import day_of_sixty as DS
+        return DS.own_order_angle(sector)
     a, b = min(counts_of_a_turned_day(sector), key=sum)
     return Fraction(a * b, (a + b) ** 2)
 
 
 # ------------------------------------------------------------------------------------------------ the height
 
-@tick_cache()
+@mass_cache()
 def _sum_of_the_second_loop(sector: str) -> int:
     from physics.observer.particles import own_halves as OH
     from physics.observer.particles import whole_body as WB
@@ -143,7 +147,7 @@ def height(sector: str) -> Fraction:
     return Fraction(_sum_of_the_second_loop(sector), _sum_of_the_second_loop("leptons"))
 
 
-@tick_cache()
+@mass_cache()
 def _direction() -> np.ndarray:
     """J = (P - P^-1)/(i sqrt3) on the 248"""
     from physics.math import alphabet
@@ -190,7 +194,7 @@ def _mirrors_factor(sector: str) -> tuple[tuple[float, float], ...]:
                  for n, _, by, strong, stay in _third()._mirrors(sector))
 
 
-@setting_cache(*TICK_SETTINGS, "quark_stretch_by_charge", "down_quark_in_its_proton")
+@mass_cache()
 def masses(sector: str) -> tuple[float, ...]:
     """at A = 1, on the places k = 0, 1, 2: the heaviest, the lightest, the middle one"""
     from physics.observer.particles import row_of_brackets as RB

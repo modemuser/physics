@@ -10,11 +10,13 @@ weights are the lift's).
 """
 from __future__ import annotations
 
+from collections.abc import Mapping
 import cmath
 import math
 
 import numpy as np
 
+from physics.observer.particles.mass_choices import mass_cache
 from physics.cache import tick_cache
 from physics.math import alphabet
 
@@ -101,7 +103,7 @@ def _wheel(sector: str):
     return PL, np.linalg.inv(PL), math.sqrt(float(CM.amplitude_squared()))
 
 
-def masses(sector: str, delta: float = 2 / 9) -> list[float]:
+def masses(sector: str, delta: float = 2 / 9) -> list[float]:  # number: the electron's angle, one_formula.phase
     PL, PLi, amp = _wheel(sector)
     c = amp * cmath.exp(alphabet.i() * delta)
     M = mass_block(sector) @ (np.eye(3) + c * PL + np.conj(c) * PLi)
@@ -117,9 +119,9 @@ def block_is_cycle_invariant(sector: str) -> bool:
     return bool(np.allclose(C @ PL, PL @ C))
 
 
-def bare_ratios(delta: float = 2 / 9) -> tuple[float, float]:
+def bare_ratios(delta: float = 2 / 9) -> tuple[float, float]:  # number: the electron's angle, one_formula.phase
     """the wheel alone: the masses (1 + sqrt2 cos(delta + 2 pi k / 3))^2, ratios of the sorted three"""
-    m = sorted((1 + math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3)) ** 2 for k in range(3))
+    m = sorted((1 + math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3)) ** 2 for k in range(3))
     return m[1] / m[0], m[2] / m[1]
 
 
@@ -128,12 +130,13 @@ def heaviest_factor(sector: str) -> float:
     return ratios(sector)[1] / bare_ratios()[1]
 
 
-def down_needs() -> dict:
+@mass_cache()
+def down_needs() -> Mapping:
     """a reading: the phases that put m_s/m_d in its window (the wheel alone sets it), and the f^2 that m_b/m_s then
     needs"""
     from physics.observer.particles import phase_power as PP
     (a0, a1), (b0, b1) = PP.window("down")
-    ds = [d for d in np.linspace(0.10, 0.25, 15001) if a0 <= bare_ratios(float(d))[0] <= a1]
+    ds = [d for d in np.linspace(0.10, 0.25, 15001) if a0 <= bare_ratios(float(d))[0] <= a1]  # number: a grid
     lo, hi = min(ds), max(ds)
     return {"phase": (lo, hi), "f2": (b0 / bare_ratios(lo)[1], b1 / bare_ratios(hi)[1])}
 

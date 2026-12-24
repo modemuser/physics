@@ -49,7 +49,7 @@ SKIP_INNER: set[tuple[str, str]] = {
     ("math/alphabet.py", "at"),
 }
 
-_CACHE_DECS = ("cache", "lru_cache", "turn_cache", "disk_cache", "tick_cache", "setting_cache")
+_CACHE_DECS = ("cache", "lru_cache", "turn_cache", "disk_cache", "tick_cache", "mass_cache", "setting_cache")
 _MUTABLE_ANNOTATION = re.compile(r"\b(?:list|dict|set|Counter)\b|(?<!Immutable)Matrix\b")
 _EXACT_ATOMS = frozenset({
     type(None),
@@ -209,7 +209,7 @@ def cached_by_decorator() -> dict[str, list[tuple[str, str, int]]]:
     return out
 
 
-_FREEZING_DECS = ("disk_cache", "tick_cache", "setting_cache")
+_FREEZING_DECS = ("disk_cache", "tick_cache", "mass_cache", "setting_cache")
 
 
 def _module_name(rel_path: str) -> str:

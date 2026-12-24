@@ -18,16 +18,17 @@ from __future__ import annotations
 
 import math
 from fractions import Fraction
-from functools import lru_cache
 
 import numpy as np
 
+from collections.abc import Mapping
+from physics.math import alphabet
 from physics.cache import tick_cache
 
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_koide_form",)
 N_SIGMA = 2
-POWER = Fraction(3, 2)                              # the cube's power over the square's
+POWER = Fraction(3, 2)  # number: the cube's power over the square's
 SECTORS = ("down", "up")
 
 
@@ -51,7 +52,7 @@ def amplitude() -> float:
 
 
 @tick_cache()
-def _variants(sector: str = "leptons", wheel: str = "electron") -> dict[str, tuple[str, float]]:
+def _variants(sector: str = "leptons", wheel: str = "electron") -> Mapping[str, tuple[str, float]]:
     d, p, t = square_phase(sector, wheel), float(POWER), _third()
     return {
         "power": ("power", p * d),
@@ -65,7 +66,7 @@ def _variants(sector: str = "leptons", wheel: str = "electron") -> dict[str, tup
 
 
 def _lam(r: float, delta: float) -> list[float]:
-    return [1 + r * math.sqrt(2) * math.cos(delta + 2 * math.pi * k / 3) for k in range(3)]
+    return [1 + r * math.sqrt(2) * math.cos(delta + alphabet.turn() * k / 3) for k in range(3)]
 
 
 def masses_one_wheel(delta: float) -> list[float]:
@@ -91,7 +92,7 @@ def lepton_ratio_miss(variant: str, wheel: str = "electron") -> float:
     return max(abs(a / (mmu / me) - 1), abs(b / (mtau / mmu) - 1))
 
 
-@lru_cache(maxsize=None)
+@tick_cache()
 def window(sector: str) -> tuple[tuple[float, float], tuple[float, float]]:
     """the measured ratios m_2/m_1 and m_3/m_2 with the three masses at one scale, widened by two PDG errors. Until run
     2935 it ran from the ratio of the quoted masses, each at its own scale and so no ratio of like with like. The
@@ -123,7 +124,7 @@ def r_guide(variant: str, sector: str, wheel: str = "electron") -> tuple[float, 
     (lo, hi), _ = window(sector)
     mid = math.sqrt(lo * hi)
     best = None
-    for r in np.linspace(0.5, 1.5, 1001):
+    for r in np.linspace(0.5, 1.5, 1001):  # number: a grid
         ms = masses(variant, sector, wheel, float(r))
         if ms[0] <= 0:
             continue

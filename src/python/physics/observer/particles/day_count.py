@@ -1,6 +1,6 @@
 """Counting over the day (run 2917): no way of it makes a carrier or a neutrino's partner heavy.
 
-The tick W keeps hypercharge and colour and turns T3 round. So W^k carries the twenty mirrors that spare photon and
+The tick w keeps hypercharge and colour and turns T3 round. So w^k carries the twenty mirrors that spare photon and
 gluons into themselves for even k; for odd k ten of them stand in roots of charge one and move the photon. Three counts:
 
     tick by tick              every m^2 times one number, no ratio changes

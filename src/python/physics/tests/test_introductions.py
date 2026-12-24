@@ -37,12 +37,10 @@ INTRODUCTIONS: dict[str, tuple[str, ...]] = {
     r"E_n\b|E_\{n\}": (r"node|first",),
     r"\bstoreys?\b": (r"node|E_n|E_\{?n|diagram",),
     r"\bchronon": (r"root|first storey|distinction|\\chi",),
-    r"\\chi(?![_A-Za-z])": (r"chronon",),
     r"\bholons?\b": (r"E_8|E_\{8\}|frame|whole",),
     r"\blinks?\b": (r"null|direction",),
     r"\blink sets?\b": (r"four|links",),
     # the counting: the tick and its four letters
-    r"\$w\$|(?<![A-Za-z\\_{])w\^": (r"tick",),
     r"\\aleph\b": (r"tick",),
     r"\\gimel\b": (r"hour", r"10|\\daleth\s*/\s*3|ten"),
     r"\bhours?\b": (r"10|\\gimel|ten",),
@@ -51,7 +49,7 @@ INTRODUCTIONS: dict[str, tuple[str, ...]] = {
     r"\\beth\b": (r"year", r"120|4\s*\\daleth"),
     r"\\vartheta\b": (r"highest root",),
     r"g_t\b|g_\{t\}": (r"bit|\\vartheta|highest root",),
-    r"\bcarriers?\b": (r"clock|period|2|R_",),
+    r"\bcarriers?\b": (r"clock|period|2|R_|force",),
     # the two sides of a root's day
     r"E_e\b|E_\{e\}": (r"even",),
     r"E_o\b|E_\{o\}": (r"odd",),
@@ -60,10 +58,14 @@ INTRODUCTIONS: dict[str, tuple[str, ...]] = {
     r"\\sigma_o\b|\\sigma_\{o\}": (r"side",),
     r"u_s\b|u_\{s\}": (r"side|\\sigma_e",),
     r"\\varphi\b": (r"golden",),
+    # the two sums of squares (the texts rebuilt from the standalone paper, 24 Dec), and the rings of the tick
+    r"p_\+": (r"even",),
+    r"p_-": (r"odd",),
+    r"\brings\b": (r"two|2|tick",),
     # the charges
-    r"(?<![A-Za-z\\{_])Y\s*=|\$Y\$": (r"hypercharge|count",),
+    r"(?<![A-Za-z\\{_])Y\s*=|\$Y\$": (r"[Hh]ypercharge|count",),
     r"T_3\b|T_\{3\}": (r"isospin|weak",),
-    r"\\delta(?![_A-Za-z])(?!\s*Q)": (r"phase|null root|imaginary root|\\alpha_0|sum",),
+    r"\\delta(?![_A-Za-z])(?!\s*Q)": (r"phase|null root|imaginary root|\\alpha_0|sum|mass over twice the energy",),
     # gravity
     r"\bdark spheres?\b": (r"black hole|stops|no tick is empty",),
     # the model's words a newcomer meets without a symbol
@@ -100,6 +102,8 @@ def reading_order(paper: str) -> str:
     text = _read(paper)
     start = text.find("\\begin{document}")
     text = text[start:] if start >= 0 else text
+    # a name in typewriter type is a name in the code, not a use of the word
+    text = re.sub(r"\\texttt\{(?:[^{}]|\{[^{}]*\})*\}", "", text)
     # a heading names what the text under it introduces: its title is not a use
     return HEADING.sub(lambda m: m.group(1) + "{}", text)
 

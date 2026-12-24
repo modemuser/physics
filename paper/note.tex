@@ -41,7 +41,7 @@
 \paragraph*{Summary.}
 \input{summary}
 
-{\small\itshape Marks: \mk{L} a theorem in Lean, \mk{T} a test in the package, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, \mk{R} a reading, \mk{P} put in, each with its record. Each heading below follows a section of the letter, which has the equations; the article has the derivations.\par}
+{\small\itshape Marks: \mk{L} a theorem in Lean, \mk{T} a test in the package, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, \mk{R} a reading, \mk{P} put in, \mk{O} open, each with its record. The headings below follow the sections of the letter, which has the equations; the article has the derivations.\par}
 
 \paragraph{The sky.} When we look up at the night sky, from wherever we stand, the largest thing we see is the whole sky, and it is also the oldest: looking out is looking back, and the farthest light in every direction, the microwave background, left earliest~\cite{davis2004,planck2020}. Taken seriously, the Big Bang makes the same thing the smallest. Our lines of sight open out towards the whole sky and close in towards one point, both at once~\cite{davis2004,hogg1999}. Turned over, they become parallel lines running from the beginning to now. That turning over is Mercator's projection~\cite{mercator1569,snyder1987,dlmf2026}: it takes the meridians, which meet at the pole, to parallel lines and puts the pole at infinity,
 \[
@@ -53,30 +53,109 @@ This work started from that picture; the projection is the heart of what we call
 \[
 \alpha + \omega = 1 .
 \]
-Below the modem only whole numbers are counted; the modem turns their ratios into reals. We count ticks in four units, each named by a Hebrew letter: the tick $\aleph$; the hour $\gimel = 10$ ticks; the day $\daleth = 30$ ticks, after which every root is back where it started; and the year $\beth = 120$ ticks, one day on each of the four links of spacetime.
+Below the modem only whole numbers are counted; the modem turns their ratios into reals.
 
+% ---------------------------------------------------------------- 1. from counting to particles
+\paragraph{The tick.} The lattice $E_8$ has 240 shortest vectors, its roots, and each root with its opposite is a mirror. Affine $E_8$, the next diagram in the series, adds a ninth mirror to the eight that make all the others~\cite{kac1990}. One tick, written $\aleph$, uses each of the nine once. After thirty ticks, one frame, every root is back where it started \mk{L CRY-053, CRY-1436}. What a root $a$ carries at tick $t$, its bit, is its product with the highest root $\vartheta$,
+\[
+g_t = \langle \aleph^t a, \vartheta\rangle \in \{0, \pm1, \pm2\} .
+\]
+
+% abstract: the tick sorts the 240 roots into multiplets
+% abstract: the standard model's charges
+\paragraph{Particles and charges.} Counted by their empty and their carrying ticks, the 240 roots fall into the multiplets of the standard model, with the twelve leptoquarks $X$ of $SU(5)$ and twenty roots without charge beside them \mk{L CRY-1588; C CRY-1509}. The charges are sums of the bits. With $S_{\rm e}$ the sum on even ticks and $S_{\rm o}$ on odd ones, hypercharge, weak isospin and electric charge are \mk{L CRY-1637}
+\[
+Y = -\frac{S_{\rm e} + S_{\rm o}}{6}, \qquad T_3 = \frac{S_{\rm e} - S_{\rm o}}{30}, \qquad q = T_3 + Y .
+\]
+
+\paragraph{Forces are rings.} Thirty is two times three times five, and the tick is made of just that: one direction stands still, and beside it turn three rings, of two, three and five ticks \mk{L CRY-1633}. Hypercharge sits on the still direction, the weak force on the ring of two, colour on the ring of three, and the generations on the ring of five \mk{C ONE-197, ONE-252, ONE-405}.
+
+% abstract: three generations
+\paragraph{Three generations.} The ring of five moves matter round five places. If no place in use may be told from another, the anomalies cancel~\cite{bouchiat1972} for three places in use and for no other number \mk{C ONE-674}: some kinds of matter sit on single places and some on pairs, and there must be as many of the one as of the other,
+\[
+k = \frac{k(k-1)}{2} \quad\Longrightarrow\quad k = 3 .
+\]
+
+% abstract: the clocks of 2, 3 and 5 fused
+% abstract: trinification
+% abstract: sin^2 theta_W = 3/8 at unification
+\paragraph{The weak angle.} Fused into one turn, the three rings give trinification with a family $SU(3)$~\cite{derujula1984}, and where the couplings are equal the weak angle is the unified one \mk{C ONE-404},
+\[
+\sin^2\theta_W = \tfrac38 .
+\]
+The masses of the $W$ and the $Z$, counted on the mirrors that leave light alone, say the same three eighths \mk{C ONE-684}. How it runs to the measured angle is open. (Letter, section~1.)
+
+% ---------------------------------------------------------------- 2. energy, momentum and mass
+\paragraph{Energy, momentum, mass.} The sums of the bits are the charges; the sums of their squares are energy, momentum and mass. Let $p_+$ be the sum of the squares on even ticks and $p_-$ the sum on odd ones, and set \mk{C ONE-637}
+\[
+E = p_+ + p_-, \qquad p = p_+ - p_-, \qquad m^2 = 4\,p_+p_- .
+\]
+Then Einstein's $E^2 = p^2 + m^2$ holds~\cite{einstein1905b}, as it would for any two counts.
+
+% abstract: energy and momentum from the charges
+\paragraph{From the charges.} What is particular here is that these two are fixed by the charges of the standard model \mk{C ONE-637}:
+\[
+E = 6\,\ell - 6\,Y^2 + 18\,T_3^2 + 4\,C, \qquad |p| = 12\,|Y\,T_3| .
+\]
+Here $\ell$ is the squared length of the particle's vector and $C$ that of its colour part. Momentum is hypercharge times weak isospin and nothing else. So the right-handed halves of matter, which feel no weak force, are at rest, and for them $E = mc^2$ \mk{C ONE-702}.
+
+% abstract: the electron's phase 2/9 from its energy and mass
+\paragraph{The electron.} A mass joins a left-handed and a right-handed half~\cite{dirac1928}, so we count both as one vector. For the electron that gives an energy of 27 and a momentum of 9 \mk{C ONE-637},
+\[
+27^2 = 9^2 + 648 .
+\]
+These are counts, not electronvolts. What they give is one number without a unit, the phase $\delta = m^2/4E^2 = 2/9$. It is the angle by which a step from one generation to the next turns a particle, if the even ticks of a frame are taken together and the odd ones together, which we put in \mk{C ONE-655, ONE-666}.
+
+% abstract: Koide's form from a stay and a step
+% abstract: the lepton mass ratios
+\paragraph{The mass formula.} A particle stays in its generation or steps to the next, and half a mirror, there and back, weighs the step by $\sqrt2$. For the three generations $k = 0, 1, 2$ this gives \mk{C ONE-654, ONE-681}
+\[
+\sqrt{m_k} \;\propto\; 1 + \sqrt2\,\cos\!\Big(\delta + \frac{2\pi k}{3}\Big) .
+\]
+This is Koide's formula~\cite{koide1982} in the form of Brannen~\cite{brannen2006}, who found the two ninths in the measured masses; here they come from the charges. It gives $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$, within $10^{-4}$ of the measured values~\cite{pdg2026} \mk{D ONE-637}. The tau agrees within its error. The muon is measured so finely that a miss of one part in a hundred thousand is 450 times its error.
+
+% abstract: the proton is the electron turned over
+\paragraph{One, one, one.} On a second loop, of 24 ticks, every particle repeats three whole numbers, one for each colour \mk{C ONE-709}. The electron has $1, 1, 1$, an up quark $-2, 0, 0$ and a down quark $1, 1, -1$, and the charge is minus their mean. Two up quarks and a down quark, one of each colour, add up to the proton,
+\[
+(-2, 0, 0) + (0, -2, 0) + (1, 1, -1) = (-1, -1, -1) ,
+\]
+the electron turned over. A neutron adds up to nought \mk{C ONE-712}.
+
+\paragraph{The quarks.} A quark is never seen alone. Counted with their proton, which is our choice, the down quarks have the electron's angle, and the up quarks have $12/49$ \mk{C ONE-679, ONE-705}. One stretch, by the electron's charge over the quark's, tells their masses from the leptons' \mk{P ONE-714}. The four ratios between neighbouring generations then miss by two to sixteen per cent, and all ask for a larger stretch \mk{D ONE-706, ONE-707}. A relation free of the stretch, Georgi and Jarlskog's~\cite{georgi1979}, holds to about one standard error \mk{D ONE-706}:
+\[
+\frac{m_d\, m_s}{m_b^2} = \frac{m_e\, m_\mu}{m_\tau^2} .
+\]
+(Letter, section~2.)
+
+% ---------------------------------------------------------------- 3. the modem and spacetime
 % abstract: the form is degenerate at nine
-\paragraph{The storeys.} Continue the Dynkin diagram of $E_8$ node by node~\cite{kac1990}: its first $n$ nodes make $E_n$, which we call a storey. The determinant of its Cartan matrix falls by one a node \mk{L CRY-1346, CRY-1437},
+\paragraph{The storeys.} So far everything stood on one diagram of nine nodes. Now continue it node by node~\cite{kac1990}: the first $n$ nodes make $E_n$, which we call a storey. The determinant of its Cartan matrix falls by one a node \mk{L CRY-1346, CRY-1437},
 \[
 \det C(E_n) = 9 - n .
 \]
-Below nine every turn closes and what is kept is a whole count; at nine the form is degenerate; above nine the turn is a boost. The first storey is the distinction as a root, the chronon $\chi$, and all 240 roots are its images \mk{L CRY-036}. The whole of it, one frame of the counting, we call the holon $\rho$.
+Below nine every turn closes and what is kept is a whole count; at nine the form is degenerate; above nine the turn is a boost. The first storey is the distinction as a root, the chronon, and all 240 roots are its images \mk{L CRY-036}. The whole of $E_8$, one frame of the counting, we call the holon.
 
 % abstract: the modem's rapidity
-\paragraph{The modem.} At nine stands the modem, a mathematical device with two operations, each read both ways: modulation takes bits to waves, and projection reads a root's two counts over a day as one step, one tick and so far across. What they produce stands on the screen, and an observer reads the screen through a lens set by their depth. That step is read as a velocity, a latitude, a rapidity, a clock's rate and a ruler's scale \mk{L CRY-1583; C CRY-1508},
+\paragraph{The modem.} At nine stands the modem, a mathematical device with two operations, each read both ways: modulation takes bits to waves, and projection reads two counts as one step, one tick and so far across. What they produce stands on the screen, and an observer reads the screen through a lens set by their depth. That step is read as a velocity, a latitude, a rapidity, a clock's rate and a ruler's scale \mk{L CRY-1583; C CRY-1508},
 \[
 u = \omega - \alpha = \sin\theta = \tanh\eta, \qquad N = \frac{\alpha}{\omega} = e^{-2\eta}, \qquad \psi^2 = (2\omega)^2 .
 \]
 The clock's rate $N$ is the lapse, the ruler's scale $\psi^2$ the conformal factor. Each of these is one to one, so one measured number gives the counts back \mk{L CRY-1312, CRY-1584}, which a projection usually does not.
+
+\paragraph{Rings, carriers, clocks.} The machine has ticks and rings, and no clock. Modulation reads the rings as waves: over a frame the bits of a root are exactly a steady part and three carriers, of periods 2, 3 and 5 \mk{L CRY-1633, CRY-1649, CRY-1854},
+\[
+g_t = \frac{S_{\rm e} + S_{\rm o}}{30} + R_2(t \bmod 2) + R_3(t \bmod 3) + R_5(t \bmod 5) .
+\]
+A clock is what an observer reads: a smooth angle, whose rate is the modem's $N$ and differs from place to place. The tick is the same everywhere.
 
 % abstract: signature (3,1) at twelve
 % abstract: four null links
 % abstract: Dirac's mass shell
 \paragraph{Spacetime.} At twelve, what stands perpendicular to $E_8$ has signature $(3,1)$, three directions of space and one of time, spanned by four null vectors, which we call links \mk{L CRY-130, CRY-531, CRY-1692}. On them a quantum walk~\cite{dariano2014}, one link a step, has Dirac's mass shell~\cite{dirac1928} \mk{L CRY-088, CRY-089}.
 
-\paragraph{Three sides.} Everything is said from one of three sides (Table~\ref{tab:sides}). The machine, $E_8$, runs on the algebra alone and names nothing; the modem, $E_9$, translates; the observer, at $E_{10}$ to $E_{12}$, names what it sees, through a dictionary that maps its names onto roots \mk{C ONE-465}.
+\paragraph{Three sides.} Everything is said from one of three sides (Table~\ref{tab:sides}). The machine, $E_8$, runs on the algebra alone and is to name nothing, a target not yet whole; the modem, $E_9$, translates; the observer, at $E_{10}$ to $E_{12}$, names what it sees, through a dictionary that maps its names onto roots \mk{C ONE-465}.
 
-\paragraph{Order lost one kind at a step.} Along the three sides the numbers grow: no storey builds $\pi$, which first appears at the modem \mk{C ONE-336, ONE-354; L CRY-1583}. The tick closes in a loop on the holon, runs along a line at the modem and along a hyperbola above it \mk{L CRY-053, CRY-1633; C CRY-1277}. Order is lost one kind at a step, from a crystal in eight dimensions to a Penrose quasicrystal on the screen~\cite{debruijn1981} to a gas for the observer \mk{C ONE-457, ONE-458; D ONE-461}. The screen is a holographic quasicrystal, whose coordinate in Boyle, Dickens and Flicker's sense~\cite{boyle2020} is the modem's $u$ \mk{C ONE-459}. And the rules run reversible, then unitary, then probabilistic \mk{C ONE-455, ONE-457; L CRY-096}. (Letter, section~1.)
+\paragraph{Order lost one kind at a step.} Along the three sides the numbers grow: no storey builds $\pi$, which first appears at the modem \mk{C ONE-336, ONE-354; L CRY-1583}. The tick closes in a loop on the holon, runs along a line at the modem and along a hyperbola above it \mk{L CRY-053, CRY-1633; C CRY-1277}. Order is lost one kind at a step, from a crystal in eight dimensions to a Penrose quasicrystal on the screen~\cite{debruijn1981} to a gas for the observer \mk{C ONE-457, ONE-458; D ONE-461}. The screen is a holographic quasicrystal, whose coordinate in Boyle, Dickens and Flicker's sense~\cite{boyle2020} is the modem's $u$ \mk{C ONE-459}. And the rules run reversible, then unitary, then probabilistic \mk{C ONE-455, ONE-457; L CRY-096}. (Letter, section~3.)
 
 % The three sides, condensed: the first row of each group of physics.observer.sheets.cheatsheet.THREE_SIDES (the letter's table).
 \begin{table}[t]
@@ -84,17 +163,17 @@ The clock's rate $N$ is the lapse, the ruler's scale $\psi^2$ the conformal fact
 % three sides table
 \begin{tabular}{@{}>{\bfseries\raggedright}p{0.13\linewidth}>{\raggedright}p{0.27\linewidth}>{\raggedright}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
 \toprule
-\textbf{} & \textbf{the machine}, $E_8$: names nothing & \textbf{the modem}, $E_9$: translates & \textbf{the observer}, $E_{10}$ to $E_{12}$: names what it sees \\ \midrule
+\textbf{} & \textbf{the machine}, $E_8$: is to name nothing & \textbf{the modem}, $E_9$: translates & \textbf{the observer}, $E_{10}$ to $E_{12}$: names what it sees \\ \midrule
 \multicolumn{4}{@{}l}{\itshape what the storey is \mk{L CRY-1346, CRY-035}} \\
 storey & $E_8$, the holon: one frame & $E_9$, the stack of frames & $E_{10}$ to $E_{12}$; spacetime at $E_{12}$ \\
 \multicolumn{4}{@{}l}{\itshape how the tick moves \mk{L CRY-053, CRY-1436, CRY-1633; C CRY-1277}} \\
-tick & the nine reflections on $E_8$: a turn of order $\daleth={30}$, the clocks' $2\cdot3\cdot5$: it loops & a shear along the null root $\delta$: a straight line & a boost: a hyperbola, stretched by $\lambda_n$ \\
+tick & the nine reflections on $E_8$: a turn of order ${30}$, its rings' $2\cdot3\cdot5$: it loops & a shear along the null root $\delta_0$: a straight line & a boost: a hyperbola, stretched by $\lambda_n$ \\
 \multicolumn{4}{@{}l}{\itshape numbers and counting \mk{L CRY-1583; C CRY-1277, ONE-336, ONE-354}} \\
-numbers & whole numbers and fractions; the clocks' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five & $\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals & Salem numbers: $\lambda_{10}$ Lehmer's, of degree ${10}$; rising to the plastic number~\cite{lehmer1933} \\
+numbers & whole numbers and fractions; the rings' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five & $\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals & Salem numbers: $\lambda_{10}$ Lehmer's, of degree ${10}$; rising to the plastic number~\cite{lehmer1933} \\
 \multicolumn{4}{@{}l}{\itshape how it is arranged \mk{C ONE-457, ONE-458; D ONE-461}} \\
 seen as & a crystal: periodic, in eight dimensions & a quasicrystal: the tick's five-fold layered Penrose screen, five depths, the inflation $\Sigma$ by the golden ratio $\varphi$~\cite{debruijn1981} & a fluid in the far view: a free gas without meetings; with meetings Boltzmann's count rises \\
 \multicolumn{4}{@{}l}{\itshape what lives there and how it reads \mk{L CRY-130; C ONE-465}} \\
-lives there & the holon: chronon, quark, electron, nucleon, one root each & the waves, the projection, the screen & spacetime $(3,1)$: bodies, light paths, horizons \\
+lives there & the holon: chronons; each half of a quark or an electron is one root & the waves, the projection, the screen & spacetime $(3,1)$: bodies, light paths, horizons \\
 \bottomrule
 \end{tabular}
 % end of the three sides table
@@ -103,24 +182,7 @@ lives there & the holon: chronon, quark, electron, nucleon, one root each & the 
 \label{tab:sides}
 \end{table}
 
-\paragraph{The tick.} The tick $w$ is the nine reflections of affine $E_8$, each once; after a day every root is back \mk{L CRY-053, CRY-1436}. Over the day a root carries thirty bits $g_t$, its products with the highest root tick by tick. They are exactly a steady part and three carriers, of periods 2, 3 and 5: the modulation \mk{L CRY-1633, CRY-1649, CRY-1854},
-\[
-g_t = \frac{f}{\daleth} + R_2(t \bmod 2) + R_3(t \bmod 3) + R_5(t \bmod 5),
-\]
-with $f$ the sum of the bits over the day.
-
-% abstract: the tick sorts the 240 roots into multiplets
-% abstract: the standard model's charges
-% abstract: the clocks of 2, 3 and 5 fused
-% abstract: trinification
-% abstract: sin^2 theta_W = 3/8 at unification
-\paragraph{The standard model.} The counts of a day sort the 240 roots into whole multiplets of the standard model, with the twelve $X$ of $SU(5)$ and the twenty roots of a ring of five beside them \mk{L CRY-1588; C CRY-1509}. The charges are counts: the hypercharge is $Y = -f/6$ and the charge $q = T_3 + Y$, with $T_3$ the weak isospin \mk{L CRY-1637}. Each charge lives on one clock: hypercharge on the steady part, weak isospin on the clock of two, colour on the clock of three, the families on the clock of five \mk{C ONE-197, ONE-252, ONE-405}. Fused, the clocks give trinification with a family $SU(3)$~\cite{derujula1984}, and where the couplings are equal the weak angle is the unified one \mk{C ONE-404},
-\[
-\sin^2\theta_W = \tfrac38 .
-\]
-(Letter, section~2.)
-
-\paragraph{A root's two sides.} The table below follows one root from the holon through the projection to Einstein and Newton. Over a day a root's squared bits, summed on the even ticks and on the odd ticks, are its two sides, $E_e$ and $E_o$; their sum $B$ is its energy, and the projection reads the side shares $\sigma_e = E_e/B$ and $\sigma_o$, and their difference $u_s$, as it reads the tick shares.
+\paragraph{Four readings.} Table~\ref{tab:four} follows one root from the holon through the projection to Einstein and Newton. The modem reads the two sums of squares by the same rule as the two shares: their difference over their sum is a velocity, $v = p/E$, and $p_-/p_+$ a clock's rate. They are other counts than the shares, and one root has other values in them: a right-handed electron is at rest in its squares, and its shares give $u = -\tfrac35$. That this $v$ is also a velocity through space is not shown.
 
 % The four columns (paper/OUTLINE.md, Sheet 2): rows of physics.observer.sheets.cheatsheet.ROWS, columns holon, projection, einstein,
 % newton. Each cell is the cheat sheet's cell, condensed by hand to its formula; the comment above each row names the
@@ -137,46 +199,46 @@ with $f$ the sum of the bits over the day.
 %        projection modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero
 %        einstein   laws/test_laws.py::test_CRY_086_light_bending
 %        newton     spacetime/test_gravity.py::test_ONE_272_light_newtonian
-light & a chronon with one side empty: $u = \pm1$ & $1 - u^2 = 0$ & $m = 0$; bending $4M/b$ & clock $1/N = 1 + M/r$:\newline bending $2M/b$ \\
+light & $p_+$ or $p_-$ empty: $v = \pm1$; no single root is & $1 - v^2 = 0$ & $m = 0$; bending $4M/b$ & clock $1/N = 1 + M/r$:\newline bending $2M/b$ \\
 % time:  holon      laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not
 %        projection modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth
 %        einstein   test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell
 %        newton     modem/test_views.py::test_newton_is_the_slow_limit
-time & the tick $w$, $w^{\daleth} = 1$: a day & $N = \sigma_o/\sigma_e = e^{-2\eta}$, $\psi^2 = (2\sigma_e)^2$ & $d\tau = N\,dt$; $1 + z = N_2/N_1$ & $N = 1 - M/r + O(M^2)$:\newline the potential \\
+time & the tick, $\aleph^{30} = 1$: a frame & $N = p_-/p_+ = e^{-2\eta}$, $\psi^2 = (2p_+/E)^2$ & $d\tau = N\,dt$; $1 + z = N_2/N_1$ & $N = 1 - M/r + O(M^2)$:\newline the potential \\
 % velocity: holon      modem/test_seesaw.py::test_one_tick_turns_the_seesaw_over
 %           projection modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth
 %           einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %           newton     modem/test_views.py::test_newton_is_the_slow_limit
-velocity & the sides' ratio $E_e : E_o$; one tick swaps them & $u_s = \sigma_e - \sigma_o$\newline $\phantom{u_s} = \tanh\eta = \sin\theta$ & $v = \tanh\eta$; $v_1 \oplus v_2 = \tfrac{v_1 + v_2}{1 + v_1v_2}$ & $v_1 + v_2$ \\
+velocity & the ratio $p_+ : p_-$; one tick swaps them & $v = p/E$\newline $\phantom{v} = \tanh\eta = \sin\theta$ & $v = \tanh\eta$; $v_1 \oplus v_2 = \tfrac{v_1 + v_2}{1 + v_1v_2}$ & $v_1 + v_2$ \\
 % energy: holon      modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers
 %         projection modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection
 %         einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %         newton     modem/test_views.py::test_newton_is_the_slow_limit
-energy & $E = \sum_{\rm day} g_t^2$\newline $\phantom{E} = E_e + E_o$ & $B = E_e + E_o$ & $E = m\cosh\eta$ & $E = m + \tfrac12 mv^2 + O(v^4)$ \\
+energy & $E = \sum_t g_t^2$\newline $\phantom{E} = p_+ + p_-$ & the scale, taken out & $E = m\cosh\eta$ & $E = m + \tfrac12 mv^2 + O(v^4)$ \\
 % momentum: holon      modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers
 %           projection modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection
 %           einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %           newton     modem/test_views.py::test_newton_is_the_slow_limit
-momentum & $p = E_e - E_o$\newline $\phantom{p} = -12\,Y\,T_3$ & $Bu_s = E_e - E_o$ & $p = m\sinh\eta$ & $p = mv + O(v^3)$ \\
-% mass: holon      modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio
+momentum & $p = p_+ - p_-$\newline $\phantom{p} = -12\,Y\,T_3$ & $p = E v$ & $p = m\sinh\eta$ & $p = mv + O(v^3)$ \\
+% mass: holon      observer/particles/test_one_formula.py::test_the_charges_give_energy_and_momentum_for_every_vector
 %       projection modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection
 %       einstein   modem/test_views.py::test_einstein_from_the_two_sides
 %       newton     modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more
-mass & $m^2 = 4E_eE_o$ & $m^2 = B^2(1 - u_s^2)$\newline $\phantom{m^2} = 4B^2\sigma_e\sigma_o$ & $m^2 = E^2 - p^2$ & $m$; inertia:\newline $E_a\Delta u_a = -E_b\Delta u_b$ \\
+mass & $m^2 = 4p_+p_-$ & $m^2 = E^2(1 - v^2)$ & $m^2 = E^2 - p^2$ & $m$; inertia:\newline $E_a\Delta v_a = -E_b\Delta v_b$ \\
 % gravity: holon      spacetime/test_gravity.py::test_ONE_276_gravity_in_the_holon
 %          projection the package function spacetime.gravity.clock (fn: in the cheat sheet), held by
 %                     test_paper.py::test_gravity_clock_ruler_and_schwarzschild_CRY_188
 %          einstein   spacetime/test_jacobson.py::test_einstein_from_horizons
 %          newton     laws/test_laws.py::test_CRY_160_weight_equals_inertia
-gravity & $E = E_e + E_o$ pulls every root; its source $M$ is open & $u = M/2r$: $N = \tfrac{1-u}{1+u}$,\newline $\psi^2 = (1+u)^2$ & $G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab}$\newline from $\delta Q = T\,dS$ & $M/r^2$; weight equals inertia \\
+gravity & $E = p_+ + p_-$ pulls every root; its source $M$ is open & $u = M/2r$: $N = \tfrac{1-u}{1+u}$,\newline $\psi^2 = (1+u)^2$ & $G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab}$\newline from $\delta Q = T\,dS$ & $M/r^2$; weight equals inertia \\
 % temperature: holon      thermo/test_temperature.py::test_ONE_260_temperature_in_the_holon_and_waves
 %              projection modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth
 %              einstein   laws/test_laws.py::test_CRY_111_tolmans_law
 %              newton     thermo/test_temperature.py::test_ONE_270_temperature_newtonian
-temperature & $1/T = \ln(E_o/E_e)$ & $1/T = \ln(\sigma_o/\sigma_e) = -2\eta$ & Tolman: $T N = T_\infty$ & $1/T = -2u + O(u^3)$;\newline $T = T_\infty\big(1 + M/r\big)$ \\
+temperature & $1/T = \ln(p_-/p_+)$ & $1/T = -2\eta$ & Tolman: $T N = T_\infty$ & $1/T = -2u + O(u^3)$;\newline $T = T_\infty\big(1 + M/r\big)$ \\
 \bottomrule
 \end{tabular}
-\caption{The four columns. A root of $E_8$ read on four layers: in the holon, through the modem's projection, in Einstein's view and in Newton's slow limit. The side shares are a second pair of counts beside the tick shares, read the same way. From the holon to the modem is modulation; from the modem to Einstein the projection, exact both ways; from Einstein to Newton the slow limit, a series in the velocity, one way. Every cell is a passing test of the package. Units $c = G = 1$.}
+\caption{The four columns. A root of $E_8$ read on four layers: in the holon, through the modem's projection, in Einstein's view and in Newton's slow limit. From the holon to the modem is modulation; from the modem to Einstein the projection, exact both ways; from Einstein to Newton the slow limit, a series in the velocity, one way. Every cell is a passing test of the package. Units $c = G = 1$.}
 \label{tab:four}
 \end{table}
 
@@ -205,7 +267,7 @@ and the dark sphere evaporates in a time $5120\pi M^3$, its radiation on Page's 
 \[
 G_{ab} + \Lambda g_{ab} = 8\pi G\,T_{ab} .
 \]
-A ring of moving sources has Lense and Thirring's far field~\cite{lense1918} and Gravity Probe B's frame dragging~\cite{everitt2011}; spin gravitates once, the walk keeping orbit and spin together \mk{D ONE-431; C ONE-437}. (Letter, section~3.)
+A ring of moving sources has Lense and Thirring's far field~\cite{lense1918} and Gravity Probe B's frame dragging~\cite{everitt2011}; spin gravitates once, the walk keeping orbit and spin together \mk{D ONE-431; C ONE-437}. (Letter, section~4.)
 
 % abstract: Born's rule
 \paragraph{Born's rule.} The tick is orthogonal, so what is read is a function of squares. On the 120 lines of $E_8$ the readings that add to one on every basis of eight orthogonal lines are exactly the quadratic forms: Gleason's theorem~\cite{gleason1957} on the lattice's own lines \mk{L CRY-096; C ONE-111}. With continuous directions \mk{P CRY-2030} this is Born's rule~\cite{born1926},
@@ -226,33 +288,17 @@ Bell's correlation~\cite{bell1964} at Tsirelson's bound \mk{C ONE-414; L CRY-097
 \[
 E = \frac{E_1}{n^2}, \qquad n = 1, 2, 3, \dots ,
 \]
-and the sphere's fourth coordinate is the modem's $u$ \mk{C ONE-415}. (Letter, section~4.)
+and the sphere's fourth coordinate is the modem's $u$ \mk{C ONE-415}. (Letter, section~5.)
 
 % abstract: the sum over histories is a matrix power
 % abstract: QED's diagrams grow factorially
 % abstract: the matrix power's work grows linearly
 % abstract: the electron's anomalous moment
-\paragraph{The sum over histories.} On the same roots a charged line ticks, $S$, and after a tick it may turn a corner at one of the photon's roots, $C$, with a sign and the coupling $g$. Summed over every history of $N$ ticks, the signs give one entry of a matrix power, Feynman's sum over paths as a product of one-step kernels~\cite{feynman1948} \mk{C ONE-509}:
+\paragraph{The sum over histories.} On the roots of $E_8$ a charged line ticks, $S$, and after a tick it may turn a corner at one of the photon's roots, $C$, with a sign and the coupling $g$. Summed over every history of $N$ ticks, the signs give one entry of a matrix power, Feynman's sum over paths as a product of one-step kernels~\cite{feynman1948} \mk{C ONE-509}:
 \[
 \sum_{\text{histories } a \to b} w = \big\langle b \,\big|\, \big((1 + gC)\,S\big)^N \,\big|\, a \big\rangle .
 \]
-QED's diagrams for the electron's moment grow factorially with the loops~\cite{dyson1952,aoyama2012}; here every history is a whole number, and the matrix power's work grows only linearly with the order \mk{C ONE-509}. The coefficients of the electron's anomalous moment do not yet reach Schwinger's~\cite{schwinger1948} \mk{C ONE-397}. (Letter, section~4.)
-
-% abstract: Koide's form forced by the family cycle
-\paragraph{Koide's form.} The hour of the fused clock carries the three families round in a cycle, and every Hermitian table that commutes with the cycle is a circulant \mk{C ONE-412}. Its eigenvalues are Koide's form with Brannen's phase $\delta$~\cite{koide1982,brannen2006}, here forced,
-\[
-\sqrt{m_k} = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big) .
-\]
-
-% abstract: the sum of the events of two
-% abstract: the phase sigma_e sigma_o = 2/9
-% abstract: the lepton mass ratios
-% abstract: the quark masses
-\paragraph{The lepton ratios.} The sum of the three events of two round the cycle weighs the staying part as much as the moving part, so Koide's ratio is two thirds for every phase \mk{L CRY-664, CRY-731; C ONE-412}. The phase is the product of the side shares of a joined lepton pair, $\delta = \sigma_e\sigma_o = 2/9$ \mk{C ONE-375}, taken in radians on the events' table \mk{R ONE-412}. Then
-\[
-\frac{m_\mu}{m_e} = 206.770, \qquad \frac{m_\tau}{m_\mu} = 16.818,
-\]
-within $10^{-4}$ of the measured values~\cite{pdg2026} \mk{D ONE-412}. The quark masses are not reached: every table that keeps colour triplets has the leptons' balance of staying and moving, while the quarks ask for more motion \mk{C ONE-413}.
+QED's diagrams for the electron's moment grow factorially with the loops~\cite{dyson1952,aoyama2012}; here every history is a whole number, and the matrix power's work grows only linearly with the order \mk{C ONE-509}. The coefficients of the electron's anomalous moment do not yet reach Schwinger's~\cite{schwinger1948} \mk{C ONE-397}. (Letter, section~5.)
 
 % abstract: the chart's bindings
 % abstract: the chart's two fitted numbers
@@ -264,7 +310,7 @@ within $10^{-4}$ of the measured values~\cite{pdg2026} \mk{D ONE-412}. The quark
 \[
 R_B = 1.72 \quad\text{against}\quad 1.71 .
 \]
-(Letter, section~5.)
+(Letter, section~6.)
 
 % abstract: water is bent
 \paragraph{Water.} At the far end stands water: on the same net, ten electrons around an oxygen and two protons give a bent molecule, not a linear one \mk{D ONE-533}; its dipole and the hydrogen bond between two molecules are not reached \mk{O ONE-312, ONE-315}.
@@ -273,14 +319,17 @@ R_B = 1.72 \quad\text{against}\quad 1.71 .
 \[
 16 \cdot \tfrac13 = \tfrac{16}{3} .
 \]
-Planck's ratio of cold dark to ordinary matter, with the baryon acoustic oscillations included~\cite{planck2020b}, lies 0.2 of its standard errors from it. No law of the package yet makes an overlap a weight, so this is a lead, and its test is a target. (Letter, section~6.)
+Planck's ratio of cold dark to ordinary matter, with the baryon acoustic oscillations included~\cite{planck2020b}, lies 0.2 of its standard errors from it. No law of the package yet makes an overlap a weight, so this is a lead, and its test is a target. (Letter, section~7.)
 
 \paragraph{How it is built.} The theory is kept in one Git repository as a Python package. We work by test-driven physics: the published and measured targets are written first, each a test that states its target, and the physics goes into the package until they pass; a target not reached stays a failing test that states it, never a passing test that asserts the miss. Every number the structure does not give stands in one settings file, with its kind and its price; measured values are read only from CODATA, the PDG, NIST, the IAEA and Planck. Each setting can be swapped to see what breaks, and the history keeps every step. The exact statements, from the counting below the modem to Schwarzschild's metric and Tsirelson's bound, are proven in Lean~4~\cite{demoura2021}; the rest is computed and tested in code.
 
 % abstract: what we put in is counted once
+\paragraph{What is put in.} The ledger counts what is put in once. The mass formula rests on two sentences: nothing is told apart that the mirrors do not tell apart, and of all that satisfies this the least is moved \mk{P ONE-697}. Three choices follow from neither: how staying and stepping are weighed, that three steps come back with a plus sign, and that a frame's ticks are gathered into even and odd. The quarks add two, the down quark counted with the proton \mk{P ONE-705} and the stretch by the charge \mk{P ONE-714}, and the scale of each family is measured. Beyond the modem stand, among the rest, the shares as a clock and a ruler \mk{P CRY-640}, Clausius's relation, continuous directions \mk{P CRY-2030}, the one $i$ and the Hopf direction \mk{P CRY-857, CRY-2037}; Coulomb's strength with the measured fine-structure constant and the measured masses, the Lamb shift's coefficients and the two-body recoil, the cluster chart's ratios and closures, and the couplings as counts of thirty ticks.
+
 % abstract: Cabibbo's angle
 % abstract: the binding energies of the light nuclei
-\paragraph{What is put in and what is not reached.} The ledger counts what is put in once; among the rest it holds the shares as a clock and a ruler \mk{P CRY-640}, Clausius's relation, continuous directions \mk{P CRY-2030}, the one $i$ and the Hopf direction \mk{P CRY-857, CRY-2037}, the mass table and its phase in radians \mk{R ONE-412}; Coulomb's strength with the measured fine-structure constant and the measured masses, the Lamb shift's coefficients and the two-body recoil, the cluster chart's ratios and closures, and the couplings as counts of a day. Not reached: the quark, hadron and neutrino masses, Cabibbo's angle and the mixing matrices \mk{D ONE-378}, the order in which the couplings meet, the magnetic anomalies, gravity inside matter, the greybody factors, the echoes claimed after GW150914, the nuclear bindings within their errors and the binding energies of the light nuclei \mk{C ONE-134}, hydrogen's levels and measured transitions within their errors and parts of the atoms. (Letter, section~6.)
+% abstract: the quark masses
+\paragraph{What is not reached.} The quark masses within their errors, the hadron and neutrino masses, Cabibbo's angle and the mixing matrices \mk{D ONE-378}, the scale of each family, the measured weak angle and the order in which the couplings meet; the magnetic anomalies, gravity inside matter, the greybody factors, the echoes claimed after GW150914; the nuclear bindings within their errors and the binding energies of the light nuclei \mk{C ONE-134}, hydrogen's levels and measured transitions within their errors and parts of the atoms. The leptoquarks $X$ and the matter on the two unused places have not been seen, and we do not explain why. That $E_8$ brings every family together with its mirror image of the opposite hand is a known objection~\cite{distler2009}, and it stands. (Letter, section~7.)
 
 {\small\itshape This work was done with AI agents; how it was made is told on the website.\par}
 

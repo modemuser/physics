@@ -23,7 +23,7 @@ from fractions import Fraction
 COLUMNS: tuple[tuple[str, str, str], ...] = (
     ("holon", "one holon", "E8: one root, the tick's two sides"),
     ("holons", "holons", "several E8s: how they hold together"),
-    ("waves", "waves", "modulation: steady + clocks 2, 3, 5"),
+    ("waves", "waves", "modulation: steady + carriers 2, 3, 5"),
     ("projection", "projection", "E9: counts to clock and ruler"),
     ("screen", "screen", "E12: the four null links"),
     ("lens", "lens", "the observer's depth y"),
@@ -131,11 +131,11 @@ INV_ALPHA_HINGE = r"\fn{modem.modulation.tick_laws.fine_structure" + _AT_HINGE +
 ALPHA_REST = r"\fn{modem.modulation.tick_laws.fine_structure(0)}"
 INV_ALPHA_REST = r"\fn{modem.modulation.tick_laws.fine_structure(0):inv}"
 ALPHA_G_HINGE = r"\fn{modem.modulation.tick_laws.gravitational_coupling" + _AT_HINGE + ":pow2}"
-ALPHA_G_REST = r"\frac{2^{-" + YEAR + "}}{" + YEAR + "}"           # alpha_em 2^-beth at rest, alpha_em = 1/beth
+ALPHA_G_REST = r"\frac{2^{-" + YEAR + "}}{" + YEAR + "}"           # alpha_em 2^-120 at rest, alpha_em = 1/120
 MIXING_HINGE_T = r"\fn{modem.projection.weak_mixing" + _AT_HINGE + ":tfrac}"
 SPEEDS = r"\fn{observer.sheets.storeys.holon('abs_u')}"                         # |u| over E8's roots
-ENERGIES = r"\fn{observer.sheets.storeys.holon('B')}"                           # E = E_e + E_o over E8's roots
-MASSES = r"\fn{observer.sheets.storeys.holon('m2'):sqrt}"                       # m = 2 sqrt(E_e E_o) over E8's roots
+ENERGIES = r"\fn{observer.sheets.storeys.holon('B')}"                           # E = p_+ + p_- over E8's roots
+MASSES = r"\fn{observer.sheets.storeys.holon('m2'):sqrt}"                       # m = 2 sqrt(p_+ p_-) over E8's roots
 
 ROW_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("light", ("light",)),
@@ -147,11 +147,11 @@ ROW_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
     "light": {
-        "holon": (r"a chronon with one side empty: $u=\pm1$", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
+        "holon": (r"$p_+$ or $p_-$ empty: $v=\pm1$; no single root is", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
         "holons": (r"opposites $a,-a$ meet: two lights back to back, $E=mc^2$", T + "modem/test_light.py::test_e_equals_m_c_squared_opposites_radiate_two_lights_back_to_back"),
-        "waves": (r"$u=\frac{2fs_2}{f^2+s_2^2+30(10b_3+6b_5)}$, $|u|\le\tfrac13$: no chronon is a light; its heading gives $|u|=1$, $E$ kept",
+        "waves": (r"$v=\frac{2fs_2}{f^2+s_2^2+30(10\ell_3+6\ell_5)}$, $|v|\le\tfrac13$: no chronon is a light; its heading gives $|v|=1$, $E$ kept",
                   T + "modem/test_light.py::test_ONE_324_light_on_the_waves"),
-        "projection": (r"$u=\pm1$: $1-u^2=0$ ($N\psi^2$ owed at $u=-1$)", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
+        "projection": (r"$v=\pm1$: $1-v^2=0$ ($N\psi^2$ owed at $v=-1$)", T + "modem/test_views.py::test_the_interval_of_a_light_running_back_is_zero"),
         "screen": (r"one link; parity $P(d)$ keeps time, negates momentum",
                    T + "modem/test_light.py::test_parity_keeps_time_and_negates_momentum"),
         "lens": (r"light mass $m_L=m_0(1-u^2)$ if a carrier lifts it", F + "modem.projection.lens.light_mass"),
@@ -162,11 +162,11 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                    T + "observer/spacetime/test_gravity.py::test_ONE_272_light_newtonian"),
     },
     "time": {
-        "holon": (r"the tick $w$, $w^{" + DAY + "}=1$: a day of " + DAY + " ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
-        "holons": (r"shared clock: back after $\mathrm{lcm}(n_a,n_b)\mid30$ ticks; bonded $a+b$ divides it", T + "modem/test_modem.py::test_ONE_318_time_of_two_holons"),
-        "waves": (r"clocks of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
-        "projection": (r"$N=\sigma_o/\sigma_e=e^{-2\eta}$, $\psi^2=(2\sigma_e)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
-        "screen": (r"tick $t$ onto link $\ell(t)$", F + "modem.stack.links.link"),
+        "holon": (r"the tick $\aleph$, $\aleph^{" + DAY + "}=1$: a frame of " + DAY + " ticks", T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
+        "holons": (r"both back after $\mathrm{lcm}(n_a,n_b)\mid30$ ticks; bonded $a+b$ divides it", T + "modem/test_modem.py::test_ONE_318_time_of_two_holons"),
+        "waves": (r"carriers of 2, 3, 5; a root's period the lcm of those it lights", T + "modem/test_modem.py::test_period_is_ring_length"),
+        "projection": (r"$N=p_-/p_+=e^{-2\eta}$, $\psi^2=(2p_+/E)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "screen": (r"each tick onto one of the four links", F + "modem.stack.links.link"),
         "lens": (r"$N=e^{-2y}$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$d\tau=N\,dt$; $1+z=N_2/N_1$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "quantum": (r"unitarity", T + "laws/test_laws.py::test_CRY_064_unitarity"),
@@ -174,42 +174,42 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": (r"$N=1-M/r+O(M^2)$: the potential", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "distance": {
-        "holon": (r"$u$ a tick, back the next: a swing of $" + SPEEDS + r"$ (\fn{observer.sheets.storeys.holon_counts('abs_u')} roots); never 1", T + "modem/test_seesaw.py::test_a_holons_distance_is_its_velocity_over_the_ticks"),
-        "holons": (r"separation drifts as $a-b$: a year moves $(f_a-f_b)(1,1,1,1)$, along time", T + "modem/screen/test_places.py::test_ONE_319_distance_of_two_holons"),
-        "waves": (r"$\mathbf c=\sum_d\mathbf c_d$: the steady clock moves time only ($8\mid$ window); space is the clocks 2, 3, 5, none over the year",
+        "holon": (r"$v$ a tick, back the next: a swing of $" + SPEEDS + r"$ (\fn{observer.sheets.storeys.holon_counts('abs_u')} roots); never 1", T + "modem/test_seesaw.py::test_a_holons_distance_is_its_velocity_over_the_ticks"),
+        "holons": (r"separation drifts as $a-b$: four frames move $(f_a-f_b)(1,1,1,1)$, along time", T + "modem/screen/test_places.py::test_ONE_319_distance_of_two_holons"),
+        "waves": (r"$\mathbf c=\sum_d\mathbf c_d$: the steady part moves time only ($8\mid$ window); space is the carriers 2, 3, 5, none over four frames",
                   T + "modem/translation/test_momentum.py::test_ONE_322_distance_on_the_waves"),
-        "projection": (r"ruler $\psi^2=(2\sigma_e)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "projection": (r"ruler $\psi^2=(2p_+/E)^2$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"a place moves by its summed bit along the tick's link", T + "modem/screen/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
         "lens": (r"$\psi=e^{y}\operatorname{sech}y=1+\tanh y$; $\Delta x'=\Delta x\cosh y+\Delta t\sinh y$, interval kept",
                  T + "modem/test_momentum_lens.py::test_ONE_321_distance_at_the_lens"),
         "einstein": (r"areal radius $R=r\psi^2$, $N^2=1-2M/R$", T + "test_paper.py::test_gravity_clock_ruler_and_schwarzschild_CRY_188"),
         "quantum": (r"light: half a cube side a step", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
-        "statistical": (r"ruler from $B$ ticks: $\mathrm{Var}(\hat\psi)=\frac{1-u^2}{B}$, relative $N/B$ (ticks independent)",
+        "statistical": (r"ruler from a run of ticks: $\mathrm{Var}(\hat\psi)=\frac{1-u^2}{n}$, relative $N/n$ (ticks independent)",
                         T + "observer/matter/thermo/test_kinematics_stat.py::test_ONE_323_distance_statistical"),
         "newton": (r"$r$; the pull $M/r^2$", T + "laws/test_laws.py::test_CRY_083_newtons_gravity"),
     },
     "velocity": {
-        "holon": (r"the sides' ratio $E_e:E_o$; one tick swaps them",
+        "holon": (r"the ratio $p_+:p_-$; one tick swaps them",
                   T + "modem/test_seesaw.py::test_one_tick_turns_the_seesaw_over"),
-        "holons": (r"a push: $E_a\Delta u_a=-E_b\Delta u_b$", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
-        "waves": (r"$u=f s_2/15E$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$u_s=\sigma_e-\sigma_o=\tanh\eta=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
-        "screen": (r"a boost rocks the seesaw, keeps $E_eE_o$",
+        "holons": (r"a push: $E_a\Delta v_a=-E_b\Delta v_b$", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
+        "waves": (r"$v=f s_2/15E$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
+        "projection": (r"$v=p/E=\tanh\eta=\sin\theta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "screen": (r"a boost rocks the seesaw, keeps $p_+p_-$",
                    T + "modem/test_seesaw.py::test_a_boost_rocks_the_seesaw_and_keeps_the_mass"),
-        "lens": (r"depth $y=\tfrac12\ln(E_e/E_o)=\eta$, $u=\tanh y$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "lens": (r"depth $y=\tfrac12\ln(p_+/p_-)=\eta$, $v=\tanh y$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$v=\tanh\eta$; $v_1\oplus v_2=\frac{v_1+v_2}{1+v_1v_2}$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"light: $d\omega/dk=\tfrac12$ (half a cube side a step)", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
-        "statistical": (r"stream $\mathrm{Var}(\hat u)=\frac{1-u^2}{B}$; slow $\langle v^2\rangle=T/m$ ($e^{-E/T}$ put in)",
+        "statistical": (r"a stream's $\mathrm{Var}(\hat u)=\frac{1-u^2}{n}$; slow $\langle v^2\rangle=T/m$ ($e^{-E/T}$ put in)",
                         T + "observer/matter/thermo/test_kinematics_stat.py::test_ONE_269_velocity_statistical"),
         "newton": (r"$v_1+v_2$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "energy": {
-        "holon": (r"$E=\sum_{\rm day}g_t^2=E_e+E_o$; $E=12-6Y^2+2C_2^{(3)}+6C_2^{(2)}$ (gauge bosons above)",
-                  T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holon": (r"$E=\sum_tg_t^2=p_+ + p_-$; $E=6\ell-6Y^2+18T_3^2+4C$ for every vector of the lattice",
+                  T + "observer/particles/test_one_formula.py::test_the_charges_give_energy_and_momentum_for_every_vector"),
         "holons": (r"two lights back to back keep four-momentum", T + "modem/test_recoil.py::test_four_momentum_is_kept_in_radiation"),
-        "waves": (r"$E=b_1+15b_2+10b_3+6b_5$, $b_d=|P_da|^2$: each clock by its turns a day", T + "modem/test_light.py::test_energy_is_the_squared_bits_c_even_with_each_clock_weighted_by_its_turns"),
-        "projection": (r"$B=E_e+E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
-        "screen": (r"$E(c)=\tfrac14\sum_jc_j$; a year's move $E\,(1,1,1,1)$",
+        "waves": (r"$E=\ell_1+15\ell_2+10\ell_3+6\ell_5$, $\ell_d=|P_da|^2$: each carrier by its turns a frame", T + "modem/test_light.py::test_energy_is_the_squared_bits_c_even_with_each_clock_weighted_by_its_turns"),
+        "projection": (r"$E=p_+ + p_-$: the scale", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "screen": (r"$E(c)=\tfrac14\sum_jc_j$; four frames move $E\,(1,1,1,1)$",
                    T + "modem/test_recoil.py::test_a_body_carries_momentum_over_the_year"),
         "lens": (r"$E'=m\cosh(\eta+y)=E\cosh y+p\sinh y$, $m$ kept", T + "modem/test_momentum_lens.py::test_ONE_320_energy_at_the_lens"),
         "einstein": (r"$E=m\cosh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
@@ -220,11 +220,11 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": (r"$E=m+\tfrac12mv^2+O(v^4)$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "momentum": {
-        "holon": (r"$p=E_e-E_o=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holon": (r"$p=p_+ - p_-=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
         "holons": (r"recoil: the meeting that keeps both sides", T + "modem/test_seesaw.py::test_recoil_the_meeting_that_keeps_both_sides"),
         "waves": (r"$p=f\,s_2/15=-12\,Y\,T_3$: the cross term of the two charges", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$Bu=E_e-E_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
-        "screen": (r"'$t$ mod 4': $\mathbf p\propto f s_2\,(1,-1,1,-1)$; default order: 0 a year",
+        "projection": (r"$p=Ev$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "screen": (r"'$t$ mod 4': $\mathbf p\propto f s_2\,(1,-1,1,-1)$; default order: 0 over four frames",
                    T + "modem/test_recoil.py::test_through_the_modem_momentum_is_a_cross_term_of_two_clocks"),
         "lens": (r"$p=E\tanh y=m\sinh y$; lens boost $p_\parallel'=p_\parallel\cosh y+E_\parallel\sinh y$",
                  T + "modem/test_momentum_lens.py::test_ONE_266_momentum_at_the_lens"),
@@ -235,26 +235,26 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": (r"$p=mv+O(v^3)$; $m_a\Delta v_a=-m_b\Delta v_b$", T + "modem/test_views.py::test_newton_is_the_slow_limit"),
     },
     "mass": {
-        "holon": (r"$m^2=4E_eE_o$; the families of d and L split by the golden ratio: $34|39$, $6\phi^2$, $6/\phi^2$; of e not",
+        "holon": (r"$m^2=4p_+p_-$; the families of d and L split by the golden ratio: $34|39$, $6\phi^2$, $6/\phi^2$; of e not",
                   T + "modem/test_families_seesaw.py::test_the_families_split_by_the_golden_ratio"),
-        "holons": (r"a pair: $m^2=m_a^2+m_b^2+4(E_e^aE_o^b+E_o^aE_e^b)$", T + "modem/test_seesaw.py::test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners"),
-        "waves": (r"$m^2=E^2-p^2$ from $b_d$, $f$, $s_2$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$m^2=B^2(1-u_s^2)=4B^2\sigma_e\sigma_o$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
-        "screen": (r"$m^2=(\sum c)^2-|c|^2$; a body two lights back to back: $3E_eE_o$",
+        "holons": (r"a pair: $m^2=m_a^2+m_b^2+4(p_+^ap_-^b+p_-^ap_+^b)$", T + "modem/test_seesaw.py::test_a_meeting_is_a_point_in_a_tetrahedron_of_four_corners"),
+        "waves": (r"$m^2=E^2-p^2$ from $\ell_d$, $f$, $s_2$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
+        "projection": (r"$m^2=E^2(1-v^2)=4p_+p_-$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "screen": (r"$m^2=(\sum c)^2-|c|^2$; a body two lights back to back: $3p_+p_-$",
                    T + "modem/test_seesaw.py::test_a_body_is_two_lights_back_to_back"),
         "lens": (r"carrier masses $D(y)=\sum_{d|30}\prod_{p|d}\mathrm{sech}^{2p}y\,D_d$: $y=0$ all, $y\to\infty$ steady",
                  T + "modem/test_modem.py::test_focus_limits"),
         "einstein": (r"$m^2=E^2-p^2$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
         "quantum": (r"Klein--Gordon shell; Dirac", T + "laws/test_laws.py::test_CRY_089_klein_gordon_mass_shell"),
-        "statistical": (r"$(m/B)^2=4\sigma_e\sigma_o=\mathrm{Var}(\pm 1)$; slow $\langle E\rangle=m+\tfrac12 T$ ($e^{-E/T}$ put in)",
+        "statistical": (r"$(m/E)^2=4p_+p_-/E^2=\mathrm{Var}(\pm 1)$; slow $\langle E\rangle=m+\tfrac12 T$ ($e^{-E/T}$ put in)",
                         T + "observer/matter/thermo/test_kinematics_stat.py::test_ONE_268_mass_statistical"),
-        "newton": (r"$m$; inertia $E_a\Delta u_a=-E_b\Delta u_b$",
+        "newton": (r"$m$; inertia $E_a\Delta v_a=-E_b\Delta v_b$",
                    T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
     },
     "charge": {
         "holon": (r"$Y$, $T_3$, colour: the root's labels; $Q=T_3+Y$", T + "observer/test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge"),
         "holons": (r"two holons: charge $\alpha_{em}$, gravity $\alpha_G=\alpha_{em}2^{-120}$; CODATA $\alpha_G/\alpha_{em}$: $\times1.076$", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year"),
-        "waves": (r"$f=\sum g_t=-6Y$ (steady wave), $s_2=\sum(-1)^tg_t=30T_3$ (wave of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
+        "waves": (r"$f=\sum g_t=-6Y$ (steady part), $s_2=\sum(-1)^tg_t=30T_3$ (carrier of two)", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
         "projection": (r"$\alpha_{em}=\frac{1-u^2}{120}$: $" + ALPHA_HINGE + "$ at $u=" + U_HINGE + "$", T + "modem/test_modem.py::test_the_fine_structure_constant_through_the_modem"),
         "screen": (r"$Y(-1,-1,-1,0)+T_3(1,1,1,-2)+$ colour", F + "modem.screen.charge_image"),
         "lens": (r"the holon's $1/" + INV_ALPHA_HINGE + r"$ read by the modem at $M_Z$ (Mercator distances, the $W$ counted): $1/\alpha_{em}(0)=137.06$ (the reading at $u=-\frac14$ put in; PDG masses)", T + "observer/atoms/test_alpha_from_the_hinge.py::test_the_hinge_read_at_the_z_with_the_w_gives_alpha_at_zero"),
@@ -267,10 +267,10 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                    T + "observer/light/test_views.py::test_ONE_280_charge_newtonian"),
     },
     "gravity": {
-        "holon": (r"$E=E_e+E_o$ rank-2 charge: universal pull, $F_2=-\tfrac98$ (source $M$ owed)",
+        "holon": (r"$E=p_+ + p_-$ rank-2 charge: universal pull, $F_2=-\tfrac98$ (source $M$ owed)",
                   T + "observer/spacetime/test_gravity.py::test_ONE_276_gravity_in_the_holon"),
-        "holons": (r"two holons pull with $\alpha_G=\alpha_{em}2^{-120}$ (halving per tick of the year put in)", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year"),
-        "waves": (r"$E=b_1+15b_2+10b_3+6b_5>0$: all four clocks couple (source $u$ owed)",
+        "holons": (r"two holons pull with $\alpha_G=\alpha_{em}2^{-120}$ (halving per tick of four frames put in)", T + "modem/test_modem.py::test_gravity_is_the_charge_halved_once_per_tick_of_the_year"),
+        "waves": (r"$E=\ell_1+15\ell_2+10\ell_3+6\ell_5>0$: the steady part and all three carriers couple (source $u$ owed)",
                   T + "observer/spacetime/test_gravity.py::test_ONE_277_gravity_in_the_waves"),
         "projection": (r"$u=M/2r$: $N=\frac{1-u}{1+u}$, $\psi^2=(1+u)^2$", F + "observer.spacetime.gravity.clock"),
         "screen": (r"$u=\tfrac{M}{2}G(x)$, $(1-P)G=\tfrac{\pi}{2}\delta_0$ ($G\to 1/r$ on four links)",
@@ -312,9 +312,9 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": None,
     },
     "entropy": {
-        "holon": (r"$\Omega=\binom{B}{Q}$ ways to place $Q$ bits in $B$ ticks", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
-        "holons": (r"$S=E\,h(E_e/E)\ge S_a+S_b$, equal iff one $T$; ways $\binom{30}{Q_a}\binom{30}{Q_b}$", T + "observer/matter/thermo/test_entropy.py::test_ONE_317_entropy_of_two_holons"),
-        "waves": (r"$h(\tfrac{1+u}{2})$ (max $\ln 2$ at $fs_2=0$); clock $-\sum\tfrac{b_d}{2}\log_2\tfrac{b_d}{2}$ (0 on 28 pure)",
+        "holon": (r"$\Omega=\binom{n_\alpha+n_\omega}{n_\omega}$ ways to place the $n_\omega$ bits", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
+        "holons": (r"$S=E\,h(p_+/E)\ge S_a+S_b$, equal iff one $T$; ways $\binom{30}{n_\omega^a}\binom{30}{n_\omega^b}$", T + "observer/matter/thermo/test_entropy.py::test_ONE_317_entropy_of_two_holons"),
+        "waves": (r"$h(\tfrac{1+u}{2})$ (max $\ln 2$ at $fs_2=0$); carriers $-\sum\tfrac{\ell_d}{2}\log_2\tfrac{\ell_d}{2}$ (0 on 28 pure)",
                   T + "observer/matter/thermo/test_entropy.py::test_ONE_262_entropy_in_the_waves_and_lens"),
         "projection": (r"largest at $\alpha=\omega$", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "screen": (r"phase bits of a fibre", F + "observer.matter.thermo.information.phase_bits"),
@@ -327,13 +327,13 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
                    T + "observer/matter/thermo/test_entropy.py::test_ONE_271_entropy_newtonian"),
     },
     "temperature": {
-        "holon": (r"$1/T=\ln(E_o/E_e)$ (0 on \fn{observer.sheets.storeys.holon_count('abs_u', 0)} at rest); tick $\ln(E_0/Q)$ (E8: $\ln\tfrac{21}{19}$)",
+        "holon": (r"$1/T=\ln(p_-/p_+)$ (0 on \fn{observer.sheets.storeys.holon_count('abs_u', 0)} at rest); ticks $\ln(n_\alpha/n_\omega)$ (E8: $\ln\tfrac{21}{19}$)",
                   T + "observer/matter/thermo/test_temperature.py::test_ONE_260_temperature_in_the_holon_and_waves"),
-        "holons": (r"summed sides: $1/T=\ln\frac{E_o^a+E_o^b}{E_e^a+E_e^b}$, the mediant; kept by recoil", T + "observer/matter/thermo/test_temperature.py::test_ONE_316_temperature_of_two_holons"),
-        "waves": (r"$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$ (the steady clock times the clock of two)",
+        "holons": (r"summed sides: $1/T=\ln\frac{p_-^a+p_-^b}{p_+^a+p_+^b}$, the mediant; kept by recoil", T + "observer/matter/thermo/test_temperature.py::test_ONE_316_temperature_of_two_holons"),
+        "waves": (r"$1/T=\ln\frac{15E-fs_2}{15E+fs_2}$ (the steady part times the carrier of two)",
                   T + "observer/matter/thermo/test_temperature.py::test_ONE_260_temperature_in_the_holon_and_waves"),
-        "projection": (r"$1/T=\ln(\sigma_o/\sigma_e)=-2\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
-        "screen": (r"'$t$ mod 4': $1/T=\ln\frac{c_0+c_2}{c_1+c_3}$; default order: 0 a year",
+        "projection": (r"$1/T=\ln(p_-/p_+)=-2\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "screen": (r"'$t$ mod 4': $1/T=\ln\frac{c_0+c_2}{c_1+c_3}$; default order: 0 over four frames",
                    T + "observer/matter/thermo/test_temperature.py::test_ONE_261_temperature_on_the_screen_and_lens"),
         "lens": (r"$1/T=-2y$; Tolman $T_{\rm loc}=T_\infty e^{2y}$",
                  T + "observer/matter/thermo/test_temperature.py::test_ONE_261_temperature_on_the_screen_and_lens"),
@@ -349,10 +349,10 @@ ROWS: dict[str, dict[str, tuple[str, str] | None]] = {
 # The second axis: things, from the chronon up to water. A cell is what the thing is at that layer.
 THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     "chronon": {
-        "holon": (r"a root; one bit a tick, a day of " + DAY, T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
+        "holon": (r"a root; one bit a tick, a frame of " + DAY, T + "laws/test_laws.py::test_CRY_080_recurrence_E8_returns_E9_does_not"),
         "holons": (NA, ONE_ROOT),
-        "waves": (r"its brightness on each clock", T + "modem/test_modem.py::test_a_carriers_brightness_is_one_integer_quadratic_form"),
-        "projection": (r"its sides to $u=\tanh\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
+        "waves": (r"its brightness on each carrier", T + "modem/test_modem.py::test_a_carriers_brightness_is_one_integer_quadratic_form"),
+        "projection": (r"its $p_+$, $p_-$ to $v=\tanh\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "screen": (r"light: one link a tick", T + "modem/translation/test_momentum.py::test_light_speed_tick_by_tick_and_mass_in_the_year"),
         "lens": (r"depth $y=\eta$", T + "modem/test_views.py::test_the_projection_reads_the_sides_as_clock_ruler_and_depth"),
         "einstein": (r"$a,-a$ radiate two lights: $E=mc^2$",
@@ -362,29 +362,29 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "newton": (r"inertia", T + "modem/test_seesaw.py::test_inertia_a_push_changes_the_lighter_ones_velocity_more"),
     },
     "quark, electron": {
-        "holon": (r"$E$: $e$ 6, $u$ 12, $d$ 14; $p=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holon": (r"each half one root; $E$: $e$ 6, $u$ 12, $d$ 14; $p=-12\,Y\,T_3$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
         "holons": (NA, ONE_ROOT),
         "waves": (r"$f=-6Y$, $s_2=30T_3$", T + "modem/test_seesaw.py::test_the_charges_are_the_day_sums_and_momentum_their_cross_term"),
-        "projection": (r"$B$, $Bu$, $m^2$ from the two sides", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "projection": (r"$E$, $p=Ev$, $m^2$ from $p_+$ and $p_-$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"its charges as a point on the links", F + "modem.screen.charge_image"),
         "lens": (r"carrier masses by depth", T + "modem/test_modem.py::test_focus_limits"),
-        "einstein": (r"$E^2-p^2=m^2$: $e$ 6, $u$ 12, $d$ 14, $L$ $6\sqrt6$, $Q$ $6\sqrt{10}$ (PDG ratios owed)",
+        "einstein": (r"$E^2-p^2=m^2$: $e$ 6, $u$ 12, $d$ 14, $L$ $6\sqrt6$, $Q$ $6\sqrt{10}$: counts of one half, not masses; the quarks' mass ratios near PDG's, not reached",
                      T + "observer/particles/test_kinematics.py::test_ONE_281_quark_electron_relativistic"),
         "quantum": (r"Dirac's equation", T + "laws/test_laws.py::test_CRY_088_dirac"),
         "statistical": (r"Fermi's sign: modes anticommute", T + "observer/quantum/test_fermions.py::test_modes_at_different_places_anticommute"),
-        "newton": (r"$E=m+\tfrac12mv^2$; $e$ colourless, quarks confined ($b_3=\tfrac23$)",
+        "newton": (r"$E=m+\tfrac12mv^2$; $e$ colourless, quarks confined ($\ell_3=\tfrac23$)",
                    T + "observer/particles/test_kinematics.py::test_ONE_282_quark_electron_newtonian"),
     },
     "nucleon": {
         "holon": (r"three quark roots, colourless at every tick", T + "modem/modulation/test_loop.py::test_a_nucleon_is_colourless_at_every_tick"),
         "holons": (NA, ONE_ROOT),
         "waves": (r"a ball over the ten slots", T + "modem/test_modem.py::test_the_proton_is_a_ball_over_the_ten_slots"),
-        "projection": (r"$p$: $(6,9)$, $u=-\tfrac15$; $n$: $(9,6)$, $u=+\tfrac15$; $m^2=216$",
+        "projection": (r"as one root, $(p_+,p_-)$: $p$ $(6,9)$, $v=-\tfrac15$; $n$ $(9,6)$, $v=+\tfrac15$; $m^2=216$",
                        T + "observer/nuclei/test_nucleon_views.py::test_ONE_284_nucleon_projection"),
         "screen": (r"one place, moving as its root", T + "modem/screen/test_places.py::test_a_proton_is_one_place_and_moves_as_its_root"),
-        "lens": (r"depth $y=\pm\operatorname{artanh}\tfrac15$; $\mathrm{sech}^2y=\tfrac{24}{25}$; $b_3=0$",
+        "lens": (r"depth $y=\pm\operatorname{artanh}\tfrac15$; $\mathrm{sech}^2y=\tfrac{24}{25}$; $\ell_3=0$",
                  T + "observer/nuclei/test_nucleon_views.py::test_ONE_285_nucleon_lens"),
-        "einstein": (r"$m_p=m_n=6\sqrt6$; PDG $m_p\gg 3m_q$, $m_n-m_p>m_e$ (splitting owed)",
+        "einstein": (r"as one root $m_p=m_n=6\sqrt6$; PDG $m_p\gg 3m_q$, $m_n-m_p>m_e$; the step $\fn{observer.particles.neutron_proton_step.step:.2f}$ MeV, not yet that of CODATA",
                      T + "observer/nuclei/test_nucleon_views.py::test_ONE_286_nucleon_relativistic"),
         "quantum": (r"3-quark singlet $Q=1,0$; $n=p+w$; $\pi^0=1$; $\Delta x=\sqrt{45}/m_N$",
                     T + "observer/nuclei/test_nucleon_views.py::test_ONE_287_nucleon_quantum"),
@@ -396,12 +396,12 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
     "nucleus": {
         "holon": (r"a nucleon or a deuteron, nothing larger", ONE_ROOT),
         "holons": (r"deuterons on touching pixels: spin 1, 0, 1", T + "observer/nuclei/test_seesaws.py::test_the_deuteron_crystal_alternates_in_spin"),
-        "waves": (r"nucleon and lepton days split 15", T + "observer/nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
-        "projection": (r"$B=15A$, $Bu=3(N-Z)$, $u=\frac{N-Z}{5A}$; 1-root $d$: $(3,3)$, $m=6$",
+        "waves": (r"nucleon and lepton frames split 15", T + "observer/nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
+        "projection": (r"$E=15A$, $p=3(N-Z)$, $v=\frac{N-Z}{5A}$; 1-root $d$: $(3,3)$, $m=6$",
                        T + "observer/nuclei/test_nucleus_views.py::test_ONE_291_nucleus_projection"),
         "screen": (r"30 $d$ bodies (12 at rest); He-4 spin 0; 2$d$ unbonded",
                    T + "observer/nuclei/test_nucleus_views.py::test_ONE_292_nucleus_screen"),
-        "lens": (r"$y=\operatorname{artanh}\tfrac{N-Z}{5A}$; 1-root $d$: $b_2=b_3=0$",
+        "lens": (r"$y=\operatorname{artanh}\tfrac{N-Z}{5A}$; 1-root $d$: $\ell_2=\ell_3=0$",
                  T + "observer/nuclei/test_nucleus_views.py::test_ONE_293_nucleus_lens"),
         "einstein": (r"IAEA $B>0$ ($M<Zm_p+Nm_n$); peak $B/A$ at Fe/Ni; beta and alpha decay $Q$-values",
                      T + "observer/nuclei/test_nucleus_views.py::test_ONE_294_nucleus_relativistic"),
@@ -414,7 +414,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (NA, T + "observer/atoms/test_binding.py::test_p_minus_e_is_never_a_root"),
         "holons": (r"four: $p(k)+e(l)+n(l)+\nu(k)=0$, the two seesaws in opposition, $E=60$ at rest", T + "observer/atoms/test_binding.py::test_hydrogen_as_four_holons_the_two_seesaws_sum_to_nothing"),
         "waves": (r"neutral: the charges cancel", T + "observer/particles/test_particles_observer.py::test_hydrogen_is_neutral_and_a_family_cancels"),
-        "projection": (r"$p,e$: $u=-\tfrac15$; $n,\nu$: $u=+\tfrac15$; the four at rest, $m=60=\frac{24\sqrt6}{\sqrt{1-u^2}}$", T + "observer/atoms/test_binding.py::test_the_four_holons_through_the_projection"),
+        "projection": (r"$p,e$: $v=-\tfrac15$; $n,\nu$: $v=+\tfrac15$; the four at rest, $m=60=\frac{24\sqrt6}{\sqrt{1-v^2}}$", T + "observer/atoms/test_binding.py::test_the_four_holons_through_the_projection"),
         "screen": (r"four places held by the bond, at rest, on every slot pair; $p,e$ alone part on 30 of 90", T + "observer/atoms/test_binding.py::test_the_four_holons_hold_as_one_body_at_rest"),
         "lens": (r"levels $=\mu\,\mathrm{sech}\,y$, $\tanh y=Z\alpha_{em}/n$ (Bohr speed): all 386 NIST levels of H, D, He$^+$, Li$^{2+}$ $=$ lens $+$ Lamb ($\alpha_{em}$ put in)", T + "observer/atoms/test_binding.py::test_every_hydrogen_like_level_is_the_lens_plus_the_lamb_shift"),
         "einstein": (r"Dirac's levels", T + "observer/atoms/field/test_field.py::test_dirac_one_electron_levels"),
@@ -427,7 +427,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (NA, ONE_ROOT), "holons": None,
         "waves": (r"neutral $Q=0$, $f=-3N$, $s_2=-15N$",
                   T + "observer/atoms/test_element_views.py::test_ONE_298_elements_waves"),
-        "projection": (r"$B=15(2Z+N)$, $u=\frac{N-2Z}{5(2Z+N)}$ ($-\tfrac{1}{15}$ at $N=Z$)",
+        "projection": (r"$E=15(2Z+N)$, $v=\frac{N-2Z}{5(2Z+N)}$ ($-\tfrac{1}{15}$ at $N=Z$)",
                        T + "observer/atoms/test_element_views.py::test_ONE_299_elements_projection"),
         "screen": (r"open modes at a place: the ground multiplicities",
                    T + "observer/atoms/test_valence.py::test_open_modes_read_the_ground_multiplicities"),
@@ -443,7 +443,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (NA, ONE_ROOT), "holons": None,
         "waves": (r"H$_2$ $Q=f=s_2=0$; H$_2^+$ $Q=1,f=-3,s_2=15$",
                   T + "observer/molecules/test_molecule_views.py::test_ONE_304_molecule_waves"),
-        "projection": (r"H$_2$: $B=60,u=-\tfrac15$; two 4-holons: $B=120,u=0,m=120$",
+        "projection": (r"H$_2$: $E=60,v=-\tfrac15$; two 4-holons: $E=120,v=0,m=120$",
                        T + "observer/molecules/test_molecule_views.py::test_ONE_305_molecule_projection"),
         "screen": (r"two hydrogens close one place as the even singlet",
                    T + "observer/atoms/test_valence.py::test_two_hydrogens_close_one_place_as_the_even_singlet"),
@@ -460,7 +460,7 @@ THINGS: dict[str, dict[str, tuple[str, str] | None]] = {
         "holon": (NA, ONE_ROOT), "holons": None,
         "waves": (r"$Q=0$, $f=-24n$, $s_2=-120n$",
                   T + "observer/molecules/test_water_views.py::test_ONE_310_water_waves"),
-        "projection": (r"$B=420n$, $Bu=-36n$, $u=-\tfrac{3}{35}$",
+        "projection": (r"$E=420n$, $p=-36n$, $v=-\tfrac{3}{35}$",
                        T + "observer/molecules/test_water_views.py::test_ONE_311_water_projection"),
         "screen": None, "lens": None,
         "einstein": (r"$^{16}$O defect $\approx 7.5\times 10^{-3}$ (IAEA); O $1s$ Dirac shift $(8\alpha_{em})^2/4$ ($\alpha_{em}$ put in)",
@@ -495,9 +495,9 @@ FIRST_TRANS = _FN_MODEM + "test_the_transcendentals_enter_at_the_projection"
 CONSTANTS: dict[str, dict] = {
     r"$c$": {
         "ties": ("distance", "time", "momentum", "energy"),
-        "holon": (r"$E=E_e+E_o$ and $p=E_e-E_o$ in one unit: $c=1$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
+        "holon": (r"$E=p_+ + p_-$ and $p=p_+ - p_-$ in one unit: $c=1$", T + "modem/test_seesaw.py::test_the_seesaw_is_the_particles_quantum_numbers"),
         "holons": None, "waves": None,
-        "projection": (r"$E^2-p^2=m^2$, $|u|\le1$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
+        "projection": (r"$E^2-p^2=m^2$, $|v|\le1$", T + "modem/test_seesaw.py::test_energy_momentum_and_mass_in_one_place_the_modems_projection"),
         "screen": (r"light: half a cube side a step", T + "test_paper.py::test_dictionary_redshift_velocity_heat_walk_bell"),
         "lens": None,
         "einstein": (r"$v=\tanh\eta<1$; $E=m\cosh\eta$", T + "modem/test_views.py::test_einstein_from_the_two_sides"),
@@ -512,14 +512,14 @@ CONSTANTS: dict[str, dict] = {
     },
     r"$k_B$": {
         "ties": ("information", "entropy", "temperature", "energy"),
-        "holon": (r"$1/T=\ln(E_o/E_e)$: $k_B=1$", T + "observer/matter/thermo/test_temperature.py::test_ONE_260_temperature_in_the_holon_and_waves"),
+        "holon": (r"$1/T=\ln(p_-/p_+)$: $k_B=1$", T + "observer/matter/thermo/test_temperature.py::test_ONE_260_temperature_in_the_holon_and_waves"),
         "holons": None, "waves": None, "projection": None, "screen": None, "lens": None, "einstein": None, "quantum": None,
         "statistical": (r"heat $dE=\varepsilon\,dH$", F + "observer.matter.thermo.information.first_law"),
         "newton": (r"$dE=T\,dS$", T + "observer/matter/thermo/test_entropy.py::test_ONE_271_entropy_newtonian"),
     },
     r"$G$": {
         "ties": ("gravity", "mass", "area", "information"),
-        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $" + ALPHA_G_REST + r"$: the charge halved once per tick of the year (put in)",
+        "holon": (r"$\alpha_G=\alpha_{em}2^{-" + YEAR + r"}$ at rest: $" + ALPHA_G_REST + r"$: the charge halved once per tick of four frames (put in)",
                   T + "observer/test_series_overview_observer.py::test_the_laws_carry_the_ticks"),
         "holons": None, "waves": None,
         "projection": (r"$u=GM/2r$ with $G=1$: $N=\frac{1-u}{1+u}$", F + "observer.spacetime.gravity.clock"),
@@ -531,7 +531,7 @@ CONSTANTS: dict[str, dict] = {
     },
     r"$\alpha$": {
         "ties": ("charge",),
-        "holon": (r"the body $4\times" + DAY + "=" + YEAR + r"$ ticks: $1/\alpha_{em}=" + INV_ALPHA_REST + "$ at $u=0$", T + "test_paper.py::test_frame_is_four_days_120_is_four_times_30_CRY_1475"),
+        "holon": (r"four frames, $4\times" + DAY + "=" + YEAR + r"$ ticks: $1/\alpha_{em}=" + INV_ALPHA_REST + "$ at $u=0$", T + "test_paper.py::test_frame_is_four_days_120_is_four_times_30_CRY_1475"),
         "holons": None, "waves": None,
         "projection": (r"$\alpha_{em}=\frac{1-u^2}{120}$; $" + ALPHA_HINGE_T + "$ at $u=" + U_HINGE_T + "$", FINE),
         "screen": None,
@@ -550,16 +550,17 @@ CONSTANTS: dict[str, dict] = {
     },
     r"$\alpha_s$": {
         "ties": ("charge",),
-        "holon": (r"$\tfrac{3}{30}=\tfrac1{10}$: the hour, a third of the day (put in)", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
+        "holon": (r"$\tfrac{3}{30}=\tfrac1{10}$: ten ticks, a third of a frame (put in)", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
         "holons": None, "waves": None,
-        "projection": (r"$\alpha_s=\frac{3}{30}=3\alpha_W$: a third of a day", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
+        "projection": (r"$\alpha_s=\frac{3}{30}=3\alpha_W$: a third of a frame", T + "modem/test_modem.py::test_the_strong_reads_a_third_of_a_day"),
         "screen": None,
         "lens": (r"$1/\alpha_s$ runs by $\frac{b_0}{2\pi}$ per e-fold of the Mercator, $b_0=11-\tfrac23n_f$", T + "modem/test_modem.py::test_the_strong_running_is_straight_on_the_mercator"),
         "einstein": None, "quantum": None, "statistical": None, "newton": None,
     },
     r"$m_p/m_e$": {
         "ties": ("mass",),
-        "holon": (r"mirror roots of equal weight: both days $15$, ratio $1$", T + "observer/nuclei/test_day_split.py::test_nucleon_and_lepton_days_split_15"),
+        "holon": (r"counts, no mass ratio: the proton whole is the electron turned over, both $E=\fn{observer.sheets.storeys.whole_energy('proton')}$",
+                  T + "observer/particles/test_whole_body.py::test_the_proton_has_the_electrons_energy_momentum_and_angle"),
         "holons": None, "waves": None, "projection": None, "screen": None,
         "lens": (r"the net's single-step scale ratios: none reaches $m_p/m_e$ (a target against CODATA, not reached)",
                  T + "observer/atoms/test_hydrogen.py::test_target_alpha_inverse_and_the_mass_ratio_come_from_one_lens_step"),
@@ -569,11 +570,12 @@ CONSTANTS: dict[str, dict] = {
         "ties": ("mass",),
         "holon": (r"E8's triangle: $T=|x|\,1+|\lambda|(uP+\bar uP^{-1})$, $|x|^2=\frac43$, $|\lambda|^2=\frac23$: $Q=\frac23$ for every phase",
                   T + "observer/particles/test_koide_table.py::test_the_centre_and_arm_table_is_koides"),
-        "holons": (r"three events of two round the family cycle: $H_{12}+H_{23}+H_{31}=1+s(uP+\bar uP^{-1})$, $s^2=\frac12$",
+        "holons": (r"an earlier route to the same table, three events of two round the family cycle: $H_{12}+H_{23}+H_{31}=1+s(uP+\bar uP^{-1})$, $s^2=\frac12$",
                    T + "observer/particles/test_koide_table.py::test_three_events_of_two_are_the_centre_and_arm_table"),
         "waves": (r"the circulant $T=d\,1+cP+\bar cP^{-1}$: $Q=\frac13(1+2|c|^2/d^2)$, $\frac23$ at $|c|/d=1/\sqrt2$",
                   T + "observer/particles/test_koide_table.py::test_the_circulant_law"),
-        "projection": (r"$\sqrt{m_k}$ at $\delta=\tfrac29$", F + "modem.projection.koide_sqrt_masses"),
+        "projection": (r"a stay (half a mirror, there and back) and a step: $\sqrt{m_k}\propto\sqrt2+2\cos(\delta+\frac{2\pi k}{3})$, $\delta=\frac{m^2}{4E^2}$, $\delta=\tfrac29$",
+                       F + "modem.projection.koide_sqrt_masses"),
         "screen": None,
         "lens": (r"places $\ln\frac{m_\mu}{m_e}$, $\ln\frac{m_\tau}{m_\mu}$ at $\delta=\tfrac29$ against the PDG masses", T + "modem/test_modem.py::test_the_screenings_weights_and_the_leptons_places"),
         "einstein": None,
@@ -727,8 +729,8 @@ def _lorentz(n: int, clocks: str, name: str | None = None) -> dict:
     return {
         "name": (name, NAMED) if name else None,
         "form": (rf"$\det={9 - n}$; Lorentzian $({n - 1},1)$", FORM),
-        "roots": (r"infinite; $2\delta+a_{10}$ imaginary, norm $-2$", ROOTS_N),
-        "Coxeter": (_stretch(n) + (rf"; clocks {clocks}" if clocks else ""), COX),
+        "roots": (r"infinite; $2\delta_0+a_{10}$ imaginary, norm $-2$", ROOTS_N),
+        "Coxeter": (_stretch(n) + (rf"; rings {clocks}" if clocks else ""), COX),
         "numbers": (rf"a Salem number of degree \fn{{math.e8.series.salem_degree({n})}}", COX),
         "lives here": None,
         "seen as": None,
@@ -750,7 +752,7 @@ SERIES: dict[int, dict] = {
         "form": (r"$\det=2$; positive", FORM),
         "roots": (r"$2$: $\pm a$", ROOTS_N),
         "Coxeter": (r"order $2$: $-1$", COX),
-        "numbers": (r"whole numbers: the clock $-1$, $\Phi_2$", CLOCKS),
+        "numbers": (r"whole numbers: the turn $-1$, $\Phi_2$", CLOCKS),
         "lives here": (r"the chronon: a root and its opposite", ROOTS_N),
        
         "seen as": None,
@@ -813,22 +815,22 @@ SERIES: dict[int, dict] = {
         "name": ("the holon", NAMED),
         "form": (r"$\det=1$: unimodular, positive definite", FORM),
         "roots": (r"$\fn{math.e8.series.root_count(8)}$", ROOTS_N),
-        "Coxeter": (r"$h=\fn{math.e8.series.coxeter_order(8)}$: $\Phi_{30}$, the day", COX),
-        "numbers": (r"sides whole, $u$ fractions (denominators 3, 5, 19); clock $\mathbb{Q}(\zeta_{30})\ni\sqrt5,\sqrt{-3}$, "
+        "Coxeter": (r"$h=\fn{math.e8.series.coxeter_order(8)}$: $\Phi_{30}$", COX),
+        "numbers": (r"$p_+$, $p_-$ whole, $v$ fractions (denominators 3, 5, 19); ring $\mathbb{Q}(\zeta_{30})\ni\sqrt5,\sqrt{-3}$, "
                     r"$\not\ni\sqrt3$: nothing new", HOLON_NUMBERS),
-        "lives here": (r"one holon: chronon, quark, electron, nucleon, nucleus (one root each)", ONE_ROOT),
+        "lives here": (r"one holon: chronons; each half of a quark or an electron is one root", ONE_ROOT),
         "seen as": (r"a crystal: the tick an integer symmetry of its lattice, of order $h$, allowed from "
                     r"$\psi(h)=\fn{math.e8.bracket.crystallographic_psi(30)}$ dimensions; each holon touches "
                     r"$\fn{math.e8.series.root_count(8)}$", _BR + "test_the_tick_is_a_symmetry_of_e8s_crystal_allowed_in_eight_dimensions"),
     },
     9: {
         "name": ("the stack (the modem)", NAMED),
-        "form": (r"$\det=0$: degenerate $(8,0,1)$, $\delta^2=0$", FORM),
-        "roots": (r"infinite; $\delta=\theta+a_9$ imaginary, norm $0$", ROOTS_N),
+        "form": (r"$\det=0$: degenerate $(8,0,1)$, $\delta_0^2=0$", FORM),
+        "roots": (r"infinite; $\delta_0=\vartheta+a_9$ imaginary, norm $0$", ROOTS_N),
         "Coxeter": (r"a shear: $(x-1)^2\Phi_2\Phi_3\Phi_5$, no finite order", COX),
         "numbers": (r"$\pi$ and logarithms: $\theta=\arcsin u$, light at $\frac{\pi}{2}$; "
                     r"$\eta=\frac12\ln\frac{1+u}{1-u}$: the reals", PROJ_NUMBERS),
-        "lives here": (r"the waves: steady $+$ clocks 2, 3, 5 of ranks 1, 2, 4", COX),
+        "lives here": (r"the waves: steady $+$ carriers 2, 3, 5 of ranks 1, 2, 4", COX),
         "seen as": (r"a quasicrystal on the screen: a fifth of a turn, which no lattice in a plane has; "
                     r"ordered, never periodic", _BR + "test_e8_on_its_golden_half_is_elser_and_sloanes_quasicrystal"),
     },
@@ -859,7 +861,7 @@ SERIES: dict[int, dict] = {
 # stated), P when the cell is a published result reached (THREE_SIDES_PUBLISHED, with the source), T otherwise. The
 # tests that no earlier run wrote are in tests/test_three_sides.py (TS).
 THREE_SIDES_COLUMNS: tuple[tuple[str, str, str], ...] = (
-    ("machine", "the machine", r"$E_8$: the algebra alone; names nothing"),
+    ("machine", "the machine", r"$E_8$: the algebra alone; is to name nothing"),
     ("modem", "the modem", r"$E_9$: translates"),
     ("observer", "the observer", r"$E_{10}$ to $E_{12}$: names what it sees"),
 )
@@ -891,19 +893,19 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
                      _SO + "test_det_of_the_form_is_nine_minus_n_from_e3")},
     "form": {
         "machine": (r"positive definite, inertia $(\fn{math.e8.series.inertia(8)})$", FORM),
-        "modem": (r"degenerate, inertia $(\fn{math.e8.series.inertia(9)})$; $\delta^2=0$", FORM),
+        "modem": (r"degenerate, inertia $(\fn{math.e8.series.inertia(9)})$; $\delta_0^2=0$", FORM),
         "observer": (r"Lorentzian $(n-1,1)$; the complement of $E_8$ at $E_{12}$: $(\fn{observer.spacetime.signature(12)})$", FORM)},
     "geometry": {
         "machine": (r"a sphere: the roots on one shell", TS + "test_the_form_makes_a_sphere_a_flat_space_and_a_hyperbolic_space"),
-        "modem": (r"flat: Euclidean, $\delta$ the null direction", TS + "test_the_form_makes_a_sphere_a_flat_space_and_a_hyperbolic_space"),
+        "modem": (r"flat: Euclidean, $\delta_0$ the null direction", TS + "test_the_form_makes_a_sphere_a_flat_space_and_a_hyperbolic_space"),
         "observer": (r"hyperbolic: $E_{10}$'s chamber of finite volume", _BB + "test_e10s_chamber_has_finite_volume_with_one_ideal_vertex_and_e11s_does_not")},
     "roots": {
         "machine": (r"$\fn{math.e8.series.root_count(8)}$, finite", ROOTS_N),
-        "modem": (r"infinite; $\delta$ imaginary, norm $0$", ROOTS_N),
+        "modem": (r"infinite; $\delta_0$ imaginary, norm $0$", ROOTS_N),
         "observer": (r"infinite; imaginary roots of norm $-2$", ROOTS_N)},
     "symmetry": {
         "machine": (r"$W(E_8)$, finite: $|W|=\fn{math.e8.series.group_order(8)}$", TS + "test_the_symmetry_group_is_finite_then_affine"),
-        "modem": (r"the affine group $W(E_8)\ltimes Q(E_8)$: translations along $\delta$", TS + "test_the_symmetry_group_is_finite_then_affine"),
+        "modem": (r"the affine group $W(E_8)\ltimes Q(E_8)$: translations along $\delta_0$", TS + "test_the_symmetry_group_is_finite_then_affine"),
         "observer": (r"a hyperbolic Coxeter group, growing as the triangle group of $\{n-3,3\}$ ($E_{10}$: $\{7,3\}$)",
                      _BB + "test_the_storeys_stretch_is_the_growth_of_the_triangle_group_with_its_arms")},
     "algebra": {
@@ -915,30 +917,30 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
                      TS + "test_target_e10s_root_multiplicities_at_level_one_are_the_partitions_in_eight_colours")},
     # how the tick moves
     "tick": {
-        "machine": (r"the nine reflections on $E_8$: a turn of order $\daleth=\fn{math.counts.DAY}$, the clocks' $2\cdot3\cdot5$: it loops",
+        "machine": (r"the nine reflections on $E_8$: a turn of order $\fn{math.counts.DAY}$, its rings' $2\cdot3\cdot5$: it loops",
                     TC + "test_a_the_tick_is_e8s_coxeter_element_times_the_reflection_of_e9s_node"),
-        "modem": (r"a shear along $\delta$: a straight line", COX),
+        "modem": (r"a shear along $\delta_0$: a straight line", COX),
         "observer": (r"a boost: a hyperbola, stretched by $\lambda_n$", COX)},
     "eigenvalues": {
-        "machine": (r"$(x-1)(x+1)\Phi_3\Phi_5$: a still line and clocks of $2,3,5$", TC + "test_d_carter_class_of_the_tick"),
-        "modem": (r"$(x-1)^2\Phi_2\Phi_3\Phi_5$: a Jordan block on $\delta$", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
+        "machine": (r"$(x-1)(x+1)\Phi_3\Phi_5$: a still line and rings of $2,3,5$", TC + "test_d_carter_class_of_the_tick"),
+        "modem": (r"$(x-1)^2\Phi_2\Phi_3\Phi_5$: a Jordan block on $\delta_0$", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
         "observer": (r"Salem: $\lambda_n>1$, $1/\lambda_n$, the rest on the unit circle", COX)},
     "growth": {
         "machine": (r"none: the group is finite", TS + "test_the_symmetry_group_is_finite_then_affine"),
-        "modem": (r"polynomial: a day's power moves every vector along $\delta$, linearly", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
+        "modem": (r"polynomial: a frame's power moves every vector along $\delta_0$, linearly", TS + "test_the_modems_tick_is_a_jordan_block_along_delta"),
         "observer": (r"exponential: Salem per wall crossed, Pisot per layer completed", _BB + "test_the_storeys_stretch_is_salem_and_bdfs_inflation_is_pisot")},
     "time": {
-        "machine": (r"ticks, $\daleth=\fn{math.counts.DAY}$ a day; a tick empty or a bit", _SO_OBSERVER + "test_the_alphabet_is_born_on_the_storeys"),
-        "modem": (r"frames stacked along $\delta$ (levels $a+n\delta$), a frame a day",
+        "machine": (r"ticks, $\fn{math.counts.DAY}$ a frame; a tick empty or a bit", _SO_OBSERVER + "test_the_alphabet_is_born_on_the_storeys"),
+        "modem": (r"frames stacked along $\delta_0$ (levels $a+n\delta_0$), one level a frame",
                   T + "test_paper.py::test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056"),
         "observer": (r"proper time and clocks, continuous", T + "laws/test_laws.py::test_CRY_078_proper_time_boost_invariant")},
     "arrow": {
         "machine": (r"none in the rules: each runs back (Loschmidt), no state held", _ONE_ARROW + "test_target_loschmidt_the_reversed_state_runs_back_to_the_start"),
-        "modem": (r"the stack only grows along $\delta$", TS + "test_target_the_stacks_growth_is_the_observers_arrow"),
+        "modem": (r"the stack only grows along $\delta_0$", TS + "test_target_the_stacks_growth_is_the_observers_arrow"),
         "observer": (r"the observer's arrow: coarse-grained counts rise from the start", _ONE_ARROW + "test_target_the_arrow_grows_from_the_start_both_ways")},
     # numbers and counting
     "numbers": {
-        "machine": (r"whole numbers and fractions; the clocks' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five", HOLON_NUMBERS),
+        "machine": (r"whole numbers and fractions; the rings' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five", HOLON_NUMBERS),
         "modem": (r"$\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals", PROJ_NUMBERS),
         "observer": (r"Salem numbers: $\lambda_{10}$ Lehmer's, of degree $\fn{math.e8.series.salem_degree(10)}$; rising to the plastic number", COX)},
     "counting": {
@@ -946,8 +948,8 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "modem": (r"$u=\omega-\alpha=\sin\theta=\tanh\eta$", T + "test_paper.py::test_hinge_identities_CRY_1508"),
         "observer": (r"rapidity $\eta$, velocity $\tanh\eta$; the step $\ln\lambda_{12}$", _SO_OBSERVER + "test_what_lives_at_e12")},
     "information": {
-        "machine": (r"bits: a root a word of $\daleth$ bits", T + "modem/screen/test_meetings.py::test_a_chronon_s_thirty_bits_are_its_root"),
-        "modem": (r"modulation and demodulation: bits $\leftrightarrow$ waves (steady $+$ clocks $2,3,5$)",
+        "machine": (r"bits: a root a word of $\fn{math.counts.DAY}$ bits", T + "modem/screen/test_meetings.py::test_a_chronon_s_thirty_bits_are_its_root"),
+        "modem": (r"modulation and demodulation: bits $\leftrightarrow$ waves (steady $+$ carriers $2,3,5$)",
                   T + "observer/spacetime/test_horizons.py::test_page_demodulation_is_lossless_on_the_roots"),
         "observer": (r"measured quantities", T + "observer/test_scoreboard.py::test_each_measured_value_is_the_data_modules")},
     "discrete or continuous": {
@@ -980,16 +982,16 @@ THREE_SIDES: dict[str, dict[str, tuple[str, str]]] = {
         "observer": (r"a shift of depth: BDF's discrete Weyl transformation", _BB_MODEM + "test_bdfs_weyl_transformation_is_a_shift_of_the_modems_depth")},
     # what lives there and how it reads
     "lives there": {
-        "machine": (r"the holon: chronon, quark, electron, nucleon, one root each", ONE_ROOT),
+        "machine": (r"the holon: chronons; each half of a quark or an electron is one root", ONE_ROOT),
         "modem": (r"the waves, the projection, the screen", COX),
         "observer": (r"spacetime $(3,1)$: bodies, light paths, horizons", _SO_OBSERVER + "test_what_lives_at_e12")},
     "light": {
-        "machine": (r"$\pm u_2$: the $W^+$ and $W^-$ halves in opposite phase, a bit every tick",
+        "machine": (r"$\pm u_2$, two opposite roots: the $W^+$ and $W^-$ halves in opposite phase, a bit every tick",
                     T + "machine/test_light_lead.py::test_light_s_halves_are_the_w_plus_and_w_minus_in_opposite_phase"),
         "modem": (r"$\nu=\tfrac12$ a tick; at the flat place $\alpha=\omega=\tfrac12$ its speed $N/\psi^2=1$", TS + "test_at_the_modems_flat_place_light_runs_at_one"),
         "observer": (r"null rays at $c$", T + "laws/test_laws.py::test_CRY_065_light_cone")},
     "charge": {
-        "machine": (r"an invariant of a root: hypercharge on the steady clock",
+        "machine": (r"an invariant of a root: hypercharge on the steady part",
                     T + "modem/modulation/test_why_sides.py::test_the_steady_carrier_is_hypercharge_and_the_carrier_of_two_weak_isospin"),
         "modem": (r"the depth on the screen, $6Y\bmod 5$", _SL + "test_the_depth_read_from_space_time_is_the_hypercharge_mod_five"),
         "observer": (r"measured charges, $Q=T_3+Y$, conserved", T + "observer/test_textbook_labels.py::test_charge_is_weak_isospin_plus_hypercharge")},
@@ -1068,7 +1070,7 @@ def _tag(src: str) -> str:
             return "ONE-" + fn.split("_")[2]
         if fn.startswith("test_CRY_"):
             return "CRY-" + fn.split("_")[2]
-        return src[len(T):].split("::")[0].split("/")[-1].removesuffix(".py").removeprefix("test_").replace("_", " ")
+        return src[len(T):].split("::")[0].split("/")[-1].removesuffix(".py").removeprefix("test_").replace("_", " ").replace("day", "frame")
     return src[len(F):].split(".")[-1].replace("_", r"\_")
 
 
@@ -1127,12 +1129,12 @@ def _born(q: str, n: int, form: str = "math") -> str:
 
 
 _E_BORN = {n: _born("B", n) for n in _BORN_AT["B"]}
-_U_BORN = {1: "$u=0$", **{n: _born("abs_u", n) for n in _BORN_AT["abs_u"]}}
+_U_BORN = {1: "$v=0$", **{n: _born("abs_u", n) for n in _BORN_AT["abs_u"]}}
 _P_BORN = {1: "$p=0$", 2: "$-3$", 4: r"$\pm1$, $3$", 5: "$-5$", 6: "$5$"}
 _T_BORN = {1: "$1/T=0$", 2: r"$\ln\frac32$", 4: r"$\ln\frac23$, $\ln\frac9{10}$, $\ln\frac{10}9$", 5: r"$\ln2$", 6: r"$\ln\frac12$"}
 _M_BORN = {n: _born("m2", n, "math sqrt") for n in _BORN_AT["m2"]}
 for _n in range(1, 8):
-    UNITS[_n] = _storey(time=(rf"clocks \fn{{math.e8.series.clock_orders({_n}):math}}" + _GOLD.get(_n, ""), BORN),
+    UNITS[_n] = _storey(time=(rf"rings \fn{{math.e8.series.clock_orders({_n}):math}}" + _GOLD.get(_n, ""), BORN),
                         charge=(rf"$\fn{{math.e8.series.positive_roots({_n})}}$ positive roots", BORN),
                         information=(rf"$|W|=\fn{{math.e8.series.group_order({_n})}}$", BORN),
                         energy=(_E_BORN[_n], SIDES) if _n in _E_BORN else None,
@@ -1141,27 +1143,27 @@ for _n in range(1, 8):
                         momentum=(_P_BORN[_n], SIDES) if _n in _P_BORN else None,
                         temperature=(_T_BORN[_n], SIDES) if _n in _T_BORN else None)
 UNITS[8] = _storey(
-    light=(r"$|u|\le\frac13$: not one holon's", _R("distance", "holon")),
-    time=(r"$1$ tick; day $" + DAY + r"$ ($\Phi_{30}$)", HOLON_UNITS),
-    distance=(r"$u$ a tick: $" + SPEEDS + "$", _R("distance", "holon")),
-    velocity=(r"$u=p/E$: $" + SPEEDS + "$", HOLON_UNITS),
-    energy=(r"$E=E_e+E_o$: $" + ENERGIES + "$", HOLON_UNITS),
-    momentum=(r"$p=E_e-E_o$: $0,\pm1,\pm3,\pm5$", HOLON_UNITS),
-    mass=(r"$m=2\sqrt{E_eE_o}$: $" + MASSES + "$", HOLON_UNITS),
+    light=(r"$|v|\le\frac13$: not one holon's", _R("distance", "holon")),
+    time=(r"$1$ tick; a frame $" + DAY + "$", HOLON_UNITS),
+    distance=(r"$v$ a tick: $" + SPEEDS + "$", _R("distance", "holon")),
+    velocity=(r"$v=p/E$: $" + SPEEDS + "$", HOLON_UNITS),
+    energy=(r"$E=p_+ + p_-$: $" + ENERGIES + "$", HOLON_UNITS),
+    momentum=(r"$p=p_+ - p_-$: $0,\pm1,\pm3,\pm5$", HOLON_UNITS),
+    mass=(r"$m=2\sqrt{p_+p_-}$: $" + MASSES + "$", HOLON_UNITS),
     charge=(r"$1/\alpha_{em}=" + INV_ALPHA_REST + "$ at $u=0$", CONSTANTS[r"$\alpha$"]["holon"][1]),
     gravity=(r"$\alpha_G=\alpha_{em}2^{-120}$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
     information=(r"$1$ bit a tick; $8$ a chronon", _R("information", "holon")),
-    entropy=(r"$\ln\binom{B}{Q}$", _R("entropy", "holon")),
-    temperature=(r"$1/T=\ln\frac{E_o}{E_e}$: $0,\ln\frac{10}9,\ln\frac32,\ln2$", _R("temperature", "holon")),
+    entropy=(r"$\ln\binom{n_\alpha+n_\omega}{n_\omega}$", _R("entropy", "holon")),
+    temperature=(r"$1/T=\ln\frac{p_-}{p_+}$: $0,\ln\frac{10}9,\ln\frac32,\ln2$", _R("temperature", "holon")),
 )
 UNITS[9] = _storey(
-    light=(r"$u=1$ at $\theta=\frac\pi2$", PROJ_NUMBERS),
+    light=(r"$v=1$ at $\theta=\frac\pi2$", PROJ_NUMBERS),
     time=(r"$N=e^{-2\eta}$", _R("time", "projection")),
-    distance=(r"$\psi=2\sigma_e$", _R("distance", "projection")),
-    velocity=(r"$u=\sin\theta=\tanh\eta$", _R("velocity", "projection")),
-    energy=(r"$B=E_e+E_o$", _R("energy", "projection")),
-    momentum=(r"$Bu$", _R("momentum", "projection")),
-    mass=(r"$m^2=4B^2\sigma_e\sigma_o$", _R("mass", "projection")),
+    distance=(r"$\psi=2p_+/E$", _R("distance", "projection")),
+    velocity=(r"$v=\sin\theta=\tanh\eta$", _R("velocity", "projection")),
+    energy=(r"$E=p_+ + p_-$", _R("energy", "projection")),
+    momentum=(r"$p=Ev$", _R("momentum", "projection")),
+    mass=(r"$m^2=4p_+p_-$", _R("mass", "projection")),
     charge=(r"$\alpha_{em}=\frac{1-u^2}{120}$; $" + ALPHA_HINGE + "$ at $u=" + U_HINGE + "$", FINE),
     gravity=(r"$\alpha_G=" + ALPHA_G_HINGE + "$ (put in)", CONSTANTS[r"$G$"]["holon"][1]),
     area=(r"$R=2M$, $A=16\pi M^2$", _R("area", "projection")),
@@ -1242,21 +1244,21 @@ ALPHA = _SO_OBSERVER + "test_the_alphabet_is_born_on_the_storeys"
 # The alphabet (14 Dec): the four durations and their letters, each where it is born. Columns: a storey key or a layer.
 ALPHABET: dict[str, dict] = {
     r"$\aleph$ tick $\alpha,\omega,\chi$": {
-        "E0": (r"$\aleph=1$", ALPHA),
-        "E1": (r"$\alpha+\omega=1$; $\chi=\pm a$: one root and its opposite", ALPHA)},
+        "E0": (r"one tick: $t=1$", ALPHA),
+        "E1": (r"$\alpha+\omega=1$; the chronon $\pm a$: one root and its opposite", ALPHA)},
     r"$\gimel$ hour $\mu,\xi$": {
-        "E3": (r"$\gimel=\daleth/3$: the clock $3$", BORN),
+        "E3": (r"$\fn{math.counts.HOUR}=\fn{math.counts.DAY}/3$: the ring $3$", BORN),
         "E4": (r"$10$ positive roots", ALPHA),
-        "holon": (r"$\gimel=\daleth/3$, $\gimel=10$; $\mu,\xi$ colour", ALPHA),
-        "waves": (r"the rolling $R=w^{\gimel}w^{\daleth/5}$: the carriers of 3 and 5 a step each, of 2 none; order $\daleth/2$",
+        "holon": (r"$\fn{math.counts.HOUR}=\fn{math.counts.DAY}/3$, $\fn{math.counts.HOUR}$; $\mu,\xi$ colour", ALPHA),
+        "waves": (r"the rolling $R=\aleph^{10}\aleph^{6}$: the carriers of 3 and 5 a step each, of 2 none; order $\frac12\,\mathrm{lcm}(2,3,5)$",
                   T + "observer/particles/test_rolling_triangle.py::test_the_rolling_is_the_tick_with_its_clock_of_two_silenced")},
     r"$\daleth$ day $\rho$": {
-        "holon": (r"$\daleth=\mathrm{lcm}(2,3,5)$, $\daleth=" + DAY + "$", ALPHA),
-        "projection": (r"$\daleth=\sum_i\delta_i$, $\daleth=" + DAY + "$", ALPHA)},
+        "holon": (r"$\mathrm{lcm}(2,3,5)$, $" + DAY + "$", ALPHA),
+        "projection": (r"$\sum_i\delta_i$, $" + DAY + "$", ALPHA)},
     r"$\beth$ year $\delta$": {
         "E4": (r"$|W|=\fn{math.e8.series.group_order(4)}$", ALPHA),
         "holon": ("$" + LINES + "$ positive roots", ALPHA),
-        "projection": (r"$\beth=\sum_i\delta_i^2=4\daleth$, $\beth=" + YEAR + "$", ALPHA)},
+        "projection": (r"$\sum_i\delta_i^2$, $" + YEAR + "$", ALPHA)},
 }
 SH = _SO_OBSERVER + "test_the_shares_build_up_to_the_chronon"
 LAWS = _SO_OBSERVER + "test_the_laws_carry_the_ticks"
@@ -1265,25 +1267,25 @@ SHARES: dict[str, dict] = {
     r"speed $u$": {
         "E0": (NA, ONE),
         "E1": (r"$u=\omega-\alpha$; at $\alpha=\omega$: $u=0$", SH),
-        "holon": (r"$u=p/E$: \fn{observer.sheets.storeys.holon('abs_u'):math}", SH),
+        "holon": (r"$u=v=p/E$: \fn{observer.sheets.storeys.holon('abs_u'):math}", SH),
         "projection": (r"$u=\sin\theta=\tanh\eta$", _R("velocity", "projection")),
         "lens": (r"$u=\tanh y$", _R("velocity", "lens"))},
     r"clock $N$": {
         "E0": (NA, ONE),
         "E1": (r"$N=\alpha/\omega$; $N=1$", SH),
-        "holon": (r"$N=E_o/E_e$", SH),
+        "holon": (r"$N=p_-/p_+$", SH),
         "projection": (r"$N=e^{-2\eta}$", _R("time", "projection")),
         "lens": (r"$N=e^{-2y}$", _R("time", "lens"))},
     r"mass $4\sigma_e\sigma_o$": {
         "E0": (NA, ONE),
-        "E1": (r"$4\sigma_e\sigma_o=1-u^2$; $4\sigma_e\sigma_o=1$", SH),
-        "E5": (r"$4\sigma_e\sigma_o$: $\frac89$; $\sigma_e\sigma_o$: $\frac29$", T + "observer/sheets/test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys"),
-        "holon": (r"$m^2=4\sigma_e\sigma_o B^2=4E_eE_o$; $\sigma_e\sigma_o$: \fn{observer.sheets.storeys.holon('sigma_e_sigma_o'):math}", SH),
-        "projection": (r"$m^2=4B^2\sigma_e\sigma_o$", _R("mass", "projection"))},
+        "E1": (r"$4p_+p_-/E^2=1-v^2$; $4p_+p_-/E^2=1$", SH),
+        "E5": (r"$4p_+p_-/E^2$: $\frac89$; $p_+p_-/E^2$: $\frac29$", T + "observer/sheets/test_storeys_below.py::test_e1_to_e7_shares_born_and_empty_storeys"),
+        "holon": (r"$m^2=4p_+p_-$; $\delta=\frac{m^2}{4E^2}=p_+p_-/E^2$: \fn{observer.sheets.storeys.holon('sigma_e_sigma_o'):math}", SH),
+        "projection": (r"$m^2=E^2(1-v^2)$", _R("mass", "projection"))},
     r"temperature $1/T$": {
         "E0": (NA, ONE),
         "E1": (r"$1/T=\ln(\alpha/\omega)$; $1/T=0$", SH),
-        "holon": (r"$1/T=\ln(E_o/E_e)$", _R("temperature", "holon")),
+        "holon": (r"$1/T=\ln(p_-/p_+)$", _R("temperature", "holon")),
         "projection": (r"$1/T=-2\eta$", _R("temperature", "projection"))},
     r"ruler $\psi$": {
         "E0": (NA, ONE),
@@ -1291,25 +1293,25 @@ SHARES: dict[str, dict] = {
         "projection": (r"$\psi^2=(2\omega)^2$", _R("distance", "projection"))},
     r"chronon $\chi$": {
         "E0": (NA, ONE),
-        "E1": (r"$\chi=\pm a$: $E_e=E_o=7$, $B=\fn{observer.sheets.storeys.born('B', 1)}$, $\alpha=\omega$: $\frac12$", SH),
-        "holon": (r"$\alpha=E_o/B$, $\omega=E_e/B$, $B=E_e+E_o$: \fn{observer.sheets.storeys.holon('B'):math}", SH)},
+        "E1": (r"$\pm a$: $p_+=p_-=7$, $E=\fn{observer.sheets.storeys.born('B', 1)}$, $p_+/E=p_-/E$: $\frac12$", SH),
+        "holon": (r"$p_-/E$, $p_+/E$, $E=p_+ + p_-$: \fn{observer.sheets.storeys.holon('B'):math}", SH)},
 }
 # The familiar laws with the ticks written in (14 Dec): the whole numbers under them are the new part.
 TICK_LAWS: dict[str, dict] = {
     r"energy $E_k$": {
-        "projection": (r"$E_k=mc^2\daleth/k$: $E_\daleth=mc^2$, $E_\gimel=3mc^2$, $E_\aleph=\daleth mc^2$, $E_\beth=mc^2/4$", LAWS),
+        "projection": (r"$E_k=\fn{math.counts.DAY}\,mc^2/k$: $E_{30}=mc^2$, $E_{10}=3mc^2$, $E_1=\fn{math.counts.DAY}\,mc^2$, $E_{120}=mc^2/4$", LAWS),
         "einstein": (r"$E=mc^2$", _R("light", "holons"))},
     r"scale $\kappa$": {
-        "screen": (r"$\kappa=mc^2/\daleth$, $\Delta x=\sqrt{3\daleth/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
+        "screen": (r"$\kappa=mc^2/30$, $\Delta x=\sqrt{3\cdot30/2}\,\hbar/mc$: $3\sqrt5$", LAWS)},
     r"charge $\alpha_{em}$": {
-        "holon": (r"$\alpha_{em}=1/\beth$: $" + ALPHA_REST + "$", LAWS),
-        "projection": (r"$\alpha_{em}=\frac{1-u^2}{\beth}=\frac{\alpha\omega}{\daleth}$: $" + ALPHA_HINGE + "$ at $u=" + U_HINGE + "$", LAWS)},
+        "holon": (r"$\alpha_{em}=1/|W(E_4)|$: $" + ALPHA_REST + "$", LAWS),
+        "projection": (r"$\alpha_{em}=\frac{1-u^2}{120}=\frac{\alpha\omega}{30}$: $" + ALPHA_HINGE + "$ at $u=" + U_HINGE + "$", LAWS)},
     r"weak, strong $\alpha_W$, $\alpha_s$": {
-        "holon": (r"$\alpha_W=1/\daleth$, $\alpha_s=3/\daleth=1/\gimel$: $\fn{modem.modulation.tick_laws.weak_coupling}$, $\fn{modem.modulation.tick_laws.strong_coupling}$ (the hour's three a day put in)", LAWS)},
+        "holon": (r"$\alpha_W=\alpha_{em}/\sin^2\theta_W$, $\alpha_s=3\alpha_W$: $\fn{modem.modulation.tick_laws.weak_coupling}$, $\fn{modem.modulation.tick_laws.strong_coupling}$ (ten ticks, three times a frame, put in)", LAWS)},
     r"gravity $\alpha_G$": {
-        "holon": (r"$\alpha_G=\alpha_{em}2^{-\beth}$ at rest: $" + ALPHA_G_REST + "$ (put in)", LAWS)},
+        "holon": (r"$\alpha_G=\alpha_{em}2^{-120}$ at rest: $" + ALPHA_G_REST + "$ (put in)", LAWS)},
     r"universe $N\alpha_G^2$": {
-        "E5": (r"$|W|=16\beth$: $\fn{math.e8.series.group_order(5)}$", LAWS)},
+        "E5": (r"$|W|=16|W(E_4)|$: $\fn{math.e8.series.group_order(5)}$", LAWS)},
 }
 # The numbers (run 2556), each in the column of the storey that first builds it from whole numbers and reflections,
 # each storey read alone (first_numbers.birth: sqrt3 at E6; with the parts counted E5 would hold it); "---" before it,
@@ -1318,7 +1320,7 @@ TICK_LAWS: dict[str, dict] = {
 _NUMBER_BIRTH = {
     r"$\varphi$": ("E4", r"$\phi=2\cos\frac\pi5$, $2\cos\frac{2\pi}{5}=\phi-1$", FIRST_PHI),
     r"$\sqrt2$": ("E5", r"$2\cos\frac{2\pi}{8}=\sqrt2$", FIRST_ROOTS),
-    r"$\sqrt3$": ("E6", r"its own clock: $2\cos\frac{2\pi}{12}=\sqrt3$; the diagram's $\frac{\sqrt2+\sqrt6}{2}$", SQRT3_BORN),
+    r"$\sqrt3$": ("E6", r"its own ring: $2\cos\frac{2\pi}{12}=\sqrt3$; the diagram's $\frac{\sqrt2+\sqrt6}{2}$", SQRT3_BORN),
     r"$\pi$": ("projection", r"$\theta=\arcsin1=\frac\pi2$", FIRST_TRANS),
     r"$\ln2$": ("projection", r"$\ln2=2\operatorname{artanh}\frac13$ at the holon's $u=\frac13$", FIRST_TRANS),
     r"$e$": ("projection", r"$e^{2\eta}=\frac{1+u}{1-u}$: the base, never a value at a fraction $u$", FIRST_TRANS),
@@ -1339,12 +1341,12 @@ BIG_GROUPS = (("the alphabet", tuple(ALPHABET)), ("the shares", tuple(SHARES)),
 
 # What pops (bold): a constant at the column where it is born or where storeys meet, nowhere else.
 # Written with the cells' own pointers; pops() is the set filled, as the sheet shows it.
-POP = {("E0", r"$\aleph=1$"), ("E1", r"$\frac12$"), ("E1", r"$\fn{math.counts.CLOCK_OF_TWO}$"), ("E3", r"$\fn{math.counts.CLOCK_OF_THREE}$"),
+POP = {("E0", r"$t=1$"), ("E1", r"$\frac12$"), ("E1", r"$\fn{math.counts.CLOCK_OF_TWO}$"), ("E3", r"$\fn{math.counts.CLOCK_OF_THREE}$"),
        ("E4", r"$\fn{math.counts.CLOCK_OF_FIVE}$"), ("E4", r"$\phi=2\cos\frac\pi5$"),
        ("E4", r"$|W|=\fn{math.e8.series.group_order(4)}$"), ("E4", r"$\fn{math.e8.series.positive_roots(4)}$"),
-       ("E5", r"$|W|=\fn{math.e8.series.group_order(5)}$"), ("holon", "$" + DAY + "$"), ("holon", r"$\daleth=" + DAY + "$"),
-       ("holon", r"$1/\alpha_{em}=" + INV_ALPHA_REST + "$"), ("projection", r"$\daleth=" + DAY + "$"),
-       ("projection", r"$\beth=" + YEAR + "$"), ("projection", "$" + ALPHA_HINGE + "$"),
+       ("E5", r"$|W|=\fn{math.e8.series.group_order(5)}$"), ("holon", "$" + DAY + "$"),
+       ("holon", r"$1/\alpha_{em}=" + INV_ALPHA_REST + "$"), ("projection", "$" + DAY + "$"),
+       ("projection", "$" + YEAR + "$"), ("projection", "$" + ALPHA_HINGE + "$"),
        ("projection", r"$\alpha_G=" + ALPHA_G_HINGE + r"$$^\dagger$"),
        ("projection", r"$\delta=\tfrac29$"), ("E5", r"$\frac29$"), ("E5", r"$\fn{observer.sheets.storeys.born('abs_u', 5)}$"),
        ("E5", r"$\fn{math.e8.series.group_order(5)}$")}
@@ -1417,12 +1419,16 @@ def _big_cell_own(row_name: str, key: str, n: int | None) -> tuple[str, str] | N
     return own or extra
 
 
-# the big sheet's first column: a word for each constants row (the keys stay the A3 pages' symbols)
+# the big sheet's first column and its bands: what is printed for a key, where the key is not the printed word (24 Dec: the
+# rows of ticks, ten ticks, a frame and four frames keep their old keys, which tests and sheets/cells look up)
 BIG_LABEL = {r"$c$": r"light $c$", r"$\hbar$": r"action $\hbar$", r"$k_B$": r"heat $k_B$", r"$G$": r"gravity $G$",
              r"$\alpha$": r"fine structure $\alpha_{em}$", r"$\sin^2\theta_W$": r"mixing $\sin^2\theta_W$",
              r"$\alpha_s$": r"strong $\alpha_s$", r"$m_p/m_e$": r"proton $m_p/m_e$",
              r"$m_\mu/m_e$, $m_\tau/m_\mu$": r"leptons $m_\mu/m_e$, $m_\tau/m_\mu$",
-             r"universe $N\alpha_G^2$": r"universe $n_p\alpha_G^2$", r"$\varphi$": r"golden $\phi$"}
+             r"universe $N\alpha_G^2$": r"universe $n_p\alpha_G^2$", r"$\varphi$": r"golden $\phi$",
+             r"$\aleph$ tick $\alpha,\omega,\chi$": r"tick $\aleph$; $\alpha,\omega$", r"$\gimel$ hour $\mu,\xi$": r"ten ticks $\mu,\xi$",
+             r"$\daleth$ day $\rho$": "a frame", r"$\beth$ year $\delta$": "four frames", r"chronon $\chi$": "chronon",
+             r"speed $u$": r"step $u$", r"mass $4\sigma_e\sigma_o$": r"mass $m^2/E^2$", "the alphabet": "the ticks"}
 
 
 def render_big() -> str:
@@ -1450,7 +1456,7 @@ def render_big() -> str:
     out = [r"\begin{tabular}{" + spec + "}", " & " + " & ".join(top) + r"\\ \hline",
            " & " + " & ".join(sub) + r"\\ \hline\hline"]
     for title, names in BIG_GROUPS:
-        out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
+        out.append(rf"\multicolumn{{{len(BIG_COLUMNS) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {BIG_LABEL.get(title, title)}}}\\ \hline")
         for name in names:
             row = []
             for k, _, _ in BIG_COLUMNS:
@@ -1558,21 +1564,21 @@ def render() -> str:
              r"{\small $E_n$, the first $n$ nodes of the T-shaped diagram (arms 1, 2, $n-4$): what each storey is, the numbers it brings, "
              r"and where its cells sit on the other sheets}\end{center}",
              r"\vspace{2pt}\noindent\small"] + _series_table() + [r"\vspace{6pt}", "",
-             r"\noindent\scriptsize $\Phi_d$ the cyclotomic polynomial of the $d$-th roots of unity: a clock of period $d$; $h$ the Coxeter "
+             r"\noindent\scriptsize $\Phi_d$ the cyclotomic polynomial of the $d$-th roots of unity: a ring of period $d$; $h$ the Coxeter "
              r"number; $\lambda_n$ the Coxeter element's largest eigenvalue (a Salem number: one root outside the unit circle); "
-             r"$\delta=\theta+a_9$ the null vector of $E_9$; $u$ the projection's one number, $\theta$ its angle, $\eta$ its rapidity. "
-             r"Numbers: the kind that first enters in the storey's clocks (the fields $\mathbb{Q}(\cos\frac{2\pi}{d})$ of its $\Phi_d$) "
+             r"$\delta_0=\vartheta+a_9$ the null vector of $E_9$; $u$ the projection's one number, $\theta$ its angle, $\eta$ its rapidity. "
+             r"Numbers: the kind that first enters in the storey's rings (the fields $\mathbb{Q}(\cos\frac{2\pi}{d})$ of its $\Phi_d$) "
              r"or, at $E_9$, through the projection. Grey: nothing in the package yet. Under each entry the test that holds it.",
              r"\newpage"]
     page_sides = [r"\begin{center}{\LARGE\bfseries Holon theory: the three sides}\\[4pt]",
-                  r"{\small the machine runs on the algebra alone and names nothing; the modem translates; the observer "
+                  r"{\small the machine runs on the algebra alone and is to name nothing; the modem translates; the observer "
                   r"names what it sees, through the dictionary that stands between them}\end{center}",
                   r"\vspace{2pt}\noindent\small\renewcommand{\arraystretch}{1.35}"] + _three_sides_table() + [
                   r"\renewcommand{\arraystretch}{1.55}\vspace{6pt}", "",
                   r"\noindent\scriptsize Under each entry its standing and the test that holds it: T a test holds it, P a "
                   r"published result reached, R a reading not yet tested (its test an expected failure stating the target). "
-                  r"$\delta$ the null root of $E_9$; the tick the nine reflections of affine $E_8$ (not $E_8$'s Coxeter element), "
-                  r"$\daleth$ its order, the day; $h^\vee$ the dual Coxeter number; $\lambda_n$ the stretch of $E_n$'s Coxeter "
+                  r"$\delta_0$ the null root of $E_9$; the tick the nine reflections of affine $E_8$ (not $E_8$'s Coxeter element), "
+                  r"its order a frame; $h^\vee$ the dual Coxeter number; $\lambda_n$ the stretch of $E_n$'s Coxeter "
                   r"element; $\Phi_d$ the cyclotomic polynomial of period $d$; $\Sigma$ the tick's inflation of the screen; "
                   r"$\Omega$ the meeting's generator; $u$, $\theta$, $\eta$ the projection's step, angle and rapidity; "
                   r"$N$ the clock, $\psi^2$ the ruler. A dash: the side has no such thing.",
@@ -1581,9 +1587,10 @@ def render() -> str:
     page1 = [r"\begin{center}{\LARGE\bfseries Holon theory: the cheat sheet}\\[4pt]",
              r"{\small concepts by layers: the holon (E8), the modem (E9 to E12) and four views of an observer}\end{center}",
              r"\vspace{2pt}\noindent\footnotesize\renewcommand{\arraystretch}{1.35}"] + _table(ROWS, groups=ROW_GROUPS) + [r"\vspace{6pt}", "",
-             r"\noindent\scriptsize $g_t$ the chronon's bit at tick $t=0..29$; $E_e,E_o$ the squared bits on even and odd ticks of a day; "
-             r"$b_d=|P_da|^2$ its brightness on clock $d$; $f$ and $s_2$ the day's sum and alternating sum of $g_t$; "
-             r"$\alpha,\omega$ the shares $E_o/B$, $E_e/B$; $u=\omega-\alpha$; $\eta$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
+             r"\noindent\scriptsize $\aleph$ the tick; $g_t$ the bit at tick $t=0..29$; $p_+,p_-$ the squared bits on a frame's even and odd ticks (gathered so: put in); "
+             r"$E=p_+ + p_-$, $p=p_+ - p_-$, $v=p/E$; $\ell_d=|P_da|^2$ the squared length on the carrier of $d$, $\ell$ their sum, $C=\ell_3$; "
+             r"$f$, $s_2$ a frame's sum and alternating sum of $g_t$; $n_\alpha,n_\omega$ the empty ticks and those with a bit, $n$ both, $\alpha,\omega$ their shares; "
+             r"$u=\omega-\alpha$, on the shares $p_-/E,p_+/E$ the velocity $v$; $\eta$ the rapidity; $N$ the clock, $\psi^2$ the ruler; "
              r"$c$ a move on the four links; $\phi$ the golden ratio. "
              r"Grey: open, nothing in the package yet; a white dash: cannot be there. Under each formula its source: the record whose test holds it, the test file, "
              r"or the function that defines it."]
@@ -1613,7 +1620,7 @@ CONDENSED_COLUMNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
   + tuple((k, _LABEL[k], (k,)) for k in VIEWS)
 _MEMBERS = {k: m for k, _, m in CONDENSED_COLUMNS}
 # the series above the rows: det and signature (the form), the roots, the clocks (the Coxeter element)
-CONDENSED_SERIES: tuple[tuple[str, str], ...] = (("form", "det, signature"), ("roots", "roots"), ("Coxeter", "clocks"))
+CONDENSED_SERIES: tuple[tuple[str, str], ...] = (("form", "det, signature"), ("roots", "roots"), ("Coxeter", "rings"))
 
 
 def condensed_source(row_name: str, key: str) -> str | None:
@@ -1691,7 +1698,7 @@ def render_condensed() -> str:
     for field, label in CONDENSED_SERIES:
         out.append(label + " & " + " & ".join(_condensed_series_cell(k, field) for k in keys) + r"\\ \hline")
     for title, names in BIG_GROUPS:
-        out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {title}}}\\ \hline")
+        out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{\cellcolor{{band}}\itshape {BIG_LABEL.get(title, title)}}}\\ \hline")
         for name in names:
             out.append(BIG_LABEL.get(name, name) + " & " + " & ".join(_condensed_row_cell(name, k) for k in keys) + r"\\ \hline")
     out.append(rf"\multicolumn{{{len(keys) + 1}}}{{l}}{{Black: the mathematics. {{\color{{val}}Blue: the constants}}, "

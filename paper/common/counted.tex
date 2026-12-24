@@ -1,0 +1,59 @@
+% energy, momentum and mass in ticks, in charges and in rings. One text, read by the standalone paper "From ticks to the standard model",
+% the letter, the article and the book: a word changed here is changed in all four. Its numbers are held by
+% physics.tests.test_standalone_paper.
+\paragraph{In ticks.} The sums of the bits are the charges. The sums of their squares are something else. Take them on the even and on the odd ticks,
+\[
+p_+ = \sum_{t\ \mathrm{even}} g_t^2, \qquad p_- = \sum_{t\ \mathrm{odd}} g_t^2 ,
+\]
+and read them as the two halves of an energy, one moving forward and one back, as in light-cone coordinates. Then
+\[
+E = p_+ + p_-, \qquad p = p_+ - p_-, \qquad m^2 = 4\,p_+ p_- ,
+\]
+and Einstein's relation holds~\cite{einstein1905b}, with the speed of light one:
+\[
+E^2 = p^2 + m^2 .
+\]
+Which ticks we call even does not matter: exchanging the two turns the momentum round and leaves energy and mass as they are.
+
+\paragraph{One by one, two by two.} Energy counts the ticks one by one. Mass counts them two by two, an even one with an odd one \mk{C ONE-685}:
+\[
+E = \sum_t g_t^2, \qquad m^2 = 4 \sum_{s\ \mathrm{even}}\ \sum_{t\ \mathrm{odd}} g_s^2\, g_t^2 .
+\]
+What carries bits on one kind of tick only would have energy and no mass.
+
+% abstract: energy and momentum from the charges
+\paragraph{In charges.} Any two counts can be put into Einstein's relation this way. What is particular here is that these two are fixed by the charges of the standard model and the length of the vector. For every vector of the lattice, a particle or several together \mk{C ONE-637},
+\begin{equation}\label{eq:charges}
+\boxed{\;
+E = 6\,\ell - 6\,Y^2 + 18\,T_3^2 + 4\,C, \qquad
+|p| = 12\,|Y\,T_3|, \qquad
+m^2 = E^2 - p^2 \;}
+\end{equation}
+Here $\ell$ is the vector's squared length, two for a single root, and $C$ the squared length of its colour part: two thirds for one quark, nought without colour. Hypercharge lowers the energy; the weak force and colour raise it. Momentum is hypercharge times weak isospin and nothing else.
+
+\paragraph{In rings.} Split the squared length into its parts on the rings, $\ell = \ell_1 + \ell_2 + \ell_3 + \ell_5$, with $\ell_1$ on the direction that stands still. Then each ring counts as often as it goes round in thirty ticks \mk{C ONE-677},
+\[
+E = 15\,\ell_2 + 10\,\ell_3 + 6\,\ell_5 + \ell_1, \qquad p^2 = 60\,\ell_1\,\ell_2 .
+\]
+The ring of two goes round fifteen times, the ring of three ten times, the ring of five six times. The still direction counts once.
+
+\paragraph{\texorpdfstring{$E = mc^2$}{E = mc2}.} A particle is at rest when its momentum is nought, that is, when its even and its odd ticks weigh the same. By~\eqref{eq:charges} this happens exactly when it has no hypercharge or no weak isospin. Then, with the speed of light put back in,
+\[
+Y\,T_3 = 0 \quad\Longleftrightarrow\quad p = 0 \quad\Longleftrightarrow\quad E = mc^2 .
+\]
+The right-handed halves of matter feel no weak force, and they are at rest. The left-handed halves feel it, and they move, with the speed $v = p/E$. This motion is counted along the ninth direction, the one affine $E_8$ adds; it is not a motion through space. No single root reaches the speed of light; the fastest is the $X$, with a third of it.
+
+\paragraph{One whole number.} Six times the size of the hypercharge is a whole number $n$, and it names the kinds of matter and the $X$. A left-handed half has the momentum $n$, a right-handed one none \mk{C ONE-700, ONE-702}:
+
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+$n = 6|Y|$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule
+who & $Q$ & $d$ & $L$ & $u$ & $X$ & $e$ \\
+$E$ & 19 & 14 & 15 & 12 & 15 & 6 \\
+$p$ & 1 & 0 & 3 & 0 & 5 & 0 \\
+$m^2$ & 360 & 196 & 216 & 144 & 200 & 36 \\
+$v$ & $\tfrac1{19}$ & 0 & $\tfrac15$ & 0 & $\tfrac13$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}

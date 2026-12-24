@@ -9,14 +9,10 @@
 .mp-play{min-width:64px}
 .mp-read{font-family:'Latin Modern Mono',ui-monospace,monospace;font-size:.85em;opacity:.85}
 .mp-canvas{display:block;width:100%;height:340px;touch-action:none}
-.mp-tall{height:440px}
 .mp-strip{display:block;width:100%;height:60px}
 .mp-pair{display:block;width:100%;height:228px;margin-top:10px}
-.mp-rings{height:470px}
-@media (max-width:600px){.mp-rings{height:360px}}
-.mp-console{height:200px;border-radius:6px;cursor:pointer}
-@media (max-width:600px){.mp-console{height:130px}}
-@media (max-width:600px){.mp-canvas{height:300px}.mp-tall{height:360px}}
+.mp-canvas.mp-console{height:200px;border-radius:6px;cursor:pointer}
+@media (max-width:600px){.mp-canvas.mp-console{height:130px}}
 .mp-wrap{box-sizing:border-box;max-width:min(1100px,100%);overflow-x:clip}
 .mp-layer p,.mp-read{overflow-wrap:anywhere}
 .mp-bar{position:sticky;top:calc(var(--sn-h,44px) + var(--sn2-h,0px));z-index:38;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:8px 10px;margin:6px 0;background:var(--sn-bg,var(--bg,#fff));border:1px solid var(--line,#8884);border-radius:6px}
@@ -43,15 +39,13 @@
 .mp-panel figcaption{font-size:.95em}
 .mp-panel figcaption p{margin:6px 0}
 .mp-small{font-size:.85em;color:var(--muted,#888);margin:2px 0 6px}
-.mp-c-modulation{height:420px}.mp-c-projection{height:400px}.mp-c-stack{height:520px}.mp-c-screen{height:520px}.mp-c-demodulation{height:250px}
-.mp-c-coxeter{height:540px}.mp-c-coil{height:330px}.mp-c-walk{height:470px}.mp-c-stages{height:540px}
-.mp-c-depth{height:520px;cursor:grab}.mp-c-depth:active{cursor:grabbing}
+/* a drawing sets its own height from its own width (fit in modem.js); the 340px above stand only until it has drawn */
+.mp-c-depth{cursor:grab}.mp-c-depth:active{cursor:grabbing}
 .mp-marks{margin:2px 0 14px}
 @media (max-width:700px){
   .mp-lane-up{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mp-lane .mp-arr,.mp-end{display:none}
   .mp-lane-down{padding:0}.mp-lane-tag{padding:0}.mp-blk{padding:6px 8px}.mp-blk-s{font-size:.72em}
-  .mp-c-modulation{height:700px}.mp-c-projection{height:640px}.mp-c-stack{height:700px}.mp-c-screen{height:800px}.mp-c-demodulation{height:500px}
-  .mp-c-depth{height:760px}.mp-c-coxeter{height:390px}.mp-c-coil{height:600px}.mp-c-walk{height:390px}.mp-c-stages{height:920px}.mp-panel{padding:10px 8px 4px}
+  .mp-panel{padding:10px 8px 4px}
 }
 
 .mp-toggle{margin:6px 0 0}.mp-toggle button[aria-pressed='true']{outline:2px solid var(--acc);outline-offset:1px}

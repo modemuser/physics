@@ -1,30 +1,11 @@
-% The article, section 1: From E8 to spacetime (paper/OUTLINE.md, section 1). Written 15 Dec from the letter's
-% section (paper/letter/1-e8-to-spacetime.tex), the records and the package's tests; it unfolds the letter with the
-% derivations and says nothing the letter contradicts. Every mark is the record's own status. Rewritten in cadence
-% (procedure rule 10) on 18 Dec: the same claims, with the strings of symbols moved into displays or said in words.
+% The article, section 3: the modem and spacetime (the old section 1 of 15 and 18 Dec without its opening; words of 24 Dec).
 % Tests behind the equations: physics.tests.test_paper (det, complement, null links, modem identities, dictionary),
-% physics.tests.math.e8.test_series_overview (inertia, roots, Coxeter polynomial, clocks), physics.tests.math.e8.test_first_numbers,
+% physics.tests.math.e8.test_series_overview (inertia, roots, Coxeter polynomial), physics.tests.math.e8.test_first_numbers,
 % physics.tests.observer.sheets.test_storeys_below, physics.tests.modem.stack.test_e12_tick, physics.tests.observer.spacetime.test_higher,
 % physics.tests.laws.test_laws (CRY-065, 075, 088, 089, 090, 130, 168).
-\section{From \texorpdfstring{$E_8$}{E8} to spacetime}
+\section{The modem and spacetime}\label{sec:modem}
 
-\paragraph{The sky.} When we look up at the night sky, from wherever we stand, the largest thing we see is the whole sky, and it is also the oldest: looking out is looking back, and the farthest light in every direction, the microwave background, left earliest~\cite{davis2004,planck2020}. Taken seriously, the Big Bang makes the same thing the smallest. Our lines of sight open out towards the whole sky and close in towards one point, both at once~\cite{davis2004,hogg1999}. Turned over, they become parallel lines running from the beginning to now. That turning over is Mercator's projection~\cite{mercator1569,snyder1987,dlmf2026}: it takes the meridians, which meet at the pole, to parallel lines and puts the pole at infinity,
-\[
-u=\sin\theta=\tanh\eta .
-\]
-This work started from that picture; the projection is the heart of what we call the modem. This section builds the modem, and what stands on either side of it, from one diagram.
-
-\paragraph{One distinction.} We start from one distinction, a tick empty or carrying a bit, 0 or 1, and reason upward from it; this is motivation, not proof, and we do not derive the distinction. Below the modem only whole numbers are counted, and the modem turns their ratios into reals. Of $B$ ticks, $E$ are empty and $Q$ carry a bit,
-\[
-E + Q = B \quad\Longrightarrow\quad \alpha + \omega = 1, \qquad \alpha = \frac{E}{B}, \quad \omega = \frac{Q}{B} ,
-\]
-so $\alpha$ is the share of empty ticks and $\omega$ the share of ticks that carry a bit.
-
-We count ticks in four units, each named by a Hebrew letter: the tick, one step of time; the hour, a third of a day; the day, the orders of the tick's three clocks multiplied, after which every root of $E_8$ is back where it started; and the year, the sum of the squared marks of affine $E_8$, one day on each of the four null links of spacetime:
-\[
-\aleph = 1 \text{ tick}, \qquad \gimel = 10 \text{ ticks}, \qquad \daleth = 30 = 2\cdot3\cdot5 \text{ ticks}, \qquad \beth = 120 = 4\daleth \text{ ticks}.
-\]
-None of the four is chosen: the day is the order of the tick on $E_8$, the year a sum over affine $E_8$'s diagram, and the hour the day divided by the clock of three, each computed in section~2. In set theory $\aleph$ and $\beth$ name cardinals; here they do not. What takes the counts beyond arrays of numbers is the reflection group of a root system, which brings its mathematics with it; the rest of this section is that mathematics, read in order.
+So far everything stood on one diagram of nine nodes. This section continues it: to the modem at nine nodes, which reads the rings as waves and the counts as angles, and past nine to spacetime.
 
 \subsection{One diagram, continued node by node}
 
@@ -67,17 +48,17 @@ So the polynomial whose roots are the turn's eigenvalues takes the value $9 - n$
 
 \paragraph{Three regimes, by congruence.} The sign of $9 - n$ sorts the storeys, and Sylvester's law of inertia says how. The leading principal minors of the Cartan matrix in our numbering are the determinants of the smaller storeys. Up to eight nodes every one is positive, so the form is positive definite. At nine nodes the null root
 \[
-\delta = \vartheta + a_9 ,
+\delta_0 = \vartheta + a_9 ,
 \]
 with $\vartheta$ the highest root of $E_8$, is null and perpendicular to everything. The highest root has squared length 2, coefficient 2 at node 8, and product 0 with every simple root of $E_8$ but the last, so
 \[
-\langle\vartheta, a_8\rangle = 1, \qquad \langle\delta, a_i\rangle = 0 \ \ (i \le 8), \qquad \langle \delta, a_9\rangle = -2 + 2 = 0, \qquad \langle\delta,\delta\rangle = 2 - 4 + 2 = 0 .
+\langle\vartheta, a_8\rangle = 1, \qquad \langle\delta_0, a_i\rangle = 0 \ \ (i \le 8), \qquad \langle \delta_0, a_9\rangle = -2 + 2 = 0, \qquad \langle\delta_0,\delta_0\rangle = 2 - 4 + 2 = 0 .
 \]
 The form has one null direction, and its inertia is $(8, 0, 1)$.
 
 From ten nodes on, $E_8$ is unimodular, so every vector of the storey is one vector of $E_8$ plus one of its orthogonal complement, and the complement carries the rest of the form. Take the null root and the simple roots from node 10 on as a basis of that complement, and put
 \[
-\delta' = a_{10} + \delta, \qquad e_1 = a_{11} - \delta, \qquad \langle\delta',\delta'\rangle = 2 - 2 = 0, \qquad \langle\delta,\delta'\rangle = \langle\delta, a_{10}\rangle = -1 .
+\delta' = a_{10} + \delta_0, \qquad e_1 = a_{11} - \delta_0, \qquad \langle\delta',\delta'\rangle = 2 - 2 = 0, \qquad \langle\delta_0,\delta'\rangle = \langle\delta_0, a_{10}\rangle = -1 .
 \]
 The new vector $e_1$ is perpendicular to both and has squared length 2, and with the simple roots from node 12 on it forms a chain. The change of basis has determinant one, and
 \[
@@ -93,15 +74,15 @@ the determinant of the previous paragraph, read through the split.
 \[
 P_9(x) = \frac{(x^2 - 1)(x^3 - 1)(x^5 - 1)}{x - 1} = (x - 1)^2\,\Phi_2(x)\,\Phi_3(x)\,\Phi_5(x),
 \]
-the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. On $E_8$ the turn's eigenvalues have orders dividing 2, 3 or 5, so it closes after a day of thirty steps; the double root at one is a Jordan block along the null root. The turn is a shear: after a day every vector is back where it was in $E_8$ and has moved along the null direction,
+the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. On $E_8$ the turn's eigenvalues have orders dividing 2, 3 or 5, so it closes after a frame of thirty steps; the double root at one is a Jordan block along the null root. The turn is a shear: after a frame every vector is back where it was in $E_8$ and has moved along the null direction,
 \[
-x \mapsto x - \langle x, b\rangle\,\delta ,
+x \mapsto x - \langle x, b\rangle\,\delta_0 ,
 \]
-with $b$ a fixed vector of $E_8$ (section~2) \mk{L CRY-053; C CRY-552}. It never comes round and only counts along the null direction. The roots are infinitely many, and the null root, in Kac's fundamental set with squared length 0, is an imaginary root.
+with $b$ a fixed vector of $E_8$ (section~\ref{sec:tick}) \mk{L CRY-053; C CRY-552}. It never comes round and only counts along the null direction. The roots are infinitely many, and the null root, in Kac's fundamental set with squared length 0, is an imaginary root.
 
 From ten nodes on a further imaginary root has squared length $-2$,
 \[
-\langle 2\delta + a_{10},\ 2\delta + a_{10}\rangle = -2 ,
+\langle 2\delta_0 + a_{10},\ 2\delta_0 + a_{10}\rangle = -2 ,
 \]
 and the polynomial has a Salem factor: one real root $\lambda_n > 1$, its inverse, and the rest on the unit circle~\cite{mcmullen2002} \mk{C ONE-336}. The turn is a boost that stretches by $\lambda_n$ each time. At ten nodes the factor is Lehmer's polynomial~\cite{lehmer1933}; and since a real root above one of the formula has
 \[
@@ -111,13 +92,13 @@ the stretch rises with the storey toward the real root of $x^3 = x + 1$ \mk{C ON
 \begin{center}\small
 \begin{tabular}{lllll}
 \toprule
-$E_8$ & $\det > 0$ & what there is & the holon $\rho$: nine reflections on 240 roots & a crystal \\
+$E_8$ & $\det > 0$ & what there is & the holon: nine reflections on 240 roots & a crystal \\
 $E_9$ & $\det = 0$ & the modem & $u = \omega - \alpha = \sin\theta = \tanh\eta$: counts to a rapidity & a quasicrystal \\
 $E_{12}$ & $\det < 0$ & where it moves & $x^2 + y^2 + z^2 - t^2$ on four null links: Dirac's mass shell & a fluid \\
 \bottomrule
 \end{tabular}
 \end{center}
-Seen from outside, the three are a crystal, a quasicrystal and a fluid. $E_8$'s lattice is a crystal in eight dimensions, and the tick is one of its symmetries, of order thirty, a day, which a lattice allows from six dimensions on~\cite{hiller1985}. On the screen the same tick turns a plane by a fifth of a turn, which no lattice in a plane has: the holons shown there are ordered and never periodic, a quasicrystal, the shadow of the crystal~\cite{debruijn1981,elser1987}. Far off, a five-fold medium is the same in every direction~\cite{hermann1934}: to the observer it is a fluid \mk{C ONE-457}.
+Seen from outside, the three are a crystal, a quasicrystal and a fluid. $E_8$'s lattice is a crystal in eight dimensions, and the tick is one of its symmetries, of order thirty, a frame, which a lattice allows from six dimensions on~\cite{hiller1985}. On the screen the same tick turns a plane by a fifth of a turn, which no lattice in a plane has: the holons shown there are ordered and never periodic, a quasicrystal, the shadow of the crystal~\cite{debruijn1981,elser1987}. Far off, a five-fold medium is the same in every direction~\cite{hermann1934}: to the observer it is a fluid \mk{C ONE-457}.
 
 \paragraph{One function through nine.} The three regimes are one family of roots of one polynomial. A root of the formula other than one satisfies
 \[
@@ -133,7 +114,7 @@ s = i\theta \ \ (n < 9), \qquad s = 0 \ \ (n = 9), \qquad s = \ln\lambda_n \ \ (
 \]
 The continuation is a quarter turn, $\theta \to i\eta$: a sine below nine and a hyperbolic sine above.
 
-\paragraph{The numbers below the holon.} The storeys below $E_8$ build the numbers one at a time. The storey with no node has determinant 1, a Weyl group of order 1, no roots and no clock: the only number it holds is 1 \mk{C ONE-385}. Each storey's clocks are the cyclotomic factors of its Coxeter polynomial, and the real quadratic numbers they hold are read from the cyclotomic fields of those clocks. The golden ratio is first built at the fourth storey, $A_4$, whose turn has order five and whose diagram, with ones on its edges, has the largest eigenvalue
+\paragraph{The numbers below the holon.} The storeys below $E_8$ build the numbers one at a time. The storey with no node has determinant 1, a Weyl group of order 1, no roots and no ring: the only number it holds is 1 \mk{C ONE-385}. Each storey's rings are the cyclotomic factors of its Coxeter polynomial, and the real quadratic numbers they hold are read from the cyclotomic fields of those rings. The golden ratio is first built at the fourth storey, $A_4$, whose turn has order five and whose diagram, with ones on its edges, has the largest eigenvalue
 \[
 \varphi = 2\cos\frac{\pi}{5}, \qquad 2\cos\frac{2\pi}{5} = \varphi - 1 ;
 \]
@@ -141,18 +122,20 @@ the square root of two is first built at the fifth \mk{C ONE-336, ONE-354}. No s
 
 \subsection{The chronon}
 
-The first storey is one root and its opposite: the distinction as a root, which we call a chronon $\chi$. $E_8$ is simply laced, so its Weyl group acts transitively on its roots: every one of its 240 roots is an image of that first one under its reflections~\cite{conway1999,humphreys1990}, and the roots are one orbit \mk{L CRY-036}. Everything $E_8$ holds is the chronon, turned. Section~2 turns it with the tick.
+The first storey is one root and its opposite: the distinction as a root, which we call a chronon. $E_8$ is simply laced, so its Weyl group acts transitively on its roots: every one of its 240 roots is an image of that first one under its reflections~\cite{conway1999,humphreys1990}, and the roots are one orbit \mk{L CRY-036}. Everything $E_8$ holds is the chronon, turned. 
 
 \subsection{The modem at nine nodes}
 
-\paragraph{Two counts a root.} At nine nodes the continued product, the nine reflections of affine $E_8$ in turn, gives the three regimes above and, for every root, its two whole counts over a day: of the thirty ticks, $E$ in which the root leaves no bit and $Q$ in which it leaves one, the same on each ring of the tick, an orbit of the tick on the 240 roots \mk{C CRY-1508}. What stands here we call the modem, a mathematical device that takes counts to what is measured and back, in two parts, each read both ways.
+\paragraph{Two counts a root.} At nine nodes the continued product, the nine reflections of affine $E_8$ in turn, gives the three regimes above and, for every root, its two whole counts over a frame: of the thirty ticks, $n_\alpha$ in which the root leaves no bit and $n_\omega$ in which it leaves one, the same on each orbit of the tick on the 240 roots \mk{C CRY-1508}. What stands here we call the modem, a mathematical device that takes counts to what is measured and back, in two parts, each read both ways.
 
-\paragraph{Modulation.} The three clocks of the tick's polynomial at nine nodes, its cyclotomic factors $\Phi_2$, $\Phi_3$ and $\Phi_5$, are the modem's carriers. A root's bits over the day obey the recurrence of the tick's polynomial and are a steady part plus one part of period 2, one of period 3 and one of period 5, each of mean zero, with no mixed part and nothing else: the parts of period 6, 10, 15 and 30 vanish \mk{L CRY-1649, CRY-1854}. Demodulation reads the four parts back into the bits. Section~2 carries this through.
+\paragraph{Modulation.} The three rings of the tick's polynomial at nine nodes, its cyclotomic factors $\Phi_2$, $\Phi_3$ and $\Phi_5$, are the modem's carriers. A root's bits over the frame obey the recurrence of the tick's polynomial and are a steady part plus one part of period 2, one of period 3 and one of period 5, each of mean zero, with no mixed part and nothing else: the parts of period 6, 10, 15 and 30 vanish \mk{L CRY-1649, CRY-1854}. Demodulation reads the four parts back into the bits. Section~\ref{sec:clocks} has carried this through.
+
+\paragraph{Rings, carriers, clocks.} Three words for three sides. The machine has ticks and rings, and no clock: the tick is the same everywhere. The modem has carriers, the rings read as waves. The observer has clocks, smooth angles whose rate differs from place to place.
 
 % abstract: the modem's rapidity
 \paragraph{Projection: one step, three forms.} The two counts make one number and one step,
 \[
-u = \frac{Q - E}{Q + E} = \omega - \alpha, \quad -1 \le u \le 1; \qquad (1, u), \qquad 1 - u = 2\alpha, \qquad 1 + u = 2\omega :
+u = \frac{n_\omega - n_\alpha}{n_\omega + n_\alpha} = \omega - \alpha, \quad -1 \le u \le 1; \qquad (1, u), \qquad 1 - u = 2\alpha, \qquad 1 + u = 2\omega :
 \]
 one tick of time and $u$ across, whose two null components are twice the shares. These identities hold over any field in which two is not zero, so for rational shares with no real number needed \mk{L CRY-1583}. The series of storeys offers three forms on a plane: the degenerate one of $E_9$, the positive one below it, and the Lorentzian one above,
 \[
@@ -168,7 +151,7 @@ Measured by each, the step reads as a line, a hyperbola or a circle:
 
 On a plane each, the three forms have the determinants of the eighth, ninth and tenth storeys, $9 - n$. The three readings of one step meet in one relation:
 \[
-u = \frac{Q - E}{Q + E} = \omega - \alpha = \sin\theta = \tanh\eta, \qquad \cos\theta = \operatorname{sech}\eta = 2\sqrt{\alpha\omega}, \qquad \cos\theta\cosh\eta = 1 .
+u = \frac{n_\omega - n_\alpha}{n_\omega + n_\alpha} = \omega - \alpha = \sin\theta = \tanh\eta, \qquad \cos\theta = \operatorname{sech}\eta = 2\sqrt{\alpha\omega}, \qquad \cos\theta\cosh\eta = 1 .
 \]
 This is the Gudermannian~\cite{snyder1987,dlmf2026},
 \[
@@ -176,12 +159,12 @@ This is the Gudermannian~\cite{snyder1987,dlmf2026},
 \]
 $\eta$ is the height on Mercator's chart and $\theta$ the latitude, with the pole at infinite height \mk{L CRY-1281, CRY-1312}.
 
-\paragraph{The clock, the ruler and the interval.} On the same step stand three more quantities: the ratio $N$ of the two null components, which section~3 reads as the lapse, a clock's rate; the square $\psi^2$ of one of them, read there as the conformal factor, a ruler's scale; and their product,
+\paragraph{The clock, the ruler and the interval.} On the same step stand three more quantities: the ratio $N$ of the two null components, which section~\ref{sec:gravity} reads as the lapse, a clock's rate; the square $\psi^2$ of one of them, read there as the conformal factor, a ruler's scale; and their product,
 \begin{gather*}
 N = \frac{2\alpha}{2\omega} = \frac{\alpha}{\omega} = \frac{1-u}{1+u} = \frac{1 - \tanh\eta}{1 + \tanh\eta} = e^{-2\eta}, \qquad \psi^2 = (2\omega)^2 = (1+u)^2, \\
 N\psi^2 = (1 - u)(1 + u) = 1 - u^2 = 4\alpha\omega = \cos^2\theta
 \end{gather*}
-\mk{L CRY-1583; C CRY-1508}. In textbook words the lapse is the square of the Doppler factor of the velocity~\cite{snyder1987}, and the product is the step's interval. The clock and the ruler are not two rules laid side by side: both are read off one step, and neither changes without the other. Section~3 reads the two as what a clock and a ruler measure, and names that reading there.
+\mk{L CRY-1583; C CRY-1508}. In textbook words the lapse is the square of the Doppler factor of the velocity~\cite{snyder1987}, and the product is the step's interval. The clock and the ruler are not two rules laid side by side: both are read off one step, and neither changes without the other. Section~\ref{sec:gravity} reads the two as what a clock and a ruler measure, and names that reading there.
 
 \paragraph{Both ways.} A projection usually loses what it projects; this one does not. Each coordinate is a strictly monotone function of the shares,
 \[
@@ -189,7 +172,7 @@ N\psi^2 = (1 - u)(1 + u) = 1 - u^2 = 4\alpha\omega = \cos^2\theta
 \]
 so each of the four coordinates is an order isomorphism of the pairs of shares: a larger share of bits is a larger latitude and a larger rapidity and a smaller lapse, and one measured number gives the counts' ratio back \mk{L CRY-1312, CRY-1584}. Up from two positive whole counts,
 \[
-u = \frac{Q - E}{E + Q}, \qquad N = \frac{E}{Q}, \qquad \psi^2 = \Big(\frac{2Q}{E + Q}\Big)^2, \qquad \theta = \arcsin u, \qquad \eta = \tfrac12\ln\frac{Q}{E}
+u = \frac{n_\omega - n_\alpha}{n_\alpha + n_\omega}, \qquad N = \frac{n_\alpha}{n_\omega}, \qquad \psi^2 = \Big(\frac{2n_\omega}{n_\alpha + n_\omega}\Big)^2, \qquad \theta = \arcsin u, \qquad \eta = \tfrac12\ln\frac{n_\omega}{n_\alpha}
 \]
 \mk{L CRY-1584}. The statements are for shares strictly between 0 and 1.
 
@@ -211,7 +194,7 @@ u_{12} = \frac{u_1 + u_2}{1 + u_1 u_2}, \qquad N_{12} = N_1 N_2, \qquad \frac{N_
 \]
 velocities compose by Einstein's rule~\cite{einstein1905b}, clock rates multiply, and a ratio of clocks chains \mk{L CRY-1352, CRY-1356}.
 
-\paragraph{An example, and where the transcendentals enter.} The tick counts of a day are whole, so $u$ is a fraction. The product of the shares is two ninths exactly when the step is a third either way,
+\paragraph{An example, and where the transcendentals enter.} The tick counts of a frame are whole, so $u$ is a fraction. The product of the shares is two ninths exactly when the step is a third either way,
 \[
 \alpha\omega = \tfrac29 \iff u = \pm\tfrac13
 \]
@@ -221,11 +204,11 @@ u = \tfrac13, \qquad N = \tfrac12, \qquad e^{2\eta} = \frac{1 + u}{1 - u} = 2, \
 \]
 In general $e^{2\eta}$ is a fraction for every fractional step, so $e$ is a base, never a value; light, a step of one, sits at the pole; and $\ln 2$ and $\pi$ appear here, at the projection, and on no storey below it \mk{C ONE-354}.
 
-\paragraph{The projection is not a reflection.} The storey function above continues the Coxeter polynomial through nine as an angle below and a rapidity above, a quarter turn. That is a different pairing of circle and hyperbola from Mercator's, and Mercator's functions of the shares do not come out of it \mk{C CRY-1508}: they are the observer's reading of the step. Nor are a root's two counts the two null coordinates of $E_{10}$: the reflection in node 10 exchanges $\delta$ and $\delta'$, and so swaps the two null coordinates of any vector \mk{L CRY-1600}, but under the ten reflections a root's pair of null coordinates does not follow its counts \mk{C CRY-1510}. The step is a vector of a plane of its own, not of these lattices.
+\paragraph{The projection is not a reflection.} The storey function above continues the Coxeter polynomial through nine as an angle below and a rapidity above, a quarter turn. That is a different pairing of circle and hyperbola from Mercator's, and Mercator's functions of the shares do not come out of it \mk{C CRY-1508}: they are the observer's reading of the step. Nor are a root's two counts the two null coordinates of $E_{10}$: the reflection in node 10 exchanges $\delta_0$ and $\delta'$, and so swaps the two null coordinates of any vector \mk{L CRY-1600}, but under the ten reflections a root's pair of null coordinates does not follow its counts \mk{C CRY-1510}. The step is a vector of a plane of its own, not of these lattices.
 
 \subsection{The three sides}\label{sec:three-sides}
 
-What has been built so far is said from three sides. \emph{The machine} is $E_8$, with its roots, its reflections and the tick: it runs on the algebra alone and names nothing. \emph{The modem} is $E_9$: it translates between counts and what is measured, by modulation and projection, and names nothing either. \emph{The observer} stands at $E_{10}$ to $E_{12}$, where the form is Lorentzian and spacetime is the part of the twelfth storey perpendicular to $E_8$: it names what it sees. Between the modem and the observer stands the dictionary, one part of the package, the code whose functions and tests hold every claim here: it maps each name the observer gives onto roots of $E_8$ and their relations. A cell that begins with \emph{target} names a target not yet reached, whose test fails and states it; each group's mark names the records of its rows. The table's symbols are these:
+What has been built so far is said from three sides. \emph{The machine} is $E_8$, with its roots, its reflections and the tick: it runs on the algebra alone and is to name nothing. \emph{The modem} is $E_9$: it translates between counts and what is measured, by modulation and projection, and is to name nothing either. Both are targets, not yet whole. \emph{The observer} stands at $E_{10}$ to $E_{12}$, where the form is Lorentzian and spacetime is the part of the twelfth storey perpendicular to $E_8$: it names what it sees. Between the modem and the observer stands the dictionary, one part of the package, the code whose functions and tests hold every claim here: it maps each name the observer gives onto roots of $E_8$ and their relations. A cell that begins with \emph{target} names a target not yet reached, whose test fails and states it; each group's mark names the records of its rows. The table's symbols are these:
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -234,7 +217,7 @@ $W(E_8)$, $Q(E_8)$ & its Weyl group and its root lattice \\
 $\lambda_n$ & the stretch of $E_n$'s Coxeter element \\
 $\Sigma$ & the tick's inflation of the screen \\
 $\Omega$ & the generator of a meeting of two \\
-$Q = T_3 + Y$ & a charge, from the weak isospin $T_3$ and the hypercharge $Y$ of section~2 \\
+$Q = T_3 + Y$ & a charge, from the weak isospin $T_3$ and the hypercharge $Y$ of section~\ref{sec:tick} \\
 BDF & Boyle, Dickens and Flicker~\cite{boyle2020} \\
 \bottomrule
 \end{tabular}
@@ -250,21 +233,21 @@ BDF & Boyle, Dickens and Flicker~\cite{boyle2020} \\
 \multicolumn{4}{@{}p{0.96\linewidth}@{}}{\itshape what the storey is \mk{L CRY-1346, CRY-1437, CRY-035, CRY-036; C ONE-336, ONE-457, ONE-459}} \\
 storey & $E_8$, the holon: one frame & $E_9$, the stack of frames & $E_{10}$ to $E_{12}$; spacetime at $E_{12}$ \\
 determinant & $\det C={1}$: unimodular & $\det C={0}$ & $\det C=9-n$: ${-1}$ at $E_{10}$, ${-3}$ at $E_{12}$ \\
-form & positive definite, inertia $({8},{0},{0})$ & degenerate, inertia $({8},{0},{1})$; $\delta^2=0$ & Lorentzian $(n-1,1)$; the complement of $E_8$ at $E_{12}$: $({3},{1})$ \\
-geometry & a sphere: the roots on one shell & flat: Euclidean, $\delta$ the null direction & hyperbolic: $E_{10}$'s chamber of finite volume \\
-roots & ${240}$, finite & infinite; $\delta$ imaginary, norm $0$ & infinite; imaginary roots of norm $-2$ \\
-symmetry & $W(E_8)$, finite: $|W|={696729600}$ & the affine group $W(E_8)\ltimes Q(E_8)$: translations along $\delta$ & a hyperbolic Coxeter group, growing as the triangle group of $\{n-3,3\}$ ($E_{10}$: $\{7,3\}$)~\cite{kellerhals2022} \\
+form & positive definite, inertia $({8},{0},{0})$ & degenerate, inertia $({8},{0},{1})$; $\delta_0^2=0$ & Lorentzian $(n-1,1)$; the complement of $E_8$ at $E_{12}$: $({3},{1})$ \\
+geometry & a sphere: the roots on one shell & flat: Euclidean, $\delta_0$ the null direction & hyperbolic: $E_{10}$'s chamber of finite volume \\
+roots & ${240}$, finite & infinite; $\delta_0$ imaginary, norm $0$ & infinite; imaginary roots of norm $-2$ \\
+symmetry & $W(E_8)$, finite: $|W|={696729600}$ & the affine group $W(E_8)\ltimes Q(E_8)$: translations along $\delta_0$ & a hyperbolic Coxeter group, growing as the triangle group of $\{n-3,3\}$ ($E_{10}$: $\{7,3\}$)~\cite{kellerhals2022} \\
 algebra & $E_8$'s, of dimension ${248}$; Killing $=2h^\vee(\cdot|\cdot)$ & affine Kac--Moody with its central term; the level-one module, central charge ${8}$~\cite{frenkel1980} & \emph{target:} hyperbolic Kac--Moody ($E_{10}$): its root multiplicities \\
 \multicolumn{4}{@{}p{0.96\linewidth}@{}}{\itshape how the tick moves \mk{L CRY-053, CRY-1436, CRY-1633; C CRY-1277, ONE-449, ONE-459, ONE-466}} \\
-tick & the nine reflections on $E_8$: a turn of order $\daleth={30}$, the clocks' $2\cdot3\cdot5$: it loops & a shear along $\delta$: a straight line & a boost: a hyperbola, stretched by $\lambda_n$ \\
-eigenvalues & $(x-1)(x+1)\Phi_3\Phi_5$: a still line and clocks of $2,3,5$ & $(x-1)^2\Phi_2\Phi_3\Phi_5$: a Jordan block on $\delta$ & Salem: $\lambda_n>1$, $1/\lambda_n$, the rest on the unit circle \\
-growth & none: the group is finite & polynomial: a day's power moves every vector along $\delta$, linearly & exponential: Salem per wall crossed, Pisot per layer completed~\cite{boyle2020} \\
-time & ticks, $\daleth={30}$ a day; a tick empty or a bit & frames stacked along $\delta$ (levels $a+n\delta$), a frame a day & proper time and clocks, continuous \\
-arrow & none in the rules: each runs back (Loschmidt~\cite{loschmidt1876}), no state held & \emph{target:} the stack only grows along $\delta$ & the observer's arrow: coarse-grained counts rise from the start \\
+tick & the nine reflections on $E_8$: a turn of order ${30}$, its rings' $2\cdot3\cdot5$: it loops & a shear along $\delta_0$: a straight line & a boost: a hyperbola, stretched by $\lambda_n$ \\
+eigenvalues & $(x-1)(x+1)\Phi_3\Phi_5$: a still line and rings of $2,3,5$ & $(x-1)^2\Phi_2\Phi_3\Phi_5$: a Jordan block on $\delta_0$ & Salem: $\lambda_n>1$, $1/\lambda_n$, the rest on the unit circle \\
+growth & none: the group is finite & polynomial: a frame's power moves every vector along $\delta_0$, linearly & exponential: Salem per wall crossed, Pisot per layer completed~\cite{boyle2020} \\
+time & ticks, ${30}$ a frame; a tick empty or a bit & frames stacked along $\delta_0$ (levels $a+n\delta_0$), one level a frame & proper time and clocks, continuous \\
+arrow & none in the rules: each runs back (Loschmidt~\cite{loschmidt1876}), no state held & \emph{target:} the stack only grows along $\delta_0$ & the observer's arrow: coarse-grained counts rise from the start \\
 \multicolumn{4}{@{}l}{\itshape numbers and counting \mk{L CRY-1583, CRY-1649; C CRY-1508, ONE-336, ONE-354}} \\
-numbers & whole numbers and fractions; the clocks' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five & $\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals & Salem numbers: $\lambda_{10}$ Lehmer's, of degree ${10}$; rising to the plastic number~\cite{lehmer1933} \\
+numbers & whole numbers and fractions; the rings' fields: $\sqrt{-3}$ at three, $\sqrt5$ at five & $\pi$ and logarithms: $\theta=\arcsin u$, $\eta=\operatorname{artanh}u$; the reals & Salem numbers: $\lambda_{10}$ Lehmer's, of degree ${10}$; rising to the plastic number~\cite{lehmer1933} \\
 counting & shares $\alpha,\omega$, $\alpha+\omega=1$ & $u=\omega-\alpha=\sin\theta=\tanh\eta$ & rapidity $\eta$, velocity $\tanh\eta$; the step $\ln\lambda_{12}$ \\
-information & bits: a root a word of $\daleth$ bits & modulation and demodulation: bits $\leftrightarrow$ waves (steady $+$ clocks $2,3,5$) & measured quantities \\
+information & bits: a root a word of $30$ bits & modulation and demodulation: bits $\leftrightarrow$ waves (steady $+$ carriers $2,3,5$) & measured quantities \\
 discrete or continuous & discrete & discrete counts on one continuous line & \emph{target:} continuous: the full Lorentz group \\
 measure & counting & length along the line: rapidities add & \emph{target:} hyperbolic volume \\
 \multicolumn{4}{@{}p{0.96\linewidth}@{}}{\itshape how it is arranged \mk{C ONE-457, ONE-458, ONE-459; D ONE-461, ONE-462}} \\
@@ -273,9 +256,9 @@ order & periodic & ordered, never periodic, self-similar under $\varphi$ & isotr
 holography & each holon carries the whole: its ${240}$ chronons are its edges & the screen: the area bound holds to $n = 159$ (fails from $160$), each leg of the bracket an isometry, Cardy's growth~\cite{thooft1993,susskind1995} & the bulk, hyperbolic, its boundary the screen~\cite{boyle2020} \\
 projection & --- & the modem's map, $u=\sin\theta=\tanh\eta$: BDF's global coordinate & a shift of depth: BDF's discrete Weyl transformation \\
 \multicolumn{4}{@{}p{0.96\linewidth}@{}}{\itshape what lives there and how it reads \mk{L CRY-096, CRY-130, CRY-1637; C ONE-453, ONE-454, ONE-456, ONE-465}} \\
-lives there & the holon: chronon, quark, electron, nucleon, one root each & the waves, the projection, the screen & spacetime $(3,1)$: bodies, light paths, horizons \\
+lives there & the holon: chronons; each half of a quark or an electron is one root & the waves, the projection, the screen & spacetime $(3,1)$: bodies, light paths, horizons \\
 light & $\pm u_2$, two opposite roots: the $W^+$ and $W^-$ halves in opposite phase, a bit every tick & $\nu=\tfrac12$ a tick; at the flat place $\alpha=\omega=\tfrac12$ its speed $N/\psi^2=1$ & null rays at $c$ \\
-charge & an invariant of a root: hypercharge on the steady clock & the depth on the screen, $6Y\bmod 5$ & measured charges, $Q=T_3+Y$, conserved \\
+charge & an invariant of a root: hypercharge on the steady part & the depth on the screen, $6Y\bmod 5$ & measured charges, $Q=T_3+Y$, conserved \\
 state & discrete, reversible, stateless & amplitudes; the meeting $U=e^{i\theta\Omega}$, unitary & readings and probabilities: Born's squares~\cite{born1926} \\
 names & \emph{target:} none & \emph{target:} none: it translates & the observer's names, from the dictionary \\
 laws & algebra: Jacobi, the Weyl group, the bracket & Fourier and projection: the carriers, Mercator, the levels & \emph{target:} Einstein, Newton, Dirac, Schr\"odinger; the fluids' closure \\
@@ -287,27 +270,17 @@ data & the package's exact numbers & \emph{target:} none: no measured table & th
 
 \paragraph{The dictionary.} The machine's modules carry roots and their relations; the observer's carry the names physics gives. The dictionary is where the two meet, and it is tested against the measured tables: the charges of every named root are the Particle Data Group's, the root counts and hypercharges per name are Slansky's, and the weak isospin is the root's product with the root $u_2$, halved \mk{C ONE-464}. That the machine and the modem name nothing is itself a target, the two \emph{target} cells of the names row: today some of their modules still read a name, and the dictionary still lacks names and readings the observer uses, which its tests list one by one \mk{C ONE-464}.
 
-\paragraph{$\pi$ is the modem's number.} Below the modem only whole numbers are counted. The machine's numbers are whole numbers, their fractions, and the algebraic numbers of its clocks: the clock of three brings $\sqrt{-3}$, the clock of five brings the square root of five and with it the golden ratio. No storey builds $\pi$, $e$ or $\ln 2$ \mk{C ONE-336, ONE-354}. They first appear at the modem, which reads the step, a fraction, as an angle and as a rapidity, with light at the pole:
+\paragraph{$\pi$ is the modem's number.} Below the modem only whole numbers are counted. The machine's numbers are whole numbers, their fractions, and the algebraic numbers of its rings: the ring of three brings $\sqrt{-3}$, the ring of five brings the square root of five and with it the golden ratio. $\pi$, $e$ and $\ln 2$ first appear at the modem \mk{C ONE-336, ONE-354}, which reads the step, a fraction, as an angle and as a rapidity, with light at the pole:
 \[
 \theta = \arcsin u, \qquad \eta = \operatorname{artanh} u = \tfrac12\ln\frac{1+u}{1-u}, \qquad \theta_{\text{light}} = \frac\pi2
 \]
 \mk{L CRY-1583; C CRY-1508}. The observer's own numbers are the Salem numbers of the storeys' stretches: at ten nodes Lehmer's number, of degree 10, the smallest Salem number known~\cite{lehmer1933}, rising with the storey towards the plastic number, the real root of $x^3 = x + 1$ \mk{C CRY-1277, ONE-336}.
 
-\paragraph{From discrete to continuous: a loop, a line, a hyperbola.} The tick acts on each side differently. On $E_8$ the tick $w$ has the characteristic polynomial
-\[
-(x-1)(x+1)\,\Phi_3(x)\,\Phi_5(x), \qquad w^{\daleth} = 1 :
-\]
-a still line and clocks of two, three and five, so every root comes back after a day, a loop \mk{L CRY-053, CRY-1633}. The tick is not $E_8$'s Coxeter element, whose polynomial is $\Phi_{30}$: that is $c' = s_\vartheta w$, the eight reflections \mk{C ONE-466}.
+\paragraph{From discrete to continuous: a loop, a line, a hyperbola.} The tick acts on each side differently, as the three regimes of the storeys do (section~\ref{sec:modem}). On $E_8$ every root comes back after a frame, a loop \mk{L CRY-053, CRY-1633}; on $E_9$ a frame moves each root along the null root by a whole amount of its own, a straight line \mk{L CRY-1436; C CRY-1277}; from ten nodes on the Coxeter element is a boost, a hyperbola \mk{C CRY-1277}. The tick is not $E_8$'s Coxeter element, whose polynomial is $\Phi_{30}$: that is $c' = s_\vartheta\aleph$, eight reflections \mk{C ONE-466}. A loop closes, a line counts, a hyperbola grows: discrete on the machine's side, discrete counts on one continuous line at the modem, continuous for the observer, whose full Lorentz group is a target \mk{C CRY-1508}.
 
-On $E_9$ the tick's polynomial has the factor $x - 1$ squared, a Jordan block: a day is the identity plus a shear along the null root,
+\paragraph{Order is lost one kind at a step.} From crystal to quasicrystal to fluid, as said above. Each holon's depth on the screen is its class among five, read in spacetime from its hypercharge $Y$; the layered screen is exactly the vertex set of a Penrose rhombus tiling, de Bruijn's pentagrid~\cite{debruijn1981}, and the tick's $\Sigma$ is its inflation, by the golden ratio \mk{C ONE-458}:
 \[
-(x-1)^2\,\Phi_2\Phi_3\Phi_5, \qquad w^{\daleth k} = 1 + k\,(w^{\daleth} - 1),
-\]
-so each root moves along the null root by a whole amount of its own each day, a straight line \mk{L CRY-1436; C CRY-1277}. From ten nodes on the Coxeter element is a boost that stretches by $\lambda_n > 1$ and shrinks by its inverse, a hyperbola \mk{C CRY-1277}. A loop closes, a line counts, a hyperbola grows: discrete on the machine's side, discrete counts on one continuous line at the modem, continuous for the observer, whose full Lorentz group is a target \mk{C CRY-1508}.
-
-\paragraph{Order is lost one kind at a step.} $E_8$'s lattice is a crystal in eight dimensions, periodic, and the tick, of order a day, is one of its symmetries, which a lattice allows from six dimensions on~\cite{hiller1985}. On the screen the same tick turns a plane by a fifth of a turn, which no lattice in a plane has: the holons shown there are ordered and never periodic, a quasicrystal. Each holon's depth on the screen is its class among five, read in spacetime from its hypercharge $Y$; the layered screen is exactly the vertex set of a Penrose rhombus tiling, de Bruijn's pentagrid~\cite{debruijn1981}, and the tick's $\Sigma$ is its inflation, by the golden ratio \mk{C ONE-458}:
-\[
-\text{depth} = 6Y \bmod 5, \qquad \Sigma = 1 + w + w^{-1} .
+\text{depth} = 6Y \bmod 5, \qquad \Sigma = 1 + \aleph + \aleph^{-1} .
 \]
 In three dimensions (the two screen axes and depths one to four) and time, edges of length $\sqrt{2/5}$ join consecutive depths by one chronon shadow and tile the layers cleanly with thick and thin Penrose rhombi in area and count ratio $\varphi$ \mk{C ONE-458}. The thirty-fold screen of Petrie's rings, a cyclotomic model set, belongs to $c'$, not to the tick: our tick's screen is the five-fold one \mk{C ONE-466}. Far off, a five-fold medium is the same in every direction~\cite{hermann1934}, and to the observer the chronons seen on the screen are a gas: free when nothing meets, and with the meetings of $E_9$'s bracket Boltzmann's count rises to Gibbs's equilibrium \mk{D ONE-461, ONE-462}. Periodicity goes first, at the modem; order itself goes next, for the observer, who keeps isotropy and statistics. A perfect fluid, with Euler's closure, is not yet reached \mk{D ONE-461, ONE-462}.
 
@@ -329,7 +302,7 @@ with $\Omega$ the split Casimir of $E_9$'s bracket and $\theta$ the meeting's an
 
 \paragraph{One null direction a node.} Each node past nine adds one null direction to what stands perpendicular to $E_8$. Define the links
 \[
-n_1 = -\delta, \qquad n_j = n_{j-1} - a_{8+j} \quad (j = 2, \dots, n - 8), \qquad n_2 = -\delta' .
+n_1 = -\delta_0, \qquad n_j = n_{j-1} - a_{8+j} \quad (j = 2, \dots, n - 8), \qquad n_2 = -\delta' .
 \]
 They are perpendicular to $E_8$, since the null root is and the simple roots from node 10 on do not touch nodes 1 to 8. By induction they are null with all mutual products $-1$: each link meets the next simple root only through the node before it (through the null root's $a_9$ for the second link), so
 \begin{gather*}
@@ -376,42 +349,42 @@ for which a link is null \mk{L CRY-665}. One property is twelve's alone among th
 \langle\kappa_c, \kappa_c\rangle = \frac{12 - n}{n - 5} .
 \]
 
-\paragraph{The tick on $E_{12}$.} The tick of section~2, the nine reflections of affine $E_8$, is written $w$, lowercase as one element of a group is: it belongs to the Weyl group $\mathcal W$ of $E_9$, Weyl's letter for the group. It extends to the twelfth storey, the holon's lattice beside the lattice of the links, as one isometry for each link:
+\paragraph{The tick on $E_{12}$.} The tick $\aleph$ of section~\ref{sec:tick} belongs to the Weyl group $\mathcal W$ of $E_9$. It extends to the twelfth storey, the holon's lattice beside the lattice of the links, as one isometry for each link:
 \[
 E_{12} = E_8 \oplus L_4 .
 \]
 
 In the split basis a vector is a root of $E_8$ in root coordinates and a place in link coordinates, $(A, c)$. With $e_j$ the unit vector of link $j$ and $\mathbf 1$ the vector of ones, the tick on that link is
 \begin{gather*}
-T_j = \begin{pmatrix} w & \vartheta\,(\mathbf 1 - e_j)^T \\ e_j\,\vartheta^T C_8\, w & I + e_j\,(\mathbf 1 - e_j)^T \end{pmatrix}, \\
-T_j\, n_j = n_j, \qquad T_j\, n_k = n_k + n_j + \vartheta \quad (k \ne j), \qquad T_j A = wA + \langle wA, \vartheta\rangle\, n_j
+T_j = \begin{pmatrix} \aleph & \vartheta\,(\mathbf 1 - e_j)^T \\ e_j\,\vartheta^T C_8\, \aleph & I + e_j\,(\mathbf 1 - e_j)^T \end{pmatrix}, \\
+T_j\, n_j = n_j, \qquad T_j\, n_k = n_k + n_j + \vartheta \quad (k \ne j), \qquad T_j A = \aleph A + \langle \aleph A, \vartheta\rangle\, n_j
 \end{gather*}
 \mk{L CRY-1057; C ONE-235}.
 
 That it keeps the twelfth storey's form is a short check. Write $g$ for the root's meeting with the highest root after the turn. The tick keeps $E_8$'s form and each link is null and perpendicular to $E_8$; so on the holon, on the links (two other links, distinct) and across,
 \begin{gather*}
-g = \langle wA, \vartheta\rangle, \qquad \langle wA + g\,n_j,\ wA + g\,n_j\rangle = \langle A, A\rangle, \\
+g = \langle \aleph A, \vartheta\rangle, \qquad \langle \aleph A + g\,n_j,\ \aleph A + g\,n_j\rangle = \langle A, A\rangle, \\
 \langle n_k + n_j + \vartheta,\ n_k + n_j + \vartheta\rangle = 0 + 0 + 2 - 2 = 0, \qquad \langle n_k + n_j + \vartheta,\ n_j\rangle = -1, \\
 \langle n_k + n_j + \vartheta,\ n_l + n_j + \vartheta\rangle = -3 + 2 = -1, \\
-\langle wA + g\,n_j,\ n_k + n_j + \vartheta\rangle = g - g = 0, \qquad \langle wA + g\,n_j,\ n_j\rangle = 0 .
+\langle \aleph A + g\,n_j,\ n_k + n_j + \vartheta\rangle = g - g = 0, \qquad \langle \aleph A + g\,n_j,\ n_j\rangle = 0 .
 \end{gather*}
 At a place the tick moves root and place together, where $s$ is the sum of the other three coordinates:
 \[
-(A, c) \;\mapsto\; \big(wA + s\,\vartheta,\ \ c + (g + s)\,e_j\big), \qquad s = \sum_{k \ne j} c_k :
+(A, c) \;\mapsto\; \big(\aleph A + s\,\vartheta,\ \ c + (g + s)\,e_j\big), \qquad s = \sum_{k \ne j} c_k :
 \]
 where a chronon is feeds back into what it is.
 
 On the same vectors one tick keeps three forms, each its own and not the next one's:
 \begin{alignat*}{2}
-&w &\quad& \text{keeps } E_8\text{'s form};\\
-&(A, c) \mapsto (wA,\ c + g\,e_j) && \text{keeps } E_8 \text{ with four mutually perpendicular null links};\\
+&\aleph &\quad& \text{keeps } E_8\text{'s form};\\
+&(A, c) \mapsto (\aleph A,\ c + g\,e_j) && \text{keeps } E_8 \text{ with four mutually perpendicular null links};\\
 &T_j && \text{keeps } E_{12}\text{'s form, where the links pair with each other}.
 \end{alignat*}
-The middle one is the restriction, with the highest root and the shear removed: four stacks of $E_9$ side by side, a stack being $E_9$'s roots $a + n\delta$, the roots of $E_8$ repeated on every level, one frame a level. Neither corner alone keeps the twelfth storey's form, and the full tick, laid on the links in turn, stretches by the twelfth storey's Salem number $\lambda_{12}$ a tick: the restriction removes exactly this stretch \mk{C ONE-236, ONE-237}.
+The middle one is the restriction, with the highest root and the shear removed: four stacks of $E_9$ side by side, a stack being $E_9$'s roots $a + n\delta_0$, the roots of $E_8$ repeated on every level, one frame a level. Neither corner alone keeps the twelfth storey's form, and the full tick, laid on the links in turn, stretches by the twelfth storey's Salem number $\lambda_{12}$ a tick: the restriction removes exactly this stretch \mk{C ONE-236, ONE-237}.
 
 \paragraph{Running back.} Laid on the links in turn, link $t \bmod 4$ at tick $t$, the restriction is the screen of chronons,
 \[
-(A, c, t) \;\mapsto\; \big(wA,\ c + g\,e_{t \bmod 4},\ t + 1\big),
+(A, c, t) \;\mapsto\; \big(\aleph A,\ c + g\,e_{t \bmod 4},\ t + 1\big),
 \]
 with chronons on one pixel meeting by a rule: they turn, annihilate to light, pass the bit or fuse. The bit $g$ is odd in the root, so charge conjugation $C$, the root taken to its opposite, negates every hop, and so does parity $P$, every place taken through the centre. Their product commutes with the step for every meeting rule, while each alone does not:
 \[
@@ -426,25 +399,25 @@ fails.
 \paragraph{The screen's own reversal.} The screen's own reversal is
 \begin{gather*}
 \Theta: (A, c, t) \mapsto (\epsilon\,\iota_0 A,\ Mc,\ -t), \qquad (Mc)_{3-j} = \epsilon\,c_j, \qquad \epsilon = \pm1, \\
-\iota_0\,w\,\iota_0 = w^{-1}, \qquad w\,\iota_0\vartheta = -\vartheta,
+\iota_0\,\aleph\,\iota_0 = \aleph^{-1}, \qquad \aleph\,\iota_0\vartheta = -\vartheta,
 \end{gather*}
 with the meeting of the present tick taken first: of the sixty elements of the Weyl group that invert the tick, only $\pm\iota_0$ keep the hop. Then for every screen $S$ under the free hop, the turning meeting and annihilation to light,
 \[
 \Theta(\mathrm{unstep}^n S) = \mathrm{step}^n\,\Theta(S), \qquad \Theta^2 = 1, \qquad CPT = CP\,\Theta .
 \]
-On the electron's root $e$ the reversal is minus one, $\iota_0 e = -e$: an electron run back is a positron run forward, the links' order reversed in place of parity. But $\iota_0$ keeps the weak isospin, so no reversal negates every charge; and fusion and passing the bit do not run back, so on them the screen keeps $CP$ and breaks $T$, where nature breaks both alike~\cite{angelopoulos1998}; these stay expected failures (section~6) \mk{C ONE-446}.
+On the electron's root $e$ the reversal is minus one, $\iota_0 e = -e$: an electron run back is a positron run forward, the links' order reversed in place of parity. But $\iota_0$ keeps the weak isospin, so no reversal negates every charge; and fusion and passing the bit do not run back, so on them the screen keeps $CP$ and breaks $T$, where nature breaks both alike~\cite{angelopoulos1998}; these stay expected failures (section~\ref{sec:put-in}) \mk{C ONE-446}.
 
 \paragraph{Rule by rule.} Let $R$ be the meeting rule on the tick's boundary and $\Theta_0$ the reversal of the hop alone. The step runs back exactly when the rule is its own reversal. Passing's reversal reads the bit about to hop and passes in the tick's inverse image of the highest root, since the reversal takes the highest root there:
 \[
-\Theta_0R\,\Theta_0 = R, \qquad \iota_0\vartheta = -w^{-1}\vartheta, \qquad v_0 = \vartheta + w^{-1}\vartheta .
+\Theta_0R\,\Theta_0 = R, \qquad \iota_0\vartheta = -\aleph^{-1}\vartheta, \qquad v_0 = \vartheta + \aleph^{-1}\vartheta .
 \]
 Each of the two rules has one variant that the reversal forces and that runs back with $CP$: passing in $v_0$, a $d$ quark's root, and fusion that also splits. Since $C = -1$ is central in $W(E_8)$, no rule built from it breaks $CP$ \mk{C ONE-447}.
 
 Over every rule of motion tested five break $CPT$, each naming its rule: annihilation and fusion, the modem's merge of places, radiation's headings, which read the order in which two places were added, and passing in the highest root on the screen \mk{C ONE-448}.
 
-\paragraph{The arrow, the clock and the energy of the screen.} From the source, all 240 roots on one pixel, the rules that run back give an arrow both ways from the start, undone exactly by Loschmidt's reversal~\cite{loschmidt1876} and returning every sixty ticks \mk{C ONE-449}. The screen's clock counts sixty, the least common multiple of the four links and the day, not the day. Its state is the chronons' but in three places: the absolute tick of a fusion, the full hop's past and the universe's events. Noether's energy~\cite{noether1918} is kept by the hop and turning only \mk{C ONE-450}:
+\paragraph{The arrow, the clock and the energy of the screen.} From the source, all 240 roots on one pixel, the rules that run back give an arrow both ways from the start, undone exactly by Loschmidt's reversal~\cite{loschmidt1876} and returning every sixty ticks \mk{C ONE-449}. The screen comes back after sixty ticks, the least common multiple of the four links and the frame, not the frame. Its state is the chronons' but in three places: the absolute tick of a fusion, the full hop's past and the universe's events. Noether's energy~\cite{noether1918} is kept by the hop and turning only \mk{C ONE-450}:
 \[
-t \bmod 60, \qquad 60 = \operatorname{lcm}(4, \daleth), \qquad \sum_a\sum_s\langle w^sa, \vartheta\rangle^2 .
+t \bmod 60, \qquad 60 = \operatorname{lcm}(4, 30), \qquad \sum_a\sum_s\langle \aleph^sa, \vartheta\rangle^2 .
 \]
 The one table that tells a neutral root from its opposite is the positive system's, and keeps $CP$ \mk{C ONE-451}.
 
@@ -452,11 +425,11 @@ The one table that tells a neutral root from its opposite is the positive system
 \[
 M: (a, b) \mapsto (a', b'), \qquad M^2 = 1 \ \text{ or } \ \iota_0M\iota_0 = M^{-1}, \qquad a' + b' = a + b .
 \]
-Every such map is one to one on the opposite pairs $(a, -a)$. The light states are two, $\pm(u_2, -u_2)$, with $u_2$ the root of the tick's ring of two, $wu_2 = -u_2$, the only roots that move at light's speed on the screen. So at most one of the electron's five opposite pairs at rest goes to two lights, and Dirac's annihilation~\cite{dirac1930} of every pair is out of reach for every such map; the screen's rule reaches it through a hidden root.
+Every such map is one to one on the opposite pairs $(a, -a)$. The light states are two, $\pm(u_2, -u_2)$, with $u_2$ the root of the tick's ring of two, $\aleph u_2 = -u_2$, the only roots that move at light's speed on the screen. This is a statement about hops, one every tick; in the squares of section~\ref{sec:masses} the same two roots have no momentum, and the two readings are not yet one. So at most one of the electron's five opposite pairs at rest goes to two lights, and Dirac's annihilation~\cite{dirac1930} of every pair is out of reach for every such map; the screen's rule reaches it through a hidden root.
 
 \paragraph{Pair creation.} Of $11\,731$ candidates of the form
 \[
-M_h(a, b) = (ha, hb), \qquad h(a + b) = a + b, \qquad h \in \{\, s_v,\ s_ps_q,\ w^k,\ \pm\iota_0 s_v,\ \pm\iota_0 s_ps_q,\ \pm\iota_0 \,\},
+M_h(a, b) = (ha, hb), \qquad h(a + b) = a + b, \qquad h \in \{\, s_v,\ s_ps_q,\ \aleph^k,\ \pm\iota_0 s_v,\ \pm\iota_0 s_ps_q,\ \pm\iota_0 \,\},
 \]
 with $s_v$ the reflection in a root and $s_ps_q$ two commuting ones, $7891$ keep $CPT$, and 24 of them, those with $h = \pm\iota_0s_ps_q$, run the cycle
 \[
@@ -467,11 +440,11 @@ Breit and Wheeler's pair creation~\cite{breit1934,adam2021} and its annihilation
 \Pi(a, b) = (a + b,\ \text{nothing}) .
 \]
 
-\paragraph{The bits are the root.} A chronon's thirty bits are its root written out, a matrix of rank 8, so they add no room. Its energy, weighed through Parseval's identity of section~2 with the projections $P_d$ on the tick's clocks of period $d$, is 30 on light and 6 on the electron:
+\paragraph{The bits are the root.} A chronon's thirty bits are its root written out, a matrix of rank 8, so they add no room. Its energy, weighed through Parseval's identity of section~\ref{sec:clocks} with the projections $P_d$ on the tick's rings of period $d$, is 30 on light and 6 on the electron:
 \[
-b_s = \langle w^{s+1}a, \vartheta\rangle, \qquad \sum_s b_s^2 = |P_1a|^2 + 15|P_2a|^2 + 10|P_3a|^2 + 6|P_5a|^2 .
+b_s = \langle \aleph^{s+1}a, \vartheta\rangle, \qquad \sum_s b_s^2 = |P_1a|^2 + 15|P_2a|^2 + 10|P_3a|^2 + 6|P_5a|^2 .
 \]
-An energy that weighs the clocks otherwise weighs the two alike exactly when
+An energy that weighs the rings otherwise weighs the two alike exactly when
 \[
 \sum_d k_d|P_da|^2 : \qquad 6k_1 + 4k_5 = 10k_2 ;
 \]
@@ -588,4 +561,4 @@ up to an explicit, proven remainder \mk{L CRY-090}.
 \end{gather*}
 with the remainder bounded by $\tfrac{55}{576}\epsilon^6$ \mk{L CRY-168}. The term $2abc\,\nu$ is odd under a change of sign of one component: it has a hand, and two states of equal mass and equal momentum can differ in frequency; an axis and a diagonal of equal momentum differ too. Its doublers are not evaded, as the theorem of Nielsen and Ninomiya leads one to expect~\cite{nielsen1981a,nielsen1981b}: the published walk's Weyl points come two of each hand, and the net chirality is zero \mk{C CRY-636}.
 
-\paragraph{What this section rests on.} The determinant, the regimes, the complement, the links and their signature, the tick on $E_{12}$ as an isometry, the modem's identities both ways, the four roots that need twelve, the step of Hurwitz and Radon, and the walk's shells and cone are proven in Lean. The closed form of the polynomial beyond Lean's range, the storey function, the numbers below the holon, the kinematics above twelve and the doublers are computed exactly or on matrices. Three things are put in or read: the sum of the four links read as time and their pairings as space; the step count as the observer's time and the lattice's time as proper time \mk{R CRY-780}; and the mass angle, free in the shell. The reading of the lapse and the conformal factor as a clock and a ruler is named in section~3.
+\paragraph{What this section rests on.} The determinant, the regimes, the complement, the links and their signature, the tick on $E_{12}$ as an isometry, the modem's identities both ways, the four roots that need twelve, the step of Hurwitz and Radon, and the walk's shells and cone are proven in Lean. The closed form of the polynomial beyond Lean's range, the storey function, the numbers below the holon, the kinematics above twelve and the doublers are computed exactly or on matrices. Three things are put in or read: the sum of the four links read as time and their pairings as space; the step count as the observer's time and the lattice's time as proper time \mk{R CRY-780}; and the mass angle, free in the shell. The reading of the lapse and the conformal factor as a clock and a ruler is named in section~\ref{sec:gravity}.

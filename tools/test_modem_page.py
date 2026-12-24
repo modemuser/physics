@@ -587,7 +587,7 @@ def check_ink(tmp: str) -> str:
             _wait_ready(cdp, settle=0.3)
             time.sleep(1.0)
             got = {c[0]: c for c in (_eval(cdp, ink_js) or [])}
-            for name in PANELS + ("coxeter", "coil", "walk", "stages"):
+            for name in PANELS + ("coxeter", "coil", "counted", "wheel", "threes", "walk", "stages"):
                 assert f"mp-c-{name}" in got, (w, name, sorted(got))
             for cid, ink, cw, ch in got.values():
                 assert cw > 0 and ch > 0 and ink >= 0.005, f"{w}px: canvas {cid} blank under reduced motion ({ink:.4f})"

@@ -1,0 +1,32 @@
+% The letter, section 6: atoms, nuclei and water (the second half of the old section 5; 24 Dec). ONE-427 (with CRY-1869, ONE-356,
+% ONE-258, ONE-259), ONE-428, ONE-429, ONE-433, ONE-438, ONE-440, ONE-533; numbers from physics.observer.scoreboard and
+% physics.observer.nuclei; tests test_scoreboard, atoms/test_binding.py, nuclei/test_chart.py. The formulas of the chart and
+% of the Lamb shift are in the article.
+\section{Atoms, nuclei and water}\label{sec:atoms}
+
+% abstract: the chart's two fitted numbers
+\paragraph{The nuclear chart.} Two measured tables, the nuclei's bindings and hydrogen's levels, are reached to a fraction of a per cent and less, though not within their errors, which are keV and less; within error stays the target (section~\ref{sec:put-in}). The nuclear chart builds a nucleus from units of helium-4 piled on a net of twelve neighbours, with the protons' push, the open layers and the odd nucleons counted on the net. Its form is borrowed, a cluster formula; the measured bindings of helium-4 and the deuteron are its units, two energies are fitted by least squares, and eight ratios and the closures are set, several with the measured table in view \mk{D CRY-1869; C ONE-356}.
+
+% abstract: the chart's bindings
+\paragraph{Against the measured bindings.} Against the IAEA's 2539 measured bindings~\cite{iaea2026} the chart has a median relative deviation of 0.13 per cent, 2387 of them within one per cent; Weizs\"acker's five terms~\cite{weizsacker1935,bethe1936}, fitted to the same nuclides, give 0.18 per cent and 2308 \mk{D ONE-427}.
+
+% number: 146 | physics.observer.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.observer.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.observer.nuclei.end_of_table:end()["A_max"]
+\paragraph{The end of the table.} The table ends where the count and the chart meet: each kind of nucleon fills at most the 240 roots of one $E_8$, so the neutrons stop at 240 and the chart's push stops the protons at 146. The last nucleus, of 386 nucleons, which we name Maxium, holds a proton, a neutron and a deuteron but not an alpha particle, with oganesson-294 inside the end \mk{D ONE-440}.
+
+% abstract: hydrogen's levels in NIST's table
+\paragraph{Hydrogen's levels.} Hydrogen's levels are Dirac's read through the projection, with Coulomb's law and the measured fine-structure constant \mk{C ONE-258}. All 66 levels of NIST's table~\cite{kramida2024} come out to a median of $2.5\times10^{-6}$, and what remains is the ground's Lamb shift~\cite{lamb1947}, no term of the lens \mk{D ONE-427, ONE-259}.
+
+% abstract: hydrogen's levels with the Lamb shift
+\paragraph{The Lamb shift.} The package adds, level by level, the Lamb shift with Bethe's logarithm~\cite{bethe1947} from hydrogen's own levels, the proton's size, the recoil and the next order. Then the 66 levels come out to a median of $1.3\times10^{-10}$, 27 of them within NIST's error \mk{D ONE-428}. The higher orders of quantum electrodynamics, two loops and Salpeter's recoil~\cite{salpeter1952}, with their coefficients read from CODATA 2010's tables~\cite{mohr2012,eides2001}, account for what remained at the ground: the median is then $1.3\times10^{-11}$, 33 of the 66 within NIST's error \mk{D ONE-429}. What stops the rest is the inputs and the table, not a missing term (section~\ref{sec:put-in}).
+
+\paragraph{The measured transitions.} CODATA 2022 takes 29 measured transitions of hydrogen and deuterium as input~\cite{mohr2025}, among them 1S--2S~\cite{parthey2011}, 1S--3S~\cite{grinin2020} and the Lamb shift~\cite{bezginov2019}. With the deuteron's size, recoil and polarizability borrowed from CODATA's equations, 7 of hydrogen's 21 rows and 2 of deuterium's 8 lie within their errors \mk{D ONE-433}. To set the scale aside we divide every row by 1S--2S, so that nothing is fitted, and measure the misses by the Birge ratio~\cite{birge1932}, the root mean square of the misses in units of their errors,
+\[
+R_B = \Big(\frac1N\sum_{i=1}^N \Big(\frac{\nu_i^{\rm package} - \nu_i^{\rm measured}}{\sigma_i}\Big)^2\Big)^{1/2}.
+\]
+
+\paragraph{As close as the measurements.} Over hydrogen's 20 rows the package's Birge ratio is 1.72. The rows that measure one interval twice scatter about their weighted means by 1.71, and CODATA expanded the errors of all 29 rows by 1.7: the package's shape is as close to the measurements as they are to each other \mk{D ONE-438}.
+
+% abstract: water is bent
+\paragraph{Molecules, and water.} Molecules are computed on the same net. The first, H$_2^+$, binds near two Bohr radii, and H$_2$ binds only in the singlet \mk{D ONE-117}. Water, with ten electrons, comes out bent: the bent arrangements lie 0.20 Hartree below the linear one \mk{D ONE-533}. The measured binding energies, water's dipole and the hydrogen bond between two water molecules are not reached \mk{O ONE-312, ONE-315}.

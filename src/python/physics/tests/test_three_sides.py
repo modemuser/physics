@@ -104,7 +104,7 @@ def test_the_book_and_the_article_carry_the_whole_table_in_its_order() -> None:
     """The book's section "The three sides" and the article carry the table whole: its rows, in the sheet's order,
     each row's label as the sheet's."""
     want = list(C.THREE_SIDES)
-    for name in ("book/three-sides.tex", "article/1-e8-to-spacetime.tex"):
+    for name in ("book/three-sides.tex", "article/3-modem-and-spacetime.tex"):
         assert _table_rows(_paper(name)) == want, name
 
 
@@ -113,7 +113,7 @@ def test_the_letter_and_the_note_carry_each_groups_first_rows() -> None:
     order (a row they carry is a row of the sheet)."""
     first = [rows[0] for _, rows in C.THREE_SIDES_GROUPS]
     order = list(C.THREE_SIDES)
-    for name in ("letter/1-e8-to-spacetime.tex", "note.tex"):
+    for name in ("letter/3-modem-and-spacetime.tex", "note.tex"):
         rows = _table_rows(_paper(name))
         assert all(r in rows for r in first), (name, rows)
         assert rows == sorted(rows, key=order.index), name

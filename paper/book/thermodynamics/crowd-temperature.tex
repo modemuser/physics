@@ -1,7 +1,7 @@
 \section{A crowd and its temperature}\label{crowd-temperature}
 % Book part III b (15 Dec). Package: physics.observer.matter.thermo.temperature (tests/thermo/test_temperature.py), physics.modem.dictionary
 % (inverse_temperature, fermi_share, ways), physics.observer.spacetime.evaporation for the dark sphere. Symbols: alpha, omega the tick
-% shares (empty against carrying); sigma_e, sigma_o the side shares (ONE-418); y the lens depth, u = tanh y; r the radius.
+% shares (empty against carrying); p_+/\mathcal{E}, p_-/\mathcal{E} the side shares (ONE-418); y the lens depth, u = tanh y; r the radius.
 
 A temperature belongs to a crowd, not to one thing. This section defines it for a collection of whole counts and follows the one definition through the layers of the modem: the ticks of a place, the holon's two sides, its waves, the screen's four links and the lens, then two holons together. The weights of Boltzmann, of Fermi and Dirac and of Planck come out as theorems about counts. In the clock of the chapter on gravity the crowd's temperature is the potential written another way, at the dark sphere, read from the outside, it is Hawking's (section~\ref{hawking-and-page}); and a moving body keeps its rest temperature.
 
@@ -13,9 +13,9 @@ A crowd is a collection of whole counts with a conserved total $E$ and $\Omega(E
 Nothing else is added \mk{C CRY-858}. It is Boltzmann's count of arrangements~\cite{boltzmann1877} with the temperature as its slope, the definition of the textbooks~\cite{gibbs1902}; what is ours is the crowds it is applied to.
 
 \paragraph{The crowd of ticks}
-Take $B$ ticks of which $Q$ carry a bit, so $\Omega = \binom{B}{Q}$, with the tick shares $\omega = Q/B$ and $\alpha = 1 - \omega$. Removing $k$ bits changes the number of arrangements by
+Take $B$ ticks of which $n_\omega$ carry a bit, so $\Omega = \binom{B}{n_\omega}$, with the tick shares $\omega = n_\omega/B$ and $\alpha = 1 - \omega$. Removing $k$ bits changes the number of arrangements by
 \[
-\frac{\binom{B}{Q-k}}{\binom{B}{Q}} = \prod_{j<k}\frac{Q - j}{B - Q + 1 + j}, \qquad 1 - \frac{k(k-1)}{2Q} - \frac{k(k+1)}{2(B-Q)} \;\le\; \frac{\binom{B}{Q-k}/\binom{B}{Q}}{(\omega/\alpha)^k} \;\le\; 1 ,
+\frac{\binom{B}{n_\omega-k}}{\binom{B}{n_\omega}} = \prod_{j<k}\frac{n_\omega - j}{B - n_\omega + 1 + j}, \qquad 1 - \frac{k(k-1)}{2n_\omega} - \frac{k(k+1)}{2(B-n_\omega)} \;\le\; \frac{\binom{B}{n_\omega-k}/\binom{B}{n_\omega}}{(\omega/\alpha)^k} \;\le\; 1 ,
 \]
 which is Boltzmann's weight $e^{-k/T}$ with explicit bounds at finite size. The slope of the entropy per tick $h(\omega) = -\alpha\ln\alpha - \omega\ln\omega$ is the temperature,
 \[
@@ -29,9 +29,9 @@ and the second is the share of Fermi and Dirac~\cite{fermi1926}, as it must be f
 \]
 All of this is proven \mk{L CRY-870}. At $\omega = 1/3$ the weight of one bit is $e^{-1/T} = 1/2$; what that means for erasing a bit is section~\ref{erasing-a-bit} \mk{L CRY-921; C CRY-864}.
 
-For many ticks the logarithm of the arrangements is $B\,h(Q/B)$, and with the clock $N = \alpha/\omega$ this is one side of a Legendre pair,
+For many ticks the logarithm of the arrangements is $B\,h(n_\omega/B)$, and with the clock $N = \alpha/\omega$ this is one side of a Legendre pair,
 \[
-B\,h\!\left(\frac QB\right) = Q\ln N - B\ln\alpha, \qquad \frac{d}{dQ}\,B\,h\!\left(\frac QB\right) = \ln N = \frac1T
+B\,h\!\left(\frac{n_\omega}{B}\right) = n_\omega\ln N - B\ln\alpha, \qquad \frac{d}{dn_\omega}\,B\,h\!\left(\frac{n_\omega}{B}\right) = \ln N = \frac1T
 \]
 \mk{L CRY-1237}. The pair is algebra; which of the two counts is an entropy where they part is section~\ref{two-counts-called-entropy}.
 
@@ -40,7 +40,7 @@ In the clock of the chapter on gravity $\alpha/\omega = N$, and with the rapidit
 \[
 \frac{1}{T_c} = \ln N = -2\eta ,
 \]
-positive, nought or negative as $\omega$ is below, at or above one half \mk{L CRY-1382; C CRY-1291}. So $T_c$ runs from $+0$ at a place with every tick empty, through infinity at equal shares, the flat place far from any body, to $-0$ where every tick carries a bit; the slope of the two-level entropy is $1/T_c$ throughout, and its largest value, $\ln 2$, is at equal shares \mk{C CRY-1396}. Every place round a body has $u > 0$, so the crowd of ticks there has a negative $1/T_c$, and its size is the place's rapidity: a coordinate of the place, not a temperature of matter \mk{C CRY-1233, CRY-1291}. On the 23 orbits of the tick the plain share sorts the orbits by the sign of $1/T_c$: 12 cold, 6 at equal shares, 4 hot and 1 at the limit \mk{L CRY-1439}. Over all 240 roots on one tick the shares are $\alpha = 21/40$, $\omega = 19/40$ \mk{L CRY-1351}, so a whole frame is cold, at $T_c = 1/\ln(21/19)$ \mk{C CRY-1396}.
+positive, nought or negative as $\omega$ is below, at or above one half \mk{L CRY-1382; C CRY-1291}. So $T_c$ runs from $+0$ at a place with every tick empty, through infinity at equal shares, the flat place far from any body, to $-0$ where every tick carries a bit; the slope of the two-level entropy is $1/T_c$ throughout, and its largest value, $\ln 2$, is at equal shares \mk{C CRY-1396}. Every place round a body has $u > 0$, so the crowd of ticks there has a negative $1/T_c$, and its size is the place's rapidity: a coordinate of the place, not a temperature of matter \mk{C CRY-1233, CRY-1291}. On the 23 orbits of the tick the plain share sorts the orbits by the sign of $1/T_c$: 12 cold, 6 at equal shares, 4 hot and 1 at the limit \mk{L CRY-1439}. Over all 240 roots on one tick the shares are $\alpha = 21/40$, $\omega = 19/40$ \mk{L CRY-1351}, so a whole level is cold, at $T_c = 1/\ln(21/19)$ \mk{C CRY-1396}.
 
 This temperature of ticks at a place is kept apart from the temperature a reader finds in a static field, $\kappa/(2\pi N)$ near the dark sphere. The two run opposite ways towards a mass, $T_c$ negative and shrinking, the reader's positive and growing, and no identity equates them \mk{H CRY-1397}. The reader's is Unruh's, carried out by Tolman's law (section~\ref{local-horizons}).
 
@@ -52,29 +52,29 @@ A crowd of bodies at rest in a static clock is a different crowd. With the stati
 Tolman's law~\cite{tolman1930,tolman1930b}, by hand from the definition \mk{H CRY-858}. Section~\ref{tests-of-gravity} proves the law in Lean as the condition for equilibrium at every frequency \mk{L CRY-111}; here it follows from counting, and that a crowd of bodies comes to this equilibrium is open.
 
 \paragraph{In the holon}
-A root has a second pair of counts over its day, its sides: $E_e$ and $E_o$, the squared bits on even and on odd ticks, with the side shares $\sigma_e$, $\sigma_o$ (section~\ref{two-counts}). The temperature of a root reads the sides,
+A root has a second pair of counts over its frame, its sides: $p_+$ and $p_-$, the squared bits on even and on odd ticks, with the side shares $p_+/\mathcal{E}$, $p_-/\mathcal{E}$ of their sum $\mathcal{E}$ (section~\ref{two-counts}). The temperature of a root reads the sides,
 \[
-\frac1T = \ln\frac{\sigma_o}{\sigma_e} = \ln\frac{E_o}{E_e} ,
+\frac1T = \ln\frac{p_-/\mathcal{E}}{p_+/\mathcal{E}} = \ln\frac{p_-}{p_+} ,
 \]
 and over the 240 roots the ratio takes seven values,
 \[
-\frac{\sigma_o}{\sigma_e} \in \Big\{1,\ \tfrac12,\ 2,\ \tfrac23,\ \tfrac32,\ \tfrac{9}{10},\ \tfrac{10}{9}\Big\} \quad\text{on}\quad 128,\ 6,\ 6,\ 20,\ 20,\ 30,\ 30 \text{ roots:}
+\frac{p_-/\mathcal{E}}{p_+/\mathcal{E}} \in \Big\{1,\ \tfrac12,\ 2,\ \tfrac23,\ \tfrac32,\ \tfrac{9}{10},\ \tfrac{10}{9}\Big\} \quad\text{on}\quad 128,\ 6,\ 6,\ 20,\ 20,\ 30,\ 30 \text{ roots:}
 \]
-$1/T = 0$ on the 128 roots at rest, and one tick inverts the ratio on every root \mk{C ONE-260}. The tick shares read differently: the ratio $E/Q = \alpha/\omega$ of a root's empty to carrying ticks is the same after a tick, falls into seven classes, and over all 240 roots is $21/19$ \mk{C ONE-260}. A temperature of a root is therefore a property of the side it is read on; the tick turns it over, and only the tick counts keep it.
+$1/T = 0$ on the 128 roots at rest, and one tick inverts the ratio on every root \mk{C ONE-260}. The tick shares read differently: the ratio $n_\alpha/n_\omega = \alpha/\omega$ of a root's empty to carrying ticks is the same after a tick, falls into seven classes, and over all 240 roots is $21/19$ \mk{C ONE-260}. A temperature of a root is therefore a property of the side it is read on; the tick turns it over, and only the tick counts keep it.
 
 \paragraph{In the waves}
-Through modulation a root is four pieces on the carriers of the day, steady and of periods two, three and five, with brightnesses $b_d$, and its energy over the day is $\mathcal{E} = E_e + E_o = b_1 + 15\,b_2 + 10\,b_3 + 6\,b_5$ (section~\ref{four-waves}). Hypercharge is the steady wave and weak isospin the wave of two, $f = -6Y$ and $s_2 = 30\,T_3$ for the day sum $f$ and the alternating sum $s_2$ of the bits \mk{C ONE-251}. In the waves the temperature is their cross term,
+Through modulation a root is four pieces on the carriers of the frame, steady and of periods two, three and five, with brightnesses $b_d$, and its energy over the frame is $\mathcal{E} = p_+ + p_- = b_1 + 15\,b_2 + 10\,b_3 + 6\,b_5$ (section~\ref{four-waves}). Hypercharge is the steady wave and weak isospin the wave of two, $f = -6Y$ and $s_2 = 30\,T_3$ for the frame sum $f$ and the alternating sum $s_2$ of the bits \mk{C ONE-251}. In the waves the temperature is their cross term,
 \[
 \frac1T = \ln\frac{15\,\mathcal{E} - f s_2}{15\,\mathcal{E} + f s_2} ,
 \]
-equal to the holon's on all 240 roots \mk{C ONE-260}. What the waves do not carry linearly is the tick count: $Q$ is $\mathcal{E}$ on 180 roots and $\mathcal{E} - 3$ on the 60 roots with one bit of size two, and no linear combination of the four brightnesses gives $Q$ on all 240; the weights $(1, 15, 10, 6)$ are fixed by four roots \mk{C ONE-260}. What replaces $E/Q$ in the waves is open.
+equal to the holon's on all 240 roots \mk{C ONE-260}. What the waves do not carry linearly is the tick count: $n_\omega$ is $\mathcal{E}$ on 180 roots and $\mathcal{E} - 3$ on the 60 roots with one bit of size two, and no linear combination of the four brightnesses gives $n_\omega$ on all 240; the weights $(1, 15, 10, 6)$ are fixed by four roots \mk{C ONE-260}. What replaces $n_\alpha/n_\omega$ in the waves is open.
 
 \paragraph{On the screen}
-On the screen a root's day is spent on the four null links. With the links taken in turn, one a tick (the switch \texttt{link\_order} set to $t \bmod 4$), sixty ticks put the even ticks on links 0 and 2 and the odd on 1 and 3, and the counts moved along the links give the same ratio,
+On the screen a root's frame is spent on the four null links. With the links taken in turn, one a tick (the switch \texttt{link\_order} set to $t \bmod 4$), sixty ticks put the even ticks on links 0 and 2 and the odd on 1 and 3, and the counts moved along the links give the same ratio,
 \[
-\frac{c_0 + c_2}{c_1 + c_3} = \frac{E_o}{E_e}
+\frac{c_0 + c_2}{c_1 + c_3} = \frac{p_-}{p_+}
 \]
-on every root \mk{C ONE-261}. Under the package's default order, forward then mirror, the ratio over a year is one, $1/T = 0$, on every root \mk{C ONE-261}: the screen's temperature depends on the order of the links, a switch of the package's settings counted once in our ledger (appendix~\ref{app:ledger}).
+on every root \mk{C ONE-261}. Under the package's default order, forward then mirror, the ratio over four frames is one, $1/T = 0$, on every root \mk{C ONE-261}: the screen's temperature depends on the order of the links, a switch of the package's settings counted once in our ledger (appendix~\ref{app:ledger}).
 
 \paragraph{At the lens}
 At the lens of depth $y$, the rapidity at which an observer stands, $u = \tanh y$ (section~\ref{observer-depth}), the shares are $\alpha = 1/(1 + e^{2y})$ and $\omega = 1/(1 + e^{-2y})$, and
@@ -96,7 +96,7 @@ Its inverse is linear in the direction $\mathbf n$ of arrival, $1/T(\mathbf n) =
 \[
 \sqrt{a^2 - b^2} = \frac{1}{T_0}
 \]
-at every speed \mk{C ONE-439}. The temperature of the moving body is its rest temperature: Landsberg's answer is the package's. Planck and Einstein's $T_0\sqrt{1 - v^2} = 1/a$ is the time component of $U/T_0$, heat taken as $dE' - \mathbf v\cdot d\mathbf p'$; Ott's $T_0/\sqrt{1 - v^2} = a/(a^2 - b^2)$ is the time component of $T_0U$, heat taken as $dE'$: both change with the reader, and the package has no definition of heat for a moving body that would pick one. Two exceptions are stated. The sides' ratio $1/T = \ln(E_o/E_e)$ is a pair of light-cone counts that the lens stretches by $e^{\pm y}$, so it moves with the reader by $-2y$: it reads a root's motion, not a crowd's heat. And uniform motion makes no temperature where there is none, an empty count staying empty, while a reader whose rapidity grows as $gt$ reads the turns behind it at the lens's backward Doppler factor $e^{-gt}$ and so at Unruh's $T = g/2\pi$ (section~\ref{local-horizons}) \mk{C ONE-439}.
+at every speed \mk{C ONE-439}. The temperature of the moving body is its rest temperature: Landsberg's answer is the package's. Planck and Einstein's $T_0\sqrt{1 - v^2} = 1/a$ is the time component of $U/T_0$, heat taken as $dE' - \mathbf v\cdot d\mathbf p'$; Ott's $T_0/\sqrt{1 - v^2} = a/(a^2 - b^2)$ is the time component of $T_0U$, heat taken as $dE'$: both change with the reader, and the package has no definition of heat for a moving body that would pick one. Two exceptions are stated. The sides' ratio $1/T = \ln(p_-/p_+)$ is a pair of light-cone counts that the lens stretches by $e^{\pm y}$, so it moves with the reader by $-2y$: it reads a root's motion, not a crowd's heat. And uniform motion makes no temperature where there is none, an empty count staying empty, while a reader whose rapidity grows as $gt$ reads the turns behind it at the lens's backward Doppler factor $e^{-gt}$ and so at Unruh's $T = g/2\pi$ (section~\ref{local-horizons}) \mk{C ONE-439}.
 
 The microwave sky tests this. With FIRAS's $T_0 = 2.72548$~K~\cite{fixsen2009} and the Sun's $369.82$~km/s, the dipole of $T(\vartheta)$ is $3362.12~\mu$K against Planck 2018's $3362.08 \pm 0.99~\mu$K~\cite{planck2020} \mk{C ONE-439}. This is not independent: Planck turned the dipole into the speed by the same law. The independent measure of the speed is the lens's aberration and modulation of the small-scale sky, $384 \pm 78 \pm 115$~km/s~\cite{planck2014}, $0.1$ of its error from the $369.8$~km/s the dipole needs. The monopole a moving Earth sees shifts by $-T_0v^2/6 = -0.69~\mu$K in the mean temperature, $+0.69~\mu$K in the temperature of the photon number and $+1.38~\mu$K in that of the energy, all far inside FIRAS's $570~\mu$K. The sky's root-mean-square temperature and $\sqrt{T_{\max}T_{\min}}$ are $T_0$ exactly. One number nobody has measured: the kinematic quadrupole,
 \[
@@ -114,7 +114,7 @@ the potential and Tolman's law to first order in the mass \mk{C ONE-270}.
 \paragraph{Two holons}
 Two holons keep one pair of sides, the sums, so the pair has one temperature,
 \[
-\frac1T = \ln\frac{E_o^a + E_o^b}{E_e^a + E_e^b} ,
+\frac1T = \ln\frac{p_-^a + p_-^b}{p_+^a + p_+^b} ,
 \]
 the mediant of the two ratios. It lies between the two holons' temperatures, equals both when they are equal, and is the holon's own for a root and its opposite; every recoil of the pair keeps both column sums and so keeps the pair's temperature \mk{C ONE-316}. Two holons at different temperatures are one crowd at a temperature between; what that costs in entropy is section~\ref{two-counts-called-entropy}.
 
@@ -124,7 +124,7 @@ Light on the four null links has a pressure of exactly a third of its energy den
 \paragraph{From a gas of chronons to a fluid}
 A fluid is a gas whose far view obeys continuity, keeps its momentum, has one pressure at rest, carries sound and relaxes by viscosity. We ask this in three steps, each a module with its targets as tests.
 
-\emph{Chronons with no meeting.} On the screen's quasicrystal a chronon is a holon $x$ and a root $a$; a tick moves it to $x + k(wa)\,a$ and turns its root to $wa$, and over a day it drifts by $D(a) = \sum_{t < 30} k(w^{t+1}a)\,w^t a$. Seen from far through a kernel $K_R$ of width $R$ on the screen, $\rho = \sum_i K_R$, $j = \sum_i v_i K_R$, $\Pi = \sum_i v_iv_i^{\mathsf T}K_R$ with $v = PD/30$ the screen part of the drift. Continuity holds, its remainder falling from $0.031$ to $0.003$ as $R$ grows from $1$ to $4$; momentum is kept over whole days; the pressure is linear in the count; and the null energy condition $T_{ab}k^ak^b \ge 0$ holds, the one Jacobson's derivation of Einstein's equation needs (module \texttt{modem.screen.fluid}; tests \texttt{test\_continuity\_holds\_in\_the\_far\_view}, \texttt{test\_momentum\_is\_kept\_in\_the\_far\_view}, \texttt{test\_the\_far\_views\_stress\_meets\_the\_null\_energy\_condition}) \mk{D ONE-461}. But with no meeting nothing equilibrates: at rest the stress is not one pressure (the drifts lie on two perpendicular lines, eigenvalues $\tfrac{23}{9000}$ and $\tfrac1{300}$), sound is not the radiation fluid's, a density wave does not travel, Euler's closure fails, a shear wave does not decay, and of the chronons the screen shows at our place only light, $2$ of $240$, is still there after a day. Each is a failing test that states its target \mk{D ONE-461}.
+\emph{Chronons with no meeting.} On the screen's quasicrystal a chronon is a holon $x$ and a root $a$; a tick, written $\aleph$, moves it to $x + k(\aleph a)\,a$ and turns its root to $\aleph a$, and over a frame it drifts by $D(a) = \sum_{t < 30} k(\aleph^{t+1}a)\,\aleph^t a$. Seen from far through a kernel $K_R$ of width $R$ on the screen, $\rho = \sum_i K_R$, $j = \sum_i v_i K_R$, $\Pi = \sum_i v_iv_i^{\mathsf T}K_R$ with $v = PD/30$ the screen part of the drift. Continuity holds, its remainder falling from $0.031$ to $0.003$ as $R$ grows from $1$ to $4$; momentum is kept over whole frames; the pressure is linear in the count; and the null energy condition $T_{ab}k^ak^b \ge 0$ holds, the one Jacobson's derivation of Einstein's equation needs (module \texttt{modem.screen.fluid}; tests \texttt{test\_continuity\_holds\_in\_the\_far\_view}, \texttt{test\_momentum\_is\_kept\_in\_the\_far\_view}, \texttt{test\_the\_far\_views\_stress\_meets\_the\_null\_energy\_condition}) \mk{D ONE-461}. But with no meeting nothing equilibrates: at rest the stress is not one pressure (the drifts lie on two perpendicular lines, eigenvalues $\tfrac{23}{9000}$ and $\tfrac1{300}$), sound is not the radiation fluid's, a density wave does not travel, Euler's closure fails, a shear wave does not decay, and of the chronons the screen shows at our place only light, $2$ of $240$, is still there after a frame. Each is a failing test that states its target \mk{D ONE-461}.
 
 \emph{Chronons that meet in one holon.} E9's bracket gives a two-body meeting on every pair of E8's states, the quadratic Casimir across the pair,
 \[
@@ -156,7 +156,7 @@ T_H = \frac{\kappa}{2\pi} = \frac{1}{8\pi M},
 \]
 resting on one statement, that the arriving count is steady in its own ticks up to the stop, with nothing continued through it (section~\ref{hawking-and-page}) \mk{C ONE-409, ONE-437}. With that temperature the first law integrates, with $S(0) = 0$,
 \[\frac{dS}{dM} = 8\pi M \quad\Longrightarrow\quad S = 4\pi M^2 = \frac{A}{4} ;\]
-a theorem in Lean with the temperature as its hypothesis \mk{L CRY-870}, now supplied by the count. The static profile reaches the stop in no finite far time, and whole counts reach it if the last empty tick is marked (section~\ref{dark-holes}) \mk{L CRY-739; C CRY-1269}. The 240 roots of one frame form a crowd too, with an exact partition sum (section~\ref{frame-crowd}) \mk{L CRY-922}. In the earlier records the temperature at the limit needed a period in imaginary time put in for it; the package does not use it.
+a theorem in Lean with the temperature as its hypothesis \mk{L CRY-870}, now supplied by the count. The static profile reaches the stop in no finite far time, and whole counts reach it if the last empty tick is marked (section~\ref{dark-holes}) \mk{L CRY-739; C CRY-1269}. The 240 roots of one level of the stack form a crowd too, with an exact partition sum (section~\ref{frame-crowd}) \mk{L CRY-922}. In the earlier records the temperature at the limit needed a period in imaginary time put in for it; the package does not use it.
 
 \paragraph{What is open}
-That a crowd of counts comes to the weights defined here, that is, that it mixes; the dynamics of the tick is one to one and does not by itself (section~\ref{no-return}). The density of modes on the walk, without which Planck's mean is not yet the walk's own spectrum (the evaporation of section~\ref{hawking-and-page} counts the modes in the continuum). What carries $E/Q$ in the waves. And that the arrangements of the dark sphere are counts of the package: its $S = A/4$ comes from the first law, and the count of places on the screen's shells gives the same quarter (section~\ref{two-counts-called-entropy}), but no count of the sphere's own arrangements is made.
+That a crowd of counts comes to the weights defined here, that is, that it mixes; the dynamics of the tick is one to one and does not by itself (section~\ref{no-return}). The density of modes on the walk, without which Planck's mean is not yet the walk's own spectrum (the evaporation of section~\ref{hawking-and-page} counts the modes in the continuum). What carries $n_\alpha/n_\omega$ in the waves. And that the arrangements of the dark sphere are counts of the package: its $S = A/4$ comes from the first law, and the count of places on the screen's shells gives the same quarter (section~\ref{two-counts-called-entropy}), but no count of the sphere's own arrangements is made.

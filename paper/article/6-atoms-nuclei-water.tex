@@ -1,0 +1,196 @@
+% The article, section 6: atoms, nuclei and water (the last part of the old section 5; 24 Dec).
+% The last subsection (15 Dec), how close the nuclei and hydrogen come: ONE-427 (with CRY-1869, ONE-356,
+% ONE-112, ONE-258, ONE-259, ONE-415). Numbers: physics.observer.scoreboard.deviation_summary("IAEA",
+% (CHART_LAW,)), deviation_summary("NIST", HYDROGEN_LAWS, kinds=("H I",)), physics.observer.nuclei.weizsaecker.side_by_side();
+% tests: test_scoreboard.py::test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent,
+% ::test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million; nuclei/test_chart.py::
+% test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides, ::test_the_chart_beside_weizsaecker_on_the_same_nuclides.
+% The Lamb shift of every level (15 Dec): ONE-428 (run 2703); numbers from physics.observer.scoreboard.deviation_summary(
+% "NIST", HYDROGEN_QED_LAWS, kinds=("H I",)), physics.observer.atoms.lamb (bethe_log, lamb_shift, level_shift) and the reasons of
+% atoms/test_binding.py's two hydrogen targets; tests test_scoreboard::test_the_lamb_shift_brings_nists_hydrogen_levels_
+% to_parts_in_ten_billion, atoms/test_binding.py (Bethe's logarithms, the Lamb shift of every level, the proton's size,
+% the recoil, the next order).
+\section{Atoms, nuclei and water}\label{sec:atoms}
+
+\subsection{How close the nuclei and hydrogen come}\label{sec:masses-how-close}
+
+Two measured tables, the nuclei's bindings and hydrogen's levels, are reached to a fraction of a per cent and less, though not within their measured errors, which are keV and less: every nuclear binding and every level of hydrogen within its error stays a target, a failing test (section~\ref{sec:put-in} and appendix~B). We give the comparison whole, with what is put in, and with the fair benchmark beside it.
+
+% abstract: the chart's two fitted numbers
+\paragraph{The nuclear chart.} Take helium-4 as the unit and pile $U = A/4$ units on a net of twelve neighbours. With $B_\alpha$ and $B_d$ the measured bindings of helium-4 and the deuteron,
+\[
+B(Z, N) = U B_\alpha + a_P\big[P(U) - 1\big] - a_U\big[K(Z, N) - U K(2, 2)\big] - 20\ln 2\; B_d\,\Big[\log_2\tbinom{A}{A/2} - \log_2\tbinom{A}{Z}\Big],
+\]
+\[
+K(Z, N) = Z^2\,\Gamma(\tfrac{A}{2}) - Z + \tfrac14\big(L + L_{\rm in}\big) + 3\,\epsilon\,o, \qquad \epsilon = 1 - \frac{P(U)}{6U},
+\]
+with the pile's counts
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+$P(U)$ & the touching pairs of the closest pile \\
+$\Gamma(k)$ & the net's lattice Green function averaged over the pairs of the $k$ points nearest a centre (the protons' push) \\
+$L$, $L_{\rm in}$ & the open layers \\
+$o$ & the odd kinds \\
+last bracket & the bits short of the most it could take to say which nucleons are protons, $(N - Z)^2/(2A\ln 2)$ to second order \\
+\bottomrule
+\end{tabular}
+\end{center}
+No nucleon is held at a loss: the binding is the largest value on the way down, and helium-4 comes out exactly. What is borrowed and what is put in, each a setting of the package \mk{D CRY-1869; C ONE-356}:
+\begin{itemize}
+\item borrowed: the formula's form, a semi-empirical cluster formula (\texttt{law\_\allowbreak{}nuclear\_\allowbreak{}cluster\_\allowbreak{}formula}); the signs and pair forms of its volume, kind and push terms are found from the nucleon roots \mk{C ONE-112}, their sizes are not;
+\item measured: $B_\alpha$ and $B_d$, the units;
+\item fitted: $a_P$ a touching pair and $a_U$ a count, by least squares on the nuclides with $Z, N \ge 8$;
+\item put in: the weights of push, layers and odd, the inner layer and its range, the pair left out, the twenty positions of a bit and the closures; several were set with the measured table in view.
+\end{itemize}
+
+% abstract: the chart's bindings
+\paragraph{The benchmark.} Weizs\"acker's semi-empirical formula~\cite{weizsacker1935,bethe1936},
+\begin{gather*}
+B(Z, N) = a_V A - a_S A^{2/3} - a_C\,\frac{Z(Z - 1)}{A^{1/3}} - a_A\,\frac{(N - Z)^2}{A} + a_p\,\frac{\delta}{A^{1/2}},\\
+\delta = +1,\ -1,\ 0 \ \text{for even--even, odd--odd, odd}\ A,
+\end{gather*}
+is fitted by least squares, five coefficients, to the same measured bindings the chart is compared with; it is a borrowed yardstick in the package (\texttt{nuclei.weizsaecker}), not our physics. On the IAEA's 2539 measured bindings with $Z, N \ge 2$, helium-4 left out as the unit~\cite{iaea2026}:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & cluster chart & Weizs\"acker \\
+\midrule
+fitted numbers & 2 & 5 \\
+measured inputs & $B_\alpha$, $B_d$ & none \\
+median $|\Delta B|/B$ & $0.13\%$ & $0.18\%$ \\
+within $1\%$ & 2387 & 2308 \\
+within $0.1\%$ & 1059 & 851 \\
+rms of $\Delta B$ & $2.21$ MeV & $3.54$ MeV \\
+mean $|\Delta B|$ & $1.69$ MeV & $2.51$ MeV \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{D ONE-427, CRY-1869}. The chart is closer on every measure, with fewer fitted numbers and more put in; its two measured units and its ratios set in view of the table are the price. The comparison with the published mass formulas that carry full shell corrections is open. The chart holds too little along the closures at 50 and 82, of protons or of neutrons, and too much above lead \mk{D CRY-1869}: these are the shapes its failing tests state.
+
+% number: 146 | physics.observer.nuclei.end_of_table:end()["Z_max"]
+% number: 240 | physics.observer.nuclei.end_of_table:end()["N_max"]
+% number: 386 | physics.observer.nuclei.end_of_table:end()["A_max"]
+% number: 0.83 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_p"]
+% number: 6.86 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_n"]
+% number: 5.08 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_d"]
+% number: -16.16 | physics.observer.nuclei.end_of_table:separations(146, 240)["S_alpha"]
+% number: 2035 | physics.observer.nuclei.end_of_table:-fusion(146, 240)["chart_gain"]
+% number: 1521 | physics.observer.nuclei.end_of_table:touching(146, 240)["push"]
+% number: 127 | physics.observer.nuclei.end_of_table:touching(146, 240)["pull"]
+% number: 0.79 | physics.observer.nuclei.end_of_table:alpha_jump(116, 184)
+\paragraph{The end of the table.} By the count each kind of nucleon fills at most one $E_8$: the closures of the count end at 184, and the 56 central roots named by no place close the root system at 240, beyond which no root of the kind is left. By the chart a nuclide holds together when no proton, neutron or deuteron falls off it,
+\begin{gather*}
+S_p = B(Z, N) - B(Z - 1, N) > 0, \qquad S_n = B(Z, N) - B(Z, N - 1) > 0,\\
+S_d = B(Z, N) - B(Z - 1, N - 1) - B_d > 0 .
+\end{gather*}
+
+\paragraph{Maxium.} The two meet at one last nucleus, which we name Maxium. The count stops the neutrons at 240, where the chart's own border would run on to 304 at 130 protons, and the chart's push stops the protons at that neutron number, at 146:
+\[
+Z = 146, \qquad N = 240, \qquad A = 386
+\]
+\mk{D ONE-440}. Oganesson-294, the heaviest nuclide made~\cite{iaea2026}, lies inside the end. At Maxium a proton, a neutron and a deuteron stick, an alpha particle does not:
+\[
+S_p = 0.83, \qquad S_n = 6.86, \qquad S_d = 5.08, \qquad S_\alpha = -16.2 \quad \text{MeV}.
+\]
+
+\paragraph{No body of Maxium alone.} Two Maxium nuclei cannot fuse, for the count forbids 480 neutrons in one nucleus, and the chart, asked anyway, binds the fused pair 2035~MeV less than the two apart. Touching with no root in common they push apart, 1521~MeV of push against 127~MeV of pull from 24 touching pairs of helium-4 units, so a body of them needs something else to hold it, an electron sea and gravity: the star of section~\ref{sec:compact-star} \mk{D ONE-440}.
+
+\paragraph{Across the closure at 184.} The package predicts, where nothing is measured, that for the even elements from 110 to 122 the alpha energy rises from 184 neutrons to 186 by 0.42 to 2.66~MeV, growing with the proton number, the largest two-neutron step between 176 and 192 neutrons, as polonium's across 126 (3.17~MeV on the chart, 3.55 measured).
+
+\paragraph{Predictions that failed.} Our predictions written before the run failed in part: the end at 150 to 200 protons and a mass number of 400 to 440; the jump of 1.5 to 3~MeV for the elements 114 to 120, and a first form of it, above 1~MeV for each of them, which fails at element 116 with 0.79~MeV; and a pull of tens of MeV between two touching nuclei. The light elements' drip lines, the alpha energies of the heaviest chains to 0.1~MeV and polonium's jump are failing tests (section~\ref{sec:put-in}).
+
+\paragraph{Hydrogen's levels.} Section~\ref{sec:quantum} read Dirac's Coulomb levels~\cite{dirac1928} as the electron's mass through the projection:
+\[
+E_{nj} = \mu\,\mathrm{sech}\,\eta_{nj} = \mu\sqrt{1 - u_{nj}^2} ,
+\]
+with $u_{nj}$ the step given there, which is Bohr's speed $\alpha_{\rm em}/n$ on the circular levels \mk{C ONE-258}; Fock's sphere gives the same levels' degeneracy, its fourth coordinate the modem's $u$ \mk{C ONE-415}. Put in: the measured fine-structure constant and Coulomb's law; the reduced mass $\mu$ is the PDG's~\cite{pdg2026}.
+
+% abstract: hydrogen's levels in NIST's table
+\paragraph{The lens against NIST.} We set the lens, Dirac's levels read through the projection, against all 66 levels of hydrogen in NIST's table that it names, the ionization limit with them~\cite{kramida2024}. The levels above the ground,
+\[
+\mu\,\big(\mathrm{sech}\,\eta_{nj} - \mathrm{sech}\,\eta_{1,1/2}\big),
+\]
+have a median relative deviation of $2.5\times10^{-6}$ and a largest of $3.3\times10^{-6}$. Their rms, 0.27~cm$^{-1}$, is the ground's Lamb shift~\cite{lamb1947}: every level lies below the lens's by $L(1s) - L(nl)$, a difference of Lamb shifts \mk{D ONE-427, ONE-259}. The Lamb shift carries the logarithm of the fine-structure constant and is no term of the lens, a series in its square; the package adds it at leading order, from Bethe's logarithm~\cite{bethe1947} and the screening pairs \mk{C ONE-326}.
+
+% abstract: hydrogen's levels with the Lamb shift
+\paragraph{The Lamb shift of every level.} The package adds what the lens leaves out, level by level \mk{D ONE-428}. The electron meeting its own light gives Bethe's logarithm~\cite{bethe1947}, the mean logarithm of the energies the light reaches, weighted over hydrogen's own levels,
+\[
+\ln k_0(n, l) = \frac{n^3}{2}\sum_{m}\big|\langle nl|\mathbf p|m\rangle\big|^2 (E_m - E_n)\ln\frac{|E_m - E_n|}{\mathrm{Ry}} ,
+\]
+in atomic units, computed for every level: the levels at or below $n$ one by one, the rest by Dalgarno and Lewis's resolvent; it agrees with Drake and Swainson's published values~\cite{drake1990}, as Jentschura and Mohr tabulate them~\cite{jentschura2005}, for 1s to 4f within $10^{-6}$ ($8.7\times10^{-7}$ at 4s).
+
+\paragraph{The leading shift.} With $m_e$ the electron's mass, the leading Lamb shift of a level is then
+\begin{gather*}
+\Delta E_{nlj} = \frac{4\alpha_{\rm em}(Z\alpha_{\rm em})^4\mu^3}{3\pi n^3m_e^2}\Big[\delta_{l0}\Big(\ln(Z\alpha_{\rm em})^{-2} + \tfrac{11}{24} - \tfrac15\Big) - \ln k_0(n, l) \pm \frac{3}{8(2l + 1)\kappa_D}\Big],\\
+j = l \pm \tfrac12,\quad Z = 1 :
+\end{gather*}
+the logarithm, the form factor's slope $\tfrac{11}{24}$ and the screening pairs' $-\tfrac15$, the slope at zero of the package's own screening, on the s levels, which need the electron at the proton; Bethe's logarithm on every level; and the anomalous moment as the spin--orbit term it turns, $+\tfrac38$ on the s levels. Its splitting of 2s and $2p_{1/2}$ is Lamb and Retherford's~\cite{lamb1947} within one per cent.
+
+\paragraph{Three terms more.} Three terms join it: the proton's size on the s levels, with the measured radius $r_p$~\cite{mohr2025}; the two-body recoil beyond the reduced mass, with $f = \mathrm{sech}\,\eta$ the lens's level and $M$ the proton's mass~\cite{barker1955}; and the next order on the s levels~\cite{karplus1951,baranger1953,baranger1952}:
+\begin{align*}
+\Delta E_{\rm size} &= \tfrac23\,(Z\alpha_{\rm em})^4\,\frac{\mu^3r_p^2}{n^3}\,\delta_{l0}, \qquad
+\Delta E_{\rm recoil} = -\frac{\mu^2(f - 1)^2}{2(m_e + M)},\\
+\Delta E_{\rm next} &= \alpha_{\rm em}(Z\alpha_{\rm em})^5\, \frac{m_e(\mu/m_e)^3}{n^3}\,\Big[4\big(1 + \tfrac{11}{128} - \tfrac12\ln 2\big) + \tfrac{5}{48}\Big]\,\delta_{l0} .
+\end{align*}
+Against the same 66 rows:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & median & largest & within NIST's error \\
+\midrule
+the lens & $2.5\times10^{-6}$ & $3.3\times10^{-6}$ & 0 \\
+with every term above & $1.3\times10^{-10}$ & $6.3\times10^{-10}$ & 27 \\
+with the higher orders & $1.3\times10^{-11}$ & $4.9\times10^{-10}$ & 33 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The higher orders.} The next order is the step that counts: with the leading shift, the size and the recoil alone the median is $1.8\times10^{-8}$ and none is within error. What it leaves, 0.39~MHz on every level, is the ground's, and the higher orders of quantum electrodynamics account for it \mk{D ONE-429}: two loops, $B_{40}$ from K\"all\'en and Sabry's screening pairs~\cite{kallen1955}, the two-loop slope and the two-loop moment~\cite{eides2001}, and beyond it $B_{50}$ and the logarithmic terms; the one-loop term of order $\alpha_{\rm em}(Z\alpha_{\rm em})^6$ with its logarithms and the remainders $G_{\rm SE}$ and $G_{\rm VP}$; Salpeter's recoil, of order $(Z\alpha_{\rm em})^5m_e^2/M$~\cite{salpeter1952}, with its next order and the radiative recoil; and the reduced mass in the leading logarithm. Their coefficients are read from CODATA 2010's tables~\cite{mohr2012}. At 1s they give, in MHz:
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+the reduced mass in the leading logarithm & $+0.590$ \\
+$B_{40}$ & $+1.017$ \\
+$B_{50}$ & $-0.297$ \\
+the one-loop $\alpha_{\rm em}(Z\alpha_{\rm em})^6$ & $-3.193$ \\
+Salpeter's recoil & $+2.410$ \\
+the rest & $-0.10$ \\
+\midrule
+together & $+0.428$ \\
+left by the next order & $0.39$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With them the median is $1.3\times10^{-11}$, 33 of the 66 rows within NIST's error. What stops the rest is the inputs and the table, not a missing term.
+
+\paragraph{The inputs and the table.} The Rydberg constant formed from the measured fine-structure constant and electron mass, $\alpha_{\rm em}^2m_e/2$, lies $5.6\times10^{-12}$ below CODATA's; NIST's 2s row is the measured 1S--2S, ninety times finer than the Rydberg constant's own uncertainty on it; and NIST's finest rows, 5f to 6h and the limit, imply a Rydberg constant $2.7\times10^{-11}$ above CODATA 2022's and a proton radius of 0.867~fm, an older adjustment. In the package's order NIST's 66 levels are NIST's but for three pairs, each two levels Dirac's form leaves degenerate and the Lamb shift splits by about $10^{-5}$~cm$^{-1}$, within NIST's own uncertainty of the split \mk{D ONE-438}. Put in: $\tfrac{11}{24}$, $\tfrac38$, the next order's coefficient and the three two-loop coefficients; borrowed: the two-body recoil, the one- and two-loop binding coefficients and Salpeter's recoil. Every level within NIST's error stays the target, a failing test (appendix~\ref{app:not-reached}).
+
+\paragraph{The measured transitions.} CODATA 2022 takes 29 measured transitions of hydrogen and deuterium as input, from sixteen experiments~\cite{mohr2025}: 1S--2S~\cite{parthey2011}, 1S--3S~\cite{grinin2020}, 2S--4P, the 2S--8S, 8D and 12D lines, differences with a quarter of 1S--2S or 1S--3S, the Lamb shift~\cite{bezginov2019}, and deuterium's lines with the isotope shift of 1S--2S. Against them the package carries the nucleus's own size, CODATA 2022's recoil of the nucleus beyond Barker and Glover's, and the deuteron's polarizability, both borrowed:
+\[
+\Delta E_{\rm rec} = c\,\frac{(Z\alpha_{\rm em})^4m_r^3}{2n^3m_N^2\kappa_D(2l+1)}, \quad c = \begin{cases} 1 - \delta_{l0} & \text{proton},\\ 1 & \text{deuteron},\end{cases} \qquad
+\Delta E_{\rm pol} = -21.78\,\frac{\delta_{l0}}{n^3}\ \text{kHz}.
+\]
+Its binding is written in a form that keeps its digits, where the difference of the two secants loses 10 to 19~kHz to rounding:
+\[
+\mu\,\frac{u^2}{1 + \sqrt{1 - u^2}} \qquad\text{in place of}\qquad \mu\,\big(\operatorname{sech}\eta_2 - \operatorname{sech}\eta_1\big).
+\]
+With the scale from the measured fine-structure constant and electron mass, 7 of hydrogen's 21 rows and 2 of deuterium's 8 lie within their experimental errors \mk{D ONE-433}.
+
+\paragraph{The shape, with the scale set aside.} 1S--2S comes out to 11.4 digits, 10.0~kHz low against an error of 11~Hz, and the scale alone accounts for 13.9~kHz of it; the Lamb shift lies 1.9~kHz off, within its error. To set the scale aside, every row is divided by 1S--2S, with its error carried through, so that nothing is fitted, and the misses are measured by Birge's ratio~\cite{birge1932},
+\[
+r_i = \frac{\nu_i}{\nu_{1S2S}}, \qquad
+R_B = \Big(\frac1N\sum_{i=1}^N\Big(\frac{r_i^{\rm package} - r_i^{\rm measured}}{\sigma_{r_i}}\Big)^2\Big)^{1/2},
+\]
+with $N$ the rows and $\sigma_{r_i}$ each ratio's error; $R_B = 1$ is a fit as close as the errors allow. Over hydrogen's 20 rows the package's
+\[
+R_B = 1.72 ,
+\]
+8 of them within error, the largest misses at three to four errors on $2S$--$8D_{5/2}$ and on differences with 1S--3S; with one scale fitted instead, 1.72 again.
+
+\paragraph{The data's own scatter.} Four pairs of rows measure one interval twice, and the rows of one interval scatter about their weighted means with a sum of squared misses, in units of their errors, of 14.5 over five degrees of freedom, $R_B = 1.71$; CODATA 2022 expanded the errors of all 29 rows, of its 25 corrections to theory and of the six muonic Lamb shifts by 1.7. So the package's shape of hydrogen is as close to the measurements as they are to each other \mk{D ONE-438}. As the lines are, the scale $\alpha_{\rm em}^2m_e/2$ sets $R_B = 296$; deuterium's shape has $R_B = 42$, set by the isotope shift, measured to 15~Hz, which needs the nuclear terms at $\alpha_{\rm em}^5$ and beyond that the package leaves out. Every measured row within its error and a Birge ratio no larger than the data's own stay the targets (appendix~\ref{app:not-reached}).
+
+\paragraph{Molecules.} Molecules are computed on the same net. The first, H$_2^+$, binds near two Bohr radii, and H$_2$ binds only in the singlet \mk{D ONE-117}; the measured binding energies are not reached.
+
+% abstract: water is bent
+\paragraph{Water.} Water is ten electrons, an oxygen and two protons on the same net, in closed-shell Hartree--Fock with the kernel found from the four links' walks and no pseudopotential. The molecule is bent: the arrangement at $93.0^\circ$ lies below the one at $99.1^\circ$, and both lie 0.20 Hartree below the linear one \mk{D ONE-533}. Only three angles are compared, so the measured angle is not a target reached. Not reached either are the dipole of the single molecule, because oxygen's innermost state collapses onto a few sites of the net \mk{O ONE-312}, and the hydrogen bond: two molecules repel by 1.19~eV where the measured pair is bound by 0.10 to 0.25~eV \mk{O ONE-315}. Both need a finer net.

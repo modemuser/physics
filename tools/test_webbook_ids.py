@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import glob
 import os
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -151,6 +152,22 @@ def test_counts_do_not_change_ids() -> None:
     assert 'the-atoms.' in al_a, al_a
 
 
+def test_a_shared_section_is_a_chapter_of_the_book() -> None:
+    """The book takes the article's section 2 as a chapter: its \\section one level up, its \\subsection one level up, and
+    no other heading of the book moved. The chapters of the built text are those the source names."""
+    raw = open(os.path.join(ROOT, 'paper', 'book.tex'), encoding='utf-8').read()
+    tex = webbook.inline_inputs(raw)
+    shared = open(os.path.join(ROOT, 'paper', 'article', '2-energy-momentum-mass.tex'), encoding='utf-8').read()
+    assert '\\let\\subsection' not in tex, 'a heading redefined for pandoc, which keeps it to the end of the book'
+    body = tex[tex.index('\\begin{document}'):]
+    main = body[:body.index('\\appendix')] if '\\appendix' in body else body
+    named = len(re.findall(r'^\\chapter\{', raw, flags=re.M))
+    got = len(re.findall(r'^\\chapter\{', main, flags=re.M))
+    assert got <= named + 1, f'{got} chapters in the text, {named} named and one taken from the article'
+    for sub in re.findall(r'^\\subsection\{(.*)\}', shared, flags=re.M):
+        assert '\\section{' + sub + '}' in main, f'not one level up in the book: {sub}'
+
+
 def test_alias_targets_exist(require: bool = False) -> tuple[int, int]:
     """an alias whose target id is gone inserts nothing (apply_anchor_aliases finds no match): the retired address then
     dies silently. Each target must be an id of the built page, and the alias must stand there."""
@@ -183,6 +200,7 @@ if __name__ == '__main__':
     test_scheme()
     test_paper_sections_scope()
     test_counts_do_not_change_ids()
+    test_a_shared_section_is_a_chapter_of_the_book()
     if '--ids' in sys.argv:   # the ids only (tools/build_fast.py: the pages there may be an earlier build's; --aliases follows the build)
         print('test_webbook_ids: the ids checked.')
         sys.exit(0)

@@ -1,54 +1,54 @@
 \section{Two counts called entropy}\label{two-counts-called-entropy}
 % Book part III b (15 Dec). Package: physics.observer.matter.thermo.entropy (tests/thermo/test_entropy.py), physics.observer.matter.thermo.modem_information
 % (tests/thermo/test_modem_information.py), physics.observer.matter.thermo.surface_bits (tests/thermo/test_surface_bits.py).
-% Symbols: alpha, omega the tick shares; sigma_e, sigma_o the side shares (ONE-418); \mathcal{E} = E_e + E_o a root's
-% energy over a day; y the lens depth.
+% Symbols: alpha, omega the tick shares; p_+/\mathcal{E}, p_-/\mathcal{E} the side shares (ONE-418); \mathcal{E} = p_+ + p_- a root's
+% energy over a frame; y the lens depth.
 
 Two different counts of a place get called its entropy, and they do not move together. One is the number of arrangements of the carrying ticks among the ticks of a place; the other is the number of marks held, which only grows. This section states the difference and what follows at a place where every tick carries a bit. It then reads the entropy, the area and the information in each layer of the modem, and ends with the earlier records' attempts to say which count is the entropy of the dark sphere. Entropy as the logarithm of a count of arrangements, and the Stirling form of a binomial coefficient, are the textbook's~\cite{boltzmann1877,gibbs1902}.
 
 \paragraph{The number of arrangements}
-At a place with $B$ ticks of which $Q$ carry a bit, the arrangements number $\Omega = \binom{B}{Q}$, and the crowd's entropy is $\ln \Omega$ \mk{C CRY-858}. Adding one bit multiplies $\Omega$ by $(B - Q)/(Q + 1)$, which is at least one exactly when $Q \le (B - 1)/2$. So $\Omega$ grows with each added bit while fewer than half the ticks carry one, is largest at equal shares $\alpha = \omega = 1/2$, and falls beyond; at both ends, no carrying tick and every tick carrying, it is a single arrangement \mk{H CRY-870}. For many ticks $\ln \Omega \approx B\,h(\omega)$ with $h(\omega) = -\alpha\ln\alpha - \omega\ln\omega$, and $dh/d\omega = \ln(\alpha/\omega) = 1/T$ \mk{L CRY-870}; in the Stirling form $B\,h(Q/B) = Q\ln N - B\ln\alpha$, a Legendre pair whose slope is $\ln N = 1/T$ \mk{L CRY-1237}.
+At a place with $B$ ticks of which $n_\omega$ carry a bit, the arrangements number $\Omega = \binom{B}{n_\omega}$, and the crowd's entropy is $\ln \Omega$ \mk{C CRY-858}. Adding one bit multiplies $\Omega$ by $(B - n_\omega)/(n_\omega + 1)$, which is at least one exactly when $n_\omega \le (B - 1)/2$. So $\Omega$ grows with each added bit while fewer than half the ticks carry one, is largest at equal shares $\alpha = \omega = 1/2$, and falls beyond; at both ends, no carrying tick and every tick carrying, it is a single arrangement \mk{H CRY-870}. For many ticks $\ln \Omega \approx B\,h(\omega)$ with $h(\omega) = -\alpha\ln\alpha - \omega\ln\omega$, and $dh/d\omega = \ln(\alpha/\omega) = 1/T$ \mk{L CRY-870}; in the Stirling form $B\,h(n_\omega/B) = n_\omega\ln N - B\ln\alpha$, a Legendre pair whose slope is $\ln N = 1/T$ \mk{L CRY-1237}.
 
 \paragraph{The number of marks}
-The other count is the number of marks held. A mark is only added, said from one side of the modem \mk{P BOT-091}, and the earlier records presupposed that the total count grows in time \mk{P BOT-093}. In the package the marks are those of read meetings, and their record only grows (section~\ref{no-return}) \mk{C ONE-214}. If only marks are made at a place, each mark turns an empty tick into a carrying one: $Q$ rises by one, and $\Omega$ rises with it only up to equal shares and falls after.
+The other count is the number of marks held. A mark is only added, said from one side of the modem \mk{P BOT-091}, and the earlier records presupposed that the total count grows in time \mk{P BOT-093}. In the package the marks are those of read meetings, and their record only grows (section~\ref{no-return}) \mk{C ONE-214}. If only marks are made at a place, each mark turns an empty tick into a carrying one: $n_\omega$ rises by one, and $\Omega$ rises with it only up to equal shares and falls after.
 
 \paragraph{The clash}
 The two counts agree in direction only while fewer than half the ticks are marked. The end towards which marking drives, every tick marked, is the place of the fewest arrangements, one, and of the most marks; with whole counts and a constant rate of marking that end is reached in finitely many ticks \mk{C CRY-1269}. A statement that entropy rises can mean either count, and a record that only grows gives a rising count of marks, not of arrangements. The heat death of the universe as every tick marked is a question on file \mk{O COS-004}. At the dark sphere the same end is the clock's stop, where the static crowd's $1/T$ runs to $-\infty$ (section~\ref{crowd-temperature}); the radiation's entropy of section~\ref{hawking-and-page} is a third count, that of the modes leaving.
 
 \paragraph{Entropy in the waves and at the lens}
-A root's day has two shares on its sides, and its entropy on them is the binary entropy of the side share,
+A root's frame has two shares on its sides, $p_+/\mathcal{E}$ and $p_-/\mathcal{E}$ with $\mathcal{E} = p_+ + p_-$, and its entropy on them is the binary entropy of the side share,
 \[
-h_{\rm wave} = h(\sigma_e), \qquad \sigma_e = \frac{1 + u}{2}, \quad u = \frac{f s_2}{15\,\mathcal{E}} ,
+h_{\rm wave} = h\Big(\frac{p_+}{\mathcal{E}}\Big), \qquad \frac{p_+}{\mathcal{E}} = \frac{1 + u}{2}, \quad u = \frac{f s_2}{15\,\mathcal{E}} ,
 \]
-largest, $\ln 2$, on the 128 roots at rest, $E_e = E_o$ \mk{C ONE-262}. The waves carry a second entropy, that of the shares $q_d = b_d/2$ of the root's brightness on its four carriers, $\sum_d q_d = 1$,
+largest, $\ln 2$, on the 128 roots at rest, $p_+ = p_-$ \mk{C ONE-262}. The waves carry a second entropy, that of the shares $q_d = b_d/2$ of the root's brightness on its four carriers, $\sum_d q_d = 1$,
 \[
-H_{\rm clk} = -\sum_d q_d\log_2 q_d ,
+H_{\rm car} = -\sum_d q_d\log_2 q_d ,
 \]
 nought exactly on the 28 roots with $f = 0$, the W, the gluons and the ring, each on one carrier, and positive on the other 212 \mk{C ONE-262}. At the lens of depth $y$, with $\alpha = 1/(1 + e^{2y})$ and $\omega = 1/(1 + e^{-2y})$,
 \[
 h(y) = \ln(2\cosh y) - y\tanh y, \qquad \frac{dh}{dy} = -\frac{y}{\cosh^2 y}, \qquad \frac{dh}{d\omega} = -2y = \frac1T ,
 \]
-the slope in $y$ being $-y$ times the lens weight of the clock of two \mk{C ONE-262}. For a slow body,
+the slope in $y$ being $-y$ times the lens weight of the carrier of period two \mk{C ONE-262}. For a slow body,
 \[
 h\Big(\frac{1 + u}{2}\Big) = \ln 2 - \frac{u^2}{2} + O(u^4) ,
 \]
 the same in $y$, with the first law $dE = T\,dS$ at the implied temperature \mk{C ONE-271}.
 
 \paragraph{Two holons}
-Two holons keep the summed sides, so their pair has the entropy $\mathcal{E}\,h(E_e/\mathcal{E})$ on the sums. By the concavity of $h$ it is at least the two parts' together; the gain, the entropy of mixing, is nought exactly when the two have one temperature, $E_o/E_e$ equal, and positive otherwise \mk{C ONE-317}. The arrangements of two independent days multiply,
+Two holons keep the summed sides, so their pair has the entropy $\mathcal{E}\,h(p_+/\mathcal{E})$ on the sums. By the concavity of $h$ it is at least the two parts' together; the gain, the entropy of mixing, is nought exactly when the two have one temperature, $p_-/p_+$ equal, and positive otherwise \mk{C ONE-317}. The arrangements of two independent frames multiply,
 \[
-\Omega = \binom{\daleth}{Q_a}\binom{\daleth}{Q_b}, \qquad \ln \Omega = \ln \Omega_a + \ln \Omega_b ,
+\Omega = \binom{30}{n_\omega^a}\binom{30}{n_\omega^b}, \qquad \ln \Omega = \ln \Omega_a + \ln \Omega_b ,
 \]
 so their entropies add \mk{C ONE-317}.
 
 \paragraph{Area inside the modem}
-One holon holds no area. $E_8$'s form is positive definite, every root spans a line, and a sphere needs $d = n - 9 \ge 3$ directions of space, first at $E_{12}$ (section~\ref{space-time}); and the clock of a root, $N = E_o/E_e$, is at least one half on all 240 roots, so one holon has no horizon \mk{C ONE-435}. What a holon has in place of an area is its ruler squared, $\psi^2 = (2\sigma_e)^2 = (1 + u)^2$, seven values with $u \in \{0, \pm\tfrac1{19}, \pm\tfrac15, \pm\tfrac13\}$, one on the 128 roots at rest; times the clock it is the root's mass share,
+One holon holds no area. $E_8$'s form is positive definite, every root spans a line, and a sphere needs $d = n - 9 \ge 3$ directions of space, first at $E_{12}$ (section~\ref{space-time}); and the clock of a root, $N = p_-/p_+$, is at least one half on all 240 roots, so one holon has no horizon \mk{C ONE-435}. What a holon has in place of an area is its ruler squared, $\psi^2 = (2p_+/\mathcal{E})^2 = (1 + u)^2$, seven values with $u \in \{0, \pm\tfrac1{19}, \pm\tfrac15, \pm\tfrac13\}$, one on the 128 roots at rest; times the clock it is the root's mass share,
 \[
-N\psi^2 = \frac{4E_eE_o}{\mathcal{E}^2} = \frac{m^2}{\mathcal{E}^2} ,
+N\psi^2 = \frac{4p_+p_-}{\mathcal{E}^2} = \frac{m^2}{\mathcal{E}^2} ,
 \]
 which lies between $4/9$ and $16/9$ \mk{C ONE-338}. That this ruler squared is an area follows the working rule of $(2\omega)^2$ places a link of the chapter on gravity \mk{P CRY-640}.
 
-In the waves each carrier holds a lattice, $E_8$ met with its own subspace; their cells have Gram determinants $\daleth, 2, 3, 5$ for the steady part and the clocks of two, three and five, each squarefree, and their product is $\daleth^2$: the four carrier lattices fill $E_8$, which is unimodular, to index $\daleth$ \mk{C ONE-338}. On the screen the places $r$ steps from a place number $6r^2 + 2$, and $24r^2 + 24r + 8$ links cross from the ball of radius $r$ to the next shell, so
+In the waves each carrier holds a lattice, $E_8$ met with its own subspace; their cells have Gram determinants $30, 2, 3, 5$ for the steady part and the rings of two, three and five, each squarefree, and their product is $30^2$: the four carrier lattices fill $E_8$, which is unimodular, to index $30$ \mk{C ONE-338}. On the screen the places $r$ steps from a place number $6r^2 + 2$, and $24r^2 + 24r + 8$ links cross from the ball of radius $r$ to the next shell, so
 \[
 \frac{6r^2 + 2}{24r^2 + 24r + 8} \;\longrightarrow\; \frac14 :
 \]
@@ -59,11 +59,11 @@ A = \frac{16\pi M^2}{(1 - e^{-4y})^2} ,
 falling to the dark sphere's $16\pi M^2$ as $y$ grows \mk{C ONE-338}.
 
 \paragraph{Information inside the modem}
-Modulation loses no bit: the four pieces of a root add back to the root, and the three clocks together tell all 240 roots apart, $\log_2 240$ bits, with the steady part left over \mk{C ONE-338}. The projection loses nothing between the shares and the clock and ruler, since each map inverts; of a root it keeps only its sides, eleven classes and $2.97$ of the $\log_2 240 = 7.91$ bits, and the rest, which root within its sides, stays behind \mk{C ONE-338}. At the lens one tick's bit is a draw of $\omega(y)$, and its Fisher information about the depth is
+Modulation loses no bit: the four pieces of a root add back to the root, and the three rings together tell all 240 roots apart, $\log_2 240$ bits, with the steady part left over \mk{C ONE-338}. The projection loses nothing between the shares and the clock and ruler, since each map inverts; of a root it keeps only its sides, eleven classes and $2.97$ of the $\log_2 240 = 7.91$ bits, and the rest, which root within its sides, stays behind \mk{C ONE-338}. At the lens one tick's bit is a draw of $\omega(y)$, and its Fisher information about the depth is
 \[
 I(y) = \frac{(d\omega/dy)^2}{\alpha\omega} = 4\alpha\omega = \frac{1}{\cosh^2 y} ,
 \]
-the lens weight of the clock of two, so $n$ ticks fix the depth to $\delta y \ge \cosh y/\sqrt n$ by the bound of Cram\'er and Rao, the ticks taken as independent draws \mk{C ONE-338}. A frame of $\daleth$ ticks holds $\daleth\,h_2(\sigma_e)$ bits, $\daleth$ at rest and fewer off rest; $n$ holons hold $n\log_2 240$ bits, and the bits of eight ticks tell every ordered pair of roots apart \mk{C ONE-338, ONE-435}. A dark sphere of the mass of $n$ protons holds $4\pi n^2\alpha_G$ nats, with the machine's $\alpha_G = 2^{-127}$, an ansatz of the ledger (section~\ref{newtons-constant}) \mk{P ONE-331; C ONE-332}: fewer than the $n$ holons below
+the lens weight of the carrier of period two, so $n$ ticks fix the depth to $\delta y \ge \cosh y/\sqrt n$ by the bound of Cram\'er and Rao, the ticks taken as independent draws \mk{C ONE-338}. A frame of $30$ ticks holds $30\,h_2(p_+/\mathcal{E})$ bits, $30$ at rest and fewer off rest; $n$ holons hold $n\log_2 240$ bits, and the bits of eight ticks tell every ordered pair of roots apart \mk{C ONE-338, ONE-435}. A dark sphere of the mass of $n$ protons holds $4\pi n^2\alpha_G$ nats, with the machine's $\alpha_G = 2^{-127}$, an ansatz of the ledger (section~\ref{newtons-constant}) \mk{P ONE-331; C ONE-332}: fewer than the $n$ holons below
 \[
 n_* = \frac{\ln 240}{4\pi\alpha_G} ,
 \]
@@ -79,4 +79,4 @@ The entanglement of free fields across a surface was tried as a second source of
 Heat and marks were set side by side. When a body deposits heat $dQ$ per mark in a register of marks, the entropy of the marks per $dQ/T_1$ is $T_1\ln 2/E_{\rm in} = 0.14709$ at every size, by construction, with $T_1 = \kappa/2\pi$ a temperature put in for the reservoir, and the entropy of the traced marks is $0.33$ of $dQ/T_1$ \mk{C CRY-1370; H CRY-1400}. The machine is one to one, so nothing is lost on the whole net, and $dM = T\,dS + {}$work holds only for exchange with a reservoir at $T = \kappa/2\pi$, where it was put in \mk{H CRY-1376}. On a massive Dirac body in a well coupled to a register of marks, $dE = dQ_{\rm marks} + dW$ holds to $3.5\times10^{-17}$ and a slow ramp does work with no mark flipped: the balance is the conservation of energy of one unitary on body and register \mk{C CRY-1425}.
 
 \paragraph{What is open}
-Which of the two counts, if either, has a second law in time. A count of the dark sphere's own arrangements: the quarter is reached through the first law and the screen's places, not by counting the sphere's states. Whether the count of arrangements and the count of marks are one count seen from the two sides of the modem. And the Fisher bound's assumption that a root's ticks are independent draws, which a root's day is not \mk{C ONE-338}.
+Which of the two counts, if either, has a second law in time. A count of the dark sphere's own arrangements: the quarter is reached through the first law and the screen's places, not by counting the sphere's states. Whether the count of arrangements and the count of marks are one count seen from the two sides of the modem. And the Fisher bound's assumption that a root's ticks are independent draws, which a root's frame is not \mk{C ONE-338}.

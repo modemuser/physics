@@ -22,10 +22,10 @@ $N=\alpha/\omega$	einstein	$d\tau=N\,dt$, $N^2=1-2M/R$	test:laws/test_views_of_t
 $N=\alpha/\omega$	quantum	$N=P_\downarrow/P_\uparrow=\tan^2(\theta/2)$	test:laws/test_views_of_the_basics.py::test_quantum_N_is_the_ratio_of_born_weights
 $N=\alpha/\omega$	statistical	$N=e^{(\varepsilon-\mu)/k_BT}$, $f=1/(1+N)$	test:laws/test_views_of_the_basics.py::test_statistical_N_is_the_odds_of_the_fermi_function
 $N=\alpha/\omega$	newton	$N\approx1+\Phi/c^2$, $\Phi=-GM/r$	test:laws/test_views_of_the_basics.py::test_newton_N_is_one_plus_the_potential_over_c_squared
-$4\alpha\omega=1-u^2$	einstein	$4\sigma_e\sigma_o=1/\gamma^2=m^2/E^2$	test:laws/test_views_of_the_basics.py::test_einstein_u_is_v_over_c_and_4_sigma_e_sigma_o_is_one_over_gamma_squared
-$4\alpha\omega=1-u^2$	quantum	$4\sigma_e\sigma_o=\sin^2\theta=\langle\sigma_x\rangle^2+\langle\sigma_y\rangle^2$	test:laws/test_views_of_the_basics.py::test_quantum_4_sigma_e_sigma_o_is_the_transverse_polarisation_squared
-$4\alpha\omega=1-u^2$	statistical	$4\sigma_e\sigma_o=\mathrm{Var}(\sigma)=1-\langle\sigma\rangle^2$	test:laws/test_views_of_the_basics.py::test_statistical_4_sigma_e_sigma_o_is_the_variance
-$4\alpha\omega=1-u^2$	newton	$4\sigma_e\sigma_o\approx1-v^2/c^2$	test:laws/test_views_of_the_basics.py::test_newton_u_and_4_sigma_e_sigma_o_in_the_slow_limit
+$4\alpha\omega=1-u^2$	einstein	$4p_+p_-/E^2=1/\gamma^2=m^2/E^2$	test:laws/test_views_of_the_basics.py::test_einstein_u_is_v_over_c_and_4_sigma_e_sigma_o_is_one_over_gamma_squared
+$4\alpha\omega=1-u^2$	quantum	$4p_+p_-/E^2=\sin^2\theta=\langle\sigma_x\rangle^2+\langle\sigma_y\rangle^2$	test:laws/test_views_of_the_basics.py::test_quantum_4_sigma_e_sigma_o_is_the_transverse_polarisation_squared
+$4\alpha\omega=1-u^2$	statistical	$4p_+p_-/E^2=\mathrm{Var}(\sigma)=1-\langle\sigma\rangle^2$	test:laws/test_views_of_the_basics.py::test_statistical_4_sigma_e_sigma_o_is_the_variance
+$4\alpha\omega=1-u^2$	newton	$4p_+p_-/E^2\approx1-v^2/c^2$	test:laws/test_views_of_the_basics.py::test_newton_u_and_4_sigma_e_sigma_o_in_the_slow_limit
 $1/T=\ln(\alpha/\omega)$	einstein	$\nu'/\nu=\sqrt N$, $1/T=2\ln(\nu'/\nu)$	test:laws/test_views_of_the_basics.py::test_einstein_inverse_T_is_twice_the_log_of_the_doppler_factor
 $1/T=\ln(\alpha/\omega)$	quantum	$\hat w=e^{-H/k_BT}/Z$, $\ln(w_{22}/w_{11})=-\Delta E/k_BT$	test:laws/test_views_of_the_basics.py::test_quantum_inverse_T_is_the_gibbs_ratio_of_a_two_level_state
 $1/T=\ln(\alpha/\omega)$	statistical	$p_2/p_1=e^{-\Delta E/k_BT}$	test:laws/test_views_of_the_basics.py::test_statistical_inverse_T_is_the_boltzmann_ratio_of_two_weights
@@ -34,9 +34,9 @@ $\psi=2\omega$	einstein	$\psi=1+M/2r$, $R=r\psi^2$	test:laws/test_views_of_the_b
 $\psi=2\omega$	quantum	$\psi=\langle1+\sigma_z\rangle=2\langle P_\uparrow\rangle$	test:laws/test_views_of_the_basics.py::test_quantum_psi_is_twice_the_projector_expectation
 $\psi=2\omega$	statistical	$\psi=2f=2/(e^x+1)$	test:laws/test_views_of_the_basics.py::test_statistical_psi_is_twice_the_fermi_function
 $\psi=2\omega$	newton	$\psi=1-\Phi/2c^2$, $\nabla^2\psi=0$	test:laws/test_views_of_the_basics.py::test_newton_psi_is_a_harmonic_potential
-$\chi$: $B=E_e+E_o$	einstein	$B=E$, $E_e-E_o=p$, $m^2=4E_eE_o$	test:laws/test_views_of_the_basics.py::test_einstein_B_is_the_energy_and_the_difference_is_the_momentum
-$\chi$: $B=E_e+E_o$	quantum	$|a|^2+|b|^2=1$: $B=E_e+E_o$	test:laws/test_views_of_the_basics.py::test_quantum_B_is_the_norm_of_the_counts
-$\chi$: $B=E_e+E_o$	statistical	$\hat p=E_e/B$ (binomial)	test:laws/test_views_of_the_basics.py::test_statistical_B_is_the_number_of_trials_of_the_frequency
+$\chi$: $B=E_e+E_o$	einstein	$E=p_+ + p_-$, $p=p_+ - p_-$, $m^2=4p_+p_-$	test:laws/test_views_of_the_basics.py::test_einstein_B_is_the_energy_and_the_difference_is_the_momentum
+$\chi$: $B=E_e+E_o$	quantum	$|a|^2+|b|^2=1$: $p_+/E+p_-/E=1$	test:laws/test_views_of_the_basics.py::test_quantum_B_is_the_norm_of_the_counts
+$\chi$: $B=E_e+E_o$	statistical	the share $p_+/E$ (binomial)	test:laws/test_views_of_the_basics.py::test_statistical_B_is_the_number_of_trials_of_the_frequency
 $E_k=mc^2\daleth/k$	quantum	$E=h\nu=h/(k\tau)$	test:laws/test_views_of_the_basics.py::test_E_k_in_quantum_is_planck_for_a_window_of_k_ticks
 $E_k=mc^2\daleth/k$	statistical	---	test:laws/test_views_of_the_basics.py::test_E_k_cannot_be_in_statistical
 $E_k=mc^2\daleth/k$	newton	---	test:laws/test_views_of_the_basics.py::test_E_k_cannot_be_in_newton
@@ -74,10 +74,10 @@ $\sin^2\theta_W$	quantum	$\sin^2\theta_W=1-m_W^2/m_Z^2$	test:laws/test_views_of_
 $\sin^2\theta_W$	statistical	$\sin^2\theta_W=\mathrm{Tr}\,T_3^2/\mathrm{Tr}\,Q^2=\tfrac38$	test:laws/test_views_of_the_basics.py::test_sin2_theta_in_statistical_is_a_ratio_of_traces_over_a_family
 $\alpha_s$	statistical	$C_F=\tfrac13\mathrm{Tr}\sum_aT_aT_a=\tfrac43$	test:laws/test_views_of_the_basics.py::test_alpha_s_in_statistical_is_the_colour_average_of_the_casimir
 $\alpha_s$	newton	$V=-\tfrac43\alpha_s\hbar c/r$	test:laws/test_views_of_the_basics.py::test_alpha_s_in_newton_is_the_coulomb_part_of_the_cornell_potential
-$m_p/m_e$	einstein	$E=mc^2$: $E_p/E_e=m_p/m_e$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_einstein_is_the_ratio_of_rest_energies
+$m_p/m_e$	einstein	$E=mc^2$: $E_p/E_{\rm e}=m_p/m_e$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_einstein_is_the_ratio_of_rest_energies
 $m_p/m_e$	quantum	$m_p/m_e=\lambda_C(e)/\lambda_C(p)$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_quantum_is_the_inverse_ratio_of_compton_wavelengths
 $m_p/m_e$	statistical	$\lambda_\mathrm{th}=h/\sqrt{2\pi mk_BT}$: $m_p/m_e=(\lambda_e/\lambda_p)^2$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths
 $m_p/m_e$	newton	$m_1v_1+m_2v_2=0$: $m_p/m_e=|v_e/v_p|$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds
-$m_\mu/m_e$, $m_\tau/m_\mu$	einstein	$E=mc^2$: $E_\mu/E_e=m_\mu/m_e$, $E_\tau/E_\mu=m_\tau/m_\mu$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_einstein_is_the_ratio_of_rest_energies
+$m_\mu/m_e$, $m_\tau/m_\mu$	einstein	$E=mc^2$: $E_\mu/E_{\rm e}=m_\mu/m_e$, $E_\tau/E_\mu=m_\tau/m_\mu$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_einstein_is_the_ratio_of_rest_energies
 $m_\mu/m_e$, $m_\tau/m_\mu$	statistical	$\lambda_\mathrm{th}=h/\sqrt{2\pi mk_BT}$: $m_\mu/m_e=(\lambda_e/\lambda_\mu)^2$, $m_\tau/m_\mu=(\lambda_\mu/\lambda_\tau)^2$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_statistical_is_the_squared_ratio_of_thermal_wavelengths
 $m_\mu/m_e$, $m_\tau/m_\mu$	newton	$m_1v_1+m_2v_2=0$: $m_\mu/m_e=|v_e/v_\mu|$, $m_\tau/m_\mu=|v_\mu/v_\tau|$	test:laws/test_views_of_the_basics.py::test_mass_ratio_in_newton_is_the_inverse_ratio_of_recoil_speeds

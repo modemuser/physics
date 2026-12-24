@@ -114,6 +114,12 @@ def holon_count(quantity: str, value: object) -> int:
     return holon_counts(quantity)[holon(quantity).index(value)]
 
 
+def whole_energy(name: str) -> Fraction:
+    """the energy E of a whole body (both its halves and its colours), as the sheet's cell prints it"""
+    from physics.observer.particles import whole_body
+    return whole_body.read(name)[0]
+
+
 def storey_alphabet_born() -> dict[str, dict[int, object]]:
     """Alphabet births on E1..E8: primes of daleth in clocks, hour_pair (mu, xi), colour norm b3, and Weyl orders."""
     seen_primes: set[int] = set()

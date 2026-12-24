@@ -12,7 +12,7 @@
 <!-- /front -->
 
 <!-- standing: written by tools/readme_front.py from registry/established.json and paper/counts.tex -->
-**Where it stands:** of 209 published observations listed as targets, 48 are reached and 49 in part; 562 targets are not reached, each a failing test that states its target. The live counts, law by law and field by field, are on [the status page](https://physics.misera.org/status/).
+**Where it stands:** of 209 published observations listed as targets, 48 are reached and 49 in part; 708 targets are not reached, each a failing test that states its target. The live counts, law by law and field by field, are on [the status page](https://physics.misera.org/status/).
 <!-- /standing -->
 
 Nothing here has been peer reviewed; it is published so that it can be checked. It was made in six weeks by one

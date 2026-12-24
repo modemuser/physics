@@ -361,9 +361,11 @@ def shorten(t, n):
 # collected, so a claim page says which paper marks it (10 Dec: note, letter, article, book).
 PAPER_LEVELS = (
     ("the note", "note.html", ("paper/note.tex",)),
-    ("the letter", "letter.html", ("paper/letter.tex", "paper/letter/*.tex")),
-    ("the article", "article.html", ("paper/article.tex", "paper/article/*.tex")),
-    ("the book", "book.html", ("paper/book.tex", "paper/book/**/*.tex")),
+    ("the letter", "letter.html", ("paper/letter.tex", "paper/letter/*.tex", "paper/common/*.tex")),
+    ("the article", "article.html", ("paper/article.tex", "paper/article/*.tex", "paper/common/*.tex")),
+    ("the book", "book.html", ("paper/book.tex", "paper/book/**/*.tex", "paper/common/*.tex",
+                                  "paper/article/2-energy-momentum-mass.tex", "paper/article/A-the-ledger.tex",
+                                  "paper/article/B-not-reached.tex")),
 )
 MK_RE = re.compile(r"\\mk\{([^{}]*)\}")
 MK_ID_RE = re.compile(r"\b(?:[A-Z]{2,4}-NEW-\d+|[A-Z]{3}-\d{3,4}|H-\d{3})\b")

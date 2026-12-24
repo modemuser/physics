@@ -58,11 +58,11 @@ Up to $E_8$ the Coxeter element is a rotation of finite order, its polynomial a 
 \[
 2,\ 2,\ 6,\ 5,\ 8,\ 12,\ 18,\ 30 ,
 \]
-$E_8$'s thirty being the day $\daleth$ \mk{L CRY-1590, CRY-1346; C ONE-336}. At $E_9$ the formula gives
+$E_8$'s thirty being the frame's \mk{L CRY-1590, CRY-1346; C ONE-336}. At $E_9$ the formula gives
 \[
 P_9(x) = \frac{(x^2 - 1)(x^3 - 1)(x^5 - 1)}{x - 1} = (x - 1)^2\,\Phi_2(x)\,\Phi_3(x)\,\Phi_5(x),
 \]
-the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. No power of the element is the identity, and the double root at one is a Jordan block along $\delta$: after $\daleth$ steps every vector is back in $E_8$ and has moved along the null direction, $x \mapsto x - \langle x, b\rangle\,\delta$, with $b$ a fixed vector of $E_8$ of squared length $\daleth$. The element is a shear; it never comes round and only counts along $\delta$ \mk{L CRY-053, CRY-1590; C CRY-552}. The degrees $1$, $2$ and $4$ of $\Phi_2$, $\Phi_3$ and $\Phi_5$ are the ranks of the modem's three carriers (section~\ref{four-waves}). From $E_{10}$ on the polynomial has one Salem factor: one real root $\lambda_n > 1$, its inverse, and every other root on the unit circle~\cite{mcmullen2002}. The element is a boost that stretches by $\lambda_n$ each time, times rotations. At $E_{10}$ the Salem factor is Lehmer's polynomial~\cite{lehmer1933},
+the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. No power of the element is the identity, and the double root at one is a Jordan block along $\delta$: after $30$ steps every vector is back in $E_8$ and has moved along the null direction, $x \mapsto x - \langle x, b\rangle\,\delta$, with $b$ a fixed vector of $E_8$ of squared length $30$. The element is a shear; it never comes round and only counts along $\delta$ \mk{L CRY-053, CRY-1590; C CRY-552}. The degrees $1$, $2$ and $4$ of $\Phi_2$, $\Phi_3$ and $\Phi_5$ are the ranks of the modem's three carriers (section~\ref{four-waves}). From $E_{10}$ on the polynomial has one Salem factor: one real root $\lambda_n > 1$, its inverse, and every other root on the unit circle~\cite{mcmullen2002}. The element is a boost that stretches by $\lambda_n$ each time, times rotations. At $E_{10}$ the Salem factor is Lehmer's polynomial~\cite{lehmer1933},
 \[
 x^{10} + x^9 - x^7 - x^6 - x^5 - x^4 - x^3 + x + 1 ,
 \]
@@ -82,7 +82,7 @@ $E_4$ & $A_4$ & $5$ & $(4,0,0)$ & $20$ & order $5$ \\
 $E_5$ & $D_5$ & $4$ & $(5,0,0)$ & $40$ & order $8$ \\
 $E_6$ & $E_6$ & $3$ & $(6,0,0)$ & $72$ & order $12$ \\
 $E_7$ & $E_7$ & $2$ & $(7,0,0)$ & $126$ & order $18$ \\
-$E_8$ & $E_8$ & $1$ & $(8,0,0)$ & $240$ & order $\daleth = 30$ \\
+$E_8$ & $E_8$ & $1$ & $(8,0,0)$ & $240$ & order $30$ \\
 $E_9$ & affine $E_8$ & $0$ & $(8,0,1)$ & infinite, $\delta$ imaginary & $(x-1)^2\Phi_2\Phi_3\Phi_5$: a shear \\
 $E_{10}$ & $T_{2,3,7}$ & $-1$ & $(9,1,0)$ & infinite, $2\delta + a_{10}$ & Salem of degree $10$ (Lehmer's), $\lambda = 1.17628$ \\
 $E_{11}$ & $T_{2,3,8}$ & $-2$ & $(10,1,0)$ & infinite & $\Phi_2$, Salem of degree $10$, $\lambda = 1.23039$ \\
@@ -94,20 +94,20 @@ $E_{16}$ & $T_{2,3,13}$ & $-7$ & $(15,1,0)$ & infinite & Salem of degree $16$, $
 \bottomrule
 \end{tabular}
 \end{center}
-Every entry is computed exactly, the stretch $\lambda_n$ from the exact polynomial \mk{C ONE-336}; the determinants, inertias and orders for $n = 6$ to $12$ are also Lean \mk{L CRY-1346, CRY-1437}. The cyclotomic factors that return above $E_9$ are the clocks of the storeys below come round again, a clock of period $m$ every $m$ storeys (section~\ref{coxeter-above-e8}).
+Every entry is computed exactly, the stretch $\lambda_n$ from the exact polynomial \mk{C ONE-336}; the determinants, inertias and orders for $n = 6$ to $12$ are also Lean \mk{L CRY-1346, CRY-1437}. The cyclotomic factors that return above $E_9$ are the rings of the storeys below come round again, a ring of period $m$ every $m$ storeys (section~\ref{coxeter-above-e8}).
 
 \paragraph{One function through nine}
 The three regimes are one family of roots of one polynomial. A root $x \ne 1$ of the formula has $x^{n-2} = R(x)$ with $R(x) = -(x^3 + x^2 - 1)/(x^3 - x - 1)$; put $x = e^s$ and solve for the storey,
 \[
 n = 2 + \frac{\ln R(e^s)}{s} = 9 + 30\,s^2 + \tfrac{455}{2}\,s^4 + O(s^6)
 \]
-\mk{C CRY-1508}. Below nine the root lies on the unit circle, $s = i\theta$, and $n < 9$; above nine it is real, $s = \ln\lambda_n$, and $n > 9$; at nine the two meet at $s = 0$. The continuation is a quarter turn, $\theta \to i\eta$, and section~\ref{coxeter-above-e8} gives it in full with its form in the three clocks.
+\mk{C CRY-1508}. Below nine the root lies on the unit circle, $s = i\theta$, and $n < 9$; above nine it is real, $s = \ln\lambda_n$, and $n > 9$; at nine the two meet at $s = 0$. The continuation is a quarter turn, $\theta \to i\eta$, and section~\ref{coxeter-above-e8} gives it in full with its form in the three rings.
 
 \paragraph{What the regimes hold}
 \begin{center}\small
 \begin{tabular}{llll}
 \toprule
-$E_8$ & $\det > 0$ & what there is & the holon $\rho$: nine reflections on 240 roots \\
+$E_8$ & $\det > 0$ & what there is & the holon: nine reflections on 240 roots \\
 $E_9$ & $\det = 0$ & the modem & $u = \omega - \alpha = \sin\theta = \tanh\eta$: counts to a rapidity \\
 $E_{12}$ & $\det < 0$ & where it moves & $x^2 + y^2 + z^2 - t^2$ on four null links: Dirac's mass shell \\
 \bottomrule

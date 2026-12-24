@@ -1,0 +1,126 @@
+% The article, section 2: energy, momentum and mass (24 Dec). The seven parts of the standalone paper are its own text
+% (paper/common, one source, numbers held by physics.tests.test_standalone_paper); the derivations between them are the
+% article's. Records: ONE-637, 677, 685 (the counts), 655, 666 (the angle), 654, 681 (the half mirror, the hand), 683 (the
+% polynomials), 412 (the form is empty), 707, 713, 714 (the stretch), 690 (the neutrinos). The earlier routes, whole, are
+% in the book; tests: observer/particles/test_one_formula.py, test_half_mirror.py, test_day_of_sixty.py, test_koide_table.py.
+\section{Energy, momentum and mass}\label{sec:masses}
+
+On the same thirty ticks we now count an energy, a momentum and a mass. They lead to one formula for the masses of the three generations. We say each step in short and then derive it.
+
+\subsection{\texorpdfstring{$E^2 = p^2 + m^2$}{E2 = p2 + m2}, counted}
+
+\input{common/counted}
+
+\paragraph{Why the charges give it.} Split the bits into the still part, the ring of two and the rest, $R$, of periods three and five \mk{C ONE-637}. By section~\ref{sec:charges} the still part is a constant and the ring of two changes sign each tick,
+\[
+g_t = -\frac{Y}{5} + (-1)^t\, T_3 + R(t) .
+\]
+In the sum of the squares with alternating sign only the product of the first two survives, since three and five are prime to two:
+\[
+p = \sum_t (-1)^t g_t^2 = 30\cdot 2\cdot\Big(-\frac Y5\Big)\, T_3 = -12\,Y\,T_3 .
+\]
+The sum without signs is Parseval's identity of section~\ref{sec:clocks}, with the brightnesses of section~\ref{sec:forces}, written $\ell_d$ here, $\ell_1 = \tfrac65 Y^2$, $\ell_2 = 2T_3^2$ and $\ell_3 = C$:
+\[
+E = 6\,\ell - 5\,\ell_1 + 9\,\ell_2 + 4\,\ell_3 = 6\,\ell - 6\,Y^2 + 18\,T_3^2 + 4\,C .
+\]
+Both sides are quadratic, so they hold for every vector of the lattice and not only for a root.
+
+\subsection{The electron}
+
+\input{common/electron}
+
+\paragraph{The turn of two shifts.} On affine $E_8$ an element carries a frame number, $x\,z^n$, and two elements do not only bracket: they leave a multiple of one central element $K$~\cite{kac1990},
+\[
+[x\,z^m,\; y\,z^n] = [x, y]\,z^{m+n} + m\,\langle x, y\rangle\,\delta_{m+n,0}\,K .
+\]
+For the directions that stand still, one frame up and one frame down, this is Heisenberg's relation, so two shifts taken in turn do not commute: their order leaves a turn. A step of the generations moves a root by a vector $r$ of squared length two. Shift by the share of the even ticks one way and by the share of the odd ticks the other, and the turn is \mk{C ONE-655}
+\[
+\frac{p_+}{E}\cdot\frac{p_-}{E}\cdot\frac{\langle r, r\rangle}{2} = \frac{p_+\,p_-}{E^2} = \frac{m^2}{4E^2} = \delta .
+\]
+Over two frames, there and back, the shifts add to nought and this turn remains; the shift by a state's own root is the algebra's own bracket, so the sizes of the shifts are not chosen \mk{C ONE-666}. Three steps bring the generation back and turn by $3\delta$.
+
+\paragraph{What is chosen in it.} The even ticks of a frame are taken together, and so are the odd ones, before the two shifts are made. Made tick by tick, in the ticks' own order, the shifts close as well, but they leave other turns, $10/243$ and $2/243$ for the electron's two halves. Why a frame is gathered in this way we do not know. It is the third of the open choices in section~\ref{sec:put-in} \mk{C ONE-666}.
+
+\paragraph{Why it is not a fraction of a circle.} An angle made of mirrors is algebraic: its cosine solves a polynomial with whole coefficients. The cosine of $2/9$ does not, by Lindemann's theorem~\cite{lindemann1882}. So the angle cannot come from any product of mirrors, and it has to come from the shifts \mk{C ONE-655}.
+
+\subsection{The mass formula}
+
+\input{common/mass-formula}
+
+\paragraph{Half a mirror, there and back.} On the pair of states that a mirror $S$ exchanges, its lift to the algebra is a quarter turn. Half of it is an eighth turn, and there and back \mk{C ONE-654}
+\[
+S^{1/2} + S^{-1/2} = 2\cos 45^\circ = \sqrt2 .
+\]
+A step $P$ of the generations, with the turn that goes with it, is on the three modes of the cycle
+\[
+T = e^{i\delta}P + e^{-i\delta}P^{-1} = 2\cos\!\Big(\delta + \frac{2\pi k}{3}\Big) .
+\]
+Staying and stepping are taken once each, $C = \tfrac12(\sqrt2 + T)$. With $M$ the mirror that takes the left half to the right one, the mass is what the way $C\,M\,C$ leaves. And $C$ may not itself exchange the halves, or a particle and its antiparticle would have two masses~\cite{luders1954}. So it passes through the mirror \mk{C ONE-681}:
+\[
+C\,M\,C = M\,C^2 , \qquad\text{hence}\qquad \sqrt{m_k} \;\propto\; \sqrt2 + 2\cos\!\Big(\delta + \frac{2\pi k}{3}\Big) .
+\]
+That is~\eqref{eq:koide}.
+
+\paragraph{The cubic.} With $x$ the angle and $y = 1 + \sqrt2\cos x$, the identity $\cos 3x = 4\cos^3x - 3\cos x$ becomes
+\[
+(y - 1)^3 - \tfrac32\,(y - 1) = \tfrac{1}{\sqrt2}\cos 3x ,
+\]
+and $3x$ is $3\delta$ for all three generations. Multiplied out, it is the cubic above \mk{C ONE-683}.
+
+\paragraph{What the formula claims.} The form by itself says little. A table on three generations that their cycle $P$ leaves alone is a circulant, and its eigenvalues are \mk{C ONE-412}
+\[
+d\,1 + c\,P + \bar c\,P^{-1} \;\longmapsto\; d + 2|c|\cos\!\Big(\arg c + \frac{2\pi k}{3}\Big) .
+\]
+That is three real numbers for three masses, so any three masses can be written so. Its traces give Koide's ratio,
+\[
+\frac{\sum_k m_k}{\big(\sum_k \sqrt{m_k}\big)^2} = \frac13 + \frac23\,\frac{|c|^2}{d^2} ,
+\]
+and two thirds says that staying weighs as much as stepping, which is Foot's angle of $45^\circ$ between the vector of the three roots and the vector $(1,1,1)$~\cite{foot1994}. The content is therefore in two numbers, the $\sqrt2$ and the angle. With the roots taken positive the ratio holds up to an angle of $\pi/12$ \mk{L CRY-664, CRY-731}, and $2/9$ and $12/49$ both lie below it.
+
+\subsection{The electron, the muon and the tau}
+
+\input{common/charged-leptons}
+
+% abstract: the lepton mass ratios
+\paragraph{As ratios.} The formula gives $m_\mu/m_e = 206.770$ and $m_\tau/m_\mu = 16.818$. The measured ratios are 206.768 and 16.8177~\cite{pdg2026}. Both agree within $10^{-4}$ \mk{D ONE-637}. Koide's relation alone, solved with the measured electron and muon, gives the tau within one standard error \mk{D CRY-843}.
+
+\subsection{One, one, one}
+
+\input{common/one-one-one}
+
+\subsection{The quarks}
+
+\input{common/quarks}
+
+\paragraph{The direction that is left, derived.} Of the 248 directions of $E_8$, 134 commute with the step of the generations, 17 of these with the mirrors that act in the formula, three of these with the gluons, and one of these with the $W$ \mk{C ONE-707}. That one reads $0$ on the heaviest generation, $1$ on the lightest and $-1$ on the middle one, on both halves alike. A stretch along it therefore multiplies the three masses by $1$, $\kappa$ and $1/\kappa$, and the product of the two lighter ones cannot change.
+
+\paragraph{The stretch as a length.} The part of a body along the direction of the electric charge has a squared length: $3$ for the electron, $\tfrac13$ for a down quark and $\tfrac43$ for an up quark \mk{C ONE-714}. These are as the squares of the charges, and the stretch is the electron's length over the quark's:
+\[
+\kappa = \sqrt{\frac{3}{1/3}} = 3, \qquad \kappa = \sqrt{\frac{3}{4/3}} = \frac32 .
+\]
+That the electron is the measure, and that the stretch is this ratio, is put in.
+
+% abstract: the quark masses
+\paragraph{Not reached.} The quark masses are near and not reached: every one of the four ratios misses its measured value by more than two errors, and each is a failing test that states its target (section~\ref{sec:put-in} and appendix~\ref{app:not-reached}) \mk{D ONE-706, ONE-707}.
+
+\subsection{The carriers of the forces}
+
+\input{common/carriers}
+
+\subsection{The neutrinos}
+
+\paragraph{What the formula says of them.} The neutrinos feel the same mirrors, so the formula gives them masses too. Read with the electron's scale, the heaviest neutrino would weigh over a thousand times as much as the electron \mk{D ONE-690}. The measured ones are lighter by at least a factor of a million. So either a scale of their own or a second mass on the right-handed side has to stand between, and we have neither. The splittings are not reached \mk{D ONE-417}.
+
+\subsection{Earlier routes to the masses}
+
+These came before the formula. We keep in short what each one taught.
+
+\paragraph{Three events of two.} An event of two takes two lines to their sum and their difference. Three of them, one on each pair of generations, add to the table $1 + \tfrac{1}{\sqrt2}(uP + \bar uP^{-1})$, with $u$ a unit phase, which has Koide's two thirds for every phase \mk{L CRY-664, CRY-731; C ONE-412}. The table was a choice among several. The formula above has the same table and says where it comes from, the half mirror and the step.
+
+\paragraph{The angle from pairs of roots.} The electron's angle was first found on pairs of one left and one right root, with the same $2/9$ \mk{C ONE-375}. For the up quarks that rule joined two quarks of unlike colour. Counted on a quark's own two halves the angle is $12/49$ \mk{C ONE-679}.
+
+\paragraph{Phases alone.} A table that moves the generations and never lets them stay cannot give the measured steps: its heaviest mass is at most twice the middle one, for every phase \mk{C ONE-410}. The staying part is needed.
+
+\paragraph{The triangle of the generations.} Read along any axis the package has, the triangle that the three generations form gives algebraic angles only, and $2/9$ is not among them \mk{C ONE-407}.
+
+\paragraph{Colour as extra motion.} Quarks need stepping to outweigh staying. Tables on the nine cells of generation and colour do not do it: on a colourless whole the turn of colour adds to the staying part and nothing to the step \mk{C ONE-413}. What tells quarks from leptons now is the stretch, not colour.

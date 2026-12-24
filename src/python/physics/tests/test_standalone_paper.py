@@ -27,8 +27,13 @@ RATIOS = {"s/d": "$m_s/m_d$", "b/s": "$m_b/m_s$", "c/u": "$m_c/m_u$", "t/c": "$m
 
 
 def _text() -> str:
-    with open(os.path.join(ROOT, "paper", "standalone", NAME, NAME + ".tex"), encoding="utf-8") as f:
-        return f.read()
+    """the paper with its shared sections (paper/common, one text for the standalone paper and the four levels) in place"""
+    folder = os.path.join(ROOT, "paper", "standalone", NAME)
+
+    def read(path: str) -> str:
+        with open(path, encoding="utf-8") as f:
+            return re.sub(r"\\input\{([^}]+)\}", lambda m: read(os.path.join(folder, m.group(1) + ".tex")), f.read())
+    return read(os.path.join(folder, NAME + ".tex"))
 
 
 def _squeezed(s: str) -> str:
@@ -112,6 +117,32 @@ def test_the_one_line_for_all_charged_matter() -> None:
 
 
 # ------------------------------------------------------------------------------------------------ 3: one, one, one
+
+def test_the_electrons_thirty_numbers() -> None:
+    """The figure's thirty numbers are an electron's own bits, both halves together, with the tick counted from nought:
+    g_t = <tick^t a, theta>, so that the sums on even and on odd ticks give its charges (Y -3/2, T3 -1/2); and the text's
+    p_+ and p_- are the sums of their squares (24 Dec: the figure had begun one tick late, even and odd exchanged)."""
+    import numpy as np
+    from physics.machine.tick import tick_matrix
+    from physics.math.e8 import CARTAN, THETA
+    from physics.observer.particles.own_halves import fused
+    text = _text()
+    fig = text[text.index("the thirty numbers are these"):text.index("odd ticks: squares add to")]
+    drawn = {int(m[1]): int(m[2]) for m in re.finditer(r"at \((\d+),-?[\d.]+\) \{\$(-?\d)\$\}", fig)}
+    form, w = np.array(CARTAN) @ np.array(THETA), np.array(tick_matrix())
+    bodies = []
+    for v in fused("leptons"):
+        x, bits = np.array(v), []
+        for _ in range(30):
+            bits.append(int(x @ form))
+            x = w @ x
+        bodies.append(bits)
+    got = [drawn[t] for t in range(30)]
+    assert got in bodies, (got, bodies)
+    even, odd = sum(g * g for g in got[0::2]), sum(g * g for g in got[1::2])
+    for want in (rf"$p_+ = {even}$ and $p_- = {odd}$", rf"even ticks: squares add to {even}", rf"odd ticks: squares add to {odd}"):
+        assert want in text, want
+
 
 def test_the_three_numbers() -> None:
     from physics.observer.particles import steady_and_turning as ST

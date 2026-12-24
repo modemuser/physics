@@ -1,9 +1,9 @@
 # The outline of the four levels
 
-One outline for the note, the letter, the article and the book. Its sections are the abstract's paragraphs
-(`paper/abstract.tex`), in the abstract's order. Every level has these six sections in this order; the levels differ
-only in depth. The note says each section in one paragraph and points to the letter; the letter carries the equations;
-the article the derivations; the book everything, with the Lean statements of the old map beside the package's tests.
+One outline for the note, the letter, the article and the book (order of 24 Dec). Every level has these seven sections in
+this order; the levels differ only in depth. The note says each section in short; the letter carries the equations; the
+article the derivations; the book everything, with the Lean statements of the old map beside the package's tests. What the
+levels share word for word stands once, in `paper/common/`.
 
 **Title.** *A Theory of Physics in Git: From Quarks to Water*;
 subtitle *Counts and reflections put Einstein, Dirac, Schrödinger and Bell on one ladder*.
@@ -11,28 +11,238 @@ subtitle *Counts and reflections put Einstein, Dirac, Schrödinger and Bell on o
 **How to read the claims.**
 
 - A claim is listed only when it has a passing test in the package or a Lean record. A target the package does not
-  reach is never a claim: it is an expected failure (`tests/targets.py`), listed in section 6 with its test.
+  reach is never a claim: it is an expected failure (`tests/targets.py`), listed in section 7 with its test.
 - Status, never upgraded: **Lean** (a record with a Lean theorem); **computed exactly** (exact arithmetic or symbolic,
   the record says so); **computed** (the record says computed, without "exactly"); **computed in digits** (floating
   point or a comparison with a measured value); **put in** (a Setting of kind "put in" in `physics/config.py`);
   **borrowed** (a textbook law the code uses, a Setting of kind "borrowed"); **reading** (an interpretation, a Setting
   of kind "interpretation" or a record marked so).
 - A test is written `<module under physics.tests>::<function>`, e.g. `laws.test_laws::test_CRY_088_dirac`. Every test
-  named here was run on 15 Dec and passes (or, in section 6, returns its expected failure).
+  named here was run on 15 Dec and passes (or, in section 7, returns its expected failure).
 - Records are ids of `registry/results/crystal.jsonl` (`CRY-nnn`, `ONE-nnn`).
 - Symbols, one meaning each in all four levels (15 Dec, from the letter's writers): $\theta$ the modem's latitude,
   $\vartheta$ E8's highest root, $\eta$ the rapidity ($u = \tanh\eta$), $\varphi$ the golden ratio, $r$ the isotropic
-  radius, $R = r\psi^2$ the areal one, $b$ the day vector, $\beta_d$ a brightness, $w$ for $1/R$ in the orbit equation.
+  radius, $R = r\psi^2$ the areal one, $b$ the frame vector, $\beta_d$ a brightness, $w$ for $1/R$ in the orbit equation.
 - "Not yet tied" lists what a section wants to say but cannot yet: no passing test and no Lean record. Writers leave
   it out of the text or say it as open.
 
-**Words.** The model's terms: counts, shares, possibilities, the chronon $\chi$, the holon $\rho$, the modem
-(modulation, demodulation, projection), the four null links, the dark sphere ("black hole" only when citing). Fields are
+**Words.** The machine has ticks and rings, the modem has carriers, only an observer has clocks. Thirty ticks are a frame, a
+hundred and twenty four frames. The one Hebrew letter is $\aleph$, the tick. The chronon and the holon are words without a
+sign. The modem (modulation, demodulation, projection), the four null links, the dark sphere ("black hole" only when citing). Fields are
 the far view of counts. A body is never in two places: two possibilities in the observer's grid.
 
 ---
 
-## 1. From E8 to spacetime
+## 1. From counting to particles
+
+The tick $\aleph$, one turn of the nine reflections of affine $E_8$, is a steady direction and three rings of two, three and
+five going round in one loop of thirty. The bits a root leaves sort the 240 roots into the standard model's multiplets and
+charges; the rings are the forces; fused, they give trinification with $\sin^2\theta_W = 3/8$. Matter stands on three
+places of the ring of five, where the anomalies add to nought (ONE-674).
+
+**Claims:**
+
+- The tick has order 30 on $E_8$ in all 256 orders of the nine and shifts the stack's level by the day sum. Lean
+  CRY-053, CRY-1436. `test_paper::test_W_has_order_30_in_all_256_orders_CRY_246`,
+  `test_paper::test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056`.
+- Its characteristic polynomial is $\Phi_1\Phi_2\Phi_3\Phi_5$; it is $E_8$'s Coxeter element times the reflection of
+  $E_9$'s node, Carter class $A_4 + A_2 + A_1$. Lean CRY-1633; computed CRY-1568.
+  `machine.test_two_coxeter_elements::test_d_carter_class_of_the_tick`,
+  `machine.test_two_coxeter_elements::test_a_the_tick_is_e8s_coxeter_element_times_the_reflection_of_e9s_node`.
+- On its clocks $W = 1 \oplus \aleph_2 \oplus \aleph_3 \oplus \aleph_5$ (dimensions 1, 1, 2, 4, whole-number blocks), and $E_8$'s
+  Coxeter element $c'$ is their tensor product $\aleph_2 \otimes \aleph_3 \otimes \aleph_5$ up to a whole-number change of basis: the tick's angles are the union of its
+  clocks', the fused clock's their sums. Computed exactly.
+  `machine.test_two_coxeter_elements::test_e_c_is_the_tensor_product_of_the_ticks_three_clocks`,
+  `machine.test_two_coxeter_elements::test_e_angles_sum_against_union`,
+  `machine.test_two_coxeter_elements::test_e_both_split_by_the_chinese_remainder_theorem`.
+- A root's thirty bits are exactly a steady part and three carriers of period 2, 3, 5, on the $2 \times 3 \times 5$
+  block of the day. Lean CRY-1649, CRY-1854.
+  `machine.test_two_coxeter_elements::test_e_the_modems_carriers_read_w_on_1_2_3_5_and_c_on_30_alone`,
+  `modem.test_modem::test_brightness_adds_to_two_and_steady_is_day_sum`,
+  `modem.test_action::test_each_carrier_returns_after_its_period_with_whole_turns`.
+- For the 180 roots with bits of size at most one the own time of a day is the number of empty ticks,
+  $\sum_t \sqrt{1 - g_t^2} = E$. Lean CRY-1651.
+- The chain of unification one root at a time: roots meeting none of $k$ chronons are $E_7, E_6, D_5, A_4,
+  A_2 \times A_1$; five leave $SU(3)\times SU(2)$. Lean CRY-1684.
+- The five: the tick carries exactly one set of five mutually meeting roots into itself (the five right-handed
+  electrons); minus their sum is the day vector $b$, $Wb = b$, $\langle b, b\rangle = 30$. Lean CRY-1676, CRY-1685.
+  `test_paper::test_day_vector_and_norm_CRY_056`.
+- Seven classes of counts $(E, Q)$, $E + Q = 30$, each a union of whole multiplets, with twelve X and twenty neutral
+  roots beside them; all 248 states are 99 multiplets. Lean CRY-1588, CRY-892; computed CRY-1509.
+  `test_paper::test_classes_of_counts_2_6_60_52_60_50_10_CRY_1509`, `test_paper::test_who_sits_in_each_class_particles_CRY_1509`,
+  `test_textbook_labels::test_every_root_has_a_textbook_name`.
+- The charges are counts of bits: $Y = -(S_e + S_o)/6$, $T_3 = (S_e - S_o)/30$, $q = T_3 + Y$ on all 240 roots;
+  colour is a ripple of period three. Lean CRY-1637, CRY-1638, CRY-1639.
+  `test_textbook_labels::test_charge_is_weak_isospin_plus_hypercharge`, `test_textbook_labels::test_hypercharge_of_every_field`,
+  `test_textbook_labels::test_quarks_are_colour_triplets_gluons_an_octet_leptons_colourless`,
+  `modem.test_seesaw::test_the_charges_are_the_day_sums_and_momentum_their_cross_term`.
+- One generation is the spinor sixteen; its charges cancel every anomaly. Lean CRY-013, CRY-012, CRY-109.
+  `test_paper::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010`,
+  `laws.test_laws::test_CRY_013_charges_of_one_generation`, `laws.test_laws::test_CRY_109_anomaly_cancellation`.
+- Doublets and singlets, left and right hands, antiparticles as opposite roots; every swap of two names breaks the
+  structure. Computed exactly. `test_textbook_labels::test_doublets_and_singlets_of_weak_isospin`,
+  `test_textbook_labels::test_left_and_right_hands`, `test_textbook_labels::test_every_particle_has_its_antiparticle_and_the_photon_is_its_own`,
+  `test_textbook_labels::test_every_swap_of_two_names_breaks_the_machine`.
+- Three generations alike and a fourth apart. Lean CRY-809.
+- The forces are the clocks: hypercharge on the steady clock ($b_1 = 6Y^2/5$), weak isospin on the clock of two,
+  colour on the clock of three. Computed exactly ONE-252. `modem.test_forces::test_each_force_is_one_clock`.
+- The one-loop coefficients counted on the roots are the textbook's. Computed exactly.
+  `modem.test_unification::test_the_coefficients_from_the_roots_are_the_textbooks`.
+- Trinification: the fused hour is the tick's hour times three turns of three; the family $A_2$'s centraliser is
+  $E_6$; the roots split as $E_6$, the family and six 27s; each family is one weight and one 27. Computed ONE-404.
+  `machine.test_trinification::test_the_fused_hour_is_the_ticks_hour_times_three_turns`,
+  `machine.test_trinification::test_the_family_a2s_centraliser_is_e6`,
+  `machine.test_trinification::test_the_roots_split_as_e6_the_family_and_six_twenty_sevens`,
+  `machine.test_trinification::test_each_family_is_one_weight_and_one_twenty_seven`.
+- Hypercharge lies in the weak and right $A_2$ (weak part $1/3$, right part $4/3$ of $|T_3|^2$), so where the
+  couplings are equal $\sin^2\theta_W = 3/8$; the same $3/8$ from the hub at full symmetry. Lean CRY-010; computed
+  ONE-404. `machine.test_trinification::test_hypercharge_lies_in_the_weak_and_right_a2`,
+  `machine.test_trinification::test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths`,
+  `laws.test_laws::test_CRY_010_hub_three_eighths`.
+- The tick's half turn is the reflection in the W root. Computed exactly.
+  `machine.test_two_ticks::test_the_ticks_half_turn_is_the_reflection_in_the_w_boson`.
+
+Count: 17 claims.
+
+**Key equations:**
+
+$$W = s_0\,c', \qquad W^{30} = 1 \text{ on } E_8, \qquad \chi_W = \Phi_1\Phi_2\Phi_3\Phi_5, \qquad W = 1 \oplus \aleph_2 \oplus \aleph_3 \oplus \aleph_5,\quad c' \simeq_{\mathbb Z} \aleph_2 \otimes \aleph_3 \otimes \aleph_5$$
+
+($c'$ the eight reflections of $E_8$ in the tick's order, a Coxeter element of $E_8$ with polynomial $\Phi_{30}$; $s_0$ the
+reflection of $E_9$'s node; $\simeq_{\mathbb Z}$ conjugate by a whole-number matrix of determinant $\pm1$.)
+
+$$g_t(a) = \langle W^t a, \theta\rangle, \qquad Y = -\frac{S_e + S_o}{6}, \quad T_3 = \frac{S_e - S_o}{30}, \quad q = T_3 + Y$$
+
+$$\sin^2\theta_W = \frac{|T_3|^2}{|T_3|^2 + |Y_{\rm weak}|^2 + |Y_{\rm right}|^2\, g_L^2/g_R^2} \;\xrightarrow{\;g_L = g_R\;}\; \frac{1}{1 + \frac13 + \frac43} = \frac38$$
+
+**Depth by level:**
+
+- Note: one paragraph: one tick of nine reflections sorts the 240 roots into the standard model's multiplets and
+  charges, by counts of bits; its three clocks are the forces; fused they give trinification and $3/8$.
+- Letter: the tick and its polynomial, the five and the day vector, the table of seven classes, the charges as counts,
+  the clocks as forces, trinification and $3/8$.
+- Article: the chain of unification root by root, the proofs of the classes, the carriers by the Chinese remainder
+  theorem, the fused clock and its fifteen neighbours, why $3/8$; the census of 248.
+- Book: all of it, with the old map's Lean on the hub, the ten objects, the turn of four, the braid, the lifted turn,
+  generations on the ring.
+
+**Old text to reuse:**
+
+- Current: `book/the-day-thirty-ticks-kinds-and-charges/day-of-thirty.tex`, `classes-of-counts.tex`, `five-chi.tex`,
+  `kind-of-a-root.tex`, `charges-as-counts.tex`, `hypercharge.tex`, `w-hand-over.tex`;
+  `book/the-chronon/storeys-under-chi.tex`; `book/the-roots-of-e8-what-the-chronon-passes/census-of-e8.tex`;
+  `book/generations/one-generation.tex`, `three-and-a-fourth.tex`; `book/modulation-bits-in-a-wave-out/four-waves.tex`;
+  `book/the-tick-one-loop-of-nine-reflections/tick-taken-apart.tex`, `ticks-and-events.tex`.
+- Stale: `book/the-day-thirty-ticks-kinds-and-charges/turn-three-clocks.tex` (13 Dec): has the clocks, not the tensor
+  product $c = \aleph_2 \otimes \aleph_3 \otimes \aleph_5$ nor trinification (ONE-404, 15 Dec) nor the forces as clocks
+  (ONE-252, 14 Dec). `book/the-roots-of-e8-what-the-chronon-passes/cuts-of-e8.tex` names trinification as a cut
+  only. `book/generations/generations-on-a-ring.tex` (13 Dec): lacks the family triangle seen from the side and the
+  rolling (ONE-405, 422, 425, 15 Dec).
+
+**Notes for the book:** "Cite the affine Coxeter literature in day-of-thirty.tex": the spectrum
+$\Phi_1\Phi_2\Phi_3\Phi_5$ and order 30 at every ordering are classical (the Coxeter polynomial of an extended Dynkin
+diagram, $(x-1)^2\,\nu_2\nu_3\nu_5$ for affine $E_8$; Happel; Dlab and Ringel; Lenzing and de la Peña; Carter 1972 for
+the class $A_4 + A_2 + A_1$; Bourbaki for the conjugacy of Coxeter elements of a tree; Kostant 1959). Keep as ours: the
+seven classes as unions of whole standard-model multiplets.
+
+**Not yet tied:** none of the abstract's sentences here. (The old labels' $\sin^2\theta_W$ running to $M_Z$ is not
+claimed; the clocks' order of the couplings' meetings is an expected failure, section 6.)
+
+---
+
+## 2. Energy, momentum and mass
+
+The squares of the bits on even and on odd ticks, $p_+$ and $p_-$: $E = p_+ + p_-$, $p = p_+ - p_-$, $m^2 = 4p_+p_-$, each
+fixed by the charges (ONE-637). One angle, $\delta = m^2/4E^2 = 2/9$ for the electron; staying and stepping by it is Koide's
+formula (ONE-654, 655, 666, 681). The proton is the electron turned over (ONE-669, 713). The quarks' ratios are missed by two to
+sixteen per cent (ONE-706, 707). The source is `paper/common/*.tex` and `paper/article/2-energy-momentum-mass.tex`, one text for
+every level. The claims below are those of the earlier routes; the book keeps them whole.
+
+**Claims:**
+
+- The family cycle $P$ (the fused hour on the three family weights) is a turn of three. Computed exactly.
+  `particles.test_koide_table::test_the_family_cycle_is_a_turn_of_three`.
+- Every Hermitian $3 \times 3$ table commuting with $P$ is a circulant $d\,1 + cP + \bar c P^{-1}$: Koide's form,
+  $\sqrt{m_k} = d + 2|c|\cos(\arg c + 2\pi k/3)$. Computed exactly ONE-412.
+  `particles.test_koide_table::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant`,
+  `particles.test_koide_table::test_the_modes_and_the_eigenvalues`.
+- $Q = \mathrm{tr}\,T^2/(\mathrm{tr}\,T)^2 = (1 + 2|c|^2/d^2)/3 = (1 + \text{moving}/\text{staying})/3$: Koide's $2/3$
+  is staying equal to moving. Computed exactly ONE-412. `particles.test_koide_table::test_the_circulant_law`,
+  `particles.test_koide_table::test_koide_is_equipartition_of_staying_and_moving`.
+- An event of two at half share is a Hermitian involution, $s^2 = 1/2$; three events round the cycle sum to
+  $1 + s(uP + \bar uP^{-1})$, $|c|/d = 1/\sqrt2$, $Q = 2/3$ for every phase; the same table as the family triangle's
+  centre and arm. Lean CRY-664, CRY-731; computed exactly ONE-412; the choice of this table is a reading
+  (`family_root_table = "events"`). `particles.test_koide_table::test_an_event_of_two_is_a_hermitian_involution_at_half_share`,
+  `particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table`,
+  `particles.test_koide_table::test_the_centre_and_arm_table_is_koides`, `test_paper::test_koide_two_thirds_for_every_phase_CRY_664`.
+- The phase: $\arg c = \alpha\omega = (1 - u^2)/4$ at the joined pairs' $|u|$, $2/9$ for the leptons ($|u| = 1/3$),
+  taken in radians (the reading of a count as an arc, BOT-126). Computed exactly ONE-375, ONE-412.
+  `particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
+- The package's Dirac table is this circulant without its diagonal ($d = 0$, $\arg c = $ a twelfth of the turn).
+  Computed exactly. `particles.test_koide_table::test_the_dirac_table_is_the_circulant_without_diagonal`.
+- Target hit: Koide's $Q$ and Brannen's phase of the measured charged leptons, and $m_\mu/m_e$, $m_\tau/m_\mu$ within
+  $10^{-3}$, from the table, no $r$ put in. Computed in digits ONE-412.
+  `particles.test_koide_table::test_T1_koides_q_for_the_charged_leptons`,
+  `particles.test_koide_table::test_T2_brannens_phase_for_the_charged_leptons`,
+  `particles.test_koide_table::test_T3_the_lepton_mass_ratios`.
+- The tau mass from Koide's $2/3$ with the electron and muon, within one error. Computed in digits CRY-843.
+  `laws.test_established::test_H_096_koide_tau_prediction_2026`.
+- The quarks, what colour did: the hour turns colour alone ($C$); tables commuting with family and colour span nine
+  $P^aC^b$; on the colour singlet any such table is again a circulant; moving through colour adds nothing to the
+  moving part, and the half share caps $|c|/d \le 1/\sqrt2$; without colour every construction gives the lepton table
+  back. Computed exactly ONE-413. `particles.test_colour_table::test_the_colour_cycle_is_a_turn_of_three_at_every_family`,
+  `particles.test_colour_table::test_the_commutant_of_family_and_colour`, `particles.test_colour_table::test_the_colour_singlet_carries_a_circulant`,
+  `particles.test_colour_table::test_the_rise_of_c_over_d_through_colour`, `particles.test_colour_table::test_the_half_share_caps_c_over_d_on_the_singlet`,
+  `particles.test_colour_table::test_every_construction_gives_back_the_lepton_table`, `particles.test_colour_table::test_T4_the_leptons_unchanged`.
+- What the clock of two did: it is the reflection in the W root, fixes every right-handed root, has the up quarks even
+  and the down quarks and leptons odd; each Dirac row joins one mode of the doublet; the root table is not a step of it
+  (why $\sqrt m$); the tables' invariant $-1$ does not follow it; the hand lives on the clock of five. Computed exactly
+  ONE-413. `particles.test_colour_table::test_the_clock_of_two_is_the_reflection_in_the_w_root`,
+  `particles.test_colour_table::test_the_lifted_clock_of_two_has_up_even_and_down_odd`,
+  `particles.test_colour_table::test_each_dirac_row_joins_one_mode_of_the_doublet`,
+  `particles.test_colour_table::test_the_root_table_is_not_a_step_of_the_clock_of_two`,
+  `particles.test_colour_table::test_the_minus_one_is_not_the_clock_of_two`,
+  `particles.test_colour_table::test_the_hand_lives_on_the_clock_of_five`.
+- The quarks' ask, kept as a guide only: the $(|c|/d, \delta)$ the measured quark triples ask at one scale. Computed in
+  digits. `particles.test_colour_table::test_the_measured_asks_are_a_guide_only`. (The ask itself is not reached:
+  section 6, group A.)
+
+Count: 11 claims.
+
+**Key equations:**
+
+$$T = d\,1 + c\,P + \bar c\,P^{-1}, \qquad \sqrt{m_k} = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big), \qquad Q = \frac{1 + 2|c|^2/d^2}{3} = \frac{1 + \text{moving}/\text{staying}}{3}$$
+
+$$H_{12} + H_{23} + H_{31} = 1 + s\,(uP + \bar u P^{-1}),\quad s^2 = \tfrac12 \ \Rightarrow\ Q = \tfrac23$$
+
+$$\delta = \alpha\omega = \frac{1 - u^2}{4} = \frac29 \quad (|u| = \tfrac13)$$
+
+**Depth by level:**
+
+- Note: one paragraph: the cycle forces Koide's form, $2/3$ is staying equal to moving, three events of two with the
+  phase $2/9$ give the lepton ratios; the quarks are not reached.
+- Letter: the three equations, the lepton ratios against measured, one sentence on what colour and the clock of two
+  did and did not do.
+- Article: the circulant by the commutant, the event of two, the phase from the joined pairs, the comparison with
+  PDG; the colour table on nine cells and the clock of two in full; the rolling and the wheel as routes that failed.
+- Book: all of it, with the old map's Lean (CRY-664, 731, CRY-347's parts), the Dirac tables, mixing, the up type.
+
+**Old text to reuse:**
+
+- Current in part: `book/particle-physics-the-masses/lepton-masses.tex` (13 Dec): the events of two and the phase
+  $2/9$ (CRY-664, 731, 843) stand; `mass-joins-two.tex`, `up-type.tex`, `mixing.tex`.
+- Stale: `lepton-masses.tex` lacks the circulant forced by the cycle, staying equal to moving and the target hits
+  (ONE-412, 15 Dec); the colour table (ONE-413, 15 Dec) is in no book section; `generations-on-a-ring.tex`
+  (13 Dec) lacks the wheel and the rolling (ONE-407, 425).
+
+**Notes for the book:** "Title and subtitle": Koide's $2/3$ and the tau mass from it as a relation among constants;
+$\alpha$ and $\sin^2\theta_W$ at $M_Z$ open (a letter of its own if $\alpha$ is reached).
+
+**Not yet tied:** none of the abstract's sentences here (the quark masses are section 6).
+
+---
+
+## 3. The modem and spacetime
 
 The Dynkin diagram of $E_8$ continued node by node; the form's determinant $9 - n$ and its three regimes; the modem at
 $E_9$, where counts become a rapidity; signature $(3,1)$ at $E_{12}$ on four null links, and Dirac's mass shell on them.
@@ -134,123 +344,7 @@ Lagrangian), and the projection named as not a reflection but the observer's rea
 
 ---
 
-## 2. The tick and the standard model
-
-The tick $W$, one turn of the nine reflections of affine $E_8$, splits as $1 \oplus W_2 \oplus W_3 \oplus W_5$; it sorts the
-240 roots into the standard model's multiplets and charges; its clocks of 2, 3 and 5 are the forces; fused, they give
-trinification with $\sin^2\theta_W = 3/8$.
-
-**Claims:**
-
-- The tick has order 30 on $E_8$ in all 256 orders of the nine and shifts the stack's level by the day sum. Lean
-  CRY-053, CRY-1436. `test_paper::test_W_has_order_30_in_all_256_orders_CRY_246`,
-  `test_paper::test_W_is_identity_on_E8_and_shifts_the_level_by_f_CRY_053_056`.
-- Its characteristic polynomial is $\Phi_1\Phi_2\Phi_3\Phi_5$; it is $E_8$'s Coxeter element times the reflection of
-  $E_9$'s node, Carter class $A_4 + A_2 + A_1$. Lean CRY-1633; computed CRY-1568.
-  `machine.test_two_coxeter_elements::test_d_carter_class_of_the_tick`,
-  `machine.test_two_coxeter_elements::test_a_the_tick_is_e8s_coxeter_element_times_the_reflection_of_e9s_node`.
-- On its clocks $W = 1 \oplus W_2 \oplus W_3 \oplus W_5$ (dimensions 1, 1, 2, 4, whole-number blocks), and $E_8$'s
-  Coxeter element $c'$ is their tensor product $W_2 \otimes W_3 \otimes W_5$ up to a whole-number change of basis: the tick's angles are the union of its
-  clocks', the fused clock's their sums. Computed exactly.
-  `machine.test_two_coxeter_elements::test_e_c_is_the_tensor_product_of_the_ticks_three_clocks`,
-  `machine.test_two_coxeter_elements::test_e_angles_sum_against_union`,
-  `machine.test_two_coxeter_elements::test_e_both_split_by_the_chinese_remainder_theorem`.
-- A root's thirty bits are exactly a steady part and three carriers of period 2, 3, 5, on the $2 \times 3 \times 5$
-  block of the day. Lean CRY-1649, CRY-1854.
-  `machine.test_two_coxeter_elements::test_e_the_modems_carriers_read_w_on_1_2_3_5_and_c_on_30_alone`,
-  `modem.test_modem::test_brightness_adds_to_two_and_steady_is_day_sum`,
-  `modem.test_action::test_each_carrier_returns_after_its_period_with_whole_turns`.
-- For the 180 roots with bits of size at most one the own time of a day is the number of empty ticks,
-  $\sum_t \sqrt{1 - g_t^2} = E$. Lean CRY-1651.
-- The chain of unification one root at a time: roots meeting none of $k$ chronons are $E_7, E_6, D_5, A_4,
-  A_2 \times A_1$; five leave $SU(3)\times SU(2)$. Lean CRY-1684.
-- The five: the tick carries exactly one set of five mutually meeting roots into itself (the five right-handed
-  electrons); minus their sum is the day vector $b$, $Wb = b$, $\langle b, b\rangle = 30$. Lean CRY-1676, CRY-1685.
-  `test_paper::test_day_vector_and_norm_CRY_056`.
-- Seven classes of counts $(E, Q)$, $E + Q = 30$, each a union of whole multiplets, with twelve X and twenty neutral
-  roots beside them; all 248 states are 99 multiplets. Lean CRY-1588, CRY-892; computed CRY-1509.
-  `test_paper::test_classes_of_counts_2_6_60_52_60_50_10_CRY_1509`, `test_paper::test_who_sits_in_each_class_particles_CRY_1509`,
-  `test_textbook_labels::test_every_root_has_a_textbook_name`.
-- The charges are counts of bits: $Y = -(S_e + S_o)/6$, $T_3 = (S_e - S_o)/30$, $q = T_3 + Y$ on all 240 roots;
-  colour is a ripple of period three. Lean CRY-1637, CRY-1638, CRY-1639.
-  `test_textbook_labels::test_charge_is_weak_isospin_plus_hypercharge`, `test_textbook_labels::test_hypercharge_of_every_field`,
-  `test_textbook_labels::test_quarks_are_colour_triplets_gluons_an_octet_leptons_colourless`,
-  `modem.test_seesaw::test_the_charges_are_the_day_sums_and_momentum_their_cross_term`.
-- One generation is the spinor sixteen; its charges cancel every anomaly. Lean CRY-013, CRY-012, CRY-109.
-  `test_paper::test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010`,
-  `laws.test_laws::test_CRY_013_charges_of_one_generation`, `laws.test_laws::test_CRY_109_anomaly_cancellation`.
-- Doublets and singlets, left and right hands, antiparticles as opposite roots; every swap of two names breaks the
-  structure. Computed exactly. `test_textbook_labels::test_doublets_and_singlets_of_weak_isospin`,
-  `test_textbook_labels::test_left_and_right_hands`, `test_textbook_labels::test_every_particle_has_its_antiparticle_and_the_photon_is_its_own`,
-  `test_textbook_labels::test_every_swap_of_two_names_breaks_the_machine`.
-- Three generations alike and a fourth apart. Lean CRY-809.
-- The forces are the clocks: hypercharge on the steady clock ($b_1 = 6Y^2/5$), weak isospin on the clock of two,
-  colour on the clock of three. Computed exactly ONE-252. `modem.test_forces::test_each_force_is_one_clock`.
-- The one-loop coefficients counted on the roots are the textbook's. Computed exactly.
-  `modem.test_unification::test_the_coefficients_from_the_roots_are_the_textbooks`.
-- Trinification: the fused hour is the tick's hour times three turns of three; the family $A_2$'s centraliser is
-  $E_6$; the roots split as $E_6$, the family and six 27s; each family is one weight and one 27. Computed ONE-404.
-  `machine.test_trinification::test_the_fused_hour_is_the_ticks_hour_times_three_turns`,
-  `machine.test_trinification::test_the_family_a2s_centraliser_is_e6`,
-  `machine.test_trinification::test_the_roots_split_as_e6_the_family_and_six_twenty_sevens`,
-  `machine.test_trinification::test_each_family_is_one_weight_and_one_twenty_seven`.
-- Hypercharge lies in the weak and right $A_2$ (weak part $1/3$, right part $4/3$ of $|T_3|^2$), so where the
-  couplings are equal $\sin^2\theta_W = 3/8$; the same $3/8$ from the hub at full symmetry. Lean CRY-010; computed
-  ONE-404. `machine.test_trinification::test_hypercharge_lies_in_the_weak_and_right_a2`,
-  `machine.test_trinification::test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths`,
-  `laws.test_laws::test_CRY_010_hub_three_eighths`.
-- The tick's half turn is the reflection in the W root. Computed exactly.
-  `machine.test_two_ticks::test_the_ticks_half_turn_is_the_reflection_in_the_w_boson`.
-
-Count: 17 claims.
-
-**Key equations:**
-
-$$W = s_0\,c', \qquad W^{30} = 1 \text{ on } E_8, \qquad \chi_W = \Phi_1\Phi_2\Phi_3\Phi_5, \qquad W = 1 \oplus W_2 \oplus W_3 \oplus W_5,\quad c' \simeq_{\mathbb Z} W_2 \otimes W_3 \otimes W_5$$
-
-($c'$ the eight reflections of $E_8$ in the tick's order, a Coxeter element of $E_8$ with polynomial $\Phi_{30}$; $s_0$ the
-reflection of $E_9$'s node; $\simeq_{\mathbb Z}$ conjugate by a whole-number matrix of determinant $\pm1$.)
-
-$$g_t(a) = \langle W^t a, \theta\rangle, \qquad Y = -\frac{S_e + S_o}{6}, \quad T_3 = \frac{S_e - S_o}{30}, \quad q = T_3 + Y$$
-
-$$\sin^2\theta_W = \frac{|T_3|^2}{|T_3|^2 + |Y_{\rm weak}|^2 + |Y_{\rm right}|^2\, g_L^2/g_R^2} \;\xrightarrow{\;g_L = g_R\;}\; \frac{1}{1 + \frac13 + \frac43} = \frac38$$
-
-**Depth by level:**
-
-- Note: one paragraph: one tick of nine reflections sorts the 240 roots into the standard model's multiplets and
-  charges, by counts of bits; its three clocks are the forces; fused they give trinification and $3/8$.
-- Letter: the tick and its polynomial, the five and the day vector, the table of seven classes, the charges as counts,
-  the clocks as forces, trinification and $3/8$.
-- Article: the chain of unification root by root, the proofs of the classes, the carriers by the Chinese remainder
-  theorem, the fused clock and its fifteen neighbours, why $3/8$; the census of 248.
-- Book: all of it, with the old map's Lean on the hub, the ten objects, the turn of four, the braid, the lifted turn,
-  generations on the ring.
-
-**Old text to reuse:**
-
-- Current: `book/the-day-thirty-ticks-kinds-and-charges/day-of-thirty.tex`, `classes-of-counts.tex`, `five-chi.tex`,
-  `kind-of-a-root.tex`, `charges-as-counts.tex`, `hypercharge.tex`, `w-hand-over.tex`;
-  `book/the-chronon/storeys-under-chi.tex`; `book/the-roots-of-e8-what-the-chronon-passes/census-of-e8.tex`;
-  `book/generations/one-generation.tex`, `three-and-a-fourth.tex`; `book/modulation-bits-in-a-wave-out/four-waves.tex`;
-  `book/the-tick-one-loop-of-nine-reflections/tick-taken-apart.tex`, `ticks-and-events.tex`.
-- Stale: `book/the-day-thirty-ticks-kinds-and-charges/turn-three-clocks.tex` (13 Dec): has the clocks, not the tensor
-  product $c = W_2 \otimes W_3 \otimes W_5$ nor trinification (ONE-404, 15 Dec) nor the forces as clocks
-  (ONE-252, 14 Dec). `book/the-roots-of-e8-what-the-chronon-passes/cuts-of-e8.tex` names trinification as a cut
-  only. `book/generations/generations-on-a-ring.tex` (13 Dec): lacks the family triangle seen from the side and the
-  rolling (ONE-405, 422, 425, 15 Dec).
-
-**Notes for the book:** "Cite the affine Coxeter literature in day-of-thirty.tex": the spectrum
-$\Phi_1\Phi_2\Phi_3\Phi_5$ and order 30 at every ordering are classical (the Coxeter polynomial of an extended Dynkin
-diagram, $(x-1)^2\,\nu_2\nu_3\nu_5$ for affine $E_8$; Happel; Dlab and Ringel; Lenzing and de la Peña; Carter 1972 for
-the class $A_4 + A_2 + A_1$; Bourbaki for the conjugacy of Coxeter elements of a tree; Kostant 1959). Keep as ours: the
-seven classes as unions of whole standard-model multiplets.
-
-**Not yet tied:** none of the abstract's sentences here. (The old labels' $\sin^2\theta_W$ running to $M_Z$ is not
-claimed; the clocks' order of the couplings' meetings is an expected failure, section 6.)
-
----
-
-## 3. Gravity
+## 4. Gravity
 
 The modem's shares read as a clock $N = \alpha/\omega$ and a ruler $\psi^2 = (2\omega)^2$ give Schwarzschild's metric in
 isotropic form, light bending, the perihelion and Tolman's law. Clausius on every local horizon gives Einstein's
@@ -359,7 +453,7 @@ gravity) as the next target.
 
 ---
 
-## 4. Quantum
+## 5. Quantum
 
 Read at a meeting, the modem gives Born's rule and Bell's correlation; the walk on the four links gives Dirac and
 Schrödinger; hydrogen's levels are the electron's mass read through the modem.
@@ -436,97 +530,12 @@ sphere ONE-415 (`light.fock`), both tested since 15 Dec.
 
 ---
 
-## 5. The masses
+## 6. Atoms, nuclei and water
 
-The three families' table is forced by their cycle to Koide's form; Koide's $2/3$ is staying equal to moving; the table
-is the sum of the three events of two round the cycle, with the phase $\delta = \alpha\omega = 2/9$; the lepton ratios
-follow. The quarks ask for more than the table gives; colour and the clock of two were tried.
+Hydrogen's levels on Fock's sphere and the walk's shells, the nuclei in units of helium-4, and the first molecules. Until 24 Dec
+these claims stood under Quantum, where the list above still keeps them.
 
-**Claims:**
-
-- The family cycle $P$ (the fused hour on the three family weights) is a turn of three. Computed exactly.
-  `particles.test_koide_table::test_the_family_cycle_is_a_turn_of_three`.
-- Every Hermitian $3 \times 3$ table commuting with $P$ is a circulant $d\,1 + cP + \bar c P^{-1}$: Koide's form,
-  $\sqrt{m_k} = d + 2|c|\cos(\arg c + 2\pi k/3)$. Computed exactly ONE-412.
-  `particles.test_koide_table::test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant`,
-  `particles.test_koide_table::test_the_modes_and_the_eigenvalues`.
-- $Q = \mathrm{tr}\,T^2/(\mathrm{tr}\,T)^2 = (1 + 2|c|^2/d^2)/3 = (1 + \text{moving}/\text{staying})/3$: Koide's $2/3$
-  is staying equal to moving. Computed exactly ONE-412. `particles.test_koide_table::test_the_circulant_law`,
-  `particles.test_koide_table::test_koide_is_equipartition_of_staying_and_moving`.
-- An event of two at half share is a Hermitian involution, $s^2 = 1/2$; three events round the cycle sum to
-  $1 + s(uP + \bar uP^{-1})$, $|c|/d = 1/\sqrt2$, $Q = 2/3$ for every phase; the same table as the family triangle's
-  centre and arm. Lean CRY-664, CRY-731; computed exactly ONE-412; the choice of this table is a reading
-  (`family_root_table = "events"`). `particles.test_koide_table::test_an_event_of_two_is_a_hermitian_involution_at_half_share`,
-  `particles.test_koide_table::test_three_events_of_two_are_the_centre_and_arm_table`,
-  `particles.test_koide_table::test_the_centre_and_arm_table_is_koides`, `test_paper::test_koide_two_thirds_for_every_phase_CRY_664`.
-- The phase: $\arg c = \alpha\omega = (1 - u^2)/4$ at the joined pairs' $|u|$, $2/9$ for the leptons ($|u| = 1/3$),
-  taken in radians (the reading of a count as an arc, BOT-126). Computed exactly ONE-375, ONE-412.
-  `particles.test_koide_table::test_the_phase_is_the_side_share_product_in_radians`, `test_paper::test_share_product_two_ninths_iff_u_is_one_third_CRY_1288_1508`.
-- The package's Dirac table is this circulant without its diagonal ($d = 0$, $\arg c = $ a twelfth of the turn).
-  Computed exactly. `particles.test_koide_table::test_the_dirac_table_is_the_circulant_without_diagonal`.
-- Target hit: Koide's $Q$ and Brannen's phase of the measured charged leptons, and $m_\mu/m_e$, $m_\tau/m_\mu$ within
-  $10^{-3}$, from the table, no $r$ put in. Computed in digits ONE-412.
-  `particles.test_koide_table::test_T1_koides_q_for_the_charged_leptons`,
-  `particles.test_koide_table::test_T2_brannens_phase_for_the_charged_leptons`,
-  `particles.test_koide_table::test_T3_the_lepton_mass_ratios`.
-- The tau mass from Koide's $2/3$ with the electron and muon, within one error. Computed in digits CRY-843.
-  `laws.test_established::test_H_096_koide_tau_prediction_2026`.
-- The quarks, what colour did: the hour turns colour alone ($C$); tables commuting with family and colour span nine
-  $P^aC^b$; on the colour singlet any such table is again a circulant; moving through colour adds nothing to the
-  moving part, and the half share caps $|c|/d \le 1/\sqrt2$; without colour every construction gives the lepton table
-  back. Computed exactly ONE-413. `particles.test_colour_table::test_the_colour_cycle_is_a_turn_of_three_at_every_family`,
-  `particles.test_colour_table::test_the_commutant_of_family_and_colour`, `particles.test_colour_table::test_the_colour_singlet_carries_a_circulant`,
-  `particles.test_colour_table::test_the_rise_of_c_over_d_through_colour`, `particles.test_colour_table::test_the_half_share_caps_c_over_d_on_the_singlet`,
-  `particles.test_colour_table::test_every_construction_gives_back_the_lepton_table`, `particles.test_colour_table::test_T4_the_leptons_unchanged`.
-- What the clock of two did: it is the reflection in the W root, fixes every right-handed root, has the up quarks even
-  and the down quarks and leptons odd; each Dirac row joins one mode of the doublet; the root table is not a step of it
-  (why $\sqrt m$); the tables' invariant $-1$ does not follow it; the hand lives on the clock of five. Computed exactly
-  ONE-413. `particles.test_colour_table::test_the_clock_of_two_is_the_reflection_in_the_w_root`,
-  `particles.test_colour_table::test_the_lifted_clock_of_two_has_up_even_and_down_odd`,
-  `particles.test_colour_table::test_each_dirac_row_joins_one_mode_of_the_doublet`,
-  `particles.test_colour_table::test_the_root_table_is_not_a_step_of_the_clock_of_two`,
-  `particles.test_colour_table::test_the_minus_one_is_not_the_clock_of_two`,
-  `particles.test_colour_table::test_the_hand_lives_on_the_clock_of_five`.
-- The quarks' ask, kept as a guide only: the $(|c|/d, \delta)$ the measured quark triples ask at one scale. Computed in
-  digits. `particles.test_colour_table::test_the_measured_asks_are_a_guide_only`. (The ask itself is not reached:
-  section 6, group A.)
-
-Count: 11 claims.
-
-**Key equations:**
-
-$$T = d\,1 + c\,P + \bar c\,P^{-1}, \qquad \sqrt{m_k} = d + 2|c|\cos\!\Big(\delta + \frac{2\pi k}{3}\Big), \qquad Q = \frac{1 + 2|c|^2/d^2}{3} = \frac{1 + \text{moving}/\text{staying}}{3}$$
-
-$$H_{12} + H_{23} + H_{31} = 1 + s\,(uP + \bar u P^{-1}),\quad s^2 = \tfrac12 \ \Rightarrow\ Q = \tfrac23$$
-
-$$\delta = \alpha\omega = \frac{1 - u^2}{4} = \frac29 \quad (|u| = \tfrac13)$$
-
-**Depth by level:**
-
-- Note: one paragraph: the cycle forces Koide's form, $2/3$ is staying equal to moving, three events of two with the
-  phase $2/9$ give the lepton ratios; the quarks are not reached.
-- Letter: the three equations, the lepton ratios against measured, one sentence on what colour and the clock of two
-  did and did not do.
-- Article: the circulant by the commutant, the event of two, the phase from the joined pairs, the comparison with
-  PDG; the colour table on nine cells and the clock of two in full; the rolling and the wheel as routes that failed.
-- Book: all of it, with the old map's Lean (CRY-664, 731, CRY-347's parts), the Dirac tables, mixing, the up type.
-
-**Old text to reuse:**
-
-- Current in part: `book/particle-physics-the-masses/lepton-masses.tex` (13 Dec): the events of two and the phase
-  $2/9$ (CRY-664, 731, 843) stand; `mass-joins-two.tex`, `up-type.tex`, `mixing.tex`.
-- Stale: `lepton-masses.tex` lacks the circulant forced by the cycle, staying equal to moving and the target hits
-  (ONE-412, 15 Dec); the colour table (ONE-413, 15 Dec) is in no book section; `generations-on-a-ring.tex`
-  (13 Dec) lacks the wheel and the rolling (ONE-407, 425).
-
-**Notes for the book:** "Title and subtitle": Koide's $2/3$ and the tau mass from it as a relation among constants;
-$\alpha$ and $\sin^2\theta_W$ at $M_Z$ open (a letter of its own if $\alpha$ is reached).
-
-**Not yet tied:** none of the abstract's sentences here (the quark masses are section 6).
-
----
-
-## 6. What is put in and what is not reached
+## 7. What is put in and what is not reached
 
 The ledger of put-ins, the expected failures grouped, and how to check every claim.
 

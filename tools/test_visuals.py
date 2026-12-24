@@ -26,6 +26,10 @@ The targets, each a test:
     every point on the sheet of its depth; its numbers are physics.modem.screen.layers' (through tools/layers_3d.py,
     record ONE-458); no frame, no control or link inside it; the ONE named exception to "no control of its own"
     is the drag on its canvas, which turns the view (mouse and touch); the data it adds stays under 200 KB;
+  * the content of the papers' common text (24 Dec): the tick as three rings in one loop beside a still direction; energy,
+    momentum and mass counted from the squared bits, for the chosen root and for the electron's two halves together; the
+    three generations on one wheel, their masses beside the measured ones with the miss; the three numbers of electron and
+    quarks, and the proton as the electron turned over; all of it in the papers' words (rings, frames, aleph);
   * the play bar stays in sight below the site's sub-menu when the page is scrolled, at 1280 and 390 wide;
   * the dropped scenes are listed in visuals/DROPPED.md with their reason; their sources are gone;
   * the holodeck stays parked; no retired word, no old-map id, every claim link resolves.
@@ -51,7 +55,8 @@ sys.path.insert(0, str(ROOT / "src" / "python"))
 import numpy as np  # noqa: E402
 
 LAYERS = ["layer-machine", "layer-modem", "layer-spacetime", "layer-stages"]
-NEW_PANELS = {"coxeter": "layer-machine", "coil": "layer-machine", "walk": "layer-spacetime", "stages": "layer-stages"}
+NEW_PANELS = {"coxeter": "layer-machine", "coil": "layer-machine", "counted": "layer-machine", "wheel": "layer-machine",
+              "threes": "layer-machine", "walk": "layer-spacetime", "stages": "layer-stages"}
 OLD_SCENES = ("tick", "space-time", "stages", "sixteen", "nuclear-chart", "elements", "modem")
 RETIRED = re.compile(r"\bplates?\b|holon[ _-]?nets?|\bworld\b|\btower\b|\bspine\b|\bropes?\b|\bgates?\b|\bNOR\b"
                      r"|\bNAND\b|\bto[m]\b|the[-]one|(?<!\.)\bfloors?\b|\bslabs?\b|\bwall\b|(?<![-#])\bhinge\b|\bmembrane\b"
@@ -189,7 +194,7 @@ def test_the_coxeter_plane_is_honest() -> None:
     cap = html.unescape(re.sub(r"<[^>]+>", " ", _figure("coxeter")))
     assert "Coxeter element" in cap and re.search(r"another element of order 30", cap), cap
     assert not re.search(r"\btick\b[^.]*\bis (?:the|E8's own) Coxeter element", cap, re.I)
-    assert f"{len(orbits(T.tick_matrix()))} rings" in cap and "8 rings of 30" in cap
+    assert f"{len(orbits(T.tick_matrix()))} orbits" in cap and "8 circles of 30" in cap   # rings are the tick's 2, 3, 5
     d = _data()
     c = lattice.coxeter_element()
     assert not np.array_equal(c, T.tick_matrix())
@@ -658,6 +663,318 @@ def test_the_play_bar_shows_below_the_sub_menu() -> str | None:
         assert r["top"] >= r["sub"] - 0.5 and r["top"] >= r["head"] - 0.5, (w, "the bar is under the menus", r)
         assert r["top"] <= r["sub"] + 16 and r["bottom"] <= r["vh"], (w, "the bar does not stick in sight", r)
         assert r["inside"], (w, "something covers the bar", r)
+    return None
+
+
+# The panels of 24 Dec (the owner: "We can now also update the visualizations. We have lots of new content for it."), after
+# the papers' common text (paper/common): the tick as three rings in one loop beside a still direction; energy, momentum and
+# mass counted from the squared bits; the three generations as places of one wheel; the three numbers of electron and quarks.
+CONTENT_PANELS = ("counted", "wheel", "threes")
+SHOW_WHOLE = "document.documentElement.setAttribute('data-theme',%r);await new Promise(function(r){setTimeout(r,150);});"
+
+
+def _mu(name: str) -> int:
+    return next(k for k, m in enumerate(_data()["multiplets"]) if m["name"] == name)
+
+
+def _squares(bits) -> tuple[int, int]:
+    return sum(g * g for g in bits[0::2]), sum(g * g for g in bits[1::2])
+
+
+def _words_of(name: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", _figure(name))))
+
+
+def _script_strings() -> list[str]:
+    js = re.sub(r"(?m)(^|\s)//.*$", " ", _js().split("</script>", 1)[0])
+    return [x for x in re.findall(r'"((?:[^"\\\n]|\\.)*)"', js) if not re.fullmatch(r"mp[.-][\w.-]*", x)]   # keys and ids are not words
+
+
+def test_the_page_speaks_the_papers_words() -> None:
+    """The settled words (physics.tests.test_one_vocabulary), on everything the page shows, its captions, labels and the
+    strings its script writes: thirty ticks are a frame; the machine has rings and orbits, the modem carriers; the only
+    Hebrew letter is aleph; no chi or rho as a sign; a root is a, the highest root vartheta, the chart's height eta; E is the
+    energy, so the counts of empty and carrying ticks are n_alpha and n_omega."""
+    page = _page()
+    shown = [html.unescape(re.sub(r"<[^>]+>", " ", _layer(lid))) for lid in LAYERS]
+    shown += [html.unescape(x) for x in re.findall(r"aria-label='([^']*)'", page)]
+    shown += [html.unescape(re.sub(r"<[^>]+>", " ", re.search(r"<header class='hero'>.*?</header>", page, re.S).group(0)))]
+    shown += [str(v) for v in json.loads(re.search(r"window\.MP_WORDS = (\{.*?\});</script>", page, re.S).group(1)).values()]
+    shown += _data()["pair"]["rows"] + _script_strings()
+    bad = {"a day, an hour or a year of ticks": r"\b(?:days?|hours?|years?)\b", "a Hebrew letter but aleph": r"[ℶℷℸב-ת]",
+           "a sign for chronon or holon": r"[χρ]", "a clock of the machine": r"clocks? of|(?:three|tick's|its) clocks",
+           "the tick written w": r"w³⁰|w\^t|\bw\s*t\s*α|⟨w|= w\b", "the root written alpha": r"⟨α|α \+ nδ|\|P.α\||α, c¹⁵",
+           "the chart's height written phi": r"tanh φ|φ → ∞|φ ↦ u", "E and Q as counts of ticks": r"\(E, Q\)|Q = "}
+    hits = [f"{why}: ...{s[max(0, m.start() - 30):m.end() + 30].strip()}..." for why, rx in bad.items() for s in shown
+            for m in re.finditer(rx, s)]
+    assert not hits, f"{len(hits)} hits:\n" + "\n".join(hits[:40])
+    assert "ℵ" in " ".join(shown), "the tick is aleph"
+
+
+def test_the_three_rings_go_round_in_one_loop() -> None:
+    """The panel of the rings carries them all: the rings of 2, 3 and 5 turning (tools/test_modem_page.py::check_rings), the
+    loop of thirty they close, with the chosen root's bit at each tick, and the direction that stands still, with its share
+    f/30 of every bit. The eight directions, 8 = 1 + 1 + 2 + 4, are the tick's own (the ranks of its four parts)."""
+    from physics.modem import modulation as Mo
+    m = _data()["machine"]
+    want = {str(q): Mo.rank(q) for q in (1, 2, 3, 5)}
+    assert m["directions"] == want and list(want.values()) == [1, 1, 2, 4] and sum(want.values()) == 8
+    fn = _fn("drawRings")
+    assert "drawLoop(" in fn, "the loop of thirty is drawn beside the rings"
+    loop = _js().split("function drawLoop(", 1)[1].split("\n  function ", 1)[0]
+    assert "r.bits[" in loop and "DAY" in loop and 'WD["mp.still"]' in loop and "r.f" in loop, "the bits and the still direction"
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", _layer("layer-machine"))))
+    assert "8 = 1 + 1 + 2 + 4" in text and "one loop" in text and "stands still" in text
+    assert "claims/CRY-1633.html" in _layer("layer-machine")
+
+
+def test_the_content_panels_stand_after_the_tick() -> None:
+    """Counted, wheel, threes: in the layer of the machine, in the papers' order, after the coil."""
+    figs = re.findall(r"<figure[^>]*id='mp-p-([a-z]+)'", _layer("layer-machine"))
+    assert figs == ["coxeter", "coil", *CONTENT_PANELS], figs
+    for name in CONTENT_PANELS:
+        assert "st.root" in _fn("draw" + name.capitalize()), f"{name} ignores the chosen particle"
+
+
+def test_energy_momentum_and_mass_are_counted() -> None:
+    """For every root the squared bits so far on even ticks, p_+, and on odd ones, p_-, tick by tick; from the two E, p, m^2
+    and v, and Einstein's relation; after the frame they are the package's energy and momentum (one_formula)."""
+    from fractions import Fraction
+    from physics.modem import readout
+    from physics.math.e8 import ROOTS
+    from physics.observer.particles import one_formula as F
+    cd = _data()["counted"]
+    for i, rt in enumerate(ROOTS):
+        g, (even, odd) = readout.bits(tuple(rt)), cd["roots"][i]
+        assert len(even) == len(odd) == 30
+        for t in range(30):
+            assert (even[t], odd[t]) == _squares([x if k <= t else 0 for k, x in enumerate(g)]), (i, t)
+            assert f"{even[t]},{odd[t]}" in cd["pairs"], (i, t)
+        row = cd["pairs"][f"{even[-1]},{odd[-1]}"]
+        assert (row["E"], row["p"]) == (F.energy(tuple(rt)), F.momentum(tuple(rt))), i
+    for key, row in cd["pairs"].items():
+        a, b = map(int, key.split(","))
+        assert (row["E"], row["p"], row["m2"]) == (a + b, a - b, 4 * a * b) and row["E"] ** 2 == row["p"] ** 2 + row["m2"], key
+        assert (row["v"] is None and a + b == 0) or Fraction(row["v"]) == Fraction(a - b, a + b), key
+    words = _words_of("counted")
+    for token in ("E = p₊ + p₋", "p = p₊ − p₋", "m² = 4 p₊p₋", "E² = p² + m²", "v = p/E"):
+        assert token in words, f"the caption lacks {token!r}"
+
+
+def test_the_electrons_two_halves_are_counted_as_one() -> None:
+    """The electron, both halves together: the body is the package's (own_halves.fused), its thirty numbers the ones the
+    papers draw (paper/common/electron.tex), 9 on even ticks and 18 on odd ones, E = 27, |p| = 9, m^2 = 648, the angle 2/9."""
+    from fractions import Fraction
+    from physics.modem import readout
+    from physics.observer.particles import one_formula as F, own_halves as OH
+    el = _data()["counted"]["electron"]
+    assert tuple(el["bits"]) in {tuple(readout.bits(v)) for v in OH.fused("leptons")}
+    fig = (ROOT / "paper" / "common" / "electron.tex").read_text(encoding="utf-8")
+    drawn = {int(t): int(g) for t, g in re.findall(r"at \((\d+),-?[\d.]+\) \{\$(-?\d)\$\}", fig)}
+    assert el["bits"] == [drawn[t] for t in range(30)], "the papers' thirty numbers"
+    row = _data()["counted"]["pairs"][f"{el['even'][-1]},{el['odd'][-1]}"]
+    assert (el["even"][-1], el["odd"][-1]) == _squares(el["bits"]) == (9, 18)
+    assert (row["E"], abs(row["p"])) == tuple(F.counted("leptons")) == (27, 9) and row["m2"] == 648
+    assert Fraction(el["delta"]) == F.phase("leptons") == Fraction(2, 9)
+
+
+def test_the_three_generations_stand_on_one_wheel() -> None:
+    """Three places a third of a turn apart at the angle delta, the heights 1 + sqrt2 cos(delta + 2 pi k/3): the square roots of
+    the package's three masses; the muon and the tau from the electron's measured mass, beside the measured ones with the
+    miss: the tau inside its error, the muon about 450 standard errors out, both said."""
+    from physics.data import pdg
+    from physics.observer.particles import one_formula as F
+    wh = _data()["wheel"]
+    d = float(F.phase("leptons"))
+    assert wh["phase"] == "2/9" and abs(wh["angle"] - d) < 1e-12
+    ys = [1 + math.sqrt(2) * math.cos(d + 2 * math.pi * k / 3) for k in range(3)]
+    assert [p["k"] for p in wh["places"]] == [0, 1, 2]
+    assert all(abs(p["height"] - y) < 1e-9 for p, y in zip(wh["places"], ys))
+    by = {p["name"]: p for p in wh["places"]}
+    m = F.masses("leptons")
+    order = ["electron", "muon", "tau"]
+    for a, name in enumerate(order):
+        assert abs((by[name]["height"] / by["electron"]["height"]) ** 2 / (m[a] / m[0]) - 1) < 1e-9, name
+    e, mu, tau = (pdg.mass(x) for x in ("S003", "S004", "S035"))
+    ours = [e.value * x / m[0] for x in m]
+    assert by["muon"]["formula"] == f"{ours[1]:.4f}" and by["tau"]["formula"] == f"{ours[2]:.3f}"
+    assert by["muon"]["measured"].startswith(f"{mu.value:.7f} ±") and by["tau"]["measured"].startswith(f"{tau.value:.2f} ±")
+    text = (ROOT / "paper" / "common" / "charged-leptons.tex").read_text(encoding="utf-8")
+    for name in ("muon", "tau"):                       # the page says what the papers' table says
+        row = next(x for x in text.splitlines() if x.startswith(name + " &"))
+        assert by[name]["formula"] in row and by[name]["measured"].split(" ")[0] in row and rf"{by[name]['off']}\times10^{{-5}}" in row, row
+    errors = round((ours[1] - mu.value) / mu.error_positive, -1)
+    assert by["muon"]["errors_off"] == errors == 450 and by["muon"]["inside"] is False
+    assert abs(ours[2] - tau.value) <= tau.error_positive and by["tau"]["inside"] is True
+    words = _words_of("wheel")
+    assert "within its measured error" in words and "about 450 standard errors" in words and "2/9" in words
+    assert wh["ratio"] == "2/3" and abs(sum(y * y for y in ys) / sum(ys) ** 2 - 2 / 3) < 1e-12
+    # the chosen particle's own angle, from the package, and none for what the papers give none
+    names = {mu_["name"]: mu_["roots"] for mu_ in _data()["multiplets"]}
+    ph = [wh["own"][wh["of_root"][i]] if wh["of_root"][i] is not None else None for i in range(240)]
+    assert {ph[i]["phase"] for i in names["e"]} == {"2/9"} and {ph[i]["phase"] for i in names["u"]} == {str(F.phase("up"))} == {"12/49"}
+    assert {ph[i]["phase"] for i in names["d"]} == {str(F.phase("down"))} == {"2/9"}
+    assert all(ph[i] is None for n in ("W", "X", "gluon", "ring") for i in names[n])
+
+
+def test_one_one_one() -> None:
+    """The three numbers of electron, up and down quark over the second loop, one a colour, the package's; two up quarks and a
+    down quark, one of each colour, are the electron turned over, the proton; with an electron they add up to nought."""
+    from fractions import Fraction
+    from physics.math.e8 import ROOTS
+    from physics.observer.particles import one_formula as F, own_halves as OH, steady_and_turning as ST, three_arms as TA
+    th = _data()["threes"]
+    assert th["loop"] == len(ST._loop(tuple(ROOTS[0]))) == 24
+    kinds = [x["kind"] for x in th["terms"]]
+    rows = [tuple(x["three"]) for x in th["terms"]]
+    assert kinds == ["up", "up", "down", "electron"]
+    assert set(rows[:2]) < ST.beats("up") and rows[2] in ST.beats("down") and {rows[3]} == ST.beats("leptons") == {(1, 1, 1)}
+    assert [r.index(-2) for r in rows[:2]] + [rows[2].index(-1)] == [0, 1, 2], "one of each colour"
+    proton = tuple(map(sum, zip(*rows[:3])))
+    assert tuple(th["proton"]["three"]) == proton and {proton} == TA.whole_on_three_ticks("proton") and proton == tuple(-x for x in rows[3])
+    assert th["whole"]["three"] == [a + b for a, b in zip(proton, rows[3])] == [0, 0, 0]
+    for x in [*th["terms"], th["proton"], th["whole"]]:
+        assert Fraction(x["charge"]) == -Fraction(sum(x["three"]), 3), x
+    assert [x["charge"] for x in th["terms"]] == ["2/3", "2/3", "-1/3", "-1"] and th["proton"]["charge"] == "1"
+    # the chosen particle's own three: its two halves together, turned over for the antiparticle; none for a carrier or X
+    idx = {tuple(r): i for i, r in enumerate(ROOTS)}
+    seen = set()
+    for sector, kind in (("leptons", "electron"), ("down", "down"), ("up", "up")):
+        for a, b in OH.halves(sector):
+            three = TA._three(tuple(x + y for x, y in zip(a, b)))
+            for r in (a, b):
+                for sign in (1, -1):
+                    i = idx[tuple(sign * x for x in r)]
+                    got = th["own"][th["of_root"][i]]
+                    assert (got["kind"], tuple(got["three"]), got["turned"]) == (kind, tuple(sign * x for x in three), sign < 0), (sector, r)
+                    Y, T3, _, _ = F.charges(tuple(ROOTS[i]))
+                    assert Fraction(got["charge"]) == Y + T3
+                    seen.add(i)
+    # the other two places of the ring carry the same kinds: twice the half's own three, its charge minus their mean
+    from physics.observer import dictionary
+    matter = {"L", "Lbar", "Q", "Qbar", "u", "u^c", "d", "d^c", "e", "e^c"}
+    for i in set(range(240)) - seen:
+        rt, j = tuple(ROOTS[i]), th["of_root"][i]
+        assert (j is not None) == (dictionary.name(rt) in matter), (i, dictionary.name(rt))
+        if j is not None:
+            steady, colour, _ = ST._parts(ST._loop(rt))
+            assert th["own"][j]["three"] == [2 * (steady[k] + colour[k]) for k in range(3)], i
+            assert Fraction(th["own"][j]["charge"]) == sum(F.charges(rt)[:2]), i
+    words = _words_of("threes")
+    assert "electron turned over" in words and "nought" in words and "minus the mean" in words
+
+
+CONTENT_PROBE = (
+    "var P=CanvasRenderingContext2D.prototype,ft=P.fillText,log=null;"
+    "P.fillText=function(s,x,y){if(log){var w=this.measureText(s).width,a=this.textAlign,x0=a==='center'?x-w/2:(a==='right'||a==='end'?x-w:x),"
+    "f=parseFloat(this.font.match(/([\\d.]+)px/)[1]);log.push([this.canvas.id,String(s),x0,y-f*0.72,x0+w,y+f*0.12]);}return ft.apply(this,arguments);};"
+    "var sel=document.getElementById('mp-multiplet'),out={over:[],lap:[],drawn:{},ink:{}},names=['counted','wheel','threes'];"
+    "for(const th of ['dark','light']){document.documentElement.setAttribute('data-theme',th);await new Promise(function(r){setTimeout(r,80);});"
+    "for(var k=0;k<sel.options.length;k++){sel.value=String(k);sel.dispatchEvent(new Event('change'));"
+    "for(const T0 of [0,7,29]){log=[];window.__mpContent.at(T0);var L=log;log=null;"
+    "names.concat(['rings']).forEach(function(n){var id=n==='rings'?'mp-rings':'mp-c-'+n,c=document.getElementById(id),T=L.filter(function(t){return t[0]===id;});"
+    "var W=c.clientWidth,H=c.clientHeight;T=T.filter(function(t,i){return T.findIndex(function(u){return u.join()===t.join();})===i;});"
+    "T.forEach(function(t,i){if(t[2]<-0.5||t[4]>W+0.5||t[3]<-0.5||t[5]>H+0.5)out.over.push([n,sel.options[k].text,t[1],W,H].concat(t.slice(2).map(Math.round)));"
+    "T.slice(i+1).forEach(function(u){var a=Math.min(t[4],u[4])-Math.max(t[2],u[2]),b=Math.min(t[5],u[5])-Math.max(t[3],u[3]);"
+    "if(a>1&&b>1)out.lap.push([n,sel.options[k].text,T0,t[1],u[1]]);});});});}"
+    "out.drawn[sel.options[k].text.split(' ')[0]]=JSON.parse(JSON.stringify(window.__mpContent));}"
+    "names.forEach(function(n){var c=document.getElementById('mp-c-'+n),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,m=0,q=0;"
+    "for(var i=3;i<d.length;i+=52){q++;if(d[i]>0)m++;}out.ink[th+' '+n]=m/q;});}return out;")
+
+
+def test_the_content_panels_draw_at_every_width_and_theme() -> str | None:
+    """In a browser, wide and at phone width, dark and light, with every particle of the menu chosen: the new panels carry
+    ink, no word leaves its canvas and no two words lie on each other; what is drawn is the chosen particle's."""
+    d = _data()
+    for w in (1280, 375):
+        r = _stages_probe(w, 900, CONTENT_PROBE)
+        if r is None:
+            return _skip_no_chrome()
+        assert "error" not in r, r
+        assert not r["over"], (w, f"{len(r['over'])} words leave their canvas", r["over"][:6])
+        rings_or_new = [x for x in r["lap"] if x[0] != "rings"]
+        assert not rings_or_new, (w, f"{len(rings_or_new)} words lie on each other", rings_or_new[:8])
+        assert all(v > 0.004 for v in r["ink"].values()), (w, r["ink"])
+        assert len(r["drawn"]) == len(d["multiplets"])
+        for mu in d["multiplets"]:
+            i, got = mu["default_root"], r["drawn"][mu["label"]]
+            j = d["threes"]["of_root"][i]
+            assert got["threes"]["own"] == (None if j is None else d["threes"]["own"][j]["three"]), mu["name"]
+            assert got["counted"]["root"] == i and got["counted"]["electron"] == [d["counted"]["electron"][k][got["counted"]["upto"]] for k in ("even", "odd")]
+    return None
+
+
+def test_a_hidden_panel_does_not_stop_the_others() -> str | None:
+    """With one panel after the other hidden (a canvas of no width), the rest are still drawn at the tick asked for."""
+    r = _stages_probe(702, 900, "var out=[];for(const f of document.querySelectorAll('.mp-panel')){f.style.display='none';"
+                      "try{window.__mpContent.at(7);}catch(e){out.push([f.id,String(e)]);}f.style.display='';window.__mpContent.at(0);}return out;")
+    if r is None:
+        return _skip_no_chrome()
+    assert r == [], r
+    return None
+
+
+def test_the_charts_classes_are_named_in_their_order() -> str | None:
+    """The labels u = ... beside Mercator's chart stand from the greatest u at the top to the least, for every particle."""
+    from fractions import Fraction
+    r = _stages_probe(702, 900, "var P=CanvasRenderingContext2D.prototype,ft=P.fillText,log=[];"
+                      "P.fillText=function(s,x,y){if(this.canvas.id==='mp-c-projection'&&/^u = /.test(s))log.push([s,y]);return ft.apply(this,arguments);};"
+                      "var sel=document.getElementById('mp-multiplet'),out=[];for(var k=0;k<sel.options.length;k++){log=[];sel.value=String(k);"
+                      "sel.dispatchEvent(new Event('change'));out.push(log);}return out;")
+    if r is None:
+        return _skip_no_chrome()
+    for labels in r:
+        us = [Fraction(s.split(",")[0][4:].replace("−", "-")) for s, _ in sorted(labels, key=lambda v: v[1])]
+        assert len(us) == len(_data()["classes"]) and us == sorted(us, reverse=True), labels
+    return None
+
+
+def test_the_menu_writes_the_particles_as_they_are_read() -> None:
+    """Q with a bar over it and d with a raised c, never Qbar or d^c, in the menu and in every word a canvas draws"""
+    want = {"Qbar": "Q\u0304", "Lbar": "L\u0304", "u^c": "u\u1d9c", "d^c": "d\u1d9c", "e^c": "e\u1d9c"}
+    menu = re.findall(r"<option value='\d+'>(.*?) · \d+</option>", _page())
+    assert menu == [want.get(m["name"], m["name"]) for m in _data()["multiplets"]], menu
+    js = (ROOT / "visuals" / "modem" / "modem.js").read_text(encoding="utf-8")
+    assert "multiplets[st.mult].name" not in js, "the script writes the particle's internal name"
+
+
+WIDTHS = (375, 480, 600, 702, 820, 1024, 1280, 1600)      # the windows the drawings are read at, a phone to a wide screen
+LAYOUT_PROBE = (
+    "var P=CanvasRenderingContext2D.prototype,ft=P.fillText,log=null;"
+    "P.fillText=function(s,x,y){if(log&&String(s).trim()){var w=this.measureText(s).width,a=this.textAlign,"
+    "x0=a==='center'?x-w/2:(a==='right'||a==='end'?x-w:x),f=parseFloat(this.font.match(/([\\d.]+)px/)[1]);"
+    "log.push([this.canvas.id,String(s),x0,y-f*0.72,x0+w,y+f*0.12]);}return ft.apply(this,arguments);};"
+    "var play=document.getElementById('mp-play');if(play.textContent===window.MP_WORDS['mp.pause'])play.click();"
+    "var sel=document.getElementById('mp-multiplet'),seen={},out={bad:[],n:0,texts:{},lost:[]};"
+    "for(const th of ['dark','light']){document.documentElement.setAttribute('data-theme',th);await new Promise(function(r){setTimeout(r,80);});"
+    "for(var k=0;k<sel.options.length;k++){sel.value=String(k);sel.dispatchEvent(new Event('change'));"
+    "for(const T0 of [0,7,18,29]){log=[];window.__mpContent.at(T0);var L=log,by={};log=null;"
+    "(window.__mpContent.lost||[]).forEach(function(l){out.lost.push([sel.options[k].text,T0].concat(l));});"
+    "L.forEach(function(t){(by[t[0]]=by[t[0]]||[]).push(t);});"
+    "Object.keys(by).forEach(function(id){var c=document.getElementById(id),W=c.clientWidth,H=c.clientHeight;"
+    "var T=by[id].filter(function(t,i,A){return A.findIndex(function(u){return u.join()===t.join();})===i;});out.texts[id]=T.length;"
+    "var bad=function(kind,a,b,more){var key=[id,kind,a,b].join('|');out.n++;if(!seen[key]){seen[key]=1;out.bad.push([id,kind,a,b,sel.options[k].text,T0].concat(more));}};"
+    "T.forEach(function(t,i){if(t[2]<-0.5||t[4]>W+0.5||t[3]<-0.5||t[5]>H+0.5)bad('outside',t[1],'',[W,H].concat(t.slice(2).map(Math.round)));"
+    "T.slice(i+1).forEach(function(u){var a=Math.min(t[4],u[4])-Math.max(t[2],u[2]),b=Math.min(t[5],u[5])-Math.max(t[3],u[3]);"
+    "if(a>1&&b>1)bad('over',t[1],u[1],[Math.round(a),Math.round(b),W]);});});});}}}return out;")
+
+
+def test_every_canvas_keeps_its_words_apart_at_every_width() -> str | None:
+    """At eight widths, dark and light, for every particle of the menu and at four ticks: on every canvas of the page no word
+    lies outside its canvas, no two words lie on each other, and no label was left out for want of room."""
+    faults: list[str] = []
+    for w in WIDTHS:
+        r = _stages_probe(w, 900, LAYOUT_PROBE)
+        if r is None:
+            return _skip_no_chrome()
+        assert "error" not in r, (w, r)
+        assert len(r["texts"]) >= 15, (w, sorted(r["texts"]))
+        per: dict[str, list] = {}
+        for b in r["bad"]:
+            per.setdefault(f"{b[0]} {b[1]}", []).append(b[2:])
+        faults += [f"{w} px, {k}: {len(v)}, as {v[:2]}" for k, v in per.items()]
+        faults += [f"{w} px, no room for: {r['lost'][:3]}"] if r["lost"] else []
+    assert not faults, f"{len(faults)} faults:\n" + "\n".join(faults)
     return None
 
 

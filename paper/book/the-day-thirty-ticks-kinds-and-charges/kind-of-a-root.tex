@@ -1,24 +1,24 @@
 \section{The kind of a root is the number of the five it meets: 248 under \texorpdfstring{$SU(5) \times SU(5)$}{SU(5) x SU(5)}}\label{kind-of-a-root}
 
-The five roots of the last section turn the bits a root carries in a day into a count of meetings. This section shows that a root's day sum is, up to sign, the number of the five that it meets, and that this number sorts the 240 roots into the kinds of the standard model: the table of seven classes is the table of how many of five $\chi$ a thing meets. In textbook words this is the decomposition of $E_8$ under $SU(5)\times SU(5)$. We then ask what is by construction and what is not, where a root sits among the five seats, what sums of quark roots do, and which roots of $E_8$ have no observed counterpart.
+The five roots of the last section turn the bits a root carries in a frame into a count of meetings. This section shows that a root's frame sum is, up to sign, the number of the five that it meets, and that this number sorts the 240 roots into the kinds of the standard model: the table of seven classes is the table of how many of five chronons a thing meets. In textbook words this is the decomposition of $E_8$ under $SU(5)\times SU(5)$. We then ask what is by construction and what is not, where a root sits among the five seats, what sums of quark roots do, and which roots of $E_8$ have no observed counterpart.
 
-\textbf{Bits count meetings.} The bits a root carries in a day count how many of the five $\chi$ it meets, and that number is which kind of particle it is. A root's five products with the five are all $0$ or $-1$, or all $0$ or $+1$, apart from the five themselves, their opposites and the twenty movers. So for the other 210 roots the sum of the products is a count:
+\textbf{Bits count meetings.} The bits a root carries in a frame count how many of the five chronons it meets, and that number is which kind of particle it is. A root's five products with the five are all $0$ or $-1$, or all $0$ or $+1$, apart from the five themselves, their opposites and the twenty movers. So for the other 210 roots the sum of the products is a count:
 
-\[|f(a)| = \Big|\sum_{k}\langle a, \chi_k\rangle\Big| = \text{the number of the five that } a \text{ meets} .\]
+\[|f(a)| = \Big|\sum_{k}\langle a, \varepsilon_k\rangle\Big| = \text{the number of the five that } a \text{ meets} .\]
 
 \begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}>{\raggedright}p{0.28\linewidth}l>{\raggedright}p{0.30\linewidth}l@{}}\hline
-meets & roots & who (the package's labels) & counts $(E, Q)$ \\ \hline
-none & 8 & the gluons and the W & $(10, 20)$ and $(0, \daleth)$ \\
+meets & roots & who (the package's labels) & counts $(n_\alpha, n_\omega)$ \\ \hline
+none & 8 & the gluons and the W & $(10, 20)$ and $(0, 30)$ \\
 one & 60 & quark doublets & $(14, 16)$ \\
 two & 60 & right-handed down quarks & $(16, 14)$ \\
 three & 40 & lepton doublets & $(15, 15)$ \\
 four & 30 & right-handed up quarks & $(18, 12)$ \\
 five & 12 & the X & $(15, 15)$ \\
 is one of them, or its opposite & 10 & right-handed electrons & $(24, 6)$ \\
-one with $+1$, one with $-1$ & 20 & the movers (day sum 0) & $(18, 12)$ \\
+one with $+1$, one with $-1$ & 20 & the movers (frame sum 0) & $(18, 12)$ \\
 \hline\end{tabular}\end{center}
 
-\textbf{The census.} The patterns, the census and the kind that goes with each pattern are a theorem in Lean on all 240 roots \mk{L CRY-1679}. The table of the seven classes of counts is this table: the size of the day sum is how many of the five a root meets \mk{L CRY-1676, CRY-1679, CRY-1588}.
+\textbf{The census.} The patterns, the census and the kind that goes with each pattern are a theorem in Lean on all 240 roots \mk{L CRY-1679}. The table of the seven classes of counts is this table: the size of the frame sum is how many of the five a root meets \mk{L CRY-1676, CRY-1679, CRY-1588}.
 
 \textbf{Textbook words.} In textbook words it is the decomposition
 
@@ -29,7 +29,7 @@ The first $SU(5)$ is that of Georgi and Glashow \cite{georgi1974}; the second ac
 \textbf{Structure and names.} The structure is the patterns of products; with the package's labels on it, the table of the standard model's multiplets is the table of how many of five chronons a thing meets.
 
 \paragraph{The patterns}
-Let $\chi_1, \dots, \chi_X$ be the five of the previous section and $r$ a root. The theorem sorts the 240 roots by their five products $\langle r, \chi_k\rangle$ into eight patterns \mk{L CRY-1679}:
+Let $\varepsilon_1, \dots, \varepsilon_5$ be the five of the previous section and $r$ a root. The theorem sorts the 240 roots by their five products $\langle r, \varepsilon_k\rangle$ into eight patterns \mk{L CRY-1679}:
 
 \begin{itemize}
 \item none, one, two, three or four of the products are not zero, and those that are not are all $+1$ or all $-1$;
@@ -39,20 +39,20 @@ Let $\chi_1, \dots, \chi_X$ be the five of the previous section and $r$ a root. 
 \end{itemize}
 The census is $8, 60, 60, 40, 30, 12, 10, 20$. For every root the kind fits the pattern: W and gluon, none; quark doublet and its opposite, one; right-handed down quark and its opposite, two; lepton doublet and its opposite, three; right-handed up quark and its opposite, four; X, five; right-handed electron and its opposite, one of the five; neutral singlet, mover. And the pattern fixes the class of counts as in the table's last column.
 
-Since $f(a) = -\sum_k\langle a, \chi_k\rangle$ for every vector \mk{L CRY-1676}, and the products of one root outside the movers never have both signs, the day sum of a root is, up to sign, the number of the five it meets: $0, 1, 2, 3, 4, 5$, and $6$ for the five themselves. That statement is two theorems taken together and not one conjunct; checked again, it holds on the 210 roots that are neither the five, their opposites nor movers \mk{L CRY-1679}.
+Since $f(a) = -\sum_k\langle a, \varepsilon_k\rangle$ for every vector \mk{L CRY-1676}, and the products of one root outside the movers never have both signs, the frame sum of a root is, up to sign, the number of the five it meets: $0, 1, 2, 3, 4, 5$, and $6$ for the five themselves. That statement is two theorems taken together and not one conjunct; checked again, it holds on the 210 roots that are neither the five, their opposites nor movers \mk{L CRY-1679}.
 
 \paragraph{What is by construction and what is not}
-In the package's labels hypercharge is defined as minus a sixth of the day sum (section~\ref{charges-as-counts}), and the day sum is minus the sum of the five products. So that a kind with a day sum has a fixed sum of products is the definition. Not by construction \mk{L CRY-1679, CRY-1588}:
+In the package's labels hypercharge is defined as minus a sixth of the frame sum (section~\ref{charges-as-counts}), and the frame sum is minus the sum of the five products. So that a kind with a frame sum has a fixed sum of products is the definition. Not by construction \mk{L CRY-1679, CRY-1588}:
 
 \begin{itemize}
 \item that the products of one root never have both signs outside the movers, so that the sum is a count;
 \item the census;
-\item the split of the 28 roots with day sum zero into 8 that meet none and 20 movers, and of the 8 into gluons and W;
+\item the split of the 28 roots with frame sum zero into 8 that meet none and 20 movers, and of the 8 into gluons and W;
 \item that no root falls outside the table.
 \end{itemize}
-The kinds themselves are defined without the five roots, from a root's products with the five seat weights and its day sum \mk{L CRY-1588}. Why the numbers one, two, three, four go with the quark doublet, the right-handed down quark, the lepton doublet and the right-handed up quark is the hypercharge in units of a sixth, up to the kind's sign; what is new is that it is a count of meetings with five roots \mk{C CRY-1625}.
+The kinds themselves are defined without the five roots, from a root's products with the five seat weights and its frame sum \mk{L CRY-1588}. Why the numbers one, two, three, four go with the quark doublet, the right-handed down quark, the lepton doublet and the right-handed up quark is the hypercharge in units of a sixth, up to the kind's sign; what is new is that it is a count of meetings with five roots \mk{C CRY-1625}.
 
-In the package's labels a root has weak isospin one half exactly when its day sum is odd, and exactly when it has a product of size 1 with an odd number of the five \mk{L CRY-1715}; that a doublet has an odd day sum is the classifier's definition, the converse is not. For the older labels read on the same root it is false (56 of 112).
+In the package's labels a root has weak isospin one half exactly when its frame sum is odd, and exactly when it has a product of size 1 with an odd number of the five \mk{L CRY-1715}; that a doublet has an odd frame sum is the classifier's definition, the converse is not. For the older labels read on the same root it is false (56 of 112).
 
 \paragraph{Where a root sits}
 The same products say where a root sits among the five seats \mk{L CRY-1693; C CRY-1622}:
@@ -65,11 +65,11 @@ movers & 20 & from one seat to another \\
 gluons, W and X & 20 & no seat \\
 \hline\end{tabular}\end{center}
 
-These are the four terms of the decomposition: $(10, 5)$ and its conjugate, $(\bar 5, 10)$ and its conjugate, $(1, 24)$ and $(24, 1)$, the eight Cartan states being the rest of the two adjoints. A quark doublet meets the one $\chi$ at its seat; a right-handed up quark at the same seat meets the other four \mk{C CRY-1699}.
+These are the four terms of the decomposition: $(10, 5)$ and its conjugate, $(\bar 5, 10)$ and its conjugate, $(1, 24)$ and $(24, 1)$, the eight Cartan states being the rest of the two adjoints. A quark doublet meets the one chronon at its seat; a right-handed up quark at the same seat meets the other four \mk{C CRY-1699}.
 
-For the lepton doublets the theorem names the seats. Every lepton-doublet root, neutral or charged, sits on exactly two of the five seats; it has product $0$ with the two $\chi$ on its seats and $-1$ with the other three, or $+1$ with the other three for the opposite kind \mk{L CRY-1681}. It meets the three $\chi$ not on its pair. This is the 'three is five minus two' of section~\ref{five-minus-two}, as meetings \mk{C CRY-1624}.
+For the lepton doublets the theorem names the seats. Every lepton-doublet root, neutral or charged, sits on exactly two of the five seats; it has product $0$ with the two chronons on its seats and $-1$ with the other three, or $+1$ with the other three for the opposite kind \mk{L CRY-1681}. It meets the three chronons not on its pair. This is the 'three is five minus two' of section~\ref{five-minus-two}, as meetings \mk{C CRY-1624}.
 
-Two more facts are computed and not in Lean: the six roots with product $+1$ to all five are six of the twelve X; and the five reflections in the five $\chi$ multiply to an element of order six in every order of the factors but two, which does not commute with the tick \mk{C CRY-1625}.
+Two more facts are computed and not in Lean: the six roots with product $+1$ to all five are six of the twelve X; and the five reflections in the five chronons multiply to an element of order six in every order of the factors but two, which does not commute with the tick \mk{C CRY-1625}.
 
 \paragraph{The zoo, by charge}
 By their charges the mesons and baryons are sums of quark roots. The quark roots are the 75 roots of colour 3 that are not X: 15 $u_L$ and 15 $d_L$ (one seat, one colour), 15 $u_R$ (one seat), 30 $d_R$ (a pair of seats); the antiquarks are their opposites. Of the $75 \times 75$ sums of a quark and an antiquark root, 75 vanish (a root with its own opposite, leaving its Cartan direction), 150 are gluons, 4290 are no root, and 1110 are colourless roots: all 72 of them (in the package's labels and the standard order; not in Lean) \mk{C CRY-1931}. The sums that keep the hand are exactly 32 roots, the five seats with their opposites, the twenty movers and the W's root $\pm c$; these are the roots that join nucleon roots in section~\ref{nucleus-in-units-of-e8} \mk{C CRY-1927}. The sums that flip the hand are exactly the 40 lepton-doublet roots. A generation is named by a seat $j$ with one seat $k_0$ left out, and strange is read as the down type of another generation $j'$ \mk{C CRY-1938}:
@@ -96,11 +96,11 @@ $uuu$, $ddd$, $sss$, $dds$, $dss$ & $\Delta^{++}$, $\Delta^-$, $\Omega^-$, $\Sig
 
 A sum forgets. The proton and the $\Delta^+$ are the same vectors; the $\Xi^0$ and the neutron are one root; the line between roots and non-roots runs by charge, 1 and 0 against 2 and $-1$, not by multiplet; the $\Delta^{++}$ is never a root, since no root has $|Q| > \tfrac43$. A root holds no spin, parity or mass, and a sum of roots is not a bound state: the octet is not told from the decuplet, nor a vector meson from a pseudoscalar. Every line holds in the older labels as well (the textbook's names and charges quoted without a source check) \mk{C CRY-1938, CRY-1939}. The first column gives quark contents with their textbook names; no meson is identified, and $\pm c$, which has the charged pion's charges, is the W's root \mk{C CRY-1885}.
 
-Asked on pairs of root vectors in $\mathfrak g \otimes \mathfrak g$ with the bracket's step as a derivation $T_w$, the neutral partner of the $\pi^+$ is forced to be $(u\bar u - d\bar d)/\sqrt2$ by the bracket's own sign $\varepsilon(w, w) = -1$ in every representative of the cocycle (\texttt{observer.particles.neutral\_partner}): with $w = d - u$ a $W$ root,
+Asked on pairs of root vectors in $\mathfrak g \otimes \mathfrak g$ with the bracket's step as a derivation $T_w$, the neutral partner of the $\pi^+$ is forced to be $(u\bar u - d\bar d)/\sqrt2$ by the bracket's own sign $\eta(w, w) = -1$ in every representative of the cocycle (\texttt{observer.particles.neutral\_partner}): with $w = d - u$ a $W$ root,
 \[
-T_w(E_u \otimes E_{-d}) = \varepsilon(w, u)\,E_d \otimes E_{-d} + \varepsilon(w, -d)\,E_u \otimes E_{-u}, \qquad \varepsilon(w, u)\,\varepsilon(w, -d) = \varepsilon(w, w) = -1
+T_w(E_u \otimes E_{-d}) = \eta(w, u)\,E_d \otimes E_{-d} + \eta(w, -d)\,E_u \otimes E_{-u}, \qquad \eta(w, u)\,\eta(w, -d) = \eta(w, w) = -1
 \]
-across all $15$ left-handed quark doublets ($3$ colours $\times$ $5$ ring places), all $10$ lepton doublets, $24$ cocycle representatives and all $13{,}440$ pairs with $\langle a, w\rangle = -1$ \mk{C ONE-514}. The orthogonal combination $u\bar u + d\bar d$ is the singlet killed by $T_w$ and $T_{-w}$ ($T_w^3 = 0$, $2 \otimes 2 = 3 \oplus 1$, charges $+1, 0, -1$ and $0$), and the two-photon count $N_c\sum c_q Q_q^2$ is $1$ on $u\bar u - d\bar d$ against $5/3$ on $u\bar u + d\bar d$ \mk{C ONE-514}. No rule on summed roots or single-pair numbers separates them (mass ratio $1$ or $0/0$ against the measured $5.798$, an expected failure); the bracket's meeting $\Omega$ does ($\langle\Omega\rangle = -1/20$ on $u\bar u - d\bar d$ vs $-1/12$ on $u\bar u + d\bar d$ in Killing normalisation, share $0$ vs $3/124$ in $E_8$'s invariant $\sum_a E_a \otimes E_{-a}$), and the tick does ($w(u\bar u \mp d\bar d)_k = \mp(u\bar u \mp d\bar d)_{k+1}$, periods $10$ and $5$, ring eigenvalues $-1$ and $+1$, never mixing the two and never keeping the dictionary's single pair $u\bar u$) \mk{C ONE-514}. Beside it, right-handed $u$ and $d$ of one colour are joined by one $e$-kind root ($Q = -1$, $T_3 = 0$), the same root with the same sign for all three colours \mk{C ONE-514}.
+across all $15$ left-handed quark doublets ($3$ colours $\times$ $5$ ring places), all $10$ lepton doublets, $24$ cocycle representatives and all $13{,}440$ pairs with $\langle a, w\rangle = -1$ \mk{C ONE-514}. The orthogonal combination $u\bar u + d\bar d$ is the singlet killed by $T_w$ and $T_{-w}$ ($T_w^3 = 0$, $2 \otimes 2 = 3 \oplus 1$, charges $+1, 0, -1$ and $0$), and the two-photon count $N_c\sum c_q Q_q^2$ is $1$ on $u\bar u - d\bar d$ against $5/3$ on $u\bar u + d\bar d$ \mk{C ONE-514}. No rule on summed roots or single-pair numbers separates them (mass ratio $1$ or $0/0$ against the measured $5.798$, an expected failure); the bracket's meeting $\Omega$ does ($\langle\Omega\rangle = -1/20$ on $u\bar u - d\bar d$ vs $-1/12$ on $u\bar u + d\bar d$ in Killing normalisation, share $0$ vs $3/124$ in $E_8$'s invariant $\sum_a E_a \otimes E_{-a}$), and the tick does ($\aleph(u\bar u \mp d\bar d)_k = \mp(u\bar u \mp d\bar d)_{k+1}$, periods $10$ and $5$, ring eigenvalues $-1$ and $+1$, never mixing the two and never keeping the dictionary's single pair $u\bar u$) \mk{C ONE-514}. Beside it, right-handed $u$ and $d$ of one colour are joined by one $e$-kind root ($Q = -1$, $T_3 = 0$), the same root with the same sign for all three colours \mk{C ONE-514}.
 
 \paragraph{What \texorpdfstring{$E_8$}{E8} has that is not observed}
 $E_8$'s 248 directions are 72 colourless roots, 168 coloured ones and eight Cartan directions: the charge, a Z-type direction, two of colour, four of the seats. Four classes have no observed counterpart. They are open problems, not predictions: nothing here makes them unobservable, and nothing here says they are there to be found. The counts are exact; which kinds have an observed counterpart is the textbook's, not checked against the source here \mk{C CRY-1940}.
@@ -109,7 +109,7 @@ $E_8$'s 248 directions are 72 colourless roots, 168 coloured ones and eight Cart
 \item The twelve X roots, $(\bar 3, 2, \tfrac56)$ and its opposite, charges $\pm\tfrac43$ and $\pm\tfrac13$. Ordinary matter is charged under them: each has product $\pm1$ with ten of the twenty nucleon roots; a nucleon root and an X sum to a right-handed down-type quark root, a seat and an X to a left-handed quark root.
 \item The twenty movers as particles: neutral in $Y$, $T_3$, $Q$ and colour, with product $\pm1$ with 112 roots; added to a root a mover keeps its kind and changes its seat on the ring only.
 \item The four Cartan directions of the seats, carried by 220 roots: all but the W's two, the gluons and the X.
-\item The surplus seats on the ring: five, where three generations are observed.
+\item The two places of the ring out of use. Matter stands on three of the five \mk{C ONE-674}; what the other two are for has no explanation.
 \end{itemize}
 What hides these from an observer is open.
 
@@ -122,5 +122,5 @@ The decomposition under $SU(5) \times SU(5)$ and the labelling of matter by the 
 \item The pattern does not tell a W from a gluon; both meet none \mk{L CRY-1679}.
 \item What tells a quark doublet from a right-handed up quark at one seat, beyond one meeting one of the five and the other four. The up-type masses turn on it (section~\ref{up-type}).
 \item In the older labels the classes of counts are mixtures of kinds, not whole multiplets \mk{C CRY-1509}.
-\item In the sums of quark roots nothing tells the octet from the decuplet or a vector meson from a pseudoscalar, since a root holds no spin, parity or mass (so $u\bar u - d\bar d$ does not tell $\pi^0$ from $\rho^0$, the dictionary's $\pi^0$ and $\omega$ share one single-pair label, and no mass rule acts between pairs \mk{C ONE-514}); which seat is left out and which three of four copies are observed is not decided.
+\item In the sums of quark roots nothing tells the octet from the decuplet or a vector meson from a pseudoscalar, since a root holds no spin, parity or mass (so $u\bar u - d\bar d$ does not tell $\pi^0$ from $\rho^0$, the dictionary's $\pi^0$ and $\omega$ share one single-pair label, and no mass rule acts between pairs \mk{C ONE-514}). Which three places of the ring matter stands on has no answer in the counts: any three serve, and no place in use is told from another \mk{C ONE-674}.
 \end{itemize}

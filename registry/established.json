@@ -571,7 +571,9 @@
       "CRY-216",
       "CRY-838",
       "CRY-837",
-      "ONE-423"
+      "ONE-423",
+      "ONE-674",
+      "ONE-690"
     ],
     "runs": [
       1669,
@@ -585,7 +587,7 @@
       1702,
       1703
     ],
-    "note": "Reached: three copies alike and a fourth apart, one chiral set of four sixteens (CRY-216, CRY-838, Lean). Missing: that the fourth is heavy or sterile; it is put in (CRY-837). 18 Dec: the PDG invisible-Z target N_nu = 2.9963 +- 0.0074 is now a test of the package and stays an expected failure (ONE-423, tests/observer/particles/test_particles_observer.py): the Z couples alike to every neutral L root (g_Z = 1/2) and to no ring root, and under the modem's mass all 4 family neutral doublets (10 in the ring) lie below m_Z/2; the ring seesaw produces even plateaus (2, 4, 8) plus the two ring-mode-0 states, never 3 without two tuned put-ins. The state stays part."
+    "note": "Reached: three copies alike and a fourth apart, one chiral set of four sixteens (CRY-216, CRY-838, Lean). Missing: that the fourth is heavy or sterile; it is put in (CRY-837). 18 Dec: the PDG invisible-Z target N_nu = 2.9963 +- 0.0074 is now a test of the package and stays an expected failure (ONE-423, tests/observer/particles/test_particles_observer.py): the Z couples alike to every neutral L root (g_Z = 1/2) and to no ring root, and under the modem's mass all 4 family neutral doublets (10 in the ring) lie below m_Z/2; the ring seesaw produces even plateaus (2, 4, 8) plus the two ring-mode-0 states, never 3 without two tuned put-ins. The state stays part. 24 Dec: three light neutrino kinds as a count of generations: matter stands on three places only (ONE-674, against the PDG's 2.9963 +- 0.0074). The older count of four or ten light doublets is of an earlier reading and stays an expected failure. Missing: that the three are light. With the electron's scale the formula makes the heaviest over a thousand times the electron's mass (ONE-690). The state stays part."
   },
   {
     "id": "H-022",
@@ -636,7 +638,12 @@
       "ONE-163",
       "CRY-1288",
       "ONE-375",
-      "ONE-412"
+      "ONE-412",
+      "ONE-637",
+      "ONE-654",
+      "ONE-655",
+      "ONE-666",
+      "ONE-681"
     ],
     "runs": [
       1665,
@@ -666,7 +673,7 @@
       2375,
       2377
     ],
-    "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (ONE-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged. 18 Dec: the phase is computed now and no longer put in: the Dirac mass joins pairs of lepton roots whose side shares are 1/3 and 2/3, and the phase is their product, 2/9 (CRY-1288 Lean, ONE-375); with two interpretations of the ledger (the families' table as three events of two, the phase in radians) the ratios are 206.770 and 16.818 against 206.768 and 16.8177, within 1e-4 and outside the PDG's errors (ONE-412). The departure below 2/9 at the measured precision stands, so the state is kept. 18 Dec, the state set to part: the tests carry a part and say what is missing. Reached: the phase as a computed number, delta = 2/9, the product of the side shares 1/3 and 2/3 of the lepton roots the Dirac mass joins (ONE-375, tests/observer/particles/test_hand_pairing.py; alpha omega = 2/9 iff u = +-1/3 in Lean, CRY-1288), and the three lepton targets of the families' table green (Koide's 2/3, Brannen's phase, the mass ratios to 1e-4: m_mu/m_e = 206.770 against 206.768; ONE-412, tests/observer/particles/test_koide_table.py, tests/modem/translation/test_family_wheel.py). Missing: the ratios stand outside the PDG's errors, the masses putting the phase a relative 7.9e-7 below 2/9 (CRY-709, CRY-843); two interpretations carry the reading; the same table fails on the quarks (expected failures)."
+    "note": "Stays: Koide's Q is carved out as H-089 (filled); what is left is Brannen's phase, and 2/9 is put in (CRY-708 gives 2/9 as a product of shares, not as the phase; CRY-784: no eigenphase equals 2/9). New with the 2026 tau: with the amplitude free the masses give delta = 2/9 + (2.5 +- 6.3)e-6; with the amplitude exactly sqrt2 the muon ratio puts delta 1.75e-7 below 2/9, some 440 of its standard deviations (CRY-843), as Brannen 2006 already noted. Pole against running masses is not decided. 13 Dec: Koide's places with Brannen's phase 2/9 are used as published inputs for the leptons' share of the screening that carries 1/128 to 137.036 (ONE-161, 163); they reproduce ln(m_mu/m_e) = 5.3316 and ln(m_tau/m_mu) = 2.8225 against 5.3316 and 2.8224, but the phase is put in, so the state is unchanged. 18 Dec: the phase is computed now and no longer put in: the Dirac mass joins pairs of lepton roots whose side shares are 1/3 and 2/3, and the phase is their product, 2/9 (CRY-1288 Lean, ONE-375); with two interpretations of the ledger (the families' table as three events of two, the phase in radians) the ratios are 206.770 and 16.818 against 206.768 and 16.8177, within 1e-4 and outside the PDG's errors (ONE-412). The departure below 2/9 at the measured precision stands, so the state is kept. 18 Dec, the state set to part: the tests carry a part and say what is missing. Reached: the phase as a computed number, delta = 2/9, the product of the side shares 1/3 and 2/3 of the lepton roots the Dirac mass joins (ONE-375, tests/observer/particles/test_hand_pairing.py; alpha omega = 2/9 iff u = +-1/3 in Lean, CRY-1288), and the three lepton targets of the families' table green (Koide's 2/3, Brannen's phase, the mass ratios to 1e-4: m_mu/m_e = 206.770 against 206.768; ONE-412, tests/observer/particles/test_koide_table.py, tests/modem/translation/test_family_wheel.py). Missing: the ratios stand outside the PDG's errors, the masses putting the phase a relative 7.9e-7 below 2/9 (CRY-709, CRY-843); two interpretations carry the reading; the same table fails on the quarks (expected failures). 24 Dec: delta = m^2/4E^2 = 2/9 is counted on the electron's two halves together (ONE-637) and is the turn two shifts on affine E8 leave when their order is exchanged (ONE-655), if a frame's even ticks and its odd ticks are gathered (ONE-666, its correction); Koide's form comes from a stay and a step (ONE-654, ONE-681). The older reading, a product of side shares of joined roots, is an earlier route. The muon stands 1.0e-5 and the tau 3.1e-5 from the PDG with the electron's mass put in, the muon outside its error. The state stays part."
   },
   {
     "id": "H-023",
@@ -3312,7 +3319,7 @@
     "cites": [
       "eberhardt2012"
     ],
-    "state": "not_evaded",
+    "state": "evaded",
     "records": [
       "CRY-809",
       "CRY-838",
@@ -3321,12 +3328,13 @@
       "CRY-2091",
       "ONE-346",
       "ONE-423",
-      "ONE-425"
+      "ONE-425",
+      "ONE-674"
     ],
     "runs": [
       2241
     ],
-    "note": "Proposed by the challenges read of 10 Dec 2026 (notes/open-source/CHALLENGES.md, C-01). Stronger than the Z count already on file: no mass for the fourth's neutrino rescues a chiral fourth. 10 Dec (evening), run 2241 and its hostile read: stays not evaded. In both readings every neutral Higgs-shaped amount reaches the fourth sixteen and its ten-part has no partner that is not an antiparticle (CRY-2090, computed from root incidence). The one way out found, Bars and Guenaydin's E6 x SU(3) split with the fourth in E6's adjoint (CRY-2091), is a lead: the only cubic invariant of (27,3) is d_abc eps_ijk, so masses are not shown (signed check owed); mirror families removed only by a put-in; proton decay and FCNC unaddressed. The 5.3 sigma is SM4's with one doublet; the structure has six neutral Higgs-shaped pairs. 18 Dec: one-loop running of alpha(0) bounds a sequential fourth family only below 0.99 M_Z and is blind above M_Z (ONE-346, test_goldstones ok); in the package both family readings still carry four generations and no mass law lifts the fourth above M_Z/2 (ONE-423, ONE-425, test_particles_observer target xfail). State kept at not_evaded."
+    "note": "Proposed by the challenges read of 10 Dec 2026 (notes/open-source/CHALLENGES.md, C-01). Stronger than the Z count already on file: no mass for the fourth's neutrino rescues a chiral fourth. 10 Dec (evening), run 2241 and its hostile read: stays not evaded. In both readings every neutral Higgs-shaped amount reaches the fourth sixteen and its ten-part has no partner that is not an antiparticle (CRY-2090, computed from root incidence). The one way out found, Bars and Guenaydin's E6 x SU(3) split with the fourth in E6's adjoint (CRY-2091), is a lead: the only cubic invariant of (27,3) is d_abc eps_ijk, so masses are not shown (signed check owed); mirror families removed only by a put-in; proton decay and FCNC unaddressed. The 5.3 sigma is SM4's with one doublet; the structure has six neutral Higgs-shaped pairs. 18 Dec: one-loop running of alpha(0) bounds a sequential fourth family only below 0.99 M_Z and is blind above M_Z (ONE-346, test_goldstones ok); in the package both family readings still carry four generations and no mass law lifts the fourth above M_Z/2 (ONE-423, ONE-425, test_particles_observer target xfail). State kept at not_evaded. 24 Dec: evaded. Since run 2939 (ONE-674) matter stands on the places of the ring of five where, no place in use told from another, the anomalies add to nought, and that is three places and no other number. There is no fourth generation, light or heavy; the fourth sixteen of CRY-809 and CRY-838 stands on the two places out of use and is no particle family of the model. Written on it: why those places are out of use beyond the anomalies is not explained, and neither are the leptoquarks X nor the mirror image of each generation."
   },
   {
     "id": "H-136",
@@ -3568,10 +3576,12 @@
       "CRY-636",
       "CRY-1576",
       "CRY-1940",
-      "ONE-425"
+      "ONE-425",
+      "ONE-674",
+      "ONE-690"
     ],
     "runs": [],
-    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-13). 18 Dec: run 2701 (ONE-425; observer.particles.test_particles_observer) checks the Z-weighted count of light neutral states: Z sees every neutral doublet member alike (g_Z = 1/2) and none of the 20 ring roots (g_Z = 0); under the modem mass m^2 = 4 E_e E_o all neutral doublet members fit under m_Z/2 (4 families, 10 on the ring), and the ring seesaw lowers conjugate pairs together (steps 2, 4, 6, 8, 9, 10, never 3 without two tuned put-ins; test_target_the_number_of_light_neutrinos_is_the_pdgs stays xfail). Recombination masses and doublers stay open; state kept undecided."
+    "note": "Proposed 10 Dec 2026 (CHALLENGES.md C-13). 18 Dec: run 2701 (ONE-425; observer.particles.test_particles_observer) checks the Z-weighted count of light neutral states: Z sees every neutral doublet member alike (g_Z = 1/2) and none of the 20 ring roots (g_Z = 0); under the modem mass m^2 = 4 E_e E_o all neutral doublet members fit under m_Z/2 (4 families, 10 on the ring), and the ring seesaw lowers conjugate pairs together (steps 2, 4, 6, 8, 9, 10, never 3 without two tuned put-ins; test_target_the_number_of_light_neutrinos_is_the_pdgs stays xfail). Recombination masses and doublers stay open; state kept undecided. 24 Dec: the ten light doublets are of an earlier reading; three generations stand (ONE-674), their neutrinos' masses are not reached (ONE-690), and the masses of the ring's twenty chargeless roots are not set. No N_eff is computed; undecided."
   },
   {
     "id": "H-146",

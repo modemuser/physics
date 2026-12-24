@@ -18,6 +18,7 @@ from physics.observer.particles.mass_choices import mass_cache
 PUT_IN: tuple[str, ...] = ()
 BORROWED_LAWS: tuple[str, ...] = ("law_second_order_join",)
 TOL = 1e-8
+ZERO = 1e-24     # number: a mass (a square of amplitudes) this far below the heaviest is rounding, not a mass
 SENSES = ("the up's wheel in the down's sense", "in the opposite sense", "no wheel")
 SUMS = {"1 + x D": lambda y: 1 + y, "exp(x D)": lambda y: np.exp(np.clip(y, -300, 300)),      # number: no overflow
         "1/(1 - x D)": lambda y: 1 / (1 - y + 1e-300)}
@@ -91,8 +92,15 @@ def factors(sense: str) -> np.ndarray:
 
 
 def _ratios(m) -> tuple[float, float]:
+    """middle over lightest, heaviest over middle; a mass that is zero (to rounding, against the heaviest) gives no
+    finite ratio: infinite over it, and none (nan) between two such"""
     a, b, c = sorted(float(x) for x in m)
-    return b / a, c / b
+    a, b = (0.0 if x < ZERO * c else x for x in (a, b))
+    return (b / a if a else math.inf if b else math.nan), (c / b if b else math.inf)
+
+
+def _show(r: tuple[float, float]) -> str:
+    return "two without mass" if math.isnan(r[0]) else f"{r[0]:.4g}, {r[1]:.4g}"
 
 
 def _masses(factor: np.ndarray) -> np.ndarray:
@@ -131,8 +139,7 @@ def nearest_any() -> tuple[float, str]:
 
 
 def report() -> str:
-    show = lambda r: f"{r[0]:.4g}, {r[1]:.4g}"
-    return "; ".join(f"{s}: plus {show(ratios(1, s))}, minus {show(ratios(-1, s))}" for s in SENSES) + \
+    return "; ".join(f"{s}: plus {_show(ratios(1, s))}, minus {_show(ratios(-1, s))}" for s in SENSES) + \
         " against 19.1-20.4, 44.4-49.7"
 
 
@@ -154,6 +161,5 @@ def lepton_change() -> float:
 
 
 def report_leptons() -> str:
-    show = lambda r: f"{r[0]:.4g}, {r[1]:.4g}"
-    return (f"C takes the left-handed electron to {', '.join(sorted(lands_on('L')))}; ratios plus {show(lepton_ratios(1))}, "
-            f"minus {show(lepton_ratios(-1))} against 206.8, 16.82")
+    return (f"C takes the left-handed electron to {', '.join(sorted(lands_on('L')))}; ratios plus {_show(lepton_ratios(1))}, "
+            f"minus {_show(lepton_ratios(-1))} against 206.8, 16.82")

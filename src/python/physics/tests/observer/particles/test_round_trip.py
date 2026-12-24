@@ -28,6 +28,16 @@ def test_the_way_back_keeps_the_generation() -> None:
     assert _m().way_back_is_diagonal("Q_down")
 
 
+def test_two_down_quarks_without_mass_have_no_ratio() -> None:
+    """one minus D with no wheel takes two of the three to zero: no ratio between them, on any machine (rounding gave
+    one until 24 Dec, and a division by zero where it rounded to zero)"""
+    import math
+    m = _m()
+    first, second = m.ratios(-1, m.SENSES[2])
+    assert math.isnan(first) and second == math.inf, (first, second)
+    assert m._ratios([0.0, 0.0, 5.0])[1] == m._ratios([0.0, 1.0, 5.0])[0] == math.inf
+
+
 @expected_failure(lambda: _m().report())
 def test_target_the_down_quarks_with_the_round_trip() -> None:
     """either sign: one plus and one minus D, at E8's strength"""

@@ -71,7 +71,7 @@ def test_the_full_tables() -> None:
 
 
 def test_the_three_left_leptons_feel_the_higgs_alone() -> None:
-    assert _m().f_squared("L") == 1
+    assert abs(_m().f_squared("L") - 1) < 1e-12
 
 
 @expected_failure(lambda: _m().report())

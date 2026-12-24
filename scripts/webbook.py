@@ -815,8 +815,17 @@ def _tag_with_id(t: str, target_id: str, start: int = 0):
 _ID_ATTR = re.compile(r'id="([^"]*)"')
 
 
+# hidden anchors right inside the page's grid would be its first cells and push the contents and the text over
+_ANCHORS_IN_THE_GRID = re.compile(r'(<div class="wbpage[^"]*">\s*)((?:<span id="[^"]*" aria-hidden="true"></span>\s*)+)')
+
+
 def apply_anchor_aliases(t, page):
-    """Preserve retired live anchors as hidden span aliases right at their current targets."""
+    """Preserve retired live anchors as hidden span aliases right at their current targets; those of the contents
+    stand before the page's grid, not in it."""
+    return _ANCHORS_IN_THE_GRID.sub(r'\2\1', _alias_spans(t, page))
+
+
+def _alias_spans(t, page):
     pairs = ANCHOR_ALIASES.get(page, ())
     olds = [o for o, _ in pairs]
     if len(set(olds)) == len(olds) and not set(olds) & {g for _, g in pairs}:

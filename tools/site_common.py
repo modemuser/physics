@@ -1391,6 +1391,7 @@ table.dep-score { max-width: 40rem; }
 .wb div.center { text-align: center; font-size: 0.92em; margin: 0.6rem 0 1.2rem; }
 .wbpage { display: grid; grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 0 3.5rem; max-width: 72rem; margin: 0 auto; padding: 0 1.2rem 6rem; }
 @media (min-width: 1100px) { .wbpage.hastoc { grid-template-columns: 15rem minmax(0, 46rem); } }
+@media (min-width: 1100px) { .wbpage.hastoc > details.wbtoc { grid-column: 1; } .wbpage.hastoc > article.wb { grid-column: 2; } }
 .wb { min-width: 0; }
 details.wbtoc { font: 13px/1.45 var(--font-ui); margin: .4rem 0 1rem; }
 details.wbtoc > summary { cursor: pointer; color: var(--muted); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .4rem; }

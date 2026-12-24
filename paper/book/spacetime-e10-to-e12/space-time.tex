@@ -15,7 +15,7 @@ We turn the question round. $E_8$ is the particles and holds no direction in whi
 
 \[\text{complement of } E_8 \text{ in } E_n \;=\; U \oplus A_{n-10}, \qquad \text{signature } (n - 9,\ 1) ,\]
 
-a light-cone plane $U$, the lattice spanned by two null vectors $\delta, \delta'$ with $\langle\delta, \delta'\rangle = -1$, and a root lattice beside it. The complement grows by one dimension a storey, has exactly one time direction at every storey, is spanned by $n - 8$ null vectors with all mutual products $-1$, and at $E_{12}$ is three of space and one of time, with the form $x^2 + y^2 + z^2 - t^2$. These are theorems in Lean \mk{L CRY-1598, CRY-1599, CRY-531}. That twelve is the storey to read is the observed number of directions of space, a measured fact used once \mk{P CRY-540}. We found no earlier statement of this in the literature on $E_{10}$, $E_{11}$ and Lorentzian lattices; the pieces are known ($E_{10}$'s lattice is $E_8$ with a hyperbolic plane), and the reading of the complement as spacetime with its null basis is, as far as we can tell, new.
+a light-cone plane $U$, the lattice spanned by two null vectors $\delta_0, \delta_0'$ with $\langle\delta_0, \delta_0'\rangle = -1$, and a root lattice beside it. The complement grows by one dimension a storey, has exactly one time direction at every storey, is spanned by $n - 8$ null vectors with all mutual products $-1$, and at $E_{12}$ is three of space and one of time, with the form $x^2 + y^2 + z^2 - t^2$. These are theorems in Lean \mk{L CRY-1598, CRY-1599, CRY-531}. That twelve is the storey to read is the observed number of directions of space, a measured fact used once \mk{P CRY-540}. We found no earlier statement of this in the literature on $E_{10}$, $E_{11}$ and Lorentzian lattices; the pieces are known ($E_{10}$'s lattice is $E_8$ with a hyperbolic plane), and the reading of the complement as spacetime with its null basis is, as far as we can tell, new.
 
 \subsection*{The theorem}
 
@@ -35,7 +35,7 @@ the form is positive on the hyperplane $\sum_j c_j = 0$ and negative along the o
 
 \begin{center}\begin{tabular}{llp{0.5\linewidth}l}\hline
 storey & $d$ & complement of $E_8$ & determinant \\ \hline
-$E_9$ & 0 & one null direction $\delta$, the straight of the stack of frames & 0 \\
+$E_9$ & 0 & one null direction $\delta_0$, the straight of the stack of frames & 0 \\
 $E_{10}$ & 1 & signature (1,1): one of space, one of time & $-1$ \\
 $E_{11}$ & 2 & signature (2,1) & $-2$ \\
 $\boldsymbol{E_{12}}$ & \textbf{3} & \textbf{signature (3,1): three of space, one of time} & $-3$ \\
@@ -51,30 +51,30 @@ every plane in it holds a vector of positive length. These are theorems, proved 
 
 \subsection*{Node by node}
 
-The same complement can be built one node at a time. Let $\delta$ be the null vector of affine $E_8$, the level, and $a_{10}, \dots, a_n$ the simple roots of the nodes past nine. For $n = 10$ to $16$ the vectors $\delta, a_{10}, \dots, a_n$ are orthogonal to $E_8$, and
+The same complement can be built one node at a time. Let $\delta_0$ be the null vector of affine $E_8$, the level, and $a_{10}, \dots, a_n$ the simple roots of the nodes past nine. For $n = 10$ to $16$ the vectors $\delta_0, a_{10}, \dots, a_n$ are orthogonal to $E_8$, and
 
-\[\delta' = a_{10} + \delta: \qquad \langle\delta, \delta\rangle = \langle\delta', \delta'\rangle = 0, \qquad \langle\delta, \delta'\rangle = -1 .\]
+\[\delta_0' = a_{10} + \delta_0: \qquad \langle\delta_0, \delta_0\rangle = \langle\delta_0', \delta_0'\rangle = 0, \qquad \langle\delta_0, \delta_0'\rangle = -1 .\]
 
-The two span the hyperbolic plane $U$, a light cone with one direction of space. A change of basis of determinant 1 turns the table of products of $\delta, a_{10}, \dots, a_n$ into that of $U$ plus the root lattice $A_{n-10}$, and the signature is $(n - 9, 1)$: a theorem in Lean for these seven storeys \mk{L CRY-1598}, first computed for $n = 9$ to $14$ \mk{C CRY-1511}.
+The two span the hyperbolic plane $U$, a light cone with one direction of space. A change of basis of determinant 1 turns the table of products of $\delta_0, a_{10}, \dots, a_n$ into that of $U$ plus the root lattice $A_{n-10}$, and the signature is $(n - 9, 1)$: a theorem in Lean for these seven storeys \mk{L CRY-1598}, first computed for $n = 9$ to $14$ \mk{C CRY-1511}.
 
 \begin{center}\begin{tabular}{lp{0.5\linewidth}ll}\hline
 storey & added & null links & space + time \\ \hline
-$E_9$ & $\delta$, the level & 1 & 0 + 1 \\
-$E_{10}$ & $\delta'$, the plane $U$ & 2 & 1 + 1 \\
+$E_9$ & $\delta_0$, the level & 1 & 0 + 1 \\
+$E_{10}$ & $\delta_0'$, the plane $U$ & 2 & 1 + 1 \\
 $E_{11}$ & one root ($A_1$) & 3 & 2 + 1 \\
 $\boldsymbol{E_{12}}$ & a second root ($A_2$, a triangle lattice) & \textbf{4} & \textbf{3 + 1} \\
 \hline\end{tabular}\end{center}
 
 % abstract: four null links
-The null links are $\delta$, $\delta'$ and $\delta + \delta' + a$ for roots $a$ of the added part; at $E_n$ a set with all mutual products $-1$ has $n - 8$ members \mk{C CRY-1511}, \mk{L CRY-1599}. The reflection in node 10 exchanges $\delta$ and $\delta'$ and fixes the $A$ lattice beside them, so it swaps the two null coordinates of any vector of the complement, while the eight reflections of $E_8$ fix both; a theorem in Lean for every storey from $E_{10}$ up \mk{L CRY-1600}. A root's two counts are not its two null coordinates there: under the ten reflections a root's pair of null coordinates does not follow its counts \mk{C CRY-1510}.
+The null links are $\delta_0$, $\delta_0'$ and $\delta_0 + \delta_0' + a$ for roots $a$ of the added part; at $E_n$ a set with all mutual products $-1$ has $n - 8$ members \mk{C CRY-1511}, \mk{L CRY-1599}. The reflection in node 10 exchanges $\delta_0$ and $\delta_0'$ and fixes the $A$ lattice beside them, so it swaps the two null coordinates of any vector of the complement, while the eight reflections of $E_8$ fix both; a theorem in Lean for every storey from $E_{10}$ up \mk{L CRY-1600}. A root's two counts are not its two null coordinates there: under the ten reflections a root's pair of null coordinates does not follow its counts \mk{C CRY-1510}.
 
-The table's first row belongs to chapters~\ref{ch:a-frame-the-holon} and~\ref{ch:e9-the-modem-from-counting-to-measuring}: there the complement of $E_8$ is the single null direction $\delta$ along which the frames stack. Each storey above adds one more null direction, and each is the straight of a stack of its own. So the stack of frames and spacetime are one construction: $E_9$ has one null direction and no space, $E_{10}$ two and one direction of space, $E_{12}$ four and the three we see. Section~\ref{null-links} makes this exact at $E_{12}$: the frame number along a link is, up to sign, the coordinate along that link.
+The table's first row belongs to chapters~\ref{ch:a-frame-the-holon} and~\ref{ch:e9-the-modem-from-counting-to-measuring}: there the complement of $E_8$ is the single null direction $\delta_0$ along which the frames stack. Each storey above adds one more null direction, and each is the straight of a stack of its own. So the stack of frames and spacetime are one construction: $E_9$ has one null direction and no space, $E_{10}$ two and one direction of space, $E_{12}$ four and the three we see. Section~\ref{null-links} makes this exact at $E_{12}$: the frame number along a link is, up to sign, the coordinate along that link.
 
 \subsection*{Each kind's edge, and one $E_8$ against four}
 
-A root of $E_8$ is also a step in this complement. Projecting the root's five counts to $E_{12}$'s link coordinates, exactly on all 240 roots in the one label set, the root's own time is the steady part plus the ring of two, $T = T_3 - 3Y = \tfrac12\langle b + u_2, a\rangle$, and the edge has a causal kind \mk{C ONE-067}. The left leptons and the right down quarks give null edges ($T = 1$ for the electron, $2$ for its neutrino, $-1$ for the down quark); the chronon $e^c$ is time-like with $T = -3$ and link $(-1,-1,-1,0)$ for all five of its copies; the right up quark and the heavy bosons are time-like; the quark doublets, the W and the gluons are space-like; and the twenty bosons of the family cycle have no step in spacetime. The corner that gives a lepton its mass closes in time, $1 - 3 + 2 = 0$: the chronon's time-like edge is the sum of two null edges. A guess written down beforehand, that the chronon's edge would itself be null, failed. A corner of three reads as three holons splitting a time-like step into two null ones.
+A root of $E_8$ is also a step in this complement. Projecting the root's five counts to $E_{12}$'s link coordinates, exactly on all 240 roots in the one label set, the root's own time is the steady part plus the ring of two, $T = T_3 - 3Y = \tfrac12\langle b + u_2, a\rangle$, and the edge has a causal kind \mk{C ONE-067}. The left leptons and the right down quarks give null edges ($T = 1$ for the electron, $2$ for its neutrino, $-1$ for the down quark); the chronon $e^c$ is time-like with $T = -3$ and link $(-1,-1,-1,0)$ for all five of its copies; the right up quark and the heavy bosons are time-like; the quark doublets, the W and the gluons are space-like; and the twenty bosons of the family cycle have no step in spacetime. The corner that joins a lepton's two halves closes in time, $1 - 3 + 2 = 0$: the chronon's time-like edge is the sum of two null edges. A guess written down beforehand, that the chronon's edge would itself be null, failed. A corner of three reads as three holons splitting a time-like step into two null ones.
 
-The four null links also say what light and a body are. Each link $n_j$ carries a stack of its own over the one $E_8$: with $\delta_j = -n_j$ and $a_0 = \delta_j - \vartheta$, the nodes $(a_0, a_1, \dots, a_8)$ have exactly the Cartan matrix of affine $E_8$ for every $j$. A vector that uses the links with counts $c_j \ge 0$ has $\langle v, v\rangle = -2\sum_{i<j}c_ic_j$ for $v = \sum_j c_jn_j$: it is light exactly when one link is used, that is, one $E_8$ at its place and the $E_8$ at right angles to the whole $(3,1)$ complement; and it is a body when two or more are, with all four alike giving $-12$, the observer's time. Light and body are two readings of one complement, not two objects \mk{C ONE-104}. The four $E_8$s are how a body's vector is read, not four things in the machine; how a body comes to use two or more links is open.
+The four null links also say what light and a body are. Each link $n_j$ carries a stack of its own over the one $E_8$: with $\delta_j = -n_j$, where $\delta_1$ is the null root $\delta_0$, and $a_0 = \delta_j - \vartheta$, the nodes $(a_0, a_1, \dots, a_8)$ have exactly the Cartan matrix of affine $E_8$ for every $j$. A vector that uses the links with counts $c_j \ge 0$ has $\langle v, v\rangle = -2\sum_{i<j}c_ic_j$ for $v = \sum_j c_jn_j$: it is light exactly when one link is used, that is, one $E_8$ at its place and the $E_8$ at right angles to the whole $(3,1)$ complement; and it is a body when two or more are, with all four alike giving $-12$, the observer's time. Light and body are two readings of one complement, not two objects \mk{C ONE-104}. The four $E_8$s are how a body's vector is read, not four things in the machine; how a body comes to use two or more links is open.
 
 \subsection*{What the theorem says}
 

@@ -4,7 +4,7 @@ Targets:
   - Synthetically verify Tarjan SCC cycle detection, banded topological ordering, and upper-triangular cycle marks.
   - Every non-trivial import cycle in src/python/physics/ is listed with its reason in tools/dsm.py (new cycles
     fail; resolved cycles must be removed).
-  - Target (expected failure while 8 legacy cycles remain): zero import cycles exist across src/python/physics/.
+  - Target (expected failure while 10 cycles remain): zero import cycles exist across src/python/physics/.
   - sims/run2795/dsm.json matches live computation.
 """
 from __future__ import annotations
@@ -59,7 +59,7 @@ def test_no_unlisted_import_cycles_and_no_stale_cycle_entries() -> None:
     assert known <= found, f"Resolved cycles still listed: {sorted(known - found)}"
 
 
-@expected_failure("8 legacy import cycles remain in src/python/physics/ (listed with reasons in tools/dsm.py)")
+@expected_failure("10 import cycles remain in src/python/physics/ (listed with reasons in tools/dsm.py)")
 def test_target_no_import_cycles_in_package() -> None:
     """Target: the package import graph is acyclic (zero non-trivial strongly connected components)."""
     dsm = _load_tool()

@@ -79,9 +79,11 @@ CLAIMS = (
     "the sum over histories is a matrix power",
     "QED's diagrams grow factorially",
     "the matrix power's work grows linearly",
-    "Koide's form forced by the family cycle",
-    "the sum of the events of two",
-    "the phase sigma_e sigma_o = 2/9",
+    "three generations",
+    "energy and momentum from the charges",
+    "the electron's phase 2/9 from its energy and mass",
+    "Koide's form from a stay and a step",
+    "the proton is the electron turned over",
     "the lepton mass ratios",
     "the chart's bindings",
     "the chart's two fitted numbers",
@@ -251,7 +253,7 @@ def test_what_is_not_yet_reached_is_still_not_reached() -> None:
 def test_the_abstract_is_short_and_the_summary_carries_the_rest() -> None:
     """Target (the owner, 19 Dec): the abstract is a paper's abstract, a short box: it opens with the question and the
     method (physics in Git: targets written first, with their sources), in at most 250 words; the long form is the summary (paper/summary.tex), which the note alone opens its body
-    with. The abstract's "more than five hundred" targets not yet reached is the package's count."""
+    with. The abstract's "more than seven hundred" targets not yet reached is the package's count."""
     shown = " ".join(ln for ln in ABSTRACT.read_text(encoding="utf-8").splitlines() if not ln.lstrip().startswith("%"))
     words = re.sub(r"\$[^$]*\$", " x ", shown).split()
     assert len(words) <= 250, f"the abstract has {len(words)} words"
@@ -262,15 +264,16 @@ def test_the_abstract_is_short_and_the_summary_carries_the_rest() -> None:
     assert len(" ".join(ln for ln in SUMMARY.read_text(encoding="utf-8").splitlines()
                         if not ln.lstrip().startswith("%")).split()) > len(words), "the summary is the longer form"
     # the summary is read on its own (the owner, 19 Dec: "the summary starts with at 12 ... what at 12? There's a
-    # sentence missing"): its opening says what is continued, what is counted and what the modem does
+    # sentence missing"): its opening says what a tick is and what is counted; the particles come first, the modem after
+    # them (the owner, 24 Dec: the standalone paper, from ticks to the standard model, "should become part of all")
     first = " ".join(ln for ln in "\n".join(SUMMARY.read_text(encoding="utf-8").split("\n\n")[:2]).splitlines()
                      if not ln.lstrip().startswith("%"))
-    assert first.startswith("We continue the Dynkin diagram") and "ticks" in first and "the modem" in first, first[:80]
+    assert first.startswith("One tick is the nine reflections of affine $E_8$") and "a bit" in first, first[:80]
     for level in LEVELS:
         n = (PAPER / f"{level}.tex").read_text(encoding="utf-8").count("\\input{summary}")
         assert n == (1 if level == "note" else 0), f"{level}.tex inputs the summary {n} times"
     total = int(re.search(r"\\newcommand\{\\nTargetsTotal\}\{(\d+)\}", (PAPER / "counts.tex").read_text()).group(1))
-    assert "More than five hundred targets" in shown and total > 500, total
+    assert "More than seven hundred targets" in shown and total > 700, total
 
 
 def test_all_four_levels_open_with_it() -> None:
@@ -339,9 +342,11 @@ CLAIM_WORDS = {
     "the sum over histories is a matrix power": r"matrix power",
     "QED's diagrams grow factorially": r"factorial",
     "the matrix power's work grows linearly": r"\blinear",
-    "Koide's form forced by the family cycle": r"circulant",
-    "the sum of the events of two": r"events? of two|three events",
-    "the phase sigma_e sigma_o = 2/9": r"2/9|\\[td]?frac\s*\{?2\}?\s*\{?9\}?|two ninths",
+    "three generations": r"three generations|k = 3|three places",
+    "energy and momentum from the charges": r"hypercharge|Y\\,?\s*T_3",
+    "Koide's form from a stay and a step": r"Koide",
+    "the proton is the electron turned over": r"turned over",
+    "the electron's phase 2/9 from its energy and mass": r"2/9|\\[td]?frac\s*\{?2\}?\s*\{?9\}?|two ninths",
     "the lepton mass ratios": r"m_\\mu\s*/\s*m_e|\\frac\{m_\\mu\}\{m_e\}|206\.\d",
     "the chart's bindings": r"IAEA",
     "the chart's two fitted numbers": r"\bfit",

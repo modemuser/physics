@@ -392,7 +392,7 @@ def touched_for_files(changed_paths: Iterable[str], diff_text: str = "", root: P
         rel = Path(norm[len(PKG_PREFIX) :])
         mod = _path_to_module(rel)
         seeds.add(mod)
-        if _is_test_module(mod):
+        if _is_test_module(mod) and (root / norm).is_file():     # a removed test file is no test to run
             touched.add(mod)
 
     if seeds and pkg_dir.is_dir():

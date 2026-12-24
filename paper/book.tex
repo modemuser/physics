@@ -10,6 +10,7 @@
 \usepackage{xcolor}
 \usepackage{longtable,array,booktabs}
 \usepackage{graphicx}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
@@ -18,6 +19,8 @@
 \setcounter{tocdepth}{1}
 \definecolor{blankc}{RGB}{160,60,20}
 \definecolor{markc}{RGB}{90,90,90}
+\definecolor{evenc}{RGB}{31,78,121}
+\definecolor{oddc}{RGB}{200,120,40}
 % a mark: how a statement was obtained, with its record
 \newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
 % a blank: a piece still to be filled
@@ -45,14 +48,17 @@
 \input{book/theories-on-one-map}
 \input{book/three-sides}
 
-% The parts (15 Dec): one \part for each of the six sections of paper/OUTLINE.md, in the abstract's order, with the
-% outline's titles; under each part the chapters that serve it. A chapter whose files the outline spreads over two
-% sections stands where most of its files belong. Files marked "new" in a comment are stubs: comment lines only, so
-% they print nothing until a writer fills them; each is \input here already, so no writer needs to edit this file.
-% The writers' plan (which files each part's writer owns) is kept outside the repository.
+% The parts (24 Dec): one \part for each of the seven sections of the letter and the article, in their order and with their
+% titles; under each part the chapters that serve it. The labels are older than the titles and stay.
 
-\part{From \texorpdfstring{$E_8$}{E8} to spacetime}\label{part:e8-to-spacetime}
-\input{book/parts/1-e8-to-spacetime}% new
+\part{From counting to particles}\label{part:tick-and-standard-model}
+\input{book/parts/1-from-counting-to-particles}
+
+\chapter{In short: one tick and its particles}\label{sec:tick}
+\section{The tick}\label{sec:the-tick}
+\input{common/tick}
+\section{Particles and forces}\label{sec:particles}
+\input{common/particles}
 
 \chapter{The two counts}\label{ch:the-two-counts}
 \input{book/the-two-counts/opening}
@@ -69,7 +75,73 @@
 \input{book/the-chronon/chi-and-its-opposite}
 \input{book/the-chronon/storeys-under-chi}
 
-\chapter{A frame: the holon}\label{ch:a-frame-the-holon}
+\chapter{The roots of E8: what the chronon passes}\label{ch:the-roots-of-e8-what-the-chronon-passes}
+\input{book/the-roots-of-e8-what-the-chronon-passes/opening}
+\input{book/the-roots-of-e8-what-the-chronon-passes/roots-by-meetings}
+\input{book/the-roots-of-e8-what-the-chronon-passes/code-gives-e8}
+\input{book/the-roots-of-e8-what-the-chronon-passes/census-of-e8}
+\input{book/the-roots-of-e8-what-the-chronon-passes/cuts-of-e8}
+\input{book/the-roots-of-e8-what-the-chronon-passes/ten-objects}
+\input{book/the-roots-of-e8-what-the-chronon-passes/storey-charges}
+\input{book/the-roots-of-e8-what-the-chronon-passes/hub-is-the-charge}
+
+\chapter{The tick: one loop of nine reflections}\label{ch:the-tick-one-loop-of-nine-reflections}
+\input{book/the-tick-one-loop-of-nine-reflections/opening}
+\input{book/the-tick-one-loop-of-nine-reflections/tick-taken-apart}
+\input{book/the-tick-one-loop-of-nine-reflections/ticks-and-events}
+\input{book/the-tick-one-loop-of-nine-reflections/bit-is-a-meeting}
+\input{book/the-tick-one-loop-of-nine-reflections/turn-of-four}
+\input{book/the-tick-one-loop-of-nine-reflections/two-turns-braid}
+\input{book/the-tick-one-loop-of-nine-reflections/reversing-the-turn}
+\input{book/the-tick-one-loop-of-nine-reflections/lifted-turn}
+
+\chapter{The frame: thirty ticks, kinds and charges}\label{ch:the-day-thirty-ticks-kinds-and-charges}
+\input{book/the-day-thirty-ticks-kinds-and-charges/opening}
+\input{book/the-day-thirty-ticks-kinds-and-charges/day-of-thirty}
+\input{book/the-day-thirty-ticks-kinds-and-charges/turn-three-clocks}
+\input{book/the-day-thirty-ticks-kinds-and-charges/fused-clock}% new
+\input{book/the-day-thirty-ticks-kinds-and-charges/classes-of-counts}
+\input{book/the-day-thirty-ticks-kinds-and-charges/five-chi}
+\input{book/the-day-thirty-ticks-kinds-and-charges/kind-of-a-root}
+\input{book/the-day-thirty-ticks-kinds-and-charges/charges-as-counts}
+\input{book/the-day-thirty-ticks-kinds-and-charges/forces-are-the-clocks}% new
+\input{book/the-day-thirty-ticks-kinds-and-charges/w-hand-over}
+\input{book/the-day-thirty-ticks-kinds-and-charges/hypercharge}
+\input{book/the-day-thirty-ticks-kinds-and-charges/trinification}% new
+
+\chapter{Generations}\label{ch:generations}
+\input{book/generations/opening}
+\input{book/generations/one-generation}
+\input{book/generations/three-and-a-fourth}
+\input{book/generations/generations-on-a-ring}
+\input{book/generations/fourth-and-the-z}
+
+\part{Energy, momentum and mass}\label{part:masses}
+\input{book/parts/2-energy-momentum-mass}
+
+% The chapter is the article's section 2, one source for both: its \section becomes a chapter here, its \subsection a section.
+\begingroup\let\subsection\section\let\section\chapter
+\input{article/2-energy-momentum-mass}
+\endgroup
+
+\chapter{Earlier routes to the masses, mixing, and what is open}\label{ch:particle-physics-the-masses}
+\input{book/particle-physics-the-masses/opening}
+\input{book/particle-physics-the-masses/koide-form}% new
+\input{book/particle-physics-the-masses/lepton-masses}
+\input{book/particle-physics-the-masses/routes-to-the-diagonal}% new
+\input{book/particle-physics-the-masses/day-end-counts}
+\input{book/particle-physics-the-masses/mass-joins-two}
+\input{book/particle-physics-the-masses/five-minus-two}
+\input{book/particle-physics-the-masses/higgs-and-neutrinos}
+\input{book/particle-physics-the-masses/up-type}
+\input{book/particle-physics-the-masses/colour-table}% new
+\input{book/particle-physics-the-masses/two-places-as-one}
+\input{book/particle-physics-the-masses/mixing}
+
+\part{The modem and spacetime}\label{part:e8-to-spacetime}
+\input{book/parts/3-modem-and-spacetime}
+
+\chapter{The holon and its stack of levels}\label{ch:a-frame-the-holon}
 \input{book/a-frame-the-holon/opening}
 \input{book/a-frame-the-holon/frames-stack}
 \input{book/a-frame-the-holon/eight-masses}
@@ -83,6 +155,10 @@
 \input{book/e9-the-modem-from-counting-to-measuring/windows-of-resolution}
 \input{book/e9-the-modem-from-counting-to-measuring/fine-structure-through-the-modem}
 \input{book/e9-the-modem-from-counting-to-measuring/coxeter-above-e8}
+
+\chapter{Modulation: bits in, a wave out}\label{ch:modulation-bits-in-a-wave-out}
+\input{book/modulation-bits-in-a-wave-out/opening}
+\input{book/modulation-bits-in-a-wave-out/four-waves}
 
 \chapter{Spacetime: E10 to E12}\label{ch:spacetime-e10-to-e12}
 \input{book/spacetime-e10-to-e12/opening}
@@ -110,56 +186,8 @@
 \input{book/matter-on-the-four-links/two-chiralities-forced}
 \input{book/matter-on-the-four-links/what-a-mass-keeps}
 
-\part{The tick and the standard model}\label{part:tick-and-standard-model}
-\input{book/parts/2-tick-and-standard-model}% new
-
-\chapter{The roots of E8: what the chronon passes}\label{ch:the-roots-of-e8-what-the-chronon-passes}
-\input{book/the-roots-of-e8-what-the-chronon-passes/opening}
-\input{book/the-roots-of-e8-what-the-chronon-passes/roots-by-meetings}
-\input{book/the-roots-of-e8-what-the-chronon-passes/code-gives-e8}
-\input{book/the-roots-of-e8-what-the-chronon-passes/census-of-e8}
-\input{book/the-roots-of-e8-what-the-chronon-passes/cuts-of-e8}
-\input{book/the-roots-of-e8-what-the-chronon-passes/ten-objects}
-\input{book/the-roots-of-e8-what-the-chronon-passes/storey-charges}
-\input{book/the-roots-of-e8-what-the-chronon-passes/hub-is-the-charge}
-
-\chapter{The tick: one loop of nine reflections}\label{ch:the-tick-one-loop-of-nine-reflections}
-\input{book/the-tick-one-loop-of-nine-reflections/opening}
-\input{book/the-tick-one-loop-of-nine-reflections/tick-taken-apart}
-\input{book/the-tick-one-loop-of-nine-reflections/ticks-and-events}
-\input{book/the-tick-one-loop-of-nine-reflections/bit-is-a-meeting}
-\input{book/the-tick-one-loop-of-nine-reflections/turn-of-four}
-\input{book/the-tick-one-loop-of-nine-reflections/two-turns-braid}
-\input{book/the-tick-one-loop-of-nine-reflections/reversing-the-turn}
-\input{book/the-tick-one-loop-of-nine-reflections/lifted-turn}
-
-\chapter{The day: thirty ticks, kinds and charges}\label{ch:the-day-thirty-ticks-kinds-and-charges}
-\input{book/the-day-thirty-ticks-kinds-and-charges/opening}
-\input{book/the-day-thirty-ticks-kinds-and-charges/day-of-thirty}
-\input{book/the-day-thirty-ticks-kinds-and-charges/turn-three-clocks}
-\input{book/the-day-thirty-ticks-kinds-and-charges/fused-clock}% new
-\input{book/the-day-thirty-ticks-kinds-and-charges/classes-of-counts}
-\input{book/the-day-thirty-ticks-kinds-and-charges/five-chi}
-\input{book/the-day-thirty-ticks-kinds-and-charges/kind-of-a-root}
-\input{book/the-day-thirty-ticks-kinds-and-charges/charges-as-counts}
-\input{book/the-day-thirty-ticks-kinds-and-charges/forces-are-the-clocks}% new
-\input{book/the-day-thirty-ticks-kinds-and-charges/w-hand-over}
-\input{book/the-day-thirty-ticks-kinds-and-charges/hypercharge}
-\input{book/the-day-thirty-ticks-kinds-and-charges/trinification}% new
-
-\chapter{Modulation: bits in, a wave out}\label{ch:modulation-bits-in-a-wave-out}
-\input{book/modulation-bits-in-a-wave-out/opening}
-\input{book/modulation-bits-in-a-wave-out/four-waves}
-
-\chapter{Generations}\label{ch:generations}
-\input{book/generations/opening}
-\input{book/generations/one-generation}
-\input{book/generations/three-and-a-fourth}
-\input{book/generations/generations-on-a-ring}
-\input{book/generations/fourth-and-the-z}
-
 \part{Gravity}\label{part:gravity}
-\input{book/parts/3-gravity}% new
+\input{book/parts/4-gravity}
 
 \chapter{Gravitation}\label{ch:gravitation}
 \input{book/gravitation/opening}
@@ -197,7 +225,7 @@
 \input{book/cosmology-the-universe-as-a-whole/cosmology-targets}
 
 \part{Quantum}\label{part:quantum}
-\input{book/parts/4-quantum}% new
+\input{book/parts/5-quantum}
 
 \chapter{Quantum mechanics: the walk}\label{ch:quantum-mechanics-the-walk}
 \input{book/quantum-mechanics-the-walk/opening}
@@ -217,6 +245,9 @@
 \input{book/electromagnetism-and-light/interactions}
 \input{book/electromagnetism-and-light/magnetic-moment}% new
 
+\part{Atoms, nuclei and water}\label{part:atoms}
+\input{book/parts/6-atoms-nuclei-water}
+
 \chapter{Atomic and nuclear physics}\label{ch:atomic-and-nuclear-physics}
 \input{book/atomic-and-nuclear-physics/opening}
 \input{book/atomic-and-nuclear-physics/first-atom}
@@ -224,27 +255,10 @@
 \input{book/atomic-and-nuclear-physics/many-electron-atom}
 \input{book/atomic-and-nuclear-physics/nucleus-in-units-of-e8}
 
-\part{The masses}\label{part:masses}
-\input{book/parts/5-masses}% new
-
-\chapter{Particle physics: the masses}\label{ch:particle-physics-the-masses}
-\input{book/particle-physics-the-masses/opening}
-\input{book/particle-physics-the-masses/koide-form}% new
-\input{book/particle-physics-the-masses/lepton-masses}
-\input{book/particle-physics-the-masses/routes-to-the-diagonal}% new
-\input{book/particle-physics-the-masses/day-end-counts}
-\input{book/particle-physics-the-masses/mass-joins-two}
-\input{book/particle-physics-the-masses/five-minus-two}
-\input{book/particle-physics-the-masses/higgs-and-neutrinos}
-\input{book/particle-physics-the-masses/up-type}
-\input{book/particle-physics-the-masses/colour-table}% new
-\input{book/particle-physics-the-masses/two-places-as-one}
-\input{book/particle-physics-the-masses/mixing}
-
 \part{What is put in and what is not reached}\label{part:put-in-and-not-reached}
-\input{book/parts/6-put-in-and-not-reached}% new
+\input{book/parts/7-put-in-and-not-reached}
 
-\chapter{What is put in}\label{ch:what-is-put-in}
+\chapter{What is put in}\label{ch:what-is-put-in}\label{sec:put-in}
 \input{book/what-is-put-in/opening}
 \input{book/what-is-put-in/put-ins}
 \input{book/what-is-put-in/standard-model-inputs}
@@ -274,7 +288,7 @@
 The questions a referee will ask first, with our answers, are collected in the companion note \emph{Questions and answers}. We have tried to credit every prior result; we will gladly add any we have missed.
 
 % The appendices: the article's own (the ledger, the targets not reached), one source for both levels. Their \section
-% becomes a chapter here; their text says "section 6" for the article's section 6, which is part 6 of the book.
+% becomes a chapter here; their references go to labels that both levels carry.
 \appendix
 \addcontentsline{toc}{part}{Appendices}
 \begingroup\let\section\chapter

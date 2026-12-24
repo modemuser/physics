@@ -93,6 +93,7 @@ ALLOW_PHRASES_RE = re.compile(
 BYLINE_FILES = {
     "spine/_front.md", "spine.html", "paper/spine.tex",
     "paper/note.tex", "paper/letter.tex", "paper/article.tex", "paper/book.tex", "paper/questions.tex", "paper/answers.tex",
+    "paper/standalone/ticks-to-the-standard-model/ticks-to-the-standard-model.tex",
     "note.html", "letter.html", "article.html", "article-illustrated.html", "book.html", "questions.html", "answers.html",
     "index.html",   # the site's front page: a copy of note.html (tools/build_site.sh)
     "LICENSE", "LICENSE-text", "NOTICE",

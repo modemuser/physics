@@ -42,7 +42,7 @@ from pathlib import Path
 from physics import sides
 from physics.tests.targets import expected_failure, run_module
 
-LEVEL = 1
+LEVEL = 1  # a guard on names, seconds long: every push
 ROOT = Path(__file__).resolve().parents[5]
 PKG = ROOT / "src" / "python" / "physics"
 DICTIONARY = "physics.observer.dictionary"
@@ -55,17 +55,11 @@ READ_GRAPH_JSON = ROOT / "sims" / "run2795" / "read_graph.json"
 CHART_READERS: dict[str, str] = {
     "physics.tests.observer.test_scoreboard": "the scoreboard compares every IAEA binding and ground spin with the "
                                               "package's chart",
-    "physics.tests.test_abstract": "the abstract's numbers are the package's outputs, the chart's among them",
     "physics.tests.test_objects": "a nucleus is one object for every view, the chart's binding one of them",
     "physics.tests.observer.test_dictionary": "the readings catalogue (config.readings) lists every measured real of "
                                               "the ledger, the chart's count and pair among them (not chart_layer)",
-    "physics.tests.observer.test_labels": "in run 2795's snapshot: checked the readings catalogue (config.readings) "
-                                          "against the measured reals before consolidation into test_one_dictionary",
     "physics.tests.observer.test_one_dictionary": "checks the readings catalogue (config.readings) left the dictionary "
                                                   "for the ledger: the chart's count and pair (not chart_layer)",
-    "physics.tests.observer.test_counts_observer": "imports observer.nuclei.chart_shake to check that its DAY reads "
-                                                   "counts; the shake imports the chart",
-    "physics.tests.machine.test_knock_sweeps_pins": "in run 2795's read_graph snapshot (retired to tools/knock_sweeps.py in run 2799): imported every knock-out module, the chart's tests among them",
 }
 CHART_HOMES = ("physics.tests.observer.nuclei.", "physics.tests.observer.matter.")
 
@@ -331,12 +325,14 @@ def test_every_listed_chart_reader_reads_the_chart() -> None:
 
 def test_the_read_graph_traced_the_dictionary_as_one_package() -> None:
     """the retrace is of today's dictionary: no traced module is physics.observer.properties, and the dictionary's
-    modules read the ring place and, as the key of their caches, the tick's two settings"""
+    modules read the ring place and, as the key of their caches, the tick's two settings (the generations' table is
+    kept by the tick in use as well)"""
     g = json.loads(READ_GRAPH_JSON.read_text(encoding="utf-8"))
     mods = g["module_to_settings"]
     assert "physics.observer.properties" not in mods
     own = {m: v for m, v in mods.items() if m == DICTIONARY or m.startswith(DICTIONARY + ".")}
-    assert own == {"physics.observer.dictionary.numbers": ["reflection_order", "ring_place_set_aside", "tick_element"]}, own
+    assert own == {"physics.observer.dictionary.generations": ["reflection_order", "tick_element"],
+                   "physics.observer.dictionary.numbers": ["reflection_order", "ring_place_set_aside", "tick_element"]}, own
 
 
 # ---------------------------------------------------------------- 4. the computed data set against the PDG's

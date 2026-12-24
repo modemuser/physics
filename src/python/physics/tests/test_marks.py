@@ -53,9 +53,9 @@ LEAD = re.compile(r"(?:^|(?<=[.;:])\s+|(?<=\\item)\s+|(?<=\})\s*|(?<=\{)\s*)"   
 # Words defined in the legends, not standings: (file, the text the typed word opens).
 DEFINITIONS: tuple[tuple[str, str], ...] = (
     ("paper/book/how-it-is-built.tex", "(a reading of a mathematical object as a physical one)"),
-    ("paper/article/6-put-in-and-not-reached.tex", "(a reading of a mathematical object as a"),
+    ("paper/article/7-put-in-and-not-reached.tex", "(a reading of a mathematical object as a"),
     ("paper/book/negative-results/negative-results.tex", "(computed and further off)"),
-    ("paper/article/6-put-in-and-not-reached.tex", "(computed and"),
+    ("paper/article/7-put-in-and-not-reached.tex", "(computed and"),
     # the site's legends: the fill levels of a named law and the states of an observation, labels, not claims
     ("paper/site-words.tex", "(proven)"),
     ("paper/site-words.tex", "(computed)"),
@@ -74,12 +74,12 @@ ALLOWED = {"proven": set("LCDHRPOF"), "computed": set("CDHRPOF"), "by-hand": set
 # Sentences whose mark names no record of the registry, none found by search (file, the words just before the
 # mark): the target of test 2 is not reached for them. Each turns green when its sentence gets a record. Most say
 # what a test of the package holds (the guards, the settings, the labels): the records of the method are still to write.
-A2, A6 = "paper/article/2-tick-and-standard-model.tex", "paper/article/6-put-in-and-not-reached.tex"
-L2, L6 = "paper/letter/2-tick-and-standard-model.tex", "paper/letter/6-put-in-and-not-reached.tex"
+A2, A6 = "paper/article/1-from-counting-to-particles.tex", "paper/article/7-put-in-and-not-reached.tex"
+L2, L6 = "paper/letter/1-from-counting-to-particles.tex", "paper/letter/7-put-in-and-not-reached.tex"
 HB, PI = "paper/book/how-it-is-built.tex", "paper/book/what-is-put-in/put-ins.tex"
 UNREACHED: tuple[tuple[str, str], ...] = (
     (A2, "the code holds each in that form"),
-    (A2, "agrees with it on whole days"),
+    (A2, "agrees with it on whole frames"),
     (A2, "the two neutral gluons among them"),
     (A2, "breaks the agreement somewhere"),
     (A2, "from their antiparticles; the machine can"),
@@ -101,7 +101,7 @@ UNREACHED: tuple[tuple[str, str], ...] = (
     (HB, "every module that uses it lists it, which a test checks"),
     (HB, "does not read it from the settings fails a test"),
     (HB, "a test scans the package for typed values"),
-    (HB, "which comes from the day"),
+    (HB, "which comes from the frame"),
     (PI, "uses a borrowed law without listing it"),
     (PI, "settings"),
     (PI, r"\nPriceSwitch{} switches, and \nPriceMeasured{} measured reals"),

@@ -5,8 +5,8 @@ chronon is belongs to the modem (modem.screen.places), and so does the meeting: 
 tick (a MeetFrame, physics.bus) and acts on them here; exactly two meet, more pass. The rule is a put-in, the chronons'
 `meeting` (config chronons_meeting):
     'annihilate'   exact opposites, a = -b, leave the chronons together (both kept, with the tick, among the dead)
-    'fuse'         as 'annihilate', and two whose roots add up to a root of one wave only (<a, b> = -1, the sum in one
-                   of the tick's three clocks; the raster's rule, CRY-973) become one: the first takes the sum, the other
+    'fuse'         as 'annihilate', and two whose roots add up to a root (<a, b> = -1; until run 2853 only a root of one
+                   wave, in one of the tick's three clocks, CRY-973) become one: the first takes the sum, the other
                    goes to the empty place and meets nothing more
     'reflect'      opposites radiate (run 2448); otherwise the one elastic hand-over, when there is one (run 2446)
     'recoil'       opposites radiate; otherwise the one hand-over that keeps energy and momentum (run 2449)
@@ -115,7 +115,7 @@ def meet_two(chronons: Chronons, cs: list[Chronon]) -> EventFrame | None:
             _met(chronons, "annihilate", a, b)
             a.died = b.died = chronons.t
             return EventFrame(chronons.t, "annihilate", (a.id, b.id), (a.id, b.id))
-        if chronons.meeting == "fuse" and a.root @ b.root == -1 and one_wave(a.root + b.root):
+        if chronons.meeting == "fuse" and a.root @ b.root == -1:
             _met(chronons, "fuse", a, b)
             a.root, b.died = a.root + b.root, chronons.t
             return EventFrame(chronons.t, "fuse", (a.id, b.id), (b.id,))

@@ -423,7 +423,7 @@ def check_abstract_and_title_from_latex(site_dir: str) -> None:
         "index.html summary, its links taken out, does not equal rendered paper/summary.tex"
     sum_links = bsp.home_links(ROOT, "summary.tex")
     assert len(sum_links) >= 20, f"the summary has {len(sum_links)} link lines"
-    for must in ("Schwarzschild's metric", "Einstein's equations", "Born's rule", "Bell's inequality", "Koide's form",
+    for must in ("Schwarzschild's metric", "Einstein's equations", "Born's rule", "Bell's inequality", "Koide's formula",
                  "one ledger", "proven in Lean 4"):
         assert must in dict(sum_links), f"the summary's links lack: {must}"
     for phrase, href in sum_links:
@@ -1402,8 +1402,8 @@ def check_paper_sheets_on_web(site_dir: str) -> None:
     assert 'class="big-sheet-pz"' in big and "big-pz-in" in big and "big-sheet-viewport" in big, (
         "tables/cheatsheet-big.html must wrap Big Sheet in pan-and-zoom .big-sheet-pz"
     )
-    assert r"4\sigma_e\sigma_o" in big and r"mass <span class='math inline'>\(4\alpha\omega\)</span>" not in big and "4αω" not in big, (
-        "Big sheet row header must use 4\\sigma_e\\sigma_o rather than 4\\alpha\\omega"
+    assert r"4p_+p_-" in big and r"mass <span class='math inline'>\(4\alpha\omega\)</span>" not in big and "4αω" not in big, (
+        "Big sheet row header must use 4p_+p_- rather than 4\\alpha\\omega"
     )
     from site_common import SITE_CSS
     assert ".big-sheet-pz" in SITE_CSS and ".big-sheet-viewport" in SITE_CSS

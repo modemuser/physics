@@ -8,7 +8,8 @@ meet = False it is the machine's raster exactly.
 The modes (put in, set by the caller; config.meeting_rules = 'found' replaces any of them by the found meeting):
     True         turning: <a, b> = -1: (a, b) -> (-b, -a); +1: (a, b) -> (b, a) (CRY-1579; an involution)
     'light'      annihilation in one event with a hidden root (the light the chronon turns into)
-    'fuse'       two become one when a + b is a root of one wave only (CRY-973), the other hidden; a step back splits
+    'fuse'       two become one when a + b is a root (<a, b> = -1), the other hidden; a step back splits (until run 2853
+                 only when a + b was a root of one wave only, CRY-973: the arrow kept off the steady part)
     'pass'       passing the bit: (a, b) -> (s_theta a, s_theta b) on opposite bits
     'pass_both', 'fuse_both'   (BothWaysRaster) the two meetings forced by the raster's reversal (run 2719)
     'found'      (runs 2725 to 2728) two bare opposites become the two lights of modem.screen.meeting_rule.meet; two such
@@ -152,12 +153,12 @@ class Raster(E.Raster):
         ra, rb = self.root[ia], self.root[ib]
         pr = PROD[ra, rb]
         if self.meet == 'fuse':
-            # Two become one (a put-in): when the two add to a root that carries one wave only (the A1, A2, A4 of
-            # CRY-973), one takes the sum and the other goes back to the empty pixel.  Both keep, hidden,
+            # Two become one (a put-in): when the two add to a root (run 2853: no longer only a root of one wave,
+            # the A1, A2, A4 of CRY-973), one takes the sum and the other goes back to the empty pixel.  Both keep, hidden,
             # what they were, and the one hidden counts the ticks since, so a step back splits the sum again.  What hid held before
             # (an earlier fusion of either, not yet woken) goes under, kept by the one hidden (run 2715).
             c = REFL[rb, ra]                                                 # a + b where <a,b> = -1
-            minus = (pr == -1) & (PURE[c] > 0)
+            minus = pr == -1                                                 # any root: steady parts add (run 2853)
             pr = _where_mask_i32(minus, -1, 0)
             i1, i2 = ia[minus], ib[minus]
             assert self.hid is not None and self.on is not None and self.age is not None and self.mate is not None
@@ -526,7 +527,7 @@ class BothWaysRaster(Raster):
         si, sj = lone[back], j[back]                          # split: a fused chronon alone on its last partner's pixel
         ra, rb = self.root[ia], self.root[ib]
         c = REFL[rb, ra]
-        k = (PROD[ra, rb] == -1) & (PURE[c] > 0)
+        k = PROD[ra, rb] == -1                                  # any root (run 2853)
         i1, i2 = ia[k], ib[k]
         w = TICK_POW[self.t % tick.DAY]
         # split (pop)

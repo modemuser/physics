@@ -42,27 +42,27 @@ a theorem in Lean for $n = 9$ to $16$ and computed exactly from $3$ to $16$; it 
 \paragraph{Three regimes, by congruence}
 The sign of $9 - n$ sorts the storeys, and Sylvester's law of inertia says how. In our numbering the leading principal minors of $C_n$ are the determinants of the smaller storeys, $D_1, \dots, D_n$; for $n \le 8$ every one is positive, so the form is positive definite, of inertia $(n, 0, 0)$ (positive, negative, null). At $n = 9$ the vector
 \[
-\delta = \vartheta + a_9 ,
+\delta_0 = \vartheta + a_9 ,
 \]
-with $\vartheta$ the highest root of $E_8$, is null and perpendicular to everything: $\vartheta$ has squared length $2$, coefficient $2$ at node $8$, and product $0$ with every simple root of $E_8$ except $\langle\vartheta, a_8\rangle = 1$; so $\langle\delta, a_i\rangle = 0$ for $i \le 8$, $\langle\delta, a_9\rangle = -2 + 2 = 0$ and $\langle\delta, \delta\rangle = 2 - 4 + 2 = 0$. The form has one null direction and inertia $(8, 0, 1)$. From $n = 10$ on, $E_8$ is unimodular, so every vector of $E_n$ is one vector of $E_8$ plus one of its complement, and the complement is a light-cone plane plus a positive root lattice, $U \oplus A_{n-10}$ (section~\ref{space-time}); the whole form has inertia $(n - 1, 1, 0)$, one time \mk{L CRY-1346, CRY-1598; C ONE-336}. The inertia is computed exactly by congruence over the rationals for every storey to sixteen, and a theorem in Lean for $n = 6$ to $12$.
+with $\vartheta$ the highest root of $E_8$, is null and perpendicular to everything: $\vartheta$ has squared length $2$, coefficient $2$ at node $8$, and product $0$ with every simple root of $E_8$ except $\langle\vartheta, a_8\rangle = 1$; so $\langle\delta_0, a_i\rangle = 0$ for $i \le 8$, $\langle\delta_0, a_9\rangle = -2 + 2 = 0$ and $\langle\delta_0, \delta_0\rangle = 2 - 4 + 2 = 0$. The form has one null direction and inertia $(8, 0, 1)$. From $n = 10$ on, $E_8$ is unimodular, so every vector of $E_n$ is one vector of $E_8$ plus one of its complement, and the complement is a light-cone plane plus a positive root lattice, $U \oplus A_{n-10}$ (section~\ref{space-time}); the whole form has inertia $(n - 1, 1, 0)$, one time \mk{L CRY-1346, CRY-1598; C ONE-336}. The inertia is computed exactly by congruence over the rationals for every storey to sixteen, and a theorem in Lean for $n = 6$ to $12$.
 
 \paragraph{The roots}
 Up to $E_8$ the roots are finitely many and the Weyl group is finite: $E_0$ to $E_8$ have
 \[
 0,\ 2,\ 4,\ 8,\ 20,\ 40,\ 72,\ 126,\ 240
 \]
-roots \mk{C ONE-336}. From $E_9$ on the Weyl group is infinite and so are the real roots: the positive real roots of $E_9$ of height at most sixty already outnumber the $120$ positive roots of $E_8$. The null vector $\delta$ lies in Kac's fundamental set~\cite{kac1990}, its support connected and $\langle\delta, a_i\rangle \le 0$ for every node: it is an imaginary root, of squared length $0$, from $E_9$ on. From $E_{10}$ on, $2\delta + a_{10}$ is in the fundamental set with squared length $-2$, an imaginary root of the second kind. For $n \le 8$ the form is positive and the fundamental set is empty \mk{C ONE-336}.
+roots \mk{C ONE-336}. From $E_9$ on the Weyl group is infinite and so are the real roots: the positive real roots of $E_9$ of height at most sixty already outnumber the $120$ positive roots of $E_8$. The null vector $\delta_0$ lies in Kac's fundamental set~\cite{kac1990}, its support connected and $\langle\delta_0, a_i\rangle \le 0$ for every node: it is an imaginary root, of squared length $0$, from $E_9$ on. From $E_{10}$ on, $2\delta_0 + a_{10}$ is in the fundamental set with squared length $-2$, an imaginary root of the second kind. For $n \le 8$ the form is positive and the fundamental set is empty \mk{C ONE-336}.
 
 \paragraph{The Coxeter element: it turns, then shears, then stretches}
 Up to $E_8$ the Coxeter element is a rotation of finite order, its polynomial a product of cyclotomic factors $\Phi_d$, and every turn closes. Its orders on $E_1$ to $E_8$ are
 \[
 2,\ 2,\ 6,\ 5,\ 8,\ 12,\ 18,\ 30 ,
 \]
-$E_8$'s thirty being the day $\daleth$ \mk{L CRY-1590, CRY-1346; C ONE-336}. At $E_9$ the formula gives
+$E_8$'s thirty being the frame's \mk{L CRY-1590, CRY-1346; C ONE-336}. At $E_9$ the formula gives
 \[
 P_9(x) = \frac{(x^2 - 1)(x^3 - 1)(x^5 - 1)}{x - 1} = (x - 1)^2\,\Phi_2(x)\,\Phi_3(x)\,\Phi_5(x),
 \]
-the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. No power of the element is the identity, and the double root at one is a Jordan block along $\delta$: after $\daleth$ steps every vector is back in $E_8$ and has moved along the null direction, $x \mapsto x - \langle x, b\rangle\,\delta$, with $b$ a fixed vector of $E_8$ of squared length $\daleth$. The element is a shear; it never comes round and only counts along $\delta$ \mk{L CRY-053, CRY-1590; C CRY-552}. The degrees $1$, $2$ and $4$ of $\Phi_2$, $\Phi_3$ and $\Phi_5$ are the ranks of the modem's three carriers (section~\ref{four-waves}). From $E_{10}$ on the polynomial has one Salem factor: one real root $\lambda_n > 1$, its inverse, and every other root on the unit circle~\cite{mcmullen2002}. The element is a boost that stretches by $\lambda_n$ each time, times rotations. At $E_{10}$ the Salem factor is Lehmer's polynomial~\cite{lehmer1933},
+the classical polynomial of affine $E_8$~\cite{gross2009,steinberg1985}. No power of the element is the identity, and the double root at one is a Jordan block along $\delta_0$: after $30$ steps every vector is back in $E_8$ and has moved along the null direction, $x \mapsto x - \langle x, b\rangle\,\delta_0$, with $b$ a fixed vector of $E_8$ of squared length $30$. The element is a shear; it never comes round and only counts along $\delta_0$ \mk{L CRY-053, CRY-1590; C CRY-552}. The degrees $1$, $2$ and $4$ of $\Phi_2$, $\Phi_3$ and $\Phi_5$ are the ranks of the modem's three carriers (section~\ref{four-waves}). From $E_{10}$ on the polynomial has one Salem factor: one real root $\lambda_n > 1$, its inverse, and every other root on the unit circle~\cite{mcmullen2002}. The element is a boost that stretches by $\lambda_n$ each time, times rotations. At $E_{10}$ the Salem factor is Lehmer's polynomial~\cite{lehmer1933},
 \[
 x^{10} + x^9 - x^7 - x^6 - x^5 - x^4 - x^3 + x + 1 ,
 \]
@@ -82,9 +82,9 @@ $E_4$ & $A_4$ & $5$ & $(4,0,0)$ & $20$ & order $5$ \\
 $E_5$ & $D_5$ & $4$ & $(5,0,0)$ & $40$ & order $8$ \\
 $E_6$ & $E_6$ & $3$ & $(6,0,0)$ & $72$ & order $12$ \\
 $E_7$ & $E_7$ & $2$ & $(7,0,0)$ & $126$ & order $18$ \\
-$E_8$ & $E_8$ & $1$ & $(8,0,0)$ & $240$ & order $\daleth = 30$ \\
-$E_9$ & affine $E_8$ & $0$ & $(8,0,1)$ & infinite, $\delta$ imaginary & $(x-1)^2\Phi_2\Phi_3\Phi_5$: a shear \\
-$E_{10}$ & $T_{2,3,7}$ & $-1$ & $(9,1,0)$ & infinite, $2\delta + a_{10}$ & Salem of degree $10$ (Lehmer's), $\lambda = 1.17628$ \\
+$E_8$ & $E_8$ & $1$ & $(8,0,0)$ & $240$ & order $30$ \\
+$E_9$ & affine $E_8$ & $0$ & $(8,0,1)$ & infinite, $\delta_0$ imaginary & $(x-1)^2\Phi_2\Phi_3\Phi_5$: a shear \\
+$E_{10}$ & $T_{2,3,7}$ & $-1$ & $(9,1,0)$ & infinite, $2\delta_0 + a_{10}$ & Salem of degree $10$ (Lehmer's), $\lambda = 1.17628$ \\
 $E_{11}$ & $T_{2,3,8}$ & $-2$ & $(10,1,0)$ & infinite & $\Phi_2$, Salem of degree $10$, $\lambda = 1.23039$ \\
 $E_{12}$ & $T_{2,3,9}$ & $-3$ & $(11,1,0)$ & infinite & $\Phi_3$, Salem of degree $10$, $\lambda = 1.26123$ \\
 $E_{13}$ & $T_{2,3,10}$ & $-4$ & $(12,1,0)$ & infinite & $\Phi_2\Phi_8$, Salem of degree $8$, $\lambda = 1.28064$ \\
@@ -94,20 +94,20 @@ $E_{16}$ & $T_{2,3,13}$ & $-7$ & $(15,1,0)$ & infinite & Salem of degree $16$, $
 \bottomrule
 \end{tabular}
 \end{center}
-Every entry is computed exactly, the stretch $\lambda_n$ from the exact polynomial \mk{C ONE-336}; the determinants, inertias and orders for $n = 6$ to $12$ are also Lean \mk{L CRY-1346, CRY-1437}. The cyclotomic factors that return above $E_9$ are the clocks of the storeys below come round again, a clock of period $m$ every $m$ storeys (section~\ref{coxeter-above-e8}).
+Every entry is computed exactly, the stretch $\lambda_n$ from the exact polynomial \mk{C ONE-336}; the determinants, inertias and orders for $n = 6$ to $12$ are also Lean \mk{L CRY-1346, CRY-1437}. The cyclotomic factors that return above $E_9$ are the rings of the storeys below come round again, a ring of period $m$ every $m$ storeys (section~\ref{coxeter-above-e8}).
 
 \paragraph{One function through nine}
 The three regimes are one family of roots of one polynomial. A root $x \ne 1$ of the formula has $x^{n-2} = R(x)$ with $R(x) = -(x^3 + x^2 - 1)/(x^3 - x - 1)$; put $x = e^s$ and solve for the storey,
 \[
 n = 2 + \frac{\ln R(e^s)}{s} = 9 + 30\,s^2 + \tfrac{455}{2}\,s^4 + O(s^6)
 \]
-\mk{C CRY-1508}. Below nine the root lies on the unit circle, $s = i\theta$, and $n < 9$; above nine it is real, $s = \ln\lambda_n$, and $n > 9$; at nine the two meet at $s = 0$. The continuation is a quarter turn, $\theta \to i\eta$, and section~\ref{coxeter-above-e8} gives it in full with its form in the three clocks.
+\mk{C CRY-1508}. Below nine the root lies on the unit circle, $s = i\theta$, and $n < 9$; above nine it is real, $s = \ln\lambda_n$, and $n > 9$; at nine the two meet at $s = 0$. The continuation is a quarter turn, $\theta \to i\eta$, and section~\ref{coxeter-above-e8} gives it in full with its form in the three rings.
 
 \paragraph{What the regimes hold}
 \begin{center}\small
 \begin{tabular}{llll}
 \toprule
-$E_8$ & $\det > 0$ & what there is & the holon $\rho$: nine reflections on 240 roots \\
+$E_8$ & $\det > 0$ & what there is & the holon: nine reflections on 240 roots \\
 $E_9$ & $\det = 0$ & the modem & $u = \omega - \alpha = \sin\theta = \tanh\eta$: counts to a rapidity \\
 $E_{12}$ & $\det < 0$ & where it moves & $x^2 + y^2 + z^2 - t^2$ on four null links: Dirac's mass shell \\
 \bottomrule

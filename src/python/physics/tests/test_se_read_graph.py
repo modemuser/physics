@@ -25,9 +25,7 @@ from physics.tests.targets import run_module  # pyright: ignore[reportUnknownVar
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "read_graph.py"
 READ_GRAPH_JSON = ROOT / "sims" / "run2795" / "read_graph.json"
-RETIRED_FROM_SUITE: dict[str, str] = {
-    "physics.tests.machine.test_knock_sweeps_pins": "moved out of the test suite to tools/knock_sweeps.py (run 2799)",
-}
+RETIRED_FROM_SUITE: dict[str, str] = {}        # module -> why it is in the table and no longer in the suite
 
 
 def _load_tool() -> Any:

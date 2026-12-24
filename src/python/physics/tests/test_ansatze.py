@@ -156,6 +156,54 @@ def test_the_universe_count_is_an_ansatz_built_from_e8() -> None:
     assert "test_target_the_hubble_constant_from_the_package_is_plancks" in t.reaches
 
 
+
+def test_the_central_equations_choices_stand_in_the_ledger() -> None:
+    """24 Dec: what is put in stands once in the ledger, the mass formula's two sentences and its three loose choices
+    too: one ansatz each, its value the sentence of one_formula; the two choices for the quarks beside them."""
+    from physics.observer.particles import one_formula as OF
+    names = ("nothing_told_apart", "least_moved", "stay_and_step_alike", "three_steps_plus", "ticks_gathered")
+    assert tuple(config.setting(n).value for n in names) == (*OF.PUT_IN, *OF.LOOSE)
+    assert all(config.setting(n).kind == "ansatz" for n in (*names, "down_quark_in_its_proton", "quark_stretch_by_charge"))
+
+
+
+def test_the_formulas_five_choices_can_be_swapped() -> None:
+    """24 Dec: each of the mass formula's choices has another value the package can run, and with it a target is lost: three
+    generations only, the gluons left still, Koide's two thirds, the charged leptons' ratios (twice)"""
+    from fractions import Fraction
+    from physics.observer.particles import beside_the_mirror as BM
+    from physics.observer.particles import least_moved as LM
+    from physics.observer.particles import one_formula as OF
+    from physics.observer.particles import three_places as TP
+
+    def reached() -> dict[str, bool]:
+        return {"nothing_told_apart": {len(on) for on, _ in TP.consistent_and_alike()} == {3},
+                "least_moved": LM.left_still(LM.picked_kind()) == 9,
+                "stay_and_step_alike": abs(BM.koide(1) - 2 / 3) < 1e-12,
+                "three_steps_plus": OF.miss("leptons") < 1e-4,
+                "ticks_gathered": OF.phase("leptons") == Fraction(2, 9)}
+    assert set(reached()) == set(OF.LEDGER) and all(reached().values())
+    for name in OF.LEDGER:
+        with config.override(**{name: config.setting(name).alternatives[0]}):
+            assert not reached()[name], name
+    assert all(reached().values())
+
+
+def test_the_quarks_two_choices_can_be_swapped() -> None:
+    """24 Dec: with the down quark counted by itself its angle is 650/2601 and not the electron's 2/9; without the
+    stretch the down quarks have the charged leptons' two ratios. Back at the defaults the values are as before."""
+    from fractions import Fraction
+    from physics.observer.particles import day_and_height as DH
+    from physics.observer.particles import one_formula as OF
+    before = (OF.phase("down"), DH.masses("down"))
+    assert before[0] == Fraction(2, 9) == OF.phase("leptons")
+    with config.override(down_quark_in_its_proton="itself"):
+        assert OF.phase("down") == Fraction(650, 2601)
+    with config.override(quark_stretch_by_charge="none"):
+        assert all(abs(a / b - 1) < 1e-9 for a, b in zip(DH.masses("down"), DH.masses("leptons")))
+    assert (OF.phase("down"), DH.masses("down")) == before
+
+
 def main() -> int:
     return run_module(globals())
 

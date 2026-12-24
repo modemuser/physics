@@ -22,10 +22,14 @@
     line: "rgba(128,128,128,0.35)", e: "#4a90d9", b: "#e0832f", c2: "#2e9e6b", c3: "#8e44ad", c5: "#d4a017",
     me: dk ? "#ffffff" : "#111111", zero: dk ? "#8a94a3" : "#8792a0", pos: dk ? "#ffb347" : "#d06a00", neg: dk ? "#58c4ff" : "#1f6fc0", two: dk ? "#ff6b5e" : "#c0392b",
   }; };
-  function fit(cv) {
-    const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  // a canvas made ready for drawing. tall(w), where given, is the height the drawing needs at the canvas's own width w: the
+  // height follows the layout chosen here, never a width of the window set down a second time in the stylesheet
+  function fit(cv, tall) {
+    const r = window.devicePixelRatio || 1, w = cv.clientWidth;
+    if (tall && w) { const H = Math.round(tall(w)) + "px"; if (cv.style.height !== H) cv.style.height = H; }
+    const h = cv.clientHeight;
     if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-    const x = cv.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h];
+    const x = cv.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); x.taken = []; return [x, w, h];
   }
   function isDark() {   // the page's own theme, read from its background
     const m = (getComputedStyle(document.body).backgroundColor || "").match(/\d+/g);
@@ -63,8 +67,15 @@
   // the three rings as a digon, a triangle and a pentagon, each turning about its centre by 360/q a tick; one corner of
   // each touches the meeting point, and the three corners there with the steady part make the bit
   function drawRings() {
-    const C = COL(), [x, w, h] = fit(document.getElementById("mp-rings")), r = M.roots[st.root], t = tickNow();
-    const R = Math.min(h * 0.27, w * 0.17), mx = w * 0.5, my = h * 0.62;
+    const C = COL(), r = M.roots[st.root], t = tickNow();
+    // on a wide canvas the loop stands to the left; on a narrow one in the corner above, and the rings below it
+    const lay = (W) => {
+      if (W >= 760) return { h: 470, R: Math.min(470 * 0.27, W * 0.17), my: 470 * 0.62 };
+      const q = Math.min(105, W * 0.17), lr = W < 480 ? 38 : 62, up = Math.max(lr < 50 ? 128 + 1.6 * q : 2 * lr + 64 + q, 2.6 * q + 12);
+      return { h: up + q + 72, R: q, my: up, lr: lr };
+    };
+    const [x, w, h] = fit(document.getElementById("mp-rings"), (W) => lay(W).h), LAY = lay(w), narrow = w < 760, tags = [];
+    const R = LAY.R, mx = w * 0.5, my = LAY.my;
     const ease = Math.min(1, st.within / 0.45), turn = 1 - Math.pow(1 - ease, 3);     // the turn within the tick
     // the direction from the meeting point to each shape's centre
     const dir = { 2: -Math.PI / 2, 3: Math.PI, 5: 0 }, look = { 2: C.c2, 3: C.c3, 5: C.c5 };
@@ -86,37 +97,63 @@
         x.beginPath(); x.arc(px, py, rr, 0, 7); x.fillStyle = bitCol(Math.sign(fv), C);
         x.globalAlpha = at ? 1 : 0.55; x.fill(); x.globalAlpha = 1;
         if (at) { x.strokeStyle = C.fg; x.lineWidth = 2; x.stroke(); }
-        x.fillStyle = C.fg; x.font = "12px sans-serif"; x.textAlign = "center";
-        if (!at) x.fillText(v, px + (rr + 13) * Math.cos(a), py + (rr + 13) * Math.sin(a) + 4);
+        if (!at) tags.push([fstr(v), px + (rr + 13) * Math.cos(a), py + (rr + 13) * Math.sin(a) + 4]);
       });
-      x.fillStyle = col; x.font = "bold 13px sans-serif"; x.textAlign = "center";
-      x.fillText("c" + sh.carrier + " · " + sh.step_degrees + "° a tick", q === 2 ? (w < 600 ? ox + R * 0.95 : ox - R * 0.9) : ox, q === 2 ? oy - R * 0.6 : oy + R + 40);
+      say(x, WD["mp.ring_of"] + " " + q + " · " + sh.step_degrees + "°" + (narrow ? "" : " " + WD["mp.a_tick"]), q === 2 ? (narrow ? ox + R * 0.95 : ox - R * 0.9) : ox, q === 2 ? oy - R * 0.6 : oy + R + (narrow ? 32 : 40), col, 12.5, "center", true);
     });
     // the meeting point and the bit beside it
     x.strokeStyle = C.fg; x.lineWidth = 1.5; x.beginPath(); x.arc(mx, my, 24, 0, 7); x.setLineDash([3, 3]); x.stroke(); x.setLineDash([]);
     const g = r.bits[t], parts = [String(r.f) + "/" + DAY].concat(D.machine.shapes.map((sh) => r.rings[String(sh.carrier)][sh.meeting[t]]));
-    const narrow = w < 600, bx = narrow ? w * 0.13 : mx + R * 1.75, by = narrow ? my - R * 1.75 : my - R * 1.5;
-    x.globalAlpha = turn; x.fillStyle = bitCol(g, C); x.font = "bold " + Math.round(R * 0.5) + "px sans-serif"; x.textAlign = "center";
-    x.fillText(g > 0 ? "+" + g : String(g), bx, by); x.fillStyle = C.fg; x.font = "12px sans-serif";
-    if (narrow) x.textAlign = "left";
-    x.fillText("g = " + parts.join(" + ").replace(/\+ -/g, "− "), narrow ? 4 : bx, narrow ? by + 18 : by + 22); x.globalAlpha = 1; x.textAlign = "center";
+    const bx = narrow ? w * 0.13 : mx + R * 1.75, by = narrow ? my - R * 2.05 : my - R * 1.5;
+    x.globalAlpha = turn; say(x, sgn(g), bx, by, bitCol(g, C), Math.round(R * 0.5), "center", true);
+    say(x, "g = " + parts.join(" + ").replace(/\+ -/g, "− ").replace("-", "−"), narrow ? 4 : bx, narrow ? by + 18 : by + 22, C.fg, 12, narrow ? "left" : "center"); x.globalAlpha = 1;
     if (!narrow) { x.strokeStyle = C.line; x.beginPath(); x.moveTo(mx + 18, my - 18); x.lineTo(bx - R * 0.3, by + 30); x.stroke(); }
-    if (st.closing >= 0 || t === 0) { x.fillStyle = C.c2; x.font = "bold 13px sans-serif"; x.fillText(WD["mp.day_closes"] + " · w³⁰ = 1", narrow ? w / 2 : bx, narrow ? h - 8 : by + 44); }
-    if (Math.abs(g) === 2) {   // the dot through the middle is this root (or its opposite): beta_t = +-alpha
-      x.fillStyle = bitCol(g, C); x.font = "bold 13px sans-serif"; x.textAlign = narrow ? "left" : "center";
-      x.fillText(WD[g > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"], narrow ? 4 : bx, narrow ? by + 34 : by + 62); x.textAlign = "center";
-    }
+    if (Math.abs(g) === 2)     // the dot through the middle is this root (or its opposite): beta_t = +-alpha
+      say(x, WD[g > 0 ? "mp.dot_is_root" : "mp.dot_is_opposite"], narrow ? 4 : bx, narrow ? by + 34 : by + 62, bitCol(g, C), 12.5, narrow ? "left" : "center", true);
+    // the loop of thirty the three rings close together, and in its middle the direction that stands still
+    const lr = narrow ? LAY.lr : Math.min(92, w * 0.09), lx = narrow ? w - lr - 12 : w * 0.115, ly = narrow ? lr + 14 : h * 0.42;
+    drawLoop(x, lx, ly, lr, r, t);
+    // what closes is the loop: said under it, on a narrow canvas at the foot
+    if (st.closing >= 0 || t === 0) say(x, WD["mp.day_closes"] + " · ℵ³⁰ = 1", narrow ? w / 2 : lx, narrow ? h - 6 : ly + lr + 46, C.c2, 12.5, "center", true);
+    tags.forEach(([v, X, Y]) => tag(x, v, X, Y, C.fg, 12, "center"));
     // the day's strip: the bits so far
-    const [y, w2, h2] = fit(document.getElementById("mp-strip")), cell = w2 / DAY;
-    const m = D.machine;
+    const [y, w2, h2] = fit(document.getElementById("mp-strip"));
+    drawDay(y, r, t, C, 0, w2, h2);
+    // the pair: this root, its opposite and their sum, each a day drawn as the strip is, on the same tick
+    const [z, w3, h3] = fit(document.getElementById("mp-pair")), rows = D.pair.rows, band = h3 / rows.length, lab = 16;
+    const days = [r, M.roots[D.pair.opposite[st.root]], { bits: D.pair.sum[st.root] }];
+    days.forEach((day, k) => {
+      say(z, rows[k], 2, k * band + 12, C.fg, 12, "left");
+      drawDay(z, day, t, C, k * band + lab, w3, band - lab);
+    });
+  }
+  // one frame as a loop: a place for each of its ticks, the bit of the chosen root there, the hand at the tick; the middle
+  // does not turn: the part of the root on the still direction gives every tick the same share of the bit, f/30
+  function drawLoop(x, cx, cy, R, r, t) {
+    const K = PAL(), big = R > 60, at = (tt, q) => { const a = 2 * Math.PI * tt / DAY; return [cx + q * Math.sin(a), cy - q * Math.cos(a)]; };
+    x.strokeStyle = K.rule; x.lineWidth = 1.2; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+    for (let tt = 0; tt < DAY; tt++) {
+      const p = at(tt, R), g = r.bits[tt], now = tt === t;
+      x.beginPath(); x.arc(p[0], p[1], (big ? 5.5 : 2.8) + (now ? 2 : 0), 0, 7); x.fillStyle = bitCol(g, K); x.globalAlpha = tt <= t ? (g === 0 ? 0.45 : 1) : 0.16; x.fill(); x.globalAlpha = 1;
+      if (now) { x.strokeStyle = K.fg; x.lineWidth = 1.6; x.stroke(); }
+    }
+    const a = at(t, R * 0.74), b = at(t, R * 0.88); x.strokeStyle = K.fg; x.lineWidth = 2; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    x.fillStyle = K.steady; x.fillRect(cx - (big ? 3 : 2), cy - R * 0.5, big ? 6 : 4, R * 0.5);
+    say(x, fstr(r.f) + "/" + DAY, cx, cy + (big ? 20 : 12), K.steady, big ? 15 : 10.5, "center", true);
+    if (big) say(x, WD["mp.still"], cx, cy + 37, K.steady, 12, "center");
+    say(x, WD["mp.loop_of"] + " " + DAY, cx, cy + R + (big ? 26 : 16), K.fg, big ? 13 : 11, "center", true);
+  }
+  // one day of bits up to tick t: a cell a tick, its bit under it, the tick's cell framed; top and h2 place the band
+  function drawDay(y, r, t, C, top, w2, h2) {
+    const m = D.machine, cell = w2 / DAY;
     r.bits.forEach((_, tt) => {
       const gg = r.bits[m.strip_cell_tick[tt]];
       y.fillStyle = bitCol(gg, C); y.globalAlpha = tt <= t ? (gg === 0 ? 0.35 : 1) : 0.08;
-      y.fillRect(tt * cell + 1, 4, cell - 2, h2 - 24); y.globalAlpha = 1;
-      if (tt <= t) { y.fillStyle = C.fg; y.font = "11px sans-serif"; y.textAlign = "center"; y.fillText(gg > 0 ? "+" + gg : String(gg), tt * cell + cell / 2, h2 - 6); }
-      if (tt <= t && Math.abs(gg) === 2) { y.fillStyle = C.fg; y.beginPath(); y.moveTo(tt * cell + cell / 2 - 4, 0); y.lineTo(tt * cell + cell / 2 + 4, 0); y.lineTo(tt * cell + cell / 2, 6); y.fill(); }
+      y.fillRect(tt * cell + 1, top + 4, cell - 2, h2 - 24); y.globalAlpha = 1;
+      if (tt <= t) say(y, sgn(gg), tt * cell + cell / 2, top + h2 - 6, C.fg, Math.min(11, cell * 0.76), "center");
+      if (tt <= t && Math.abs(gg) === 2) { y.fillStyle = C.fg; y.beginPath(); y.moveTo(tt * cell + cell / 2 - 4, top); y.lineTo(tt * cell + cell / 2 + 4, top); y.lineTo(tt * cell + cell / 2, top + 6); y.fill(); }
     });
-    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, 2, cell - 1, h2 - 20);
+    y.strokeStyle = C.fg; y.lineWidth = 2; y.strokeRect(t * cell + 0.5, top + 2, cell - 1, h2 - 20);
   }
 
   // ---------- turning a point of space for the pictures ----------
@@ -127,7 +164,7 @@
   }
   // ---------- layer 3: spacetime (x, y across, time up; the third direction dropped) ----------
   function drawSt() {
-    const C = COL(), [x, w, h] = fit(document.getElementById("mp-st")), f = rootView(), S = D.spacetime;
+    const C = COL(), [x, w, h] = fit(document.getElementById("mp-st"), (W) => (W >= 600 ? 440 : 360)), f = rootView(), S = D.spacetime;
     // the place after each tick, in the four links' counts, drawn in (t, x, y, z) through the links themselves
     const toPt = (c) => [0, 1, 2, 3].map((k) => c[0] * S.links[0][k] + c[1] * S.links[1][k] + c[2] * S.links[2][k] + c[3] * S.links[3][k]);
     const path = f.r.places.map(toPt), n = (st.T % S.ticks) + (st.closing >= 0 || st.within > 0.45 ? 1 : 0);
@@ -138,20 +175,20 @@
     // axes and the four null links from the origin, both ways in time
     x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath();
     let a = P([-tmax, 0, 0, 0]), b = P([tmax, 0, 0, 0]); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-    x.fillStyle = C.muted; x.font = "11px sans-serif"; x.fillText(WD["mp.time"], b[0] + 4, b[1]);
+    tag(x, WD["mp.time"], b[0] + 4, b[1], C.muted, 11, "left");
     S.links.forEach((nj, j) => {
       const k = tmax / nj[0];
       [1, -1].forEach((sg) => {
         const e = P(nj.map((v) => sg * k * v)), o = P([0, 0, 0, 0]);
         x.strokeStyle = [C.e, C.b, C.c3, C.c5][j]; x.globalAlpha = sg > 0 ? 0.8 : 0.3; x.lineWidth = 1.4;
         x.beginPath(); x.moveTo(o[0], o[1]); x.lineTo(e[0], e[1]); x.stroke(); x.globalAlpha = 1;
-        if (sg > 0) { x.fillStyle = x.strokeStyle; x.fillText("n" + j, e[0] + 3, e[1]); }
+        if (sg > 0) tag(x, "n" + j, e[0] + 3, e[1], [C.e, C.b, C.c3, C.c5][j], 11, "left");
       });
     });
     // where the bits land: the count laid on each link so far, a point on that link (the place is their sum)
     const cnt = f.r.places[n];
     S.links.forEach((nj, j) => { const p = P(nj.map((v) => cnt[j] * v)); x.beginPath(); x.arc(p[0], p[1], 4.5, 0, 7);
-      x.fillStyle = [C.e, C.b, C.c3, C.c5][j]; x.fill(); x.fillStyle = C.fg; x.font = "11px sans-serif"; x.fillText(String(cnt[j]), p[0] + 6, p[1] - 4); });
+      x.fillStyle = [C.e, C.b, C.c3, C.c5][j]; x.fill(); tag(x, fstr(cnt[j]), p[0] + 6, p[1] - 4, C.fg, 11, "left"); });
     // the chronon's place, tick by tick
     x.strokeStyle = C.fg; x.lineWidth = 2; x.beginPath();
     for (let i = 0; i <= n; i++) { const p = P(path[i]); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
@@ -185,6 +222,26 @@
   const MATHF = (px) => "italic " + px + "px 'Latin Modern Roman', 'STIX Two Text', Georgia, serif";
   function say(x, s, X, Y, col, px, align, bold, math) {
     x.fillStyle = col; x.font = math ? MATHF(px) : FONT(px, bold); x.textAlign = align || "left"; x.fillText(s, X, Y);
+    if (x.taken) x.taken.push(boxOf(x, s, X, Y, px, align));
+  }
+  function boxOf(x, s, X, Y, px, align) {      // the box of a text in the font already set
+    const wd = x.measureText(s).width, x0 = align === "center" ? X - wd / 2 : (align === "right" ? X - wd : X);
+    return [x0, Y - px * 0.72, x0 + wd, Y + px * 0.12];
+  }
+  // a label that belongs to a moving point: as near to its place as there is room, inside the canvas and on no other text;
+  // drawn after the texts that stand still. One that finds no room is left out, and told to the tests
+  const NEAR = [[0, 0]]; for (let d = 4; d <= 48; d += 4) for (let k = 0; k < 12; k++) NEAR.push([d * Math.sin(k * Math.PI / 6), -d * Math.cos(k * Math.PI / 6)]);
+  function tag(x, s, X, Y, col, px, align, bold, math) {
+    x.font = math ? MATHF(px) : FONT(px, bold);
+    const b = boxOf(x, s, X, Y, px, align), W = x.canvas.clientWidth, H = x.canvas.clientHeight;
+    const inX = b[0] < 1 ? 1 - b[0] : Math.min(0, W - 1 - b[2]), inY = b[1] < 1 ? 1 - b[1] : Math.min(0, H - 1 - b[3]);
+    for (const [ex, ey] of NEAR) {
+      const dx = inX + ex, dy = inY + ey, c = [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy];
+      if (c[0] < 0 || c[1] < 0 || c[2] > W || c[3] > H) continue;
+      if (x.taken.some((t) => Math.min(c[2], t[2]) - Math.max(c[0], t[0]) > -1 && Math.min(c[3], t[3]) - Math.max(c[1], t[1]) > -1)) continue;
+      say(x, s, X + dx, Y + dy, col, px, align, bold, math); return;
+    }
+    if (window.__mpContent.lost) window.__mpContent.lost.push([x.canvas.id, s]);
   }
   const sgn = (v) => (v > 0 ? "+" + v : String(v).replace("-", "−"));
   const fstr = (s) => String(s).replace("-", "−");
@@ -202,7 +259,7 @@
 
   // (a) modulation: the bits as the steady part and three carriers; the spectrum and the brightnesses beside
   function drawModulation() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-modulation")), r = M.roots[st.root], t0 = tickNow();
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-modulation"), (W) => (W >= 700 ? 420 : 700)), r = M.roots[st.root], t0 = tickNow();
     const wide = w >= 700, WW = wide ? w * 0.63 : w, WH = wide ? h : h * 0.6;
     const rows = [["g", 0, K.fg], ["f/30", 1, K.steady], ["c₂", 2, K.c2], ["c₃", 3, K.c3], ["c₅", 5, K.c5]];
     const L = 74, R = WW - 12, top = 6, rh = (WH - top - 26) / rows.length, sx = (t) => L + (R - L) * (t + 0.5) / DAY;
@@ -247,7 +304,7 @@
     say(x, "k", bx1, by1 + 24, K.muted, 11, "right", false, true);
     say(x, WD["mp.dark"] + ": T = " + D.modem.dark.join(", "), bx0, by1 + 26, K.muted, 10.5, "left");
     // the brightness on each part: |P_d alpha|^2, the four adding to 2
-    const names = [[1, "|P₁α|²"], [2, "|P₂α|²"], [3, "|P₃α|²"], [5, "|P₅α|²"]];
+    const names = [[1, "|P₁a|²"], [2, "|P₂a|²"], [3, "|P₃a|²"], [5, "|P₅a|²"]];
     let yy = by1 + 46; const step = Math.min(22, Math.max(14, (Y1 - yy - 4) / 4.4));
     say(x, WD["mp.brightness"], bx0, yy, K.muted, 11, "left", true); say(x, "Σ = 2", bx1, yy, K.fg, 11.5, "right", true); yy += step;
     names.forEach(([q, lab]) => {
@@ -268,7 +325,7 @@
   // data's scale s, lat(t) = theta + s re(t); the chart's height of that latitude, phi(t), comes in the data (wave_phi);
   // on the sphere the quarter-shifted part (coil.im) lifts the wave off the sphere: the coil.
   function drawProjection() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-projection")), f = rootView(), t0 = tickNow();
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-projection"), (W) => (W >= 700 ? 400 : 640)), f = rootView(), t0 = tickNow();
     const wide = w >= 700, mo = D.modem, s = mo.wave_scale, N = DAY * PT, re = f.r.coil.re, im = f.r.coil.im;
     const grown = st.closing >= 0 || !st.run ? N : Math.round((t0 + Math.min(1, st.within)) * PT);   // the wave so far
     const scx = wide ? w * 0.8 : w / 2, scy = wide ? h * 0.52 : h * 0.74, Rs = wide ? Math.min(w * 0.16, h * 0.4) : Math.min(w * 0.33, h * 0.18);
@@ -312,18 +369,23 @@
     const fmax = 0.95, fy = (ph) => Math.max(CY0, Math.min(CY1, cm - (CY1 - CY0) / 2 * ph / fmax)), cx = (tau) => CX0 + (CX1 - CX0) * tau / DAY;
     frameBox(x, CX0, CY0, CX1, CY1, K, null);
     for (let t = 0; t <= DAY; t += 5) { const X = cx(t); x.strokeStyle = K.rule; x.beginPath(); x.moveTo(X, CY0); x.lineTo(X, CY1); x.stroke(); say(x, String(t), X, CY1 + 13, K.muted, 10.5, "center"); }
-    say(x, WD["mp.chart"] + " · tanh φ = u", (CX0 + CX1) / 2, CY0 - 7, K.muted, 12, "center");
-    say(x, "φ", CX0 - 8, CY0 + 12, K.muted, 13, "right", false, true);
+    say(x, WD["mp.chart"] + " · tanh η = u", (CX0 + CX1) / 2, CY0 - 7, K.muted, 12, "center");
+    say(x, "η", CX0 - 8, CY0 + 12, K.muted, 13, "right", false, true);
     if (!wide) say(x, "t", CX1, CY1 + 26, K.muted, 12, "right", false, true);
+    // the labels in their order down the chart, at least a line apart: the chosen class's keeps its place, the others give way
+    const yc = (c) => (c.phi === null ? CY0 + 4 : fy(c.phi)), down = cl.slice().sort((p, q) => frac(q.u) - frac(p.u)), LY = new Map(), at0 = down.indexOf(mine), LINE = 12;
+    LY.set(mine, yc(mine));
+    for (let i = at0 + 1; i < down.length; i++) LY.set(down[i], Math.max(yc(down[i]), LY.get(down[i - 1]) + LINE));
+    for (let i = at0 - 1; i >= 0; i--) LY.set(down[i], Math.min(yc(down[i]), LY.get(down[i + 1]) - LINE));
     cl.forEach((c) => {
       const me = c === mine, Y = c.phi === null ? CY0 + 4 : fy(c.phi), col = me ? K.me : K.muted;
       x.strokeStyle = col; x.lineWidth = 1; x.globalAlpha = me ? 0.6 : 0.5; if (me) x.setLineDash([2, 3]);
       x.beginPath(); x.moveTo(CX0, Y); x.lineTo(CX1, Y); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
-      say(x, "u = " + fstr(c.u) + (c.phi === null ? ", φ → ∞" : ""), CX1 + 6, Y + 4, col, 11, "left", me);
+      say(x, "u = " + fstr(c.u) + (c.phi === null ? ", η → ∞" : ""), CX1 + 6, LY.get(c) + 4, col, 11, "left", me);
     });
     const ry = fy(mo.reading_phi);
     x.setLineDash([6, 4]); x.strokeStyle = K.shown; x.lineWidth = 1.6; x.beginPath(); x.moveTo(CX0, ry); x.lineTo(CX1, ry); x.stroke(); x.setLineDash([]);
-    say(x, WD["mp.reading"] + ": u = " + fstr(mo.reading_u) + ", ω = " + mo.reading_omega + ", 1/α = " + mo.inverse_alpha_reading.toFixed(0), CX0 + 6, ry + 15, K.shown, 11.5, "left", true);
+    say(x, WD["mp.reading"] + ": u = " + fstr(mo.reading_u) + ", ω = " + mo.reading_omega + ", 1/αₑₘ = " + mo.inverse_alpha_reading.toFixed(0), CX0 + 6, ry + 15, K.shown, 11.5, "left", true);
     const wp = f.r.wave_phi, wy = (i) => (wp === null ? CY0 + 4 : fy(wp[i]));
     for (let i = 0; i < N; i++) {             // the wave: x the tick's place in the day, y the height of the drawn latitude
       const done = i < grown; x.strokeStyle = K.me; x.globalAlpha = done ? 1 : 0.35; x.lineWidth = done ? 2.2 : 1.4;
@@ -341,13 +403,13 @@
       x.beginPath(); x.moveTo(x1 + 4, a[1]); x.lineTo(x1 - 3, a[1] - 4); x.lineTo(x1 - 3, a[1] + 4); x.closePath(); x.fillStyle = K.me; x.fill(); x.globalAlpha = 1;
     }
     const ph = f.phi === null ? "∞" : f.phi.toFixed(4), latNow = lat(t0 * PT);
-    live("mp-live-projection", "u = " + fstr(f.u) + " · φ = " + ph);
-    live("mp-read-projection", "tick " + t0 + " · u = ω − α = " + fstr(f.u) + " · θ = " + f.theta.toFixed(4) + " · drawn θ(t) = θ + " + mo.wave_scale_str + " · " + fstr(re[t0 * PT].toFixed(3)) + " = " + latNow.toFixed(4) + " · " + WD["mp.reading"] + " u = " + fstr(mo.reading_u) + " → 1/α = " + mo.inverse_alpha_reading.toFixed(0));
+    live("mp-live-projection", "u = " + fstr(f.u) + " · η = " + ph);
+    live("mp-read-projection", "tick " + t0 + " · u = ω − α = " + fstr(f.u) + " · θ = " + f.theta.toFixed(4) + " · drawn θ(t) = θ + " + mo.wave_scale_str + " · " + fstr(re[t0 * PT].toFixed(3)) + " = " + latNow.toFixed(4) + " · " + WD["mp.reading"] + " u = " + fstr(mo.reading_u) + " → 1/αₑₘ = " + mo.inverse_alpha_reading.toFixed(0));
   }
 
   // (c) the stack: frames of E8 at E9, the chronon climbing a level for each bit; the level over a year; E9's marks
   function drawStack() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stack")), r = M.roots[st.root], T = st.T % D.spacetime.ticks;
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stack"), (W) => (W >= 700 ? 520 : 700)), r = M.roots[st.root], T = st.T % D.spacetime.ticks;
     const lv = r.levels, lo = Math.min(0, ...lv), hi = Math.max(0, ...lv), im = images(st.root), mu = new Set(D.multiplets[st.mult].roots);
     const wide = w >= 700, AX1 = wide ? w * 0.48 : w, AY1 = wide ? h - 10 : h * 0.56;
     const cxm = AX1 / 2 + 10, rx = AX1 * 0.36, ry = rx * 0.32, nF = hi - lo + 1;
@@ -382,7 +444,7 @@
     x.setLineDash([4, 4]); x.strokeStyle = K.fg; x.lineWidth = 1.2; x.beginPath(); x.moveTo(cur[0], cur[1]); x.lineTo(base[0], base[1]); x.stroke(); x.setLineDash([]);
     x.beginPath(); x.arc(base[0], base[1], 4, 0, 7); x.strokeStyle = K.fg; x.stroke();
     x.beginPath(); x.arc(cur[0], cur[1], 6.5, 0, 7); x.fillStyle = K.me; x.fill(); x.strokeStyle = K.bg; x.lineWidth = 1.5; x.stroke();
-    say(x, "α + nδ ↦ α", (cur[0] + base[0]) / 2 + 10, (cur[1] + base[1]) / 2 + (nNow === 0 ? -14 : 4), K.fg, 13, "left", false, true);
+    tag(x, "a + nδ ↦ a", (cur[0] + base[0]) / 2 + 10, (cur[1] + base[1]) / 2 + (nNow === 0 ? -14 : 4), K.fg, 13, "left", false, true);
     // the level over a year: one frame is four days, ℶ = 120 ticks; each tick's bit laid on its link
     const PX0 = wide ? w * 0.53 : 34, PX1 = w - 12, PY0 = wide ? 22 : AY1 + 22, PY1 = wide ? h * 0.55 : AY1 + (h - AY1) * 0.52;
     frameBox(x, PX0, PY0 - 16, PX1, PY1 + 18, K, WD["mp.level"] + " n · " + WD["mp.year"] + " = " + SK.year);
@@ -400,7 +462,7 @@
     say(x, fstr(hi), PX1 - 6, py(hi) + 4, K.muted, 10, "right"); if (lo !== hi) say(x, fstr(lo), PX1 - 6, py(lo) - 2, K.muted, 10, "right");
     // E9's diagram with its marks: their squares add to the year, one frame
     const DX0 = PX0, DX1 = PX1, DY0 = PY1 + 30, DY1 = h - 8;
-    frameBox(x, DX0, DY0, DX1, DY1, K, "E₉ · " + WD["mp.frame"] + " = Σ mᵢ² = " + SK.year);
+    frameBox(x, DX0, DY0, DX1, DY1, K, "E₉ · " + WD["mp.year"] + " = Σ mᵢ² = " + SK.year);
     const cols = Math.max(...SK.pos.map((p) => p[0])) + 1, nx = (p) => DX0 + 22 + (DX1 - DX0 - 44) * p[0] / (cols - 1);
     const dyc = DY0 + (DY1 - DY0) * 0.62, nyy = (p) => dyc - p[1] * Math.min(34, (DY1 - DY0) * 0.3), rad = Math.min(12, (DX1 - DX0) / cols / 2.6);
     x.strokeStyle = K.muted; x.lineWidth = 1.4;
@@ -412,14 +474,14 @@
     });
     say(x, SK.marks.map((m) => m + "²").join(" + ") + " = " + SK.year + " = " + SK.links + " × " + DAY, (DX0 + DX1) / 2, DY1 - 6, K.muted, 10.5, "center");
     live("mp-live-stack", "n = " + fstr(nNow));
-    live("mp-read-stack", "tick " + T + " · n = " + fstr(nNow) + " · " + WD["mp.frame"] + " (f₀, f₁, f₂, f₃) = (" + r.frame.join(", ") + ") · T = " + r.own_time + " · ⟨v, v⟩ = " + fstr(r.interval) + " · " + r.kind);
+    live("mp-read-stack", "tick " + T + " · n = " + fstr(nNow) + " · " + WD["mp.year"] + ", (f₀, f₁, f₂, f₃) = (" + r.frame.join(", ") + ") · T = " + r.own_time + " · ⟨v, v⟩ = " + fstr(r.interval) + " · " + r.kind);
   }
 
   // (d) the screen: the holons shown within the disc, beside the window that decides which are shown
   function drawScreen() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-screen")), t0 = tickNow(), mu = D.multiplets[st.mult];
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-screen"), (W) => (W >= 700 ? 520 : 2 * Math.min(W * 0.46, 230) + 94 + Math.min(380, W * 0.95 + 40))), t0 = tickNow(), mu = D.multiplets[st.mult];
     const wide = w >= 700;
-    const DXc = wide ? w * 0.32 : w / 2, DYc = wide ? h / 2 + 6 : w * 0.5 + 18, DR = wide ? Math.min(w * 0.29, h * 0.45) : w * 0.46;
+    const DR = wide ? Math.min(w * 0.29, h * 0.45) : Math.min(w * 0.46, 230), DXc = wide ? w * 0.32 : w / 2, DYc = wide ? h / 2 + 6 : DR + 30;
     const s = DR / SCR.radius, P = (p) => [DXc + p[0] * s, DYc - p[1] * s];
     x.beginPath(); x.arc(DXc, DYc, DR + 4, 0, 7); x.fillStyle = K.grid; x.fill(); x.strokeStyle = K.rule; x.stroke();
     const EC = [K.e0, K.e1, K.e2], EW = [1.3, 1.1, 0.8];
@@ -476,12 +538,13 @@
     x.globalAlpha = 1;
     const hull = new Set(SCR.window.map((p) => p[0].toFixed(6) + "," + p[1].toFixed(6)));
     SCR.corners.forEach((p) => { const q = Q(p), on = hull.has(p[0].toFixed(6) + "," + p[1].toFixed(6)); x.beginPath(); x.arc(q[0], q[1], on ? 3.4 : 2.6, 0, 7); x.fillStyle = on ? K.e1 : K.e0; x.fill(); });
-    const wo = Q([0, 0]);
-    SCR.five.forEach((i, k) => { const q = Q(M.roots[i].hidden); x.globalAlpha = 0.7; arrow(wo, q, K.muted, 1); x.globalAlpha = 1; say(x, "χ" + subs(k + 1), q[0] + 5, q[1] - 4, K.muted, 11, "left", false, true); });
+    const wo = Q([0, 0]), late = [];
+    SCR.five.forEach((i, k) => { const q = Q(M.roots[i].hidden); x.globalAlpha = 0.7; arrow(wo, q, K.muted, 1); x.globalAlpha = 1; late.push(["a" + subs(k + 1), q[0] + 5, q[1] - 4, K.muted, 11, "left", false, true]); });
     mu.roots.forEach((i) => { const j = imgOf(i); if (j === me) return; const q = Q(M.roots[j].hidden); x.beginPath(); x.arc(q[0], q[1], 3.2, 0, 7); x.fillStyle = M.roots[j].shown ? K.shown : K.hid; x.globalAlpha = 0.7; x.fill(); x.globalAlpha = 1; });
     const qm = Q(M.roots[me].hidden), shown = M.roots[me].shown;
     x.beginPath(); x.arc(qm[0], qm[1], 6.5, 0, 7); x.fillStyle = shown ? K.shown : K.hid; x.fill(); x.strokeStyle = K.fg; x.lineWidth = 1.5; x.stroke();
-    say(x, WD[shown ? "mp.shown" : "mp.not_shown"], qm[0] + 10, qm[1] + 4, shown ? K.shown : K.hid, 12, "left", true);
+    tag(x, WD[shown ? "mp.shown" : "mp.not_shown"], qm[0] + 10, qm[1] + 4, shown ? K.shown : K.hid, 12, "left", true);
+    late.forEach((l) => tag(x, ...l));
     live("mp-live-screen", WD[shown ? "mp.shown" : "mp.not_shown"]);
     live("mp-read-screen", "tick " + t0 + " · x∥ = (" + M.roots[me].screen.map((v) => v.toFixed(3)).join(", ") + ") · x⊥ = (" + M.roots[me].hidden.map((v) => v.toFixed(3)).join(", ") + ") · " + WD[shown ? "mp.shown" : "mp.not_shown"]);
   }
@@ -494,7 +557,7 @@
   const DP = D.depth;
   window.__mpDepth = { view: () => ({ yaw: st.yawDepth, pitch: st.pitchDepth }), drawn: null };
   function drawDepth() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-depth")), T = st.T, FIVE = DP.counts.length;
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-depth"), (W) => (W >= 700 ? 520 : 82 + Math.min(460, W * 0.92) + Math.min(380, W * 0.95 + 30))), T = st.T, FIVE = DP.counts.length;
     const wide = w >= 700, R = DP.radius, N = DP.count;
     const SHEET = [K.zero, K.steady, K.c2, K.c3, K.c5];      // depth 0, empty: the neutral grey; depths 1 to 4: the four parts' colours
     // the legend: beside the net on a wide canvas, a column in its corner; on a narrow one (a phone) a band of its
@@ -508,7 +571,7 @@
       LEG.push([X, Y, s]); LB[2] = Math.max(LB[2], X + tw); LB[3] = Y + 4;
       if (wide) Y += 15; else X += tw + 12;
     }
-    const VX0 = 0, VX1 = wide ? w * 0.63 : w, VY0 = wide ? 0 : LB[3] + 2, VY1 = wide ? h : VY0 + Math.min(h * 0.6, w * 0.92);
+    const VX0 = 0, VX1 = wide ? w * 0.63 : w, VY0 = wide ? 0 : LB[3] + 2, VY1 = wide ? h : VY0 + Math.min(460, w * 0.92);
     const cx = (VX0 + VX1) / 2, cy = (VY0 + VY1) / 2 + 8, sc = Math.min((VX1 - VX0) / 2 - 6, (VY1 - VY0) / 2 - 22) / (R * 1.04);
     const cyaw = Math.cos(st.yawDepth), syaw = Math.sin(st.yawDepth), cp = Math.cos(st.pitchDepth), sp = Math.sin(st.pitchDepth);
     const gap = 0.16 * R, mid = (FIVE - 1) / 2;
@@ -584,15 +647,15 @@
       const q = Q(p), on = j === lit, col = on ? K.fg : K.muted;
       x.strokeStyle = col; x.globalAlpha = on ? glow : 0.55; x.lineWidth = on ? 2 : 1; x.beginPath(); x.moveTo(wcx, wcy); x.lineTo(q[0], q[1]); x.stroke();
       x.beginPath(); x.arc(q[0], q[1], on ? 3.4 : 2.2, 0, 7); x.fillStyle = col; x.fill(); x.globalAlpha = 1;
-      say(x, "χ" + subs(j + 1), q[0] + (q[0] >= wcx ? 6 : -6), q[1] + (q[1] >= wcy ? 13 : -6), col, 11, q[0] >= wcx ? "left" : "right", on, true);
+      say(x, "a" + subs(j + 1), q[0] + (q[0] >= wcx ? 6 : -6), q[1] + (q[1] >= wcy ? 13 : -6), col, 11, q[0] >= wcx ? "left" : "right", on, true);
     });
-    live("mp-read-depth", "tick " + tickNow() + " · " + WD["mp.lit"] + ": χ" + subs(lit + 1) + " · " + WD["mp.depth_word"] + " k = "
+    live("mp-read-depth", "tick " + tickNow() + " · " + WD["mp.lit"] + ": a" + subs(lit + 1) + " · " + WD["mp.depth_word"] + " k = "
       + DP.counts.map((c, k) => k + ": " + c).join(", "));
   }
 
   // (e) demodulation: the way back, from the height to the shares, from the waves to the bits, from the bits to the counts
   function drawDemodulation() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-demodulation")), f = rootView(), r = f.r, t0 = tickNow();
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-demodulation"), (W) => (W >= 700 ? 250 : 500)), f = rootView(), r = f.r, t0 = tickNow();
     const wide = w >= 700, cls = D.classes.find((c) => c.u === f.u);
     const cols = wide ? [[8, w * 0.3], [w * 0.33, w * 0.7], [w * 0.73, w - 8]] : [[8, w - 8], [8, w - 8], [8, w - 8]];
     const rowsY = wide ? [[8, h - 8], [8, h - 8], [8, h - 8]] : [[8, h * 0.3], [h * 0.33, h * 0.68], [h * 0.71, h - 8]];
@@ -600,8 +663,8 @@
     // 1: the height read back to the shares
     let [X0, Y0, X1, Y1] = box(0, "1 · " + WD["mp.shares"]);
     const ph = f.phi === null ? "∞" : f.phi.toFixed(4), lineH = Math.min(22, (Y1 - Y0) / 4.6);
-    say(x, "φ = " + ph, X0, Y0 + 8, K.fg, 15, "left", false, true);
-    say(x, "↓  u = tanh φ = " + fstr(f.u), X0, Y0 + 8 + lineH, K.fg, 13.5, "left", false, true);
+    say(x, "η = " + ph, X0, Y0 + 8, K.fg, 15, "left", false, true);
+    say(x, "↓  u = tanh η = " + fstr(f.u), X0, Y0 + 8 + lineH, K.fg, 13.5, "left", false, true);
     say(x, "↓  α = " + cls.alpha + ",  ω = " + cls.omega, X0, Y0 + 8 + 2 * lineH, K.fg, 13.5, "left", false, true);
     const by = Y0 + 8 + 2.7 * lineH, bh = Math.min(16, Y1 - by - 4), aw = (X1 - X0) * frac(cls.alpha);
     x.fillStyle = K.muted; x.globalAlpha = 0.35; x.fillRect(X0, by, aw, bh); x.globalAlpha = 1;
@@ -633,13 +696,13 @@
     // 3: the bits read back to the counts: empty and carrying ticks, the shares times thirty
     [X0, Y0, X1, Y1] = box(2, "3 · " + WD["mp.counts_back"]);
     const sofar = st.run ? t0 + 1 : DAY, E = r.bits.slice(0, sofar).filter((g) => g === 0).length, Qn = sofar - E;
-    const big = Math.min(30, (Y1 - Y0) / 3.2);
-    say(x, "E = " + E, X0, Y0 + big * 0.9, K.muted, big, "left", false, true);
-    say(x, "Q = " + Qn, X0 + (X1 - X0) * 0.52, Y0 + big * 0.9, K.pos, big, "left", false, true);
+    const big = Math.min(30, (Y1 - Y0) / 3.2, (X1 - X0) * 0.135);
+    say(x, "nα = " + E, X0, Y0 + big * 0.9, K.muted, big, "left", false, true);
+    say(x, "nω = " + Qn, X0 + (X1 - X0) * 0.52, Y0 + big * 0.9, K.pos, big, "left", false, true);
     say(x, "30 α = " + r.E + ",  30 ω = " + r.Q, X0, Y0 + big * 0.9 + 26, K.fg, 13, "left", false, true);
     say(x, sofar === DAY ? "✓ " + WD["mp.same"] : "tick " + t0 + " / " + DAY, X0, Y0 + big * 0.9 + 48, sofar === DAY ? K.shown : K.muted, 12, "left", true);
-    live("mp-live-demodulation", "E = " + r.E + ", Q = " + r.Q);
-    live("mp-read-demodulation", "φ = " + ph + " → u = " + fstr(f.u) + " → (α, ω) = (" + cls.alpha + ", " + cls.omega + ") → (E, Q) = (" + r.E + ", " + r.Q + ")");
+    live("mp-live-demodulation", "n_α = " + r.E + ", n_ω = " + r.Q);
+    live("mp-read-demodulation", "η = " + ph + " → u = " + fstr(f.u) + " → (α, ω) = (" + cls.alpha + ", " + cls.omega + ") → (n_α, n_ω) = (" + r.E + ", " + r.Q + ")");
   }
 
   // ---------- layer 1, after the console: the Coxeter plane and the coil (from the old tick scene, rebuilt) ----------
@@ -647,9 +710,9 @@
   // the tick's turn drawn in the plane of E8's own Coxeter element c: the dots move by w (they dance between the rings),
   // the hand on the rim turns by c, a thirtieth of a turn a tick; c's two-gon, triangle and pentagon hang on the chosen root's ring
   function drawCoxeter() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coxeter")), T = st.T % D.spacetime.ticks, t0 = tickNow();
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coxeter"), (W) => { const q = Math.min(W / 2 - 26, 230); return (W < 560 ? 36 : 18) + 2 * (q + 24) + 14; }), T = st.T % D.spacetime.ticks, t0 = tickNow();
     const e = st.run ? easeIn() : 1, mu = new Set(D.multiplets[st.mult].roots), cox = SK.cox;
-    const R = Math.min(w, h) * 0.45, cx = w / 2, cy = h / 2;
+    const R = Math.min(w / 2 - 26, 230), cx = w / 2, cy = (w < 560 ? 36 : 18) + R + 24;
     const radii = [...new Set(cox.map((p) => Math.hypot(p[0], p[1]).toFixed(4)))].map(Number);
     x.strokeStyle = K.rule; x.lineWidth = 1; radii.forEach((r) => { x.beginPath(); x.arc(cx, cy, r * R, 0, 7); x.stroke(); });
     // the hand of c on the rim: angle 2 pi (T + e) / 30, the direction c turns the plane
@@ -697,15 +760,15 @@
     });
     x.beginPath(); x.arc(cx + bx * R, cy - by * R, 4, 0, 7); x.strokeStyle = K.fg; x.lineWidth = 1.4; x.stroke();
     say(x, WD["mp.day"] + " " + (Math.floor(st.T / DAY) + 1) + " · tick " + t0, 8, 16, K.muted, 11.5, "left", true);
-    say(x, "c: 12° a tick · α, c¹⁵α · α, c¹⁰α, c²⁰α · α, c⁶α … c²⁴α", w - 8, 16, K.muted, 11, "right");
-    if (t0 === 0) say(x, "w³⁰ = c³⁰ = 1", w - 8, h - 8, K.c2, 12, "right", true);
-    live("mp-read-coxeter", "tick " + t0 + " · c turns the rings " + (12 * t0) + "° · the lit dots at w^t α · the chosen chronon's ring under the tick: " + L + " · " + M.roots[st.root].E + " " + WD["mp.empty"] + ", " + M.roots[st.root].Q + " " + WD["mp.carrying"]);
+    say(x, "c: 12° a tick · a, c¹⁵a · a, c¹⁰a, c²⁰a · a, c⁶a … c²⁴a", w < 560 ? 8 : w - 8, w < 560 ? 32 : 16, K.muted, 11, w < 560 ? "left" : "right");
+    if (t0 === 0) say(x, "ℵ³⁰ = c³⁰ = 1", w - 8, h - 8, K.c2, 12, "right", true);
+    live("mp-read-coxeter", "tick " + t0 + " · c turns the circles " + (12 * t0) + "° · the lit dots at ℵ^t a · the chosen chronon's orbit under the tick: " + L + " · " + M.roots[st.root].E + " " + WD["mp.empty"] + ", " + M.roots[st.root].Q + " " + WD["mp.carrying"]);
   }
 
   // the coil: the chosen chronon's ring under the tick as a circle (its phase, the one i, turns once a ring of L), and the
   // helix that climbs the stack, n_t from the data's levels, a bead for each tick's bit
   function drawCoil() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coil")), r = M.roots[st.root], T = st.T % D.spacetime.ticks, t0 = tickNow();
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-coil"), (W) => (W >= 600 ? 330 : 600)), r = M.roots[st.root], T = st.T % D.spacetime.ticks, t0 = tickNow();
     const L = r.ring_len, lv = r.levels, e = st.run ? easeIn() : 1, tau = T - (st.run ? 1 - e : 0);
     const wide = w >= 600, ccx = wide ? w * 0.22 : w * 0.5, ccy = wide ? h * 0.5 : h * 0.24, CR = wide ? Math.min(w * 0.16, h * 0.36) : Math.min(w * 0.3, h * 0.17);
     x.strokeStyle = K.rule; x.lineWidth = 2; x.beginPath(); x.arc(ccx, ccy, CR, 0, 7); x.stroke();
@@ -748,11 +811,176 @@
     live("mp-read-coil", "tick " + t0 + " · g = " + sgn(r.bits[t0]) + " · phase " + (T % L) + "/" + L + " · n = " + fstr(lv[T]) + " · f = " + r.f + " a " + WD["mp.day"]);
   }
 
+  // ---------- layer 1, the papers' content (24 Dec): counted, wheel, threes ----------
+  // every number is in the data (_counted, _wheel, _threes in visuals/modem/build.py); __mpContent says what was drawn
+  window.__mpContent = { counted: null, wheel: null, threes: null,
+    lost: null,
+    at: (T) => { window.__mpContent.lost = []; st.T = T; st.t = tickNow(); st.closing = -1; st.within = 1; drawAll(); } };      // for the tests: the page at a tick of its clock
+  const word = (n) => WD["mp.q_" + n] || WD["mp." + n];      // a particle's name: the quarks' keys are mp.q_up, mp.q_down
+  const HUE = () => (isDark() ? { even: "#4fd1c5", odd: "#f48fb1" } : { even: "#0f766e", odd: "#b0306a" });   // no sign's colour, no carrier's
+  // the whole frame when it closes and on the page that stands still from the start; paused on the way, the tick it is at
+  const soFar = (t) => (st.closing >= 0 || (!st.run && st.T === 0) ? DAY - 1 : t);
+
+  // a line with p₊ and p₋ in it, the sign drawn as a small sign of its own: a subscript minus of the font is a speck
+  function sayPiles(x, s, X, Y, col, px, bold) {
+    s.split(/([₊₋])/).forEach((part) => {
+      const sub = part === "₊" ? "+" : (part === "₋" ? "−" : null);
+      if (sub) say(x, sub, X, Y + 3, col, px * 0.8, "left", true); else say(x, part, X, Y, col, px, "left", bold);
+      X += x.measureText(sub || part).width + (sub ? 0.5 : 0);
+    });
+  }
+
+  // one row of thirty bits squared, and what is counted from it: the squares of the even and the odd ticks along the sides
+  // of a square of side E, the pairs of one of each the shaded part, four times which is m^2
+  function countRow(x, K, box, title, row, upto) {
+    const [X0, Y0, X1, Y1, wide] = box, H = HUE(), a = row.even[upto], b = row.odd[upto], n = D.counted.pairs[a + "," + b];
+    const total = row.even[DAY - 1] + row.odd[DAY - 1];
+    x.fillStyle = K.grid; x.fillRect(X0, Y0, X1 - X0, Y1 - Y0);
+    say(x, title, X0 + 8, Y0 + 17, K.fg, 12.5, "left", true);
+    const SX0 = X0 + 8, SX1 = wide ? X0 + (X1 - X0) * 0.54 : X1 - 8, cw = (SX1 - SX0) / DAY, by = wide ? Y1 - 48 : Y0 + 104;
+    const c = Math.min(cw - 1.5, (by - Y0 - 30) / 4);
+    x.strokeStyle = K.rule; x.lineWidth = 1; x.beginPath(); x.moveTo(SX0, by); x.lineTo(SX1, by); x.stroke();
+    row.bits.forEach((g, t) => {
+      const mid = SX0 + (t + 0.5) * cw, on = t <= upto;
+      x.fillStyle = t % 2 ? H.odd : H.even; x.globalAlpha = on ? 1 : 0.16;
+      for (let k = 0; k < g * g; k++) x.fillRect(mid - c / 2, by - (k + 1) * c + 1, c, c - 1.5);
+      x.globalAlpha = on ? 1 : 0.4; say(x, cw > 15 ? sgn(g) : sgn(g).replace("+", ""), mid, by + 14, t % 2 ? H.odd : H.even, Math.min(11.5, cw * 0.8), "center", t === upto); x.globalAlpha = 1;
+    });
+    x.strokeStyle = K.fg; x.lineWidth = 1.5; x.strokeRect(SX0 + upto * cw, by - 4 * c - 3, cw, 4 * c + 21);
+    say(x, "■ " + WD["mp.even_ticks"], SX0, by + 34, H.even, 11.5, "left", true);
+    say(x, "■ " + WD["mp.odd_ticks"], SX0 + 96, by + 34, H.odd, 11.5, "left", true);
+    const S = wide ? Math.min(Y1 - Y0 - 34, (X1 - X0) * 0.2) : Math.min(190, (X1 - X0) * 0.46), u = S / total;
+    const QX = wide ? X0 + (X1 - X0) * 0.58 : X0 + 18, QY = wide ? Y0 + 24 : by + 56;
+    x.strokeStyle = K.rule; x.lineWidth = 1; x.strokeRect(QX, QY, S, S);
+    x.fillStyle = K.fg; x.globalAlpha = 0.16; x.fillRect(QX, QY, a * u, b * u); x.globalAlpha = 0.4; x.lineWidth = 0.6; x.strokeStyle = K.fg; x.beginPath();
+    for (let i = 0; i <= a; i++) { x.moveTo(QX + i * u, QY); x.lineTo(QX + i * u, QY + b * u); }
+    for (let i = 0; i <= b; i++) { x.moveTo(QX, QY + i * u); x.lineTo(QX + a * u, QY + i * u); }
+    x.stroke(); x.globalAlpha = 1;
+    for (let i = 0; i < a + b; i++) {              // the ticks one by one, along the top and down the side
+      x.fillStyle = i < a ? H.even : H.odd; x.fillRect(QX + i * u + 0.4, QY - 8, u - 0.8, 6);
+      x.fillStyle = i < b ? H.odd : H.even; x.fillRect(QX - 8, QY + i * u + 0.4, 6, u - 0.8);
+    }
+    if (row.delta && upto === DAY - 1) say(x, row.delta, QX + a * u / 2, QY + b * u / 2 + 6, K.fg, 17, "center", true);
+    const TX = QX + S + (wide ? 26 : 14), lh = wide ? 21 : 20;
+    const lines = [["p₊ = " + a, H.even], ["p₋ = " + b, H.odd], ["E = p₊ + p₋ = " + n.E, K.fg], ["p = p₊ − p₋ = " + fstr(n.p), K.fg],
+      ["m² = 4 p₊p₋ = " + n.m2, K.fg], ["v = p/E = " + (n.v === null ? "·" : fstr(n.v)), K.fg]];
+    lines.forEach(([s, col], k) => sayPiles(x, s, TX, QY + 6 + k * lh, col, wide ? 13.5 : 12.5, k < 2));
+    say(x, n.E + "² = " + Math.abs(n.p) + "² + " + n.m2, TX, QY + 12 + lines.length * lh, upto === DAY - 1 ? K.shown : K.muted, wide ? 15 : 13, "left", true);
+    return n;
+  }
+  function drawCounted() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-counted"), (W) => (W >= 780 ? 420 : 2 * (174 + Math.max(140, Math.min(W * 0.46, 190))) + 10)), C = D.counted, upto = soFar(tickNow()), wide = w >= 780, half = h / 2;
+    const [even, odd] = C.roots[st.root], E = C.electron;
+    const me = countRow(x, K, [0, 0, w, half - 5, wide], WD["mp.one_root"] + " · " + D.multiplets[st.mult].label, { bits: M.roots[st.root].bits, even: even, odd: odd }, upto);
+    const el = countRow(x, K, [0, half + 5, w, h, wide], WD["mp.both_halves"], E, upto);
+    window.__mpContent.counted = { root: st.root, upto: upto, electron: [E.even[upto], E.odd[upto]] };
+    live("mp-read-counted", "tick " + upto + " · " + D.multiplets[st.mult].label + ": E = " + me.E + ", p = " + fstr(me.p) + ", m² = " + me.m2
+      + " · " + WD["mp.electron"] + ": E = " + el.E + ", p = " + fstr(el.p) + ", m² = " + el.m2);
+  }
+
+  // the wheel of the three generations: a place's height above the line is sqrt(m); as a square beside, its area is m
+  function drawWheel() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-wheel"), (V) => (V >= 930 ? 345 : 26 + 2 * Math.SQRT2 * Math.min(V * 0.137, 88) + 40 + 80 * Math.ceil(3 / Math.min(3, Math.floor(V / 245) || 1)))), W = D.wheel, wide = w >= 930, lit = st.T % W.places.length;
+    const rt2 = Math.SQRT2, U = wide ? Math.min((h - 64) / (2 * rt2), w * 0.098) : Math.min(w * 0.137, 88), R = rt2 * U;
+    const cx = (wide ? 24 : Math.max(8, (w - 5.83 * U - 40) / 2)) + R, top = wide ? 30 : 26, cy = top + R, zero = cy + U, HU = [K.steady, K.c5, K.c3];
+    const at = (ang, r) => [cx + r * Math.sin(ang), cy - r * Math.cos(ang)];
+    x.strokeStyle = K.muted; x.lineWidth = 1.4; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+    x.setLineDash([2, 3]); x.strokeStyle = K.rule; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy - R); x.stroke(); x.setLineDash([]);
+    // the squares: side = height, standing on the line of height nought, the heaviest first
+    const rows = W.places.slice().sort((p, q) => q.height - p.height), gap = wide ? 22 : 7;
+    let X = cx + R + (wide ? 34 : 10);
+    const SX = {}; rows.forEach((p) => { SX[p.k] = X; X += p.height * U + gap; });
+    x.strokeStyle = K.fg; x.lineWidth = 1.2; x.beginPath(); x.moveTo(cx - R - 4, zero); x.lineTo(X - gap + 12, zero); x.stroke();
+    say(x, "0", cx - R - 4, zero + 13, K.muted, 11, "left");
+    W.places.forEach((p) => {
+      const ang = W.angle + 2 * Math.PI * p.k / W.places.length, q = at(ang, R), on = p.k === lit, col = HU[p.k], side = p.height * U, sx = SX[p.k];
+      x.strokeStyle = col; x.lineWidth = on ? 3.2 : 1.8; x.beginPath(); x.moveTo(cx, cy); x.lineTo(q[0], q[1]); x.stroke();
+      x.setLineDash([4, 4]); x.lineWidth = 1; x.globalAlpha = on ? 0.95 : 0.45; x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(sx, zero - side); x.stroke(); x.setLineDash([]);
+      x.fillStyle = col; x.globalAlpha = on ? 0.6 : 0.25; x.fillRect(sx, zero - side, side, side); x.globalAlpha = 1; x.strokeStyle = col; x.lineWidth = 1.4; x.strokeRect(sx, zero - side, side, side);
+      x.beginPath(); x.arc(q[0], q[1], on ? 7 : 5, 0, 7); x.fillStyle = col; x.fill(); x.strokeStyle = K.bg; x.lineWidth = 1.5; x.stroke();
+      if (p.height * U > 40) say(x, word(p.name), sx + side / 2, zero - side / 2 + 4, K.fg, 12.5, "center", on);
+      else if (side > 12) say(x, word(p.name), sx + side / 2, zero - side - 7, K.fg, 11.5, "center", on);
+      else say(x, word(p.name), Math.min(w - 2, sx + side / 2 + 24), zero + 14, K.fg, 11.5, "right", on);      // too small to write on: under the line
+    });
+    // the wheel's angle, and the chosen particle's own where the papers give it one
+    x.strokeStyle = K.fg; x.lineWidth = 1.6; x.beginPath(); x.arc(cx, cy, R * 0.5, -Math.PI / 2, -Math.PI / 2 + W.angle); x.stroke();
+    say(x, "δ = " + W.phase, cx - 7, cy - R * 0.5 + 2, K.fg, 12.5, "right", true);
+    const j = W.of_root[st.root], own = j === null ? null : W.own[j];
+    if (own) { const p = at(own.angle, R * 1.1); x.strokeStyle = K.me; x.lineWidth = 1.6; x.setLineDash([5, 4]); x.beginPath(); x.moveTo(cx, cy); x.lineTo(p[0], p[1]); x.stroke(); x.setLineDash([]); }
+    const said = WD["mp.chosen"] + " " + D.multiplets[st.mult].label + ": " + (own ? WD["mp.own_angle"] + " " + word(own.kind) + ", " + own.phase : WD["mp.no_angle"]);
+    say(x, said, wide ? 8 : 4, cy + R + (wide ? 24 : 22), K.fg, 12, "left");
+    // the masses beside the measured ones, with the miss
+    const cols = wide ? 1 : Math.min(rows.length, Math.floor(w / 245) || 1), step = wide ? 92 : 80;      // as many entries side by side as there is room for
+    rows.forEach((p, n) => {
+      const on = p.k === lit, TX = wide ? Math.max(X + 26, w * 0.735) : 4 + (n % cols) * w / cols, Y = (wide ? 40 : cy + R + 52) + Math.floor(n / cols) * step;
+      x.fillStyle = HU[p.k]; x.fillRect(TX, Y - 11, 4, p.formula ? 63 : 31);
+      say(x, word(p.name), TX + 12, Y, K.fg, 13, "left", on);
+      if (p.formula) {
+        say(x, WD["mp.formula"] + " " + p.formula + " MeV", TX + 12, Y + 17, K.fg, 12, "left");
+        say(x, WD["mp.measured"] + " " + p.measured + " MeV", TX + 12, Y + 33, K.fg, 12, "left");
+        say(x, WD["mp.off_by"] + " " + p.off + " · 10⁻⁵, " + (p.inside ? WD["mp.within"] : p.errors_off + " " + WD["mp.errors"]), TX + 12, Y + 49, p.inside ? K.shown : K.hid, 12, "left");
+      } else say(x, WD["mp.put_in"] + ": " + p.measured + " MeV, " + WD["mp.measured"], TX + 12, Y + 17, K.muted, 12, "left");
+    });
+    window.__mpContent.wheel = { lit: lit, own: own && own.phase };
+    const p = W.places[lit];
+    live("mp-read-wheel", "tick " + tickNow() + " · k = " + lit + ": " + word(p.name) + " · 1 + √2 cos(δ + 2πk/3) = " + p.height.toFixed(4) + " · " + said);
+  }
+
+  // the three numbers over the second loop: a chart of three signed columns for each particle, one colour a column
+  function drawThrees() {
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-threes"), (W) => (W >= 700 ? 220 : 480)), H = D.threes, wide = w >= 700, lit = st.T % H.whole.three.length;
+    const j = H.of_root[st.root], own = j === null ? null : H.own[j], plus = (s) => (String(s)[0] === "-" || s === "0" ? fstr(s) : "+" + s);
+    const step = wide ? w / 7.2 : w / 4, u = wide ? Math.min(21, step * 0.155) : 15, sp = u * 4 / 3;
+    const chart = (cx, cy, it, top, framed) => {
+      if (framed) { x.strokeStyle = K.me; x.lineWidth = 2; x.strokeRect(cx - 2 * sp + 4, cy - 2 * u - 7, 4 * sp - 8, 4 * u + 32); }
+      x.fillStyle = K.fg; x.globalAlpha = 0.09; x.fillRect(cx + (lit - 1) * sp - sp / 2, cy - 2 * u - 4, sp, 4 * u + 26); x.globalAlpha = 1;
+      x.strokeStyle = K.muted; x.lineWidth = 1; x.beginPath(); x.moveTo(cx - 1.6 * sp, cy); x.lineTo(cx + 1.6 * sp, cy); x.stroke();
+      it.three.forEach((v, k) => {
+        const mx = cx + (k - 1) * sp;
+        x.fillStyle = bitCol(v, K);
+        for (let i = 0; i < Math.abs(v); i++) x.fillRect(mx - u / 2, v > 0 ? cy - (i + 1) * u + 1 : cy + i * u + 1, u, u - 2);
+        say(x, sgn(v), mx, cy + 2 * u + 17, K.fg, 13, "center", k === lit);
+      });
+      top.forEach((s, k) => say(x, s, cx, cy - 2 * u - 12 - 15 * (top.length - 1 - k), k ? K.muted : K.fg, k ? 11 : 12.5, "center", !k));
+      say(x, WD["mp.charge"] + " " + plus(it.charge), cx, cy + 2 * u + 38, K.muted, 11.5, "center");
+    };
+    const same = (it) => own !== null && own.kind === it.kind && !own.turned && own.three.join() === it.three.join();
+    const T = H.terms, col = (k) => WD["mp.colour"] + " " + (k + 1);
+    const names = [[word("up"), col(0)], [word("up"), col(1)], [word("down"), col(2)], [word("electron"), " "]];
+    const op = (s, X, Y) => say(x, s, X, Y + 6, K.fg, 20, "center", true);
+    const mine = (cx, cy) => {
+      const top = [own ? word(own.kind) : D.multiplets[st.mult].label, own ? (own.turned ? WD["mp.turned_over"] : " ") : WD["mp.no_three"]];
+      if (own) chart(cx, cy, own, top, true);
+      else { say(x, top[0], cx, cy - 4, K.fg, 12.5, "center", true); say(x, top[1], cx, cy + 14, K.muted, 11.5, "center"); }
+    };
+    if (wide) {
+      const cy = h / 2 - 2, cx = (k) => step * (k + 0.55);
+      say(x, WD["mp.chosen"], cx(0), 16, K.muted, 11.5, "center", true);
+      mine(cx(0), cy);
+      x.strokeStyle = K.rule; x.lineWidth = 1; x.beginPath(); x.moveTo(step * 1.06, 10); x.lineTo(step * 1.06, h - 10); x.stroke();
+      const items = [...T.slice(0, 3).map((it, k) => [it, names[k]]), [H.proton, [word("proton"), " "]], [T[3], names[3]], [H.whole, [word("nought"), " "]]];
+      items.forEach(([it, top], k) => chart(cx(k + 1), cy, it, top, same(it)));
+      ["+", "+", "=", "+", "="].forEach((s, k) => op(s, (cx(k + 1) + cx(k + 2)) / 2, cy));
+    } else {
+      const row = h / 3, cy = (k) => row * k + row / 2 - 1, cx = (k) => step * (k + 0.5);
+      say(x, WD["mp.chosen"], 4, 16, K.muted, 11.5, "left", true); mine(cx(1.5), cy(0));
+      T.slice(0, 3).forEach((it, k) => chart(cx(k), cy(1), it, names[k], same(it))); chart(cx(3), cy(1), H.proton, [word("proton"), " "], false);
+      ["+", "+", "="].forEach((s, k) => op(s, (cx(k) + cx(k + 1)) / 2, cy(1)));
+      const c3 = (k) => w * (k + 0.5) / 3;
+      chart(c3(0), cy(2), H.proton, [word("proton"), " "], false); chart(c3(1), cy(2), T[3], names[3], same(T[3])); chart(c3(2), cy(2), H.whole, [word("nought"), " "], false);
+      ["+", "="].forEach((s, k) => op(s, (c3(k) + c3(k + 1)) / 2, cy(2)));
+    }
+    window.__mpContent.threes = { lit: lit, own: own && own.three };
+    const add = (xs) => xs.map((it, k) => (k ? (it.three[lit] < 0 ? "− " : "+ ") + Math.abs(it.three[lit]) : fstr(it.three[lit]))).join(" ");
+    live("mp-read-threes", "tick " + (st.T % H.loop) + " / " + H.loop + " · " + col(lit) + ": " + add(T.slice(0, 3)) + " = " + fstr(H.proton.three[lit])
+      + " · " + add([H.proton, T[3]]) + " = " + fstr(H.whole.three[lit]) + (own ? " · " + WD["mp.chosen"] + ": (" + own.three.map(fstr).join(", ") + ")" : ""));
+  }
+
   // ---------- layer 3: the walk of spacetime, one step a tick, twelve steps, then again ----------
   function drawWalk() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-walk")), WKD = D.walk, T = st.T;
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-walk"), (W) => (W >= 600 ? 470 : 390)), WKD = D.walk, T = st.T;
     const s = st.run ? T % (WKD.steps + 1) : WKD.steps, fr = WKD.frames[s], yaw = 0.5 + 2 * Math.PI * (T + (st.run ? easeIn() : 1)) / D.spacetime.ticks;
-    const sc = Math.min(w, h) * 0.4 / (WKD.steps / 2 + 0.6), cx = w / 2, cy = h / 2 + 6;
+    const sc = Math.min(w, h) * 0.35 / (WKD.steps / 2 + 0.6), cx = w / 2, cy = h / 2 + 6;
     const P = (v) => { const r = rot([v[0] / 2, v[2] / 2, v[1] / 2], yaw, 0.38); return [cx + r[0] * sc, cy - r[1] * sc, r[2]]; };
     // the cube the twelve steps can reach, and the four links' directions (+-1/2, +-1/2, +-1/2) of E12's place
     const m = WKD.steps, cub = [[-m, -m, -m], [m, -m, -m], [m, m, -m], [-m, m, -m], [-m, -m, m], [m, -m, m], [m, m, m], [-m, m, m]];
@@ -789,7 +1017,7 @@
   }
   window.__mpStages = { at: stageAt, drawn: null };
   function drawStages() {
-    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stages")), SG = D.stages;
+    const K = PAL(), [x, w, h] = fit(document.getElementById("mp-c-stages"), (W) => (W >= 700 ? 540 : 920)), SG = D.stages;
     // one kind a tick of the one clock, so the page's Speed sets the pace; within the tick B's body and the shared
     // slice move out from the origin and our space turns on
     const tick = st.T + st.Y * D.spacetime.ticks, k0 = stageAt(tick), hold = st.within;
@@ -905,14 +1133,14 @@
     live("mp-read-stages", "tick " + tick + " · B = {" + B.links.map((j) => "n" + (j + 1)).join(", ") + "} · " + B.shared + " shared with A: " + slice + " · v = " + B.v_str + " · overlap " + B.overlap + " · P_A T_B = (" + B.on_ours.join(", ") + ") · ⟨v, v⟩ = " + fstr(B.vv) + " · " + B.reading);
   }
 
-  const PANEL_DRAW = { coxeter: drawCoxeter, coil: drawCoil, modulation: drawModulation, projection: drawProjection, stack: drawStack,
+  const PANEL_DRAW = { coxeter: drawCoxeter, coil: drawCoil, counted: drawCounted, wheel: drawWheel, threes: drawThrees, modulation: drawModulation, projection: drawProjection, stack: drawStack,
     screen: drawScreen, depth: drawDepth, demodulation: drawDemodulation, walk: drawWalk, stages: drawStages };
   const onScreen = new Set(Object.keys(PANEL_DRAW));
   if (typeof IntersectionObserver === "function") {     // while playing, only the panels in view are redrawn
     const io = new IntersectionObserver((es) => es.forEach((e) => { const k = e.target.id.replace("mp-c-", ""); if (e.isIntersecting) onScreen.add(k); else onScreen.delete(k); }));
     Object.keys(PANEL_DRAW).forEach((k) => io.observe(document.getElementById("mp-c-" + k)));
   }
-  function drawPanels(all) { Object.keys(PANEL_DRAW).forEach((k) => { if (all || onScreen.has(k)) PANEL_DRAW[k](); }); }
+  function drawPanels(all) { Object.keys(PANEL_DRAW).forEach((k) => { if ((all || onScreen.has(k)) && document.getElementById("mp-c-" + k).clientWidth) PANEL_DRAW[k](); }); }      // a hidden panel has no width: nothing to draw
 
   // ---------- controls ----------
   const play = document.getElementById("mp-play");

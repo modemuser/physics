@@ -317,7 +317,7 @@ COUNT_HOMES = {"math/counts.py", "math/alphabet.py"}                    # where 
 
 def typed_counts_in_source(source: str) -> list[tuple[int, str]]:
     """The literals of one module's source that type a named count (30, 120, 240, 248, as int or float, with either
-    sign) or the chronon's i (1j, written alphabet.i()), as (line, text). Numerics settings (by name, as in the rule
+    sign) or the chronon's i in any size (1j, 2j; written alphabet.i()), as (line, text). Numerics settings (by name, as in the rule
     above) and lines with a `# number: <reason>` marker pass: a 30 of another meaning (thirty digits, iron-56's thirty
     neutrons) says so on its line. 0j, numpy's complex zero, is no i."""
     tree = ast.parse(source)
@@ -334,7 +334,7 @@ def typed_counts_in_source(source: str) -> list[tuple[int, str]]:
             return
         if isinstance(node, ast.Constant) and type(node.value) in (int, float, complex):
             v = node.value
-            typed = abs(v.imag) == 1 and v.real == 0 if isinstance(v, complex) else abs(v) in NAMED_COUNTS
+            typed = v.imag != 0 if isinstance(v, complex) else abs(v) in NAMED_COUNTS
             if typed and not marked(node):
                 hits.append((node.lineno, ast.unparse(node)))
             return
@@ -372,14 +372,15 @@ def test_typed_counts_rule_on_examples() -> None:
         "F = 0j + x",                               # numpy's complex zero: no i
         "G = sp.N(v, 30)  # number: thirty digits for sympy",
         "H = f(x, n_steps=240)",                    # numerics keyword
+        "I = np.exp(2j * x)",                       # the i inside a doubled one, typed
         "K = 31",                                   # not a named count (test_no_new_bare_numbers sees it)
     ])
-    assert [t for _, t in typed_counts_in_source(src)] == ["30", "240", "248.0", "120", "1j"]
+    assert [t for _, t in typed_counts_in_source(src)] == ["30", "240", "248.0", "120", "1j", "2j"]
 
 
 def test_module_code_types_no_named_count() -> None:
     """Module code writes the day, the year, the roots and the dimension by name (physics.math.counts) and the chronon's i as
-    alphabet.i(): no 30, 120, 240, 248 or 1j outside counts.py, alphabet.py, config.py and the data modules."""
+    alphabet.i(): no 30, 120, 240, 248 or typed i (1j, 2j) outside counts.py, alphabet.py, config.py and the data modules."""
     found = typed_counts()
     msg = [f"{rel}:{line} {text}  (write {NAMED_COUNTS.get(abs(int(complex(text).real)) if 'j' not in text else 0, 'alphabet.i()')})"
            for rel, hits in sorted(found.items()) for line, text in hits]

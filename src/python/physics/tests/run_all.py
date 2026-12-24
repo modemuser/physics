@@ -39,13 +39,28 @@ import traceback
 from collections import Counter
 from types import ModuleType
 import functools
-from typing import TYPE_CHECKING, Any, Callable, Sequence, cast
+import importlib
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Callable, Iterable, Sequence, cast
 
 from physics import config
 from . import registry
 
 if TYPE_CHECKING:
     MODULES: tuple[tuple[str, ModuleType], ...]
+
+
+def _not_listed(listed: Iterable[ModuleType]) -> tuple[tuple[str, ModuleType], ...]:
+    """every other tests/**/test_*.py, in the order of its path: a new test file is in the suite without an entry below"""
+    here = Path(__file__).resolve().parent
+    have = {m.__name__ for m in listed}
+    out = []
+    for p in sorted(here.rglob("test_*.py")):
+        rel = p.relative_to(here).with_suffix("")
+        name = ".".join((__package__ or "physics.tests", *rel.parts))
+        if name not in have:
+            out.append(("/".join((*rel.parts[:-1], rel.name.removeprefix("test_"))), importlib.import_module(name)))
+    return tuple(out)
 
 
 @functools.lru_cache(maxsize=1)
@@ -203,7 +218,7 @@ def _load_modules() -> tuple[tuple[str, ModuleType], ...]:
     from .modem.projection import test_screening_targets
     from .laws import test_established_reached
     # the run order: the textbook view first (its labels are read by main), then the package's ladder, folder by folder
-    return (
+    listed: tuple[tuple[str, ModuleType], ...] = (
         ("paper", test_paper), ("cheat sheet", test_cheatsheet), ("paper sheets", test_paper_sheets), ("site status", test_site_status), ("established", test_established), ("established/atomic_nuclear", test_est_atomic_nuclear), ("established/cosmology", test_est_cosmology), ("established/electromagnetism", test_est_electromagnetism), ("established/gauge", test_est_gauge), ("established/generations", test_est_generations), ("established/gravitation", test_est_gravitation), ("established/matter", test_est_matter), ("established/particles", test_est_particles), ("established/quantum", test_est_quantum), ("established/spacetime", test_est_spacetime), ("established/thermodynamics", test_est_thermodynamics), ("laws", test_laws), ("edge cases", test_edge_cases), ("views of the basics", test_views_of_the_basics),
         ("scoreboard", test_scoreboard),
         ("config", test_config), ("universe count", test_universe_count), ("machine/universe count", test_universe_count_machine), ("observer/universe count", test_universe_count_observer), ("ansatze", test_ansatze), ("cache", test_cache), ("order in use", test_order_in_use), ("order sweep", test_order_sweep), ("alphabet", test_alphabet), ("machine/alphabet", test_alphabet_machine), ("modem/alphabet", test_alphabet_modem), ("observer/alphabet", test_alphabet_observer), ("counts", test_counts), ("machine/counts", test_counts_machine), ("modem/counts", test_counts_modem), ("observer/counts", test_counts_observer), ("turn", test_turn), ("machine/turn", test_turn_machine), ("modem/turn", test_turn_modem), ("observer/turn", test_turn_observer), ("targets", test_targets), ("abstract", test_abstract), ("one text", test_one_text), ("introductions", test_introductions), ("procedure", test_procedure), ("commit tool", test_commit_tool), ("touched", test_touched), ("labels", test_labels), ("textbook labels", test_textbook_labels), ("objects", test_objects),
@@ -273,6 +288,7 @@ def _load_modules() -> tuple[tuple[str, ModuleType], ...]:
         ("se rescue relations", test_se_rescue_relations),
         ("run all", test_run_all),
     )
+    return listed + _not_listed(m for _, m in listed)
 
 
 def __getattr__(name: str) -> Any:

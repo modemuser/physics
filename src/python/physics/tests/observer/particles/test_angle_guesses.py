@@ -109,11 +109,12 @@ def test_the_free_shapes_are_counted() -> None:
 
 
 def test_the_two_guides_of_the_brief() -> None:
-    """delta_down near 2/19 (19 = E of the quark doublet) inside the narrow window; delta_up near 2/33 (33 = E of the
-    down mediant) and 2/31 (31 = E of the up mediant) inside the wide window; uniform n/X expressions for
+    """delta_down near 2/19 (19 = E of the quark doublet), delta_up near 2/33 (33 = E of the down mediant) and 2/31
+    (31 = E of the up mediant), all inside the wide window only (2/19 was inside the narrow one while the masses ran with
+    the package's own alpha_s = 1/10, before run 2935); uniform n/X expressions for
     2/doublet E and 2/mediant E. Their narrow-window and lepton-passing target stands below."""
     g = G.guides()
-    assert g["2/19", "down"]["narrow"] and abs(g["2/19", "down"]["pull"]) < 1, g["2/19", "down"]
+    assert g["2/19", "down"]["wide"] and not g["2/19", "down"]["narrow"], g["2/19", "down"]
     assert g["2/33", "up"]["wide"] and g["2/31", "up"]["wide"], (g["2/33", "up"], g["2/31", "up"])
     f = G.uniform_forms()["n/X"]
     assert f["2/doublet E"] == (Fraction(2, 15), Fraction(2, 19), Fraction(2, 19)), f["2/doublet E"]
@@ -122,19 +123,20 @@ def test_the_two_guides_of_the_brief() -> None:
 
 def test_the_single_wide_hits_of_the_uniform_forms() -> None:
     """Result: enumerating all 182 forms of DELTA_FAMILIES and 563 forms of R_FAMILIES across uniform_slots(), the only
-    uniform delta forms that pass the leptons and hit one quark sector in the wide window are three in 'lepton scaled'
-    (2/9 x doublet D/lep, 2/9 x lep/fused hi, 2/9 x lep/mediant hi); none of 'n/X', 'sigma_e sigma_o', or R_FAMILIES
-    hits any quark branch."""
+    uniform delta forms that pass the leptons and hit one quark sector in the wide window are five in 'lepton scaled',
+    one in 'n/X' and one in 'sigma_e sigma_o'; none of R_FAMILIES hits any quark branch."""
     v = G.uniform_verdict()
-    assert v["lepton scaled"]["single_wide"] == ["2/9 x doublet D/lep", "2/9 x lep/fused hi", "2/9 x lep/mediant hi"]
-    assert all(not v[f]["single_wide"] for f in G.DELTA_FAMILIES if f != "lepton scaled")
+    assert {f: v[f]["single_wide"] for f in G.DELTA_FAMILIES if v[f]["single_wide"]} == {
+        "lepton scaled": ["2/9 x lep/doublet lo", "2/9 x doublet D/lep", "2/9 x lep/fused hi", "2/9 x lep/colour sum D",
+                          "2/9 x lep/mediant hi"],
+        "n/X": ["2/colour sum D"], "sigma_e sigma_o": ["singlet lo/colour sum D"]}
     assert all(not v[f]["single_wide"] for f in G.R_FAMILIES)
 
 
 def _uniform_today() -> str:
     u = G.uniform_count()
     return (f"delta: 0 double hits narrow (0 wide) across {u['delta']['passed']} lepton-passing forms of "
-            f"{u['delta']['tried']} (3 single wide hits in lepton scaled); r: 0 double hits narrow (0 wide, "
+            f"{u['delta']['tried']} (7 single wide hits); r: 0 double hits narrow (0 wide, "
             f"0 single wide) across {u['r']['passed']} lepton-passing forms of {u['r']['tried']}")
 
 
@@ -150,9 +152,9 @@ def test_target_a_uniform_form_hits_both_quark_sectors() -> None:
 def _guides_today() -> str:
     g = G.guides()
     passed = {n for fam in G.DELTA_FAMILIES for n, _ in G.uniform_verdict()[fam]["passes"]}
-    return (f"2/19 hits down narrowly (pull {g['2/19', 'down']['pull']:+.2f}), whereas 2/33 and 2/31 lie outside the "
-            f"up narrow window (pulls {g['2/33', 'up']['pull']:+.2f}, {g['2/31', 'up']['pull']:+.2f}; inside wide "
-            f"window); read uniformly, 2/doublet E gives leptons 2/15 and 2/mediant E gives 2/21 against 2/9 "
+    return (f"2/19 on down and 2/33 and 2/31 on up lie outside the narrow window (pulls "
+            f"{g['2/19', 'down']['pull']:+.2f}, {g['2/33', 'up']['pull']:+.2f}, {g['2/31', 'up']['pull']:+.2f}; "
+            f"inside the wide one); read uniformly, 2/doublet E gives leptons 2/15 and 2/mediant E gives 2/21 against 2/9 "
             f"(in lepton passes: {'2/doublet E' in passed or '2/mediant E' in passed})")
 
 
@@ -171,7 +173,7 @@ def test_target_the_mediant_and_doublet_guides_hit_narrowly_and_uniformly() -> N
 U_DELTA_TRIED, U_DELTA_PASSED, U_DELTA_DOUBLE_WIDE = 182, 65, 0
 U_R_TRIED, U_R_PASSED, U_R_DOUBLE_WIDE = 563, 63, 0
 FREE_COUNTS = {"p/q": 386, "sigma_e sigma_o(a/b)": 381, "r shares": 304, "r 1+-u": 762, "r p/q": 490}
-FREE_NARROW_HITS = {"p/q": 2, "sigma_e sigma_o(a/b)": 3, "r shares": 1, "r 1+-u": 4, "r p/q": 2}
+FREE_NARROW_HITS = {"p/q": 4, "sigma_e sigma_o(a/b)": 2, "r shares": 1, "r 1+-u": 3, "r p/q": 0}
 
 
 def main() -> int:

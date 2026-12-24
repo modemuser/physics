@@ -1,0 +1,458 @@
+% 4-quantum: the article's section 4, unfolding paper/letter/4-quantum.tex with the derivations (15 Dec).
+% Every equation is the one the package runs. Tests: quantum/test_born.py (ONE-111), quantum/test_singlet.py
+% (ONE-414), light/test_fock.py (ONE-415), laws/test_laws.py (CRY-064, 088, 089, 090, 093, 096, 097, 098, 100,
+% 102, 161, 169, 171), laws/test_established.py (H-010, H-011, H-079), atoms/test_feynman_kac.py (ONE-026),
+% light/test_kernel.py (CRY-2071), atoms/test_binding.py (ONE-258), quantum/test_gravity_entangles.py (ONE-398),
+% modem/screen/test_feynman.py (ONE-509), particles/test_anomalous_moment.py (ONE-396, ONE-397).
+% Cadence (18 Dec): short prose under run-in heads, the symbols in displayed equations; every claim, number, mark and
+% citation of the earlier text kept.
+\section{Quantum}\label{sec:quantum}
+
+Read at a meeting, the modem gives Born's rule and the singlet's correlation, minus the dot product of the two directions read. Fock's projection of momentum space gives hydrogen's levels, a charged line's signed histories are summed exactly as one matrix power, and the walk on the four links of section~\ref{sec:modem} has Dirac's and Schr\"odinger's equations as its limits. This section derives each in turn.
+
+Four things are put in on the way, each named where it enters and counted once: that the observer's directions are continuous, one $i$ for all walkers, the reading direction as the Hopf image of the reading chronon, and that both outcomes of a pair are read where the two meet. For hydrogen the strength of the attraction and the mass are put in; the shape of the attraction, Coulomb's $1/r$, is found.
+
+\subsection{Born's rule from the frames of \texorpdfstring{$E_8$}{E8}}
+
+\paragraph{Only squares survive the tick.} Take the Cartan matrix $C$ of $E_8$ and its Cholesky factor. A vector given by its root coordinates gets orthonormal coordinates, and the tick acts on root coordinates by a matrix $T$ of whole numbers that keeps the form:
+\[
+C = LL^{T}, \qquad x = L^{T}c, \qquad |x|^2 = c^{T}Cc, \qquad T^{T}CT = C .
+\]
+In orthonormal coordinates the tick is an orthogonal map of the eight dimensions,
+\[
+O = L^{T}\,T\,L^{-T}, \qquad O^{T}O = L^{-1}\,T^{T}CT\,L^{-T} = L^{-1}C\,L^{-T} = 1 .
+\]
+It keeps the sum of the squares of the coordinates. Since it is not a signed permutation of the axes, it keeps no other power sum: the package checks four powers on a random state, and one tick changes each \mk{C ONE-111},
+\[
+\sum_i x_i^2 \ \text{kept}, \qquad \sum_i |x_i|^p \ \text{changed for } p = 1, \tfrac32, 3, 4 .
+\]
+Whatever the stage keeps from tick to tick is therefore a function of squares. Which function, $E_8$ says.
+
+\paragraph{The frames of $E_8$.} The 240 roots lie on 120 lines, a root and its opposite on one line. A complete set of outcomes on these lines is a \emph{basis}: eight lines at right angles to one another. There are 2025 bases \mk{C ONE-111}. A reading gives each line a share. The first premise of section~\ref{sec:tick}, that shares add to one, read on a basis, is
+\[
+\sum_{L \in F} f(L) = 1 \qquad \text{for every basis } F ,
+\]
+with $f(L)$ the share of the line $L$.
+
+\paragraph{Quadratic forms.} Every quadratic form gives such a reading: take a symmetric matrix and read each line by its value on the line's unit vector. A basis is an orthonormal basis, so the sum over any basis is the trace:
+\[
+f(L) = e_L^{T}Me_L, \qquad \sum_{L \in F} e_L^{T}Me_L = \operatorname{tr} M .
+\]
+So the 36 symmetric $8 \times 8$ matrices give readings with the same sum over every basis, and 36 independent ones: the map from a matrix to its values on the 120 lines has rank 36.
+
+\paragraph{Gleason on 120 lines.} The converse is a count. Let $A$ be the incidence matrix of the 2025 bases and the 120 lines. The readings whose sums over every basis agree on one total form a space whose dimension is set by a rank; the sums over a basis have rank 85, and
+\[
+Af = c\,\mathbf 1 : \qquad \dim = 121 - \operatorname{rank}[A, -\mathbf 1] = 121 - 85 = 36
+\]
+\mk{L CRY-096; C ONE-111}. The quadratic forms already fill it. Every reading of the lines whose frame sums agree is therefore
+\[
+f(L) = e_L^{T}Me_L, \qquad \sum_{L \in F} f(L) = \operatorname{tr} M = 1 ,
+\]
+which is Gleason's theorem~\cite{gleason1957} on $E_8$'s own lines. The directions along which a reading can move with every sum over a basis held form a space of dimension $120 - 85 = 35$, the traceless symmetric matrices \mk{L CRY-096}.
+
+\paragraph{The certainty gap.} A state, a unit vector $\Psi$, should be read as itself: certain on its own line and never below nothing. Is that enough to force the reading $\Psi\Psi^{T}$? On the lattice's lines it is not. For a set $S$ of lines, the gap is the largest departure, in the operator norm, of an allowed reading from the one that gives every direction the share of its overlap squared:
+\[
+g(S) = \max\Big\{\, \|M - \Psi\Psi^{T}\| \ :\ M = M^{T},\ \operatorname{tr} M = 1,\ \Psi^{T}M\Psi = 1,\ r^{T}Mr \ge 0 \text{ for all } r \in S \,\Big\} .
+\]
+The norm does not depend on the coordinates. The gap is the same for every root line taken as the state, and unchanged when the lines and the state are turned together. On the shells of the lattice \mk{C ONE-111},
+\[
+g(\text{roots}) = \tfrac12, \qquad g(\text{roots} \cup \text{shell } 2) = \tfrac{1}{2\sqrt3}, \qquad g(\text{roots} \cup \text{shells } 2, 3) = \tfrac{1}{2\sqrt7},
+\]
+shell 2 being the lines of the lattice vectors of norm 4 and shell 3 those of norm 6. The gap narrows, and on these shells it does not close.
+
+% abstract: Born's rule
+\paragraph{In every direction it closes.} If the reading is never below nothing in any direction of the observer, its eigenvalues are never below nothing and add to one, and the state's certainty leaves room for one eigenvalue only:
+\[
+r^{T}Mr \ge 0 \ \text{for all } r \;\Longrightarrow\; \lambda_i \ge 0,\ \ \sum_i\lambda_i = 1, \qquad 1 = \Psi^{T}M\Psi = \sum_i \lambda_i\,(v_i\cdot\Psi)^2 \le \max_i \lambda_i \le 1 ,
+\]
+with $v_i$ the eigenvectors. So one eigenvalue is one, its eigenvector is the state, and the reading is $\Psi\Psi^{T}$. That is Born's rule~\cite{born1926},
+\[
+p(\Psi \to \Psi') = (\Psi'\cdot\Psi)^2 = |\langle \Psi' | \Psi \rangle|^2 \qquad \mk{C ONE-111}.
+\]
+The counted stage forces the square; the observer's continuum of directions forces the state to be read as itself. That the observer's directions are continuous is an ansatz of the ledger \mk{P CRY-2030}.
+
+\paragraph{Squares and interference.} With shares that are squares of amplitudes adding linearly, interference stops at second order. For three slits, with $P_S$ the share when the slits in $S$ are open, the terms of second and third order are
+\[
+I_2 = P_{12} - P_1 - P_2, \qquad I_3 = P_{123} - P_{12} - P_{13} - P_{23} + P_1 + P_2 + P_3 .
+\]
+A square of summed amplitudes expands into pairs only, so the third-order term vanishes while the second survives. With fourth powers in place of squares it would not vanish:
+\begin{gather*}
+P = |a_1 + a_2 + a_3|^2:\ \ I_3 = 0,\ \ I_2 = 2\operatorname{Re}(a_1\bar a_2); \\
+P = (a_1 + a_2 + a_3)^4:\ \ I_3 = 12\,a_1a_2a_3(a_1 + a_2 + a_3),
+\end{gather*}
+the last for real amplitudes. On the net, three cuts of a state walked three ticks by the tick's own matrix give no third-order term \mk{L CRY-161}. This is Sorkin's three-slit test~\cite{sorkin1994}.
+
+\paragraph{The double slit.} The double slit is the second-order term on the net. Cut the tick's state $g$ to a set $S$ of links and walk it $m$ ticks. For two disjoint slits the amplitudes add, and the share has a cross term,
+\[
+A_S = K^m(g\,\mathbf 1_S), \qquad A_{12} = A_1 + A_2, \qquad A_{12}^2 = A_1^2 + A_2^2 + 2A_1A_2 ,
+\]
+which is negative at some links and positive at others \mk{L CRY-169}.
+
+\subsection{The singlet's correlation}
+
+\paragraph{The chronon's tables.} Read as amplitudes, the chronon of section~\ref{sec:modem} is a quaternion with Hamilton's product. Its left and right products by the units are $4 \times 4$ tables of whole numbers:
+\[
+q = q_0 + q_1e_x + q_2e_y + q_3e_z, \qquad L(p)\,q = pq, \qquad R(p)\,q = qp, \qquad p = 1, e_x, e_y, e_z .
+\]
+For a unit chronon both tables are orthogonal. For a unit pure one both square to minus one and are antisymmetric. Every left table commutes with every right one.
+
+\paragraph{The Hopf square is the reading direction.} Hopf's square~\cite{hopf1931} takes a chronon to a direction of space, and its first component is the modem's coordinate:
+\[
+h(q) = \operatorname{Im}\big(\bar q\, e_x\, q\big), \qquad |h(q)| = |q|^2, \qquad h_x = (q_0^2 + q_1^2) - (q_2^2 + q_3^2) = \omega - \alpha = u .
+\]
+Written as two complex numbers, a chronon has the shares as their squared sizes:
+\[
+q = (q_0 + q_1 e_x) + (q_2 + q_3 e_x)\,e_y, \qquad |q_0 + q_1e_x|^2 = \omega, \qquad |q_2 + q_3e_x|^2 = \alpha .
+\]
+On whole numbers the square is exact, $h(1) = e_x$ and $h(e_y) = -e_x$ \mk{C ONE-414}.
+
+\paragraph{The reading along a direction.} The reading along a unit direction $n$ of space is a table built from the left product by $e_x$ and the right product by $n$. These two are antisymmetric and commute, so the reading is symmetric and squares to one:
+\begin{gather*}
+A_n = -\,L(e_x)\,R(n), \\
+A_n^{T} = -R(n)^{T}L(e_x)^{T} = -R(n)L(e_x) = A_n, \qquad A_n^2 = L(e_x)^2R(n)^2 = 1 .
+\end{gather*}
+Its mean on a chronon is the Hopf square along the direction. With the inner product of two chronons the real part of the one's conjugate times the other, and with the pure chronon $v = \bar q e_x q$,
+\[
+\langle q, p\rangle = \operatorname{Re}(\bar q p): \qquad \langle q, A_n q\rangle = -\operatorname{Re}\big(\bar q\, e_x\, q\, n\big) = -\operatorname{Re}(v\,n) = v\cdot n = h(q)\cdot n .
+\]
+A turn of the chronon by a unit chronon $g$ turns the Hopf square, and the reading with it:
+\[
+q \mapsto q\bar g: \qquad h \mapsto g\,h\,\bar g, \qquad R(\bar g)^{T}A_n R(\bar g) = A_{\bar g n g} .
+\]
+The map is two to one: a turn of the sphere by an angle is a turn of the chronon by half of it \mk{C ONE-414}.
+
+\paragraph{The pair at a meeting.} Two chronons meet in an event of two, whose difference channel is
+\[
+D(q_1, q_2) = \tfrac{1}{\sqrt2}\,\big(q_1\otimes q_2 - q_2\otimes q_1\big) .
+\]
+We take it on the chronons $1$ and $e_y$, the two parts of the complex form. One $i$ for all walkers says that the two chronons share the chronon's $i = e_x$. The pair is kept where the two agree on it, which is the image of the real difference channel under one projection:
+\begin{gather*}
+\big(L(e_x)\otimes 1\big)\,D = \big(1\otimes L(e_x)\big)\,D \\
+\iff \big(L(e_x)\otimes L(e_x)\big)D = -D, \\
+\tfrac12\big(1 - L(e_x)\otimes L(e_x)\big)\,\big(1\otimes e_y - e_y\otimes 1\big) .
+\end{gather*}
+In whole halves the pair is a unit vector, antisymmetric under the swap of the two chronons and unchanged when both are turned by one unit chronon \mk{C ONE-414}:
+\[
+D = \tfrac12\,\big(1\otimes e_y - e_y\otimes 1 + e_z\otimes e_x - e_x\otimes e_z\big), \qquad |D| = 1, \qquad \big(R(\bar g)\otimes R(\bar g)\big)D = D .
+\]
+It singles out no direction.
+
+% abstract: the correlation -a.b
+\paragraph{The correlation.} Read along $a$ at one end and $b$ at the other by Born's rule as a quadratic form, with the projections on the two outcomes,
+\begin{gather*}
+\Pi_n^{x} = \tfrac12\,(1 + x A_n), \quad x = \pm1, \\
+P(x, y\,|\,a, b) = \big\langle D,\ (\Pi_a^{x}\otimes\Pi_b^{y})\,D\big\rangle = \tfrac14\Big(1 + x\,\langle A_a\otimes 1\rangle + y\,\langle 1\otimes A_b\rangle + xy\,\langle A_a\otimes A_b\rangle\Big),
+\end{gather*}
+the means taken in the pair. The pair is unchanged by every common turn and the readings turn with it. So the mean at one end is a vector unchanged by every rotation of space, hence nought, and the mean at both ends is a bilinear form unchanged by every rotation, hence a multiple of the dot product. On the pair each outcome comes with its opposite, which sets the multiple:
+\[
+\langle A_a\otimes 1\rangle = 0, \qquad \langle A_a\otimes A_b\rangle = c\,a\cdot b, \qquad (A_a\otimes A_a)\,D = -D \ \Longrightarrow\ c = -1 .
+\]
+So, for every pair of directions \mk{C ONE-414},
+\[
+P(x, y\,|\,a, b) = \frac{1 - xy\,a\cdot b}{4}, \qquad P(x\,|\,a) = \tfrac12, \qquad E(a, b) = \sum_{x,y} xy\,P(x, y\,|\,a, b) = -\,a\cdot b .
+\]
+This is Bell's correlation for the singlet~\cite{bell1964}.
+
+\paragraph{Chronon by chronon.} The same law holds for single chronons, as an exact polynomial identity. For any two chronons read as they are, the overlap with the pair, taken in the complex form, is
+\[
+\big|\langle q_A\otimes q_B,\ D\rangle\big|^2 = \tfrac14\Big(|q_A|^2|q_B|^2 - h(q_A)\cdot h(q_B)\Big),
+\qquad h(q_A) = x\,a,\ \ h(q_B) = y\,b:\ \ \frac{1 - xy\,a\cdot b}{4}
+\]
+for unit chronons \mk{C ONE-414}. What is read at the meeting is the dot product of the two Hopf squares.
+
+\paragraph{CHSH and Tsirelson's bound.} Two directions at each end, at the angles that matter most, give
+\begin{gather*}
+a = e_x,\ \ a' = e_z,\ \ b, b' = -\frac{e_x \pm e_z}{\sqrt2}: \\
+S = E(a, b) + E(a, b') + E(a', b) - E(a', b') = 4\cdot\tfrac{1}{\sqrt2} = 2\sqrt2 \qquad \mk{C ONE-414}.
+\end{gather*}
+No four symmetric involutions, two at one end and two at the other, do better on any pair. The square of their sum is four less a product of commutators, whose norm is at most eight:
+\[
+\mathcal S = A\otimes(B + B') + A'\otimes(B - B'), \qquad \mathcal S^2 = 4 - [A, A']\otimes[B, B'], \qquad |S| \le 2\sqrt2 ,
+\]
+Tsirelson's bound~\cite{clauser1969,tsirelson1980} \mk{L CRY-097}. If the outcomes were fixed in advance, each $\pm1$, then
+\[
+S = a(b + b') + a'(b - b') = \pm2 ,
+\]
+Bell's local bound, which the pair exceeds \mk{L CRY-740}.
+
+\paragraph{The rebit pair.} The rebit pair, whose correlation is the cosine of twice the difference of the polarisation angles \mk{L CRY-100}, is the same law on the two chronons of the complex form alone. Its reading at an angle is the reading along a direction at twice that angle,
+\[
+A(a) = \cos 2a\,Z + \sin 2a\,JZ = A_{n(a)}, \qquad J = R(e_y), \qquad n(a) = \cos 2a\, e_x + \sin 2a\, e_z ,
+\]
+on that plane, so a polarisation angle is a spin direction at twice the angle, the Hopf square doubling it. Its pair is the difference channel with the first chronon turned by the half turn $J$. With $n'$ the half turn of $n(a)$ about $e_y$,
+\[
+n' : (x, y, z) \mapsto (-x, y, -z), \qquad \cos 2(a - b) = \cos 2a\cos 2b + \sin 2a\sin 2b = -\,n'\cdot n(b),
+\]
+the law $-\,a\cdot b$ read at the doubled angles \mk{C ONE-414}. Tsirelson's settings give the same bound \mk{L CRY-097}:
+\[
+(a, a', b, b') = \big(0, \tfrac\pi4, \tfrac\pi8, -\tfrac\pi8\big): \qquad S = 2\sqrt2 .
+\]
+
+\paragraph{What the correlation rests on.} Two things are put in, each counted once. The first is one $i$ for all walkers \mk{P CRY-857}. Without it the pair is the real difference channel, and the direction off the real circle of the complex form reads nothing:
+\[
+\tfrac{1}{\sqrt2}\,\big(1\otimes e_y - e_y\otimes 1\big): \qquad E(a, b) = -\,a_xb_x - a_zb_z .
+\]
+The second is that a direction of space at $E_{12}$ is the Hopf image of the reading chronon, by the same turn of axes at both ends \mk{P CRY-2037}. With a mirror at the far end the law reads
+\[
+E(a, b) = -\,a_xb_x + a_yb_y - a_zb_z \qquad \mk{C ONE-414}.
+\]
+That both outcomes are read where the two meet, while the far ends only turn what passes, is adopted; we do not derive it \mk{P QUA-089}.
+
+\subsection{No signalling, no cloning, and what the tick keeps}
+
+\paragraph{No signalling.} Nothing done to one half of a pair changes what is read at the other. Let $\Psi$ be any real state on two copies of the links, $A$ any reading on the first copy and $U$ any orthogonal map on the second. Then
+\[
+\big\langle (1\otimes U)\Psi,\ (A\otimes 1)(1\otimes U)\Psi\big\rangle = \big\langle \Psi,\ (A\otimes U^{T}U)\,\Psi\big\rangle = \langle \Psi, (A\otimes 1)\Psi\rangle
+\]
+\mk{L CRY-098}~\cite{ghirardi1980}. The tick is such a map: it is orthogonal for every momentum and every mass angle \mk{L CRY-064}. A reading at the far end, summed over its outcomes, changes nothing either. Its two projections add to one, so the share of each outcome at the near end is one half whatever the far direction \mk{C ONE-414}:
+\[
+\Pi_b^{+} + \Pi_b^{-} = 1 \quad\Longrightarrow\quad \sum_y P(x, y\,|\,a, b) = \tfrac12 .
+\]
+
+\paragraph{No cloning.} No orthogonal map on two copies of the links with a spare register copies every state~\cite{wootters1982,dieks1982}. Suppose one did, for every unit state $x$, with $e$ the blank copy, $s$ the spare register and $g(x)$ a unit vector:
+\[
+U(x\otimes e\otimes s) = x\otimes x\otimes g(x) .
+\]
+Take two unit states whose overlap $c$ lies between nought and one. The map keeps inner products, so
+\[
+c = c^2\,\langle g(x), g(y)\rangle, \qquad \langle g(x), g(y)\rangle = \frac1c > 1 ,
+\]
+which no two unit vectors have \mk{L CRY-102}.
+
+\paragraph{Noether on the step.} The scattering walk's step commutes with every shift of the net and keeps the sum of squares. So for every state $f$ and every number of steps $t$,
+\[
+U_{\rm s}T_a = T_aU_{\rm s}, \quad U_{\rm s}^{T}U_{\rm s} = 1: \qquad
+\big\langle U_{\rm s}^tf,\ T_a\,U_{\rm s}^tf\big\rangle = \big\langle f,\ (U_{\rm s}^{T})^tT_aU_{\rm s}^t f\big\rangle = \langle f, T_a f\rangle ,
+\]
+and the same for every operator that commutes with the step. What commutes with the step is kept: Noether's theorem~\cite{noether1918} on the walk \mk{L CRY-093}.
+
+\subsection{The walk's limits}
+
+\paragraph{Dirac's mass shell.} Section~\ref{sec:modem} gave the walk on the four links. Coupled by the mass angle $m$, its two hands have the law
+\[
+\cos\Omega = \cos m\,\cos\Omega_0 ,
+\]
+so every phase $\Omega_0$ of the massless step becomes a phase $\Omega$ of the massive one. On the band
+\begin{gather*}
+\cos 2\Omega_0 = \cos k_x\cos k_y\cos k_z: \\
+\sin^2\Omega = \sin^2 m + \cos^2 m\,\frac{1 - \cos k_x\cos k_y\cos k_z}{2} \ \longrightarrow\ \Omega^2 = m^2 + \tfrac14|\mathbf k|^2 ,
+\end{gather*}
+Dirac's mass shell, with light at half a cube side a step. The table $K$ that couples the hands and the walk's three turns generate the Clifford algebra of Dirac's matrices~\cite{dirac1928}, $Cl(1,3)$ \mk{L CRY-088}.
+
+\paragraph{Spin one half.} The walk's three turns square to minus one and anticommute. The hop about one axis adds angles and turns $L_y$ by twice its angle:
+\[
+L_x^2 = L_y^2 = L_z^2 = -1, \quad L_xL_y = L_z, \qquad F_x(\beta) = \cos\beta - \sin\beta\,L_x, \qquad F_x(\pi) = -1, \quad F_x(2\pi) = 1 .
+\]
+A full turn of the walker is minus one: spin one half. The projections give Stern and Gerlach's pass chances~\cite{gerlach1922}: the squared cosine of half the angle through two filters at an angle, and a quarter through three filters along $z$, $x$ and $z$ \mk{L CRY-171}.
+
+\paragraph{Klein and Gordon.} In the rule in time the four link momenta, with the momentum $\nu$ along time, are
+\[
+(p_1, p_2, p_3, p_4) = (a + b + c - \nu,\ a - b - c - \nu,\ -a + b - c - \nu,\ -a - b + c - \nu), \qquad \mathbf k = 2(a, b, c),
+\]
+and the walk's law for its frequency $\Omega$ is
+\[
+\cos\Omega = \tfrac14\sum_i\cos p_i = \cos a\cos b\cos c\cos\nu - \sin a\sin b\sin c\sin\nu .
+\]
+Expanded, the right side is one less half the sum of the four squares, plus terms of fourth order. So with $\epsilon \le 1$ the largest link momentum,
+\[
+\cos\Omega = 1 - \tfrac12(a^2 + b^2 + c^2 + \nu^2) + O(\epsilon^4), \qquad
+\big|\,\Omega^2 - (\nu^2 + a^2 + b^2 + c^2)\,\big| \le \tfrac25\,\epsilon^4 ,
+\]
+Klein and Gordon's shell~\cite{klein1926,gordon1926}, with the momentum along time as the mass \mk{L CRY-089}.
+
+\paragraph{Schr\"odinger.} Slow waves obey Schr\"odinger's free equation~\cite{schrodinger1926}. Take a wave of the walk, remove its carrier, and look at what one step does to the envelope:
+\[
+e^{2i\mathbf p\cdot\mathbf x - i\Omega t} = e^{-i\nu t}\,e^{2i\mathbf p\cdot\mathbf x - i(\Omega - \nu)t}, \qquad |\mathbf p|^2 = a^2 + b^2 + c^2, \qquad \Omega - \nu \approx \frac{|\mathbf p|^2}{2\nu} .
+\]
+One step multiplies the envelope by the phase of the difference, so the envelope obeys
+\[
+i\,\partial_t\Psi = -\frac{\Delta\Psi}{8\nu}, \qquad \text{mass } 4\nu ,
+\]
+with the remainder bounded,
+\[
+\Big|\,i\big(e^{-i(\Omega - \nu)} - 1\big) - \frac{|\mathbf p|^2}{2\nu}\Big| \le \frac{|\mathbf p|^4}{8\nu^3} + \frac{\epsilon^4}{5\nu} + \frac{\epsilon^6}{20\nu^3} + \frac{(\Omega - \nu)^2}{2}
+\]
+\mk{L CRY-090}.
+
+\subsection{Fock's sphere and hydrogen's levels}
+
+\paragraph{The attraction: its shape found, its strength put in.} The walk on the four links, summed over its steps, is the net's Green function. With the net's own kernel, the inverse of the net's Laplacian on one place,
+\[
+K = (-\Delta_{\rm net})^{-1}\delta, \qquad G = \pi K, \qquad r\,G(r) \to 1 \quad (r \to \infty),
+\]
+the walk's sum and the kernel agreeing to rounding, an identity; the product of the charges, $q_eq_p = -1$, comes from the roots \mk{D ONE-026}. So Coulomb's $1/r$~\cite{coulomb1785} is the shape of the walk's own kernel: it is found, not borrowed. Its strength is put in, the coupling $k$, together with the body's mass $\mu$. On the net the coupling is set by the Bohr radius in links and the mass of the mass angle, both put in:
+\[
+k = Z\alpha_{\rm em} \ \text{(hydrogen)}, \qquad k = \frac{1}{M a_B}, \qquad M = \tan m .
+\]
+
+\paragraph{The Coulomb equation in momentum space.} A body of mass $\mu$ bound by the attraction obeys, in momentum space,
+\[
+V = -\frac kr: \qquad \Big(\frac{p^2}{2\mu} - E\Big)\,\phi(\mathbf p) = \frac{k}{2\pi^2}\int\frac{\phi(\mathbf p')}{|\mathbf p - \mathbf p'|^2}\,d^3p' ,
+\]
+the kernel being the transform of $1/r$. For a bound level the left side takes one factor:
+\[
+p_0^2 = -2\mu E: \qquad \Big(\frac{p^2}{2\mu} - E\Big)\,\phi = \frac{p_0^2 + p^2}{2\mu}\,\phi .
+\]
+
+% abstract: Fock's sphere
+\paragraph{Fock's projection.} Fock~\cite{fock1935} projects momentum space stereographically onto the unit sphere $S^3$,
+\[
+\xi = \Big(\frac{2p_0\,\mathbf p}{p_0^2 + p^2},\ \frac{p_0^2 - p^2}{p_0^2 + p^2}\Big) = (\vec\xi, \xi_4), \qquad |\xi| = 1 .
+\]
+The projection is conformal: the sphere's metric pulled back is a multiple of the flat one. Hence, exactly,
+\[
+g_{ij} = \Big(\frac{2p_0}{p_0^2 + p^2}\Big)^2\delta_{ij}, \qquad
+|\mathbf p - \mathbf p'|^2 = \frac{(p_0^2 + p^2)(p_0^2 + p'^2)}{4p_0^2}\,|\xi - \xi'|^2, \qquad d^3p = \Big(\frac{p_0^2 + p^2}{2p_0}\Big)^3 d\Omega
+\]
+\mk{C ONE-415}.
+
+\paragraph{The equation on the sphere.} Put both into the right side:
+\begin{align*}
+\frac{k}{2\pi^2}\int\frac{\phi(\mathbf p')\,d^3p'}{|\mathbf p - \mathbf p'|^2}
+&= \frac{k}{2\pi^2}\int\phi(\mathbf p')\,\frac{4p_0^2}{(p_0^2 + p^2)(p_0^2 + p'^2)\,|\xi - \xi'|^2}\,\frac{(p_0^2 + p'^2)^3}{8p_0^3}\,d\Omega' \\
+&= \frac{k}{2p_0\,(p_0^2 + p^2)}\,\frac{1}{2\pi^2}\int\frac{(p_0^2 + p'^2)^2\,\phi(\mathbf p')}{|\xi - \xi'|^2}\,d\Omega' .
+\end{align*}
+Take the wave on the sphere to be the momentum wave times the square of that factor. The left side then carries the same factor, which cancels, and the equation lives on the sphere alone:
+\begin{gather*}
+\Phi(\xi) = (p_0^2 + p^2)^2\,\phi(\mathbf p), \qquad \frac{p_0^2 + p^2}{2\mu}\,\phi = \frac{\Phi}{2\mu\,(p_0^2 + p^2)}, \\
+\Phi = \frac{k\mu}{p_0}\,\mathcal K\Phi, \qquad \mathcal K\Phi(\xi) = \frac{1}{2\pi^2}\int_{S^3}\frac{\Phi(\xi')}{|\xi - \xi'|^2}\,d\Omega' .
+\end{gather*}
+
+\paragraph{The kernel is the sphere's Laplacian.} The kernel depends on the angle $\Theta$ between two points alone,
+\[
+\xi\cdot\xi' = \cos\Theta, \qquad |\xi - \xi'|^2 = 2(1 - \cos\Theta),
+\]
+so it commutes with the turns $SO(4)$ of the sphere and acts on the harmonics of each degree as a number. By the theorem of Funk and Hecke~\cite{funk1916,hecke1918}, on the harmonics of degree $n - 1$, whose zonal one is $\sin n\Theta/\sin\Theta$, worth $n$ at the pole,
+\[
+\mathcal K\big|_{n} = \frac{4\pi}{2\pi^2}\int_0^\pi\frac{1}{2(1 - \cos\Theta)}\,\frac{\sin n\Theta}{n\sin\Theta}\,\sin^2\Theta\,d\Theta
+= \frac{1}{\pi n}\int_0^\pi \sin n\Theta\,\cot\frac\Theta2\,d\Theta = \frac1n ,
+\]
+which the package computes by quadrature for the first seven degrees \mk{C ONE-415}. On the same harmonics the sphere's Laplacian, found by the package as the sum of the squared turns of the four coordinates on the exact harmonic polynomials, is \mk{C ONE-415}
+\[
+\Delta_{S^3} = \sum_{a<b}L_{ab}^2 = -(n - 1)(n + 1) = -(n^2 - 1), \qquad\text{so}\qquad \mathcal K = \big(1 - \Delta_{S^3}\big)^{-1/2},
+\]
+and the Coulomb equation is the sphere's Laplacian.
+
+% abstract: hydrogen's levels
+\paragraph{The levels and their $n^2$.} A solution on the harmonics of degree $n - 1$ needs the kernel's number times the coupling to be one, which fixes the level:
+\[
+\frac{k\mu}{p_0}\cdot\frac1n = 1, \qquad p_0 = \frac{k\mu}{n}, \qquad E_n = -\frac{p_0^2}{2\mu} = \frac{E_1}{n^2}, \qquad E_1 = -\frac{\mu k^2}{2} ,
+\]
+where $E_n$ is hydrogen's $n$-th level, not a storey \mk{C ONE-415}.
+
+\paragraph{The multiplicity.} Level $n$ holds all harmonic polynomials of degree $n - 1$ in four coordinates, as many as the polynomials of that degree less those of two degrees lower. On them the Casimir of $SO(4)$ is fixed, and the turns of space, the $SO(3)$ that fixes the fourth coordinate, split them by orbital number:
+\[
+\binom{n + 2}{3} - \binom{n}{3} = n^2, \qquad n^2 - 1 = 4j(j + 1),\ \ n = 2j + 1, \qquad l = 0, 1, \dots, n - 1, \ \ \sum_l(2l + 1) = n^2 ,
+\]
+as Pauli~\cite{pauli1926} and Bargmann~\cite{bargmann1936} found \mk{C ONE-415}.
+
+\paragraph{Fock's momentum forms.} The harmonics brought back are Fock's momentum forms, with $C$ Gegenbauer's polynomials:
+\[
+\phi_{nl}(\mathbf p) = (p_0^2 + p^2)^{-2}\,|\vec\xi\,|^l\,C^{(l+1)}_{n-l-1}(\xi_4) .
+\]
+They solve the momentum equation itself at the level's momentum for every orbital number below $n$, and not at a momentum between two levels. This is checked to the third level, with the angles done by Legendre's functions of the second kind and the radius by quadrature \mk{C ONE-415}. The quarter turn of the sphere in the plane of the 2s and the $2p_z$, which keeps the kernel, carries one into the other:
+\[
+2s = -\xi_4, \qquad 2p_z = \xi_z :
+\]
+level 2 is one $SO(4)$ multiplet \mk{C ONE-415}.
+
+\paragraph{The sphere's latitude is the modem's.} Measure the momentum on a logarithmic scale. The sphere's fourth coordinate is then the modem's coordinate, and the length of the other three is its companion:
+\[
+\frac{p}{p_0} = e^{-\eta}: \qquad \xi_4 = \frac{1 - e^{-2\eta}}{1 + e^{-2\eta}} = \tanh\eta = \sin\theta = u, \qquad |\vec\xi\,| = \frac{2e^{-\eta}}{1 + e^{-2\eta}} = \operatorname{sech}\eta = \cos\theta ,
+\]
+the modem's projection of section~\ref{sec:modem}. Since the level's momentum goes as one over its number, the levels are shifts by $\ln n$ along Mercator's cylinder \mk{C ONE-415}.
+
+\paragraph{Fock's point is the square of a chronon.} Make a unit chronon $\zeta_p$ of the level's momentum and the momentum. A pure quaternion squares to minus its length squared, so its square is Fock's point, and its shares are the modem's:
+\begin{gather*}
+\zeta_p = \frac{p_0 + \mathbf p}{|p_0 + \mathbf p|}, \qquad \zeta_p^2 = \frac{p_0^2 - p^2 + 2p_0\,\mathbf p}{p_0^2 + p^2} = (\xi_4;\ \vec\xi\,), \\
+\omega = \zeta_0^2 = \frac{p_0^2}{p_0^2 + p^2}, \qquad \alpha = |\vec\zeta|^2 = \frac{p^2}{p_0^2 + p^2}, \qquad \omega - \alpha = \xi_4 = u, \qquad 4\alpha\omega = |\vec\xi\,|^2 = 1 - u^2
+\end{gather*}
+\mk{C ONE-415}. An atom's momentum is read as such a chronon. What the sphere gives, from the Coulomb equation, is the levels and their $n^2$; the $1/r$ is the walk's, the strength and the mass are put in.
+
+\paragraph{On the net itself.} The net's own kernel binds a light walker to a fixed heavy one, with the coupling put in:
+\[
+V = -gK, \qquad g = \frac{\pi}{Ma_B} .
+\]
+Solved on the body-centred net at Bohr radii of three and four links and extrapolated in the inverse square of the radius, its levels and lines are hydrogen's \mk{D CRY-2071}:
+\[
+\frac{E_{2p}}{E_1} \to \frac14, \qquad \frac{E_{3d}}{E_1} \to \frac19, \qquad \frac{\text{Lyman }\alpha}{\text{limit}} \to 1 - \frac14, \qquad \frac{\text{Balmer }\alpha}{\text{limit}} \to \frac{\frac14 - \frac19}{\frac14} = \frac59 ,
+\]
+within $2\times10^{-3}$, $10^{-3}$, $2\times10^{-2}$ and $2\times10^{-3}$.
+
+\paragraph{Dirac's levels through the projection.} Dirac's Coulomb levels~\cite{dirac1928} are the mass read through the projection. With the angular number, the root of its square less the coupling squared, and the radial number,
+\[
+\kappa_D = j + \tfrac12, \qquad \gamma = \sqrt{\kappa_D^2 - (Z\alpha_{\rm em})^2}, \qquad n_r = n - \kappa_D, \qquad
+E = m\,\frac{n_r + \gamma}{\sqrt{(n_r + \gamma)^2 + (Z\alpha_{\rm em})^2}} ,
+\]
+and since the sum under the root is $n_r^2 + 2n_r\gamma + \kappa_D^2$,
+\[
+E_{n\kappa_D} = m\sqrt{1 - u^2} = m\cos\theta = m\operatorname{sech}\eta, \qquad u = \sin\theta = \tanh\eta = \frac{Z\alpha_{\rm em}}{\sqrt{n_r^2 + 2n_r\gamma + \kappa_D^2}} .
+\]
+On the circular levels the speed is Bohr's~\cite{bohr1913}, and the ground binding has Bohr's slow limit \mk{D ONE-258}:
+\[
+n_r = 0,\ \kappa_D = n: \quad u = \frac{Z\alpha_{\rm em}}{n}; \qquad \mu\,(1 - \operatorname{sech}\eta) \ \longrightarrow\ \tfrac12\mu(Z\alpha_{\rm em})^2, \quad \tanh\eta = Z\alpha_{\rm em} .
+\]
+
+\paragraph{Against NIST.} We compare with every level that NIST's atomic spectra database~\cite{kramida2024} lists for H\,I, D\,I, He\,II and Li\,III, measured from the ground. Every level lies below the projection by a difference of Lamb shifts, which Dirac's levels do not have; the $s$ levels follow the Lamb shift's fall with the cube of the level, to half a per cent from the second level to the sixth:
+\[
+E^{\rm proj}_{nl} - E^{\rm NIST}_{nl} = L(1s) - L(nl), \qquad L(1s) - L(ns) \approx L(1s)\,(1 - n^{-3}) .
+\]
+The largest gap grows with the charge as the Lamb shift does, and hydrogen's is its 1s Lamb shift, found from the ionization energy, to a per cent. The fine-structure constant and the reduced mass are put in \mk{D ONE-258}.
+
+\subsection{The sum over histories as a matrix power}\label{sec:sum-over-histories}
+
+\paragraph{A line and its corners.} On the same roots a charged line ticks: the tick, lifted to the signs, carries a root to its image with a sign. After a tick the line may turn a corner at a root of the photon that meets it at minus one, taking the bracket's sign; two corners make a loop, one power of $\alpha$. With the coupling $g$ at each corner,
+\[
+E_a \mapsto s(a)\,E_{wa}, \qquad a \mapsto a + h \ \text{ with weight } g\,\varepsilon(a, h) \quad (\langle a, h\rangle = -1),
+\]
+and a history weighs the product of its signs and couplings.
+
+% abstract: the sum over histories is a matrix power
+\paragraph{Feynman's sum is one matrix power.} Feynman wrote the sum over paths as a product of one-step kernels~\cite{feynman1948}. Here the kernel of one tick is $(1 + gC)\,S$, with $S$ the signed tick and $C$ the table of corners, and the sum is exact:
+\[
+\sum_{\text{histories } a \to b} w \;=\; \big\langle b \,\big|\, \big((1 + gC)\,S\big)^N \,\big|\, a \big\rangle \;=\; \sum_{k \ge 0} g^k A_k(a \to b; N) .
+\]
+On two lines, the electron's with the photon's twelve roots and the left-handed charged lepton's with the standing doublet, every history walked one by one sums to this entry, for every order and every end root, over ten ticks and over a frame \mk{C ONE-509}.
+
+% abstract: QED's diagrams grow factorially
+\paragraph{What it collapses.} On the electron's line the root meets four of the photon's roots after a tick and the root it turns into meets two, on every tick, so the histories with $k$ corners number exactly
+\[
+H_k(N) = \binom{N}{k}\, 4^{\lceil k/2 \rceil}\, 2^{\lfloor k/2 \rfloor} ,
+\]
+304,012,800 over a frame at three loops. The diagrams QED needs for the electron's moment are 1, 7, 72, 891 and 12,672 at one to five loops~\cite{schwinger1948,petermann1957,sommerfield1957,laporta1996,laporta2017,aoyama2012}: the factor from one loop to the next grows, 7, 10, 12, 14, the factorial growth of perturbation theory~\cite{dyson1952}, and each diagram is a multi-loop integral. The histories' factor from one loop to the next falls instead, 3,480, 504, 173, 78, 41, and each history is a whole number \mk{C ONE-509}. The objects differ; what they share is the order in the coupling, two corners a loop.
+
+% abstract: the matrix power's work grows linearly
+\paragraph{Its work grows linearly.} The power never lists a history. Through order $k$ it costs
+\[
+W_k = N\,(k + 1)\,\big(240 + \operatorname{nnz} C\big)
+\]
+multiply-adds, 27,360 more for each order over a frame on the electron's line: linear in the order and in the window, where the histories it sums grow as a binomial \mk{C ONE-509}. The signs cancel too: of the histories that return to the electron's root, their signed sum keeps one in 29 at one loop, one in about 376 at two and one in about 3,584 at three, and odd orders never come back.
+
+% abstract: the electron's anomalous moment
+\paragraph{What the coefficients do not yet reach.} The same power gives the electron's anomalous moment order by order: $g = 2$ at no corner, a one-loop coefficient the same on all five families, and Petermann's sign at two loops~\cite{petermann1957} \mk{C ONE-396}. The coefficients do not yet reach Schwinger's: through the modem's read-out the one-loop coefficient is $8.46/2\pi$ against Schwinger's $1/2\pi$~\cite{schwinger1948}, and the two-loop size is 10 to 356 times too large (section~\ref{sec:put-in} and appendix~B) \mk{C ONE-397}.
+
+\subsection{Two bodies, each with two possibilities of place}
+
+\paragraph{Two possibilities each.} A body is at one place; an observer's grid may hold two possibilities for its place. Let bodies $A$ and $B$ each have two possible places, with $d_{ij}$ the distance between place $i$ of the first and place $j$ of the second. Over a time $t$ the four joint possibilities turn by phases $\varphi_{ij}$. The two bodies stay a product exactly when the combination below is whole turns, and the sharing between them grows with it:
+\[
+\Delta = \varphi_{00} + \varphi_{11} - \varphi_{01} - \varphi_{10}, \qquad \text{sharing} \propto |\sin(\Delta/2)| .
+\] Each body turns at the rate of the clock of section~\ref{sec:gravity} that the other's counts set,
+\[
+N = \frac{1 - u}{1 + u} .
+\]
+
+\paragraph{One amount for all possibilities.} If the modem shows one amount for all possibilities, the other body's counts summed over its places and read once, the phases split and the combination vanishes:
+\[
+\varphi_{ij} = \varphi^A_i + \varphi^B_j \quad\Longrightarrow\quad \Delta = 0 .
+\]
+A product stays a product at every tick of the walk, as Marletto and Vedral's argument requires of a classical mediator~\cite{marletto2017} \mk{C ONE-398}.
+
+\paragraph{Its own counts for each possibility.} If each possibility carries its own counts, and the pair is counted once, half of each body's reading, then to first order in the source over the distance, in units $G = \hbar = c = 1$,
+\[
+\Delta = m_am_b\,t\,\Big(\frac{1}{d_{00}} + \frac{1}{d_{11}} - \frac{1}{d_{01}} - \frac{1}{d_{10}}\Big),
+\]
+the phase of Bose et al.~\cite{bose2017}. The exact clock lowers it by the factor $1/(1 + M/2d)$, and counting the pair twice doubles it \mk{C ONE-398}.
+
+\paragraph{On the walk.} Walked on the line, one link a step, with the coin turned by $mN$ in each possibility's clock, the two bodies reach this phase within five per cent ($2.9$ per cent at the run's settings), the rest of second order in the source, and share nothing before the first counts arrive \mk{D ONE-398}. That each possibility carries its own counts is an interpretation, counted once; the turn $mN$ is put in.
+
+\paragraph{What this section puts in.} The observer's continuum of directions \mk{P CRY-2030}; one $i$ for all walkers \mk{P CRY-857}; the reading direction as the Hopf image, the same at both ends \mk{P CRY-2037}; the reading at the meeting \mk{P QUA-089}; for hydrogen the coupling and the mass, with the Bohr radius in links on the net; for two bodies, that each possibility carries its own counts, and the coin's turn in a clock. Found on the way: the square (the tick), the quadratic form (the bases), the correlation $-\,a\cdot b$ (the pair and the Hopf square), the shape $1/r$ (the walk's kernel), and the levels $E_1/n^2$ with their $n^2$ (Fock's sphere).

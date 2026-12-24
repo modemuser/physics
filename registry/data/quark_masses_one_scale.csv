@@ -1,0 +1,13 @@
+key,value,error,unit,reference
+t,168260,750,MeV,"Huang & Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851, Table 2, full Standard Model at M_Z (read 23 Dec 2026)"
+b,2839,26,MeV,"Huang & Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851, Table 2, full Standard Model at M_Z (read 23 Dec 2026)"
+c,620,17,MeV,"Huang & Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851, Table 2, full Standard Model at M_Z (read 23 Dec 2026)"
+s,53.16,4.61,MeV,"Huang & Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851, Table 2, full Standard Model at M_Z (read 23 Dec 2026)"
+d,2.67,0.19,MeV,"Huang & Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851, Table 2, full Standard Model at M_Z (read 23 Dec 2026)"
+u,1.23,0.21,MeV,"Huang & Zhou, Phys. Rev. D 103, 016010 (2021), arXiv:2009.04851, Table 2, full Standard Model at M_Z (read 23 Dec 2026)"
+u at 2 GeV,2.130,0.041,MeV,"Bazavov et al. (Fermilab Lattice, MILC, TUMQCD), Phys. Rev. D 98, 054517 (2018), arXiv:1802.04248, abstract (read 23 Dec 2026)"
+d at 2 GeV,4.675,0.056,MeV,"Bazavov et al. (Fermilab Lattice, MILC, TUMQCD), Phys. Rev. D 98, 054517 (2018), arXiv:1802.04248, abstract (read 23 Dec 2026)"
+s at 2 GeV,92.47,0.69,MeV,"Bazavov et al. (Fermilab Lattice, MILC, TUMQCD), Phys. Rev. D 98, 054517 (2018), arXiv:1802.04248, abstract (read 23 Dec 2026)"
+c/s,11.783,0.025,1,"Bazavov et al. (Fermilab Lattice, MILC, TUMQCD), Phys. Rev. D 98, 054517 (2018), arXiv:1802.04248, abstract (read 23 Dec 2026)"
+b/s,53.94,0.12,1,"Bazavov et al. (Fermilab Lattice, MILC, TUMQCD), Phys. Rev. D 98, 054517 (2018), arXiv:1802.04248, abstract (read 23 Dec 2026)"
+b/c,4.578,0.008,1,"Bazavov et al. (Fermilab Lattice, MILC, TUMQCD), Phys. Rev. D 98, 054517 (2018), arXiv:1802.04248, abstract (read 23 Dec 2026)"

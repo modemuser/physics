@@ -1,0 +1,80 @@
+% the electron's thirty numbers, 27^2 = 9^2 + 648, and the angle 2/9. One text, read by the standalone paper "From ticks to the standard model",
+% the letter, the article and the book: a word changed here is changed in all four. Its numbers are held by
+% physics.tests.test_standalone_paper.
+\paragraph{Both halves together.} A massive particle has a left-handed and a right-handed half, and its mass joins the two~\cite{dirac1928}. So we count both halves as one vector. For the electron the thirty numbers are these.
+
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=5mm]
+\draw[gray!60] (-0.7,0) -- (29.7,0);
+\fill[evenc] (-0.36,0) rectangle (0.36,-1);
+\node[font=\tiny,text=evenc] at (0,-1.42) {$-1$};
+\fill[oddc] (0.64,0) rectangle (1.36,2);
+\node[font=\tiny,text=oddc] at (1,2.42) {$2$};
+\fill[evenc] (1.64,0) rectangle (2.36,-1);
+\node[font=\tiny,text=evenc] at (2,-1.42) {$-1$};
+\fill[oddc] (2.64,0) rectangle (3.36,1);
+\node[font=\tiny,text=oddc] at (3,1.42) {$1$};
+\node[font=\tiny,text=evenc] at (4,0.42) {$0$};
+\node[font=\tiny,text=oddc] at (5,0.42) {$0$};
+\fill[evenc] (5.64,0) rectangle (6.36,1);
+\node[font=\tiny,text=evenc] at (6,1.42) {$1$};
+\node[font=\tiny,text=oddc] at (7,0.42) {$0$};
+\node[font=\tiny,text=evenc] at (8,0.42) {$0$};
+\fill[oddc] (8.64,0) rectangle (9.36,1);
+\node[font=\tiny,text=oddc] at (9,1.42) {$1$};
+\fill[evenc] (9.64,0) rectangle (10.36,-1);
+\node[font=\tiny,text=evenc] at (10,-1.42) {$-1$};
+\fill[oddc] (10.64,0) rectangle (11.36,2);
+\node[font=\tiny,text=oddc] at (11,2.42) {$2$};
+\fill[evenc] (11.64,0) rectangle (12.36,-1);
+\node[font=\tiny,text=evenc] at (12,-1.42) {$-1$};
+\fill[oddc] (12.64,0) rectangle (13.36,1);
+\node[font=\tiny,text=oddc] at (13,1.42) {$1$};
+\node[font=\tiny,text=evenc] at (14,0.42) {$0$};
+\node[font=\tiny,text=oddc] at (15,0.42) {$0$};
+\fill[evenc] (15.64,0) rectangle (16.36,1);
+\node[font=\tiny,text=evenc] at (16,1.42) {$1$};
+\node[font=\tiny,text=oddc] at (17,0.42) {$0$};
+\node[font=\tiny,text=evenc] at (18,0.42) {$0$};
+\fill[oddc] (18.64,0) rectangle (19.36,1);
+\node[font=\tiny,text=oddc] at (19,1.42) {$1$};
+\fill[evenc] (19.64,0) rectangle (20.36,-1);
+\node[font=\tiny,text=evenc] at (20,-1.42) {$-1$};
+\fill[oddc] (20.64,0) rectangle (21.36,2);
+\node[font=\tiny,text=oddc] at (21,2.42) {$2$};
+\fill[evenc] (21.64,0) rectangle (22.36,-1);
+\node[font=\tiny,text=evenc] at (22,-1.42) {$-1$};
+\fill[oddc] (22.64,0) rectangle (23.36,1);
+\node[font=\tiny,text=oddc] at (23,1.42) {$1$};
+\node[font=\tiny,text=evenc] at (24,0.42) {$0$};
+\node[font=\tiny,text=oddc] at (25,0.42) {$0$};
+\fill[evenc] (25.64,0) rectangle (26.36,1);
+\node[font=\tiny,text=evenc] at (26,1.42) {$1$};
+\node[font=\tiny,text=oddc] at (27,0.42) {$0$};
+\node[font=\tiny,text=evenc] at (28,0.42) {$0$};
+\fill[oddc] (28.64,0) rectangle (29.36,1);
+\node[font=\tiny,text=oddc] at (29,1.42) {$1$};
+\node[font=\footnotesize,anchor=east] at (-0.9,0) {$g_t$};
+\node[font=\footnotesize,text=evenc,anchor=west] at (0,-2.3) {even ticks: squares add to 9};
+\node[font=\footnotesize,text=oddc,anchor=west] at (15,-2.3) {odd ticks: squares add to 18};
+\end{tikzpicture}
+\end{center}
+
+So $p_+ = 9$ and $p_- = 18$.
+
+\paragraph{By hand, from the charges.} The same comes out without a single tick. The two halves together have hypercharge $-\tfrac32$, weak isospin $-\tfrac12$, no colour, and squared length six. Put into~\eqref{eq:charges},
+\[
+E = 36 - \tfrac{27}{2} + \tfrac92 = 27, \qquad |p| = 12\cdot\tfrac32\cdot\tfrac12 = 9 ,
+\]
+and Einstein's relation reads
+\[
+27^2 = 9^2 + 648 .
+\]
+
+% abstract: the electron's phase 2/9 from its energy and mass
+\paragraph{What this mass is, and is not.} These are counts, not electronvolts. The electron, the muon and the tau have the same charges and so the same three numbers. What tells their masses apart comes next. What the counts give is one number without a unit, the mass over twice the energy, squared \mk{C ONE-637}:
+\begin{equation}\label{eq:delta}
+\delta = \frac{m^2}{4E^2} = \frac{1 - v^2}{4} , \qquad\text{for the electron}\quad \frac{648}{4\cdot 27^2} = \frac29 .
+\end{equation}
+
+\paragraph{One angle.} This number is an angle, in radians: the angle by which one step from a generation to the next turns a particle. On affine $E_8$ the step shifts a particle along the ninth direction. Take the even ticks of a frame together and the odd ones together; then over two frames, there and back, the shifts cancel, and what is left is this turn \mk{C ONE-655, ONE-666}. That the ticks are gathered so is put in: made in the ticks' own order, the shifts leave another turn.

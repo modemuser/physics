@@ -187,18 +187,18 @@
   ]
  },
  "table_comparison": {
-  "exact_matches": 3453,
-  "renamed_matches": 115,
+  "exact_matches": 3490,
+  "renamed_matches": 112,
   "crash_fixes_from_other_marks": 1134,
-  "post_cleanup_new_tests": 87,
+  "post_cleanup_new_tests": 90,
   "post_run2785_pre_cleanup_new": 114,
   "missed_by_r2785_static": 3,
   "dynamic_pkg_scan_pre_cleanup": 2,
   "pruned_old_only": 10,
   "missing_from_new": [],
   "unexpected_regressions": [],
-  "old_load_bearing_count": 68,
-  "new_load_bearing_count": 70,
+  "old_load_bearing_count": 76,
+  "new_load_bearing_count": 78,
   "new_only_load_bearing": [
    "observer_directions_continuous",
    "place_order"

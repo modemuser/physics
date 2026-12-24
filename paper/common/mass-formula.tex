@@ -1,0 +1,43 @@
+% Koide's formula from a stay and a step, and its polynomials. One text, read by the standalone paper "From ticks to the standard model",
+% the letter, the article and the book: a word changed here is changed in all four. Its numbers are held by
+% physics.tests.test_standalone_paper.
+\paragraph{What makes a mass.} Of $E_8$'s 120 mirrors, twenty leave the photon and the gluons alone \mk{C ONE-651, ONE-657}. Among them are the ones that take a particle's left half to its right half, one for a lepton or a down quark. A particle stays or steps to the next generation, and the mirror acts half before and half after. Every such move is taken there and back, so that no direction is preferred. Half a mirror there and back is
+\[
+2\cos 45^\circ = \sqrt2 .
+\]
+
+% abstract: Koide's form from a stay and a step
+\paragraph{Three masses.} A step of the generations there and back is twice the cosine of its angle, and three steps bring a particle back to its own generation. Together this gives, for $k = 0, 1, 2$ \mk{C ONE-654, ONE-681},
+\begin{equation}\label{eq:koide}
+\sqrt{m_k} \;\propto\; 1 + \sqrt2\,\cos\!\Big(\delta + \frac{2\pi k}{3}\Big) .
+\end{equation}
+This is Koide's formula~\cite{koide1982,koide1983} in the form Brannen gave it~\cite{brannen2006}. For any angle up to $\pi/12$ it has Koide's ratio,
+\[
+\frac{m_0 + m_1 + m_2}{\big(\sqrt{m_0} + \sqrt{m_1} + \sqrt{m_2}\big)^2} = \frac23 .
+\]
+
+\paragraph{From the charges to the masses.} With~\eqref{eq:charges} and~\eqref{eq:delta} the whole way is one line. For the charged leptons, $E = 27$ and $12\,Y T_3 = 9$:
+\[
+\boxed{\;
+\sqrt{m_k} \;\propto\; 1 + \sqrt2\,\cos\!\left(\frac14\Big[1 - \Big(\frac{12\,Y\,T_3}{E}\Big)^{2}\Big] + \frac{2\pi k}{3}\right) \;}
+\]
+
+\paragraph{Polynomials inside polynomials.} The same line can be read without cosines of thirds. Energy and mass are the coefficients of a quadratic whose two roots are the even and the odd ticks \mk{C ONE-685}. For the electron,
+\[
+x^2 - E\,x + \tfrac14 m^2 = x^2 - 27x + 162 = (x - 18)(x - 9) .
+\]
+The angle is its last coefficient over the square of its middle one. The three generations are then the three roots of a cubic, with $y_k$ the right side of~\eqref{eq:koide} \mk{C ONE-683}:
+\[
+y^3 - 3y^2 + \tfrac32\,y + \tfrac12 = \tfrac{1}{\sqrt2}\cos 3\delta .
+\]
+The angle enters in the last coefficient only. So the first two are the same for every angle, and Koide's two thirds can be read off them: the roots add up to $3$, their squares to $3^2 - 2\cdot\tfrac32 = 6$, and
+\[
+\frac{6}{3^2} = \frac23 .
+\]
+A quadratic gives the angle, a cubic takes it in, and the cosine between them is the only step that is not a polynomial.
+
+\paragraph{All charged matter in one line.} The heaviest up quark, the top, needs two mirrors to reach its other half, and every other charged particle needs one. With $j$ the number of mirrors and $A$ the scale of the family \mk{C ONE-683},
+\[
+m^2 = \frac{A^2}{128}\,\Big(1 + \cos\big(j\pi + (2j-1)\delta\big)\Big)\,\Big(1 + \sqrt2^{\,j}\cos\!\big(\delta + \tfrac{2\pi k}{3}\big)\Big)^{4} .
+\]
+The first bracket is the mirror between the halves, the second the step between the generations. The quarks need one step more, which comes below.

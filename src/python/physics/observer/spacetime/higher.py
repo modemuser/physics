@@ -454,3 +454,282 @@ def unshared_mass_by_shared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fr
             raise ValueError(f"mass ratio squared {r} is not a square")
         out[s] = Fraction(num, den)
     return out
+
+
+def landing_speed_squared_by_shared(what: str, k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> the squared speed, in units of light's, at which a part of another set B (sharing s links with ours, A)
+    lands in ours (run 2802): with p = P_A(v), its time part is c T_A, c = <p, T_A>/<T_A, T_A>, and
+    speed^2 = 1 - <p, p>/<c T_A, c T_A>, the space part over the time part. `what` is "new" (v = the sum of B's links
+    outside ours) or "body" (v = T_B, B's body at rest, shared links and all); one value for every set sharing s."""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    q_a = _form_k(k, t_a, t_a)
+    out: dict[int, Fraction] = {}
+    for B in _others(k, m):
+        s = len(set(A) & set(B))
+        v = _indicator(k, B if what == "body" else tuple(set(B) - set(A)))
+        p = _project_k(k, v, A)
+        c = _form_k(k, p, t_a) / q_a
+        speed2 = 1 - _form_k(k, p, p) / (c * c * q_a)
+        if out.setdefault(s, speed2) != speed2:
+            raise ValueError(f"sets sharing {s} links land at different speeds")
+    return out
+
+
+# -- the window two sets share, and the law both ways (run 2804) -------------------------------------------------------
+# Two sets sharing s links share the span of those links, the window. Everything here is in fractions on E16's links.
+
+def new_in(B: Sequence[int], A: Sequence[int], k: int = E16 - RANK) -> tuple[int, ...]:
+    """the sum of B's links outside A: what is new in B for A"""
+    return _indicator(k, tuple(sorted(set(B) - set(A))))
+
+
+def speed_squared_of(v: Sequence[Fraction | int], A: Sequence[int], k: int = E16 - RANK) -> Fraction:
+    """the squared speed, in units of light's, at which v lands in the set A: p = P_A(v), time part c T_A,
+    speed^2 = 1 - <p, p>/<c T_A, c T_A>"""
+    A = tuple(A)
+    t_a = _indicator(k, A)
+    q_a = _form_k(k, t_a, t_a)
+    p = _project_k(k, v, A)
+    c = _form_k(k, p, t_a) / q_a
+    return 1 - _form_k(k, p, p) / (c * c * q_a)
+
+
+def window_speed_squared_by_shared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> the squared speed in ours of the window's own rest frame, the sum of the s shared links (s >= 1)"""
+    A = tuple(range(m))
+    return {s: speed_squared_of(_indicator(k, A[:s]), A, k) for s in range(m - 1, 0, -1)}
+
+
+def new_through_the_window_speed_squared(k: int = E16 - RANK, m: int = LINKS) -> dict[int, Fraction]:
+    """s -> the squared speed in ours of what is new in a set sharing s links (s >= 2), landed on the window alone
+    (the span of the shared links) and not on the whole of ours: it moves with the window"""
+    A = tuple(range(m))
+    out: dict[int, Fraction] = {}
+    for s in range(m - 1, 1, -1):
+        B = A[:s] + tuple(range(m, 2 * m - s))
+        out[s] = speed_squared_of(_project_k(k, new_in(B, A, k), A[:s]), A, k)
+    return out
+
+
+def principal_cosines_squared(B: Sequence[int], A: Sequence[int] | None = None) -> tuple[Fraction, ...]:
+    """the squared principal cosines between link sets A (ours by default) and B, sorted: the eigenvalues of
+    G_AA^-1 G_AB G_BB^-1 G_BA, exact (sympy on fractions); their product is set_overlap squared"""
+    import sympy as sp
+    A = _ours() if A is None else tuple(A)
+    B = tuple(B)
+    r = lambda rows: sp.Matrix([[sp.Rational(x.numerator, x.denominator) for x in row] for row in rows])
+    mat = r(_gram(A)).inv() * r(_gram(A, B)) * r(_gram(B)).inv() * r(_gram(B, A))
+    out: list[Fraction] = []
+    for ev, mult in mat.eigenvals().items():
+        out += [Fraction(int(ev.p), int(ev.q))] * mult
+    return tuple(sorted(out))
+
+
+def window_drift(B: Sequence[int], k: int = E16 - RANK, m: int = LINKS) -> tuple[Fraction, ...]:
+    """the velocity in ours of the window shared with B, as coefficients on the links: with w the sum of the shared
+    links and c T_A its time part, (w - c T_A)/c, the space part for one unit of our time T_A"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    w = _indicator(k, tuple(sorted(set(A) & set(B))))
+    c = _form_k(k, w, t_a) / _form_k(k, t_a, t_a)
+    return tuple((Fraction(x) - c * y) / c for x, y in zip(w, t_a))
+
+
+# -- where another set's places land (run 2803) -----------------------------------------------------------------------
+# A place of a set is a whole-number sum of its links. Landed on ours by the projection, a place of B has coefficients
+# M c on our links, M the landing matrix (a column for each link of B) and c whole numbers.
+
+def landing_matrix(B: Sequence[int], k: int = E16 - RANK, m: int = LINKS) -> list[list[Fraction]]:
+    """M with M[i][j] the coefficient on our link i of the landing of B's link j"""
+    A = tuple(range(m))
+    cols = [_project_k(k, _indicator(k, (j,)), A)[:m] for j in B]
+    return [[cols[j][i] for j in range(len(B))] for i in range(m)]
+
+
+def landing_rank(B: Sequence[int]) -> int:
+    """the number of independent directions of ours that B's places land on (exact, by elimination)"""
+    a = [row[:] for row in landing_matrix(B)]
+    rank = 0
+    for c in range(len(a[0])):
+        p = next((r for r in range(rank, len(a)) if a[r][c] != 0), None)
+        if p is None:
+            continue
+        a[rank], a[p] = a[p], a[rank]
+        for r in range(len(a)):
+            if r != rank and a[r][c] != 0:
+                f = a[r][c] / a[rank][c]
+                a[r] = [x - f * y for x, y in zip(a[r], a[rank])]
+        rank += 1
+    return rank
+
+
+def share_of_its_places_on_ours(B: Sequence[int]) -> Fraction | None:
+    """for a set landing on all four directions: |det M|, the share of its places that land on a place of ours when
+    every place of ours is among the landed ones (the landed places hold ours with index 1/|det M|); None when the
+    landing is many to one"""
+    if landing_rank(B) < LINKS:
+        return None
+    return abs(spacetime.det(landing_matrix(B)))
+
+
+def every_place_of_ours_is_reached(B: Sequence[int]) -> bool:
+    """whether each place of ours is the landing of a place of B: M c = e_i has a whole solution for each link of ours"""
+    M = landing_matrix(B)
+    if landing_rank(B) < LINKS:
+        return False
+    return all(x.denominator == 1
+               for i in range(LINKS) for x in _solve([row[:] for row in M], [Fraction(int(r == i)) for r in range(LINKS)]))
+
+
+def space_dimensions_reached() -> dict[int, int]:
+    """d -> how many of the other sets land on d directions of our space (and on our time): 3 is all of space, 2 a
+    plane, 1 a line, 0 a point"""
+    out: dict[int, int] = {}
+    for B in _others(E16 - RANK, LINKS):
+        d = landing_rank(B) - 1
+        out[d] = out.get(d, 0) + 1
+    return out
+
+
+def landings_on_a_box(B: Sequence[int], reach: int) -> dict[str, int]:
+    """counted, not by the determinant: over the places of B with every coefficient from -reach to reach, how many land
+    on a place of ours, on how many different places of ours, and the most on one"""
+    M = landing_matrix(B)
+    hits: dict[tuple[Fraction, ...], int] = {}
+    for c in itertools.product(range(-reach, reach + 1), repeat=len(B)):
+        p = tuple(sum((M[i][j] * c[j] for j in range(len(B))), Fraction(0)) for i in range(LINKS))
+        if all(x.denominator == 1 for x in p):
+            hits[p] = hits.get(p, 0) + 1
+    return {"on_ours": sum(hits.values()), "places_of_ours": len(hits), "most_on_one": max(hits.values())}
+
+
+# -- where two sets can meet (run 2805) -------------------------------------------------------------------------------
+# A place of the eight-link lattice is a whole-number sum of the eight links; the links are independent, so it has one
+# writing. A place of a set is one whose coefficients sit on the set's links.
+
+def _places_on_a_box(S: Sequence[int], reach: int, k: int = E16 - RANK) -> set[tuple[int, ...]]:
+    out: set[tuple[int, ...]] = set()
+    for c in itertools.product(range(-reach, reach + 1), repeat=len(S)):
+        p = [0] * k
+        for i, x in zip(S, c):
+            p[i] = x
+        out.add(tuple(p))
+    return out
+
+
+def common_places_on_a_box(A: Sequence[int], B: Sequence[int], reach: int) -> int:
+    """counted: the places of A with every coefficient from -reach to reach that are also places of B"""
+    return len(_places_on_a_box(A, reach) & _places_on_a_box(B, reach))
+
+
+def share_of_common_places(A: Sequence[int], B: Sequence[int], reach: int) -> Fraction:
+    """common_places_on_a_box over the places of A on the box"""
+    return Fraction(common_places_on_a_box(A, B, reach), len(_places_on_a_box(A, reach)))
+
+
+# -- content that runs along the one link outside ours (run 2806) -----------------------------------------------------
+
+def run_along(start: Sequence[int], link: int, steps: int) -> tuple[int, ...]:
+    """the place reached from `start` (coefficients on the eight links) after `steps` steps along one link"""
+    return tuple(x + steps * int(i == link) for i, x in enumerate(start))
+
+
+def place_in_our_space(x: Sequence[Fraction | int], k: int = E16 - RANK, m: int = LINKS) -> tuple[Fraction, ...]:
+    """where a place of the eight-link lattice lands in our space: p = P_A(x) less its part along our time,
+    p - c T_A with c = <p, T_A>/<T_A, T_A>, as coefficients on the links"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    p = _project_k(k, x, A)
+    c = _form_k(k, p, t_a) / _form_k(k, t_a, t_a)
+    return tuple(Fraction(a) - c * b for a, b in zip(p, t_a))
+
+
+def steps_at_which_runs_meet(start1: Sequence[int], link1: int, start2: Sequence[int], link2: int,
+                             steps: int) -> tuple[int, ...]:
+    """the steps t from 0 to `steps` at which two runs, one link a step each, are on one place"""
+    return tuple(t for t in range(steps + 1) if run_along(start1, link1, t) == run_along(start2, link2, t))
+
+
+def weight_of_the_new_link_content(count: str, k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """the weight here, in units of ours, of content along the one link outside ours, each landing as landing_share
+    T_A: counted "by set" (once for every set sharing m - 1 links with ours) or "by link" (once for every outside
+    link, whatever sets hold it)"""
+    A = set(range(m))
+    if count == "by set":
+        return sum(1 for B in _others(k, m) if len(set(B) & A) == m - 1) * landing_share(k, m)
+    if count == "by link":
+        return (k - m) * landing_share(k, m)
+    raise ValueError(count)
+
+
+# -- the sets sharing two links, by pairing; Koide's cone on three links (run 2807) -----------------------------------
+
+def sets_by_pairing(k: int = E16 - RANK, m: int = LINKS) -> dict[tuple[tuple[int, ...], tuple[int, ...]], list[tuple[int, ...]]]:
+    """the sets sharing two links with ours, by the pairing of our four links they keep: (the pair kept, the pair left
+    over), written with the smaller pair first"""
+    A = tuple(range(m))
+    out: dict[tuple[tuple[int, ...], tuple[int, ...]], list[tuple[int, ...]]] = {}
+    for B in _others(k, m):
+        kept = tuple(sorted(set(B) & set(A)))
+        if len(kept) == 2:
+            rest = tuple(sorted(set(A) - set(kept)))
+            out.setdefault((min(kept, rest), max(kept, rest)), []).append(tuple(B))
+    return dict(sorted(out.items()))
+
+
+def landing_readings(B: Sequence[int]) -> tuple[Fraction, ...]:
+    """what the landing says of a set B: its overlap with ours, the rank of its landing, its squared principal
+    cosines, and its body's landed mass squared (-<p, p>, p = P_A(T_B)) and squared speed"""
+    k = E16 - RANK
+    p = _project_k(k, _indicator(k, B), _ours())
+    return ((set_overlap(B), Fraction(landing_rank(B))) + principal_cosines_squared(B)
+            + (-_form_k(k, p, p), speed_squared_of(_indicator(k, B), _ours())))
+
+
+def koide_cone(a: Sequence[int | Fraction]) -> Fraction:
+    """3 sum a^2 - 2 (sum a)^2: zero exactly when Q = sum a^2/(sum a)^2 is 2/3"""
+    return 3 * sum((Fraction(x) * x for x in a), Fraction(0)) - 2 * sum((Fraction(x) for x in a), Fraction(0)) ** 2
+
+
+def whole_points_on_koides_cone(reach: int) -> tuple[tuple[int, int, int], ...]:
+    """the whole-number amounts (a, b, c), not all zero, from -reach to reach, on Koide's cone"""
+    r = range(-reach, reach + 1)
+    return tuple((a, b, c) for a in r for b in r for c in r if (a, b, c) != (0, 0, 0) and koide_cone((a, b, c)) == 0)
+
+# -- a sum of our own links read as energy, momentum and mass (run 2812) ---------------------------------------------
+
+def link_sum_reading(s: int, k: int = E16 - RANK, m: int = LINKS) -> dict[str, Fraction | None]:
+    """the sum v of s of our m links in our rest frame (time along T_A): E^2 = <v, T_A>^2/|<T_A, T_A>|,
+    m^2 = |<v, v>|; its speed^2 = 1 - m^2/E^2, m^2/(4 E^2), and the clock (E - p)/(E + p) = (1 - u)/(1 + u) when the
+    speed u is a fraction (None when it is not)"""
+    A = tuple(range(m))
+    t_a, v = _indicator(k, A), _indicator(k, A[:s])
+    e2 = _form_k(k, v, t_a) ** 2 / abs(_form_k(k, t_a, t_a))
+    m2 = abs(_form_k(k, v, v))
+    speed2 = 1 - m2 / e2
+    root = Fraction(math.isqrt(speed2.numerator), math.isqrt(speed2.denominator))
+    clock = (1 - root) / (1 + root) if root * root == speed2 else None
+    return {"speed squared": speed2, "mass over twice the energy, squared": m2 / (4 * e2), "clock": clock}
+
+
+def light_like_parts_of_three_links(k: int = E16 - RANK, m: int = LINKS) -> tuple[Fraction, Fraction]:
+    """the two light-like directions in the plane of v = n_1 + n_2 + n_3 and T_A are the dropped link n_4 and
+    v - n_4 (both null for the Gram 1 - J); v = (v - n_4) + n_4 and T_A = (v - n_4) + 2 n_4: v's parts over T_A's,
+    the smaller scaled to 1"""
+    A = tuple(range(m))
+    v, n = _indicator(k, A[:m - 1]), _indicator(k, A[m - 1:])
+    other = tuple(a - b for a, b in zip(v, n))
+    assert _form_k(k, n, n) == 0 and _form_k(k, other, other) == 0
+    parts = (Fraction(1, 1), Fraction(1, 2))                 # v's coefficients (1, 1) over T_A's (1, 2)
+    assert tuple(a + b for a, b in zip(other, n)) == v
+    assert tuple(a + 2 * b for a, b in zip(other, n)) == _indicator(k, A)
+    low = min(parts)
+    return tuple(sorted(x / low for x in parts))  # type: ignore[return-value]
+
+def energy_of_link_sum(s: int, k: int = E16 - RANK, m: int = LINKS) -> Fraction:
+    """the energy of the sum of s of our m links along our time T_A, in units of <T_A, T_A>: <v, T_A>/<T_A, T_A>
+    (s/m: each link carries the same)"""
+    A = tuple(range(m))
+    t_a = _indicator(k, A)
+    return _form_k(k, _indicator(k, A[:s]), t_a) / _form_k(k, t_a, t_a)

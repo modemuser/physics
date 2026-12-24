@@ -121,8 +121,18 @@ def _read_input_tex(name: str) -> str:
     return txt
 
 
+# a section of the article taken as a chapter of the book (book.tex): in LaTeX its headings go one level up inside a group
+ONE_LEVEL_UP = re.compile(r'^\\begingroup\\let\\subsection\\section\\let\\section\\chapter[ \t]*\n\\input\{([^}]+)\}\n\\endgroup[ \t]*$', re.M)
+
+
+def one_level_up(tex: str) -> str:
+    """The text with \\section made \\chapter and \\subsection made \\section: pandoc keeps a \\let past its group."""
+    return tex.replace('\\section{', '\\chapter{').replace('\\subsection{', '\\section{')
+
+
 def inline_inputs(tex):
     """The book inputs one file per section (paper/book/...), plus title and abstract: pandoc gets them inlined."""
+    tex = ONE_LEVEL_UP.sub(lambda m: one_level_up(inline_inputs(_read_input_tex(m.group(1)))), tex)
     return re.sub(r'^[ \t]*\\input\{([^}]+)\}', lambda m: inline_inputs(_read_input_tex(m.group(1))), tex, flags=re.M)
 
 LEVELS = [('note', 'Note', 'note.html'), ('letter', 'Letter', 'letter.html'), ('article', 'Article', 'article.html'), ('book', 'Book', 'book.html')]
@@ -773,6 +783,12 @@ ANCHOR_ALIASES['questions'] = [
     ('the-objections-not-yet-decided--is-the-lepton-phase-not-numerology-and-is-it-not-already-off',   # 18 Dec: H-022 is part, the answer is back under the failures we state
      'the-objections-that-dissolve-and-the-failures-we-already-state--is-the-lepton-phase-not-numerology-and-is-it-not-already-off'),
 ]
+
+# the addresses the new order of the levels retired (24 Dec), old -> new by page: registry/retired_anchors.json. An entry
+# there goes before one above, whose own target may have been retired since.
+for _page, _new in json.load(open(os.path.join(root, 'registry', 'retired_anchors.json'), encoding='utf-8')).items():
+    ANCHOR_ALIASES[_page] = [(o, g) for o, g in ANCHOR_ALIASES.get(_page, ()) if o not in _new] + list(_new.items())
+ANCHOR_ALIASES['article-illustrated'] = ANCHOR_ALIASES['article']
 
 
 _TAG_OPEN = re.compile(r'<[a-zA-Z0-9]+\b')

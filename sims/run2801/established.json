@@ -1,0 +1,2579 @@
+{
+ "rows": [
+  {
+   "id": "H-001",
+   "name": "Kochen-Specker sets on E8's 120 lines",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_001_kochen_specker",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 6,
+      "machine": 11
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_044_e8_root_counts_theta_weyl_order",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 6,
+      "machine": 23
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-009",
+   "name": "Photon-speed bounds from gamma-ray bursts",
+   "state": "part",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_009_no_linear_term_gamma_ray_bursts",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_031_differs_even_weyl_law_versus_published_odd",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 5,
+      "observer": 12
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_032_differs_zitterbewegung_amplitude",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-010",
+   "name": "Bell / CHSH, loophole-free tests, superdeterminism",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_010_bell_chsh_local_bound_and_two_sqrt_two",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 4
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_a_mirror_at_the_far_end_turns_the_sign_of_e_y",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 6,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_chsh_reaches_tsirelsons_bound_on_the_singlet",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_difference_channel_is_the_singlet_and_turns_with_no_direction",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_meeting_share_is_the_hopf_squares_dot_product",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_reading_chronon_has_the_direction_as_its_hopf_square",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 1,
+      "observer": 5
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_rebits_cos_2_a_minus_b_is_the_singlet_at_twice_the_angle",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 6,
+      "observer": 13
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_singlets_correlation_is_minus_a_dot_b",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_without_the_one_i_the_direction_e_y_is_dead",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 6,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.test_pipeline",
+     "test": "test_ONE_019_bell_chsh_and_tsirelson_through_pipeline",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 12,
+      "machine": 26,
+      "modem": 75,
+      "observer": 43
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-011",
+   "name": "Tsirelson bound and information causality",
+   "state": "part",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_011_tsirelson_bound",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 6
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_a_mirror_at_the_far_end_turns_the_sign_of_e_y",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 6,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_chsh_reaches_tsirelsons_bound_on_the_singlet",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_difference_channel_is_the_singlet_and_turns_with_no_direction",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_meeting_share_is_the_hopf_squares_dot_product",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_reading_chronon_has_the_direction_as_its_hopf_square",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 1,
+      "observer": 5
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_rebits_cos_2_a_minus_b_is_the_singlet_at_twice_the_angle",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 6,
+      "observer": 13
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_the_singlets_correlation_is_minus_a_dot_b",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_singlet",
+     "test": "test_without_the_one_i_the_direction_e_y_is_dead",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 6,
+      "observer": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-012",
+   "name": "Real versus complex quantum theory (Renou et al.), quaternionic tests",
+   "state": "filled",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.machine.test_cpt",
+     "test": "test_the_half_turn_leaves_the_projection_as_i_pi",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 5,
+      "modem": 2
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_real_vs_complex",
+     "test": "test_the_network_score_is_six_root_two",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 20
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_real_vs_complex",
+     "test": "test_the_shared_i_is_what_separates_them",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 21
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-013",
+   "name": "Equivalence principle (MICROSCOPE)",
+   "state": "part",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_013_equivalence_principle_mass_scales_out",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-014",
+   "name": "PPN gamma, beta, light bending, Shapiro delay",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_014_ppn_gamma_beta_one",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_080_perihelion_advance_beta_one",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 2
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_085_shapiro_delay",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 4
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_086_light_bending",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 8,
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_087_ppn_parameters",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-015",
+   "name": "Cavity anisotropy of the speed of light",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_015_cavity_anisotropy_is_quadratic",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-016",
+   "name": "Vacuum birefringence: helicity splitting",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_016_helicities_alike",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-020",
+   "name": "sin^2 theta_W = 3/8 and proton decay",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_020_sin2_theta_W_three_eighths",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 25,
+      "observer": 6
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_mixing",
+     "test": "test_modes_commute_and_v_is_one_mode_by_mode",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 20,
+      "machine": 36,
+      "modem": 21,
+      "observer": 25
+     }
+    },
+    {
+     "module": "physics.tests.test_sides",
+     "test": "test_the_reading_point_is_priced_or_derived",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 17,
+      "machine": 28,
+      "modem": 25,
+      "observer": 16
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-021",
+   "name": "Number of light neutrino types",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_021_every_su5_family_anomaly_free",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 36,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_mixing",
+     "test": "test_modes_commute_and_v_is_one_mode_by_mode",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 20,
+      "machine": 36,
+      "modem": 21,
+      "observer": 25
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_particles_observer",
+     "test": "test_every_family_of_the_ring_holds_one_neutral_doublet_member",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 16,
+      "observer": 4
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_particles_observer",
+     "test": "test_target_the_number_of_light_neutrinos_is_the_pdgs",
+     "outcome": "expected failure",
+     "class": "machine",
+     "parts": {
+      "shared": 8,
+      "machine": 16,
+      "modem": 7,
+      "observer": 11
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-022",
+   "name": "Koide relation and Brannen's angle 2/9",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_089_koide_Q_two_thirds_alone",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 39,
+      "machine": 50,
+      "modem": 109,
+      "observer": 113
+     }
+    },
+    {
+     "module": "physics.tests.modem.demodulation.test_two_pairs",
+     "test": "test_the_leptons_phase_reads_the_sides_of_the_fused_pair",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 31,
+      "machine": 34,
+      "modem": 45,
+      "observer": 36
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_koide_is_equipartition_of_staying_and_moving",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 29,
+      "modem": 25,
+      "observer": 12
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_the_hermitian_gram_has_q_five_ninths",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 23,
+      "machine": 29,
+      "modem": 36,
+      "observer": 11
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_three_events_of_two_are_the_centre_and_arm_table",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 29,
+      "modem": 36,
+      "observer": 13
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-025",
+   "name": "Gleason and the Born rule on 120 lines",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_025_gleason_frame_functions_on_120_lines",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 6,
+      "machine": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-026",
+   "name": "Margolus-Levitin bound",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_026_margolus_levitin_saturated",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 9,
+      "observer": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-028",
+   "name": "Hawking temperature and Bekenstein-Hawking entropy",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_028_kappa_one_over_four_M_and_first_law",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 2,
+      "observer": 4
+     }
+    },
+    {
+     "module": "physics.tests.observer.matter.thermo.test_information",
+     "test": "test_ONE_016_exchange_rate_consistency_audit",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 4,
+      "modem": 1,
+      "observer": 1
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_hawking_temperature_from_the_crowds_count",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 13,
+      "modem": 2,
+      "observer": 14
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_hawking_the_infallers_ticks_run_out_at_kappa",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 3,
+      "modem": 1,
+      "observer": 11
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_old_map_WAL_050_area_over_four_from_the_weight",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 14,
+      "modem": 1,
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_old_map_WAL_051_the_pull_is_greatest_at_the_stop",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 2,
+      "modem": 1,
+      "observer": 5
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_no_way_round_the_stop",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 19,
+      "machine": 26,
+      "modem": 37,
+      "observer": 62
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_nothing_is_evaluated_beyond_the_stop",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 31,
+      "machine": 25,
+      "modem": 48,
+      "observer": 117
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_the_clock_is_never_negative",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 2,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_only_the_total_is_conserved",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 11,
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_spin_drags_like_orbit",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 15,
+      "observer": 13
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_the_steps_rotations_are_l_plus_s",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 14,
+      "observer": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-033",
+   "name": "Klein step: plateau width",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_032_differs_zitterbewegung_amplitude",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_033_klein_step_plateau",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 5,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-034",
+   "name": "Grover walk on Z^2: trapping probability",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_032_differs_zitterbewegung_amplitude",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_034_grover_trapping_on_Z2",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 9,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-038",
+   "name": "Grover walk spectrum from the graph spectrum; flat bands",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_038_grover_spectrum_from_graph_spectrum",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-040",
+   "name": "Landau levels and Hofstadter bands for a walk with link phases",
+   "state": "part",
+   "class": "no test: nothing found",
+   "tests": []
+  },
+  {
+   "id": "H-042",
+   "name": "Zamolodchikov's eight E8 masses",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_042_zamolodchikov_eight_E8_masses",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 2
+     }
+    },
+    {
+     "module": "physics.tests.modem.modulation.test_two_ticks",
+     "test": "test_the_fused_rings_have_zamolodchikovs_radii",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 4,
+      "machine": 14,
+      "modem": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-044",
+   "name": "E8 root counts, theta series, Weyl group, H4 fold",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_044_e8_root_counts_theta_weyl_order",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 6,
+      "machine": 23
+     }
+    },
+    {
+     "module": "physics.tests.modem.modulation.test_two_ticks",
+     "test": "test_the_fused_rings_have_zamolodchikovs_radii",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 4,
+      "machine": 14,
+      "modem": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-045",
+   "name": "E10 lattice II_{9,1}: Weyl vector norm",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_045_E10_weyl_vector_norm",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 3,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_046_cosmological_billiards_E10_signature",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 3,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-046",
+   "name": "Cosmological billiards",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_046_cosmological_billiards_E10_signature",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 3,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-047",
+   "name": "E10 level decomposition against 11D supergravity",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_047_E10_levels_against_11D_supergravity",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-048",
+   "name": "Anomaly-derived hypercharges (Lohitsiri-Tong)",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_021_every_su5_family_anomaly_free",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 36,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_048_anomaly_sums_on_each_family",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 31,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_109_anomaly_cancellation",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 31,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-051",
+   "name": "Jacobson 1995: Einstein equation as an equation of state",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-057",
+   "name": "Black-hole evaporation time",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_hawking_temperature_from_the_crowds_count",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 13,
+      "modem": 2,
+      "observer": 14
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_hawking_the_infallers_ticks_run_out_at_kappa",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 3,
+      "modem": 1,
+      "observer": 11
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_no_way_round_the_stop",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 19,
+      "machine": 26,
+      "modem": 37,
+      "observer": 62
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_nothing_is_evaluated_beyond_the_stop",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 31,
+      "machine": 25,
+      "modem": 48,
+      "observer": 117
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_the_clock_is_never_negative",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 2,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_only_the_total_is_conserved",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 11,
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_spin_drags_like_orbit",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 15,
+      "observer": 13
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_the_steps_rotations_are_l_plus_s",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 14,
+      "observer": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-064",
+   "name": "The Weyl walk on the body-centred cubic lattice",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_031_differs_even_weyl_law_versus_published_odd",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 5,
+      "observer": 12
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_032_differs_zitterbewegung_amplitude",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_064_weyl_walk_on_bcc",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 5,
+      "observer": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-065",
+   "name": "Dirac from a left and a right Weyl walk",
+   "state": "filled",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.established.test_est_quantum",
+     "test": "test_target_H_188_schrodinger_slow_limit",
+     "outcome": "expected failure",
+     "class": "observer",
+     "parts": {}
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_065_dirac_from_left_and_right_weyl",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 5,
+      "observer": 16
+     }
+    },
+    {
+     "module": "physics.tests.modem.translation.test_walk_spin",
+     "test": "test_the_two_hands_are_tied_by_t1",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 12,
+      "modem": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-066",
+   "name": "The photon as a pair of Weyl fermions",
+   "state": "part",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_079_bell_violation_by_the_pair",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-067",
+   "name": "Truini-Marrani-Rios-Irwin: e12 with e8 internal",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_067_lorentzian_complement_of_E8_in_E12",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 1,
+      "observer": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-076",
+   "name": "Octonionic and E8 constructions of the Standard Model",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_076_e8_under_D5_times_A3_248",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-079",
+   "name": "Bell violation by the framework's own light pair",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_079_bell_violation_by_the_pair",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-080",
+   "name": "The perihelion advance (PPN beta = 1)",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_080_perihelion_advance_beta_one",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 2
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_144_perihelion_advance",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 4,
+      "observer": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-082",
+   "name": "Three different family masses",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_082_three_different_lepton_masses_with_two_ninths",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 33,
+      "machine": 49,
+      "modem": 76,
+      "observer": 104
+     }
+    },
+    {
+     "module": "physics.tests.modem.demodulation.test_two_pairs",
+     "test": "test_the_leptons_phase_reads_the_sides_of_the_fused_pair",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 31,
+      "machine": 34,
+      "modem": 45,
+      "observer": 36
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_three_events_of_two_are_the_centre_and_arm_table",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 29,
+      "modem": 36,
+      "observer": 13
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-083",
+   "name": "Gravitational waves: two tensor polarisations at the speed of light",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.modem.stack.test_bit_readings",
+     "test": "test_the_cosine_is_the_screen_steps_half_own_time",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 3,
+      "modem": 6
+     }
+    },
+    {
+     "module": "physics.tests.modem.stack.test_bit_readings",
+     "test": "test_the_cosine_tick_is_the_link_body_with_speed_and_own_time_swapped",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "modem": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-084",
+   "name": "Jackiw-Rebbi zero modes at a sign flip of the mass",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-085",
+   "name": "Light and gravitational waves travel at the same speed",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.modem.stack.test_bit_readings",
+     "test": "test_the_cosine_is_the_screen_steps_half_own_time",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 3,
+      "modem": 6
+     }
+    },
+    {
+     "module": "physics.tests.modem.stack.test_bit_readings",
+     "test": "test_the_cosine_tick_is_the_link_body_with_speed_and_own_time_swapped",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "modem": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-086",
+   "name": "Kaluza-Klein: a metric with one hidden direction gives gravity, a vector field and a scalar",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_086_kaluza_klein_E13_five_links",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 1,
+      "observer": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-087",
+   "name": "Pair creation at a supercritical step and in a field (Klein, Schwinger)",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-089",
+   "name": "Koide's relation Q = 2/3 alone",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_089_koide_Q_two_thirds_alone",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 39,
+      "machine": 50,
+      "modem": 109,
+      "observer": 113
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_koide_is_equipartition_of_staying_and_moving",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 29,
+      "modem": 25,
+      "observer": 12
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_the_hermitian_gram_has_q_five_ninths",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 23,
+      "machine": 29,
+      "modem": 36,
+      "observer": 11
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_three_events_of_two_are_the_centre_and_arm_table",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 29,
+      "modem": 36,
+      "observer": 13
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-090",
+   "name": "The quadrupole formula for gravitational radiation",
+   "state": "part",
+   "class": "no test: Lean",
+   "tests": []
+  },
+  {
+   "id": "H-091",
+   "name": "Coxeter-plane theorem and affine Toda masses (Perron-Frobenius components)",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_091_coxeter_plane_radii_are_perron_frobenius",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 10
+     }
+    },
+    {
+     "module": "physics.tests.modem.modulation.test_two_ticks",
+     "test": "test_the_fused_rings_have_zamolodchikovs_radii",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 4,
+      "machine": 14,
+      "modem": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-093",
+   "name": "Neutron interference in the Earth's gravity (Colella, Overhauser, Werner)",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_093_colella_overhauser_werner_phase",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 1,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-094",
+   "name": "Light's circle at R = 3M",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_094_light_circle_at_R_equals_3M",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-095",
+   "name": "Last stable circle at R = 6M",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_095_last_stable_circle_at_6M",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-096",
+   "name": "Koide's tau mass against the 2026 measurement",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_089_koide_Q_two_thirds_alone",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 39,
+      "machine": 50,
+      "modem": 109,
+      "observer": 113
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_096_koide_tau_prediction_2026",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 33,
+      "machine": 49,
+      "modem": 76,
+      "observer": 104
+     }
+    },
+    {
+     "module": "physics.tests.observer.particles.test_koide_table",
+     "test": "test_three_events_of_two_are_the_centre_and_arm_table",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 29,
+      "modem": 36,
+      "observer": 13
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-098",
+   "name": "Brill-Lindquist data for two bodies at rest",
+   "state": "part",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_098_brill_lindquist_spatial_factor_is_harmonic",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-100",
+   "name": "Tolman-Ehrenfest: temperature in a static field",
+   "state": "filled",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_100_tolman_ehrenfest",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 3,
+      "modem": 1,
+      "observer": 6
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_111_tolmans_law",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-101",
+   "name": "Gravitational redshift between static clocks",
+   "state": "filled",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_014_ppn_gamma_beta_one",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_established",
+     "test": "test_H_101_gravitational_redshift",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 1,
+      "modem": 1,
+      "observer": 2
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_084_gravitational_redshift",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 1,
+      "observer": 2
+     }
+    },
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_087_ppn_parameters",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 3,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-102",
+   "name": "Frame dragging by a rotating body (Lense-Thirring)",
+   "state": "filled",
+   "class": "no test: Lean",
+   "tests": []
+  },
+  {
+   "id": "H-103",
+   "name": "Two-body motion at first post-Newtonian order (Einstein-Infeld-Hoffmann)",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.spacetime.test_two_bodies",
+     "test": "test_conserved_momentum_forces_the_source_factor",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 38,
+      "machine": 18,
+      "modem": 3,
+      "observer": 25
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_two_bodies",
+     "test": "test_eih_coefficients_one_by_one",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 38,
+      "machine": 18,
+      "modem": 3,
+      "observer": 26
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_two_bodies",
+     "test": "test_the_conserved_momentum_is_the_published_one",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 38,
+      "machine": 18,
+      "modem": 3,
+      "observer": 28
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-104",
+   "name": "The nuclear magic numbers 2, 8, 20, 28, 50, 82, 126",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-106",
+   "name": "Shell gaps at the closures",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-107",
+   "name": "Nuclear binding energies (the measured mass table)",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.nuclei.test_chart",
+     "test": "test_target_every_binding_of_the_chart_is_iaeas",
+     "outcome": "expected failure",
+     "class": "machine",
+     "parts": {
+      "shared": 14,
+      "machine": 1,
+      "observer": 38
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_chart",
+     "test": "test_the_chart_beside_weizsaecker_on_the_same_nuclides",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 18,
+      "machine": 1,
+      "observer": 61
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_chart",
+     "test": "test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 10,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.test_scoreboard",
+     "test": "test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 63,
+      "machine": 51,
+      "modem": 99,
+      "observer": 346
+     }
+    },
+    {
+     "module": "physics.tests.observer.test_scoreboard",
+     "test": "test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 63,
+      "machine": 51,
+      "modem": 99,
+      "observer": 345
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-108",
+   "name": "The semi-empirical mass formula (Weizsaecker; Bethe and Bacher)",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.nuclei.test_chart",
+     "test": "test_target_every_binding_of_the_chart_is_iaeas",
+     "outcome": "expected failure",
+     "class": "machine",
+     "parts": {
+      "shared": 14,
+      "machine": 1,
+      "observer": 38
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_chart",
+     "test": "test_the_chart_beside_weizsaecker_on_the_same_nuclides",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 18,
+      "machine": 1,
+      "observer": 61
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_chart",
+     "test": "test_weizsaeckers_five_terms_are_a_least_squares_fit_on_the_charts_nuclides",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 10,
+      "observer": 10
+     }
+    },
+    {
+     "module": "physics.tests.observer.test_scoreboard",
+     "test": "test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 63,
+      "machine": 51,
+      "modem": 99,
+      "observer": 346
+     }
+    },
+    {
+     "module": "physics.tests.observer.test_scoreboard",
+     "test": "test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 63,
+      "machine": 51,
+      "modem": 99,
+      "observer": 345
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-109",
+   "name": "Nickel-56 and the iron peak",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-111",
+   "name": "One-pion exchange between nucleons",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-112",
+   "name": "The neutral pion decays to two photons",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-113",
+   "name": "The charged pion decays to a muon and a neutrino",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-114",
+   "name": "Kaons: strange mesons, charged and neutral",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-115",
+   "name": "The eightfold way: the baryon octet and decuplet",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-116",
+   "name": "The Delta resonance, four charge states",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-117",
+   "name": "Hypernuclei exist",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-118",
+   "name": "Even-even nuclei have 0+ ground states",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-119",
+   "name": "First 2+ energies and B(E2) of even-even nuclei",
+   "state": "part",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.observer.nuclei.test_deformation",
+     "test": "test_c_the_impure_share_rotates",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 28,
+      "modem": 2,
+      "observer": 24
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_rotor",
+     "test": "test_closure_chains_the_textbook_closures_hold_and_6_and_14_do_not",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 20,
+      "modem": 1,
+      "observer": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-121",
+   "name": "The E1 isospin rule in N = Z nuclei",
+   "state": "part",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.observer.nuclei.test_rotor",
+     "test": "test_closure_chains_the_textbook_closures_hold_and_6_and_14_do_not",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 20,
+      "modem": 1,
+      "observer": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-122",
+   "name": "Ground-state spins and parities of light nuclei",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.nuclei.test_seesaws",
+     "test": "test_lithium7_and_the_gap_at_five",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 20,
+      "machine": 13,
+      "modem": 13,
+      "observer": 34
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_seesaws",
+     "test": "test_the_deuteron_crystal_alternates_in_spin",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 20,
+      "machine": 13,
+      "modem": 13,
+      "observer": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-124",
+   "name": "The 56 of the quark model",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-125",
+   "name": "Dirac's g = 2: a spin-1/2 particle's magnetic moment is twice the orbital value per unit angular momentum",
+   "state": "part",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.modem.translation.test_walk_spin",
+     "test": "test_the_link_current_has_gordons_spin_curl_with_g_two",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-126",
+   "name": "Spin gravitates like orbital motion: the gravitomagnetic field of a body is sourced by J = L + S",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.modem.translation.test_walk_spin",
+     "test": "test_the_link_current_has_gordons_spin_curl_with_g_two",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 19
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_hawking_temperature_from_the_crowds_count",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 13,
+      "modem": 2,
+      "observer": 14
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_evaporation",
+     "test": "test_hawking_the_infallers_ticks_run_out_at_kappa",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 3,
+      "modem": 1,
+      "observer": 11
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_no_way_round_the_stop",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 19,
+      "machine": 26,
+      "modem": 37,
+      "observer": 62
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_nothing_is_evaluated_beyond_the_stop",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 31,
+      "machine": 25,
+      "modem": 48,
+      "observer": 117
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_freeze",
+     "test": "test_the_clock_is_never_negative",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 2,
+      "observer": 3
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_only_the_total_is_conserved",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 11,
+      "observer": 7
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_spin_drags_like_orbit",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 15,
+      "observer": 13
+     }
+    },
+    {
+     "module": "physics.tests.observer.spacetime.test_kerr_newman",
+     "test": "test_the_steps_rotations_are_l_plus_s",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 8,
+      "modem": 14,
+      "observer": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-127",
+   "name": "The sign of spin-orbit: vector binding gives the atom's order, scalar binding the nucleus's",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-128",
+   "name": "The noble-gas closures 2, 10, 18, 36, 54, 86, 118 and Madelung's n + l rule",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-129",
+   "name": "A spinor turned by a full turn changes sign: the 4 pi period in neutron interference (Rauch et al.; Werner et al., 1975)",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-131",
+   "name": "Two electrons on one beam splitter leave apart: fermion antibunching",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-133",
+   "name": "Hydrogen's levels and lines: E_n = -R/n^2, n^2 states a level, the Lyman and Balmer series",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-134",
+   "name": "Hydrogen's fine structure (Dirac 1928): E_nj depends on n and j only, splitting of order alpha^2 R / n^3",
+   "state": "part",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.observer.atoms.test_binding",
+     "test": "test_salpeters_recoil",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 22,
+      "observer": 18
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_binding",
+     "test": "test_the_leading_order_carries_the_reduced_mass_in_its_logarithm",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 27,
+      "modem": 1,
+      "observer": 18
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_binding",
+     "test": "test_the_one_loop_lamb_shift_at_alpha_z_alpha_six",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 23,
+      "modem": 1,
+      "observer": 19
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_binding",
+     "test": "test_the_scale_two_ways",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 22,
+      "observer": 8
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_binding",
+     "test": "test_the_two_loop_lamb_shift_from_kallen_sabry_the_slope_and_the_moment",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 20,
+      "observer": 11
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_coulomb_from_the_net",
+     "test": "test_with_two_chiralities_the_1s_is_brown_and_ravenhalls_not_klein_gordons",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 15,
+      "observer": 40
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_spin_orbit",
+     "test": "test_hydrogens_2p_fine_structure_is_nists",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 26,
+      "modem": 4,
+      "observer": 41
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_spin",
+     "test": "test_diracs_2p_split_is_reached_by_the_dirac_control_in_the_walks_ball",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 16,
+      "observer": 9
+     }
+    },
+    {
+     "module": "physics.tests.observer.quantum.test_spin",
+     "test": "test_every_mirror_sector_puts_the_2p_pair_in_diracs_order",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 14,
+      "observer": 32
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-148",
+   "name": "Wigner's SU(4) supermultiplets: spins of the light nuclei, the closure at mass five, saturation",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.nuclei.test_seesaws",
+     "test": "test_lithium7_and_the_gap_at_five",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 20,
+      "machine": 13,
+      "modem": 13,
+      "observer": 34
+     }
+    },
+    {
+     "module": "physics.tests.observer.nuclei.test_seesaws",
+     "test": "test_the_deuteron_crystal_alternates_in_spin",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 20,
+      "machine": 13,
+      "modem": 13,
+      "observer": 35
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-149",
+   "name": "The Tjon line: triton and helium-4 bindings move together",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-150",
+   "name": "One-loop vacuum polarisation: the running of the fine-structure constant",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.modem.test_modem",
+     "test": "test_the_hadrons_screening_read_backwards",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "shared": 25,
+      "modem": 4,
+      "observer": 6
+     }
+    },
+    {
+     "module": "physics.tests.observer.atoms.test_binding",
+     "test": "test_on_shell_screening_from_the_hinge_sets_185_gev_for_hydrogens_alpha",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 27,
+      "machine": 21,
+      "modem": 31,
+      "observer": 6
+     }
+    },
+    {
+     "module": "physics.tests.test_sides",
+     "test": "test_the_reading_point_is_priced_or_derived",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 17,
+      "machine": 28,
+      "modem": 25,
+      "observer": 16
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-151",
+   "name": "Lehmer's number at E10 and Salem numbers up to the plastic number",
+   "state": "filled",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.observer.spacetime.test_stretch",
+     "test": "test_forward_and_backward_sit_at_the_two_ends_of_the_links",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "machine": 9,
+      "observer": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-152",
+   "name": "The E8 to A4 cut-and-project quasicrystal: ten-fold order with inflation by the golden ratio",
+   "state": "part",
+   "class": "machine",
+   "tests": [
+    {
+     "module": "physics.tests.machine.test_bracket",
+     "test": "test_the_rings_of_five_and_ten_are_e9s_coxeter_orbits_by_their_clocks",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 17,
+      "modem": 7
+     }
+    },
+    {
+     "module": "physics.tests.machine.test_bracket",
+     "test": "test_the_screens_ten_is_the_five_with_its_opposites_an_orbit_of_minus_the_tick",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 3,
+      "machine": 11,
+      "modem": 7
+     }
+    },
+    {
+     "module": "physics.tests.modem.modulation.test_loop",
+     "test": "test_the_lattices_own_window_is_a_regular_decagon_and_every_shown_holon_shows_two_of_each_pentagon",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 13,
+      "machine": 4,
+      "modem": 48
+     }
+    },
+    {
+     "module": "physics.tests.modem.screen.test_screen_algebra",
+     "test": "test_the_layered_screen_is_the_modules_shadow",
+     "outcome": "passed",
+     "class": "machine",
+     "parts": {
+      "shared": 49,
+      "machine": 31,
+      "modem": 150
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-153",
+   "name": "Chandrasekhar's limit for ideal white dwarfs",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-154",
+   "name": "Tolman-Oppenheimer-Volkoff's equation of hydrostatic balance",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-155",
+   "name": "Largest neutron-star mass at least PSR J0740+6620",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-158",
+   "name": "Sirius B's mass and radius (HST)",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-160",
+   "name": "Oganesson-294 inside the nuclide table's end",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-161",
+   "name": "Temperature of a moving body and the CMB dipole (Landsberg; Planck)",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-162",
+   "name": "Hydrogen's measured transitions and their Birge ratio (CODATA 2022)",
+   "state": "part",
+   "class": "no test: a run before the package",
+   "tests": []
+  },
+  {
+   "id": "H-164",
+   "name": "Galilean velocity addition and absolute time (v/c -> 0 limit)",
+   "state": "filled",
+   "class": "modem",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_075_lorentz_transformations",
+     "outcome": "passed",
+     "class": "modem",
+     "parts": {
+      "modem": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-174",
+   "name": "Newton inverse-square gravitation (weak-field slow limit)",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_083_newtons_gravity",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 1,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-175",
+   "name": "Kepler's third law from circular orbital angular momentum",
+   "state": "filled",
+   "class": "observer",
+   "tests": [
+    {
+     "module": "physics.tests.laws.test_laws",
+     "test": "test_CRY_083_newtons_gravity",
+     "outcome": "passed",
+     "class": "observer",
+     "parts": {
+      "shared": 1,
+      "observer": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "H-209",
+   "name": "Antihydrogen falls towards the Earth (ALPHA-g)",
+   "state": "filled",
+   "class": "no test: a run before the package",
+   "tests": []
+  }
+ ],
+ "counts": {
+  "filled": {
+   "machine": 12,
+   "modem": 5,
+   "observer": 15,
+   "no test: a run before the package": 11,
+   "no test: Lean": 1
+  },
+  "part": {
+   "observer": 5,
+   "machine": 20,
+   "no test: nothing found": 1,
+   "no test: a run before the package": 18,
+   "no test: Lean": 1,
+   "modem": 4
+  }
+ },
+ "tests_traced": 115
+}

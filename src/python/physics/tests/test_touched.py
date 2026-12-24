@@ -65,6 +65,15 @@ def test_test_change_selects_itself() -> None:
         assert got == ["physics.tests.test_unrelated"], got
 
 
+def test_a_deleted_test_module_is_not_run() -> None:
+    """A test file removed by the change (moved elsewhere) is no test to run; what imported it still is."""
+    tool = _load_tool()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = _make_tree(pathlib.Path(td))
+        got = tool.touched_for_files(["src/python/physics/tests/test_gone.py"], root=tmp)
+        assert got == [], got
+
+
 def test_import_line_change_adds_test_sides() -> None:
     tool = _load_tool()
     with tempfile.TemporaryDirectory() as td:
@@ -346,7 +355,11 @@ def test_commit_pass_cache_skips_unchanged_and_revalidates_on_change() -> None:
         assert r2[0][1] == 0, r2
         assert len(log_file.read_text().splitlines()) == 1, "unchanged test re-executed instead of hitting cache"
         # Edit transitive import -> invalidates cache and re-runs
+        # Python tells a stale .pyc by the source's second and size: a second edit of the same length within the same
+        # second would run the old bytecode (seen on a fast runner, 24 Dec), so the new source is dated later
+        later = (pkg / "helper.py").stat().st_mtime + 2
         (pkg / "helper.py").write_text("H = 2\n", encoding="utf-8")
+        os.utime(pkg / "helper.py", (later, later))
         r3 = cm.run_touched_tests(["physics.tests.test_mod"], root=repo)
         assert r3[0][1] == 0, r3
         assert len(log_file.read_text().splitlines()) == 2, "transitive change did not invalidate cache"

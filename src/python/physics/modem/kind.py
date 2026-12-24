@@ -55,6 +55,12 @@ def with_kind(kind: Kind, places: tuple[int, ...] | None = None, order: Sequence
     return _kind.with_kind(kind, places, _order(order))
 
 
+def b_minus_l_by_name(p: Particle) -> Fraction:
+    """(4 Y - X)/5 read off a state's own hypercharge and X, on any place of the ring; whether it is one direction of E8
+    is not asked (b_minus_l is that direction, fitted on the families)"""
+    return _kind._bl_on_family(p)
+
+
 def b_minus_l(p: Particle, k0: int = 0, order: Sequence[int] | None = None) -> Fraction:
     """B - L of a root by the Cartan direction that is B - L on the four families leaving out k0, the families of the
     tick in use (the order p was read in)"""

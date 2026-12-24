@@ -7,12 +7,12 @@
 >
 > Generated so far, each as the effective theory at its level: the multiplets and charges of the standard model, Schwarzschild's metric and Einstein's equations, Born's rule and Bell's correlation, Dirac's hydrogen. From one phase, $2/9$, come the muon and tau mass ratios within $10^{-4}$; from the measured fine-structure constant and masses, all 66 hydrogen levels of NIST's table within $10^{-5}$; from two measured nuclei and a fitted cluster formula, 2539 nuclear bindings to a median of 0.13%.
 >
-> What is put in stands once in a ledger, and each entry can be swapped to see what breaks. More than five hundred targets are not yet reached, each a failing check that states its target. They are the roadmap; every step, wrong ones included, is in the history. We predict nothing new yet: first comes all that is established.
+> What is put in stands once in a ledger, and each entry can be swapped to see what breaks. More than seven hundred targets are not yet reached, each a failing check that states its target. They are the roadmap; every step, wrong ones included, is in the history. We predict nothing new yet: first comes all that is established.
 
 <!-- /front -->
 
 <!-- standing: written by tools/readme_front.py from registry/established.json and paper/counts.tex -->
-**Where it stands:** of 209 published observations listed as targets, 48 are reached and 49 in part; 562 targets are not reached, each a failing test that states its target. The live counts, law by law and field by field, are on [the status page](https://physics.misera.org/status/).
+**Where it stands:** of 209 published observations listed as targets, 48 are reached and 49 in part; 708 targets are not reached, each a failing test that states its target. The live counts, law by law and field by field, are on [the status page](https://physics.misera.org/status/).
 <!-- /standing -->
 
 Nothing here has been peer reviewed; it is published so that it can be checked. It was made in six weeks by one
@@ -36,6 +36,20 @@ The physics, its targets and its papers in one history. Three things are held he
 The method, physics in Git, is a short essay in [`METHOD.md`](METHOD.md) (generated from
 [`procedure/rules.toml`](procedure/rules.toml); on the site, [the method page](https://physics.misera.org/method.html)).
 What is put in stands once, in `physics.config`.
+
+## What is new in 0.3: energy and mass
+
+- **Energy, momentum and mass from the ticks.** The sums of a particle's bits are its charges; the sums of their squares
+  are an energy and a momentum, fixed by hypercharge, weak isospin and colour, with $E^2 = p^2 + m^2$.
+- **One mass formula.** It gives the charged leptons' ratios within $10^{-4}$. The quarks' four ratios miss by two to
+  sixteen per cent.
+- **Three generations.** If no place in use may be told from another, the anomalies cancel for three generations and
+  for no other number. That condition is an ansatz, and [the questions page](https://physics.misera.org/questions.html)
+  says what falls without it.
+- **The proton from its quarks.** Two up quarks and a down quark add up to the electron turned over.
+
+The short way in is the standalone paper, *From ticks to the standard model*
+([source](paper/standalone/ticks-to-the-standard-model/ticks-to-the-standard-model.tex)).
 
 ## Use it
 
@@ -65,31 +79,44 @@ time on a laptop: [`CONTRIBUTING.md`](CONTRIBUTING.md) section 7 says how long a
 
 Three things a theory on paper cannot do, each a few seconds from `src/python`.
 
-**A target reached, and a target not reached.** The charged leptons' table states its targets, each with its source,
-and runs them:
+**A target reached, and a target not reached.** The mass formula's targets are the measured mass ratios, each with its
+source. One module runs them:
 
 ```sh
-python -m physics.tests.observer.particles.test_koide_table
+python -m physics.tests.observer.particles.test_day_and_height_ratios
 ```
 
 ```text
-ok test_T1_koides_q_for_the_charged_leptons
-ok test_T3_the_lepton_mass_ratios
-xfail test_T5_the_down_quarks -- the table's Q is 2/3 for every sector (r = 1), the down quarks' at one scale is about 0.74; ...
+ok test_target_the_charged_leptons
+xfail test_target_charm_over_up -- c/u: 571.1 against 511.5 +- 11 (+11.6 per cent; ...)
+xfail test_target_top_over_charm -- t/c: 265.5 against 271.3 +- 2.8 (-2.2 per cent; ...)
+...
 ```
 
 `ok` is a target reached: the muon and tau mass ratios against the measured ones. `xfail` is a target not reached: it
 stays in the suite as a failing test that says what is missing, until the physics reaches it.
 
-**A setting swapped.** What is put in stands once, in the ledger. Swap an entry and see exactly what breaks:
+**A number followed to where it comes from.** The electron's bits, squared and summed over a frame of thirty ticks, are
+an energy and a momentum. They give one phase, and the phase gives the masses:
+
+```python
+from physics.observer.particles import one_formula
+
+one_formula.energy_momentum("leptons")             # (27, 9): counts, not electronvolts
+one_formula.phase("leptons")                       # 2/9, which is m^2 / 4 E^2 with m^2 = 27^2 - 9^2
+one_formula.ratios("leptons")                      # (206.770, 16.818); measured: (206.768, 16.818)
+```
+
+**A setting swapped.** What is put in stands once, in the ledger. Swap an entry and see exactly what breaks. The three
+generations rest on one sentence, that nothing is told from another that the machine does not tell apart:
 
 ```python
 from physics import config
-from physics.observer.particles import koide_table
+from physics.observer.particles import three_places
 
-koide_table.lepton_ratios()                        # (206.770, 16.818); measured: (206.768, 16.818)
-with config.override(family_phase_unit="turn"):    # read the phase 2/9 as a part of the turn, not in radians
-    koide_table.lepton_ratios()                    # (14.340, 2.798): the ratios break, Koide's 2/3 still holds
+{len(places) for places, _ in three_places.consistent_and_alike()}        # {3}: three generations
+with config.override(nothing_told_apart="a turn round the places only"):  # ask for less
+    {len(places) for places, _ in three_places.consistent_and_alike()}    # {3, 4, 5}: four and five would pass too
 ```
 
 Every entry of [the ledger](https://physics.misera.org/ledger.html) can be swapped this way, the order of the nine

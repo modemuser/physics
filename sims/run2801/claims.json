@@ -1,0 +1,784 @@
+{
+ "rows": [
+  {
+   "claim": "the form is degenerate at nine",
+   "module": "physics.tests.test_paper",
+   "test": "test_det_of_En_is_9_minus_n_CRY_1346_1437",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "machine": 1,
+    "observer": 3
+   },
+   "machine_files": [
+    "physics/math/e8/en.py"
+   ],
+   "modem_files": []
+  },
+  {
+   "claim": "the modem's rapidity",
+   "module": "physics.tests.test_paper",
+   "test": "test_hinge_identities_CRY_1508",
+   "outcome": "passed",
+   "class": "modem",
+   "parts": {
+    "shared": 7,
+    "modem": 6
+   },
+   "machine_files": [],
+   "modem_files": [
+    "physics/modem/projection/__init__.py"
+   ]
+  },
+  {
+   "claim": "signature (3,1) at twelve",
+   "module": "physics.tests.test_paper",
+   "test": "test_complement_is_U_plus_A_signature_n_minus_9_1_CRY_1511",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "observer": 8
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "signature (3,1) at twelve",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_130_three_directions_one_time",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "observer": 6
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "four null links",
+   "module": "physics.tests.test_paper",
+   "test": "test_n_minus_8_null_links_with_mutual_product_minus_1_CRY_1512",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "machine": 1,
+    "observer": 6
+   },
+   "machine_files": [
+    "physics/math/e8/en.py"
+   ],
+   "modem_files": []
+  },
+  {
+   "claim": "Dirac's mass shell",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_088_dirac",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 5,
+    "observer": 15
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "the tick sorts the 240 roots into multiplets",
+   "module": "physics.tests.test_paper",
+   "test": "test_who_sits_in_each_class_particles_CRY_1509",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 6,
+    "machine": 17,
+    "modem": 6,
+    "observer": 3
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/readout.py"
+   ]
+  },
+  {
+   "claim": "the tick sorts the 240 roots into multiplets",
+   "module": "physics.tests.observer.test_textbook_labels",
+   "test": "test_every_root_has_a_textbook_name",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 41,
+    "machine": 28,
+    "modem": 13,
+    "observer": 9
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/modulation/__init__.py",
+    "physics/modem/readout.py"
+   ]
+  },
+  {
+   "claim": "the standard model's charges",
+   "module": "physics.tests.test_paper",
+   "test": "test_charges_anomalies_and_weak_mixing_on_a_family_CRY_012_109_010",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 3,
+    "machine": 22,
+    "observer": 3
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": []
+  },
+  {
+   "claim": "the clocks of 2, 3 and 5 fused",
+   "module": "physics.tests.machine.test_two_coxeter_elements",
+   "test": "test_e_c_is_the_tensor_product_of_the_ticks_three_clocks",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 5,
+    "machine": 6
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py"
+   ],
+   "modem_files": []
+  },
+  {
+   "claim": "trinification",
+   "module": "physics.tests.modem.translation.test_trinification",
+   "test": "test_the_fused_hour_is_the_ticks_hour_times_three_turns",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 16,
+    "machine": 26,
+    "modem": 22
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/translation/trinification.py"
+   ]
+  },
+  {
+   "claim": "trinification",
+   "module": "physics.tests.modem.translation.test_trinification",
+   "test": "test_each_family_is_one_weight_and_one_twenty_seven",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 16,
+    "machine": 23,
+    "modem": 18,
+    "observer": 3
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/translation/trinification.py"
+   ]
+  },
+  {
+   "claim": "sin^2 theta_W = 3/8 at unification",
+   "module": "physics.tests.modem.translation.test_trinification",
+   "test": "test_the_weak_angle_where_the_couplings_are_equal_is_three_eighths",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 8,
+    "machine": 23,
+    "modem": 18
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/translation/trinification.py",
+    "physics/modem/translation/unification.py"
+   ]
+  },
+  {
+   "claim": "Schwarzschild's metric",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_188_schwarzschild_from_the_shares",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 4,
+    "observer": 6
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "light bending",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_086_light_bending",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 8,
+    "observer": 7
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "the perihelion",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_144_perihelion_advance",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 4,
+    "observer": 2
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "Tolman's law",
+   "module": "physics.tests.laws.test_laws",
+   "test": "test_CRY_111_tolmans_law",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 3,
+    "observer": 6
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "Einstein's equations from delta Q = T dS",
+   "module": "physics.tests.observer.spacetime.test_jacobson",
+   "test": "test_einstein_from_horizons",
+   "outcome": "passed",
+   "class": "modem",
+   "parts": {
+    "shared": 23,
+    "modem": 1,
+    "observer": 35
+   },
+   "machine_files": [],
+   "modem_files": [
+    "physics/modem/translation/__init__.py"
+   ]
+  },
+  {
+   "claim": "8 pi G",
+   "module": "physics.tests.observer.spacetime.test_jacobson",
+   "test": "test_clausius_on_a_local_horizon_gives_eight_pi_G",
+   "outcome": "passed",
+   "class": "modem",
+   "parts": {
+    "shared": 18,
+    "modem": 1,
+    "observer": 19
+   },
+   "machine_files": [],
+   "modem_files": [
+    "physics/modem/translation/__init__.py"
+   ]
+  },
+  {
+   "claim": "Hawking's temperature",
+   "module": "physics.tests.observer.spacetime.test_evaporation",
+   "test": "test_hawking_temperature_from_the_crowds_count",
+   "outcome": "passed",
+   "class": "modem",
+   "parts": {
+    "shared": 13,
+    "modem": 2,
+    "observer": 14
+   },
+   "machine_files": [],
+   "modem_files": [
+    "physics/modem/translation/__init__.py"
+   ]
+  },
+  {
+   "claim": "the lifetime 5120 pi M^3",
+   "module": "physics.tests.observer.spacetime.test_evaporation",
+   "test": "test_hawking_lifetime_is_the_cube_of_the_mass",
+   "outcome": "passed",
+   "class": "modem",
+   "parts": {
+    "shared": 22,
+    "modem": 1,
+    "observer": 28
+   },
+   "machine_files": [],
+   "modem_files": [
+    "physics/modem/translation/__init__.py"
+   ]
+  },
+  {
+   "claim": "Page's curve",
+   "module": "physics.tests.observer.spacetime.test_evaporation",
+   "test": "test_page_curve_over_the_evaporation",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 11,
+    "observer": 23
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "Born's rule",
+   "module": "physics.tests.observer.quantum.test_born",
+   "test": "test_every_frame_reading_is_a_quadratic_form",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 9,
+    "observer": 13
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "the correlation -a.b",
+   "module": "physics.tests.observer.quantum.test_singlet",
+   "test": "test_the_singlets_correlation_is_minus_a_dot_b",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 4,
+    "observer": 10
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "Fock's sphere",
+   "module": "physics.tests.observer.light.test_fock",
+   "test": "test_stereographic_projection_sends_the_coulomb_equation_to_the_spheres_laplacian",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 7,
+    "observer": 17
+   },
+   "machine_files": [],
+   "modem_files": []
+  },
+  {
+   "claim": "hydrogen's levels",
+   "module": "physics.tests.observer.light.test_kernel",
+   "test": "test_hydrogen_levels_and_lines_from_light_kernel",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 10,
+    "machine": 28,
+    "modem": 11,
+    "observer": 23
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/screen/__init__.py"
+   ]
+  },
+  {
+   "claim": "the sum over histories is a matrix power",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_feynmans_sum_over_histories_is_the_matrix_power",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 10,
+    "machine": 34,
+    "modem": 28,
+    "observer": 9
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/screen/__init__.py",
+    "physics/modem/screen/feynman.py"
+   ]
+  },
+  {
+   "claim": "QED's diagrams grow factorially",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_qeds_diagrams_grow_factorially_and_the_histories_by_a_falling_factor",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 15,
+    "machine": 34,
+    "modem": 27,
+    "observer": 8
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/screen/__init__.py",
+    "physics/modem/screen/feynman.py"
+   ]
+  },
+  {
+   "claim": "the matrix power's work grows linearly",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_the_matrix_power_collapses_the_cost",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 10,
+    "machine": 34,
+    "modem": 28,
+    "observer": 10
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/screen/__init__.py",
+    "physics/modem/screen/feynman.py"
+   ]
+  },
+  {
+   "claim": "the matrix power's work grows linearly",
+   "module": "physics.tests.modem.screen.test_feynman",
+   "test": "test_the_electrons_histories_are_a_binomial_times_its_corners",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 10,
+    "machine": 34,
+    "modem": 27,
+    "observer": 8
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/screen/__init__.py",
+    "physics/modem/screen/feynman.py"
+   ]
+  },
+  {
+   "claim": "Koide's form forced by the family cycle",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_a_hermitian_table_commuting_with_the_cycle_is_a_circulant",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 23,
+    "machine": 29,
+    "modem": 25,
+    "observer": 7
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/translation/families_from_the_side.py",
+    "physics/modem/translation/trinification.py"
+   ]
+  },
+  {
+   "claim": "the sum of the events of two",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_three_events_of_two_are_the_centre_and_arm_table",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 27,
+    "machine": 29,
+    "modem": 36,
+    "observer": 13
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/translation/families_from_the_side.py",
+    "physics/modem/translation/family_wheel.py",
+    "physics/modem/translation/trinification.py"
+   ]
+  },
+  {
+   "claim": "the phase sigma_e sigma_o = 2/9",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_the_phase_is_the_side_share_product_in_radians",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 28,
+    "machine": 40,
+    "modem": 45,
+    "observer": 40
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/__init__.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/screen/feynman.py",
+    "physics/modem/screen/reflect.py",
+    "physics/modem/translation/families_from_the_side.py",
+    "physics/modem/translation/trinification.py"
+   ]
+  },
+  {
+   "claim": "the lepton mass ratios",
+   "module": "physics.tests.observer.particles.test_koide_table",
+   "test": "test_T3_the_lepton_mass_ratios",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 33,
+    "machine": 40,
+    "modem": 45,
+    "observer": 41
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/kind.py",
+    "physics/modem/modulation/__init__.py",
+    "physics/modem/modulation/two_ticks.py",
+    "physics/modem/screen/feynman.py",
+    "physics/modem/screen/reflect.py",
+    "physics/modem/translation/families_from_the_side.py",
+    "physics/modem/translation/trinification.py"
+   ]
+  },
+  {
+   "claim": "the chart's bindings",
+   "module": "physics.tests.observer.test_scoreboard",
+   "test": "test_the_chart_gives_iaeas_bindings_to_a_median_deviation_under_a_fifth_of_a_per_cent",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 63,
+    "machine": 51,
+    "modem": 99,
+    "observer": 346
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/e8/en.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/modem.py",
+    "physics/modem/modulation/__init__.py",
+    "physics/modem/modulation/tick_laws.py",
+    "physics/modem/projection/__init__.py",
+    "physics/modem/projection/lens.py",
+    "physics/modem/projection/reading_point.py",
+    "physics/modem/readout.py",
+    "physics/modem/screen/__init__.py",
+    "physics/modem/screen/feynman.py",
+    "physics/modem/screen/reflect.py",
+    "physics/modem/stack/links.py",
+    "physics/modem/translation/angular_momentum.py",
+    "physics/modem/translation/family_wheel.py",
+    "physics/modem/translation/screening.py",
+    "physics/modem/translation/unification.py",
+    "physics/modem/translation/walk_spin.py"
+   ]
+  },
+  {
+   "claim": "the chart's two fitted numbers",
+   "module": "physics.tests.observer.nuclei.test_chart",
+   "test": "test_the_chart_beside_weizsaecker_on_the_same_nuclides",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 18,
+    "machine": 1,
+    "observer": 61
+   },
+   "machine_files": [
+    "physics/math/e8/en.py"
+   ],
+   "modem_files": []
+  },
+  {
+   "claim": "hydrogen's levels in NIST's table",
+   "module": "physics.tests.observer.test_scoreboard",
+   "test": "test_the_lens_gives_nists_hydrogen_levels_to_parts_in_a_million",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 63,
+    "machine": 51,
+    "modem": 99,
+    "observer": 345
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/e8/en.py",
+    "physics/math/kind/__init__.py",
+    "physics/math/kind/invariants.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/modem.py",
+    "physics/modem/modulation/__init__.py",
+    "physics/modem/modulation/tick_laws.py",
+    "physics/modem/projection/__init__.py",
+    "physics/modem/projection/lens.py",
+    "physics/modem/projection/reading_point.py",
+    "physics/modem/readout.py",
+    "physics/modem/screen/__init__.py",
+    "physics/modem/screen/feynman.py",
+    "physics/modem/screen/reflect.py",
+    "physics/modem/stack/links.py",
+    "physics/modem/translation/angular_momentum.py",
+    "physics/modem/translation/family_wheel.py",
+    "physics/modem/translation/screening.py",
+    "physics/modem/translation/unification.py",
+    "physics/modem/translation/walk_spin.py"
+   ]
+  },
+  {
+   "claim": "hydrogen's levels with the Lamb shift",
+   "module": "physics.tests.observer.test_scoreboard",
+   "test": "test_the_lamb_shift_brings_nists_hydrogen_levels_to_parts_in_ten_billion",
+   "outcome": "passed",
+   "class": "modem",
+   "parts": {
+    "shared": 26,
+    "modem": 5,
+    "observer": 69
+   },
+   "machine_files": [],
+   "modem_files": [
+    "physics/modem/modulation/__init__.py",
+    "physics/modem/projection/__init__.py",
+    "physics/modem/projection/lens.py",
+    "physics/modem/translation/screening.py"
+   ]
+  },
+  {
+   "claim": "water is bent",
+   "module": "physics.tests.observer.molecules.test_water",
+   "test": "test_water_is_bent_at_bond_length",
+   "outcome": "passed",
+   "class": "machine",
+   "parts": {
+    "shared": 25,
+    "machine": 22,
+    "modem": 79,
+    "observer": 91
+   },
+   "machine_files": [
+    "physics/machine/tick.py",
+    "physics/math/e8/__init__.py",
+    "physics/math/e8/en.py",
+    "physics/math/kind/__init__.py"
+   ],
+   "modem_files": [
+    "physics/modem/day_sums.py",
+    "physics/modem/kind.py",
+    "physics/modem/readout.py",
+    "physics/modem/screen/__init__.py"
+   ]
+  },
+  {
+   "claim": "what we put in is counted once",
+   "module": "physics.tests.test_config",
+   "test": "test_put_ins_and_constants_live_in_config",
+   "outcome": "passed",
+   "class": "observer",
+   "parts": {
+    "shared": 13
+   },
+   "machine_files": [],
+   "modem_files": []
+  }
+ ],
+ "counts": {
+  "machine": 22,
+  "modem": 6,
+  "observer": 12
+ }
+}

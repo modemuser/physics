@@ -771,8 +771,9 @@ def test_the_pdfs_are_named_for_the_title() -> None:
 # to several lines; its prose holds the note's limit of inline formulas per 100 words, and a paragraph at most eight.
 # The appendices (A the ledger, B the targets not reached) stay dense and are not read here.
 ARTICLE_CADENCE_PER_PARAGRAPH = 8
-ARTICLE_BODY = ("1-e8-to-spacetime", "2-tick-and-standard-model", "3-gravity", "4-quantum", "5-masses",
-                "6-put-in-and-not-reached")
+ARTICLE_BODY = ("1-from-counting-to-particles", "2-energy-momentum-mass", "3-modem-and-spacetime", "4-gravity", "5-quantum",
+                "6-atoms-nuclei-water",
+                "7-put-in-and-not-reached")
 
 
 def _article_section_cadence(section: str) -> None:

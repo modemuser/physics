@@ -145,6 +145,269 @@ def test_target_the_quark_mass_ratios_come_from_the_rule() -> None:
         assert abs(t.delta - p["delta"]) <= 3 * t.delta_err and abs(t.r - p["r"]) <= 3 * t.r_err, sector
 
 
+# ------------------------------------------------------------------------------------------------ run 2812
+# energy and mass on the fused pair: the phase is (m/2E)^2, the amplitude the Doppler factor
+
+def test_the_phase_is_the_mass_over_twice_the_energy_squared_and_the_doppler_law_the_clock() -> None:
+    """On every sector's fused pair, with the package's own (E, D) = (E_e + E_o, E_e - E_o) and m^2 = 4 E_e E_o
+    (composites): the rule's delta = sigma_e sigma_o is m^2/(4 E^2), and the Doppler law's r^2/2 is the clock
+    (E - |D|)/(E + |D|) = sigma_-/sigma_+, the Doppler factor squared at the speed |u| = |D|/E. On the leptons
+    (E, D, m^2) = (27, -9, 648): speed 1/3, delta = 2/9, r = 1 as under the two older laws."""
+    from physics.observer.particles import composites as C
+    assert "doppler" in H.R_LAWS
+    for sector in ("leptons", "up", "down"):
+        (sides,) = {C.sides(C.vsum(pair)) for pair in H.joined_pairs(sector)}
+        E, D = C.energy_momentum(sides)
+        (u,) = H.rule_u(sector)
+        assert abs(u) == Fraction(abs(D), E)
+        assert QA.side_product(u) == Fraction(C.mass_squared(sides), 4 * E * E)
+        assert H.r_squared(u, "doppler") / 2 == Fraction(E - abs(D), E + abs(D)) == Fraction(min(sides), max(sides))
+    assert H.r_squared(THIRD, "doppler") == 1
+    assert {C.energy_momentum(C.sides(C.vsum(pair))) for pair in H.joined_pairs("leptons")} == {(27, -9)}
+
+
+def test_one_tick_swaps_the_sides_and_keeps_the_phase() -> None:
+    """The view from the other side is one tick later: the tick carries a fused pair with sides (E_e, E_o) to one with
+    (E_o, E_e) (a day has an even number of ticks). Energy, mass and the phase are kept; the momentum changes sign and
+    the clock E_e/E_o is inverted: 1/2 becomes 2 on the leptons."""
+    from physics.machine import tick
+    from physics.observer.particles import composites as C
+    w = tick.tick_matrix()
+    for sector in ("leptons", "up", "down"):
+        for pair in H.joined_pairs(sector):
+            v = C.vsum(pair)
+            e, o = C.sides(v)
+            assert C.sides(tuple(int(x) for x in w @ [int(x) for x in v])) == (o, e)
+
+
+def _up_doppler_today() -> str:
+    t = QA.triple("up", "common")
+    (u,) = H.rule_u("up")
+    return (f"the Doppler law gives r = {math.sqrt(H.r_squared(u, 'doppler')):.5f} on the sides (21, 26), measured "
+            f"{t.r:.5f} +- {t.r_err:.5f} at one scale; it agreed (1.27065) while the masses ran with the package's own "
+            f"alpha_s = 1/10 in place of the measured one (runs 2812, 2935)")
+
+
+@expected_failure(_up_doppler_today)
+def test_the_doppler_law_gives_the_up_types_amplitude_at_one_scale() -> None:
+    """Target (PDG, the up, charm and top masses run to one scale, the Z mass, all three roots positive): the amplitude
+    r of the up type's wheel is the Doppler law's on its fused pair, sides (21, 26): r^2 = 2 x 21/26, r = 1.27098,
+    within 2 of its PDG errors."""
+    (u,) = H.rule_u("up")
+    assert H.r_squared(u, "doppler") == Fraction(2 * 21, 26)
+    t = QA.triple("up", "common")
+    assert abs(math.sqrt(H.r_squared(u, "doppler")) - t.r) <= 2 * t.r_err, (t.r, t.r_err)
+
+
+def _down_doppler_today() -> str:
+    (u,) = H.rule_u("down")
+    r = math.sqrt(H.r_squared(u, "doppler"))
+    parts = [f"{s}: measured r {QA.triple('down', s).r:.4f}, asking |u| = "
+             f"{(1 - QA.triple('down', s).r ** 2 / 2) / (1 + QA.triple('down', s).r ** 2 / 2):.4f}" for s in SCALES]
+    return (f"run 2812: the down type's fused pair has sides (25, 26), |u| = {u}, and the Doppler law gives r = {r:.4f}; "
+            + "; ".join(parts) + "; and the rule's phase is off for both quark sectors as before (ONE-419)")
+
+
+@expected_failure(_down_doppler_today)
+def test_target_the_doppler_law_gives_the_down_types_amplitude() -> None:
+    """Target (PDG, the down, strange and bottom masses, quoted or run to one scale): the down type's amplitude r is
+    the Doppler law's on its fused pair, within max(2 PDG errors, the scheme spread)."""
+    assert H.quark_verdict("doppler")["down"]["r_hits"]
+
+
+# ------------------------------------------------------------------------------------------------ run 2813
+# the thirds of the day as three links, and the neutrino as the fourth
+
+def test_each_third_of_the_day_carries_a_third_of_the_charged_leptons_pair() -> None:
+    """Split by the tick's place in the clock of three (t mod 3), each third of the day carries 9 of the fused pair's
+    27, 3 on its even ticks and 6 on its odd: three alike parts, each with the whole's 1 : 2 (alike thirds are what
+    a root without colour has, run 2814; they are not three of the four links). The left hand carries (2, 3) a third, the right
+    (1, 1), where both carry a bit (0, 2). So every third is a mix of both hands; no third is one hand."""
+    from physics.observer.particles import composites as C
+    for a, b in H.joined_pairs("leptons"):
+        assert H.thirds(C.vsum((a, b))) == ((3, 6),) * 3
+        assert H.thirds(a) == ((2, 3),) * 3 and H.thirds(b) == ((1, 1),) * 3
+
+
+def test_the_quark_pairs_thirds_are_two_alike_and_one_heavy() -> None:
+    """A fact of the package: the up type's fused pair carries (7, 2), (7, 2), (7, 22) on its thirds (9, 9, 29) and the
+    down type's (3, 10), (3, 10), (19, 6) (13, 13, 25); which third is the heavy one goes round with the colour
+    (20 and 30 pairs each)."""
+    from collections import Counter
+    from physics.observer.particles import composites as C
+    want = {"up": ((7, 2), (7, 2), (7, 22)), "down": ((3, 10), (3, 10), (19, 6))}
+    for sector, parts in want.items():
+        got = [H.thirds(C.vsum(pair)) for pair in H.joined_pairs(sector)]
+        assert all(tuple(sorted(t)) == parts for t in got), sector
+        heavy = Counter(t.index(parts[2]) for t in got)
+        assert len(heavy) == 3 and len(set(heavy.values())) == 1, heavy
+
+
+def test_the_momentum_of_a_sum_of_roots_is_hypercharge_times_weak_isospin() -> None:
+    """D = E_e - E_o = -12 Y T_3 with Y and T_3 the sums over the roots (ONE-418 has it on single roots): on every
+    joined pair of the three sectors, and on every pair with any of the 240 roots added. So a sum of roots is at rest
+    exactly when it has no weak isospin or no hypercharge. The charged leptons' pair has Y = -3/2, T_3 = -1/2: D = -9."""
+    from physics.math import e8
+    from physics.modem import kind as P
+    from physics.observer.particles import composites as C
+    charges = {tuple(r): (P.particle(tuple(r)).Y, P.particle(tuple(r)).T3) for r in e8.ROOTS}
+    for sector in ("leptons", "up", "down"):
+        for a, b in H.joined_pairs(sector):
+            y, t3 = charges[a][0] + charges[b][0], charges[a][1] + charges[b][1]
+            assert C.energy_momentum(C.sides(C.vsum((a, b))))[1] == -12 * y * t3
+            for r, (yr, tr) in charges.items():
+                assert C.energy_momentum(C.sides(C.vsum((a, b, r))))[1] == -12 * (y + yr) * (t3 + tr)
+    (lepton,) = {(charges[a][0] + charges[b][0], charges[a][1] + charges[b][1]) for a, b in H.joined_pairs("leptons")}
+    assert lepton == (Fraction(-3, 2), Fraction(-1, 2))
+
+
+def test_a_neutrino_brings_the_charged_leptons_pair_to_rest_as_the_fourth_link() -> None:
+    """The fourth link. Added to a charged lepton's fused pair (left a, right b), every one of the ten neutral members
+    of the lepton doublet brings it to rest: sides equal. Its energy is 12, 24, 36 or 48 by the two inner products
+    (<a, nu>, <b, nu>). For the four a pair with (0, 1) the three have sides (18, 18): energy 36 = 4 x 9, the pair's
+    27 = 3 x 9 plus one more ninth all on the even ticks (light-like, as the dropped link), and each third of the day
+    carries (6, 6). That is the body of all four links (higher.link_sum_reading(4): at rest, clock 1) against the sum
+    of three (speed 1/3, clock 1/2), the energies as 4 : 3."""
+    from physics.observer.spacetime import higher as HI
+    census = H.neutrino_census()
+    assert census == {(-1, 0, 12): 60, (-1, 1, 24): 30, (0, 0, 24): 60, (0, 1, 36): 120, (1, 1, 48): 30}, census
+    assert all(len(v) == 4 and all(t == ((6, 6),) * 3 for t in v) for v in H.fourth_link_thirds().values())
+    assert len(H.fourth_link_thirds()) == 30
+    assert HI.link_sum_reading(4)["speed squared"] == 0 and HI.link_sum_reading(4)["clock"] == 1
+    assert Fraction(27, 36) == HI.energy_of_link_sum(3) / HI.energy_of_link_sum(4)
+
+
+# ------------------------------------------------------------------------------------------------ run 2814
+# thirds against links: alike thirds mean no colour; the sides lie on one pairing of the four links
+
+def test_alike_thirds_mean_no_colour() -> None:
+    """The clock of three is the colour's: of the 240 roots exactly the 72 without colour carry the same squared bits
+    on each third of the day (t mod 3), the 168 with colour do not. So the charged leptons' three alike thirds
+    (run 2813) say that the pair has no colour, and the quarks' heavy third is their colour."""
+    from collections import Counter
+    from physics.math import e8
+    from physics.modem import kind as P
+    got = Counter((len(set(H.thirds(tuple(r)))) == 1, P.particle(tuple(r)).colour == (0, 0, 0)) for r in e8.ROOTS)
+    assert got == {(True, True): 72, (False, False): 168}, got
+
+
+def test_the_sides_lie_on_one_pairing_of_the_four_links() -> None:
+    """An order that lays the even ticks on two links and the odd ticks on the other two (the raster's 't mod 4', and
+    the two orders for the other two pairings) puts a fused pair's sides on that pairing: (E_e, E_o, E_e, E_o) over two
+    days. Read with the links' form 1 - J the pair then moves along the pairing's axis of space at
+    speed^2 = (D/E)^2/3; the three pairings give three perpendicular axes; the fastest a sum of links goes along an
+    axis is speed^2 1/3 (higher.link_sum_reading(2)), so the sides' |D|/E is the speed in units of that. The charged
+    leptons' pair: (9, 18, 9, 18), speed^2 1/27, a third of the axis's fastest. With its neutrino: (18, 18, 18, 18),
+    at rest on every order."""
+    from physics.observer.particles import composites as C
+    from physics.observer.spacetime import higher as HI
+    fastest = HI.link_sum_reading(2)["speed squared"]
+    assert fastest == Fraction(1, 3)
+    axes = []
+    for order in H.PAIRING_ORDERS:
+        for sector in ("leptons", "up", "down"):
+            for pair in H.joined_pairs(sector):
+                v = C.vsum(pair)
+                e, o = C.sides(v)
+                c = H.squares_on_links(v, order)
+                assert sorted(c) == sorted((e, e, o, o)) and all(c[order[t]] == (e, o)[t % 2] for t in range(4))
+                E, D = C.energy_momentum((e, o))
+                assert H.link_speed_squared(c) == Fraction(D * D, E * E) * fastest
+        (a, b) = sorted(H.joined_pairs("leptons"))[0]
+        axes.append(H.link_velocity(H.squares_on_links(C.vsum((a, b)), order)))
+        assert H.link_speed_squared(H.squares_on_links(C.vsum((a, b)), order)) == Fraction(1, 27)
+        for nu in H.neutral_doublet_roots():
+            assert H.link_speed_squared(H.squares_on_links(C.vsum((a, b, nu)), order)) == 0
+    form = lambda x, y: sum(p * q for p, q in zip(x, y)) - sum(x) * sum(y)
+    assert all(form(axes[i], axes[j]) == 0 for i in range(3) for j in range(i))
+    assert len({form(x, x) for x in axes}) == 1
+
+
+def test_the_packages_link_order_hides_the_motion_over_a_year() -> None:
+    """Under the package's order (forward then mirror: every link takes as many even ticks as odd) a fused pair's
+    squared bits are the same on all four links over a year, E on each: at rest. Within the year the first four ticks
+    and the next four lay the sides on the links the opposite way round: the motion along the axis goes there and back."""
+    from physics.modem.stack import links as L
+    from physics.observer.particles import composites as C
+    for sector in ("leptons", "up", "down"):
+        for pair in H.joined_pairs(sector):
+            v = C.vsum(pair)
+            E = sum(C.sides(v))
+            assert H.squares_on_links(v, L.ORDERS[L.DEFAULT]) == (E, E, E, E)
+    seq = L.ORDERS[L.DEFAULT]
+    assert [seq[t] % 2 for t in range(4)] == [0, 1, 0, 1] and [seq[t] % 2 for t in range(4, 8)] == [1, 0, 1, 0]
+
+
+# ------------------------------------------------------------------------------------------------ run 2815
+# two on three: the ring of five; a generation takes a fifth of the day, not a pairing; the turns are not the mass
+
+def test_a_lepton_doublet_root_is_two_fifths_one_way_and_three_the_other() -> None:
+    """Split the day by the ring of five (t mod 5; the tick carries a root from place to place, and fifth k is the
+    place (3 - k) mod 5). Each of the 40 roots of the lepton doublet and its conjugate carries 3 squared bits on every
+    fifth, all on one side of that fifth: on its own two ring places one side, on the other three places the other. So
+    its sides are 2 x 3 and 3 x 3, (6, 9) or (9, 6) by the sign of T_3: two against three. Each of the 10 charged
+    singlets sits on one fifth, its own place, with both sides (3, 3): at rest."""
+    from physics.math import e8
+    from physics.modem import kind as P
+    doublets = singlets = 0
+    kinds = {P.particle(a).kind for a, _ in H.joined_pairs("leptons")}
+    right = {P.particle(b).kind for _, b in H.joined_pairs("leptons")}
+    for r in map(tuple, e8.ROOTS):
+        p, f = P.particle(r), H.fifths(r)
+        if p.kind in kinds or tuple(-x for x in p.kind[:1]) + p.kind[1:] in kinds:
+            doublets += 1
+            assert all(sorted(x) == [0, 3] for x in f), f
+            own = {k for k in range(5) if H.place_of_fifth(k) in p.places}
+            assert len(own) == 2 and len({f[k] for k in own}) == 1 and len({f[k] for k in set(range(5)) - own}) == 1
+            assert f[min(own)] != f[min(set(range(5)) - own)]
+        if p.kind in right or tuple(-x for x in p.kind[:1]) + p.kind[1:] in right:
+            singlets += 1
+            (place,) = p.places
+            assert all(f[k] == ((3, 3) if H.place_of_fifth(k) == place else (0, 0)) for k in range(5)), f
+    assert (doublets, singlets) == (40, 10)
+
+
+def test_a_joined_pair_splits_the_five_places_two_one_two() -> None:
+    """The algebra's own answer to two roots on the ring: a left root a (two places) and a right root b (one place)
+    with <a, b> = 1 span a hexagon, a, b and h = b - a; h is a neutral member of the doublet standing on the two
+    places left. The five places are a's two, b's one and h's two, on all 30 pairs."""
+    from physics.modem import kind as P
+    for a, b in H.joined_pairs("leptons"):
+        h = tuple(y - x for x, y in zip(a, b))
+        assert h in H.neutral_doublet_roots()
+        assert sorted(P.particle(a).places + P.particle(b).places + P.particle(h).places) == [0, 1, 2, 3, 4]
+
+
+def test_a_generation_takes_a_fifth_of_the_day_and_not_a_pairing_of_the_links() -> None:
+    """The first sharp question of run 2814. A charged lepton's fused pair carries (3, 12) on the fifth of its right
+    hand's place and 3 on each other fifth, one-sided: the pairs on different places differ by which fifth is the
+    heavy one. On the links they do not differ: under each of the three pairing orders all 30 pairs lie the same way."""
+    from physics.modem import kind as P
+    from physics.observer.particles import composites as C
+    laid = {order: set() for order in H.PAIRING_ORDERS}
+    for a, b in H.joined_pairs("leptons"):
+        v = C.vsum((a, b))
+        f = H.fifths(v)
+        (place,) = P.particle(b).places
+        assert sorted(f) == sorted([(3, 12), (0, 3), (0, 3), (3, 0), (3, 0)])
+        assert f[[H.place_of_fifth(k) for k in range(5)].index(place)] == (3, 12)
+        for order in H.PAIRING_ORDERS:
+            laid[order].add(H.squares_on_links(v, order))
+    assert all(len(x) == 1 for x in laid.values())
+
+
+def test_the_turns_under_the_packages_order_are_the_same_for_every_root() -> None:
+    """The second sharp question of run 2814. Under the package's order the sides change links 30 times a year, once
+    every four ticks, for every root alike: the turns are the order's, not the root's, so they cannot be what makes
+    one mass differ from another. The same reason gives the two 1/sqrt 3: the fastest along an axis and the drift of a
+    window of two shared links (run 2804) are both the sum of two links."""
+    from physics.modem.stack import links as L
+    from physics.observer.spacetime import higher as HI
+    assert H.turns_a_year(L.ORDERS[L.DEFAULT]) == 30
+    assert all(H.turns_a_year(order) == 0 for order in H.PAIRING_ORDERS)
+    assert HI.window_speed_squared_by_shared()[2] == HI.link_sum_reading(2)["speed squared"] == Fraction(1, 3)
+
+
 # ------------------------------------------------------------------------------------------------ after the quarks
 # (computed after the quark side: guides, counted in the lab notes)
 

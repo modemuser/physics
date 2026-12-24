@@ -7,6 +7,7 @@
 \usepackage{xcolor}
 \usepackage{longtable,array,booktabs}
 \usepackage{graphicx}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
@@ -14,6 +15,8 @@
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
 \definecolor{blankc}{RGB}{160,60,20}
 \definecolor{markc}{RGB}{90,90,90}
+\definecolor{evenc}{RGB}{31,78,121}
+\definecolor{oddc}{RGB}{200,120,40}
 % a mark: how a statement was obtained, with its record
 \newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
 % a blank: a piece still to be filled
@@ -38,13 +41,14 @@
 {\small\itshape Marks: \mk{L} a theorem in Lean, \mk{T} a test in the package, \mk{C} computed exactly, \mk{D} computed in digits, \mk{H} by hand, \mk{R} a reading, \mk{P} put in, \mk{O} open, each with its
 record; the code, Lean proofs~\cite{demoura2021} with Mathlib~\cite{mathlib2020} and data accompany this paper in a public repository. The full text is the book.\par}
 
-% The article, rewritten from paper/OUTLINE.md (15 Dec): one file a section under paper/article/; the derivations.
-\input{article/1-e8-to-spacetime}
-\input{article/2-tick-and-standard-model}
-\input{article/3-gravity}
-\input{article/4-quantum}
-\input{article/5-masses}
-\input{article/6-put-in-and-not-reached}
+% The article, rewritten from paper/OUTLINE.md (15 Dec): one file a section under paper/article/; the derivations; in the order of 24 Dec, sections 1 and 2 with the shared text of paper/common.
+\input{article/1-from-counting-to-particles}
+\input{article/2-energy-momentum-mass}
+\input{article/3-modem-and-spacetime}
+\input{article/4-gravity}
+\input{article/5-quantum}
+\input{article/6-atoms-nuclei-water}
+\input{article/7-put-in-and-not-reached}
 
 \appendix
 \input{article/A-the-ledger}

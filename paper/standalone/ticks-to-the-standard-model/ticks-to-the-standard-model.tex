@@ -1,0 +1,100 @@
+% From ticks to the standard model: a standalone paper.
+% Build, in this folder: tectonic ticks-to-the-standard-model.tex
+% One folder a standalone paper under paper/standalone/; the bibliography is the papers' one, paper/refs.bib.
+% Numbers: physics.observer.particles.day_and_height (masses, angle, factors, report, report_balance), one_formula
+% (energy_momentum, carrier_masses, PUT_IN, LOOSE, BORROWED_LAWS), hub_ticks.values (the figure); measured values from
+% registry/data/pdg_summaries.csv and quark_masses_one_scale.csv. No number is typed from memory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.15}
+\definecolor{markc}{RGB}{90,90,90}
+\definecolor{evenc}{RGB}{31,78,121}
+\definecolor{oddc}{RGB}{200,120,40}
+\newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\title{From ticks to the standard model\\[0.5em]{\normalsize\itshape\mdseries One mass formula: what it reaches, and where it misses}}
+\author{Thomas Misera, independent researcher\\[0.2em]
+  \small\href{mailto:physics@misera.org}{physics@misera.org} \quad \url{https://physics.misera.org}}
+\date{Draft, unreviewed work in progress, \today}
+\begin{document}
+\maketitle
+
+\begin{quote}\small
+How far does counting get? We start from one distinction, a tick that is empty or carries a bit, and let one tick be the nine mirrors of affine $E_8$, each used once. After thirty ticks every root of $E_8$ is back where it started. What the roots carry in those thirty ticks sorts them into the particles and forces of the standard model, with their charges. The squares of the same counts obey Einstein's $E^2 = p^2 + m^2$, with energy, momentum and mass each written in hypercharge, weak isospin and colour: the momentum is hypercharge times weak isospin, and a particle that feels no weak force is at rest. For the electron $27^2 = 9^2 + 648$. The proton, added up from its quarks, is the electron turned over, number by number. The ratio of mass to energy gives one angle, for the electron two ninths, and the angle gives the three generations one mass formula. From the electron's mass alone it gives the muon's to one part in a hundred thousand and the tau's within its measured error. The quarks follow the same formula with one step added, and miss by two to sixteen per cent. Koide's formula and the two ninths were known before this work; what we add is where they come from. We list what is put in, what is borrowed and what fails.
+\end{quote}
+
+{\small\itshape Marks: \mk{L} a theorem in Lean, \mk{C} computed exactly, \mk{D} compared with measurement in digits, \mk{P} put in, each with its record. The code, the proofs and the data are public.\par}
+
+\section{One distinction}
+
+\paragraph{Empty or carrying.} A tick is one step of time. It is empty or it carries a bit. Of all ticks a share $\alpha$ is empty and a share $\omega$ carries a bit, and the two shares add to one:
+\[
+\alpha + \omega = 1 .
+\]
+We start here as motivation, not as proof. The question is how much follows once we say what a tick does.
+
+\section{The tick}
+\input{../../common/tick}
+
+\section{Particles and forces}
+\input{../../common/particles}
+
+\section{\texorpdfstring{$E^2 = p^2 + m^2$}{E2 = p2 + m2}, counted}
+\input{../../common/counted}
+
+\section{The electron}
+\input{../../common/electron}
+
+\section{The mass formula}
+\input{../../common/mass-formula}
+
+\section{The electron, the muon and the tau}
+\input{../../common/charged-leptons}
+
+\section{One, one, one}
+\input{../../common/one-one-one}
+
+\section{The quarks}
+\input{../../common/quarks}
+
+\section{The carriers of the forces}
+\input{../../common/carriers}
+
+\section{What is put in}
+
+\paragraph{Into the formula.} Two sentences \mk{P ONE-697}:
+\begin{enumerate}
+\item Nothing is told apart that the machine of mirrors does not tell apart.
+\item Of all that satisfies the first sentence, the least is moved.
+\end{enumerate}
+
+\paragraph{Into the quarks.} One comparison: a quark's charge is measured against the electron's. It gives the stretch.
+
+\paragraph{Borrowed.} Four laws are taken from physics as it is: a mass joins opposite hands~\cite{dirac1928}; it joins two states of one spin; the anomalies cancel~\cite{bouchiat1972}; and colour is never seen~\cite{gellmann1964}. The scale of each family is measured.
+
+\paragraph{Not settled.} Three choices follow neither from the two sentences nor from the laws: how the ways of staying and stepping are weighed, that three steps of the generations come back with a plus sign, and in which order the thirty ticks are averaged.
+
+\paragraph{What was known before.} We knew the masses when we built the formula. Koide's formula is from 1982. Brannen found the two ninths in the measured masses in 2005~\cite{brannen2006}, and the form has been tried on the quarks~\cite{zenczykowski2012}. $E_8$ has been brought to Koide's formula by another road, with two parameters~\cite{tang2025}. Einstein's relation is Einstein's. We know of no earlier work that writes energy, momentum and mass in hypercharge, weak isospin and colour, or that gets the two ninths from them. The formula here was reached over some eighty recorded computer runs, and many of them failed. The agreement of the leptons is therefore no evidence by itself. What can be judged is the way from the mirrors to the formula, and how little is put in along it.
+
+\section{What would decide}
+
+\paragraph{The tau.} The formula puts the tau at $1776.985$~MeV. A measurement with a quarter of today's error could exclude it. It would not single this work out, since Koide's ratio with the measured electron and muon gives $1776.969$~MeV.
+
+\paragraph{Not reached.} The mixing of the quarks, the masses of the neutrinos, the scale of each family and the measured weak angle are not reached. The leptoquarks $X$ and the matter on the two unused places of the ring have not been seen, and we do not explain why. That $E_8$ brings every family together with its mirror image of the opposite hand is a known objection to using it~\cite{distler2009}, and it stands.
+
+\paragraph{What is missing.} The work has no prediction of its own yet, a number nobody has measured that this formula gives and Koide's does not. The quarks are where we look next: all four ratios ask for a slightly larger stretch, and the formula has no free number left to give it.
+
+{\small\itshape This work was done with AI agents; how it was made is told on the website.\par}
+
+\bibliographystyle{unsrturl}
+\bibliography{../../refs}
+\end{document}

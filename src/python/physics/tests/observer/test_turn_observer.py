@@ -211,6 +211,10 @@ STOREY_ALLOWLIST: dict[tuple[str, str], str] = {
     ("physics.math.e8.series", "_continuum_angle"):
         "above E9 the Coxeter element's unit-circle eigenvalues are Salem conjugates that no clock returns: their angle "
         "is a real number, a fraction of the turn only through the turn",
+    ("physics.modem.stack.forward_turn", "tick_turn"):
+        "an angle measured in a plane of the tick is read in ticks: a fraction of the turn only through the turn",
+    ("physics.modem.stack.handed_angle", "signed_angle"):
+        "an angle measured between two parts of a root is read in half turns, a fraction of the turn only through the turn",
     ("physics.observer.sheets.unskew", "_Parser.atom"): "reads the written pi of a sheet's formula as the half turn",
     ("physics.observer.sheets.unskew", "_kind"): "a written number is transcendental when it carries the turn's pi or e",
     ("physics.observer.sheets.unskew", "audit"): "caches the audit of the written formulas on the turn (their pi reads the turn)",

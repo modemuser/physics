@@ -7,11 +7,11 @@ This section gives the second equation of the modem, the projection. A root of a
 
 The vocabulary is short. The \emph{step} is the vector $(1, u)$, one tick of time and $u = \omega - \alpha$ across, with \emph{null components} $1 - u = 2\alpha$ and $1 + u = 2\omega$. The \emph{latitude} is the angle $\theta$ with $\sin\theta = u$, the angle of the point $(2\sqrt{\alpha\omega},\ \omega - \alpha)$ of the unit circle. The \emph{rapidity}, also called the height, is $\eta = \tfrac12\ln(\omega/\alpha)$ with $\tanh\eta = u$. The \emph{clock} is $N = \alpha/\omega$, the ratio of the step's null components, and the \emph{ruler} is $\psi^2 = (2\omega)^2$, the square of one of them. The \emph{half angle} $\lambda$ has $(\sqrt\alpha, \sqrt\omega) = (\cos\lambda, \sin\lambda)$, so that $\theta = 2\lambda - \pi/2$.
 
-\textbf{Two counts.} At affine $E_8$ a root has two tick counts: of the $B = E + Q$ ticks of a day, $E$ are empty and $Q$ carry a bit. The tick shares are $\alpha = E/B$ and $\omega = Q/B$, with $\alpha + \omega = 1$, and their difference is one number, $u = \omega - \alpha$. A root has a second pair as well, its sides, and the projection reads either pair by the same rule; which law reads which is said at the end of this section \mk{C ONE-418}.
+\textbf{Two counts.} At affine $E_8$ a root has two tick counts: of the $B = n_\alpha + n_\omega$ ticks of a frame, $n_\alpha$ are empty and $n_\omega$ carry a bit. The tick shares are $\alpha = n_\alpha/B$ and $\omega = n_\omega/B$, with $\alpha + \omega = 1$, and their difference is one number, $u = \omega - \alpha$. A root has a second pair as well, its sides, and the projection reads either pair by the same rule; which law reads which is said at the end of this section \mk{C ONE-418}.
 
 \textbf{The step.} We take the step $(1, u)$, one tick of time and $u$ across, and measure it with the three forms the series of diagrams has: the degenerate one of $E_9$, the positive one below it and the Lorentzian one above. The result is the map of Mercator:
 
-\[u = \frac{Q - E}{Q + E} = \sin\theta = \tanh\eta, \qquad \cos\theta\cosh\eta = 1 .\]
+\[u = \frac{n_\omega - n_\alpha}{n_\omega + n_\alpha} = \sin\theta = \tanh\eta, \qquad \cos\theta\cosh\eta = 1 .\]
 
 % abstract: the modem's rapidity
 \textbf{Mercator's map.} This is the Gudermannian relation: $\theta$ is a latitude, $\eta$ a rapidity, and $u$ a velocity in units of light's. It is the second of the two equations of the modem, and it is a theorem in Lean \mk{L CRY-1583, CRY-1585}.
@@ -31,11 +31,11 @@ and each coordinate determines the pair \mk{L CRY-1584}.
 \textbf{What is read.} All of this is structure: identities of two positive numbers adding to one, with the counts of a root as the two numbers. What we add is how it is read: $N$ is what a clock measures and $\psi^2$ what a ruler measures, the lapse and the conformal factor of a static metric. Part~\ref{part:gravity} lets $u$ vary from place to place and takes this reading as its start \mk{R CRY-1553}.
 
 \paragraph{The step}
-At affine $E_8$ every root has its two tick counts over a day of $\daleth$ ticks, the same on each orbit of the tick \mk{C CRY-1508; L CRY-1586}. With $\alpha + \omega = 1$ and $u = \omega - \alpha$, so that $-1 \le u \le 1$, the step $(1, u)$ has the null components
+At affine $E_8$ every root has its two tick counts over a frame of $30$ ticks, the same on each orbit of the tick \mk{C CRY-1508; L CRY-1586}. With $\alpha + \omega = 1$ and $u = \omega - \alpha$, so that $-1 \le u \le 1$, the step $(1, u)$ has the null components
 
 \[1 - u = 2\alpha, \qquad 1 + u = 2\omega .\]
 
-These identities hold over any field in which $2 \ne 0$, so in particular for rational shares, with no real number needed \mk{L CRY-1583}. The statements below are for $0 < \alpha, \omega < 1$. The class $(0, \daleth)$, the two roots with a bit on every tick, has $\alpha = 0$ and lies outside them.
+These identities hold over any field in which $2 \ne 0$, so in particular for rational shares, with no real number needed \mk{L CRY-1583}. The statements below are for $0 < \alpha, \omega < 1$. The class $(0, 30)$, the two roots with a bit on every tick, has $\alpha = 0$ and lies outside them.
 
 \paragraph{Under the three forms: Mercator}
 Measure the step on a plane with coordinates $(t, x)$ by the three forms
@@ -68,7 +68,7 @@ The clock is the ratio of the two null components. The ruler is the square of on
 Two examples, from whole counts \mk{L CRY-1589}:
 
 \begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}\hline
- & $(E, Q)$ & $u$ & $N$ & $4\alpha\omega$ \\ \hline
+ & $(n_\alpha, n_\omega)$ & $u$ & $N$ & $4\alpha\omega$ \\ \hline
 the right-handed electron & $(24, 6)$ & $-3/5$ & 4 & 16/25: $\cos\theta = 4/5$, a 3, 4, 5 triangle \\
 the gluons & $(10, 20)$ & $1/3$ & $1/2$ & 8/9: $\alpha\omega = 2/9$ \\
 \hline\end{tabular}\end{center}
@@ -89,9 +89,9 @@ the time across a link is $L\cdot\omega/\alpha = 4\omega^3/\alpha$, light's spee
 How this stands: the identities are exact; that the link's events are dealt to its places is one assumption, tested in mean field only, and put in \mk{P CRY-662}.
 
 \paragraph{Up and down}
-\textbf{Up.} Two positive whole counts $E$ and $Q$ give \mk{L CRY-1584}
+\textbf{Up.} Two positive whole counts $n_\alpha$ and $n_\omega$ give \mk{L CRY-1584}
 
-\[u = \frac{Q - E}{E + Q}, \qquad N = \frac{E}{Q}, \qquad \psi^2 = \Big(\frac{2Q}{E + Q}\Big)^2, \qquad \theta = \arcsin u, \qquad \eta = \tfrac12\ln\frac{Q}{E} .\]
+\[u = \frac{n_\omega - n_\alpha}{n_\alpha + n_\omega}, \qquad N = \frac{n_\alpha}{n_\omega}, \qquad \psi^2 = \Big(\frac{2n_\omega}{n_\alpha + n_\omega}\Big)^2, \qquad \theta = \arcsin u, \qquad \eta = \tfrac12\ln\frac{n_\omega}{n_\alpha} .\]
 
 \textbf{Down.} From any one coordinate back to the shares:
 
@@ -108,30 +108,30 @@ so squaring an amplitude doubles the angle, two to one \mk{L CRY-1313} (collecte
 So one pair of shares has three coordinates, and we read them as three perspectives: from outside, heights $\eta$ that add; from inside, an angle $\theta$; in the modem, amplitudes with the half angle $\lambda$. The theorems themselves are about two positive numbers adding to one.
 
 \paragraph{The chronon's square and the shares}
-A chronon is a quaternion of length one, $\chi = (z_1, z_2) = (\sqrt\alpha\,e^{ia}, \sqrt\omega\,e^{ib})$, and Hopf's square keeps the difference of its two phases and drops their sum:
+A chronon is a quaternion of length one, $q = (z_1, z_2) = (\sqrt\alpha\,e^{ia}, \sqrt\omega\,e^{ib})$, and Hopf's square keeps the difference of its two phases and drops their sum:
 
-\[\chi \mapsto \big(|z_2|^2 - |z_1|^2,\ 2\,z_2\bar z_1\big) = \big(\omega - \alpha,\ 2\sqrt{\alpha\omega}\;e^{i(b - a)}\big) = \big(\sin\theta,\ \cos\theta\;e^{i(b - a)}\big) .\]
+\[q \mapsto \big(|z_2|^2 - |z_1|^2,\ 2\,z_2\bar z_1\big) = \big(\omega - \alpha,\ 2\sqrt{\alpha\omega}\;e^{i(b - a)}\big) = \big(\sin\theta,\ \cos\theta\;e^{i(b - a)}\big) .\]
 
-So with the shares read this way the modem's latitude is that of Hopf's square, by construction once it is so written; with $|\chi|^2$ as time the square is light-like and blind to the common phase. As the transformation of Kustaanheimo and Stiefel the same map turns the Coulomb problem into a four-dimensional oscillator \mk{C CRY-1990} (section~\ref{first-atom}). The table of one chronon is the Bloch table, $\chi\chi^\dagger = \tfrac12\big(|\chi|^2 + h\cdot\sigma\big)$ with $h$ the Hopf square, and the overlap of two chronons is $\tfrac12\big(|\chi_A|^2|\chi|^2 + h(\chi_A)\cdot h(\chi)\big)$: the half angle between two chronons is the angle of their squares \mk{C CRY-2037, CRY-1317}.
+So with the shares read this way the modem's latitude is that of Hopf's square, by construction once it is so written; with $|q|^2$ as time the square is light-like and blind to the common phase. As the transformation of Kustaanheimo and Stiefel the same map turns the Coulomb problem into a four-dimensional oscillator \mk{C CRY-1990} (section~\ref{first-atom}). The table of one chronon is the Bloch table, $q\,q^\dagger = \tfrac12\big(|q|^2 + h\cdot\sigma\big)$ with $h$ the Hopf square, and the overlap of two chronons is $\tfrac12\big(|q_A|^2|q|^2 + h(q_A)\cdot h(q)\big)$: the half angle between two chronons is the angle of their squares \mk{C CRY-2037, CRY-1317}.
 
 The dictionary that reads the sizes squared as the shares is forced. Ask that every turn of the chronon, its phase included, turn the modem's sphere as a direction. Equivariance under $SU(2)$ leaves a sphere of Hopf maps $q \mapsto q\,v\,\bar q$; a phase that turns the sphere commutes with all of $SO(3)$ and so turns it by nothing, which leaves a multiple of Hopf's map; shares adding to one and a zero size giving a zero share then make the shares the sizes squared, and the event of two, through Jensen's equation $T(x) + T(y) = 2T\big(\tfrac{x+y}2\big)$ with non-negative counts, fixes the degree two \mk{H CRY-2064}, each step checked in sympy. It is the reading of the chronon as a direction, as the clock and the ruler are the reading of the shares; given it, the dictionary is not a separate put-in \mk{C CRY-2064}. One premise stays: nothing in the modem or in $E_8$ to $E_{13}$ fixes where $\mathbb{Q}(\sqrt2, \sqrt5)$ sits in the reals, and the modem's identity $\omega - \alpha = \sin\theta$ holds at the observer's place, fixed by $\cos 45^\circ > 0$ and $\cos 72^\circ > 0$. The modem's geometry is derived \mk{L CRY-1584, CRY-1585}; Born's continuum sits in the dictionary, not in the modem \mk{C CRY-2039}.
 
 \paragraph{A place's shares are its chronons' pooled}
-A place is visited by chronons, and its shares are theirs pooled, exactly by counting. If one tick of the place is one tick of one visitor, with whole days of visits $v_r$ and weights $p_r = v_r/\sum v$,
+A place is visited by chronons, and its shares are theirs pooled, exactly by counting. If one tick of the place is one tick of one visitor, with whole frames of visits $v_r$ and weights $p_r = v_r/\sum v$,
 
-\[\alpha_{\rm place} = \sum_r p_r\,\alpha_r, \qquad u_{\rm place} = \sum_r p_r\,u_r, \qquad D = \sum_r p_r\,\chi_r\chi_r^\dagger ,\]
+\[\alpha_{\rm place} = \sum_r p_r\,\alpha_r, \qquad u_{\rm place} = \sum_r p_r\,u_r, \qquad D = \sum_r p_r\,q_r q_r^\dagger ,\]
 
-and $\alpha_{\rm place}$ and $\omega_{\rm place}$ are the diagonal of the crowd's table $D$ for every phase; its off-diagonal entry depends on the phases and is not counted. This holds for all seven classes, for all 240 roots together ($\alpha = 21/40$, $u = -1/20$, $N = 21/19$, not empty space) and for 300 of 300 random crowds; partial days depart by at most $47/15$ empty ticks, nought on the mean over the thirty phases \mk{C CRY-2065}. So Born's chance for a chronon drawn from the crowd, along the machine's axis, is the place's share: the clock and Born's rule read one pair of numbers, the diagonal of the crowd's table, at two grains, a place and a chronon along a reading axis \mk{C CRY-2065}. The clock is a function of the pooled $u$, not the mean of the visitors' clocks: for all 240 roots $N = 21/19$ against a mean of $815/672$. The event ladder of the clock as a process \mk{C CRY-662} gives $\alpha/\omega$ in 300 of 300 crowds when an event's two slots are independent visitors; with one visitor at free phases in 2 of 300, and with consecutive ticks of one root in none. Several visitors on one tick with one bit do not pool: with a bit when any visitor has one, $\alpha$ departs by $-0.25$ to $-0.52$ for 2 to 8 visitors, and with the sum of their bits by $-0.15$ to $-0.32$ \mk{C CRY-2065}. The two conditions, one visitor per tick of the place and independent slots, are those the clock already assumes; they are put in \mk{P CRY-662}.
+and $\alpha_{\rm place}$ and $\omega_{\rm place}$ are the diagonal of the crowd's table $D$ for every phase; its off-diagonal entry depends on the phases and is not counted. This holds for all seven classes, for all 240 roots together ($\alpha = 21/40$, $u = -1/20$, $N = 21/19$, not empty space) and for 300 of 300 random crowds; partial frames depart by at most $47/15$ empty ticks, nought on the mean over the thirty phases \mk{C CRY-2065}. So Born's chance for a chronon drawn from the crowd, along the machine's axis, is the place's share: the clock and Born's rule read one pair of numbers, the diagonal of the crowd's table, at two grains, a place and a chronon along a reading axis \mk{C CRY-2065}. The clock is a function of the pooled $u$, not the mean of the visitors' clocks: for all 240 roots $N = 21/19$ against a mean of $815/672$. The event ladder of the clock as a process \mk{C CRY-662} gives $\alpha/\omega$ in 300 of 300 crowds when an event's two slots are independent visitors; with one visitor at free phases in 2 of 300, and with consecutive ticks of one root in none. Several visitors on one tick with one bit do not pool: with a bit when any visitor has one, $\alpha$ departs by $-0.25$ to $-0.52$ for 2 to 8 visitors, and with the sum of their bits by $-0.15$ to $-0.32$ \mk{C CRY-2065}. The two conditions, one visitor per tick of the place and independent slots, are those the clock already assumes; they are put in \mk{P CRY-662}.
 
 \paragraph{Three ways a count crosses}
 \begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}ll>{\raggedright}p{0.32\linewidth}l@{}}\hline
 crosses as & what is measured & example & record \\ \hline
-a share & a ratio, $E/Q$ & $N = k/(B - k)$; $(10, 20)$ gives $1/2$ & \mk{L CRY-1319} \\
+a share & a ratio, $n_\alpha/n_\omega$ & $N = k/(B - k)$; $(10, 20)$ gives $1/2$ & \mk{L CRY-1319} \\
 a height & a power, a product of clock rates & velocities add as heights & \mk{L CRY-1352} \\
 an angle & a cosine, squares & Koide's form & \mk{L CRY-664} \\
 \hline\end{tabular}\end{center}
 
-A share is a clock rate. A height adds where velocities do not: under Einstein's rule $(v_1 + v_2)/(1 + v_1v_2)$ the rapidity $\eta$ is additive and $N$ multiplicative; on the walk's shell $\cosh\eta = \sin \Omega/\sin m$ is the Lorentz factor \mk{L CRY-1352}. The ratio of two clocks is $N_1/N_2 = e^{2(\eta_2 - \eta_1)}$ and chains: a redshift is a ratio of clocks \mk{L CRY-1356}. An angle carries the masses of the charged leptons, in section~\ref{lepton-masses}; the product of shares is $\alpha\omega = \tfrac29$ exactly when $u = \pm\tfrac13$ \mk{L CRY-1288}.
+A share is a clock rate. A height adds where velocities do not: under Einstein's rule $(v_1 + v_2)/(1 + v_1v_2)$ the rapidity $\eta$ is additive and $N$ multiplicative; on the walk's shell $\cosh\eta = \sin \Omega/\sin m$ is the Lorentz factor \mk{L CRY-1352}. The ratio of two clocks is $N_1/N_2 = e^{2(\eta_2 - \eta_1)}$ and chains: a redshift is a ratio of clocks \mk{L CRY-1356}. An angle enters the masses of the charged leptons (chapter~\ref{sec:masses}); it is made of the sides below, not of the tick shares. The product of the tick shares is $\alpha\omega = \tfrac29$ exactly when $u = \pm\tfrac13$ \mk{L CRY-1288}.
 
 \paragraph{The dictionary}
 Each row is one thing in three places: counted, at the modem, measured.
@@ -151,9 +151,9 @@ amplitude $(\sqrt\alpha, \sqrt\omega)$ & squaring doubles the angle & probabilit
 Below the modem there are roots, ticks, bits and counts, and no position, clock, field, gravity or heat. Above it there are clocks and rulers, and no pure number without a count under it: name the count and how it crosses.
 
 \paragraph{Where the two counts are, and are not}
-The two tick counts are a root's own at $E_9$ \mk{C CRY-1508}. $E_{10}$ adds the second null direction, and the reflection in its node exchanges the two null vectors $\delta$ and $\delta'$, so it swaps the two null coordinates of any vector there (for every storey from E10 \mk{L CRY-1600}). But a root's counts are not its null coordinates at E10: under the ten reflections only the first tick is clean, the day's change of the pair of coordinates is proportional to $(E, Q)$ for 6 of the 240 roots, and their ratio tends to Lehmer's number for every root, not to $E/Q$ \mk{C CRY-1510}. The step $(1, u)$ is a vector on a plane of its own; it is not a vector of these lattices \mk{L CRY-1585}.
+The two tick counts are a root's own at $E_9$ \mk{C CRY-1508}. $E_{10}$ adds the second null direction, and the reflection in its node exchanges the two null vectors $\delta_0$ and $\delta_0'$, so it swaps the two null coordinates of any vector there (for every storey from E10 \mk{L CRY-1600}). But a root's counts are not its null coordinates at E10: under the ten reflections only the first tick is clean, the frame's change of the pair of coordinates is proportional to $(n_\alpha, n_\omega)$ for 6 of the 240 roots, and their ratio tends to Lehmer's number for every root, not to $n_\alpha/n_\omega$ \mk{C CRY-1510}. The step $(1, u)$ is a vector on a plane of its own; it is not a vector of these lattices \mk{L CRY-1585}.
 
-Continuing the Coxeter polynomial through nine does not give Mercator either. With $x = e^s$ its zeros give $n = 9 + 30s^2 + \tfrac{455}{2}s^4 + \dots$ with $s = i\theta$ below nine and $s$ a rapidity above: the continuation is an angle to a rapidity through the one function, and not the pairing $\sin\theta = \tanh\eta$ (checked for $n = 4$ to $16$ \mk{C CRY-1508}). For each of the 240 roots Lean has, side by side, its return on E8, its level moved by $-f$ a day on E9, and the growth of its lift under E10's Coxeter element by Lehmer's number, between 1.1762 and 1.1764 \mk{L CRY-1436}; these are three statements about one root, not a chain.
+Continuing the Coxeter polynomial through nine does not give Mercator either. With $x = e^s$ its zeros give $n = 9 + 30s^2 + \tfrac{455}{2}s^4 + \dots$ with $s = i\theta$ below nine and $s$ a rapidity above: the continuation is an angle to a rapidity through the one function, and not the pairing $\sin\theta = \tanh\eta$ (checked for $n = 4$ to $16$ \mk{C CRY-1508}). For each of the 240 roots Lean has, side by side, its return on E8, its level moved by $-f$ a frame on E9, and the growth of its lift under E10's Coxeter element by Lehmer's number, between 1.1762 and 1.1764 \mk{L CRY-1436}; these are three statements about one root, not a chain.
 
 \paragraph{The far time of light is the height}
 Now let the shares belong to a place. With the reading of clock and ruler, the harmonic profile $u = M/(2r)$, $r$ the isotropic radius, of part~\ref{part:gravity} and light of coordinate speed $dr/dt = -N/\psi^2$ \mk{R STA-005; P CRY-640, CRY-775, CRY-634}, a radial ray has
@@ -179,23 +179,29 @@ A period of the continued far time is not a temperature: a thermal state needs a
 The walk's mass angle is not the latitude either: on the walk's shell the rest frequency of a body at latitude $\theta$ is $m\tan^2(\pi/4 - \theta/2) = m\,e^{-2\eta}$, with $m$ and $\theta$ separate variables \mk{L CRY-1286}. A relation between $m$ and $\theta$ is open, and the clock's value one at the latitude nought is a lemma, not a theorem that a resting body of every mass sits at $\theta = 0$.
 
 \paragraph{The map and the series of storeys}
-The map sits where the series of diagrams turns. The Cartan determinant of $E_n$ is $9 - n$: positive for the finite diagrams, nought at E9 and negative from E10 (for $n$ up to $13$ \mk{C CRY-1277}; the ten-node determinant $-1$ \mk{L CRY-035}, the order $\daleth$ on E8 \mk{L CRY-080} and the characteristic polynomials for $n = 9$ to $16$ \mk{L CRY-1211}). Correspondingly the Coxeter turn is of finite order below nine, a rotation with a translation along the null direction at nine, and a boost times irrational rotations above \mk{C CRY-341, CRY-552, CRY-781, CRY-1206, CRY-1277}. A theorem for every $n$ is not on file. The circle, the line and the hyperbola of the series are, as a reading, the circle of shares, the flat case and the chart of heights of this section, joined through $\sin\theta = \tanh\eta$ in the flat case; in Lean the boost plane $(c_+\lambda_n^t,\ c_-\lambda_n^{-t})$ is joined to the map for any real $\lambda_n$, though not for the Perron root \mk{C CRY-1322, CRY-1287, CRY-1206}.
+The map sits where the series of diagrams turns. The Cartan determinant of $E_n$ is $9 - n$: positive for the finite diagrams, nought at E9 and negative from E10 (for $n$ up to $13$ \mk{C CRY-1277}; the ten-node determinant $-1$ \mk{L CRY-035}, the order $30$ on E8 \mk{L CRY-080} and the characteristic polynomials for $n = 9$ to $16$ \mk{L CRY-1211}). Correspondingly the Coxeter turn is of finite order below nine, a rotation with a translation along the null direction at nine, and a boost times irrational rotations above \mk{C CRY-341, CRY-552, CRY-781, CRY-1206, CRY-1277}. A theorem for every $n$ is not on file. The circle, the line and the hyperbola of the series are, as a reading, the circle of shares, the flat case and the chart of heights of this section, joined through $\sin\theta = \tanh\eta$ in the flat case; in Lean the boost plane $(c_+\lambda_n^t,\ c_-\lambda_n^{-t})$ is joined to the map for any real $\lambda_n$, though not for the Perron root \mk{C CRY-1322, CRY-1287, CRY-1206}.
 
-The projection of the stack to a frame is the many-to-one side of the same map, the coil, and on the boost plane of a hyperbolic Coxeter step $u_{\rm stack} = \tanh(t\ln\lambda_n + \eta_0)$. The record behind it is algebra of $\tanh$ in Lean with the series' data computed, and a stack step is not a tick of the day \mk{O CRY-004, CRY-020, CRY-835, CRY-1287}.
+The projection of the stack to one level is the many-to-one side of the same map, the coil, and on the boost plane of a hyperbolic Coxeter step $u_{\rm stack} = \tanh(t\ln\lambda_n + \eta_0)$. The record behind it is algebra of $\tanh$ in Lean with the series' data computed, and a stack step is not a tick of the frame \mk{O CRY-004, CRY-020, CRY-835, CRY-1287}.
 
 \paragraph{Two pairs of counts, and which law reads which}
-A root brings to the modem two pairs of whole counts over a day. Its ticks, $(E, Q)$, empty and with a bit, give the tick shares $\alpha$ and $\omega$ of this section. Its sides, $(E_e, E_o)$, the squared bits on the even and on the odd ticks, give the side shares
+A root brings to the modem two pairs of whole counts over a frame. Its ticks, $(n_\alpha, n_\omega)$, empty and with a bit, give the tick shares $\alpha$ and $\omega$ of this section. Its sides, $(p_+, p_-)$, the squared bits on the even and on the odd ticks, have the energy $E$ for their sum and the momentum $p$ for their difference, and give the side shares $p_+/E$ and $p_-/E$,
 \[
-\sigma_e = \frac{E_e}{E_e + E_o}, \qquad \sigma_o = \frac{E_o}{E_e + E_o}, \qquad \sigma_e + \sigma_o = 1 ,
+E = p_+ + p_-, \qquad p = p_+ - p_-, \qquad \frac{p_+}{E} + \frac{p_-}{E} = 1 ,
 \]
 and the two pairs are tied on every root by
 \[
-E_e + E_o = Q + 3n_2, \qquad E_e - E_o = -12\,Y T_3 ,
+E = p_+ + p_- = n_\omega + 3n_2, \qquad p = p_+ - p_- = -12\,Y T_3 ,
 \]
-with $n_2$ the number of ticks whose bit is $\pm 2$, $Y$ the hypercharge and $T_3$ the weak isospin of the root \mk{C ONE-418}. The projection reads either pair by the one rule $u = \sin\theta = \tanh\eta$; the package says, law by law, which. The identities of this section, the ways a count crosses and the reading of a root read the ticks; energy and momentum, mass, temperature and the tables of the families read the sides \mk{C ONE-418}. The product $2/9$ stands on both pairs: on the gluons' ticks, $(10, 20)$, and on the sides of the twelve X roots, $(5, 10)$ for six and $(10, 5)$ for six, whose ticks are $(15, 15)$. The leptons' phase is the side product $\sigma_e\sigma_o = 2/9$ of their fused pair, with sides $(9, 18)$, while the same pair's ticks, $(12, 18)$, give $\alpha\omega = 6/25$ \mk{C ONE-418} (section~\ref{observer-angle}).
+with $n_2$ the number of ticks whose bit is $\pm 2$, $Y$ the hypercharge and $T_3$ the weak isospin of the root \mk{C ONE-418}. The projection reads either pair by the one rule $u = \sin\theta = \tanh\eta$; the package says, law by law, which. The identities of this section, the ways a count crosses and the reading of a root read the ticks; energy and momentum, mass, temperature and the tables of the families read the sides \mk{C ONE-418}. The product $2/9$ stands on both pairs: on the gluons' ticks, $(10, 20)$, and on the sides of the twelve X roots, $(5, 10)$ for six and $(10, 5)$ for six, whose ticks are $(15, 15)$ \mk{C ONE-418}.
+
+The electron's angle is made of the sides. Count its left-handed and its right-handed half together and $p_+ = 9$, $p_- = 18$; with the mass $m^2 = E^2 - p^2 = 4\,p_+p_-$ the angle is \mk{C ONE-637}
+\[
+\frac{m^2}{4E^2} = \frac{p_+\,p_-}{E^2} = \frac29 .
+\]
+Chapter~\ref{sec:masses} gets it as the turn that two shifts on affine $E_8$ leave when their order is exchanged, with the frame's even ticks gathered together and its odd ones together \mk{C ONE-655, ONE-666}. The ticks of the same two halves, $(12, 18)$, give $\alpha\omega = 6/25$ \mk{C ONE-418}.
 
 \paragraph{The screen: three and one reals, and a quarter turn}
-What reaches the observer from one chronon is its four bits a tick, one on each link, $g_i = \langle w^s C_4^i\, a, \vartheta\rangle$, with $C_4$ the machine's turn of four. Six ticks of these bits fix the root: the rows over the first $k$ ticks have rank $3, 4, 5, 6, 7, 8$ for $k = 1, \dots, 6$, so the modem names every one of the 240 roots from a day of its bits \mk{C ONE-208}. On the screen the four links are $n_i = (\sqrt3/2;\ s_i/2)$, with $s_i$ the corners of a tetrahedron, and their Gram matrix under $-t^2 + x^2 + y^2 + z^2$ is that of $E_{12}$'s four null links, nought on the diagonal and $-1$ off it. The bits make a point
+What reaches the observer from one chronon is its four bits a tick, one on each link, $g_i = \langle \aleph^s C_4^i\, a, \vartheta\rangle$, with $\aleph$ the tick, $s$ the number of ticks and $C_4$ the machine's turn of four. Six ticks of these bits fix the root: the rows over the first $k$ ticks have rank $3, 4, 5, 6, 7, 8$ for $k = 1, \dots, 6$, so the modem names every one of the 240 roots from a frame of its bits \mk{C ONE-208}. On the screen the four links are $n_i = (\sqrt3/2;\ s_i/2)$, with $s_i$ the corners of a tetrahedron, and their Gram matrix under $-t^2 + x^2 + y^2 + z^2$ is that of $E_{12}$'s four null links, nought on the diagonal and $-1$ off it. The bits make a point
 \[
 x = \sum_i g_i\, n_i \in \mathbb{R}^{3,1},
 \]
@@ -204,8 +210,8 @@ read by the Lorentz form exactly as $E_{12}$'s form reads the bits \mk{C ONE-209
 \paragraph{Time on the screen}
 With $P = (1 + C_4 + C_4^2 + C_4^3)/4$ the projector onto what $C_4$ fixes and $1 - P$ the rest, a point's time, $(\sqrt3/2)\sum_i g_i$, comes from $P a$ alone and its space from $(1 - P)a$ alone. Since $\vartheta$ is perpendicular to what $C_4$ fixes, at the first tick every chronon is pure space; the tick carries the fixed part into view as time. So the modem turns, then ticks, then reads. In the other order, one tick on all four links and then the turn, the four bits add to nought at every tick: a screen with no time \mk{C ONE-210}.
 
-\paragraph{The day's beat}
-A chronon's time on the screen at tick $s$ vanishes for every root exactly when $P\,w^{-s}\vartheta = 0$, at the ticks $s \equiv 28, 29, 0 \pmod{\daleth}$ and at no other, whenever the chronon was born. Run back, the beat falls at $0, 1, 2$; each of the conjugate ticks beats at its own three ticks, so the beat tells which tick drives a chronon. The turn as the machine sees it, $w^{-s} C_4 w^s$, returns only after a day; on the screen it stands still \mk{C ONE-211}. An observer sees the beat as a moment with no time.
+\paragraph{The frame's beat}
+A chronon's time on the screen at tick $s$ vanishes for every root exactly when $P\,\aleph^{-s}\vartheta = 0$, at the ticks $s \equiv 28, 29, 0 \pmod{30}$ and at no other, whenever the chronon was born. Run back, the beat falls at $0, 1, 2$; each of the conjugate ticks beats at its own three ticks, so the beat tells which tick drives a chronon. The turn as the machine sees it, $\aleph^{-s} C_4 \aleph^s$, returns only after a frame; on the screen it stands still \mk{C ONE-211}. An observer sees the beat as a moment with no time.
 
 \paragraph{Structure and reading}
 The structure: the step and its null components; $u = \sin\theta = \tanh\eta$ under the three forms; $N$, $\psi^2$ and their product; the way up from whole counts and the way down; the half angle and its doubling; the shifts. Every one of these is an identity of two positive numbers adding to one, in Lean, and the two numbers are a root's counts at affine E8.
@@ -220,7 +226,7 @@ The reading, six items of one list \mk{H CRY-1553}, of which this section carrie
 \item One theorem joining the sign of $9 - n$ to the form on the step's own plane; the plane used at E8 is a choice \mk{L CRY-1585}.
 \item Whether $\sin\theta = \tanh\eta$ comes from continuing the Coxeter polynomial through nine, or from the identity only \mk{C CRY-1508}.
 \item The dealing of a link's events to its places is one assumption, in mean field; it is put in, and not in Lean \mk{P CRY-662}.
-\item Anything at $\alpha = 0$: the class $(0, \daleth)$ is outside the theorems \mk{L CRY-1584}.
+\item Anything at $\alpha = 0$: the class $(0, 30)$ is outside the theorems \mk{L CRY-1584}.
 \item Whether the stack's constant is $\ln\lambda_n$ or $2\ln\lambda_n$ is not settled \mk{C CRY-1270}. A temperature and a state that the counts select (the full turn $2\pi$ and the two-sided vacuum are put in); that the angle of the circle is a count of ticks, used by no statement of this section \mk{P BOT-126}; a second angle for a sphere \mk{L CRY-1314}; a lattice counterpart of the inversion.
 \end{itemize}
 

@@ -106,6 +106,24 @@ def test_every_module_using_borrowed_law_lists_it() -> None:
                 )
 
 
+
+def test_every_modules_put_ins_are_plain_sentences() -> None:
+    """24 Dec: a module that says what it puts in (PUT_IN) says it as a tuple of sentences, nothing twice"""
+    pkg = Path(config.__file__).resolve().parent
+    seen = 0
+    for p in sorted(pkg.rglob("*.py")):
+        if "tests" in p.parts or "PUT_IN" not in p.read_text(encoding="utf-8"):
+            continue
+        mod = importlib.import_module("physics." + ".".join(p.relative_to(pkg).with_suffix("").parts))
+        said = getattr(mod, "PUT_IN", None)
+        if said is None:
+            continue
+        seen += 1
+        assert isinstance(said, tuple) and all(isinstance(x, str) and x.strip() for x in said), mod.__name__
+        assert len(set(said)) == len(said), mod.__name__
+    assert seen > 100
+
+
 def test_every_put_in_has_its_price() -> None:
     """13 Dec: every put-in or given number carries a class (whole, rational, algebraic, modem, measured, switch); its
     value matches the closed form claimed; every measured real names its machine number and the record of the modem's
@@ -147,7 +165,7 @@ SWEEP_16_DEC = {     # the sweep of the put-ins (16 Dec): each Setting's true ki
     "interpretation": ("ring_place_set_aside",),
     "put in": ("mass_angle", "reflection_order", "strong_per_day", "nucleon_spin_split", "chart_pair", "chart_count",
                "chart_closures", "chart_layer", "chart_inner", "chart_inner_range", "chart_odd", "chart_left_out",
-               "chart_push", "chart_bit_positions", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "place_merge", "link_order",
+               "chart_push", "chart_bit_positions", "chronons_meeting", "meeting_rules", "meeting_by_demodulation", "meeting_weights", "place_merge", "link_order", "joins_keep",
                "modem_placement", "lens_plane", "net_potential", "coulomb_attraction", "echo_surface_links"),
 }
 

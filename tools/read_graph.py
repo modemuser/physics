@@ -649,7 +649,7 @@ def run_module_subprocess(module_name: str, timeout: int) -> dict[str, Any]:
     for line in reversed(proc.stdout.splitlines()):
         if line.startswith("__READ_GRAPH_JSON__ "):
             try:
-                return json.loads(line[len("__READ_GRAPH_JSON__ "):])
+                return json.loads(line[len("__READ_GRAPH_JSON__ "):].replace(f"{ROOT}/", ""))   # no path of this machine
             except ValueError as exc:
                 return {
                     "module": module_name,
@@ -675,7 +675,7 @@ def run_module_subprocess(module_name: str, timeout: int) -> dict[str, Any]:
         "test_dict_reads": {},
         "test_bulk_scan": {},
         "caller_reads": {},
-        "error": (proc.stderr or proc.stdout)[-500:],
+        "error": (proc.stderr or proc.stdout).replace(f"{ROOT}/", "")[-500:],
     }
 
 
@@ -1013,10 +1013,10 @@ def main(argv: list[str] | None = None) -> int:
     todo = [m for m in reachable if only is None or m in only]
 
     raw: dict[str, dict[str, Any]] = {}
-    if args.out.is_file() and only is None:
+    if args.out.is_file():      # with --only the modules named are traced again, the others keep what they have
         try:
             prev = json.loads(args.out.read_text(encoding="utf-8"))
-            raw = dict(prev.get("per_module_raw", {}))
+            raw = {m: r for m, r in prev.get("per_module_raw", {}).items() if only is None or m not in only}
         except Exception:
             raw = {}
 

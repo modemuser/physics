@@ -1,5 +1,5 @@
-% Two counts and their shares (rewritten 15 Dec: the tick counts E, Q with the tick shares alpha, omega, and beside them
-% the side counts E_e, E_o with the side shares sigma_e, sigma_o, ONE-418; r the isotropic radius, rho the holon;
+% Two counts and their shares (rewritten 15 Dec: the tick counts n_alpha, n_omega with the tick shares alpha, omega, and
+% beside them the sides p_+, p_- with the side shares p_+/E, p_-/E, ONE-418; r the isotropic radius;
 % a root is a, the highest root of E8 is vartheta). Tests: physics.tests.modem.demodulation.test_two_pairs (the two pairs),
 % physics.tests.test_paper::test_hinge_identities_CRY_1508, physics.tests.laws.test_laws::test_CRY_188_schwarzschild_from_the_shares.
 \section{Two counts and their shares}\label{two-counts}
@@ -7,9 +7,9 @@
 We show here that two counts, of empty ticks and of ticks that carry a bit, define everything the later chapters need from them: one number $u$ that carries both, a spread that is the product of the shares, and two combinations of the shares, a quotient and a square, that return as gravity's clock and ruler. We then say what the counts become on a root of $E_8$, where a second pair of counts stands beside the first, and what they do not yet give, the shares of a place.
 
 \paragraph{Ticks, bits and shares}
-Time comes in whole steps, the \textbf{ticks}. A tick is either empty, a nought, or it carries a \textbf{bit}, a one. Of $B$ ticks, $E$ are empty and $Q$ carry a bit, and everything in the book uses these two counts through their shares:
+Time comes in whole steps, the \textbf{ticks}: a tick is one step of time. Thirty ticks are a \textbf{frame}, and $120$ ticks are four frames. A tick is either empty, a nought, or it carries a \textbf{bit}, a one. Of $B$ ticks, $n_\alpha$ are empty and $n_\omega$ carry a bit, and everything in the book uses these two counts through their shares:
 \[
-\alpha = \frac{E}{E + Q}, \qquad \omega = \frac{Q}{E + Q}, \qquad \alpha + \omega = 1 .
+\alpha = \frac{n_\alpha}{n_\alpha + n_\omega}, \qquad \omega = \frac{n_\omega}{n_\alpha + n_\omega}, \qquad \alpha + \omega = 1 .
 \]
 Here $\alpha$ is the share of empty ticks and $\omega$ the share of ticks that carry a bit; $\alpha$ and $\omega$ mean nothing else anywhere in the book. The sum is the whole: whatever the shares are, they add to one \mk{L CRY-039}.
 
@@ -38,27 +38,33 @@ N\,L = 4\,\alpha\,\omega = 1 - u^2, \qquad (2\omega)^2 - (2\alpha)^2 = 4\,u .
 The second identity, $\omega^2 - \alpha^2 = \omega - \alpha$, is the one on which the pair meets Schwarzschild's two conditions~\cite{schwarzschild1916}. With $u = M/(2r)$, $r$ the isotropic radius of the chapter on gravity, $N$ is the isotropic Schwarzschild clock (the lapse, $g_{tt} = -N^2$) and $L$ its length factor (a length is multiplied by $L$, so $g_{ij} = L^2\delta_{ij}$), at every strength $0 < u < 1$, and no other clock and ruler of their family does so (the record writes $U = 2u$) \mk{L STA-020, STA-021}. Gravity reads its clock and its ruler from these two combinations; each follows from one assumption about a link's events, computed \mk{R STA-005, CRY-662, CRY-649}. The chapter on the modem shows the clock to be the ratio of the two null components of one step and the ruler the square of one (section~\ref{the-hinge}), and the chapter on gravity argues for the reading (section~\ref{schwarzschild}).
 
 \paragraph{The two counts of a root}
-On $E_8$ the two counts are a root's own. Over the thirty ticks of a day a root $a$ leaves the bits $g_t(a) = \langle w^t a, \vartheta\rangle$, with $w$ the tick (lowercase, as one element of a group is written: $w$ belongs to $E_9$'s Weyl group $W$, Weyl's letter for the group) and $\vartheta$ the highest root, of which $E$ are nought and $Q$ are not:
+On $E_8$ the two counts are a root's own. Over the thirty ticks of a frame a root $a$ leaves the bits $g_t(a) = \langle \aleph^t a, \vartheta\rangle$, with $\aleph$ the tick (the Hebrew letter aleph; the tick is one element of a group, $E_9$'s Weyl group $W$, Weyl's letter for the group) and $\vartheta$ the highest root, of which $n_\alpha$ are nought and $n_\omega$ are not:
 \[
-E + Q = \daleth, \qquad \alpha = \frac{E}{\daleth}, \qquad \omega = \frac{Q}{\daleth}, \qquad u = \frac{Q - E}{\daleth} .
+n_\alpha + n_\omega = 30, \qquad \alpha = \frac{n_\alpha}{30}, \qquad \omega = \frac{n_\omega}{30}, \qquad u = \frac{n_\omega - n_\alpha}{30} .
 \]
-The 240 roots fall into seven classes of these counts, from $(E, Q) = (0, \daleth)$ to $(24, 6)$, a theorem in Lean \mk{L CRY-1586}; section~\ref{classes-of-counts} gives the table and who sits in each class. The class $(10, 20)$, the six gluons, has one count twice the other and so $\alpha\omega = 2/9$.
+The 240 roots fall into seven classes of these counts, from $(n_\alpha, n_\omega) = (0, 30)$ to $(24, 6)$, a theorem in Lean \mk{L CRY-1586}; section~\ref{classes-of-counts} gives the table and who sits in each class. The class $(10, 20)$, the six gluons, has one count twice the other and so $\alpha\omega = 2/9$.
 
 \paragraph{A second pair: the sides}
-A bit on $E_8$ is not only a one: it is a whole number, $g_t \in \{0, \pm1, \pm2\}$, and a root leaves its bits on even and on odd ticks. So a root has a second pair of whole counts over a day, its \textbf{sides}: $E_e$ and $E_o$, the squared bits summed over the even and over the odd ticks, with the side shares
+A bit on $E_8$ is not only a one: it is a whole number, $g_t \in \{0, \pm1, \pm2\}$, and a root leaves its bits on even and on odd ticks. So a root has a second pair of whole counts over a frame, its \textbf{sides}: $p_+$ and $p_-$, the squared bits summed over the even and over the odd ticks. Their sum is the root's energy $E$, their difference its momentum $p$, and $v = p/E$ its velocity; the side shares are $p_+/E$ and $p_-/E$:
 \[
-\sigma_e = \frac{E_e}{E_e + E_o}, \qquad \sigma_o = \frac{E_o}{E_e + E_o}, \qquad \sigma_e + \sigma_o = 1, \qquad u_s = \sigma_e - \sigma_o .
+E = p_+ + p_-, \qquad p = p_+ - p_-, \qquad \frac{p_+}{E} + \frac{p_-}{E} = 1, \qquad v = \frac{p_+}{E} - \frac{p_-}{E} .
 \]
 The identities of this section hold for the side shares as for the tick shares, since they use nothing but two shares adding to one. The two pairs differ on every one of the 240 roots \mk{C ONE-418}. They are tied by two relations,
 \[
-E_e + E_o = Q + 3\,n_2, \qquad E_e - E_o = -12\,Y\,T_3 ,
+E = p_+ + p_- = n_\omega + 3\,n_2, \qquad p = p_+ - p_- = -12\,Y\,T_3 ,
 \]
-with $n_2$ the number of ticks on which $|g_t| = 2$ (one on the 60 roots of the class $(14, 16)$, none elsewhere) and $Y$, $T_3$ the root's hypercharge and weak isospin: so the tick counts are a function of the sides on the roots, and the sides are not a function of the tick counts, since the charges split them \mk{C ONE-418}. Each pair puts the product $2/9$ on its own roots: the tick shares on the six gluons, $(E, Q) = (10, 20)$, whose sides are equal; the side shares on the twelve X roots, sides $(5, 10)$ and $(10, 5)$, whose ticks are equal, $(15, 15)$ \mk{C ONE-418}.
+with $n_2$ the number of ticks on which $|g_t| = 2$ (one on the 60 roots of the class $(14, 16)$, none elsewhere) and $Y$, $T_3$ the root's hypercharge and weak isospin: so the tick counts are a function of the sides on the roots, and the sides are not a function of the tick counts, since the charges split them \mk{C ONE-418}. Each pair puts the product $2/9$ on its own roots: the tick shares on the six gluons, $(n_\alpha, n_\omega) = (10, 20)$, whose sides are equal; the side shares on the twelve X roots, sides $(5, 10)$ and $(10, 5)$, whose ticks are equal, $(15, 15)$ \mk{C ONE-418}.
 
-Which law reads which pair is a fact of the package, tested law by law: the modem's identities, the count of ways and a root's reading through the modem read the ticks; the energy, momentum and mass of a root, its temperature and the families' tables read the sides \mk{C ONE-418}. The leptons' phase $2/9$ of part~\ref{part:masses} is a side product, $\sigma_e\sigma_o$ of the joined lepton pair, whose sides are $(9, 18)$ and whose ticks $(12, 18)$ give $\alpha\omega = 6/25$ instead; no tick reading of that pair or its parts gives $2/9$ \mk{C ONE-418}. Why the families read the sides while the observer's angle reads the ticks is open \mk{C ONE-418}.
+Which law reads which pair is a fact of the package, tested law by law: the modem's identities, the count of ways and a root's reading through the modem read the ticks; the energy, momentum and mass of a root, its temperature and the families' tables read the sides \mk{C ONE-418}.
+
+\paragraph{The electron's angle} Of the sides one number without a unit can be made, the mass over twice the energy, squared, with $m^2 = E^2 - p^2 = 4\,p_+p_-$. For the electron, its left-handed and its right-handed half counted together, $p_+ = 9$ and $p_- = 18$, and the mass over twice the energy, squared, is its angle $\delta$ \mk{C ONE-637}
+\[
+\delta = \frac{m^2}{4E^2} = \frac{p_+\,p_-}{E^2} = \frac{9\cdot18}{27^2} = \frac29 .
+\]
+This is the angle by which a step from one generation to the next turns a particle, and chapter~\ref{sec:masses} gets it from two shifts on affine $E_8$, with the frame's even ticks gathered together and its odd ones together \mk{C ONE-655, ONE-666}. The ticks of the same two halves, $(12, 18)$, give $\alpha\omega = 6/25$ instead, and no tick reading of them gives $2/9$ \mk{C ONE-418}. So the electron's angle is not the observer's angle of section~\ref{observer-angle}, which reads the ticks. Why a body counts by the squares of its bits is open \mk{C ONE-666}.
 
 \paragraph{The shares of a place}
-These are the shares of a thing. The shares of a place are another matter, and whether the tick supplies them is open. Over all 240 roots on one tick, 126 have no bit and 114 have one, so $\alpha = 21/40$ and $\omega = 19/40$, $u = -1/20$ and $N = 21/19$, not $(1/2, 1/2)$ \mk{L CRY-1351}. Over the 240 roots and thirty ticks the mean square of the bit is exactly $1/2$ while the counted shares are $21/40$ and $19/40$; the difference $1/40$ is the 60 roots of class $(14, 16)$, each with one bit of size two a day \mk{L CRY-1855}. The shares are exactly one half on six of the 23 orbits of the tick, 52 of the 240 roots \mk{C CRY-1160}.
+These are the shares of a thing. The shares of a place are another matter, and whether the tick supplies them is open. Over all 240 roots on one tick, 126 have no bit and 114 have one, so $\alpha = 21/40$ and $\omega = 19/40$, $u = -1/20$ and $N = 21/19$, not $(1/2, 1/2)$ \mk{L CRY-1351}. Over the 240 roots and thirty ticks the mean square of the bit is exactly $1/2$ while the counted shares are $21/40$ and $19/40$; the difference $1/40$ is the 60 roots of class $(14, 16)$, each with one bit of size two a frame \mk{L CRY-1855}. The shares are exactly one half on six of the 23 orbits of the tick, 52 of the 240 roots \mk{C CRY-1160}.
 
 A calculation on a one-dimensional walk over a uniform background finds that a body at rest leaves no excess $u$ where its possibilities vanish, so the tick's bit gives no $1/r$ profile without a further rule that couples a body's presence to the shares at empty places \mk{C CRY-1106}. That a body at rest is a steady source of the excess, which gives $u = M/(2r)$, is put in \mk{P CRY-775}.
 

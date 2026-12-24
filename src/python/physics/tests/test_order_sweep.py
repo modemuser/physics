@@ -35,7 +35,7 @@ import numpy as np
 from physics import sides
 from physics.tests.targets import expected_failure, run_module
 
-LEVEL = 2
+LEVEL = 2  # every cached function under a changed order of the reflections (5 min): before publishing
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 PKG = ROOT / "src" / "python" / "physics"
 ORDER = (0, 1, 2, 3, 4, 5, 6, 7, 8)
@@ -173,6 +173,15 @@ print("__OUT__ " + json.dumps(out))
 # Heavy modules placed in separate worker chunks first (LPT balancing; no cached result is skipped or approximated).
 _HEAVY_WEIGHT = {
     "observer/scoreboard.py": 100,
+    "observer/particles/one_formula.py": 90,
+    "modem/stack/forward_turn.py": 70,
+    "modem/stack/handed_angle.py": 30,
+    "modem/stack/time_direction.py": 30,
+    "observer/particles/pdg_views.py": 20,
+    "observer/particles/one_vacuum.py": 15,
+    "observer/particles/nearest_point.py": 15,
+    "observer/particles/neutral_mass.py": 15,
+    "observer/particles/by_the_clocks.py": 15,
     "observer/sheets/machine_sheet.py": 50,
     "modem/translation/x_spin.py": 40,
     "observer/particles/hand_pairing.py": 30,

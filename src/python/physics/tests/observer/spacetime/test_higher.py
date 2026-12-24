@@ -16,6 +16,8 @@ from physics.math.alphabet import BETH, DALETH
 from physics.math.e8 import series as S
 from physics.observer.spacetime import higher as H
 from physics.data import planck as PL
+from physics.data import published as P
+from physics.data import pdg as PDG
 from physics.tests.targets import expected_failure, run_module
 
 HIGHER = (10, 11, 13, 14, 15, 16)
@@ -271,6 +273,168 @@ def test_the_overlap_of_sets_by_storey_and_size() -> None:
     assert H.blade_overlap_sum(4, 4) == 0
 
 
+def test_what_is_new_in_another_set_lands_cold_and_its_whole_body_lands_hot() -> None:
+    """Run 2802. Two readings of another set in ours, each with its weight and its speed here (speed^2 = the space
+    part over the time part of what lands, in units of light's). What is new in the set (its links outside ours)
+    lands along our time alone, at rest, for every one of the 69 sets: cold; on the 16 sets sharing three links it
+    weighs 16/3. The set's whole body at rest, shared links and all, lands moving: at 3/13 of light's speed from a
+    set sharing three links (CRY-1518), and that reading weighs 78.5. So the one reading that gives the measured
+    ratio is the one that gives cold matter, and counting the shared links again gives hot matter and 78."""
+    new, body = H.landing_speed_squared_by_shared("new"), H.landing_speed_squared_by_shared("body")
+    assert new == {3: 0, 2: 0, 1: 0, 0: 0}
+    assert body[3] == Fraction(9, 169) and all(v > 0 for s, v in body.items() if s > 0) and body[0] == 0
+    counts = {s: len(v) for s, v in H.overlaps_by_shared_links().items()}
+    assert counts[3] * H.unshared_mass_by_shared()[3] == H.overlap_of_the_others() == Fraction(16, 3)
+    assert abs(H.projected_mass_of_the_others() - 78.489) < 1e-3
+
+
+def test_only_the_sets_sharing_three_links_land_on_every_place_of_ours() -> None:
+    """Run 2803. A place of a set is a whole-number sum of its four links; it lands in ours by the projection. For a
+    set sharing three links the landing is one to one, the landed places hold ours with index 3 (one in three of its
+    places is a place of ours, the overlap 1/3 counted), and every place of ours is landed on exactly once. For a set
+    sharing two links, one, or none, the landing is many to one onto a plane, a line, a point of our space (with our
+    time): 36 planes, 16 lines, 1 point, and no place of ours off them is reached. So a content that is everywhere
+    in ours comes from the 16 sets alone; the other 53 are not weightless, they are somewhere."""
+    by_s: dict[int, set] = {}
+    for B in H._others(LINKS_E16, 4):
+        s = len(set(range(4)) & set(B))
+        by_s.setdefault(s, set()).add((H.landing_rank(B), H.share_of_its_places_on_ours(B), H.every_place_of_ours_is_reached(B)))
+    assert by_s == {3: {(4, Fraction(1, 3), True)}, 2: {(3, None, False)}, 1: {(2, None, False)}, 0: {(1, None, False)}}
+    assert H.space_dimensions_reached() == {3: 16, 2: 36, 1: 16, 0: 1}
+    assert all(H.share_of_its_places_on_ours(B) == H.set_overlap(B) for B in H._others(LINKS_E16, 4)
+               if H.landing_rank(B) == 4)
+    # counted on a box of places, not only by the determinant: one to one, and each place of ours once
+    assert H.landings_on_a_box((0, 1, 2, 4), 3) == {"on_ours": 1029, "places_of_ours": 1029, "most_on_one": 1}
+    assert H.landings_on_a_box((0, 1, 4, 5), 3)["most_on_one"] == 7
+    assert H.landings_on_a_box((4, 5, 6, 7), 3)["places_of_ours"] == 9
+
+
+def test_the_shared_window_drifts_and_what_lands_through_the_whole_set_does_not() -> None:
+    """Run 2804. Two sets sharing s links share a span, the window (CRY-2095, Lean CRY-902). (1) The window's own rest
+    frame, the sum of the shared links, moves through ours at speed^2 1/9, 1/3, 1 for s = 3, 2, 1. (2) Between ours
+    and a set sharing three links the squared principal cosines are 1, 1, 1, 1/9: three directions are the same, the
+    fourth is tilted, and the overlap 1/3 is that one cosine. (3) What is new in the other set, landed by the whole
+    projection, is at rest (run 2802); landed on the window alone it would drift with the window. (4) The law is the
+    same both ways: ours lands on the other as the other lands on ours. (5) The sixteen windows' drifts add to zero."""
+    assert H.window_speed_squared_by_shared() == {3: Fraction(1, 9), 2: Fraction(1, 3), 1: Fraction(1)}
+    assert H.principal_cosines_squared((0, 1, 2, 4)) == (Fraction(1, 9), Fraction(1), Fraction(1), Fraction(1))
+    assert H.landing_speed_squared_by_shared("new")[3] == 0
+    assert H.new_through_the_window_speed_squared() == {3: Fraction(1, 9), 2: Fraction(1, 3)}
+    ours = (0, 1, 2, 3)
+    for B in H._others(LINKS_E16, 4):
+        assert H.set_overlap(B, ours) == H.set_overlap(ours, B)
+        assert H.speed_squared_of(H.new_in(ours, B), B) == H.speed_squared_of(H.new_in(B, ours), ours)
+    assert H.speed_squared_of(H.new_in(ours, (0, 1, 2, 4)), (0, 1, 2, 4)) == 0
+    drifts = [H.window_drift(B) for B in H._others(LINKS_E16, 4) if len(set(B) & set(ours)) == 3]
+    assert len(drifts) == 16 and len(set(drifts)) == 4
+    assert all(sum(d[i] for d in drifts) == 0 for i in range(LINKS_E16))
+
+
+def test_the_sets_sharing_two_links_are_three_alike_groups_of_twelve() -> None:
+    """Run 2807. A set sharing two links with ours keeps a pair of our links, and the pair with the pair left over is
+    one of the three pairings of four (CRY-1620, Lean CRY-1692: the three directions of space). The 36 sets are three
+    groups of twelve, a group a pairing. A permutation of our four links keeps the links' Gram and carries the groups
+    into each other, so every reading of the landing (overlap, rank, cosines, the body's landed mass and speed) has
+    one value on all three: by the links alone the three groups weigh the same."""
+    groups = H.sets_by_pairing()
+    assert sorted(groups) == [((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2))]
+    assert [len(v) for v in groups.values()] == [12, 12, 12]
+    readings = {pairing: sorted(H.landing_readings(B) for B in sets) for pairing, sets in groups.items()}
+    assert len({tuple(v) for v in readings.values()}) == 1
+    assert len(set(readings[((0, 1), (2, 3))])) == 1                     # and one value inside a group
+    turn = (1, 2, 0, 3, 4, 5, 6, 7)                                       # our first three links turned
+    g = spacetime.link_gram(H.E16)
+    assert all(g[turn[i]][turn[j]] == g[i][j] for i in range(8) for j in range(8))
+    assert {tuple(sorted(turn[i] for i in B)) for B in groups[((0, 1), (2, 3))]} == set(groups[((0, 3), (1, 2))])
+
+
+def test_koides_two_thirds_has_no_place_in_fractions_on_three_links() -> None:
+    """Run 2807. For amounts a on three links (the links two sets sharing three have in common), with
+    Q = sum a^2/(sum a)^2: speed^2 = (3 Q - 1)/2 (run 2802), so Koide's Q = 2/3 is speed^2 = 1/2, the cone
+    3 sum a^2 = 2 (sum a)^2. No whole numbers but 0, 0, 0 lie on it, so no fractions do: 3 sum a^2 - 2 (sum a)^2 is
+    odd or twice an odd number unless a, b, c are all even, and then a/2, b/2, c/2 lie on it too. The measured
+    leptons do sit on the cone (data.pdg), so their amounts on three links are not counts."""
+    three = (0, 1, 2)
+    for a in ((1, 2, 3), (0, 1, 4), (5, -1, 2), (7, 7, 1)):
+        v = tuple(a) + (0,) * 5
+        q = Fraction(sum(x * x for x in a), sum(a) ** 2)
+        assert H.speed_squared_of(v, three) == (3 * q - 1) / 2
+        assert (H.koide_cone(a) == 0) == (H.speed_squared_of(v, three) == Fraction(1, 2))
+    assert H.whole_points_on_koides_cone(40) == ()
+    assert all(H.koide_cone((a, b, c)) % 4 != 0 for a in range(4) for b in range(4) for c in range(4)
+               if (a % 2, b % 2, c % 2) != (0, 0, 0))
+    roots = [math.sqrt(PDG.mass(x).value) for x in ("S003", "S004", "S035")]
+    q = sum(r * r for r in roots) / sum(roots) ** 2
+    assert abs((3 * q - 1) / 2 - 0.5) < 1e-4
+
+
+@expected_failure("run 2807: by the links alone the three groups of twelve are carried into each other by permutations "
+                  "of our links, so the landing gives the three one mass; what tells the generations apart in the "
+                  "package is the day sums F, F + 1, F + 2, F + 3 under the turn of four, on E8's side, and nothing "
+                  "ties a generation to a link or a pairing")
+def test_target_the_charged_leptons_mass_ratios_come_from_the_landing_on_the_pairings() -> None:
+    """Target (PDG, data.pdg): the masses of the muon and the tau over the electron's come from the landing of the
+    three groups of sets sharing two links, one group a family."""
+    m = H.family_masses_from_the_pairings()
+    assert abs(m[1] / m[0] - PDG.mass("S004").value / PDG.mass("S003").value) < 1e-3 * PDG.mass("S004").value / PDG.mass("S003").value
+    assert abs(m[2] / m[0] - PDG.mass("S035").value / PDG.mass("S003").value) < 1e-3 * PDG.mass("S035").value / PDG.mass("S003").value
+
+
+def test_content_along_the_one_new_link_is_light_there_and_cold_mass_here_and_meets_nothing() -> None:
+    """Run 2806. What is new in a set B sharing three links with ours is its one link n_j outside ours. Content that
+    runs along that link alone: (1) is light in B (the link is null); (2) lands in ours at rest, as (1/3) T_A a step,
+    m^2 = 4/3, and stays at one place of our space however long it runs; (3) meets nothing of its own kind: two such
+    runs along the same link never share a place unless they start on one, and along two different outside links they
+    cross at most once; (4) a body of B, which also steps along the shared links, moves in our space. Counted by set
+    (sixteen, a third each) it weighs 16/3; counted by link (four outside links, a third each) it weighs 4/3."""
+    B = (0, 1, 2, 4)
+    assert H._form_k(LINKS_E16, H._link(4), H._link(4)) == 0
+    assert H.speed_squared_of(H._link(4), (0, 1, 2, 3)) == 0
+    start = (2, -1, 3, 0, 5, 0, 0, 0)                                    # a place of B
+    assert len({H.place_in_our_space(H.run_along(start, 4, t)) for t in range(12)}) == 1
+    assert len({H.place_in_our_space(H.run_along(start, 0, t)) for t in range(12)}) == 12       # a shared link moves
+    other = (2, -1, 3, 0, 4, 0, 0, 0)                                    # one step behind on the same link
+    assert H.steps_at_which_runs_meet(start, 4, other, 4, 50) == ()
+    assert H.steps_at_which_runs_meet(start, 4, start, 4, 5) == (0, 1, 2, 3, 4, 5)
+    crossing = (2, -1, 3, 0, 8, -3, 0, 0)                                # start + 3 n_4 - 3 n_5
+    assert H.steps_at_which_runs_meet(start, 4, crossing, 5, 50) == (3,)
+    assert H.weight_of_the_new_link_content("by set") == Fraction(16, 3)
+    assert H.weight_of_the_new_link_content("by link") == Fraction(4, 3)
+
+
+def test_two_link_sets_have_places_in_common_only_on_their_window() -> None:
+    """Run 2805. The eight links are independent (their Gram has an inverse), so a place of the eight-link lattice has
+    one writing, and a place of two sets at once is a whole sum of the links they share. Counted on a box (every
+    coefficient from -3 to 3): of a set's 7^4 places, 7^s are also places of a set sharing s links. Any two of the
+    sixteen sets sharing three links with ours share two or three links with each other. The share of common places
+    falls as the box grows. So bodies of two different sets have no place to meet, outside a sheet."""
+    assert spacetime.det(spacetime.link_gram(H.E16)) != 0
+    ours = (0, 1, 2, 3)
+    assert {s: H.common_places_on_a_box(ours, B, 3) for s, B in
+            ((3, (0, 1, 2, 4)), (2, (0, 1, 4, 5)), (1, (0, 4, 5, 6)), (0, (4, 5, 6, 7)))} == {3: 343, 2: 49, 1: 7, 0: 1}
+    sixteen = [B for B in H._others(LINKS_E16, 4) if len(set(B) & set(ours)) == 3]
+    shared = sorted({len(set(B) & set(C)) for B in sixteen for C in sixteen if B != C})
+    assert shared == [2, 3]
+    assert all(H.common_places_on_a_box(B, C, 2) == 5 ** len(set(B) & set(C)) for B in sixteen[:4] for C in sixteen[4:8])
+    assert H.share_of_common_places(ours, (0, 1, 2, 4), 3) == Fraction(1, 7)
+    assert H.share_of_common_places(ours, (0, 1, 2, 4), 5) == Fraction(1, 11)
+    assert H.share_of_common_places((0, 1, 2, 4), (0, 1, 2, 4), 3) == 1          # a set meets itself everywhere
+
+
+@expected_failure("run 2805: two different sets have no common places outside a sheet, so another set's content passes "
+                  "through ours and through the other sets'; but each set has every one of its own places in common "
+                  "with itself, and with equal content in every set and the law the same both ways (run 2804) its own "
+                  "gas stops on its own gas as ours does. Nothing in the package makes another set's content pass "
+                  "through itself, so most of the dark mass would stay with the gas (CRY-931 found the same for "
+                  "shadows of our matter)")
+def test_target_in_colliding_clusters_the_mass_goes_with_the_galaxies_not_the_gas() -> None:
+    """Target (Clowe et al. 2006, data.published: bullet_cluster_mass_gas_offset_significance): in the merging cluster
+    1E0657-558 the centre of the total mass is displaced from the gas, where most of the ordinary matter is. The
+    package's dark matter passes through itself as well as through ours."""
+    assert P.value("bullet_cluster_mass_gas_offset_significance") > 5
+    assert H.share_of_a_sets_content_that_stops_on_itself() == 0
+
+
 def _planck_dark_to_ordinary() -> tuple[float, float]:
     """Omega_c h^2 / Omega_b h^2 from Planck 2018 VI Table 2 (data.planck's default data combination), with its
     error from the two 68 per cent errors (their correlation left out)"""
@@ -300,6 +464,33 @@ def test_target_the_dark_to_ordinary_ratio_is_plancks() -> None:
     from a law of how another set's content is read here (H-147)."""
     r, e = _planck_dark_to_ordinary()
     assert abs(float(H.dark_to_ordinary()) - r) <= e
+
+
+def test_three_of_our_four_links_carry_the_charged_leptons_energy_momentum_and_mass() -> None:
+    """Run 2812. The sum of s of our four null links, read in our rest frame (time along T_A): its speed^2, its mass
+    over twice its energy squared, and its clock (E - p)/(E + p). For s = 3 they are 1/9, 2/9 and 1/2: the speed, the
+    phase and the squared amplitude |c/d|^2 of the charged leptons' fused pair, whose sides are (9, 18) (hand_pairing).
+    Its two light-like parts in the plane of the sum and T_A are the dropped link and the sum less the dropped link,
+    in the ratio 1 : 2 once T_A's own parts are made equal. For s = 2: 1/3, 1/6, and a clock that is no fraction
+    (2 - sqrt 3); for s = 1: light, mass 0; for s = 4: at rest, 1/4, clock 1."""
+    from physics.observer.particles import composites as C
+    from physics.observer.particles import hand_pairing as HP
+    from physics.observer.spacetime import higher as HI
+    assert HI.link_sum_reading(3) == {"speed squared": Fraction(1, 9), "mass over twice the energy, squared":
+                                      Fraction(2, 9), "clock": Fraction(1, 2)}
+    assert HI.link_sum_reading(4) == {"speed squared": Fraction(0), "mass over twice the energy, squared":
+                                      Fraction(1, 4), "clock": Fraction(1)}
+    two, one = HI.link_sum_reading(2), HI.link_sum_reading(1)
+    assert (two["speed squared"], two["mass over twice the energy, squared"], two["clock"]) == \
+        (Fraction(1, 3), Fraction(1, 6), None)
+    assert (one["speed squared"], one["mass over twice the energy, squared"], one["clock"]) == (1, 0, 0)
+    assert HI.light_like_parts_of_three_links() == (Fraction(1), Fraction(2))
+    (sides,) = {C.sides(C.vsum(pair)) for pair in HP.joined_pairs("leptons")}
+    E, D = C.energy_momentum(sides)
+    three = HI.link_sum_reading(3)
+    assert Fraction(D * D, E * E) == three["speed squared"]
+    assert Fraction(C.mass_squared(sides), 4 * E * E) == three["mass over twice the energy, squared"]
+    assert Fraction(min(sides), max(sides)) == three["clock"]
 
 
 def main() -> int:

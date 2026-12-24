@@ -335,6 +335,38 @@ def test_paper_pages_have_one_pdf_iconlink_after_subtitle() -> None:
     assert not bad, bad
 
 
+def test_on_desktop_the_text_stands_beside_its_contents() -> str | None:
+    """24 Dec, live in 0.3: "the contents are squeezing. The actual content is broken on desktop". On a wide window the
+    contents stand at the left and the text in the wide column beside them, on every paper, a book chapter and the
+    method page: measured in the browser. The hidden anchors of old addresses had taken the grid's cells."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import json
+    import time
+    from check_site_nav import _cdp_session, _eval, _wait_ready
+    js = ("JSON.stringify((function(){var a=document.querySelector('.wbpage > article'),"
+          "t=document.querySelector('.wbpage > details.wbtoc'),p=a.getBoundingClientRect(),"
+          "c=t&&t.getBoundingClientRect();return {left:p.left,width:p.width,top:p.top,"
+          "toc:c&&{right:c.right,width:c.width,top:c.top}};})())")
+    bad = []
+    with _cdp_session(SITE) as (cdp, base):
+        if cdp is None:
+            return f"skip: {base}"
+        for w in (1100, 1440):
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": 900, "deviceScaleFactor": 1,
+                                                            "mobile": False})
+            for name in (*PAGES, "book/tick.html", "method.html"):
+                cdp.call("Page.navigate", {"url": f"{base}/{name}"})
+                time.sleep(0.2)
+                _wait_ready(cdp, settle=0.1)
+                m = json.loads(str(_eval(cdp, js)))
+                toc = m["toc"]
+                if m["width"] < 600 or (toc and not (toc["right"] <= m["left"] and toc["width"] <= 300
+                                                     and abs(toc["top"] - m["top"]) < 60)):
+                    bad.append(f"{name} at {w}: text {m['width']:.0f} px wide at {m['left']:.0f}, contents {toc}")
+    assert not bad, "; ".join(bad)
+    return None
+
+
 def main() -> int:
     failed = 0
     skipped = 0

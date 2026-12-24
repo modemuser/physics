@@ -2624,6 +2624,25 @@ def check_loading_physics_bars(site_dir: str) -> None:
     print("ok  loading physics bars match status data, resolve links, and match loading-history.json")
 
 
+def check_nothing_stands_before_the_contents_in_the_grid(site_dir: str) -> None:
+    """The papers' two columns are a grid of the contents and the text: on every page with contents these two are its
+    first two elements. In 0.3 the hidden anchors of old addresses stood first, and on desktop the text fell into the
+    contents' narrow column (tools/test_paper_pages.py measures it in the browser)."""
+    bad, seen = [], 0
+    for f in sorted(glob.glob(os.path.join(site_dir, "**", "*.html"), recursive=True)):
+        t = open(f, encoding="utf-8").read()
+        m = re.search(r'<div class="wbpage hastoc">\s*(<[^>]*>)', t)
+        if m is None:
+            continue
+        seen += 1
+        end = t.find("<article", m.end())
+        between = t[t.rfind("</details>", m.end(), end) + len("</details>"):end]
+        if 'class="wbtoc"' not in m.group(1) or between.strip():
+            bad.append(f"{os.path.relpath(f, site_dir)}: {m.group(1)[:70]} {between.strip()[:60]}")
+    assert seen > 30, seen
+    assert not bad, f"{len(bad)} pages: " + "; ".join(bad[:6])
+
+
 def main() -> int:
     site_dir = os.path.join(ROOT, "site")
     check_ledger_page(site_dir)
@@ -2667,6 +2686,7 @@ def main() -> int:
     check_scoreboard_live()
     check_nist_lamb_shift_card(site_dir)
     check_paper_sheets_on_web(site_dir)
+    check_nothing_stands_before_the_contents_in_the_grid(site_dir)
     check_laws_and_observations(site_dir)
     check_datasets_heading(site_dir)
     obs_res = check_observation_anchors(site_dir)

@@ -153,3 +153,4 @@ unwired label). The three `test_target_*` marks in `test_se_mutation` are remove
 - The package: 446 modules, 10 import cycles inside folders, none between top-level parts.
 
 - `tools/read_graph.py` writes no path of the machine it ran on, and `--only` traces the named modules again and keeps the others. Traced alone, three of the eight are green; the five left test the test runner, the caches the tracer wraps or its own wrapper.
+- Not done: the runs in pairs (this one and run 2796, nine and a half hours) had 70 load-bearing settings; the eight of the mass formula are not in them. Stated as an open target in `tests/test_se_covering_array.py`.

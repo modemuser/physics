@@ -508,7 +508,7 @@ LETTER_GROUPS: dict[str, tuple[str, ...]] = {
     "The dictionary": ("dictionary", "one_dictionary"),
     "The data sets": ("scoreboard", "established_reached"),
 }
-NOT_PHYSICS = ("one_text", "marks", "se_dsm", "se_mutation")
+NOT_PHYSICS = ("one_text", "marks", "se_dsm", "se_mutation", "se_covering_array")
 LETTER_SECTION = "paper/letter/7-put-in-and-not-reached.tex"
 WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 
@@ -944,7 +944,8 @@ def test_the_articles_appendices_cover_the_package():
     here = pathlib.Path(__file__).resolve().parent
     want = set()
     for f in here.rglob("test_*.py"):
-        if f.name in ("test_targets.py", "test_one_text.py", "test_se_dsm.py", "test_se_mutation.py") or _pins_of(ast.parse(f.read_text())):
+        if f.name in ("test_targets.py", "test_one_text.py", "test_se_dsm.py", "test_se_mutation.py",
+                      "test_se_covering_array.py") or _pins_of(ast.parse(f.read_text())):
             continue
         want |= {x.name for x in ast.walk(ast.parse(f.read_text())) if isinstance(x, ast.FunctionDef)
                  and x.name.startswith("test_") and any("expected_failure" in ast.unparse(d) for d in x.decorator_list)}

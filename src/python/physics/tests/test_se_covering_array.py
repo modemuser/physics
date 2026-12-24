@@ -15,7 +15,7 @@ from pathlib import Path
 import tempfile
 from typing import Any
 
-from physics.tests.targets import run_module  # pyright: ignore[reportUnknownVariableType]
+from physics.tests.targets import expected_failure, run_module  # pyright: ignore[reportUnknownVariableType]
 
 ROOT = Path(__file__).resolve().parents[4]
 TOOL_PATH = ROOT / "tools" / "covering_array.py"
@@ -103,11 +103,32 @@ def _verify_design_invariants(des: dict[str, Any]) -> None:
         assert len(covered) == des["n_required_value_pairs"]
 
 
+# load-bearing settings younger than the two stored runs (18 and 19 Dec): swapped one at a time (run 2785, 24 Dec), not
+# yet in pairs; the whole run takes nine and a half hours (run 2796: 34200 s)
+NOT_YET_IN_PAIRS = ("down_quark_in_its_proton", "joins_keep", "least_moved", "nothing_told_apart",
+                    "quark_stretch_by_charge", "stay_and_step_alike", "three_steps_plus", "ticks_gathered")
+
+
+def _of_the_runs(alts: dict[str, list[str]]) -> dict[str, list[str]]:
+    """the settings the stored runs had: today's load-bearing ones without NOT_YET_IN_PAIRS, each of which must be one"""
+    assert set(NOT_YET_IN_PAIRS) <= set(alts), sorted(set(NOT_YET_IN_PAIRS) - set(alts))
+    return {s: a for s, a in alts.items() if s not in NOT_YET_IN_PAIRS}
+
+
+@expected_failure(lambda: f"{len(NOT_YET_IN_PAIRS)} settings of the mass formula are swapped one at a time only: "
+                          + ", ".join(NOT_YET_IN_PAIRS))
+def test_target_every_load_bearing_setting_is_swapped_in_pairs() -> None:
+    ca = _load_tool()
+    alts = ca._load_inputs()[0]
+    n = json.loads(COVERING_2796_JSON.read_text(encoding="utf-8"))["design"]["n_settings"]
+    assert n == len(alts), (n, len(alts))
+
+
 def test_covering_array_data_pinned() -> None:
     """Live `build_covering_array` and pinned `sims/run2795/covering_array.json` cover 100% of connected pairs."""
     ca = _load_tool()
     alts, smods, _base, _scmp, _r2785, _smeta, _sside = ca._load_inputs()
-    live_des = ca.build_covering_array(alts, smods, max_per_module=6)
+    live_des = ca.build_covering_array(_of_the_runs(alts), smods, max_per_module=6)
     _verify_design_invariants(live_des)
 
     assert COVERING_JSON.is_file(), f"missing {COVERING_JSON}"
@@ -303,7 +324,7 @@ def test_covering_array_run2796_pinned() -> None:
     and has no `<module>` rescue artifacts."""
     ca = _load_tool()
     alts, smods, _base, _scmp, _r2785, _smeta, _sside = ca._load_inputs()
-    live_des = ca.build_covering_array(alts, smods, max_per_module=6)
+    live_des = ca.build_covering_array(_of_the_runs(alts), smods, max_per_module=6)
 
     assert COVERING_2796_JSON.is_file(), f"missing {COVERING_2796_JSON}"
     data = json.loads(COVERING_2796_JSON.read_text(encoding="utf-8"))

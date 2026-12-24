@@ -4,6 +4,7 @@ CLAUDE.local.md
 
 # The papers' PDFs: built by CI (job papers), attached to releases, served on the site
 /paper/*.pdf
+/paper/standalone/*/*.pdf
 # The sheets compiled for the papers' appendix (tools/paper_sheets.py; CI's job papers compiles them first)
 /paper/sheets/*.pdf
 /paper/version.tex

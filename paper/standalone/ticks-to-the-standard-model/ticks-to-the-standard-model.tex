@@ -1,0 +1,416 @@
+% From ticks to the standard model: a standalone paper. DRAFT of 24 Dec 2026, its wording under discussion: not committed.
+% Build, in this folder: tectonic ticks-to-the-standard-model.tex
+% One folder a standalone paper under paper/standalone/; the bibliography is the papers' one, paper/refs.bib.
+% Numbers: physics.observer.particles.day_and_height (masses, angle, factors, report, report_balance), one_formula
+% (energy_momentum, carrier_masses, PUT_IN, LOOSE, BORROWED_LAWS), hub_ticks.values (the figure); measured values from
+% registry/data/pdg_summaries.csv and quark_masses_one_scale.csv. No number is typed from memory.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.15}
+\definecolor{markc}{RGB}{90,90,90}
+\definecolor{evenc}{RGB}{31,78,121}
+\definecolor{oddc}{RGB}{200,120,40}
+\newcommand{\mk}[1]{{\color{markc}\textsf{\scriptsize[#1]}}}
+\setlist{itemsep=0.2em,topsep=0.2em}
+\title{From ticks to the standard model\\[0.5em]{\normalsize\itshape\mdseries One mass formula: what it reaches, and where it misses}}
+\author{Thomas Misera, independent researcher\\[0.2em]
+  \small\href{mailto:physics@misera.org}{physics@misera.org} \quad \url{https://physics.misera.org}}
+\date{Draft, unreviewed work in progress, \today}
+\begin{document}
+\maketitle
+
+\begin{quote}\small
+How far does counting get? We start from one distinction, a tick that is empty or carries a bit, and let one tick be the nine mirrors of affine $E_8$, each used once. After thirty ticks every root of $E_8$ is back where it started. What the roots carry in those thirty ticks sorts them into the particles and forces of the standard model, with their charges. The squares of the same counts obey Einstein's $E^2 = p^2 + m^2$, with energy, momentum and mass each written in hypercharge, weak isospin and colour: the momentum is hypercharge times weak isospin, and a particle that feels no weak force is at rest. For the electron $27^2 = 9^2 + 648$. The proton, added up from its quarks, is the electron turned over, number by number. The ratio of mass to energy gives one angle, for the electron two ninths, and the angle gives the three generations one mass formula. From the electron's mass alone it gives the muon's to one part in a hundred thousand and the tau's within its measured error. The quarks follow the same formula with one step added, and miss by two to sixteen per cent. Koide's formula and the two ninths were known before this work; what we add is where they come from. We list what is put in, what is borrowed and what fails.
+\end{quote}
+
+{\small\itshape Marks: \mk{L} a theorem in Lean, \mk{C} computed exactly, \mk{D} compared with measurement in digits, \mk{P} put in, each with its record. The code, the proofs and the data are public.\par}
+
+\section{One distinction}
+
+\paragraph{Empty or carrying.} A tick is one step of time. It is empty or it carries a bit. Of all ticks a share $\alpha$ is empty and a share $\omega$ carries a bit, and the two shares add to one:
+\[
+\alpha + \omega = 1 .
+\]
+We start here as motivation, not as proof. The question is how much follows once we say what a tick does.
+
+\section{The tick}
+
+\paragraph{Mirrors.} The lattice $E_8$ has 240 shortest vectors, its roots. Each root $a$, together with its opposite, is a mirror: it takes a vector $v$ to its reflection,
+\[
+v \;\longmapsto\; v - \langle v, a\rangle\, a ,
+\]
+where $\langle\cdot,\cdot\rangle$ is the lattice's product and every root has squared length two. Eight mirrors are enough to make all the others~\cite{humphreys1990}. Affine $E_8$, the next diagram in the series, adds a ninth, and on the eight directions of $E_8$ the ninth is the mirror of the highest root $\vartheta$~\cite{kac1990}.
+
+\paragraph{One tick.} A tick is these nine mirrors, each used once. We write it $\aleph$, the Hebrew letter aleph, and $\aleph^n$ for $n$ ticks one after another; it has nothing to do with the aleph that counts infinities. After thirty ticks every root is back:
+\[
+\aleph^{30} = 1 .
+\]
+This holds in all 256 orders in which the nine mirrors can be used \mk{L CRY-053, CRY-1436}. Thirty ticks are a frame.
+
+\paragraph{Three clocks.} Thirty is two times three times five, and the tick is made of exactly these clocks. Of the eight directions one stands still, one turns with period two, two with period three and four with period five \mk{L CRY-1633}:
+\[
+8 = 1 + 1 + 2 + 4 .
+\]
+
+\paragraph{The bits.} What a root $a$ carries on tick $t$ is its product with the highest root after $t$ ticks,
+\[
+g_t(a) = \langle \aleph^t a, \vartheta\rangle \in \{0, \pm1, \pm2\} .
+\]
+A nought is an empty tick. Everything below is read from these thirty small numbers.
+
+\section{Particles and forces}
+
+\paragraph{Seven classes.} Count the empty ticks of each root and the ticks that carry a bit. The 240 roots fall into seven classes, and each class is made of whole multiplets of the standard model \mk{L CRY-1588; C CRY-1509}:
+
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+empty, carrying & $0, 30$ & $10, 20$ & $14, 16$ & $15, 15$ & $16, 14$ & $18, 12$ & $24, 6$ \\ \midrule
+roots & 2 & 6 & 60 & 52 & 60 & 50 & 10 \\
+who & $W^\pm$ & gluons & $Q$ & $L$; $X$ & $d$ & $u$; ring & $e$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $Q$ and $L$ are the left-handed quark and lepton doublets, and $d$, $u$, $e$ the right-handed quarks and electrons, each with its antiparticles. The photon and the $Z$ are no roots; they belong to the eight still directions. This is the known pattern of two copies of $SU(5)$ inside $E_8$~\cite{slansky1981,georgi1974}. Two groups are not in the standard model: the twelve $X$, which are Georgi and Glashow's leptoquarks, and the twenty roots of the ring, which carry none of its charges.
+
+\paragraph{The charges are sums.} Let $S_{\rm e}$ be the sum of the bits on even ticks and $S_{\rm o}$ on odd ticks. Hypercharge $Y$, weak isospin $T_3$ and electric charge $q$ are \mk{L CRY-1637}
+\[
+Y = -\frac{S_{\rm e} + S_{\rm o}}{6}, \qquad T_3 = \frac{S_{\rm e} - S_{\rm o}}{30}, \qquad q = T_3 + Y .
+\]
+The first equation names hypercharge. The other two then hold on all roots.
+
+\paragraph{Each force is a clock.} Hypercharge sits on the direction that stands still, the weak force on the clock of two, colour on the clock of three \mk{C ONE-197, ONE-252}. The clock of five carries the generations.
+
+\paragraph{Three generations.} The clock of five moves matter round a ring of five places. If no place in use may be told from another, the anomalies of the gauge theory cancel~\cite{bouchiat1972} when three places are in use, and for no other number \mk{C ONE-674}. The reason fits in one line. $Q$, $u$ and $e$ sit on single places, $d$ and $L$ on pairs of places, and there must be as many of the one as of the other:
+\[
+k = \frac{k(k-1)}{2} \quad\Longrightarrow\quad k = 3 .
+\]
+
+\section{\texorpdfstring{$E^2 = p^2 + m^2$}{E2 = p2 + m2}, counted}
+
+\paragraph{In ticks.} The sums of the bits are the charges. The sums of their squares are something else. Take them on the even and on the odd ticks,
+\[
+p_+ = \sum_{t\ \rm even} g_t^2, \qquad p_- = \sum_{t\ \rm odd} g_t^2 ,
+\]
+and read them as the two halves of an energy, one moving forward and one back, as in light-cone coordinates. Then
+\[
+E = p_+ + p_-, \qquad p = p_+ - p_-, \qquad m^2 = 4\,p_+ p_- ,
+\]
+and Einstein's relation holds~\cite{einstein1905b}, with the speed of light one:
+\[
+E^2 = p^2 + m^2 .
+\]
+Which ticks we call even does not matter: exchanging the two turns the momentum round and leaves energy and mass as they are.
+
+\paragraph{One by one, two by two.} Energy counts the ticks one by one. Mass counts them two by two, an even one with an odd one \mk{C ONE-685}:
+\[
+E = \sum_t g_t^2, \qquad m^2 = 4 \sum_{s\ \rm even}\ \sum_{t\ \rm odd} g_s^2\, g_t^2 .
+\]
+What carries bits on one kind of tick only would have energy and no mass.
+
+\paragraph{In charges.} Any two counts can be put into Einstein's relation this way. What is particular here is that these two are fixed by the charges of the standard model. For every vector of the lattice, a particle or several together \mk{C ONE-637},
+\begin{equation}\label{eq:charges}
+\boxed{\;
+E = 6\,\ell - 6\,Y^2 + 18\,T_3^2 + 4\,C, \qquad
+|p| = 12\,|Y\,T_3|, \qquad
+m^2 = E^2 - p^2 \;}
+\end{equation}
+Here $\ell$ is the vector's squared length, two for a single root, and $C$ the squared length of its colour part: two thirds for one quark, nought without colour. Hypercharge lowers the energy; the weak force and colour raise it. Momentum is hypercharge times weak isospin and nothing else.
+
+\paragraph{In clocks.} Split the squared length into its parts on the clocks, $\ell = \ell_1 + \ell_2 + \ell_3 + \ell_5$, with $\ell_1$ on the direction that stands still. Then each clock counts as often as it goes round in thirty ticks \mk{C ONE-677},
+\[
+E = 15\,\ell_2 + 10\,\ell_3 + 6\,\ell_5 + \ell_1, \qquad p^2 = 60\,\ell_1\,\ell_2 .
+\]
+The clock of two goes round fifteen times, the clock of three ten times, the clock of five six times. The still direction counts once.
+
+\paragraph{\texorpdfstring{$E = mc^2$}{E = mc2}.} A particle is at rest when its momentum is nought, that is, when its even and its odd ticks weigh the same. By~\eqref{eq:charges} this happens exactly when it has no hypercharge or no weak isospin. Then, with the speed of light put back in,
+\[
+Y\,T_3 = 0 \quad\Longleftrightarrow\quad p = 0 \quad\Longleftrightarrow\quad E = mc^2 .
+\]
+The right-handed halves of matter feel no weak force, and they are at rest. The left-handed halves feel it, and they move, with the speed $v = p/E$. This motion is counted along the ninth direction, the one affine $E_8$ adds; it is not a motion through space.
+
+\paragraph{One whole number.} Six times the size of the hypercharge is a whole number $n$, and it names the kinds of matter. A left-handed half has the momentum $n$, a right-handed one none \mk{C ONE-700, ONE-702}:
+
+\begin{center}\small
+\begin{tabular}{lcccccc}
+\toprule
+$n = 6|Y|$ & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule
+who & $Q$ & $d$ & $L$ & $u$ & $X$ & $e$ \\
+$E$ & 19 & 14 & 15 & 12 & 15 & 6 \\
+$p$ & 1 & 0 & 3 & 0 & 5 & 0 \\
+$m^2$ & 360 & 196 & 216 & 144 & 200 & 36 \\
+$v$ & $\tfrac1{19}$ & 0 & $\tfrac15$ & 0 & $\tfrac13$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The electron}
+
+\paragraph{Both halves together.} A massive particle has a left-handed and a right-handed half, and its mass joins the two~\cite{dirac1928}. So we count both halves as one vector. For the electron the thirty numbers are these.
+
+\begin{center}
+\begin{tikzpicture}[x=4.6mm,y=5mm]
+\draw[gray!60] (-0.7,0) -- (29.7,0);
+\node[font=\tiny,text=evenc] at (0,0.42) {$0$};
+\fill[oddc] (0.64,0) rectangle (1.36,1);
+\node[font=\tiny,text=oddc] at (1,1.42) {$1$};
+\node[font=\tiny,text=evenc] at (2,0.42) {$0$};
+\node[font=\tiny,text=oddc] at (3,0.42) {$0$};
+\fill[evenc] (3.64,0) rectangle (4.36,1);
+\node[font=\tiny,text=evenc] at (4,1.42) {$1$};
+\fill[oddc] (4.64,0) rectangle (5.36,-1);
+\node[font=\tiny,text=oddc] at (5,-1.42) {$-1$};
+\fill[evenc] (5.64,0) rectangle (6.36,2);
+\node[font=\tiny,text=evenc] at (6,2.42) {$2$};
+\fill[oddc] (6.64,0) rectangle (7.36,-1);
+\node[font=\tiny,text=oddc] at (7,-1.42) {$-1$};
+\fill[evenc] (7.64,0) rectangle (8.36,1);
+\node[font=\tiny,text=evenc] at (8,1.42) {$1$};
+\node[font=\tiny,text=oddc] at (9,0.42) {$0$};
+\node[font=\tiny,text=evenc] at (10,0.42) {$0$};
+\fill[oddc] (10.64,0) rectangle (11.36,1);
+\node[font=\tiny,text=oddc] at (11,1.42) {$1$};
+\node[font=\tiny,text=evenc] at (12,0.42) {$0$};
+\node[font=\tiny,text=oddc] at (13,0.42) {$0$};
+\fill[evenc] (13.64,0) rectangle (14.36,1);
+\node[font=\tiny,text=evenc] at (14,1.42) {$1$};
+\fill[oddc] (14.64,0) rectangle (15.36,-1);
+\node[font=\tiny,text=oddc] at (15,-1.42) {$-1$};
+\fill[evenc] (15.64,0) rectangle (16.36,2);
+\node[font=\tiny,text=evenc] at (16,2.42) {$2$};
+\fill[oddc] (16.64,0) rectangle (17.36,-1);
+\node[font=\tiny,text=oddc] at (17,-1.42) {$-1$};
+\fill[evenc] (17.64,0) rectangle (18.36,1);
+\node[font=\tiny,text=evenc] at (18,1.42) {$1$};
+\node[font=\tiny,text=oddc] at (19,0.42) {$0$};
+\node[font=\tiny,text=evenc] at (20,0.42) {$0$};
+\fill[oddc] (20.64,0) rectangle (21.36,1);
+\node[font=\tiny,text=oddc] at (21,1.42) {$1$};
+\node[font=\tiny,text=evenc] at (22,0.42) {$0$};
+\node[font=\tiny,text=oddc] at (23,0.42) {$0$};
+\fill[evenc] (23.64,0) rectangle (24.36,1);
+\node[font=\tiny,text=evenc] at (24,1.42) {$1$};
+\fill[oddc] (24.64,0) rectangle (25.36,-1);
+\node[font=\tiny,text=oddc] at (25,-1.42) {$-1$};
+\fill[evenc] (25.64,0) rectangle (26.36,2);
+\node[font=\tiny,text=evenc] at (26,2.42) {$2$};
+\fill[oddc] (26.64,0) rectangle (27.36,-1);
+\node[font=\tiny,text=oddc] at (27,-1.42) {$-1$};
+\fill[evenc] (27.64,0) rectangle (28.36,1);
+\node[font=\tiny,text=evenc] at (28,1.42) {$1$};
+\node[font=\tiny,text=oddc] at (29,0.42) {$0$};
+\node[font=\footnotesize,anchor=east] at (-0.9,0) {$g_t$};
+\node[font=\footnotesize,text=evenc,anchor=west] at (0,-2.3) {even ticks: squares add to 18};
+\node[font=\footnotesize,text=oddc,anchor=west] at (15,-2.3) {odd ticks: squares add to 9};
+\end{tikzpicture}
+\end{center}
+
+So $p_+ = 18$ and $p_- = 9$.
+
+\paragraph{By hand, from the charges.} The same comes out without a single tick. The two halves together have hypercharge $-\tfrac32$, weak isospin $-\tfrac12$, no colour, and squared length six. Put into~\eqref{eq:charges},
+\[
+E = 36 - \tfrac{27}{2} + \tfrac92 = 27, \qquad |p| = 12\cdot\tfrac32\cdot\tfrac12 = 9 ,
+\]
+and Einstein's relation reads
+\[
+27^2 = 9^2 + 648 .
+\]
+
+\paragraph{What this mass is, and is not.} These are counts, not electronvolts. The electron, the muon and the tau have the same charges and so the same three numbers. What tells their masses apart is the next section. What the counts give is one number without a unit, the mass over twice the energy, squared:
+\begin{equation}\label{eq:delta}
+\delta = \frac{m^2}{4E^2} = \frac{1 - v^2}{4} , \qquad\text{for the electron}\quad \frac{648}{4\cdot 27^2} = \frac29 .
+\end{equation}
+
+\paragraph{One angle.} This number is an angle, in radians: the angle by which one step from a generation to the next turns a particle. On affine $E_8$ the step shifts a particle along the ninth direction; over two frames, there and back, the shifts cancel, and what is left is this turn \mk{C ONE-655, ONE-666}.
+
+\section{The mass formula}
+
+\paragraph{What makes a mass.} Of $E_8$'s 120 mirrors, twenty leave the photon and the gluons alone \mk{C ONE-651, ONE-657}. Among them are the ones that take a particle's left half to its right half, one for a lepton or a down quark. A particle stays or steps to the next generation, and the mirror acts half before and half after. Every such move is taken there and back, so that no direction is preferred. Half a mirror there and back is
+\[
+2\cos 45^\circ = \sqrt2 .
+\]
+
+\paragraph{Three masses.} A step of the generations there and back is twice the cosine of its angle, and three steps bring a particle back to its own generation. Together this gives, for $k = 0, 1, 2$ \mk{C ONE-654, ONE-681},
+\begin{equation}\label{eq:koide}
+\sqrt{m_k} \;\propto\; 1 + \sqrt2\,\cos\!\Big(\delta + \frac{2\pi k}{3}\Big) .
+\end{equation}
+This is Koide's formula~\cite{koide1982,koide1983} in the form Brannen gave it~\cite{brannen2006}. For any angle it has Koide's ratio,
+\[
+\frac{m_0 + m_1 + m_2}{\big(\sqrt{m_0} + \sqrt{m_1} + \sqrt{m_2}\big)^2} = \frac23 .
+\]
+
+\paragraph{From the charges to the masses.} With~\eqref{eq:charges} and~\eqref{eq:delta} the whole way is one line. For the charged leptons, $E = 27$ and $12\,Y T_3 = 9$:
+\[
+\boxed{\;
+\sqrt{m_k} \;\propto\; 1 + \sqrt2\,\cos\!\left(\frac14\Big[1 - \Big(\frac{12\,Y\,T_3}{E}\Big)^{2}\Big] + \frac{2\pi k}{3}\right) \;}
+\]
+
+\paragraph{Polynomials inside polynomials.} The same line can be read without cosines of thirds. Energy and mass are the coefficients of a quadratic whose two roots are the even and the odd ticks \mk{C ONE-685}. For the electron,
+\[
+x^2 - E\,x + \tfrac14 m^2 = x^2 - 27x + 162 = (x - 18)(x - 9) .
+\]
+The angle is its last coefficient over the square of its middle one. The three generations are then the three roots of a cubic, with $y_k$ the right side of~\eqref{eq:koide} \mk{C ONE-683}:
+\[
+y^3 - 3y^2 + \tfrac32\,y + \tfrac12 = \tfrac{1}{\sqrt2}\cos 3\delta .
+\]
+The angle enters in the last coefficient only. So the first two are the same for every angle, and Koide's two thirds can be read off them: the roots add up to $3$, their squares to $3^2 - 2\cdot\tfrac32 = 6$, and
+\[
+\frac{6}{3^2} = \frac23 .
+\]
+A quadratic gives the angle, a cubic takes it in, and the cosine between them is the only step that is not a polynomial.
+
+\paragraph{All charged matter in one line.} The heaviest up quark, the top, needs two mirrors to reach its other half, and every other charged particle needs one. With $j$ the number of mirrors and $A$ the scale \mk{C ONE-683},
+\[
+m^2 = \frac{A^2}{128}\,\Big(1 + \cos\big(j\pi + (2j-1)\delta\big)\Big)\,\Big(1 + \sqrt2^{\,j}\cos\!\big(\delta + \tfrac{2\pi k}{3}\big)\Big)^{4} .
+\]
+The first bracket is the mirror between the halves, the second the step between the generations.
+
+\section{The electron, the muon and the tau}
+
+\paragraph{From one mass, two.} Put in $\delta = 2/9$ and the electron's measured mass. The other two follow \mk{D ONE-637}:
+
+\begin{center}\small
+\begin{tabular}{lllr}
+\toprule
+ & formula & measured~\cite{pdg2026} & off by \\ \midrule
+muon & $105.6594$ MeV & $105.6583755 \pm 0.0000023$ MeV & $1.0\times10^{-5}$ \\
+tau & $1776.985$ MeV & $1776.93 \pm 0.09$ MeV & $3.1\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A hit and a small miss.} The tau lies within its measured error. The muon does not: it is measured so finely that a miss of one part in a hundred thousand is about 450 standard errors. Either the formula leaves out a small correction or it is only close. We do not know the correction.
+
+\paragraph{Which mass.} The formula agrees with the masses a free particle has. In quantum electrodynamics the masses depend on the energy at which they are read, and at a high energy the agreement would be worse. Why the free masses should be the right ones is an old question about Koide's formula, to which Sumino has proposed an answer with a new force between the generations~\cite{sumino2009}. It is open here too.
+
+\section{One, one, one}
+
+\paragraph{A second loop.} The tick leaves the direction of hypercharge still. Exchange its one weak mirror for another, and the loop closes after 24 ticks instead of thirty and leaves the direction of the electric charge still \mk{C ONE-658, ONE-660}. Read on this loop, every particle repeats three whole numbers, one for each colour, beside a part that only tells the generations, which we leave out here \mk{C ONE-709}.
+
+\paragraph{The electron and the quarks.} The electron has the simplest three, and each quark differs from equal numbers in the one place of its colour:
+
+\begin{center}
+\begin{tabular}{lrrrc}
+\toprule
+ & \multicolumn{3}{c}{numbers} & charge \\ \midrule
+electron & $1$ & $1$ & $1$ & $-1$ \\
+up quark & $-2$ & $0$ & $0$ & $+\tfrac23$ \\
+down quark & $1$ & $1$ & $-1$ & $-\tfrac13$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The electric charge is minus the mean of the three. An up quark is a mark of $-2$ in its colour. A down quark is an electron with the same mark.
+
+\paragraph{The proton.} Now add up two up quarks and a down quark, one of each colour:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+up quark, first colour & $-2$ & $0$ & $0$ \\
+up quark, second colour & $0$ & $-2$ & $0$ \\
+down quark, third colour & $1$ & $1$ & $-1$ \\ \midrule
+proton & $-1$ & $-1$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The colours are gone, and what is left is the electron turned over. This is so for each of the 81 ways to choose colours and generations \mk{C ONE-709}.
+
+\paragraph{Hydrogen and the neutron.} So a proton and an electron add up to nought, not in charge only but in every number they carry, as whole vectors of $E_8$ \mk{C ONE-713}. A neutron, one up quark and two down quarks, gives $0, 0, 0$ by itself. When it decays, the three numbers agree on both sides, since the neutrino has $0, 0, 0$ as well \mk{C ONE-712}:
+\[
+(0,0,0) = (-1,-1,-1) + (1,1,1) + (0,0,0) .
+\]
+
+\paragraph{The proton in Einstein's relation.} Turning a vector over changes no square. So the proton's counts are the electron's, $27^2 = 9^2 + 648$, and so is its angle, two ninths \mk{C ONE-669}. This does not say that they weigh the same. The proton's weight is nearly all binding, which these counts do not hold.
+
+\section{The quarks}
+
+\paragraph{The down quarks have the electron's angle.} A quark is never seen alone~\cite{gellmann1964}, so we count it with the smallest colourless whole that treats its three generations alike. That is the proton. The proton is the electron turned over, so the down quarks have the electron's angle \mk{C ONE-705, ONE-713}:
+\[
+\delta_d = \frac29 .
+\]
+The up quarks do not tell the generations of any whole apart, and keep their own count. By~\eqref{eq:charges}, with $Y = \tfrac56$, $T_3 = \tfrac12$, $C = \tfrac83$ and $\ell = 4$, it is $35^2 = 5^2 + 1200$, and \mk{C ONE-679}
+\[
+\delta_u = \frac{1200}{4\cdot 35^2} = \frac{12}{49} .
+\]
+
+\paragraph{One step more.} With this angle alone the down quarks would have the leptons' mass ratios, and they do not. But $E_8$ has one direction that nothing in the formula sees: no mirror in it, no step, no gluon and no $W$. A stretch by a factor $\kappa$ along this direction leaves the heaviest generation alone, multiplies the lightest mass by $\kappa$ and divides the middle one by $\kappa$ \mk{C ONE-707}.
+
+\paragraph{Its size.} We take $\kappa$ from the electric charges, the means of the three numbers, the electron's over the quark's \mk{P ONE-714}:
+\[
+\kappa = \frac{|q_e|}{|q|} = 1,\ 3,\ \tfrac32 \quad\text{for electron, down and up quarks.}
+\]
+For the down quarks these are the factors Georgi and Jarlskog found in 1979 by another way~\cite{georgi1979}.
+
+\paragraph{What hits.} The product of the two lighter masses does not depend on $\kappa$. So whatever its size,
+\[
+\frac{m_d\, m_s}{m_b^2} = \frac{m_e\, m_\mu}{m_\tau^2} .
+\]
+Measured, the left side over the right side is $1.016 \pm 0.015$~\cite{huang2021} \mk{D ONE-706}. This relation is Georgi and Jarlskog's too. The two measured ratios of the down quarks also ask for one and the same stretch, close to $3.2$ \mk{D ONE-707}.
+
+\paragraph{What misses.} With the counted stretch, all four ratios miss \mk{D ONE-706, ONE-707}:
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+ & formula & measured~\cite{bazavov2018,huang2021} & off by \\ \midrule
+$m_s/m_d$ & $22.97$ & $19.78 \pm 0.28$ & $+16\,\%$ \\
+$m_b/m_s$ & $50.45$ & $53.94 \pm 0.12$ & $-6.5\,\%$ \\
+$m_c/m_u$ & $571$ & $512 \pm 11$ & $+12\,\%$ \\
+$m_t/m_c$ & $265.5$ & $271.3 \pm 2.8$ & $-2.2\,\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four miss in one direction. A stretch a few per cent larger would bring them close, about seven per cent for the down quarks and two to six for the up quarks. We have no reason for such a number, so we do not put it in.
+
+\paragraph{One scale does not serve all.} The formula gives ratios within a family. With one $A$ for all matter the bottom would weigh as much as the tau, a relation known from grand unification, and the top about thirteen taus, near 23~GeV instead of 173. What sets the scale of each family is open.
+
+\section{The carriers of the forces}
+
+\paragraph{Light stays light.} The mass of a carrier is read on the second loop, whose ticks run through the same twenty mirrors. They leave the photon and the eight gluons alone, so these have no mass. The $W$ and the $Z$ are moved, and \mk{C ONE-684}
+\[
+\frac{m_W^2}{m_Z^2} = \frac58 , \qquad \sin^2\theta_W = 1 - \frac58 = \frac38 .
+\]
+This is the weak angle of grand unification~\cite{georgi1974,georgi1974b}, not the measured one: the measured ratio of the squares is $0.777$~\cite{pdg2026}. How the one runs to the other is not derived here.
+
+\section{What is put in}
+
+\paragraph{Into the formula.} Two sentences \mk{P ONE-697}:
+\begin{enumerate}
+\item Nothing is told apart that the machine of mirrors does not tell apart.
+\item Of all that satisfies the first sentence, the least is moved.
+\end{enumerate}
+
+\paragraph{Into the quarks.} One comparison: a quark's charge is measured against the electron's. It gives the stretch.
+
+\paragraph{Borrowed.} Four laws are taken from physics as it is: a mass joins opposite hands~\cite{dirac1928}; it joins two states of one spin; the anomalies cancel~\cite{bouchiat1972}; and colour is never seen~\cite{gellmann1964}. The scale of each family is measured.
+
+\paragraph{Not settled.} Three choices follow neither from the two sentences nor from the laws: how the ways of staying and stepping are weighed, that three steps of the generations come back with a plus sign, and in which order the thirty ticks are averaged.
+
+\paragraph{What was known before.} We knew the masses when we built the formula. Koide's formula is from 1982. Brannen found the two ninths in the measured masses in 2005~\cite{brannen2006}, and the form has been tried on the quarks~\cite{zenczykowski2012}. $E_8$ has been brought to Koide's formula by another road, with two parameters~\cite{tang2025}. Einstein's relation is Einstein's. We know of no earlier work that writes energy, momentum and mass in hypercharge, weak isospin and colour, or that gets the two ninths from them. The formula here was reached over some eighty recorded computer runs, and many of them failed. The agreement of the leptons is therefore no evidence by itself. What can be judged is the way from the mirrors to the formula, and how little is put in along it.
+
+\section{What would decide}
+
+\paragraph{The tau.} The formula puts the tau at $1776.985$~MeV. A measurement with a quarter of today's error could exclude it. It would not single this work out, since Koide's ratio with the measured electron and muon gives $1776.969$~MeV.
+
+\paragraph{Not reached.} The mixing of the quarks, the masses of the neutrinos, the scale of each family and the measured weak angle are not reached. The leptoquarks $X$ and the matter on the two unused places of the ring have not been seen, and we do not explain why. That $E_8$ brings every family together with its mirror image of the opposite hand is a known objection to using it~\cite{distler2009}, and it stands.
+
+\paragraph{What is missing.} The work has no prediction of its own yet, a number nobody has measured that this formula gives and Koide's does not. The quarks are where we look next: all four ratios ask for a slightly larger stretch, and the formula has no free number left to give it.
+
+{\small\itshape This work was done with AI agents; how it was made is told on the website.\par}
+
+\bibliographystyle{unsrturl}
+\bibliography{../../refs}
+\end{document}
